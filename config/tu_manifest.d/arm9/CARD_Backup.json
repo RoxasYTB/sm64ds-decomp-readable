@@ -1,8 +1,8 @@
 {
   "id": "arm9/CARD_Backup",
   "module": "arm9",
-  "source": "src/engine/card/CARD_Backup.c",
-  "promoted_source": "src/engine/card/CARD_Backup.c",
+  "source": "src/lib/nitro/card/card_save_memory.c",
+  "promoted_source": "src/lib/nitro/card/card_save_memory.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

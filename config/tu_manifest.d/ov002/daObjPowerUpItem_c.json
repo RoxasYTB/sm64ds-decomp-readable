@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjPowerUpItem_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_power_up_item.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_power_up_item.cpp",
+  "source": "src/game/actors/item/power_flower.cpp",
+  "promoted_source": "src/game/actors/item/power_flower.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x20b9148..0x20b9e0c, 18 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjPowerUpItem_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "classInit tail fold (0930c): daObjPowerUpItem_c_classInit (0x020b9e0c..0x020b9e64) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x020b9148..0x020b9e64, bounded above by src/game/actors/d_a_obj_switch.cpp, which starts exactly at 0x020b9e64."
+    "classInit tail fold (0930c): daObjPowerUpItem_c_classInit (0x020b9e0c..0x020b9e64) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x020b9148..0x020b9e64, bounded above by src/game/actors/object/star_switch.cpp, which starts exactly at 0x020b9e64."
   ],
   "sections": [
     {
@@ -256,7 +256,7 @@
       "address": "0x021097bc",
       "size": "0x3c",
       "binding": "STB_GLOBAL",
-      "evidence": "three-row FlowerEntry state table {PMF enter, PMF update, const char *name}; the name words carry static relocations to @920, @914 and @949 while the six PMF slots are zero in .data and are filled by __sinit_d_a_obj_power_up_item.cpp copying the six descriptor records"
+      "evidence": "three-row FlowerEntry state table {PMF enter, PMF update, const char *name}; the name words carry static relocations to @920, @914 and @949 while the six PMF slots are zero in .data and are filled by __sinit_power_flower.cpp copying the six descriptor records"
     },
     {
       "symbol": "_ZTV18daObjPowerUpItem_c",
@@ -344,7 +344,7 @@
       "source": "0x021080f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_power_up_item.cpp",
+      "symbol": "__sinit_power_flower.cpp",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x021014e4"
@@ -824,7 +824,7 @@
     {
       "from": "@1059",
       "to": "@21",
-      "evidence": "compiler temp renamed under the pin this row claims; include/types.h's added Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwccarm emits it under this name now | compiler temp; wave 3 of the mangled-call cleanup deletes this TU's local _ZN externs ahead of it, lowering the per-TU @NNN uniquifier; removing the unused d_a_obj_power_up_itemNewHold declaration shifts the six descriptors down by seven @NNN values. Re-keyed from @962 to @961 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @961 to @983 when including dCamera_c.h (to read data_0209f318->mAngleY in place of a +0x17c pun) shifted this local number (decl/defs-1106k) (symtab index match, every non-strtab section byte-identical). Re-keyed from @981 to @922 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @918 to @930 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @930 to @933 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @933 to @932 when d_a_obj_power_up_item dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @932 to @996 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @996 to @990 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @990 to @1027 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1027 to @1039 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1039 to @1044 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1046 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1063 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1067 to @1060 after #821 r93 (StateResting's do-while(0) became one if). (measured from the compiled object). Re-keyed from @1060 to @1066 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1066 to @1029 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1029 to @1059 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp renamed under the pin this row claims; include/base_types.h's added Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwccarm emits it under this name now | compiler temp; wave 3 of the mangled-call cleanup deletes this TU's local _ZN externs ahead of it, lowering the per-TU @NNN uniquifier; removing the unused d_a_obj_power_up_itemNewHold declaration shifts the six descriptors down by seven @NNN values. Re-keyed from @962 to @961 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @961 to @983 when including dCamera_c.h (to read data_0209f318->mAngleY in place of a +0x17c pun) shifted this local number (decl/defs-1106k) (symtab index match, every non-strtab section byte-identical). Re-keyed from @981 to @922 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @918 to @930 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @930 to @933 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @933 to @932 when d_a_obj_power_up_item dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @932 to @996 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @996 to @990 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @990 to @1027 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1027 to @1039 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1039 to @1044 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1046 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1063 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1067 to @1060 after #821 r93 (StateResting's do-while(0) became one if). (measured from the compiled object). Re-keyed from @1060 to @1066 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1066 to @1029 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1029 to @1059 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1061",
@@ -851,7 +851,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h defines ~Vector3() inline, so a TU that holds a Vector3 emits this 4-byte vague-linkage body. It has a ROM home at arm9:0x020072c0 owned by src/_ZN7Vector3D1Ev.cpp, so the disposition is deadstrip-duplicate rather than a homeless deadstrip."
+      "reason": "include/base_types.h defines ~Vector3() inline, so a TU that holds a Vector3 emits this 4-byte vague-linkage body. It has a ROM home at arm9:0x020072c0 owned by src/_ZN7Vector3D1Ev.cpp, so the disposition is deadstrip-duplicate rather than a homeless deadstrip."
     },
     {
       "symbol": "_ZTI8dActor_c",
@@ -898,7 +898,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_power_up_item.cpp",
+      "symbol": "__sinit_power_flower.cpp",
       "address": "0x021014e4",
       "size": "0xa4",
       "binding": "STB_GLOBAL",
@@ -907,7 +907,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_power_up_item.cpp",
+      "symbol": ".p__sinit_power_flower.cpp",
       "address": "0x021080f8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -916,13 +916,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_power_up_item.cpp",
+      "symbol": "__sinit_power_flower.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_power_up_item.cpp",
+      "symbol": ".p__sinit_power_flower.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local address"

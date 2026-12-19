@@ -1,8 +1,8 @@
 {
   "id": "ov030/daObjHmBskt_c",
   "module": "ov030",
-  "source": "src/game/actors/d_a_obj_hm_bskt.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_hm_bskt.cpp",
+  "source": "src/game/actors/object/ukiki_cage.cpp",
+  "promoted_source": "src/game/actors/object/ukiki_cage.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -125,7 +125,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_hm_bskt.cpp",
+      "symbol": "__sinit_ukiki_cage.cpp",
       "address": "0x0211484c",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -134,7 +134,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_hm_bskt.cpp",
+      "symbol": ".p__sinit_ukiki_cage.cpp",
       "address": "0x02114dd0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -143,13 +143,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_hm_bskt.cpp",
+      "symbol": "__sinit_ukiki_cage.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured initializer is the global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_hm_bskt.cpp",
+      "symbol": ".p__sinit_ukiki_cage.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; the configured ctor entry is exposed globally at the same exact address"
@@ -285,21 +285,21 @@
       "source": "0x02114dd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_hm_bskt.cpp",
+      "symbol": "__sinit_ukiki_cage.cpp",
       "addend": 0,
       "target_module": "ov030",
       "target_address": "0x0211484c"
     }
   ],
   "notes": [
-    "Genuine lifecycle source form: include/daObjHmBskt_c.h defines the virtual destructor inline and this TU defines InitResources as the key function. mwccarm owns retail D1/D0 and the class data with no D2, no manual metadata and no forcing output.",
+    "Genuine lifecycle source form: include/game/actors/object/ukiki_cage.h defines the virtual destructor inline and this TU defines InitResources as the key function. mwccarm owns retail D1/D0 and the class data with no D2, no manual metadata and no forcing output.",
     "All eight functions reproduce their ROM bytes from one compile, and the whole 0x021111a0..0x0211155c .text run reproduces from one object in a scratch link that rebuilds the stock ROM byte for byte.",
     "Intact-object route. The vtable and the five-class RTTI chain are emitted by the key function and licensed as deadstrip-data at their unchanged config/arm9/overlays/ov030/symbols.txt addresses; this entry claims no .data. _ZTV13daObjHmBskt_c's address point 0x02115974 is unchanged, and its 32-slot array ends at 0x021159f4, the next configured symbol. After the sinit fold the entry also claims .bss 0x02115c80..0x02115ca8 for the two resource handles and their destructor-registration nodes.",
     "The factory is `return new daObjHmBskt_c()`, which reproduces the cartridge's fBase_c::operator new(1248) / dBgActor_c constructor / vptr store / dBgCh_Actr construction sequence exactly, and drags in dBgActor_c's D2 helper as compiler-only text with no ROM home.",
     "daObjHmBskt_c::CheckLanding (0x0211124c, formerly func_ov030_0211124c) is a member: the ROM proves the body, the single inbound call from daObjHmBskt_c::Behavior, and that the first argument is the cage. Its one explicit parameter is the dBgCh_Actr Behavior passes (&mWithMeshClsn); the member form is byte-identical.",
     "daObjHmBskt_c_classInit and g_profile_HM_BASKET are reconstructed source-style names: SM64DS proves the RTTI class daObjHmBskt_c, the HM_BASKET registry ID, the descriptor/factory relationship, the 0x4e0 allocation size and the vtable identity; later EAD lineage supplies the spelling prior. The exact original SM64DS spellings are not preserved. Historical alias: UkikiCage_Spawn. Coined C name; it makes no parameter-type claim.",
     "Behavior keeps the four-word volatile stack reservation the pre-promotion shard carried; without it the body is 17 words short of the cartridge's. It costs that one member its no_codegen_trick reading and nothing else, because every hand-written member carries its own @symbol boundary.",
-    "The two destructor variants carry no @symbol marker on purpose: they have no definition text in the TU, and tools/tiers.py scores them through the inline definition in include/daObjHmBskt_c.h.",
+    "The two destructor variants carry no @symbol marker on purpose: they have no definition text in the TU, and tools/tiers.py scores them through the inline definition in include/game/actors/object/ukiki_cage.h.",
     "FOLD 2026-10-10. The handwritten src/unnamed/ov030/__sinit_ov030_0211484c.c initializer folded into this TU as the two typed SharedFilePtr wrapper globals at its end (model file ID 1560, collision file ID 1561). mwcc emits the same 0x6c initializer into .init, the same .ctor word, and the two 0xc destructor-registration nodes the retail .bss map shows; the wrapper ctor/dtor and __register_global_object imports alias onto the retail ARM9 symbols the handwritten file called directly.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to its own stock control. The recorded verification.linkcheck.rom.sha256 is the fleet-canonical US-dump hash every intact entry shares, per #3691.",
     "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (27 sections, 109 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -507,7 +507,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 a deliberately empty inline destructor, so every TU that destroys a Vector3 re-emits it as vague linkage -- here the Vector3 automatic in InitResources (starPos) and the one in CheckLanding pull it in. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by src/_ZN7Vector3D1Ev.cpp; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
+      "reason": "include/base_types.h gives Vector3 a deliberately empty inline destructor, so every TU that destroys a Vector3 re-emits it as vague linkage -- here the Vector3 automatic in InitResources (starPos) and the one in CheckLanding pull it in. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by src/_ZN7Vector3D1Ev.cpp; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
     },
     {
       "symbol": "_ZTI7fBase_c",

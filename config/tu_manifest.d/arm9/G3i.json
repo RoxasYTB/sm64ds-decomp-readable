@@ -1,14 +1,14 @@
 {
   "id": "arm9/G3i",
   "module": "arm9",
-  "source": "src/engine/gx/G3i.c",
-  "promoted_source": "src/engine/gx/G3i.c",
+  "source": "src/lib/nitro/gx/gx_3d_commands.c",
+  "promoted_source": "src/lib/nitro/gx/gx_3d_commands.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "The Nitro SDK's gx_g3_util.c run plus the helper immediately below it: func_02055998 at 0x02055998 through G3i_PerspectiveW_ ending at 0x02055dec. func_02055998 keeps its address name.",
     "GXS::EndLoadOBJExtPltt (0x02055dec) is the neighbour above and belongs to GXS's OBJ-extended-palette loader set. G3X_Init below has no class affinity and stays out.",
-    "No lifecycle or RTTI: the members are C-linkage SDK functions (include/nitro/gx/g3_util.h), so G3i_LookAt_, G3i_PerspectiveW_ and func_02055998 are the whole .text."
+    "No lifecycle or RTTI: the members are C-linkage SDK functions (include/nitro/gx/gx_3d_util.h), so G3i_LookAt_, G3i_PerspectiveW_ and func_02055998 are the whole .text."
   ],
   "sections": [
     {

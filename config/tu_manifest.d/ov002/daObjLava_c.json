@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjLava_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_lava.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_lava.cpp",
+  "source": "src/game/actors/object/popping_lava.cpp",
+  "promoted_source": "src/game/actors/object/popping_lava.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -91,7 +91,7 @@
   ],
   "bss": [],
   "notes": [
-    "Reconstructed by hand from the five legacy one-function sources. The destructor is inline and declared first in include/daObjLava_c.h -- see that header for why; this TU defines every virtual the class has, so it emits the vtable and RTTI, and the factory's vptr store therefore goes through &_ZTV11daObjLava_c[2] rather than the addend-0 symbol."
+    "Reconstructed by hand from the five legacy one-function sources. The destructor is inline and declared first in include/game/actors/object/popping_lava.h -- see that header for why; this TU defines every virtual the class has, so it emits the vtable and RTTI, and the factory's vptr store therefore goes through &_ZTV11daObjLava_c[2] rather than the addend-0 symbol."
   ],
   "compiler_only_output": [
     {

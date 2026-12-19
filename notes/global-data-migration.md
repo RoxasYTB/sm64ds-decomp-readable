@@ -321,11 +321,11 @@ Examples:
 
 | Symbol | Address | Size | File |
 |--------|---------|------|------|
-| [gMapIntroRotating](../config/arm9/overlays/ov002/symbols.txt) | 0x0211114c | 0x04 | `src/ui/hud/d_map.cpp` |
-| [data_ov016_02114d4c](../config/arm9/overlays/ov016/symbols.txt) | 0x02114d4c | 0x0c | `src/game/actors/d_a_moray.cpp` |
-| [data_ov026_02113f4c](../config/arm9/overlays/ov026/symbols.txt) | 0x02113f4c | 0x0c | `src/game/actors/d_a_water_suikomi.cpp` |
-| [data_ov006_02140518](../config/arm9/overlays/ov006/symbols.txt) | 0x02140518 | 0x20 | `src/minigames/d_mg_puff.cpp` (func_ov006_020c8a30) |
-| [data_ov007_02103f98](../config/arm9/overlays/ov007/symbols.txt) | 0x02103f98 | 0x600 | [src/ui/menus/dsmt_message_window.cpp](../src/ui/menus/unit020b797c.cpp) |
+| [gMapIntroRotating](../config/arm9/overlays/ov002/symbols.txt) | 0x0211114c | 0x04 | `src/menu/hud/minimap.cpp` |
+| [data_ov016_02114d4c](../config/arm9/overlays/ov016/symbols.txt) | 0x02114d4c | 0x0c | `src/game/actors/enemy/unagi.cpp` |
+| [data_ov026_02113f4c](../config/arm9/overlays/ov026/symbols.txt) | 0x02113f4c | 0x0c | `src/game/actors/object/water_suction.cpp` |
+| [data_ov006_02140518](../config/arm9/overlays/ov006/symbols.txt) | 0x02140518 | 0x20 | `src/minigame/minigame_puff.cpp` (func_ov006_020c8a30) |
+| [data_ov007_02103f98](../config/arm9/overlays/ov007/symbols.txt) | 0x02103f98 | 0x600 | [src/menu/core/menu_message_window.cpp](../src/ui/menus/unit020b797c.cpp) |
 
 
 Every one is named `data_<module>_<addr>`; **zero** carry a recovered name. So the
@@ -425,7 +425,7 @@ the same wall at 0x020a80e4 and 0x020a81bc). The fix is on the source side:
 spell the access through the outer object (`data_020a8138[i].reply`), so mwcc
 names the outer symbol with a RELA addend that resolves to the same address
 `relocs.txt` records (see `notes/mwccarm-codegen.md`, and the comments in
-`include/nitro/spi/pm.h` and at `UpdateMinimap` in `d_s_stage_methods.cpp`).
+`include/nitro/spi/spi_power.h` and at `UpdateMinimap` in `d_s_stage_methods.cpp`).
 
 **A sweep does not find more of them, and it is worth knowing why.** Measured on
 arm9 (787 `bss` rows, 588 with extent <= 8):
@@ -473,12 +473,12 @@ roughly **430 of the tree's 3,116 disagreements in one cluster**.
 The cause is one line repeated: each leaf defines its own POD triple.
 
 ```c
-/* src/engine/fx/FX_vec.c */
+/* src/lib/nitro/fx/fx_vector.c */
 struct Vec3 { int x, y, z; };
 void AddVec3(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c) { ... }
 ```
 
-`include/types.h` has the shared `Vector3 { Fix12i x, y, z; }` with the same
+`include/base_types.h` has the shared `Vector3 { Fix12i x, y, z; }` with the same
 layout, and the consumer spellings say what the interface should be -- for
 `AddVec3`: 23 files `Vector3 *`, 12 `Vec3 *`, 9 `void *`, 6
 `const Vector3 *`, and three one-offs.
@@ -492,7 +492,7 @@ parameter `Vec3 *` agreed with the old definition and no longer do. Net +56, and
 `--changed` fails. Reverted unmerged; do not re-derive this half on its own.
 
 **What the full campaign costs.** 26 files define a local `struct Vec3`, and the
-hazard is not uniform. `include/types.h` gives `Vector3` a declared destructor
+hazard is not uniform. `include/base_types.h` gives `Vector3` a declared destructor
 *on purpose* -- the ROM runs `__cxa_vec_cleanup` over arrays of it -- so in a
 C++ TU a local POD `Vec3` and `Vector3` are not interchangeable for anything
 but pointers. Splitting the 26 on that:

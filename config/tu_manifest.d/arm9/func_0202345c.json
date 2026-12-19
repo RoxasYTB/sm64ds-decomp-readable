@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0202345c",
   "module": "arm9",
-  "source": "src/system/input/SoftReset.cpp",
-  "promoted_source": "src/system/input/SoftReset.cpp",
+  "source": "src/engine/input/reset_combo.cpp",
+  "promoted_source": "src/engine/input/reset_combo.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -28,21 +28,21 @@
       "symbol": "_Z21AdvanceSoftResetFaderv",
       "address": "0x0202345c",
       "size": "0x3c",
-      "legacy_source": "src/system/input/SoftReset.cpp",
+      "legacy_source": "src/engine/input/reset_combo.cpp",
       "ordinal": 0
     },
     {
       "symbol": "_Z15UpdateSoftResetv",
       "address": "0x02023498",
       "size": "0xac",
-      "legacy_source": "src/system/input/SoftReset.cpp",
+      "legacy_source": "src/engine/input/reset_combo.cpp",
       "ordinal": 1
     },
     {
       "symbol": "ClearSoftReset",
       "address": "0x02023544",
       "size": "0x54",
-      "legacy_source": "src/system/input/SoftReset.cpp",
+      "legacy_source": "src/engine/input/reset_combo.cpp",
       "ordinal": 2
     }
   ],

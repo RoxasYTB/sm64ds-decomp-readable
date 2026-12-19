@@ -4,7 +4,7 @@
     .ctor       start:0x02112bb4 end:0x02112bb8 kind:rodata align:4
     .data       start:0x02112bc0 end:0x02113400 kind:data align:32
     .bss        start:0x02113400 end:0x02113440 kind:bss align:32
-src/game/actors/d_a_obj_ewm_ice_block.cpp:
+src/game/actors/platform/big_moving_ice_block.cpp:
     complete
     .text start:0x021111a0 end:0x021115cc
     .init start:0x02112b48 end:0x02112bb4
@@ -12,7 +12,7 @@ src/game/actors/d_a_obj_ewm_ice_block.cpp:
     .data start:0x02113314 end:0x02113320
     .bss start:0x02113400 end:0x02113440
 
-src/game/stages/d_s_map_ov056.cpp:
+src/game/stage/course/wario_secret_course.cpp:
     complete
     .rodata start:0x021115cc end:0x02112b48
     .data start:0x02112bc0 end:0x02113314

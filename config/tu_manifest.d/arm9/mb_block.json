@@ -1,8 +1,8 @@
 {
   "id": "arm9/mb_block",
   "module": "arm9",
-  "source": "src/engine/mb/mb_block.c",
-  "promoted_source": "src/engine/mb/mb_block.c",
+  "source": "src/lib/nitro/mb/mb_transfer_blocks.c",
+  "promoted_source": "src/lib/nitro/mb/mb_transfer_blocks.c",
   "status": "promoted",
   "production_mode": "text-only",
   "boundary_confidence": "high",

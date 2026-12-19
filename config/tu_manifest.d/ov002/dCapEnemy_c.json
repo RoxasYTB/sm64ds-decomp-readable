@@ -1,8 +1,8 @@
 {
   "id": "ov002/dCapEnemy_c",
   "module": "ov002",
-  "source": "src/runtime/actor/d_cap_enemy.cpp",
-  "promoted_source": "src/runtime/actor/d_cap_enemy.cpp",
+  "source": "src/game/actor/capturable_enemy.cpp",
+  "promoted_source": "src/game/actor/capturable_enemy.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -221,7 +221,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x0200651c",
-      "reason": "The out-of-line destructor emits all three variants, D1 as STB_GLOBAL. The cartridge keeps D1 in arm9 at 0x0200651c, owned by src/runtime/actor/d_cap_enemy_arm9.cpp; this copy matches that body and is discarded so ov002 does not define a second one."
+      "reason": "The out-of-line destructor emits all three variants, D1 as STB_GLOBAL. The cartridge keeps D1 in arm9 at 0x0200651c, owned by src/game/actor/capturable_enemy_main.cpp; this copy matches that body and is discarded so ov002 does not define a second one."
     },
     {
       "symbol": "_ZTI12dEnemyBase_c",

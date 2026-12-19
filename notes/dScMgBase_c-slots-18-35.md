@@ -10,7 +10,7 @@ declared on `dScMgBase_c` together with every descendant override, one slot per 
 their full length; nothing in the family is a prefix any more. What follows is the map
 that got us here, kept because the measurements in it are still the evidence.
 
-`include/dScMgBase_c.h` used to say: *"Slots 18-35 are eighteen further virtuals new at
+`include/minigame/minigame_scene_base.h` used to say: *"Slots 18-35 are eighteen further virtuals new at
 this class; their signatures are not reconstructed yet, so they stay undeclared."*
 
 That single sentence was what capped every minigame class's emitted vtable. mwcc emits a
@@ -87,7 +87,7 @@ Fourteen of the eighteen carry a `recovered name:` comment in the legacy source,
 this is far less speculative than the header's wording suggests. Slot 18 has a name
 too, from a different direction — see the next section. The three still unnamed (33,
 34, 35) take the tree's established `Virtual<hex offset>` convention
-(`include/fBase_c.h:143` — `Virtual34`, `Virtual38`).
+(`include/game/framework/process_root.h:143` — `Virtual34`, `Virtual38`).
 
 \*\* The shape column records what the *legacy free function* looks like — except for
 slot 18, which is now **measured** rather than read off the legacy shape:
@@ -98,7 +98,7 @@ slot 18, which is now **measured** rather than read off the legacy shape:
   a garbage register by coincidence. The *base's* body ignores it, and that proves
   nothing either way: an unused argument is simply never read. Only an override that
   actually reads a parameter is evidence, and it gives a **lower** bound.
-  `include/dActor_c.h:131` declares it with no parameter and is therefore **wrong for
+  `include/game/actor/game_actor.h:131` declares it with no parameter and is therefore **wrong for
   this branch** — a naming hint, never a signature authority.
 - **Return type is `int`, not `void`.** `dScMgCoin_c::StartRound` is a real *member*
   definition ending `return 0;`; declaring `void` would have changed its bytes. The
@@ -116,7 +116,7 @@ source is really `this`; it becomes implicit when the free function turns into a
 
 Two independent sources agree, and neither of them is this table:
 
-1. **`include/dActor_c.h:131`** declares `virtual int OnYoshiTryEat(); /* slot 18 */`,
+1. **`include/game/actor/game_actor.h:131`** declares `virtual int OnYoshiTryEat(); /* slot 18 */`,
    and a dozen further headers repeat the declaration at the same index — daPgBby_c,
    daObjFire_c, BobOmb, daBook_c, Coin, daObjBlockS_c, CrazedCrate, `daDossyCap_c`, `daEyBm_c`,
    `daKpFr_c`, `daKrb_c`, `daKrpa_c`, `daObjMarioCap_c`, `daTrs_c`. `dActor_c` sits on
@@ -141,7 +141,7 @@ Watch the address point when reproducing this. A `_ZTV*` address in `symbols.txt
 Adding `objisolate.VTABLE_PREAMBLE` (8) on top shifts every reading by two slots and
 makes the destructor pair look like slots 18 and 19.
 
-## The signature template for slots 18-30: `include/dActor_c.h:120-151`
+## The signature template for slots 18-30: `include/game/actor/game_actor.h:120-151`
 
 `dActor_c`'s new-slot block is on the other branch but at **identical indices**, and
 all thirteen names 18..30 agree with the `recovered name:` comments on this class's own
@@ -200,7 +200,7 @@ Slot 31 is recorded here as `Virtual7C`, the spelling `fBase_c` already uses for
 `Virtual34`/`Virtual38` and the one slots 33-35 carry below.
 
 **Slot 32 turned out to be the same defect one fork further out**, and it shipped as
-`Virtual80`. `AfterClsn` IS a real ROM name -- `include/PathLift.h:58` declares it and
+`Virtual80`. `AfterClsn` IS a real ROM name -- `include/game/actor/path_platform.h:58` declares it and
 `_ZN16dPathLiftActor_c9AfterClsnEi` is a genuine mangled symbol -- but
 `dPathLiftActor_c` derives from `dBgActor_c`, which derives from `dActor_c`:
 
@@ -325,7 +325,7 @@ base declaration and the [ov004](../config/arm9/overlays/ov004/symbols.txt) base
 | 35 | `Virtual8C` | 0x020ad660 | 1 - **DONE**, 2 declarations; the LAST slot of the range, the smallest, and the best-evidenced -- 13 dispatch sites across four leaf classes, all 13 of which consume the return with `cmp r0,#0` |
 
 **Where the base bodies for slots 31, 32 and 33 live.** They (0x020b2880, 0x020b27f4, 0x020b265c) are
-members of the promoted dScMgBase_c TU, `src/minigames/d_s_mg_base.cpp`
+members of the promoted dScMgBase_c TU, `src/minigame/minigame_scene_base.cpp`
 ([config/tu_manifest.d/ov004/dScMgBase_c.json](../config/tu_manifest.d/ov004/dScMgBase_c.json)).
 They were folded in with the rest of the unit above Mg_DrawNumberRotated once that function
 byte-matched, so the TU now covers the whole ov004 unit 0x020ad660..0x020b2c58. The

@@ -1,8 +1,8 @@
 {
   "id": "arm9/SND_Alarm",
   "module": "arm9",
-  "source": "src/engine/snd/SND_Alarm.cpp",
-  "promoted_source": "src/engine/snd/SND_Alarm.cpp",
+  "source": "src/lib/nitro/snd/snd_alarms.cpp",
+  "promoted_source": "src/lib/nitro/snd/snd_alarms.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

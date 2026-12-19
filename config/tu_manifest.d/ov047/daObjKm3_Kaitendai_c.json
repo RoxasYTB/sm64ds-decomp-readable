@@ -1,8 +1,8 @@
 {
   "id": "ov047/daObjKm3_Kaitendai_c",
   "module": "ov047",
-  "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+  "source": "src/game/actors/platform/sky_rotating_platform.cpp",
+  "promoted_source": "src/game/actors/platform/sky_rotating_platform.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
@@ -658,7 +658,7 @@
       "source": "0x021119c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+      "symbol": "__sinit_sky_rotating_platform.cpp",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02111748"
@@ -1935,7 +1935,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+      "symbol": "__sinit_sky_rotating_platform.cpp",
       "address": "0x02111748",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -1944,7 +1944,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_km3_kaitendai.cpp",
+      "symbol": ".p__sinit_sky_rotating_platform.cpp",
       "address": "0x021119c8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1965,13 +1965,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+      "symbol": "__sinit_sky_rotating_platform.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Retained prior enrollment policy promotes this compiler-local lifecycle symbol to its configured global identity at the same exact address. This is not a claim that DSD cannot represent local symbols; changing the established binding policy is outside this data slice."
     },
     {
-      "symbol": ".p__sinit_d_a_obj_km3_kaitendai.cpp",
+      "symbol": ".p__sinit_sky_rotating_platform.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Retained prior enrollment policy promotes this compiler-local lifecycle symbol to its configured global identity at the same exact address. This is not a claim that DSD cannot represent local symbols; changing the established binding policy is outside this data slice."

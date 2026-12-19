@@ -22,8 +22,8 @@ sDesertLandArea0TexAnimMaterials kind:data(any) addr:0x021118f4
 sTorTexAnimTranslations kind:data(any) addr:0x02111948
 sDesertLandArea0TexAnimRotations kind:data(any) addr:0x021119e8
 sDesertLandArea0TexAnimTranslations kind:data(any) addr:0x02111cbc
-__sinit_d_a_obj_dl_pyramid.cpp kind:function(arm,size=0x6c) addr:0x02112808
-.p__sinit_d_a_obj_dl_pyramid.cpp kind:data(word) addr:0x02112874
+__sinit_pyramid_top.cpp kind:function(arm,size=0x6c) addr:0x02112808
+.p__sinit_pyramid_top.cpp kind:data(word) addr:0x02112874
 sDesertLandMinimapTiles kind:data(any) addr:0x02112880
 sDesertLandStarCamera kind:data(any) addr:0x02112884
 sDesertLandObjTable kind:data(any) addr:0x02112888

@@ -1,8 +1,8 @@
 {
   "id": "arm9/SND_Interface",
   "module": "arm9",
-  "source": "src/engine/snd/SND_Interface.cpp",
-  "promoted_source": "src/engine/snd/SND_Interface.cpp",
+  "source": "src/lib/nitro/snd/snd_api.cpp",
+  "promoted_source": "src/lib/nitro/snd/snd_api.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

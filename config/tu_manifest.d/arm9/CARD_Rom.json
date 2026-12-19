@@ -1,8 +1,8 @@
 {
   "id": "arm9/CARD_Rom",
   "module": "arm9",
-  "source": "src/engine/card/CARD_Rom.c",
-  "promoted_source": "src/engine/card/CARD_Rom.c",
+  "source": "src/lib/nitro/card/card_rom_read.c",
+  "promoted_source": "src/lib/nitro/card/card_rom_read.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -26,77 +26,77 @@
       "symbol": "CARD_Init",
       "address": "0x02060890",
       "size": "0x7c",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 0
     },
     {
       "symbol": "CARD_WaitRomAsync",
       "address": "0x0206090c",
       "size": "0xc",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 1
     },
     {
       "symbol": "CARDi_ReadRom",
       "address": "0x02060918",
       "size": "0x118",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 2
     },
     {
       "symbol": "CARDi_ReadRomSyncCore",
       "address": "0x02060a30",
       "size": "0x34",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 3
     },
     {
       "symbol": "CARDi_ReadCard",
       "address": "0x02060a64",
       "size": "0x100",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 4
     },
     {
       "symbol": "CARDi_TryReadCardDma",
       "address": "0x02060b64",
       "size": "0x148",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 5
     },
     {
       "symbol": "CARDi_OnReadCard",
       "address": "0x02060cac",
       "size": "0x70",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 6
     },
     {
       "symbol": "CARDi_SetCardDma",
       "address": "0x02060d1c",
       "size": "0x7c",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 7
     },
     {
       "symbol": "CARDi_SetRomOp",
       "address": "0x02060d98",
       "size": "0xa0",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 8
     },
     {
       "symbol": "CARDi_ReadEnd",
       "address": "0x02060e38",
       "size": "0x84",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 9
     },
     {
       "symbol": "CARDi_ReadFromCache",
       "address": "0x02060ebc",
       "size": "0xa4",
-      "legacy_source": "src/engine/card/CARD_Rom.c",
+      "legacy_source": "src/lib/nitro/card/card_rom_read.c",
       "ordinal": 10
     }
   ],

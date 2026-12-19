@@ -1,8 +1,8 @@
 {
   "id": "arm9/spl_emit",
   "module": "arm9",
-  "source": "src/engine/particle/spl_emit.c",
-  "promoted_source": "src/engine/particle/spl_emit.c",
+  "source": "src/lib/nnsys/spl/spl_emission.c",
+  "promoted_source": "src/lib/nnsys/spl/spl_emission.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

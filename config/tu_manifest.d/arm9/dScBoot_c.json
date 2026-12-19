@@ -1,8 +1,8 @@
 {
   "id": "arm9/dScBoot_c",
   "module": "arm9",
-  "source": "src/game/stages/d_s_boot_methods.cpp",
-  "promoted_source": "src/game/stages/d_s_boot_methods.cpp",
+  "source": "src/boot/boot_scene_steps.cpp",
+  "promoted_source": "src/boot/boot_scene_steps.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -56,8 +56,8 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
-    "func_02005348 IS CONVERTED to dScBoot_c::func_02005348() (declared in include/dScBoot_c.h). symbols.txt row 33 moves to the mangled spelling in the same edit; decl_common.h loses its `extern void func_02005348(void*)` -- no file outside this TU referenced it. Member-ness evidence: its only caller is Behavior, always passing `this`, and the body reads mSelectedButton (0x53) and mButtonFlashTimer (0x54).",
-    "Mangled-call deslops in Behavior: _ZN8dScene_c14StartSceneFadeEjjt -> the inherited static StartSceneFade; _ZN7Message21DisplaySaveStatusTextEt -> Message::DisplaySaveStatusText (include/Message.h); _ZN8SaveData16EraseAllSaveDataEv -> SaveData::EraseAllSaveData (include/SaveData.h). The data_0208ee44 declaration is unified at `int` (the InitResources shard had `char` and wrote it through a cast).",
+    "func_02005348 IS CONVERTED to dScBoot_c::func_02005348() (declared in include/boot/boot_scene.h). symbols.txt row 33 moves to the mangled spelling in the same edit; decl_common.h loses its `extern void func_02005348(void*)` -- no file outside this TU referenced it. Member-ness evidence: its only caller is Behavior, always passing `this`, and the body reads mSelectedButton (0x53) and mButtonFlashTimer (0x54).",
+    "Mangled-call deslops in Behavior: _ZN8dScene_c14StartSceneFadeEjjt -> the inherited static StartSceneFade; _ZN7Message21DisplaySaveStatusTextEt -> Message::DisplaySaveStatusText (include/menu/message/message_screen.h); _ZN8SaveData16EraseAllSaveDataEv -> SaveData::EraseAllSaveData (include/engine/save/save_file.h). The data_0208ee44 declaration is unified at `int` (the InitResources shard had `char` and wrote it through a cast).",
     "#pragma opt_common_subs off is file-global last-wins. Behavior needs it (countdown read-modify-writes); UpdateButtonPalettes and InitResources were each measured to still match under it, so it costs nothing.",
     "This TU defines no out-of-line key function and so emits no vtable group: ~dScBoot_c is defined in the registration TU (arm9/dScBoot_c_classInit). compiler_only_output is therefore empty.",
     "absorb/dScBoot_c absorbs the lead camera-backup helper as a real member call (dCamera_c.h) plus the dCamera_c::SetMode member call (formerly the decl_common.h func_0200cb58); it verifies byte-identical in place (prepush_linkcheck carries the proof; the banked verify round predates the absorb)."

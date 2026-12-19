@@ -58,7 +58,7 @@
       "address": "0x02132d6c",
       "name": "~daDsnBase_c (D1)",
       "size": "0x54",
-      "note": "body defined INLINE in include/daDsnBase_c.h so that both descendants inline it; this out-of-line copy exists only because the vtable is emitted here. Empty but not inert -- it tears down mShadowModel (+0x338) then mTextureSequence (+0x324) in reverse declaration order, then the dBgActor_c base step."
+      "note": "body defined INLINE in include/game/actors/enemy/thwomp_base.h so that both descendants inline it; this out-of-line copy exists only because the vtable is emitted here. Empty but not inert -- it tears down mShadowModel (+0x338) then mTextureSequence (+0x324) in reverse declaration order, then the dBgActor_c base step."
     },
     {
       "slot": 17,
@@ -119,7 +119,7 @@
       "direct word-by-word read of extracted/dsd/arm9_overlays/ov091.bin at the vtable",
       "config/arm9/symbols.txt, config/arm9/overlays/{ov002,ov025,ov091}/symbols.txt",
       "config/arm9/overlays/ov091/relocs.txt",
-      "include/daDsnBase_c.h (pre-existing, and its claims were re-proved here rather than imported)"
+      "include/game/actors/enemy/thwomp_base.h (pre-existing, and its claims were re-proved here rather than imported)"
     ]
   }
 }

@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0201a054",
   "module": "arm9",
-  "source": "src/system/boot/InitGame.cpp",
-  "promoted_source": "src/system/boot/InitGame.cpp",
+  "source": "src/boot/game_setup.cpp",
+  "promoted_source": "src/boot/game_setup.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -26,7 +26,7 @@
       "symbol": "_Z8InitGamev",
       "address": "0x0201a054",
       "size": "0x168",
-      "legacy_source": "src/system/boot/InitGame.cpp",
+      "legacy_source": "src/boot/game_setup.cpp",
       "ordinal": 0
     }
   ],

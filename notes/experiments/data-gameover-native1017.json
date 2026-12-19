@@ -30,7 +30,7 @@
   ],
   "input_files": [
     {
-      "path": "src/game/stages/d_s_game_over.cpp",
+      "path": "src/game/scene/game_over_scene.cpp",
       "sha256": "2e018ec88d26099d35423f0383f9b1197fbd4c956d660941c98f3131f2d537ef"
     },
     {
@@ -622,7 +622,7 @@
       "id": "GAMEOVER-2711-01",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/game/stages/d_s_game_over.cpp and config/tu_manifest.d/ov003/dScGameOver_c.json",
+      "location": "src/game/scene/game_over_scene.cpp and config/tu_manifest.d/ov003/dScGameOver_c.json",
       "summary": "Historical free-helper description superseded by existing native methods.",
       "reason": "Pinned e8dc126 input already implements both address-named helpers as real dScGameOver_c methods. This slice preserves them and labels the old manifest statement historical; it does not claim a new method reconstruction."
     },
@@ -630,7 +630,7 @@
       "id": "GAMEOVER-SOURCE-FORM-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/stages/d_s_game_over.cpp:func_ov003_020b060c and OAM Render bridge",
+      "location": "src/game/scene/game_over_scene.cpp:func_ov003_020b060c and OAM Render bridge",
       "summary": "Known body/addressing, pragma and Fix12 source-form limitations remain.",
       "reason": "The existing measured codegen floors are retained without reopening search; new data declarations preserve every function and relocation. No claim of complete original source recovery.",
       "issue": "#4037",
@@ -640,7 +640,7 @@
       "id": "GAMEOVER-INITIAL-X-NAME-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "include/decl_common.h and data_ov003_020b1764",
+      "location": "include/game/game_decls.h and data_ov003_020b1764",
       "summary": "Initial glyph-X table retains its address-derived shared declaration.",
       "reason": "Actual s16[8] type and contents are recovered; the shared header is reserved by another task, so this continuation defines the compatible existing symbol and describes its meaning locally.",
       "issue": "#4037",

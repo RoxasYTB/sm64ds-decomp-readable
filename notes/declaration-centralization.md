@@ -75,7 +75,7 @@ Instead of each file writing its own declaration, one **generated** header state
 fact once, and files include it:
 
 ```c
-/* include/decl_Actor.h -- generated; do not edit */
+/* include/game/actor/actor_decls.h -- generated; do not edit */
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -72,7 +72,7 @@
     "temporary_names": "All corresponding compiler temporary names unchanged; no rename/binding rewrite edits.",
     "base_object_sha256": "e6059e84892823f40912d75911ac39723f3a914dfe864df10f6b4f0a75305d3b",
     "candidate_object_sha256": "487335e4f8f211f84cf5916d89765eb372cd102039123e6b0623b519b1072d16",
-    "source_header": "include/daGmch_c.h and include/SpawnInfo.h unchanged; sole daGmch_c.h consumer is this source."
+    "source_header": "include/game/actors/enemy/moneybag.h and include/game/actor/spawn_params.h unchanged; sole daGmch_c.h consumer is this source."
   },
   "verification": {
     "standalone": "37/37 bytes, destinations and order pass; existing initializer classification refusal remains:1 unlicensed,0 policy errors. Whole-TU scratch verifies all five licensed ranges separately.",
@@ -301,7 +301,7 @@
       "id": "queue-audit-residue-miscited-as-preexisting",
       "kind": "provenance",
       "location": "notes/agents/handoffs/issue-2411-humanizer-2.md, the queue-rows bullet",
-      "reason": "Fixed as a retraction, not a rewording. The retracted sentence about the rows not being this branch to move no longer greps anywhere in the tree. The replacement explicitly says the earlier revision was wrong for three of the five, separates the true premise (the stated cells are unchanged from main) from the false conclusion, and states the rows were stale precisely because this branch edits moved the files they measure and are now refreshed. I reproduced its two load-bearing numbers independently: at base bdcb1df7d3d071ab46d79e6538fec176efa78780 exactly 2 rows disagree and at the candidate the fix leaves 0, and by running --write at a restored base control I confirmed the two are exactly ChiefChilly and daPly_c. I also confirmed the pre-existing attribution to main 9b8cb8add by measurement: that commit moved src/_ZN11ChiefChillyD1Ev.cpp from 22 to 23 lines and src/_ZN7daPly_cD1Ev.cpp from 35 to 36, the +1 seen in each row. One imprecision remains and is disclosed rather than passed over: the bullet attributes that staleness to edits to include/ChiefChilly.h and include/daPly_c.h, whereas total_lines is summed over src/ files only, so the cells actually moved on the two D1Ev.cpp sources; 9b8cb8add did edit both the headers and those sources, so the statement is true as written and the commit attribution and direction of responsibility are correct, but the named mechanism is the wrong half of the commit. The merge-ordering correction in the same section is factually right: git log shows 587f156e3 has parents 6bf546d78 and c52f63ca5 and it is the oldest of the repair branch own commits, so the merge did precede every repair.",
+      "reason": "Fixed as a retraction, not a rewording. The retracted sentence about the rows not being this branch to move no longer greps anywhere in the tree. The replacement explicitly says the earlier revision was wrong for three of the five, separates the true premise (the stated cells are unchanged from main) from the false conclusion, and states the rows were stale precisely because this branch edits moved the files they measure and are now refreshed. I reproduced its two load-bearing numbers independently: at base bdcb1df7d3d071ab46d79e6538fec176efa78780 exactly 2 rows disagree and at the candidate the fix leaves 0, and by running --write at a restored base control I confirmed the two are exactly ChiefChilly and daPly_c. I also confirmed the pre-existing attribution to main 9b8cb8add by measurement: that commit moved src/_ZN11ChiefChillyD1Ev.cpp from 22 to 23 lines and src/_ZN7daPly_cD1Ev.cpp from 35 to 36, the +1 seen in each row. One imprecision remains and is disclosed rather than passed over: the bullet attributes that staleness to edits to include/ChiefChilly.h and include/game/player/player_actor.h, whereas total_lines is summed over src/ files only, so the cells actually moved on the two D1Ev.cpp sources; 9b8cb8add did edit both the headers and those sources, so the statement is true as written and the commit attribution and direction of responsibility are correct, but the named mechanism is the wrong half of the commit. The merge-ordering correction in the same section is factually right: git log shows 587f156e3 has parents 6bf546d78 and c52f63ca5 and it is the oldest of the repair branch own commits, so the merge did precede every repair.",
       "summary": "The handoff reported all five remaining disagreeing rows as inherited from main and therefore not this branch to move; measured at main only two of the five disagree there, and the other three were this branch own doing."
     },
     {
@@ -359,7 +359,7 @@
       "disposition": "fixed",
       "id": "RCV2908-04",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "location": "src/minigame/mushroom_roulette.cpp and owned lifecycle handoff",
       "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
       "summary": "Source completion and ABI comments are accurate."
     },
@@ -407,7 +407,7 @@
       "disposition": "fixed",
       "id": "RCV-SHADOW-01",
       "kind": "correctness",
-      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/game/game_decls.h",
       "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
       "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
     },
@@ -462,7 +462,7 @@
       "disposition": "fixed",
       "id": "GMCH-LOCAL-VECTOR-OBJECTS-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_gmch.cpp: CheckPlayerContact, ApplySlopeToVertSpeed, EnterState7",
+      "location": "src/game/actors/enemy/moneybag.cpp: CheckPlayerContact, ApplySlopeToVertSpeed, EnterState7",
       "reason": "Replaced hurtPos, floorNormal, wallNormal and rayStart; removed Vec3_26e28 and three local reference puns. Actual C++98 local construction/destruction lifetimes now apply. Fresh full ordinary38-function strict proof and complete graphs preserve output. This does not establish original grouping or actor scalar-field lifetimes.",
       "summary": "Four local fake vector-storage objects are genuine existing Vector3 objects."
     },
@@ -470,15 +470,15 @@
       "disposition": "fixed",
       "id": "GMCH-HURT-API-CONTRACT-01",
       "kind": "correctness",
-      "location": "src/game/actors/d_a_gmch.cpp: local Hurt declaration and CheckPlayerContact",
-      "reason": "Uses int(daPly_c*,void*,u32,int,u8,u8,u8) in the existing extern-C block, matching src/game/player/d_a_ply_methods.cpp. Existing call flags1/0/1 and discarded result unchanged; complete caller/object bytes and typed destinations preserved. No native Fix12 API or unique original signature claim.",
+      "location": "src/game/actors/enemy/moneybag.cpp: local Hurt declaration and CheckPlayerContact",
+      "reason": "Uses int(daPly_c*,void*,u32,int,u8,u8,u8) in the existing extern-C block, matching src/game/player/player_states.cpp. Existing call flags1/0/1 and discarded result unchanged; complete caller/object bytes and typed destinations preserved. No native Fix12 API or unique original signature claim.",
       "summary": "Local Hurt return/receiver/flag-width declaration now agrees with the actual existing definition."
     },
     {
       "disposition": "fixed",
       "id": "GMCH-SLOPE-RETURN-CONTRACT-01",
       "kind": "correctness",
-      "location": "include/daGmch_c.h and daGmch_c::ApplySlopeToVertSpeed",
+      "location": "include/game/actors/enemy/moneybag.h and daGmch_c::ApplySlopeToVertSpeed",
       "reason": "Header and definition both use void; all three local callers discard the result. Astra suggested/measured a private void diagnostic; this producer independently implemented and freshly proved the actual production correction. Exact mangled name, class layout and complete caller/object bytes remain unchanged. Mangling does not recover an original return type.",
       "summary": "The method has a proper void contract instead of falling through a value-returning function."
     },
@@ -526,7 +526,7 @@
       "id": "GMCH-NATIVE-METADATA-1018",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_gmch.cpp and ov081 metadata ownership",
+      "location": "src/game/actors/enemy/moneybag.cpp and ov081 metadata ownership",
       "summary": "The native184-byte leaf metadata group is supplied by the compiled TU.",
       "reason": "Typed SpawnInfo uses the existing shared contract; native compiler name/RTTI/complete132-byte vtable and all36 new destinations match retail. Delinks, whole-TU scratch,35 actual providers and full-ROM proof establish production ownership."
     },
@@ -534,7 +534,7 @@
       "id": "GMCH-RECONSTRUCTION-CONSTRAINTS-1018",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/actors/d_a_gmch.cpp inherited class/lifecycle representation",
+      "location": "src/game/actors/enemy/moneybag.cpp inherited class/lifecycle representation",
       "summary": "Existing include-order, Fix12, raw state, model-cache and initializer constraints remain partial reconstruction.",
       "reason": "This slice preserves every prior definition and relocation. common.h first is load-bearing; Fix12 bridges, packed state/position views and local cache contracts remain. The local file-handle wrappers still expose their first packed word as s32 fileId; this slice does not recover its narrower ID/reference-count fields. EnterState1 still converts its void-return member pointer to int-return StatePmf; its historical signature is not recovered here. GmchDrawReg still supplies the one-slot constructor sentinel. No claim these are repaired or uniquely compiler-required by this metadata slice.",
       "issue": "#4066",
@@ -545,7 +545,7 @@
       "id": "GMCH-ANIMATION-LIST-CONTRACT-1018",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "ov081:0x021280d8..0x021280e8 and include/decl_common.h",
+      "location": "ov081:0x021280d8..0x021280e8 and include/game/game_decls.h",
       "summary": "The16-byte animation pointer list remains ROM-owned.",
       "reason": "Consumers establish four entries and their handle destinations, but the existing shared void*[4] declaration needs an owned agreement change before introducing a typed const handle array. This group does not hide or override that declaration.",
       "issue": "#4066",

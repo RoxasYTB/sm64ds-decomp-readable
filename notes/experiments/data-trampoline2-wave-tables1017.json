@@ -593,7 +593,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-01",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:250,702,793",
+      "location": "src/minigame/trampoline_terror.cpp:250,702,793",
       "reason": "Both active callers use the actual void(void) ov006 definitions. Configured overlay(6) calls at 0x02123bfc/0x02123c00 and fresh strict relocated proof retain the already-correct numeric targets; this is not a claimed WRONG-DEST repair.",
       "summary": "Counterfeit returned daPly_c and wrong ov006 helper prototype removed."
     },
@@ -601,7 +601,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-02",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:539",
+      "location": "src/minigame/trampoline_terror.cpp:539",
       "reason": "Existing real class declaration and ROM vtable slot 18 at 0x0213fcc4 agree; complete 42-function and intact vtable proof passes.",
       "summary": "Artificial 19-slot Base receiver replaced with genuine OnYoshiTryEat(-1) dispatch."
     },
@@ -609,7 +609,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-03",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:385",
+      "location": "src/minigame/trampoline_terror.cpp:385",
       "reason": "src/_Z14ApproachLinearRiii.cpp explicitly returns int on every exit; the Behavior caller discards the value and remains strict VERIFIED.",
       "summary": "ApproachLinear declaration agrees with the real int return contract."
     },
@@ -617,7 +617,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-04",
       "kind": "provenance",
-      "location": "include/dScMgTrampoline2_c.h:18; src/minigames/d_s_mg_trampoline2.cpp:63,1105; config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:12,1209",
+      "location": "include/minigame/trampoline_terror.h:18; src/minigame/trampoline_terror.cpp:63,1105; config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:12,1209",
       "reason": "Full header/TU/manifest read confirms live six-word tail and five existing state records; current prose separates structural evidence and reconstructed spellings from original source names. Historical generator/partition attempts are labeled as historical. Layout, enrollment, bindings and intact policy are unchanged.",
       "summary": "Current live storage, recovered state bodies, callback/name inference, vtable-emission, pragma and adjacent-class claims corrected."
     },
@@ -626,7 +626,7 @@
       "id": "TRAMP2-05",
       "issue": "#2497",
       "kind": "reconstruction",
-      "location": "include/dScMgTrampoline2_c.h:58; src/minigames/d_s_mg_trampoline2.cpp:359,803,839,1145",
+      "location": "include/minigame/trampoline_terror.h:58; src/minigame/trampoline_terror.cpp:359,803,839,1145",
       "owner": "codex-humanizer-integrator-20260908",
       "reason": "Current PMF receiver already uses the real class, but raw records, double/union copies and w1 conditional scaffolding remain. The unknown 0x7acc word does not prevent typing observed 0x7ac4/0x7ac8 or the six tail words. This is an owned next slice, not a tested compiler ceiling.",
       "summary": "Typed state fields/PMF records, five state method conversions and live scalar fields remain unreconstructed."
@@ -636,7 +636,7 @@
       "id": "TRAMP2-06",
       "issue": "#2497",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:86,96,406,1136,1686; include/dScMgTrampoline2_c.h:44",
+      "location": "src/minigame/trampoline_terror.cpp:86,96,406,1136,1686; include/minigame/trampoline_terror.h:44",
       "owner": "codex-humanizer-integrator-20260908",
       "reason": "The real Model::Render slot 5 and SharedFilePtr::Release interfaces exist; no local compiler-barrier claim justifies treating the fake six-slot receiver or replacement class as final. Manual construction and six reverse cleanup calls preserve observed ownership but do not establish original component types. The address-sharing daPly_c-like constructor alias remains a free bridge, not a claim of daPly_c membership.",
       "summary": "Model/SharedFilePtr, base/Particle bridges, raw components and manual array lifecycle remain partial reconstruction."
@@ -657,7 +657,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-01",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:250,702,793",
+      "location": "src/minigame/trampoline_terror.cpp:250,702,793",
       "reason": "Both active callers use the actual void(void) ov006 definitions. Configured overlay(6) calls at 0x02123bfc/0x02123c00 and fresh strict relocated proof retain the already-correct numeric targets; this is not a claimed WRONG-DEST repair.",
       "summary": "Counterfeit returned daPly_c and wrong ov006 helper prototype removed."
     },
@@ -665,7 +665,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-02",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:539",
+      "location": "src/minigame/trampoline_terror.cpp:539",
       "reason": "Existing real class declaration and ROM vtable slot 18 at 0x0213fcc4 agree; complete 42-function and intact vtable proof passes.",
       "summary": "Artificial 19-slot Base receiver replaced with genuine OnYoshiTryEat(-1) dispatch."
     },
@@ -673,7 +673,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-03",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:385",
+      "location": "src/minigame/trampoline_terror.cpp:385",
       "reason": "src/_Z14ApproachLinearRiii.cpp explicitly returns int on every exit; the Behavior caller discards the value and remains strict VERIFIED.",
       "summary": "ApproachLinear declaration agrees with the real int return contract."
     },
@@ -681,7 +681,7 @@
       "disposition": "fixed",
       "id": "TRAMP2-04",
       "kind": "provenance",
-      "location": "include/dScMgTrampoline2_c.h:18; src/minigames/d_s_mg_trampoline2.cpp:63,1105; config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:12,1209",
+      "location": "include/minigame/trampoline_terror.h:18; src/minigame/trampoline_terror.cpp:63,1105; config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:12,1209",
       "reason": "Full header/TU/manifest read confirms live six-word tail and five existing state records; current prose separates structural evidence and reconstructed spellings from original source names. Historical generator/partition attempts are labeled as historical. Layout, enrollment, bindings and intact policy are unchanged.",
       "summary": "Current live storage, recovered state bodies, callback/name inference, vtable-emission, pragma and adjacent-class claims corrected."
     },
@@ -690,7 +690,7 @@
       "id": "TRAMP2-05",
       "issue": "#4058",
       "kind": "reconstruction",
-      "location": "include/dScMgTrampoline2_c.h:67; src/minigames/d_s_mg_trampoline2.cpp:504,559,662,689",
+      "location": "include/minigame/trampoline_terror.h:67; src/minigame/trampoline_terror.cpp:504,559,662,689",
       "owner": "codex-trampoline2-wave-tables1017",
       "reason": "The predecessor wording is retained in historical_findings. At the tested base, five state bodies are already real methods and mParticleID, mRamp and six tail words are typed fields. Current debt is mState[2], P2/S2/double-union copies, w1 conditional scaffolding and remaining StatePlay raw accesses. This data slice preserves them and does not reopen prior matching searches.",
       "summary": "Raw state records/copies, conditional PMF scaffolding and remaining raw field accesses are partial reconstruction."
@@ -700,7 +700,7 @@
       "id": "TRAMP2-06",
       "issue": "#4058",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:86,96,406,1136,1686; include/dScMgTrampoline2_c.h:44",
+      "location": "src/minigame/trampoline_terror.cpp:86,96,406,1136,1686; include/minigame/trampoline_terror.h:44",
       "owner": "codex-trampoline2-wave-tables1017",
       "reason": "The real Model::Render slot 5 and SharedFilePtr::Release interfaces exist; no local compiler-barrier claim justifies treating the fake six-slot receiver or replacement class as final. Manual construction and six reverse cleanup calls preserve observed ownership but do not establish original component types. The address-sharing daPly_c-like constructor alias remains a free bridge, not a claim of daPly_c membership. Historical issue2497 and predecessor ownership are preserved in historical_findings; issue4058 continues this partial reconstruction.",
       "summary": "Model/SharedFilePtr, base/Particle bridges, raw components and manual array lifecycle remain partial reconstruction."
@@ -719,7 +719,7 @@
       "id": "TRAMP2-DATA-01",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:112,1386; config/arm9/overlays/ov006/delinks.txt",
+      "location": "src/minigame/trampoline_terror.cpp:112,1386; config/arm9/overlays/ov006/delinks.txt",
       "summary": "Scripted wave data, position tables, brush palette and spinner colors now have native source definitions and complete 700-byte ownership.",
       "reason": "Six typed20-byte records contain24 native pointers; consumer bounds establish used positions/angles/item/motion counts. Complete actual native object/range proof and normal production provider checks separately establish compiler storage."
     },
@@ -735,7 +735,7 @@
       "id": "TRAMP2-DATA-03",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/minigames/d_s_mg_trampoline2.cpp:1386",
+      "location": "src/minigame/trampoline_terror.cpp:1386",
       "summary": "Reconstructed data identifiers and consumed array lengths do not recover original declaration spelling or grouping.",
       "reason": "Arrays use demonstrated2/3/5 counts and11 random positions. Fifteen2-byte gaps follow the pinned linkers ALIGNALL(4) policy without invented padding objects/attributes. Exact bytes do not prove that the historical source used these same bounds or separate declarations, nor the complete historical TU boundary.",
       "issue": "#4058",

@@ -1,15 +1,15 @@
 {
   "id": "ov002/daYegg_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_yegg.cpp",
-  "promoted_source": "src/game/actors/d_a_yegg.cpp",
+  "source": "src/game/actors/item/yoshi_egg.cpp",
+  "promoted_source": "src/game/actors/item/yoshi_egg.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "contiguous linker run: 0x20ec56c..0x20ee3d8, 32 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. src/game/actors/d_a_warpkun.cpp ends exactly at 0x020ec56c below it.",
+    "contiguous linker run: 0x20ec56c..0x20ee3d8, 32 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. src/game/actors/trigger/warp_point.cpp ends exactly at 0x020ec56c below it.",
     "class label(s): daYegg_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "classInit tail fold: daYegg_c_classInit (0x020ee3d8..0x020ee42c) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x020ec56c..0x020ee42c, bounded above by src/runtime/actor/d_bg_actor.cpp, which starts exactly at 0x020ee42c."
+    "classInit tail fold: daYegg_c_classInit (0x020ee3d8..0x020ee42c) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x020ec56c..0x020ee42c, bounded above by src/game/actor/terrain_actor.cpp, which starts exactly at 0x020ee42c."
   ],
   "sections": [
     {
@@ -362,7 +362,7 @@
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
-      "reason": "include/types.h defines Vector3::~Vector3() inline and empty. Several helpers take Vector3 locals, so this TU emits that four-byte body once as vague linkage. The cartridge's copy is arm9:0x020072c0 (src/_ZN7Vector3D1Ev.cpp); this object is not its home.",
+      "reason": "include/base_types.h defines Vector3::~Vector3() inline and empty. Several helpers take Vector3 locals, so this TU emits that four-byte body once as vague linkage. The cartridge's copy is arm9:0x020072c0 (src/_ZN7Vector3D1Ev.cpp); this object is not its home.",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0"
     },
@@ -709,7 +709,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_yegg.cpp",
+      "symbol": "__sinit_yoshi_egg.cpp",
       "address": "0x02107118",
       "size": "0xdc",
       "binding": "STB_GLOBAL",
@@ -718,7 +718,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_yegg.cpp",
+      "symbol": ".p__sinit_yoshi_egg.cpp",
       "address": "0x02108118",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -842,7 +842,7 @@
       "source": "0x02108118",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_yegg.cpp",
+      "symbol": "__sinit_yoshi_egg.cpp",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02107118"
@@ -930,13 +930,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_yegg.cpp",
+      "symbol": "__sinit_yoshi_egg.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated static initializer is emitted local by mwcc but must be exposed as the configured .init destination at 0x02107118"
     },
     {
-      "symbol": ".p__sinit_d_a_yegg.cpp",
+      "symbol": ".p__sinit_yoshi_egg.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated ctor-table object is emitted local by mwcc but must be exposed as the configured .ctor destination at 0x02108118"

@@ -2,7 +2,7 @@
 
 - tested_commit: 2546f0ae4 (cleanup-mgjump3-gameover at experiment time)
 - compiler: mwccarm 2004/b56 (tools/mwccarm/2004/b56/mwccarm.exe)
-- claim: `include/dMgJump3DMario_c.h:24-27` keeps the mAnchor/mPos/mVel
+- claim: `include/minigame/bounce_mario_model.h:24-27` keeps the mAnchor/mPos/mVel
   members as plain Jump3DVec because types.h's Vector3 declares an (empty)
   destructor, which would make this TU emit `_ZN7Vector3D1Ev`.
   Emission-type experiment (cf. piano-2712-pianovec3): per-function
@@ -10,7 +10,7 @@
 - attempted_change (scratch-applied to the header and the TU, then reverted):
 
 ```diff
---- include/dMgJump3DMario_c.h
+--- include/minigame/bounce_mario_model.h
 -    Jump3DVec mAnchor;      /* 0x04 ... */
 +    Vector3 mAnchor;      /* 0x04 ... */
 -    Jump3DVec mPos;         /* 0x14 ... */
@@ -118,5 +118,5 @@ error: unlicensed content in text-only multi-symbol object: section[23] .text si
 
 - verdict: CONSTRAINT SUPPORTED
 
-Current source locations after PRs #3840 and #3853: [src/minigames/d_mg_jump3d_mario.cpp](../../src/minigames/d_mg_jump3d_mario.cpp).
+Current source locations after PRs #3840 and #3853: [src/minigame/bounce_mario_model.cpp](../../src/minigames/d_mg_jump3d_mario.cpp).
 The experiment and commands above retain the paths at `tested_commit`.

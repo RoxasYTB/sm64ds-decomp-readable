@@ -1,18 +1,18 @@
 {
   "id": "ov006/dScMgBomroom_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_bomroom.cpp",
-  "promoted_source": "src/minigames/d_s_mg_bomroom.cpp",
+  "source": "src/minigame/sort_or_splode.cpp",
+  "promoted_source": "src/minigame/sort_or_splode.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "The whole dScMgBomroom_c linker unit, 0x020d5a54..0x020d9574, 80 functions, as build/tu_map.json (tools/tu_map.py) calls it: from D1 (0x020d5a54) through InitResources (0x020d9244, 0x330). The previous delinks entry, src/minigames/d_s_mg_amida.cpp, ends at 0x020d5a54 with dScMgAmida_c's own helper AmidaPiece_ElemCtor, and the next one, src/d_s_mg_bomroom.cpp (dScMgBomroom_c_classInit, 0x020d9574..0x020d95a4), is followed by the promoted src/minigames/d_s_mg_card.cpp at 0x020d95a4, so the unit is bounded by another class below and by its own factory above. The factory keeps its own file and is not folded here.",
+    "The whole dScMgBomroom_c linker unit, 0x020d5a54..0x020d9574, 80 functions, as build/tu_map.json (tools/tu_map.py) calls it: from D1 (0x020d5a54) through InitResources (0x020d9244, 0x330). The previous delinks entry, src/minigame/ghost_leg_lottery.cpp, ends at 0x020d5a54 with dScMgAmida_c's own helper AmidaPiece_ElemCtor, and the next one, src/d_s_mg_bomroom.cpp (dScMgBomroom_c_classInit, 0x020d9574..0x020d95a4), is followed by the promoted src/minigame/picture_poker.cpp at 0x020d95a4, so the unit is bounded by another class below and by its own factory above. The factory keeps its own file and is not folded here.",
     "class label(s): dScMgBomroom_c (_ZTI14dScMgBomroom_c at 0x0213bafc, _ZTS14dScMgBomroom_c at 0x0213bb38, _ZTV14dScMgBomroom_c address point 0x0213bbb4).",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "Every member of the unit carried a `complete` delinks entry before this widen, so the unit has no hole: the three functions the first 41-function promotion stopped at (_ZN14dScMgBomroom_c12TopDoor_DrawEv, _ZN14dScMgBomroom_c15Bomb_StateInPenEi, _ZN14dScMgBomroom_c17Bomb_StateWaitingEi) had since been matched as shards and fold in unchanged.",
     "PRAGMA LEVER, measured at the 41-function promotion: all 11 pragma brackets inside 0x020d5eb8..0x020d7c4c move bytes, and none is inert. Deleting the pragmas outright is 30/41; keeping the brackets but deleting `#pragma defer_codegen off` is 30/41 with the IDENTICAL 11-member DIFF set; keeping defer_codegen off but deleting the brackets is also 30/41 with the same set; removing any single bracket costs exactly its own member. The six brackets the widen adds (_ZN14dScMgBomroom_c16Marker_UpdateAllEv, _020d7f5c, _020d836c, _020d8408, _020d89c4, _020d8cc4) carry each shard's own file-global pragma around its one function; the full unit verifies 80/80 with them. Superseded: the members were later respelled byte-identically without their brackets, and only SpawnBombs (_020d8408) still carries one (#821).",
-    "CLASSINIT TAIL FOLD (2026-10-10): the one-function source right of this unit, dScMgBomroom_c_classInit (0x020d9574, size 0x30, formerly src/d_s_mg_bomroom.cpp), abuts its .text end with no gap and is now inside it; the next ov006 delinks entry, src/minigames/d_s_mg_card.cpp, starts exactly at its end 0x020d95a4. It is this class's factory: it calls fBase_c::operator new(0x6300) -- sizeof(dScMgBomroom_c) -- runs dScMgBase_c's C2 and stores _ZTV14dScMgBomroom_c (0x0213bbb4), the vtable this TU emits as its key-function owner, and it is the MG_BOMROOM registry profile's factory. Written last as \return new dScMgBomroom_c; because defer_codegen off emits .text in source order."
+    "CLASSINIT TAIL FOLD (2026-10-10): the one-function source right of this unit, dScMgBomroom_c_classInit (0x020d9574, size 0x30, formerly src/d_s_mg_bomroom.cpp), abuts its .text end with no gap and is now inside it; the next ov006 delinks entry, src/minigame/picture_poker.cpp, starts exactly at its end 0x020d95a4. It is this class's factory: it calls fBase_c::operator new(0x6300) -- sizeof(dScMgBomroom_c) -- runs dScMgBase_c's C2 and stores _ZTV14dScMgBomroom_c (0x0213bbb4), the vtable this TU emits as its key-function owner, and it is the MG_BOMROOM registry profile's factory. Written last as \return new dScMgBomroom_c; because defer_codegen off emits .text in source order."
   ],
   "sections": [
     {
@@ -1078,210 +1078,210 @@
       "address": "0x0213b9ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateOpen (0x020d5f28), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateOpen (0x020d5f28), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_HatchPanel_StateAnimate",
       "address": "0x0213b9f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateAnimate (0x020d64c8), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateAnimate (0x020d64c8), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_TopDoor_StateClosing",
       "address": "0x0213b9fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateClosing (0x020d5eb8), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateClosing (0x020d5eb8), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_BombMarch_ToLine",
       "address": "0x0213ba04",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_ToLine (0x020d777c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_ToLine (0x020d777c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Round_StateSetup",
       "address": "0x0213ba0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateSetup (0x020d904c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateSetup (0x020d904c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateWaiting",
       "address": "0x0213ba14",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateWaiting (0x020d8324), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateWaiting (0x020d8324), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateHeld",
       "address": "0x0213ba1c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateHeld (0x020d7f5c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateHeld (0x020d7f5c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_RoundEnd_Tally",
       "address": "0x0213ba24",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_Tally (0x020d8af8), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_Tally (0x020d8af8), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_RoundEnd_StartMarch",
       "address": "0x0213ba2c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_StartMarch (0x020d8d84), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_StartMarch (0x020d8d84), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_HatchPanel_StateHeld",
       "address": "0x0213ba34",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateHeld (0x020d64c4), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateHeld (0x020d64c4), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Round_StatePlay",
       "address": "0x0213ba3c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StatePlay (0x020d8ff4), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StatePlay (0x020d8ff4), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_HatchPanel_StateIdle",
       "address": "0x0213ba44",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateIdle (0x020d65b4), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateIdle (0x020d65b4), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_PenGate_StateShut",
       "address": "0x0213ba4c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateShut (0x020d6264), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateShut (0x020d6264), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_PenGate_StateOpening",
       "address": "0x0213ba54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateOpening (0x020d61dc), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateOpening (0x020d61dc), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateMarch",
       "address": "0x0213ba5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateMarch (0x020d7c00), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateMarch (0x020d7c00), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_PenGate_StateHold",
       "address": "0x0213ba64",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateHold (0x020d6170), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateHold (0x020d6170), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Round_StateStart",
       "address": "0x0213ba6c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateStart (0x020d9020), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateStart (0x020d9020), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_BombMarch_ToGate",
       "address": "0x0213ba74",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_ToGate (0x020d7a84), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_ToGate (0x020d7a84), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_PenGate_StateClosing",
       "address": "0x0213ba7c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateClosing (0x020d6100), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::PenGate_StateClosing (0x020d6100), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_BombMarch_Exit",
       "address": "0x0213ba84",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_Exit (0x020d795c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_Exit (0x020d795c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_BombMarch_Offscreen",
       "address": "0x0213ba8c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_Offscreen (0x020d7958), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_Offscreen (0x020d7958), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateInPen",
       "address": "0x0213ba94",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateInPen (0x020d7c4c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateInPen (0x020d7c4c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateExploding",
       "address": "0x0213ba9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateExploding (0x020d7e7c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateExploding (0x020d7e7c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateChainDelay",
       "address": "0x0213baa4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateChainDelay (0x020d7edc), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateChainDelay (0x020d7edc), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Bomb_StateWalk",
       "address": "0x0213baac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateWalk (0x020d816c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Bomb_StateWalk (0x020d816c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_TopDoor_StateShut",
       "address": "0x0213bab4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateShut (0x020d5fd8), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateShut (0x020d5fd8), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_BombMarch_LinedUp",
       "address": "0x0213babc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_LinedUp (0x020d7778), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::BombMarch_LinedUp (0x020d7778), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_RoundEnd_Finish",
       "address": "0x0213bac4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_Finish (0x020d89c4), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_Finish (0x020d89c4), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_TopDoor_StateOpening",
       "address": "0x0213bacc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateOpening (0x020d5f2c), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::TopDoor_StateOpening (0x020d5f2c), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_RoundEnd_WaitLinedUp",
       "address": "0x0213bad4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_WaitLinedUp (0x020d8cc4), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::RoundEnd_WaitLinedUp (0x020d8cc4), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "g_profile_MG_BOMROOM",
@@ -1295,21 +1295,21 @@
       "address": "0x0213bae4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateRevert (0x020d6454), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::HatchPanel_StateRevert (0x020d6454), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Round_StateGameOver",
       "address": "0x0213baec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateGameOver (0x020d8f34), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateGameOver (0x020d8f34), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgBomroom_c_Round_StateEnd",
       "address": "0x0213baf4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateEnd (0x020d8f98), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateEnd (0x020d8f98), emitted by __sinit_sort_or_splode.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     }
   ],
   "rodata": [
@@ -1416,7 +1416,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_bomroom.cpp",
+      "symbol": "__sinit_sort_or_splode.cpp",
       "address": "0x0212fd48",
       "size": "0x368",
       "binding": "STB_GLOBAL",
@@ -1425,7 +1425,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_bomroom.cpp",
+      "symbol": ".p__sinit_sort_or_splode.cpp",
       "address": "0x02133580",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1434,13 +1434,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_bomroom.cpp",
+      "symbol": "__sinit_sort_or_splode.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_bomroom.cpp",
+      "symbol": ".p__sinit_sort_or_splode.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -2050,7 +2050,7 @@
       "source": "0x02133580",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_bomroom.cpp",
+      "symbol": "__sinit_sort_or_splode.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212fd48"
@@ -2690,7 +2690,7 @@
     {
       "symbol": "_ZN14dScMgBomroom_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "Homeless. mwcc emits three destructor variants from the one out-of-line definition -- D1, D0, D2 -- but the cartridge carries only D1 (0x020d5a54, size 0x24) and D0 (0x020d5a78), which are adjacent: 0x020d5a78 - 0x020d5a54 = 0x24, exactly D1's size, so the image has no room for a D2 between them. include/dScMgBomroom_c.h records the class as a leaf (no RTTI record names it as a base), so its own D2 is never odr-used. _ZN14dScMgBomroom_cD2Ev appears in no symbols.txt and no delinks.txt anywhere in the tree, so it has no ROM home at all -- plain deadstrip, and production isolation discards it."
+      "reason": "Homeless. mwcc emits three destructor variants from the one out-of-line definition -- D1, D0, D2 -- but the cartridge carries only D1 (0x020d5a54, size 0x24) and D0 (0x020d5a78), which are adjacent: 0x020d5a78 - 0x020d5a54 = 0x24, exactly D1's size, so the image has no room for a D2 between them. include/minigame/sort_or_splode.h records the class as a leaf (no RTTI record names it as a base), so its own D2 is never odr-used. _ZN14dScMgBomroom_cD2Ev appears in no symbols.txt and no delinks.txt anywhere in the tree, so it has no ROM home at all -- plain deadstrip, and production isolation discards it."
     },
     {
       "symbol": "_ZTV14dScMgBomroom_c",
@@ -2702,70 +2702,70 @@
     {
       "symbol": "_ZTI14dScMgBomroom_c",
       "disposition": "deadstrip-data",
-      "reason": "Own record. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213bafc, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Own record. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213bafc, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213bafc"
     },
     {
       "symbol": "_ZTS14dScMgBomroom_c",
       "disposition": "deadstrip-data",
-      "reason": "Own record. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213bb38, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Own record. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213bb38, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213bb38"
     },
     {
       "symbol": "_ZTI11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf6c"
     },
     {
       "symbol": "_ZTS11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf84"
     },
     {
       "symbol": "_ZTI8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914d4"
     },
     {
       "symbol": "_ZTS8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914b0"
     },
     {
       "symbol": "_ZTI7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78"
     },
     {
       "symbol": "_ZTS7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e54"
     },
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70"
     },
     {
       "symbol": "_ZTS7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/dScMgBomroom_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgBomroom_c's key function -- the destructor, which include/minigame/sort_or_splode.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020d5a54-0x020d9574), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
     }
@@ -2773,10 +2773,10 @@
   "notes": [
     "Widened from the 41-helper span 0x020d5eb8..0x020d7c4c to the whole unit. The folded files were _ZN14dScMgBomroom_cD1Ev.cpp and _D0Ev.cpp, the 12 helpers from _ZN14dScMgBomroom_c13DrawRoundOverEv to _ZN14dScMgBomroom_c12TopDoor_DrawEv, the 21 helpers from _ZN14dScMgBomroom_c15Bomb_StateInPenEi to _ZN14dScMgBomroom_c10ResetRoundEv, and the OnYoshiTryEat, Render, Behavior and InitResources files; attribution.json keeps each one's credit through a path#symbol override.",
     "Written ROM-ASCENDING because `#pragma defer_codegen off` makes CodeWarrior emit each definition as it is encountered rather than in reverse source order. With the out-of-line destructor first in the file it emits D1, D0 at ordinals 0 and 1, and the homeless D2 is dispositioned deadstrip.",
-    "include/decl_common.h declares several of this TU's members. Those declared `void f(void*)` are defined with that spelling and cast to the recovered type on the first line, which is byte-neutral; call sites that reach a member defined with a typed parameter (_ZN14dScMgBomroom_c15PenGate_HideAllEv, _020d669c, _020d5dd4, _020d65c8, _020d6278, _020d5fec) cast at the call. _ZN14dScMgBomroom_c13DrawRemainingEv was declared `int f()` there -- decl_headers.py had read a legacy shard's K&R forward declaration -- and is corrected to `void f(void*)`. _ZN14dScMgBomroom_c12TopDoor_DrawEv was declared `void f()`, which C++ reads as taking no arguments and which conflicts with its `char *` definition here; that declaration is removed, since this file is its only caller. Bomroom_DrawScore keeps decl_common.h's `void f(void)`: it takes no argument, and Render calls it without one (the retired Render file passed `this`, which the callee never read; bytes are unchanged).",
-    "Each member keeps its own legacy shadow types, suffixed with the member's address (S_604c, Obj_6098, PMF_6278, Ent_816c, Work_893c, ...) so that the shards' independently-invented `S`/`C`/`Rec`/`Obj`/`Work`/`Ent`/`Entry` tags coexist. Members derived from .c shards had their `this` parameter renamed to `self_` -- a C++ keyword in the merged TU. The .c shards' `_ZN5Sound12PlayBank2_2DEj` calls are spelled Sound::PlayBank2_2D through include/Sound.h, and _ZN14dScMgBomroom_c15Round_StatePlayEv, recovered as returning the result of a void function through K&R declarations, is void.",
+    "include/game/game_decls.h declares several of this TU's members. Those declared `void f(void*)` are defined with that spelling and cast to the recovered type on the first line, which is byte-neutral; call sites that reach a member defined with a typed parameter (_ZN14dScMgBomroom_c15PenGate_HideAllEv, _020d669c, _020d5dd4, _020d65c8, _020d6278, _020d5fec) cast at the call. _ZN14dScMgBomroom_c13DrawRemainingEv was declared `int f()` there -- decl_headers.py had read a legacy shard's K&R forward declaration -- and is corrected to `void f(void*)`. _ZN14dScMgBomroom_c12TopDoor_DrawEv was declared `void f()`, which C++ reads as taking no arguments and which conflicts with its `char *` definition here; that declaration is removed, since this file is its only caller. Bomroom_DrawScore keeps decl_common.h's `void f(void)`: it takes no argument, and Render calls it without one (the retired Render file passed `this`, which the callee never read; bytes are unchanged).",
+    "Each member keeps its own legacy shadow types, suffixed with the member's address (S_604c, Obj_6098, PMF_6278, Ent_816c, Work_893c, ...) so that the shards' independently-invented `S`/`C`/`Rec`/`Obj`/`Work`/`Ent`/`Entry` tags coexist. Members derived from .c shards had their `this` parameter renamed to `self_` -- a C++ keyword in the merged TU. The .c shards' `_ZN5Sound12PlayBank2_2DEj` calls are spelled Sound::PlayBank2_2D through include/audio/sound_player.h, and _ZN14dScMgBomroom_c15Round_StatePlayEv, recovered as returning the result of a void function through K&R declarations, is void.",
     "The incomplete structs and PMF typedefs above the pointer-to-member dispatchers (C_5fec, C_6278, C_65c8, C_7c00, C_836c, C_91b0) are load-bearing: they are the representation the tables at sBomroomTopDoorStateTable..sBomroomBombStateTable are filled with, and completing a struct changes the pointer-to-member representation mwcc emits.",
-    "Static initializer folded: the seven state tables move out of src/unnamed/ov006/__sinit_ov006_0212fd48.c into this TU. Each table is the pointer-to-member type its dispatcher already calls through, plain-copied from the ROM pmf_dScMgBomroom_c_* constants in retail order. mwcc emits __sinit_d_s_mg_bomroom.cpp at 0x368 with the same 40 relocations. .init 0x0212fd48..0x021300b0, .ctor 0x02133580..0x02133584 and .bss 0x02141660..0x02141768 are this TU's. The PMF constants stay ROM data. No compiler temporaries.",
+    "Static initializer folded: the seven state tables move out of src/unnamed/ov006/__sinit_ov006_0212fd48.c into this TU. Each table is the pointer-to-member type its dispatcher already calls through, plain-copied from the ROM pmf_dScMgBomroom_c_* constants in retail order. mwcc emits __sinit_sort_or_splode.cpp at 0x368 with the same 40 relocations. .init 0x0212fd48..0x021300b0, .ctor 0x02133580..0x02133584 and .bss 0x02141660..0x02141768 are this TU's. The PMF constants stay ROM data. No compiler temporaries.",
     "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 that every intact entry shares.",
     "2026-11-17 (#821): the seven state tables are initialized from real &dScMgBomroom_c:: member pointers and the file defines g_profile_MG_BOMROOM. The 33 {fn, 0} constants mwccarm emits for the initializers, with the profile among them, are the run 0x0213b9ec..0x0213bafc, claimed as plain .data inside ov006's shared .data; each @NNN is paired with its pmf_dScMgBomroom_c_* record by its __sinit consumer relocation and its own handler relocation. TopDoor_StateOpen, HatchPanel_StateHeld, BombMarch_LinedUp and BombMarch_Offscreen take the int slot like their table siblings (...Ev -> ...Ei). verify 81/81 TEXT-VERIFIED (base 81/81); linkcheck SCRATCH-DATA-VERIFIED."
   ],
@@ -3817,167 +3817,167 @@
     {
       "from": "@2391",
       "to": "pmf_dScMgBomroom_c_TopDoor_StateOpen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateOpen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x35c loads 0x0213b9ec in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpen at 0x020d5f28). Re-keyed from @2420 to @2422 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2422 to @2428 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2428 to @2391 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::TopDoor_StateOpen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x35c loads 0x0213b9ec in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpen at 0x020d5f28). Re-keyed from @2420 to @2422 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2422 to @2428 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2428 to @2391 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2373",
       "to": "pmf_dScMgBomroom_c_HatchPanel_StateAnimate",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x338 loads 0x0213b9f4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateAnimate at 0x020d64c8). Re-keyed from @2402 to @2404 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2404 to @2410 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2410 to @2373 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::HatchPanel_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x338 loads 0x0213b9f4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateAnimate at 0x020d64c8). Re-keyed from @2402 to @2404 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2404 to @2410 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2410 to @2373 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2393",
       "to": "pmf_dScMgBomroom_c_TopDoor_StateClosing",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x360 loads 0x0213b9fc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateClosing at 0x020d5eb8). Re-keyed from @2422 to @2424 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2424 to @2430 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2430 to @2393 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::TopDoor_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x360 loads 0x0213b9fc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateClosing at 0x020d5eb8). Re-keyed from @2422 to @2424 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2424 to @2430 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2430 to @2393 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2367",
       "to": "pmf_dScMgBomroom_c_BombMarch_ToLine",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_ToLine, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x320 loads 0x0213ba04 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToLine at 0x020d777c). Re-keyed from @2396 to @2398 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2398 to @2404 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2404 to @2367 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::BombMarch_ToLine, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x320 loads 0x0213ba04 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToLine at 0x020d777c). Re-keyed from @2396 to @2398 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2398 to @2404 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2404 to @2367 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2329",
       "to": "pmf_dScMgBomroom_c_Round_StateSetup",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateSetup, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2c8 loads 0x0213ba0c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateSetup at 0x020d904c). Re-keyed from @2358 to @2360 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2360 to @2366 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2366 to @2329 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Round_StateSetup, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2c8 loads 0x0213ba0c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateSetup at 0x020d904c). Re-keyed from @2358 to @2360 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2360 to @2366 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2366 to @2329 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2347",
       "to": "pmf_dScMgBomroom_c_Bomb_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2fc loads 0x0213ba14 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWaiting at 0x020d8324). Re-keyed from @2376 to @2378 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2378 to @2384 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2384 to @2347 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2fc loads 0x0213ba14 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWaiting at 0x020d8324). Re-keyed from @2376 to @2378 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2378 to @2384 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2384 to @2347 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2351",
       "to": "pmf_dScMgBomroom_c_Bomb_StateHeld",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x31c loads 0x0213ba1c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateHeld at 0x020d7f5c). Re-keyed from @2380 to @2382 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2382 to @2388 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2388 to @2351 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x31c loads 0x0213ba1c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateHeld at 0x020d7f5c). Re-keyed from @2380 to @2382 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2382 to @2388 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2388 to @2351 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2343",
       "to": "pmf_dScMgBomroom_c_RoundEnd_Tally",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_Tally, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f0 loads 0x0213ba24 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Tally at 0x020d8af8). Re-keyed from @2372 to @2374 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2374 to @2380 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2380 to @2343 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::RoundEnd_Tally, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2f0 loads 0x0213ba24 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Tally at 0x020d8af8). Re-keyed from @2372 to @2374 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2374 to @2380 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2380 to @2343 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2339",
       "to": "pmf_dScMgBomroom_c_RoundEnd_StartMarch",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_StartMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2e0 loads 0x0213ba2c in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_StartMarch at 0x020d8d84). Re-keyed from @2368 to @2370 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2370 to @2376 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2376 to @2339 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::RoundEnd_StartMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2e0 loads 0x0213ba2c in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_StartMarch at 0x020d8d84). Re-keyed from @2368 to @2370 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2370 to @2376 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2376 to @2339 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2375",
       "to": "pmf_dScMgBomroom_c_HatchPanel_StateHeld",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x33c loads 0x0213ba34 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateHeld at 0x020d64c4). Re-keyed from @2404 to @2406 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2406 to @2412 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2412 to @2375 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::HatchPanel_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x33c loads 0x0213ba34 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateHeld at 0x020d64c4). Re-keyed from @2404 to @2406 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2406 to @2412 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2412 to @2375 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2333",
       "to": "pmf_dScMgBomroom_c_Round_StatePlay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2d4 loads 0x0213ba3c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StatePlay at 0x020d8ff4). Re-keyed from @2362 to @2364 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2364 to @2370 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2370 to @2333 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Round_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2d4 loads 0x0213ba3c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StatePlay at 0x020d8ff4). Re-keyed from @2362 to @2364 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2364 to @2370 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2370 to @2333 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2371",
       "to": "pmf_dScMgBomroom_c_HatchPanel_StateIdle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x32c loads 0x0213ba44 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateIdle at 0x020d65b4). Re-keyed from @2400 to @2402 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2402 to @2408 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2408 to @2371 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::HatchPanel_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x32c loads 0x0213ba44 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateIdle at 0x020d65b4). Re-keyed from @2400 to @2402 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2402 to @2408 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2408 to @2371 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2379",
       "to": "pmf_dScMgBomroom_c_PenGate_StateShut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x340 loads 0x0213ba4c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateShut at 0x020d6264). Re-keyed from @2408 to @2410 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2410 to @2416 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2416 to @2379 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::PenGate_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x340 loads 0x0213ba4c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateShut at 0x020d6264). Re-keyed from @2408 to @2410 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2410 to @2416 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2416 to @2379 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2381",
       "to": "pmf_dScMgBomroom_c_PenGate_StateOpening",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x344 loads 0x0213ba54 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateOpening at 0x020d61dc). Re-keyed from @2410 to @2412 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2412 to @2418 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2418 to @2381 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::PenGate_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x344 loads 0x0213ba54 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateOpening at 0x020d61dc). Re-keyed from @2410 to @2412 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2412 to @2418 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2418 to @2381 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2359",
       "to": "pmf_dScMgBomroom_c_Bomb_StateMarch",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x304 loads 0x0213ba5c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateMarch at 0x020d7c00). Re-keyed from @2388 to @2390 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2390 to @2396 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2396 to @2359 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x304 loads 0x0213ba5c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateMarch at 0x020d7c00). Re-keyed from @2388 to @2390 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2390 to @2396 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2396 to @2359 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2383",
       "to": "pmf_dScMgBomroom_c_PenGate_StateHold",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateHold, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x348 loads 0x0213ba64 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateHold at 0x020d6170). Re-keyed from @2412 to @2414 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2414 to @2420 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2420 to @2383 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::PenGate_StateHold, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x348 loads 0x0213ba64 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateHold at 0x020d6170). Re-keyed from @2412 to @2414 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2414 to @2420 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2420 to @2383 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2331",
       "to": "pmf_dScMgBomroom_c_Round_StateStart",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2cc loads 0x0213ba6c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateStart at 0x020d9020). Re-keyed from @2360 to @2362 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2362 to @2368 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2368 to @2331 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Round_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2cc loads 0x0213ba6c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateStart at 0x020d9020). Re-keyed from @2360 to @2362 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2362 to @2368 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2368 to @2331 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2361",
       "to": "pmf_dScMgBomroom_c_BombMarch_ToGate",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_ToGate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x308 loads 0x0213ba74 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToGate at 0x020d7a84). Re-keyed from @2390 to @2392 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2392 to @2398 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2398 to @2361 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::BombMarch_ToGate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x308 loads 0x0213ba74 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToGate at 0x020d7a84). Re-keyed from @2390 to @2392 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2392 to @2398 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2398 to @2361 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2385",
       "to": "pmf_dScMgBomroom_c_PenGate_StateClosing",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x350 loads 0x0213ba7c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateClosing at 0x020d6100). Re-keyed from @2414 to @2416 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2416 to @2422 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2422 to @2385 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::PenGate_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x350 loads 0x0213ba7c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateClosing at 0x020d6100). Re-keyed from @2414 to @2416 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2416 to @2422 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2422 to @2385 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2363",
       "to": "pmf_dScMgBomroom_c_BombMarch_Exit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_Exit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x310 loads 0x0213ba84 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Exit at 0x020d795c). Re-keyed from @2392 to @2394 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2394 to @2400 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2400 to @2363 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::BombMarch_Exit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x310 loads 0x0213ba84 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Exit at 0x020d795c). Re-keyed from @2392 to @2394 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2394 to @2400 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2400 to @2363 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2365",
       "to": "pmf_dScMgBomroom_c_BombMarch_Offscreen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_Offscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x318 loads 0x0213ba8c in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Offscreen at 0x020d7958). Re-keyed from @2394 to @2396 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2396 to @2402 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2402 to @2365 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::BombMarch_Offscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x318 loads 0x0213ba8c in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Offscreen at 0x020d7958). Re-keyed from @2394 to @2396 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2396 to @2402 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2402 to @2365 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2357",
       "to": "pmf_dScMgBomroom_c_Bomb_StateInPen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateInPen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f8 loads 0x0213ba94 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateInPen at 0x020d7c4c). Re-keyed from @2386 to @2388 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2388 to @2394 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2394 to @2357 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateInPen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2f8 loads 0x0213ba94 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateInPen at 0x020d7c4c). Re-keyed from @2386 to @2388 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2388 to @2394 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2394 to @2357 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2355",
       "to": "pmf_dScMgBomroom_c_Bomb_StateExploding",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateExploding, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2e8 loads 0x0213ba9c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateExploding at 0x020d7e7c). Re-keyed from @2384 to @2386 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2386 to @2392 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2392 to @2355 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateExploding, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2e8 loads 0x0213ba9c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateExploding at 0x020d7e7c). Re-keyed from @2384 to @2386 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2386 to @2392 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2392 to @2355 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2353",
       "to": "pmf_dScMgBomroom_c_Bomb_StateChainDelay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateChainDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x328 loads 0x0213baa4 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateChainDelay at 0x020d7edc). Re-keyed from @2382 to @2384 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2384 to @2390 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2390 to @2353 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateChainDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x328 loads 0x0213baa4 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateChainDelay at 0x020d7edc). Re-keyed from @2382 to @2384 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2384 to @2390 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2390 to @2353 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2349",
       "to": "pmf_dScMgBomroom_c_Bomb_StateWalk",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x314 loads 0x0213baac in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWalk at 0x020d816c). Re-keyed from @2378 to @2380 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2380 to @2386 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2386 to @2349 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Bomb_StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x314 loads 0x0213baac in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWalk at 0x020d816c). Re-keyed from @2378 to @2380 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2380 to @2386 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2386 to @2349 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2387",
       "to": "pmf_dScMgBomroom_c_TopDoor_StateShut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x34c loads 0x0213bab4 in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateShut at 0x020d5fd8). Re-keyed from @2416 to @2418 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2418 to @2424 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2424 to @2387 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::TopDoor_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x34c loads 0x0213bab4 in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateShut at 0x020d5fd8). Re-keyed from @2416 to @2418 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2418 to @2424 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2424 to @2387 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2369",
       "to": "pmf_dScMgBomroom_c_BombMarch_LinedUp",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_LinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x324 loads 0x0213babc in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_LinedUp at 0x020d7778). Re-keyed from @2398 to @2400 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2400 to @2406 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2406 to @2369 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::BombMarch_LinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x324 loads 0x0213babc in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_LinedUp at 0x020d7778). Re-keyed from @2398 to @2400 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2400 to @2406 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2406 to @2369 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2345",
       "to": "pmf_dScMgBomroom_c_RoundEnd_Finish",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_Finish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f4 loads 0x0213bac4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Finish at 0x020d89c4). Re-keyed from @2374 to @2376 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2376 to @2382 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2382 to @2345 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::RoundEnd_Finish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2f4 loads 0x0213bac4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Finish at 0x020d89c4). Re-keyed from @2374 to @2376 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2376 to @2382 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2382 to @2345 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2389",
       "to": "pmf_dScMgBomroom_c_TopDoor_StateOpening",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x354 loads 0x0213bacc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpening at 0x020d5f2c). Re-keyed from @2418 to @2420 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2420 to @2426 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2426 to @2389 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::TopDoor_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x354 loads 0x0213bacc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpening at 0x020d5f2c). Re-keyed from @2418 to @2420 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2420 to @2426 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2426 to @2389 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2341",
       "to": "pmf_dScMgBomroom_c_RoundEnd_WaitLinedUp",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_WaitLinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2ec loads 0x0213bad4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_WaitLinedUp at 0x020d8cc4). Re-keyed from @2370 to @2372 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2372 to @2378 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2378 to @2341 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::RoundEnd_WaitLinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2ec loads 0x0213bad4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_WaitLinedUp at 0x020d8cc4). Re-keyed from @2370 to @2372 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2372 to @2378 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2378 to @2341 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2377",
       "to": "pmf_dScMgBomroom_c_HatchPanel_StateRevert",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateRevert, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x330 loads 0x0213bae4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateRevert at 0x020d6454). Re-keyed from @2406 to @2408 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2408 to @2414 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2414 to @2377 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::HatchPanel_StateRevert, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x330 loads 0x0213bae4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateRevert at 0x020d6454). Re-keyed from @2406 to @2408 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2408 to @2414 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2414 to @2377 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2337",
       "to": "pmf_dScMgBomroom_c_Round_StateGameOver",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateGameOver, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2dc loads 0x0213baec in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateGameOver at 0x020d8f34). Re-keyed from @2366 to @2368 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2368 to @2374 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2374 to @2337 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Round_StateGameOver, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2dc loads 0x0213baec in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateGameOver at 0x020d8f34). Re-keyed from @2366 to @2368 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2368 to @2374 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2374 to @2337 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2335",
       "to": "pmf_dScMgBomroom_c_Round_StateEnd",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2d8 loads 0x0213baf4 in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateEnd at 0x020d8f98). Re-keyed from @2364 to @2366 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2366 to @2372 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2372 to @2335 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_sort_or_splode.cpp assigns &dScMgBomroom_c::Round_StateEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_sort_or_splode.cpp+0x2d8 loads 0x0213baf4 in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateEnd at 0x020d8f98). Re-keyed from @2364 to @2366 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2366 to @2372 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2372 to @2335 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

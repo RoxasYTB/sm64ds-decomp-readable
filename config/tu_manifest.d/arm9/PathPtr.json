@@ -1,8 +1,8 @@
 {
   "id": "arm9/PathPtr",
   "module": "arm9",
-  "source": "src/engine/path/PathPtr.cpp",
-  "promoted_source": "src/engine/path/PathPtr.cpp",
+  "source": "src/engine/path/path_cursor.cpp",
+  "promoted_source": "src/engine/path/path_cursor.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

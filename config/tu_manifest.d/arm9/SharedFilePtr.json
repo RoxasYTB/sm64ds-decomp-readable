@@ -1,16 +1,16 @@
 {
   "id": "arm9/SharedFilePtr",
   "module": "arm9",
-  "source": "src/SharedFilePtr.cpp",
-  "promoted_source": "src/SharedFilePtr.cpp",
+  "source": "src/engine/file/shared_file_ref.cpp",
+  "promoted_source": "src/engine/file/shared_file_ref.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "Contiguous linker run arm9:0x0201787c..0x02017e60, 28 functions, gapless in config/arm9/delinks.txt, each a one-function file.",
-    "BOTTOM EDGE: the dFader_c TU (src/runtime/graphics/fader/d_fader.cpp) ends at 0x0201787c with dFader_c's D1; func_0201787c begins there. func_0201787c calls SharedFilePtr::LoadFile and dExtSimpleModel_c::UpdateFileOffsets, and _ZN10ModelFileBD1Ev/_ZN10ModelFileBC1Ej chain into _ZN9ModelFileD2Ev/_ZN9ModelFileC2Ej, so the run's first three functions are this family, not the fader's.",
+    "BOTTOM EDGE: the dFader_c TU (src/engine/display/screen_fader.cpp) ends at 0x0201787c with dFader_c's D1; func_0201787c begins there. func_0201787c calls SharedFilePtr::LoadFile and dExtSimpleModel_c::UpdateFileOffsets, and _ZN10ModelFileBD1Ev/_ZN10ModelFileBC1Ej chain into _ZN9ModelFileD2Ev/_ZN9ModelFileC2Ej, so the run's first three functions are this family, not the fader's.",
     "TOP EDGE: func_02017e0c, _ZN13SharedFilePtrD2Ev and _ZN13SharedFilePtrC2Ej belong. They stamp, publish and construct the handle's own fields (+0 fileID, +2 numRefs, +4 filePtr), and inside this run they are reached only from this run's construct/destroy helpers. ResetOverlaySlots is the first function that does not belong: it clears the 12-entry table at data_0209d3c4 that UnloadOverlayIfLoaded (the overlay unloader) walks, and InitFileSystem calls it. That is the overlay/FS loader run (UnloadOverlay, LoadOverlay, LoadFile, Deallocate ...), which is a different subsystem.",
     "The four X::LoadFile(SharedFilePtr&) members of dExtSimpleModel_c, dExtAnmTexPat_c, dExtFrameCtrl_c and dBgW_Kc sit inside the run between SharedFilePtr's own members and helpers, so they are this file's, not their classes' TUs.",
-    "No ROM RTTI names this unit. The file is named after the tree class SharedFilePtr (include/SharedFilePtr.h), and confidence stays medium because the original file name and the upper edge's ownership of func_02017e0c.._ZN13SharedFilePtrC2Ej come from call-graph evidence, not from a symbol."
+    "No ROM RTTI names this unit. The file is named after the tree class SharedFilePtr (include/engine/file/shared_file_ref.h), and confidence stays medium because the original file name and the upper edge's ownership of func_02017e0c.._ZN13SharedFilePtrC2Ej come from call-graph evidence, not from a symbol."
   ],
   "sections": [
     {
@@ -223,62 +223,62 @@
     {
       "symbol": "_ZN10ModelFileBD2Ev",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside ModelFileB::~ModelFileB (D1 _ZN10ModelFileBD1Ev) from the one out-of-line destructor src/SharedFilePtr.cpp defines; the retail link kept only ModelFileB::~ModelFileB (D1 _ZN10ModelFileBD1Ev) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside ModelFileB::~ModelFileB (D1 _ZN10ModelFileBD1Ev) from the one out-of-line destructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only ModelFileB::~ModelFileB (D1 _ZN10ModelFileBD1Ev) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN10ModelFileBC2Ej",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside ModelFileB::ModelFileB (C1 _ZN10ModelFileBC1Ej) from the one out-of-line constructor src/SharedFilePtr.cpp defines; the retail link kept only ModelFileB::ModelFileB (C1 _ZN10ModelFileBC1Ej) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside ModelFileB::ModelFileB (C1 _ZN10ModelFileBC1Ej) from the one out-of-line constructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only ModelFileB::ModelFileB (C1 _ZN10ModelFileBC1Ej) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN10TexSeqFileD2Ev",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside TexSeqFile::~TexSeqFile (D1 _ZN10TexSeqFileD1Ev) from the one out-of-line destructor src/SharedFilePtr.cpp defines; the retail link kept only TexSeqFile::~TexSeqFile (D1 _ZN10TexSeqFileD1Ev) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside TexSeqFile::~TexSeqFile (D1 _ZN10TexSeqFileD1Ev) from the one out-of-line destructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only TexSeqFile::~TexSeqFile (D1 _ZN10TexSeqFileD1Ev) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN10TexSeqFileC2Ej",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside TexSeqFile::TexSeqFile (C1 _ZN10TexSeqFileC1Ej) from the one out-of-line constructor src/SharedFilePtr.cpp defines; the retail link kept only TexSeqFile::TexSeqFile (C1 _ZN10TexSeqFileC1Ej) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside TexSeqFile::TexSeqFile (C1 _ZN10TexSeqFileC1Ej) from the one out-of-line constructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only TexSeqFile::TexSeqFile (C1 _ZN10TexSeqFileC1Ej) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN8AnimFileD2Ev",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside AnimFile::~AnimFile (D1 _ZN8AnimFileD1Ev) from the one out-of-line destructor src/SharedFilePtr.cpp defines; the retail link kept only AnimFile::~AnimFile (D1 _ZN8AnimFileD1Ev) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside AnimFile::~AnimFile (D1 _ZN8AnimFileD1Ev) from the one out-of-line destructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only AnimFile::~AnimFile (D1 _ZN8AnimFileD1Ev) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN8AnimFileC2Ej",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside AnimFile::AnimFile (C1 _ZN8AnimFileC1Ej) from the one out-of-line constructor src/SharedFilePtr.cpp defines; the retail link kept only AnimFile::AnimFile (C1 _ZN8AnimFileC1Ej) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside AnimFile::AnimFile (C1 _ZN8AnimFileC1Ej) from the one out-of-line constructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only AnimFile::AnimFile (C1 _ZN8AnimFileC1Ej) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN10ModelFileAD2Ev",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside ModelFileA::~ModelFileA (D1 _ZN10ModelFileAD1Ev) from the one out-of-line destructor src/SharedFilePtr.cpp defines; the retail link kept only ModelFileA::~ModelFileA (D1 _ZN10ModelFileAD1Ev) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside ModelFileA::~ModelFileA (D1 _ZN10ModelFileAD1Ev) from the one out-of-line destructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only ModelFileA::~ModelFileA (D1 _ZN10ModelFileAD1Ev) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN10ModelFileAC2Ej",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside ModelFileA::ModelFileA (C1 _ZN10ModelFileAC1Ej) from the one out-of-line constructor src/SharedFilePtr.cpp defines; the retail link kept only ModelFileA::ModelFileA (C1 _ZN10ModelFileAC1Ej) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside ModelFileA::ModelFileA (C1 _ZN10ModelFileAC1Ej) from the one out-of-line constructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only ModelFileA::ModelFileA (C1 _ZN10ModelFileAC1Ej) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN8ClsnFileD2Ev",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside ClsnFile::~ClsnFile (D1 _ZN8ClsnFileD1Ev) from the one out-of-line destructor src/SharedFilePtr.cpp defines; the retail link kept only ClsnFile::~ClsnFile (D1 _ZN8ClsnFileD1Ev) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside ClsnFile::~ClsnFile (D1 _ZN8ClsnFileD1Ev) from the one out-of-line destructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only ClsnFile::~ClsnFile (D1 _ZN8ClsnFileD1Ev) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN8ClsnFileC2Ej",
       "disposition": "deadstrip",
-      "reason": "Base-object variant mwcc emits alongside ClsnFile::ClsnFile (C1 _ZN8ClsnFileC1Ej) from the one out-of-line constructor src/SharedFilePtr.cpp defines; the retail link kept only ClsnFile::ClsnFile (C1 _ZN8ClsnFileC1Ej) and no configured symbol names this copy."
+      "reason": "Base-object variant mwcc emits alongside ClsnFile::ClsnFile (C1 _ZN8ClsnFileC1Ej) from the one out-of-line constructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only ClsnFile::ClsnFile (C1 _ZN8ClsnFileC1Ej) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN13SharedFilePtrD1Ev",
       "disposition": "deadstrip",
-      "reason": "Complete-object variant mwcc emits alongside SharedFilePtr::~SharedFilePtr (D2 _ZN13SharedFilePtrD2Ev, the base chain every handle destructor enters) from the one out-of-line destructor src/SharedFilePtr.cpp defines; the retail link kept only SharedFilePtr::~SharedFilePtr (D2 _ZN13SharedFilePtrD2Ev, the base chain every handle destructor enters) and no configured symbol names this copy."
+      "reason": "Complete-object variant mwcc emits alongside SharedFilePtr::~SharedFilePtr (D2 _ZN13SharedFilePtrD2Ev, the base chain every handle destructor enters) from the one out-of-line destructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only SharedFilePtr::~SharedFilePtr (D2 _ZN13SharedFilePtrD2Ev, the base chain every handle destructor enters) and no configured symbol names this copy."
     },
     {
       "symbol": "_ZN13SharedFilePtrC1Ej",
       "disposition": "deadstrip",
-      "reason": "Complete-object variant mwcc emits alongside SharedFilePtr::SharedFilePtr (C2 _ZN13SharedFilePtrC2Ej, the base chain every handle constructor enters) from the one out-of-line constructor src/SharedFilePtr.cpp defines; the retail link kept only SharedFilePtr::SharedFilePtr (C2 _ZN13SharedFilePtrC2Ej, the base chain every handle constructor enters) and no configured symbol names this copy."
+      "reason": "Complete-object variant mwcc emits alongside SharedFilePtr::SharedFilePtr (C2 _ZN13SharedFilePtrC2Ej, the base chain every handle constructor enters) from the one out-of-line constructor src/engine/file/shared_file_ref.cpp defines; the retail link kept only SharedFilePtr::SharedFilePtr (C2 _ZN13SharedFilePtrC2Ej, the base chain every handle constructor enters) and no configured symbol names this copy."
     }
   ],
   "notes": [

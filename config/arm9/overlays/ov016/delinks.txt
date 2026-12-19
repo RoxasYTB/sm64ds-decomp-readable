@@ -8,12 +8,12 @@
     .data.morayTail start:0x02114950 end:0x02114d20 kind:data align:4
     .bss        start:0x02114d20 end:0x02114ea0 kind:bss align:32
 
-src/game/stages/d_s_map_ov016.cpp:
+src/game/stage/course/jolly_roger_bay.cpp:
     complete
     .rodata start:0x0211354c end:0x021136dc
     .data start:0x02113ae0 end:0x02114878
 
-src/game/actors/d_a_moray.cpp:
+src/game/actors/enemy/unagi.cpp:
     complete
     .text start:0x021111a0 end:0x0211260c
     .init start:0x021136ec end:0x021138bc
@@ -22,7 +22,7 @@ src/game/actors/d_a_moray.cpp:
     .data.morayBend start:0x02114908 end:0x02114950
     .bss start:0x02114d20 end:0x02114dcc
 
-src/game/actors/d_a_obj_ki_fune.cpp:
+src/game/actors/object/pirate_ship.cpp:
     complete
     .rodata start:0x021136dc end:0x021136ec
     .text start:0x0211260c end:0x02112a00
@@ -31,14 +31,14 @@ src/game/actors/d_a_obj_ki_fune.cpp:
     .data.morayTail start:0x021149d4 end:0x021149dc
     .bss start:0x02114dcc end:0x02114e1c
 
-src/game/actors/d_a_obj_ki_hasira.cpp:
+src/game/actors/object/rock_pillar.cpp:
     complete
     .text start:0x02112a00 end:0x02112ef4
     .init start:0x02113978 end:0x021139e4
     .ctor start:0x02113ac4 end:0x02113ac8
     .bss start:0x02114e1c end:0x02114e44
 
-src/game/actors/d_a_obj_ki_ita.cpp:
+src/game/actors/platform/cove_floating_platform.cpp:
     complete
     .text start:0x02112ef4 end:0x02112ff8
     .init start:0x021139e4 end:0x02113a50
@@ -46,7 +46,7 @@ src/game/actors/d_a_obj_ki_ita.cpp:
     .data.morayTail start:0x02114b8c end:0x02114b98
     .bss start:0x02114e44 end:0x02114e6c
 
-src/game/actors/d_a_slide_box.cpp:
+src/game/actors/object/sliding_box.cpp:
     complete
     .text start:0x02112ff8 end:0x0211354c
     .init start:0x02113a50 end:0x02113abc

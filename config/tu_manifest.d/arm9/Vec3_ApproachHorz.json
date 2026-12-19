@@ -1,8 +1,8 @@
 {
   "id": "arm9/Vec3_ApproachHorz",
   "module": "arm9",
-  "source": "src/Vec3_ApproachHorz.cpp",
-  "promoted_source": "src/Vec3_ApproachHorz.cpp",
+  "source": "src/engine/math/vector3_step_horizontal.cpp",
+  "promoted_source": "src/engine/math/vector3_step_horizontal.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -96,7 +96,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_Vec3_ApproachHorz.cpp",
+      "symbol": "__sinit_vector3_step_horizontal.cpp",
       "address": "0x02075054",
       "size": "0x60",
       "binding": "STB_GLOBAL",
@@ -105,11 +105,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_Vec3_ApproachHorz.cpp",
+      "symbol": ".p__sinit_vector3_step_horizontal.cpp",
       "address": "0x02086ba0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word relocates to __sinit_Vec3_ApproachHorz.cpp, as retail .p__sinit_02075054 does"
+      "evidence": "constructor-table word relocates to __sinit_vector3_step_horizontal.cpp, as retail .p__sinit_02075054 does"
     }
   ],
   "compiler_only_output": [
@@ -124,13 +124,13 @@
   "undefined_symbol_aliases": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_Vec3_ApproachHorz.cpp",
+      "symbol": "__sinit_vector3_step_horizontal.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured relocation destination is global"
     },
     {
-      "symbol": ".p__sinit_Vec3_ApproachHorz.cpp",
+      "symbol": ".p__sinit_vector3_step_horizontal.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table word local; symbols.txt cannot record a local"
@@ -236,7 +236,7 @@
       "source": "0x02086ba0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_Vec3_ApproachHorz.cpp",
+      "symbol": "__sinit_vector3_step_horizontal.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02075054"
@@ -244,7 +244,7 @@
   ],
   "notes": [
     "Vec3_ApproachHorz matched as extern \"C\" inside this C++ file. ApproachLinear is a real C++ definition; its step is a scalar Fix12i (mangled i), not Fix12<int> (notes/mwccarm-codegen.md 6az).",
-    "Static initializer folded: gShort2Zero (0, 0) and gShort2One (1, 1) are file-scope Short2 values (include/Short2.h). mwcc emits __sinit_Vec3_ApproachHorz.cpp. ~Short2() is the empty inline destructor, emitted here at 0x0203b98c as _ZN6Short2D1Ev (formerly NoOpDestructor; dMgPsOpt_c's PsOptHalfSize and dScEntry_c's EntryPair, same {short, short} shape with a declared-only destructor, alias this body). Short2::SetDiff (formerly func_0203b958) joins the TU. The nodes move from @21 and @22 to @20 and @19."
+    "Static initializer folded: gShort2Zero (0, 0) and gShort2One (1, 1) are file-scope Short2 values (include/engine/math/vector2_s16.h). mwcc emits __sinit_vector3_step_horizontal.cpp. ~Short2() is the empty inline destructor, emitted here at 0x0203b98c as _ZN6Short2D1Ev (formerly NoOpDestructor; dMgPsOpt_c's PsOptHalfSize and dScEntry_c's EntryPair, same {short, short} shape with a declared-only destructor, alias this body). Short2::SetDiff (formerly func_0203b958) joins the TU. The nodes move from @21 and @22 to @20 and @19."
   ],
   "production_mode": "intact-object",
   "verification": {

@@ -74,7 +74,7 @@ the `dEnemyBase_c` tables and this row has no conflict blocker.
 
 ## Organic compiler proof
 
-The pilot block at the end of [src/runtime/actor/d_enemy_base.cpp](../src/runtime/actor/d_enemy_base.cpp) is excluded normally and
+The pilot block at the end of [src/game/actor/enemy.cpp](../src/runtime/actor/d_enemy_base.cpp) is excluded normally and
 enabled only by `-DSINIT_OWNERSHIP_PILOT`. It declares two ordinary non-const PMF
 arrays and deliberately contains no `__sinit` function. Under pinned mwccarm
 2004/b56, the compiler generates:

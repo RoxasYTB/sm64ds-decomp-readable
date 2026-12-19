@@ -157,7 +157,7 @@ adjustments):
 ### 3.3 The mesh side
 
 `KCL_File` (0x38) and `KCL_Tri` (0x10) are typed and documented in
-`include/dBgW_Kc.h`, gate-clean. **[N✓]** Load path, all matched:
+`include/engine/collision/terrain_mesh.h`, gate-clean. **[N✓]** Load path, all matched:
 
 1. `dScStage_c::LoadClsnAndObjects` ([ov002](../config/arm9/overlays/ov002/symbols.txt) 0x020fe190) — the level path.
 2. `dBgW_Kc::LoadFile(SharedFilePtr&)` (0x02017afc) — per-actor; rebases only on the
@@ -219,7 +219,7 @@ wall, else underside. **[P]**
 their own behaviour; `Update` links the object at the head of `data_0209cee8`, so the
 active set is rebuilt each frame by whoever chooses to register. `Process()` (0x02014aa8)
 is O(n²) over that list and has **exactly one caller: `dScStage_c::Render()` at 0x0202ba14** —
-verified directly, `dScStage_c::Render` (now in `src/game/stages/d_s_stage_methods.cpp`) is the only definition in `src/` that names it.
+verified directly, `dScStage_c::Render` (now in `src/game/stage/stage_scene.cpp`) is the only definition in `src/` that names it.
 **[P]**
 
 *(Call-site counts in this section and §3.6 are reloc-table derived — they count sites,
@@ -298,7 +298,7 @@ twins *are* correctly bannered. Banner all eight or fix all eight. **[P]**
 2. **The unit-basis rule** (§3.3).
 3. **The vtable slot order.** The ROM shape is
    `[0] D1, [1] D0, [2] GetPos, [3] GetOwnerID`. The matched grab test
-   `daPly_c::StartClimb` (formerly `func_ov002_020caf98`; ROM ordinal 239 of the ov002/daPly_c TU, now in [src/game/player/d_a_ply_methods.cpp](../src/game/player/d_a_ply_methods.cpp)) calls slot 2 for `GetPos`, confirming it.
+   `daPly_c::StartClimb` (formerly `func_ov002_020caf98`; ROM ordinal 239 of the ov002/daPly_c TU, now in [src/game/player/player_states.cpp](../src/game/player/d_a_ply_methods.cpp)) calls slot 2 for `GetPos`, confirming it.
 
 ---
 
@@ -322,11 +322,11 @@ concentrated in structure, status, and numbers.
 | `handoff-sphereclsn-detectclsn.md:18` | "of **16** installed mwccarm builds" | **STALE** — 25 installed |
 | `handoff-…md:14`, several headers | "build at 2004/b56, not 1.2/sp2p3" | **redundant** — #1619 dropped all pins; it is the tree-wide default |
 | `drafts-sphereclsn-detectclsn.cpp:2` | "first draft — head/AABB only, the walk and prism tests are stubs" | **WRONG** — 618 lines, every mechanism written |
-| `include/dBgCh_Lin.h` | spans 0x65 | **understated** — ≥0x78 (0x88 inferred); the `dM3dGSph` at +0x64 is missing entirely. The field naming is NOT wrong — see below |
-| `include/dBgW.h:40` | "the symbol names are on the wrong bodies" | **WRONG and self-contradicting** — its own bullets say what `symbols.txt` says; #1203 settled it. Delete the paragraph |
-| `include/dBgCh.h:41` | `ShouldPassThroughImpl` is static "which is what the mangled name spells" | **WRONG reasoning** — Itanium never encodes `this`; the declared signature also has one arg too many for the ROM's 4-register call |
+| `include/engine/collision/terrain_query_ray.h` | spans 0x65 | **understated** — ≥0x78 (0x88 inferred); the `dM3dGSph` at +0x64 is missing entirely. The field naming is NOT wrong — see below |
+| `include/engine/collision/terrain_world.h:40` | "the symbol names are on the wrong bodies" | **WRONG and self-contradicting** — its own bullets say what `symbols.txt` says; #1203 settled it. Delete the paragraph |
+| `include/engine/collision/terrain_query.h:41` | `ShouldPassThroughImpl` is static "which is what the mangled name spells" | **WRONG reasoning** — Itanium never encodes `this`; the declared signature also has one arg too many for the ROM's 4-register call |
 | `itcm.md:65` | 6 unnamed dBgW_Kc funcs, "88 bytes" | **WRONG** — 0x54 = 84 |
-| `itcm.md:384` | "the full 13-slot map is in `include/dBgW_Kc.h`" | **WRONG pointer** — it is `dBgW.h:11` |
+| `itcm.md:384` | "the full 13-slot map is in `include/engine/collision/terrain_mesh.h`" | **WRONG pointer** — it is `dBgW.h:11` |
 | `itcm.md:533` | "the **only** read of `KCL_Prism::length`" | **WRONG** — `DetectClsn(dBgCh_Gnd&).cpp:172` reads it too; and the type is `KCL_Tri` |
 | `dtor-variant-audit.md` | "enrolled destructor migrations in this tree: **zero**" | **WRONG** — `src/_ZN7dBgW_KcD1Ev.cpp` is one |
 | `docs/class-reference.html` | `dCc_c` has "2 live slots" | **WRONG** — 4. **FIXED 2026-08-19**; the same defect also hid `dFader_c` (2→10) and `mHeap::Heap_t` (2→16) |
@@ -1220,7 +1220,7 @@ neighbours, and `check_header_offsets` is blinded by span-form padding.
   ### Three invented constructs retired, all byte-neutral or better
 
   * `struct Vtx3 { s32 e[3]; ~Vtx3(){} }` was the draft's own type, invented to block
-    scalarization. `include/types.h` already has `Vector3` -- same three words, same
+    scalarization. `include/base_types.h` already has `Vector3` -- same three words, same
     empty destructor, declared for the same reason. Byte-identical.
   * `volatile s16 cr[3]` read through a volatile view -> plain `s16 cr[3]` read
     through a `const s16 *` view. Within one instruction, and it is the enabler above.

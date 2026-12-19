@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020b8f50",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_picker_scene.cpp",
-  "promoted_source": "src/ui/menus/dsmt_picker_scene.cpp",
+  "source": "src/menu/doodle/doodle_stage.cpp",
+  "promoted_source": "src/menu/doodle/doodle_stage.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

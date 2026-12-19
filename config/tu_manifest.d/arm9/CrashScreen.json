@@ -1,8 +1,8 @@
 {
   "id": "arm9/CrashScreen",
   "module": "arm9",
-  "source": "src/CrashScreen.cpp",
-  "promoted_source": "src/CrashScreen.cpp",
+  "source": "src/boot/fatal_error_screen.cpp",
+  "promoted_source": "src/boot/fatal_error_screen.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

@@ -7,7 +7,7 @@
     .data.doorStates start:0x021480d4 end:0x0214814c kind:data align:4
     .data.afterDoorPmf start:0x0214814c end:0x02148600 kind:data align:4
     .bss        start:0x02148600 end:0x02148a80 kind:bss align:32
-src/game/actors/d_a_btfly.cpp:
+src/game/actors/object/butterfly.cpp:
     complete
     .text start:0x02140d80 end:0x02141f04
     .init start:0x021473bc end:0x021474e8
@@ -15,7 +15,7 @@ src/game/actors/d_a_btfly.cpp:
     .data start:0x02147e20 end:0x02147f18
     .bss start:0x02148600 end:0x02148668
 
-src/game/actors/d_a_ibl.cpp:
+src/game/actors/object/rolling_iron_ball.cpp:
     complete
     .text start:0x02141f04 end:0x021431c4
     .init start:0x021474e8 end:0x021475a4
@@ -23,7 +23,7 @@ src/game/actors/d_a_ibl.cpp:
     .data start:0x02147f18 end:0x02147ff8
     .bss start:0x02148668 end:0x021486a4
 
-src/game/actors/d_a_wanwan2.cpp:
+src/game/actors/enemy/unchained_chomp.cpp:
     complete
     .text start:0x021431c4 end:0x021443f4
     .data start:0x02147ff8 end:0x021480d0
@@ -31,7 +31,7 @@ src/game/actors/d_a_wanwan2.cpp:
     .ctor start:0x02147df0 end:0x02147df4
     .bss start:0x021486a4 end:0x02148704
 
-src/game/actors/d_a_door.cpp:
+src/game/actors/object/door.cpp:
     complete
     .text start:0x021443f4 end:0x021458d4
     .data.doorKeyModels start:0x021480d0 end:0x021480d4
@@ -41,7 +41,7 @@ src/game/actors/d_a_door.cpp:
     .ctor start:0x02147df4 end:0x02147df8
     .bss start:0x0214870c end:0x02148934
 
-src/game/actors/d_a_star_gate.cpp:
+src/game/actors/object/star_door.cpp:
     complete
     .text start:0x021458d4 end:0x0214620c
     .init start:0x02147a70 end:0x02147bc0
@@ -49,7 +49,7 @@ src/game/actors/d_a_star_gate.cpp:
     .data.afterDoorPmf start:0x02148334 end:0x02148448
     .bss start:0x02148934 end:0x021489a4
 
-src/game/actors/d_a_fish.cpp:
+src/game/actors/object/fish.cpp:
     complete
     .text start:0x0214620c end:0x02146d7c
     .init start:0x02147bc0 end:0x02147d7c
@@ -58,7 +58,7 @@ src/game/actors/d_a_fish.cpp:
     .data.afterDoorPmf start:0x02148448 end:0x02148480
     .bss start:0x021489a4 end:0x02148a54
 
-src/game/actors/d_a_obj_path_lift.cpp:
+src/game/actors/platform/path_following_lift.cpp:
     complete
     .text start:0x02146d7c end:0x021473a4
     .init start:0x02147d7c end:0x02147de8

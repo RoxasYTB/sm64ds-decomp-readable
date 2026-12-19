@@ -26,7 +26,7 @@
       "address": "0x020ee42c",
       "name": "~dBgActor_c (D1)",
       "size": "0x38",
-      "note": "body defined INLINE in include/dBgActor_c.h; this out-of-line copy exists only because the vtable is emitted here"
+      "note": "body defined INLINE in include/game/actor/terrain_actor.h; this out-of-line copy exists only because the vtable is emitted here"
     },
     {
       "slot": 17,
@@ -95,7 +95,7 @@
     "functions": 11
   },
   "size": "0x320",
-  "size_evidence": "include/dBgActor_c.h carries a compile-time assert at 0x320 and the header's provenance note (notes/platform-provenance.md) derives it from the field span plus the tail padding daObjRc_Guruguru_c::mAngVelY uses. Independently corroborated by commit a6486519a: daObjMc_Metalnet_c's factory `new` literal is 0x320 and that class adds no field.",
+  "size_evidence": "include/game/actor/terrain_actor.h carries a compile-time assert at 0x320 and the header's provenance note (notes/platform-provenance.md) derives it from the field span plus the tail padding daObjRc_Guruguru_c::mAngVelY uses. Independently corroborated by commit a6486519a: daObjMc_Metalnet_c's factory `new` literal is 0x320 and that class adds no field.",
   "fields": [
     {
       "offset": "0x0d4",

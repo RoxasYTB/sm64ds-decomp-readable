@@ -1,12 +1,12 @@
 {
   "id": "ov002/dM3dGLin",
   "module": "ov002",
-  "source": "src/engine/collision/d_m3d_g_lin.cpp",
-  "promoted_source": "src/engine/collision/d_m3d_g_lin.cpp",
+  "source": "src/engine/collision/geometry_segment.cpp",
+  "promoted_source": "src/engine/collision/geometry_segment.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "contiguous linker run: 0x20fea4c..0x20feabc, 4 function(s): the unnamed helpers at 0x020fea4c/0x020fea68 are this class's endpoint accessors GetEnd/GetStart (include/dM3dGLin.h); LevelObjects.json's right boundary already records the corrected cut -- 'the four functions at 0x020fea4c..0x020feabc are a dBgCh_Lin group', tu_map's 0x020fea84 cut was wrong",
+    "contiguous linker run: 0x20fea4c..0x20feabc, 4 function(s): the unnamed helpers at 0x020fea4c/0x020fea68 are this class's endpoint accessors GetEnd/GetStart (include/engine/collision/geometry_segment.h); LevelObjects.json's right boundary already records the corrected cut -- 'the four functions at 0x020fea4c..0x020feabc are a dBgCh_Lin group', tu_map's 0x020fea84 cut was wrong",
     "class label(s): dM3dGLin",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)"
   ],

@@ -4,10 +4,10 @@
   "base_commit": "39e85ae247da338885b6063c69bf7fef40e99454",
   "candidate": "this commit; immutable SHA recorded by the queue",
   "completion": "partial",
-  "source": "src/runtime/graphics/fader/d_fader.cpp",
+  "source": "src/engine/display/screen_fader.cpp",
   "raw_object_comparison": {
     "baseline_commit": "39e85ae247da338885b6063c69bf7fef40e99454",
-    "candidate_source": "src/runtime/graphics/fader/d_fader.cpp",
+    "candidate_source": "src/engine/display/screen_fader.cpp",
     "candidate_source_sha256": "ffe77bcda5c661173978225292d8647abfa2fc2dbc177c53c57d1a62de0f7a2b",
     "baseline_source_sha256": "ef31535175d59c73cad8ce24a9cdc58aa72db44631236f8db9d327cec1139bfc",
     "compiler": "2004/b56",
@@ -64,7 +64,7 @@
     "policy_changed": false
   },
   "strict_linkcheck": {
-    "command": "python tools/prepush_linkcheck.py --files src/runtime/graphics/fader/d_fader.cpp --json build/fader-clean1018-linkcheck.json",
+    "command": "python tools/prepush_linkcheck.py --files src/engine/display/screen_fader.cpp --json build/fader-clean1018-linkcheck.json",
     "exit_code": 0,
     "verified": 30,
     "blind": 0,

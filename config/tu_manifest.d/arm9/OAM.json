@@ -1,13 +1,13 @@
 {
   "id": "arm9/OAM",
   "module": "arm9",
-  "source": "src/engine/oam/OAM.cpp",
-  "promoted_source": "src/engine/oam/OAM.cpp",
+  "source": "src/engine/render/sprite_oam.cpp",
+  "promoted_source": "src/engine/render/sprite_oam.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "CONTIGUOUS AND EXHAUSTIVE: 0x02020820..0x02021a04 is covered by this single src/engine/oam/OAM.cpp complete entry with no gap and no overlap; bounded below by src/system/oam/OamAnimation_Update.cpp (ends 0x02020820) and above by dPa_c::level_c::cutTable (starts 0x02021a04).",
-    "SINGLE CLASS: every function in the range is an OAM member (include/OAM.h). OAM is not polymorphic -- no RTTI/vtable/ctor/dtor -- so no key-function partition applies."
+    "CONTIGUOUS AND EXHAUSTIVE: 0x02020820..0x02021a04 is covered by this single src/engine/render/sprite_oam.cpp complete entry with no gap and no overlap; bounded below by src/engine/render/sprite_anim_step.cpp (ends 0x02020820) and above by dPa_c::level_c::cutTable (starts 0x02021a04).",
+    "SINGLE CLASS: every function in the range is an OAM member (include/engine/render/sprite_oam.h). OAM is not polymorphic -- no RTTI/vtable/ctor/dtor -- so no key-function partition applies."
   ],
   "sections": [
     {
@@ -146,10 +146,10 @@
     }
   ],
   "notes": [
-    "HAND-ASSEMBLED. The two Fix12-by-value Render overloads cannot be member definitions (the by-value-class wall, documented in include/OAM.h): the 7-arg one stays an extern \"C\" def and the 10-arg one is compiled under `#pragma cplusplus off` inside the TU -- its shard was a `.c` file and only the C front end reproduces the frame (+8 bytes of locals under C++).",
+    "HAND-ASSEMBLED. The two Fix12-by-value Render overloads cannot be member definitions (the by-value-class wall, documented in include/engine/render/sprite_oam.h): the 7-arg one stays an extern \"C\" def and the 10-arg one is compiled under `#pragma cplusplus off` inside the TU -- its shard was a `.c` file and only the C front end reproduces the frame (+8 bytes of locals under C++).",
     "`#pragma defer_codegen off` is load-bearing and the file lists members ROM-ascending: deferred codegen reads optimization pragmas last-wins at end of file, which leaked LoadAffineParams' trailing offs backward onto the 10-arg Render (0x688 vs 0x690). With parse-time codegen each pragma bracket applies where written and emission order is source order.",
     "Four local decompositions of the 8-byte attribute entry survive under unique names: OamAttrEntry (Render's hardware-entry bitfields), OamAttrTpl (the 7-arg Render's template bitfields), OamAttrRaw/OamEntryRaw (the 10-arg Render's a01/a2/a3 word view), OAMEntry (Reset's a/b pair). Shared OamAttr stays the parameter type on every member signature; each body binds its view in one cast.",
-    "include/OAM.h gained `static void Reset();` -- the only member the header lacked (the shard had dodged it with `namespace OAM`, which cannot coexist with `struct OAM` in one TU)."
+    "include/engine/render/sprite_oam.h gained `static void Reset();` -- the only member the header lacked (the shard had dodged it with `namespace OAM`, which cannot coexist with `struct OAM` in one TU)."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

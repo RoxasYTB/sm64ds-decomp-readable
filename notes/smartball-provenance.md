@@ -34,7 +34,7 @@ its index into those tables. Both are base fields; both are named now (last
 section).
 
 
-## cMgSmartball_ball_c (`include/cMgSmartball_ball_c.h`)
+## cMgSmartball_ball_c (`include/minigame/bingo_ball/bingo_ball_ball.h`)
 
 16 of 17 `unk_` fields named.
 
@@ -72,7 +72,7 @@ is the search this family's remaining `unk_` fields should get before anyone
 concludes they have no reader.
 
 
-## cMgSmartball_slot_c (`include/cMgSmartball_slot_c.h`)
+## cMgSmartball_slot_c (`include/minigame/bingo_ball/bingo_ball_slot.h`)
 
 11 of 11 named. It is a three-reel slot machine, and the three out-of-scope
 helpers are what say so.
@@ -92,7 +92,7 @@ helpers are what say so.
 | 0x084 | `mSoundHandle` | [func_ov006_0210fb58](../src/minigames/d_s_mg_smartball.cpp) does `*(int*)(c+0x84) = Sound_PlayIfNotActive(*(int*)(c+0x84), 2, 0x1a6, 0)` -- the handle fed back in as its own first argument -- and clears it when the loop should stop. |
 
 
-## cMgSmartball_board_c (`include/cMgSmartball_board_c.h`)
+## cMgSmartball_board_c (`include/minigame/bingo_ball/bingo_ball_board.h`)
 
 7 of 7 named. A 3x3 board of flip-over cells plus the eight lines through it.
 
@@ -107,7 +107,7 @@ helpers are what say so.
 | 0x098 | `mLinesScored` | [func_ov006_0210ef48](../src/minigames/d_s_mg_smartball.cpp) increments it once per line it completes; `SaveSnapshot` switches on it to pick one of four jingles. A count, not a timer -- nothing ever decrements it. |
 
 
-## cMgSmartball_kinoko_c (`include/cMgSmartball_kinoko_c.h`)
+## cMgSmartball_kinoko_c (`include/minigame/bingo_ball/bingo_ball_kinoko.h`)
 
 3 of 3 named.
 
@@ -118,7 +118,7 @@ helpers are what say so.
 | 0x03c | `mHitTimer` | `SaveSnapshot` ages it and, in its last four frames, sweeps `mgr+0x4688` for a live ball within 0x11000 -- re-arming to 4 while one is still resting on the mushroom. For a variant-1 mushroom it also drives the base's `mRadius` down by 0x1000 a frame while it runs and back to 0x7000 once it drains, which is the squash `Update` turns into a render scale. |
 
 
-## cMgSmartball_wing_c (`include/cMgSmartball_wing_c.h`)
+## cMgSmartball_wing_c (`include/minigame/bingo_ball/bingo_ball_wing.h`)
 
 2 of 5 named. All five are zeroed by `RestoreInitial`, but only two are ever
 read back, and neither reader is a method of this class.
@@ -137,7 +137,7 @@ Left `unk_`, deliberately:
 | 0x03c | Set to 1 by the same call, zeroed by `RestoreInitial`. No reader. |
 
 
-## cMgSmartball_propeller_c (`include/cMgSmartball_propeller_c.h`)
+## cMgSmartball_propeller_c (`include/minigame/bingo_ball/bingo_ball_propeller.h`)
 
 2 of 2 named. The pair is a classic ease-toward-target, and the ease is the
 whole evidence: one field is stepped toward the other.
@@ -153,7 +153,7 @@ required 0xac, because mwcc CSEs the repeated load; the raw-cast shape is
 load-bearing. `Update` and `RestoreInitial` are unaffected -- see the header.
 
 
-## cMgSmartball_pushswitch_c (`include/cMgSmartball_pushswitch_c.h`)
+## cMgSmartball_pushswitch_c (`include/minigame/bingo_ball/bingo_ball_pushswitch.h`)
 
 1 of 1 named.
 
@@ -162,7 +162,7 @@ load-bearing. `Update` and `RestoreInitial` are unaffected -- see the header.
 | 0x034 | `mReleaseDelay` | How long the switch stays down once nothing is holding it. [func_ov006_0210e1fc](../src/minigames/d_s_mg_smartball.cpp) -- the ball-vs-switch proximity test -- presses the switch: it sets the base's `unk_031`, arms this field with 0xa, starts the slot machine ([func_ov006_0210fb04](../src/minigames/d_s_mg_smartball.cpp) on `mgr+0x4778`) and plays sound 0x1a4. `SaveSnapshot` then ages it while positive and, only while `unk_031` is set, calls [func_ov006_0210e120](../src/minigames/d_s_mg_smartball.cpp), which returns 1 exactly when NO active ball is within 0x12000 of the switch. Clear and drained to zero -> `unk_031` is cleared and the switch pops back out; a ball still near -> the field is reloaded to 0xa. So the ten frames are counted from the last frame a ball was on it, not from the press. `RestoreInitial` zeroes it. |
 
 
-## cMgSmartball_ana_c (`include/cMgSmartball_ana_c.h`)
+## cMgSmartball_ana_c (`include/minigame/bingo_ball/bingo_ball_ana.h`)
 
 1 of 1 named. `ana` is the hole a ball drops into.
 
@@ -171,7 +171,7 @@ load-bearing. `Update` and `RestoreInitial` are unaffected -- see the header.
 | 0x034 | `mRespawnTimer` | Armed with 0x3c -- one second -- by [func_ov006_021115cc](../src/minigames/d_s_mg_smartball.cpp), which [func_ov006_02112ad8](../src/minigames/d_s_mg_smartball.cpp) (the ball physics) calls on this hole the frame a ball falls in; the same call raises the base's `unk_031` and plays the effect. `SaveSnapshot` ages it and, on the frame it reaches zero, calls [func_ov006_02114ec0](../src/minigames/d_s_mg_smartball.cpp) on the manager -- which walks the ball table and puts the first active ball not yet in play INTO play -- and sets the base's `unk_032`. So the field is the delay between losing a ball down this hole and being served the next one. `Update` treats it as exactly that: while `unk_031` is set it picks one of three warning sprites at the 0x28 and 0x14 thresholds, i.e. the countdown is shown to the player. `RestoreInitial` zeroes it. |
 
 
-## cMgSmartball_spring_c (`include/cMgSmartball_spring_c.h`)
+## cMgSmartball_spring_c (`include/minigame/bingo_ball/bingo_ball_spring.h`)
 
 3 of 5 named.
 
@@ -216,7 +216,7 @@ rebound.
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x004 | `mpManager` | Every child dereferences it as the `dScMgSmartball_c` that owns the object: `mgr+0x4664`, `mgr+0x4668`, `mgr+0x4670`, `mgr+0x4688`, `mgr+0x46bc`, `mgr+0x595c`, `mgr+0x595d`. Declared `dScMgSmartball_c *`: the manager's own layout lives in `include/dScMgSmartball_c.h`, so the field is a real pointer and every reader dereferences it directly. |
+| 0x004 | `mpManager` | Every child dereferences it as the `dScMgSmartball_c` that owns the object: `mgr+0x4664`, `mgr+0x4668`, `mgr+0x4670`, `mgr+0x4688`, `mgr+0x46bc`, `mgr+0x595c`, `mgr+0x595d`. Declared `dScMgSmartball_c *`: the manager's own layout lives in `include/minigame/bingo_ball.h`, so the field is a real pointer and every reader dereferences it directly. |
 | 0x020 | `mVel0` | `cMgSmartball_ball_c::SaveSnapshot` does `mCurrent0 += mVel0; mCurrent1 += mVel1;` -- and passes `&mVel0` to `Vector2::Len` as a 2-vector, i.e. the pair is contiguous and is a velocity, not two unrelated scalars. |
 | 0x024 | `mVel1` | Same statement; also the value `cMgSmartball_spring_c::SaveSnapshot` eases `mCurrent1` back to rest with. |
 | 0x028 | `mRadius` | Each child's constructor writes its own constant (0x8000 ball, 0x14000 pakkun, 0x18000 board, 0x20000 dokan/propeller/spring, 0x7000 kinoko) and both readers use it as a distance: `cMgSmartball_ball_c::SaveSnapshot` compares a signed plane distance against `-mRadius`, and `cMgSmartball_kinoko_c` eases it to 0 and back to 0x7000 as the mushroom squashes, with `Update` turning it into a render scale. |
@@ -231,7 +231,7 @@ Left `unk_`, deliberately:
 | 0x032 | The low byte of a 16-bit angle to wing (signed) and propeller (unsigned), an independent flag to ana, a board cell to board. Same problem, and the two angle readers disagree with each other on signedness. |
 | 0x033 | The high byte of that angle; a board cell. |
 
-0x031/0x032/0x033 stay three `u8`s -- see `include/cMgSmartball_object_c.h`,
+0x031/0x032/0x033 stay three `u8`s -- see `include/minigame/bingo_ball/bingo_ball_object.h`,
 which records why three children read the same three bytes three incompatible
 ways. The three fields with names in the first pass (`mCurrent0/1`,
 `mSnapshot0/1`, `mInitial0/1`) are unchanged.

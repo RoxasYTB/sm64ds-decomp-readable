@@ -1,8 +1,8 @@
 {
   "id": "ov078/daBombking_c",
   "module": "ov078",
-  "source": "src/game/actors/d_a_bombking.cpp",
-  "promoted_source": "src/game/actors/d_a_bombking.cpp",
+  "source": "src/game/actors/boss/king_bob_omb.cpp",
+  "promoted_source": "src/game/actors/boss/king_bob_omb.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -697,91 +697,91 @@
       "address": "0x02126ee0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c1 (data/enemy/bombking/bombking_struggle.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c1 (data/enemy/bombking/bombking_struggle.bca)."
     },
     {
       "symbol": "gBombkingWalk1AnimationFile",
       "address": "0x02126ee8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c5 (data/enemy/bombking/bombking_walk1.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c5 (data/enemy/bombking/bombking_walk1.bca)."
     },
     {
       "symbol": "gBombkingThrowAnimationFile",
       "address": "0x02126ef0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c2 (data/enemy/bombking/bombking_throw.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c2 (data/enemy/bombking/bombking_throw.bca)."
     },
     {
       "symbol": "gBombkingStartAnimationFile",
       "address": "0x02126ef8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c0 (data/enemy/bombking/bombking_start.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c0 (data/enemy/bombking/bombking_start.bca)."
     },
     {
       "symbol": "gBombkingGetupAnimationFile",
       "address": "0x02126f00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2bc (data/enemy/bombking/bombking_getup.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2bc (data/enemy/bombking/bombking_getup.bca)."
     },
     {
       "symbol": "gBombkingJumpedAnimationFile",
       "address": "0x02126f08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2be (data/enemy/bombking/bombking_jumped.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2be (data/enemy/bombking/bombking_jumped.bca)."
     },
     {
       "symbol": "gBombkingJumpAnimationFile",
       "address": "0x02126f10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2bd (data/enemy/bombking/bombking_jump.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2bd (data/enemy/bombking/bombking_jump.bca)."
     },
     {
       "symbol": "gBombkingLiftAnimationFile",
       "address": "0x02126f18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2bf (data/enemy/bombking/bombking_lift.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2bf (data/enemy/bombking/bombking_lift.bca)."
     },
     {
       "symbol": "gBombkingDamageAnimationFile",
       "address": "0x02126f20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2bb (data/enemy/bombking/bombking_damage.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2bb (data/enemy/bombking/bombking_damage.bca)."
     },
     {
       "symbol": "gBombkingWalk2AnimationFile",
       "address": "0x02126f28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c6 (data/enemy/bombking/bombking_walk2.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c6 (data/enemy/bombking/bombking_walk2.bca)."
     },
     {
       "symbol": "gBombkingWait2AnimationFile",
       "address": "0x02126f30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c4 (data/enemy/bombking/bombking_wait2.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c4 (data/enemy/bombking/bombking_wait2.bca)."
     },
     {
       "symbol": "gBombkingModelFile",
       "address": "0x02126f38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "ModelFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c7 (data/enemy/bombking/bomb_king.bmd)."
+      "evidence": "ModelFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c7 (data/enemy/bombking/bomb_king.bmd)."
     },
     {
       "symbol": "gBombkingWait1AnimationFile",
       "address": "0x02126f40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c3 (data/enemy/bombking/bombking_wait1.bca)."
+      "evidence": "AnimFile; this TU's initializer (__sinit_king_bob_omb.cpp) constructs runtime handle 0x2c3 (data/enemy/bombking/bombking_wait1.bca)."
     },
     {
       "symbol": "sBombkingModelFileDtorNode",
@@ -1149,7 +1149,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_02126ef8' differs between the legacy file that used to hold EnterActivate and the one that held _ZN12daBombking_c13InitResourcesEv; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held _ZN12daBombking_c13InitResourcesEv; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): local declaration ('typedef', 's16') differs between the legacy file that used to hold TickCarryPlayer and the one that held TickHomeTalk; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "Static initializer folded: the model and twelve animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the eighteen two-PMF state records are real definitions in d_a_bombking.cpp, replacing the handwritten src/unnamed/ov078/__sinit_ov078_02126660.cpp. mwcc emits __sinit_d_a_bombking.cpp (0x674), its .ctor word, the thirty-six PMF literals and the fifteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov078 holds one TU; its only .ctor word is 0x02126cd4. The 0x02126ffc record's tick handler, TickKnockback, was a free function; naming it in the record needs a member, and the member spelling now reproduces it byte for byte (match.py, ov078 0x021240a0 size 0x320), so it becomes daBombking_c::TickKnockback and its symbols.txt row and attribution override take the mangled name. The same change claims sCollisionSphereOffset (the collision-sphere offset {0, 0x3c000, 0}), so .data is one run 0x02126ce0..0x02126ec8. The carry-offset array sHeldPlayerCarryOffsets is the terminal .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the two interior labels it covers to zero: data_ov078_02127124 stays for the ambiguous ov022/ov030 references, and sHeldPlayerCarryOffsetsRow1 stays because dsd resolves the initializer's element-1 pool word (0x02126bf4) to the nearest preceding label; the manifest records that word as sHeldPlayerCarryOffsets + 0xc, as mwcc emits it.",
+    "Static initializer folded: the model and twelve animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the eighteen two-PMF state records are real definitions in d_a_bombking.cpp, replacing the handwritten src/unnamed/ov078/__sinit_ov078_02126660.cpp. mwcc emits __sinit_king_bob_omb.cpp (0x674), its .ctor word, the thirty-six PMF literals and the fifteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov078 holds one TU; its only .ctor word is 0x02126cd4. The 0x02126ffc record's tick handler, TickKnockback, was a free function; naming it in the record needs a member, and the member spelling now reproduces it byte for byte (match.py, ov078 0x021240a0 size 0x320), so it becomes daBombking_c::TickKnockback and its symbols.txt row and attribution override take the mangled name. The same change claims sCollisionSphereOffset (the collision-sphere offset {0, 0x3c000, 0}), so .data is one run 0x02126ce0..0x02126ec8. The carry-offset array sHeldPlayerCarryOffsets is the terminal .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the two interior labels it covers to zero: data_ov078_02127124 stays for the ambiguous ov022/ov030 references, and sHeldPlayerCarryOffsetsRow1 stays because dsd resolves the initializer's element-1 pool word (0x02126bf4) to the nearest preceding label; the manifest records that word as sHeldPlayerCarryOffsets + 0xc, as mwcc emits it.",
     "Collision property member calls replace local helper declarations. Reconciled 51 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (152 sections, 634 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -1805,7 +1805,7 @@
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
-      "reason": "include/types.h gives Vector3 a declared, empty destructor (the ROM destroys arrays of it). Four members of this TU hold Vector3 locals, which odr-uses it, so mwcc emits a vague-linkage copy. The cartridge keeps the canonical copy at arm9:0x020072c0 (4 bytes, `bx lr`), outside this TU's licensed range, so dsd supplies it independently.",
+      "reason": "include/base_types.h gives Vector3 a declared, empty destructor (the ROM destroys arrays of it). Four members of this TU hold Vector3 locals, which odr-uses it, so mwcc emits a vague-linkage copy. The cartridge keeps the canonical copy at arm9:0x020072c0 (4 bytes, `bx lr`), outside this TU's licensed range, so dsd supplies it independently.",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0"
     },
@@ -3383,7 +3383,7 @@
       "source": "0x02126cd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_bombking.cpp",
+      "symbol": "__sinit_king_bob_omb.cpp",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126660"
@@ -3760,7 +3760,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_bombking.cpp",
+      "symbol": "__sinit_king_bob_omb.cpp",
       "address": "0x02126660",
       "size": "0x674",
       "binding": "STB_GLOBAL",
@@ -3769,7 +3769,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_bombking.cpp",
+      "symbol": ".p__sinit_king_bob_omb.cpp",
       "address": "0x02126cd4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -4035,13 +4035,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_bombking.cpp",
+      "symbol": "__sinit_king_bob_omb.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_bombking.cpp",
+      "symbol": ".p__sinit_king_bob_omb.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

@@ -1,13 +1,13 @@
 {
   "id": "arm9/CP154",
   "module": "arm9",
-  "source": "src/engine/cp15/CP154.cpp",
-  "promoted_source": "src/engine/cp15/CP154.cpp",
+  "source": "src/lib/nitro/os/os_cp15_control.cpp",
+  "promoted_source": "src/lib/nitro/os/os_cp15_control.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x0206da64..0x0206dab4, 5 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
-    "TOP EDGE: AtomicSwap (`swp` atomic helper, 0x0206dab4..0x0206dabc) begins exactly where the run ends; it heads the cstd tail run in src/cstd4.cpp per the `cstd tail` fold note. BOTTOM EDGE: Isd_BeginBusAccess ends at 0x0206ce90; 0x0206ce90..0x0206da64 is not an enrolled entry, so the next enrolled function after it is CP15_EnableMPUGetPrev.",
+    "TOP EDGE: AtomicSwap (`swp` atomic helper, 0x0206dab4..0x0206dabc) begins exactly where the run ends; it heads the cstd tail run in src/lib/msl/msl_exit_handlers.cpp per the `cstd tail` fold note. BOTTOM EDGE: Isd_BeginBusAccess ends at 0x0206ce90; 0x0206ce90..0x0206da64 is not an enrolled entry, so the next enrolled function after it is CP15_EnableMPUGetPrev.",
     "Fold note: `CP15 region 7` in notes/mangled-fold-decisions.md gives the run 0x0206daa4..0x0206dab4 for the two MPU methods; job X03 widened it left to include the three unnamed p15 coprocessor primitives (mrc/mcr) that sit immediately before them. Not the CP15.cpp body (0x02058bb0..0x02058c84): a second, separate CP15 emission."
   ],
   "sections": [

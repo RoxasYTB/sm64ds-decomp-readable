@@ -1,8 +1,8 @@
 {
   "id": "ov091/daLinelift2_c",
   "module": "ov091",
-  "source": "src/game/actors/d_a_linelift2.cpp",
-  "promoted_source": "src/game/actors/d_a_linelift2.cpp",
+  "source": "src/game/actors/platform/line_lift.cpp",
+  "promoted_source": "src/game/actors/platform/line_lift.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -153,7 +153,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_linelift2.cpp",
+      "symbol": "__sinit_line_lift.cpp",
       "address": "0x021345dc",
       "size": "0x10c",
       "binding": "STB_GLOBAL",
@@ -162,7 +162,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_linelift2.cpp",
+      "symbol": ".p__sinit_line_lift.cpp",
       "address": "0x02134b6c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -282,13 +282,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_linelift2.cpp",
+      "symbol": "__sinit_line_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_linelift2.cpp",
+      "symbol": ".p__sinit_line_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -581,7 +581,7 @@
       "source": "0x02134b6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_linelift2.cpp",
+      "symbol": "__sinit_line_lift.cpp",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x021345dc"

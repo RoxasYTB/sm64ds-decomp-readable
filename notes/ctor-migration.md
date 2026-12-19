@@ -13,15 +13,15 @@ typed-subobject constructor (dBgCh_Actr).
 
 | file | function | ROM |
 |---|---|---|
-| `src/engine/model/d_ext_model.cpp` | `dExtModel_c::dExtModel_c()` | 0x02017150, 0x18 |
+| `src/engine/model/model_variants.cpp` | `dExtModel_c::dExtModel_c()` | 0x02017150, 0x18 |
 | `src/_ZN17dExtSimpleModel_cC1Ev.cpp` | `dExtSimpleModel_c::dExtSimpleModel_c()` | 0x02016d58, 0x50 |
-| `src/engine/model/d_ext_model.cpp` | `dExtCommonModel_c::dExtCommonModel_c()` | 0x02016204, 0x50 |
-| `src/engine/model/d_ext_model.cpp` | `dExtShadowModel_c::dExtShadowModel_c()` | 0x02016068, 0x34 |
-| `src/engine/path/PathPtr.cpp` | `PathPtr::PathPtr()` | 0x0203ad74, 0x10 |
-| `src/engine/collision/d_m3d_g_sph.cpp` | `dM3dGSph::dM3dGSph()` | 0x0203ac60, 0x10 |
-| `src/engine/collision/d_bg_ch_lin.cpp` | `dBgCh_Lin::dBgCh_Lin()` | 0x020377b0, 0x5c |
+| `src/engine/model/model_variants.cpp` | `dExtCommonModel_c::dExtCommonModel_c()` | 0x02016204, 0x50 |
+| `src/engine/model/model_variants.cpp` | `dExtShadowModel_c::dExtShadowModel_c()` | 0x02016068, 0x34 |
+| `src/engine/path/path_cursor.cpp` | `PathPtr::PathPtr()` | 0x0203ad74, 0x10 |
+| `src/engine/collision/geometry_sphere.cpp` | `dM3dGSph::dM3dGSph()` | 0x0203ac60, 0x10 |
+| `src/engine/collision/terrain_query_ray.cpp` | `dBgCh_Lin::dBgCh_Lin()` | 0x020377b0, 0x5c |
 | `src/_ZN12dBgCh_SphCrrC1Ev.cpp` | `dBgCh_SphCrr::dBgCh_SphCrr()` | 0x02037d18, 0x6c |
-| `src/engine/collision/d_bg_ch_gnd.cpp` | `dBgCh_Gnd::dBgCh_Gnd()` | 0x02037570, 0x40 |
+| `src/engine/collision/terrain_query_ground.cpp` | `dBgCh_Gnd::dBgCh_Gnd()` | 0x02037570, 0x40 |
 
 The seventh is the tree's **first multiple-inheritance constructor**: its
 header declares `dBgCh_Lin : dBgCh, dBgPi, dM3dGLin` straight out of the
@@ -157,7 +157,7 @@ synthesises the base construction inline — the ROM's out-of-line call never
 appears and the candidate lands tens of bytes short. Declared-but-not-defined
 in the class body is what makes every derived constructor emit
 `bl _ZN…C…Ev`. This is already how `dExtSimpleModel_c()` was declared in
-`include/dExtSimpleModel_c.h`; this wave added the same declaration to `dExtModel_c`,
+`include/engine/model/model_simple.h`; this wave added the same declaration to `dExtModel_c`,
 `dExtCommonModel_c`, and `dExtShadowModel_c`.
 
 Risk to check when adding one: every TU that value-constructs the class or a
@@ -234,7 +234,7 @@ Nothing anywhere constructs a standalone `fBase_c` — it is pure machinery
 with no complete-object instantiation site — so the C1 label was never
 contradicted until derived constructors were migrated for real. Renamed to
 `_ZN7fBase_cC2Ev` across symbols.txt, the file itself (git mv), delinks,
-17 caller files' externs, `include/fBase_c.h`, and `tu_manifest.json`.
+17 caller files' externs, `include/game/framework/process_root.h`, and `tu_manifest.json`.
 Eligible 11064 → 11065; ROM 106/106 exact.
 
 The naming pass did not initially change the function's hand-written asm. That
@@ -493,7 +493,7 @@ asm transcription, or absent.
    root TU and removes the chain's former asm dependency. Continue upward with
    `dActor_cC1/C2Ev` 0x020113c0/0x0201150c and `dEnemyBase_cC2Ev` 0x020aed98 ·
    ~~`dBgActor_cC2Ev` 0x020eea50~~ DONE (2026-08-24): real and empty-bodied
-   once `dActor_c()` was DECLARED in include/dActor_c.h -- the declaration
+   once `dActor_c()` was DECLARED in include/game/actor/game_actor.h -- the declaration
    points at the hand-spelt extern "C" C1/C2 pair (not the key function, so
    no TU coins a vtable), and the derived constructor emits
    `bl _ZN8dActor_cC2Ev` instead of inlining the base. The remaining two are

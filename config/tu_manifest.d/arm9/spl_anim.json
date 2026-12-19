@@ -1,8 +1,8 @@
 {
   "id": "arm9/spl_anim",
   "module": "arm9",
-  "source": "src/engine/particle/spl_anim.c",
-  "promoted_source": "src/engine/particle/spl_anim.c",
+  "source": "src/lib/nnsys/spl/spl_animation.c",
+  "promoted_source": "src/lib/nnsys/spl/spl_animation.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

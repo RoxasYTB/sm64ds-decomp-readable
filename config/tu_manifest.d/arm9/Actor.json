@@ -1,15 +1,15 @@
 {
   "id": "arm9/Actor",
   "module": "arm9",
-  "source": "src/runtime/actor/d_actor.cpp",
-  "promoted_source": "src/runtime/actor/d_actor.cpp",
+  "source": "src/game/actor/game_actor.cpp",
+  "promoted_source": "src/game/actor/game_actor.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "CONTIGUOUS AND EXHAUSTIVE: this TU's licensed span 0x0200f658..0x02011654 is covered by exactly 97 config/arm9/symbols.txt function symbols with NO gap and no overlap, every one `complete` in config/arm9/delinks.txt with a .text section and nothing else.",
     "NOT FROM tu_map.py: tools/tu_map.py reports the arm9 main module as under-segmented and emits ONE unit, 0x20049f0..0x20707a4, 2984 functions, 70+ class labels. There is no candidate id for this range; the unit was assembled by hand and this evidence list replaces the generator's.",
     "EMISSION ORDER, and this is the strongest single item. mwccarm 2004/b56 emits one .text section per function in the REVERSE of source order, so the ROM's HIGHEST licensed address is the source file's FIRST function: BeforeInitResources (0x02011268) tops the file, then the Before/After lifecycle pairs, the finders, and the leaf helpers -- the natural shape of a hand-written .cpp.",
-    "DESTRUCTOR TAIL: include/dActor_c.h still declares ~dActor_c first, so it is the key function. One out-of-line definition under default codegen (defer_codegen left at its default, which is on) emits D2, D0, D1 in that order -- the cartridge order 0x020112c8, 0x02011314, 0x02011374. The same object emits _ZTV8dActor_c, _ZTI8dActor_c, _ZTS8dActor_c and the ancestor typeinfo records; each is deadstrip-data at its symbols.txt home, so the retail table stays the linked copy and the vtable is not homeless.",
+    "DESTRUCTOR TAIL: include/game/actor/game_actor.h still declares ~dActor_c first, so it is the key function. One out-of-line definition under default codegen (defer_codegen left at its default, which is on) emits D2, D0, D1 in that order -- the cartridge order 0x020112c8, 0x02011314, 0x02011374. The same object emits _ZTV8dActor_c, _ZTI8dActor_c, _ZTS8dActor_c and the ancestor typeinfo records; each is deadstrip-data at its symbols.txt home, so the retail table stays the linked copy and the vtable is not homeless.",
     "CONSTRUCTOR TAIL: one dActor_c::dActor_c() emits C1 (0x020113c0) and C2 (0x0201150c), both byte-identical to the ROM once relocations are applied. mwcc places the class's vague-linkage member dtors between those two variants. An unreachable Vector3s[2] in the constructor body odr-uses _ZN8Vector3sD1Ev into that slot and adds no instructions (both variants stay 0x148). The four union dtors and _ZN7dBase_cD2Ev in the same slot have no ROM home and are deadstripped, leaving the kept order C1, Vector3sD1 (0x02011508), C2. Sound.cpp still begins at 0x02011654.",
     "NEIGHBOURS ARE A DIFFERENT SUBJECT: below, Initialise3dGraphics (0x0200f558..0x0200f658) writes 0x4000060/0x4000580/0x400044c and calls G3X/G3i - 3D hardware setup, no Actor anywhere. Above, func_02011654 and func_02011698 (0x02011654..0x020116c4) are the unlink/link pair of an intrusive hash-bucket list at +0x508, a matched pair of their own.",
     "IT COMPILES AS ONE OBJECT: all 97 licensed members, including the folded destructor and constructor tail, reproduce the cartridge byte-for-byte from a single compile of this source file.",
@@ -801,12 +801,12 @@
   "notes": [
     "HAND-ASSEMBLED. tu_map.py has no candidate for this range (see boundary_evidence item 2), so `tubuild.py create` could not be used; the schema still comes from tubuild.build_manifest_entry.",
     "Reconciliation is documented in the source file's own header comment. Summary: shadow type names dropped in favour of real headers, globals/prototypes given one spelling each, one local type renamed (RaycastGroundPod), and a handful of casts and field renames that follow from those. Nothing changes what a function does.",
-    "include/dActor_c.h gained `struct Matrix4x3;`, `void UntrackInDeathTable();` and `Matrix4x3 *UpdateCarry(daPly_c &, const Vector3 &);` -- all non-virtual, so the 0xd0 size assertion and the 31 vtable slots are unchanged and ~dActor_c() is still the key function.",
+    "include/game/actor/game_actor.h gained `struct Matrix4x3;`, `void UntrackInDeathTable();` and `Matrix4x3 *UpdateCarry(daPly_c &, const Vector3 &);` -- all non-virtual, so the 0xd0 size assertion and the 31 vtable slots are unchanged and ~dActor_c() is still the key function.",
     "TAIL FOLD: the six shards at 0x020112c8..0x02011654 are this TU. Default codegen emits D2, D0, D1 from one ~dActor_c(). One constructor emits C1 and C2, and an unreachable Vector3s[2] places _ZN8Vector3sD1Ev between them. Union dtors and dBase D2 in that slot are deadstripped. The vtable and RTTI records are deadstrip-data at their existing homes, so the link keeps the retail table.",
-    "ONE unlicensed .text body remains: _ZN7Vector3D1Ev, 4 bytes, STB_LOPROC, already defined at arm9:0x020072c0, declared deadstrip-duplicate below. It is emitted because include/types.h gives Vector3 an inline empty destructor and this TU instantiates Vector3 arrays; the same body comes out of the legacy per-function objects today.",
-    "include/dActor_c.h's three new declarations were re-verified against the tree: all 1,126 src/ files that transitively include dActor_c.h were rebuilt under build_pin.verify. 1,124 reproduce; the 2 that do not (_ZN15daObjMarioCap_c13InitResourcesEv, _ZN7daIbl_c13InitResourcesEv) fail identically with the header reverted and carry no `complete` marker, so they are neither enrolled nor this change's.",
+    "ONE unlicensed .text body remains: _ZN7Vector3D1Ev, 4 bytes, STB_LOPROC, already defined at arm9:0x020072c0, declared deadstrip-duplicate below. It is emitted because include/base_types.h gives Vector3 an inline empty destructor and this TU instantiates Vector3 arrays; the same body comes out of the legacy per-function objects today.",
+    "include/game/actor/game_actor.h's three new declarations were re-verified against the tree: all 1,126 src/ files that transitively include dActor_c.h were rebuilt under build_pin.verify. 1,124 reproduce; the 2 that do not (_ZN15daObjMarioCap_c13InitResourcesEv, _ZN7daIbl_c13InitResourcesEv) fail identically with the header reverted and carry no `complete` marker, so they are neither enrolled nor this change's.",
     "LINK-VERIFIED on the licensed range 0x0200f658..0x02011654 and byte-identical through production: see verification and the PR description for the recorded numbers.",
-    "Static initializer folded: data_0209b468, the global actor list, is now defined in this TU as an ActorList (first/last links, inline constructor that empties it). It was an extern void* here, built by the handwritten src/unnamed/arm9/0207/__sinit_02074d90.c. mwcc emits __sinit_d_actor.cpp and its .ctor word; both plus the object's .bss are byte- and relocation-identical to retail. ActorList is a file-local coined name: the type has no RTTI, and its list helpers (LinkedList_PushBack/func_0203b27c and ActorBase.cpp's searches) are still unnamed.",
+    "Static initializer folded: data_0209b468, the global actor list, is now defined in this TU as an ActorList (first/last links, inline constructor that empties it). It was an extern void* here, built by the handwritten src/unnamed/arm9/0207/__sinit_02074d90.c. mwcc emits __sinit_game_actor.cpp and its .ctor word; both plus the object's .bss are byte- and relocation-identical to retail. ActorList is a file-local coined name: the type has no RTTI, and its list helpers (LinkedList_PushBack/func_0203b27c and ActorBase.cpp's searches) are still unnamed.",
     "INTACT-OBJECT .data 0x0208e378..0x0208e420 holds the death-table id, the two cached player distances, and this key function's own RTTI: _ZTS (0xa), _ZTI (0xc, base _ZTI7dBase_c), and _ZTV (public 0x0208e3a4, storage 0x0208e39c, bias 8, size 0x84). fBase and dBase records stay canonical-import."
   ],
   "verification": {
@@ -1071,7 +1071,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_actor.cpp",
+      "symbol": "__sinit_game_actor.cpp",
       "address": "0x02074d90",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -1080,7 +1080,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_actor.cpp",
+      "symbol": ".p__sinit_game_actor.cpp",
       "address": "0x02086b68",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1089,13 +1089,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_actor.cpp",
+      "symbol": "__sinit_game_actor.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_actor.cpp",
+      "symbol": ".p__sinit_game_actor.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1117,7 +1117,7 @@
       "source": "0x02086b68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_actor.cpp",
+      "symbol": "__sinit_game_actor.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074d90"

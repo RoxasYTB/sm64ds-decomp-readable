@@ -1,8 +1,8 @@
 {
   "id": "arm9/MI_DmaGXCommand",
   "module": "arm9",
-  "source": "src/engine/mi/MI_DmaGXCommand.c",
-  "promoted_source": "src/engine/mi/MI_DmaGXCommand.c",
+  "source": "src/lib/nitro/mi/mi_dma_geometry.c",
+  "promoted_source": "src/lib/nitro/mi/mi_dma_geometry.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

@@ -1,8 +1,8 @@
 {
   "id": "arm9/WM_Sync",
   "module": "arm9",
-  "source": "src/engine/wm/WM_Sync.c",
-  "promoted_source": "src/engine/wm/WM_Sync.c",
+  "source": "src/lib/nitro/wm/wm_sync_requests.c",
+  "promoted_source": "src/lib/nitro/wm/wm_sync_requests.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -10,7 +10,7 @@
     "Order: mwccarm emits the bodies in reverse. The SDK file's order (WM_SetIndCallback, WM_SetPortCallback, WM_ReadStatus, WM_GetMPSendBufferSize, WM_GetMPReceiveBufferSize, WM_ReadMPData, WM_GetAllowedChannel, WM_GetLinkLevel, with the uncalled WM_GetDispersionBeaconPeriod, WM_GetDispersionScanPeriod, WM_GetOtherElements and WM_GetNextTgid absent) is the ROM's order reversed, as in pret's pokediamond WM_sync.s.",
     "The SDK's own sizeof expressions in WM_GetMPReceiveBufferSize (WMMpRecvHeader, WMMpRecvData, WMMpRecvBuf at the public header's layouts) produce the ROM's constants 0x29, 0xc and 0x51.",
     "No data: no function owns .rodata, .data or .bss.",
-    "BOTTOM EDGE: the wm_system.c run (src/engine/wm/WM_System.c) ends at 0x020618b8 with WM_Init. TOP EDGE: the wm_standard.c run (src/engine/wm/WM_Standard.c) starts at 0x02061d30."
+    "BOTTOM EDGE: the wm_system.c run (src/lib/nitro/wm/wm_core.c) ends at 0x020618b8 with WM_Init. TOP EDGE: the wm_standard.c run (src/lib/nitro/wm/wm_connection.c) starts at 0x02061d30."
   ],
   "sections": [
     {
@@ -83,7 +83,7 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output: tu_map does not segment arm9.",
-    "Built as C, like the SDK. The prototypes are declared in include/nitro/wm/wm_api.h; WMStatus and the MP receive records are in include/nitro/wm/wm.h."
+    "Built as C, like the SDK. The prototypes are declared in include/nitro/wm/wm_functions.h; WMStatus and the MP receive records are in include/nitro/wm/wm_types.h."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

@@ -149,7 +149,7 @@ The runtime-state bits are the complement, and the population check is the point
 `AfterInitResources` seeds `0x38` -- all three at once -- so an actor starts fully
 invisible and the first `BeforeBehavior` decides otherwise.
 
-This replaces the speculative bit table in `include/dActor_c.h`, which listed
+This replaces the speculative bit table in `include/game/actor/game_actor.h`, which listed
 `0x08`, `0x10`, and `0x20` as though a profile might author them and described
 `0x10` as "past shadow range".  `0x10` is the far-distance bit; shadow suppression
 is one of its consumers, not its definition.  Seventeen bit positions are never set

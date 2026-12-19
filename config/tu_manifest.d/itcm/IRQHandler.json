@@ -1,8 +1,8 @@
 {
   "id": "itcm/IRQHandler",
   "module": "itcm",
-  "source": "src/IRQHandler.c",
-  "promoted_source": "src/IRQHandler.c",
+  "source": "src/lib/nitro/os/os_irq_dispatch.c",
+  "promoted_source": "src/lib/nitro/os/os_irq_dispatch.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

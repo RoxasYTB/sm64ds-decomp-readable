@@ -12,7 +12,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vague-linkage copy of Vector3's empty destructor -- declaring the three-argument constructor in include/types.h makes Vector3 non-trivially constructed, so scope cleanup now references D1 and mwccarm re-emits it here. The cartridge keeps a canonical copy at arm9:0x020072c0; this one is discarded."
+      "reason": "Vague-linkage copy of Vector3's empty destructor -- declaring the three-argument constructor in include/base_types.h makes Vector3 non-trivially constructed, so scope cleanup now references D1 and mwccarm re-emits it here. The cartridge keeps a canonical copy at arm9:0x020072c0; this one is discarded."
     }
   ],
   "data": [],
@@ -67,7 +67,7 @@
     "Six-function unit 0x0211d270..0x0211d3a0 in reverse source order (no defer_codegen pragma): the mesh-collision callback pair, then the four factories as `return new daTrsTrap_c()` each. The synthesized ctor reproduces the ROM sequence (operator new, dActor_c C2, vtable store, member C1s) exactly."
   ],
   "production_mode": "text-only",
-  "promoted_source": "src/game/actors/d_a_trs_trap_classinits.cpp",
+  "promoted_source": "src/game/actors/object/mansion_trap_door_setup.cpp",
   "sections": [
     {
       "end": "0x0211d3a0",
@@ -75,7 +75,7 @@
       "start": "0x0211d270"
     }
   ],
-  "source": "src/game/actors/d_a_trs_trap_classinits.cpp",
+  "source": "src/game/actors/object/mansion_trap_door_setup.cpp",
   "status": "promoted",
   "verification": {
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",

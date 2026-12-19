@@ -6,7 +6,7 @@ Task `data-capicon-bss-native1018`, issue 4101, producer `codex-capicon-bss-nati
 
 ## Storage and consumers
 
-`include/CapIconMgr.h` is included by exactly the manager and list-node sources. The existing `CapIcon.h` class definition is unchanged. C linkage preserves the six configured identities after descriptive renames:
+`include/menu/hud/cap_icon_manager.h` is included by exactly the manager and list-node sources. The existing `CapIcon.h` class definition is unchanged. C linkage preserves the six configured identities after descriptive renames:
 
 | OV001 address | Reconstructed global | Native type | Bytes |
 |---|---|---|---|

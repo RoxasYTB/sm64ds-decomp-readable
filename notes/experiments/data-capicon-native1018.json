@@ -7,7 +7,7 @@
   "native": {
     "status": "PASS-native-object-and-retail-layout",
     "base": "53300e62058b1a3f18e0af75c3e0e1251106af69",
-    "source": "src/ui/hud/d_cap_icon.cpp",
+    "source": "src/menu/hud/cap_status_icon.cpp",
     "source_sha256": "27907377145eba39320b8f48444f4b130dc45a3e27a04ebf8ce606e3d2e6e087",
     "object_sha256": "8612001959a343fcebc1f4cc1a76e362ba00fddf1844c7a0843bf0b68d50467d",
     "definitions": 12,
@@ -94,7 +94,7 @@
     "queue_commit": "fb16ab6e6cfd6ef6d2106468458514d1d3962a94",
     "resources": [
       "class:dCapIcon_c",
-      "file:src/ui/hud/d_cap_icon.cpp",
+      "file:src/menu/hud/cap_status_icon.cpp",
       "file:config/tu_manifest.d/ov001/dCapIcon_c.json",
       "file:config/arm9/overlays/ov001/delinks.txt",
       "file:notes/agents/data-capicon-native1018.md",
@@ -112,7 +112,7 @@
     "source_history": "Current main already accepts class methods from PR2782/2826 and later helper absorption/file moves; no source-specific v2 resource predecessor exists in live queue. Preserve original source/header blobs and current banner debts.",
     "scope": "Three compiler ABI objects37bytes+3internal natural alignment=40 in ov001:020ad450..020ad478, fullVT16/public8. Existingnumericpublicalias preserved. No synthetic source storage or new originalidentifier claims.",
     "read_only_files": [
-      "include/CapIcon.h",
+      "include/menu/hud/cap_status_icon.h",
       "config/arm9/overlays/ov001/symbols.txt"
     ],
     "exclusions": [
@@ -171,7 +171,7 @@
       "id": "capicon-source-reconstruction-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/ui/hud/d_cap_icon.cpp and include/CapIcon.h",
+      "location": "src/menu/hud/cap_status_icon.cpp and include/menu/hud/cap_status_icon.h",
       "summary": "Existing encoded helpers, owner unique-ID offset access, unknown fields and codegen pragmas remain.",
       "reason": "Source and header are exactly unchanged. This task supplies native ABI metadata and preserves historical declaration choices without asserting recovered original source names/types.",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",

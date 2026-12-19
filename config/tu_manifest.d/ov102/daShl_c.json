@@ -1,8 +1,8 @@
 {
   "id": "ov102/daShl_c",
   "module": "ov102",
-  "source": "src/game/actors/d_a_shl.cpp",
-  "promoted_source": "src/game/actors/d_a_shl.cpp",
+  "source": "src/game/actors/item/koopa_shell.cpp",
+  "promoted_source": "src/game/actors/item/koopa_shell.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -309,7 +309,7 @@
     }
   ],
   "notes": [
-    "Hand-assembled: tubuild create generated the 23 tu_map members (class members, D1/D0 and the fifteen state/helper routines); the zero-gap classInit factory was folded in by hand. The four state records are defined in this TU. mwcc emits __sinit_d_a_shl.cpp, the ctor word, and eight anonymous pointer-to-member descriptors. Class RTTI and the vtable stay externalized. The .rodata model-handle pair sShlModelFiles stays unclaimed. The handwritten src/unnamed/ov102/__sinit_ov102_0214dfac.c is retired.",
+    "Hand-assembled: tubuild create generated the 23 tu_map members (class members, D1/D0 and the fifteen state/helper routines); the zero-gap classInit factory was folded in by hand. The four state records are defined in this TU. mwcc emits __sinit_koopa_shell.cpp, the ctor word, and eight anonymous pointer-to-member descriptors. Class RTTI and the vtable stay externalized. The .rodata model-handle pair sShlModelFiles stays unclaimed. The handwritten src/unnamed/ov102/__sinit_ov102_0214dfac.c is retired.",
     "Folded __sinit_ov102_0214dfac into this TU. @707, @709, @711 and @713 already belong to ov060, @715, @719 and @721 already belong to ov063, and @717 already belongs to ov002. defined_symbol_renames maps them to the unused same-length @746, @750, @752, @754, @765, @768, @770 and @675.",
     "@NNN re-key 2026-11-12: dActor_c's new member declarations and the removed TU-local externs moved this TU's compiler-local numbering by -2, so defined_symbol_renames now maps @785, @781, @771, @783, @773, @779, @775 and @777. The 0x0214e5d4 descriptor is @675 rather than @774 so its configured name stays clear of the raw compiler names these renumberings pass through (ov102's daObjHatenaBlock_c also emits a raw @774).",
     "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares.",
@@ -661,7 +661,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_shl.cpp",
+      "symbol": "__sinit_koopa_shell.cpp",
       "address": "0x0214dfac",
       "size": "0xf4",
       "binding": "STB_GLOBAL",
@@ -670,7 +670,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_shl.cpp",
+      "symbol": ".p__sinit_koopa_shell.cpp",
       "address": "0x0214e0ac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -823,7 +823,7 @@
       "source": "0x0214e0ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_shl.cpp",
+      "symbol": "__sinit_koopa_shell.cpp",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214dfac"
@@ -911,13 +911,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_shl.cpp",
+      "symbol": "__sinit_koopa_shell.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_shl.cpp",
+      "symbol": ".p__sinit_koopa_shell.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

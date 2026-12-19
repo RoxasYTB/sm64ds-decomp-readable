@@ -95,7 +95,7 @@ Blocked pool: 214 TUs. Traps, in descending attractiveness:
 - **"999 word(s) differ"** means SIZES differ (D0/D1/D2 variant collapse), not a type error.
 - **A byte MATCH that calls the WRONG function**: `match.compare` WILDCARDS every relocated word. [ov077](../config/arm9/overlays/ov077/symbols.txt) [`daJgm_c::UpdateSpitState` (0x02124118)](../src/game/actors/d_a_jgm.cpp) (ROM Ordinal 14 in that TU) called `ApproachLinear` where the ROM calls `ApproachLinear2` -> reported MATCH, cost a day. Require all three on the verify line: `byte comparison N/N MATCH`, `objisolate check: clean`, AND reloc-destinations clean.
 - **DATA-ONLY OBJECTS are invisible to the map** (built from `.text` runs). 260 delink entries tree-wide have no `.text`; zero mix `.text` with another section. Attribute non-`.text` only by "object k's contribution to every section precedes object k+1's"; discard any rule whose per-TU intervals are not ascending and disjoint. NEVER "TU k's code loads this address, so TU k owns it."
-- **`include/decl_common.h` is sometimes ACTIVELY WRONG** (declares a TU's own functions as data -> silent mismatch). Drop it and restate the 3-17 lines. Median distinct includes per safe TU is 7.
+- **`include/game/game_decls.h` is sometimes ACTIVELY WRONG** (declares a TU's own functions as data -> silent mismatch). Drop it and restate the 3-17 lines. Median distinct includes per safe TU is 7.
 
 ## 7. Verification ladder
 
@@ -116,7 +116,7 @@ Wall-clock ESTIMATES ONLY (no builds were run this pass): Tier-1 create+compile 
 
 ## 9. Known inert-marker violators (report, do NOT tidy)
 
-`//cpp` must be the FIRST BYTES; an `#include` above it makes it inert. In the positive pool: `src/_ZN7dWipe_c15SetBackwardTimeEj.c`, `func_0204322c` (since folded into `src/runtime/actor/ActorBase.cpp`), `func_ov075_0211b1cc` (now `EntryMesh::UpdateRipple` in [src/game/stages/d_s_entry_entry.cpp](../src/game/stages/d_s_entry_entry.cpp)).
+`//cpp` must be the FIRST BYTES; an `#include` above it makes it inert. In the positive pool: `src/_ZN7dWipe_c15SetBackwardTimeEj.c`, `func_0204322c` (since folded into `src/game/actor/actor_core.cpp`), `func_ov075_0211b1cc` (now `EntryMesh::UpdateRipple` in [src/game/scene/versus_entry_setup.cpp](../src/game/stages/d_s_entry_entry.cpp)).
 
 Also: 113 `.c` files tree-wide are absent from `delinks.txt` and therefore INVISIBLE to the byte gates. 190 `.cpp` files still hand-spell their own mangled symbol (separate debt, not part of this).
 

@@ -1,8 +1,8 @@
 {
   "id": "arm9/msl_printf",
   "module": "arm9",
-  "source": "src/lib/msl/printf.c",
-  "promoted_source": "src/lib/msl/printf.c",
+  "source": "src/lib/msl/msl_formatted_output.c",
+  "promoted_source": "src/lib/msl/msl_formatted_output.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

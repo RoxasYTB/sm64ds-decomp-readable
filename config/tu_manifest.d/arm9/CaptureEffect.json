@@ -1,8 +1,8 @@
 {
   "id": "arm9/CaptureEffect",
   "module": "arm9",
-  "source": "src/engine/sound/CaptureEffect.cpp",
-  "promoted_source": "src/engine/sound/CaptureEffect.cpp",
+  "source": "src/audio/audio_capture_effect.cpp",
+  "promoted_source": "src/audio/audio_capture_effect.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

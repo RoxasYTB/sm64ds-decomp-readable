@@ -11,7 +11,7 @@ Companion note: `notes/dscene-c-siblings-census.md`.
 
 ---
 
-## dScene_c (`include/dScene_c.h`)
+## dScene_c (`include/game/scene/scene_base.h`)
 
 The scene root: `fBase_c -> dBase_c -> dScene_c`. Its own code lives at
 `0x0202e140..0x0202ec9c`. (An earlier revision also claimed the four GraphCallback
@@ -33,7 +33,7 @@ ROM's type graph (`tools/rtti_extract.py`), every record whose single base is
 
 Four already have headers under the ROM's own names (`dScBoot_c.h`, `dScMgBase_c.h`,
 `dScMiniGm_c.h`, `dScEntry_c.h`). One more has one under a coinage, `dScStage_c` as
-`include/dScStage_c.h` — and `dScBoot_c` was also known by the coinage `BootScene`, from its
+`include/game/stage/stage_scene.h` — and `dScBoot_c` was also known by the coinage `BootScene`, from its
 destructor symbols. The remaining five — `dScMB_c`, `dScTitle_c`, `dScStarSel_c`,
 `dScGameOver_c`, `dScDSMT_c` — the tree does not describe at all. 4 + 1 + 5 = 10.
 Naming a subset is fine; naming a subset as though it were the set is the mistake this
@@ -71,7 +71,7 @@ Nintendo EAD's own names for the three are therefore `fBase_c -> dBase_c -> dSce
 Slot order is `fBase_c`'s, unchanged — `dScene_c` adds no virtual of its own. It
 overrides eight functionally, plus the destructor pair at 16/17.
 
-`~dScene_c()` is **defined inline**, and per `include/dBase_c.h` the key-function worry
+`~dScene_c()` is **defined inline**, and per `include/game/framework/process_base.h` the key-function worry
 is moot — `objisolate` makes a key-function TU eligible regardless, by dropping the
 vtable it emits and rebinding to the ROM's own `_ZTV`. What forced the inline move:
 `dScStage_c::~dScStage_c` (and every one of `dScene_c`'s other nine direct children) *inlines*
@@ -128,7 +128,7 @@ has none either.
 
 ---
 
-## dScStage_c / dScStage_c (`include/dScStage_c.h`)
+## dScStage_c / dScStage_c (`include/game/stage/stage_scene.h`)
 
 The playable level: `fBase_c -> dBase_c -> dScene_c -> dScStage_c`.
 
@@ -147,13 +147,13 @@ base `dScene_c`. It is a leaf: no record in the image names `dScStage_c` as a ba
 at `dScene_c`'s Before/After hooks or at `fBase_c`.
 
 **Key function.** Slot 0 is `dScStage_c::InitResources`, so declaration order matters in the
-way `include/dActor_c.h` warns about: whichever non-inline virtual is declared first is
+way `include/game/actor/game_actor.h` warns about: whichever non-inline virtual is declared first is
 the key function, and CW 1.2 emits the vtable group into the TU that *defines* it —
 colliding with the copy the module's gap object supplies from ROM data. The destructor
 is declared first, which is free for a derived class (an override takes its base's slot
 wherever it is written) and pins the role to `~dScStage_c`. `tools/objisolate.py` makes that
 TU eligible anyway, so `~dScStage_c` is a real method, defined identically —
-`dScStage_c::~dScStage_c() {}` — in both of its destructor variants in `src/game/stages/d_s_stage_methods.cpp`.
+`dScStage_c::~dScStage_c() {}` — in both of its destructor variants in `src/game/stage/stage_scene.cpp`.
 Unlike `dScene_c`, `dScStage_c` does not need to define it inline in the class body: `dScStage_c`
 is a leaf, so nothing derives from it that would need to inline *its* destructor in
 turn.
@@ -166,10 +166,10 @@ not the same as the last field the object has. The trailing `pad_9c0[0x8]` and t
 `tools/check_header_offsets.py` walks them from `dScene_c`'s asserted 0x50.
 
 **`Particle::SysTracker`, embedded at `dScStage_c+0x50`.** Not its own header yet:
-`Particle.h` (since retired, #4626) and `Particle__SysTracker.h` (since folded into `include/dPa_c.h`) were two *separate*
-`gen_header.py` shadows of this same class. `src/engine/particle/Particle.cpp` writes
+`Particle.h` (since retired, #4626) and `Particle__SysTracker.h` (since folded into `include/engine/particle/particle_effects.h`) were two *separate*
+`gen_header.py` shadows of this same class. `src/engine/particle/particle_engine.cpp` writes
 fields through `struct Particle *self` up to `unk_818`, while
-`src/engine/particle/Particle.cpp` and `6UpdateEv.c` read `mManager`/`mContents`
+`src/engine/particle/particle_engine.cpp` and `6UpdateEv.c` read `mManager`/`mContents`
 through `struct Particle__SysTracker *self` — the same offsets `Particle.h` also
 carries. Their union is what `dScStage_c.h` declares locally: `Particle.h`'s full 34-field
 layout, last field `unk_818` (1 byte, ends 0x819), padded to 0x81c for 4-byte
@@ -178,7 +178,7 @@ second independent check on the same number. Declared locally rather than mergin
 two real headers because neither `dScStage_c` source file includes them and a merge has its
 own blast radius across every file that already casts through one shadow or the other.
 
-Its destructor is declared, never defined: `src/engine/particle/Particle.cpp`
+Its destructor is declared, never defined: `src/engine/particle/particle_engine.cpp`
 already supplies `_ZN5dPa_cD1Ev` as an `extern "C"` free function; the
 declaration only lets `dScStage_c`'s implicit destructor find it by name. Not virtual —
 `dtor_variant_audit.py` established `Particle::SysTracker` has no RTTI record and no
@@ -204,7 +204,7 @@ object and no other argument; `GraphCallback2` reads its fields (fixed-point mat
 emitting a vtable the delink ranges do not own.
 
 **`PS_Init` is now declared in the header** (static, like the rest of the pause-screen
-family) and defined in `src/game/stages/d_s_stage_methods.cpp` with the rest of the class. Its old standalone
+family) and defined in `src/game/stage/stage_scene.cpp` with the rest of the class. Its old standalone
 shard used a local shadow `class dScStage_c` on purpose: a real landmine had lived at that
 filename — an untracked, un-enrolled second `.cpp` for the symbol whose private
 `struct G2x` declared `SetBlendBrightness`'s middle parameter as `int`, mangling to
@@ -215,16 +215,16 @@ where `G2x.h` declares `unsigned short`), so the landmine cannot recur through i
 
 ---
 
-## dScBoot_c (`include/dScBoot_c.h`)
+## dScBoot_c (`include/boot/boot_scene.h`)
 
 The boot/intro scene: `fBase_c -> dBase_c -> dScene_c -> dScBoot_c`.
 
 This class was coined `BootScene` before the ROM's RTTI name won out: the
-generated `include/dScBoot_c.h` named no base and re-declared a 0x50-byte pad
+generated `include/boot/boot_scene.h` named no base and re-declared a 0x50-byte pad
 in place of the inherited chain, and a hand-built `BootScene.h` carried
 the real layout under the coinage. The promotion fold moved the class onto the
 cartridge's own spelling — `_ZTS9dScBoot_c` at 0x020914bc — so the real header
-now lives at `include/dScBoot_c.h` and the generated stub is gone.
+now lives at `include/boot/boot_scene.h` and the generated stub is gone.
 
 **Derivation.** `dScBoot_c` at 0x020914c8, vtable 0x02091528, single base `dScene_c`. A
 leaf.
@@ -235,11 +235,11 @@ the destructor pair at 16/17. Confirmed against [config/arm9/relocs.txt](../conf
 at 0x02091528 and 0x02091540.
 
 **Converted 2026-08-22.** Both overrides are now real `dScBoot_c::` methods
-(`src/game/stages/d_s_boot_methods.cpp`), both
+(`src/boot/boot_scene_steps.cpp`), both
 byte-exact. A previous revision of
 the header said they were "NOT CONVERTED BY THIS PASS", which was later read as saying
 they *could not* be. The key function is the first non-inline virtual *declared*, which
-is `~dScBoot_c`, defined out of line in `src/game/stages/d_s_boot.cpp`; where `InitResources`
+is `~dScBoot_c`, defined out of line in `src/boot/boot_scene.cpp`; where `InitResources`
 is defined cannot move that. Bracketing `eligible.py` across the conversion returned a
 byte-identical name list, which is the gate that would show a `_ZTV` appearing.
 
@@ -270,7 +270,7 @@ the ROM's own.
 
 ---
 
-## dScEntry_c (`include/dScEntry_c.h`)
+## dScEntry_c (`include/game/scene/versus_entry_scene.h`)
 
 One of `dScene_c`'s ten direct children — the "entry" scene: whichever course/minigame
 is currently loaded, keyed off the actor ID it was spawned with (`fBase_c::actorID`,
@@ -307,7 +307,7 @@ member names are descriptive inferences, not ROM-authenticated source spellings.
 
 It does **not** hold `dScEntry_c::graphCallback_c`; equal 0x2c sizes had made that an
 attractive but false inference. The RTTI-proven graph callback is instead the separate
-0x2c-byte global at [ov075](../config/arm9/overlays/ov075/symbols.txt):0x0211d71c. [__sinit_d_s_entry.cpp](../src/game/stages/d_s_entry.cpp) constructs it with
+0x2c-byte global at [ov075](../config/arm9/overlays/ov075/symbols.txt):0x0211d71c. [__sinit_versus_entry_scene.cpp](../src/game/stages/d_s_entry.cpp) constructs it with
 `_ZN10dScEntry_c15graphCallback_cC1Ev`, which writes the dGraph base and derived vptrs
 and clears its first two fields.
 
@@ -328,7 +328,7 @@ name without evidence.
 
 ---
 
-## dWipe_c (`include/dWipe_c.h`)
+## dWipe_c (`include/minigame/minigame_wipe.h`)
 
 Hardware screen wipe: a `dFdColor_c` concrete implementation that drives the
 capture/DMA-based wipe transition (CP15 cache flush + GX palette load + IRQ-driven
@@ -370,7 +370,7 @@ three words (`ldr`/`cmp` of `type` at +0x0c, +0x10 and +0x054). The virtual is
 
 ---
 
-## dScStage_c's fog array (`include/Fog.h`, `dScStage_c::LoadFog`)
+## dScStage_c's fog array (`include/engine/render/distance_fog.h`, `dScStage_c::LoadFog`)
 
 `dScStage_c.h` used to model 0x96c..0x9bc as one `Fog` (0x26 bytes) followed by five
 loose `unk_` bytes at 0x994, 0x9b4, 0x9b5, 0x9b6 and 0x9b8. Those five are the

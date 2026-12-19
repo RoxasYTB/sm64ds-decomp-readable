@@ -139,9 +139,9 @@ verification belongs in separately recorded evidence, not a self-SHA amendment.
 | Worktree compiler canary | `(True, 2004/b56)` | setup output |
 | `python tools/tubuild.py verify ov084/daPkn_c` | exit 0; 24/24 MATCH; clean objisolate, destinations, and ROM order | `final.tu.log` |
 | Exact-symbol, single-object linked check described below | 24/24 VERIFIED; exact names/sizes; zero differences and blind slots | `final.strict.json` |
-| `python tools/affected_src.py include/daPkn_c.h` | exit 0; sole consumer is this complete TU; header unchanged | `final.affected.log` |
-| `python tools/prepush_linkcheck.py --files src/game/actors/d_a_pkn.cpp include/daPkn_c.h` | exit 0 but two basename NO-SYM warnings; **not counted as verification** | `final.prepush-files.log/json` |
-| `python tools/romdata_check.py --files src/game/actors/d_a_pkn.cpp --json build/pkn-proof/final.romdata.json` | exit 0; 5 VERIFIED / 6 PARTIAL / 0 DIFFERS / 0 UNNAMED | `final.romdata.log/json` |
+| `python tools/affected_src.py include/game/actors/enemy/piranha_plant.h` | exit 0; sole consumer is this complete TU; header unchanged | `final.affected.log` |
+| `python tools/prepush_linkcheck.py --files src/game/actors/enemy/piranha_plant.cpp include/game/actors/enemy/piranha_plant.h` | exit 0 but two basename NO-SYM warnings; **not counted as verification** | `final.prepush-files.log/json` |
+| `python tools/romdata_check.py --files src/game/actors/enemy/piranha_plant.cpp --json build/pkn-proof/final.romdata.json` | exit 0; 5 VERIFIED / 6 PARTIAL / 0 DIFFERS / 0 UNNAMED | `final.romdata.log/json` |
 | `python tools/rombuild.py -j16 --no-rom --report-json build/pkn-proof/final.rom.json --data-json build/pkn-proof/final.data.json` | exit 0; 106/106 modules exact; production analysis PASS | `final.rom.log/json` |
 
 The unmodified input was first checked with the same TU and full production
@@ -152,7 +152,7 @@ differences are neither hidden nor attributed to this repair. The final build
 reused 8,943 cached objects and compiled the changed TU once.
 
 For the stricter check, compile the complete TU once with
-`match.compile_c(Path("src/game/actors/d_a_pkn.cpp"), "2004/b56", swarm.CPP_FLAGS)`.
+`match.compile_c(Path("src/game/actors/enemy/piranha_plant.cpp"), "2004/b56", swarm.CPP_FLAGS)`.
 For each exact manifest symbol, apply existing
 `reloc_audit._as_the_build_links_it(raw, symbol)` and call
 `linkcheck.linkcheck(symbol, address, size, "ov084", name_index,

@@ -1,8 +1,8 @@
 {
   "id": "arm9/dBgCh_SphCrr_query",
   "module": "arm9",
-  "source": "src/engine/collision/d_bg_ch_sph_crr_query.cpp",
-  "promoted_source": "src/engine/collision/d_bg_ch_sph_crr_query.cpp",
+  "source": "src/engine/collision/terrain_query_sphere_push.cpp",
+  "promoted_source": "src/engine/collision/terrain_query_sphere_push.cpp",
   "status": "promoted",
   "production_mode": "text-only",
   "boundary_confidence": "high",

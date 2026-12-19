@@ -1,8 +1,8 @@
 {
   "id": "ov036/daObjRc_Tikuwa_c",
   "module": "ov036",
-  "source": "src/game/actors/d_a_obj_rc_tikuwa.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_rc_tikuwa.cpp",
+  "source": "src/game/actors/platform/donut_block.cpp",
+  "promoted_source": "src/game/actors/platform/donut_block.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -110,10 +110,10 @@
       "ordinal": 9
     },
     {
-      "symbol": "__sinit_d_a_obj_rc_tikuwa.cpp",
+      "symbol": "__sinit_donut_block.cpp",
       "address": "0x021126c8",
       "size": "0x00000068",
-      "legacy_source": "src/game/actors/d_a_obj_rc_tikuwa.cpp",
+      "legacy_source": "src/game/actors/platform/donut_block.cpp",
       "ordinal": 10
     }
   ],
@@ -256,7 +256,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vector3's empty destructor from include/types.h, dragged in by the Vector3 member mHomePos: the classInit factory's `new daObjRc_Tikuwa_c()` instantiates the class, so mwccarm re-emits ~Vector3() with vague linkage. No section in this TU references it. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by another enrolled source; this object's copy is the identical 4-byte `bx lr` body with no relocations, and rombuild compares it against those cartridge bytes before discarding the duplicate."
+      "reason": "Vector3's empty destructor from include/base_types.h, dragged in by the Vector3 member mHomePos: the classInit factory's `new daObjRc_Tikuwa_c()` instantiates the class, so mwccarm re-emits ~Vector3() with vague linkage. No section in this TU references it. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by another enrolled source; this object's copy is the identical 4-byte `bx lr` body with no relocations, and rombuild compares it against those cartridge bytes before discarding the duplicate."
     }
   ],
   "verification": {
@@ -481,7 +481,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_rc_tikuwa.cpp",
+      "symbol": "__sinit_donut_block.cpp",
       "address": "0x021126c8",
       "size": "0x68",
       "binding": "STB_GLOBAL",
@@ -490,7 +490,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_rc_tikuwa.cpp",
+      "symbol": ".p__sinit_donut_block.cpp",
       "address": "0x021129e8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -603,7 +603,7 @@
       "source": "0x021129e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_rc_tikuwa.cpp",
+      "symbol": "__sinit_donut_block.cpp",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021126c8"
@@ -993,13 +993,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_rc_tikuwa.cpp",
+      "symbol": "__sinit_donut_block.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_rc_tikuwa.cpp",
+      "symbol": ".p__sinit_donut_block.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

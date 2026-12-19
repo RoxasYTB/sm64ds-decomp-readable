@@ -1071,7 +1071,7 @@
     "unparsed": 0,
     "extent": "0x5340",
     "consumers": [
-      "src/minigames/d_s_mg_memory.cpp"
+      "src/minigame/memory_match.cpp"
     ]
   },
   "source_coverage": {
@@ -1145,7 +1145,7 @@
       "id": "memory-native-data-001",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/minigames/d_s_mg_memory.cpp; ov006:0x0213cfc0..0x0213d248",
+      "location": "src/minigame/memory_match.cpp; ov006:0x0213cfc0..0x0213d248",
       "summary": "Complete648-byte initialized data group emitted natively.",
       "reason": "25 genuine member-pointer constants, typed profile, own RTTI/name/full vtable and seven typed card tables; complete source-provider proof is recorded independently of raw comparison."
     },
@@ -1295,14 +1295,14 @@
           "sha256": "e1e0d3f559c569bef2dec57a9b94baa21f6e3c75ff1d0a84ee8e62e98c83cc83"
         },
         {
-          "symbol": "__sinit_d_s_mg_memory.cpp",
+          "symbol": "__sinit_memory_match.cpp",
           "storage_address": "0x21311c8",
           "size": 796,
           "public_bias": 0,
           "sha256": "325ea84fc8de8b1061634d3ab1abaf3b37c1af0d115581950fbec3a1cbcb822e"
         },
         {
-          "symbol": ".p__sinit_d_s_mg_memory.cpp",
+          "symbol": ".p__sinit_memory_match.cpp",
           "storage_address": "0x21335b0",
           "size": 4,
           "public_bias": 0,

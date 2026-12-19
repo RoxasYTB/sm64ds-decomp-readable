@@ -161,10 +161,10 @@ a documented contamination vector worth a policy note. *This was not verified �
 
 ## 5. Defects found along the way (actionable)
 
-1. **`daPly_c::St_WallJump_Init` ([src/game/player/d_a_ply_methods.cpp](../../src/game/player/d_a_ply_methods.cpp)) is misattributed.** Its own banner admits it is
+1. **`daPly_c::St_WallJump_Init` ([src/game/player/player_states.cpp](../../src/game/player/d_a_ply_methods.cpp)) is misattributed.** Its own banner admits it is
    *"NOT a daPly_c method"*; it dereferences `this+0x4eb0`, `+0x4eb4`, `+0x4ee5` — ~0x4700 bytes
    past the end of a 0x768-byte `daPly_c`. The real `St_WallJump_Main` is in [ov002](../../config/arm9/overlays/ov002/symbols.txt); this one is in
-   [ov006](../../config/arm9/overlays/ov006/symbols.txt). **The bad assumption has already leaked into `include/daPly_c.h:536-540`** as a footnote
+   [ov006](../../config/arm9/overlays/ov006/symbols.txt). **The bad assumption has already leaked into `include/game/player/player_actor.h:536-540`** as a footnote
    about "offsets far outside the object." Anything trusting that note is building on a bad symbol.
 
 2. **Binary angles being read as fx12.** `0x4000` is 90°, `0x8000` is 180° — *not* 4.0 and 8.0.
@@ -177,10 +177,10 @@ a documented contamination vector worth a policy note. *This was not verified �
    [SURFACE_VANISH_CAP_WALLS = `0x7B`](https://github.com/n64decomp/sm64/blob/master/include/surface_terrains.h#L62) — unrepresentable in 5 bits. With a 5-bit field and ~9 observed
    values, collision with some low N64 ID is near-certain.
 
-4. **[src/AngleDiff.cpp](../../src/AngleDiff.c)** has no header comment, no `@symbol` line, no matching claim — unlike every
+4. **[src/engine/math/angle_delta.cpp](../../src/AngleDiff.c)** has no header comment, no `@symbol` line, no matching claim — unlike every
    neighbour in the math set. Lowest-confidence file in that group.
 
-5. **`daPly_c::ChangeState` ([src/game/player/d_a_ply_methods.cpp](../../src/game/player/d_a_ply_methods.cpp))** declares a local `struct State` and a
+5. **`daPly_c::ChangeState` ([src/game/player/player_states.cpp](../../src/game/player/d_a_ply_methods.cpp))** declares a local `struct State` and a
    `struct C3;` inside the .cpp, and writes fields through `*(State**)((char*)&self->unk_378)`
    casts. The ROM confirms the 0x18/3-PMF layout, so the *shape* is right — but this is an
    un-recovered type re-declared per-file instead of living in a header.
@@ -249,7 +249,7 @@ confirmed from the double-vptr-store in `_ZN5ActorC2Ev`).
 
 | | N64 | SM64DS |
 |---|---|---|
-| Object representation | one `struct Object` for every actor; past `0x088` it degenerates into a raw `union rawData[0x50]` reinterpreted by opcode ([include/types.h:154](https://github.com/n64decomp/sm64/blob/master/include/types.h#L154)-[171](https://github.com/n64decomp/sm64/blob/master/include/types.h#L171), [object_fields.h](https://github.com/n64decomp/sm64/blob/master/include/object_fields.h)) | class-specific C++ types with named, typed members; per-class heap allocation via `_ZN9ActorBasenwEj` (BobOmb 1024 bytes, Bookend actor 1108) |
+| Object representation | one `struct Object` for every actor; past `0x088` it degenerates into a raw `union rawData[0x50]` reinterpreted by opcode ([include/base_types.h:154](https://github.com/n64decomp/sm64/blob/master/include/types.h#L154)-[171](https://github.com/n64decomp/sm64/blob/master/include/types.h#L171), [object_fields.h](https://github.com/n64decomp/sm64/blob/master/include/object_fields.h)) | class-specific C++ types with named, typed members; per-class heap allocation via `_ZN9ActorBasenwEj` (BobOmb 1024 bytes, Bookend actor 1108) |
 | Behavior | **interpreted bytecode VM** — `object->behavior` points into [data/behavior_data.c](https://github.com/n64decomp/sm64/blob/master/data/behavior_data.c); `bhvCmdProc = BehaviorCmdTable[*gCurBhvCommand >> 24]` ([behavior_script.c:937](https://github.com/n64decomp/sm64/blob/master/src/engine/behavior_script.c#L937)) | **virtual dispatch** — vtable slot 6 `virtual s32 Behavior()`, a real compiled function per class (`_ZN6Goomba8BehaviorEv` size 0x544). **No interpreter, no opcode table, no `CALL_NATIVE` equivalent anywhere.** |
 | Allocation | fixed `gObjectPool[240]`, all slots identical size | per-class heap sizes |
 | Identity | **raw C pointer** (`create_object(const BehaviorScript*)`) — N64 has *no numeric ID system at all* | dense `ActorIDs` table, 391 entries, indexing `ACTOR_SPAWN_TABLE` (T1: `symbols.txt`:[0x02090864](../../config/arm9/symbols.txt), relocs `:2810,12558`) |

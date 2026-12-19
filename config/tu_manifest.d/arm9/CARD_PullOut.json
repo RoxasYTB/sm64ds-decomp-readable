@@ -1,8 +1,8 @@
 {
   "id": "arm9/CARD_PullOut",
   "module": "arm9",
-  "source": "src/engine/card/CARD_PullOut.cpp",
-  "promoted_source": "src/engine/card/CARD_PullOut.cpp",
+  "source": "src/lib/nitro/card/card_removal.cpp",
+  "promoted_source": "src/lib/nitro/card/card_removal.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

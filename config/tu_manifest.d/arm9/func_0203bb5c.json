@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0203bb5c",
   "module": "arm9",
-  "source": "src/system/input/TouchInfo.cpp",
-  "promoted_source": "src/system/input/TouchInfo.cpp",
+  "source": "src/engine/input/touch_state.cpp",
+  "promoted_source": "src/engine/input/touch_state.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -35,7 +35,7 @@
       "symbol": "_Z13TouchBootStubv",
       "address": "0x0203bb5c",
       "size": "0x4",
-      "legacy_source": "src/system/input/TouchInfo.cpp",
+      "legacy_source": "src/engine/input/touch_state.cpp",
       "ordinal": 0
     }
   ],
@@ -51,7 +51,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_TouchInfo.cpp",
+      "symbol": "__sinit_touch_state.cpp",
       "address": "0x020750b4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -60,11 +60,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_TouchInfo.cpp",
+      "symbol": ".p__sinit_touch_state.cpp",
       "address": "0x02086ba4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word relocates to __sinit_TouchInfo.cpp, as retail .p__sinit_020750b4 does"
+      "evidence": "constructor-table word relocates to __sinit_touch_state.cpp, as retail .p__sinit_020750b4 does"
     }
   ],
   "compiler_only_output": [
@@ -77,13 +77,13 @@
   "undefined_symbol_aliases": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_TouchInfo.cpp",
+      "symbol": "__sinit_touch_state.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured relocation destination is global"
     },
     {
-      "symbol": ".p__sinit_TouchInfo.cpp",
+      "symbol": ".p__sinit_touch_state.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table word local; symbols.txt cannot record a local"
@@ -96,7 +96,7 @@
       "source": "0x02086ba4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_TouchInfo.cpp",
+      "symbol": "__sinit_touch_state.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020750b4"

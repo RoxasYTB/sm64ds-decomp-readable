@@ -31,9 +31,9 @@
       "src/Copy36Bytes.c",
       "src/Copy48Bytes.c",
       "src/Copy48BytesFixed.c",
-      "src/DecompressLZ16.c",
+      "src/engine/file/lz_decompress_halfwords.c",
       "src/Entry.c",
-      "src/IRQ3.c",
+      "src/lib/nitro/os/os_irq_enable.c",
       "src/Matrix3x3_LoadIdentity.c",
       "src/Matrix4x3_LoadIdentity.c",
       "src/MultiCopy32Bytes.c",
@@ -42,11 +42,11 @@
       "src/MultiStore_Int.c",
       "src/_ZN3IRQ20UserInterruptHandlerEv.cpp",
       "src/engine/cp15/CP15_SystemSetup.cpp",
-      "src/cstd4.cpp",
-      "src/engine/cp15/CP15.c",
-      "src/engine/cp15/CP154.cpp",
+      "src/lib/msl/msl_exit_handlers.cpp",
+      "src/lib/nitro/os/os_cp15_cache.c",
+      "src/lib/nitro/os/os_cp15_control.cpp",
       "src/unnamed/arm9/01ff/func_01ff859c.c",
-      "src/system/runtime/fp/SoftFp_Compare3Way.c",
+      "src/lib/runtime/fp/softfp_compare.c",
       "src/unnamed/arm9/01ff/func_01ffa344.c",
       "src/unnamed/arm9/01ff/func_01ffa4bc.c",
       "src/unnamed/arm9/01ff/func_01ffafd4.c",
@@ -57,8 +57,8 @@
       "src/unnamed/arm9/0200/func_020048d8.c",
       "src/unnamed/arm9/0205/func_020593f4.c",
       "src/unnamed/arm9/0205/func_0205947c.c",
-      "src/system/cpu/DisableFiqGetPrevious.c",
-      "src/system/cpu/DisableIrqGetPrevious.c",
+      "src/lib/nitro/os/os_fiq_disable.c",
+      "src/lib/nitro/os/os_irq_disable.c",
       "src/unnamed/arm9/0207/func_02071974.c",
       "src/unnamed/arm9/0207/func_02071988.c",
       "src/unnamed/arm9/0207/func_0207199c.c"
@@ -129,14 +129,14 @@
       "src/Copy48BytesFixed.c": [
         "src/Copy48BytesFixed.c: assembly requires original instruction line boundaries"
       ],
-      "src/DecompressLZ16.c": [
-        "src/DecompressLZ16.c: assembly requires original instruction line boundaries"
+      "src/engine/file/lz_decompress_halfwords.c": [
+        "src/engine/file/lz_decompress_halfwords.c: assembly requires original instruction line boundaries"
       ],
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.c": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_enable.c": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -168,8 +168,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.c": [
-        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_protection_region_one.c": [
+        "src/lib/nitro/os/os_protection_region_one.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -180,20 +180,20 @@
       "src/_ZN4CP159EnableMPUEv.cpp": [
         "src/_ZN4CP159EnableMPUEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/cstd4.cpp": [
-        "src/cstd4.cpp: assembly requires original instruction line boundaries"
+      "src/lib/msl/msl_exit_handlers.cpp": [
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.c": [
-        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_cache.c": [
+        "src/lib/nitro/os/os_cp15_cache.c: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP154.cpp": [
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_control.cpp": [
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
-        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
+      "src/lib/runtime/fp/softfp_compare.c": [
+        "src/lib/runtime/fp/softfp_compare.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -231,11 +231,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.c": [
-        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_fiq_disable.c": [
+        "src/lib/nitro/os/os_fiq_disable.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.c": [
-        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_disable.c": [
+        "src/lib/nitro/os/os_irq_disable.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -249,11 +249,11 @@
       "include/IRQ.h": [
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "include/types.h": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries",
+      "include/base_types.h": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
-        "src/cstd4.cpp: assembly requires original instruction line boundaries",
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries",
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries",
         "src/unnamed/arm9/0205/func_0205950c.c: assembly requires original instruction line boundaries"
       ]
     },
@@ -494,14 +494,14 @@
       "src/Copy48BytesFixed.c": [
         "src/Copy48BytesFixed.c: assembly requires original instruction line boundaries"
       ],
-      "src/DecompressLZ16.c": [
-        "src/DecompressLZ16.c: assembly requires original instruction line boundaries"
+      "src/engine/file/lz_decompress_halfwords.c": [
+        "src/engine/file/lz_decompress_halfwords.c: assembly requires original instruction line boundaries"
       ],
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.c": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_enable.c": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -533,8 +533,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.c": [
-        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_protection_region_one.c": [
+        "src/lib/nitro/os/os_protection_region_one.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -545,20 +545,20 @@
       "src/_ZN4CP159EnableMPUEv.cpp": [
         "src/_ZN4CP159EnableMPUEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/cstd4.cpp": [
-        "src/cstd4.cpp: assembly requires original instruction line boundaries"
+      "src/lib/msl/msl_exit_handlers.cpp": [
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.c": [
-        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_cache.c": [
+        "src/lib/nitro/os/os_cp15_cache.c: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP154.cpp": [
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_control.cpp": [
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
-        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
+      "src/lib/runtime/fp/softfp_compare.c": [
+        "src/lib/runtime/fp/softfp_compare.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -596,11 +596,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.c": [
-        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_fiq_disable.c": [
+        "src/lib/nitro/os/os_fiq_disable.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.c": [
-        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_disable.c": [
+        "src/lib/nitro/os/os_irq_disable.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -614,11 +614,11 @@
       "include/IRQ.h": [
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "include/types.h": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries",
+      "include/base_types.h": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
-        "src/cstd4.cpp: assembly requires original instruction line boundaries",
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries",
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries",
         "src/unnamed/arm9/0205/func_0205950c.c: assembly requires original instruction line boundaries"
       ]
     },
@@ -678,14 +678,14 @@
       "src/Copy48BytesFixed.c": [
         "src/Copy48BytesFixed.c: assembly requires original instruction line boundaries"
       ],
-      "src/DecompressLZ16.c": [
-        "src/DecompressLZ16.c: assembly requires original instruction line boundaries"
+      "src/engine/file/lz_decompress_halfwords.c": [
+        "src/engine/file/lz_decompress_halfwords.c: assembly requires original instruction line boundaries"
       ],
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.c": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_enable.c": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -717,8 +717,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.c": [
-        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_protection_region_one.c": [
+        "src/lib/nitro/os/os_protection_region_one.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -729,20 +729,20 @@
       "src/_ZN4CP159EnableMPUEv.cpp": [
         "src/_ZN4CP159EnableMPUEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/cstd4.cpp": [
-        "src/cstd4.cpp: assembly requires original instruction line boundaries"
+      "src/lib/msl/msl_exit_handlers.cpp": [
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.c": [
-        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_cache.c": [
+        "src/lib/nitro/os/os_cp15_cache.c: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP154.cpp": [
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_control.cpp": [
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
-        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
+      "src/lib/runtime/fp/softfp_compare.c": [
+        "src/lib/runtime/fp/softfp_compare.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -780,11 +780,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.c": [
-        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_fiq_disable.c": [
+        "src/lib/nitro/os/os_fiq_disable.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.c": [
-        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_disable.c": [
+        "src/lib/nitro/os/os_irq_disable.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -798,11 +798,11 @@
       "include/IRQ.h": [
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "include/types.h": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries",
+      "include/base_types.h": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
-        "src/cstd4.cpp: assembly requires original instruction line boundaries",
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries",
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries",
         "src/unnamed/arm9/0205/func_0205950c.c: assembly requires original instruction line boundaries"
       ]
     },
@@ -909,14 +909,14 @@
       "src/Copy48BytesFixed.c": [
         "src/Copy48BytesFixed.c: assembly requires original instruction line boundaries"
       ],
-      "src/DecompressLZ16.c": [
-        "src/DecompressLZ16.c: assembly requires original instruction line boundaries"
+      "src/engine/file/lz_decompress_halfwords.c": [
+        "src/engine/file/lz_decompress_halfwords.c: assembly requires original instruction line boundaries"
       ],
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.c": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_enable.c": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -948,8 +948,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.c": [
-        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_protection_region_one.c": [
+        "src/lib/nitro/os/os_protection_region_one.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -960,20 +960,20 @@
       "src/_ZN4CP159EnableMPUEv.cpp": [
         "src/_ZN4CP159EnableMPUEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/cstd4.cpp": [
-        "src/cstd4.cpp: assembly requires original instruction line boundaries"
+      "src/lib/msl/msl_exit_handlers.cpp": [
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.c": [
-        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_cache.c": [
+        "src/lib/nitro/os/os_cp15_cache.c: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP154.cpp": [
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_cp15_control.cpp": [
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
-        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
+      "src/lib/runtime/fp/softfp_compare.c": [
+        "src/lib/runtime/fp/softfp_compare.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -1011,11 +1011,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.c": [
-        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_fiq_disable.c": [
+        "src/lib/nitro/os/os_fiq_disable.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.c": [
-        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
+      "src/lib/nitro/os/os_irq_disable.c": [
+        "src/lib/nitro/os/os_irq_disable.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -1029,11 +1029,11 @@
       "include/IRQ.h": [
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
-      "include/types.h": [
-        "src/IRQ3.c: assembly requires original instruction line boundaries",
+      "include/base_types.h": [
+        "src/lib/nitro/os/os_irq_enable.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
-        "src/cstd4.cpp: assembly requires original instruction line boundaries",
-        "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
+        "src/lib/msl/msl_exit_handlers.cpp: assembly requires original instruction line boundaries",
+        "src/lib/nitro/os/os_cp15_control.cpp: assembly requires original instruction line boundaries",
         "src/unnamed/arm9/0205/func_0205950c.c: assembly requires original instruction line boundaries"
       ]
     },

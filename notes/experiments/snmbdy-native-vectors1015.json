@@ -17,7 +17,7 @@
     "scope": "Ignored proof harness, permutation comparator V1 and draft builder; no Source or manifest authorship. Root corrected V1 JSON Container serialization in preserved V2 without changing comparison rules."
   },
   "scope": {
-    "source": "src/game/actors/d_a_bg_snm_bdy.cpp",
+    "source": "src/game/actors/npc/big_snowman_body.cpp",
     "manifest": "config/tu_manifest.d/ov072/daBgSnmBdy_c.json",
     "source_sha256": "93c311ed2be4a6d0963ebfebc0f4694b6ff5a09aaafcb30fd6d22bc1c876de72",
     "manifest_sha256": "8dd48cc261f5fb9d6d3d1942503311427a65c54115fd7d120d0abf69a36964da",
@@ -269,7 +269,7 @@
       "disposition": "fixed",
       "id": "SNM-01",
       "kind": "provenance",
-      "location": "include/daBgSnmBdy_c.h:110; config/tu_manifest.d/ov072/daBgSnmBdy_c.json:800; symbols/actor_renames.tsv:3122,3582",
+      "location": "include/game/actors/npc/big_snowman_body.h:110; config/tu_manifest.d/ov072/daBgSnmBdy_c.json:800; symbols/actor_renames.tsv:3122,3582",
       "prior_review": "pr2445.humanizer-20260908.json finding 1",
       "reason": "Independently read whole class/header and relevant manifest explanations. SetState and Ei int-versus-enum inference is consistently disclosed; direct final ledger inspection confirms both ov072:0x0211fcb0 why cells. Own complete3608-record three-way ledger multiset audit preserves all prior records.",
       "summary": "SetState and Ei/int-versus-enum inference is disclosed consistently."
@@ -296,7 +296,7 @@
       "disposition": "fixed",
       "id": "SNM-04",
       "kind": "reconstruction",
-      "location": "src/actors/daBgSnmBdy_c.cpp:284-291,394-400; include/daBgSnmBdy_c.h:69-72",
+      "location": "src/actors/daBgSnmBdy_c.cpp:284-291,394-400; include/game/actors/npc/big_snowman_body.h:69-72",
       "prior_review": "pr2445.review.md second finding, previously unnumbered; stable ID assigned here",
       "reason": "Read complete source. InitState1/2/3/4/5 use existing named scalar fields with observed widths and values;Behavior calls real direct collider Clear/Update. Own fresh final-class proof verifies29exact-size symbols/3892bytes,zero blind/diff. Larger raw bodies remain SNM06 partial scope.",
       "summary": "Small state initializers use already-declared scalar members."
@@ -305,7 +305,7 @@
       "disposition": "fixed",
       "id": "SNM-05",
       "kind": "reconstruction",
-      "location": "src/actors/daBgSnmBdy_c.cpp:28-34; include/daPly_c.h:43,698",
+      "location": "src/actors/daBgSnmBdy_c.cpp:28-34; include/game/player/player_actor.h:43,698",
       "prior_review": "pr2445.review.md third finding, previously unnumbered; stable ID assigned here",
       "reason": "Whole-source/header read confirms real daPly_c.h inclusion and no fabricated complete daPly_c class. Exact final compile uses current inherited headers and reproduces every method;no unsupported header-conflict or compiler-wall excuse is accepted.",
       "summary": "The TU uses the real daPly_c declaration."
@@ -324,7 +324,7 @@
       "id": "SNM-NATIVE-LOCALS-1015",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp:State1,State5,AdvancePath",
+      "location": "src/game/actors/npc/big_snowman_body.cpp:State1,State5,AdvancePath",
       "summary": "Four automatic vector stand-ins now use real Vector3 objects.",
       "reason": "messagePos, clipResult, homePos and node use the existing native type and truthful object addresses/references. Scalar actor-position fields are not reinterpreted as Vector3 subobjects. Real C++ lifetimes now exist; exact body/graph proof establishes unchanged emitted execution and cleanup, not identical source-level lifetimes."
     },
@@ -332,7 +332,7 @@
       "id": "SNM-NATIVE-FLOOR-1015",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp:UpdateGroundCollision",
+      "location": "src/game/actors/npc/big_snowman_body.cpp:UpdateGroundCollision",
       "summary": "Use the existing native floor getter and borrowed polygon surface.",
       "reason": "The existing const GetFloorResult member returns void*. The explicit cast names its actual borrowed dBgPi result, and the real surface member replaces pointer+4 arithmetic. No ownership, object construction, shared-header change or claim that the wrapper API is fully typed is introduced."
     },
@@ -340,7 +340,7 @@
       "id": "SNM-HURT-AGREEMENT-1015",
       "kind": "correctness",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp:HurtPlayer and local Hurt declaration",
+      "location": "src/game/actors/npc/big_snowman_body.cpp:HurtPlayer and local Hurt declaration",
       "summary": "The scalar Hurt declaration agrees with its current reconstructed definition.",
       "reason": "Use int(daPly_c*,void*,u32,int,u8,u8,u8), preserving the actorID guard before the daPly_c cast, all argument values and discarded result. The Fix12-by-value native method reconstruction remains partial; current definition agreement does not uniquely recover original parameter spelling."
     },
@@ -348,7 +348,7 @@
       "id": "SNM-CURRENT-PROVENANCE-1015",
       "kind": "provenance",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp banner; config/tu_manifest.d/ov072/daBgSnmBdy_c.json notes and compiler-only reason",
+      "location": "src/game/actors/npc/big_snowman_body.cpp banner; config/tu_manifest.d/ov072/daBgSnmBdy_c.json notes and compiler-only reason",
       "summary": "Current vector/getter and helper-emission prose matches the actual candidate.",
       "reason": "Stale AdvancePath array/no-destructor and missing-getter statements are corrected; manifest notes/reason describe the existing Vector3D1 emission order without changing policy. Earlier experiment measurements remain historical. The class already had native methods/factory and intact production enrollment; this scope adds no matching credit or promotion."
     }

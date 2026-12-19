@@ -1,8 +1,8 @@
 {
   "id": "arm9/MB_Parent",
   "module": "arm9",
-  "source": "src/engine/mb/MB_Parent.c",
-  "promoted_source": "src/engine/mb/MB_Parent.c",
+  "source": "src/lib/nitro/mb/mb_host.c",
+  "promoted_source": "src/lib/nitro/mb/mb_host.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

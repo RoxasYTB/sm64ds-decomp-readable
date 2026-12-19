@@ -96,12 +96,12 @@ is what produces the correct `add r6,r1,#0x38` / `[r6]`, `[r6,#4]`, `[r6,#8]` lo
 destructor proves something *destructible* lives at 0x38. Both hold only if that sub-object
 **begins with** a Vector3.
 
-So do not promote `Vector3 lineStart;` at 0x38 into `include/dBgCh_Lin.h`. It is right for
+So do not promote `Vector3 lineStart;` at 0x38 into `include/engine/collision/terrain_query_ray.h`. It is right for
 the three loads and wrong as a description of the member, which is exactly the trade
 `notes/plan-cpp-language-mode.md` §3 warns against. Settle the 0x38 type from
 `func_ov002_020feab8` first.
 
-`include/dBgCh_Lin.h` does carry two names that the ITCM evidence contradicts outright, and
+`include/engine/collision/terrain_query_ray.h` does carry two names that the ITCM evidence contradicts outright, and
 those are safe to fix independently of 0x38:
 
 | field | header says | ROM says |
@@ -115,7 +115,7 @@ hit path, i.e. a `hasClsn` byte, the same role `dBgCh_Gnd.h` already names at it
 ## SphereClsn: the shape sub-object at 0x38 has contents (2026-08-06)
 
 `MeshCollider::DetectClsn(SphereClsn&)` (ITCM 0x01ffb830, 0x1bc8) reads two fields that
-`include/dBgCh_SphCrr.h` does not have — both fall inside its `pad_039[0x3b]`, and both land
+`include/engine/collision/terrain_query_sphere.h` does not have — both fall inside its `pad_039[0x3b]`, and both land
 inside the polymorphic sub-object at 0x38 identified above. Straight off the entry code:
 
 ```arm
@@ -504,7 +504,7 @@ set/clear accessors were among **the original eleven ITCM matches**: `ClearDepth
 Those five were matched a batch ago as bare one-line accessors with no known purpose.
 **This is the purpose.** They are a normal filter on the face test — a face-angle cutoff
 (`unk_34`) and a preferred-direction test against a stored axis (`unk_35` + `unk_38`) — which
-is what a one-way or slope-limited collider needs. `include/dBgW_Kc.h` can now say so
+is what a one-way or slope-limited collider needs. `include/engine/collision/terrain_mesh.h` can now say so
 instead of calling them `unk_`.
 
 Draft is **0x4f8** against 0x1bc8. It only started growing once a call gave the prism loop a
@@ -758,7 +758,7 @@ The earlier note's "compares it against the squared radius" is the wrong operati
 
 Four sites (`0x1ffc2d8`, `0x1ffc448`, `0x1ffc5b8`, `0x1ffca78`) inline the DS hardware sqrt:
 save IME, `SQRTCNT = 1`, 64-bit `SQRT_PARAM`, restore IME, spin on `SQRTCNT & 0x8000`, read
-`SQRT_RESULT`. But `cstd::sqrt(u64)` at `0x0203d744` (matched, `src/cstd_sqrt.cpp`)
+`SQRT_RESULT`. But `cstd::sqrt(u64)` at `0x0203d744` (matched, `src/lib/msl/math/msl_square_root.cpp`)
 pre-shifts `x << 2` and rounds its result `(r + 1) >> 1`. **Neither appears here.** So this
 is a separate raw inline helper, not that function -- and the `0` and `1` it writes come from
 frame slots `sp+0x118` and `sp+0x10c` rather than immediates, which is what four expansions
@@ -786,7 +786,7 @@ else if (d > (faceDot >> unk_48)) {
   expressed as a fraction of the penetration.
 * **`unk_4d`** (init 0) selects the tolerant form of that test for walls.
 * **`unk_28`/`unk_2c`/`unk_30` are one `Vector3`**, not three scalars: `DotVec3` is handed
-  `sl+0x28` as a vector. `include/dBgW_Kc.h` types them as separate `Fix12i`/`s32`.
+  `sl+0x28` as a vector. `include/engine/collision/terrain_mesh.h` types them as separate `Fix12i`/`s32`.
 * **`SphereClsn` flags bit 2 and bit 0x20** gate the filter and the slow path.
 * **`SphereClsn+0x108`** is a `normal.y` floor the hit must clear, checked at the face label.
 

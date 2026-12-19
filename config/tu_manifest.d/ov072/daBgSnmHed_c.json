@@ -1,15 +1,15 @@
 {
   "id": "ov072/daBgSnmHed_c",
   "module": "ov072",
-  "source": "src/game/actors/d_a_bg_snm_hed.cpp",
-  "promoted_source": "src/game/actors/d_a_bg_snm_hed.cpp",
+  "source": "src/game/actors/npc/big_snowman_head.cpp",
+  "promoted_source": "src/game/actors/npc/big_snowman_head.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x211ff34..0x21207d4, 19 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daBgSnmHed_c",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "fold-lane-D-0929: the daBgSnmHed_c_classInit registry factory abuts this TU's own range with no gap (src/d_a_bg_snm_hed.c ended exactly at 0x02120824, the start of src/game/actors/d_a_bg_snwmn.cpp, a different class) and no hole; tu_map never attributed it because it cuts on symbol name"
+    "fold-lane-D-0929: the daBgSnmHed_c_classInit registry factory abuts this TU's own range with no gap (src/d_a_bg_snm_hed.c ended exactly at 0x02120824, the start of src/game/actors/npc/big_snowman.cpp, a different class) and no hole; tu_map never attributed it because it cuts on symbol name"
   ],
   "sections": [
     {
@@ -338,7 +338,7 @@
     "decl_common.h is included before the class header so Matrix4x3 stays the flat spelling. data_ov072_02122bc4 and sBigSnowmanTextureSequenceFiles keep decl_common.h's void* declarations; CleanupResources and InitResources take their addresses.",
     "#pragma defer_codegen off is file-global and precedes the includes, so the out-of-line destructor emits D1, D0, D2 and the other functions follow ROM order.",
     "fold-lane-D-0929: folded the daBgSnmHed_c_classInit registry factory (0x021207d4..0x02120824) into this already-promoted TU, widening the complete delinks.txt claim from 0x0211ff34..0x021207d4 to 0x0211ff34..0x02120824. The loose one-function source hand-called fBase_c::operator new(824) + the inherited dActor_c ctor + this class's vtable store + four member subobjects in field order (dExtSimpleModel_c, dExtAnmTexPat_c, dCcAc_c, dBgCh_Actr); daBgSnmHed_c has no user-declared constructor, so `new daBgSnmHed_c()` reproduces the identical sequence with zero mangled calls. This TU keeps `#pragma defer_codegen off`, so emission follows source order (ROM-ascending); the factory appends after InitResources. `tubuild.py verify` reports 20/20 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN12daBgSnmHed_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_bg_snm_hed.c (credited original-decomp, carried into attribution.json as a path#symbol override).",
-    "Static initializer folded: the model handle, both texture-sequence handles and the four-row state table are real definitions in d_a_bg_snm_hed.cpp, replacing the handwritten src/unnamed/ov072/__sinit_ov072_021221f8.c. mwcc emits __sinit_d_a_bg_snm_hed.cpp (0x158), its .ctor word, the eight PMF literals and the three registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov072 .ctor words run in .text TU order (0x02122708 body, 0x0212270c head, 0x02122710 d_a_bg_snwmn, 0x02122714 d_a_pg_bby); this initializer constructs asset 0x2af (big_snowman_head.bmd) and fills the PMF table that only this TU's SetState reads. The same change licenses the TU's whole .data run 0x0212283c..0x02122938 (PMF literals, _ZTI/_ZTS, g_profile_BIG_SNOWMAN_HEAD, vtable) and makes it intact-object. The earlier 'vtable length discrepancy' note measured from the configured _ZTV address point 0x021228bc; the compiler storage starts at 0x021228b4 (offset-to-top 0, then _ZTI12daBgSnmHed_c at 0x021228b8), so the 0x84 vtable ends exactly at _ZTI11daBgSnwmn_c, 0x02122938.",
+    "Static initializer folded: the model handle, both texture-sequence handles and the four-row state table are real definitions in d_a_bg_snm_hed.cpp, replacing the handwritten src/unnamed/ov072/__sinit_ov072_021221f8.c. mwcc emits __sinit_big_snowman_head.cpp (0x158), its .ctor word, the eight PMF literals and the three registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov072 .ctor words run in .text TU order (0x02122708 body, 0x0212270c head, 0x02122710 d_a_bg_snwmn, 0x02122714 d_a_pg_bby); this initializer constructs asset 0x2af (big_snowman_head.bmd) and fills the PMF table that only this TU's SetState reads. The same change licenses the TU's whole .data run 0x0212283c..0x02122938 (PMF literals, _ZTI/_ZTS, g_profile_BIG_SNOWMAN_HEAD, vtable) and makes it intact-object. The earlier 'vtable length discrepancy' note measured from the configured _ZTV address point 0x021228bc; the compiler storage starts at 0x021228b4 (offset-to-top 0, then _ZTI12daBgSnmHed_c at 0x021228b8), so the 0x84 vtable ends exactly at _ZTI11daBgSnwmn_c, 0x02122938.",
     "Collision property member calls replace local helper declarations. Reconciled 11 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (49 sections, 163 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -634,7 +634,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_bg_snm_hed.cpp",
+      "symbol": "__sinit_big_snowman_head.cpp",
       "address": "0x021221f8",
       "size": "0x158",
       "binding": "STB_GLOBAL",
@@ -643,7 +643,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_bg_snm_hed.cpp",
+      "symbol": ".p__sinit_big_snowman_head.cpp",
       "address": "0x0212270c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -709,13 +709,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_bg_snm_hed.cpp",
+      "symbol": "__sinit_big_snowman_head.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_bg_snm_hed.cpp",
+      "symbol": ".p__sinit_big_snowman_head.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1043,7 +1043,7 @@
       "source": "0x0212270c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_bg_snm_hed.cpp",
+      "symbol": "__sinit_big_snowman_head.cpp",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x021221f8"

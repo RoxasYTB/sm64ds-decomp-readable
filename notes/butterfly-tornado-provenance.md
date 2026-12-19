@@ -15,20 +15,20 @@ cartridge under 2004/b56, checked per function with `build_pin`'s `verify`
 daTor_c and daStarBase_c remain flat shadow structs that restate `dActor_c`'s
 bytes. daBtfly_c has since been promoted to genuine `daBtfly_c : dActor_c`
 class form; its inherited fields therefore come directly from
-`include/dActor_c.h` rather than being repeated locally.
+`include/game/actor/game_actor.h` rather than being repeated locally.
 
 Where `dActor_c` itself still says `unk_`, so does the shadow: `daBtfly_c`
 writes 0x0a4/0x0a8/0x0ac together as an (x, vertical, z) velocity triple,
 which is a good lead that `dActor_c::unk_0a4` and `unk_0ac` are the horizontal
 halves of a velocity -- but naming them in a derived shadow while the base
 they mirror contradicts it would be worse than leaving them alone. That one is
-banked for a pass that owns `include/dActor_c.h`.
+banked for a pass that owns `include/game/actor/game_actor.h`.
 
 
-## daBtfly_c (`include/daBtfly_c.h`)
+## daBtfly_c (`include/game/actors/object/butterfly.h`)
 
 All fifteen of its methods now live in one translation unit,
-[src/game/actors/d_a_btfly.cpp](../src/game/actors/d_a_btfly.cpp); the per-member citations
+[src/game/actors/object/butterfly.cpp](../src/game/actors/d_a_btfly.cpp); the per-member citations
 below name the method rather than the one-function source it used to have.
 
 Actor 0x150. The puzzle where three butterflies flutter around and one of them
@@ -64,12 +64,12 @@ named `daBtfly_c::State0` through `State7` from their exact PMF-table indices.
 before this pass; the writes above are what took them out of the padding.
 
 
-## daTor_c (`include/daTor_c.h`)
+## daTor_c (`include/game/actors/enemy/tornado.h`)
 
 `daTor_c::Behavior` switches on `mState` and calls one of three free
 functions, all inside this class's own address range:
 
-- 0 `daTor_c::State0` in `src/game/actors/d_a_tor.cpp` -- dormant at home.
+- 0 `daTor_c::State0` in `src/game/actors/enemy/tornado.cpp` -- dormant at home.
 - 1 `daTor_c::State1` -- hunting.
 - 2 `daTor_c::State2` -- winding down.
 
@@ -95,26 +95,26 @@ the second only by InitResources, and nothing in the tree reads either.
 0x354/0x356/0x358 came out of `pad_352`.
 
 
-## daStarBase_c (`include/daStarBase_c.h`)
+## daStarBase_c (`include/game/actors/item/star_marker.h`)
 
 The on-screen glint showing where an uncollected star will appear.
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x004 | `mUniqueID` | `fBase_c`'s own offset. `src/game/actors/d_a_star.cpp` (`daStarBase_c::SpawnRedCoinStarIfNecessary`) hands it to the star it spawns, at `star+0x434`. |
-| 0x18c | `mShadowMtx` | `src/game/actors/d_a_star.cpp` (`daStarBase_c::Behavior`) stores `IDENTITY_MATRIX4X3` over `*(Mtx *)&mShadowMtx` -- a whole Matrix4x3, 0x18c..0x1bb -- and passes `&mShadowMtx` to `dActor_c::DropShadowRadHeight` as the shadow's matrix. |
+| 0x004 | `mUniqueID` | `fBase_c`'s own offset. `src/game/actors/item/power_star.cpp` (`daStarBase_c::SpawnRedCoinStarIfNecessary`) hands it to the star it spawns, at `star+0x434`. |
+| 0x18c | `mShadowMtx` | `src/game/actors/item/power_star.cpp` (`daStarBase_c::Behavior`) stores `IDENTITY_MATRIX4X3` over `*(Mtx *)&mShadowMtx` -- a whole Matrix4x3, 0x18c..0x1bb -- and passes `&mShadowMtx` to `dActor_c::DropShadowRadHeight` as the shadow's matrix. |
 | 0x1b0/0x1b4/0x1b8 | `mShadowMtxTX/TY/TZ` | The translation row of that same matrix (+0x24/+0x28/+0x2c), set to `mPos >> 3` in the statements right after the identity store. |
-| 0x1bc/0x1c0/0x1c4 | `mSpawnPosX/Y/Z` | `src/game/actors/d_a_star.cpp` (`daStarBase_c::InitResources`) copies `mPos` here. Nothing in the tree reads them; the name records the copy, which is unambiguous. |
+| 0x1bc/0x1c0/0x1c4 | `mSpawnPosX/Y/Z` | `src/game/actors/item/power_star.cpp` (`daStarBase_c::InitResources`) copies `mPos` here. Nothing in the tree reads them; the name records the copy, which is unambiguous. |
 | 0x1c8 | `mGroundY` | InitResources raycasts down with a `dBgCh_Gnd` from `mPosY + 0x1e000` and stores the result's own +0x44 here. Behavior turns `mPosY - mGroundY` into the shadow's drop height. |
-| 0x1cc | `mSpawnedActorID` | A unique id, not a pointer: `src/game/actors/d_a_star.cpp` (`daStarBase_c::OnPendingDestroy`) feeds it to `dActor_c::FindWithID` and, if that actor has no death-table slot of its own, clears `mSpawnedDeathTableID`'s bit. InitResources zeroes it and nothing in the tree sets it non-zero, so the write side is still missing. |
+| 0x1cc | `mSpawnedActorID` | A unique id, not a pointer: `src/game/actors/item/power_star.cpp` (`daStarBase_c::OnPendingDestroy`) feeds it to `dActor_c::FindWithID` and, if that actor has no death-table slot of its own, clears `mSpawnedDeathTableID`'s bit. InitResources zeroes it and nothing in the tree sets it non-zero, so the write side is still missing. |
 | 0x1d0 | `mHitActor` | Behavior resolves `mdCcAcPos_c.otherOwner` to an actor and stores it here just before calling `func_ov002_020e7d84`. |
 | 0x1d6 | `mSpawnedDeathTableID` | The slot `DeathTable_ClearBit` is called on in OnPendingDestroy. InitResources sets -1, the same "no slot" value `dActor_c` uses for its own `mDeathTableID`. |
 
 
-## daOnms_c (`include/daOnms_c.h`)
+## daOnms_c (`include/game/actors/enemy/tox_box.h`)
 
 The rolling crush box. `mParam & 3` picks how it moves. Every function cited
-below is in [src/game/actors/d_a_onms.cpp](../src/game/actors/d_a_onms.cpp).
+below is in [src/game/actors/enemy/tox_box.cpp](../src/game/actors/d_a_onms.cpp).
 
 | offset | name | evidence |
 | --- | --- | --- |

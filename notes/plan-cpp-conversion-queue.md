@@ -15,7 +15,7 @@ Planned 2026-08-25. No builds were run during planning.
 | census said | tree says | impact |
 |---|---|---|
 | 19 of the 330 already compile as C++ → **311** un-migrated | **15** active, 1 inert, 314 bare → **315** un-migrated. The 15 are all `func_ov006_*.c` files under `src/`; 19 `.c` files tree-wide carry an active marker but 4 are tier P3/P4, outside the 330 | stage sizing |
-| 3 inert-marker violators "in the positive pool" | only **1** (`src/_ZN7dWipe_c15SetBackwardTimeEj.c`) is in the 1,167. `func_0204322c` (since folded into [src/runtime/actor/ActorBase.cpp](../src/runtime/actor/ActorBase.cpp)) is WEAK-refs-only, `func_ov075_0211b1cc` (now `EntryMesh::UpdateRipple` in [src/game/stages/d_s_entry_entry.cpp](../src/game/stages/d_s_entry_entry.cpp)) was PURE-C | two are not this workstream's problem |
+| 3 inert-marker violators "in the positive pool" | only **1** (`src/_ZN7dWipe_c15SetBackwardTimeEj.c`) is in the 1,167. `func_0204322c` (since folded into [src/game/actor/actor_core.cpp](../src/runtime/actor/ActorBase.cpp)) is WEAK-refs-only, `func_ov075_0211b1cc` (now `EntryMesh::UpdateRipple` in [src/game/scene/versus_entry_setup.cpp](../src/game/stages/d_s_entry_entry.cpp)) was PURE-C | two are not this workstream's problem |
 | — | **262 of the 315** un-migrated direct files are in `build/eligible-names.txt`; **53 are not** | the 53 have no per-file byte gate → TU-work or nothing |
 | — | of the 55 safe-pool TUs containing a provably-C++ `.c`, **all 55 are direct-seeded. Zero purely-transitive safe TUs exist.** | the 837 transitive files split 203 (inside direct-seeded safe TUs) / 634 (blocked TUs). There is no "transitive-only merge" to schedule |
 | — | `config/rombuild-versions.txt` holds exactly **one** override (`_ZN11dScMgCard_c13InitResourcesEv → 1.2/base`) | `match.py`'s default `CANONICAL` == the build's pin for every file in this plan except that one. Grep before each batch |
@@ -152,7 +152,7 @@ and provably C++; 84 distinct classes; **83 already have `include/<Class>.h`**. 
 **36** have a header that already declares the exact method inside an `#ifdef __cplusplus`
 guard; 31 enrolled; **26 in safe-pool TUs** (ceded to the merge per §7).
 
-`include/daObjKm2_Fall_Block_c.h` is the exemplar and is already correct in the way that matters:
+`include/game/actors/platform/fire_sea_falling_block.h` is the exemplar and is already correct in the way that matters:
 
 ```cpp
 struct daObjKm2_Fall_Block_c : daObjFallBlock_c {
@@ -171,7 +171,7 @@ warns about. **Preserve that; do not "fix" it to `virtual`.**
 **SINCE LANDED, AND SINCE SUPERSEDED.** This pilot went in with #1684, essentially as
 written below. The class has since been renamed to the cartridge's own
 `daObjKm2_Fall_Block_c` and consolidated into one genuine TU,
-`src/game/actors/d_a_obj_km2_fall_block.cpp`, which is why every path in this section now
+`src/game/actors/platform/fire_sea_falling_block.cpp`, which is why every path in this section now
 names that file: the five per-function sources are gone. Both slot methods are now
 declared plainly, so `CleanupResources` (the first declared non-inline virtual, the
 destructor being inline) deliberately IS the key function, and the `no _ZTV` half of the
@@ -180,7 +180,7 @@ the RTTI group to land, and the class stays unverifiable against the cartridge u
 does. The reasoning above is kept because the rest of the queue still rests on it, and it
 still holds wherever a class remains spread over per-function files.
 
-The exact edit (`src/game/actors/d_a_obj_km2_fall_block.cpp`, `0x02111e10`, size `0x14`, [ov045](../config/arm9/overlays/ov045/symbols.txt)):
+The exact edit (`src/game/actors/platform/fire_sea_falling_block.cpp`, `0x02111e10`, size `0x14`, [ov045](../config/arm9/overlays/ov045/symbols.txt)):
 
 ```cpp
 //cpp
@@ -194,7 +194,7 @@ This is a **real** migration: the compiler mangles the name. Verify that claim w
 oracle **before** the byte gate — it needs no ROM and no serialization:
 
 ```sh
-python tools/mangle.py src/game/actors/d_a_obj_km2_fall_block.cpp \
+python tools/mangle.py src/game/actors/platform/fire_sea_falling_block.cpp \
     --expect _ZN21daObjKm2_Fall_Block_c13InitResourcesEv
 ```
 
@@ -230,7 +230,7 @@ python tools/affected_src.py include/<Class>.h      # what is in range
 then the GATE-2 bracket per **class batch**, not per stage — a header regression is
 attributable at class granularity and is not at 91-file granularity.
 
-**Specific caution:** `include/decl_common.h` is sometimes *actively wrong* (declaring a
+**Specific caution:** `include/game/game_decls.h` is sometimes *actively wrong* (declaring a
 TU's own functions as data). Several triad files include it. When a class's real header
 arrives, **drop `decl_common.h` from that file and restate the 3–17 lines it actually
 supplied** rather than keeping both.
@@ -290,14 +290,14 @@ merge. So S1 legitimately harvests blocked-pool files; S6 does not.
 
 > HISTORICAL. What follows is a captured transcript of a pilot that ran while this class
 > was still going by its coined name. `ChillBully` is `daIDonketu_c` — the cartridge's own
-> name, measured at the top of `include/daIDonketu_c.h` — and all seven of its
+> name, measured at the top of `include/game/actors/enemy/chill_bully.h` — and all seven of its
 > per-function sources have since been folded into one translation unit, source-owned as
 > `actors/d_a_i_donketu.cpp`. The paths and symbols below are left as the pilot spelled
 > them, so none of them is in the tree any more.
 
 Why not the 4-byte `dThIcon_c::Render` (an empty `bx lr`), which had its own
 per-function source directly under `src/` when this was written and is now a
-member of `src/ui/hud/d_th_icon.cpp`: a stub is
+member of `src/menu/hud/touch_icon.cpp`: a stub is
 codegen-identical in both languages by construction and would validate nothing. This file
 is the smallest candidate that puts **real code** through the C→C++ front end while
 holding every other variable fixed:
@@ -359,8 +359,8 @@ python tools/match.py --c src/_ZN10ChillBully14UpdateRunStateEv.cpp \
 and the pilot deliberately excludes:
 
 ```sh
-python tools/mangle.py src/game/actors/d_a_obj_km2_fall_block.cpp --expect _ZN21daObjKm2_Fall_Block_c13InitResourcesEv
-python tools/match.py --c src/game/actors/d_a_obj_km2_fall_block.cpp \
+python tools/mangle.py src/game/actors/platform/fire_sea_falling_block.cpp --expect _ZN21daObjKm2_Fall_Block_c13InitResourcesEv
+python tools/match.py --c src/game/actors/platform/fire_sea_falling_block.cpp \
     --func _ZN21daObjKm2_Fall_Block_c13InitResourcesEv --addr 0x02111e10 --size 0x14 --module ov045
 ```
 

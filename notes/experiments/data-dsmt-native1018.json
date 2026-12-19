@@ -1512,7 +1512,7 @@
       "disposition": "fixed",
       "id": "RCV2908-04",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "location": "src/minigame/mushroom_roulette.cpp and owned lifecycle handoff",
       "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
       "summary": "Source completion and ABI comments are accurate."
     },
@@ -1560,7 +1560,7 @@
       "disposition": "fixed",
       "id": "RCV-SHADOW-01",
       "kind": "correctness",
-      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/game/game_decls.h",
       "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
       "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
     },
@@ -1568,7 +1568,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-renderfog-type",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_stage_methods.cpp:RenderFog",
+      "location": "src/game/stage/stage_scene.cpp:RenderFog",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
       "summary": "Stage RenderFog pointer versus array declaration mismatch"
     },
@@ -1576,7 +1576,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-real-fade-calls",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_stage_methods.cpp; src/game/stages/d_s_entry_methods.cpp",
+      "location": "src/game/stage/stage_scene.cpp; src/game/scene/versus_entry_steps.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
       "summary": "Stage/Entry real brightness-controller calls preserved from contributor"
     },
@@ -1584,7 +1584,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-typed-stage-paths",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_stage_methods.cpp",
+      "location": "src/game/stage/stage_scene.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
       "summary": "Stage daPly_c/SaveData/SDK structured typed paths preserved from newer main"
     },
@@ -1592,7 +1592,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-typed-trampoline-paths",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_trampoline.cpp; src/minigames/d_s_mg_trampoline2.cpp",
+      "location": "src/minigame/trampoline_time.cpp; src/minigame/trampoline_terror.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
       "summary": "Trampoline item/line and 2D/3D Mario typed members restored after transplant"
     },
@@ -1600,7 +1600,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-curling-coordinates-limits",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_curling.cpp; src/minigames/d_s_mg_curling2.cpp",
+      "location": "src/minigame/shuffle_shell.cpp; src/minigame/shell_smash.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
       "summary": "Curling grab coordinate and angle/power limits preserved"
     },
@@ -1645,7 +1645,7 @@
       "id": "pr3955-adopted-partial-3",
       "issue": "#3955",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
+      "location": "src/minigame/trampoline_time.cpp callback view",
       "owner": "codex-pr2955-integrator1017",
       "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
       "summary": "Trampoline callback view claims five observed slots only, not recovered complete class identity"
@@ -1664,7 +1664,7 @@
       "disposition": "fixed",
       "id": "pr3955-wing-control-name-prose",
       "kind": "provenance",
-      "location": "include/cMgSmartball_wing_c.h:9-31",
+      "location": "include/minigame/bingo_ball/bingo_ball_wing.h:9-31",
       "reason": "Historical41a header review recorded needs-revision, not a false pass. Final cf576 changes exactly four existing comment lines to call all three names provisional and retain unknown runtime roles/no identified reader. Independently compared Git blobs, stripped block comments and unchanged line counts; no executable or directive change. ce116 proof is explicitly reused through that identity.",
       "summary": "Opening prose says only two control fields are named and the other three keep unk_ names, while declarations use mTriggerTime, mTriggerPhase and mTriggerFlag."
     },
@@ -1672,7 +1672,7 @@
       "disposition": "fixed",
       "id": "pr3955-prospective-ownership-adoption",
       "kind": "provenance",
-      "location": "src/game/stages/d_s_stage_methods.cpp; src/engine/collision/d_cc.cpp; config/source-style-exceptions.json",
+      "location": "src/game/stage/stage_scene.cpp; src/engine/collision/hitbox.cpp; config/source-style-exceptions.json",
       "reason": "The historical gap remains disclosed. User explicitly approved prospective scoped adoption of the frozen reviewed edits and exact style patch plus fresh independent review; this resolves the integration authorization blocker without retroactive ownership. Sound, Yegg and Actor source reservations/checkpoints remain unchanged. The old tracked note about respecting collision ownership means preserving landed dBgCh/KCL code, not a claim that these earlier writes held a queue lease.",
       "summary": "Earlier root repair touched three resources without matching producer reservations."
     },
@@ -1680,7 +1680,7 @@
       "disposition": "fixed",
       "id": "pr3955-wing-reader-and-header-layout",
       "kind": "correctness",
-      "location": "include/cMgSmartball_wing_c.h; include/dScMgBSC_c.h; src/minigames/d_s_mg_smartball.cpp",
+      "location": "include/minigame/bingo_ball/bingo_ball_wing.h; include/minigame/lucky_stars.h; src/minigame/bingo_ball.cpp",
       "reason": "GetAngle reads existing unk_032 byte storage as s16 only for the wing; sibling storage/type is unchanged. Nine raw reader sites use the actual helper; mVertices is preserved, CollisionVertex size assertion is qualified and checks8bytes, and CardPos[2] is unchanged semantically. Independent exact066 proof verified153functions and entire prepared-object identity; final fresh full1933 proof covers them again. Approved style patch removes obsolete raw-offset cap24 and adds only the one unknown-byte reference cap1; 14 total new narrow entries, all existing main records unchanged.",
       "summary": "Wing-specific signed reader and nested-record/header declaration repair require truthful shared storage and unchanged layout."
     },
@@ -1730,7 +1730,7 @@
       "id": "dsmt-callback-contract-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "ov007:0x02103290..0x021032a8; include/decl_common.h",
+      "location": "ov007:0x02103290..0x021032a8; include/game/game_decls.h",
       "summary": "Six-callback interface table remains ROM-owned pending a coordinated shared declaration repair.",
       "reason": "The existing scalar-int declaration conflicts with a readable six-pointer aggregate. Header owner jump-contract-repair-0918 remains active. No raw integer address array, fake alias or hidden conflicting extern bypass is introduced.",
       "issue": "#4085",
@@ -1803,7 +1803,7 @@
   ],
   "inheritance": "All30 predecessor findings retained verbatim as historical dispositions. Unrelated destructor/readability/tool scopes are not claimed newly completed by this data slice.",
   "ownership": {
-    "src/game/stages/d_s_dsmt.cpp": {
+    "src/menu/menu_scene.cpp": {
       "base_sha256": "6f6b85250621326550cbbba1a38f40313ed40ae1059334705704685a6e72bcb8",
       "main_sha256": "6f6b85250621326550cbbba1a38f40313ed40ae1059334705704685a6e72bcb8",
       "equal": true
@@ -1823,12 +1823,12 @@
       "main_sha256": "41a7bbc9c5d7eae9ef93d06cb0c6db5a9283b62766c4b5dc2fb901246cd866d3",
       "equal": false
     },
-    "include/dScDSMT_c.h": {
+    "include/menu/menu_scene.h": {
       "base_sha256": "2b20bbb09f5c63aed5ca44cfddc1cbd10056e2870ff4dc55613b4af4c84f8544",
       "main_sha256": "2b20bbb09f5c63aed5ca44cfddc1cbd10056e2870ff4dc55613b4af4c84f8544",
       "equal": true
     },
-    "include/decl_common.h": {
+    "include/game/game_decls.h": {
       "base_sha256": "967dcf03bb0d10544c962fce0b6eeba649a0ab64183892f95f72802f893d4b96",
       "main_sha256": "f50c96c9cb5a3872f05637e041731e68b1fda7ee0a7315bd232606a393dedcc4",
       "equal": false
@@ -1844,7 +1844,7 @@
   "header": {
     "changed": false,
     "consumers": [
-      "src/game/stages/d_s_dsmt.cpp"
+      "src/menu/menu_scene.cpp"
     ],
     "offset_gate": "No changed header; no field-count claim made"
   },

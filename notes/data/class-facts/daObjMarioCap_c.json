@@ -39,7 +39,7 @@
     {"slot": 19, "address": "0x020b81e0", "name": "OnTurnIntoEgg", "size": "0x90",
      "note": "The ROM body produces no return value; dActor_c declares slot 19 as `int` and the cartridge leaves r0 alone on the way out."}
   ],
-  "inherited_unchanged_slots": "slots 1,2,4,5,7,8,10,11,13,14,15,20-30 hold dEnemyBase_c's own words verbatim (arm9 0x0201xxxx / 0x02043xxx). Diffed word for word against _ZTV12dEnemyBase_c (ov002 0x021081e4); the nine slots above are the only differences, and they are exactly the nine methods include/daObjMarioCap_c.h declares.",
+  "inherited_unchanged_slots": "slots 1,2,4,5,7,8,10,11,13,14,15,20-30 hold dEnemyBase_c's own words verbatim (arm9 0x0201xxxx / 0x02043xxx). Diffed word for word against _ZTV12dEnemyBase_c (ov002 0x021081e4); the nine slots above are the only differences, and they are exactly the nine methods include/game/actors/item/cap.h declares.",
   "factory": {
     "symbol": "daObjMarioCap_c_classInit",
     "address": "0x020b8b98",
@@ -54,7 +54,7 @@
     "note": "first word relocates to the factory; profile id 0x010d. The symbol is marked `ambiguous` in ov002/symbols.txt."
   },
   "size": "0x410",
-  "size_evidence": "the literal in the factory's fBase_c::operator new (1040 = 0x410), matched by the compile-time assert in include/daObjMarioCap_c.h. The destructor tears down the same five members in reverse order, closing the layout independently.",
+  "size_evidence": "the literal in the factory's fBase_c::operator new (1040 = 0x410), matched by the compile-time assert in include/game/actors/item/cap.h. The destructor tears down the same five members in reverse order, closing the layout independently.",
   "text_span": {
     "start": "0x020b6f18",
     "end": "0x020b8b98",
@@ -62,7 +62,7 @@
     "licensed_start": "0x020b6f18",
     "licensed_end": "0x020b86d0",
     "licensed_functions": 29,
-    "boundary_confidence": "medium/medium (tools/tu_map.py). Left neighbour src/game/actors/d_a_obj_waterfall.cpp ends exactly at 0x020b6f18; the factory's own delinks entry begins exactly at 0x020b8b98."
+    "boundary_confidence": "medium/medium (tools/tu_map.py). Left neighbour src/game/actors/object/waterfall_mist.cpp ends exactly at 0x020b6f18; the factory's own delinks entry begins exactly at 0x020b8b98."
   },
   "compiler_only_records": {
     "count": 12,
@@ -71,7 +71,7 @@
     "externalized_output": "EMPTY. All twelve addresses have a configured ROM home in some module's symbols.txt (seven in arm9, five in ov002), so all twelve license as deadstrip-data / deadstrip-duplicate and the TU promotes."
   },
   "unproven": [
-    "every `unk_` field name in include/daObjMarioCap_c.h -- offsets and widths are observed from the bodies, the spellings are not recovered",
+    "every `unk_` field name in include/game/actors/item/cap.h -- offsets and widths are observed from the bodies, the spellings are not recovered",
     "the original names of the twenty-one func_ov002_020b* members; they occupy no vtable slot of any class in the image and the ROM names none of them",
     "which of those twenty-one were file-local statics and which had external linkage",
     "the reason src/_ZN15daObjMarioCap_c13InitResourcesEv.cpp comes out 8 bytes long -- only that it does, reproducibly, under the pinned compiler",

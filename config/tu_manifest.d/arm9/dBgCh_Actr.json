@@ -1,8 +1,8 @@
 {
   "id": "arm9/dBgCh_Actr",
   "module": "arm9",
-  "source": "src/engine/collision/d_bg_ch_actr.cpp",
-  "promoted_source": "src/engine/collision/d_bg_ch_actr.cpp",
+  "source": "src/engine/collision/terrain_query_actor.cpp",
+  "promoted_source": "src/engine/collision/terrain_query_actor.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -450,7 +450,7 @@
       "symbol": "_ZTS10dBgCh_Actr",
       "address": "0x020991ec",
       "size": "0xd",
-      "evidence": "compiler-emitted type-name string 10dBgCh_Actr; the class spelling is already in include/dBgCh_Actr.h"
+      "evidence": "compiler-emitted type-name string 10dBgCh_Actr; the class spelling is already in include/engine/collision/terrain_query_actor.h"
     },
     {
       "symbol": "_ZTV10dBgCh_Actr",

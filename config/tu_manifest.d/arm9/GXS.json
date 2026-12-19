@@ -1,15 +1,15 @@
 {
   "id": "arm9/GXS",
   "module": "arm9",
-  "source": "src/engine/gx/GXS.c",
-  "promoted_source": "src/engine/gx/GXS.c",
+  "source": "src/lib/nitro/gx/gx_sub_display.c",
+  "promoted_source": "src/lib/nitro/gx/gx_sub_display.c",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "One contiguous run of the Nitro SDK's gx_load2d.c, 0x02055dec..0x020568cc: 30 functions. pret/pokediamond's arm9/lib/NitroSDK/src/GX_load2d.c, compiled with its own pinned mwccarm 1.2/sp2p3, emits 36; every function here lines up with one in the same order. The run ends with GXS_LoadOBJ 0x60, GX_LoadOBJ 0x60, GXS_LoadOAM 0x68, GX_LoadOAM 0x5c, GXS_LoadOBJPltt 0x68, GX_LoadOBJPltt 0x68, GXS_LoadBGPltt 0x68 and GX_LoadBGPltt 0x5c, eight exact sizes at 0x020565b4..0x020568cc. The six GX_ (main-engine) extended-palette loaders are absent because nothing in this game calls them, so the linker dropped them; the BG char/screen loaders run 0x60 here against pret's 0x68 (SDK version drift).",
     "The file holds both engines' loaders, so the GX_ (main-engine) loaders inside the run (GX_LoadBGPltt, GX_LoadOBJPltt, GX_LoadOBJ, GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char, GX_LoadBG1Scr) belong here: the edge to gx_load3d.c is the file edge 0x020568cc.",
     "TOP EDGE: GX_EndLoadTexPltt at 0x020568cc is the first gx_load3d.c function here (arm9/GX).",
-    "BOTTOM EDGE: src/engine/gx/G3i.c ends at 0x02055dec where the run begins.",
+    "BOTTOM EDGE: src/lib/nitro/gx/gx_3d_commands.c ends at 0x02055dec where the run begins.",
     "These are NitroSDK C functions under their SDK names (extern \"C\"), not a class: no this, no vtable, no layout."
   ],
   "sections": [

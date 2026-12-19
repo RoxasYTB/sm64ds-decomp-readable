@@ -1,14 +1,14 @@
 {
   "id": "ov006/dScMgPachinko2_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_pachinko2.cpp",
-  "promoted_source": "src/minigames/d_s_mg_pachinko2.cpp",
+  "source": "src/minigame/lakitu_pachinko_rematch.cpp",
+  "promoted_source": "src/minigame/lakitu_pachinko_rematch.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x20ff420..0x210428c, 74 function(s), from build/tu_map.json (tools/tu_map.py)",
-    "class label: dScMgPachinko2_c. tu_map also lists dScMgPachinko_c for this run, but only because rtti_vtables.py over-reads dScMgPachinko_c's vtable into the neighbouring g_profile_MG_TAMAIRE descriptor, landing its spurious slots 36 and 38 on Paddle_StateOrbit and dScMgPachinko2_c_classInit (include/dScMgPachinko_c.h records both as spurious). No dScMgPachinko_c symbol lies in the run, and this TU defines and emits nothing of dScMgPachinko_c.",
+    "class label: dScMgPachinko2_c. tu_map also lists dScMgPachinko_c for this run, but only because rtti_vtables.py over-reads dScMgPachinko_c's vtable into the neighbouring g_profile_MG_TAMAIRE descriptor, landing its spurious slots 36 and 38 on Paddle_StateOrbit and dScMgPachinko2_c_classInit (include/minigame/lakitu_pachinko.h records both as spurious). No dScMgPachinko_c symbol lies in the run, and this TU defines and emits nothing of dScMgPachinko_c.",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)"
   ],
   "sections": [
@@ -1023,7 +1023,7 @@
       "address": "0x0213da5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateOrbit (0x021019e0), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateOrbit (0x021019e0), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "g_profile_MG_TAMAIRE",
@@ -1037,49 +1037,49 @@
       "address": "0x0213da6c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateCross (0x021012cc), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateCross (0x021012cc), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateFlying",
       "address": "0x0213da74",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateFlying (0x02103360), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateFlying (0x02103360), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateWalkOff",
       "address": "0x0213da7c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateWalkOff (0x02103870), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateWalkOff (0x02103870), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateWaitGrab",
       "address": "0x0213da84",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateWaitGrab (0x02102f3c), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateWaitGrab (0x02102f3c), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateBoxLoop",
       "address": "0x0213da8c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateBoxLoop (0x02101af0), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateBoxLoop (0x02101af0), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateTumble",
       "address": "0x0213da94",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateTumble (0x02103608), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateTumble (0x02103608), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateHop",
       "address": "0x0213da9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateHop (0x0210371c), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateHop (0x0210371c), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "sPachinko2CupWaitFramesPerCup",
@@ -1093,140 +1093,140 @@
       "address": "0x0213daac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateDecide (0x020ff690), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateDecide (0x020ff690), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Cup_StateHopRight",
       "address": "0x0213dab4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateHopRight (0x020ff8c8), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateHopRight (0x020ff8c8), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Cup_StateHopLeft",
       "address": "0x0213dabc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateHopLeft (0x020ffb54), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateHopLeft (0x020ffb54), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Cup_StateWait",
       "address": "0x0213dac4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateWait (0x020ffde4), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateWait (0x020ffde4), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Cup_StateInit",
       "address": "0x0213dacc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateInit (0x020fff54), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Cup_StateInit (0x020fff54), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StatePause",
       "address": "0x0213dad4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StatePause (0x02101224), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StatePause (0x02101224), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateRemove",
       "address": "0x0213dadc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateRemove (0x0210397c), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateRemove (0x0210397c), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateDescend",
       "address": "0x0213dae4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateDescend (0x021020c4), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateDescend (0x021020c4), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateWeave",
       "address": "0x0213daec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateWeave (0x021016ec), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateWeave (0x021016ec), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateAim",
       "address": "0x0213daf4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateAim (0x02102fe8), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateAim (0x02102fe8), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Ball_StateScored",
       "address": "0x0213dafc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateScored (0x02103994), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Ball_StateScored (0x02103994), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateSpawn",
       "address": "0x0213db04",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateSpawn (0x02102274), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateSpawn (0x02102274), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateSweep",
       "address": "0x0213db0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateSweep (0x02101e88), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateSweep (0x02101e88), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateKnockedDown",
       "address": "0x0213db14",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateKnockedDown (0x02101088), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateKnockedDown (0x02101088), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateFlyAway",
       "address": "0x0213db1c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateFlyAway (0x021009b8), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateFlyAway (0x021009b8), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateDropBalls",
       "address": "0x0213db24",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateDropBalls (0x02100b08), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateDropBalls (0x02100b08), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateGather",
       "address": "0x0213db2c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateGather (0x02100bac), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateGather (0x02100bac), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateRiseHome",
       "address": "0x0213db34",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateRiseHome (0x02100d90), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateRiseHome (0x02100d90), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateSwing",
       "address": "0x0213db3c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateSwing (0x02100e3c), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateSwing (0x02100e3c), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgPachinko2_c_Paddle_StateFallToGround",
       "address": "0x0213db44",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateFallToGround (0x02100f7c), emitted by __sinit_d_s_mg_pachinko2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgPachinko2_c::Paddle_StateFallToGround (0x02100f7c), emitted by __sinit_lakitu_pachinko_rematch.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "_ZTI16dScMgPachinko2_c",
@@ -2772,7 +2772,7 @@
     {
       "symbol": "_ZN16dScMgPachinko2_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "Homeless. mwcc emits three destructor variants from the one out-of-line definition -- D1, D0, D2 -- but the cartridge carries only D1 (0x020ff420) and D0 (0x020ff444), which are adjacent: 0x020ff444 - 0x020ff420 = 0x24, exactly D1's size, so the image has no room for a D2 between them. dScMgPachinko2_c is a leaf -- include/dScMgPachinko2_c.h records that no RTTI record names it as a base -- so its own D2 is never odr-used. _ZN16dScMgPachinko2_cD2Ev appears in no symbols.txt and no delinks.txt anywhere in the tree, so it has no ROM home at all: plain deadstrip rather than deadstrip-duplicate, and production isolation discards it."
+      "reason": "Homeless. mwcc emits three destructor variants from the one out-of-line definition -- D1, D0, D2 -- but the cartridge carries only D1 (0x020ff420) and D0 (0x020ff444), which are adjacent: 0x020ff444 - 0x020ff420 = 0x24, exactly D1's size, so the image has no room for a D2 between them. dScMgPachinko2_c is a leaf -- include/minigame/lakitu_pachinko_rematch.h records that no RTTI record names it as a base -- so its own D2 is never odr-used. _ZN16dScMgPachinko2_cD2Ev appears in no symbols.txt and no delinks.txt anywhere in the tree, so it has no ROM home at all: plain deadstrip rather than deadstrip-duplicate, and production isolation discards it."
     },
     {
       "symbol": "_ZTV16dScMgPachinko2_c",
@@ -2784,56 +2784,56 @@
     {
       "symbol": "_ZTI11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf6c"
     },
     {
       "symbol": "_ZTS11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf84"
     },
     {
       "symbol": "_ZTI8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914d4"
     },
     {
       "symbol": "_ZTS8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914b0"
     },
     {
       "symbol": "_ZTI7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78"
     },
     {
       "symbol": "_ZTS7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e54"
     },
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70"
     },
     {
       "symbol": "_ZTS7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/dScMgPachinko2_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgPachinko2_c's key function -- the destructor, which include/minigame/lakitu_pachinko_rematch.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020ff420-0x0210428c), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
     }
@@ -2841,7 +2841,7 @@
   "externalized_output": [],
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_pachinko2.cpp",
+      "symbol": "__sinit_lakitu_pachinko_rematch.cpp",
       "address": "0x02131cd0",
       "size": "0x2d4",
       "binding": "STB_GLOBAL",
@@ -2850,7 +2850,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_pachinko2.cpp",
+      "symbol": ".p__sinit_lakitu_pachinko_rematch.cpp",
       "address": "0x021335c4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -2859,13 +2859,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_pachinko2.cpp",
+      "symbol": "__sinit_lakitu_pachinko_rematch.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_pachinko2.cpp",
+      "symbol": ".p__sinit_lakitu_pachinko_rematch.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -3355,7 +3355,7 @@
       "source": "0x021335c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_pachinko2.cpp",
+      "symbol": "__sinit_lakitu_pachinko_rematch.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02131cd0"
@@ -4025,142 +4025,142 @@
     {
       "from": "@2776",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateOrbit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateOrbit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x298 loads 0x0213da5c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateOrbit at 0x021019e0). Re-keyed from @2816 to @2815 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2815 to @2817 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2817 to @2807 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2807 to @2813 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2813 to @2776 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateOrbit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x298 loads 0x0213da5c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateOrbit at 0x021019e0). Re-keyed from @2816 to @2815 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2815 to @2817 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2817 to @2807 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2807 to @2813 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2813 to @2776 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2780",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateCross",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateCross, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x29c loads 0x0213da6c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateCross at 0x021012cc). Re-keyed from @2820 to @2819 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2819 to @2821 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2821 to @2811 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2811 to @2817 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2817 to @2780 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateCross, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x29c loads 0x0213da6c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateCross at 0x021012cc). Re-keyed from @2820 to @2819 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2819 to @2821 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2821 to @2811 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2811 to @2817 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2817 to @2780 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2756",
       "to": "pmf_dScMgPachinko2_c_Ball_StateFlying",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateFlying, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x264 loads 0x0213da74 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateFlying at 0x02103360). Re-keyed from @2796 to @2795 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2795 to @2797 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2797 to @2787 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2787 to @2793 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2793 to @2756 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateFlying, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x264 loads 0x0213da74 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateFlying at 0x02103360). Re-keyed from @2796 to @2795 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2795 to @2797 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2797 to @2787 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2787 to @2793 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2793 to @2756 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2762",
       "to": "pmf_dScMgPachinko2_c_Ball_StateWalkOff",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateWalkOff, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x270 loads 0x0213da7c in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateWalkOff at 0x02103870). Re-keyed from @2802 to @2801 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2801 to @2803 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2803 to @2793 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2793 to @2799 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2799 to @2762 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateWalkOff, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x270 loads 0x0213da7c in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateWalkOff at 0x02103870). Re-keyed from @2802 to @2801 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2801 to @2803 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2803 to @2793 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2793 to @2799 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2799 to @2762 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2752",
       "to": "pmf_dScMgPachinko2_c_Ball_StateWaitGrab",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateWaitGrab, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x258 loads 0x0213da84 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateWaitGrab at 0x02102f3c). Re-keyed from @2792 to @2791 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2791 to @2793 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2793 to @2783 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2783 to @2789 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2789 to @2752 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateWaitGrab, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x258 loads 0x0213da84 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateWaitGrab at 0x02102f3c). Re-keyed from @2792 to @2791 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2791 to @2793 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2793 to @2783 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2783 to @2789 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2789 to @2752 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2774",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateBoxLoop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateBoxLoop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x294 loads 0x0213da8c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateBoxLoop at 0x02101af0). Re-keyed from @2814 to @2813 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2813 to @2815 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2815 to @2805 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2805 to @2811 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2811 to @2774 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateBoxLoop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x294 loads 0x0213da8c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateBoxLoop at 0x02101af0). Re-keyed from @2814 to @2813 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2813 to @2815 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2815 to @2805 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2805 to @2811 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2811 to @2774 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2758",
       "to": "pmf_dScMgPachinko2_c_Ball_StateTumble",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateTumble, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x268 loads 0x0213da94 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateTumble at 0x02103608). Re-keyed from @2798 to @2797 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2797 to @2799 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2799 to @2789 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2789 to @2795 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2795 to @2758 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateTumble, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x268 loads 0x0213da94 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateTumble at 0x02103608). Re-keyed from @2798 to @2797 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2797 to @2799 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2799 to @2789 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2789 to @2795 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2795 to @2758 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2760",
       "to": "pmf_dScMgPachinko2_c_Ball_StateHop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateHop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x26c loads 0x0213da9c in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateHop at 0x0210371c). Re-keyed from @2800 to @2799 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2799 to @2801 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2801 to @2791 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2791 to @2797 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2797 to @2760 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateHop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x26c loads 0x0213da9c in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateHop at 0x0210371c). Re-keyed from @2800 to @2799 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2799 to @2801 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2801 to @2791 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2791 to @2797 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2797 to @2760 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2806",
       "to": "pmf_dScMgPachinko2_c_Cup_StateDecide",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Cup_StateDecide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2cc loads 0x0213daac in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateDecide at 0x020ff690). Re-keyed from @2846 to @2845 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2845 to @2847 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2847 to @2837 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2837 to @2843 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2843 to @2806 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Cup_StateDecide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2cc loads 0x0213daac in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateDecide at 0x020ff690). Re-keyed from @2846 to @2845 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2845 to @2847 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2847 to @2837 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2837 to @2843 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2843 to @2806 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2804",
       "to": "pmf_dScMgPachinko2_c_Cup_StateHopRight",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Cup_StateHopRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2c8 loads 0x0213dab4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateHopRight at 0x020ff8c8). Re-keyed from @2844 to @2843 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2843 to @2845 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2845 to @2835 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2835 to @2841 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2841 to @2804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Cup_StateHopRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2c8 loads 0x0213dab4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateHopRight at 0x020ff8c8). Re-keyed from @2844 to @2843 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2843 to @2845 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2845 to @2835 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2835 to @2841 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2841 to @2804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2802",
       "to": "pmf_dScMgPachinko2_c_Cup_StateHopLeft",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Cup_StateHopLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2c4 loads 0x0213dabc in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateHopLeft at 0x020ffb54). Re-keyed from @2842 to @2841 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2841 to @2843 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2843 to @2833 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2833 to @2839 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2839 to @2802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Cup_StateHopLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2c4 loads 0x0213dabc in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateHopLeft at 0x020ffb54). Re-keyed from @2842 to @2841 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2841 to @2843 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2843 to @2833 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2833 to @2839 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2839 to @2802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2800",
       "to": "pmf_dScMgPachinko2_c_Cup_StateWait",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Cup_StateWait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2c0 loads 0x0213dac4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateWait at 0x020ffde4). Re-keyed from @2840 to @2839 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2839 to @2841 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2841 to @2831 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2831 to @2837 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2837 to @2800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Cup_StateWait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2c0 loads 0x0213dac4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateWait at 0x020ffde4). Re-keyed from @2840 to @2839 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2839 to @2841 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2841 to @2831 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2831 to @2837 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2837 to @2800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2798",
       "to": "pmf_dScMgPachinko2_c_Cup_StateInit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Cup_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2bc loads 0x0213dacc in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateInit at 0x020fff54). Re-keyed from @2838 to @2837 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2837 to @2839 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2839 to @2829 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2829 to @2835 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2835 to @2798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Cup_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2bc loads 0x0213dacc in the ROM) and by its own relocation target (dScMgPachinko2_c::Cup_StateInit at 0x020fff54). Re-keyed from @2838 to @2837 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2837 to @2839 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2839 to @2829 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2829 to @2835 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2835 to @2798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2782",
       "to": "pmf_dScMgPachinko2_c_Paddle_StatePause",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x278 loads 0x0213dad4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StatePause at 0x02101224). Re-keyed from @2822 to @2821 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2821 to @2823 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2823 to @2813 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2813 to @2819 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2819 to @2782 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x278 loads 0x0213dad4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StatePause at 0x02101224). Re-keyed from @2822 to @2821 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2821 to @2823 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2823 to @2813 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2813 to @2819 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2819 to @2782 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2764",
       "to": "pmf_dScMgPachinko2_c_Ball_StateRemove",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x274 loads 0x0213dadc in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateRemove at 0x0210397c). Re-keyed from @2804 to @2803 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2803 to @2805 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2805 to @2795 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2795 to @2801 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2801 to @2764 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x274 loads 0x0213dadc in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateRemove at 0x0210397c). Re-keyed from @2804 to @2803 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2803 to @2805 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2805 to @2795 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2795 to @2801 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2801 to @2764 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2770",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateDescend",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateDescend, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x284 loads 0x0213dae4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateDescend at 0x021020c4). Re-keyed from @2810 to @2809 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2809 to @2811 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2811 to @2801 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2801 to @2807 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2807 to @2770 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateDescend, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x284 loads 0x0213dae4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateDescend at 0x021020c4). Re-keyed from @2810 to @2809 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2809 to @2811 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2811 to @2801 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2801 to @2807 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2807 to @2770 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2778",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateWeave",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateWeave, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2a0 loads 0x0213daec in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateWeave at 0x021016ec). Re-keyed from @2818 to @2817 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2817 to @2819 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2819 to @2809 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2809 to @2815 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2815 to @2778 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateWeave, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2a0 loads 0x0213daec in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateWeave at 0x021016ec). Re-keyed from @2818 to @2817 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2817 to @2819 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2819 to @2809 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2809 to @2815 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2815 to @2778 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2754",
       "to": "pmf_dScMgPachinko2_c_Ball_StateAim",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateAim, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x25c loads 0x0213daf4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateAim at 0x02102fe8). Re-keyed from @2794 to @2793 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2793 to @2795 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2795 to @2785 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2785 to @2791 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2791 to @2754 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateAim, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x25c loads 0x0213daf4 in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateAim at 0x02102fe8). Re-keyed from @2794 to @2793 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2793 to @2795 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2795 to @2785 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2785 to @2791 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2791 to @2754 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2766",
       "to": "pmf_dScMgPachinko2_c_Ball_StateScored",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Ball_StateScored, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x27c loads 0x0213dafc in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateScored at 0x02103994). Re-keyed from @2806 to @2805 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2805 to @2807 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2807 to @2797 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2797 to @2803 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2803 to @2766 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Ball_StateScored, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x27c loads 0x0213dafc in the ROM) and by its own relocation target (dScMgPachinko2_c::Ball_StateScored at 0x02103994). Re-keyed from @2806 to @2805 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2805 to @2807 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2807 to @2797 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2797 to @2803 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2803 to @2766 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2768",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateSpawn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateSpawn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x280 loads 0x0213db04 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateSpawn at 0x02102274). Re-keyed from @2808 to @2807 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2807 to @2809 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2809 to @2799 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2799 to @2805 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2805 to @2768 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateSpawn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x280 loads 0x0213db04 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateSpawn at 0x02102274). Re-keyed from @2808 to @2807 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2807 to @2809 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2809 to @2799 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2799 to @2805 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2805 to @2768 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2772",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateSweep",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateSweep, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x288 loads 0x0213db0c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateSweep at 0x02101e88). Re-keyed from @2812 to @2811 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2811 to @2813 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2813 to @2803 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2803 to @2809 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2809 to @2772 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateSweep, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x288 loads 0x0213db0c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateSweep at 0x02101e88). Re-keyed from @2812 to @2811 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2811 to @2813 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2813 to @2803 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2803 to @2809 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2809 to @2772 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2784",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateKnockedDown",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateKnockedDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x290 loads 0x0213db14 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateKnockedDown at 0x02101088). Re-keyed from @2824 to @2823 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2823 to @2825 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2825 to @2815 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2815 to @2821 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2821 to @2784 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateKnockedDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x290 loads 0x0213db14 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateKnockedDown at 0x02101088). Re-keyed from @2824 to @2823 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2823 to @2825 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2825 to @2815 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2815 to @2821 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2821 to @2784 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2796",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateFlyAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateFlyAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2b8 loads 0x0213db1c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateFlyAway at 0x021009b8). Re-keyed from @2836 to @2835 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2835 to @2837 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2837 to @2827 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2827 to @2833 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2833 to @2796 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateFlyAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2b8 loads 0x0213db1c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateFlyAway at 0x021009b8). Re-keyed from @2836 to @2835 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2835 to @2837 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2837 to @2827 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2827 to @2833 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2833 to @2796 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2794",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateDropBalls",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateDropBalls, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2b4 loads 0x0213db24 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateDropBalls at 0x02100b08). Re-keyed from @2834 to @2833 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2833 to @2835 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2835 to @2825 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2825 to @2831 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2831 to @2794 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateDropBalls, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2b4 loads 0x0213db24 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateDropBalls at 0x02100b08). Re-keyed from @2834 to @2833 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2833 to @2835 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2835 to @2825 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2825 to @2831 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2831 to @2794 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2792",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateGather",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateGather, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2b0 loads 0x0213db2c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateGather at 0x02100bac). Re-keyed from @2832 to @2831 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2831 to @2833 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2833 to @2823 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2823 to @2829 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2829 to @2792 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateGather, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2b0 loads 0x0213db2c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateGather at 0x02100bac). Re-keyed from @2832 to @2831 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2831 to @2833 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2833 to @2823 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2823 to @2829 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2829 to @2792 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2790",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateRiseHome",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateRiseHome, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2ac loads 0x0213db34 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateRiseHome at 0x02100d90). Re-keyed from @2830 to @2829 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2829 to @2831 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2831 to @2821 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2821 to @2827 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2827 to @2790 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateRiseHome, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2ac loads 0x0213db34 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateRiseHome at 0x02100d90). Re-keyed from @2830 to @2829 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2829 to @2831 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2831 to @2821 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2821 to @2827 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2827 to @2790 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2788",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateSwing",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateSwing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2a8 loads 0x0213db3c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateSwing at 0x02100e3c). Re-keyed from @2828 to @2827 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2827 to @2829 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2829 to @2819 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2819 to @2825 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2825 to @2788 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateSwing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2a8 loads 0x0213db3c in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateSwing at 0x02100e3c). Re-keyed from @2828 to @2827 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2827 to @2829 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2829 to @2819 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2819 to @2825 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2825 to @2788 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2786",
       "to": "pmf_dScMgPachinko2_c_Paddle_StateFallToGround",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko2.cpp assigns &dScMgPachinko2_c::Paddle_StateFallToGround, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko2.cpp+0x2a4 loads 0x0213db44 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateFallToGround at 0x02100f7c). Re-keyed from @2826 to @2825 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2825 to @2827 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2827 to @2817 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2817 to @2823 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2823 to @2786 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_lakitu_pachinko_rematch.cpp assigns &dScMgPachinko2_c::Paddle_StateFallToGround, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_lakitu_pachinko_rematch.cpp+0x2a4 loads 0x0213db44 in the ROM) and by its own relocation target (dScMgPachinko2_c::Paddle_StateFallToGround at 0x02100f7c). Re-keyed from @2826 to @2825 after the data/batch-01 merge (paired by consumer relocation). Re-keyed from @2825 to @2827 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2827 to @2817 after #821 r109 (Ball_StateAim's pen y reads became gTouchInfo[idx].y) (measured from the compiled object). (measured from the compiled object). Re-keyed from @2817 to @2823 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2823 to @2786 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

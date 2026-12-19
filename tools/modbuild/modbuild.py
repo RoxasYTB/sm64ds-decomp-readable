@@ -134,7 +134,7 @@ def parents_of(lcf_text):
 
 def insert_padding(text, kinds, pad):
     """`. = . + pad;` where nothing in the retail ROM expects bytes:
-       text:   in main's .text right after the boot objects (init_cp15, the last
+       text:   in main's .text right after the boot objects (crt0_cp15_setup, the last
                crt0 object: the entry point and the secure area stay put),
        data:   at the start of main's .data and .bss,
        ov:     at the start of every overlay's .text,
@@ -146,7 +146,7 @@ def insert_padding(text, kinds, pad):
         out.append(l)
         s = l.strip()
         hit = False
-        if "text" in kinds and s == "init_cp15.o(.text)":
+        if "text" in kinds and s == "crt0_cp15_setup.o(.text)":
             hit = True
         if "ov" in kinds and re.fullmatch(r"OV\d{3}_TEXT_START = \.;", s):
             hit = True

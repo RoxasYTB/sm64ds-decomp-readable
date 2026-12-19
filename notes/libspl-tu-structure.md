@@ -42,7 +42,7 @@ The range now left in `Particle_Manager.cpp` (`0x02049d60..0x0204a5bc`) has exac
 core and `DGT_SetOverlayTableMode` behind. This follows the three-file DGT
 layout (`hash1.c`, `hash2.c`, `hmac.c`) and the fact that the HMAC helper is a
 self-contained consumer of the SHA-1 public functions. The file is
-`src/engine/dgt/DGT_Hash2CalcHmac.c`, not `hmac.c`: it enrols exactly one
+`src/lib/nitro/dgt/digest_hmac.c`, not `hmac.c`: it enrols exactly one
 symbol, and this tree names a one-symbol source after its symbol (the srcpath
 filename fallback), so the SDK spelling survives as the provenance hypothesis
 in the file's header comment.
@@ -65,4 +65,4 @@ No split was made.
 
 ## `fx_cp.c`
 
-The historical `src/cstd.cpp` was the NitroSDK `libraries/fx/src/fx_cp.c` run. It has been renamed to `src/engine/fx/FX_cp.c` and converted back to C. No `__sinit_cstd.cpp` or `.p__sinit_cstd.cpp` symbol exists, so the file-name-sensitive initializer cascade does not apply. References updated were the arm9 delinks row, the TU manifest (`arm9/FX_cp`), and the nitro/fx/fx_cp.h provenance comment.
+The historical `src/cstd.cpp` was the NitroSDK `libraries/fx/src/fx_cp.c` run. It has been renamed to `src/lib/nitro/fx/fx_coprocessor.c` and converted back to C. No `__sinit_cstd.cpp` or `.p__sinit_cstd.cpp` symbol exists, so the file-name-sensitive initializer cascade does not apply. References updated were the arm9 delinks row, the TU manifest (`arm9/FX_cp`), and the nitro/fx/fx_cp.h provenance comment.

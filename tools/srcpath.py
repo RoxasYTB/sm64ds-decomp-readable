@@ -154,6 +154,10 @@ _SYMBOL_FUNC_RE = re.compile(
 )
 
 
+# Sources whose file name no longer spells the outer function that owns nested records.
+OUTER_OWNERS = {"src/lib/runtime/fp/softfp_compare.c": "SoftFp_Compare3Way"}
+
+
 def definition_symbols(rel, rows):
     """Collapse only the proven legacy outer-owner alias shape.
 
@@ -161,7 +165,9 @@ def definition_symbols(rel, rows):
     can own nested symbol records inside its one outer definition; a reconstructed
     TU whose filename names no member must define every disjoint owned symbol.
     """
-    stem = pathlib.PurePosixPath(rel).stem
+    path = pathlib.PurePosixPath(str(rel).replace("\\", "/"))
+    stem = next((name for key, name in OUTER_OWNERS.items() if path.as_posix().endswith(key)),
+                path.stem)
     ordered = sorted(rows)
     owners = [(addr, size, name) for addr, size, name in ordered if name == stem]
     if len(owners) == 1:

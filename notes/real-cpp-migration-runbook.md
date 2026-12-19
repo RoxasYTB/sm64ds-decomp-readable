@@ -149,11 +149,11 @@ before adopting any row; do not expand a small slice into a whole-tree header pa
 
 | Order | Scope | Question to settle |
 | --- | --- | --- |
-| Current | `src/runtime/graphics/fader/d_fader.cpp` | Remove avoidable field-access casts, use native helper declarations where proved, and correct stale leftover comments. |
+| Current | `src/engine/display/screen_fader.cpp` | Remove avoidable field-access casts, use native helper declarations where proved, and correct stale leftover comments. |
 | Next | `Matrix4x3_FromTranslation.c`, `Matrix4x3_ApplyInPlaceToScale.c`, `Matrix4x3_ApplyInPlaceToRotationX.c` under `src/` | Can the tiny helpers share an evidenced trivial matrix view and agree with their callers? `common.h` and `math/Matrix.h` have different source shapes; the latter contains a nontrivial `Vector3`, so changing the include can change lifetime output. |
-| Next | `src/engine/fx/FX_cp.c` / `src/ApproachAngle.cpp` caller boundary | Establish narrowly shared declarations if useful. The current integer `ApproachLinear` definition returns `int`; do not preserve a caller's `void` declaration merely because its result is ignored. |
+| Next | `src/lib/nitro/fx/fx_coprocessor.c` / `src/engine/math/angle_step_toward.cpp` caller boundary | Establish narrowly shared declarations if useful. The current integer `ApproachLinear` definition returns `int`; do not preserve a caller's `void` declaration merely because its result is ignored. |
 | Next | CP15 and GX/GXS cache/palette upload boundary | Replace avoidable manually mangled calls using the existing native definitions; add only declarations supported by this consumer scope. Preserve hardware-required assembly. |
-| Later | `src/runtime/graphics/fader/d_wipe.cpp` | Review the separate IRQ/scanline-table implementation as its own slice, after the smaller fader work. |
+| Later | `src/engine/display/screen_wipe.cpp` | Review the separate IRQ/scanline-table implementation as its own slice, after the smaller fader work. |
 
 ### Running evidence log
 

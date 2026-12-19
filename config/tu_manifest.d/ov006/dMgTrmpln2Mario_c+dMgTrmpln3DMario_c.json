@@ -1,8 +1,8 @@
 {
   "id": "ov006/dMgTrmpln2Mario_c+dMgTrmpln3DMario_c",
   "module": "ov006",
-  "source": "src/minigames/d_mg_trmpln2_mario.cpp",
-  "promoted_source": "src/minigames/d_mg_trmpln2_mario.cpp",
+  "source": "src/minigame/trampoline_mario_model.cpp",
+  "promoted_source": "src/minigame/trampoline_mario_model.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -668,7 +668,7 @@
       "ordinal": 87
     },
     {
-      "symbol": "__sinit_d_mg_trmpln2_mario.cpp",
+      "symbol": "__sinit_trampoline_mario_model.cpp",
       "address": "0x0212f6b4",
       "size": "0x000005c8",
       "legacy_source": "src/unnamed/ov006/__sinit_ov006_0212f6b4.cpp",
@@ -1682,7 +1682,7 @@
     "Re-keyed 2026-11-11: the extern \"C\" declaration block became one statement per C symbol and the data wrappers dropped, renumbering the BSS registration nodes from @2015..@2040 to @2010..@2035 (object measured; paired by symtab index, every non-strtab section byte-identical).",
     "Re-keyed 2026-11-11: the per-function `namespace ns_<addr>` shards became one declaration block for the unit, which renumbered the BSS registration nodes from @2183..@2208 to @2015..@2040 (object measured; paired by symtab index, every non-strtab section byte-identical).",
     "Text-only fold of 88 one-function shards (0x020c8dd4 dMgTrmpln2Mario_c::GetVelocity .. 0x020cd72c dMgTrmpObjAdapter_c C2). Both Marios' slot overrides (GetPos, GetPrevPos, GetVelocity, IsActive) are real methods, so GetPos is each class's key function and this TU emits both Mario vtables and typeinfos; they are discarded against the cartridge's copies (compiler_only_output deadstrip-data).",
-    "Folded __sinit_ov006_0212f6b4 into this TU. mwcc emits __sinit_d_mg_trmpln2_mario.cpp. @2155-@2166 clash with ov002 and are renamed to unused same-length names. The goal slots are TrmpGoal, not Vector3(x, y, z): ten of them store through an unsigned int*, and the cartridge does not. ~TrmpGoal is aliased to ~Vector3 after the unreferenced vague ~Vector3 import is parked on _ZN9ModelFileD2Ev.",
+    "Folded __sinit_ov006_0212f6b4 into this TU. mwcc emits __sinit_trampoline_mario_model.cpp. @2155-@2166 clash with ov002 and are renamed to unused same-length names. The goal slots are TrmpGoal, not Vector3(x, y, z): ten of them store through an unsigned int*, and the cartridge does not. ~TrmpGoal is aliased to ~Vector3 after the unreferenced vague ~Vector3 import is parked on _ZN9ModelFileD2Ev.",
     "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded fleet rom.sha256 stays d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8."
   ],
   "verification": {
@@ -2734,12 +2734,12 @@
     {
       "symbol": "_ZN23dMgTrmpRingObjAdapter_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "Vague-linkage copy of the inline, empty ~dMgTrmpRingObjAdapter_c() (include/dMgTrmpObjAdapter_c.h), emitted because the derived D2/D0 odr-use it. The cartridge has no out-of-line adapter destructor: dMgTrmpln2Mario_c's D1 at 0x020ca604 inlines it as the ring-vptr store before the base-vptr store, and no symbols.txt row gives it a home. Homeless and unreferenced after the derived D2/D0 are discarded, so a plain deadstrip."
+      "reason": "Vague-linkage copy of the inline, empty ~dMgTrmpRingObjAdapter_c() (include/minigame/trampoline_object_adapter.h), emitted because the derived D2/D0 odr-use it. The cartridge has no out-of-line adapter destructor: dMgTrmpln2Mario_c's D1 at 0x020ca604 inlines it as the ring-vptr store before the base-vptr store, and no symbols.txt row gives it a home. Homeless and unreferenced after the derived D2/D0 are discarded, so a plain deadstrip."
     },
     {
       "symbol": "_ZN19dMgTrmpObjAdapter_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "Vague-linkage copy of the inline, empty ~dMgTrmpObjAdapter_c() (include/dMgTrmpObjAdapter_c.h), emitted because the derived D2/D0 odr-use it. The cartridge has no out-of-line adapter destructor: both Marios' D1s (0x020ca604, 0x020ccfc8) inline it as their last vptr store, and no symbols.txt row gives it a home. Homeless and unreferenced after the derived D2/D0 are discarded, so a plain deadstrip."
+      "reason": "Vague-linkage copy of the inline, empty ~dMgTrmpObjAdapter_c() (include/minigame/trampoline_object_adapter.h), emitted because the derived D2/D0 odr-use it. The cartridge has no out-of-line adapter destructor: both Marios' D1s (0x020ca604, 0x020ccfc8) inline it as their last vptr store, and no symbols.txt row gives it a home. Homeless and unreferenced after the derived D2/D0 are discarded, so a plain deadstrip."
     },
     {
       "symbol": "_ZTV19dMgTrmpObjAdapter_c",
@@ -2822,7 +2822,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_mg_trmpln2_mario.cpp",
+      "symbol": "__sinit_trampoline_mario_model.cpp",
       "address": "0x0212f6b4",
       "size": "0x5c8",
       "binding": "STB_GLOBAL",
@@ -2831,11 +2831,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_mg_trmpln2_mario.cpp",
+      "symbol": ".p__sinit_trampoline_mario_model.cpp",
       "address": "0x02133578",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "ctor-table word pointing at __sinit_d_mg_trmpln2_mario.cpp"
+      "evidence": "ctor-table word pointing at __sinit_trampoline_mario_model.cpp"
     }
   ],
   "relocations": [
@@ -4034,7 +4034,7 @@
       "source": "0x02133578",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_mg_trmpln2_mario.cpp",
+      "symbol": "__sinit_trampoline_mario_model.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212f6b4"
@@ -4810,13 +4810,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_mg_trmpln2_mario.cpp",
+      "symbol": "__sinit_trampoline_mario_model.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a global at this address"
     },
     {
-      "symbol": ".p__sinit_d_mg_trmpln2_mario.cpp",
+      "symbol": ".p__sinit_trampoline_mario_model.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table slot local; DSD exposes it globally"

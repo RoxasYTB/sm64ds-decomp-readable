@@ -108,46 +108,46 @@ fBase_c > dBase_c > dScene_c
 
 | ID | Profile | Class | Base | Source |
 |---|---|---|---|---|
-| 0x169 | MG_CUP | dScMgCup_c | Single3D | `src/minigames/d_s_mg_cup.cpp` |
-| 0x16a | MG_MEMORY | dScMgMemory_c | Single3D | `src/minigames/d_s_mg_memory.cpp` |
-| 0x16b | MG_MEMORY_J | dScMgMemory2_c | Single3D | `src/minigames/d_s_mg_memory2.cpp` |
-| 0x16c | MG_SLOT1 | dScMgSlot1_c | Base | `src/minigames/d_s_mg_slots.cpp` (shared with Slot3) + 1 shard |
-| 0x16d | MG_SLOT3 | dScMgSlot3_c | Single3D | `src/minigames/d_s_mg_slots.cpp` (shared with Slot1) |
-| 0x16e | MG_LUIGI | dScMgLuigi_c | Base | `src/minigames/d_s_mg_luigi.cpp` |
-| 0x16f | MG_SOUND | dScMgSound_c | Single3D | `src/minigames/d_s_mg_sound.cpp` |
-| 0x170 | MG_PACHINKO | dScMgPachinko_c | Base | `src/minigames/d_s_mg_pachinko.cpp` + 4 shards |
+| 0x169 | MG_CUP | dScMgCup_c | Single3D | `src/minigame/cup_shuffle.cpp` |
+| 0x16a | MG_MEMORY | dScMgMemory_c | Single3D | `src/minigame/memory_match.cpp` |
+| 0x16b | MG_MEMORY_J | dScMgMemory2_c | Single3D | `src/minigame/memory_master.cpp` |
+| 0x16c | MG_SLOT1 | dScMgSlot1_c | Base | `src/minigame/slot_machines.cpp` (shared with Slot3) + 1 shard |
+| 0x16d | MG_SLOT3 | dScMgSlot3_c | Single3D | `src/minigame/slot_machines.cpp` (shared with Slot1) |
+| 0x16e | MG_LUIGI | dScMgLuigi_c | Base | `src/minigame/wanted.cpp` |
+| 0x16f | MG_SOUND | dScMgSound_c | Single3D | `src/minigame/boom_box.cpp` |
+| 0x170 | MG_PACHINKO | dScMgPachinko_c | Base | `src/minigame/lakitu_pachinko.cpp` + 4 shards |
 | 0x171 | MG_TAMAIRE | dScMgPachinko2_c | Base | 6 shards |
-| 0x172 | MG_BOMROOM | dScMgBomroom_c | Base | `src/minigames/d_s_mg_bomroom.cpp` + 6 shards |
-| 0x173 | MG_AMIDA | dScMgAmida_c | Base | `src/minigames/d_s_mg_amida.cpp` + 6 shards |
-| 0x174 | MG_JUMP | dScMgJump_c | D3D | `src/minigames/d_s_mg_jump_methods.cpp` + 1 shard |
-| 0x175 | MG_JUMP2 | dScMgJump2_c | D3D | `src/minigames/d_s_mg_jump2.cpp` |
-| 0x176 | MG_CURLING | dScMgCurling_c | Base | `src/minigames/d_s_mg_curling.cpp` + 4 shards |
-| 0x177 | MG_CURLING_J | dScMgCurling2_c | Base | `src/minigames/d_s_mg_curling2.cpp` + 4 shards |
-| 0x178 | MG_SMARTBALL | dScMgSmartball_c | Base | `src/minigames/d_s_mg_smartball.cpp` |
-| 0x179 | MG_SNOWBALL | dScMgSnowball_c | Single3D | `src/minigames/d_s_mg_snowball.cpp` |
-| 0x17a | MG_COIN | dScMgCoin_c | Base | `src/minigames/d_s_mg_coin.cpp` + 6 shards |
-| 0x17b | MG_CARD | dScMgCard_c | Single3D | `src/minigames/d_s_mg_card.cpp` |
-| 0x17c | MG_PANEL | dScMgPanel_c | Base | `src/minigames/d_s_mg_panel.cpp` |
-| 0x17d | MG_MCARLO | dScMgMCarlo_c | Single3D | `src/minigames/d_s_mg_m_carlo.cpp` |
-| 0x17e | MG_MCARLO2 | dScMgMCarlo2_c | Single3D | `src/minigames/d_s_mg_m_carlo2.cpp` |
-| 0x17f | MG_ROULETTE | dScMgRoulette_c | Single3D | `src/minigames/d_s_mg_roulette_methods.cpp` |
-| 0x180 | MG_TRAMPOLINE | dScMgTrampoline_c | D3D | `src/minigames/d_s_mg_trampoline.cpp` |
-| 0x181 | MG_TRAMPOLINE2 | dScMgTrampoline2_c | D3D | `src/minigames/d_s_mg_trampoline2.cpp` |
-| 0x182 | MG_HANACHAN | dScMgHanachan_c | Base | `src/minigames/d_s_mg_hanachan_methods.cpp` + 2 shards |
-| 0x183 | MG_TERESA | dScMgTeresa_c | Base | `src/minigames/d_s_mg_teresa.cpp` + 6 shards |
-| 0x184 | MG_BS_CARD | dScMgBSC_c | Single3D | `src/minigames/d_s_mg_bsc.cpp` |
+| 0x172 | MG_BOMROOM | dScMgBomroom_c | Base | `src/minigame/sort_or_splode.cpp` + 6 shards |
+| 0x173 | MG_AMIDA | dScMgAmida_c | Base | `src/minigame/ghost_leg_lottery.cpp` + 6 shards |
+| 0x174 | MG_JUMP | dScMgJump_c | D3D | `src/minigame/bounce_and_pounce.cpp` + 1 shard |
+| 0x175 | MG_JUMP2 | dScMgJump2_c | D3D | `src/minigame/bounce_and_trounce.cpp` |
+| 0x176 | MG_CURLING | dScMgCurling_c | Base | `src/minigame/shuffle_shell.cpp` + 4 shards |
+| 0x177 | MG_CURLING_J | dScMgCurling2_c | Base | `src/minigame/shell_smash.cpp` + 4 shards |
+| 0x178 | MG_SMARTBALL | dScMgSmartball_c | Base | `src/minigame/bingo_ball.cpp` |
+| 0x179 | MG_SNOWBALL | dScMgSnowball_c | Single3D | `src/minigame/snowball_slalom.cpp` |
+| 0x17a | MG_COIN | dScMgCoin_c | Base | `src/minigame/coincentration.cpp` + 6 shards |
+| 0x17b | MG_CARD | dScMgCard_c | Single3D | `src/minigame/picture_poker.cpp` |
+| 0x17c | MG_PANEL | dScMgPanel_c | Base | `src/minigame/puzzle_panel.cpp` |
+| 0x17d | MG_MCARLO | dScMgMCarlo_c | Single3D | `src/minigame/monte_carlo.cpp` |
+| 0x17e | MG_MCARLO2 | dScMgMCarlo2_c | Single3D | `src/minigame/pair_a_gone.cpp` |
+| 0x17f | MG_ROULETTE | dScMgRoulette_c | Single3D | `src/minigame/mushroom_roulette_steps.cpp` |
+| 0x180 | MG_TRAMPOLINE | dScMgTrampoline_c | D3D | `src/minigame/trampoline_time.cpp` |
+| 0x181 | MG_TRAMPOLINE2 | dScMgTrampoline2_c | D3D | `src/minigame/trampoline_terror.cpp` |
+| 0x182 | MG_HANACHAN | dScMgHanachan_c | Base | `src/minigame/which_wiggler_steps.cpp` + 2 shards |
+| 0x183 | MG_TERESA | dScMgTeresa_c | Base | `src/minigame/hide_and_boo_seek.cpp` + 6 shards |
+| 0x184 | MG_BS_CARD | dScMgBSC_c | Single3D | `src/minigame/lucky_stars.cpp` |
 | 0x185 | MG_3DESP | dScMg3DEsp_c | Single3D | 8 shards |
-| 0x186 | MG_FLOWER | dScMgFlower_c | Single3D | `src/minigames/d_s_mg_flower.cpp` |
+| 0x186 | MG_FLOWER | dScMgFlower_c | Single3D | `src/minigame/flower_garden.cpp` |
 
 **The bases:**
-- `src/minigames/d_s_mg_base.cpp` (plus 26 `dScMgBase_c` shards)
-- `src/minigames/d_s_mg_single3d_base.cpp`
-- `src/minigames/d_s_mg_d3d_base.cpp`
+- `src/minigame/minigame_scene_base.cpp` (plus 26 `dScMgBase_c` shards)
+- `src/minigame/single_screen_3d_base.cpp`
+- `src/minigame/dual_screen_3d_base.cpp`
 
 **The shared ov004 runtime:**
-- `src/minigames/d_mg_ps_opt.cpp`
-- `src/minigames/d_mg_state.cpp`
-- `src/minigames/d_s_mg_base.cpp` (dScMgBase_c and the helpers beside it, 0x020ad660..0x020b2c58)
+- `src/minigame/psyche_out_options.cpp`
+- `src/minigame/minigame_state.cpp`
+- `src/minigame/minigame_scene_base.cpp` (dScMgBase_c and the helpers beside it, 0x020ad660..0x020b2c58)
 
 ## Names: what is known
 

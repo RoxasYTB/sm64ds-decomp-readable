@@ -188,7 +188,7 @@
     "Mc": {
       "gloss": "Main Castle -- the castle grounds (outside)",
       "confidence": "high",
-      "note": "ROM stage dir data/stage/main_castle; ov009 carries MC_WATER = CASTLE_WATER (moat), MC_METALNET, MC_FLAG, SBIRD (include/daObjMcWater_c.h:1)."
+      "note": "ROM stage dir data/stage/main_castle; ov009 carries MC_WATER = CASTLE_WATER (moat), MC_METALNET, MC_FLAG, SBIRD (include/game/actors/object/castle_moat_water.h:1)."
     },
     "C0": {
       "gloss": "Castle basement (B1)",
@@ -203,13 +203,13 @@
     "Sm": {
       "gloss": "Snow Mountain -- Cool, Cool Mountain",
       "confidence": "high",
-      "note": "dScStage_c dir data/stage/snow_mt; SM_LIFT(63) = SKI_LIFT, ov018 (include/daObjSm_Lift_c.h:7)."
+      "note": "dScStage_c dir data/stage/snow_mt; SM_LIFT(63) = SKI_LIFT, ov018 (include/game/actors/platform/ski_lift.h:7)."
     },
     "Ks": {
       "ja": "海賊船",
       "gloss": "Kaizoku Ship -- the sunken pirate ship in Jolly Roger Bay",
       "confidence": "high",
-      "note": "dScStage_c dir data/stage/kaizoku_ship; KS_MIZU(62) = SHIP_WATER, ov017 (include/daObjKsWater_c.h:1)."
+      "note": "dScStage_c dir data/stage/kaizoku_ship; KS_MIZU(62) = SHIP_WATER, ov017 (include/game/actors/object/sunken_ship_water.h:1)."
     },
     "Th": {
       "gloss": "Teresa House -- Big Boo's Haunt",
@@ -219,7 +219,7 @@
     "Hs": {
       "gloss": "High Slider -- the Princess's Secret Slide",
       "confidence": "medium",
-      "note": "dScStage_c dir data/stage/high_slider; HS_MOON / HS_STAR / HS_Y_STAR / HS_B_STAR (302-305) are the ov031 slide decorations (include/daObjHsBillboard_c.h:1). Caveat: HS_UPDOWN_LIFT(30) is labelled ROTATING_UP_DOWN_PLATFORM_UTM, which does not obviously belong to the slide."
+      "note": "dScStage_c dir data/stage/high_slider; HS_MOON / HS_STAR / HS_Y_STAR / HS_B_STAR (302-305) are the ov031 slide decorations (include/game/actors/object/slide_decoration.h:1). Caveat: HS_UPDOWN_LIFT(30) is labelled ROTATING_UP_DOWN_PLATFORM_UTM, which does not obviously belong to the slide."
     },
     "Td": {
       "ja": "ちびでか",
@@ -236,7 +236,7 @@
     "Kb": {
       "gloss": "Koopa Boss -- a daKpa_c battle arena (Kb1/Kb2/Kb3)",
       "confidence": "high",
-      "note": "dScStage_c dirs data/stage/koopa1_boss..koopa3_boss; the file table has kb1_ball, kb2_stage, kb3_stage. KB1_BILLBOARD(301) = ORANGE_BALL_BILLBOARD, ov044 (include/daObjKb1Billboard_c.h:1). Mirrors Km = koopaN_map."
+      "note": "dScStage_c dirs data/stage/koopa1_boss..koopa3_boss; the file table has kb1_ball, kb2_stage, kb3_stage. KB1_BILLBOARD(301) = ORANGE_BALL_BILLBOARD, ov044 (include/game/actors/object/orange_ball_billboard.h:1). Mirrors Km = koopaN_map."
     },
     "Emm": {
       "gloss": "Ex Mario map -- an extra (secret) stage",
@@ -256,7 +256,7 @@
     "Fm": {
       "gloss": "Fire Mountain -- inside Lethal Lava Land's volcano",
       "confidence": "medium",
-      "note": "The only matching stage dir is data/stage/fire_mt (next to fire_land = Fl). FM_BATTAN(84) = SQUASHER is ov023's only actor. Conflicts with include/daObjFm_Battan_c.h:3, which calls it Shifting Sand Land's squasher without citing evidence."
+      "note": "The only matching stage dir is data/stage/fire_mt (next to fire_land = Fl). FM_BATTAN(84) = SQUASHER is ov023's only actor. Conflicts with include/game/actors/object/squasher.h:3, which calls it Shifting Sand Land's squasher without citing evidence."
     }
   },
   "terms": {
@@ -553,7 +553,7 @@
     "Dorifu": {
       "gloss": "rising staircase (drift?)",
       "confidence": "low",
-      "note": "Reading unconfirmed. daObjDorifu_c's own code steps a 0..4 index over five dBgW_Kc subobjects, enabling one at a time (include/daObjDorifu_c.h). The debug strings fit a staircase better than a drifting platform: KM1_DORIFU = STAIRS_BDW, KM3_DORIFU = STAIRS_BS, RC_DORIFU = TRICKY_TRIANGLES, and the file table has km3_dan0..4 (dan = step) -- a staircase that raises one step at a time."
+      "note": "Reading unconfirmed. daObjDorifu_c's own code steps a 0..4 index over five dBgW_Kc subobjects, enabling one at a time (include/game/actors/platform/step_staircase.h). The debug strings fit a staircase better than a drifting platform: KM1_DORIFU = STAIRS_BDW, KM3_DORIFU = STAIRS_BS, RC_DORIFU = TRICKY_TRIANGLES, and the file table has km3_dan0..4 (dan = step) -- a staircase that raises one step at a time."
     },
     "Ots": {
       "gloss": "unknown",
@@ -641,7 +641,7 @@
     "Dfdr": {
       "gloss": "defender",
       "confidence": "high",
-      "note": "daPgDfdr_c = PENGUIN_DEFENDER(258) (include/daPgDfdr_c.h:1-3); overlay_actors.md calls it BRIDGE_PENGUIN -- the penguin that blocks the bridge."
+      "note": "daPgDfdr_c = PENGUIN_DEFENDER(258) (include/game/actors/npc/bridge_penguin.h:1-3); overlay_actors.md calls it BRIDGE_PENGUIN -- the penguin that blocks the bridge."
     },
     "Bby": {
       "gloss": "baby",
@@ -671,7 +671,7 @@
     "Bth": {
       "gloss": "breath",
       "confidence": "high",
-      "note": "daSnmBth_c = SNOWMAN_BREATH(275), ov027; include/daSnmBth_c.h:1 (one collision-bearing breath particle)."
+      "note": "daSnmBth_c = SNOWMAN_BREATH(275), ov027; include/game/actors/npc/big_snowman_breath.h:1 (one collision-bearing breath particle)."
     },
     "Snowman": {
       "gloss": "Mr. Blizzard (NOT the big snowman)",
@@ -701,12 +701,12 @@
     "Wbm": {
       "gloss": "water bomb",
       "confidence": "high",
-      "note": "daWbm_c = WATERBOMB(208), ov098; include/daWbm_c.h:1 (the tree called it WaterBomb); dir data/enemy/water_bomb."
+      "note": "daWbm_c = WATERBOMB(208), ov098; include/game/actors/enemy/water_bomb.h:1 (the tree called it WaterBomb); dir data/enemy/water_bomb."
     },
     "Cnn": {
       "gloss": "cannon",
       "confidence": "high",
-      "note": "daCnn_c = CANNON(207), ov098; include/daCnn_c.h:1."
+      "note": "daCnn_c = CANNON(207), ov098; include/game/actors/object/cannon.h:1."
     },
     "Bmb": {
       "gloss": "bomb -- Bob-omb",
@@ -728,7 +728,7 @@
     "Shl": {
       "gloss": "shell -- Koopa shell",
       "confidence": "high",
-      "note": "daShl_c = SHELL(285) = KOOPA_SHELL, ov102; include/daShl_c.h:1."
+      "note": "daShl_c = SHELL(285) = KOOPA_SHELL, ov102; include/game/actors/item/koopa_shell.h:1."
     },
     "Shell": {
       "gloss": "clam (NOT a Koopa shell)",
@@ -738,7 +738,7 @@
     "Bbl": {
       "gloss": "bubble -- Lava Bubble (Podoboo)",
       "confidence": "high",
-      "note": "daBbl_c = debug string BUBBLE(214) = LAVA_BUBBLE, ov064; include/daBbl_c.h:1. Not the water bubble, which is daObjAbuku_c (OBJ_ABUKU 291)."
+      "note": "daBbl_c = debug string BUBBLE(214) = LAVA_BUBBLE, ov064; include/game/actors/enemy/lava_bubble.h:1. Not the water bubble, which is daObjAbuku_c (OBJ_ABUKU 291)."
     },
     "Brq": {
       "ja": "ビリキュー",
@@ -750,7 +750,7 @@
       "ja": "ケロンパ",
       "gloss": "Keronpa -- Flame Chomp",
       "confidence": "high",
-      "note": "daKrpa_c = KERONPA(270) = FLAME_CHOMP, ov070; include/daKrpa_c.h:1 (the tree once coined FlameChomp); dir data/enemy/keronpa."
+      "note": "daKrpa_c = KERONPA(270) = FLAME_CHOMP, ov070; include/game/actors/enemy/flame_chomp.h:1 (the tree once coined FlameChomp); dir data/enemy/keronpa."
     },
     "Kp": {
       "gloss": "Keronpa -- Flame Chomp (NOT Koopa)",
@@ -766,7 +766,7 @@
       "ja": "アイくん",
       "gloss": "Eyekun -- Mr. I",
       "confidence": "high",
-      "note": "daEykn_c = EYEKUN(262) / EYEKUN_BOSS(263) = MR_I / BIG_MR_I, ov071; include/daEykn_c.h:1; dir data/enemy/eyekun."
+      "note": "daEykn_c = EYEKUN(262) / EYEKUN_BOSS(263) = MR_I / BIG_MR_I, ov071; include/game/actors/enemy/mr_i.h:1; dir data/enemy/eyekun."
     },
     "Ey": {
       "gloss": "Eyekun -- Mr. I",
@@ -788,7 +788,7 @@
       "ja": "トゲゾー",
       "gloss": "Togezo -- Spiny",
       "confidence": "high",
-      "note": "daTgz_c = TOGEZO(260) = SPINY, ov077; include/daTgz_c.h:1; dir data/enemy/togezo."
+      "note": "daTgz_c = TOGEZO(260) = SPINY, ov077; include/game/actors/enemy/spiny.h:1; dir data/enemy/togezo."
     },
     "Popoi": {
       "gloss": "Heave-Ho",
@@ -798,7 +798,7 @@
     "Holhei": {
       "gloss": "Chuckya",
       "confidence": "high",
-      "note": "daHolhei_c = HOLHEI(190) = CHUCKYA, ov062; include/daHolhei_c.h:1; the model dir spells it horuhei."
+      "note": "daHolhei_c = HOLHEI(190) = CHUCKYA, ov062; include/game/actors/enemy/chuckya.h:1; the model dir spells it horuhei."
     },
     "Jango": {
       "ja": "ジャンゴ",
@@ -810,41 +810,41 @@
       "ja": "アメンボ",
       "gloss": "Skeeter (from amenbo, water strider)",
       "confidence": "high",
-      "note": "daMenbo_c = MENBO(230) = SKEETER, ov090; include/daMenbo_c.h (Skeeter_Spawn)."
+      "note": "daMenbo_c = MENBO(230) = SKEETER, ov090; include/game/actors/enemy/skeeter.h (Skeeter_Spawn)."
     },
     "Huwa": {
       "ja": "ふわふわ",
       "gloss": "fluffy -- Spindrift",
       "confidence": "high",
-      "note": "daHuwa_c = HUWAHUWA(312) = SPINDRIFT, ov081; include/daHuwa_c.h (Spindrift_Spawn). huwahuwa = fluffy / floaty."
+      "note": "daHuwa_c = HUWAHUWA(312) = SPINDRIFT, ov081; include/game/actors/enemy/spindrift.h (Spindrift_Spawn). huwahuwa = fluffy / floaty."
     },
     "Hyuhyu": {
       "ja": "ヒューヒュー",
       "gloss": "whoosh -- Fwoosh",
       "confidence": "high",
-      "note": "daHyuhyu_c = HYUHYU(231) = FWOOSH, ov091; include/daHyuhyu_c.h:1; commit deef65a62a (was Fwoosh)."
+      "note": "daHyuhyu_c = HYUHYU(231) = FWOOSH, ov091; include/game/actors/enemy/fwoosh.h:1; commit deef65a62a (was Fwoosh)."
     },
     "Onms": {
       "ja": "オニマス",
       "gloss": "Onimasu -- Tox Box",
       "confidence": "high",
-      "note": "daOnms_c = ONIMASU(309) = TOX_BOX, ov092; include/daOnms_c.h:1; dir data/enemy/onimasu."
+      "note": "daOnms_c = ONIMASU(309) = TOX_BOX, ov092; include/game/actors/enemy/tox_box.h:1; dir data/enemy/onimasu."
     },
     "Gmch": {
       "ja": "がま口",
       "gloss": "gamaguchi (clasp coin purse) -- Moneybag",
       "confidence": "high",
-      "note": "daGmch_c = GAMAGUCHI(261) = MONEYBAG, ov081; include/daGmch_c.h (Moneybag_Spawn)."
+      "note": "daGmch_c = GAMAGUCHI(261) = MONEYBAG, ov081; include/game/actors/enemy/moneybag.h (Moneybag_Spawn)."
     },
     "Dgr": {
       "gloss": "Donguru -- Spindel",
       "confidence": "high",
-      "note": "daDgr_c = DONGURU(163) = SPINDEL; include/daDgr_c.h:1; dir data/enemy/donguru."
+      "note": "daDgr_c = DONGURU(163) = SPINDEL; include/game/actors/enemy/spindel.h:1; dir data/enemy/donguru."
     },
     "Dkk": {
       "gloss": "Donkaku -- Grindel",
       "confidence": "high",
-      "note": "daDkk_c = DONKAKU(162) = GRINDEL, ov025; dir data/enemy/donkaku. Its base is daDsnBase_c (include/daDkk_c.h), which fits a Thwomp relative."
+      "note": "daDkk_c = DONKAKU(162) = GRINDEL, ov025; dir data/enemy/donkaku. Its base is daDsnBase_c (include/game/actors/enemy/grindel.h), which fits a Thwomp relative."
     },
     "Btn": {
       "ja": "バッタン",
@@ -908,7 +908,7 @@
       "ja": "幽霊",
       "gloss": "ghost",
       "confidence": "high",
-      "note": "daYurei_Mucho_c = YUREI_MUCHO(236) = SNUFIT, ov065; include/daYurei_Mucho_c.h:1."
+      "note": "daYurei_Mucho_c = YUREI_MUCHO(236) = SNUFIT, ov065; include/game/actors/enemy/snufit.h:1."
     },
     "Mucho": {
       "gloss": "second half of Snufit's Japanese name (Yurei Mucho)",
@@ -937,24 +937,24 @@
       "ja": "独楽",
       "gloss": "spinning top",
       "confidence": "high",
-      "note": "FL_KOMA_D(80) = ROTATING_PLATFORM_LLL, FL_KOMA_U(81) = ROTATING_FIREBAR; include/daObjFl_Koma_D_c.h:1 (a spinning disc derived from daObjKaitendai_c)."
+      "note": "FL_KOMA_D(80) = ROTATING_PLATFORM_LLL, FL_KOMA_U(81) = ROTATING_FIREBAR; include/game/actors/platform/lava_rotating_platform.h:1 (a spinning disc derived from daObjKaitendai_c)."
     },
     "Gura": {
       "ja": "ぐら",
       "gloss": "wobble / tilt (short for Guragura)",
       "confidence": "high",
-      "note": "FL_GURA(72) = TILTING_PLATFORM_LLL, KM2_GURA(141) = TILTING_PLATFORM_BFS; include/daObjFl_Gura_c.h: its storage is filled by the base daObjGuragura_c."
+      "note": "FL_GURA(72) = TILTING_PLATFORM_LLL, KM2_GURA(141) = TILTING_PLATFORM_BFS; include/game/actors/platform/lava_tilting_platform.h: its storage is filled by the base daObjGuragura_c."
     },
     "London": {
       "gloss": "London Bridge -- a collapsing lava bridge",
       "confidence": "medium",
-      "note": "FL_LONDON(73) = LAVA_BRIDGE, ov022 (include/daObjFl_London_c.h:1). Read as the nursery rhyme 'London Bridge is falling down'. Inferred from the object, not documented anywhere."
+      "note": "FL_LONDON(73) = LAVA_BRIDGE, ov022 (include/game/actors/platform/lava_bridge.h:1). Read as the nursery rhyme 'London Bridge is falling down'. Inferred from the object, not documented anywhere."
     },
     "Uki": {
       "ja": "浮き",
       "gloss": "floating",
       "confidence": "high",
-      "note": "FL_UKI_KI(82) = LAVA_PLANK, a bobbing plank (include/daObjFl_UkiKi_c.h:1); dir special_obj/fl_uki_ki next to fl_uki_yuka. The Ki that follows is ki (wood), not the Ki course."
+      "note": "FL_UKI_KI(82) = LAVA_PLANK, a bobbing plank (include/game/actors/platform/lava_plank.h:1); dir special_obj/fl_uki_ki next to fl_uki_yuka. The Ki that follows is ki (wood), not the Ki course."
     },
     "Amilift": {
       "ja": "網リフト",
@@ -965,23 +965,23 @@
     "Dossunbar": {
       "gloss": "Thwomp bar -- a sliding bar that slams",
       "confidence": "medium",
-      "note": "dossun (Thwomp / thud) + bar. BK_DOSSUNBAR_L/S(53/54) = MOVING_BAR_BIG/SMALL, ov015; include/daObjBk_Dossunbar_c.h:1."
+      "note": "dossun (Thwomp / thud) + bar. BK_DOSSUNBAR_L/S(53/54) = MOVING_BAR_BIG/SMALL, ov015; include/game/actors/platform/fortress_moving_bar.h:1."
     },
     "Rotebar": {
       "gloss": "rotating bar",
       "confidence": "high",
-      "note": "BK_ROTEBAR(51) = ROTATING_BRIDGE, ov015; include/daObjBk_Rotebar_c.h: turns by half-turns with pauses."
+      "note": "BK_ROTEBAR(51) = ROTATING_BRIDGE, ov015; include/game/actors/platform/fortress_rotating_bridge.h: turns by half-turns with pauses."
     },
     "Killerdai": {
       "ja": "キラー台",
       "gloss": "Killer stand -- Bullet Bill launcher",
       "confidence": "high",
-      "note": "killer (Bullet Bill) + dai (stand). BK_KILLER_DAI(43) = BILL_BLASTER, ov079; include/daObjBkKillerdai_c.h:1."
+      "note": "killer (Bullet Bill) + dai (stand). BK_KILLER_DAI(43) = BILL_BLASTER, ov079; include/game/actors/enemy/bill_blaster.h:1."
     },
     "Swdoor": {
       "gloss": "switch door",
       "confidence": "high",
-      "note": "include/daObjSwdoor_c.h:1-2: 'swdoor is switch door, the ROM's own contraction'. daObjBSwdoor_c = SWITCHDOOR(40) = SHUTTER_BOB."
+      "note": "include/game/actors/object/switch_shutter.h:1-2: 'swdoor is switch door, the ROM's own contraction'. daObjBSwdoor_c = SWITCHDOOR(40) = SHUTTER_BOB."
     },
     "Udlift": {
       "gloss": "up-down lift",
@@ -992,7 +992,7 @@
       "ja": "ぐるぐる",
       "gloss": "round and round -- a spinning platform",
       "confidence": "high",
-      "note": "RC_GURUGURU(132) = ARMED_ROTATING_PLATFORM, ov036; include/daObjRc_Guruguru_c.h:1."
+      "note": "RC_GURUGURU(132) = ARMED_ROTATING_PLATFORM, ov036; include/game/actors/platform/rainbow_armed_platform.h:1."
     },
     "Mecha": {
       "ja": "メカ",
@@ -1003,7 +1003,7 @@
     "Brock": {
       "gloss": "block (EAD spelling)",
       "confidence": "high",
-      "note": "DP_BROCK(87) = PYRAMID_STEP (include/daObjDpBrock_c.h:1). The ROM spells block as brock elsewhere too: special_obj/ewm_ice_brock, special_obj/sl_ice_brock."
+      "note": "DP_BROCK(87) = PYRAMID_STEP (include/game/actors/platform/pyramid_step.h:1). The ROM spells block as brock elsewhere too: special_obj/ewm_ice_brock, special_obj/sl_ice_brock."
     },
     "Kinoko": {
       "ja": "キノコ",
@@ -1041,7 +1041,7 @@
     "Sld": {
       "gloss": "slider -- the ice slide",
       "confidence": "high",
-      "note": "daSldMng_c = SLIDER_MANAGER(356) = ICE_SLIDE_MANAGER, ov019; include/daSldMng_c.h:1."
+      "note": "daSldMng_c = SLIDER_MANAGER(356) = ICE_SLIDE_MANAGER, ov019; include/game/actors/trigger/ice_slide_manager.h:1."
     },
     "Mng": {
       "gloss": "manager",
@@ -1051,7 +1051,7 @@
     "Cre": {
       "gloss": "create -- a spawn trigger",
       "confidence": "high",
-      "note": "daSCre_c = STAR_CREATE(355) = POWER_STAR_CREATE, ov018; include/daSCre_c.h:1 (star-create trigger)."
+      "note": "daSCre_c = STAR_CREATE(355) = POWER_STAR_CREATE, ov018; include/game/actors/trigger/star_spawner.h:1 (star-create trigger)."
     },
     "Gen": {
       "gloss": "generator",
@@ -1096,22 +1096,22 @@
     "Kc": {
       "gloss": "KCL collision mesh",
       "confidence": "medium",
-      "note": "dBgW_Kc is the static-mesh collider (include/dBgW_Kc.h:1); every collidable model in the file table ships a .kcl next to its .bmd (e.g. special_obj/bk_futa/bk_futa.kcl)."
+      "note": "dBgW_Kc is the static-mesh collider (include/engine/collision/terrain_mesh.h:1); every collidable model in the file table ships a .kcl next to its .bmd (e.g. special_obj/bk_futa/bk_futa.kcl)."
     },
     "Mbg": {
       "gloss": "moving background -- a moving collision mesh",
       "confidence": "medium",
-      "note": "include/dBgW_KcMbg.h:1 'The moving-mesh collider'; Mbg read as Move-Bg, fitting the Bg subsystem."
+      "note": "include/engine/collision/terrain_mesh_moving.h:1 'The moving-mesh collider'; Mbg read as Move-Bg, fitting the Bg subsystem."
     },
     "Scl": {
       "gloss": "scale",
       "confidence": "high",
-      "note": "include/dBgW_KcMbgSclY.h:1: a moving mesh collider that stretches vertically; SclY = scale Y."
+      "note": "include/engine/collision/terrain_mesh_moving_scaled.h:1: a moving mesh collider that stretches vertically; SclY = scale Y."
     },
     "Actr": {
       "gloss": "actor",
       "confidence": "high",
-      "note": "include/dBgCh_Actr.h: a dActor_c's mesh-collision query."
+      "note": "include/engine/collision/terrain_query_actor.h: a dActor_c's mesh-collision query."
     },
     "Gnd": {
       "gloss": "ground",
@@ -1121,12 +1121,12 @@
     "Ac": {
       "gloss": "actor (attached to an actor)",
       "confidence": "medium",
-      "note": "include/dCcAc_c.h:1 'A cylinder attached to an dActor_c'; dCcAcPos_c likewise."
+      "note": "include/engine/collision/hitbox_actor.h:1 'A cylinder attached to an dActor_c'; dCcAcPos_c likewise."
     },
     "Pos": {
       "gloss": "position",
       "confidence": "high",
-      "note": "include/dCcPos_c.h:1 'A cylinder that carries its own position'; dCcAcPos_c 'keeps its own position'."
+      "note": "include/engine/collision/hitbox_position.h:1 'A cylinder that carries its own position'; dCcAcPos_c 'keeps its own position'."
     },
     "Anm": {
       "ja": "アニメ",
@@ -1157,7 +1157,7 @@
     "Esp": {
       "gloss": "ESP -- psychic",
       "confidence": "high",
-      "note": "dScMg3DEsp_c = MG_3DESP(389) = MG_PSYCHE_OUT (include/dScMg3DEsp_c.h:1); minigame file MG/esp_card.bmd."
+      "note": "dScMg3DEsp_c = MG_3DESP(389) = MG_PSYCHE_OUT (include/minigame/psyche_out.h:1); minigame file MG/esp_card.bmd."
     },
     "Amida": {
       "ja": "あみだ",
@@ -1236,12 +1236,12 @@
     "Pc": {
       "gloss": "polygon (common info)",
       "confidence": "low",
-      "note": "include/dBgPc.h:1 'Common polygon information carried by collision results'. The letters are not read."
+      "note": "include/engine/collision/surface_common.h:1 'Common polygon information carried by collision results'. The letters are not read."
     },
     "Pi": {
       "gloss": "polygon (hit info)",
       "confidence": "low",
-      "note": "include/dBgPi.h:1 'A polygon hit produced by the background-collision system'. The letters are not read."
+      "note": "include/engine/collision/surface_hit.h:1 'A polygon hit produced by the background-collision system'. The letters are not read."
     },
     "Crr": {
       "gloss": "correction? (sphere push-out)",
@@ -1269,7 +1269,7 @@
       "Ch": {
         "gloss": "change (change room)",
         "confidence": "medium",
-        "note": "CH_ROOM(348) = VIRTUAL_DOOR, an area-transition trigger box (include/daChRoom_c.h:1). Not the Ch of the dBgCh_* collision queries."
+        "note": "CH_ROOM(348) = VIRTUAL_DOOR, an area-transition trigger box (include/game/actors/trigger/virtual_door.h:1). Not the Ch of the dBgCh_* collision queries."
       }
     },
     "daChScene_c": {
@@ -1283,7 +1283,7 @@
       "Th": {
         "gloss": "touch",
         "confidence": "medium",
-        "note": "dThIcon_c is the touch-screen icon base; dMgPsOpt_c::TouchIcon_c derives from it (include/dMgPsOpt_c.h:11). Not the Teresa House course code."
+        "note": "dThIcon_c is the touch-screen icon base; dMgPsOpt_c::TouchIcon_c derives from it (include/minigame/psyche_out_options.h:11). Not the Teresa House course code."
       }
     }
   }

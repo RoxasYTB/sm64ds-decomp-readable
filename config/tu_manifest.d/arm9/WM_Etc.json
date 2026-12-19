@@ -1,8 +1,8 @@
 {
   "id": "arm9/WM_Etc",
   "module": "arm9",
-  "source": "src/engine/wm/WM_Etc.c",
-  "promoted_source": "src/engine/wm/WM_Etc.c",
+  "source": "src/lib/nitro/wm/wm_misc.c",
+  "promoted_source": "src/lib/nitro/wm/wm_misc.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -76,7 +76,7 @@
   ],
   "notes": [
     "Hand-assembled, following arm9/FS_Overlay: tu_map cannot segment arm9/main.",
-    "Built as C, like the SDK and the other wm folds. The prototypes are declared in include/nitro/wm/wm_api.h. tmpUserGameInfoBuf is file-static, as in the SDK, and is built as an intact object (the FS_File precedent): the binding rewrite publishes it global for symbols.txt."
+    "Built as C, like the SDK and the other wm folds. The prototypes are declared in include/nitro/wm/wm_functions.h. tmpUserGameInfoBuf is file-static, as in the SDK, and is built as an intact object (the FS_File precedent): the binding rewrite publishes it global for symbols.txt."
   ],
   "production_mode": "intact-object",
   "verification": {

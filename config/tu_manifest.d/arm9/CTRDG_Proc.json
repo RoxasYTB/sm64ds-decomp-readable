@@ -1,8 +1,8 @@
 {
   "id": "arm9/CTRDG_Proc",
   "module": "arm9",
-  "source": "src/engine/ctrdg/CTRDG_Proc.c",
-  "promoted_source": "src/engine/ctrdg/CTRDG_Proc.c",
+  "source": "src/lib/nitro/ctrdg/cartridge_access.c",
+  "promoted_source": "src/lib/nitro/ctrdg/cartridge_access.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

@@ -1609,7 +1609,7 @@
   "existing_reconstruction": {
     "warning": "This block is the only part of this file that reads src/ rather than the ROM. It is here so the writer does not re-create work that already exists; nothing in it is evidence about the cartridge.",
     "header": {
-      "path": "include/dScMgCoin_c.h",
+      "path": "include/minigame/coincentration.h",
       "state": "already exists and already declares struct dScMgCoin_c : dScMgBase_c with the four own virtuals, a pad from 0x4660, and typedef char dScMgCoin_c_size_must_be_0x51e0[sizeof(dScMgCoin_c) == 0x51e0 ? 1 : -1]. Most of this promotion touches no header.",
       "fields_it_names": [
         "unk_51c8",
@@ -1663,46 +1663,46 @@
     "promoted_to_src_actors": [
       {
         "class": "dScMgBomroom_c",
-        "output": "src/minigames/d_s_mg_bomroom.cpp"
+        "output": "src/minigame/sort_or_splode.cpp"
       },
       {
         "class": "dScMgD3DBase_c",
-        "output": "src/minigames/d_s_mg_d3d_base.cpp"
+        "output": "src/minigame/dual_screen_3d_base.cpp"
       },
       {
         "class": "dScMgHanachan_c",
-        "output": "src/minigames/d_s_mg_hanachan_methods.cpp"
+        "output": "src/minigame/which_wiggler_steps.cpp"
       },
       {
         "class": "dScMgMemory2_c",
-        "output": "src/minigames/d_s_mg_memory2.cpp"
+        "output": "src/minigame/memory_master.cpp"
       },
       {
         "class": "dScMgRoulette_c",
-        "output": "src/minigames/d_s_mg_roulette_methods.cpp"
+        "output": "src/minigame/mushroom_roulette_steps.cpp"
       },
       {
         "class": "dScMgSound_c",
-        "output": "src/minigames/d_s_mg_sound.cpp"
+        "output": "src/minigame/boom_box.cpp"
       },
       {
         "class": "dScMgTeresa_c",
-        "output": "src/minigames/d_s_mg_teresa.cpp"
+        "output": "src/minigame/hide_and_boo_seek.cpp"
       }
     ],
     "promoted_to_src_minigames": [
-      "MgBingoBallSlotsShot -> src/minigames/d_s_mg_smartball.cpp",
-      "MgMushroomRoulette -> src/minigames/d_s_mg_roulette.cpp",
-      "MgWhichWiggler -> src/minigames/d_s_mg_hanachan.cpp",
-      "dScMgBSC_c -> src/minigames/d_s_mg_bsc.cpp",
-      "dScMgCard_c -> src/minigames/d_s_mg_card.cpp",
-      "dScMgJump2_c -> src/minigames/d_s_mg_jump2.cpp",
-      "dScMgMCarlo2_c+MgPairAGoneAndOn -> src/minigames/d_s_mg_m_carlo2.cpp",
-      "dScMgMCarlo_c -> src/minigames/d_s_mg_m_carlo.cpp",
-      "dScMgMemory_c -> src/minigames/d_s_mg_memory.cpp",
-      "dScMgSingle3DBase_c -> src/minigames/d_s_mg_single3d_base.cpp",
-      "dScMgTrampoline2_c -> src/minigames/d_s_mg_trampoline2.cpp",
-      "dScMgTrampoline_c+MgTrampolineTime -> src/minigames/d_s_mg_trampoline.cpp"
+      "MgBingoBallSlotsShot -> src/minigame/bingo_ball.cpp",
+      "MgMushroomRoulette -> src/minigame/mushroom_roulette.cpp",
+      "MgWhichWiggler -> src/minigame/which_wiggler.cpp",
+      "dScMgBSC_c -> src/minigame/lucky_stars.cpp",
+      "dScMgCard_c -> src/minigame/picture_poker.cpp",
+      "dScMgJump2_c -> src/minigame/bounce_and_trounce.cpp",
+      "dScMgMCarlo2_c+MgPairAGoneAndOn -> src/minigame/pair_a_gone.cpp",
+      "dScMgMCarlo_c -> src/minigame/monte_carlo.cpp",
+      "dScMgMemory_c -> src/minigame/memory_match.cpp",
+      "dScMgSingle3DBase_c -> src/minigame/single_screen_3d_base.cpp",
+      "dScMgTrampoline2_c -> src/minigame/trampoline_terror.cpp",
+      "dScMgTrampoline_c+MgTrampolineTime -> src/minigame/trampoline_time.cpp"
     ],
     "two_output_conventions": "ov006's promoted TUs split by vintage: the older ones land in src/minigames/d_s_mg_*.cpp, the seven most recent in src/actors/<Class>.cpp. PIPELINE.md's stage-2 row says src/actors/<Class>.cpp, so the src/actors group is the live convention and the right shape to copy.",
     "best_oracles": "dScMgTeresa_c and dScMgBomroom_c. They are the two freshest ov006 promotions, they use the current src/actors/<Class>.cpp output, and they are the closest structural match to this class: same overlay, same dScMgBase_c parent, and both carried the same shape of blockers this one has (Teresa no-legacy-source:1 + pragma:7, Bomroom pragma:17), so their manifests show how a run with holes and pragmas was actually taken. dScMgCard_c is the nearest NEIGHBOUR -- its run ends at 0x020dbe40, exactly where this one begins -- but it uses the older src/minigames output convention.",
@@ -1718,7 +1718,7 @@
     "The source form that produces D1 followed by D0 without a Coin D2. The ROM order and symbol absence are facts; an inline in-class destructor is a compiler-reproduction hypothesis for the writer to measure.",
     "Source-style names for inherited placeholder slots Virtual34, Virtual38, Virtual50, Virtual7C, Virtual80, Virtual84, Virtual88 and Virtual8C. Slot numbers and linked targets are exact, but those names are repository coinage.",
     "Whether Bag_Draw and Coin_State0 belonged to this original translation unit at all. Both sit inside the contiguous run, both take this in r0 and address this+0x5000 fields, but both are undelinked and unrecovered, so nothing about their source form is established.",
-    "The 27 tail offsets proved here that include/dScMgCoin_c.h does not name. Their effective offsets and access widths are ROM-proven; where an aggregate boundary falls among them, and whether the 0x1c-stride and 0x18-stride indexed accesses walk the same array, is not.",
+    "The 27 tail offsets proved here that include/minigame/coincentration.h does not name. Their effective offsets and access widths are ROM-proven; where an aggregate boundary falls among them, and whether the 0x1c-stride and 0x18-stride indexed accesses walk the same array, is not.",
     "Whether a text-only promotion can span the two holes at all, or whether it is bound by the licensed-claim rule and has to be taken as one of the three contiguous segments. The segment boundaries and counts are exact; which of them stage 4 can actually license is not established here.",
     "Whether the file-global reach of opt_common_subs / opt_strength_reduction can be confined with defer_codegen off on a TU of this size, and whether either pragma is load-bearing at all. Both are measurements, and the delete-outright control comes first."
   ]

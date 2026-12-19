@@ -1,8 +1,8 @@
 {
   "id": "ov070/daBrq_c",
   "module": "ov070",
-  "source": "src/game/actors/d_a_brq.cpp",
-  "promoted_source": "src/game/actors/d_a_brq.cpp",
+  "source": "src/game/actors/enemy/amp.cpp",
+  "promoted_source": "src/game/actors/enemy/amp.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -1115,7 +1115,7 @@
       "source": "0x021230a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_brq.cpp",
+      "symbol": "__sinit_amp.cpp",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02122d80"
@@ -1409,7 +1409,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "return new daBrq_c() odr-uses inline ~Vector3 from include/types.h for mOrbitCenter and mCylinderOffset. The cartridge's copy lives at arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp; rombuild compares this object copy against those cartridge bytes before dropping it."
+      "reason": "return new daBrq_c() odr-uses inline ~Vector3 from include/base_types.h for mOrbitCenter and mCylinderOffset. The cartridge's copy lives at arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp; rombuild compares this object copy against those cartridge bytes before dropping it."
     }
   ],
   "verification": {
@@ -1798,7 +1798,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_brq.cpp",
+      "symbol": "__sinit_amp.cpp",
       "address": "0x02122d80",
       "size": "0x1b0",
       "binding": "STB_GLOBAL",
@@ -1807,7 +1807,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_brq.cpp",
+      "symbol": ".p__sinit_amp.cpp",
       "address": "0x021230a8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1878,13 +1878,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_brq.cpp",
+      "symbol": "__sinit_amp.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned local symbol to the DSD global symbol surface; no storage or relocation changes."
     },
     {
-      "symbol": ".p__sinit_d_a_brq.cpp",
+      "symbol": ".p__sinit_amp.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned local symbol to the DSD global symbol surface; no storage or relocation changes."

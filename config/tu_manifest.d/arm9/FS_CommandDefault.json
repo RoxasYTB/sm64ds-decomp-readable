@@ -1,8 +1,8 @@
 {
   "id": "arm9/FS_CommandDefault",
   "module": "arm9",
-  "source": "src/engine/fs/FS_CommandDefault.cpp",
-  "promoted_source": "src/engine/fs/FS_CommandDefault.cpp",
+  "source": "src/lib/nitro/fs/fs_default_commands.cpp",
+  "promoted_source": "src/lib/nitro/fs/fs_default_commands.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

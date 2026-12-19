@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Printf",
   "module": "arm9",
-  "source": "src/engine/os/OS_Printf.c",
-  "promoted_source": "src/engine/os/OS_Printf.c",
+  "source": "src/lib/nitro/os/os_formatted_print.c",
+  "promoted_source": "src/lib/nitro/os/os_formatted_print.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

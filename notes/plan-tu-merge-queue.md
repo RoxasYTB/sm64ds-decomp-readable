@@ -442,7 +442,7 @@ tb.cmd_create(a)
 **Validated read-only against the tree**: over all 131 refused safe-pool files this
 recovers **130**. The single residual was [func_ov018_021118fc](../src/game/actors/d_a_pg_mthr.cpp) (Tier 2,
 [ov018](../config/arm9/overlays/ov018/symbols.txt)`/daPgMthr_c`; it lived in a per-function legacy source at the time and is now
-part (ROM ordinal 2) of the promoted `src/game/actors/d_a_pg_mthr.cpp`), and it fails for a different
+part (ROM ordinal 2) of the promoted `src/game/actors/npc/mother_penguin.cpp`), and it fails for a different
 reason worth naming — its definition is
 `struct dActor_c* func_ov018_021118fc(char* c) {`, and `split_legacy_source`'s first-word
 test sees `struct` in `_DECL_KEYWORDS` and consumes the whole function as a shadow
@@ -717,7 +717,7 @@ Per `tubuild.py inspect` (authoritative over the census): **6 functions without
 [func_ov063_02117cdc](../config/arm9/overlays/ov063/symbols.txt), `_ZN3Boo6RenderEv`/`_ZN3Boo8BehaviorEv`/`_ZN3Boo13InitResourcesEv`
 region. Boo has no legacy source anywhere and no directory of its own; the nearest
 named relatives were the `daTrs_c` and `daTBasket_c` shard directories under
-`src/game/actors/`. (Since promoted as one TU: [src/game/actors/d_a_trs.cpp](../src/game/actors/d_a_trs.cpp).)
+`src/game/actors/`. (Since promoted as one TU: [src/game/actors/enemy/boo.cpp](../src/game/actors/d_a_trs.cpp).)
 3 members carry `opt_propagation off` / `opt_common_subs off` / `optimize_for_size on`.
 **Swallower: 97 functions, 69% of [ov063](../config/arm9/overlays/ov063/symbols.txt)**, carrying 4 class labels, **3 separate vtables**
 (`_ZTV3Boo`, `_ZTV7BooCage`, `_ZTV10BigBooIcon`) and 3 destructor pairs. 94 members is
@@ -862,7 +862,7 @@ p[0] = (int)_ZTV8Squasher + 8;     /* WRONG -- mwcc emits an extra ADD; the func
                                     * changes (999 word(s) differ) and the addend stays 0 */
 ```
 
-**The `+ 2` must be inside the cast.** `src/game/actors/d_a_obj_km2_ami_bou.cpp` documents this in a
+**The `+ 2` must be inside the cast.** `src/game/actors/platform/fire_sea_pole_lift.cpp` documents this in a
 17-line comment that predates this plan; roughly **88 of the 100 Tier-1 TUs** hand-store a
 vtable their own TU owns and will need the same edit. It is the most common reconcile step
 in the queue — a known step, not a blocker. *(An earlier revision of this section claimed

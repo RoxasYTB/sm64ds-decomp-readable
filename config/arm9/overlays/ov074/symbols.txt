@@ -57,8 +57,8 @@ sQuakeBySize kind:data(any) addr:0x0212290c
 sWalkAnimDivisorBySize kind:data(any) addr:0x0212291c
 sKurikingMinionAnimationFiles kind:data(any) addr:0x0212292c
 sKurikingAnimationFiles kind:data(any) addr:0x02122948
-__sinit_d_a_kuri_king.cpp kind:function(arm,size=0x3f8) addr:0x02122978
-.p__sinit_d_a_kuri_king.cpp kind:data(word) addr:0x02122d70
+__sinit_goomboss.cpp kind:function(arm,size=0x3f8) addr:0x02122978
+.p__sinit_goomboss.cpp kind:data(word) addr:0x02122d70
 sGoombasToSummonBySize kind:data(any) addr:0x02122d80
 @668 kind:data(any) addr:0x02122d84
 @663 kind:data(any) addr:0x02122d8c

@@ -1,8 +1,8 @@
 {
   "id": "ov070/daKpFr_c",
   "module": "ov070",
-  "source": "src/game/actors/d_a_kp_fr.cpp",
-  "promoted_source": "src/game/actors/d_a_kp_fr.cpp",
+  "source": "src/game/actors/enemy/flame_chomp_fire.cpp",
+  "promoted_source": "src/game/actors/enemy/flame_chomp_fire.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -303,7 +303,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vague-linkage copy of Vector3's empty destructor -- declaring the three-argument constructor in include/types.h makes Vector3 non-trivially constructed, so scope cleanup now references D1 and mwccarm re-emits it here. The cartridge keeps a canonical copy at arm9:0x020072c0; this one is discarded."
+      "reason": "Vague-linkage copy of Vector3's empty destructor -- declaring the three-argument constructor in include/base_types.h makes Vector3 non-trivially constructed, so scope cleanup now references D1 and mwccarm re-emits it here. The cartridge keeps a canonical copy at arm9:0x020072c0; this one is discarded."
     }
   ],
   "notes": [
@@ -311,7 +311,7 @@
     "tubuild create warning: this TU began as a hand-assembled reverse-ROM-order concatenation because tubuild create refused the extern-C-wrapped legacy bodies; it has since been reconstructed around the genuine daKpFr_c class and typed owned subobjects.",
     "21/21 MATCH, objisolate clean, reloc-destinations clean. Factory is `return new daKpFr_c()`; leaf operator new(unsigned long) forwards `_ZN7fBase_cnwEj((unsigned)size)`. The inline virtual destructor still makes mwcc emit retail D1 then D0 with no D2; automatic real dBgCh_Gnd objects eliminate the shadow lifecycle, while typed Matrix4x3/state storage and POD local vector buffers avoid any standalone Vector3 destructor. The synthesized ctor emits a vague-linkage `_ZN9Matrix4x3D1Ev` over mMatrix, licensed deadstrip. The source also emits the exact actor descriptor, RTTI, and complete vtable, all fail-closed through deadstrip-data rows in this text-only manifest.",
     "daKpFr_c_classInit and g_profile_KERONPA_FIRE are reconstructed source-style names: SM64DS proves the daKpFr_c RTTI identity, KERONPA_FIRE registry ID, descriptor/factory relationship, and object shape; later EAD lineage supplies the spelling prior. Exact original SM64DS spellings are not preserved. Historical aliases were FlameChompFire_Spawn, daKpFr_c_Spawn, and daKpFr_c_SpawnInfo.",
-    "Static initializer folded: the two-entry daKpFrState table (0x021236ec..0x0212370c) moves out of the handwritten src/unnamed shard into src/game/actors/d_a_kp_fr.cpp, defined through the header daKpFrState type and plain-copied from the ROM PMF constants. The emitted .init, .ctor and .bss are byte-identical to retail; no handles, no compiler temporaries, no renames. Table definition order is the retail initializer copy order. The .bss claim ends at 0x0212370c with a bound-symbol row capping it; the tail to the section end stays gap."
+    "Static initializer folded: the two-entry daKpFrState table (0x021236ec..0x0212370c) moves out of the handwritten src/unnamed shard into src/game/actors/enemy/flame_chomp_fire.cpp, defined through the header daKpFrState type and plain-copied from the ROM PMF constants. The emitted .init, .ctor and .bss are byte-identical to retail; no handles, no compiler temporaries, no renames. Table definition order is the retail initializer copy order. The .bss claim ends at 0x0212370c with a bound-symbol row capping it; the tail to the section end stays gap."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -505,7 +505,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_kp_fr.cpp",
+      "symbol": "__sinit_flame_chomp_fire.cpp",
       "address": "0x02123030",
       "size": "0x74",
       "binding": "STB_GLOBAL",
@@ -514,7 +514,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_kp_fr.cpp",
+      "symbol": ".p__sinit_flame_chomp_fire.cpp",
       "address": "0x021230b0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -523,13 +523,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_kp_fr.cpp",
+      "symbol": "__sinit_flame_chomp_fire.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_kp_fr.cpp",
+      "symbol": ".p__sinit_flame_chomp_fire.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -587,7 +587,7 @@
       "source": "0x021230b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_kp_fr.cpp",
+      "symbol": "__sinit_flame_chomp_fire.cpp",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123030"

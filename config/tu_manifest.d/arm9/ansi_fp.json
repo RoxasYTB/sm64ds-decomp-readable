@@ -1,8 +1,8 @@
 {
   "id": "arm9/ansi_fp",
   "module": "arm9",
-  "source": "src/lib/msl/ansi_fp.c",
-  "promoted_source": "src/lib/msl/ansi_fp.c",
+  "source": "src/lib/msl/msl_float_format.c",
+  "promoted_source": "src/lib/msl/msl_float_format.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

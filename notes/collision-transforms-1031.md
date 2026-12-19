@@ -39,7 +39,7 @@ Publication checks on the final sources:
 - `python tools/rombuild.py -j16 --no-rom`: PASS, 106/106 exact modules,
   11,395/11,395 functions reproduced, 449/449 source-owned data claims,
   zero new symbol errors and exact storage aliases.
-- `python tools/prepush_linkcheck.py --files src/engine/collision/d_bg_w_kc_mbg.cpp`:
+- `python tools/prepush_linkcheck.py --files src/engine/collision/terrain_mesh_moving.cpp`:
   22/22 verified, including the static initializer, with zero warnings/blind slots.
 - Declaration agreement and full source style: no new findings.
 - Port references: 221 resolve. Dead-reference and language-mode ratchets,

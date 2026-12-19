@@ -13,10 +13,10 @@ the name does not overclaim.
 
 ---
 
-## dPa_c (was `Particle::SysTracker`) — `include/dPa_c.h`
+## dPa_c (was `Particle::SysTracker`) — `include/engine/particle/particle_effects.h`
 
 > The tree called this class `Particle::SysTracker` (header
-> `Particle__SysTracker.h` (since folded into `include/dPa_c.h`), and before that a flat C `struct Particle`
+> `Particle__SysTracker.h` (since folded into `include/engine/particle/particle_effects.h`), and before that a flat C `struct Particle`
 > in `Particle.h`). Neither name was the ROM's: the mangled names were coined
 > here. It is `dPa_c` because it owns the `dPa_c::level_c` at +0x8 and the bank
 > of `level_c` callbacks at +0x750, and its methods share one translation unit
@@ -34,8 +34,8 @@ over eleven files, none of which is a method of the class.
 | Offset | Name | Evidence |
 | --- | --- | --- |
 | 0x000 | `mResourceFile` | `_ZN5dPa_c10InitialiseEv` stores either `gEmbeddedParticleResource` (the file, used in place) or a heap buffer it fills with `DecompressLZ16`, then hands it to the manager via `SPLManager_LoadResources`. `_ZN5dPa_cD1Ev` frees it through `Memory::Deallocate` *only* when it is not `gEmbeddedParticleResource` — i.e. only when the tracker owns the decompressed copy. Was `pad_000[0x4]`. |
-| 0x004 | `mManager` | The `Particle::Manager`. `Initialise` allocates it with `SPLManager_New(...)` and pokes `0x8000` into its `+0x30`; `_ZN8Particle9RenderAllEv` and `_ZN5dPa_c6UpdateEv` pass it straight to the render/update entry points; `_ZN8Particle6System9NewSimpleEj5Fix12IiES2_S2_` and `src/engine/particle/Particle_SysTracker_Contents.cpp` (`dPa_c::level_c::emitter_c::entry`) call `Particle::Manager::AddSystem` on it. Was `unk_004` typed `s32`, now `void *`. |
-| 0x008 | `mLevel` | `dPa_c::level_c`, the level-emitter registry. `System::FromUniqueID` calls `level_c::get(this + 8, uniqueID)`; the constructor and destructor run `level_c::level_c` (0x02021c90) / `level_c::cleanup` (0x02021b98) on the same address, and `dPa_c::Update` runs `level_c::execute` (0x02021bec). Was `mContents` of a coined `Particle::SysTracker::Contents`: that mangled name was ours, not the ROM's. The ROM proves `dPa_c::level_c` (the callback RTTI is nested in it and every slot stores a `level_c::callback_c`), and the routines are Twilight Princess's real `dPa_control_c::level_c` algorithm, whose method names the class now uses (include/dPa_c.h). |
+| 0x004 | `mManager` | The `Particle::Manager`. `Initialise` allocates it with `SPLManager_New(...)` and pokes `0x8000` into its `+0x30`; `_ZN8Particle9RenderAllEv` and `_ZN5dPa_c6UpdateEv` pass it straight to the render/update entry points; `_ZN8Particle6System9NewSimpleEj5Fix12IiES2_S2_` and `src/engine/particle/particle_tracker_contents.cpp` (`dPa_c::level_c::emitter_c::entry`) call `Particle::Manager::AddSystem` on it. Was `unk_004` typed `s32`, now `void *`. |
+| 0x008 | `mLevel` | `dPa_c::level_c`, the level-emitter registry. `System::FromUniqueID` calls `level_c::get(this + 8, uniqueID)`; the constructor and destructor run `level_c::level_c` (0x02021c90) / `level_c::cleanup` (0x02021b98) on the same address, and `dPa_c::Update` runs `level_c::execute` (0x02021bec). Was `mContents` of a coined `Particle::SysTracker::Contents`: that mangled name was ours, not the ROM's. The ROM proves `dPa_c::level_c` (the callback RTTI is nested in it and every slot stores a `level_c::callback_c`), and the routines are Twilight Princess's real `dPa_control_c::level_c` algorithm, whose method names the class now uses (include/engine/particle/particle_effects.h). |
 
 ### The callback bank, 0x750 upward
 
@@ -51,9 +51,9 @@ so slot `N` is a *last system unique ID* and `N + 4` is a
 
 | ID slot | Callback | Effect | Proving file |
 | --- | --- | --- | --- |
-| 0x750 `mRunningSlidingDustSystemID` | 0x754 `mRunningSlidingDustCallback` | 0xda | `src/engine/particle/Particle.cpp` |
-| 0x768 `mBigSplashSystemID` | 0x76c `mBigSplashCallback` | 0xdd | `src/engine/particle/Particle.cpp` |
-| 0x78c `mRippleSystemID` | 0x790 `mRippleCallback` | 0x109 | `src/engine/particle/Particle.cpp` |
+| 0x750 `mRunningSlidingDustSystemID` | 0x754 `mRunningSlidingDustCallback` | 0xda | `src/engine/particle/particle_engine.cpp` |
+| 0x768 `mBigSplashSystemID` | 0x76c `mBigSplashCallback` | 0xdd | `src/engine/particle/particle_engine.cpp` |
+| 0x78c `mRippleSystemID` | 0x790 `mRippleCallback` | 0x109 | `src/engine/particle/particle_engine.cpp` |
 
 Two more callbacks are named without an ID slot, because their `New*` wrapper
 takes the unique ID from the caller instead:
@@ -131,7 +131,7 @@ byte-identical. The one-time exception was the simple callback's
 `SpawnParticles`, which opened `namespace Particle { ... }` — including
 `Particle.h` there made the struct name and the namespace name collide, so it
 kept a local shadow. That no longer holds: the function is now
-`src/engine/particle/d_pa.cpp`,
+`src/engine/particle/particle_effects.cpp`,
 a real `dPa_c::level_c::simpleCallback_c` method that opens no namespace,
 includes `Particle__System.h`, and reaches `gParticleControl->mManager` by name.
 
@@ -144,8 +144,8 @@ constructor variants are now generated from the real nested C++ class.
 ### The third shadow — collapsed onto the real names
 
 `Particle__SysTracker.h` is a *third* declaration of this class, and it
-is what `src/engine/particle/Particle.cpp` and
-`src/engine/particle/Particle.cpp` include. A later pass that owned the
+is what `src/engine/particle/particle_engine.cpp` and
+`src/engine/particle/particle_engine.cpp` include. A later pass that owned the
 file finished it: its three fields now read `mResourceFile` / `mManager` /
 `mContents`, with the same types `Particle.h` carried, so all three
 declarations of the class spell the head identically.
@@ -161,14 +161,14 @@ file seven times as `*(char**)((char*)self)`; both are now plain
 Both functions still reproduce byte-exact under 2004/b56 (checked per function
 with `build_pin`'s `verify`, from `tools/build_pin.py`).
 
-What is still NOT merged is the three *declarations* into one. `include/dScStage_c.h`
+What is still NOT merged is the three *declarations* into one. `include/game/stage/stage_scene.h`
 must keep its own copy because `dScStage_c` embeds the object by value and needs the
 declared-never-defined destructor. The second reason has since lapsed: the
 simple callback's `SpawnParticles` no longer opens `namespace Particle`, so a
 header declaring a struct of that name no longer collides there and the
-function takes the shared declaration from `include/Particle__System.h`. Only
+function takes the shared declaration from `include/engine/particle/particle_engine.h`. Only
 the `dScStage_c.h` copy is still held apart; the names converged.
-`include/dScStage_c.h`'s own header comment still describes the third
+`include/game/stage/stage_scene.h`'s own header comment still describes the third
 shadow as spelling `unk_`, which is now out of date — that file was frozen for
 the pass that made this change.
 
@@ -180,7 +180,7 @@ the pass that made this change.
 
 ---
 
-## dMap_c — `include/dMap_c.h`
+## dMap_c — `include/menu/hud/minimap.h`
 
 `dMap_c` derives from `dBase_c` and there is one of it. Its own six methods
 are the evidence here, but the class is still a system class in the sense that
@@ -220,7 +220,7 @@ names the type in its own mangled signature.
 
 `dMap_c::Render` carried a 33-field private redeclaration of the class and
 `dMap_c::UpdateLevelSpecific` a one-method stub; both now include
-`include/dMap_c.h`, which needed `int Render();` and
+`include/menu/hud/minimap.h`, which needed `int Render();` and
 `static void UpdateLevelSpecific();` added to it. `build/eligible-names.txt` is
 byte-identical across that header change.
 
@@ -244,7 +244,7 @@ Vector3s, so a shape can be guessed for both — but a guess is what it would be
 
 ---
 
-## BMD_File — `include/BMD_File.h`
+## BMD_File — `include/engine/model/model_file.h`
 
 A file-format header, so the evidence is a different shape: nothing has methods
 or state, and a field is named by what a loader *reads at a fixed offset and
@@ -312,7 +312,7 @@ conservative name stands.
 
 ---
 
-## dScStage_c — `include/dScStage_c.h`
+## dScStage_c — `include/game/stage/stage_scene.h`
 
 `dScStage_c` is the playable level scene, and it had no `unk_` fields of its own:
 the thirty this pass was pointed at all belonged to the `Particle::SysTracker`

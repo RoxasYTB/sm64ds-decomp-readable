@@ -1,8 +1,8 @@
 {
   "id": "ov091/daHyuhyu_c",
   "module": "ov091",
-  "source": "src/game/actors/d_a_hyuhyu.cpp",
-  "promoted_source": "src/game/actors/d_a_hyuhyu.cpp",
+  "source": "src/game/actors/enemy/fwoosh.cpp",
+  "promoted_source": "src/game/actors/enemy/fwoosh.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -570,7 +570,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_hyuhyu.cpp",
+      "symbol": "__sinit_fwoosh.cpp",
       "address": "0x02134a30",
       "size": "0x138",
       "binding": "STB_GLOBAL",
@@ -579,7 +579,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_hyuhyu.cpp",
+      "symbol": ".p__sinit_fwoosh.cpp",
       "address": "0x02134b7c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -588,13 +588,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_hyuhyu.cpp",
+      "symbol": "__sinit_fwoosh.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_hyuhyu.cpp",
+      "symbol": ".p__sinit_fwoosh.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -624,7 +624,7 @@
       "source": "0x02134b7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_hyuhyu.cpp",
+      "symbol": "__sinit_fwoosh.cpp",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02134a30"

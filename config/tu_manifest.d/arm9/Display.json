@@ -1,8 +1,8 @@
 {
   "id": "arm9/Display",
   "module": "arm9",
-  "source": "src/Display.cpp",
-  "promoted_source": "src/Display.cpp",
+  "source": "src/engine/render/frame_display.cpp",
+  "promoted_source": "src/engine/render/frame_display.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

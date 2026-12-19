@@ -65,7 +65,7 @@
  "destructor_direction": "ROM D1 BELOW D0 -- D1 at 0x02119904, D0 at 0x02119958. That is the reproducible direction: mwccarm 2004/b56 emits D1 then D0 for an in-class destructor body, so the pair stays inside the licensed run and the TU promotes whole. No subset was needed on destructor grounds.",
  "object_size": {
   "value": "0x562c",
-  "evidence": "dScMgSound_c_classInit (0x0211cb70) calls _ZN7fBase_cnwEj(0x562c). Consistent with include/dScMgSound_c.h's existing size assert."
+  "evidence": "dScMgSound_c_classInit (0x0211cb70) calls _ZN7fBase_cnwEj(0x562c). Consistent with include/minigame/boom_box.h's existing size assert."
  },
  "unproven": [
   "The single 0x6f4-byte member at 0x4f38 (`mTable`) is still opaque. Presenter_Construct constructs it and Presenter_Destruct destroys it; no source in this tree has recovered its shape, so every access into it (0x50e0, 0x5608, 0x5616, 0x5618, 0x5626, and the 0x14- and 0x24-stride arrays at 0x50e8 and 0x51b4/0x51b8) stays a raw cast off the scene rather than a named field. This TU does not change that.",

@@ -1,8 +1,8 @@
 {
   "id": "arm9/cstd_sqrt",
   "module": "arm9",
-  "source": "src/cstd_sqrt.cpp",
-  "promoted_source": "src/cstd_sqrt.cpp",
+  "source": "src/lib/msl/math/msl_square_root.cpp",
+  "promoted_source": "src/lib/msl/math/msl_square_root.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -37,7 +37,7 @@
       "symbol": "_ZN4cstd4sqrtEy",
       "address": "0x0203d744",
       "size": "0x74",
-      "legacy_source": "src/cstd_sqrt.cpp",
+      "legacy_source": "src/lib/msl/math/msl_square_root.cpp",
       "ordinal": 0
     }
   ],
@@ -60,7 +60,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_cstd_sqrt.cpp",
+      "symbol": "__sinit_msl_square_root.cpp",
       "address": "0x0207511c",
       "size": "0x34",
       "binding": "STB_GLOBAL",
@@ -69,11 +69,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_cstd_sqrt.cpp",
+      "symbol": ".p__sinit_msl_square_root.cpp",
       "address": "0x02086bb0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word relocates to __sinit_cstd_sqrt.cpp, as retail .p__sinit_0207511c does"
+      "evidence": "constructor-table word relocates to __sinit_msl_square_root.cpp, as retail .p__sinit_0207511c does"
     }
   ],
   "compiler_only_output": [],
@@ -102,13 +102,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_cstd_sqrt.cpp",
+      "symbol": "__sinit_msl_square_root.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured relocation destination is global"
     },
     {
-      "symbol": ".p__sinit_cstd_sqrt.cpp",
+      "symbol": ".p__sinit_msl_square_root.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table word local; symbols.txt cannot record a local"
@@ -166,7 +166,7 @@
       "source": "0x02086bb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_cstd_sqrt.cpp",
+      "symbol": "__sinit_msl_square_root.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0207511c"

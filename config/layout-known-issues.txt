@@ -50,4 +50,4 @@ L2 func_ov084_0212d564
 # srcpath's address-name regex covers func_/FUN_/__sinit only, so a data shard whose
 # name is its address reads as "carries a name" to the bucket check. Same shape main
 # already banked for the retired src/unnamed/ov007/data_ov007_02103240.c.
-L3 src/game/dsmt/menu/PadHeapNameAndDataMagic.cpp
+L3 src/menu/core/pad_heap_name_and_data_magic.cpp

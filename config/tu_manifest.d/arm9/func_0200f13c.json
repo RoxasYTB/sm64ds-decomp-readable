@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0200f13c",
   "module": "arm9",
-  "source": "src/system/display/MultiplayerScreens.cpp",
-  "promoted_source": "src/system/display/MultiplayerScreens.cpp",
+  "source": "src/engine/display/versus_screens.cpp",
+  "promoted_source": "src/engine/display/versus_screens.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -34,7 +34,7 @@
       "symbol": "MultiplayerScreens_LoadMainGraphics",
       "address": "0x0200f13c",
       "size": "0x000000e4",
-      "legacy_source": "src/system/display/MultiplayerScreens.cpp",
+      "legacy_source": "src/engine/display/versus_screens.cpp",
       "ordinal": 1
     },
     {

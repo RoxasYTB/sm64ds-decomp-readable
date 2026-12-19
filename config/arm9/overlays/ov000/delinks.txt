@@ -2,7 +2,7 @@
     .ctor       start:0x020aa4c8 end:0x020aa4c8 kind:rodata align:4
     .data       start:0x020aa4e0 end:0x020bf4e0 kind:data align:32
     .bss        start:0x020bf4e0 end:0x020bf4e0 kind:bss align:32
-src/runtime/filesystem/InitializeAssetHandleTable.cpp:
+src/engine/file/asset_table_setup.cpp:
     complete
     .text start:0x020aa420 end:0x020aa4c8
     .data start:0x020aa4e0 end:0x020bf4e0

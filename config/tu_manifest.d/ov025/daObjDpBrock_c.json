@@ -1,15 +1,15 @@
 {
   "id": "ov025/daObjDpBrock_c",
   "module": "ov025",
-  "source": "src/game/actors/d_a_obj_dp_brock.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_dp_brock.cpp",
+  "source": "src/game/actors/platform/pyramid_step.cpp",
+  "promoted_source": "src/game/actors/platform/pyramid_step.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x2111d40..0x21120ac, 8 function(s), from build/tu_map.json (tools/tu_map.py), plus the one-function run 0x21120ac..0x21120e4 that holds this class's factory daObjDpBrock_c_classInit; this entry licenses 0x02111d40..0x021120e4 as one file.",
     "class label(s): daObjDpBrock_c -- the cartridge's own RTTI spelling. build/rtti.json records _ZTI14daObjDpBrock_c at ov025 0x021138d0 (kind si, name string at 0x021138dc) and names the vtable at 0x02113914 as this class's. The class carried the coined name PyramidStep until the rename commit before this TU was staged.",
     "MEASURED: folding the factory is the same shape as the promoted neighbour config/tu_manifest.d/ov025/daDkk_c.json, whose licensed range also ends at the end of its classInit. The factory is the next function after InitResources, the following function _ZN10daDpLift_cD1Ev starts daDpLift_c's own promoted run at 0x021120e4, and `return new daObjDpBrock_c()` reproduces the factory byte for byte (9/9 MATCH, emission order ROM-ascending).",
-    "MEASURED: the empty inline destructor in include/daObjDpBrock_c.h emits D1 ahead of D0, the cartridge's order (0x02111d40 then 0x02111d8c). The folded factory odr-uses the inline chain and materialises one homeless _ZN10dBgActor_cD2Ev, which the compiler-only policy deadstrips exactly as daDkk_c's does.",
+    "MEASURED: the empty inline destructor in include/game/actors/platform/pyramid_step.h emits D1 ahead of D0, the cartridge's order (0x02111d40 then 0x02111d8c). The folded factory odr-uses the inline chain and materialises one homeless _ZN10dBgActor_cD2Ev, which the compiler-only policy deadstrips exactly as daDkk_c's does.",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)"
   ],
   "sections": [
@@ -164,14 +164,14 @@
   ],
   "notes": [
     "Hand-curated from the nine legacy one-function sources: six C++ members, one C++ helper (src/func_ov025_02111dec.cpp), one C helper (src/func_ov025_02111e30.c) and the C factory (src/d_a_obj_dp_brock.c). tubuild create generated a starting point that was then rewritten by hand; see the file's own header comment.",
-    "RESOLVED tubuild create CONFLICT: the two helper shards declared Matrix4x3_FromRotationY as (void *, short) and (void *, int). The TU uses (void *m, int angleY), the signature of the symbol's definition in src/Matrix4x3_FromRotationY.c and the spelling src/runtime/actor/d_bg_actor.cpp uses. Bytes unchanged.",
-    "HEADER EDIT: include/daObjDpBrock_c.h now defines ~daObjDpBrock_c() in the class body, types the 0x374 tail as Matrix4x3 mClsnMat2 instead of a u8[0x30] marker, types mStateTimer as u16 (every access in the cartridge is ldrh or strh), and drops the flat C twin: no C file includes the header, and the C destructor shard its comment cited was already C++. No file outside this TU includes the header.",
+    "RESOLVED tubuild create CONFLICT: the two helper shards declared Matrix4x3_FromRotationY as (void *, short) and (void *, int). The TU uses (void *m, int angleY), the signature of the symbol's definition in src/Matrix4x3_FromRotationY.c and the spelling src/game/actor/terrain_actor.cpp uses. Bytes unchanged.",
+    "HEADER EDIT: include/game/actors/platform/pyramid_step.h now defines ~daObjDpBrock_c() in the class body, types the 0x374 tail as Matrix4x3 mClsnMat2 instead of a u8[0x30] marker, types mStateTimer as u16 (every access in the cartridge is ldrh or strh), and drops the flat C twin: no C file includes the header, and the C destructor shard its comment cited was already C++. No file outside this TU includes the header.",
     "SOURCE FORM: CleanupResources, Render, Behavior and InitResources are written against named members (mStepModel, mMeshCollider, mClsnMat2, mState, mStateTimer, mPosY, mVertSpeed) and real calls (dExtSimpleModel_c::LoadFile, dExtModel_c::SetFile, dBgW_Kc::LoadFile, dBgW::Disable, dBgW_KcMbg::Transform, SharedFilePtr::Release, dExtSimpleModel_c::Render). The legacy shards' raw offsets, the Render shard's stand-in Base and Derived structs and its local SharedFilePtr redefinition are gone. MEASURED: InitResources must read param1 & 3 before its three initialising stores; read inside the switch, 11 words differ.",
-    "The two helpers are daObjDpBrock_c members: UpdateStepClsnPosAndRot (0x02111dec, formerly func_ov025_02111dec) updates the collider matrix mClsnMat2 and UpdateStepModelPosAndRotY (0x02111e30, formerly func_ov025_02111e30) the own-model matrix. Both take the object in r0 and are only called with it. The names are coined after dBgActor_c::UpdateClsnPosAndRot and dBgActor_c::UpdateModelPosAndRotY; the ov025 symbols.txt rows are renamed in place and the bytes and relocations are unchanged. Nothing calls the old C names, and include/decl_common.h no longer declares them.",
+    "The two helpers are daObjDpBrock_c members: UpdateStepClsnPosAndRot (0x02111dec, formerly func_ov025_02111dec) updates the collider matrix mClsnMat2 and UpdateStepModelPosAndRotY (0x02111e30, formerly func_ov025_02111e30) the own-model matrix. Both take the object in r0 and are only called with it. The names are coined after dBgActor_c::UpdateClsnPosAndRot and dBgActor_c::UpdateModelPosAndRotY; the ov025 symbols.txt rows are renamed in place and the bytes and relocations are unchanged. Nothing calls the old C names, and include/game/game_decls.h no longer declares them.",
     "dBgW_KcMbg::SetFile and dBgActor_c::IsClsnInRange are plain member calls: their headers take the scale and range as Fix12i, a plain s32. The callback store is the member call dBgW::SetBeforeClsnCallback (formerly the free helper func_020393d4).",
-    "OPERATOR NEW: the class declares no operator new of its own. `new daObjDpBrock_c()` binds the inherited fBase_c::operator new(size_t), which include/fBase_c.h defines inline as the forward to _ZN7fBase_cnwEj; the object's undefined symbols are unchanged.",
-    "STYLE ORACLE: src/game/actors/d_a_dkk.cpp (same overlay, folded factory, inline destructor) and src/game/actors/d_a_dp_lift.cpp (same overlay, dBgActor_c leaf).",
-    "DECLARATION BASELINE: the five config/decl-agreement-baseline.json entries keyed to the retired src/_ZN14daObjDpBrock_c13InitResourcesEv.cpp are dropped, because the typed TU no longer carries those disagreements. Two are banked for this TU: it declares gDpBrockCollisionFile and gDpBrockModelFile as SharedFilePtr, which is what they are, against src/unnamed/ov025/__sinit_ov025_02112a44.c's int [] spelling. Same pair shape as src/game/actors/d_a_dp_lift.cpp and src/unnamed/ov025/__sinit_ov025_02112aac.c."
+    "OPERATOR NEW: the class declares no operator new of its own. `new daObjDpBrock_c()` binds the inherited fBase_c::operator new(size_t), which include/game/framework/process_root.h defines inline as the forward to _ZN7fBase_cnwEj; the object's undefined symbols are unchanged.",
+    "STYLE ORACLE: src/game/actors/enemy/grindel.cpp (same overlay, folded factory, inline destructor) and src/game/actors/platform/pyramid_lift.cpp (same overlay, dBgActor_c leaf).",
+    "DECLARATION BASELINE: the five config/decl-agreement-baseline.json entries keyed to the retired src/_ZN14daObjDpBrock_c13InitResourcesEv.cpp are dropped, because the typed TU no longer carries those disagreements. Two are banked for this TU: it declares gDpBrockCollisionFile and gDpBrockModelFile as SharedFilePtr, which is what they are, against src/unnamed/ov025/__sinit_ov025_02112a44.c's int [] spelling. Same pair shape as src/game/actors/platform/pyramid_lift.cpp and src/unnamed/ov025/__sinit_ov025_02112aac.c."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -440,7 +440,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_dp_brock.cpp",
+      "symbol": "__sinit_pyramid_step.cpp",
       "address": "0x02112a44",
       "size": "0x68",
       "binding": "STB_GLOBAL",
@@ -449,7 +449,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_dp_brock.cpp",
+      "symbol": ".p__sinit_pyramid_step.cpp",
       "address": "0x02112b20",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -458,13 +458,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_dp_brock.cpp",
+      "symbol": "__sinit_pyramid_step.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_dp_brock.cpp",
+      "symbol": ".p__sinit_pyramid_step.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -600,7 +600,7 @@
       "source": "0x02112b20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_dp_brock.cpp",
+      "symbol": "__sinit_pyramid_step.cpp",
       "addend": 0,
       "target_module": "ov025",
       "target_address": "0x02112a44"

@@ -1,8 +1,8 @@
 {
   "id": "arm9/Particle_Manager",
   "module": "arm9",
-  "source": "src/engine/particle/Particle_Manager.cpp",
-  "promoted_source": "src/engine/particle/Particle_Manager.cpp",
+  "source": "src/engine/particle/particle_pool.cpp",
+  "promoted_source": "src/engine/particle/particle_pool.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

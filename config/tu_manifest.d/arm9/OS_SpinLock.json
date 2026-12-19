@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_SpinLock",
   "module": "arm9",
-  "source": "src/engine/os/OS_SpinLock.c",
-  "promoted_source": "src/engine/os/OS_SpinLock.c",
+  "source": "src/lib/nitro/os/os_spin_locks.c",
+  "promoted_source": "src/lib/nitro/os/os_spin_locks.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -175,7 +175,7 @@
     "Hand-assembled, following arm9/MI_Memory and arm9/OS_Interrupt: tu_map cannot segment arm9/main.",
     "Every symbol was renamed from its func_ name to the SDK name in this change (symbols/actor_renames.tsv records the evidence).",
     "Text-only: OS_InitLock's once-flag (pret's static isInitialized) stays the extern sIsLockInitialized. The file claims no data.",
-    "OS_SpinWait (src/OS_SpinWait.c, os_system.c) and MI_SwapWord (src/MI_SwapWord.c, mi_swap.c) belong to other SDK files and stay their own sources."
+    "OS_SpinWait (src/lib/nitro/os/os_busy_wait.c, os_system.c) and MI_SwapWord (src/lib/nitro/mi/mi_word_swap.c, mi_swap.c) belong to other SDK files and stay their own sources."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

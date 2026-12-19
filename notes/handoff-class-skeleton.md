@@ -86,15 +86,15 @@ implied:  sizeof(dBgCh) 16   dBgPi 40   dExtSimpleModel_c 80   dExtAnmModel_c 10
 
 Each is corroborated by two or three independent records; none conflicts.
 
-**Two confirmations that were not inputs.** `include/dBgCh.h`, hand-reconstructed from the
+**Two confirmations that were not inputs.** `include/engine/collision/terrain_query.h`, hand-reconstructed from the
 constructor's stores, says *"LAYOUT is 0x10 bytes"* -- 16, derived here from a different
-structure entirely. And `include/dBgCh_SphCrr.h`, a generated flat header, declares fields
+structure entirely. And `include/engine/collision/terrain_query_sphere.h`, a generated flat header, declares fields
 starting at `0x010` and `0x038`; the record puts dBgPi at 16 and dM3dGSph at 56, and
 16 + 40 = 56. **Both subobject boundaries land exactly on a field that generator already
 found**, knowing nothing about any of this.
 
 > **If you are matching `DetectClsn(SphereClsn&)`:** everything below `0x38` in
-> `include/dBgCh_SphCrr.h` belongs to a base, not to SphereClsn. The ROM says that class
+> `include/engine/collision/terrain_query_sphere.h` belongs to a base, not to SphereClsn. The ROM says that class
 > has three bases; `include/` models one. See `notes/rtti-reconciliation.md` §4.
 
 **Honest about the circularity.** Taking offsets from the ROM and checking they come back
@@ -128,7 +128,7 @@ run if it is violated. That invariant is what made both bugs findable.
 
 ### The correction that followed
 
-`include/daObjSwdoor_c.h` declared four fields read from twelve "own" methods. Nine of the
+`include/game/actors/object/switch_shutter.h` declared four fields read from twelve "own" methods. Nine of the
 twelve were the over-read tail. §8's attribution argument -- *a method can reach its own
 members and its ancestors', never a descendant's* -- only licenses a field if the method
 really is the class's, so **all four fields fell**: 3 own methods, 0 own fields. The header
@@ -195,4 +195,4 @@ are stale, and warns if any slot resolves to no symbol.
 `notes/rom-build.md`.
 
 No `include/`, `config/` or `src/` file is touched by any of this except the retraction of
-`include/daObjSwdoor_c.h`, which had zero consumers, so codegen cannot move.
+`include/game/actors/object/switch_shutter.h`, which had zero consumers, so codegen cannot move.

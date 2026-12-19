@@ -1,8 +1,8 @@
 {
   "id": "ov002/daBar_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_bar.cpp",
-  "promoted_source": "src/game/actors/d_a_bar.cpp",
+  "source": "src/game/actors/object/invisible_pole.cpp",
+  "promoted_source": "src/game/actors/object/invisible_pole.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

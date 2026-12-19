@@ -1,8 +1,8 @@
 {
   "id": "arm9/DGT_Hash2",
   "module": "arm9",
-  "source": "src/engine/dgt/DGT_Hash2.c",
-  "promoted_source": "src/engine/dgt/DGT_Hash2.c",
+  "source": "src/lib/nitro/dgt/digest_sha1.c",
+  "promoted_source": "src/lib/nitro/dgt/digest_sha1.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -30,42 +30,42 @@
       "symbol": "SHA1PadMessage",
       "address": "0x0205e280",
       "size": "0x154",
-      "legacy_source": "src/engine/dgt/DGT_Hash2.c",
+      "legacy_source": "src/lib/nitro/dgt/digest_sha1.c",
       "ordinal": 0
     },
     {
       "symbol": "SHA1ProcessMessageBlock",
       "address": "0x0205e3d4",
       "size": "0x310",
-      "legacy_source": "src/engine/dgt/DGT_Hash2.c",
+      "legacy_source": "src/lib/nitro/dgt/digest_sha1.c",
       "ordinal": 1
     },
     {
       "symbol": "SHA1Input",
       "address": "0x0205e6e4",
       "size": "0xfc",
-      "legacy_source": "src/engine/dgt/DGT_Hash2.c",
+      "legacy_source": "src/lib/nitro/dgt/digest_sha1.c",
       "ordinal": 2
     },
     {
       "symbol": "SHA1Result",
       "address": "0x0205e7e0",
       "size": "0xbc",
-      "legacy_source": "src/engine/dgt/DGT_Hash2.c",
+      "legacy_source": "src/lib/nitro/dgt/digest_sha1.c",
       "ordinal": 3
     },
     {
       "symbol": "SHA1Reset",
       "address": "0x0205e89c",
       "size": "0x68",
-      "legacy_source": "src/engine/dgt/DGT_Hash2.c",
+      "legacy_source": "src/lib/nitro/dgt/digest_sha1.c",
       "ordinal": 4
     },
     {
       "symbol": "DGT_SetOverlayTableMode",
       "address": "0x0205e904",
       "size": "0x18",
-      "legacy_source": "src/engine/dgt/DGT_Hash2.c",
+      "legacy_source": "src/lib/nitro/dgt/digest_sha1.c",
       "ordinal": 5
     }
   ],

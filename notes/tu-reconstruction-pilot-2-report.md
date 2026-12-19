@@ -10,7 +10,7 @@ found. This is that candidate.
 
 **Status update — the TU has since been promoted.** Everything below is the
 pilot's own record and is left as it was written. What has changed since: the
-reconstructed source now lives at `src/game/stages/LevelObjects.cpp`,
+reconstructed source now lives at `src/game/stage/stage_object_list.cpp`,
 `config/arm9/overlays/ov002/delinks.txt` carries one `complete` entry for it
 over `0x020fe190..0x020fea4c`, and the seventeen one-function sources are gone.
 The two vague-linkage Vector3 destructors §7 reports as unlicensed are now
@@ -226,7 +226,7 @@ function at `0x02037624..0x02037788`, with the empty stub also called from
 | no `#pragma opt_*` | **PASS.** No `#pragma` of any kind in any of the seventeen legacy sources or in the consolidated file. |
 | no unexpected `.bss`/`.data`/`.rodata` | **PASS.** Verified by section inventory (§4), not by inspection of sources. |
 | no by-value class-parameter exclusions | **PASS at the definitions.** One *callee*, `LoadMinimapChangeObject`, takes a by-value `Fix12<int>`; it stays hand-spelled as an `extern "C"` symbol exactly as the legacy file had it, so the exclusion never reaches a definition here. |
-| small header blast radius | **PASS, unusually so.** `tools/affected_src.py include/LVL_Overlay.h` returns exactly fifteen files, and all fifteen are inside this TU. No header was edited. |
+| small header blast radius | **PASS, unusually so.** `tools/affected_src.py include/game/stage/course_overlay.h` returns exactly fifteen files, and all fifteen are inside this TU. No header was edited. |
 | no active lock on the span | **PASS.** Nothing covers [ov002](../config/arm9/overlays/ov002/symbols.txt) `0x020fe190..0x020fea4c`. (The collision-chain conversion is what disqualified the `MeshCollider` alternative.) |
 
 ---
@@ -266,7 +266,7 @@ easy to get backwards:
 ```text
 compiled section order = ROM address order = reverse of SOURCE order
   =>  the ORIGINAL file's reading order = reverse of the ROM's addresses
-  =>  the original file read exactly the way src/game/stages/LevelObjects.cpp
+  =>  the original file read exactly the way src/game/stage/stage_object_list.cpp
       reads top-to-bottom
 ```
 
@@ -329,7 +329,7 @@ its ROM bytes with its resolution applied.
 ### 5.1 The destructor-free hypothesis: held for classes, **not** for value types
 
 The merged object emits `_ZN7Vector3D1Ev` and `_ZN8Vector3sD1Ev`, 4 bytes each,
-`STB_LOPROC`. `include/types.h` gives `Vector3` and `Vector3s` inline
+`STB_LOPROC`. `include/base_types.h` gives `Vector3` and `Vector3s` inline
 destructors, and the loaders build `Vector3`/`Vector3s` temporaries, so mwcc
 emits vague-linkage out-of-line copies.
 
@@ -437,19 +437,19 @@ to `ActorDerived::Spawn` — so the cast disappears. Byte-free.
 `LoadDoorObjects` was the outlier of the seventeen. It carried its own
 `Vector3`, `Vector3_16`, `DoorEntry`, **and a third private spelling of
 `class LVL_Overlay` with its own `ObjSubTable`** (`u8 b0; u8 count; DoorEntry
-*entries;`) — layout-compatible with `include/LVL_Overlay.h`'s but a separate
+*entries;`) — layout-compatible with `include/game/stage/course_overlay.h`'s but a separate
 type, and a globally-visible name that cannot survive in a real TU. Reconciled
 onto the shared header; `0xdc`/`0xdc`, MATCH. Its header comment also claimed a
 match under "mwccarm 1.2/sp2p3"; that is stale — `build_pin` pins it to
 `2004/b56` like every other file here, and it verifies there.
 
 `LoadStandardObjects` and `LoadSimpleObjects` each re-declared
-`struct Vector3_16` locally, shadowing `include/common.h`'s. Dropped; both MATCH.
+`struct Vector3_16` locally, shadowing `include/game/game_common.h`'s. Dropped; both MATCH.
 
 Two shadow declarations were **kept** deliberately, and neither is a duplicate of
 an existing type:
 
-* `DoorEntry` — `include/LVL_Overlay.h` has no record type for the door category
+* `DoorEntry` — `include/game/stage/course_overlay.h` has no record type for the door category
   yet. Its own banner says record types get added as their loader is migrated;
   adding one is an `include/` edit with a blast radius over the fifteen enrolled
   siblings, which this read-only pilot may not make.
@@ -603,7 +603,7 @@ order, no data, no vtable, and 8 bytes of surplus.
 * `git status src/ config/` reports only `config/tu_manifest.d/`. The seventeen
   legacy files are byte-identical to their committed state and still `complete`
   in [arm9/overlays/ov002/delinks.txt](../config/arm9/overlays/ov002/delinks.txt).
-* No file under `include/` was edited. `tools/affected_src.py include/LVL_Overlay.h`
+* No file under `include/` was edited. `tools/affected_src.py include/game/stage/course_overlay.h`
   lists exactly the fifteen loader files, all of which are inside this TU.
 * Nothing in the ROM-build path sees `src_tu/`: `grep -rn src_tu` over
   `enroll.py`, `eligible.py`, `rombuild.py`, `srcpath.py`, `progress.py` returns
@@ -635,7 +635,7 @@ efforts will need reconciling — a useful first test for it would be whether
 
 | Path | |
 | --- | --- |
-| [src/game/stages/LevelObjects.cpp](../src/game/stages/LevelObjects.cpp) | new — the shadow TU, not enrolled at the time; it lived under `src_tu/` until the promotion recorded at the top of this file |
+| [src/game/stage/stage_object_list.cpp](../src/game/stages/LevelObjects.cpp) | new — the shadow TU, not enrolled at the time; it lived under `src_tu/` until the promotion recorded at the top of this file |
 | [config/tu_manifest.d/](../config/tu_manifest.d/) | modified — one entry appended, [ov002](../config/arm9/overlays/ov002/symbols.txt)/`LevelObjects`, status `text-verified` |
 | [notes/tu-reconstruction-pilot-2-report.md](../notes/tu-reconstruction-pilot-2-report.md) | new — this file |
 

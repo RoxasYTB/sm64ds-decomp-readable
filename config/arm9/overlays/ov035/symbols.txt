@@ -26,10 +26,10 @@ sCtMecha04STextureAnimKeyTranslations kind:data(any) addr:0x02111c18
 sCtMecha04LTextureAnimKeyTranslations kind:data(any) addr:0x02111d84
 sTTC2DRotatorSpeeds kind:data(any) addr:0x02111ef0
 sCtMecha10StepTimers kind:data(any) addr:0x02111ef4
-__sinit_d_a_obj_ct_mecha10.cpp kind:function(arm,size=0xbc) addr:0x02111f04
-__sinit_d_a_obj_ct_mecha11.cpp kind:function(arm,size=0x68) addr:0x02111fc0
-.p__sinit_d_a_obj_ct_mecha10.cpp kind:data(word) addr:0x02112028
-.p__sinit_d_a_obj_ct_mecha11.cpp kind:data(word) addr:0x0211202c
+__sinit_clockwork_hand.cpp kind:function(arm,size=0xbc) addr:0x02111f04
+__sinit_clockwork_spinning_platform.cpp kind:function(arm,size=0x68) addr:0x02111fc0
+.p__sinit_clockwork_hand.cpp kind:data(word) addr:0x02112028
+.p__sinit_clockwork_spinning_platform.cpp kind:data(word) addr:0x0211202c
 sClockTowerMinimapScales kind:data(any) addr:0x02112040
 sClockTowerMinimapTiles kind:data(any) addr:0x02112044
 sClockTowerStarCamera kind:data(any) addr:0x02112048

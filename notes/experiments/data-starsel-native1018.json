@@ -525,7 +525,7 @@
       "disposition": "fixed",
       "id": "RCV2908-04",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "location": "src/minigame/mushroom_roulette.cpp and owned lifecycle handoff",
       "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
       "summary": "Source completion and ABI comments are accurate."
     },
@@ -573,7 +573,7 @@
       "disposition": "fixed",
       "id": "RCV-SHADOW-01",
       "kind": "correctness",
-      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/game/game_decls.h",
       "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
       "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
     },
@@ -632,7 +632,7 @@
     {
       "id": "STARSEL-NATIVE-DATA-01",
       "kind": "reconstruction",
-      "location": "src/game/stages/d_s_star_sel_methods.cpp; config/arm9/overlays/ov003/delinks.txt",
+      "location": "src/game/scene/star_select_scene.cpp; config/arm9/overlays/ov003/delinks.txt",
       "summary": "The native tables, profile and metadata previously used ROM fallback.",
       "disposition": "fixed",
       "reason": "Enroll the complete 180-byte range from one compiler object: 12 objects, 174 payload bytes, six natural alignment bytes and 23 explicit relocation licenses. Actual-provider and full-ROM results are recorded separately; private raw equality alone is not production acceptance."
@@ -648,7 +648,7 @@
     {
       "id": "STARSEL-FACTORY-TYPE-01",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_star_sel_methods.cpp dScStarSel_c_classInit",
+      "location": "src/game/scene/star_select_scene.cpp dScStarSel_c_classInit",
       "summary": "The scene factory returned an untyped pointer.",
       "disposition": "fixed",
       "reason": "It now returns dScStarSel_c* and initializes BaseSpawnInfo<dScStarSel_c> without a function-pointer cast. There are no other source declarations or direct callers; all emitted factory bytes and destinations remain unchanged."
@@ -656,7 +656,7 @@
     {
       "id": "STARSEL-ORDER-PADDING-01",
       "kind": "provenance",
-      "location": "src/game/stages/d_s_star_sel_methods.cpp sStarSelectCharacterOrder",
+      "location": "src/game/scene/star_select_scene.cpp sStarSelectCharacterOrder",
       "summary": "The preliminary four-byte array treated an alignment zero as a meaningful element.",
       "disposition": "fixed",
       "reason": "The inverse loop visits three entries and mode 4 bounds the cursor to 0..2. A native three-byte array plus natural alignment reproduces the same four-byte physical slot. This supported reconstruction does not uniquely establish the original declaration."
@@ -664,7 +664,7 @@
     {
       "id": "STARSEL-LOCAL-NAMES-01",
       "kind": "readability",
-      "location": "src/game/stages/d_s_star_sel_methods.cpp; config/arm9/overlays/ov003/symbols.txt",
+      "location": "src/game/scene/star_select_scene.cpp; config/arm9/overlays/ov003/symbols.txt",
       "summary": "Two table roles had only numeric address labels despite direct consumer evidence.",
       "disposition": "fixed",
       "reason": "sStarSelectCharacterOrder and sStarSelectDecimalDivisors describe the three-entry inverse mapping and the divisors 100,10,1. All references are inside this TU; exact relocation normalization preserves the 25 prior definitions. These are inferred role names, not recovered originals."
@@ -672,7 +672,7 @@
     {
       "id": "STARSEL-MANIFEST-RATIONALE-01",
       "kind": "provenance",
-      "location": "config/tu_manifest.d/ov003/dScStarSel_c.json; src/game/stages/d_s_star_sel_methods.cpp",
+      "location": "config/tu_manifest.d/ov003/dScStarSel_c.json; src/game/scene/star_select_scene.cpp",
       "summary": "Inherited descriptions assumed only the old partial text span was owned.",
       "disposition": "fixed",
       "reason": "Current comments identify native data ownership. Ancestor typeinfo deadstrip reasons now identify their ARM9 homes outside this overlay TU instead of claiming the former partial text span is the only licensed range. Actual ancestor policies are unchanged."
@@ -680,7 +680,7 @@
     {
       "id": "STARSEL-BOUNDS-01",
       "kind": "reconstruction",
-      "location": "src/game/stages/d_s_star_sel_methods.cpp stepped icon tables",
+      "location": "src/game/scene/star_select_scene.cpp stepped icon tables",
       "summary": "Unused slots leave original stepped-table declaration bounds uncertain.",
       "disposition": "deferred",
       "reason": "The observed index uses three four-slot strides. Current loops read indices 0,4,5,8,9,10; the remaining zero slots cannot establish one unique original declared length or padding interpretation. The physical 12-byte and 24-byte contributions remain fully checked.",
@@ -690,7 +690,7 @@
     {
       "id": "STARSEL-CAMERA-HEADER-01",
       "kind": "reconstruction",
-      "location": "include/decl_common.h; ov003:020b132c..020b1350",
+      "location": "include/game/game_decls.h; ov003:020b132c..020b1350",
       "summary": "Three camera-vector constants remain supplied by ROM.",
       "disposition": "deferred",
       "reason": "The shared header declares their addresses as void* and is actively reserved by jump-contract-repair-0918. Native vector definitions need a coordinated declaration correction and affected-consumer proof; no aliases or forced raw storage bypass the resource constraint.",
@@ -700,7 +700,7 @@
     {
       "id": "STARSEL-SHARED-NAMES-01",
       "kind": "reconstruction",
-      "location": "include/decl_common.h; Star Select shared-header-backed tables",
+      "location": "include/game/game_decls.h; Star Select shared-header-backed tables",
       "summary": "Six table labels remain numeric despite known palette and icon-layout roles.",
       "disposition": "deferred",
       "reason": "Definitions agree with their existing shared-header types and comments record observed roles. Renaming those declarations requires the same unavailable shared-header reservation; this PR does not claim naming completion.",
@@ -710,7 +710,7 @@
     {
       "id": "STARSEL-PARTIAL-CLASS-01",
       "kind": "reconstruction",
-      "location": "src/game/stages/d_s_star_sel_methods.cpp; include/dScStarSel_c.h",
+      "location": "src/game/scene/star_select_scene.cpp; include/game/scene/star_select_scene.h",
       "summary": "Opaque object views, ABI bridges and hand-built factory construction remain partial reconstruction.",
       "disposition": "deferred",
       "reason": "The data continuation preserves current function bytes and interfaces; it does not establish complete class reconstruction or one original TU arrangement.",
@@ -746,7 +746,7 @@
         " M config/arm9/overlays/ov003/delinks.txt",
         " M config/arm9/overlays/ov003/symbols.txt",
         " M config/tu_manifest.d/ov003/dScStarSel_c.json",
-        " M src/game/stages/d_s_star_sel_methods.cpp",
+        " M src/game/scene/star_select_scene.cpp",
         "?? notes/agents/data-starsel-native1018.md",
         "?? notes/experiments/data-starsel-native1018.json"
       ]

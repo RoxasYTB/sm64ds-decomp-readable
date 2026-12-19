@@ -10,7 +10,7 @@ is not. The next owner independently reviews and verifies this exact commit.
 
 ## Native storage and evidence
 
-The complete delinks for `src/game/stages/d_s_entry.cpp` now retain four ov075
+The complete delinks for `src/game/scene/versus_entry_scene.cpp` now retain four ov075
 data slices totaling 276 bytes: 271 native object bytes and five natural internal
 alignment bytes. The default build compiles the intact source object and routes
 its native sections; the enrolled ranges are not filled from the cartridge.

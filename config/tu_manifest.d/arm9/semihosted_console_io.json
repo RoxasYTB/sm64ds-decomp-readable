@@ -1,8 +1,8 @@
 {
   "id": "arm9/semihosted_console_io",
   "module": "arm9",
-  "source": "src/lib/runtime/semihosted_console_io.c",
-  "promoted_source": "src/lib/runtime/semihosted_console_io.c",
+  "source": "src/lib/runtime/debug_console_io.c",
+  "promoted_source": "src/lib/runtime/debug_console_io.c",
   "status": "promoted",
   "production_mode": "text-only",
   "boundary_confidence": "high",

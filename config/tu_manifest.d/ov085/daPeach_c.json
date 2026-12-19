@@ -1,8 +1,8 @@
 {
   "id": "ov085/daPeach_c",
   "module": "ov085",
-  "source": "src/game/actors/d_a_peach.cpp",
-  "promoted_source": "src/game/actors/d_a_peach.cpp",
+  "source": "src/game/actors/npc/princess_peach.cpp",
+  "promoted_source": "src/game/actors/npc/princess_peach.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -459,11 +459,11 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold func_ov085_02129f8c and the one that held _ZN9daPeach_c10InitState3Ev; kept the first, the other is commented out for review -- RESOLVED: reconciled to one spelling, `void *_ZN8dActor_c10FindWithIDEj(unsigned int id);`, which is the kept-first one modulo the parameter name. InitState3 writes the result into a char* local and func_ov085_02129f8c into a void*; both byte-match. No alternate declaration survives.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c9StartTalkER7fBase_cb' differs between the legacy file that used to hold _ZN9daPeach_c6State3Ev and the one that held _ZN9daPeach_c10InitState3Ev; kept the first, the other is commented out for review -- RESOLVED: reconciled to one spelling, `int _ZN7daPly_c9StartTalkER7fBase_cb(void *self, void *ab, int b);`. State3 passes 1 and InitState3 passes false; the bool converts and both byte-match. No alternate declaration survives.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold _ZN9daPeach_c6State0Ev and the one that held _ZN9daPeach_c6State4Ev; kept the first, the other is commented out for review -- RESOLVED: reconciled to one spelling for the whole TU, `int _ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj(char *self, void *bca, int frame, int speed, unsigned int flags);`, in the TU-wide extern \"C\" block. All five callers -- State0, State1, State4, InitState1 and InitState2 -- pass `this + 0xd4` and a table entry, and all five byte-match under it, so no alternate declaration and no commented-out marker survives in src_tu/actors/d_a_peach.cpp.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021304f4' differs between the legacy file that used to hold _ZN9daPeach_c16CleanupResourcesEv and the one that held _ZN9daPeach_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: reconciled to include/decl_common.h's own spelling, `extern char data_ov085_021304f4;`, so this TU adds no new reading of that symbol. Both readers -- CleanupResources, which takes its address as a SharedFilePtr*, and InitResources, which hands the same address to dExtSimpleModel_c::LoadFile -- byte-match under it. No alternate declaration survives.",
-    "Reconciliation not covered by a generated warning: the two contradictory declarations of sPeachAnimationFiles that create emitted (SharedFilePtr *[] and void *[]) were replaced by include/decl_common.h's own `extern int sPeachAnimationFiles[];`, with the SharedFilePtr* cast moved to CleanupResources' use site. The tree's declaration plurality for that symbol is therefore unchanged, and both readers byte-match.",
-    "daPeach_c declares its destructor inside the class body, so mwccarm emits D1 at 0x02129d18 and D0 at 0x02129d60 from PeachDemandCompleteDtor (a destructor call) and PeachDemandDeletingDtor (a delete-expression). Those two functions are non-static: a static demand leaves a size-0 STB_LOCAL after its section is dropped, and promotion refuses that. Nothing references them, so the link removes the symbols. They are not in the ROM. include/daPeach_c.h is unchanged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021304f4' differs between the legacy file that used to hold _ZN9daPeach_c16CleanupResourcesEv and the one that held _ZN9daPeach_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: reconciled to include/game/game_decls.h's own spelling, `extern char data_ov085_021304f4;`, so this TU adds no new reading of that symbol. Both readers -- CleanupResources, which takes its address as a SharedFilePtr*, and InitResources, which hands the same address to dExtSimpleModel_c::LoadFile -- byte-match under it. No alternate declaration survives.",
+    "Reconciliation not covered by a generated warning: the two contradictory declarations of sPeachAnimationFiles that create emitted (SharedFilePtr *[] and void *[]) were replaced by include/game/game_decls.h's own `extern int sPeachAnimationFiles[];`, with the SharedFilePtr* cast moved to CleanupResources' use site. The tree's declaration plurality for that symbol is therefore unchanged, and both readers byte-match.",
+    "daPeach_c declares its destructor inside the class body, so mwccarm emits D1 at 0x02129d18 and D0 at 0x02129d60 from PeachDemandCompleteDtor (a destructor call) and PeachDemandDeletingDtor (a delete-expression). Those two functions are non-static: a static demand leaves a size-0 STB_LOCAL after its section is dropped, and promotion refuses that. Nothing references them, so the link removes the symbols. They are not in the ROM. include/game/actors/npc/princess_peach.h is unchanged.",
     "func_ov085_02129f8c used to call a file-static normalize, and that call is the only relocated word besides FindWithID. The cartridge has cmp r0, #0 at +0x40 (e3500000), not a BL. Returning through both arms of `if (r == 0) goto done` keeps the compare and the 0x50-byte body. tubuild verify is 25/25 MATCH, and that word is the compare in the object. The promoted delink is one complete span, so dsd no longer serves this function from ROM bytes.",
-    "Static initializer folded: the model and seven animation handles (ids 0x3f0..0x3f9) and the five {init, behavior} state records are real definitions in d_a_peach.cpp, replacing the handwritten src/unnamed/ov085/__sinit_ov085_0212f3a0.cpp. mwcc emits __sinit_d_a_peach.cpp (0x24c), its .ctor word, the ten PMF literals and the registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov085 .init, .ctor and .bss run in .text TU order; d_a_peach follows d_a_kinopio in .text, this initializer follows kinopio's, its .ctor word 0x0212fdf4 sits between kinopio's and d_a_mip's, its .bss 0x021304bc..0x021305ac runs from kinopio's end to mip's start, and the literals name only this TU's state handlers. The same change licenses the TU's whole .data run 0x0212ff34..0x0213003c (PMF literals, _ZTS/_ZTI, the new typed g_profile_PEACH_PRINCESS and the vtable, whose 0x84-byte storage starts at 0x0212ffb8, two words ahead of the configured address point) and makes the TU intact-object.",
+    "Static initializer folded: the model and seven animation handles (ids 0x3f0..0x3f9) and the five {init, behavior} state records are real definitions in d_a_peach.cpp, replacing the handwritten src/unnamed/ov085/__sinit_ov085_0212f3a0.cpp. mwcc emits __sinit_princess_peach.cpp (0x24c), its .ctor word, the ten PMF literals and the registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov085 .init, .ctor and .bss run in .text TU order; d_a_peach follows d_a_kinopio in .text, this initializer follows kinopio's, its .ctor word 0x0212fdf4 sits between kinopio's and d_a_mip's, its .bss 0x021304bc..0x021305ac runs from kinopio's end to mip's start, and the literals name only this TU's state handlers. The same change licenses the TU's whole .data run 0x0212ff34..0x0213003c (PMF literals, _ZTS/_ZTI, the new typed g_profile_PEACH_PRINCESS and the vtable, whose 0x84-byte storage starts at 0x0212ffb8, two words ahead of the configured address point) and makes the TU intact-object.",
     "Actor cleanup b17: func_ov085_02129f8c became the member daPeach_c::IsTouchingPlayer; math/CalcLib.h and math/MtxStack.h replace local stubs (byte-identical; @NNN re-keyed).",
     "Collision property member calls replace local helper declarations. Reconciled 18 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (67 sections, 192 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
@@ -864,7 +864,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_peach.cpp",
+      "symbol": "__sinit_princess_peach.cpp",
       "address": "0x0212f3a0",
       "size": "0x24c",
       "binding": "STB_GLOBAL",
@@ -873,7 +873,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_peach.cpp",
+      "symbol": ".p__sinit_princess_peach.cpp",
       "address": "0x0212fdf4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -974,13 +974,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_peach.cpp",
+      "symbol": "__sinit_princess_peach.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_peach.cpp",
+      "symbol": ".p__sinit_princess_peach.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1620,7 +1620,7 @@
       "source": "0x0212fdf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_peach.cpp",
+      "symbol": "__sinit_princess_peach.cpp",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0212f3a0"

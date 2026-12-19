@@ -13,10 +13,10 @@ and again after each raw-offset collapse.
 
 ---
 
-## daObjSwitch_c (`include/daObjSwitch_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x354)
+## daObjSwitch_c (`include/game/actors/object/star_switch.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x354)
 
 Current evidence: the twenty-four-function production TU
-[`src/game/actors/d_a_obj_switch.cpp`](../src/game/actors/d_a_obj_switch.cpp) (which now
+[`src/game/actors/object/star_switch.cpp`](../src/game/actors/d_a_obj_switch.cpp) (which now
 also holds the STAR_SWITCH and HANSWITCH factories) and its genuine
 class header. The names describe observed use; retail RTTI
 supplies the class identity, not the English field names. The original
@@ -58,12 +58,12 @@ recorded in the [integration evidence](experiments/pr2874-integration-0920.json)
 
 ---
 
-## daObjBlockS_c (`include/daObjBlockS_c.h`, [ov098](../config/arm9/overlays/ov098/symbols.txt), size 0x608)
+## daObjBlockS_c (`include/game/actors/object/crate.h`, [ov098](../config/arm9/overlays/ov098/symbols.txt), size 0x608)
 
 Formerly the coined `Crate`. Bodies read: `InitResources`, `Behavior`, `Render`,
 `CleanupResources`, `OnTurnIntoEgg`, `OnYoshiTryEat`, `OnGroundPounded`, `Kill` and
 `SetState` (formerly the free `Crate_SetState`; then per-function files, now together in
-`src/game/actors/d_a_obj_block_s.cpp`).
+`src/game/actors/object/crate.cpp`).
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Formerly the coined `Crate`. Bodies read: `InitResources`, `Behavior`, `Render`,
 
 In the `#else` C twin only, three offsets that are `dActor_c`'s and are already named
 on the C++ side of the very same header were repointed to those names — the same
-correction `include/daBttBk_c.h` (then `CrazedCrate.h`) documents having made: `0x09c` → `mVertAccel`
+correction `include/game/actors/object/crazed_crate.h` (then `CrazedCrate.h`) documents having made: `0x09c` → `mVertAccel`
 (`InitResources` writes `-0x2000`), `0x0a0` → `mTerminalVelocity` (`-0x3c000`),
 `0x0b0` → `mFlags`.
 
@@ -89,7 +89,7 @@ Four more C-twin offsets are interior fields of members the C++ side already nam
 exactly those six through the C++ member spellings. They are now
 `mdCcAcPos_c1_posX/Y/Z` and `mdCcAcPos_c2_posX/Y/Z`.
 
-Left `unk_`: nothing in this class's own span. `include/daObjBlockS_c.h`'s `pad_` runs are
+Left `unk_`: nothing in this class's own span. `include/game/actors/object/crate.h`'s `pad_` runs are
 unevidenced and stay padding.
 
 Raw-offset collapses, each re-verified byte-exact:
@@ -112,11 +112,11 @@ polymorphic class's member-pointer call compiles differently. It does not: under
 
 ---
 
-## daDgr_c (`include/daDgr_c.h`, [ov025](../config/arm9/overlays/ov025/symbols.txt), size 0x334)
+## daDgr_c (`include/game/actors/enemy/spindel.h`, [ov025](../config/arm9/overlays/ov025/symbols.txt), size 0x334)
 
 Spindel (actor 163 DONGURU): a roller that turns about X and translates along Z.
 All ten bodies now live in one translation unit,
-[src/game/actors/d_a_dgr.cpp](../src/game/actors/d_a_dgr.cpp) — `InitResources`, `Behavior`,
+[src/game/actors/enemy/spindel.cpp](../src/game/actors/d_a_dgr.cpp) — `InitResources`, `Behavior`,
 `Render`, `CleanupResources`, the `D1`/`D0` destructor pair, the three
 `func_ov025_*` helpers, and the factory `daDgr_c_classInit`. They were separate
 one-function files when the offsets below were read, which is why the paragraphs
@@ -133,18 +133,18 @@ further down still describe them one at a time.
 | 0x330 | `mDustParticle2` | identical shape, placed 100 units the other way. The two ends of the platform. |
 
 In the `#else` C twin only, eight offsets that are `dActor_c`'s and are already named
-in `include/dActor_c.h` at exactly those offsets were repointed to those names:
+in `include/game/actor/game_actor.h` at exactly those offsets were repointed to those names:
 `0x074` → `mCamSpacePosX` (the twin already named `mCamSpacePosY/Z` right after it),
 `0x098` → `mHorzSpeed`, `0x09c` → `mVertAccel`, `0x0a0` → `mTerminalVelocity`,
 `0x0a8` → `mVertSpeed`, `0x0b0` → `mFlags`, `0x0b4` → `mClipOffsetY`,
 `0x0b8` → `mClipRadius`.
 
 Left `unk_`: `0x31c` / `0x31d` in the C twin — those are `dBgActor_c`'s own two
-trailing bytes and are `unk_` in `include/dBgActor_c.h` too, which this pass does not
+trailing bytes and are `unk_` in `include/game/actor/terrain_actor.h` too, which this pass does not
 own.
 
 `daDgr_c::InitResources` (then a file of its own, now ordinal 8 of
-[src/game/actors/d_a_dgr.cpp](../src/game/actors/d_a_dgr.cpp)) was an `extern "C"` free function
+[src/game/actors/enemy/spindel.cpp](../src/game/actors/d_a_dgr.cpp)) was an `extern "C"` free function
 over a raw `char *`, with four local one-word shadow structs (`dExtSimpleModel_c`, `dExtModel_c`, `dBgW_Kc`,
 `dBgW_KcMbg`) and every field reached by literal offset — `*(int *)(c + 0x320) =
 *(int *)(c + 0x60);`. It is now a real `s32 daDgr_c::InitResources()` over the shared
@@ -156,14 +156,14 @@ was measured instead.
 
 ---
 
-## daObjTatefuda_c (`include/daObjTatefuda_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x5a4)
+## daObjTatefuda_c (`include/game/actors/object/sign_post.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x5a4)
 
-Bodies read: `src/game/actors/d_a_obj_tatefuda.cpp`,
-`src/game/actors/d_a_obj_tatefuda.cpp`, `src/game/actors/d_a_obj_tatefuda.cpp`,
-`src/game/actors/d_a_obj_tatefuda.cpp`, `src/game/actors/d_a_obj_tatefuda.cpp`,
-`src/game/actors/d_a_obj_tatefuda.cpp`,
-`src/game/actors/d_a_obj_tatefuda.cpp`,
-`src/game/actors/d_a_obj_tatefuda.cpp`.
+Bodies read: `src/game/actors/object/sign_post.cpp`,
+`src/game/actors/object/sign_post.cpp`, `src/game/actors/object/sign_post.cpp`,
+`src/game/actors/object/sign_post.cpp`, `src/game/actors/object/sign_post.cpp`,
+`src/game/actors/object/sign_post.cpp`,
+`src/game/actors/object/sign_post.cpp`,
+`src/game/actors/object/sign_post.cpp`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -183,11 +183,11 @@ Bodies read: `src/game/actors/d_a_obj_tatefuda.cpp`,
 In the `#else` C twin only: `0x09c` → `mVertAccel` and `0x0a0` →
 `mTerminalVelocity` (`InitResources` writes `-0x2000` / `-0x3c000` to them through the
 inherited names), `0x0b0` → `mFlags`, and the `u8` marker at `0x2ec` → `mClsnMat`,
-which is what `include/dBgActor_c.h` calls that offset and what `InitResources` passes
+which is what `include/game/actor/terrain_actor.h` calls that offset and what `InitResources` passes
 to `dBgW_KcMbg::SetFile`. The marker stays `u8`, the idiom the twin already uses for
 `mdCcAc_c` and `mShadowModel`.
 
-`src/game/actors/d_a_obj_tatefuda.cpp` was an `extern "C"` free function over a raw
+`src/game/actors/object/sign_post.cpp` was an `extern "C"` free function over a raw
 `char *c` with 30 literal offsets and a local one-word `Vector3`; it is now a real
 `int daObjTatefuda_c::Behavior()`. That conversion is what turned 0x354, 0x380, 0x584, 0x588
 and 0x58c from padding into evidenced fields. It needed one declaration added to the
@@ -203,7 +203,7 @@ which is now just `mWithMeshClsn.StartDetectingWater()`.
 
 ---
 
-## daPgDfdr_c (`include/daPgDfdr_c.h`, [ov027](../config/arm9/overlays/ov027/symbols.txt), size 0x3dc)
+## daPgDfdr_c (`include/game/actors/npc/bridge_penguin.h`, [ov027](../config/arm9/overlays/ov027/symbols.txt), size 0x3dc)
 
 Only two of this class's own six trailing fields are named. The other four are
 described in the header from a read of the un-decompiled `func_ov027_*` state
@@ -212,33 +212,33 @@ so they stay `unk_`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x3cc | `mStateTable` | `func_ov027_02111d70` writes `&data_ov027_02113ce4[idx]` into it and `func_ov027_02111d38` / `func_ov027_02111cfc` read `*(p)` and `*(p + 1)` as function pointers and call them through `this`. All three are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. Left a raw `void *` — the callee's exact function-pointer type is not proven. |
-| 0x3d8 | `mTimer` | `func_ov027_02111ca8` sets `0x14`; `func_ov027_02111c48` runs it down through `DecIfAbove0_Byte`. Both are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. |
+| 0x3cc | `mStateTable` | `func_ov027_02111d70` writes `&data_ov027_02113ce4[idx]` into it and `func_ov027_02111d38` / `func_ov027_02111cfc` read `*(p)` and `*(p + 1)` as function pointers and call them through `this`. All three are members of [src/game/actors/npc/bridge_penguin.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. Left a raw `void *` — the callee's exact function-pointer type is not proven. |
+| 0x3d8 | `mTimer` | `func_ov027_02111ca8` sets `0x14`; `func_ov027_02111c48` runs it down through `DecIfAbove0_Byte`. Both are members of [src/game/actors/npc/bridge_penguin.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. |
 
 Left `unk_`: `0x3d0` (set to 0 or 1, no reader identified), `0x3d4` (an index into
 `data_ov027_02113a1c` keyed by `0x3d9`), `0x3d9` (0..9, reset above 9). In the C twin,
 `0x31c` / `0x31d` are `dBgActor_c`'s and stay `unk_` there too.
 
 In the `#else` C twin only, eight `dActor_c` offsets already named at exactly those
-offsets in `include/dActor_c.h` were repointed to those names: `mCamSpacePosX`,
+offsets in `include/game/actor/game_actor.h` were repointed to those names: `mCamSpacePosX`,
 `mHorzSpeed`, `mVertAccel`, `mTerminalVelocity`, `mVertSpeed`, `mFlags`,
 `mClipOffsetY`, `mClipRadius`.
 
 `daPgDfdr_c::InitResources` and `daPgDfdr_c::Behavior` — then two separate
-one-function shards, now both members of `src/game/actors/d_a_pg_dfdr.cpp` — were
+one-function shards, now both members of `src/game/actors/npc/bridge_penguin.cpp` — were
 `extern "C"` free functions over a raw
 `char *`; both are real methods now, byte-exact. The header already declared both
 virtual, so `tools/eligible.py` is unchanged by this. The conversion made one thing
 readable that the offsets hid: `Behavior`'s two `Animation::Advance` calls are the
 same call on two different sub-objects — `this + 0x370` is the **Animation base of
-mModelAnim** (0x320 + 0x50, the multiple-inheritance offset `include/dExtAnmModel_c.h`
+mModelAnim** (0x320 + 0x50, the multiple-inheritance offset `include/engine/model/model_animated.h`
 documents) and `this + 0x384` is `mTextureSequence`, whose `Animation` base is at
 offset 0. Both are spelled `static_cast<Animation *>(&member)` now.
 `Render`'s `this + 0x328` was `mModelAnim.data`, `dExtSimpleModel_c`'s own `ModelComponents`.
 
 ---
 
-## daIwante_c (`include/daIwante_c.h`, [ov066](../config/arm9/overlays/ov066/symbols.txt), size 0x874)
+## daIwante_c (`include/game/actors/boss/eyerok.h`, [ov066](../config/arm9/overlays/ov066/symbols.txt), size 0x874)
 
 The largest recovery in this pass: reading `InitResources` and `Behavior` as named
 members turned **every remaining `pad_` run in the class** into an evidenced field,
@@ -248,7 +248,7 @@ and the class now closes on 0x874 by field span instead of only by the factory's
 Bodies read: `src/_ZN10daIwante_c13InitResourcesEv.cpp`,
 `src/_ZN10daIwante_c16OnAimedAtWithEggEv.cpp`, `src/Eyerok_Spawn.cpp`, and `Behavior`,
 `Render` and `CleanupResources`, which used to be one file each and are now
-members of the promoted `src/game/actors/d_a_iwante.cpp`.
+members of the promoted `src/game/actors/boss/eyerok.cpp`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -266,7 +266,7 @@ members of the promoted `src/game/actors/d_a_iwante.cpp`.
 | 0x673 | `mStarTracked` | holds what that `dActor_c::TrackStar(this, mStarId, 2)` call returned. Was inside `pad_5cc[0xa8]`. |
 | 0x674 | `mMeshCollider2` | already evidenced as a second, class-owned `dBgW_KcMbg`; renamed off `unk_674` because `InitResources` gives it a KCL and enables it exactly the way `dBgActor_c` treats its own at 0x124. |
 | 0x83c | `mClsnMat2` | `InitResources` passes `this + 0x83c` as the `const Matrix4x3 &` argument of `dBgW_KcMbg::SetFile` on all three paths. `0x83c + 0x30 = 0x86c`. Was the front of the header's declared "unused tail". |
-| 0x86c | `mHandUniqueID1` | `InitResources` spawns actor `0xb0` param 1 and, if it succeeds, stores `*(s32 *)(spawned + 4)` here — and `+4` is `dActor_c::uniqueID` (`include/dActor_c.h`). |
+| 0x86c | `mHandUniqueID1` | `InitResources` spawns actor `0xb0` param 1 and, if it succeeds, stores `*(s32 *)(spawned + 4)` here — and `+4` is `dActor_c::uniqueID` (`include/game/actor/game_actor.h`). |
 | 0x870 | `mHandUniqueID2` | the same for param 2. `0x870 + 4 = 0x874`, the factory's literal. |
 
 In the `#else` C twin only: `unk_124` becomes `mMeshCollider` (`dBgActor_c`'s own name
@@ -288,7 +288,7 @@ re-verified. Two were rejected by the ROM and are documented in place:
 
 ---
 
-## daObjPushblock_c (`include/daObjPushblock_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x4f4)
+## daObjPushblock_c (`include/game/actors/object/push_block.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x4f4)
 
 Bodies read: `_ZN16daObjPushblock_c13InitResourcesEv`,
 `_ZN16daObjPushblock_c8BehaviorEv`, `_ZN16daObjPushblock_c6RenderEv`,
@@ -303,7 +303,7 @@ Bodies read: `_ZN16daObjPushblock_c13InitResourcesEv`,
 | 0x4f0 | `mLinkedActor` | `Behavior` treats it as an actor pointer: it reads `+0xc` (`dActor_c::actorID`) and compares against `0x149`, then writes `+0x5c/+0x60/+0x64` (that actor's position) with the block's own home position and clears the field. |
 
 In the `#else` C twin, eight offsets already named at exactly those offsets in
-`include/dActor_c.h` were repointed to those names — `mPosX/Y/Z`, `mAngleY`,
+`include/game/actor/game_actor.h` were repointed to those names — `mPosX/Y/Z`, `mAngleY`,
 `mPrevAngleY`, `mHorzSpeed`, `mVertAccel`, `mTerminalVelocity`. The file's own banner
 already asserted two of them (`mPrevAngleY 0x94, mHorzSpeed 0x98`) from a migration
 experiment. Six more were added to the twin out of the 0x438-byte pad the header
@@ -324,12 +324,12 @@ around it are free. The measurement is in a comment at the site.
 
 ---
 
-## daObjBC_Switch_c (`include/daObjBC_Switch_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x330)
+## daObjBC_Switch_c (`include/game/actors/object/blue_coin_switch.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x330)
 
 This header already carried a full prose account of every offset; the names below just
 make the code say what the prose said. Bodies read: the four per-function files under `src/` that the class carried at the
 time, one each for `InitResources`, `Behavior`, `Render` and `CleanupResources`. All four have since been folded into the single
-translation unit `src/game/actors/d_a_obj_bc_switch.cpp`, where the same bodies now live as
+translation unit `src/game/actors/object/blue_coin_switch.cpp`, where the same bodies now live as
 real member definitions.
 
 | Offset | Name | Evidence |
@@ -346,12 +346,12 @@ The rename carried into the shadow TU as well as `src/` — that file builds onl
 a `tuModules` profile, so a stale spelling there compiles nowhere and no normal gate
 would have caught it. `tools/check_src_tu_compiles.py` (72/72) and
 `tools/check_src_tu.py` were run after. The shadow TU has since been promoted into the
-production build as `src/game/actors/d_a_obj_bc_switch.cpp`, so it is no longer shadow: the
+production build as `src/game/actors/object/blue_coin_switch.cpp`, so it is no longer shadow: the
 same nine functions are now compiled and linked into the ROM from one file.
 
 ---
 
-## daObjBk_Dossunbar_c (`include/daObjBk_Dossunbar_c.h`, [ov015](../config/arm9/overlays/ov015/symbols.txt), size 0x338)
+## daObjBk_Dossunbar_c (`include/game/actors/platform/fortress_moving_bar.h`, [ov015](../config/arm9/overlays/ov015/symbols.txt), size 0x338)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -369,7 +369,7 @@ The `#else` C twin is gone. Every file that included this header was already a `
 never included it — so the twin compiled in no translation unit, and deleting it
 removed a second declaration of the same layout rather than any built code. Its six
 repointed `dActor_c` offsets (`mPosX/Y/Z` at 0x05c, `mPrevPosX/Y/Z` at 0x068) survive
-in `include/dActor_c.h`, which the C++ declaration inherits.
+in `include/game/actor/game_actor.h`, which the C++ declaration inherits.
 
 Raw-offset collapses in `InitResources` (the `*(int *)((char *)&member)` double
 indirection on `mVariant`, `actorID` and the three home-position stores) and in
@@ -377,7 +377,7 @@ indirection on `mVariant`, `actorID` and the three home-position stores) and in
 object is gone — the call goes through `&mModel`.
 
 The class then folded into the single translation unit
-`src/game/actors/d_a_obj_bk_dossunbar.cpp`: 25 functions over
+`src/game/actors/platform/fortress_moving_bar.cpp`: 25 functions over
 0x02111ba0..0x02112290, including both registry factories
 (`daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_L` and `..._S`), enrolled as one
 `complete` span in `config/arm9/overlays/ov015/delinks.txt`. The destructor is written
@@ -387,7 +387,7 @@ no `_ZTV`/`_ZTI`/`_ZTS` of its own and takes the vtable as an `extern` declarati
 
 ---
 
-## daObjCannonShutter_c (`include/daObjCannonShutter_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x330)
+## daObjCannonShutter_c (`include/game/actors/object/cannon_shutter.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x330)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -397,20 +397,20 @@ no `_ZTV`/`_ZTI`/`_ZTS` of its own and takes the vtable as an `extern` declarati
 | 0x32e | `mCannonOpen` | `InitResources` sets it from `IsCannonOpenInCurLevel()`. `Render` refuses to draw while it is set, and `Behavior` parks the hatch at its home position with the collider disabled. `Behavior` also walks every actor of id `0xe` and sets THEIR copy when this hatch finishes sliding — so it is the level-wide "the cannon is open" fact, not a per-hatch animation flag. |
 
 In the C twin, the `u8` marker at `0x2ec` became `mClsnMat`, the name
-`include/dBgActor_c.h` gives that offset and what `InitResources` passes to
+`include/game/actor/terrain_actor.h` gives that offset and what `InitResources` passes to
 `dBgW_KcMbg::SetFile`.
 
 The rename carried into the promoted translation unit
-`src/game/actors/d_a_obj_cannon_shutter.cpp` -- it lived under `src_tu/` as a shadow TU until
+`src/game/actors/object/cannon_shutter.cpp` -- it lived under `src_tu/` as a shadow TU until
 `config/arm9/overlays/ov002/delinks.txt` enrolled it as the production source -- along
 with the same raw-offset collapses: `Render`'s whole-object `struct Obj { char pad[0xd4]; Sub
 sub; }` shadow is gone in favour of `mModel.Render(0)`, and `InitResources` reaches
 `mModel`, `mMeshCollider` and `mClsnMat` by name.
 
 ---
-## daObjHatenaBlock_c (`include/daObjHatenaBlock_c.h`, [ov102](../config/arm9/overlays/ov102/symbols.txt), size 0x3f8)
+## daObjHatenaBlock_c (`include/game/actors/object/question_block.h`, [ov102](../config/arm9/overlays/ov102/symbols.txt), size 0x3f8)
 
-Bodies read: `src/game/actors/d_a_obj_hatena_block.cpp`, which now holds the whole
+Bodies read: `src/game/actors/object/question_block.cpp`, which now holds the whole
 translation unit. `InitResources`, `Behavior`, `Render`, `CleanupResources`,
 `OnGroundPounded`, `OnAttacked1`, `OnKicked`, `OnHitByMegaChar` and
 `OnHitFromUnderneath` were read there as one-function sources before the fold;
@@ -428,7 +428,7 @@ not re-derived from the folded source.
 | 0x3f3 | `mContentType` | `param1 & 0xff` with `0xff` read as 0; `InitResources` switches on it to pick what the block holds, and `CleanupResources` switches on it again to release the matching files. `1` is the star case, which is the only one that reads `mStarId`. |
 
 In the `#else` C twin, `0x0a0` was repointed to `mTerminalVelocity`, the name
-`include/dActor_c.h` gives that offset, and the twin gained `mShadowMat` and
+`include/game/actor/game_actor.h` gives that offset, and the twin gained `mShadowMat` and
 `mHitterParam` at the offsets above.
 
 Raw-offset collapses: `InitResources`'s shadow-matrix copy now spells both sides as
@@ -438,9 +438,9 @@ whole-object shadow casts are `&mModelAnim` and `&mModel`.
 
 ---
 
-## daObjBk_Kabe_c (`include/daObjBk_Kabe_c.h`, [ov079](../config/arm9/overlays/ov079/symbols.txt), size 0x324)
+## daObjBk_Kabe_c (`include/game/actors/object/fortress_wall.h`, [ov079](../config/arm9/overlays/ov079/symbols.txt), size 0x324)
 
-Bodies read: `src/game/actors/d_a_obj_bk_kabe.cpp`, which now holds the whole
+Bodies read: `src/game/actors/object/fortress_wall.cpp`, which now holds the whole
 translation unit. `InitResources`, `Behavior`, `Render`, `Kill`,
 `CleanupResources` and `OnHitByCannonBlastedChar` were read as one-function
 sources (then under the coined name `FortressWall`) before the fold, together
@@ -460,7 +460,7 @@ Two actors share this class: `FortressWallBreakable_Spawn` (actorID 0x30) and
 Nothing is left `unk_` in this class.
 
 In the `#else` C twin, six offsets already named at exactly those offsets in
-`include/dActor_c.h` were repointed to those names — `mPosX/Y/Z` (0x05c) and
+`include/game/actor/game_actor.h` were repointed to those names — `mPosX/Y/Z` (0x05c) and
 `mPrevPosX/Y/Z` (0x068) — and `dBgActor_c`'s `mClsnMat` (0x2ec) was split out of
 `pad_2ec` as a `u8` marker, the idiom the other twins in this family use.
 
@@ -483,25 +483,25 @@ mismatching, 106/106 exact) and `tools/check_src_tu_compiles.py` (72/72).
 
 ---
 
-## daObjHmBskt_c (`include/daObjHmBskt_c.h`, [ov030](../config/arm9/overlays/ov030/symbols.txt), size 0x4e0)
+## daObjHmBskt_c (`include/game/actors/object/ukiki_cage.h`, [ov030](../config/arm9/overlays/ov030/symbols.txt), size 0x4e0)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x4dc | `mStarActor` | `daObjHmBskt_c::InitResources` in `src/game/actors/d_a_obj_hm_bskt.cpp` stores what `dActor_c::Spawn(0xb2, (param1 & 0xf) or 0x50, ...)` returned; actor `0xb2` is the star (`src/_ZN8dActor_c19UntrackAndSpawnStarERajRK7Vector3h.cpp`). `daObjHmBskt_c::Behavior`, in the same TU, writes that actor's `+0x5c/+0x60/+0x64` — `dActor_c::mPosX/Y/Z` — from the cage's own position plus `0x3c000` in Y on every falling frame. Declared type left `s32`; the store is still a cast. |
+| 0x4dc | `mStarActor` | `daObjHmBskt_c::InitResources` in `src/game/actors/object/ukiki_cage.cpp` stores what `dActor_c::Spawn(0xb2, (param1 & 0xf) or 0x50, ...)` returned; actor `0xb2` is the star (`src/_ZN8dActor_c19UntrackAndSpawnStarERajRK7Vector3h.cpp`). `daObjHmBskt_c::Behavior`, in the same TU, writes that actor's `+0x5c/+0x60/+0x64` — `dActor_c::mPosX/Y/Z` — from the cage's own position plus `0x3c000` in Y on every falling frame. Declared type left `s32`; the store is still a cast. |
 
 In the `#else` C twin, ten offsets already named at exactly those offsets in
-`include/dActor_c.h` were repointed to those names: `mPosX/Y/Z` (0x05c),
+`include/game/actor/game_actor.h` were repointed to those names: `mPosX/Y/Z` (0x05c),
 `mScaleX/Y/Z` (0x080), `mAngleY` (0x08e), `mHorzSpeed`, `mVertAccel`,
 `mTerminalVelocity` (0x098..0x0a0) and `mAreaId` (0x0cc).
 
 ---
 
-## daObjHatenaSwitch_c (`include/daObjHatenaSwitch_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x724)
+## daObjHatenaSwitch_c (`include/game/actors/object/question_switch.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x724)
 
 Bodies read in the promoted class TU: `daObjHatenaSwitch_c::InitResources`,
 `daObjHatenaSwitch_c::Behavior`, `daObjHatenaSwitch_c::CleanupResources`, and
 `daObjHatenaSwitch_c::OnGroundPounded` in
-`src/game/actors/d_a_obj_hatena_switch.cpp`.
+`src/game/actors/object/question_switch.cpp`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -516,11 +516,11 @@ The promoted header derives from `dBgActor_c` directly and owns two complete
 
 ---
 
-## daObjEwbIce_c (`include/daObjEwbIce_c.h`, [ov073](../config/arm9/overlays/ov073/symbols.txt), size 0x33c)
+## daObjEwbIce_c (`include/game/actors/object/chilly_arena_ice.h`, [ov073](../config/arm9/overlays/ov073/symbols.txt), size 0x33c)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x320 | `mState` | `Behavior` ([src/game/actors/d_a_obj_ewb_ice.cpp](../src/game/actors/d_a_obj_ewb_ice.cpp)) reads the WORD here as a pointer, tests `*(p + 8)` and calls the pointer-to-member pair at `p + 8` through `this`. The same shape `daIwante_c`'s own 0x48c has. `InitResources` installs it through `func_ov073_021223a4(this, &data_ov073_021234b0)`. Declared type left `u8`. |
+| 0x320 | `mState` | `Behavior` ([src/game/actors/object/chilly_arena_ice.cpp](../src/game/actors/d_a_obj_ewb_ice.cpp)) reads the WORD here as a pointer, tests `*(p + 8)` and calls the pointer-to-member pair at `p + 8` through `this`. The same shape `daIwante_c`'s own 0x48c has. `InitResources` installs it through `func_ov073_021223a4(this, &data_ov073_021234b0)`. Declared type left `u8`. |
 | 0x32c | `mVariant` | `InitResources` sets `0`/`1`/`2` for actorID `0xaa`/`0xab`/`0xac` and then uses it as the row index into all three 0xc-stride ov073 tables — `data_ov073_021231bc` (model), `...1c0` (KCL), `...1c4` (CLPS). `CleanupResources` indexes the first two again to `Release()` them. Was inside `pad_321`. |
 | 0x32d | `mSpawnIndex` | `InitResources` copies the value of a per-variant global counter (`data_ov073_02123424` for `0xab`, `...3420` for `0xac`) and then increments that counter — a serial number among the arena pieces of this variant. Was inside `pad_321`. |
 
@@ -533,11 +533,11 @@ Raw-offset collapses, each re-verified byte-exact: the six
 
 ---
 
-## daKpa2Bg_c (`include/daKpa2Bg_c.h`, [ov060](../config/arm9/overlays/ov060/symbols.txt), size 0x570)
+## daKpa2Bg_c (`include/game/actors/boss/bowser_fire_sea_arena.h`, [ov060](../config/arm9/overlays/ov060/symbols.txt), size 0x570)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x31e | `mAngleXSpeed` | `daKpa2Bg_c::Behavior` (now in `src/game/actors/d_a_kpa2_bg.cpp`) adds it to `dActor_c::mAngleX` every frame and does nothing else with it. |
+| 0x31e | `mAngleXSpeed` | `daKpa2Bg_c::Behavior` (now in `src/game/actors/boss/bowser_fire_sea_arena.cpp`) adds it to `dActor_c::mAngleX` every frame and does nothing else with it. |
 | 0x320 | `mAngleYSpeed` | the same, into `mAngleY`. |
 | 0x322 | `mAngleZSpeed` | the same, into `mAngleZ`. |
 
@@ -554,7 +554,7 @@ In the C twin, `unk_08e` was repointed to `mAngleY`.
 
 ---
 
-## daObjCtMecha08_c (`include/daObjCtMecha08_c.h`, [ov065](../config/arm9/overlays/ov065/symbols.txt), size 0x330)
+## daObjCtMecha08_c (`include/game/actors/platform/clockwork_moving_cube.h`, [ov065](../config/arm9/overlays/ov065/symbols.txt), size 0x330)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -565,7 +565,7 @@ In the C twin, `0x0a0` becomes `mTerminalVelocity` and `0x0a8` becomes `mVertSpe
 
 ---
 
-## daObjSeesaw_c (`include/daObjSeesaw_c.h`, [ov095](../config/arm9/overlays/ov095/symbols.txt), size 0x328)
+## daObjSeesaw_c (`include/game/actors/platform/seesaw.h`, [ov095](../config/arm9/overlays/ov095/symbols.txt), size 0x328)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -581,7 +581,7 @@ sites across `InitResources` and `CleanupResources`, and `a[0x326] = 1;` in
 
 ---
 
-## daObjCtMecha10_c (`include/daObjCtMecha10_c.h`, [ov035](../config/arm9/overlays/ov035/symbols.txt), size 0x330)
+## daObjCtMecha10_c (`include/game/actors/platform/clockwork_hand.h`, [ov035](../config/arm9/overlays/ov035/symbols.txt), size 0x330)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -600,7 +600,7 @@ is three named member stores now.
 
 ---
 
-## daObjIceBlock_c (`include/daObjIceBlock_c.h`, [ov081](../config/arm9/overlays/ov081/symbols.txt), size 0x368)
+## daObjIceBlock_c (`include/game/actors/object/ice_block.h`, [ov081](../config/arm9/overlays/ov081/symbols.txt), size 0x368)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -610,14 +610,14 @@ is three named member stores now.
 | 0x364 | `mContainedActor` | `Behavior` loads the WORD as an actor pointer, reads `+0xc` (`dActor_c::actorID`) off it and compares against `0xb2` — the star — then clears that actor's `+0x49f`. `Kill`'s `func_ov081_02127be0` is the same handoff. |
 
 In the C twin, `0x340`/`0x344` were repointed to `mdCcAc_c_hitFlags` /
-`mdCcAc_c_otherOwner` — `0x320 + 0x20` and `+ 0x24`, which `include/dCc_c.h` names
+`mdCcAc_c_otherOwner` — `0x320 + 0x20` and `+ 0x24`, which `include/engine/collision/hitbox.h` names
 `hitFlags` and `otherOwner`. On the C++ side `Behavior`'s two
 `*(s32 *)((char *)&mdCcAc_c + 0x20)` reads are `mdCcAc_c.hitFlags` and
 `mdCcAc_c.otherOwner` now, re-verified byte-exact.
 
 ---
 
-## daObjRc_Tikuwa_c (`include/daObjRc_Tikuwa_c.h`, [ov036](../config/arm9/overlays/ov036/symbols.txt), size 0x4ec)
+## daObjRc_Tikuwa_c (`include/game/actors/platform/donut_block.h`, [ov036](../config/arm9/overlays/ov036/symbols.txt), size 0x4ec)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -628,7 +628,7 @@ In the C twin, `0x09c` becomes `mVertAccel`, `0x0a0` `mTerminalVelocity`,
 
 ---
 
-## daObjCtMecha05_c (`include/daObjCtMecha05_c.h`, [ov065](../config/arm9/overlays/ov065/symbols.txt), size 0x394)
+## daObjCtMecha05_c (`include/game/actors/platform/clockwork_moving_bar.h`, [ov065](../config/arm9/overlays/ov065/symbols.txt), size 0x394)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -641,11 +641,11 @@ In the C twin, `0x09c` becomes `mVertAccel`, `0x0a0` `mTerminalVelocity`,
 
 ---
 
-## daObjCtMecha03_c (`include/daObjCtMecha03_c.h`, [ov065](../config/arm9/overlays/ov065/symbols.txt), size 0x388)
+## daObjCtMecha03_c (`include/game/actors/platform/clockwork_pendulum.h`, [ov065](../config/arm9/overlays/ov065/symbols.txt), size 0x388)
 
 A pendulum, in four fields `Behavior` integrates. `InitResources` and
 `Behavior` are read from the promoted translation unit
-`src/game/actors/d_a_obj_ct_mecha03.cpp`, which absorbed the eight one-function
+`src/game/actors/platform/clockwork_pendulum.cpp`, which absorbed the eight one-function
 sources that used to hold them.
 
 | Offset | Name | Evidence |
@@ -659,7 +659,7 @@ sources that used to hold them.
 
 ---
 
-## daObjBk_Rotebar_c (`include/daObjBk_Rotebar_c.h`, [ov015](../config/arm9/overlays/ov015/symbols.txt), size 0x324)
+## daObjBk_Rotebar_c (`include/game/actors/platform/fortress_rotating_bridge.h`, [ov015](../config/arm9/overlays/ov015/symbols.txt), size 0x324)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -671,7 +671,7 @@ In the C twin, `0x074` becomes `mCamSpacePosX`, `0x08e` `mAngleY`, `0x094`
 
 ---
 
-## daObjDlPyramid_c (`include/daObjDlPyramid_c.h`, [ov024](../config/arm9/overlays/ov024/symbols.txt), size 0x3b8)
+## daObjDlPyramid_c (`include/game/actors/object/pyramid_top.h`, [ov024](../config/arm9/overlays/ov024/symbols.txt), size 0x3b8)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -682,7 +682,7 @@ In the C twin, `0x074` becomes `mCamSpacePosX`.
 
 ---
 
-## daObjBk_Botaosi_c (`include/daObjBk_Botaosi_c.h`, [ov015](../config/arm9/overlays/ov015/symbols.txt), size 0x39c)
+## daObjBk_Botaosi_c (`include/game/actors/object/knock_down_plank.h`, [ov015](../config/arm9/overlays/ov015/symbols.txt), size 0x39c)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -690,7 +690,7 @@ In the C twin, `0x074` becomes `mCamSpacePosX`.
 
 ---
 
-## daObjBlockL_c (`include/daObjBlockL_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x330)
+## daObjBlockL_c (`include/game/actors/object/brick_block.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x330)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -700,14 +700,14 @@ In the C twin, `0x074` becomes `mCamSpacePosX`.
 
 ---
 
-## daObjYajirusi_c (`include/daObjYajirusi_c.h`, [ov098](../config/arm9/overlays/ov098/symbols.txt), size 0x380)
+## daObjYajirusi_c (`include/game/actors/object/arrow_sign.h`, [ov098](../config/arm9/overlays/ov098/symbols.txt), size 0x380)
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
 | 0x348 | `mShadowMat` | `Behavior` passes `&mShadowMat` as the `Matrix4x3 &` argument of `dActor_c::DropShadowScaleXYZ(ShadowModel &, Matrix4x3 &, ...)`, with `mShadowModel` as the argument before it. `0x348 + 0x30 = 0x378`. The same shape `daObjTatefuda_c` and `daObjHatenaBlock_c` already carry. |
 | 0x37c | `mVariant` | `InitResources` sets `0`/`1` from actorID and uses it as the row index into all three ov098 resource columns `data_ov098_0213c380/384/388`. |
 
-The rename carried into `src/game/actors/d_a_obj_yajirusi.cpp` (promoted from `src_tu/`) as well as `src/`.
+The rename carried into `src/game/actors/object/arrow_sign.cpp` (promoted from `src_tu/`) as well as `src/`.
 In the C twin, `0x00c` becomes `actorID` and `0x08e` `mAngleY`.
 
 ---
@@ -730,7 +730,7 @@ In the C twin, `0x00c` becomes `actorID` and `0x08e` `mAngleY`.
 | `daObjFl_UkiKi_c` ([ov022](../config/arm9/overlays/ov022/symbols.txt)) | 0x324 | `mPhaseAngle` | `InitResources` seeds it from `mAngleX`; `Behavior` adds `0x400` per frame and uses `(u16)mPhaseAngle >> 4` as the sine-table index. |
 
 `PathLift::mAfterClsnRan` also carried into the `daObjRcCarpet_c::Behavior` member
-in `src/game/actors/d_a_obj_rc_carpet.cpp`, a subclass that reads the inherited field — the
+in `src/game/actors/platform/flying_carpet.cpp`, a subclass that reads the inherited field — the
 kind of cross-file breakage a header rename in this family causes, and which
 `tools/rombuild.py` catches while `build_pin.verify` on the renamed class alone does not.
 
@@ -743,24 +743,24 @@ their headers were `dActor_c`'s / `dBgActor_c`'s / `fBase_c`'s own storage resta
 flat by the C twin, and were repointed to the names those headers already give the
 same offsets:
 
-* `include/daObjKsWater_c.h` — `mAngleY` (0x08e), `mClipOffsetY`, `mClipRadius`,
+* `include/game/actors/object/sunken_ship_water.h` — `mAngleY` (0x08e), `mClipOffsetY`, `mClipRadius`,
   `mClipDistance`, `mFarDistance` (0x0b4..0x0c0), `mClipResult` (0x0c4),
   `mDeathTableID` (0x0ce).
-* `include/daObjC1_Trap_c.h` — its production class TU uses inherited `mPosX/Y/Z`
+* `include/game/actors/object/castle_trap.h` — its production class TU uses inherited `mPosX/Y/Z`
   (0x05c), `mAngleY` (0x08e), and `mAreaId` (0x0cc) directly through `dActor_c`.
-* `include/daObjBk_Lift_c.h` — `mHorzSpeed`, `mTerminalVelocity`, `mVertSpeed`.
-* `include/daObjMc_Metalnet_c.h` — `param1` (0x008), `mAngleY`, `mClsnMat` (0x2ec).
-* `include/daObjKm2_Ami_Bou_c.h` — `param1`, `mAngleY`.
-* `include/daObjIceBoard_c.h` and `include/daObjFl_KomaU_c.h` — `mAngleY`, and `mFlags`
+* `include/game/actors/platform/fortress_tower_step.h` — `mHorzSpeed`, `mTerminalVelocity`, `mVertSpeed`.
+* `include/game/actors/object/castle_metal_net.h` — `param1` (0x008), `mAngleY`, `mClsnMat` (0x2ec).
+* `include/game/actors/platform/fire_sea_pole_lift.h` — `param1`, `mAngleY`.
+* `include/game/actors/platform/ice_sheet.h` and `include/game/actors/object/lava_firebar.h` — `mAngleY`, and `mFlags`
   (0x0b0).
-* `include/daObjFm_Battan_c.h` — `mCamSpacePosX` (0x074), `mClsnMat` (0x2ec).
-* `include/daObjC0Water_c.h` — `mCamSpacePosX`.
-* `include/daObjCtMecha09_c.h` — `mTerminalVelocity`, `mVertSpeed`, `mClsnMat`.
-* `include/daObjSlIceBlock_c.h` — `mHorzSpeed`.
-* `include/daObjDpBrock_c.h` — `param1`, `mAngleY`, `mVertSpeed`.
-* `include/PathLift.h` — `actorID`.
-* `include/daObjEmmLog_c.h` — `mPosY`.
-* `include/daObjCtMecha10_c.h` — `actorID`, `mAngleY`.
+* `include/game/actors/object/squasher.h` — `mCamSpacePosX` (0x074), `mClsnMat` (0x2ec).
+* `include/game/actors/object/basement_water.h` — `mCamSpacePosX`.
+* `include/game/actors/platform/clockwork_moving_beam.h` — `mTerminalVelocity`, `mVertSpeed`, `mClsnMat`.
+* `include/game/actors/object/sliding_ice.h` — `mHorzSpeed`.
+* `include/game/actors/platform/pyramid_step.h` — `param1`, `mAngleY`, `mVertSpeed`.
+* `include/game/actor/path_platform.h` — `actorID`.
+* `include/game/actors/platform/big_moving_log.h` — `mPosY`.
+* `include/game/actors/platform/clockwork_hand.h` — `actorID`, `mAngleY`.
 
 ## Left `unk_` across this batch, and why
 

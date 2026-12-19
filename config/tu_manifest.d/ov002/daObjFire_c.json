@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjFire_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_fire.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_fire.cpp",
+  "source": "src/game/actors/object/flame.cpp",
+  "promoted_source": "src/game/actors/object/flame.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -166,7 +166,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vector3 declares an inline destructor in include/types.h, so every TU with a Vector3 local emits a vague-linkage 4-byte copy. Behavior() has three. The real home is arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp; rombuild compares this object copy against those cartridge bytes before dropping it."
+      "reason": "Vector3 declares an inline destructor in include/base_types.h, so every TU with a Vector3 local emits a vague-linkage 4-byte copy. Behavior() has three. The real home is arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp; rombuild compares this object copy against those cartridge bytes before dropping it."
     }
   ],
   "production_mode": "intact-object",

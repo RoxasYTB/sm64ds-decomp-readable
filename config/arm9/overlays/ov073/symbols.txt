@@ -66,10 +66,10 @@ _ZN13daObjEwbIce_c15StoodOnCallbackEP4dBgWPS_P8dActor_c kind:function(arm,size=0
 _Z33daObjEwbIce_c_classInit_EWB_ICE_Cv kind:function(arm,size=0x30) addr:0x021227e4
 _Z33daObjEwbIce_c_classInit_EWB_ICE_Bv kind:function(arm,size=0x30) addr:0x02122814
 _Z33daObjEwbIce_c_classInit_EWB_ICE_Av kind:function(arm,size=0x30) addr:0x02122844
-__sinit_d_a_king_donketu.cpp kind:function(arm,size=0x4d4) addr:0x02122874
-__sinit_d_a_obj_ewb_ice.cpp kind:function(arm,size=0x1ec) addr:0x02122d48
-.p__sinit_d_a_king_donketu.cpp kind:data(word) addr:0x02122f34
-.p__sinit_d_a_obj_ewb_ice.cpp kind:data(word) addr:0x02122f38
+__sinit_chief_chilly.cpp kind:function(arm,size=0x4d4) addr:0x02122874
+__sinit_chilly_arena_ice.cpp kind:function(arm,size=0x1ec) addr:0x02122d48
+.p__sinit_chief_chilly.cpp kind:data(word) addr:0x02122f34
+.p__sinit_chilly_arena_ice.cpp kind:data(word) addr:0x02122f38
 @1850 kind:data(any) addr:0x02122f40
 @1852 kind:data(any) addr:0x02122f48
 @192 kind:data(any) addr:0x02122f50

@@ -378,7 +378,7 @@
     "new_size": "0x5410",
     "new_size_site": "0x020f75dc",
     "historical_alias": "MgMemoryMaster_Spawn",
-    "evidence": "tools/opnew_sizes.py resolves ov006:0x020f75dc to an inline_store of 21520 = 0x5410 into _ZN7fBase_cnwEj, with vtable 0x0213d4d4 and size_confidence exact. include/dScMgMemory2_c.h carries the matching compile-time assert sizeof(dScMgMemory2_c) == 0x5410, so the header and the cartridge agree."
+    "evidence": "tools/opnew_sizes.py resolves ov006:0x020f75dc to an inline_store of 21520 = 0x5410 into _ZN7fBase_cnwEj, with vtable 0x0213d4d4 and size_confidence exact. include/minigame/memory_master.h carries the matching compile-time assert sizeof(dScMgMemory2_c) == 0x5410, so the header and the cartridge agree."
   },
   "size": "0x00005410",
   "size_evidence": {

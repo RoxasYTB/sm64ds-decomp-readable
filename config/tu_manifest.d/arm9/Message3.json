@@ -1,14 +1,14 @@
 {
   "id": "arm9/Message3",
   "module": "arm9",
-  "source": "src/Message3.cpp",
-  "promoted_source": "src/Message3.cpp",
+  "source": "src/menu/message/message_versus.cpp",
+  "promoted_source": "src/menu/message/message_versus.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x02030fa8..0x02034a78, 35 function(s), gapless in config/arm9/delinks.txt.",
     "VS TWIN: 0x02030fa8..0x02034a78 is the Message text code compiled a second time for the VS build. Masking relocated words, nine functions are word-identical to their single-player twins at the same relative order: GetLanguageIndex->GetLanguageIndexVS, Message::AddChoice->Message::AddChoiceVS, Message::AddCharPair->Message::AddCharPairVS, Message::AddChar->Message::AddCharVS, Message::LayoutLine->Message::LayoutLineVS, Message::SetTextGlobals->Message::SetTextGlobalsVS, Message::DisplayCenteredMessage->Message::DisplayCenteredMessageVS, Message_DrawLineBG2->Message_DrawLineBG2VS, Message_DrawCenteredLine->Message_DrawCenteredLineVS. The rest are VS-specific variants (other sizes) in the same order.",
-    "TOP EDGE: src/unnamed/arm9/0203/func_02030e4c.c (0x02030e4c..0x02030fa8) ends where the run begins; neither it nor any shard below it has a masked twin in the single-player text code, and GetLanguageIndexVS (twin of GetLanguageIndex) is the first. BOTTOM EDGE: src/game/stages/d_s_mb.cpp begins at 0x02034a78, a different class TU."
+    "TOP EDGE: src/unnamed/arm9/0203/func_02030e4c.c (0x02030e4c..0x02030fa8) ends where the run begins; neither it nor any shard below it has a masked twin in the single-player text code, and GetLanguageIndexVS (twin of GetLanguageIndex) is the first. BOTTOM EDGE: src/game/scene/download_play_scene.cpp begins at 0x02034a78, a different class TU."
   ],
   "sections": [
     {
@@ -424,9 +424,9 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
-    "Message is the tree's existing class name (include/Message.h); the `3` suffix follows the tree's numeric style (d_s_mg_jump2.cpp next to d_s_mg_jump.cpp) per Juan's 2026-10-11 new-file rule -- fold onto the established name, never coin one.",
+    "Message is the tree's existing class name (include/menu/message/message_screen.h); the `3` suffix follows the tree's numeric style (d_s_mg_jump2.cpp next to d_s_mg_jump.cpp) per Juan's 2026-10-11 new-file rule -- fold onto the established name, never coin one.",
     "Message is NOT polymorphic -- no RTTI, no vtable, no ctor/dtor -- and every member here is static. The VS text path drives one shared render state around 0x0209fc50 plus the blob pointers at 0x0209fd00..0x0209fd1c.",
-    "#pragma defer_codegen off gives source-order emission: src/Message3.cpp lists definitions ROM-ascending and the emitted section order is ROM-ascending. Deferred codegen was unusable because the optimization-pragma functions (ScrollTextVS, UpdateVS and func_02033bb8, all opt_common_subs) would read their offs last-wins at end of file. The opt_strength_reduction brackets on func_020331fc, DrawCenteredLinesVS and func_02033bb8 were removed once the second tilemap row was indexed as (scr + i)[0x20] (#821).",
+    "#pragma defer_codegen off gives source-order emission: src/menu/message/message_versus.cpp lists definitions ROM-ascending and the emitted section order is ROM-ascending. Deferred codegen was unusable because the optimization-pragma functions (ScrollTextVS, UpdateVS and func_02033bb8, all opt_common_subs) would read their offs last-wins at end of file. The opt_strength_reduction brackets on func_020331fc, DrawCenteredLinesVS and func_02033bb8 were removed once the second tilemap row was indexed as (scr + i)[0x20] (#821).",
     "The address-named helpers and the named C helpers LoadFont3D and Message_DrawCenteredLineVS keep extern \"C\" linkage. AddCharVS is a static member like its single-player twin Message::AddChar. gControllerInputsNy is consumed through decl_common.h's s16[] spelling; UpdateVS reads it through a byte-stride pointer pun, so the (u8*) cast stays at the use site.",
     "_ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii keeps the literal-name spelling with scalar params (Fix12 wall).",
     "The nine 0x02030fa8..0x020319fc shards were folded in ROM order ahead of AddCharVS. func_02031028's glyph-table search keeps its inline predicate, now `bool`: an int-returning or open-coded compare swaps the two cmp operands.",

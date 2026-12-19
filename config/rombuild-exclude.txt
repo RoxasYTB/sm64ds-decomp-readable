@@ -23,7 +23,7 @@
 # symbols.txt rows define (data_ov001_*; in ov000 they fall inside asset path
 # strings). Spelling the references by their
 # overlay names lets the link resolve them; both now live folded in
-# src/engine/model/d_ext_model.cpp, which also keeps their old arm9
+# src/engine/model/model_variants.cpp, which also keeps their old arm9
 # data_020ad524/data_020ad560 spellings out of the source.
 
 # --- linked cleanly but produced the wrong bytes (dsd check modules) ---
@@ -35,7 +35,7 @@
 # _ZN13daObjCloset_cD1Ev / D0Ev CAME OFF THIS LIST. They were here because the
 # hand-written source wrote ((dActor_c *)c)->~dActor_c(), for which the compiler
 # emits the D1 complete-object destructor where the ROM calls the D2 base-object
-# one. include/daObjCloset_c.h now derives the class properly and both files are
+# one. include/game/actors/object/rec_room_cupboard.h now derives the class properly and both files are
 # an empty daObjCloset_c::~daObjCloset_c(); the compiler picks D2 itself and
 # the ROM build carries both.
 #

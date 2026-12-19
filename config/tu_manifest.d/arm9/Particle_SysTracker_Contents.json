@@ -1,11 +1,11 @@
 {
   "id": "arm9/Particle_SysTracker_Contents",
   "module": "arm9",
-  "source": "src/engine/particle/Particle_SysTracker_Contents.cpp",
-  "promoted_source": "src/engine/particle/Particle_SysTracker_Contents.cpp",
+  "source": "src/engine/particle/particle_tracker_contents.cpp",
+  "promoted_source": "src/engine/particle/particle_tracker_contents.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
-  "boundary_evidence": "Contiguous .text span 0x02021a04..0x02021e40: nine functions tile the span exactly with no hole and no tail (recomputed from config/arm9/symbols.txt), and every one carries the _ZN5dPa_c7level_c* label -- the level-emitter registry dPa_c::level_c and its emitter_c from include/dPa_c.h (formerly the coined Particle::SysTracker::Contents/Entry). Both neighbours are different classes: _ZN3OAM12EnableSubOAMEv ends at 0x02021a04 below and _ZN5dPa_c7level_c23cleanParticleCallback_c8OnUpdateERN8Particle6SystemEb begins at 0x02021e40 above, so the boundary is a label change on both edges. The outer SysTracker members (Update/Initialise/C1/D1) live in the 0x02022f20..0x020233d4 band and are deliberately out of scope -- the linker places one object's .text contiguously, so the level_c run is its own TU.",
+  "boundary_evidence": "Contiguous .text span 0x02021a04..0x02021e40: nine functions tile the span exactly with no hole and no tail (recomputed from config/arm9/symbols.txt), and every one carries the _ZN5dPa_c7level_c* label -- the level-emitter registry dPa_c::level_c and its emitter_c from include/engine/particle/particle_effects.h (formerly the coined Particle::SysTracker::Contents/Entry). Both neighbours are different classes: _ZN3OAM12EnableSubOAMEv ends at 0x02021a04 below and _ZN5dPa_c7level_c23cleanParticleCallback_c8OnUpdateERN8Particle6SystemEb begins at 0x02021e40 above, so the boundary is a label change on both edges. The outer SysTracker members (Update/Initialise/C1/D1) live in the 0x02022f20..0x020233d4 band and are deliberately out of scope -- the linker places one object's .text contiguously, so the level_c run is its own TU.",
   "sections": [
     {
       "name": ".text",

@@ -116,7 +116,7 @@
   "size": "0x47c",
   "object_size": 1148,
   "size_evidence": "daPkn_c_classInit (ov084:0x02130110, size 0x64) does `ldr r0,[pc,#0x50]` -> the literal at 0x0213016c, which is 0x0000047c, then `bl 0x02043444` = _ZN7fBase_cnwEj. Read out of overlay_0084.bin. The same routine then calls _ZN12dEnemyBase_cC2Ev on the result, stores the literal at 0x02130170 (= 0x02130c28 = _ZTV7daPkn_c) into [this], and runs six member constructors. tools/opnew_sizes.py independently reports daPkn_c size 0x47c, 1 site, confidence inline_store, unambiguous.",
-  "base_object_size": "0x110 (dEnemyBase_c). Independently corroborated by this class's first member sitting at exactly 0x110, and by include/dEnemyBase_c.h's own size assert.",
+  "base_object_size": "0x110 (dEnemyBase_c). Independently corroborated by this class's first member sitting at exactly 0x110, and by include/game/actor/enemy.h's own size assert.",
 
   "construction": {
     "factory": {"symbol": "daPkn_c_classInit", "address": "0x02130110", "size": "0x64", "shard": "src/d_a_pkn.c"},
@@ -194,9 +194,9 @@
     "queue_row_as_shipped": "PiranhaPlant\t23\t921\tov084\tyes\tno\tcompiler-only:>=11(...)\t-\ttext-only",
     "shard_count": "23 -> 24 measured. tools/tu_map.py splits daPkn_c_classInit (0x02130110) into its own single-function unit because `_classInit` is an unhandled factory spelling, so the queue's PiranhaPlant unit is 0x0212eaf0..0x02130110 = 23 functions. src/d_a_pkn.c is the 24th and belongs to the class: it is the only thing that installs the vtable and it is the target of g_profile_PAKUN.",
     "total_lines": "921 -> 952 measured. 952 - 31 (src/d_a_pkn.c) = 921 exactly, confirming the same off-by-one shard.",
-    "sibling_oracle": "`-` is wrong at this base. Two promoted TUs share daPkn_c's exact ancestor chain X -> dEnemyBase_c -> dActor_c -> dBase_c -> fBase_c: src/game/actors/d_a_ots.cpp (ov064, 22 functions, config/tu_manifest.d/ov064/daOts_c.json) and src/game/actors/d_a_obj_mario_cap.cpp (ov002, 29 of 30 functions). Both are text-only promotions -- daOts_c's manifest has sections = [.text] only, data = [] and bss = [] -- and both handle the vtable through the manifest's compiler_only_output list rather than by owning .data.",
+    "sibling_oracle": "`-` is wrong at this base. Two promoted TUs share daPkn_c's exact ancestor chain X -> dEnemyBase_c -> dActor_c -> dBase_c -> fBase_c: src/game/actors/enemy/bully_base.cpp (ov064, 22 functions, config/tu_manifest.d/ov064/daOts_c.json) and src/game/actors/item/cap.cpp (ov002, 29 of 30 functions). Both are text-only promotions -- daOts_c's manifest has sections = [.text] only, data = [] and bss = [] -- and both handle the vtable through the manifest's compiler_only_output list rather than by owning .data.",
     "compiler_only": ">=11 is an ESTIMATE carried in the queue file, not a measurement. This scout did not measure it; doing so requires building the TU, which is stage 2.",
-    "no_promoted_class_in_ov084": "0 of the 31 files in src/actors/ is an ov084 class. src/game/actors/d_a_kuri_king.cpp merely declares func_ov084_021296b0 and data_ov084_02130cf8 as externs -- that is the ov074 -> daKrb_c call, unrelated to this class."
+    "no_promoted_class_in_ov084": "0 of the 31 files in src/actors/ is an ov084 class. src/game/actors/boss/goomboss.cpp merely declares func_ov084_021296b0 and data_ov084_02130cf8 as externs -- that is the ov074 -> daKrb_c call, unrelated to this class."
   },
 
   "state_machine": {
@@ -325,7 +325,7 @@
     "offsets_agree_with_rom": true,
     "divergences_to_consider": [
       "The header declares `virtual ~PiranhaPlant();` as the FIRST virtual, out of line. Both promoted dEnemyBase_c oracles took the opposite shape: daOts_c.h and daObjMarioCap_c.h define the destructor INLINE in the class body so that a later out-of-line virtual becomes the key function. Which shape this class takes decides whether the TU emits the _ZTV/_ZTI/_ZTS group, and that group's canonical copy is in ov084 .data, which no shard owns. This is a stage-2 codegen decision; it is recorded here because the ROM does not settle it.",
-      "InitResources, CleanupResources, Behavior, Render and OnPendingDestroy are declared WITHOUT the `virtual` keyword. This is not a defect: they redeclare virtuals fBase_c.h already declares (slots 0/3/6/9/12) and `typedef signed int s32` in include/types.h makes the header's `int` return types identical to fBase_c's `s32`, so they override correctly. It is only inconsistent with include/daRedBombhei_c.h, which spells the same five `virtual s32`.",
+      "InitResources, CleanupResources, Behavior, Render and OnPendingDestroy are declared WITHOUT the `virtual` keyword. This is not a defect: they redeclare virtuals fBase_c.h already declares (slots 0/3/6/9/12) and `typedef signed int s32` in include/base_types.h makes the header's `int` return types identical to fBase_c's `s32`, so they override correctly. It is only inconsistent with include/game/actors/npc/bob_omb_buddy.h, which spells the same five `virtual s32`.",
       "The header does not mention the 9-entry state PMF array or any of the 15 non-virtual functions."
     ]
   },
@@ -368,7 +368,7 @@
     "The original names of all 15 non-vtable functions: the 9 state handlers and the 6 helpers. They keep their func_ov084_<addr> identity because no ROM string names them. Their member-ness IS proven for the 9 -- a pointer-to-member record can only point at a member -- but the words are not.",
     "The factory name `daPkn_c_classInit`. symbols/actor_renames.tsv row 2534 records it as reconstructed from ROM RTTI plus factory shape plus later EAD lineage, with the note `exact SM64DS spelling not preserved`. Historical alias PiranhaPlant_Spawn.",
     "The profile global name `g_profile_PAKUN`. Row 2553 records it the same way. What the ROM proves is the descriptor's address (0x02130c04), its registry role (arm9 0x02090c4c loads it), and the id 0xfa; the identifier PAKUN comes from the naming scheme, not from a string in this overlay.",
-    "The slot names Virtual34 (13), Virtual38 (14) and Virtual50 (20). These are placeholders in include/fBase_c.h and include/dActor_c.h, not recovered names. daPkn_c does not override any of them, so nothing here depends on them.",
+    "The slot names Virtual34 (13), Virtual38 (14) and Virtual50 (20). These are placeholders in include/game/framework/process_root.h and include/game/actor/game_actor.h, not recovered names. daPkn_c does not override any of them, so nothing here depends on them.",
     "The exact C++ declaration of the state array. The ROM proves a 9-entry array of 8-byte {fn, 0} pointer-to-member records in .bss at 0x02130e80, dynamically initialised, and Behavior's `(this->*table[mState])()` dispatch. The current shards spell it through a stand-in `struct Cls { virtual void dummy(); }` and that spelling is byte-exact, but it is not proof of the original declaration.",
     "The queue's `compiler-only:>=11` figure. Not measured by this scout; it is an estimate derived from the chain length (5 classes, floor 2x5+1).",
     "Whether daFPkn_c and daPkn_c were one original translation unit. Three pieces of evidence say they may have been (one shared sinit, one shared .rodata pointer table, four shared .bss objects); tu_map.py says they were two. Unresolved."

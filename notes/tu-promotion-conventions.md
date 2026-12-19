@@ -145,16 +145,16 @@ The initial corpus was seven classes across six PRs:
 
 | PR | class | promoted TU |
 | --- | --- | --- |
-| #2000 | daKpFr_c | [src/game/actors/d_a_kp_fr.cpp](../src/game/actors/d_a_kp_fr.cpp) |
-| #2043 | daObjFm_Battan_c | [src/game/actors/d_a_obj_fm_battan.cpp](../src/game/actors/d_a_obj_fm_battan.cpp) |
-| #2045 | daBar_c | [src/game/actors/d_a_bar.cpp](../src/game/actors/d_a_bar.cpp) |
-| #2047 | daObjCannonShutter_c | [src/game/actors/d_a_obj_cannon_shutter.cpp](../src/game/actors/d_a_obj_cannon_shutter.cpp) |
-| #2047 | daObjFl_Fall_Block_c | [src/game/actors/d_a_obj_fl_fall_block.cpp](../src/game/actors/d_a_obj_fl_fall_block.cpp) |
-| #2051 | daObjKinokoTag_c | [src/game/actors/d_a_obj_kinoko_tag.cpp](../src/game/actors/d_a_obj_kinoko_tag.cpp) |
-| #2055 | daEyBm_c | [src/game/actors/d_a_ey_bm.cpp](../src/game/actors/d_a_ey_bm.cpp) |
+| #2000 | daKpFr_c | [src/game/actors/enemy/flame_chomp_fire.cpp](../src/game/actors/d_a_kp_fr.cpp) |
+| #2043 | daObjFm_Battan_c | [src/game/actors/object/squasher.cpp](../src/game/actors/d_a_obj_fm_battan.cpp) |
+| #2045 | daBar_c | [src/game/actors/object/invisible_pole.cpp](../src/game/actors/d_a_bar.cpp) |
+| #2047 | daObjCannonShutter_c | [src/game/actors/object/cannon_shutter.cpp](../src/game/actors/d_a_obj_cannon_shutter.cpp) |
+| #2047 | daObjFl_Fall_Block_c | [src/game/actors/platform/lava_falling_block.cpp](../src/game/actors/d_a_obj_fl_fall_block.cpp) |
+| #2051 | daObjKinokoTag_c | [src/game/actors/trigger/mega_mushroom_tag.cpp](../src/game/actors/d_a_obj_kinoko_tag.cpp) |
+| #2055 | daEyBm_c | [src/game/actors/enemy/mr_i_projectile.cpp](../src/game/actors/d_a_ey_bm.cpp) |
 
 PR #2004 was superseded by #2057, which landed
-[src/game/actors/d_a_obj_km3_kurumajiku.cpp](../src/game/actors/d_a_obj_km3_kurumajiku.cpp)
+[src/game/actors/platform/sky_rickshaw_axle.cpp](../src/game/actors/d_a_obj_km3_kurumajiku.cpp)
 as an intact-object promotion. Section 2 retains the original experiment's
 measurements; section 6 cites the landed file.
 
@@ -194,7 +194,7 @@ and that stay adjacent to the name:
    rename.
 3. **The comment on the declaration**, in whichever header or TU declares the member.
 
-Point 3 is the one #2055 did not fully do: `include/daEyBm_c.h` discloses that the
+Point 3 is the one #2055 did not fully do: `include/game/actors/enemy/mr_i_projectile.h` discloses that the
 private helper *names* are inferred aliases, but says nothing about the reference-vs-
 pointer guess in the mangled spelling. The header is what a reader of the type actually
 reads. Close that gap in your own PR.
@@ -211,16 +211,16 @@ encodes an argument type, find the disclosure in all three places above or ask f
 Four different locations and two different spellings across seven classes:
 
 - **In the TU source, inside `extern "C" { }`** — daKpFr_c, daObjFm_Battan_c, daBar_c.
-- **Inherited from `include/decl_common.h`** via `#include` — daObjCannonShutter_c,
+- **Inherited from `include/game/game_decls.h`** via `#include` — daObjCannonShutter_c,
   daObjKinokoTag_c.
 - **In the class header, at namespace scope** — daEyBm_c (the newest).
 - **Not declared at all**, because the TU has no factory — daObjFl_Fall_Block_c.
 
 Spellings: `(int)&_ZTV<C>[2]` at five sites, `(int)(_ZTV<C> + 2)` at one
-(`src/game/actors/d_a_obj_cannon_shutter.cpp`). On an `int[]` those are the same arithmetic,
+(`src/game/actors/object/cannon_shutter.cpp`). On an `int[]` those are the same arithmetic,
 +8 bytes either way.
 
-One fact that changes the argument: **`include/decl_common.h` already declares
+One fact that changes the argument: **`include/game/game_decls.h` already declares
 `extern int _ZTV<C>[];` for all seven promoted classes.** Every source-file form and
 the daEyBm_c header form are therefore *second* copies of a declaration the tree
 already carries.
@@ -239,16 +239,16 @@ already carries.
   spelling is an independent chance to strand it when the class is renamed. That is the
   exact failure `notes/declaration-centralization.md` measures at scale — 8,523 distinct
   declared names across 5,768 files, 27% of them contradicting each other. The tree
-  already keeps one copy in `include/decl_common.h`; a third copy buys nothing.
+  already keeps one copy in `include/game/game_decls.h`; a third copy buys nothing.
 - **A header change is a fan-out build.** `MERGE.md`: any change under the header tree is
   byte-checked on its *consumers* — `tools/affected_src.py` expands the reverse include
-  graph and every including source is compiled. Today `include/daEyBm_c.h` has exactly
+  graph and every including source is compiled. Today `include/game/actors/enemy/mr_i_projectile.h` has exactly
   one includer, so the cost is invisible; it will not stay that way as neighbouring
   classes migrate. The vptr seam is an implementation detail of one factory in one TU,
   not part of the class's public surface, and it should not be priced as public surface.
 - **`#include "decl_common.h"` costs the TU its typing freedom.**
-  `src/game/actors/d_a_obj_cannon_shutter.cpp` documents the bill it paid: a parameter "stays
-  `void *` because `include/decl_common.h` — which C translation units also read —
+  `src/game/actors/object/cannon_shutter.cpp` documents the bill it paid: a parameter "stays
+  `void *` because `include/game/game_decls.h` — which C translation units also read —
   declares it that way". Reasonable when the TU needs that header anyway; not worth
   pulling in for one line.
 - **`extern "C"` around it is inert.** A namespace-scope variable is not mangled under
@@ -345,7 +345,7 @@ the entry was keepable and the drop needs a different justification.
 ## 3. Delete your own stale `func_<module>_<addr>` declarations
 
 Promotion renames the absorbed functions in `symbols.txt`, but the old
-`func_<module>_<addr>` names survive elsewhere. `include/decl_common.h` kept declaring
+`func_<module>_<addr>` names survive elsewhere. `include/game/game_decls.h` kept declaring
 three functions that #2055 renamed out of existence until the stale-declaration sweep
 removed them (together with 158 others that met the same test):
 ```c
@@ -361,7 +361,7 @@ assume they arrive as a set.)
 **The rule.** A promotion removes the declarations of the functions it renamed, in the
 same PR. Do it in the promotion PR rather than as a follow-up: the promotion is already
 a byte-proof PR carrying a full ROM link, and a standalone header edit would have to buy
-that proof again. Note that `include/decl_common.h` carries an AUTO-GENERATED banner
+that proof again. Note that `include/game/game_decls.h` carries an AUTO-GENERATED banner
 naming a generator that **no longer exists in the tree**, so this is a hand edit, and
 touching it makes yours a header PR with the reverse-include fan-out build described
 above. Budget for it.
@@ -375,7 +375,7 @@ them to make a search come back clean.
 
 ## 4. Update the provenance comments the promotion just invalidated
 
-`include/daEyBm_c.h` still carries, after #2055:
+`include/game/actors/enemy/mr_i_projectile.h` still carries, after #2055:
 ```c
     [_ZN8daEyBm_c6RenderEv.cpp, _ZN8daEyBm_c8BehaviorEv.cpp,
      _ZN8daEyBm_c13InitResourcesEv.cpp]
@@ -455,17 +455,17 @@ and nothing goes red; the member is simply treated as unmarked.
 
 A member's slice runs to the *next* marker, so anything written between two definitions is
 charged to the earlier one, while text above the first marker belongs to no member at all.
-`src/game/actors/d_a_obj_kinoko_tag.cpp` puts its whole `extern "C" { ... }` block of mangled
+`src/game/actors/trigger/mega_mushroom_tag.cpp` puts its whole `extern "C" { ... }` block of mangled
 ABI-seam declarations at the top of the file, above the first marker on line 40, and none
 of those spellings costs any member its `no_mangled_refs`. Declaring an ABI seam
-immediately above the one function that calls it — as `src/game/actors/d_a_ey_bm.cpp` does —
+immediately above the one function that calls it — as `src/game/actors/enemy/mr_i_projectile.cpp` does —
 hands the mangled spelling to the preceding member instead.
 
 ### Constructors and destructors take the second path, and usually cannot be marked
 
 `_lifecycle_member_fragment` (line 378) is why D1 and D0 score without a marker. It
 demangles the symbol, confirms it is a ctor or dtor, walks the TU's `#include "..."` names,
-and looks for a balanced inline definition in one of those headers. `include/daEyBm_c.h`
+and looks for a balanced inline definition in one of those headers. `include/game/actors/enemy/mr_i_projectile.h`
 line 54 carries `virtual ~daEyBm_c() {}`, and that one line is the entire reason two of
 that TU's thirteen members are banked.
 
@@ -500,7 +500,7 @@ signature line itself carries the `{`:
 ```
 Written Allman the signature line has no brace, `skip_body` never arms, and the body's
 lines fall through to declaration parsing and are reported UNPARSED. Measured by
-rewriting nothing but the destructor of `include/dScMgBase_c.h` -- a derived class that
+rewriting nothing but the destructor of `include/minigame/minigame_scene_base.h` -- a derived class that
 declares its destructor first, which is the shape every inline-destructor promotion
 produces:
 ```sh
@@ -522,7 +522,7 @@ is about. It needs a **derived** class -- a non-derived one is declared unmodell
 first method line and never reaches the brace -- whose **structor is declared before any
 field**, the key-function convention inherited from `dScene_c.h`. Where the destructor sits
 after the fields, a method line ends the field list and the stray brace is never read;
-`include/daObjWc_Obj02_c.h` measures identically in both styles. Note also that an **empty**
+`include/game/actors/platform/wet_dry_arrow_lift.h` measures identically in both styles. Note also that an **empty**
 Allman body breaks it exactly as an empty one-line body does not. It is the newline that
 costs, not the statements.
 
@@ -589,7 +589,7 @@ will be a boundary.
 3. The `_ZTV` address in `symbols.txt` is unchanged; the `complete` span covers exactly
    the promoted functions; and any dropped neighbouring data or bss entry was shown to be
    unkeepable by the restore test.
-4. Every renamed `func_<module>_<addr>` declaration is gone from `include/decl_common.h`.
+4. Every renamed `func_<module>_<addr>` declaration is gone from `include/game/game_decls.h`.
 5. No comment in the diff names a file the diff deletes.
 6. The PR is alone in the ledger queue.
 7. Every hand-written member of the promoted TU carries a unique `// @symbol` line, the
@@ -599,7 +599,7 @@ will be a boundary.
 ## Known open items at the time of writing
 
 - The three stale declarations quoted in section 3 were removed by the stale-declaration
-  sweep of `include/decl_common.h` (161 function rows). Stale *data* and vtable rows in
+  sweep of `include/game/game_decls.h` (161 function rows). Stale *data* and vtable rows in
   that header (`VT*`, `_ZTV*`, `vtbl_*`, `data_*` names absent from every `symbols.txt`)
   were out of that sweep's scope and are still present.
-- `include/daEyBm_c.h`'s comment still names the three deleted files quoted in section 4.
+- `include/game/actors/enemy/mr_i_projectile.h`'s comment still names the three deleted files quoted in section 4.

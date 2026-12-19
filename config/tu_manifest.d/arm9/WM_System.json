@@ -1,15 +1,15 @@
 {
   "id": "arm9/WM_System",
   "module": "arm9",
-  "source": "src/engine/wm/WM_System.c",
-  "promoted_source": "src/engine/wm/WM_System.c",
+  "source": "src/lib/nitro/wm/wm_core.c",
+  "promoted_source": "src/lib/nitro/wm/wm_core.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "One contiguous run of the Nitro SDK's wm_system.c, 0x0206116c..0x020618b8: 10 functions, gapless in config/arm9/delinks.txt. Every body compiles byte-identical with the signatures, locals and statements of ntrtwl/NitroSDK libraries/wm/src/wm_system.c, in this older SDK's shape: WM_Init carves the system buffer itself (no WmInitCore, no WMi_InitForScan, no interrupt lock), WM_SendCommand takes its FIFO block from bufMsgQ with OS_ReceiveMessage and, for a command with no parameters, sends a DMA copy of the command block its caller filled in, and WmReceiveFifo keeps no connected-AID bitmap.",
     "Order: mwccarm emits the bodies in reverse. The SDK file's order (WM_Init, WM_Finish, WM_SetCallbackTable, WM_SendCommand, WM_GetSystemWork, WMi_CheckInitialized, WMi_CheckIdle, WM_CheckStateEx, WmReceiveFifo, WmClearFifoRecvFlag) is the ROM's order reversed.",
     "BSS: 0x020a89a8..0x020a9440 holds the file's six statics, and only functions in this run reference them (config/arm9/relocs.txt). WM_Etc.c's tmpUserGameInfoBuf follows at 0x020a9440.",
-    "BOTTOM EDGE: CARD_PullOut.cpp's run ends at 0x0206116c. TOP EDGE: the wm_sync.c run (src/engine/wm/WM_Sync.c) starts at 0x020618b8."
+    "BOTTOM EDGE: CARD_PullOut.cpp's run ends at 0x0206116c. TOP EDGE: the wm_sync.c run (src/lib/nitro/wm/wm_sync_requests.c) starts at 0x020618b8."
   ],
   "sections": [
     {
@@ -194,7 +194,7 @@
   ],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output: tu_map does not segment arm9.",
-    "Built as C, like the SDK and the other wm folds. The prototypes are in include/nitro/wm/wm_api.h (WM_Init, WM_Finish) and include/private/wm_views.h (the SDK-private calls). The statics are file-static, as in the SDK, and the TU builds as an intact object (the FS_File precedent): the binding rewrites publish them global for symbols.txt.",
+    "Built as C, like the SDK and the other wm folds. The prototypes are in include/nitro/wm/wm_functions.h (WM_Init, WM_Finish) and include/nitro/wm/wm_internal_views.h (the SDK-private calls). The statics are file-static, as in the SDK, and the TU builds as an intact object (the FS_File precedent): the binding rewrites publish them global for symbols.txt.",
     "No stdarg.h is in the tree, so WM_SendCommand and WM_CheckStateEx walk their variable arguments with va_arg's expansion written out."
   ],
   "production_mode": "intact-object",

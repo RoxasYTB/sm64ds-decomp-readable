@@ -91,7 +91,7 @@ at byte offsets 0x34, 0x38 and 0x50 — slots 13, 14 and 20.
 ## Two traps for whoever writes the headers
 
 **Destructor position.** D1/D0 land at slots **16 and 17**, not 0 and 1. That differs from
-`include/dFader_c.h`, where the destructor is declared first and takes slots 0/1. Slot index
+`include/engine/display/screen_fader.h`, where the destructor is declared first and takes slots 0/1. Slot index
 follows declaration order, so `ActorBase` must declare its destructor *after*
 `OnHeapCreated`. Copying the dFader_c header shape puts it first and shifts sixteen slots.
 
@@ -180,7 +180,7 @@ one. Its table is Actor's 31 slots with three differences:
 
 ### The 32nd slot, and how long it was missing
 
-`include/dBgActor_c.h` declared nothing but `virtual ~Platform() {}` until 2026-08-16, so
+`include/game/actor/terrain_actor.h` declared nothing but `virtual ~Platform() {}` until 2026-08-16, so
 every translation unit that included it emitted a **31-slot** table against the cartridge's
 32. Nothing caught it: no source file delivers `_ZTV8Platform` — the ROM's gap object does
 — and `objisolate.py` drops the vtable a key-function TU emits before any byte gate sees
@@ -230,5 +230,5 @@ function, any TU touching the destructor group emitted all of it, and
 is emitted *only* where the vtable is — so that file compiled to D1 plus its own forcing
 function, two `.text` sections, and **dropped out of the build with every byte gate still
 green**. `delete p` asks for the deleting half by name and brings it back. The same
-sentence is in `src/minigames/d_s_mg_single3d_base.cpp`, the promoted TU that absorbed
+sentence is in `src/minigame/single_screen_3d_base.cpp`, the promoted TU that absorbed
 that class's D0, which has had a key function since \#1544.

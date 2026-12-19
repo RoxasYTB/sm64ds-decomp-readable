@@ -1,8 +1,8 @@
 {
   "id": "arm9/FS_File",
   "module": "arm9",
-  "source": "src/engine/fs/FS_File.c",
-  "promoted_source": "src/engine/fs/FS_File.c",
+  "source": "src/lib/nitro/fs/fs_file_handle.c",
+  "promoted_source": "src/lib/nitro/fs/fs_file_handle.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -160,7 +160,7 @@
   "defined_symbol_renames": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output: tu_map does not segment arm9.",
-    "Built as C. The FSFile layout is this SDK's (include/private/fs_views.h); the API is declared once in include/nitro/fs/file.h, which every caller now includes.",
+    "Built as C. The FSFile layout is this SDK's (include/nitro/fs/fs_internal_views.h); the API is declared once in include/nitro/fs/fs_file_handle.h, which every caller now includes.",
     "The .bss names come from the SDK source: data_020a8058 is is_init, and fs_archive.c's data_020a8048 / data_020a804c are arc_list / current_dir_pos (renamed in config/arm9/symbols.txt and at every declaration).",
     "This SDK is older than pret's: FS_WaitAsync decides ownership by whether the handle heads its archive's command list (pret tests FS_ARCHIVE_FLAG_IS_SYNC), and FS_SeekFile compares the lower bound unsigned."
   ],

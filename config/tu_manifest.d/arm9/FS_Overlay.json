@@ -1,8 +1,8 @@
 {
   "id": "arm9/FS_Overlay",
   "module": "arm9",
-  "source": "src/engine/fs/FS_Overlay.c",
-  "promoted_source": "src/engine/fs/FS_Overlay.c",
+  "source": "src/lib/nitro/fs/fs_overlays.c",
+  "promoted_source": "src/lib/nitro/fs/fs_overlays.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

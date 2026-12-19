@@ -1,0 +1,568 @@
+#include "engine/collision/surface_params.h"
+#include "engine/path/path_cursor.h"
+#include "game/stage/course_layout.h"
+#include "engine/animation/texture_srt_anim_file.h"
+#include "base_types.h"
+
+enum {
+    ASSET_MAIN_CASTLE_ALL_BMD = 0x0797,
+    ASSET_MAIN_CASTLE_KCL = 0x0795,
+    ASSET_MAIN_CASTLE_ICG_BIN = 0x0798,
+    ASSET_MAIN_CASTLE_ICL_BIN = 0x0799,
+};
+
+extern const u16 sMainCastleArea0TexAnimRotations[1];
+extern const u16 sObjMcWaterTexAnimRotations[1];
+extern const fx32 sMainCastleArea0TexAnimScales[1];
+extern const fx32 sObjMcWaterTexAnimScales[1];
+extern const BTAMaterialRecord sObjMcWaterTexAnimMaterials[1];
+extern const BTAMaterialRecord sMainCastleArea0TexAnimMaterials[1];
+extern const fx32 sMainCastleArea0TexAnimTranslations[31];
+extern const fx32 sObjMcWaterTexAnimTranslations[91];
+extern u16 sMainCastleMinimapScales[1];
+extern u16 sMainCastleMinimapTiles[1];
+extern u32 sMainCastleStarCamera[1];
+extern ObjTable sMainCastleArea0ObjTable;
+extern ObjTable sMainCastleObjTable;
+extern char sObjMcWaterTexAnimMaterialName[];
+extern Area sMainCastleAreas[1];
+extern SimpleEntry sMainCastleArea0Star1SimpleObjects[3];
+extern BTA_File sMainCastleArea0TexAnim;
+extern BTA_File sObjMcWaterTexAnim;
+extern LevelRec sMainCastleLevelInfo;
+extern CLPS_Block sObjMcMetalnetClps;
+extern CLPS_Block sMcDodaiClpsBlock;
+extern CLPS_Block sObjMcWaterClps;
+extern CLPS_Block sMcHazadClpsBlock;
+extern DoorEntry sMainCastleDoors[3];
+extern ObjSubTable sMainCastleArea0ObjSubTables[6];
+extern ExitEntry sMainCastleStar1Exits[4];
+extern StandardEntry sMainCastleArea0Objects[4];
+extern SimpleEntry sMainCastleArea0Star2SimpleObjects[8];
+extern ViewEntry sMainCastleViews[5];
+extern ObjSubTable sMainCastleObjSubTables[9];
+extern struct PathDef sMainCastlePaths[17];
+extern CLPS_Block192 sMainCastleClps;
+extern StandardEntry sMainCastleEntrances[14];
+extern SimpleEntry sMainCastleArea0SimpleObjects[29];
+extern StandardEntry sMainCastleArea0Star2Objects[17];
+extern StandardEntry sMainCastleArea0Star1Objects[28];
+extern PathNode sMainCastlePathNodes[220];
+
+const u16 sObjMcWaterTexAnimRotations[1] = {0x0000};
+
+const u16 sMainCastleArea0TexAnimRotations[1] = {0x0000};
+
+const fx32 sObjMcWaterTexAnimScales[1] = {0x00001000};
+
+const fx32 sMainCastleArea0TexAnimScales[1] = {0x00001000};
+
+const BTAMaterialRecord sObjMcWaterTexAnimMaterials[1] = {{0xffff,
+                                                   0x0000,
+                                                   &sObjMcWaterTexAnimMaterialName[0],
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x005b, 0x0000},
+                                                   {0x005b, 0x0000}}};
+
+const BTAMaterialRecord sMainCastleArea0TexAnimMaterials[1] = {{0xffff,
+                                                   0x0000,
+                                                   &sObjMcWaterTexAnimMaterialName[0],
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x001f, 0x0000},
+                                                   {0x001f, 0x0000}}};
+
+const fx32 sMainCastleArea0TexAnimTranslations[31] = {
+    0x00000000, 0x00000089, 0x00000111, 0x0000019a, 0x00000222, 0x000002ab, 0x00000333, 0x000003bc,
+    0x00000444, 0x000004cd, 0x00000555, 0x000005de, 0x00000666, 0x000006ef, 0x00000777, 0x00000800,
+    0x00000889, 0x00000911, 0x0000099a, 0x00000a22, 0x00000aab, 0x00000b33, 0x00000bbc, 0x00000c44,
+    0x00000ccd, 0x00000d55, 0x00000dde, 0x00000e66, 0x00000eef, 0x00000f77, 0x00001000};
+
+const fx32 sObjMcWaterTexAnimTranslations[91] = {
+    0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
+    0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
+    0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
+    0x00000444, 0x00000472, 0x0000049f, 0x000004cd, 0x000004fa, 0x00000528, 0x00000555, 0x00000583,
+    0x000005b0, 0x000005de, 0x0000060b, 0x00000639, 0x00000666, 0x00000694, 0x000006c1, 0x000006ef,
+    0x0000071c, 0x0000074a, 0x00000777, 0x000007a5, 0x000007d2, 0x00000800, 0x0000082e, 0x0000085b,
+    0x00000889, 0x000008b6, 0x000008e4, 0x00000911, 0x0000093f, 0x0000096c, 0x0000099a, 0x000009c7,
+    0x000009f5, 0x00000a22, 0x00000a50, 0x00000a7d, 0x00000aab, 0x00000ad8, 0x00000b06, 0x00000b33,
+    0x00000b61, 0x00000b8e, 0x00000bbc, 0x00000be9, 0x00000c17, 0x00000c44, 0x00000c72, 0x00000c9f,
+    0x00000ccd, 0x00000cfa, 0x00000d28, 0x00000d55, 0x00000d83, 0x00000db0, 0x00000dde, 0x00000e0b,
+    0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
+    0x00000fa5, 0x00000fd2, 0x00001000};
+
+u16 sMainCastleMinimapTiles[1] = {0x0796};
+
+u16 sMainCastleMinimapScales[1] = {0x0bea};
+
+u32 sMainCastleStarCamera[1] = {0x00000004};
+
+ObjTable sMainCastleObjTable = {0x0009, {0x00, 0x00}, &sMainCastleObjSubTables[0]};
+
+ObjTable sMainCastleArea0ObjTable = {0x0006, {0x00, 0x00}, &sMainCastleArea0ObjSubTables[0]};
+
+Area sMainCastleAreas[1] = {
+    {&sMainCastleArea0ObjTable, &sMainCastleArea0TexAnim, 0x0000, {0x0000, 0x0098, 0x003a}}};
+
+char sObjMcWaterTexAnimMaterialName[] = "water_mat";
+
+SimpleEntry sMainCastleArea0Star1SimpleObjects[3] = {{0xea36, 0x17a8, (s16)0xfb50, 0x181c},
+                                      {0xe636, (s16)0xf09c, (s16)0xfc73, (s16)0xf604},
+                                      {0x3e37, 0x158a, 0x02d0, (s16)0xf3a8}};
+
+BTA_File sMainCastleArea0TexAnim = {0x001f,
+                                0,
+                                (fx32 *)&sMainCastleArea0TexAnimScales[0],
+                                (u16 *)&sMainCastleArea0TexAnimRotations[0],
+                                (fx32 *)&sMainCastleArea0TexAnimTranslations[0],
+                                0x0001,
+                                0,
+                                (BTAMaterialRecord *)&sMainCastleArea0TexAnimMaterials[0]};
+
+BTA_File sObjMcWaterTexAnim = {0x005b,
+                                0,
+                                (fx32 *)&sObjMcWaterTexAnimScales[0],
+                                (u16 *)&sObjMcWaterTexAnimRotations[0],
+                                (fx32 *)&sObjMcWaterTexAnimTranslations[0],
+                                0x0001,
+                                0,
+                                (BTAMaterialRecord *)&sObjMcWaterTexAnimMaterials[0]};
+
+LevelRec sMainCastleLevelInfo = {(struct CLPS_Block *)&sMainCastleClps,
+                                (struct ObjTable *)&sMainCastleObjTable,
+                                ASSET_MAIN_CASTLE_ALL_BMD,
+                                ASSET_MAIN_CASTLE_KCL,
+                                ASSET_MAIN_CASTLE_ICG_BIN,
+                                ASSET_MAIN_CASTLE_ICL_BIN,
+                                (struct Area *)&sMainCastleAreas[0],
+                                0x0001,
+                                0x0000,
+                                0x0640,
+                                0x0000001f};
+
+CLPS_Block sMcDodaiClpsBlock = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sObjMcWaterClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sMcHazadClpsBlock = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sObjMcMetalnetClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+DoorEntry sMainCastleDoors[3] = {{0x0c34, (s16)0xfe0d, (s16)0xfca5, 0x2000, 0x0000, 0x0010},
+                                    {(s16)0xff6a, 0x0310, (s16)0xfbe6, 0x0000, 0x0000, 0x0016},
+                                    {0x0096, 0x0310, (s16)0xfbe6, (s16)0x8000, 0x0000, 0x0016}};
+
+ObjSubTable sMainCastleArea0ObjSubTables[6] = {
+    {LVL_OBJ_STANDARD, 4, {0, 0}, &sMainCastleArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 29, {0, 0}, &sMainCastleArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 28, {0, 0}, &sMainCastleArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 3, {0, 0}, &sMainCastleArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 17, {0, 0}, &sMainCastleArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 8, {0, 0}, &sMainCastleArea0Star2SimpleObjects[0]},
+};
+
+ExitEntry sMainCastleStar1Exits[4] = {
+    {(s16)0xff9c, 0x030c, (s16)0xfb82, 0x0000, 0x0000,
+     {SUBLEVEL_CASTLE_1F, 0x0004, 0x00ff, 0x0010}},
+    {0x0c6e, (s16)0xfe0d, (s16)0xfc77, 0x0000, 0x2000,
+     {SUBLEVEL_CASTLE_B1, 0x0005, 0x00ff, 0x0021}},
+    {(s16)0xf31c, (s16)0xfda8, 0x00ac, (s16)0xc000, 0x0000,
+     {SUBLEVEL_HORISOKO, 0x0000, 0x000b, 0x0022}},
+    {0x0064, 0x030c, (s16)0xfb82, 0x0000, 0x0000, {SUBLEVEL_CASTLE_1F, 0x0011, 0x00ff, 0x0010}}};
+
+StandardEntry sMainCastleArea0Objects[4] = {
+    {0x012a, (s16)0xf42a, 0x0c17, (s16)0xfc77, 0x0000, (s16)0xc000, 0x0000, 0xffff},
+    {0x012a, 0x0be7, 0x0c17, (s16)0xfc77, 0x0000, (s16)0xc000, 0x0000, 0xffff},
+    {0x012a, (s16)0xf1f7, 0x0e4e, (s16)0xeaaa, 0x0000, (s16)0xc000, 0x0000, 0xffff},
+    {0x012a, 0x0e09, 0x0e4e, (s16)0xeaaa, 0x0000, (s16)0xc000, 0x0000, 0xffff}};
+
+SimpleEntry sMainCastleArea0Star2SimpleObjects[8] = {
+    {0x263f, 0x0dba, 0x0190, 0x1659},      {0x663d, 0x0dba, 0x0190, 0x1659},
+    {0x243f, (s16)0xe993, 0x027d, 0x1307}, {0x643d, (s16)0xe993, 0x027d, 0x1307},
+    {0x223f, 0x15e3, 0x0514, 0x02d1},      {0x623d, 0x15e3, 0x0514, 0x02d1},
+    {0x203f, 0x0000, 0x0409, 0x0c1c},      {0x603d, 0x0000, 0x0409, 0x0c1c}};
+
+ViewEntry sMainCastleViews[5] = {
+    {0x0002, 0x00ff, (s16)0xfb50, 0x028a, 0x1d4c, {0x0000, 0x0000}, (s16)0x8000, 0x0000},
+    {0x0002, 0x00ff, (s16)0xeae8, 0x02bc, (s16)0xf380, {0x0000, 0x0000}, (s16)0xaaab, 0x0000},
+    {0x0007, 0x00ff, (s16)0xfffa, 0x1697, (s16)0xdf3b, {0x0000, 0x0000}, 0x0000, 0x0000},
+    {0x0002, 0x00ff, 0x0bb8, (s16)0xff9c, 0x0000, {0x0000, 0x0000}, 0x638e, 0x0000},
+    {0x0002, 0x00ff, (s16)0xf830, (s16)0xff60, 0x0000, {0x0000, 0x0000}, (s16)0xc000, 0x0000}};
+
+ObjSubTable sMainCastleObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 220, {0, 0}, &sMainCastlePathNodes[0]},
+    {LVL_OBJ_PATH, 17, {0, 0}, &sMainCastlePaths[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sMainCastleViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sMainCastleMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 14, {0, 0}, &sMainCastleEntrances[0]},
+    {LVL_OBJ_DOOR, 3, {0, 0}, &sMainCastleDoors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sMainCastleMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sMainCastleStarCamera[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_EXIT, 4, {0, 0}, &sMainCastleStar1Exits[0]},
+};
+
+struct PathDef sMainCastlePaths[17] = {
+    {0x0000, 0x0007, 0x00ff, 0x00ff, 0x00ff}, {0x0007, 0x0012, 0x00ff, 0x00ff, 0x00ff},
+    {0x0019, 0x0011, 0x00ff, 0x00ff, 0x00ff}, {0x002a, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x002c, 0x0002, 0x00ff, 0x0000, 0x007f}, {0x002e, 0x0002, 0x00ff, 0x0003, 0x007f},
+    {0x0030, 0x0002, 0x00ff, 0x00ff, 0x007f}, {0x0032, 0x001c, 0x00ff, 0x00ff, 0x00ff},
+    {0x004e, 0x0005, 0x00ff, 0x00ff, 0x00ff}, {0x0053, 0x000a, 0x00ff, 0x00ff, 0x00ff},
+    {0x005d, 0x001c, 0x00ff, 0x00ff, 0x00ff}, {0x0079, 0x0023, 0x00ff, 0x00ff, 0x00ff},
+    {0x009c, 0x0004, 0x00ff, 0x00ff, 0x00ff}, {0x00a0, 0x0008, 0x00ff, 0x00ff, 0x00ff},
+    {0x00a8, 0x000e, 0x00ff, 0x00ff, 0x00ff}, {0x00b6, 0x000d, 0x00ff, 0x00ff, 0x00ff},
+    {0x00c3, 0x0019, 0x00ff, 0x00ff, 0x00ff}};
+
+CLPS_Block192 sMainCastleClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0016,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 9, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 3, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 8, 0), 5}, {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 8, 0), 3},
+     {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 0, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+};
+
+StandardEntry sMainCastleEntrances[14] = {
+    {0x0000, (s16)0xfb50, 0x00fe, 0x1a90, 0x0000, (s16)0x8000, 0x0000, 0x0000},
+    {0x0000, (s16)0xfa95, 0x00fe, 0x1a0b, 0x0000, (s16)0x8000, 0x0000, 0x0000},
+    {0x0000, (s16)0xfc25, 0x00fe, 0x19a7, 0x0000, (s16)0x8000, 0x0000, 0x0000},
+    {0x0000, (s16)0xf9cd, 0x00fe, 0x1943, 0x0000, (s16)0x8000, 0x0000, 0x0000},
+    {0x0000, (s16)0xffce, 0x030c, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0778},
+    {0x0000, 0x0cb2, (s16)0xfe0d, (s16)0xfccc, 0x0000, 0x2000, 0x0000, 0x0018},
+    {0x0000, (s16)0xf150, (s16)0xfb50, (s16)0xf2ea, 0x0000, 0x0000, 0x0000, 0x00f8},
+    {0x0000, 0x10cc, (s16)0xfc18, 0x1644, 0x0000, (s16)0xa000, 0x0000, 0x00f8},
+    {0x0000, 0x0000, 0x03c2, 0x02bc, 0x0000, (s16)0x8000, 0x0000, 0x0078},
+    {0x0000, (s16)0xe638, 0x0740, (s16)0xeffc, 0x0000, (s16)0xaaab, 0x0000, 0x0308},
+
+    {0x0000, 0x13ec, 0x0dac, 0x1518, 0x0000, (s16)0x8000, 0x0000, 0x0378},
+    {0x0000, (s16)0xf31c, (s16)0xfe3e, 0x0014, 0x0000, 0x4000, 0x0000, 0x0420},
+    {0x0000, 0x0032, 0x030c, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0778},
+    {0x0000, 0x0000, 0x03cb, 0x0320, 0x0000, (s16)0x8000, 0x0000, 0x0278}};
+
+SimpleEntry sMainCastleArea0SimpleObjects[29] = {{0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27},
+                                       {0xfe29, (s16)0xea70, 0x0177, (s16)0xff7f},
+                                       {0xfe29, (s16)0xea08, 0x015c, 0x02e5},
+                                       {0xfe29, (s16)0xeec9, 0x0164, 0x087c},
+                                       {0xfe29, (s16)0xebdb, 0x012f, 0x09b1},
+                                       {0xfe29, (s16)0xf583, 0x0227, 0x0f34},
+                                       {0xfe29, (s16)0xf9d7, 0x02c3, 0x0f12},
+                                       {0xfe29, (s16)0xf656, 0x01e8, 0x11b5},
+                                       {0xfe29, (s16)0xf8bd, 0x01c1, 0x1286},
+                                       {0xfe29, (s16)0xffc4, 0x024d, 0x140b},
+                                       {0xfe29, 0x0288, 0x0278, 0x11ef},
+                                       {0xfe29, 0x0504, 0x014a, 0x12ba},
+                                       {0xfe29, 0x05a7, 0x0133, 0x0ea2},
+                                       {0xfe29, 0x070d, 0x013a, 0x0be3},
+                                       {0xfe29, 0x09ba, 0x011d, 0x0a06},
+                                       {0xfe29, 0x15e3, 0x0190, 0x02d1},
+                                       {0xfe29, 0x183a, 0x01da, 0x0120},
+                                       {0xfe29, 0x173f, 0x0231, (s16)0xfc1b},
+                                       {0xfe29, 0x14d3, 0x0204, (s16)0xfb5f},
+                                       {0xfe29, 0x15a2, 0x0283, (s16)0xf7dd},
+                                       {0xfe29, 0x17b5, 0x02f2, (s16)0xf4a9},
+                                       {0xe635, (s16)0xf09b, 0x00fe, 0x10a1},
+                                       {0xea35, 0x1519, 0x0179, 0x0248},
+                                       {0xe343, (s16)0xe4b8, 0x0c46, (s16)0xe6d6},
+                                       {0xe543, 0x1adb, 0x09f6, (s16)0xe66a},
+                                       {0xe743, 0x1a6f, (s16)0xfb50, 0x1c20},
+                                       {0xe943, (s16)0xe6fa, 0x0226, 0x17e5},
+                                       {0xea37, (s16)0xed8b, 0x017f, 0x0ab7},
+                                       {0xeb43, (s16)0xeb0c, (s16)0xfd6a, (s16)0xf22e}};
+
+StandardEntry sMainCastleArea0Star2Objects[17] = {
+    {0x0125, 0x2042, (s16)0xfb82, 0x1b39, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0009, 0x0ad2, 0x00af, 0x14ac, 0x0000, 0x2aaa, 0x0000, 0x3f06},
+    {0x0127, 0x091a, 0x008c, 0x0f50, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0127, (s16)0xf31c, (s16)0xfdf8, 0x0014, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0127, (s16)0xf150, (s16)0xfb14, (s16)0xf2ce, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0030, (s16)0xebd1, 0x0552, 0x02c1, 0x0000, 0x09f4, 0x0000, 0x0f07},
+    {0x0128, 0x0771, 0x0043, 0x12be, 0x0000, (s16)0xeaab, 0x0000, 0xffff},
+    {0x0129, 0x0000, 0x030c, (s16)0xfc36, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0129, 0x0cb2, (s16)0xfe02, (s16)0xfcbd, 0x0000, 0x2333, 0x0000, 0xffff},
+    {0x0125, (s16)0xda58, (s16)0xfbc8, (s16)0xe841, 0x0000, (s16)0x8000, 0x0000, 0xffff},
+    {0x00fe, 0x18a2, 0x01ec, 0x0096, 0x0000, 0x0000, 0x0000, 0x0204},
+    {0x00fe, 0x1577, 0x018c, 0x0339, 0x0000, 0x0000, 0x0000, 0x1004},
+    {0x00fe, 0x0994, 0x00c8, 0x13fa, 0x0000, 0x0000, 0x0000, 0x1104},
+    {0x00fe, (s16)0xea33, 0x016b, 0x1272, 0x0000, 0x0000, 0x0000, 0x1204},
+    {0x00fe, (s16)0xeb54, 0x012a, 0x09b7, 0x0000, 0x0000, 0x0000, 0x0004},
+    {0x00fe, (s16)0xe7a5, 0x016a, (s16)0xff39, 0x0000, 0x0000, 0x0000, 0x0104},
+    {0x0020, 0x189e, 0x043e, (s16)0xf290, 0x0000, 0x0000, 0x0000, 0xffff}};
+
+StandardEntry sMainCastleArea0Star1Objects[28] = {
+    {0x0032, 0x0910, 0x009b, 0x0f50, 0x0000, 0x4000, (s16)0x8000, 0x0002},
+    {0x0127, 0x091a, 0x008c, 0x0f50, 0x0000, 0x0000, 0x0000, 0xff01},
+    {0x0127, (s16)0xf31c, (s16)0xfdf8, 0x0014, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0127, (s16)0xf150, (s16)0xfb14, (s16)0xf2ce, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x004c, (s16)0xf9c0, 0x00fe, 0x1522, (s16)0xffff, 0x0000, 0x0000, 0x0708},
+    {0x004c, (s16)0xee08, 0x010a, 0x0c80, (s16)0xffff, 0x4000, 0x0000, 0x0753},
+    {0x004c, 0x0714, 0x006f, 0x117a, (s16)0xffff, 0x4000, 0x0000, 0x0709},
+    {0x004c, 0x14b4, 0x0192, 0x06a4, (s16)0xffff, (s16)0xc000, 0x0000, 0x073e},
+    {0x0125, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x001e, 0x0000, 0x0daa, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0xff05},
+    {0x0031, 0x0000, 0x0cb0, (s16)0xf31c, 0x0000, (s16)0x8000, 0x0000, 0x00f3},
+    {0x0031, (s16)0xfda8, 0x0cb0, (s16)0xf448, 0x0000, (s16)0x8000, 0x0000, 0x00f3},
+    {0x0031, 0x01f4, 0x0cb0, (s16)0xf448, 0x0000, (s16)0x8000, 0x0000, 0x00f3},
+    {0x00ed, 0x0000, 0x0315, 0x0834, 0x0000, 0x0000, 0x0000, 0x3000},
+    {0x00ed, (s16)0xecdc, 0x0140, 0x125c, 0x0000, 0x0000, 0x0000, 0x140a},
+    {0x00ed, 0x1068, (s16)0xfe0d, (s16)0xfbb4, 0x0000, (s16)0xe000, 0x0000, 0x3601},
+    {0x00ed, 0x0000, 0x0c95, (s16)0xef98, 0x0000, 0x0000, 0x0000, 0x1602},
+    {0x00f4, 0x0000, 0x0440, 0x0898, 0x0000, 0x0000, 0x0000, 0x0001},
+    {0x00ed, (s16)0xebb0, 0x016f, 0x1388, 0x0000, 0x0000, 0x0000, 0xf708},
+    {0x004c, (s16)0xee08, 0x012c, 0x08fc, (s16)0xffff, 0x0000, 0x0000, 0x073f},
+    {0x00ed, (s16)0xec78, 0x0212, (s16)0xf95c, 0x0000, 0x0000, 0x0000, 0x0009},
+    {0x011c, (s16)0xf31c, (s16)0xfd76, 0x0014, 0x00b6, 0x0000, 0x0000, 0xffff},
+    {0x00ed, (s16)0xfb50, (s16)0xfe0d, 0x0578, 0x0000, 0x0000, 0x0000, 0x050b},
+    {0x00ed, 0x17d4, 0x0320, (s16)0xf2b8, 0x0000, 0x0000, 0x0000, 0x200c},
+    {0x00ed, (s16)0xfed4, 0x0315, 0x0898, 0x0000, 0x0000, 0x0000, 0x310d},
+    {0x00ed, 0x012c, 0x0315, 0x0898, 0x0000, 0x0000, 0x0000, 0x320e},
+    {0x00ed, 0x1770, 0x018d, 0x06a4, 0x0000, (s16)0xc000, 0x0000, 0x330f},
+    {0x00ed, (s16)0xe82c, 0x061f, 0x0c80, 0x0000, (s16)0x8000, 0x0000, 0x3410}};
+
+PathNode sMainCastlePathNodes[220] = {{(s16)0xff38, 0x030f, 0x0c1c},
+                                     {0x0000, 0x0315, 0x0834},
+                                     {0x00c8, 0x0308, 0x0c1c},
+                                     {0x0190, 0x02e5, 0x1324},
+                                     {0x0384, 0x0267, 0x1324},
+                                     {0x03e8, 0x0206, 0x1130},
+                                     {0x0000, 0x02f6, 0x0e10},
+                                     {0x0fa0, (s16)0xfe0d, (s16)0xf9c0},
+                                     {0x1068, (s16)0xfe0d, (s16)0xfbb4},
+                                     {0x1130, (s16)0xfe0d, (s16)0xff38},
+                                     {0x0e10, (s16)0xfe0d, 0x012c},
+                                     {0x0514, (s16)0xfe0d, 0x0000},
+                                     {(s16)0xfc7c, (s16)0xfe0d, 0x0384},
+                                     {(s16)0xf18c, (s16)0xfe0d, 0x01f4},
+                                     {(s16)0xeffc, (s16)0xfe0d, (s16)0xfe70},
+                                     {(s16)0xf448, (s16)0xfe0d, (s16)0xfe0c},
+                                     {(s16)0xf8f8, (s16)0xfe0d, 0x00c8},
+                                     {(s16)0xfc7c, (s16)0xfe0d, 0x0514},
+                                     {0x0000, (s16)0xfe0e, 0x02bc},
+                                     {0x06a4, (s16)0xfe0d, 0x0578},
+                                     {0x11f8, (s16)0xfe0d, 0x00c8},
+                                     {0x0e10, (s16)0xfe0d, (s16)0xf9c0},
+                                     {0x1004, 0x0064, (s16)0xf448},
+                                     {0x0ed8, 0x010f, (s16)0xf2b8},
+                                     {0x0e10, 0x000e, (s16)0xf510},
+                                     {0x02bc, 0x0c9d, (s16)0xf060},
+                                     {0x0000, 0x0c95, (s16)0xef98},
+                                     {(s16)0xf830, 0x0b72, (s16)0xeffc},
+                                     {(s16)0xf704, 0x0b25, (s16)0xf1f0},
+                                     {(s16)0xfb50, 0x0c67, (s16)0xf574},
+                                     {(s16)0xfa24, 0x0c13, (s16)0xf9c0},
+                                     {(s16)0xf704, 0x0aad, (s16)0xfa24},
+                                     {(s16)0xf5d8, 0x0ae0, (s16)0xf4ac},
+                                     {(s16)0xfc7c, 0x0c9d, (s16)0xf060},
+                                     {0x0000, 0x0cab, (s16)0xf18c},
+                                     {0x03e8, 0x0c84, (s16)0xef98},
+                                     {0x06a4, 0x0bc2, (s16)0xf0c4},
+                                     {0x05dc, 0x0c17, (s16)0xf2b8},
+                                     {0x0708, 0x0bc3, (s16)0xf894},
+                                     {0x0a8c, 0x0ac5, (s16)0xf4ac},
+                                     {0x0960, 0x0b09, (s16)0xf0c4},
+                                     {0x044c, 0x0c71, (s16)0xf060},
+                                     {(s16)0xf1f0, 0x0000, (s16)0xf510},
+                                     {(s16)0xf1f0, 0x0000, (s16)0xfda8},
+                                     {(s16)0xf18c, (s16)0xfe0d, 0x012c},
+                                     {0x0f3c, (s16)0xfe0d, 0x0258},
+                                     {(s16)0xebb0, 0x0000, (s16)0xf31c},
+                                     {(s16)0xeffc, 0x0000, (s16)0xf5d8},
+                                     {0x0ad2, 0x00af, 0x14ac},
+                                     {0x0dba, 0x00af, 0x1659},
+                                     {(s16)0xebd1, 0x01ce, 0x02c2},
+                                     {(s16)0xed7f, 0x01a8, 0x097a},
+                                     {(s16)0xf075, 0x01c0, 0x0b52},
+                                     {(s16)0xf413, 0x0211, 0x0bc2},
+                                     {(s16)0xf99a, 0x02b9, 0x08ea},
+                                     {0x005e, 0x0378, 0x090c},
+                                     {0x06b1, 0x0249, 0x08f3},
+                                     {0x0cde, 0x01ef, 0x06ba},
+                                     {0x11e5, 0x01ef, 0x06ba},
+                                     {0x12b9, 0x01ee, 0x064b},
+                                     {0x1463, 0x01ce, (s16)0xfffe},
+                                     {0x11f7, 0x0277, (s16)0xf99d},
+                                     {0x1368, 0x02a0, (s16)0xf64e},
+                                     {0x16b9, 0x0326, (s16)0xf5d8},
+                                     {0x19b2, 0x036f, (s16)0xf7e4},
+                                     {0x1a79, 0x031d, (s16)0xfb8d},
+                                     {0x18aa, 0x024e, 0x02ac},
+                                     {0x11d6, 0x01ef, 0x06c1},
+                                     {0x0cdf, 0x01ef, 0x06b8},
+                                     {0x083c, 0x01d4, 0x08ef},
+                                     {0x005d, 0x0378, 0x08f5},
+                                     {(s16)0xf7d3, 0x0261, 0x08fc},
+                                     {(s16)0xeca9, 0x01bb, 0x07a9},
+                                     {(s16)0xe902, 0x01a0, 0x06bf},
+                                     {(s16)0xe6c3, 0x0197, 0x04d4},
+                                     {(s16)0xe6c4, 0x01b1, 0x027d},
+                                     {(s16)0xe825, 0x01c7, 0x0111},
+                                     {(s16)0xea3e, 0x01cc, 0x0143},
+                                     {(s16)0xebb0, 0x016f, 0x1388},
+                                     {(s16)0xecdc, 0x0154, 0x14b4},
+                                     {(s16)0xecdc, 0x01be, 0x170c},
+                                     {(s16)0xe8f4, 0x01e4, 0x170c},
+                                     {(s16)0xe8f4, 0x01a3, 0x13ec},
+                                     {(s16)0xe890, 0x0238, (s16)0xf894},
+                                     {(s16)0xec78, 0x0212, (s16)0xf95c},
+                                     {(s16)0xe890, 0x016a, (s16)0xff9c},
+                                     {(s16)0xeb4c, 0x0167, 0x0190},
+                                     {(s16)0xeb4c, 0x015f, 0x044c},
+                                     {(s16)0xe8f4, 0x0145, 0x0514},
+                                     {(s16)0xe82c, 0x0153, 0x0258},
+                                     {(s16)0xec14, 0x0182, (s16)0xff38},
+                                     {(s16)0xea20, 0x017d, (s16)0xfe0c},
+                                     {(s16)0xe700, 0x016a, (s16)0xfe70},
+                                     {(s16)0xe890, 0x017d, 0x125c},
+                                     {(s16)0xecdc, 0x0140, 0x125c},
+                                     {(s16)0xecdc, 0x0168, 0x15e0},
+                                     {(s16)0xef34, 0x015b, 0x15e0},
+                                     {(s16)0xef34, 0x021d, 0x19c8},
+                                     {(s16)0xea84, 0x028b, 0x19c8},
+                                     {(s16)0xe9bc, 0x01cb, 0x170c},
+                                     {(s16)0xecdc, 0x01be, 0x170c},
+                                     {(s16)0xec78, 0x0156, 0x1388},
+                                     {(s16)0xe8f4, 0x0199, 0x1388},
+                                     {(s16)0xe8f4, 0x01e1, 0x16a8},
+                                     {(s16)0xe638, 0x0211, 0x16a8},
+                                     {(s16)0xe638, 0x01b5, 0x1324},
+                                     {(s16)0xe82c, 0x019a, 0x1324},
+                                     {(s16)0xe82c, 0x00fe, 0x0bb8},
+                                     {(s16)0xe958, 0x0115, 0x09c4},
+                                     {(s16)0xe958, 0x0138, 0x07d0},
+                                     {(s16)0xe638, 0x0118, 0x0834},
+                                     {(s16)0xe69c, 0x00fe, 0x0af0},
+                                     {(s16)0xe764, 0x00fe, 0x0bb8},
+                                     {(s16)0xe7c8, 0x00fe, 0x0e10},
+                                     {(s16)0xe3e0, 0x00fe, 0x0e10},
+                                     {(s16)0xe3e0, 0x00fe, 0x09c4},
+                                     {(s16)0xe69c, 0x0120, 0x07d0},
+                                     {(s16)0xea20, 0x013f, 0x07d0},
+                                     {(s16)0xebb0, 0x00fe, 0x0ce4},
+                                     {(s16)0xebb0, 0x00fe, 0x0fa0},
+                                     {(s16)0xe890, 0x00fe, 0x0fa0},
+                                     {(s16)0xf873, (s16)0xfe0d, 0x05dc},
+                                     {(s16)0xfb50, (s16)0xfe0d, 0x0578},
+                                     {0x044c, (s16)0xfe0e, 0x0190},
+                                     {0x0c80, (s16)0xfe0c, 0x0320},
+                                     {0x1068, (s16)0xfe0d, (s16)0xfda8},
+                                     {0x0e10, (s16)0xfe0d, (s16)0xf9c0},
+                                     {0x0f3c, 0x0211, (s16)0xf060},
+                                     {0x10cc, 0x0213, (s16)0xeed0},
+                                     {0x125c, 0x0213, (s16)0xf0c4},
+                                     {0x11f8, 0x020f, (s16)0xf9c0},
+                                     {0x14b4, 0x016a, 0x0000},
+                                     {0x12c0, 0x018a, 0x0640},
+                                     {0x0ce4, 0x018b, 0x0708},
+                                     {0x06a4, 0x01d1, 0x0960},
+                                     {0x0000, 0x02c5, 0x1004},
+                                     {(s16)0xfce0, 0x00fe, 0x14b4},
+                                     {(s16)0xfaec, 0x00fe, 0x1b58},
+                                     {(s16)0xeffc, 0x01ce, 0x1964},
+                                     {(s16)0xeae8, 0x028a, 0x19c8},
+                                     {(s16)0xe638, 0x01fd, 0x15e0},
+                                     {(s16)0xe444, 0x012e, 0x1130},
+                                     {(s16)0xe4a8, 0x00fe, 0x0ed8},
+                                     {(s16)0xe37c, 0x00fe, 0x0dac},
+                                     {(s16)0xe3e0, 0x00fe, 0x09c4},
+                                     {(s16)0xe5d4, 0x012a, 0x0514},
+                                     {(s16)0xe5d4, 0x0151, 0x01f4},
+                                     {(s16)0xe69c, 0x016a, (s16)0xff38},
+                                     {(s16)0xe7c8, 0x0171, (s16)0xfb50},
+                                     {(s16)0xe8f4, 0x022b, (s16)0xf894},
+                                     {(s16)0xec14, 0x0212, (s16)0xfa24},
+                                     {(s16)0xebb0, 0x0199, (s16)0xfd44},
+                                     {(s16)0xeb4c, 0x016d, 0x00c8},
+                                     {(s16)0xec78, 0x016a, 0x03e8},
+                                     {(s16)0xee6c, 0x016a, 0x0514},
+                                     {(s16)0xf1f0, 0x015e, 0x0578},
+                                     {0x15e0, 0x02af, (s16)0xf510},
+                                     {0x17d4, 0x0320, (s16)0xf2b8},
+                                     {0x1964, 0x0336, (s16)0xf4ac},
+                                     {0x17d4, 0x02dc, (s16)0xf6a0},
+                                     {(s16)0xf8f8, 0x023b, 0x0960},
+                                     {(s16)0xfed4, 0x0314, 0x0898},
+                                     {(s16)0xf5d8, 0x01ce, 0x0834},
+                                     {(s16)0xeffc, 0x0169, 0x06a4},
+                                     {(s16)0xe764, 0x0129, 0x076c},
+                                     {(s16)0xe638, 0x00fe, 0x09c4},
+                                     {(s16)0xe764, 0x00fe, 0x0bb8},
+                                     {(s16)0xef34, 0x0131, 0x0bb8},
+                                     {0x07d0, 0x0187, 0x08fc},
+                                     {0x012c, 0x0314, 0x0898},
+                                     {0x07d0, 0x0179, 0x0834},
+                                     {0x0c80, 0x0189, 0x06a4},
+                                     {0x11f8, 0x018b, 0x0708},
+                                     {0x14b4, 0x018f, 0x0514},
+                                     {0x1838, 0x01b5, 0x0514},
+                                     {0x1644, 0x0189, 0x0064},
+                                     {0x189c, 0x0211, (s16)0xfed4},
+                                     {0x19c8, 0x021b, 0x012c},
+                                     {0x189c, 0x01e8, 0x02bc},
+                                     {0x1450, 0x016d, 0x00c8},
+                                     {0x12c0, 0x018a, 0x0640},
+                                     {0x0c80, 0x0189, 0x076c},
+                                     {0x1964, 0x01d9, 0x0514},
+                                     {0x1770, 0x018d, 0x06a4},
+                                     {0x19c8, 0x0194, 0x076c},
+                                     {0x1af4, 0x0213, 0x03e8},
+                                     {0x19c8, 0x024e, (s16)0xfe70},
+                                     {0x170c, 0x02bd, (s16)0xf704},
+                                     {0x13ec, 0x0268, (s16)0xf3e4},
+                                     {0x157c, 0x02c9, (s16)0xf254},
+                                     {0x16a8, 0x02e0, (s16)0xf380},
+                                     {0x1450, 0x0261, (s16)0xf704},
+                                     {0x15e0, 0x0252, (s16)0xfa24},
+                                     {0x157c, 0x01d0, (s16)0xfd44},
+                                     {0x1900, 0x0217, (s16)0xff38},
+                                     {(s16)0xed40, 0x0102, 0x0c80},
+                                     {(s16)0xe82c, 0x00fe, 0x0c80},
+                                     {(s16)0xe82c, 0x00fe, 0x0fa0},
+                                     {(s16)0xe4a8, 0x00fe, 0x0fa0},
+                                     {(s16)0xe4a8, 0x01d1, 0x1388},
+                                     {(s16)0xe700, 0x01ab, 0x1324},
+                                     {(s16)0xe82c, 0x012c, 0x1130},
+                                     {(s16)0xe8f4, 0x00fe, 0x0fa0},
+                                     {(s16)0xef34, 0x00fe, 0x0fa0},
+                                     {(s16)0xef34, 0x015b, 0x15e0},
+                                     {(s16)0xecdc, 0x0168, 0x15e0},
+                                     {(s16)0xec78, 0x0153, 0x1324},
+                                     {(s16)0xea20, 0x017e, 0x1324},
+                                     {(s16)0xe8f4, 0x01b7, 0x14b4},
+                                     {(s16)0xe890, 0x01f1, 0x170c},
+                                     {(s16)0xec14, 0x01a3, 0x16a8},
+                                     {(s16)0xef34, 0x016e, 0x1644},
+                                     {(s16)0xef34, 0x021d, 0x19c8},
+                                     {(s16)0xeae8, 0x026e, 0x1964},
+                                     {(s16)0xe7c8, 0x0204, 0x170c},
+                                     {(s16)0xe5d4, 0x0202, 0x15e0},
+                                     {(s16)0xe69c, 0x01bb, 0x1388},
+                                     {(s16)0xe7c8, 0x0163, 0x11f8},
+                                     {(s16)0xe890, 0x00fe, 0x0fa0},
+                                     {(s16)0xebb0, 0x00fe, 0x0fa0}};

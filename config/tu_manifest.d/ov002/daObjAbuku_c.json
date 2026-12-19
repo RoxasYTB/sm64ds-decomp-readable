@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjAbuku_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_abuku.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_abuku.cpp",
+  "source": "src/game/actors/object/water_bubble.cpp",
+  "promoted_source": "src/game/actors/object/water_bubble.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

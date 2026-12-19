@@ -10,7 +10,7 @@ Operates on copies of `build/src/*.o` before mwldarm links them:
         (or aliases it directly if canonical is in the same `.o`).
       - In the canonical `.o`: appends a global `STT_FUNC` alias with the
         duplicate's symbol name pointing to the canonical section at offset 0.
-  * Never touches `delinks/*.o`, boot objects (up to `init_cp15.o`), or any `.o`
+  * Never touches `delinks/*.o`, boot objects (up to `crt0_cp15_setup.o`), or any `.o`
     whose `.text` contribution carries a relative pin in `reloc.lcf`.
   * Writes only modified `.o` copies under `out_dir` and emits an updated
     `objects.txt`, leaving `build/src/*.o` untouched.
@@ -91,7 +91,7 @@ def parse_lcf_regions(lcf_text):
                             has_pin = True
                         j += 1
                     is_boot = (region == "ARM9" and not boot_done)
-                    if base == "init_cp15.o":
+                    if base == "crt0_cp15_setup.o":
                         boot_done = True
                         is_boot = True
                     prev = info.get(base)

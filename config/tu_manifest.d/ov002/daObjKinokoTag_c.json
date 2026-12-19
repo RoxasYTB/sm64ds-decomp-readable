@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjKinokoTag_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_kinoko_tag.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_kinoko_tag.cpp",
+  "source": "src/game/actors/trigger/mega_mushroom_tag.cpp",
+  "promoted_source": "src/game/actors/trigger/mega_mushroom_tag.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

@@ -1,8 +1,8 @@
 {
   "id": "ov021/daGrock_c",
   "module": "ov021",
-  "source": "src/game/actors/d_a_grock.cpp",
-  "promoted_source": "src/game/actors/d_a_grock.cpp",
+  "source": "src/game/actors/object/rolling_rock.cpp",
+  "promoted_source": "src/game/actors/object/rolling_rock.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -10,8 +10,8 @@
     "contiguous linker run: 0x21121e8..0x2112d64, 12 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daGrock_c",
     "module sinit corroboration: 3 sinit(s) / 3 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "fold-lane-c-0929: loose src/d_a_grock.c (daGrock_c_classInit, 0x02112d64..0x02112db4) sits immediately after this TU's InitResources with no gap before the next class's TU (src/game/actors/d_a_obj_cv_shutter.cpp at 0x02112db4); folded in as `return new daGrock_c();` -- daGrock_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(968) + dEnemyBase_c::dEnemyBase_c() + vtable store + dExtSimpleModel_c/dExtShadowModel_c/dCcAcPos_c/dBgCh_Actr sub-object construction sequence byte-for-byte.",
-    "the compiler-generated __sinit_d_a_grock.cpp is byte-identical to retail __sinit_ov021_02113688 (0x40, five relocations). It constructs the model handle at 0x02114a50 (file 1492) and registers its destructor. The ctor word at 0x02113738 points at that initializer."
+    "fold-lane-c-0929: loose src/d_a_grock.c (daGrock_c_classInit, 0x02112d64..0x02112db4) sits immediately after this TU's InitResources with no gap before the next class's TU (src/game/actors/object/maze_cave_shutter.cpp at 0x02112db4); folded in as `return new daGrock_c();` -- daGrock_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(968) + dEnemyBase_c::dEnemyBase_c() + vtable store + dExtSimpleModel_c/dExtShadowModel_c/dCcAcPos_c/dBgCh_Actr sub-object construction sequence byte-for-byte.",
+    "the compiler-generated __sinit_rolling_rock.cpp is byte-identical to retail __sinit_ov021_02113688 (0x40, five relocations). It constructs the model handle at 0x02114a50 (file 1492) and registers its destructor. The ctor word at 0x02113738 points at that initializer."
   ],
   "sections": [
     {
@@ -135,7 +135,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_grock.cpp",
+      "symbol": "__sinit_rolling_rock.cpp",
       "address": "0x02113688",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -144,7 +144,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_grock.cpp",
+      "symbol": ".p__sinit_rolling_rock.cpp",
       "address": "0x02113738",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -191,13 +191,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_grock.cpp",
+      "symbol": "__sinit_rolling_rock.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_grock.cpp",
+      "symbol": ".p__sinit_rolling_rock.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -265,7 +265,7 @@
       "source": "0x02113738",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_grock.cpp",
+      "symbol": "__sinit_rolling_rock.cpp",
       "addend": 0,
       "target_module": "ov021",
       "target_address": "0x02113688"
@@ -638,7 +638,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7fBase_c18MarkForDestructionEv' differs between the legacy file that used to hold func_ov021_021123b0 and the one that held _ZN9daGrock_c8BehaviorEv; kept the first, the other is commented out for review Not a real conflict: the two spellings differed only in the parameter name.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c14TriplePoofDustEv' differs between the legacy file that used to hold func_ov021_021123b0 and the one that held _ZN9daGrock_c8BehaviorEv; kept the first, the other is commented out for review Not a real conflict: the two spellings differed only in the parameter name.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'Vec3') differs between the legacy file that used to hold func_ov021_02112544 and the one that held _ZN9daGrock_c13InitResourcesEv; kept the first, the other is commented out for review Both are kept, by scope: func_ov021_02112544 needs the file-scope Vec3 with an empty constructor and destructor, and InitResources declares its own POD Vec3 inside the function (see the comment above the file-scope struct).",
-    "The file-scope handle gCvGoroRockModelFile (model, file 1492) is defined in this TU; mwcc emits __sinit_d_a_grock.cpp, the ctor word, and the anonymous registration node @887. Class RTTI and vtable stay externalized; the claim stops at _ZTI9daGrock_c. The handwritten src/__sinit_ov021_02113688.c is retired.",
+    "The file-scope handle gCvGoroRockModelFile (model, file 1492) is defined in this TU; mwcc emits __sinit_rolling_rock.cpp, the ctor word, and the anonymous registration node @887. Class RTTI and vtable stay externalized; the claim stops at _ZTI9daGrock_c. The handwritten src/__sinit_ov021_02113688.c is retired.",
     "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (31 sections, 152 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -859,7 +859,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so this TU re-emits it with vague linkage. The cartridge keeps one copy at arm9 0x020072c0; this is that duplicate, not a second home."
+      "reason": "include/base_types.h gives Vector3 an empty inline destructor, so this TU re-emits it with vague linkage. The cartridge keeps one copy at arm9 0x020072c0; this is that duplicate, not a second home."
     },
     {
       "symbol": "_ZTS9daGrock_c",

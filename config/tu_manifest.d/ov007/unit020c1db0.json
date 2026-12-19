@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020c1db0",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_touch.c",
-  "promoted_source": "src/ui/menus/dsmt_touch.c",
+  "source": "src/menu/core/menu_touch_input.c",
+  "promoted_source": "src/menu/core/menu_touch_input.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",

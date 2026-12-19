@@ -1,16 +1,16 @@
 {
   "id": "ov006/dMgMCarlo2CardObj_c+dScMgMCarlo2_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_m_carlo2.cpp",
-  "promoted_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+  "source": "src/minigame/pair_a_gone.cpp",
+  "promoted_source": "src/minigame/pair_a_gone.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x020f8ef4..0x020fa75c, 25 functions, from config/arm9/overlays/ov006/delinks.txt and ov006/symbols.txt. Every function's end equals the next function's start (D1 0x020f8ef4+0x74 = D0 at 0x020f8f68, ... CardObj C1 0x020fa740+0x1c = 0x020fa75c), so the run has no interior gap and no unclaimed byte.",
-    "THE RANGE IS NOT NEW. main already carries `src/minigames/d_s_mg_m_carlo2.cpp: complete / .text start:0x020f8ef4 end:0x020fa75c` in config/arm9/overlays/ov006/delinks.txt. This registration therefore widens no span and relinquishes no legacy entry -- the only change is the manifest entry itself, the same shape ov006/dScMgSlot1_c_classInit landed as (#2767). The queue row's blocker cited src/actors/dScMgMCarlo2_c.cpp, which does not exist in the tree; the real one-legacy-file is src/minigames/d_s_mg_m_carlo2.cpp, and the row's own reading was right: this TU needs manifest registration, not a shard merge.",
+    "THE RANGE IS NOT NEW. main already carries `src/minigame/pair_a_gone.cpp: complete / .text start:0x020f8ef4 end:0x020fa75c` in config/arm9/overlays/ov006/delinks.txt. This registration therefore widens no span and relinquishes no legacy entry -- the only change is the manifest entry itself, the same shape ov006/dScMgSlot1_c_classInit landed as (#2767). The queue row's blocker cited src/actors/dScMgMCarlo2_c.cpp, which does not exist in the tree; the real one-legacy-file is src/minigame/pair_a_gone.cpp, and the row's own reading was right: this TU needs manifest registration, not a shard merge.",
     "two classes, both the cartridge's own RTTI spelling -- nothing is coined, so the coined-name RTTI-home refusal does not apply. dScMgMCarlo2_c: _ZTI14dScMgMCarlo2_c at ov006:0x0213d714, _ZTS14dScMgMCarlo2_c at 0x0213d730, _ZTV14dScMgMCarlo2_c at 0x0213d7e8. dMgMCarlo2CardObj_c: _ZTI19dMgMCarlo2CardObj_c at 0x0213d704, _ZTS19dMgMCarlo2CardObj_c at 0x0213d758, _ZTV19dMgMCarlo2CardObj_c at 0x0213d728. The scene class also owns the TU's four .data globals (sMCarlo2DeckSize..0x0213d700: board state, dealt-card count << 12, and the pick flag), the language-indexed tile-file table sMCarlo2CardNcgByLanguage, the sprite table sMCarlo2CardFrameSprites, and g_profile_MG_MCARLO2 at 0x0213d70c, whose word 0 relocates to dScMgMCarlo2_c_classInit.",
-    "TOP BOUNDARY IS REAL. 0x020fa75c starts the enrolled, complete src/minigames/d_s_mg_pachinko.cpp run (dScMgPachinko_c's own members, classInit at 0x020ff3ec) -- a different class, so the run cannot legitimately extend upward.",
+    "TOP BOUNDARY IS REAL. 0x020fa75c starts the enrolled, complete src/minigame/lakitu_pachinko.cpp run (dScMgPachinko_c's own members, classInit at 0x020ff3ec) -- a different class, so the run cannot legitimately extend upward.",
     "BOTTOM BOUNDARY: the enrolled, complete d_s_mg_m_carlo.cpp run (dScMgMCarlo_c's TU, 0x020f7634..0x020f8ef4, ending at 0x020f8ef4) abuts with a zero-byte gap. Both cuts are the delinker's and both runs are already enrolled complete. Inside this run, the scene's classInit (dScMgMCarlo2_c_classInit at 0x020fa6ac) sits just before the final function, the card class's out-of-line C1 (0x020fa740 + 0x1c = 0x020fa75c, the run end).",
     "module sinit corroboration: ov006's .ctor table is 31 entries at 0x0213356c..0x021335e8 (read out of extracted/overlays/overlay_0006.bin, module base 0x020bfec0) and NOT ONE of them points inside 0x020f8ef4..0x020fa75c -- every entry targets the __sinit cluster 0x0212f4c4..0x021333e0, and the TU's own dScMgMCarlo2_c_classInit is invoked from that cluster rather than registered directly. The scene's D1 and D0 are compiler-emitted: ~dScMgMCarlo2_c is inline in dScMgMCarlo2_c.h, so InitResources is the key function and the vtable emitted here makes the compiler emit both out of line in cartridge order (the source file says so at its foot, and the ROM order proves it: D1/D0 open the run)."
   ],
@@ -53,182 +53,182 @@
       "symbol": "_ZN14dScMgMCarlo2_cD1Ev",
       "address": "0x020f8ef4",
       "size": "0x00000074",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 0
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_cD0Ev",
       "address": "0x020f8f68",
       "size": "0x00000088",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 1
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_cD1Ev",
       "address": "0x020f8ff0",
       "size": "0x00000010",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 2
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c11UpdateBoardEv",
       "address": "0x020f9000",
       "size": "0x000004f4",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 3
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c14FlipDealtCardsEv",
       "address": "0x020f94f4",
       "size": "0x0000006c",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 4
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c13DrawCardValueEv",
       "address": "0x020f9560",
       "size": "0x00000090",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 5
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c10BoardReadyEv",
       "address": "0x020f95f0",
       "size": "0x00000078",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 6
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c9BoardBusyEv",
       "address": "0x020f9668",
       "size": "0x00000078",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 7
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c16HasRemovablePairEv",
       "address": "0x020f96e0",
       "size": "0x00000080",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 8
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c10SetupBoardEP19dMgMCarlo2CardObj_c",
       "address": "0x020f9760",
       "size": "0x0000017c",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 9
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c6RenderEv",
       "address": "0x020f98dc",
       "size": "0x000000b8",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 10
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c6UpdateEi",
       "address": "0x020f9994",
       "size": "0x00000258",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 11
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c7HitTestEv",
       "address": "0x020f9bec",
       "size": "0x000000d0",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 12
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c10IsPairWithEPS_",
       "address": "0x020f9cbc",
       "size": "0x000000ac",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 13
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c8FlipAwayEi",
       "address": "0x020f9d68",
       "size": "0x00000050",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 14
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c6DealInEi",
       "address": "0x020f9db8",
       "size": "0x00000188",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 15
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_c4InitEi",
       "address": "0x020f9f40",
       "size": "0x000000a0",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 16
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c16CleanupResourcesEv",
       "address": "0x020f9fe0",
       "size": "0x0000001c",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 17
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c6RenderEv",
       "address": "0x020f9ffc",
       "size": "0x00000140",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 18
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c8BehaviorEv",
       "address": "0x020fa13c",
       "size": "0x00000294",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 19
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c11CanEndStateEi",
       "address": "0x020fa3d0",
       "size": "0x00000104",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 20
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c10StartRoundEi",
       "address": "0x020fa4d4",
       "size": "0x00000098",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 21
     },
     {
       "symbol": "_ZN14dScMgMCarlo2_c13InitResourcesEv",
       "address": "0x020fa56c",
       "size": "0x00000140",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 22
     },
     {
       "symbol": "_Z24dScMgMCarlo2_c_classInitv",
       "address": "0x020fa6ac",
       "size": "0x00000094",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 23
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_cC1Ev",
       "address": "0x020fa740",
       "size": "0x0000001c",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 24
     },
     {
-      "symbol": "__sinit_d_s_mg_m_carlo2.cpp",
+      "symbol": "__sinit_pair_a_gone.cpp",
       "address": "0x0213195c",
       "size": "0x000000dc",
-      "legacy_source": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "legacy_source": "src/minigame/pair_a_gone.cpp",
       "ordinal": 25
     }
   ],
@@ -261,7 +261,7 @@
       "address": "0x021425a8",
       "size": "0x5c",
       "binding": "STB_GLOBAL",
-      "evidence": "sprite-word table copied by __sinit_d_s_mg_m_carlo2.cpp from sMgCardSprites"
+      "evidence": "sprite-word table copied by __sinit_pair_a_gone.cpp from sMgCardSprites"
     }
   ],
   "notes": [
@@ -270,7 +270,7 @@
     "The queue row predicted `compiler-only:>=16` from dScMgMCarlo2_c's ancestor chain (7 classes incl. self via build/rtti.json; floor 2x7+2). The measured output is recorded in verification.compilerOnlyOutput -- the compiler emits the two classes' own _ZTI/_ZTS/_ZTV records, the inherited vague-linkage RTTI of the dScMgSingle3DBase_c chain, and the compiler-generated D2 destructors; every one of them either has a configured ROM home (externalized after a cartridge compare) or is banked as a deadstrip policy. Nothing was widened or licensed to make the bytes reproduce.",
     "dMgMCarlo2CardObj_c's D0 and D2 are not in the ROM: the destructor is not virtual (the vtable's two slots are Render at 0x020f98dc and Update at 0x020f9994, read out of the overlay binary), so no vtable slot can target a deleting destructor, and the cartridge carries D1 (0x020f8ff0, size 0x10) only -- the next ROM function starts at 0x020f9000, exactly D1's end, leaving no room for either variant.",
     "No linkcheck key, by measurement rather than omission. Ordinary linkcheck forces the intact-object preparation for any already-enrolled TU, and that path requires a non-text claim this entry structurally cannot carry: every data byte the object emits is cartridge-owned (the 16 deadstrip-data policies above) and the delinks enrolment is .text-only. The --partial mode was also attempted and correctly reports 0/25: with a single enrolled TU object there are no N legacy objects to substitute per-function reductions for (those shards were absorbed by the f100-bank merge, PR #2652). The proof set for this shape is therefore the same one the sibling dScMgMCarlo_c TU carries: 25/25 text verify with clean objisolate and reloc-destinations, a whole-tree production compile with these exact policies (5102/5102 objects, 0 failed), the baseline control at 106/106 exact with 0 mismatching functions, and romdata_check on this file (16/16 records compared against the cartridge: 9 VERIFIED, 7 padding-only PARTIAL strings, 0 DIFFERS, 0 UNNAMED). This entry is not intact-object, so the intact-TU link control does not read it.",
-    "Folded __sinit_ov006_0213195c into this TU. mwcc emits __sinit_d_s_mg_m_carlo2.cpp, which copies the twenty-three words at sMgCardSprites into sMCarlo2CardSprites in the retail permutation (not address order). No compiler temps. The handwritten src/unnamed/ov006/__sinit_ov006_0213195c.c is retired.",
+    "Folded __sinit_ov006_0213195c into this TU. mwcc emits __sinit_pair_a_gone.cpp, which copies the twenty-three words at sMgCardSprites into sMCarlo2CardSprites in the retail permutation (not address order). No compiler temps. The handwritten src/unnamed/ov006/__sinit_ov006_0213195c.c is retired.",
     "LOCAL WORKER NOTE: this machine stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to this tree stock build and to the strict control, while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container fields outside every module range. The content proof is the same either way: moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, 106/106 modules, and the four owned ranges identical."
   ],
   "verification": {
@@ -661,31 +661,31 @@
       "undefReferenced"
     ],
     "substitutedObjectPaths": [
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp",
-      "src/minigames/d_s_mg_m_carlo2.cpp"
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp",
+      "src/minigame/pair_a_gone.cpp"
     ],
     "extraInertImports": 23,
     "extraImportsWithNoHome": [],
@@ -728,7 +728,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_m_carlo2.cpp",
+      "symbol": "__sinit_pair_a_gone.cpp",
       "address": "0x0213195c",
       "size": "0xdc",
       "binding": "STB_GLOBAL",
@@ -737,22 +737,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_m_carlo2.cpp",
+      "symbol": ".p__sinit_pair_a_gone.cpp",
       "address": "0x021335bc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "ctor-table word pointing at __sinit_d_s_mg_m_carlo2.cpp"
+      "evidence": "ctor-table word pointing at __sinit_pair_a_gone.cpp"
     }
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_m_carlo2.cpp",
+      "symbol": "__sinit_pair_a_gone.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global at this address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_m_carlo2.cpp",
+      "symbol": ".p__sinit_pair_a_gone.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally"
@@ -784,7 +784,7 @@
       "source": "0x021335bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_m_carlo2.cpp",
+      "symbol": "__sinit_pair_a_gone.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213195c"

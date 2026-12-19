@@ -1,8 +1,8 @@
 {
   "id": "arm9/spl_random",
   "module": "arm9",
-  "source": "src/engine/particle/spl_random.c",
-  "promoted_source": "src/engine/particle/spl_random.c",
+  "source": "src/lib/nnsys/spl/spl_rng.c",
+  "promoted_source": "src/lib/nnsys/spl/spl_rng.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

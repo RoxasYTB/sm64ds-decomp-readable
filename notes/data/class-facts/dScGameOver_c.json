@@ -88,7 +88,7 @@
     "direct_allocation_size": "0x98",
     "lower_bound": "InitResources zeroes five bytes at this+0x090..0x094 and Behavior/Render read them back, proving occupancy through 0x95.",
     "upper_bound": "dScGameOver_c_classInit at 0x020b1118 opens with _ZN7fBase_cnwEj(0x98) -- fBase_c::operator new with the literal 0x98. 0x98 - 0x95 = 3 bytes of trailing padding to the class's own 4-byte alignment.",
-    "member_extent": "Everything below 0x50 is inherited from fBase_c/dBase_c/dScene_c, which add no members of their own (include/dScene_c.h). InitResources fills four back-to-back 8-entry s16 arrays at 0x050/0x060/0x070/0x080 and Render reads the first two back; the five state bytes follow at 0x090.",
+    "member_extent": "Everything below 0x50 is inherited from fBase_c/dBase_c/dScene_c, which add no members of their own (include/game/scene/scene_base.h). InitResources fills four back-to-back 8-entry s16 arrays at 0x050/0x060/0x070/0x080 and Render reads the first two back; the five state bytes follow at 0x090.",
     "derived_allocation_witness": null
   },
   "fields": [
@@ -109,6 +109,6 @@
     "The identity of the global object at data_0209f5bc whose vtable slot 0x14 gates Behavior; only its call shape (a virtual call taking itself as receiver, returning a truth value) is proven.",
     "The element type of data_ov003_020b1824: Render passes each entry straight to OAM::Render's OamAttr* parameter, which proves the pointer type at that call and nothing about the pointed-to layout.",
     "Any vtable slot after slot 17: the linked bytes prove the table ends at 0x020b17e4, and no trailing null slot is present to preserve an otherwise unobservable declaration.",
-    "Whether dScGameOver_c declares an operator delete of its own: D0 deallocates through Memory::Deallocate(this, GAME_HEAP_PTR) inline, which is equally consistent with inheriting dScene_c's inline copy (the reading include/dScGameOver_c.h takes) and with a private copy of the same body."
+    "Whether dScGameOver_c declares an operator delete of its own: D0 deallocates through Memory::Deallocate(this, GAME_HEAP_PTR) inline, which is equally consistent with inheriting dScene_c's inline copy (the reading include/game/scene/game_over_scene.h takes) and with a private copy of the same body."
   ]
 }

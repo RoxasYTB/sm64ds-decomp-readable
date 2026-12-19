@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0202043c",
   "module": "arm9",
-  "source": "src/system/oam/OamAnimation_Restart.cpp",
-  "promoted_source": "src/system/oam/OamAnimation_Restart.cpp",
+  "source": "src/engine/render/sprite_anim_restart.cpp",
+  "promoted_source": "src/engine/render/sprite_anim_restart.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -35,7 +35,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "__sinit_OamAnimation_Restart.cpp",
+      "symbol": "__sinit_sprite_anim_restart.cpp",
       "address": "0x02074e80",
       "size": "0x4",
       "legacy_source": "src/unnamed/arm9/0207/__sinit_02074e80.c",
@@ -46,7 +46,7 @@
   "bss": [],
   "init": [
     {
-      "symbol": "__sinit_OamAnimation_Restart.cpp",
+      "symbol": "__sinit_sprite_anim_restart.cpp",
       "address": "0x02074e80",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -55,11 +55,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_OamAnimation_Restart.cpp",
+      "symbol": ".p__sinit_sprite_anim_restart.cpp",
       "address": "0x02086b84",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word for __sinit_OamAnimation_Restart.cpp, the slot before d_s_stage_methods.cpp"
+      "evidence": "constructor-table word for __sinit_sprite_anim_restart.cpp, the slot before d_s_stage_methods.cpp"
     }
   ],
   "compiler_only_output": [
@@ -73,13 +73,13 @@
   "defined_symbol_renames": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_OamAnimation_Restart.cpp",
+      "symbol": "__sinit_sprite_anim_restart.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured symbol at 0x02074e80 is global"
     },
     {
-      "symbol": ".p__sinit_OamAnimation_Restart.cpp",
+      "symbol": ".p__sinit_sprite_anim_restart.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; the configured symbol at 0x02086b84 is global"
@@ -91,7 +91,7 @@
       "source": "0x02086b84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_OamAnimation_Restart.cpp",
+      "symbol": "__sinit_sprite_anim_restart.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074e80"

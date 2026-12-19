@@ -1,8 +1,8 @@
 {
  "id": "arm9/FS_Archive",
  "module": "arm9",
- "source": "src/engine/fs/FS_Archive.cpp",
- "promoted_source": "src/engine/fs/FS_Archive.cpp",
+ "source": "src/lib/nitro/fs/fs_archives.cpp",
+ "promoted_source": "src/lib/nitro/fs/fs_archives.cpp",
  "status": "promoted",
  "boundary_confidence": "high",
  "boundary_evidence": [

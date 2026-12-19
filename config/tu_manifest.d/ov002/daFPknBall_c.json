@@ -1,8 +1,8 @@
 {
   "id": "ov002/daFPknBall_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_f_pkn_ball.cpp",
-  "promoted_source": "src/game/actors/d_a_f_pkn_ball.cpp",
+  "source": "src/game/actors/enemy/piranha_fireball.cpp",
+  "promoted_source": "src/game/actors/enemy/piranha_fireball.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x20f8858..0x20f9304, 9 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daFPknBall_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "classInit tail fold (0930c): daFPknBall_c_classInit (0x020f9304..0x020f934c) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x020f8858..0x020f934c, bounded above by src/game/actors/d_a_sound_obj.cpp, which starts exactly at 0x020f934c."
+    "classInit tail fold (0930c): daFPknBall_c_classInit (0x020f9304..0x020f934c) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x020f8858..0x020f934c, bounded above by src/game/actors/trigger/sound_object.cpp, which starts exactly at 0x020f934c."
   ],
   "sections": [
     {

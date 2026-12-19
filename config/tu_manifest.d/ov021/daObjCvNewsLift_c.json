@@ -1,8 +1,8 @@
 {
   "id": "ov021/daObjCvNewsLift_c",
   "module": "ov021",
-  "source": "src/game/actors/d_a_obj_cv_news_lift.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_cv_news_lift.cpp",
+  "source": "src/game/actors/platform/work_elevator.cpp",
+  "promoted_source": "src/game/actors/platform/work_elevator.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -311,7 +311,7 @@
     "FOLD: tu_map splits this class at 0x02111ec4, but the eleven functions from 0x02111ec4 through daObjCvNewsLift_c_classInit (0x02112168) belong to it. InitResources registers MainMeshCallback (0x02112128) and Platform0Callback to Platform3Callback (0x02111fe4, 0x02111f8c, 0x02111f34 and 0x02111edc) as the main-mesh and platform collision callbacks; each callback checks the other actor's actorID for 0xbf (the player) and calls a setter (OnPlatform3Ride to OnPlatform0Ride at 0x02111ec4, 0x02111f1c, 0x02111f74 and 0x02111fcc, or OnMainMeshRide at 0x02112024) that writes this class's fields at +0xc74..+0xc7e (OnMainMeshRide also writes mTargetRotation at +0xc5c..+0xc68, by direct stores or through Quaternion_FromVector3); the factory is this class's classInit and sits immediately before daGrock_c's D1 at 0x021121e8. So the run from D1 through classInit is one TU, as in the sibling ov021/daObjCvShutter_c.",
     "UpdateModelTransforms (0x02111434) was a fake match (a static asm helper standing in for the ROM's inline ands); it is now a real match as a void function that ends in Render's blink test with nothing after it, a dead test the ROM keeps, and it was enrolled complete before this promotion.",
     "Data continuation: notes/agents/handoffs/data-cvnews-metadata1017.md. Preserve the known13-word native initializer floor; the historical cvnews-sinit1015 issue2438 link is unrelated Dossunbar metadata, and current continuation authority is issue4048.",
-    "Static initializer folded: the four model/collision handles (ids 0x5d5..0x5d8) and the four-entry Vector3 platform-offset table are real definitions in d_a_obj_cv_news_lift.cpp, replacing the handwritten src/unnamed/ov021/__sinit_ov021_02113500.c. mwcc emits __sinit_d_a_obj_cv_news_lift.cpp (0x188), its .ctor word and the eight registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov021 .init, .ctor and .bss run in .text TU order; this TU's .bss 0x021149a0..0x02114a50 ends where d_a_grock's begins, and InitResources, CleanupResources, UpdateModelTransforms and UpdateClsnTransforms in this TU are the only .text that read the handles and table. Interior element addresses that dsd names by their own labels are recorded as table + offset, as mwcc emits them.",
+    "Static initializer folded: the four model/collision handles (ids 0x5d5..0x5d8) and the four-entry Vector3 platform-offset table are real definitions in d_a_obj_cv_news_lift.cpp, replacing the handwritten src/unnamed/ov021/__sinit_ov021_02113500.c. mwcc emits __sinit_work_elevator.cpp (0x188), its .ctor word and the eight registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov021 .init, .ctor and .bss run in .text TU order; this TU's .bss 0x021149a0..0x02114a50 ends where d_a_grock's begins, and InitResources, CleanupResources, UpdateModelTransforms and UpdateClsnTransforms in this TU are the only .text that read the handles and table. Interior element addresses that dsd names by their own labels are recorded as table + offset, as mwcc emits them.",
     "Collision property member calls replace local helper declarations. Reconciled 8 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (49 sections, 223 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -600,7 +600,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so Behavior's Vector3 locals make this TU re-emit it as vague linkage. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), and an enrolled source already owns it; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
+      "reason": "include/base_types.h gives Vector3 an empty inline destructor, so Behavior's Vector3 locals make this TU re-emit it as vague linkage. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), and an enrolled source already owns it; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
     },
     {
       "symbol": "_ZTI7fBase_c",
@@ -1346,7 +1346,7 @@
       "source": "0x02113734",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_cv_news_lift.cpp",
+      "symbol": "__sinit_work_elevator.cpp",
       "addend": 0,
       "target_module": "ov021",
       "target_address": "0x02113500"
@@ -1355,7 +1355,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_cv_news_lift.cpp",
+      "symbol": "__sinit_work_elevator.cpp",
       "address": "0x02113500",
       "size": "0x188",
       "binding": "STB_GLOBAL",
@@ -1364,7 +1364,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_cv_news_lift.cpp",
+      "symbol": ".p__sinit_work_elevator.cpp",
       "address": "0x02113734",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1415,13 +1415,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_cv_news_lift.cpp",
+      "symbol": "__sinit_work_elevator.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_cv_news_lift.cpp",
+      "symbol": ".p__sinit_work_elevator.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

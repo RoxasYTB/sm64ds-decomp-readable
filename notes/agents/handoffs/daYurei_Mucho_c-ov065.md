@@ -47,7 +47,7 @@ Two things had to be done by hand around it, both recorded in the rename commit:
   alongside a coined `_ZTV6Snufit` alias at the same address. The coined alias
   row was DELETED and nothing was added; exactly one spelling now survives at
   that address. The matching dead `extern int _ZTV6Snufit[];` came out of
-  `include/decl_common.h`.
+  `include/game/game_decls.h`.
 - `class_rename.py` regex-substitutes `symbols/actor_renames.tsv` in place, which
   erases the coined lineage the ledger exists to record. The eight rewritten rows
   had their `" (was <coined>)"` suffixes restored and eleven provenance rows were
@@ -125,16 +125,16 @@ and it now reports VERIFIED with 0 blind slots.
 
 ### Style oracle
 
-Templated from `src/game/actors/d_a_obj_ct_mecha03.cpp` and
+Templated from `src/game/actors/platform/clockwork_pendulum.cpp` and
 [config/tu_manifest.d/ov065/daObjCtMecha03_c.json](../../../config/tu_manifest.d/ov065/daObjCtMecha03_c.json) -- the most recent promoted
 [ov065](../../../config/arm9/overlays/ov065/symbols.txt) sibling and the one on the live `src/game/actors/` convention.
 `daObjCtMecha05_c` uses the older `src/game/actors/` path and is not the
-placement precedent. `src/game/actors/d_a_bmb.cpp` supplied the folded-factory shape,
+placement precedent. `src/game/actors/enemy/bob_omb.cpp` supplied the folded-factory shape,
 since Mecha03 has no factory in its TU.
 
 ### Destructor ordering
 
-`include/daYurei_Mucho_c.h` declares `virtual ~daYurei_Mucho_c() {}` inline, which
+`include/game/actors/enemy/snufit.h` declares `virtual ~daYurei_Mucho_c() {}` inline, which
 is what makes mwccarm emit the cartridge's D1-then-D0 pair (0x02115ee0,
 0x02115f28) with no homeless D2, and what makes this the class's key-function TU.
 
@@ -148,7 +148,7 @@ the expected ROM-ascending emission order on the first ordering tried.
 
 ### Declarations
 
-`_ZTV15daYurei_Mucho_c` is taken from `include/decl_common.h`, which the tree
+`_ZTV15daYurei_Mucho_c` is taken from `include/game/game_decls.h`, which the tree
 already carried for this class, rather than restated locally. Measured:
 `langmode_audit` `codegen_hacks/extern_vtable` is 164 at base and 164 at head,
 and `extern_vtable_classes` 167 and 167. No ratchet rise.
@@ -181,9 +181,9 @@ emitted bytes are unchanged. Same remedy as `V3Quad` in [ov002](../../../config/
 - Genuine methods vs bridges: 10 of the 23 are compiler-spelled
   `_ZN15daYurei_Mucho_c*` members. 12 remain `func_ov065_*` free functions inside
   the TU, plus the `extern "C"` factory.
-- Recovered layout: `include/daYurei_Mucho_c.h` is 103 lines with 2 `unk_` fields
+- Recovered layout: `include/game/actors/enemy/snufit.h` is 103 lines with 2 `unk_` fields
   and 3 `pad_` runs. The class size 0x3e4 is the ROM's own allocation literal, not
-  a rounded field span. `src/game/actors/d_a_yurei_mucho.cpp` still matches `tiers.py`'s
+  a rounded field span. `src/game/actors/enemy/snufit.cpp` still matches `tiers.py`'s
   `RAW_OFFSET` regex on 89 of its 888 lines (94 occurrences).
 - The `State` struct is now typed: both words are pointers-to-member, evidenced by
   the module's static initializer copying each object in as two 8-byte halves from
@@ -216,7 +216,7 @@ All commands run in `C:/tmp/sm64ds-sm64ds-yurei` at this tree, on the pinned
   ROM-ascending emission order, 13 compiler-only symbols all licensed.
 - **`tools/linkcheck.py` driven BY SYMBOL** (not by file stem): all 23 symbols
   VERIFIED, 0 diffs, 0 blind slots, run as
-  `--module ov065 --c src/game/actors/d_a_yurei_mucho.cpp --name <symbol> --addr <addr>
+  `--module ov065 --c src/game/actors/enemy/snufit.cpp --name <symbol> --addr <addr>
   --size <size>`. This is the gate that proves the corrected callee and the
   address-point bias link to the cartridge's exact bytes.
   Coverage limit stated plainly: `prepush_linkcheck.py --range 11ef9a7dd..HEAD`
@@ -224,15 +224,15 @@ All commands run in `C:/tmp/sm64ds-sm64ds-yurei` at this tree, on the pinned
   this TU itself as `[WARN] daYurei_Mucho_c NO-SYM`, because it resolves by file
   stem and a promoted TU defines many symbols. That gate proves nothing about this
   TU; the by-symbol run above is the proof.
-- **`tools/romdata_check.py --files src/game/actors/d_a_yurei_mucho.cpp`** -- 11 emitted
+- **`tools/romdata_check.py --files src/game/actors/enemy/snufit.cpp`** -- 11 emitted
   data symbols: VERIFIED 6 (180 bytes), PARTIAL 5 (52 bytes equal), **DIFFERS 0**,
   UNNAMED 0. The six verified are the four inherited typeinfo records, this class's
   own `_ZTI15daYurei_Mucho_c`, and **`_ZTV15daYurei_Mucho_c`, all 124 bytes of it --
   31 slots byte-exact at 0x0211cba4**, which independently confirms both the
   address point and the slot count. The five PARTIALs are the `_ZTS` type-name
   strings, short of the ROM's named extent by trailing alignment.
-  CONTROL: `src/game/actors/d_a_bmb.cpp` (landed, merged) reports 6/5/0/0, and
-  `src/game/actors/d_a_obj_ct_mecha03.cpp` (landed, merged) reports 6/5/0/0. Identical
+  CONTROL: `src/game/actors/enemy/bob_omb.cpp` (landed, merged) reports 6/5/0/0, and
+  `src/game/actors/platform/clockwork_pendulum.cpp` (landed, merged) reports 6/5/0/0. Identical
   shape.
 - **`tools/validate_merge.py --base origin/main --head HEAD`** with both ROM
   reports -- module fidelity 106/106 exact; byte-verified functions and code bytes
@@ -325,9 +325,9 @@ All commands run in `C:/tmp/sm64ds-sm64ds-yurei` at this tree, on the pinned
 - **The coined free function `Snufit_Kill` is retired too**, so the overlay does
   not carry a retired class name in one spelling and its ROM name in another.
   `extern int Snufit_Kill(int*);` was a dead declaration in
-  `include/decl_common.h` -- no definition, no caller, and no such symbol in
+  `include/game/game_decls.h` -- no definition, no caller, and no such symbol in
   [config/arm9/overlays/ov065/symbols.txt](../../../config/arm9/overlays/ov065/symbols.txt), which spells the function
-  `func_ov065_021177e4` (now in [src/game/actors/d_a_basabasa.cpp](../../../src/game/actors/d_a_basabasa.cpp)). It is deleted. It was NOT renamed to
+  `func_ov065_021177e4` (now in [src/game/actors/enemy/swoop.cpp](../../../src/game/actors/d_a_basabasa.cpp)). It is deleted. It was NOT renamed to
   `daYurei_Mucho_c_Kill`, because the shard's own attribution turned out to be
   wrong on both halves, refuted by three ROM reads recorded in the shard's
   header comment: 0x021177e4 is in no vtable in [ov065](../../../config/arm9/overlays/ov065/symbols.txt) (neither
@@ -409,7 +409,7 @@ These are class-local experiment results, not final current-main acceptance.
 The 12 address-named free helpers, manual factory, remaining raw storage and
 copy views continue under #2478. `SharedFilePtr` still has no recovered fields in
 its header: retain the measured direct +4 file-pointer load rather than calling
-`LoadFile` or inventing a field. The neighboring `func_ov065_021177e4` (now in [src/game/actors/d_a_basabasa.cpp](../../../src/game/actors/d_a_basabasa.cpp)) belongs to
+`LoadFile` or inventing a field. The neighboring `func_ov065_021177e4` (now in [src/game/actors/enemy/swoop.cpp](../../../src/game/actors/d_a_basabasa.cpp)) belongs to
 `daBasabasa_c`; its previously accepted provenance-only correction is preserved.
 
 ### Current-main composition
@@ -418,13 +418,13 @@ The repaired class now includes approved main
 `f4b2ce22a3021857de2bdb51f350db8f8017a17b`. YUR-01 carries main's
 `void OnTurnIntoEgg` contract into both the class declaration and definition.
 The former Snufit header and egg-method shard remain deleted; main's contract
-correction is preserved in `include/daYurei_Mucho_c.h` and the promoted TU. The
+correction is preserved in `include/game/actors/enemy/snufit.h` and the promoted TU. The
 shared Actor header is byte-for-byte main's version.
 
 The rename-ledger conflict was resolved as the exact three-way row multiset
 (3,573 rows), and attribution equals the recursive three-way merge. Both parent
 histories and their contributor records are preserved. The neighboring
-`func_ov065_021177e4` (now in [src/game/actors/d_a_basabasa.cpp](../../../src/game/actors/d_a_basabasa.cpp)) retains the accepted input's provenance-only correction.
+`func_ov065_021177e4` (now in [src/game/actors/enemy/swoop.cpp](../../../src/game/actors/d_a_basabasa.cpp)) retains the accepted input's provenance-only correction.
 
 Fresh **2004/b56** compilation on this composition verifies all 23 functions and
 4,280 text bytes, with zero blind words or differences. All 156 symbol references

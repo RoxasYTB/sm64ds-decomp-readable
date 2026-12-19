@@ -1,13 +1,13 @@
 {
   "id": "ov006/dScMgHanachan_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_hanachan_methods.cpp",
-  "promoted_source": "src/minigames/d_s_mg_hanachan_methods.cpp",
+  "source": "src/minigame/which_wiggler_steps.cpp",
+  "promoted_source": "src/minigame/which_wiggler_steps.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "WHOLE UNIT. tu_map calls 0x020ea280..0x020ede18 one contiguous linker run of 61 functions (build/tu_map.json, tools/tu_map.py). This TU licenses all 61, ROM ordinals 0..60, as one .text claim. Below it, 0x020ea1f0..0x020ea280 is dScMg3DEsp_c_classInit in src/d_s_mg3_d_esp.cpp, a different class; above it is dScMgHanachan_c_classInit in src/minigames/d_s_mg_hanachan.cpp (0x020ede18..0x020edec0), which tu_map does not put in this unit and which stays its own file.",
+    "WHOLE UNIT. tu_map calls 0x020ea280..0x020ede18 one contiguous linker run of 61 functions (build/tu_map.json, tools/tu_map.py). This TU licenses all 61, ROM ordinals 0..60, as one .text claim. Below it, 0x020ea1f0..0x020ea280 is dScMg3DEsp_c_classInit in src/d_s_mg3_d_esp.cpp, a different class; above it is dScMgHanachan_c_classInit in src/minigame/which_wiggler.cpp (0x020ede18..0x020edec0), which tu_map does not put in this unit and which stays its own file.",
     "class label(s): dScMgHanachan_c",
     "WIDENED from the earlier 49-function claim 0x020eac38..0x020ede18. The hole that bounded it, Wiggler_DrawTarget (0x020ea914, size 0x324), has since been byte-matched in its own file (src/func_ov006_020ea914.cpp; its delinks entry was not marked complete). With it the run is one piece. 12 shards were folded: D1, D0 and the ten functions Wiggler_Destroy..Wiggler_DrawTarget. Wiggler_DrawTarget matches here unchanged, with its file-global opt_strength_reduction off now a push/pop bracket.",
     "EDGE 2 IS GONE -- the two contradicting file-global pragmas were dissolved, not worked around. The previous promotion of this class took only ordinals 13..34 (22 functions) because four members reproduce only with `#pragma opt_strength_reduction off` (Wiggler_DrawField, Wiggler_CheckOffLeftA, Wiggler_CheckOffLeftB, Wiggler_StartPathB) and three only with it on (Wiggler_StepSegmentsA, Wiggler_StepSegmentsC, Wiggler_StartPathC), while _ZN15dScMgHanachan_c6RenderEv wants `#pragma opt_common_subs off`, which costs five other members when set file-wide. Whole-side scores measured then: SR off / OCS on = 44/49, SR on / OCS on = 42/49, SR off / OCS off = 40/49, and bracketing SR `off ... on` positionally was byte-identical to omitting it. All of that is true only while codegen is DEFERRED. With `#pragma defer_codegen off` at the top of the TU, mwccarm 2004/b56 generates each function at parse time and both pragmas bind POSITIONALLY: the four SR-off members carry their own `#pragma push / opt_strength_reduction off / #pragma pop` bracket, Render carries an opt_common_subs bracket, and all 49 reproduce in one compile. Measured on this TU, not inferred from a sibling. Superseded for strength reduction: no opt_strength_reduction bracket remains; the last two, on Wiggler_DrawField and Wiggler_StartPathB, were dropped when their seg / ang accesses were written as direct seg[i] / ang[i] indexing (#821).",
@@ -16,7 +16,7 @@
     "DESTRUCTOR ORDER. The cartridge has D1 at 0x020ea280 below D0 at 0x020ea2c8 and no D2 home. One out-of-line ~dScMgHanachan_c() under #pragma defer_codegen off emits D1 then D0 in that order; the D2 mwccarm also emits is a compiler_only_output deadstrip row.",
     "HISTORICAL KEY-FUNCTION/TEXT-ONLY STAGE: The out-of-line destructor is the class's first declared virtual, so this TU now emits _ZTV/_ZTI/_ZTS15dScMgHanachan_c and the ancestor RTTI chain (fBase_c, dBase_c, dScene_c, dScMgBase_c). Each is a deadstrip-data row with its canonical symbols.txt home; ov006 .data stays ROM-owned, so the TU stays text-only. Wiggler_DrawTarget's point type Vec2_ea914 also emits a 4-byte vague-linkage D1 with no cartridge copy; it is a deadstrip row. Current ownership is superseded for the complete0x0213c95c..0x0213ca7c native callback/profile data group; RTTI/vtable and neighboring data remain ROM-owned.",
     "SOURCE ORDER IS ROM-ASCENDING, lowest address first, under #pragma defer_codegen off; tubuild verify reports all 61 in ROM-ascending emission order.",
-    "OUTPUT PATH: src/minigames/d_s_mg_hanachan_methods.cpp, unchanged.",
+    "OUTPUT PATH: src/minigame/which_wiggler_steps.cpp, unchanged.",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)"
   ],
   "sections": [
@@ -604,7 +604,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_hanachan_methods.cpp",
+      "symbol": "__sinit_which_wiggler_steps.cpp",
       "address": "0x02130df8",
       "size": "0xa4",
       "binding": "STB_GLOBAL",
@@ -613,7 +613,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_hanachan_methods.cpp",
+      "symbol": ".p__sinit_which_wiggler_steps.cpp",
       "address": "0x021335a0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1032,13 +1032,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_hanachan_methods.cpp",
+      "symbol": "__sinit_which_wiggler_steps.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_hanachan_methods.cpp",
+      "symbol": ".p__sinit_which_wiggler_steps.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1340,7 +1340,7 @@
       "source": "0x021335a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_hanachan_methods.cpp",
+      "symbol": "__sinit_which_wiggler_steps.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02130df8"
@@ -1902,11 +1902,11 @@
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold Wiggler_Update and the one that held Wiggler_StepSegmentsB; kept the first, the other is commented out for review -- resolved by hand: the whole preamble was rewritten, one spelling chosen per name, and the odd call site cast; the commented-out alternate was deleted along with it. See the source file's declaration banner for the rule applied to each family.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold Wiggler_Update and the one that held Wiggler_StepSegmentsC; kept the first, the other is commented out for review -- resolved by hand: the whole preamble was rewritten, one spelling chosen per name, and the odd call site cast; the commented-out alternate was deleted along with it. See the source file's declaration banner for the rule applied to each family.",
     "Widening: the popup arrays sHanaStarPopup and sHanaPopups were declared several ways across the folded shards (three and four respectively). Each is declared once; sHanaPopups takes HanaPopup_Spawn's record type, because HanaPopup_Spawn DIFFs when it reaches the array through a cast, and the other functions cast to the record type their own shard used. Local tags are renamed per function (Ent_ea670, S_ea81c, E6_ea8e0, Vec2_ea914).",
-    "Widening: Wiggler_Destroy is the wiggler array's element destructor and takes the element in r0. include/dScMgHanachan_c.h and include/decl_common.h declared it (void); the header now declares (void *self) and the conflicting decl_common.h line was removed. Its only other use, src/minigames/d_s_mg_hanachan.cpp, takes its address.",
-    "The file-scope OamAttr* table sWigglerSprites is defined in this TU, so mwcc emits __sinit_d_s_mg_hanachan_methods.cpp byte-identical to retail __sinit_ov006_02130df8 (0xa4, eight literal-pool relocations: the five scalar globals, sHanaBackgroundPartsB, the vu32* ring sHanaBackgroundParts and the table itself), plus the .ctor word at 0x021335a0. The handwritten src/unnamed/ov006/__sinit_ov006_02130df8.c is retired; its delinks row is absorbed and symbols.txt renames the pair __sinit_d_s_mg_hanachan_methods.cpp / .p__sinit_d_s_mg_hanachan_methods.cpp.",
+    "Widening: Wiggler_Destroy is the wiggler array's element destructor and takes the element in r0. include/minigame/which_wiggler.h and include/game/game_decls.h declared it (void); the header now declares (void *self) and the conflicting decl_common.h line was removed. Its only other use, src/minigame/which_wiggler.cpp, takes its address.",
+    "The file-scope OamAttr* table sWigglerSprites is defined in this TU, so mwcc emits __sinit_which_wiggler_steps.cpp byte-identical to retail __sinit_ov006_02130df8 (0xa4, eight literal-pool relocations: the five scalar globals, sHanaBackgroundPartsB, the vu32* ring sHanaBackgroundParts and the table itself), plus the .ctor word at 0x021335a0. The handwritten src/unnamed/ov006/__sinit_ov006_02130df8.c is retired; its delinks row is absorbed and symbols.txt renames the pair __sinit_which_wiggler_steps.cpp / .p__sinit_which_wiggler_steps.cpp.",
     "Local scratch ROM matched this machine's baseline control (ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40). Recorded rom.sha256 is the fleet SHA the other intact-object entries on this main share.",
     "NATIVE DATA 2026-10-17: supersedes historical ROM-owned .data statement for0x0213c95c..0x0213ca7c only. This complete288-byte run contains35 native PMF literals and BaseSpawnInfo<void>. Nine Wiggler callbacks and two empty scene phases are real methods; typed assignments/comparisons/dispatch emit every literal. Full64 emitted function bodies and canonical relocation destinations were unchanged from accepted base in a fresh raw-object comparison. Exact consumer function/relocation offsets disambiguate repeated method targets. Neighboring scalar words and RTTI/vtable remain outside this claim. Names and production TU placement are reconstructed, not recovered original spellings or boundaries. See notes/agents/handoffs/data-hanachan-native1017.md.",
-    "2026-10-25 Vector2 adoption: Wiggler::seg is Vector2[5] (include/Vector2.h), and Wiggler declares its empty structors inline, so ~dScMgHanachan_c's body is empty (the compiler emits the mWiggler __cxa_vec_cleanup with Wiggler's destructor) and Wiggler_Destroy (0x020ea324) is renamed in place to the compiler's name for that inline body, _ZN15dScMgHanachan_c7WigglerD1Ev; mwccarm emits it right after D0, which is where the cartridge has it. Its own __cxa_vec_cleanup of seg passes Vector2's destructor, _ZN7Vector2D1Ev, as before. The inline members added to the headers (Wiggler's structors, Vector2's structors and its (x, y) constructor) consume twenty compiler numbers ahead of this TU's first @NNN, so every defined_symbol_renames[].from moved by exactly +20 (35 rows; base and head objects compared: same 35 @ symbols, each +20, same relocation sites). tubuild verify: 61/61 MATCH, objisolate clean, ROM-ascending -> TEXT-VERIFIED."
+    "2026-10-25 Vector2 adoption: Wiggler::seg is Vector2[5] (include/engine/math/vector_2d.h), and Wiggler declares its empty structors inline, so ~dScMgHanachan_c's body is empty (the compiler emits the mWiggler __cxa_vec_cleanup with Wiggler's destructor) and Wiggler_Destroy (0x020ea324) is renamed in place to the compiler's name for that inline body, _ZN15dScMgHanachan_c7WigglerD1Ev; mwccarm emits it right after D0, which is where the cartridge has it. Its own __cxa_vec_cleanup of seg passes Vector2's destructor, _ZN7Vector2D1Ev, as before. The inline members added to the headers (Wiggler's structors, Vector2's structors and its (x, y) constructor) consume twenty compiler numbers ahead of this TU's first @NNN, so every defined_symbol_renames[].from moved by exactly +20 (35 rows; base and head objects compared: same 35 @ symbols, each +20, same relocation sites). tubuild verify: 61/61 MATCH, objisolate clean, ROM-ascending -> TEXT-VERIFIED."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1920,10 +1920,10 @@
       "requested": [
         "_ZN15dScMgHanachan_cD2Ev",
         "_ZN7Vector2D1Ev",
-        "_ZN15dScMgHanachan_c7Wiggler37@class$671d_s_mg_hanachan_methods_cppD1Ev"
+        "_ZN15dScMgHanachan_c7Wiggler33@class$671which_wiggler_steps_cppD1Ev"
       ],
       "deadstripped": [
-        "_ZN15dScMgHanachan_c7Wiggler37@class$671d_s_mg_hanachan_methods_cppD1Ev",
+        "_ZN15dScMgHanachan_c7Wiggler33@class$671which_wiggler_steps_cppD1Ev",
         "_ZN15dScMgHanachan_cD2Ev",
         "_ZN7Vector2D1Ev"
       ],
@@ -2731,10 +2731,10 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "~Wiggler (emitted here at 0x020ea324) tears down Vector2 seg[5] at +0x18 through __cxa_vec_cleanup with _ZN7Vector2D1Ev, as retail does. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded (the Vector3 policy, ov025/daDpLift_c; ov006/dScMgBSC_c does the same for Vector2)."
+      "reason": "~Wiggler (emitted here at 0x020ea324) tears down Vector2 seg[5] at +0x18 through __cxa_vec_cleanup with _ZN7Vector2D1Ev, as retail does. include/engine/math/vector_2d.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded (the Vector3 policy, ov025/daDpLift_c; ov006/dScMgBSC_c does the same for Vector2)."
     },
     {
-      "symbol": "_ZN15dScMgHanachan_c7Wiggler37@class$629d_s_mg_hanachan_methods_cppD1Ev",
+      "symbol": "_ZN15dScMgHanachan_c7Wiggler33@class$629which_wiggler_steps_cppD1Ev",
       "disposition": "deadstrip",
       "reason": "DrawField groups its rotated points in one unnamed local struct whose members are Vector2, because _ZN7Vector26RotateEs takes them as Vector2 *. mwcc emits this four-byte empty destructor for the struct's nontrivial Vector2 members; it is compiler-only output with no retail function home (same shape as daPropeller_Heyho_c's @class D1 row). Re-keyed from @class$671 to @class$669 in round 9: func_0203d5dc over Vector2 (local extern dropped, Phase_Play pairs retyped) (measured from the compiled object). Re-keyed from class$669d to class$666d _ZN7Vector29SetScaledEPKS_i from Vector2Math.h, local copy dropped (measured from the compiled object). Re-keyed from class$666d to class$662d The single star popup is declared as a HanaStarPopup and its readers drop the cast-through-int spellings, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from class$662d to class$661d when the four popup record spellings became one HanaPopup record, which retired the anonymous typedef that consumed a uniquifier number. (measured from the compiled object). Re-keyed to $666 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object). Re-keyed from $666 to $629 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object)."
     }

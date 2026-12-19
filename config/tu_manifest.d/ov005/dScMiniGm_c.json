@@ -1,8 +1,8 @@
 {
   "id": "ov005/dScMiniGm_c",
   "module": "ov005",
-  "source": "src/minigames/d_s_mini_gm.cpp",
-  "promoted_source": "src/minigames/d_s_mini_gm.cpp",
+  "source": "src/minigame/minigame_select.cpp",
+  "promoted_source": "src/minigame/minigame_select.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -817,7 +817,7 @@
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70",
-      "reason": "This TU's out-of-line destructor is dScMiniGm_c's key function (`~dScMiniGm_c` is the first virtual declared in include/dScMiniGm_c.h), so mwccarm emits the whole ancestor chain's vague-linkage RTTI here as passengers: dScMiniGm_c -> dScene_c -> dBase_c -> fBase_c. fBase_c is the chain root, so its record is a __class_type_info with no base word -- arm9:0x02086d70 holds exactly two words, 0x0209a774 (the __class_type_info vptr, distinct from the 0x0209a764 __si_class_type_info vptr every other link uses) and 0x02086e60 (its type-name string), i.e. the 0x8 bytes verify reports for the copy in this object. romdata_check compares this object's bytes and relocations against that home before text-only isolation discards the duplicate."
+      "reason": "This TU's out-of-line destructor is dScMiniGm_c's key function (`~dScMiniGm_c` is the first virtual declared in include/minigame/minigame_select.h), so mwccarm emits the whole ancestor chain's vague-linkage RTTI here as passengers: dScMiniGm_c -> dScene_c -> dBase_c -> fBase_c. fBase_c is the chain root, so its record is a __class_type_info with no base word -- arm9:0x02086d70 holds exactly two words, 0x0209a774 (the __class_type_info vptr, distinct from the 0x0209a764 __si_class_type_info vptr every other link uses) and 0x02086e60 (its type-name string), i.e. the 0x8 bytes verify reports for the copy in this object. romdata_check compares this object's bytes and relocations against that home before text-only isolation discards the duplicate."
     },
     {
       "symbol": "_ZTS7fBase_c",

@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjPushblock_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_pushblock.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_pushblock.cpp",
+  "source": "src/game/actors/object/push_block.cpp",
+  "promoted_source": "src/game/actors/object/push_block.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -115,7 +115,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_pushblock.cpp",
+      "symbol": "__sinit_push_block.cpp",
       "address": "0x02101478",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -124,7 +124,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_pushblock.cpp",
+      "symbol": ".p__sinit_push_block.cpp",
       "address": "0x021080f4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -191,13 +191,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_pushblock.cpp",
+      "symbol": "__sinit_push_block.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_pushblock.cpp",
+      "symbol": ".p__sinit_push_block.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -322,7 +322,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "__sinit_d_a_obj_pushblock.cpp",
+      "symbol": "__sinit_push_block.cpp",
       "target_module": "ov002",
       "target_address": "0x02101478"
     },
@@ -703,7 +703,7 @@
     "Behavior's previous eight-byte wall disappears in the whole TU when the home-coordinate declarations remain beside their first uses, reproducing the retail load/register order.",
     "Leftover cleanup folded daObjPushblock_c_classInit (0x020b910c..0x020b9148) as return new daObjPushblock_c(); leaf operator new(unsigned long) forwards _ZN7fBase_cnwEj. Registry/factory-backed join: the factory sits immediately after InitResources and ends at daObjPowerUpItem_c D1.",
     "g_profile_PUSHBLOCK remains outside this manifest because data adjacency alone does not establish ownership.",
-    "The TU owns its two resource handles outright: PushblockModelFilePtr gObjPushblockModelFile(0x486) and PushblockClsnFilePtr gObjPushblockCollisionFile(0x487) are defined at file end in retail initializer order, so mwcc emits __sinit_d_a_obj_pushblock.cpp itself; the handwritten src/unnamed/ov002/__sinit_ov002_02101478.c is retired.",
+    "The TU owns its two resource handles outright: PushblockModelFilePtr gObjPushblockModelFile(0x486) and PushblockClsnFilePtr gObjPushblockCollisionFile(0x487) are defined at file end in retail initializer order, so mwcc emits __sinit_push_block.cpp itself; the handwritten src/unnamed/ov002/__sinit_ov002_02101478.c is retired.",
     "rom.sha256 records the shared stock SHA the other intact manifests carry (S38); this worktree's dump rebuilds sha256 ddab9300 with all module bytes and symbols byte-identical -- the same machine-local variance the dsd check-symbols errors come from.",
     "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (29 sections, 125 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
@@ -713,7 +713,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so the readable Vector3 locals re-emit its vague-linkage four-byte body. The cartridge keeps the canonical copy at arm9:0x020072c0; this emitted copy is checked against it before being discarded."
+      "reason": "include/base_types.h gives Vector3 an empty inline destructor, so the readable Vector3 locals re-emit its vague-linkage four-byte body. The cartridge keeps the canonical copy at arm9:0x020072c0; this emitted copy is checked against it before being discarded."
     },
     {
       "symbol": "_ZN10dBgActor_cD2Ev",

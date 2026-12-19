@@ -53,7 +53,7 @@
       "id": "capicon-source-reconstruction-001",
       "issue": "#4101",
       "kind": "reconstruction",
-      "location": "src/ui/hud/d_cap_icon.cpp and include/CapIcon.h",
+      "location": "src/menu/hud/cap_status_icon.cpp and include/menu/hud/cap_status_icon.h",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
       "reason": "Source and header are exactly unchanged. This task supplies native ABI metadata and preserves historical declaration choices without asserting recovered original source names/types.",
       "summary": "Existing encoded helpers, owner unique-ID offset access, unknown fields and codegen pragmas remain."
@@ -138,7 +138,7 @@
       "id": "capicon-source-reconstruction-001",
       "issue": "#4101",
       "kind": "reconstruction",
-      "location": "src/ui/hud/d_cap_icon.cpp and include/CapIcon.h",
+      "location": "src/menu/hud/cap_status_icon.cpp and include/menu/hud/cap_status_icon.h",
       "owner": "codex-capicon-bss-native1018",
       "reason": "Names/shared declarations change while all prior method bytes and relocation identities remain exact. Existing unique-ID offset, encoded helpers, unknown fields and positional codegen pragmas remain.",
       "summary": "Existing encoded helpers, owner unique-ID offset access, unknown fields and codegen pragmas remain."
@@ -178,7 +178,7 @@
     },
     {
       "id": "CAPICON-BSS-FLAG-EXTENT-001",
-      "location": "include/CapIconMgr.h",
+      "location": "include/menu/hud/cap_icon_manager.h",
       "kind": "reconstruction",
       "disposition": "deferred",
       "summary": "Minimal three-entry flag arrays retain original extent ambiguity.",
@@ -188,7 +188,7 @@
     },
     {
       "id": "CAPICON-BSS-COUNT-SENTINEL-001",
-      "location": "src/ui/hud/d_cap_icon.cpp Unlink",
+      "location": "src/menu/hud/cap_status_icon.cpp Unlink",
       "kind": "reconstruction",
       "disposition": "deferred",
       "summary": "Observed index3 count access is preserved without asserting its intent.",
@@ -198,7 +198,7 @@
     },
     {
       "id": "CAPICON-BSS-OWNER-001",
-      "location": "src/ui/hud/CapIconMgr.cpp",
+      "location": "src/menu/hud/cap_icon_manager.cpp",
       "kind": "reconstruction",
       "disposition": "deferred",
       "summary": "Manager ownership is an evidenced reconstruction assignment.",
@@ -208,7 +208,7 @@
     },
     {
       "id": "CAPICON-BSS-MANAGER-SOURCE-001",
-      "location": "src/ui/hud/CapIconMgr.cpp",
+      "location": "src/menu/hud/cap_icon_manager.cpp",
       "kind": "reconstruction",
       "disposition": "deferred",
       "summary": "Manager helper/field and call-contract reconstruction remains partial.",
@@ -228,7 +228,7 @@
     },
     {
       "id": "CAPICON-BSS-NAMES-001",
-      "location": "include/CapIconMgr.h",
+      "location": "include/menu/hud/cap_icon_manager.h",
       "kind": "reconstruction",
       "disposition": "deferred",
       "summary": "Six descriptive names are inferred from consumers.",
@@ -250,7 +250,7 @@
     "scope": "Native compile and layout, not final link/provider acceptance",
     "raw": [
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "base_sha256": "d8349f252de7574403565529041dcddcd3cba10fd330cdb942b60997b94f1b49",
         "candidate_sha256": "a24044c87cc1a6cc6d9746bd34f35530be39c053eca27e262d74705335889bb3",
         "prior_definitions": 11,
@@ -266,7 +266,7 @@
         ]
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "base_sha256": "8612001959a343fcebc1f4cc1a76e362ba00fddf1844c7a0843bf0b68d50467d",
         "candidate_sha256": "520d6b591db6c1f167ef938f669a36285baec4b46fdf963e76e4592ed7fab5d7",
         "prior_definitions": 12,
@@ -277,7 +277,7 @@
     ],
     "changed_spelling_sites": [
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa420",
         "offset": 636,
         "type": 2,
@@ -286,7 +286,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa420",
         "offset": 640,
         "type": 2,
@@ -295,7 +295,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa420",
         "offset": 644,
         "type": 2,
@@ -304,7 +304,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa79c",
         "offset": 24,
         "type": 2,
@@ -313,7 +313,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa6e4",
         "offset": 168,
         "type": 2,
@@ -322,7 +322,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa6e4",
         "offset": 172,
         "type": 2,
@@ -331,7 +331,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa6e4",
         "offset": 180,
         "type": 2,
@@ -340,7 +340,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa6cc",
         "offset": 20,
         "type": 2,
@@ -349,7 +349,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa858",
         "offset": 252,
         "type": 2,
@@ -358,7 +358,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa858",
         "offset": 256,
         "type": 2,
@@ -367,7 +367,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa960",
         "offset": 236,
         "type": 2,
@@ -376,7 +376,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aa960",
         "offset": 240,
         "type": 2,
@@ -385,7 +385,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aaa54",
         "offset": 844,
         "type": 2,
@@ -394,7 +394,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aaa54",
         "offset": 848,
         "type": 2,
@@ -403,7 +403,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aadac",
         "offset": 396,
         "type": 2,
@@ -412,7 +412,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aadac",
         "offset": 400,
         "type": 2,
@@ -421,7 +421,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aaf40",
         "offset": 428,
         "type": 2,
@@ -430,7 +430,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aaf40",
         "offset": 432,
         "type": 2,
@@ -439,7 +439,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aaf40",
         "offset": 456,
         "type": 2,
@@ -448,7 +448,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/CapIconMgr.cpp",
+        "source": "src/menu/hud/cap_icon_manager.cpp",
         "function": "func_ov001_020aaf40",
         "offset": 460,
         "type": 2,
@@ -457,7 +457,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "_ZN10dCapIcon_c6UnlinkEv",
         "offset": 272,
         "type": 2,
@@ -466,7 +466,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "_ZN10dCapIcon_c6UnlinkEv",
         "offset": 276,
         "type": 2,
@@ -475,7 +475,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "_ZN10dCapIcon_c19func_ov001_020ab228EPciih",
         "offset": 176,
         "type": 2,
@@ -484,7 +484,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "_ZN10dCapIcon_c19func_ov001_020ab228EPciih",
         "offset": 180,
         "type": 2,
@@ -493,7 +493,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "_ZN10dCapIcon_c19func_ov001_020ab228EPciih",
         "offset": 184,
         "type": 2,
@@ -502,7 +502,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "func_ov001_020ab2e4",
         "offset": 120,
         "type": 2,
@@ -511,7 +511,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "func_ov001_020ab2e4",
         "offset": 124,
         "type": 2,
@@ -520,7 +520,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "func_ov001_020ab2e4",
         "offset": 128,
         "type": 2,
@@ -529,7 +529,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "func_ov001_020ab2e4",
         "offset": 132,
         "type": 2,
@@ -538,7 +538,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "func_ov001_020ab2e4",
         "offset": 136,
         "type": 2,
@@ -547,7 +547,7 @@
         "addend": 0
       },
       {
-        "source": "src/ui/hud/d_cap_icon.cpp",
+        "source": "src/menu/hud/cap_status_icon.cpp",
         "function": "func_ov001_020ab2e4",
         "offset": 140,
         "type": 2,
@@ -884,7 +884,7 @@
       ]
     },
     "recommended_owner": {
-      "source": "src/ui/hud/CapIconMgr.cpp",
+      "source": "src/menu/hud/cap_icon_manager.cpp",
       "reason": "Primary manager owns request/dispatch lifetimes and20 of31 direct storage references; keep node/reset consumer separate and share declarations. This is a defensible reconstruction assignment, not recovered original TU identity.",
       "alternative": "All six native definitions in d_cap_icon.cpp also preserve the complete raw object. That alternative is retained in probes; initializer/reset placement alone cannot prove original ownership."
     },
@@ -899,9 +899,9 @@
     "planned_resources": [
       "class:dCapIcon_c",
       "class:CapIconMgr",
-      "file:src/ui/hud/CapIconMgr.cpp",
-      "file:src/ui/hud/d_cap_icon.cpp",
-      "file:include/CapIconMgr.h",
+      "file:src/menu/hud/cap_icon_manager.cpp",
+      "file:src/menu/hud/cap_status_icon.cpp",
+      "file:include/menu/hud/cap_icon_manager.h",
       "file:config/tu_manifest.d/ov001/CapIconMgr.json",
       "file:config/tu_manifest.d/ov001/dCapIcon_c.json",
       "file:config/arm9/overlays/ov001/symbols.txt",
@@ -955,19 +955,19 @@
       "Immutable source offer and independent source/runtime review before publication; no merge"
     ],
     "source_sha256": {
-      "src/ui/hud/CapIconMgr.cpp": "8d4aed564aefc320e6281a114de1058871bea1385586edd6cf5fd9282b0a5afb",
-      "src/ui/hud/d_cap_icon.cpp": "27907377145eba39320b8f48444f4b130dc45a3e27a04ebf8ce606e3d2e6e087",
-      "include/CapIcon.h": "9b6de967ee247685746373dccdeea6fb7db3ea578fa5362d3eb6c773ebdeeecb",
+      "src/menu/hud/cap_icon_manager.cpp": "8d4aed564aefc320e6281a114de1058871bea1385586edd6cf5fd9282b0a5afb",
+      "src/menu/hud/cap_status_icon.cpp": "27907377145eba39320b8f48444f4b130dc45a3e27a04ebf8ce606e3d2e6e087",
+      "include/menu/hud/cap_status_icon.h": "9b6de967ee247685746373dccdeea6fb7db3ea578fa5362d3eb6c773ebdeeecb",
       "config/tu_manifest.d/ov001/CapIconMgr.json": "c3d554d8151d7431ab092e72d304dd946af23eb39aa31b702086f916e66e119d",
       "config/tu_manifest.d/ov001/dCapIcon_c.json": "cb54e1784d88de60e33a2ad7d3686f743f1a27aed4c9f28abbe6e1a6f817191d",
       "config/arm9/overlays/ov001/symbols.txt": "afbb997bb2022b88a2309b804501d08b760fba1e27ba015f52fda3222407a68c",
       "config/arm9/overlays/ov001/delinks.txt": "a80c0e3a4b0515777157bef46ba9460ef5bbb9bea55905cd43e2341644f60cb5",
       "config/arm9/overlays/ov001/relocs.txt": "c7a8bb473dd7781113309d3c457a1c1303777fc1d8e5eaa9c8b8d3485fa7282b",
-      "src/runtime/actor/d_cap_enemy_arm9.cpp": "eb6166c2f0680f7067f2adf5c9141c608cc67677d12b3efa578ead0a7f845dca",
-      "src/game/actors/d_a_obj_mario_cap.cpp": "29ba7efc622426d3a28b7d0a4c985463176bc29b59cd29ce4fde4e3daf5db8ac",
-      "src/game/actors/d_a_dossy.cpp": "969e6294f51ac1977c15645859ee415e0da4f756643c0333aca646e82c838acd",
+      "src/game/actor/capturable_enemy_main.cpp": "eb6166c2f0680f7067f2adf5c9141c608cc67677d12b3efa578ead0a7f845dca",
+      "src/game/actors/item/cap.cpp": "29ba7efc622426d3a28b7d0a4c985463176bc29b59cd29ce4fde4e3daf5db8ac",
+      "src/game/actors/npc/dorrie.cpp": "969e6294f51ac1977c15645859ee415e0da4f756643c0333aca646e82c838acd",
       "src/engine/model/d_ext_shadow_model.cpp": "3bb9950bb758b931440e3dd3c316bddcf672c5bfa7a8c953aa17b4594f2eaccf",
-      "include/BMD_File.h": "daea7e7bd78efea36ae5607baff934e64ca593dc5ffd20b4d2c5e4aa0419b831"
+      "include/engine/model/model_file.h": "daea7e7bd78efea36ae5607baff934e64ca593dc5ffd20b4d2c5e4aa0419b831"
     },
     "artifacts_sha256": {
       "build\\capicon-bss\\all-incoming-references.json": "66a4b8ba39a52b8b79b045547a1d2c295b7239add26666e98ffa4b81c47285f2",

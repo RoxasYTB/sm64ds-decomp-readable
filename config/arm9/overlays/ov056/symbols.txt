@@ -9,8 +9,8 @@ sExWMapArea0TexAnimScales kind:data(any) addr:0x021115cc
 sExWMapArea0TexAnimMaterials kind:data(any) addr:0x021115d0
 sExWMapArea0TexAnimRotations kind:data(any) addr:0x02111624
 sExWMapArea0TexAnimTranslations kind:data(any) addr:0x02111a60
-__sinit_d_a_obj_ewm_ice_block.cpp kind:function(arm,size=0x6c) addr:0x02112b48
-.p__sinit_d_a_obj_ewm_ice_block.cpp kind:data(word) addr:0x02112bb4
+__sinit_big_moving_ice_block.cpp kind:function(arm,size=0x6c) addr:0x02112b48
+.p__sinit_big_moving_ice_block.cpp kind:data(word) addr:0x02112bb4
 sExWMapMinimapTiles kind:data(any) addr:0x02112bc0
 sExWMapStarCamera kind:data(any) addr:0x02112bc4
 sExWMapObjTable kind:data(any) addr:0x02112bc8

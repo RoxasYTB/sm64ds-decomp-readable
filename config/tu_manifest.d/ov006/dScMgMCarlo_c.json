@@ -1,8 +1,8 @@
 {
   "id": "ov006/dScMgMCarlo_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_m_carlo.cpp",
-  "promoted_source": "src/minigames/d_s_mg_m_carlo.cpp",
+  "source": "src/minigame/monte_carlo.cpp",
+  "promoted_source": "src/minigame/monte_carlo.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "goal": {
@@ -662,7 +662,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_m_carlo.cpp",
+      "symbol": "__sinit_monte_carlo.cpp",
       "address": "0x021318a0",
       "size": "0xbc",
       "binding": "STB_GLOBAL",
@@ -671,7 +671,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_m_carlo.cpp",
+      "symbol": ".p__sinit_monte_carlo.cpp",
       "address": "0x021335b8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -680,13 +680,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_m_carlo.cpp",
+      "symbol": "__sinit_monte_carlo.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_m_carlo.cpp",
+      "symbol": ".p__sinit_monte_carlo.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -718,7 +718,7 @@
       "source": "0x021335b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_m_carlo.cpp",
+      "symbol": "__sinit_monte_carlo.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021318a0"

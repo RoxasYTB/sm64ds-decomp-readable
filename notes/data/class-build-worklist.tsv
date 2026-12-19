@@ -10,7 +10,7 @@ dBgCh	DONE	include\dBgCh.h		4	arm9	9
 dBgPc	DONE	include\dBgPc.h		1	arm9	4
 dBgW	DONE	include\dBgW.h		1	arm9	19
 dCc_c	DONE	include\dCc_c.h		2	arm9	9
-dMgTrmpObjAdapter_c	MISSING	include/dMgTrmpObjAdapter_c.h (MISSING)		2	ov006	0
+dMgTrmpObjAdapter_c	MISSING	include/minigame/trampoline_object_adapter.h (MISSING)		2	ov006	0
 dThIcon_c	DONE	include\dThIcon_c.h		3	ov001	2
 std::type_info	BUILTIN	include/std.h (outer header, nested class MISSING)		1	arm9	0
 daDemo_c::param_c	DONE	include\daDemo_c.h		2		0
@@ -63,7 +63,7 @@ dBgW_Kc	DONE	include\dBgW_Kc.h	dBgW	1	arm9	15
 dCcAc_c	DONE	include\dCcAc_c.h	dCc_c	1	arm9	8
 dCcPos_c	DONE	include\dCcPos_c.h	dCc_c	0	arm9	6
 dMgTrmpRingObjAdapter_c	MISSING	include/dMgTrmpRingObjAdapter_c.h (MISSING)	dMgTrmpObjAdapter_c	1	ov006	0
-dMgTrmpln3DMario_c	MISSING	include/dMgTrmpln3DMario_c.h (MISSING)	dMgTrmpObjAdapter_c	0	ov006	0
+dMgTrmpln3DMario_c	MISSING	include/minigame/trampoline_mario_3d.h (MISSING)	dMgTrmpObjAdapter_c	0	ov006	0
 dMgPsOpt_c::TouchIcon_c	DONE	include\dMgPsOpt_c.h  [alias: header uses pre-rename name]	dThIcon_c	0	ov004	0
 dScEntry_c::icon_c	DONE	include\dScEntry_c.h  [alias: header uses pre-rename name]	dThIcon_c	0	ov075	0
 dScMgSlot1_c::betIcon_c	DONE	include\dScMgSlot1_c.h  [alias: header uses pre-rename name]	dThIcon_c	0	ov006	0
@@ -91,7 +91,7 @@ dExtBlendAnmModel_c	DONE	include\dExtBlendAnmModel_c.h  [alias: header uses pre-
 dFdColor_c	DONE	include\dFdColor_c.h  [alias: header uses pre-rename name]	dFdBrightness_c	3	arm9	4
 dBgW_KcMbg	DONE	include\dBgW_KcMbg.h	dBgW_Kc	1	arm9	16
 dCcAcPos_c	DONE	include\dCcAcPos_c.h	dCcAc_c	0	arm9	6
-dMgTrmpln2Mario_c	MISSING	include/dMgTrmpln2Mario_c.h (MISSING)	dMgTrmpRingObjAdapter_c	0	ov006	0
+dMgTrmpln2Mario_c	MISSING	include/minigame/trampoline_mario_model.h (MISSING)	dMgTrmpRingObjAdapter_c	0	ov006	0
 abi::__si_class_type_info	MISSING	include/abi.h (outer header, nested class MISSING)	abi::__class_type_info	0	arm9	0
 abi::__vmi_class_type_info	MISSING	include/abi.h (outer header, nested class MISSING)	abi::__class_type_info	0	arm9	0
 dBgActor_c	DONE	include\dBgActor_c.h	dActor_c	101	ov002	10
@@ -279,7 +279,7 @@ daObjPile_c	PARTIAL	include\daObjPile_c.h	dBgActor_c	0	ov091	8
 daObjPushblock_c	DONE	include\daObjPushblock_c.h	dBgActor_c	0	ov002	9
 daObjRcBuranko_c	DONE	include\daObjRcBuranko_c.h	dBgActor_c	0	ov036	6
 daObjRc_Guruguru_c	DONE	include\daObjRc_Guruguru_c.h	dBgActor_c	0	ov036	6
-daObjRc_Tikuwa_c	MISSING	include/daObjRc_Tikuwa_c.h (MISSING)	dBgActor_c	0	ov036	0
+daObjRc_Tikuwa_c	MISSING	include/game/actors/platform/donut_block.h (MISSING)	dBgActor_c	0	ov036	0
 daObjRotateUpdownLift_c	DONE	include\daObjRotateUpdownLift_c.h  [alias: header uses pre-rename name]	dBgActor_c	0	ov091	8
 daObjSeesaw_c	DONE	include\daObjSeesaw_c.h  [alias: header uses pre-rename name]	dBgActor_c	0	ov095	7
 daObjSimpleBg_c	DONE	include\daObjSimpleBg_c.h  [alias: header uses pre-rename name]	dBgActor_c	0	ov102	6
@@ -290,7 +290,7 @@ daObjSwitch_c	DONE	include\daObjSwitch_c.h	dBgActor_c	0	ov002	7
 daObjTatefuda_c	DONE	include\daObjTatefuda_c.h  [alias: header uses pre-rename name]	dBgActor_c	0	ov002	10
 daObjTdFuta_c	DONE	include\daObjTdFuta_c.h	dBgActor_c	0	ov032	6
 daObjTdWater_c	DONE	include\daObjTdWater_c.h	dBgActor_c	0	ov032	6
-daObjTtFuta_c	MISSING	include/daObjTtFuta_c.h (MISSING)	dBgActor_c	0	ov033	0
+daObjTtFuta_c	MISSING	include/game/actors/object/tiny_island_cover.h (MISSING)	dBgActor_c	0	ov033	0
 daObjTtWater_c	DONE	include\daObjTtWater_c.h  [alias: header uses pre-rename name]	dBgActor_c	0	ov033	6
 daObjWanwanShutter_c	DONE	include\daObjWanwanShutter_c.h	dBgActor_c	0	ov014	6
 daObjWc_Mizu_c	DONE	include\daObjWc_Mizu_c.h	dBgActor_c	0	ov029	6

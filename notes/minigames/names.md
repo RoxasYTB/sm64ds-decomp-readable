@@ -66,7 +66,7 @@ needs the usual gates.
 ## ov004 runtime helpers and globals (renamed 2026-10-14)
 
 These are free functions and data of the shared ov004 runtime
-(`src/minigames/d_s_mg_base.cpp`). Each was named from its body, and its body's
+(`src/minigame/minigame_scene_base.cpp`). Each was named from its body, and its body's
 comment in that file carries the detail. The `Mg_` prefix marks the minigame
 runtime. `Ov004_` marks a thunk that only forwards to an arm9 routine.
 
@@ -137,7 +137,7 @@ Handlers that serve one state are named after that state's `MG_STATE_*` name
 are now `Lose_Enter` / `Lose_Update`). Which handler serves which state is
 certain from the enter table in `SetState` and from which behaviour each enter
 handler installs; how sure each state's own name is stays with the enum's tags
-in `include/dMgState_c.h` (`RoundBanner5`, `LoseResume`, `RoundClearTop`,
+in `include/minigame/minigame_state.h` (`RoundBanner5`, `LoseResume`, `RoundClearTop`,
 `RetryPromptB`, `ScoreThenRound`, `RetryPromptWideB`, `DigitsThenRound` and
 `BannerEThenRound` are low). Shared handlers are named by
 what they do:
@@ -196,7 +196,7 @@ and a guess (unconfirmed):
 | 0x10, 0x13 | "LOVES ME", "LOVES ME NOT" | Flower |
 | 0x18..0x1a | the poker hand names | Card (Picture Poker) |
 
-**The `MgSharedState` enum** (`include/dMgState_c.h`, 2026-10-15). Every
+**The `MgSharedState` enum** (`include/minigame/minigame_state.h`, 2026-10-15). Every
 `Mg_SetSharedState(n)` call now passes a name. Each name describes the state's
 mechanics from the table above, and the enum marks the confidence of its
 meaning word per entry:
@@ -445,7 +445,7 @@ Medium confidence:
   - **Drawing:** `TrmpLine_Draw`/`DrawAll`.
   - **Behaviour:** the three states `StateFade`, `StateSettle` and `StateFlex`, each with its setter; `TrmpLine_PushJumper` applies the line's spring to the jumper.
   - **Setup:** `TrmpLine_CreateStartLineT1/T2`, the line each game starts with.
-- **`TrmpItem_*`.** The bouncing items of Trampoline2; the layout is in `include/TrmpItem.h` (pass 5).
+- **`TrmpItem_*`.** The bouncing items of Trampoline2; the layout is in `include/minigame/trampoline_item.h` (pass 5).
   - The nine motions, indexed by the item's kind byte (+0x98, `mMotionKind`), are named from their code (pass 5): `MotionStill`, `MotionPatrol` (moves along x, reversing at a size-dependent range), `MotionBob` (moves along y between two heights), `MotionSpin` (turns its facing 0x100 a frame), `MotionSway` (x speed flips with a phase), `MotionSpinSway`, `MotionHover` (y speed flips with a faster phase), `MotionSpinHover` and `MotionSpinDrift` (spins like MotionSpin but keeps its vertical speed). Each has its `SetMotion*`.
   - **Seen** (pass 4: each kind forced, then tracked; runtime-checks.md): 0 still, 1 slides side to side, 2 rises and falls, 3 spins in place, 4 sways on a timer, 5 sways and spins, 6 bobs on a timer, 7 bobs and spins, 8 spins in place on fixed axes. The items are rainbow rings.
   - In `dScMgTrampoline2_c::SpawnWave`, the local `faces[i]` holds the motion kind and `kinds[i]` the position index, so the locals and `Trmp2_PickFaceA/B` / `Trmp2_ColumnForKind` read backwards. Renaming them is a candidate for the next pass. Read that way, the dealer is: `Trmp2_ColumnForKind` maps a position (0..10) to one of five columns. `Trmp2_PickFaceA` picks a motion kind, sway (4/5) for positions below 5 and bob (6/7) above. `Trmp2_PickFaceB` can also give 8, spin in place. `Trmp2_OccupancyBits` marks the neighbouring columns a placed ring blocks. Candidate names: `PickMotionA/B`, `ColumnForPosition` and `BlockedColumns`. `SpawnWave` never ran in natural play, so this is from code.
@@ -667,7 +667,7 @@ The two Marios share their first five fields with the line code's jumper view (`
 - **Counters and tuning:** `sHeyhoUnsettledCount`, `sTrmpMariosOnLedges` and `sTrmpMariosInPlay` (the Trampoline scene checks `< 3`), `sTrmp3DBounceScale`, and the Monte Carlo boards (`sMCarloRows` × `sMCarloCols`, the deal and board timers, and MCarlo2's).
 - **Per-game state:** `sHanaStarPopups`, `sHanaRoundPattern` (the round's Wiggler layout, from a table), `sWigglerSprites`, `sRouletteLandedRacer`, `sAmidaLaneTargets` / `sAmidaLaneSaved`, `sLuigiSlotHandlers`, `sFallingPetalAxis` (medium), and the background file pointers `sJumpBackFile` / `sJump2BackFile`.
 - **Drawing helpers:** `sMgPaintWord`, `sTrmpBrushWord` and `sTrmp2BrushWord` (the one-word read-modify-write buffers the paint routines use on BG tiles), `sMgSparkleSprites`, `sD3DSubObjPalette`, `sTrmp2StarModelFile` (`ASSET_MINI_STAR_BMD`).
-- **Trampoline2's items are rings.** `TrmpItem`'s three models are `ASSET_RINGA/B/C_BMD` (`sTrmpItemRingAModelFile`, which was `sTrmpItemModelFile`, plus `...RingB...` and `...RingC...`). `include/TrmpItem.h` says so; the coined record name stays.
+- **Trampoline2's items are rings.** `TrmpItem`'s three models are `ASSET_RINGA/B/C_BMD` (`sTrmpItemRingAModelFile`, which was `sTrmpItemModelFile`, plus `...RingB...` and `...RingC...`). `include/minigame/trampoline_item.h` says so; the coined record name stays.
 - **More named in pass 7:** `sSmartballCellOrder`, `sTrmpStartLine` / `sTrmpStartLinePoints`, `sTrmpLineTexAddr` / `sTrmpLinePlttAddr`, `sHanaPickedIds` / `sHanaPickedLow` (medium), `sPanelSprites`, `sCardObjSprites`, `sRouletteRacerGoal`, `sRouletteTilePos`, `sRouletteResultsTimer`, the banner burst positions (`sBannerWaveFxPos`, `sBannerZoomFxPos`), `sTrmp3DHardBounceScale`, `sJump2Back02ModelFile`, `sHeyhoLayout`, `sJump3DArrangeLevel` / `sJump3DLayout`, and `sPsOptIconPosA/B`.
 - **`Trmp3DMario_JumpOff`** (was `Trmp3DMario_PickIdleAnim`, a medium guess). Both walk states call it when Mario reaches the jump point. It sets his gravity and a sideways speed toward the field (`sTrmp3DJumpOffSpeed` plus a random part), then enters `StateBounce`, so it starts a jump rather than picking an animation. Also `sTrmpAnyOnLedge` (holds off the door switch while a Mario stands on a ledge), `sD3DLanguageFile`, `sHanaSpinAngle`, `sTrmp2MarioPtrs`, and the PsOpt icon tables' second halves (`sPsOptIconPosAY` / `BY`, `sPsOptStylePos` / `Y`).
 - **Initialized data (pass 7):** `sTrmp2Lives` / `sTrmp3DLives` (start at 3; a miss takes one, 0 ends play), `sTrmpBounceAnimTable` (the bounce animations by `mAnim`), `sTrmpStartTouchX/Y` (medium: the intro's stylus point), `sHanaFieldWigglerCount`, `sHanaBackgroundParts`, `sSnowballCourseTiles` (the course column's tile words), `sRouletteTileBounds`, `sRouletteResultIndex`, `sSmartballMarkerSprites`, `sMCarloDeckSize`, `sMgScoreDigitsX/Y` (where `DrawScoreDigits` puts the result digits; `Mg_ResetBannerLayout` sets both to 0x80).
@@ -680,14 +680,14 @@ The two Marios share their first five fields with the line code's jumper view (`
   - `StateSurprisedThenSmile` and `StateSurprisedThenIdle` (were `StateAnim7` / `StateAnim7Loop`), after `PlayCheer` / `PlayCheerLoop`;
   - the texture animations `sPresenterLoseLoopTexAnim` and `sPresenterSmileTexAnim`.
 
-  `include/Presenter.h` holds the 0x1ac-byte layout, which the helpers read through `PRESENTER()` (36 sites). The embedded dExtBlendAnmModel_c, dExtSimpleModel_c, dExtAnmTexPat_c and dExtAnmTexSRT_c stay byte regions. `mTracking` and `mQuiet` are medium: only the constructor writes them.
+  `include/minigame/minigame_presenter.h` holds the 0x1ac-byte layout, which the helpers read through `PRESENTER()` (36 sites). The embedded dExtBlendAnmModel_c, dExtSimpleModel_c, dExtAnmTexPat_c and dExtAnmTexSRT_c stay byte regions. `mTracking` and `mQuiet` are medium: only the constructor writes them.
 - **The dealer is Luigi.** `Dealer_Construct` builds `MG/luigi_d.bmd`, and its thirteen animation slots resolve to `luigi_d_wait`, `shuffle_start`, `shuffle`, `deal_start`, `deal`, `deal_end`, `deal_end2`, `deal_wait`, `throw`, `win_start`, `win`, `win_end` and `lose.bca`. Two of the earlier names had the shuffle and the deal the wrong way round, so they are corrected:
   - `Dealer_StartShuffle` / `StateShuffle` (were `StartDeal` / `StateDeal`) play shuffle_start, then loop shuffle;
   - `Dealer_StartDeal` / `StateDeal` (were `StartCollect` / `StateCollect`) play deal_start, then loop deal, counting each card dealt (sound 0x142), and end with deal_end or deal_end2;
   - `StateSwap` plays throw, `StateReveal` the deal ends, and `StateWin` / `StateLose` their animations.
-  `include/Dealer.h` holds the 0x270-byte layout (`DEALER()`, 108 sites in the `Dealer_*` helpers): the shuffle and deal counters, the lamp timer, pattern and light angle, the thirteen animation files, and the once-per-loop sound flags. The embedded dExtBlendAnmModel_c, table dExtSimpleModel_c and MascotWalker stay byte regions.
-- **The mascot is Toad** (`MG/kino_d.bmd`, `kino_wait.bca`). `include/Mascot.h` holds the 0xac-byte layout: the look target, position, body yaw, head pitch and yaw (`Mascot_Draw` clamps them to ±0x1000 and ±0x2800), and the `mLooking` flag that `Mascot_LookAt` / `Mascot_StopLooking` set and clear. The helpers read it through `MASCOT()` (22 sites). `Mascot_Draw`'s local view now uses the same member names.
-- **The flower game's face is Yoshi.** `FlowerFace_Construct` loads `MG/yoshi_model.bmd`, the petal `MG/f_parts.bmd`, and `yoshi_wait`, `yoshi_pick`, `yoshi_like` and `yoshi_hate.bca`. So `FlowerFace_PlayLike` / `PlayHate` (were `PlayReactA` / `PlayReactB`) are the two endings, and `StateLike` / `StateHate` / `StatePick` were `StateReactA` / `StateReactB` / `StateReact`. `d_s_mg_flower.cpp` plays Like when `mPetalToggle` is 1, matching the red "LOVES ME" banner seen in play. `include/FlowerFace.h` holds Yoshi's 0xdac-byte record and the 0x98-byte `FallingPetal`.
+  `include/minigame/card_dealer.h` holds the 0x270-byte layout (`DEALER()`, 108 sites in the `Dealer_*` helpers): the shuffle and deal counters, the lamp timer, pattern and light angle, the thirteen animation files, and the once-per-loop sound flags. The embedded dExtBlendAnmModel_c, table dExtSimpleModel_c and MascotWalker stay byte regions.
+- **The mascot is Toad** (`MG/kino_d.bmd`, `kino_wait.bca`). `include/minigame/minigame_mascot.h` holds the 0xac-byte layout: the look target, position, body yaw, head pitch and yaw (`Mascot_Draw` clamps them to ±0x1000 and ±0x2800), and the `mLooking` flag that `Mascot_LookAt` / `Mascot_StopLooking` set and clear. The helpers read it through `MASCOT()` (22 sites). `Mascot_Draw`'s local view now uses the same member names.
+- **The flower game's face is Yoshi.** `FlowerFace_Construct` loads `MG/yoshi_model.bmd`, the petal `MG/f_parts.bmd`, and `yoshi_wait`, `yoshi_pick`, `yoshi_like` and `yoshi_hate.bca`. So `FlowerFace_PlayLike` / `PlayHate` (were `PlayReactA` / `PlayReactB`) are the two endings, and `StateLike` / `StateHate` / `StatePick` were `StateReactA` / `StateReactB` / `StateReact`. `d_s_mg_flower.cpp` plays Like when `mPetalToggle` is 1, matching the red "LOVES ME" banner seen in play. `include/minigame/flower_garden_face.h` holds Yoshi's 0xdac-byte record and the 0x98-byte `FallingPetal`.
 - **Smartball's board objects (pass 7).** The rewrite driver now covers the `cMgSmartball_*_c` methods, with the object base's members folded into each child. It kept 88 member reads in 16 methods and dropped none, so the scene's pinned spellings did not reach these methods. The fields it exposed are named: the base's `mTriggered` (was `unk_031`: raised when an object is triggered, as each class header describes), the spring's latched touch X (`mGrabX` / `mGrabXSaved`), and the wing's three trigger fields (`mTriggerTime`, `mTriggerPhase`, `mTriggerFlag`; Trigger writes them and nothing reads them back). The scene's own pinned helpers and the shadow structs the file lists keep their offsets.
 
 ## Pass 8 (2026-10-16): the data tables

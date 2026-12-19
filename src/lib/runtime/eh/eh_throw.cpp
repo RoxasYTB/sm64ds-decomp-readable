@@ -1,0 +1,35 @@
+#pragma exceptions on
+#include "game/player/player_walk_action.h"
+namespace std {
+void terminate();
+}
+
+extern void EH_FindActionTable(int handle, ActionIterator *ctx);
+
+extern struct CatchInfo *EH_FindRethrowCatchInfo(ThrowContext *c, struct ActionCursor *cursor);
+
+extern unsigned char *ReadUnsignedVarInt(unsigned char *p, int *out);
+extern "C" unsigned char *ReadSignedVarInt(unsigned char *p, int *out);
+
+extern "C" void EH_HandleThrow(ThrowContext *s) {
+    int local0;
+    struct ActionCursor ctx;
+    int blk[3];
+    unsigned char *q;
+    EH_FindActionTable(s->mReturnAddr, &ctx.iterator);
+    if (ctx.iterator.mActionTable == 0) {
+        std::terminate();
+    }
+    s->ReadFrameHeader(&ctx.iterator);
+    if (s->mThrowType != 0) {
+        s->mCatchInfo = 0;
+    } else {
+        s->mCatchInfo = EH_FindRethrowCatchInfo(s, &ctx);
+    }
+    q = s->FindHandler(&ctx, &local0);
+    blk[0] = q[1] | (q[2] << 8) | (q[3] << 16) | (q[4] << 24);
+    ReadSignedVarInt(ReadUnsignedVarInt(q + 5, &blk[1]), &blk[2]);
+    s->UnwindToAction(&ctx.iterator, (char *)q);
+    s->SetupCatchInfo(blk[2], local0);
+    s->JumpToLandingPad(&ctx.iterator, ctx.iterator.mFuncStart + blk[1]);
+}

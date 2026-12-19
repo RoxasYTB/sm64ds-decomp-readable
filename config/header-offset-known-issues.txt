@@ -15,12 +15,12 @@
 # name, so all four members come back UNPARSED. The offsets in the file are right;
 # the parser is what is short. Teaching DECL about `unsigned short`/`unsigned long`
 # and friends retires this entry.
-include/OamAttr.h
+include/engine/render/sprite_attributes.h
 
 # An anonymous inline aggregate as a member type -- `struct { s32 a; s32 b; } unk_034[3];`.
 # AGG matches a struct body with no nested braces, so a member whose type IS a brace
 # body cannot be walked. Two members affected.
-include/cMgSmartball_slot_c.h
+include/minigame/bingo_ball/bingo_ball_slot.h
 
 # --- a real disagreement, unresolved ----------------------------------------------
 # Four fields sit exactly 3 bytes later than the tool computes (0x4660 vs 0x465d, and
@@ -28,7 +28,7 @@ include/cMgSmartball_slot_c.h
 # 3 bytes too small, so either the header's comments or an earlier field's type is wrong.
 # Whichever it is, it is a pre-existing question about this header and not something the
 # validator work that wired this gate up should have been deciding.
-include/dScMgSlot1_c.h
+include/minigame/slot_machine_single.h
 
 # --- unskipped by the root-vptr change; each is a PARSER limit, not a layout defect ---
 # Until this batch landed, tools/check_header_offsets.py bailed out of any ROOT struct
@@ -41,42 +41,42 @@ include/dScMgSlot1_c.h
 
 # `Manager manager;` is fBase_c::Manager -- SceneNode(0x14) + 2 * fLiNdBaPr_c(0x10) =
 # 0x34. CLASS_SIZES is keyed by the bare tag, so it answered with
-# `Manager_size_must_be_0x3c` from include/Particle__Manager.h, an unrelated
+# `Manager_size_must_be_0x3c` from include/engine/particle/particle_pool.h, an unrelated
 # Particle::Manager, and reported the two fields after it 8 bytes late -- against a
 # header whose own `fBase_c_size_must_be_0x50` proves the comments right. The gate now
 # refuses instead of guessing (see _shadowed_by_nested). Deriving a local size for a
 # nested body that carries inline method definitions retires this entry.
-include/fBase_c.h
+include/game/framework/process_root.h
 
 # A pointer to MEMBER function -- `typedef void (dMgState_c::*Callback)();` -- is 8
 # bytes on this ABI, not 4, and DECL has no notion of one. Three members each.
-include/dMgState_c.h
-include/dMg3DEspModel_c.h
+include/minigame/minigame_state.h
+include/minigame/psyche_out_model.h
 
-# RETIRED from this list: include/dMgPsOpt_c.h. The lookup now reads the qualified
+# RETIRED from this list: include/minigame/psyche_out_options.h. The lookup now reads the qualified
 # name out of the assertion's own sizeof() operand instead of trying to derive it from
 # the typedef identifier, so `dMgPsOpt_c::TouchIcon_c` resolves and the header walks to
 # `struct spans 0x128` -- exactly its own dMgPsOpt_c_size_must_be_0x128.
 
 # `class X : public Y {` nested inside dPa_c. The nested-type consumer matches `struct`
 # only, so the body is not consumed and its `public:` falls through as a declaration.
-include/dPa_c.h
+include/engine/particle/particle_effects.h
 
 # `struct anmModel_c : param_c, dExtAnmModel_c {` nested inside daDemo_c. The
 # nested-type consumer allows exactly one base, so it does not match.
-include/daDemo_c.h
+include/game/actors/trigger/cutscene_object.h
 
 # `CLPS_BlockRef &operator=(CLPS_Block &block);`. The method-declaration pattern's type
 # character class has no `=` in it, so an assignment operator is not recognised as a
 # method and is read as a field.
-include/CLPS_BlockRef.h
+include/engine/collision/surface_params_ref.h
 
 # A function-pointer member spelled through a typedef (`BeforeClsnCallback
 # beforeClsnCallback;`). The size table knows no typedef'd pointer types, so the field
 # reads UNPARSED. Subclasses still size the base right; dBgW_Kc.h checks clean.
-include/dBgW.h
+include/engine/collision/terrain_world.h
 
 # Inline-DEFINED structors -- `dThIcon_c() {}`. The method-declaration pattern requires
 # a trailing `;`, which a defined-in-place body does not have, so both lines fall
 # through to DECL. Note the field list here is empty, so nothing is left unchecked.
-include/dThIcon_c.h
+include/menu/hud/touch_icon.h

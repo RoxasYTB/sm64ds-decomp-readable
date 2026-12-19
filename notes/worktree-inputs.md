@@ -72,7 +72,7 @@ the pin:
 ```python
 import sys; sys.path.insert(0, 'tools')
 import build_pin as B, pathlib
-B.verify(pathlib.Path('src/minigames/d_mg_trmpln2_mario.cpp'),
+B.verify(pathlib.Path('src/minigame/trampoline_mario_model.cpp'),
          'func_ov006_020cb030', 0x020cb030, 0x104, 'ov006')
 # -> (True, '2004/b56')
 ```

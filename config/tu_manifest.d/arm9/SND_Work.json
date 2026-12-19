@@ -1,8 +1,8 @@
 {
   "id": "arm9/SND_Work",
   "module": "arm9",
-  "source": "src/engine/snd/SND_Work.c",
-  "promoted_source": "src/engine/snd/SND_Work.c",
+  "source": "src/lib/nitro/snd/snd_shared_work.c",
+  "promoted_source": "src/lib/nitro/snd/snd_shared_work.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

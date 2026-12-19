@@ -1,8 +1,8 @@
 {
   "id": "arm9/StaticInitializers",
   "module": "arm9",
-  "source": "src/lib/runtime/StaticInitializers.c",
-  "promoted_source": "src/lib/runtime/StaticInitializers.c",
+  "source": "src/lib/runtime/cxx/cxx_static_init.c",
+  "promoted_source": "src/lib/runtime/cxx/cxx_static_init.c",
   "status": "promoted",
   "production_mode": "text-only",
   "boundary_confidence": "high",

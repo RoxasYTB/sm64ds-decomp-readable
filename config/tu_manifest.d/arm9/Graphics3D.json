@@ -1,14 +1,14 @@
 {
   "id": "arm9/Graphics3D",
   "module": "arm9",
-  "source": "src/engine/view/Graphics3D.cpp",
-  "promoted_source": "src/engine/view/Graphics3D.cpp",
+  "source": "src/engine/render/render_3d_setup.cpp",
+  "promoted_source": "src/engine/render/render_3d_setup.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "One contiguous run 0x0200f470..0x0200f658, 4 functions, gapless in config/arm9/delinks.txt. Read from the highest address down (mwccarm emits .text in reverse source order): Initialise3dGraphics (geometry-engine bring-up), func_0200f4f4 (calls Initialise3dGraphics, sets the texture banks, loads an identity view into data_0209b3ec and inverts it into data_0209b41c), func_0200f4b4 (matrix-stack reset through MTX_MODE/MTX_IDENTITY), CopyToViewMat (copies a camera matrix into data_0209b3ec and inverts it into data_0209b41c).",
     "Shared state: func_0200f4f4 and CopyToViewMat are the only writers of the view matrix pair in this region and use the identical copy-then-InvMat4x3 sequence; func_0200f4f4 calls Initialise3dGraphics, a callee defined earlier in the file, which is the order reverse emission predicts.",
-    "BOTTOM EDGE (high address): src/runtime/actor/d_actor.cpp begins at 0x0200f658.",
+    "BOTTOM EDGE (high address): src/game/actor/game_actor.cpp begins at 0x0200f658.",
     "TOP EDGE (low address): DisplayInitHookStub and FrameStartHookStub are empty `void f(void) {}` stubs and SetNumPlayers (0x0200f450) is game-state code; none touches the 3D registers or the view matrices. The empty stubs carry no evidence either way, so they stay out -- hence medium confidence."
   ],
   "sections": [

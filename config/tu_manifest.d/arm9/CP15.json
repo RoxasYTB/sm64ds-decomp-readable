@@ -1,8 +1,8 @@
 {
   "id": "arm9/CP15",
   "module": "arm9",
-  "source": "src/engine/cp15/CP15.c",
-  "promoted_source": "src/engine/cp15/CP15.c",
+  "source": "src/lib/nitro/os/os_cp15_cache.c",
+  "promoted_source": "src/lib/nitro/os/os_cp15_cache.c",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": "Assembly-only compiler input 0x02058bb0..0x02058c84. The adjacent ordinary C helpers were separated for host compilation (issue #3877). This boundary is a production packaging decision, not proof of the original Nintendo translation unit.",

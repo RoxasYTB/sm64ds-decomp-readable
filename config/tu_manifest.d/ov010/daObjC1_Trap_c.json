@@ -1,15 +1,15 @@
 {
   "id": "ov010/daObjC1_Trap_c",
   "module": "ov010",
-  "source": "src/game/actors/d_a_obj_c1_trap.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_c1_trap.cpp",
+  "source": "src/game/actors/object/castle_trap.cpp",
+  "promoted_source": "src/game/actors/object/castle_trap.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous class linker run: 0x021111a0..0x021119d0, 17 functions, including the collision callback body, its three-argument adapter, and the actor-table factory",
     "the PMF descriptors at 0x02112a78..0x02112aa0 relocate to the five state methods inside this run, while the class RTTI/SpawnInfo/vtable group at 0x02112aa0..0x02112b64 relocates back to its key function, lifecycle methods, destructor pair, and factory",
-    "the compiler-generated __sinit_d_a_obj_c1_trap.cpp is byte-identical to retail __sinit_ov010_0211203c (0xe0). It constructs the two resource handles and copies the five pointer-to-member descriptors into the state record. The ctor word at 0x0211219c points at that initializer. Class RTTI, profile, and vtable stay externalized.",
+    "the compiler-generated __sinit_castle_trap.cpp is byte-identical to retail __sinit_ov010_0211203c (0xe0). It constructs the two resource handles and copies the five pointer-to-member descriptors into the state record. The ctor word at 0x0211219c points at that initializer. Class RTTI, profile, and vtable stay externalized.",
     "The native CLPS block is now defined in this TU at 0x021122f8 (0x18 bytes: header plus two entries). The all-ones words that pad it to 32 bytes stay unclaimed."
   ],
   "sections": [
@@ -162,7 +162,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_c1_trap.cpp",
+      "symbol": "__sinit_castle_trap.cpp",
       "address": "0x0211203c",
       "size": "0xe0",
       "binding": "STB_GLOBAL",
@@ -171,7 +171,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_c1_trap.cpp",
+      "symbol": ".p__sinit_castle_trap.cpp",
       "address": "0x0211219c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -318,13 +318,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_c1_trap.cpp",
+      "symbol": "__sinit_castle_trap.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_c1_trap.cpp",
+      "symbol": ".p__sinit_castle_trap.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -538,7 +538,7 @@
       "source": "0x0211219c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_c1_trap.cpp",
+      "symbol": "__sinit_castle_trap.cpp",
       "addend": 0,
       "target_module": "ov010",
       "target_address": "0x0211203c"
@@ -1031,14 +1031,14 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so InitResources' Vector3 spawn position re-emits it with vague linkage. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by src/engine/view/d_camera_dtor.cpp; this object's copy is the identical 4-byte `bx lr` body with no relocations, and rombuild compares it against those cartridge bytes before discarding the duplicate."
+      "reason": "include/base_types.h gives Vector3 an empty inline destructor, so InitResources' Vector3 spawn position re-emits it with vague linkage. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by src/game/camera/camera_teardown.cpp; this object's copy is the identical 4-byte `bx lr` body with no relocations, and rombuild compares it against those cartridge bytes before discarding the duplicate."
     }
   ],
   "notes": [
     "State0..State4, GetSpawner, UpdateCollisionTransform, UpdateModelTransform, and OnCollision are inferred class-anchored aliases: the class identity, relationships, relocations, and codegen are proven, but the original private source spellings are not. Behavior dispatches through the state record this TU defines.",
     "The inline virtual destructor plus out-of-line InitResources key function emits retail's D1 then D0 pair with no D2 and no forcing or dummy output. A POD position local avoids introducing Vector3's unrelated vague-linkage destructor helper.",
     "daObjC1_Trap_c_classInit (historical alias Trap_Spawn) and func_ov010_02111984 retain their proven C ABI linkage. The factory is `return new daObjC1_Trap_c()`; leaf operator new(unsigned long) forwards fBase_c::operator new. `new` emits homeless _ZN10dBgActor_cD2Ev, deadstripped by compiler-only policy. The adapter is the measured three-argument callback boundary and immediately calls typed OnCollision.",
-    "The file-scope handles gC1TrapModelFile and gC1TrapCollisionFile and the state record sC1TrapStates are defined in this TU. mwcc emits __sinit_d_a_obj_c1_trap.cpp, the ctor word, two registration nodes, and five anonymous pointer-to-member descriptors. Class RTTI, profile, and vtable stay externalized; the data claim stops at 0x02112aa0, where _ZTI14daObjC1_Trap_c begins. CLPS sObjC1TrapClps stays external. The handwritten src/__sinit_ov010_0211203c.c is retired.",
+    "The file-scope handles gC1TrapModelFile and gC1TrapCollisionFile and the state record sC1TrapStates are defined in this TU. mwcc emits __sinit_castle_trap.cpp, the ctor word, two registration nodes, and five anonymous pointer-to-member descriptors. Class RTTI, profile, and vtable stay externalized; the data claim stops at 0x02112aa0, where _ZTI14daObjC1_Trap_c begins. CLPS sObjC1TrapClps stays external. The handwritten src/__sinit_ov010_0211203c.c is retired.",
     "Collision property member calls replace local helper declarations. Reconciled 7 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (42 sections, 141 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "sCastle1fStarCamera (0x021121c0..0x021122f8) and sCastle1fArea0SimpleObjects (0x02112318..0x02112a78) moved in from src/unnamed/ov010/data_ov010.c. The first abuts this TU CLPS block; the second abuts the state descriptors. The eight all-ones bytes at 0x02112310 stay unclaimed. Placeholder names kept. daKuriKing_c and daObjSimpleLift_c still name interior labels; those bytes stay in ov010."
   ],

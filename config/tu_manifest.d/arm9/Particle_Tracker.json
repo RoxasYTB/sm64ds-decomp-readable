@@ -1,8 +1,8 @@
 {
   "id": "arm9/Particle_Tracker",
   "module": "arm9",
-  "source": "src/engine/particle/Particle_Tracker.c",
-  "promoted_source": "src/engine/particle/Particle_Tracker.c",
+  "source": "src/engine/particle/particle_tracker_list.c",
+  "promoted_source": "src/engine/particle/particle_tracker_list.c",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

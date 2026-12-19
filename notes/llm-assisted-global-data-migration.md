@@ -472,8 +472,8 @@ Create an ignored request file, for example `build/data-requests.json`:
 
 ```json
 [
-  {"module": "ov047", "symbol": "data_ov047_02112408", "source": "src/game/actors/d_a_obj_km3_kuruma.cpp", "size": 12},
-  {"module": "ov047", "symbol": "data_ov047_02112638", "source": "src/game/actors/d_a_obj_km3_kuruma.cpp", "size": 8}
+  {"module": "ov047", "symbol": "data_ov047_02112408", "source": "src/game/actors/platform/sky_rickshaw.cpp", "size": 12},
+  {"module": "ov047", "symbol": "data_ov047_02112638", "source": "src/game/actors/platform/sky_rickshaw.cpp", "size": 8}
 ]
 ```
 

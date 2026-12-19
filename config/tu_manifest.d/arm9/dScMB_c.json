@@ -1,8 +1,8 @@
 {
   "id": "arm9/dScMB_c",
   "module": "arm9",
-  "source": "src/game/stages/d_s_mb.cpp",
-  "promoted_source": "src/game/stages/d_s_mb.cpp",
+  "source": "src/game/scene/download_play_scene.cpp",
+  "promoted_source": "src/game/scene/download_play_scene.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -185,7 +185,7 @@
   "notes": [
     "Text-only. The class's _ZTV/_ZTI/_ZTS and the nested graphCallback_c records stay in the cartridge .data at 0x02094364..0x0209440c; this TU re-emits them and deadstrips the copies.",
     "Destructor is the key function, defined out of line under defer_codegen off, so the file is ROM-ascending. D2 is deadstripped.",
-    "Static initializer folded: sMBGraphCallback, the scene's global dScMB_c::graphCallback_c, is now defined in this TU (it was declared u8[] in decl_common.h and built by the handwritten src/unnamed/arm9/0207/__sinit_02074fb8.c). graphCallback_c gains the inline constructor the retail initializer implies (mOwner(0); func_02034b1c sets the other fields later). mwcc emits __sinit_d_s_mb.cpp and its .ctor word; both plus the object's .bss are byte- and relocation-identical to retail. The class has no destructor, so there is no registration call and no @NNN node.",
+    "Static initializer folded: sMBGraphCallback, the scene's global dScMB_c::graphCallback_c, is now defined in this TU (it was declared u8[] in decl_common.h and built by the handwritten src/unnamed/arm9/0207/__sinit_02074fb8.c). graphCallback_c gains the inline constructor the retail initializer implies (mOwner(0); func_02034b1c sets the other fields later). mwcc emits __sinit_download_play_scene.cpp and its .ctor word; both plus the object's .bss are byte- and relocation-identical to retail. The class has no destructor, so there is no registration call and no @NNN node.",
     "Function-local static folded (0x020a0c5c..0x020a0c68): the hand-written `if (!(data_020a0c60 & 1)) { data_020a0c5c = heap->SetDefault(); data_020a0c60 |= 1; }` in LoadMultiBootResources was the decompiler's rendering of `static mHeap::Heap_t *sPrevHeap = heap->SetDefault();`. mwcc emits the guard test and store itself, byte- and relocation-identical. The loader-job flag sMBJobDone (was data_020a0c64) is defined here too, as the int it is; decl_common.h no longer declares it."
   ],
   "compiler_only_output": [
@@ -539,7 +539,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_s_mb.cpp",
+      "symbol": "__sinit_download_play_scene.cpp",
       "address": "0x02074fb8",
       "size": "0x2c",
       "binding": "STB_GLOBAL",
@@ -548,7 +548,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mb.cpp",
+      "symbol": ".p__sinit_download_play_scene.cpp",
       "address": "0x02086b94",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -557,13 +557,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mb.cpp",
+      "symbol": "__sinit_download_play_scene.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mb.cpp",
+      "symbol": ".p__sinit_download_play_scene.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -617,7 +617,7 @@
       "source": "0x02086b94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mb.cpp",
+      "symbol": "__sinit_download_play_scene.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074fb8"

@@ -18,14 +18,14 @@ in every daPly_c method to the derived member* -- 201 files include `daPly_c.h`.
 The measured cost of doing that: `reproducing` fell 11,059 -> 6,641,
 `module fidelity` 106/106 -> 20/106, and the linked image grew 320 bytes.
 
-So: before naming a daPly_c field `mFoo`, grep `include/dActor_c.h`,
-`include/dBase_c.h` and `include/fBase_c.h` for `mFoo`. The compiler will not warn
+So: before naming a daPly_c field `mFoo`, grep `include/game/actor/game_actor.h`,
+`include/game/framework/process_base.h` and `include/game/framework/process_root.h` for `mFoo`. The compiler will not warn
 you. The names below were checked that way; that is why 0x548 is `mPreClsnPos*`
 and not `mPrevPos*`.
 
 ## daPly_c -- named this pass
 
-`daPly_c::Behavior` (in `src/game/player/d_a_ply_methods.cpp`) is the single richest witness:
+`daPly_c::Behavior` (in `src/game/player/player_states.cpp`) is the single richest witness:
 it is the per-tick driver, so it holds the snapshot writes and the whole timer
 countdown block. Where a row cites "Behavior" that is the file meant.
 
@@ -73,7 +73,7 @@ countdown block. Where a row cites "Behavior" that is the file meant.
 - **Since named.** This list once also held 0x716/0x717, the `u16` countdowns
   0x6ac..0x6c4, the 0x744/0x750 vectors, the 0x75c..0x766 rotations, 0x64c/0x650,
   0x578/0x57c, 0x6f4, 0x727/0x728, 0x742 and 0x743. Later passes found readers
-  or arming sites for each; the evidence is in the `include/daPly_c.h` comments
+  or arming sites for each; the evidence is in the `include/game/player/player_actor.h` comments
   beside the names, not repeated here.
 - **0x0e0, 0x0ec, 0x154, 0x158, 0x160, 0x27c, 0x28c** -- these are not scalars at
   all. `CleanupResources` walks them as arrays (`this + i*4 + 0xdc`,
@@ -300,7 +300,7 @@ Still `unk_` in daKpa_c, with the reason:
 | 0x174 | `mHomePosX` | `InitResources` copies `mPosX/Y/Z` into 0x174/0x178/0x17c, then raises the Y copy by `unk_184 >> 3`. Saved-at-spawn position with a vertical offset. |
 | 0x178 | `mHomePosY` | as above; it is the one the `>> 3` term is added to. |
 | 0x17c | `mHomePosZ` | as above. |
-| 0x1a8 | `mSlotIndex` | `InitResources`: `mSlotIndex = AddSpikeBomb(this)`, and `AddSpikeBomb` returns the index of the first free slot in the eight-entry global [data_0209f3a4](../config/arm9/symbols.txt) (or -1). `ClearSpikeBomb` takes that index back (both in `src/game/stages/d_s_stage_methods.cpp`). |
+| 0x1a8 | `mSlotIndex` | `InitResources`: `mSlotIndex = AddSpikeBomb(this)`, and `AddSpikeBomb` returns the index of the first free slot in the eight-entry global [data_0209f3a4](../config/arm9/symbols.txt) (or -1). `ClearSpikeBomb` takes that index back (both in `src/game/stage/stage_scene.cpp`). |
 | 0x1ae | `mOpacity` | `InitResources` sets 0xff; `daKirai_c::Render` returns early on `< 8`. Full alpha at spawn plus a "too faint to bother drawing" guard is an opacity byte, and 0xff is not a plausible state id or counter. |
 
 Left `unk_` in daKirai_c: **0x180** (`Vec3_HorzLen` of the spawn position, i.e. a
@@ -315,7 +315,7 @@ Three more, all found while chasing the arrays.
 | offset | name | evidence |
 | --- | --- | --- |
 | 0x560/0x564/0x568 | `mWallNormalX/Y/Z` | The exact counterpart of `mFloorNormal*` three words earlier, and written the same way: [func_ov002_020c25a8](../src/game/player/d_a_ply_methods.cpp) (func 80 used to assemble TU) calls `SurfaceInfo::CopyNormalTo(dBgCh_Actr::GetWallResult(&mMeshClsn) + 4, &wn)` and stores `wn.x/y/z` into the three slots, then pushes the actor back out along it (`mPosX -= mWallNormalX * 2`, `mPosZ -= mWallNormalZ * 2`). Seven bodies read the X/Z pair back as `cstd::atan2(mWallNormalX, mWallNormalZ)` to recover the wall's facing -- `St_Shell_Main`, `St_OnWall_Main` (twice), `St_Balloon_Main`, `St_CrazedCrate_Main`, [func_ov002_020c2138](../src/game/player/d_a_ply_methods.cpp)(func 77 used to assemble the TU), [func_ov002_020dd2f4](../src/game/player/d_a_ply_methods.cpp), [func_ov002_020e28d4](../src/game/player/d_a_ply_methods.cpp)(relation to `daPly_c::UpdateAirMovement` on N64 decomp,[n64-decomp-cross-reference](../notes/archive/n64-decomp-cross-reference.md)). 0x564 was declared padding until that middle store was disassembled, which is exactly how 0x554 and 0x55c got here. |
-| 0x719 | `mKeyModelId` | `CleanupResources` passes it to `UnloadKeyModels(i)` under `mLoadedResourceFlags & 0x10`, and that function (in `src/game/actors/d_a_obj_key.cpp`) indexes two eight-entry `SharedFilePtr` tables with it and releases both. `St_LevelEnter_Init` seeds it with -1, which `UnloadKeyModels`'s `if (i >= 8) return` treats as "nothing loaded". The same argument slot is `mState` in `daObjKey_c::CleanupResources` and `v - 7` in `daDoor_c::CleanupResources`, so it selects WHICH key model, not how many. |
+| 0x719 | `mKeyModelId` | `CleanupResources` passes it to `UnloadKeyModels(i)` under `mLoadedResourceFlags & 0x10`, and that function (in `src/game/actors/item/key.cpp`) indexes two eight-entry `SharedFilePtr` tables with it and releases both. `St_LevelEnter_Init` seeds it with -1, which `UnloadKeyModels`'s `if (i >= 8) return` treats as "nothing loaded". The same argument slot is `mState` in `daObjKey_c::CleanupResources` and `v - 7` in `daDoor_c::CleanupResources`, so it selects WHICH key model, not how many. |
 | 0x6f7 | `mSwimMusicPushed` | A latch on a music push. `St_Swim_Main` sets it to 1 immediately after [func_ov002_020bd928](../src/game/player/d_a_ply_methods.cpp)`(this, 0x33)`, (func 3 used to assemble the TU) and clears it immediately after [func_ov002_020bd8c0](../src/game/player/d_a_ply_methods.cpp)`(this, 0x33)`, (func 2 used to assemble the TU); `St_Swim_Cleanup` does nothing unless it is set, and then clears it and calls [func_ov002_020bd8c0](../src/game/player/d_a_ply_methods.cpp)`(this, 0x33)`. The two helpers are `Sound::SetMusic` / `Sound::EndMusic` wrappers around the track words at 0x678/0x67c/0x680, so what is latched is "this state has a temporary track pushed and still owes the pop". Only the Swim states touch it. |
 
 ## daSldMng_c
@@ -326,9 +326,9 @@ because they are two different kinds of naming and only one of them is evidence.
 `0x000..0x0d4` USED to be `dActor_c`'s layout written out FLAT -- the class
 mirrored its base instead of deriving from it, so `mPosX/Y/Z`, `mPrevPosX/Y/Z`,
 `mClipOffsetY`, `mClipRadius`, `mClipDistance`, `mFarDistance`, `mClipResult` and
-`mDeathTableID` were **copied from `include/dActor_c.h` at the matching offset**,
+`mDeathTableID` were **copied from `include/game/actor/game_actor.h` at the matching offset**,
 not independently evidenced here. That weaker claim is now moot:
-`include/daSldMng_c.h` declares `struct daSldMng_c : dActor_c`, so those fields
+`include/game/actors/trigger/ice_slide_manager.h` declares `struct daSldMng_c : dActor_c`, so those fields
 are the base's own and this section makes no claim about them at all. The
 cartridge agrees -- `_ZTI10daSldMng_c` ([ov019](../config/arm9/overlays/ov019/symbols.txt) `0x0211338c`) is an
 `__si_class_type_info` naming `_ZTI8dActor_c` as its one base at subobject
@@ -342,7 +342,7 @@ Only two slots are the actor's own, and both are witnessed:
 | 0x0d6 | `mState` | `Behavior` switches on it over exactly `{0, 1}`. State 0 waits for `DistToCPlayer() < 0x180000`, plays a sound and increments it; state 1 is the countdown above. A two-state machine, not a flag -- and the ROM's own store is a `strb` of the loaded byte plus one, which is why the slot is `u8`. |
 
 Both methods, the compiler-generated D1/D0 pair and the spawn veneer now live in
-one genuine translation unit, [src/game/actors/d_a_sld_mng.cpp](../src/game/actors/d_a_sld_mng.cpp) (manifest entry
+one genuine translation unit, [src/game/actors/trigger/ice_slide_manager.cpp](../src/game/actors/d_a_sld_mng.cpp) (manifest entry
 [ov019](../config/arm9/overlays/ov019/symbols.txt)/[daSldMng_c](../src/game/actors/d_a_sld_mng.cpp), `.text 0x0211261c..0x0211277c`). The shadow that entry used
 to carry under `src_tu/actors/` and the five per-function sources it was built
 from are deleted; that entry's `legacy_source` fields still name each of them. Because that TU defines `InitResources` -- the first declared
@@ -354,9 +354,9 @@ VERIFIED. Under the coined name that comparison was impossible.
 ## daUdlift_c
 
 The same shape: `0x000..0x0d4` is the flat `fBase_c -> dBase_c -> dActor_c`
-layout, so `pauseFlags` came from `include/fBase_c.h` and `mPrevPosX/Y/Z`,
+layout, so `pauseFlags` came from `include/game/framework/process_root.h` and `mPrevPosX/Y/Z`,
 `mClipOffsetY`, `mClipRadius`, `mClipDistance`, `mFarDistance`, `mClipResult` and
-`mDeathTableID` came from `include/dActor_c.h`, at the matching offset. Ten
+`mDeathTableID` came from `include/game/actor/game_actor.h`, at the matching offset. Ten
 names, no independent evidence, and the header says so.
 
 Four slots inside that range stay `unk_`, and one of the reasons is not the usual

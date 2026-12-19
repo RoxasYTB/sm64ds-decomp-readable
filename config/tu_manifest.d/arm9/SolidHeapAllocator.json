@@ -1,8 +1,8 @@
 {
   "id": "arm9/SolidHeapAllocator",
   "module": "arm9",
-  "source": "src/engine/heap/SolidHeapAllocator.cpp",
-  "promoted_source": "src/engine/heap/SolidHeapAllocator.cpp",
+  "source": "src/engine/heap/heap_frame.cpp",
+  "promoted_source": "src/engine/heap/heap_frame.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

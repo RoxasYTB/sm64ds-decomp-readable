@@ -6,7 +6,7 @@
     .data.simplebg start:0x0214e188 end:0x0214e1d0 kind:data align:4
     .data       start:0x0214e1d0 end:0x0214e6e0 kind:data align:4
     .bss        start:0x0214e6e0 end:0x0214eaa0 kind:bss align:32
-src/game/actors/d_a_obj_simple_bg.cpp:
+src/game/actors/object/static_terrain.cpp:
     complete
     .data.simplebg start:0x0214e188 end:0x0214e1d0
     .text start:0x02148a80 end:0x02148fbc
@@ -14,7 +14,7 @@ src/game/actors/d_a_obj_simple_bg.cpp:
     .ctor start:0x0214e0a0 end:0x0214e0a4
     .bss start:0x0214e6e0 end:0x0214e7d0
 
-src/game/actors/d_a_obj_hatena_block.cpp:
+src/game/actors/object/question_block.cpp:
     complete
     .data start:0x0214e258 end:0x0214e4fc
     .text start:0x02148fbc end:0x0214a96c
@@ -22,7 +22,7 @@ src/game/actors/d_a_obj_hatena_block.cpp:
     .ctor start:0x0214e0a4 end:0x0214e0a8
     .bss start:0x0214e7d0 end:0x0214e9c0
 
-src/game/actors/d_a_bmb.cpp:
+src/game/actors/enemy/bob_omb.cpp:
     complete
     .text start:0x0214a96c end:0x0214c748
     .init start:0x0214de70 end:0x0214dfac
@@ -30,7 +30,7 @@ src/game/actors/d_a_bmb.cpp:
     .data start:0x0214e4fc end:0x0214e5d4
     .bss start:0x0214e9c0 end:0x0214ea48
 
-src/game/actors/d_a_shl.cpp:
+src/game/actors/item/koopa_shell.cpp:
     complete
     .text start:0x0214c748 end:0x0214d70c
     .init start:0x0214dfac end:0x0214e0a0

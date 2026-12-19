@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020b413c",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_item_view.cpp",
-  "promoted_source": "src/ui/menus/dsmt_item_view.cpp",
+  "source": "src/menu/item/item_viewer.cpp",
+  "promoted_source": "src/menu/item/item_viewer.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

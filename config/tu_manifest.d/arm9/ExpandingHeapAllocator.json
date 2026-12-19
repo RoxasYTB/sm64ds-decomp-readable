@@ -1,8 +1,8 @@
 {
   "id": "arm9/ExpandingHeapAllocator",
   "module": "arm9",
-  "source": "src/engine/heap/ExpandingHeapAllocator.cpp",
-  "promoted_source": "src/engine/heap/ExpandingHeapAllocator.cpp",
+  "source": "src/engine/heap/heap_expanding.cpp",
+  "promoted_source": "src/engine/heap/heap_expanding.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": "Contiguous .text span 0x0204e084..0x0204e964: NitroSystem's NNS_FND_expheap.c, its public API from NNS_FndGetSizeForMBlockExpHeap down to NNS_FndCreateExpHeapEx followed by its helpers RecycleRegion..GetRegionOfMBlock, exactly the file order of pret's and the Sonic Rush Adventure decomp's copies reversed, with the unused API deadstripped. Left edge begins exactly where NestedHeapIterator's span (NNS_FND_list.c + NNS_FND_heapcommon.c) ends, right edge ends where the frame heap's NNS_FndResizeForMBlockFrmHeap begins.",

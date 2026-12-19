@@ -72,7 +72,7 @@ header's size comments.
   `0x02090864`) - scenes and actors share the same 391-slot table. A parallel
   `char*` array, `ACTOR_DEBUG_NAMES` (EU `0x02090e80`, immediately after the
   spawn table), gives Nintendo's own EAD debug-build name for every slot -
-  `GetActorDebugName()` ([src/GetActorDebugName.cpp](../src/GetActorDebugName.c), formerly `func_020233d4`) is
+  `GetActorDebugName()` ([src/game/actor/actor_name_lookup.cpp](../src/GetActorDebugName.c), formerly `func_020233d4`) is
   the accessor, called from [ShowCrashScreen.cpp](../src/CrashScreen.cpp):69 to print the offending
   actor/scene's name on a crash. All 391 names + the `END_OF` sentinel are
   captured in [symbols/actor_debug_names.tsv](../symbols/actor_debug_names.tsv) (index, name, string address).

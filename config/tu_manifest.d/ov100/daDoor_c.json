@@ -1,15 +1,15 @@
 {
   "id": "ov100/daDoor_c",
   "module": "ov100",
-  "source": "src/game/actors/d_a_door.cpp",
-  "promoted_source": "src/game/actors/d_a_door.cpp",
+  "source": "src/game/actors/object/door.cpp",
+  "promoted_source": "src/game/actors/object/door.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x21443f4..0x214589c, 31 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. daWanwan2_c_classInit (src/d_a_wanwan2.cpp) ends exactly at 0x021443f4 below it.",
     "class label(s): daDoor_c",
     "module sinit corroboration: 7 sinit(s) / 7 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "classInit tail fold: daDoor_c_classInit (0x0214589c..0x021458d4) abuts the unit with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x021443f4..0x021458d4, bounded above by daStarGate_c's first function (src/game/actors/d_a_star_gate.cpp) at 0x021458d4."
+    "classInit tail fold: daDoor_c_classInit (0x0214589c..0x021458d4) abuts the unit with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x021443f4..0x021458d4, bounded above by daStarGate_c's first function (src/game/actors/object/star_door.cpp) at 0x021458d4."
   ],
   "sections": [
     {
@@ -760,7 +760,7 @@
   "notes": [
     "Thirty-two-function unit 0x021443f4..0x021458d4: D1 and D0 from the out-of-line destructor, the twenty-four helpers in 0x02144468..0x021453d8 (St_CharIntro_Main first, SetState last), CleanupResources, OnPendingDestroy, Render, Behavior, InitResources, and the folded registry factory daDoor_c_classInit as `return new daDoor_c;`.",
     "Written in ROM order under `#pragma defer_codegen off`, which keeps D1 ahead of D0. None of the legacy shards carried a pragma.",
-    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed (SetState's argument types, the int/void* return of func_ov100_02145370, data_0209caa0 as bytes, words or a three-word struct, gDoorVariantTable as bytes or a 16-byte entry) the TU keeps one spelling and casts at the call sites; every caller reproduces with it. The nine state tables are declared as the int include/decl_common.h gives two of them, and the helpers' daPly_c calls are member calls through include/daPly_c.h.",
+    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed (SetState's argument types, the int/void* return of func_ov100_02145370, data_0209caa0 as bytes, words or a three-word struct, gDoorVariantTable as bytes or a 16-byte entry) the TU keeps one spelling and casts at the call sites; every caller reproduces with it. The nine state tables are declared as the int include/game/game_decls.h gives two of them, and the helpers' daPly_c calls are member calls through include/game/player/player_actor.h.",
     "Eighteen of the helpers, InitResources and the factory were C sources; they compile as C++ here. Their stack vectors stay a plain three-word struct so they carry no destructor. The six static offsets are function-local Vector3s. InitResources copies the door matrix into both models through a twelve-word array struct (the struct-copy lever of notes/cpp-class-form.md).",
     "InitResources is now the real daDoor_c::InitResources method rather than a C free function taking the object explicitly; the redundant (u32) cast on the param1 shift is still what keeps the offset folded into both accesses.",
     "Fourteen helpers (the St_* members, 0x02144468..0x02144cf8) are the enter/execute members of the door's nine states: pointer-to-member constants at ov100 0x021480d4..0x02148144, copied by the module's static initializer into the 16-byte tables sCharIntroState..sWaitState. SetState stores a state at +0x140 and calls its enter half; Behavior calls the execute half.",
@@ -1411,7 +1411,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_door.cpp",
+      "symbol": "__sinit_door.cpp",
       "address": "0x02147698",
       "size": "0x3d8",
       "binding": "STB_GLOBAL",
@@ -1420,7 +1420,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_door.cpp",
+      "symbol": ".p__sinit_door.cpp",
       "address": "0x02147df4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1429,13 +1429,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_door.cpp",
+      "symbol": "__sinit_door.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_door.cpp",
+      "symbol": ".p__sinit_door.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1624,91 +1624,91 @@
       "symbol": "sOpenCloseMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480d4"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x021480d4"
     },
     {
       "symbol": "sTalkingToPlayerInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480dc"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x021480dc"
     },
     {
       "symbol": "sTalkingToPlayerMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480e4"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x021480e4"
     },
     {
       "symbol": "sUnlockingWithStarMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480ec"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x021480ec"
     },
     {
       "symbol": "sUnlockingWithStarInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480f4"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x021480f4"
     },
     {
       "symbol": "sUnlockingWithKeyMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480fc"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x021480fc"
     },
     {
       "symbol": "sDoorOpenCloseMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148104"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x02148104"
     },
     {
       "symbol": "sUnlockingWithKeyInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214810c"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x0214810c"
     },
     {
       "symbol": "sCharIntroMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148114"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x02148114"
     },
     {
       "symbol": "sOpenCloseInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214811c"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x0214811c"
     },
     {
       "symbol": "sCharChangeInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148124"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x02148124"
     },
     {
       "symbol": "sCharChangeMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214812c"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x0214812c"
     },
     {
       "symbol": "sDoorWaitMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148134"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x02148134"
     },
     {
       "symbol": "sStayClosedMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214813c"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x0214813c"
     },
     {
       "symbol": "sOpenCloseInitNearEndPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148144"
+      "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_door.cpp relocation destination at 0x02148144"
     }
   ],
   "relocations": [
@@ -2467,7 +2467,7 @@
       "source": "0x02147df4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_door.cpp",
+      "symbol": "__sinit_door.cpp",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02147698"

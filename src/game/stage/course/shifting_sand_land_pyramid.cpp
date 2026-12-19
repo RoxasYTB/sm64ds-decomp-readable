@@ -1,0 +1,421 @@
+#include "engine/collision/surface_params.h"
+#include "engine/path/path_cursor.h"
+#include "game/stage/course_layout.h"
+#include "engine/animation/texture_srt_anim_file.h"
+#include "base_types.h"
+
+enum {
+    ASSET_DESERT_PY_ALL_BMD = 0x071b,
+    ASSET_DESERT_PY_KCL = 0x0716,
+    ASSET_DESERT_PY_ICG_BIN = 0x071c,
+    ASSET_DESERT_PY_ICL_BIN = 0x071d,
+};
+
+extern const u16 sDesertPyArea0TexAnimRotations[1];
+extern const fx32 sDesertPyArea0TexAnimScales[1];
+extern const BTAMaterialRecord sDesertPyArea0TexAnimMaterials[2];
+extern const fx32 sDesertPyArea0TexAnimTranslations[183];
+extern u32 sDesertPyStarCamera[1];
+extern ObjTable sDesertPyArea1ObjTable;
+extern SimpleEntry sDesertPyArea1SimpleObjects[1];
+extern ObjTable sDesertPyArea0ObjTable;
+extern ObjTable sDesertPyObjTable;
+extern u16 sDesertPyMinimapScales[4];
+extern u16 sDesertPyMinimapTiles[4];
+extern char sDesertPyArea0TexAnimMaterialName1[12];
+extern DoorEntry sDesertPyDoors[1];
+extern char sDesertPyArea0TexAnimMaterialName0[16];
+extern SimpleEntry sDesertPyArea0Star3SimpleObjects[2];
+extern ObjSubTable sDesertPyArea1ObjSubTables[2];
+extern Area sDesertPyAreas[2];
+extern BTA_File sDesertPyArea0TexAnim;
+extern LevelRec sDesertPyLevelInfo;
+extern CLPS_Block sIwanteClps2;
+extern CLPS_Block sDgrClps;
+extern ObjSubTable sDesertPyArea0ObjSubTables[4];
+extern StandardEntry sDesertPyArea1Objects[2];
+extern CLPS_Block sIwanteClps1;
+extern CLPS_Block sIwanteClps4;
+extern CLPS_Block sIwanteClps0;
+extern CLPS_Block sObjDpBrockClps;
+extern CLPS_Block sDpLiftClps;
+extern CLPS_Block sDkkClps;
+extern CLPS_Block sIwanteClps3;
+extern SimpleEntry sDesertPyArea0Star6SimpleObjects[6];
+extern ObjSubTable sDesertPyObjSubTables[8];
+extern ViewEntry sDesertPyViews[5];
+extern StandardEntry sDesertPyEntrances[5];
+extern struct PathDef sDesertPyPaths[21];
+extern PathNode sDesertPyPathNodes[42];
+extern SimpleEntry sDesertPyArea0SimpleObjects[45];
+extern StandardEntry sDesertPyArea0Objects[43];
+extern CLPS_Block800 sDesertPyClps;
+
+const u16 sDesertPyArea0TexAnimRotations[1] = {0x0000};
+
+const fx32 sDesertPyArea0TexAnimScales[1] = {0x00001000};
+
+const BTAMaterialRecord sDesertPyArea0TexAnimMaterials[2] = {{0xffff,
+                                                   0x0000,
+                                                   &sDesertPyArea0TexAnimMaterialName0[0],
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x005b, 0x0001}},
+                                                  {0xffff,
+                                                   0x0000,
+                                                   &sDesertPyArea0TexAnimMaterialName1[0],
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x0001, 0x0000},
+                                                   {0x005b, 0x005c}}};
+
+const fx32 sDesertPyArea0TexAnimTranslations[183] = {
+    0x00000000, 0x00000000, 0x000000b6, 0x0000016c, 0x00000222, 0x000002d8, 0x0000038e, 0x00000444,
+    0x000004fa, 0x000005b0, 0x00000666, 0x0000071c, 0x000007d2, 0x00000889, 0x0000093f, 0x000009f5,
+    0x00000aab, 0x00000b61, 0x00000c17, 0x00000ccd, 0x00000d83, 0x00000e39, 0x00000eef, 0x00000fa5,
+    0x0000105b, 0x00001111, 0x000011c7, 0x0000127d, 0x00001333, 0x000013e9, 0x0000149f, 0x00001555,
+    0x0000160b, 0x000016c1, 0x00001777, 0x0000182e, 0x000018e4, 0x0000199a, 0x00001a50, 0x00001b06,
+    0x00001bbc, 0x00001c72, 0x00001d28, 0x00001dde, 0x00001e94, 0x00001f4a, 0x00002000, 0x000020b6,
+    0x0000216c, 0x00002222, 0x000022d8, 0x0000238e, 0x00002444, 0x000024fa, 0x000025b0, 0x00002666,
+    0x0000271c, 0x000027d2, 0x00002889, 0x0000293f, 0x000029f5, 0x00002aab, 0x00002b61, 0x00002c17,
+    0x00002ccd, 0x00002d83, 0x00002e39, 0x00002eef, 0x00002fa5, 0x0000305b, 0x00003111, 0x000031c7,
+    0x0000327d, 0x00003333, 0x000033e9, 0x0000349f, 0x00003555, 0x0000360b, 0x000036c1, 0x00003777,
+    0x0000382e, 0x000038e4, 0x0000399a, 0x00003a50, 0x00003b06, 0x00003bbc, 0x00003c72, 0x00003d28,
+    0x00003dde, 0x00003e94, 0x00003f4a, 0x00004000, 0x00000000, 0x0000002e, 0x0000005b, 0x00000089,
+    0x000000b6, 0x000000e4, 0x00000111, 0x0000013f, 0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5,
+    0x00000222, 0x00000250, 0x0000027d, 0x000002ab, 0x000002d8, 0x00000306, 0x00000333, 0x00000361,
+    0x0000038e, 0x000003bc, 0x000003e9, 0x00000417, 0x00000444, 0x00000472, 0x0000049f, 0x000004cd,
+    0x000004fa, 0x00000528, 0x00000555, 0x00000583, 0x000005b0, 0x000005de, 0x0000060b, 0x00000639,
+    0x00000666, 0x00000694, 0x000006c1, 0x000006ef, 0x0000071c, 0x0000074a, 0x00000777, 0x000007a5,
+    0x000007d2, 0x00000800, 0x0000082e, 0x0000085b, 0x00000889, 0x000008b6, 0x000008e4, 0x00000911,
+    0x0000093f, 0x0000096c, 0x0000099a, 0x000009c7, 0x000009f5, 0x00000a22, 0x00000a50, 0x00000a7d,
+    0x00000aab, 0x00000ad8, 0x00000b06, 0x00000b33, 0x00000b61, 0x00000b8e, 0x00000bbc, 0x00000be9,
+    0x00000c17, 0x00000c44, 0x00000c72, 0x00000c9f, 0x00000ccd, 0x00000cfa, 0x00000d28, 0x00000d55,
+    0x00000d83, 0x00000db0, 0x00000dde, 0x00000e0b, 0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1,
+    0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77, 0x00000fa5, 0x00000fd2, 0x00001000};
+
+u32 sDesertPyStarCamera[1] = {0x00100104};
+
+ObjTable sDesertPyObjTable = {0x0008, {0x00, 0x00}, &sDesertPyObjSubTables[0]};
+
+ObjTable sDesertPyArea1ObjTable = {0x0002, {0x00, 0x00}, &sDesertPyArea1ObjSubTables[0]};
+
+SimpleEntry sDesertPyArea1SimpleObjects[1] = {{0x483f, 0x0000, (s16)0xfb82, (s16)0xf18c}};
+
+u16 sDesertPyMinimapTiles[4] = {0x0717, 0x0718, 0x0719, 0x071a};
+
+ObjTable sDesertPyArea0ObjTable = {0x0004, {0x00, 0x00}, &sDesertPyArea0ObjSubTables[0]};
+
+u16 sDesertPyMinimapScales[4] = {0x07d0, 0x0708, 0x0640, 0x0640};
+
+char sDesertPyArea0TexAnimMaterialName1[12] = "mat_ryusa";
+
+DoorEntry sDesertPyDoors[1] = {{0x0000, 0x015e, (s16)0xfc4a, 0x0000, 0x0122, 0x0000}};
+
+char sDesertPyArea0TexAnimMaterialName0[16] = "mat_ryusa_taki";
+
+ObjSubTable sDesertPyArea1ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sDesertPyArea1Objects[0]},
+    {LVL_OBJ_SIMPLE, 1, {0, 0}, &sDesertPyArea1SimpleObjects[0]},
+};
+
+SimpleEntry sDesertPyArea0Star3SimpleObjects[2] = {{0xe63d, 0x01f3, 0x08a9, (s16)0xfda8},
+                                      {0xe63d, 0x01f3, (s16)0xff9c, (s16)0xfda8}};
+
+BTA_File sDesertPyArea0TexAnim = {0x005b,
+                                0,
+                                (fx32 *)&sDesertPyArea0TexAnimScales[0],
+                                (u16 *)&sDesertPyArea0TexAnimRotations[0],
+                                (fx32 *)&sDesertPyArea0TexAnimTranslations[0],
+                                0x0002,
+                                0,
+                                (BTAMaterialRecord *)&sDesertPyArea0TexAnimMaterials[0]};
+
+Area sDesertPyAreas[2] = {
+    {&sDesertPyArea0ObjTable, &sDesertPyArea0TexAnim, 0x0000, {0x0000, 0x0070, 0x0017}},
+    {&sDesertPyArea1ObjTable, 0, 0x0003, {0x0000, 0x0070, 0x0017}}};
+
+LevelRec sDesertPyLevelInfo = {(struct CLPS_Block *)&sDesertPyClps,
+                                (struct ObjTable *)&sDesertPyObjTable,
+                                ASSET_DESERT_PY_ALL_BMD,
+                                ASSET_DESERT_PY_KCL,
+                                ASSET_DESERT_PY_ICG_BIN,
+                                ASSET_DESERT_PY_ICL_BIN,
+                                (struct Area *)&sDesertPyAreas[0],
+                                0x0002,
+                                0x0000,
+                                0x0578,
+                                0x0000000f};
+
+CLPS_Block sIwanteClps4 = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sDpLiftClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sObjDpBrockClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sDkkClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sIwanteClps3 = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sIwanteClps2 = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sDgrClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+ObjSubTable sDesertPyArea0ObjSubTables[4] = {
+    {LVL_OBJ_STANDARD, 43, {0, 0}, &sDesertPyArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 45, {0, 0}, &sDesertPyArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 2, {0, 0}, &sDesertPyArea0Star3SimpleObjects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 6, {0, 0}, &sDesertPyArea0Star6SimpleObjects[0]},
+};
+
+StandardEntry sDesertPyArea1Objects[2] = {
+    {0x0117, 0x0000, (s16)0xfa24, (s16)0xf380, 0x0000, 0x0000, 0x0000, 0x4000},
+    {0x0108, 0x0214, (s16)0xfbce, (s16)0xf14e, 0x0000, 0x0000, 0x0000, 0xffff}};
+
+CLPS_Block sIwanteClps1 = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+CLPS_Block sIwanteClps0 = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0001,
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};
+
+SimpleEntry sDesertPyArea0Star6SimpleObjects[6] = {
+    {0xcc3d, 0x0374, 0x0546, 0x0904},           {0x0c3e, 0x00fa, 0x1113, (s16)0xfcca},
+    {0x0c3e, (s16)0xfefb, 0x0b69, (s16)0xfdb4}, {0x0c3e, 0x00fa, 0x0f1f, (s16)0xfdc4},
+    {0x0c3e, (s16)0xf894, 0x04e2, (s16)0xfd77}, {0x0c3e, (s16)0xf89e, 0x04e2, 0x08d9}};
+
+ObjSubTable sDesertPyObjSubTables[8] = {
+    {LVL_OBJ_PATH_NODE, 42, {0, 0}, &sDesertPyPathNodes[0]},
+    {LVL_OBJ_PATH, 21, {0, 0}, &sDesertPyPaths[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sDesertPyViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 4, {0, 0}, &sDesertPyMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sDesertPyEntrances[0]},
+    {LVL_OBJ_DOOR, 1, {0, 0}, &sDesertPyDoors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 4, {0, 0}, &sDesertPyMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sDesertPyStarCamera[0]},
+};
+
+ViewEntry sDesertPyViews[5] = {
+    {0x0001, 0x00ff, 0x0000, 0x1388, 0x00fa, {0x0000, 0x0000}, 0x0000, 0x0000},
+    {0x0002, 0x00ff, (s16)0xff7a, 0x0064, 0x1954, {0x0000, 0x0000}, 0x71c7, 0x0000},
+    {0x0002, 0x00ff, 0x0000, 0x13ba, 0x0352, {0x0000, 0x0000}, (s16)0x8000, 0x0000},
+    {0x0004, 0x0000, 0x0000, (s16)0xf1be, (s16)0xfd76, {0x0000, 0x0000}, (s16)0x8000, 0x0000},
+    {0x0002, 0x00ff, (s16)0xfffd, 0x01f7, 0x008e, {0x0000, 0x0000}, (s16)0x8000, 0x0000}};
+
+StandardEntry sDesertPyEntrances[5] = {
+    {0x0000, 0x0000, 0x01a4, 0x1770, 0x0000, (s16)0x8000, 0x0000, 0x0208},
+    {0x0000, (s16)0xff38, 0x0000, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0x0008},
+    {0x0000, 0x0000, 0x0000, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0x0008},
+    {0x0000, 0x00c8, 0x0000, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0x0008},
+    {0x0000, 0x0000, 0x170c, 0x00fa, 0x0000, 0x0000, 0x0000, 0x0210}};
+
+struct PathDef sDesertPyPaths[21] = {
+    {0x0000, 0x0002, 0x00ff, 0x0002, 0x007f}, {0x0002, 0x0002, 0x00ff, 0x0002, 0x007f},
+    {0x0004, 0x0002, 0x00ff, 0x0002, 0x007f}, {0x0006, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0008, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x000a, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x000c, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x000e, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0010, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x0012, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0014, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x0016, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0018, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x001a, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x001c, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x001e, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0020, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x0022, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0024, 0x0002, 0x00ff, 0x0001, 0x007f}, {0x0026, 0x0002, 0x00ff, 0x0001, 0x007f},
+    {0x0028, 0x0002, 0x00ff, 0x0001, 0x007f}};
+
+PathNode sDesertPyPathNodes[42] = {
+    {0x0032, 0x04b0, (s16)0xfd76},      {(s16)0xf894, 0x04b0, (s16)0xfd76},
+    {(s16)0xf894, 0x04b0, (s16)0xfda8}, {(s16)0xf894, 0x04b0, 0x0866},
+    {(s16)0xf894, 0x04b0, 0x08fc},      {0x03e8, 0x04b0, 0x08fc},
+    {(s16)0xf95c, (s16)0xff8d, 0x03e8}, {(s16)0xf95c, (s16)0xfef7, 0x0672},
+    {(s16)0xf6a0, (s16)0xff89, 0x05aa}, {(s16)0xf8f8, (s16)0xfeee, 0x06d6},
+    {(s16)0xf6a0, (s16)0xff8f, 0x0898}, {(s16)0xf8f8, (s16)0xfeee, 0x073a},
+    {(s16)0xf95c, (s16)0xff8d, 0x0a28}, {(s16)0xf95c, (s16)0xfef7, 0x079e},
+    {(s16)0xfc18, (s16)0xff8f, 0x0898}, {(s16)0xf9c0, (s16)0xfeee, 0x073a},
+    {(s16)0xfc18, (s16)0xff89, 0x05aa}, {(s16)0xf9c0, (s16)0xfeee, 0x06d6},
+    {0x0000, (s16)0xff57, (s16)0xffce}, {0x0000, (s16)0xfeef, 0x0190},
+    {(s16)0xfe0c, (s16)0xff57, 0x00fa}, {(s16)0xff9c, (s16)0xfef0, 0x01c2},
+    {(s16)0xfe0c, (s16)0xff59, 0x0320}, {(s16)0xff6a, (s16)0xfefc, 0x0258},
+    {0x0000, (s16)0xff5b, 0x044c},      {0x0000, (s16)0xfef3, 0x028a},
+    {0x0226, (s16)0xff63, 0x0320},      {0x0096, (s16)0xfefc, 0x0258},
+    {0x01f4, (s16)0xff57, 0x00fa},      {0x0064, (s16)0xfef0, 0x01c2},
+    {0x06a4, (s16)0xff82, 0x041a},      {0x06a4, (s16)0xfef7, 0x0672},
+    {0x041a, (s16)0xff7f, 0x05aa},      {0x060e, (s16)0xfefe, 0x06a4},
+    {0x041a, (s16)0xff7f, 0x0866},      {0x060e, (s16)0xfefe, 0x076c},
+    {0x06a4, (s16)0xff82, 0x09f6},      {0x06a4, (s16)0xfef7, 0x079e},
+    {0x092e, (s16)0xff85, 0x0898},      {0x073a, (s16)0xfefe, 0x076c},
+    {0x092e, (s16)0xff7f, 0x05aa},      {0x073a, (s16)0xfefe, 0x06a4}};
+
+SimpleEntry sDesertPyArea0SimpleObjects[45] = {{0xe225, 0x0708, 0x0000, (s16)0xf2b8},
+                                       {0xe225, 0x047e, 0x0000, (s16)0xf2b8},
+                                       {0xe225, 0x0a8c, 0x0320, (s16)0xf380},
+                                       {0xe225, 0x09c4, 0x0320, (s16)0xf3e4},
+                                       {0xe225, 0x0960, 0x0320, (s16)0xf4ac},
+                                       {0xe225, 0x09c4, 0x0320, (s16)0xf574},
+                                       {0xe225, 0x0a8c, 0x0320, (s16)0xf5d8},
+                                       {0xe225, 0x0b54, 0x0320, (s16)0xf574},
+                                       {0xe225, 0x0bb8, 0x0320, (s16)0xf4ac},
+                                       {0xe225, 0x0b54, 0x0320, (s16)0xf3e4},
+                                       {0xe225, 0x0190, 0x06a4, 0x0af0},
+                                       {0xe225, 0x00c8, 0x06a4, 0x0af0},
+                                       {0xe225, 0x0000, 0x06a4, 0x0af0},
+                                       {0xe225, (s16)0xff38, 0x06a4, 0x0af0},
+                                       {0xe225, (s16)0xfe70, 0x06a4, 0x0af0},
+                                       {0xe225, (s16)0xf8f8, 0x055f, 0x0af0},
+                                       {0xe225, (s16)0xf830, 0x05dc, 0x0af0},
+                                       {0xe225, (s16)0xf830, 0x0659, 0x0bb8},
+                                       {0xe225, (s16)0xf8a1, 0x04b0, 0x0111},
+                                       {0xe225, 0x0320, 0x0960, (s16)0xf736},
+                                       {0xe225, 0x0320, 0x09c4, (s16)0xf736},
+                                       {0xe225, 0x0578, 0x0bb8, (s16)0xf736},
+                                       {0xe225, 0x0578, 0x0c1c, (s16)0xf736},
+                                       {0xe225, (s16)0xfe0c, 0x1004, (s16)0xfc4a},
+                                       {0xe225, (s16)0xfea2, 0x1068, (s16)0xfc4a},
+                                       {0xe225, (s16)0xff38, 0x10fe, (s16)0xfc4a},
+                                       {0xe225, (s16)0xff9c, 0x10fe, (s16)0xfc4a},
+                                       {0xe225, 0x0000, 0x10fe, (s16)0xfc4a},
+                                       {0xe225, (s16)0xf8a2, 0x04b0, 0x01e7},
+                                       {0xe225, 0x012c, 0x10fe, (s16)0xfc4a},
+                                       {0xe225, 0x012c, 0x1176, (s16)0xfc4a},
+                                       {0xe225, 0x012c, 0x11ee, (s16)0xfc4a},
+                                       {0xe225, 0x012c, 0x1266, (s16)0xfc4a},
+                                       {0xe225, 0x012c, 0x12de, (s16)0xfc4a},
+                                       {0x063d, 0x01f4, 0x1324, (s16)0xfda8},
+                                       {0xe225, (s16)0xf89e, 0x04b0, 0x0394},
+                                       {0xe225, (s16)0xf89f, 0x04b0, 0x02b8},
+                                       {0xe225, (s16)0xf89f, 0x04b0, 0x0475},
+                                       {0x0227, (s16)0xfffa, (s16)0xffb0, 0x0916},
+                                       {0x0227, (s16)0xfffa, 0x0014, 0x0916},
+                                       {0x0227, (s16)0xfffa, 0x0078, 0x0916},
+                                       {0x0227, (s16)0xfffa, 0x00dc, 0x0916},
+                                       {0xe225, (s16)0xff9c, (s16)0xff9c, 0x01c2},
+                                       {0xe3ff, (s16)0xffff, 0x01a9, (s16)0xf3bc},
+                                       {0xe5ff, 0x0000, 0x0e74, 0x051a}};
+
+StandardEntry sDesertPyArea0Objects[43] = {
+    {0x0066, 0x0000, 0x12f2, 0x00fa, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0065, 0x02c8, 0x0753, (s16)0xf734, 0x0000, 0x0000, 0x0000, 0xff01},
+    {0x0065, 0x0345, 0x0753, (s16)0xf734, 0x0000, 0x0000, 0x0000, 0xff00},
+    {0x0065, 0x0520, 0x09c4, (s16)0xf734, 0x0000, 0x0000, 0x0000, 0xff02},
+    {0x0065, 0x059d, 0x09c4, (s16)0xf734, 0x0000, 0x0000, 0x0000, 0xff01},
+    {0x000f, (s16)0xf830, 0x0000, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x000f, (s16)0xf254, 0x0000, 0x0834, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x004c, (s16)0xf257, 0x0000, (s16)0xf1d8, (s16)0xffff, 0x0000, 0x0000, 0x0547},
+    {0x001e, (s16)0xf386, 0x00fa, (s16)0xf227, 0x0000, 0x0000, 0x0000, 0xff06},
+    {0x000f, 0x0a28, 0x0000, 0x0ce4, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x000f, 0x0af0, 0x0000, 0x0ed8, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x000f, 0x0d48, 0x0000, 0x0e10, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x000f, 0x0dac, 0x0000, (s16)0xf9c0, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x004c, 0x07f8, 0x028a, (s16)0xf326, (s16)0xffff, (s16)0xc000, 0x0000, 0x073d},
+    {0x0099, 0x0bb8, 0x02bc, (s16)0xf380, 0x0000, 0x0000, 0x0000, 0x0001},
+    {0x000f, 0x0ce4, 0x028a, (s16)0xf95c, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0031, 0x0b54, 0x041a, (s16)0xf5d8, 0x0000, 0x0000, 0x0000, 0x00f3},
+    {0x000f, 0x0cb2, 0x028a, 0x060e, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x000f, 0x0a8c, 0x0271, 0x0b86, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x0031, (s16)0xf324, 0x0320, (s16)0xfa31, 0x0000, 0x0000, 0x0000, 0x00f3},
+    {0x0099, 0x06a4, 0x0c80, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0003},
+    {0x0099, 0x06a4, 0x0c80, 0x0258, 0x0000, 0x0000, 0x0000, 0x0003},
+    {0x004f, (s16)0xfed4, 0x076c, (s16)0xf736, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x012b, 0x0cb2, 0x0000, 0x0064, 0x0000, (s16)0xc000, 0x0000, 0xff00},
+    {0x012b, (s16)0xf31c, 0x0000, (s16)0xf894, 0x0000, 0x0000, 0x0000, 0xff01},
+    {0x012c, (s16)0xf6a0, 0x0802, (s16)0xfa88, 0x0000, 0x0000, 0x0000, 0xffff},
+    {0x012b, (s16)0xfcae, 0x0ea6, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0xff01},
+    {0x00f3, 0x0af0, 0x0271, 0x0af0, 0x0000, 0x0000, 0x0000, 0x014a},
+    {0x00f3, 0x0000, 0x0c4e, 0x0514, 0x0000, 0x0000, 0x0000, 0x0159},
+    {0x0131, (s16)0xfdd5, 0x0000, 0x1185, 0x0000, 0x0000, 0x0000, 0xff00},
+    {0x00fe, (s16)0xf23d, 0x0000, 0x0ded, 0x0000, 0x6000, 0x0000, 0x1004},
+    {0x00fe, (s16)0xfb58, 0x0000, (s16)0xf2a9, 0x0000, 0x4000, 0x0000, 0x1204},
+    {0x00fe, 0x0d2f, 0x0000, (s16)0xfd1c, 0x0000, (s16)0x8000, 0x0000, 0x1104},
+    {0x0018, 0x0001, 0x0177, (s16)0xfd76, 0x00b6, 0x0000, 0x0000, 0xffff},
+    {0x00fe, (s16)0xfaa9, (s16)0xffb0, (s16)0xfa8a, 0x0000, 0x0000, 0x0000, 0x0104},
+    {0x00fe, 0x0d30, 0x0000, (s16)0xf246, 0x0000, 0x0000, 0x0000, 0x0004},
+    {0x00fe, (s16)0xfffc, 0x0000, 0x0da4, 0x0000, 0x0000, 0x0000, 0x0204},
+    {0x0031, 0x0a52, (s16)0xffb0, (s16)0xf472, 0x0000, 0x0000, 0x0000, 0x00f6},
+    {0x0031, 0x0a4a, (s16)0xffb0, (s16)0xf650, 0x0000, 0x0000, 0x0000, 0x00f6},
+    {0x0031, 0x09d3, (s16)0xffb0, (s16)0xf844, 0x0000, 0x0000, 0x0000, 0x00f6},
+    {0x0031, 0x07df, (s16)0xffb0, (s16)0xf8c3, 0x0000, 0x0000, 0x0000, 0x00f6},
+    {0x0031, 0x0763, (s16)0xffb0, (s16)0xfab9, 0x0000, 0x0000, 0x0000, 0x0045},
+    {0x001c, 0x023a, 0x0000, 0x0ae6, 0x0000, 0x0000, 0x0000, 0xffff}};
+
+CLPS_Block800 sDesertPyClps = {
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
+    0x0061,
+    {{CLPS_W0(4, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 11, 0), CLPS_NO_PATH}, {CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 11, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, 4, 10, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 0, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, 0, 2, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH}, {CLPS_W0(9, 0, 8, 0, 8, 0), 9}, {CLPS_W0(9, 0, 8, 0, 8, 0), 14},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 12}, {CLPS_W0(9, 0, 8, 0, 8, 0), 13}, {CLPS_W0(9, 0, 8, 0, 8, 0), 11},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 10}, {CLPS_W0(9, 0, 8, 0, 8, 0), 3}, {CLPS_W0(9, 0, 8, 0, 8, 0), 4},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 6}, {CLPS_W0(9, 0, 8, 0, 8, 0), 5}, {CLPS_W0(9, 0, 8, 0, 8, 0), 7},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 8}, {CLPS_W0(9, 0, 8, 0, 8, 0), 15}, {CLPS_W0(9, 0, 8, 0, 8, 0), 20},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 18}, {CLPS_W0(9, 0, 8, 0, 8, 0), 19}, {CLPS_W0(9, 0, 8, 0, 8, 0), 17},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 16}, {CLPS_W0(8, 0, 8, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(8, 0, 8, 0, 8, 0), 9},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 14}, {CLPS_W0(8, 0, 8, 0, 8, 0), 12}, {CLPS_W0(8, 0, 8, 0, 8, 0), 13},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 11}, {CLPS_W0(8, 0, 8, 0, 8, 0), 10}, {CLPS_W0(8, 0, 8, 0, 8, 0), 3},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 4}, {CLPS_W0(8, 0, 8, 0, 8, 0), 6}, {CLPS_W0(8, 0, 8, 0, 8, 0), 5},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 7}, {CLPS_W0(8, 0, 8, 0, 8, 0), 8}, {CLPS_W0(8, 0, 8, 0, 8, 0), 15},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 20}, {CLPS_W0(8, 0, 8, 0, 8, 0), 18}, {CLPS_W0(8, 0, 8, 0, 8, 0), 19},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 17}, {CLPS_W0(8, 0, 8, 0, 8, 0), 16}, {CLPS_W0(7, 0, 8, 0, 8, 0), 2},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 1}, {CLPS_W0(7, 0, 8, 0, 8, 0), 0}, {CLPS_W0(7, 0, 8, 0, 8, 0), 9},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 14}, {CLPS_W0(7, 0, 8, 0, 8, 0), 12}, {CLPS_W0(7, 0, 8, 0, 8, 0), 13},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 11}, {CLPS_W0(7, 0, 8, 0, 8, 0), 10}, {CLPS_W0(7, 0, 8, 0, 8, 0), 3},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 4}, {CLPS_W0(7, 0, 8, 0, 8, 0), 6}, {CLPS_W0(7, 0, 8, 0, 8, 0), 5},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 7}, {CLPS_W0(7, 0, 8, 0, 8, 0), 8}, {CLPS_W0(7, 0, 8, 0, 8, 0), 15},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 20}, {CLPS_W0(7, 0, 8, 0, 8, 0), 18}, {CLPS_W0(7, 0, 8, 0, 8, 0), 19},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 17}, {CLPS_W0(7, 0, 8, 0, 8, 0), 16}, {CLPS_W0(6, 0, 8, 0, 8, 0), 9},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 14}, {CLPS_W0(6, 0, 8, 0, 8, 0), 12}, {CLPS_W0(6, 0, 8, 0, 8, 0), 13},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 11}, {CLPS_W0(6, 0, 8, 0, 8, 0), 10}, {CLPS_W0(6, 0, 8, 0, 8, 0), 3},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 4}, {CLPS_W0(6, 0, 8, 0, 8, 0), 6}, {CLPS_W0(6, 0, 8, 0, 8, 0), 5},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 7}, {CLPS_W0(6, 0, 8, 0, 8, 0), 8}, {CLPS_W0(6, 0, 8, 0, 8, 0), 15},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 20}, {CLPS_W0(6, 0, 8, 0, 8, 0), 18}, {CLPS_W0(6, 0, 8, 0, 8, 0), 19},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 17}, {CLPS_W0(6, 0, 8, 0, 8, 0), 16}, {CLPS_W0(0, 0, 4, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 5, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 5, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(3, 3, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+};

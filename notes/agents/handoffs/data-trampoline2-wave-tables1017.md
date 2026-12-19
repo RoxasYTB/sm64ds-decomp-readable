@@ -12,7 +12,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Native data and ownership
 
-OV006 `.rodata [0x0212f0f0,0x0212f3ac)` is now owned by `src/minigames/d_s_mg_trampoline2.cpp`: 28 native objects contain 670 bytes, separated by 30 bytes of normal linker alignment. Previously this entire 700-byte interval came from a ROM gap object. The 24 native pointer relocations in six wave records resolve to the exact module-qualified ROM targets. The later bytes at/after `0x0212f3ac` are outside this slice.
+OV006 `.rodata [0x0212f0f0,0x0212f3ac)` is now owned by `src/minigame/trampoline_terror.cpp`: 28 native objects contain 670 bytes, separated by 30 bytes of normal linker alignment. Previously this entire 700-byte interval came from a ROM gap object. The 24 native pointer relocations in six wave records resolve to the exact module-qualified ROM targets. The later bytes at/after `0x0212f3ac` are outside this slice.
 
 The local `Trampoline2WaveDef` replaces an integer address plus anonymous short pointers with a count, position pointer, and pointers to angles, item types and motion types. StatePlay consumes 2/3/5 entries according to each record. `TrmpItem_Init` copies positions/normals and stores the last two arguments in its model-size selector and motion selector. `func_0203cc28` rotates vector components 0/1, so these angles describe the XY plane, not yaw. Eleven 12-byte random spawn positions are proven by SpawnWave's selection bound and stride. The brush upload consumes 32 bytes, represented as sixteen native 16-bit palette values; the spinner uses four 16-bit colors.
 

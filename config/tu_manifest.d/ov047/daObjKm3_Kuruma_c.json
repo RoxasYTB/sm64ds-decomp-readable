@@ -1,8 +1,8 @@
 {
   "id": "ov047/daObjKm3_Kuruma_c",
   "module": "ov047",
-  "source": "src/game/actors/d_a_obj_km3_kuruma.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_km3_kuruma.cpp",
+  "source": "src/game/actors/platform/sky_rickshaw.cpp",
+  "promoted_source": "src/game/actors/platform/sky_rickshaw.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
@@ -646,7 +646,7 @@
       "source": "0x021119cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_km3_kuruma.cpp",
+      "symbol": "__sinit_sky_rickshaw.cpp",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x021117b4"
@@ -1972,7 +1972,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_km3_kuruma.cpp",
+      "symbol": "__sinit_sky_rickshaw.cpp",
       "address": "0x021117b4",
       "size": "0x68",
       "binding": "STB_GLOBAL",
@@ -1981,7 +1981,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_km3_kuruma.cpp",
+      "symbol": ".p__sinit_sky_rickshaw.cpp",
       "address": "0x021119cc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -2002,13 +2002,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_km3_kuruma.cpp",
+      "symbol": "__sinit_sky_rickshaw.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_km3_kuruma.cpp",
+      "symbol": ".p__sinit_sky_rickshaw.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

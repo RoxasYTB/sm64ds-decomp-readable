@@ -1,12 +1,12 @@
 {
   "id": "ov100/daIbl_c",
   "module": "ov100",
-  "source": "src/game/actors/d_a_ibl.cpp",
-  "promoted_source": "src/game/actors/d_a_ibl.cpp",
+  "source": "src/game/actors/object/rolling_iron_ball.cpp",
+  "promoted_source": "src/game/actors/object/rolling_iron_ball.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "contiguous linker run: 0x2141f04..0x214316c, 15 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. daBtfly_c_classInit (src/game/actors/d_a_btfly.cpp) ends exactly at 0x02141f04 below it.",
+    "contiguous linker run: 0x2141f04..0x214316c, 15 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. daBtfly_c_classInit (src/game/actors/object/butterfly.cpp) ends exactly at 0x02141f04 below it.",
     "class label(s): daIbl_c",
     "module sinit corroboration: 7 sinit(s) / 7 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "classInit tail fold: daIbl_c_classInit (0x0214316c..0x021431c4) abuts this TU's range with no gap and is now inside it; tu_map cuts on symbol name and left it out. The unit is 0x02141f04..0x021431c4, bounded above by daWanwan2_c's D1, which starts exactly at 0x021431c4."
@@ -247,7 +247,7 @@
     "func_ov100_021424c0 and func_ov100_02142b90 were C shards; they compile as C++ here, and func_ov100_02142b90's stack vector is a plain three-word struct so it carries no destructor.",
     "InitResources (complete=False in the old delinks) matches inside the TU: 0x38c for 0x38c, through the `(u32)param1 >> 4` cast lever its legacy source already carried.",
     "daIbl_c_classInit is written as `return new daIbl_c;`: the implicit constructor reproduces the loose file's fBase_c::operator new(0x3fc), dEnemyBase_c base constructor, vptr store and the five member constructors byte for byte.",
-    "Static initializer folded: the model handle (id 0x9c00) and the five-row kind-handler table are real definitions in d_a_ibl.cpp, replacing the handwritten src/unnamed/ov100/__sinit_ov100_021474e8.c. mwcc emits __sinit_d_a_ibl.cpp (0xbc), its .ctor word, the five PMF literals and the registration node itself; all are byte- and relocation-identical to retail. Ownership: ov100 .init, .ctor and .bss run in .text TU order; this initializer sits between d_a_btfly's (0x021473bc) and d_a_wanwan2's (0x021475a4), its .bss 0x02148668..0x021486a4 ends where wanwan2's begins, and the table's five literals name daIbl_c members that only Behavior dispatches. The same change licenses the TU's whole .data run 0x02147f18..0x02147ff8 (PMF literals, _ZTI/_ZTS, the new typed g_profile_IRONBALL and the vtable, whose 0x84-byte storage starts at 0x02147f74, two words ahead of the configured address point) and makes the TU intact-object.",
+    "Static initializer folded: the model handle (id 0x9c00) and the five-row kind-handler table are real definitions in d_a_ibl.cpp, replacing the handwritten src/unnamed/ov100/__sinit_ov100_021474e8.c. mwcc emits __sinit_rolling_iron_ball.cpp (0xbc), its .ctor word, the five PMF literals and the registration node itself; all are byte- and relocation-identical to retail. Ownership: ov100 .init, .ctor and .bss run in .text TU order; this initializer sits between d_a_btfly's (0x021473bc) and d_a_wanwan2's (0x021475a4), its .bss 0x02148668..0x021486a4 ends where wanwan2's begins, and the table's five literals name daIbl_c members that only Behavior dispatches. The same change licenses the TU's whole .data run 0x02147f18..0x02147ff8 (PMF literals, _ZTI/_ZTS, the new typed g_profile_IRONBALL and the vtable, whose 0x84-byte storage starts at 0x02147f74, two words ahead of the configured address point) and makes the TU intact-object.",
     "Collision property member calls replace local helper declarations. Reconciled 6 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (40 sections, 210 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "compiler_only_output": [
@@ -259,7 +259,7 @@
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
-      "reason": "include/types.h defines Vector3::~Vector3() inline and empty. Several helpers take Vector3 locals, so this TU emits that four-byte body once as vague linkage. The cartridge's copy is arm9:0x020072c0 (src/_ZN7Vector3D1Ev.cpp); this object is not its home.",
+      "reason": "include/base_types.h defines Vector3::~Vector3() inline and empty. Several helpers take Vector3 locals, so this TU emits that four-byte body once as vague linkage. The cartridge's copy is arm9:0x020072c0 (src/_ZN7Vector3D1Ev.cpp); this object is not its home.",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0"
     }
@@ -520,7 +520,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_ibl.cpp",
+      "symbol": "__sinit_rolling_iron_ball.cpp",
       "address": "0x021474e8",
       "size": "0xbc",
       "binding": "STB_GLOBAL",
@@ -529,7 +529,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_ibl.cpp",
+      "symbol": ".p__sinit_rolling_iron_ball.cpp",
       "address": "0x02147dec",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -570,13 +570,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_ibl.cpp",
+      "symbol": "__sinit_rolling_iron_ball.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_ibl.cpp",
+      "symbol": ".p__sinit_rolling_iron_ball.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -734,7 +734,7 @@
       "source": "0x02147dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_ibl.cpp",
+      "symbol": "__sinit_rolling_iron_ball.cpp",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021474e8"

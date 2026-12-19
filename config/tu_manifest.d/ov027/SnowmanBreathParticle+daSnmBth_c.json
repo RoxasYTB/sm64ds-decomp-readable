@@ -1,8 +1,8 @@
 {
   "id": "ov027/SnowmanBreathParticle+daSnmBth_c",
   "module": "ov027",
-  "source": "src/game/actors/d_a_snm_bth.cpp",
-  "promoted_source": "src/game/actors/d_a_snm_bth.cpp",
+  "source": "src/game/actors/npc/big_snowman_breath.cpp",
+  "promoted_source": "src/game/actors/npc/big_snowman_breath.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -452,7 +452,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor. This TU re-emits that four-byte body. The cartridge keeps the one copy at arm9:0x020072c0."
+      "reason": "include/base_types.h gives Vector3 an empty inline destructor. This TU re-emits that four-byte body. The cartridge keeps the one copy at arm9:0x020072c0."
     },
     {
       "symbol": "_ZTI7fBase_c",
@@ -500,7 +500,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_snm_bth.cpp",
+      "symbol": "__sinit_big_snowman_breath.cpp",
       "address": "0x02112f70",
       "size": "0x54",
       "binding": "STB_GLOBAL",
@@ -509,7 +509,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_snm_bth.cpp",
+      "symbol": ".p__sinit_big_snowman_breath.cpp",
       "address": "0x02112fd0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -525,13 +525,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_snm_bth.cpp",
+      "symbol": "__sinit_big_snowman_breath.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned compiler-local symbol under the DSD global symbol surface without altering its storage or relocations."
     },
     {
-      "symbol": ".p__sinit_d_a_snm_bth.cpp",
+      "symbol": ".p__sinit_big_snowman_breath.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned compiler-local symbol under the DSD global symbol surface without altering its storage or relocations."
@@ -590,7 +590,7 @@
       "source": "0x02112fd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_snm_bth.cpp",
+      "symbol": "__sinit_big_snowman_breath.cpp",
       "addend": 0,
       "target_module": "ov027",
       "target_address": "0x02112f70"

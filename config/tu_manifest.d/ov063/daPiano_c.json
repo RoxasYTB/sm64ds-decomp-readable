@@ -1,14 +1,14 @@
 {
   "id": "ov063/daPiano_c",
   "module": "ov063",
-  "source": "src/game/actors/d_a_piano.cpp",
-  "promoted_source": "src/game/actors/d_a_piano.cpp",
+  "source": "src/game/actors/enemy/mad_piano.cpp",
+  "promoted_source": "src/game/actors/enemy/mad_piano.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x0211d4b8..0x0211e128, 16 function(s), from build/tu_map.json (tools/tu_map.py), class label daPiano_c.",
     "daPiano_c_classInit (0x0211e128..0x0211e1c0) is cut as its own single-function unit by tu_map and is folded in here: it is the PIANO registry profile's factory, it sits immediately after InitResources in the ROM's .text order, and it closes the module's .text at 0x0211e1c0. Same fold, and the same reasoning, as daObjTh_Fall_Block_c_classInit in ov063/daObjTh_Fall_Block_c.",
-    "bounded below by src/game/actors/d_a_obj_th_fall_block.cpp, whose complete range ends exactly at 0x0211d4b8; bounded above by the end of ov063's .text section, 0x0211e1c0, where .rodata begins.",
+    "bounded below by src/game/actors/platform/mansion_falling_block.cpp, whose complete range ends exactly at 0x0211d4b8; bounded above by the end of ov063's .text section, 0x0211e1c0, where .rodata begins.",
     "class label: daPiano_c (ROM _ZTS at ov063 0x0211ecf8, measured as the length-prefixed 9daPiano_c); _ZTI at 0x0211ed04 names _ZTI10dBgActor_c as the direct base; _ZTV address point 0x0211ed34, whose slots 16 and 17 are this range's first two functions.",
     "__sinit_ov063_0211e5fc (.init 0x0211e5fc..0x0211e6fc) is this TU's own static initializer: notes/sinit-wave-a-ownership.md (daPiano_c) proves the three resource handles, the 2x2 pointer-to-member state table, and all four PMF targets belong to this class. The .cpp now defines the globals so mwcc emits the initializer, and the handwritten C file is retired."
   ],
@@ -157,7 +157,7 @@
       "symbol": "_Z19daPiano_c_classInitv",
       "address": "0x0211e128",
       "size": "0x00000098",
-      "legacy_source": "src/game/actors/d_a_piano.cpp",
+      "legacy_source": "src/game/actors/enemy/mad_piano.cpp",
       "ordinal": 16
     }
   ],
@@ -257,10 +257,10 @@
     }
   ],
   "notes": [
-    "PROMOTED 2026-09-18. This entry is the second half of a two-step fold. PR #2712 had already merged fifteen of the seventeen functions into src/game/actors/d_a_piano.cpp -- the four class methods from their _ZN8MadPiano*.cpp sources and ten helpers from src/unnamed/ov063/ -- but left the destructor pair split in one-line sources, because with the destructor merely declared in the header nothing in the TU defined the key function and the tree had no manifest here to license what the alternative emits. This entry supplies that manifest and folds the pair in, so config/arm9/overlays/ov063/delinks.txt now licenses the whole run 0x0211d4b8..0x0211e1c0 to one file.",
-    "HISTORICAL 2026-09-18 PROMOTION CHECKPOINT (not the current native reconstruction): THE ONLY CODEGEN-VISIBLE EDIT IS ONE LINE OF HEADER. include/daPiano_c.h changed `virtual ~daPiano_c();` to `virtual ~daPiano_c() {}`. MEASURED 2026-09-18 under the pinned 2004/b56: the inline form emits _ZN9daPiano_cD1Ev then _ZN9daPiano_cD0Ev, with no homeless D2, into the two .text sections immediately ahead of every function written in the file -- so all seventeen sections come out in exactly the cartridge's ascending order, 0x0211d4b8 first and daPiano_c_classInit last. Both bodies byte-MATCH at their cartridge addresses (tools/match.py, --strict-relocs). The cartridge puts D1 below D0 here, which is the order the inline form produces, so this class needed none of the destructor-order machinery: no pragma, no forcing scaffold, no partial boundary. The earlier out-of-line experiment recorded in notes/experiments/piano-2712-dtor-split.md is not contradicted -- it measured writing the destructor body into the .cpp, which makes the TU the key-function home and emits a D2 the licensed run cannot carry.",
+    "PROMOTED 2026-09-18. This entry is the second half of a two-step fold. PR #2712 had already merged fifteen of the seventeen functions into src/game/actors/enemy/mad_piano.cpp -- the four class methods from their _ZN8MadPiano*.cpp sources and ten helpers from src/unnamed/ov063/ -- but left the destructor pair split in one-line sources, because with the destructor merely declared in the header nothing in the TU defined the key function and the tree had no manifest here to license what the alternative emits. This entry supplies that manifest and folds the pair in, so config/arm9/overlays/ov063/delinks.txt now licenses the whole run 0x0211d4b8..0x0211e1c0 to one file.",
+    "HISTORICAL 2026-09-18 PROMOTION CHECKPOINT (not the current native reconstruction): THE ONLY CODEGEN-VISIBLE EDIT IS ONE LINE OF HEADER. include/game/actors/enemy/mad_piano.h changed `virtual ~daPiano_c();` to `virtual ~daPiano_c() {}`. MEASURED 2026-09-18 under the pinned 2004/b56: the inline form emits _ZN9daPiano_cD1Ev then _ZN9daPiano_cD0Ev, with no homeless D2, into the two .text sections immediately ahead of every function written in the file -- so all seventeen sections come out in exactly the cartridge's ascending order, 0x0211d4b8 first and daPiano_c_classInit last. Both bodies byte-MATCH at their cartridge addresses (tools/match.py, --strict-relocs). The cartridge puts D1 below D0 here, which is the order the inline form produces, so this class needed none of the destructor-order machinery: no pragma, no forcing scaffold, no partial boundary. The earlier out-of-line experiment recorded in notes/experiments/piano-2712-dtor-split.md is not contradicted -- it measured writing the destructor body into the .cpp, which makes the TU the key-function home and emits a D2 the licensed run cannot carry.",
     "HISTORICAL 2026-09-18 PROMOTION CHECKPOINT (not the current native reconstruction): The eleven compiler_only_output rows are what the inline destructor costs. With a definition of the destructor visible, this TU becomes a candidate emitter for the class's vague-linkage RTTI, so it emits _ZTV9daPiano_c plus the _ZTI/_ZTS pair for daPiano_c and for each of its four inherited bases. Every one of the eleven has a real cartridge home outside this entry's claimed .text range, so all eleven are deadstrip-data and none is a plain deadstrip. The eight base-class rows carry the same canonical addresses this overlay's other promoted entry, ov063/daObjTh_Fall_Block_c, already verified; each was re-checked against config/arm9/symbols.txt and config/arm9/overlays/ov002/symbols.txt for this entry rather than copied on trust.",
-    "daPiano_c_classInit is the one function here whose legacy_source is this entry's own source path, and that is not a copy-paste slip: on this history the factory has never had a per-function file. src/game/actors/d_a_piano.cpp was created already holding it, and the promotion deletes no file on its account. The two destructor sources ARE deleted by this promotion; the other fourteen legacy_source paths were deleted by PR #2712 and are kept here as the historical record the conventions ask for.",
+    "daPiano_c_classInit is the one function here whose legacy_source is this entry's own source path, and that is not a copy-paste slip: on this history the factory has never had a per-function file. src/game/actors/enemy/mad_piano.cpp was created already holding it, and the promotion deletes no file on its account. The two destructor sources ARE deleted by this promotion; the other fourteen legacy_source paths were deleted by PR #2712 and are kept here as the historical record the conventions ask for.",
     "HISTORICAL PROMOTION CHECKPOINT, superseded for native construction by piano-native-lifecycle1014: The factory stays hand-rolled. Promotion gives this class a manifest that could now license what `return new daPiano_c()` instantiates on top of the factory's own matching bytes -- dBgActor_c's D2 helper and a re-emitted Vector3 inline destructor -- so the packaging wall the source comment used to name is gone. Converting it is still a codegen change, and promotion changes no codegen; it is left for a follow-up that carries its own byte proof.",
     "Native lifecycle follow-up piano-native-lifecycle1014: the factory uses new daPiano_c(), scratch vectors use real Vector3, and the daPly_c guard reads inherited actorID. All seventeen text bodies and the initializer retain their bytes. The two exact compiler-only helper rows and seven input-only temporary names describe the measured output; canonical owned destinations, shared headers and existing metadata ownership are unchanged. Retained graphs match, but ELF containers differ because ordinary deadstripping leaves empty helper sections and symbol/string records. Fix12 scalar interfaces, shared scalar-position views and unknown helper/source names remain partial.",
     "Collision property member calls replace local helper declarations. Reconciled 7 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (43 sections, 195 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -327,7 +327,7 @@
       "disposition": "deadstrip-data",
       "canonical_module": "ov063",
       "canonical_address": "0x0211ed04",
-      "reason": "This class's own typeinfo record, vague-linkage and re-emitted by every TU that names it. The cartridge's own copy lives at ov063:0x0211ed04 -- inside this module's .data, but OUTSIDE the 0x0211d4b8..0x0211e1c0 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them. MEASURED 2026-09-18 in extracted/overlays/overlay_0063.bin (ov063 base 0x02115ee0): 0x0211ed04 reads [0x0209a764, 0x0211ecf8, 0x021089ec] -- __si_class_type_info's vtable address point, this class's own _ZTS, and _ZTI10dBgActor_c -- so the cartridge itself states the direct base is dBgActor_c, which is what include/daPiano_c.h models."
+      "reason": "This class's own typeinfo record, vague-linkage and re-emitted by every TU that names it. The cartridge's own copy lives at ov063:0x0211ed04 -- inside this module's .data, but OUTSIDE the 0x0211d4b8..0x0211e1c0 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them. MEASURED 2026-09-18 in extracted/overlays/overlay_0063.bin (ov063 base 0x02115ee0): 0x0211ed04 reads [0x0209a764, 0x0211ecf8, 0x021089ec] -- __si_class_type_info's vtable address point, this class's own _ZTS, and _ZTI10dBgActor_c -- so the cartridge itself states the direct base is dBgActor_c, which is what include/game/actors/enemy/mad_piano.h models."
     },
     {
       "symbol": "_ZTS9daPiano_c",
@@ -341,7 +341,7 @@
       "disposition": "deadstrip-data",
       "canonical_module": "ov063",
       "canonical_address": "0x0211ed34",
-      "reason": "This class's own vtable, vague-linkage and emitted here because the inline destructor in include/daPiano_c.h makes every TU that names the class a candidate emitter. The cartridge's own copy lives at ov063:0x0211ed34, outside the .text run this entry claims, so dsd delinks it from the image whatever this object does. MEASURED 2026-09-18 in extracted/overlays/overlay_0063.bin: symbols.txt's 0x0211ed34 IS the address point -- 0x0211ed2c is the offset-to-top word 0 and 0x0211ed30 is 0x0211ed04 (&_ZTI9daPiano_c), so the eight-byte public address-point bias applies exactly as tools/objisolate.py's VTABLE_PREAMBLE spells it. Slot 0 at 0x0211ed34 is 0x0211dfac (InitResources), slot 3 is 0x0211de3c (CleanupResources), slot 6 is 0x0211deb8 (Behavior), slot 9 is 0x0211de8c (Render), and slots 16 and 17 are 0x0211d4b8 (D1) and 0x0211d54c (D0) -- the cartridge's own statement that D1 precedes D0, which is why the inline destructor form needs no order lever on this class. Thirty-two slots plus the two-word preamble is 0x88, exactly the size this TU emits."
+      "reason": "This class's own vtable, vague-linkage and emitted here because the inline destructor in include/game/actors/enemy/mad_piano.h makes every TU that names the class a candidate emitter. The cartridge's own copy lives at ov063:0x0211ed34, outside the .text run this entry claims, so dsd delinks it from the image whatever this object does. MEASURED 2026-09-18 in extracted/overlays/overlay_0063.bin: symbols.txt's 0x0211ed34 IS the address point -- 0x0211ed2c is the offset-to-top word 0 and 0x0211ed30 is 0x0211ed04 (&_ZTI9daPiano_c), so the eight-byte public address-point bias applies exactly as tools/objisolate.py's VTABLE_PREAMBLE spells it. Slot 0 at 0x0211ed34 is 0x0211dfac (InitResources), slot 3 is 0x0211de3c (CleanupResources), slot 6 is 0x0211deb8 (Behavior), slot 9 is 0x0211de8c (Render), and slots 16 and 17 are 0x0211d4b8 (D1) and 0x0211d54c (D0) -- the cartridge's own statement that D1 precedes D0, which is why the inline destructor form needs no order lever on this class. Thirty-two slots plus the two-word preamble is 0x88, exactly the size this TU emits."
     },
     {
       "symbol": "_ZN10dBgActor_cD2Ev",
@@ -596,7 +596,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_piano.cpp",
+      "symbol": "__sinit_mad_piano.cpp",
       "address": "0x0211e5fc",
       "size": "0x100",
       "binding": "STB_GLOBAL",
@@ -605,7 +605,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_piano.cpp",
+      "symbol": ".p__sinit_mad_piano.cpp",
       "address": "0x0211e708",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -614,13 +614,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_piano.cpp",
+      "symbol": "__sinit_mad_piano.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_piano.cpp",
+      "symbol": ".p__sinit_mad_piano.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -874,7 +874,7 @@
       "source": "0x0211e708",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_piano.cpp",
+      "symbol": "__sinit_mad_piano.cpp",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211e5fc"

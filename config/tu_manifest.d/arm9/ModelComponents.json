@@ -1,8 +1,8 @@
 {
   "id": "arm9/ModelComponents",
   "module": "arm9",
-  "source": "src/engine/model/ModelComponents.cpp",
-  "promoted_source": "src/engine/model/ModelComponents.cpp",
+  "source": "src/engine/model/model_parts.cpp",
+  "promoted_source": "src/engine/model/model_parts.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -169,9 +169,9 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
-    "ModelComponents is the bone/skeleton half of a loaded model; the file takes the class name already used in the tree (include/dExtModel_c.h), per Juan 2026-10-11. No vtable or RTTI. sUnitScale and sTextureHalfSizes are this file's .data.",
+    "ModelComponents is the bone/skeleton half of a loaded model; the file takes the class name already used in the tree (include/engine/model/model_base.h), per Juan 2026-10-11. No vtable or RTTI. sUnitScale and sTextureHalfSizes are this file's .data.",
     "mwccarm emits .text in reverse source order here, so the file runs from the highest address (func_020453c0) down to the lowest (Render). Descending order defines every in-span callee before its callers, so only out-of-span callees need extern declarations.",
-    "No helper is promoted: none has ROM method evidence, so all eleven stay extern \"C\" under their existing names. The two struct Node layouts are one shared definition (exact prefix, identical accessed offsets); the func_02044efc Matrix4x3 typedef is include/dExtModel_c.h's."
+    "No helper is promoted: none has ROM method evidence, so all eleven stay extern \"C\" under their existing names. The two struct Node layouts are one shared definition (exact prefix, identical accessed offsets); the func_02044efc Matrix4x3 typedef is include/engine/model/model_base.h's."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

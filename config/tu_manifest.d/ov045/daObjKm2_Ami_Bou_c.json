@@ -1,8 +1,8 @@
 {
   "id": "ov045/daObjKm2_Ami_Bou_c",
   "module": "ov045",
-  "source": "src/game/actors/d_a_obj_km2_ami_bou.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_km2_ami_bou.cpp",
+  "source": "src/game/actors/platform/fire_sea_pole_lift.cpp",
+  "promoted_source": "src/game/actors/platform/fire_sea_pole_lift.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -12,7 +12,7 @@
     "sinit count corroboration: build/tu_map.json records ov045 as 41 functions in 6 candidate TUs with 6 static initialisers and 6 .ctor entries, sinit_vs_tu 'ok', corroborated true, all 5 internal boundaries high",
     "static-initialiser attribution: __sinit_ov045_02112214 is the only one of the six that touches this TU's two .bss SharedFilePtr statics (0x021131a8, 0x021131b0)",
     "build/tu_map.json unit record lists exactly these seven symbols for the span",
-    "the compiler-generated __sinit_d_a_obj_km2_ami_bou.cpp is byte-identical to retail __sinit_ov045_02112214 (0x6c) and carries the same ten relocation sites; the ctor word at 0x02112430 points at it; the two handles and two registration nodes occupy 0x021131a8..0x021131d0"
+    "the compiler-generated __sinit_fire_sea_pole_lift.cpp is byte-identical to retail __sinit_ov045_02112214 (0x6c) and carries the same ten relocation sites; the ctor word at 0x02112430 points at it; the two handles and two registration nodes occupy 0x021131a8..0x021131d0"
   ],
   "sections": [
     {
@@ -94,7 +94,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_km2_ami_bou.cpp",
+      "symbol": "__sinit_fire_sea_pole_lift.cpp",
       "address": "0x02112214",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -103,7 +103,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_km2_ami_bou.cpp",
+      "symbol": ".p__sinit_fire_sea_pole_lift.cpp",
       "address": "0x02112430",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -162,13 +162,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_km2_ami_bou.cpp",
+      "symbol": "__sinit_fire_sea_pole_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_km2_ami_bou.cpp",
+      "symbol": ".p__sinit_fire_sea_pole_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -271,7 +271,7 @@
       "no_pragma_opt_workarounds": "PASS -- no #pragma of any kind in the seven legacy sources or in the consolidated file",
       "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 3 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS -- tools/tu_order_check.py ov045/daObjKm2_Ami_Bou_c reports ALL MATCH, ROM order, nothing unlicensed in .text",
-      "no_constructor_or_destructor_variants": "PASS -- the destructor is defined in include/daObjKm2_Ami_Bou_c.h's class body, so mwccarm emits D1 and D0 only. No D2 is produced, which is what the cartridge shows.",
+      "no_constructor_or_destructor_variants": "PASS -- the destructor is defined in include/game/actors/platform/fire_sea_pole_lift.h's class body, so mwccarm emits D1 and D0 only. No D2 is produced, which is what the cartridge shows.",
       "no_unexpected_vtable_rtti_or_data_emission": "PASS -- after the 2026-10-01 profile fold the TU is intact-object. The vtable and RTTI chain are licensed data in .data (0x02112d80..0x02112e3c). The class's own _ZTS/_ZTV are in the data claim; base-class RTTI is deadstrip-data.",
       "all_content_sections_licensed": "PASS -- .text 0x0211150c..0x02111840 (7 functions) + .init 0x02112214..0x02112280 + .ctor 0x02112430..0x02112434 + .data 0x02112d80..0x02112e3c + .bss 0x021131a8..0x021131d0. The linkcheck block proves all five ranges.",
       "relocation_destinations_verified": "PASS",
@@ -537,10 +537,10 @@
     "All seven functions reproduce their ROM bytes when compiled together. The legacy one-function sources under src/ are untouched and remain the enrolled owners of this range.",
     "One source-level change was forced by consolidation and one relocation-convention conflict was found by it: daObjKm2_Ami_Bou_c_classInit's vptr store (historical alias daObjKm2_Ami_Bou_c_Spawn) had to become (int)(_ZTV18daObjKm2_Ami_Bou_c + 2). See the report's 'What consolidation forced' section.",
     "PoleLift_ClsnFile (0x021131d0) and PoleLift_ModelFile (0x021131d8) are coined names on daObjKm2_Nobiru_c's KCL/BMD handles. This TU does not reference them. --with-derived was not applied to those two symbols.",
-    "PROMOTED 2026-09-17. Class renamed PoleLift -> daObjKm2_Ami_Bou_c (ROM _ZTS at 0x02112d80). Dest src/game/actors/d_a_obj_km2_ami_bou.cpp. Text-only: _ZTV/_ZTI/_ZTS licensed deadstrip-data at unchanged symbols.txt addresses. Factory is return new.",
+    "PROMOTED 2026-09-17. Class renamed PoleLift -> daObjKm2_Ami_Bou_c (ROM _ZTS at 0x02112d80). Dest src/game/actors/platform/fire_sea_pole_lift.cpp. Text-only: _ZTV/_ZTI/_ZTS licensed deadstrip-data at unchanged symbols.txt addresses. Factory is return new.",
     "daObjKm2_Ami_Bou_c_classInit and g_profile_KM2_AMI_BOU are reconstructed source-style names: SM64DS proves the RTTI class, KM2_AMI_BOU registry ID, descriptor/factory relationship, allocation size, and vtable identity; later EAD lineage supplies the spelling prior. Exact original SM64DS spellings are not preserved. Historical aliases were PoleLift_Spawn and PoleLift_SpawnInfo. Coined C names: no param-type claim. Member mangles are Ev (no argument types).",
     "FOLDED 2026-10-01: g_profile_KM2_AMI_BOU moved into this TU as AmiBouSpawnInfo (0x1c at ov045:0x02112d98). The profile fold forced the .data claim to span ZTS + profile + vtable (0x02112d80..0x02112e3c, 0xbc), which pulled the class's own _ZTS/_ZTV from compiler-only deadstrip into licensed data and flipped production_mode to intact-object. 34 relocations rows added. tubuild verify 7/7 TEXT-VERIFIED; linkcheck SCRATCH-DATA-VERIFIED (both ranges 0 differing bytes, full ROM matchesStockRom: true). Copied from daObjKm2_Gura_c.",
-    "FOLDED 2026-10-07: __sinit_ov045_02112214 folded into this TU. The two resource handles are file-scope objects (AmiBouModelFilePtr at 0x021131b0 file ID 1629, AmiBouCollisionFilePtr at 0x021131a8 file ID 1630) and mwcc emits __sinit_d_a_obj_km2_ami_bou.cpp plus the .ctor word and the two destructor-registration nodes @427/@428, byte-identical with the same ten relocation sites. The handwritten sinit .c is retired. Copied from daObjRcCarpet_c (#3606)."
+    "FOLDED 2026-10-07: __sinit_ov045_02112214 folded into this TU. The two resource handles are file-scope objects (AmiBouModelFilePtr at 0x021131b0 file ID 1629, AmiBouCollisionFilePtr at 0x021131a8 file ID 1630) and mwcc emits __sinit_fire_sea_pole_lift.cpp plus the .ctor word and the two destructor-registration nodes @427/@428, byte-identical with the same ten relocation sites. The handwritten sinit .c is retired. Copied from daObjRcCarpet_c (#3606)."
   ],
   "partial_isolation": {
     "note": "PRE-FOLD ARTEFACT (2026-09-17). This was a text-only partial-isolation round. After the 2026-10-01 profile fold the TU is intact-object; the current whole-TU linkcheck is the `linkcheck` block above (scratch-data-verified). The partial-isolation result is retained for history but no longer describes the current production state.",
@@ -702,7 +702,7 @@
       "source": "0x02112430",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_km2_ami_bou.cpp",
+      "symbol": "__sinit_fire_sea_pole_lift.cpp",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02112214"

@@ -12,14 +12,14 @@
     .data.data_ov036_02113e4c start:0x02113e4c end:0x02113f4c kind:data align:4
     .data.data_ov036_02113f4c start:0x02113f4c end:0x02114020 kind:data align:4
     .bss        start:0x02114020 end:0x021141e0 kind:bss align:32
-src/game/actors/d_a_obj_rc_buranko.cpp:
+src/game/actors/platform/rainbow_swing.cpp:
     complete
     .text start:0x021111a0 end:0x02111444
     .init start:0x021125b0 end:0x0211261c
     .ctor start:0x021129dc end:0x021129e0
     .bss start:0x02114020 end:0x02114048
 
-src/game/actors/d_a_obj_rc_kaitendai.cpp:
+src/game/actors/platform/rainbow_rotating_platform.cpp:
     complete
     .text start:0x02111444 end:0x02111580
     .init start:0x0211261c end:0x02112688
@@ -29,7 +29,7 @@ src/game/actors/d_a_obj_rc_kaitendai.cpp:
     .data.sRcKaitendaiSpinStep start:0x02113b18 end:0x02113b1c
     .data.sRcKaitendaiReverseSpinStep start:0x02113b1c end:0x02113b20
 
-src/game/actors/d_a_obj_rc_hane.cpp:
+src/game/actors/platform/ship_wing.cpp:
     complete
     .data.gap7 start:0x02113bf4 end:0x02113cb4
     .text start:0x02111580 end:0x0211193c
@@ -37,7 +37,7 @@ src/game/actors/d_a_obj_rc_hane.cpp:
     .ctor start:0x021129e4 end:0x021129e8
     .bss start:0x02114070 end:0x02114084
 
-src/game/actors/d_a_obj_rc_tikuwa.cpp:
+src/game/actors/platform/donut_block.cpp:
     complete
     .data.gap7 start:0x02113cb4 end:0x02113d78
     .text start:0x0211193c end:0x02111d14
@@ -45,7 +45,7 @@ src/game/actors/d_a_obj_rc_tikuwa.cpp:
     .ctor start:0x021129e8 end:0x021129ec
     .bss start:0x02114084 end:0x021140ac
 
-src/game/actors/d_a_obj_rc_guruguru.cpp:
+src/game/actors/platform/rainbow_armed_platform.cpp:
     complete
     .data.gap8 start:0x02113d84 end:0x02113e4c
     .text start:0x02111d14 end:0x02111f8c
@@ -54,7 +54,7 @@ src/game/actors/d_a_obj_rc_guruguru.cpp:
     .bss start:0x021140ac end:0x021140d4
     .data.sRcGuruguruAssets start:0x02113d78 end:0x02113d84
 
-src/game/actors/d_a_obj_rc_dorifu.cpp:
+src/game/actors/platform/tricky_triangles.cpp:
     complete
     .text start:0x02111f8c end:0x02112158
     .data.data_ov036_02113e4c start:0x02113e4c end:0x02113f4c
@@ -62,7 +62,7 @@ src/game/actors/d_a_obj_rc_dorifu.cpp:
     .ctor start:0x021129f0 end:0x021129f4
     .bss start:0x021140d4 end:0x0211419c
 
-src/game/actors/d_a_obj_rc_carpet.cpp:
+src/game/actors/platform/flying_carpet.cpp:
     complete
     .text start:0x02112158 end:0x021125b0
     .init start:0x02112944 end:0x021129dc
@@ -70,6 +70,6 @@ src/game/actors/d_a_obj_rc_carpet.cpp:
     .data.data_ov036_02113f4c start:0x02113f4c end:0x02114020
     .bss start:0x0211419c end:0x021141e0
 
-src/game/stages/d_s_map_ov036.cpp:
+src/game/stage/course/rainbow_ride.cpp:
     complete
     .data start:0x02112a00 end:0x02113a54

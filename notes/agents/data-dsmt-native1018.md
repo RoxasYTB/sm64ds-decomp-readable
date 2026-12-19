@@ -51,7 +51,7 @@ The queue receipt records immutable commit binding and commit-scoped strict chec
 
 The middle `[0x02103290,0x021032a8)` interval contains six callbacks consumed
 by the subsystem's interface installation. Its existing scalar `int`
-declaration in `include/decl_common.h` conflicts with a readable native
+declaration in `include/game/game_decls.h` conflicts with a readable native
 callback aggregate. That header is reserved by `jump-contract-repair-0918`.
 This table remains required follow-up; it is not hidden behind a fabricated
 alias or copied address blob. The trailing 16 bytes at

@@ -1,8 +1,8 @@
 {
   "id": "arm9/GX",
   "module": "arm9",
-  "source": "src/engine/gx/GX.c",
-  "promoted_source": "src/engine/gx/GX.c",
+  "source": "src/lib/nitro/gx/gx_display.c",
+  "promoted_source": "src/lib/nitro/gx/gx_display.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

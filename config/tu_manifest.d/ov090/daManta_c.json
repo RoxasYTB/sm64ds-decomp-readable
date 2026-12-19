@@ -1,8 +1,8 @@
 {
   "id": "ov090/daManta_c",
   "module": "ov090",
-  "source": "src/game/actors/d_a_manta.cpp",
-  "promoted_source": "src/game/actors/d_a_manta.cpp",
+  "source": "src/game/actors/object/manta_ray.cpp",
+  "promoted_source": "src/game/actors/object/manta_ray.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -11,8 +11,8 @@
     "class label: daManta_c. Cartridge type name at ov090:0x021341f4 is the bytes 9daManta_c.",
     "daManta_c_classInit at 0x02132fe8..0x02133034 abuts the twelve-method run and is owned by this promoted TU, for thirteen functions total. The former standalone src/d_a_manta.c factory has been absorbed.",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, not narrowed to this TU).",
-    "fold-lane-D-0929: the daManta_c_classInit registry factory abuts this TU's own range with no gap (src/d_a_manta.c ended exactly at 0x02133034, the start of src/game/actors/d_a_pukupuku.cpp, a different class) and no hole; tu_map never attributed it because it cuts on symbol name",
-    "the compiler-generated __sinit_d_a_manta.cpp is byte-identical to retail __sinit_ov090_02133ea8 (0xa4). It constructs the model handle at 0x02134524 (file 0x39d) and the anim handle at 0x0213452c (file 0x39e), then copies the pointer-to-member descriptors at 0x021341ec and 0x021341e4 into the state record at 0x0213454c. The ctor word at 0x021340c8 points at that initializer."
+    "fold-lane-D-0929: the daManta_c_classInit registry factory abuts this TU's own range with no gap (src/d_a_manta.c ended exactly at 0x02133034, the start of src/game/actors/enemy/cheep_cheep.cpp, a different class) and no hole; tu_map never attributed it because it cuts on symbol name",
+    "the compiler-generated __sinit_manta_ray.cpp is byte-identical to retail __sinit_ov090_02133ea8 (0xa4). It constructs the model handle at 0x02134524 (file 0x39d) and the anim handle at 0x0213452c (file 0x39e), then copies the pointer-to-member descriptors at 0x021341ec and 0x021341e4 into the state record at 0x0213454c. The ctor word at 0x021340c8 points at that initializer."
   ],
   "sections": [
     {
@@ -136,7 +136,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_manta.cpp",
+      "symbol": "__sinit_manta_ray.cpp",
       "address": "0x02133ea8",
       "size": "0xa4",
       "binding": "STB_GLOBAL",
@@ -145,7 +145,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_manta.cpp",
+      "symbol": ".p__sinit_manta_ray.cpp",
       "address": "0x021340c8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -219,13 +219,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_manta.cpp",
+      "symbol": "__sinit_manta_ray.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_manta.cpp",
+      "symbol": ".p__sinit_manta_ray.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -391,7 +391,7 @@
       "source": "0x021340c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_manta.cpp",
+      "symbol": "__sinit_manta_ray.cpp",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02133ea8"
@@ -420,7 +420,7 @@
   "notes": [
     "Key function is the out-of-line destructor under #pragma defer_codegen off. Factory is outside the licensed range, so this TU does not instantiate daManta_c.",
     "fold-lane-D-0929: folded the daManta_c_classInit registry factory (0x02132fe8..0x02133034) into this already-promoted TU, widening the complete delinks.txt claim from 0x0213269c..0x02132fe8 to 0x0213269c..0x02133034. The loose one-function source hand-called fBase_c::operator new(1028) + the inherited dEnemyBase_c ctor + this class's vtable store + three member subobjects in field order (dCcAcPos_c, dBgCh_Actr, dExtAnmModel_c); daManta_c has no user-declared constructor, so `new daManta_c()` reproduces the identical sequence with zero mangled calls. This TU keeps #pragma defer_codegen off, so emission follows source order (ROM-ascending); the factory appends after InitResources. tools/tubuild.py verify reports 13/13 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN9daManta_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_manta.c (credited original-decomp, carried into attribution.json as a path#symbol override).",
-    "The file-scope model handle, anim handle, and state record are defined in this TU. mwcc emits __sinit_d_a_manta.cpp, the ctor word, the two anonymous pointer-to-member descriptors, and the two destructor-registration nodes. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov090_02133ea8.c is retired.",
+    "The file-scope model handle, anim handle, and state record are defined in this TU. mwcc emits __sinit_manta_ray.cpp, the ctor word, the two anonymous pointer-to-member descriptors, and the two destructor-registration nodes. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov090_02133ea8.c is retired.",
     "Local scratch ROM matched this machine's baseline control. Recorded rom.sha256 is the fleet SHA from the arm9/dBgW.json local-worker note. Module set, symbol inventory, and the owned ranges matched.",
     "Collision property member calls replace local helper declarations. Reconciled 4 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (35 sections, 150 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],

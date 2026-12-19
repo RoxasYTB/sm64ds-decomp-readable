@@ -1,8 +1,8 @@
 {
   "id": "ov001/dThIcon_c",
   "module": "ov001",
-  "source": "src/ui/hud/d_th_icon.cpp",
-  "promoted_source": "src/ui/hud/d_th_icon.cpp",
+  "source": "src/menu/hud/touch_icon.cpp",
+  "promoted_source": "src/menu/hud/touch_icon.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -10,7 +10,7 @@
     "class label(s): dThIcon_c",
     "module sinit corroboration: 0 sinit(s) / 0 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "HELPER TAIL FOLD (2026-10-10): func_ov001_020ab5b0 (0x020ab5b0..0x020ab5f8, 0x48) abuts this TU's old .text end (0x020ab5b0) with no gap and is now inside it. Membership: it writes exactly dThIcon_c's own fields -- the centre/half extents at 0x04..0x0a, the countdown at 0x0c, the blink at 0x10, the held latch at 0x12, the touch kind at 0x14 and the countdown reload at 0x18 -- and arms 0x11 when the kind is >= 1, the same latch dThIcon_c::Behavior applies; every caller (dMgPsOpt_c, dScEntry_c, dScMgSlots) passes a dThIcon_c-derived icon. Placed first in the file (this TU emits .text in reverse source order).",
-    "LOWER FOLD (2026-10-28): the select helper dThIcon_c::Select (0x020ab41c..0x020ab450, was src/unnamed/ov001/func_ov001_020ab41c.c) and TouchArea_Update (0x020ab450..0x020ab54c, was src/TouchArea_Update.c) sit directly below Render with no gap. Both read and write only dThIcon_c's own fields: the select helper sets mOn or calls the press pulse func_ov001_020ab3f0; TouchArea_Update tests the pen against mX/mY/mHalfW/mHalfH under mReady/mTouchKind and stores mPenInside. Every caller (dScEntry_c, dMgPsOpt_c, dScMgSlots, ov075) passes a dThIcon_c-derived icon. The press pulse at 0x020ab3f0 stays in d_cap_icon.cpp, an intact-object TU. The select helper is the member dThIcon_c::Select (was func_ov001_020ab41c); its ov075 callers are dScEntry_c members in src/game/stages/d_s_entry_methods.cpp."
+    "LOWER FOLD (2026-10-28): the select helper dThIcon_c::Select (0x020ab41c..0x020ab450, was src/unnamed/ov001/func_ov001_020ab41c.c) and TouchArea_Update (0x020ab450..0x020ab54c, was src/TouchArea_Update.c) sit directly below Render with no gap. Both read and write only dThIcon_c's own fields: the select helper sets mOn or calls the press pulse func_ov001_020ab3f0; TouchArea_Update tests the pen against mX/mY/mHalfW/mHalfH under mReady/mTouchKind and stores mPenInside. Every caller (dScEntry_c, dMgPsOpt_c, dScMgSlots, ov075) passes a dThIcon_c-derived icon. The press pulse at 0x020ab3f0 stays in d_cap_icon.cpp, an intact-object TU. The select helper is the member dThIcon_c::Select (was func_ov001_020ab41c); its ov075 callers are dScEntry_c members in src/game/scene/versus_entry_steps.cpp."
   ],
   "sections": [
     {
@@ -90,8 +90,8 @@
   "notes": [
     "Reconstructed by tools/tubuild.py create and then reconciled by hand. No pragma is needed anywhere in this unit: both functions reproduced byte-exact on the first compile under the build's stock flags, with codegen left deferred, so the whole file is written in the reverse of ROM address order and mwccarm's end-of-file emission puts the two .text sections back in ROM-ascending order.",
     "tubuild create reported no cross-file conflicts in includes, externs, macros or local declarations, and no destructor variants or pragmas in either legacy source. The only reconciliation was cosmetic: the Behavior shard routed both of its tests through a redundant `int v` temporary copied out of unk_00c, which the merged source drops in favour of testing the member directly. Both functions were re-verified byte-exact afterwards.",
-    "The one extern this TU carries, data_0208ee44, is spelt `extern int` -- the plurality spelling in the tree and the one its other scalar users (src/minigames/d_s_mg_cup.cpp, src/minigames/d_s_mg_base.cpp) already use. config/decl-agreement-baseline.json banks five pre-existing disagreements on this symbol (`unsigned char []`, `char`, `int []`); this TU does not add to them and none were touched.",
-    "This class's constructor and destructor are inline in include/dThIcon_c.h and are not odr-used here, so unlike the sibling dCapIcon_c TU in this overlay no C1/C2/D0/D1/D2 variant is emitted at all. The only compiler-only output is the vague-linkage RTTI trio below, and all three have ROM homes, so this TU has no homeless symbol to deadstrip."
+    "The one extern this TU carries, data_0208ee44, is spelt `extern int` -- the plurality spelling in the tree and the one its other scalar users (src/minigame/cup_shuffle.cpp, src/minigame/minigame_scene_base.cpp) already use. config/decl-agreement-baseline.json banks five pre-existing disagreements on this symbol (`unsigned char []`, `char`, `int []`); this TU does not add to them and none were touched.",
+    "This class's constructor and destructor are inline in include/menu/hud/touch_icon.h and are not odr-used here, so unlike the sibling dCapIcon_c TU in this overlay no C1/C2/D0/D1/D2 variant is emitted at all. The only compiler-only output is the vague-linkage RTTI trio below, and all three have ROM homes, so this TU has no homeless symbol to deadstrip."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

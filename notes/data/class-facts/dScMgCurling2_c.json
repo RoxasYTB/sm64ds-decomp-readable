@@ -823,7 +823,7 @@
     "The original names of the 25 nonvirtual member callbacks reached through the pointer-to-member records, and the gameplay semantics of the seven BSS destination arrays.",
     "That the 53-function run was one original translation unit. tu_map boundary confidence is medium: adjacency, class-named endpoints, relocation closure and the companion sinit support it, but no original filename or linker-object boundary survives.",
     "Whether segment A can carry its own _ZTV/_ZTI/_ZTS emissions as deadstrip-data in ov006. dScMgMemory_c did exactly that and is promoted, which is precedent but not proof for this class.",
-    "Field layout from the dScMgBase_c tail near 0x4660 through 0x557f beyond what include/dScMgCurling2_c.h already asserts."
+    "Field layout from the dScMgBase_c tail near 0x4660 through 0x557f beyond what include/minigame/shell_smash.h already asserts."
   ],
   "modules_touched": [
     {
@@ -892,7 +892,7 @@
           "slot 17 D0"
         ],
         "holds_key_function": true,
-        "key_function_note": "The class's key function is its out-of-line destructor, which is also the FIRST declared virtual in include/dScMgCurling2_c.h. A TU licensed over segment A therefore contains the key function and mwcc will emit _ZTV/_ZTI/_ZTS as vague linkage. ov006's .data is one unowned section with the vtables mid-section, so those emissions must be declared compiler-only/deadstrip-data exactly as dScMgMemory_c.json and dScMgSingle3DBase_c.json do.",
+        "key_function_note": "The class's key function is its out-of-line destructor, which is also the FIRST declared virtual in include/minigame/shell_smash.h. A TU licensed over segment A therefore contains the key function and mwcc will emit _ZTV/_ZTI/_ZTS as vague linkage. ov006's .data is one unowned section with the vtables mid-section, so those emissions must be declared compiler-only/deadstrip-data exactly as dScMgMemory_c.json and dScMgSingle3DBase_c.json do.",
         "member_pointer_records_into_segment": 16,
         "pragma_files": 3,
         "first": "_ZN15dScMgCurling2_cD1Ev @ 0x020e3854",
@@ -1090,7 +1090,7 @@
     "records_needing_rename": 25,
     "record_span": "0x0213c3d4..0x0213c4b4",
     "shape": "8-byte pointer-to-member-function records: a code pointer from this run followed by a zero adjustment word. __sinit_ov006_02130758 copies them into seven BSS arrays.",
-    "data_ownership": "These addresses lie in ov006 .data (0x02133600..0x021402e0), which delinks.txt leaves UNOWNED. ov006 has exactly two owned .data objects, both at the section tail: src/minigames/d_s_mg_trampoline.cpp (0x0213faa0..0x0213fbc4) and src/minigames/d_s_mg_trampoline2.cpp (0x0213fbc4..0x0213fd0c). So a TU here can own named data objects, but not at this address, and must not emit its own vtable.",
+    "data_ownership": "These addresses lie in ov006 .data (0x02133600..0x021402e0), which delinks.txt leaves UNOWNED. ov006 has exactly two owned .data objects, both at the section tail: src/minigame/trampoline_time.cpp (0x0213faa0..0x0213fbc4) and src/minigame/trampoline_terror.cpp (0x0213fbc4..0x0213fd0c). So a TU here can own named data objects, but not at this address, and must not emit its own vtable.",
     "trap": "dsd resolves these records by symbol NAME. 25 of the 26 targets are still spelled func_ov006_* in config/arm9/overlays/ov006/symbols.txt. If the promoted TU defines the mangled member names while symbols.txt still says func_ov006_*, every one of those code words links as 0x00000000 -- silently, with a green compile. On dScMgCup_c this cost a full debugging cycle at 8 records; here it is 25.",
     "action": "The symbols.txt rename is PART OF THE PROMOTION EDIT, not a follow-up. The 26th record (0x0213c434 -> 0x020e6bf4) already names dScMgCurling2_c_classInit and needs nothing.",
     "records": [
@@ -1328,7 +1328,7 @@
     "why_no_D2": "dScMgCurling2_c is a confirmed leaf -- no edge in build/rtti.json names it as a base -- so its own D2 is never odr-used and never emitted.",
     "emission_recipe": "Out-of-line destructor under `#pragma defer_codegen off`, which is what 8 of the 9 modern src/actors/ ov006 promotions do (see ov006_defer_codegen_census). The two freshest, dScMgTeresa_c (#2329) and dScMgPanel_c (#2347), are the closest oracles: both declare `virtual ~<Class>();` out-of-line in the header and put a single destructor definition under the pragma. Their own source comments record that the pragma emits D1, D0, D2 -- the cartridge's order -- where the older non-deferred shape inverts to D2, D0, D1.",
     "correction": "Not a correction of the recipe -- `defer_codegen off` does emit D1, D0, D2, and that is the house description. The narrower point is about the CARTRIDGE: this class's ROM contains D1 and D0 only, because dScMgCurling2_c is a leaf whose own D2 is never odr-used. The compiler's D2 is homeless and gets deadstripped. A writer expecting to find three destructor bodies in the ROM will not find the third.",
-    "header_state": "include/dScMgCurling2_c.h ALREADY declares `virtual ~dScMgCurling2_c();` out-of-line, and declares it FIRST, ahead of InitResources/Behavior/Render/OnYoshiTryEat.",
+    "header_state": "include/minigame/shell_smash.h ALREADY declares `virtual ~dScMgCurling2_c();` out-of-line, and declares it FIRST, ahead of InitResources/Behavior/Render/OnYoshiTryEat.",
     "evidence": "D1 and D0 each install the 0x0213c510 address point and call ov004 0x020b29c0; D0 then calls operator delete. Neither calls any own subobject destructor.",
     "D2_disposition": {
       "emitted_by_compiler": true,
@@ -1383,16 +1383,16 @@
     "leaf_evidence": "No edge in build/rtti.json has dScMgCurling2_c as its base."
   },
   "header_state": {
-    "path": "include/dScMgCurling2_c.h",
+    "path": "include/minigame/shell_smash.h",
     "exists": true,
     "size_assert": "sizeof(dScMgCurling2_c) == 0x55c4",
     "note": "The header is already written and carries the 0x30-byte dScMgCurling2_stone record, an 11-element mStone[] at 0x4660, the four named own virtuals and the out-of-line destructor declared FIRST. Per PIPELINE.md most promotions touch no header at all; this one should not need to either."
   },
   "sibling_oracles": {
     "queue_row": "dScMgSingle3DBase_c",
-    "primary": "config/tu_manifest.d/ov006/dScMgTeresa_c.json + src/minigames/d_s_mg_teresa.cpp, and config/tu_manifest.d/ov006/dScMgPanel_c.json + src/minigames/d_s_mg_panel.cpp. The two freshest ov006 promotions (#2329, #2347), both out-of-line destructor + `#pragma defer_codegen off`, both on the live src/actors/<Class>.cpp convention, and both with the IDENTICAL 5-class ancestor chain to this one (<Class> -> dScMgBase_c -> dScene_c -> dBase_c -> fBase_c). Copy these.",
+    "primary": "config/tu_manifest.d/ov006/dScMgTeresa_c.json + src/minigame/hide_and_boo_seek.cpp, and config/tu_manifest.d/ov006/dScMgPanel_c.json + src/minigame/puzzle_panel.cpp. The two freshest ov006 promotions (#2329, #2347), both out-of-line destructor + `#pragma defer_codegen off`, both on the live src/actors/<Class>.cpp convention, and both with the IDENTICAL 5-class ancestor chain to this one (<Class> -> dScMgBase_c -> dScene_c -> dBase_c -> fBase_c). Copy these.",
     "exact_compiler_only_prediction": "dScMgTeresa_c and dScMgPanel_c each landed exactly 12 compiler_only_output entries: the 11-entry floor this class's identical chain also predicts, plus the deadstripped D2. A segment-A promotion of dScMgCurling2_c should land 12 as well.",
-    "still_useful_from_memory": "src/minigames/d_s_mg_memory.cpp remains a readable worked example of the single-definition-emits-D1-and-D0 comment shape, but it is the ONE older src/minigames/ TU using the pragma and it follows the superseded layout convention. Read it for the prose, not for the file shape.",
+    "still_useful_from_memory": "src/minigame/memory_match.cpp remains a readable worked example of the single-definition-emits-D1-and-D0 comment shape, but it is the ONE older src/minigames/ TU using the pragma and it follows the superseded layout convention. Read it for the prose, not for the file shape.",
     "for_a_partial": "config/tu_manifest.d/ov006/dScMgCoin_c.json -- promoted a 33-of-61 segment that EXCLUDED its key function and therefore carries compiler_only_output: 0 and a production_mode key. Also on the src/actors/ convention and also `defer_codegen off`.",
     "layout_convention": "Every recent ov006 promotion lands at src/actors/<Class>.cpp. The src/minigames/d_s_mg_*.cpp layout is the older shape; do not add to it. (An unlanded branch, cpp/mg-curling2, carries a src/minigames/<Class>/ re-layout that main did not take.)",
     "ov006_manifest_status_note": "dScMgCup_c is at status `shadow` on main; its promotion is PR #2348, open and awaiting review, not landed. Of the classes promoted in the last day, dScMgTeresa_c (#2329), dScMgCoin_c (#2344), dScMgPanel_c (#2347) and dScMgMemory2_c (#2324) are in."

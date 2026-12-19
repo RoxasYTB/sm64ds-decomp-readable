@@ -1,8 +1,8 @@
 {
   "id": "ov036/daObjRc_Hane_c",
   "module": "ov036",
-  "source": "src/game/actors/d_a_obj_rc_hane.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_rc_hane.cpp",
+  "source": "src/game/actors/platform/ship_wing.cpp",
+  "promoted_source": "src/game/actors/platform/ship_wing.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -98,10 +98,10 @@
       "ordinal": 7
     },
     {
-      "symbol": "__sinit_d_a_obj_rc_hane.cpp",
+      "symbol": "__sinit_ship_wing.cpp",
       "address": "0x02112688",
       "size": "0x00000040",
-      "legacy_source": "src/game/actors/d_a_obj_rc_hane.cpp",
+      "legacy_source": "src/game/actors/platform/ship_wing.cpp",
       "ordinal": 8
     }
   ],
@@ -135,7 +135,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_rc_hane.cpp",
+      "symbol": "__sinit_ship_wing.cpp",
       "address": "0x02112688",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -144,7 +144,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_rc_hane.cpp",
+      "symbol": ".p__sinit_ship_wing.cpp",
       "address": "0x021129e4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -169,13 +169,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_rc_hane.cpp",
+      "symbol": "__sinit_ship_wing.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_rc_hane.cpp",
+      "symbol": ".p__sinit_ship_wing.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -243,7 +243,7 @@
       "source": "0x021129e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_rc_hane.cpp",
+      "symbol": "__sinit_ship_wing.cpp",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112688"
@@ -664,7 +664,7 @@
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
-      "reason": "Vector3's empty destructor from include/types.h, dragged in by UpdateModelTransform's Vector3 local (the Vec3_Asr result, round 10). It HAS a ROM home -- arm9:0x020072c0, kind:function(arm,size=0x4) in config/arm9/symbols.txt -- owned by another source, so this object's copy is a vague-linkage duplicate rather than compiler-only output. rombuild proves the body against the cartridge before discarding it."
+      "reason": "Vector3's empty destructor from include/base_types.h, dragged in by UpdateModelTransform's Vector3 local (the Vec3_Asr result, round 10). It HAS a ROM home -- arm9:0x020072c0, kind:function(arm,size=0x4) in config/arm9/symbols.txt -- owned by another source, so this object's copy is a vague-linkage duplicate rather than compiler-only output. rombuild proves the body against the cartridge before discarding it."
     }
   ],
   "verification": {

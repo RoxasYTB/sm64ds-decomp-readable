@@ -1,8 +1,8 @@
 {
   "id": "arm9/Quaternion_FromVector3",
   "module": "arm9",
-  "source": "src/Quaternion_FromVector3.cpp",
-  "promoted_source": "src/Quaternion_FromVector3.cpp",
+  "source": "src/engine/math/quat_from_vector.cpp",
+  "promoted_source": "src/engine/math/quat_from_vector.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -26,7 +26,7 @@
       "symbol": "Quaternion_FromVector3",
       "address": "0x0202fd4c",
       "size": "0x1ac",
-      "legacy_source": "src/Quaternion_FromVector3.cpp",
+      "legacy_source": "src/engine/math/quat_from_vector.cpp",
       "ordinal": 0
     }
   ],

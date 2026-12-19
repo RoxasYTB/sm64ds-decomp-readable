@@ -483,10 +483,10 @@ correct; the fix is the rename, as its own reviewable change.
 This is a real defect, not a hypothetical: four private Claude-memory slugs are
 committed in this tree as though they were repo notes. Naming the slugs alone,
 because spelling them the way the source does would trip the dead-reference gate
-in this very file: `actor-class-names-off-by-one` in `include/daObjHmBskt_c.h`,
+in this very file: `actor-class-names-off-by-one` in `include/game/actors/object/ukiki_cage.h`,
 `key-function-tu-vptr-store-blocker` in
-`src/game/actors/d_a_obj_km3_dorifu.cpp`, `phantom-references` in
-`include/nitro/hw/registers.h`, and `stale-tu-map-overcut-ov006` in two
+`src/game/actors/platform/sky_stairs.cpp`, `phantom-references` in
+`include/nitro/hw/io_registers.h`, and `stale-tu-map-overcut-ov006` in two
 `config/tu_manifest.d/ov006/*.json` `boundary_evidence` strings (`MgBingoBallSlotsShot.json`, since folded into [dScMgSmartball_c.json](../../../config/tu_manifest.d/ov006/dScMgSmartball_c.json), & [MgWhichWiggler.json](../../../config/tu_manifest.d/ov006/MgWhichWiggler.json)) — each written there with a `notes/` prefix and a `.md` suffix. Those files live in one machine's private memory directory; nobody else can follow the reference,
 and the dead-reference gate never saw them because it walked only `.md`.
 
@@ -645,7 +645,7 @@ mwccarm 2004/b56 behaviours, not style preferences.
   always**; out-of-line ⇒ D2, D0, D1. A `delete p` scaffold, a `p->~X()`
   scaffold, and moving the declaration below the overrides all change
   **nothing**. See the comment block in
-  `src/game/actors/d_a_obj_wc_obj01.cpp` and `notes/tu-reconstruction-pilot-report.md`
+  `src/game/actors/platform/wet_dry_square_raft.cpp` and `notes/tu-reconstruction-pilot-report.md`
   section 3.
 
   **But that closure holds only under deferred codegen, and `#pragma
@@ -775,7 +775,7 @@ they cost minutes; discover them after and each is a cycle.
 
   **But the licence is for FUNCTIONS with C linkage, and a project header
   revokes it for data.** Measured on [ov006](../../../config/arm9/overlays/ov006/symbols.txt)/`dScMgPanel_c`:
-  `include/dScMgBase_c.h:12` already declares
+  `include/minigame/minigame_scene_base.h:12` already declares
   [`extern "C" void *data_ov004_020beb68;`](../../../config/arm9/overlays/ov004/symbols.txt),
   ordinal 60 recovered the object as `char *`, and the block-scope form is rejected outright —
   `identifier 'data_ov004_020beb68' redeclared; was declared as: 'void *'`.

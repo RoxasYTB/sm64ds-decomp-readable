@@ -1,0 +1,8 @@
+#include "nitro/spi/spi_power.h"
+#include "engine/display/display_control.h"
+
+void TurnBacklightOn(void) {
+    if (PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_ON) == PM_SUCCESS) {
+        gBacklightEnabled = 1;
+    }
+}

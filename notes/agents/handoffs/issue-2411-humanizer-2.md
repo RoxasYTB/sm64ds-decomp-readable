@@ -58,7 +58,7 @@ caller views.
 
 An earlier revision of this section claimed those overrides returned `void` "with
 matching headers". That was wrong, and a whole-tree compile falsified it. The
-header change moved a shared contract in `include/dActor_c.h` and its sibling
+header change moved a shared contract in `include/game/actor/game_actor.h` and its sibling
 actor headers but touched no file under `src_tu/`, so four byte-verified
 promoted translation units still defined the method as `int` and the compiler
 rejected them as redeclarations. Measured: at candidate `eb06f6ebe`,
@@ -66,7 +66,7 @@ rejected them as redeclarations. Measured: at candidate `eb06f6ebe`,
 exited 0 with 159/159 (the denominator moves because the candidate enrolls
 [ov002](../../../config/arm9/overlays/ov002/symbols.txt)/`da1up_c`). The four definitions — `src_tu/actors/Actor.cpp:1140`,
 `src_tu/actors/Koopa+KoopaSmall.cpp:347`, `daJgm_c::OnTurnIntoEgg` (measured in
-the [ov077](../../../config/arm9/overlays/ov077/symbols.txt) staging TU, since promoted to `src/game/actors/d_a_jgm.cpp`) and
+the [ov077](../../../config/arm9/overlays/ov077/symbols.txt) staging TU, since promoted to `src/game/actors/enemy/lakitu.cpp`) and
 `daTgz_c.cpp:88` — are now `void`, and the evidence bullet below
 records the re-run.
 
@@ -145,13 +145,13 @@ either way; only the narration was wrong.
   | row | old cell | refreshed | source file | lines base → here |
   |---|---|---|---|---|
   | `Crate` | 1431 | **1427** | `src/_ZN5Crate13OnTurnIntoEggER7daPly_c.cpp` | 42 → 38 |
-  | `Coin` | 1148 | **1147** | `Coin::OnTurnIntoEgg` (since folded into `src/game/actors/d_a_coin.cpp`) | 24 → 23 |
-  | `daGmch_c` | 1119 | **1120** | `src/game/actors/d_a_gmch.cpp` | 1119 → 1120 |
+  | `Coin` | 1148 | **1147** | `Coin::OnTurnIntoEgg` (since folded into `src/game/actors/item/coin.cpp`) | 24 → 23 |
+  | `daGmch_c` | 1119 | **1120** | `src/game/actors/enemy/moneybag.cpp` | 1119 → 1120 |
 
   Each row delta matches its file delta exactly, so these three are this
   branch's to move. `daKing_Donketu_c` (1992 → **1993**) and `daPly_c`
   (26798 → **26799**) genuinely are pre-existing: `main`'s own `b3342da8f`
-  edited `include/daKing_Donketu_c.h` and `include/daPly_c.h` without refreshing the
+  edited `include/game/actors/boss/chief_chilly.h` and `include/game/player/player_actor.h` without refreshing the
   queue file, and they are the two rows base already disagrees on. All five
   were refreshed by one `python tools/queue_audit.py --write` pass, which
   rewrote only the derived columns of `notes/data/tu-promotion-queue.tsv` and
@@ -258,9 +258,9 @@ Independent verification must still pin the final candidate.
 | RollingIronBall InitResources | [ov100](../../../config/arm9/overlays/ov100/symbols.txt) | BLIND-14 | No: incomplete delink entry |
 | daObjMarioCap_c InitResources shard | [ov002](../../../config/arm9/overlays/ov002/symbols.txt) | BLIND-33 | No: incomplete delink entry |
 | MrI InitResources | [ov071](../../../config/arm9/overlays/ov071/symbols.txt) | NO-REPRO | No: not enrolled |
-| `__sinit_d_a_obj_fm_battan.cpp` | [ov023](../../../config/arm9/overlays/ov023/symbols.txt) | BLIND-6 | Yes |
-| `__sinit_d_a_obj_kb1_billboard.cpp` | [ov044](../../../config/arm9/overlays/ov044/symbols.txt) | BLIND-3 | Yes |
-| `__sinit_d_a_star_gate.cpp` | [ov100](../../../config/arm9/overlays/ov100/symbols.txt) | BLIND-3 | Yes |
+| `__sinit_squasher.cpp` | [ov023](../../../config/arm9/overlays/ov023/symbols.txt) | BLIND-6 | Yes |
+| `__sinit_orange_ball_billboard.cpp` | [ov044](../../../config/arm9/overlays/ov044/symbols.txt) | BLIND-3 | Yes |
+| `__sinit_star_door.cpp` | [ov100](../../../config/arm9/overlays/ov100/symbols.txt) | BLIND-3 | Yes |
 
 The coordinator's independent read-only inspection of prepared production
 objects, final ELF/map ownership, and actual linked module images separately

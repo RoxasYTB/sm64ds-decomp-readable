@@ -69,7 +69,7 @@ There are two ways to spawn an effect:
 - **Level emitter, `System::New(uniqueID, effect, x, y, z, dir, callback)`.**
   The caller stores the returned id and passes it back every frame. A live id
   makes `New` set `mStatus = 1` (the `FromUniqueID` hit in
-  `src/engine/particle/Particle.cpp`). Once per frame, `level_c::execute()`
+  `src/engine/particle/particle_engine.cpp`). Once per frame, `level_c::execute()`
   clears `mStatus` on every slot that was renewed and cuts every slot that was
   not. A cut runs `cutTable` -> `emitter_c::cleanup`, which restores the
   definition's callback word, sets bit 0 of the emitter's `callbackFlags` and
@@ -138,7 +138,7 @@ Done (branch `names/particle-dpa-level`):
   TP's names (`get`, `entry`, `addTable`, `cutTable`, `execute`, `cleanup`,
   `mFreeNo`, `mId`, `mNameId`, `mStatus`, `mEmitter`, `mCallback`, `mPre`, `mNext`)
 - `Particle::SysTracker` -> `dPa_c` (`Particle__SysTracker.h` folded
-  into `include/dPa_c.h`). It owns the `level_c` at +8 and the bank of
+  into `include/engine/particle/particle_effects.h`). It owns the `level_c` at +8 and the bank of
   `level_c` callbacks at +0x750, and its constructor, destructor, `Initialise`
   and `Update` are in the same TU. The scenes' embedded instance is
   `mParticle` (TP's `dComIfG_play_c::mParticle`), was `mSysTracker` /
@@ -176,6 +176,6 @@ Weaker (TP/TWW naming only; no structural proof of the name):
   not proven.
 
 Effect IDs: the ROM carries no names (TP's come from JPA resource strings;
-SM64DS's SPA has none). `include/ParticleIds.h` names 275 of the 321 IDs for
+SM64DS's SPA has none). `include/engine/particle/particle_effect_ids.h` names 275 of the 321 IDs for
 the code that spawns them; `notes/particle-ids.md` has the evidence per ID and
 the ones left bare.

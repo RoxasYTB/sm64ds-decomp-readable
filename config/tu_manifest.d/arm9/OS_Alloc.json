@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Alloc",
   "module": "arm9",
-  "source": "src/engine/os/OS_Alloc.c",
-  "promoted_source": "src/engine/os/OS_Alloc.c",
+  "source": "src/lib/nitro/os/os_allocator.c",
+  "promoted_source": "src/lib/nitro/os/os_allocator.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

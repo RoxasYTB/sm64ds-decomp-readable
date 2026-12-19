@@ -34,7 +34,7 @@
       "typeinfo_pointer": "0x021137ec"
     },
     "extent_evidence": "PROVEN BY RELOCATIONS, not by symbol spacing. config/arm9/overlays/ov025/relocs.txt relocates every word from 0x0211384c (the typeinfo pointer, -> 0x021137ec) through 0x021138cc as a `load', one per vtable entry, and the very next relocated word 0x021138d0 -> 0x0209a764 is the __si_class_type_info kind-vtable pointer of the NEXT object, _ZTI14daObjDpBrock_c. So the address point is 0x02113850, the last slot is slot 31 at 0x021138cc, and preamble-plus-slots storage is 0x02113848..0x021138d0 = 0x88 bytes. The three `ambiguous' data_ov025_021138a8/021138bc/021138c4 rows in symbols.txt fall INSIDE that range and are cross-overlay phantom interior symbols, not object boundaries -- reading the extent from the next symbols.txt row would give a false 0x58.",
-    "slot_name_note": "Names are inherited interface labels from include/dActor_c.h, include/dBgActor_c.h and include/daDsnBase_c.h, or ABI destructor labels. The ROM proves slot identity and target address; it does not preserve those English spellings.",
+    "slot_name_note": "Names are inherited interface labels from include/game/actor/game_actor.h, include/game/actor/terrain_actor.h and include/game/actors/enemy/thwomp_base.h, or ABI destructor labels. The ROM proves slot identity and target address; it does not preserve those English spellings.",
     "own_slots": [
       {"slot": 0,  "target": "0x02111c24", "symbol": "_ZN7daDkk_c13InitResourcesEv"},
       {"slot": 6,  "target": "0x02111b64", "symbol": "_ZN7daDkk_c8BehaviorEv"},
@@ -64,7 +64,7 @@
   ],
   "size": {
     "value": "0x3a0",
-    "evidence": "daDkk_c_classInit (ov025 0x02111cf4) calls fBase_c::operator new with the literal 928 == 0x3a0. A field span is only a lower bound; this literal is the size. include/daDkk_c.h already carries the matching size assert."
+    "evidence": "daDkk_c_classInit (ov025 0x02111cf4) calls fBase_c::operator new with the literal 928 == 0x3a0. A field span is only a lower bound; this literal is the size. include/game/actors/enemy/grindel.h already carries the matching size assert."
   },
   "layout": {
     "inherited_through": "daDsnBase_c, which ends its own declared data at 0x360",
@@ -80,9 +80,9 @@
     ]
   },
   "unproven": [
-    "func_ov025_021119a4, func_ov025_021119f4 and func_ov025_02111a84 have no ROM-preserved names. config/arm9/overlays/ov025/symbols.txt does not name them at all and include/decl_common.h spells all three by address, so this promotion keeps those spellings and leaves them extern \"C\" free functions rather than inventing member names. Their bodies, signatures as used, and call sites are proven; their original identifiers, member-versus-free form, and parameter types are not.",
+    "func_ov025_021119a4, func_ov025_021119f4 and func_ov025_02111a84 have no ROM-preserved names. config/arm9/overlays/ov025/symbols.txt does not name them at all and include/game/game_decls.h spells all three by address, so this promotion keeps those spellings and leaves them extern \"C\" free functions rather than inventing member names. Their bodies, signatures as used, and call sites are proven; their original identifiers, member-versus-free form, and parameter types are not.",
     "mProbeHeight and mState are descriptive reconstructions. Offsets, widths and the arithmetic relating them are ROM-proven; the English spellings are not.",
-    "0x394, 0x39c, 0x39e and 0x39f are read and written through raw offsets and are still spelled as padding in include/daDkk_c.h. The evidence above supports naming them; this promotion deliberately did not.",
+    "0x394, 0x39c, 0x39e and 0x39f are read and written through raw offsets and are still spelled as padding in include/game/actors/enemy/grindel.h. The evidence above supports naming them; this promotion deliberately did not.",
     "The 0x360..0x390 span is declared pad_360[0x30] and belongs to daDsnBase_c's own declared-but-unmodelled 0x360..0x3a0 region. Which leaf owns which word there is not settled.",
     "boundary_confidence is medium on both sides, and the module sinit corroboration is module-wide (4 sinits / 4 .ctor entries), not narrowed to this TU."
   ]

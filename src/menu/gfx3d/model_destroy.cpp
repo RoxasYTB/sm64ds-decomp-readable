@@ -1,0 +1,34 @@
+#include "menu/gfx3d/menu_model.h"
+#include "menu/core/menu_memory.h"
+#include "menu/gfx3d/gfx3d.h"
+
+void Model_Destroy(Ov007Model *model) {
+    if (model->boneAnim) {
+        AnimPlayer_Free(model->boneAnim);
+        model->boneAnim = 0;
+    }
+    if (model->texSrtAnim) {
+        AnimPlayer_Free(model->texSrtAnim);
+        model->texSrtAnim = 0;
+    }
+    if (model->texSeqAnim) {
+        AnimPlayer_Free(model->texSeqAnim);
+        model->texSeqAnim = 0;
+    }
+    if (model->blendAnim) {
+        AnimPlayer_Free(model->blendAnim);
+        model->blendAnim = 0;
+    }
+    if (model->blendBuffer) {
+        MenuMem_Free(model->blendBuffer);
+        model->blendBuffer = 0;
+    }
+    if (model->nextTransforms) {
+        MenuMem_Free(model->nextTransforms);
+        model->nextTransforms = 0;
+    }
+    MenuMem_Free(model->materialTexParams);
+    MenuMem_Free(model->transforms);
+    MenuMem_Free(model->model);
+    MenuMem_Free(model);
+}

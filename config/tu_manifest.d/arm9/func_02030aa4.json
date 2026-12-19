@@ -1,6 +1,6 @@
 {
   "id": "arm9/func_02030aa4",
-  "source": "src/system/link/Session.cpp",
+  "source": "src/engine/link/wireless_session_state.cpp",
   "status": "promoted",
   "sections": [
     {
@@ -67,7 +67,7 @@
   ],
   "production_mode": "intact-object",
   "module": "arm9",
-  "promoted_source": "src/system/link/Session.cpp",
+  "promoted_source": "src/engine/link/wireless_session_state.cpp",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "the link session's state block at 0x0209fc50: present slots, re-ranks, counts, disconnect bits, and the session state machine gSessionState"
@@ -77,7 +77,7 @@
       "symbol": "_Z25ShowConnectionErrorScreenv",
       "address": "0x02030500",
       "size": "0x00000290",
-      "legacy_source": "src/system/link/Session.cpp",
+      "legacy_source": "src/engine/link/wireless_session_state.cpp",
       "ordinal": 0
     },
     {

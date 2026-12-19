@@ -12,11 +12,11 @@ name; those cases are listed under "deliberately left `unk_`" per class, because
 "we looked and there was nothing" is itself worth writing down.
 
 Name collisions with the ancestor chain are the standing hazard here -- every
-name below was checked against `include/dActor_c.h`, `include/dBase_c.h` and
-`include/fBase_c.h` first. A derived field that reuses a base spelling compiles
+name below was checked against `include/game/actor/game_actor.h`, `include/game/framework/process_base.h` and
+`include/game/framework/process_root.h` first. A derived field that reuses a base spelling compiles
 cleanly and silently rebinds every unqualified use across the tree.
 
-## daMky_c -- include/daMky_c.h
+## daMky_c -- include/game/actors/enemy/ukiki.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ cleanly and silently rebinds every unqualified use across the tree.
 
 Both `daMky_c::InitResources` and `daMky_c::Behavior` run the same block;
 only the first names its fields, the second still reaches them as raw
-`c + 0xNN` offsets. Both now live in `src/game/actors/d_a_mky.cpp`, which
+`c + 0xNN` offsets. Both now live in `src/game/actors/enemy/ukiki.cpp`, which
 absorbed the class's 44 one-function shards.
 
 Deliberately left `unk_`: 0x380/0x384/0x388 (a second position triple, seeded
@@ -37,7 +37,7 @@ from `mPos` with `0x64000` added to Y right after -- no enrolled body reads it
 back, so what it is for is unevidenced); 0x3a8 (zeroed, never read); 0x3cb (set
 to 0x96, never read).
 
-## daDoor_c -- include/daDoor_c.h, src/game/actors/d_a_door.cpp
+## daDoor_c -- include/game/actors/object/door.h, src/game/actors/object/door.cpp
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -47,10 +47,10 @@ to 0x96, never read).
 | 0x144 | `mKeyModelIdx` | `param1 - 8` for `param1` in 9..0xd, re-zeroed for `param1 == 0xc`; indexes `LoadKeyModels` and `func_02132894`. The header already carried "key-model index" as a comment. |
 
 Not touched: `unk_0a4` / `unk_0ac` reached through `self->base` are
-`dActor_c`'s own fields, and `include/dActor_c.h` is frozen for this pass --
+`dActor_c`'s own fields, and `include/game/actor/game_actor.h` is frozen for this pass --
 the existing note in `daDoor_c::InitResources` about that triple stands.
 
-## daSCoin_c -- include/daSCoin_c.h
+## daSCoin_c -- include/game/actors/trigger/secret_spot.h
 
 Silver coins, actor 0x149. One coin elects itself leader of the set and stamps
 the rest, so the fifth collection can destroy the whole set from one place.
@@ -64,18 +64,18 @@ the rest, so the fifth collection can destroy the whole set from one place.
 | 0x111 | `mClsnDisabled` | nonzero suppresses the `dCcAc_c` member's per-frame `Update()`; its `Clear()` runs either way. |
 | 0x113 | `mDeathTimer` | counted down by `DecIfAbove0_Byte` at the top of `Behavior`; the frame it reaches 0 the coin runs [func_ov002_020f05f4](../config/arm9/overlays/ov002/symbols.txt) and marks itself for destruction. Zero means "not dying". |
 
-Sources: `src/game/actors/d_a_s_coin.cpp` (`InitResources` and `Behavior`; the
+Sources: `src/game/actors/trigger/secret_spot.cpp` (`InitResources` and `Behavior`; the
 class's one-function shards were folded into that TU when it was promoted).
 
 Deliberately left `unk_`: 0x10d (`param1 & 0xf`, written and never read);
 0x112 (already documented as touched only by the class's unenrolled
 [func_ov002_020f051c](../config/arm9/overlays/ov002/symbols.txt)).
 
-## daSanbo_c -- include/daSanbo_c.h
+## daSanbo_c -- include/game/actors/enemy/pokey.h
 
 The same daSanbo_c class (coined English name: Pokey) implements the head
 (`actorID` 0xf0) and each body segment (`actorID` 0xf1).
-`InitResources` in [src/game/actors/d_a_sanbo.cpp](../src/game/actors/d_a_sanbo.cpp)
+`InitResources` in [src/game/actors/enemy/pokey.cpp](../src/game/actors/d_a_sanbo.cpp)
 branches on that all the way through.
 
 | offset | new name | evidence |
@@ -93,9 +93,9 @@ blue-coin model; `func_ov096_0213670c` reads it through the head to select a
 zero or 90-frame regrowth delay, and `func_ov096_021365d4` clears it when the
 segment count reaches three. Its complete gameplay meaning is not claimed.
 
-## daPgBby_c -- include/daPgBby_c.h
+## daPgBby_c -- include/game/actors/npc/baby_penguin.h
 
-All bodies are in `src/game/actors/d_a_pg_bby.cpp`.
+All bodies are in `src/game/actors/npc/baby_penguin.cpp`.
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -110,22 +110,22 @@ All bodies are in `src/game/actors/d_a_pg_bby.cpp`.
 | 0x36c | `mRespawnTimer` | Behavior resets it to 0x384 every near frame; `func_ov072_02120d04` counts it down with DecIfAbove0_Short. |
 | 0x36e | `mSubState` | The per-state step counter every update step switches on. |
 
-## daJgm_c -- include/daJgm_c.h
+## daJgm_c -- include/game/actors/enemy/lakitu.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
-| 0x3c0 | `mMatrix` | `*(Matrix4x3*)&unk_3c0 = IDENTITY_MATRIX4X3` in `daJgm_c::InitResources` (`src/game/actors/d_a_jgm.cpp`). The pad after it runs to 0x3f3, four bytes past the matrix's own 0x30. |
-| 0x3f4 | `mState` | `daJgm_c::Render` (`src/game/actors/d_a_jgm.cpp`) draws the second `dExtSimpleModel_c` only when this is 1. |
+| 0x3c0 | `mMatrix` | `*(Matrix4x3*)&unk_3c0 = IDENTITY_MATRIX4X3` in `daJgm_c::InitResources` (`src/game/actors/enemy/lakitu.cpp`). The pad after it runs to 0x3f3, four bytes past the matrix's own 0x30. |
+| 0x3f4 | `mState` | `daJgm_c::Render` (`src/game/actors/enemy/lakitu.cpp`) draws the second `dExtSimpleModel_c` only when this is 1. |
 | 0x3f8 | `mSpawnPosX` | `InitResources` copies `this + 0x5c` (`mPosX`) in. |
 | 0x3fc | `mSpawnPosY` | same, `this + 0x60` (`mPosY`). |
 | 0x400 | `mSpawnPosZ` | same, `this + 0x64` (`mPosZ`); this is the only one of the three spelt as a member, the other two are raw `this + 0xNN` stores. |
 
 Deliberately left `unk_`: 0x410 (zeroed, never read).
 
-## daGmch_c -- include/daGmch_c.h
+## daGmch_c -- include/game/actors/enemy/moneybag.h
 
 Scouted and named as `Moneybag`; renamed to the cartridge's own RTTI spelling
-when the TU was promoted. All 37 functions now live in `src/game/actors/d_a_gmch.cpp`,
+when the TU was promoted. All 37 functions now live in `src/game/actors/enemy/moneybag.cpp`,
 so the per-shard citations below are given as member names.
 
 | offset | new name | evidence |
@@ -141,34 +141,34 @@ so the per-shard citations below are given as member names.
 | 0x3f1 | `mPhase` | `UpdateState0` and `UpdateState3` switch on it; `EnterState0` and `EnterState3` reset it to 0. |
 | 0x3f2 | `mTimer` | `EnterState1` and `EnterState8` set it; `UpdateState1` and `UpdateState8` end the state when `DecIfAbove0_Byte` drives it to 0. |
 
-## daCoin_c (formerly Coin) -- include/daCoin_c.h
+## daCoin_c (formerly Coin) -- include/game/actors/item/coin.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
-| 0x3ab | `mSpawnFilter` | `param1` bits 4..6 for a red (0x121) or blue (0x122) coin, 0xff otherwise. The same three-bit value `LoadObjects` compares against `data_0209f220` to decide whether an object belongs to the entrance the level was started from (`src/game/stages/LevelObjects.cpp`). A red coin claims a star-marker slot only when it matches (or `SublevelToLevel` is 0x13); a blue coin whose filter is under 8 clears bit 0 of `mCoinFlags`. |
-| 0x3ae | `mCoinFlags` | the flag byte `InitResources` (now in `src/game/actors/d_a_coin.cpp`) already documented as such: bit 0 gates `Render` outright, `Behavior` tests bits 0 and 1. Named `mCoinFlags` and NOT `mFlags`, which is `dActor_c`'s own field 0x0b0. |
+| 0x3ab | `mSpawnFilter` | `param1` bits 4..6 for a red (0x121) or blue (0x122) coin, 0xff otherwise. The same three-bit value `LoadObjects` compares against `data_0209f220` to decide whether an object belongs to the entrance the level was started from (`src/game/stage/stage_object_list.cpp`). A red coin claims a star-marker slot only when it matches (or `SublevelToLevel` is 0x13); a blue coin whose filter is under 8 clears bit 0 of `mCoinFlags`. |
+| 0x3ae | `mCoinFlags` | the flag byte `InitResources` (now in `src/game/actors/item/coin.cpp`) already documented as such: bit 0 gates `Render` outright, `Behavior` tests bits 0 and 1. Named `mCoinFlags` and NOT `mFlags`, which is `dActor_c`'s own field 0x0b0. |
 
 The read-modify-write sites keep their raw `*(u8*)((int)c + 0x3ae)` spelling --
 that launder is measured and per-site, and the "FOUR SITES KEEP RAW OFFSETS"
-note in `daCoin_c::InitResources` (`src/game/actors/d_a_coin.cpp`) explains why.
+note in `daCoin_c::InitResources` (`src/game/actors/item/coin.cpp`) explains why.
 
-## daObjPowerUpItem_c -- include/daObjPowerUpItem_c.h
+## daObjPowerUpItem_c -- include/game/actors/item/power_flower.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
-| 0x3bc | `mGroundY` | `src/game/actors/d_a_obj_power_up_item.cpp` raycasts a `dBgCh_Gnd` from `mPos` with Y + 0x14000 and stores the hit height (`ray + 0x44`), falling back to the probe's own Y when `DetectClsn` finds nothing. |
-| 0x3c0 | `mState` | `src/game/actors/d_a_obj_power_up_item.cpp` switches on it: 0 draws `mModel1`, 1 and 2 draw `mModel2`. |
+| 0x3bc | `mGroundY` | `src/game/actors/item/power_flower.cpp` raycasts a `dBgCh_Gnd` from `mPos` with Y + 0x14000 and stores the hit height (`ray + 0x44`), falling back to the probe's own Y when `DetectClsn` finds nothing. |
+| 0x3c0 | `mState` | `src/game/actors/item/power_flower.cpp` switches on it: 0 draws `mModel1`, 1 and 2 draw `mModel2`. |
 | 0x3ca | `mLifeTimer` | seeded 0xb4 (180 frames) in `InitResources`; `Render` skips drawing on odd values once it is below 0x2d, so the flower blinks through its last 45 frames. |
 
-## daObjNumber_c -- include/daObjNumber_c.h
+## daObjNumber_c -- include/game/actors/object/number_display.h
 
 The floating score popup, actor 0x14a -- `dActor_c::SpawnNumber` is what puts
 one up, and its parameter list is half the evidence here.
 
 | offset | new name | evidence |
 | --- | --- | --- |
-| 0x138 | `mOwnerUniqueID` | `src/game/actors/d_a_obj_number.cpp` Behavior resolves it through `dActor_c::FindWithID` and, when the actor still exists, takes the popup's draw position from that actor's own `mPos` triple. 0 means "not following anything" -- the `owner` argument of `SpawnNumber`. |
-| 0x13c | `mStartPosX` | copied from `mPosX` in `src/game/actors/d_a_obj_number.cpp` InitResources, alongside the already-named `mStartPosY` at 0x140. |
+| 0x138 | `mOwnerUniqueID` | `src/game/actors/object/number_display.cpp` Behavior resolves it through `dActor_c::FindWithID` and, when the actor still exists, takes the popup's draw position from that actor's own `mPos` triple. 0 means "not following anything" -- the `owner` argument of `SpawnNumber`. |
+| 0x13c | `mStartPosX` | copied from `mPosX` in `src/game/actors/object/number_display.cpp` InitResources, alongside the already-named `mStartPosY` at 0x140. |
 | 0x144 | `mStartPosZ` | same, `mPosZ`. |
 | 0x148 | `mFollowOffsetY` | added to `mPosY - mStartPosY` -- how far the popup has risen -- when the position is taken from the owner. |
 | 0x14c | `mDelay` | the `delay` argument of `SpawnNumber`: while nonzero `Behavior` returns immediately and `Render` decrements it and draws nothing. |
@@ -179,11 +179,11 @@ one up, and its parameter list is half the evidence here.
 Listed so the next reader does not repeat the search.
 
 - `daBttBk_c` (formerly `CrazedCrate`) 0x374: zeroed in `InitResources`. Once its
-  state-machine helpers were promoted into `src/game/actors/d_a_btt_bk.cpp` it turned out
+  state-machine helpers were promoted into `src/game/actors/object/crazed_crate.cpp` it turned out
   to be read: `func_ov080_02124acc` stores the carrier actor there and
   `func_ov080_02124c3c`/`func_ov080_02124edc` read it.
 - `daChoropu_c` 0x17c/0x180..0x184/0x188 and the 16 bytes from 0x16c: all written
-  in `InitResources` in `src/game/actors/d_a_choropu.cpp` -- 0x180 is `param1 & 0xf`,
+  in `InitResources` in `src/game/actors/enemy/monty_mole.cpp` -- 0x180 is `param1 & 0xf`,
   0x182 is `(param1 >> 4) & 0xf`, 0x181 is 1 when 0x180 is 0 and `(param1 >> 8) & 1`
   otherwise. The ov080 TU promotion enrolled the readers, and three are now named
   from them: 0x16c `mPartnerIDs[4]` and 0x183 `mNumPartners` (filled from the
@@ -191,7 +191,7 @@ Listed so the next reader does not repeat the search.
   `PassTurn`), and 0x17c `mState` (the index into `Behavior`'s state
   table). 0x180..0x182, 0x184 and 0x188 are still `unk_`.
 - `daFRing_c` 0x214: zeroed in
-  `src/game/actors/d_a_f_ring.cpp` InitResources, and Behavior reads it as the shock frame.
+  `src/game/actors/boss/bowser_shockwave.cpp` InitResources, and Behavior reads it as the shock frame.
 
 ## Three shapes that repeat across these leaves
 
@@ -212,17 +212,17 @@ Worth naming once here rather than thirteen times below.
   result is stored again, so one effect is kept alive rather than a new one
   spawned each frame.
 
-## daKirai_c -- include/daKirai_c.h
+## daKirai_c -- include/game/actors/enemy/spike_bomb.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
 | 0x180 | `mHomeHorzDist` | `Vec3_HorzLen` of the spawn position -- how far out in XZ the bomb starts from the world origin. |
 | 0x184 | `mHomeYOffset` | the constant 0x2ee000; `mHomePosY` is raised by `mHomeYOffset >> 3` immediately after the home triple is copied. |
 
-Source: `src/game/actors/d_a_kirai.cpp` (`daKirai_c::InitResources`). Both branches of the header
+Source: `src/game/actors/enemy/spike_bomb.cpp` (`daKirai_c::InitResources`). Both branches of the header
 carry the rename.
 
-## daObjHeart_c -- include/daObjHeart_c.h
+## daObjHeart_c -- include/game/actors/item/healing_heart.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -231,7 +231,7 @@ carry the rename.
 
 The names are the reads in InitResources and Behavior.
 
-## daFeather_c -- include/daFeather_c.h
+## daFeather_c -- include/game/actors/item/wing_feather.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -240,11 +240,11 @@ The names are the reads in InitResources and Behavior.
 | 0x380 | `mParticle` | the particle-handle shape above, effect 0x4a. |
 | 0x384 | `mLifeTimer` | 0xb4 at init, counted down only while on the ground, destroys at 0, blinks below 0x2d. |
 
-Sources: `src/game/actors/d_a_feather.cpp` (the 8 one-function
+Sources: `src/game/actors/item/wing_feather.cpp` (the 8 one-function
 shards merged; the field evidence above now lives in
 `InitResources`/`Behavior`/`Render` there).
 
-## daObjAbuku_c -- include/daObjAbuku_c.h
+## daObjAbuku_c -- include/game/actors/object/water_bubble.h
 
 The bubble runs the same float as `daFeather_c`, one class earlier in the
 overlay.
@@ -256,9 +256,9 @@ overlay.
 | 0x10e | `mLifeTimer` | 0x12c (300 frames) at init, `DecIfAbove0_Short`, pops at 0. |
 | 0x110 | `mParticle` | particle-handle shape, effect 1. |
 
-Source: `src/game/actors/d_a_obj_abuku.cpp`.
+Source: `src/game/actors/object/water_bubble.cpp`.
 
-## daEyBm_c -- include/daEyBm_c.h
+## daEyBm_c -- include/game/actors/enemy/mr_i_projectile.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -267,9 +267,9 @@ Source: `src/game/actors/d_a_obj_abuku.cpp`.
 | 0x32c | `mParticle2` | same, effect 0x47. |
 | 0x330 | `mLifeTimer` | 0x96 (150 frames) at init, `DecIfAbove0_Short` in `Behavior`. |
 
-Source: `src/game/actors/d_a_ey_bm.cpp`.
+Source: `src/game/actors/enemy/mr_i_projectile.cpp`.
 
-## daKpFr_c -- include/daKpFr_c.h
+## daKpFr_c -- include/game/actors/enemy/flame_chomp_fire.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -277,18 +277,18 @@ Source: `src/game/actors/d_a_ey_bm.cpp`.
 | 0x324 | `mParticle1` | particle-handle shape, effect 0x7f, emitted at `mPosY + 0x4b000`. |
 | 0x328 | `mParticle2` | same, effect 0x80. |
 
-Source: `src/game/actors/d_a_kp_fr.cpp`.
+Source: `src/game/actors/enemy/flame_chomp_fire.cpp`.
 
-## daKrpa_c -- include/daKrpa_c.h
+## daKrpa_c -- include/game/actors/enemy/flame_chomp.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
 | 0x35c | `mMatrix` | identity-matrix shape. |
 | 0x3a8 | `mHeightAboveGnd` | `InitResources` raycasts a `dBgCh_Gnd` down from `mPos` and stores `(mPosY - hit height) + 0x1e000`, or the constant 0x1f4000 when nothing is hit. |
 
-Source: `src/game/actors/d_a_krpa.cpp`.
+Source: `src/game/actors/enemy/flame_chomp.cpp`.
 
-## daTgz_c -- include/daTgz_c.h
+## daTgz_c -- include/game/actors/enemy/spiny.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
@@ -296,9 +296,9 @@ Source: `src/game/actors/d_a_krpa.cpp`.
 | 0x3d8 | `mState` | `Render` draws the still `dExtSimpleModel_c` in states 0 and 4 and the `dExtAnmModel_c` otherwise; `Behavior` treats 1 (once on the ground), 4 and 5 as states that must keep running whatever the distance to the player. |
 | 0x3e9 | `mDespawnTimer` | 0x2c (44 frames) at init, counted down ONLY on the frames daTgz_c is too far from the player to behave, destroys at 0. Not a plain life timer -- being near the player refills nothing but stops the count. |
 
-Sources: `src/game/actors/d_a_tgz.cpp`.
+Sources: `src/game/actors/enemy/spiny.cpp`.
 
-## daESwitch_c -- include/EnemySwitchTag.h
+## daESwitch_c -- include/game/actors/trigger/enemy_trigger_switch.h
 
 The tag sets an `Event` bit while something stands in its collider.
 
@@ -309,42 +309,42 @@ The tag sets an `Event` bit while something stands in its collider.
 | 0x10c | `mIsReusable` | bit 5 of `param1`. Set: the tag re-arms by reloading `mHoldTimer` from `mHoldDuration`. Clear: it marks itself for destruction after firing once. |
 
 Source: `daESwitch_c::InitResources` and `daESwitch_c::Behavior` in
-`src/game/actors/d_a_e_switch.cpp`. The cartridge RTTI spells the class
+`src/game/actors/trigger/enemy_trigger_switch.cpp`. The cartridge RTTI spells the class
 `daESwitch_c`; `EnemySwitchTag` remains a compatibility typedef.
 
-## daDossyCap_c -- include/daDossyCap_c.h
+## daDossyCap_c -- include/game/actors/npc/dorrie_cap.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
 | 0x174 | `mCarrier` | the actor the cap is riding, a pointer spelt `s32`. `Behavior` returns immediately when it is null; otherwise it copies the cap position out of that actor 0x0d8 triple and its two angles out of that actor +0xe4 and `dActor_c::mAngleY`. |
 
-Source: `daDossyCap_c::Behavior` in `src/game/actors/d_a_dossy.cpp`.
+Source: `daDossyCap_c::Behavior` in `src/game/actors/npc/dorrie.cpp`.
 
-## daSpd_c -- include/daSpd_c.h
+## daSpd_c -- include/game/actors/enemy/scuttlebug.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
 | 0x3a8 | `mTimer` | counted down once per frame at the top of `Behavior` with `DecIfAbove0_Short` -- as a HALFWORD, though the generated header typed the slot `u8`. The result is discarded there, so the name says "a timer" and no more. The header now declares it `s16`, and `0x3aa` alongside it is a separate live `u8`, not padding. |
 
-Source: `src/game/actors/d_a_spd.cpp`, which absorbed the one-function
+Source: `src/game/actors/enemy/scuttlebug.cpp`, which absorbed the one-function
 `Behavior` file when ov071/daSpd_c was promoted into a single
 translation unit.
 
-## daKpaTail_c -- include/daKpaTail_c.h
+## daKpaTail_c -- include/game/actors/boss/bowser_tail.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
 | 0x108 | `mBowserUniqueID` | `Behavior` resolves it with `dActor_c::FindWithID` and parks the tail 0x8c units out from daKpa_c's position along his facing angle. The file already said so in prose. |
 
-Source: `src/game/actors/d_a_kpa.cpp`.
+Source: `src/game/actors/boss/bowser.cpp`.
 
-## daRedBombhei_c -- include/daRedBombhei_c.h
+## daRedBombhei_c -- include/game/actors/npc/bob_omb_buddy.h
 
 | offset | new name | evidence |
 | --- | --- | --- |
 | 0x198 | `mShutterID` | initialized to zero, filled with the cannon shutter actor's `uniqueID`, and resolved with `dActor_c::FindWithID` during the camera/opening cutscene. |
 
-Source: `src/game/actors/d_a_red_bombhei.cpp`. The former observation that this
+Source: `src/game/actors/npc/bob_omb_buddy.cpp`. The former observation that this
 slot was never read was incomplete; the consolidated helpers expose its uses.
 
 ## More leaves searched, nothing named
@@ -356,4 +356,4 @@ slot was never read was incomplete; the consolidated helpers expose its uses.
   same twelve-byte table row that fills `mLevelID`, `mTimerThreshold` and
   `mTimerReset` -- so it is the fourth column of the sound table, but nothing
   enrolled reads it, and which column is which is not something the table
-  itself says. [`src/game/actors/d_a_sound_obj.cpp`]
+  itself says. [`src/game/actors/trigger/sound_object.cpp`]

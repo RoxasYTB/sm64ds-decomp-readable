@@ -1,13 +1,13 @@
 {
   "id": "arm9/KuppaScript",
   "module": "arm9",
-  "source": "src/KuppaScript.cpp",
-  "promoted_source": "src/KuppaScript.cpp",
+  "source": "src/game/cutscene/cutscene_script.cpp",
+  "promoted_source": "src/game/cutscene/cutscene_script.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x0200e494..0x0200f0bc, 19 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
-    "BOTTOM EDGE: src/engine/view/d_camera.cpp ends at 0x0200e494 with dCamera_c_classInit (0x0200e444..0x0200e494), the class factory that closes that TU; its own manifest (arm9/dCamera_c) already names the helpers at 0x0200e494 as a different data table with no camera receiver. The seven functions 0x0200e494..0x0200e748 are not camera code: RunDemoCommand (e494) and RunPlayerCommand (e5ac) are called only from ProcessKuppaScript (bl at 0x0200ed84 for command >= 0x12, bl at 0x0200ed68 for command <= 3) and take the command record plus its first/last frame; SpawnDemoActor/FindDemoActor (e4e4/e55c) walk the 16-word actor-ID table data_0209b2a4 that EndKuppaScript and ResetKuppaScript also clear; SpawnScriptPlayer/FindScriptPlayer (e5fc/e6d8) walk the 4-word data_0209b284 that EndKuppaScript and ResetKuppaScript clear; ReadUnalignedSignedInt (e728) is the signed twin of ReadUnalignedInt (byte-identical body) and opens the four unaligned script-argument readers.",
+    "BOTTOM EDGE: src/game/camera/camera.cpp ends at 0x0200e494 with dCamera_c_classInit (0x0200e444..0x0200e494), the class factory that closes that TU; its own manifest (arm9/dCamera_c) already names the helpers at 0x0200e494 as a different data table with no camera receiver. The seven functions 0x0200e494..0x0200e748 are not camera code: RunDemoCommand (e494) and RunPlayerCommand (e5ac) are called only from ProcessKuppaScript (bl at 0x0200ed84 for command >= 0x12, bl at 0x0200ed68 for command <= 3) and take the command record plus its first/last frame; SpawnDemoActor/FindDemoActor (e4e4/e55c) walk the 16-word actor-ID table data_0209b2a4 that EndKuppaScript and ResetKuppaScript also clear; SpawnScriptPlayer/FindScriptPlayer (e5fc/e6d8) walk the 4-word data_0209b284 that EndKuppaScript and ResetKuppaScript clear; ReadUnalignedSignedInt (e728) is the signed twin of ReadUnalignedInt (byte-identical body) and opens the four unaligned script-argument readers.",
     "TOP EDGE: GetLanguageIndex (0x0200f0bc) maps GetOwnerLanguage to a localized-asset index for MultiplayerScreens_LoadMainGraphics/func_0200f220 and the d_s_entry/d_s_mb scenes. It touches no script state, so ResetKuppaScript (0x0200f04c..0x0200f0bc) is the last function of this file.",
     "STATE: every function here reads or writes the script state at data_0209fc48 (running script), data_0209fc4c (saved script), data_0209b274 (frame), data_0209b270 (spawned-player count), data_0209b284 (player IDs) or data_0209b2a4 (cutscene-actor IDs), or is called only by a function that does (ReadUnaligned*, the Find/Spawn helpers). StartIntroCutscene, StartEndingCutscene and StartDanceCutscene are the script entry points that bracket RunKuppaScript.",
     "INITIALIZER AND DATA: __sinit_02073e6c (.init 0x02073e6c..0x02074d90, .ctor word 0x02086b64) is this file's static initializer. It stores, byte by byte, the addresses that the scripts this file runs hold in their records (the intro sCutsceneIntroPeachLetter, the castle fall sCutsceneEndingMarioFall, the end waving sCutsceneEndWaving, the ending flight sCutsceneGrandStar, sCutsceneCreditsBoB and 33 more; each is named for the Super Mario 64 cutscene shot it ports), then constructs the dFdColor_c fader gKuppaScriptFader that the fade commands drive and registers its destructor on node 0x0209b278. The .data run 0x0208751c..0x0208a0e0 is those scripts, the 55 camera paths and point lists their camera records name, and the six-entry star-dance table sDanceCutsceneTable StartDanceCutscene indexes; every object in it is referenced only from inside the run or by this file. The .bss run 0x0209b270..0x0209b2e4 is the player count, frame counter, node, player-ID table, fader and demo-actor-ID table, in that order.",
@@ -2256,7 +2256,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_KuppaScript.cpp",
+      "symbol": "__sinit_cutscene_script.cpp",
       "address": "0x02073e6c",
       "size": "0xf24",
       "binding": "STB_GLOBAL",
@@ -2265,7 +2265,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_KuppaScript.cpp",
+      "symbol": ".p__sinit_cutscene_script.cpp",
       "address": "0x02086b64",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -2275,13 +2275,13 @@
   "undefined_symbol_aliases": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_KuppaScript.cpp",
+      "symbol": "__sinit_cutscene_script.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_KuppaScript.cpp",
+      "symbol": ".p__sinit_cutscene_script.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -3316,7 +3316,7 @@
       "source": "0x02086b64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_KuppaScript.cpp",
+      "symbol": "__sinit_cutscene_script.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02073e6c"

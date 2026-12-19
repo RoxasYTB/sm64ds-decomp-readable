@@ -5,7 +5,7 @@ so the headers themselves can read like source rather than like a lab notebook.
 Nothing here is load-bearing for the byte match; the constraints that ARE
 load-bearing stay as short comments in the headers.
 
-## dScMiniGm_c (include/dScMiniGm_c.h)
+## dScMiniGm_c (include/minigame/minigame_select.h)
 
 One of dScene_c's ten direct children (census in dScene_c.h) -- the
 minigame-select scene, per the ROM's own RTTI name. It had a flat
@@ -59,7 +59,7 @@ Field names and the matched body that settles each:
 `mExiting` plus three bytes of tail padding closes exactly on the 0xb0
 allocation.
 
-## dScMgBase_c (include/dScMgBase_c.h)
+## dScMgBase_c (include/minigame/minigame_scene_base.h)
 
 The banner credited the file to a `deepen_rtti.py` under `tools/`. That tool has
 never existed in this repo (`git log --all --diff-filter=A -- '*deepen_rtti*'`
@@ -78,7 +78,7 @@ dScMgD3DBase_c's own D1 in the ROM (0x38 bytes) calls `_ZN11dScMgBase_cD2Ev` as
 a real `bl`. Compiling dScMgD3DBase_c's destructor against an INLINE-defined
 dScMgBase_c dtor produced exactly 0x84 bytes and `999 word(s) differ`. So the
 destructor is declared here and defined for real, once, in
-src/minigames/d_s_mg_base.cpp, which emits _ZN11dScMgBase_cD2Ev, D0 and D1 from it. The class's own `operator delete` copy is a separate matter
+src/minigame/minigame_scene_base.cpp, which emits _ZN11dScMgBase_cD2Ev, D0 and D1 from it. The class's own `operator delete` copy is a separate matter
 and must stay: mwcc only inlines a D0 route through the class itself or its
 immediate base, and for dScMgBase_c's children that immediate base is
 dScMgBase_c, not dScene_c.
@@ -128,7 +128,7 @@ build_pin would catch it -- the safety net check_header_offsets.py's own
 `DATA_SIZE` comment describes. Same reasoning for every other floor assert in the
 family.
 
-## dScMgSingle3DBase_c (include/dScMgSingle3DBase_c.h)
+## dScMgSingle3DBase_c (include/minigame/single_screen_3d_base.h)
 
 dScMgSingle3DBase_c : dScMgBase_c, confirmed by build/rtti.json (its
 `__si_class_type_info` points at dScMgBase_c, offset 0). It is itself a
@@ -148,11 +148,11 @@ virtual, so its table is dScMgBase_c's 36 slots (ov006:0x0213e448, 0x90 bytes).
 on the offset: this class's D1 and D0 both destroy it
 (`_ZN5dPa_cD1Ev((char*)c + 0x471c)`), AfterInitResources
 initialises it, BeforeBehavior updates it conditionally. Its type is the one
-shared definition in Particle__SysTracker.h (since folded into include/dPa_c.h), which dScStage_c.h also uses.
+shared definition in Particle__SysTracker.h (since folded into include/engine/particle/particle_effects.h), which dScStage_c.h also uses.
 
-**0x4660..0x471c** is one `MgCamera` (include/MgCamera.h), named `mCamera`.
-dScMgRoulette_c's Render (_ZN15dScMgRoulette_c6RenderEv, in src/minigames/d_s_mg_roulette_methods.cpp) and dScMg3DEsp_c's Render
-(_ZN12dScMg3DEsp_c6RenderEv, in src/minigames/d_mg3d_esp_anim_set.cpp) both write 0x4700, 0x470c and 0x4718
+**0x4660..0x471c** is one `MgCamera` (include/minigame/minigame_camera.h), named `mCamera`.
+dScMgRoulette_c's Render (_ZN15dScMgRoulette_c6RenderEv, in src/minigame/mushroom_roulette_steps.cpp) and dScMg3DEsp_c's Render
+(_ZN12dScMg3DEsp_c6RenderEv, in src/minigame/psyche_out_anim_set.cpp) both write 0x4700, 0x470c and 0x4718
 and then pass the head of the block to Camera_UpdateMatrices, so the camera belongs to
 this class, not either leaf. See the camera section below for the type.
 
@@ -189,7 +189,7 @@ non-virtual and add neither a field nor a vtable slot. Before that they were
 reached through `extern "C"` declarations of the mangled symbols at the call
 sites, which is the same call the compiler emits from the declaration.
 
-## cMgSmartball_ball_c (include/cMgSmartball_ball_c.h)
+## cMgSmartball_ball_c (include/minigame/bingo_ball/bingo_ball_ball.h)
 
 Real ROM name confirmed by `tools/rtti_extract.py` (build/rtti.json). Own vtable
 [ov006](../config/arm9/overlays/ov006/symbols.txt):0x0213ec98, RTTI [ov006](../config/arm9/overlays/ov006/symbols.txt):0x0213ebec (`_ZTI19cMgSmartball_ball_c`),
@@ -229,7 +229,7 @@ calls the base constructor and writes only this vtable and the base's
 `unk_028 = 0x8000`; it touches nothing at or past 0x34, so it adds no evidence
 to the field list.
 
-## dScMgAmida_c (include/dScMgAmida_c.h)
+## dScMgAmida_c (include/minigame/ghost_leg_lottery.h)
 
 `dScMgAmida_c : dScMgBase_c`, confirmed leaf via tools/rtti_extract.py (zero
 RTTI edges name dScMgAmida_c as a base).
@@ -241,18 +241,18 @@ dScMgBase_c.h override returns void, so this now calls the base method as
 a plain statement instead of returning it, same fix `dScMgLuigi_c`'s own
 slot 5 needed), 6 (Behavior), 9 (Render), 16 (D1), 17 (D0), 18
 (dScMgBase_c::StartRound, declared on the base and overridden here;
-the body is `StartRound` (src/minigames/d_s_mg_amida.cpp), still a raw
+the body is `StartRound` (src/minigame/ghost_leg_lottery.cpp), still a raw
 extern "C" helper rather than a member definition, same precedent as
 every other dScMgBase_c leaf's slot 18; it no longer includes this
 header at all -- its one
 inherited-field access at 0xbc is dScMgBase_c's own pad_0bc, not a named
 field there either, so it now reaches it via a raw char* offset, the same
 idiom dScMgPachinko_c's own slot 18 helper already uses), 31 (now
-`InitSubScreenBg`, _ZN12dScMgAmida_c15InitSubScreenBgEv in src/minigames/d_s_mg_amida.cpp -- takes no parameters
+`InitSubScreenBg`, _ZN12dScMgAmida_c15InitSubScreenBgEv in src/minigame/ghost_leg_lottery.cpp -- takes no parameters
 and never touches `this` at all, pure hardware-register/global reset; it
 was left as a raw helper by THIS migration and picked up later, when the
 slot-31 keystone commit named the base slot), 34 (now `PaintSquare`,
-_ZN12dScMgAmida_c11PaintSquareEiiii in src/minigames/d_s_mg_amida.cpp -- the slot's signature is
+_ZN12dScMgAmida_c11PaintSquareEiiii in src/minigame/ghost_leg_lottery.cpp -- the slot's signature is
 `void(int, int, int, int)`, measured from the seven call sites in
 [ov004](../config/arm9/overlays/ov004/symbols.txt):0x020ae5c4, and this body reads only three of the four because the
 fourth arrives on the stack and it supplies its own size instead; it is
@@ -260,14 +260,14 @@ the collision half of the ghost-leg rule, probing the 0x158-stride
 occupancy grid at +0x4710 and then delegating the drawing to
 dScMgBase_c's brush, which it is the only override in the family to
 call.  The guess recorded here -- "draws a dMeter_c digit/glyph" -- and the
-matching one in include/dScMgTeresa_c.h were both pointing at
+matching one in include/minigame/hide_and_boo_seek.h were both pointing at
 dScMgBase_c's slot 34 being a multi-argument virtual; it is declared and
 reconstructed tree-wide now.  Left as a raw helper by THIS migration and
 picked up later, when the slot-34 keystone commit named the base slot --
 it never includes this header either).
 
 rtti_vtables.py --own ALSO reports slot 35, now `IsAltVariant`
-(_ZN12dScMgAmida_c12IsAltVariantEv in src/minigames/d_s_mg_amida.cpp, a one-line
+(_ZN12dScMgAmida_c12IsAltVariantEv in src/minigame/ghost_leg_lottery.cpp, a one-line
 `((*(int*)((char*)c+8))&0xff)==1` check, same shape as slot 36 below but
 for a different constant).  The observation recorded here -- that nothing
 in InitResources/AfterCleanupResources/Behavior/Render/D1/D0 calls it, and
@@ -313,9 +313,9 @@ migrated methods.
 THE DESTRUCTOR IS NON-TRIVIAL: unlike most siblings, this class explicitly
 destroys FOUR arrays via __destroy_arr, in this exact order, in BOTH D1
 and D0 (both emitted from the one ~dScMgAmida_c() in
-src/minigames/d_s_mg_amida.cpp, with an identical body, same shape dScMgHanachan_c's own D1/D0 pair uses): the 0x80x0x18
+src/minigame/ghost_leg_lottery.cpp, with an identical body, same shape dScMgHanachan_c's own D1/D0 pair uses): the 0x80x0x18
 dScMgAmida_c_Piece array at 0x4768 (own per-element dtor
-AmidaPiece_ElemDtor in [src/minigames/d_s_mg_amida.cpp](../src/minigames/d_s_mg_amida.cpp), a no-op -- the element type needs no real cleanup),
+AmidaPiece_ElemDtor in [src/minigame/ghost_leg_lottery.cpp](../src/minigames/d_s_mg_amida.cpp), a no-op -- the element type needs no real cleanup),
 then the three Vector2::~Vector2-based 4x8-byte arrays at 0x4744,
 0x4724, and 0x4660 in that order (their own per-element dtor is also a
 no-op). The base-D2 call and own-vtable-write are compiler generated;
@@ -366,7 +366,7 @@ inherited 0xb4/0xbc slot 18 touches) are NOT represented here -- they
 stay inside a pad, same discipline as every prior sibling. The class's
 true allocation size, 0x53fc, is independently confirmed (not just the
 last-named-field's rounded end) by the untouched constructor's own
-`_ZN7fBase_cnwEj(0x53fc)` call (src/minigames/d_s_mg_amida.cpp), which
+`_ZN7fBase_cnwEj(0x53fc)` call (src/minigame/ghost_leg_lottery.cpp), which
 also independently corroborates all four destroyed-array offsets/sizes
 via its own construction-side __cxa_vec_ctor calls.
 
@@ -390,7 +390,7 @@ ever reads or writes them, so they are not modelled as a field.
 __destroy_arr / AmidaPiece_ElemDtor / Vector2::~Vector2: the same
 __destroy_arr(p, count, elemSize, dtor) idiom dScMgBase_c's own D1/D0 use
 for touchIcon_0f4 (see dScMgBase_c.h's file banner and
-_ZN11dScMgBase_cD1Ev in src/minigames/d_s_mg_base.cpp) -- declared here, not per-destructor-file,
+_ZN11dScMgBase_cD1Ev in src/minigame/minigame_scene_base.cpp) -- declared here, not per-destructor-file,
 matching dScMgHanachan_c.h's own placement.
 
 ---
@@ -406,7 +406,7 @@ name -- a wrong name is a claim the next reader will trust.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x46d0 | `mState` | The subject of `Behavior`'s own `switch` (src/minigames/d_s_mg_amida.cpp): 0 sets the board up and falls into 1, 1 runs the lottery, 2 waits out the result, 3 is the finale. [func_ov006_020d3ba0](../src/minigames/d_s_mg_amida.cpp) leaves it at 1. |
+| 0x46d0 | `mState` | The subject of `Behavior`'s own `switch` (src/minigame/ghost_leg_lottery.cpp): 0 sets the board up and falls into 1, 1 runs the lottery, 2 waits out the result, 3 is the finale. [func_ov006_020d3ba0](../src/minigames/d_s_mg_amida.cpp) leaves it at 1. |
 | 0x46d4 | `mFinished` | u8. [func_ov006_020d3ba0](../src/minigames/d_s_mg_amida.cpp) zeroes it; Behavior sets it only on the branch that fires when `mRoundCount` reaches 5, and every later read takes the celebration path ([Mg_SetSharedState](../src/minigames/d_s_mg_base.cpp)`(0)` instead of `0x12`, and Render's confetti pass). |
 | 0x4700 | `mLineEndY` | InitResources stores 0x78 or 0x98 here; [func_ov006_020d3ba0](../src/minigames/d_s_mg_amida.cpp) passes it as the y2 argument of four [Mg_DrawLine](../src/minigames/d_s_mg_base.cpp) line draws whose other three arguments are literal screen coordinates (x = 0x20/0x60/0xa0/0xe0, y1 = -0xb4 or -0xd4). |
 | 0x4724 | `mLanePos[4][2]` | [func_ov006_020d3ba0](../src/minigames/d_s_mg_amida.cpp) seeds `{ (0x20 + 0x40*i) << 12, 0xb0 << 12 }`; Behavior adds `mLaneVel` into it; Render draws the lane sprite at `>> 12`. |
@@ -513,7 +513,7 @@ into it by raw offset).
 | 0x5fd8 | `mPetalsLeft` | Decremented once per pull, gates every "still playing" branch on `>= 1`, and is the bound of the loop that finishes off the remaining petals when the round times out. |
 | 0x5fdc | `mWinStreak` | Incremented on the `mPetalToggle == 1` outcome and zeroed by the other; at 3 it swaps in banner 0x12 and adds 3 to `mScore` instead of 1. |
 | 0x5fe0 | `mLoseStreak` | The mirror counter on the other outcome; at 3 it swaps in banner 0x11. It never touches the score. |
-| 0x5fe4 | `mHoldTimer` | `dScMgFlower_c::StartRound` (src/minigames/d_s_mg_flower.cpp) increments it while `<= 0x14` and otherwise resets it to 0; Behavior treats `> 0x14` as "held long enough". InitResources zeroes it. |
+| 0x5fe4 | `mHoldTimer` | `dScMgFlower_c::StartRound` (src/minigame/flower_garden.cpp) increments it while `<= 0x14` and otherwise resets it to 0; Behavior treats `> 0x14` as "held long enough". InitResources zeroes it. |
 | 0x5fe8 | `mState` | Behavior's `switch`: 0 plays, 1 is over (it stops the prompt and only ticks the 0x51f8 object). |
 | 0x5fec | `mFaceSprite` | Render's only use is [sFlowerFaceSprites](../config/arm9/overlays/ov006/symbols.txt)`[n]` drawn at the screen centre; Behavior sets it to 0..4 on each outcome. |
 | 0x5ff0 | `mScore` | Incremented by 1 or 3 per winning pull and clamped to 0x270f -- the same 9999 cap dScMgAmida_c and dScMgSnowball_c use. |
@@ -528,7 +528,7 @@ Almost everything this class does with its own tail happens in the [ov006](../co
 helper functions its pointer-to-member state machine dispatches to, not in the
 four vtable methods; the citations below name those functions. All of them,
 helpers and vtable methods alike, now live in the class's own translation unit,
-[src/minigames/d_s_mg_trampoline.cpp](../src/minigames/d_s_mg_trampoline.cpp).
+[src/minigame/trampoline_time.cpp](../src/minigames/d_s_mg_trampoline.cpp).
 
 The three state-entry helpers are now real `dScMgTrampoline_c` members too:
 `BeginIntro`, `BeginPlay`, and `BeginResults`. Each initializes the fields for
@@ -557,9 +557,9 @@ banner-blink logic).
 
 ## The minigame camera, and the base fields it explains
 
-`Camera_UpdateMatrices` (in `src/minigames/d_mg_hosts.cpp`) is the [ov006](../config/arm9/overlays/ov006/symbols.txt) routine every 3D minigame scene
+`Camera_UpdateMatrices` (in `src/minigame/minigame_hosts.cpp`) is the [ov006](../config/arm9/overlays/ov006/symbols.txt) routine every 3D minigame scene
 calls once a frame. The 0xbc-byte record it works on is `MgCamera`, defined once
-in `include/MgCamera.h`:
+in `include/minigame/minigame_camera.h`:
 
 ```cpp
 struct MgCamera {
@@ -575,7 +575,7 @@ struct MgCamera {
 ```
 
 **The name is coined.** The ROM has no typeinfo, vtable or out-of-line member
-for it, so nothing carries a name. It is NOT `include/dCamera_c.h`'s `dCamera_c`,
+for it, so nothing carries a name. It is NOT `include/game/camera/camera.h`'s `dCamera_c`,
 the 0x1a8-byte gameplay camera whose `lookAt`/`pos` sit at 0x80/0x8c. Two
 different types, one English word; the per-file `struct dCamera_c` shadows that
 used to describe this record are retired.
@@ -620,7 +620,7 @@ Only the fields several descendants corroborate are named here; this class has
 | Offset | Name | Evidence |
 | --- | --- | --- |
 | 0x0b4 | `mHudScore` | `dScMgBase_c::BeforeInitResources` zeroes it. [Mg_SubmitScore](../src/minigames/d_s_mg_base.cpp) -- the routine that writes the dMeter_c counter word at scene+0x464c -- is handed it directly by `func_ov006_02125364` (part of:[d_s_mg_bsc.cpp](../src/minigames/d_s_mg_bsc.cpp), func 15 used to assemble TU) and [StarPopup_Update](../src/minigames/d_s_mg_hanachan_methods.cpp); dScMgMemory_c and dScMgSound_c seed it in their own InitResources; dScMgCard_c::Render keeps its own high-water mark of it; dScMgAmida_c::Behavior copies its round score into it. Deliberately NOT called `mScore`: five leaves already have a field of their own by that name, and naming the base's the same would silently shadow every one of them (see the round-2 `mPrevPosX` incident). |
-| 0x21c | `mSavedMainBgBits` | src/minigames/d_s_mg_base.cpp (slot 29) stores [data_0209d45c](../config/arm9/symbols.txt) here; src/minigames/d_s_mg_base.cpp (slot 30) restores it from here. |
+| 0x21c | `mSavedMainBgBits` | src/minigame/minigame_scene_base.cpp (slot 29) stores [data_0209d45c](../config/arm9/symbols.txt) here; src/minigame/minigame_scene_base.cpp (slot 30) restores it from here. |
 | 0x220 | `mSavedSubBgBits` | The same save/restore pair for [data_0209d454](../config/arm9/symbols.txt). |
 | 0x224 | `mSavedScreenSwap` | Saved as `(POWCNT1 & 0x8000) >> 15` and restored as `n << 15` by that same pair. |
 
@@ -638,7 +638,7 @@ kind, but nothing in scope increments it), 0x0b8, 0x0c8, 0x0f0, 0x05c,
 | --- | --- | --- |
 | 0x53d6 | `mSelectedTile` | Render draws the cursor sprite at [sRouletteTiles](../config/arm9/overlays/ov006/symbols.txt)`[n]` / [_02142ab8](../config/arm9/overlays/ov006/symbols.txt)`[n]` (the tile coordinate tables, stride 8); Behavior hands the same value to `RouletteRacer_GetPayout` (part of:[d_s_mg_roulette_methods.cpp](../src/minigames/d_s_mg_roulette_methods.cpp), func 21 used to assemble TU) once per racer to score the board. |
 | 0x53e4 | `mCameraPreset` | Render copies row `n` of [data_ov006_0213e34c](../config/arm9/overlays/ov006/symbols.txt) and [_0213e370](../config/arm9/overlays/ov006/symbols.txt) (stride 0xc) into the base camera's `mPos` and `mLookAt`, takes the angle from [data_ov006_0213e2e0](../config/arm9/overlays/ov006/symbols.txt) + n*2, and then calls `Camera_UpdateMatrices`. 0 leaves the camera alone. Behavior sets it to 1 as the deal starts and clears it at the end. |
-| 0x53e6 | `mPhase` | Behavior's `switch`: 1 deals the racers out one at a time, 2 runs the countdown and reads the board, 3 pays out per landed tile, 4 announces win/lose/draw. _ZN15dScMgRoulette_c10StartRoundEi (in src/minigames/d_s_mg_roulette_methods.cpp) starts it at 1. |
+| 0x53e6 | `mPhase` | Behavior's `switch`: 1 deals the racers out one at a time, 2 runs the countdown and reads the board, 3 pays out per landed tile, 4 announces win/lose/draw. _ZN15dScMgRoulette_c10StartRoundEi (in src/minigame/mushroom_roulette_steps.cpp) starts it at 1. |
 | 0x53e8 | `mPhaseTimer` | Counted down in every phase and reloaded on each transition (8, 0x258, 1, 0x5a); Render also renders the countdown digits from it while `mPhase == 2`. |
 | 0x53f2 | `mScore` | Phase 3 sums each racer's payout into it and phase 4 compares it against `mTargetScore` to pick the win, lose or draw banner. Zeroed by the reset. |
 | 0x53f6 | `mTargetScore` | One per racer that did NOT land on the winning tile; the bar `mScore` has to beat. |

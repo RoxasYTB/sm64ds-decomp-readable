@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020c3ce4",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_menu_mem.cpp",
-  "promoted_source": "src/ui/menus/dsmt_menu_mem.cpp",
+  "source": "src/menu/core/menu_memory_pool.cpp",
+  "promoted_source": "src/menu/core/menu_memory_pool.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

@@ -1,19 +1,19 @@
 {
   "id": "ov006/dScMgTeresa_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_teresa.cpp",
-  "promoted_source": "src/minigames/d_s_mg_teresa.cpp",
+  "source": "src/minigame/hide_and_boo_seek.cpp",
+  "promoted_source": "src/minigame/hide_and_boo_seek.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "HISTORY: WHOLE UNIT. tu_map calls 0x0211cbd0..0x021207a8 one contiguous linker run of 81 functions (build/tu_map.json, tools/tu_map.py). This TU licenses all 81, ROM ordinals 0..80, as one .text claim. Below it is src/minigames/d_s_mg_sound.cpp (ends 0x0211cbd0); above it is dScMgTeresa_c_classInit in src/d_s_mg_teresa.cpp (0x021207a8..0x021207dc), which tu_map does not put in this unit and which stays its own file.",
+    "HISTORY: WHOLE UNIT. tu_map calls 0x0211cbd0..0x021207a8 one contiguous linker run of 81 functions (build/tu_map.json, tools/tu_map.py). This TU licenses all 81, ROM ordinals 0..80, as one .text claim. Below it is src/minigame/boom_box.cpp (ends 0x0211cbd0); above it is dScMgTeresa_c_classInit in src/d_s_mg_teresa.cpp (0x021207a8..0x021207dc), which tu_map does not put in this unit and which stays its own file.",
     "class label(s): dScMgTeresa_c",
     "WIDENED from the earlier 48-function claim 0x0211cbd0..0x0211e72c. The one function that bounded it, DrawBoos (0x0211e72c, size 0xac), had no matching source and no delinks entry; it was byte-matched and enrolled in its own file first, and with it the run is one piece. 33 files were folded: that function and the 32 above it, AreBoosSettled through InitResources, including the six own overrides Virtual88, Virtual50, OnYoshiTryEat, Render, Behavior and InitResources.",
     "PRAGMA BRACKETS. Seven folded files carried a file-global pragma, and each now sits in a #pragma push/pop bracket around its one function: Reveal_StateDipAndRise, 0211db7c, 0211ea70 and 0211f9fc (opt_common_subs off), FoundMark_Spawn and 0211fbf8 (opt_strength_reduction off), and Virtual88 (opt_loop_invariants off). Every one is load-bearing. Deleting the first three gives 45/48 with exactly those three DIFF; deleting the four added by the widen gives 77/81 with exactly those four DIFF. The brackets bind only while #pragma defer_codegen off is in force: keeping them but dropping that pragma gave the same DIFFs and inverted the emission order. Superseded (#821): the opt_strength_reduction off bracket on 0211fbf8 (ResetRound) has since been removed; its three clearing loops are written as indexed for loops over mBoos, mExclaims and mVanishPuffs.",
-    "DESTRUCTOR ORDER. The cartridge has D1 at 0x0211cbd0 below D0 at 0x0211cbf4 and no D2 home. One out-of-line ~dScMgTeresa_c() under #pragma defer_codegen off emits D1, D0, D2 in that order (deferred codegen gives D2, D0, D1, measured with the pinned 2004/b56); the D2 is a compiler_only_output deadstrip row. include/dScMgTeresa_c.h is unchanged.",
+    "DESTRUCTOR ORDER. The cartridge has D1 at 0x0211cbd0 below D0 at 0x0211cbf4 and no D2 home. One out-of-line ~dScMgTeresa_c() under #pragma defer_codegen off emits D1, D0, D2 in that order (deferred codegen gives D2, D0, D1, measured with the pinned 2004/b56); the D2 is a compiler_only_output deadstrip row. include/minigame/hide_and_boo_seek.h is unchanged.",
     "KEY FUNCTION. The out-of-line destructor is the class's key function, so this TU emits _ZTV/_ZTI/_ZTS13dScMgTeresa_c and the ancestor RTTI chain (fBase_c, dBase_c, dScene_c, dScMgBase_c). Each is a deadstrip-data row with its canonical symbols.txt home; ov006 .data stays ROM-owned, so the TU stays text-only. The widen did not change this.",
     "HISTORY: SOURCE ORDER IS ROM-ASCENDING, lowest address first, under #pragma defer_codegen off; tubuild verify reports all 81 in ROM-ascending emission order.",
-    "OUTPUT PATH: src/minigames/d_s_mg_teresa.cpp, unchanged.",
+    "OUTPUT PATH: src/minigame/hide_and_boo_seek.cpp, unchanged.",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "CLASSINIT TAIL FOLD (2026-10-10): dScMgTeresa_c_classInit (0x021207a8, size 0x34), formerly src/d_s_mg_teresa.cpp, is folded in as the last function, so the TU is 82 functions over .text 0x0211cbd0..0x021207dc, ROM ordinals 0..81, ROM-ascending under #pragma defer_codegen off. Membership: the factory calls fBase_c::operator new(0x4c28) == sizeof(dScMgTeresa_c), runs dScMgBase_c C2 and stores _ZTV13dScMgTeresa_c (0x0213fa0c), the vtable this TU owns through its key function."
   ],
@@ -1256,140 +1256,140 @@
       "address": "0x0213f8d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFound (0x0211f040), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFound (0x0211f040), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateFly",
       "address": "0x0213f8dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFly (0x0211f554), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFly (0x0211f554), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
       "address": "0x0213f8e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateHiddenTimed (0x0211f0d0), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateHiddenTimed (0x0211f0d0), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateHidden",
       "address": "0x0213f8ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateHidden (0x0211f1a4), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateHidden (0x0211f1a4), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateExit",
       "address": "0x0213f8f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateExit (0x0211cef4), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateExit (0x0211cef4), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
       "address": "0x0213f8fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateFlyRight (0x0211d0f8), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateFlyRight (0x0211d0f8), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Scene_StateInit",
       "address": "0x0213f904",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateInit (0x021200cc), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateInit (0x021200cc), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
       "address": "0x0213f90c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateDropIn (0x0211d4e8), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateDropIn (0x0211d4e8), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Scene_StateResult",
       "address": "0x0213f914",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateResult (0x0211fd44), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateResult (0x0211fd44), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
       "address": "0x0213f91c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateFlyLeft (0x0211d224), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateFlyLeft (0x0211d224), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateResult",
       "address": "0x0213f924",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateResult (0x0211cd24), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateResult (0x0211cd24), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Scene_StateReveal",
       "address": "0x0213f92c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateReveal (0x021200a8), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateReveal (0x021200a8), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateAppear",
       "address": "0x0213f934",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateAppear (0x0211f5d4), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateAppear (0x0211f5d4), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
       "address": "0x0213f93c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeIn (0x0211ee34), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeIn (0x0211ee34), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
       "address": "0x0213f944",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateOffscreen (0x0211d018), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateOffscreen (0x0211d018), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
       "address": "0x0213f94c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeOut (0x0211f224), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeOut (0x0211f224), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Scene_StatePlay",
       "address": "0x0213f954",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StatePlay (0x02120008), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StatePlay (0x02120008), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateHover",
       "address": "0x0213f95c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateHover (0x0211d368), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateHover (0x0211d368), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
       "address": "0x0213f964",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateRoundEnd (0x0211fe78), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateRoundEnd (0x0211fe78), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
       "address": "0x0213f96c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeAway (0x0211ebdc), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeAway (0x0211ebdc), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "g_profile_MG_TERESA",
@@ -1403,49 +1403,49 @@
       "address": "0x0213f97c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateFinish (0x0211d86c), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateFinish (0x0211d86c), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
       "address": "0x0213f984",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateDipAndRise (0x0211d924), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateDipAndRise (0x0211d924), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
       "address": "0x0213f98c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateAnimate (0x0211dad0), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateAnimate (0x0211dad0), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
       "address": "0x0213f994",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateSlideIn (0x0211db7c), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateSlideIn (0x0211db7c), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_Reveal_StateStart",
       "address": "0x0213f99c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateStart (0x0211dce0), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateStart (0x0211dce0), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateGone",
       "address": "0x0213f9a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateGone (0x0211ce90), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateGone (0x0211ce90), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
       "address": "0x0213f9ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateRemove (0x0211ce94), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateRemove (0x0211ce94), emitted by __sinit_hide_and_boo_seek.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "_ZTI13dScMgTeresa_c",
@@ -1564,56 +1564,56 @@
     {
       "symbol": "_ZTI11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf6c"
     },
     {
       "symbol": "_ZTS11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf84"
     },
     {
       "symbol": "_ZTI8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914d4"
     },
     {
       "symbol": "_ZTS8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914b0"
     },
     {
       "symbol": "_ZTI7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78"
     },
     {
       "symbol": "_ZTS7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e54"
     },
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70"
     },
     {
       "symbol": "_ZTS7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgTeresa_c's key function -- the destructor, which include/minigame/hide_and_boo_seek.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
     },
@@ -1636,7 +1636,7 @@
     "Declaration conflicts between the folded files are resolved the same way throughout: one extern \"C\" declaration per symbol at file scope, and a cast at the call where a file had spelled the parameter differently. Local struct tags are renamed per view rather than merged, because merging changes mwccarm pointer-to-member and struct-copy codegen: the four files that each said 'struct C' became TeresaPmfA (+0x4be0/+0x4be1), TeresaPmfB (+0x4bba/+0x4bbc), RowArray (a 0x24-stride row walk) and TeresaPmfC (UpdateBoos's per-Boo handler table); Behavior's 'struct C'/'Entry' became TeresaPmfD/TeresaPmfDEntry; Scene_StateResult's 'struct B' became ScoreView; and 'struct Elem' is split into SlotElem and HudElem. tubuild's conflict detector raised the first four on the generated source.",
     "decl_common.h is included and matched. It already declares nine of this TU's own members -- BigBoo_Draw, 0211d75c, 0211d7b4, 0211d7ec, 0211dd6c, 0211ddcc, 0211e118, 0211e29c, 0211e460 -- seven of them as void* where the legacy file used char*, unsigned char* or a shadow struct. Those seven definitions are spelled to match the header and take a one-line cast alias in the body, per writer.md's fix pattern; the two already-char* ones are unchanged. decl_common.h also types Mg_RenderSubSpriteMtx as (void*, int, int, void*) where the legacy file said (int, int, int, int), so RisingIcon_DrawAll's call site carries two casts. The widen added three more that decl_common.h already declares: DrawBoos is defined with its void * and an alias in the body, and SpawnBoos and 0211fbf8 were already char *. gMgScene is void * in dScMgBase_c.h, so Scene_StateResult casts it to its ScoreView.",
     "Spellings the widen had to keep. G2's functions are called by their mangled names, because decl_common.h declares `int G2[]` and a G2 namespace would collide with it; G2S, GX and GXS are namespaces as in dScMgHanachan_c. Boo_StateFadeAway and 0211f224 call SetBlendAlpha through the mangled extern with int parameters: G2x.h's unsigned short parameters narrow `0x10 - alpha` at the call, and the cartridge does not (both DIFF through G2x::SetBlendAlpha). UpdateRubbing's distance pair is a local POD struct, not Vector3: Vector3's C++ destructor changes that frame and emits _ZN7Vector3D1Ev (measured DIFF). Marker_Update is empty and now takes the unused object pointer that Scene_StateReveal passes it; its bytes are unchanged.",
-    "Static initializer folded: the four PMF state tables (reveal-pair, scene, per-Boo, big-Boo flight) make mwcc emit __sinit_d_s_mg_teresa.cpp itself (0x2c4, raw-byte-identical to retail __sinit_ov006_02132f68 with the same instruction sequence and relocation sites); the handwritten shard is retired. No handles, no compiler temporaries, no renames. This fold does NOT license the .data PMF descriptors or any other .data.",
+    "Static initializer folded: the four PMF state tables (reveal-pair, scene, per-Boo, big-Boo flight) make mwcc emit __sinit_hide_and_boo_seek.cpp itself (0x2c4, raw-byte-identical to retail __sinit_ov006_02132f68 with the same instruction sequence and relocation sites); the handwritten shard is retired. No handles, no compiler temporaries, no renames. This fold does NOT license the .data PMF descriptors or any other .data.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
   ],
   "verification": {
@@ -2867,7 +2867,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_teresa.cpp",
+      "symbol": "__sinit_hide_and_boo_seek.cpp",
       "address": "0x02132f68",
       "size": "0x2c4",
       "binding": "STB_GLOBAL",
@@ -2876,7 +2876,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_teresa.cpp",
+      "symbol": ".p__sinit_hide_and_boo_seek.cpp",
       "address": "0x021335d8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -2885,13 +2885,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_teresa.cpp",
+      "symbol": "__sinit_hide_and_boo_seek.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_teresa.cpp",
+      "symbol": ".p__sinit_hide_and_boo_seek.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -3375,7 +3375,7 @@
       "source": "0x021335d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_teresa.cpp",
+      "symbol": "__sinit_hide_and_boo_seek.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02132f68"
@@ -4156,137 +4156,137 @@
     {
       "from": "@2426",
       "to": "pmf_dScMgTeresa_c_Boo_StateFound",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x27c loads 0x0213f8d4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFound at 0x0211f040). Re-keyed from @2455 to @2457 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2457 to @2463 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2463 to @2426 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateFound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x27c loads 0x0213f8d4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFound at 0x0211f040). Re-keyed from @2455 to @2457 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2457 to @2463 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2463 to @2426 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2418",
       "to": "pmf_dScMgTeresa_c_Boo_StateFly",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFly, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x264 loads 0x0213f8dc in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFly at 0x0211f554). Re-keyed from @2447 to @2449 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2449 to @2455 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2455 to @2418 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateFly, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x264 loads 0x0213f8dc in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFly at 0x0211f554). Re-keyed from @2447 to @2449 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2449 to @2455 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2455 to @2418 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2424",
       "to": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHiddenTimed, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x278 loads 0x0213f8e4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHiddenTimed at 0x0211f0d0). Re-keyed from @2453 to @2455 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2455 to @2461 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2461 to @2424 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateHiddenTimed, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x278 loads 0x0213f8e4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHiddenTimed at 0x0211f0d0). Re-keyed from @2453 to @2455 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2455 to @2461 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2461 to @2424 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2422",
       "to": "pmf_dScMgTeresa_c_Boo_StateHidden",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x270 loads 0x0213f8ec in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHidden at 0x0211f1a4). Re-keyed from @2451 to @2453 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2453 to @2459 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2459 to @2422 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x270 loads 0x0213f8ec in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHidden at 0x0211f1a4). Re-keyed from @2451 to @2453 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2453 to @2459 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2459 to @2422 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2452",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateExit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateExit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b4 loads 0x0213f8f4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateExit at 0x0211cef4). Re-keyed from @2481 to @2483 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2483 to @2489 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2489 to @2452 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateExit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2b4 loads 0x0213f8f4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateExit at 0x0211cef4). Re-keyed from @2481 to @2483 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2483 to @2489 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2489 to @2452 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2448",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2ac loads 0x0213f8fc in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyRight at 0x0211d0f8). Re-keyed from @2477 to @2479 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2479 to @2485 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2485 to @2448 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2ac loads 0x0213f8fc in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyRight at 0x0211d0f8). Re-keyed from @2477 to @2479 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2479 to @2485 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2485 to @2448 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2406",
       "to": "pmf_dScMgTeresa_c_Scene_StateInit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x248 loads 0x0213f904 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateInit at 0x021200cc). Re-keyed from @2435 to @2437 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2437 to @2443 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2443 to @2406 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Scene_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x248 loads 0x0213f904 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateInit at 0x021200cc). Re-keyed from @2435 to @2437 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2437 to @2443 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2443 to @2406 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2442",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateDropIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x29c loads 0x0213f90c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateDropIn at 0x0211d4e8). Re-keyed from @2471 to @2473 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2473 to @2479 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2479 to @2442 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateDropIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x29c loads 0x0213f90c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateDropIn at 0x0211d4e8). Re-keyed from @2471 to @2473 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2473 to @2479 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2479 to @2442 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2414",
       "to": "pmf_dScMgTeresa_c_Scene_StateResult",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x25c loads 0x0213f914 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateResult at 0x0211fd44). Re-keyed from @2443 to @2445 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2445 to @2451 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2451 to @2414 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Scene_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x25c loads 0x0213f914 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateResult at 0x0211fd44). Re-keyed from @2443 to @2445 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2445 to @2451 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2451 to @2414 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2446",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a8 loads 0x0213f91c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyLeft at 0x0211d224). Re-keyed from @2475 to @2477 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2477 to @2483 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2483 to @2446 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2a8 loads 0x0213f91c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyLeft at 0x0211d224). Re-keyed from @2475 to @2477 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2477 to @2483 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2483 to @2446 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2458",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateResult",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2c0 loads 0x0213f924 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateResult at 0x0211cd24). Re-keyed from @2487 to @2489 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2489 to @2495 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2495 to @2458 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2c0 loads 0x0213f924 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateResult at 0x0211cd24). Re-keyed from @2487 to @2489 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2489 to @2495 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2495 to @2458 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2408",
       "to": "pmf_dScMgTeresa_c_Scene_StateReveal",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x24c loads 0x0213f92c in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateReveal at 0x021200a8). Re-keyed from @2437 to @2439 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2439 to @2445 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2445 to @2408 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Scene_StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x24c loads 0x0213f92c in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateReveal at 0x021200a8). Re-keyed from @2437 to @2439 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2439 to @2445 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2445 to @2408 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2416",
       "to": "pmf_dScMgTeresa_c_Boo_StateAppear",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateAppear, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x260 loads 0x0213f934 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateAppear at 0x0211f5d4). Re-keyed from @2445 to @2447 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2447 to @2453 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2453 to @2416 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateAppear, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x260 loads 0x0213f934 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateAppear at 0x0211f5d4). Re-keyed from @2445 to @2447 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2447 to @2453 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2453 to @2416 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2428",
       "to": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x280 loads 0x0213f93c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeIn at 0x0211ee34). Re-keyed from @2457 to @2459 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2459 to @2465 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2465 to @2428 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateFadeIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x280 loads 0x0213f93c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeIn at 0x0211ee34). Re-keyed from @2457 to @2459 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2459 to @2465 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2465 to @2428 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2450",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateOffscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b0 loads 0x0213f944 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateOffscreen at 0x0211d018). Re-keyed from @2479 to @2481 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2481 to @2487 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2487 to @2450 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateOffscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2b0 loads 0x0213f944 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateOffscreen at 0x0211d018). Re-keyed from @2479 to @2481 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2481 to @2487 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2487 to @2450 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2420",
       "to": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x26c loads 0x0213f94c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeOut at 0x0211f224). Re-keyed from @2449 to @2451 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2451 to @2457 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2457 to @2420 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x26c loads 0x0213f94c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeOut at 0x0211f224). Re-keyed from @2449 to @2451 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2451 to @2457 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2457 to @2420 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2410",
       "to": "pmf_dScMgTeresa_c_Scene_StatePlay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x254 loads 0x0213f954 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StatePlay at 0x02120008). Re-keyed from @2439 to @2441 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2441 to @2447 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2447 to @2410 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Scene_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x254 loads 0x0213f954 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StatePlay at 0x02120008). Re-keyed from @2439 to @2441 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2441 to @2447 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2447 to @2410 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2444",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateHover",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateHover, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a4 loads 0x0213f95c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateHover at 0x0211d368). Re-keyed from @2473 to @2475 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2475 to @2481 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2481 to @2444 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateHover, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2a4 loads 0x0213f95c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateHover at 0x0211d368). Re-keyed from @2473 to @2475 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2475 to @2481 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2481 to @2444 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2412",
       "to": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateRoundEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x258 loads 0x0213f964 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateRoundEnd at 0x0211fe78). Re-keyed from @2441 to @2443 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2443 to @2449 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2449 to @2412 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Scene_StateRoundEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x258 loads 0x0213f964 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateRoundEnd at 0x0211fe78). Re-keyed from @2441 to @2443 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2443 to @2449 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2449 to @2412 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2430",
       "to": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x284 loads 0x0213f96c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeAway at 0x0211ebdc). Re-keyed from @2459 to @2461 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2461 to @2467 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2467 to @2430 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Boo_StateFadeAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x284 loads 0x0213f96c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeAway at 0x0211ebdc). Re-keyed from @2459 to @2461 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2461 to @2467 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2467 to @2430 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2440",
       "to": "pmf_dScMgTeresa_c_Reveal_StateFinish",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateFinish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x298 loads 0x0213f97c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateFinish at 0x0211d86c). Re-keyed from @2469 to @2471 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2471 to @2477 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2477 to @2440 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Reveal_StateFinish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x298 loads 0x0213f97c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateFinish at 0x0211d86c). Re-keyed from @2469 to @2471 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2471 to @2477 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2477 to @2440 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2438",
       "to": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateDipAndRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x290 loads 0x0213f984 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateDipAndRise at 0x0211d924). Re-keyed from @2467 to @2469 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2469 to @2475 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2475 to @2438 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Reveal_StateDipAndRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x290 loads 0x0213f984 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateDipAndRise at 0x0211d924). Re-keyed from @2467 to @2469 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2469 to @2475 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2475 to @2438 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2436",
       "to": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x294 loads 0x0213f98c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateAnimate at 0x0211dad0). Re-keyed from @2465 to @2467 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2467 to @2473 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2473 to @2436 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Reveal_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x294 loads 0x0213f98c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateAnimate at 0x0211dad0). Re-keyed from @2465 to @2467 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2467 to @2473 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2473 to @2436 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2434",
       "to": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateSlideIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x288 loads 0x0213f994 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateSlideIn at 0x0211db7c). Re-keyed from @2463 to @2465 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2465 to @2471 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2471 to @2434 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Reveal_StateSlideIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x288 loads 0x0213f994 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateSlideIn at 0x0211db7c). Re-keyed from @2463 to @2465 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2465 to @2471 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2471 to @2434 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2432",
       "to": "pmf_dScMgTeresa_c_Reveal_StateStart",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x274 loads 0x0213f99c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateStart at 0x0211dce0). Re-keyed from @2461 to @2463 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2463 to @2469 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2469 to @2432 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::Reveal_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x274 loads 0x0213f99c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateStart at 0x0211dce0). Re-keyed from @2461 to @2463 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2463 to @2469 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2469 to @2432 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2456",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateGone",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateGone, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2bc loads 0x0213f9a4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateGone at 0x0211ce90). Re-keyed from @2485 to @2487 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2487 to @2493 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2493 to @2456 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateGone, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2bc loads 0x0213f9a4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateGone at 0x0211ce90). Re-keyed from @2485 to @2487 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2487 to @2493 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2493 to @2456 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2454",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b8 loads 0x0213f9ac in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateRemove at 0x0211ce94). Re-keyed from @2483 to @2485 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2485 to @2491 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2491 to @2454 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_hide_and_boo_seek.cpp assigns &dScMgTeresa_c::BigBoo_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_hide_and_boo_seek.cpp+0x2b8 loads 0x0213f9ac in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateRemove at 0x0211ce94). Re-keyed from @2483 to @2485 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2485 to @2491 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2491 to @2454 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

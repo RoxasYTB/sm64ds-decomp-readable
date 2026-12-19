@@ -1,8 +1,8 @@
 {
   "id": "ov062/daRFlag_c",
   "module": "ov062",
-  "source": "src/game/actors/d_a_r_flag.cpp",
-  "promoted_source": "src/game/actors/d_a_r_flag.cpp",
+  "source": "src/game/actors/npc/koopa_race_flag.cpp",
+  "promoted_source": "src/game/actors/npc/koopa_race_flag.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -397,7 +397,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_r_flag.cpp",
+      "symbol": "__sinit_koopa_race_flag.cpp",
       "address": "0x0211d690",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -406,7 +406,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_r_flag.cpp",
+      "symbol": ".p__sinit_koopa_race_flag.cpp",
       "address": "0x0211d8d8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -431,7 +431,7 @@
       "source": "0x0211d8d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_r_flag.cpp",
+      "symbol": "__sinit_koopa_race_flag.cpp",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d690"
@@ -539,13 +539,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_r_flag.cpp",
+      "symbol": "__sinit_koopa_race_flag.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_r_flag.cpp",
+      "symbol": ".p__sinit_koopa_race_flag.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

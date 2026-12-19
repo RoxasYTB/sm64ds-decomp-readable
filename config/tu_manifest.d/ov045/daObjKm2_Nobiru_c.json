@@ -1,8 +1,8 @@
 {
   "id": "ov045/daObjKm2_Nobiru_c",
   "module": "ov045",
-  "source": "src/game/actors/d_a_obj_km2_nobiru.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_km2_nobiru.cpp",
+  "source": "src/game/actors/platform/fire_sea_extending_platform.cpp",
+  "promoted_source": "src/game/actors/platform/fire_sea_extending_platform.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x2111840..0x2111ad4, 9 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjKm2_Nobiru_c",
     "module sinit corroboration: 6 sinit(s) / 6 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "fold-lane-c-0929: loose src/d_a_obj_km2_nobiru.c (daObjKm2_Nobiru_c_classInit, 0x02111ad4..0x02111b14) sits immediately after this TU's InitResources with no gap before the next class's TU (src/game/actors/d_a_obj_km2_ukishima.cpp at 0x02111b14); folded in as `return new daObjKm2_Nobiru_c();` -- daObjKm2_Nobiru_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(808) + dActor_c::dActor_c() + vtable store + dExtSimpleModel_c/dBgW_KcMbgSclY sub-object construction sequence byte-for-byte."
+    "fold-lane-c-0929: loose src/d_a_obj_km2_nobiru.c (daObjKm2_Nobiru_c_classInit, 0x02111ad4..0x02111b14) sits immediately after this TU's InitResources with no gap before the next class's TU (src/game/actors/platform/fire_sea_floating_floor.cpp at 0x02111b14); folded in as `return new daObjKm2_Nobiru_c();` -- daObjKm2_Nobiru_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(808) + dActor_c::dActor_c() + vtable store + dExtSimpleModel_c/dBgW_KcMbgSclY sub-object construction sequence byte-for-byte."
   ],
   "sections": [
     {
@@ -422,7 +422,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_km2_nobiru.cpp",
+      "symbol": "__sinit_fire_sea_extending_platform.cpp",
       "address": "0x02112280",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -431,7 +431,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_km2_nobiru.cpp",
+      "symbol": ".p__sinit_fire_sea_extending_platform.cpp",
       "address": "0x02112434",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -444,7 +444,7 @@
       "source": "0x02112434",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_km2_nobiru.cpp",
+      "symbol": "__sinit_fire_sea_extending_platform.cpp",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02112280"
@@ -552,13 +552,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_km2_nobiru.cpp",
+      "symbol": "__sinit_fire_sea_extending_platform.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_km2_nobiru.cpp",
+      "symbol": ".p__sinit_fire_sea_extending_platform.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

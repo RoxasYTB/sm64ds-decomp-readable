@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Thread",
   "module": "arm9",
-  "source": "src/engine/os/OS_Thread.c",
-  "promoted_source": "src/engine/os/OS_Thread.c",
+  "source": "src/lib/nitro/os/os_threads.c",
+  "promoted_source": "src/lib/nitro/os/os_threads.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

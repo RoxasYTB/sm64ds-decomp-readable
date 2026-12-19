@@ -1,8 +1,8 @@
 {
   "id": "arm9/WM_Standard",
   "module": "arm9",
-  "source": "src/engine/wm/WM_Standard.c",
-  "promoted_source": "src/engine/wm/WM_Standard.c",
+  "source": "src/lib/nitro/wm/wm_connection.c",
+  "promoted_source": "src/lib/nitro/wm/wm_connection.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -10,7 +10,7 @@
     "Order: mwccarm emits the bodies in reverse. The SDK file's order (WM_Enable, WM_Disable, WM_PowerOn, WM_PowerOff, WM_Initialize, WM_Reset, WM_End, WM_SetParentParameter, WmCheckParentParameter, WM_StartParent, WM_StartScan, WM_StartConnect, WM_Disconnect, with the uncalled WM_EndParent, WM_StartScanEx, WM_EndScan and WM_DisconnectChildren absent) is the ROM's order reversed, as in pret's pokediamond WM_standard.s.",
     "WmCheckParentParameter is static, as in the SDK; it is not inlined into its one caller.",
     "No data: no function owns .rodata, .data or .bss.",
-    "BOTTOM EDGE: the wm_sync.c run (src/engine/wm/WM_Sync.c) ends at 0x02061d30 with WM_SetIndCallback. TOP EDGE: the wm_mp.c run (src/engine/wm/WM_Mp.c) starts at 0x020623ec."
+    "BOTTOM EDGE: the wm_sync.c run (src/lib/nitro/wm/wm_sync_requests.c) ends at 0x02061d30 with WM_SetIndCallback. TOP EDGE: the wm_mp.c run (src/lib/nitro/wm/wm_multiplay.c) starts at 0x020623ec."
   ],
   "sections": [
     {
@@ -118,7 +118,7 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output: tu_map does not segment arm9.",
-    "Built as C, like the SDK. The prototypes are declared in include/nitro/wm/wm_api.h; WMBssDesc, WMParentParam and WMScanParam are in include/nitro/wm/wm.h."
+    "Built as C, like the SDK. The prototypes are declared in include/nitro/wm/wm_functions.h; WMBssDesc, WMParentParam and WMScanParam are in include/nitro/wm/wm_types.h."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

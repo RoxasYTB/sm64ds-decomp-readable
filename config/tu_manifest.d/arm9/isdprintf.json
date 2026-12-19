@@ -1,8 +1,8 @@
 {
   "id": "arm9/isdprintf",
   "module": "arm9",
-  "source": "src/engine/isd/isdprintf.c",
-  "promoted_source": "src/engine/isd/isdprintf.c",
+  "source": "src/lib/nitro/isd/isd_formatted_print.c",
+  "promoted_source": "src/lib/nitro/isd/isd_formatted_print.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

@@ -8,7 +8,7 @@
   "completion": "partial; independent acceptance pending",
   "scope": {
     "module": "ov003",
-    "source": "src/game/stages/d_s_title.cpp",
+    "source": "src/game/scene/title_scene.cpp",
     "rodata": [
       "0x020b117c",
       "0x020b132c"
@@ -3434,8 +3434,8 @@
     }
   ],
   "source_input_sha256": {
-    "src/game/stages/d_s_title.cpp": "dbe48564f30822f89040cecfa88cf26995eab8d6d3fe7f75d3fc13f15588c7e2",
-    "include/dScTitle_c.h": "78a096d910b47d3c4a10e86f747e29944cbacccbcfa29d6ece87f8a5d4653682",
+    "src/game/scene/title_scene.cpp": "dbe48564f30822f89040cecfa88cf26995eab8d6d3fe7f75d3fc13f15588c7e2",
+    "include/game/scene/title_scene.h": "78a096d910b47d3c4a10e86f747e29944cbacccbcfa29d6ece87f8a5d4653682",
     "config/tu_manifest.d/ov003/dScTitle_c.json": "9c68c907bb11e0907d8cb0cb75edd821f844c69c1b7a591f38598e12d45d6732",
     "config/arm9/overlays/ov003/symbols.txt": "eb36b06a43324480375dd48e7c6fe678501dbbedf70d03baa930e5ee9d25876d",
     "config/arm9/overlays/ov003/delinks.txt": "3c330839a92066ae861a1c6996b183d559f599e3c58efd72171933395f4790f0"
@@ -3478,14 +3478,14 @@
         "commit": "88e9c4389f880a5545903dda9f60fc58c39b608a",
         "kind": "current-readable-methods-PR3955",
         "paths": [
-          "src/game/stages/d_s_title.cpp"
+          "src/game/scene/title_scene.cpp"
         ]
       },
       {
         "commit": "7268d28db7515fd30509c1f261b532407dd297d1",
         "kind": "preserved-PR3937-incomplete-data-candidate",
         "paths": [
-          "src/game/stages/d_s_title.cpp"
+          "src/game/scene/title_scene.cpp"
         ]
       }
     ],
@@ -3496,7 +3496,7 @@
       "id": "title-helper-ownership-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/stages/d_s_title.cpp: func_ov003_020ad6ec",
+      "location": "src/game/scene/title_scene.cpp: func_ov003_020ad6ec",
       "summary": "Original free/member ownership of the scrolling helper remains unproven.",
       "reason": "Its unused receiver argument and calls from this class are retained exactly; naming and ownership recovery are separate from the data slice.",
       "issue": "#4052",
@@ -3506,7 +3506,7 @@
       "id": "title-oam-call-abi-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/stages/d_s_title.cpp: OAM declaration and Render",
+      "location": "src/game/scene/title_scene.cpp: OAM declaration and Render",
       "summary": "Legacy OAM call-site ABI passes a stack-slot pointer unlike the canonical no-argument method.",
       "reason": "Existing declaration/comment and generated call sequence are preserved; no shared-header contract is changed.",
       "issue": "#4052",
@@ -3516,7 +3516,7 @@
       "id": "title-gx-g2-contract-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/stages/d_s_title.cpp: GX namespace and G2 binding",
+      "location": "src/game/scene/title_scene.cpp: GX namespace and G2 binding",
       "summary": "GX shadow declarations and the mangled G2 binding remain local reconstruction debt.",
       "reason": "Current shared decl_common.h declares a G2 variable and remains reserved by another task. This slice adds no replacement namespace or conflicting declaration.",
       "issue": "#4052",
@@ -3526,7 +3526,7 @@
       "id": "title-render-layout-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/stages/d_s_title.cpp: Render and InitResources",
+      "location": "src/game/scene/title_scene.cpp: Render and InitResources",
       "summary": "Hardware, BG/OAM and global-buffer accesses still use inherited raw views.",
       "reason": "The data slice preserves all existing function bytes and canonical destinations; broader renderer reconstruction requires its own ownership/proof.",
       "issue": "#4052",
@@ -3536,7 +3536,7 @@
       "id": "title-repeat-delay-name-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "include/dScTitle_c.h: unk_050",
+      "location": "include/game/scene/title_scene.h: unk_050",
       "summary": "The observed repeat-delay counter retains its existing provisional field name.",
       "reason": "Header is unchanged and reserved for review as a dependency; no claim that all class fields are fully named.",
       "issue": "#4052",
@@ -3546,7 +3546,7 @@
       "id": "title-character-read-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/stages/d_s_title.cpp: func_ov003_020adcbc",
+      "location": "src/game/scene/title_scene.cpp: func_ov003_020adcbc",
       "summary": "The print helper retains a volatile signed-character read view over ordinary string-literal pointers.",
       "reason": "Private controlled probe removing only this read volatility emits316 bytes instead of retail320; the existing320-byte reader remains exact. Original source spelling and reason for volatility are unproven.",
       "issue": "#4052",
@@ -3556,7 +3556,7 @@
       "id": "title-startup-provenance-001",
       "kind": "provenance",
       "disposition": "fixed",
-      "location": "src/game/stages/d_s_title.cpp: introductory comment",
+      "location": "src/game/scene/title_scene.cpp: introductory comment",
       "summary": "Removed the inherited assertion that the game boots into this screen.",
       "reason": "The observed bodies prove a title/level-selection grid, not normal retail startup flow. The new description explicitly limits its claim to those consumers."
     }

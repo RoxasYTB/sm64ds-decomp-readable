@@ -9,7 +9,7 @@ authorized by this handoff.
 ## Source and storage
 
 This change assigns the complete ov096 data interval
-`0x02137920, 0x02137a54)` to `src/game/actors/d_a_sanbo.cpp`. It contains 307
+`0x02137920, 0x02137a54)` to `src/game/actors/enemy/pokey.cpp`. It contains 307
 bytes of native objects and one natural alignment byte. The existing code,
 392-byte static initializer, constructor slot and 136-byte BSS range remain
 source-owned. This is an evidenced reconstruction assignment; it does not prove

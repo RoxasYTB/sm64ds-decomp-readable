@@ -1,8 +1,8 @@
 {
   "id": "arm9/CTRDG_Common",
   "module": "arm9",
-  "source": "src/engine/ctrdg/CTRDG_Common.c",
-  "promoted_source": "src/engine/ctrdg/CTRDG_Common.c",
+  "source": "src/lib/nitro/ctrdg/cartridge_core.c",
+  "promoted_source": "src/lib/nitro/ctrdg/cartridge_core.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

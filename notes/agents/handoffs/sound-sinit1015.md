@@ -12,7 +12,7 @@ No merge is performed or claimed.
 ## Result
 
 The fifteen PMF dispatch tables are ordinary C++ definitions in
-`src/minigames/d_s_mg_sound.cpp`. The compiler generates the original static
+`src/minigame/boom_box.cpp`. The compiler generates the original static
 initializer from them; the handwritten C initializer `__sinit_ov006_02132970.c` is retired.
 Five note handlers, thirteen pop-update handlers, and thirteen three-phase pop
 arrays account for all 57 copied records. The owned tables and all 57 descriptor
@@ -23,7 +23,7 @@ member-pointer descriptor emission/data ownership remains a separate continuatio
 | Section | Half-open ov006 range | Ownership |
 | --- | --- | --- |
 | .text | 0x02119904..0x0211cbd0 | Existing 82 functions |
-| .init | 0x02132970..0x02132f68 | Generated __sinit_d_s_mg_sound.cpp, 1528 bytes |
+| .init | 0x02132970..0x02132f68 | Generated __sinit_boom_box.cpp, 1528 bytes |
 | .ctor | 0x021335d4..0x021335d8 | Pointer to that initializer |
 | .bss | 0x02142cc0..0x02142e88 | Fifteen dispatch tables, 456 bytes |
 

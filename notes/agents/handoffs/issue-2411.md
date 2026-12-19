@@ -77,7 +77,7 @@ proof. The documentation corrections in this revision do not resolve them.
   evidence commit. Scout facts are in this commit at
   `notes/data/class-facts/OneUpMushroom.json` (file named for the old queue
   row; its `class` field is `da1up_c`). Required artifacts present:
-  `src/game/actors/d_a_1up.cpp`, `include/da1up_c.h`,
+  `src/game/actors/item/extra_life_mushroom.cpp`, `include/game/actors/item/extra_life_mushroom.h`,
   [config/tu_manifest.d/ov002/da1up_c.json](../../../config/tu_manifest.d/ov002/da1up_c.json).
 - Next action, responsible role and blockers: verifier claims the `verify`
   stage on this exact commit and re-runs the proof below in its own worktree.
@@ -118,7 +118,7 @@ proof. The documentation corrections in this revision do not resolve them.
   change edits. The overlap is nonetheless positional rather than semantic, and
   that is the claim to carry forward: #2435's [ov002](../../../config/arm9/overlays/ov002/symbols.txt) edits begin at `0x020b5734`
   while this change spans `0x020aee40..0x020b0530`, so the two diffs share zero
-  changed lines and both files auto-merged. `include/decl_common.h` is the same
+  changed lines and both files auto-merged. `include/game/game_decls.h` is the same
   story -- main's hunks land at lines 514, 701, 749, 773, 1561, 2811 and 2898
   while this change's single hunk removes the `_ZTV13OneUpMushroom` declaration
   at line 507, the nearest being seven lines clear, and git merged them with no
@@ -126,7 +126,7 @@ proof. The documentation corrections in this revision do not resolve them.
   a current base containing `abda09fdd` -- an integration-lane merge with its
   own gate run, not a rebase this task should perform.
 - Source placement (raised as blocking by the first verification, overturned):
-  the TU stays at `src/game/actors/d_a_1up.cpp`. The measurement behind that ruling,
+  the TU stays at `src/game/actors/item/extra_life_mushroom.cpp`. The measurement behind that ruling,
   made by the domain coordinator and posted on
   #2426, is that all 18 most
   recently landed promoted TUs on main sit at `src/game/<dir>/<file>.cpp`, with
@@ -134,7 +134,7 @@ proof. The documentation corrections in this revision do not resolve them.
   PR #2270; that
   `tools/srcpath.py`, the resolver this workflow designates, returns the flat
   path for this class (re-checked **[rev b]**:
-  `python tools/srcpath.py _ZN7da1up_c6RenderEv` -> `src/game/actors/d_a_1up.cpp`);
+  `python tools/srcpath.py _ZN7da1up_c6RenderEv` -> `src/game/actors/item/extra_life_mushroom.cpp`);
   and that no gate rejects `src/game/actors/`. The forward convention for new class
   TUs -- flat versus a nested `src/game/actors/` stem such as `d_a_1up` -- is
   being decided on issue #2426 and is not this task's to settle. A later
@@ -175,7 +175,7 @@ proof. The documentation corrections in this revision do not resolve them.
 
 - Class/TU/symbol and module-qualified ROM scope: `da1up_c`, [ov002](../../../config/arm9/overlays/ov002/symbols.txt), the
   contiguous `.text` run [ov002](../../../config/arm9/overlays/ov002/symbols.txt):[0x020aee40,0x020b0530) (36 functions, ROM
-  ordinals 0..35) promoted into `src/game/actors/d_a_1up.cpp`. The two factories
+  ordinals 0..35) promoted into `src/game/actors/item/extra_life_mushroom.cpp`. The two factories
   [ov002](../../../config/arm9/overlays/ov002/symbols.txt):[0x020b0530,0x020b05d0) now live in that same cpp with the rest of
   the class; only their vtable reference moved to the ROM name.
   Data of this class (`_ZTV7da1up_c` 0x021083c8, `_ZTI7da1up_c` 0x0210837c,
@@ -183,18 +183,18 @@ proof. The documentation corrections in this revision do not resolve them.
   0x02108300..0x02108370 and the bss dispatch array at 0x0210dc00) remains owned
   by the existing shards; the TU claims `.text` only.
 - Reserved source/header/config surfaces actually touched:
-  `src/game/actors/d_a_1up.cpp` (new), `include/da1up_c.h` (new; replaces the coined
+  `src/game/actors/item/extra_life_mushroom.cpp` (new), `include/game/actors/item/extra_life_mushroom.h` (new; replaces the coined
   header OneUpMushroom.h, deleted), [config/tu_manifest.d/ov002/da1up_c.json](../../../config/tu_manifest.d/ov002/da1up_c.json) (new; replaces the coined manifest,
   [config/arm9/overlays/ov002/delinks.txt](../../../config/arm9/overlays/ov002/delinks.txt),
   [config/arm9/overlays/ov002/symbols.txt](../../../config/arm9/overlays/ov002/symbols.txt) (nine mangled members renamed at their
   unchanged addresses and sizes; the coined `_ZTV13OneUpMushroom` alias row at
-  0x021083c8 dropped, leaving `_ZTV7da1up_c` there), `include/daTBasket_c.h`
+  0x021083c8 dropped, leaving `_ZTV7da1up_c` there), `include/game/actors/object/boo_cage.h`
   (comment-only: the sibling's prose named OneUpMushroom).
   Not reserved, inherited unchanged from the accepted input and NOT reconciled
   here: `attribution.json`, `symbols/actor_renames.tsv`,
   `config/converted-baseline.json`, `config/converted-backslide-exceptions.jsonl`,
   `config/match_attempts.jsonl`, `config/match_provenance.jsonl`,
-  `include/decl_common.h` (one stale `extern int _ZTV13OneUpMushroom[];` removed).
+  `include/game/game_decls.h` (one stale `extern int _ZTV13OneUpMushroom[];` removed).
   Session `prod-2411-0907` added only this handoff document; sessions
   `prod-2411b-0907` and `prod-2411c-0907` (this revision) each edited only this
   handoff document.
@@ -215,7 +215,7 @@ proof. The documentation corrections in this revision do not resolve them.
   ShadowModel from both factories and the destructor agreeing; tail fields
   0x378..0x394 from displacement census (base register not proven to be `this`).
 - Hypothesized names/filenames, explicitly not recovered facts: every field
-  name in `include/da1up_c.h`; the `da1up_c_classInit_*` and `g_profile_*`
+  name in `include/game/actors/item/extra_life_mushroom.h`; the `da1up_c_classInit_*` and `g_profile_*`
   spellings (the KINOKO ids are ROM strings, the affixes are later EAD lineage);
   no original filename claimed. The 27 `func_ov002_*` names are address-derived,
   not names.
@@ -223,7 +223,7 @@ proof. The documentation corrections in this revision do not resolve them.
   input's file header, re-proved here by `tubuild verify`): `#pragma
   defer_codegen off` with ROM-ascending source order is load-bearing; the
   destructor is out of line and declared first so this TU owns the key function
-  and emits D1, D0 then a dead-stripped D2; `include/decl_common.h` cannot be
+  and emits D1, D0 then a dead-stripped D2; `include/game/game_decls.h` cannot be
   included (four of its declarations contradict byte-matched definitions);
   ordinal 3 must stay `void` (an `int` return costs four of five words);
   `_ZN8dActor_c12ReflectAngleE5Fix12IiES1_s` keeps by-value Fix12 spelled as
@@ -275,7 +275,7 @@ proof. The documentation corrections in this revision do not resolve them.
   regex-dependent and only its order of magnitude should be relied on -- plus
   **33** block-scope mangled `extern` declarations (an earlier revision said 32;
   counting indented `extern` lines naming a `_Z` symbol in
-  `src/game/actors/d_a_1up.cpp` gives 33 declarations of only **16 distinct**
+  `src/game/actors/item/extra_life_mushroom.cpp` gives 33 declarations of only **16 distinct**
   symbols -- `_ZN5Sound9PlayBank3EjRK7Vector3` is redeclared 7 times and
   `_ZN8dActor_c15IsPlayerInRangeEi` 5, each local block spelling its own
   parameter types, which is itself part of the remaining cleanup)
@@ -295,7 +295,7 @@ proof. The documentation corrections in this revision do not resolve them.
   array and profiles are not owned by the TU.
 - Attribution preserved through each move/rename: **partially, and the exact
   gap is measured below.** `attribution.json` carries
-  `src/game/actors/d_a_1up.cpp#<symbol>` overrides for **26 of the 36** folded
+  `src/game/actors/item/extra_life_mushroom.cpp#<symbol>` overrides for **26 of the 36** folded
   shards (commit `bc83b2fd` on the input branch) -- 33 rows on that path in
   all, because the 7 renamed members that have rows each carry one under both
   the old `OneUpMushroom` and the new `da1up_c` mangled spelling (7x2 = 14),
@@ -306,8 +306,8 @@ proof. The documentation corrections in this revision do not resolve them.
   26 consolidated with credit intact, 0 changed, 0 lost` -- the 26 with rows.
   The remaining **10** symbols have no `#symbol` override row. For the private
   validator, which resolves on the HEAD path, they miss
-  `overrides[src/game/actors/d_a_1up.cpp#<sym>]`, miss the bare TU path, and land on
-  `the old credit check[src/game/actors/d_a_1up.cpp]` -- a path created by this fold --
+  `overrides[src/game/actors/item/extra_life_mushroom.cpp#<sym>]`, miss the bare TU path, and land on
+  `the old credit check[src/game/actors/item/extra_life_mushroom.cpp]` -- a path created by this fold --
   so it credits them to the TU's adder (`andrewboudreau`). They are
   `_ZN7da1up_cD0Ev`, `_ZN7da1up_c8BehaviorEv`,
   [func_ov002_020aeee4](../../../src/game/actors/d_a_1up.cpp), [func_ov002_020aefa4](../../../src/game/actors/d_a_1up.cpp), [func_ov002_020aefb8](../../../src/game/actors/d_a_1up.cpp),
@@ -349,7 +349,7 @@ proof. The documentation corrections in this revision do not resolve them.
   this session; see the `the old credit check` entry under Proof for the exit
   codes.
 
-  | # | Ordinal | Address | Override key(s) to add on [src/game/actors/d_a_1up.cpp](../../../src/game/actors/d_a_1up.cpp) | Value | Where the base credit comes from |
+  | # | Ordinal | Address | Override key(s) to add on [src/game/actors/item/extra_life_mushroom.cpp](../../../src/game/actors/d_a_1up.cpp) | Value | Where the base credit comes from |
   |---|---|---|---|---|---|
   | 1 | 1 | 0x020aee88 | `#_ZN7da1up_cD0Ev` **and** `#_ZN13OneUpMushroomD0Ev` | `original-decomp` | an `attribution.json` **bare-path** override keyed on the deleted shard `_ZN13OneUpMushroomD0Ev.cpp`; drop that row |
   | 2 | 3 | 0x020aefa4 | `#func_ov002_020aefa4` | `ruspecial` | an `attribution.json` **bare-path** override keyed on the deleted shard `func_ov002_020aefa4.c`; drop that row |
@@ -427,8 +427,8 @@ worktree's ignored `build/`; they are not committed.
   `python tools/prepush_linkcheck.py --range origin/main..HEAD` -> exit 0;
   `3 changed header(s) fan out to 928 source file(s)`; `927 checked - 629
   verified, 298 warning(s), 0 blocking`, 1 NONMATCHING draft skipped. The five
-  `daTBasket_c` consumers of `include/daTBasket_c.h` are VERIFIED. Coverage
-  limit: this tool keys a file by its stem, so `src/game/actors/d_a_1up.cpp` and the
+  `daTBasket_c` consumers of `include/game/actors/object/boo_cage.h` are VERIFIED. Coverage
+  limit: this tool keys a file by its stem, so `src/game/actors/item/extra_life_mushroom.cpp` and the
   two factory files report `NO-SYM` (a warning, not a verdict) like every other
   promoted TU and `d_a_*` factory in the tree; the three BLIND rows are the
   same `RollingIronBall`, `daObjMarioCap_c` and `dScDSMT_c` shards the private
@@ -438,7 +438,7 @@ worktree's ignored `build/`; they are not committed.
 - Per-symbol link verification, which is what closes that `NO-SYM` gap
   **[verifier]**: `python tools/linkcheck.py --module ov002 --name <sym>
   --addr <a> --size <s> --c <file>` driven once for each of the 36 TU functions
-  against `src/game/actors/d_a_1up.cpp` and once for each of the two factories
+  against `src/game/actors/item/extra_life_mushroom.cpp` and once for each of the two factories
   now also in that cpp -> exit 0,
   **38/38 VERIFIED, 0 BLIND, 0 diffs**: every relocation slot in all 38 symbols
   links to bytes identical to the cartridge. Same tool `prepush_linkcheck`
@@ -453,7 +453,7 @@ worktree's ignored `build/`; they are not committed.
   type/addend), `emission order: all 36 function(s) in the expected
   ROM-ascending section order`, reloc-destinations clean ->
   `TEXT-VERIFIED`. Log `build/tubuild-verify.log`.
-  `python tools/romdata_check.py --files src/game/actors/d_a_1up.cpp --json
+  `python tools/romdata_check.py --files src/game/actors/item/extra_life_mushroom.cpp --json
   build/romdata-da1up.json` -> exit 0: 11 data symbols emitted, `VERIFIED 6
   (180 bytes equal to the cartridge)`, `PARTIAL 5 (44 bytes equal, coverage
   short of the ROM's extent)`, `DIFFERS 0`, `UNNAMED 0`. The six VERIFIED are
@@ -463,7 +463,7 @@ worktree's ignored `build/`; they are not committed.
   emitted names are the manifest's `compiler_only_output` list). Nothing
   differs from the cartridge.
   `python tools/tubuild.py linkcheck ov002/da1up_c` -> **exit 1, REFUSED** at
-  step `[4/8]` before any byte comparison: `FAIL src/game/actors/d_a_1up.cpp:
+  step `[4/8]` before any byte comparison: `FAIL src/game/actors/item/extra_life_mushroom.cpp:
   isolate: intact TU preparation refused: ov002/da1up_c: intact production
   requires one .text claim and at least one non-text claim`. Re-run and
   reproduced verbatim **[rev b]** at this tree. This is a tool-shape
@@ -488,11 +488,11 @@ worktree's ignored `build/`; they are not committed.
   38/38 by-symbol link verification above. Logs
   `build/tubuild-linkcheck.log` and `build/tubuild-linkcheck-rerun.log`.
 - Shared-header consumer expansion: `python tools/affected_src.py
-  include/da1up_c.h` -> `src/game/actors/d_a_1up.cpp` only; `include/daTBasket_c.h`
+  include/game/actors/item/extra_life_mushroom.h` -> `src/game/actors/item/extra_life_mushroom.cpp` only; `include/game/actors/object/boo_cage.h`
   -> five daTBasket_c shards (the edit is comment-only); both headers pass
-  `python tools/check_header_offsets.py include/da1up_c.h include/daTBasket_c.h`
+  `python tools/check_header_offsets.py include/game/actors/item/extra_life_mushroom.h include/game/actors/object/boo_cage.h`
   -> exit 0 (13 and 7 commented fields, 0 mismatched, spans 0x398 / 0x380).
-  The consumers are covered by the range link check above. `include/decl_common.h`
+  The consumers are covered by the range link check above. `include/game/game_decls.h`
   loses one dead extern; its consumers are covered by the full build.
 - Static gates (each exit 0 unless
   stated): `tools/check_dead_references.py` (no new dead references, no broken links);

@@ -6,7 +6,7 @@
 into a single `.cpp`, compiled once with the pinned toolchain, and compared
 function-by-function against the ROM.
 
-**What it is not:** a build change. `src/game/actors/d_a_obj_km2_ami_bou.cpp` is not enrolled,
+**What it is not:** a build change. `src/game/actors/platform/fire_sea_pole_lift.cpp` is not enrolled,
 `config/**/delinks.txt` is untouched, and the seven one-function sources under
 `src/` remain the sole enrolled owners of `0x0211150c..0x02111840`. No
 `rombuild.py`, no `eligible.py`, no link.
@@ -47,7 +47,7 @@ Before and after, the seven untouched legacy files were re-verified with
 an environment artefact. They are listed here **by symbol**: each was a
 one-function source under `src/`, and the promotion this note describes has since
 folded all seven into
-[src/game/actors/d_a_obj_km2_ami_bou.cpp](../src/game/actors/d_a_obj_km2_ami_bou.cpp),
+[src/game/actors/platform/fire_sea_pole_lift.cpp](../src/game/actors/d_a_obj_km2_ami_bou.cpp),
 so the per-function paths the run printed no longer exist in the tree.
 
 ```python
@@ -68,7 +68,7 @@ OK    daObjKm2_Ami_Bou_c_Spawn                          2004/b56
 | --- | --- |
 | Candidate | [ov045](../config/arm9/overlays/ov045/symbols.txt) / `daObjKm2_Ami_Bou_c`, RTTI name `daObjKm2_Ami_Bou_c` |
 | Span | `.text` `0x0211150c`–`0x02111840`, 7 functions |
-| Shadow source | `src/game/actors/d_a_obj_km2_ami_bou.cpp` (`//cpp`, so C++) |
+| Shadow source | `src/game/actors/platform/fire_sea_pole_lift.cpp` (`//cpp`, so C++) |
 | Compiler | `tools/mwccarm/2004/b56/mwccarm.exe` — `rombuild.VERSION`, and `config/rombuild-versions.txt` carries no override for any of the seven stems, so this is the pin for all of them |
 | Flags | `rombuild.CFLAGS` with `-lang c99` → `-lang c++`, exactly what `build_pin.flags_for` returns for a `//cpp` file:<br>`-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off -i include` |
 | Object | `build/tu/ov045-daObjKm2_Ami_Bou_c/daObjKm2_Ami_Bou_c.o` (gitignored) |
@@ -128,7 +128,7 @@ Strict reversal. Confirmed.
 
 ### The real TU
 
-`src/game/actors/d_a_obj_km2_ami_bou.cpp` is therefore written **bottom-to-top against the ROM**
+`src/game/actors/platform/fire_sea_pole_lift.cpp` is therefore written **bottom-to-top against the ROM**
 — `daObjKm2_Ami_Bou_c_Spawn` first in the file, `~daObjKm2_Ami_Bou_c` last. The emitted `.text` order
 is:
 
@@ -449,7 +449,7 @@ committed state and still `complete` in [arm9/overlays/ov045/delinks.txt](../con
 
 | Path | |
 | --- | --- |
-| [src/game/actors/d_a_obj_km2_ami_bou.cpp](../src/game/actors/d_a_obj_km2_ami_bou.cpp) | new — the shadow TU, not enrolled |
+| [src/game/actors/platform/fire_sea_pole_lift.cpp](../src/game/actors/d_a_obj_km2_ami_bou.cpp) | new — the shadow TU, not enrolled |
 | [config/tu_manifest.d/](../config/tu_manifest.d/) | new — one entry, [ov045](../config/arm9/overlays/ov045/symbols.txt)/`daObjKm2_Ami_Bou_c`, status `text-verified` |
 | [notes/tu-reconstruction-pilot-report.md](../notes/tu-reconstruction-pilot-report.md) | new — this file |
 

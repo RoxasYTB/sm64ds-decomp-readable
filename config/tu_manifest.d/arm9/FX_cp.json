@@ -1,8 +1,8 @@
 {
   "id": "arm9/FX_cp",
   "module": "arm9",
-  "source": "src/engine/fx/FX_cp.c",
-  "promoted_source": "src/engine/fx/FX_cp.c",
+  "source": "src/lib/nitro/fx/fx_coprocessor.c",
+  "promoted_source": "src/lib/nitro/fx/fx_coprocessor.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -118,7 +118,7 @@
     "The file is NitroSDK libraries/fx/src/fx_cp.c. The historical cstd name predates the NitroSDK identification; no vtable, RTTI, static initialiser or emitted data is involved.",
     "mwccarm emits .text in reverse source order here, so the file runs from the highest address (FX_Div) down to the lowest (mod); each earlier definition is the declaration its callers need, with the remaining callees forward-declared at the top.",
     "The two Fix12-taking routines (fdiv_async, reciprocal_async) keep the shards' extern \"C\" spelling under their identical identifiers: in C they define the mangled identifier verbatim, and the mangled symbol comes out identical in the C++ TU.",
-    "VEC_Distance was later repartitioned into src/engine/fx/FX_vec.c: it is the last live function of NitroSDK fx_vec.c, not part of FX_cp.c."
+    "VEC_Distance was later repartitioned into src/lib/nitro/fx/fx_vector.c: it is the last live function of NitroSDK fx_vec.c, not part of FX_cp.c."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

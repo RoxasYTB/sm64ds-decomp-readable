@@ -1,7 +1,7 @@
 {
   "id": "arm9/dBgCh_Gnd",
   "module": "arm9",
-  "source": "src/engine/collision/d_bg_ch_gnd.cpp",
+  "source": "src/engine/collision/terrain_query_ground.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -517,5 +517,5 @@
       "linkerOutput": null
     }
   },
-  "promoted_source": "src/engine/collision/d_bg_ch_gnd.cpp"
+  "promoted_source": "src/engine/collision/terrain_query_ground.cpp"
 }

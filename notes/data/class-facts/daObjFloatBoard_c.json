@@ -55,7 +55,7 @@
       "address": "0x020b5a70",
       "name": "~daObjFloatBoard_c (D1)",
       "size": "0x44",
-      "note": "body defined INLINE in include/daObjFloatBoard_c.h; the leaves inline this vptr store rather than calling it, which the compiler can only do from a visible body. This out-of-line copy exists only because the vtable is emitted here."
+      "note": "body defined INLINE in include/game/actors/platform/floating_board.h; the leaves inline this vptr store rather than calling it, which the compiler can only do from a visible body. This out-of-line copy exists only because the vtable is emitted here."
     },
     {
       "slot": 17,
@@ -88,7 +88,7 @@
     "boundary_confidence": "medium/medium (tools/tu_map.py). Left neighbour src/d_a_obj_fire_obj_red_fire.c ends exactly at 0x020b5a18; right neighbour func_ov002_020b5e58 begins exactly at 0x020b5e58 and belongs to a different class."
   },
   "size": "0x348",
-  "size_evidence": "include/daObjFloatBoard_c.h carries a compile-time assert at 0x348. Independently corroborated by the leaf factory in src/actors/d_a_obj_wc_obj01.cpp, which calls _ZN7fBase_cnwEj(840) == 0x348 -- daObjWcObj01_c declares no field of its own, so the base closes the object.",
+  "size_evidence": "include/game/actors/platform/floating_board.h carries a compile-time assert at 0x348. Independently corroborated by the leaf factory in src/actors/d_a_obj_wc_obj01.cpp, which calls _ZN7fBase_cnwEj(840) == 0x348 -- daObjWcObj01_c declares no field of its own, so the base closes the object.",
   "fields": [
     {"offset": "0x324", "name": "mWaterY", "type": "s32", "evidence": "func_ov002_020b5ab4 writes it from the raycast result (dBgCh_Gnd::clsnY) or from the stage-0x15 fallback; Behavior sets mPosY from it."},
     {"offset": "0x32c", "name": "mFileTable", "type": "void **", "evidence": "CleanupResources releases entries [0] and [1] through it as SharedFilePtr*."},

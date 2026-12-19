@@ -98,7 +98,7 @@ survive:
 Both censused over arm9 and all 105 overlays. A stripped ROM has no function
 symbol table; its RTTI carries length-prefixed CLASS names (`7daKrb_c`) and
 nothing else. So no function's mangled name in this tree is ROM-derived --
-every one is reconstructed, `include/types.h`'s "the ROM's own mangled symbols
+every one is reconstructed, `include/base_types.h`'s "the ROM's own mangled symbols
 spell it out" included -- and a `5Fix12IiE` in a name is a decision somebody
 made, not evidence.
 
@@ -145,7 +145,7 @@ temporaries.
 
 **How to apply.** A `5Fix12IiE` callee cannot be reached through a class-typed
 header declaration. Callers keep a C-linkage extern with a scalar `Fix12i`
-parameter, as `src/game/actors/d_a_obj_bc_switch.cpp` does for
+parameter, as `src/game/actors/object/blue_coin_switch.cpp` does for
 `Sound::ChangeMusicVolume` -- or, following `IsGoingOffCliff` above, the symbol
 is renamed to its scalar mangling so a real declaration works on both sides.
 The 2026-08-27 result is untouched: inside the callee, an unread class parameter
@@ -154,9 +154,9 @@ still costs nothing.
 ### MEASURED 2026-10-22: both `SetAnim` symbols are NOT walled -- the name was the wall
 
 `dExtAnmModel_c::SetAnim` and `dExtBlendAnmModel_c::SetAnim` were the two standing in-tree
-citations of this wall. Their sources said so in four places (`include/dExtAnmModel_c.h`,
-the dExtAnmModel_c source, `include/dExtBlendAnmModel_c.h`,
-the dExtBlendAnmModel_c source, both since folded into `src/engine/model/d_ext_model.cpp`): "SetAnim's definition stays a mangled free
+citations of this wall. Their sources said so in four places (`include/engine/model/model_animated.h`,
+the dExtAnmModel_c source, `include/engine/model/model_blended.h`,
+the dExtBlendAnmModel_c source, both since folded into `src/engine/model/model_variants.cpp`): "SetAnim's definition stays a mangled free
 function (wall 6az)". Measured on 605184f87d, that is wrong. Both reproduce as real
 C++ methods once the symbol is renamed to its scalar mangling, exactly as
 `IsGoingOffCliff` above:
@@ -250,7 +250,7 @@ the word MISMATCH appears in its output even when the count is 0. Read the
 ### THE COMPILER'S NUMBERED LOCAL LABELS COUNT *NAMED* PARAMETERS (2026-10-23)
 
 AGENTS.md says a FILE RENAME moves compiler-numbered local symbols
-(`Bundle$902d_a_mky_cpp`, the `@NNN` .bss/.data labels, `__sinit_<file>`). It is
+(`Bundle$902ukiki_cpp`, the `@NNN` .bss/.data labels, `__sinit_<file>`). It is
 broader than that, and the mechanism is specific: **the counter advances per
 NAMED PARAMETER the TU has seen before the local class or label.** That gives a
 rename two separate ways to break the ROM build, both of which show up as
@@ -330,7 +330,7 @@ keeps a mangled extern for any of the four, and `source_style` reports 0 finding
   parameter reproduces"), and the conclusion drawn from it -- that the symbol
   therefore stays mangled -- was the error. The measurement was right; it
   measured the parameter, not the name.
-- **`include/dBgActor_c.h` had already written down the answer** for the two
+- **`include/game/actor/terrain_actor.h` had already written down the answer** for the two
   `IsClsnInRange*` symbols: "The two IsClsnInRange* symbols make the same claim
   and their bytes refuse it". Nobody had acted on it. Grep the headers for that
   kind of sentence before re-deriving anything.
@@ -345,7 +345,7 @@ keeps a mangled extern for any of the four, and `source_style` reports 0 finding
   `config/name-roundtrip-baseline.json`. The defect was specific to that one
   hand-derived name.
 - **`SetRanges` and `IsTooFarAwayFromPlayer` were not declared in
-  `include/dActor_c.h` at all**, so this adds two declarations to a 295-consumer
+  `include/game/actor/game_actor.h` at all**, so this adds two declarations to a 295-consumer
   header. Adding a NON-VIRTUAL member declaration changes no layout and no
   vtable, but it does mean the whole consumer set is in `validate`'s scope.
 - **A `char *` receiver still needs a cast.** `d_a_obj_sm_lift.cpp` holds its
@@ -373,7 +373,7 @@ assuming it is yours.
 | `_ZN7daPly_c6BounceE5Fix12IiE` | `_ZN7daPly_c6BounceEi` | ov002 0x020d932c/0x80 |
 | `_ZN7daPly_c10SpinBounceE5Fix12IiE` | `_ZN7daPly_c10SpinBounceEi` | ov002 0x020e1020/0x88 |
 
-All three are real `daPly_c::` methods now, declared in `include/daPly_c.h` with
+All three are real `daPly_c::` methods now, declared in `include/game/player/player_actor.h` with
 their parameters unnamed. Every caller in `src/` calls them as members.
 
 - **`Hurt`'s last three parameters are `u8`, not `u32`.** The old name said
@@ -546,7 +546,7 @@ Three traps on the way:
 
 **Never leave a long check running while you edit the tree.** A 3-hour
 `prepush_linkcheck` from before the rebase was still reading the working tree
-through the conversion and the remap; it reported `__sinit_d_ent_obj.cpp`
+through the conversion and the remap; it reported `__sinit_versus_entry_object.cpp`
 WRONG on a state that never existed, and its builds can overwrite the objects a
 concurrent `tubuild verify` is reading. Stop it, or re-verify anything it
 overlapped, serially.
@@ -1230,7 +1230,7 @@ were the 3-word `v = r;` struct copy: struct assign emits ldm/stm (wrong), int t
 extend live ranges and reorder the loads (wrong); plain per-field `v.x = r.x; v.y =
 r.y; v.z = r.z;` under `opt_common_subs off` emits the batched 3-load/3-store shape
 byte-exact, including reusing the r.z load (r3) for a later stack arg.
-**Superseded in part (2026-11-05, #821):** in today's `src/game/actors/d_a_menbo.cpp` this
+**Superseded in part (2026-11-05, #821):** in today's `src/game/actors/enemy/skeeter.cpp` this
 body is byte-identical without `opt_common_subs off` (only the TU's `@NNN` names move), so
 that pragma was removed; `opt_strength_reduction off` with the explicit `idx` counter is still live.
 
@@ -1389,7 +1389,7 @@ Three parked "not reachable from C" regalloc near-misses cracked byte-exact
   the extra *named webs* that `volatile` + named ints introduce - which is what the
   rotation was. Prefer this form; fall back to `volatile` only if the coloring already
   matches. (Mined from the twin `func_ov006_02107ea8`, now part of
-  [src/minigames/d_s_mg_roulette_methods.cpp](../../src/minigames/d_s_mg_roulette_methods.cpp), as ROM ordinal and func 13 used to assemble TU ,which uses the same idiom.)
+  [src/minigame/mushroom_roulette_steps.cpp](../../src/minigames/d_s_mg_roulette_methods.cpp), as ROM ordinal and func 13 used to assemble TU ,which uses the same idiom.)
 - **Stack layout is declaration order, low to high** (volatile arrays and structs
   included): `saved[3]` then `v1` then `v2` lands sp+0 / sp+0xc / sp+0x18
   (func_ov092_021311b0; confirmed again on func_ov092_02131010's tmp/eq/dust).
@@ -1643,7 +1643,7 @@ characterized in 6u. Read that before spending any more time on `func_02068398`.
 
 ## 6u. Backend cond-opt: the exact predicate-vs-branch rule (2026-07-16, Fable on func_02068398)
 
-(func_02068398 is now MBi_ReadyBeaconSendStatus, in src/engine/mb/MB_GameInfo.c.
+(func_02068398 is now MBi_ReadyBeaconSendStatus, in src/lib/nitro/mb/mb_beacon_info.c.
 The dated entries here keep the address name.)
 
 6t left "mwccarm predicates the trailing 1-instr guard regardless of phrasing" as an empirical
@@ -1671,7 +1671,7 @@ Everything else follows from that. Corollaries, each verified with minimal toys:
 for the ROM shape `cmp rX,#0; beq #8; <single mov>` finds exactly TWO sites: `func_02068398`
 and `func_0205c048` (FSi_FindPathCommand) -- and c048 is MATCHED. Its source buys the branch
 with a genuinely 2-condition guard, giving the assignment block two predecessors. The shard
-spelled it with gotos, as below; src/engine/fs/FS_CommandDefault.cpp now spells the same guard
+spelled it with gotos, as below; src/lib/nitro/fs/fs_default_commands.cpp now spells the same guard
 `if (want_dir != 0 || find_dir != 0) want_dir = 1;`:
 ```c
 if (r8 != 0)      goto Lsep1;   /* pred 1: the goto      */
@@ -3456,7 +3456,7 @@ Three corrections fell straight out of it, all of which had been recorded as evi
   meaningless, including ones asserted this session on the grounds that the token appears in
   the binary -- appearing in the binary is not the same as being pragma-exposed.
 - **`long_calls` is not a pragma.** The source now at
-  `src/game/actors/d_a_obj_ct_mecha04.cpp` carried
+  `src/game/actors/platform/clockwork_conveyor_belt.cpp` carried
   `#pragma long_calls on` plus a comment crediting it for the pooled
   `ldr ip,[pc,#8]; bx ip` tail-call. It was silently ignored; the file matches on all 12
   builds with the line removed. Comment corrected.
@@ -5005,7 +5005,7 @@ the lever should not be re-tried.
 **51 committed sources carry it right now** (`grep -rl '#pragma long_calls' src/`) -- 50 of
 them overlay files (19 in ov007, the rest spread over
 ov002/006/014/015/016/022/029/030/036/063/064/065/066/073/079/080/091/095/098) and exactly
-ONE arm9 file, the one holding FS_ReadFileAsync (since folded into `src/engine/fs/FS_File.c`,
+ONE arm9 file, the one holding FS_ReadFileAsync (since folded into `src/lib/nitro/fs/fs_file_handle.c`,
 without the pragma). Most sit under a header comment that says the pragma
 is what emits the pooled veneer. They all still byte-match, because the pragma is inert, but
 the comment is wrong and every one of those compiles now prints `warning: illegal #pragma`
@@ -5772,7 +5772,7 @@ callee-saved registers suffice. The stored row's source is also the more admissi
 it fabricates an eighth parameter for `OAM::Render` and passes `(OamAttr *)0x1000`, where the
 seed calls `_ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii` with the parameter shape a matched
 sibling on main already uses (`func_ov006_020fa7b8`, since promoted into the folded TU
-`src/minigames/d_s_mg_pachinko.cpp`). Admissibility is not what
+`src/minigame/lakitu_pachinko.cpp`). Admissibility is not what
 `closeness` ranks on, so the DB keeps the worse-shaped source. That is a known cost of the
 metric, not an argument for forcing the ingest.
 
@@ -5798,7 +5798,7 @@ Measured: MTX_Rot22 alone 31; both inlines with the product unnamed 5 (an ip/lr 
 the matrix block); FX_Mul with the named product 0. The counters still have to be declared
 te, hu, th (th, te, hu scores 60) and zeroed after the clamp (39 before it), and
 `opt_propagation off` is still needed (38 without). The source is in
-`src/minigames/d_s_mg_base.cpp`.
+`src/minigame/minigame_scene_base.cpp`.
 
 **6. `volatile` can be ROM structure rather than a codegen pin, and on `func_ov006_02126b4c`
 it is.**
@@ -6488,7 +6488,7 @@ The `Kill()` idiom that the rest of this class uses (read x, y+K, z in order, th
 z) is the div-6 cell, one step off. Sweep the two halves TOGETHER, the way 6cc says: the
 constant's position alone never leaves 7, and the read order alone never leaves 6.
 
-**Adjacent finding, worth a line.** `include/decl_common.h` is generated and types
+**Adjacent finding, worth a line.** `include/game/game_decls.h` is generated and types
 `Vec3_ApproachHorz` as returning `void`. This body compares its result against zero and the
 ROM does `bl` then `cmp r0,#0`, so it returns a value. A file that needs the real return type
 declares it locally and does not include `decl_common.h`; the generated header was left alone.
@@ -6595,7 +6595,7 @@ body one word from exact.
 
 **Addendum (2026-09-13, run link100 wave 12 lane W12-6).** The missing copy on
 `_ZN10dScStage_c13InitResourcesEv` was not a coalesce the cartridge's compiler declined. r1 had not
-died at +0x520: `GetSoundGroupID` takes two arguments (its definition, now in src/game/stages/d_s_stage_methods.cpp) and the ROM passes
+died at +0x520: `GetSoundGroupID` takes two arguments (its definition, now in src/game/stage/stage_scene.cpp) and the ROM passes
 the area byte still in r1 as the second one, which the draft's one-argument declaration had
 dropped. With the honest declaration the bank default takes r2 and the join copy `mov r1,r2`
 appears by itself: MATCHED, 6cy. The `opt_dead_assignments off` probe still identifies the pass
@@ -7083,7 +7083,7 @@ and materializes `lsl r1, r2, #2` / `add r0, r0, r1` when it names it one way (a
 all offsets). Spelling the whole function through members, with case 7 keeping its strided
 `char *p = (char *)this; p += 0x15` row walk and the touch x/y read inside the hit loop through
 a 4-byte record view, gives the retail bytes. The 16-bit index below is not needed. See the
-banner on `_ZN12dScMgSlot1_c8BehaviorEv` in `src/minigames/d_s_mg_slots.cpp` and manifest
+banner on `_ZN12dScMgSlot1_c8BehaviorEv` in `src/minigame/slot_machines.cpp` and manifest
 `config/tu_manifest.d/ov006/dScMgSlot1_c+dScMgSlot3_c.json` (boundary_evidence[3], [4]).
 
 This section replaces the wave-9 text filed under the same number ("declare the scaled index
@@ -7204,12 +7204,12 @@ reproduced in a 15-instruction toy, `_abwork/crkh/toyprobe.py`:
 * Two MATCHED precedents that 6u's corpus scan missed, both single-condition guards with a
   five-instruction return block that keeps its branch:
       WmDataSharingSetDataCallback `bne` over an arm containing `cmp r0,#0 / beq`
-                                  (now in src/engine/wm/WM_Ds.c)
+                                  (now in src/lib/nitro/wm/wm_data_sharing.c)
       func_ov006_020e83bc         `bge` over an arm containing `cmp r0,#0 / movgt / strgt`
-                                  (now in src/minigames/d_mg3d_esp_anim_set.cpp)
+                                  (now in src/minigame/psyche_out_anim_set.cpp)
   Both are the final `else` of an if / else-if / else chain, so the jumped-over arm is the
   else-if body and contains that arm's own test. The multi-predecessor precedents 6u names
-  (src/game/dsmt/title/Title_GetGrowthEase.cpp, func_ov002_020d85fc in src/game/player/d_a_ply_methods.cpp) are `&&` chains.
+  (src/menu/title/title_get_growth_ease.cpp, func_ov002_020d85fc in src/game/player/player_states.cpp) are `&&` chains.
   Found by disassembling every matched src/ file's ROM range and looking for a forward
   conditional branch into a <=7-instruction block ending in a return whose only predecessor is
   that branch: 16 hits in the whole corpus.
@@ -7520,7 +7520,7 @@ local no home at all. The C++ side is different and cheap:
 
 A type with a user-declared destructor is still given its stack slot when the optimiser
 empties it, so an unused local of that type is exactly a reserved-and-never-touched
-frame slot, at 12 bytes or at 4. `Vector3` in `include/types.h` already declares one for
+frame slot, at 12 bytes or at 4. `Vector3` in `include/base_types.h` already declares one for
 the arrays the ROM destroys through `__cxa_vec_cleanup`, so the 12-byte half costs
 nothing to spell; the 4-byte half needs a one-member struct with an empty destructor.
 Placement is inert (first, last, either order between the aggregates: byte-identical);
@@ -7622,7 +7622,7 @@ Wave 9 left it at 164 with the residue read as "the compiler sinks one read past
 store". It is not a spelling problem at all, and the method that proved that is reusable.
 
 **1. The emit spelling is settled, because a matched sibling already contains it.** The vertex
-block is `src/game/dsmt/g3d/Mesh_EmitFlat.cpp`'s inline with shift 8, spelled exactly the way that
+block is `src/menu/gfx3d/mesh_emit_flat.cpp`'s inline with shift 8, spelled exactly the way that
 matched file spells it:
 
 ```c
@@ -8408,7 +8408,7 @@ reached through pointer locals taken beside each stone's reads: a named pointer 
 named local, in declaration order, so their addresses leave the compiler's spill pool and sit in the named
 chain, which is where the ROM keeps them (pool slots sp4/8/c in point 6 are exactly these three addresses).
 (k) The moving stone's new x velocity reuses the outer `dx`, which drops it to the end of the pool. With those
-three the declaration-order climb of point 6 was no longer needed. The file is in src/minigames/d_s_mg_curling.cpp
+three the declaration-order climb of point 6 was no longer needed. The file is in src/minigame/shuffle_shell.cpp
 and the class is widened to its whole 46-function unit.
 The same levers on 020e5450: the hit stone's angle bound as a reference right after atan2 (`u16 &hitAngle =
 self->mStone[i].angle;`, a reference ranks like a pointer local) took it 70 -> 43; computing `xi` before `yi`
@@ -8755,12 +8755,12 @@ except for the size, 0xd0 against 0xd4. An inline `operator new(size_t, int extr
 
 Some sources built a static by hand: three stores, then
 `__register_global_object(&obj, _ZN7Vector3D1Ev, &node)`, either in a separate
-`__sinit_<addr>.c` shard or under a hand-tested guard word. `include/types.h` gives `Vector3`
+`__sinit_<addr>.c` shard or under a hand-tested guard word. `include/base_types.h` gives `Vector3`
 a non-trivial `~Vector3() {}` and a `(Fix12i, Fix12i, Fix12i)` constructor, so declaring the
 object does the same thing:
 
 - **File scope:** `static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);`. mwcc emits
-  `__sinit_d_map.cpp` (0x48, identical to retail `__sinit_ov002_0210804c`), its `.ctor` word,
+  `__sinit_minimap.cpp` (0x48, identical to retail `__sinit_ov002_0210804c`), its `.ctor` word,
   and a 12-byte `@NNN` registration node in `.bss`.
 - **Function scope:** `static Vector3 sUnitY(0, 0x1000, 0);` inside the function
   (dScMgSnowball_c::ResetScene, and `sAxis` in unit020bfec0's FallingPetal_Spawn). mwcc emits
@@ -8782,7 +8782,7 @@ Bookkeeping, following daObj1UpLogo_c and dMgState_c:
    sinit also needs explicit `relocations` rows for its `.init`/`.ctor` words. A text-only
    TU (unit020bfec0) can go intact-object with only `.text` plus the new `.bss` claim, as
    long as verify shows nothing else unlicensed.
-2. Rename `symbols.txt` rows to the compiled names (`__sinit_d_map.cpp`, `sUnitY$1570`,
+2. Rename `symbols.txt` rows to the compiled names (`__sinit_minimap.cpp`, `sUnitY$1570`,
    `_ZGVsUnitY$1570`, `@NNN`). An emitted `@NNN` that another module already defines takes a
    `defined_symbol_renames` row onto an unused name of the same length.
 3. The new objects take uniquifiers ahead of every later `@NNN` in the TU. Snowball's 14 PMF
@@ -8963,10 +8963,10 @@ What each one needed beyond §6df:
   so they are that TU's `.bss` and not KuppaScript's. Its manifest is still text-only, with
   RTTI externalized.
 - Three owners are unpromoted shard runs:
-  - `__sinit_02074dc4` is folded into `src/Timer.cpp` (`__sinit_Timer.cpp`): RngSeed `data_0209d4b8` plus the Timer `gRaceTimer`.
+  - `__sinit_02074dc4` is folded into `src/game/stage/course_timer.cpp` (`__sinit_course_timer.cpp`): RngSeed `data_0209d4b8` plus the Timer `gRaceTimer`.
   - `__sinit_02074e0c`: `func_0201aa18`/`func_0201aaec`, between IRQ2 and Message2.
-  - `__sinit_02074e44` is folded into `src/system/link/StartLink.cpp`
-    (`__sinit_StartLink.cpp`): the actor RNG `data_0209e650`, the bss word
+  - `__sinit_02074e44` is folded into `src/engine/link/wireless_start.cpp`
+    (`__sinit_wireless_start.cpp`): the actor RNG `data_0209e650`, the bss word
     after `data_0209e64c`, which that function is the only writer of. The rest
     of 0x0201fec8..0x02020820 stays unpromoted shards.
 - `__sinit_02074e84` (`dScStage_c`'s graph callback `data_0209f3c4` and the `dClipper`
@@ -9031,7 +9031,7 @@ palette base's `cmp fmt,#2` above the TEXIMAGE_PARAM store and recolours the pac
 (the ROM keeps `fmt` in lr and tests it after the store). The others show the 6cf/6cz
 `and`/`lsr` tie.
 
-**The spelling.** `include/nitro/gx/g3imm.h` has the SDK's shape: the `GXTexFmt`, `GXTexGen`,
+**The spelling.** `include/nitro/gx/gx_3d_immediate.h` has the SDK's shape: the `GXTexFmt`, `GXTexGen`,
 `GXTexSizeS`, `GXTexSizeT`, `GXTexRepeat`, `GXTexFlip` and `GXTexPlttColor0` enums,
 `GX_PACK_TEXIMAGE_PARAM(texFmt, texGen, s, t, repeat, flip, pltt0, addr)` and
 `GX_PACK_TEXPLTTBASE_PARAM(addr, texFmt)`, and `G3_TexImageParam` / `G3_TexPlttBase` as

@@ -32,7 +32,7 @@ identified at adopted input `dc12411cff6a88cb2789e6ded97df809b499c9e3`.
   source, config, symbol or delink file this candidate reads or writes.
 - Separate evidence commits and required artifacts in this commit:
   no separate evidence commits. Required artifacts present:
-  `src/game/actors/d_a_bg_snm_bdy.cpp`, `include/daBgSnmBdy_c.h` and
+  `src/game/actors/npc/big_snowman_body.cpp`, `include/game/actors/npc/big_snowman_body.h` and
   [config/tu_manifest.d/ov072/daBgSnmBdy_c.json](../../../config/tu_manifest.d/ov072/daBgSnmBdy_c.json).
 - Next action, responsible role and blockers:
   independent verification (verifier), then central sequencing. No PR was opened
@@ -58,7 +58,7 @@ identified at adopted input `dc12411cff6a88cb2789e6ded97df809b499c9e3`.
   claim is load-bearing rather than optional.
 - Reserved source/header/config surfaces actually touched by THIS stage:
   the class's own source, header and manifest; [config/arm9/overlays/ov072](../../../config/arm9/overlays/ov072/)
-  [delinks.txt](../../../config/arm9/overlays/ov072/delinks.txt) and [symbols.txt](../../../config/arm9/overlays/ov072/symbols.txt); `include/decl_common.h` (one duplicate
+  [delinks.txt](../../../config/arm9/overlays/ov072/delinks.txt) and [symbols.txt](../../../config/arm9/overlays/ov072/symbols.txt); `include/game/game_decls.h` (one duplicate
   declaration removed); `config/converted-baseline.json`; `attribution.json`;
   `symbols/actor_renames.tsv`; and one row of `notes/data/tu-promotion-queue.tsv`.
   The remaining touched files are mechanical re-spellings written by
@@ -106,7 +106,7 @@ identified at adopted input `dc12411cff6a88cb2789e6ded97df809b499c9e3`.
   `CallStateBehavior` the second.
 - Hypothesized names/filenames, explicitly not recovered facts:
   `daBgSnmBdy_c_classInit`, `g_profile_BIG_SNOWMAN_BODY` and the path
-  `src/game/actors/d_a_bg_snm_bdy.cpp` are reconstructed source-style spellings, not
+  `src/game/actors/npc/big_snowman_body.cpp` are reconstructed source-style spellings, not
   recovered identifiers; the historical coined aliases were `SnowmanBody_Spawn`
   and `SnowmanBody_SpawnInfo`. `State<N>` and `InitState<N>` claim the PMF table
   INDEX and nothing more — the cartridge carries no descriptive identifier for any
@@ -121,8 +121,8 @@ identified at adopted input `dc12411cff6a88cb2789e6ded97df809b499c9e3`.
   `notes` and the `why` column of the rename ledger row. Point 3, the comment on
   the declaration, is the gap rule 1 names by name as the one #2055 left open,
   and this branch left it open too. The integration added it at both
-  `include/daBgSnmBdy_c.h`'s declaration and the definition site in
-  `src/game/actors/d_a_bg_snm_bdy.cpp`; all three places carry it now.
+  `include/game/actors/npc/big_snowman_body.h`'s declaration and the definition site in
+  `src/game/actors/npc/big_snowman_body.cpp`; all three places carry it now.
 - Compiler experiments and measured barriers:
   three, all recorded because each changed the shape of the result.
   1. The first compile emitted a static initializer object and a
@@ -144,7 +144,7 @@ identified at adopted input `dc12411cff6a88cb2789e6ded97df809b499c9e3`.
 ### Oracle decisions copied from `daBgSnwmn_c`
 
 [config/tu_manifest.d/ov072/daBgSnwmn_c.json](../../../config/tu_manifest.d/ov072/daBgSnwmn_c.json) and
-[src/game/actors/d_a_bg_snwmn.cpp](../../../src/game/actors/d_a_bg_snwmn.cpp) were used as a line-by-line template. What was
+[src/game/actors/npc/big_snowman.cpp](../../../src/game/actors/d_a_bg_snwmn.cpp) were used as a line-by-line template. What was
 copied, and nothing else:
 
 - the `intact-object` route with a real `.data` claim rather than the text-only
@@ -187,7 +187,7 @@ Recorded separately, not combined into one score.
   direction: the TU still reaches ~30 other-module seams by writing their mangled
   names in one `extern "C"` block instead of calling declared C++ methods.
 - Recovered layout/fields; remaining shadow structs/raw offsets:
-  `include/daBgSnmBdy_c.h` declares the five constructed
+  `include/game/actors/npc/big_snowman_body.h` declares the five constructed
   subobjects typed (`Model` at 0xd4, `ShadowModel` at 0x124, `dCcAc_c` at 0x14c,
   `dBgCh_Actr` at 0x180, `PathPtr` at 0x380) plus the scalar tail, with a
   `sizeof == 0x3a8` assert. One `unk_` field remains (`unk_3a4`) and three
@@ -275,7 +275,7 @@ these exact trees; neither is a cached report from an earlier base.
 
 - Explicit function/consumer relocation checks:
   `python tools/pr_linkcheck.py --base 516a883c4 -j16 --fail` — exit 0. The two
-  changed headers fan out to 917 files, all checked. `src/game/actors/d_a_bg_snm_bdy.cpp`
+  changed headers fan out to 917 files, all checked. `src/game/actors/npc/big_snowman_body.cpp`
   is VERIFIED on all 29 slots. Five files are not plain VERIFIED — one DRAFT
   (`_ZN12dScStarSel_c8BehaviorEv`) and four BLIND (`RollingIronBall`,
   `daObjMarioCap_c`, `dScDSMT_c`, `func_ov089_0213162c`, since folded into [daObjKey_c.cpp](../../../src/game/actors/d_a_obj_key.cpp)) — and every one of them is
@@ -287,7 +287,7 @@ these exact trees; neither is a cached report from an earlier base.
   change; the relocation proof rests on `linkcheck.py` driven by symbol,
   `pr_linkcheck`, `tubuild.py verify` and the full-ROM link.
   `python tools/linkcheck.py --module ov072 --name <symbol> --addr <addr>
-  --size <size> --c src/game/actors/d_a_bg_snm_bdy.cpp`, run for each of the 29 members
+  --size <size> --c src/game/actors/npc/big_snowman_body.cpp`, run for each of the 29 members
   — **29/29 VERIFIED, 0 otherwise.**
   A correction, because the first version of this document got it wrong and a
   wrong version would be read as a fact about the repository. `--name` used ALONE
@@ -310,7 +310,7 @@ these exact trees; neither is a cached report from an earlier base.
   --fail` fails on the same 9 pre-existing errors with 0 new and 0 resolved. The
   scratch ROM hashes to the stock sha256 above and is IDENTICAL to the tree's
   stock build.
-  `python tools/romdata_check.py --files src/game/actors/d_a_bg_snm_bdy.cpp` — exit 0.
+  `python tools/romdata_check.py --files src/game/actors/npc/big_snowman_body.cpp` — exit 0.
   10 emitted data symbols: VERIFIED 6 (196 bytes) — `_ZTV12daBgSnmBdy_c` 124
   bytes, `_ZTI12daBgSnmBdy_c` 12, `g_profile_BIG_SNOWMAN_BODY` 28, plus the three
   inherited `_ZTI` records; PARTIAL 4 (36 bytes equal); DIFFERS 0; UNNAMED 0. The
@@ -345,7 +345,7 @@ these exact trees; neither is a cached report from an earlier base.
   `check_data_definitions.py` 8770 objects, none define a ROM data symbol.
   `check_python_names.py` PASS. `check_layout_free.py` 0 stored as data.
   `check_profile_campaign.py` 786 claims, 0 diverge.
-  `check_header_offsets.py include/daBgSnmBdy_c.h` 15 commented fields, 0
+  `check_header_offsets.py include/game/actors/npc/big_snowman_body.h` 15 commented fields, 0
   mismatched, 0 unparsed, struct spans 0x38c.
   `langmode_audit.py --check langmode-baseline.json` PASS.
   `tiers_ratchet.py --check` PASS, baseline 2699, current 2703, +4 gained and
@@ -365,7 +365,7 @@ these exact trees; neither is a cached report from an earlier base.
   `cpp_tu_state.py` exit 0.
   `config/converted-baseline.json` was audited by SHAPE, not arithmetic, because
   it merges silently: 10 whole-file rows under the retired per-shard names out, 10
-  `src/game/actors/d_a_bg_snm_bdy.cpp#…` member rows in, `count` unchanged at 2699.
+  `src/game/actors/npc/big_snowman_body.cpp#…` member rows in, `count` unchanged at 2699.
 
 - Private validation, if run, and the exact PR head/base it tested:
   the private validator was NOT run — no PR was opened, as instructed. What WAS

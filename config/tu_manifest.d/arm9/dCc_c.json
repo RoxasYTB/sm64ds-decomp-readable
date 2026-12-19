@@ -1,14 +1,14 @@
 {
   "id": "arm9/dCc_c",
   "module": "arm9",
-  "source": "src/engine/collision/d_cc.cpp",
-  "promoted_source": "src/engine/collision/d_cc.cpp",
+  "source": "src/engine/collision/hitbox.cpp",
+  "promoted_source": "src/engine/collision/hitbox.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports the arm9 `main` module as UNDER-SEGMENTED: one unit covering the whole module text with dozens of class labels, so there is no tu_map boundary or `tubuild.py create` candidate id here; every line below is hand-derived and independently checkable.",
     "contiguous linker run 0x02014aa8..0x020150e8: the eleven delinks entries tile the span exactly with no hole (config/arm9/delinks.txt, config/arm9/symbols.txt).",
-    "class-label homogeneity: every named symbol in the run is a member of dCc_c (the cylinder-collision root in include/dCc_c.h). The two `func_0201*` entries inside the run are the TU's file-static helpers -- Process() calls func_02014f44 on a flag-8 hit, and func_02014f44 forwards to func_02014f5c; both are called only from inside the run.",
+    "class-label homogeneity: every named symbol in the run is a member of dCc_c (the cylinder-collision root in include/engine/collision/hitbox.h). The two `func_0201*` entries inside the run are the TU's file-static helpers -- Process() calls func_02014f44 on a flag-8 hit, and func_02014f44 forwards to func_02014f5c; both are called only from inside the run.",
     "ROM evidence says one object: the emitted vtable lands at 0x0208e6ec (_ZTV5dCc_c) and its typeinfo 0x0208e660 is a root __class_type_info carrying the name _ZTS5dCc_c at 0x0208e658; the three derived typeinfos (_ZTI8dCcPos_c, _ZTI7dCcAc_c, _ZTI10dCcAcPos_c) all point back at it as their base.",
     "neighbour below: _ZN10dCcAcPos_cC1Ev at 0x02014a84..0x02014aa8 (a derived class). Neighbour above: _ZN7Clipper13Func_020150E8ER7Vector35Fix12IiEPh at 0x020150e8 (a different class). The run is bracketed rather than cut out of a uniform stretch."
   ],

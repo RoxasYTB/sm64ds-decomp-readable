@@ -16,7 +16,7 @@
     "candidate_sha256": "942404ad08c288b139017e0ca31fd009b2a354219deb88b9a7dd9a041958aa6f",
     "prior_definitions": 82,
     "differences": {
-      "__sinit_d_a_obj_hatena_block.cpp": [
+      "__sinit_question_block.cpp": [
         "relocations"
       ]
     },
@@ -1216,7 +1216,7 @@
     {
       "id": "HATENA-NATIVE-DATA-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_hatena_block.cpp; config/arm9/overlays/ov102/delinks.txt",
+      "location": "src/game/actors/object/question_block.cpp; config/arm9/overlays/ov102/delinks.txt",
       "summary": "Native descriptors, metadata and six profiles previously used ROM fallback.",
       "disposition": "fixed",
       "reason": "The complete 676-byte range is enrolled with 51 native objects,84 explicit relocations and three natural alignment bytes. Actual 70-provider/full-ROM evidence is recorded separately before immutable publication."
@@ -1224,7 +1224,7 @@
     {
       "id": "HATENA-PMF-RECEIVER-01",
       "kind": "correctness",
-      "location": "src/game/actors/d_a_obj_hatena_block.cpp",
+      "location": "src/game/actors/object/question_block.cpp",
       "summary": "State and prize dispatch used an unrelated C receiver and imported descriptors.",
       "disposition": "fixed",
       "reason": "Native daObjHatenaBlock_c member pointers replace the stand-in. All 42 anonymous descriptors are mapped by exact initializer sites and method destinations, with local ELF bindings preserved; all 45 emitted functions remain unchanged."
@@ -1232,7 +1232,7 @@
     {
       "id": "HATENA-RETURN-CONTRACT-01",
       "kind": "correctness",
-      "location": "include/daObjHatenaBlock_c.h; src/game/actors/d_a_obj_hatena_block.cpp",
+      "location": "include/game/actors/object/question_block.h; src/game/actors/object/question_block.cpp",
       "summary": "Three inferred handler return types disagree with the void dispatch contract.",
       "disposition": "fixed",
       "reason": "All observed direct and indirect callers discard results. The three consistent void contracts preserve full function bytes/relocations and symbol names. Original return spelling is not claimed."
@@ -1240,7 +1240,7 @@
     {
       "id": "HATENA-HEADER-CONSUMERS-01",
       "kind": "correctness",
-      "location": "include/daObjHatenaBlock_c.h; src/game/actors/d_a_s_coin.cpp",
+      "location": "include/game/actors/object/question_block.h; src/game/actors/trigger/secret_spot.cpp",
       "summary": "A shared class-header change needs consumer proof.",
       "disposition": "fixed",
       "reason": "Both consumers checked: Hatena retains all function bytes; the complete 8064-byte SecretCoin object is identical. Strict combined checking reports 50 VERIFIED, one Hatena initializer BLIND-19, zero blocking; declarations have zero new disagreements."
@@ -1272,7 +1272,7 @@
     {
       "id": "HATENA-STALE-OWNERSHIP-01",
       "kind": "provenance",
-      "location": "src/game/actors/d_a_obj_hatena_block.cpp",
+      "location": "src/game/actors/object/question_block.cpp",
       "summary": "Comments described owned BSS and native descriptors as external or unclaimed.",
       "disposition": "fixed",
       "reason": "Current comments describe native storage and the correct half-open descriptor range 0214e258..0214e3a8. The false virtual-class pointer-width rationale is removed; raw native records are eight bytes."
@@ -1280,7 +1280,7 @@
     {
       "id": "HATENA-NAMES-GROUPING-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_hatena_block.cpp",
+      "location": "src/game/actors/object/question_block.cpp",
       "summary": "Numeric helper/table/handle names and original TU grouping remain unrecovered.",
       "disposition": "deferred",
       "reason": "Existing class/profile names are retained; configured descriptor labels identify addresses rather than recovered source names. Emission and ownership prove this production TU, not one unique original declaration grouping.",
@@ -1290,7 +1290,7 @@
     {
       "id": "HATENA-CLASS-LIFECYCLE-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_hatena_block.cpp; include/daObjHatenaBlock_c.h",
+      "location": "src/game/actors/object/question_block.cpp; include/game/actors/object/question_block.h",
       "summary": "Raw resource wrappers, existing lifecycle/API bridges and other class reconstruction remain partial.",
       "disposition": "deferred",
       "reason": "The native data work does not claim complete class reconstruction. Existing fixed-point ABI bridges, wrapper storage and unrelated offset views require separately measured continuation.",
@@ -1332,8 +1332,8 @@
         " M config/arm9/overlays/ov102/delinks.txt",
         " M config/arm9/overlays/ov102/symbols.txt",
         " M config/tu_manifest.d/ov102/daObjHatenaBlock_c.json",
-        " M include/daObjHatenaBlock_c.h",
-        " M src/game/actors/d_a_obj_hatena_block.cpp",
+        " M include/game/actors/object/question_block.h",
+        " M src/game/actors/object/question_block.cpp",
         "?? notes/agents/data-hatena-metadata1018.md",
         "?? notes/experiments/data-hatena-metadata1018.json"
       ]
@@ -1385,12 +1385,12 @@
     "parent": "f8a18bda97d627cbd7bd7d9abf76d791cd0f43e6",
     "changes": [
       {
-        "symbol": "__sinit_d_a_obj_hatena_block.cpp",
+        "symbol": "__sinit_question_block.cpp",
         "before": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address",
         "after": "The compiler emits the initializer with local binding. Retain its existing global binding for compatibility with this configuration's global initializer identity and relocation consumers. DSD supports local labels; this rewrite is a compatibility choice, not a format limitation."
       },
       {
-        "symbol": ".p__sinit_d_a_obj_hatena_block.cpp",
+        "symbol": ".p__sinit_question_block.cpp",
         "before": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry",
         "after": "The compiler emits the constructor-table object with local binding. Retain its existing global binding for compatibility with this configuration's global constructor-table identity. DSD supports local labels, as the 42 native descriptors demonstrate; this rewrite is not required by the symbol-file format."
       }

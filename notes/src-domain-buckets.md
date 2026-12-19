@@ -63,7 +63,7 @@ an empty leaf directory above is not created until a real class needs it.
 
 The working assumption had been that the ROM's `d`-prefixed RTTI classes (`daTrs_c`,
 `dBgCh_SphCrr`, ...) are gameplay actors, and mostly they are. `dFader_c` disproves it as a
-*sufficient* rule: `include/dFader_c.h:54-58` records that `tools/rtti_extract.py` reads
+*sufficient* rule: `include/engine/display/screen_fader.h:54-58` records that `tools/rtti_extract.py` reads
 `__si_class_type_info` naming the real classes `dFader_c`, `dFdBrightness_c`,
 `dFdColor_c` and `dFdWipe_c` — the same prefix family — but none of them appear in
 `ACTOR_SPAWN_TABLE` (the 391-entry table `notes/actor-naming.md` derives actor names

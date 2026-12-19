@@ -172,7 +172,7 @@ an unindented path ending in `:`, followed by indented lines:
 ```text
     .text       start:0x02004000 end:0x020736f4 kind:code align:32
     ...
-src/AngleDiff.cpp:
+src/engine/math/angle_delta.cpp:
     complete
     .text start:0x0203b0e8 end:0x0203b0fc
 ```
@@ -268,7 +268,7 @@ show up as a failure here.
 
 `AngleDiff` is a verified-good pick: [config/arm9/symbols.txt](../config/arm9/symbols.txt):1513
 (`kind:function(arm,size=0x14) addr:0x0203b0e8`), the next symbol is exactly adjacent at
-`0x0203b0fc`, `src/AngleDiff.cpp` is pure ALU with no literal pool, no data and no calls,
+`0x0203b0fc`, `src/engine/math/angle_delta.cpp` is pure ALU with no literal pool, no data and no calls,
 and zero relocations originate inside it.
 
 1. Add its file entry (with `complete`) to [config/arm9/delinks.txt](../config/arm9/delinks.txt).
@@ -565,7 +565,7 @@ migration, and the other three turned out to be a misnamed operator; see both bu
 - ~~three (`_ZN11MirrorLuigiD1Ev`, `_ZN13daObjCloset_cD0Ev`, `_ZN13daObjCloset_cD1Ev`)
   write `((Actor *)c)->~Actor()`, for which the compiler emits the D1 complete-object
   destructor while the ROM calls the D2 base-object one.~~ **Two of the three are fixed,
-  and by exactly the route this bullet predicted.** `include/daObjCloset_c.h` now derives
+  and by exactly the route this bullet predicted.** `include/game/actors/object/rec_room_cupboard.h` now derives
   the class from `dActor_c` and gives it its five `dCcAcPos_c` members, and both destructor
   files are an empty `daObjCloset_c::~daObjCloset_c()`; the compiler picks D2 for the
   base step on its own. Both came off `config/rombuild-exclude.txt` and the ROM build

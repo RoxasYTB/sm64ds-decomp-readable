@@ -122,12 +122,12 @@ sPknAnimFiles kind:data(any) addr:0x021302f4
 sDieSlideCurve kind:data(any) addr:0x0213030c
 sDieUnusedCurve kind:data(any) addr:0x02130320 ambiguous
 sDieRiseCurve kind:data(any) addr:0x02130334
-__sinit_d_a_krb.cpp kind:function(arm,size=0x1fc) addr:0x0213035c
-__sinit_d_a_red_bombhei.cpp kind:function(arm,size=0xfc) addr:0x02130558
-__sinit_d_a_pkn.cpp kind:function(arm,size=0x20c) addr:0x02130654
-.p__sinit_d_a_krb.cpp kind:data(word) addr:0x02130860
-.p__sinit_d_a_red_bombhei.cpp kind:data(word) addr:0x02130864
-.p__sinit_d_a_pkn.cpp kind:data(word) addr:0x02130868
+__sinit_goomba.cpp kind:function(arm,size=0x1fc) addr:0x0213035c
+__sinit_bob_omb_buddy.cpp kind:function(arm,size=0xfc) addr:0x02130558
+__sinit_piranha_plant.cpp kind:function(arm,size=0x20c) addr:0x02130654
+.p__sinit_goomba.cpp kind:data(word) addr:0x02130860
+.p__sinit_bob_omb_buddy.cpp kind:data(word) addr:0x02130864
+.p__sinit_piranha_plant.cpp kind:data(word) addr:0x02130868
 sKuriboMaterialName kind:data(any) addr:0x02130880
 sKuriboEatenMaterialAnimation kind:data(any) addr:0x0213088c
 sKuriboTumbleMaterialAnimation kind:data(any) addr:0x0213089c

@@ -32,7 +32,7 @@
   ],
   "input_files": [
     {
-      "path": "src/minigames/d_s_mg_amida.cpp",
+      "path": "src/minigame/ghost_leg_lottery.cpp",
       "sha256": "b919eadbcd5e391f58e9c094d24af6bb6ec551e0f608e43d669428b217a26032"
     },
     {
@@ -171,7 +171,7 @@
     },
     {
       "id": "AMIDA-SOURCE-FORM-001",
-      "location": "src/minigames/d_s_mg_amida.cpp:StepWalker,StepWalkers,RenderBoard,Render and VRAM/piece callbacks",
+      "location": "src/minigame/ghost_leg_lottery.cpp:StepWalker,StepWalkers,RenderBoard,Render and VRAM/piece callbacks",
       "summary": "Existing raw-offset, pragma and callback source constraints remain.",
       "reason": "Current bodies and all emitted function bytes/relocations are preserved. Prior measured member-access floors and free callback/helper membership uncertainty are outside this data slice.",
       "kind": "reconstruction",

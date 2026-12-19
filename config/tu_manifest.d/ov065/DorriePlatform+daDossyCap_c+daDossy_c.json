@@ -287,7 +287,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_dossy.cpp",
+      "symbol": "__sinit_dorrie.cpp",
       "address": "0x0211c440",
       "size": "0x220",
       "binding": "STB_GLOBAL",
@@ -296,7 +296,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_dossy.cpp",
+      "symbol": ".p__sinit_dorrie.cpp",
       "address": "0x0211cae8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -513,7 +513,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x02011508",
-      "reason": "The same vague-linkage case for Vector3s, whose empty inline destructor is declared in include/types.h; UpdatePlatformMatrices builds the per-platform Vector3s rotation temporary that pulls it in. The cartridge keeps exactly one copy at arm9:0x02011508, kind:function(arm,size=0x4), owned by the enrolled source src/_ZN8Vector3sD1Ev.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
+      "reason": "The same vague-linkage case for Vector3s, whose empty inline destructor is declared in include/base_types.h; UpdatePlatformMatrices builds the per-platform Vector3s rotation temporary that pulls it in. The cartridge keeps exactly one copy at arm9:0x02011508, kind:function(arm,size=0x4), owned by the enrolled source src/_ZN8Vector3sD1Ev.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
     },
     {
       "symbol": "_ZTI7fBase_c",
@@ -1116,7 +1116,7 @@
       "source": "0x0211cae8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_dossy.cpp",
+      "symbol": "__sinit_dorrie.cpp",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211c440"
@@ -1324,13 +1324,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_dossy.cpp",
+      "symbol": "__sinit_dorrie.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated static initializer is emitted local by mwcc but must be exposed as the configured .init destination at 0x0211c440"
     },
     {
-      "symbol": ".p__sinit_d_a_dossy.cpp",
+      "symbol": ".p__sinit_dorrie.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated ctor-table object is emitted local by mwcc but must be exposed as the configured .ctor destination at 0x0211cae8"
@@ -1835,8 +1835,8 @@
   },
   "id": "ov065/DorriePlatform+daDossyCap_c+daDossy_c",
   "module": "ov065",
-  "source": "src/game/actors/d_a_dossy.cpp",
-  "promoted_source": "src/game/actors/d_a_dossy.cpp",
+  "source": "src/game/actors/npc/dorrie.cpp",
+  "promoted_source": "src/game/actors/npc/dorrie.cpp",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x2117f40..0x21196d8, 29 function(s), from build/tu_map.json (tools/tu_map.py)",

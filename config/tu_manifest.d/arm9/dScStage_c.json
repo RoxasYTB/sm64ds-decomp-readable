@@ -1,13 +1,13 @@
 {
   "id": "arm9/dScStage_c",
   "module": "arm9",
-  "source": "src/game/stages/d_s_stage_methods.cpp",
-  "promoted_source": "src/game/stages/d_s_stage_methods.cpp",
+  "source": "src/game/stage/stage_scene.cpp",
+  "promoted_source": "src/game/stage/stage_scene.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x02023688..0x0202e118, 123 function(s), gapless in config/arm9/symbols.txt (every function ARM) and tiled with no gap by the 105 delinks entries this TU replaces.",
-    "BOTTOM EDGE: d_s_boot.c ends exactly at 0x02023688, where the destructor pair opens the run. TOP EDGE: the factory dScStage_c_classInit (0x0202e088..0x0202e118) closes it, the way every scene TU in this module ends (dScBoot_c, dScene_c, dScGameOver_c); GetStageDebugName (src/GetStageDebugName.cpp) and then src/game/stages/d_scene.cpp (dScene_c, 0x0202e140) begin the next TU.",
+    "BOTTOM EDGE: d_s_boot.c ends exactly at 0x02023688, where the destructor pair opens the run. TOP EDGE: the factory dScStage_c_classInit (0x0202e088..0x0202e118) closes it, the way every scene TU in this module ends (dScBoot_c, dScene_c, dScGameOver_c); GetStageDebugName (src/game/stage/stage_name_lookup.cpp) and then src/game/scene/scene_base.cpp (dScene_c, 0x0202e140) begin the next TU.",
     "ONE TU, not several: the only non-.text relocations into the range are the class's own -- g_profile_STAGE (to the factory), the graph-callback table data_02092188 (to GraphCallback1/2) and _ZTV10dScStage_c (to InitResources, BeforeInitResources, CleanupResources, Behavior, Render, OnPendingDestroy). No other class's vtable, RTTI or profile points into the run.",
     "The ~80 interleaved C free functions share the stage's .bss block 0x0209f1ec..0x0209f5b8 with the members (current sublevel gCurrentSublevel, the per-level table pointers and counts their setters store, sStageAreas = this->mAreas, data_0209f340 = the level record InitResources loads), so they are the class's file-scope layer, not a foreign TU interleaved by the linker.",
     "Event's three bit accessors (0x02029ea4..0x02029ef8) sit mid-run over data_0209f34c, a stage .bss word InitResources clears; the old standalone arm9/Event manifest is subsumed. Fog::Init (0x0202c830) is a non-virtual member of the Fog record dScStage_c embeds twice (mFog at 0x96c); LoadFog is its caller here (daMugenBGM reuses it on its own fog), and it sits between LoadFog and Render with no foreign neighbour.",
@@ -1793,7 +1793,7 @@
     "The factory's `new dScStage_c()` inlines the base constructor chain, which makes the compiler emit dScene_c's and dBase_c's D2 as standalone fallback bodies; neither has a cartridge home, so both are deadstripped (the same cell as arm9/dScBoot_c_classInit).",
     "The free functions keep their unmangled C names through extern \"C\"; Event's accessors stay in `namespace Event`; Fog::Init stays a mangled-name extern \"C\" definition (Fix12 by value).",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 -- byte-identical to this tree's stock build and to the strict baseline control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
-    "Static initializer folded: sStageGraphCallback (dScStage_c::graphCallback_c) and data_0209f43c (dClipper) are defined in this TU. mwcc emits __sinit_d_s_stage_methods.cpp, its .ctor word, and the registration node @834, renamed to gClipperDtorNode because ov032 already uses @834. The handwritten src/unnamed/arm9/0207/__sinit_02074e84.cpp is retired."
+    "Static initializer folded: sStageGraphCallback (dScStage_c::graphCallback_c) and data_0209f43c (dClipper) are defined in this TU. mwcc emits __sinit_stage_scene.cpp, its .ctor word, and the registration node @834, renamed to gClipperDtorNode because ov032 already uses @834. The handwritten src/unnamed/arm9/0207/__sinit_02074e84.cpp is retired."
   ],
   "compiler_only_output": [
     {
@@ -2792,7 +2792,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_s_stage_methods.cpp",
+      "symbol": "__sinit_stage_scene.cpp",
       "address": "0x02074e84",
       "size": "0x58",
       "binding": "STB_GLOBAL",
@@ -2801,7 +2801,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_stage_methods.cpp",
+      "symbol": ".p__sinit_stage_scene.cpp",
       "address": "0x02086b88",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -2818,13 +2818,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_stage_methods.cpp",
+      "symbol": "__sinit_stage_scene.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_stage_methods.cpp",
+      "symbol": ".p__sinit_stage_scene.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -3264,7 +3264,7 @@
       "source": "0x02086b88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_stage_methods.cpp",
+      "symbol": "__sinit_stage_scene.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074e84"

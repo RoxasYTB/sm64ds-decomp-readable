@@ -1,8 +1,8 @@
 {
   "id": "ov000/InitializeAssetHandleTable",
   "module": "ov000",
-  "source": "src/runtime/filesystem/InitializeAssetHandleTable.cpp",
-  "promoted_source": "src/runtime/filesystem/InitializeAssetHandleTable.cpp",
+  "source": "src/engine/file/asset_table_setup.cpp",
+  "promoted_source": "src/engine/file/asset_table_setup.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -28,7 +28,7 @@
       "symbol": "InitializeAssetHandleTable",
       "address": "0x020aa420",
       "size": "0xa8",
-      "legacy_source": "src/runtime/filesystem/InitializeAssetHandleTable.cpp",
+      "legacy_source": "src/engine/file/asset_table_setup.cpp",
       "ordinal": 0
     }
   ],

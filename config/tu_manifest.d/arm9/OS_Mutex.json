@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Mutex",
   "module": "arm9",
-  "source": "src/engine/os/OS_Mutex.c",
-  "promoted_source": "src/engine/os/OS_Mutex.c",
+  "source": "src/lib/nitro/os/os_mutexes.c",
+  "promoted_source": "src/lib/nitro/os/os_mutexes.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

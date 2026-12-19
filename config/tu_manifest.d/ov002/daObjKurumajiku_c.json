@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjKurumajiku_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_kurumajiku.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_kurumajiku.cpp",
+  "source": "src/game/actors/platform/rickshaw_axle.cpp",
+  "promoted_source": "src/game/actors/platform/rickshaw_axle.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -10,8 +10,8 @@
     "Licensed text run: ov002 0x020b69e4..0x020b6c54 (six functions): the retail D0/D1 pair at 0x020b69e4/0x020b6a3c plus the four functions that followed. The unchanged inline-header form emits D1 then D0 under default deferred codegen, opposite retail order; the fold reaches D0 then D1 with two uncalled forcing functions under `#pragma defer_codegen off` (see the last entry); see also notes/experiments/pr2873-source-repair-0920.json for the earlier measurements.",
     "class label(s): daObjKurumajiku_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "DESTRUCTOR FOLD. The licensed run is now 0x020b69e4..0x020b6c54 (6 functions), with _ZN17daObjKurumajiku_cD0Ev at 0x020b69e4 (size 0x58) and _ZN17daObjKurumajiku_cD1Ev at 0x020b6a3c (size 0x44) as its first two members; their per-function shard sources and delinks entries are retired and merged into this TU's. The lever is the one src/game/actors/d_a_obj_dorifu.cpp records: `#pragma defer_codegen off` before the includes, the file written in ROM-ascending order, and two uncalled forcing functions at the top -- `delete p` (the deleting destructor, D0) then `p->~X()` (the complete-object destructor, D1) -- which make mwccarm emit the inline destructor's two variants at parse time in the cartridge's D0-then-D1 order, with no D2. The forcers are compiler_only_output deadstrip rows. Measured by tubuild.py verify: 6/6 MATCH, objisolate clean, reloc destinations clean, emission order ROM-ascending.",
-    "HELPER TAIL FOLD (2026-10-10): func_ov002_020b6c54, now InitResourcesFrom (0x020b6c54..0x020b6d28, 0xd4) abuts this TU's old .text end (0x020b6c54) with no gap and is now inside it; src/game/actors/d_a_obj_lava.cpp starts exactly at 0x020b6d28 above it. Membership: it is the shared setup helper of this abstract class, the sibling of the cleanup helper func_ov002_020b6ac8 already here. It calls this TU's func_ov002_020b6a80, writes this class's mMountedActorIds (+0x320..+0x330) with the uniqueIDs of four spawned riders, and its only callers are the InitResources of the two descendants, daObjKm1_Kurumajiku_c (ov043) and daObjKm3_Kurumajiku_c (ov047), whose destructors store _ZTV17daObjKurumajiku_c. Appended last in the file (this TU emits .text in source order under #pragma defer_codegen off); its #pragma opt_strength_reduction off is kept in a push/pop around it."
+    "DESTRUCTOR FOLD. The licensed run is now 0x020b69e4..0x020b6c54 (6 functions), with _ZN17daObjKurumajiku_cD0Ev at 0x020b69e4 (size 0x58) and _ZN17daObjKurumajiku_cD1Ev at 0x020b6a3c (size 0x44) as its first two members; their per-function shard sources and delinks entries are retired and merged into this TU's. The lever is the one src/game/actors/platform/step_staircase.cpp records: `#pragma defer_codegen off` before the includes, the file written in ROM-ascending order, and two uncalled forcing functions at the top -- `delete p` (the deleting destructor, D0) then `p->~X()` (the complete-object destructor, D1) -- which make mwccarm emit the inline destructor's two variants at parse time in the cartridge's D0-then-D1 order, with no D2. The forcers are compiler_only_output deadstrip rows. Measured by tubuild.py verify: 6/6 MATCH, objisolate clean, reloc destinations clean, emission order ROM-ascending.",
+    "HELPER TAIL FOLD (2026-10-10): func_ov002_020b6c54, now InitResourcesFrom (0x020b6c54..0x020b6d28, 0xd4) abuts this TU's old .text end (0x020b6c54) with no gap and is now inside it; src/game/actors/object/popping_lava.cpp starts exactly at 0x020b6d28 above it. Membership: it is the shared setup helper of this abstract class, the sibling of the cleanup helper func_ov002_020b6ac8 already here. It calls this TU's func_ov002_020b6a80, writes this class's mMountedActorIds (+0x320..+0x330) with the uniqueIDs of four spawned riders, and its only callers are the InitResources of the two descendants, daObjKm1_Kurumajiku_c (ov043) and daObjKm3_Kurumajiku_c (ov047), whose destructors store _ZTV17daObjKurumajiku_c. Appended last in the file (this TU emits .text in source order under #pragma defer_codegen off); its #pragma opt_strength_reduction off is kept in a push/pop around it."
   ],
   "sections": [
     {
@@ -233,8 +233,8 @@
     "Historical producer report: the original PR listed a fourteen-form destructor grid (inline/header/order variants, implicit destructor and odr-use arrangements) but did not commit exact variant artifacts. That report is not a reproduced universal barrier. This review measures the unchanged inline-header form only: duplicate D1 then D0; both bodies and relocations match their retained retail homes. No destructor-definition change or forced-emission workaround is proposed. [Superseded by the destructor fold: the pair is now in this TU, emitted by two forcing functions under defer_codegen off.]",
     "The manifest remains text-only. All eleven complete emitted metadata objects, including the 0x88-byte vtable storage/preamble, are compared byte-for-byte after relocation in the repair evidence. Four inherited names emit 9/9/10/13 bytes including NUL; configured extents are 12/12/12/16 and the remaining 3/3/2/3 retail bytes are zero gap padding not emitted by these objects. The ordinary romdata report remains 7 VERIFIED / 4 PARTIAL / 0 DIFFERS.",
     "Integration still owns removal of exactly the two newly banked Cleanup receiver fingerprints and regeneration of this actor's promotion queue accounting. Source-stage evidence does not accept reserved ledger contents. Original four per-symbol credits and the sole Render converted identity are retained.",
-    "FORCING FUNCTIONS AND PRAGMA. This TU compiles under `#pragma defer_codegen off` and carries two uncalled functions, daObjKurumajiku_c_EmitDeletingDestructor and daObjKurumajiku_c_EmitDestructor, recorded as compiler_only_output deadstrip rows. They are the parse-time trigger that places D0 then D1 ahead of the real members and are not in the ROM. The destructor itself stays inline in include/daObjKurumajiku_c.h because the class's descendants inline its vptr store.",
-    "Static initializer folded: the four-entry Vector3 rider mount-offset table is a real definition in d_a_obj_kurumajiku.cpp, replacing the handwritten src/unnamed/ov002/__sinit_ov002_02100f84.c. mwcc emits __sinit_d_a_obj_kurumajiku.cpp (0xe0), its .ctor word and the four registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov002 .init, .ctor and .bss run in .text TU order; this initializer is the only one between d_a_obj_hatena_switch's and d_a_obj_mario_cap's, its .ctor word 0x021080ec sits between theirs, its .bss 0x0210dda0..0x0210de00 runs from hatena_switch's end to mario_cap's start, and this TU is the only .text that reads the table. Interior element addresses are recorded as table + offset, as mwcc emits them; dsd keeps its own labels for them in symbols.txt."
+    "FORCING FUNCTIONS AND PRAGMA. This TU compiles under `#pragma defer_codegen off` and carries two uncalled functions, daObjKurumajiku_c_EmitDeletingDestructor and daObjKurumajiku_c_EmitDestructor, recorded as compiler_only_output deadstrip rows. They are the parse-time trigger that places D0 then D1 ahead of the real members and are not in the ROM. The destructor itself stays inline in include/game/actors/platform/rickshaw_axle.h because the class's descendants inline its vptr store.",
+    "Static initializer folded: the four-entry Vector3 rider mount-offset table is a real definition in d_a_obj_kurumajiku.cpp, replacing the handwritten src/unnamed/ov002/__sinit_ov002_02100f84.c. mwcc emits __sinit_rickshaw_axle.cpp (0xe0), its .ctor word and the four registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov002 .init, .ctor and .bss run in .text TU order; this initializer is the only one between d_a_obj_hatena_switch's and d_a_obj_mario_cap's, its .ctor word 0x021080ec sits between theirs, its .bss 0x0210dda0..0x0210de00 runs from hatena_switch's end to mario_cap's start, and this TU is the only .text that reads the table. Interior element addresses are recorded as table + offset, as mwcc emits them; dsd keeps its own labels for them in symbols.txt."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -492,7 +492,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_kurumajiku.cpp",
+      "symbol": "__sinit_rickshaw_axle.cpp",
       "address": "0x02100f84",
       "size": "0xe0",
       "binding": "STB_GLOBAL",
@@ -501,7 +501,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_kurumajiku.cpp",
+      "symbol": ".p__sinit_rickshaw_axle.cpp",
       "address": "0x021080ec",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -532,13 +532,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_kurumajiku.cpp",
+      "symbol": "__sinit_rickshaw_axle.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_kurumajiku.cpp",
+      "symbol": ".p__sinit_rickshaw_axle.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -705,7 +705,7 @@
       "source": "0x021080ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_kurumajiku.cpp",
+      "symbol": "__sinit_rickshaw_axle.cpp",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02100f84"

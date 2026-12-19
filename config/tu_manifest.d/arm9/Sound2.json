@@ -1,8 +1,8 @@
 {
   "id": "arm9/Sound2",
   "module": "arm9",
-  "source": "src/engine/sound/Sound2.cpp",
-  "promoted_source": "src/engine/sound/Sound2.cpp",
+  "source": "src/audio/sound_effects.cpp",
+  "promoted_source": "src/audio/sound_effects.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

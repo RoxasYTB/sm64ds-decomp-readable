@@ -1,8 +1,8 @@
 {
   "id": "ov096/daSanbo_c",
   "module": "ov096",
-  "source": "src/game/actors/d_a_sanbo.cpp",
-  "promoted_source": "src/game/actors/d_a_sanbo.cpp",
+  "source": "src/game/actors/enemy/pokey.cpp",
+  "promoted_source": "src/game/actors/enemy/pokey.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -465,7 +465,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'UnlinkSegment' differs between the legacy file that used to hold EnterMegaKill and the one that held EnterInMouth; kept the first, corrected to `extern void UnlinkSegment(char *c)`. The kept declaration returned `int` and the loser was `extern void UnlinkSegment(void *)`; the definition in this TU returns void and takes char *, so the live spelling takes the return type from the loser and the parameter type from the winner. One declaration survives, at file scope.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'UnlinkSegment' differs between the legacy file that used to hold EnterMegaKill and the one that held EnterKnockback; kept the first, same single file-scope declaration as the record above. This loser was `extern \"C\" void UnlinkSegment(char *c)`, which differed only in linkage; the whole TU is compiled with the definition under extern \"C\", so nothing was lost.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold EnterMegaKill and the one that held EnterKnockback; kept the first, widened to `extern short Vec3_HorzAngle(const void *a, const void *b)`. The kept declaration was `short (void *, void *)` and the loser was `extern \"C\" short Vec3_HorzAngle(const Vector3 *v0, const Vector3 *v1)`; the live spelling takes const from the loser and keeps void * as the retained legacy bridge spelling; Vector3 is available and narrowing that bridge remains reconstruction work. One declaration survives.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ChangeState' differs between the legacy file that used to hold UpdateStackedOnGrowingBody and the one that held _ZN9daSanbo_c13InitResourcesEv; kept the first, then dropped entirely. ChangeState is a MEMBER of this fold, defined at ROM ordinal 27 (0x02136928), so the TU needs no declaration of it at all and the disagreement between the two legacy externs is moot. Its one live signature is the definition, `void ChangeState(void *cc, int a)`, which conforms to the void * receiver include/decl_common.h already declares.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ChangeState' differs between the legacy file that used to hold UpdateStackedOnGrowingBody and the one that held _ZN9daSanbo_c13InitResourcesEv; kept the first, then dropped entirely. ChangeState is a MEMBER of this fold, defined at ROM ordinal 27 (0x02136928), so the TU needs no declaration of it at all and the disagreement between the two legacy externs is moot. Its one live signature is the definition, `void ChangeState(void *cc, int a)`, which conforms to the void * receiver include/game/game_decls.h already declares.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'Obj') differs between the legacy file that used to hold EnterMegaKill and the one that held _ZN9daSanbo_c6RenderEv; kept the first during the initial import, which separated the two observations as Obj and RenderView/RenderModel. The later source repair removed all of these shadows: the helper uses daSanbo_c::OnAimedAtWithEgg, and Render uses mFlags, mModel and the existing virtual dExtSimpleModel_c::Render interface. This record preserves the historical conflict; none of those local shadow types remains.",
     "Historical earlier worker packaging observation (not the current run): LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "Collision property member calls replace local helper declarations. Reconciled 14 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (67 sections, 244 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -847,7 +847,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_sanbo.cpp",
+      "symbol": "__sinit_pokey.cpp",
       "address": "0x0213770c",
       "size": "0x188",
       "binding": "STB_GLOBAL",
@@ -856,7 +856,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_sanbo.cpp",
+      "symbol": ".p__sinit_pokey.cpp",
       "address": "0x02137900",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -865,13 +865,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_sanbo.cpp",
+      "symbol": "__sinit_pokey.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Preserve the existing configured global initializer identity at ov096:0x0213770c while mwcc emits this TU-local definition. This compatibility policy is not a claim that DSD lacks local-symbol support."
     },
     {
-      "symbol": ".p__sinit_d_a_sanbo.cpp",
+      "symbol": ".p__sinit_pokey.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Preserve the existing configured global constructor-slot identity at ov096:0x02137900 while mwcc emits a local slot. Native PMF descriptors retain local binding; DSD supports explicit local rows."
@@ -895,7 +895,7 @@
       "source": "0x02137900",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_sanbo.cpp",
+      "symbol": "__sinit_pokey.cpp",
       "addend": 0,
       "target_module": "ov096",
       "target_address": "0x0213770c"

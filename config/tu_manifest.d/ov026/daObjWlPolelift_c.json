@@ -1,8 +1,8 @@
 {
   "id": "ov026/daObjWlPolelift_c",
   "module": "ov026",
-  "source": "src/game/actors/d_a_obj_wl_polelift.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_wl_polelift.cpp",
+  "source": "src/game/actors/platform/dock_pole.cpp",
+  "promoted_source": "src/game/actors/platform/dock_pole.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -121,10 +121,10 @@
     }
   ],
   "notes": [
-    "Promoted from nine per-function sources. The destructor was moved inline into include/daObjWlPolelift_c.h: written out of line mwccarm 2004/b56 emits the synthesized D0 ahead of the written D1 and adds a homeless D2, which is the reverse of the cartridge's 0x021111a0 (D1) / 0x021111e0 (D0) pair. Inline emits D1 then D0 and no D2, and moves the key function to the first non-inline virtual, InitResources -- which is why this TU now emits the class vtable and RTTI chain as compiler-only output.",
+    "Promoted from nine per-function sources. The destructor was moved inline into include/game/actors/platform/dock_pole.h: written out of line mwccarm 2004/b56 emits the synthesized D0 ahead of the written D1 and adds a homeless D2, which is the reverse of the cartridge's 0x021111a0 (D1) / 0x021111e0 (D0) pair. Inline emits D1 then D0 and no D2, and moves the key function to the first non-inline virtual, InitResources -- which is why this TU now emits the class vtable and RTTI chain as compiler-only output.",
     "func_ov026_02111234 and func_ov026_021112a4 keep their placeholder names. They are file-local helpers with no ROM-proven spelling; the delinked .c source for func_ov026_021112a4 was rewritten as C++ with an explicit extern \"C\" definition and a daObjWlPolelift_c* parameter so one TU can declare and define it once. The bodies still walk a char cursor because the fields they touch are still modelled as padding.",
     "The factory's vptr store changed spelling from `*(void **)actor = &_ZTV17daObjWlPolelift_c;` to `*(int *)actor = (int)&_ZTV17daObjWlPolelift_c[2];`. The per-function shard referenced the ROM's data symbol, which config/arm9/overlays/ov026/symbols.txt records at the public address point 0x02113ae0. This TU emits its own vtable, whose _ZTV symbol addresses the vtable object eight bytes lower, so the source has to compute the same address point itself -- the measured eight-byte bias tools/objisolate.py and tools/reloc_audit.py both pin. The symbols.txt address is unchanged.",
-    "Static initializer folded: the PoleliftModelFile handle (file 0x6db) and its destructor-registration node make mwcc emit __sinit_d_a_obj_wl_polelift.cpp itself (0x40, raw-byte-identical to retail __sinit_ov026_02112b7c with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. @422 clashed with the fleet and is renamed (@422->@127).",
+    "Static initializer folded: the PoleliftModelFile handle (file 0x6db) and its destructor-registration node make mwcc emit __sinit_dock_pole.cpp itself (0x40, raw-byte-identical to retail __sinit_ov026_02112b7c with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. @422 clashed with the fleet and is renamed (@422->@127).",
     "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (23 sections, 102 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -304,7 +304,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an inline empty destructor -- declared because the ROM destroys arrays of it -- so every TU that builds Vector3 locals re-emits the trivial vague-linkage D1. Behavior builds six of them. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by an enrolled source; rombuild compares this object's body against those cartridge bytes before discarding the duplicate."
+      "reason": "include/base_types.h gives Vector3 an inline empty destructor -- declared because the ROM destroys arrays of it -- so every TU that builds Vector3 locals re-emits the trivial vague-linkage D1. Behavior builds six of them. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by an enrolled source; rombuild compares this object's body against those cartridge bytes before discarding the duplicate."
     },
     {
       "symbol": "_ZTI7fBase_c",
@@ -351,7 +351,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_wl_polelift.cpp",
+      "symbol": "__sinit_dock_pole.cpp",
       "address": "0x02112b7c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -360,7 +360,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_wl_polelift.cpp",
+      "symbol": ".p__sinit_dock_pole.cpp",
       "address": "0x02112da4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -376,13 +376,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_wl_polelift.cpp",
+      "symbol": "__sinit_dock_pole.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_wl_polelift.cpp",
+      "symbol": ".p__sinit_dock_pole.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -400,7 +400,7 @@
       "source": "0x02112da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_wl_polelift.cpp",
+      "symbol": "__sinit_dock_pole.cpp",
       "addend": 0,
       "target_module": "ov026",
       "target_address": "0x02112b7c"

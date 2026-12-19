@@ -1,8 +1,8 @@
 {
   "id": "ov001/CapIconMgr",
   "module": "ov001",
-  "source": "src/ui/hud/CapIconMgr.cpp",
-  "promoted_source": "src/ui/hud/CapIconMgr.cpp",
+  "source": "src/menu/hud/cap_icon_manager.cpp",
+  "promoted_source": "src/menu/hud/cap_icon_manager.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

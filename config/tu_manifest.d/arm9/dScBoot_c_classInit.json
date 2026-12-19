@@ -1,8 +1,8 @@
 {
  "id": "arm9/dScBoot_c_classInit",
  "module": "arm9",
- "source": "src/game/stages/d_s_boot.cpp",
- "promoted_source": "src/game/stages/d_s_boot.cpp",
+ "source": "src/boot/boot_scene.cpp",
+ "promoted_source": "src/boot/boot_scene.cpp",
  "status": "promoted",
  "boundary_confidence": "medium",
  "boundary_evidence": [

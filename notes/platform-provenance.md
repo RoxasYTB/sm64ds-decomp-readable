@@ -12,7 +12,7 @@ classes) is in the project memory note `platform-family-census`.
 
 ---
 
-## `include/dBgActor_c.h`
+## `include/game/actor/terrain_actor.h`
 
 `dBgActor_c` is the base of the level-object family — daObjRc_Guruguru_c,
 daObjDlPyramid_c, daObjKm3_Kaitendai_c, daObjBSwdoor_c, daObjCvShutter_c, daObjSlIceBlock_c and ~130
@@ -124,9 +124,9 @@ single-int-by-value fourth parameter, which is exactly what `math/Fix12.h`'s
 `{ T val; }` is.
 
 Contrast the two `IsClsnInRange*` symbols, whose names make the same `Fix12<int>`
-claim and whose bytes **refuse** it — see the note in `include/dActor_c.h` about
+claim and whose bytes **refuse** it — see the note in `include/game/actor/game_actor.h` about
 CW homing class-typed by-value parameters to the stack, and the header comment in
-`src/runtime/actor/d_bg_actor.cpp`. `UpdateKillByMegaChar` is non-virtual, so the
+`src/game/actor/terrain_actor.cpp`. `UpdateKillByMegaChar` is non-virtual, so the
 declaration adds no slot and no field; the 0x320 assertion is unaffected.
 
 ---
@@ -136,7 +136,7 @@ declaration adds no slot and no field; the 0x320 assertion is unaffected.
 Several of these classes still have a compiler-generated D0 destructor living in a
 C translation unit, which reads the fields by offset. Those TUs cannot be
 migrated, so the header keeps a flat C spelling of the same object behind
-`#else`. Same arrangement as `include/dExtShadowModel_c.h`.
+`#else`. Same arrangement as `include/engine/model/model_shadow.h`.
 
 ## The standard derived-class argument
 
@@ -154,7 +154,7 @@ declaration and is **not** independent evidence about the ROM. Where a factory's
 
 ---
 
-## `include/daObjSimpleLift_c.h`
+## `include/game/actors/platform/simple_lift.h`
 
 The field span stops short of the real size. `SlidingPlatformBdw_Spawn` and
 `SlidingPlatformBfsRectangle_Spawn` call `fBase_c::operator new(0x330)`, read off
@@ -172,7 +172,7 @@ Field roles, from `InitResources` [ov091](../config/arm9/overlays/ov091/symbols.
 | 0x320 | `mMoveTimer`  | `DecIfAbove0_Short`; reloaded from [data_ov091_02134504](../config/arm9/overlays/ov091/symbols.txt)`[mVariant]` and the yaw flips by 0x8000 when it expires |
 | 0x322 | `mVariant`    | set 0..6 by a switch on `actorID`; indexes the model, collider and CLPS tables (stride 0xc) and the two [data_ov091_021345xx](../config/arm9/overlays/ov091/symbols.txt) tables |
 
-## `include/daLinelift2_c.h`
+## `include/game/actors/platform/line_lift.h`
 
 Still a flat generated struct. Own fields start at 0x320.
 
@@ -207,7 +207,7 @@ two `Fix12<int>`, and that type is an aggregate with no converting constructor
 from `int`, so materialising a zero one costs stack traffic the ROM does not have.
 The pair goes in registers exactly as two ints either way.
 
-## `include/daObjRotateUpdownLift_c.h`
+## `include/game/actors/platform/rotating_up_down_platform.h`
 
 Base and size from the factory (`src/d_a_obj_rotate_updown_lift_hs_updown_lift.c`):
 `fBase_c::operator new(936)` — 0x3a8 — then `dBgActor_c::dBgActor_c()`, then stores
@@ -218,8 +218,8 @@ store, matching the D1 destructor.
 placeholder names by the auto-generated flat header; they are `dActor_c`'s and
 `dBgActor_c`'s own storage now (`mSpawnParam` → `fBase_c::param1`, `mActorID` →
 `fBase_c::actorID`, `unk_074` → `dActor_c::mCamSpacePosX`, `unk_0b0` →
-`dActor_c::mFlags`), confirmed against `include/dActor_c.h` and
-`include/fBase_c.h` and updated at every call site.
+`dActor_c::mFlags`), confirmed against `include/game/actor/game_actor.h` and
+`include/game/framework/process_root.h` and updated at every call site.
 
 `mShadowModel` at 0x320 is named by the class's own destructor calling
 `ShadowModel`'s D1 at +0x320 — a relocation the ROM build checks.
@@ -263,9 +263,9 @@ In `Kill`, `Particle::System::NewSimple`'s signature is deliberately the local
 (`Fix12<int>`) which mwccarm passes differently at the call site, so declaring the
 true types breaks the byte match. See `notes/mwccarm-codegen.md` 6az.
 
-## `include/daUdlift_c.h`
+## `include/game/actors/platform/up_down_lift.h`
 
-A real `dBgActor_c` subclass ([ov095](../config/arm9/overlays/ov095/symbols.txt)), promoted as [src/game/actors/d_a_udlift.cpp](../src/game/actors/d_a_udlift.cpp). Own fields start at 0x320.
+A real `dBgActor_c` subclass ([ov095](../config/arm9/overlays/ov095/symbols.txt)), promoted as [src/game/actors/platform/up_down_lift.cpp](../src/game/actors/d_a_udlift.cpp). Own fields start at 0x320.
 
 | offset | name | evidence |
 |---|---|---|
@@ -303,7 +303,7 @@ below 0x320 is `fBase_c`'s and `dActor_c`'s, restated by `gen_header.py`.
 bytes of padding by the generated header; every access in the ROM is 32-bit, so
 they are `s32` / `u32` now. Same offsets, same size, byte-verified.
 
-## `include/daObjSm_Lift_c.h` (daObjSm_Lift_c)
+## `include/game/actors/platform/ski_lift.h` (daObjSm_Lift_c)
 
 An RTTI-derived flat placeholder credited to a `deepen_rtti.py` that has
 never existed in this repo (see notes/minigame-provenance.md), shared by
@@ -327,7 +327,7 @@ so plausibly a one-second timer, but only ever written), `unk_350`, `unk_374`,
 
 ---
 
-## `include/daObjFl_Gura_c.h` — retraction, kept for the trap
+## `include/game/actors/platform/lava_tilting_platform.h` — retraction, kept for the trap
 
 Lethal Lava Land's tilting slab. It does **not** derive from `dBgActor_c`; it
 derives from `daObjGuragura_c`, which derives from `dBgActor_c`, and the
@@ -362,7 +362,7 @@ is presumably how they were crossed. Both relocation sets are in
 The general rule: **pair a class to its factory by vtable address, never by
 filename.**
 
-## `include/daObjKm3_Dorifu_c.h` — the crossed names
+## `include/game/actors/platform/sky_stairs.h` — the crossed names
 
 The daKpa_c-in-the-Sky drifting platform. ROM name `daObjKm3_Dorifu_c`. It does
 not derive from `dBgActor_c`; it derives from `daObjDorifu_c`, which does. The
@@ -388,7 +388,7 @@ symbol names.
 No fields of its own: `StairsBs_Spawn` passes 0xdcc, which `daObjDorifu_c` fills.
 It overrides slots 0 and 3, which the base leaves null.
 
-## `include/daObjCtMecha11_c.h`
+## `include/game/actors/platform/clockwork_spinning_platform.h`
 
 `mClsnMat` at 0x2ec: `InitResources` hands `this+0x2ec` to `dBgW_KcMbg::SetFile`
 as its `const Matrix4x3 &`. Was a `u8` marker plus its pad.
@@ -398,13 +398,13 @@ as its `const Matrix4x3 &`. Was a `u8` marker plus its pad.
 which lands exactly on the next member), and 0x350 + 0x30 closes on the 0x380
 `SpinningPlatform_Spawn` allocates.
 
-## `include/daObjKm2_Nobiru_c.h`
+## `include/game/actors/platform/fire_sea_extending_platform.h`
 
 The `dExtSimpleModel_c` marker's pad ran 0x30 bytes past the end of the object; that space is
 not evidenced and stays explicit padding rather than being folded into the
 member.
 
-## `include/daObjRc_Guruguru_c.h`
+## `include/game/actors/platform/rainbow_armed_platform.h`
 
 A donut lift: stands still until ridden, then shakes, falls and respawns.
 

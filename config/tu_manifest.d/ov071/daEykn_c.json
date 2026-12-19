@@ -1,8 +1,8 @@
 {
   "id": "ov071/daEykn_c",
   "module": "ov071",
-  "source": "src/game/actors/d_a_eykn.cpp",
-  "promoted_source": "src/game/actors/d_a_eykn.cpp",
+  "source": "src/game/actors/enemy/mr_i.cpp",
+  "promoted_source": "src/game/actors/enemy/mr_i.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -10,7 +10,7 @@
     "shipped span: .text 0x02120668..0x021219cc, 23 function(s), ending with _ZN8daEykn_c13InitResourcesEv. daEykn_c_classInit_EYEKUN_BOSS and daEykn_c_classInit_EYEKUN are the next unattributed unit and are not absorbed.",
     "class label(s): daEykn_c",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU)",
-    "fold-lane-D-0929: the daEykn_c_classInit_EYEKUN_BOSS and daEykn_c_classInit_EYEKUN registry factories abut this TU's own range with no gap (src/d_a_eykn_eyekun.c ended exactly at 0x02121a6c, the start of src/game/actors/d_a_ey_bm.cpp, a different class) and no hole; tu_map never attributed them because it cuts on symbol name"
+    "fold-lane-D-0929: the daEykn_c_classInit_EYEKUN_BOSS and daEykn_c_classInit_EYEKUN registry factories abut this TU's own range with no gap (src/d_a_eykn_eyekun.c ended exactly at 0x02121a6c, the start of src/game/actors/enemy/mr_i_projectile.cpp, a different class) and no hole; tu_map never attributed them because it cuts on symbol name"
   ],
   "sections": [
     {
@@ -365,7 +365,7 @@
   "notes": [
     "_ZN8daEykn_c13InitResourcesEv (0x02121734) was absorbed after promotion, extending the delinks.txt range to 0x021219cc.",
     "The destructor is defined once, out of line, first in the file. Under #pragma defer_codegen off that emits D1 then D0 in ROM order, plus a homeless D2.",
-    "The state helpers are members with coined names (see include/daEykn_c.h); their symbols.txt rows were renamed in place. Previous tree name MrI was coined. class_rename kept MrI_Spawn / MrI_Projectile rows (no --with-derived). The duplicate _ZTV3MrI alias of _ZTV8daEykn_c was deleted.",
+    "The state helpers are members with coined names (see include/game/actors/enemy/mr_i.h); their symbols.txt rows were renamed in place. Previous tree name MrI was coined. class_rename kept MrI_Spawn / MrI_Projectile rows (no --with-derived). The duplicate _ZTV3MrI alias of _ZTV8daEykn_c was deleted.",
     "fold-lane-D-0929: folded the daEykn_c_classInit_EYEKUN_BOSS and daEykn_c_classInit_EYEKUN registry factories (0x021219cc..0x02121a6c) into this already-promoted TU, widening the complete delinks.txt claim from 0x02120668..0x021219cc to 0x02120668..0x02121a6c. Each loose one-function source hand-called fBase_c::operator new(536) + the inherited dActor_c ctor + this class's vtable store + the four member subobjects in field order (dExtAnmModel_c, dExtAnmTexPat_c, dExtShadowModel_c, dCcAcPos_c); daEykn_c has no user-declared constructor, so both are now `new daEykn_c()` -- same bytes, zero mangled calls. This TU keeps `#pragma defer_codegen off`, so emission follows source order (ROM-ascending); the two factories append after InitResources, in ROM order (EYEKUN_BOSS then EYEKUN). `tubuild.py verify` reports 25/25 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN8daEykn_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_eykn_eyekun_boss.c, src/d_a_eykn_eyekun.c (both credited original-decomp, carried into attribution.json as path#symbol overrides).",
     "Native initializer follow-up: four file handles and three two-PMF state rows replace the handwritten __sinit_ov071_021228c8.c. Local EyknModelFile/EyknTextureSequenceFile/EyknAnimationFileHandle type names are inferred eight-byte resource-family ABI views; the C1/D1 aliases assert their measured exact helper destinations, not recovered original class names. Six copied ROM PMF descriptors remain ROM-owned; their native C++ imports and the BSS state table leave the C-linkage block. All prior Fix12/interface/layout leftovers remain partial reconstruction.",
     "data-eykn-native1017: six native member-pointer literals replace ROM imports in the existing State aggregate, preserving all 25 methods and the 340-byte initializer. Two readonly resource-pointer objects, both SpawnInfo profiles and current compiler RTTI/vtable own the complete new 12-byte .rodata and 260-byte .data ranges. Existing 128-byte BSS and constructor entry remain native. Four handle names derive from ROM asset paths; the names are reconstructed. Local handle fields reflect the measured u16 file ID, u8 reference count, u8 padding and loaded-pointer layout. The shared SharedFilePtr contract and prior body/ABI findings remain deferred. DD243 commit 2ba06ba42c42226706fde3c6274ef1f73001d311 preserves pointer-table candidate provenance; the current modern class and header are retained.",
@@ -695,7 +695,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vector3 declares an inline destructor in include/types.h, so this TU's Vector3 locals emit a vague-linkage 4-byte copy. The real home is arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp."
+      "reason": "Vector3 declares an inline destructor in include/base_types.h, so this TU's Vector3 locals emit a vague-linkage 4-byte copy. The real home is arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp."
     },
     {
       "symbol": "_ZTI8dActor_c",
@@ -743,7 +743,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_eykn.cpp",
+      "symbol": "__sinit_mr_i.cpp",
       "address": "0x021228c8",
       "size": "0x154",
       "binding": "STB_GLOBAL",
@@ -752,7 +752,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_eykn.cpp",
+      "symbol": ".p__sinit_mr_i.cpp",
       "address": "0x02122b34",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -813,13 +813,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_eykn.cpp",
+      "symbol": "__sinit_mr_i.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
     },
     {
-      "symbol": ".p__sinit_d_a_eykn.cpp",
+      "symbol": ".p__sinit_mr_i.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
@@ -1151,7 +1151,7 @@
       "source": "0x02122b34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_eykn.cpp",
+      "symbol": "__sinit_mr_i.cpp",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x021228c8"

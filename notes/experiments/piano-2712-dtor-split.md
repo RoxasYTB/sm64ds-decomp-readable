@@ -104,12 +104,12 @@ unlicensed content in text-only multi-symbol object: section[5] .data size 0x8 d
   with no manifest entry to license the vague-linkage data, not a property of
   the destructor. A manifest entry licenses those eleven records as
   `deadstrip-data` against their configured ROM homes, and declaring the
-  destructor inline and empty in `include/daPiano_c.h` -- rather than out of
+  destructor inline and empty in `include/game/actors/enemy/mad_piano.h` -- rather than out of
   line as the diff above does -- emits D1 then D0, the cartridge's own order,
   and no D2 at all. All 17 functions then MATCH inside the one TU and
   objisolate reduces the object cleanly. The out-of-line spelling this note
   tested is still the wrong one: its own emission log shows D2 and D0 ahead
   of D1.
 
-Current source locations after PR #3840: [src/game/actors/d_a_piano.cpp](../../src/game/actors/d_a_piano.cpp).
+Current source locations after PR #3840: [src/game/actors/enemy/mad_piano.cpp](../../src/game/actors/d_a_piano.cpp).
 The experiment and commands above retain the paths at `tested_commit`.

@@ -1,15 +1,15 @@
 {
   "id": "ov064/daObjFl_Amilift_c",
   "module": "ov064",
-  "source": "src/game/actors/d_a_obj_fl_amilift.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_fl_amilift.cpp",
+  "source": "src/game/actors/platform/metal_net_lift.cpp",
+  "promoted_source": "src/game/actors/platform/metal_net_lift.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "HISTORY: contiguous linker run: 0x2117978..0x2117fb4, 11 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjFl_Amilift_c",
     "module sinit corroboration: 11 sinit(s) / 11 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "CLASSINIT TAIL FOLD (2026-10-09): the three one-function sources right of this run -- func_ov064_02117fb4 (0x20), func_ov064_02117fd4 (0x14) and daObjFl_Amilift_c_classInit (0x38), 0x02117fb4..0x02118020 -- abut its .text end with no gap and are now inside it. All three are this class's: func_ov064_02117fb4 stores 1 to byte 0x33a of its first argument (daObjFl_Amilift_c::mRiderOn, which Behavior reads and clears) when the second argument's actor ID is 0xbf; func_ov064_02117fd4 is the collision callback this TU's InitResources installs in mMeshCollider and only forwards its last two arguments to func_ov064_02117fb4 (pooled long-call tail call); the factory allocates sizeof(daObjFl_Amilift_c) (0x368), runs dBgActor_c's base ctor, stores _ZTV17daObjFl_Amilift_c and constructs mPathPtr at 0x360. The next .text entry in ov064 delinks (src/game/actors/d_a_obj_fl_gura.cpp) starts exactly at 0x02118020. Written at the end of the file because the TU sets #pragma defer_codegen off (source order is ROM order). The TU no longer includes decl_common.h: its only use was the `int func_ov064_02117fd4()` prototype, which C++ cannot overload with the three-argument definition, so the callback is declared locally instead."
+    "CLASSINIT TAIL FOLD (2026-10-09): the three one-function sources right of this run -- func_ov064_02117fb4 (0x20), func_ov064_02117fd4 (0x14) and daObjFl_Amilift_c_classInit (0x38), 0x02117fb4..0x02118020 -- abut its .text end with no gap and are now inside it. All three are this class's: func_ov064_02117fb4 stores 1 to byte 0x33a of its first argument (daObjFl_Amilift_c::mRiderOn, which Behavior reads and clears) when the second argument's actor ID is 0xbf; func_ov064_02117fd4 is the collision callback this TU's InitResources installs in mMeshCollider and only forwards its last two arguments to func_ov064_02117fb4 (pooled long-call tail call); the factory allocates sizeof(daObjFl_Amilift_c) (0x368), runs dBgActor_c's base ctor, stores _ZTV17daObjFl_Amilift_c and constructs mPathPtr at 0x360. The next .text entry in ov064 delinks (src/game/actors/platform/lava_tilting_platform.cpp) starts exactly at 0x02118020. Written at the end of the file because the TU sets #pragma defer_codegen off (source order is ROM order). The TU no longer includes decl_common.h: its only use was the `int func_ov064_02117fd4()` prototype, which C++ cannot overload with the three-argument definition, so the callback is declared locally instead."
   ],
   "sections": [
     {
@@ -565,7 +565,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_fl_amilift.cpp",
+      "symbol": "__sinit_metal_net_lift.cpp",
       "address": "0x0211afc0",
       "size": "0xb8",
       "binding": "STB_GLOBAL",
@@ -574,7 +574,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_fl_amilift.cpp",
+      "symbol": ".p__sinit_metal_net_lift.cpp",
       "address": "0x0211b734",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -611,13 +611,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_fl_amilift.cpp",
+      "symbol": "__sinit_metal_net_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated static initializer is emitted local by mwcc but must be exposed as the configured .init destination at 0x0211afc0"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_fl_amilift.cpp",
+      "symbol": ".p__sinit_metal_net_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word is emitted local but must be exposed at 0x0211b734"
@@ -799,7 +799,7 @@
       "source": "0x0211b734",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_fl_amilift.cpp",
+      "symbol": "__sinit_metal_net_lift.cpp",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211afc0"

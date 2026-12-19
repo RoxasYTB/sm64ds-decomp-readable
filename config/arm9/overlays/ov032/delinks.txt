@@ -5,12 +5,12 @@
     .data       start:0x02112ec0 end:0x02113a40 kind:data align:32
     .bss        start:0x02113a40 end:0x02113b20 kind:bss align:32
 
-src/game/stages/d_s_map_ov032.cpp:
+src/game/stage/course/tiny_huge_island_huge.cpp:
     complete
     .rodata start:0x021128f0 end:0x02112c10
     .data start:0x02112ec0 end:0x0211377c
 
-src/game/actors/d_a_bakubaku.cpp:
+src/game/actors/enemy/bubba.cpp:
     complete
     .text start:0x021111a0 end:0x021124a8
     .init start:0x02112c10 end:0x02112dbc
@@ -18,7 +18,7 @@ src/game/actors/d_a_bakubaku.cpp:
     .data start:0x0211377c end:0x021138a0
     .bss start:0x02113a40 end:0x02113acc
 
-src/game/actors/d_a_obj_td_futa.cpp:
+src/game/actors/object/huge_island_cover.cpp:
     complete
     .text start:0x021124a8 end:0x02112698
     .init start:0x02112dbc end:0x02112e28
@@ -26,7 +26,7 @@ src/game/actors/d_a_obj_td_futa.cpp:
     .bss start:0x02113acc end:0x02113af4
     .data start:0x021138a0 end:0x02113960
 
-src/game/actors/d_a_obj_td_water.cpp:
+src/game/actors/object/huge_island_water.cpp:
     complete
     .text start:0x02112698 end:0x021128f0
     .init start:0x02112e28 end:0x02112e94

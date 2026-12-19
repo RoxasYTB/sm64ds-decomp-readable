@@ -30,7 +30,7 @@ now uses the cartridge spelling.
 [__sinit_ov002_02100adc](../src/game/actors/d_a_1up.cpp) copies fourteen 8-byte PMF descriptors into
 [data_ov002_0210dc00](../config/arm9/overlays/ov002/symbols.txt) (`0x70` bytes).  Its only ROM consumer relocation is
 `0x020b01bc -> 0x0210dc00`, in `da1up_c::Behavior`; the only source
-consumer is now [src/game/actors/d_a_1up.cpp](../src/game/actors/d_a_1up.cpp), the promoted TU that absorbed the 36
+consumer is now [src/game/actors/item/extra_life_mushroom.cpp](../src/game/actors/d_a_1up.cpp), the promoted TU that absorbed the 36
 shards of the 0x020aee40..0x020b0530 run.  There are no unmapped or
 external consumers.
 
@@ -154,7 +154,7 @@ The second half copies four PMFs into [data_ov063_0211efbc](../config/arm9/overl
 
 All four targets are in daPiano_c's TU.  The two table consumers are
 `0x0211ddf0` and `0x0211de38`, in
-[src/game/actors/d_a_piano.cpp](../src/game/actors/d_a_piano.cpp), which
+[src/game/actors/enemy/mad_piano.cpp](../src/game/actors/d_a_piano.cpp), which
 absorbed the `func_ov063_0211ddac` and `func_ov063_0211ddf4` helpers; they expose
 the destination as two entries of two PMFs.  All resource consumers also remain
 inside `daPiano_c`: CleanupResources consumes all three handles and InitResources

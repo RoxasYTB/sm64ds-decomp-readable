@@ -2,7 +2,7 @@
 
 **Status:** in progress. First change in the gen_header programme that touches `include/`.
 **Depends on:** #1118 (the evidence passes and the differential that found this).
-**Scope:** `include/dEnemyBase_c.h` and `include/dCapEnemy_c.h`, six field declarations.
+**Scope:** `include/game/actor/enemy.h` and `include/game/actor/capturable_enemy.h`, six field declarations.
 
 ---
 
@@ -98,7 +98,7 @@ python tools/eligible.py                     # BEFORE, on a clean tree
 # build_pin.py's positional args only REPORT the pin; --verify is not a flag.
 # The verify path is the library call:
 #   import build_pin as BP; BP.verify(src, symbol, addr, size, module)
-python tools/check_header_offsets.py include/dEnemyBase_c.h include/dCapEnemy_c.h
+python tools/check_header_offsets.py include/game/actor/enemy.h include/game/actor/capturable_enemy.h
 python tools/rombuild.py                     # 106/106 exact, PASS
 python tools/eligible.py                     # AFTER -- diff against BEFORE
 python tools/gen_header.py --root . --report # the 49 weak conflicts should be 0

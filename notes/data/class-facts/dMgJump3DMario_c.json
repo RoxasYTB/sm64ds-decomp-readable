@@ -19,7 +19,7 @@
     "coined": false,
     "blocks_promotion_on_naming": false,
     "evidence": "Both this class and its direct base carry real cartridge RTTI: `16dMgJump3DMario_c` at ov006 0x0213b0b0 and `22dMg3DHeyhoObjAdapter_c` at ov006 0x0213afe4 (bytes at file offset 0x7b124: 32 32 64 4d 67 33 44 48 65 79 68 6f 4f 62 6a 41 64 61 70 74 65 72 5f 63 00). build/rtti.json carries the matching records ov006:0x0213b0a4 and ov006:0x0213b000. The standing ruling in notes/agents/PIPELINE.md 'Coined-name classes are parked' does not apply.",
-    "member_function_names_are_coined": "The three virtual names Unk_020c76d8 / Unk_020c76d0 / Unk_020c762c are ADDRESS-DERIVED placeholders in include/dMgJump3DMario_c.h. RTTI and the vtable prove their ownership and slot order, not their 2004 spelling. The other 23 members carry no name at all -- they are still func_ov006_*."
+    "member_function_names_are_coined": "The three virtual names Unk_020c76d8 / Unk_020c76d0 / Unk_020c762c are ADDRESS-DERIVED placeholders in include/minigame/bounce_mario_model.h. RTTI and the vtable prove their ownership and slot order, not their 2004 spelling. The other 23 members carry no name at all -- they are still func_ov006_*."
   },
 
   "typeinfo": {
@@ -182,7 +182,7 @@
       {"member": "HideAndIdle", "sites": 2, "callers": ["src/func_ov006_020c719c.c", "src/func_ov006_020c7574.c"]},
       {"member": "LoadResources", "sites": 1, "callers": ["src/func_ov006_020c7574.c"]}
     ],
-    "structors_referenced_from_outside": "D1 (six sites) and C1 (two sites) are referenced as literal-pool constants by the two owning scenes' classInit and destructors. Those already carry their mangled spellings and src/minigames/d_s_mg_jump2.cpp already declares them as `void _ZN16dMgJump3DMario_cD1Ev();` at lines 194-195, so no rename is involved.",
+    "structors_referenced_from_outside": "D1 (six sites) and C1 (two sites) are referenced as literal-pool constants by the two owning scenes' classInit and destructors. Those already carry their mangled spellings and src/minigame/bounce_and_trounce.cpp already declares them as `void _ZN16dMgJump3DMario_cD1Ev();` at lines 194-195, so no rename is involved.",
     "convertible_members": 15,
     "convertible_breakdown": "3 virtuals (already mangled) + D1 + C1 + 9 PMF-only members + 6 members called only from inside the run. Ceiling for stage 3b on this class: 20 of 28 members can carry a dMgJump3DMario_c:: name; 8 cannot.",
     "method": "Two independent scans agreed exactly. (1) config/arm9/overlays/ov006/relocs.txt filtered on `module:overlay(6)` -- the spelling is `overlay(6)`, NOT `ov006`; a filter written against `ov006` rejects all 60 rows and reports zero callers. (2) A raw decode of every ARM `BL` word in extracted/overlays/overlay_0006.bin. Both give the same 12 external call sites and the same 8 targets. A cross-module scan over arm9 and the five overlays whose address ranges do NOT overlap ov006 (ov000, ov001, ov003, ov004, ov102) finds ZERO references into the run; the apparent hits from ov002/ov007/etc. are the overlay-overlap phantom and were discarded."
@@ -245,7 +245,7 @@
     "address": "0x020c76d8",
     "slot": 0,
     "in_run": true,
-    "evidence": "The destructor is non-virtual, so the key function is the first DECLARED non-inline virtual. include/dMgJump3DMario_c.h declares Unk_020c76d8 first, and the ROM's slot order (0x020c76d8, 0x020c76d0, 0x020c762c) agrees with that declaration order. It is inside the licensed run, so the promoted TU emits the class's own _ZTV/_ZTI/_ZTS -- the dScMgSingle3DBase_c outcome, not the dScMgCoin_c one (compiler_only_output: 0)."
+    "evidence": "The destructor is non-virtual, so the key function is the first DECLARED non-inline virtual. include/minigame/bounce_mario_model.h declares Unk_020c76d8 first, and the ROM's slot order (0x020c76d8, 0x020c76d0, 0x020c762c) agrees with that declaration order. It is inside the licensed run, so the promoted TU emits the class's own _ZTV/_ZTI/_ZTS -- the dScMgSingle3DBase_c outcome, not the dScMgCoin_c one (compiler_only_output: 0)."
   },
 
   "compiler_only_output": {
@@ -265,11 +265,11 @@
       {"symbol": "_ZN16dMgJump3DMario_cC2Ev",      "emitted_size": "0x2c on the probe", "disposition": "deadstrip", "canonical_module": null, "canonical_address": null, "note": "Homeless. The cartridge has only C1 (0x020c8a04); the class is a leaf so its base-object constructor is never called."},
       {"symbol": "_ZN22dMg3DHeyhoObjAdapter_cD2Ev","emitted_size": "0x10 on the probe", "disposition": "deadstrip", "canonical_module": null, "canonical_address": null, "note": "Homeless. The base's destructor is inline-empty in the header, so it is always inlined at its one call site (the tail of D1) and the ROM carries no out-of-line copy. mwcc emits one anyway."}
     ],
-    "residual_risk": "Two things could push the count above 10, neither visible in the ROM. (1) Every vague-linkage inline class the 23 helper bodies odr-use adds a row -- `_ZN7Vector3D1Ev` appears in 20 of the 150 promoted manifests for exactly this reason. TODAY the two helpers that touch vectors use SHADOW types: src/func_ov006_020c7860.cpp declares `struct Vector3` incomplete and only passes pointers, and src/func_ov006_020c7ba4.c has its own `typedef struct { int x, y, z; } Vec3`. Keeping those shadow spellings keeps the count at 10; adopting the real include/math/Vector3.h type adds a row. (2) A pointer-to-member typedef spelled over a COMPLETE class changes mwccarm's PMF representation -- src/minigames/d_s_mg_curling2.cpp keeps `struct C;` incomplete on purpose. That is a codegen risk, not a compiler_only_output one, but it is the same family of decision."
+    "residual_risk": "Two things could push the count above 10, neither visible in the ROM. (1) Every vague-linkage inline class the 23 helper bodies odr-use adds a row -- `_ZN7Vector3D1Ev` appears in 20 of the 150 promoted manifests for exactly this reason. TODAY the two helpers that touch vectors use SHADOW types: src/func_ov006_020c7860.cpp declares `struct Vector3` incomplete and only passes pointers, and src/func_ov006_020c7ba4.c has its own `typedef struct { int x, y, z; } Vec3`. Keeping those shadow spellings keeps the count at 10; adopting the real include/math/Vector3.h type adds a row. (2) A pointer-to-member typedef spelled over a COMPLETE class changes mwccarm's PMF representation -- src/minigame/shell_smash.cpp keeps `struct C;` incomplete on purpose. That is a codegen risk, not a compiler_only_output one, but it is the same family of decision."
   },
 
   "size": "0xb8",
-  "size_evidence": "Four independent cartridge sites, all with element count 3, all naming this class's own C1/D1: dScMgJump_c_classInit `mov r2,#0xb8` at 0x020eeb7c into the array-construct helper arm9 0x020733a8 with ctor 0x020c8a04 and dtor 0x020c893c; _ZN11dScMgJump_cD1Ev `mov r2,#0xb8` at 0x020edef8 into the array-destroy helper arm9 0x0207328c; dScMgJump2_c_classInit at 0x020efb64; _ZN12dScMgJump2_cD1Ev at 0x020eec40. include/dScMgJump_c.h already carries `dMgJump3DMario_c mPlayers[3]; /* 0x506c */` and include/dScMgJump2_c.h `/* 0x500c */`, matching the array base offsets those same call sites compute.",
+  "size_evidence": "Four independent cartridge sites, all with element count 3, all naming this class's own C1/D1: dScMgJump_c_classInit `mov r2,#0xb8` at 0x020eeb7c into the array-construct helper arm9 0x020733a8 with ctor 0x020c8a04 and dtor 0x020c893c; _ZN11dScMgJump_cD1Ev `mov r2,#0xb8` at 0x020edef8 into the array-destroy helper arm9 0x0207328c; dScMgJump2_c_classInit at 0x020efb64; _ZN12dScMgJump2_cD1Ev at 0x020eec40. include/minigame/bounce_and_pounce.h already carries `dMgJump3DMario_c mPlayers[3]; /* 0x506c */` and include/minigame/bounce_and_trounce.h `/* 0x500c */`, matching the array base offsets those same call sites compute.",
 
   "fields": [
     {"offset": "0x00", "size": "0x4", "type": "vptr", "name": "__vptr", "evidence": "Base C2 at 0x020c4048 stores 0x0213afd8 at [this]; derived C1 at 0x020c8a04 stores 0x0213b0cc at [this]; D1 restores 0x0213afd8."},
@@ -292,19 +292,19 @@
     {"offset": "0x44", "size": "0x4", "type": "32-bit word", "name": null, "evidence": "ldr/str at +0x44 in three run functions (0x020c7c68, 0x020c833c, 0x020c87d0)."},
     {"offset": "0x48", "size": "0x4", "type": "unknown", "name": null, "evidence": "No access observed."},
     {"offset": "0x4c", "size": "0x64", "type": "dExtAnmModel_c", "name": "mModelAnim",
-     "evidence": "C1 calls arm9 0x02016958 (_ZN14dExtAnmModel_cC1Ev) on this+0x4c and D1 calls 0x0201691c (_ZN14dExtAnmModel_cD1Ev) on this+0x4c. include/dExtAnmModel_c.h asserts sizeof(dExtAnmModel_c) == 0x64, so the member spans 0x4c..0xb0. Thirteen run functions do `add rN, this, #0x4c`; four more reach into it at +0x68, +0x9c, +0xa4 and +0xac."},
-    {"offset": "0xb0", "size": "0x8", "type": "unknown", "name": null, "evidence": "NOTHING in the run reads or writes 0xb0..0xb8. The eight bytes are proven only by sizeof == 0xb8 minus 0x4c + 0x64. include/dMgJump3DMario_c.h calls them `u8 unk_0b0[0x08]`; that is a placeholder, not a measurement."}
+     "evidence": "C1 calls arm9 0x02016958 (_ZN14dExtAnmModel_cC1Ev) on this+0x4c and D1 calls 0x0201691c (_ZN14dExtAnmModel_cD1Ev) on this+0x4c. include/engine/model/model_animated.h asserts sizeof(dExtAnmModel_c) == 0x64, so the member spans 0x4c..0xb0. Thirteen run functions do `add rN, this, #0x4c`; four more reach into it at +0x68, +0x9c, +0xa4 and +0xac."},
+    {"offset": "0xb0", "size": "0x8", "type": "unknown", "name": null, "evidence": "NOTHING in the run reads or writes 0xb0..0xb8. The eight bytes are proven only by sizeof == 0xb8 minus 0x4c + 0x64. include/minigame/bounce_mario_model.h calls them `u8 unk_0b0[0x08]`; that is a placeholder, not a measurement."}
   ],
 
   "header_state": {
-    "path": "include/dMgJump3DMario_c.h",
+    "path": "include/minigame/bounce_mario_model.h",
     "exists": true,
-    "exists_on_base": "Verified with `git show origin/main:include/dMgJump3DMario_c.h` at aeb14f6a3cf76a68928ff4869db82ef700635354.",
+    "exists_on_base": "Verified with `git show origin/main:include/minigame/bounce_mario_model.h` at aeb14f6a3cf76a68928ff4869db82ef700635354.",
     "landed": "67ea7a470, 2026-08-29, PR #1960",
     "declares_both_classes": true,
     "size_asserts": ["sizeof(dMg3DHeyhoObjAdapter_c) == 0x4c", "sizeof(dMgJump3DMario_c) == 0xb8"],
     "already_proven_to_compile_and_match": "Five shards already include it and are marked `complete` in ov006 delinks.txt: the three virtuals, C1 and D1. src/_ZN22dMg3DHeyhoObjAdapter_cC2Ev.cpp includes it too. The declared layout therefore already reproduces the cartridge's bytes for all six.",
-    "blast_radius": "Editing this header reaches, beyond the run: src/_ZN22dMg3DHeyhoObjAdapter_cC2Ev.cpp (the base ctor shard), include/dScMgJump_c.h and include/dScMgJump2_c.h (both declare `dMgJump3DMario_c mPlayers[3]`), and through those two headers it reaches TWO ALREADY-PROMOTED TUs -- src/minigames/d_s_mg_jump2.cpp (config/tu_manifest.d/ov006/dScMgJump2_c.json) and src/minigames/d_s_mg_trampoline2.cpp (dScMgTrampoline2_c.json) -- plus seven dScMgJump_c shards. Any layout or virtual-declaration change must be byte-neutral for all of them, and neither promoted TU's manifest is regenerated by this promotion."
+    "blast_radius": "Editing this header reaches, beyond the run: src/_ZN22dMg3DHeyhoObjAdapter_cC2Ev.cpp (the base ctor shard), include/minigame/bounce_and_pounce.h and include/minigame/bounce_and_trounce.h (both declare `dMgJump3DMario_c mPlayers[3]`), and through those two headers it reaches TWO ALREADY-PROMOTED TUs -- src/minigame/bounce_and_trounce.cpp (config/tu_manifest.d/ov006/dScMgJump2_c.json) and src/minigame/trampoline_terror.cpp (dScMgTrampoline2_c.json) -- plus seven dScMgJump_c shards. Any layout or virtual-declaration change must be byte-neutral for all of them, and neither promoted TU's manifest is regenerated by this promotion."
   },
 
   "modules_touched": [
@@ -318,7 +318,7 @@
     "queue_row_as_shipped": "classif:no-header:dMgJump3DMario_c;compiler-only:>=5(derived from own chain: 2 classes incl. self via build/rtti.json; floor 2x2+1)",
     "classif_no_header": {
       "verdict": "FALSE -- the header exists. The queue row's own has_header column (`yes`) is the correct one; the blocker contradicts it and is stale.",
-      "evidence": "include/dMgJump3DMario_c.h is present on origin/main at aeb14f6a3 and is included by six committed sources.",
+      "evidence": "include/minigame/bounce_mario_model.h is present on origin/main at aeb14f6a3 and is included by six committed sources.",
       "provenance_of_the_wrong_value": "The blocker was copied from the last column of notes/data/c-cpp-classification.tsv rows 4175-4177 (`src/func_ov006_020c762c.c`, `_020c76d0.c`, `_020c76d8.c`, all tagged `no-header:dMgJump3DMario_c`). Those rows were written on 2026-08-26 by PR #1821; the header landed on 2026-08-29 in PR #1960; the queue was created on 2026-09-05 by PR #2268 and copied the blocker forward without re-deriving it. The classification TSV is an append log, so the stale rows are still the ones a reader hits. Note also that those three rows still name the shards as `.c` files -- they are `.cpp` today.",
       "why_the_generator_cannot_fix_it": "tools/queue_audit.py re-derives only already_promoted, shard_count, total_lines, unmatched, no-legacy-source, not-in-delinks, pragma and compiler-only. Any blocker it does not recognise falls through its pass-through `else: out.append(b)` branch untouched, and no tool in tools/ emits the string `no-header` at all. `queue_audit.py --write` will NOT clear this; the fix belongs wherever the classification TSV's blocker column is regenerated. Do not hand-edit either file.",
       "action": "Flag only. notes/data/tu-promotion-queue.tsv is generated; do not edit it here."
@@ -356,18 +356,18 @@
 
   "sibling_oracles": {
     "queue_row": "dScMgSingle3DBase_c",
-    "why_that_row_is_a_weak_oracle": "dScMgSingle3DBase_c (config/tu_manifest.d/ov006/dScMgSingle3DBase_c.json, src/minigames/d_s_mg_single3d_base.cpp) is an OLD-convention promotion under src/minigames/, does not use `#pragma defer_codegen off`, has a 5-class chain and 11 compiler_only_output rows, and its class hangs off dScMgBase_c. This class shares none of that.",
+    "why_that_row_is_a_weak_oracle": "dScMgSingle3DBase_c (config/tu_manifest.d/ov006/dScMgSingle3DBase_c.json, src/minigame/single_screen_3d_base.cpp) is an OLD-convention promotion under src/minigames/, does not use `#pragma defer_codegen off`, has a 5-class chain and 11 compiler_only_output rows, and its class hangs off dScMgBase_c. This class shares none of that.",
     "better_oracles": [
-      "config/tu_manifest.d/ov006/dScMgCurling2_c.json + src/minigames/d_s_mg_curling2.cpp (#2362) -- the closest structural match: unowned-.data PMF constants that dictate an in-commit rename, an out-of-line destructor with a homeless D2, `#pragma defer_codegen off`, and a manifest that spells out the extent argument for a vtable.",
-      "config/tu_manifest.d/ov006/dScMgMemory2_c.json + src/minigames/d_s_mg_memory2.cpp -- the 51-of-52 conversion, the proof stage 3b works end to end.",
-      "src/minigames/d_s_mg_jump2.cpp -- not a shape oracle but the DOWNSTREAM consumer: it already declares this class's C1/D1 by their mangled spellings at lines 194-195 and constructs the mPlayers[3] array."
+      "config/tu_manifest.d/ov006/dScMgCurling2_c.json + src/minigame/shell_smash.cpp (#2362) -- the closest structural match: unowned-.data PMF constants that dictate an in-commit rename, an out-of-line destructor with a homeless D2, `#pragma defer_codegen off`, and a manifest that spells out the extent argument for a vtable.",
+      "config/tu_manifest.d/ov006/dScMgMemory2_c.json + src/minigame/memory_master.cpp -- the 51-of-52 conversion, the proof stage 3b works end to end.",
+      "src/minigame/bounce_and_trounce.cpp -- not a shape oracle but the DOWNSTREAM consumer: it already declares this class's C1/D1 by their mangled spellings at lines 194-195 and constructs the mPlayers[3] array."
     ]
   },
 
   "unproven": [
     "The names of all three virtuals. Unk_020c76d8 / Unk_020c76d0 / Unk_020c762c are address-derived placeholders. RTTI proves ownership and slot order; nothing in the cartridge carries their 2004 spelling. Slot 0 returns &this[0x14] and slot 1 returns &this[0x20], both Vector3-shaped, so they are almost certainly accessors -- but do not invent names.",
     "The names of all 23 non-virtual members, and of every field. Offsets and widths are measured; names are not.",
-    "The base/derived SPLIT of the fields below 0x4c. include/dMgJump3DMario_c.h asserts sizeof(dMg3DHeyhoObjAdapter_c) == 0x4c and puts 0x12..0x4c in the base as `u8 unk_012[0x3a]`, but the cartridge proves only that the base initializes +0x00 and +0x10 and that dExtAnmModel_c starts at +0x4c. Any split that keeps the total layout is byte-identical TODAY because every shard reaches those fields through `(char *)this + N` casts. It stops being free the moment stage 3b turns +0x3c into a typed member: a pointer-to-member of dMgJump3DMario_c cannot be stored in a member declared in dMg3DHeyhoObjAdapter_c without a cast, which suggests +0x3c is really a DERIVED member and the base is smaller than 0x4c. Do not bank either reading.",
+    "The base/derived SPLIT of the fields below 0x4c. include/minigame/bounce_mario_model.h asserts sizeof(dMg3DHeyhoObjAdapter_c) == 0x4c and puts 0x12..0x4c in the base as `u8 unk_012[0x3a]`, but the cartridge proves only that the base initializes +0x00 and +0x10 and that dExtAnmModel_c starts at +0x4c. Any split that keeps the total layout is byte-identical TODAY because every shard reaches those fields through `(char *)this + N` casts. It stops being free the moment stage 3b turns +0x3c into a typed member: a pointer-to-member of dMgJump3DMario_c cannot be stored in a member declared in dMg3DHeyhoObjAdapter_c without a cast, which suggests +0x3c is really a DERIVED member and the base is smaller than 0x4c. Do not bank either reading.",
     "original_tu_extent_unproven: whether the original .cpp was exactly this run. tu_map's cut is name-derived and both neighbours abut with zero gap. Two facts point at a wider file and neither is proof: (a) seven shards immediately below the run (0x020c70d0..0x020c7574, all still .c) call eight of this class's members and are the run's only external callers; (b) src/func_ov006_020c7300.c, also below the run, loads this class's PMF constant at 0x0213b040 -- it installs one of this class's own states. If the original TU included those, the promotion is under-scoped. Nothing measured here settles it.",
     "The contents and purpose of 0xb0..0xb8. No instruction in the run touches those eight bytes.",
     "Whether the 15 PMF constants at 0x0213b020..0x0213b098 belong to this TU's .data or to a neighbour's. They are in UNOWNED .data either way, so the text-only route never has to decide -- but a later intact-object attempt would.",

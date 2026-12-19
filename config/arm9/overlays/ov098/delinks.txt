@@ -8,7 +8,7 @@
     .data.blockVt start:0x0213c52c end:0x0213c5b4 kind:data align:4
     .data.blockTail start:0x0213c5b4 end:0x0213c800 kind:data align:4
     .bss        start:0x0213c800 end:0x0213c960 kind:bss align:32
-src/game/actors/d_a_obj_yajirusi.cpp:
+src/game/actors/object/arrow_sign.cpp:
     complete
     .text start:0x02137be0 end:0x02138040
     .init start:0x0213bf9c end:0x0213c058
@@ -16,7 +16,7 @@ src/game/actors/d_a_obj_yajirusi.cpp:
     .data.blockHead start:0x0213c380 end:0x0213c398
     .bss start:0x0213c800 end:0x0213c850
 
-src/game/actors/d_a_obj_block_s.cpp:
+src/game/actors/object/crate.cpp:
     complete
     .text start:0x02138040 end:0x02139f70
     .init start:0x0213c058 end:0x0213c214
@@ -26,18 +26,18 @@ src/game/actors/d_a_obj_block_s.cpp:
     .data.blockVt start:0x0213c52c end:0x0213c5b4
     .bss start:0x0213c850 end:0x0213c8e8
 
-src/game/actors/d_a_obj_fall_block.cpp:
+src/game/actors/platform/falling_block.cpp:
     complete
     .text start:0x02139f70 end:0x0213a900
 
-src/game/actors/d_a_cnn.cpp:
+src/game/actors/object/cannon.cpp:
     complete
     .text start:0x0213a900 end:0x0213b47c
     .init start:0x0213c214 end:0x0213c2b4
     .ctor start:0x0213c344 end:0x0213c348
     .bss start:0x0213c8e8 end:0x0213c91c
 
-src/game/actors/d_a_wbm.cpp:
+src/game/actors/enemy/water_bomb.cpp:
     complete
     .rodata start:0x0213bf60 end:0x0213bf9c
     .text start:0x0213b47c end:0x0213bf60

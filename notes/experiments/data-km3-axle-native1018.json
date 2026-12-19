@@ -30,7 +30,7 @@
     "prior_relocations": 96,
     "exact_target_spelling_changes": [
       {
-        "symbol": "__sinit_d_a_obj_km3_kurumajiku.cpp",
+        "symbol": "__sinit_sky_rickshaw_axle.cpp",
         "offset": 76,
         "kind": 2,
         "before": "data_ov047_021125e8",
@@ -38,7 +38,7 @@
         "addend": 0
       },
       {
-        "symbol": "__sinit_d_a_obj_km3_kurumajiku.cpp",
+        "symbol": "__sinit_sky_rickshaw_axle.cpp",
         "offset": 92,
         "kind": 2,
         "before": "data_ov047_021125e0",
@@ -136,7 +136,7 @@
         "sha256": "1fe2ddd14d6d50ef10f6cc3ed52a38af57fb82f95bb6459fa3396f73c6dcfcff"
       },
       {
-        "symbol": "__sinit_d_a_obj_km3_kurumajiku.cpp",
+        "symbol": "__sinit_sky_rickshaw_axle.cpp",
         "storage_address": "0x21116dc",
         "size": 108,
         "public_bias": 0,
@@ -144,7 +144,7 @@
         "sha256": "122fb83330937362f7ea1472a461361d8a2b29a536612be31d3d6b5695d7c812"
       },
       {
-        "symbol": ".p__sinit_d_a_obj_km3_kurumajiku.cpp",
+        "symbol": ".p__sinit_sky_rickshaw_axle.cpp",
         "storage_address": "0x21119c4",
         "size": 4,
         "public_bias": 0,
@@ -234,15 +234,15 @@
       "This is a bounded source access audit, not a repaired shared const API or a proof of unique original declaration syntax."
     ],
     "input_sha256": {
-      "src/game/actors/d_a_obj_kurumajiku.cpp": "41b4d147f271e65e4ab8266f8a88227c217aa1f8237fc35c372fa471307c67ec",
-      "src/SharedFilePtr.cpp": "22fb6615e286306f866fd1c70db0cd267dda5a62bc0a56a9dd5e7ecf22f28d17",
-      "src/engine/collision/d_bg_w_kc_mbg.cpp": "bc9b1660d3d6a8eecbd764cf407626ccfc236066d8fb23c0a2f474dc753bc09f",
-      "src/engine/collision/d_bg_w_kc.cpp": "a8019885fa98138b8a7b8d78501f5e9c32560f05d720c1a2f93bcd16fdf13faf",
-      "src/engine/collision/d_bg_ch_sph_crr_query.cpp": "ea3cc53fa7dc94e2290de197bd7e4c1351331e33c3dd61221394fa7c5afff4aa",
-      "src/engine/collision/d_bg_w_kc_itcm.cpp": "0cf4f06b335e34c81b1437969fb885d8ab981290abd3e93900f23df08cc36383",
-      "include/CLPS.h": "8145c6eaed1a6bdb3aefdcb960bb90ace356272a66d3f9b466473b963f7710f7",
-      "include/CLPS_BlockRef.h": "5e0e90a47e02bd06b6dc7160cba217ed1e1756a8d43f0909bee596950375a58e",
-      "src/game/actors/d_a_obj_ct_mecha05.cpp": "8a4ca48b38c227039ee6857c7fc82a8011709d7ff5512938fda299ccb228b357",
+      "src/game/actors/platform/rickshaw_axle.cpp": "41b4d147f271e65e4ab8266f8a88227c217aa1f8237fc35c372fa471307c67ec",
+      "src/engine/file/shared_file_ref.cpp": "22fb6615e286306f866fd1c70db0cd267dda5a62bc0a56a9dd5e7ecf22f28d17",
+      "src/engine/collision/terrain_mesh_moving.cpp": "bc9b1660d3d6a8eecbd764cf407626ccfc236066d8fb23c0a2f474dc753bc09f",
+      "src/engine/collision/terrain_mesh.cpp": "a8019885fa98138b8a7b8d78501f5e9c32560f05d720c1a2f93bcd16fdf13faf",
+      "src/engine/collision/terrain_query_sphere_push.cpp": "ea3cc53fa7dc94e2290de197bd7e4c1351331e33c3dd61221394fa7c5afff4aa",
+      "src/engine/collision/terrain_mesh_fast.cpp": "0cf4f06b335e34c81b1437969fb885d8ab981290abd3e93900f23df08cc36383",
+      "include/engine/collision/surface_params.h": "8145c6eaed1a6bdb3aefdcb960bb90ace356272a66d3f9b466473b963f7710f7",
+      "include/engine/collision/surface_params_ref.h": "5e0e90a47e02bd06b6dc7160cba217ed1e1756a8d43f0909bee596950375a58e",
+      "src/game/actors/platform/clockwork_moving_bar.cpp": "8a4ca48b38c227039ee6857c7fc82a8011709d7ff5512938fda299ccb228b357",
       "config/arm9/overlays/ov065/relocs.txt": "c8a11f18d1d179dce3fa7d43ff82c5d2cd3258283d99d1b238f11fd2c00c9c54",
       "config/arm9/overlays/ov035/symbols.txt": "612744831a0271afd61fde5758589b4d03d765f53c2d30be2820952a2321379a"
     }
@@ -404,7 +404,7 @@
     {
       "id": "KM3-AXLE-NATIVE-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "CLPS and own RTTI previously used ROM storage.",
       "reason": "Native16-byte CLPS and existing compiler-emitted12-byte own RTTI now belong to complete source claims. Six ranges,10actual initialized/BSS providers, full136-byte vtable,108-byte initializer and4-byte constructor slot match retail. No source padding or raw array workaround is added.",
       "disposition": "fixed"
@@ -412,7 +412,7 @@
     {
       "id": "KM3-AXLE-NAMES-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "Original resource identifiers and declaration syntax remain unknown.",
       "reason": "Four descriptive names follow the model/KCL catalog, three-field descriptor consumer and CLPS access path. Seven exact local relocation sites change target spelling only. Class identity follows existing RTTI; this does not repair historical RickshawBs alias attribution or rename the shared base.",
       "disposition": "deferred",
@@ -422,7 +422,7 @@
     {
       "id": "KM3-AXLE-HANDLE-LAYOUT-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "The local handles previously exposed two opaque words.",
       "reason": "SharedFilePtr runtime code reads stored u16fileID at0, u8reference count at2 and pointer at4. Private pinned probes confirm both local8-byte layouts. Runtime handles1665/1666 resolve to stored NitroFS/FAT IDs1235/1236; constructor arguments are not already stored IDs. Shared fieldless header and local constructor ABI names remain unchanged.",
       "disposition": "fixed"
@@ -430,7 +430,7 @@
     {
       "id": "KM3-AXLE-CLPS-CONTRACT-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "The shared CLPS API still exposes a nonconst opaque pointer.",
       "reason": "The native block is const; its legacy boundary cast preserves the existing ResourceDescriptor API. Audited setup forwards the block, SetFile stores its address through CLPS_BlockRef, lookup reads stride/index and accessors read entry words. No input-block write occurs in the reviewed path. Sixteen actual one-based KCL prisms excluding unused index0 all select entry0. This does not repair the wider shared API or prove unique original header syntax.",
       "disposition": "deferred",
@@ -440,7 +440,7 @@
     {
       "id": "KM3-AXLE-ROM-TAIL-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "The following16 FF bytes have no recovered source ownership.",
       "reason": "Range ov04702111b64..02111b74 remains outside the16-byte CLPS and is independently checked as DSD-gap storage with exact retail bytes. Existing numeric interior labels are retained. The bytes are not asserted to be compiler padding or appended to the aggregate.",
       "disposition": "deferred",
@@ -450,7 +450,7 @@
     {
       "id": "KM3-AXLE-INCOMING-MODULES-01",
       "kind": "provenance",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "Same-address relocation alternatives can be mistaken for actual cross-TU imports.",
       "reason": "The full census has seven local rows plus an OV065 row at0211b314 allowing twelve module alternatives including47. A fresh caller object proves that exact site imports unchanged data_ov035_02112258. That numeric identity and full configured alternatives remain intact; no unsupported OV047 alias is fabricated. Source/include/port contain no remaining references to the four retired OV047 names.",
       "disposition": "fixed"
@@ -458,7 +458,7 @@
     {
       "id": "KM3-AXLE-HISTORICAL-POLICY-01",
       "kind": "provenance",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "Inherited evidence contained obsolete RTTI ownership, node names and a false DSD local-symbol limitation.",
       "reason": "The own RTTI is now enrolled and no longer externalized. Actual anonymous nodes@378/@379 map to existing canonical@977/@980; historical@364/@365 are labeled historical. Existing init/ctor binding rewrites are unchanged and now described as compatibility with configured global identities, not inability of DSD to represent local symbols. Original evidence strings are retained in the private historical-policy artifact.",
       "disposition": "fixed"
@@ -466,7 +466,7 @@
     {
       "id": "KM3-AXLE-FOCUSED-LIMIT-01",
       "kind": "provenance",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "Focused checks do not independently verify the complete initializer and base metadata.",
       "reason": "Strict results are5VERIFIED plus inherited initializerBLIND6,0blocking. Standalone5/5MATCH clean destinations refuses promotion for11unlicensed outputs:10base metadata plus the native initializer;0policy errors. Full raw8functions/96relocations, whole native initializer, complete source ranges and normal provider/fullROM proof cover actual production separately.",
       "disposition": "fixed"
@@ -474,7 +474,7 @@
     {
       "id": "KM3-AXLE-OVERLAP-CONTINUATION-01",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_obj_km3_kurumajiku.cpp",
+      "location": "src/game/actors/platform/sky_rickshaw_axle.cpp",
       "summary": "Open PR3937 and shared reconstruction debt require later reconciliation.",
       "reason": "Recorded PR3937 head96a5819fb0c939045f2e9707c4811c7d0d2a4ba2 keeps this CLPS external but proposes different same-file wrapper/profile changes. It is neither overwritten nor closed; future integration must reconcile it. Shared daObjKurumajiku_c helpers/header stay read-only under the recorded reservation. Original TU/class reconstruction and whole global-data backlog remain partial.",
       "disposition": "deferred",

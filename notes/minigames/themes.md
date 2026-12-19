@@ -20,9 +20,9 @@ A pass must not change a single emitted byte or relocation target.
 1. **Inherited base fields by name.**
    - Before: `*(u8 *)(c + 0xc3) = 1`.
    - After: `mPromptEnabled = 1`.
-   - Proven: `dScMgCard_c`'s prompt handling in `src/minigames/d_s_mg_card.cpp`, `dScMgPachinko2_c`'s `Behavior` and `InitResources`, and `dScMg3DEsp_c::InitResources`.
+   - Proven: `dScMgCard_c`'s prompt handling in `src/minigame/picture_poker.cpp`, `dScMgPachinko2_c`'s `Behavior` and `InitResources`, and `dScMg3DEsp_c::InitResources`.
    - Exception: when the singleton `gMgScene` is declared `int`, mwcc loads a `+0x46xx` offset from the literal pool instead of splitting it as `add #0x4000`. A `char *` or `dScMgBase_c *` base splits like the cartridge.
-   - Proven through the singleton cast to `dScMgBase_c *`: the score and record helpers `Mg_GetSessionBest`, `020adbc0`, `020adbe0`, `020ada40`, `020ad940` and `020b0b1c` in `src/minigames/d_s_mg_base.cpp`. `+0x4650` is now `mTopRecord`, read by name in `Mg_SetTopRecord` and `Mg_GetTopRecord`.
+   - Proven through the singleton cast to `dScMgBase_c *`: the score and record helpers `Mg_GetSessionBest`, `020adbc0`, `020adbe0`, `020ada40`, `020ad940` and `020b0b1c` in `src/minigame/minigame_scene_base.cpp`. `+0x4650` is now `mTopRecord`, read by name in `Mg_SetTopRecord` and `Mg_GetTopRecord`.
    - Access to the same block through `this` or a `dScMgBase_c *` matches: `dScMgBase_c::BeforeInitResources`, `BeforeBehavior` and `OpenMenu` all use the names.
    - Proven through an unreassigned `char *c = (char *)this` alias, 27 reads across Bomroom, Panel, Teresa, Trampoline2 and `dMg3DEspAnimSet_c` (pass 2, 2026-10-15). The `char *` exception above was disproved for a `dScMgBase_c *` base: `Mg_SetTopRecord` emits the same split.
 2. **`char *c = (char *)this` inside a real member.**
@@ -36,11 +36,11 @@ A pass must not change a single emitted byte or relocation target.
    - Measured negative for `Fix12<int>` by value: `dExtAnmTexSRT_c::SetFile` costs at least 12 bytes in `dScMg3DEsp_c::InitResources`. The Fix12-by-value `OAM::Render` overloads in `d_s_mg_base.cpp` stay mangled for the same reason.
    - Proven in the ov004 runtime: `ApproachLinear` and `ApproachLinear2` (`Mg_UpdateMenu`, the MgFx pool, `unit020b2c84`), `cstd::fdiv`, `Sound::LoadAndSetMusic_Layer1` (`Mg_RestoreMusic`), `OAM::Render` with a `Matrix2x2 *` and `OAM::RenderSub` (the sprite wrappers), and `Sound::PlayBank2_2D` in `dMgState_c` (through a local declaration; including `Sound.h` renumbers a pinned static, see theme 16).
    - Measured negative: `Sound::PlaySub` stays mangled in `d_s_mg_base.cpp`.
-   - Blocked, not measured, for `cstd::atan2`: it keeps its mangled name because no readable spelling links (`src/minigames/d_s_mg_hanachan_methods.cpp`).
+   - Blocked, not measured, for `cstd::atan2`: it keeps its mangled name because no readable spelling links (`src/minigame/which_wiggler_steps.cpp`).
    - No header declares the SDK namespaces `GX`, `GXS` and `G2S`. A local namespace declaration compiles identically (the `InitResources` of `dScMgPachinko2_c` and `dScMg3DEsp_c`), but was not applied: a shared header is the readable form.
 4. **Hand-built factories** (`fBase_c::operator new`, the base `C2`, then vptr stores).
    - Readable form: `return new dScMgX_c;`.
-   - Proven: `dScMgMemory2_c`'s factory, and the factories of `dScMgBomroom_c`, `dScMgCurling_c`, `dScMgPachinko_c`, `dScMgPanel_c` and `dScMgTeresa_c`, once one-function `d_s_mg_*.cpp` files and now each folded into its class's TU under `src/game/actors/`, and the one-function factory in `src/minigames/d_s_mg_curling2.cpp`. The form is C++, so the file is a `.cpp` that starts with `//cpp`. rombuild picks the language from `//cpp`, so the rename from `.c` changed no byte.
+   - Proven: `dScMgMemory2_c`'s factory, and the factories of `dScMgBomroom_c`, `dScMgCurling_c`, `dScMgPachinko_c`, `dScMgPanel_c` and `dScMgTeresa_c`, once one-function `d_s_mg_*.cpp` files and now each folded into its class's TU under `src/game/actors/`, and the one-function factory in `src/minigame/shell_smash.cpp`. The form is C++, so the file is a `.cpp` that starts with `//cpp`. rombuild picks the language from `//cpp`, so the rename from `.c` changed no byte.
    - Measured negative where the factory constructs a member that the header keeps as raw bytes, so the implicit constructor never calls it. Sizes are the `new` form against the ROM:
      - Coin: 0x34 against 0x48, without `func_0203b9b4(this + 0x51c4, 1)`. An inline class constructor making that call, tried in a scratch copy of the header, matches.
      - 3DEsp: 0x50 against 0x90, without the two `dExtSimpleModel_c`, the `dMg3DEspModel_c` and the `dExtAnmTexSRT_c` constructors.

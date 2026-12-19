@@ -56,7 +56,7 @@
       "disposition": "fixed",
       "id": "BASE-PROV01",
       "kind": "provenance",
-      "location": "include/dScMgBase_c.h:113; include/dScMgBase_c.h:116; include/dScMgBase_c.h:1034",
+      "location": "include/minigame/minigame_scene_base.h:113; include/minigame/minigame_scene_base.h:116; include/minigame/minigame_scene_base.h:1034",
       "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "Matching the minigame scene's slots18/19 does not disprove the different actor hierarchy's declarations merely because their slot indices coincide. Also, the last-observed-field note 0x465c is stale: mSceneKind at0x465e is initialized by the actual constructor."
     },
@@ -64,7 +64,7 @@
       "disposition": "fixed",
       "id": "BASE-PROV02",
       "kind": "provenance",
-      "location": "include/dScMgBase_c.h:160,172,191,194,225",
+      "location": "include/minigame/minigame_scene_base.h:160,172,191,194,225",
       "reason": "Current unchanged base header slots22-25 explicitly separate actor and minigame signatures and remove deleted-table references; independently inspected this turn. Correction predates this readability candidate; no header repair or unrelated byte acceptance is claimed. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "Slots22-25 retain false cross-hierarchy claims and explanations pointing at the removed slot21 table."
     },
@@ -100,7 +100,7 @@
       "disposition": "fixed",
       "id": "CUP-03-P",
       "kind": "provenance",
-      "location": "include/dScMgCup_c.h:31; include/dScMgCup_c.h:41; include/dScMgCup_c.h:100; include/dScMgCup_c.h:122",
+      "location": "include/minigame/cup_shuffle.h:31; include/minigame/cup_shuffle.h:41; include/minigame/cup_shuffle.h:100; include/minigame/cup_shuffle.h:122",
       "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "The raw 0x19c declaration boundary is not the proven component extent: func_ov006_020c33dc writes component+0x1a4/+0x1a8, scene+0x50dc/+0x50e0. The tail has matched accesses through scene+0x546d. Do not call live remainder bytes unaccessed padding."
     },
@@ -136,7 +136,7 @@
       "disposition": "fixed",
       "id": "CUP-07",
       "kind": "provenance",
-      "location": "src/actors/dScMgCup_c.cpp; include/dScMgCup_c.h; config/tu_manifest.d/ov006/dScMgCup_c.json:notes",
+      "location": "src/actors/dScMgCup_c.cpp; include/minigame/cup_shuffle.h; config/tu_manifest.d/ov006/dScMgCup_c.json:notes",
       "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "Current source prose no longer describes obsolete shadow views or universal raw-address requirements."
     },
@@ -153,7 +153,7 @@
       "id": "CUP-09",
       "issue": "#2492",
       "kind": "reconstruction",
-      "location": "include/dScMgCup_c.h:CupPosition; src/actors/dScMgCup_c.cpp:member accesses and InitResources",
+      "location": "include/minigame/cup_shuffle.h:CupPosition; src/actors/dScMgCup_c.cpp:member accesses and InitResources",
       "owner": "issue2492 humanizer/integrator support through andrewboudreau",
       "reason": "Inherited partial reconstruction remains assigned to the recorded owner and issue. Current base includes later named-field/component improvements, so this carries remaining helper, lifecycle and raw-layout work rather than claiming every historical raw view still exists. This minigame promotion does not claim to finish those unrelated classes. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "Replace the whole-object Obj6e view and measured raw member accesses with actual class storage."
@@ -246,7 +246,7 @@
       "disposition": "fixed",
       "id": "LUI2876-09",
       "kind": "reconstruction",
-      "location": "src/actors/dScMgLuigi_c.cpp:2310; include/dScMgBase_c.h; src/_ZN11dScMgBase_cC2Ev.cpp",
+      "location": "src/actors/dScMgLuigi_c.cpp:2310; include/minigame/minigame_scene_base.h; src/_ZN11dScMgBase_cC2Ev.cpp",
       "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "Ordinary complete scene construction matches the literal factory."
     },
@@ -262,7 +262,7 @@
       "disposition": "fixed",
       "id": "LUI2876-11",
       "kind": "reconstruction",
-      "location": "include/dScMgLuigi_c.h:83; src/actors/dScMgLuigi_c.cpp: UpdateIris and Behavior",
+      "location": "include/minigame/wanted.h:83; src/actors/dScMgLuigi_c.cpp: UpdateIris and Behavior",
       "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "Genuine PMF dispatch exposed two previously banked converted criteria."
     },
@@ -362,7 +362,7 @@
       "disposition": "fixed",
       "id": "MEM2875-08",
       "kind": "reconstruction",
-      "location": "include/dScMgMemory2_c.h; include/dScMgSingle3DBase_c.h; src/actors/dScMgMemory2_c.cpp; config/tu_manifest.d/ov006/dScMgMemory2_c.json",
+      "location": "include/minigame/memory_master.h; include/minigame/single_screen_3d_base.h; src/actors/dScMgMemory2_c.cpp; config/tu_manifest.d/ov006/dScMgMemory2_c.json",
       "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "repair": "Declare existing tracker constructor and inline shared-state initialization, then use ordinary scene new; license only the two proven unreferenced compiler-emitted destructor bodies under existing policy.",
       "summary": "Ordinary factory was blocked by two missing genuine member constructor declarations, not by an equivalent-source compiler constraint."
@@ -372,7 +372,7 @@
       "id": "MG0930-PROV01",
       "kind": "provenance",
       "location": "src/actors/dScMgSmartball_c.cpp:1939",
-      "reason": "Independently inspected current baseline and candidate Smartball helper comment at src/minigames/d_s_mg_smartball.cpp:1803. It describes object fixed-point2D coordinates and distance checks; the obsolete daPly_c/mangled-helper/src-only narrative is absent. The current helper is a native cMgSmartball_pakkun_c::CheckBall member. This correction predates the Cup input and its entire source file is unchanged; no new Smartball repair or whole-class acceptance is claimed.",
+      "reason": "Independently inspected current baseline and candidate Smartball helper comment at src/minigame/bingo_ball.cpp:1803. It describes object fixed-point2D coordinates and distance checks; the obsolete daPly_c/mangled-helper/src-only narrative is absent. The current helper is a native cMgSmartball_pakkun_c::CheckBall member. This correction predates the Cup input and its entire source file is unchanged; no new Smartball repair or whole-class acceptance is claimed.",
       "summary": "Collision-helper comment describes a mangled daPly_c helper and a src-only migration, but the current helper is func_ov006_02110244 in a production promotion.",
       "inherited_disposition": "open"
     },
@@ -381,7 +381,7 @@
       "id": "MG0930-PROV02",
       "kind": "provenance",
       "location": "src/actors/dScMgSmartball_c.cpp:590",
-      "reason": "Independently inspected current baseline and candidate destructor comment at src/minigames/d_s_mg_smartball.cpp:543. It explicitly limits the out-of-line-call statement to the pinned2004/b56 build and the observed ROM bl; it no longer asserts a universal cross-TU prohibition. The entire Smartball source is unchanged from121ca67. This correction predates Cup and no new Smartball repair or whole-class acceptance is claimed.",
+      "reason": "Independently inspected current baseline and candidate destructor comment at src/minigame/bingo_ball.cpp:543. It explicitly limits the out-of-line-call statement to the pinned2004/b56 build and the observed ROM bl; it no longer asserts a universal cross-TU prohibition. The entire Smartball source is unchanged from121ca67. This correction predates Cup and no new Smartball repair or whole-class acceptance is claimed.",
       "summary": "Destructor banner overstates a universal cross-TU inlining prohibition.",
       "inherited_disposition": "open"
     },
@@ -434,7 +434,7 @@
       "disposition": "fixed",
       "id": "SOUND-PROV01",
       "kind": "provenance",
-      "location": "include/dScMgSound_c.h:10; include/dScMgSound_c.h:60; src/actors/dScMgSound_c.cpp:145; src/actors/dScMgSound_c.cpp:407; src/actors/dScMgSound_c.cpp:413; src/actors/dScMgSound_c.cpp:596; src/actors/dScMgSound_c.cpp:1912",
+      "location": "include/minigame/boom_box.h:10; include/minigame/boom_box.h:60; src/actors/dScMgSound_c.cpp:145; src/actors/dScMgSound_c.cpp:407; src/actors/dScMgSound_c.cpp:413; src/actors/dScMgSound_c.cpp:596; src/actors/dScMgSound_c.cpp:1912",
       "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "A constructor/destructor at +0x4f38 does not prove the entire 0x6f4 tail is one helper object. Existing source uses tail state through +0x5628. InitResources, Behavior, Render and func_ov006_0211bc8c repeat the unsupported ownership claim. Render makes seven calls, six scene and one component. The source spelling of split literals is not recovered from machine instructions. The PMF entry is eight bytes, not one word. The func_ov006_0211a5ec address comment incorrectly says 0x0211ab80."
     },
@@ -454,7 +454,7 @@
       "disposition": "fixed",
       "id": "TERESA-PROV01",
       "kind": "provenance",
-      "location": "include/dScMgTeresa_c.h:6",
+      "location": "include/minigame/hide_and_boo_seek.h:6",
       "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
       "summary": "The own-slot banner omits slot18 and claims slot34 is still an extern C helper. Both OnYoshiTryEat and Virtual88 already have real member declarations and definitions."
     },
@@ -462,7 +462,7 @@
       "id": "cup-table-interiors-001",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/minigames/d_s_mg_cup.cpp: Cup_PickShuffleSpeed and four table definitions",
+      "location": "src/minigame/cup_shuffle.cpp: Cup_PickShuffleSpeed and four table definitions",
       "summary": "Two +4 field identities no longer pretend to be separate arrays or separate storage.",
       "reason": "Use actual .y/.b members; all raw function bodies and canonical relocation destinations preserved; actual compiled parent extents and final ELF labels proven."
     },
@@ -498,7 +498,7 @@
       "id": "cup-natural-alignment-001",
       "kind": "correctness",
       "disposition": "fixed",
-      "location": "src/minigames/d_s_mg_cup.cpp sCupFxFrameSprites",
+      "location": "src/minigame/cup_shuffle.cpp sCupFxFrameSprites",
       "summary": "Removed the explicit alignment annotation introduced to satisfy the former tool model.",
       "reason": "All71emitteddefinitions,34functions,payloads,sizes and exact relocation tuples remain unchanged; only rawtable alignment4->1 differs. Fullfive-section and actualnormal25provider+fullvtable/fullROM proofs pass using accepted ALIGNALL4 tooling.",
       "issue": "#4039"

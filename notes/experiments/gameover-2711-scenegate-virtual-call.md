@@ -43,5 +43,5 @@ MATCHING VERSIONS: 2004/b56
 
 - verdict: DISPROVED
 
-Current source locations after PRs #3840 and #3853: [src/game/stages/d_s_game_over.cpp](../../src/game/stages/d_s_game_over.cpp).
+Current source locations after PRs #3840 and #3853: [src/game/scene/game_over_scene.cpp](../../src/game/stages/d_s_game_over.cpp).
 The experiment and commands above retain the paths at `tested_commit`.

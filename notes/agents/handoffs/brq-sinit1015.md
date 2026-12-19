@@ -1,6 +1,6 @@
 # Amp native static initialization
 
-Input/base: `53dc648eaf7d24847f461a193a3f81203cf4d098`. Production TU: `ov070/daBrq_c`, `src/game/actors/d_a_brq.cpp`. Producer: `codex-brq-sinit1015`, task `brq-sinit1015`. Endpoint is a scoped PR; no merge requested or performed. Independent source acceptance remains pending for the exact published candidate/base.
+Input/base: `53dc648eaf7d24847f461a193a3f81203cf4d098`. Production TU: `ov070/daBrq_c`, `src/game/actors/enemy/amp.cpp`. Producer: `codex-brq-sinit1015`, task `brq-sinit1015`. Endpoint is a scoped PR; no merge requested or performed. Independent source acceptance remains pending for the exact published candidate/base.
 
 ## Source and ROM evidence
 
@@ -10,7 +10,7 @@ Six ordinary C++ PMF descriptor imports copy into the native three-row State tab
 
 Existing .text ownership 0x02120570..0x02121118 and class metadata .data 0x0212323c..0x021232f4 remain unchanged. Added native ownership: .init 0x02122d80..0x02122f30 (432 bytes), .ctor 0x021230a8..0x021230ac (4 bytes), .bss 0x021235ec..0x02123698 (172 bytes: five 8-byte handles, six 12-byte registration nodes, one 12-byte vector, three 16-byte state rows). The old handwritten C++ shard is retired from source and complete delinks; it was absent from CONVERTED, so no conversion ledger changes. Credit remains by ROM address.
 
-Six compiler registration nodes are exposed under unused short configured labels @228, @229, @230, @232, @233, @234 at the original addresses. Their renames, binding exposure, exact import aliases and licensed section order change no bytes, storage, relocation records or addends. Existing metadata externalization and vtable address-point policies are retained. The state comment in include/daBrq_c.h now correctly identifies BSS/native initialization; no declaration or layout changes. affected_src reports only this production source consumes that header.
+Six compiler registration nodes are exposed under unused short configured labels @228, @229, @230, @232, @233, @234 at the original addresses. Their renames, binding exposure, exact import aliases and licensed section order change no bytes, storage, relocation records or addends. Existing metadata externalization and vtable address-point policies are retained. The state comment in include/game/actors/enemy/amp.h now correctly identifies BSS/native initialization; no declaration or layout changes. affected_src reports only this production source consumes that header.
 
 The typed resource definitions also replace three raw loaded-file layout casts and two redundant animation casts with field access. The complete pinned 17,120-byte compiler object is identical before/after that cleanup and final formatting: SHA-256 4567d371b8a6709718bed43cf8fd30ef1c683af721b916325311ed953b1b9181. All 19 original method byte arrays and relocation records are unchanged from the untouched input object.
 
@@ -39,8 +39,8 @@ python tools/tubuild.py linkcheck --baseline -j16
 python tools/tubuild.py linkcheck ov070/daBrq_c -j16
 python tools/rombuild.py -j16 --no-rom --report-json build/brq-production.json
 python tools/prepush_linkcheck.py --range 53dc648eaf7d24847f461a193a3f81203cf4d098..HEAD
-python tools/romdata_check.py --files src/game/actors/d_a_brq.cpp --json build/brq-romdata.json
-python tools/affected_src.py include/daBrq_c.h
+python tools/romdata_check.py --files src/game/actors/enemy/amp.cpp --json build/brq-romdata.json
+python tools/affected_src.py include/game/actors/enemy/amp.h
 python tools/source_style.py --base 53dc648eaf7d24847f461a193a3f81203cf4d098
 python tools/check_decl_agreement.py --changed 53dc648eaf7d24847f461a193a3f81203cf4d098
 python tools/tiers_ratchet.py --check

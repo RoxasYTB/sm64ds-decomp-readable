@@ -1,14 +1,14 @@
 {
   "id": "ov007/unit020b6eb4",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_menu_main.cpp",
-  "promoted_source": "src/ui/menus/dsmt_menu_main.cpp",
+  "source": "src/menu/core/menu_main_loop.cpp",
+  "promoted_source": "src/menu/core/menu_main_loop.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous run 0x020b6eb4..0x020b72a0, 5 functions, all byte-matched from the one unit source. It is exactly the gap build/tu_map.json leaves between its unattributed ov007 units 0x020ad660..0x020b6eb4 and 0x020b72a0..0x020cc028.",
     "data window: the bss word sFrameReady (clear while an entry point runs, set once it is done) is referenced by these five functions and nothing else in the overlay.",
-    "module shape: the menu's five entry points, all called from dScDSMT_c (src/game/stages/d_s_dsmt.cpp): bring-up (func_ov007_020b7138), per-frame logic (020b7090), per-frame draw (020b7040), per-frame display work (020b6eb4) and teardown (020b6f4c).",
+    "module shape: the menu's five entry points, all called from dScDSMT_c (src/menu/menu_scene.cpp): bring-up (func_ov007_020b7138), per-frame logic (020b7090), per-frame draw (020b7040), per-frame display work (020b6eb4) and teardown (020b6f4c).",
     "start edge (high): Work_CreateDisplay, the previous function, is one of the bring-up's builders and does not touch 0x02103430. End edge (high): Display_Upload is the display hook func_ov007_020b6eb4 calls and opens the next tu_map unit."
   ],
   "sections": [
@@ -72,7 +72,7 @@
   ],
   "notes": [
     "sFrameReady is this unit's .bss. The work-block pointer stays reached by extern.",
-    "Folded from 5 sources (3 C, 2 C++) that each declared a private view of the work block; the unit reads it through include/Ov007Work.h, which now names the two words these functions give meaning to (frameCount at 0x000, choiceReady at 0x014). The bring-up's argument record is typed as Ov007MenuHooks."
+    "Folded from 5 sources (3 C, 2 C++) that each declared a private view of the work block; the unit reads it through include/menu/core/menu_work.h, which now names the two words these functions give meaning to (frameCount at 0x000, choiceReady at 0x014). The bring-up's argument record is typed as Ov007MenuHooks."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

@@ -1,8 +1,8 @@
 {
   "id": "ov072/daPgBby_c",
   "module": "ov072",
-  "source": "src/game/actors/d_a_pg_bby.cpp",
-  "promoted_source": "src/game/actors/d_a_pg_bby.cpp",
+  "source": "src/game/actors/npc/baby_penguin.cpp",
+  "promoted_source": "src/game/actors/npc/baby_penguin.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -926,7 +926,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_pg_bby.cpp",
+      "symbol": "__sinit_baby_penguin.cpp",
       "address": "0x02122414",
       "size": "0x2f4",
       "evidence": "native compiler initializer; all756bytes and call/data relocation destinations match retail"
@@ -934,7 +934,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_pg_bby.cpp",
+      "symbol": ".p__sinit_baby_penguin.cpp",
       "address": "0x02122714",
       "size": "0x4",
       "evidence": "native ctor-table pointer to owned initializer"
@@ -1186,13 +1186,13 @@
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": ".p__sinit_d_a_pg_bby.cpp",
+      "symbol": ".p__sinit_baby_penguin.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "__sinit_d_a_pg_bby.cpp",
+      "symbol": "__sinit_baby_penguin.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
@@ -1336,7 +1336,7 @@
       "source": "0x02122714",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_pg_bby.cpp",
+      "symbol": "__sinit_baby_penguin.cpp",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122414"

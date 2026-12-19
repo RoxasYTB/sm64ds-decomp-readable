@@ -13,26 +13,26 @@
     .data_gap6  start:0x0211488c end:0x02114960 kind:data align:4
     .bss        start:0x02114960 end:0x02114b00 kind:bss align:32
 
-src/game/stages/d_s_map_ov015.cpp:
+src/game/stage/course/whomps_fortress.cpp:
     complete
     .rodata start:0x02112e0c end:0x02112f9c
     .data start:0x02113440 end:0x02114318
 
-src/game/actors/d_a_obj_bk_billboard.cpp:
+src/game/actors/object/fortress_pole_sign.cpp:
     complete
     .text start:0x021111a0 end:0x02111314
     .init start:0x02112f9c end:0x02112fdc
     .ctor start:0x02113410 end:0x02113414
     .bss start:0x02114960 end:0x02114974
 
-src/game/actors/d_a_obj_bk_botaosi.cpp:
+src/game/actors/object/knock_down_plank.cpp:
     complete
     .text start:0x02111314 end:0x02111ba0
     .init start:0x02112fdc end:0x02113048
     .ctor start:0x02113414 end:0x02113418
     .bss start:0x02114974 end:0x0211499c
 
-src/game/actors/d_a_obj_bk_dossunbar.cpp:
+src/game/actors/platform/fortress_moving_bar.cpp:
     complete
     .text start:0x02111ba0 end:0x02112290
     .init start:0x02113048 end:0x02113264
@@ -40,21 +40,21 @@ src/game/actors/d_a_obj_bk_dossunbar.cpp:
     .bss start:0x0211499c end:0x02114a5c
     .data.dos_ptr start:0x02114534 end:0x0211454c
 
-src/game/actors/d_a_obj_bk_lift.cpp:
+src/game/actors/platform/fortress_tower_step.cpp:
     complete
     .text start:0x02112290 end:0x02112944
     .init start:0x02113264 end:0x021132d0
     .ctor start:0x0211341c end:0x02113420
     .bss start:0x02114a5c end:0x02114a84
 
-src/game/actors/d_a_obj_bk_rotebar.cpp:
+src/game/actors/platform/fortress_rotating_bridge.cpp:
     complete
     .text start:0x02112944 end:0x02112bd0
     .init start:0x021132d0 end:0x0211333c
     .ctor start:0x02113420 end:0x02113424
     .bss start:0x02114a84 end:0x02114aac
 
-src/game/actors/d_a_obj_bk_ukisima.cpp:
+src/game/actors/platform/fortress_rotating_platform.cpp:
     complete
     .text start:0x02112bd0 end:0x02112cf4
     .init start:0x0211333c end:0x021133a8
@@ -63,7 +63,7 @@ src/game/actors/d_a_obj_bk_ukisima.cpp:
     .data.post start:0x021147a4 end:0x02114868
     .data.uki_angle start:0x02114794 end:0x02114796
 
-src/game/actors/d_a_obj_bk_fall_block.cpp:
+src/game/actors/platform/fortress_fall_block.cpp:
     complete
     .text start:0x02112cf4 end:0x02112e0c
     .init start:0x021133a8 end:0x02113410

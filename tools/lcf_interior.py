@@ -1,7 +1,7 @@
 """Define, at link time, ROM functions that live inside another source's body.
 
 A hand-asm source can cover several ROM functions in one asm block.
-`src/system/runtime/fp/SoftFp_Compare3Way.c` is the ITCM soft-float routine at
+`src/lib/runtime/fp/softfp_compare.c` is the ITCM soft-float routine at
 0x01ff97d8..0x01ffa344: symbols.txt splits it into five functions (97d8, 98f4,
 99a4, 9d40 `_deq`, 9e2c), but branches cross every boundary into interior
 labels, so it is one asm block. mwccarm cannot export a second name from an asm
@@ -426,20 +426,20 @@ def _elf_names(data):
 # symbols.txt row. The older complete ITCM block (SoftFp_Compare3Way.c) is not here:
 # `patch` defines its interior rows inside `.itcm`, which satisfies dsd as well.
 _ALIAS_OBJECTS = {
-    "_dadd.o": "src/_dadd.c",
-    "_dmul.o": "src/_dmul.c",
-    "_ll_ufrom_d.o": "src/_ll_ufrom_d.c",
-    "_dsub.o": "src/_dsub.c",
-    "_fadd.o": "src/_fadd.c",
-    "_ffix.o": "src/_ffix.c",
-    "_ffltu.o": "src/_ffltu.c",
-    "_fflt.o": "src/_fflt.c",
-    "_fsub.o": "src/_fsub.c",
-    "_ll_udiv.o": "src/_ll_udiv.c",
-    "_ull_mod.o": "src/_ull_mod.c",
-    "_ll_sdiv.o": "src/_ll_sdiv.c",
-    "_s32_div_f.o": "src/_s32_div_f.c",
-    "_u32_div_f.o": "src/_u32_div_f.c",
+    "softfp_double_add.o": "src/lib/runtime/fp/softfp_double_add.c",
+    "softfp_double_multiply.o": "src/lib/runtime/fp/softfp_double_multiply.c",
+    "int64_from_double.o": "src/lib/runtime/int/int64_from_double.c",
+    "softfp_double_subtract.o": "src/lib/runtime/fp/softfp_double_subtract.c",
+    "softfp_float_add.o": "src/lib/runtime/fp/softfp_float_add.c",
+    "softfp_float_to_int.o": "src/lib/runtime/fp/softfp_float_to_int.c",
+    "softfp_uint_to_float.o": "src/lib/runtime/fp/softfp_uint_to_float.c",
+    "softfp_int_to_float.o": "src/lib/runtime/fp/softfp_int_to_float.c",
+    "softfp_float_subtract.o": "src/lib/runtime/fp/softfp_float_subtract.c",
+    "int64_unsigned_divide.o": "src/lib/runtime/int/int64_unsigned_divide.c",
+    "int64_unsigned_modulo.o": "src/lib/runtime/int/int64_unsigned_modulo.c",
+    "int64_signed_divide.o": "src/lib/runtime/int/int64_signed_divide.c",
+    "int32_signed_divide.o": "src/lib/runtime/int/int32_signed_divide.c",
+    "int32_unsigned_divide.o": "src/lib/runtime/int/int32_unsigned_divide.c",
 }
 
 _NAMED = re.compile(

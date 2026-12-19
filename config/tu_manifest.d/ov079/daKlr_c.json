@@ -1,8 +1,8 @@
 {
   "id": "ov079/daKlr_c",
   "module": "ov079",
-  "source": "src/game/actors/d_a_klr.cpp",
-  "promoted_source": "src/game/actors/d_a_klr.cpp",
+  "source": "src/game/actors/enemy/bullet_bill.cpp",
+  "promoted_source": "src/game/actors/enemy/bullet_bill.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -119,7 +119,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_klr.cpp",
+      "symbol": "__sinit_bullet_bill.cpp",
       "address": "0x021279d4",
       "size": "0x3c",
       "binding": "STB_GLOBAL",
@@ -128,7 +128,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_klr.cpp",
+      "symbol": ".p__sinit_bullet_bill.cpp",
       "address": "0x02127b8c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -162,13 +162,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_klr.cpp",
+      "symbol": "__sinit_bullet_bill.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_klr.cpp",
+      "symbol": ".p__sinit_bullet_bill.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -222,7 +222,7 @@
       "source": "0x02127b8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_klr.cpp",
+      "symbol": "__sinit_bullet_bill.cpp",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x021279d4"
@@ -250,7 +250,7 @@
   ],
   "notes": [
     "Hand-assembled: tubuild create generated the ten class-run members; the zero-gap daKlr_c_classInit factory was folded in by hand, following ov045 d_a_obj_km2_agaru.cpp. The two state functions (func_ov079_0212682c / func_ov079_02126794) and the pose helper func_ov079_02126704 were already inside the tu_map run.",
-    "This file defines the state table sKlrStates. mwcc emits __sinit_d_a_klr.cpp, the ctor word, and the two anonymous pointer-to-member descriptors. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov079_021279d4.c is retired.",
+    "This file defines the state table sKlrStates. mwcc emits __sinit_bullet_bill.cpp, the ctor word, and the two anonymous pointer-to-member descriptors. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov079_021279d4.c is retired.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (28 sections, 128 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
@@ -449,7 +449,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h defines ~Vector3() {} in-class, so every TU holding a Vector3 local (Behavior's hurt source and collider offset, InitResources' offset, the flying state's nose position) emits this 4-byte vague-linkage bx lr. The cartridge's single copy is arm9:0x020072c0; nothing in this TU's .text run calls it."
+      "reason": "include/base_types.h defines ~Vector3() {} in-class, so every TU holding a Vector3 local (Behavior's hurt source and collider offset, InitResources' offset, the flying state's nose position) emits this 4-byte vague-linkage bx lr. The cartridge's single copy is arm9:0x020072c0; nothing in this TU's .text run calls it."
     },
     {
       "symbol": "_ZTI7fBase_c",

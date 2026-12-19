@@ -4,11 +4,11 @@
     .data       start:0x021121c0 end:0x02112d00 kind:data align:32
     .bss        start:0x02112d00 end:0x02112d80 kind:bss align:32
 
-src/game/stages/d_s_map_ov010.cpp:
+src/game/stage/course/castle_first_floor.cpp:
     complete
     .data start:0x021121c0 end:0x02112a78
 
-src/game/actors/d_a_obj_c1_trap.cpp:
+src/game/actors/object/castle_trap.cpp:
     complete
     .text start:0x021111a0 end:0x021119d0
     .init start:0x0211203c end:0x0211211c
@@ -16,7 +16,7 @@ src/game/actors/d_a_obj_c1_trap.cpp:
     .data start:0x02112a78 end:0x02112b64
     .bss start:0x02112d00 end:0x02112d50
 
-src/game/actors/d_a_obj_c1_hikari.cpp:
+src/game/actors/object/castle_light_beam.cpp:
     complete
     .text start:0x021119d0 end:0x02111e10
     .init start:0x0211211c end:0x0211215c
@@ -24,7 +24,7 @@ src/game/actors/d_a_obj_c1_hikari.cpp:
     .bss start:0x02112d50 end:0x02112d64
     .data start:0x02112b64 end:0x02112c24
 
-src/game/actors/d_a_obj_c1_peach.cpp:
+src/game/actors/object/peach_painting.cpp:
     complete
     .text start:0x02111e10 end:0x0211203c
     .init start:0x0211215c end:0x0211219c

@@ -11,28 +11,28 @@ daIbl_c, daShl_c, Klepto, daMip_c, daKing_Donketu_c.
 A recurring source of `unk_` in these headers is the `#else` C twin, which
 restates the whole `fBase_c -> dBase_c -> dActor_c -> dEnemyBase_c` chain flat.
 Those names are not independent claims: they are copied from the base headers that
-own the offsets (`include/fBase_c.h`, `include/dActor_c.h`), and the `#ifdef
+own the offsets (`include/game/framework/process_root.h`, `include/game/actor/game_actor.h`), and the `#ifdef
 __cplusplus` branch of the same header inherits them properly. They are listed
 once, here, rather than per class.
 
 | offset | name | owner |
 | --- | --- | --- |
-| 0x008 | `param1` | `include/fBase_c.h` |
-| 0x08c..0x096 | `mAngleX/Y/Z`, `mPrevAngleX/Y/Z` | `include/dActor_c.h` |
-| 0x0b4 | `mClipOffsetY` | `include/dActor_c.h` |
-| 0x0b8 | `mClipRadius` | `include/dActor_c.h` |
-| 0x0bc | `mClipDistance` | `include/dActor_c.h` |
-| 0x0c0 | `mFarDistance` | `include/dActor_c.h` |
-| 0x0c4 | `mClipResult` | `include/dActor_c.h` |
-| 0x0ce | `mDeathTableID` | `include/dActor_c.h` |
+| 0x008 | `param1` | `include/game/framework/process_root.h` |
+| 0x08c..0x096 | `mAngleX/Y/Z`, `mPrevAngleX/Y/Z` | `include/game/actor/game_actor.h` |
+| 0x0b4 | `mClipOffsetY` | `include/game/actor/game_actor.h` |
+| 0x0b8 | `mClipRadius` | `include/game/actor/game_actor.h` |
+| 0x0bc | `mClipDistance` | `include/game/actor/game_actor.h` |
+| 0x0c0 | `mFarDistance` | `include/game/actor/game_actor.h` |
+| 0x0c4 | `mClipResult` | `include/game/actor/game_actor.h` |
+| 0x0ce | `mDeathTableID` | `include/game/actor/game_actor.h` |
 
 ---
 
-## daWater_Hakidasi_c (`include/daWater_Hakidasi_c.h`, [ov064](../config/arm9/overlays/ov064/symbols.txt))
+## daWater_Hakidasi_c (`include/game/actors/object/jet_stream.h`, [ov064](../config/arm9/overlays/ov064/symbols.txt))
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x300 | `mState` (`State *`) | `src/game/actors/d_a_water_hakidasi.cpp` loads the pointer word at 0x300 every frame, tests the word at `+0x08` of what it points at, and if non-zero calls it as a pointer-to-member on `this`. That is the same object `daPropeller_Heyho_Fire_c::State` describes (`include/daPropeller_Heyho_Fire_c.h`, handler at +0x08) and the same `mState` spelling `daHolhei_c`, `daKing_Donketu_c` and `daBakubaku_c` already use for it. Only `+0x08` is evidenced; the first two words stay padding. |
+| 0x300 | `mState` (`State *`) | `src/game/actors/object/jet_stream.cpp` loads the pointer word at 0x300 every frame, tests the word at `+0x08` of what it points at, and if non-zero calls it as a pointer-to-member on `this`. That is the same object `daPropeller_Heyho_Fire_c::State` describes (`include/game/actors/enemy/fly_guy_fireball.h`, handler at +0x08) and the same `mState` spelling `daHolhei_c`, `daKing_Donketu_c` and `daBakubaku_c` already use for it. Only `+0x08` is evidenced; the first two words stay padding. |
 
 Named later, once `func_ov064_021193b4` was read (the earlier pass missed both
 reads):
@@ -55,11 +55,11 @@ Byte-neutral cleanups made in the same pass (each re-verified with
 
 ---
 
-## daKuriKing_c (`include/daKuriKing_c.h`, [ov074](../config/arm9/overlays/ov074/symbols.txt))
+## daKuriKing_c (`include/game/actors/boss/goomboss.h`, [ov074](../config/arm9/overlays/ov074/symbols.txt))
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x5d0 | `mSpawnPosX` | `InitResources` ([src/game/actors/d_a_kuri_king.cpp](../src/game/actors/d_a_kuri_king.cpp)) copies `self+0x5c` (mPosX) into `self+0x5d0` once, immediately after the collision cylinders are sized, and nothing writes it again. |
+| 0x5d0 | `mSpawnPosX` | `InitResources` ([src/game/actors/boss/goomboss.cpp](../src/game/actors/d_a_kuri_king.cpp)) copies `self+0x5c` (mPosX) into `self+0x5d0` once, immediately after the collision cylinders are sized, and nothing writes it again. |
 | 0x5d4 | `mSpawnPosY` | same, from `self+0x60` (mPosY). |
 | 0x5d8 | `mSpawnPosZ` | same, from `self+0x64` (mPosZ). |
 
@@ -71,14 +71,14 @@ spells properly:
 | 0x09c | `mVertAccel` | `dActor_c`'s field; `InitResources` sets it to `-0xa000`, i.e. gravity. |
 | 0x0a0 | `mTerminalVelocity` | `dActor_c`'s field; `InitResources` sets it to `-0x3c000`. |
 | 0x3ac | `mCylClsnPos[9]` | The header's own note already said `unk_3b8..unk_3cc` were elements 1 and 2 of the C++ branch's `Vector3 mCylClsnPos[3]`. The twin now spells the whole array flat instead of six of its nine scalars. `Behavior` reads elements 1 and 2 as the two footfall positions. |
-| 0x3d8 | `mMaterialChangerFrame` | `mMaterialChanger` sits at 0x3d0 and its `Animation` base puts the 20.12 playback cursor at +0x08 (`include/dExtFrameCtrl_c.h`). `InitResources` stores `data_ov074_02122e04[mSizeIndex] << 12` there — a frame number in 20.12. |
+| 0x3d8 | `mMaterialChangerFrame` | `mMaterialChanger` sits at 0x3d0 and its `Animation` base puts the 20.12 playback cursor at +0x08 (`include/engine/animation/frame_control.h`). `InitResources` stores `data_ov074_02122e04[mSizeIndex] << 12` there — a frame number in 20.12. |
 | 0x3f0 | `mTextureSequenceSpeed` | `mTextureSequence` sits at 0x3e4 and `Animation` puts playback speed at +0x0c. `InitResources` calls `SetFile(..., 0x1000, 0)` and then zeroes this word, freezing the sequence. |
 
 Byte-neutral cleanups (each re-verified, `2004/b56`):
 
 * `Render` — `((char*)this)+0x3e4 / +0x3d0 / +0x3f8` became `&mTextureSequence`,
   `&mMaterialChanger`, `&mTextureTransformer`; `((char*)this)+0x218` became
-  `&mModelAnim.data` (`dExtSimpleModel_c::data` is at +0x08, `include/dExtSimpleModel_c.h`).
+  `&mModelAnim.data` (`dExtSimpleModel_c::data` is at +0x08, `include/engine/model/model_simple.h`).
 * `Behavior` — `((char*)this)+0x40c` became `&mWithMeshClsn`, `+0x110` became
   `(char *)mdCc_cs`, `+0x74` became `&mCamSpacePosX`.
 
@@ -86,15 +86,15 @@ Byte-neutral cleanups (each re-verified, `2004/b56`):
 shard `_ZN12daKuriKing_c13InitResourcesEv.cpp`, an `extern "C"` function over a
 bare `char *self` that never included the header, so its offsets were not member
 accesses to collapse. It has since been folded into
-[src/game/actors/d_a_kuri_king.cpp](../src/game/actors/d_a_kuri_king.cpp) as a real method.
+[src/game/actors/boss/goomboss.cpp](../src/game/actors/d_a_kuri_king.cpp) as a real method.
 
 ---
 
-## daWanwan_c (`include/daWanwan_c.h`, [ov014](../config/arm9/overlays/ov014/symbols.txt))
+## daWanwan_c (`include/game/actors/enemy/chain_chomp.h`, [ov014](../config/arm9/overlays/ov014/symbols.txt))
 
 Bodies read: the `Behavior`, `InitResources` and `Render` members, then in
 one-function files, now all consolidated into the promoted TU
-`src/game/actors/d_a_wanwan.cpp`.
+`src/game/actors/enemy/chain_chomp.cpp`.
 
 | offset | name | evidence |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ one-function files, now all consolidated into the promoted TU
 | 0x5ec | `mSpawnPosX` | `InitResources` copies `self+0x5c/0x60/0x64` into `self+0x5ec/0x5f0/0x5f4` and then adds `0xc8000` to each of the live position words, so these three are where the actor started. |
 | 0x5f0 | `mSpawnPosY` | as above, and `Behavior` clamps `mPosY` up to `mSpawnPosY + 0xc8000` every frame — the rest height the chomp hangs at. |
 | 0x5f4 | `mSpawnPosZ` | as above. |
-| 0x608 | `mStumpUniqueID` | `InitResources` calls `dActor_c::Spawn(0x1b, 0x11, &mPosX, ...)` and stores `spawned + 4` here. `fBase_c + 0x04` is `uniqueID` (`include/fBase_c.h`). ACTOR_SPAWN_TABLE at 0x02090864, entry 0x1b, points at 0x02135298 = `g_profile_PILE`; and the very next line writes `spawned + 0x320`, which `include/daObjPile_c.h` declares as `daObjPile_c::mBusy`. Two independent witnesses for the same class. |
+| 0x608 | `mStumpUniqueID` | `InitResources` calls `dActor_c::Spawn(0x1b, 0x11, &mPosX, ...)` and stores `spawned + 4` here. `fBase_c + 0x04` is `uniqueID` (`include/game/framework/process_root.h`). ACTOR_SPAWN_TABLE at 0x02090864, entry 0x1b, points at 0x02135298 = `g_profile_PILE`; and the very next line writes `spawned + 0x320`, which `include/game/actors/object/stump.h` declares as `daObjPile_c::mBusy`. Two independent witnesses for the same class. |
 | 0x60c | `mFenceUniqueID` | `Behavior` lazily fills it with `dActor_c::FindWithActorID(0x29, 0)->uniqueID`. ACTOR_SPAWN_TABLE entry 0x29 points at 0x0211488c = `g_profile_WANWAN_SHUTTER` (historical alias `ChainChompFence_SpawnInfo`), in this same overlay. |
 | 0x61c | `mIsOnGround` | `Behavior` clears it at the top of the frame and sets it to 1 in exactly the branch that had to clamp `mPosY` up to the rest height. |
 | 0x61d | `mWasOnGround` | last statement of that block is `mWasOnGround = mIsOnGround`, and [func_ov014_02111fb8](../src/game/actors/d_a_wanwan.cpp) fires only when the clamp happens *and* `mWasOnGround == 0` — a rising-edge one-shot. |
@@ -128,7 +128,7 @@ Byte-neutral cleanups (each re-verified, `2004/b56`):
 * `Behavior` — two `((char*)this) + 0x110` became `&mdCcAcPos_c`.
 * `Render` — `((char *)this) + 0x1dc` became `(char *)mLinkModels`.
 
-The promoted TU `src/game/actors/d_a_wanwan.cpp` carries the same renames. rombuild
+The promoted TU `src/game/actors/enemy/chain_chomp.cpp` carries the same renames. rombuild
 cannot see a stale spelling — `(char *)mLinkModels` and `((char *)this) + 0x1dc`
 compile to the same bytes — so what caught the one the reconstruction still
 carried was the readability ratchet (retired with the CONVERTED tier), which
@@ -136,11 +136,11 @@ scores the source text and read the raw-offset cast as a backslide.
 
 ---
 
-## daBmb_c (`include/daBmb_c.h`, ov102)
+## daBmb_c (`include/game/actors/enemy/bob_omb.h`, ov102)
 
 Bodies read: `daBmb_c::InitResources`, `daBmb_c::Behavior`, `daBmb_c::Render`,
 `daBmb_c::OnYoshiTryEat` and `daBmb_c::OnTurnIntoEgg`, all now in the promoted
-translation unit `src/game/actors/d_a_bmb.cpp`. The class was carried under the coined
+translation unit `src/game/actors/enemy/bob_omb.cpp`. The class was carried under the coined
 name `BobOmb` when these fields were named; ov102 0x0214e4fc holds `7daBmb_c`, so
 the class and its members were renamed to the cartridge's own spelling.
 
@@ -186,10 +186,10 @@ with" flag rather than a counter.
 
 ---
 
-## daBtn_c (`include/daBtn_c.h`, [ov079](../config/arm9/overlays/ov079/symbols.txt))
+## daBtn_c (`include/game/actors/enemy/whomp.h`, [ov079](../config/arm9/overlays/ov079/symbols.txt))
 
 Bodies read: `InitResources`, `Behavior`, `Render`, `OnAimedAtWithEgg` and
-`OnHitByMegaChar`, all now in `src/game/actors/d_a_btn.cpp`.
+`OnHitByMegaChar`, all now in `src/game/actors/enemy/whomp.cpp`.
 
 | offset | name | evidence |
 | --- | --- | --- |
@@ -238,9 +238,9 @@ the offset better than `unk_100` does.
 
 ---
 
-## daIbl_c (`include/daIbl_c.h`, ov100)
+## daIbl_c (`include/game/actors/object/rolling_iron_ball.h`, ov100)
 
-Bodies read (all in `src/game/actors/d_a_ibl.cpp`): `daIbl_c::InitResources`,
+Bodies read (all in `src/game/actors/object/rolling_iron_ball.cpp`): `daIbl_c::InitResources`,
 `daIbl_c::Behavior`, `daIbl_c::Render`.
 
 | offset | name | evidence |
@@ -283,13 +283,13 @@ whole-ROM build is the authority here and it is green.
 
 ---
 
-## daShl_c (`include/daShl_c.h`, ov102)
+## daShl_c (`include/game/actors/item/koopa_shell.h`, ov102)
 
 This header was already largely named. One correction and one collapse:
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x09c | `mVertAccel` (C twin) | The twin called it `mSpeed`, which contradicts `include/dActor_c.h` and the C++ branch above it. `InitResources` writes -0x2000 there and -0x32000 at 0x0a0, the gravity/terminal-velocity pair every sibling writes. |
+| 0x09c | `mVertAccel` (C twin) | The twin called it `mSpeed`, which contradicts `include/game/actor/game_actor.h` and the C++ branch above it. `InitResources` writes -0x2000 there and -0x32000 at 0x0a0, the gravity/terminal-velocity pair every sibling writes. |
 | 0x0a0 | `mTerminalVelocity` (C twin) | as above. |
 
 Left `unk_`:
@@ -306,14 +306,14 @@ Byte-neutral cleanup: `Behavior`'s
 
 ---
 
-## daJango_c (`include/daJango_c.h`, [ov062](../config/arm9/overlays/ov062/symbols.txt))
+## daJango_c (`include/game/actors/enemy/klepto_condor.h`, [ov062](../config/arm9/overlays/ov062/symbols.txt))
 
 The cartridge class is daJango_c. The bodies below were read when they were
-still one file each; they now live in `src/game/actors/d_a_jango.cpp`.
+still one file each; they now live in `src/game/actors/enemy/klepto_condor.cpp`.
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x42c | `mState` (`void *`) | `Behavior` reads the word as a pointer, calls the pointer-to-member at its `+0x08` on `this` every frame, and compares it against the file-scope records [data_ov062_0211e14c](../config/arm9/overlays/ov062/symbols.txt) / [data_ov062_0211e15c](../config/arm9/overlays/ov062/symbols.txt) / [data_ov062_0211e17c](../config/arm9/overlays/ov062/symbols.txt) **by address**. `func_ov062_0211c658` in `src/game/actors/d_a_jango.cpp` is the setter. |
+| 0x42c | `mState` (`void *`) | `Behavior` reads the word as a pointer, calls the pointer-to-member at its `+0x08` on `this` every frame, and compares it against the file-scope records [data_ov062_0211e14c](../config/arm9/overlays/ov062/symbols.txt) / [data_ov062_0211e15c](../config/arm9/overlays/ov062/symbols.txt) / [data_ov062_0211e17c](../config/arm9/overlays/ov062/symbols.txt) **by address**. `func_ov062_0211c658` in `src/game/actors/enemy/klepto_condor.cpp` is the setter. |
 | 0x430 | `mPathNodePosX` | `PathPtr::GetNode(path, &unk_430, mPathNodeIndex)` writes the node here, and the star-carrying branch then does `mPosX = unk_430; mPosY = unk_434; mPosZ = unk_438;`. |
 | 0x434 | `mPathNodePosY` | as above. |
 | 0x438 | `mPathNodePosZ` | as above. |

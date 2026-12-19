@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020c1404",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_texture.cpp",
-  "promoted_source": "src/ui/menus/dsmt_texture.cpp",
+  "source": "src/menu/gfx2d/menu_texture_loader.cpp",
+  "promoted_source": "src/menu/gfx2d/menu_texture_loader.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

@@ -60,7 +60,7 @@
 # The retired enrollment audit, section 4a, has the per-file detail
 # (in git history).
 
-# --- retired extern "C" signature clash with include/decl_common.h ----------------
+# --- retired extern "C" signature clash with include/game/game_decls.h ----------------
 # The file declares a symbol `extern "C"` with one signature and decl_common.h declares
 # the same symbol with C++ linkage and a different parameter type, so mwccarm rejects the
 # pair as an illegal overload and never reaches codegen.

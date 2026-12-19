@@ -1,8 +1,8 @@
 {
   "id": "ov004/dMgPsOpt_c",
   "module": "ov004",
-  "source": "src/minigames/d_mg_ps_opt.cpp",
-  "promoted_source": "src/minigames/d_mg_ps_opt.cpp",
+  "source": "src/minigame/psyche_out_options.cpp",
+  "promoted_source": "src/minigame/psyche_out_options.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -741,7 +741,7 @@
       "source": "0x020b9df0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_mg_ps_opt.cpp",
+      "symbol": "__sinit_psyche_out_options.cpp",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020b9b24"
@@ -908,7 +908,7 @@
     {
       "symbol": "_ZN10dMgPsOpt_cC2Ev",
       "disposition": "deadstrip",
-      "reason": "dMgPsOpt_c::dMgPsOpt_c() is defined once and mwccarm emits the C1/C2 pair from it. dMgPsOpt_c has no base class and is embedded in dScMgBase_c as the member include/dScMgBase_c.h names `dMgPsOpt_c mTouchOptions` at self+0xf4, so it is only ever constructed as a complete object and the retail link kept only _ZN10dMgPsOpt_cC1Ev at ov004:0x020b92c4 (0x16c bytes, licensed and byte-matched by this entry). The C2 emitted here is the same 0x16c-byte body under a second name; tools/relocs.py load_symbol_homes() over all 106 checked-in symbols.txt files (arm9, itcm, dtcm and ov000-ov102) finds C1 under this exact spelling and no C2, so a home count of 0 selects the plain deadstrip."
+      "reason": "dMgPsOpt_c::dMgPsOpt_c() is defined once and mwccarm emits the C1/C2 pair from it. dMgPsOpt_c has no base class and is embedded in dScMgBase_c as the member include/minigame/minigame_scene_base.h names `dMgPsOpt_c mTouchOptions` at self+0xf4, so it is only ever constructed as a complete object and the retail link kept only _ZN10dMgPsOpt_cC1Ev at ov004:0x020b92c4 (0x16c bytes, licensed and byte-matched by this entry). The C2 emitted here is the same 0x16c-byte body under a second name; tools/relocs.py load_symbol_homes() over all 106 checked-in symbols.txt files (arm9, itcm, dtcm and ov000-ov102) finds C1 under this exact spelling and no C2, so a home count of 0 selects the plain deadstrip."
     },
     {
       "symbol": "_ZN10dMgPsOpt_cD2Ev",
@@ -918,30 +918,30 @@
     {
       "symbol": "_ZN9dThIcon_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "include/dThIcon_c.h defines ~dThIcon_c() {} inline, so any TU that destroys a dThIcon_c subobject re-emits it as vague linkage -- here STB_LOPROC, 0x10 bytes. dMgPsOpt_c::TouchIcon_c derives from dThIcon_c, so ~TouchIcon_c runs the base-object variant and mwccarm materialises it in this object. Unlike Vector3's inline destructor, this one has no ROM home at all: tools/relocs.py load_symbol_homes() over all 106 checked-in symbols.txt files (arm9, itcm, dtcm and ov000-ov102) finds no dThIcon_c destructor of any variant, only _ZN9dThIcon_c6RenderEv and _ZN9dThIcon_c8BehaviorEv in ov001 plus the class's RTTI and vtable records. A home count of 0 means there is no cartridge body to compare against, so this is a plain deadstrip and specifically not a deadstrip-duplicate."
+      "reason": "include/menu/hud/touch_icon.h defines ~dThIcon_c() {} inline, so any TU that destroys a dThIcon_c subobject re-emits it as vague linkage -- here STB_LOPROC, 0x10 bytes. dMgPsOpt_c::TouchIcon_c derives from dThIcon_c, so ~TouchIcon_c runs the base-object variant and mwccarm materialises it in this object. Unlike Vector3's inline destructor, this one has no ROM home at all: tools/relocs.py load_symbol_homes() over all 106 checked-in symbols.txt files (arm9, itcm, dtcm and ov000-ov102) finds no dThIcon_c destructor of any variant, only _ZN9dThIcon_c6RenderEv and _ZN9dThIcon_c8BehaviorEv in ov001 plus the class's RTTI and vtable records. A home count of 0 means there is no cartridge body to compare against, so this is a plain deadstrip and specifically not a deadstrip-duplicate."
     },
     {
       "symbol": "_ZTI9dThIcon_c",
       "disposition": "deadstrip-data",
-      "reason": "dMgPsOpt_c::TouchIcon_c derives from dThIcon_c (include/dMgPsOpt_c.h), and the third word of _ZTIN10dMgPsOpt_c11TouchIcon_cE at ov004:0x020bca70 points at ov001:0x020ad478 to say so. Emitting the derived class's typeinfo therefore drags the base's typeinfo record out of mwccarm as vague linkage too. The cartridge's canonical copy is at ov001:0x020ad478, which config/arm9/overlays/ov001/symbols.txt names and config/tu_manifest.d/ov001/dThIcon_c.json licenses -- dThIcon_c's own TU is the key-function home for that whole group. It is outside both ranges this entry claims (.text 0x020b8c18-0x020b944c and .data 0x020bca68-0x020bcaa0), so dsd goes on delinking those words from the cartridge independently and discarding this object's duplicate cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
+      "reason": "dMgPsOpt_c::TouchIcon_c derives from dThIcon_c (include/minigame/psyche_out_options.h), and the third word of _ZTIN10dMgPsOpt_c11TouchIcon_cE at ov004:0x020bca70 points at ov001:0x020ad478 to say so. Emitting the derived class's typeinfo therefore drags the base's typeinfo record out of mwccarm as vague linkage too. The cartridge's canonical copy is at ov001:0x020ad478, which config/arm9/overlays/ov001/symbols.txt names and config/tu_manifest.d/ov001/dThIcon_c.json licenses -- dThIcon_c's own TU is the key-function home for that whole group. It is outside both ranges this entry claims (.text 0x020b8c18-0x020b944c and .data 0x020bca68-0x020bcaa0), so dsd goes on delinking those words from the cartridge independently and discarding this object's duplicate cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
     },
     {
       "symbol": "_ZTS9dThIcon_c",
       "disposition": "deadstrip-data",
-      "reason": "dMgPsOpt_c::TouchIcon_c derives from dThIcon_c (include/dMgPsOpt_c.h), and the third word of _ZTIN10dMgPsOpt_c11TouchIcon_cE at ov004:0x020bca70 points at ov001:0x020ad478 to say so. Emitting the derived class's typeinfo therefore drags the base's typeinfo name string out of mwccarm as vague linkage too. The cartridge's canonical copy is at ov001:0x020ad480, which config/arm9/overlays/ov001/symbols.txt names and config/tu_manifest.d/ov001/dThIcon_c.json licenses -- dThIcon_c's own TU is the key-function home for that whole group. It is outside both ranges this entry claims (.text 0x020b8c18-0x020b944c and .data 0x020bca68-0x020bcaa0), so dsd goes on delinking those words from the cartridge independently and discarding this object's duplicate cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
+      "reason": "dMgPsOpt_c::TouchIcon_c derives from dThIcon_c (include/minigame/psyche_out_options.h), and the third word of _ZTIN10dMgPsOpt_c11TouchIcon_cE at ov004:0x020bca70 points at ov001:0x020ad478 to say so. Emitting the derived class's typeinfo therefore drags the base's typeinfo name string out of mwccarm as vague linkage too. The cartridge's canonical copy is at ov001:0x020ad480, which config/arm9/overlays/ov001/symbols.txt names and config/tu_manifest.d/ov001/dThIcon_c.json licenses -- dThIcon_c's own TU is the key-function home for that whole group. It is outside both ranges this entry claims (.text 0x020b8c18-0x020b944c and .data 0x020bca68-0x020bcaa0), so dsd goes on delinking those words from the cartridge independently and discarding this object's duplicate cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
     }
   ],
   "notes": [
-    "Folded at the full span 0x020b8c18..0x020b944c -- eleven functions, closing out ov004's .text -- including the six that carry no class label. Referrer census over every relocs.txt under config/: each of the six takes a dMgPsOpt_c or a dMgPsOpt_c::TouchIcon_c as its first argument, and every reference from outside the span comes from dScMgBase_c passing `self + 0xf4`, the `dMgPsOpt_c mTouchOptions` member named in include/dScMgBase_c.h. The two labelled members the cartridge does name are called from outside the span too, so an external caller does not argue a function out of this TU. build/tu_map.json derives the same eleven-function span independently.",
+    "Folded at the full span 0x020b8c18..0x020b944c -- eleven functions, closing out ov004's .text -- including the six that carry no class label. Referrer census over every relocs.txt under config/: each of the six takes a dMgPsOpt_c or a dMgPsOpt_c::TouchIcon_c as its first argument, and every reference from outside the span comes from dScMgBase_c passing `self + 0xf4`, the `dMgPsOpt_c mTouchOptions` member named in include/minigame/minigame_scene_base.h. The two labelled members the cartridge does name are called from outside the span too, so an external caller does not argue a function out of this TU. build/tu_map.json derives the same eleven-function span independently.",
     "The class name is the cartridge's, not coined. dMgPsOpt_c emits no type-info of its own, so a probe for an unnested _ZTS10dMgPsOpt_c finds nothing and reads as absent; the nested record is the proof. ov004:0x020bca84 holds the 28-byte string \"N10dMgPsOpt_c11TouchIcon_cE\", which Itanium length-prefixed nesting decodes as dMgPsOpt_c::TouchIcon_c, so both the outer and the nested name are ROM RTTI names.",
     "Promoted as an intact object: this TU is the key-function home for the nested type (dMgPsOpt_c::TouchIcon_c::Render at 0x020b8c18 is inside the licensed .text run), so it owns the whole RTTI/vtable block at 0x020bca68..0x020bcaa0 -- type-info, the four-word vtable storage at 0x020bca74 whose address point is 0x020bca7c, and the type string -- with nothing foreign inside the claim. The six words of that block that carry relocations are licensed individually in `relocations`, since a relocated word is otherwise wildcarded and a wrong target would still compare equal.",
     "The base class's vague-linkage records (_ZTI9dThIcon_c, _ZTS9dThIcon_c) are dragged out by emitting the derived type-info and are dispositioned deadstrip-data: dThIcon_c's own TU homes them at ov001:0x020ad478/0x020ad480, outside both ranges this entry claims.",
     "config/arm9/overlays/ov004/symbols.txt loses one row: data_ov004_020bca7c, a zero-extent placeholder alias at the vtable's address point, which _ZTVN10dMgPsOpt_c11TouchIcon_cE at the same address already names. Nothing referenced the placeholder. Once this TU emits the vtable the placeholder name no longer appears in the linked binary, and `dsd check symbols` reports it with \"Possible name: _ZTVN10dMgPsOpt_c11TouchIcon_cE\"; removing the row is byte-neutral and returns that check to its 9 pre-existing tree-level errors, 0 new.",
     "Reconciled while folding: GetSoundMode and GetGameLanguage differed between legacy files only as `(void)` vs `()` and `s32` vs `int`, which are the same declaration in C++.",
-    "The six unlabelled members keep their ROM symbol names, C linkage, and the parameter spelling the rest of the tree already declares for them (include/decl_common.h, Mg_DrawMenu and Mg_UpdateMenu in src/minigames/d_s_mg_base.cpp). Each takes a typed dMgPsOpt_c/TouchIcon_c local on its first line instead, so the bodies read as class code without moving any other TU's declarations or call sites.",
+    "The six unlabelled members keep their ROM symbol names, C linkage, and the parameter spelling the rest of the tree already declares for them (include/game/game_decls.h, Mg_DrawMenu and Mg_UpdateMenu in src/minigame/minigame_scene_base.cpp). Each takes a typed dMgPsOpt_c/TouchIcon_c local on its first line instead, so the bodies read as class code without moving any other TU's declarations or call sites.",
     "The shadow's shadow structs are gone: both icon loops now dispatch through real TouchIcon_c members (Render in ov004:0x020b8f18, Behavior in ov004:0x020b8f78) and still match byte-for-byte, so the earlier note claiming a retype would change their dispatch was wrong. One real lever did show up in _ZN10dMgPsOpt_c6IsIdleEv: the loop bound has to be re-read as self->mSelectedIcon in the condition rather than cached in a local -- the legacy shard's cached `n` was an artefact of walking a single char* and costs 5 words.",
-    "include/dMgPsOpt_c.h names one byte that was previously padding: offset 0x125 is a live close-delay countdown (ov004:0x020b8f78 stores 0x14 into it and decrements it), so `pad_125[0x3]` becomes `mCloseTimer` plus `pad_126[0x2]`. Size, offsets and every consumer's codegen are unchanged.",
-    "2026-10-28 static-initializer fold: the file defines sPsOptIconPosA, sPsOptIconPosB and sPsOptStylePos as PsOptHalfSize arrays with brace-initialised elements. mwcc emits __sinit_d_mg_ps_opt.cpp byte-identical to the retired src/unnamed/ov004/__sinit_ov004_020b9b24.c (0x2c0), which needed `#pragma opt_common_subs off` and hand-ordered temporaries to imitate the element constructors. The seventeen @NNN nodes are renamed to their configured data_ov004_* names, each paired by its relocation. symbols.txt gains a zero-size terminator at 0x020bfeb8, the end of the claimed .bss."
+    "include/minigame/psyche_out_options.h names one byte that was previously padding: offset 0x125 is a live close-delay countdown (ov004:0x020b8f78 stores 0x14 into it and decrements it), so `pad_125[0x3]` becomes `mCloseTimer` plus `pad_126[0x2]`. Size, offsets and every consumer's codegen are unchanged.",
+    "2026-10-28 static-initializer fold: the file defines sPsOptIconPosA, sPsOptIconPosB and sPsOptStylePos as PsOptHalfSize arrays with brace-initialised elements. mwcc emits __sinit_psyche_out_options.cpp byte-identical to the retired src/unnamed/ov004/__sinit_ov004_020b9b24.c (0x2c0), which needed `#pragma opt_common_subs off` and hand-ordered temporaries to imitate the element constructors. The seventeen @NNN nodes are renamed to their configured data_ov004_* names, each paired by its relocation. symbols.txt gains a zero-size terminator at 0x020bfeb8, the end of the claimed .bss."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1240,7 +1240,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_d_mg_ps_opt.cpp",
+      "symbol": "__sinit_psyche_out_options.cpp",
       "address": "0x020b9b24",
       "size": "0x2c0",
       "binding": "STB_GLOBAL",
@@ -1249,7 +1249,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_mg_ps_opt.cpp",
+      "symbol": ".p__sinit_psyche_out_options.cpp",
       "address": "0x020b9df0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1267,13 +1267,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_mg_ps_opt.cpp",
+      "symbol": "__sinit_psyche_out_options.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_mg_ps_opt.cpp",
+      "symbol": ".p__sinit_psyche_out_options.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

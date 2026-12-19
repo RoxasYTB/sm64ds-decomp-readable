@@ -35,10 +35,10 @@ _ZN10daSldMng_c13InitResourcesEv kind:function(arm,size=0x30) addr:0x0211271c
 _Z20daSldMng_c_classInitv kind:function(arm,size=0x30) addr:0x0211274c
 sPgRcerModelFiles kind:data(any) addr:0x0211277c
 sPgRcerAnimFiles kind:data(any) addr:0x02112788
-__sinit_d_a_pg_rcer.cpp kind:function(arm,size=0x370) addr:0x021127a4
-__sinit_d_a_sld_mng.cpp kind:function(arm,size=0x50) addr:0x02112b14
-.p__sinit_d_a_pg_rcer.cpp kind:data(word) addr:0x02112b64
-.p__sinit_d_a_sld_mng.cpp kind:data(word) addr:0x02112b68
+__sinit_racing_penguin.cpp kind:function(arm,size=0x370) addr:0x021127a4
+__sinit_ice_slide_manager.cpp kind:function(arm,size=0x50) addr:0x02112b14
+.p__sinit_racing_penguin.cpp kind:data(word) addr:0x02112b64
+.p__sinit_ice_slide_manager.cpp kind:data(word) addr:0x02112b68
 sSnowSliderMinimapTiles kind:data(any) addr:0x02112b80
 sSnowSliderStarCamera kind:data(any) addr:0x02112b84
 sSnowSliderPaths kind:data(any) addr:0x02112b88

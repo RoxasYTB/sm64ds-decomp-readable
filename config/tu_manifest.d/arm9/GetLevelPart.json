@@ -1,8 +1,8 @@
 {
   "id": "arm9/GetLevelPart",
   "module": "arm9",
-  "source": "src/GetLevelPart.cpp",
-  "promoted_source": "src/GetLevelPart.cpp",
+  "source": "src/game/stage/level_part_lookup.cpp",
+  "promoted_source": "src/game/stage/level_part_lookup.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -40,7 +40,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "__sinit_GetLevelPart.cpp",
+      "symbol": "__sinit_level_part_lookup.cpp",
       "address": "0x02074dbc",
       "size": "0x4",
       "legacy_source": "src/unnamed/arm9/0207/__sinit_02074dbc.c",
@@ -60,7 +60,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_GetLevelPart.cpp",
+      "symbol": "__sinit_level_part_lookup.cpp",
       "address": "0x02074dbc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -69,11 +69,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_GetLevelPart.cpp",
+      "symbol": ".p__sinit_level_part_lookup.cpp",
       "address": "0x02086b70",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word for __sinit_GetLevelPart.cpp, the slot after Sound.cpp"
+      "evidence": "constructor-table word for __sinit_level_part_lookup.cpp, the slot after Sound.cpp"
     }
   ],
   "compiler_only_output": [
@@ -87,13 +87,13 @@
   "defined_symbol_renames": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_GetLevelPart.cpp",
+      "symbol": "__sinit_level_part_lookup.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured symbol at 0x02074dbc is global"
     },
     {
-      "symbol": ".p__sinit_GetLevelPart.cpp",
+      "symbol": ".p__sinit_level_part_lookup.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; the configured symbol at 0x02086b70 is global"
@@ -105,7 +105,7 @@
       "source": "0x02086b70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_GetLevelPart.cpp",
+      "symbol": "__sinit_level_part_lookup.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074dbc"

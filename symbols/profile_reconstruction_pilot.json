@@ -519,7 +519,7 @@
         }
       ],
       "current_factory_name": "dScBoot_c_classInit",
-      "current_factory_file": "src/game/stages/d_s_boot.cpp",
+      "current_factory_file": "src/boot/boot_scene.cpp",
       "proposed_factory_name": "dScBoot_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -889,7 +889,7 @@
         }
       ],
       "current_factory_name": "dScMiniGm_c_classInit",
-      "current_factory_file": "src/minigames/d_s_mini_gm.cpp",
+      "current_factory_file": "src/minigame/minigame_select.cpp",
       "proposed_factory_name": "dScMiniGm_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -978,7 +978,7 @@
         }
       ],
       "current_factory_name": "daObjCannonShutter_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_obj_cannon_shutter.cpp",
+      "current_factory_file": "src/game/actors/object/cannon_shutter.cpp",
       "proposed_factory_name": "daObjCannonShutter_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1081,7 +1081,7 @@
         }
       ],
       "current_factory_name": "daObjC1_Trap_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_obj_c1_trap.cpp",
+      "current_factory_file": "src/game/actors/object/castle_trap.cpp",
       "proposed_factory_name": "daObjC1_Trap_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1350,7 +1350,7 @@
         }
       ],
       "current_factory_name": "daObjWaterfall_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_obj_waterfall.cpp",
+      "current_factory_file": "src/game/actors/object/waterfall_mist.cpp",
       "proposed_factory_name": "daObjWaterfall_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1439,7 +1439,7 @@
         }
       ],
       "current_factory_name": "daKrb_c_classInit_KURIBO",
-      "current_factory_file": "src/game/actors/d_a_krb.cpp",
+      "current_factory_file": "src/game/actors/enemy/goomba.cpp",
       "proposed_factory_name": "daKrb_c_classInit_KURIBO",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1529,7 +1529,7 @@
         }
       ],
       "current_factory_name": "daTrs_c_classInit_TERESA",
-      "current_factory_file": "src/game/actors/d_a_trs.cpp",
+      "current_factory_file": "src/game/actors/enemy/boo.cpp",
       "proposed_factory_name": "daTrs_c_classInit_TERESA",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1619,7 +1619,7 @@
         }
       ],
       "current_factory_name": "daTrs_c_classInit_BOSS_TERESA",
-      "current_factory_file": "src/game/actors/d_a_trs.cpp",
+      "current_factory_file": "src/game/actors/enemy/boo.cpp",
       "proposed_factory_name": "daTrs_c_classInit_BOSS_TERESA",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1708,7 +1708,7 @@
         }
       ],
       "current_factory_name": "daWanwan_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_wanwan.cpp",
+      "current_factory_file": "src/game/actors/enemy/chain_chomp.cpp",
       "proposed_factory_name": "daWanwan_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1797,7 +1797,7 @@
         }
       ],
       "current_factory_name": "daObj_Mip_Key_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_obj_mip_key.cpp",
+      "current_factory_file": "src/game/actors/item/rabbit_key.cpp",
       "proposed_factory_name": "daObj_Mip_Key_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1886,7 +1886,7 @@
         }
       ],
       "current_factory_name": "daPropeller_Heyho_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_propeller_heyho.cpp",
+      "current_factory_file": "src/game/actors/enemy/fly_guy.cpp",
       "proposed_factory_name": "daPropeller_Heyho_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1975,7 +1975,7 @@
         }
       ],
       "current_factory_name": "daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG",
-      "current_factory_file": "src/game/actors/d_a_obj_kinoko_tag.cpp",
+      "current_factory_file": "src/game/actors/trigger/mega_mushroom_tag.cpp",
       "proposed_factory_name": "daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -2065,7 +2065,7 @@
         }
       ],
       "current_factory_name": "daBook_c_classInit_SHOOT_BOOK",
-      "current_factory_file": "src/game/actors/d_a_book.cpp",
+      "current_factory_file": "src/game/actors/enemy/flying_book.cpp",
       "proposed_factory_name": "daBook_c_classInit_SHOOT_BOOK",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -2155,7 +2155,7 @@
         }
       ],
       "current_factory_name": "daBookGen_c_classInit",
-      "current_factory_file": "src/game/actors/d_a_book.cpp",
+      "current_factory_file": "src/game/actors/enemy/flying_book.cpp",
       "proposed_factory_name": "daBookGen_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -2244,7 +2244,7 @@
         }
       ],
       "current_factory_name": "dScMgCup_c_classInit",
-      "current_factory_file": "src/minigames/d_s_mg_cup.cpp",
+      "current_factory_file": "src/minigame/cup_shuffle.cpp",
       "proposed_factory_name": "dScMgCup_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",

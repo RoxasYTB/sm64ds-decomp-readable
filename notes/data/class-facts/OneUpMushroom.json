@@ -71,7 +71,7 @@
   },
 
   "vtable_slots": {
-    "_note": "31 slots. Names come from the whole base chain: slots 0-17 from include/fBase_c.h, slots 18-30 from include/dActor_c.h. dEnemyBase_c adds NO new slots and overrides only 16/17, so this class's table is 31 words like its base's.",
+    "_note": "31 slots. Names come from the whole base chain: slots 0-17 from include/game/framework/process_root.h, slots 18-30 from include/game/actor/game_actor.h. dEnemyBase_c adds NO new slots and overrides only 16/17, so this class's table is 31 words like its base's.",
     "own_override_count": 9,
     "own": [
       {"slot": 0,  "address": "0x020b01c0", "name": "InitResources",    "current_symbol": "_ZN13OneUpMushroom13InitResourcesEv",    "size": "0x370", "note": "largest member in the TU; also the key-function position used by the daBar_c oracle"},
@@ -220,7 +220,7 @@
   ],
 
   "profile_objects": {
-    "shape": "0x1c bytes, identical to the DaBarSpawnInfo shape already documented in include/daBar_c.h",
+    "shape": "0x1c bytes, identical to the DaBarSpawnInfo shape already documented in include/game/actors/object/invisible_pole.h",
     "g_profile_ONEUPKINOKO": {
       "address": "0x02108388",
       "words": ["0x020b0580 (factory)", "0x008c0114 (profileID 0x0114, drawOrder 0x008c)", "0x00000003", "0x00032000", "0x0012c000", "0x01000000", "0x01000000"]
@@ -306,7 +306,7 @@
     "no_nonmatching_banners": true,
     "no_asm_bodies": true,
     "manifest_dir": "config/tu_manifest.d/ov002/ (no da1up_c.json or OneUpMushroom.json yet)",
-    "sibling_oracle": "config/tu_manifest.d/ov002/daBar_c.json -- status promoted, text-only, 8 functions, run 0x020b05d0..0x020b0748, immediately ABOVE this run in address order. Its include/daBar_c.h is the model for the inline-dtor + InitResources-key-function source form.",
+    "sibling_oracle": "config/tu_manifest.d/ov002/daBar_c.json -- status promoted, text-only, 8 functions, run 0x020b05d0..0x020b0748, immediately ABOVE this run in address order. Its include/game/actors/object/invisible_pole.h is the model for the inline-dtor + InitResources-key-function source form.",
     "converted_baseline_entries_that_will_change": [
       "src/_ZN13OneUpMushroom13OnTurnIntoEggER7daPly_c.cpp",
       "src/_ZN13OneUpMushroom13OnYoshiTryEatEv.cpp",

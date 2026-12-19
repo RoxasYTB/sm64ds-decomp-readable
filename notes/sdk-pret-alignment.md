@@ -28,7 +28,7 @@ SetFogTable and the 0x18 table loader after SetClearColor come in the other orde
 | GX.c | 0x02053a90.. (7 exact, GX_Init drifts 0x184 to 0x15c) | arm9/GX_Init | yes, both edges |
 | GX_bgcnt.c | 0x02054d38..0x020551f0, 16/16 exact | arm9/GX_BgCnt | yes, both edges |
 | GX_vramcnt.c | 0x02053ea0..0x02054d38, 37 exact + 1 drift | arm9/GX_VramCnt | yes, both edges: the 3 functions below (0x02053e1c..0x02053ea0) are gx_vramcnt.c's GX_GetSizeOfX_, GetSizeOfTex and GetSizeOfTexPltt, which pret's file leaves out (Pokemon doesn't link them); RushRE's NitroSDK gx_vramctrl.c ends with them |
-| OS_system.c | 0x02059d08..0x02059d98, 8/8 | arm9/IRQ3 | yes; IRQ3 leaves out OS_SpinWait (src/OS_SpinWait.c, the asm hatch) on purpose |
+| OS_system.c | 0x02059d08..0x02059d98, 8/8 | arm9/IRQ3 | yes; IRQ3 leaves out OS_SpinWait (src/lib/nitro/os/os_busy_wait.c, the asm hatch) on purpose |
 | OS_tcm.c, OS_protectionUnit.c | 1 and 2 exact | arm9/CP15_TCM, arm9/CP15_ProtectionUnit | yes |
 | OS_cache.c | 0x02058bdc.., 5 exact + 1 drift | arm9/CP15 | yes |
 | OS_irqTable.c + OS_interrupt.c | 0x02056c40..0x02056d64, then ..0x02057014 | arm9/OS_IrqTable + arm9/OS_Interrupt | fixed: arm9/IRQ held both files; split at 0x02056d64 (OS_InitIrqTable, at 0x02057000, is 0x14 here) |
@@ -58,16 +58,16 @@ check against, and they don't.
 | OS_exception.c | 0x020593f4..0x02059624 | 5 of 5 plus 1: 4 exact, OS_InitException 0x70 to 0x90 (it also tests OS_GetConsoleType), 1 extra (OS_SetUserExceptionHandler, not in pret's revision); the three asm functions first, then the C bodies reversed: folded as arm9/OS_Exception |
 | OS_tick.c | 0x02059640..0x02059824 | 4 of 5, all exact, in pret's source order reversed; OS_IsTickAvailable dropped by the linker: folded as arm9/OS_Tick |
 | OS_alarm.c | 0x02059824..0x02059cb4 | 9 of 9: 8 exact, OSi_ArrangeTimer 0x118 to 0x11c; asm OSi_AlarmHandler first, then the C bodies reversed: folded as arm9/OS_Alarm |
-| OS_reset.c | 0x02059dd4..0x02059eb0 | 3 of 9, each identified by body against pret's pokediamond OS_reset.c (OSi_SendToPxi, OSi_CommonCallback, OS_InitReset), in its source order reversed; OS_ResetSystem, OSi_DoBoot, OSi_ReloadRomData and OSReadROMArea are ITCM code (src/OSi_ReloadRomData.c): folded as arm9/OS_Reset |
+| OS_reset.c | 0x02059dd4..0x02059eb0 | 3 of 9, each identified by body against pret's pokediamond OS_reset.c (OSi_SendToPxi, OSi_CommonCallback, OS_InitReset), in its source order reversed; OS_ResetSystem, OSi_DoBoot, OSi_ReloadRomData and OSReadROMArea are ITCM code (src/lib/nitro/os/os_rom_data_reload.c): folded as arm9/OS_Reset |
 | OS_ownerInfo.c | 0x02059eb0..0x02059f48 | 2 of 3, each identified by body against pret's pokediamond OS_ownerInfo.c (OS_GetOwnerInfo, OS_GetMacAddress), in its source order reversed; OS_GetOwnerRtcOffset dropped by the linker: folded as arm9/OS_OwnerInfo |
 | MI_dma.c | 0x02059f58..0x0205a21c | 7, each identified by body against pret's pokediamond MI_dma.c (MI_StopDma, MI_WaitDma, MI_DmaCopy32Async, MI_DmaFill32Async, MI_DmaCopy16, MI_DmaCopy32, MI_DmaFill32), in its source order reversed; from an older SDK (MI_WaitDma only spins on the enable bit, MI_StopDma has no DMA0 workaround); the MIi_DmaSetParams family is in ITCM and the rest of the file is dropped by the linker: folded as arm9/MI_Dma |
 | MI_dma_gxcommand.c | 0x0205a21c..0x0205a448 | 3, each identified by body against pret's pokediamond MI_dma_gxcommand.c (MIi_DMACallback, MIi_FIFOCallback, MI_SendGXCommandAsync), in its source order reversed; MI_SendGXCommand is in ITCM; from an older SDK (no MIi_CheckDma0SourceAddress, and MIi_GXDmaParams.isBusy is not volatile); MI_SendGXCommandAsyncFast is not in the ROM: folded as arm9/MI_DmaGXCommand |
-| SND_main.c | 0x0205a82c..0x0205a86c | 1 of 1: SND_Init by body (behind a once-only flag, SND_CommandInit then SND_AlarmInit; no sound mutex in this SDK); renamed, src/SND_Init.c |
+| SND_main.c | 0x0205a82c..0x0205a86c | 1 of 1: SND_Init by body (behind a once-only flag, SND_CommandInit then SND_AlarmInit; no sound mutex in this SDK); renamed, src/lib/nitro/snd/snd_setup.c |
 | SND_interface.c | 0x0205a86c..0x0205adf8 | 28 functions, each identified by body (a PushCommand_impl call with the command's arguments, or SNDi_SetPlayerParam/SNDi_SetTrackParam with a field's offset and size), in pret's source order reversed; from an older SDK (no SND_PrepareSeq or SND_StartPreparedSeq, command numbers below pret's: SND_PauseSeq is 2, SND_SetOutputSelector 0x15, the invalidates 0x1b..0x1d); 4 of them pret's file does not define (SND_SetTrackModDepth and SND_SetTrackModSpeed, in its header's order; SND_SetTrackMute and SNDi_SetSurroundDecay, where it leaves them as comments): folded as arm9/SND_Interface |
 | SND_command.c | 0x0205adf8..0x0205b470 | 15 of 15, identified by body, in pret's source order reversed; from an older SDK (no interrupt masking around the lists, no OS_SpinWait on a full FIFO, no SND_CMD_FLAG_IMMEDIATE, no IsCommandAvailable: SND_AllocCommand and InitPXI test OS_IsRunOnEmulator): folded as arm9/SND_Command |
 | SND_alarm.c | 0x0205b470..0x0205b554 | 4 of 4, identified by body, in pret's source order reversed: folded as arm9/SND_Alarm |
 | SND_work.c | 0x0205b554..0x0205b63c | 3 of 5, identified by body, in pret's source order reversed; SND_GetChannelStatus and SND_GetPlayerTickCounter dropped by the linker; each reader invalidates the whole shared work block: folded as arm9/SND_Work |
-| SND_util.c | 0x0205b63c..0x0205b6b0 | 1: SND_CalcChannelVolume by body (the -723..0 clamp and the decibel table); renamed, src/SND_CalcChannelVolume.c |
+| SND_util.c | 0x0205b63c..0x0205b6b0 | 1: SND_CalcChannelVolume by body (the -723..0 clamp and the decibel table); renamed, src/lib/nitro/snd/snd_channel_volume.c |
 | FS_command_default.c | 0x0205bbdc..0x0205c5e4 | 12 of 12: the nine commands are fsi_default_command's nine entries in FS_COMMAND order, the three helpers identified by body; from an older SDK (FSi_ReadTable returns nothing, FSi_ReadFileCommand and FSi_WriteFileCommand do not return the archive callback's result, 16-bit thread-id queues, the helpers in the order FSi_ReadTable, FSi_SeekDirDirect, FSi_StrNICmp), in that source order reversed: folded as arm9/FS_CommandDefault |
 | FS_command.c | 0x0205c5e4..0x0205c7c4 | 2 of 2 (FSi_TranslateCommand, FSi_ReleaseCommand), identified by body, in pret's source order reversed; FSi_TranslateCommand falls back to fsi_default_command when the archive's own proc declines: folded as arm9/FS_Command |
 | FS_archive.c | 0x0205c7c4..0x0205d368 | 20 of 20, each identified by body, in pret's source order reversed except FS_FindArchive (just above FSi_NextCommand here, after FS_InitArchive in pret) and FS_NotifyArchiveAsyncEnd (between FSi_SendCommand and FS_InitArchive here, last in pret); from an older SDK (no OPERATING bit or suspend test in FSi_SendCommand, no SUSPENDING test before FSi_NextCommand starts a command, no FS_ARCHIVE_FLAG_REGISTER from FS_RegisterArchiveName, no read checks in FS_LoadArchiveTables, no resume in FS_UnloadArchive, 16-bit thread-id queues): folded as arm9/FS_Archive |
@@ -81,13 +81,13 @@ check against, and they don't.
 | CTRDG_proc.s (asm only) | 0x0206a600..0x0206a928 | 5 of 6, in the same address order as pret's asm: CTRDGi_CallbackForInitModuleInfo and CTRDG_Init statement for statement, the other three older versions of CTRDG_TerminateForPulledOut, CTRDGi_PulledOutCallback and CTRDGi_InitModuleInfo; CTRDGi_CallbackForSetPhi absent, and the .bss is pret's in pret's order without the two words only it and isOnTerminate use: folded as arm9/CTRDG_Proc |
 
 The single-function SDK files sit between these runs: GX_state.c's GX_InitGXState
-is src/GX_InitGXState.c (0x02053d9c, 0x80), and MI_swap.c's MI_SwapWord is src/MI_SwapWord.c (0x0205a74c).
-OS_init.c's OS_Init is src/OS_Init.c (0x02058c84). It makes pret's calls in pret's order, which names
-each callee: PXI_init.c's PXI_Init (src/PXI_Init.c, 0x0205b858), MI_wram.c's MI_SetWramBank
-(src/MI_SetWramBank.c), OS_valarm.c's OS_InitVAlarm (src/OS_InitVAlarm.c), OS_reset.c's
-OS_InitReset (arm9/OS_Reset), CTRDG_Init (src/engine/ctrdg/CTRDG_Proc.c) and PM_Init
-(src/engine/spi/PM.c).
-OS_timer.c's OSi_SetTimerReserved is src/OSi_SetTimerReserved.c (0x02059624, 0x1c), between the
+is src/lib/nitro/gx/gx_state_setup.c (0x02053d9c, 0x80), and MI_swap.c's MI_SwapWord is src/lib/nitro/mi/mi_word_swap.c (0x0205a74c).
+OS_init.c's OS_Init is src/lib/nitro/os/os_startup.c (0x02058c84). It makes pret's calls in pret's order, which names
+each callee: PXI_init.c's PXI_Init (src/lib/nitro/pxi/pxi_setup.c, 0x0205b858), MI_wram.c's MI_SetWramBank
+(src/lib/nitro/mi/mi_wram_bank.c), OS_valarm.c's OS_InitVAlarm (src/lib/nitro/os/os_valarm_setup.c), OS_reset.c's
+OS_InitReset (arm9/OS_Reset), CTRDG_Init (src/lib/nitro/ctrdg/cartridge_access.c) and PM_Init
+(src/lib/nitro/spi/spi_power.c).
+OS_timer.c's OSi_SetTimerReserved is src/lib/nitro/os/os_timer_reserve.c (0x02059624, 0x1c), between the
 OS_exception.c and OS_tick.c runs.
 OS_reset.c's OSi_SendToPxi and OSi_CommonCallback (0x02059dd4, 0x02059e04) sit just below OS_InitReset
 in pret's order reversed, and the three are folded as arm9/OS_Reset.

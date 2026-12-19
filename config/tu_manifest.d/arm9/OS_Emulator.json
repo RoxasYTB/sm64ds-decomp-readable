@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Emulator",
   "module": "arm9",
-  "source": "src/engine/os/OS_Emulator.c",
-  "promoted_source": "src/engine/os/OS_Emulator.c",
+  "source": "src/lib/nitro/os/os_console_type.c",
+  "promoted_source": "src/lib/nitro/os/os_console_type.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

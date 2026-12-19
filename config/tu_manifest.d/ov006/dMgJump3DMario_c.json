@@ -1,14 +1,14 @@
 {
   "id": "ov006/dMgJump3DMario_c",
   "module": "ov006",
-  "source": "src/minigames/d_mg_jump3d_mario.cpp",
-  "promoted_source": "src/minigames/d_mg_jump3d_mario.cpp",
+  "source": "src/minigame/bounce_mario_model.cpp",
+  "promoted_source": "src/minigame/bounce_mario_model.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run 0x020c6f8c..0x020c8a30, 40 function(s). build/tu_map.json (tools/tu_map.py) cuts the unlabelled unit 0x020c4060..0x020c762c (61 functions) on contiguity alone; this TU takes its top 12 functions, 0x020c6f8c..0x020c762c, together with the 28 functions of the class-labelled run 0x020c762c..0x020c8a30. The 40 symbols.txt sizes sum to exactly 0x1aa4 and every function starts where the previous one ends, so the run has no hole and no segment choice.",
     "class label(s): dMgJump3DMario_c. The class name is the cartridge's own RTTI: the 19 bytes at ov006 0x0213b0b0 are literally `16dMgJump3DMario_c` + NUL, at file offset 0x7b1f0 of extracted/overlays/overlay_0006.bin (module base 0x020bfec0, NOT 0x020c0000).",
-    "The run holds the key function. The destructor is not virtual -- no vtable slot is 0x020c893c and no deleting stub exists in the ROM -- so the key function is the first non-inline virtual declared in include/dMgJump3DMario_c.h, GetPos at 0x020c76d8, which is inside the run. D1 (0x020c893c) and C1 (0x020c8a04) are inside it too.",
+    "The run holds the key function. The destructor is not virtual -- no vtable slot is 0x020c893c and no deleting stub exists in the ROM -- so the key function is the first non-inline virtual declared in include/minigame/bounce_mario_model.h, GetPos at 0x020c76d8, which is inside the run. D1 (0x020c893c) and C1 (0x020c8a04) are inside it too.",
     "LOWER EDGE, 0x020c6f8c, proven from the cartridge's own data. (1) .data: the six tuning words 0x0213b008..0x0213b01c are written whole by Jump3D_SetTuning and read or written by the class members at 0x020c78e0, 0x020c7ba0, 0x020c8004, 0x020c801c, 0x020c8044 and others, and by the front helpers 0x020c7388..0x020c7574; the pair at 0x0213b040 that Jump3D_AllIdle compares is one of this class's pointer-to-member records. All of it sits in the single block 0x0213b008..0x0213b0a0 that ends in this class's RTTI at 0x0213b0a4. (2) .bss: Jump3D_DrawAll..Jump3D_InitPool use 0x02140400..0x02140434, the first words of the 0x02140400..0x02140468 window the class members use (0x02140408, 0x0214040c, 0x02140424..0x02140468 are the class's anim-file slots); the preceding code's bss window ends at 0x02140338. (3) .rodata: Jump3D_StartRoundLayout reads 0x0212dddc, directly after the 0x0212ddd0 that Draw reads. (4) The function just below, Heyho::Heyho (_ZN5HeyhoC1Ev, formerly Heyho_Construct), is the constructor of a different class (a dExtAnmModel_c at +0x38, destructed by Heyho::~Heyho, models loaded into 0x02140330/0x02140338); that class's state tables sit in .data below the dMg3DHeyhoObjAdapter_c RTTI, so the neighbour belongs to the unit that ends at 0x020c6f8c, not to this one. Data addresses rise with TU order in this overlay, which is what places the two blocks. Jump3D_InitPool also stores the three player pointers into 0x021403f4, a global the lower unit's functions read as well; that is a shared extern, not a static of either TU.",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, module-wide and NOT narrowed to this TU. Independently: no entry in ov006's .ctor table at 0x0213356c..0x021335ec points anywhere inside 0x020c6f8c..0x020c8a30. The static initializer is .init 0x0212f52c..0x0212f660, folded from __sinit_ov006_0212f52c, and its .ctor word is 0x02133570. The 15 pointer-to-member records in .data are baked in rather than filled at runtime. UPPER EDGE: unchanged; the next run starts at 0x020c8a30 with the sprite-pool unit."
   ],
@@ -382,10 +382,10 @@
       "ordinal": 39
     },
     {
-      "symbol": "__sinit_d_mg_jump3d_mario.cpp",
+      "symbol": "__sinit_bounce_mario_model.cpp",
       "address": "0x0212f52c",
       "size": "0x00000134",
-      "legacy_source": "src/minigames/d_mg_jump3d_mario.cpp",
+      "legacy_source": "src/minigame/bounce_mario_model.cpp",
       "ordinal": 40
     }
   ],
@@ -809,9 +809,9 @@
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'S') differs between the legacy file that used to hold func_ov006_020c802c and the one that held StartWindUp; kept the first, the other is commented out for review RESOLVED: the generated preamble was discarded and the TU was assembled by hand from the 28 shards, so neither struct was hoisted to file scope and nothing was commented out -- each member declares the shape it needs inside its own body, so the two disagreeing definitions never meet. 28/28 MATCH; no TUBUILD CONFLICT marker exists in the source.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'S') differs between the legacy file that used to hold func_ov006_020c802c and the one that held HideAndIdle; kept the first, the other is commented out for review RESOLVED: the generated preamble was discarded and the TU was assembled by hand from the 28 shards, so neither struct was hoisted to file scope and nothing was commented out -- each member declares the shape it needs inside its own body, so the two disagreeing definitions never meet. 28/28 MATCH; no TUBUILD CONFLICT marker exists in the source.",
     "METHOD CONVERSION (PIPELINE.md stage 3b): 20 of the 28 members are real dMgJump3DMario_c:: methods -- the three virtuals, D1 and C1 that already carried mangled names, plus fifteen converted in this commit. It cost no bytes: 28/28 MATCH before and after the conversion, objisolate clean, emission order still ROM-ascending. The other eight keep their `func_ov006_*` names because twelve direct `bl` sites in seven `.c` shards below the run name them by their C spelling; two independent scans (relocs.txt filtered on `module:overlay(6)`, and a raw ARM BL decode of the overlay image) agreed on the same 12 sites and the same 8 targets. They convert when those shards are promoted, not before.",
-    "THE FIFTEEN NEW MEMBER NAMES ARE COINED. The cartridge proves each member's address, size, that its first argument is the object, and -- for the nine reached through a pointer-to-member -- which 8-byte record in the unowned .data at 0x0213b020..0x0213b098 installs it and which member writes that record. It proves no spelling. The derivation is written out in include/dMgJump3DMario_c.h and the fifteen rows are logged in symbols/actor_renames.tsv. The three virtual names stay address-derived (GetPos / GetVelocity / IsLaunched); nothing in the ROM carries their 2004 spelling.",
+    "THE FIFTEEN NEW MEMBER NAMES ARE COINED. The cartridge proves each member's address, size, that its first argument is the object, and -- for the nine reached through a pointer-to-member -- which 8-byte record in the unowned .data at 0x0213b020..0x0213b098 installs it and which member writes that record. It proves no spelling. The derivation is written out in include/minigame/bounce_mario_model.h and the fifteen rows are logged in symbols/actor_renames.tsv. The three virtual names stay address-derived (GetPos / GetVelocity / IsLaunched); nothing in the ROM carries their 2004 spelling.",
     "SYMBOLS.TXT MOVED IN THIS COMMIT -- 15 rows in config/arm9/overlays/ov006/symbols.txt. That is not the usual text-only promotion, which touches no symbols.txt at all. Fifteen 8-byte pointer-to-member records sit in ov006's UNOWNED .data at 0x0213b020..0x0213b098 and dsd resolves each record's code word by the NAME symbols.txt gives at the target address, so a converted member whose row still said `func_ov006_*` would link its .data word as 0x00000000 with a green compile. No byte gate at verify or linkcheck-of-the-TU catches it.",
-    "include/dMgJump3DMario_c.h gained fifteen non-virtual member declarations and no field or virtual. Byte-neutrality was PROVEN rather than asserted: src/minigames/d_s_mg_jump2.cpp, src/minigames/d_s_mg_trampoline2.cpp, src/_ZN22dMg3DHeyhoObjAdapter_cC2Ev.cpp and all five of this class's own shards were compiled with the pinned mwccarm 2004/b56 at the build's flags before and after the edit; all eight object sha256s are identical. The two minigame TUs are already promoted and their manifests are not regenerated by this change.",
+    "include/minigame/bounce_mario_model.h gained fifteen non-virtual member declarations and no field or virtual. Byte-neutrality was PROVEN rather than asserted: src/minigame/bounce_and_trounce.cpp, src/minigame/trampoline_terror.cpp, src/_ZN22dMg3DHeyhoObjAdapter_cC2Ev.cpp and all five of this class's own shards were compiled with the pinned mwccarm 2004/b56 at the build's flags before and after the edit; all eight object sha256s are identical. The two minigame TUs are already promoted and their manifests are not regenerated by this change.",
     "ONE MEASURED DIFF, and its fix. StartRiseOut's shard spelled the 8-byte record it copies into +0x3c as `struct { int a, b; }`. C block-moved it; C++ scalarises two named ints and schedules the load after the store -- two words differing at +0x64 and +0x68 with no size change. Spelling it as an array member restored 28/28. Every other record copy in this TU already used an array.",
     "SOURCE REVIEW JUMP3D-2711-02 (disposition: deferred, completion: partial). The eight members that keep `func_ov006_*` labels are a MIGRATION DEPENDENCY on twelve `bl` sites in seven still-unpromoted `.c` shards, not an inability to name an implemented C++ method: a C shard can declare the mangled linker symbol, as this tree does elsewhere. The eight members, the seven shards and the twelve call sites are enumerated in issue #2722 (#2722), which owns that migration and names its next owner; this promotion reserves none of it and must not be held for it. The labels themselves are address-derived: the image preserves no original linker symbol table and RTTI supplies class identities, not function spellings (notes/tu-promotion-conventions.md section 1), so they assert nothing about the original spellings. The retained substitution is the plain Jump3DVec in place of types.h's Vector3, pinned in notes/experiments/jump3d-2711-members-vector3.md and notes/experiments/jump3d-2711-scratch-vector3.md: the Vector3 spelling is byte-identical per function, but the TU then defines _ZN7Vector3D1Ev, no compiler_only_output row in this manifest licenses that symbol, and isolate_many refuses the emission. The four in-place load-bearing spellings carry their own pinned experiments (jump3d-2711-mtx-intptr-zeroing.md, jump3d-2711-statehold-flag-reuse.md, jump3d-2711-statemove-volatile-store.md, jump3d-2711-87d0-int-temp.md), as do the two mangled-spelling walls (jump3d-2711-setanim-member-form.md, jump3d-2711-common-first-matrix.md). EnterHit's earlier Pair/select spelling was disproved by jump3d-2711-enterhit-pmf-assign.md and replaced by the plain pointer-to-member assignment.",
     "WIDENED DOWNWARD to 0x020c6f8c: the twelve front helpers (Jump3D_SetTuning, 70d0, 712c, 719c, 72b4, 72c8, 72dc, 7300, 7388, 7418, 7490, 7574), previously one-function shards, are folded in source order ahead of IsLaunched. Their calls into the class are real member calls; Jump3D_StartRoundLayout keeps its `opt_common_subs off` as a push/pop bracket. tubuild verify 40/40 MATCH, objisolate clean, reloc-destinations clean.",
@@ -1405,21 +1405,21 @@
     {
       "symbol": "_ZTV16dMgJump3DMario_c",
       "disposition": "deadstrip-data",
-      "reason": "Own vtable. This TU owns dMgJump3DMario_c's key function. The destructor is NOT virtual (none of the three vtable slots is 0x020c893c), so the key function is the first non-inline virtual DECLARED in include/dMgJump3DMario_c.h -- GetPos, at 0x020c76d8, inside the licensed run -- and mwcc therefore emits this class's and its base's vtable, typeinfo and typeinfo-name records here as vague-linkage passengers. The _ZTV symbol IS the address point: the offset-to-top and typeinfo words sit at 0x0213b0c4 and 0x0213b0c8, so the emitted 0x14-byte section starts 8 bytes below the address recorded here. Three slots (0x020c76d8, 0x020c76d0, 0x020c762c), corroborated three ways: the relocation run in config/arm9/overlays/ov006/relocs.txt covers 0x0213b0c8..0x0213b0d4 and stops, the next symbols.txt row is sPuffSprites with no interior phantom between, and the word at 0x0213b0d8 (0x02134b6c) is an ov006 .data address, not code. The cartridge keeps its canonical copy at ov006:0x0213b0cc, in the module's unowned .data and outside this TU's only licensed range (.text 0x020c762c-0x020c8a30), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. Emitted size 0x14 equals the cartridge's own storage extent for the symbol.",
+      "reason": "Own vtable. This TU owns dMgJump3DMario_c's key function. The destructor is NOT virtual (none of the three vtable slots is 0x020c893c), so the key function is the first non-inline virtual DECLARED in include/minigame/bounce_mario_model.h -- GetPos, at 0x020c76d8, inside the licensed run -- and mwcc therefore emits this class's and its base's vtable, typeinfo and typeinfo-name records here as vague-linkage passengers. The _ZTV symbol IS the address point: the offset-to-top and typeinfo words sit at 0x0213b0c4 and 0x0213b0c8, so the emitted 0x14-byte section starts 8 bytes below the address recorded here. Three slots (0x020c76d8, 0x020c76d0, 0x020c762c), corroborated three ways: the relocation run in config/arm9/overlays/ov006/relocs.txt covers 0x0213b0c8..0x0213b0d4 and stops, the next symbols.txt row is sPuffSprites with no interior phantom between, and the word at 0x0213b0d8 (0x02134b6c) is an ov006 .data address, not code. The cartridge keeps its canonical copy at ov006:0x0213b0cc, in the module's unowned .data and outside this TU's only licensed range (.text 0x020c762c-0x020c8a30), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. Emitted size 0x14 equals the cartridge's own storage extent for the symbol.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213b0cc"
     },
     {
       "symbol": "_ZTI16dMgJump3DMario_c",
       "disposition": "deadstrip-data",
-      "reason": "Own record. This TU owns dMgJump3DMario_c's key function. The destructor is NOT virtual (none of the three vtable slots is 0x020c893c), so the key function is the first non-inline virtual DECLARED in include/dMgJump3DMario_c.h -- GetPos, at 0x020c76d8, inside the licensed run -- and mwcc therefore emits this class's and its base's vtable, typeinfo and typeinfo-name records here as vague-linkage passengers. It is a 3-word __si_class_type_info: vptr _ZTVN3abi20__si_class_type_infoE (arm9 0x0209a764), name pointer 0x0213b0b0, base 0x0213b000 = _ZTI22dMg3DHeyhoObjAdapter_c. The cartridge keeps its canonical copy at ov006:0x0213b0a4, in the module's unowned .data and outside this TU's only licensed range (.text 0x020c762c-0x020c8a30), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. Emitted size 0xc equals the cartridge's own storage extent for the symbol.",
+      "reason": "Own record. This TU owns dMgJump3DMario_c's key function. The destructor is NOT virtual (none of the three vtable slots is 0x020c893c), so the key function is the first non-inline virtual DECLARED in include/minigame/bounce_mario_model.h -- GetPos, at 0x020c76d8, inside the licensed run -- and mwcc therefore emits this class's and its base's vtable, typeinfo and typeinfo-name records here as vague-linkage passengers. It is a 3-word __si_class_type_info: vptr _ZTVN3abi20__si_class_type_infoE (arm9 0x0209a764), name pointer 0x0213b0b0, base 0x0213b000 = _ZTI22dMg3DHeyhoObjAdapter_c. The cartridge keeps its canonical copy at ov006:0x0213b0a4, in the module's unowned .data and outside this TU's only licensed range (.text 0x020c762c-0x020c8a30), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. Emitted size 0xc equals the cartridge's own storage extent for the symbol.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213b0a4"
     },
     {
       "symbol": "_ZTS16dMgJump3DMario_c",
       "disposition": "deadstrip-data",
-      "reason": "Own record. This TU owns dMgJump3DMario_c's key function. The destructor is NOT virtual (none of the three vtable slots is 0x020c893c), so the key function is the first non-inline virtual DECLARED in include/dMgJump3DMario_c.h -- GetPos, at 0x020c76d8, inside the licensed run -- and mwcc therefore emits this class's and its base's vtable, typeinfo and typeinfo-name records here as vague-linkage passengers. The 19 bytes at 0x0213b0b0 are literally `16dMgJump3DMario_c\\0`, read out of extracted/overlays/overlay_0006.bin at file offset 0x7b1f0 (module base 0x020bfec0). The class name is the cartridge's own RTTI spelling, not a coined one, so this row is comparable against the ROM. The cartridge keeps its canonical copy at ov006:0x0213b0b0, in the module's unowned .data and outside this TU's only licensed range (.text 0x020c762c-0x020c8a30), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. Emitted size 0x13 equals the cartridge's own storage extent for the symbol.",
+      "reason": "Own record. This TU owns dMgJump3DMario_c's key function. The destructor is NOT virtual (none of the three vtable slots is 0x020c893c), so the key function is the first non-inline virtual DECLARED in include/minigame/bounce_mario_model.h -- GetPos, at 0x020c76d8, inside the licensed run -- and mwcc therefore emits this class's and its base's vtable, typeinfo and typeinfo-name records here as vague-linkage passengers. The 19 bytes at 0x0213b0b0 are literally `16dMgJump3DMario_c\\0`, read out of extracted/overlays/overlay_0006.bin at file offset 0x7b1f0 (module base 0x020bfec0). The class name is the cartridge's own RTTI spelling, not a coined one, so this row is comparable against the ROM. The cartridge keeps its canonical copy at ov006:0x0213b0b0, in the module's unowned .data and outside this TU's only licensed range (.text 0x020c762c-0x020c8a30), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. Emitted size 0x13 equals the cartridge's own storage extent for the symbol.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213b0b0"
     },
@@ -1462,21 +1462,21 @@
     {
       "symbol": "_ZN22dMg3DHeyhoObjAdapter_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "Homeless. include/dMgJump3DMario_c.h gives the base an inline empty destructor, which is what the cartridge shows: the only trace of it is the base-vptr store inlined at the tail of _ZN16dMgJump3DMario_cD1Ev (0x020c89c0), and there is no out-of-line copy at any ov006 address. mwcc emits one anyway as vague linkage. Plain deadstrip."
+      "reason": "Homeless. include/minigame/bounce_mario_model.h gives the base an inline empty destructor, which is what the cartridge shows: the only trace of it is the base-vptr store inlined at the tail of _ZN16dMgJump3DMario_cD1Ev (0x020c89c0), and there is no out-of-line copy at any ov006 address. mwcc emits one anyway as vague linkage. Plain deadstrip."
     },
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so a TU with a Vector3 local re-emits it with vague linkage; StateMove's touch-point vector v is one (a non-POD local stays a stack object, which is what keeps the ROM's three sp reloads before each NewSimple; a POD VecFx32 there is 0x1c bytes short). The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by src/engine/view/d_camera_dtor.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations, and no surviving section in this TU references it; rombuild compares the body against those cartridge bytes before discarding the duplicate."
+      "reason": "include/base_types.h gives Vector3 an empty inline destructor, so a TU with a Vector3 local re-emits it with vague linkage; StateMove's touch-point vector v is one (a non-POD local stays a stack object, which is what keeps the ROM's three sp reloads before each NewSimple; a POD VecFx32 there is 0x1c bytes short). The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by src/game/camera/camera_teardown.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations, and no surviving section in this TU references it; rombuild compares the body against those cartridge bytes before discarding the duplicate."
     }
   ],
   "externalized_output": [],
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_mg_jump3d_mario.cpp",
+      "symbol": "__sinit_bounce_mario_model.cpp",
       "address": "0x0212f52c",
       "size": "0x134",
       "binding": "STB_GLOBAL",
@@ -1485,7 +1485,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_mg_jump3d_mario.cpp",
+      "symbol": ".p__sinit_bounce_mario_model.cpp",
       "address": "0x02133570",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1494,13 +1494,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_mg_jump3d_mario.cpp",
+      "symbol": "__sinit_bounce_mario_model.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this local; DSD needs a global symbol at the retail address"
     },
     {
-      "symbol": ".p__sinit_d_mg_jump3d_mario.cpp",
+      "symbol": ".p__sinit_bounce_mario_model.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this local; DSD needs a global symbol at the retail address"
@@ -1944,7 +1944,7 @@
       "source": "0x02133570",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_mg_jump3d_mario.cpp",
+      "symbol": "__sinit_bounce_mario_model.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212f52c"

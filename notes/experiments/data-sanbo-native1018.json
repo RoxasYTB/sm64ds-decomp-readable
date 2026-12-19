@@ -126,7 +126,7 @@
       "disposition": "fixed",
       "id": "return_contract",
       "kind": "correctness",
-      "location": "src/actors/daSanbo_c.cpp:219; include/daSanbo_c.h:80",
+      "location": "src/actors/daSanbo_c.cpp:219; include/game/actors/enemy/pokey.h:80",
       "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Current TU and renamed header both use void and agree with the included main dActor_c contract. The modified/deleted old Pokey shard stays retired; the64-byte body is VERIFIED in our own fresh compilation.",
       "summary": "OnTurnIntoEgg is int and falls through without a return."
     },
@@ -150,7 +150,7 @@
       "disposition": "fixed",
       "id": "typed_links",
       "kind": "reconstruction",
-      "location": "include/daSanbo_c.h:59; src/actors/daSanbo_c.cpp:1084; src/actors/daSanbo_c.cpp:1116",
+      "location": "include/game/actors/enemy/pokey.h:59; src/actors/daSanbo_c.cpp:1084; src/actors/daSanbo_c.cpp:1116",
       "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Read typed mPrevSegment/mNextSegment storage and initialization/traversal/unlink consumers. Their direction agrees with the observed chain and current provenance. Remaining unrelated raw views remain declared partial.",
       "summary": "Object links remain integer storage and cast-based accesses."
     },
@@ -254,7 +254,7 @@
       "id": "sanbo-native-data-001",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_sanbo.cpp; ov096:02137920..02137a54",
+      "location": "src/game/actors/enemy/pokey.cpp; ov096:02137920..02137a54",
       "summary": "Replace twelve imported PMF descriptors and ROM-backed metadata with complete native emission.",
       "reason": "Direct native member pointers, two shared SpawnInfo profiles, and compiler RTTI/vtable supply all308bytes including one natural alignment byte; fresh scratch/default production,22actual providers and fullROM all pass."
     },
@@ -262,7 +262,7 @@
       "id": "sanbo-state-return-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "include/daSanbo_c.h StateFunc and func_ov096_0213670c",
+      "location": "include/game/actors/enemy/pokey.h StateFunc and func_ov096_0213670c",
       "summary": "Consistent int-return reconstructed handler contract; historical source signature is unproven.",
       "reason": "Eleven existing handlers return 1; the twelfth already leaves r0=1. int plus return 1 preserves every emitted function and dispatch discards the result. This does not uniquely recover the original source signature.",
       "owner": "Sanbo reconstruction continuation",
@@ -793,14 +793,14 @@
         "sha256": "f855657d564b1dd39a62c5aecd71571f40d04617afaeda42a132a48c31a6b7ac"
       },
       {
-        "symbol": "__sinit_d_a_sanbo.cpp",
+        "symbol": "__sinit_pokey.cpp",
         "storage_address": "0x213770c",
         "size": 392,
         "public_bias": 0,
         "sha256": "456fc868eab655d97e6eca60836182ac92a51a786d063d0b61ca4e601903318b"
       },
       {
-        "symbol": ".p__sinit_d_a_sanbo.cpp",
+        "symbol": ".p__sinit_pokey.cpp",
         "storage_address": "0x2137900",
         "size": 4,
         "public_bias": 0,
@@ -868,7 +868,7 @@
     "declaration_agreement": "zero new disagreements or local header redeclarations",
     "header_offsets": "21 fields, zero mismatch/unparsed, extent0x3b0",
     "header_consumers": [
-      "src/game/actors/d_a_sanbo.cpp"
+      "src/game/actors/enemy/pokey.cpp"
     ],
     "manifest_conflicts": "pass",
     "port_references": "247 checked, pass",
@@ -884,19 +884,19 @@
     "limitation": "The scanner intentionally skips local definitions; separate raw-object/actual-provider proofs cover all twelve native PMF constants."
   },
   "source_input_sha256": {
-    "src/game/actors/d_a_sanbo.cpp": "3719983d3147c999686aabc96eb4f0ac6e40c4929ec86fbff5452087fbb556c1",
-    "include/daSanbo_c.h": "b9c6381065e23ae2888c93f48a08db80f0944bcd6177bd00ffd72c8df723b969",
+    "src/game/actors/enemy/pokey.cpp": "3719983d3147c999686aabc96eb4f0ac6e40c4929ec86fbff5452087fbb556c1",
+    "include/game/actors/enemy/pokey.h": "b9c6381065e23ae2888c93f48a08db80f0944bcd6177bd00ffd72c8df723b969",
     "config/tu_manifest.d/ov096/daSanbo_c.json": "6f2fe20fd5ea1e0b0301bb97094a336bf8333be61c1b4f89de47edd9e2ec6d5c",
     "config/arm9/overlays/ov096/symbols.txt": "20a36bb2e76e5c9684b6849a53cbe25c3e686b58b8ad9eabda7520138417fb6f",
     "config/arm9/overlays/ov096/delinks.txt": "6d65c6ceacdc2e10a1b59b0e77ab1aa604255e514c31f4e01e36288ab85d300a"
   },
   "current_main_comparison": [
     {
-      "path": "src/game/actors/d_a_sanbo.cpp",
+      "path": "src/game/actors/enemy/pokey.cpp",
       "blob": "1ae31772ff7b5d84377b2a34543c4d54ff7f8e60"
     },
     {
-      "path": "include/daSanbo_c.h",
+      "path": "include/game/actors/enemy/pokey.h",
       "blob": "c0a9ef9a06ef97f790d440d213f472d13601fa6e"
     },
     {

@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020b797c",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_message_window.cpp",
-  "promoted_source": "src/ui/menus/dsmt_message_window.cpp",
+  "source": "src/menu/core/menu_message_window.cpp",
+  "promoted_source": "src/menu/core/menu_message_window.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

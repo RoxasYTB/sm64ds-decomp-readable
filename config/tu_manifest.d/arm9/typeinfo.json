@@ -1,15 +1,15 @@
 {
   "id": "arm9/typeinfo",
   "module": "arm9",
-  "source": "src/typeinfo.cpp",
-  "promoted_source": "src/typeinfo.cpp",
+  "source": "src/lib/runtime/cxx/cxx_type_info.cpp",
+  "promoted_source": "src/lib/runtime/cxx/cxx_type_info.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x0207359c..0x020736f4, 10 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
     "TOP EDGE: DestroyPartialArray (0x02073534..0x0207359c) ends exactly where the run begins -- the MSL __cxa_vec_* static-array ctor/dtor family, text-verified manifests that are NOT part of this typeinfo TU (their intact-object path is blocked by a dsd Thumb BlxI analysis issue, recorded in their manifests).",
     "BOTTOM EDGE: gExceptionActionTable0 begins the .exception section (0x020736f4..0x020737a8 per delinks section layout); no further .text follows.",
-    "FAMILY COMPLETE: these ten symbols are every *_type_info* function row in config/arm9/symbols.txt -- the MSL RTTI hierarchy (std::type_info -> abi::__class_type_info -> abi::__si_class_type_info / abi::__vmi_class_type_info) from include/typeinfo.h."
+    "FAMILY COMPLETE: these ten symbols are every *_type_info* function row in config/arm9/symbols.txt -- the MSL RTTI hierarchy (std::type_info -> abi::__class_type_info -> abi::__si_class_type_info / abi::__vmi_class_type_info) from include/runtime/cxx_type_info.h."
   ],
   "sections": [
     {

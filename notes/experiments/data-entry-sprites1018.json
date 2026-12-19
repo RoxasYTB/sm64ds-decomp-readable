@@ -37,7 +37,7 @@
       "id": "OV075-RECONSTRUCTION-CONTINUATION",
       "issue": "#3970",
       "kind": "reconstruction",
-      "location": "src/game/stages/d_s_entry.cpp and src/unnamed/ov007",
+      "location": "src/game/scene/versus_entry_scene.cpp and src/unnamed/ov007",
       "owner": "codex-overlay-root1016",
       "reason": "The verified slice preserves current behavior and matching constraints, retires two proven-owned helpers and retains unproven boundaries explicitly; it does not claim full reconstructed classes. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Further helper consolidation, typed fields, naming, parser ABI unification and original ov007 TU boundaries remain unfinished."
@@ -81,7 +81,7 @@
       "id": "SNMBODY-RECONSTRUCTION-CONTINUATION",
       "issue": "#2476",
       "kind": "reconstruction",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
+      "location": "src/game/actors/npc/big_snowman_body.cpp",
       "owner": "codex-overlay-root1016",
       "reason": "Outside the narrowed publication scope. Existing source and initializer are restored exactly to the base; the validated correction must continue through contributor PR3937. Historical partial reconstruction remains tracked by issue2476. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Existing raw actor fields, scalar ABI bridges and reconstructed resource wrapper remain partial source recovery."
@@ -98,7 +98,7 @@
       "disposition": "fixed",
       "id": "SNMBODY-REVIEW-02",
       "kind": "correctness",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
+      "location": "src/game/actors/npc/big_snowman_body.cpp",
       "reason": "Reviewed correction and byte proof remain preserved in historical candidate fcc89f8f0ef4b4d62206c07c574004e6980420ec. For this narrowed candidate the entire proposed Snowman change is excluded and all five affected source/config paths are base-identical; no current correction or imported verification claim is being published. The handoff explicitly records the distinction and contributor PR3937 continuation. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "One-byte shared header required real eight-byte local storage and honest ABI naming"
     },
@@ -106,7 +106,7 @@
       "disposition": "fixed",
       "id": "SNMBODY-REVIEW-03",
       "kind": "provenance",
-      "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
+      "location": "src/game/actors/npc/big_snowman_body.cpp",
       "reason": "Reviewed correction and byte proof remain preserved in historical candidate fcc89f8f0ef4b4d62206c07c574004e6980420ec. For this narrowed candidate the entire proposed Snowman change is excluded and all five affected source/config paths are base-identical; no current correction or imported verification claim is being published. The handoff explicitly records the distinction and contributor PR3937 continuation. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "State record count and static definition location wording"
     },
@@ -144,7 +144,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-curling-coordinates-limits",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_curling.cpp; src/minigames/d_s_mg_curling2.cpp",
+      "location": "src/minigame/shuffle_shell.cpp; src/minigame/shell_smash.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Curling grab coordinate and angle/power limits preserved"
     },
@@ -173,7 +173,7 @@
       "id": "pr3955-adopted-partial-3",
       "issue": "#3955",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
+      "location": "src/minigame/trampoline_time.cpp callback view",
       "owner": "codex-pr2955-integrator1017",
       "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Trampoline callback view claims five observed slots only, not recovered complete class identity"
@@ -200,7 +200,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-real-fade-calls",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_stage_methods.cpp; src/game/stages/d_s_entry_methods.cpp",
+      "location": "src/game/stage/stage_scene.cpp; src/game/scene/versus_entry_steps.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Stage/Entry real brightness-controller calls preserved from contributor"
     },
@@ -208,7 +208,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-renderfog-type",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_stage_methods.cpp:RenderFog",
+      "location": "src/game/stage/stage_scene.cpp:RenderFog",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Stage RenderFog pointer versus array declaration mismatch"
     },
@@ -224,7 +224,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-typed-stage-paths",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_stage_methods.cpp",
+      "location": "src/game/stage/stage_scene.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Stage daPly_c/SaveData/SDK structured typed paths preserved from newer main"
     },
@@ -232,7 +232,7 @@
       "disposition": "fixed",
       "id": "pr3955-adopted-typed-trampoline-paths",
       "kind": "correctness",
-      "location": "src/minigames/d_s_mg_trampoline.cpp; src/minigames/d_s_mg_trampoline2.cpp",
+      "location": "src/minigame/trampoline_time.cpp; src/minigame/trampoline_terror.cpp",
       "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Trampoline item/line and 2D/3D Mario typed members restored after transplant"
     },
@@ -240,7 +240,7 @@
       "disposition": "fixed",
       "id": "pr3955-panel-comment-format",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_panel.cpp:17,24",
+      "location": "src/minigame/puzzle_panel.cpp:17,24",
       "reason": "Failed9a451 report-only review retained and cancelled; actual composer claimed the narrow producer continuation before correcting the two existing comment lines. Final9663 prose restores readable spelling/punctuation and removes trailing whitespace; line positions and every byte outside the leading comment are unchanged. Independent diffcheck now passes. Earlier14 findings remain verbatim. Long comment lines are retained to preserve line positions during this scoped repair. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Two inherited Panel comment lines contained collapsed token-spaced prose and trailing whitespace."
     },
@@ -248,7 +248,7 @@
       "disposition": "fixed",
       "id": "pr3955-prospective-ownership-adoption",
       "kind": "provenance",
-      "location": "src/game/stages/d_s_stage_methods.cpp; src/engine/collision/d_cc.cpp; config/source-style-exceptions.json",
+      "location": "src/game/stage/stage_scene.cpp; src/engine/collision/hitbox.cpp; config/source-style-exceptions.json",
       "reason": "The historical gap remains disclosed. User explicitly approved prospective scoped adoption of the frozen reviewed edits and exact style patch plus fresh independent review; this resolves the integration authorization blocker without retroactive ownership. Sound, Yegg and Actor source reservations/checkpoints remain unchanged. The old tracked note about respecting collision ownership means preserving landed dBgCh/KCL code, not a claim that these earlier writes held a queue lease. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Earlier root repair touched three resources without matching producer reservations."
     },
@@ -256,7 +256,7 @@
       "disposition": "fixed",
       "id": "pr3955-wing-control-name-prose",
       "kind": "provenance",
-      "location": "include/cMgSmartball_wing_c.h:9-31",
+      "location": "include/minigame/bingo_ball/bingo_ball_wing.h:9-31",
       "reason": "Historical41a header review recorded needs-revision, not a false pass. Final cf576 changes exactly four existing comment lines to call all three names provisional and retain unknown runtime roles/no identified reader. Independently compared Git blobs, stripped block comments and unchanged line counts; no executable or directive change. ce116 proof is explicitly reused through that identity. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Opening prose says only two control fields are named and the other three keep unk_ names, while declarations use mTriggerTime, mTriggerPhase and mTriggerFlag."
     },
@@ -264,7 +264,7 @@
       "disposition": "fixed",
       "id": "pr3955-wing-reader-and-header-layout",
       "kind": "correctness",
-      "location": "include/cMgSmartball_wing_c.h; include/dScMgBSC_c.h; src/minigames/d_s_mg_smartball.cpp",
+      "location": "include/minigame/bingo_ball/bingo_ball_wing.h; include/minigame/lucky_stars.h; src/minigame/bingo_ball.cpp",
       "reason": "GetAngle reads existing unk_032 byte storage as s16 only for the wing; sibling storage/type is unchanged. Nine raw reader sites use the actual helper; mVertices is preserved, CollisionVertex size assertion is qualified and checks8bytes, and CardPos[2] is unchanged semantically. Independent exact066 proof verified153functions and entire prepared-object identity; final fresh full1933 proof covers them again. Approved style patch removes obsolete raw-offset cap24 and adds only the one unknown-byte reference cap1; 14 total new narrow entries, all existing main records unchanged. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Wing-specific signed reader and nested-record/header declaration repair require truthful shared storage and unchanged layout."
     },
@@ -272,7 +272,7 @@
       "disposition": "fixed",
       "id": "ENTRY-NATIVE-OWNERSHIP-001",
       "kind": "provenance",
-      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "location": "src/game/scene/versus_entry_scene.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "reason": "Complete delinks and four named routes now retain nine own RTTI/name/vtable objects and three native OAM lists. Actual production provider and full-storage checks cover all276bytes; ancestors keep configured canonical homes. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Compiler-emitted metadata was not sufficient to establish source ownership."
     },
@@ -280,7 +280,7 @@
       "disposition": "fixed",
       "id": "ENTRY-ODD-BOUNDARY-001",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "location": "src/game/scene/versus_entry_scene.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "reason": "The failed control is preserved. Three real adjacent16-byte OamAttr lists make the three alignment bytes internal. Expanded276-byte control and scratch reproduce all106modules and fullROM; no fabricated padding object or relaxed guard. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Preliminary225-byte route passed helper checks but failed stock control due to section-end alignment."
     },
@@ -288,7 +288,7 @@
       "disposition": "fixed",
       "id": "ENTRY-SPRITE-FORMAT-001",
       "kind": "correctness",
-      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "location": "src/game/scene/versus_entry_scene.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "reason": "Animation headers and frame walkers reach each list. The list renderer draws both entries and then tests attr3==0xffff. Existing OamAttr provides four unsigned16 fields per8-byte entry. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "A terminal attr3 value must not be mistaken for a non-rendered sentinel entry."
     },
@@ -297,7 +297,7 @@
       "id": "ENTRY-SPRITE-NAMES-001",
       "issue": "#4084",
       "kind": "reconstruction",
-      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "location": "src/game/scene/versus_entry_scene.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "owner": "root global-data coordinator and future Entry producer",
       "reason": "Retain address-based symbols. Recover artwork roles from referenced graphics assets and animation behavior before assigning semantic names; byte matching alone does not recover historical names. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Original sprite-list identifiers and artwork roles remain unproven."
@@ -307,7 +307,7 @@
       "id": "ENTRY-SPLIT-SOURCE-001",
       "issue": "#4084",
       "kind": "reconstruction",
-      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "location": "src/game/scene/versus_entry_scene.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "owner": "root global-data coordinator and future Entry producer",
       "reason": "Fifteen enrolled text functions remain in this lower source;58 loose helpers and upper methods/factories/initializer remain split. Preserve legacy scene-tu-reduce-1002 ownership and coordinate its handoff before any consolidation. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "This native data group does not finish the broader Entry translation unit."
@@ -316,7 +316,7 @@
       "disposition": "fixed",
       "id": "ENTRY-PR3937-COMPOSITION-001",
       "kind": "provenance",
-      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "location": "src/game/scene/versus_entry_scene.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "reason": "Observed PR3937 head96a5819fb0c939045f2e9707c4811c7d0d2a4ba2 has seven other data/BSS ranges and no overlap with these276bytes. Shared config still requires explicit reconciliation and fresh composition proof before landing; this work does not edit that PR. Historical predecessor finding retained. This Entry sprite continuation does not newly claim unrelated source/tool scope; previously fixed history is not re-authored here.",
       "summary": "Another open proposal edits the same ov075 delink file."
     },
@@ -370,7 +370,7 @@
     "task": "data-entry-sprites1018",
     "issue": "#4084",
     "queue_commit": "4cbc527e297c2ba82355d1df380c535ccfc06294",
-    "source": "src/game/stages/d_s_entry.cpp",
+    "source": "src/game/scene/versus_entry_scene.cpp",
     "scope_bytes": 596,
     "native_objects": 19,
     "native_lists": 17,
@@ -534,7 +534,7 @@
     "resources": [
       "class:dScEntry_c",
       "class:OamAnimation",
-      "file:src/game/stages/d_s_entry.cpp",
+      "file:src/game/scene/versus_entry_scene.cpp",
       "file:config/tu_manifest.d/ov075/dScEntry_c.json",
       "file:config/arm9/overlays/ov075/symbols.txt",
       "file:config/arm9/overlays/ov075/delinks.txt",
@@ -567,10 +567,10 @@
     ],
     "conflicts": [],
     "read_only_headers": [
-      "include/dScEntry_c.h",
-      "include/OamAnimation.h",
-      "include/OamAttr.h",
-      "include/dScene_c.h"
+      "include/game/scene/versus_entry_scene.h",
+      "include/engine/render/sprite_animation.h",
+      "include/engine/render/sprite_attributes.h",
+      "include/game/scene/scene_base.h"
     ],
     "predecessor": "data-entry-metadata1018",
     "predecessor_pr": {

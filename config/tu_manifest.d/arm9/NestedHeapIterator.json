@@ -1,8 +1,8 @@
 {
   "id": "arm9/NestedHeapIterator",
   "module": "arm9",
-  "source": "src/engine/heap/NestedHeapIterator.cpp",
-  "promoted_source": "src/engine/heap/NestedHeapIterator.cpp",
+  "source": "src/engine/heap/heap_child_walk.cpp",
+  "promoted_source": "src/engine/heap/heap_child_walk.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

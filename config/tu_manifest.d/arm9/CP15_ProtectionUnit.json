@@ -1,8 +1,8 @@
 {
   "id": "arm9/CP15_ProtectionUnit",
   "module": "arm9",
-  "source": "src/engine/cp15/CP15_ProtectionUnit.c",
-  "promoted_source": "src/engine/cp15/CP15_ProtectionUnit.c",
+  "source": "src/lib/nitro/os/os_protection_unit.c",
+  "promoted_source": "src/lib/nitro/os/os_protection_unit.c",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

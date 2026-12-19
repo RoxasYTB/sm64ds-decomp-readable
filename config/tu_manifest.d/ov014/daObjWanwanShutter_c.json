@@ -1,8 +1,8 @@
 {
   "id": "ov014/daObjWanwanShutter_c",
   "module": "ov014",
-  "source": "src/game/actors/d_a_obj_wanwan_shutter.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_wanwan_shutter.cpp",
+  "source": "src/game/actors/object/chain_chomp_fence.cpp",
+  "promoted_source": "src/game/actors/object/chain_chomp_fence.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -91,17 +91,17 @@
       "ordinal": 7
     },
     {
-      "symbol": "__sinit_d_a_obj_wanwan_shutter.cpp",
+      "symbol": "__sinit_chain_chomp_fence.cpp",
       "address": "0x021132fc",
       "size": "0x0000006c",
-      "legacy_source": "src/game/actors/d_a_obj_wanwan_shutter.cpp",
+      "legacy_source": "src/game/actors/object/chain_chomp_fence.cpp",
       "ordinal": 8
     }
   ],
   "data": [],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_wanwan_shutter.cpp",
+      "symbol": "__sinit_chain_chomp_fence.cpp",
       "address": "0x021132fc",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -110,7 +110,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_wanwan_shutter.cpp",
+      "symbol": ".p__sinit_chain_chomp_fence.cpp",
       "address": "0x02113370",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -149,13 +149,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_wanwan_shutter.cpp",
+      "symbol": "__sinit_chain_chomp_fence.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_wanwan_shutter.cpp",
+      "symbol": ".p__sinit_chain_chomp_fence.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -291,7 +291,7 @@
       "source": "0x02113370",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_wanwan_shutter.cpp",
+      "symbol": "__sinit_chain_chomp_fence.cpp",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021132fc"
@@ -560,21 +560,21 @@
     {
       "symbol": "_ZTI20daObjWanwanShutter_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because daObjWanwanShutter_c has NO key function: its first declared virtual is the destructor, and that destructor is defined inline in include/daObjWanwanShutter_c.h (deliberately -- out of line mwccarm reverses the ROM's D1/D0 order and adds a homeless D2). With no key function every TU that references the class emits its own copy of this record. The cartridge keeps the canonical copy at ov014:0x02114868, outside this entry's only licensed range (.text 0x02112e0c-0x021130ac), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Emitted as vague linkage because daObjWanwanShutter_c has NO key function: its first declared virtual is the destructor, and that destructor is defined inline in include/game/actors/object/chain_chomp_fence.h (deliberately -- out of line mwccarm reverses the ROM's D1/D0 order and adds a homeless D2). With no key function every TU that references the class emits its own copy of this record. The cartridge keeps the canonical copy at ov014:0x02114868, outside this entry's only licensed range (.text 0x02112e0c-0x021130ac), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov014",
       "canonical_address": "0x02114868"
     },
     {
       "symbol": "_ZTS20daObjWanwanShutter_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because daObjWanwanShutter_c has NO key function: its first declared virtual is the destructor, and that destructor is defined inline in include/daObjWanwanShutter_c.h (deliberately -- out of line mwccarm reverses the ROM's D1/D0 order and adds a homeless D2). With no key function every TU that references the class emits its own copy of this record. The cartridge keeps the canonical copy at ov014:0x02114874, outside this entry's only licensed range (.text 0x02112e0c-0x021130ac), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Emitted as vague linkage because daObjWanwanShutter_c has NO key function: its first declared virtual is the destructor, and that destructor is defined inline in include/game/actors/object/chain_chomp_fence.h (deliberately -- out of line mwccarm reverses the ROM's D1/D0 order and adds a homeless D2). With no key function every TU that references the class emits its own copy of this record. The cartridge keeps the canonical copy at ov014:0x02114874, outside this entry's only licensed range (.text 0x02112e0c-0x021130ac), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov014",
       "canonical_address": "0x02114874"
     },
     {
       "symbol": "_ZTV20daObjWanwanShutter_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because daObjWanwanShutter_c has NO key function: its first declared virtual is the destructor, and that destructor is defined inline in include/daObjWanwanShutter_c.h (deliberately -- out of line mwccarm reverses the ROM's D1/D0 order and adds a homeless D2). With no key function every TU that references the class emits its own copy of this record. The cartridge keeps the canonical copy at ov014:0x021148b0, outside this entry's only licensed range (.text 0x02112e0c-0x021130ac), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Emitted as vague linkage because daObjWanwanShutter_c has NO key function: its first declared virtual is the destructor, and that destructor is defined inline in include/game/actors/object/chain_chomp_fence.h (deliberately -- out of line mwccarm reverses the ROM's D1/D0 order and adds a homeless D2). With no key function every TU that references the class emits its own copy of this record. The cartridge keeps the canonical copy at ov014:0x021148b0, outside this entry's only licensed range (.text 0x02112e0c-0x021130ac), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov014",
       "canonical_address": "0x021148b0"
     }

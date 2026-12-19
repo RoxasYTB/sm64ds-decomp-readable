@@ -1,84 +1,84 @@
     .text       start:0x01ff8000 end:0x01ffdf3c kind:code align:32
     .bss        start:0x01ffdf40 end:0x01ffdf40 kind:bss align:32
-src/_dadd.c:
+src/lib/runtime/fp/softfp_double_add.c:
     complete
     .text start:0x01ff8000 end:0x01ff859c
 
-src/_ll_ufrom_d.c:
+src/lib/runtime/int/int64_from_double.c:
     complete
     .text start:0x01ff859c end:0x01ff8708
 
-src/_dmul.c:
+src/lib/runtime/fp/softfp_double_multiply.c:
     complete
     .text start:0x01ff8708 end:0x01ff8e10
 
-src/_dsub.c:
+src/lib/runtime/fp/softfp_double_subtract.c:
     complete
     .text start:0x01ff8e10 end:0x01ff9378
 
-src/_fadd.c:
+src/lib/runtime/fp/softfp_float_add.c:
     complete
     .text start:0x01ff9378 end:0x01ff97d8
 
-src/system/runtime/fp/SoftFp_Compare3Way.c:
+src/lib/runtime/fp/softfp_compare.c:
     complete
     .text start:0x01ff97d8 end:0x01ffa344
 
-src/_ffix.c:
+src/lib/runtime/fp/softfp_float_to_int.c:
     complete
     .text start:0x01ffa344 end:0x01ffa440
 
-src/_ffltu.c:
+src/lib/runtime/fp/softfp_uint_to_float.c:
     complete
     .text start:0x01ffa440 end:0x01ffa4bc
 
-src/_fflt.c:
+src/lib/runtime/fp/softfp_int_to_float.c:
     complete
     .text start:0x01ffa4bc end:0x01ffa594
 
-src/_fsub.c:
+src/lib/runtime/fp/softfp_float_subtract.c:
     complete
     .text start:0x01ffa594 end:0x01ffa9dc
 
-src/_ll_udiv.c:
+src/lib/runtime/int/int64_unsigned_divide.c:
     complete
     .text start:0x01ffa9dc end:0x01ffa9e8
 
-src/_ull_mod.c:
+src/lib/runtime/int/int64_unsigned_modulo.c:
     complete
     .text start:0x01ffa9e8 end:0x01ffaa34
 
-src/_ll_sdiv.c:
+src/lib/runtime/int/int64_signed_divide.c:
     complete
     .text start:0x01ffaa34 end:0x01ffabe4
 
-src/_s32_div_f.c:
+src/lib/runtime/int/int32_signed_divide.c:
     complete
     .text start:0x01ffabe4 end:0x01ffadf0
 
-src/_u32_div_f.c:
+src/lib/runtime/int/int32_unsigned_divide.c:
     complete
     .text start:0x01ffadf0 end:0x01ffafd4
 
-src/_fp_init.c:
+src/lib/runtime/fp/softfp_setup.c:
     complete
     .text start:0x01ffafd4 end:0x01ffb07c
 
-src/engine/collision/d_bg_w_kc_itcm.cpp:
+src/engine/collision/terrain_mesh_fast.cpp:
     complete
     .text start:0x01ffb07c end:0x01ffd97c
 
-src/IRQHandler.c:
+src/lib/nitro/os/os_irq_dispatch.c:
     complete
     .text start:0x01ffd97c end:0x01ffdb28
 
-src/OSi_DoBoot.c:
+src/lib/nitro/os/os_reboot.c:
     complete
     .text start:0x01ffdb28 end:0x01ffdd08
 
-src/OSi_ReloadRomData.c:
+src/lib/nitro/os/os_rom_data_reload.c:
     complete
     .text start:0x01ffdd08 end:0x01ffde00
-src/MIi_DmaSetParams_wait.c:
+src/lib/nitro/mi/mi_dma_params.c:
     complete
     .text start:0x01ffde00 end:0x01ffdf3c

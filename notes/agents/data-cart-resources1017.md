@@ -21,7 +21,7 @@ prisms, all using CLPS entry zero. The lookup at 020381cc checks stride eight an
 indexes from header+8; it does not check the inferred count halfword. Existing
 CLPS accessors describe the property bits; this change does not invent bitfields.
 
-The local handle fields follow src/SharedFilePtr.cpp and the constructor at
+The local handle fields follow src/engine/file/shared_file_ref.cpp and the constructor at
 02017e0c. SharedFilePtr.h remains fieldless, so the local wrapper storage is needed.
 Compiler-generated RTTI, vtable, initializer, and destructor-registration objects
 retain their ABI identities. Historical partitioned-link records retain their old

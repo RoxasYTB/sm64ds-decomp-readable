@@ -1,8 +1,8 @@
 {
   "id": "ov075/d_s_entry_entry",
   "module": "ov075",
-  "source": "src/game/stages/d_s_entry_entry.cpp",
-  "promoted_source": "src/game/stages/d_s_entry_entry.cpp",
+  "source": "src/game/scene/versus_entry_setup.cpp",
+  "promoted_source": "src/game/scene/versus_entry_setup.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -45,133 +45,133 @@
       "symbol": "_Z26dScEntry_c_classInit_ENTRYv",
       "address": "0x0211a854",
       "size": "0xf4",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 0
     },
     {
       "symbol": "_ZN9EntryMesh12SendMaterialEv",
       "address": "0x0211a948",
       "size": "0xb8",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 1
     },
     {
       "symbol": "_ZN9EntryMesh10CalcMatrixEv",
       "address": "0x0211aa00",
       "size": "0x94",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 2
     },
     {
       "symbol": "_ZN9EntryMesh11LoadTextureEP8BMD_File",
       "address": "0x0211aa94",
       "size": "0xa4",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 3
     },
     {
       "symbol": "_ZN9EntryMesh7TouchAtEP7Vector3",
       "address": "0x0211ab38",
       "size": "0x78",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 4
     },
     {
       "symbol": "_ZN9EntryMesh11CalcNormalsEv",
       "address": "0x0211abb0",
       "size": "0x1b0",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 5
     },
     {
       "symbol": "_ZN9EntryMesh9PinBorderEv",
       "address": "0x0211ad60",
       "size": "0x7c",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 6
     },
     {
       "symbol": "_ZN9EntryMesh12RippleHeightEi",
       "address": "0x0211addc",
       "size": "0xc8",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 7
     },
     {
       "symbol": "_ZN9EntryMesh15RippleAmplitudeEi",
       "address": "0x0211aea4",
       "size": "0x14",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 8
     },
     {
       "symbol": "_ZN9EntryMesh11RipplePhaseEi",
       "address": "0x0211aeb8",
       "size": "0x54",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 9
     },
     {
       "symbol": "_ZN9EntryMesh13CalcDistancesEv",
       "address": "0x0211af0c",
       "size": "0x78",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 10
     },
     {
       "symbol": "_ZN9EntryMesh11StartRippleEii",
       "address": "0x0211af84",
       "size": "0x2c",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 11
     },
     {
       "symbol": "_ZN9EntryMesh8DrawGridEv",
       "address": "0x0211afb0",
       "size": "0x21c",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 12
     },
     {
       "symbol": "_ZN9EntryMesh12UpdateRippleEv",
       "address": "0x0211b1cc",
       "size": "0x94",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 13
     },
     {
       "symbol": "_ZN9EntryMesh8InitGridEv",
       "address": "0x0211b260",
       "size": "0x158",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 14
     },
     {
       "symbol": "_ZN9EntryMesh7DestroyEv",
       "address": "0x0211b3b8",
       "size": "0x20",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 15
     },
     {
       "symbol": "_ZN9EntryMesh6RenderEv",
       "address": "0x0211b3d8",
       "size": "0x40",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 16
     },
     {
       "symbol": "_ZN9EntryMesh8BehaviorEv",
       "address": "0x0211b418",
       "size": "0x40",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 17
     },
     {
       "symbol": "_ZN9EntryMesh4InitEPK7Vector3i",
       "address": "0x0211b458",
       "size": "0xcc",
-      "legacy_source": "src/game/stages/d_s_entry_entry.cpp",
+      "legacy_source": "src/game/scene/versus_entry_setup.cpp",
       "ordinal": 18
     }
   ],
@@ -230,7 +230,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_s_entry_entry.cpp",
+      "symbol": "__sinit_versus_entry_setup.cpp",
       "address": "0x0211c51c",
       "size": "0x88",
       "binding": "STB_GLOBAL",
@@ -239,11 +239,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_entry_entry.cpp",
+      "symbol": ".p__sinit_versus_entry_setup.cpp",
       "address": "0x0211c5ac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word relocates to __sinit_d_s_entry_entry.cpp."
+      "evidence": "constructor-table word relocates to __sinit_versus_entry_setup.cpp."
     }
   ],
   "compiler_only_output": [
@@ -289,13 +289,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_entry_entry.cpp",
+      "symbol": "__sinit_versus_entry_setup.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured symbol is global."
     },
     {
-      "symbol": ".p__sinit_d_s_entry_entry.cpp",
+      "symbol": ".p__sinit_versus_entry_setup.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table word local; symbols.txt cannot record a local."
@@ -421,7 +421,7 @@
       "source": "0x0211c5ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_entry_entry.cpp",
+      "symbol": "__sinit_versus_entry_setup.cpp",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c51c"
@@ -458,7 +458,7 @@
     }
   ],
   "notes": [
-    "Sinit fold of __sinit_ov075_0211c51c. The handwritten body is gone; EntryMeshTextureFile(0x8418) and EntryMeshHandlers emit __sinit_d_s_entry_entry.cpp.",
+    "Sinit fold of __sinit_ov075_0211c51c. The handwritten body is gone; EntryMeshTextureFile(0x8418) and EntryMeshHandlers emit __sinit_versus_entry_setup.cpp.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image, so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to its own stock control. The recorded verification.linkcheck.rom.sha256 is the fleet-canonical hash every intact entry shares."
   ],
   "verification": {

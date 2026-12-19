@@ -7,7 +7,7 @@
   "completion": "partial reconstruction; independent verification pending",
   "scope": {
     "module": "ov047",
-    "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+    "source": "src/game/actors/platform/sky_rotating_platform.cpp",
     "new_bytes": 32,
     "rotation_storage": [
       "0x02112320",
@@ -24,7 +24,7 @@
   },
   "semantic_evidence": {
     "increments": "Shared setup func_ov002_020b676c stores argument 3 in mPrevAngleZ unless nonzero spawn mAngleZ overrides it; Behavior adds mPrevAngleZ to mPrevAngleY each frame. Leaf selects312 or624 by param1 low byte.",
-    "clps": "8-byte header magic CLPS, entrySize8, entryCount2, followed by CLPS{w0,w1}[2]. KCL attributes index0/1 only. Read-only property accessors are documented in include/CLPS.h.",
+    "clps": "8-byte header magic CLPS, entrySize8, entryCount2, followed by CLPS{w0,w1}[2]. KCL attributes index0/1 only. Read-only property accessors are documented in include/engine/collision/surface_params.h.",
     "asset": {
       "runtime_handle": "0x67e",
       "nitrofs_id": 1232,
@@ -111,7 +111,7 @@
       "asset-readability1014"
     ],
     "context_only": "data-cart-resources1017 uses the same config but a disjoint CLPS range; its source is not imported and is not this task predecessor.",
-    "shared_base": "src/game/actors/d_a_obj_kaitendai.cpp and its header remain unchanged, reserved by yegg-native-current-dfd-continuation1016."
+    "shared_base": "src/game/actors/platform/turntable.cpp and its header remain unchanged, reserved by yegg-native-current-dfd-continuation1016."
   },
   "raw_object_proof": {
     "base_sha256": "ee2d7e31e8b1087b314f589e2277dfe011fbec7594df96f6de5a4e8fea8cb3ca",
@@ -161,7 +161,7 @@
         "bytes": null,
         "relocations": []
       },
-      ".p__sinit_d_a_obj_km3_kaitendai.cpp": {
+      ".p__sinit_sky_rotating_platform.cpp": {
         "size": 4,
         "kind": "STT_OBJECT",
         "section": ".ctor",
@@ -171,12 +171,12 @@
           [
             0,
             2,
-            "__sinit_d_a_obj_km3_kaitendai.cpp",
+            "__sinit_sky_rotating_platform.cpp",
             0
           ]
         ]
       },
-      "__sinit_d_a_obj_km3_kaitendai.cpp": {
+      "__sinit_sky_rotating_platform.cpp": {
         "size": 108,
         "kind": "STT_FUNC",
         "section": ".init",
@@ -993,7 +993,7 @@
         "bytes": null,
         "relocations": []
       },
-      ".p__sinit_d_a_obj_km3_kaitendai.cpp": {
+      ".p__sinit_sky_rotating_platform.cpp": {
         "size": 4,
         "kind": "STT_OBJECT",
         "section": ".ctor",
@@ -1003,12 +1003,12 @@
           [
             0,
             2,
-            "__sinit_d_a_obj_km3_kaitendai.cpp",
+            "__sinit_sky_rotating_platform.cpp",
             0
           ]
         ]
       },
-      "__sinit_d_a_obj_km3_kaitendai.cpp": {
+      "__sinit_sky_rotating_platform.cpp": {
         "size": 108,
         "kind": "STT_FUNC",
         "section": ".init",
@@ -2169,11 +2169,11 @@
           "section": ".ctor",
           "source": "0x021119c8",
           "type": 2,
-          "symbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+          "symbol": "__sinit_sky_rotating_platform.cpp",
           "kind": "load",
           "addend": 0,
           "expectedType": "R_ARM_ABS32",
-          "expectedSymbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+          "expectedSymbol": "__sinit_sky_rotating_platform.cpp",
           "expectedAddend": 0,
           "expectedEmittedAddend": 0,
           "expectedModules": [
@@ -3215,8 +3215,8 @@
     "link_input_map_sha256": "1c0b2efa8e6bc0081b0d50456604ed2b3729bddc7f4d41eed34298dda12d9a85"
   },
   "source_input_sha256": {
-    "src/game/actors/d_a_obj_km3_kaitendai.cpp": "a6d73bdd86e127f54c90e2e499a5b56d8aeda3d3deeeed47b57a32e5635cb1b7",
-    "include/daObjKm3_Kaitendai_c.h": "c01e94ff9b2e8ce7df7c48657a4bfc144503584d5578a10716fcbe5825544477",
+    "src/game/actors/platform/sky_rotating_platform.cpp": "a6d73bdd86e127f54c90e2e499a5b56d8aeda3d3deeeed47b57a32e5635cb1b7",
+    "include/game/actors/platform/sky_rotating_platform.h": "c01e94ff9b2e8ce7df7c48657a4bfc144503584d5578a10716fcbe5825544477",
     "config/tu_manifest.d/ov047/daObjKm3_Kaitendai_c.json": "e905db1c43ad5de04de42f6764d1659e7ec3df8d517c2ee8c300f2a91c31e940",
     "config/arm9/overlays/ov047/symbols.txt": "b51e69f4a28372f218dc3008d3f3dc9b2ac96602e385b99cbb380c13ebe84f8b",
     "config/arm9/overlays/ov047/delinks.txt": "b3a5af73c2eaea6e3db3690eb2ec917351101dbb6b6145b978e44c0d80feacac"
@@ -3241,7 +3241,7 @@
       "id": "kaitendai-rotation-semantics-001",
       "kind": "provenance",
       "disposition": "fixed",
-      "location": "src/game/actors/d_a_obj_km3_kaitendai.cpp banner and InitResources",
+      "location": "src/game/actors/platform/sky_rotating_platform.cpp banner and InitResources",
       "summary": "Old start-angle wording misdescribed the selected parameter.",
       "reason": "Shared setup stores the argument in mPrevAngleZ; Behavior adds it to mPrevAngleY each frame. Names and wording now describe rotation increments. Shared source is unchanged."
     },
@@ -3365,7 +3365,7 @@
         "symbol": "gKm3KaitendaiClps",
         "address": 34675700,
         "size": 24,
-        "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+        "source": "src/game/actors/platform/sky_rotating_platform.cpp",
         "section": ".rodata.kaitendai",
         "status": "source-bytes-verified",
         "provider_sha256": "d1059927db30a4e5443883436b2509a62be4a769dbd31393a4c30a35c569ab15"
@@ -3375,7 +3375,7 @@
         "symbol": "gKm3KurumaClps",
         "address": 34675380,
         "size": 16,
-        "source": "src/game/actors/d_a_obj_km3_kuruma.cpp",
+        "source": "src/game/actors/platform/sky_rickshaw.cpp",
         "section": ".rodata",
         "status": "source-bytes-verified",
         "provider_sha256": "2e1c1f7af9617ff13b75a0932c4a2d889e1fbe3df5f7869ca6e6d65e2818c911"
@@ -3385,7 +3385,7 @@
         "symbol": "gKm3KaitendaiRotationIncrement",
         "address": 34677536,
         "size": 2,
-        "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+        "source": "src/game/actors/platform/sky_rotating_platform.cpp",
         "section": ".data",
         "status": "source-bytes-verified",
         "provider_sha256": "d1059927db30a4e5443883436b2509a62be4a769dbd31393a4c30a35c569ab15"
@@ -3395,7 +3395,7 @@
         "symbol": "gKm3KaitendaiAlternateRotationIncrement",
         "address": 34677540,
         "size": 2,
-        "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+        "source": "src/game/actors/platform/sky_rotating_platform.cpp",
         "section": ".data",
         "status": "source-bytes-verified",
         "provider_sha256": "d1059927db30a4e5443883436b2509a62be4a769dbd31393a4c30a35c569ab15"

@@ -66,7 +66,7 @@
   },
   "modules_touched": ["ov015", "ov002", "arm9", "itcm"],
   "size": "0x338",
-  "size_evidence": "CARTRIDGE, and stated by both factories independently. daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_L at 0x02112230: 'mov r0, #0x338' at 0x02112234 then 'bl 0x02043444' = arm9:_ZN7fBase_cnwEj (fBase_c::operator new(unsigned)). daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_S at 0x02112260: 'mov r0, #0x338' at 0x02112264, same call. Both then 'bl 0x20eea50' = ov002:_ZN10dBgActor_cC2Ev and store the literal 0x0211458c into [this]. Two factories agreeing on 0x338 is why 0x338 is the allocation size and 0x334 is merely where the last proven field ends. include/daObjBk_Dossunbar_c.h's existing size assert of 0x338 agrees.",
+  "size_evidence": "CARTRIDGE, and stated by both factories independently. daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_L at 0x02112230: 'mov r0, #0x338' at 0x02112234 then 'bl 0x02043444' = arm9:_ZN7fBase_cnwEj (fBase_c::operator new(unsigned)). daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_S at 0x02112260: 'mov r0, #0x338' at 0x02112264, same call. Both then 'bl 0x20eea50' = ov002:_ZN10dBgActor_cC2Ev and store the literal 0x0211458c into [this]. Two factories agreeing on 0x338 is why 0x338 is the allocation size and 0x334 is merely where the last proven field ends. include/game/actors/platform/fortress_moving_bar.h's existing size assert of 0x338 agrees.",
   "destructors": {
     "variants_present": ["D1", "D0"],
     "D2_present": false,
@@ -250,7 +250,7 @@
     "evidence": "CARTRIDGE for the four ov002/ov015 addresses and for arm9:0x0208e390 / 0x0208e384 (read as the chain walk's +4 and +8 words from the module images). The fBase_c and dBase_c pairs were read the same way at the tail of that walk, and independently agree with the addresses the sibling oracle's manifest already records."
   },
   "oracle_inferred_not_cartridge": [
-    "The file layout convention -- //cpp marker as the first bytes, reverse-of-ROM function order, // @symbol on every member, one trailing file-scope extern \"C\" block for the .c-derived members -- is taken from the sibling oracle src/game/actors/d_a_obj_bk_billboard.cpp and config/tu_manifest.d/ov015/daObjBkBillboard_c.json. It is a project convention, not a ROM fact.",
+    "The file layout convention -- //cpp marker as the first bytes, reverse-of-ROM function order, // @symbol on every member, one trailing file-scope extern \"C\" block for the .c-derived members -- is taken from the sibling oracle src/game/actors/object/fortress_pole_sign.cpp and config/tu_manifest.d/ov015/daObjBkBillboard_c.json. It is a project convention, not a ROM fact.",
     "That an INLINE destructor body in the header is what yields D1-then-D0-and-no-D2 is the oracle's stated mechanism. What the cartridge proves here is only the OUTCOME: D1 at 0x02111ba0, D0 at 0x02111be4, no D2 anywhere.",
     "The expectation that all 11 compiler-only records disposition as deadstrip-data follows the oracle's pattern; the canonical addresses themselves are cartridge-read.",
     "The recommendation to fold both factories into the TU follows the oracle's FOLD 2026-09-04 precedent. The cartridge proves only that the two factories sit inside the contiguous run with no other class between them.",
@@ -262,11 +262,11 @@
     "All 14 state-function names. Nothing in the cartridge names them. Their state index and their ENTER/EXECUTE role are proven; nothing else is.",
     "The words ENTER and EXECUTE for the two tables. The mechanism is proven, the labels are mine.",
     "What the 7 states MEAN behaviourally. Not established -- the state EXECUTE bodies were not decompiled, only located and paired.",
-    "mHomePosX / mHomePosY / mHomePosZ as NAMES. Proven: 0x320/0x324/0x328 receive mPosX/mPosY/mPosZ during InitResources. The word 'Home' is a reading of that, not a ROM fact. These names are already in include/daObjBk_Dossunbar_c.h at this revision.",
+    "mHomePosX / mHomePosY / mHomePosZ as NAMES. Proven: 0x320/0x324/0x328 receive mPosX/mPosY/mPosZ during InitResources. The word 'Home' is a reading of that, not a ROM fact. These names are already in include/game/actors/platform/fortress_moving_bar.h at this revision.",
     "mVariant and mState as NAMES. Their offsets, widths and roles are proven; the words are coined and already in the header.",
-    "The 2 bytes at 0x31e..0x320 (include/daObjBk_Dossunbar_c.h's pad_31e). Nothing in this run reads or writes them.",
+    "The 2 bytes at 0x31e..0x320 (include/game/actors/platform/fortress_moving_bar.h's pad_31e). Nothing in this run reads or writes them.",
     "The 4 bytes at 0x334..0x338 (pad_334). They exist only because the factories allocate 0x338 while the last proven field ends at 0x334. No access to them was found.",
-    "The SIZE of the CLPS_Block at 0x2ec, and its name. Only its offset and its type -- the latter from the callee's mangled signature -- are proven. include/daObjBk_Dossunbar_c.h currently spells 0x2ec..0x320 as pad_2ec[0x34], which is a span, not evidence.",
+    "The SIZE of the CLPS_Block at 0x2ec, and its name. Only its offset and its type -- the latter from the callee's mangled signature -- are proven. include/game/actors/platform/fortress_moving_bar.h currently spells 0x2ec..0x320 as pad_2ec[0x34], which is a span, not evidence.",
     "The field layout of the 0x1c-byte profile records beyond the classInit pointer at +0 and the 0x0035/0x0036 actor ids at +4. The remaining words (2, 0, 0x00500000, 0x01000000, 0) were not interpreted.",
     "The third field (+8) of each resource-table record is a CLPS_Block* by the callee's signature; the objects it points at, 0x021135b4 and 0x02113634, were not examined.",
     "Which of the 25 members will actually convert to real daObjBk_Dossunbar_c:: methods. That is stage 3b's measurement, not a scout fact. The 8 vtable overrides plus func_ov015_02111fb8 already carry or clearly warrant member form; the 14 state functions are members by mechanism but are auto-named, which per PIPELINE.md makes converting them a NAME-RECOVERY act, not a codegen one -- and see pointer_to_member_records.dsd_name_hazard before renaming any of them."

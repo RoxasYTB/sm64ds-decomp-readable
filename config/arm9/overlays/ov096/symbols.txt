@@ -45,10 +45,10 @@ _ZN7daTor_c6RenderEv kind:function(arm,size=0x34) addr:0x02137414
 _ZN7daTor_c8BehaviorEv kind:function(arm,size=0x11c) addr:0x02137448
 _ZN7daTor_c13InitResourcesEv kind:function(arm,size=0x158) addr:0x02137564
 _Z17daTor_c_classInitv kind:function(arm,size=0x50) addr:0x021376bc
-__sinit_d_a_sanbo.cpp kind:function(arm,size=0x188) addr:0x0213770c
-__sinit_d_a_tor.cpp kind:function(arm,size=0x6c) addr:0x02137894
-.p__sinit_d_a_sanbo.cpp kind:data(word) addr:0x02137900
-.p__sinit_d_a_tor.cpp kind:data(word) addr:0x02137904
+__sinit_pokey.cpp kind:function(arm,size=0x188) addr:0x0213770c
+__sinit_tornado.cpp kind:function(arm,size=0x6c) addr:0x02137894
+.p__sinit_pokey.cpp kind:data(word) addr:0x02137900
+.p__sinit_tornado.cpp kind:data(word) addr:0x02137904
 sUpdateKnockbackPmf kind:data(any) addr:0x02137920 local
 sUpdateLeaderPmf kind:data(any) addr:0x02137928 local
 sSanboEnterKnockbackPmf kind:data(any) addr:0x02137930 local

@@ -107,16 +107,16 @@ _ZN15daObjIceBlock_c8BehaviorEv kind:function(arm,size=0x1d4) addr:0x02127e1c
 _ZN15daObjIceBlock_c13InitResourcesEv kind:function(arm,size=0xb0) addr:0x02127ff0
 _Z25daObjIceBlock_c_classInitv kind:function(arm,size=0x38) addr:0x021280a0
 sGamaguchiAnimationFiles kind:data(any) addr:0x021280d8
-__sinit_d_a_huwa.cpp kind:function(arm,size=0x6c) addr:0x021280e8
-__sinit_d_a_snowman.cpp kind:function(arm,size=0x360) addr:0x02128154
-__sinit_d_a_snowball.cpp kind:function(arm,size=0x3c) addr:0x021284b4
-__sinit_d_a_gmch.cpp kind:function(arm,size=0x2c8) addr:0x021284f0
-__sinit_d_a_obj_ice_block.cpp kind:function(arm,size=0x6c) addr:0x021287b8
-.p__sinit_d_a_huwa.cpp kind:data(word) addr:0x02128824
-.p__sinit_d_a_snowman.cpp kind:data(word) addr:0x02128828
-.p__sinit_d_a_snowball.cpp kind:data(word) addr:0x0212882c
-.p__sinit_d_a_gmch.cpp kind:data(word) addr:0x02128830
-.p__sinit_d_a_obj_ice_block.cpp kind:data(word) addr:0x02128834
+__sinit_spindrift.cpp kind:function(arm,size=0x6c) addr:0x021280e8
+__sinit_mr_blizzard.cpp kind:function(arm,size=0x360) addr:0x02128154
+__sinit_rolling_snowball.cpp kind:function(arm,size=0x3c) addr:0x021284b4
+__sinit_moneybag.cpp kind:function(arm,size=0x2c8) addr:0x021284f0
+__sinit_ice_block.cpp kind:function(arm,size=0x6c) addr:0x021287b8
+.p__sinit_spindrift.cpp kind:data(word) addr:0x02128824
+.p__sinit_mr_blizzard.cpp kind:data(word) addr:0x02128828
+.p__sinit_rolling_snowball.cpp kind:data(word) addr:0x0212882c
+.p__sinit_moneybag.cpp kind:data(word) addr:0x02128830
+.p__sinit_ice_block.cpp kind:data(word) addr:0x02128834
 _ZTS8daHuwa_c kind:data(any) addr:0x02128840
 _ZTI8daHuwa_c kind:data(any) addr:0x0212884c
 g_profile_HUWAHUWA kind:data(any) addr:0x02128858 ambiguous

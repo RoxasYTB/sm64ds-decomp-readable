@@ -652,7 +652,7 @@
   "issue": "#4028",
   "base_commit": "b7acba2fb5aed0e887869ba72ff60f7909afc2f6",
   "preserved_candidate_commit": "7268d28db7515fd30509c1f261b532407dd297d1",
-  "source": "src/minigames/d_s_mg_hanachan_methods.cpp",
+  "source": "src/minigame/which_wiggler_steps.cpp",
   "data_range": {
     "module": "ov006",
     "start": "0x0213c95c",
@@ -770,9 +770,9 @@
     "log": "build/hanachan-full-linkcheck-final.log"
   },
   "frozen_source_input_sha256": {
-    "src/minigames/d_s_mg_hanachan_methods.cpp": "903016377d470d77db757208b608b3e9eca2ec3216779c609000993c182ca552",
-    "src/minigames/d_s_mg_hanachan.cpp": "05a5dc89348c30a7f15518fb87ee235dc3102d909f02558fc9f4e63185c39f1f",
-    "include/dScMgHanachan_c.h": "b11cde5bb90977ed4e8b69c67a27f2300cf2864fdbeb2e1e0737261350f1fa7e"
+    "src/minigame/which_wiggler_steps.cpp": "903016377d470d77db757208b608b3e9eca2ec3216779c609000993c182ca552",
+    "src/minigame/which_wiggler.cpp": "05a5dc89348c30a7f15518fb87ee235dc3102d909f02558fc9f4e63185c39f1f",
+    "include/minigame/which_wiggler.h": "b11cde5bb90977ed4e8b69c67a27f2300cf2864fdbeb2e1e0737261350f1fa7e"
   },
   "production": {
     "command": "python build/run-hanachan-provenance.py -j16 --report-json build/hanachan-production-rombuild.json",
@@ -806,9 +806,9 @@
     "optional_romdata_difference_unchanged_from_accepted_memory2": true
   },
   "final_compiler_and_ownership_input_sha256": {
-    "src/minigames/d_s_mg_hanachan_methods.cpp": "903016377d470d77db757208b608b3e9eca2ec3216779c609000993c182ca552",
-    "src/minigames/d_s_mg_hanachan.cpp": "05a5dc89348c30a7f15518fb87ee235dc3102d909f02558fc9f4e63185c39f1f",
-    "include/dScMgHanachan_c.h": "b11cde5bb90977ed4e8b69c67a27f2300cf2864fdbeb2e1e0737261350f1fa7e",
+    "src/minigame/which_wiggler_steps.cpp": "903016377d470d77db757208b608b3e9eca2ec3216779c609000993c182ca552",
+    "src/minigame/which_wiggler.cpp": "05a5dc89348c30a7f15518fb87ee235dc3102d909f02558fc9f4e63185c39f1f",
+    "include/minigame/which_wiggler.h": "b11cde5bb90977ed4e8b69c67a27f2300cf2864fdbeb2e1e0737261350f1fa7e",
     "config/tu_manifest.d/ov006/dScMgHanachan_c.json": "a190f95877495eccbfbce9bae4dfe0f0c91de87c65c628bd26a4a8108b383a28",
     "config/arm9/overlays/ov006/delinks.txt": "8b73e698efdf8d83ffbeec05c3493245922d3e3d686ce328c24d7b89089d5bd4",
     "config/arm9/overlays/ov006/symbols.txt": "c6d0b4fbb46203808d1308752813f4bb79bed9f039abb54b971ebdf3bb013796"

@@ -3248,7 +3248,7 @@
       "changed_functions": [],
       "id": "final_candidate",
       "parent_variant": "memory-probes-round4/candidate_combined",
-      "patch": "--- a/dScMgMemory2_c.cpp\n+++ b/dScMgMemory2_c.cpp\n@@ -1,114 +1,13 @@\n //cpp\n-/* Reconstructed translation unit.\n- * ov006/dScMgMemory2_c  (52 functions)\n+/* Memory Master: deal the cards, move the player markers and judge pairs.\n+ * Round, result and card states control the reveal, selection and reward phases.\n+ * The cartridge RTTI names this scene dScMgMemory2_c.\n  *\n- * The contiguous Memory Master scene run and immediately adjacent unique\n- * MG_MEMORY_J factory are one original object. The class identity is ROM-proven\n- * by RTTI; state/helper names attached to address-only symbols are descriptive\n- * coinage, documented in the TU manifest and actor rename ledger.\n- *\n- * FUNCTION ORDER IS ROM-ASCENDING. This TU disables deferred code generation\n- * so CodeWarrior emits each definition as encountered. That keeps the two\n- * measured legacy optimization settings local to their own members while one\n- * object reproduces all 52 cartridge sections in order.\n- *\n- * Assembled from these legacy one-function sources (ROM address order):\n- *   [0] 0x020f5564  src/_ZN14dScMgMemory2_cD1Ev.cpp\n- *   [1] 0x020f55b8  src/_ZN14dScMgMemory2_cD0Ev.cpp\n- *   [2] 0x020f5620  src/_ZN14dScMgMemory2_c11DrawMessageEv.c\n- *   [3] 0x020f565c  src/_ZN14dScMgMemory2_c10DrawCursorEv.c\n- *   [4] 0x020f5694  src/_ZN14dScMgMemory2_c12UpdateCursorEv.c\n- *   [5] 0x020f56f8  src/_ZN14dScMgMemory2_c10ShowCursorEv.c\n- *   [6] 0x020f572c  src/_ZN14dScMgMemory2_c10HideCursorEv.c\n- *   [7] 0x020f5740  src/_ZN14dScMgMemory2_c10PlayerWaitEi.c\n- *   [8] 0x020f5744  src/_ZN14dScMgMemory2_c10PlayerMoveEi.c\n- *   [9] 0x020f58d0  src/_ZN14dScMgMemory2_c10PlayerDropEi.c\n- *   [10] 0x020f593c  src/_ZN14dScMgMemory2_c11InitPlayersEv.c\n- *   [11] 0x020f59c0  src/_ZN14dScMgMemory2_c13CheckFinishedEv.c\n- *   [12] 0x020f5a64  src/_ZN14dScMgMemory2_c9JudgePairEv.cpp\n- *   [13] 0x020f5b98  src/_ZN14dScMgMemory2_c9DrawCardsEv.c\n- *   [14] 0x020f5c40  src/_ZN14dScMgMemory2_c11UpdateCardsEv.cpp\n- *   [15] 0x020f5cb4  src/_ZN14dScMgMemory2_c11CardFlyAwayEi.c\n- *   [16] 0x020f5de0  src/_ZN14dScMgMemory2_c12CardFlipDownEi.c\n- *   [17] 0x020f5e70  src/_ZN14dScMgMemory2_c8CardWaitEi.c\n- *   [18] 0x020f5e74  src/_ZN14dScMgMemory2_c10CardFlipUpEi.c\n- *   [19] 0x020f5f0c  src/_ZN14dScMgMemory2_c10CardSelectEi.c\n- *   [20] 0x020f6084  src/_ZN14dScMgMemory2_c8CardIdleEi.c\n- *   [21] 0x020f6088  src/_ZN14dScMgMemory2_c8CardMoveEi.c\n- *   [22] 0x020f6230  src/_ZN14dScMgMemory2_c12ResultFinishEv.c\n- *   [23] 0x020f639c  src/_ZN14dScMgMemory2_c15ResultTurnCardsEv.c\n- *   [24] 0x020f6488  src/_ZN14dScMgMemory2_c12ResultRewardEv.c\n- *   [25] 0x020f6538  src/_ZN14dScMgMemory2_c10ResultWaitEv.c\n- *   [26] 0x020f6678  src/_ZN14dScMgMemory2_c11RoundRevealEv.c\n- *   [27] 0x020f670c  src/_ZN14dScMgMemory2_c13RoundWaitDealEv.c\n- *   [28] 0x020f67a0  src/_ZN14dScMgMemory2_c15RoundReadyCardsEv.c\n- *   [29] 0x020f6830  src/_ZN14dScMgMemory2_c14RoundHideCardsEv.c\n- *   [30] 0x020f6904  src/_ZN14dScMgMemory2_c14RoundShowCardsEv.c\n- *   [31] 0x020f6a00  src/_ZN14dScMgMemory2_c15RoundDealFourthEv.c\n- *   [32] 0x020f6a78  src/_ZN14dScMgMemory2_c13RoundDealHardEv.c\n- *   [33] 0x020f6b00  src/_ZN14dScMgMemory2_c15RoundDealNormalEv.c\n- *   [34] 0x020f6b78  src/_ZN14dScMgMemory2_c13RoundDealEasyEv.c\n- *   [35] 0x020f6bf0  src/_ZN14dScMgMemory2_c10RoundStartEv.c\n- *   [36] 0x020f6c90  src/_ZN14dScMgMemory2_c12ShuffleCardsEv.c\n- *   [37] 0x020f6f88  src/_ZN14dScMgMemory2_c18ChoosePreviewCardsEv.c\n- *   [38] 0x020f7064  src/_ZN14dScMgMemory2_c9ResetGameEv.c\n- *   [39] 0x020f7190  src/_ZN14dScMgMemory2_c9StateExitEv.c\n- *   [40] 0x020f71c8  src/_ZN14dScMgMemory2_c11StateResultEv.cpp\n- *   [41] 0x020f7210  src/_ZN14dScMgMemory2_c10StateJudgeEv.c\n- *   [42] 0x020f7234  src/_ZN14dScMgMemory2_c9StatePlayEv.cpp\n- *   [43] 0x020f7280  src/_ZN14dScMgMemory2_c10StateSetupEv.c\n- *   [44] 0x020f72c0  src/_ZN14dScMgMemory2_c15SetupDifficultyEv.c\n- *   [45] 0x020f730c  src/_ZN14dScMgMemory2_c15OnGroundPoundedEv.cpp\n- *   [46] 0x020f7320  src/_ZN14dScMgMemory2_c13OnTurnIntoEggEi.cpp\n- *   [47] 0x020f7394  src/_ZN14dScMgMemory2_c13OnYoshiTryEatEi.cpp\n- *   [48] 0x020f73f4  src/_ZN14dScMgMemory2_c6RenderEv.cpp\n- *   [49] 0x020f7458  src/_ZN14dScMgMemory2_c8BehaviorEv.cpp\n- *   [50] 0x020f74b4  src/_ZN14dScMgMemory2_c13InitResourcesEv.cpp\n- *   [51] 0x020f75d4  src/dScMgMemory2_c_classInit.c\n- */\n-\n-/* CODEWARRIOR CODEGEN BOUNDARY. With deferred emission enabled, later option\n- * state leaks across push/pop. Eager emission lets DrawCards keep\n- * opt_propagation off and ResultFinish keep opt_loop_invariants off without\n- * recompiling unrelated members. Removing either measured setting changes ROM\n- * bytes. */\n-\n-/* Includes: union of the legacy files', first-seen in ROM-ascending\n- * processing order. NOT verified for header ordering constraints (e.g. a\n- * common.h-before-X rule) -- watch for new compile errors after this. */\n-/* STILL MACHINE-SHAPED (audit 2026-09-18) -- byte-exact; what blocks each part:\n- *  30 func_ov004_* + 30 data_*   unnamed in config symbols.txt; each needs a\n- *                                coined, behaviour-justified name.\n- *  1 _ZN..E call(s)              class header exists, member not yet\n- *                                declared in it.\n- *  1 _ZN..E call(s)              no include/<class>.h yet, so there is\n- *                                no member to call.\n- *  3 ctor/dtor/op-new call(s)    C1/C2/D0/D1/D2 is not expressible\n- *                                in C++ source; only a real ctor emits it.\n- *  2 _ZTV vptr store(s)          stands in for the ctor that would emit it.\n- *  34 `(char *)this` launder(s)  bisect before removing -- some are free,\n- *                                some hold the register allocation.\n- *  138 *(T *)(p + 0x..)          class layout does not name these offsets.\n- *  2 shadow struct(s)            fake interfaces for the real classes:\n- *                                B, Sound\n- *\n- * deslop (2026-09-20): 58 of the offset accesses became the named members the\n- * header already declares -- mCards[i] / mPlayers[i] / mCursor / mShared and\n- * the flat scalars above mState -- and the eight `char *` aliases and one\n- * `int o = i * 0x18` that this left unused were dropped. Every cast width\n- * agreed with the declared field width before the rewrite, which is what made\n- * the mapping mechanical rather than a guess. 52/52 still MATCH.\n- *\n- * Leftover: eleven members keep the offset form because the named form moves\n- *   codegen, each measured rather than assumed. DrawCards, UpdateCards,\n- *   ResultTurnCards, ResultWait, RoundWaitDeal, RoundReadyCards, ShuffleCards\n- *   and ResetGame re-sized outright; PlayerDrop, JudgePair and CardMove keep\n- *   their constant-offset rewrite but regress on the indexed `mCards[i]` form\n- *   by 8 / 12 / 2 words. All eleven loop over the card or player arrays, so\n- *   the offset expression is doing register-allocation work that the array\n- *   subscript does not reproduce.\n- * Leftover: base-class fields (0xa8, 0xac, 0xb4, 0xc0, 0xc3, 0xc4, 0x3d0..0x40c)\n- *   belong to dScMgSingle3DBase_c and are not this header's to name.\n+ * This promoted TU owns 52 text functions, including both destructor variants.\n+ * Source order and local optimization pragmas preserve their measured emission.\n+ * Some loops retain their offset views after bounded ordinary-member probes;\n+ * the literal scene factory also remains a reconstruction boundary. See\n+ * notes/experiments/pr2875-source-repair-0920.json for the actual alternatives.\n  */\n \n #include \"dScMgMemory2_c.h\"\n@@ -117,11 +16,8 @@\n #include \"common.h\"\n #include \"decl_common.h\"\n \n-/* Local implementation views retained where replacing an exact legacy view\n- * with direct typed array expressions measurably changes CodeWarrior register\n- * allocation or scheduling. The owning scene layout is typed in the header. */\n-/* shadow struct 'Sound' */\n-\n+/* Remaining legacy views describe loop windows over the scene layout.\n+ * They are not recovered original class definitions. */\n \n typedef void (dScMgMemory2_c::*dScMgMemory2_cState)();\n typedef void (dScMgMemory2_c::*dScMgMemory2_cCardState)(int);\n@@ -268,22 +164,8 @@\n /* ROM ordinal 0 -- _ZN14dScMgMemory2_cD1Ev, 0x020f5564, size 0x54 */\n /* -------------------------------------------------------------------------- */\n // @symbol _ZN14dScMgMemory2_cD1Ev\n-/* recovered: real C++ destructor. The one explicit call reproduces the\n-   ROM's own recovered body exactly: destroy the shared 0x270-byte table at\n-   0x4f38, addressed by raw offset from `this` because the header keeps it\n-   opaque. Everything after -- own vtable store, mSysTracker destruction,\n-   chain to ~dScMgBase_c() -- is the compiler's own inlining of\n-   dScMgSingle3DBase_c's now-inline destructor (see\n-   include/dScMgSingle3DBase_c.h's own note).\n-\n-   The pre-migration source destroyed mSysTracker through a LOCAL\n-   `struct SysTracker { ~SysTracker(); char pad[4]; };` shadow. That\n-   mangles to _ZN10SysTrackerD1Ev, a symbol that exists nowhere in the ROM\n-   -- the real one is namespaced, _ZN8Particle10SysTrackerD1Ev. The bytes\n-   matched anyway, because build_pin and fdiff wildcard relocated words, so\n-   the file byte-matched while eligible.py quietly refused to enroll it and\n-   dsd served the ROM's own bytes. Inheriting the base's real member is what\n-   retires that phantom reference. */\n+/* Member destruction releases mShared before the inherited scene destructor.\n+ * CodeWarrior emits both D1 and D0 from the single definition below. */\n dScMgMemory2_c::~dScMgMemory2_c()\n {\n     /* mShared is destroyed automatically before the inherited scene. */\n@@ -292,22 +174,7 @@\n /* ROM ordinal 1 -- _ZN14dScMgMemory2_cD0Ev, 0x020f55b8, size 0x68 */\n /* -------------------------------------------------------------------------- */\n // @symbol _ZN14dScMgMemory2_cD0Ev\n-/* recovered: real C++ destructor. The one explicit call reproduces the\n-   ROM's own recovered body exactly: destroy the shared 0x270-byte table at\n-   0x4f38, addressed by raw offset from `this` because the header keeps it\n-   opaque. Everything after -- own vtable store, mSysTracker destruction,\n-   chain to ~dScMgBase_c() -- is the compiler's own inlining of\n-   dScMgSingle3DBase_c's now-inline destructor (see\n-   include/dScMgSingle3DBase_c.h's own note).\n-\n-   The pre-migration source destroyed mSysTracker through a LOCAL\n-   `struct SysTracker { ~SysTracker(); char pad[4]; };` shadow. That\n-   mangles to _ZN10SysTrackerD1Ev, a symbol that exists nowhere in the ROM\n-   -- the real one is namespaced, _ZN8Particle10SysTrackerD1Ev. The bytes\n-   matched anyway, because build_pin and fdiff wildcard relocated words, so\n-   the file byte-matched while eligible.py quietly refused to enroll it and\n-   dsd served the ROM's own bytes. Inheriting the base's real member is what\n-   retires that phantom reference. */\n+/* Compiler-emitted deleting variant of the destructor above. */\n /* D1 is emitted with D0 from the single destructor definition above. */\n \n /* -------------------------------------------------------------------------- */\n@@ -1668,7 +1535,8 @@\n // @symbol dScMgMemory2_c_classInit\n /* Actor-table factory. The profile, allocation size, RTTI and vptr transition\n  * identify dScMgMemory2_c. This literal construction spelling preserves the\n- * fully folded CodeWarrior sequence at the measured placement-new boundary. */\n+ * observed sequence. A direct new expression compiles but changes this body\n+ * from 96 to 64 bytes; the bounded experiment is recorded with this repair. */\n extern \"C\" void *dScMgMemory2_c_classInit()\n {\n     char *scene = (char *)_ZN7fBase_cnwEj(sizeof(dScMgMemory2_c));\n",
+      "patch": "--- a/dScMgMemory2_c.cpp\n+++ b/dScMgMemory2_c.cpp\n@@ -1,114 +1,13 @@\n //cpp\n-/* Reconstructed translation unit.\n- * ov006/dScMgMemory2_c  (52 functions)\n+/* Memory Master: deal the cards, move the player markers and judge pairs.\n+ * Round, result and card states control the reveal, selection and reward phases.\n+ * The cartridge RTTI names this scene dScMgMemory2_c.\n  *\n- * The contiguous Memory Master scene run and immediately adjacent unique\n- * MG_MEMORY_J factory are one original object. The class identity is ROM-proven\n- * by RTTI; state/helper names attached to address-only symbols are descriptive\n- * coinage, documented in the TU manifest and actor rename ledger.\n- *\n- * FUNCTION ORDER IS ROM-ASCENDING. This TU disables deferred code generation\n- * so CodeWarrior emits each definition as encountered. That keeps the two\n- * measured legacy optimization settings local to their own members while one\n- * object reproduces all 52 cartridge sections in order.\n- *\n- * Assembled from these legacy one-function sources (ROM address order):\n- *   [0] 0x020f5564  src/_ZN14dScMgMemory2_cD1Ev.cpp\n- *   [1] 0x020f55b8  src/_ZN14dScMgMemory2_cD0Ev.cpp\n- *   [2] 0x020f5620  src/_ZN14dScMgMemory2_c11DrawMessageEv.c\n- *   [3] 0x020f565c  src/_ZN14dScMgMemory2_c10DrawCursorEv.c\n- *   [4] 0x020f5694  src/_ZN14dScMgMemory2_c12UpdateCursorEv.c\n- *   [5] 0x020f56f8  src/_ZN14dScMgMemory2_c10ShowCursorEv.c\n- *   [6] 0x020f572c  src/_ZN14dScMgMemory2_c10HideCursorEv.c\n- *   [7] 0x020f5740  src/_ZN14dScMgMemory2_c10PlayerWaitEi.c\n- *   [8] 0x020f5744  src/_ZN14dScMgMemory2_c10PlayerMoveEi.c\n- *   [9] 0x020f58d0  src/_ZN14dScMgMemory2_c10PlayerDropEi.c\n- *   [10] 0x020f593c  src/_ZN14dScMgMemory2_c11InitPlayersEv.c\n- *   [11] 0x020f59c0  src/_ZN14dScMgMemory2_c13CheckFinishedEv.c\n- *   [12] 0x020f5a64  src/_ZN14dScMgMemory2_c9JudgePairEv.cpp\n- *   [13] 0x020f5b98  src/_ZN14dScMgMemory2_c9DrawCardsEv.c\n- *   [14] 0x020f5c40  src/_ZN14dScMgMemory2_c11UpdateCardsEv.cpp\n- *   [15] 0x020f5cb4  src/_ZN14dScMgMemory2_c11CardFlyAwayEi.c\n- *   [16] 0x020f5de0  src/_ZN14dScMgMemory2_c12CardFlipDownEi.c\n- *   [17] 0x020f5e70  src/_ZN14dScMgMemory2_c8CardWaitEi.c\n- *   [18] 0x020f5e74  src/_ZN14dScMgMemory2_c10CardFlipUpEi.c\n- *   [19] 0x020f5f0c  src/_ZN14dScMgMemory2_c10CardSelectEi.c\n- *   [20] 0x020f6084  src/_ZN14dScMgMemory2_c8CardIdleEi.c\n- *   [21] 0x020f6088  src/_ZN14dScMgMemory2_c8CardMoveEi.c\n- *   [22] 0x020f6230  src/_ZN14dScMgMemory2_c12ResultFinishEv.c\n- *   [23] 0x020f639c  src/_ZN14dScMgMemory2_c15ResultTurnCardsEv.c\n- *   [24] 0x020f6488  src/_ZN14dScMgMemory2_c12ResultRewardEv.c\n- *   [25] 0x020f6538  src/_ZN14dScMgMemory2_c10ResultWaitEv.c\n- *   [26] 0x020f6678  src/_ZN14dScMgMemory2_c11RoundRevealEv.c\n- *   [27] 0x020f670c  src/_ZN14dScMgMemory2_c13RoundWaitDealEv.c\n- *   [28] 0x020f67a0  src/_ZN14dScMgMemory2_c15RoundReadyCardsEv.c\n- *   [29] 0x020f6830  src/_ZN14dScMgMemory2_c14RoundHideCardsEv.c\n- *   [30] 0x020f6904  src/_ZN14dScMgMemory2_c14RoundShowCardsEv.c\n- *   [31] 0x020f6a00  src/_ZN14dScMgMemory2_c15RoundDealFourthEv.c\n- *   [32] 0x020f6a78  src/_ZN14dScMgMemory2_c13RoundDealHardEv.c\n- *   [33] 0x020f6b00  src/_ZN14dScMgMemory2_c15RoundDealNormalEv.c\n- *   [34] 0x020f6b78  src/_ZN14dScMgMemory2_c13RoundDealEasyEv.c\n- *   [35] 0x020f6bf0  src/_ZN14dScMgMemory2_c10RoundStartEv.c\n- *   [36] 0x020f6c90  src/_ZN14dScMgMemory2_c12ShuffleCardsEv.c\n- *   [37] 0x020f6f88  src/_ZN14dScMgMemory2_c18ChoosePreviewCardsEv.c\n- *   [38] 0x020f7064  src/_ZN14dScMgMemory2_c9ResetGameEv.c\n- *   [39] 0x020f7190  src/_ZN14dScMgMemory2_c9StateExitEv.c\n- *   [40] 0x020f71c8  src/_ZN14dScMgMemory2_c11StateResultEv.cpp\n- *   [41] 0x020f7210  src/_ZN14dScMgMemory2_c10StateJudgeEv.c\n- *   [42] 0x020f7234  src/_ZN14dScMgMemory2_c9StatePlayEv.cpp\n- *   [43] 0x020f7280  src/_ZN14dScMgMemory2_c10StateSetupEv.c\n- *   [44] 0x020f72c0  src/_ZN14dScMgMemory2_c15SetupDifficultyEv.c\n- *   [45] 0x020f730c  src/_ZN14dScMgMemory2_c15OnGroundPoundedEv.cpp\n- *   [46] 0x020f7320  src/_ZN14dScMgMemory2_c13OnTurnIntoEggEi.cpp\n- *   [47] 0x020f7394  src/_ZN14dScMgMemory2_c13OnYoshiTryEatEi.cpp\n- *   [48] 0x020f73f4  src/_ZN14dScMgMemory2_c6RenderEv.cpp\n- *   [49] 0x020f7458  src/_ZN14dScMgMemory2_c8BehaviorEv.cpp\n- *   [50] 0x020f74b4  src/_ZN14dScMgMemory2_c13InitResourcesEv.cpp\n- *   [51] 0x020f75d4  src/dScMgMemory2_c_classInit.c\n- */\n-\n-/* CODEWARRIOR CODEGEN BOUNDARY. With deferred emission enabled, later option\n- * state leaks across push/pop. Eager emission lets DrawCards keep\n- * opt_propagation off and ResultFinish keep opt_loop_invariants off without\n- * recompiling unrelated members. Removing either measured setting changes ROM\n- * bytes. */\n-\n-/* Includes: union of the legacy files', first-seen in ROM-ascending\n- * processing order. NOT verified for header ordering constraints (e.g. a\n- * common.h-before-X rule) -- watch for new compile errors after this. */\n-/* STILL MACHINE-SHAPED (audit 2026-09-18) -- byte-exact; what blocks each part:\n- *  30 func_ov004_* + 30 data_*   unnamed in config symbols.txt; each needs a\n- *                                coined, behaviour-justified name.\n- *  1 _ZN..E call(s)              class header exists, member not yet\n- *                                declared in it.\n- *  1 _ZN..E call(s)              no include/<class>.h yet, so there is\n- *                                no member to call.\n- *  3 ctor/dtor/op-new call(s)    C1/C2/D0/D1/D2 is not expressible\n- *                                in C++ source; only a real ctor emits it.\n- *  2 _ZTV vptr store(s)          stands in for the ctor that would emit it.\n- *  34 `(char *)this` launder(s)  bisect before removing -- some are free,\n- *                                some hold the register allocation.\n- *  138 *(T *)(p + 0x..)          class layout does not name these offsets.\n- *  2 shadow struct(s)            fake interfaces for the real classes:\n- *                                B, Sound\n- *\n- * deslop (2026-09-20): 58 of the offset accesses became the named members the\n- * header already declares -- mCards[i] / mPlayers[i] / mCursor / mShared and\n- * the flat scalars above mState -- and the eight `char *` aliases and one\n- * `int o = i * 0x18` that this left unused were dropped. Every cast width\n- * agreed with the declared field width before the rewrite, which is what made\n- * the mapping mechanical rather than a guess. 52/52 still MATCH.\n- *\n- * Leftover: eleven members keep the offset form because the named form moves\n- *   codegen, each measured rather than assumed. DrawCards, UpdateCards,\n- *   ResultTurnCards, ResultWait, RoundWaitDeal, RoundReadyCards, ShuffleCards\n- *   and ResetGame re-sized outright; PlayerDrop, JudgePair and CardMove keep\n- *   their constant-offset rewrite but regress on the indexed `mCards[i]` form\n- *   by 8 / 12 / 2 words. All eleven loop over the card or player arrays, so\n- *   the offset expression is doing register-allocation work that the array\n- *   subscript does not reproduce.\n- * Leftover: base-class fields (0xa8, 0xac, 0xb4, 0xc0, 0xc3, 0xc4, 0x3d0..0x40c)\n- *   belong to dScMgSingle3DBase_c and are not this header's to name.\n+ * This promoted TU owns 52 text functions, including both destructor variants.\n+ * Source order and local optimization pragmas preserve their measured emission.\n+ * Some loops retain their offset views after bounded ordinary-member probes;\n+ * the literal scene factory also remains a reconstruction boundary. See\n+ * notes/experiments/pr2875-source-repair-0920.json for the actual alternatives.\n  */\n \n #include \"dScMgMemory2_c.h\"\n@@ -117,11 +16,8 @@\n #include \"common.h\"\n #include \"decl_common.h\"\n \n-/* Local implementation views retained where replacing an exact legacy view\n- * with direct typed array expressions measurably changes CodeWarrior register\n- * allocation or scheduling. The owning scene layout is typed in the header. */\n-/* shadow struct 'Sound' */\n-\n+/* Remaining legacy views describe loop windows over the scene layout.\n+ * They are not recovered original class definitions. */\n \n typedef void (dScMgMemory2_c::*dScMgMemory2_cState)();\n typedef void (dScMgMemory2_c::*dScMgMemory2_cCardState)(int);\n@@ -268,22 +164,8 @@\n /* ROM ordinal 0 -- _ZN14dScMgMemory2_cD1Ev, 0x020f5564, size 0x54 */\n /* -------------------------------------------------------------------------- */\n // @symbol _ZN14dScMgMemory2_cD1Ev\n-/* recovered: real C++ destructor. The one explicit call reproduces the\n-   ROM's own recovered body exactly: destroy the shared 0x270-byte table at\n-   0x4f38, addressed by raw offset from `this` because the header keeps it\n-   opaque. Everything after -- own vtable store, mSysTracker destruction,\n-   chain to ~dScMgBase_c() -- is the compiler's own inlining of\n-   dScMgSingle3DBase_c's now-inline destructor (see\n-   include/minigame/single_screen_3d_base.h's own note).\n-\n-   The pre-migration source destroyed mSysTracker through a LOCAL\n-   `struct SysTracker { ~SysTracker(); char pad[4]; };` shadow. That\n-   mangles to _ZN10SysTrackerD1Ev, a symbol that exists nowhere in the ROM\n-   -- the real one is namespaced, _ZN8Particle10SysTrackerD1Ev. The bytes\n-   matched anyway, because build_pin and fdiff wildcard relocated words, so\n-   the file byte-matched while eligible.py quietly refused to enroll it and\n-   dsd served the ROM's own bytes. Inheriting the base's real member is what\n-   retires that phantom reference. */\n+/* Member destruction releases mShared before the inherited scene destructor.\n+ * CodeWarrior emits both D1 and D0 from the single definition below. */\n dScMgMemory2_c::~dScMgMemory2_c()\n {\n     /* mShared is destroyed automatically before the inherited scene. */\n@@ -292,22 +174,7 @@\n /* ROM ordinal 1 -- _ZN14dScMgMemory2_cD0Ev, 0x020f55b8, size 0x68 */\n /* -------------------------------------------------------------------------- */\n // @symbol _ZN14dScMgMemory2_cD0Ev\n-/* recovered: real C++ destructor. The one explicit call reproduces the\n-   ROM's own recovered body exactly: destroy the shared 0x270-byte table at\n-   0x4f38, addressed by raw offset from `this` because the header keeps it\n-   opaque. Everything after -- own vtable store, mSysTracker destruction,\n-   chain to ~dScMgBase_c() -- is the compiler's own inlining of\n-   dScMgSingle3DBase_c's now-inline destructor (see\n-   include/minigame/single_screen_3d_base.h's own note).\n-\n-   The pre-migration source destroyed mSysTracker through a LOCAL\n-   `struct SysTracker { ~SysTracker(); char pad[4]; };` shadow. That\n-   mangles to _ZN10SysTrackerD1Ev, a symbol that exists nowhere in the ROM\n-   -- the real one is namespaced, _ZN8Particle10SysTrackerD1Ev. The bytes\n-   matched anyway, because build_pin and fdiff wildcard relocated words, so\n-   the file byte-matched while eligible.py quietly refused to enroll it and\n-   dsd served the ROM's own bytes. Inheriting the base's real member is what\n-   retires that phantom reference. */\n+/* Compiler-emitted deleting variant of the destructor above. */\n /* D1 is emitted with D0 from the single destructor definition above. */\n \n /* -------------------------------------------------------------------------- */\n@@ -1668,7 +1535,8 @@\n // @symbol dScMgMemory2_c_classInit\n /* Actor-table factory. The profile, allocation size, RTTI and vptr transition\n  * identify dScMgMemory2_c. This literal construction spelling preserves the\n- * fully folded CodeWarrior sequence at the measured placement-new boundary. */\n+ * observed sequence. A direct new expression compiles but changes this body\n+ * from 96 to 64 bytes; the bounded experiment is recorded with this repair. */\n extern \"C\" void *dScMgMemory2_c_classInit()\n {\n     char *scene = (char *)_ZN7fBase_cnwEj(sizeof(dScMgMemory2_c));\n",
       "source_sha256": "212aa4f2fbfb11902f8997ad61006ccfa3ed5719e24c80da13f86a60878831a5"
     }
   ],
@@ -4011,21 +4011,21 @@
       }
     },
     "unchanged_include_closure": {
-      "include/decl_common.h": "6ab945dc4a055ffd93c16fec1e53b1082e33879199e385ee515133c9fceb0794",
-      "include/common.h": "3455f19d2232f503e13946059735731c075b4613742e16ae75ce159477678f8d",
-      "include/types.h": "739677f997a8576ded768b4b58d3f4500f232e1a4a37ddf95fc8fa89f403500c",
-      "include/Sound.h": "6167d90611151752cfae715fbcf3d424d5aa9675d16126fd60eadc84d0a9a198",
-      "include/dScMgMemory2_c.h": "e1fbec19c2aa8d4c0d6b4d42c567b41acb25191fc2a463bc7f6e9c8d34f20dff",
-      "include/dScMgSingle3DBase_c.h": "e85eb39162d32123036e882a7bf8cfb769cebd3c81d4085e9c215ad18d0cb747",
-      "include/dScMgBase_c.h": "506d81910e838980c0c178489b09313a11c92d9ba9b85cd9cf759f98cb30fc58",
-      "include/dMgPsOpt_c.h": "961535d2458c88c7ef0e15abe779c437b682c32eefc51046b1105a0c84b9e781",
-      "include/dThIcon_c.h": "50fb8c2cc8bb111ec7de8db7c3cf3bb9569a6edc90f69e67995195a05457f3c3",
-      "include/dMgState_c.h": "c0fac27d544fd6d120a9322a0d68aa3ecf4c56088cd5bf62e24b3c66b80851b2",
-      "include/dGraph_c.h": "8640f01b2a3409bb3b19d75d3d6e225130f43099804134e1d47a86016c320cab",
-      "include/dScene_c.h": "06afa67bc2b69a1a2d88a7e97256ea360161f652f08da81f209fed821c0182e3",
-      "include/dBase_c.h": "969e6929fc85542ae68f6bffb1dd78a37af9f00f787a90224ae0a2d88c2b4be6",
-      "include/fBase_c.h": "82968e9ada000a2e73ff6dbef1d42ee82afea573829903341098e27e51131bd7",
-      "include/fListNode.h": "f105a5e1c04525cc8b7a5dac659134cc85bc0360004acfdb620318a7db6ef72c"
+      "include/game/game_decls.h": "6ab945dc4a055ffd93c16fec1e53b1082e33879199e385ee515133c9fceb0794",
+      "include/game/game_common.h": "3455f19d2232f503e13946059735731c075b4613742e16ae75ce159477678f8d",
+      "include/base_types.h": "739677f997a8576ded768b4b58d3f4500f232e1a4a37ddf95fc8fa89f403500c",
+      "include/audio/sound_player.h": "6167d90611151752cfae715fbcf3d424d5aa9675d16126fd60eadc84d0a9a198",
+      "include/minigame/memory_master.h": "e1fbec19c2aa8d4c0d6b4d42c567b41acb25191fc2a463bc7f6e9c8d34f20dff",
+      "include/minigame/single_screen_3d_base.h": "e85eb39162d32123036e882a7bf8cfb769cebd3c81d4085e9c215ad18d0cb747",
+      "include/minigame/minigame_scene_base.h": "506d81910e838980c0c178489b09313a11c92d9ba9b85cd9cf759f98cb30fc58",
+      "include/minigame/psyche_out_options.h": "961535d2458c88c7ef0e15abe779c437b682c32eefc51046b1105a0c84b9e781",
+      "include/menu/hud/touch_icon.h": "50fb8c2cc8bb111ec7de8db7c3cf3bb9569a6edc90f69e67995195a05457f3c3",
+      "include/minigame/minigame_state.h": "c0fac27d544fd6d120a9322a0d68aa3ecf4c56088cd5bf62e24b3c66b80851b2",
+      "include/engine/render/graphics_callback.h": "8640f01b2a3409bb3b19d75d3d6e225130f43099804134e1d47a86016c320cab",
+      "include/game/scene/scene_base.h": "06afa67bc2b69a1a2d88a7e97256ea360161f652f08da81f209fed821c0182e3",
+      "include/game/framework/process_base.h": "969e6929fc85542ae68f6bffb1dd78a37af9f00f787a90224ae0a2d88c2b4be6",
+      "include/game/framework/process_root.h": "82968e9ada000a2e73ff6dbef1d42ee82afea573829903341098e27e51131bd7",
+      "include/game/framework/process_tree_node.h": "f105a5e1c04525cc8b7a5dac659134cc85bc0360004acfdb620318a7db6ef72c"
     },
     "tubuild": {
       "command": [
@@ -4880,28 +4880,28 @@
         "enrolled_owner_confirmed": true
       },
       {
-        "path": "src/minigames/d_s_mg_bsc.cpp",
+        "path": "src/minigame/lucky_stars.cpp",
         "line_at_anchor": 287,
         "call": "func_ov004_020b1e34(this, 0xe0, 0x14, 1);",
         "production": true,
         "enrolled_owner_confirmed": true
       },
       {
-        "path": "src/minigames/d_s_mg_card.cpp",
+        "path": "src/minigame/picture_poker.cpp",
         "line_at_anchor": 979,
         "call": "func_ov004_020b1e34(c, 0xe0, 0x14, 1);",
         "production": true,
         "enrolled_owner_confirmed": true
       },
       {
-        "path": "src/minigames/d_s_mg_m_carlo.cpp",
+        "path": "src/minigame/monte_carlo.cpp",
         "line_at_anchor": 576,
         "call": "func_ov004_020b1e34(c, 0xe0, 0x14, 1);",
         "production": true,
         "enrolled_owner_confirmed": true
       },
       {
-        "path": "src/minigames/d_s_mg_memory.cpp",
+        "path": "src/minigame/memory_match.cpp",
         "line_at_anchor": 247,
         "call": "func_ov004_020b1e34(this, 0xe0, 0x14, 1);",
         "production": true,
@@ -5503,7 +5503,7 @@
         ]
       },
       {
-        "path": "src/game/dsmt/g2d/BgLayer_Scroll.cpp",
+        "path": "src/menu/gfx2d/bg_layer_scroll.cpp",
         "occurrences": [
           {
             "line": 2,
@@ -5516,7 +5516,7 @@
         ]
       },
       {
-        "path": "src/game/dsmt/picker/StrokePath_Clear.cpp",
+        "path": "src/menu/doodle/stroke_path_clear.cpp",
         "occurrences": [
           {
             "line": 3,
@@ -5542,7 +5542,7 @@
         ]
       },
       {
-        "path": "src/game/dsmt/g2d/PaletteBuf_Reload.cpp",
+        "path": "src/menu/gfx2d/palette_buf_reload.cpp",
         "occurrences": [
           {
             "line": 2,
@@ -6093,7 +6093,7 @@
         ]
       },
       {
-        "path": "src/minigames/d_s_mg_trampoline.cpp",
+        "path": "src/minigame/trampoline_time.cpp",
         "occurrences": [
           {
             "line": 254,
@@ -6146,7 +6146,7 @@
         ]
       },
       {
-        "path": "src/minigames/d_s_mg_trampoline2.cpp",
+        "path": "src/minigame/trampoline_terror.cpp",
         "occurrences": [
           {
             "line": 235,
@@ -6830,7 +6830,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/game/dsmt/g2d/BgLayer_Scroll.cpp",
+          "file": "src/menu/gfx2d/bg_layer_scroll.cpp",
           "line": 2,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -6843,7 +6843,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/game/dsmt/picker/StrokePath_Clear.cpp",
+          "file": "src/menu/doodle/stroke_path_clear.cpp",
           "line": 3,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -6869,7 +6869,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/game/dsmt/g2d/PaletteBuf_Reload.cpp",
+          "file": "src/menu/gfx2d/palette_buf_reload.cpp",
           "line": 2,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -7441,7 +7441,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/minigames/d_s_mg_trampoline.cpp",
+          "file": "src/minigame/trampoline_time.cpp",
           "line": 254,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -7454,7 +7454,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/minigames/d_s_mg_trampoline2.cpp",
+          "file": "src/minigame/trampoline_terror.cpp",
           "line": 235,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -8253,12 +8253,12 @@
         ],
         [
           "MultiStore16",
-          "src/game/dsmt/g2d/BgLayer_Scroll.cpp",
+          "src/menu/gfx2d/bg_layer_scroll.cpp",
           "param:#1 unsigned short"
         ],
         [
           "MultiStore16",
-          "src/game/dsmt/picker/StrokePath_Clear.cpp",
+          "src/menu/doodle/stroke_path_clear.cpp",
           "param:#1 unsigned short"
         ],
         [
@@ -8268,17 +8268,17 @@
         ],
         [
           "MultiStore16",
-          "src/game/dsmt/g2d/PaletteBuf_Reload.cpp",
+          "src/menu/gfx2d/palette_buf_reload.cpp",
           "param:#1 unsigned short"
         ],
         [
           "MultiStore16",
-          "src/minigames/d_s_mg_trampoline.cpp",
+          "src/minigame/trampoline_time.cpp",
           "param:#1 unsigned short"
         ],
         [
           "MultiStore16",
-          "src/minigames/d_s_mg_trampoline2.cpp",
+          "src/minigame/trampoline_terror.cpp",
           "param:#1 unsigned short"
         ]
       ],

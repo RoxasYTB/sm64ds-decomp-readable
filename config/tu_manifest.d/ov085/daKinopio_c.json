@@ -1,8 +1,8 @@
 {
   "id": "ov085/daKinopio_c",
   "module": "ov085",
-  "source": "src/game/actors/d_a_kinopio.cpp",
-  "promoted_source": "src/game/actors/d_a_kinopio.cpp",
+  "source": "src/game/actors/npc/toad.cpp",
+  "promoted_source": "src/game/actors/npc/toad.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -292,7 +292,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold _ZN11daKinopio_c12St_Talk_MainEv and the one that held _ZN11daKinopio_c13InitResourcesEv; kept the first, the other is commented out for review -- RECONCILED: `char *` against `void *` return; the six parameters agreed. Kept `void *` and cast where a char pointer is wanted. Both callers match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'NumStars' differs between the legacy file that used to hold _ZN11daKinopio_c12St_Talk_MainEv and the one that held _ZN11daKinopio_c13InitResourcesEv; kept the first, the other is commented out for review -- RECONCILED: `extern u8 NumStars();` against `extern u8 NumStars(void);`. The `u8` return agreed; only the empty parameter list differed. Kept `(void)`.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'IsStarCollectedInCurLevel' differs between the legacy file that used to hold _ZN11daKinopio_c12St_Talk_MainEv and the one that held _ZN11daKinopio_c13InitResourcesEv; kept the first, the other is commented out for review -- RECONCILED: this is the one row the merge could not settle by taking a looser spelling: St_Talk_Main declared it with NO parameters, InitResources as `int IsStarCollectedInCurLevel(int)`, and the two cannot coexist under C linkage. The cartridge settles it. At 0x021292e4 St_Talk_Main loads mStarID with `ldrb r0,[r6,#0x20c]`, compares it against 0xff and falls through to the call at 0x021292f0 with that value still in r0, so the ROM is passing the argument. The zero-argument spelling reproduced those bytes only because the preceding comparison happened to leave it in the right register. The TU declares the one-parameter form and St_Talk_Main passes mStarID explicitly; St_Talk_Main and InitResources both still match byte for byte.",
-    "Static initializer folded: the model and two animation handles (ids 0x35c..0x35e) and the two {init, main, name} state records are real definitions in d_a_kinopio.cpp, replacing the handwritten src/unnamed/ov085/__sinit_ov085_0212f2a8.cpp. mwcc emits __sinit_d_a_kinopio.cpp (0xf8), its .ctor word, the four PMF literals, the two name strings and the registration nodes itself; all are byte- and relocation-identical to retail. The state record's third word is the state's name string, so daKinopio_c::State::unk_10 becomes const char *name. Ownership: ov085 .init, .ctor and .bss run in .text TU order; d_a_kinopio is the first .text TU, this initializer is the first in .init, its .ctor word is the first, and its .bss 0x02130480..0x021304bc ends where d_a_peach's begins; the literals name only this TU's state handlers. The same change licenses the TU's whole .data run 0x0212fe20..0x0212ff34 (strings, PMF literals, _ZTI/_ZTS, the new typed g_profile_KINOPIO, the state records and the vtable, whose 0x84-byte storage starts at 0x0212feb0, two words ahead of the configured address point) and makes the TU intact-object.",
+    "Static initializer folded: the model and two animation handles (ids 0x35c..0x35e) and the two {init, main, name} state records are real definitions in d_a_kinopio.cpp, replacing the handwritten src/unnamed/ov085/__sinit_ov085_0212f2a8.cpp. mwcc emits __sinit_toad.cpp (0xf8), its .ctor word, the four PMF literals, the two name strings and the registration nodes itself; all are byte- and relocation-identical to retail. The state record's third word is the state's name string, so daKinopio_c::State::unk_10 becomes const char *name. Ownership: ov085 .init, .ctor and .bss run in .text TU order; d_a_kinopio is the first .text TU, this initializer is the first in .init, its .ctor word is the first, and its .bss 0x02130480..0x021304bc ends where d_a_peach's begins; the literals name only this TU's state handlers. The same change licenses the TU's whole .data run 0x0212fe20..0x0212ff34 (strings, PMF literals, _ZTI/_ZTS, the new typed g_profile_KINOPIO, the state records and the vtable, whose 0x84-byte storage starts at 0x0212feb0, two words ahead of the configured address point) and makes the TU intact-object.",
     "Collision property member calls replace local helper declarations. Reconciled 9 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (42 sections, 195 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -608,7 +608,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_kinopio.cpp",
+      "symbol": "__sinit_toad.cpp",
       "address": "0x0212f2a8",
       "size": "0xf8",
       "binding": "STB_GLOBAL",
@@ -617,7 +617,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_kinopio.cpp",
+      "symbol": ".p__sinit_toad.cpp",
       "address": "0x0212fdf0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -673,13 +673,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_kinopio.cpp",
+      "symbol": "__sinit_toad.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_kinopio.cpp",
+      "symbol": ".p__sinit_toad.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -935,7 +935,7 @@
       "source": "0x0212fdf0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_kinopio.cpp",
+      "symbol": "__sinit_toad.cpp",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0212f2a8"

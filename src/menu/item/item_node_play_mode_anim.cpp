@@ -1,0 +1,62 @@
+#include "base_types.h"
+#include "menu/core/menu_state.h"
+#include "menu/core/menu_work.h"
+#include "menu/gfx2d/oam_node.h"
+#include "menu/item/item_state.h"
+#include "menu/gfx2d/gfx2d.h"
+#include "menu/item/menu_item.h"
+
+typedef char
+    Ov007Work_selectedSlot_must_be_at_0x58[(int)&((Ov007Work *)0)->selectedSlot == 0x58 ? 1 : -1];
+
+void Ov007ItemNode::PlayModeAnim() {
+    Ov007Item *item = this->item;
+    u16 id = item->id;
+    int ticks = item->state->stateTicks;
+    Ov007Work *work = gMenuWork;
+    short mode = work->states[STATES_BUTTONS]->currentState;
+
+    if (id != ITEM_NODE_BANNER)
+        return;
+    if (ticks != 0)
+        return;
+
+    switch (mode) {
+    case BUTTONS_TITLE:
+        Sprite_SetAnimation(node, BANNER_ANIM_TITLE, 0, 0, 0);
+        break;
+    case BUTTONS_SETTINGS:
+        Sprite_SetAnimation(node, BANNER_ANIM_SETTINGS, 0, 0, 0);
+        break;
+    case BUTTONS_PICKER_DRAW:
+        Sprite_SetAnimation(node, BANNER_ANIM_PICKER_DRAW, 0, 0, 0);
+        break;
+    case BUTTONS_PICKER_SHOW:
+        Sprite_SetAnimation(node, BANNER_ANIM_PICKER_SHOW, 0, 0, 0);
+        break;
+    case BUTTONS_PICKER_ENTRY:
+        if (work->transitionMode == 1)
+            Sprite_SetAnimation(node, BANNER_ANIM_PICKER_SHOW, 0, 0, 0);
+        else
+            Sprite_SetAnimation(node, BANNER_ANIM_PICKER_DRAW, 0, 0, 0);
+        break;
+    case BUTTONS_FILE_ACTIONS:
+        Sprite_SetAnimation(node, BANNER_ANIM_FILE_ACTIONS, 0, 0, 0);
+        break;
+    case BUTTONS_FILE_SLOTS:
+        Sprite_SetAnimation(node, BANNER_ANIM_FILE_SLOTS, 0, 0, 0);
+        break;
+    case BUTTONS_RECORDS_PICK:
+        Sprite_SetAnimation(node, BANNER_ANIM_RECORDS_PICK, 0, 0, 0);
+        break;
+    case BUTTONS_COPY:
+        if (work->selectedSlot == -1)
+            Sprite_SetAnimation(node, BANNER_ANIM_COPY_SOURCE, 0, 0, 0);
+        else
+            Sprite_SetAnimation(node, BANNER_ANIM_COPY_TARGET, 0, 0, 0);
+        break;
+    case BUTTONS_ERASE:
+        Sprite_SetAnimation(node, BANNER_ANIM_ERASE, 0, 0, 0);
+        break;
+    }
+}

@@ -25,8 +25,8 @@ Checks
   L5  unenrolled    a source file no delinks.txt mentions               INFO
   L6  misfiled      named/<mod>/ holds an address-named symbol, or
                     one symbols.txt places in a different module        ERROR
-  L7  file name     a file in a naming-controlled bucket (AGENTS.md
-                    "Which directory under src/") breaks its prefix rule ERROR
+  L7  file name     a source file name is not snake_case, or a file sits
+                    at the src/ root                                    ERROR
 
 L5 is informational on purpose: a matched function can be legitimately un-enrolled (thumb,
 misaligned stub, on the exclude list), and `enroll` already reports those with reasons.
@@ -168,21 +168,14 @@ def check(config=None, known=None):
         if len(ds) > 1:
             findings["L4"].append({"key": cls, "dirs": sorted(ds)})
 
-    # L7 -- the d_a_/d_s_/d_mg_ file-name rule. Nothing else generates or enforces it.
+    # L7 -- the file-name rule: snake_case names, nothing at the src/ root.
     for rel in sorted(on_disk):
-        stem = pathlib.PurePosixPath(rel).stem
+        path = pathlib.PurePosixPath(rel)
         why = None
-        if rel.startswith("src/actors/"):
-            why = "src/actors/ was retired; actor leaves live in src/game/actors/"
-        elif rel.startswith("src/game/actors/") and not (
-                stem.startswith("d_a_") or stem in L7_COINED):
-            why = "actor files are d_a_*"
-        elif rel.startswith("src/game/stages/") and not (
-                stem.startswith("d_") or stem in L7_COINED):
-            why = "stage files are d_*"
-        elif rel.startswith("src/minigames/") and not (
-                stem.startswith(("d_", "unit0"))):
-            why = "minigame files are d_* (or unit<addr>)"
+        if path.parent.as_posix() == "src":
+            why = "no file lives at the src/ root; pick a module folder"
+        elif not re.fullmatch(r"[a-z0-9_]+", path.stem):
+            why = "file names are snake_case"
         if why:
             findings["L7"].append({"key": rel, "why": why})
 
@@ -215,7 +208,7 @@ LABEL = {
     "L4": "one class split across two directories (disables placement for it)",
     "L5": "source file not enrolled in any delinks.txt",
     "L6": "misfiled under named/",
-    "L7": "file name breaks its bucket's d_a_/d_s_/d_mg_ rule",
+    "L7": "file name is not snake_case, or the file sits at the src/ root",
 }
 
 

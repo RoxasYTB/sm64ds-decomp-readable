@@ -1,13 +1,13 @@
 {
   "id": "arm9/dM3dGSph",
   "module": "arm9",
-  "source": "src/engine/collision/d_m3d_g_sph.cpp",
-  "promoted_source": "src/engine/collision/d_m3d_g_sph.cpp",
+  "source": "src/engine/collision/geometry_sphere.cpp",
+  "promoted_source": "src/engine/collision/geometry_sphere.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "The class's complete member set in one contiguous run: the four field accessors (centre copy-out, radius store, compound Set, centre store) tile 0x0203abb0..0x0203ac1c and the five retained ABI variants (D2,D0,D1,C1,C2) tile 0x0203ac1c..0x0203ac80. PathPtr's FromIDE begins the next TU at 0x0203ac80; dBgW_KcMbgSclY's own members end at 0x0203abb0.",
-    "include/dM3dGSph.h already carries the class (Vector3 centre at 0x04, Fix12i radius at 0x10, size 0x14 asserted) with the same func_ -> member mapping recorded as a comment before this fold."
+    "include/engine/collision/geometry_sphere.h already carries the class (Vector3 centre at 0x04, Fix12i radius at 0x10, size 0x14 asserted) with the same func_ -> member mapping recorded as a comment before this fold."
   ],
   "sections": [
     {

@@ -1,8 +1,8 @@
 {
  "id": "arm9/isdoverlay",
  "module": "arm9",
- "source": "src/engine/isd/isdoverlay.cpp",
- "promoted_source": "src/engine/isd/isdoverlay.cpp",
+ "source": "src/lib/nitro/isd/isd_overlay_notify.cpp",
+ "promoted_source": "src/lib/nitro/isd/isd_overlay_notify.cpp",
  "status": "promoted",
  "boundary_confidence": "high",
  "boundary_evidence": [

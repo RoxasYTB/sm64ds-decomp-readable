@@ -1043,12 +1043,12 @@
         "interpretation": "Not semantically complete: current base Particle::SysTracker view still has no constructor declaration.",
         "patches": {
           "src/actors/dScMgMemory2_c.cpp": "--- a/src/actors/dScMgMemory2_c.cpp\n+++ b/src/actors/dScMgMemory2_c.cpp\n@@ -1536,13 +1536,5 @@\n  * from 96 to 64 bytes; the bounded experiment is recorded with this repair. */\n extern \"C\" void *dScMgMemory2_c_classInit()\n {\n-    char *scene = (char *)_ZN7fBase_cnwEj(sizeof(dScMgMemory2_c));\n-    if (scene) {\n-        _ZN11dScMgBase_cC2Ev(scene);\n-        *(void **)scene = _ZTV19dScMgSingle3DBase_c;\n-        _ZN8Particle10SysTrackerC1Ev(scene + 0x471c);\n-        *(void **)scene = _ZTV14dScMgMemory2_c + 2;\n-        func_ov006_020c1d80(scene + 0x4f38);\n-    }\n-    return scene;\n-}\n+    return new dScMgMemory2_c;\n+}\n",
-          "include/dScMgMemory2_c.h": "--- a/include/dScMgMemory2_c.h\n+++ b/include/dScMgMemory2_c.h\n@@ -37,7 +37,10 @@\n \n extern \"C\" int func_ov006_020c1c64(char *t); /* decl_common.h's own signature */\n \n+extern \"C\" int func_ov006_020c1d80(char *sharedState);\n+\n struct dMgMemory2SharedState_c {\n+    dMgMemory2SharedState_c() { func_ov006_020c1d80((char *)this); }\n     ~dMgMemory2SharedState_c() { func_ov006_020c1c64((char *)this); }\n     u8 pad_000[0x1e6];\n     s16 ready;\n"
+          "include/minigame/memory_master.h": "--- a/include/dScMgMemory2_c.h\n+++ b/include/dScMgMemory2_c.h\n@@ -37,7 +37,10 @@\n \n extern \"C\" int func_ov006_020c1c64(char *t); /* decl_common.h's own signature */\n \n+extern \"C\" int func_ov006_020c1d80(char *sharedState);\n+\n struct dMgMemory2SharedState_c {\n+    dMgMemory2SharedState_c() { func_ov006_020c1d80((char *)this); }\n     ~dMgMemory2SharedState_c() { func_ov006_020c1c64((char *)this); }\n     u8 pad_000[0x1e6];\n     s16 ready;\n"
         },
         "compiled": true,
         "source_sha256": "1b0c442c04dcf02b753669b592cf847aa0fc8e6eec1346c198b245889d1ecd23",
         "header_hashes": {
-          "include/dScMgMemory2_c.h": "2ea4ce80336e93c4d471202b264b87d84d32af578bfcbe457311ede97d1db119"
+          "include/minigame/memory_master.h": "2ea4ce80336e93c4d471202b264b87d84d32af578bfcbe457311ede97d1db119"
         },
         "object_sha256": "00dc9945cc5c5ce16df52035b2b0b3695d8a95f2480699c3627ae2155cc25b45",
         "object_bytes": 27544,
@@ -1553,14 +1553,14 @@
         "interpretation": "Shared constructor performs actual shared-state initialization and tracker invokes its existing real out-of-line constructor. Ordinary scene new includes both initialization calls.",
         "patches": {
           "src/actors/dScMgMemory2_c.cpp": "--- a/src/actors/dScMgMemory2_c.cpp\n+++ b/src/actors/dScMgMemory2_c.cpp\n@@ -1536,13 +1536,5 @@\n  * from 96 to 64 bytes; the bounded experiment is recorded with this repair. */\n extern \"C\" void *dScMgMemory2_c_classInit()\n {\n-    char *scene = (char *)_ZN7fBase_cnwEj(sizeof(dScMgMemory2_c));\n-    if (scene) {\n-        _ZN11dScMgBase_cC2Ev(scene);\n-        *(void **)scene = _ZTV19dScMgSingle3DBase_c;\n-        _ZN8Particle10SysTrackerC1Ev(scene + 0x471c);\n-        *(void **)scene = _ZTV14dScMgMemory2_c + 2;\n-        func_ov006_020c1d80(scene + 0x4f38);\n-    }\n-    return scene;\n-}\n+    return new dScMgMemory2_c;\n+}\n",
-          "include/dScMgMemory2_c.h": "--- a/include/dScMgMemory2_c.h\n+++ b/include/dScMgMemory2_c.h\n@@ -37,7 +37,10 @@\n \n extern \"C\" int func_ov006_020c1c64(char *t); /* decl_common.h's own signature */\n \n+extern \"C\" int func_ov006_020c1d80(char *sharedState);\n+\n struct dMgMemory2SharedState_c {\n+    dMgMemory2SharedState_c() { func_ov006_020c1d80((char *)this); }\n     ~dMgMemory2SharedState_c() { func_ov006_020c1c64((char *)this); }\n     u8 pad_000[0x1e6];\n     s16 ready;\n",
-          "include/dScMgSingle3DBase_c.h": "--- a/include/dScMgSingle3DBase_c.h\n+++ b/include/dScMgSingle3DBase_c.h\n@@ -77,6 +77,7 @@\n     s32 Initialise();\n     s32 Update();\n \n+    SysTracker();\n     ~SysTracker();\n };\n \n"
+          "include/minigame/memory_master.h": "--- a/include/dScMgMemory2_c.h\n+++ b/include/dScMgMemory2_c.h\n@@ -37,7 +37,10 @@\n \n extern \"C\" int func_ov006_020c1c64(char *t); /* decl_common.h's own signature */\n \n+extern \"C\" int func_ov006_020c1d80(char *sharedState);\n+\n struct dMgMemory2SharedState_c {\n+    dMgMemory2SharedState_c() { func_ov006_020c1d80((char *)this); }\n     ~dMgMemory2SharedState_c() { func_ov006_020c1c64((char *)this); }\n     u8 pad_000[0x1e6];\n     s16 ready;\n",
+          "include/minigame/single_screen_3d_base.h": "--- a/include/dScMgSingle3DBase_c.h\n+++ b/include/dScMgSingle3DBase_c.h\n@@ -77,6 +77,7 @@\n     s32 Initialise();\n     s32 Update();\n \n+    SysTracker();\n     ~SysTracker();\n };\n \n"
         },
         "compiled": true,
         "source_sha256": "1b0c442c04dcf02b753669b592cf847aa0fc8e6eec1346c198b245889d1ecd23",
         "header_hashes": {
-          "include/dScMgMemory2_c.h": "2ea4ce80336e93c4d471202b264b87d84d32af578bfcbe457311ede97d1db119",
-          "include/dScMgSingle3DBase_c.h": "8a004c63f6e72cfafe1cca23fae86524187410fc17da05c8be1f197ba06536c0"
+          "include/minigame/memory_master.h": "2ea4ce80336e93c4d471202b264b87d84d32af578bfcbe457311ede97d1db119",
+          "include/minigame/single_screen_3d_base.h": "8a004c63f6e72cfafe1cca23fae86524187410fc17da05c8be1f197ba06536c0"
         },
         "object_sha256": "6ce5f6d7a7c72f31b150be561b563332bf04a7add1af2161fe5c56d8e1a66a96",
         "object_bytes": 27624,
@@ -4135,12 +4135,12 @@
         "checked_out_sha256": "7599a907a51be4f094db6976d8cc188ef89260866fc5afe2c9cb82d8745b0cf8",
         "normalized_sha256": "cc8657b92a0649bad30fc931ed7c8aa8a412789a4e3b805185840e168d672ea2"
       },
-      "include/dScMgMemory2_c.h": {
+      "include/minigame/memory_master.h": {
         "same_as_probed_final_form": true,
         "checked_out_sha256": "d03f5cee3a9e28250115bcd5a85eb0b1bd2685e84f0efc43f7f3130232a63d05",
         "normalized_sha256": "2ea4ce80336e93c4d471202b264b87d84d32af578bfcbe457311ede97d1db119"
       },
-      "include/dScMgSingle3DBase_c.h": {
+      "include/minigame/single_screen_3d_base.h": {
         "same_as_probed_final_form": true,
         "checked_out_sha256": "e3ffbd43f530fe3d2e0bf99c1ad243c2f1b0f90b64e3970a599089c82ac469ba",
         "normalized_sha256": "ba0960414d36688924233d509dca5935192de99795b4ce5b6818afb8ca4ac06b"
@@ -4554,8 +4554,8 @@
       "log_sha256": "c2c2e2c28d4724e8c994355627671ae26ee1aeb66d119bc5643bd0c9764e91e2",
       "log_tail": [
         "check_header_offsets: 2 changed header(s) vs 5c15824ff6317ca3993f80d8dade0b738557bdfb",
-        "include/dScMgMemory2_c.h: 27 commented fields, 0 mismatched, 0 unparsed, struct spans 0x5410",
-        "include/dScMgSingle3DBase_c.h: 1 commented fields, 0 mismatched, 0 unparsed, struct spans 0x4f38"
+        "include/minigame/memory_master.h: 27 commented fields, 0 mismatched, 0 unparsed, struct spans 0x5410",
+        "include/minigame/single_screen_3d_base.h: 1 commented fields, 0 mismatched, 0 unparsed, struct spans 0x4f38"
       ]
     },
     {
@@ -7173,7 +7173,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c13InitResourcesEv",
       "module": "ov006",
       "addr": "0x212551c",
@@ -7182,7 +7182,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c13OnTurnIntoEggEi",
       "module": "ov006",
       "addr": "0x212527c",
@@ -7191,7 +7191,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c13OnYoshiTryEatEi",
       "module": "ov006",
       "addr": "0x2125364",
@@ -7200,7 +7200,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c13StateWaitDealEv",
       "module": "ov006",
       "addr": "0x2124fd8",
@@ -7209,7 +7209,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c13StateWaitMoveEv",
       "module": "ov006",
       "addr": "0x2124dc0",
@@ -7218,7 +7218,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c14StateDealCardsEv",
       "module": "ov006",
       "addr": "0x21250e4",
@@ -7227,7 +7227,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c14StateMoveCardsEv",
       "module": "ov006",
       "addr": "0x2124e1c",
@@ -7236,7 +7236,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c14StateWaitTableEv",
       "module": "ov006",
       "addr": "0x2124ae4",
@@ -7245,7 +7245,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c15OnGroundPoundedEv",
       "module": "ov006",
       "addr": "0x2125248",
@@ -7254,7 +7254,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c15StateChooseCardEv",
       "module": "ov006",
       "addr": "0x2124ec4",
@@ -7263,7 +7263,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c15StateJudgeCardsEv",
       "module": "ov006",
       "addr": "0x2124bb4",
@@ -7272,7 +7272,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c16StateReturnCardsEv",
       "module": "ov006",
       "addr": "0x2124a08",
@@ -7281,7 +7281,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c16StateRevealCardsEv",
       "module": "ov006",
       "addr": "0x2124cb4",
@@ -7290,7 +7290,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c18StateTableReactionEv",
       "module": "ov006",
       "addr": "0x2124b58",
@@ -7299,7 +7299,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c6RenderEv",
       "module": "ov006",
       "addr": "0x21253bc",
@@ -7308,7 +7308,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c8BehaviorEv",
       "module": "ov006",
       "addr": "0x21254c0",
@@ -7317,7 +7317,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_c9StateDoneEv",
       "module": "ov006",
       "addr": "0x2124a04",
@@ -7326,7 +7326,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_cD0Ev",
       "module": "ov006",
       "addr": "0x212497c",
@@ -7335,7 +7335,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "_ZN10dScMgBSC_cD1Ev",
       "module": "ov006",
       "addr": "0x2124908",
@@ -7344,7 +7344,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_bsc.cpp",
+      "file": "src/minigame/lucky_stars.cpp",
       "name": "dScMgBSC_c_classInit",
       "module": "ov006",
       "addr": "0x21255f8",
@@ -7353,7 +7353,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c10AllInStateEPK12dMgCardObj_ci",
       "module": "ov006",
       "addr": "0x20da860",
@@ -7362,7 +7362,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c10SettleHandEP12dMgCardObj_c",
       "module": "ov006",
       "addr": "0x20da154",
@@ -7371,7 +7371,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c11ArrangeHandEP12dMgCardObj_c",
       "module": "ov006",
       "addr": "0x20da174",
@@ -7380,7 +7380,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c11FillWeightsEi",
       "module": "ov006",
       "addr": "0x20da974",
@@ -7389,7 +7389,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c11FindInStateEPK12dMgCardObj_ci",
       "module": "ov006",
       "addr": "0x20da8b8",
@@ -7398,7 +7398,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c11MarkSinglesEP12dMgCardObj_c",
       "module": "ov006",
       "addr": "0x20da420",
@@ -7407,7 +7407,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c11UpdateStateEv",
       "module": "ov006",
       "addr": "0x20dac34",
@@ -7416,7 +7416,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c12CompareHandsEPK12dMgCardObj_cS2_",
       "module": "ov006",
       "addr": "0x20da5e8",
@@ -7425,7 +7425,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c12CountInStateEPK12dMgCardObj_ci",
       "module": "ov006",
       "addr": "0x20da88c",
@@ -7434,7 +7434,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c12EvaluateHandEPK12dMgCardObj_cPs",
       "module": "ov006",
       "addr": "0x20da4ac",
@@ -7443,7 +7443,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c13DrawCardValueEv",
       "module": "ov006",
       "addr": "0x20da8e4",
@@ -7452,7 +7452,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c13InitResourcesEv",
       "module": "ov006",
       "addr": "0x20dbaf0",
@@ -7461,7 +7461,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c13OnTurnIntoEggEi",
       "module": "ov006",
       "addr": "0x20db720",
@@ -7470,7 +7470,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c13OnYoshiTryEatEi",
       "module": "ov006",
       "addr": "0x20db9dc",
@@ -7479,7 +7479,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c15OnGroundPoundedEv",
       "module": "ov006",
       "addr": "0x20db6ec",
@@ -7488,7 +7488,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c16CleanupResourcesEv",
       "module": "ov006",
       "addr": "0x20da994",
@@ -7497,7 +7497,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c6RenderEv",
       "module": "ov006",
       "addr": "0x20da9c4",
@@ -7506,7 +7506,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c8BehaviorEv",
       "module": "ov006",
       "addr": "0x20dabec",
@@ -7515,7 +7515,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c9AllLiftedEPK12dMgCardObj_c",
       "module": "ov006",
       "addr": "0x20da834",
@@ -7524,7 +7524,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_c9RenderHudEv",
       "module": "ov006",
       "addr": "0x20d9a14",
@@ -7533,7 +7533,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_cD0Ev",
       "module": "ov006",
       "addr": "0x20d9638",
@@ -7542,7 +7542,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN11dScMgCard_cD1Ev",
       "module": "ov006",
       "addr": "0x20d95a4",
@@ -7551,7 +7551,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c13GetOffscreenYEv",
       "module": "ov006",
       "addr": "0x20d9bd0",
@@ -7560,7 +7560,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c6DealInEPKi",
       "module": "ov006",
       "addr": "0x20da0ac",
@@ -7569,7 +7569,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c6FlyOffEv",
       "module": "ov006",
       "addr": "0x20d99a4",
@@ -7578,7 +7578,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c6RedealEv",
       "module": "ov006",
       "addr": "0x20da00c",
@@ -7587,7 +7587,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c6RenderEv",
       "module": "ov006",
       "addr": "0x20d9bdc",
@@ -7596,7 +7596,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c6UpdateEv",
       "module": "ov006",
       "addr": "0x20d9c5c",
@@ -7605,7 +7605,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_c7SetHomeEi",
       "module": "ov006",
       "addr": "0x20d99ec",
@@ -7614,7 +7614,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_cC1Ev",
       "module": "ov006",
       "addr": "0x20dbe30",
@@ -7623,7 +7623,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN12dMgCardObj_cD1Ev",
       "module": "ov006",
       "addr": "0x20d96e0",
@@ -7632,7 +7632,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN17dMgDilarCardObj_c13GetOffscreenYEv",
       "module": "ov006",
       "addr": "0x20d9998",
@@ -7641,7 +7641,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN17dMgDilarCardObj_c6RenderEv",
       "module": "ov006",
       "addr": "0x20d970c",
@@ -7650,7 +7650,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN17dMgDilarCardObj_c6UpdateEv",
       "module": "ov006",
       "addr": "0x20d978c",
@@ -7659,7 +7659,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN17dMgDilarCardObj_cC1Ev",
       "module": "ov006",
       "addr": "0x20dbe14",
@@ -7668,7 +7668,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "_ZN17dMgDilarCardObj_cD1Ev",
       "module": "ov006",
       "addr": "0x20d96f0",
@@ -7677,7 +7677,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_card.cpp",
+      "file": "src/minigame/picture_poker.cpp",
       "name": "dScMgCard_c_classInit",
       "module": "ov006",
       "addr": "0x20dbd54",
@@ -7686,7 +7686,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c10BoardReadyEv",
       "module": "ov006",
       "addr": "0x20f7a90",
@@ -7695,7 +7695,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c10SetupBoardEP18dMgMCarloCardObj_c",
       "module": "ov006",
       "addr": "0x20f7c10",
@@ -7704,7 +7704,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c11UpdateBoardEv",
       "module": "ov006",
       "addr": "0x20f7740",
@@ -7713,7 +7713,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c13DrawCardValueEv",
       "module": "ov006",
       "addr": "0x20f7a00",
@@ -7722,7 +7722,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c13InitResourcesEv",
       "module": "ov006",
       "addr": "0x20f8d08",
@@ -7731,7 +7731,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c13OnTurnIntoEggEi",
       "module": "ov006",
       "addr": "0x20f8a3c",
@@ -7740,7 +7740,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c13OnYoshiTryEatEi",
       "module": "ov006",
       "addr": "0x20f8c68",
@@ -7749,7 +7749,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c14FlipDealtCardsEv",
       "module": "ov006",
       "addr": "0x20f7994",
@@ -7758,7 +7758,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c16HasRemovablePairEv",
       "module": "ov006",
       "addr": "0x20f7b90",
@@ -7767,7 +7767,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c6RenderEv",
       "module": "ov006",
       "addr": "0x20f85b0",
@@ -7776,7 +7776,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c8BehaviorEv",
       "module": "ov006",
       "addr": "0x20f869c",
@@ -7785,7 +7785,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c9BoardBusyEv",
       "module": "ov006",
       "addr": "0x20f7b10",
@@ -7794,7 +7794,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_c9RenderHudEv",
       "module": "ov006",
       "addr": "0x20f8540",
@@ -7803,7 +7803,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_cD0Ev",
       "module": "ov006",
       "addr": "0x20f76a8",
@@ -7812,7 +7812,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN13dScMgMCarlo_cD1Ev",
       "module": "ov006",
       "addr": "0x20f7634",
@@ -7821,7 +7821,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c10IsPairWithEPS_",
       "module": "ov006",
       "addr": "0x20f8224",
@@ -7830,7 +7830,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c4InitEi",
       "module": "ov006",
       "addr": "0x20f84a8",
@@ -7839,7 +7839,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c6DealInEi",
       "module": "ov006",
       "addr": "0x20f8320",
@@ -7848,7 +7848,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c6RenderEv",
       "module": "ov006",
       "addr": "0x20f7e2c",
@@ -7857,7 +7857,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c6UpdateEi",
       "module": "ov006",
       "addr": "0x20f7ee4",
@@ -7866,7 +7866,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c7HitTestEv",
       "module": "ov006",
       "addr": "0x20f8154",
@@ -7875,7 +7875,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_c8FlipAwayEi",
       "module": "ov006",
       "addr": "0x20f82d0",
@@ -7884,7 +7884,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_cC1Ev",
       "module": "ov006",
       "addr": "0x20f8ed8",
@@ -7893,7 +7893,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "_ZN18dMgMCarloCardObj_cD1Ev",
       "module": "ov006",
       "addr": "0x20f7730",
@@ -7902,7 +7902,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo.cpp",
+      "file": "src/minigame/monte_carlo.cpp",
       "name": "dScMgMCarlo_c_classInit",
       "module": "ov006",
       "addr": "0x20f8e44",
@@ -7911,7 +7911,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c10BoardReadyEv",
       "module": "ov006",
       "addr": "0x20f95f0",
@@ -7920,7 +7920,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c10SetupBoardEP19dMgMCarlo2CardObj_c",
       "module": "ov006",
       "addr": "0x20f9760",
@@ -7929,7 +7929,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c11UpdateBoardEv",
       "module": "ov006",
       "addr": "0x20f9000",
@@ -7938,7 +7938,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c13DrawCardValueEv",
       "module": "ov006",
       "addr": "0x20f9560",
@@ -7947,7 +7947,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c13InitResourcesEv",
       "module": "ov006",
       "addr": "0x20fa56c",
@@ -7956,7 +7956,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c13OnTurnIntoEggEi",
       "module": "ov006",
       "addr": "0x20fa3d0",
@@ -7965,7 +7965,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c13OnYoshiTryEatEi",
       "module": "ov006",
       "addr": "0x20fa4d4",
@@ -7974,7 +7974,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c14FlipDealtCardsEv",
       "module": "ov006",
       "addr": "0x20f94f4",
@@ -7983,7 +7983,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c16CleanupResourcesEv",
       "module": "ov006",
       "addr": "0x20f9fe0",
@@ -7992,7 +7992,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c16HasRemovablePairEv",
       "module": "ov006",
       "addr": "0x20f96e0",
@@ -8001,7 +8001,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c6RenderEv",
       "module": "ov006",
       "addr": "0x20f9ffc",
@@ -8010,7 +8010,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c8BehaviorEv",
       "module": "ov006",
       "addr": "0x20fa13c",
@@ -8019,7 +8019,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_c9BoardBusyEv",
       "module": "ov006",
       "addr": "0x20f9668",
@@ -8028,7 +8028,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_cD0Ev",
       "module": "ov006",
       "addr": "0x20f8f68",
@@ -8037,7 +8037,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN14dScMgMCarlo2_cD1Ev",
       "module": "ov006",
       "addr": "0x20f8ef4",
@@ -8046,7 +8046,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c10IsPairWithEPS_",
       "module": "ov006",
       "addr": "0x20f9cbc",
@@ -8055,7 +8055,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c4InitEi",
       "module": "ov006",
       "addr": "0x20f9f40",
@@ -8064,7 +8064,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c6DealInEi",
       "module": "ov006",
       "addr": "0x20f9db8",
@@ -8073,7 +8073,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c6RenderEv",
       "module": "ov006",
       "addr": "0x20f98dc",
@@ -8082,7 +8082,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c6UpdateEi",
       "module": "ov006",
       "addr": "0x20f9994",
@@ -8091,7 +8091,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c7HitTestEv",
       "module": "ov006",
       "addr": "0x20f9bec",
@@ -8100,7 +8100,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_c8FlipAwayEi",
       "module": "ov006",
       "addr": "0x20f9d68",
@@ -8109,7 +8109,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_cC1Ev",
       "module": "ov006",
       "addr": "0x20fa740",
@@ -8118,7 +8118,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "_ZN19dMgMCarlo2CardObj_cD1Ev",
       "module": "ov006",
       "addr": "0x20f8ff0",
@@ -8127,7 +8127,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "file": "src/minigame/pair_a_gone.cpp",
       "name": "dScMgMCarlo2_c_classInit",
       "module": "ov006",
       "addr": "0x20fa6ac",
@@ -8136,7 +8136,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10CardFlipUpEi",
       "module": "ov006",
       "addr": "0x20f41b0",
@@ -8145,7 +8145,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10CardSelectEi",
       "module": "ov006",
       "addr": "0x20f4248",
@@ -8154,7 +8154,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10DrawCursorEv",
       "module": "ov006",
       "addr": "0x20f392c",
@@ -8163,7 +8163,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10HideCursorEv",
       "module": "ov006",
       "addr": "0x20f39fc",
@@ -8172,7 +8172,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10PlayerDropEi",
       "module": "ov006",
       "addr": "0x20f3ba0",
@@ -8181,7 +8181,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10PlayerMoveEi",
       "module": "ov006",
       "addr": "0x20f3a14",
@@ -8190,7 +8190,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10PlayerWaitEi",
       "module": "ov006",
       "addr": "0x20f3a10",
@@ -8199,7 +8199,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10ResultWaitEv",
       "module": "ov006",
       "addr": "0x20f4888",
@@ -8208,7 +8208,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10RoundStartEv",
       "module": "ov006",
       "addr": "0x20f4c38",
@@ -8217,7 +8217,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10ShowCursorEv",
       "module": "ov006",
       "addr": "0x20f39c8",
@@ -8226,7 +8226,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10StateJudgeEv",
       "module": "ov006",
       "addr": "0x20f5140",
@@ -8235,7 +8235,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c10StateSetupEv",
       "module": "ov006",
       "addr": "0x20f51b0",
@@ -8244,7 +8244,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c11CardFlyAwayEi",
       "module": "ov006",
       "addr": "0x20f3f84",
@@ -8253,7 +8253,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c11DrawMessageEv",
       "module": "ov006",
       "addr": "0x20f38f0",
@@ -8262,7 +8262,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c11InitPlayersEv",
       "module": "ov006",
       "addr": "0x20f3c0c",
@@ -8271,7 +8271,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c11RoundRevealEv",
       "module": "ov006",
       "addr": "0x20f49ac",
@@ -8280,7 +8280,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c11StateResultEv",
       "module": "ov006",
       "addr": "0x20f50f8",
@@ -8289,7 +8289,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c11UpdateCardsEv",
       "module": "ov006",
       "addr": "0x20f3f10",
@@ -8298,7 +8298,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c12CardFlipDownEi",
       "module": "ov006",
       "addr": "0x20f411c",
@@ -8307,7 +8307,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c12ResultFinishEv",
       "module": "ov006",
       "addr": "0x20f456c",
@@ -8316,7 +8316,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c12ResultRewardEv",
       "module": "ov006",
       "addr": "0x20f47d8",
@@ -8325,7 +8325,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c12ShuffleCardsEv",
       "module": "ov006",
       "addr": "0x20f4cd8",
@@ -8334,7 +8334,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c12UpdateCursorEv",
       "module": "ov006",
       "addr": "0x20f3964",
@@ -8343,7 +8343,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13CheckFinishedEv",
       "module": "ov006",
       "addr": "0x20f3c90",
@@ -8352,7 +8352,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13InitResourcesEv",
       "module": "ov006",
       "addr": "0x20f53e4",
@@ -8361,7 +8361,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13OnTurnIntoEggEi",
       "module": "ov006",
       "addr": "0x20f5250",
@@ -8370,7 +8370,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13OnYoshiTryEatEi",
       "module": "ov006",
       "addr": "0x20f52c4",
@@ -8379,7 +8379,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13RoundDealEasyEv",
       "module": "ov006",
       "addr": "0x20f4bbc",
@@ -8388,7 +8388,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13RoundDealHardEv",
       "module": "ov006",
       "addr": "0x20f4ad4",
@@ -8397,7 +8397,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c13RoundWaitDealEv",
       "module": "ov006",
       "addr": "0x20f4a40",
@@ -8406,7 +8406,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c15OnGroundPoundedEv",
       "module": "ov006",
       "addr": "0x20f523c",
@@ -8415,7 +8415,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c15ResultTurnCardsEv",
       "module": "ov006",
       "addr": "0x20f46ec",
@@ -8424,7 +8424,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c15RoundDealNormalEv",
       "module": "ov006",
       "addr": "0x20f4b30",
@@ -8433,7 +8433,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c15SetupDifficultyEv",
       "module": "ov006",
       "addr": "0x20f51f0",
@@ -8442,7 +8442,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c6RenderEv",
       "module": "ov006",
       "addr": "0x20f5324",
@@ -8451,7 +8451,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c8BehaviorEv",
       "module": "ov006",
       "addr": "0x20f5388",
@@ -8460,7 +8460,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c8CardIdleEi",
       "module": "ov006",
       "addr": "0x20f43c0",
@@ -8469,7 +8469,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c8CardMoveEi",
       "module": "ov006",
       "addr": "0x20f43c4",
@@ -8478,7 +8478,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c8CardWaitEi",
       "module": "ov006",
       "addr": "0x20f41ac",
@@ -8487,7 +8487,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c9DrawCardsEv",
       "module": "ov006",
       "addr": "0x20f3e68",
@@ -8496,7 +8496,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c9JudgePairEv",
       "module": "ov006",
       "addr": "0x20f3d34",
@@ -8505,7 +8505,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c9ResetGameEv",
       "module": "ov006",
       "addr": "0x20f4f94",
@@ -8514,7 +8514,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c9StateExitEv",
       "module": "ov006",
       "addr": "0x20f50c0",
@@ -8523,7 +8523,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_c9StatePlayEv",
       "module": "ov006",
       "addr": "0x20f5164",
@@ -8532,7 +8532,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_cD0Ev",
       "module": "ov006",
       "addr": "0x20f3888",
@@ -8541,7 +8541,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "_ZN13dScMgMemory_cD1Ev",
       "module": "ov006",
       "addr": "0x20f3834",
@@ -8550,7 +8550,7 @@
       "diffs": []
     },
     {
-      "file": "src/minigames/d_s_mg_memory.cpp",
+      "file": "src/minigame/memory_match.cpp",
       "name": "dScMgMemory_c_classInit",
       "module": "ov006",
       "addr": "0x20f5504",
@@ -10764,8 +10764,8 @@
       {
         "part": 2,
         "files": [
-          "src/minigames/d_s_mg_memory.cpp",
-          "src/minigames/d_s_mg_bsc.cpp",
+          "src/minigame/memory_match.cpp",
+          "src/minigame/lucky_stars.cpp",
           "src/_ZN12dScMg3DEsp_c8BehaviorEv.cpp",
           "src/_ZN12dScMg3DEsp_cD1Ev.cpp",
           "src/_ZN12dScMgSlot3_c16OnAimedAtWithEggEv.cpp",
@@ -10780,8 +10780,8 @@
           "utf8",
           "tools/prepush_linkcheck.py",
           "--files",
-          "src/minigames/d_s_mg_memory.cpp",
-          "src/minigames/d_s_mg_bsc.cpp",
+          "src/minigame/memory_match.cpp",
+          "src/minigame/lucky_stars.cpp",
           "src/_ZN12dScMg3DEsp_c8BehaviorEv.cpp",
           "src/_ZN12dScMg3DEsp_cD1Ev.cpp",
           "src/_ZN12dScMgSlot3_c16OnAimedAtWithEggEv.cpp",
@@ -10830,8 +10830,8 @@
       {
         "part": 4,
         "files": [
-          "src/minigames/d_s_mg_card.cpp",
-          "src/minigames/d_s_mg_m_carlo2.cpp",
+          "src/minigame/picture_poker.cpp",
+          "src/minigame/pair_a_gone.cpp",
           "src/minigames/d_s_mg_single3_d_base.cpp"
         ],
         "function_rows": 71,
@@ -10843,8 +10843,8 @@
           "utf8",
           "tools/prepush_linkcheck.py",
           "--files",
-          "src/minigames/d_s_mg_card.cpp",
-          "src/minigames/d_s_mg_m_carlo2.cpp",
+          "src/minigame/picture_poker.cpp",
+          "src/minigame/pair_a_gone.cpp",
           "src/minigames/d_s_mg_single3_d_base.cpp",
           "--json",
           "C:\\tmp\\sm64ds-switchintegrate0920\\build\\pr2875-production\\consumers-part-4.json"
@@ -10854,7 +10854,7 @@
         "part": 5,
         "files": [
           "src/actors/dScMgCup_c.cpp",
-          "src/minigames/d_s_mg_m_carlo.cpp",
+          "src/minigame/monte_carlo.cpp",
           "src/actors/dScMgFlower_c.cpp",
           "src/_ZN12dScMg3DEsp_c6RenderEv.cpp",
           "src/_ZN12dScMg3DEsp_cD0Ev.cpp",
@@ -10872,7 +10872,7 @@
           "tools/prepush_linkcheck.py",
           "--files",
           "src/actors/dScMgCup_c.cpp",
-          "src/minigames/d_s_mg_m_carlo.cpp",
+          "src/minigame/monte_carlo.cpp",
           "src/actors/dScMgFlower_c.cpp",
           "src/_ZN12dScMg3DEsp_c6RenderEv.cpp",
           "src/_ZN12dScMg3DEsp_cD0Ev.cpp",

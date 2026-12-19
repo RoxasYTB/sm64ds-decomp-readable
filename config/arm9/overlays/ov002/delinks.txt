@@ -11,7 +11,7 @@
     .data.demoEnd0 start:0x0210bb5c end:0x0210bb7c kind:data align:4
     .data.w10bb7c start:0x0210bb7c end:0x0210d9a0 kind:data align:4
     .bss        start:0x0210d9a0 end:0x021111a0 kind:bss align:32
-src/runtime/actor/d_enemy_base.cpp:
+src/game/actor/enemy.cpp:
     complete
     .text start:0x020ad838 end:0x020aedbc
     .init start:0x02100938 end:0x02100adc
@@ -20,12 +20,12 @@ src/runtime/actor/d_enemy_base.cpp:
     .bss start:0x0210db80 end:0x0210dc00
     .rodata start:0x020ff014 end:0x020ff028
 
-src/runtime/actor/d_cap_enemy.cpp:
+src/game/actor/capturable_enemy.cpp:
     complete
     .text start:0x020aedbc end:0x020aee40
     .data start:0x02108260 end:0x02108300
 
-src/game/actors/d_a_1up.cpp:
+src/game/actors/item/extra_life_mushroom.cpp:
     complete
     .text start:0x020aee40 end:0x020b05d0
     .init start:0x02100adc end:0x02100c50
@@ -34,27 +34,27 @@ src/game/actors/d_a_1up.cpp:
     .bss start:0x0210dc00 end:0x0210dc70
     .rodata start:0x020ff040 end:0x020ff060
 
-src/game/actors/d_a_bar.cpp:
+src/game/actors/object/invisible_pole.cpp:
     complete
     .text start:0x020b05d0 end:0x020b0748
     .data start:0x02108444 end:0x021084fc
 
-src/game/actors/d_a_cam_tag.cpp:
+src/game/actors/trigger/camera_tag.cpp:
     complete
     .text start:0x020b0748 end:0x020b07f8
     .data start:0x021084fc end:0x021085b8
 
-src/game/actors/d_a_ch_room.cpp:
+src/game/actors/trigger/virtual_door.cpp:
     complete
     .text start:0x020b07f8 end:0x020b09b0
     .data start:0x021085b8 end:0x02108674
 
-src/game/actors/d_a_ch_scene.cpp:
+src/game/actors/trigger/scene_exit.cpp:
     complete
     .text start:0x020b09b0 end:0x020b0f54
     .data start:0x02108674 end:0x02108730
 
-src/game/actors/d_a_coin.cpp:
+src/game/actors/item/coin.cpp:
     complete
     .text start:0x020b0f54 end:0x020b2ba0
     .init start:0x02100c50 end:0x02100d44
@@ -63,16 +63,16 @@ src/game/actors/d_a_coin.cpp:
     .bss start:0x0210dc70 end:0x0210dcb8
     .rodata start:0x020ff060 end:0x020ff090
 
-src/game/actors/d_a_feather.cpp:
+src/game/actors/item/wing_feather.cpp:
     complete
     .text start:0x020b2ba0 end:0x020b3298
     .data start:0x02108868 end:0x02108924
 
-src/game/actors/d_a_obj_abuku.cpp:
+src/game/actors/object/water_bubble.cpp:
     complete
     .text start:0x020b3298 end:0x020b35a0
 
-src/game/actors/d_a_obj_block_l.cpp:
+src/game/actors/object/brick_block.cpp:
     complete
     .text start:0x020b35a0 end:0x020b415c
     .init start:0x02100d44 end:0x02100e50
@@ -80,7 +80,7 @@ src/game/actors/d_a_obj_block_l.cpp:
     .bss start:0x0210dcb8 end:0x0210dd30
     .data start:0x021089e0 end:0x021089ec
 
-src/game/actors/d_a_obj_block_item_tag.cpp:
+src/game/actors/trigger/block_item_tag.cpp:
     complete
     .text start:0x020b415c end:0x020b46a0
     .init start:0x02100e50 end:0x02100ec4
@@ -89,17 +89,17 @@ src/game/actors/d_a_obj_block_item_tag.cpp:
     .bss start:0x0210dd30 end:0x0210dd50
     .rodata start:0x020ff090 end:0x020ff0a0
 
-src/game/actors/d_a_obj_kinoko_tag.cpp:
+src/game/actors/trigger/mega_mushroom_tag.cpp:
     complete
     .text start:0x020b46a0 end:0x020b4a70
     .data start:0x02108c94 end:0x02108d70
 
-src/game/actors/d_a_obj_dorifu.cpp:
+src/game/actors/platform/step_staircase.cpp:
     complete
     .text start:0x020b4a70 end:0x020b4ed8
     .data start:0x02108d70 end:0x02108e14
 
-src/game/actors/d_a_obj_hatena_switch.cpp:
+src/game/actors/object/question_switch.cpp:
     complete
     .text start:0x020b4ed8 end:0x020b5734
     .init start:0x02100ec4 end:0x02100f84
@@ -107,37 +107,37 @@ src/game/actors/d_a_obj_hatena_switch.cpp:
     .data start:0x02108e14 end:0x02108edc
     .bss start:0x0210dd50 end:0x0210dda0
 
-src/game/actors/d_a_obj_fire.cpp:
+src/game/actors/object/flame.cpp:
     complete
     .text start:0x020b5734 end:0x020b5a18
     .data start:0x02108edc end:0x02108fb4
 
-src/game/actors/d_a_obj_float_board.cpp:
+src/game/actors/platform/floating_board.cpp:
     complete
     .text start:0x020b5a18 end:0x020b5fd8
     .data start:0x02108fb4 end:0x0210905c
 
-src/game/actors/d_a_obj_guragura.cpp:
+src/game/actors/platform/wobbling_platform.cpp:
     complete
     .text start:0x020b5fd8 end:0x020b6388
     .data start:0x0210905c end:0x02109104
 
-src/game/actors/d_a_obj_ukiyuka.cpp:
+src/game/actors/platform/floating_floor.cpp:
     complete
     .text start:0x020b6388 end:0x020b660c
     .data start:0x02109104 end:0x021091ac
 
-src/game/actors/d_a_obj_kaitendai.cpp:
+src/game/actors/platform/turntable.cpp:
     complete
     .text start:0x020b660c end:0x020b6814
     .data start:0x021091ac end:0x02109254
 
-src/game/actors/d_a_obj_kuruma.cpp:
+src/game/actors/platform/rickshaw.cpp:
     complete
     .text start:0x020b6814 end:0x020b69e4
     .data start:0x02109254 end:0x021092f8
 
-src/game/actors/d_a_obj_kurumajiku.cpp:
+src/game/actors/platform/rickshaw_axle.cpp:
     complete
     .text start:0x020b69e4 end:0x020b6d28
     .init start:0x02100f84 end:0x02101064
@@ -145,17 +145,17 @@ src/game/actors/d_a_obj_kurumajiku.cpp:
     .bss start:0x0210dda0 end:0x0210de00
     .data start:0x021092f8 end:0x021093a0
 
-src/game/actors/d_a_obj_lava.cpp:
+src/game/actors/object/popping_lava.cpp:
     complete
     .text start:0x020b6d28 end:0x020b6e08
     .data start:0x021093a0 end:0x0210945c
 
-src/game/actors/d_a_obj_waterfall.cpp:
+src/game/actors/object/waterfall_mist.cpp:
     complete
     .text start:0x020b6e08 end:0x020b6f18
     .data start:0x0210945c end:0x0210951c
 
-src/game/actors/d_a_obj_mario_cap.cpp:
+src/game/actors/item/cap.cpp:
     complete
     .text start:0x020b6f18 end:0x020b8bf0
     .init start:0x02101064 end:0x02101478
@@ -164,7 +164,7 @@ src/game/actors/d_a_obj_mario_cap.cpp:
     .rodata start:0x020ff0a0 end:0x020ff0d0
     .data start:0x0210951c end:0x0210966c
 
-src/game/actors/d_a_obj_pushblock.cpp:
+src/game/actors/object/push_block.cpp:
     complete
     .text start:0x020b8bf0 end:0x020b9148
     .init start:0x02101478 end:0x021014e4
@@ -172,14 +172,14 @@ src/game/actors/d_a_obj_pushblock.cpp:
     .bss start:0x0210df94 end:0x0210dfbc
     .data start:0x0210966c end:0x02109730
 
-src/game/actors/d_a_obj_power_up_item.cpp:
+src/game/actors/item/power_flower.cpp:
     complete
     .text start:0x020b9148 end:0x020b9e64
     .init start:0x021014e4 end:0x02101588
     .ctor start:0x021080f8 end:0x021080fc
     .data start:0x02109730 end:0x0210987c
 
-src/game/actors/d_a_obj_switch.cpp:
+src/game/actors/object/star_switch.cpp:
     complete
     .text start:0x020b9e64 end:0x020bab0c
     .init start:0x02101588 end:0x02101738
@@ -187,12 +187,12 @@ src/game/actors/d_a_obj_switch.cpp:
     .data start:0x0210987c end:0x021098cc
     .bss start:0x0210dfbc end:0x0210e05c
 
-src/game/actors/d_a_obj_swdoor.cpp:
+src/game/actors/object/switch_shutter.cpp:
     complete
     .text start:0x020bab0c end:0x020badd0
     .data start:0x021099c0 end:0x02109a64
 
-src/game/actors/d_a_obj_tatefuda.cpp:
+src/game/actors/object/sign_post.cpp:
     complete
     .text start:0x020badd0 end:0x020bc414
     .init start:0x02101738 end:0x02101894
@@ -201,7 +201,7 @@ src/game/actors/d_a_obj_tatefuda.cpp:
     .bss start:0x0210e05c end:0x0210e0d4
     .rodata start:0x020ff0d0 end:0x020ff0ec
 
-src/game/actors/d_a_obj_wakame.cpp:
+src/game/actors/object/seaweed.cpp:
     complete
     .text start:0x020bc414 end:0x020bc5e0
     .init start:0x02101894 end:0x02101900
@@ -209,7 +209,7 @@ src/game/actors/d_a_obj_wakame.cpp:
     .bss start:0x0210e0d4 end:0x0210e0fc
     .data start:0x02109b78 end:0x02109c34
 
-src/game/actors/d_a_obj_heart.cpp:
+src/game/actors/item/healing_heart.cpp:
     complete
     .text start:0x020bc5e0 end:0x020bc8f4
     .init start:0x02101900 end:0x02101968
@@ -217,7 +217,7 @@ src/game/actors/d_a_obj_heart.cpp:
     .bss start:0x0210e0fc end:0x0210e124
     .data start:0x02109c34 end:0x02109cf0
 
-src/game/actors/d_a_obj_cannon_shutter.cpp:
+src/game/actors/object/cannon_shutter.cpp:
     complete
     .text start:0x020bc8f4 end:0x020bccfc
     .init start:0x02101968 end:0x021019d0
@@ -225,7 +225,7 @@ src/game/actors/d_a_obj_cannon_shutter.cpp:
     .bss start:0x0210e124 end:0x0210e14c
     .data start:0x02109cf0 end:0x02109db8
 
-src/game/player/d_a_ply_methods.cpp:
+src/game/player/player_states.cpp:
     complete
     .text start:0x020bccfc end:0x020e6c40
     .init start:0x021019d0 end:0x02106e40
@@ -234,7 +234,7 @@ src/game/player/d_a_ply_methods.cpp:
     .bss start:0x0210e14c end:0x02110924
     .rodata start:0x020ff0ec end:0x02100000
 
-src/game/actors/d_a_star.cpp:
+src/game/actors/item/power_star.cpp:
     complete
     .text start:0x020e6c40 end:0x020ebf8c
     .init start:0x02106e40 end:0x02107118
@@ -242,17 +242,17 @@ src/game/actors/d_a_star.cpp:
     .data start:0x0210a990 end:0x0210aa00
     .bss start:0x02110924 end:0x02110a48
 
-src/game/actors/d_a_tree.cpp:
+src/game/actors/object/tree.cpp:
     complete
     .text start:0x020ebf8c end:0x020ec388
     .data start:0x0210abb8 end:0x0210ac7c
     .bss start:0x02110a48 end:0x02110a5c
 
-src/game/actors/d_a_warpkun.cpp:
+src/game/actors/trigger/warp_point.cpp:
     complete
     .text start:0x020ec388 end:0x020ec56c
 
-src/game/actors/d_a_yegg.cpp:
+src/game/actors/item/yoshi_egg.cpp:
     complete
     .text start:0x020ec56c end:0x020ee42c
     .init start:0x02107118 end:0x021071f4
@@ -261,31 +261,31 @@ src/game/actors/d_a_yegg.cpp:
     .bss start:0x02110a5c end:0x02110a9c
     .rodata start:0x021000a0 end:0x021000b8
 
-src/runtime/actor/d_bg_actor.cpp:
+src/game/actor/terrain_actor.cpp:
     complete
     .text start:0x020ee42c end:0x020ef320
 
-src/runtime/actor/d_path_lift_actor.cpp:
+src/game/actor/path_platform.cpp:
     complete
     .text start:0x020ef320 end:0x020effb8
     .init start:0x021071f4 end:0x02107298
     .ctor start:0x0210811c end:0x02108120
     .data start:0x0210aeb8 end:0x0210af68
 
-src/EvaluateCubicSpline.cpp:
+src/engine/math/spline_eval.cpp:
     complete
     .text start:0x020effb8 end:0x020f03c4
-src/game/actors/d_a_s_coin.cpp:
+src/game/actors/trigger/secret_spot.cpp:
     complete
     .text start:0x020f03c4 end:0x020f0894
     .data start:0x0210aff4 end:0x0210b0ac
 
-src/game/actors/d_a_obj_number.cpp:
+src/game/actors/object/number_display.cpp:
     complete
     .text start:0x020f0894 end:0x020f0dd0
     .data start:0x0210b0ac end:0x0210b168
 
-src/game/actors/d_a_obj1up_logo.cpp:
+src/game/actors/item/one_up_logo.cpp:
     complete
     .text start:0x020f0dd0 end:0x020f11b0
     .init start:0x02107298 end:0x02107304
@@ -293,7 +293,7 @@ src/game/actors/d_a_obj1up_logo.cpp:
     .bss start:0x02110a9c end:0x02110ac4
     .data start:0x0210b168 end:0x0210b228
 
-src/game/actors/d_a_obj_bc_switch.cpp:
+src/game/actors/object/blue_coin_switch.cpp:
     complete
     .text start:0x020f11b0 end:0x020f15fc
     .init start:0x02107304 end:0x02107370
@@ -301,21 +301,21 @@ src/game/actors/d_a_obj_bc_switch.cpp:
     .bss start:0x02110ac4 end:0x02110afc
     .data start:0x0210b228 end:0x0210b2ec
 
-src/game/actors/d_a_e_switch.cpp:
+src/game/actors/trigger/enemy_trigger_switch.cpp:
     complete
     .text start:0x020f15fc end:0x020f198c
 
-src/game/actors/d_a_set_se.cpp:
+src/game/actors/trigger/ambient_sound.cpp:
     complete
     .text start:0x020f198c end:0x020f1bc4
     .data start:0x0210b464 end:0x0210b544
 
-src/game/actors/d_a_mugen_bgm.cpp:
+src/game/actors/trigger/endless_stairs_music.cpp:
     complete
     .text start:0x020f1bc4 end:0x020f1f70
     .data start:0x0210b544 end:0x0210b600
 
-src/game/actors/d_a_demo.cpp:
+src/game/actors/trigger/cutscene_object.cpp:
     complete
     .text start:0x020f1f70 end:0x020f8858
     .init start:0x02107370 end:0x02107f88
@@ -328,13 +328,13 @@ src/game/actors/d_a_demo.cpp:
     .bss start:0x02110afc end:0x0211110c
     .rodata start:0x021000b8 end:0x02100320
 
-src/game/actors/d_a_f_pkn_ball.cpp:
+src/game/actors/enemy/piranha_fireball.cpp:
     complete
     .text start:0x020f8858 end:0x020f934c
     .data.w10bb7c start:0x0210bf54 end:0x0210c010
     .rodata start:0x02100320 end:0x0210035c
 
-src/game/actors/d_a_sound_obj.cpp:
+src/game/actors/trigger/sound_object.cpp:
     complete
     .text start:0x020f934c end:0x020f975c
     .init start:0x02107f88 end:0x0210804c
@@ -342,7 +342,7 @@ src/game/actors/d_a_sound_obj.cpp:
     .data.w10bb7c start:0x0210c010 end:0x0210c048
     .bss start:0x0211110c end:0x02111144
 
-src/ui/hud/d_map.cpp:
+src/menu/hud/minimap.cpp:
     complete
     .text start:0x020f975c end:0x020fb8f8
     .init start:0x0210804c end:0x02108094
@@ -350,21 +350,21 @@ src/ui/hud/d_map.cpp:
     .bss start:0x02111160 end:0x02111178
     .data.w10bb7c start:0x0210c158 end:0x0210c208
 
-src/ui/hud/d_meter.cpp:
+src/menu/hud/power_meter.cpp:
     complete
     .text start:0x020fb8f8 end:0x020fe190
     .data.w10bb7c start:0x0210c208 end:0x0210c390
 
-src/game/stages/LevelObjects.cpp:
+src/game/stage/stage_object_list.cpp:
     complete
     .text start:0x020fe190 end:0x020fea4c
     .data.w10bb7c start:0x0210cb5c end:0x0210ce80
 
-src/engine/collision/d_m3d_g_lin.cpp:
+src/engine/collision/geometry_segment.cpp:
     complete
     .text start:0x020fea4c end:0x020feabc
 
-src/game/actors/d_a_propeller_heyho_fire.cpp:
+src/game/actors/enemy/fly_guy_fireball.cpp:
     complete
     .text start:0x020feabc end:0x020ff014
     .init start:0x02108094 end:0x021080d0
@@ -372,7 +372,7 @@ src/game/actors/d_a_propeller_heyho_fire.cpp:
     .bss start:0x02111190 end:0x021111a0
     .data.w10bb7c start:0x0210d5f8 end:0x0210d608
 
-src/ov002_handles.cpp:
+src/game/actors/common_model_handles.cpp:
     complete
     .text start:0x020ad660 end:0x020ad838
     .init start:0x02100560 end:0x02100938

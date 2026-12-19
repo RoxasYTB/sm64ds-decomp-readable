@@ -1,8 +1,8 @@
 {
   "id": "ov006/MgMushroomRoulette",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_roulette.cpp",
-  "promoted_source": "src/minigames/d_s_mg_roulette.cpp",
+  "source": "src/minigame/mushroom_roulette.cpp",
+  "promoted_source": "src/minigame/mushroom_roulette.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -101,7 +101,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "RouletteRacer's step is a Vector2 member (include/dScMgRoulette_c.h), so the out-of-line RouletteRacer constructor here names ~Vector2() for its member. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
+      "reason": "RouletteRacer's step is a Vector2 member (include/minigame/mushroom_roulette.h), so the out-of-line RouletteRacer constructor here names ~Vector2() for its member. include/engine/math/vector_2d.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
     }
   ]
 }

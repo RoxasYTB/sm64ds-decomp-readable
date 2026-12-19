@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_02019dfc",
   "module": "arm9",
-  "source": "src/system/boot/MainLoop.cpp",
-  "promoted_source": "src/system/boot/MainLoop.cpp",
+  "source": "src/boot/main_loop.cpp",
+  "promoted_source": "src/boot/main_loop.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

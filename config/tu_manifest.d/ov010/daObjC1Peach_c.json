@@ -1,8 +1,8 @@
 {
   "id": "ov010/daObjC1Peach_c",
   "module": "ov010",
-  "source": "src/game/actors/d_a_obj_c1_peach.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_c1_peach.cpp",
+  "source": "src/game/actors/object/peach_painting.cpp",
+  "promoted_source": "src/game/actors/object/peach_painting.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
@@ -98,7 +98,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_c1_peach.cpp",
+      "symbol": "__sinit_peach_painting.cpp",
       "address": "0x0211215c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -107,7 +107,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_c1_peach.cpp",
+      "symbol": ".p__sinit_peach_painting.cpp",
       "address": "0x021121a4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -174,13 +174,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_c1_peach.cpp",
+      "symbol": "__sinit_peach_painting.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured initializer is the global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_c1_peach.cpp",
+      "symbol": ".p__sinit_peach_painting.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; the configured ctor entry is exposed globally at the same exact address"
@@ -248,7 +248,7 @@
       "source": "0x021121a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_c1_peach.cpp",
+      "symbol": "__sinit_peach_painting.cpp",
       "addend": 0,
       "target_module": "ov010",
       "target_address": "0x0211215c"

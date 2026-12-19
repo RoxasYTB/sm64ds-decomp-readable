@@ -182,7 +182,7 @@ are three flat headers that each re-derived the same fields.
     dBgCh_SphCrr  tree:SphereClsn   ROM bases: dBgCh, dBgPi, dM3dGSph   tree said BgCh
     dBgCh_Lin     tree:RaycastLine  ROM bases: dBgCh, dBgPi, dM3dGLin   tree said BgCh
 ```
-Both are `__vmi_class_type_info` with three bases. `include/dBgCh.h` exists, but `dBgCh`'s
+Both are `__vmi_class_type_info` with three bases. `include/engine/collision/terrain_query.h` exists, but `dBgCh`'s
 vtable (`0x020991d8`) is an unnamed `data_` placeholder, so no evidence chain reaches from
 the string "BgCh" to the record `dBgCh`. Calling that a disagreement would be a false
 positive dressed as a finding. Naming that one vtable settles both rows either way.
@@ -227,28 +227,28 @@ drags every referencing file into the PR and turns `validate` red even though th
 is byte-safe.
 
 `0x02113a60` left this list when [ov036](../config/arm9/overlays/ov036/symbols.txt)/[daObjRcBuranko_c](../src/game/actors/d_a_obj_rc_buranko.cpp) was promoted to a single TU: by
-then nothing in `src/` referenced the coined spelling at all, its `include/decl_common.h`
+then nothing in `src/` referenced the coined spelling at all, its `include/game/game_decls.h`
 declaration was dead, and the promoted TU's manifest needs the cartridge's own `_ZTS`
 name to bank the record as `deadstrip-data`. It is now
 `_ZTS16daObjRcBuranko_c` in [config/arm9/overlays/ov036/symbols.txt](../config/arm9/overlays/ov036/symbols.txt).
 
 For some of the rest, deferral is more than procedural -- renaming would assert
-something false. `0x0211396c` exists in **both** [ov018](../config/arm9/overlays/ov018/symbols.txt) and [ov032](../config/arm9/overlays/ov032/symbols.txt). The file [src/game/actors/d_a_pg_mthr.cpp](../src/game/actors/d_a_pg_mthr.cpp)'s emitted `__sinit_d_a_pg_mthr.cpp` -- an [ov018](../config/arm9/overlays/ov018/symbols.txt) initializer -- refers to it by [ov032](../config/arm9/overlays/ov032/symbols.txt)'s spelling,
+something false. `0x0211396c` exists in **both** [ov018](../config/arm9/overlays/ov018/symbols.txt) and [ov032](../config/arm9/overlays/ov032/symbols.txt). The file [src/game/actors/npc/mother_penguin.cpp](../src/game/actors/d_a_pg_mthr.cpp)'s emitted `__sinit_mother_penguin.cpp` -- an [ov018](../config/arm9/overlays/ov018/symbols.txt) initializer -- refers to it by [ov032](../config/arm9/overlays/ov032/symbols.txt)'s spelling,
 [data_ov032_0211396c](../config/arm9/overlays/ov032/symbols.txt). Renaming that to `_ZTS14daObjTdWater_c` would state that an [ov018](../config/arm9/overlays/ov018/symbols.txt) reference points at [ov032](../config/arm9/overlays/ov032/symbols.txt)'s typeinfo string. It may; nothing here proves it. This is [notes/overlay-ambiguous-references.md](../notes/overlay-ambiguous-references.md) territory and wants [tools/overlay_residency.py](../tools/overlay_residency.py), one address at a time.
 
 |Adresss|Overlay|Symbol|Note|
 |---|---|---|---|
 | data_ov032_0211396c|  [ov032](../config/arm9/overlays/ov032/symbols.txt)|  _ZTS14daObjTdWater_c|    <- ambiguous with ov018|
 | data_ov033_0211233c|  [ov033](../config/arm9/overlays/ov033/symbols.txt)|  _ZTI13daObjTtFuta_c|
-| data_ov036_02113c00|  [ov036](../config/arm9/overlays/ov036/symbols.txt)|  _ZTS14daObjRc_Hane_c|    <- include/decl_common.h|
+| data_ov036_02113c00|  [ov036](../config/arm9/overlays/ov036/symbols.txt)|  _ZTS14daObjRc_Hane_c|    <- include/game/game_decls.h|
 | data_ov036_02113cb4|  [ov036](../config/arm9/overlays/ov036/symbols.txt)|  _ZTI16daObjRc_Tikuwa_c|
 | data_ov036_02113cc0|  [ov036](../config/arm9/overlays/ov036/symbols.txt)|  _ZTS16daObjRc_Tikuwa_c|
-| data_ov043_02112424|  [ov043](../config/arm9/overlays/ov043/symbols.txt)|  _ZTS17daObjKm1_Kuruma_c| <- include/decl_common.h|
+| data_ov043_02112424|  [ov043](../config/arm9/overlays/ov043/symbols.txt)|  _ZTS17daObjKm1_Kuruma_c| <- include/game/game_decls.h|
 | data_ov045_02112cb0|  [ov045](../config/arm9/overlays/ov045/symbols.txt)|  _ZTI16daObjKm2_Agaru_c|
 | data_ov052_021125b8|  [ov052](../config/arm9/overlays/ov052/symbols.txt)|  _ZTS14daObjEmmYuka_c|
 | data_ov090_021343b0|  [ov090](../config/arm9/overlays/ov090/symbols.txt)|  _ZTS9daShark_c|
 
-Two of the remaining nine touch `include/decl_common.h`, which has ~1780 consumers -- over the ~200-consumer
+Two of the remaining nine touch `include/game/game_decls.h`, which has ~1780 consumers -- over the ~200-consumer
 threshold at which AGENTS.md refuses auto-validation. Those need human review regardless
 of the ambiguity question.
 
@@ -286,7 +286,7 @@ The `daObjDorifu_c` family is the clean case. Its three descendants' headers are
         u8 mMovingMeshCollider; /* 0x124 */
 ```
 which looks like strong corroboration of a shared base until you check
-`include/dBgActor_c.h:73` and `:74` — which already declare `mModel` at `0x0d4` and
+`include/game/actor/terrain_actor.h:73` and `:74` — which already declare `mModel` at `0x0d4` and
 `mMeshCollider` at `0x124`.
 Both fields belong to an **ancestor**, not to `daObjDorifu_c`. There is nothing in these
 headers that distinguishes `daObjDorifu_c` from `Platform`, so a generated
@@ -322,7 +322,7 @@ admit that same edge as top-rank evidence, is circular.
 | edges backed by the ROM | 0 | **168** of 413 |
 
 The 245 unusable edges have an end whose vtable still carries no `_ZTV` symbol. RTTI
-overruled two prior conclusions, both cases of shim flattening that `include/dActor_c.h`
+overruled two prior conclusions, both cases of shim flattening that `include/game/actor/game_actor.h`
 already had right: `Actor : ActorBase` → `Actor : ActorDerived`, and
 `Platform : ActorBase` → `Platform : Actor`.
 
@@ -404,7 +404,7 @@ identical-code folding is not silently reattributing anything.
 >
 > The attribution argument in this section is only sound for methods the class actually
 > owns, so all four fields fell with them: on corrected slots it has **3 own methods and
-> 0 own fields**. `include/daObjSwdoor_c.h` has been retracted rather than corrected --
+> 0 own fields**. `include/game/actors/object/switch_shutter.h` has been retracted rather than corrected --
 > there is nothing left in it to declare, and the other five zero-field intermediates
 > never had a header either.
 >
@@ -468,7 +468,7 @@ constant 4, and with the right width the declared bases are confirmed in every c
 ### The headers
 
 `--emit-headers` writes one per intermediate that has fields:
-`include/daObjDorifu_c.h`, `daObjFallBlock_c.h`, `daObjGuragura_c.h`
+`include/game/actors/platform/step_staircase.h`, `daObjFallBlock_c.h`, `daObjGuragura_c.h`
 and `daObjUkiyuka_c.h`. (`daObjSwdoor_c.h` was the fifth and is retracted -- see the
 correction above.) It also **deletes** a header it previously wrote for a class that no
 longer has evidence, because emitting only on the has-fields branch leaves a stale file

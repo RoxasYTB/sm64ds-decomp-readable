@@ -51,7 +51,7 @@
         [
           0,
           2,
-          "__sinit_d_s_mg_coin.cpp",
+          "__sinit_coincentration.cpp",
           0
         ]
       ]
@@ -534,14 +534,14 @@
     },
     "initializer_ctor": [
       {
-        "symbol": "__sinit_d_s_mg_coin.cpp",
+        "symbol": "__sinit_coincentration.cpp",
         "storage_address": "0x213014c",
         "size": 644,
         "provider": "d_s_mg_coin.o",
         "sha256": "8d721e8ae3d988f6fdf7e7434ad08eb915214121fee893c385a4e9af325bb540"
       },
       {
-        "symbol": ".p__sinit_d_s_mg_coin.cpp",
+        "symbol": ".p__sinit_coincentration.cpp",
         "storage_address": "0x2133588",
         "size": 4,
         "provider": "d_s_mg_coin.o",
@@ -992,7 +992,7 @@
     "conflicts": [],
     "resources": [
       "class:dScMgCoin_c",
-      "file:src/minigames/d_s_mg_coin.cpp",
+      "file:src/minigame/coincentration.cpp",
       "file:config/tu_manifest.d/ov006/dScMgCoin_c.json",
       "file:config/arm9/overlays/ov006/symbols.txt",
       "file:config/arm9/overlays/ov006/delinks.txt",
@@ -1106,7 +1106,7 @@
       "id": "FAC-R7",
       "issue": "#3171",
       "kind": "reconstruction",
-      "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigames/d_s_mg_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
+      "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigame/mushroom_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
       "owner": "the tasks that reserve each class header, through the issue 3171 coordinator",
       "reason": "Re-measured by the verifier for all seven: sizes and first differing words agree with the handoff and themes.md. The scratch-header claims hold for Coin (inline constructor, MATCHING at 0x48) and Snowball (out-of-line constructor, MATCHING at 0x34, but the call names _ZN15dScMgSnowball_cC1Ev, which 0x021295ac would have to carry). Each needed header change is recorded in the handoff and in themes.md theme 4. The kept files are untouched and their objects are byte-identical to the base's.",
       "summary": "Seven of the thirteen reserved factories keep the hand-built form: `new` needs header changes in headers this task could not edit."
@@ -1176,7 +1176,7 @@
       "disposition": "fixed",
       "id": "RCV2908-04",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "location": "src/minigame/mushroom_roulette.cpp and owned lifecycle handoff",
       "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
       "summary": "Source completion and ABI comments are accurate."
     },
@@ -1224,7 +1224,7 @@
       "disposition": "fixed",
       "id": "RCV-SHADOW-01",
       "kind": "correctness",
-      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/game/game_decls.h",
       "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
       "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
     },
@@ -1335,7 +1335,7 @@
       "id": "FAC-R7",
       "issue": "#3171",
       "kind": "reconstruction",
-      "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigames/d_s_mg_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
+      "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigame/mushroom_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
       "owner": "the tasks that reserve each class header, through the issue 3171 coordinator",
       "reason": "Re-measured by the verifier for all seven: sizes and first differing words agree with the handoff and themes.md. The scratch-header claims hold for Coin (inline constructor, MATCHING at 0x48) and Snowball (out-of-line constructor, MATCHING at 0x34, but the call names _ZN15dScMgSnowball_cC1Ev, which 0x021295ac would have to carry). Each needed header change is recorded in the handoff and in themes.md theme 4. The kept files are untouched and their objects are byte-identical to the base's.",
       "summary": "Seven of the thirteen reserved factories keep the hand-built form: `new` needs header changes in headers this task could not edit."
@@ -1405,7 +1405,7 @@
       "disposition": "fixed",
       "id": "RCV2908-04",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "location": "src/minigame/mushroom_roulette.cpp and owned lifecycle handoff",
       "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
       "summary": "Source completion and ABI comments are accurate."
     },
@@ -1453,7 +1453,7 @@
       "disposition": "fixed",
       "id": "RCV-SHADOW-01",
       "kind": "correctness",
-      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/game/game_decls.h",
       "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
       "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
     },
@@ -1502,7 +1502,7 @@
     {
       "id": "COIN-SCALARS-NATIVE-01",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Twenty-two scalar tables previously depended on ROM storage.",
       "reason": "Native const arrays emit 324 bytes plus 4 natural internal linker alignment bytes and exactly fill ov006:0212e308..0212e450. All 27 actual requested providers, five source ranges, existing 644-byte initializer/29 relocations, constructor slot and192BSS bytes are preserved; complete ROM matches.",
       "disposition": "fixed"
@@ -1510,7 +1510,7 @@
     {
       "id": "COIN-SCALARS-NAMES-01",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Original identifiers, grouping and declaration syntax remain uncertain.",
       "reason": "Existing semantic names follow the observed consumers. sCoinSparkleSpawnOffsets names four XY pixel offset pairs but retains flat int[8] access; exactly one raw ABS32 site changes spelling. Const arrays match retail storage and read-only consumers, without claiming unique original constness, grouping or syntax.",
       "disposition": "deferred",
@@ -1520,7 +1520,7 @@
     {
       "id": "COIN-SCALARS-BOUNDS-01",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Stored counts do not independently prove every external runtime state precondition.",
       "reason": "Blink frame&1 justifies two byte entries each; count-in/block animation4, loop 8, angle loop 4, hop choices 2/3, coin/popup rows 3 and guarded bag stages 6 follow explicit consumers. Block rows cycle 3..5 and stage advances from 0 until passing the destination. The tables and all existing indexing behavior are preserved; no new runtime bounds checks or general corruption-proof indexing guarantee is claimed.",
       "disposition": "deferred",
@@ -1530,7 +1530,7 @@
     {
       "id": "COIN-SCALARS-PMF-CONTRACT-01",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "The 24-PMF data family still needs coherent signature reconstruction.",
       "reason": "Bag_StateIdle, Coin_StateSettled and Block_StateResting are empty void() methods while their imported descriptors dispatch through void(int). Live Ev rename-ledger rows would need legitimate signature-hop updates; issue2410-sound-playsub1015 owns the shared ledger at the recorded snapshot. All 24 imports and signatures remain unchanged. No cast or stale-alias workaround is used in this scalar slice.",
       "disposition": "deferred",
@@ -1540,7 +1540,7 @@
     {
       "id": "COIN-SCALARS-DATA-REMAINDER-01",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Other Coin data remains required reconstruction work.",
       "reason": "The 412-byte data interval 0213be44..0213bfe0 containing PMFs/profile/pointers/own metadata remains DSD-owned, proven through actual final map and bytes. Far sprite/OAM lists likewise remain outside this claim. This source group does not complete the entire historical TU or global-data backlog.",
       "disposition": "deferred",
@@ -1550,7 +1550,7 @@
     {
       "id": "COIN-SCALARS-BINDING-PROVENANCE-01",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Inherited initializer/ctor rationale falsely stated that DSD cannot encode local symbols.",
       "reason": "Only the two explanatory strings are corrected: existing guarded local-to-global rewrites preserve their established configured global identities. Actual rewrite values and lifecycle behavior are unchanged. The old strings and verification snapshot are retained privately; the earlier text-only boundary note is explicitly qualified by current native ownership.",
       "disposition": "fixed"
@@ -1558,7 +1558,7 @@
     {
       "id": "COIN-SCALARS-STANDALONE-01",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Standalone function census omits the native initializer.",
       "reason": "Standalone 63/63 MATCH has clean relocation destinations but refuses promotion for one initializer classification. Focused strict verification covers 64/64 including that initializer with 0 warnings/0 blocking. Complete raw, all claimed sections, actual provider/map and fullROM evidence establish production ownership separately.",
       "disposition": "fixed"
@@ -1566,7 +1566,7 @@
     {
       "id": "COIN-SCALARS-PR-OVERLAP-01",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_coin.cpp",
+      "location": "src/minigame/coincentration.cpp",
       "summary": "Other open proposals touch OV006 module config files.",
       "reason": "Fresh open-PR audit uses all 591 files of PR3937 and all 834 files of PR3758, with exact recorded heads. No proposal touches this leaf/header/manifest; other OV006 symbols/delinks changes must be reconciled before later integration. No external branch or PR is overwritten, closed or merged.",
       "disposition": "deferred",

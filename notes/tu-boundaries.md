@@ -205,7 +205,7 @@ partitioning from supported default-build enrollment and defines the final proof
 ## Worked example: a class is not a TU (ov065, `daDossyCap_c`)
 
 `daDossyCap_c` looks like a clean fold candidate from outside the map: 6 loose shards in
-[ov065](../config/arm9/overlays/ov065/symbols.txt), its own `include/daDossyCap_c.h`, a full
+[ov065](../config/arm9/overlays/ov065/symbols.txt), its own `include/game/actors/npc/dorrie_cap.h`, a full
 RTTI triple homed in its own overlay (`_ZTI12daDossyCap_c` 0x0211cd4c, `_ZTS12daDossyCap_c`
 0x0211cd58, `_ZTV12daDossyCap_c` 0x0211cdc4), and a vtable that claims exactly those 6 and no
 more. `tubuild` refuses it — `no candidate TU 'ov065/daDossyCap_c' in build/tu_map.json` — and
@@ -232,7 +232,7 @@ so `daDossyCap_c_classInit` is inside the unit but so is a second class's.
 The unit is 0x02117f40..0x021196d8 — 29 functions, 3 classes — which is what
 `notes/data/tu-promotion-queue.tsv` already calls `daDossy_c+DorriePlatform+daDossyCap_c`.
 
-The unit is now promoted as one file, `src/game/actors/d_a_dossy.cpp` (29/29; its manifest entry is
+The unit is now promoted as one file, `src/game/actors/npc/dorrie.cpp` (29/29; its manifest entry is
 `ov065/DorriePlatform+daDossyCap_c+daDossy_c`). The two blockers
 this section used to list, and how each resolved:
 

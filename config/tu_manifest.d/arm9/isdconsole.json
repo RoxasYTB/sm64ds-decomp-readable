@@ -1,8 +1,8 @@
 {
   "id": "arm9/isdconsole",
   "module": "arm9",
-  "source": "src/engine/isd/isdconsole.c",
-  "promoted_source": "src/engine/isd/isdconsole.c",
+  "source": "src/lib/nitro/isd/isd_console_output.c",
+  "promoted_source": "src/lib/nitro/isd/isd_console_output.c",
   "status": "promoted",
   "production_mode": "text-only",
   "boundary_confidence": "high",

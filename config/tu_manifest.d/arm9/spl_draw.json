@@ -1,8 +1,8 @@
 {
   "id": "arm9/spl_draw",
   "module": "arm9",
-  "source": "src/engine/particle/spl_draw.c",
-  "promoted_source": "src/engine/particle/spl_draw.c",
+  "source": "src/lib/nnsys/spl/spl_rendering.c",
+  "promoted_source": "src/lib/nnsys/spl/spl_rendering.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

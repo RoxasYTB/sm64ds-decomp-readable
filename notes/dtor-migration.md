@@ -14,7 +14,7 @@
 > the tool's out-of-line definition is a redefinition), one by member arrays
 > (dScEntry_c, two `__destroy_arr` calls), one by a member whose type's destructor is
 > still a `func_` shell (dCapEnemy_c, daDossyCap_c, daObjMarioCap_c -- the CapIcon
-> ordering documented in include/daDossyCap_c.h), and one by a conditional body no
+> ordering documented in include/game/actors/npc/dorrie_cap.h), and one by a conditional body no
 > empty destructor reproduces (dWipe_c's needsCleanup test). daObjAbuku_c's D1 landed
 > the same day through `dtor_probe.py`.
 >
@@ -114,7 +114,7 @@ bl  ActorBase::~ActorBase
 
 With `virtual ~ActorDerived();` merely *declared*, the compiler cannot inline it and
 emits `bl _ZN12ActorDerivedD2Ev` instead -- one store where the ROM has two. Change the
-declaration in `include/dBase_c.h` to a definition:
+declaration in `include/game/framework/process_base.h` to a definition:
 
 ```cpp
 virtual ~ActorDerived() {}

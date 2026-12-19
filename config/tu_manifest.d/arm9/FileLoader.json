@@ -1,8 +1,8 @@
 {
   "id": "arm9/FileLoader",
   "module": "arm9",
-  "source": "src/FileLoader.cpp",
-  "promoted_source": "src/FileLoader.cpp",
+  "source": "src/engine/file/file_load.cpp",
+  "promoted_source": "src/engine/file/file_load.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -324,7 +324,7 @@
   "notes": [
     "Folded production TU: the former loader/archive shard objects are consolidated in reverse ROM emission order.",
     "MakeRomFileID returns its FSFileID by value: the return-slot copy is the one place in the run where mwccarm keeps a fieldwise struct copy it would otherwise optimise away, which is how the ROM's shape pins the spelling.",
-    "gLoadedOverlays carries an explicit zero initializer: without one mwccarm emits an empty __sinit_FileLoader.cpp/.ctor pair for the class-type array, while the retail .init/.ctor tables have no FileLoader slot.",
+    "gLoadedOverlays carries an explicit zero initializer: without one mwccarm emits an empty __sinit_file_load.cpp/.ctor pair for the class-type array, while the retail .init/.ctor tables have no FileLoader slot.",
     "gAutoMountedArchive is the signed char defined in this file. gArchiveTable stays gap-owned: the following object is smaller, so the two are not one size-sorted cluster.",
     "sFaderBlackBackdrop stays hole-owned: only the fader references it, so it is not this TU's to claim."
   ],

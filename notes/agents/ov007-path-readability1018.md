@@ -27,7 +27,7 @@ This is a bounded source improvement, not recovery of an original class or TU. T
 With the pinned compiler and extracted ROM installed, from the repository root:
 
 ```sh
-python tools/affected_src.py include/Ov007StrokePath.h
+python tools/affected_src.py include/menu/doodle/stroke_path.h
 python tools/prepush_linkcheck.py --range 3d76ff61c15e9e00d6d9ea317f4400aa1649764b..HEAD
 python tools/check_decl_agreement.py --changed 3d76ff61c15e9e00d6d9ea317f4400aa1649764b
 python tools/tubuild.py linkcheck --baseline --module ov007 -j16

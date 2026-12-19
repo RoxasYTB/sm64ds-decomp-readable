@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020c8498",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_transition.cpp",
-  "promoted_source": "src/ui/menus/dsmt_transition.cpp",
+  "source": "src/menu/core/menu_transitions.cpp",
+  "promoted_source": "src/menu/core/menu_transitions.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

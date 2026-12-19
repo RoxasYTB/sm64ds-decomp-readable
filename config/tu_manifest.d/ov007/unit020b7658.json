@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020b7658",
   "module": "ov007",
-  "source": "src/ui/menus/dsmt_menu_effect.cpp",
-  "promoted_source": "src/ui/menus/dsmt_menu_effect.cpp",
+  "source": "src/menu/core/menu_effects.cpp",
+  "promoted_source": "src/menu/core/menu_effects.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

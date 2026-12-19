@@ -637,7 +637,7 @@
       "disposition": "fixed",
       "id": "BASE-PROV01",
       "kind": "provenance",
-      "location": "include/dScMgBase_c.h:109",
+      "location": "include/minigame/minigame_scene_base.h:109",
       "reason": "Removed obsolete comparison table from current interface; retained historical observations in immutable handoff references. mSceneKind at0x465e is explicitly observed.",
       "summary": "Minigame/actor distinction, current slot21 description and last observed field are corrected."
     },
@@ -645,7 +645,7 @@
       "disposition": "fixed",
       "id": "BASE-PROV02",
       "kind": "provenance",
-      "location": "include/dScMgBase_c.h:158",
+      "location": "include/minigame/minigame_scene_base.h:158",
       "reason": "Reviewed the exact f7fc175e header/handoff delta across slots22-29, including OnKicked slot24 references. Declarations, layout and all executable tokens are unchanged; all171 complete raw objects freshly equal the prior independently tested objects.",
       "summary": "Repeated false hierarchy comparisons and dangling removed-table references are corrected."
     },
@@ -661,7 +661,7 @@
       "disposition": "fixed",
       "id": "CUP-02",
       "kind": "provenance",
-      "location": "include/dScMgCup_c.h:71; src/actors/dScMgCup_c.cpp:1048",
+      "location": "include/minigame/cup_shuffle.h:71; src/actors/dScMgCup_c.cpp:1048",
       "reason": "Current PMF is dScMgCup_c::* and this->* dispatch uses the scene; source identity and inferred English names are distinguished.",
       "summary": "Actual PMF receiver, seven own slots and inferred names are accurately described."
     },
@@ -670,7 +670,7 @@
       "id": "CUP-03",
       "issue": "#2492",
       "kind": "reconstruction",
-      "location": "src/actors/dScMgCup_c.cpp:77; include/dScMgCup_c.h:96",
+      "location": "src/actors/dScMgCup_c.cpp:77; include/minigame/cup_shuffle.h:96",
       "owner": "issue2492 humanizer/integrator support through andrewboudreau",
       "reason": "Tracked under the existing issue; field names can be honestly inferred. No unmeasured compiler barrier excuses the remaining source work.",
       "summary": "Obj6e, raw own/inherited fields and typed component work remain partial."
@@ -679,7 +679,7 @@
       "disposition": "fixed",
       "id": "CUP-03-P",
       "kind": "provenance",
-      "location": "include/dScMgCup_c.h:26",
+      "location": "include/minigame/cup_shuffle.h:26",
       "reason": "Raw0x19c is explicitly a declaration boundary; constructor writes+0x50dc/+0x50e0 and live bytes through+0x546d are acknowledged without changing storage.",
       "summary": "Live component and tail extents are accurately bounded as observations."
     },
@@ -695,7 +695,7 @@
       "disposition": "fixed",
       "id": "CUP-05",
       "kind": "correctness",
-      "location": "include/dScMgBase_c.h:132; five minigame Virtual50 definitions",
+      "location": "include/minigame/minigame_scene_base.h:132; five minigame Virtual50 definitions",
       "reason": "Confirmed actual void helpers and minigame caller, unchanged separate actor int control, complete927-function and metadata proof. Reconstructed contract is not claimed as recovered original spelling.",
       "summary": "Five minigame declarations/definitions coherently return void; two helper views now match their actual void definition."
     },
@@ -713,7 +713,7 @@
       "disposition": "fixed",
       "id": "SOUND-PROV01",
       "kind": "provenance",
-      "location": "include/dScMgSound_c.h:10; src/actors/dScMgSound_c.cpp:145",
+      "location": "include/minigame/boom_box.h:10; src/actors/dScMgSound_c.cpp:145",
       "reason": "Reviewed whole changed Sound source and header. No full-tail ownership is inferred from one constructor/destructor start. Both method and all82 TU functions remain independently proven.",
       "summary": "Component extent, live state, call count, PMF entry, source spelling and helper address descriptions are corrected."
     },
@@ -722,7 +722,7 @@
       "id": "SOUND-RECON01",
       "issue": "#4071",
       "kind": "reconstruction",
-      "location": "include/dScMgSound_c.h:90; src/actors/dScMgSound_c.cpp:186",
+      "location": "include/minigame/boom_box.h:90; src/actors/dScMgSound_c.cpp:186",
       "owner": "Next reserved Sound reconstruction producer",
       "reason": "The existing partial raw components, receiver views and original-layout questions remain. Issue4071 is the current Sound continuation; the inherited issue2492 reference belongs to Cup and is retained as history.",
       "summary": "Original component extent and internals, conflicting raw array views, raw scene countdowns, counterfeit PMF/SceneVt receiver views, manual decoders, lifecycle/legacy helper interfaces and empty-condition scaffolding remain incomplete.",
@@ -733,7 +733,7 @@
       "disposition": "fixed",
       "id": "SOUND2881-01",
       "kind": "correctness",
-      "location": "include/dScMgSound_c.h:70; src/actors/dScMgSound_c.cpp:546",
+      "location": "include/minigame/boom_box.h:70; src/actors/dScMgSound_c.cpp:546",
       "reason": "dMgSoundComponentStorage spans 0x1ac with mSuppressSound at +0x1a8; passed addresses cover that word. Constructor writes and five callback reads independently inspected. Header/TU now distinguish observed minimum extent from original component size; whole-object identity and 82 strict checks pass.",
       "summary": "The original PR shortened component storage before a live four-byte word and claimed an unsupported component boundary."
     },
@@ -741,7 +741,7 @@
       "disposition": "fixed",
       "id": "SOUND2881-02",
       "kind": "provenance",
-      "location": "include/dScMgSound_c.h:51",
+      "location": "include/minigame/boom_box.h:51",
       "reason": "Inspected exact final header line 51: references are func_ov006_02119aa8 and func_ov006_021199c0. Their actual TU bodies read the corresponding SpriteA/SpriteB visible flags and x/y coordinates before drawing. The correction is comment-only; fresh final complete object and all strict checks pass.",
       "severity": "P3",
       "summary": "Sprite-layout evidence cites nonexistent func_ov006_0211bd18 and func_ov006_0211bdb4 instead of the actual sprite draw helpers."
@@ -750,7 +750,7 @@
       "disposition": "fixed",
       "id": "TERESA-PROV01",
       "kind": "provenance",
-      "location": "include/dScMgTeresa_c.h:6",
+      "location": "include/minigame/hide_and_boo_seek.h:6",
       "reason": "Both member definitions exist and were covered by complete affected-source proof; no layout change.",
       "summary": "Own slot18 and current slot34 member status are accurately listed."
     },
@@ -758,7 +758,7 @@
       "disposition": "fixed",
       "id": "SOUND-POP-BOUNDS-01",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_sound.cpp:140",
+      "location": "src/minigame/boom_box.cpp:140",
       "reason": "ClearPops initializes kind 0; SpawnPops assigns selector bytes 0, 1 and 2. Names retain existing descriptive reconstructions; original spelling and bounds are not claimed.",
       "summary": "Twenty-one complete three-entry offset/velocity arrays cover observed pop kinds 0 through 2."
     },
@@ -767,7 +767,7 @@
       "id": "SOUND-POP-REMAINDER-01",
       "issue": "#4071",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_sound.cpp",
+      "location": "src/minigame/boom_box.cpp",
       "owner": "Next owned Sound data producer",
       "reason": "This continuation enrolls the complete496-byte metadata/table family. The456-byte PMF group,32-byte separated profile/OAM group and188-byte rodata remainder remain required work with the explicit ownership/type/routing constraints recorded below.",
       "summary": "Remaining Sound arrays and PMF descriptors remain unowned by this slice.",
@@ -855,7 +855,7 @@
     {
       "id": "SOUND-METADATA-NATIVE-001",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_sound.cpp",
+      "location": "src/minigame/boom_box.cpp",
       "summary": "The complete496-byte metadata/table family previously depended on ROM fallback.",
       "disposition": "fixed",
       "reason": "Eleven native objects occupy495bytes plus one linker-alignment byte. Complete source enrollment, all53data relocation licenses, actual compiler-provider/map proof and full-ROM equality establish this bounded production ownership."
@@ -863,7 +863,7 @@
     {
       "id": "SOUND-METADATA-NAMES-001",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_sound.cpp",
+      "location": "src/minigame/boom_box.cpp",
       "summary": "Original names, declaration grouping and unused table-entry meanings are not recovered.",
       "disposition": "deferred",
       "reason": "Names are inferred from consumers. Three coordinate arrays retain their full patterned extents; current dealing selects only the first two. Parallel42-entry playback/SFX groups preserve every value without claiming every entry is live or the original source declaration length is known.",
@@ -873,7 +873,7 @@
     {
       "id": "SOUND-PMF-LEDGER-001",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_sound.cpp",
+      "location": "src/minigame/boom_box.cpp",
       "summary": "The456-byte native PMF continuation requires three owned signature/ledger corrections.",
       "disposition": "deferred",
       "reason": "The preserved984-byte draft matches after three empty Finish handlers gain the unused int argument. Existing Ev-to-Ei identities require three append-only actor_renames hops; that whole ledger is reserved by issue2410-sound-playsub1015. Direct unchanged zero-argument member pointers fail implicit conversion at all three b56 sites. No cast, fake import or stale alias bypass was introduced.",
@@ -883,7 +883,7 @@
     {
       "id": "SOUND-SEPARATED-DATA-001",
       "kind": "reconstruction",
-      "location": "src/minigames/d_s_mg_sound.cpp",
+      "location": "src/minigame/boom_box.cpp",
       "summary": "The32-byte profile/OAM group needs coordinated module-section routing beyond this class.",
       "disposition": "deferred",
       "reason": "The native528-byte draft preserves every prior definition. DSD refuses named slices absent from the module header; splitting the header makes another existing TU data claim out of bounds. Reclassifying neighboring TU sections requires their ownership and fresh proofs. The full draft and exact refusals remain preserved; the present496-byte ordinary-data enrollment changes no other TU.",
@@ -928,7 +928,7 @@
         "linked_sha256": "f5ff59ce0fb210da5931252ab6161d045662fd716b0c45e15c3d92f545913d1c"
       },
       {
-        "symbol": "__sinit_d_s_mg_sound.cpp",
+        "symbol": "__sinit_boom_box.cpp",
         "storage_address": "0x2132970",
         "size": 1528,
         "public_bias": 0,
@@ -936,7 +936,7 @@
         "linked_sha256": "fa62070766b5034b3e0b0f0de1cacc7538d042bfae5eb70f3c2c4bfad5e3eae6"
       },
       {
-        "symbol": ".p__sinit_d_s_mg_sound.cpp",
+        "symbol": ".p__sinit_boom_box.cpp",
         "storage_address": "0x21335d4",
         "size": 4,
         "public_bias": 0,

@@ -1,8 +1,8 @@
 {
   "id": "arm9/spl_list",
   "module": "arm9",
-  "source": "src/engine/particle/spl_list.c",
-  "promoted_source": "src/engine/particle/spl_list.c",
+  "source": "src/lib/nnsys/spl/spl_lists.c",
+  "promoted_source": "src/lib/nnsys/spl/spl_lists.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

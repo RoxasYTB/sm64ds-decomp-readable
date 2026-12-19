@@ -4,12 +4,12 @@
     .ctor       start:0x021130f8 end:0x02113120 kind:rodata align:4
     .data       start:0x02113140 end:0x02114500 kind:data align:32
     .bss        start:0x02114500 end:0x021146a0 kind:bss align:32
-src/game/stages/d_s_map_ov022.cpp:
+src/game/stage/course/lethal_lava_land.cpp:
     complete
     .rodata start:0x02112950 end:0x02112c98
     .data start:0x02113140 end:0x02113cc8
 
-src/game/actors/d_a_obj_fl_ring.cpp:
+src/game/actors/object/volcano_ring.cpp:
     complete
     .text start:0x021111a0 end:0x021115a8
     .init start:0x02112ca8 end:0x02112d14
@@ -17,7 +17,7 @@ src/game/actors/d_a_obj_fl_ring.cpp:
     .bss start:0x02114500 end:0x02114528
     .data start:0x02113cc8 end:0x02113d98
 
-src/game/actors/d_a_obj_fl_koma_d.cpp:
+src/game/actors/platform/lava_rotating_platform.cpp:
     complete
     .text start:0x021115a8 end:0x021116c4
     .init start:0x02112d14 end:0x02112d80
@@ -25,7 +25,7 @@ src/game/actors/d_a_obj_fl_koma_d.cpp:
     .data start:0x02113da4 end:0x02113e68
     .bss start:0x02114528 end:0x02114550
 
-src/game/actors/d_a_obj_fl_block.cpp:
+src/game/actors/platform/lava_raft.cpp:
     complete
     .text start:0x021116c4 end:0x02111980
     .init start:0x02112d80 end:0x02112dec
@@ -33,7 +33,7 @@ src/game/actors/d_a_obj_fl_block.cpp:
     .bss start:0x02114550 end:0x02114578
     .data start:0x02113e68 end:0x02113f2c
 
-src/game/actors/d_a_obj_fl_london.cpp:
+src/game/actors/platform/lava_bridge.cpp:
     complete
     .text start:0x02111980 end:0x02111cac
     .data start:0x02113f2c end:0x02113ff0
@@ -41,7 +41,7 @@ src/game/actors/d_a_obj_fl_london.cpp:
     .ctor start:0x02113104 end:0x02113108
     .bss start:0x02114578 end:0x021145a0
 
-src/game/actors/d_a_obj_fl_seesaw.cpp:
+src/game/actors/platform/lava_seesaw.cpp:
     complete
     .text start:0x02111cac end:0x02111f6c
     .init start:0x02112e58 end:0x02112ec0
@@ -49,7 +49,7 @@ src/game/actors/d_a_obj_fl_seesaw.cpp:
     .bss start:0x021145a0 end:0x021145c8
     .data start:0x02113ff0 end:0x021140b4
 
-src/game/actors/d_a_obj_fl_ukiyuka.cpp:
+src/game/actors/platform/lava_floating_floor.cpp:
     complete
     .text start:0x02111f6c end:0x02112130
     .init start:0x02112ec0 end:0x02112f78
@@ -57,14 +57,14 @@ src/game/actors/d_a_obj_fl_ukiyuka.cpp:
     .data start:0x021140b4 end:0x021141ac
     .bss start:0x021145c8 end:0x02114618
 
-src/game/actors/d_a_obj_fl_uki_ki.cpp:
+src/game/actors/platform/lava_plank.cpp:
     complete
     .text start:0x02112130 end:0x02112380
     .init start:0x02112f78 end:0x02112fe4
     .ctor start:0x02113110 end:0x02113114
     .bss start:0x02114618 end:0x02114640
 
-src/game/actors/d_a_obj_fl_fall_block.cpp:
+src/game/actors/platform/lava_falling_block.cpp:
     complete
     .text start:0x02112380 end:0x02112498
     .init start:0x02112fe4 end:0x02113050
@@ -72,7 +72,7 @@ src/game/actors/d_a_obj_fl_fall_block.cpp:
     .data start:0x0211427c end:0x02114344
     .bss start:0x02114640 end:0x02114668
 
-src/game/actors/d_a_obj_fl_maruta.cpp:
+src/game/actors/platform/lava_rolling_log.cpp:
     complete
     .rodata start:0x02112c98 end:0x02112ca8
     .text start:0x02112498 end:0x021125e0
@@ -81,7 +81,7 @@ src/game/actors/d_a_obj_fl_maruta.cpp:
     .bss start:0x02114668 end:0x02114690
     .data start:0x02114344 end:0x02114424
 
-src/game/actors/d_a_obj_volcano_cannon.cpp:
+src/game/actors/object/volcano_fire.cpp:
     complete
     .text start:0x021125e0 end:0x02112950
     .init start:0x021130bc end:0x021130f8

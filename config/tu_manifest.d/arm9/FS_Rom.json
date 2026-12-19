@@ -1,8 +1,8 @@
 {
   "id": "arm9/FS_Rom",
   "module": "arm9",
-  "source": "src/engine/fs/FS_Rom.c",
-  "promoted_source": "src/engine/fs/FS_Rom.c",
+  "source": "src/lib/nitro/fs/fs_rom_archive.c",
+  "promoted_source": "src/lib/nitro/fs/fs_rom_archive.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -125,7 +125,7 @@
   "notes": [
     "Hand-assembled, following arm9/FS_Archive: tu_map cannot segment arm9/main.",
     "FS_TryLoadTable, FSi_RomArchiveProc, FSi_WriteDummyCallback, FSi_ReadRomCallback and FSi_OnRomReadDone were renamed from their func_ names in this change. symbols/actor_renames.tsv records the evidence. FSi_InitRom kept its name.",
-    "Text-only. The data symbols stay in the data link under fs_rom.c's names (fsi_default_dma_no, fsi_card_lock_id, fsi_ovt9, fsi_ovt7, fsi_arc_rom), declared in include/private/fs_rom.h. The \"rom\" string keeps its address name, sFsRomArchiveName.",
+    "Text-only. The data symbols stay in the data link under fs_rom.c's names (fsi_default_dma_no, fsi_card_lock_id, fsi_ovt9, fsi_ovt7, fsi_arc_rom), declared in include/nitro/fs/fs_rom_archive.h. The \"rom\" string keeps its address name, sFsRomArchiveName.",
     "Owns .bss 0x020a805c..0x020a80c4 from source now: the five globals are the private/fs_rom.h externs defined at file scope. The following word, sDgtOverlayTableMode, belongs to the DGT hash implementation and is no longer swallowed here."
   ],
   "verification": {

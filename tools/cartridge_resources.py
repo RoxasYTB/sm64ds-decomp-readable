@@ -152,7 +152,7 @@ def render(rel):
         bodies.append(text)
     header = [
         "/* Filled from the cartridge image by tools/cartridge_resources.py. */",
-        "#include \"types.h\"",
+        "#include \"base_types.h\"",
         "",
     ]
     for name in dict.fromkeys(externs):

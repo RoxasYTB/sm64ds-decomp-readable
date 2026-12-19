@@ -1,8 +1,8 @@
 {
   "id": "ov015/daObjBk_Dossunbar_c",
   "module": "ov015",
-  "source": "src/game/actors/d_a_obj_bk_dossunbar.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_bk_dossunbar.cpp",
+  "source": "src/game/actors/platform/fortress_moving_bar.cpp",
+  "promoted_source": "src/game/actors/platform/fortress_moving_bar.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -298,11 +298,11 @@
     }
   ],
   "notes": [
-    "Hand-curated from a tools/tubuild.py create starting point. The generator's five review items were all resolved here: func_ov015_02111ce0's own extern \"C\" block is kept as written; the func_ov015_02111fb8, dBgActor_c::UpdateModelPosAndRotY and dBgActor_c::UpdateClsnPosAndRot declarations were reconciled to one spelling each (the void return, which is what include/dBgActor_c.h declares); and the pointer-to-member typedef was restored to the Behavior file's spelling, which is the one the state dispatch needs.",
+    "Hand-curated from a tools/tubuild.py create starting point. The generator's five review items were all resolved here: func_ov015_02111ce0's own extern \"C\" block is kept as written; the func_ov015_02111fb8, dBgActor_c::UpdateModelPosAndRotY and dBgActor_c::UpdateClsnPosAndRot declarations were reconciled to one spelling each (the void return, which is what include/game/actor/terrain_actor.h declares); and the pointer-to-member typedef was restored to the Behavior file's spelling, which is the one the state dispatch needs.",
     "NAME. The cartridge's own _ZTS at ov015:0x0211451c spells 19daObjBk_Dossunbar_c, and the _ZTI/_ZTV chain at 0x02114510/0x0211458c binds it to this vtable. The tree's previous name MovingBar was COINED -- it occurs nowhere in the 9.0 MiB extracted cartridge, case-sensitive or case-folded, while Dossunbar occurs in both the RTTI string and the arm9 profile ids BK_DOSSUNBAR_L / BK_DOSSUNBAR_S. The rename was applied with tools/class_rename.py and the _ZTV row in config/arm9/overlays/ov015/symbols.txt was renamed in place at its unchanged address 0x0211458c; no alias row was added anywhere.",
     "NATIVE STATIC INITIALIZATION. This intact TU owns the four eight-byte file handles, four compiler registration nodes and two seven-entry dispatch tables in .bss, plus their original .init and .ctor. Fourteen PMF descriptors stay ROM-owned ordinary C++ imports. The compiler generates the initializer from object construction and table definitions; no handwritten initializer remains. Profile and RTTI/vtable data ownership is unchanged.",
     "THE FOURTEEN STATE FUNCTIONS KEEP THEIR ADDRESS-DERIVED NAMES ON PURPOSE. Nothing in the cartridge names them, so renaming them would be a name-recovery act rather than a codegen one, and each of the thirteen state bodies is the target of a pointer-to-member record in UNOWNED .data that dsd resolves by symbol NAME: a rename that does not reach config/arm9/overlays/ov015/symbols.txt in the same commit links that record as zero and no byte gate at any stage reports it. Converting them to real members is the next concrete improvement for this class, not part of this promotion.",
-    "DESTRUCTOR. include/daObjBk_Dossunbar_c.h gives the destructor an INLINE empty body and declares it ahead of the out-of-line virtuals, which is what makes mwcc emit D1 at 0x02111ba0 then D0 at 0x02111be4 and no D2 -- exactly what the cartridge carries. That inline body is also why this TU emits the eleven vague-linkage RTTI records licensed in compiler_only_output. Writing the destructor out of line instead flips the pair to D0-before-D1 and adds a homeless D2. The two legacy destructor shards had to leave the build in this same change, because an inline body in the header redefines what an enrolled out-of-line shard defines and that is a COMPILE error, not a link one.",
+    "DESTRUCTOR. include/game/actors/platform/fortress_moving_bar.h gives the destructor an INLINE empty body and declares it ahead of the out-of-line virtuals, which is what makes mwcc emit D1 at 0x02111ba0 then D0 at 0x02111be4 and no D2 -- exactly what the cartridge carries. That inline body is also why this TU emits the eleven vague-linkage RTTI records licensed in compiler_only_output. Writing the destructor out of line instead flips the pair to D0-before-D1 and adds a homeless D2. The two legacy destructor shards had to leave the build in this same change, because an inline body in the header redefines what an enrolled out-of-line shard defines and that is a COMPILE error, not a link one.",
     "tools/tubuild.py verify reports 23/25 and criterion relocation_destinations_verified FAIL. Both DIFF lines are the single message `_ZTV19daObjBk_Dossunbar_c: unexpected reloc type=2 addend=0` on the two factories, and criterion every_declared_function_bytes_match is PASS -- no byte differs. That message comes from tools/objisolate.py's one-function isolation route, whose externalise branch accepts only addend >= 8 while its consolidated route accepts addend 0 as the ROM-symbol convention. Measured at this revision, the already-promoted ov015 siblings daObjBkBillboard_c (6/7) and daObjBk_Rotebar_c (6/7) report the identical message on their own factories, so it is a property of that route and not of this class. What settles it is the production route: tools/tubuild.py linkcheck links all 25 functions into the real ov015 range with 0 differing bytes, 106/106 modules exact, 0 new dsd check symbols errors against the baseline control, and a linked ROM byte-identical to the stock control.",
     "The local DossunbarModelFile/DossunbarCollisionFile names are inferred eight-byte ABI views of the existing resource families. Exact constructor/destructor aliases target the original arm9 methods. Existing .text bodies and resource-table column relocation identities remain unchanged; the address-named state bodies and their ROM-owned descriptor constants remain explicit partial reconstruction.",
     "Collision property member calls replace local helper declarations. Reconciled 4 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (50 sections, 151 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -616,21 +616,21 @@
       "disposition": "deadstrip-data",
       "canonical_module": "ov015",
       "canonical_address": "0x02114510",
-      "reason": "This class's own typeinfo record, vague-linkage and emitted here because the inline destructor in include/daObjBk_Dossunbar_c.h makes this TU the vtable's home. The cartridge's own copy lives at ov015:0x02114510 -- inside this module's .data but OUTSIDE the 0x02111ba0..0x02112290 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
+      "reason": "This class's own typeinfo record, vague-linkage and emitted here because the inline destructor in include/game/actors/platform/fortress_moving_bar.h makes this TU the vtable's home. The cartridge's own copy lives at ov015:0x02114510 -- inside this module's .data but OUTSIDE the 0x02111ba0..0x02112290 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
     },
     {
       "symbol": "_ZTS19daObjBk_Dossunbar_c",
       "disposition": "deadstrip-data",
       "canonical_module": "ov015",
       "canonical_address": "0x0211451c",
-      "reason": "This class's own type-name string, vague-linkage and emitted here because the inline destructor in include/daObjBk_Dossunbar_c.h makes this TU the vtable's home. The cartridge's own copy lives at ov015:0x0211451c -- inside this module's .data but OUTSIDE the 0x02111ba0..0x02112290 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
+      "reason": "This class's own type-name string, vague-linkage and emitted here because the inline destructor in include/game/actors/platform/fortress_moving_bar.h makes this TU the vtable's home. The cartridge's own copy lives at ov015:0x0211451c -- inside this module's .data but OUTSIDE the 0x02111ba0..0x02112290 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
     },
     {
       "symbol": "_ZTV19daObjBk_Dossunbar_c",
       "disposition": "deadstrip-data",
       "canonical_module": "ov015",
       "canonical_address": "0x0211458c",
-      "reason": "This class's own vtable, vague-linkage and emitted here because the inline destructor in include/daObjBk_Dossunbar_c.h makes this TU the vtable's home. The cartridge's own copy lives at ov015:0x0211458c -- inside this module's .data but OUTSIDE the 0x02111ba0..0x02112290 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
+      "reason": "This class's own vtable, vague-linkage and emitted here because the inline destructor in include/game/actors/platform/fortress_moving_bar.h makes this TU the vtable's home. The cartridge's own copy lives at ov015:0x0211458c -- inside this module's .data but OUTSIDE the 0x02111ba0..0x02112290 .text run this entry claims -- so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
     },
     {
       "symbol": "_ZN7Vector3D1Ev",
@@ -643,7 +643,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_bk_dossunbar.cpp",
+      "symbol": "__sinit_fortress_moving_bar.cpp",
       "address": "0x02113048",
       "size": "0x21c",
       "binding": "STB_GLOBAL",
@@ -652,7 +652,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_bk_dossunbar.cpp",
+      "symbol": ".p__sinit_fortress_moving_bar.cpp",
       "address": "0x02113418",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -683,13 +683,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_bk_dossunbar.cpp",
+      "symbol": "__sinit_fortress_moving_bar.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned compiler-local symbol to the DSD global surface without changing bytes or relocation records."
     },
     {
-      "symbol": ".p__sinit_d_a_obj_bk_dossunbar.cpp",
+      "symbol": ".p__sinit_fortress_moving_bar.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose the exact owned compiler-local symbol to the DSD global surface without changing bytes or relocation records."
@@ -725,7 +725,7 @@
       "source": "0x02113418",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_bk_dossunbar.cpp",
+      "symbol": "__sinit_fortress_moving_bar.cpp",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02113048"

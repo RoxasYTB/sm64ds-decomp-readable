@@ -1,8 +1,8 @@
 {
   "id": "ov029/daObjWc_Obj04_c",
   "module": "ov029",
-  "source": "src/game/actors/d_a_obj_wc_obj04.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_wc_obj04.cpp",
+  "source": "src/game/actors/platform/wet_dry_switch_plank.cpp",
+  "promoted_source": "src/game/actors/platform/wet_dry_switch_plank.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
@@ -100,7 +100,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_wc_obj04.cpp",
+      "symbol": "__sinit_wet_dry_switch_plank.cpp",
       "address": "0x02112dfc",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -109,7 +109,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_wc_obj04.cpp",
+      "symbol": ".p__sinit_wet_dry_switch_plank.cpp",
       "address": "0x02112e84",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -154,13 +154,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_wc_obj04.cpp",
+      "symbol": "__sinit_wet_dry_switch_plank.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_wc_obj04.cpp",
+      "symbol": ".p__sinit_wet_dry_switch_plank.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -296,7 +296,7 @@
       "source": "0x02112e84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_wc_obj04.cpp",
+      "symbol": "__sinit_wet_dry_switch_plank.cpp",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x02112dfc"
@@ -307,7 +307,7 @@
     "tubuild create warning: hand-assembled: raw concatenation in reverse ROM order; tubuild create refused this TU (extern \"C\"-wrapped legacy bodies)",
     "9/9 MATCH, all three checks clean. SharedFilePtr-vs-int[] views unified on the typed side with address-of at the Release sites; no other conflicts.",
     "Leftover cleanup: factory is return new daObjWc_Obj04_c(); leaf operator new(unsigned long) forwards fBase_c::operator new. The inline last destructor emits the retail D1/D0 pair in cartridge order (D1 at 0x02112630, then D0 at 0x0211267c) with no leaf D2 body. return new emits homeless _ZN10dBgActor_cD2Ev, deadstripped like daObjWc_Obj02_c.",
-    "File-scope resource handles gWcObj04ModelFile (model, file ID 1745) and gWcObj04CollisionFile (collision, file ID 1746) are defined in this TU as local WcObj04ModelFilePtr/WcObj04CollisionFilePtr subclasses of SharedFilePtr so mwcc emits __sinit_d_a_obj_wc_obj04.cpp with the constructor calls and destructor registrations, the .ctor word, and the anonymous nodes @402 (model)/@403 (collision). The handwritten src/unnamed/ov029/__sinit_ov029_02112dfc.c is retired.",
+    "File-scope resource handles gWcObj04ModelFile (model, file ID 1745) and gWcObj04CollisionFile (collision, file ID 1746) are defined in this TU as local WcObj04ModelFilePtr/WcObj04CollisionFilePtr subclasses of SharedFilePtr so mwcc emits __sinit_wet_dry_switch_plank.cpp with the constructor calls and destructor registrations, the .ctor word, and the anonymous nodes @402 (model)/@403 (collision). The handwritten src/unnamed/ov029/__sinit_ov029_02112dfc.c is retired.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 that every intact entry on main shares (S38).",
     "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (27 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
@@ -563,21 +563,21 @@
     {
       "symbol": "_ZTI15daObjWc_Obj04_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because this class has NO key function: the first virtual it declares is ~daObjWc_Obj04_c, which include/daObjWc_Obj04_c.h defines inline, so every TU that uses the class emits its own copy of the RTTI trio rather than one TU homing it. The cartridge keeps its canonical copy at ov029:0x0211415c, outside this entry's only licensed range (.text 0x02112630-0x0211299c), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Emitted as vague linkage because this class has NO key function: the first virtual it declares is ~daObjWc_Obj04_c, which include/game/actors/platform/wet_dry_switch_plank.h defines inline, so every TU that uses the class emits its own copy of the RTTI trio rather than one TU homing it. The cartridge keeps its canonical copy at ov029:0x0211415c, outside this entry's only licensed range (.text 0x02112630-0x0211299c), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov029",
       "canonical_address": "0x0211415c"
     },
     {
       "symbol": "_ZTS15daObjWc_Obj04_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because this class has NO key function: the first virtual it declares is ~daObjWc_Obj04_c, which include/daObjWc_Obj04_c.h defines inline, so every TU that uses the class emits its own copy of the RTTI trio rather than one TU homing it. The cartridge keeps its canonical copy at ov029:0x02114168, outside this entry's only licensed range (.text 0x02112630-0x0211299c), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Emitted as vague linkage because this class has NO key function: the first virtual it declares is ~daObjWc_Obj04_c, which include/game/actors/platform/wet_dry_switch_plank.h defines inline, so every TU that uses the class emits its own copy of the RTTI trio rather than one TU homing it. The cartridge keeps its canonical copy at ov029:0x02114168, outside this entry's only licensed range (.text 0x02112630-0x0211299c), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov029",
       "canonical_address": "0x02114168"
     },
     {
       "symbol": "_ZTV15daObjWc_Obj04_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because this class has NO key function: the first virtual it declares is ~daObjWc_Obj04_c, which include/daObjWc_Obj04_c.h defines inline, so every TU that uses the class emits its own copy of the RTTI trio rather than one TU homing it. The cartridge keeps its canonical copy at ov029:0x021141a0, outside this entry's only licensed range (.text 0x02112630-0x0211299c), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Emitted as vague linkage because this class has NO key function: the first virtual it declares is ~daObjWc_Obj04_c, which include/game/actors/platform/wet_dry_switch_plank.h defines inline, so every TU that uses the class emits its own copy of the RTTI trio rather than one TU homing it. The cartridge keeps its canonical copy at ov029:0x021141a0, outside this entry's only licensed range (.text 0x02112630-0x0211299c), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov029",
       "canonical_address": "0x021141a0"
     }

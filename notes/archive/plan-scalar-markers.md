@@ -50,7 +50,7 @@ exists to prevent. The hierarchy pass has no entry at all for 7 of the 34 retype
 classes, so for those the question was never asked, let alone answered.
 
 `dFdWipe_c` is the counterexample and it is not a marginal one. ROM RTTI places
-`dFader_c <- dFdBrightness_c <- dFdColor_c <- dFdWipe_c`, and `include/dFader_c.h:34-35` --
+`dFader_c <- dFdBrightness_c <- dFdColor_c <- dFdWipe_c`, and `include/engine/display/screen_fader.h:34-35` --
 de-bannered, hand-reconstructed, the strongest reference in the tree -- declares
 `Fix12i currInterp /* 0x04 */` and `Fix12i speed /* 0x08 */`. Those are precisely the
 two dFdWipe_c offsets retyped as "no ancestor". The generator's own input at
@@ -66,7 +66,7 @@ Both are now declared `Fix12i` (a typedef of `s32`, so byte-identical). So is
 ~~No includer uses any of these fields in a way that distinguishes signed from
 unsigned -- no sub-word load, no comparison, no right shift, no division.~~
 
-There is a sub-word access: `src/game/actors/d_a_obj_wc_obj04.cpp:184` does an
+There is a sub-word access: `src/game/actors/platform/wet_dry_switch_plank.cpp:184` does an
 `unsigned short*` read-modify-write on retyped `unk_3a0`, now `mStateTimer`.
 (It was `src/_ZN20SwitchActivatedPlank8BehaviorEv.cpp:35` when this note was
 written, before the class was renamed to its RTTI spelling and promoted to a

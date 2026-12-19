@@ -25,12 +25,12 @@ until fixed.
 ## 0. The ten, and where each one stands
 
 `dScene_c` has exactly ten direct RTTI-confirmed children (`tools/rtti_extract.py`,
-cross-checked against `include/dScene_c.h`'s own census comment):
+cross-checked against `include/game/scene/scene_base.h`'s own census comment):
 
 | class | vtable addr | module | status |
 |---|---|---|---|
-| `dScBoot_c` | 0x02091528 | [arm9](../config/arm9/symbols.txt) | **done** — `include/dScBoot_c.h`, D0/D1 real |
-| `dScStage_c` | 0x020921c0 | [arm9](../config/arm9/symbols.txt) | **done** — `include/dScStage_c.h`, D0/D1/methods real |
+| `dScBoot_c` | 0x02091528 | [arm9](../config/arm9/symbols.txt) | **done** — `include/boot/boot_scene.h`, D0/D1 real |
+| `dScStage_c` | 0x020921c0 | [arm9](../config/arm9/symbols.txt) | **done** — `include/game/stage/stage_scene.h`, D0/D1/methods real |
 | `dScMB_c` | 0x020943c4 | [arm9](../config/arm9/symbols.txt) | unnamed, 0 attributed functions |
 | `dScTitle_c` | 0x020b1650 | [ov003](../config/arm9/overlays/ov003/symbols.txt) | unnamed, 0 attributed functions |
 | `dScStarSel_c` | 0x020b1704 | [ov003](../config/arm9/overlays/ov003/symbols.txt) | unnamed, 0 attributed functions |
@@ -73,13 +73,13 @@ for anything but orientation.
 
 Slot numbers match Scene's own table (0=InitResources, 1=BeforeInitResources,
 3=CleanupResources, 6=Behavior, 9=Render, 12=OnPendingDestroy, 16=D1, 17=D0) —
-same convention `include/dScene_c.h`/`include/dScStage_c.h` document.
+same convention `include/game/scene/scene_base.h`/`include/game/stage/stage_scene.h` document.
 
 ## 2. dScMgBase_c is not a plain sibling -- it's a second hierarchy root
 
 Its vtable is **36 slots**, not 18: it overrides 8 of Scene's own plus D1/D0,
 then adds **18 brand-new slots (18-35)** beyond what Scene/ActorBase declare --
-the same shape `include/dActor_c.h` documents for Actor's own 13 new slots
+the same shape `include/game/actor/game_actor.h` documents for Actor's own 13 new slots
 (`OnYoshiTryEat`, `OnTurnIntoEgg`, etc.). All 28 override/new-slot targets are
 already matched source. ~24 of them carry `// recovered name: dScMgBase_c_X`
 comments from an earlier, untooled vtable-identity pass -- **trust the D1 (slot
@@ -125,7 +125,7 @@ just work.
 
 **Naming the class itself (PR #1396 for dScMgBase_c, PR #1398 for
 dScMgD3DBase_c/MgBounceAndPounce) is done for two of the family; naming
-the other 30 descendants is still the open slice.** `include/dScMgBase_c.h`
+the other 30 descendants is still the open slice.** `include/minigame/minigame_scene_base.h`
 still leaves 18 of its own 28 override/new-slots undeclared (slots 18-35,
 ~18 new virtuals beyond Scene/ActorBase) -- their targets are matched
 source but their signatures aren't reconstructed; three of the migrated
@@ -237,7 +237,7 @@ comments on the same files are accurate.
 
 `dScMgBase_c`'s own instance of this is now moot, incidentally rather than by
 design: PR #1396 rewrote its D0 file from scratch as a forcing-TU stub (see
-`include/dScene_c.h`'s own D0/D1 files for the pattern), which carries no
+`include/game/scene/scene_base.h`'s own D0/D1 files for the pattern), which carries no
 "recovered name" comment at all. The other seven still have the mislabel.
 
 This is almost certainly not scoped to just these eight -- the "recovered
@@ -293,8 +293,8 @@ So the D0-labelled-as-OnYoshiTryEat defect no longer has a single instance in
 each one settled by reading the body. Two still carry that reasoning in their own
 headers: the deleting destructor of `daIDonketu_c`, whose seven per-function
 sources have since been folded into the source-owned `actors/d_a_i_donketu.cpp`
-(the destructor pair is inline in `include/daIDonketu_c.h` now, and the TU's
-closing comment says why), and `src/game/actors/d_a_obj_fl_seesaw.cpp`. All 31
+(the destructor pair is inline in `include/game/actors/enemy/chill_bully.h` now, and the TU's
+closing comment says why), and `src/game/actors/platform/lava_seesaw.cpp`. All 31
 remaining `OnYoshiTryEat` claims sit on genuine slot-18 bodies. The standing
 advice is still right and still cheap: don't trust a slot-17 "recovered name"
 without checking the body.

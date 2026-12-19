@@ -32,7 +32,7 @@
       "typeinfo_pointer": "0x0211d174"
     },
     "extent_evidence": "The ROM contains 32 consecutive function pointers from the address point at 0x0211d1ec through 0x0211d268. The following word at 0x0211d26c is 0x64370c01, not a function pointer; the next __si_class_type_info record starts at 0x0211d270. Thus 0x0211d26c is the exclusive end and the emitted preamble-plus-slots storage is exactly 0x88 bytes.",
-    "slot_name_note": "Names are inherited interface labels from include/dActor_c.h/include/dBgActor_c.h or ABI destructor labels. The ROM proves slot identity and target addresses, but does not independently preserve those English spellings.",
+    "slot_name_note": "Names are inherited interface labels from include/game/actor/game_actor.h/include/dBgActor_c.h or ABI destructor labels. The ROM proves slot identity and target addresses, but does not independently preserve those English spellings.",
     "slot_dump": [
       {"slot": 0, "target": "0x0211a870", "module": "ov065", "symbol": "_ZN16daObjCtMecha04_c13InitResourcesEv", "ownership": "own"},
       {"slot": 1, "target": "0x02011268", "module": "arm9", "symbol": "_ZN8dActor_c19BeforeInitResourcesEv", "ownership": "inherited"},
@@ -278,6 +278,6 @@
       "tools/m2c_draft.py",
       "direct little-endian word/string reads from overlay_0065.bin"
     ],
-    "source_policy": "No reconstructed src file was used as evidence. include/dActor_c.h and include/dBgActor_c.h were consulted only for inherited slot labels after raw slot addresses and ownership were established."
+    "source_policy": "No reconstructed src file was used as evidence. include/game/actor/game_actor.h and include/game/actor/terrain_actor.h were consulted only for inherited slot labels after raw slot addresses and ownership were established."
   }
 }

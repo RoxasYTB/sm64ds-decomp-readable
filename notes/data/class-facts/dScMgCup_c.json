@@ -148,7 +148,7 @@
       "compared_against": ["config/tu_manifest.d/ov006/dScMgTeresa_c.json", "config/tu_manifest.d/ov006/dScMgBomroom_c.json"],
       "differences": [
         {"field": "status", "cup": "shadow", "siblings": "promoted"},
-        {"field": "source", "cup": "src_tu/minigames/d_s_mg_cup.cpp", "siblings": "src/minigames/d_s_mg_teresa.cpp and src/minigames/d_s_mg_bomroom.cpp", "note": "OUTPUT CONVENTION. Both fresh siblings have source == promoted_source == src/actors/<Class>.cpp. dScMgCup_c still carries the OLD convention in BOTH fields: source in src_tu/, promoted_source pointing at src/minigames/d_s_mg_cup.cpp. Twelve older ov006 promotions use src/minigames/d_s_mg_*.cpp, so the old spelling is not wrong-and-unprecedented, it is simply stale. The writer must retarget promoted_source to src/minigames/d_s_mg_cup.cpp to match the live convention."},
+        {"field": "source", "cup": "src_tu/minigames/d_s_mg_cup.cpp", "siblings": "src/minigame/hide_and_boo_seek.cpp and src/minigame/sort_or_splode.cpp", "note": "OUTPUT CONVENTION. Both fresh siblings have source == promoted_source == src/actors/<Class>.cpp. dScMgCup_c still carries the OLD convention in BOTH fields: source in src_tu/, promoted_source pointing at src/minigame/cup_shuffle.cpp. Twelve older ov006 promotions use src/minigames/d_s_mg_*.cpp, so the old spelling is not wrong-and-unprecedented, it is simply stale. The writer must retarget promoted_source to src/minigame/cup_shuffle.cpp to match the live convention."},
         {"field": "verification.criteria.every_declared_function_bytes_match", "cup": "FAIL", "siblings": "PASS", "note": "THIS is the promotion blocker. Every other criterion is PASS on all three."},
         {"field": "verification.linkcheck", "cup": "absent", "siblings": "present", "note": "Teresa reads result 'scratch-link-verified', Bomroom reads 'link-verified'. linkcheck is stage 4's output and cannot exist before the bytes match, so its absence is a CONSEQUENCE of the byte failure, not a second independent blocker."},
         {"field": "externalized_output", "cup": "key absent", "siblings": "dScMgTeresa_c has `externalized_output: []`; dScMgBomroom_c does not have the key either", "note": "An EMPTY externalized_output is the promotable state. Cup has no key rather than an empty list, which is equivalent-by-absence, and its 13 RTTI/vtable rows sit in `compiler_only_output` with disposition 'deadstrip-data' - the licensed route - not in an externalized_output list. So this class is NOT on the non-promotable externalized route."},
@@ -227,7 +227,7 @@
 
   "ov006_data_constraint": {
     "standing_claim": "ov006's entire .data segment is ONE section owned by no file, so a promoted ov006 TU cannot own its vtable.",
-    "my_measurement": "PARTIALLY REFUTED, and the writer should know the exact shape. config/arm9/overlays/ov006/delinks.txt does declare one module-level `.data start:0x02133600 end:0x021402e0 kind:data align:32`. But TWO files already claim sub-ranges of it: `src/minigames/d_s_mg_trampoline.cpp` claims `.data start:0x0213faa0 end:0x0213fbc4` and `src/minigames/d_s_mg_trampoline2.cpp` claims `.data start:0x0213fbc4 end:0x0213fd0c`. So it is NOT true that no ov006 file owns .data.",
+    "my_measurement": "PARTIALLY REFUTED, and the writer should know the exact shape. config/arm9/overlays/ov006/delinks.txt does declare one module-level `.data start:0x02133600 end:0x021402e0 kind:data align:32`. But TWO files already claim sub-ranges of it: `src/minigame/trampoline_time.cpp` claims `.data start:0x0213faa0 end:0x0213fbc4` and `src/minigame/trampoline_terror.cpp` claims `.data start:0x0213fbc4 end:0x0213fd0c`. So it is NOT true that no ov006 file owns .data.",
     "what_is_still_true": "Both existing claims sit at the TAIL of .data (0x0213faa0..0x0213fd0c, against a section end of 0x021402e0). dScMgCup_c's _ZTI/_ZTS/_ZTV at 0x0213c048..0x0213c1e4 sit in the middle of the still-unowned span, as does the PMF/profile cluster at 0x0213bfe8..0x0213c048 that this TU's eight State methods are referenced from. Carving those out would be a new mid-section claim, which is a materially larger change than appending at the tail.",
     "instruction_to_the_writer": "Record this as a CONSTRAINT, do not try to solve it. Keep `data: []` and `bss: []` in the manifest and let the three self RTTI symbols continue to deadstrip. The precedent that two trampoline files own tail .data is NOT a licence to claim the vtable's range."
   },
@@ -334,14 +334,14 @@
   "output_convention": {
     "live": "src/actors/<Class>.cpp",
     "evidence": "The two freshest ov006 promotions, dScMgTeresa_c and dScMgBomroom_c, both have source == promoted_source == src/actors/<Class>.cpp. Twelve older ov006 promotions use src/minigames/d_s_mg_*.cpp.",
-    "instruction": "The writer should target src/minigames/d_s_mg_cup.cpp and update BOTH `source` and `promoted_source` in the manifest. The current manifest's `promoted_source: src/minigames/d_s_mg_cup.cpp` is the stale convention.",
+    "instruction": "The writer should target src/minigame/cup_shuffle.cpp and update BOTH `source` and `promoted_source` in the manifest. The current manifest's `promoted_source: src/minigame/cup_shuffle.cpp` is the stale convention.",
     "derived_on": "773526f43"
   },
 
   "what_the_writer_should_do": [
     "This is NOT a gathering job. The gathering is done - 32 functions are already merged into src_tu/minigames/d_s_mg_cup.cpp and 31 byte-match. This is a one-function matching job.",
     "Work the StateShuffle diff at the source level, starting from the `char *state = c + 0x5400;` local at line 788 and the already-proven `(long long)(int)` launder idiom at line 730. Do not spend another round on opt_common_subs - it is already on and already ineffective here.",
-    "Retarget the output to src/minigames/d_s_mg_cup.cpp in both manifest fields.",
+    "Retarget the output to src/minigame/cup_shuffle.cpp in both manifest fields.",
     "Keep `data: []` / `bss: []`. Do not try to own the vtable.",
     "Do not touch notes/data/c-cpp-classification.tsv line 4460 by hand, even though it is wrong."
   ],

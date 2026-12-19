@@ -1,8 +1,8 @@
 {
   "id": "ov018/daSCre_c",
   "module": "ov018",
-  "source": "src/game/actors/d_a_s_cre.cpp",
-  "promoted_source": "src/game/actors/d_a_s_cre.cpp",
+  "source": "src/game/actors/trigger/star_spawner.cpp",
+  "promoted_source": "src/game/actors/trigger/star_spawner.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -57,7 +57,7 @@
     "round": "tools/tu_promote.py then tools/rombuild.py -j16 -- the promoted TU compiled and isolated in the production build, 106/106 exact, 100.000000%, mismatching 0, zero new symbol errors",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov018-daSCre_c/daSCre_c.o was the pre-promotion shadow object and no longer exists; the object under comparison is now the production one built from src/game/actors/d_a_s_cre.cpp by the enrolled mwccarm step of tools/rombuild.py",
+    "object": "build/tu/ov018-daSCre_c/daSCre_c.o was the pre-promotion shadow object and no longer exists; the object under comparison is now the production one built from src/game/actors/trigger/star_spawner.cpp by the enrolled mwccarm step of tools/rombuild.py",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 4,
     "functions_declared": 4,
@@ -65,7 +65,7 @@
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
       "declared_function_set_equals_defined_function_set": "PASS -- the object defines the 4 declared functions plus 9 RTTI/vtable records. Being the class's key-function TU is what emits that group, and all 9 are declared in this entry's compiler_only_output as `deadstrip-data` rows carrying a canonical module and address, so none of them reaches the licensed .text span 0x021126d4..0x021127bc.",
-      "functions_occur_in_expected_order": "PASS -- ordinals 0 and 1 are the destructor pair, and defining the destructor inline in include/daSCre_c.h is what puts them in the cartridge's own D1-then-D0 order. Written out-of-line mwccarm emits D0 first, which objisolate refuses for the whole TU.",
+      "functions_occur_in_expected_order": "PASS -- ordinals 0 and 1 are the destructor pair, and defining the destructor inline in include/game/actors/trigger/star_spawner.h is what puts them in the cartridge's own D1-then-D0 order. Written out-of-line mwccarm emits D0 first, which objisolate refuses for the whole TU.",
       "relocation_destinations_verified": "PASS"
     }
   },

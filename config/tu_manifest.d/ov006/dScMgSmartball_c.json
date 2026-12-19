@@ -1,8 +1,8 @@
 {
   "id": "ov006/dScMgSmartball_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_smartball.cpp",
-  "promoted_source": "src/minigames/d_s_mg_smartball.cpp",
+  "source": "src/minigame/bingo_ball.cpp",
+  "promoted_source": "src/minigame/bingo_ball.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -932,14 +932,14 @@
       "symbol": "_Z26dScMgSmartball_c_classInitv",
       "address": "0x02119824",
       "size": "0x000000dc",
-      "legacy_source": "src/minigames/d_s_mg_smartball.cpp",
+      "legacy_source": "src/minigame/bingo_ball.cpp",
       "ordinal": 130
     },
     {
       "symbol": "_Z21SmartballObj_ElemCtorv",
       "address": "0x02119900",
       "size": "0x00000004",
-      "legacy_source": "src/minigames/d_s_mg_smartball.cpp",
+      "legacy_source": "src/minigame/bingo_ball.cpp",
       "ordinal": 131
     }
   ],
@@ -1368,14 +1368,14 @@
       "canonical_symbol": "Vector2_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d738",
-      "reason": "SpawnObjects's Vector2 pos[25] and cMgSmartball_slot_c's Vector2 mReelOffset[3] / mReelVel[3] are built through __cxa_vec_ctor with Vector2_EmptyConstructor as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (ov006/dScMgAmida_c and dScMgBSC_c do the same)."
+      "reason": "SpawnObjects's Vector2 pos[25] and cMgSmartball_slot_c's Vector2 mReelOffset[3] / mReelVel[3] are built through __cxa_vec_ctor with Vector2_EmptyConstructor as the element constructor, as retail does. include/engine/math/vector_2d.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (ov006/dScMgAmida_c and dScMgBSC_c do the same)."
     },
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "The same Vector2 arrays are torn down through __cxa_vec_cleanup with _ZN7Vector2D1Ev, as retail does: pos at the end of SpawnObjects, the slot's two reel arrays by ~cMgSmartball_slot_c at each delete. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
+      "reason": "The same Vector2 arrays are torn down through __cxa_vec_cleanup with _ZN7Vector2D1Ev, as retail does: pos at the end of SpawnObjects, the slot's two reel arrays by ~cMgSmartball_slot_c at each delete. include/engine/math/vector_2d.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
     },
     {
       "symbol": "_ZTI21cMgSmartball_object_c",

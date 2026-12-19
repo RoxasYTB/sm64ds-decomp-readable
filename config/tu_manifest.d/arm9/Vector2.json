@@ -1,12 +1,12 @@
 {
   "id": "arm9/Vector2",
   "module": "arm9",
-  "source": "src/Vector2.cpp",
-  "promoted_source": "src/Vector2.cpp",
+  "source": "src/engine/math/vector2_ops.cpp",
+  "promoted_source": "src/engine/math/vector2_ops.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "TEXT: 0x0203d388..0x0203d738 is fourteen functions in ROM order: Vector2's twelve members, the free function func_0203d4d0 and Vector2's empty destructor copy at 0x0203d47c. One compile of src/Vector2.cpp reproduces all fourteen byte for byte, in this order, and emits no other function: the destructor lands between Normalize and SetNormalized because Normalize's local Vector2 is the first user of the inline destructor.",
+    "TEXT: 0x0203d388..0x0203d738 is fourteen functions in ROM order: Vector2's twelve members, the free function func_0203d4d0 and Vector2's empty destructor copy at 0x0203d47c. One compile of src/engine/math/vector2_ops.cpp reproduces all fourteen byte for byte, in this order, and emits no other function: the destructor lands between Normalize and SetNormalized because Normalize's local Vector2 is the first user of the inline destructor.",
     "INIT: __sinit_020750ec (0x020750ec..0x0207511c) stores two zero words at gVector2Zero and registers ~Vector2() (0x0203d47c), the destructor this TU emits. No arm9 reader names the object.",
     "BSS: gVector2Zero is the 8-byte object. The registration node is 0xc at 0x020a0ed0 and the next symbol is gZeroRotation, so the claim is 0x020a0ec8..0x020a0edc.",
     "EDGES: 0x0203d384 (Vector3's empty constructor copy) and 0x0203d738 (Vector2's own empty constructor copy, then the empty bodies at 0x0203d73c and 0x0203d740) are the vague-linkage copies the cartridge's linker kept from another TU: nothing in this run takes Vector2's constructor's address, so this TU emits none. cstd_sqrt begins at 0x0203d744. The lower edge is therefore where Vector3's run ends and the upper edge is where the first copy this TU does not emit begins; neither is independently proved."
@@ -38,14 +38,14 @@
       "symbol": "_ZN7Vector26RotateEs",
       "address": "0x0203d388",
       "size": "0xac",
-      "legacy_source": "src/system/math/Vector3_EmptyConstructor.cpp",
+      "legacy_source": "src/engine/math/vector3_default.cpp",
       "ordinal": 0
     },
     {
       "symbol": "_ZN7Vector29NormalizeEv",
       "address": "0x0203d434",
       "size": "0x48",
-      "legacy_source": "src/system/math/Vector3_EmptyConstructor.cpp",
+      "legacy_source": "src/engine/math/vector3_default.cpp",
       "ordinal": 1
     },
     {
@@ -152,7 +152,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_Vector2.cpp",
+      "symbol": "__sinit_vector2_ops.cpp",
       "address": "0x020750ec",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -161,11 +161,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_Vector2.cpp",
+      "symbol": ".p__sinit_vector2_ops.cpp",
       "address": "0x02086bac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word relocates to __sinit_Vector2.cpp, as retail .p__sinit_020750ec does"
+      "evidence": "constructor-table word relocates to __sinit_vector2_ops.cpp, as retail .p__sinit_020750ec does"
     }
   ],
   "compiler_only_output": [],
@@ -173,7 +173,7 @@
     {
       "from": "@155",
       "to": "@17",
-      "evidence": "mwcc numbers the registration node @149 in src/Vector2.cpp (measured from the compiled object: same section, value, size and de-numbered name). @149 is already defined by ov017, so the node is renamed to @17, which symbols.txt already names at 0x020a0ed0 and no other arm9 TU uses. Re-keyed to @155 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
+      "evidence": "mwcc numbers the registration node @149 in src/engine/math/vector2_ops.cpp (measured from the compiled object: same section, value, size and de-numbered name). @149 is already defined by ov017, so the node is renamed to @17, which symbols.txt already names at 0x020a0ed0 and no other arm9 TU uses. Re-keyed to @155 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     }
   ],
   "undefined_symbol_aliases": [
@@ -187,13 +187,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_Vector2.cpp",
+      "symbol": "__sinit_vector2_ops.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured relocation destination is global"
     },
     {
-      "symbol": ".p__sinit_Vector2.cpp",
+      "symbol": ".p__sinit_vector2_ops.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table word local; symbols.txt cannot record a local"
@@ -257,7 +257,7 @@
       "source": "0x02086bac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_Vector2.cpp",
+      "symbol": "__sinit_vector2_ops.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020750ec"

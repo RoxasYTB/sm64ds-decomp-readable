@@ -1,8 +1,8 @@
 {
   "id": "arm9/cstd3",
   "module": "arm9",
-  "source": "src/cstd3.cpp",
-  "promoted_source": "src/cstd3.cpp",
+  "source": "src/lib/nitro/isd/isd_assert_output.cpp",
+  "promoted_source": "src/lib/nitro/isd/isd_assert_output.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

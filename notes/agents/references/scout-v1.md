@@ -42,7 +42,7 @@ far and may be wrong; the cartridge is not.
    `rtti_vtables.py` crashes with a bare `FileNotFoundError: build/rtti.json` if
    you skip the extract step. For each slot whose target lies inside this overlay: the
    slot index, the target address, and the inherited slot name. Slot names come
-   from **the whole base chain**, not one header: `include/dActor_c.h` declares
+   from **the whole base chain**, not one header: `include/game/actor/game_actor.h` declares
    slots 18-30 and is the right source only for a direct `dActor_c` subclass. A
    `dEnemyBase_c` descendant has a 37-slot table and takes names from each header
    up the chain. Slot index is the method's identity — not its address.

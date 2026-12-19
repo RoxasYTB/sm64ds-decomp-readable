@@ -448,7 +448,7 @@
     "factory_count": 1,
     "non_virtual_count": 50,
     "boundary_confidence": "high on the right, medium on the left",
-    "right_boundary_evidence": "The class's last function is dScMgLuigi_c_classInit at 0x020f3800 (0x34 bytes), ending exactly at 0x020f3834, where _ZN13dScMgMemory_cD1Ev begins. 0x020f3834 is also the start of the ALREADY PROMOTED delink unit src/minigames/d_s_mg_memory.cpp, whose manifest config/tu_manifest.d/ov006/dScMgMemory_c.json declares sections .text 0x020f3834..0x020f5564. A named other class's destructor plus a landed single-span TU is a hard boundary, not an inference.",
+    "right_boundary_evidence": "The class's last function is dScMgLuigi_c_classInit at 0x020f3800 (0x34 bytes), ending exactly at 0x020f3834, where _ZN13dScMgMemory_cD1Ev begins. 0x020f3834 is also the start of the ALREADY PROMOTED delink unit src/minigame/memory_match.cpp, whose manifest config/tu_manifest.d/ov006/dScMgMemory_c.json declares sections .text 0x020f3834..0x020f5564. A named other class's destructor plus a landed single-span TU is a hard boundary, not an inference.",
     "left_boundary_evidence": "The function immediately below, Jump2Popup_ElemCtor, is 4 bytes and its only word is 0xe12fff1e = 'bx lr' - an empty function. It is its own delink unit src/unnamed/ov006/func_ov006_020efc08.c. Below IT is dScMgJump2_c_classInit at 0x020efaf0. Nothing in the ROM attributes the stub to either neighbour, so it is left OUT of this class's span. If a byte gate later demands it, it is the only candidate to move.",
     "self_containment_evidence": "Proven twice, independently. (1) Relocations: config/arm9/overlays/ov006/relocs.txt has 13518 rows, of which 6938 carry module:overlay(6). Filtering on that spelling, exactly 70 accepted rows point into [0x020efc0c,0x020f3834); 39 originate inside the span and 31 outside, and ALL 31 outside ones are kind:load from this class's own data cluster - 7 from vtable slots, 23 from PMF records, 1 from g_profile_MG_LUIGI. Zero kind:arm_call rows enter the span from elsewhere in ov006. (2) Decoding: every BL/BLX word in every ov006 function body was decoded; 0 target the span from outside it, and 0 leave the span for another ov006 function. The 37 intra-class calls found by decoding are the SAME 37 found by relocation, set for set. Sanity check on the filter, per roles/scout.md: scanning the other modules' relocs.txt for this address range yields 164 address-overlapping rows, of which the module filter REJECTS 163 - an unfiltered scan would have invented 163 phantom callers."
   },
@@ -1306,11 +1306,11 @@
     "evidence": "The profile record at 0x0213ce0c is {0x020f3800, 0x016e, 0x016e}; its first word is the factory."
   },
   "size": "0x545c",
-  "size_evidence": "dScMgLuigi_c_classInit at 0x020f3800 does: ldr r0,[pc,#0x20] -> literal at 0x020f382c = 0x0000545c; bl 0x02043444 (_ZN7fBase_cnwEj, fBase_c::operator new); movs r4,r0; beq +2; bl 0x020b2adc (ov004 dScMgBase_c C2); ldr r0,[pc,#0x10] -> literal at 0x020f3830 = 0x0213cf10; str r0,[r4]. So: allocate 0x545c, run the BASE constructor, then store the vptr inline. There is no dScMgLuigi_c constructor symbol - construction is the base C2 plus a vptr store emitted into the factory. Corroboration: a sweep of all 30 ov006 *_classInit allocation literals puts this one at 0x545c, and include/dScMgLuigi_c.h already carries a static assert that sizeof(dScMgLuigi_c) == 0x545c.",
+  "size_evidence": "dScMgLuigi_c_classInit at 0x020f3800 does: ldr r0,[pc,#0x20] -> literal at 0x020f382c = 0x0000545c; bl 0x02043444 (_ZN7fBase_cnwEj, fBase_c::operator new); movs r4,r0; beq +2; bl 0x020b2adc (ov004 dScMgBase_c C2); ldr r0,[pc,#0x10] -> literal at 0x020f3830 = 0x0213cf10; str r0,[r4]. So: allocate 0x545c, run the BASE constructor, then store the vptr inline. There is no dScMgLuigi_c constructor symbol - construction is the base C2 plus a vptr store emitted into the factory. Corroboration: a sweep of all 30 ov006 *_classInit allocation literals puts this one at 0x545c, and include/minigame/wanted.h already carries a static assert that sizeof(dScMgLuigi_c) == 0x545c.",
   "derived_storage_boundary": "0x4660",
   "derived_storage_boundary_evidence": "func_ov006_020f2ec0, the Luigi-only initializer called with the unadjusted object from 0x020f3348 and 0x020f3730, begins its 16-iteration 0x14-stride record loop at exactly +0x4660 (0x020f2f28: add r2,r3,#0x4000 / str ip,[r2,#0x660]), and the base constructor's highest observed writes are at +0x4658 and +0x465e. Two independent paths converge on +0x4660. This is an INFERENCE, not a proof: RTTI does not encode sizeof(dScMgBase_c). The only hard bound available is that the smallest dScMgBase_c-derived allocation in ov006 is dScMgSlot1_c at 0x4710, so sizeof(dScMgBase_c) <= 0x4710.",
   "header": {
-    "path": "include/dScMgLuigi_c.h",
+    "path": "include/minigame/wanted.h",
     "exists": true,
     "note": "A real header already exists and carries a sizeof == 0x545c static assert, the 5 named virtuals plus the destructor, and a fuller field reconstruction than this file attempts. Where it and the ROM disagree the ROM wins - see fields_disagreeing_with_header. It declares slot 18 as OnYoshiTryEat(int), which the vtable confirms."
   },
@@ -1357,7 +1357,7 @@
       "offset": "0x47f8",
       "size": "0x780",
       "shape": "four parallel word[120] arrays at 0x47f8 / 0x49d8 / 0x4bb8 / 0x4d98",
-      "evidence": "func_ov006_020f2ec0's first loop runs cmp ip,#0x78 with add r1,r0,ip,lsl #2 and stores zero at [r1,#0x7f8], [r1,#0x9d8], [r1,#0xbb8], [r1,#0xd98] (r1 = this+0x4000+i*4). Each array is 0x1e0 bytes and the four abut exactly: 0x47f8 + 4*0x1e0 = 0x4f78. include/dScMgLuigi_c.h names them mPosX/mPosY/mVelX/mVelY as Fix12i."
+      "evidence": "func_ov006_020f2ec0's first loop runs cmp ip,#0x78 with add r1,r0,ip,lsl #2 and stores zero at [r1,#0x7f8], [r1,#0x9d8], [r1,#0xbb8], [r1,#0xd98] (r1 = this+0x4000+i*4). Each array is 0x1e0 bytes and the four abut exactly: 0x47f8 + 4*0x1e0 = 0x4f78. include/minigame/wanted.h names them mPosX/mPosY/mVelX/mVelY as Fix12i."
     },
     {
       "offset": "0x4f78",
@@ -1374,13 +1374,13 @@
       "offset": "0x5178",
       "size": "0x75",
       "shape": "u8[13][9]",
-      "evidence": "func_ov006_020f2ec0 has a nested loop of 13 outer iterations x 9 inner byte stores, outer stride 9, starting at +0x5178. include/dScMgLuigi_c.h names it mGrid."
+      "evidence": "func_ov006_020f2ec0 has a nested loop of 13 outer iterations x 9 inner byte stores, outer stride 9, starting at +0x5178. include/minigame/wanted.h names it mGrid."
     },
     {
       "offset": "0x51fd",
       "size": "0x258",
       "shape": "FIVE parallel u8[120] arrays at 0x51fd / 0x5275 / 0x52ed / 0x5365 / 0x53dd",
-      "evidence": "func_ov006_020f2ec0's 0x78-iteration loop zeroes FOUR of them - [r2,#0x1fd], [r2,#0x2ed], [r2,#0x365], [r2,#0x3dd] with r2 = this+0x5000+i. The fifth, at 0x5275, is NOT in that loop but is real: func_ov006_020f1e58 stores it directly at 0x020f1e78 (strb r2,[r0,#0x275], r0 = this+0x5000), and six shards index it with the same per-slot index as the other four. 0x51fd + 5*0x78 = 0x5455, which abuts the scalar at 0x5455 exactly, leaving no gap. include/dScMgLuigi_c.h names the 0x5275 one mStarted[120]."
+      "evidence": "func_ov006_020f2ec0's 0x78-iteration loop zeroes FOUR of them - [r2,#0x1fd], [r2,#0x2ed], [r2,#0x365], [r2,#0x3dd] with r2 = this+0x5000+i. The fifth, at 0x5275, is NOT in that loop but is real: func_ov006_020f1e58 stores it directly at 0x020f1e78 (strb r2,[r0,#0x275], r0 = this+0x5000), and six shards index it with the same per-slot index as the other four. 0x51fd + 5*0x78 = 0x5455, which abuts the scalar at 0x5455 exactly, leaving no gap. include/minigame/wanted.h names the 0x5275 one mStarted[120]."
     },
     {
       "offset": "0x5455",
@@ -1522,7 +1522,7 @@
     "Whether Jump2Popup_ElemCtor (4 bytes, 'bx lr', at 0x020efc08) belongs to this TU or to dScMgJump2_c. It sits between them, is its own delink unit, has no caller and no relocation, and nothing attributes it. It is excluded here.",
     "The arm9 relocation from:0x02008c18 kind:arm_call to:0x020effb8 carries module:overlays(2,6) - an AMBIGUOUS list. Both ov002 (func_ov002_020effb8, size 0x310) and ov006 (func_ov006_020effb8, size 0x74) define a function at that address, and dsd did not resolve it. This is NOT evidence of an external caller for this class; do not report it as one.",
     "sizeof(dScMgBase_c). The +0x4660 derived-storage boundary is a convergence of two access paths, not a proof; the only hard bound is <= 0x4710 from the smallest ov006 dScMgBase_c allocation.",
-    "Semantic names and aggregate types for every field. Offsets, strides, counts, widths and signed loads are measured; the names in include/dScMgLuigi_c.h are a prior reconstruction and are not corroborated here.",
+    "Semantic names and aggregate types for every field. Offsets, strides, counts, widths and signed loads are measured; the names in include/minigame/wanted.h are a prior reconstruction and are not corroborated here.",
     "Bytes in the remaining measured gaps: 0x47a0..0x47af, 0x47b8..0x47cb, 0x47ce..0x47cf, 0x47dc..0x47de, 0x47f6..0x47f7, 0x515c..0x5163, 0x5170..0x5171 and 0x51ed..0x51fc.",
     "Any vtable slot after 35. The table is followed immediately by string data, so no trailing null slot could have been truncated - but a virtual declared and never overridden anywhere in the hierarchy would be invisible either way.",
     "Whether the 23 PMF records are one table or several. They occupy three runs (12, 3, 8) separated by a halfword table and by g_profile_MG_LUIGI, which is consistent with either three arrays or one array the linker interleaved. The ROM does not settle it."

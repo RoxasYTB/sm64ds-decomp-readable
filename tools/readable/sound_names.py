@@ -20,7 +20,7 @@ import struct
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 DEFAULT_SDAT = REPO / "extracted" / "dsd" / "files" / "data" / "sound_data.sdat"
-OUT = REPO / "include" / "sound_data.h"
+OUT = REPO / "include" / "audio" / "sound_ids.h"
 KINDS = ("SEQ", "SEQARC", "BANK", "WAVEARC", "PLAYER", "GROUP", "PLAYER2", "STRM")
 
 

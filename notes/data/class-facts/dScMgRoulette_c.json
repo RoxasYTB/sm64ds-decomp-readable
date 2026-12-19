@@ -369,14 +369,14 @@
   "key_function": {
     "name": "InitResources",
     "address": "0x0210a194",
-    "evidence": "With the destructor inline, the first DECLARED non-inline virtual in include/dScMgRoulette_c.h is InitResources. Its body is in this TU, so this TU emits _ZTV/_ZTI/_ZTS -- confirmed by `tubuild verify`, which reports exactly those 13 vague-linkage symbols as unlicensed extras."
+    "evidence": "With the destructor inline, the first DECLARED non-inline virtual in include/minigame/mushroom_roulette.h is InitResources. Its body is in this TU, so this TU emits _ZTV/_ZTI/_ZTS -- confirmed by `tubuild verify`, which reports exactly those 13 vague-linkage symbols as unlicensed extras."
   },
   "size": "0x00005400",
   "size_evidence": {
     "kind": "direct allocation immediate",
     "direct_allocation_site": "0x0210a400",
     "direct_allocation_size": "0x00005400",
-    "detail": "dScMgRoulette_c_classInit at ov006 0x0210a400 -- the MG_ROULETTE registry factory, already a promoted TU in src/minigames/d_s_mg_roulette.cpp -- opens with _ZN7fBase_cnwEj(0x5400). The same body then stores _ZTV15dScMgRoulette_c into the vptr, constructs the 0x270-byte table at +0x4f38, the 5 x 0x34 array at +0x51a8 and two Models at +0x532c/+0x536c, which is the layout include/dScMgRoulette_c.h asserts with sizeof(dScMgRoulette_c) == 0x5400."
+    "detail": "dScMgRoulette_c_classInit at ov006 0x0210a400 -- the MG_ROULETTE registry factory, already a promoted TU in src/minigame/mushroom_roulette.cpp -- opens with _ZN7fBase_cnwEj(0x5400). The same body then stores _ZTV15dScMgRoulette_c into the vptr, constructs the 0x270-byte table at +0x4f38, the 5 x 0x34 array at +0x51a8 and two Models at +0x532c/+0x536c, which is the layout include/minigame/mushroom_roulette.h asserts with sizeof(dScMgRoulette_c) == 0x5400."
   },
   "compiler_only_output_measured": {
     "rows": 13,

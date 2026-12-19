@@ -1,11 +1,11 @@
 {
   "id": "arm9/IRQ3",
   "module": "arm9",
-  "source": "src/IRQ3.c",
-  "promoted_source": "src/IRQ3.c",
+  "source": "src/lib/nitro/os/os_irq_enable.c",
+  "promoted_source": "src/lib/nitro/os/os_irq_enable.c",
   "status": "promoted",
   "boundary_confidence": "medium",
-  "boundary_evidence": "Assembly-only compiler input 0x02059d08..0x02059d8c: the SDK os_system.c CPU-state primitives (OS_EnableIrq/DisableIrq/RestoreIrq, the IRQ+FIQ pair, OS_GetProcMode and OS_Halt). The adjacent ordinary C helpers were separated for host compilation (issue #3877). Bottom edge 0x02059d8c is OS_SpinWait (src/OS_SpinWait.c, subs/bhs carry loop), an asm hatch (notes/archive/func_02059d8c-asm-origin.md), followed by the register-clobbering zero-fill ClearMemory32ByteBlocks; both stay out. This boundary is a production packaging decision, not proof of the original Nintendo translation unit.",
+  "boundary_evidence": "Assembly-only compiler input 0x02059d08..0x02059d8c: the SDK os_system.c CPU-state primitives (OS_EnableIrq/DisableIrq/RestoreIrq, the IRQ+FIQ pair, OS_GetProcMode and OS_Halt). The adjacent ordinary C helpers were separated for host compilation (issue #3877). Bottom edge 0x02059d8c is OS_SpinWait (src/lib/nitro/os/os_busy_wait.c, subs/bhs carry loop), an asm hatch (notes/archive/func_02059d8c-asm-origin.md), followed by the register-clobbering zero-fill ClearMemory32ByteBlocks; both stay out. This boundary is a production packaging decision, not proof of the original Nintendo translation unit.",
   "sections": [
     {
       "name": ".text",

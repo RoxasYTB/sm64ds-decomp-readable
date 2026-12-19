@@ -1,8 +1,8 @@
 {
   "id": "ov029/daObjWcObj01_c",
   "module": "ov029",
-  "source": "src/game/actors/d_a_obj_wc_obj01.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_wc_obj01.cpp",
+  "source": "src/game/actors/platform/wet_dry_square_raft.cpp",
+  "promoted_source": "src/game/actors/platform/wet_dry_square_raft.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -150,7 +150,7 @@
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
       "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 21 unlicensed section/symbol(s), 1 compiler-only policy error(s)",
-      "functions_occur_in_expected_order": "PASS -- ordinals 0 and 1 are the destructor pair, and defining the destructor inline in include/daObjWcObj01_c.h is what puts them in the cartridge's own D1-then-D0 order. Written out-of-line mwccarm emits D0 first, which objisolate refuses for the whole TU.",
+      "functions_occur_in_expected_order": "PASS -- ordinals 0 and 1 are the destructor pair, and defining the destructor inline in include/game/actors/platform/wet_dry_square_raft.h is what puts them in the cartridge's own D1-then-D0 order. Written out-of-line mwccarm emits D0 first, which objisolate refuses for the whole TU.",
       "relocation_destinations_verified": "PASS"
     },
     "compilerOnlyOutput": {
@@ -435,7 +435,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_d_a_obj_wc_obj01.cpp",
+      "symbol": "__sinit_wet_dry_square_raft.cpp",
       "address": "0x02112b38",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -444,7 +444,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_a_obj_wc_obj01.cpp",
+      "symbol": ".p__sinit_wet_dry_square_raft.cpp",
       "address": "0x02112e68",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -453,13 +453,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_a_obj_wc_obj01.cpp",
+      "symbol": "__sinit_wet_dry_square_raft.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_a_obj_wc_obj01.cpp",
+      "symbol": ".p__sinit_wet_dry_square_raft.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -583,7 +583,7 @@
       "source": "0x02112e68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_a_obj_wc_obj01.cpp",
+      "symbol": "__sinit_wet_dry_square_raft.cpp",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x02112b38"

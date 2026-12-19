@@ -1,8 +1,8 @@
 {
   "id": "ov002/daObjDorifu_c",
   "module": "ov002",
-  "source": "src/game/actors/d_a_obj_dorifu.cpp",
-  "promoted_source": "src/game/actors/d_a_obj_dorifu.cpp",
+  "source": "src/game/actors/platform/step_staircase.cpp",
+  "promoted_source": "src/game/actors/platform/step_staircase.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x20b4a70..0x20b4ed8, 6 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjDorifu_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "BOTH EDGES ARE PINNED BY LANDED TUs, so nothing can hide at them. config/arm9/overlays/ov002/delinks.txt gives src/game/actors/d_a_obj_kinoko_tag.cpp .text 0x020b46a0..0x020b4a70 immediately below and src/game/actors/d_a_obj_hatena_switch.cpp .text 0x020b4ed8..0x020b5734 immediately above; both are already-promoted TUs of other classes. The 0x468 bytes between them are exactly this run.",
+    "BOTH EDGES ARE PINNED BY LANDED TUs, so nothing can hide at them. config/arm9/overlays/ov002/delinks.txt gives src/game/actors/trigger/mega_mushroom_tag.cpp .text 0x020b46a0..0x020b4a70 immediately below and src/game/actors/object/question_switch.cpp .text 0x020b4ed8..0x020b5734 immediately above; both are already-promoted TUs of other classes. The 0x468 bytes between them are exactly this run.",
     "SYMBOL GAP AUDIT over 0x020b4a00..0x020b4f50 in config/arm9/overlays/ov002/symbols.txt: the six rows tile the range with zero gaps and zero unlabelled func_ov002_* neighbours, so the abstract-slot hazard (an unlabelled helper sitting at a TU edge where tu_map cannot see it) does not apply here -- the census was run anyway and is recorded below.",
     "REFERRER CENSUS, positive control PASSED. Every vtable-pinned member returns this class's own _ZTV at the exact predicted slot: _ZN13daObjDorifu_cD1Ev <- _ZTV13daObjDorifu_c+0x40 (slot 16), D0 <- +0x44 (slot 17), Render <- +0x24 (slot 9), Behavior <- +0x18 (slot 6). The offsets were predicted from a raw dump of extracted/overlays/overlay_0002.bin before the census was run and matched it word for word.",
     "REFERRER CENSUS, base-rate control DISCRIMINATED. The same census run unchanged over two sibling classes in this module, daObjKinokoTag_c and daObjHatenaSwitch_c, returns each sibling's OWN _ZTV and never this class's, so the census is not returning every vtable in the overlay. The siblings' slot 0 is populated where this class's is a bare zero word, which is the concrete/abstract difference below showing up in the control.",
@@ -157,7 +157,7 @@
     {
       "symbol": "_Z36daObjDorifu_c_EmitDeletingDestructorP13daObjDorifu_c",
       "disposition": "deadstrip",
-      "reason": "Not called and not in the ROM: a source-level forcing function, carried over verbatim from src/_ZN13daObjDorifu_cD0Ev.cpp, which this TU replaces. The class destructor is defined inline in include/daObjDorifu_c.h because the three concrete descendants inline its vptr store, so no file can define it out of line; a delete-expression is what asks for the deleting variant by name. It is needed HERE as well as in the shard because this file compiles under `#pragma defer_codegen off`, where ordinary functions are emitted at parse time in source order -- that pragma is the only measured lever that makes mwccarm emit D0 (0x020b4a70) before D1 (0x020b4af8) as the cartridge has them, and the forcer is the parse-time trigger that places D0 first. Emitted between the licensed D0 and D1 sections; verify reports all 6 licensed functions in the expected ROM-ascending section order with it present. config/arm9/overlays/ov002/symbols.txt has no row for it and no address anywhere in config/ names one, so it is homeless: plain `deadstrip`."
+      "reason": "Not called and not in the ROM: a source-level forcing function, carried over verbatim from src/_ZN13daObjDorifu_cD0Ev.cpp, which this TU replaces. The class destructor is defined inline in include/game/actors/platform/step_staircase.h because the three concrete descendants inline its vptr store, so no file can define it out of line; a delete-expression is what asks for the deleting variant by name. It is needed HERE as well as in the shard because this file compiles under `#pragma defer_codegen off`, where ordinary functions are emitted at parse time in source order -- that pragma is the only measured lever that makes mwccarm emit D0 (0x020b4a70) before D1 (0x020b4af8) as the cartridge has them, and the forcer is the parse-time trigger that places D0 first. Emitted between the licensed D0 and D1 sections; verify reports all 6 licensed functions in the expected ROM-ascending section order with it present. config/arm9/overlays/ov002/symbols.txt has no row for it and no address anywhere in config/ names one, so it is homeless: plain `deadstrip`."
     },
     {
       "symbol": "_Z28daObjDorifu_c_EmitDestructorP13daObjDorifu_c",

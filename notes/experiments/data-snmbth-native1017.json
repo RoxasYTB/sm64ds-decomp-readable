@@ -457,7 +457,7 @@
       "disposition": "fixed",
       "id": "RCV-SHADOW-01",
       "kind": "correctness",
-      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/game/game_decls.h",
       "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
       "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
     },
@@ -489,7 +489,7 @@
       "disposition": "fixed",
       "id": "RCV2908-04",
       "kind": "provenance",
-      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "location": "src/minigame/mushroom_roulette.cpp and owned lifecycle handoff",
       "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
       "summary": "Source completion and ABI comments are accurate."
     },
@@ -503,7 +503,7 @@
     },
     {
       "id": "SNMBTH-ABI-001",
-      "location": "src/game/actors/d_a_snm_bth.cpp imported Particle, Sound, dCcPos and daPly_c contracts",
+      "location": "src/game/actors/npc/big_snowman_breath.cpp imported Particle, Sound, dCcPos and daPly_c contracts",
       "summary": "Existing raw ABI declarations remain partial.",
       "reason": "Fix12<int> by-value compiler constraints and existing raw callback views are unchanged; no shared header agreement is asserted.",
       "kind": "reconstruction",
@@ -513,7 +513,7 @@
     },
     {
       "id": "SNMBTH-PARTICLE-001",
-      "location": "include/daSnmBth_c.h SnowmanBreathParticle",
+      "location": "include/game/actors/npc/big_snowman_breath.h SnowmanBreathParticle",
       "summary": "The particle type name and original declaration grouping remain reconstructed.",
       "reason": "Fifty 0x60-byte members and their consumers establish current layout, but no retail member type string proves the coined name.",
       "kind": "reconstruction",
@@ -588,11 +588,11 @@
   ],
   "input_files": [
     {
-      "path": "src/game/actors/d_a_snm_bth.cpp",
+      "path": "src/game/actors/npc/big_snowman_breath.cpp",
       "sha256": "c16487dfeea1368d5244ec77d05055987b334457a4c04965d9447070b322672d"
     },
     {
-      "path": "include/daSnmBth_c.h",
+      "path": "include/game/actors/npc/big_snowman_breath.h",
       "sha256": "3bd164ea6e9b4af1b23b6549dac2726a1887f84764b1197b97002af37108c119"
     },
     {
@@ -753,13 +753,13 @@
         ],
         "native initializer": [
           "02112F70 00000000 .init   $a\t(d_a_snm_bth.o)",
-          "02112F70 00000054 .init   __sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+          "02112F70 00000054 .init   __sinit_big_snowman_breath.cpp\t(d_a_snm_bth.o)"
         ],
         "registration node": [
           "02113D04 0000000C .bss    @930\t(d_a_snm_bth.o)"
         ],
         "constructor pointer": [
-          "02112FD0 00000004 .ctor   .p__sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+          "02112FD0 00000004 .ctor   .p__sinit_big_snowman_breath.cpp\t(d_a_snm_bth.o)"
         ]
       },
       "new_data_object_bytes": 185,
@@ -919,13 +919,13 @@
         ],
         "native initializer": [
           "02112F70 00000000 .init   $a\t(d_a_snm_bth.o)",
-          "02112F70 00000054 .init   __sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+          "02112F70 00000054 .init   __sinit_big_snowman_breath.cpp\t(d_a_snm_bth.o)"
         ],
         "registration node": [
           "02113D04 0000000C .bss    @930\t(d_a_snm_bth.o)"
         ],
         "constructor pointer": [
-          "02112FD0 00000004 .ctor   .p__sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+          "02112FD0 00000004 .ctor   .p__sinit_big_snowman_breath.cpp\t(d_a_snm_bth.o)"
         ]
       },
       "new_data_object_bytes": 185,

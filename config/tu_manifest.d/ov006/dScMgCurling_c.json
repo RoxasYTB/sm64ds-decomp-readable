@@ -1,16 +1,16 @@
 {
   "id": "ov006/dScMgCurling_c",
   "module": "ov006",
-  "source": "src/minigames/d_s_mg_curling.cpp",
-  "promoted_source": "src/minigames/d_s_mg_curling.cpp",
+  "source": "src/minigame/shuffle_shell.cpp",
+  "promoted_source": "src/minigame/shuffle_shell.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "HISTORY: WHOLE UNIT, 46 of 46. tools/tu_map.py calls 0x020e0638..0x020e3820 one contiguous linker run of 46 function(s) (build/tu_map.json); queue_audit.py extends it over the zero-gap factory dScMgCurling_c_classInit at 0x020e3820, and the real object run reaches the next class's first symbol at 0x020e3854. This TU licenses 0x020e0638..0x020e3820, all 46 function(s), ROM ordinals 0..45, in ROM-ascending source order. The factory dScMgCurling_c_classInit (0x020e3820..0x020e3854) stays its own file, src/d_s_mg_curling.cpp, and its own delinks entry, as every landed ov006 minigame class keeps its factory.",
     "class label(s): dScMgCurling_c",
-    "LOWER EDGE. CupFx::CupFx() (_ZN5CupFxC1Ev, 0x020e0634, size 4) sits immediately below and is NOT in this run: its only referrer anywhere in the image is dScMgCup_c_classInit, and src/minigames/d_s_mg_cup.cpp already licenses .text through 0x020e0638, so 0x020e0638 is a class boundary the tree already agrees on from the other side.",
-    "HISTORY: UPPER EDGE. 0x020e3820 is dScMgCurling_c_classInit, the class's own factory in src/d_s_mg_curling.cpp, licensed by its own delinks entry 0x020e3820..0x020e3854; immediately above it, 0x020e3854 is _ZN15dScMgCurling2_cD1Ev, the first function of the already-promoted sibling TU src/minigames/d_s_mg_curling2.cpp, which licenses .text from exactly 0x020e3854. The run's two ends are therefore both pinned by landed neighbours.",
+    "LOWER EDGE. CupFx::CupFx() (_ZN5CupFxC1Ev, 0x020e0634, size 4) sits immediately below and is NOT in this run: its only referrer anywhere in the image is dScMgCup_c_classInit, and src/minigame/cup_shuffle.cpp already licenses .text through 0x020e0638, so 0x020e0638 is a class boundary the tree already agrees on from the other side.",
+    "HISTORY: UPPER EDGE. 0x020e3820 is dScMgCurling_c_classInit, the class's own factory in src/d_s_mg_curling.cpp, licensed by its own delinks entry 0x020e3820..0x020e3854; immediately above it, 0x020e3854 is _ZN15dScMgCurling2_cD1Ev, the first function of the already-promoted sibling TU src/minigame/shell_smash.cpp, which licenses .text from exactly 0x020e3854. The run's two ends are therefore both pinned by landed neighbours.",
     "WIDENED from the earlier 27-function claim 0x020e0638..0x020e20bc. The hole that bounded it, ROM ordinal 27, ResolveStoneCollision (0x020e20bc, size 0x5e0), was byte-matched in its own file first (src/func_ov006_020e20bc.cpp, enrolled complete in delinks). With it the run is one piece, and the 19 shards above it -- SetStoneSpin through _ZN14dScMgCurling_c13InitResourcesEv -- were folded in behind it, 20 one-function files retired in all. Every folded body is kept as it matched in its own file; only the declarations were merged (see notes).",
     "RELOCATION CENSUS, ROM-wide, and it discriminates. Keying on the exact tag module:overlay(6) returns EMPTY, because inter-overlay relocations into ov006 spell the target as a module SET, e.g. overlays(0,6); the census therefore filters on 'the target module set CONTAINS 6'. The module set alone still does not discriminate -- it returns nearly every word in the overlay -- so each referring word was resolved to its containing function or data object through config/arm9/overlays/ov006/symbols.txt, falling back to the nearest preceding data symbol for unlabelled words. After that resolution every one of the 27 members of the earlier claim (ordinals 0..26; the census was not re-run over the 19 folded in by the widen) has a referrer set drawn only from: this class's own _ZTV14dScMgCurling_c, its own g_profile_MG_CURLING at 0x0213c214, an arm_call from inside the same run, or this class's own pointer-to-member-function band at 0x0213c1e4..0x0213c2bc. Nothing outside ov006 refers into the run.",
     "BASE-RATE CONTROL over two sibling ov006 classes. The same census run against dScMgCup_c and dScMgCurling2_c returns DISJOINT pointer-table bands -- dScMgCup_c 0x0213bfe8..0x0213c040 and dScMgCurling2_c 0x0213c3d4..0x0213c4b4 against this class's 0x0213c1e4..0x0213c2bc -- and neither sibling's band refers into this run, nor does this class's band refer into either sibling's run. The census returns a different answer for different classes, so its answer for this one is worth banking.",
@@ -18,7 +18,7 @@
     "REFUTATION, recorded as one. The hypothesis that vtable slots 0 and 3 are left unrelocated on an abstract base, and that an unlabelled func_ov006_* helper therefore hides at a TU edge, is FALSE on this class. Reading extracted/overlays/overlay_0006.bin and config/arm9/overlays/ov006/relocs.txt, all 36 slots are relocated -- the relocated run 0x0213c300..0x0213c390 is 37 consecutive words, 1 typeinfo plus 36 slots, with no gap. Slot 0 resolves to this class's own InitResources at 0x020e3578 and slot 3 to 0x020b0840 in overlays(0,4). The check bought nothing here and is recorded because it was run, not because it paid.",
     "VTABLE LENGTH. 36 slots, the same length as dScMgCurling2_c and dScMgD3DBase_c, and tools/rtti_vtables.py reports the base as dScMgBase_c (also 36 slots, six overridden). The 31-words-means-dActor_c / 32-words-means-dBgActor_c rule is an actor-hierarchy rule and does not reach this scene-manager family; it is recorded here as NOT APPLICABLE, not as evidence either way.",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU).",
-    "CLASSINIT TAIL FOLD (2026-10-10): the one-function source right of this unit, dScMgCurling_c_classInit (0x020e3820, size 0x34, formerly src/d_s_mg_curling.cpp), abuts its .text end with no gap and is now inside it; the TU now ends at 0x020e3854, exactly where src/minigames/d_s_mg_curling2.cpp (_ZN15dScMgCurling2_cD1Ev) begins. It is this class's factory: it calls fBase_c::operator new(0x4eec) -- sizeof(dScMgCurling_c) -- runs dScMgBase_c's C2 and stores _ZTV14dScMgCurling_c (0x0213c304), the vtable this TU emits as its key-function owner, and it is the MG_CURLING registry profile's (g_profile_MG_CURLING, 0x0213c214) factory. Written as \return new dScMgCurling_c; after InitResources, ahead of the static-init tables, because defer_codegen off emits .text in source order."
+    "CLASSINIT TAIL FOLD (2026-10-10): the one-function source right of this unit, dScMgCurling_c_classInit (0x020e3820, size 0x34, formerly src/d_s_mg_curling.cpp), abuts its .text end with no gap and is now inside it; the TU now ends at 0x020e3854, exactly where src/minigame/shell_smash.cpp (_ZN15dScMgCurling2_cD1Ev) begins. It is this class's factory: it calls fBase_c::operator new(0x4eec) -- sizeof(dScMgCurling_c) -- runs dScMgBase_c's C2 and stores _ZTV14dScMgCurling_c (0x0213c304), the vtable this TU emits as its key-function owner, and it is the MG_CURLING registry profile's (g_profile_MG_CURLING, 0x0213c214) factory. Written as \return new dScMgCurling_c; after InitResources, ahead of the static-init tables, because defer_codegen off emits .text in source order."
   ],
   "sections": [
     {
@@ -391,42 +391,42 @@
       "address": "0x0213c1e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StateDriftLeft (0x020e0a24), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StateDriftLeft (0x020e0a24), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_BitA_StateDriftRight",
       "address": "0x0213c1ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StateDriftRight (0x020e0b64), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StateDriftRight (0x020e0b64), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_BitA_StateDriftStop",
       "address": "0x0213c1f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StateDriftStop (0x020e091c), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StateDriftStop (0x020e091c), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Scene_End",
       "address": "0x0213c1fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_End (0x020e2ebc), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_End (0x020e2ebc), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Stone_WaitRelease",
       "address": "0x0213c204",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_WaitRelease (0x020e2c08), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_WaitRelease (0x020e2c08), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Scene_Play",
       "address": "0x0213c20c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_Play (0x020e3078), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_Play (0x020e3078), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "g_profile_MG_CURLING",
@@ -440,63 +440,63 @@
       "address": "0x0213c21c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_StartRound (0x020e3210), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_StartRound (0x020e3210), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Bit_StateFallStart",
       "address": "0x0213c224",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_StateFallStart (0x020e0884), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_StateFallStart (0x020e0884), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Stone_Collide",
       "address": "0x0213c22c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_Collide (0x020e285c), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_Collide (0x020e285c), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Bit_PickKind",
       "address": "0x0213c234",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_PickKind (0x020e1264), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_PickKind (0x020e1264), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Aim_WaitTouch",
       "address": "0x0213c23c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Aim_WaitTouch (0x020e1b54), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Aim_WaitTouch (0x020e1b54), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Stone_Slide",
       "address": "0x0213c244",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_Slide (0x020e2868), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_Slide (0x020e2868), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_BitB_StateDriftStop",
       "address": "0x0213c24c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StateDriftStop (0x020e0e18), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StateDriftStop (0x020e0e18), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Scene_Idle",
       "address": "0x0213c254",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_Idle (0x020e2eb8), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_Idle (0x020e2eb8), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Stone_Drag",
       "address": "0x0213c25c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_Drag (0x020e26f8), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Stone_Drag (0x020e26f8), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "sCurlingStoneLeftSprite",
@@ -510,56 +510,56 @@
       "address": "0x0213c26c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StateDriftLeft (0x020e0edc), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StateDriftLeft (0x020e0edc), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_BitB_StateDriftRight",
       "address": "0x0213c274",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StateDriftRight (0x020e0ff0), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StateDriftRight (0x020e0ff0), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Bit_StateFallSlowDown",
       "address": "0x0213c27c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_StateFallSlowDown (0x020e071c), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_StateFallSlowDown (0x020e071c), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Bit_StateFallSpeedUp",
       "address": "0x0213c284",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_StateFallSpeedUp (0x020e07b0), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_StateFallSpeedUp (0x020e07b0), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_BitB_StatePause",
       "address": "0x0213c28c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StatePause (0x020e1100), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitB_StatePause (0x020e1100), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Bit_RunKindA",
       "address": "0x0213c294",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_RunKindA (0x020e0d84), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_RunKindA (0x020e0d84), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Bit_RunKindB",
       "address": "0x0213c29c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_RunKindB (0x020e1214), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Bit_RunKindB (0x020e1214), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_BitA_StatePause",
       "address": "0x0213c2a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StatePause (0x020e0ca0), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::BitA_StatePause (0x020e0ca0), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "sCurlingStoneLeftShadowSprite",
@@ -573,14 +573,14 @@
       "address": "0x0213c2b4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_Score (0x020e2f78), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Scene_Score (0x020e2f78), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
       "symbol": "pmf_dScMgCurling_c_Aim_Swing",
       "address": "0x0213c2bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF literal for &dScMgCurling_c::Aim_Swing (0x020e1854), emitted by __sinit_d_s_mg_curling.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+      "evidence": "compiler PMF literal for &dScMgCurling_c::Aim_Swing (0x020e1854), emitted by __sinit_shuffle_shell.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     }
   ],
   "rodata": [
@@ -715,13 +715,13 @@
   ],
   "notes": [
     "Generated by tools/tubuild.py create for 27 functions, then reconciled by hand, then widened by hand to the whole unit once ResolveStoneCollision matched. See the file's own header comment for what was and was not reconciled.",
-    "DESTRUCTOR / CODEGEN GRID, measured on this class with tools/tubuild.py verify, six cells. Axes: dtor declaration {out-of-line (as include/dScMgCurling_c.h ships it), inline-in-class} x codegen {deferred (mwccarm default), #pragma defer_codegen off} x source order {ROM-ascending, ROM-descending}. (a) out-of-line + defer_codegen off + ascending: 27/27 MATCH, objisolate clean, 'all 27 function(s) in the expected ROM-ascending section order'. ADOPTED. (b) out-of-line + defer_codegen off + descending: 27/27 MATCH, but emission order reports 25 ordinal pair(s) NOT in ROM order -- the bytes are right and the section order is not, so it is not adoptable for a contiguous .text claim. (c) out-of-line + deferred + ascending: 24/27; Popup_UpdateAll, ScoreStones and Aim_Swing regress, and emission order reports 26 pairs out of order. (d) out-of-line + deferred + descending: 23/27; the same three regress plus SeparateStones. (e) inline-in-class + defer_codegen off + ascending: 25/27 -- _ZN14dScMgCurling_cD1Ev and _ZN14dScMgCurling_cD0Ev come back MISSING, 'not in the compiled object'. (f) inline-in-class + deferred + ascending: 22/27 -- the same two MISSING plus the same three DIFFs as (c). READINGS. The out-of-line declaration is REQUIRED, not stylistic: with the destructor inline in the class the TU emits no D1 and no D0 at all, so ordinals 0 and 1 of the licensed range would have no source. The bracketed #pragma regions around the five pragma-carrying members only bind under defer_codegen off, which is worth exactly those three members (020e1608, 020e1680, 020e1854) and is worth the SAME three in both destructor rows -- so on this class the pragma's effect does NOT invert across the destructor axis, which is recorded as a refutation of that hypothesis rather than as a confirmed rule. defer_codegen off also makes source order bind, which is why the file is written in ROM-ascending order; under deferred codegen the emission order is reversed and neither source order produces a ROM-ascending object.",
+    "DESTRUCTOR / CODEGEN GRID, measured on this class with tools/tubuild.py verify, six cells. Axes: dtor declaration {out-of-line (as include/minigame/shuffle_shell.h ships it), inline-in-class} x codegen {deferred (mwccarm default), #pragma defer_codegen off} x source order {ROM-ascending, ROM-descending}. (a) out-of-line + defer_codegen off + ascending: 27/27 MATCH, objisolate clean, 'all 27 function(s) in the expected ROM-ascending section order'. ADOPTED. (b) out-of-line + defer_codegen off + descending: 27/27 MATCH, but emission order reports 25 ordinal pair(s) NOT in ROM order -- the bytes are right and the section order is not, so it is not adoptable for a contiguous .text claim. (c) out-of-line + deferred + ascending: 24/27; Popup_UpdateAll, ScoreStones and Aim_Swing regress, and emission order reports 26 pairs out of order. (d) out-of-line + deferred + descending: 23/27; the same three regress plus SeparateStones. (e) inline-in-class + defer_codegen off + ascending: 25/27 -- _ZN14dScMgCurling_cD1Ev and _ZN14dScMgCurling_cD0Ev come back MISSING, 'not in the compiled object'. (f) inline-in-class + deferred + ascending: 22/27 -- the same two MISSING plus the same three DIFFs as (c). READINGS. The out-of-line declaration is REQUIRED, not stylistic: with the destructor inline in the class the TU emits no D1 and no D0 at all, so ordinals 0 and 1 of the licensed range would have no source. The bracketed #pragma regions around the five pragma-carrying members only bind under defer_codegen off, which is worth exactly those three members (020e1608, 020e1680, 020e1854) and is worth the SAME three in both destructor rows -- so on this class the pragma's effect does NOT invert across the destructor axis, which is recorded as a refutation of that hypothesis rather than as a confirmed rule. defer_codegen off also makes source order bind, which is why the file is written in ROM-ascending order; under deferred codegen the emission order is reversed and neither source order produces a ROM-ascending object.",
     "D2 EXISTENCE, checked before arguing from its absence. _ZN14dScMgCurling_cD2Ev appears in no symbols.txt anywhere in the tree -- config/arm9/symbols.txt, the itcm/dtcm tables and all 103 overlay tables were searched -- and in no delinks.txt. D1 (0x020e0638) and D0 (0x020e065c) are 0x24 apart, exactly D1's size, so there is no room for a D2 between them either. build/rtti.json holds exactly one edge mentioning this class and it names it as the DERIVED side, so nothing derives from dScMgCurling_c and its D2 is never odr-used. The variant mwcc emits is therefore homeless and is dispositioned deadstrip.",
     "EXTERN RECONCILIATION. The per-function shards disagreed about four spellings and the disagreements were resolved by measurement, not by preference. (1) cstd::atan2 was recovered as returning u16 by the shard that held Aim_Swing and as returning int by the one that held SeparateStones; the int spelling is kept, because 020e1dc8 needs it to match and 020e1854 matches either way. (2) gMinigameRng was recovered once as a scalar and once as an array; the scalar spelling is kept. (3) gTouchInfoX and gTouchInfoY were indexed as u8[] by the shard that held DrawStonesLeft and needed a 4-byte-strided struct by the one that held Aim_WaitTouch -- that shard's own banner records that a plain u8[] costs it 18 words. Both are declared as the 4-byte struct and 020e1c68's two reads are respelled through a u8 * cast; both members still match. (4) SeparateStones's first parameter was forward-declared char * by one shard and defined dScMgCurling_c * by another; the class-pointer spelling is kept.",
     "The incomplete struct C and the PMF/Entry typedefs above the member blocks are load-bearing: they are the representation the pointer-to-member tables at 0x0213c1e4..0x0213c2bc are filled with by __sinit_ov006_*, and completing struct C changes the pointer-to-member representation mwcc emits.",
     "Popup_UpdateAll took its parameter as `this` in its .c shard; `this` is a keyword once the shard is compiled as C++, so the parameter and its one body use are spelled `self` here. The emitted bytes are unchanged.",
     "FOLD RECONCILIATION, upper 19 + the hole, each settled by measurement with tools/tubuild.py verify (46/46). (1) cstd::atan2 keeps the int return the lower half needed; ResolveStoneCollision matches with it too. (2) Mg_GetTopRecord is declared (void); the Render shard declared it with one argument and passed Mg_GetTopRecord() nothing, and the bytes are the same. (3) LoadFile returns void * (its shard's spelling); PickHouse assigns it to a void * local. (4) ClearStones takes the scene as char * rather than the int its shard used; its opt_strength_reduction off is now a push/pop bracket. (5) Stone_Drag reads data_020a0de8 through the same 4-byte-record cast the lower half uses for gTouchInfoX/data_020a0deb; indexing the TU's u8[] directly swaps two registers and costs 26 words. (6) Stone_Collide is the one-instruction tail veneer onto ResolveStoneCollision and is written as a plain call; mwcc emits the ldr ip / bx ip pair itself. (7) The state tables sCurlingAimTable and sCurlingSceneTable read by Scene_Play and Behavior are typed through the same incomplete receiver C as the four lower tables, as PMF0 (no argument); Behavior reads its state index through PopupView, which already names the word at 0x4eac.",
-    "Static initializer folded: the seven PMF state tables (0x021418b0..0x02141978) move out of the handwritten src/unnamed shard into src/minigames/d_s_mg_curling.cpp, defined through the existing PMF/PMF0/Entry typedefs and plain-copied from the ROM PMF constants at pmf_dScMgCurling_c_BitA_StateDriftLeft..0x0213c2bc. The emitted .init, .ctor and .bss are byte-identical to retail; no handles, no compiler temporaries, no renames. Table definition order is the retail initializer copy order."
+    "Static initializer folded: the seven PMF state tables (0x021418b0..0x02141978) move out of the handwritten src/unnamed shard into src/minigame/shuffle_shell.cpp, defined through the existing PMF/PMF0/Entry typedefs and plain-copied from the ROM PMF constants at pmf_dScMgCurling_c_BitA_StateDriftLeft..0x0213c2bc. The emitted .init, .ctor and .bss are byte-identical to retail; no handles, no compiler temporaries, no renames. Table definition order is the retail initializer copy order."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1201,70 +1201,70 @@
     {
       "symbol": "_ZTI14dScMgCurling_c",
       "disposition": "deadstrip-data",
-      "reason": "Own record. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213c2c4, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Own record. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213c2c4, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213c2c4"
     },
     {
       "symbol": "_ZTS14dScMgCurling_c",
       "disposition": "deadstrip-data",
-      "reason": "Own record. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213c2d0, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Own record. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213c2d0, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213c2d0"
     },
     {
       "symbol": "_ZTI11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf6c, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf6c"
     },
     {
       "symbol": "_ZTS11dScMgBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at ov004:0x020bbf84, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov004",
       "canonical_address": "0x020bbf84"
     },
     {
       "symbol": "_ZTI8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914d4"
     },
     {
       "symbol": "_ZTS8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914b0"
     },
     {
       "symbol": "_ZTI7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78"
     },
     {
       "symbol": "_ZTS7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e54"
     },
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70"
     },
     {
       "symbol": "_ZTS7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/dScMgCurling_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor passenger. This TU defines dScMgCurling_c's key function -- the destructor, which include/minigame/shuffle_shell.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020e0638-0x020e3820), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
     }
@@ -1272,7 +1272,7 @@
   "externalized_output": [],
   "init": [
     {
-      "symbol": "__sinit_d_s_mg_curling.cpp",
+      "symbol": "__sinit_shuffle_shell.cpp",
       "address": "0x021304ac",
       "size": "0x2ac",
       "binding": "STB_GLOBAL",
@@ -1281,7 +1281,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_d_s_mg_curling.cpp",
+      "symbol": ".p__sinit_shuffle_shell.cpp",
       "address": "0x02133590",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1290,13 +1290,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_d_s_mg_curling.cpp",
+      "symbol": "__sinit_shuffle_shell.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_d_s_mg_curling.cpp",
+      "symbol": ".p__sinit_shuffle_shell.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1458,7 +1458,7 @@
       "source": "0x02133590",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_d_s_mg_curling.cpp",
+      "symbol": "__sinit_shuffle_shell.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021304ac"
@@ -2048,127 +2048,127 @@
     {
       "from": "@2179",
       "to": "pmf_dScMgCurling_c_BitA_StateDriftLeft",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitA_StateDriftLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x290 loads 0x0213c1e4 in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StateDriftLeft at 0x020e0a24). Re-keyed from @2208 to @2210 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2210 to @2216 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2216 to @2179 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitA_StateDriftLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x290 loads 0x0213c1e4 in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StateDriftLeft at 0x020e0a24). Re-keyed from @2208 to @2210 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2210 to @2216 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2216 to @2179 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2177",
       "to": "pmf_dScMgCurling_c_BitA_StateDriftRight",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitA_StateDriftRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x28c loads 0x0213c1ec in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StateDriftRight at 0x020e0b64). Re-keyed from @2206 to @2208 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2208 to @2214 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2214 to @2177 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitA_StateDriftRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x28c loads 0x0213c1ec in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StateDriftRight at 0x020e0b64). Re-keyed from @2206 to @2208 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2208 to @2214 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2214 to @2177 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2181",
       "to": "pmf_dScMgCurling_c_BitA_StateDriftStop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitA_StateDriftStop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x298 loads 0x0213c1f4 in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StateDriftStop at 0x020e091c). Re-keyed from @2210 to @2212 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2212 to @2218 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2218 to @2181 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitA_StateDriftStop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x298 loads 0x0213c1f4 in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StateDriftStop at 0x020e091c). Re-keyed from @2210 to @2212 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2212 to @2218 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2218 to @2181 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2145",
       "to": "pmf_dScMgCurling_c_Scene_End",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Scene_End, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x23c loads 0x0213c1fc in the ROM) and by its own relocation target (dScMgCurling_c::Scene_End at 0x020e2ebc). Re-keyed from @2174 to @2176 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2176 to @2182 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2182 to @2145 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Scene_End, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x23c loads 0x0213c1fc in the ROM) and by its own relocation target (dScMgCurling_c::Scene_End at 0x020e2ebc). Re-keyed from @2174 to @2176 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2176 to @2182 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2182 to @2145 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2149",
       "to": "pmf_dScMgCurling_c_Stone_WaitRelease",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Stone_WaitRelease, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x244 loads 0x0213c204 in the ROM) and by its own relocation target (dScMgCurling_c::Stone_WaitRelease at 0x020e2c08). Re-keyed from @2178 to @2180 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2180 to @2186 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2186 to @2149 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Stone_WaitRelease, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x244 loads 0x0213c204 in the ROM) and by its own relocation target (dScMgCurling_c::Stone_WaitRelease at 0x020e2c08). Re-keyed from @2178 to @2180 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2180 to @2186 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2186 to @2149 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2141",
       "to": "pmf_dScMgCurling_c_Scene_Play",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Scene_Play, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x230 loads 0x0213c20c in the ROM) and by its own relocation target (dScMgCurling_c::Scene_Play at 0x020e3078). Re-keyed from @2170 to @2172 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2172 to @2178 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2178 to @2141 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Scene_Play, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x230 loads 0x0213c20c in the ROM) and by its own relocation target (dScMgCurling_c::Scene_Play at 0x020e3078). Re-keyed from @2170 to @2172 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2172 to @2178 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2178 to @2141 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2139",
       "to": "pmf_dScMgCurling_c_Scene_StartRound",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Scene_StartRound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x22c loads 0x0213c21c in the ROM) and by its own relocation target (dScMgCurling_c::Scene_StartRound at 0x020e3210). Re-keyed from @2168 to @2170 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2170 to @2176 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2176 to @2139 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Scene_StartRound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x22c loads 0x0213c21c in the ROM) and by its own relocation target (dScMgCurling_c::Scene_StartRound at 0x020e3210). Re-keyed from @2168 to @2170 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2170 to @2176 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2176 to @2139 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2183",
       "to": "pmf_dScMgCurling_c_Bit_StateFallStart",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Bit_StateFallStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x29c loads 0x0213c224 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_StateFallStart at 0x020e0884). Re-keyed from @2212 to @2214 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2214 to @2220 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2220 to @2183 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Bit_StateFallStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x29c loads 0x0213c224 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_StateFallStart at 0x020e0884). Re-keyed from @2212 to @2214 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2214 to @2220 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2220 to @2183 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2153",
       "to": "pmf_dScMgCurling_c_Stone_Collide",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Stone_Collide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x250 loads 0x0213c22c in the ROM) and by its own relocation target (dScMgCurling_c::Stone_Collide at 0x020e285c). Re-keyed from @2182 to @2184 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2184 to @2190 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2190 to @2153 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Stone_Collide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x250 loads 0x0213c22c in the ROM) and by its own relocation target (dScMgCurling_c::Stone_Collide at 0x020e285c). Re-keyed from @2182 to @2184 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2184 to @2190 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2190 to @2153 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2161",
       "to": "pmf_dScMgCurling_c_Bit_PickKind",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Bit_PickKind, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x264 loads 0x0213c234 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_PickKind at 0x020e1264). Re-keyed from @2190 to @2192 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2192 to @2198 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2198 to @2161 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Bit_PickKind, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x264 loads 0x0213c234 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_PickKind at 0x020e1264). Re-keyed from @2190 to @2192 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2192 to @2198 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2198 to @2161 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2157",
       "to": "pmf_dScMgCurling_c_Aim_WaitTouch",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Aim_WaitTouch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x258 loads 0x0213c23c in the ROM) and by its own relocation target (dScMgCurling_c::Aim_WaitTouch at 0x020e1b54). Re-keyed from @2186 to @2188 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2188 to @2194 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2194 to @2157 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Aim_WaitTouch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x258 loads 0x0213c23c in the ROM) and by its own relocation target (dScMgCurling_c::Aim_WaitTouch at 0x020e1b54). Re-keyed from @2186 to @2188 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2188 to @2194 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2194 to @2157 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2151",
       "to": "pmf_dScMgCurling_c_Stone_Slide",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Stone_Slide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x248 loads 0x0213c244 in the ROM) and by its own relocation target (dScMgCurling_c::Stone_Slide at 0x020e2868). Re-keyed from @2180 to @2182 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2182 to @2188 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2188 to @2151 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Stone_Slide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x248 loads 0x0213c244 in the ROM) and by its own relocation target (dScMgCurling_c::Stone_Slide at 0x020e2868). Re-keyed from @2180 to @2182 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2182 to @2188 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2188 to @2151 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2173",
       "to": "pmf_dScMgCurling_c_BitB_StateDriftStop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitB_StateDriftStop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x284 loads 0x0213c24c in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StateDriftStop at 0x020e0e18). Re-keyed from @2202 to @2204 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2204 to @2210 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2210 to @2173 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitB_StateDriftStop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x284 loads 0x0213c24c in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StateDriftStop at 0x020e0e18). Re-keyed from @2202 to @2204 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2204 to @2210 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2210 to @2173 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2147",
       "to": "pmf_dScMgCurling_c_Scene_Idle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Scene_Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x240 loads 0x0213c254 in the ROM) and by its own relocation target (dScMgCurling_c::Scene_Idle at 0x020e2eb8). Re-keyed from @2176 to @2178 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2178 to @2184 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2184 to @2147 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Scene_Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x240 loads 0x0213c254 in the ROM) and by its own relocation target (dScMgCurling_c::Scene_Idle at 0x020e2eb8). Re-keyed from @2176 to @2178 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2178 to @2184 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2184 to @2147 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2155",
       "to": "pmf_dScMgCurling_c_Stone_Drag",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Stone_Drag, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x254 loads 0x0213c25c in the ROM) and by its own relocation target (dScMgCurling_c::Stone_Drag at 0x020e26f8). Re-keyed from @2184 to @2186 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2186 to @2192 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2192 to @2155 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Stone_Drag, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x254 loads 0x0213c25c in the ROM) and by its own relocation target (dScMgCurling_c::Stone_Drag at 0x020e26f8). Re-keyed from @2184 to @2186 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2186 to @2192 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2192 to @2155 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2171",
       "to": "pmf_dScMgCurling_c_BitB_StateDriftLeft",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitB_StateDriftLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x27c loads 0x0213c26c in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StateDriftLeft at 0x020e0edc). Re-keyed from @2200 to @2202 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2202 to @2208 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2208 to @2171 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitB_StateDriftLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x27c loads 0x0213c26c in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StateDriftLeft at 0x020e0edc). Re-keyed from @2200 to @2202 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2202 to @2208 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2208 to @2171 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2169",
       "to": "pmf_dScMgCurling_c_BitB_StateDriftRight",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitB_StateDriftRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x278 loads 0x0213c274 in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StateDriftRight at 0x020e0ff0). Re-keyed from @2198 to @2200 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2200 to @2206 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2206 to @2169 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitB_StateDriftRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x278 loads 0x0213c274 in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StateDriftRight at 0x020e0ff0). Re-keyed from @2198 to @2200 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2200 to @2206 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2206 to @2169 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2187",
       "to": "pmf_dScMgCurling_c_Bit_StateFallSlowDown",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Bit_StateFallSlowDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x2a4 loads 0x0213c27c in the ROM) and by its own relocation target (dScMgCurling_c::Bit_StateFallSlowDown at 0x020e071c). Re-keyed from @2216 to @2218 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2218 to @2224 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2224 to @2187 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Bit_StateFallSlowDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x2a4 loads 0x0213c27c in the ROM) and by its own relocation target (dScMgCurling_c::Bit_StateFallSlowDown at 0x020e071c). Re-keyed from @2216 to @2218 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2218 to @2224 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2224 to @2187 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2185",
       "to": "pmf_dScMgCurling_c_Bit_StateFallSpeedUp",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Bit_StateFallSpeedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x2a0 loads 0x0213c284 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_StateFallSpeedUp at 0x020e07b0). Re-keyed from @2214 to @2216 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2216 to @2222 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2222 to @2185 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Bit_StateFallSpeedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x2a0 loads 0x0213c284 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_StateFallSpeedUp at 0x020e07b0). Re-keyed from @2214 to @2216 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2216 to @2222 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2222 to @2185 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2167",
       "to": "pmf_dScMgCurling_c_BitB_StatePause",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitB_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x274 loads 0x0213c28c in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StatePause at 0x020e1100). Re-keyed from @2196 to @2198 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2198 to @2204 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2204 to @2167 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitB_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x274 loads 0x0213c28c in the ROM) and by its own relocation target (dScMgCurling_c::BitB_StatePause at 0x020e1100). Re-keyed from @2196 to @2198 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2198 to @2204 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2204 to @2167 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2165",
       "to": "pmf_dScMgCurling_c_Bit_RunKindA",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Bit_RunKindA, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x270 loads 0x0213c294 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_RunKindA at 0x020e0d84). Re-keyed from @2194 to @2196 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2196 to @2202 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2202 to @2165 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Bit_RunKindA, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x270 loads 0x0213c294 in the ROM) and by its own relocation target (dScMgCurling_c::Bit_RunKindA at 0x020e0d84). Re-keyed from @2194 to @2196 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2196 to @2202 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2202 to @2165 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2163",
       "to": "pmf_dScMgCurling_c_Bit_RunKindB",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Bit_RunKindB, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x26c loads 0x0213c29c in the ROM) and by its own relocation target (dScMgCurling_c::Bit_RunKindB at 0x020e1214). Re-keyed from @2192 to @2194 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2194 to @2200 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2200 to @2163 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Bit_RunKindB, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x26c loads 0x0213c29c in the ROM) and by its own relocation target (dScMgCurling_c::Bit_RunKindB at 0x020e1214). Re-keyed from @2192 to @2194 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2194 to @2200 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2200 to @2163 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2175",
       "to": "pmf_dScMgCurling_c_BitA_StatePause",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::BitA_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x288 loads 0x0213c2a4 in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StatePause at 0x020e0ca0). Re-keyed from @2204 to @2206 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2206 to @2212 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2212 to @2175 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::BitA_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x288 loads 0x0213c2a4 in the ROM) and by its own relocation target (dScMgCurling_c::BitA_StatePause at 0x020e0ca0). Re-keyed from @2204 to @2206 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2206 to @2212 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2212 to @2175 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2143",
       "to": "pmf_dScMgCurling_c_Scene_Score",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Scene_Score, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x238 loads 0x0213c2b4 in the ROM) and by its own relocation target (dScMgCurling_c::Scene_Score at 0x020e2f78). Re-keyed from @2172 to @2174 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2174 to @2180 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2180 to @2143 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Scene_Score, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x238 loads 0x0213c2b4 in the ROM) and by its own relocation target (dScMgCurling_c::Scene_Score at 0x020e2f78). Re-keyed from @2172 to @2174 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2174 to @2180 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2180 to @2143 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2159",
       "to": "pmf_dScMgCurling_c_Aim_Swing",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_curling.cpp assigns &dScMgCurling_c::Aim_Swing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_curling.cpp+0x260 loads 0x0213c2bc in the ROM) and by its own relocation target (dScMgCurling_c::Aim_Swing at 0x020e1854). Re-keyed from @2188 to @2190 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2190 to @2196 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2196 to @2159 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_shuffle_shell.cpp assigns &dScMgCurling_c::Aim_Swing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_shuffle_shell.cpp+0x260 loads 0x0213c2bc in the ROM) and by its own relocation target (dScMgCurling_c::Aim_Swing at 0x020e1854). Re-keyed from @2188 to @2190 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2190 to @2196 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @2196 to @2159 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

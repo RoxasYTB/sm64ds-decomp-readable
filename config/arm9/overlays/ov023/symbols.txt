@@ -11,8 +11,8 @@ sFireMtArea0TexAnimRotations kind:data(any) addr:0x02111760
 sFireMtArea0TexAnimScales kind:data(any) addr:0x02111764
 sFireMtArea0TexAnimMaterials kind:data(any) addr:0x02111768
 sFireMtArea0TexAnimTranslations kind:data(any) addr:0x02111784
-__sinit_d_a_obj_fm_battan.cpp kind:function(arm,size=0x6c) addr:0x02111aa8
-.p__sinit_d_a_obj_fm_battan.cpp kind:data(word) addr:0x02111b14
+__sinit_squasher.cpp kind:function(arm,size=0x6c) addr:0x02111aa8
+.p__sinit_squasher.cpp kind:data(word) addr:0x02111b14
 sFireMtMinimapTiles kind:data(any) addr:0x02111b20
 sFireMtStarCamera kind:data(any) addr:0x02111b24
 sFireMtArea0ObjTable kind:data(any) addr:0x02111b28

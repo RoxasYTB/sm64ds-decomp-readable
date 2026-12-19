@@ -1,8 +1,8 @@
 {
   "id": "arm9/wbt_api",
   "module": "arm9",
-  "source": "src/engine/wbt/wbt_api.c",
-  "promoted_source": "src/engine/wbt/wbt_api.c",
+  "source": "src/lib/nitro/wbt/wbt_interface.c",
+  "promoted_source": "src/lib/nitro/wbt/wbt_interface.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",

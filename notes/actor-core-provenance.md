@@ -1,6 +1,6 @@
 # Actor core: provenance
 
-Everything here was moved out of `include/dActor_c.h`, `include/fBase_c.h` and the
+Everything here was moved out of `include/game/actor/game_actor.h`, `include/game/framework/process_root.h` and the
 `dActor_c`/`fBase_c` constructor sources so that those files read like game source
 rather than a lab notebook. Nothing was deleted: the matching constraints those
 essays carried are still stated, condensed, at their site in the header, and the
@@ -15,7 +15,7 @@ See also `notes/actor-vtables.md`, `notes/mwccarm-codegen.md`, `notes/actor-nami
 `fBase_c`'s code is one contiguous run, `0x02043444..0x02043f4c`, 25 functions.
 
 That range is a correction. The banner used to say `0x02043494..0x02043e04` and
-both ends were wrong; `src/runtime/actor/ActorBase.cpp` reconciled it against the
+both ends were wrong; `src/game/actor/actor_core.cpp` reconciled it against the
 cartridge while rebuilding the translation unit.
 
 * `0x02043444` is the real start: `_ZN7fBase_cnwEj`, this class's own
@@ -46,14 +46,14 @@ primitives this class calls. Different translation unit; not part of the run abo
 The same constructor does `add r5, r4, #0x14` and passes r5 to
 `SceneNode::SceneNode`, then writes an owner back-pointer with `str r4, [r5, #0x10]`
 -- which pins `sceneNode` at `0x14` and makes it `0x14` bytes, not the `0x10`
-that `include/ActorBase__SceneNode.h` describes. It then initialises two identical
+that `include/game/actor/actor_scene_node.h` describes. It then initialises two identical
 `0x10`-byte nodes at `r5+0x14` (`0x28`) and `r5+0x24` (`0x38`), the two the
 destructor tears down in reverse order.
 
 ## 3. `fBase_c` vtable order
 
 Read directly out of `_ZTV7fBase_c` (`0x02099edc`, 18 slots). Every slot resolves
-to a named function, so no inference was needed here -- unlike `include/dFader_c.h`.
+to a named function, so no inference was needed here -- unlike `include/engine/display/screen_fader.h`.
 Two consequences, both easy to get wrong:
 
 * The destructor is at slots 16/17, NOT 0/1. Slot index follows declaration
@@ -93,7 +93,7 @@ virtuals still take 18..30 from their declaration order, because new slots appen
 after the inherited table.
 
 What makes that safe for `dActor_c` is where the destructor is defined.
-`src/runtime/actor/d_actor.cpp` defines one out-of-line `~dActor_c()`, which is
+`src/game/actor/game_actor.cpp` defines one out-of-line `~dActor_c()`, which is
 the key function, so that object also emits `_ZTV8dActor_c`, `_ZTI8dActor_c`
 and `_ZTS8dActor_c`. Those copies are deadstrip-data at their symbols.txt
 homes; the link keeps the retail table. The same definition emits D2, then D0,
@@ -106,8 +106,8 @@ function then. That split is gone. Defining the real destructor in a second
 TU, or dropping the deadstrip, would publish another vtable on top of the
 module's gap object.
 
-`include/fBase_c.h` still reaches the old end differently: it does declare
-`InitResources` (slot 0) in-class, but `src/runtime/actor/ActorBase.cpp`
+`include/game/framework/process_root.h` still reaches the old end differently: it does declare
+`InitResources` (slot 0) in-class, but `src/game/actor/actor_core.cpp`
 deliberately defines it as an `extern "C"` free function rather than a method. Do
 not "fix" that file into a real method, and do not remove the declaration from
 `fBase_c.h` -- removing it would delete slot 0 and shift all 18 slots.
@@ -131,7 +131,7 @@ D1 body plus those instructions:
     fBase_c::~fBase_c [D0]  0x02043d78  0x44 = D1's 0x30 + 0x14
     dBase_c::~dBase_c [D0]  0x02013ea4  0x38 = D1's 0x24 + 0x14
 
-Compiled without the declaration, `src/runtime/actor/ActorDerived.cpp`'s D0 came out the
+Compiled without the declaration, `src/game/actor/actor_derived_classes.cpp`'s D0 came out the
 wrong SIZE (`999 word(s) differ`); with it, 5/5 MATCH.
 
 Why it is declared on `dActor_c` as well as on `fBase_c`: mwcc inlines
@@ -143,11 +143,11 @@ whose D0 the ROM shows inlining it. `dEnemyBase_c` carries its own copy for the
 same reason: it is a flattened struct that does not derive from `dActor_c` in
 these headers. No `src/` file still declares a local `struct dActor_c :
 fBase_c`. The `EndKuppaScript` shard did, with its own shadow `fBase_c`; the
-KuppaScript TU ([src/KuppaScript.cpp](../src/KuppaScript.cpp)) replaced it and
+KuppaScript TU ([src/game/cutscene/cutscene_script.cpp](../src/KuppaScript.cpp)) replaced it and
 uses the real `dActor_c`. There was a second, the one-function shard behind
 `func_ov002_020b7e1c`; the daObjMarioCap_c
 promotion folded it into
-[src/game/actors/d_a_obj_mario_cap.cpp](../src/game/actors/d_a_obj_mario_cap.cpp), where the
+[src/game/actors/item/cap.cpp](../src/game/actors/d_a_obj_mario_cap.cpp), where the
 real `dActor_c` and `fBase_c` are in scope and the shadow is gone.
 
 No layout effect: an inline non-virtual member adds no field and no vtable slot,
@@ -156,7 +156,7 @@ and the `0x50` / `0xd4` size assertions still hold.
 ### 6a. Why the deallocator is declared with a `void *` second parameter
 
 `_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE` is spelt in `dActor_c.h` and `fBase_c.h`
-EXACTLY as `include/decl_common.h` spells it, deliberately. The mangled name says
+EXACTLY as `include/game/game_decls.h` spells it, deliberately. The mangled name says
 the second parameter is a `Heap*`, and `decl_common.h` says `void*`; declaring the
 honest type in the actor headers instead makes two incompatible `extern "C"`
 declarations of one name visible in the same translation unit, which mwcc rejects
@@ -168,7 +168,7 @@ once, for every caller at the same time.
 
 CW 1.2 rejects an in-class declaration of `operator new` ("illegal 'operator'
 declaration"), and it is neither virtual nor layout-affecting, so
-`src/runtime/actor/ActorBase.cpp` defines it under its mangled name instead.
+`src/game/actor/actor_core.cpp` defines it under its mangled name instead.
 
 ## 7. `dActor_c` field widths -- the `0x080..0x0ab` block
 
@@ -193,13 +193,13 @@ they are `dActor_c`'s and four bytes wide.
 
 The `#else` C branch carried `pad_0a4`/`pad_0ac` long after the C++ branch above
 promoted them to real `s32` fields -- a drift no gate could catch, because until
-`include/daDoor_c.h`'s own C branch nested this struct, NO C translation unit in the
+`include/game/actors/object/door.h`'s own C branch nested this struct, NO C translation unit in the
 tree included the header at all and the whole `#else` was dead. The two spellings
 now agree field for field.
 
 ## 8. `dActor_c` field names recovered in this pass
 
-Named from matched bodies only. See `include/dActor_c.h` for the short form.
+Named from matched bodies only. See `include/game/actor/game_actor.h` for the short form.
 
 | offset | name | evidence |
 | --- | --- | --- |
@@ -229,15 +229,15 @@ read nor set -- measured by building both, not assumed.
 
 * slot 20 `Virtual50` -- still `int`; untested.
 * slot 21 `OnGroundPounded` -- `daObjPile_c::OnGroundPounded` ([ov091](../config/arm9/overlays/ov091/symbols.txt) `0x02133648`)
-  compares two class fields and returns early on either. See `include/daObjPile_c.h`.
+  compares two class fields and returns early on either. See `include/game/actors/object/stump.h`.
   `daObjBlockL_c`'s and `daObjHatenaBlock_c`'s overrides happened not to trigger the
   difference under `int` and were re-verified under `void`, so the correction is
   free there.
 * slot 24 `OnKicked` -- `daObjBlockL_c::OnKicked` ([ov002](../config/arm9/overlays/ov002/symbols.txt) `0x020b36dc`) has two
-  locals and two early returns. See `include/daObjBlockL_c.h`.
+  locals and two early returns. See `include/game/actors/object/brick_block.h`.
 * slot 27 `OnHitByMegaChar` -- `daObjPile_c::OnHitByMegaChar` ([ov091](../config/arm9/overlays/ov091/symbols.txt) `0x021335d4`):
   four early-return field checks, 6-word register mismatch under `int`, exact
-  match under `void`. See `include/daObjPile_c.h`. The two already-landed overrides,
+  match under `void`. See `include/game/actors/object/stump.h`. The two already-landed overrides,
   `dScMgSlot1_c`'s and `daObjMaruta_c`'s, have no locals or early returns, so the
   correction is a re-verified no-op for them.
 * slot 30 `OnAimedAtWithEggReturnVec` returns a `Vector3` BY VALUE, and the ROM
@@ -320,7 +320,7 @@ name. Recorded, deliberately not renamed.
 ## 13. The cylinder-collision group
 
 `0x0200f7a8..0x02010c5c`. Everything here reads a `dCc_c` the caller already has;
-see `include/dCc_c.h` for the layout (`0x18` flags, `0x20` hitFlags, `0x24`
+see `include/engine/collision/hitbox.h` for the layout (`0x18` flags, `0x20` hitFlags, `0x24`
 otherOwner).
 
 `FindEgg` and `FindExplosionActor` are the same function twice over. Both ask
@@ -433,7 +433,7 @@ when the player takes any actor into its mouth. That word is
 `dActor_c::mEatingPlayer`; it was once redeclared in each subclass (or left there
 as `pad_0d0`). The assertion also does work of its own: the two spellings are held to each other, a
 field retyped without shrinking the pad after it stops compiling, and
-`include/daPly_c.h` becomes checkable -- a derived struct's fields start at its
+`include/game/player/player_actor.h` becomes checkable -- a derived struct's fields start at its
 base's size, and `tools/check_header_offsets.py` will not guess that number.
 
 ## 19. `dActor_c::BeforeBehavior` -- flag bits, and a dead lever
@@ -468,7 +468,7 @@ only the objects do.
 
 ## 20. `decl_*.h` C linkage
 
-`include/decl_Actor.h` and `include/decl_ActorBase.h` (and their siblings) declare
+`include/game/actor/actor_decls.h` and `include/game/actor/actor_base_decls.h` (and their siblings) declare
 ROM symbols by their exact final names, so a C++ translation unit including them
 must not mangle them -- a bare `void Foo(int);` seen from C++ emits `_Z3Fooi`,
 which exists nowhere. The file still byte-matches, because `match.py` compares

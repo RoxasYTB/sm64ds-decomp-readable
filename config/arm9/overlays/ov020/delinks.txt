@@ -4,7 +4,7 @@
     .ctor       start:0x02113768 end:0x02113770 kind:rodata align:4
     .data       start:0x02113780 end:0x02114aa0 kind:data align:32
     .bss        start:0x02114aa0 end:0x02114b20 kind:bss align:32
-src/game/actors/d_a_book.cpp:
+src/game/actors/enemy/flying_book.cpp:
     complete
     .text start:0x021111a0 end:0x02112938
     .init start:0x02113674 end:0x0211372c
@@ -12,7 +12,7 @@ src/game/actors/d_a_book.cpp:
     .data start:0x02114828 end:0x021149d8
     .bss start:0x02114aa0 end:0x02114af0
 
-src/game/actors/d_a_chair.cpp:
+src/game/actors/enemy/haunted_chair.cpp:
     complete
     .text start:0x02112938 end:0x021134e4
     .init start:0x0211372c end:0x02113768
@@ -20,7 +20,7 @@ src/game/actors/d_a_chair.cpp:
     .bss start:0x02114af0 end:0x02114b20
     .data start:0x021149e4 end:0x02114aa0
 
-src/game/stages/d_s_map_ov020.cpp:
+src/game/stage/course/big_boos_haunt.cpp:
     complete
     .rodata start:0x021134e4 end:0x02113674
     .data start:0x02113780 end:0x02114828

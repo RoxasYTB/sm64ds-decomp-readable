@@ -1,8 +1,8 @@
 {
   "id": "arm9/myFS_ReadFile",
   "module": "arm9",
-  "source": "src/myFS_ReadFile.cpp",
-  "promoted_source": "src/myFS_ReadFile.cpp",
+  "source": "src/engine/file/file_read_whole.cpp",
+  "promoted_source": "src/engine/file/file_read_whole.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -26,42 +26,42 @@
       "symbol": "myFS_ReadFile",
       "address": "0x02018d48",
       "size": "0x50",
-      "legacy_source": "src/myFS_ReadFile.cpp",
+      "legacy_source": "src/engine/file/file_read_whole.cpp",
       "ordinal": 0
     },
     {
       "symbol": "myFS_OpenFile",
       "address": "0x02018d98",
       "size": "0x2c",
-      "legacy_source": "src/myFS_ReadFile.cpp",
+      "legacy_source": "src/engine/file/file_read_whole.cpp",
       "ordinal": 1
     },
     {
       "symbol": "myFS_OpenFileFast",
       "address": "0x02018dc4",
       "size": "0x3c",
-      "legacy_source": "src/myFS_ReadFile.cpp",
+      "legacy_source": "src/engine/file/file_read_whole.cpp",
       "ordinal": 2
     },
     {
       "symbol": "myFS_OpenFileDirect",
       "address": "0x02018e00",
       "size": "0x3c",
-      "legacy_source": "src/myFS_ReadFile.cpp",
+      "legacy_source": "src/engine/file/file_read_whole.cpp",
       "ordinal": 3
     },
     {
       "symbol": "myFS_ConvertPathToFileID",
       "address": "0x02018e3c",
       "size": "0x2c",
-      "legacy_source": "src/myFS_ReadFile.cpp",
+      "legacy_source": "src/engine/file/file_read_whole.cpp",
       "ordinal": 4
     },
     {
       "symbol": "myFS_ReportFailure",
       "address": "0x02018e68",
       "size": "0x38",
-      "legacy_source": "src/myFS_ReadFile.cpp",
+      "legacy_source": "src/engine/file/file_read_whole.cpp",
       "ordinal": 5
     }
   ],

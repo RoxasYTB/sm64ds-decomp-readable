@@ -59,7 +59,7 @@
   },
   "key_function": {
     "symbol": "_ZN13dScMgTeresa_cD1Ev",
-    "why": "include/dScMgTeresa_c.h declares the destructor out of line and declares it first, so the destructor is the class's key function and the TU that defines it emits _ZTV/_ZTI/_ZTS for the whole chain.",
+    "why": "include/minigame/hide_and_boo_seek.h declares the destructor out of line and declares it first, so the destructor is the class's key function and the TU that defines it emits _ZTV/_ZTI/_ZTS for the whole chain.",
     "consequence_if_made_inline": "The key function would move to InitResources at 0x021203fc, which lies ABOVE the sourceless hole and so cannot be in the same licensed TU as the destructor pair. That TU would then emit no vtable, nothing would odr-use the inline destructor, and neither D1 nor D0 would be emitted at all -- measured on a probe TU that includes an inline-destructor header plus one trivial function: one .text section, no destructor, no vtable. The header therefore needs no edit."
   },
   "candidate_text": {
@@ -76,7 +76,7 @@
     "That ordinals 0..47 are a whole original TU. They are the largest contiguous run this tree can license, which is a build fact, not a boundary fact. boundary_confidence stays medium.",
     "The real types behind the three mutually contradictory `struct C` views the legacy sources carry (+0x4be0/+0x4be1 with the PMF table at sTeresaBigBooStateTable, +0x4bba/+0x4bbc with sTeresaRevealStateTable, and a bare 0x24-stride row walk), and behind `struct Elem`. Every offset used is byte-proved by the matching members, but the field names and the element types are not recovered; the names in the promoted source (TeresaPmfA, TeresaPmfB, RowArray, SlotElem, HudElem, BooArray, View, Work) are coined for this file and carry no ROM evidence.",
     "That DrawBoos belongs to this class. It is reached only by an arm_call from 0x02120384, inside _ZN13dScMgTeresa_c10StartRoundEi, so adjacency plus one call site is all that places it.",
-    "The name 'Virtual50' for slot 20 and 'Virtual88' for slot 34 -- both are placeholders carried from include/dScMgBase_c.h, not recovered names."
+    "The name 'Virtual50' for slot 20 and 'Virtual88' for slot 34 -- both are placeholders carried from include/minigame/minigame_scene_base.h, not recovered names."
   ],
   "related_modules": [
     { "module": "main",  "module_base": "0x02004000", "role": "inherited slots, ABI type-info implementation, and the dScene_c/dBase_c/fBase_c typeinfo records" },

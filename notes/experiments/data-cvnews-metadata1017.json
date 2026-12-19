@@ -7,7 +7,7 @@
   "completion": "partial; independent acceptance pending",
   "scope": {
     "module": "ov021",
-    "source": "src/game/actors/d_a_obj_cv_news_lift.cpp",
+    "source": "src/game/actors/platform/work_elevator.cpp",
     "rodata": [
       "0x02114740",
       "0x02114748"
@@ -1441,8 +1441,8 @@
     }
   ],
   "source_input_sha256": {
-    "src/game/actors/d_a_obj_cv_news_lift.cpp": "5d3e8d8187caa8d652ef599e6374e68d6e68a609deebb8cc974962340dcba390",
-    "include/daObjCvNewsLift_c.h": "c83e98a672f4bb530612094c670eef3622a62aeca4f17c515fbe0dac17213a53",
+    "src/game/actors/platform/work_elevator.cpp": "5d3e8d8187caa8d652ef599e6374e68d6e68a609deebb8cc974962340dcba390",
+    "include/game/actors/platform/work_elevator.h": "c83e98a672f4bb530612094c670eef3622a62aeca4f17c515fbe0dac17213a53",
     "config/tu_manifest.d/ov021/daObjCvNewsLift_c.json": "420340ca3060e50cf69f1008ccc3969b16c8c145c194c769da9343c0c795987d",
     "config/arm9/overlays/ov021/symbols.txt": "f038a789c862ec8ed91f70746300bd8abf1bf25546f92c9881214d45546c34f4",
     "config/arm9/overlays/ov021/delinks.txt": "8c1e65eb17bb5916f39b8103d2954a32731d79bb91b22b39efb727abde12fcbf"
@@ -1519,10 +1519,10 @@
       "id": "NEWSLIFT-0923-R5",
       "issue": "#4048",
       "kind": "reconstruction",
-      "location": "config/decl-agreement-baseline.json keys (func_ov021_02111434, include/decl_common.h: return:int) and (data_ov021_02114a20, src/actors/daObjCvNewsLift_c.cpp: return:Vector3 [] against the int [] placeholder)",
+      "location": "config/decl-agreement-baseline.json keys (func_ov021_02111434, include/game/game_decls.h: return:int) and (data_ov021_02114a20, src/actors/daObjCvNewsLift_c.cpp: return:Vector3 [] against the int [] placeholder)",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
-      "reason": "decl_common.h is a shared header this task did not reserve. Fixing it needs a reservation and fan-out byte proof. The keys were banked in place, with no re-sort and order preserved. Deferred to a follow-up that reserves include/decl_common.h. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
-      "summary": "include/decl_common.h still declares the ov021 helpers with int placeholders. There func_ov021_02111434 returns int, but the definition is void; data_ov021_02114a20 is int[] there and Vector3[] in the TU. These disagreements are banked in the decl baseline, not fixed.",
+      "reason": "decl_common.h is a shared header this task did not reserve. Fixing it needs a reservation and fan-out byte proof. The keys were banked in place, with no re-sort and order preserved. Deferred to a follow-up that reserves include/game/game_decls.h. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
+      "summary": "include/game/game_decls.h still declares the ov021 helpers with int placeholders. There func_ov021_02111434 returns int, but the definition is void; data_ov021_02114a20 is int[] there and Vector3[] in the TU. These disagreements are banked in the decl baseline, not fixed.",
       "historical_issue": "#3073"
     },
     {
@@ -1552,7 +1552,7 @@
       "id": "NEWSLIFT-0923-R8",
       "issue": "#3073",
       "kind": "reconstruction",
-      "location": "include/daObjCvNewsLift_c.h header comment",
+      "location": "include/game/actors/platform/work_elevator.h header comment",
       "owner": "class owner of daObjCvNewsLift_c on issue #3073 (next producer task scheduled by claude-promo-coord-0923)",
       "reason": "Historical predecessor finding already resolved before this task; see inherited R8 and the current pinned source/header. This metadata slice preserves all existing emitted definitions.",
       "summary": "Disclosure gap: the comment says names below 0xc40 follow the array types and names from 0xc4c on are inferred. That leaves mHomePos (0xc40) unclassified, although it too is inferred from use. The handoff correctly says 'from 0xc40 on'."
@@ -1604,8 +1604,8 @@
       "disposition": "fixed",
       "id": "R4",
       "kind": "reconstruction",
-      "location": "src/actors/daObjCvNewsLift_c.cpp, include/daObjCvNewsLift_c.h, config/arm9/overlays/ov021/symbols.txt",
-      "reason": "All 12 are real members (7 non-virtual, 5 static). Names match bodies: UpdateClsnTransforms and UpdateModelTransforms rebuild the collision and model matrices; OnPlatformNRide stores N into mLoweredPlatform and is called from PlatformNCallback, which InitResources registers on mPlatformColliders[N]; OnMainMeshRide and MainMeshCallback belong to mMeshCollider. The header marks the seven non-virtual names coined; the static-callback comment does not (see V3). The 12 symbols.txt rows are renamed in place at the same addresses and sizes; the five literal-pool loads (0x02111ea4 to 0x02111ec0) and the arm_calls are address-keyed in relocs.txt. No src or port consumer of the old names remains (only include/decl_common.h, see R5, and generated docs).",
+      "location": "src/actors/daObjCvNewsLift_c.cpp, include/game/actors/platform/work_elevator.h, config/arm9/overlays/ov021/symbols.txt",
+      "reason": "All 12 are real members (7 non-virtual, 5 static). Names match bodies: UpdateClsnTransforms and UpdateModelTransforms rebuild the collision and model matrices; OnPlatformNRide stores N into mLoweredPlatform and is called from PlatformNCallback, which InitResources registers on mPlatformColliders[N]; OnMainMeshRide and MainMeshCallback belong to mMeshCollider. The header marks the seven non-virtual names coined; the static-callback comment does not (see V3). The 12 symbols.txt rows are renamed in place at the same addresses and sizes; the five literal-pool loads (0x02111ea4 to 0x02111ec0) and the arm_calls are address-keyed in relocs.txt. No src or port consumer of the old names remains (only include/game/game_decls.h, see R5, and generated docs).",
       "summary": "Twelve unnamed func_ov021_* helpers"
     },
     {
@@ -1613,7 +1613,7 @@
       "id": "R5",
       "issue": "#4048",
       "kind": "reconstruction",
-      "location": "include/decl_common.h lines 1438, 2542, 2543",
+      "location": "include/game/game_decls.h lines 1438, 2542, 2543",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "decl_common.h is reserved by the running task jump-contract-repair-0918 (verified in v2 list). Its lines now name no defined symbol and no file uses them. Empty diff in this commit, as ruled. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "int placeholders for the ov021 helpers",
@@ -1626,7 +1626,7 @@
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp NewsLiftFile",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
-      "reason": "Verified: the _ZN13SharedFilePtr4LoadEv definition declares {unsigned short fileID; unsigned char numRefs; void *filePtr;}, reads fileID and writes filePtr at +4. The new fields match (numRefs is evidenced by that declaration only). The shadow remains because include/SharedFilePtr.h is a shared header that declares no fields. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
+      "reason": "Verified: the _ZN13SharedFilePtr4LoadEv definition declares {unsigned short fileID; unsigned char numRefs; void *filePtr;}, reads fileID and writes filePtr at +4. The new fields match (numRefs is evidenced by that declaration only). The shadow remains because include/engine/file/shared_file_ref.h is a shared header that declares no fields. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "NewsLiftFile shadow of SharedFilePtr, Vector3 casts, volatile levers",
       "historical_issue": "#3073"
     },
@@ -1645,7 +1645,7 @@
       "disposition": "fixed",
       "id": "R8",
       "kind": "reconstruction",
-      "location": "include/daObjCvNewsLift_c.h header comment",
+      "location": "include/game/actors/platform/work_elevator.h header comment",
       "reason": "The comment now says the names from 0xc40 on are inferred, and mHomePos is at 0xc40.",
       "summary": "mHomePos (0xc40) was not classified"
     },
@@ -1678,7 +1678,7 @@
       "id": "V3",
       "issue": "#4048",
       "kind": "reconstruction",
-      "location": "include/daObjCvNewsLift_c.h, comment above the five static callbacks",
+      "location": "include/game/actors/platform/work_elevator.h, comment above the five static callbacks",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "A missing optional detail, not a false statement: the handoff says so explicitly, and the ROM has no names for these functions. Header edit for a later readability pass. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "The comment on Platform0Callback..Platform3Callback and MainMeshCallback does not say the names are coined, unlike the non-virtual block.",
@@ -1698,7 +1698,7 @@
       "id": "cvnews-clps-contract-001",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "include/decl_common.h:23 and CLPS blocks02113a60/02113a80",
+      "location": "include/game/game_decls.h:23 and CLPS blocks02113a60/02113a80",
       "summary": "Existing shared Matrix4x3 declarations disagree with the two16-byte collision-property blocks.",
       "reason": "Header reserved by jump-contract-repair-0918. Keep both blocks outside this task; a separate owned correction and consumer proof must precede typed source migration. Do not hide the conflicting declaration or turn FF padding into object storage.",
       "issue": "#4048",

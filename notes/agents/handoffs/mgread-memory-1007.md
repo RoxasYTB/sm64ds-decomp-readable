@@ -4,7 +4,7 @@ This commit is the local producer candidate for task `mgread-memory-1007`.
 Producer session: `codex-mgread-memory-1007`. Source/workflow input:
 `f1333dd9a366eac154d404cad8d552f0270a0ccc`.
 
-Scope: `src/minigames/d_s_mg_memory.cpp`, class `dScMgMemory_c`, production
+Scope: `src/minigame/memory_match.cpp`, class `dScMgMemory_c`, production
 ov006 `[0x020f3834, 0x020f5564)`, 47 functions / 7,472 bytes. No header,
 manifest, enrollment, attribution, or symbol identity changes.
 

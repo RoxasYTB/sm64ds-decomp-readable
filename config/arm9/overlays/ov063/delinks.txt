@@ -14,7 +14,7 @@
     .data.thclps start:0x0211ec98 end:0x0211ecb8 kind:data align:4
     .data.piano start:0x0211ecb8 end:0x0211edc0 kind:data align:4
     .bss        start:0x0211edc0 end:0x0211efe0 kind:bss align:32
-src/game/actors/d_a_trs.cpp:
+src/game/actors/enemy/boo.cpp:
     complete
     .data start:0x0211e7e0 end:0x0211e828
     .text start:0x02115ee0 end:0x0211c600
@@ -23,7 +23,7 @@ src/game/actors/d_a_trs.cpp:
     .rodata start:0x0211e1c0 end:0x0211e26c
     .bss start:0x0211edc0 end:0x0211ee98
 
-src/game/actors/d_a_trs_trap.cpp:
+src/game/actors/object/mansion_trap_door.cpp:
     complete
     .text start:0x0211c600 end:0x0211d270
     .init start:0x0211e3cc end:0x0211e590
@@ -38,11 +38,11 @@ src/game/actors/d_a_trs_trap.cpp:
     .data.clps3 start:0x0211ec78 end:0x0211ec98
     .bss start:0x0211ee98 end:0x0211ef58
 
-src/game/actors/d_a_trs_trap_classinits.cpp:
+src/game/actors/object/mansion_trap_door_setup.cpp:
     complete
     .text start:0x0211d270 end:0x0211d3a0
 
-src/game/actors/d_a_obj_th_fall_block.cpp:
+src/game/actors/platform/mansion_falling_block.cpp:
     complete
     .data.tail start:0x0211eb10 end:0x0211eb1c
     .data.thclps2 start:0x0211ebd8 end:0x0211ebf8
@@ -52,7 +52,7 @@ src/game/actors/d_a_obj_th_fall_block.cpp:
     .ctor start:0x0211e704 end:0x0211e708
     .bss start:0x0211ef58 end:0x0211ef80
 
-src/game/actors/d_a_piano.cpp:
+src/game/actors/enemy/mad_piano.cpp:
     complete
     .text start:0x0211d4b8 end:0x0211e1c0
     .init start:0x0211e5fc end:0x0211e6fc

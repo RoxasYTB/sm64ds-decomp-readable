@@ -14,7 +14,7 @@ The production fader TU owns all 30 functions in arm9
 intact-object policy. No enrollment, layout, shared header, symbol, attribution,
 actor, or minigame change is included.
 
-- `src/runtime/graphics/fader/d_fader.cpp`: remove seven unnecessary field casts;
+- `src/engine/display/screen_fader.cpp`: remove seven unnecessary field casts;
   use native cstd, CP15, GX/GXS and ApproachLinear calls; agree with the latter's
   int return/reference parameter; type three matrix pointers; remove stale claims.
 - `config/tu_manifest.d/arm9/dFader_c.json`: correct two obsolete trimmed-tail
@@ -44,7 +44,7 @@ Compiler: 2004/b56 with
 Commands run from the producer worktree:
 
 ```powershell
-python tools/prepush_linkcheck.py --files src/runtime/graphics/fader/d_fader.cpp --json build/fader-clean1018-linkcheck.json
+python tools/prepush_linkcheck.py --files src/engine/display/screen_fader.cpp --json build/fader-clean1018-linkcheck.json
 python tools/check_decl_agreement.py --changed 39e85ae247da338885b6063c69bf7fef40e99454
 python tools/source_style.py --base 39e85ae247da338885b6063c69bf7fef40e99454 --json build/fader-clean1018-style.json
 python tools/check_dead_references.py
