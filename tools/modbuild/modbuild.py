@@ -272,10 +272,11 @@ def check_layout(final, lcf_text):
 # --- ROM -------------------------------------------------------------------------
 
 def make_rom(final, rom_out):
-    import rombuild_profile as RP
     import romfix as ROMFIX
-    meta = RP.prepare_profile("stock", out_root=MOD / "config", build_root=MOD)
-    run([str(DSD), "rom", "config", "--elf", str(final), "--config", str(meta["configYaml"])],
+    sys.path.insert(0, str(REPO / "tools" / "build"))
+    import config_tree
+    config_yaml = config_tree.copy_for(MOD / "config", MOD)
+    run([str(DSD), "rom", "config", "--elf", str(final), "--config", str(config_yaml)],
         "dsd rom config")
     ROMFIX.restore_overlay_signing(MOD / "build")
     # where dsd writes the overlays' HMAC table: dsd rom config keeps the extraction's
