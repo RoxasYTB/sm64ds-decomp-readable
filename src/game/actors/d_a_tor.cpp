@@ -89,6 +89,12 @@ void daTor_c::UpdateSpin(s32 scale)
     mScale.z <<= 1;
 }
 
+/* daTor_c::mState: WAIT grows the tornado once the player is near, CHASE
+ * follows the player, VANISH shrinks it away and waits to start over. */
+#define TOR_STATE_WAIT 0
+#define TOR_STATE_CHASE 1
+#define TOR_STATE_VANISH 2
+
 void daTor_c::State2()
 {
     s32 scale = (60 - mStateTimer) << 12;
@@ -103,12 +109,12 @@ void daTor_c::State2()
     if (player) {
         dActor_c *actor = (dActor_c *)player;
         if (Vec3_HorzDist(&mHomePos, &actor->mPos) > FX32_CONST(2500))
-            mState = 0;
+            mState = TOR_STATE_WAIT;
         if (mStateTimer > 360)
-            mState = 0;
+            mState = TOR_STATE_WAIT;
         return;
     }
-    mState = 0;
+    mState = TOR_STATE_WAIT;
 }
 
 void daTor_c::State1()
@@ -144,15 +150,15 @@ void daTor_c::State1()
         } else {
             ApproachLinear(mPrevAngle.y, mAngleToHome, 0x200);
             if (Vec3_HorzDist(&mHomePos, &mPos) < FX32_CONST(200))
-                mState = 2;
+                mState = TOR_STATE_VANISH;
         }
     } else {
-        mState = 2;
+        mState = TOR_STATE_VANISH;
         return;
     }
 
     if (Vec3_Dist(&mPos, &playerPos) > FX32_CONST(3000) || mChaseTimer >= 900)
-        mState = 2;
+        mState = TOR_STATE_VANISH;
 
     UpdatePos(0);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
@@ -195,7 +201,7 @@ void daTor_c::State0()
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
         UpdateSpin((mStateTimer << 12) / 60);
         if (mStateTimer >= 60)
-            mState = 1;
+            mState = TOR_STATE_CHASE;
     }
 }
 
@@ -217,9 +223,9 @@ int daTor_c::Behavior()
 {
     int s = mState;
     switch (s) {
-    case 0: State0(); break;
-    case 1: State1(); break;
-    case 2: State2(); break;
+    case TOR_STATE_WAIT: State0(); break;
+    case TOR_STATE_CHASE: State1(); break;
+    case TOR_STATE_VANISH: State2(); break;
     }
     ++mStateTimer;
     if (s != mState) {
@@ -262,7 +268,7 @@ int daTor_c::InitResources()
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mSpinPhase = 0;
-    mState = 0;
+    mState = TOR_STATE_WAIT;
     mTriggerCount = 0;
     mVertAccel = -0x1000;
     mTerminalVelocity = -FX32_CONST(30);

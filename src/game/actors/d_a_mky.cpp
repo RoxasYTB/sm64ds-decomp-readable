@@ -1421,7 +1421,7 @@ s32 daMky_c::InitResources()
     if (IsUkikiThief(this)) {
         if (SaveData::HasPlayerLostCap() != 0) {
             daPly_c *player = ClosestPlayer();
-            if (player->param1 < 3) {
+            if (player->param1 < PLAYER_CHAR_YOSHI) {
                 dActor_c *spawned;
                 mCapPlayerNo = player->param1;
                 spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
