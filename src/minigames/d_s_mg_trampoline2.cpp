@@ -70,6 +70,28 @@ extern const s16 FX_SinCosTable_[];
 
 
 /* local: the ROM re-reads the slot byte at each use here, so keep the read volatile. */
+#define TRMP2_POOL_MARIOS    5
+#define TRMP2_POOL_ITEMS     10
+#define TRMP2_POOL_POPUPS    10
+#define TRMP2_POOL_SPINNERS  0x14
+#define TRMP2_SPINNER_SIZE   0x78 /* sizeof(Trmp2Spinner) */
+#define TRMP2_SPINNER_LIFE_FRAMES 240
+#define TRMP2_MAX_LEVEL      9998
+#define TRMP2_RAND_MASK      0x7fffffff /* RandomIntInternal result without the sign bit */
+
+/* Screen: the brush layer is drawn on BG2, 4bpp, 8x8 tiles. */
+#define TRMP2_SCREEN_W       0x100
+#define TRMP2_SCREEN_H       0xc0
+#define TRMP2_SCREEN_TILES   768 /* 32 x 24 tiles */
+#define TRMP2_BG2_BYTES      0x6000
+#define TRMP2_BG2_CHAR_OFFSET 0x4000
+#define TRMP2_BG_PLTT_OFFSET 0x1a0
+#define TRMP2_BG_PLTT_BYTES  0x60
+#define TRMP2_OBJ_PLTT_BYTES 0x60
+#define TRMP2_BRUSH_PLTT_OFFSET 0xe0
+#define TRMP2_BRUSH_PLTT_BYTES  0x20
+#define TRMP2_TOP_SCREEN_Y_OFFSET 0x10
+
 #define ACTIVE_SLOT (gActivePlayerSlot)
 
 /* The forward declarations below are local stand-ins for types that have
@@ -207,11 +229,11 @@ void dScMgTrampoline2_c::InitDisplay() {
     {
         char *dst = (char *)G2_GetBG2CharPtr();
         fill = 0;
-        MI_CpuFill16(dst, fill, 0x4000);
+        MI_CpuFill16(dst, fill, TRMP2_BG2_CHAR_OFFSET);
     }
-    DecompressLZ16(bgChar, ((char *)G2_GetBG2CharPtr() + 0x4000));
+    DecompressLZ16(bgChar, ((char *)G2_GetBG2CharPtr() + TRMP2_BG2_CHAR_OFFSET));
     DecompressLZ16(bgScr, G2_GetBG2ScrPtr());
-    GX_LoadBGPltt(bgPltt, 0x1a0, 0x60);
+    GX_LoadBGPltt(bgPltt, TRMP2_BG_PLTT_OFFSET, TRMP2_BG_PLTT_BYTES);
 
     G2_SetBG3Priority(1);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
@@ -219,7 +241,7 @@ void dScMgTrampoline2_c::InitDisplay() {
     G2_BG3Mosaic(0);
 
     DecompressLZ16(objChar, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(objPltt, 0, 0x60);
+    GX_LoadOBJPltt(objPltt, 0, TRMP2_OBJ_PLTT_BYTES);
 
     Deallocate(bgChar);
     Deallocate(bgScr);
@@ -259,15 +281,15 @@ s32 dScMgTrampoline2_c::InitResources() {
     this->mCameras[1].mPos.z = fov;
     this->mCameras[1].mFovAngle = DEG(5.625);
     Camera_UpdateMatrices(&mCameras[1]);
-    if (Trmp2Mario_InitPool(mMarios, 5) == 0)
+    if (Trmp2Mario_InitPool(mMarios, TRMP2_POOL_MARIOS) == 0)
         return 0;
-    mScorePopups->TrmpFx_InitPool(5);
+    mScorePopups->TrmpFx_InitPool(TRMP2_POOL_MARIOS);
     TrmpLine::LoadTextures();
-    TrmpItem::LoadAll((char *)mItems, 10);
-    Jump2Popup_InitPool((int)mPopups, 10);
+    TrmpItem::LoadAll((char *)mItems, TRMP2_POOL_ITEMS);
+    Jump2Popup_InitPool((int)mPopups, TRMP2_POOL_POPUPS);
     sJump2PopupDigitBase = 0;
-    Trmp2Spinner_LoadAll((int)mSpinners, 0x14);
-    Mg_SetTopScreenYOffset(0x10);
+    Trmp2Spinner_LoadAll((int)mSpinners, TRMP2_POOL_SPINNERS);
+    Mg_SetTopScreenYOffset(TRMP2_TOP_SCREEN_Y_OFFSET);
     StartRound(-1);
     return 1;
 }
@@ -280,10 +302,10 @@ void dScMgTrampoline2_c::StartRound(int /* arg */) {
     mTouch = gShort2Zero;
 
     mLevel = 0;
-    if (mLevel > 0x270e)
-        mLevel = 0x270e;
+    if (mLevel > TRMP2_MAX_LEVEL)
+        mLevel = TRMP2_MAX_LEVEL;
 
-    Trmp2Mario_SetTuning(0x1000);
+    Trmp2Mario_SetTuning(FX32_CONST(1));
     Trmp2Mario_ResetAll(mLevel);
     sTrmp2MarioCount = 1;
     TrmpLine::ClearAll(mLevel);
@@ -298,13 +320,13 @@ void dScMgTrampoline2_c::StartRound(int /* arg */) {
     mPattern = 0;
     mScriptDone = 0;
     mWaveStep = 0;
-    mRamp = 0x14000;
+    mRamp = FX32_CONST(20);
 
     {
         volatile u16 z;
         char *dst = (char *)G2_GetBG3CharPtr();
         z = 0;
-        MI_CpuFill16(dst, z, 0x6000);
+        MI_CpuFill16(dst, z, TRMP2_BG2_BYTES);
     }
 
     BeginIntro();
@@ -347,11 +369,11 @@ void dScMgTrampoline2_c::StateIntro() {
         {
             int dst = (int)G2_GetBG3CharPtr();
             volatile u16 fill = 0;
-            MI_CpuFill16((void *)dst, fill, 0x6000);
+            MI_CpuFill16((void *)dst, fill, TRMP2_BG2_BYTES);
         }
 
         TrmpLine::CreateStartLineT2();
-        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, 0x8000);
+        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, FX32_CONST(8));
         BeginPlay();
         return;
     }
@@ -400,7 +422,7 @@ void dScMgTrampoline2_c::StatePlay() {
         int n = sTrmpItemsHit - old;
         int i;
         for (i = 0; i < n; i++)
-            ApproachLinear(mRamp, 0x7000, -0x800);
+            ApproachLinear(mRamp, FX32_CONST(7), -FX32_CONST(0.5));
         if (sTrmpItemsHit == 3)
             mPromptEnabled = 0;
     }
@@ -410,17 +432,17 @@ void dScMgTrampoline2_c::StatePlay() {
         BeginResults();
         return;
     }
-    if (sTrmp2Score >= mScoreGate && sTrmp2MarioCount < 5) {
+    if (sTrmp2Score >= mScoreGate && sTrmp2MarioCount < TRMP2_POOL_MARIOS) {
         unsigned int v;
         Trmp2Mario_MoveToStart();
         mLevel++;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > TRMP2_MAX_LEVEL)
+            mLevel = TRMP2_MAX_LEVEL;
         v = mLevel;
         if (v < 4)
             mScoreGate = sTrmp2ScoreGates[v];
         else
-            mScoreGate = 0x7fffffff;
+            mScoreGate = TRMP2_RAND_MASK;
         return;
     }
     if (sTrmpItemsActive != 0)
@@ -444,7 +466,7 @@ void dScMgTrampoline2_c::StatePlay() {
         }
     } else {
         if (ApproachLinear(mWaveStep, 4, 1)) {
-            unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
+            unsigned int rnd = RandomIntInternal(&gActorRng.value) & TRMP2_RAND_MASK;
             const Trampoline2WaveDef *d = &sTrmp2SpawnDefs[(int)((rnd >> 19) * 6) >> 12];
             int i;
             Vector3 vecB;
@@ -498,7 +520,7 @@ void dScMgTrampoline2_c::StateWaitExit() {
         volatile unsigned short h;
         r = (int)G2_GetBG3CharPtr();
         h = 0;
-        MI_CpuFill16((void *)r, h, 0x6000);
+        MI_CpuFill16((void *)r, h, TRMP2_BG2_BYTES);
     }
     mRoundOver = 1;
     mState = &dScMgTrampoline2_c::StateDone;
@@ -638,21 +660,21 @@ void dScMgTrampoline2_c::SpawnWave() {
     int variant;
 
     occupancy = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < TRMP2_POOL_MARIOS; i++) {
         do {
-            kind = (int)((((unsigned int)RandomIntInternal(&gActorRng.value) & 0x7fffffff) >>
+            kind = (int)((((unsigned int)RandomIntInternal(&gActorRng.value) & TRMP2_RAND_MASK) >>
                           0x13) *
                          11) >>
                    12;
         } while ((kind == 7 || kind == 10) &&
-                 (int)(((unsigned int)RandomIntInternal(&gActorRng.value) & 0x7fffffff) >>
+                 (int)(((unsigned int)RandomIntInternal(&gActorRng.value) & TRMP2_RAND_MASK) >>
                        0x13) > 0x400);
 
         for (;;) {
             for (j = 0; j < i; j++) {
                 if (kind == kinds[j]) {
                     kind = (int)((((unsigned int)RandomIntInternal(&gActorRng.value) &
-                                   0x7fffffff) >>
+                                   TRMP2_RAND_MASK) >>
                                   0x13) *
                                  11) >>
                            12;
@@ -673,7 +695,7 @@ void dScMgTrampoline2_c::SpawnWave() {
                             kind = 0;
                     } while ((kind == 7 || kind == 10) &&
                              (int)(((unsigned int)RandomIntInternal(&gActorRng.value) &
-                                    0x7fffffff) >>
+                                    TRMP2_RAND_MASK) >>
                                    0x13) > 0x800);
                     continue;
                 }
@@ -732,7 +754,7 @@ s32 dScMgTrampoline2_c::Behavior() {
     Particle::System *trail = Particle::System::FromUniqueID(mParticleID);
     if (trail != 0) {
         trail->emitInterval = mRamp >> 12;
-        ApproachLinear(mRamp, 0x14000, 0x200);
+        ApproachLinear(mRamp, FX32_CONST(20), FX32_CONST(0.125));
     }
     (this->*mState)();
     UpdateTouchInput();
@@ -807,8 +829,8 @@ int dScMgTrampoline2_c::OnGraphCallback2() {
             G2_SetBG2Offset(0, 0);
         } else {
             gMainScreenLayers = gMainScreenLayers | DISPLAY_LAYER_BG3;
-            SetBg2Offset(0, 0xc0);
-            G2_SetBG2Offset(0, 0xc0);
+            SetBg2Offset(0, TRMP2_SCREEN_H);
+            G2_SetBG2Offset(0, TRMP2_SCREEN_H);
         }
     }
     return 1;
@@ -864,7 +886,7 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
         {
             char *dst = (char *)G2_GetBG3CharPtr();
             buf[0] = 0;
-            MI_CpuFill16(dst, buf[0], 0x6000);
+            MI_CpuFill16(dst, buf[0], TRMP2_BG2_BYTES);
         }
         mTouching = 0;
         mTouchReleased = 0;
@@ -904,16 +926,16 @@ void dScMgTrampoline2_c::InitBrush(int layer) {
         return;
     }
 
-    for (i = 0; i < 768; i++) {
+    for (i = 0; i < TRMP2_SCREEN_TILES; i++) {
         t0 = v;
-        MI_CpuFill16(scrPtr, t0, 2);
+        MI_CpuFill16(scrPtr, t0, sizeof(u16));
         v = (unsigned short)(v + 1);
         scrPtr += 2;
     }
 
     t1 = 0;
-    MI_CpuFill16(charPtr, t1, 0x6000);
-    GX_LoadBGPltt(sTrmp2BrushPltt, 0xe0, 0x20);
+    MI_CpuFill16(charPtr, t1, TRMP2_BG2_BYTES);
+    GX_LoadBGPltt(sTrmp2BrushPltt, TRMP2_BRUSH_PLTT_OFFSET, TRMP2_BRUSH_PLTT_BYTES);
 }
 
 /* Vtable slot 34 (name not evidenced): plot an n by n square of 4-bit pixels
@@ -936,8 +958,8 @@ void dScMgTrampoline2_c::PaintSquare(int x_base, int y, int val, int n) {
         do {
             for (i = 0; i < n; i++) {
                 x = i + x0;
-                if (x >= 0 && x < 0x100) {
-                    if (yy >= 0 && yy < 0xc0) {
+                if (x >= 0 && x < TRMP2_SCREEN_W) {
+                    if (yy >= 0 && yy < TRMP2_SCREEN_H) {
                         void *ret;
                         switch (mBrushLayer) {
                         case 0:
@@ -988,7 +1010,7 @@ void Trmp2Spinner_LoadAll(int x, int count) {
     sTrmp2Spinners = (char *)x;
     sTrmp2SpinnerCount = count;
     for (i = 0; i < sTrmp2SpinnerCount; i++) {
-        Trmp2Spinner_SetModel((sTrmp2Spinners + i * 0x78));
+        Trmp2Spinner_SetModel((sTrmp2Spinners + i * TRMP2_SPINNER_SIZE));
     }
 }
 }
@@ -1006,11 +1028,11 @@ void Trmp2Spinner_InitAll(int hitCount) {
     p = base;
     do {
         if (((Trmp2Spinner *)p)->mLifeTimer == 0) {
-            Trmp2Spinner_Init(base + (i * 0x78), hitCount);
+            Trmp2Spinner_Init(base + (i * TRMP2_SPINNER_SIZE), hitCount);
             return;
         }
         i++;
-        p += 0x78;
+        p += TRMP2_SPINNER_SIZE;
     } while (i < sTrmp2SpinnerCount);
 }
 }
@@ -1023,7 +1045,7 @@ void Trmp2Spinner_HideAll(void) {
         do {
             ((Trmp2Spinner *)(sTrmp2Spinners + off))->mLifeTimer = 0;
             i++;
-            off += 0x78;
+            off += TRMP2_SPINNER_SIZE;
         } while (i < sTrmp2SpinnerCount);
     }
 }
@@ -1033,7 +1055,7 @@ extern "C" {
 void Trmp2Spinner_UpdateAll(void) {
     int i;
     for (i = 0; i < sTrmp2SpinnerCount; i++) {
-        char *obj = sTrmp2Spinners + i * 0x78;
+        char *obj = sTrmp2Spinners + i * TRMP2_SPINNER_SIZE;
         if (((Trmp2Spinner *)obj)->mLifeTimer != 0) {
             Trmp2Spinner_Update(obj);
         }
@@ -1045,7 +1067,7 @@ extern "C" {
 void Trmp2Spinner_UpdateMatricesAll(void) {
     int i;
     for (i = 0; i < sTrmp2SpinnerCount; i++) {
-        char *obj = sTrmp2Spinners + i * 0x78;
+        char *obj = sTrmp2Spinners + i * TRMP2_SPINNER_SIZE;
         if (((Trmp2Spinner *)obj)->mLifeTimer != 0) {
             Trmp2Spinner_UpdateMatrix(obj);
         }
@@ -1079,7 +1101,7 @@ void Trmp2Spinner_Init(void *r0, int value) {
     }
     spinner->mModel.SetEmissionColor(sTrmp2SpinnerColors[idx]);
     int scale = value * 0xA00;
-    spinner->mLifeTimer = 240;
+    spinner->mLifeTimer = TRMP2_SPINNER_LIFE_FRAMES;
     if (scale > FX32_CONST(4.0)) {
         scale = FX32_CONST(4.0);
     }
