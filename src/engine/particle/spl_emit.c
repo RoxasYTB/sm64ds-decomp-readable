@@ -3,8 +3,6 @@
 
 
 #define SPL_FACTOR_ONE 0xffff     /* 1.0 in the 16-bit loop-time and life-rate factors */
-#define SPL_RGB555_RED_MASK   0x1f  /* the low five bits of a BGR555 colour */
-#define SPL_RGB555_GREEN_MASK 0x3e0
 
 /* World up for SPLEmitter_ComputeOrthogonalAxes. Y is one unit in 20.12. */
 VecFx16 sUpVector = {0, 0x1000, 0};
@@ -190,7 +188,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
         }
         {
             u16 *q = (u16 *)&p->visibility;
-            *q = (u16)((*q & ~SPL_RGB555_RED_MASK) | (sys->baseAlpha & SPL_RGB555_RED_MASK));
+            *q = (u16)((*q & ~SPL_RGB555_CHANNEL_MASK) | (sys->baseAlpha & SPL_RGB555_CHANNEL_MASK));
             *q = (u16)((*q & ~SPL_RGB555_GREEN_MASK) | SPL_RGB555_GREEN_MASK);
         }
         if (def->randomInitAngle) {

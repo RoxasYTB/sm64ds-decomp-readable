@@ -140,5 +140,9 @@ void SPLEmitter_Emit(void *self, void *list);
 
 #define SPL_RAND_MUL  0x5eedf715u /* the particle random generator: state = state * MUL + ADD */
 #define SPL_RAND_ADD  0x1b0cb173u
+#define SPL_RGB555_CHANNEL_MASK 0x1f  /* one 5-bit channel of a BGR555 colour; red is the low five bits... */
+#define SPL_RGB555_GREEN_MASK 0x3e0 /* ...the next five */
+#define SPL_ALPHA_MAX         31    /* the 5-bit alpha of POLYGON_ATTR */
+#define SPL_LIFE_RATE_MAX     255   /* lifeRate: 255 at birth, 0 at death */
 
 #endif
