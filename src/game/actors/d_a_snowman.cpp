@@ -240,13 +240,13 @@ void daSnowman_c::CheckAttacks() {
     s32 flags = this->mdCcAcPos_c.hitFlags;
     hit = 0;
 
-    if (flags & 0x2000) {
+    if (flags & DCC_EGG) {
         this->mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(found, 0);
         this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
         hit = 1;
     }
-    if (flags & 0x40000) {
+    if (flags & DCC_FIRE) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_DOWN, &this->mCamSpacePos);
         hit = 1;
         SetState(&sMeltState);
@@ -259,7 +259,7 @@ void daSnowman_c::CheckAttacks() {
             this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
             hit = 1;
         }
-        if (flags & 0x10) {
+        if (flags & DCC_MEGA_CHARACTER) {
             Vector3_16 vv;
             vv.x = -0x1200;
             vv.y = 0;
@@ -268,7 +268,7 @@ void daSnowman_c::CheckAttacks() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &this->mCamSpacePos);
             hit = 1;
         }
-        if ((flags & 0x40) && found->param1 == PLAYER_CHAR_WARIO) {
+        if ((flags & DCC_PUNCH) && found->param1 == PLAYER_CHAR_WARIO) {
             this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
             this->mDeathSound = 2;
@@ -962,7 +962,7 @@ int daSnowman_c::InitResources()
     mInitAngleY = mAngle.y;
     mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(15), 0, 0);
 
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 2;
 
     if (mType == 0) {
@@ -977,7 +977,7 @@ int daSnowman_c::InitResources()
         mPos.y -= FX32_CONST(280);
         SetState(&sHideUnhideState);
         if (mType == SNOWMAN_TYPE_WATCHER) {
-            mCoinType = 0;
+            mCoinType = ENEMY_COIN_NONE;
             mExtraCoinCount = 0;
             mFlags = MFLAG_CLIP_RENDER;
         }

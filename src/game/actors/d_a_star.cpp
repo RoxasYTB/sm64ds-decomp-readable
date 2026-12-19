@@ -1679,7 +1679,7 @@ void daStar_c::CheckPickup() {
     b = (daPly_c *)o;
 
     flags = mdCc_c.hitFlags;
-    if (flags & 0x400000) {
+    if (flags & DCC_PLAYER) {
         if (b->mIsNoControl != 0) return;
         if (Event::GetBit(0x1e) != 0)
             return;
@@ -1691,7 +1691,7 @@ void daStar_c::CheckPickup() {
             return;
         ((daStarBase_c *)o)->Collect();
     } else {
-        if (flags & 0x8000) {
+        if (flags & DCC_YOSHI_TONGUE) {
             if (b->mIsNoControl != 0) return;
             if (Event::GetBit(0x1e) != 0)
                 return;

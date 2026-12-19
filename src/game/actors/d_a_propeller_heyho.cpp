@@ -195,7 +195,7 @@ int daPropeller_Heyho_c::InitResources()
     mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, 0x7eff0);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 1;
     mHomePosX = mPos.x;
     mHomePosY = mPos.y;

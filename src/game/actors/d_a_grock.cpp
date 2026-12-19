@@ -117,7 +117,7 @@ void daGrock_c::HandleCylinderHit() {
         return;
 
     hit = mdCcAcPos_c.hitFlags;
-    if ((hit & 0x10) != 0) {
+    if ((hit & DCC_MEGA_CHARACTER) != 0) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
         ((daPly_c *)other)->IncMegaKillCount();
         TriplePoofDust();
@@ -133,7 +133,7 @@ void daGrock_c::HandleCylinderHit() {
     if (((daPly_c *)other)->mIsVanish != 0)
         return;
 
-    if ((hit & 0x3c0) != 0) {
+    if ((hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) != 0) {
         if (other->param1 == 2) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
             MarkForDestruction();

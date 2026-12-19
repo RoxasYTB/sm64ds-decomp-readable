@@ -990,7 +990,7 @@ int daJango_c::HandleCylinderHit() {
         if (pl == 0)
             return (int)pl;
         fl = mdCcAc_c1.hitFlags;
-        if ((fl & 0x4000) != 0)
+        if ((fl & DCC_EXPLOSION) != 0)
             return ChangeState(sHurtState);
         if ((fl & 0x27f0) != 0)
             return ChangeState(sHurtState);

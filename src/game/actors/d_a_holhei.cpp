@@ -155,7 +155,7 @@ int daHolhei_c::InitResources()
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 4;
     mPrevPosX = mPos.x;
     mPrevPosY = mPos.y;

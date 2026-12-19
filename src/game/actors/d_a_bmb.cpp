@@ -193,11 +193,11 @@ int daBmb_c::InitResources()
            mFlags bit 0 (the profile clip-enable bit). */
         mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
     } else if (mVariant == BMB_VARIANT_NO_COIN) {
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
     } else {
-        mCoinType = 1;
+        mCoinType = ENEMY_COIN_PLAIN;
     }
 
     mHomePos.x = mPos.x;
@@ -936,11 +936,11 @@ void daBmb_c::CheckInteractions() {
         return;
     }
     t = mdCc_c.hitFlags;
-    if (t & 0x40000) {
+    if (t & DCC_FIRE) {
         LightFuse(4);
         return;
     }
-    if (!(t & 0x380)) return;
+    if (!(t & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))) return;
     t = mState;
     if (t < 0) return;
     if (t > 2) return;
@@ -1003,7 +1003,7 @@ void daBmb_c::Explode() {
     v.z = z;
     if (mCoinType) {
         dActor_c::Spawn(ACTOR_COIN, 2, v, 0, mAreaId, -1);
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
     }
     PlayBank3SoundAt(NCS_SE_SCT_BMH_EXPLOSION, &mCamSpacePos);
     v.y = mPos.y + FX32_CONST(100);
@@ -1050,7 +1050,7 @@ void daBmb_c::Explode() {
  * ======================================================================== */
 
 void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
-    if (mCoinType == 1) {
+    if (mCoinType == ENEMY_COIN_PLAIN) {
         Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
         GiveCoins(player.mPlayerNo, 1);
         player.Heal(0x100);

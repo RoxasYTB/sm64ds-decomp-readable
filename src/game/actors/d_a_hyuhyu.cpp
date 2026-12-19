@@ -385,7 +385,7 @@ void daHyuhyu_c::HandleCylinderHit() {
             KillByAttack(player, 0);
             return;
         }
-        if ((hitFlags & 0x2000) != 0) {
+        if ((hitFlags & DCC_EGG) != 0) {
             PoofDust();
             MarkForDestruction();
             return;
@@ -397,7 +397,7 @@ void daHyuhyu_c::HandleCylinderHit() {
             MarkForDestruction();
             return;
         }
-        if ((hitFlags & 0x10) == 0)
+        if ((hitFlags & DCC_MEGA_CHARACTER) == 0)
             return;
         PoofDust();
         SpawnMegaCharParticles(*player, 0);

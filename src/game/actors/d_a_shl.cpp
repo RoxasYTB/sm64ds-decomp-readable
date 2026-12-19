@@ -390,7 +390,7 @@ void daShl_c::HandlePlayerTouch() {
         return;
 
     hit = mdCc_c.hitFlags;
-    if (hit & 0x10) {
+    if (hit & DCC_MEGA_CHARACTER) {
         Vector3_16 dir;
         dir.x = 0x2000;
         dir.y = 0;
@@ -402,7 +402,7 @@ void daShl_c::HandlePlayerTouch() {
     if (mVariant != 0) {
         if (mState != &sShellIdleState)
             return;
-        if (!(hit & 0x1000))
+        if (!(hit & DCC_GRAB))
             return;
         if (player->TryGrab(*this) == 0)
             return;
@@ -412,7 +412,7 @@ void daShl_c::HandlePlayerTouch() {
     }
 
     if (mModelIndex != 0) {
-        s32 attack = hit & 0x3c0;
+        s32 attack = hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         if (attack) {
             PlayLandingSound(attack);
             OnKicked(player);

@@ -597,10 +597,10 @@ void daSanbo_c::HandleAttacks() {
     }
 
     flags = mdCcAc_c.hitFlags;
-    if (!(flags & 0x8000)) {
+    if (!(flags & DCC_YOSHI_TONGUE)) {
         daPly_c *player = (daPly_c *)other;
 
-        if (flags & 0x40000) {
+        if (flags & DCC_FIRE) {
             x = mPos.x;
             z = mPos.z;
             y = mPos.y + FX32_CONST(60);

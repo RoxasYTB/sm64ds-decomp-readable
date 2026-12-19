@@ -266,7 +266,7 @@ void daFPkn_c::CheckClsnHits()
     activate_path:
         cmp = (actorID == ACTOR_FIREPAKUN_S);
         if (cmp != 0) {
-            mCoinType = 1; /* the coin kind SpawnCoin drops */
+            mCoinType = ENEMY_COIN_PLAIN; /* the coin kind SpawnCoin drops */
             SpawnCoin();
             KillAndTrackInDeathTable();
             Sound::PlayBank0(SND_HIT_S, mCamSpacePos);

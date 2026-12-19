@@ -199,7 +199,7 @@ int daBook_c::CheckAttacks() {
             v.z = mPos.z;
             mTouchedPlayer->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
         }
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         Die();
         return 1;
     }
@@ -391,7 +391,7 @@ void daBook_c::StateYoshiSkid() {
 /* STATE_SPAWNED: a SHOOT_BOOK's first three frames. It never drops a coin;
  * on the third frame it becomes STATE_FLY at full speed with the collider on. */
 void daBook_c::StateSpawned() {
-    mCoinType = 0;
+    mCoinType = ENEMY_COIN_NONE;
     mStateTimer++;
     if (mStateTimer >= 3) {
         mState = STATE_FLY;
@@ -415,7 +415,7 @@ void daBook_c::StateFly() {
         return;
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.IsOnGround() != 0) {
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         Die();
         PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
         return;
@@ -430,7 +430,7 @@ void daBook_c::StateFly() {
         if (GetSubtraction(mPrevAngle.y, angle) <= 0x4000)
             return;
     }
-    mCoinType = 0;
+    mCoinType = ENEMY_COIN_NONE;
     Die();
     PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
 }
@@ -741,17 +741,17 @@ int daBook_c::InitResources() {
     if (IsActorID(this, kShootBookActorId)) {
         mKind = KIND_FLYING_BOOK;
         mState = STATE_SPAWNED;
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         mdCcAcPos_c.vulnFlags |= 0x26fe0;
     } else if (IsActorID(this, kKillerBookActorId)) {
         mKind = KIND_FLYING_BOOK;
         mState = STATE_WAIT;
-        mCoinType = 3;
+        mCoinType = ENEMY_COIN_BLUE;
         mdCcAcPos_c.vulnFlags |= 0x2efe0;
     } else if (IsActorID(this, kBookSwitchActorId)) {
         mKind = KIND_SWITCH_BOOK;
         mState = STATE_SWITCH_WAIT;
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
         mdCcAcPos_c.vulnFlags |= DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK;
         mScale.x = FX32_ONE;

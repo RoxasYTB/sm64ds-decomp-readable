@@ -288,14 +288,14 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
         return;
     }
     int flags = this->mdCcAc_c.hitFlags;
-    if ((flags & 0x10) != 0) {
+    if ((flags & DCC_MEGA_CHARACTER) != 0) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         this->mAngle.y = this->mPrevAngle.y + 0x8000;
         player->IncMegaKillCount();
         this->SetState(STATE_KNOCKED_AWAY);
         return;
     }
-    if ((flags & 0x40000) != 0)
+    if ((flags & DCC_FIRE) != 0)
         return;
     Vector3 v;
     v.x = this->mPos.x;
