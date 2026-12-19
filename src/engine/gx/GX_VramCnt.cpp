@@ -34,6 +34,24 @@
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/gx_vramcnt.h"
 
+
+/* VRAMCNT's MST for each use a bank is put to, as the function that sets it passes it */
+#define GX_VRAMCNT_MST_BG                  1 /* the main BG layers */
+#define GX_VRAMCNT_MST_OBJ                 2 /* the main OBJ layers */
+#define GX_VRAMCNT_MST_TEX                 3 /* the 3D texture image slots */
+#define GX_VRAMCNT_MST_TEX_PLTT            3 /* the 3D texture palette slots (E, F and G) */
+#define GX_VRAMCNT_MST_BG_EXT_PLTT         4 /* the main BG extended palettes (E, F and G) */
+#define GX_VRAMCNT_MST_SUB_BG_FROM_C       4
+#define GX_VRAMCNT_MST_SUB_OBJ_FROM_D      4
+#define GX_VRAMCNT_MST_SUB_OBJ_FROM_I      2
+#define GX_VRAMCNT_MST_SUB_BG_EXT_PLTT_FROM_H  2
+#define GX_VRAMCNT_MST_SUB_OBJ_EXT_PLTT_FROM_I 3
+/* the sizes of the banks, bytes */
+#define GX_VRAM_SIZE_ABCD 0x20000
+#define GX_VRAM_SIZE_E    0x10000
+#define GX_VRAM_SIZE_FGI  0x4000
+#define GX_VRAM_SIZE_H    0x8000
+
 /* VRAMCNT's fields: the enable bit, the bank's user (MST) and its slot
  * within that user's space (OFS). */
 #define REG_GX_VRAMCNT_E_MASK    0x80
@@ -82,7 +100,7 @@ void GX_SetBankForBG(int bg) {
         REG_VRAMCNT_C = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_384_BCD:
-        REG_VRAMCNT_D = GX_VRAMCNT(1, 2);
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         // fallthrough
     case GX_VRAM_BG_256_BC:
         REG_VRAMCNT_C = GX_VRAMCNT(1, 1);
@@ -91,10 +109,10 @@ void GX_SetBankForBG(int bg) {
         REG_VRAMCNT_B = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_512_ABCD:
-        REG_VRAMCNT_D = GX_VRAMCNT(1, 3);
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 3);
         // fallthrough
     case GX_VRAM_BG_384_ABC:
-        REG_VRAMCNT_C = GX_VRAMCNT(1, 2);
+        REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         // fallthrough
     case GX_VRAM_BG_256_AB:
         REG_VRAMCNT_B = GX_VRAMCNT(1, 1);
@@ -105,10 +123,10 @@ void GX_SetBankForBG(int bg) {
     case GX_VRAM_BG_384_ABD:
         REG_VRAMCNT_A = GX_VRAMCNT(1, 0);
         REG_VRAMCNT_B = GX_VRAMCNT(1, 1);
-        REG_VRAMCNT_D = GX_VRAMCNT(1, 2);
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         break;
     case GX_VRAM_BG_384_ACD:
-        REG_VRAMCNT_D = GX_VRAMCNT(1, 2);
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         // fallthrough
     case GX_VRAM_BG_256_AC:
         REG_VRAMCNT_A = GX_VRAMCNT(1, 0);
@@ -123,16 +141,16 @@ void GX_SetBankForBG(int bg) {
         REG_VRAMCNT_D = GX_VRAMCNT(1, 1);
         break;
     case GX_VRAM_BG_96_EFG:
-        REG_VRAMCNT_G = GX_VRAMCNT(1, 3);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 3);
         // fallthrough
     case GX_VRAM_BG_80_EF:
-        REG_VRAMCNT_F = GX_VRAMCNT(1, 2);
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         // fallthrough
     case GX_VRAM_BG_64_E:
         REG_VRAMCNT_E = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_80_EG:
-        REG_VRAMCNT_G = GX_VRAMCNT(1, 2);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         REG_VRAMCNT_E = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_32_FG:
@@ -155,35 +173,35 @@ void GX_SetBankForOBJ(int obj) {
     case GX_VRAM_OBJ_NONE:
         break;
     case GX_VRAM_OBJ_256_AB:
-        REG_VRAMCNT_B = GX_VRAMCNT(2, 1);
+        REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 1);
         // fallthrough
     case GX_VRAM_OBJ_128_A:
-        REG_VRAMCNT_A = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_128_B:
-        REG_VRAMCNT_B = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_96_EFG:
-        REG_VRAMCNT_G = GX_VRAMCNT(2, 3);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 3);
         // fallthrough
     case GX_VRAM_OBJ_80_EF:
-        REG_VRAMCNT_F = GX_VRAMCNT(2, 2);
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 2);
         // fallthrough
     case GX_VRAM_OBJ_64_E:
-        REG_VRAMCNT_E = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_80_EG:
-        REG_VRAMCNT_G = GX_VRAMCNT(2, 2);
-        REG_VRAMCNT_E = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 2);
+        REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_32_FG:
-        REG_VRAMCNT_G = GX_VRAMCNT(2, 1);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 1);
         // fallthrough
     case GX_VRAM_OBJ_16_F:
-        REG_VRAMCNT_F = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_16_G:
-        REG_VRAMCNT_G = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     }
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
@@ -200,17 +218,17 @@ void GX_SetBankForBGExtPltt(int bgExtPltt) {
         break;
     case GX_VRAM_BGEXTPLTT_0123_E:
         REG_DISPCNT |= DISPLAY_CONTROL_BG_EXT_PALETTE;
-        REG_VRAMCNT_E = GX_VRAMCNT(4, 0);
+        REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_BG_EXT_PLTT, 0);
         break;
     case GX_VRAM_BGEXTPLTT_23_G:
         REG_DISPCNT |= DISPLAY_CONTROL_BG_EXT_PALETTE;
-        REG_VRAMCNT_G = GX_VRAMCNT(4, 1);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG_EXT_PLTT, 1);
         break;
     case GX_VRAM_BGEXTPLTT_0123_FG:
-        REG_VRAMCNT_G = GX_VRAMCNT(4, 1);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG_EXT_PLTT, 1);
         // fallthrough
     case GX_VRAM_BGEXTPLTT_01_F:
-        REG_VRAMCNT_F = GX_VRAMCNT(4, 0);
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_BG_EXT_PLTT, 0);
         REG_DISPCNT |= DISPLAY_CONTROL_BG_EXT_PALETTE;
         break;
     }
@@ -232,56 +250,56 @@ void GX_SetBankForTex(int tex) {
         case GX_VRAM_TEX_NONE:
             break;
         case GX_VRAM_TEX_01_AC:
-            REG_VRAMCNT_A = GX_VRAMCNT(3, 0);
-            REG_VRAMCNT_C = GX_VRAMCNT(3, 1);
+            REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
+            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
             break;
         case GX_VRAM_TEX_01_AD:
-            REG_VRAMCNT_A = GX_VRAMCNT(3, 0);
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 1);
+            REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
             break;
         case GX_VRAM_TEX_01_BD:
-            REG_VRAMCNT_B = GX_VRAMCNT(3, 0);
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 1);
+            REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
             break;
         case GX_VRAM_TEX_012_ABD:
-            REG_VRAMCNT_A = GX_VRAMCNT(3, 0);
-            REG_VRAMCNT_B = GX_VRAMCNT(3, 1);
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 2);
+            REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
+            REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
             break;
         case GX_VRAM_TEX_012_ACD:
-            REG_VRAMCNT_A = GX_VRAMCNT(3, 0);
-            REG_VRAMCNT_C = GX_VRAMCNT(3, 1);
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 2);
+            REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
+            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
             break;
         case GX_VRAM_TEX_0_D:
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 0);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         case GX_VRAM_TEX_01_CD:
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 1);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
             // fallthrough
         case GX_VRAM_TEX_0_C:
-            REG_VRAMCNT_C = GX_VRAMCNT(3, 0);
+            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         case GX_VRAM_TEX_012_BCD:
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 2);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
             // fallthrough
         case GX_VRAM_TEX_01_BC:
-            REG_VRAMCNT_C = GX_VRAMCNT(3, 1);
+            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
             // fallthrough
         case GX_VRAM_TEX_0_B:
-            REG_VRAMCNT_B = GX_VRAMCNT(3, 0);
+            REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         case GX_VRAM_TEX_0123_ABCD:
-            REG_VRAMCNT_D = GX_VRAMCNT(3, 3);
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 3);
             // fallthrough
         case GX_VRAM_TEX_012_ABC:
-            REG_VRAMCNT_C = GX_VRAMCNT(3, 2);
+            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
             // fallthrough
         case GX_VRAM_TEX_01_AB:
-            REG_VRAMCNT_B = GX_VRAMCNT(3, 1);
+            REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
             // fallthrough
         case GX_VRAM_TEX_0_A:
-            REG_VRAMCNT_A = GX_VRAMCNT(3, 0);
+            REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         }
     }
@@ -293,22 +311,22 @@ void GX_SetBankForTexPltt(int texPltt) {
     gGXState.texPltt = texPltt;
     switch (texPltt) {
     case GX_VRAM_TEXPLTT_0_G:
-        REG_VRAMCNT_G = GX_VRAMCNT(3, 0);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 0);
         break;
     case GX_VRAM_TEXPLTT_01_FG:
-        REG_VRAMCNT_G = GX_VRAMCNT(3, 1);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 1);
         // fallthrough
     case GX_VRAM_TEXPLTT_0_F:
-        REG_VRAMCNT_F = GX_VRAMCNT(3, 0);
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 0);
         break;
     case GX_VRAM_TEXPLTT_012345_EFG:
-        REG_VRAMCNT_G = GX_VRAMCNT(3, 3);
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 3);
         // fallthrough
     case GX_VRAM_TEXPLTT_01234_EF:
-        REG_VRAMCNT_F = GX_VRAMCNT(3, 2);
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 2);
         // fallthrough
     case GX_VRAM_TEXPLTT_0123_E:
-        REG_VRAMCNT_E = GX_VRAMCNT(3, 0);
+        REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 0);
         // fallthrough
     case GX_VRAM_TEXPLTT_NONE:
         break;
@@ -329,7 +347,7 @@ void GX_SetBankForSubBG(int subBg) {
     case GX_VRAM_SUB_BG_NONE:
         break;
     case GX_VRAM_SUB_BG_128_C:
-        REG_VRAMCNT_C = GX_VRAMCNT(4, 0);
+        REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_BG_FROM_C, 0);
         break;
     case GX_VRAM_SUB_BG_48_HI:
         REG_VRAMCNT_I = GX_VRAMCNT(1, 0);
@@ -348,10 +366,10 @@ void GX_SetBankForSubOBJ(int subObj) {
     case GX_VRAM_SUB_OBJ_NONE:
         break;
     case GX_VRAM_SUB_OBJ_128_D:
-        REG_VRAMCNT_D = GX_VRAMCNT(4, 0);
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_OBJ_FROM_D, 0);
         break;
     case GX_VRAM_SUB_OBJ_16_I:
-        REG_VRAMCNT_I = GX_VRAMCNT(2, 0);
+        REG_VRAMCNT_I = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_OBJ_FROM_I, 0);
         break;
     }
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
@@ -363,7 +381,7 @@ void GX_SetBankForSubBGExtPltt(int subBgExtPltt) {
     if (subBgExtPltt != GX_VRAM_SUB_BGEXTPLTT_NONE) {
         if (subBgExtPltt == GX_VRAM_SUB_BGEXTPLTT_0123_H) {
             REG_DISPCNT_SUB |= DISPLAY_CONTROL_BG_EXT_PALETTE;
-            REG_VRAMCNT_H = GX_VRAMCNT(2, 0);
+            REG_VRAMCNT_H = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_BG_EXT_PLTT_FROM_H, 0);
         }
     } else {
         REG_DISPCNT_SUB &= ~DISPLAY_CONTROL_BG_EXT_PALETTE;
@@ -377,7 +395,7 @@ void GX_SetBankForSubOBJExtPltt(int subObjExtPltt) {
     if (subObjExtPltt != GX_VRAM_SUB_OBJEXTPLTT_NONE) {
         if (subObjExtPltt == GX_VRAM_SUB_OBJEXTPLTT_0_I) {
             REG_DISPCNT_SUB |= DISPLAY_CONTROL_OBJ_EXT_PALETTE;
-            REG_VRAMCNT_I = GX_VRAMCNT(3, 0);
+            REG_VRAMCNT_I = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_OBJ_EXT_PLTT_FROM_I, 0);
         }
     } else {
         REG_DISPCNT_SUB &= ~DISPLAY_CONTROL_OBJ_EXT_PALETTE;
@@ -538,23 +556,23 @@ int GX_GetBankForSubOBJ(void) {
 int GX_GetSizeOfX_(int mask) {
     int size = 0;
     if (mask & GX_VRAM_A)
-        size += 0x20000;
+        size += GX_VRAM_SIZE_ABCD;
     if (mask & GX_VRAM_B)
-        size += 0x20000;
+        size += GX_VRAM_SIZE_ABCD;
     if (mask & GX_VRAM_C)
-        size += 0x20000;
+        size += GX_VRAM_SIZE_ABCD;
     if (mask & GX_VRAM_D)
-        size += 0x20000;
+        size += GX_VRAM_SIZE_ABCD;
     if (mask & GX_VRAM_E)
-        size += 0x10000;
+        size += GX_VRAM_SIZE_E;
     if (mask & GX_VRAM_F)
-        size += 0x4000;
+        size += GX_VRAM_SIZE_FGI;
     if (mask & GX_VRAM_G)
-        size += 0x4000;
+        size += GX_VRAM_SIZE_FGI;
     if (mask & GX_VRAM_H)
-        size += 0x8000;
+        size += GX_VRAM_SIZE_H;
     if (mask & GX_VRAM_I)
-        size += 0x4000;
+        size += GX_VRAM_SIZE_FGI;
     return size;
 }
 
