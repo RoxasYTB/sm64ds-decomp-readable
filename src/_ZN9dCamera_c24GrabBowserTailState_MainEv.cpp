@@ -11,7 +11,7 @@ extern struct CamMode sCameraModeGrabBowserTail;
  * there. Then run the shared camera behaviour, UpdateDefaultCamera. */
 void dCamera_c::GrabBowserTailState_Main() {
     if (this->mMode == &sCameraModeGrabBowserTailTurn) {
-        if (!ApproachAngle(&this->mBaseAngleOffset, 0, 8, DEG(45), DEG(5.625)))
+        if (!ApproachAngle(&this->mBaseAngleOffset, 0, 8, DEG(45), DEG(5.625))) // 8 is the third argument of ApproachAngle
             this->mMode = &sCameraModeGrabBowserTail;
     }
     this->UpdateDefaultCamera();

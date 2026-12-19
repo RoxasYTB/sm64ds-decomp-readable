@@ -947,7 +947,7 @@ void Message::DisplayStarNameForStarSelect(unsigned int msg)
     ResetGlobals();
 
     idx = gCurrentMsgId;
-    gMsgDrawnLines = 2;
+    gMsgDrawnLines = 2; // the value gMsgDrawnLines starts at when a message opens
     gMsgBoxStyle = 1;
     gCurrentMsgEntry = (u8 *)((char *)gMessageEntries + idx * 8);
     gMsgTextCursor = gMessageBankBase + MSG_BANK_TEXT_OFFSET + gMessageInfoSection->sectionSize +
