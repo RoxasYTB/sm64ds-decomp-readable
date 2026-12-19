@@ -37,6 +37,14 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define MUGEN_BGM_PARAM1_MASK 15 /* param1's low nibble: 1 = the track-switch trigger, otherwise the fog and music zone */
+#define MUGEN_BGM_TRACK_MODE_BEHIND 2 /* gMusicTrackModeOverride while the player is on the negative-z side of the trigger */
+#define MUGEN_BGM_FOG_FAR 0xffff /* fog depth (and colour mask) when the stairs are not hiding anything */
+#define MUGEN_BGM_STARS_TO_ESCAPE 80 /* stars Mario needs for the stairs to let him through; below it (or other characters) the fog closes in */
+#define MUGEN_BGM_FOG_SCALE 0x40 /* the largest value of the camera-angle term d >> 8 (d is capped at 4.0); it is taken from this to scale the fog depth */
+#define MUGEN_BGM_FOG_NEAR_MIN 0x700 /* the fog depth never gets closer than this */
+#define MUGEN_BGM_FADE_RATE 0x1451 /* Sound::PlaySub's fx32 argument (about 1.27) for NCS_BGM_MUGEN */
+
 extern signed char sEndlessStairsFogAreaId;
 extern signed char gCurrentAreaId;
 extern Fog *sEndlessStairsFog;
@@ -72,7 +80,7 @@ int daMugenBGM_c::InitResources() {
        str r0,[r1]) and the function grows a word; the cartridge re-issues
        ldr/str [r4,#8]. Same lever as dScMgPachinko2_c::StartRound. */
     const daMugenBGM_c *ro = this;
-    param1 = ro->param1 & 15;
+    param1 = ro->param1 & MUGEN_BGM_PARAM1_MASK;
     if (param1 != 1) {
         sEndlessStairsFogAngle = mAngle.y;
         p = new Fog;
@@ -108,17 +116,17 @@ int daMugenBGM_c::Behavior() {
         if (x < FX32_CONST(800)) {
             int y = rotated.y;
             if (y > -FX32_CONST(300) && y < FX32_CONST(1500) && az > FX32_CONST(50) && az < FX32_CONST(200))
-                gMusicTrackModeOverride = (z < 0) ? 2 : -1;
+                gMusicTrackModeOverride = (z < 0) ? MUGEN_BGM_TRACK_MODE_BEHIND : -1;
         }
         return 1;
     }
 
-    depth = 0xffff;
-    vol = 127;
+    depth = MUGEN_BGM_FOG_FAR;
+    vol = SOUND_VOLUME_MAX;
     color = depth;
     flag = 0;
 
-    if (NumStars() < 80 || gSaveBlock.file.mCharacter != PLAYER_CHAR_MARIO) {
+    if (NumStars() < MUGEN_BGM_STARS_TO_ESCAPE || gSaveBlock.file.mCharacter != PLAYER_CHAR_MARIO) {
         int x = rotated.x;
         color = GX_RGB(0, 8, 3);
         if (x < 0)
@@ -128,15 +136,15 @@ int daMugenBGM_c::Behavior() {
             if (y > -FX32_CONST(50) && y < FX32_CONST(4096) && rotated.z < 0) {
                 int d;
                 vol = 0;
-                flag = 127;
+                flag = SOUND_VOLUME_MAX;
                 d = AngleDiff(mAngle.y, gCamera->mAngleY) - DEG(45);
                 if (d < 0)
                     d = 0;
                 else if (d > FX32_CONST(4))
                     d = FX32_CONST(4);
-                depth = FX_MUL(rotated.z, (0x40 - (d >> 8))) + 0xffff;
-                if (depth < 0x700)
-                    depth = 0x700;
+                depth = FX_MUL(rotated.z, (MUGEN_BGM_FOG_SCALE - (d >> 8))) + MUGEN_BGM_FOG_FAR;
+                if (depth < MUGEN_BGM_FOG_NEAR_MIN)
+                    depth = MUGEN_BGM_FOG_NEAR_MIN;
             }
         }
     }
@@ -153,7 +161,7 @@ int daMugenBGM_c::Behavior() {
         mHorzSpeed = 1;
     }
 
-    if (Sound::PlaySub(NCS_BGM_MUGEN, vol, flag, 0x1451, 0) != 0) {
+    if (Sound::PlaySub(NCS_BGM_MUGEN, vol, flag, MUGEN_BGM_FADE_RATE, 0) != 0) {
         if (flag == 0)
             mHorzSpeed = 0;
     }
