@@ -27,6 +27,33 @@
 #include "private/sound_positional.h"
 #include "daPly_c.h"
 #include "sound_data.h"
+#include "CaptureEffect.h"
+
+#define SOUND_HEAP_SIZE        0x100000
+#define SOUND_VOLUME_MAX_Q12   0x7f000
+#define SOUND_VOLUME_RAMP_DUCK 0xc999
+#define SOUND_ALL_TRACKS       0xffff
+#define SOUND_PAN_CENTER       0x40
+/* SetTrackParams flags */
+#define TRACK_PARAM_VOLUME 0x1
+#define TRACK_PARAM_PITCH  0x2
+#define TRACK_PARAM_PAN    0x4
+#define NUM_PLAYER_SEQ_LIMITS        10 /* sPlayerSeqLimits */
+#define NUM_PLAYERS_STOPPED_ON_PAUSE 11 /* sPlayersStoppedOnPause */
+#define SND_REG_NUM_ENTRIES 64
+#define SND_REG_NUM_BUCKETS 16
+#define SND_REG_BUCKET_MASK 0xf
+/* Sublevel.h names, for the music that changes inside a level. */
+#define SND_SUBLEVEL_CASTLE_1F     2
+#define SND_SUBLEVEL_CASTLE_B1     4
+#define SND_SUBLEVEL_CASTLE_2F     5
+#define SND_SUBLEVEL_KAIZOKU_IRIE  8
+#define SND_SUBLEVEL_KAIZOKU_SHIP  9
+#define SND_SUBLEVEL_TERESA_HOUSE  0xc
+#define SND_SUBLEVEL_CAVE          0xd
+#define SND_SUBLEVEL_WATER_LAND    0x12
+#define SND_SUBLEVEL_WATER_CITY    0x15
+#define SND_SUBLEVEL_PLAYROOM      0x32
 
 /* SoundEngine's sound heap, opaque here. */
 struct SndHeap;
@@ -192,7 +219,7 @@ typedef struct {
 
 /* What RestoreSoundPlayerLimits restores and DisableSoundPlayersForCredits zeroes:
    each sound player's playable sequence count. */
-static SoundPlayerDefault sPlayerSeqLimits[10] = {
+static SoundPlayerDefault sPlayerSeqLimits[NUM_PLAYER_SEQ_LIMITS] = {
     {9, 6}, {10, 3}, {15, 1}, {17, 5}, {18, 1}, {19, 1}, {28, 1}, {13, 3}, {2, 2}, {3, 1},
 };
 
@@ -220,8 +247,8 @@ typedef struct SndRegTable {
     int counter;                 /* 0x00 - handed out as the unique id */
     unsigned char cursor;        /* 0x04 - round-robin cursor into entries */
     unsigned char pad5[3];
-    SndRegEntry entries[64];     /* 0x08 */
-    SndRegEntry *buckets[16];    /* 0x508 - chain heads by id&0xf */
+    SndRegEntry entries[SND_REG_NUM_ENTRIES]; /* 0x08 */
+    SndRegEntry *buckets[SND_REG_NUM_BUCKETS];    /* 0x508 - chain heads by id&0xf */
 
     int AddSoundAt(int a1, int a2, const Vector3 *a3, short s1);
     int AddSound(int a1, int a2, short a3);
@@ -258,7 +285,7 @@ void InitSound(void) {
 void Sound_InitArchive(void) {
     const char *path;
     NNS_SndInit();
-    sSndHeap = NNS_SndHeapCreate((u32)Memory::Allocate(0x100000), 0x100000);
+    sSndHeap = NNS_SndHeapCreate((u32)Memory::Allocate(SOUND_HEAP_SIZE), SOUND_HEAP_SIZE);
     path = "/data/sound_data.sdat";
     Watchdog_ResetBase(&gWatchdog);
     NNS_SndArcInit((NNSSndArc *)&sSndArc, path, sSndHeap, 0);
@@ -275,7 +302,7 @@ void Sound_InitArchive(void) {
     gSoundRegistry.InitHandles();
     Sound2_Init(&sSndArc);
     CaptureThread_Start(2);
-    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, 0);
+    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, CAPTURE_EFFECT_NONE);
     gSoundInitialized = 1;
 }
 
@@ -333,29 +360,29 @@ int ComputeMusicTrackMode(void) {
     flag = (player->mIsUnderwater != 0);
     state = gCurrentSublevel;
     result = -1;
-    if (state == 8) {
+    if (state == SND_SUBLEVEL_KAIZOKU_IRIE) {
         result = gMusicTrackModeOverride;
         if (result < 0) {
             if (flag)
-                result = 0;
+                result = MUSIC_TRACK_MODE_WATER_BASE;
             else
-                result = 1;
+                result = MUSIC_TRACK_MODE_WATER_SILENT;
         }
-    } else if (state == 9) {
-        result = flag ? 1 : 2;
-    } else if (state == 0x12) {
+    } else if (state == SND_SUBLEVEL_KAIZOKU_SHIP) {
+        result = flag ? MUSIC_TRACK_MODE_WATER_SILENT : MUSIC_TRACK_MODE_WATER_FULL;
+    } else if (state == SND_SUBLEVEL_WATER_LAND) {
         if (gCurrentAreaId == 0)
-            result = 1;
+            result = MUSIC_TRACK_MODE_WATER_SILENT;
         else
-            result = flag ? 0 : 2;
-    } else if (state == 0xc) {
+            result = flag ? MUSIC_TRACK_MODE_WATER_BASE : MUSIC_TRACK_MODE_WATER_FULL;
+    } else if (state == SND_SUBLEVEL_TERESA_HOUSE) {
         if (gCurrentAreaId == 0)
             sTeresaHouseAmbience = Sound_PlayIfNotActive(sTeresaHouseAmbience, NCS_SEQARC_SCENE, NCS_SE_SCL_TELESA, 0);
-        result = (gCurrentAreaId == 0) ? 4 : 3;
-    } else if (state == 0xd) {
-        result = (player->mPos.y < -FX32_CONST(450)) ? 5 : 6;
-    } else if (state == 0x15) {
-        result = (player->mPos.y < 0) ? 5 : 6;
+        result = (gCurrentAreaId == 0) ? MUSIC_TRACK_MODE_OBAKE_OFF : MUSIC_TRACK_MODE_OBAKE_ON;
+    } else if (state == SND_SUBLEVEL_CAVE) {
+        result = (player->mPos.y < -FX32_CONST(450)) ? MUSIC_TRACK_MODE_DUNGEON_ALT : MUSIC_TRACK_MODE_DUNGEON_MAIN;
+    } else if (state == SND_SUBLEVEL_WATER_CITY) {
+        result = (player->mPos.y < 0) ? MUSIC_TRACK_MODE_DUNGEON_ALT : MUSIC_TRACK_MODE_DUNGEON_MAIN;
     }
     if (result >= 0 && result != sMusicTrackMode) {
         sMusicTrackMode = result;
@@ -375,26 +402,26 @@ void StopLoadedMusic_Layer1(unsigned int arg)
 void PauseMusic(void)
 {
     int state = gCurrentSublevel;
-    if (state == 2 || state == 5 || state == 4 || state == 0x32) {
+    if (state == SND_SUBLEVEL_CASTLE_1F || state == SND_SUBLEVEL_CASTLE_2F || state == SND_SUBLEVEL_CASTLE_B1 || state == SND_SUBLEVEL_PLAYROOM) {
         if (sSavedMusicVolume < 0) {
             sSavedMusicVolume = sMusicVolumeTarget;
             sSavedSubVolume = sSubVolumeTarget;
             sMusicVolumeTarget = SOUND_VOLUME_HALF;
             sSubVolumeTarget = SOUND_VOLUME_HALF;
-            sVolumeRampStep = 0xc999;
+            sVolumeRampStep = SOUND_VOLUME_RAMP_DUCK;
         }
     } else {
-        NNS_SndPlayerPauseByPlayerNo(0, 1);
-        NNS_SndPlayerPauseByPlayerNo(1, 1);
+        NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_MAIN, 1);
+        NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_SUB, 1);
     }
     StopPlayersForPause();
-    NNS_SndPlayerStopSeqByPlayerNo(0xd, 1);
+    NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_SE_SYSTEM, 1);
 }
 
 void UnpauseMusic(void)
 {
     signed char s = gCurrentSublevel;
-    if (s == 2 || s == 5 || s == 4 || s == 0x32) {
+    if (s == SND_SUBLEVEL_CASTLE_1F || s == SND_SUBLEVEL_CASTLE_2F || s == SND_SUBLEVEL_CASTLE_B1 || s == SND_SUBLEVEL_PLAYROOM) {
         signed char saved = sSavedMusicVolume;
         if (saved < 0) return;
         sMusicVolumeTarget = saved;
@@ -403,8 +430,8 @@ void UnpauseMusic(void)
         sSavedMusicVolume = -1;
         return;
     }
-    NNS_SndPlayerPauseByPlayerNo(0, 0);
-    NNS_SndPlayerPauseByPlayerNo(1, 0);
+    NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_MAIN, 0);
+    NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_SUB, 0);
 }
 
 }
@@ -416,7 +443,7 @@ extern "C" void DuckMusicVolume(void) {
     sSavedSubVolume = sSubVolumeTarget;
     sMusicVolumeTarget = SOUND_VOLUME_HALF;
     sSubVolumeTarget = SOUND_VOLUME_HALF;
-    sVolumeRampStep = 0xc999;
+    sVolumeRampStep = SOUND_VOLUME_RAMP_DUCK;
 }
 
 void RestoreMusicVolume(void) {
@@ -428,15 +455,15 @@ void RestoreMusicVolume(void) {
 }
 
 void StopMinigameMusicAndSounds(void *c) {
-    NNS_SndPlayerStopSeqByPlayerNo(0, (int)c);
-    NNS_SndPlayerStopSeqByPlayerNo(1, (int)c);
-    NNS_SndPlayerStopSeqByPlayerNo(0xe, (int)c);
-    NNS_SndPlayerStopSeqByPlayerNo(0x15, (int)c);
+    NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_BGM_MAIN, (int)c);
+    NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_BGM_SUB, (int)c);
+    NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_SE_MINIGAME, (int)c);
+    NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_SE_MG_PRIORITY, (int)c);
     NNS_SndPlayerStopSeqByPlayerNo(0x1f, (int)c);
 }
 
 void StopMinigameSounds(int a) {
-    NNS_SndPlayerStopSeqByPlayerNo(0xe, a);
+    NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_SE_MINIGAME, a);
 }
 
 void UpdateMusicVolume(void) {
@@ -583,12 +610,12 @@ void StopLoadedMusic_Layer2(void)
 }
 
 void SetTrackParams(NNSSndHandle *handle, int flags, int c, int d, int e) {
-    if (flags & 1)
-        NNS_SndPlayerSetTrackVolume(handle, 0xffff, c);
-    if (flags & 2)
-        NNS_SndPlayerSetTrackPitch(handle, 0xffff, d);
-    if (flags & 4)
-        NNS_SndPlayerSetTrackPan(handle, 0xffff, e - 0x40);
+    if (flags & TRACK_PARAM_VOLUME)
+        NNS_SndPlayerSetTrackVolume(handle, SOUND_ALL_TRACKS, c);
+    if (flags & TRACK_PARAM_PITCH)
+        NNS_SndPlayerSetTrackPitch(handle, SOUND_ALL_TRACKS, d);
+    if (flags & TRACK_PARAM_PAN)
+        NNS_SndPlayerSetTrackPan(handle, SOUND_ALL_TRACKS, e - SOUND_PAN_CENTER);
 }
 
 namespace Sound {
@@ -631,7 +658,7 @@ unsigned int PlayBank2_2D(unsigned int a)
 }
 
 extern "C" void PlayBank2AtScreenX(int a, int b) {
-    PlaySoundWithTrackParams(NCS_SEQARC_SYSTEM, a, 4, 0, 0, ScreenXToPan(b));
+    PlaySoundWithTrackParams(NCS_SEQARC_SYSTEM, a, TRACK_PARAM_PAN, 0, 0, ScreenXToPan(b));
 }
 
 int ScreenXToPan(int a) {
@@ -669,7 +696,7 @@ void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
 {
     char *s = (char *)NNS_SndArcGetSeqArcParam(j1, j2);
     int t = (unsigned char)s[5];
-    if (t == 9 || t == 2) {
+    if (t == NCS_PLAYER_SE_SCENE_TRG || t == NCS_PLAYER_SE_PLAYER_TRG) {
         SoundSlot *slot = Sound_PickVoiceSlot(&v, j1, j2);
         if (slot == 0)
             return;
@@ -715,15 +742,15 @@ int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, i
 }
 
 void Sound_ApplyPosition(NNSSndHandle *handle, int type, int code, const Vector3 *arg) {
-    if (type == 3 && code >= 0x100 && code <= 0x103) {
+    if (type == NCS_SEQARC_SCENE && code >= NCS_SE_SCL_BIRD0 && code <= NCS_SE_SCL_BIRD3) {
         Sound_SetVolumePanLongRange(handle, arg);
         return;
     }
-    if (type == 3 && code == 0x18d) {
+    if (type == NCS_SEQARC_SCENE && code == NCS_SE_SCL_TELESA) {
         Sound_SetVolumePanShortRange(handle, arg);
         return;
     }
-    if (type == 3 && code == 0x81) {
+    if (type == NCS_SEQARC_SCENE && code == NCS_SE_SCL_FALL) {
         Sound_SetVolumePanLongRange(handle, arg);
         return;
     }
@@ -811,7 +838,7 @@ namespace Sound {
 void LoadGroupAndSetBank(int a, int b)
 {
     if (Link_IsNotHost() != 0) {
-        if (a != 0x2f) return;
+        if (a != NCS_GRP_VS_ALL) return;
         Link_CheckFileResult(LoadSoundGroup((void *)a, sSndHeap));
         sCurrentBank = b;
         sLoadedGroup = a;
@@ -881,7 +908,7 @@ void *Sound_AllocFreeHeap(int *out) {
 int Player_PlaySoundEffect(NNSSndHandle *handle, int seqArcNo, int index) {
     if (gSoundInitialized == 0)
         return 1;
-    if (seqArcNo != 3)
+    if (seqArcNo != NCS_SEQARC_SCENE)
         return NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
     return NNS_SndArcPlayerStartSeqArcEx(handle, -1, sCurrentBank, -1, seqArcNo, index);
 }
@@ -910,8 +937,8 @@ extern "C" void Sound_SetOutputEffect(int self) {
     if (gSoundInitialized == 0)
         return;
     switch (self) {
-    case 1: SetPlayerLimitsForSurround(); break;
-    case 2: SetPlayerLimitsForEcho(); break;
+    case CAPTURE_EFFECT_SURROUND: SetPlayerLimitsForSurround(); break;
+    case CAPTURE_EFFECT_ECHO: SetPlayerLimitsForEcho(); break;
     default: SetPlayerLimitsForNoEffect(); break;
     }
     CaptureEffect_SetKind(self);
@@ -953,13 +980,13 @@ void DisableSoundPlayersForCredits(void) {
     u32 i;
     s32 zero;
     zero = 0;
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < NUM_PLAYER_SEQ_LIMITS; i++)
         Sound::Player::SetPlayableSeqCount(sPlayerSeqLimits[i].playerID, zero);
 }
 
 void RestoreSoundPlayerLimits(void) {
     u32 i;
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < NUM_PLAYER_SEQ_LIMITS; i++)
         Sound::Player::SetPlayableSeqCount(sPlayerSeqLimits[i].playerID,
                                            sPlayerSeqLimits[i].maxSeq);
 }
@@ -967,23 +994,23 @@ void RestoreSoundPlayerLimits(void) {
 void StopPlayersForPause(void) {
     unsigned int i;
     unsigned char *p = (unsigned char *)sPlayersStoppedOnPause;
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < NUM_PLAYERS_STOPPED_ON_PAUSE; i++) {
         NNS_SndPlayerStopSeqByPlayerNo(*p, 1);
         p = p + 1;
     }
 }
 
 void PauseMusicImmediately(void) {
-    NNS_SndPlayerPauseByPlayerNo(0, 1);
-    NNS_SndPlayerPauseByPlayerNo(1, 1);
+    NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_MAIN, 1);
+    NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_SUB, 1);
     StopPlayersForPause();
 }
 
 void ResetMusicVolumes(void) {
     int v = gSubSoundID;
-    gMusicVolume = 0x7f000;
-    sMusicVolumeTarget = 0x7f;
-    sVolumeRampStep = 0x7f000;
+    gMusicVolume = SOUND_VOLUME_MAX_Q12;
+    sMusicVolumeTarget = SOUND_VOLUME_MAX;
+    sVolumeRampStep = SOUND_VOLUME_MAX_Q12;
     if (v >= 0) {
         gSubSoundID = -1;
         NNS_SndPlayerStopSeq(&sSubHandle, 0);
@@ -1027,16 +1054,16 @@ void SndRegTable_Clear(void *vc) {
     do {
         p->id = 0;
         p++;
-    } while (p != c->entries + 64);
+    } while (p != c->entries + SND_REG_NUM_ENTRIES);
     c->counter = 0;
     c->cursor = 0;
-    for (i = 0; i < 16; i++) c->buckets[i] = 0;
+    for (i = 0; i < SND_REG_NUM_BUCKETS; i++) c->buckets[i] = 0;
 }
 
 void SndRegTable::InitHandles() {
     SndRegEntry *p = entries;
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SND_REG_NUM_ENTRIES; i++) {
         NNS_SndHandleInit(&p->handle);
         p++;
     }
@@ -1046,7 +1073,7 @@ void SndRegTable_Sweep(void *vbase) {
     SndRegTable *base = (SndRegTable *)vbase;
     SndRegEntry *e = base->entries;
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SND_REG_NUM_ENTRIES; i++) {
         if (e->id) {
             if (e->inUse == 1) {
                 e->inUse = 0;
@@ -1063,7 +1090,7 @@ void SndRegTable_UnlinkAll(void *vbase) {
     SndRegTable *base = (SndRegTable *)vbase;
     SndRegEntry *e = base->entries;
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SND_REG_NUM_ENTRIES; i++) {
         if (e->id) {
             e->inUse = 0;
             SndRegTable_Unlink((char *)base, (char *)e);
@@ -1076,7 +1103,7 @@ void SndRegTable_UnlinkAll(void *vbase) {
 void *SndRegTable_Find(SndRegTable *table, int id) {
     if (id == 0) return 0;
     SndRegTable *reg = table;
-    int idx = id & 0xf;
+    int idx = id & SND_REG_BUCKET_MASK;
     SndRegEntry *node = reg->buckets[idx];
     while (node) {
         if (id == node->id)
@@ -1098,14 +1125,14 @@ int SndRegTable::AddSound(int a1, int a2, short a3) {
             SndRegTable_Link(this, &entries[cursor]);
             return counter;
         }
-        cursor = (cursor + 1) % 64;
-    } while (++i < 64);
+        cursor = (cursor + 1) % SND_REG_NUM_ENTRIES;
+    } while (++i < SND_REG_NUM_ENTRIES);
     return 0;
 }
 
 int SndRegTable::AddSoundAt(int a1, int a2, const Vector3 *a3, short s1) {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SND_REG_NUM_ENTRIES; i++) {
         if (entries[cursor].id == 0) {
             counter += 1;
             if (counter == 0)
@@ -1114,7 +1141,7 @@ int SndRegTable::AddSoundAt(int a1, int a2, const Vector3 *a3, short s1) {
             SndRegTable_Link(this, &entries[cursor]);
             return counter;
         }
-        cursor = (cursor + 1) % 64;
+        cursor = (cursor + 1) % SND_REG_NUM_ENTRIES;
     }
     return 0;
 }
@@ -1122,7 +1149,7 @@ int SndRegTable::AddSoundAt(int a1, int a2, const Vector3 *a3, short s1) {
 int SndRegTable::AddSoundAtEx(int a1, int a2, const Vector3 *a3, int s0, short s1) {
     SndRegTable *reg = this;
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SND_REG_NUM_ENTRIES; i++) {
         if (reg->entries[reg->cursor].id == 0) {
             reg->counter = reg->counter + 1;
             if (reg->counter == 0)
@@ -1131,7 +1158,7 @@ int SndRegTable::AddSoundAtEx(int a1, int a2, const Vector3 *a3, int s0, short s
             SndRegTable_Link(this, &reg->entries[reg->cursor]);
             return reg->counter;
         }
-        reg->cursor = (u8)((reg->cursor + 1) % 64);
+        reg->cursor = (u8)((reg->cursor + 1) % SND_REG_NUM_ENTRIES);
     }
     return 0;
 }
@@ -1139,7 +1166,7 @@ int SndRegTable::AddSoundAtEx(int a1, int a2, const Vector3 *a3, int s0, short s
 void SndRegTable_Link(SndRegTable *table, SndRegEntry *n) {
     SndRegTable *reg = table;
     SndRegEntry *e = n;
-    int idx = e->id & 0xf;
+    int idx = e->id & SND_REG_BUCKET_MASK;
     SndRegEntry *head = reg->buckets[idx];
     if (head == 0) {
         reg->buckets[idx] = e;
@@ -1156,7 +1183,7 @@ int SndRegTable_Unlink(char *table, char *n) {
     SndRegEntry *prev = e->prev;
     SndRegEntry *next = e->next;
     if (prev == 0) {
-        int idx = e->id & 0xf;
+        int idx = e->id & SND_REG_BUCKET_MASK;
         reg->buckets[idx] = next;
     } else {
         prev->next = next;

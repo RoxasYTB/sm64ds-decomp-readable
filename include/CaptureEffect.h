@@ -4,6 +4,14 @@
 #define CAPTURE_EFFECT_SURROUND 1 /* CaptureEffect_ApplySurround */
 #define CAPTURE_EFFECT_ECHO     2 /* CaptureEffect_ApplyEcho */
 #define CAPTURE_ECHO_LENGTH     24 /* CaptureEffectWork.echo */
+/* MusicTrackFades modes, by sequence. */
+#define MUSIC_TRACK_MODE_WATER_BASE   0 /* NCS_BGM_WATER: tracks 0-1 only */
+#define MUSIC_TRACK_MODE_WATER_SILENT 1
+#define MUSIC_TRACK_MODE_WATER_FULL   2
+#define MUSIC_TRACK_MODE_OBAKE_ON     3 /* NCS_BGM_OBAKE: tracks 4-6 */
+#define MUSIC_TRACK_MODE_OBAKE_OFF    4
+#define MUSIC_TRACK_MODE_DUNGEON_ALT  5 /* NCS_BGM_DUNGEON: track 8 instead of 3 */
+#define MUSIC_TRACK_MODE_DUNGEON_MAIN 6
 
 /* The sound-capture effect at gCaptureEffect. CaptureEffect_Start starts the
  * capture with CaptureEffect_Callback as its callback and &gCaptureEffect as the

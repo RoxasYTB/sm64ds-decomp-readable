@@ -16,13 +16,6 @@
 /* Dynamic music: two track groups per sequence ramp to and from silence. */
 #define NUM_MUSIC_TRACK_FADES  2
 #define MUSIC_TRACK_VOLUME_MAX 0x7f000 /* 0x7f, Q12 */
-#define MUSIC_TRACK_MODE_WATER_BASE   0 /* NCS_BGM_WATER: tracks 0-1 only */
-#define MUSIC_TRACK_MODE_WATER_SILENT 1
-#define MUSIC_TRACK_MODE_WATER_FULL   2
-#define MUSIC_TRACK_MODE_OBAKE_ON     3 /* NCS_BGM_OBAKE: tracks 4-6 */
-#define MUSIC_TRACK_MODE_OBAKE_OFF    4
-#define MUSIC_TRACK_MODE_DUNGEON_ALT  5 /* NCS_BGM_DUNGEON: track 8 instead of 3 */
-#define MUSIC_TRACK_MODE_DUNGEON_MAIN 6
 #define WATER_TRACKS_BASE   0x0003
 #define WATER_TRACKS_EXTRA  0x3ffc
 #define OBAKE_TRACKS        0x0070
