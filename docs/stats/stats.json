@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-18T23:17:37+01:00",
+  "generated": "2026-12-19T06:32:47+01:00",
   "base": {
    "rev": "9453bca729ff0660a0051d42ea85e7679361eb60",
    "subject": "Import tangosdev/sm64ds-decomp @ d26f276 (MIT)",
@@ -8,11 +8,11 @@
    "same_tree_as_upstream": true
   },
   "head": {
-   "rev": "d0aca6f3679a4f64a5da20c3787e331fc20fb236",
-   "subject": "N14: name data_ labels, sound ids, sublevels and hardware addresses",
-   "date": "2026-12-18T23:17:03+01:00"
+   "rev": "3ea43b2c7552edd7697d0c0b2363bd5a973e724c",
+   "subject": "Merge clean/N15: magic numbers by name in the stages, the engine and the messages",
+   "date": "2026-12-19T06:32:31+01:00"
   },
-  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals other than 0 and 1 inside function bodies,\n               outside asm blocks (\"magic numbers\"); named constants are numeric\n               #defines, enumerators and file-scope const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments (8 hex digits in main RAM or\n               ITCM, with or without 0x, outside identifiers; 0x02000000 and a\n               value after `&` are masks, not counted). The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
+  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals inside function bodies, outside asm blocks\n               (\"magic numbers\"), except the trivial ones, counted apart in\n               trivial_literals_in_function_bodies: 0, 1 and -1; a shift count\n               (x >> 12); a power-of-two factor, divisor or modulus (x * 2,\n               n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);\n               the number inside a unit macro, a tuning value written in its unit\n               (FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800). Named\n               constants are numeric #defines, enumerators and file-scope\n               const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments (8 hex digits in main RAM or\n               ITCM, with or without 0x, outside identifiers; 0x02000000 and a\n               value after `&` are masks, not counted). The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
  },
  "base": {
   "lines": {
@@ -30,14 +30,14 @@
     "function": 6950,
     "embeds_address": 28654,
     "local": 2975,
-    "data": 21545
+    "data": 21518
    },
    "distinct": {
     "member": 146,
     "function": 1237,
     "embeds_address": 6985,
     "local": 518,
-    "data": 5731
+    "data": 5726
    },
    "all_distinct": 34512
   },
@@ -52,7 +52,12 @@
   },
   "constants": {
    "function_bodies": 11033,
-   "magic_literals_in_function_bodies": 48668,
+   "magic_literals_in_function_bodies": 40695,
+   "trivial_literals_in_function_bodies": {
+    "shift_count": 5524,
+    "power_of_two_factor": 1036,
+    "component_index": 1413
+   },
    "named_defines": 835,
    "enumerators": 3260,
    "const_scalars": 24,
@@ -60,64 +65,64 @@
    "top_magic_values": [
     [
      "2",
-     4839
-    ],
-    [
-     "3",
-     3562
-    ],
-    [
-     "4",
-     2883
+     3138
     ],
     [
      "0x1000",
-     2363
+     2327
     ],
     [
-     "12",
-     1803
+     "3",
+     2229
     ],
     [
-     "8",
-     1507
+     "4",
+     1836
     ],
     [
      "5",
-     1342
+     1239
+    ],
+    [
+     "8",
+     1011
     ],
     [
      "6",
-     953
+     857
     ],
     [
      "7",
-     751
+     695
     ],
     [
      "0x800",
-     670
+     655
     ],
     [
-     "0x10",
-     623
+     "0x2000",
+     582
     ],
     [
-     "16",
-     612
+     "0x4000",
+     571
+    ],
+    [
+     "0xff",
+     562
     ]
    ]
   },
   "addresses": {
    "source_literals": {
-    "module": 11,
-    "tcm": 11,
-    "shared": 12,
-    "mmio": 94,
-    "hw": 96,
-    "defs": 133
+    "module": 7,
+    "tcm": 9,
+    "shared": 9,
+    "mmio": 75,
+    "hw": 67,
+    "defs": 179
    },
-   "source_literals_total_excluding_defs": 224,
+   "source_literals_total_excluding_defs": 167,
    "address_comments": 5920
   },
   "files": {
@@ -127,26 +132,24 @@
  },
  "head": {
   "lines": {
-   "files": 1817,
-   "total": 396232,
-   "comment": 62984,
-   "code": 291465,
-   "blank": 37165,
-   "comment_text": 64285,
+   "files": 1832,
+   "total": 400682,
+   "comment": 63682,
+   "code": 294500,
+   "blank": 37882,
+   "comment_text": 65298,
    "asm": 4618
   },
   "identifiers": {
    "occurrences": {
-    "member": 311,
-    "local": 2765,
-    "data": 20
+    "local": 2767,
+    "member": 9
    },
    "distinct": {
-    "member": 129,
-    "local": 476,
-    "data": 3
+    "local": 477,
+    "member": 2
    },
-   "all_distinct": 38224
+   "all_distinct": 40600
   },
   "types": {
    "struct_class_union_definitions": 1468,
@@ -154,81 +157,87 @@
    "named_types": 1681,
    "placeholder_type_names": 2,
    "members_declared": 10126,
-   "members_placeholder": 147,
-   "members_padding": 789
+   "members_placeholder": 0,
+   "members_padding": 811
   },
   "constants": {
    "function_bodies": 11033,
-   "magic_literals_in_function_bodies": 45548,
-   "named_defines": 2736,
-   "enumerators": 4976,
+   "magic_literals_in_function_bodies": 24717,
+   "trivial_literals_in_function_bodies": {
+    "shift_count": 5517,
+    "power_of_two_factor": 1046,
+    "unit_macro_argument": 4971,
+    "component_index": 1345
+   },
+   "named_defines": 5477,
+   "enumerators": 4977,
    "const_scalars": 24,
-   "named_constants_total": 7736,
+   "named_constants_total": 10478,
    "top_magic_values": [
     [
      "2",
-     4639
+     2007
     ],
     [
      "3",
-     3397
+     1451
     ],
     [
      "4",
-     2795
+     1269
     ],
     [
      "0x1000",
-     2333
-    ],
-    [
-     "12",
-     1796
-    ],
-    [
-     "8",
-     1467
+     897
     ],
     [
      "5",
-     1244
+     876
+    ],
+    [
+     "8",
+     676
     ],
     [
      "6",
-     890
+     574
     ],
     [
      "7",
-     694
+     484
+    ],
+    [
+     "0x100",
+     438
     ],
     [
      "0x800",
-     670
-    ],
-    [
-     "16",
-     610
+     432
     ],
     [
      "0x10",
-     605
+     414
+    ],
+    [
+     "0x20",
+     412
     ]
    ]
   },
   "addresses": {
    "source_literals": {
-    "module": 6,
+    "module": 0,
     "tcm": 0,
-    "shared": 2,
-    "mmio": 66,
-    "hw": 33,
-    "defs": 156
+    "shared": 0,
+    "mmio": 0,
+    "hw": 0,
+    "defs": 182
    },
-   "source_literals_total_excluding_defs": 107,
+   "source_literals_total_excluding_defs": 0,
    "address_comments": 0
   },
   "files": {
-   "src_include_files": 1817,
+   "src_include_files": 1832,
    "src_unnamed_files": 0
   }
  },
@@ -246,8 +255,8 @@
    "functions_placeholder": 0,
    "functions_named": 11393,
    "data_total": 19983,
-   "data_placeholder": 3620,
-   "data_named": 16363
+   "data_placeholder": 3094,
+   "data_named": 16889
   },
   "renamed_same_address": {
    "data": 10052,
@@ -256,13 +265,13 @@
  },
  "identifier_diff": {
   "function_names_gone": 1237,
-  "data_names_gone": 5728,
-  "identifiers_gone": 7167,
-  "identifiers_new": 10879,
+  "data_names_gone": 5726,
+  "identifiers_gone": 7286,
+  "identifiers_new": 13374,
   "type_names_gone": 7,
   "type_names_new": 125,
-  "placeholder_members_gone": 17,
-  "members_renamed_in_place": 25,
+  "placeholder_members_gone": 136,
+  "members_renamed_in_place": 160,
   "members_compared": 9222
  },
  "ledger": {
@@ -287,6 +296,9 @@
     "symbols": 130,
     "members": 12,
     "moves": 2
+   },
+   "N15": {
+    "members": 147
    },
    "N2": {
     "symbols": 1193
@@ -324,15 +336,15 @@
   "total": {
    "symbols": 11366,
    "moves": 444,
-   "members": 117
+   "members": 264
   }
  },
  "files": {
-  "moved_out_of_unnamed": 185,
+  "moved_out_of_unnamed": 184,
   "moved_to": [
    [
     "src/game/dsmt",
-    123
+    122
    ],
    [
     "src/system/runtime",
@@ -395,7 +407,7 @@
   "unnamed_after": 0
  },
  "shift": {
-  "log": "/home/yohan/Projets/nuit-1812/gate-N14.log",
+  "log": "/home/yohan/Projets/nuit-1812/gate-N15-3.log",
   "pins_before": 2814,
   "pins_after": 0,
   "insertions": 267,
@@ -3224,14 +3236,14 @@
  },
  "lines_saved": {
   "code_lines_before": 286641,
-  "code_lines_after": 291465,
-  "code_lines_saved": -4824,
+  "code_lines_after": 294500,
+  "code_lines_saved": -7859,
   "asm_lines_before": 4618,
   "asm_lines_after": 4618,
   "comment_lines_before": 65801,
-  "comment_lines_after": 62984,
+  "comment_lines_after": 63682,
   "total_lines_before": 393992,
-  "total_lines_after": 396232
+  "total_lines_after": 400682
  },
  "charts": [
   {
@@ -3247,7 +3259,7 @@
    "section": "Names",
    "label": "Data symbols with a real name",
    "before": 6876,
-   "after": 16363,
+   "after": 16889,
    "better": "higher",
    "unit": "",
    "total": 19983
@@ -3263,8 +3275,8 @@
   {
    "section": "Names",
    "label": "data_ names in the source",
-   "before": 5731,
-   "after": 3,
+   "before": 5726,
+   "after": 0,
    "better": "lower",
    "unit": ""
   },
@@ -3272,15 +3284,15 @@
    "section": "Names",
    "label": "Unknown members (unk_)",
    "before": 158,
-   "after": 147,
+   "after": 0,
    "better": "lower",
    "unit": ""
   },
   {
    "section": "Constants",
    "label": "Magic numbers in functions",
-   "before": 48668,
-   "after": 45548,
+   "before": 40695,
+   "after": 24717,
    "better": "lower",
    "unit": ""
   },
@@ -3288,7 +3300,7 @@
    "section": "Constants",
    "label": "Named constants",
    "before": 4119,
-   "after": 7736,
+   "after": 10478,
    "better": "higher",
    "unit": ""
   },
@@ -3303,8 +3315,8 @@
   {
    "section": "Addresses",
    "label": "Address literals in the code",
-   "before": 224,
-   "after": 107,
+   "before": 167,
+   "after": 0,
    "better": "lower",
    "unit": ""
   },
@@ -3344,7 +3356,7 @@
    "section": "Files and lines",
    "label": "Lines of C/C++ code",
    "before": 286641,
-   "after": 291465,
+   "after": 294500,
    "better": "info",
    "unit": ""
   },
@@ -3352,7 +3364,7 @@
    "section": "Files and lines",
    "label": "Comment lines",
    "before": 65801,
-   "after": 62984,
+   "after": 63682,
    "better": "info",
    "unit": ""
   },
