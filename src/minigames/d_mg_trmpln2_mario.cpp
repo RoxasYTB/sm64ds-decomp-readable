@@ -1968,7 +1968,7 @@ void Trmp3DMario_UpdateAll(void) {
 
 void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight) {
     int i;
-    Trmp3DMario_SetTuning((n % 5 + n / 5) * FX32_CONST(0.08203125) + FX32_CONST(1.0));
+    Trmp3DMario_SetTuning((n % 5 + n / 5) * FX32_CONST(0.08203125) + FX32_CONST(1.0)); /* n is the scene's mLevel: n % 5 + n / 5 steps of 0.082 above 1.0 (SetTuning caps it at 2.5) */
     Trmp3DMario_SetSpawnHeight(spawnHeight);
     sTrmp3DLives = TRMP_START_LIVES;
     sTrmpComboCount = 0;
@@ -2010,7 +2010,7 @@ int Trmp3DMario_InitPool(unsigned char *a0, int a1) {
             if (((dMgTrmpln3DMario_c *)(sTrmp3DMarios + off))->Load() == 0)
                 return 0;
             x = sTrmp3DMarios + off;
-            if (i < 5)
+            if (i < TRMP2_NUM_POINTERS)
                 sTrmpJumpers[i] = x;
             i++;
             off += TRMP3D_MARIO_SIZE;

@@ -202,13 +202,13 @@ void dScMgJump_c::StartRound(int arg)
     Jump3D_Arrange(mLevel, idx);
 
     if (mLevel < JUMP_FIRST_RANDOM_LEVEL)
-        sHeyhoCount = 3;
+        sHeyhoCount = 3; /* levels below JUMP_FIRST_RANDOM_LEVEL: the starting three Heyhos */
     else if (mLevel < JUMP_LEVEL_FIFTH_HEYHO)
-        sHeyhoCount = 4;
+        sHeyhoCount = 4; /* the fourth Heyho joins at level 15 */
     else if (mLevel < JUMP_LEVEL_SIXTH_HEYHO)
-        sHeyhoCount = 5;
+        sHeyhoCount = 5; /* the fifth joins at JUMP_LEVEL_FIFTH_HEYHO */
     else
-        sHeyhoCount = 6;
+        sHeyhoCount = JUMP_MAX_HEYHOS;
 
     Heyho_SpawnAll((void *)mLevel, idx);
     BeginIntro();

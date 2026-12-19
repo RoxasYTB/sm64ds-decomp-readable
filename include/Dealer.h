@@ -15,6 +15,11 @@
  * The constructor and destructor are the class's own, so the scenes hold a typed
  * Dealer member and the compiler builds and tears it down. Its methods are the
  * game's state machine: Idle/Shuffle/Deal/Reveal/Swap/Lose/Win. */
+/* Dealer::mHand values */
+#define DEALER_HAND_DEAL_END       0 /* the deal ends with the deal_end animation */
+#define DEALER_HAND_LOSE_FIRST     1 /* PlayLose plays deal_end before the lose animation */
+#define DEALER_HAND_DEAL_END2      2 /* the deal ends with the deal_end2 animation */
+
 struct Dealer {
     typedef void (Dealer::*StateFn)();
 

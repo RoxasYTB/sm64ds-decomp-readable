@@ -11,6 +11,12 @@
 #include "Memory.h"
 
 /* The live minigame scene: the dScMgBase_c constructor sets it, the destructor clears it. */
+/* dScMgBase_c::InitBrush: the BG layer (mBrushLayer) PaintSquare draws on */
+#define MG_BRUSH_BG0            0
+#define MG_BRUSH_BG1            1
+#define MG_BRUSH_BG2            2
+#define MG_BRUSH_BG3            3
+
 struct dScMgBase_c;
 extern "C" dScMgBase_c *gMgScene;
 

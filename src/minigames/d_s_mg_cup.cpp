@@ -34,6 +34,7 @@ enum dScMgCup_c_AssetId {
 #define CUP_DELAY_HALF_S     30
 #define CUP_DELAY_1S         60
 #define CUP_DELAY_2_5S       150
+#define CUP_NUM_SHUFFLE_OFFSETS 8 /* entries of sCupShuffleOffsets; the sparkle index wraps through them */
 #define CUPFX_KIND_SPARKLE   2  /* CupFx_Spawn kind that becomes row 1 (the rising sparkle) */
 /* mAnim: indices into sCupAnimTable */
 #define CUP_ANIM_SHOW_FILLED     3  /* a cup that holds something, shown at the start */
@@ -600,7 +601,7 @@ void dScMgCup_c::StateShuffle() {
             int effectOffsetIndex;
             {
                 int slot = mCupAtSlot[mSwapSlotA];
-                effectOffsetIndex = (effectTick >> 2) & 7;
+                effectOffsetIndex = (effectTick >> 2) & (CUP_NUM_SHUFFLE_OFFSETS - 1);
                 CupFx_Spawn(mFx, CUPFX_KIND_SPARKLE, mCup[slot].x + (sCupShuffleOffsets[effectOffsetIndex].x << 12),
                             mCup[slot].y + (sCupShuffleOffsets[effectOffsetIndex].y << 12), slot);
             }
@@ -616,7 +617,7 @@ void dScMgCup_c::StateShuffle() {
             int effectOffsetIndex;
             {
                 int slot = mCupAtSlot[mSwapSlotA];
-                effectOffsetIndex = (effectTick >> 1) & 7;
+                effectOffsetIndex = (effectTick >> 1) & (CUP_NUM_SHUFFLE_OFFSETS - 1);
                 CupFx_Spawn(mFx, 1, mCup[slot].x + (sCupShuffleOffsets[effectOffsetIndex].x << 12),
                             mCup[slot].y + (sCupShuffleOffsets[effectOffsetIndex].y << 12), slot);
             }
@@ -626,7 +627,7 @@ void dScMgCup_c::StateShuffle() {
                             mCup[slot].y + (sCupShuffleOffsets[effectOffsetIndex].y << 12), slot);
             }
         }
-        if ((mTimer & 3) == 0) {
+        if ((mTimer & 3) == 0) { /* every 4th tick */
             {
                 int slot = mCupAtSlot[mSwapSlotA];
                 CupFx_Spawn(mFx, 0, mCup[slot].x - FX32_CONST(14), mCup[slot].y + FX32_CONST(28), slot);
@@ -1054,7 +1055,7 @@ OamAttr *sCupFxSprites[4] = {&sCupFxTemplate0, &sCupFxTemplate1, &sCupFxTemplate
 /* Retail places this byte table on a four-byte boundary. */
 u8 sCupFxFrameSprites[14] = {3, 2, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 2};
 /* Eight signed pixel offsets used by the shuffle sparkle effects. */
-CupShuffleOffset sCupShuffleOffsets[8] = {{-40, 16}, {0, 24},   {15, 9},  {-30, 18},
+CupShuffleOffset sCupShuffleOffsets[CUP_NUM_SHUFFLE_OFFSETS] = {{-40, 16}, {0, 24},   {15, 9},  {-30, 18},
                                           {5, 19},   {-20, 20}, {10, 14}, {-10, 22}};
 s16 sCupShuffleSpeeds[16] = {512,  -512,  1024, -1024, 1536, -1536, 2048, -2048,
                              2560, -2560, 3072, -3072, 3584, -3584, 4096, -4096};

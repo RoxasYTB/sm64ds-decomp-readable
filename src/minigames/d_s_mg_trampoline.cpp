@@ -20,6 +20,7 @@
 #define TRMP_SCROLL_SPEED           2
 #define TRMP_SIGN_PRIORITY          2      /* OAM priority of the door signs and arrows */
 #define TRMP_BRUSH_ROW_BYTES        4      /* one tile row: 8 pixels of 4 bits */
+#define TRMP_TILE_COORD_MASK        7      /* pixel coordinate within an 8x8 tile */
 #define TRMP_PIXEL_MASK             0xf    /* one 4-bit pixel */
 #define TRMP_MAX_LIVES              3
 #define TRMP_LIFE_ICON_X            0x6e
@@ -886,19 +887,19 @@ void dScMgTrampoline_c::InitBrush(int layer) {
     mBrushLayer = layer;
 
     switch (mBrushLayer) {
-    case 0:
+    case MG_BRUSH_BG0:
         scrPtr = (char *)G2_GetBG0ScrPtr();
         charPtr = (char *)G2_GetBG0CharPtr();
         break;
-    case 1:
+    case MG_BRUSH_BG1:
         scrPtr = (char *)G2_GetBG1ScrPtr();
         charPtr = (char *)G2_GetBG1CharPtr();
         break;
-    case 2:
+    case MG_BRUSH_BG2:
         scrPtr = (char *)G2_GetBG2ScrPtr();
         charPtr = (char *)G2_GetBG2CharPtr();
         break;
-    case 3:
+    case MG_BRUSH_BG3:
         scrPtr = (char *)G2_GetBG3ScrPtr();
         charPtr = (char *)G2_GetBG3CharPtr();
         break;
@@ -950,16 +951,16 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
                     if (y >= 0 && y < TRMP_SCREEN_H) {
                         void *charBase;
                         switch (mBrushLayer) {
-                        case 0:
+                        case MG_BRUSH_BG0:
                             charBase = G2_GetBG0CharPtr();
                             break;
-                        case 1:
+                        case MG_BRUSH_BG1:
                             charBase = G2_GetBG1CharPtr();
                             break;
-                        case 2:
+                        case MG_BRUSH_BG2:
                             charBase = G2_GetBG2CharPtr();
                             break;
-                        case 3:
+                        case MG_BRUSH_BG3:
                             charBase = (void *)G2_GetBG3CharPtr();
                             break;
                         default:
@@ -967,12 +968,12 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
                         }
 
                         addr =
-                            (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & 7) * 4 /* 4bpp tile row address: 32 tiles per row, 32 bytes per tile, 4 bytes per pixel row */);
+                            (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & TRMP_TILE_COORD_MASK) * 4 /* 4bpp tile row address: 32 tiles per row, 32 bytes per tile, 4 bytes per pixel row */);
 
                         MIi_CpuCopy32(addr, sTrmpBrushWord, TRMP_BRUSH_ROW_BYTES);
                         /* Kept as `-1 ^`: the `~` spelling DIFFs here (measured 2026-11-08). */
-                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & 7) * 4)))) | /* 8 pixels of 4 bits per tile row */
-                                            (colour << ((x & 7) * 4));
+                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & TRMP_TILE_COORD_MASK) * 4)))) | /* 8 pixels of 4 bits per tile row */
+                                            (colour << ((x & TRMP_TILE_COORD_MASK) * 4));
                         MIi_CpuCopy32(sTrmpBrushWord, addr, TRMP_BRUSH_ROW_BYTES);
                     }
                 }
