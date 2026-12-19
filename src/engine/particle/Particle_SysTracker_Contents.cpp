@@ -19,16 +19,22 @@
  */
 #include "Particle__System.h"
 
+#define PA_EMITTERS_PER_LEVEL   0x40 /* the entries of level_c::mEmitter */
+#define PA_NUM_BUCKETS          16   /* the heads of mTable */
+#define PA_BUCKET_MASK          0xf  /* an emitter id picks its bucket with id & this */
+#define PA_SYSTEM_FLAG_4000     0x4000 /* particle system definition flag cleared on every entry (no recovered meaning) */
+#define PA_FIXED_POLYGON_ID     5    /* the polygon id forced on systems 0x50 and 0x52 when their range allows it */
+
 bool dPa_c::level_c::emitter_c::entry(u32 id, u32 nameId, Vector3 &position,
                                       const Vector3_16f *direction, callback_c *callback) {
     Particle::SystemDefinition::Data &data = *gParticleControl->mManager->mDefinitions[nameId].data;
-    data.flags &= ~0x4000;
+    data.flags &= ~PA_SYSTEM_FLAG_4000;
     mEmitter = gParticleControl->mManager->AddSystem(nameId, position);
     if (mEmitter == 0)
         return false;
-    if (nameId == 0x52 || nameId == 0x50) {
-        if (mEmitter->polygonIDs.min <= 5 && mEmitter->polygonIDs.max >= 5)
-            mEmitter->polygonIDs.current = 5;
+    if (nameId == 0x52 || nameId == 0x50) { // systems 0x50 and 0x52 (names not recovered)
+        if (mEmitter->polygonIDs.min <= PA_FIXED_POLYGON_ID && mEmitter->polygonIDs.max >= PA_FIXED_POLYGON_ID)
+            mEmitter->polygonIDs.current = PA_FIXED_POLYGON_ID;
     }
     mSavedCallbackValue = data.callbackValue;
     data.callbackValue = 0;
@@ -63,10 +69,10 @@ dPa_c::level_c::level_c() {
     do {
         emitter->mId = 0;
         emitter++;
-    } while (emitter != &mEmitter[64]);
+    } while (emitter != &mEmitter[PA_EMITTERS_PER_LEVEL]);
     mLastId = 0;
     mFreeNo = 0;
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < PA_NUM_BUCKETS; i++)
         mTable[i] = 0;
 }
 
@@ -78,7 +84,7 @@ static inline int IsRequested(const dPa_c::level_c::emitter_c *emitter) {
 void dPa_c::level_c::execute() {
     emitter_c *emitter = mEmitter;
     int i;
-    for (i = 0; i < 64; i++, emitter++) {
+    for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++, emitter++) {
         if (emitter->mId == 0)
             continue;
         if (emitter->mCallback != 0) {
@@ -98,7 +104,7 @@ void dPa_c::level_c::execute() {
 void dPa_c::level_c::cleanup() {
     emitter_c *emitter = mEmitter;
     int i;
-    for (i = 0; i < 64; i++, emitter++) {
+    for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++, emitter++) {
         if (emitter->mId != 0) {
             emitter->mStatus = 0;
             cutTable(emitter);
@@ -110,7 +116,7 @@ void dPa_c::level_c::cleanup() {
 dPa_c::level_c::emitter_c *dPa_c::level_c::get(u32 id) {
     if (id == 0)
         return 0;
-    emitter_c *emitter = mTable[id & 0xf];
+    emitter_c *emitter = mTable[id & PA_BUCKET_MASK];
     while (emitter) {
         if (id == emitter->mId)
             return emitter;
@@ -122,7 +128,7 @@ dPa_c::level_c::emitter_c *dPa_c::level_c::get(u32 id) {
 u32 dPa_c::level_c::entry(u32 nameId, Vector3 &position, const Vector3_16f *direction,
                           callback_c *callback) {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++) {
         if (mEmitter[mFreeNo].mId == 0) {
             ++mLastId;
             if (mLastId == 0)
@@ -138,7 +144,7 @@ u32 dPa_c::level_c::entry(u32 nameId, Vector3 &position, const Vector3_16f *dire
 }
 
 void dPa_c::level_c::addTable(emitter_c *emitter) {
-    int index = emitter->mId & 0xf;
+    int index = emitter->mId & PA_BUCKET_MASK;
     emitter_c *head = mTable[index];
     if (head == 0) {
         mTable[index] = emitter;
@@ -153,7 +159,7 @@ void dPa_c::level_c::cutTable(emitter_c *emitter) {
     emitter_c *pre = emitter->mPre;
     emitter_c *next = emitter->mNext;
     if (pre == 0)
-        mTable[emitter->mId & 0xf] = next;
+        mTable[emitter->mId & PA_BUCKET_MASK] = next;
     else
         pre->mNext = next;
     if (next != 0)
