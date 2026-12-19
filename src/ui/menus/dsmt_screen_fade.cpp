@@ -47,6 +47,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 #include "Ov007MenuMem.h"
+#include "menu_sound_ids.h"
 
 /* The 0x14-byte screen-fade record sScreenFade points at. */
 typedef struct Ov007Fade {
@@ -272,9 +273,9 @@ void ScreenFade_Start(void) {
         parts->materials->specularEmission = color;
         sScreenFade->model->visible = 1;
         if (flags & 2) {
-            MenuSound_Play(0x30);
+            MenuSound_Play(MENU_SOUND_TITLE_WIPE_IN);
         } else {
-            MenuSound_Play(0x31);
+            MenuSound_Play(MENU_SOUND_TITLE_WIPE_OUT);
         }
     } else {
         if (flags & 4) {

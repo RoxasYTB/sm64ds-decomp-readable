@@ -84,6 +84,7 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
+#include "nitro/os/ownerInfo.h"
 
 extern "C" {
 /* --- shared ov004 and main helpers --- */
@@ -2090,16 +2091,16 @@ s32 dScMgAmida_c::InitResources() {
     }
 
     if (IsVariant2() != 0) {
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 4) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 2) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2S_GetOBJCharPtr());
         } else {

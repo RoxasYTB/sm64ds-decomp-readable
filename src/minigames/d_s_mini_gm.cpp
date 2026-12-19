@@ -39,6 +39,7 @@
 #include "math/CalcLib.h"
 #include "PlayerInput.h"
 #include "sound_data.h"
+#include "nitro/os/ownerInfo.h"
 
 struct OamAttr;
 
@@ -350,13 +351,13 @@ s32 dScMiniGm_c::InitResources()
     DecompressLZ16(f, G2_GetBG2ScrPtr());
     Deallocate(f);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         f = LoadFile(0xda);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         f = LoadFile(0xd7);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         f = LoadFile(0xd6);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         f = LoadFile(0xd5);
     } else {
         f = LoadFile(0xd8);
@@ -408,13 +409,13 @@ s32 dScMiniGm_c::InitResources()
 
     LoadGroupIcons();
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         f = LoadFile(0xda);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         f = LoadFile(0xd7);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         f = LoadFile(0xd6);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         f = LoadFile(0xd5);
     } else {
         f = LoadFile(0xd8);

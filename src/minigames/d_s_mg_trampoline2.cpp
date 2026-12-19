@@ -65,6 +65,7 @@ enum d_s_mg_trampoline2_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "nitro/os/ownerInfo.h"
 extern const s16 FX_SinCosTable_[];
 
 
@@ -764,7 +765,7 @@ s32 dScMgTrampoline2_c::Render() {
     if (mDrawSubScreen == 1) {
         count = sTrmp2Lives;
         a1v = 0x6e;
-        if (GetOwnerLanguage() == 5 || GetOwnerLanguage() == 4)
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
             a1v -= 4;
         for (i = 0; i < 3; i++) {
             if (i >= count) {

@@ -52,6 +52,19 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+enum d_s_mg_pachinko_AssetId {
+    ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN = 0x005c,
+    ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN = 0x005d,
+    ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN = 0x005e,
+    ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN = 0x005f,
+    ASSET_D_2D_MG_BG_PACHINKO_UP_NCL_BIN = 0x0060,
+    ASSET_D_2D_MG_BG_PACHINKO_UP_NSC_BIN = 0x0061,
+    ASSET_D_2D_MG_PACHINKO_NCG_BIN = 0x00e0,
+    ASSET_D_2D_MG_PACHINKO_NCL_BIN = 0x00e1
+};
+
+
 /* The five state tables are pointer-to-member tables on the scene. */
 typedef void (dScMgPachinko_c::*PMF)(int);
 
@@ -2111,15 +2124,15 @@ s32 dScMgPachinko_c::InitResources()
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(0x5f);
+    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
     DecompressLZ16(f, (void *)G2_GetBG3CharPtr());
     Deallocate(f);
 
-    f = LoadFile(0x60);
+    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_UP_NCL_BIN);
     GX_LoadBGPltt(f, 0x60, 0x1a0);
     Deallocate(f);
 
-    f = LoadFile(0x61);
+    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_UP_NSC_BIN);
     GX_LoadBG3Scr(f, 0, 0x800);
     Deallocate(f);
 
@@ -2140,8 +2153,8 @@ s32 dScMgPachinko_c::InitResources()
     GX_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 
-    objChar = LoadFile(0xe0);
-    objPltt = LoadFile(0xe1);
+    objChar = LoadFile(ASSET_D_2D_MG_PACHINKO_NCG_BIN);
+    objPltt = LoadFile(ASSET_D_2D_MG_PACHINKO_NCL_BIN);
     DecompressLZ16(objChar, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(objPltt, 0, 0x100);
 
@@ -2174,15 +2187,15 @@ s32 dScMgPachinko_c::InitResources()
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x08000);
 
-    f = LoadFile(0x5c);
+    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN);
     DecompressLZ16(f, (void *)G2S_GetBG3CharPtr());
     Deallocate(f);
 
-    f = LoadFile(0x5d);
+    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN);
     GXS_LoadBGPltt(f, 0x60, 0x1a0);
     Deallocate(f);
 
-    f = LoadFile(0x5e);
+    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN);
     GXS_LoadBG3Scr(f, 0, 0x800);
     Deallocate(f);
 

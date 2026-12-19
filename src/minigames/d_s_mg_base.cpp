@@ -45,6 +45,13 @@
 #include "Vector2.h"
 #include "Short2.h"
 
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+enum d_s_mg_base_AssetId {
+    ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b,
+    ASSET_D_2D_MG_BG_PAUSE_NSC_BIN = 0x0067
+};
+
+
 #pragma defer_codegen off
 
 struct MgFx {
@@ -3779,7 +3786,7 @@ void dScMgBase_c::InitMainScreenBg() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
     LoadCompressedFileAt(sMgPauseBgNcgByLanguage[f], (void *)G2_GetBG1CharPtr());
-    LoadCompressedFileAt(0x67, G2_GetBG1ScrPtr());
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_PAUSE_NSC_BIN, G2_GetBG1ScrPtr());
 }
 
 namespace InitSubScreenBgExterns {
@@ -3811,7 +3818,7 @@ void dScMgBase_c::InitSubScreenBg() {
     gSubScreenLayers &= ~2;
     f = GetGameLanguage();
     LoadCompressedFileAt(sMgOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
-    LoadCompressedFileAt(0x5b, G2S_GetBG1ScrPtr());
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
 }
 
 namespace Mg_ResetBgOffsetsExterns {

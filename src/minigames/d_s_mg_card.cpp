@@ -28,6 +28,12 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+enum d_s_mg_card_AssetId {
+    ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb
+};
+
+
 /* By-value five-card ordering table. */
 typedef struct 
 {
@@ -123,7 +129,7 @@ s32 dScMgCard_c::InitResources()
     mainTiles = LoadFile(0xbd);
     mainPalette = LoadFile(0xbe);
     subTiles = LoadFile(sCardNcgByLanguage[GetGameLanguage()]);
-    subPalette = LoadFile(0xbb);
+    subPalette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(mainTiles, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(mainPalette, 0, 0x20);
     DecompressLZ16(subTiles, G2S_GetOBJCharPtr());

@@ -25,6 +25,12 @@
 #include "nitro/os/cache.h"
 #include "sound_data.h"
 
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+enum d_s_mg_d3d_base_AssetId {
+    ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b
+};
+
+
 /* An OAM entry, with attributes 0 and 1 stored as one word the way this
  * code writes them. */
 typedef struct Oam {
@@ -199,7 +205,7 @@ void dScMgD3DBase_c::InitSubScreenBg() {
         s32 language = GetGameLanguage();
         LoadCompressedFileAt(sD3DOptionNcgByLanguage[language], G2S_GetBG1CharPtr());
     }
-    LoadCompressedFileAt(0x5b, G2S_GetBG1ScrPtr());
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
     GX_SetBankForSubBG(mSubBgBank);
 }
 

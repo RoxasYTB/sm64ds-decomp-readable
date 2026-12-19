@@ -27,6 +27,12 @@
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+enum d_s_mg_jump_methods_AssetId {
+    ASSET_D_2D_MG_JUMP_NCL_BIN = 0x00d1
+};
+
+
 dScMgJump_c *dScMgJump_c_classInit();
 
 /* Each `mState = &dScMgJump_c::State_*` below emits an eight-byte {fn, 0}
@@ -215,7 +221,7 @@ s32 dScMgJump_c::InitResources()
 
     idx = GetGameLanguage();
     buf1 = LoadFile(sJumpNcgByLanguage[idx]);
-    buf2 = LoadFile(0xd1);
+    buf2 = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
     DecompressLZ16(buf1, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(buf2, 0, 0x80);
     Deallocate(buf1);
