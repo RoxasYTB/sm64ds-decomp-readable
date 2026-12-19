@@ -60,6 +60,53 @@
 #define ACTOR_RED_COIN 289
 #define ACTOR_BLUE_COIN 290
 
+/* ACTOR ids of the platforms a coin rests on (PROFILE_RC_TIKUWA, PROFILE_RC_KAITEN,
+   and 156, PROFILE_KM3_KAITENDAI or PROFILE_TT_FUTA). */
+#define ACTOR_RC_TIKUWA 126
+#define ACTOR_RC_KAITEN 129
+#define ACTOR_KAITENDAI 156
+#define MFLAG_BEYOND_FAR 0x10 /* mFlags: beyond mFarDistance */
+/* mFlags bits 0x20000 and 0x40000 (Yoshi's mouth) and 0x80000 (spat out). */
+#define COIN_YOSHI_MOUTH_BITS 0xe0000
+/* mCoinFlags (see CoinFlagBits). */
+#define COIN_FLAG_LAUNCH_SOUND 2
+#define COIN_BOUNCES_MASK 0x1c
+#define COIN_FLOOR_STATE_MASK 0xe0
+#define COIN_FLOOR_STATE_SHIFT 5
+#define COIN_BOUNCE_LIMIT 3 /* bounces the damping is scaled over; later ones keep a third */
+#define COIN_HEAL_PER_COIN 0x100 /* Heal amount per coin collected */
+#define COIN_BLUE_VALUE 5
+#define COIN_RED_VALUE 2
+#define COIN_NUM_RED_COINS 8
+#define COIN_MAX_SPAWN_FILTER 7 /* mSpawnFilter 1 to 7 numbers a red coin of a set; 0xff means none */
+#define COIN_NO_FILTER 0xff
+#define COIN_SPAWN_FILTER_MASK 7 /* param1 bits 4..6 */
+#define COIN_STAR_NO_MARKER_PARAM 0x40 /* ORed into the param of the star the eighth red coin spawns */
+#define COIN_STAR_100_PARAM 0x20 /* param of the star the 100th coin spawns */
+#define COIN_STAR_COUNT 100
+#define COIN_EVENT_100_STAR 0x1f /* Event bit set once the 100-coin star was spawned */
+#define COIN_NUM_STAR_MARKERS 12 /* STAR_MARKERS has twelve slots */
+#define COIN_MARKER_TYPE 4 /* SetStarMarker's last argument */
+#define COIN_BEHAVIOR_MASK 0xf /* param1's low nibble */
+#define COIN_NUM_BEHAVIORS 9
+#define COIN_BEHAVIOR_FIXED_FLOOR 7 /* behaviors 1 and 7 probe the floor once */
+#define COIN_BEHAVIOR_NO_SHADOW 8 /* no shadow, 45-frame life, collision off */
+#define COIN_BEHAVIOR_VS_ONLY 6 /* outside VS mode: never disappears, collision off */
+#define COIN_BEHAVIOR_FACING 5 /* behavior 5 takes its yaw from param1 */
+#define COIN_PARAM_FLIP 8 /* param1 bit 3: yaw plus half a turn */
+#define COIN_PARAM_ANGLE_MASK 0x70 /* param1 bits 4..6: yaw in eighths of a turn */
+#define COIN_SHADOW_ALPHA 0xf
+#define COIN_FOLLOW_FRAMES 65
+#define COIN_LAUNCH_FRAMES 450
+#define COIN_SLIDE_FRAMES 300
+#define COIN_IDLE_FRAMES 250
+#define COIN_DEFAULT_FRAMES 210
+#define COIN_BLINK_FRAMES 45 /* it blinks in the last 45 frames */
+#define COIN_TIMER_FOREVER 0xffff
+#define COIN_TIMER_LONG 0xf000 /* a timer above this is cut to COIN_BOUNCE_END_FRAMES on a bounce */
+#define COIN_BOUNCE_END_FRAMES 15
+#define COIN_NO_CLSN_FRAMES 15
+
 namespace Event { s32 GetBit(u32 bit); void SetBit(u32 bit); }
 
 /* mCoinType. */
@@ -177,7 +224,7 @@ void daCoin_c::ProbeFloor() {
         if (platform) {
             do {
                 u16 type = platform->actorID;
-                if (type == 0x7e || type == 0x81 || type == 0x9c) {
+                if (type == ACTOR_RC_TIKUWA || type == ACTOR_RC_KAITEN || type == ACTOR_KAITENDAI) {
                     int dy = mPos.y - platform->mPos.y;
                     int radius = platform->mClipRadius;
                     int dist = Vec3_HorzDist(&mPos, &platform->mPos);
@@ -229,7 +276,7 @@ int daCoin_c::CheckInYoshiMouth() {
     unsigned int flagsNow;
 
     flagBits = mFlags;
-    if ((flagBits & 0xe0000) != 0) {
+    if ((flagBits & COIN_YOSHI_MOUTH_BITS) != 0) {
         inMouth = 1;
     } else {
         inMouth = 0;
@@ -241,7 +288,7 @@ int daCoin_c::CheckInYoshiMouth() {
     mEatingPlayer = (daPly_c *)zero;
     flagsPtr = &mFlags;
     flagsNow = *flagsPtr;
-    flagsNow &= ~0xe0000u;
+    flagsNow &= ~COIN_YOSHI_MOUTH_BITS;
     *flagsPtr = flagsNow;
     return zero;
 }
@@ -332,7 +379,7 @@ void daCoin_c::UpdateModelMatrix() {
 
     floorState = ((CoinFlagBits*)&mCoinFlags)->floorState;
     if (floorState == FLOOR_DYNAMIC) {
-        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(500), 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(500), COIN_SHADOW_ALPHA);
         mClipRadius = FX32_CONST(62.5);
         return;
     }
@@ -341,7 +388,7 @@ void daCoin_c::UpdateModelMatrix() {
     {
         int depth = mPos.y - mFloorPosY;
         mClipRadius = (depth + FX32_CONST(80)) >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), depth + FX32_CONST(40), 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), depth + FX32_CONST(40), COIN_SHADOW_ALPHA);
     }
 }
 
@@ -350,8 +397,8 @@ void daCoin_c::CollectBlueCoin(daPly_c *player) {
     mDisappearTimer = 0;
     KillAndTrackInDeathTable();
     PlayBank3SoundAtPosition(NCS_SE_SCT_BLUE_COIN, &mCamSpacePos);
-    GiveCoins(player->mPlayerNo, 5);
-    player->Heal(0x500);
+    GiveCoins(player->mPlayerNo, COIN_BLUE_VALUE);
+    player->Heal(COIN_BLUE_VALUE * COIN_HEAL_PER_COIN);
 }
 
 /* Red coin picked up: plays bank-3 sound 0x11 (0x12 for a swimming player),
@@ -376,25 +423,25 @@ void daCoin_c::CollectRedCoin(daPly_c *player) {
         Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
 
     filter = mSpawnFilter;
-    if (filter != 0 && filter <= 7) {
+    if (filter != 0 && filter <= COIN_MAX_SPAWN_FILTER) {
         GiveRedCoins(player->mPlayerNo, 1);
         pos = mPos;
         pos.y += FX32_CONST(100);
         popupPos = pos;
         SpawnNumber(popupPos, NumRedCoins(), 0, 0, 0);
-        Sound_PlayBank2_2D(NumRedCoins() + 0x2f);
+        Sound_PlayBank2_2D(NumRedCoins() + NCS_SE_SYS_REDCOIN);
     }
 
-    GiveCoins(player->mPlayerNo, 2);
-    player->Heal(0x200);
-    if (NumRedCoins() != 8) return;
+    GiveCoins(player->mPlayerNo, COIN_RED_VALUE);
+    player->Heal(COIN_RED_VALUE * COIN_HEAL_PER_COIN);
+    if (NumRedCoins() != COIN_NUM_RED_COINS) return;
     marker = FindStarMarker();
     if (marker == 0) return;
     markerPos = &marker->mPos;
     starPos = *markerPos;
     starPos.y += FX32_CONST(120);
     star = (daStar_c *)dActor_c::Spawn(
-        ACTOR_STAR, mSpawnFilter | 0x40, starPos, 0, marker->mAreaId, -1);
+        ACTOR_STAR, mSpawnFilter | COIN_STAR_NO_MARKER_PARAM, starPos, 0, marker->mAreaId, -1);
     if (star == 0) return;
     if (mAreaId != star->mAreaId)
         star->mAreaId = -1;
@@ -414,7 +461,7 @@ void daCoin_c::CollectYellowCoin(daPly_c *player) {
     else
         Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
     GiveCoins(player->mPlayerNo, 1);
-    player->Heal(0x100);
+    player->Heal(COIN_HEAL_PER_COIN);
 }
 
 /* Hundred-coin star. Takes the daPly_c (GiveCoins calls it with the player
@@ -431,11 +478,11 @@ void SpawnHundredCoinStar(char *raw) {
     struct Vector3 spawnPos;
     struct Vector3* playerPos;
     int y;
-    if (Event::GetBit(0x1f)) return;
+    if (Event::GetBit(COIN_EVENT_100_STAR)) return;
     if (SublevelToLevel(gCurrentSublevel) >= COURSE_KOOPA1)
         return;
     if (player == 0) return;
-    if (gNumCoins[player->mPlayerNo] < 100)
+    if (gNumCoins[player->mPlayerNo] < COIN_STAR_COUNT)
         return;
     playerPos = &player->mPos;
     spawnPos.x = playerPos->x;
@@ -443,9 +490,9 @@ void SpawnHundredCoinStar(char *raw) {
     spawnPos.y = y;
     spawnPos.z = playerPos->z;
     spawnPos.y = y + FX32_CONST(300);
-    star = (daStar_c*)dActor_c::Spawn(ACTOR_STAR, 0x20, spawnPos, 0, player->mAreaId, -1);
+    star = (daStar_c*)dActor_c::Spawn(ACTOR_STAR, COIN_STAR_100_PARAM, spawnPos, 0, player->mAreaId, -1);
     if (star == 0) return;
-    Event::SetBit(0x1f);
+    Event::SetBit(COIN_EVENT_100_STAR);
     star->AddStarMarker();
 }
 
@@ -485,7 +532,7 @@ void daCoin_c::StateFollowTarget() {
         mPos.z = targetPos[2];
     }
     mPos.y += FX32_CONST(200);
-    if (mDisappearTimer < 65)
+    if (mDisappearTimer < COIN_FOLLOW_FRAMES)
         return;
     MarkForDestruction();
     mDisappearTimer = 0;
@@ -507,7 +554,7 @@ void daCoin_c::StateLaunchNearPlayer() {
     if (((CoinFlagBits *)&mCoinFlags)->bounces == 0) {
         player = ClosestPlayer();
         if (player == 0) return;
-        range = (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER) ? 0x258000 : 0x4b0000;
+        range = (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER) ? FX32_CONST(600) : FX32_CONST(1200);
         if (Vec3_Dist(&mPos, &player->mPos) > range)
             return;
         speed = player->mHorzSpeed;
@@ -519,7 +566,7 @@ void daCoin_c::StateLaunchNearPlayer() {
         mSpeed.y = FX32_CONST(20);
         ((CoinFlagBits *)&mCoinFlags)->bounces++;
         mWithMeshClsn.SetLimMovFlag();
-        mDisappearTimer = 450;
+        mDisappearTimer = COIN_LAUNCH_FRAMES;
     }
     if (mWithMeshClsn.JustHitGround()) {
         if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface) == 0) {
@@ -545,7 +592,7 @@ void daCoin_c::StateSlideAwayFromMario() {
     Sound::PlayBank3(NCS_SE_SCT_COIN_BOUND, mCamSpacePos);
     if (mHorzSpeed == 0) {
         mHorzSpeed = FX32_CONST(19);
-        mDisappearTimer = 300;
+        mDisappearTimer = COIN_SLIDE_FRAMES;
     } else {
         if (mHorzSpeed > FX32_CONST(19)) mHorzSpeed = FX32_CONST(19);
     }
@@ -582,7 +629,7 @@ void daCoin_c::StateBounce() {
     flCoin = dActor_c::FindWithID(mPuzzleManagerID);
     if (flCoin != 0) {
         isFlCoin = flCoin->actorID;
-        isFlCoin = isFlCoin == 0x4f;
+        isFlCoin = isFlCoin == ACTOR_FL_COIN;
         if (isFlCoin != 0) {
             if (mPos.y <= flCoin->mPos.y) {
                 mPos.y = flCoin->mPos.y;
@@ -590,10 +637,10 @@ void daCoin_c::StateBounce() {
                 bits = (CoinFlagBits *)&mCoinFlags;
                 bits->bounces++;
                 bounces = ((CoinFlagBits *)&mCoinFlags)->bounces;
-                if (bounces < 3u)
-                    damping = ((3 - bounces) << 12) / 3;
+                if (bounces < COIN_BOUNCE_LIMIT)
+                    damping = ((COIN_BOUNCE_LIMIT - bounces) << 12) / COIN_BOUNCE_LIMIT;
                 else
-                    damping = 0x555;
+                    damping = FX32_CONST(0.3333);
                 mSpeed.y = -mSpeed.y * damping / 0x1000;
                 mHorzSpeed >>= 1;
                 if (mSpeed.y >= -mVertAccel)
@@ -616,16 +663,16 @@ void daCoin_c::StateBounce() {
 
     if (mWithMeshClsn.JustHitGround() != 0) {
         if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface) == 0) {
-            if (mDisappearTimer > 0xf000)
-                mDisappearTimer = 15;
+            if (mDisappearTimer > COIN_TIMER_LONG)
+                mDisappearTimer = COIN_BOUNCE_END_FRAMES;
             Sound::PlayBank3(NCS_SE_SCT_COIN_BOUND, mCamSpacePos);
             bits = (CoinFlagBits *)&mCoinFlags;
             bits->bounces++;
             bounces = ((CoinFlagBits *)&mCoinFlags)->bounces;
-            if (bounces < 3u)
-                damping = ((3 - bounces) << 12) / 3;
+            if (bounces < COIN_BOUNCE_LIMIT)
+                damping = ((COIN_BOUNCE_LIMIT - bounces) << 12) / COIN_BOUNCE_LIMIT;
             else
-                damping = 0x555;
+                damping = FX32_CONST(0.3333);
             mSpeed.y = -mSpeed.y * damping / 0x1000;
             mHorzSpeed >>= 1;
         }
@@ -657,7 +704,7 @@ void daCoin_c::StateBounce() {
     if ((unsigned)(floorClass - 1) <= 1) {
         mHorzSpeed = 0;
     } else {
-        mHorzSpeed = mHorzSpeed * 0xc00 / 0x1000;
+        mHorzSpeed = mHorzSpeed * FX32_CONST(0.75) / 0x1000;
     }
 
     if (mHorzSpeed >= FX32_CONST(1.0))
@@ -694,7 +741,7 @@ void daCoin_c::StateIdle() {
     if (found) {
         mDisappearTimer = ((daObjBC_Switch_c *)found)->mCoinTimerSeed;
     } else {
-        mDisappearTimer = 250;
+        mDisappearTimer = COIN_IDLE_FRAMES;
     }
 }
 
@@ -753,15 +800,15 @@ int daCoin_c::Render()
 
     if (!((CoinFlagBits *)&mCoinFlags)->active) return 1;
     flags = mFlags;
-    inYoshiMouth = (flags & 0x40000) != 0;
+    inYoshiMouth = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inYoshiMouth) return 1;
     {
         /* blinks while the disappear timer is below 0x2d */
         unsigned short timer = mDisappearTimer;
-        if (timer < 45 && (timer & 1))
+        if (timer < COIN_BLINK_FRAMES && (timer & 1))
             return 1;
     }
-    if (!(flags & 0x10))
+    if (!(flags & MFLAG_BEYOND_FAR))
         mCommonModel1.Render(0);
     else
         mCommonModel2.Render(0);
@@ -777,7 +824,7 @@ int daCoin_c::Behavior()
     extern Handler sCoinStates[];
 
     if ((unsigned int)(mCoinFlags << 0x1e) >> 0x1f) {
-        mCoinFlags &= ~2;
+        mCoinFlags &= ~COIN_FLAG_LAUNCH_SOUND;
         Sound::PlayBank3(NCS_SE_SCT_COINFLY, mCamSpacePos);
     }
     if (IsBlueCoin(this)) {
@@ -786,7 +833,7 @@ int daCoin_c::Behavior()
     }
     if (KillIfCollected() != 0)
         return 1;
-    mAngle.y += 0xc00;
+    mAngle.y += DEG(16.875);
     if (CheckInYoshiMouth() != 0) {
         UpdateModelMatrix();
         mdCc_c.Clear();
@@ -833,7 +880,7 @@ s32 daCoin_c::InitResources()
 
     extern s8 gCurrentSublevel;
     extern u8 gCurrentStarId;
-    extern dActor_c *STAR_MARKERS[12];
+    extern dActor_c *STAR_MARKERS[COIN_NUM_STAR_MARKERS];
     extern u8 gGameMode;
     extern SharedFilePtr *const sCoinPoly32ModelFiles[];
     extern SharedFilePtr *const sCoinPoly4ModelFiles[];
@@ -847,39 +894,39 @@ s32 daCoin_c::InitResources()
 
     mCoinFlags = 0;
     ccRadius = FX32_CONST(100);
-    behavior = param1 & 0xf;
+    behavior = param1 & COIN_BEHAVIOR_MASK;
     mBehaviorType = behavior;
     ccHeight = FX32_CONST(64);
     behavior = mBehaviorType;
-    if (behavior >= 9) {
+    if (behavior >= COIN_NUM_BEHAVIORS) {
         behavior = 1;
         mBehaviorType = behavior;
     }
     behavior = mBehaviorType;
-    if (behavior == 8) {
+    if (behavior == COIN_BEHAVIOR_NO_SHADOW) {
         mSpeed.y = FX32_CONST(20);
         mVertAccel = -FX32_CONST(4);
         mTerminalVelocity = -FX32_CONST(55);
-        *(u8 *)((int)&mCoinFlags) = (*(u8 *)((int)&mCoinFlags) & ~0xe0) | (FLOOR_NO_SHADOW << 5);
-    } else if (behavior != 1 && behavior != 7) {
-        if (behavior != 5) {
+        *(u8 *)((int)&mCoinFlags) = (*(u8 *)((int)&mCoinFlags) & ~COIN_FLOOR_STATE_MASK) | (FLOOR_NO_SHADOW << COIN_FLOOR_STATE_SHIFT);
+    } else if (behavior != 1 && behavior != COIN_BEHAVIOR_FIXED_FLOOR) {
+        if (behavior != COIN_BEHAVIOR_FACING) {
             mSpeed.y = FX32_CONST(36);
-            mCoinFlags |= 2;
+            mCoinFlags |= COIN_FLAG_LAUNCH_SOUND;
         } else {
             u32 flags = param1;
-            if (flags & 8) {
-                mPrevAngle.y = (s16)(((flags & 0x70) << 8) + 0x8000);
+            if (flags & COIN_PARAM_FLIP) {
+                mPrevAngle.y = (s16)(((flags & COIN_PARAM_ANGLE_MASK) << 8) + DEG(180));
             } else {
-                mPrevAngle.y = (s16)((flags & 0x70) << 8);
+                mPrevAngle.y = (s16)((flags & COIN_PARAM_ANGLE_MASK) << 8);
             }
         }
         mVertAccel = -FX32_CONST(4);
         mTerminalVelocity = -FX32_CONST(55);
-        mCoinFlags &= ~0xe0;
+        mCoinFlags &= ~COIN_FLOOR_STATE_MASK;
     } else {
-        *(u8 *)((int)&mCoinFlags) = (*(u8 *)((int)&mCoinFlags) & ~0xe0) | (FLOOR_UNPROBED << 5);
+        *(u8 *)((int)&mCoinFlags) = (*(u8 *)((int)&mCoinFlags) & ~COIN_FLOOR_STATE_MASK) | (FLOOR_UNPROBED << COIN_FLOOR_STATE_SHIFT);
         mFloorPosY = mPos.y - FX32_CONST(500);
-        if (mBehaviorType == 7) {
+        if (mBehaviorType == COIN_BEHAVIOR_FIXED_FLOOR) {
             ccRadius = FX32_CONST(50);
             ccHeight = FX32_CONST(40);
         }
@@ -888,23 +935,23 @@ s32 daCoin_c::InitResources()
     mShadowMat = IDENTITY_MATRIX4X3;
 
     mTrackStarID = -1;
-    mSpawnFilter = 0xff;
+    mSpawnFilter = COIN_NO_FILTER;
 
     {
         u16 id;
         int isRed;
         id = actorID;
         isRed = id;
-        isRed = (isRed == 0x121);
+        isRed = (isRed == ACTOR_RED_COIN);
         if (isRed) {
-            mSpawnFilter = ((param1 >> 4) & 7);
+            mSpawnFilter = ((param1 >> 4) & COIN_SPAWN_FILTER_MASK);
             dExtSimpleModel_c::LoadFile(gNumberModelFile);
             mCoinType = COIN_RED;
             if (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI || mSpawnFilter == gCurrentStarId) {
                 if (GetBitInDeathTable() == 0) {
-                    for (slot = 0; slot < 12; slot = (slot + 1)) {
+                    for (slot = 0; slot < COIN_NUM_STAR_MARKERS; slot = (slot + 1)) {
                         if (STAR_MARKERS[slot] == 0) {
-                            SetStarMarker(slot, this, 4);
+                            SetStarMarker(slot, this, COIN_MARKER_TYPE);
                             mTrackStarID = slot;
                             break;
                         }
@@ -914,9 +961,9 @@ s32 daCoin_c::InitResources()
         } else {
             int isBlue;
             isBlue = id;
-            isBlue = (isBlue == 0x122);
+            isBlue = (isBlue == ACTOR_BLUE_COIN);
             if (isBlue) {
-                mSpawnFilter = ((param1 >> 4) & 7);
+                mSpawnFilter = ((param1 >> 4) & COIN_SPAWN_FILTER_MASK);
                 mCoinType = COIN_BLUE;
             } else {
                 mCoinType = COIN_YELLOW;
@@ -956,34 +1003,34 @@ s32 daCoin_c::InitResources()
     mWithMeshClsn.StartDetectingWater();
 
     behavior = mBehaviorType;
-    if (behavior == 8) {
-        mDisappearTimer = 45;
+    if (behavior == COIN_BEHAVIOR_NO_SHADOW) {
+        mDisappearTimer = COIN_BLINK_FRAMES;
         mdCc_c.flags |= DCC_DISABLED;
-    } else if (behavior == 6 && !IsVsMode()) {
-        mDisappearTimer = 0xffffu;
+    } else if (behavior == COIN_BEHAVIOR_VS_ONLY && !IsVsMode()) {
+        mDisappearTimer = COIN_TIMER_FOREVER;
         mdCc_c.flags |= DCC_DISABLED;
     } else {
-        mDisappearTimer = 210;
+        mDisappearTimer = COIN_DEFAULT_FRAMES;
     }
 
     *(u8 *)((int)&mCoinFlags) = (*(u8 *)((int)&mCoinFlags) & ~1) | 1;
 
     behavior = mBehaviorType;
-    if (behavior != 1 && behavior != 7) {
-        if (behavior == 5) {
+    if (behavior != 1 && behavior != COIN_BEHAVIOR_FIXED_FLOOR) {
+        if (behavior == COIN_BEHAVIOR_FACING) {
             mNoClsnTimer = 0;
         } else {
-            mNoClsnTimer = 15;
+            mNoClsnTimer = COIN_NO_CLSN_FRAMES;
         }
     } else {
         mNoClsnTimer = 0;
-        if (mCoinType == COIN_BLUE && (u32)mSpawnFilter < 8) {
+        if (mCoinType == COIN_BLUE && (u32)mSpawnFilter < COIN_MAX_SPAWN_FILTER + 1) {
             mCoinFlags &= ~1;
             mdCc_c.flags |= DCC_DISABLED;
         }
     }
 
-    mCoinFlags &= ~0x1c;
+    mCoinFlags &= ~COIN_BOUNCES_MASK;
     mPuzzleManagerID = 0;
     return 1;
 }
