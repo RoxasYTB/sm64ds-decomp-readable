@@ -97,6 +97,15 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KPA_NUM_ANIMATION_FILES 28        /* sKoopaAnimationFiles entries */
+#define KPA_NUM_TEXTURE_SEQUENCE_FILES 6  /* sKoopaTextureSequenceFiles entries */
+#define KPA_CHANCE_DIVISOR 10             /* a chance roll is random % 10, compared with a number of tenths */
+#define KPA_VANISH_CHANCE_START 5         /* mVanishChance at spawn and after a fireball volley */
+#define KPA_VANISH_CHANCE_REDUCED 3       /* mVanishChance after a vanish-dash while it was above this */
+#define KPA_HOLD_FRAMES 150               /* mHoldCountdown a freed or grabbed tail restarts from */
+#define KPA_MAX_FIREBALL_SHOTS 3          /* mFireballShots ranges 1..this */
+#define KPA_OPACITY_STEP 0x14             /* mOpacity change per frame while Bowser vanishes or appears */
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define KPA_POS_SHIFT 3
 /* mOpacity of a fully opaque actor. */
@@ -461,10 +470,10 @@ int daKpa_c::InitResources()
 
     this->mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(sKoopaModelFile), 1, 0x16);
 
-    for (i = 0; i < 28; i++)
+    for (i = 0; i < KPA_NUM_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sKoopaAnimationFiles[i]);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < KPA_NUM_TEXTURE_SEQUENCE_FILES; i++)
         dExtAnmTexPat_c::LoadFile(*sKoopaTextureSequenceFiles[i]);
 
     dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile);
@@ -523,7 +532,7 @@ int daKpa_c::InitResources()
         (daKpaTail_c *)dActor_c::Spawn(BOWSER_ACTOR_KOOPATAIL, 0, this->mPos, 0, this->mAreaId, -1);
     this->mTailUniqueID = tail->uniqueID;
     tail->mBowserUniqueID = this->uniqueID;
-    this->mVanishChance = 5;
+    this->mVanishChance = KPA_VANISH_CHANCE_START;
     this->mCapActorAlive = 0;
     this->mParticleHandle = 0;
     this->mFootfallLatch = 0;
@@ -644,9 +653,9 @@ int daKpa_c::CleanupResources()
 {
     int i;
     sKoopaModelFile.Release();
-    for (i = 0; i < 28; i++)
+    for (i = 0; i < KPA_NUM_ANIMATION_FILES; i++)
         sKoopaAnimationFiles[i]->Release();
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < KPA_NUM_TEXTURE_SEQUENCE_FILES; i++)
         sKoopaTextureSequenceFiles[i]->Release();
     gKpaShwaveModelFile.Release();
     gKoopaKeyModelFile.Release();
@@ -697,7 +706,7 @@ void daKpaTail_c::ActFree() {
     bowser->SetTangible(0);
     bowser->mHoldState = BOWSER_HOLD_HELD;
     bowser->mGrabbedPlayer = player;
-    this->mHoldCountdown = 150;
+    this->mHoldCountdown = KPA_HOLD_FRAMES;
 }
 
 /*
@@ -774,7 +783,7 @@ do_drop:
     goto tail;
 
 set_default:
-    this->mHoldCountdown = 150;
+    this->mHoldCountdown = KPA_HOLD_FRAMES;
 
 tail:
     this->mdCcAc_c.flags |= BOWSER_CC_DISABLED;
@@ -1140,21 +1149,21 @@ void daKpa_c::BitfsActions() {
     if (this->mPickToggle == 0) {
         if ((this->mCondFlags & BOWSER_COND_FACING_TARGET) != 0) {
             if (this->DistToCPlayer() < FX32_CONST(1300)) {
-                m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
+                m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR;
                 if (m < this->mVanishChance) {
                     this->mState = BOWSER_STATE_VANISH_DASH;
-                    if (this->mVanishChance > 3)
-                        this->mVanishChance = 3;
+                    if (this->mVanishChance > KPA_VANISH_CHANCE_REDUCED)
+                        this->mVanishChance = KPA_VANISH_CHANCE_REDUCED;
                     else
                         this->mVanishChance = 1;
                 } else {
                     this->mState = BOWSER_STATE_FIREBALLS;
-                    this->mVanishChance = 5;
+                    this->mVanishChance = KPA_VANISH_CHANCE_START;
                 }
             } else {
                 this->mState = BOWSER_STATE_CHARGE;
                 if (this->mDistToCenter > FX32_CONST(500) && this->mDistToCenter < FX32_CONST(1500)) {
-                    m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
+                    m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR;
                     if (m < 5)
                         this->mState = BOWSER_STATE_JUMP;
                 }
@@ -1181,16 +1190,16 @@ void daKpa_c::BitsActionList() {
     dActor_c *a = this;
     if (this->mCondFlags & BOWSER_COND_FACING_TARGET) {
         if (a->DistToCPlayer() < FX32_CONST(1000)) {
-            if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 4) {
+            if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 4) {
                 this->mState = BOWSER_STATE_FIREBALLS;
-            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 8) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 8) {
                 this->mState = BOWSER_STATE_FIRE_BREATH;
             } else {
                 this->mState = BOWSER_STATE_ANIM_CHAIN;
             }
             this->mFireTimer = 0;
             this->mAnimSpeed = FX32_CONST(1.0);
-        } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 5) {
+        } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 5) {
             this->mState = BOWSER_STATE_JUMP;
         } else {
             this->mState = BOWSER_STATE_CHARGE;
@@ -1745,9 +1754,9 @@ void daKpa_c::ActSpitFireOntoFloor() {
             u32 rnd = RandomIntInternal(&gActorRng.value);
             u32 hi = rnd >> 16;
             u32 m = hi % 10u;
-            this->mFireballShots = (char)((m % 3u) + 1);
+            this->mFireballShots = (char)((m % KPA_MAX_FIREBALL_SHOTS) + 1);
         } else {
-            this->mFireballShots = 3;
+            this->mFireballShots = KPA_MAX_FIREBALL_SHOTS;
         }
     }
     if ((int)this->mAnmModel.file == (int)gKoopaFire2AnimationFile.filePtr) {
@@ -2262,14 +2271,14 @@ int daKpa_c::DeadTwirlUp() {
     mParticleHandle = Particle::System::New(mParticleHandle, 0x99, pos.x, pos.y, pos.z, 0, 0);
 
     if (this->mScale.x < 0xccc) {
-        this->mSpinSpeed += 0x80;
+        this->mSpinSpeed += 0x80; /* spin acceleration per frame, 16-bit angle */
     }
 
     if (this->mScale.x > 0x334) {
         this->mScale.x -= FX32_CONST(0.02);
         this->mScale.z -= FX32_CONST(0.02);
     } else {
-        this->mScale.y -= 0x29;
+        this->mScale.y -= 0x29; /* it flattens by this much per frame while it twirls up */
         this->mSpeed.y = FX32_CONST(10);
         this->mVertAccel = 0;
     }
@@ -2280,7 +2289,7 @@ int daKpa_c::DeadTwirlUp() {
     this->mAngle.y += this->mSpinSpeed;
 
     if (this->mOpacity > 2) {
-        this->mOpacity -= 2;
+        this->mOpacity -= 2; /* opacity lost per frame while it twirls up */
     }
 
     if (done == 0) {
@@ -2420,7 +2429,7 @@ int daKpa_c::DeadFinalStageEnding() {
         }
     } else {
         if (this->mOpacity > 4) {
-            this->mOpacity -= 4;
+            this->mOpacity -= 4; /* opacity lost per frame in the final ending */
             pos = mPos;
             pos.y += FX32_CONST(50);
             mParticleHandle =
@@ -2772,20 +2781,20 @@ void daKpa_c::BowserLoop() {
     unsigned char target = this->mTargetOpacity;
     if (target == cur) return;
     if (target > cur) {
-        int v = cur + 0x14;
-        if (v >= 0xff) {
+        int v = cur + KPA_OPACITY_STEP;
+        if (v >= KPA_OPACITY_FULL) {
             this->mOpacity = KPA_OPACITY_FULL;
             return;
         }
-        this->mOpacity += 0x14;
+        this->mOpacity += KPA_OPACITY_STEP;
         return;
     }
     {
-        int v = cur - 0x14;
+        int v = cur - KPA_OPACITY_STEP;
         if (v <= 0) {
             this->mOpacity = 0;
         } else {
-            this->mOpacity -= 0x14;
+            this->mOpacity -= KPA_OPACITY_STEP;
         }
     }
 }
