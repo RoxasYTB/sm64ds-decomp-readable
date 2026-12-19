@@ -37,6 +37,26 @@ enum daBasabasa_c_AssetId {
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
+#define BASA_FLAGS_BASE 0x10000000 /* profile bit, consumer unrecovered */
+#define BASA_MIN_FLY_TIME 20
+#define BASA_PERCH_TIME 100
+#define BASA_APPROACH_RATE 0xa
+#define BASA_ANG_STEP_SHIFT 0xc /* a random 0..15 times 0x1000 */
+#define BASA_FLY_TIME_MIN 50
+#define BASA_TURN_STEP 0x500
+#define BASA_LEVEL_PITCH 0x100
+#define BASA_DROP_WAIT 100
+#define BASA_DROP_TIME 25
+#define BASA_DROP_TIME_HIGH 50 /* when mPos.y is exactly 2200.0 */
+#define BASA_DROP_TIME_NEAR 20
+#define BASA_POS_SHIFT 3
+#define BASA_SHADOW_ALPHA 0xf
+#define BASA_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define BASA_FLAP_FRAME_1 3
+#define BASA_FLAP_FRAME_2 0xf
+#define BASA_FLAP_FRAME_3 0x1b
+#define BASA_HIT_FLAGS 0x7eff0
+
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
 
@@ -80,7 +100,7 @@ void daBasabasa_c::CheckTouch() {
     }
     if (flags & DCC_MEGA_CHARACTER) {
         Vector3_16 v;
-        v.x = -0x2000;
+        v.x = DEG(-45);
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *p, 0);
@@ -162,15 +182,15 @@ int daBasabasa_c::ExecuteReturn() {
     if (dist > FX32_CONST(500) || mWithMeshClsn.IsOnWall() != 0) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         /* The states read mStateTimer unsigned (ldrh). */
-        if (mStateTimer < 20)
-            mStateTimer = 20;
+        if (mStateTimer < BASA_MIN_FLY_TIME)
+            mStateTimer = BASA_MIN_FLY_TIME;
     }
     if (dist < FX32_CONST(500) && (mFlags & MFLAG_OFF_SCREEN)) {
         mPerchTimer++;
-        if (mPerchTimer > 100) {
+        if (mPerchTimer > BASA_PERCH_TIME) {
             mPerchTimer = 0;
             mFlags |= MFLAG_CLIP_BEHAVIOR;
-            mPrevAngle.x = -0x8000;
+            mPrevAngle.x = DEG(-180);
             mAngle.x = mPrevAngle.x;
             mPos.x = mHomePos.x;
             mPos.y = mHomePos.y;
@@ -183,8 +203,8 @@ int daBasabasa_c::ExecuteReturn() {
         }
     }
 
-    ApproachAngle(&mPrevAngle.x, 0, 0xa, DEG(2.8125), DEG(1.40625));
-    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, 0, BASA_APPROACH_RATE, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mTargetAngleY, BASA_APPROACH_RATE, DEG(2.8125), DEG(1.40625));
     v.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
@@ -197,9 +217,9 @@ int daBasabasa_c::ExecuteReturn() {
 int daBasabasa_c::EnterReturn() {
     unsigned int r;
     r = RandomIntInternal(&gActorRng.value);
-    mTargetAngleY = ((r >> 8) & 0xf) << 0xc;
+    mTargetAngleY = ((r >> 8) & 0xf) << BASA_ANG_STEP_SHIFT; /* random 0..15 */
     r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = ((r >> 8) & 0x1f) + 50;
+    mStateTimer = ((r >> 8) & 0x1f) + BASA_FLY_TIME_MIN; /* random 0..31 */
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
     mAnmModel1.speed = FX32_ONE;
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
@@ -212,8 +232,8 @@ int daBasabasa_c::ExecuteChase() {
     v.y = 0;
     v.z = 0;
     mTargetAngleY = HorzAngleToCPlayer();
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
-    ApproachLinear(mPrevAngle.x, 0x100, 0x500);
+    ApproachLinear(mPrevAngle.y, mTargetAngleY, BASA_TURN_STEP);
+    ApproachLinear(mPrevAngle.x, BASA_LEVEL_PITCH, BASA_TURN_STEP);
     v.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
@@ -228,23 +248,23 @@ int daBasabasa_c::ExecuteChase() {
 int daBasabasa_c::EnterChase() {
     mVertAccel = 0;
     mIsFlying = 1;
-    mFlags = 0x10000003;
-    mStateTimer = 100;
+    mFlags = BASA_FLAGS_BASE | MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
+    mStateTimer = BASA_DROP_WAIT;
     mAnmModel1.speed = FX32_CONST(2);
     mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mTargetAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc;
+    mTargetAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << BASA_ANG_STEP_SHIFT; /* random 0..15 */
     return 1;
 }
 
 int daBasabasa_c::ExecuteDrop() {
     int floorY, posY;
     daPly_c *p;
-    mPrevAngle.y += 0x1000;
+    mPrevAngle.y += DEG(22.5);
     p = ClosestPlayer();
     posY = mPos.y;
     floorY = posY - FX32_CONST(200);
     if (p != 0) {
-        floorY = p->mGroundY + 0x50000;
+        floorY = p->mGroundY + FX32_CONST(80);
     }
     if (mStateTimer == 0 || floorY > posY) {
         SetState(&sBasabasaChaseState);
@@ -259,9 +279,9 @@ int daBasabasa_c::EnterDrop() {
     mAnmModel2.speed = 0;
     mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     Vector3 vec(mPos.x, mPos.y + FX32_CONST(100), mPos.z);
-    mStateTimer = 25;
+    mStateTimer = BASA_DROP_TIME;
     if (mPos.y == FX32_CONST(2200))
-        mStateTimer = 50;
+        mStateTimer = BASA_DROP_TIME_HIGH;
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
     return 1;
 }
@@ -276,7 +296,7 @@ int daBasabasa_c::ExecutePerch() {
         v.y = q[1];
         v.z = q[2];
         if (Vec3_Dist(&mPos, &v) < FX32_CONST(1000)) {
-            mStateTimer = 20;
+            mStateTimer = BASA_DROP_TIME_NEAR;
             SetState(&sDropState);
         }
     }
@@ -301,7 +321,7 @@ int daBasabasa_c::SetState(State *state) {
 /* Places both models and the drop shadow at the current position. */
 void daBasabasa_c::UpdateModelTransform() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, BASA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     if (mIsFlying == 1) {
@@ -311,7 +331,7 @@ void daBasabasa_c::UpdateModelTransform() {
     }
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(24)) >> 3, mPos.z >> 3);
     mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(50), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(50), FX32_CONST(600), BASA_SHADOW_ALPHA);
 }
 
 /* Releases the four files InitResources claimed. */
@@ -349,7 +369,7 @@ int daBasabasa_c::Behavior() {
         UpdateModelTransform();
         return 1;
     }
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel1, 3) != 0) {
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel1, BASA_KILL_MODE) != 0) {
         return 1;
     }
     if (mDeathState != ENEMY_DEATH_NONE) {
@@ -362,8 +382,8 @@ int daBasabasa_c::Behavior() {
         (this->*mCurrentState->execute)();
     if (mCurrentState == &sBasabasaChaseState || mCurrentState == &sBasabasaReturnState) {
         /* Three wingbeat frames, one flap sound. */
-        if (mAnmModel1.WillHitFrame(3) != 0 || mAnmModel1.WillHitFrame(0xf) != 0 ||
-            mAnmModel1.WillHitFrame(0x1b) != 0) {
+        if (mAnmModel1.WillHitFrame(BASA_FLAP_FRAME_1) != 0 || mAnmModel1.WillHitFrame(BASA_FLAP_FRAME_2) != 0 ||
+            mAnmModel1.WillHitFrame(BASA_FLAP_FRAME_3) != 0) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_FLAP, &mCamSpacePos);
         }
     }
@@ -411,9 +431,9 @@ int daBasabasa_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gBasabasaFlyAnimationFile);
     dExtFrameCtrl_c::LoadFile(gBasabasaWaitAnimationFile);
     mTerminalVelocity = -FX32_CONST(10);
-    mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(40), DCC_ENEMY, 0x7eff0);
+    mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(40), DCC_ENEMY, BASA_HIT_FLAGS);
     mAngle.y = mPrevAngle.y;
-    mPrevAngle.x = -0x8000;
+    mPrevAngle.x = DEG(-180);
     mAngle.x = mPrevAngle.x;
     mIsFlying = 0;
     mAnmModel1.speed = FX32_ONE;
