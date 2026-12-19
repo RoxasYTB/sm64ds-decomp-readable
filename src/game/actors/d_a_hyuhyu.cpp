@@ -380,7 +380,7 @@ void daHyuhyu_c::HandleCylinderHit() {
     player = (daPly_c *)dActor_c::FindWithID(id);
     if (mVariant == 0) {
         hitFlags = mdCcAc_c.hitFlags;
-        if ((hitFlags & 0xENEMY_DEATH_FIRE0000) != 0) {
+        if ((hitFlags & DCC_FIRE) != 0) {
             mDeathState = ENEMY_DEATH_FIRE;
             KillByAttack(player, 0);
             return;
