@@ -1,13 +1,10 @@
 #include "Ov007Work.h"
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
+#include "dsmt/g3d.h"
+#include "dsmt/title.h"
 
-extern "C" void Model_CrossFadeBoneAnim(Ov007Model *m, int i, int startFrame, int fadeFrames);
-extern "C" void Model_StartBoneAnim(Ov007Model *m, int i, int startFrame);
-extern "C" void Model_StartTexPatternAnim(Ov007Model *m, int i, int startFrame);
-extern "C" void Model_StartTexSrtAnim(Ov007Model *m, int i, int startFrame);
-
-extern "C" void Title_StartModelAnim(int anim, int startFrame, int fadeFrames) {
+void Title_StartModelAnim(int anim, int startFrame, int fadeFrames) {
     if (fadeFrames > 0) {
         Model_CrossFadeBoneAnim(gMenuWork->model, anim, startFrame, fadeFrames);
     } else {

@@ -2,18 +2,13 @@
 #include "nitro/fx/fx.h"
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
-
-extern void PointList_StepSprings(Ov007PointList *list, int stiffness, int damping);
-extern void Link_SpringXY(struct Ov007Link *link, int stiffness, int damping);
-extern void Follower_IntegrateXY(Ov007Follower *follower, int damping, int shift);
-extern void Follower_IntegrateXYZ(Ov007Follower *follower, int damping, int shift);
+#include "dsmt/picker.h"
 
 #define BOUNCE_BACK(velocity) FX_MUL(velocity, -1000)
 #define POS_LINK_STIFFNESS 3000
 #define PICKER_POS_LINK_DAMPING 2000
 
-void Picker_Simulate(char *picker, int shift) {
-    Ov007Picker *self = (Ov007Picker *)picker;
+void Picker_Simulate(Ov007Picker *self, int shift) {
     int substepShift;
     int substep;
     int count;

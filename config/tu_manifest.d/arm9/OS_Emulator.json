@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Emulator",
   "module": "arm9",
-  "source": "src/engine/os/OS_Emulator.cpp",
-  "promoted_source": "src/engine/os/OS_Emulator.cpp",
+  "source": "src/engine/os/OS_Emulator.c",
+  "promoted_source": "src/engine/os/OS_Emulator.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

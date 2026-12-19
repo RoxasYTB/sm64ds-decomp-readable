@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Message",
   "module": "arm9",
-  "source": "src/engine/os/OS_Message.cpp",
-  "promoted_source": "src/engine/os/OS_Message.cpp",
+  "source": "src/engine/os/OS_Message.c",
+  "promoted_source": "src/engine/os/OS_Message.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

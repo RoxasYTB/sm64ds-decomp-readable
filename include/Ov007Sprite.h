@@ -16,6 +16,8 @@
 #define SPRITE_TILE_EMPTY         0xffff
 #define POLYGON_ALPHA_MASK        0xff
 
+struct Ov007Camera;
+
 typedef struct Ov007Sprite {
     s32 drawFlags;
     s32 screenX;
@@ -55,6 +57,16 @@ typedef struct Ov007Sprite {
     u8 shadowPolygonId;
     VecFx16 shadowOffset;
     u16 *tilemap;
+#ifdef __cplusplus
+    void Destroy();
+    void Draw();
+    void DrawQuad(u16 color, int alpha, int polygonId, int flags, s16 *offset);
+    void DrawRelative(Ov007Sprite *child, struct Ov007Camera *camera);
+    void LoadTransform();
+    void PlaceInWorld(Ov007Camera *camera);
+    void SizeForCamera(Ov007Camera *camera);
+    void SizeRelative(Ov007Sprite *sprite, struct Ov007Camera *camera);
+#endif
 } Ov007Sprite;
 
 typedef char Ov007Sprite_size_must_be_0x88[sizeof(Ov007Sprite) == 0x88 ? 1 : -1];
@@ -66,18 +78,9 @@ extern "C" {
 struct Ov007Camera;
 
 Ov007Sprite *Sprite_Create(int frameCount);
-void Sprite_PlaceInWorld(Ov007Sprite *sprite, struct Ov007Camera *camera);
-void Sprite_SizeForCamera(Ov007Sprite *sprite, struct Ov007Camera *camera);
-void Sprite_LoadTransform(Ov007Sprite *sprite);
-void Sprite_Draw(Ov007Sprite *sprite);
-void Sprite_SizeRelative(Ov007Sprite *base, Ov007Sprite *sprite, struct Ov007Camera *camera);
-void Sprite_DrawRelative(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera);
-void Sprite_DrawQuad(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags,
-                         s16 *vec);
 
 #ifdef __cplusplus
 }
-void Sprite_Destroy(Ov007Sprite *sprite);
 #endif
 
 #endif

@@ -32,4 +32,18 @@ typedef struct BTA_File {
 
 typedef char BTAMaterialRecord_size_must_be_0x1c[sizeof(BTAMaterialRecord) == 0x1c ? 1 : -1];
 
+struct ModelComponents;
+struct BMD_File;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, int frame);
+void BTA_BindToModel(struct BMD_File *model, BTA_File *file);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

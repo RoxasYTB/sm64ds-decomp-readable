@@ -1,6 +1,6 @@
 {
   "task": "tools-data-section-routes1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+  "issue": "#4069",
   "base": "37112dfd8a6860fe5675506cc3021ab2e2863cef",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "scope": "Tooling only; native Dorifu source remains a private fixture and required continuation.",
@@ -77,7 +77,7 @@
       "disposition": "deferred",
       "reason": "A separate source task must reserve current leaf/config resources, retain prior class findings, review consumer-derived CLPS types and exact ownership, preserve the gaps, and obtain fresh independent production acceptance after this tool is accepted.",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069"
+      "issue": "#4069"
     }
   ]
 }

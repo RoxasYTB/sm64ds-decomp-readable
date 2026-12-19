@@ -1,8 +1,8 @@
 {
   "id": "arm9/FS_Command",
   "module": "arm9",
-  "source": "src/engine/fs/FS_Command.cpp",
-  "promoted_source": "src/engine/fs/FS_Command.cpp",
+  "source": "src/engine/fs/FS_Command.c",
+  "promoted_source": "src/engine/fs/FS_Command.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

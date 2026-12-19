@@ -157,7 +157,7 @@ By model and harness:
 | `claude-opus-4-8` | claude-code | 45 |
 | `grok-4.6` | grok-build | 37 |
 | `claude-fable-5` | claude-code | 15 |
-| (tail: opus-5/tangos-console, opus-5-5, fable/refine, sonnet-5, grok-4.7) | | 43 |
+| (tail: opus-5/console, opus-5-5, fable/refine, sonnet-5, grok-4.7) | | 43 |
 
 Cross-referenced against the 21 actor files that carry #821 device hits:
 **all 14 provenance rows touching those files are `ai`, none `human`**

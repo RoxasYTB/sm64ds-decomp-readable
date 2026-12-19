@@ -15,6 +15,13 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 #include "file_cache_ids.h"
+#include "dsmt/figure.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_effect.h"
+#include "private/spl_particle_views.h"
 
 #define FIGURE_MOTION_FAST      4000
 #define FIGURE_MOTION_SLOW      500
@@ -90,33 +97,6 @@ typedef char
     Ov007ParticleSprites_size_must_be_0x108[sizeof(Ov007ParticleSprites) == 0x108 ? 1 : -1];
 
 Ov007ParticleSprites *sParticleSprites;
-extern int gLastParticleIndex;
-extern char gParticleSpritesHeapName[];
-extern int gParticleSpriteLayout;
-extern const u16 gFigureSubScreenYOffsets[];
-
-extern "C" void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask,
-                              void *cb);
-extern "C" void ParticleTrack_Clear(char *self);
-extern "C" void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
-                                    int frame);
-extern void *MenuEffect_GetSystem(int i);
-extern void Camera_Project(struct Ov007Camera *cam, void *pos, int *outX, int *outY);
-extern void SpriteGroup_Destroy(Ov007SpriteGroup *grp);
-extern "C" void SpriteGroup_AddToList(Ov007SpriteGroup *grp, Ov007OamList *list);
-extern "C" Ov007SpriteGroup *SpriteGroup_Create(int *layout, int extraAnims);
-extern "C" void SpriteItem_CullOffscreen(Ov007SpriteItem *item);
-
-extern const int gFigureStarAnimSlots[2][2];
-extern void *gFigureStarAnimFiles[2][2];
-extern "C" void FileCache_Release(int idx);
-extern "C" void *FileCache_Get(int idx);
-extern "C" int Menu_IsFirstBootWithNoSave(void);
-extern void Model_Update(Ov007Model *model, void *viewMatrix);
-extern "C" void Model_StartBoneAnim(void *model, int anim, int a2);
-extern void Model_Destroy(Ov007Model *model);
-extern "C" void Model_BindBoneAnims(Ov007Model *model, void *files, int count);
-extern "C" Ov007Model *Model_Create(void *file, int flags);
 
 void Ov007Figure::AimParticles() {
     struct ModelComponents *comps = this->model->model;
@@ -175,7 +155,7 @@ void Ov007Figure::AimParticles() {
 
 Ov007Figure *Figure_Create(int index, int figureIndex) {
     Ov007Figure *fig;
-    void *file;
+    BMD_File *file;
     int flags;
 
     fig = (Ov007Figure *)MenuMem_Alloc(0, sizeof(Ov007Figure));
@@ -184,9 +164,9 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
 
     fig->particleIndex = (int)((index == 0) ? (char *)0 : (char *)1);
 
-    file = FileCache_Get(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
-    gFigureStarAnimFiles[index][0] = FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
-    gFigureStarAnimFiles[index][1] = FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? FILE_CACHE_OPENING_STAR_BCA : FILE_CACHE_OPENING_STAR_SHORT_BCA);
+    file = (BMD_File *)FileCache_Get(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
+    gFigureStarAnimFiles[index][0] = (BCA_File *)FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
+    gFigureStarAnimFiles[index][1] = (BCA_File *)FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? FILE_CACHE_OPENING_STAR_BCA : FILE_CACHE_OPENING_STAR_SHORT_BCA);
 
     flags = OV007_MODEL_HALF_RATE_FILL;
     if (index == 1)
@@ -330,7 +310,7 @@ void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
         item->node->priority = rec->priority;
         item->node->affineIndex = (rec->lifeScale << 4) >> 12;
         if (rec->particle != 0)
-            SpriteItem_CullOffscreen(item);
+            item->CullOffscreen();
     }
 }
 
@@ -342,12 +322,12 @@ void ParticleSprites_Create(void) {
     banks = gMenuWork->display->spriteBanks;
 
     sParticleSprites = (Ov007ParticleSprites *)MenuMem_Alloc(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = SpriteGroup_Create(&gParticleSpriteLayout, PARTICLE_EXTRA_ANIMS);
+    sParticleSprites->group = Ov007SpriteGroup::Create(&gParticleSpriteLayout, PARTICLE_EXTRA_ANIMS);
 
     sParticleSprites->tracking = (TrackingRecord *)MenuMem_Alloc(
         gParticleSpritesHeapName, gParticleSpriteLayout * sizeof(TrackingRecord));
 
-    SpriteGroup_AddToList(sParticleSprites->group, gMenuWork->display->oamListSub);
+    sParticleSprites->group->AddToList(gMenuWork->display->oamListSub);
 
     for (i = 0; i < sParticleSprites->group->layout[0]; i++) {
         item = sParticleSprites->group->items[i];
@@ -373,7 +353,7 @@ void ParticleSprites_Destroy(void) {
         sParticleSprites->tracking = 0;
     }
     if (sParticleSprites->group != 0) {
-        SpriteGroup_Destroy(sParticleSprites->group);
+        sParticleSprites->group->Destroy();
         sParticleSprites->group = 0;
     }
     MenuMem_Free(sParticleSprites);
@@ -491,7 +471,7 @@ int ParticleSprites_Update(void) {
             q->visible = 0;
     }
 
-    SpriteItem_CullOffscreen(sParticleSprites->group->extra);
+    sParticleSprites->group->extra->CullOffscreen();
 
     shown = node->visible;
     if (shown != 0 && modelVisible != 0)

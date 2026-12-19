@@ -1,4 +1,4 @@
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 
 extern "C" {
 unsigned char gLinkStarted;

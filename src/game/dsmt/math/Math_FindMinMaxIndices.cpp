@@ -1,6 +1,6 @@
 #include "Ov007Fixed.h"
+#include "dsmt/math.h"
 
-extern "C" {
 void Math_FindMinMaxIndices(int *arr, int n, int *pmin, int *pmax) {
     int i;
     int maxv = OV007_INT_MIN;
@@ -16,5 +16,4 @@ void Math_FindMinMaxIndices(int *arr, int n, int *pmin, int *pmax) {
             maxv = v;
         }
     }
-}
 }

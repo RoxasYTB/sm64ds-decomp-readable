@@ -32,7 +32,7 @@ preserved. The existing declaration, definition and manifest disclosures remain.
 SNM-02 through SNM-05 remain fixed in their original bounded scopes.
 
 This is partial reconstruction under
-https://github.com/tangosdev/sm64ds-decomp/issues/2476. Larger state bodies still
+#2476. Larger state bodies still
 use raw offsets and external mangled calls; the matrix-copy adapter also remains.
 They are unfinished reconstruction, not established compiler constraints. The
 class retains its compiler-built lifecycle and owned text/data. The issue stays
@@ -88,7 +88,7 @@ whole-class pass or integration acceptance.
 
 ## Identity and ownership
 
-- PR: https://github.com/tangosdev/sm64ds-decomp/pull/2445.
+- PR: PR #2445.
   Task `pr-2445-source-review-fixes`, stage `fix`, producer session
   `codex-humanizer-snmbdy-20260908-02`; supporting coordinator
   `codex-humanizer-integrator-20260908`.
@@ -117,9 +117,9 @@ whole-class pass or integration acceptance.
   Private receipts remain ignored and are never published.
 
 The inherited review findings are tracked in
-https://github.com/tangosdev/sm64ds-decomp/issues/2476, owned by the humanizer and
+#2476, owned by the humanizer and
 integrator support coordinator through @andrewboudreau. The public review at
-https://github.com/tangosdev/sm64ds-decomp/pull/2445#pullrequestreview-5145352638
+PR #2445#pullrequestreview-5145352638
 and the older complete-source review were both read; the first checkpoint's
 failure did not discard either set of findings.
 

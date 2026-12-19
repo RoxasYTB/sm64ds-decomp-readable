@@ -79,7 +79,6 @@ struct Src;
 struct Dst;
 void BCA_SampleBone(Ctx *a, Src *b, int c, Dst *elem);
 extern "C" {
-void MTX_Scale43_(Mtx43 *m, int x, int y, int z);
 void Matrix3x3_NormalizeRows(void *src, void *dst);
 void G3_MultMtx33(void *m);
 }
@@ -428,7 +427,7 @@ void ModelComponents::DrawBillboardDisplayList(int index, Matrix4x3 *mtx, const 
                 ix = modelFile->transformBoneMap[ix];
                 mp = (Mtx43 *)&transforms[ix];
                 if (mtx) {
-                    MTX_Scale43_(&mw, dir->x, dir->y, dir->z);
+                    MTX_Scale43_((Matrix4x3 *)&mw, dir->x, dir->y, dir->z);
                     MTX_Concat43((const Matrix4x3 *)&mw, mtx, (Matrix4x3 *)&mw);
                     MTX_Concat43((const Matrix4x3 *)mp, (const Matrix4x3 *)&mw, (Matrix4x3 *)&mw);
                     mp = &mw;

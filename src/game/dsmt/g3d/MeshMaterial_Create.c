@@ -1,11 +1,12 @@
 #include "types.h"
 #include "Ov007Mesh.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/g3d.h"
 
 #define MESH_ALPHA_OPAQUE 0x1f
 
 Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src) {
-    Ov007MeshMaterial *mat = MenuMem_Alloc(0, sizeof(Ov007MeshMaterial));
+    Ov007MeshMaterial *mat = (Ov007MeshMaterial *)MenuMem_Alloc(0, sizeof(Ov007MeshMaterial));
     if (src != 0) {
         *mat = *src;
     } else {

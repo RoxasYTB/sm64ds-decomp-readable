@@ -77,7 +77,7 @@ tools/claims_handle.txt
 /.mcp.json
 
 # generated Chaos Viewer data: the shared copy lives on the chaos-data branch
-# (raw URL in tangos.json / chaosviewer.config.json); regenerate locally on
+# (raw URL in console.json / chaosviewer.config.json); regenerate locally on
 # demand with tools/chaos_db_ci.py. Never commit it to main - it goes stale and
 # progress.py reports the same number ROM-free without it.
 /chaos-db.json

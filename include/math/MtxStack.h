@@ -28,7 +28,11 @@ void MTX_Identity43_(Matrix4x3 *);
 void MTX_RotX43_(Matrix4x3 *, int, int);
 void MTX_RotY43_(Matrix4x3 *, int, int);
 void MTX_RotZ43_(Matrix4x3 *, int, int);
+void MTX_Scale43_(Matrix4x3 *, int, int, int);
+void MTX_Scale43_Veneer(Matrix4x3 *, int, int, int);
 
+void Matrix4x3_FromScaleRotationTranslation(Matrix4x3 *, int, int, int, unsigned short, unsigned short, unsigned short, int, int, int);
+void Matrix4x3_AddScaledProduct(const Matrix4x3 *, const Matrix4x3 *, Matrix4x3 *, fx32);
 extern Matrix4x3 gScratchMtx;
 
 #ifdef __cplusplus

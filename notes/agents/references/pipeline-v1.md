@@ -62,7 +62,7 @@ goal is writing the classes back.
 
 **The ruling: convert as far as byte-match allows.** `dScMgMemory2_c` is the proof
 the route works end to end -- but read what it cost before you take 51/52 as a
-target. Measured across its promotion commit [#4d92d0f98](https://github.com/tangosdev/sm64ds-decomp/commit/4d92d0f98), in
+target. Measured across its promotion commit #4d92d0f98, in
 [config/arm9/overlays/ov006/symbols.txt](../../../config/arm9/overlays/ov006/symbols.txt) the 52 members are:
 
 | | mangled `_ZN14dScMgMemory2_c*` rows |
@@ -223,7 +223,7 @@ commands that re-derive all of it -- read it before assuming a class is untouche
 Point any instance — Claude Code or Codex — at one role file and one class:
 
     Read notes/agents/PIPELINE.md and notes/agents/roles/<role>.md in
-    C:\Users\andre\source\tangosdev\sm64ds-decomp, then execute that role for
+    C:\Users\andre\source\original-decomp\sm64ds-decomp, then execute that role for
     the next unclaimed class. Claim it first with tools/classqueue.py.
 
 The role file carries the rest. An agent that finishes its class should claim

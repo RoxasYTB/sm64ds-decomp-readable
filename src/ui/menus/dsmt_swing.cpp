@@ -10,22 +10,9 @@
 #define SWING_NUM_SIDE_POINTS 2
 #define SWING_CHAIN_SPRING_MODE 2
 
-extern "C" int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDist,
-                                   int *outDist);
-extern "C" void PointList_Integrate(Ov007PointList *list, int damping, int shift);
-extern "C" void PointList_StepSprings(Ov007PointList *list, int stiffness, int damping);
-extern "C" void PointList_BindLinks(Ov007PointList *list);
-extern "C" void PointList_Destroy(void *p);
-extern "C" Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
-extern "C" void Link_SpringZ(Ov007Link *link, int stiffness, int damping);
-extern "C" void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern "C" void Link_Free(void *p);
-extern "C" Ov007Link *Link_Create(void);
-extern "C" void Follower_IntegrateZ(Ov007Follower *f, int damping, int shift);
-extern "C" void Follower_Free(void *p);
-extern "C" Ov007Follower *Follower_Create(VecFx32 *p, int q);
-
 #include "Vector3Bits.h"
+#include "dsmt/math.h"
+#include "dsmt/picker.h"
 
 static inline void CopyVec3(VecFx32 *dst, const VecFx32 *src) {
     *(Vector3Bits *)dst = *(const Vector3Bits *)src;

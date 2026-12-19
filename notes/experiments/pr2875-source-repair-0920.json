@@ -5503,7 +5503,7 @@
         ]
       },
       {
-        "path": "src/game/dsmt/g2d/BgLayer_Scroll.c",
+        "path": "src/game/dsmt/g2d/BgLayer_Scroll.cpp",
         "occurrences": [
           {
             "line": 2,
@@ -5516,7 +5516,7 @@
         ]
       },
       {
-        "path": "src/game/dsmt/picker/StrokePath_Clear.c",
+        "path": "src/game/dsmt/picker/StrokePath_Clear.cpp",
         "occurrences": [
           {
             "line": 3,
@@ -5542,7 +5542,7 @@
         ]
       },
       {
-        "path": "src/game/dsmt/g2d/PaletteBuf_Reload.c",
+        "path": "src/game/dsmt/g2d/PaletteBuf_Reload.cpp",
         "occurrences": [
           {
             "line": 2,
@@ -6830,7 +6830,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/game/dsmt/g2d/BgLayer_Scroll.c",
+          "file": "src/game/dsmt/g2d/BgLayer_Scroll.cpp",
           "line": 2,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -6843,7 +6843,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/game/dsmt/picker/StrokePath_Clear.c",
+          "file": "src/game/dsmt/picker/StrokePath_Clear.cpp",
           "line": 3,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -6869,7 +6869,7 @@
         {
           "symbol": "MultiStore16",
           "kind": "param",
-          "file": "src/game/dsmt/g2d/PaletteBuf_Reload.c",
+          "file": "src/game/dsmt/g2d/PaletteBuf_Reload.cpp",
           "line": 2,
           "decl": "void (unsigned short, char *, int)",
           "got": "#1 unsigned short",
@@ -8253,12 +8253,12 @@
         ],
         [
           "MultiStore16",
-          "src/game/dsmt/g2d/BgLayer_Scroll.c",
+          "src/game/dsmt/g2d/BgLayer_Scroll.cpp",
           "param:#1 unsigned short"
         ],
         [
           "MultiStore16",
-          "src/game/dsmt/picker/StrokePath_Clear.c",
+          "src/game/dsmt/picker/StrokePath_Clear.cpp",
           "param:#1 unsigned short"
         ],
         [
@@ -8268,7 +8268,7 @@
         ],
         [
           "MultiStore16",
-          "src/game/dsmt/g2d/PaletteBuf_Reload.c",
+          "src/game/dsmt/g2d/PaletteBuf_Reload.cpp",
           "param:#1 unsigned short"
         ],
         [

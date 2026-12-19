@@ -50,10 +50,6 @@ extern const unsigned char sObjHeights[12] = {
     8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64,
 };
 
-extern "C" {
-int OamAnimation_Restart(OamAnimation *anim);
-}
-
 void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) {
     this->frames = (const OamAnimFrame *)src[0];
     this->frameCount = src[1];

@@ -4,17 +4,10 @@
 #include "Ov007PaletteBuf.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+#include "dsmt/g2d.h"
+#include "dsmt/menu.h"
 
-extern char gToonPalettes[];
-
-extern "C" {
-extern void MenuState_Update(Ov007MenuState *state);
-extern void PaletteBuf_Reload(Ov007PaletteBuf *buf);
-extern void PaletteBuf_Blend(int fraction, Ov007PaletteBuf *from, Ov007PaletteBuf *to,
-                                Ov007PaletteBuf *out);
-}
-
-extern "C" void Menu_FadeToonPalette(short palette, int frames) {
+void Menu_FadeToonPalette(short palette, int frames) {
     int ticks;
 
     gMenuWork->paletteState->requestedState = palette;
@@ -23,12 +16,12 @@ extern "C" void Menu_FadeToonPalette(short palette, int frames) {
     ticks = gMenuWork->paletteState->stateTicks;
     if (ticks == 0) {
         gMenuWork->paletteBufs[2]->source = gToonPalettes + (palette << 6);
-        PaletteBuf_Reload(gMenuWork->paletteBufs[2]);
+        gMenuWork->paletteBufs[2]->Reload();
         if (frames == 0) {
             ticks = frames + 1;
-            PaletteBuf_Reload(gMenuWork->paletteBufs[0]);
+            gMenuWork->paletteBufs[0]->Reload();
         } else {
-            PaletteBuf_Reload(gMenuWork->paletteBufs[1]);
+            gMenuWork->paletteBufs[1]->Reload();
         }
     }
 

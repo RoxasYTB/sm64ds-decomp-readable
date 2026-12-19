@@ -3,9 +3,10 @@
 
 #include "types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/gx/g3imm_light.h"
 
 typedef struct Ov007Light {
-    int id;
+    GXLightId id;
 
     VecFx32 target;
     VecFx32 source;

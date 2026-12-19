@@ -9,44 +9,37 @@
 #include "nitro/gx/g3imm_light.h"
 #include "nitro/fx/fx.h"
 #include "Vector3Bits.h"
+#include "dsmt/figure_scene.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_effect.h"
+#include "dsmt/mesh_scene.h"
+#include "dsmt/picker_scene.h"
 
-extern "C" VecFx32 gSceneLight0Sources[];
-extern "C" VecFx32 gTitleLight1Source;
-
-extern "C" void Menu_FadeToonPalette(short scene, int m);
-extern "C" void *FileCache_Get(int slot);
-extern "C" void Texture_BindBmdRecord(void *texture, void *file, int index);
-extern "C" void Camera_ApplyPreset(int preset);
-extern "C" void Menu_InitVramAllocators(int phase);
-extern "C" void FigureScene_Create(void);
-
-extern "C" void MenuEffect_UploadVram(void);
-extern "C" void PickerScene_Create(int transitionMode, int figureIndex);
-extern "C" void MeshScene_Create(void);
-extern "C" void FileCache_Release(int slot);
-
-extern "C" void Menu_SetupScene3D(int scene) {
+void Menu_SetupScene3D(int scene) {
     int languageFile = 0;
     int i;
-    void *menuTextures;
+    BMD_File *menuTextures;
 
     Menu_FadeToonPalette(0, 0);
 
     *(Vector3Bits *)&gMenuWork->lights[0]->source = *(Vector3Bits *)&gSceneLight0Sources[scene];
 
-    menuTextures = FileCache_Get(FILE_SLOT_MENU_TEXTURES);
+    menuTextures = (BMD_File *)FileCache_Get(FILE_SLOT_MENU_TEXTURES);
     for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
-        Texture_BindBmdRecord(gMenuWork->textures[i], menuTextures, i);
+        gMenuWork->textures[i]->BindBmdRecord(menuTextures, i);
     }
 
     {
         int languageOffset = gMenuWork->settings->language - MENU_LANGUAGE_FRENCH;
         if (languageOffset >= 0) {
-            void *languageTextures;
+            BMD_File *languageTextures;
             languageFile = languageOffset + FILE_SLOT_FRENCH_TEXTURES;
-            languageTextures = FileCache_Get(languageFile);
-            Texture_BindBmdRecord(gMenuWork->textures[MENU_TEXTURE_FILE_SELECT], languageTextures, 0);
-            Texture_BindBmdRecord(gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS], languageTextures, 1);
+            languageTextures = (BMD_File *)FileCache_Get(languageFile);
+            gMenuWork->textures[MENU_TEXTURE_FILE_SELECT]->BindBmdRecord(languageTextures, 0);
+            gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS]->BindBmdRecord(languageTextures, 1);
         }
     }
 
@@ -61,11 +54,11 @@ extern "C" void Menu_SetupScene3D(int scene) {
         gMenuWork->modelGrowth = 0;
         gMenuWork->cameras[0]->PlaceScreenFadeModel();
         Menu_InitVramAllocators(1);
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_SETTINGS_BUTTONS])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_OK_LOCALIZED])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[9])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW])->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_SETTINGS_BUTTONS]->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_OK_LOCALIZED]->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS]->UploadToVram();
+        gMenuWork->textures[9]->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW]->UploadToVram();
         MenuEffect_UploadVram();
     } break;
     case SCENE3D_PICKER:
@@ -73,9 +66,9 @@ extern "C" void Menu_SetupScene3D(int scene) {
         Menu_InitVramAllocators(0);
         gMenuWork->cameras[0]->PlaceScreenFadeModel();
         Menu_InitVramAllocators(1);
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_PICKER_BUTTONS])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_PICKER_BOARD])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_PICKER_TRACE])->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_PICKER_BUTTONS]->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_PICKER_BOARD]->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_PICKER_TRACE]->UploadToVram();
         PickerScene_Create(gMenuWork->transitionMode, gMenuWork->figureIndex);
         break;
     case SCENE3D_MESH_BACKDROP: {
@@ -85,9 +78,9 @@ extern "C" void Menu_SetupScene3D(int scene) {
         Menu_InitVramAllocators(0);
         gMenuWork->cameras[0]->PlaceScreenFadeModel();
         Menu_InitVramAllocators(1);
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_FILE_SELECT])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[0])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW])->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_FILE_SELECT]->UploadToVram();
+        gMenuWork->textures[0]->UploadToVram();
+        gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW]->UploadToVram();
         MeshScene_Create();
     } break;
     }

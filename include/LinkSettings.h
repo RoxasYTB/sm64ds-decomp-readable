@@ -60,6 +60,7 @@ void SetCourseSelectAction(u32);
 u8 GetControllerMode(int);
 void PostControllerMode(int, u8);
 
+void Link_RunFrame(void);
 #ifdef __cplusplus
 }
 #endif

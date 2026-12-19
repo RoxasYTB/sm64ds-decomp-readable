@@ -53,7 +53,6 @@ int FS_UnloadOverlayImage(FSOverlayInfo *p_ovi);
 int FS_UnloadOverlay(MIProcessor target, FSOverlayID id);
 void FS_AttachOverlayTable(MIProcessor target, const void *ptr, u32 len);
 
-int myFS_LoadOverlayInfo(FSOverlayInfo *info, int target, int id);
 void PoisonOverlayMemory(FSOverlayInfo *info);
 
 int FS_LoadOverlay(MIProcessor, FSOverlayID);

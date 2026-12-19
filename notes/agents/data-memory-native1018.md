@@ -1,6 +1,6 @@
 # Memory Match native state data
 
-Task `data-memory-native1018`, [issue 4083](https://github.com/tangosdev/sm64ds-decomp/issues/4083).
+Task `data-memory-native1018`, issue 4083.
 Producer `codex-memory-native1018`; reviewed tool/source base
 `d8e9946bc1f40ece143f28a8dac040f66c40b4fc`. The queue records the immutable
 candidate and independent acceptance separately. No merge is authorized.

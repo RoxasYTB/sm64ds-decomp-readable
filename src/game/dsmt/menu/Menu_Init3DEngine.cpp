@@ -1,6 +1,7 @@
 #include "types.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/g3imm_cmd.h"
+#include "dsmt/menu.h"
 
 void Menu_Init3DEngine(void) {
     G3X_AntiAlias(true);

@@ -4,7 +4,7 @@
     .ctor       start:0x021130f8 end:0x02113120 kind:rodata align:4
     .data       start:0x02113140 end:0x02114500 kind:data align:32
     .bss        start:0x02114500 end:0x021146a0 kind:bss align:32
-src/game/stages/d_s_map_ov022.c:
+src/game/stages/d_s_map_ov022.cpp:
     complete
     .rodata start:0x02112950 end:0x02112c98
     .data start:0x02113140 end:0x02113cc8

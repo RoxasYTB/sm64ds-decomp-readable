@@ -2,12 +2,11 @@
 #include "Ov007Model.h"
 
 #include "Dst.h"
-void Model_SetBlendBuffer(int *model, int blendBuffer);
-extern "C" void Model_ResetPlacement(Ov007Model *model);
+#include "dsmt/g3d.h"
 
 #define MATERIAL_TEX_PARAM_OFFSET 0x1c
 
-extern "C" void Model_Init(Ov007Model *self) {
+void Model_Init(Ov007Model *self) {
     ModelComponents *components = self->model;
 
     if ((self->flags & 8) == 0) {

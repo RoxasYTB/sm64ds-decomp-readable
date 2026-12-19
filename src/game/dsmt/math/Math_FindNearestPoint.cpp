@@ -1,8 +1,9 @@
 #include "common.h"
 #include "nitro/cp/sqrt.h"
 #include "math/CalcLib.h"
+#include "dsmt/math.h"
 
-extern "C" int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDistance,
+int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDistance,
                                    int *outDistance) {
     VecFx32 diff;
     long long distanceSquared;

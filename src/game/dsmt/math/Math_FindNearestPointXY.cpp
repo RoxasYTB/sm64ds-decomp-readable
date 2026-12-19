@@ -1,7 +1,7 @@
 #include "types.h"
 #include "nitro/cp/sqrt.h"
+#include "dsmt/math.h"
 
-extern "C" {
 inline s64 Widen64(int value) {
     return (s64)value;
 }
@@ -31,5 +31,4 @@ int Math_FindNearestPointXY(int *xs, int *ys, int count, int x, int y, int maxDi
         return nearest;
     }
     return -1;
-}
 }

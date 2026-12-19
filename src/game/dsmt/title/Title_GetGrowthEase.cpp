@@ -1,9 +1,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+#include "dsmt/title.h"
 
 #define TITLE_GROWTH_EASE_FRAMES 60
 
-extern "C" {
 int Title_GetGrowthEase(int frame, int *out) {
     if (frame >= 0 && frame <= TITLE_GROWTH_EASE_FRAMES) {
         int progress;
@@ -15,5 +15,4 @@ int Title_GetGrowthEase(int frame, int *out) {
     }
     *out = 0;
     return 0;
-}
 }

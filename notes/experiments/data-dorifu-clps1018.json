@@ -1,6 +1,6 @@
 {
   "task": "data-dorifu-clps1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4072",
+  "issue": "#4072",
   "base": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "tool_dependency_pr": 4073,
@@ -910,7 +910,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -936,7 +936,7 @@
     {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4072",
+      "issue": "#4072",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-dorifu-clps1018 and independent verifier",
@@ -959,7 +959,7 @@
       "disposition": "deferred",
       "reason": "Names are coined from verified km1_dorifu asset basenames and exact resource-table mappings; existing mutable opaque API contract is retained. Header stride/count and both real KCL indices support the two-entry extent, not original syntax.",
       "owner": "codex-dorifu-clps1018 and next claimed Dorifu reconstruction owner",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4072"
+      "issue": "#4072"
     },
     {
       "id": "DORIFU-ROM-GAPS-001",
@@ -969,7 +969,7 @@
       "disposition": "deferred",
       "reason": "Every tail remains outside source claims and is proven to come from its actual DSD gap object; no padding or adjacency-based source claim.",
       "owner": "codex-dorifu-clps1018 and next claimed Dorifu reconstruction owner",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4072"
+      "issue": "#4072"
     },
     {
       "id": "DORIFU-CLASS-LIFECYCLE-001",
@@ -979,7 +979,7 @@
       "disposition": "deferred",
       "reason": "All 44 prior definitions/eight functions/158 relocations and 424-byte initializer are preserved, except five exact target-name substitutions retaining destinations. No header or shared parent edit; existing lifecycle bridges and native temp renames remain inherited work.",
       "owner": "codex-dorifu-clps1018 and next claimed Dorifu reconstruction owner",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4072"
+      "issue": "#4072"
     },
     {
       "id": "DORIFU-HISTORICAL-PROVENANCE-001",

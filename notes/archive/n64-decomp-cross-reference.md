@@ -177,7 +177,7 @@ a documented contamination vector worth a policy note. *This was not verified �
    [SURFACE_VANISH_CAP_WALLS = `0x7B`](https://github.com/n64decomp/sm64/blob/master/include/surface_terrains.h#L62) — unrepresentable in 5 bits. With a 5-bit field and ~9 observed
    values, collision with some low N64 ID is near-certain.
 
-4. **[src/AngleDiff.c](../../src/AngleDiff.c)** has no header comment, no `@symbol` line, no matching claim — unlike every
+4. **[src/AngleDiff.cpp](../../src/AngleDiff.c)** has no header comment, no `@symbol` line, no matching claim — unlike every
    neighbour in the math set. Lowest-confidence file in that group.
 
 5. **`daPly_c::ChangeState` ([src/game/player/d_a_ply_methods.cpp](../../src/game/player/d_a_ply_methods.cpp))** declares a local `struct State` and a
@@ -333,7 +333,7 @@ All DS names below confirmed as live mangled symbols (`_ZTV*`, `_ZN*D1Ev`) in
 1. **`Bookend` → `BookShot`.** The community actor-ID label and the ROM-embedded mangled class name
    disagree. `src/d_a_book_killer_book.c` has `VT0=_ZTV8BookShot`. Trust the mangled name.
 2. **`UkikiThief` is not a class.** `UkikiThief_Spawn` ([ov030](../../config/arm9/overlays/ov030/symbols.txt):0x02114638) instantiates
-   `_ZTV13RollingLogTtm` — identical-code folding. [notes/actor-naming.md](../actor-naming.md):[31](https://github.com/tangosdev/sm64ds-decomp/blob/main/notes/actor-naming.md?plain=1#L31)-[32](https://github.com/tangosdev/sm64ds-decomp/blob/main/notes/actor-naming.md?plain=1#L32) already warns
+   `_ZTV13RollingLogTtm` — identical-code folding. [notes/actor-naming.md](../actor-naming.md):31-32 already warns
    that shared functions are "claimed by the lowest actor id." Re-derive its real behavior; do not
    take `RollingLogTtm` as its semantic identity.
 
@@ -411,7 +411,7 @@ Exact carries: the [`0x52` lossFactor term](https://github.com/n64decomp/sm64/bl
 **Two N64 quirks were deliberately removed:**
 1. **The 10k-glitch guard is gone.** No `if (forward < 0.0f && forwardVel >= 0.0f) forward *= 0.5f + 0.5f*forwardVel/100.0f`. DS uses `forward` raw.
 2. **The trig-derivative rotation hack is gone** — N64's asymmetric `slideVelX/Z` cross-update plus
-   renormalize is replaced by a [direct angular delta at `+0x69c`](../../include/daPly_c.h)([l:295](https://github.com/tangosdev/sm64ds-decomp/blob/main/include/daPly_c.h#L295)) (`sideward/16`, or bucketed by
+   renormalize is replaced by a [direct angular delta at `+0x69c`](../../include/daPly_c.h)(l:295) (`sideward/16`, or bucketed by
    stick magnitude up to ≈4.2°/frame). N64's effective ≈2.86°/frame sits inside DS's range.
 
 ### 9.4 Deceleration — the table is N64's, halved
@@ -551,7 +551,7 @@ So **CLPS surface-type values 6-9 are the four quicksand types.** Corroborated o
 `.text` section (mwccarm emits one per function), [tools/enroll.py](../../tools/enroll.py) can only emit one address range
 per file, and `delinks.txt` carves exactly one contiguous range per entry. Merged TUs fail
 **silently** — the extra functions fall back to ROM bytes and the build still verifies green
-([tools/layout_check.py](../../tools/layout_check.py)). [notes/rom-build.md](../../notes/rom-build.md):[326](https://github.com/tangosdev/sm64ds-decomp/blob/main/notes/rom-build.md?plain=1#L326) already records this.
+([tools/layout_check.py](../../tools/layout_check.py)). [notes/rom-build.md](../../notes/rom-build.md):326 already records this.
 
 N64's transferable asset is not its directory layout. It is the discipline that the whole artifact
 must reproduce from a clean clone, plus an honest marker for code that does not match. Subsystem

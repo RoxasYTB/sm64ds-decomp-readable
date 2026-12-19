@@ -32,6 +32,12 @@ typedef struct Ov007AnimPlayer {
 
     s32 framePos;
     s32 speed;
+#ifdef __cplusplus
+    static Ov007AnimPlayer *Create(void);
+    void Reset();
+    void Start(int anim, int loopMode, int frameCount, int startFrame, int speed);
+    void Update();
+#endif
 } Ov007AnimPlayer;
 
 #define OV007_MODEL_HALF_RATE_FILL 0x02

@@ -29,8 +29,6 @@ extern "C" int BMD_GetTransformBufferSize(void *file);
 ModelComponents *GetCommonModelComponents(BMD_File *file);
 extern "C" {
 void *LoadFile(int ov0ID);
-
-int ModelFile_GetKeptSize(void *ptr);
 }
 
 extern "C" void Deallocate(void *ptr);
@@ -48,17 +46,6 @@ extern u8 sShadowModelsRendered;
 
 extern BMD_File gShadowCubeModel;
 extern BMD_File gShadowCylinderModel;
-extern "C" {
-void MTX_Scale43_Veneer(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
-
-void BTP_BindToModel(BMD_File *model, BTP_File *file);
-void BTP_ApplyFrame(ModelComponents *model, BTP_File *file, unsigned int frame);
-void BTA_BindToModel(BMD_File *model, BTA_File *file);
-void BTA_ApplyFrame(ModelComponents *model, BTA_File *file, int frame);
-void BMA_BindToModel(BMD_File *model, BMA_File *file);
-void BMA_ApplyFrame(ModelComponents *model, BMA_File *file, unsigned short frame);
-}
-
 struct CommonModelData {
     BMD_File *file;
     ModelComponents *components;
@@ -85,7 +72,7 @@ u32 TrimModelFile(void *ptr) {
         return 0;
     Heap *heap = Memory::defaultHeapPtr;
     heap->_Sizeof(ptr);
-    u32 newSize = ModelFile_GetKeptSize(ptr);
+    u32 newSize = ModelFile_GetKeptSize(static_cast<const BMD_File *>(ptr));
     return heap->Reallocate(ptr, newSize);
 }
 

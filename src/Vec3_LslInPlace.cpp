@@ -1,0 +1,7 @@
+#include "math/Vec3.h"
+int *Vec3_LslInPlace(Vector3 *v, int sh) {
+    v->x <<= sh;
+    v->y <<= sh;
+    v->z <<= sh;
+    return &v->x;
+}

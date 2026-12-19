@@ -10,7 +10,6 @@ typedef struct {
     int x, y, z, w;
 } Quat;
 
-extern void Vec3_CrossInto(Vector3 *out, Vector3 *p, Vector3 *q, Vector3 *r);
 extern const Quat sIdentityQuat = {0, 0, 0, 0x1000};
 
 void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {

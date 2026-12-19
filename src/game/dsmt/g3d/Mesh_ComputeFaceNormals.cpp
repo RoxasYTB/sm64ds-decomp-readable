@@ -2,9 +2,8 @@
 #include "common.h"
 #include "Ov007Fixed.h"
 #include "nitro/fx/fx.h"
-
-extern "C" {
-extern void Math_NormalizeVectors16(Vector3_16 *vectors, int count, int clamp);
+#include "dsmt/g3d.h"
+#include "dsmt/math.h"
 
 static inline s16 Fx12Round(int x) {
     return (s16)((x + FX_ROUND_HALF) >> 12);
@@ -97,5 +96,4 @@ void Mesh_ComputeFaceNormals(Vector3_16 *out, int cellColumns, int cellRows, con
         } while (row < cellRows);
     }
     Math_NormalizeVectors16(out, cellColumns * cellRows * 2, 0);
-}
 }

@@ -2,10 +2,10 @@
 #define SM64DS_MATH_CALCLIB_H
 
 #include "common.h"
+#include "math/Vec3.h"
 
 #ifdef __cplusplus
 #include "math/Approach.h"
-#include "nitro/fx/fx_vec.h"
 
 extern "C" {
 #endif
@@ -13,46 +13,16 @@ extern "C" {
 unsigned short DecIfAbove0_Short(unsigned short *);
 unsigned char DecIfAbove0_Byte(unsigned char *);
 
+int AngleDiff(int, int);
 int ApproachAngle(short *, short, int, int, int);
+void ApproachAsymptotic(int *, int, int, int);
+int ApproachAsymptoticMinStep(int *, int, int, int, int);
 
+void RandomState_Seed(int *, int);
 int RandomIntInternal(int *);
-
-void Vec3_Asr(Vector3 *, Vector3 *, int);
-void Vec3_Lsl(Vector3 *, const Vector3 *, int);
-int *Vec3_AsrInPlace(Vector3 *, int);
-int *Vec3_LslInPlace(Vector3 *, int);
-
-#ifdef __cplusplus
-void Vec3_Add(VecFx32 *, const VecFx32 *, const VecFx32 *);
-#endif
-void Vec3_Sub(Vector3 *, const Vector3 *, const Vector3 *);
-
-void Vec3_RotateYAndTranslate(Vector3 *, const Vector3 *, short, const Vector3 *);
-
-int Vec3_ApproachHorz(Vector3 *, Vector3 *, int);
-
-short Vec3_HorzAngle(const Vector3 *, const Vector3 *);
-fx32 Vec3_HorzLen(const Vector3 *);
-
-#ifdef __cplusplus
-int Vec3_Dist(const VecFx32 *, const VecFx32 *);
-#endif
-int Vec3_Equal(const Vector3 *, const Vector3 *);
-int Vec3_HorzDist(const Vector3 *, const Vector3 *);
-
-void Vec3_RotateX(Vector3 *, short);
-void Vec3_RotateY(Vector3 *, short);
-void Vec3_RotateZ(Vector3 *, int);
-
-int NormalizeVec3IfNonZero(Vector3 *);
-
-void Vec3_MulScalar(Vector3 *, const Vector3 *, int);
-void Vec3_MulScalarInPlace(Vector3 *, int);
 
 #ifdef __cplusplus
 }
 #endif
-
-short Vec3_VertAngle(const Vector3 *, const Vector3 *);
 
 #endif

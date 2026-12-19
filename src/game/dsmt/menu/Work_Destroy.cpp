@@ -2,22 +2,18 @@
 #include "Ov007Work.h"
 #include "Ov007MenuMem.h"
 #include "Ov007Texture.h"
+#include "dsmt/figure_scene.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/item_view.h"
+#include "dsmt/math.h"
+#include "dsmt/menu.h"
+#include "dsmt/mesh_scene.h"
+#include "dsmt/picker_scene.h"
+#include "dsmt/touch.h"
 
-extern "C" void MenuState_Free(void *state);
-extern "C" void Camera_Destroy(struct Ov007Camera *cam);
-extern "C" void Light_Free(void *block);
-extern "C" void Touch_Destroy(void *block);
-extern "C" void Pad_Free(void *block);
-extern "C" void Tween_Free(void *block);
-extern "C" void FileCache_Release(int a);
-extern "C" void PaletteBuf_Free(void *block);
-extern "C" void ItemView_Destroy(struct Ov007ItemView *view);
-extern "C" void Work_DestroyDisplay(void);
-extern "C" void FigureScene_Destroy(void);
-extern "C" void PickerScene_Destroy(void);
-extern "C" void MeshScene_Destroy(void);
-
-extern "C" void Work_Destroy(void) {
+void Work_Destroy(void) {
     int i;
 
     if (gMenuWork->states[STATES_SCREEN] != 0) {
@@ -71,7 +67,7 @@ extern "C" void Work_Destroy(void) {
 
     for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
         if (gMenuWork->textures[i] != 0) {
-            ((Ov007Texture *)gMenuWork->textures[i])->FreeRecord();
+            gMenuWork->textures[i]->FreeRecord();
             gMenuWork->textures[i] = 0;
         }
     }
@@ -92,7 +88,7 @@ extern "C" void Work_Destroy(void) {
 
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
         if (gMenuWork->itemViews[i] != 0) {
-            ItemView_Destroy(gMenuWork->itemViews[i]);
+            gMenuWork->itemViews[i]->Destroy();
             gMenuWork->itemViews[i] = 0;
         }
     }

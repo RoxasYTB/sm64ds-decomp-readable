@@ -255,7 +255,7 @@
     "asset_caveat": "Four yurei_mucho assets exist and four file handles are constructed, but the sinit's literals are 0x42d/0x42e/0x42f/0x430 (1069-1072) while the filesystem ids are 639-642. That is a different id space; the pairing of a particular handle to a particular .bmd/.bca is NOT proven."
   },
   "tree_derived": {
-    "base_commit": "180bf7ac8 (origin/main, 'Merge pull request #2367 from tangosdev/tools/fix-gate-regressions-0905'). Scouting started at a81adfa37; origin/main advanced by 7 commits mid-run and this branch was fast-forwarded onto it before the facts were committed, so every tree-derived field below was re-read at 180bf7ac8. Those 7 commits touch only tools/ and notes/ -- no config/, no src/ -- so none of them moves a fact here. Verified after the fact: `git merge-base HEAD origin/main` == origin/main, `git log --oneline origin/main..HEAD` empty at the moment of the fast-forward.",
+    "base_commit": "180bf7ac8 (origin/main, 'Merge pull request #2367 from tools/fix-gate-regressions-0905'). Scouting started at a81adfa37; origin/main advanced by 7 commits mid-run and this branch was fast-forwarded onto it before the facts were committed, so every tree-derived field below was re-read at 180bf7ac8. Those 7 commits touch only tools/ and notes/ -- no config/, no src/ -- so none of them moves a fact here. Verified after the fact: `git merge-base HEAD origin/main` == origin/main, `git log --oneline origin/main..HEAD` empty at the moment of the fast-forward.",
     "base_gate_state": "`python tools/check_dead_references.py` is RED on 180bf7ac8 itself, before any change of mine: src/minigames/d_s_mg_sound.cpp names `src/_ZN12dScMgLuigi_c13InitResourcesEv.cpp` in a comment and that shard no longer exists. PR #2367 landed the C/C++ comment scan in the same merge, so the new gate fails on pre-existing debt. The scan reports 0 references to anything named Snufit, so this facts file contributes nothing to it -- but the builder should expect that failure and not attribute it to this branch.",
     "branch": "cpp/Snufit-tu",
     "worktree": "C:/tmp/sm64ds-snufit-scout",
@@ -351,7 +351,7 @@
       ],
       "metadata": "The TU defines the out-of-line virtual methods and includes the inline destructor. The pinned compiler emits D1/D0 and the 0x84-byte vtable storage here. The inline destructor itself is not the key function.",
       "partial_scope": {
-        "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2478",
+        "issue": "#2478",
         "owner": "humanizer/integrator support session through @andrewboudreau",
         "remaining": "Twelve address-named free helpers, manual factory/constructor sequence, remaining raw fields and typed matrix/vector copies. SharedFilePtr still exposes no recovered fields; retain the measured direct +4 file-pointer load. Do not replace it with LoadFile or invent a shared field."
       }

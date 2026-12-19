@@ -2,6 +2,11 @@
 #include "Particle__System.h"
 #include "Ov007MenuMem.h"
 #include "file_cache_ids.h"
+#include "dExtSimpleModel_c.h"
+#include "decl_common.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/menu_effect.h"
+#include "dsmt/texture.h"
 
 #define MENU_EFFECT_HEAP_SIZE      0x3c00
 #define MENU_EFFECT_SYSTEMS        2
@@ -9,22 +14,6 @@
 #define MENU_EFFECT_POLYGON_ID_MIN 0x23
 #define MENU_EFFECT_POLYGON_ID_MAX 0x25
 
-extern "C" void SPLManager_Update(Particle::Manager *);
-void ParticleManager_DrawAll(Particle::Manager *, Matrix4x3 *);
-void ParticleManager_FreeSystemParticles(Particle::Manager *, Particle::System *);
-extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *, u32 (*allocTexVram)(u32, u32));
-extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *, u32 (*allocPalVram)(u32, u32));
-extern "C" char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
-extern "C" void SPLManager_LoadResources(Particle::Manager *, char *);
-int Vram_GetTexEnd(void);
-extern "C" int Vram_GetPaletteEnd(void);
-
-extern int Texture_GetNextTextureSlot(void);
-extern int Texture_GetNextPaletteSlot(void);
-extern "C" void FileCache_Release(int);
-extern "C" void *FileCache_Get(int);
-
-extern char gMenuEffectHeapName[];
 int gMenuEffectPaletteVramHigh;
 int gMenuEffectPaletteVramLow;
 int gMenuEffectTextureVramHigh;
@@ -81,7 +70,7 @@ void MenuEffect_Create(void) {
     SPLManager_LoadResources(gMenuEffectManager, static_cast<char *>(FileCache_Get(FILE_CACHE_MDST_KIRA1_SPA_BIN)));
 }
 
-extern "C" void MenuEffect_UploadVram(void) {
+void MenuEffect_UploadVram(void) {
     gMenuEffectTextureVramLow = Texture_GetNextTextureSlot();
     gMenuEffectTextureVramHigh = Vram_GetTexEnd();
     gMenuEffectPaletteVramLow = Texture_GetNextPaletteSlot();
@@ -115,7 +104,7 @@ void MenuEffect_Remove(int c) {
     gMenuEffectSystems[c] = 0;
 }
 
-extern "C" void MenuEffect_RemoveAll() {
+void MenuEffect_RemoveAll() {
     int i;
     for (i = 0; i < 2; i++) {
         MenuEffect_Remove(i);

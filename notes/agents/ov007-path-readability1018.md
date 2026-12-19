@@ -1,6 +1,6 @@
 # OV007 path construction readability
 
-Task `ov007-path-readability1018` continues [issue #4112](https://github.com/tangosdev/sm64ds-decomp/issues/4112) and `data-ov007-pathsets-native1018`, on base `3d76ff61c15e9e00d6d9ea317f4400aa1649764b`.
+Task `ov007-path-readability1018` continues issue #4112 and `data-ov007-pathsets-native1018`, on base `3d76ff61c15e9e00d6d9ea317f4400aa1649764b`.
 
 Three existing builders now use one shared `Ov007StrokePath` layout and common declarations:
 

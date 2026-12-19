@@ -2,7 +2,7 @@
 
 This document describes this commit. The queue records its immutable SHA.
 
-- Task: `entry-sync1018`, issue <https://github.com/tangosdev/sm64ds-decomp/issues/4084>.
+- Task: `entry-sync1018`, issue <#4084>.
 - Producer: `codex-entry-sync-producer1018`, Codex; branch `cpp/entry-wait1018`.
 - Source and workflow base: `3d76ff61c15e9e00d6d9ea317f4400aa1649764b`.
 - Active independent-review policy: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`.

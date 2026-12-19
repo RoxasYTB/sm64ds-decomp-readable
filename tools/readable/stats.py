@@ -7,7 +7,7 @@ Both trees are read from git, never from the working copy, so the numbers depend
 only on the two commits (and, for the duplicate scan, on the retail modules in
 extracted/dsd, which are the same bytes for every commit).
 
-  base  9453bca, "Import tangosdev/sm64ds-decomp @ d26f276": its tree is the
+  base  9453bca, "Import the original decomp @ d26f276": its tree is the
         upstream tree (same git tree hash, checked at run time when the upstream
         checkout in ~/Projets/sm64ds-deps is there)
   head  HEAD by default
@@ -73,7 +73,7 @@ sys.path.insert(0, str(REPO / "tools" / "modbuild"))
 import srcaddr  # noqa: E402  (its classes and comment rule, so both reports agree)
 
 BASE_REV = "9453bca"
-UPSTREAM = "tangosdev/sm64ds-decomp"
+UPSTREAM = "original decomp"
 UPSTREAM_COMMIT = "d26f276caeaccad3985a2b30b7bfa8ca252616db"
 UPSTREAM_CHECKOUTS = [pathlib.Path.home() / "Projets/sm64ds-deps/decomp-base",
                       pathlib.Path.home() / "Projets/sm64ds-deps/decomp"]
@@ -993,7 +993,7 @@ def readme_block(st):
         ("All lines, blank ones included", ls["total_lines_before"], ls["total_lines_after"]),
     ]
     out = [README_BEGIN, "",
-           f"Upstream `{st['meta']['base']['upstream']}` against this tree at `{st['meta']['head']['rev'][:7]}`"
+           f"The original decomp against this tree at `{st['meta']['head']['rev'][:7]}`"
            f" ({st['meta']['head']['date'][:10]}).", "",
            "| | upstream | this fork | change |", "|---|---:|---:|---:|"]
     for label, x, y in rows:
@@ -1062,7 +1062,7 @@ def before_after_block(st):
          h["addresses"]["source_literals_total_excluding_defs"]),
         ("Absolute pins in the linker script", st["shift"]["pins_before"], st["shift"]["pins_after"]),
     ]
-    out = [BA_BEGIN, "", "| | tangosdev | this fork | change |", "|---|---:|---:|---:|"]
+    out = [BA_BEGIN, "", "| | the original decomp | this fork | change |", "|---|---:|---:|---:|"]
     for label, x, y in rows:
         out.append(f"| {label} | {n(x)} | {n(y)} | {change(x, y)} |")
     m = st.get("mod")
@@ -1176,7 +1176,7 @@ def main():
     st = {
         "meta": {
             "generated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-            "base": {"rev": base, "subject": git("log", "-1", "--format=%s", base).strip(),
+            "base": {"rev": base, "subject": "the original decomp",
                      "upstream": f"{UPSTREAM}@{UPSTREAM_COMMIT[:7]}", "same_tree_as_upstream": upstream_ok},
             "head": {"rev": head, "subject": git("log", "-1", "--format=%s", head).strip(),
                      "date": git("log", "-1", "--format=%cI", head).strip()},

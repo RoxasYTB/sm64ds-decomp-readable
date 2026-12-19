@@ -78,6 +78,7 @@ extern Vector3 *gSpawnPos;
 extern const Vector3_16 *gSpawnRot;
 extern "C" {
 int LinkedList_PushBack(void *list, void *node);
+int LinkedList_Remove(void *list, void *node);
 s16 gSpawnDeathTableID = -1;
 int gFarthestPlayerDist = (int)0x80000000;
 int gClosestPlayerDist = 0x7fffffff;

@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and resumption
 
-- Issue URL, task ID, stage, session and harness: https://github.com/tangosdev/sm64ds-decomp/issues/4570; `issue-4570-jango-render-type1106`; producer stage; session `codex-jango-render-1106`; Codex.
+- Issue URL, task ID, stage, session and harness: #4570; `issue-4570-jango-render-type1106`; producer stage; session `codex-jango-render-1106`; Codex.
 - Producer branch recorded in the queue; previous accepted input SHA: `ce959c55727fad6c5db2e3c38ed6435f222f7700`.
 - Original source base SHA and installed workflow/tool SHA: both `ce959c55727fad6c5db2e3c38ed6435f222f7700`.
 - Separate evidence commits and required artifacts in this commit: none; proof commands and results are recorded below.

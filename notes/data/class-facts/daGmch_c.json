@@ -7,7 +7,7 @@
     "branch": "cpp/Moneybag-tu",
     "worktree": "C:/tmp/sm64ds-moneybag-scout",
     "base_commit": "a81adfa37",
-    "base_subject": "Merge pull request #2385 from tangosdev/docs/stage3b-prose-guard",
+    "base_subject": "Merge pull request #2385 from original-decomp/docs/stage3b-prose-guard",
     "verified_after": "git merge-base HEAD origin/main == a81adfa3702637cf566bcc97167786387eb582e6 == HEAD, and `git log --oneline HEAD..origin/main` returned 0 lines. Checked AFTER the derivations below, not before, because sibling worktrees share one ref store.",
     "which_facts_can_rot": "Everything under rom_derived_facts is cut from extracted/ and merging cannot change it. The tree_derived section is re-derived at this base and WILL rot: re-check it before writing."
   },

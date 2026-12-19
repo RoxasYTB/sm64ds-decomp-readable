@@ -1,7 +1,7 @@
 #include "Ov007Spring.h"
 #include "math/CalcLib.h"
+#include "dsmt/picker.h"
 
-extern "C" {
 void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to) {
     link->from = from;
     link->to = to;
@@ -11,5 +11,4 @@ void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to) {
         return;
     VEC_Subtract(link->from->target, link->to->target, &link->dir);
     link->length = VEC_Mag(&link->dir);
-}
 }

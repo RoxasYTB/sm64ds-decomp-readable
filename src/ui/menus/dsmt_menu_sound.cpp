@@ -6,6 +6,7 @@
 #include "Ov007MenuMem.h"
 #include "menu_sound_ids.h"
 #include "sound_data.h"
+#include "dsmt/menu_sound.h"
 
 #define MENU_SOUND_ALL_TRACKS     0xf
 #define MENU_SOUND_MAX_VOLUME     0x7f
@@ -26,14 +27,6 @@
 #define MODLOOP_SPEED_RANGE       0x23
 #define MODLOOP_SPEED_MIN         5
 
-extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle *);
-extern "C" void NNS_SndHandleInit(NNSSndHandle *);
-extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *, int);
-extern "C" int NNS_SndArcPlayerStartSeqArc(void *, unsigned int, int);
-
-extern int gMenuSoundSeqIds[];
-extern char gMenuSoundHeapName[];
-extern char gMenuSoundRequestHeapName[];
 int gSpeedLoopLoudFrames;
 int gSpeedLoopQuietFrames;
 int gSpeedLoopUpdateCount;
@@ -102,7 +95,7 @@ int *MenuSound_UpdateLoops(void) {
     return arr;
 }
 
-extern "C" int MenuSound_Play(int idx) {
+int MenuSound_Play(int idx) {
     return MenuSound_StartSeq(idx);
 }
 
@@ -223,7 +216,7 @@ void MenuSound_UpdateTempoLoop(int v) {
     NNS_SndPlayerSetTrackPitch(handle, MENU_SOUND_ALL_TRACKS, shift);
 }
 
-extern "C" void MenuSound_StopAll(int arg) {
+void MenuSound_StopAll(int arg) {
     int i;
     for (i = 0; i < MENU_SOUND_COUNT; i++) {
         if (gMenuSoundHandles[i].player != 0) {

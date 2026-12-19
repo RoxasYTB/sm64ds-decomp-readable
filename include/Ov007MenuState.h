@@ -10,6 +10,10 @@ typedef struct Ov007MenuState {
     s16 lastTickState;
     s16 previousState;
     u32 stateTicks;
+#ifdef __cplusplus
+    static Ov007MenuState *Create(int initialState);
+    void Init(int initialState);
+#endif
 } Ov007MenuState;
 
 #define STATE_TICKS_MAX 0xffffffffU

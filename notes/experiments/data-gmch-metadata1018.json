@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task": "data-gmch-metadata1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4066",
+  "issue": "#4066",
   "base_commit": "37112dfd8a6860fe5675506cc3021ab2e2863cef",
   "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -273,7 +273,7 @@
     {
       "disposition": "deferred",
       "id": "da1up-reconstruction-debt-disclosed",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2505",
+      "issue": "#2505",
       "kind": "reconstruction",
       "location": "src/actors/da1up_c.cpp",
       "owner": "fleet-0907-prod-oneup-0908",
@@ -451,7 +451,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -537,7 +537,7 @@
       "location": "src/game/actors/d_a_gmch.cpp inherited class/lifecycle representation",
       "summary": "Existing include-order, Fix12, raw state, model-cache and initializer constraints remain partial reconstruction.",
       "reason": "This slice preserves every prior definition and relocation. common.h first is load-bearing; Fix12 bridges, packed state/position views and local cache contracts remain. The local file-handle wrappers still expose their first packed word as s32 fileId; this slice does not recover its narrower ID/reference-count fields. EnterState1 still converts its void-return member pointer to int-return StatePmf; its historical signature is not recovered here. GmchDrawReg still supplies the one-slot constructor sentinel. No claim these are repaired or uniquely compiler-required by this metadata slice.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4066",
+      "issue": "#4066",
       "owner": "codex-gmch-metadata1018",
       "next_action": "Claim class and shared dependencies separately, recover the return/state/cache contracts and native vector lifecycle, then prove complete object and relocations before replacing retained representations."
     },
@@ -548,7 +548,7 @@
       "location": "ov081:0x021280d8..0x021280e8 and include/decl_common.h",
       "summary": "The16-byte animation pointer list remains ROM-owned.",
       "reason": "Consumers establish four entries and their handle destinations, but the existing shared void*[4] declaration needs an owned agreement change before introducing a typed const handle array. This group does not hide or override that declaration.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4066",
+      "issue": "#4066",
       "owner": "codex-gmch-metadata1018",
       "next_action": "Reserve the actual shared declaration and consumers, reconcile the pointer-list type and then claim its complete .rodata range."
     }

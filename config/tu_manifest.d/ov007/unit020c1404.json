@@ -26,7 +26,7 @@
   ],
   "functions": [
     {
-      "symbol": "Texture_BindPalette",
+      "symbol": "_ZN12Ov007Texture11BindPaletteEv",
       "address": "0x020c1404",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c1404.c",
@@ -47,14 +47,14 @@
       "ordinal": 2
     },
     {
-      "symbol": "_Z19Texture_LoadPaletteP12Ov007Texture",
+      "symbol": "_ZN12Ov007Texture11LoadPaletteEv",
       "address": "0x020c14d4",
       "size": "0x0000008c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c14b8.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_Z18Texture_LoadTexelsP12Ov007Texture",
+      "symbol": "_ZN12Ov007Texture10LoadTexelsEv",
       "address": "0x020c1560",
       "size": "0x0000008c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c14b8.cpp",
@@ -75,7 +75,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "_Z14Texture_Createiiiiit",
+      "symbol": "_ZN12Ov007Texture6CreateEiiiiit",
       "address": "0x020c162c",
       "size": "0x000000b0",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c15ec.c",

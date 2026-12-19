@@ -4,11 +4,11 @@ To decompile a Super Mario 64 DS (SM64DS) class C++ function using Ghidra 12.0.4
 
 1. **Set Up Ghidra**: Ensure you have Ghidra 12.0.4 installed on your system. You can download it from the official Ghidra GitHub repository.
 2. **Request access from the maintainers**: Due to security concerns, access for writing the project is restricted. Read-only is more easy to familiarize yourself with the code before making any changes. Just request Andrew (opie-x, one of our core maintainers) a role.
-3. **Navigate to the Function**: Once the connection to the server is complete, navigate to the function you want to decompile. You can do this by using the Symbol Tree or by searching for the function name if you have symbol information available. They're in the [config/tu_manifest.d](https://github.com/tangosdev/sm64ds-decomp/tree/main/config/tu_manifest.d) directory of the decompilation project. For example, if you want to decompile the `dCc_c::Process` function, you can find it in the [config/tu_manifest.d/arm9/dCc_c.json](https://github.com/tangosdev/sm64ds-decomp/blob/main/config/tu_manifest.d/arm9/dCc_c.json) file.
+3. **Navigate to the Function**: Once the connection to the server is complete, navigate to the function you want to decompile. You can do this by using the Symbol Tree or by searching for the function name if you have symbol information available. They're in the config/tu_manifest.d directory of the decompilation project. For example, if you want to decompile the `dCc_c::Process` function, you can find it in the config/tu_manifest.d/arm9/dCc_c.json file.
 4. **Decompile the Function**: Right-click on the function and select "Disassemble - Arm" to view the decompiled code in the listing and decompiler window.
 5. **Analyze and Refine**: Analyze the decompiled code and make any necessary adjustments or refinements to improve its readability and accuracy.
 
-Our example function `dCc_c::Process` is located in the directory `src\engine\collision\d_cc.cpp`, [https://github.com/tangosdev/sm64ds-decomp/blob/main/src/engine/collision/d_cc.cpp#L100](https://github.com/tangosdev/sm64ds-decomp/blob/main/src/engine/collision/d_cc.cpp#L100).
+Our example function `dCc_c::Process` is located in the directory `src\engine\collision\d_cc.cpp`, 
 
 ![src\engine\collision\d_cc.cpp](images/Decompiled-dCc_c-Process-in-IDE.png)
 

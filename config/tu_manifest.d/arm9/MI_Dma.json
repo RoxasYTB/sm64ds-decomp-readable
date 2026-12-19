@@ -1,8 +1,8 @@
 {
   "id": "arm9/MI_Dma",
   "module": "arm9",
-  "source": "src/engine/mi/MI_Dma.cpp",
-  "promoted_source": "src/engine/mi/MI_Dma.cpp",
+  "source": "src/engine/mi/MI_Dma.c",
+  "promoted_source": "src/engine/mi/MI_Dma.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

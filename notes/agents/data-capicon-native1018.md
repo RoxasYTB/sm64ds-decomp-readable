@@ -2,7 +2,7 @@
 
 This commit enrolls the unchanged class source's existing RTTI, type name and full vtable in the normal production link. It is a partial reconstruction, not a claim that every historical TU global is recovered.
 
-Task `data-capicon-native1018`, issue [4101](https://github.com/tangosdev/sm64ds-decomp/issues/4101), producer `codex-capicon-native1018`, branch `data/capicon-data1018`. Source/tested base is `53300e62058b1a3f18e0af75c3e0e1251106af69`; queue workflow is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. The queue records this commit's immutable SHA. Independent review and PR validation remain subsequent gates; no merge is authorized.
+Task `data-capicon-native1018`, issue 4101, producer `codex-capicon-native1018`, branch `data/capicon-data1018`. Source/tested base is `53300e62058b1a3f18e0af75c3e0e1251106af69`; queue workflow is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. The queue records this commit's immutable SHA. Independent review and PR validation remain subsequent gates; no merge is authorized.
 
 ## Scope and identities
 

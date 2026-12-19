@@ -166,4 +166,17 @@ typedef struct ManagerView {
     MtxFx43 *mDrawMatrix;
 } ManagerView;
 
+struct TrackingRecord;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void ParticleTrack_Clear(char *self);
+void Particle_UpdateTracking(void *sys, struct TrackingRecord *buf, int count, unsigned int mask, void *cb);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

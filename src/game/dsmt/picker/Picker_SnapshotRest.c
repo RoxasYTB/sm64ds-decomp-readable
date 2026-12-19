@@ -1,5 +1,6 @@
 #include "Ov007Picker.h"
 #include "nitro/mi/memory.h"
+#include "dsmt/picker.h"
 
 void Picker_SnapshotRest(Ov007Picker *picker) {
     int i;

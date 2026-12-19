@@ -1,7 +1,7 @@
 # Baby Penguin native metadata continuation
 
 This document describes this commit; the queue records its immutable SHA.
-Task `data-pgbby-metadata1017` continues [issue #4032](https://github.com/tangosdev/sm64ds-decomp/issues/4032) on PR #4038 head `356baca520c4fbe80b7f68055b3a463b7d7889ab`. Producer: `codex-pgbby-metadata1017`. Activated queue workflow: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Independent verification and publication are pending; no merge is authorized.
+Task `data-pgbby-metadata1017` continues issue #4032 on PR #4038 head `356baca520c4fbe80b7f68055b3a463b7d7889ab`. Producer: `codex-pgbby-metadata1017`. Activated queue workflow: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Independent verification and publication are pending; no merge is authorized.
 
 The existing typed factory now initializes `SpawnInfo<daPgBby_c> g_profile_PENGUIN_BABY` using the shared `SpawnInfo.h` declaration, without casts or shared-header changes. The compiler's existing class name, RTTI and complete vtable are admitted into the same genuine production TU. The existing 96-byte data range grows from `[0x021229f4,0x02122a54)` to `[0x021229f4,0x02122b0c)`: 184 additional bytes, comprising 183 metadata bytes and one alignment byte.
 

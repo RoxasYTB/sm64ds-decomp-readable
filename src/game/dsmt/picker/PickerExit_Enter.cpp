@@ -1,8 +1,8 @@
 #include "Ov007Transition.h"
-
-extern "C" void InputLock_Set(int i);
-extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern "C" void Menu_ReturnToTitle(void);
+#include "dsmt/input_lock.h"
+#include "dsmt/menu.h"
+#include "dsmt/picker.h"
+#include "dsmt/screen_fade.h"
 
 void PickerExit_Enter(void) {
     InputLock_Set(0);

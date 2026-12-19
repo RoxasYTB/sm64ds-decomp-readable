@@ -5,7 +5,7 @@
     .data       start:0x02112ea0 end:0x02114220 kind:data align:32
     .bss        start:0x02114220 end:0x02114360 kind:bss align:32
 
-src/game/stages/d_s_map_ov029.c:
+src/game/stages/d_s_map_ov029.cpp:
     complete
     .rodata start:0x0211299c end:0x02112b2c
     .data start:0x02112ea0 end:0x02113bdc

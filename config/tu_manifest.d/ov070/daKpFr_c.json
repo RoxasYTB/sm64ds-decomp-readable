@@ -561,24 +561,24 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@638",
+      "from": "@657",
       "to": "sInitChasePmf",
-      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant sInitChasePmf Re-keyed from @675 to @638 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant sInitChasePmf Re-keyed from @675 to @638 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @638 to @657 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@642",
+      "from": "@661",
       "to": "sInitEatenPmf",
-      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant sInitEatenPmf Re-keyed from @679 to @642 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant sInitEatenPmf Re-keyed from @679 to @642 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @642 to @661 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@640",
+      "from": "@659",
       "to": "sChasePmf",
-      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant sChasePmf Re-keyed from @677 to @640 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant sChasePmf Re-keyed from @677 to @640 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @640 to @659 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@644",
+      "from": "@663",
       "to": "sEatenPmf",
-      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant sEatenPmf Re-keyed from @681 to @644 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant sEatenPmf Re-keyed from @681 to @644 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @644 to @663 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

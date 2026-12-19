@@ -4,7 +4,7 @@
   "initial_input_commit": "32c71fc636ce4d11f8150e2af0b6498cb5bcecff",
   "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "task": "data-title-native1017",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+  "issue": "#4052",
   "completion": "partial; independent acceptance pending",
   "scope": {
     "module": "ov003",
@@ -3499,7 +3499,7 @@
       "location": "src/game/stages/d_s_title.cpp: func_ov003_020ad6ec",
       "summary": "Original free/member ownership of the scrolling helper remains unproven.",
       "reason": "Its unused receiver argument and calls from this class are retained exactly; naming and ownership recovery are separate from the data slice.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+      "issue": "#4052",
       "owner": "Future separately claimed Title reconstruction producer coordinated by campaign root"
     },
     {
@@ -3509,7 +3509,7 @@
       "location": "src/game/stages/d_s_title.cpp: OAM declaration and Render",
       "summary": "Legacy OAM call-site ABI passes a stack-slot pointer unlike the canonical no-argument method.",
       "reason": "Existing declaration/comment and generated call sequence are preserved; no shared-header contract is changed.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+      "issue": "#4052",
       "owner": "Future separately claimed Title reconstruction producer coordinated by campaign root"
     },
     {
@@ -3519,7 +3519,7 @@
       "location": "src/game/stages/d_s_title.cpp: GX namespace and G2 binding",
       "summary": "GX shadow declarations and the mangled G2 binding remain local reconstruction debt.",
       "reason": "Current shared decl_common.h declares a G2 variable and remains reserved by another task. This slice adds no replacement namespace or conflicting declaration.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+      "issue": "#4052",
       "owner": "Future separately claimed Title reconstruction producer coordinated by campaign root"
     },
     {
@@ -3529,7 +3529,7 @@
       "location": "src/game/stages/d_s_title.cpp: Render and InitResources",
       "summary": "Hardware, BG/OAM and global-buffer accesses still use inherited raw views.",
       "reason": "The data slice preserves all existing function bytes and canonical destinations; broader renderer reconstruction requires its own ownership/proof.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+      "issue": "#4052",
       "owner": "Future separately claimed Title reconstruction producer coordinated by campaign root"
     },
     {
@@ -3539,7 +3539,7 @@
       "location": "include/dScTitle_c.h: unk_050",
       "summary": "The observed repeat-delay counter retains its existing provisional field name.",
       "reason": "Header is unchanged and reserved for review as a dependency; no claim that all class fields are fully named.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+      "issue": "#4052",
       "owner": "Future separately claimed Title reconstruction producer coordinated by campaign root"
     },
     {
@@ -3549,7 +3549,7 @@
       "location": "src/game/stages/d_s_title.cpp: func_ov003_020adcbc",
       "summary": "The print helper retains a volatile signed-character read view over ordinary string-literal pointers.",
       "reason": "Private controlled probe removing only this read volatility emits316 bytes instead of retail320; the existing320-byte reader remains exact. Original source spelling and reason for volatility are unproven.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+      "issue": "#4052",
       "owner": "Future separately claimed Title reconstruction producer coordinated by campaign root"
     },
     {
@@ -5196,7 +5196,7 @@
   },
   "tooling_continuation": {
     "id": "title-raw-local-resolution-001",
-    "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4052",
+    "issue": "#4052",
     "owner": "Future separately claimed raw-data diagnostic tooling producer",
     "status": "open; separate tool change, not a source workaround",
     "scope": "Make optional raw-object diagnostics respect per-TU compiler-local identity without resolving @NNN against unrelated global symbols."

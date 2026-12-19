@@ -1,6 +1,6 @@
 # Source files that are named after a matched symbol but that no compiler in
 # reverify_corpus.ALL_VERSIONS will build. tools/chaos_db_ci.py does not count these
-# as matched (policy D: Tango's ruling on the 2026-08 enrollment audit, section 6;
+# as matched (policy D: the maintainer's ruling on the 2026-08 enrollment audit, section 6;
 # the report itself is retired; it is in git history).
 #
 # Modelled on config/layout-known-issues.txt and config/rombuild-exclude.txt: the debt

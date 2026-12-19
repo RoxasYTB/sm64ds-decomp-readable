@@ -8,11 +8,11 @@ This is a modern reconstruction assignment; the original TU boundary and
 original variable/method spellings remain unproven.
 
 Task: `data-hanachan-native1017`, producer `codex-hanachan-native1017`,
-[issue #4028](https://github.com/tangosdev/sm64ds-decomp/issues/4028).
+issue #4028.
 Base: `b7acba2fb5aed0e887869ba72ff60f7909afc2f6`, accepted Memory2
-[PR #4027](https://github.com/tangosdev/sm64ds-decomp/pull/4027), including
+PR #4027, including
 the long ELF-symbol-name support from
-[PR #4024](https://github.com/tangosdev/sm64ds-decomp/pull/4024).
+PR #4024.
 Independent root verification and publication follow this producer stage.
 No merge is authorized by this task.
 
@@ -83,7 +83,7 @@ evidence before publication. Independent verification remains required.
 ## Remaining work
 
 Completion is partial. Stable finding `hanachan-raw-layout-001` is deferred to
-[issue #4028](https://github.com/tangosdev/sm64ds-decomp/issues/4028), owner
+issue #4028, owner
 `codex-hanachan-native1017`: codegen-sensitive raw field/loop spellings, the private
 StartPathA scalar view, popup shadow records and manual factory/lifecycle remain.
 Old matching observations in source comments are inherited evidence, not new

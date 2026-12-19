@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and continuation
 
-- Issue: https://github.com/tangosdev/sm64ds-decomp/issues/2481; task `issue-2481-clock-source-review`, stage `fix`, role producer.
+- Issue: #2481; task `issue-2481-clock-source-review`, stage `fix`, role producer.
 - Session/harness: `codex-clock-humanizer-producer-20260908` / Codex; branch `cpp/humanizer-clock-0908`.
 - Accepted input and original source base: `eafba8f5188cc24bfa41da6236856fe883939df2`. This continues the already merged PR #2444 Clock class and intact TU.
 - Queue/workflow pin: `60c611a223cbbc6db0b1cc3883072f20f8fe9e88`, from the installed workflow checkout. Byte tools are pinned by the source input `eafba8f5188cc24bfa41da6236856fe883939df2`; `linkcheck.py` is unchanged between those pins, while `tubuild.py` and `rombuild.py` have advanced on main. Wired compiler canary: verified `2004/b56`.

@@ -1,6 +1,6 @@
 {
   "task": "data-sanbo-native1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4078",
+  "issue": "#4078",
   "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
   "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "scope": {
@@ -75,7 +75,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -165,7 +165,7 @@
     {
       "disposition": "deferred",
       "id": "typed_subobject_calls",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2558",
+      "issue": "#2558",
       "kind": "reconstruction",
       "location": "src/actors/daSanbo_c.cpp:234; src/actors/daSanbo_c.cpp:255; src/actors/daSanbo_c.cpp:306",
       "owner": "Humanizer/integrator support through @andrewboudreau",
@@ -266,7 +266,7 @@
       "summary": "Consistent int-return reconstructed handler contract; historical source signature is unproven.",
       "reason": "Eleven existing handlers return 1; the twelfth already leaves r0=1. int plus return 1 preserves every emitted function and dispatch discards the result. This does not uniquely recover the original source signature.",
       "owner": "Sanbo reconstruction continuation",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4078"
+      "issue": "#4078"
     },
     {
       "id": "sanbo-native-identities-001",
@@ -276,7 +276,7 @@
       "summary": "Address-based state identities and remaining class reconstruction are partial.",
       "reason": "The descriptor formats and exact destinations are proven; original identifiers and state semantic names are not. Existing model wrapper words, raw/Fix12 component bridges and unknown fields remain outside this data-only slice.",
       "owner": "Sanbo reconstruction continuation",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4078"
+      "issue": "#4078"
     },
     {
       "id": "sanbo-pr3937-evidence-001",

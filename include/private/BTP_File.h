@@ -36,4 +36,18 @@ typedef char BTPNameRecord_size_must_be_8[sizeof(BTPNameRecord) == 8 ? 1 : -1];
 typedef char BTPSeqRecord_size_must_be_0xc[sizeof(BTPSeqRecord) == 0xc ? 1 : -1];
 typedef char BTP_File_size_must_be_0x24[sizeof(BTP_File) == 0x24 ? 1 : -1];
 
+struct ModelComponents;
+struct BMD_File;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void BTP_ApplyFrame(struct ModelComponents *model, struct BTP_File *file, unsigned int frame);
+void BTP_BindToModel(struct BMD_File *model, BTP_File *file);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

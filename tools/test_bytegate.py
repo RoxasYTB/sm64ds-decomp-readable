@@ -476,7 +476,7 @@ DRAFT = "// NONMATCHING: scheduling wall.\nint f(void) { return 0; }\n"
 
 
 class HandAsmCounting(unittest.TestCase):
-    """Tango's ruling, 2026-09-09, through the real generator.
+    """the maintainer's ruling, 2026-09-09, through the real generator.
 
     Byte-exact hand-written assembly under the HAND-ASM PRIMITIVE banner counts as
     matched even when the file also carries the word NONMATCHING, and the assembly

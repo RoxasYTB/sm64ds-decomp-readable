@@ -1,11 +1,7 @@
 #include "types.h"
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
-
-extern "C" void Model_BuildMatrix(Ov007Model *model, void *other);
-extern void Model_StepAnims(Ov007Model *self);
-extern void Model_BlendPose(Ov007Model *self);
-void ModelComponents_UpdateWeightedMatrices(struct ModelComponents *model);
+#include "dsmt/g3d.h"
 
 void Model_Update(Ov007Model *self, void *other) {
     struct ModelComponents *model = self->model;
@@ -23,7 +19,7 @@ void Model_Update(Ov007Model *self, void *other) {
         }
     }
 
-    Model_BuildMatrix(self, other);
+    Model_BuildMatrix(self, static_cast<Matrix4x3 *>(other));
     if (self->animTick != 0) {
         Model_StepAnims(self);
         model->UpdateVertsUsingBones();

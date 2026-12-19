@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 #include "Ov007Camera.h"
-
-extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
+#include "dsmt/g3d.h"
+#include "dsmt/picker.h"
 
 void Picker_ResetPoints(Ov007Picker *picker) {
     int i;

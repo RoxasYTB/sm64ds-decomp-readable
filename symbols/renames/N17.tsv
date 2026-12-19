@@ -1,0 +1,494 @@
+module	addr	old	new	evidence
+move	-	src/AngleDiff.c	src/AngleDiff.cpp	
+move	-	src/ApproachAsymptotic.c	src/ApproachAsymptotic.cpp	
+move	-	src/ApproachAsymptoticMinStep.c	src/ApproachAsymptoticMinStep.cpp	
+move	-	src/data/arm9/DebugFontChars.c	src/data/arm9/DebugFontChars.cpp	
+move	-	src/data/arm9/EmbeddedParticleResource.c	src/data/arm9/EmbeddedParticleResource.cpp	
+move	-	src/data/arm9/VsMessages.c	src/data/arm9/VsMessages.cpp	
+move	-	src/data/arm9/VsMessagesFrench.c	src/data/arm9/VsMessagesFrench.cpp	
+move	-	src/DecIfAbove0_Byte.c	src/DecIfAbove0_Byte.cpp	
+move	-	src/DecIfAbove0_Short.c	src/DecIfAbove0_Short.cpp	
+move	-	src/Display_Upload.c	src/Display_Upload.cpp	
+move	-	src/engine/link/LinkSettings.c	src/engine/link/LinkSettings.cpp	
+move	-	src/FS_LoadOverlay.c	src/FS_LoadOverlay.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_CountStars.c	src/game/dsmt/file_select/FileSelect_CountStars.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_Enter.c	src/game/dsmt/file_select/FileSelect_Enter.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_OnLeaveFaded.c	src/game/dsmt/file_select/FileSelect_OnLeaveFaded.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_ResetSlotChoice.c	src/game/dsmt/file_select/FileSelect_ResetSlotChoice.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_ShowActionButtons.c	src/game/dsmt/file_select/FileSelect_ShowActionButtons.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_ShowFileSlots.c	src/game/dsmt/file_select/FileSelect_ShowFileSlots.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_Update.c	src/game/dsmt/file_select/FileSelect_Update.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_UpdateCopy.c	src/game/dsmt/file_select/FileSelect_UpdateCopy.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_UpdateErase.c	src/game/dsmt/file_select/FileSelect_UpdateErase.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_UpdateLeave.c	src/game/dsmt/file_select/FileSelect_UpdateLeave.cpp	
+move	-	src/game/dsmt/file_select/FileSelect_UpdateRecordBoard.c	src/game/dsmt/file_select/FileSelect_UpdateRecordBoard.cpp	
+move	-	src/game/dsmt/g2d/BgLayer_Reset.c	src/game/dsmt/g2d/BgLayer_Reset.cpp	
+move	-	src/game/dsmt/g2d/BgLayer_Scroll.c	src/game/dsmt/g2d/BgLayer_Scroll.cpp	
+move	-	src/game/dsmt/g2d/BgList_Append.c	src/game/dsmt/g2d/BgList_Append.cpp	
+move	-	src/game/dsmt/g2d/BgList_Apply.c	src/game/dsmt/g2d/BgList_Apply.cpp	
+move	-	src/game/dsmt/g2d/BgList_Clear.c	src/game/dsmt/g2d/BgList_Clear.cpp	
+move	-	src/game/dsmt/g2d/BgList_Create.c	src/game/dsmt/g2d/BgList_Create.cpp	
+move	-	src/game/dsmt/g2d/BgList_Free.c	src/game/dsmt/g2d/BgList_Free.cpp	
+move	-	src/game/dsmt/g2d/BinFile_Index.c	src/game/dsmt/g2d/BinFile_Index.cpp	
+move	-	src/game/dsmt/g2d/CellAnim_Alloc.c	src/game/dsmt/g2d/CellAnim_Alloc.cpp	
+move	-	src/game/dsmt/g2d/Cell_Free.c	src/game/dsmt/g2d/Cell_Free.cpp	
+move	-	src/game/dsmt/g2d/CharRecord_Create.c	src/game/dsmt/g2d/CharRecord_Create.cpp	
+move	-	src/game/dsmt/g2d/CharRecord_CreateFromFile.c	src/game/dsmt/g2d/CharRecord_CreateFromFile.cpp	
+move	-	src/game/dsmt/g2d/CharRecord_Free.c	src/game/dsmt/g2d/CharRecord_Free.cpp	
+move	-	src/game/dsmt/g2d/LayerSlot_Create.c	src/game/dsmt/g2d/LayerSlot_Create.cpp	
+move	-	src/game/dsmt/g2d/LayerSlot_Destroy.c	src/game/dsmt/g2d/LayerSlot_Destroy.cpp	
+move	-	src/game/dsmt/g2d/LayerSlot_UncoverSubScreen.c	src/game/dsmt/g2d/LayerSlot_UncoverSubScreen.cpp	
+move	-	src/game/dsmt/g2d/OamList_Append.c	src/game/dsmt/g2d/OamList_Append.cpp	
+move	-	src/game/dsmt/g2d/OamList_Clear.c	src/game/dsmt/g2d/OamList_Clear.cpp	
+move	-	src/game/dsmt/g2d/OamList_Draw.c	src/game/dsmt/g2d/OamList_Draw.cpp	
+move	-	src/game/dsmt/g2d/OamNode_AddChild.c	src/game/dsmt/g2d/OamNode_AddChild.cpp	
+move	-	src/game/dsmt/g2d/OamNode_Create.c	src/game/dsmt/g2d/OamNode_Create.cpp	
+move	-	src/game/dsmt/g2d/OamNode_Draw.c	src/game/dsmt/g2d/OamNode_Draw.cpp	
+move	-	src/game/dsmt/g2d/OamNode_Reset.c	src/game/dsmt/g2d/OamNode_Reset.cpp	
+move	-	src/game/dsmt/g2d/OamNode_StepAnim.c	src/game/dsmt/g2d/OamNode_StepAnim.cpp	
+move	-	src/game/dsmt/g2d/PaletteBuf_Blend.c	src/game/dsmt/g2d/PaletteBuf_Blend.cpp	
+move	-	src/game/dsmt/g2d/PaletteBuf_Create.c	src/game/dsmt/g2d/PaletteBuf_Create.cpp	
+move	-	src/game/dsmt/g2d/PaletteBuf_Free.c	src/game/dsmt/g2d/PaletteBuf_Free.cpp	
+move	-	src/game/dsmt/g2d/PaletteBuf_LoadToonTable.c	src/game/dsmt/g2d/PaletteBuf_LoadToonTable.cpp	
+move	-	src/game/dsmt/g2d/PaletteBuf_Reload.c	src/game/dsmt/g2d/PaletteBuf_Reload.cpp	
+move	-	src/game/dsmt/g2d/Palette_Create.c	src/game/dsmt/g2d/Palette_Create.cpp	
+move	-	src/game/dsmt/g2d/Palette_CreateFromFile.c	src/game/dsmt/g2d/Palette_CreateFromFile.cpp	
+move	-	src/game/dsmt/g2d/Palette_Free.c	src/game/dsmt/g2d/Palette_Free.cpp	
+move	-	src/game/dsmt/g2d/SpriteBank_Create.c	src/game/dsmt/g2d/SpriteBank_Create.cpp	
+move	-	src/game/dsmt/g2d/SpriteBank_CreateFromFile.c	src/game/dsmt/g2d/SpriteBank_CreateFromFile.cpp	
+move	-	src/game/dsmt/g2d/SpriteBank_Destroy.c	src/game/dsmt/g2d/SpriteBank_Destroy.cpp	
+move	-	src/game/dsmt/g2d/Sprite_Draw.c	src/game/dsmt/g2d/Sprite_Draw.cpp	
+move	-	src/game/dsmt/g2d/Sprite_DrawRelative.c	src/game/dsmt/g2d/Sprite_DrawRelative.cpp	
+move	-	src/game/dsmt/g2d/SpriteGroup_AddToList.c	src/game/dsmt/g2d/SpriteGroup_AddToList.cpp	
+move	-	src/game/dsmt/g2d/SpriteGroup_Create.c	src/game/dsmt/g2d/SpriteGroup_Create.cpp	
+move	-	src/game/dsmt/g2d/SpriteItem_Reset.c	src/game/dsmt/g2d/SpriteItem_Reset.cpp	
+move	-	src/game/dsmt/g2d/Sprite_LoadTransform.c	src/game/dsmt/g2d/Sprite_LoadTransform.cpp	
+move	-	src/game/dsmt/g2d/Sprite_SizeRelative.c	src/game/dsmt/g2d/Sprite_SizeRelative.cpp	
+move	-	src/game/dsmt/g2d/Texture_BindBmdRecord.c	src/game/dsmt/g2d/Texture_BindBmdRecord.cpp	
+move	-	src/game/dsmt/g3d/AnimPlayer_Reset.c	src/game/dsmt/g3d/AnimPlayer_Reset.cpp	
+move	-	src/game/dsmt/g3d/AnimPlayer_Start.c	src/game/dsmt/g3d/AnimPlayer_Start.cpp	
+move	-	src/game/dsmt/g3d/AnimPlayer_Update.c	src/game/dsmt/g3d/AnimPlayer_Update.cpp	
+move	-	src/game/dsmt/g3d/Camera_Create.c	src/game/dsmt/g3d/Camera_Create.cpp	
+move	-	src/game/dsmt/g3d/Camera_Destroy.c	src/game/dsmt/g3d/Camera_Destroy.cpp	
+move	-	src/game/dsmt/g3d/Camera_PlaceEyeOnOrbit.c	src/game/dsmt/g3d/Camera_PlaceEyeOnOrbit.cpp	
+move	-	src/game/dsmt/g3d/Camera_StepTweens.c	src/game/dsmt/g3d/Camera_StepTweens.cpp	
+move	-	src/game/dsmt/g3d/Light_Free.c	src/game/dsmt/g3d/Light_Free.cpp	
+move	-	src/game/dsmt/g3d/Light_Load.c	src/game/dsmt/g3d/Light_Load.cpp	
+move	-	src/game/dsmt/g3d/Light_UpdateDirection.c	src/game/dsmt/g3d/Light_UpdateDirection.cpp	
+move	-	src/game/dsmt/g3d/Mesh_Push.c	src/game/dsmt/g3d/Mesh_Push.cpp	
+move	-	src/game/dsmt/g3d/Mesh_StepSprings.c	src/game/dsmt/g3d/Mesh_StepSprings.cpp	
+move	-	src/game/dsmt/g3d/Mesh_UpdateNormals.c	src/game/dsmt/g3d/Mesh_UpdateNormals.cpp	
+move	-	src/game/dsmt/g3d/Model_BindBoneAnims.c	src/game/dsmt/g3d/Model_BindBoneAnims.cpp	
+move	-	src/game/dsmt/g3d/Model_BindTexPatternAnims.c	src/game/dsmt/g3d/Model_BindTexPatternAnims.cpp	
+move	-	src/game/dsmt/g3d/Model_BindTexSrtAnims.c	src/game/dsmt/g3d/Model_BindTexSrtAnims.cpp	
+move	-	src/game/dsmt/g3d/Model_BuildMatrix.c	src/game/dsmt/g3d/Model_BuildMatrix.cpp	
+move	-	src/game/dsmt/g3d/Model_Create.c	src/game/dsmt/g3d/Model_Create.cpp	
+move	-	src/game/dsmt/g3d/Model_ResetPlacement.c	src/game/dsmt/g3d/Model_ResetPlacement.cpp	
+move	-	src/game/dsmt/g3d/Model_SetLightMask.c	src/game/dsmt/g3d/Model_SetLightMask.cpp	
+move	-	src/game/dsmt/g3d/Model_StartBoneAnim.c	src/game/dsmt/g3d/Model_StartBoneAnim.cpp	
+move	-	src/game/dsmt/g3d/Model_StartTexPatternAnim.c	src/game/dsmt/g3d/Model_StartTexPatternAnim.cpp	
+move	-	src/game/dsmt/g3d/Model_StartTexSrtAnim.c	src/game/dsmt/g3d/Model_StartTexSrtAnim.cpp	
+move	-	src/game/dsmt/item/Item_Create.c	src/game/dsmt/item/Item_Create.cpp	
+move	-	src/game/dsmt/item/Item_Destroy.c	src/game/dsmt/item/Item_Destroy.cpp	
+move	-	src/game/dsmt/item/ItemNode_Create.c	src/game/dsmt/item/ItemNode_Create.cpp	
+move	-	src/game/dsmt/item/ItemNode_Destroy.c	src/game/dsmt/item/ItemNode_Destroy.cpp	
+move	-	src/game/dsmt/item/ItemNode_PickNextState.c	src/game/dsmt/item/ItemNode_PickNextState.cpp	
+move	-	src/game/dsmt/item/ItemNode_PlayModeAnim.c	src/game/dsmt/item/ItemNode_PlayModeAnim.cpp	
+move	-	src/game/dsmt/item/ItemNode_Update.c	src/game/dsmt/item/ItemNode_Update.cpp	
+move	-	src/game/dsmt/item/Item_ResetPosition.c	src/game/dsmt/item/Item_ResetPosition.cpp	
+move	-	src/game/dsmt/item/Item_SetSlidePosition.c	src/game/dsmt/item/Item_SetSlidePosition.cpp	
+move	-	src/game/dsmt/item/Item_UpdateState.c	src/game/dsmt/item/Item_UpdateState.cpp	
+move	-	src/game/dsmt/item/ItemView_Choose.c	src/game/dsmt/item/ItemView_Choose.cpp	
+move	-	src/game/dsmt/item/ItemView_PickItemState.c	src/game/dsmt/item/ItemView_PickItemState.cpp	
+move	-	src/game/dsmt/item/ItemView_PlayChooseSound.c	src/game/dsmt/item/ItemView_PlayChooseSound.cpp	
+move	-	src/game/dsmt/item/ItemView_RequestItemState.c	src/game/dsmt/item/ItemView_RequestItemState.cpp	
+move	-	src/game/dsmt/item/ItemView_UpdateFileSlot.c	src/game/dsmt/item/ItemView_UpdateFileSlot.cpp	
+move	-	src/game/dsmt/math/Tween_Create.c	src/game/dsmt/math/Tween_Create.cpp	
+move	-	src/game/dsmt/math/Tween_Free.c	src/game/dsmt/math/Tween_Free.cpp	
+move	-	src/game/dsmt/math/Tween_Reset.c	src/game/dsmt/math/Tween_Reset.cpp	
+move	-	src/game/dsmt/math/Tween_StepBlend.c	src/game/dsmt/math/Tween_StepBlend.cpp	
+move	-	src/game/dsmt/math/Tween_Update.c	src/game/dsmt/math/Tween_Update.cpp	
+move	-	src/game/dsmt/math/VecTween_Create.c	src/game/dsmt/math/VecTween_Create.cpp	
+move	-	src/game/dsmt/math/VecTween_Free.c	src/game/dsmt/math/VecTween_Free.cpp	
+move	-	src/game/dsmt/menu/Display_AllocBgLayers.c	src/game/dsmt/menu/Display_AllocBgLayers.cpp	
+move	-	src/game/dsmt/menu/Display_AllocCharsAndPalettes.c	src/game/dsmt/menu/Display_AllocCharsAndPalettes.cpp	
+move	-	src/game/dsmt/menu/Display_AllocSpriteBanks.c	src/game/dsmt/menu/Display_AllocSpriteBanks.cpp	
+move	-	src/game/dsmt/menu/Display_ApplyBgLists.c	src/game/dsmt/menu/Display_ApplyBgLists.cpp	
+move	-	src/game/dsmt/menu/Display_CopyOamBuffers.c	src/game/dsmt/menu/Display_CopyOamBuffers.cpp	
+move	-	src/game/dsmt/menu/Display_Create.c	src/game/dsmt/menu/Display_Create.cpp	
+move	-	src/game/dsmt/menu/Display_Destroy.c	src/game/dsmt/menu/Display_Destroy.cpp	
+move	-	src/game/dsmt/menu/Menu_Choose.c	src/game/dsmt/menu/Menu_Choose.cpp	
+move	-	src/game/dsmt/menu/Menu_IsFirstBootWithNoSave.c	src/game/dsmt/menu/Menu_IsFirstBootWithNoSave.cpp	
+move	-	src/game/dsmt/menu/Menu_OpenFileSelect.c	src/game/dsmt/menu/Menu_OpenFileSelect.cpp	
+move	-	src/game/dsmt/menu/Menu_ResetVisit.c	src/game/dsmt/menu/Menu_ResetVisit.cpp	
+move	-	src/game/dsmt/menu/Menu_ReturnToTitle.c	src/game/dsmt/menu/Menu_ReturnToTitle.cpp	
+move	-	src/game/dsmt/menu/Menu_ShowBgLayerSet.c	src/game/dsmt/menu/Menu_ShowBgLayerSet.cpp	
+move	-	src/game/dsmt/menu/MenuState_Free.c	src/game/dsmt/menu/MenuState_Free.cpp	
+move	-	src/game/dsmt/menu/Pad_Clear.c	src/game/dsmt/menu/Pad_Clear.cpp	
+move	-	src/game/dsmt/menu/Pad_ClearFrameCounts.c	src/game/dsmt/menu/Pad_ClearFrameCounts.cpp	
+move	-	src/game/dsmt/menu/PadHeapNameAndDataMagic.c	src/game/dsmt/menu/PadHeapNameAndDataMagic.cpp	
+move	-	src/game/dsmt/menu/Portrait_LoadNextDrawing.c	src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp	
+move	-	src/game/dsmt/menu/Settings_HighlightRow.c	src/game/dsmt/menu/Settings_HighlightRow.cpp	
+move	-	src/game/dsmt/menu/Settings_UpdateCursor.c	src/game/dsmt/menu/Settings_UpdateCursor.cpp	
+move	-	src/game/dsmt/menu/Work_CreateDisplay.c	src/game/dsmt/menu/Work_CreateDisplay.cpp	
+move	-	src/game/dsmt/menu/Work_CreateItemViews.c	src/game/dsmt/menu/Work_CreateItemViews.cpp	
+move	-	src/game/dsmt/menu/Work_CreatePalettes.c	src/game/dsmt/menu/Work_CreatePalettes.cpp	
+move	-	src/game/dsmt/menu/Work_CreateSystems.c	src/game/dsmt/menu/Work_CreateSystems.cpp	
+move	-	src/game/dsmt/menu/Work_CreateTextures.c	src/game/dsmt/menu/Work_CreateTextures.cpp	
+move	-	src/game/dsmt/menu/Work_DestroyDisplay.c	src/game/dsmt/menu/Work_DestroyDisplay.cpp	
+move	-	src/game/dsmt/picker/Follower_Clear.c	src/game/dsmt/picker/Follower_Clear.cpp	
+move	-	src/game/dsmt/picker/Follower_Create.c	src/game/dsmt/picker/Follower_Create.cpp	
+move	-	src/game/dsmt/picker/Follower_Free.c	src/game/dsmt/picker/Follower_Free.cpp	
+move	-	src/game/dsmt/picker/Follower_IntegrateXY.c	src/game/dsmt/picker/Follower_IntegrateXY.cpp	
+move	-	src/game/dsmt/picker/Follower_IntegrateXYZ.c	src/game/dsmt/picker/Follower_IntegrateXYZ.cpp	
+move	-	src/game/dsmt/picker/Follower_IntegrateZ.c	src/game/dsmt/picker/Follower_IntegrateZ.cpp	
+move	-	src/game/dsmt/picker/Grid_BindLinks.c	src/game/dsmt/picker/Grid_BindLinks.cpp	
+move	-	src/game/dsmt/picker/Grid_Clear.c	src/game/dsmt/picker/Grid_Clear.cpp	
+move	-	src/game/dsmt/picker/Grid_Create.c	src/game/dsmt/picker/Grid_Create.cpp	
+move	-	src/game/dsmt/picker/Grid_Destroy.c	src/game/dsmt/picker/Grid_Destroy.cpp	
+move	-	src/game/dsmt/picker/Grid_IntegrateZ.c	src/game/dsmt/picker/Grid_IntegrateZ.cpp	
+move	-	src/game/dsmt/picker/Grid_StepSprings.c	src/game/dsmt/picker/Grid_StepSprings.cpp	
+move	-	src/game/dsmt/picker/Link_Clear.c	src/game/dsmt/picker/Link_Clear.cpp	
+move	-	src/game/dsmt/picker/Link_SpringToLength.c	src/game/dsmt/picker/Link_SpringToLength.cpp	
+move	-	src/game/dsmt/picker/Link_SpringToOffset.c	src/game/dsmt/picker/Link_SpringToOffset.cpp	
+move	-	src/game/dsmt/picker/Link_SpringXY.c	src/game/dsmt/picker/Link_SpringXY.cpp	
+move	-	src/game/dsmt/picker/Link_SpringZ.c	src/game/dsmt/picker/Link_SpringZ.cpp	
+move	-	src/game/dsmt/picker/Picker_AppendPoint.c	src/game/dsmt/picker/Picker_AppendPoint.cpp	
+move	-	src/game/dsmt/picker/Picker_Clear.c	src/game/dsmt/picker/Picker_Clear.cpp	
+move	-	src/game/dsmt/picker/Picker_CommitStrokeAt.c	src/game/dsmt/picker/Picker_CommitStrokeAt.cpp	
+move	-	src/game/dsmt/picker/Picker_CommitStroke.c	src/game/dsmt/picker/Picker_CommitStroke.cpp	
+move	-	src/game/dsmt/picker/Picker_CountPoints.c	src/game/dsmt/picker/Picker_CountPoints.cpp	
+move	-	src/game/dsmt/picker/Picker_Create.c	src/game/dsmt/picker/Picker_Create.cpp	
+move	-	src/game/dsmt/picker/Picker_Destroy.c	src/game/dsmt/picker/Picker_Destroy.cpp	
+move	-	src/game/dsmt/picker/Picker_DrawAll.c	src/game/dsmt/picker/Picker_DrawAll.cpp	
+move	-	src/game/dsmt/picker/PickerDraw_Enter.c	src/game/dsmt/picker/PickerDraw_Enter.cpp	
+move	-	src/game/dsmt/picker/Picker_DrawHighlighted.c	src/game/dsmt/picker/Picker_DrawHighlighted.cpp	
+move	-	src/game/dsmt/picker/Picker_DrawToLimit.c	src/game/dsmt/picker/Picker_DrawToLimit.cpp	
+move	-	src/game/dsmt/picker/PickerDraw_Update.c	src/game/dsmt/picker/PickerDraw_Update.cpp	
+move	-	src/game/dsmt/picker/PickerEntry_Update.c	src/game/dsmt/picker/PickerEntry_Update.cpp	
+move	-	src/game/dsmt/picker/PickerExit_Update.c	src/game/dsmt/picker/PickerExit_Update.cpp	
+move	-	src/game/dsmt/picker/Picker_GetCenter.c	src/game/dsmt/picker/Picker_GetCenter.cpp	
+move	-	src/game/dsmt/picker/Picker_JitterLinks.c	src/game/dsmt/picker/Picker_JitterLinks.cpp	
+move	-	src/game/dsmt/picker/Picker_LoadDrawing.c	src/game/dsmt/picker/Picker_LoadDrawing.cpp	
+move	-	src/game/dsmt/picker/Picker_MeasureAllLinks.c	src/game/dsmt/picker/Picker_MeasureAllLinks.cpp	
+move	-	src/game/dsmt/picker/Picker_MeasureGroupLinks.c	src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp	
+move	-	src/game/dsmt/picker/Picker_MeasureRestLinks.c	src/game/dsmt/picker/Picker_MeasureRestLinks.cpp	
+move	-	src/game/dsmt/picker/Picker_PullToward.c	src/game/dsmt/picker/Picker_PullToward.cpp	
+move	-	src/game/dsmt/picker/Picker_RebuildLinks.c	src/game/dsmt/picker/Picker_RebuildLinks.cpp	
+move	-	src/game/dsmt/picker/Picker_ScaleLinkDirs.c	src/game/dsmt/picker/Picker_ScaleLinkDirs.cpp	
+move	-	src/game/dsmt/picker/PickerShow_Enter.c	src/game/dsmt/picker/PickerShow_Enter.cpp	
+move	-	src/game/dsmt/picker/Picker_SumProgress.c	src/game/dsmt/picker/Picker_SumProgress.cpp	
+move	-	src/game/dsmt/picker/Picker_TieGroupEnds.c	src/game/dsmt/picker/Picker_TieGroupEnds.cpp	
+move	-	src/game/dsmt/picker/Picker_TransformRest.c	src/game/dsmt/picker/Picker_TransformRest.cpp	
+move	-	src/game/dsmt/picker/PointList_BindLinks.c	src/game/dsmt/picker/PointList_BindLinks.cpp	
+move	-	src/game/dsmt/picker/PointList_Clear.c	src/game/dsmt/picker/PointList_Clear.cpp	
+move	-	src/game/dsmt/picker/PointList_Create.c	src/game/dsmt/picker/PointList_Create.cpp	
+move	-	src/game/dsmt/picker/PointList_Destroy.c	src/game/dsmt/picker/PointList_Destroy.cpp	
+move	-	src/game/dsmt/picker/PointList_Integrate.c	src/game/dsmt/picker/PointList_Integrate.cpp	
+move	-	src/game/dsmt/picker/PointList_RemeasureLinks.c	src/game/dsmt/picker/PointList_RemeasureLinks.cpp	
+move	-	src/game/dsmt/picker/PointList_SetRestFromPoints.c	src/game/dsmt/picker/PointList_SetRestFromPoints.cpp	
+move	-	src/game/dsmt/picker/PointList_StepSprings.c	src/game/dsmt/picker/PointList_StepSprings.cpp	
+move	-	src/game/dsmt/picker/StrokePath_AcceptsPoint.c	src/game/dsmt/picker/StrokePath_AcceptsPoint.cpp	
+move	-	src/game/dsmt/picker/StrokePath_AppendPoint.c	src/game/dsmt/picker/StrokePath_AppendPoint.cpp	
+move	-	src/game/dsmt/picker/StrokePath_Clear.c	src/game/dsmt/picker/StrokePath_Clear.cpp	
+move	-	src/game/dsmt/picker/StrokePath_CopyRange.c	src/game/dsmt/picker/StrokePath_CopyRange.cpp	
+move	-	src/game/dsmt/picker/StrokePath_Create.c	src/game/dsmt/picker/StrokePath_Create.cpp	
+move	-	src/game/dsmt/picker/StrokePath_CreateFromBytes.c	src/game/dsmt/picker/StrokePath_CreateFromBytes.cpp	
+move	-	src/game/dsmt/picker/StrokePath_Destroy.c	src/game/dsmt/picker/StrokePath_Destroy.cpp	
+move	-	src/game/dsmt/picker/StrokePath_GetLength.c	src/game/dsmt/picker/StrokePath_GetLength.cpp	
+move	-	src/game/dsmt/picker/StrokePath_Init.c	src/game/dsmt/picker/StrokePath_Init.cpp	
+move	-	src/game/dsmt/picker/StrokePath_UpdateExtrema.c	src/game/dsmt/picker/StrokePath_UpdateExtrema.cpp	
+move	-	src/game/dsmt/picker/StrokePath_UpdateSegment.c	src/game/dsmt/picker/StrokePath_UpdateSegment.cpp	
+move	-	src/game/dsmt/picker/StrokePath_UpdateSegments.c	src/game/dsmt/picker/StrokePath_UpdateSegments.cpp	
+move	-	src/game/dsmt/title/Title_DrawScreenSprites.c	src/game/dsmt/title/Title_DrawScreenSprites.cpp	
+move	-	src/game/dsmt/title/Title_GetZoomTarget.c	src/game/dsmt/title/Title_GetZoomTarget.cpp	
+move	-	src/game/dsmt/title/Title_HoldAnims.c	src/game/dsmt/title/Title_HoldAnims.cpp	
+move	-	src/game/dsmt/title/Title_OnFadedIn.c	src/game/dsmt/title/Title_OnFadedIn.cpp	
+move	-	src/game/dsmt/title/Title_OnLeaveFaded.c	src/game/dsmt/title/Title_OnLeaveFaded.cpp	
+move	-	src/game/dsmt/title/Title_ResetPanels.c	src/game/dsmt/title/Title_ResetPanels.cpp	
+move	-	src/game/dsmt/title/TitleRestart_Enter.c	src/game/dsmt/title/TitleRestart_Enter.cpp	
+move	-	src/game/dsmt/title/TitleRestart_Update.c	src/game/dsmt/title/TitleRestart_Update.cpp	
+move	-	src/game/dsmt/title/Title_Update.c	src/game/dsmt/title/Title_Update.cpp	
+move	-	src/game/dsmt/title/Title_UpdateDialog.c	src/game/dsmt/title/Title_UpdateDialog.cpp	
+move	-	src/game/dsmt/title/Title_UpdateGrowthEase.c	src/game/dsmt/title/Title_UpdateGrowthEase.cpp	
+move	-	src/game/dsmt/title/Title_UpdateLeave.c	src/game/dsmt/title/Title_UpdateLeave.cpp	
+move	-	src/game/dsmt/title/Title_UpdateReturn.c	src/game/dsmt/title/Title_UpdateReturn.cpp	
+move	-	src/game/dsmt/title/Title_UpdateSettings.c	src/game/dsmt/title/Title_UpdateSettings.cpp	
+move	-	src/game/dsmt/title/Title_UpdateShortOpening.c	src/game/dsmt/title/Title_UpdateShortOpening.cpp	
+move	-	src/game/dsmt/title/Title_UpdateWait.c	src/game/dsmt/title/Title_UpdateWait.cpp	
+move	-	src/game/stages/d_s_map_ov008.c	src/game/stages/d_s_map_ov008.cpp	
+move	-	src/game/stages/d_s_map_ov009.c	src/game/stages/d_s_map_ov009.cpp	
+move	-	src/game/stages/d_s_map_ov010.c	src/game/stages/d_s_map_ov010.cpp	
+move	-	src/game/stages/d_s_map_ov011.c	src/game/stages/d_s_map_ov011.cpp	
+move	-	src/game/stages/d_s_map_ov012.c	src/game/stages/d_s_map_ov012.cpp	
+move	-	src/game/stages/d_s_map_ov013.c	src/game/stages/d_s_map_ov013.cpp	
+move	-	src/game/stages/d_s_map_ov014.c	src/game/stages/d_s_map_ov014.cpp	
+move	-	src/game/stages/d_s_map_ov015.c	src/game/stages/d_s_map_ov015.cpp	
+move	-	src/game/stages/d_s_map_ov016.c	src/game/stages/d_s_map_ov016.cpp	
+move	-	src/game/stages/d_s_map_ov017.c	src/game/stages/d_s_map_ov017.cpp	
+move	-	src/game/stages/d_s_map_ov018.c	src/game/stages/d_s_map_ov018.cpp	
+move	-	src/game/stages/d_s_map_ov019.c	src/game/stages/d_s_map_ov019.cpp	
+move	-	src/game/stages/d_s_map_ov020.c	src/game/stages/d_s_map_ov020.cpp	
+move	-	src/game/stages/d_s_map_ov021.c	src/game/stages/d_s_map_ov021.cpp	
+move	-	src/game/stages/d_s_map_ov022.c	src/game/stages/d_s_map_ov022.cpp	
+move	-	src/game/stages/d_s_map_ov023.c	src/game/stages/d_s_map_ov023.cpp	
+move	-	src/game/stages/d_s_map_ov024.c	src/game/stages/d_s_map_ov024.cpp	
+move	-	src/game/stages/d_s_map_ov025.c	src/game/stages/d_s_map_ov025.cpp	
+move	-	src/game/stages/d_s_map_ov026.c	src/game/stages/d_s_map_ov026.cpp	
+move	-	src/game/stages/d_s_map_ov027.c	src/game/stages/d_s_map_ov027.cpp	
+move	-	src/game/stages/d_s_map_ov028.c	src/game/stages/d_s_map_ov028.cpp	
+move	-	src/game/stages/d_s_map_ov029.c	src/game/stages/d_s_map_ov029.cpp	
+move	-	src/game/stages/d_s_map_ov030.c	src/game/stages/d_s_map_ov030.cpp	
+move	-	src/game/stages/d_s_map_ov031.c	src/game/stages/d_s_map_ov031.cpp	
+move	-	src/game/stages/d_s_map_ov032.c	src/game/stages/d_s_map_ov032.cpp	
+move	-	src/game/stages/d_s_map_ov033.c	src/game/stages/d_s_map_ov033.cpp	
+move	-	src/game/stages/d_s_map_ov034.c	src/game/stages/d_s_map_ov034.cpp	
+move	-	src/game/stages/d_s_map_ov035.c	src/game/stages/d_s_map_ov035.cpp	
+move	-	src/game/stages/d_s_map_ov036.c	src/game/stages/d_s_map_ov036.cpp	
+move	-	src/game/stages/d_s_map_ov037.c	src/game/stages/d_s_map_ov037.cpp	
+move	-	src/game/stages/d_s_map_ov038.c	src/game/stages/d_s_map_ov038.cpp	
+move	-	src/game/stages/d_s_map_ov039.c	src/game/stages/d_s_map_ov039.cpp	
+move	-	src/game/stages/d_s_map_ov040.c	src/game/stages/d_s_map_ov040.cpp	
+move	-	src/game/stages/d_s_map_ov041.c	src/game/stages/d_s_map_ov041.cpp	
+move	-	src/game/stages/d_s_map_ov042.c	src/game/stages/d_s_map_ov042.cpp	
+move	-	src/game/stages/d_s_map_ov043.c	src/game/stages/d_s_map_ov043.cpp	
+move	-	src/game/stages/d_s_map_ov044.c	src/game/stages/d_s_map_ov044.cpp	
+move	-	src/game/stages/d_s_map_ov045.c	src/game/stages/d_s_map_ov045.cpp	
+move	-	src/game/stages/d_s_map_ov046.c	src/game/stages/d_s_map_ov046.cpp	
+move	-	src/game/stages/d_s_map_ov047.c	src/game/stages/d_s_map_ov047.cpp	
+move	-	src/game/stages/d_s_map_ov048.c	src/game/stages/d_s_map_ov048.cpp	
+move	-	src/game/stages/d_s_map_ov049.c	src/game/stages/d_s_map_ov049.cpp	
+move	-	src/game/stages/d_s_map_ov050.c	src/game/stages/d_s_map_ov050.cpp	
+move	-	src/game/stages/d_s_map_ov051.c	src/game/stages/d_s_map_ov051.cpp	
+move	-	src/game/stages/d_s_map_ov052.c	src/game/stages/d_s_map_ov052.cpp	
+move	-	src/game/stages/d_s_map_ov053.c	src/game/stages/d_s_map_ov053.cpp	
+move	-	src/game/stages/d_s_map_ov054.c	src/game/stages/d_s_map_ov054.cpp	
+move	-	src/game/stages/d_s_map_ov055.c	src/game/stages/d_s_map_ov055.cpp	
+move	-	src/game/stages/d_s_map_ov056.c	src/game/stages/d_s_map_ov056.cpp	
+move	-	src/game/stages/d_s_map_ov057.c	src/game/stages/d_s_map_ov057.cpp	
+move	-	src/game/stages/d_s_map_ov058.c	src/game/stages/d_s_map_ov058.cpp	
+move	-	src/game/stages/d_s_map_ov059.c	src/game/stages/d_s_map_ov059.cpp	
+move	-	src/GetActorDebugName.c	src/GetActorDebugName.cpp	
+move	-	src/GetStageDebugName.c	src/GetStageDebugName.cpp	
+move	-	src/IDENTITY_MATRIX4X3.c	src/IDENTITY_MATRIX4X3.cpp	
+move	-	src/Matrix3x3_FromQuaternion.c	src/Matrix3x3_FromQuaternion.cpp	
+move	-	src/Matrix4x3_ApplyInPlaceToX.c	src/Matrix4x3_ApplyInPlaceToX.cpp	
+move	-	src/Matrix4x3_ApplyInPlaceToY.c	src/Matrix4x3_ApplyInPlaceToY.cpp	
+move	-	src/Matrix4x3_ApplyInPlaceToZ.c	src/Matrix4x3_ApplyInPlaceToZ.cpp	
+move	-	src/Matrix4x3_FromQuaternion.c	src/Matrix4x3_FromQuaternion.cpp	
+move	-	src/myFS_ReadFile.c	src/myFS_ReadFile.cpp	
+move	-	src/NormalizeVec3IfNonZero.c	src/NormalizeVec3IfNonZero.cpp	
+move	-	src/Pad_Update.c	src/Pad_Update.cpp	
+move	-	src/PutStartupNewlines.c	src/PutStartupNewlines.cpp	
+move	-	src/Quaternion_Multiply.c	src/Quaternion_Multiply.cpp	
+move	-	src/Quaternion_Normalize.c	src/Quaternion_Normalize.cpp	
+move	-	src/Quaternion_SLerp.c	src/Quaternion_SLerp.cpp	
+move	-	src/RandomIntInternal.c	src/RandomIntInternal.cpp	
+move	-	src/runtime/filesystem/InitializeAssetHandleTable.c	src/runtime/filesystem/InitializeAssetHandleTable.cpp	
+move	-	src/runtime/math/Matrix4x3.c	src/runtime/math/Matrix4x3.cpp	
+move	-	src/Sprite_SetAnimation.c	src/Sprite_SetAnimation.cpp	
+move	-	src/system/debug/DebugFontLoaded.c	src/system/debug/DebugFontLoaded.cpp	
+move	-	src/system/display/DisplayPowerOnStub.c	src/system/display/DisplayPowerOnStub.cpp	
+move	-	src/system/file/GetLZDecompressedSize.c	src/system/file/GetLZDecompressedSize.cpp	
+move	-	src/system/file/InitFileSystem.c	src/system/file/InitFileSystem.cpp	
+move	-	src/system/file/myFS_LoadOverlayImage.c	src/system/file/myFS_LoadOverlayImage.cpp	
+move	-	src/system/file/myFS_LoadOverlayInfo.c	src/system/file/myFS_LoadOverlayInfo.cpp	
+move	-	src/system/input/ClearPadData.c	src/system/input/ClearPadData.cpp	
+move	-	src/system/input/ClearTouchInfo.c	src/system/input/ClearTouchInfo.cpp	
+move	-	src/system/input/InitTouchPanel.c	src/system/input/InitTouchPanel.cpp	
+move	-	src/system/input/UpdatePadData.c	src/system/input/UpdatePadData.cpp	
+move	-	src/system/input/UpdateTouchInfo.c	src/system/input/UpdateTouchInfo.cpp	
+move	-	src/system/list/LinkedList_InsertAfter.c	src/system/list/LinkedList_InsertAfter.cpp	
+move	-	src/system/list/LinkedList_PushBack.c	src/system/list/LinkedList_PushBack.cpp	
+move	-	src/system/list/LinkedList_PushFront.c	src/system/list/LinkedList_PushFront.cpp	
+move	-	src/system/list/LinkedList_Remove.c	src/system/list/LinkedList_Remove.cpp	
+move	-	src/system/math/Matrix4x3_FromScaleRotationTranslation.c	src/system/math/Matrix4x3_FromScaleRotationTranslation.cpp	
+move	-	src/system/math/RandomState_Seed.c	src/system/math/RandomState_Seed.cpp	
+move	-	src/system/math/Vec3_DistanceSquared.c	src/system/math/Vec3_DistanceSquared.cpp	
+move	-	src/system/math/Vec3_NotEqual.c	src/system/math/Vec3_NotEqual.cpp	
+move	-	src/system/math/Vec3_Rotate.c	src/system/math/Vec3_Rotate.cpp	
+move	-	src/system/math/Vector3_EmptyConstructor.c	src/system/math/Vector3_EmptyConstructor.cpp	
+move	-	src/system/model/BMA_ApplyFrame.c	src/system/model/BMA_ApplyFrame.cpp	
+move	-	src/system/model/BMA_BindToModel.c	src/system/model/BMA_BindToModel.cpp	
+move	-	src/system/model/BTA_BindToModel.c	src/system/model/BTA_BindToModel.cpp	
+move	-	src/system/model/BTP_ApplyFrame.c	src/system/model/BTP_ApplyFrame.cpp	
+move	-	src/system/model/BTP_BindToModel.c	src/system/model/BTP_BindToModel.cpp	
+move	-	src/system/model/Matrix4x3_AddScaledProduct.c	src/system/model/Matrix4x3_AddScaledProduct.cpp	
+move	-	src/system/model/ModelFile_GetKeptSize.c	src/system/model/ModelFile_GetKeptSize.cpp	
+move	-	src/system/oam/OamAnimation_SetFrame.c	src/system/oam/OamAnimation_SetFrame.cpp	
+move	-	src/system/oam/OamAnimation_Update.c	src/system/oam/OamAnimation_Update.cpp	
+move	-	src/system/overlay/SceneOverlayHooks.c	src/system/overlay/SceneOverlayHooks.cpp	
+move	-	src/system/timer/ResetGlobalTimers.c	src/system/timer/ResetGlobalTimers.cpp	
+move	-	src/system/watchdog/Alarm_Cancel.c	src/system/watchdog/Alarm_Cancel.cpp	
+move	-	src/system/watchdog/Alarm_Construct.c	src/system/watchdog/Alarm_Construct.cpp	
+move	-	src/system/watchdog/Alarm_Create.c	src/system/watchdog/Alarm_Create.cpp	
+move	-	src/system/watchdog/Alarm_Destruct.c	src/system/watchdog/Alarm_Destruct.cpp	
+move	-	src/system/watchdog/SetAlarmIfAvailable.c	src/system/watchdog/SetAlarmIfAvailable.cpp	
+move	-	src/system/watchdog/Watchdog_ResetBase.c	src/system/watchdog/Watchdog_ResetBase.cpp	
+move	-	src/system/watchdog/Watchdog_Suspend.c	src/system/watchdog/Watchdog_Suspend.cpp	
+move	-	src/TurnBacklightOff.c	src/TurnBacklightOff.cpp	
+move	-	src/TurnBacklightOn.c	src/TurnBacklightOn.cpp	
+move	-	src/ui/menus/dsmt_transition.c	src/ui/menus/dsmt_transition.cpp	
+move	-	src/Vec3_Asr.c	src/Vec3_Asr.cpp	
+move	-	src/Vec3_AsrInPlace.c	src/Vec3_AsrInPlace.cpp	
+move	-	src/Vec3_Equal.c	src/Vec3_Equal.cpp	
+move	-	src/Vec3_Lsl.c	src/Vec3_Lsl.cpp	
+move	-	src/Vec3_LslInPlace.c	src/Vec3_LslInPlace.cpp	
+move	-	src/Vec3_MulScalar.c	src/Vec3_MulScalar.cpp	
+move	-	src/Vec3_MulScalarInPlace.c	src/Vec3_MulScalarInPlace.cpp	
+move	-	src/Vec3_RotateYAndTranslate.c	src/Vec3_RotateYAndTranslate.cpp	
+move	-	src/Vec3_Sub.c	src/Vec3_Sub.cpp	
+move	-	src/Work_Create.c	src/Work_Create.cpp	
+move	-	src/engine/gx/GX_Init.cpp	src/engine/gx/GX_Init.c	
+move	-	src/engine/gx/GX_VramCnt.cpp	src/engine/gx/GX_VramCnt.c	
+move	-	src/engine/gx/G3i.cpp	src/engine/gx/G3i.c	
+move	-	src/engine/gx/GXS.cpp	src/engine/gx/GXS.c	
+move	-	src/engine/gx/GX.cpp	src/engine/gx/GX.c	
+move	-	src/engine/os/OS_IrqTable.cpp	src/engine/os/OS_IrqTable.c	
+move	-	src/engine/os/OS_Interrupt.cpp	src/engine/os/OS_Interrupt.c	
+move	-	src/engine/os/OS_SpinLock.cpp	src/engine/os/OS_SpinLock.c	
+move	-	src/engine/os/OS_Thread.cpp	src/engine/os/OS_Thread.c	
+move	-	src/engine/os/OS_Emulator.cpp	src/engine/os/OS_Emulator.c	
+move	-	src/engine/os/OS_Message.cpp	src/engine/os/OS_Message.c	
+move	-	src/engine/os/OS_Mutex.cpp	src/engine/os/OS_Mutex.c	
+move	-	src/engine/cp15/CP15.cpp	src/engine/cp15/CP15.c	
+move	-	src/OS_Init.cpp	src/OS_Init.c	
+move	-	src/engine/os/OS_Arena.cpp	src/engine/os/OS_Arena.c	
+move	-	src/engine/os/OS_Alloc.cpp	src/engine/os/OS_Alloc.c	
+move	-	src/engine/cp15/CP15_TCM.cpp	src/engine/cp15/CP15_TCM.c	
+move	-	src/engine/cp15/CP15_ProtectionUnit.cpp	src/engine/cp15/CP15_ProtectionUnit.c	
+move	-	src/engine/cp15/OS_SetProtectionRegion1.cpp	src/engine/cp15/OS_SetProtectionRegion1.c	
+move	-	src/engine/os/OS_Exception.cpp	src/engine/os/OS_Exception.c	
+move	-	src/engine/os/OS_Tick.cpp	src/engine/os/OS_Tick.c	
+move	-	src/engine/os/OS_Alarm.cpp	src/engine/os/OS_Alarm.c	
+move	-	src/OS_InitVAlarm.cpp	src/OS_InitVAlarm.c	
+move	-	src/IRQ3.cpp	src/IRQ3.c	
+move	-	src/engine/mi/MI_Dma.cpp	src/engine/mi/MI_Dma.c	
+move	-	src/engine/mi/MI_DmaGXCommand.cpp	src/engine/mi/MI_DmaGXCommand.c	
+move	-	src/engine/snd/SND_Work.cpp	src/engine/snd/SND_Work.c	
+move	-	src/engine/fs/FS_Command.cpp	src/engine/fs/FS_Command.c	
+move	-	src/engine/fs/FS_Rom.cpp	src/engine/fs/FS_Rom.c	
+move	-	src/engine/card/CARD_Common.cpp	src/engine/card/CARD_Common.c	
+move	-	src/engine/ctrdg/CTRDG_Common.cpp	src/engine/ctrdg/CTRDG_Common.c	
+move	-	src/engine/ctrdg/CTRDG_Proc.cpp	src/engine/ctrdg/CTRDG_Proc.c	
+move	-	src/system/cpu/DisableFiqGetPrevious.cpp	src/system/cpu/DisableFiqGetPrevious.c	
+move	-	src/system/cpu/DisableIrqGetPrevious.cpp	src/system/cpu/DisableIrqGetPrevious.c	
+move	-	src/cstd6.cpp	src/cstd6.c	
+move	-	src/IRQHandler.cpp	src/IRQHandler.c	
+move	-	src/MIi_DmaSetParams_wait.cpp	src/MIi_DmaSetParams_wait.c	
+ov007	0x020add3c	ItemNode_Update	_ZN13Ov007ItemNode6UpdateEv	C++ member Ov007ItemNode::Update
+ov007	0x020ade14	ItemNode_Destroy	_ZN13Ov007ItemNode7DestroyEv	C++ member Ov007ItemNode::Destroy
+ov007	0x020ade58	ItemNode_Create	_ZN13Ov007ItemNode6CreateEi	C++ member Ov007ItemNode::Create
+ov007	0x020ae070	ItemNode_PlayModeAnim	_ZN13Ov007ItemNode12PlayModeAnimEv	C++ member Ov007ItemNode::PlayModeAnim
+ov007	0x020ae2d0	ItemNode_UpdateIdleEffects	_ZN13Ov007ItemNode17UpdateIdleEffectsEv	C++ member Ov007ItemNode::UpdateIdleEffects
+ov007	0x020ae454	ItemNode_UpdateWiggle	_ZN13Ov007ItemNode12UpdateWiggleEv	C++ member Ov007ItemNode::UpdateWiggle
+ov007	0x020ae558	ItemNode_PickNextState	_ZN13Ov007ItemNode13PickNextStateEv	C++ member Ov007ItemNode::PickNextState
+ov007	0x020ae810	Item_ResetPosition	_ZN9Ov007Item13ResetPositionEv	C++ member Ov007Item::ResetPosition
+ov007	0x020ae834	Item_UpdateState	_ZN9Ov007Item11UpdateStateEv	C++ member Ov007Item::UpdateState
+ov007	0x020aea4c	Item_Destroy	_ZN9Ov007Item7DestroyEv	C++ member Ov007Item::Destroy
+ov007	0x020aea6c	Item_Create	_ZN9Ov007Item6CreateEiP15Ov007ItemLayoutP11Ov007HitBox	C++ member Ov007Item::Create
+ov007	0x020aeaec	Item_GetStateProgress	_ZN9Ov007Item16GetStateProgressEiii	C++ member Ov007Item::GetStateProgress
+ov007	0x020aeb34	Item_SetSlidePosition	_ZN9Ov007Item16SetSlidePositionEi	C++ member Ov007Item::SetSlidePosition
+move	-	src/_ZN9dCamera_c20LookTargetState_MainEv.cpp	src/engine/view/d_camera_look_target_main.cpp	
+move	-	src/_ZN9dCamera_c24GoBehindPlayerState_InitEv.cpp	src/engine/view/d_camera_go_behind_player_init.cpp	
+move	-	src/_ZN9dCamera_c24GoBehindPlayerState_MainEv.cpp	src/engine/view/d_camera_go_behind_player_main.cpp	
+move	-	src/_ZN9dCamera_c24GrabBowserTailState_InitEv.cpp	src/engine/view/d_camera_grab_bowser_tail_init.cpp	
+move	-	src/_ZN9dCamera_c24GrabBowserTailState_MainEv.cpp	src/engine/view/d_camera_grab_bowser_tail_main.cpp	
+ov007	0x020ad660	_Z16LayerSlot_UpdateP14Ov007LayerSlot	_ZN14Ov007LayerSlot6UpdateEv	C++ member Ov007LayerSlot::Update
+ov007	0x020adbc8	LayerSlot_Destroy	_ZN14Ov007LayerSlot7DestroyEv	C++ member Ov007LayerSlot::Destroy
+ov007	0x020adc08	LayerSlot_Create	_ZN14Ov007LayerSlot6CreateEiP12Ov007BgLayer	C++ member Ov007LayerSlot::Create
+ov007	0x020b22e0	Texture_BindBmdRecord	_ZN12Ov007Texture13BindBmdRecordEP8BMD_Filei	C++ member Ov007Texture::BindBmdRecord
+ov007	0x020b2308	Texture_CreateFromBmd	_ZN12Ov007Texture13CreateFromBmdEP8BMD_Filei	C++ member Ov007Texture::CreateFromBmd
+ov007	0x020b413c	_Z19ItemView_DrawNumberP13Ov007ItemViewi	_ZN13Ov007ItemView10DrawNumberEi	C++ member Ov007ItemView::DrawNumber
+ov007	0x020b4464	_Z13ItemView_DrawP13Ov007ItemViewP11Ov007Camera	_ZN13Ov007ItemView4DrawEP11Ov007Camera	C++ member Ov007ItemView::Draw
+ov007	0x020b44ec	_Z15ItemView_UpdateP13Ov007ItemView	_ZN13Ov007ItemView6UpdateEv	C++ member Ov007ItemView::Update
+ov007	0x020b45b0	_Z18ItemView_TryChooseP13Ov007ItemView	_ZN13Ov007ItemView9TryChooseEv	C++ member Ov007ItemView::TryChoose
+ov007	0x020b4b5c	ItemView_ResetSprite	_ZN13Ov007ItemView11ResetSpriteEP11Ov007Camera	C++ member Ov007ItemView::ResetSprite
+ov007	0x020b4bd4	ItemView_Destroy	_ZN13Ov007ItemView7DestroyEv	C++ member Ov007ItemView::Destroy
+ov007	0x020b4c04	ItemView_Create	_ZN13Ov007ItemView6CreateEi	C++ member Ov007ItemView::Create
+ov007	0x020b5068	_Z19ItemView_UpdateIdleP13Ov007ItemView	_ZN13Ov007ItemView10UpdateIdleEv	C++ member Ov007ItemView::UpdateIdle
+ov007	0x020b50e8	_Z21ItemView_UpdateChosenP13Ov007ItemView	_ZN13Ov007ItemView12UpdateChosenEv	C++ member Ov007ItemView::UpdateChosen
+ov007	0x020b58e4	ItemView_PickItemState	_ZN13Ov007ItemView13PickItemStateEv	C++ member Ov007ItemView::PickItemState
+ov007	0x020b5bf0	_Z19ItemView_UpdateLookP13Ov007ItemView	_ZN13Ov007ItemView10UpdateLookEv	C++ member Ov007ItemView::UpdateLook
+ov007	0x020b5f64	ItemView_UpdateFileSlot	_ZN13Ov007ItemView14UpdateFileSlotEv	C++ member Ov007ItemView::UpdateFileSlot
+ov007	0x020b63e4	ItemView_Choose	_ZN13Ov007ItemView6ChooseEv	C++ member Ov007ItemView::Choose
+ov007	0x020b72d8	Display_AllocBgLayers	_ZN12Ov007Display13AllocBgLayersEi	C++ member Ov007Display::AllocBgLayers
+ov007	0x020b72fc	Display_AllocSpriteBanks	_ZN12Ov007Display16AllocSpriteBanksEi	C++ member Ov007Display::AllocSpriteBanks
+ov007	0x020b7320	Display_AllocCharsAndPalettes	_ZN12Ov007Display21AllocCharsAndPalettesEii	C++ member Ov007Display::AllocCharsAndPalettes
+ov007	0x020b7364	Display_ApplyBgLists	_ZN12Ov007Display12ApplyBgListsEv	C++ member Ov007Display::ApplyBgLists
+ov007	0x020b7384	Display_CopyOamBuffers	_ZN12Ov007Display14CopyOamBuffersEv	C++ member Ov007Display::CopyOamBuffers
+ov007	0x020b73b4	Display_Destroy	_ZN12Ov007Display7DestroyEv	C++ member Ov007Display::Destroy
+ov007	0x020b7594	Display_Create	_ZN12Ov007Display6CreateEii	C++ member Ov007Display::Create
+ov007	0x020c0384	BgList_Append	_ZN11Ov007BgList6AppendEP12Ov007BgLayer	C++ member Ov007BgList::Append
+ov007	0x020c03b0	BgList_Apply	_ZN11Ov007BgList5ApplyEv	C++ member Ov007BgList::Apply
+ov007	0x020c05e4	BgList_Clear	_ZN11Ov007BgList5ClearEv	C++ member Ov007BgList::Clear
+ov007	0x020c0604	BgList_Create	_ZN11Ov007BgList6CreateEii	C++ member Ov007BgList::Create
+ov007	0x020c0638	BgLayer_Scroll	_ZN12Ov007BgLayer6ScrollEiit	C++ member Ov007BgLayer::Scroll
+ov007	0x020c076c	BgLayer_Upload	_ZN12Ov007BgLayer6UploadEi	C++ member Ov007BgLayer::Upload
+ov007	0x020c0a44	BgLayer_Reset	_ZN12Ov007BgLayer5ResetEv	C++ member Ov007BgLayer::Reset
+ov007	0x020c0af4	OamList_Append	_ZN12Ov007OamList6AppendEP12Ov007OamNode	C++ member Ov007OamList::Append
+ov007	0x020c0d70	OamNode_StepAnim	_ZN12Ov007OamNode8StepAnimEP13Ov007CellAnim	C++ member Ov007OamNode::StepAnim
+ov007	0x020c1048	OamList_Clear	_ZN12Ov007OamList5ClearEv	C++ member Ov007OamList::Clear
+ov007	0x020c1068	OamList_Create	_ZN12Ov007OamList6CreateEv	C++ member Ov007OamList::Create
+ov007	0x020c10ec	OamNode_Reset	_ZN12Ov007OamNode5ResetEv	C++ member Ov007OamNode::Reset
+ov007	0x020c1180	OamNode_Destroy	_ZN12Ov007OamNode7DestroyEv	C++ member Ov007OamNode::Destroy
+ov007	0x020c11ac	OamNode_Create	_ZN12Ov007OamNode6CreateEi	C++ member Ov007OamNode::Create
+ov007	0x020c121c	SpriteBank_Destroy	_ZN15Ov007SpriteBank7DestroyEv	C++ member Ov007SpriteBank::Destroy
+ov007	0x020c12ac	SpriteBank_Create	_ZN15Ov007SpriteBank6CreateEii	C++ member Ov007SpriteBank::Create
+ov007	0x020c1384	CellAnim_Free	_ZN13Ov007CellAnim4FreeEv	C++ member Ov007CellAnim::Free
+ov007	0x020c13a4	CellAnim_Alloc	_ZN13Ov007CellAnim5AllocEitt	C++ member Ov007CellAnim::Alloc
+ov007	0x020c13f4	Cell_Free	_ZN9Ov007Cell4FreeEv	C++ member Ov007Cell::Free
+ov007	0x020c1404	Texture_BindPalette	_ZN12Ov007Texture11BindPaletteEv	C++ member Ov007Texture::BindPalette
+ov007	0x020c14d4	_Z19Texture_LoadPaletteP12Ov007Texture	_ZN12Ov007Texture11LoadPaletteEv	C++ member Ov007Texture::LoadPalette
+ov007	0x020c1560	_Z18Texture_LoadTexelsP12Ov007Texture	_ZN12Ov007Texture10LoadTexelsEv	C++ member Ov007Texture::LoadTexels
+ov007	0x020c162c	_Z14Texture_Createiiiiit	_ZN12Ov007Texture6CreateEiiiiit	C++ member Ov007Texture::Create
+ov007	0x020c2090	Pad_ClearFrameCounts	_ZN8Ov007Pad16ClearFrameCountsEv	C++ member Ov007Pad::ClearFrameCounts
+ov007	0x020c20b8	Pad_Update	_ZN8Ov007Pad6UpdateEPt	C++ member Ov007Pad::Update
+ov007	0x020c22a0	Pad_Clear	_ZN8Ov007Pad5ClearEv	C++ member Ov007Pad::Clear
+ov007	0x020c2304	Pad_Create	_ZN8Ov007Pad6CreateEv	C++ member Ov007Pad::Create
+ov007	0x020c32e8	_Z12Palette_LoadP12Ov007Paletteiji	_ZN12Ov007Palette4LoadEiji	C++ member Ov007Palette::Load
+ov007	0x020c3398	Palette_Create	_ZN12Ov007Palette6CreateEPKti	C++ member Ov007Palette::Create
+ov007	0x020c33d0	_Z15CharRecord_LoadP15Ov007CharRecordij	_ZN15Ov007CharRecord4LoadEij	C++ member Ov007CharRecord::Load
+ov007	0x020c3550	CharRecord_Create	_ZN15Ov007CharRecord6CreateEPKviii	C++ member Ov007CharRecord::Create
+ov007	0x020c3e7c	_Z19SpriteGroup_DestroyP16Ov007SpriteGroup	_ZN16Ov007SpriteGroup7DestroyEv	C++ member Ov007SpriteGroup::Destroy
+ov007	0x020c3ee8	SpriteGroup_AddToList	_ZN16Ov007SpriteGroup9AddToListEP12Ov007OamList	C++ member Ov007SpriteGroup::AddToList
+ov007	0x020c3f00	SpriteGroup_Create	_ZN16Ov007SpriteGroup6CreateEPii	C++ member Ov007SpriteGroup::Create
+ov007	0x020c3fe4	SpriteItem_CullOffscreen	_ZN15Ov007SpriteItem13CullOffscreenEv	C++ member Ov007SpriteItem::CullOffscreen
+ov007	0x020c4090	SpriteItem_Reset	_ZN15Ov007SpriteItem5ResetEv	C++ member Ov007SpriteItem::Reset
+ov007	0x020c40b4	_Z18SpriteItem_DestroyP15Ov007SpriteItem	_ZN15Ov007SpriteItem7DestroyEv	C++ member Ov007SpriteItem::Destroy
+ov007	0x020c40d4	SpriteItem_Create	_ZN15Ov007SpriteItem6CreateEi	C++ member Ov007SpriteItem::Create
+ov007	0x020c4128	Sprite_DrawRelative	_ZN11Ov007Sprite12DrawRelativeEPS_P11Ov007Camera	C++ member Ov007Sprite::DrawRelative
+ov007	0x020c41dc	Sprite_SizeRelative	_ZN11Ov007Sprite12SizeRelativeEPS_P11Ov007Camera	C++ member Ov007Sprite::SizeRelative
+ov007	0x020c421c	Sprite_Draw	_ZN11Ov007Sprite4DrawEv	C++ member Ov007Sprite::Draw
+ov007	0x020c42f8	Sprite_LoadTransform	_ZN11Ov007Sprite13LoadTransformEv	C++ member Ov007Sprite::LoadTransform
+ov007	0x020c4388	Sprite_PlaceInWorld	_ZN11Ov007Sprite12PlaceInWorldEP11Ov007Camera	C++ member Ov007Sprite::PlaceInWorld
+ov007	0x020c43bc	Sprite_SizeForCamera	_ZN11Ov007Sprite13SizeForCameraEP11Ov007Camera	C++ member Ov007Sprite::SizeForCamera
+ov007	0x020c44c4	_Z14Sprite_DestroyP11Ov007Sprite	_ZN11Ov007Sprite7DestroyEv	C++ member Ov007Sprite::Destroy
+ov007	0x020c4684	Sprite_DrawQuad	_ZN11Ov007Sprite8DrawQuadEtiiiPs	C++ member Ov007Sprite::DrawQuad
+ov007	0x020c8498	Transition_Update	_ZN15Ov007Transition6UpdateEv	C++ member Ov007Transition::Update
+ov007	0x020c8688	Transition_StartBackward	_ZN15Ov007Transition13StartBackwardEi	C++ member Ov007Transition::StartBackward
+ov007	0x020c86a8	Transition_StartForward	_ZN15Ov007Transition12StartForwardEi	C++ member Ov007Transition::StartForward
+ov007	0x020c86c4	Transition_Begin	_ZN15Ov007Transition5BeginEv	C++ member Ov007Transition::Begin
+ov007	0x020c8970	Transition_Stop	_ZN15Ov007Transition4StopEv	C++ member Ov007Transition::Stop
+ov007	0x020c897c	Transition_Finish	_ZN15Ov007Transition6FinishEv	C++ member Ov007Transition::Finish
+ov007	0x020c8ac0	Transition_Clear	_ZN15Ov007Transition5ClearEv	C++ member Ov007Transition::Clear
+ov007	0x020c8b10	Transition_Create	_ZN15Ov007Transition6CreateEv	C++ member Ov007Transition::Create
+ov007	0x020c8b34	Transition_ApplyBrightness	_ZN15Ov007Transition15ApplyBrightnessEi	C++ member Ov007Transition::ApplyBrightness
+ov007	0x020c8bc8	Transition_ApplyAlpha	_ZN15Ov007Transition10ApplyAlphaEi	C++ member Ov007Transition::ApplyAlpha
+ov007	0x020c8c88	Transition_ApplyMosaic	_ZN15Ov007Transition11ApplyMosaicEi	C++ member Ov007Transition::ApplyMosaic
+ov007	0x020c9110	AnimPlayer_Update	_ZN15Ov007AnimPlayer6UpdateEv	C++ member Ov007AnimPlayer::Update
+ov007	0x020c9214	AnimPlayer_Start	_ZN15Ov007AnimPlayer5StartEiiiii	C++ member Ov007AnimPlayer::Start
+ov007	0x020c9268	AnimPlayer_Reset	_ZN15Ov007AnimPlayer5ResetEv	C++ member Ov007AnimPlayer::Reset
+ov007	0x020c92ac	AnimPlayer_Create	_ZN15Ov007AnimPlayer6CreateEv	C++ member Ov007AnimPlayer::Create
+ov007	0x020c934c	_Z14MenuState_InitP14Ov007MenuStatei	_ZN14Ov007MenuState4InitEi	C++ member Ov007MenuState::Init
+ov007	0x020c9388	MenuState_Create	_ZN14Ov007MenuState6CreateEi	C++ member Ov007MenuState::Create
+ov007	0x020c93b4	PaletteBuf_LoadToonTable	_ZN15Ov007PaletteBuf13LoadToonTableEv	C++ member Ov007PaletteBuf::LoadToonTable
+ov007	0x020c940c	PaletteBuf_Reload	_ZN15Ov007PaletteBuf6ReloadEv	C++ member Ov007PaletteBuf::Reload
+ov007	0x020c946c	PaletteBuf_Create	_ZN15Ov007PaletteBuf6CreateEPKv	C++ member Ov007PaletteBuf::Create
+ov007	0x020c9688	SpriteBank_CreateFromFile	_ZN15Ov007SpriteBank14CreateFromFileEi	C++ member Ov007SpriteBank::CreateFromFile
+ov007	0x020c9988	Palette_CreateFromFile	_ZN12Ov007Palette14CreateFromFileEi	C++ member Ov007Palette::CreateFromFile
+ov007	0x020c99d8	CharRecord_CreateFromFile	_ZN15Ov007CharRecord14CreateFromFileEi	C++ member Ov007CharRecord::CreateFromFile
+ov007	0x020ca1d4	_Z15MeshWave_UpdateP13Ov007MeshWaveP9Ov007Mesh	_ZN13Ov007MeshWave6UpdateEP9Ov007Mesh	C++ member Ov007MeshWave::Update
+ov007	0x020ca26c	_Z16MeshWave_DestroyP13Ov007MeshWave	_ZN13Ov007MeshWave7DestroyEv	C++ member Ov007MeshWave::Destroy
+ov007	0x020ca2a8	_Z15MeshWave_CreateP19Ov007MeshWaveParams	_ZN13Ov007MeshWave6CreateEP19Ov007MeshWaveParams	C++ member Ov007MeshWave::Create
+ov007	0x020ca308	_Z13MeshWave_StepP13Ov007MeshWaveP9Ov007Meshi	_ZN13Ov007MeshWave4StepEP9Ov007Meshi	C++ member Ov007MeshWave::Step

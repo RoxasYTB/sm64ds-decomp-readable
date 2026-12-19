@@ -216,7 +216,7 @@ def counts_as_matched(text, path=None):
          only that somebody copied the disassembly. This is checked first so no
          later clause can excuse it.
       2. No draft banner -> counts. The ordinary case: real C with no NONMATCHING.
-      3. A draft banner AND a HAND-ASM PRIMITIVE banner -> counts (Tango's ruling,
+      3. A draft banner AND a HAND-ASM PRIMITIVE banner -> counts (the maintainer's ruling,
          2026-09-09). A hand-written assembly primitive has no original C to
          recover, so "NONMATCHING" on it never meant "still a draft"; it meant
          "there is no match to chase". Twenty files in this tree say exactly that

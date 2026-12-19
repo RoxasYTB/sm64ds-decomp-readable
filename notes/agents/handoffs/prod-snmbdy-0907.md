@@ -412,7 +412,7 @@ these exact trees; neither is a cached report from an earlier base.
   | contributor | before | after | delta |
   |---|---|---|---|
   | andrewboudreau | 20 | 29 | +9 |
-  | tangosdev | 9 | 0 | −9 |
+  | original-decomp | 9 | 0 | −9 |
 
   Nothing outside this class moves. This is not specific to `daBgSnmBdy_c`: every
   consolidating promotion does it, and it cannot be answered with a whole-path

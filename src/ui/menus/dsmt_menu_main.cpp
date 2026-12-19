@@ -8,6 +8,18 @@
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx.h"
 #include "Ov007MenuMem.h"
+#include "dExtSimpleModel_c.h"
+#include "dsmt/cursor.h"
+#include "dsmt/figure.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_effect.h"
+#include "dsmt/menu_gfx.h"
+#include "dsmt/menu_main.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/message_window.h"
+#include "dsmt/screen_fade.h"
+#include "dsmt/touch.h"
 
 #define MENU_BOOT_STROKE0_MASK  0x06
 #define MENU_BOOT_STROKE0_SHIFT 1
@@ -18,41 +30,6 @@
 #define MENU_BLEND_FULL       16
 
 int sFrameReady;
-
-void InitialiseRenderState(void);
-extern void Menu_UpdateScreens(void);
-extern void Cursor_Update(TPData *sample);
-extern void Cursor_Destroy(void);
-extern void Cursor_Create(void);
-extern void FileCache_ReleaseAll(void);
-extern void FileCache_Init(int a, int b);
-extern "C" void Menu_ResetVisit(void);
-extern "C" void Work_Destroy(void);
-extern "C" void Work_Create(void);
-extern void Menu_Init3DEngine(void);
-extern "C" void Display_Upload(void);
-extern void MenuEffect_Destroy(void);
-extern void MenuEffect_Create(void);
-extern void MessageWindow_Destroy(void);
-extern void MessageWindow_Create(int a0, int a1, int a2);
-extern void Display_DrawOam(Ov007Display *d);
-extern void Menu_Draw3D(void);
-extern void MenuGfx_StartCapture(void);
-extern void MenuGfx_InitSubEngine(void);
-extern void MenuGfx_InitMainEngine(void);
-extern void MenuGfx_SetBgMode(int mode);
-extern void MenuGfx_ResetVram(void);
-extern int *MenuSound_UpdateLoops(void);
-extern void MenuSound_Destroy(void);
-extern void MenuSound_Create(void);
-extern void ParticleSprites_Destroy(void);
-extern void ParticleSprites_Create(void);
-extern void ScreenFade_Update(void);
-extern void ScreenFade_Destroy(void);
-extern void ScreenFade_Create(void);
-extern "C" void Touch_Update(Ov007Touch *touch, TPData *sample);
-extern "C" void Pad_Update(struct Ov007Pad *pad, void *src);
-extern void Menu_StampDataMagic(void);
 
 int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     int flags;
@@ -98,7 +75,7 @@ int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     int choice = 0;
 
     sFrameReady = 0;
-    Pad_Update(gMenuWork->pad, &keys);
+    gMenuWork->pad->Update((u16 *)&keys);
     sample.x = x;
     sample.y = y;
     sample.touch = touch;
@@ -112,7 +89,7 @@ int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     return choice;
 }
 
-extern "C" int Menu_Draw(void) {
+int Menu_Draw(void) {
     Menu_Draw3D();
     Display_DrawOam(gMenuWork->display);
     gMenuWork->frameCount++;

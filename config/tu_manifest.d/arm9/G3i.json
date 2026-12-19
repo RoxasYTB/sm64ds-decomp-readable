@@ -1,8 +1,8 @@
 {
   "id": "arm9/G3i",
   "module": "arm9",
-  "source": "src/engine/gx/G3i.cpp",
-  "promoted_source": "src/engine/gx/G3i.cpp",
+  "source": "src/engine/gx/G3i.c",
+  "promoted_source": "src/engine/gx/G3i.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

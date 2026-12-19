@@ -1,8 +1,8 @@
 {
   "id": "arm9/GetStageDebugName",
   "module": "arm9",
-  "source": "src/GetStageDebugName.c",
-  "promoted_source": "src/GetStageDebugName.c",
+  "source": "src/GetStageDebugName.cpp",
+  "promoted_source": "src/GetStageDebugName.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -26,7 +26,7 @@
       "symbol": "GetStageDebugName",
       "address": "0x0202e118",
       "size": "0x28",
-      "legacy_source": "src/GetStageDebugName.c",
+      "legacy_source": "src/GetStageDebugName.cpp",
       "ordinal": 0
     }
   ],

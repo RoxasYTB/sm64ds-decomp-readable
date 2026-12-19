@@ -5,12 +5,12 @@
 #include "Ov007Work.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+#include "dsmt/item.h"
 
-extern "C" {
 #define BANNER_WIGGLE_DEGREES_PER_FRAME 45
 
-void ItemNode_UpdateWiggle(Ov007ItemNode *self) {
-    Ov007Item *item = self->item;
+void Ov007ItemNode::UpdateWiggle() {
+    Ov007Item *item = this->item;
     if (item->id != ITEM_NODE_BANNER)
         return;
     if (item->state->currentState != ITEM_SHOWN)
@@ -32,5 +32,4 @@ void ItemNode_UpdateWiggle(Ov007ItemNode *self) {
         int homeY = item->layout->homeY;
         item->posY = homeY << 0xc;
     }
-}
 }

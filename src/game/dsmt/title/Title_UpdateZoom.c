@@ -9,6 +9,11 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 #include "menu_sound_ids.h"
+#include "dsmt/figure_scene.h"
+#include "dsmt/g2d.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/title.h"
 
 #define TITLE_ZOOM_BOUNCE_FRAMES            12
 #define TITLE_ZOOM_TAP_BLEND_FRAMES         30
@@ -19,13 +24,6 @@
 #define TITLE_ZOOM_PALETTE_FADE_START_TICK  2
 #define TITLE_ZOOM_FADE_PALETTE             2
 #define TITLE_ZOOM_FADE_FRAMES              15
-
-extern int MenuSound_Play(int sound);
-extern void Title_HoldAnims(void);
-extern void Title_GetZoomTarget(void *target, void *distance);
-extern void Menu_FadeToonPalette(short palette, int frames);
-extern unsigned short Color_Blend(int ease, int from, int to);
-extern void FigureScene_SetScreenBlend(int blend);
 
 void Title_UpdateZoom(void) {
     Ov007Model *model = gMenuWork->model;

@@ -14,6 +14,7 @@ enum daKing_Donketu_c_AssetId {
 #include "common.h"
 #include "daKing_Donketu_c.h"
 #include "decl_common.h"
+#include "math/CalcLib.h"
 #include "types.h"
 #include "SharedFilePtr.h"
 #include "Particle__System.h"
@@ -154,15 +155,12 @@ extern short Vec3_HorzAngle(const Vector3 *a, const Vector3 *b);
 extern void Matrix4x3_FromRotationY(Matrix4x3 *m, int angle);
 extern void MTX_MultVec43(const VecFx32 *in, const Matrix4x3 *m, VecFx32 *out);
 extern void MTX_Concat43(void *dst, void *a, void *b);
-extern void Vec3_Lsl(void *d, void *s, int sh);
 extern dCamera_c *gCamera;
 extern union Matrix4x3 gScratchMtx;
 extern void Vec3_Sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
 extern fx32 Vec3_HorzLen(const Vector3 *v);
 extern int Vec3_ApproachHorz(Vector3 *, Vector3 *, int);
 
-extern u16 DecIfAbove0_Short(void* p);
-extern int RandomIntInternal(int *seed);
 }
 int ChiefChilly_ChangeState(C *c, PMF *p);
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
@@ -1259,7 +1257,7 @@ int ChiefChilly_ChangeState(C *c, PMF *p) {
 void daKing_Donketu_c::UpdateModelAndShadow() {
     int sh;
     Vector3 v;
-    VecFx32 out;
+    Vector3 out;
     void* m;
     Matrix4x3 *saved;
     int i;

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "nitro/fx/fx.h"
 #include "nitro/gx/g3imm_cmd.h"
+#include "dsmt/g3d.h"
 
 #define SEND_VTX(point) G3_Vtx((s16)((point)->x >> shift), (s16)((point)->y >> shift), (s16)((point)->z >> shift))
 #define SEND_NRM(normal) G3_Normal((normal)->x, (normal)->y, (normal)->z)

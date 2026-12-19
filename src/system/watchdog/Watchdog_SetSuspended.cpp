@@ -1,5 +1,5 @@
 #include "types.h"
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 #include "nitro/os/system.h"
 #include "nitro/os/alarm.h"
 

@@ -1,27 +1,14 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
-
-extern void MessageWindow_Update(void);
-extern "C" void MenuState_Update(Ov007MenuState *state);
-extern void MenuState_Init(Ov007MenuState *state, int initialState);
-extern void Title_Enter(void);
-extern "C" void PickerShow_Enter(void);
-extern "C" void PickerDraw_Enter(void);
-extern void PickerExit_Enter(void);
-extern "C" void FileSelect_Enter(void);
-extern "C" void TitleRestart_Enter(void);
-extern "C" void Pad_ClearFrameCounts(struct Ov007Pad *pad);
-extern "C" void Title_Update(void);
-extern "C" void PickerEntry_Update(void);
-extern void PickerShow_Update(void);
-extern "C" void PickerDraw_Update(void);
-extern "C" void PickerExit_Update(void);
-extern "C" void FileSelect_Update(void);
-extern "C" void TitleRestart_Update(void);
-extern void ItemView_Update(struct Ov007ItemView *view);
-extern "C" void ItemNode_Update(struct Ov007ItemNode *self);
-extern void LayerSlot_Update(struct Ov007LayerSlot *slot);
+#include "dsmt/file_select.h"
+#include "dsmt/g2d.h"
+#include "dsmt/item.h"
+#include "dsmt/item_view.h"
+#include "dsmt/menu.h"
+#include "dsmt/message_window.h"
+#include "dsmt/picker.h"
+#include "dsmt/title.h"
 
 void Menu_UpdateScreens(void)
 {
@@ -38,7 +25,7 @@ void Menu_UpdateScreens(void)
     MenuState_Update(screen);
 
     if (screen->stateTicks == 0) {
-        MenuState_Init(step, 0);
+        step->Init(0);
         switch (screen->currentState) {
         case SCREEN_TITLE: Title_Enter(); break;
         case SCREEN_PICKER_SHOW: PickerShow_Enter(); break;
@@ -52,7 +39,7 @@ void Menu_UpdateScreens(void)
     MenuState_Update(step);
 
     if (screen->stateTicks == 0 || step->stateTicks == 0) {
-        Pad_ClearFrameCounts(gMenuWork->pad);
+        gMenuWork->pad->ClearFrameCounts();
     }
 
     switch (screen->currentState) {
@@ -69,12 +56,12 @@ void Menu_UpdateScreens(void)
 
     gMenuWork->chosenItemId = -1;
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        ItemView_Update(gMenuWork->itemViews[i]);
+        gMenuWork->itemViews[i]->Update();
     }
     for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
-        ItemNode_Update(gMenuWork->itemNodes[i]);
+        gMenuWork->itemNodes[i]->Update();
     }
     for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
-        LayerSlot_Update(gMenuWork->layerSlots[i]);
+        gMenuWork->layerSlots[i]->Update();
     }
 }

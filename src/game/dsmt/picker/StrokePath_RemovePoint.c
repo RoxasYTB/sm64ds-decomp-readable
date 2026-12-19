@@ -1,6 +1,5 @@
 #include "Ov007StrokePath.h"
-
-extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int n);
+#include "dsmt/picker.h"
 
 void StrokePath_RemovePoint(Ov007StrokePath *path, int idx) {
     int *lengths;

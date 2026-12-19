@@ -1,14 +1,14 @@
 #include "types.h"
-#include "decl_common.h"
 #include "Ov007Sprite.h"
+#include "Ov007MenuMem.h"
 
 Ov007Sprite *Sprite_Create(int count) {
-    Ov007Sprite *sprite = MenuMem_Alloc(0, sizeof(Ov007Sprite));
+    Ov007Sprite *sprite = (Ov007Sprite *)MenuMem_Alloc(0, sizeof(Ov007Sprite));
     int i;
 
     sprite->frame = 0;
     sprite->frameCount = count;
-    sprite->frames = MenuMem_Alloc(0, count << 2);
+    sprite->frames = (void **)MenuMem_Alloc(0, count << 2);
     for (i = 0; i < count; i++) {
         sprite->frames[i] = 0;
     }

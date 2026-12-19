@@ -1,6 +1,6 @@
 # Star Select native global data
 
-Continue [issue #4079](https://github.com/tangosdev/sm64ds-decomp/issues/4079), task `data-starsel-native1018`, from accepted tooling base `d8e9946bc1f40ece143f28a8dac040f66c40b4fc`. The source branch is `data/starsel-native1018`; protocol pin is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Publish a reviewable source PR, without merging.
+Continue issue #4079, task `data-starsel-native1018`, from accepted tooling base `d8e9946bc1f40ece143f28a8dac040f66c40b4fc`. The source branch is `data/starsel-native1018`; protocol pin is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Publish a reviewable source PR, without merging.
 
 The complete initialized range `ov003:020b1698..020b174c` is 180 bytes. It contains eight palette/character-layout/decimal tables, a typed eight-byte `BaseSpawnInfo<dScStarSel_c>`, native RTTI/name, and the full 80-byte vtable. Twelve native objects contribute 174 bytes plus six natural alignment bytes. All 23 data relocations are explicitly licensed with the exact configured module sets. The vtable storage begins at `020b16fc`, with the public 72-byte address point at `020b1704`. The existing numeric vtable alias remains at that same public address.
 

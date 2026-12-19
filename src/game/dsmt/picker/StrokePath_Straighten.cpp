@@ -1,13 +1,10 @@
 #include "Ov007StrokePath.h"
 #include "Ov007Work.h"
 #include "nitro/fx/fx_cp.h"
+#include "dsmt/picker.h"
 
-extern "C" {
-extern int StrokePath_IsGentleTurn(Ov007StrokePath *path, int pointIndex, int maxDegrees);
 #define STROKE_MIN_POINTS_TO_STRAIGHTEN 3
 #define STROKE_FIRST_TURN_POINT 2
-
-extern void StrokePath_RemovePoint(Ov007StrokePath *path, int idx);
 
 void StrokePath_Straighten(Ov007StrokePath *path, int minTurn) {
     int i;
@@ -25,5 +22,4 @@ void StrokePath_Straighten(Ov007StrokePath *path, int minTurn) {
     case 1:
         break;
     }
-}
 }

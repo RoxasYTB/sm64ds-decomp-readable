@@ -13,7 +13,7 @@
     .data_gap6  start:0x0211488c end:0x02114960 kind:data align:4
     .bss        start:0x02114960 end:0x02114b00 kind:bss align:32
 
-src/game/stages/d_s_map_ov015.c:
+src/game/stages/d_s_map_ov015.cpp:
     complete
     .rodata start:0x02112e0c end:0x02112f9c
     .data start:0x02113440 end:0x02114318

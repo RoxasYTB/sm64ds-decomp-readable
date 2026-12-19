@@ -668,7 +668,7 @@
     {
       "disposition": "deferred",
       "id": "CUP-03",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue": "#2492",
       "kind": "reconstruction",
       "location": "src/actors/dScMgCup_c.cpp:77; include/dScMgCup_c.h:96",
       "owner": "issue2492 humanizer/integrator support through andrewboudreau",
@@ -702,7 +702,7 @@
     {
       "disposition": "deferred",
       "id": "CUP-06",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue": "#2492",
       "kind": "reconstruction",
       "location": "src/actors/dScMgCup_c.cpp:1168",
       "owner": "issue2492 humanizer/integrator support through andrewboudreau",
@@ -720,14 +720,14 @@
     {
       "disposition": "deferred",
       "id": "SOUND-RECON01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4071",
+      "issue": "#4071",
       "kind": "reconstruction",
       "location": "include/dScMgSound_c.h:90; src/actors/dScMgSound_c.cpp:186",
       "owner": "Next reserved Sound reconstruction producer",
       "reason": "The existing partial raw components, receiver views and original-layout questions remain. Issue4071 is the current Sound continuation; the inherited issue2492 reference belongs to Cup and is retained as history.",
       "summary": "Original component extent and internals, conflicting raw array views, raw scene countdowns, counterfeit PMF/SceneVt receiver views, manual decoders, lifecycle/legacy helper interfaces and empty-condition scaffolding remain incomplete.",
       "historical_reason": "Accepted only as partial storage/field readability work. Existing pointer/int address forms and compiler observations do not prove original spellings or blanket compiler barriers. Broader reconstruction remains the issue #2492 continuation; no speculative header/interface changes in this repair.",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492"
+      "historical_issue": "#2492"
     },
     {
       "disposition": "fixed",
@@ -765,7 +765,7 @@
     {
       "disposition": "deferred",
       "id": "SOUND-POP-REMAINDER-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4071",
+      "issue": "#4071",
       "kind": "reconstruction",
       "location": "src/minigames/d_s_mg_sound.cpp",
       "owner": "Next owned Sound data producer",
@@ -792,7 +792,7 @@
     {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4072",
+      "issue": "#4072",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "Next reserved Dorifu reconstruction producer",
@@ -867,7 +867,7 @@
       "summary": "Original names, declaration grouping and unused table-entry meanings are not recovered.",
       "disposition": "deferred",
       "reason": "Names are inferred from consumers. Three coordinate arrays retain their full patterned extents; current dealing selects only the first two. Parallel42-entry playback/SFX groups preserve every value without claiming every entry is live or the original source declaration length is known.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4071",
+      "issue": "#4071",
       "owner": "Next reserved Sound reconstruction producer with global-data coordinator"
     },
     {
@@ -877,7 +877,7 @@
       "summary": "The456-byte native PMF continuation requires three owned signature/ledger corrections.",
       "disposition": "deferred",
       "reason": "The preserved984-byte draft matches after three empty Finish handlers gain the unused int argument. Existing Ev-to-Ei identities require three append-only actor_renames hops; that whole ledger is reserved by issue2410-sound-playsub1015. Direct unchanged zero-argument member pointers fail implicit conversion at all three b56 sites. No cast, fake import or stale alias bypass was introduced.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4071",
+      "issue": "#4071",
       "owner": "Next reserved Sound reconstruction producer with global-data coordinator"
     },
     {
@@ -887,7 +887,7 @@
       "summary": "The32-byte profile/OAM group needs coordinated module-section routing beyond this class.",
       "disposition": "deferred",
       "reason": "The native528-byte draft preserves every prior definition. DSD refuses named slices absent from the module header; splitting the header makes another existing TU data claim out of bounds. Reclassifying neighboring TU sections requires their ownership and fresh proofs. The full draft and exact refusals remain preserved; the present496-byte ordinary-data enrollment changes no other TU.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4071",
+      "issue": "#4071",
       "owner": "Next reserved Sound reconstruction producer with global-data coordinator"
     },
     {

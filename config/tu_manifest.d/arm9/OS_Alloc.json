@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Alloc",
   "module": "arm9",
-  "source": "src/engine/os/OS_Alloc.cpp",
-  "promoted_source": "src/engine/os/OS_Alloc.cpp",
+  "source": "src/engine/os/OS_Alloc.c",
+  "promoted_source": "src/engine/os/OS_Alloc.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

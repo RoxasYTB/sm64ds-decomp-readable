@@ -5,6 +5,12 @@
 #include "dExtModel_c.h"
 #include "Ov007Figure.h"
 #include "private/BTA_File.h"
+#include "dsmt/figure.h"
+#include "dsmt/figure_scene.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/menu_effect.h"
 
 #define FACE_DEMO_SET_MARIO_F 2
 #define FACE_DEMO_NUM_ANIMS   3
@@ -31,33 +37,6 @@
 #define SCREEN_BLEND_ALPHA_MIN    FX32_CONST(16)
 #define SCREEN_BLEND_ALPHA_RANGE  15
 
-typedef struct Ov007CornerPair {
-    u16 outer;
-    u16 inner;
-} Ov007CornerPair;
-
-extern const int gFaceDemoModelSlots[2];
-extern const Ov007CornerPair gScreenBlendColorsFrom[3];
-extern const Ov007CornerPair gScreenBlendColorsTo[3];
-extern const int gFaceDemoAnimSlots[][3];
-
-extern const BTA_File gFaceDemoBlendMarioBta;
-extern const BTA_File gFaceDemoBlendYoshiBta;
-extern const BTA_File gFaceDemoBlendMarioFBta;
-extern const BTA_File gFaceDemoYoshiBta;
-extern const BTA_File gFaceDemoWaitYoshiBta;
-extern const BTA_File gFaceDemoWaitMarioBta;
-extern const BTA_File gFaceDemoMarioBta;
-extern "C" char gFaceDemoNoseMaterialName[];
-extern "C" char gFaceDemoEyeLMaterialName[];
-extern "C" char gFaceDemoEyeRMaterialName[];
-extern "C" char gFaceDemoMarioEyeLMaterialName[];
-extern "C" char gFaceDemoMarioEyeRMaterialName[];
-extern "C" u16 gFaceDemoWaitYoshiBtaRotations[];
-extern "C" u16 gFaceDemoMarioBtaRotations[];
-extern "C" u16 gFaceDemoYoshiBtaRotations[];
-extern "C" u16 gFaceDemoWaitMarioBtaRotations[];
-extern "C" u16 gFaceDemoBlendYoshiBtaRotations[];
 extern "C" const fx32 gFaceDemoBlendMarioFBtaScales[1] = {
     0x1000,
 };
@@ -752,26 +731,11 @@ extern "C" const fx32 gFaceDemoYoshiBtaTranslations[3410] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,
 };
-extern const BTA_File *gFaceDemoBtaSets[3][3];
-void *gFaceDemoBcaFiles[3];
-void *gFaceDemoBtpFiles[3];
-
-extern "C" void FileCache_Release(int idx);
-extern "C" void *FileCache_Get(int idx);
-extern void MenuEffect_Spawn(int idx, void *pos);
-extern "C" void Model_SetLightMask(Ov007Model *model, unsigned int lights);
-extern void Model_Destroy(Ov007Model *model);
-extern "C" void Model_BindTexPatternAnims(Ov007Model *model, void *files, int count);
-extern "C" void Model_BindTexSrtAnims(Ov007Model *model, void *files, int count);
-extern "C" void Model_BindBoneAnims(Ov007Model *model, void *files, int count);
-extern "C" Ov007Model *Model_Create(void *bmd, int flags);
-extern Ov007Figure *Figure_Create(int index, int figureIndex);
-extern "C" unsigned short Color_Blend(int t, int a, int b);
-
-extern "C" void FigureScene_Destroy(void);
+BCA_File *gFaceDemoBcaFiles[3];
+BTP_File *gFaceDemoBtpFiles[3];
 
 Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
-    void *file;
+    BMD_File *file;
     Ov007Model *model;
     int i, set;
     const int *setFiles, *figureFiles;
@@ -780,25 +744,25 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
         set = FACE_DEMO_SET_MARIO_F;
     else
         set = figureIndex;
-    file = FileCache_Get(gFaceDemoModelSlots[figureIndex]);
+    file = (BMD_File *)FileCache_Get(gFaceDemoModelSlots[figureIndex]);
     setFiles = (&gFaceDemoAnimSlots[2])[set];
     figureFiles = gFaceDemoAnimSlots[figureIndex];
     for (i = 0; i < FACE_DEMO_NUM_ANIMS; i++) {
-        gFaceDemoBcaFiles[i] = FileCache_Get(setFiles[i]);
-        gFaceDemoBtpFiles[i] = FileCache_Get(figureFiles[i]);
+        gFaceDemoBcaFiles[i] = (BCA_File *)FileCache_Get(setFiles[i]);
+        gFaceDemoBtpFiles[i] = (BTP_File *)FileCache_Get(figureFiles[i]);
     }
-    ((BMD_File *)file)->BuildInverseBindMatrices();
+    file->BuildInverseBindMatrices();
     model = Model_Create(file, OV007_MODEL_HALF_RATE_FILL | OV007_MODEL_CROSSFADE);
     Model_BindBoneAnims(model, gFaceDemoBcaFiles, FACE_DEMO_NUM_ANIMS);
     Model_BindTexPatternAnims(model, gFaceDemoBtpFiles, FACE_DEMO_NUM_ANIMS);
-    Model_BindTexSrtAnims(model, gFaceDemoBtaSets[set], FACE_DEMO_NUM_ANIMS);
+    Model_BindTexSrtAnims(model, const_cast<BTA_File **>(gFaceDemoBtaSets[set]), FACE_DEMO_NUM_ANIMS);
     model->model->SetAmbient(FIGURE_AMBIENT_COLOR);
     model->model->SetPolygonMode(FIGURE_POLYGON_MODE_TOON);
     Model_SetLightMask(model, FIGURE_LIGHT_MASK);
     return model;
 }
 
-extern "C" void FigureScene_Create(void) {
+void FigureScene_Create(void) {
     int i;
     Ov007Sprite *sprite;
     Vector3 pos;
@@ -843,8 +807,8 @@ extern "C" void FigureScene_Create(void) {
             sprite->drawFlags |= SPRITE_DRAW_PLAIN;
             break;
         }
-        Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
-        Sprite_PlaceInWorld(sprite, gMenuWork->cameras[1]);
+        sprite->SizeForCamera(gMenuWork->cameras[1]);
+        sprite->PlaceInWorld(gMenuWork->cameras[1]);
     }
     gMenuWork->modelReady = 1;
 }
@@ -886,7 +850,7 @@ void FigureScene_Destroy(void) {
     }
     for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
         if (gMenuWork->screenSprites[i] != 0) {
-            Sprite_Destroy(gMenuWork->screenSprites[i]);
+            gMenuWork->screenSprites[i]->Destroy();
             gMenuWork->screenSprites[i] = 0;
         }
     }
@@ -898,7 +862,7 @@ static inline int MulFx(int a, int b) {
     return (int)(((s64)a * b) >> 12);
 }
 
-extern "C" void FigureScene_SetScreenBlend(int t) {
+void FigureScene_SetScreenBlend(int t) {
     int i;
     Ov007Sprite *sprite;
     int falling = FX32_CONST(1.0) - (t - FX32_CONST(0.5)) * 2;

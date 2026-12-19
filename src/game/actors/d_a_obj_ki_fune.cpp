@@ -7,6 +7,7 @@ enum d_a_obj_ki_fune_AssetId {
 
 #include "daObjKi_Fune_c.h"
 #include "decl_common.h"
+#include "math/MtxStack.h"
 #include "SharedFilePtr.h"
 #include "Sound.h"
 #include "dBgW.h"

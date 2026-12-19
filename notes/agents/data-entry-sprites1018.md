@@ -1,6 +1,6 @@
 # Entry native sprite lists and pointer tables
 
-Task `data-entry-sprites1018`, [issue #4084](https://github.com/tangosdev/sm64ds-decomp/issues/4084), tested base `80540cd731544149a70ba014b177a7cd7c79fce6`. This is a partial continuation of accepted `data-entry-metadata1018` / merged [PR #4086](https://github.com/tangosdev/sm64ds-decomp/pull/4086). It reconstructs 596 additional initialized bytes in the existing Entry source slice; it does not complete the split historical scene TU.
+Task `data-entry-sprites1018`, issue #4084, tested base `80540cd731544149a70ba014b177a7cd7c79fce6`. This is a partial continuation of accepted `data-entry-metadata1018` / merged PR #4086. It reconstructs 596 additional initialized bytes in the existing Entry source slice; it does not complete the split historical scene TU.
 
 The new definitions use the existing `OamAttr` type: four unsigned 16-bit attribute words per 8-byte entry. OAM rendering draws each entry, then stops when `attr3 == 0xffff`. Seventeen lists therefore have measured native extents totaling 544 bytes. Two native `OamAttr*` tables add 52 bytes and 13 exact relocations. No synthetic padding or byte-blob object is added. Numeric artwork identities are retained where exact original roles and identifiers remain unproven.
 

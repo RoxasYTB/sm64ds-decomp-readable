@@ -656,7 +656,7 @@
     }
   ],
   "notes": [
-    "Historical shadow-TU construction and verification are preserved in https://github.com/tangosdev/sm64ds-decomp/blob/e4d76233ccebc942180bcdeb4a19d34d2d65bdd6/config/tu_manifest.d/ov085/daObj_Mip_Key_c.json . Those text-only results do not establish genuine method form for the seven address-named helper entry points.",
+    "Historical shadow-TU construction and verification are preserved in config/tu_manifest.d/ov085/daObj_Mip_Key_c.json . Those text-only results do not establish genuine method form for the seven address-named helper entry points.",
     "Current producer source corrections replace MipKeyHost, manual state dispatch, fake model vtable, volatile carry vector and local vector shadow types with the actual class fields, PMF calls, model interfaces and Vector3. Pinned per-site probes are recorded in notes/experiments/mip-key-2853-source-forms.md.",
     "Partial reconstruction remains: seven address-named C-linkage helper entry points are not claimed as original file-static functions. The shared Matrix4x3 copy representation and scalar DropShadowRadHeight bridge retain measured differences. No absolute compiler impossibility is claimed.",
     "Sound::PlaySub uses the current matched definition bool(unsigned,unsigned,unsigned,int,int); Sound_PlayBank2_2D uses its actual unsigned return and parameter. dExtSimpleModel_c/dExtShadowModel_c/daPly_c/Message interfaces are called through their real declarations. The two-PMF state names and fields are inferred from use, not recovered original source spellings.",

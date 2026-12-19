@@ -18,6 +18,7 @@ enum daObjSeesaw_c_AssetId {
 #pragma defer_codegen off
 
 #include "decl_common.h"
+#include "math/MtxStack.h"
 #include "daObjSeesaw_c.h"
 #include "SharedFilePtr.h"
 #include "dBgW.h"

@@ -1,13 +1,8 @@
 #include "Ov007Picker.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/picker.h"
 
-extern "C" {
-extern void PointList_Destroy(Ov007PointList *list);
-extern void Link_Free(void *block);
-extern void StrokePath_Destroy(void *path);
-}
-
-extern "C" void Picker_FreeGroup(Ov007Picker *self, int groupIndex) {
+void Picker_FreeGroup(Ov007Picker *self, int groupIndex) {
     if (self->groups[groupIndex] == 0)
         return;
     PointList_Destroy(self->pointLists[groupIndex]);

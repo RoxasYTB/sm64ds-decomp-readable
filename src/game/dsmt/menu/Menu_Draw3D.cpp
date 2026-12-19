@@ -3,23 +3,17 @@
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 #include "Ov007Camera.h"
-
-extern "C" void PaletteBuf_LoadToonTable(struct Ov007PaletteBuf *buf);
-extern void Camera_Load(int screen);
-extern void PickerScene_DrawSprites(struct Ov007Camera *camera);
-extern void ItemView_DrawNumber(struct Ov007ItemView *view, int number);
-extern "C" void Title_DrawScreenSprites(void);
-extern int MessageWindow_GetKind(void);
-extern void MessageWindow_Draw(void);
-extern void ItemView_Draw(struct Ov007ItemView *view, struct Ov007Camera *camera);
-extern void Cursor_Draw(void);
-extern "C" void Light_UpdateDirection(struct Ov007Light *light);
-extern "C" void Light_Load(struct Ov007Light *light);
-extern void PickerScene_UpdateDisplay(void);
-extern void MeshScene_Draw(void);
-extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
-extern void Title_DrawModels(void);
-extern void ScreenFade_Draw(struct Ov007Camera *camera);
+#include "dsmt/cursor.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/item_view.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_effect.h"
+#include "dsmt/mesh_scene.h"
+#include "dsmt/message_window.h"
+#include "dsmt/picker_scene.h"
+#include "dsmt/screen_fade.h"
+#include "dsmt/title.h"
 
 void Menu_Draw3D(void) {
     Ov007MenuState *screen;
@@ -33,7 +27,7 @@ void Menu_Draw3D(void) {
         (screen->currentState != SCREEN_PICKER_ENTRY || step->currentState != 0)) {
         drawModel = 0;
     }
-    PaletteBuf_LoadToonTable(gMenuWork->paletteBufs[0]);
+    gMenuWork->paletteBufs[0]->LoadToonTable();
     G3X_Reset();
     G3X_ResetMtxStack();
     G3X_SetClearColor(GX_RGB(31, 31, 31), 0, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), true);
@@ -54,7 +48,7 @@ void Menu_Draw3D(void) {
     case SCREEN_FILE_SELECT:
         for (i = BUTTON_FILE_A; i <= BUTTON_FILE_C; i++) {
             s16 *total = &gMenuWork->settings->starCounts[i - BUTTON_FILE_A];
-            ItemView_DrawNumber(gMenuWork->itemViews[i], *total);
+            gMenuWork->itemViews[i]->DrawNumber(*total);
         }
         break;
     case SCREEN_TITLE_RESTART:
@@ -68,7 +62,7 @@ void Menu_Draw3D(void) {
         MessageWindow_Draw();
     }
     for (j = 0; j < MENU_ITEM_VIEW_COUNT; j++) {
-        ItemView_Draw(gMenuWork->itemViews[j], gMenuWork->cameras[1]);
+        gMenuWork->itemViews[j]->Draw(gMenuWork->cameras[1]);
     }
 
     Cursor_Draw();

@@ -12,6 +12,14 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/cursor.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/input_lock.h"
+#include "dsmt/item_view.h"
+#include "dsmt/math.h"
+#include "dsmt/menu.h"
+#include "dsmt/mesh_scene.h"
 
 #define MESH_COLUMNS            15
 #define MESH_ROWS               14
@@ -49,35 +57,6 @@ typedef struct Ov007MeshScene {
 typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
 Ov007MeshScene *sMeshScene;
-extern VecFx32 gMeshDrawOrigin;
-extern Ov007MeshParams gMeshTemplate;
-extern u8 gMeshMaterialTextureIds[];
-extern Ov007MeshWaveParams gMeshWaveTemplate;
-extern Ov007SwingParams gMeshSwingTemplate;
-extern Ov007MeshMaterial gMeshMaterialTemplates[2];
-
-extern "C" Ov007MenuState *Cursor_GetState(void);
-extern Ov007Sprite *NumberSprite_Create(int index);
-extern "C" void Menu_FadeToonPalette(short n, int frames);
-extern "C" void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
-extern int InputLock_IsSet(int i);
-extern "C" int Math_FindNearestPoint(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
-extern "C" unsigned short Color_Blend(int t, int a, int b);
-extern void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh);
-extern void MeshWave_Destroy(Ov007MeshWave *wave);
-extern Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params);
-extern "C" void Mesh_Push(Ov007Mesh *mesh, int i, int j, int t);
-extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
-                                    int scaleZ, int smooth);
-extern "C" void Mesh_UpdateNormals(Ov007Mesh *mesh);
-extern "C" void Mesh_StepSprings(Ov007Mesh *mesh, int shift);
-extern void Mesh_Destroy(Ov007Mesh *mesh);
-extern "C" Ov007Mesh *Mesh_Create(int columns, int rows, int width,
-                                          Ov007MeshParams *params);
-extern "C" Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src);
-
-void MeshScene_Poke(int x, int y, int strength);
-extern "C" void MeshScene_Update(void);
 
 int Ov007Mesh::PickVertex(Ov007Camera *camera, int x, int y, int maxDist) {
     VecFx32 local;
@@ -94,13 +73,13 @@ void MeshScene_BindSwing(Ov007Camera *camera, int idx) {
 
     Ov007Sprite buf = *e;
     buf.depth = -camera->distance;
-    Sprite_SizeForCamera(&buf, camera);
-    Sprite_PlaceInWorld(&buf, camera);
+    buf.SizeForCamera(camera);
+    buf.PlaceInWorld(camera);
     swing->PlaceSwing(&buf.pos, buf.worldWidth, buf.worldHeight);
     swing->BindToMesh(sMeshScene->mesh);
 }
 
-extern "C" void MeshScene_Create(void) {
+void MeshScene_Create(void) {
     int i;
     Ov007MeshMaterial *w;
     u8 *bp;
@@ -122,7 +101,7 @@ extern "C" void MeshScene_Create(void) {
         bp++;
     }
 
-    sMeshScene->wave = MeshWave_Create(&gMeshWaveTemplate);
+    sMeshScene->wave = Ov007MeshWave::Create(&gMeshWaveTemplate);
 
     for (i = 0; i < MESH_NUM_SWINGS; i++) {
         sMeshScene->swings[i] = gMeshSwingTemplate.CreateSwing();
@@ -138,7 +117,7 @@ extern "C" void MeshScene_Create(void) {
     }
 }
 
-extern "C" void MeshScene_Destroy(void) {
+void MeshScene_Destroy(void) {
     int i;
     Ov007MeshScene *g;
 
@@ -158,7 +137,7 @@ extern "C" void MeshScene_Destroy(void) {
     {
         Ov007MeshWave *wave = sMeshScene->wave;
         if (wave != 0) {
-            MeshWave_Destroy(wave);
+            wave->Destroy();
             sMeshScene->wave = 0;
         }
     }
@@ -176,7 +155,7 @@ extern "C" void MeshScene_Destroy(void) {
 
     for (i = 0; i <= 2; i++) {
         if (gMenuWork->numberSprites[i] != 0) {
-            Sprite_Destroy(gMenuWork->numberSprites[i]);
+            gMenuWork->numberSprites[i]->Destroy();
             gMenuWork->numberSprites[i] = 0;
         }
     }
@@ -225,7 +204,7 @@ void MeshScene_Update(void) {
         }
     }
 
-    MeshWave_Update(sMeshScene->wave, mesh);
+    sMeshScene->wave->Update(mesh);
     Mesh_StepSprings(mesh, MESH_SPRING_SHIFT);
 
     for (int i = 0; i < MESH_NUM_SWINGS; i++) {

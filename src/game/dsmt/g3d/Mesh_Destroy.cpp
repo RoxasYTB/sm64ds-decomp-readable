@@ -1,8 +1,7 @@
 #include "Ov007Mesh.h"
 #include "Ov007MenuMem.h"
-
-extern "C" void Link_Free(void *block);
-extern "C" void Grid_Destroy(Ov007Grid *grid);
+#include "dsmt/g3d.h"
+#include "dsmt/picker.h"
 
 void Mesh_Destroy(Ov007Mesh *mesh) {
     MenuMem_Free(mesh->verts);

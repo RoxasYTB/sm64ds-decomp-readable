@@ -73,7 +73,7 @@ summary. Store as `nearmiss` DB annotations / `traces/annotations.jsonl`.
   bands where even Fable floors today.
 - **Labeling tier** (independent, cheapest): sweep already-matched `func_*`
   symbols, propose real names + doc comments from call graph + arg semantics.
-  Coordinate naming conventions with Tango before mass-renaming.
+  Coordinate naming conventions with the maintainer before mass-renaming.
 
 ### Phase 4 (optional, biggest cost-saver) — behavioral diff gate
 Replay captured (args, input memory) against our *draft* C compiled for the

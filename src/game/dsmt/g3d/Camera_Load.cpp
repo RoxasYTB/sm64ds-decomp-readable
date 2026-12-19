@@ -2,9 +2,7 @@
 #include "nitro/gx/g3_util.h"
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_trig.h"
-
-extern "C" void Camera_StepTweens(Ov007Camera *cam);
-extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
+#include "dsmt/g3d.h"
 
 void Camera_Load(int mode) {
     int a;

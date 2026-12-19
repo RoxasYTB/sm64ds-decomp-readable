@@ -58,7 +58,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
 
     u8  mHitsRemaining;
 
-    s16 mHitCooldown;
+    u16 mHitCooldown;
     u8  pad_4ce[0x2];
 
     s32 mStateParam;

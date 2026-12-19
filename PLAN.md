@@ -27,7 +27,7 @@ address in code or comments. Addresses are resolved by the linker.
 
 ## 0. Where we start (step 0, done)
 
-- Seeded from tangosdev/sm64ds-decomp @ `d26f276` (MIT), see [NOTICE.md](NOTICE.md).
+- Seeded from the original decomp (MIT).
 - **Matching build verified**: see "Step 0 result" at the end of this file.
 
 ### What step 0 found about the toolchain
@@ -229,8 +229,8 @@ Each phase ends with the same verification unless it says otherwise:
    worktree.
 5. `tools/readable/inventory.py`: the progress metric.
 6. Tooling cut down to what the build imports: 328 upstream files removed (non-build
-   tools, tests, ghidra/permuter/trace, generated `docs/`, `tangos.json`); the 49
-   modules the build reaches stay. Upstream contributor docs are in `notes/upstream/`.
+   tools, tests, ghidra/permuter/trace, generated `docs/`, the console config); the 49
+   modules the build reaches stay.
 
 Left for later: `addr_comments.py` (address comments to symbol names) moves to phase 4.
 
@@ -416,7 +416,7 @@ diagrams in motion, code shown as large-font diffs.
 
 1. Rename every placeholder and every wrong name; never the class names stored in the
    ROM (RTTI).
-2. No tracking of tangosdev from here on.
+2. No tracking of the original decomp from here on.
 3. Files move out of `unnamed/` into real folders, in the same brief as their names.
 4. The upstream tooling is cut down to what the build needs (phase 1, done).
 5. Private until the video; the user makes it public himself.

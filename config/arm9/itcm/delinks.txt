@@ -68,7 +68,7 @@ src/engine/collision/d_bg_w_kc_itcm.cpp:
     complete
     .text start:0x01ffb07c end:0x01ffd97c
 
-src/IRQHandler.cpp:
+src/IRQHandler.c:
     complete
     .text start:0x01ffd97c end:0x01ffdb28
 
@@ -79,6 +79,6 @@ src/OSi_DoBoot.c:
 src/OSi_ReloadRomData.c:
     complete
     .text start:0x01ffdd08 end:0x01ffde00
-src/MIi_DmaSetParams_wait.cpp:
+src/MIi_DmaSetParams_wait.c:
     complete
     .text start:0x01ffde00 end:0x01ffdf3c

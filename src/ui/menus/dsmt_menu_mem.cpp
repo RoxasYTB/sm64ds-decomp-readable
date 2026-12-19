@@ -1,13 +1,9 @@
 #include "nitro/mi/memory.h"
 #include "nitro/os/alloc.h"
-
-typedef int (*Ov007QueryHook)(void);
-typedef void (*Ov007FreeHook)(void *);
-typedef void *(*Ov007AllocHook)(unsigned int size);
+#include "Ov007MenuMem.h"
+#include "dsmt/menu_mem.h"
 
 Ov007QueryHook gMenuMaxAllocSizeHook;
-extern Ov007FreeHook gMenuFreeHook;
-extern Ov007AllocHook gMenuAllocHook;
 
 void *MenuMem_DefaultAlloc(unsigned int size) {
     return OS_AllocFromHeap(0, -1, size);
@@ -29,7 +25,7 @@ void MenuMem_SetMaxAllocSizeHook(int v) {
     gMenuMaxAllocSizeHook = reinterpret_cast<Ov007QueryHook>(v);
 }
 
-extern "C" void *MenuMem_Alloc(const char *name, int size) {
+void *MenuMem_Alloc(const char *name, int size) {
     return gMenuAllocHook(size);
 }
 
@@ -38,7 +34,7 @@ extern "C" void *MenuMem_Alloc(const char *name, int size) {
 #define MENUMEM_SIZE_MOD4_HALFWORD 2
 #define MENUMEM_SIZE_MOD4_ODD      3
 
-extern "C" void *MenuMem_AllocClear(const char *name, int n) {
+void *MenuMem_AllocClear(const char *name, int n) {
     int *r = (int *)MenuMem_Alloc(name, n);
     volatile unsigned short v16;
     volatile unsigned v32;
@@ -65,11 +61,11 @@ extern "C" void *MenuMem_AllocClear(const char *name, int n) {
     return r;
 }
 
-extern "C" void MenuMem_Free(void *self) {
+void MenuMem_Free(void *self) {
     gMenuFreeHook(self);
 }
 
-extern "C" int MenuMem_GetMaxAllocSize(void) {
+int MenuMem_GetMaxAllocSize(void) {
     if (gMenuMaxAllocSizeHook == 0)
         return 0;
     return gMenuMaxAllocSizeHook();

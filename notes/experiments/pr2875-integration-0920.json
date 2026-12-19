@@ -4672,7 +4672,7 @@
       "name": "prepush-linkcheck",
       "command": [
         "python",
-        "C:\\Users\\andre\\source\\tangosdev\\sm64ds-decomp\\build\\reviewer-0919\\run_parallel_consumers.py",
+        "C:\\Users\\andre\\source\\original-decomp\\sm64ds-decomp\\build\\reviewer-0919\\run_parallel_consumers.py",
         "2875"
       ],
       "exit_code": 0,

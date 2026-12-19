@@ -13,7 +13,7 @@
 #include "nitro/hw/registers.h"
 #include "private/controller_input.h"
 #include "Link.h"
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 #include "fManager_c.h"
 #include "sound_data.h"
 

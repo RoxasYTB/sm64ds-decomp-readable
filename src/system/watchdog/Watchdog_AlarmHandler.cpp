@@ -1,4 +1,4 @@
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 #include "FatalSpin.h"
 #include "nitro/os/tick.h"
 #include "Link.h"

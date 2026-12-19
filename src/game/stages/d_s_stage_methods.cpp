@@ -15,6 +15,7 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #include "LVL_Overlay.h"
 #include "Timer.h"
 #include "decl_common.h"
+#include "FileLoader.h"
 #include "Sound.h"
 #include "PlayerInput.h"
 #include "nitro/fx/fx.h"

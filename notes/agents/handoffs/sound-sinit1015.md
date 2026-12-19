@@ -4,7 +4,7 @@ Producer: `codex-sound-producer1015`. Queue reservation: `sound-sinit1015-pr3886
 Original input: PR #3868 head `38a444c1bed4838b38d5be53979e185c10ee2602`.
 Publication base: main `a8983e9409027873b0461eaf2bab3e191f179864`.
 Branch: `cpp/sound-native-sinit-1015`. Worktree: `C:/tmp/sm64ds-sound-sinit1015`.
-Supporting tooling: `050484be1a`, PR [#3885](https://github.com/tangosdev/sm64ds-decomp/pull/3885).
+Supporting tooling: `050484be1a`, PR #3885.
 The source PR is stacked on that tooling branch. Publication is authorized;
 independent source acceptance and private CI validation remain review gates.
 No merge is performed or claimed.
@@ -156,8 +156,8 @@ Reports retained in ignored `build/sound-publication-baseline.txt`,
 `build/sound-publication-production.json`. Independent source acceptance and
 private CI validation remain pending on the publication commit.
 
-Publication: source PR [#3886](https://github.com/tangosdev/sm64ds-decomp/pull/3886),
-stacked on tooling PR [#3885](https://github.com/tangosdev/sm64ds-decomp/pull/3885).
+Publication: source PR #3886,
+stacked on tooling PR #3885.
 The documentation-only successor corrects the historical retired-file reference
 flagged by the dead-reference gate. Source/config/tooling blobs remain identical
 to tested commit `0343ee5e92bfd66a5c7f3fbe6de0103228c4b2b1`; the continuation

@@ -31,7 +31,6 @@ extern CLPS_Block sObjSmLiftClps;
 
 extern "C" {
 int AngleDiff(int, int);
-int ApproachAsymptoticMinStep(void *p, int a, int b, int c, int d);
 }
 
 extern ModelFile gSmLiftModelFile;

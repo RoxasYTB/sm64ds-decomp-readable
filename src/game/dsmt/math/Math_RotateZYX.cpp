@@ -1,8 +1,8 @@
 #include "common.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "dsmt/math.h"
 
-extern "C" {
 void Math_RotateZYX(union Matrix4x3 *mat, int rx, int ry, int rz) {
     union Matrix4x3 t;
     int ix = (rx >> 4) * 2;
@@ -14,5 +14,4 @@ void Math_RotateZYX(union Matrix4x3 *mat, int rx, int ry, int rz) {
     MTX_Concat43(mat, &t, mat);
     MTX_RotX43_(&t, FX_SinCosTable_[ix], FX_SinCosTable_[ix + 1]);
     MTX_Concat43(mat, &t, mat);
-}
 }

@@ -134,8 +134,6 @@ u8 NumStars(void);
 extern "C" int IsRabbitCaught(int, int);
 void MarkGlowingRabbitFound(void);
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
-extern "C" void MTX_Scale43_Veneer(void *, int, int, int);
-
 typedef int (daMip_c::*daMip_cStateFn)();
 
 struct MipStatePair {

@@ -1,4 +1,4 @@
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 
 typedef char
     WatchdogAlarm_suspended_must_be_at_0x40[(int)&((WatchdogAlarm *)0)->suspended == 0x40 ? 1 : -1];

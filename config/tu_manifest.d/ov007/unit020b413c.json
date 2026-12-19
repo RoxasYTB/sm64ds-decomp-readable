@@ -31,7 +31,7 @@
   ],
   "functions": [
     {
-      "symbol": "_Z19ItemView_DrawNumberP13Ov007ItemViewi",
+      "symbol": "_ZN13Ov007ItemView10DrawNumberEi",
       "address": "0x020b413c",
       "size": "0x0000019c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b413c.c",
@@ -59,21 +59,21 @@
       "ordinal": 3
     },
     {
-      "symbol": "_Z13ItemView_DrawP13Ov007ItemViewP11Ov007Camera",
+      "symbol": "_ZN13Ov007ItemView4DrawEP11Ov007Camera",
       "address": "0x020b4464",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b4464.c",
       "ordinal": 4
     },
     {
-      "symbol": "_Z15ItemView_UpdateP13Ov007ItemView",
+      "symbol": "_ZN13Ov007ItemView6UpdateEv",
       "address": "0x020b44ec",
       "size": "0x000000c4",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b44ec.c",
       "ordinal": 5
     },
     {
-      "symbol": "_Z18ItemView_TryChooseP13Ov007ItemView",
+      "symbol": "_ZN13Ov007ItemView9TryChooseEv",
       "address": "0x020b45b0",
       "size": "0x00000100",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b45b0.c",
@@ -87,35 +87,35 @@
       "ordinal": 7
     },
     {
-      "symbol": "ItemView_ResetSprite",
+      "symbol": "_ZN13Ov007ItemView11ResetSpriteEP11Ov007Camera",
       "address": "0x020b4b5c",
       "size": "0x00000078",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b4b5c.c",
       "ordinal": 8
     },
     {
-      "symbol": "ItemView_Destroy",
+      "symbol": "_ZN13Ov007ItemView7DestroyEv",
       "address": "0x020b4bd4",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b4bd4.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "ItemView_Create",
+      "symbol": "_ZN13Ov007ItemView6CreateEi",
       "address": "0x020b4c04",
       "size": "0x00000464",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b4c04.c",
       "ordinal": 10
     },
     {
-      "symbol": "_Z19ItemView_UpdateIdleP13Ov007ItemView",
+      "symbol": "_ZN13Ov007ItemView10UpdateIdleEv",
       "address": "0x020b5068",
       "size": "0x00000080",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b5068.c",
       "ordinal": 11
     },
     {
-      "symbol": "_Z21ItemView_UpdateChosenP13Ov007ItemView",
+      "symbol": "_ZN13Ov007ItemView12UpdateChosenEv",
       "address": "0x020b50e8",
       "size": "0x000007fc",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b50e8.cpp",

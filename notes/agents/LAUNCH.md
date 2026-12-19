@@ -5,7 +5,7 @@ The protocol lives in the repository; prior conversation memory is supporting
 context. Read the current [protocol](PIPELINE.md). Use [CUTOVER.md](CUTOVER.md)
 only for an unadopted legacy fleet; normal work resumes the existing v2 queue.
 
-Repository: `C:/Users/andre/source/tangosdev/sm64ds-decomp`.
+Repository: `C:/Users/andre/source/the original decomp`.
 
 ## Continue from the previous version
 
@@ -125,7 +125,7 @@ Run these from the installed protocol/tool checkout:
 python tools/classqueue.py v2 list
 python tools/classqueue.py v2 next --role producer
 python tools/classqueue.py v2 next --role verifier
-gh pr list --repo tangosdev/sm64ds-decomp --state open --limit 100
+gh pr list --repo the original decomp --state open --limit 100
 ```
 
 Before initialization, `v2 list` is expected to refuse; use the read-only legacy

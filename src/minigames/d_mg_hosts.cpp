@@ -116,10 +116,6 @@ struct WalkPath {
 };
 
 unsigned int PlayCharVoice2D(unsigned int, unsigned int);
-extern "C" {
-void Vec3_CrossInto(void *, void *, void *, void *);
-}
-
 Matrix4x3 sFlowerFaceInitialMatrix = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
 extern Vector3 gZeroVector3;
@@ -397,7 +393,7 @@ void FallingPetal::Update() {
     Quaternion_FromVector3(&target, &mAxis, &dir);
     Quaternion_SLerp((int *)&turn, (int *)&target, FX32_CONST(0.125), (int *)&turn);
     Quaternion_Normalize((int *)&turn);
-    Quaternion_Multiply(mRot, &turn, mRot);
+    Quaternion_Multiply(reinterpret_cast<Quaternion *>(mRot), &turn, reinterpret_cast<Quaternion *>(mRot));
 }
 
 void FallingPetal::Draw() {

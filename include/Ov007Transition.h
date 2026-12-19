@@ -33,6 +33,19 @@ typedef struct Ov007Transition {
             u8 evbTo;
         } alpha;
     } fx;
+#ifdef __cplusplus
+    void ApplyAlpha(int t);
+    void ApplyBrightness(int t);
+    void ApplyMosaic(int t);
+    void Begin();
+    void Clear();
+    static Ov007Transition *Create(void);
+    void Finish();
+    void StartBackward(int v);
+    void StartForward(int v);
+    void Stop();
+    void Update();
+#endif
 } Ov007Transition;
 
 #define TRANSITION_EFFECT_NONE       0

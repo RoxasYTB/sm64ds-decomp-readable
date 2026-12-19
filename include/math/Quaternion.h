@@ -3,6 +3,7 @@
 
 #include "types.h"
 
+struct Matrix3x3;
 union Matrix4x3;
 
 struct Quaternion {
@@ -17,7 +18,8 @@ extern "C" {
 void Quaternion_FromVector3(void *, Vector3 *, Vector3 *);
 void Quaternion_Normalize(int *);
 void Quaternion_SLerp(int *, int *, int, int *);
-void Quaternion_Multiply(void *, void *, void *);
+void Quaternion_Multiply(struct Quaternion *, struct Quaternion *, struct Quaternion *);
+void Matrix3x3_FromQuaternion(const struct Quaternion *, struct Matrix3x3 *);
 void Matrix4x3_FromQuaternion(const struct Quaternion *, union Matrix4x3 *);
 
 #ifdef __cplusplus

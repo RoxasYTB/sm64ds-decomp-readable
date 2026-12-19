@@ -4,18 +4,12 @@
 #include "Ov007Settings.h"
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
-
-extern "C" {
-extern void FigureScene_Destroy(void);
-extern void PickerScene_Destroy(void);
-extern void MeshScene_Destroy(void);
-extern void Menu_ResetVisit(void);
-extern void Menu_LoadScreenSet(int i);
-extern void Menu_ShowBgLayerSet(int sel);
-extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void Menu_SetupScene3D(int scene);
-extern void Title_ResetPanels(void);
-}
+#include "dsmt/figure_scene.h"
+#include "dsmt/menu.h"
+#include "dsmt/mesh_scene.h"
+#include "dsmt/picker_scene.h"
+#include "dsmt/screen_fade.h"
+#include "dsmt/title.h"
 
 void Title_Enter(void) {
     switch (gMenuWork->states[STATES_SCREEN]->previousState) {

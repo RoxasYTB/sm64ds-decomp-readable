@@ -1,6 +1,6 @@
 {
   "task": "piano-native-lifecycle1014",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+  "issue": "#2720",
   "base": "a39de06758ae08d506fad5b45b56742c932051da",
   "source_checkpoint": "703e584244354a533df4417535cdc36f984360cb",
   "source_author": {
@@ -154,7 +154,7 @@
       "disposition": "deferred",
       "summary": "Matched scalar declarations remain for animation, collision initialization, mesh SetFile, daPly_c Hurt and DropShadow interfaces. Issue2720 explicitly leaves its items5/6 outside this cleanup; applicable shared class follow-ups include3791,3801 and3784.",
       "location": "src/game/actors/d_a_piano.cpp local extern block and calls",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+      "issue": "#2720",
       "owner": "codex-piano-native-root-coordinator1014; next explicitly claimed producer",
       "reason": "Retained partial reconstruction outside this native construction/local-vector/actor-ID scope; no fresh failed native-ABI experiment or universal compiler limitation is claimed."
     },
@@ -164,7 +164,7 @@
       "disposition": "deferred",
       "summary": "Vector3 pointer views across dActor scalar position members and the flat Matrix4x3 representation remain. Real local Vector3 objects do not repair the shared field grouping or prove original layout types.",
       "location": "src/game/actors/d_a_piano.cpp state helpers and matrices",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+      "issue": "#2720",
       "owner": "codex-piano-native-root-coordinator1014; next explicitly claimed producer",
       "reason": "Retained partial reconstruction outside this native construction/local-vector/actor-ID scope; no fresh failed native-ABI experiment or universal compiler limitation is claimed."
     },
@@ -174,7 +174,7 @@
       "disposition": "deferred",
       "summary": "Address-named free functions and Vec3-pointer helper declarations remain current configured interfaces. Radius/height setters and original source names are not reconstructed.",
       "location": "src/game/actors/d_a_piano.cpp helpers/local externs",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+      "issue": "#2720",
       "owner": "codex-piano-native-root-coordinator1014; next explicitly claimed producer",
       "reason": "Retained partial reconstruction outside this native construction/local-vector/actor-ID scope; no fresh failed native-ABI experiment or universal compiler limitation is claimed."
     },
@@ -184,7 +184,7 @@
       "disposition": "deferred",
       "summary": "Existing volatile position/angle accesses, sine-table order, strength-reduction pragmas and state-dispatch reload forms remain. Their exact bytes do not uniquely recover original syntax.",
       "location": "src/game/actors/d_a_piano.cpp search/attack/shadow helpers",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+      "issue": "#2720",
       "owner": "codex-piano-native-root-coordinator1014; next explicitly claimed producer",
       "reason": "Retained partial reconstruction outside this native construction/local-vector/actor-ID scope; no fresh failed native-ABI experiment or universal compiler limitation is claimed."
     },
@@ -194,7 +194,7 @@
       "disposition": "deferred",
       "summary": "The external g_profile_PIANO and CLPS payload are not reconstructed. Existing asset-handle classes/state table ownership remain unchanged.",
       "location": "src/game/actors/d_a_piano.cpp resource definitions and InitResources",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+      "issue": "#2720",
       "owner": "codex-piano-native-root-coordinator1014; next explicitly claimed producer",
       "reason": "Retained partial reconstruction outside this native construction/local-vector/actor-ID scope; no fresh failed native-ABI experiment or universal compiler limitation is claimed."
     },
@@ -204,7 +204,7 @@
       "disposition": "deferred",
       "summary": "Scoped/global declaration ratchets pass with no new disagreement. Existing 175 scoped findings and 7477 global disagreements remain; this is not universal declaration agreement.",
       "location": "check_decl_agreement results for this Source and its symbol population",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2720",
+      "issue": "#2720",
       "owner": "codex-piano-native-root-coordinator1014; next explicitly claimed producer",
       "reason": "Retained partial reconstruction outside this native construction/local-vector/actor-ID scope; no fresh failed native-ABI experiment or universal compiler limitation is claimed."
     }

@@ -1,9 +1,5 @@
 #include "types.h"
-
-typedef struct MessageBank {
-    u32 opaque[3];
-    u32 sectionCount;
-} MessageBank;
+#include "dsmt/message_bank.h"
 
 typedef struct MessageSection {
     u32 tag;

@@ -1,8 +1,8 @@
 {
   "id": "arm9/cstd6",
   "module": "arm9",
-  "source": "src/cstd6.cpp",
-  "promoted_source": "src/cstd6.cpp",
+  "source": "src/cstd6.c",
+  "promoted_source": "src/cstd6.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

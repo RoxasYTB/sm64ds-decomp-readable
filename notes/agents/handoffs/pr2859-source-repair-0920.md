@@ -8,7 +8,7 @@ source review and current-main composition acceptance remain pending.
   `4407c8471ed3299ea16d9cc899020e3232ac6ee9`.
 - Branch: `review/pr2859-0920`; worktree: `C:/tmp/sm64ds-review2859-0920`.
 - Protocol pin: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`.
-- PR: https://github.com/tangosdev/sm64ds-decomp/pull/2859.
+- PR: PR #2859.
 - Seven owned paths only: class TU/header/manifest, this handoff, the experiment
   record, dMeter_c RenderTimeTimer, and the Timer static initializer.
 
@@ -80,7 +80,7 @@ global/weak definition and relocation agrees when keyed by owning symbol.
 An independent reviewer must judge this exact candidate and the coordinator's
 eventual current-main composition. The coordinator owns the reserved attribution
 and declaration-baseline reconciliation, publication and integration. Remaining
-reconstruction is tracked in [follow-up #2866](https://github.com/tangosdev/sm64ds-decomp/issues/2866). No external ledger or declaration header was
+reconstruction is tracked in follow-up #2866. No external ledger or declaration header was
 edited. The independent reviewer must confirm the follow-up scope and owner before
 partial source acceptance; shared interface debt is not a compiler limitation.
 Local logs, probe objects and private receipts remain under ignored build paths.

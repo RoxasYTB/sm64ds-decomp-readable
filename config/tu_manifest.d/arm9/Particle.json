@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x020226d4..0x020233d4, 31 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
-    "TOP EDGE: src/unnamed/arm9/0202/func_020226d0.c (0x020226d0..0x020226d4) ends exactly where the run begins -- a four-byte helper with no Particle affinity. BOTTOM EDGE: src/GetActorDebugName.c (0x020233d4..0x020233f0) begins exactly where the run ends and belongs to the actor-debug name table, not the particle engine.",
+    "TOP EDGE: src/unnamed/arm9/0202/func_020226d0.c (0x020226d0..0x020226d4) ends exactly where the run begins -- a four-byte helper with no Particle affinity. BOTTOM EDGE: src/GetActorDebugName.cpp (0x020233d4..0x020233f0) begins exactly where the run ends and belongs to the actor-debug name table, not the particle engine.",
     "FAMILY COMPLETE: every member of the run either is a real Particle:: member (SysTracker lifecycle, Texture allocators, System::FromUniqueID, RenderAll, SetSelfDestructFlag), carries a Particle:: mangled symbol as an extern \"C\" identifier (System::New and its fixed-effect-id wrappers, RunningSlidingDustAt, NewSimple), or is an address-named System::New call wrapper touching the same gParticleControl singleton / callback bank. Particle_AllocFromHeap is the bump allocator Initialise hands to the manager."
   ],
   "sections": [

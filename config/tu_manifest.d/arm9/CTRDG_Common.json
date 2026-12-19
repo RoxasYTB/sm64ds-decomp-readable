@@ -1,8 +1,8 @@
 {
   "id": "arm9/CTRDG_Common",
   "module": "arm9",
-  "source": "src/engine/ctrdg/CTRDG_Common.cpp",
-  "promoted_source": "src/engine/ctrdg/CTRDG_Common.cpp",
+  "source": "src/engine/ctrdg/CTRDG_Common.c",
+  "promoted_source": "src/engine/ctrdg/CTRDG_Common.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

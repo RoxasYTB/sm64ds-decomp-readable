@@ -1,6 +1,7 @@
 #include "types.h"
 #include "Ov007BgLayer.h"
 #include "Ov007BinFile.h"
+#include "dsmt/g2d.h"
 
 typedef struct Ov007ScreenBlock {
     int width;
@@ -11,8 +12,6 @@ typedef struct Ov007ScreenBlock {
 
 #define SCREEN_TILES_X 32
 #define SCREEN_TILES_Y 24
-
-extern Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 width, u16 height);
 
 Ov007BgLayer *BgLayer_CreateFromFile(int screenFile, int bg, int priority) {
     Ov007ScreenBlock header;

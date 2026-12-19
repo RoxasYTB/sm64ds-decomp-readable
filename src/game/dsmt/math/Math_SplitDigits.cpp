@@ -1,4 +1,5 @@
 #include "nitro/fx/fx_cp.h"
+#include "dsmt/math.h"
 
 int Math_SplitDigits(int value, int digitCount, char *digits, int base) {
     int significant = 0;

@@ -1,7 +1,7 @@
 {
   "schema": "native-data-campaign-evidence-v1",
   "task": "data-cup-native1017",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4039",
+  "issue": "#4039",
   "producer": "codex-cup-native1017",
   "base": "5d16d3fa46e9689c797d1c18d4396ae2039c38f9",
   "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
@@ -703,7 +703,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -745,8 +745,8 @@
     {
       "disposition": "deferred",
       "id": "CUP-03",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
-      "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue": "#2492",
+      "issue_url": "#2492",
       "kind": "reconstruction",
       "location": "See exact candidate handoff",
       "next_owner": "issue2492 humanizer/integrator support through andrewboudreau",
@@ -781,8 +781,8 @@
     {
       "disposition": "deferred",
       "id": "CUP-06",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
-      "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue": "#2492",
+      "issue_url": "#2492",
       "kind": "reconstruction",
       "location": "See exact candidate handoff",
       "next_owner": "issue2492 humanizer/integrator support through andrewboudreau",
@@ -809,7 +809,7 @@
     {
       "disposition": "deferred",
       "id": "CUP-09",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue": "#2492",
       "kind": "reconstruction",
       "location": "include/dScMgCup_c.h:CupPosition; src/actors/dScMgCup_c.cpp:member accesses and InitResources",
       "owner": "issue2492 humanizer/integrator support through andrewboudreau",
@@ -1054,7 +1054,7 @@
     {
       "disposition": "deferred",
       "id": "MG0930-RECON01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3317",
+      "issue": "#3317",
       "kind": "reconstruction",
       "location": "src/actors/dScMgSlots.cpp; src/actors/dScMgSmartball_c.cpp",
       "owner": "codex-mg-finish-0930 coordinator / issue3317 next producer",
@@ -1064,7 +1064,7 @@
     {
       "disposition": "deferred",
       "id": "MG0930-SLOT01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3317",
+      "issue": "#3317",
       "kind": "reconstruction",
       "location": "src/_ZN12dScMgSlot1_c8BehaviorEv.cpp; config/tu_manifest.d/ov006/dScMgSlot1_c+dScMgSlot3_c.json",
       "owner": "codex-mg-finish-0930 coordinator / issue3317 next producer",
@@ -1099,8 +1099,8 @@
     {
       "disposition": "deferred",
       "id": "SOUND-RECON01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
-      "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue": "#2492",
+      "issue_url": "#2492",
       "kind": "reconstruction",
       "location": "src/actors/dScMgSound_c.cpp",
       "next_owner": "issue2492 humanizer/integrator support through andrewboudreau",
@@ -1131,7 +1131,7 @@
       "location": "Cup external animation sequences and existing method/component source",
       "summary": "Native PMFs, profile, RTTI/vtable and effect/shuffle tables are now compiler-owned. External animation sequences, manual lifecycle/raw components and original identifiers/TU boundary remain unresolved.",
       "reason": "This continuation owns the complete516-byte initialized-data band and preserves all existing functions/initializer/BSS. Other referenced assets and source reconstruction remain separately scoped.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4039",
+      "issue": "#4039",
       "owner": "Next explicitly claimed Cup reconstruction producer on issue4039"
     },
     {
@@ -1149,7 +1149,7 @@
       "location": "sCupFxFrameSprites atov006:0x0213c064",
       "summary": "Four-byte storage alignment is verified; exact original source syntax or larger grouping is unknown.",
       "reason": "Without explicit alignment the14-byte table follows the13-byte RTTI name atc061 and shifts later objects. The pinned compiler accepts the trailing aligned(4) attribute, retains14-byte object size and emits alignment4. Retail boundaries support this storage requirement without proving historical declaration syntax.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4039",
+      "issue": "#4039",
       "owner": "Next explicitly claimed Cup reconstruction producer"
     }
   ],

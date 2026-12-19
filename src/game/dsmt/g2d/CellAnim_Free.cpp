@@ -1,9 +1,8 @@
 #include "Ov007SpriteBank.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/g2d.h"
 
-extern "C" {
-void CellAnim_Free(Ov007CellAnim *anim) {
-    MenuMem_Free(anim->frames);
-    MenuMem_Free(anim->durations);
-}
+void Ov007CellAnim::Free() {
+    MenuMem_Free(frames);
+    MenuMem_Free(durations);
 }

@@ -3,58 +3,57 @@
 #include "nitro/os/cache.h"
 #include "nitro/gx/g2.h"
 #include "Ov007BgLayer.h"
+#include "decl_common.h"
+#include "dsmt/g2d.h"
 
-extern "C" {
-extern void GX_LoadBG3Scr(void *dst, u32 offset, u32 len);
-
-void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
-    int x = (layer->scrollX + layer->fineScrollX) >> 12;
-    int y = (layer->scrollY + layer->fineScrollY) >> 12;
+void Ov007BgLayer::Upload(int engines) {
+    int x = (scrollX + fineScrollX) >> 12;
+    int y = (scrollY + fineScrollY) >> 12;
     int size;
 
-    if (layer->screen == 0)
+    if (screen == 0)
         return;
 
-    if (layer->dirty != 0) {
-        size = layer->width * layer->height * 2;
-        DC_FlushRange(layer->screen, size);
+    if (dirty != 0) {
+        size = width * height * 2;
+        DC_FlushRange(screen, size);
         if (engines & BG_ENGINE_MAIN) {
-            switch (layer->bg) {
+            switch (bg) {
             case 0:
-                GX_LoadBG0Scr(layer->screen, layer->screenOffset, size);
+                GX_LoadBG0Scr(screen, screenOffset, size);
                 break;
             case 1:
-                GX_LoadBG1Scr(layer->screen, layer->screenOffset, size);
+                GX_LoadBG1Scr(screen, screenOffset, size);
                 break;
             case OV007_BG2:
-                GX_LoadBG2Scr(layer->screen, layer->screenOffset, size);
+                GX_LoadBG2Scr(screen, screenOffset, size);
                 break;
             case OV007_BG3:
-                GX_LoadBG3Scr(layer->screen, layer->screenOffset, size);
+                GX_LoadBG3Scr(screen, screenOffset, size);
                 break;
             }
         }
         if (engines & BG_ENGINE_SUB) {
-            switch (layer->bg) {
+            switch (bg) {
             case 0:
-                GXS_LoadBG0Scr(layer->screen, layer->screenOffset, size);
+                GXS_LoadBG0Scr(screen, screenOffset, size);
                 break;
             case 1:
-                GXS_LoadBG1Scr(layer->screen, layer->screenOffset, size);
+                GXS_LoadBG1Scr(screen, screenOffset, size);
                 break;
             case OV007_BG2:
-                GXS_LoadBG2Scr(layer->screen, layer->screenOffset, size);
+                GXS_LoadBG2Scr(screen, screenOffset, size);
                 break;
             case OV007_BG3:
-                GXS_LoadBG3Scr(layer->screen, layer->screenOffset, size);
+                GXS_LoadBG3Scr(screen, screenOffset, size);
                 break;
             }
         }
-        layer->dirty = 0;
+        dirty = 0;
     }
 
     if (engines & BG_ENGINE_MAIN) {
-        switch (layer->bg) {
+        switch (bg) {
         case 0:
             G2_SetBG0Offset(x, y);
             break;
@@ -71,7 +70,7 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
     }
 
     if (engines & BG_ENGINE_SUB) {
-        switch (layer->bg) {
+        switch (bg) {
         case 0:
             G2S_SetBG0Offset(x, y);
             break;
@@ -86,5 +85,4 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
             break;
         }
     }
-}
 }

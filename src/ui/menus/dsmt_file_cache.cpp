@@ -5,6 +5,7 @@
 #include "dExtAnmTexPat_c.h"
 #include "Ov007MenuMem.h"
 #include "file_cache_ids.h"
+#include "dsmt/file_cache.h"
 
 typedef void *(*Ov007FileLoad)(u16 id);
 typedef void (*Ov007FileRelease)(void *file);
@@ -12,11 +13,8 @@ typedef void (*Ov007FileRelease)(void *file);
 Ov007FileLoad gFileCacheLoadHook;
 Ov007FileRelease gFileCacheReleaseHook;
 void *gFileCacheSlots[FILE_CACHE_SLOT_COUNT];
-extern const u16 gFileCacheFileIds[];
 
 extern "C" void DecompressLZ16(void *src, void *dst);
-
-extern "C" void FileCache_Release(int idx);
 
 void FileCache_Init(int load, int release) {
     int i;
@@ -35,7 +33,7 @@ void FileCache_ReleaseAll(void) {
     gFileCacheReleaseHook = 0;
 }
 
-extern "C" void *FileCache_Get(int idx) {
+void *FileCache_Get(int idx) {
     if (idx == FILE_CACHE_NONE) {
         return 0;
     }

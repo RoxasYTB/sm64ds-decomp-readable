@@ -2,6 +2,7 @@
 #include "nitro/fx/fx.h"
 #include "Ov007Spring.h"
 #include "nitro/fx/fx_cp.h"
+#include "dsmt/picker.h"
 
 int Follower_PullToward(Ov007Follower *follower, VecFx32 *target, int pull, int reach, int snapRadius) {
     int dx, dy, distanceSquared, distance, pullPerUnit;

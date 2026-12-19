@@ -19,6 +19,14 @@
 #include "menu_sound_ids.h"
 #include "menu_pad_ids.h"
 #include "nitro/pad/pad.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/input_lock.h"
+#include "dsmt/math.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/picker.h"
+#include "dsmt/picker_scene.h"
 
 #define PICKER_ALPHA_MAX 31
 #define PICKER_IDLE_FRAMES 240
@@ -195,44 +203,7 @@ typedef struct Vec3Words {
     fx32 w[3];
 } Vec3Words;
 
-extern Ov007PickerScene *sPickerScene;
 Ov007PickerSprites *sPickerSprites;
-extern s16 gPickerAllSnappedFrames[];
-
-extern const u16 gPickerScaleAnimPeriods[];
-extern const Ov007PickerParams gPickerParams;
-extern const unsigned char gPickerSpringSets[];
-
-extern "C" void MTX_Rot22_(Matrix2x2 *mtx, fx32 sinVal, fx32 cosVal);
-extern "C" void Portrait_LoadNextDrawing(int idx);
-extern void MenuSound_UpdateTempoLoop(int v);
-extern void MenuSound_UpdateModulationLoop(int a, int b);
-extern void MenuSound_UpdateSpeedLoop(int a0, int a1);
-extern void MenuSound_KeepLoop(int idx);
-extern "C" int MenuSound_Play(int a);
-extern "C" void Camera_Unproject(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
-extern int InputLock_IsSet(int i);
-extern "C" int Math_Random(int);
-extern "C" unsigned short Color_Blend(int t, int a, int b);
-extern "C" void Picker_DrawAll(void *c, int a1, int a2, int a3, int a4);
-extern "C" void Picker_DrawHighlighted(Ov007Picker *c, int a1, int a2, int a3, int a4,
-                                    unsigned short a5, int a6);
-extern "C" void Picker_Simulate(void *, int);
-extern "C" void Picker_TransformRest(void *obj, Matrix2x2 *m);
-extern "C" void Picker_ScaleLinkDirs(Ov007Picker *self, int m1, int m2);
-extern "C" void Picker_JitterLinks(void *c, int a, int b, int d, int e, int f);
-extern "C" void Picker_Grab(Ov007Picker *, VecFx32 *, int);
-extern "C" void Picker_GetCenter(Ov007Picker *picker, VecFx32 *out);
-extern "C" int Picker_SumProgress(void *o);
-extern "C" int Picker_CountPoints(void *p);
-extern "C" void Picker_ResetPoints(Ov007Picker *c);
-extern "C" void Picker_RebuildLinks(void *o);
-extern "C" int Tween_Update(void *p);
-extern "C" void Tween_Free(void *);
-extern "C" Ov007Tween *Tween_Create(s32 *out);
-extern "C" void MenuState_Update(Ov007MenuState *state);
-extern "C" void MenuState_Free(void *state);
-extern "C" void *MenuState_Create(int a);
 
 int PickerScene_UpdateReplay(int param) {
     int r4;
@@ -822,7 +793,7 @@ void PickerScene_UpdatePicker(void) {
     PickerScene_UpdateScaleAnim();
     PickerScene_UpdateMoveAnim();
     sPickerScene->picker->springConstants =
-        (int *)(gPickerSpringSets + sPickerScene->springSet * PICKER_SPRING_SET_SIZE);
+        (const int *)(gPickerSpringSets + sPickerScene->springSet * PICKER_SPRING_SET_SIZE);
     Picker_Simulate(sPickerScene->picker, 0);
 }
 
@@ -1199,7 +1170,7 @@ void PickerScene_UpdateEdit(void) {
     }
 }
 
-extern "C" void PickerScene_Create(int mode, int drawingIndex) {
+void PickerScene_Create(int mode, int drawingIndex) {
     int centerY, size, spriteMode, startAlpha;
     int i;
     Ov007Sprite *sprite;
@@ -1213,13 +1184,13 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     sPickerSprites = (Ov007PickerSprites *)MenuMem_Alloc(0, sizeof(Ov007PickerSprites));
 
     sPickerScene->picker =
-        Picker_Create(PICKER_MAX_GROUPS, PICKER_MAX_POINTS, PICKER_PATH_CAPACITY, gMenuWork->cameras[0], (void *)&gPickerParams,
-                            (void *)gPickerSpringSets);
+        Picker_Create(PICKER_MAX_GROUPS, PICKER_MAX_POINTS, PICKER_PATH_CAPACITY, gMenuWork->cameras[0], &gPickerParams,
+                            (const int *)gPickerSpringSets);
 
-    sPickerScene->states[PICKER_MACHINE_MAIN] = (Ov007MenuState *)MenuState_Create(0);
-    sPickerScene->states[PICKER_MACHINE_DISPLAY] = (Ov007MenuState *)MenuState_Create(-1);
-    sPickerScene->states[PICKER_MACHINE_SCALE_ANIM] = (Ov007MenuState *)MenuState_Create(0);
-    sPickerScene->states[PICKER_MACHINE_MOVE_ANIM] = (Ov007MenuState *)MenuState_Create(0);
+    sPickerScene->states[PICKER_MACHINE_MAIN] = (Ov007MenuState *)Ov007MenuState::Create(0);
+    sPickerScene->states[PICKER_MACHINE_DISPLAY] = (Ov007MenuState *)Ov007MenuState::Create(-1);
+    sPickerScene->states[PICKER_MACHINE_SCALE_ANIM] = (Ov007MenuState *)Ov007MenuState::Create(0);
+    sPickerScene->states[PICKER_MACHINE_MOVE_ANIM] = (Ov007MenuState *)Ov007MenuState::Create(0);
 
     sPickerScene->springSet = PICKER_SPRINGS_DEFAULT;
     sPickerScene->introVariant = 0;
@@ -1258,8 +1229,8 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
         sprite->height = (s16)size;
         sprite->alpha = startAlpha;
 
-        Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
-        Sprite_PlaceInWorld(sprite, gMenuWork->cameras[1]);
+        sprite->SizeForCamera(gMenuWork->cameras[1]);
+        sprite->PlaceInWorld(gMenuWork->cameras[1]);
     }
 
     sPickerSprites->sprites[2] = Sprite_Create(1);
@@ -1286,8 +1257,8 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     sPickerSprites->sprites[2]->depth = itemSprite->depth - 0x10;
     sPickerSprites->sprites[3]->depth = itemSprite->depth - 0xff;
 
-    Sprite_SizeForCamera(sPickerSprites->sprites[2], gMenuWork->cameras[1]);
-    Sprite_SizeForCamera(sPickerSprites->sprites[3], gMenuWork->cameras[1]);
+    sPickerSprites->sprites[2]->SizeForCamera(gMenuWork->cameras[1]);
+    sPickerSprites->sprites[3]->SizeForCamera(gMenuWork->cameras[1]);
 
     sPickerScene->strokeTime = 0;
     sPickerScene->tweens[0]->to = FX32_CONST(0.5);
@@ -1311,7 +1282,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     Portrait_LoadNextDrawing(drawingIndex);
 }
 
-extern "C" void PickerScene_Destroy(void) {
+void PickerScene_Destroy(void) {
     int i;
 
     if (sPickerScene == 0)
@@ -1326,17 +1297,17 @@ extern "C" void PickerScene_Destroy(void) {
     Tween_Free(sPickerScene->tweens[1]);
 
     for (i = 0; i < 2; i++)
-        Sprite_Destroy(sPickerSprites->sprites[i]);
+        sPickerSprites->sprites[i]->Destroy();
 
-    Sprite_Destroy(sPickerSprites->sprites[2]);
-    Sprite_Destroy(sPickerSprites->sprites[3]);
+    sPickerSprites->sprites[2]->Destroy();
+    sPickerSprites->sprites[3]->Destroy();
     MenuMem_Free(sPickerScene);
     sPickerScene = 0;
     MenuMem_Free(sPickerSprites);
     sPickerSprites = 0;
 }
 
-extern "C" void PickerScene_Update(void) {
+void PickerScene_Update(void) {
     Ov007MenuState *p;
     short st;
     int ticks;
@@ -1539,10 +1510,10 @@ void PickerScene_DrawSprites(Ov007Camera *camera) {
             b->screenY += (-d) << 8;
             break;
         }
-        Sprite_PlaceInWorld(sPickerSprites->sprites[1], gMenuWork->cameras[1]);
+        sPickerSprites->sprites[1]->PlaceInWorld(gMenuWork->cameras[1]);
     }
-    Sprite_Draw(sPickerSprites->sprites[0]);
-    Sprite_Draw(sPickerSprites->sprites[1]);
+    sPickerSprites->sprites[0]->Draw();
+    sPickerSprites->sprites[1]->Draw();
 
     {
         Ov007PickerScene *c;
@@ -1580,10 +1551,10 @@ void PickerScene_DrawSprites(Ov007Camera *camera) {
     p_c->scaleX = FX32_CONST(1.0) - scale;
     p_10->screenX = p5->item->posX;
     p_10->screenY = p5->item->posY;
-    Sprite_PlaceInWorld(p_c, camera);
-    Sprite_PlaceInWorld(p_10, camera);
-    Sprite_Draw(p_c);
-    Sprite_Draw(p_10);
+    p_c->PlaceInWorld(camera);
+    p_10->PlaceInWorld(camera);
+    p_c->Draw();
+    p_10->Draw();
 }
 
 int PickerScene_IsIdle(void) {
@@ -1595,11 +1566,11 @@ int PickerScene_IsAwaitingTap(void) {
     return sPickerScene->awaitingTap;
 }
 
-extern "C" Ov007MenuState *PickerScene_GetMainState(void) {
+Ov007MenuState *PickerScene_GetMainState(void) {
     return sPickerScene->states[PICKER_MACHINE_MAIN];
 }
 
-extern "C" Ov007MenuState *PickerScene_GetDisplayState(void) {
+Ov007MenuState *PickerScene_GetDisplayState(void) {
     return sPickerScene->states[PICKER_MACHINE_DISPLAY];
 }
 

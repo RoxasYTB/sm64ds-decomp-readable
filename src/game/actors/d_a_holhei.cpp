@@ -41,7 +41,6 @@ struct HolheiState {
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern int gLevelMinY;
 extern dCamera_c *gCamera;
-extern "C" int ApproachAsymptoticMinStep(void *, int, int, int, int);
 extern signed char gCurrentSublevel;
 extern "C" int AngleDiff(int a, int b);
 

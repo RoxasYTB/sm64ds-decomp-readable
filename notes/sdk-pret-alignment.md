@@ -82,10 +82,10 @@ check against, and they don't.
 
 The single-function SDK files sit between these runs: GX_state.c's GX_InitGXState
 is src/GX_InitGXState.c (0x02053d9c, 0x80), and MI_swap.c's MI_SwapWord is src/MI_SwapWord.c (0x0205a74c).
-OS_init.c's OS_Init is src/OS_Init.cpp (0x02058c84). It makes pret's calls in pret's order, which names
+OS_init.c's OS_Init is src/OS_Init.c (0x02058c84). It makes pret's calls in pret's order, which names
 each callee: PXI_init.c's PXI_Init (src/PXI_Init.c, 0x0205b858), MI_wram.c's MI_SetWramBank
-(src/MI_SetWramBank.c), OS_valarm.c's OS_InitVAlarm (src/OS_InitVAlarm.cpp), OS_reset.c's
-OS_InitReset (arm9/OS_Reset), CTRDG_Init (src/engine/ctrdg/CTRDG_Proc.cpp) and PM_Init
+(src/MI_SetWramBank.c), OS_valarm.c's OS_InitVAlarm (src/OS_InitVAlarm.c), OS_reset.c's
+OS_InitReset (arm9/OS_Reset), CTRDG_Init (src/engine/ctrdg/CTRDG_Proc.c) and PM_Init
 (src/engine/spi/PM.c).
 OS_timer.c's OSi_SetTimerReserved is src/OSi_SetTimerReserved.c (0x02059624, 0x1c), between the
 OS_exception.c and OS_tick.c runs.

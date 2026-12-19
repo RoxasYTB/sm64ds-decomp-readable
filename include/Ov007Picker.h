@@ -75,8 +75,8 @@ typedef struct Ov007Picker {
 
     int totalPoints;
 
-    int *springConstants;
-    Ov007PickerParams *params;
+    const int *springConstants;
+    const Ov007PickerParams *params;
     Ov007StrokePath *path;
 
     VecFx32 *pathPoints;
@@ -149,8 +149,7 @@ void Picker_BuildGroup(Ov007Picker *picker, int idx);
 void Picker_LoadDrawing(Ov007Picker *picker, int count, const int *pointCounts,
                          const void *xCoords, const void *yCoords,
                          const int *const *progressThresholds, int mode);
-Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
-                                 struct Ov007Camera *camera, void *params, void *springConstants);
+Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity, struct Ov007Camera *camera, const Ov007PickerParams *params, const int *springConstants);
 
 #ifdef __cplusplus
 }

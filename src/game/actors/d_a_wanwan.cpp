@@ -79,7 +79,6 @@ extern int sWanwanContactOffset[];
 extern dCamera_c *gCamera;
 
 int AngleDiff(int a, int b);
-int ApproachAsymptoticMinStep(void *p, int a, int b, int c, int d);
 }
 
 namespace cstd {

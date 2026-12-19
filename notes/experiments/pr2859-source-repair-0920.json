@@ -1280,7 +1280,7 @@
         "owned_contract": "void (void *, void *, int)",
         "definitions": [
           {
-            "path": "src/Vec3_Asr.c",
+            "path": "src/Vec3_Asr.cpp",
             "line": 2,
             "contract": "void (Vec3 *, Vec3 *, int)"
           }

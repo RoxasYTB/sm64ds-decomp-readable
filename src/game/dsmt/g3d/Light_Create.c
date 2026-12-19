@@ -1,12 +1,10 @@
 #include "types.h"
 #include "Ov007Light.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/g3d.h"
 
-extern VecFx32 gLightDefaultSource;
-extern void Light_UpdateDirection(Ov007Light *light);
-
-Ov007Light *Light_Create(int id) {
-    Ov007Light *light = MenuMem_Alloc(0, sizeof(Ov007Light));
+Ov007Light *Light_Create(GXLightId id) {
+    Ov007Light *light = (Ov007Light *)MenuMem_Alloc(0, sizeof(Ov007Light));
     light->id = id;
     light->source = gLightDefaultSource;
     {

@@ -2,9 +2,10 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
-extern "C" void MTX_Identity44_(void *matrix);
+#include "dsmt/g3d.h"
+#include "math/Matrix.h"
 
-extern "C" void Camera_Reset(Ov007Camera *cam) {
+void Camera_Reset(Ov007Camera *cam) {
     cam->eye.y = 0;
     cam->eye.x = cam->eye.y;
     cam->eye.z = FX32_ONE;

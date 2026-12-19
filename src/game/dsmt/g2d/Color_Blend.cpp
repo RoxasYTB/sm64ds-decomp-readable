@@ -1,10 +1,10 @@
+#include "dsmt/g2d.h"
 #define COLOR_RED_MASK   0x1f
 #define COLOR_GREEN_MASK 0x3e0
 #define COLOR_GREEN_SHIFT 5
 #define COLOR_BLUE_MASK  0x7c00
 #define COLOR_BLUE_SHIFT 10
 
-extern "C" {
 #define BLEND(out, fraction, from, to, mask, shift) \
   do { \
     if ((fraction) >= 0x1000) (out) = ((to) & (mask)) >> (shift); \
@@ -22,5 +22,4 @@ unsigned short Color_Blend(int fraction, int from, int to) {
     BLEND(green, fraction, from, to, COLOR_GREEN_MASK, COLOR_GREEN_SHIFT);
     BLEND(blue, fraction, from, to, COLOR_BLUE_MASK, COLOR_BLUE_SHIFT);
     return (unsigned short)(red | (green << COLOR_GREEN_SHIFT) | (blue << COLOR_BLUE_SHIFT));
-}
 }

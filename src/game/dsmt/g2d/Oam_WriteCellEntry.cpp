@@ -1,14 +1,12 @@
 #include "nitro/gx/gxcommon.h"
 #include "Ov007SpriteBank.h"
+#include "dsmt/g2d.h"
 enum { FLIP_HORIZONTAL = 0x10000000, FLIP_VERTICAL = 0x20000000, FLIP_BOTH = 0x30000000 };
 static inline int HasOamFlip(int mode, int axis) {
     int singleAxis = mode == axis ? 1 : 0;
     int bothAxes = mode == FLIP_BOTH ? 1 : 0;
     return singleAxis | bothAxes;
 }
-extern "C" {
-extern unsigned short gObjWidthTable[][4];
-extern unsigned short gObjHeightTable[][4];
 
 void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
                          unsigned char prio, int flip, int mosaic, int affineIdx) {
@@ -61,5 +59,4 @@ void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int
     } else {
         dst->attr01 &= ~OAM_ATTR0_MOSAIC;
     }
-}
 }

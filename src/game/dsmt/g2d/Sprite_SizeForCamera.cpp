@@ -5,24 +5,24 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 
-extern "C" void Sprite_SizeForCamera(Ov007Sprite *sprite, Ov007Camera *camera) {
+void Ov007Sprite::SizeForCamera(Ov007Camera *camera) {
     {
-        int x = sprite->depth;
+        int x = depth;
         int idx = camera->fovy >> 4;
         s16 cosFov = FX_CosIdx(idx);
         if (x < 0)
             x = -x;
         s16 sinFov = FX_SinIdx(idx);
-        sprite->worldWidth = FX_Div(FX_MUL((sprite->width << 12), FX_MUL(sinFov, x)), cosFov * 96);
+        worldWidth = FX_Div(FX_MUL((width << 12), FX_MUL(sinFov, x)), cosFov * 96);
     }
     {
-        int x = sprite->depth;
+        int x = depth;
         int idx = camera->fovy >> 4;
         s16 cosFov = FX_CosIdx(idx);
         if (x < 0)
             x = -x;
         s16 sinFov = FX_SinIdx(idx);
-        sprite->worldHeight =
-            FX_Div(FX_MUL((sprite->height << 12), FX_MUL(sinFov, x)), cosFov * 96);
+        worldHeight =
+            FX_Div(FX_MUL((height << 12), FX_MUL(sinFov, x)), cosFov * 96);
     }
 }

@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and resumption
 
-- Task: `issue-2412-humanizer-2`, stage `revise`, issue https://github.com/tangosdev/sm64ds-decomp/issues/2412.
+- Task: `issue-2412-humanizer-2`, stage `revise`, issue #2412.
 - Producer session: `codex-humanizer-moneybag-20260907-01`, harness Codex. Global fleet coordinator: `fleet-0907`; delegated repair coordinator: `codex-humanizer-fixes-20260907-01`.
 - Branch: `cpp/humanizer-moneybag-0907`. Accepted input and repair base: `11ef9a7ddb14e5682585d2461282f24cc316aaec`.
 - This follows the landed daGmch_c promotion in #2431 (`dff597026`). The original class scout base remains `a81adfa3702637cf566bcc97167786387eb582e6`, as recorded in the preserved facts; it is not this repair's input.

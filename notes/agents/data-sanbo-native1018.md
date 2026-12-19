@@ -1,6 +1,6 @@
 # Sanbo native data
 
-Task `data-sanbo-native1018`, issue [4078](https://github.com/tangosdev/sm64ds-decomp/issues/4078).
+Task `data-sanbo-native1018`, issue 4078.
 The input and tested dependency is `d8e9946bc1f40ece143f28a8dac040f66c40b4fc`.
 The active queue workflow is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`.
 The queue records the immutable candidate and independent review. No merge is
@@ -9,7 +9,7 @@ authorized by this handoff.
 ## Source and storage
 
 This change assigns the complete ov096 data interval
-`[0x02137920, 0x02137a54)` to `src/game/actors/d_a_sanbo.cpp`. It contains 307
+`0x02137920, 0x02137a54)` to `src/game/actors/d_a_sanbo.cpp`. It contains 307
 bytes of native objects and one natural alignment byte. The existing code,
 392-byte static initializer, constructor slot and 136-byte BSS range remain
 source-owned. This is an evidenced reconstruction assignment; it does not prove
@@ -68,7 +68,7 @@ other headers remain unchanged. Existing address-keyed contributor credit is
 preserved. The twenty predecessor findings and all current findings are carried
 in the experiment record and queue lineage.
 
-[PR 3937](https://github.com/tangosdev/sm64ds-decomp/pull/3937) historically
+[PR 3937 historically
 proposed twelve raw two-word constants for these 96 PMF bytes at head
 `4ac26ae9dab80c1880fe5b7cd63abe420771721d`. An initial inspection before fetching
 that commit incorrectly inferred that the files were missing; the fetched files

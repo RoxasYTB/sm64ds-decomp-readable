@@ -1,6 +1,6 @@
 {
   "task": "data-dsmt-native1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+  "issue": "#4085",
   "base": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -1623,7 +1623,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-1",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "shared scene/minigame headers",
       "owner": "codex-pr2955-integrator1017",
@@ -1633,7 +1633,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-2",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "raw enclosing scene layouts and Smartball byte-reader boundaries",
       "owner": "codex-pr2955-integrator1017",
@@ -1643,7 +1643,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-3",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
       "owner": "codex-pr2955-integrator1017",
@@ -1653,7 +1653,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-4",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "legacy member-pointer and raw ABI boundaries",
       "owner": "codex-pr2955-integrator1017",
@@ -1703,7 +1703,7 @@
     {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -1733,7 +1733,7 @@
       "location": "ov007:0x02103290..0x021032a8; include/decl_common.h",
       "summary": "Six-callback interface table remains ROM-owned pending a coordinated shared declaration repair.",
       "reason": "The existing scalar-int declaration conflicts with a readable six-pointer aggregate. Header owner jump-contract-repair-0918 remains active. No raw integer address array, fake alias or hidden conflicting extern bypass is introduced.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "issue": "#4085",
       "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1743,7 +1743,7 @@
       "location": "ov007:0x02103330..0x02103340",
       "summary": "Sixteen trailing bytes remain unclaimed and their role is unknown.",
       "reason": "They lie after the measured full80-byte vtable; no evidence licenses them as compiler padding or this TU's object.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "issue": "#4085",
       "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1753,7 +1753,7 @@
       "location": "dScDSMT_c_classInit",
       "summary": "Retain the inherited manual construction bridge.",
       "reason": "This slice types the factory boundary and profile while preserving prior allocation, base calls, vptr stores and out-of-line fader call. It does not claim a recovered constructor or a new proof that all native-constructor forms are impossible.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "issue": "#4085",
       "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1763,7 +1763,7 @@
       "location": "d_s_dsmt.cpp shared data accesses and command dispatcher",
       "summary": "Existing raw shared-layout views, local FileSaveData layout and helper names remain partial.",
       "reason": "Data ownership does not resolve those class/interface contracts. Current source readability and every prior definition are preserved.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "issue": "#4085",
       "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1773,7 +1773,7 @@
       "location": "Pending-music scalar, helper names and TU grouping",
       "summary": "Consumer roles are evidenced; original identifiers and original source boundaries are not recovered.",
       "reason": "The scalar retains its address-derived configured/shared identity while the header is reserved. RTTI class spellings are ABI facts; the new source grouping is a reconstruction.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "issue": "#4085",
       "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
     },
     {

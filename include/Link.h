@@ -39,6 +39,8 @@
 #define LINK_STATUS_RECEIVED        0x4000
 #define LINK_STATUS_SHARING         0x8000
 
+struct TPData;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -46,6 +48,16 @@ extern "C" {
 u16 GetLinkStatus(u16);
 void ClearLinkErrors(void);
 
+void Link_Step(void);
+int Link_GetMode(void);
+int Link_GetPresentPlayerCount(void);
+unsigned short Link_GetPlayerKeys(int);
+struct TPData *Link_GetPlayerTouch(int);
+void Link_SetLocalInputYaw(int);
+int Link_IsLoadSignalRaised(void);
+void Link_DropLoadRequest(void);
+int Link_CheckFileResult(int);
+int Link_HasFileReadFailed(void);
 #ifdef __cplusplus
 }
 #endif

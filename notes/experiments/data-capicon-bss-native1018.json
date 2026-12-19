@@ -1,6 +1,6 @@
 {
   "task": "data-capicon-bss-native1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+  "issue": "#4101",
   "base": "2ce7feae14acb61960daa513f01d9c7e2dcd59ef",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -41,7 +41,7 @@
     "capicon-shared-data-001": {
       "disposition": "deferred",
       "id": "capicon-shared-data-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "reconstruction",
       "location": "ARM9 data_0209f3e8 and OV001 020ad620 onward",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
@@ -51,7 +51,7 @@
     "capicon-source-reconstruction-001": {
       "disposition": "deferred",
       "id": "capicon-source-reconstruction-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "reconstruction",
       "location": "src/ui/hud/d_cap_icon.cpp and include/CapIcon.h",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
@@ -61,7 +61,7 @@
     "capicon-tu-boundary-001": {
       "disposition": "deferred",
       "id": "capicon-tu-boundary-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "reconstruction",
       "location": "ov001:020ad450..020ad478",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
@@ -84,7 +84,7 @@
         "build/capicon-final-ownership.json"
       ],
       "id": "capicon-prepared-relocation-rationale-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "provenance",
       "location": "config/tu_manifest.d/ov001/dCapIcon_c.json notes and notes/agents/data-capicon-native1018.md",
       "owner": "codex-capicon-native1018",
@@ -126,7 +126,7 @@
     {
       "disposition": "deferred",
       "id": "capicon-shared-data-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "reconstruction",
       "location": "ARM9 data_0209f3e8 and OV001 020ad620 onward",
       "owner": "codex-capicon-bss-native1018",
@@ -136,7 +136,7 @@
     {
       "disposition": "deferred",
       "id": "capicon-source-reconstruction-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "reconstruction",
       "location": "src/ui/hud/d_cap_icon.cpp and include/CapIcon.h",
       "owner": "codex-capicon-bss-native1018",
@@ -146,7 +146,7 @@
     {
       "disposition": "deferred",
       "id": "capicon-tu-boundary-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "reconstruction",
       "location": "ov001:020ad450..020ad478",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
@@ -169,7 +169,7 @@
         "build/bss-final-ownership.json"
       ],
       "id": "capicon-prepared-relocation-rationale-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "kind": "provenance",
       "location": "config/tu_manifest.d/ov001/dCapIcon_c.json notes and notes/agents/data-capicon-native1018.md",
       "owner": "codex-capicon-bss-native1018",
@@ -183,7 +183,7 @@
       "disposition": "deferred",
       "summary": "Minimal three-entry flag arrays retain original extent ambiguity.",
       "reason": "Both three- and four-entry native probes reproduce all functions and the32-byte layout. All observed character populations are0..2, so minimal three entries plus alignment are used; the ROM does not establish the original declaration length.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "owner": "codex-capicon-bss-native1018"
     },
     {
@@ -193,7 +193,7 @@
       "disposition": "deferred",
       "summary": "Observed index3 count access is preserved without asserting its intent.",
       "reason": "Unlink sets mCharacter=3 before reading/decrementing counts[mCharacter]. Four bytes retain this real access. Reset clears only0..2; no observed increment uses3. The apparent lifecycle anomaly is not repaired by this storage reconstruction.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "owner": "codex-capicon-bss-native1018"
     },
     {
@@ -203,7 +203,7 @@
       "disposition": "deferred",
       "summary": "Manager ownership is an evidenced reconstruction assignment.",
       "reason": "Twenty of31 configured incoming references are in the manager and11 in the node TU. Both owner choices compile exactly. Primary request/dispatch responsibility motivates the manager, but does not prove the original TU boundary.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "owner": "codex-capicon-bss-native1018"
     },
     {
@@ -213,7 +213,7 @@
       "disposition": "deferred",
       "summary": "Manager helper/field and call-contract reconstruction remains partial.",
       "reason": "CapNode overlays, int-pointer list walks, encoded helper names, wide-integer address laundering and the inherited five-argument call through a cast to the four-argument func_ov001_020aa858 remain. No claim of complete period-source recovery.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "owner": "codex-capicon-bss-native1018"
     },
     {
@@ -223,7 +223,7 @@
       "disposition": "deferred",
       "summary": "Following32 BSS bytes remain outside this claim.",
       "reason": "Two configured incoming references target ad640/ad644 through shadow-model descriptor unk_2c fields. Remaining sizes/ownership are not inferred from adjacency. Actual final DSD providers are checked for the whole excluded interval.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "owner": "codex-capicon-bss-native1018"
     },
     {
@@ -233,7 +233,7 @@
       "disposition": "deferred",
       "summary": "Six descriptive names are inferred from consumers.",
       "reason": "Flash countdown, dispatch lock, request/dispatch flags, counts and list heads describe observed use; they are not recovered original identifiers. Module-qualified symbol addresses and all31 relocation identities are preserved.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "owner": "codex-capicon-bss-native1018"
     },
     {

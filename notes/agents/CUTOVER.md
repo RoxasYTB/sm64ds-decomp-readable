@@ -34,7 +34,7 @@ From the updated checkout:
 git worktree list --porcelain
 git ls-remote origin 'refs/claims/*'
 git ls-remote origin 'refs/heads/*'
-gh pr list --repo tangosdev/sm64ds-decomp --state open --limit 100
+gh pr list --repo the original decomp --state open --limit 100
 ```
 
 These are inventories, not active-session counts. Match them to checkpoint

@@ -1,6 +1,6 @@
 # Native question-block family data
 
-This commit continues [issue #4076](https://github.com/tangosdev/sm64ds-decomp/issues/4076), task `data-hatena-metadata1018`, on accepted tooling base `d8e9946bc1f40ece143f28a8dac040f66c40b4fc` (#4065, including #4055). Workflow: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. The source branch is `data/hatena-data1018`. No merge is authorized.
+This commit continues issue #4076, task `data-hatena-metadata1018`, on accepted tooling base `d8e9946bc1f40ece143f28a8dac040f66c40b4fc` (#4065, including #4055). Workflow: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. The source branch is `data/hatena-data1018`. No merge is authorized.
 
 The complete native `.data` contribution is `ov102:0214e258..0214e4fc`, 676 bytes: 42 eight-byte member-pointer descriptors; a 12-byte RTTI record; its 21-byte type-name string and three natural alignment bytes; six 28-byte `SpawnInfo<daObjHatenaBlock_c>` profiles; and the full 136-byte vtable. The public vtable address point is `0214e47c`, eight bytes after storage begins at `0214e474`; its provider request covers 128 public bytes, while the manifest licenses all 136 emitted bytes. Every object and all 84 data relocations are checked individually.
 

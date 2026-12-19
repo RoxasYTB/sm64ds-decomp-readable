@@ -1,8 +1,8 @@
 {
   "id": "arm9/LinkSettings",
   "module": "arm9",
-  "source": "src/engine/link/LinkSettings.c",
-  "promoted_source": "src/engine/link/LinkSettings.c",
+  "source": "src/engine/link/LinkSettings.cpp",
+  "promoted_source": "src/engine/link/LinkSettings.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
