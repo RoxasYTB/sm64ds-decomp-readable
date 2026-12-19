@@ -1048,9 +1048,9 @@ void daObjBlockS_c::UpdateModelMatrix() {
             if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + 2) & 0xff;
             }
-            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, FX32_CONST(1000), 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, FX32_CONST(1000), 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, FX32_CONST(0.5), FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, FX32_CONST(0.5), FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, FX32_CONST(0.5), FX32_CONST(1000), 4);
             {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;

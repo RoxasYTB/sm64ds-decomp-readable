@@ -155,7 +155,7 @@ int daObjSm_Lift_c::Behavior() {
         }
         path.GetNode(nodeB, idx2);
 
-        ApproachAsymptoticMinStep(&mHorzSpeed, FX32_CONST(10), 0x200, FX32_CONST(2), 0x200);
+        ApproachAsymptoticMinStep(&mHorzSpeed, FX32_CONST(10), FX32_CONST(0.125), FX32_CONST(2), FX32_CONST(0.125));
 
         Vec3_Sub(&diff, &mPos, &nodeA);
         {

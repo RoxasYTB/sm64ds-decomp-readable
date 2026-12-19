@@ -909,7 +909,7 @@ int daKuriKing_c::StepScaleTransition() {
                    FX_Div(sScaleBySize[mSizeIndex] - sScaleBySize[mSizeIndex + 1],
                           mScaleSteps << 12);
 
-    if (ApproachAsymptoticMinStep(&this->mCurrentScale, this->mTargetScale, 0x78, 0x100, 0x20) == 0) {
+    if (ApproachAsymptoticMinStep(&this->mCurrentScale, this->mTargetScale, 0x78, FX32_CONST(0.0625), 0x20) == 0) {
         if (this->mScalePhase == 0) {
             this->mScale.x = this->mCurrentScale;
             this->mScale.y = this->mCurrentScale;

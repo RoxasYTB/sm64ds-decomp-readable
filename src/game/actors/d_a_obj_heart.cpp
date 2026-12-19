@@ -99,7 +99,7 @@ s32 daObjHeart_c::Behavior() {
 
     if (mHealTimer > OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT)
         spin = 0x8000;
-    ApproachAsymptoticMinStep(&mAnimSpeed, spin, 0x400, FX32_CONST(2), 0x80);
+    ApproachAsymptoticMinStep(&mAnimSpeed, spin, FX32_CONST(0.25), FX32_CONST(2), FX32_CONST(0.03125));
     mAnmModel.speed = mAnimSpeed;
     mAnmModel.Advance();
     mdCcAc_c.Clear();

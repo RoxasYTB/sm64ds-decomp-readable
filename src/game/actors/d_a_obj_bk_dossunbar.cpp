@@ -219,7 +219,7 @@ void daObjBk_Dossunbar_c::EnterEaseHome() {
 
 /* State 3 body: ease X back to home, then wait-home. */
 void daObjBk_Dossunbar_c::ExecuteEaseHome() {
-    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, 0x800, FX32_CONST(180), FX32_CONST(40));
+    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, FX32_CONST(0.5), FX32_CONST(180), FX32_CONST(40));
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;

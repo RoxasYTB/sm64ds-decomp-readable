@@ -259,7 +259,7 @@ int daRedBombhei_c::StepCameraPoint(Vector3 *cur, Vector3 *target) {
     len = VEC_Mag(&delta);
     if (len == 0) return 1;
     newLen = len;
-    remaining = ApproachAsymptoticMinStep(&newLen, 0, 0x400, FX32_CONST(256), FX32_CONST(1));
+    remaining = ApproachAsymptoticMinStep(&newLen, 0, FX32_CONST(0.25), FX32_CONST(256), FX32_CONST(1));
     Vec3_MulScalarInPlace(&delta, FX_Div(newLen, len));
     {
         Vector3 next;
