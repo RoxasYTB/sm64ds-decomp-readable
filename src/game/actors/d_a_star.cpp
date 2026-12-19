@@ -83,6 +83,13 @@ enum daStar_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+#define STAR_EVENT_BIT_COLLECTING 0x1e    /* Event bit set while a star is being collected, cleared when the collection ends */
+#define STAR_NUM_RED_COINS 8              /* NumRedCoins() that makes the red-coin star appear */
+#define STAR_NUM_VS_STARS 5               /* NumVsStarsObtained() that triggers the VS finish */
+#define STAR_NUM_MARKER_SLOTS 12          /* star markers AddStarMarker walks */
+#define STAR_NUM_FREE_MARKERS 5           /* daStarBase_c pointers LinkRandomFreeMarker gathers */
+#define STAR_AIM_FRAMES 50               /* AimArcTo's flight time, frames */
+
 /* Opacity (0..31) of the drop shadow. */
 #define STAR_SHADOW_ALPHA 15
 
@@ -424,7 +431,7 @@ s32 daStar_c::InitResources()
             } else {
                 return 0;
             }
-            if (NumVsStarsObtained() == 5) {
+            if (NumVsStarsObtained() == STAR_NUM_VS_STARS) {
                 mScale.x = FX32_ONE;
                 mScale.y = FX32_ONE;
                 mScale.z = FX32_ONE;
@@ -475,7 +482,7 @@ s32 daStar_c::InitResources()
         MaybeAddStarMarker();
     ProbeGround();
     if (gStageResourcesReady == 0) {
-        Event::ClearBit(0x1e);
+        Event::ClearBit(STAR_EVENT_BIT_COLLECTING);
         Event::ClearBit(EVENT_COLLECTING_STAR);
         if (mKind != KIND_3) {
             if (IsVsMode() || IsSilverStar(this)) {
@@ -1010,7 +1017,7 @@ void daStar_c::StateIdle() {
 
     if (mKind == KIND_6) {
         en = 0;
-        if (!mBits.switchStar && NumVsStarsObtained() == 5) {
+        if (!mBits.switchStar && NumVsStarsObtained() == STAR_NUM_VS_STARS) {
             lim = 0x14;
             step = 0x100;
             en = 1;
@@ -1623,12 +1630,12 @@ void daStar_c::AimArcTo(Vector3 *p, int n) {
         int s0 = cstd::sqrt(n);
         int s1 = cstd::sqrt(n + dy);
         int s2 = cstd::sqrt(n);
-        dy = (s0 * 0x32) / (s1 + s2);
+        dy = (s0 * STAR_AIM_FRAMES) / (s1 + s2);
     }
     {
         int left = -(n << 1);
         int den = dy * dy;
-        n = 0x32 - dy;
+        n = STAR_AIM_FRAMES - dy;
         mVertAccel = left / den;
     }
     if (p->y >= mPos.y) {
@@ -1643,7 +1650,7 @@ void daStar_c::AimArcTo(Vector3 *p, int n) {
         mSpeed.y = (dy + 1) * v;
     }
     mTerminalVelocity = -FX32_CONST(50);
-    mHorzSpeed = Vec3_HorzDist(&mPos, p) / 50;
+    mHorzSpeed = Vec3_HorzDist(&mPos, p) / STAR_AIM_FRAMES;
     mPrevAngle.y = Vec3_HorzAngle(&mPos, p);
 }
 
@@ -1687,7 +1694,7 @@ void daStar_c::CheckPickup() {
     flags = mdCc_c.hitFlags;
     if (flags & DCC_PLAYER) {
         if (b->mIsNoControl != 0) return;
-        if (Event::GetBit(0x1e) != 0)
+        if (Event::GetBit(STAR_EVENT_BIT_COLLECTING) != 0)
             return;
         if (Collect(b) == 0)
             return;
@@ -1699,7 +1706,7 @@ void daStar_c::CheckPickup() {
     } else {
         if (flags & DCC_YOSHI_TONGUE) {
             if (b->mIsNoControl != 0) return;
-            if (Event::GetBit(0x1e) != 0)
+            if (Event::GetBit(STAR_EVENT_BIT_COLLECTING) != 0)
                 return;
             if (mKind != KIND_6) return;
             o = dActor_c::FindWithID(mMarkerID);
@@ -1776,7 +1783,7 @@ int daStar_c::Collect(daPly_c *player) {
     if (sb != 0) {
         {
             if (!IsVsMode()) {
-                Event::SetBit(0x1e);
+                Event::SetBit(STAR_EVENT_BIT_COLLECTING);
             } else {
                 GiveVsStars(player->mPlayerNo, 1);
             }
@@ -1903,7 +1910,7 @@ void daStar_c::AddStarMarker()
 {
     s8 i;
     if (mMarkerSlot >= 0) return;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < STAR_NUM_MARKER_SLOTS; i++) {
         if (STAR_MARKERS[i] != 0)
             continue;
 
@@ -2152,7 +2159,7 @@ void daStar_c::FinishCollection() {
     mPlayer->mFlags &= ~CUTSCENE_FLAG;
     mFlags &= ~CUTSCENE_FLAG;
     gNextActorUpdateMask &= ~CUTSCENE_FLAG;
-    Event::ClearBit(0x1e);
+    Event::ClearBit(STAR_EVENT_BIT_COLLECTING);
     Event::ClearBit(EVENT_COLLECTING_STAR);
 }
 
@@ -2633,7 +2640,7 @@ void daStar_c::StepCameraCutscene() {
  * star no longer exists. */
 void daStar_c::LinkRandomFreeMarker() {
     daStarBase_c *found;
-    daStarBase_c *arr[5] = {0};
+    daStarBase_c *arr[STAR_NUM_FREE_MARKERS] = {0};
     int cnt;
     unsigned int idx;
 
@@ -2648,7 +2655,7 @@ void daStar_c::LinkRandomFreeMarker() {
             arr[cnt] = found;
             cnt++;
         }
-    } while (cnt < 5);
+    } while (cnt < STAR_NUM_FREE_MARKERS);
 
     idx = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % (unsigned int)cnt;
     found = arr[idx];
@@ -2716,7 +2723,7 @@ void daStarBase_c::SpawnRedCoinStarIfNecessary()
     daStar_c *star;
     int y;
     if (mBits.spawned) return;
-    if (NumRedCoins() != 8) return;
+    if (NumRedCoins() != STAR_NUM_RED_COINS) return;
     v.x = mPos.x;
     y = mPos.y;
     v.y = y;
