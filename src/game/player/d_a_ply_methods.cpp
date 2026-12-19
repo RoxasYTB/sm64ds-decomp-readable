@@ -1044,6 +1044,47 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define ANIM_ED_CAP_OFF_CAP_REMOVED_FRAME      0xc /* frame of the ending cap-off anim where the cap leaves Mario's head */
+#define ANIM_ED_KISS_CAP_BACK_FRAME            0x5d /* frame of the ending kiss anim where the cap is back on */
+#define ANIM_ED_KISS_THROW_FRAME               0x45 /* frame of the ending kiss anim with the sparkle and the throw voice */
+#define PLY_CRAWL_STEP_FRAME_A                 0xe /* crawl/walk-under cycle: frame where one hand or foot lands */
+#define PLY_CRAWL_STEP_FRAME_B                 0x1c /* crawl/walk-under cycle: frame where the other lands */
+#define PLY_FOOTSTEP_FRAME_A                   4 /* run cycle: frame of the first footfall */
+#define PLY_FOOTSTEP_FRAME_B                   0x13 /* run cycle: frame of the second footfall */
+#define PLY_LIFT_GRAB_FRAME                    6 /* pick-up anim: frame at which the held object is flagged as carried */
+#define ANIM_RETURN_VOICE_FRAME                0x58 /* frame of the return voice */
+#define ANIM_RETURN_CLEAR_SCREEN_FRAME         0x75 /* frame that raises gLevelClearScreenActive */
+#define ANIM_RETURN_DOWN_MAMMAMIA_FRAME        0x52 /* PLAYER_ANIM_RETURN_DOWN: frame of the "mamma mia" voice */
+#define ANIM_RETURN_STAR_VOICE_FRAME           0x20 /* PLAYER_ANIM_RETURN_STAR: frame of the return voice */
+#define ANIM_RETURN_NOCAP_VOICE_FRAME          0x23 /* PLAYER_ANIM_RETURN_NOCAP: frame of the capless voice */
+#define ANIM_RETURN_NOCAP_CLEAR_SCREEN_FRAME   0x8e /* PLAYER_ANIM_RETURN_NOCAP: frame that raises gLevelClearScreenActive */
+#define ANIM_PUT_CAP_ON_FRAME                  0x1c /* frame where the cap is back on (mHasNoCap cleared) */
+#define ANIM_DOOR_UNLOCK_SOUND_FRAME           0x5f /* key door anim: frame of the unlock sound */
+#define ANIM_DOOR_KEY_SET_SOUND_FRAME          0x3c /* key door anim: frame of the key-set sound */
+#define ANIM_STAR_DOOR_UNLOCK_SOUND_FRAME      0x40 /* star door anim: frame of the unlock sound */
+#define ANIM_MEGA_GROW_PARTICLE_A_FRAME        4 /* mega grow anim: frame of kPtclMegaGrowA */
+#define ANIM_MEGA_GROW_PARTICLE_B_FRAME        2 /* mega grow anim: frame of kPtclMegaGrowB */
+#define ANIM_MEGA_GROW_END_FRAME               0x2f /* mega grow anim: frame where control returns and the mega timer starts */
+#define ANIM_STAR_DOOR_TIMER_START_FRAME       0x20 /* frame that sets the 60-frame mStateTimer */
+#define ANIM_HANG_JUMP_UP_LAND_SOUND_FRAME     0x1e /* PLAYER_ANIM_HANG_JUMP_UP: frame of the landing sound */
+#define ANIM_MARIO_YAWN_VOICE_FRAME            0x5a /* Mario idle fidget: frame of the yawn voice */
+#define ANIM_MARIO_TAPWAIST_FRAME_A            0x3a /* Mario idle fidget: first waist tap */
+#define ANIM_MARIO_TAPWAIST_FRAME_B            0x44 /* Mario idle fidget: second waist tap */
+#define ANIM_LUIGI_YAWN_VOICE_FRAME            0x6e /* Luigi idle fidget: frame of the yawn voice */
+#define ANIM_LUIGI_HANDRUB_FRAME               0x32 /* Luigi idle fidget: frame of the hand-rub sound */
+#define ANIM_WARIO_NECK_FRAME                  0x20 /* Wario idle fidget: frame of the neck sound */
+#define ANIM_WARIO_SHOULDER_FRAME_A            0x47 /* Wario idle fidget: first shoulder sound */
+#define ANIM_WARIO_SHOULDER_FRAME_B            0x60 /* Wario idle fidget: second shoulder sound */
+#define ANIM_YOSHI_BOUND_FRAME                 0xad /* Yoshi idle fidget: frame of the bound sound */
+#define YOSHI_MOUTH_ANIM_RESET_FRAME           3 /* Yoshi egg anim: frame that resets the mouth anim */
+#define YOSHI_EGG_LAY_FRAME                    7 /* Yoshi egg anim: frame where the mouth object becomes an egg */
+#define YOSHI_EAT_OBJ_TO_BODY_FRAME            0xa /* Yoshi eat anim: frame where the mouth object is moved onto Yoshi */
+#define YOSHI_EAT_TRY_FRAME                    0xc /* Yoshi eat anim: frame of the OnYoshiTryEat check */
+#define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
+#define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
+#define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+
+
 extern "C" int GiveHealth(int, int);
 extern "C" void GiveLives(int);
 extern "C" {
@@ -1680,18 +1721,18 @@ void daPly_c::UpdateAnimScript() {
     if (cur.w[0] == PLAYER_ANIM_ED_CAP_OFF) {
         id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
-        if (anim->WillHitFrame(0xc)) {
+        if (anim->WillHitFrame(ANIM_ED_CAP_OFF_CAP_REMOVED_FRAME)) {
             this->mHasNoCap = 1;
         }
     } else if (cur.w[0] == PLAYER_ANIM_ED_KISS_TO_POSE) {
         id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
-        if (anim->WillHitFrame(0x5d)) {
+        if (anim->WillHitFrame(ANIM_ED_KISS_CAP_BACK_FRAME)) {
             this->mHasNoCap = 0;
         } else {
             id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
             anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
-            if (anim->WillHitFrame(0x45)) {
+            if (anim->WillHitFrame(ANIM_ED_KISS_THROW_FRAME)) {
                 Vector3 ptclPos(this->mPos.x, this->mPos.y + FX32_CONST(80), this->mPos.z);
                 Particle::System::NewSimple(0x37, ptclPos.x, ptclPos.y, ptclPos.z);
 
@@ -2894,15 +2935,15 @@ void daPly_c::SpawnMegaFootstep() {
     flag = 0;
     if (this->IsAnim(PLAYER_ANIM_SU_WALK) || this->IsAnim(PLAYER_ANIM_SU_RUN)) {
         id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0xe) ||
-            mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(0x1c))
+        if (mModels.mBodyModels[id]->WillHitFrame(PLY_CRAWL_STEP_FRAME_A) ||
+            mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(PLY_CRAWL_STEP_FRAME_B))
             flag = 1;
     }
     if (!flag)
         return;
 
     id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(0x1c)) {
+    if (mModels.mBodyModels[id]->WillHitFrame(PLY_CRAWL_STEP_FRAME_B)) {
         src.x = FX32_CONST(64);
     } else {
         src.x = -FX32_CONST(64);
@@ -4690,7 +4731,7 @@ int daPly_c::JumboStarCutsceneTakingOff() {
     if (mStateWork == 0) {
         mAttachOffsetY = 0;
         id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x5a)) {
+        if (mModels.mBodyModels[id]->WillHitFrame(0x5a)) { // frame of the dust puff and the jump voice
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JUMP_S0, mCamSpacePos);
             mStateWork += 1;
@@ -6450,11 +6491,11 @@ void daPly_c::UpdateLevelEnterShowKey() {
     int id;
 
     id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(0x58))
+    if (mModels.mBodyModels[id]->WillHitFrame(ANIM_RETURN_VOICE_FRAME))
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_RETURN, mCamSpacePos);
 
     id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(0x75))
+    if (mModels.mBodyModels[id]->WillHitFrame(ANIM_RETURN_CLEAR_SCREEN_FRAME))
         gLevelClearScreenActive = 1;
 
     if (this->FinishedAnim()) {
@@ -6585,27 +6626,27 @@ void daPly_c::UpdateLevelEnterLanding() {
 
     if (this->IsAnim(PLAYER_ANIM_RETURN_DOWN)) {
         id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x52)) {
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_RETURN_DOWN_MAMMAMIA_FRAME)) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_MAMMAMIA, mCamSpacePos);
         }
     }
 
     if (this->IsAnim(PLAYER_ANIM_RETURN_STAR)) {
         id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x20)) {
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_RETURN_STAR_VOICE_FRAME)) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_RETURN, mCamSpacePos);
         }
     }
 
     if (this->IsAnim(PLAYER_ANIM_RETURN_NOCAP)) {
         id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x23)) {
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_RETURN_NOCAP_VOICE_FRAME)) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_RET_NOCAP, mCamSpacePos);
         }
     }
 
     id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(0x8e)) {
+    if (mModels.mBodyModels[id]->WillHitFrame(ANIM_RETURN_NOCAP_CLEAR_SCREEN_FRAME)) {
         if (this->IsAnim(PLAYER_ANIM_RETURN_NOCAP)) {
             gLevelClearScreenActive = 1;
         }
@@ -7086,7 +7127,7 @@ int daPly_c::St_NoControl_Main() {
         break;
     case PLAYER_NOCTRL_STEP_PUT_CAP_ON: {
         int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x1c))
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_PUT_CAP_ON_FRAME))
             mHasNoCap = 0;
         if (this->FinishedAnim())
             this->ChangeState(St_Walk);
@@ -7245,11 +7286,11 @@ int daPly_c::UpdateUnlockKeyDoor() {
     int id;
 
     id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(0x5f)) {
+    if (mModels.mBodyModels[id]->WillHitFrame(ANIM_DOOR_UNLOCK_SOUND_FRAME)) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_UNLOCK, &mCamSpacePos);
     } else {
         id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x3c)) {
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_DOOR_KEY_SET_SOUND_FRAME)) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_KEY_SET, &mCamSpacePos);
         } else if (this->FinishedAnim()) {
             FinishDoorSequence();
@@ -7303,7 +7344,7 @@ int daPly_c::UpdateUnlockStarDoor() {
         int id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, false);
         dExtAnmModel_c *model = mModels.mBodyModels[id];
         dExtFrameCtrl_c *a = &static_cast<dExtFrameCtrl_c &>(*model);
-        if (a->WillHitFrame(0x40))
+        if (a->WillHitFrame(ANIM_STAR_DOOR_UNLOCK_SOUND_FRAME))
             Sound_PlayBank2_2D(NCS_SE_SYS_STARDOOR_UNLOCK);
     }
     if (FinishedAnim() != 0) {
@@ -7363,17 +7404,17 @@ int daPly_c::UpdateMegaGrow() {
     v.y = this->mPos.y + FX_MUL(this->mScale.y, FX32_CONST(80));
 
     id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(4)) {
+    if (mModels.mBodyModels[id]->WillHitFrame(ANIM_MEGA_GROW_PARTICLE_A_FRAME)) {
         Particle::System::NewSimple(kPtclMegaGrowA, v.x, v.y, v.z);
     } else {
         id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(2)) {
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_MEGA_GROW_PARTICLE_B_FRAME)) {
             Particle::System::NewSimple(kPtclMegaGrowB, v.x, v.y, v.z);
         }
     }
 
     id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (mModels.mBodyModels[id]->WillHitFrame(0x2f)) {
+    if (mModels.mBodyModels[id]->WillHitFrame(ANIM_MEGA_GROW_END_FRAME)) {
         ClearNoControl();
         mMegaTimer = POWERUP_DURATION;
     }
@@ -7538,7 +7579,7 @@ int daPly_c::UpdateCollectEnd() {
     if (mAttachOffsetY != -1) {
         if (mIsUnderwater == 0) {
             int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, flag);
-            if (mModels.mBodyModels[id]->WillHitFrame(0x20))
+            if (mModels.mBodyModels[id]->WillHitFrame(0x20)) // frame that sets flag (underwater waits for the anim end instead)
                 flag = 1;
         } else {
             if (this->FinishedAnim()) flag = 1;
@@ -7627,7 +7668,7 @@ int daPly_c::UpdateStarExit() {
 
     {
         int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(0x20))
+        if (mModels.mBodyModels[id]->WillHitFrame(ANIM_STAR_DOOR_TIMER_START_FRAME))
             mStateTimer = 60;
     }
     return 0;
@@ -9336,10 +9377,10 @@ int daPly_c::St_MetalWaterGround_Main() {
         dExtFrameCtrl_c &anim =
             *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
         anim.speed = r5;
-        if (mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(4) !=
+        if (mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(PLY_FOOTSTEP_FRAME_A) !=
                 0 ||
             mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(
-                0x13) != 0) {
+                PLY_FOOTSTEP_FRAME_B) != 0) {
             Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_WALK_W, &mCamSpacePos, mHorzSpeed);
         }
     }
@@ -10888,7 +10929,7 @@ int daPly_c::St_LedgeGrab_Main() {
     if (this->IsAnim(PLAYER_ANIM_HANG_JUMP_UP)) {
         int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c *anim = mModels.mBodyModels[id];
-        if (anim->WillHitFrame(0x1e))
+        if (anim->WillHitFrame(ANIM_HANG_JUMP_UP_LAND_SOUND_FRAME))
             Sound::PlayBank0(mGroundSoundType + NCS_SE_PT_LAND_NOCODE, mCamSpacePos);
     }
     AdvanceAnims();
@@ -11092,8 +11133,8 @@ int daPly_c::St_Crawl_Main() {
             ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) != 0 || HasLowCeiling() != 0)) {
             int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
             dExtAnmModel_c *anim = mModels.mBodyModels[id];
-            if (anim->WillHitFrame(0xe) ||
-                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(0x1c)) {
+            if (anim->WillHitFrame(PLY_CRAWL_STEP_FRAME_A) ||
+                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(PLY_CRAWL_STEP_FRAME_B)) {
                 Sound::PlayBank0(mGroundSoundType + NCS_SE_PT_CRAWL_NOCODE, mCamSpacePos);
             }
             int shifted = mHorzSpeed >> 2;
@@ -11297,7 +11338,7 @@ int daPly_c::St_HoldHeavy_Main() {
             } else {
                 u32 arg = (u8)param1;
                 int modelIdx = this->GetBodyModelID(arg, 0);
-                if (mModels.mBodyModels[modelIdx]->WillHitFrame(6)) {
+                if (mModels.mBodyModels[modelIdx]->WillHitFrame(PLY_LIFT_GRAB_FRAME)) {
                     dActor_c *heavy = mHeldObj;
                     if (heavy != 0) {
                         heavy->mFlags |= ACTOR_FLAG_CARRIED;
@@ -11414,7 +11455,7 @@ int daPly_c::St_HoldLight_Main() {
             } else {
                 u32 arg = (u8)param1;
                 int modelIdx = this->GetBodyModelID(arg, 0);
-                if (mModels.mBodyModels[modelIdx]->WillHitFrame(6)) {
+                if (mModels.mBodyModels[modelIdx]->WillHitFrame(PLY_LIFT_GRAB_FRAME)) {
                     dActor_c *light = mHeldObj;
                     if (light != 0) {
                         u32 *p = &light->mFlags;
@@ -11580,9 +11621,9 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
     }
 
     id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (!mModels.mBodyModels[id]->WillHitFrame(4)) {
+    if (!mModels.mBodyModels[id]->WillHitFrame(PLY_FOOTSTEP_FRAME_A)) {
         id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (!mModels.mBodyModels[id]->WillHitFrame(0x13))
+        if (!mModels.mBodyModels[id]->WillHitFrame(PLY_FOOTSTEP_FRAME_B))
             return;
     }
 
@@ -11780,12 +11821,12 @@ int daPly_c::St_Wait_Main() {
                 case PLAYER_CHAR_MARIO: {
                     int idA = this->GetBodyModelID(x1 & 0xff, 0);
                     dExtAnmModel_c *animA = mModels.mBodyModels[idA];
-                    if (animA->WillHitFrame(0x5a)) {
+                    if (animA->WillHitFrame(ANIM_MARIO_YAWN_VOICE_FRAME)) {
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AKUBI, mCamSpacePos);
                     } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
-                                   ->WillHitFrame(0x3a) ||
+                                   ->WillHitFrame(ANIM_MARIO_TAPWAIST_FRAME_A) ||
                                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
-                                   ->WillHitFrame(0x44)) {
+                                   ->WillHitFrame(ANIM_MARIO_TAPWAIST_FRAME_B)) {
                         Sound::PlayBank0(NCS_SE_PT_MARIO_TAPWAIST, mCamSpacePos);
                     }
                     break;
@@ -11793,12 +11834,12 @@ int daPly_c::St_Wait_Main() {
                 case PLAYER_CHAR_LUIGI: {
                     int idD = this->GetBodyModelID(x1 & 0xff, 0);
                     dExtAnmModel_c *animD = mModels.mBodyModels[idD];
-                    if (animD->WillHitFrame(0x6e)) {
+                    if (animD->WillHitFrame(ANIM_LUIGI_YAWN_VOICE_FRAME)) {
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AKUBI, mCamSpacePos);
                     } else {
                         int idE = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
                         dExtAnmModel_c *animE = mModels.mBodyModels[idE];
-                        if (animE->WillHitFrame(0x32)) {
+                        if (animE->WillHitFrame(ANIM_LUIGI_HANDRUB_FRAME)) {
                             Sound::PlayBank0(NCS_SE_PT_HANDRUB, mCamSpacePos);
                         }
                     }
@@ -11807,12 +11848,12 @@ int daPly_c::St_Wait_Main() {
                 case PLAYER_CHAR_WARIO: {
                     int idF = this->GetBodyModelID(x1 & 0xff, 0);
                     dExtAnmModel_c *animF = mModels.mBodyModels[idF];
-                    if (animF->WillHitFrame(0x20)) {
+                    if (animF->WillHitFrame(ANIM_WARIO_NECK_FRAME)) {
                         Sound::PlayBank0(NCS_SE_PT_WARIO_NECK, mCamSpacePos);
                     } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
-                                   ->WillHitFrame(0x47) ||
+                                   ->WillHitFrame(ANIM_WARIO_SHOULDER_FRAME_A) ||
                                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
-                                   ->WillHitFrame(0x60)) {
+                                   ->WillHitFrame(ANIM_WARIO_SHOULDER_FRAME_B)) {
                         Sound::PlayBank0(NCS_SE_PT_WARIO_SHOULDER, mCamSpacePos);
                     }
                     break;
@@ -11820,7 +11861,7 @@ int daPly_c::St_Wait_Main() {
                 case PLAYER_CHAR_YOSHI: {
                     int idI = this->GetBodyModelID(x1 & 0xff, 0);
                     dExtAnmModel_c *animI = mModels.mBodyModels[idI];
-                    if (animI->WillHitFrame(0xad)) {
+                    if (animI->WillHitFrame(ANIM_YOSHI_BOUND_FRAME)) {
                         Sound::PlayBank0(NCS_SE_PT_BOUND_NOCODE, mCamSpacePos);
                     }
                     break;
@@ -12052,8 +12093,8 @@ int daPly_c::UpdateWaitAnim() {
         SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, r5, 0);
 
         id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id]->WillHitFrame(4) ||
-            (id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0), mModels.mBodyModels[id]->WillHitFrame(0x13))) {
+        if (mModels.mBodyModels[id]->WillHitFrame(PLY_FOOTSTEP_FRAME_A) ||
+            (id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0), mModels.mBodyModels[id]->WillHitFrame(PLY_FOOTSTEP_FRAME_B))) {
             PlayLandingEffects();
         }
         return 0;
@@ -12728,7 +12769,7 @@ void daPly_c::UpdateWalkAnim() {
             SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, v + 0x2800, BodyAnimFrame(this));
         }
 
-        if (BodyAnim(this).WillHitFrame(4) != 0 || BodyAnim(this).WillHitFrame(0x13) != 0) {
+        if (BodyAnim(this).WillHitFrame(PLY_FOOTSTEP_FRAME_A) != 0 || BodyAnim(this).WillHitFrame(PLY_FOOTSTEP_FRAME_B) != 0) {
             PlayLandingEffects();
         }
     }
@@ -12818,7 +12859,7 @@ int daPly_c::St_Bonk_Main() {
         if (mHorzSpeed != 0 || mIsAirborne != 0) {
             u32 arg = (u8)param1;
             int modelIdx = this->GetBodyModelID(arg, 0);
-            if (mModels.mBodyModels[modelIdx]->WillHitFrame(0x2e) != 0) {
+            if (mModels.mBodyModels[modelIdx]->WillHitFrame(0x2e) != 0) { // frame from which mStateWork is 1
                 mStateWork = 1;
             }
         } else {
@@ -13507,9 +13548,9 @@ int daPly_c::St_Swallow_Main() {
     extern int gDebugSettings[];
     dActor_c *p360;
 
-    if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(3)) {
+    if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(YOSHI_MOUTH_ANIM_RESET_FRAME)) {
         ResetYoshiMouthAnim();
-    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(7) != 0) {
+    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(YOSHI_EGG_LAY_FRAME) != 0) {
         p360 = mObjInMouth;
         if (p360 != 0) {
             if (IsPlayerActor(p360)) {
@@ -14048,7 +14089,7 @@ int daPly_c::St_YoshiPower_Main() {
                 }
             }
             int id2 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-            if (mModels.mBodyModels[id2]->WillHitFrame(0xa) != 0) {
+            if (mModels.mBodyModels[id2]->WillHitFrame(YOSHI_EAT_OBJ_TO_BODY_FRAME) != 0) {
                 Vector3 *src = &mPos;
                 dp = mObjInMouth;
                 dp->mPos.x = src->x;
@@ -14078,7 +14119,7 @@ int daPly_c::St_YoshiPower_Main() {
                 }
             } else {
                 int id3 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-                if (mModels.mBodyModels[id3]->WillHitFrame(0xc) != 0) {
+                if (mModels.mBodyModels[id3]->WillHitFrame(YOSHI_EAT_TRY_FRAME) != 0) {
                     mUseAltBodyModel = 1;
                     if (mObjInMouth->OnYoshiTryEat() == YOSHI_EAT_FIRE) {
                         if (IsActorID(mObjInMouth, daPly_ACTOR_POWER_UP_ITEM)) {
@@ -14149,7 +14190,7 @@ int daPly_c::St_YoshiPower_Main() {
 
     case PLAYER_YOSHI_STEP_SPIT: {
         int id5 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id5]->WillHitFrame(3) != 0) {
+        if (mModels.mBodyModels[id5]->WillHitFrame(YOSHI_SPIT_START_FRAME) != 0) {
             int z = 0;
             mUseAltBodyModel = z;
             if (mUseAltBodyModel == 0) {
@@ -14163,7 +14204,7 @@ int daPly_c::St_YoshiPower_Main() {
             }
         }
         int id7 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id7]->WillHitFrame(4) != 0) {
+        if (mModels.mBodyModels[id7]->WillHitFrame(YOSHI_SPIT_RELEASE_FRAME) != 0) {
             obj0 = mObjInMouth;
             if (obj0 != 0) {
                 if (IsPlayerActor(obj0)) {
@@ -14230,7 +14271,7 @@ int daPly_c::St_YoshiPower_Main() {
         }
         mPrevAngle.y = mAngle.y;
         int id10 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        if (mModels.mBodyModels[id10]->WillHitFrame(6) != 0) {
+        if (mModels.mBodyModels[id10]->WillHitFrame(YOSHI_EGG_THROW_FRAME) != 0) {
             this->ThrowHeldObj();
             Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_THROW_EGG, mCamSpacePos);
             break;
