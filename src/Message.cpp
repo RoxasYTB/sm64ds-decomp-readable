@@ -295,7 +295,7 @@ void Message::DisplayGameOverText(short a0) {
         MI_CpuFill16(dst, v, MSG_SCREEN_SIZE);
     }
     Message_DrawCenteredLine(0x100, 0x20);
-    gCurrentMsgId = 0x27e;
+    gCurrentMsgId = MSG_GAME_OVER + 1;
     Message_DrawCenteredLine(0x1c0, 0x20);
 }
 

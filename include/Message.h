@@ -43,6 +43,7 @@
    is the first of the three sound modes, MSG_YES is followed by "no". */
 #define MSG_PAUSE_COURSE    0x277
 #define MSG_LEVEL_CLEAR     0x27a
+#define MSG_GAME_OVER       0x27d /* and its second line, the next message */
 #define MSG_CONTROLLER_MODE 0x280
 #define MSG_SOUND_MODES     0x284
 #define MSG_QUIT_MENU       0x290

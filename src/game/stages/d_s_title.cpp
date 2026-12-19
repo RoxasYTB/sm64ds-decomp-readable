@@ -295,10 +295,10 @@ s32 dScTitle_c::Behavior() {
         t = sTitleLevelEntries[i].levelID;
         if (t == TITLE_ENTRY_MINIGAME || IsTouchStarted()) {
             dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
-            Sound::StopLoadedMusic_Layer1(60);
+            Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
         } else if (t == TITLE_ENTRY_VS) {
             dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
-            Sound::StopLoadedMusic_Layer1(60);
+            Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
         } else {
             gGameMode = GAME_MODE_ADVENTURE;
             LoadLevelNoReturn(t, sTitleLevelEntries[i].entranceID, 1, 0);
@@ -364,13 +364,13 @@ void dScTitle_c::TitleScrollLevelList() {
     int nv = v - 10;
     gTitleListTop = nv;
     unsigned int t = (v + 11);
-    if (t > 54) {
-        gTitleListTop = nv - (t - 54);
+    if (t > TITLE_LEVEL_COUNT) {
+        gTitleListTop = nv - (t - TITLE_LEVEL_COUNT);
     }
     if (gTitleListTop < 0)
         gTitleListTop = 0;
     int s = gTitleListTop;
-    int cnt = 54 - s;
+    int cnt = TITLE_LEVEL_COUNT - s;
     int end = cnt + 2;
     if (end > 23)
         end = 23;

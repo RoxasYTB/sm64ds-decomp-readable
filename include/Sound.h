@@ -121,6 +121,7 @@ bool PlaySub(u32, u32, u32, fx32, int);
 #define SOUND_VOLUME_DUCKED 0x14
 #define SOUND_VOLUME_HALF   0x40 /* PauseMusic and DuckMusicVolume (pause, dialogue) */
 #define NUM_SOUND_MODES     3 /* GetSoundMode / SetSoundMode: 0 .. NUM_SOUND_MODES - 1 */
+#define MUSIC_FADE_FRAMES   60 /* StopLoadedMusic_Layer1's usual fade-out, in frames */
 /* A named parameter here numbers @NNN in every includer. */
 int ChangeMusicVolume(u32, fx32);
 int  PlaySecretSound(dActor_c *actor, u16 *counter);

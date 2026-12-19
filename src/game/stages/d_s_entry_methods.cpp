@@ -126,9 +126,7 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_PLAYER_WAIT_TIMEOUT         900  /* playerWaitTicks: then the session aborts */
 #define ENTRY_SYNC_TIMEOUT                2700 /* syncTicks: then the session aborts */
 #define ENTRY_WAVE_PAUSE_FRAMES           120  /* between two waves of the waiting text */
-/* StopLoadedMusic_Layer1's argument: the fade-out in frames. */
-#define ENTRY_MUSIC_FADE_FRAMES           60
-#define ENTRY_ERROR_MUSIC_FADE_FRAMES     4
+#define ENTRY_ERROR_MUSIC_FADE_FRAMES     4 /* StopLoadedMusic_Layer1 on a connection error */
 
 /* The sound settings' icons (mIcons) and rows (mSelectedIcon). */
 #define ENTRY_SOUND_ICON_LEFT_ARROW        0
@@ -148,10 +146,6 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_CONTROL_ICON_OK              3
 #define ENTRY_CONTROL_ICON_BACK            4
 #define ENTRY_CONTROL_NUM_ICONS            5
-/* The sound settings' row labels on BG2: palette 4 lit, 3 plain. */
-#define ENTRY_PLTT_SELECTED                0x4000
-#define ENTRY_PLTT_NORMAL                  0x3000
-#define BG_SCR_ENTRY_NO_PALETTE            0xfff /* a screen entry's tile and flip bits */
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -607,7 +601,7 @@ void dScEntry_c::StartMatch() {
     PrepareVsMode();
     u8 course = gVsCourseIndex;
     LoadLevelNoReturn(sVsCourseSublevels[course], 0, 2, 0);
-    Sound::StopLoadedMusic_Layer1(ENTRY_MUSIC_FADE_FRAMES);
+    Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
     gSessionActive = 1;
 }
 
@@ -804,11 +798,11 @@ void dScEntry_c::UpdateSoundSettings() {
         int i;
         for (i = 0; i < 2; i++) {
             u16 *p = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + 6 * 32 + 2 + i * 6 * 32;
-            int pal = (i == mSelectedIcon) ? ENTRY_PLTT_SELECTED : ENTRY_PLTT_NORMAL;
+            int pal = (i == mSelectedIcon) ? ENTRY_PLTT_LABEL_SELECTED : ENTRY_PLTT_LABEL_NORMAL;
             int j;
             for (j = 0; j < 11; j++, p++) {
-                *p = (*p & BG_SCR_ENTRY_NO_PALETTE) | pal;
-                p[32] = (p[32] & BG_SCR_ENTRY_NO_PALETTE) | pal;
+                *p = (*p & ENTRY_SCR_NO_PALETTE) | pal;
+                p[32] = (p[32] & ENTRY_SCR_NO_PALETTE) | pal;
             }
         }
     }
@@ -1014,7 +1008,7 @@ void dScEntry_c::UpdateQuit() {
     if (mStepDelay > 0)
         return;
     dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-    Sound::StopLoadedMusic_Layer1(ENTRY_MUSIC_FADE_FRAMES);
+    Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
     gSessionActive = 1;
 }
 
@@ -1647,7 +1641,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     palette = (static_cast<u32>(GetLocalPlayerId() + 10) << 28) >> 16;
     for (row = 0; row < 10; ++row) {
         for (col = 0; col < 9; ++col)
-            tiles[col] = palette | (tiles[col] & 0xfff);
+            tiles[col] = palette | (tiles[col] & ENTRY_SCR_NO_PALETTE);
         tiles += 32;
     }
     gSubScreenLayers |= DISPLAY_LAYER_BG2;

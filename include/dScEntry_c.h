@@ -26,6 +26,16 @@ struct dEntObj_c;
 #define ENTRY_ICON_LEFT_BUTTON       12
 #define ENTRY_ICON_COURSE_MARKER     13 /* slides in over the picked course */
 
+/* The entry screens repaint their BG2 panels by palette (screen entry bits
+   12-15), keeping the tile and flip bits. */
+#define ENTRY_SCR_NO_PALETTE      0xfff
+#define ENTRY_PLTT_BUTTON_OFF     0x1000
+#define ENTRY_PLTT_BUTTON_ON      0x2000
+#define ENTRY_PLTT_LABEL_NORMAL   0x3000 /* the sound settings' row labels */
+#define ENTRY_PLTT_LABEL_SELECTED 0x4000
+#define ENTRY_PLTT_OPTION_OFF     0x5000 /* option rows, sound mode, backlight switch */
+#define ENTRY_PLTT_OPTION_ON      0x6000
+
 
 /* Course-entry / results scene. ov075 hosts ENTRY(6) and RESULT(7); both
  * spawn dScEntry_c. Nested icon_c (dThIcon_c leaf) and graphCallback_c

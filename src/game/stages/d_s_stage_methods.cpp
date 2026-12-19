@@ -167,10 +167,6 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 
 /* The menu buttons are painted on BG1 by rewriting the palette bits (12-15) of
    their screen entries and keeping the tile number. */
-#define BG_SCR_TILE_MASK            0x3ff
-#define BG_SCR_WIDTH_TILES          32
-#define MENU_PLTT_NORMAL            0x1000
-#define MENU_PLTT_HIGHLIGHT         0x2000
 #define CONTROLS_PLTT_SHIFT         0x4000 /* the controller-mode page's rows use palettes 5 and 6 */
 #define OPTIONS_PLTT_ROW_NORMAL     0x3000
 #define OPTIONS_PLTT_ROW_HIGHLIGHT  0x4000
@@ -186,9 +182,7 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define COINS_PER_LIFE              50
 #define CIRCLE_WIPE_FRAMES          30
 #define ZOOM_BUTTON_ACTIVE_FRAMES   16
-/* StopLoadedMusic_Layer1's argument: the fade-out in frames. */
-#define MUSIC_FADE_FRAMES           60 /* leaving the stage, unpausing to a stop */
-#define MUSIC_QUIT_FADE_FRAMES      10 /* the fade to the main menu */
+#define MUSIC_QUIT_FADE_FRAMES      10 /* StopLoadedMusic_Layer1: the fade to the main menu */
 
 /* PS_Init and the pause's close ignore the pause buttons this long. */
 #define PAUSE_INPUT_LOCKOUT_FRAMES 0xf

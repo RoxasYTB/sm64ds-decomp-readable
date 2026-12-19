@@ -291,7 +291,7 @@ s32 dScGameOver_c::InitResources() {
     DecompressLZ16(f, G2S_GetBG2ScrPtr());
     Deallocate(f);
 
-    Message::DisplayGameOverText(0x27d);
+    Message::DisplayGameOverText(MSG_GAME_OVER);
     UpdateButtonPalettes(1);
 
     mCursorState = 0;
@@ -379,7 +379,7 @@ s32 dScGameOver_c::Behavior() {
                         ContinueAfterGameOver();
                     else
                         dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-                    Sound::StopLoadedMusic_Layer1(60);
+                    Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
                 }
             }
             break;
@@ -419,20 +419,20 @@ void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
         unsigned short *p = (unsigned short *)G2S_GetBG1ScrPtr();
         p += sGameOverPromptTileOffsets[i];
         if (unselectAll) {
-            v = 0x1000;
+            v = MENU_PLTT_NORMAL;
         } else {
             unsigned int w;
             if ((mSelection == i) && (mFlashTimer == 0))
-                w = 0x2000;
+                w = MENU_PLTT_HIGHLIGHT;
             else
-                w = 0x1000;
+                w = MENU_PLTT_NORMAL;
             v = (unsigned short)w;
         }
-        for (j = 0; j < 32; j++) {
-            p[0] = (p[0] & 0x3ff) | v;
-            p[0x20] = (p[0x20] & 0x3ff) | v;
-            p[0x40] = (p[0x40] & 0x3ff) | v;
-            p[0x60] = (p[0x60] & 0x3ff) | v;
+        for (j = 0; j < BG_SCR_WIDTH_TILES; j++) {
+            p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
+            p[0x20] = (p[0x20] & BG_SCR_TILE_MASK) | v;
+            p[0x40] = (p[0x40] & BG_SCR_TILE_MASK) | v;
+            p[0x60] = (p[0x60] & BG_SCR_TILE_MASK) | v;
             p += 1;
         }
     }
