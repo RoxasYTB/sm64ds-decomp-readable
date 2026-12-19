@@ -7,6 +7,13 @@
  *
  * `#pragma defer_codegen off` keeps the bodies in the cartridge's order. */
 
+#define TRMP_LINE_LAST            (TRMP_LINE_GRID - 1) /* index of the last row or column */
+#define TRMP_LINE_NORMAL_COMPONENT 0x3ff              /* a packed normal holds three 10-bit components */
+#define TRMP_LINE_NORMAL_SCALE     0xff8              /* keeps x >> 3 within the 10 bits (1.0 would overflow) */
+#define TRMP_LINE_NORMAL_REG_MASK  0x3fffffff         /* the 30 payload bits of REG_NORMAL */
+#define TRMP_LINE_SCREEN_HALF_W    0x80
+#define TRMP_LINE_NUM_JUMPERS      5
+
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -903,27 +910,28 @@ void TrmpLine::ComputeNormals() {
 
             if (column == 0)
                 VEC_Subtract(v, v + 1, &columnEdge);
-            else if (column == 3)
+            else if (column == TRMP_LINE_LAST)
                 VEC_Subtract(v - 1, v, &columnEdge);
             else
                 VEC_Subtract(v - 1, v + 1, &columnEdge);
 
             if (row == 0)
-                VEC_Subtract(v, v + 4, &rowEdge);
-            else if (row == 3)
-                VEC_Subtract(v - 4, v, &rowEdge);
+                VEC_Subtract(v, v + TRMP_LINE_GRID, &rowEdge);
+            else if (row == TRMP_LINE_LAST)
+                VEC_Subtract(v - TRMP_LINE_GRID, v, &rowEdge);
             else
-                VEC_Subtract(v - 4, v + 4, &rowEdge);
+                VEC_Subtract(v - TRMP_LINE_GRID, v + TRMP_LINE_GRID, &rowEdge);
 
             VEC_CrossProduct(&columnEdge, &rowEdge, normal);
             VEC_Normalize(normal, normal);
 
-            normal->x = FX_MUL(normal->x, 0xff8);
-            normal->y = FX_MUL(normal->y, 0xff8);
-            normal->z = FX_MUL(normal->z, 0xff8);
+            normal->x = FX_MUL(normal->x, TRMP_LINE_NORMAL_SCALE);
+            normal->y = FX_MUL(normal->y, TRMP_LINE_NORMAL_SCALE);
+            normal->z = FX_MUL(normal->z, TRMP_LINE_NORMAL_SCALE);
 
-            *packedNormal = ((normal->x >> 3) & 0x3ff) | (((normal->y >> 3) & 0x3ff) << 10) |
-                            (((normal->z >> 3) & 0x3ff) << 20);
+            *packedNormal = ((normal->x >> 3) & TRMP_LINE_NORMAL_COMPONENT) |
+                            (((normal->y >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 10) |
+                            (((normal->z >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 20);
 
             normal++;
             packedNormal++;
@@ -972,7 +980,7 @@ void TrmpLine::Draw() {
             REG_DIF_AMB = diffuse[bounce] | (sTrmpLineAmbient[bounce] << 16);
         }
     }
-    REG_SPE_EMI = 0x8000;
+    REG_SPE_EMI = 0x8000; /* bit 15: use the shininess table */
 
     /* back face: row i then row i+1, normals negated */
     for (i = 0; i < 3; i++) {
@@ -984,12 +992,12 @@ void TrmpLine::Draw() {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (k = 0; k < TRMP_LINE_GRID; k++) {
             REG_TEXCOORD = sTrmpLineTexCoords[i * 4 + k];
-            REG_NORMAL = -*n0 & 0x3fffffff;
+            REG_NORMAL = -*n0 & TRMP_LINE_NORMAL_REG_MASK;
             n0++;
             G3_Vtx(v0->x >> 8, v0->y >> 8, v0->z >> 8);
             v0++;
             REG_TEXCOORD = sTrmpLineTexCoords[(i + 1) * 4 + k];
-            REG_NORMAL = -*n1 & 0x3fffffff;
+            REG_NORMAL = -*n1 & TRMP_LINE_NORMAL_REG_MASK;
             n1++;
             G3_Vtx(v1->x >> 8, v1->y >> 8, v1->z >> 8);
             v1++;
@@ -1338,7 +1346,7 @@ int TrmpLine::PushJumper() {
                 }
             }
         }
-    } while (++jumperIndex < 5);
+    } while (++jumperIndex < TRMP_LINE_NUM_JUMPERS);
     return 0;
 }
 
@@ -1406,9 +1414,9 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     mEnd[0] = endPoint[0];
     mEnd[1] = endPoint[1];
 
-    startPoint[0] = startPoint[0] - 0x80;
+    startPoint[0] = startPoint[0] - TRMP_LINE_SCREEN_HALF_W;
     startPoint[1] = -startPoint[1];
-    endPoint[0] = endPoint[0] - 0x80;
+    endPoint[0] = endPoint[0] - TRMP_LINE_SCREEN_HALF_W;
     endPoint[1] = -endPoint[1];
 
     const s16 *startCmp = startPoint;
@@ -1586,7 +1594,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
             }
         }
         jumperIndex++;
-    } while (jumperIndex < 5);
+    } while (jumperIndex < TRMP_LINE_NUM_JUMPERS);
 
     if (bestObj != 0) {
         mContactPoint.x = selectedPosition.x;
