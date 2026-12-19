@@ -14,6 +14,34 @@
 #define MESSAGE_H
 #include "types.h"
 
+/* gMsgState (and gVsMsgState, the VS box's copy): the step Message::Update
+   runs while a message box is open. MeasureLine and LayoutLine pick the next
+   one from the control byte that ends the line. */
+#define MSG_STATE_IDLE          0
+#define MSG_STATE_LAYOUT        1 /* lay out the next line */
+#define MSG_STATE_DRAW_LINE     2 /* draw it, then MSG_STATE_LAYOUT */
+#define MSG_STATE_SCROLL        3 /* scroll up a line over 16 frames */
+#define MSG_STATE_CHOICE_ROW    4 /* two choices side by side (left/right) */
+#define MSG_STATE_CHOICE_COLUMN 5 /* two choices one above the other */
+#define MSG_STATE_CHOICE_3      6 /* three choices, the stylus drags the cursor */
+#define MSG_STATE_WAIT_PAGE     7 /* the blinking marker: a press shows the next page */
+#define MSG_STATE_WAIT_CLOSE    8 /* the last page: a press closes the box */
+#define MSG_STATE_CLOSED        9
+
+/* Message ids of the stage and menu screens (gCurrentMsgId); MSG_SOUND_MODES
+   is the first of the three sound modes, MSG_YES is followed by "no". */
+#define MSG_PAUSE_COURSE    0x277
+#define MSG_LEVEL_CLEAR     0x27a
+#define MSG_CONTROLLER_MODE 0x280
+#define MSG_SOUND_MODES     0x284
+#define MSG_QUIT_MENU       0x290
+#define MSG_YES             0x293
+#define MSG_SAVING          0x295
+#define MSG_SAVED           0x296
+#define MSG_DONT_SAVE       0x297
+/* The screen entry of the cleared message layers: a blank tile. */
+#define MSG_BLANK_TILE      0x2ff
+
 /* fwd */
 struct msg;
 struct Message {

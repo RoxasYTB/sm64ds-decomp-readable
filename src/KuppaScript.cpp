@@ -4616,7 +4616,7 @@ void KuppaScript::End() {
     }
 
     gRunningKuppaScript = 0;
-    gNextActorUpdateMask &= ~0x20000000;
+    gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
     if (IsCastleFallCutsceneRunning() && gSavedKuppaScript == 0)
         gGameMode = 0;
 }
@@ -4765,7 +4765,7 @@ int KuppaScript::Run(u8 *script) {
     gKuppaScriptFrame = 0;
     gRunningKuppaScript = script;
     if (!IsCastleFallCutsceneRunning())
-        gNextActorUpdateMask |= 0x20000000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
     KuppaScript::Process();
     return 1;
 }

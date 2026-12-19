@@ -93,6 +93,95 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #include "msl/string.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
+#include "meter_ids.h"
+#include "nitro/pad/pad_keys.h"
+
+/* sPauseState / sNextPauseState: the page of the pause screen PS_Update runs.
+ * Each page has an _INIT state that draws it and goes on to its input state. */
+#define PAUSE_STATE_CASTLE_INIT    0x00 /* the castle page: a course's stars, with arrows */
+#define PAUSE_STATE_CASTLE         0x01 /* continue, controls, options, quit */
+#define PAUSE_STATE_COURSE_INIT    0x02 /* the page inside a course */
+#define PAUSE_STATE_COURSE         0x03 /* continue, controls, options, exit course */
+#define PAUSE_STATE_VS_INIT        0x04 /* the VS page */
+#define PAUSE_STATE_VS             0x05 /* continue, exit course, quit */
+#define PAUSE_STATE_VS_QUIT        0x06 /* fades back to the main menu */
+#define PAUSE_STATE_CONTROLS_INIT  0x07 /* the controller-mode page (opened by SELECT too) */
+#define PAUSE_STATE_CONTROLS       0x08
+#define PAUSE_STATE_OPTIONS_INIT   0x09 /* the sound and backlight page */
+#define PAUSE_STATE_OPTIONS        0x0a
+#define PAUSE_STATE_NO_MENU        0x0b /* the player cannot pause: only unpausing */
+#define PAUSE_STATE_QUIT_INIT      0x0c /* quit: continue, save and quit, quit without saving */
+#define PAUSE_STATE_QUIT           0x0d
+#define PAUSE_STATE_SAVE_INIT      0x0e /* "saving..." */
+#define PAUSE_STATE_SAVING         0x0f /* saves, then unpauses or fades to the main menu */
+#define PAUSE_STATE_DONT_SAVE_INIT 0x10 /* "quit without saving?" */
+#define PAUSE_STATE_DONT_SAVE      0x11 /* quit / back */
+#define PAUSE_STATE_DONT_SAVE_DONE 0x12 /* fades to the main menu or unpauses */
+#define PAUSE_STATE_EXIT_COURSE    0x13 /* back to the castle (or the VS course select) */
+
+/* gGamePaused. */
+#define GAME_PAUSE_NONE    0
+#define GAME_PAUSE_OPEN    1
+#define GAME_PAUSE_CLOSING 2 /* Behavior calls PS_Cleanup once sMenuWaitTimer runs out */
+
+/* gLevelClearStep: the level clear screen LC_Update runs. */
+#define LC_STEP_INIT        0 /* the text and the three buttons */
+#define LC_STEP_COUNT_COINS 1 /* counts the course's coins up, a life every 50 */
+#define LC_STEP_MENU_INIT   2 /* shows the buttons */
+#define LC_STEP_MENU        3 /* save and continue, save and quit, continue without saving */
+#define LC_STEP_SAVE_INIT   4 /* "saving..." */
+#define LC_STEP_SAVING      5
+#define LC_STEP_CLOSE       6 /* back to play, or the fade to the main menu */
+
+/* gCameraPressState[player]: what the player's touch is holding. */
+#define CAMERA_TOUCH_NONE   0
+#define CAMERA_TOUCH_ARROWS 1 /* a touch-screen camera button (L or R) */
+#define CAMERA_TOUCH_ZOOM   2 /* the zoom button */
+
+/* ControllerInput::mode, the save file's controllerMode. */
+#define CONTROLLER_MODE_STANDARD  0
+#define CONTROLLER_MODE_TOUCH     1
+#define CONTROLLER_MODE_DUAL_HAND 2
+
+/* The menu buttons on the touch screen: full-width rows MENU_BUTTON_PITCH
+ * pixels apart, each from its page's top row; BG_TILE_OFFSET is the first tile
+ * of the 32-tile screen-map row under pixel row y. */
+#define MENU_BUTTON_X        8
+#define MENU_BUTTON_WIDTH    240
+#define MENU_BUTTON_HEIGHT   32
+#define MENU_BUTTON_PITCH    40
+#define MENU_TOP_CASTLE_PAGE 32 /* four buttons: castle pause page, controller modes */
+#define MENU_TOP_COURSE_PAGE 24 /* four buttons: course pause page */
+#define MENU_TOP_3_BUTTONS   40 /* level clear, VS pause, quit */
+#define MENU_ROW_Y(top, n)     ((top) + (n) * MENU_BUTTON_PITCH)
+#define BG_TILE_OFFSET(y)      ((y) / 8 * 32)
+#define MENU_ROW_TILES(top, n) BG_TILE_OFFSET(MENU_ROW_Y(top, n))
+#define VS_EXIT_RETRY_Y      56
+#define VS_EXIT_QUIT_Y       104
+#define MENU_OK_BACK_Y       152 /* the OK/Back row, the don't-save buttons */
+#define MENU_BACK_BUTTON_X   216
+#define DONT_SAVE_QUIT_X     0x28
+#define DONT_SAVE_BACK_X     0x88
+#define DONT_SAVE_BUTTON_WIDTH 0x50
+
+/* VS message ids (Message::OpenMessageVS, DisplayVsExitText). */
+#define MSG_VS_CONNECTION_ERROR 0x13
+#define MSG_VS_EXIT             0x1f
+
+/* "Saving..." stays up this long; the file is written on the first frame and
+ * "saved" shows at the half. */
+#define SAVE_STATUS_FRAMES 120
+
+#define VS_COUNTDOWN_START         3  /* 3, 2, 1, go */
+#define VS_COUNTDOWN_STEP_FRAMES   40
+#define VS_NEW_STAR_BANNER_FRAMES  180
+
+#define NUM_PLAYERS_MAX    4
+#define START_NUM_LIVES    4
+#define PLAYER_HEALTH_FULL 0x880 /* eight wedges */
+#define MAX_NUM_LIVES      0x64
+#define MAX_NUM_RED_COINS  0x63
+#define MAX_NUM_COINS      255
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -737,7 +826,7 @@ void dScStage_c::VE_Update() {
         }
         idx2 = gActivePlayerSlot;
         a = gTouchInfo[idx2].x;
-        if (((u8)(a - 8) < 240 && (u8)(gTouchInfo[idx2].y - 56) < 32) ||
+        if (((u8)(a - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[idx2].y - VS_EXIT_RETRY_Y) < MENU_BUTTON_HEIGHT) ||
             IsButtonInputValid() != 0) {
             if (sSelectedMenuButton == 0) {
                 sMenuHighlightDelay = gFrameStep << 2;
@@ -753,9 +842,9 @@ void dScStage_c::VE_Update() {
             return;
         } else {
             u8 idx3 = gActivePlayerSlot;
-            if ((u8)(gTouchInfo[idx3].x - 8) >= 240)
+            if ((u8)(gTouchInfo[idx3].x - MENU_BUTTON_X) >= MENU_BUTTON_WIDTH)
                 return;
-            if ((u8)(gTouchInfo[idx3].y - 104) >= 32)
+            if ((u8)(gTouchInfo[idx3].y - VS_EXIT_QUIT_Y) >= MENU_BUTTON_HEIGHT)
                 return;
             if (sSelectedMenuButton == 1) {
                 sMenuHighlightDelay = gFrameStep << 2;
@@ -766,7 +855,7 @@ void dScStage_c::VE_Update() {
             sVsExitScreenStep = 1;
             gVsExitingCourse = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_QUIT);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+            if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                 return;
             return;
         }
@@ -797,9 +886,9 @@ void dScStage_c::VE_Init() {
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                          GX_BG_CHARBASE_0x10000);
-    Message::DisplayVsExitText(0x1f);
-    sMenuButtonTileOffsets[0] = 0xe0;
-    sMenuButtonTileOffsets[1] = 0x1a0;
+    Message::DisplayVsExitText(MSG_VS_EXIT);
+    sMenuButtonTileOffsets[0] = BG_TILE_OFFSET(VS_EXIT_RETRY_Y);
+    sMenuButtonTileOffsets[1] = BG_TILE_OFFSET(VS_EXIT_QUIT_Y);
     sNumMenuButtons = 2;
     sSelectedMenuButton = 0;
     dScStage_c::UpdateMenuButtons(true);
@@ -892,7 +981,7 @@ void dScStage_c::LC_Render() {
         }
     }
 
-    if (gLevelClearStep == 3)
+    if (gLevelClearStep == LC_STEP_MENU)
         RenderBouncingArrows();
 }
 /* Per frame of the level clear screen: the button timers, then its steps. */
@@ -908,13 +997,13 @@ void dScStage_c::LC_Update() {
     }
 
     switch (gLevelClearStep) {
-    case 0:
+    case LC_STEP_INIT:
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        Message::DisplayLevelClearText(0x27a, SublevelToLevel(gLastCourseSublevel));
-        sMenuButtonTileOffsets[0] = 0xa0;
-        sMenuButtonTileOffsets[1] = 0x140;
-        sMenuButtonTileOffsets[2] = 0x1e0;
+        Message::DisplayLevelClearText(MSG_LEVEL_CLEAR, SublevelToLevel(gLastCourseSublevel));
+        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 2);
         sNumMenuButtons = 3;
         sLevelClearNewRecord = 0;
         sSelectedMenuButton = 0;
@@ -922,17 +1011,17 @@ void dScStage_c::LC_Update() {
         SetBg3Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG3;
         sLevelClearCoinCount = 0;
-        gLevelClearStep = 1;
+        gLevelClearStep = LC_STEP_COUNT_COINS;
         sStopMusicDuringFade = 0;
         if (gNumCoins[0] != 0)
             return;
         if (gNewStarCollected != 0) {
-            Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
+            Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 1;
         }
         sMenuWaitTimer = 30;
         return;
-    case 1: {
+    case LC_STEP_COUNT_COINS: {
         int level = SublevelToLevel(gLastCourseSublevel);
         if (gNumCoins[0] > sLevelClearCoinCount) {
             sLevelClearCoinCount += 1;
@@ -942,7 +1031,7 @@ void dScStage_c::LC_Update() {
             }
             if (gNumCoins[0] == sLevelClearCoinCount) {
                 if (gNewStarCollected != 0) {
-                    Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
+                    Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
                     sStopMusicDuringFade = 1;
                 }
                 sMenuWaitTimer = 30;
@@ -960,7 +1049,7 @@ void dScStage_c::LC_Update() {
                 if (level >= COURSE_PEACH_SLIDER)
                     return;
                 Sound_PlayBank2_2D(NCS_SE_SYS_HIGH_SCORE);
-                Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
+                Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
                 sStopMusicDuringFade = 1;
                 return;
             }
@@ -968,15 +1057,15 @@ void dScStage_c::LC_Update() {
             return;
         }
         if (sLevelClearCoinCount == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
-            Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
+            Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 1;
         }
         sMenuWaitTimer = 60;
         gNumCoins[0] = 0;
-        gLevelClearStep = 2;
+        gLevelClearStep = LC_STEP_MENU_INIT;
         return;
     }
-    case 2: {
+    case LC_STEP_MENU_INIT: {
         int t6;
         int t5;
         if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
@@ -996,10 +1085,10 @@ void dScStage_c::LC_Update() {
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         G2_SetBlendBrightness(t6 | 0x20, -7);
         G2S_SetBlendBrightness(t5 | 0x20, -7);
-        gLevelClearStep = 3;
+        gLevelClearStep = LC_STEP_MENU;
         return;
     }
-    case 3: {
+    case LC_STEP_MENU: {
         {
             int touched = 0;
             u8 slot = gActivePlayerSlot;
@@ -1014,7 +1103,7 @@ void dScStage_c::LC_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 40) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 0 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 0)
                     sMenuHighlightDelay = gFrameStep << 2;
@@ -1022,15 +1111,15 @@ void dScStage_c::LC_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_SAVE);
-                gLevelClearStep = 4;
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                gLevelClearStep = LC_STEP_SAVE_INIT;
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 80) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 1 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 1)
                     sMenuHighlightDelay = gFrameStep << 2;
@@ -1038,15 +1127,15 @@ void dScStage_c::LC_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_SAVE_QUIT);
-                gLevelClearStep = 4;
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                gLevelClearStep = LC_STEP_SAVE_INIT;
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 120) < 32) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 2)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != 2 || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == 2)
@@ -1055,45 +1144,45 @@ void dScStage_c::LC_Update() {
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
             Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_NOSAVE);
-            gLevelClearStep = 6;
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+            gLevelClearStep = LC_STEP_CLOSE;
+            if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                 return;
             return;
         }
     }
-    case 4:
+    case LC_STEP_SAVE_INIT:
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        gLevelClearStep = 5;
+        gLevelClearStep = LC_STEP_SAVING;
         gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-        Message::DisplaySaveStatusText(0x295);
-        sSaveMenuTimer = 120;
+        Message::DisplaySaveStatusText(MSG_SAVING);
+        sSaveMenuTimer = SAVE_STATUS_FRAMES;
         return;
-    case 5:
+    case LC_STEP_SAVING:
         if (sSaveMenuTimer == 0)
             return;
-        if (sSaveMenuTimer == 120) {
+        if (sSaveMenuTimer == SAVE_STATUS_FRAMES) {
             SaveData::SaveCurrentFile();
-        } else if (sSaveMenuTimer == 60) {
-            Message::DisplaySaveStatusText(0x296);
+        } else if (sSaveMenuTimer == SAVE_STATUS_FRAMES / 2) {
+            Message::DisplaySaveStatusText(MSG_SAVED);
         }
         sSaveMenuTimer = sSaveMenuTimer - gFrameStep;
         if (sSaveMenuTimer == 0)
-            gLevelClearStep = 6;
+            gLevelClearStep = LC_STEP_CLOSE;
         return;
-    case 6:
+    case LC_STEP_CLOSE:
         if (sStopMusicDuringFade != 0) {
-            Sound::PlaySub(0x23, 0x7f, 0, FX32_CONST(21.4), 0);
+            Sound::PlaySub(NCS_BGM_HISCORE, 0x7f, 0, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 0;
         }
         gMainScreenLayers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
         gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
         G2_BlendNone();
         if (sSelectedMenuButton != 1) {
-            gMeterCounterSlideState = 5;
+            gMeterCounterSlideState = COUNTER_SLIDE_OUT;
         } else {
             dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-            gMeterCounterSlideState = 0;
+            gMeterCounterSlideState = COUNTER_SLIDE_IDLE;
             Sound::StopLoadedMusic_Layer1(10);
             {
                 int t = gNextActorUpdateMask | ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -1102,7 +1191,7 @@ void dScStage_c::LC_Update() {
             }
         }
         sSelectedMenuButton = 0;
-        gLevelClearStep = 0;
+        gLevelClearStep = LC_STEP_INIT;
         sLevelClearNewRecord = 0;
         gLevelClearScreenActive = 0;
         return;
@@ -1133,22 +1222,22 @@ void dScStage_c::CheckCameraInput() {
                     if (gCamera->mFlags & 0x1000) {
                         // cam->mode here builds 32 bytes shorter; the indexed read is the ROM shape.
                         u8 state = gControllerInputs[i].mode;
-                        if ((state == 0 && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) ||
+                        if ((state == CONTROLLER_MODE_STANDARD && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) ||
                                             (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) ||
-                            (state == 2 && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) {
-                            if (IsTouchJustBegun(i) || *st == 1) {
+                            (state == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) {
+                            if (IsTouchJustBegun(i) || *st == CAMERA_TOUCH_ARROWS) {
                                 u16 mask;
-                                if ((state == 0 && gTouchInfo[i].x < 43) ||
+                                if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x < 43) ||
                                     (gTouchInfo[i].x >= 167 && gTouchInfo[i].x < 209))
-                                    mask = 0x200;
-                                else if ((state == 0 && gTouchInfo[i].x >= 48 &&
+                                    mask = PAD_BUTTON_L;
+                                else if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x >= 48 &&
                                           gTouchInfo[i].x <= 88) ||
                                          gTouchInfo[i].x >= 214)
-                                    mask = 0x100;
+                                    mask = PAD_BUTTON_R;
                                 else {
                                     mask = sCameraTouchMasks[i];
                                     if (mask == 0)
-                                        mask = 0x200;
+                                        mask = PAD_BUTTON_L;
                                 }
                                 if (IsTouchJustBegun(i))
                                     cam->pressed |= mask;
@@ -1156,36 +1245,36 @@ void dScStage_c::CheckCameraInput() {
                                     cam->pressed |= mask & (mask ^ sCameraTouchMasks[i]);
                                 sCameraTouchMasks[i] = mask;
                                 cam->held |= mask;
-                                *st = 1;
+                                *st = CAMERA_TOUCH_ARROWS;
                             }
-                        } else if (*st == 1) {
-                            *st = 0;
+                        } else if (*st == CAMERA_TOUCH_ARROWS) {
+                            *st = CAMERA_TOUCH_NONE;
                             sCameraTouchMasks[i] = 0;
                         }
                     }
                 } else {
-                    if (*st == 1)
-                        *st = 0;
+                    if (*st == CAMERA_TOUCH_ARROWS)
+                        *st = CAMERA_TOUCH_NONE;
                     sCameraTouchMasks[i] = 0;
                 }
                 {
                     u8 state2 = gControllerInputs[i].mode;
-                    if (state2 != 0) {
+                    if (state2 != CONTROLLER_MODE_STANDARD) {
                         if (IsTouchJustBegun(i) &&
-                            ((state2 == 1 && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) ||
-                             (state2 == 2 && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 &&
+                            ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) ||
+                             (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 &&
                               gTouchInfo[i].y < 151))) {
                             gZoomButtonActiveTimer = 16;
                             cam->pressed |= 0x8000;
-                            *st = 2;
+                            *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
-                        } else if (*st == 2) {
-                            if ((state2 == 1 && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) ||
-                                (state2 == 2 && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 &&
+                        } else if (*st == CAMERA_TOUCH_ZOOM) {
+                            if ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) ||
+                                (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 &&
                                  gTouchInfo[i].y < 151)) {
                                 cam->touching = 0;
                             } else {
-                                *st = 0;
+                                *st = CAMERA_TOUCH_NONE;
                             }
                         }
                     }
@@ -1204,7 +1293,7 @@ void dScStage_c::CheckCameraInput() {
             do {
                 cam->pressed = 0;
                 cam->held = 0;
-                *st = 0;
+                *st = CAMERA_TOUCH_NONE;
                 i++;
                 cam++;
                 st++;
@@ -1235,15 +1324,15 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
 }
 /* Draws the pause screen: the arrows, the VS pause banner or the course's star list. */
 void dScStage_c::PS_Render() {
-    if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != 0xb &&
-        sPauseState != 0xe && sPauseState != 0xf && (sPauseState < 7U || sPauseState > 8U)) {
+    if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != PAUSE_STATE_NO_MENU &&
+        sPauseState != PAUSE_STATE_SAVE_INIT && sPauseState != PAUSE_STATE_SAVING && (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS)) {
         dScStage_c::RenderBouncingArrows();
     }
 
     if (IsVsMode() && gSessionState == 0) {
         OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
-    } else if (sPauseState == 1 || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
-                                    (sPauseState < 7U || sPauseState > 8U))) {
+    } else if (sPauseState == PAUSE_STATE_CASTLE || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
+                                    (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS))) {
         int star;
         unsigned char x;
         unsigned char starCount;
@@ -1255,7 +1344,7 @@ void dScStage_c::PS_Render() {
         if (IsStarCollected(sPauseDisplayedCourse, 0) != 0) {
             starCount -= 1;
         }
-        if (sPauseState == 1 && sCourseArrowsHidden == 0) {
+        if (sPauseState == PAUSE_STATE_CASTLE && sCourseArrowsHidden == 0) {
             if (sPressedPauseArrow == 1) {
                 OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 18, 96, -1, -1, 0x1000, 0x1000, 0, -1);
                 OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, 18, 16);
@@ -1313,7 +1402,7 @@ void dScStage_c::PS_Render() {
             OAM::Render(false, &OAM::TIMES, 152, 140, -1, -1, 0);
             RenderNumber(r4v2, 160, 132, 1, 1);
         }
-        if (sPauseState == 0xb) {
+        if (sPauseState == PAUSE_STATE_NO_MENU) {
             OAM::RenderSub(&OAM::PAUSE, 128, 96);
         }
     }
@@ -1364,7 +1453,7 @@ void dScStage_c::PS_Render() {
         return;
     }
 
-    if (f248b != 0xa) {
+    if (f248b != PAUSE_STATE_OPTIONS) {
         return;
     }
 
@@ -1541,7 +1630,7 @@ void dScStage_c::UpdateMenuButtons(bool b) {
         } else {
             v = 0x1000;
         }
-        if (gGamePaused != 0) {
+        if (gGamePaused != GAME_PAUSE_NONE) {
             u8 t = (sPauseState + 0xf9);
             if (t <= 1) {
                 v = (u16)(v + 0x4000);
@@ -1573,7 +1662,7 @@ void dScStage_c::PS_Cleanup() {
     G2_BlendNone();
     G2S_BlendNone();
     sStopMusicDuringFade = 0;
-    gGamePaused = 0;
+    gGamePaused = GAME_PAUSE_NONE;
 }
 // Pen-down edge on a held touch.
 static inline int IsTouchPressed(u8 held, u8 slot) {
@@ -1606,11 +1695,11 @@ void dScStage_c::PS_Update() {
         sMenuHighlightDelay = sMenuHighlightDelay - gFrameStep;
         if (sMenuHighlightDelay == 0) {
             u8 st = sPauseState;
-            if (st == 8 || st == 0xa) {
+            if (st == PAUSE_STATE_CONTROLS || st == PAUSE_STATE_OPTIONS) {
                 if (sOkBackRowPressed != 0) {
                     sOkBackRowPressed = 0;
                     dScStage_c::PS_UpdateOkAndBackButtons(0);
-                } else if (st == 8) {
+                } else if (st == PAUSE_STATE_CONTROLS) {
                     dScStage_c::UpdateMenuButtons(0);
                 }
             } else if ((u8)(st + 0xef) <= 1) {
@@ -1643,7 +1732,7 @@ void dScStage_c::PS_Update() {
     }
 
     switch (sPauseState) {
-    case 0: {
+    case PAUSE_STATE_CASTLE_INIT: {
         u8 i;
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
@@ -1669,10 +1758,10 @@ void dScStage_c::PS_Update() {
             sCourseArrowsHidden = 0;
         }
         Message::Display(sCourseNameMessageIds[sPauseDisplayedCourse]);
-        sMenuButtonTileOffsets[0] = 0x80;
-        sMenuButtonTileOffsets[1] = 0x120;
-        sMenuButtonTileOffsets[2] = 0x1c0;
-        sMenuButtonTileOffsets[3] = 0x260;
+        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
+        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
+        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 2);
+        sMenuButtonTileOffsets[3] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 3);
         sNumMenuButtons = 4;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
@@ -1685,10 +1774,10 @@ void dScStage_c::PS_Update() {
         SetSubBg1Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        sNextPauseState = 1;
+        sNextPauseState = PAUSE_STATE_CASTLE;
         return;
     }
-    case 1: {
+    case PAUSE_STATE_CASTLE: {
         if (sPauseInputLockout != 0)
             return;
         {
@@ -1705,14 +1794,14 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 32) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 0 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 0)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 0;
                 sMenuWaitTimer = gFrameStep << 3;
                 dScStage_c::UpdateMenuButtons(0);
-                gGamePaused = 2;
+                gGamePaused = GAME_PAUSE_CLOSING;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                     return;
@@ -1721,46 +1810,46 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 72) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 1 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 1)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 1;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = 7;
+                sNextPauseState = PAUSE_STATE_CONTROLS_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_KEY);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 112) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 2)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 2 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 2)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 2;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = 9;
+                sNextPauseState = PAUSE_STATE_OPTIONS_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OPTION);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 152) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 3)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 3 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 3)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 3;
                 sMenuWaitTimer = gFrameStep << 3;
                 dScStage_c::UpdateMenuButtons(0);
-                sNextPauseState = 0xc;
+                sNextPauseState = PAUSE_STATE_QUIT_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_QUIT);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                     return;
@@ -1830,18 +1919,18 @@ void dScStage_c::PS_Update() {
         Message::DisplayText(sCourseNameMessageIds[sPauseDisplayedCourse]);
         return;
     }
-    case 2: {
+    case PAUSE_STATE_COURSE_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                              GX_BG_CHARBASE_0x10000);
-        sNextPauseState = 3;
+        sNextPauseState = PAUSE_STATE_COURSE;
         sPauseDisplayedCourse = SublevelToLevel(gCurrentSublevel);
-        Message::DisplayPauseText(0x277, sPauseDisplayedCourse);
-        sMenuButtonTileOffsets[0] = 0x60;
-        sMenuButtonTileOffsets[1] = 0x100;
-        sMenuButtonTileOffsets[2] = 0x1a0;
-        sMenuButtonTileOffsets[3] = 0x240;
+        Message::DisplayPauseText(MSG_PAUSE_COURSE, sPauseDisplayedCourse);
+        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
+        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
+        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 2);
+        sMenuButtonTileOffsets[3] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 3);
         sNumMenuButtons = 4;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
@@ -1855,10 +1944,10 @@ void dScStage_c::PS_Update() {
             gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
             return;
         }
-        sNextPauseState = 0xb;
+        sNextPauseState = PAUSE_STATE_NO_MENU;
         return;
     }
-    case 3: {
+    case PAUSE_STATE_COURSE: {
         if (sPauseInputLockout != 0)
             return;
         {
@@ -1875,55 +1964,55 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 24) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 0 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 0)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 0;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                gGamePaused = 2;
+                gGamePaused = GAME_PAUSE_CLOSING;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 64) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 1 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 1)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 1;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = 7;
+                sNextPauseState = PAUSE_STATE_CONTROLS_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_KEY);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 104) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 2)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 2 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 2)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 2;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = 9;
+                sNextPauseState = PAUSE_STATE_OPTIONS_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OPTION);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 144) < 32) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 3)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != 3 || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == 3)
@@ -1931,26 +2020,26 @@ void dScStage_c::PS_Update() {
             sSelectedMenuButton = 3;
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
-            sNextPauseState = 0x13;
+            sNextPauseState = PAUSE_STATE_EXIT_COURSE;
             Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_EXIT_COURSE);
             return;
         }
     }
-    case 4: {
+    case PAUSE_STATE_VS_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                              GX_BG_CHARBASE_0x10000);
-        sNextPauseState = 5;
+        sNextPauseState = PAUSE_STATE_VS;
         Message::DisplayPauseTextVS(0);
-        sMenuButtonTileOffsets[0] = 0xa0;
-        sMenuButtonTileOffsets[1] = 0x140;
-        sMenuButtonTileOffsets[2] = 0x1e0;
+        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 2);
         sNumMenuButtons = 3;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
         if (CanLocalPlayerPause() == 0) {
-            sNextPauseState = 0xb;
+            sNextPauseState = PAUSE_STATE_NO_MENU;
             return;
         }
         SetBg2Offset(0, 0);
@@ -1962,7 +2051,7 @@ void dScStage_c::PS_Update() {
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         return;
     }
-    case 5: {
+    case PAUSE_STATE_VS: {
         if (sPauseInputLockout != 0)
             return;
         {
@@ -1979,30 +2068,30 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 40) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 0 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 0)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 0;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                gGamePaused = 2;
+                gGamePaused = GAME_PAUSE_CLOSING;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 80) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 1 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 1)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 1;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = 0x13;
+                sNextPauseState = PAUSE_STATE_EXIT_COURSE;
                 gVsExitingCourse = 1;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_EXIT_COURSE);
                 return;
@@ -2010,7 +2099,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 120) < 32) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 2)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != 2 || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == 2)
@@ -2018,13 +2107,13 @@ void dScStage_c::PS_Update() {
             sSelectedMenuButton = 2;
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
-            sNextPauseState = 6;
+            sNextPauseState = PAUSE_STATE_VS_QUIT;
             gVsExitingCourse = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_QUIT);
             return;
         }
     }
-    case 6: {
+    case PAUSE_STATE_VS_QUIT: {
         dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
@@ -2032,7 +2121,7 @@ void dScStage_c::PS_Update() {
         dScStage_c::PS_Cleanup();
         return;
     }
-    case 7: {
+    case PAUSE_STATE_CONTROLS_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         if (sPausedWithSelect != 0) {
@@ -2070,18 +2159,18 @@ void dScStage_c::PS_Update() {
                                      G2S_GetBG1ScrPtr());
             }
         }
-        sMenuButtonTileOffsets[0] = 0x80;
-        sMenuButtonTileOffsets[1] = 0x120;
-        sMenuButtonTileOffsets[2] = 0x1c0;
+        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
+        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
+        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 2);
         sNumMenuButtons = 3;
-        sNextPauseState = 8;
+        sNextPauseState = PAUSE_STATE_CONTROLS;
         {
             u8 cur = gControllerInputs[gActivePlayerSlot].mode;
             sSelectedControllerMode = cur;
             sSelectedMenuButton = cur;
         }
         dScStage_c::UpdateMenuButtons(0);
-        Message::DisplayControllerModeText(0x280);
+        Message::DisplayControllerModeText(MSG_CONTROLLER_MODE);
         REG_BG2CNT = (((sSelectedControllerMode + 0xd) << 8) | (REG_BG2CNT & 0x43)) | 0x10;
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
@@ -2097,7 +2186,7 @@ void dScStage_c::PS_Update() {
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         return;
     }
-    case 8: {
+    case PAUSE_STATE_CONTROLS: {
         u8 slot;
         u8 ty;
         u8 tx;
@@ -2149,7 +2238,7 @@ void dScStage_c::PS_Update() {
                     SetControllerMode(0);
                     sMenuWaitTimer = gFrameStep << 3;
                     Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
-                    gGamePaused = 2;
+                    gGamePaused = GAME_PAUSE_CLOSING;
                 } else {
                     sSelectedControllerMode = 0;
                     sOkBackRowPressed = 0;
@@ -2183,7 +2272,7 @@ void dScStage_c::PS_Update() {
                     SetControllerMode(1);
                     sMenuWaitTimer = gFrameStep << 3;
                     Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
-                    gGamePaused = 2;
+                    gGamePaused = GAME_PAUSE_CLOSING;
                 } else {
                     sSelectedControllerMode = 1;
                     sOkBackRowPressed = 0;
@@ -2217,7 +2306,7 @@ void dScStage_c::PS_Update() {
                     SetControllerMode(2);
                     sMenuWaitTimer = gFrameStep << 3;
                     Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
-                    gGamePaused = 2;
+                    gGamePaused = GAME_PAUSE_CLOSING;
                 } else {
                     sSelectedControllerMode = 2;
                     sOkBackRowPressed = 0;
@@ -2235,17 +2324,17 @@ void dScStage_c::PS_Update() {
                 if (gTouchInfo[slot].edge != 0)
                     t = 1;
             }
-            if ((t != 0 && relx < firstw && (u8)(ty - 152) < 32) ||
+            if ((t != 0 && relx < firstw && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
                 (sPausedWithSelect == 0 && IsTouchPressed(touchHeld, slot) &&
-                 (u8)(tx - 216) < 32 && (u8)(ty - 152) < 32) ||
+                 (u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
                 IsButtonInputValid() != 0) {
-                if (relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32 &&
+                if (relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT &&
                     IsButtonInputValid() != 0) {
                     sBackButtonSelected = 0;
                 } else {
                     u8 slot2 = gActivePlayerSlot;
-                    if ((u8)(gTouchInfo[slot2].x - 216) < 32 &&
-                        (u8)(gTouchInfo[slot2].y - 152) < 32) {
+                    if ((u8)(gTouchInfo[slot2].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT &&
+                        (u8)(gTouchInfo[slot2].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
                         sBackButtonSelected = 1;
                     }
                 }
@@ -2256,15 +2345,15 @@ void dScStage_c::PS_Update() {
                 dScStage_c::PS_UpdateOkAndBackButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 if (sBackButtonSelected == 0) {
-                    gGamePaused = 2;
+                    gGamePaused = GAME_PAUSE_CLOSING;
                     Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
                     return;
                 }
                 Sound_PlayBank2_2D(NCS_SE_SYS_KEY_BACK);
                 if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
-                    sNextPauseState = 0;
+                    sNextPauseState = PAUSE_STATE_CASTLE_INIT;
                 } else {
-                    sNextPauseState = 2;
+                    sNextPauseState = PAUSE_STATE_COURSE_INIT;
                 }
                 return;
             }
@@ -2272,15 +2361,15 @@ void dScStage_c::PS_Update() {
             return;
         }
     }
-    case 9: {
+    case PAUSE_STATE_OPTIONS_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        sNextPauseState = 0xa;
+        sNextPauseState = PAUSE_STATE_OPTIONS;
         sSelectedSoundMode = GetSoundMode();
         sSelectedBacklightButton = gBacklightEnabled ^ 1;
         sSelectedHiddenSetting = gOptionsHiddenSetting;
         sPressedPauseArrow = 0;
-        Message::DisplayOptionsMenuText(sSelectedSoundMode + 0x284);
+        Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
         sNumMenuButtons = 2;
         sSelectedMenuButton = 0;
         dScStage_c::PS_UpdateOptionsMenu();
@@ -2296,7 +2385,7 @@ void dScStage_c::PS_Update() {
         SetSubBg1Offset(0, 0);
         return;
     }
-    case 0xa: {
+    case PAUSE_STATE_OPTIONS: {
         u8 slot;
         u8 ty;
         u8 tx;
@@ -2345,7 +2434,7 @@ void dScStage_c::PS_Update() {
                 sPressedPauseArrow = 2;
                 sPauseArrowPressTimer = gFrameStep * 3;
                 sSelectedMenuButton = 0;
-                Message::DisplayOptionsMenuText(sSelectedSoundMode + 0x284);
+                Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
                 sSoundBoxFlashTimer = 8;
                 dScStage_c::PS_UpdateOptionsMenu();
                 SetSoundMode(sSelectedSoundMode);
@@ -2386,7 +2475,7 @@ void dScStage_c::PS_Update() {
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
                 sSoundBoxFlashTimer = 8;
                 dScStage_c::PS_UpdateOptionsMenu();
-                Message::DisplayOptionsMenuText(sSelectedSoundMode + 0x284);
+                Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
                 {
                     u8 s3 = gActivePlayerSlot;
                     u8 x3 = gTouchInfo[s3].x;
@@ -2512,17 +2601,17 @@ void dScStage_c::PS_Update() {
                     if (gTouchInfo[slot].edge != 0)
                         t = 1;
                 }
-                if (t == 0 || !((relx < firstw && (u8)(gTouchInfo[slot].y - 152) < 32) ||
-                                ((u8)(tx - 216) < 32 && (u8)(gTouchInfo[slot].y - 152) < 32))) {
+                if (t == 0 || !((relx < firstw && (u8)(gTouchInfo[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
+                                ((u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(gTouchInfo[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT))) {
                     if (IsButtonInputValid() == 0)
                         return;
                 }
-                if ((relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) ||
+                if ((relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
                     IsButtonInputValid() != 0) {
                     sBackButtonSelected = 0;
                 } else {
                     u8 s4 = gActivePlayerSlot;
-                    if ((u8)(gTouchInfo[s4].x - 216) < 32 && (u8)(gTouchInfo[s4].y - 152) < 32) {
+                    if ((u8)(gTouchInfo[s4].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(gTouchInfo[s4].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
                         sBackButtonSelected = 1;
                     }
                 }
@@ -2539,44 +2628,44 @@ void dScStage_c::PS_Update() {
                     } else {
                         gOptionsHiddenSetting = 0;
                     }
-                    gGamePaused = 2;
+                    gGamePaused = GAME_PAUSE_CLOSING;
                     Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
                     return;
                 }
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACK);
                 if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
-                    sNextPauseState = 0;
+                    sNextPauseState = PAUSE_STATE_CASTLE_INIT;
                 } else {
-                    sNextPauseState = 2;
+                    sNextPauseState = PAUSE_STATE_COURSE_INIT;
                 }
                 return;
             }
         }
     }
-    case 0xb: {
+    case PAUSE_STATE_NO_MENU: {
         if (IsButtonInputValid() == 0)
             return;
         sMenuHighlightDelay = gFrameStep << 2;
-        gGamePaused = 2;
+        gGamePaused = GAME_PAUSE_CLOSING;
         Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
         return;
     }
-    case 0xc: {
+    case PAUSE_STATE_QUIT_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        Message::DisplaySaveMenuText(0x290);
-        sMenuButtonTileOffsets[0] = 0xa0;
-        sMenuButtonTileOffsets[1] = 0x140;
-        sMenuButtonTileOffsets[2] = 0x1e0;
+        Message::DisplaySaveMenuText(MSG_QUIT_MENU);
+        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 2);
         sNumMenuButtons = 3;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
-        sNextPauseState = 0xd;
+        sNextPauseState = PAUSE_STATE_QUIT;
         return;
     }
-    case 0xd: {
+    case PAUSE_STATE_QUIT: {
         {
             int touched = 0;
             u8 slot = gActivePlayerSlot;
@@ -2591,39 +2680,39 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 40) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 0 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 0)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 0;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                gGamePaused = 2;
+                gGamePaused = GAME_PAUSE_CLOSING;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 80) < 32) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == 1 && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == 1)
                     sMenuHighlightDelay = gFrameStep << 2;
                 sSelectedMenuButton = 1;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = 0xe;
+                sNextPauseState = PAUSE_STATE_SAVE_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - 8) < 240 && (u8)(gTouchInfo[slot].y - 120) < 32) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 2)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != 2 || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == 2)
@@ -2631,34 +2720,34 @@ void dScStage_c::PS_Update() {
             sSelectedMenuButton = 2;
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
-            sNextPauseState = 0x10;
+            sNextPauseState = PAUSE_STATE_DONT_SAVE_INIT;
             Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITHOUT_SAVE);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
+            if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                 return;
             return;
         }
     }
-    case 0xe: {
+    case PAUSE_STATE_SAVE_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        sNextPauseState = 0xf;
-        Message::DisplaySaveStatusText(0x295);
+        sNextPauseState = PAUSE_STATE_SAVING;
+        Message::DisplaySaveStatusText(MSG_SAVING);
         gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
-        sSaveMenuTimer = 120;
+        sSaveMenuTimer = SAVE_STATUS_FRAMES;
         return;
     }
-    case 0xf: {
+    case PAUSE_STATE_SAVING: {
         if (sSaveMenuTimer == 0)
             return;
-        if (sSaveMenuTimer == 120)
+        if (sSaveMenuTimer == SAVE_STATUS_FRAMES)
             SaveData::SaveCurrentFile();
-        if (sSaveMenuTimer == 60)
-            Message::DisplaySaveStatusText(0x296);
+        if (sSaveMenuTimer == SAVE_STATUS_FRAMES / 2)
+            Message::DisplaySaveStatusText(MSG_SAVED);
         sSaveMenuTimer = sSaveMenuTimer - gFrameStep;
         if (sSaveMenuTimer != 0)
             return;
         if (sSelectedMenuButton != 1) {
-            gGamePaused = 2;
+            gGamePaused = GAME_PAUSE_CLOSING;
             return;
         }
         dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
@@ -2669,16 +2758,16 @@ void dScStage_c::PS_Update() {
         Sound::StopLoadedMusic_Layer1(10);
         return;
     }
-    case 0x10: {
+    case PAUSE_STATE_DONT_SAVE_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        sNextPauseState = 0x11;
-        Message::DisplayDontSaveText(0x297);
+        sNextPauseState = PAUSE_STATE_DONT_SAVE;
+        Message::DisplayDontSaveText(MSG_DONT_SAVE);
         sSelectedMenuButton = 1;
         dScStage_c::PS_UpdateSaveMenu(1);
         return;
     }
-    case 0x11: {
+    case PAUSE_STATE_DONT_SAVE: {
         {
             int touched = 0;
             u8 slot = gActivePlayerSlot;
@@ -2698,15 +2787,15 @@ void dScStage_c::PS_Update() {
             int rely;
             slot = gActivePlayerSlot;
             tx = gTouchInfo[slot].x;
-            rel = tx - 0x28;
-            if ((u8)rel < 0x50) {
-                rely = gTouchInfo[slot].y - 152;
-                if ((u8)rely < 0x20) {
+            rel = tx - DONT_SAVE_QUIT_X;
+            if ((u8)rel < DONT_SAVE_BUTTON_WIDTH) {
+                rely = gTouchInfo[slot].y - MENU_OK_BACK_Y;
+                if ((u8)rely < MENU_BUTTON_HEIGHT) {
                     if (sSelectedMenuButton == 0)
                         sMenuHighlightDelay = gFrameStep << 2;
-                    if ((u8)rel < 0x50 && (u8)rely < 0x20) {
+                    if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
                         sMenuWaitTimer = gFrameStep << 3;
-                        sNextPauseState = 0x12;
+                        sNextPauseState = PAUSE_STATE_DONT_SAVE_DONE;
                         Sound_PlayBank2_2D(NCS_SE_SYS_QUIT);
                     } else {
                         Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_L);
@@ -2717,18 +2806,18 @@ void dScStage_c::PS_Update() {
                 }
             }
             {
-                rel = tx - 0x88;
-                if ((u8)rel >= 0x50)
+                rel = tx - DONT_SAVE_BACK_X;
+                if ((u8)rel >= DONT_SAVE_BUTTON_WIDTH)
                     return;
                 {
-                    rely = gTouchInfo[slot].y - 152;
-                    if ((u8)rely >= 0x20)
+                    rely = gTouchInfo[slot].y - MENU_OK_BACK_Y;
+                    if ((u8)rely >= MENU_BUTTON_HEIGHT)
                         return;
                     if (sSelectedMenuButton == 1)
                         sMenuHighlightDelay = gFrameStep << 2;
-                    if ((u8)rel < 0x50 && (u8)rely < 0x20) {
+                    if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
                         sMenuWaitTimer = gFrameStep << 3;
-                        sNextPauseState = 0x12;
+                        sNextPauseState = PAUSE_STATE_DONT_SAVE_DONE;
                         Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
                     } else {
                         Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_R);
@@ -2740,9 +2829,9 @@ void dScStage_c::PS_Update() {
             }
         }
     }
-    case 0x12: {
+    case PAUSE_STATE_DONT_SAVE_DONE: {
         if (sSelectedMenuButton != 0) {
-            gGamePaused = 2;
+            gGamePaused = GAME_PAUSE_CLOSING;
             return;
         }
         dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
@@ -2752,7 +2841,7 @@ void dScStage_c::PS_Update() {
         gActorUpdateMask = gNextActorUpdateMask;
         return;
     }
-    case 0x13: {
+    case PAUSE_STATE_EXIT_COURSE: {
         if (IsVsMode() && gSessionState == 0) {
             dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
             sStopMusicDuringFade = 1;
@@ -2765,7 +2854,7 @@ void dScStage_c::PS_Update() {
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
         sStopMusicDuringFade = 1;
-        gGamePaused = 2;
+        gGamePaused = GAME_PAUSE_CLOSING;
         return;
     }
     default:
@@ -2805,7 +2894,7 @@ void dScStage_c::PS_Init() {
     mainLayers = gMainScreenLayers;
     isVsMode = 0;
 
-    sPauseState = 0;
+    sPauseState = PAUSE_STATE_CASTLE_INIT;
     sSelectedMenuButton = 0;
     sPauseDisplayedCourse = 0;
     sPauseUnusedFlag = 0;
@@ -2825,17 +2914,17 @@ void dScStage_c::PS_Init() {
     subBlendTargets = subLayers ^ DISPLAY_LAYER_OBJ;
 
     if (specialPauseState != 0) {
-        sNextPauseState = 7;
+        sNextPauseState = PAUSE_STATE_CONTROLS_INIT;
     } else {
         if (gGameMode == GAME_MODE_VS)
             isVsMode = 1;
         if (isVsMode != 0 && gSessionState == 0) {
-            sNextPauseState = 4;
+            sNextPauseState = PAUSE_STATE_VS_INIT;
         } else {
             if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
-                sNextPauseState = 0;
+                sNextPauseState = PAUSE_STATE_CASTLE_INIT;
             else
-                sNextPauseState = 2;
+                sNextPauseState = PAUSE_STATE_COURSE_INIT;
         }
     }
 
@@ -2865,29 +2954,29 @@ extern "C" int IsButtonInputValid(void) {
     if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) == 0 && gGameOverScreenActive == 0 &&
         gVsExitScreenActive == 0) {
         mode = gSaveBlock.file.controllerMode;
-        if (mode == 0) {
+        if (mode == CONTROLLER_MODE_STANDARD) {
             val = gPadDataPressed[gActivePlayerSlot * 2];
-            if (val & 0xf)
+            if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START))
                 return 1;
         }
-        if (mode == 1) {
+        if (mode == CONTROLLER_MODE_TOUCH) {
             val = gPadDataPressed[gActivePlayerSlot * 2];
-            if (val & 0xc0f)
+            if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_BUTTON_X | PAD_BUTTON_Y))
                 return 1;
         }
-        if (mode == 2) {
+        if (mode == CONTROLLER_MODE_DUAL_HAND) {
             val = gPadDataPressed[gActivePlayerSlot * 2];
-            if (val & 0xcff)
+            if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_PLUS_KEY_MASK | PAD_BUTTON_X | PAD_BUTTON_Y))
                 return 1;
         }
         return 0;
     }
     val = gPadDataPressed[gActivePlayerSlot * 2];
-    if (val & 0xc) {
+    if (val & (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
         sBuzzerSoundJustPlayed = 0;
         return 1;
     }
-    if (val & ~0xc) {
+    if (val & ~(PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
         if (sBuzzerSoundJustPlayed == 0) {
             Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             sBuzzerSoundJustPlayed = 1;
@@ -3203,7 +3292,7 @@ void dScStage_c::RenderVsModeNewStar() {
 extern "C" void ShowVsNewStarBanner(void) {
     if (gVsCountdownNumber != 0)
         return;
-    sVsNewStarTimer = 180;
+    sVsNewStarTimer = VS_NEW_STAR_BANNER_FRAMES;
     sVsNewStarSoundPlayed = 0;
 }
 
@@ -3348,8 +3437,8 @@ int GiveRedCoins(int i, int amt) {
     signed char *p = &gNumRedCoins[i];
     gNumRedCoins[i] = (gNumRedCoins[i] + amt);
     int v = gNumRedCoins[i];
-    if (v > 0x63) {
-        v = 0x63;
+    if (v > MAX_NUM_RED_COINS) {
+        v = MAX_NUM_RED_COINS;
         *p = v;
         return v;
     }
@@ -3383,8 +3472,8 @@ void GiveCoins(int idx, int amount) {
     short v = cur + amount;
     p[idx] = v;
     v = p[idx];
-    if (v > 255) {
-        p[idx] = 255;
+    if (v > MAX_NUM_COINS) {
+        p[idx] = MAX_NUM_COINS;
     } else if (v < 0) {
         p[idx] = 0;
     }
@@ -3396,8 +3485,8 @@ extern "C" int GiveHealth(int idx, int amt) {
     int v;
     gPlayerHealth[idx] += amt;
     v = gPlayerHealth[idx];
-    if (v > 0x880) {
-        v = 0x880;
+    if (v > PLAYER_HEALTH_FULL) {
+        v = PLAYER_HEALTH_FULL;
         gPlayerHealth[idx] = v;
         return v;
     }
@@ -3547,8 +3636,8 @@ extern "C" void GiveLives(int delta) {
     int v = gNumLives + delta;
     if (v < 0)
         v = 0;
-    else if (v > 0x64)
-        v = 0x64;
+    else if (v > MAX_NUM_LIVES)
+        v = MAX_NUM_LIVES;
     gNumLives = v;
 }
 
@@ -3611,14 +3700,14 @@ extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 l
 
 /* Initialise the player globals: lives, health, controller mode. */
 extern "C" void SetPlayerGlobals(void) {
-    gNumLives = 4;
+    gNumLives = START_NUM_LIVES;
     s32 i = 0;
     do {
         u8 mode = gSaveBlock.file.controllerMode;
-        gPlayerHealth[i] = 0x880;
+        gPlayerHealth[i] = PLAYER_HEALTH_FULL;
         InitControllerMode(i, mode);
         i++;
-    } while (i < 4);
+    } while (i < NUM_PLAYERS_MAX);
     /* A signed byte here: decl_common.h types it unsigned for its other readers.
        Measured (#821 r68): declared signed char, dScStarSel_c's two stores
        lose the `and #0xff` they share with gPlayerCharacters[0]. */
@@ -4114,7 +4203,7 @@ int dScStage_c::Render() {
     RenderModelTransparent();
     {
         if (IsVsMode()) {
-            if (gVsMsgBoxOpen == 0 && gGamePaused == 0) {
+            if (gVsMsgBoxOpen == 0 && gGamePaused == GAME_PAUSE_NONE) {
                 RenderVsModeCountdown();
                 RenderVsModeNewStar();
                 if (gVsExitScreenActive != 0 && sVsExitScreenStep != 2)
@@ -4145,9 +4234,9 @@ int dScStage_c::Render() {
         SetLinkByte(LINK_BYTE_SYNC_POSITION, positionXor);
         SetLinkByte(LINK_BYTE_SYNC_WINGS, wingBits);
     }
-    if (gGamePaused != 0) {
+    if (gGamePaused != GAME_PAUSE_NONE) {
         PS_Render();
-    } else if (gLevelClearScreenActive != 0 && gLevelClearStep != 0) {
+    } else if (gLevelClearScreenActive != 0 && gLevelClearStep != LC_STEP_INIT) {
         int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < COURSE_KOOPA1) ? 128 : 112;
         if (sLevelClearNewRecord != 0)
             coinCounterY += 16;
@@ -4184,7 +4273,7 @@ int dScStage_c::Behavior() {
     CheckInput();
     if (sPauseInputLockout != 0)
         sPauseInputLockout -= 1;
-    if (gGamePaused == 2 && sMenuWaitTimer == 0)
+    if (gGamePaused == GAME_PAUSE_CLOSING && sMenuWaitTimer == 0)
         PS_Cleanup();
     KuppaScript::Process();
     if (gSceneFader->IsAtStart() == 0) {
@@ -4209,7 +4298,7 @@ int dScStage_c::Behavior() {
                         Sound_PlayBank2_2D(NCS_SE_BTL_CONNECT_ERROR);
                         PauseMusicImmediately();
                         Session_Leave();
-                        Message::OpenMessageVS(0x13);
+                        Message::OpenMessageVS(MSG_VS_CONNECTION_ERROR);
                     }
                     return 1;
                 }
@@ -4217,7 +4306,7 @@ int dScStage_c::Behavior() {
             {
                 int cnt = 0;
                 int i;
-                for (i = 0; i < 4; i++) {
+                for (i = 0; i < NUM_PLAYERS_MAX; i++) {
                     daPly_c *p = gPlayers[i];
                     if (p != 0) {
                         if (IsLevelEntryDone(p) == 1)
@@ -4225,14 +4314,14 @@ int dScStage_c::Behavior() {
                     }
                 }
                 if (cnt >= gSessionPlayerCount) {
-                    if (sVsCountdownTimer == 40 && gVsCountdownNumber == 3)
+                    if (sVsCountdownTimer == VS_COUNTDOWN_STEP_FRAMES && gVsCountdownNumber == VS_COUNTDOWN_START)
                         Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
-                    if (gGamePaused == 0) {
+                    if (gGamePaused == GAME_PAUSE_NONE) {
                         if (sVsCountdownTimer != 0 || gVsCountdownNumber != 0) {
                             sVsCountdownTimer -= gFrameStep;
                             if (sVsCountdownTimer == 0 && gVsCountdownNumber != 0) {
                                 gVsCountdownNumber -= 1;
-                                sVsCountdownTimer = 40;
+                                sVsCountdownTimer = VS_COUNTDOWN_STEP_FRAMES;
                                 if (gVsCountdownNumber != 0) {
                                     Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
                                 } else {
@@ -4280,12 +4369,12 @@ int dScStage_c::Behavior() {
         }
     } else if (gLevelClearScreenActive != 0) {
         LC_Update();
-    } else if (gGamePaused != 0) {
+    } else if (gGamePaused != GAME_PAUSE_NONE) {
         PS_Update();
     } else {
         u32 pi = gActivePlayerSlot;
         u16 h1 = gPadData[pi].held;
-        if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (gPadData[pi].pressed & 8) == 0) &&
+        if ((((h1 & PAD_BUTTON_L) == 0 && (h1 & PAD_BUTTON_R) == 0) || (gPadData[pi].pressed & PAD_BUTTON_START) == 0) &&
             gMsgBoxOpen == 0 && gTransitionFader == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
             (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
             MaskOff(gNextActorUpdateMask, 0) == 0) {
@@ -4297,16 +4386,16 @@ int dScStage_c::Behavior() {
                         if (sPauseInputLockout == 0) {
                             u32 pj = gActivePlayerSlot;
                             int h2 = gPadData[pj].pressed;
-                            int t8 = h2 & 8;
-                            if ((t8 != 0 && (gPadData[pj].held & 4) == 0) ||
-                                (!isVsMode && t8 == 0 && (h2 & 4) != 0)) {
-                                gGamePaused = 1;
+                            int t8 = h2 & PAD_BUTTON_START;
+                            if ((t8 != 0 && (gPadData[pj].held & PAD_BUTTON_SELECT) == 0) ||
+                                (!isVsMode && t8 == 0 && (h2 & PAD_BUTTON_SELECT) != 0)) {
+                                gGamePaused = GAME_PAUSE_OPEN;
                                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_ON);
                                 if (gRaceTimer.mIsRunning != 0) {
                                     gRaceTimer.StopTimer();
                                     sPausedDuringTimer = 1;
                                 }
-                                if (gPadData[gActivePlayerSlot].held & 4)
+                                if (gPadData[gActivePlayerSlot].held & PAD_BUTTON_SELECT)
                                     sPausedWithSelect = 1;
                                 else
                                     sPausedWithSelect = 0;
@@ -4320,7 +4409,7 @@ int dScStage_c::Behavior() {
         }
     }
     if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0) {
-        if ((gNextActorUpdateMask & ~0x20000000) == 0)
+        if ((gNextActorUpdateMask & ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT) == 0)
             dExtShadowModel_c::CleanAll();
     }
     return 1;
@@ -4335,7 +4424,7 @@ void dScStage_c::CheckInput() {
             {
                 ControllerInput *control = gControllerInputs;
                 int playerIndex;
-                for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+                for (playerIndex = 0; playerIndex < NUM_PLAYERS_MAX; playerIndex++) {
                     control->touching = 0;
                     control->delay = 0;
                     control->cnt = 0;
@@ -4412,7 +4501,7 @@ void dScStage_c::CheckInput() {
                     distanceSquared += (s64)deltaY * deltaY;
                     distance = cstd::sqrt(distanceSquared);
                 }
-                if (control->mode == 2)
+                if (control->mode == CONTROLLER_MODE_DUAL_HAND)
                     maxDistance = 0x30;
                 else
                     maxDistance = 0x24;
@@ -4440,8 +4529,8 @@ void dScStage_c::CheckInput() {
             DecIfAbove0_Byte(&control->cnt);
             control->touching = 0;
             directionButtons = 0;
-            if (control->mode == 0)
-                directionButtons = gPadData[playerIndex].held & 0xf0;
+            if (control->mode == CONTROLLER_MODE_STANDARD)
+                directionButtons = gPadData[playerIndex].held & PAD_PLUS_KEY_MASK;
             control->ang = sDPadAngles[directionButtons >> 4];
             if (directionButtons != 0) {
                 control->mag = 0x1000;
@@ -4467,7 +4556,7 @@ void dScStage_c::CheckInput() {
                     buttonMap++;
                     buttonIndex++;
                 } while (buttonIndex < 16);
-                if (control->mode != 2 && (control->held & 0x300) == 0x300) {
+                if (control->mode != CONTROLLER_MODE_DUAL_HAND && (control->held & 0x300) == 0x300) {
                     control->held |= 0x4000;
                     if (control->pressed & 0x300) {
                         control->pressed |= 0x4000;
@@ -4607,22 +4696,22 @@ int dScStage_c::CleanupResources() {
 
     {
         int playerIndex;
-        for (playerIndex = 0; playerIndex < 4; playerIndex++)
+        for (playerIndex = 0; playerIndex < NUM_PLAYERS_MAX; playerIndex++)
             gPlayers[playerIndex] = 0;
     }
     gCamera = 0;
-    gGamePaused = 0;
+    gGamePaused = GAME_PAUSE_NONE;
     Message::ResetAllGlobals();
 
     {
         u8 mode = gGameMode;
         int resetSequenceCounts = 0;
         sSelectedMenuButton = 0;
-        gLevelClearStep = 0;
+        gLevelClearStep = LC_STEP_INIT;
         sMenuHighlightDelay = 0;
         sLevelClearNewRecord = 0;
         gLevelClearScreenActive = 0;
-        if (mode == 1)
+        if (mode == CONTROLLER_MODE_TOUCH)
             resetSequenceCounts = 1;
         if (resetSequenceCounts) {
             Sound::Player::SetPlayableSeqCount(2, 2);
@@ -4692,7 +4781,7 @@ int dScStage_c::InitResources() {
         gNumPlayers = gMatchPlayerCount;
         gLocalPlayerId = GetLocalPlayerId();
         ResetInput();
-        gGamePaused = 0;
+        gGamePaused = GAME_PAUSE_NONE;
 
         int nextLevel = SublevelToLevel(gNextSublevel);
         int previousLevel = SublevelToLevel(gCurrentSublevel);
@@ -4810,8 +4899,8 @@ int dScStage_c::InitResources() {
         KuppaScript::Reset();
 
         if (IsVsMode()) {
-            gVsCountdownNumber = 3;
-            sVsCountdownTimer = 40;
+            gVsCountdownNumber = VS_COUNTDOWN_START;
+            sVsCountdownTimer = VS_COUNTDOWN_STEP_FRAMES;
             sVsNewStarTimer = 0;
         } else {
             gVsCountdownNumber = 0;
@@ -4939,7 +5028,7 @@ int dScStage_c::InitResources() {
         sPauseInputLockout = 0;
         if (f2fc != 1) {
             gLevelClearScreenActive = 0;
-            gLevelClearStep = 0;
+            gLevelClearStep = LC_STEP_INIT;
         }
         gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
 
@@ -5030,7 +5119,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, screenMap);
         LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screenMap + 0x800);
         LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screenMap + 0x1000);
-        LoadControllerModeText(0x280);
+        LoadControllerModeText(MSG_CONTROLLER_MODE);
     } else {
         LoadFont3D();
     }

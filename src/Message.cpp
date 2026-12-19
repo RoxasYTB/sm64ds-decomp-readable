@@ -41,6 +41,7 @@
 #include "types.h"
 #include "nitro/hw/registers.h"
 #include "Message.h"
+#include "GameMode.h"
 #include "nitro/gx/g2.h"
 #include "SaveData.h"
 #include "dScStage_c.h"
@@ -195,7 +196,7 @@ void dScStage_c::UpdateMessage() {
             return;
         }
 
-        if (gCurrentMsgId == 0x295) {
+        if (gCurrentMsgId == MSG_SAVING) {
             if (gMsgAutoCloseTimer == 60) {
                 SaveData::SaveCurrentFile();
             }
@@ -220,11 +221,11 @@ void dScStage_c::UpdateMessage() {
     if (gMsgSaving != 0) {
         if (gMsgBoxOpen != 0)
             return;
-        if (gCurrentMsgId != 0x295) {
+        if (gCurrentMsgId != MSG_SAVING) {
             gMsgSaving = 0;
             return;
         }
-        Message::DisplaySaving(0x296);
+        Message::DisplaySaving(MSG_SAVED);
     }
 }
 
@@ -243,11 +244,11 @@ void Message::DisplayBootConfirmText(int arg) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     gCurrentMsgId = arg;
     DrawCenteredLines(gCurrentMsgId == 0x29a ? 0x105 : 0xc5, 0xb0);
-    gCurrentMsgId = 0x293;
+    gCurrentMsgId = MSG_YES;
     gMsgLineTiles = gMsgLineTiles << 1;
     Message_DrawCenteredLine(0x285, 0xa);
     gCurrentMsgId = gCurrentMsgId + 1;
@@ -269,7 +270,7 @@ void Message::DisplaySaveStatusText(unsigned short n)
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     DrawCenteredLines(0x109, 0x70);
 }
@@ -290,7 +291,7 @@ void Message::DisplayGameOverText(short a0) {
     }
     {
         char *dst = (char *)G2S_GetBG0ScrPtr();
-        v = 0x2ff;
+        v = MSG_BLANK_TILE;
         MI_CpuFill16(dst, v, 0x800);
     }
     Message_DrawCenteredLine(0x100, 0x20);
@@ -325,7 +326,7 @@ void Message::DisplayOptionsMenuText(s16 n) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     DisplayCenteredMessage(n);
     gCurrentMsgId = 0x287;
@@ -423,7 +424,7 @@ void Message::DisplayControllerModeText(unsigned short n)
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     DrawCenteredLines(0xa9, 0x70);
     gCurrentMsgId = gCurrentMsgId + 1;
@@ -444,7 +445,7 @@ void Message::DrawCenteredLines(int p0, int p1) {
     gCurrentMsgEntry = (u8 *)(base + idx * 8);
     gMsgTextCursor = gMessageBankBase + 0x28 + gMessageInfoSection->sectionSize +
                     ((MessageEntry *)(base + idx * 8))->textOffset;
-    gMsgState = 0;
+    gMsgState = MSG_STATE_IDLE;
     do {
         MeasureLine(0);
         gMsgLineIndent = (p1 - gMsgLineWidth) >> 1;
@@ -465,8 +466,8 @@ void Message::DrawCenteredLines(int p0, int p1) {
         gMsgDrawnLines = 1;
         gMsgLineTiles = gMsgLineTiles + n;
         p0 = (unsigned short)(p0 + 0x40);
-    } while (gMsgState != 8);
-    gMsgState = 0;
+    } while (gMsgState != MSG_STATE_WAIT_CLOSE);
+    gMsgState = MSG_STATE_IDLE;
 }
 
 /* Lays out the current message line into the main BG2 tiles at
@@ -557,7 +558,7 @@ void Message::DrawCourseTitle(u32 course) {
     }
     {
         void *pb = G2_GetBG3ScrPtr();
-        blank = 0x2ff;
+        blank = MSG_BLANK_TILE;
         MI_CpuFill16(pb, blank, 0x800);
     }
     SetBg3Offset(0, 0);
@@ -765,7 +766,7 @@ void Message::DisplayPauseText(unsigned short n, unsigned char b)
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     Message_DrawCenteredLine(0x80, 0x20);
     gCurrentMsgId = gCurrentMsgId + 1;
@@ -789,11 +790,11 @@ void Message::DisplayDontSaveText(unsigned short n)
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     gCurrentMsgId = n;
     DrawCenteredLines(0x105, 0xb0);
-    gCurrentMsgId = 0x293;
+    gCurrentMsgId = MSG_YES;
     gMsgLineTiles = gMsgLineTiles << 1;
     Message_DrawCenteredLine(0x285, 0xa);
     gCurrentMsgId = gCurrentMsgId + 1;
@@ -812,7 +813,7 @@ void Message::DisplayThreeLines(int arg) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     if (arg == 0) {
         Message_DrawCenteredLine(0x160, 0x20);
@@ -868,7 +869,7 @@ void Message::DisplayText(int t) {
     MI_CpuFill32((void *)p, li, 0x2000);
 
     s = (int)G2_GetBG3ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
 
     if (t != 0x1b3) {
@@ -910,7 +911,7 @@ void Message::Display(unsigned int msg)
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (int)G2_GetBG3ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     DisplayText(msg);
     gCurrentMsgId = 0x276;
@@ -921,7 +922,7 @@ void Message::Display(unsigned int msg)
     li2 = 0;
     MI_CpuFill32((void *)p, li2, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls2 = 0x2ff;
+    ls2 = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls2, 0x800);
     Message_DrawCenteredLine(0xa0, 0x20);
     gCurrentMsgId = 0x279;
@@ -1005,7 +1006,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
     }
     {
         void *scr = G2_GetBG3ScrPtr();
-        blank = 0x2ff;
+        blank = MSG_BLANK_TILE;
         MI_CpuFill16(scr, blank, 0x800);
     }
 
@@ -1059,7 +1060,7 @@ void Message::ResetGlobals(void) {
     gMsgLineIndex = 0;
     gMsgPageScrolls = 0;
     gMsgChoiceMode = 0;
-    gMsgState = 1;
+    gMsgState = MSG_STATE_LAYOUT;
     gMsgChoiceIndex = 0;
     gMsgChoiceResult = 0;
     gMsgAppendToLine = 0;
@@ -1123,7 +1124,7 @@ void Message::DisplaySaving(unsigned short n)
     }
     {
         void *scr = G2_GetBG3ScrPtr();
-        blank = 0x2ff;
+        blank = MSG_BLANK_TILE;
         MI_CpuFill16(scr, blank, 0x800);
     }
 
@@ -1138,7 +1139,7 @@ void Message::DisplaySaving(unsigned short n)
             map += 0x20;
     }
 
-    while (gMsgState < 4)
+    while (gMsgState < MSG_STATE_CHOICE_ROW)
         Message::Update();
 
     {
@@ -1205,7 +1206,7 @@ void Message::DisplayCreditText(int arg) {
     top = 0xc - lines;
     charOffset = (u16)(top << 10);
     gMsgCreditLineTile = (top << 5);
-    while (gMsgState != 8) {
+    while (gMsgState != MSG_STATE_WAIT_CLOSE) {
         MeasureLine(0);
         gMsgLineIndent = (256 - gMsgLineWidth) >> 1;
         line = (char *)G2S_GetBG0CharPtr() + charOffset;
@@ -1264,7 +1265,7 @@ void Message::OpenDemoMessage(void) {
     MI_CpuFill32((void *)p, li, 0x2000);
 
     s = (int)G2_GetBG3ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
 
     q = (u16 *)G2_GetBG3ScrPtr() + 0x21;
@@ -1331,7 +1332,7 @@ void Message::OpenMessage(int msgID) {
         Sound_PlayBank2_2D(NCS_SE_SYS_KANBAN_OPEN);
     } else {
         gMsgBoxStyle = 0;
-        if (!IsGameMode(2))
+        if (!IsGameMode(GAME_MODE_CASTLE_FALL))
             Sound_PlayBank2_2D(NCS_SE_SYS_WIN_OPEN);
     }
 
@@ -1352,7 +1353,7 @@ void Message::OpenMessage(int msgID) {
         gMsgBoxCenterY = ((((entry->lineCount * 2 + 1) * 8) / 2) + 0x63);
         gMsgBoxWinLeft = gMsgBoxCenterX;
         gMsgBoxWinTop = gMsgBoxCenterY;
-    } else if (IsGameMode(2)) {
+    } else if (IsGameMode(GAME_MODE_CASTLE_FALL)) {
         gMsgBoxLeft = (((0x20 - (gMsgLineTiles + 2)) / 2) * 8);
         gMsgBoxCenterX = 0x7f;
         gMsgBoxTop = 0xa0;
@@ -1413,7 +1414,7 @@ void Message::OpenMessage(int msgID) {
             MI_CpuFill16(pb, bg3Blank, 0x800);
         }
         map = (u16 *)G2_GetBG3ScrPtr() + 0x21;
-        if (IsGameMode(2))
+        if (IsGameMode(GAME_MODE_CASTLE_FALL))
             SetBg3Offset(-gMsgBoxLeft, 8 - gMsgBoxTop);
         else
             SetBg3Offset(-gMsgBoxLeft, 4 - gMsgBoxTop);
@@ -1464,7 +1465,7 @@ void Message::OpenMessage(int msgID) {
                           0);
     G2_SetWnd0Position(gMsgBoxWinLeft, gMsgBoxWinTop, gMsgBoxCenterX * 2 - gMsgBoxWinLeft + 1,
                        gMsgBoxCenterY * 2 - gMsgBoxWinTop + 1);
-    gMsgState = 0;
+    gMsgState = MSG_STATE_IDLE;
     GX_SetVisibleWnd(GX_WNDMASK_W0);
     gMainScreenLayers |= DISPLAY_LAYER_BG3;
     GX_SetVisiblePlane(gMainScreenLayers);
@@ -1478,7 +1479,7 @@ int Message::ShouldLowerMusic(void) {
     short v;
     unsigned int b;
     if (gMsgDialogueActive != 0) goto no;
-    b = (gGameMode == 2);
+    b = (gGameMode == GAME_MODE_CASTLE_FALL);
     if (b != 0) goto no;
     v = gCurrentMsgId;
     if (v == 0xcc) goto no;

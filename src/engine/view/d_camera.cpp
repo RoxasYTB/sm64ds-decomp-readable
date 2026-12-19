@@ -61,6 +61,53 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* The mode records SetMode picks from sCameraModes, named by the state or the
+   call that sets them. */
+#define CAM_MODE_UNDERWATER     0x00
+#define CAM_MODE_WATER_SURFACE  0x01
+#define CAM_MODE_CARRIED        0x02
+#define CAM_MODE_SPIN           0x03
+#define CAM_MODE_FLOAT          0x04
+#define CAM_MODE_CLIMB_LOW      0x05
+#define CAM_MODE_FLY            0x06
+#define CAM_MODE_CLIMB          0x07
+#define CAM_MODE_HEADSTAND      0x08
+#define CAM_MODE_START          0x09 /* ResetCamera without an entrance view */
+#define CAM_MODE_BEHIND_PLAYER  0x0a
+#define CAM_MODE_SLIDE          0x10
+#define CAM_MODE_NO_CONTROL     0x13
+#define CAM_MODE_NO_CONTROL_END 0x14
+#define CAM_MODE_ENTER_CANNON   0x17
+#define CAM_MODE_INSIDE_CANNON  0x18
+#define CAM_MODE_LOOK_AT_EXIT   0x1d
+#define CAM_MODE_FOCUS_PLAYER   0x1f
+
+/* CamViewObj::type, named by the mode record ChooseAreaMode picks for it. */
+#define VIEW_TYPE_RADIAL            0
+#define VIEW_TYPE_RADIAL_FAR        1
+#define VIEW_TYPE_8_DIRECTIONS      2
+#define VIEW_TYPE_FRAME_POINT       3 /* a point the camera frames with the player */
+#define VIEW_TYPE_FIXED             4
+#define VIEW_TYPE_SPIRAL_STAIRS     5
+#define VIEW_TYPE_PARALLEL_TRACKING 6
+#define VIEW_TYPE_FIXED_POS         7 /* InitResources copies it to mFixedViewPos */
+#define VIEW_ID_NONE       0x3f /* the CLPS view id of a floor without one */
+#define ENTRANCE_VIEW_NONE 0xf
+
+/* The CLPS camera behaviour of the floor (ChooseModeForAreaType). */
+#define CAM_AREA_FRAME        7
+#define CAM_AREA_DEFAULT      8
+#define CAM_AREA_8_DIRECTIONS 9
+
+/* The weather effects Behavior keeps around the camera. */
+#define WEATHER_PTCL_SNOW       0x112 /* kPtclSnowfall */
+#define WEATHER_PTCL_RAIN       0xbc
+#define WEATHER_PTCL_EX_WARIO_A 0x86
+#define WEATHER_PTCL_EX_WARIO_B 0x87
+
+/* The demo actor (param1) the cutscene script ops follow. */
+#define DEMO_ACTOR_CAMERA_TARGET 0x13
+
 /* Defined at the bottom of this file; every use here only takes the address. */
 extern dCamera_c::State sCameraDefaultState;
 extern dCamera_c::State sCameraWaterSurfaceState;
@@ -369,7 +416,7 @@ int dCamera_c::InitResources()
     u32 i;
     for (i = 0; i < gNumViewObjs; i = (u8)(i + 1)) {
         CamViewObj *v = (CamViewObj *)GetViewObj(i);
-        if (v->type == 7) {
+        if (v->type == VIEW_TYPE_FIXED_POS) {
             s32 *p;
             s16 x, y, z;
             this->mFixedViewPos = ::operator new(0xc);
@@ -462,25 +509,25 @@ int dCamera_c::Behavior()
             ApproachLinear2(mFovShake, 0, mFovShakeDecay);
         }
         if (IsSnowWeatherLevel())
-            weather = 0x112;
+            weather = WEATHER_PTCL_SNOW;
         else if (IsRainWeatherLevel())
-            weather = 0xbc;
+            weather = WEATHER_PTCL_RAIN;
         else if (gCurrentSublevel == SUBLEVEL_EX_WARIO)
-            weather = 0x86;
+            weather = WEATHER_PTCL_EX_WARIO_A;
         else
             weather = -1;
         if (weather >= 0) {
             MTX_MultVec43(&CAM_SPACE_CAM_POS_ASR_3, &gInvViewMtx, &weatherPos);
             Vec3_LslInPlace(&weatherPos, 3);
             int flag;
-            if (weather != 0xbc)
+            if (weather != WEATHER_PTCL_RAIN)
                 flag = 1;
             else
                 flag = IsUnderwater();
             mWeather = Particle::System::NewWeather(mWeather, weather, weatherPos.x, weatherPos.y,
                                                     weatherPos.z, 0, flag);
-            if (weather == 0x86) {
-                mWeather2 = Particle::System::NewWeather(mWeather2, 0x87, weatherPos.x,
+            if (weather == WEATHER_PTCL_EX_WARIO_A) {
+                mWeather2 = Particle::System::NewWeather(mWeather2, WEATHER_PTCL_EX_WARIO_B, weatherPos.x,
                                                          weatherPos.y, weatherPos.z, 0, 1);
             }
         }
@@ -775,7 +822,7 @@ void dCamera_c::SetFloatState(unsigned char playerID) {
 void dCamera_c::SetClimbLowState(int playerID) {
     if (playerID == gLocalPlayerId) {
         ChangeState(&sCameraClimbState);
-        SetMode(5);
+        SetMode(CAM_MODE_CLIMB_LOW);
     }
 }
 
@@ -791,7 +838,7 @@ void dCamera_c::SetHeadstandState(int playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&sCameraClimbState);
-    SetMode(8);
+    SetMode(CAM_MODE_HEADSTAND);
 }
 
 void dCamera_c::SetSlideState(unsigned char playerID) {
@@ -853,7 +900,7 @@ void dCamera_c::GoBehindPlayer(unsigned int j)
         return;
 
     mFlags &= ~(CAM_FLAG_SCRIPT_HOLD | CAM_FLAG_HOLD_MODE | 0x400);
-    SetMode(0xa);
+    SetMode(CAM_MODE_BEHIND_PLAYER);
     mFlags |= CAM_FLAG_SNAP_POS;
 
     slot4 = (int)mMode;
@@ -979,9 +1026,9 @@ void dCamera_c::ResetCamera() {
     mFar = 0x1388000;
     mAreaMode = &sCameraModeDefault;
     mViewObj = 0;
-    if (param1 != 0xf) {
+    if (param1 != ENTRANCE_VIEW_NONE) {
         CamViewObj *view;
-        SetMode(0xa);
+        SetMode(CAM_MODE_BEHIND_PLAYER);
         mFovAngle = mMode->fovAngle;
         SetFovAngle(mFovAngle);
         PlaceBehindTargetPlayer();
@@ -990,7 +1037,7 @@ void dCamera_c::ResetCamera() {
         mBaseAngleY = view->angleY + 0x8000;
         return;
     }
-    SetMode(9);
+    SetMode(CAM_MODE_START);
     mFovAngle = mMode->fovAngle;
     SetFovAngle(mFovAngle);
     PlaceBehindTargetPlayer();
@@ -1236,7 +1283,7 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
         if (ground.DetectClsn() == 0) {
             floorY = pos->y;
             areaType = 0;
-            viewId = 0x3f;
+            viewId = VIEW_ID_NONE;
         } else {
             floorY = ground.clsnY;
             areaType = ground.surface.clps.GetCameraBehavior() & 0xff;
@@ -1252,33 +1299,33 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
                 *outView = mViewObj;
         }
     } else {
-        if (viewId != 0x3f)
+        if (viewId != VIEW_ID_NONE)
             *outView = GetViewObj(viewId);
         if (ChooseModeForAreaType(areaType, *outView, pos, outMode, outFramed) == 0) {
             if ((u32)mMode <= (u32)&sCameraModeWaterSurface || *outMode == &sCameraModeFrameTarget) {
-                if (*outView != 0 && ((CamViewObj *)*outView)->type == 6)
+                if (*outView != 0 && ((CamViewObj *)*outView)->type == VIEW_TYPE_PARALLEL_TRACKING)
                     *outMode = &sCameraModeParallelTracking;
             }
-        } else if (viewId != 0x3f) {
+        } else if (viewId != VIEW_ID_NONE) {
             int type = ((CamViewObj *)*outView)->type;
-            if (type == 4) {
+            if (type == VIEW_TYPE_FIXED) {
                 *outMode = &sCameraModeFixed;
                 if (((CamViewObj *)*outView)->p1 == 2) {
                     if (mAreaMode != *outMode)
                         mFlags |= CAM_FLAG_SNAP_POS;
                 }
                 groundY = floorY;
-            } else if (type == 6) {
+            } else if (type == VIEW_TYPE_PARALLEL_TRACKING) {
                 *outMode = &sCameraModeParallelTracking;
             } else if ((mMode->flags & 4) == 0) {
-                if (type == 0) {
+                if (type == VIEW_TYPE_RADIAL) {
                     if (*outMode == &sCameraModeFrameTarget && gCurrentSublevel == SUBLEVEL_EX_MARIO) {
                         mLookTargetPos = mTargetPos;
                     }
                     *outMode = &sCameraModeRadial;
-                } else if (type == 1) {
+                } else if (type == VIEW_TYPE_RADIAL_FAR) {
                     *outMode = &sCameraModeRadialFar;
-                } else if (type == 5) {
+                } else if (type == VIEW_TYPE_SPIRAL_STAIRS) {
                     *outMode = &sCameraModeSpiralStairs;
                 }
             }
@@ -1287,7 +1334,7 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
         if (*outMode != &sCameraModeClimbLow)
             mAreaMode = (CamMode *)*outMode;
         if (*outMode != &sCameraMode8Directions) {
-            if (*outView != 0 && ((CamViewObj *)*outView)->type != 2)
+            if (*outView != 0 && ((CamViewObj *)*outView)->type != VIEW_TYPE_8_DIRECTIONS)
                 mViewObj = *outView;
         }
     }
@@ -1313,7 +1360,7 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
     if ((modeFlags & 0x20) || (locked = mFlags & CAM_FLAG_HOLD_MODE) != 0)
         return 0;
 
-    if (areaType == 7 && (mFramedActor != 0 || (view != 0 && view->type == 3))) {
+    if (areaType == CAM_AREA_FRAME && (mFramedActor != 0 || (view != 0 && view->type == VIEW_TYPE_FRAME_POINT))) {
         *outFramed = 1;
         if (mFramedActor != 0) {
             mLookTargetPos = mFramedActor->mPos;
@@ -1323,7 +1370,7 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
         Vec3_Sub(&toFocus, &mLookTargetPos, pos);
         mFocusDist = VEC_Mag(&toFocus) >> 1;
         signed char level = gCurrentSublevel;
-        int inLevel2d = level == 0x2d;
+        int inLevel2d = level == SUBLEVEL_EX_MARIO;
         if (inLevel2d) {
             if (mFocusDist < FX32_CONST(256))
                 mFocusDist = FX32_CONST(256);
@@ -1335,7 +1382,7 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
         if (mFlags & CAM_FLAG_ZOOMED_OUT) {
             mFocusDist = FX_MUL(mFocusDist, CAM_FAR_SCALE);
         }
-        if (level == 0x2f && mFocusDist > FX32_CONST(192)) {
+        if (level == SUBLEVEL_EX_LUIGI && mFocusDist > FX32_CONST(192)) {
             Vec3_MulScalarInPlace(&toFocus, FX_Div(FX32_CONST(192), mFocusDist << 1));
             Vec3_Add(&focus, pos, &toFocus);
             mLookTargetPos = focus;
@@ -1353,7 +1400,7 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
     if (mode == &sCameraModeDefault) {
         if (locked)
             *outMode = &sCameraModeHold;
-        else if (areaType == 8)
+        else if (areaType == CAM_AREA_DEFAULT)
             *outMode = &sCameraModeDefault;
         else if (areaType == 6)
             *outMode = &sCameraModeForArea6;
@@ -1361,7 +1408,7 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
             *outMode = &sCameraModeForAreaA;
         else if (areaType == 0xb)
             *outMode = &sCameraModeForAreaB;
-        else if (areaType == 9)
+        else if (areaType == CAM_AREA_8_DIRECTIONS)
             *outMode = &sCameraMode8Directions;
         else if (areaType == 2)
             *outMode = &sCameraModeForArea2;
@@ -1586,7 +1633,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
         mFlags |= CAM_FLAG_TURNING;
     } else {
         if (view != 0) {
-            if (view->type == 2 && view != mViewObj) {
+            if (view->type == VIEW_TYPE_8_DIRECTIONS && view != mViewObj) {
                 mBaseAngleY = (view->angleY + 0x8000);
                 if (view->p1 == 0) {
                     mEasedAngleY = mBaseAngleY;
@@ -1675,7 +1722,7 @@ void dCamera_c::UpdateRadialCamera(CamViewObj *obj, int speed) {
         b1 = obj->p1;
         if (b1 == 0xff) {
             signed char zone = gCurrentSublevel;
-            if (zone != 0x16 && zone != 0xa && zone != 0x10) {
+            if (zone != SUBLEVEL_HIGH_MT && zone != SUBLEVEL_SNOW_MT && zone != SUBLEVEL_DESERT_LAND) {
                 dBgCh_Lin rc;
                 Vector3 lineB;
                 PrepareBgCh(rc);
@@ -2249,7 +2296,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                 mFlags |= CAM_FLAG_USER_TURN;
                 nearDist = ScaleDistByFov(mode->nearDist);
                 farDist = ScaleDistByFov(mode->farDist);
-                if (view != 0 && view->type == 2) {
+                if (view != 0 && view->type == VIEW_TYPE_8_DIRECTIONS) {
                     if (view->p1 == 0) {
                         SetVec(pos, view->x << 12, view->y << 12, view->z << 12);
                     } else {
@@ -2521,50 +2568,50 @@ s32 dCamera_c::UpdateDefaultCamera() {
    This one is the entry of the state SetWaterSurfaceState enters
    (sCameraWaterSurfaceState). */
 int dCamera_c::WaterSurfaceState_Init() {
-    SetMode(1);
+    SetMode(CAM_MODE_WATER_SURFACE);
     return 1;
 }
 
 /* Entry of the state SetUnderwaterState enters (sCameraUnderwaterState). */
 int dCamera_c::UnderwaterState_Init() {
-    this->SetMode(0);
+    this->SetMode(CAM_MODE_UNDERWATER);
     return 1;
 }
 
 /* Entry of the state SetFlyState enters (sCameraFlyState). */
 int dCamera_c::FlyState_Init() {
-    this->SetMode(6);
+    this->SetMode(CAM_MODE_FLY);
     return 1;
 }
 
 /* Entry of the state SetCarriedState enters (sCameraCarriedState). */
 int dCamera_c::CarriedState_Init() {
-    this->SetMode(2);
+    this->SetMode(CAM_MODE_CARRIED);
     return 1;
 }
 
 /* Entry of the state SetSpinState enters (sCameraSpinState). */
 int dCamera_c::SpinState_Init() {
-    this->SetMode(3);
+    this->SetMode(CAM_MODE_SPIN);
     return 1;
 }
 
 /* Entry of the state SetFloatState enters (sCameraFloatState). */
 int dCamera_c::FloatState_Init() {
-    this->SetMode(4);
+    this->SetMode(CAM_MODE_FLOAT);
     return 1;
 }
 
 /* Entry of the state SetClimbState enters (sCameraClimbState); SetClimbLowState
    and SetHeadstandState enter it too and then set mode 5 or 8. */
 int dCamera_c::ClimbState_Init() {
-    this->SetMode(7);
+    this->SetMode(CAM_MODE_CLIMB);
     return 1;
 }
 
 /* Entry of the state SetSlideState enters (sCameraSlideState). */
 int dCamera_c::SlideState_Init() {
-    this->SetMode(0x10);
+    this->SetMode(CAM_MODE_SLIDE);
     return 1;
 }
 
@@ -2722,7 +2769,7 @@ int dCamera_c::TalkState_Main() {
 /* Entry of the state SetNoControlState enters (sCameraNoControlState): mode 0x13, and
    arm mStateTimer, which NoControlState_Main counts down. */
 int dCamera_c::NoControlState_Init() {
-    this->SetMode(0x13);
+    this->SetMode(CAM_MODE_NO_CONTROL);
     this->mStateTimer = 28;
     return 1;
 }
@@ -2731,21 +2778,21 @@ int dCamera_c::NoControlState_Init() {
    switch to mode 0x14. */
 void dCamera_c::NoControlState_Main() {
     if (DecIfAbove0_Short(&this->mStateTimer) == 0) {
-        this->SetMode(0x14);
+        this->SetMode(CAM_MODE_NO_CONTROL_END);
     }
     this->UpdateDefaultCamera();
 }
 
 /* Entry of the state SetEnterCannonState enters (sCameraEnterCannonState). */
 int dCamera_c::EnterCannonState_Init() {
-    this->SetMode(0x17);
+    this->SetMode(CAM_MODE_ENTER_CANNON);
     return 1;
 }
 
 /* Entry to the first-person cannon-aim state (sCameraInsideCannonState): mode 0x18, pos
    at the player, facing its way. */
 int dCamera_c::InsideCannonState_Init() {
-    this->SetMode(0x18);
+    this->SetMode(CAM_MODE_INSIDE_CANNON);
     this->pos = this->mTargetPlayer->mPos;
     this->mBehindAngleY = this->mTargetPlayer->mAngle.y + 0x8000;
     this->mAngleY = this->mBehindAngleY;
@@ -2809,7 +2856,7 @@ int dCamera_c::InsideCannonState_Main() {
 
 /* Entry of the state LookAtExit enters (sCameraLookAtExitState). */
 int dCamera_c::LookAtExitState_Init() {
-    this->SetMode(0x1d);
+    this->SetMode(CAM_MODE_LOOK_AT_EXIT);
     return 1;
 }
 
@@ -2834,7 +2881,7 @@ int dCamera_c::LookAtExitState_Main() {
 /* Entry of the state SetFocusPlayerState enters (sCameraFocusPlayerState): mode 0x1f, pos
  * at the offset sFocusPlayerPosOffset from mTargetPos, turned by the player's yaw. */
 int dCamera_c::FocusPlayerState_Init() {
-    this->SetMode(0x1f);
+    this->SetMode(CAM_MODE_FOCUS_PLAYER);
     Vector3 offset = sFocusPlayerPosOffset;
     Vec3_RotateYAndTranslate(&this->pos, &this->mTargetPos, this->mTargetPlayer->mAngle.y, &offset);
     return 1;
@@ -3343,7 +3390,7 @@ int dCamera_c::SetLookAtBehindScriptPlayer() {
 
 /* Script op: ease pos.y and lookAt.y toward heights above demo actor 0x13. */
 int dCamera_c::ApproachHeightsAboveDemoActor() {
-    dActor_c *actor = KuppaScript::FindDemoActor(0x13);
+    dActor_c *actor = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
     Vector3 *pos = &actor->mPos;
     int v1 = pos->y;
     ApproachAsymptotic(&this->pos.y, v1 + 0x23000, 0x51, CAM_NO_STEP_LIMIT);
@@ -3354,7 +3401,7 @@ int dCamera_c::ApproachHeightsAboveDemoActor() {
 
 /* Script op: lookAt at demo actor 0x13, mScriptParam above it. */
 int dCamera_c::SetLookAtAboveDemoActor() {
-    dActor_c *obj = KuppaScript::FindDemoActor(0x13);
+    dActor_c *obj = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
     Vector3 *base = &obj->mPos;
 
     SetVec(this->lookAt, base->x, base->y + this->mScriptParam, base->z);
@@ -3366,7 +3413,7 @@ int dCamera_c::AddDemoActorHeightToPos() {
     dActor_c *a;
     int *dst;
 
-    a = KuppaScript::FindDemoActor(0x13);
+    a = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
     dst = &this->pos.y;
     *dst = *dst + a->mPos.y;
     return 1;
@@ -3380,7 +3427,7 @@ int dCamera_c::FollowPathsAboveDemoActor() {
 
     y = this->pos.y;
     this->MoveAlongPaths();
-    obj = KuppaScript::FindDemoActor(0x13);
+    obj = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
     ApproachAsymptotic(&y, this->pos.y + obj->mPos.y, 0x11e, CAM_NO_STEP_LIMIT);
     this->pos.y = y;
     return 1;
@@ -3447,13 +3494,13 @@ int CutsceneDanceFlyAwayStart(dCamera_c *cam) {
         cam->mOrbitTargetYaw = Vec3_HorzAngle((const Vector3 *)p, &cam->pos);
     }
     lvl = SublevelToLevel(gCurrentSublevel);
-    if (lvl == 3 && gLastCollectedStarId == 4) {
+    if (lvl == COURSE_SNOW_MT && gLastCollectedStarId == 4) {
         StarDanceBoundYaw(cam, 0x5600, 0x800);
-    } else if (lvl == 0xb && gLastCollectedStarId == 2) {
+    } else if (lvl == COURSE_HIGH_MT && gLastCollectedStarId == 2) {
         StarDanceBoundYaw(cam, 0, 0x800);
-    } else if (lvl == 9 && gLastCollectedStarId == 1) {
+    } else if (lvl == COURSE_SNOW_LAND && gLastCollectedStarId == 1) {
         StarDanceBoundYaw(cam, 0x2000, 0x800);
-    } else if (lvl == 0xe && gLastCollectedStarId == 3) {
+    } else if (lvl == COURSE_RAINBOW_CRUISE && gLastCollectedStarId == 3) {
         StarDanceBoundYaw(cam, 0, 0x800);
     }
     return 1;
@@ -3606,9 +3653,9 @@ int CutsceneDanceCloseupStart(dCamera_c *cam) {
     dCamera_c *camera = cam;
     int lvl = SublevelToLevel(gCurrentSublevel);
 
-    if (lvl == 2 && gLastCollectedStarId == 5) {
+    if (lvl == COURSE_KAIZOKU && gLastCollectedStarId == 5) {
         StarDanceBoundYaw(camera, 0, 0x4000);
-    } else if (lvl == 8 && gLastCollectedStarId == 1) {
+    } else if (lvl == COURSE_WATER_LAND && gLastCollectedStarId == 1) {
         StarDanceBoundYaw(camera, 0x8000, 0x5000);
     }
 
@@ -3620,7 +3667,7 @@ int CutsceneDanceCloseupStart(dCamera_c *cam) {
 int CutsceneDanceCloseupFlyAbove(dCamera_c *cam) {
     short amt = 0x1800;
     int level = SublevelToLevel(gCurrentSublevel);
-    if ((level == 9 && gLastCollectedStarId == 6) || (level == 0xd && gLastCollectedStarId == 4))
+    if ((level == COURSE_SNOW_LAND && gLastCollectedStarId == 6) || (level == COURSE_CLOCK_TOWER && gLastCollectedStarId == 4))
         amt = 0x800;
     Camera_ApproachOrbitAroundTarget(cam, FX32_CONST(800), 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
     return 1;
