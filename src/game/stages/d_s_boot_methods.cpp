@@ -41,6 +41,7 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #define BOOT_NUM_BUTTONS        2
 #define BOOT_BUTTONS_ROW        19
 #define BOOT_BUTTON_WIDTH_TILES 16
+#define BOOT_SCR_ROW_ENTRIES    32 /* entries per row of a screen map */
 #define BOOT_SCR_TILE_MASK      0x3ff
 #define BOOT_PLTT_NORMAL        0x1000 /* palette bank 1 */
 #define BOOT_PLTT_HIGHLIGHT     0x2000 /* bank 2 */
@@ -138,7 +139,7 @@ s32 dScBoot_c::InitResources() {
     SetBg0Offset(0, 0);
 
     DecompressLZ16(&sBootBgChars, G2_GetBG0CharPtr());
-    GX_LoadBGPltt(&sBootBgPalette, 0x1c0, 0x40);
+    GX_LoadBGPltt(&sBootBgPalette, 0x1c0, 0x40); // bytes 0x1c0-0x1ff of the 0x200-byte BG palette
     DecompressLZ16(&sBootMainBgScreen, G2_GetBG0ScrPtr());
 
     G2_SetBG3Priority(0);
@@ -164,8 +165,8 @@ s32 dScBoot_c::InitResources() {
     SetSubBg2Offset(0, 0);
 
     DecompressLZ16(&sBootBgChars, G2S_GetBG2CharPtr());
-    GXS_LoadBGPltt(&sBootBgPalette, 0, 2);
-    GXS_LoadBGPltt(&sBootBgPalette, 0x1c0, 0x40);
+    GXS_LoadBGPltt(&sBootBgPalette, 0, 2); // palette entry 0 only (2 bytes)
+    GXS_LoadBGPltt(&sBootBgPalette, 0x1c0, 0x40); // bytes 0x1c0-0x1ff of the 0x200-byte BG palette
     DecompressLZ16(&sBootSubBgScreen, G2S_GetBG2ScrPtr());
 
     gMainScreenLayers = DISPLAY_LAYER_BG0;
@@ -251,12 +252,12 @@ s32 dScBoot_c::Behavior() {
                     }
                     LoadCompressedFileAt(langFileID, G2S_GetBG1CharPtr());
                     palette = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
-                    GXS_LoadBGPltt(palette, 0, 0x1c0);
+                    GXS_LoadBGPltt(palette, 0, 0x1c0); // bytes 0-0x1bf
                     Deallocate(palette);
                     LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN,
                                          G2S_GetBG1ScrPtr());
                     LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN,
-                                         (char *)G2S_GetBG1ScrPtr() + 0x800);
+                                         (char *)G2S_GetBG1ScrPtr() + 0x800); // the second 0x800-byte (32 x 32 entry) screen map
                     Message::DisplayBootConfirmText(MSG_ERASE_ALL_CONFIRM);
                     mSelectedButton = 1;
                     UpdateButtonPalettes();
@@ -401,10 +402,10 @@ s32 dScBoot_c::Behavior() {
 void dScBoot_c::UpdateButtonPalettes() {
     int button;
     for (button = 0; button < BOOT_NUM_BUTTONS; button++) {
-        u16(*rows)[32];
+        u16(*rows)[BOOT_SCR_ROW_ENTRIES];
         int column;
         u16 paletteBits = (button == mSelectedButton && mButtonFlashTimer == 0) ? BOOT_PLTT_HIGHLIGHT : BOOT_PLTT_NORMAL;
-        rows = (u16(*)[32])((u16 *)G2S_GetBG1ScrPtr() + BOOT_BUTTONS_ROW * 0x20 + button * 0x10);
+        rows = (u16(*)[BOOT_SCR_ROW_ENTRIES])((u16 *)G2S_GetBG1ScrPtr() + BOOT_BUTTONS_ROW * BOOT_SCR_ROW_ENTRIES + button * BOOT_BUTTON_WIDTH_TILES);
         for (column = 0; column < BOOT_BUTTON_WIDTH_TILES; column++) {
             rows[0][column] = paletteBits + (rows[0][column] & BOOT_SCR_TILE_MASK);
             rows[1][column] = paletteBits + (rows[1][column] & BOOT_SCR_TILE_MASK);
@@ -421,6 +422,6 @@ void dScBoot_c::UpdateButtonPalettes() {
  * calls are spelled as the members they are (dCamera_c.h). */
 int PrepareCameraForTalk(void *p) {
     ((dCamera_c *)p)->SaveCameraStateBeforeTalk();
-    ((dCamera_c *)p)->SetMode(0x19);
+    ((dCamera_c *)p)->SetMode(0x19); // the talk camera mode
     return 1;
 }

@@ -647,7 +647,7 @@ void dEntObj_c::SendPlayersToExits() {
     }
 
     if (gSessionSlotPresent[2] != 0) // the focus goes to slot 2 first, then 1, then 3
-        mFocusedPlayer = 2;
+        mFocusedPlayer = 2; // slot 2
     else if (gSessionSlotPresent[1] != 0)
         mFocusedPlayer = 1;
     else if (gSessionSlotPresent[3] != 0)
