@@ -11,19 +11,18 @@ struct daObjFm_Battan_c : dBgActor_c {
     dExtShadowModel_c m_shadow_model;
     Matrix4x3 m_shadow_mat;
 
-    virtual ~daObjFm_Battan_c() {}
+    virtual ~daObjFm_Battan_c()
+    { }
     virtual int init_resources();
     virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
 private:
-
     void update_shadow();
     void update_model_transform();
 };
 
-typedef char DaObjFmBattanCSizeMustBe0x37c[
-    sizeof(daObjFm_Battan_c) == 0x37c ? 1 : -1];
+typedef char DaObjFmBattanCSizeMustBe0x37c[sizeof(daObjFm_Battan_c) == 0x37c ? 1 : -1];
 
 #endif

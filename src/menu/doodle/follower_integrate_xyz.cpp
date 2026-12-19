@@ -2,7 +2,8 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void follower_integrate_xyz(Ov007Follower *follower, int damping, int shift) {
+void follower_integrate_xyz(Ov007Follower* follower, int damping, int shift)
+{
     if ((follower->flags & 1) == 0) {
         VEC_MultAdd(-damping, &follower->velocity, &follower->force, &follower->force);
         if (follower->inv_mass == FX32_CONST(1.0)) {
@@ -10,7 +11,9 @@ void follower_integrate_xyz(Ov007Follower *follower, int damping, int shift) {
             follower->velocity.y = follower->force.y >> shift;
             follower->velocity.z = follower->force.z >> shift;
         } else {
-            VEC_MultAdd(follower->inv_mass >> shift, &follower->force, &follower->velocity, &follower->velocity);
+            VEC_MultAdd(
+                    follower->inv_mass >> shift, &follower->force, &follower->velocity, &follower->velocity
+            );
         }
         follower->target->x += follower->velocity.x >> shift;
         follower->target->y += follower->velocity.y >> shift;

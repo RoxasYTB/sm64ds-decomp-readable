@@ -1,28 +1,50 @@
-# Pinned executable: tools/requirements-style.txt. Preserve source token order.
-BasedOnStyle: LLVM
+Language: Cpp
+BasedOnStyle: WebKit
 Standard: c++03
 IndentWidth: 4
-AccessModifierOffset: -4
-ContinuationIndentWidth: 4
+ContinuationIndentWidth: 8
 UseTab: Never
-ColumnLimit: 100
-BreakBeforeBraces: Attach
-PointerAlignment: Right
+ColumnLimit: 110
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterClass: false
+  AfterStruct: false
+  AfterUnion: false
+  AfterEnum: false
+  AfterNamespace: false
+  AfterControlStatement: Never
+  AfterCaseLabel: false
+  BeforeElse: false
+  BeforeCatch: false
+  BeforeWhile: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+PointerAlignment: Left
 DerivePointerAlignment: false
+Cpp11BracedListStyle: false
+AlignAfterOpenBracket: BlockIndent
+BinPackArguments: false
+BinPackParameters: false
+IndentCaseLabels: true
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortEnumsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+NamespaceIndentation: None
+FixNamespaceComments: false
 SortIncludes: Never
 IncludeBlocks: Preserve
 SortUsingDeclarations: Never
 ReflowComments: false
-FixNamespaceComments: false
 InsertBraces: false
 RemoveBracesLLVM: false
 RemoveParentheses: Leave
 RemoveSemicolon: false
 QualifierAlignment: Leave
-AllowShortFunctionsOnASingleLine: Empty
-AllowShortIfStatementsOnASingleLine: Never
-AllowShortLoopsOnASingleLine: false
-
-# Macro spelling and literal boundaries can affect mwccarm output.
 SkipMacroDefinitionBody: true
 BreakStringLiterals: false
+MaxEmptyLinesToKeep: 1

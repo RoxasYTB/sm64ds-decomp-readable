@@ -21,13 +21,14 @@ struct daPiano_c : dBgActor_c {
     s32 m_state_idx;
     s32 m_min_pos_y;
 
-    dActor_c *m_target;
+    dActor_c* m_target;
     Vector3 m_home_pos;
 
     u8 m_attack_timer;
     u8 pad_6e1[3];
 
-    virtual ~daPiano_c() {}
+    virtual ~daPiano_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -38,7 +39,7 @@ struct daPiano_c : dBgActor_c {
     void init_state_attack();
     void state_search();
     void init_state_search();
-    int is_target_moving(dActor_c *);
+    int is_target_moving(dActor_c*);
     void set_state(int);
     void call_state_behavior();
     void update_model_matrix();

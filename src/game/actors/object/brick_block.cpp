@@ -48,28 +48,31 @@ enum DaObjBlockLCActorId {
 };
 
 struct BigBrickBlockAssets {
-    SharedFilePtr *model_file;
-    SharedFilePtr *clsn_file;
-    CLPSBlock *clps;
+    SharedFilePtr* model_file;
+    SharedFilePtr* clsn_file;
+    CLPSBlock* clps;
 };
 
 extern BigBrickBlockAssets g_big_brick_block_assets[];
-VecFx32 s_block_l_render_scale = {0x1800, 0x1800, 0x1800};
+VecFx32 s_block_l_render_scale = { 0x1800, 0x1800, 0x1800 };
 extern s8 g_current_sublevel;
 extern u8 g_current_star_id;
 
 int is_star_collected_in_cur_level(int star);
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
 #pragma defer_codegen off
 
-daObjBlockL_c::~daObjBlockL_c() {}
+daObjBlockL_c::~daObjBlockL_c()
+{ }
 
-void daObjBlockL_c::notify_linked_actor() {
-    dActor_c *linked_actor = m_linked_actor;
+void daObjBlockL_c::notify_linked_actor()
+{
+    dActor_c* linked_actor = m_linked_actor;
     int actorID;
     if (linked_actor == 0)
         return;
@@ -77,29 +80,32 @@ void daObjBlockL_c::notify_linked_actor() {
     actorID = linked_actor->actorID;
     if (actorID <= ACTOR_RED_COIN) {
         if (actorID == ACTOR_RED_COIN)
-            ((daCoin_c *)linked_actor)->m_in_brick_block = 0;
+            ((daCoin_c*)linked_actor)->m_in_brick_block = 0;
         return;
     }
 
     switch (actorID) {
-    case ACTOR_BLK_OKINOKO_TAG:
-    case ACTOR_BLK_SKINOKO_TAG:
-    case ACTOR_BLK_GNSHELL_TAG:
-    case ACTOR_BLK_SLVSTAR_TAG:
-        ((daObjBlockItemTag_c *)linked_actor)->m_action_pending = 1;
+        case ACTOR_BLK_OKINOKO_TAG:
+        case ACTOR_BLK_SKINOKO_TAG:
+        case ACTOR_BLK_GNSHELL_TAG:
+        case ACTOR_BLK_SLVSTAR_TAG:
+            ((daObjBlockItemTag_c*)linked_actor)->m_action_pending = 1;
     }
 }
 
-bool daObjBlockL_c::has_nonzero_angle_x() {
+bool daObjBlockL_c::has_nonzero_angle_x()
+{
     return m_angle.x != 0;
 }
 
-void daObjBlockL_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjBlockL_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     kill();
 }
 
-void daObjBlockL_c::on_kicked(dActor_c &other) {
+void daObjBlockL_c::on_kicked(dActor_c& other)
+{
     int p1;
     if (is_actor_id(this, ACTOR_BK_FUTA))
         kill();
@@ -115,7 +121,8 @@ void daObjBlockL_c::on_kicked(dActor_c &other) {
     }
 }
 
-void daObjBlockL_c::on_attacked2(dActor_c &other) {
+void daObjBlockL_c::on_attacked2(dActor_c& other)
+{
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
         if (other.param1 != PLAYER_CHAR_WARIO)
             return;
@@ -125,13 +132,15 @@ void daObjBlockL_c::on_attacked2(dActor_c &other) {
     kill();
 }
 
-void daObjBlockL_c::on_attacked1(dActor_c &other) {
+void daObjBlockL_c::on_attacked1(dActor_c& other)
+{
     if (is_actor_id(this, ACTOR_BLOCK_LL))
         return;
     kill();
 }
 
-void daObjBlockL_c::on_ground_pounded(dActor_c &other) {
+void daObjBlockL_c::on_ground_pounded(dActor_c& other)
+{
     if (other.param1 == PLAYER_CHAR_YOSHI)
         return;
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
@@ -143,7 +152,8 @@ void daObjBlockL_c::on_ground_pounded(dActor_c &other) {
     }
 }
 
-void daObjBlockL_c::kill() {
+void daObjBlockL_c::kill()
+{
     Vector3 star_pos;
     Vector3 pos;
     Vector3 coin_pos;
@@ -212,7 +222,8 @@ void daObjBlockL_c::kill() {
     mark_for_destruction();
 }
 
-int daObjBlockL_c::cleanup_resources() {
+int daObjBlockL_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     g_big_brick_block_assets[m_variant].model_file->Release();
@@ -220,7 +231,8 @@ int daObjBlockL_c::cleanup_resources() {
     return 1;
 }
 
-int daObjBlockL_c::Render() {
+int daObjBlockL_c::Render()
+{
     if (is_actor_id(this, ACTOR_SW_BLOCK_L)) {
         if (!(Event::get_bit(mEventID) != 0 && m_broken == 0)) {
             return 1;
@@ -243,14 +255,15 @@ int daObjBlockL_c::Render() {
     return 1;
 }
 
-int daObjBlockL_c::Behavior() {
+int daObjBlockL_c::Behavior()
+{
     if (is_actor_id(this, ACTOR_SW_BLOCK_L)) {
         if (m_prev_event_bit != Event::get_bit(mEventID))
             m_broken = 0;
 
         if (m_switch == 0) {
             do {
-                m_switch = (daObjSwitch_c *)find_with_actor_id(ACTOR_HANSWITCH, m_switch);
+                m_switch = (daObjSwitch_c*)find_with_actor_id(ACTOR_HANSWITCH, m_switch);
             } while (m_switch == 0 || mEventID != m_switch->m_event_bit);
         }
 
@@ -267,7 +280,8 @@ int daObjBlockL_c::Behavior() {
     } else {
         int clip_radius = FX32_CONST(350);
         int clip_offset_y = FX32_CONST(100);
-        if (is_actor_id(this, ACTOR_DP_BLOCK_L) || is_actor_id(this, ACTOR_BLOCK_LL) || is_actor_id(this, ACTOR_BK_FUTA)) {
+        if (is_actor_id(this, ACTOR_DP_BLOCK_L) || is_actor_id(this, ACTOR_BLOCK_LL)
+            || is_actor_id(this, ACTOR_BK_FUTA)) {
             clip_radius = FX32_CONST(450);
             clip_offset_y = FX32_CONST(150);
         }
@@ -278,24 +292,25 @@ int daObjBlockL_c::Behavior() {
     return 1;
 }
 
-int daObjBlockL_c::init_resources() {
+int daObjBlockL_c::init_resources()
+{
     u16 id = actorID;
     u8 idx;
 
     switch (id) {
-    case ACTOR_BLOCK_L:
-    case ACTOR_DP_BLOCK_L:
-    case ACTOR_SW_BLOCK_L:
-        m_variant = 0;
-        break;
-    case ACTOR_BLOCK_LL:
-        m_variant = 1;
-        break;
-    case ACTOR_ICE_BLOCK_LL:
-        break;
-    case ACTOR_BK_FUTA:
-        m_variant = OBJ_BLOCK_L_VARIANT_FUTA;
-        break;
+        case ACTOR_BLOCK_L:
+        case ACTOR_DP_BLOCK_L:
+        case ACTOR_SW_BLOCK_L:
+            m_variant = 0;
+            break;
+        case ACTOR_BLOCK_LL:
+            m_variant = 1;
+            break;
+        case ACTOR_ICE_BLOCK_LL:
+            break;
+        case ACTOR_BK_FUTA:
+            m_variant = OBJ_BLOCK_L_VARIANT_FUTA;
+            break;
     }
 
     m_model.set_file(dExtSimpleModel_c::load_file(*g_big_brick_block_assets[m_variant].model_file), 1, -1);
@@ -315,15 +330,21 @@ int daObjBlockL_c::init_resources() {
     idx = m_variant;
     if (idx <= 1) {
         if (is_actor_id(this, ACTOR_DP_BLOCK_L)) {
-            KCLFile *kcl = dBgW_Kc::load_file(*g_big_brick_block_assets[idx].clsn_file);
-            m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.5), m_angle.y, *g_big_brick_block_assets[idx].clps);
+            KCLFile* kcl = dBgW_Kc::load_file(*g_big_brick_block_assets[idx].clsn_file);
+            m_mesh_collider.set_file(
+                    kcl, m_clsn_mat, FX32_CONST(1.5), m_angle.y, *g_big_brick_block_assets[idx].clps
+            );
         } else {
-            KCLFile *kcl = dBgW_Kc::load_file(*g_big_brick_block_assets[idx].clsn_file);
-            m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *g_big_brick_block_assets[idx].clps);
+            KCLFile* kcl = dBgW_Kc::load_file(*g_big_brick_block_assets[idx].clsn_file);
+            m_mesh_collider.set_file(
+                    kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *g_big_brick_block_assets[idx].clps
+            );
         }
     } else {
-        KCLFile *kcl = dBgW_Kc::load_file(*g_big_brick_block_assets[idx].clsn_file);
-        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_BLOCK_L_CLSN_SCALE, m_angle.y, *g_big_brick_block_assets[idx].clps);
+        KCLFile* kcl = dBgW_Kc::load_file(*g_big_brick_block_assets[idx].clsn_file);
+        m_mesh_collider.set_file(
+                kcl, m_clsn_mat, OBJ_BLOCK_L_CLSN_SCALE, m_angle.y, *g_big_brick_block_assets[idx].clps
+        );
     }
 
     if (is_actor_id(this, ACTOR_SW_BLOCK_L))
@@ -331,7 +352,7 @@ int daObjBlockL_c::init_resources() {
     m_prev_event_bit = Event::get_bit(mEventID);
 
     {
-        daPly_c *pl = closest_player();
+        daPly_c* pl = closest_player();
         if (pl != 0 && pl->is_entering_level() != 0) {
             if (is_actor_id(this, ACTOR_BLOCK_LL) && has_nonzero_angle_x()) {
                 if (g_current_sublevel == SUBLEVEL_MAIN_CASTLE)
@@ -349,23 +370,28 @@ int daObjBlockL_c::init_resources() {
     return 1;
 }
 
-daObjBlockL_c *da_obj_block_l_c_class_init_bk_futa() {
+daObjBlockL_c* da_obj_block_l_c_class_init_bk_futa()
+{
     return new daObjBlockL_c();
 }
 
-daObjBlockL_c *da_obj_block_l_c_class_init_block_ll() {
+daObjBlockL_c* da_obj_block_l_c_class_init_block_ll()
+{
     return new daObjBlockL_c();
 }
 
-daObjBlockL_c *da_obj_block_l_c_class_init_sw_block_l() {
+daObjBlockL_c* da_obj_block_l_c_class_init_sw_block_l()
+{
     return new daObjBlockL_c();
 }
 
-daObjBlockL_c *da_obj_block_l_c_class_init_dp_block_l() {
+daObjBlockL_c* da_obj_block_l_c_class_init_dp_block_l()
+{
     return new daObjBlockL_c();
 }
 
-daObjBlockL_c *da_obj_block_l_c_class_init_block_l() {
+daObjBlockL_c* da_obj_block_l_c_class_init_block_l()
+{
     return new daObjBlockL_c();
 }
 

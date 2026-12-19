@@ -257,70 +257,79 @@ enum DScMgSnowballCAssetId {
 #define SNOW_OFF(m) ((int)&((dScMgSnowball_c *)0)->m)
 
 extern "C" {
-extern void render_oam_both_screens(void *a, int b, int c, int d, int e, Matrix2x2 *f);
-extern OamAttr *s_snowball_bit_sprites[];
+extern void render_oam_both_screens(void* a, int b, int c, int d, int e, Matrix2x2* f);
+extern OamAttr* s_snowball_bit_sprites[];
 extern void play_bank2_at_screen_x(int a, int b);
 extern union Matrix4x3 g_scratch_mtx;
-extern const unsigned char s_snowball_bit_b_resume_states[4] = {1, 2, 0, 0};
-extern const unsigned char s_snowball_bit_a_resume_states[4] = {1, 2, 0, 0};
-extern const int s_snowball_bit_kinds[2] = {1, 2};
+extern const unsigned char s_snowball_bit_b_resume_states[4] = { 1, 2, 0, 0 };
+extern const unsigned char s_snowball_bit_a_resume_states[4] = { 1, 2, 0, 0 };
+extern const int s_snowball_bit_kinds[2] = { 1, 2 };
 extern const u16 s_snowball_course_tiles[33][4] = {
-    {0xf200, 0xf200, 0xf200, 0xf200}, {0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1},
-    {0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4}, {0xf363, 0xf364, 0xf383, 0xf384},
-    {0xf366, 0xf367, 0xf386, 0xf387}, {0xf303, 0xf304, 0xf323, 0xf324},
-    {0xf306, 0xf307, 0xf326, 0xf327}, {0xf3cc, 0xf3cd, 0xf3ec, 0xf3ed},
-    {0xf369, 0xf36a, 0xf389, 0xf38a}, {0xf36c, 0xf36d, 0xf38c, 0xf38d},
-    {0xf309, 0xf30a, 0xf329, 0xf32a}, {0xf30c, 0xf30d, 0xf32c, 0xf32d},
-    {0xf3c6, 0xf3c7, 0xf3e6, 0xf3e7}, {0xf38e, 0xf38f, 0xf3ae, 0xf3af},
-    {0xf30f, 0xf310, 0xf32f, 0xf330}, {0xf312, 0xf313, 0xf332, 0xf333},
-    {0xf3d2, 0xf3d3, 0xf3f2, 0xf3f3}, {0xf3d5, 0xf3d6, 0xf3f5, 0xf3f6},
-    {0xf375, 0xf376, 0xf395, 0xf396}, {0xf378, 0xf379, 0xf398, 0xf399},
-    {0xf315, 0xf316, 0xf335, 0xf336}, {0xf318, 0xf319, 0xf338, 0xf339},
-    {0xf3de, 0xf3df, 0xf3fe, 0xf3ff}, {0xf37b, 0xf37c, 0xf39b, 0xf39c},
-    {0xf37e, 0xf37f, 0xf39e, 0xf39f}, {0xf31b, 0xf31c, 0xf33b, 0xf33c},
-    {0xf31e, 0xf31f, 0xf33e, 0xf33f}, {0xf3d5, 0xf38f, 0xf3f5, 0xf3af},
-    {0xf38e, 0xf3df, 0xf3ae, 0xf3ff}, {0xf240, 0xf241, 0xf260, 0xf261},
-    {0xf243, 0xf244, 0xf263, 0xf264}, {0xf2a0, 0xf2a1, 0xf2c0, 0xf2c1},
-    {0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4},
+    { 0xf200, 0xf200, 0xf200, 0xf200 }, { 0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1 },
+    { 0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4 }, { 0xf363, 0xf364, 0xf383, 0xf384 },
+    { 0xf366, 0xf367, 0xf386, 0xf387 }, { 0xf303, 0xf304, 0xf323, 0xf324 },
+    { 0xf306, 0xf307, 0xf326, 0xf327 }, { 0xf3cc, 0xf3cd, 0xf3ec, 0xf3ed },
+    { 0xf369, 0xf36a, 0xf389, 0xf38a }, { 0xf36c, 0xf36d, 0xf38c, 0xf38d },
+    { 0xf309, 0xf30a, 0xf329, 0xf32a }, { 0xf30c, 0xf30d, 0xf32c, 0xf32d },
+    { 0xf3c6, 0xf3c7, 0xf3e6, 0xf3e7 }, { 0xf38e, 0xf38f, 0xf3ae, 0xf3af },
+    { 0xf30f, 0xf310, 0xf32f, 0xf330 }, { 0xf312, 0xf313, 0xf332, 0xf333 },
+    { 0xf3d2, 0xf3d3, 0xf3f2, 0xf3f3 }, { 0xf3d5, 0xf3d6, 0xf3f5, 0xf3f6 },
+    { 0xf375, 0xf376, 0xf395, 0xf396 }, { 0xf378, 0xf379, 0xf398, 0xf399 },
+    { 0xf315, 0xf316, 0xf335, 0xf336 }, { 0xf318, 0xf319, 0xf338, 0xf339 },
+    { 0xf3de, 0xf3df, 0xf3fe, 0xf3ff }, { 0xf37b, 0xf37c, 0xf39b, 0xf39c },
+    { 0xf37e, 0xf37f, 0xf39e, 0xf39f }, { 0xf31b, 0xf31c, 0xf33b, 0xf33c },
+    { 0xf31e, 0xf31f, 0xf33e, 0xf33f }, { 0xf3d5, 0xf38f, 0xf3f5, 0xf3af },
+    { 0xf38e, 0xf3df, 0xf3ae, 0xf3ff }, { 0xf240, 0xf241, 0xf260, 0xf261 },
+    { 0xf243, 0xf244, 0xf263, 0xf264 }, { 0xf2a0, 0xf2a1, 0xf2c0, 0xf2c1 },
+    { 0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4 },
 };
 
-static inline u32 mg_random(u32 n) {
+static inline u32 mg_random(u32 n)
+{
     return (((u32)random_int_internal(&g_minigame_rng.value) >> 16) & SNOWBALL_RAND_MASK) * n >> 15;
 }
-extern void draw_oam_sprite(OamAttr *attr, int x, int y, struct Matrix2x2 *mtx);
+extern void draw_oam_sprite(OamAttr* attr, int x, int y, struct Matrix2x2* mtx);
 extern void mg_set_top_screen_y_offset(int);
 extern void set_bg2_offset(int, int);
 extern void set_bg3_offset(int, int);
 extern void set_sub_bg2_offset(int, int);
 extern void set_sub_bg3_offset(int, int);
 extern Quaternion g_identity_quaternion;
-void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4);
+void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
 void mg_draw_number_rotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 s32 get_game_language(void);
 void free_gfx_slots_by_id(int arg);
-extern void ov004_deallocate(void *p);
-u32 load_compressed_file_at(int fileID, void *target);
-void *ov004_load_file_by_path(void *p);
-void decompress_lz16(void *src, void *dst);
+extern void ov004_deallocate(void* p);
+u32 load_compressed_file_at(int fileID, void* target);
+void* ov004_load_file_by_path(void* p);
+void decompress_lz16(void* src, void* dst);
 extern int g_frame_step;
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 }
 
-dScMgSnowball_c::~dScMgSnowball_c() {}
+dScMgSnowball_c::~dScMgSnowball_c()
+{ }
 
-void dScMgSnowball_c::snow_spray_draw_all() {
+void dScMgSnowball_c::snow_spray_draw_all()
+{
     int i;
     for (i = 0; i < SNOWBALL_NUM_SPRAYS; i++) {
         if (m_sprays[i].active != 0) {
-            render_oam_both_screens(s_snowball_bit_sprites[m_sprays[i].sprite], m_sprays[i].pos.x >> 12,
-                                 ((m_sprays[i].pos.y - m_sprays[i].pos.z - m_scroll.y) >> 12) - SNOWBALL_SCREEN_DY,
-                                 -1, 0, 0);
+            render_oam_both_screens(
+                    s_snowball_bit_sprites[m_sprays[i].sprite],
+                    m_sprays[i].pos.x >> 12,
+                    ((m_sprays[i].pos.y - m_sprays[i].pos.z - m_scroll.y) >> 12) - SNOWBALL_SCREEN_DY,
+                    -1,
+                    0,
+                    0
+            );
         }
     }
 }
 
-void dScMgSnowball_c::snow_spray_update_all() {
+void dScMgSnowball_c::snow_spray_update_all()
+{
     int i;
     for (i = 0; i < SNOWBALL_NUM_SPRAYS; i++) {
         if (m_sprays[i].active) {
@@ -341,7 +350,8 @@ void dScMgSnowball_c::snow_spray_update_all() {
     }
 }
 
-void dScMgSnowball_c::snow_spray_clear_all() {
+void dScMgSnowball_c::snow_spray_clear_all()
+{
     int i;
     for (i = 0; i < SNOWBALL_NUM_SPRAYS; i++) {
         m_sprays[i].pos.x = 0;
@@ -356,7 +366,8 @@ void dScMgSnowball_c::snow_spray_clear_all() {
     }
 }
 
-int dScMgSnowball_c::is_in_water(int *point) {
+int dScMgSnowball_c::is_in_water(int* point)
+{
     int x = point[0];
     int y;
     int pixel_x;
@@ -394,54 +405,55 @@ int dScMgSnowball_c::is_in_water(int *point) {
     diagonal_difference = (pixel_x & SNOWBALL_TILE_MASK) - (pixel_y & SNOWBALL_TILE_MASK);
 
     switch (tile) {
-    case SNOWBALL_TILE_EMPTY:
-    case SNOWBALL_TILE_GOAL_EMPTY:
-        return 0;
-    case SNOWBALL_TILE_WATER:
-        return 1;
-    case SNOWBALL_TILE_WATER_LEFT:
-    case SNOWBALL_TILE_WATER_LEFT_B:
-        return (pixel_x & SNOWBALL_TILE_HALF) == 0;
-    case SNOWBALL_TILE_WATER_NOT_BR:
-        return diagonal_sum < SNOWBALL_TILE_FAR;
-    case SNOWBALL_TILE_WATER_TL:
-        return diagonal_sum < SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WATER_NOT_TR:
-        return diagonal_difference < SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WATER_BL:
-        return diagonal_difference < -SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WATER_RIGHT:
-    case SNOWBALL_TILE_WATER_RIGHT_B:
-        return (pixel_x & SNOWBALL_TILE_HALF) != 0;
-    case SNOWBALL_TILE_WATER_TR:
-        return diagonal_difference >= SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WATER_NOT_BL:
-        return diagonal_difference >= -SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WATER_BR:
-        return diagonal_sum >= SNOWBALL_TILE_FAR;
-    case SNOWBALL_TILE_WATER_NOT_TL:
-        return diagonal_sum >= SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_BREAKABLE:
-        return 0;
-    default:
-    case SNOWBALL_TILE_WALL:
-    case SNOWBALL_TILE_WALL_LEFT:
-    case SNOWBALL_TILE_WALL_NOT_BR:
-    case SNOWBALL_TILE_WALL_TL:
-    case SNOWBALL_TILE_WALL_NOT_TR:
-    case SNOWBALL_TILE_WALL_BL:
-    case SNOWBALL_TILE_WALL_RIGHT:
-    case SNOWBALL_TILE_WALL_TR:
-    case SNOWBALL_TILE_WALL_NOT_BL:
-    case SNOWBALL_TILE_WALL_BR:
-    case SNOWBALL_TILE_WALL_NOT_TL:
-    case SNOWBALL_TILE_GOAL_WALL_LEFT:
-    case SNOWBALL_TILE_GOAL_WALL_RIGHT:
-        return 0;
+        case SNOWBALL_TILE_EMPTY:
+        case SNOWBALL_TILE_GOAL_EMPTY:
+            return 0;
+        case SNOWBALL_TILE_WATER:
+            return 1;
+        case SNOWBALL_TILE_WATER_LEFT:
+        case SNOWBALL_TILE_WATER_LEFT_B:
+            return (pixel_x & SNOWBALL_TILE_HALF) == 0;
+        case SNOWBALL_TILE_WATER_NOT_BR:
+            return diagonal_sum < SNOWBALL_TILE_FAR;
+        case SNOWBALL_TILE_WATER_TL:
+            return diagonal_sum < SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WATER_NOT_TR:
+            return diagonal_difference < SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WATER_BL:
+            return diagonal_difference < -SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WATER_RIGHT:
+        case SNOWBALL_TILE_WATER_RIGHT_B:
+            return (pixel_x & SNOWBALL_TILE_HALF) != 0;
+        case SNOWBALL_TILE_WATER_TR:
+            return diagonal_difference >= SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WATER_NOT_BL:
+            return diagonal_difference >= -SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WATER_BR:
+            return diagonal_sum >= SNOWBALL_TILE_FAR;
+        case SNOWBALL_TILE_WATER_NOT_TL:
+            return diagonal_sum >= SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_BREAKABLE:
+            return 0;
+        default:
+        case SNOWBALL_TILE_WALL:
+        case SNOWBALL_TILE_WALL_LEFT:
+        case SNOWBALL_TILE_WALL_NOT_BR:
+        case SNOWBALL_TILE_WALL_TL:
+        case SNOWBALL_TILE_WALL_NOT_TR:
+        case SNOWBALL_TILE_WALL_BL:
+        case SNOWBALL_TILE_WALL_RIGHT:
+        case SNOWBALL_TILE_WALL_TR:
+        case SNOWBALL_TILE_WALL_NOT_BL:
+        case SNOWBALL_TILE_WALL_BR:
+        case SNOWBALL_TILE_WALL_NOT_TL:
+        case SNOWBALL_TILE_GOAL_WALL_LEFT:
+        case SNOWBALL_TILE_GOAL_WALL_RIGHT:
+            return 0;
     }
 }
 
-int dScMgSnowball_c::hits_breakable(int *point) {
+int dScMgSnowball_c::hits_breakable(int* point)
+{
     int i;
     for (i = 0; i < SNOWBALL_NUM_BREAKABLES; i++) {
         if (m_array1_active[i] == 1) {
@@ -471,7 +483,8 @@ int dScMgSnowball_c::hits_breakable(int *point) {
 }
 
 #pragma opt_common_subs off
-int dScMgSnowball_c::hits_wall(int *point) {
+int dScMgSnowball_c::hits_wall(int* point)
+{
     int course_y = point[1];
     int x;
     unsigned short tile;
@@ -497,42 +510,43 @@ int dScMgSnowball_c::hits_wall(int *point) {
     diagonal_sum = local_x + local_y;
     diagonal_difference = local_x - local_y;
     switch (tile) {
-    case SNOWBALL_TILE_EMPTY:
-    case SNOWBALL_TILE_GOAL_EMPTY:
-        return 0;
-    case SNOWBALL_TILE_WALL:
-        return 1;
-    case SNOWBALL_TILE_WALL_LEFT:
-    case SNOWBALL_TILE_GOAL_WALL_LEFT:
-        return ((x >> 12) & SNOWBALL_TILE_HALF) == 0;
-    case SNOWBALL_TILE_WALL_NOT_BR:
-        return diagonal_sum < SNOWBALL_TILE_FAR;
-    case SNOWBALL_TILE_WALL_TL:
-        return diagonal_sum < SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WALL_NOT_TR:
-        return diagonal_difference < SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WALL_BL:
-        return diagonal_difference < -SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WALL_RIGHT:
-    case SNOWBALL_TILE_GOAL_WALL_RIGHT:
-        return ((x >> 12) & SNOWBALL_TILE_HALF) != 0;
-    case SNOWBALL_TILE_WALL_TR:
-        return diagonal_difference >= SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WALL_NOT_BL:
-        return diagonal_difference >= -SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_WALL_BR:
-        return diagonal_sum >= SNOWBALL_TILE_FAR;
-    case SNOWBALL_TILE_WALL_NOT_TL:
-        return diagonal_sum >= SNOWBALL_TILE_HALF;
-    case SNOWBALL_TILE_BREAKABLE:
-        return 0;
-    default:
-        return 0;
+        case SNOWBALL_TILE_EMPTY:
+        case SNOWBALL_TILE_GOAL_EMPTY:
+            return 0;
+        case SNOWBALL_TILE_WALL:
+            return 1;
+        case SNOWBALL_TILE_WALL_LEFT:
+        case SNOWBALL_TILE_GOAL_WALL_LEFT:
+            return ((x >> 12) & SNOWBALL_TILE_HALF) == 0;
+        case SNOWBALL_TILE_WALL_NOT_BR:
+            return diagonal_sum < SNOWBALL_TILE_FAR;
+        case SNOWBALL_TILE_WALL_TL:
+            return diagonal_sum < SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WALL_NOT_TR:
+            return diagonal_difference < SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WALL_BL:
+            return diagonal_difference < -SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WALL_RIGHT:
+        case SNOWBALL_TILE_GOAL_WALL_RIGHT:
+            return ((x >> 12) & SNOWBALL_TILE_HALF) != 0;
+        case SNOWBALL_TILE_WALL_TR:
+            return diagonal_difference >= SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WALL_NOT_BL:
+            return diagonal_difference >= -SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_WALL_BR:
+            return diagonal_sum >= SNOWBALL_TILE_FAR;
+        case SNOWBALL_TILE_WALL_NOT_TL:
+            return diagonal_sum >= SNOWBALL_TILE_HALF;
+        case SNOWBALL_TILE_BREAKABLE:
+            return 0;
+        default:
+            return 0;
     }
 }
 #pragma opt_common_subs on
 
-void dScMgSnowball_c::update_snowball() {
+void dScMgSnowball_c::update_snowball()
+{
     int i;
     int k;
     int fast_wall_hit;
@@ -563,7 +577,7 @@ void dScMgSnowball_c::update_snowball() {
     Vector3 part;
     int all_water;
     int len;
-    Particle::System *sys;
+    Particle::System* sys;
     u32 id1;
     u32 id2;
     int heading_component;
@@ -692,21 +706,32 @@ void dScMgSnowball_c::update_snowball() {
             part.x = px;
             part.y = py;
             part.z = pz;
-            id1 = Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_A, part.x * 8, part.y * 8, part.z * 8,
-                                        0, 0);
-            id2 = Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_B, part.x * 8, part.y * 8, part.z * 8,
-                                        0, 0);
+            id1 = Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_A, part.x * 8, part.y * 8, part.z * 8, 0, 0);
+            id2 = Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_B, part.x * 8, part.y * 8, part.z * 8, 0, 0);
             sys = Particle::System::from_unique_id(id1);
             if (sys != 0) {
-                ((int *)sys)[SNOWBALL_PTCL_WORD44_OFF / 4] = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_WORD44_MUL / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_WORD44_BASE);
-                sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_PARAM_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_PARAM_BASE);
-                sys->callbackVelocity = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_VEL_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_VEL_BASE);
-                sys->callbackScale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_SCALE_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_SCALE_BASE);
+                ((int*)sys)[SNOWBALL_PTCL_WORD44_OFF / 4]
+                        = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_WORD44_MUL
+                                        / SNOWBALL_HIT_DIV
+                                + SNOWBALL_HIT_A_WORD44_BASE);
+                sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_PARAM_MUL
+                                                   / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
+                                           + SNOWBALL_HIT_A_PARAM_BASE);
+                sys->callbackVelocity = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_VEL_MUL
+                                                      / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
+                                              + SNOWBALL_HIT_A_VEL_BASE);
+                sys->callbackScale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_SCALE_MUL
+                                                   / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
+                                           + SNOWBALL_HIT_A_SCALE_BASE);
             }
             sys = Particle::System::from_unique_id(id2);
             if (sys != 0) {
-                sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_PARAM_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_B_PARAM_BASE);
-                sys->callbackScale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_SCALE_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_B_SCALE_BASE);
+                sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_PARAM_MUL
+                                                   / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
+                                           + SNOWBALL_HIT_B_PARAM_BASE);
+                sys->callbackScale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_SCALE_MUL
+                                                   / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
+                                           + SNOWBALL_HIT_B_SCALE_BASE);
             }
             if (m_state == SNOWBALL_ROLLING) {
                 play_bank2_at_screen_x(NCS_SE_MGM_SB_CRASH, hit.x);
@@ -756,7 +781,8 @@ void dScMgSnowball_c::update_snowball() {
     }
 }
 
-void dScMgSnowball_c::update_camera() {
+void dScMgSnowball_c::update_camera()
+{
     int t = FX_Div(FX32_CONST(192), FX_SinCosTable_[SNOWBALL_CAMERA_ANGLE_IDX * 2]);
     Vector3 v;
     int x, y;
@@ -791,7 +817,8 @@ void dScMgSnowball_c::update_camera() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-void dScMgSnowball_c::redraw_course() {
+void dScMgSnowball_c::redraw_course()
+{
     int row = (m_scroll.y >> 12) / SNOWBALL_TILE_SIZE - SNOWBALL_REDRAW_MARGIN;
     int i;
     if (row < 0)
@@ -811,20 +838,21 @@ void dScMgSnowball_c::redraw_course() {
 
 #pragma opt_strength_reduction off
 
-void dScMgSnowball_c::draw_course_column(int col, int flag) {
-    char *scene = (char *)this;
+void dScMgSnowball_c::draw_course_column(int col, int flag)
+{
+    char* scene = (char*)this;
     volatile u16 v0, v1, v2, v3, v4, v5, v6, v7;
     volatile u16 w0, w1, w2, w3, w4, w5, w6, w7;
     int n;
     int i = 0;
     u16 tile;
-    char *row;
+    char* row;
     int j;
     long off;
     int k842;
     int masked;
     u32 idx;
-    u16 *scr;
+    u16* scr;
 
     if (flag == 1) {
         masked = col & SNOWBALL_TILE_MASK;
@@ -837,44 +865,44 @@ void dScMgSnowball_c::draw_course_column(int col, int flag) {
         n = SNOWBALL_BG_ENTRY_BYTES;
 
         do {
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][0];
-            scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j, v0 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][1];
-            scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j + 1, v1 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][2];
-            scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j + SNOWBALL_BG_ROW_ENTRIES, v2 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][3];
-            scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j + (SNOWBALL_BG_ROW_ENTRIES + 1), v3 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][0];
-            scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2S_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j, v4 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][1];
-            scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2S_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j + 1, v5 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][2];
-            scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2S_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j + SNOWBALL_BG_ROW_ENTRIES, v6 = tile, n);
 
-            idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+            idx = *(u16*)(row + SNOW_OFF(m_tile_map));
             tile = s_snowball_course_tiles[idx][3];
-            scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
+            scr = (u16*)((char*)G2S_GetBG2ScrPtr() + off);
             MI_CpuFill16(scr + j + (SNOWBALL_BG_ROW_ENTRIES + 1), v7 = tile, n);
 
             row += SNOWBALL_LANE_STRIDE;
@@ -892,44 +920,44 @@ void dScMgSnowball_c::draw_course_column(int col, int flag) {
     n = SNOWBALL_BG_ENTRY_BYTES;
     k842 = SNOWBALL_BG_B2_BELOW_RIGHT;
     do {
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][0];
-        scr = (u16 *)((char *)G2_GetBG2ScrPtr() + SNOWBALL_BG_BLOCK2 + off);
+        scr = (u16*)((char*)G2_GetBG2ScrPtr() + SNOWBALL_BG_BLOCK2 + off);
         MI_CpuFill16(scr + j, w0 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][1];
-        scr = (u16 *)((char *)G2_GetBG2ScrPtr() + SNOWBALL_BG_B2_RIGHT + off);
+        scr = (u16*)((char*)G2_GetBG2ScrPtr() + SNOWBALL_BG_B2_RIGHT + off);
         MI_CpuFill16(scr + j, w1 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][2];
-        scr = (u16 *)((char *)G2_GetBG2ScrPtr() + SNOWBALL_BG_B2_BELOW + off);
+        scr = (u16*)((char*)G2_GetBG2ScrPtr() + SNOWBALL_BG_B2_BELOW + off);
         MI_CpuFill16(scr + j, w2 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][3];
-        scr = (u16 *)((char *)G2_GetBG2ScrPtr() + k842 + off);
+        scr = (u16*)((char*)G2_GetBG2ScrPtr() + k842 + off);
         MI_CpuFill16(scr + j, w3 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][0];
-        scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + SNOWBALL_BG_BLOCK2 + off);
+        scr = (u16*)((char*)G2S_GetBG2ScrPtr() + SNOWBALL_BG_BLOCK2 + off);
         MI_CpuFill16(scr + j, w4 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][1];
-        scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + SNOWBALL_BG_B2_RIGHT + off);
+        scr = (u16*)((char*)G2S_GetBG2ScrPtr() + SNOWBALL_BG_B2_RIGHT + off);
         MI_CpuFill16(scr + j, w5 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][2];
-        scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + SNOWBALL_BG_B2_BELOW + off);
+        scr = (u16*)((char*)G2S_GetBG2ScrPtr() + SNOWBALL_BG_B2_BELOW + off);
         MI_CpuFill16(scr + j, w6 = tile, n);
 
-        idx = *(u16 *)(row + SNOW_OFF(m_tile_map));
+        idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][3];
-        scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + k842 + off);
+        scr = (u16*)((char*)G2S_GetBG2ScrPtr() + k842 + off);
         MI_CpuFill16(scr + j, w7 = tile, n);
 
         row += SNOWBALL_LANE_STRIDE;
@@ -939,7 +967,8 @@ void dScMgSnowball_c::draw_course_column(int col, int flag) {
 }
 #pragma opt_strength_reduction on
 
-void dScMgSnowball_c::build_course() {
+void dScMgSnowball_c::build_course()
+{
     int k;
     int i;
     int left;
@@ -1005,7 +1034,8 @@ void dScMgSnowball_c::build_course() {
             if (right_kind == SNOWBALL_EDGE_IN) {
                 right_kind = 0;
             }
-        } else if (right - left == narrow + 1 && left_kind == SNOWBALL_EDGE_IN && right_kind == SNOWBALL_EDGE_IN) {
+        } else if (right - left == narrow + 1 && left_kind == SNOWBALL_EDGE_IN
+                   && right_kind == SNOWBALL_EDGE_IN) {
             right_kind = left_kind = 0;
         } else if (right - left >= wide) {
             if (left_kind == SNOWBALL_EDGE_OUT) {
@@ -1014,109 +1044,110 @@ void dScMgSnowball_c::build_course() {
             if (right_kind == SNOWBALL_EDGE_OUT) {
                 right_kind = 0;
             }
-        } else if (right - left == wide - 1 && left_kind == SNOWBALL_EDGE_OUT && right_kind == SNOWBALL_EDGE_OUT) {
+        } else if (right - left == wide - 1 && left_kind == SNOWBALL_EDGE_OUT
+                   && right_kind == SNOWBALL_EDGE_OUT) {
             right_kind = left_kind = 0;
         }
 
         switch (left_kind) {
-        case 0:
-            break;
-        case SNOWBALL_EDGE_IN:
-            if (prev_left == SNOWBALL_EDGE_OUT) {
-                left_kind = 0;
-            } else if (left >= margin) {
-                if (prev_left == 0) {
-                    left_kind = SNOWBALL_EDGE_OUT;
+            case 0:
+                break;
+            case SNOWBALL_EDGE_IN:
+                if (prev_left == SNOWBALL_EDGE_OUT) {
+                    left_kind = 0;
+                } else if (left >= margin) {
+                    if (prev_left == 0) {
+                        left_kind = SNOWBALL_EDGE_OUT;
+                        left--;
+                    } else {
+                        left_kind = 0;
+                    }
+                }
+                break;
+            case SNOWBALL_EDGE_OUT:
+                if (prev_left == SNOWBALL_EDGE_IN) {
+                    left_kind = 0;
+                } else if (left < 1) {
+                    if (prev_left == 0) {
+                        left_kind = SNOWBALL_EDGE_IN;
+                    } else {
+                        left_kind = 0;
+                    }
+                } else {
                     left--;
-                } else {
-                    left_kind = 0;
                 }
-            }
-            break;
-        case SNOWBALL_EDGE_OUT:
-            if (prev_left == SNOWBALL_EDGE_IN) {
+                break;
+            default:
                 left_kind = 0;
-            } else if (left < 1) {
-                if (prev_left == 0) {
-                    left_kind = SNOWBALL_EDGE_IN;
-                } else {
-                    left_kind = 0;
-                }
-            } else {
-                left--;
-            }
-            break;
-        default:
-            left_kind = 0;
-            break;
+                break;
         }
 
         switch (right_kind) {
-        case 0:
-            break;
-        case SNOWBALL_EDGE_IN:
-            if (prev_right == SNOWBALL_EDGE_OUT) {
-                right_kind = 0;
-            } else if (right <= SNOWBALL_NUM_LANES - margin) {
-                if (prev_right == 0) {
-                    right_kind = SNOWBALL_EDGE_OUT;
+            case 0:
+                break;
+            case SNOWBALL_EDGE_IN:
+                if (prev_right == SNOWBALL_EDGE_OUT) {
+                    right_kind = 0;
+                } else if (right <= SNOWBALL_NUM_LANES - margin) {
+                    if (prev_right == 0) {
+                        right_kind = SNOWBALL_EDGE_OUT;
+                        right++;
+                    } else {
+                        right_kind = 0;
+                    }
+                }
+                break;
+            case SNOWBALL_EDGE_OUT:
+                if (prev_right == SNOWBALL_EDGE_IN) {
+                    right_kind = 0;
+                } else if (right >= SNOWBALL_NUM_LANES - 1) {
+                    if (prev_right == 0) {
+                        right_kind = SNOWBALL_EDGE_IN;
+                    } else {
+                        right_kind = 0;
+                    }
+                } else {
                     right++;
-                } else {
-                    right_kind = 0;
                 }
-            }
-            break;
-        case SNOWBALL_EDGE_OUT:
-            if (prev_right == SNOWBALL_EDGE_IN) {
+                break;
+            default:
                 right_kind = 0;
-            } else if (right >= SNOWBALL_NUM_LANES - 1) {
-                if (prev_right == 0) {
-                    right_kind = SNOWBALL_EDGE_IN;
-                } else {
-                    right_kind = 0;
-                }
-            } else {
-                right++;
-            }
-            break;
-        default:
-            right_kind = 0;
-            break;
+                break;
         }
 
         for (k = 0; k < left; k++) {
             m_tile_map[k][row] = SNOWBALL_TILE_WALL;
         }
         switch (left_kind) {
-        case 0:
-            m_tile_map[left][row] = SNOWBALL_TILE_WALL_LEFT;
-            m_tile_map[left + 1][row] = 0;
-            break;
-        case SNOWBALL_EDGE_IN:
-            m_tile_map[left][row] = SNOWBALL_TILE_WALL_NOT_BR;
-            m_tile_map[left + 1][row] = SNOWBALL_TILE_WALL_TL;
-            break;
-        case SNOWBALL_EDGE_OUT:
-            m_tile_map[left][row] = SNOWBALL_TILE_WALL_NOT_TR;
-            m_tile_map[left + 1][row] = SNOWBALL_TILE_WALL_BL;
-            break;
+            case 0:
+                m_tile_map[left][row] = SNOWBALL_TILE_WALL_LEFT;
+                m_tile_map[left + 1][row] = 0;
+                break;
+            case SNOWBALL_EDGE_IN:
+                m_tile_map[left][row] = SNOWBALL_TILE_WALL_NOT_BR;
+                m_tile_map[left + 1][row] = SNOWBALL_TILE_WALL_TL;
+                break;
+            case SNOWBALL_EDGE_OUT:
+                m_tile_map[left][row] = SNOWBALL_TILE_WALL_NOT_TR;
+                m_tile_map[left + 1][row] = SNOWBALL_TILE_WALL_BL;
+                break;
         }
         for (i = left + SNOWBALL_CAP_WIDTH; i < right - 1; i++) {
             m_tile_map[i][row] = 0;
         }
         switch (right_kind) {
-        case 0:
-            m_tile_map[right - 1][row] = 0;
-            m_tile_map[right][row] = SNOWBALL_TILE_WALL_RIGHT;
-            break;
-        case SNOWBALL_EDGE_IN:
-            m_tile_map[right - 1][row] = SNOWBALL_TILE_WALL_TR;
-            m_tile_map[right][row] = SNOWBALL_TILE_WALL_NOT_BL;
-            break;
-        case SNOWBALL_EDGE_OUT:
-            m_tile_map[right - 1][row] = SNOWBALL_TILE_WALL_BR;
-            m_tile_map[right][row] = SNOWBALL_TILE_WALL_NOT_TL;
-            break;
+            case 0:
+                m_tile_map[right - 1][row] = 0;
+                m_tile_map[right][row] = SNOWBALL_TILE_WALL_RIGHT;
+                break;
+            case SNOWBALL_EDGE_IN:
+                m_tile_map[right - 1][row] = SNOWBALL_TILE_WALL_TR;
+                m_tile_map[right][row] = SNOWBALL_TILE_WALL_NOT_BL;
+                break;
+            case SNOWBALL_EDGE_OUT:
+                m_tile_map[right - 1][row] = SNOWBALL_TILE_WALL_BR;
+                m_tile_map[right][row] = SNOWBALL_TILE_WALL_NOT_TL;
+                break;
         }
         for (i = right + 1; i < SNOWBALL_NUM_LANES; i++) {
             m_tile_map[i][row] = SNOWBALL_TILE_WALL;
@@ -1158,7 +1189,8 @@ void dScMgSnowball_c::build_course() {
             } else {
                 if (right - left >= SNOWBALL_WIDE_CORRIDOR) {
                     if (mg_random(SNOWBALL_ODDS) == 0) {
-                        wide_lane = left + mg_random(right - left - (SNOWBALL_OBSTACLE_INSET + 1)) + SNOWBALL_OBSTACLE_INSET;
+                        wide_lane = left + mg_random(right - left - (SNOWBALL_OBSTACLE_INSET + 1))
+                                + SNOWBALL_OBSTACLE_INSET;
                         m_tile_map[wide_lane][row] = SNOWBALL_TILE_BREAKABLE;
                         cooldown = SNOWBALL_OBSTACLE_GAP;
                         for (i = 0; i < SNOWBALL_NUM_BREAKABLES; i++) {
@@ -1203,7 +1235,8 @@ void dScMgSnowball_c::build_course() {
         }
     }
 
-    for (goal_row = m_goal_y / SNOWBALL_TILE_SIZE - 1; goal_row <= m_goal_y / SNOWBALL_TILE_SIZE; goal_row++) {
+    for (goal_row = m_goal_y / SNOWBALL_TILE_SIZE - 1; goal_row <= m_goal_y / SNOWBALL_TILE_SIZE;
+         goal_row++) {
         for (j = 0; j < SNOWBALL_NUM_LANES; j++) {
             tile = m_tile_map[j][goal_row];
             if (tile == 0) {
@@ -1237,11 +1270,12 @@ void dScMgSnowball_c::build_course() {
     }
 }
 
-void dScMgSnowball_c::reset_scene() {
+void dScMgSnowball_c::reset_scene()
+{
     Vector3 axis;
     int i;
     int y;
-    Vector2 *saved;
+    Vector2* saved;
 
     if (is_alt_variant()) {
         m_start_y = SNOWBALL_ROWS_ALT * SNOWBALL_TILE_SIZE - SNOWBALL_START_MARGIN;
@@ -1328,7 +1362,8 @@ void dScMgSnowball_c::reset_scene() {
     m_end_delay_timer = 0;
 }
 
-s32 dScMgSnowball_c::Render() {
+s32 dScMgSnowball_c::Render()
+{
     Vector3 light;
     Vector3 scale;
 
@@ -1340,9 +1375,13 @@ s32 dScMgSnowball_c::Render() {
     {
         int base = m_goal_y;
         int t = (((m_pos.y >> 0xc) - base) * SNOWBALL_METER_SPAN) / (m_start_y - base);
-        mg_render_sprite_both(s_snowball_course_meter_sprites[0], SNOWBALL_METER_X, t + SNOWBALL_METER_TOP, -1, 0);
+        mg_render_sprite_both(
+                s_snowball_course_meter_sprites[0], SNOWBALL_METER_X, t + SNOWBALL_METER_TOP, -1, 0
+        );
     }
-    mg_render_sprite_both(s_snowball_course_meter_sprites[1], SNOWBALL_METER_X, SNOWBALL_METER_FRAME_Y, -1, 0);
+    mg_render_sprite_both(
+            s_snowball_course_meter_sprites[1], SNOWBALL_METER_X, SNOWBALL_METER_FRAME_Y, -1, 0
+    );
 
     light.z = -FX32_CONST(0.998);
     light.y = 0;
@@ -1365,18 +1404,27 @@ s32 dScMgSnowball_c::Render() {
 
     for (int i = 0; i < SNOWBALL_NUM_BREAKABLES; i++) {
         if (m_array1_active[i] == 1) {
-            if (m_array1[i].y >= m_scroll.y - FX32_CONST(32) &&
-                m_array1[i].y < m_scroll.y + FX32_CONST(416) + (mg_get_top_screen_y_offset() << 0xc)) {
+            if (m_array1[i].y >= m_scroll.y - FX32_CONST(32)
+                && m_array1[i].y < m_scroll.y + FX32_CONST(416) + (mg_get_top_screen_y_offset() << 0xc)) {
                 if (m_array1_kind[i] == 1) {
                     int idx = (m_anim_counter / 4) & (SNOWBALL_BREAK_FRAMES - 1);
                     if (m_array1_hit[i] == 1)
                         idx += SNOWBALL_BREAK_FRAMES;
-                    mg_render_sprite_both(s_snowball_breakable_anim_sprites[idx],
-                                        (m_array1[i].x - m_scroll.x) >> 0xc,
-                                        ((m_array1[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY, -1, -1);
+                    mg_render_sprite_both(
+                            s_snowball_breakable_anim_sprites[idx],
+                            (m_array1[i].x - m_scroll.x) >> 0xc,
+                            ((m_array1[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY,
+                            -1,
+                            -1
+                    );
                 } else {
-                    mg_render_sprite_both(s_snowball_breakable_sprite, (m_array1[i].x - m_scroll.x) >> 0xc,
-                                        ((m_array1[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY, -1, SNOWBALL_LAYER_MID);
+                    mg_render_sprite_both(
+                            s_snowball_breakable_sprite,
+                            (m_array1[i].x - m_scroll.x) >> 0xc,
+                            ((m_array1[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY,
+                            -1,
+                            SNOWBALL_LAYER_MID
+                    );
                 }
             }
         }
@@ -1384,29 +1432,43 @@ s32 dScMgSnowball_c::Render() {
 
     for (int i = 0; i < SNOWBALL_NUM_PROPS; i++) {
         if (m_array2_active[i] == 1) {
-            if (m_array2[i].y >= m_scroll.y - FX32_CONST(64) &&
-                m_array2[i].y < m_scroll.y + FX32_CONST(448) + (mg_get_top_screen_y_offset() << 0xc)) {
+            if (m_array2[i].y >= m_scroll.y - FX32_CONST(64)
+                && m_array2[i].y < m_scroll.y + FX32_CONST(448) + (mg_get_top_screen_y_offset() << 0xc)) {
                 switch (m_array2_kind[i]) {
-                case SNOWBALL_PROP_PLAIN_A:
-                case SNOWBALL_PROP_PLAIN_B:
-                case SNOWBALL_PROP_PLAIN_C:
-                    mg_render_sprite_both(s_snowball_obstacle_sprite, (m_array2[i].x - m_scroll.x) >> 0xc,
-                                        ((m_array2[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY, -1, SNOWBALL_LAYER_FRONT);
-                    break;
-                case SNOWBALL_PROP_SIDE: {
-                    int x = m_array2[i].x;
-                    mg_render_sprite_both(s_snowball_obstacle_side_sprites[x < FX32_CONST(128)],
-                                        (x - m_scroll.x) >> 0xc,
-                                        ((m_array2[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY, -1, SNOWBALL_LAYER_FRONT);
-                    break;
-                }
+                    case SNOWBALL_PROP_PLAIN_A:
+                    case SNOWBALL_PROP_PLAIN_B:
+                    case SNOWBALL_PROP_PLAIN_C:
+                        mg_render_sprite_both(
+                                s_snowball_obstacle_sprite,
+                                (m_array2[i].x - m_scroll.x) >> 0xc,
+                                ((m_array2[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY,
+                                -1,
+                                SNOWBALL_LAYER_FRONT
+                        );
+                        break;
+                    case SNOWBALL_PROP_SIDE: {
+                        int x = m_array2[i].x;
+                        mg_render_sprite_both(
+                                s_snowball_obstacle_side_sprites[x < FX32_CONST(128)],
+                                (x - m_scroll.x) >> 0xc,
+                                ((m_array2[i].y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY,
+                                -1,
+                                SNOWBALL_LAYER_FRONT
+                        );
+                        break;
+                    }
                 }
             }
         }
     }
 
-    mg_render_sprite_both(s_snowball_ball_sprite, (m_draw_pos.x - m_scroll.x) >> 0xc,
-                        ((m_draw_pos.y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY, -1, SNOWBALL_LAYER_MID);
+    mg_render_sprite_both(
+            s_snowball_ball_sprite,
+            (m_draw_pos.x - m_scroll.x) >> 0xc,
+            ((m_draw_pos.y - m_scroll.y) >> 0xc) - SNOWBALL_SCREEN_DY,
+            -1,
+            SNOWBALL_LAYER_MID
+    );
 
     {
         if (m_countdown_timer <= SNOWBALL_SEC(SNOWBALL_COUNTIN_SECS) && m_countdown_timer > SNOWBALL_SEC(1)) {
@@ -1416,9 +1478,9 @@ s32 dScMgSnowball_c::Render() {
             mg_draw_number_rotated(SNOWBALL_CENTER_X, SNOWBALL_CENTER_Y, q, -1, -1, SNOWBALL_NUMBER_ARG, 0);
         } else {
             int mode = m_state;
-            if (mode == SNOWBALL_ROLLING || mode == SNOWBALL_GOAL ||
-                (mode == SNOWBALL_GOAL_END && m_end_delay_timer > 0) ||
-                (mode == SNOWBALL_MELT && m_crash_timer <= SNOWBALL_SEC(1))) {
+            if (mode == SNOWBALL_ROLLING || mode == SNOWBALL_GOAL
+                || (mode == SNOWBALL_GOAL_END && m_end_delay_timer > 0)
+                || (mode == SNOWBALL_MELT && m_crash_timer <= SNOWBALL_SEC(1))) {
                 int v = m_time_left;
                 int q60 = v / SNOWBALL_SEC(1);
                 int centis = v % SNOWBALL_SEC(1) * SNOWBALL_CENTISECS / SNOWBALL_SEC(1);
@@ -1429,20 +1491,32 @@ s32 dScMgSnowball_c::Render() {
                 } else if (v >= SNOWBALL_TIMER_SHOWN + SNOWBALL_TIMER_SLIDE_FRAMES) {
                     timer_y = -(SNOWBALL_TIMER_SLIDE - SNOWBALL_TIMER_Y);
                 } else {
-                    timer_y = ((SNOWBALL_TIMER_SHOWN - v) * SNOWBALL_TIMER_SLIDE) / SNOWBALL_TIMER_SLIDE_FRAMES + SNOWBALL_TIMER_Y;
+                    timer_y = ((SNOWBALL_TIMER_SHOWN - v) * SNOWBALL_TIMER_SLIDE)
+                                    / SNOWBALL_TIMER_SLIDE_FRAMES
+                            + SNOWBALL_TIMER_Y;
                 }
                 mg_draw_big_number(SNOWBALL_TIMER_X_SECS, timer_y, q60, -1, -1, 1, 0);
-                mg_draw_big_number(SNOWBALL_TIMER_X_TENTHS, timer_y, centis / SNOWBALL_DIGIT_BASE, -1, -1, 1, 0);
+                mg_draw_big_number(
+                        SNOWBALL_TIMER_X_TENTHS, timer_y, centis / SNOWBALL_DIGIT_BASE, -1, -1, 1, 0
+                );
                 ones = centis % SNOWBALL_DIGIT_BASE;
                 if (ones == SNOWBALL_DIGIT_BASE / 2 || ones == 0) {
                     mg_draw_big_number(SNOWBALL_TIMER_X_HUNDREDTHS, timer_y, ones, -1, -1, 1, 0);
                 } else {
                     mg_draw_big_number(SNOWBALL_TIMER_X_HUNDREDTHS, timer_y, ones + 1, -1, -1, 1, 0);
                 }
-                mg_render_sprite_both_mtx(s_snowball_text_sprites_by_language[get_game_language()][SNOWBALL_TIMER_TEXT_A], SNOWBALL_TIMER_TEXT_A_X,
-                                       timer_y, 0);
-                mg_render_sprite_both_mtx(s_snowball_text_sprites_by_language[get_game_language()][SNOWBALL_TIMER_TEXT_B], SNOWBALL_TIMER_TEXT_B_X,
-                                       timer_y, 0);
+                mg_render_sprite_both_mtx(
+                        s_snowball_text_sprites_by_language[get_game_language()][SNOWBALL_TIMER_TEXT_A],
+                        SNOWBALL_TIMER_TEXT_A_X,
+                        timer_y,
+                        0
+                );
+                mg_render_sprite_both_mtx(
+                        s_snowball_text_sprites_by_language[get_game_language()][SNOWBALL_TIMER_TEXT_B],
+                        SNOWBALL_TIMER_TEXT_B_X,
+                        timer_y,
+                        0
+                );
             }
         }
     }
@@ -1452,7 +1526,8 @@ s32 dScMgSnowball_c::Render() {
     return 1;
 }
 
-s32 dScMgSnowball_c::Behavior() {
+s32 dScMgSnowball_c::Behavior()
+{
     int scrollStart, scroll_max;
     int speed;
     int slot, held, touched;
@@ -1464,7 +1539,7 @@ s32 dScMgSnowball_c::Behavior() {
     unsigned short m;
     int gate;
     int id2, id1;
-    Particle::System *p;
+    Particle::System* p;
 
     if (m_prompt_blink_count == 0) {
         m_prompt_enabled = 1;
@@ -1481,256 +1556,260 @@ s32 dScMgSnowball_c::Behavior() {
     scrollStart = m_scroll.y;
 
     switch (m_state) {
-    case SNOWBALL_COUNT_IN:
-        m_countdown_timer -= 1;
-        v = m_countdown_timer;
-        if (v == SNOWBALL_SEC(1)) {
-            m_state = SNOWBALL_ROLLING;
-            mg_show_banner(MG_BANNER_START, SNOWBALL_CENTER_X, SNOWBALL_CENTER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-            sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_0);
-        } else if (v == SNOWBALL_BEEP_C || v == SNOWBALL_BEEP_B || v == SNOWBALL_BEEP_A) {
-            sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
-        }
-        break;
-
-    case SNOWBALL_ROLLING:
-        if (m_countdown_timer > 0) {
+        case SNOWBALL_COUNT_IN:
             m_countdown_timer -= 1;
-            if (m_countdown_timer == 0)
-                free_gfx_slots_by_id(MG_BANNER_START);
-        }
-
-        slot = g_active_player_slot;
-        held = g_touch_info[slot].held;
-        touched = 0;
-        if (held != 0)
-            touched = (g_touch_info[slot].edge != 0);
-        if (touched != 0) {
-            int vb = g_touch_info[slot].y;
-            int va = g_touch_info[slot].x;
-            m_touch.x = va;
-            m_touch.y = vb;
-        } else if (held != 0) {
-            int tx = g_touch_info[slot].x;
-            steer.x = ((tx - m_touch.x) << 12) / SNOWBALL_STEER_DIV;
-            int ty = g_touch_info[slot].y;
-            steer.y = ((ty - m_touch.y) << 12) / SNOWBALL_STEER_DIV;
-            m_touch.x = tx;
-            m_touch.y = ty;
-            if (steer.Len() >= FX32_CONST(0.25)) {
-                steer.x = 0;
-                steer.y = 0;
+            v = m_countdown_timer;
+            if (v == SNOWBALL_SEC(1)) {
+                m_state = SNOWBALL_ROLLING;
+                mg_show_banner(
+                        MG_BANNER_START, SNOWBALL_CENTER_X, SNOWBALL_CENTER_Y, 0, -1, MG_BANNER_STYLE_AUTO
+                );
+                sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_0);
+            } else if (v == SNOWBALL_BEEP_C || v == SNOWBALL_BEEP_B || v == SNOWBALL_BEEP_A) {
+                sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
             }
-            heading = cstd::atan2(m_vel.y, m_vel.x);
-            steer.rotate(-heading);
-            steer.y = steer.y << 2;
-            steer.rotate(heading);
-            if (m_vel.y >= 0) {
-                if (steer.y > 0)
-                    steer.y = 0;
-            }
-            if (steer.y > 0) {
-                if (steer.y >= -m_vel.y) {
-                    m_vel.y = 0;
-                    steer.y = 0;
-                }
-            }
-            m_vel.x += steer.x;
-            m_vel.y += steer.y;
-        }
-
-        if (m_vel.x != 0 || m_vel.y != 0) {
-            if (m_vel.Len() >= FX32_CONST(8) && m_vel.normalize() != 0)
-                m_vel.Scale(FX32_CONST(8));
-        }
-        update_snowball();
-
-        m_pos.x += m_vel.x;
-        m_pos.y += m_vel.y;
-
-        if (m_pos.y >= m_prev_pos.y) {
-            m_uphill_debt += m_pos.y - m_prev_pos.y;
-        } else if (m_uphill_debt > 0) {
-            m_uphill_debt += m_pos.y - m_prev_pos.y;
-            if (m_uphill_debt < 0) {
-                m_ball_size += (-m_uphill_debt) / SNOWBALL_GROW_DIV;
-                m_uphill_debt = 0;
-            }
-        } else {
-            m_ball_size += (m_prev_pos.y - m_pos.y) / SNOWBALL_GROW_DIV;
-        }
-
-        if (m_ball_size >= SNOWBALL_SIZE_MAX)
-            m_ball_size = SNOWBALL_SIZE_MAX;
-        moved.set_diff(&m_pos, &m_sound_pos);
-        gate = moved.Len() >= FX32_CONST(48);
-        if (gate != 0) {
-            m_sound_pos = m_pos;
-            if (m_ball_size < SNOWBALL_SIZE_SMALL)
-                play_bank2_at_screen_x(NCS_SE_MGM_SB_SMALL, m_pos.x);
-            else if (m_ball_size < SNOWBALL_SIZE_MEDIUM)
-                play_bank2_at_screen_x(NCS_SE_MGM_SB_MEDIUM, m_pos.x);
-            else
-                play_bank2_at_screen_x(NCS_SE_MGM_SB_LARGE, m_pos.x);
-        }
-
-        m_scroll.y = m_pos.y - FX32_CONST(400);
-        if (m_scroll.y > scrollStart)
-            m_scroll.y = scrollStart;
-        if (m_scroll.y < 0)
-            m_scroll.y = 0;
-        if (m_scroll.y >= scroll_max)
-            m_scroll.y = scroll_max;
-
-        if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
-            v = m_vel.Len();
-            q = v * SNOWBALL_ROLL_RATE / m_ball_size;
-            m_roll_angle += (u16)q;
-            m = cstd::atan2(m_vel.x, m_vel.y);
-            approach_linear(m_heading_angle, m, (m_vel.Len() / 16));
-        }
-
-        if (m_all_water == 1 || m_time_left <= 0) {
-            m_melt_started = 1;
-            m_state = SNOWBALL_MELT;
             break;
-        }
-        m_time_left -= 1;
-        m_score += 1;
-        t = m_time_left;
-        if (t % SNOWBALL_SEC(1) == 0) {
-            sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
-        } else {
-            if (t < SNOWBALL_TIMER_SHOWN && t % (SNOWBALL_SEC(1) / 2) == 0)
-                sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
-            else if (t < SNOWBALL_QUICK_TICK_TIME && t % (SNOWBALL_SEC(1) / 4) == 0)
-                sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
-        }
-        if (m_pos.y - m_ball_size < (m_goal_y << 12) + SNOWBALL_GOAL_MARGIN) {
-            mg_submit_score(m_score);
-            m_state = SNOWBALL_GOAL;
-            Sound::play_bank2_2_d(NCS_SE_MGH_SB_GOAL);
-        }
-        break;
 
-    case SNOWBALL_GOAL:
-        m_crash_timer += 1;
-        if (m_crash_timer >= SNOWBALL_SEC(1)) {
-            mg_set_next_banner(MG_BANNER_GOAL);
-            mg_set_shared_state(MG_STATE_FINISHED);
-            m_end_delay_timer = SNOWBALL_END_DELAY;
-            m_state = SNOWBALL_GOAL_END;
-        }
-
-    case SNOWBALL_GOAL_END:
-        m_prompt_enabled = 0;
-        if (m_end_delay_timer > 0)
-            m_end_delay_timer -= 1;
-        slot = g_active_player_slot;
-        held = g_touch_info[slot].held;
-        touched = 0;
-        if (held != 0)
-            touched = (g_touch_info[slot].edge != 0);
-        if (touched != 0)
-            m_end_delay_timer = 0;
-        update_snowball();
-
-        if (m_vel.x != 0 || m_vel.y != 0) {
-            speed = m_vel.Len();
-            if (m_pos.y < FX32_CONST(192))
-                speed -= SNOWBALL_BRAKE;
-            if (speed < 0) {
-                m_vel.x = 0;
-                m_vel.y = 0;
-            } else if (m_vel.normalize() != 0) {
-                m_vel.Scale(speed);
+        case SNOWBALL_ROLLING:
+            if (m_countdown_timer > 0) {
+                m_countdown_timer -= 1;
+                if (m_countdown_timer == 0)
+                    free_gfx_slots_by_id(MG_BANNER_START);
             }
-        }
 
-        m_pos.x += m_vel.x;
-        m_pos.y += m_vel.y;
-        if (m_pos.y < FX32_CONST(232))
-            m_screens_swapped = 0;
-        else
-            m_screens_swapped = 1;
+            slot = g_active_player_slot;
+            held = g_touch_info[slot].held;
+            touched = 0;
+            if (held != 0)
+                touched = (g_touch_info[slot].edge != 0);
+            if (touched != 0) {
+                int vb = g_touch_info[slot].y;
+                int va = g_touch_info[slot].x;
+                m_touch.x = va;
+                m_touch.y = vb;
+            } else if (held != 0) {
+                int tx = g_touch_info[slot].x;
+                steer.x = ((tx - m_touch.x) << 12) / SNOWBALL_STEER_DIV;
+                int ty = g_touch_info[slot].y;
+                steer.y = ((ty - m_touch.y) << 12) / SNOWBALL_STEER_DIV;
+                m_touch.x = tx;
+                m_touch.y = ty;
+                if (steer.Len() >= FX32_CONST(0.25)) {
+                    steer.x = 0;
+                    steer.y = 0;
+                }
+                heading = cstd::atan2(m_vel.y, m_vel.x);
+                steer.rotate(-heading);
+                steer.y = steer.y << 2;
+                steer.rotate(heading);
+                if (m_vel.y >= 0) {
+                    if (steer.y > 0)
+                        steer.y = 0;
+                }
+                if (steer.y > 0) {
+                    if (steer.y >= -m_vel.y) {
+                        m_vel.y = 0;
+                        steer.y = 0;
+                    }
+                }
+                m_vel.x += steer.x;
+                m_vel.y += steer.y;
+            }
 
-        if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
-            v = m_vel.Len();
-            q = v * SNOWBALL_ROLL_RATE / m_ball_size;
-            m_roll_angle += (u16)q;
-            m_heading_angle = cstd::atan2(m_vel.x, m_vel.y);
-        }
-
-        m_scroll.y = m_pos.y - FX32_CONST(400);
-        if (m_scroll.y > scrollStart)
-            m_scroll.y = scrollStart;
-        if (m_scroll.y < 0)
-            m_scroll.y = 0;
-        if (m_scroll.y >= scroll_max)
-            m_scroll.y = scroll_max;
-        break;
-
-    case SNOWBALL_MELT:
-        if (m_crash_timer < SNOWBALL_SEC(1)) {
             if (m_vel.x != 0 || m_vel.y != 0) {
-                speed = m_vel.Len() + FX32_CONST(0.0625);
-                if (speed >= FX32_CONST(8))
-                    speed = FX32_CONST(8);
-                if (m_vel.normalize() != 0)
-                    m_vel.Scale(speed);
+                if (m_vel.Len() >= FX32_CONST(8) && m_vel.normalize() != 0)
+                    m_vel.Scale(FX32_CONST(8));
             }
+            update_snowball();
+
+            m_pos.x += m_vel.x;
+            m_pos.y += m_vel.y;
+
+            if (m_pos.y >= m_prev_pos.y) {
+                m_uphill_debt += m_pos.y - m_prev_pos.y;
+            } else if (m_uphill_debt > 0) {
+                m_uphill_debt += m_pos.y - m_prev_pos.y;
+                if (m_uphill_debt < 0) {
+                    m_ball_size += (-m_uphill_debt) / SNOWBALL_GROW_DIV;
+                    m_uphill_debt = 0;
+                }
+            } else {
+                m_ball_size += (m_prev_pos.y - m_pos.y) / SNOWBALL_GROW_DIV;
+            }
+
+            if (m_ball_size >= SNOWBALL_SIZE_MAX)
+                m_ball_size = SNOWBALL_SIZE_MAX;
+            moved.set_diff(&m_pos, &m_sound_pos);
+            gate = moved.Len() >= FX32_CONST(48);
+            if (gate != 0) {
+                m_sound_pos = m_pos;
+                if (m_ball_size < SNOWBALL_SIZE_SMALL)
+                    play_bank2_at_screen_x(NCS_SE_MGM_SB_SMALL, m_pos.x);
+                else if (m_ball_size < SNOWBALL_SIZE_MEDIUM)
+                    play_bank2_at_screen_x(NCS_SE_MGM_SB_MEDIUM, m_pos.x);
+                else
+                    play_bank2_at_screen_x(NCS_SE_MGM_SB_LARGE, m_pos.x);
+            }
+
+            m_scroll.y = m_pos.y - FX32_CONST(400);
+            if (m_scroll.y > scrollStart)
+                m_scroll.y = scrollStart;
+            if (m_scroll.y < 0)
+                m_scroll.y = 0;
+            if (m_scroll.y >= scroll_max)
+                m_scroll.y = scroll_max;
+
+            if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
+                v = m_vel.Len();
+                q = v * SNOWBALL_ROLL_RATE / m_ball_size;
+                m_roll_angle += (u16)q;
+                m = cstd::atan2(m_vel.x, m_vel.y);
+                approach_linear(m_heading_angle, m, (m_vel.Len() / 16));
+            }
+
+            if (m_all_water == 1 || m_time_left <= 0) {
+                m_melt_started = 1;
+                m_state = SNOWBALL_MELT;
+                break;
+            }
+            m_time_left -= 1;
+            m_score += 1;
+            t = m_time_left;
+            if (t % SNOWBALL_SEC(1) == 0) {
+                sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
+            } else {
+                if (t < SNOWBALL_TIMER_SHOWN && t % (SNOWBALL_SEC(1) / 2) == 0)
+                    sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
+                else if (t < SNOWBALL_QUICK_TICK_TIME && t % (SNOWBALL_SEC(1) / 4) == 0)
+                    sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
+            }
+            if (m_pos.y - m_ball_size < (m_goal_y << 12) + SNOWBALL_GOAL_MARGIN) {
+                mg_submit_score(m_score);
+                m_state = SNOWBALL_GOAL;
+                Sound::play_bank2_2_d(NCS_SE_MGH_SB_GOAL);
+            }
+            break;
+
+        case SNOWBALL_GOAL:
             m_crash_timer += 1;
-        } else if (m_crash_timer == SNOWBALL_SEC(1)) {
-            if (m_ball_size > 0) {
-                m_ball_size -= SNOWBALL_MELT_STEP;
-                if (m_ball_size <= 0) {
-                    int t1, t0;
-                    m_ball_size = 0;
-                    t1 = m_scroll.y - m_pos.y + FX32_CONST(272);
-                    t0 = m_pos.x - FX32_CONST(128);
-                    part.x = t0;
-                    part.y = t1;
-                    part.z = FX32_CONST(32);
-                    id1 =
-                        Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_A, part.x << 3, part.y << 3, part.z << 3, 0, 0);
-                    id2 =
-                        Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_B, part.x << 3, part.y << 3, part.z << 3, 0, 0);
-                    p = Particle::System::from_unique_id(id1);
-                    if (p != 0) {
-                        ((int *)p)[SNOWBALL_PTCL_WORD44_OFF / 4] = SNOWBALL_MELT_WORD44;
-                        p->callbackParam = SNOWBALL_MELT_A_PARAM;
-                        p->callbackVelocity = SNOWBALL_MELT_A_VEL;
-                        p->callbackScale = SNOWBALL_MELT_A_SCALE;
-                    }
-                    p = Particle::System::from_unique_id(id2);
-                    if (p != 0) {
-                        p->callbackParam = SNOWBALL_MELT_B_PARAM;
-                        p->callbackScale = SNOWBALL_MELT_B_SCALE;
-                    }
-                    play_bank2_at_screen_x(NCS_SE_MGM_SB_OVER, m_pos.x);
-                    m_crash_timer += 1;
+            if (m_crash_timer >= SNOWBALL_SEC(1)) {
+                mg_set_next_banner(MG_BANNER_GOAL);
+                mg_set_shared_state(MG_STATE_FINISHED);
+                m_end_delay_timer = SNOWBALL_END_DELAY;
+                m_state = SNOWBALL_GOAL_END;
+            }
+
+        case SNOWBALL_GOAL_END:
+            m_prompt_enabled = 0;
+            if (m_end_delay_timer > 0)
+                m_end_delay_timer -= 1;
+            slot = g_active_player_slot;
+            held = g_touch_info[slot].held;
+            touched = 0;
+            if (held != 0)
+                touched = (g_touch_info[slot].edge != 0);
+            if (touched != 0)
+                m_end_delay_timer = 0;
+            update_snowball();
+
+            if (m_vel.x != 0 || m_vel.y != 0) {
+                speed = m_vel.Len();
+                if (m_pos.y < FX32_CONST(192))
+                    speed -= SNOWBALL_BRAKE;
+                if (speed < 0) {
+                    m_vel.x = 0;
+                    m_vel.y = 0;
+                } else if (m_vel.normalize() != 0) {
+                    m_vel.Scale(speed);
                 }
             }
-        } else {
-            m_crash_timer += 1;
-            if (m_crash_timer >= SNOWBALL_SEC(1) + SNOWBALL_SEC(1) / 2) {
-                mg_set_next_banner(MG_BANNER_TIME_OVER);
-                mg_set_shared_state(MG_STATE_RETRY_PROMPT);
-                m_state = SNOWBALL_OVER;
+
+            m_pos.x += m_vel.x;
+            m_pos.y += m_vel.y;
+            if (m_pos.y < FX32_CONST(232))
+                m_screens_swapped = 0;
+            else
+                m_screens_swapped = 1;
+
+            if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
+                v = m_vel.Len();
+                q = v * SNOWBALL_ROLL_RATE / m_ball_size;
+                m_roll_angle += (u16)q;
+                m_heading_angle = cstd::atan2(m_vel.x, m_vel.y);
             }
-        }
 
-        if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
-            v = m_vel.Len();
-            q = v * SNOWBALL_ROLL_RATE / m_ball_size;
-            m_roll_angle += (u16)q;
-            m_heading_angle = cstd::atan2(m_vel.x, m_vel.y);
-        }
-        break;
+            m_scroll.y = m_pos.y - FX32_CONST(400);
+            if (m_scroll.y > scrollStart)
+                m_scroll.y = scrollStart;
+            if (m_scroll.y < 0)
+                m_scroll.y = 0;
+            if (m_scroll.y >= scroll_max)
+                m_scroll.y = scroll_max;
+            break;
 
-    case SNOWBALL_OVER:
-        m_prompt_enabled = 0;
-        break;
+        case SNOWBALL_MELT:
+            if (m_crash_timer < SNOWBALL_SEC(1)) {
+                if (m_vel.x != 0 || m_vel.y != 0) {
+                    speed = m_vel.Len() + FX32_CONST(0.0625);
+                    if (speed >= FX32_CONST(8))
+                        speed = FX32_CONST(8);
+                    if (m_vel.normalize() != 0)
+                        m_vel.Scale(speed);
+                }
+                m_crash_timer += 1;
+            } else if (m_crash_timer == SNOWBALL_SEC(1)) {
+                if (m_ball_size > 0) {
+                    m_ball_size -= SNOWBALL_MELT_STEP;
+                    if (m_ball_size <= 0) {
+                        int t1, t0;
+                        m_ball_size = 0;
+                        t1 = m_scroll.y - m_pos.y + FX32_CONST(272);
+                        t0 = m_pos.x - FX32_CONST(128);
+                        part.x = t0;
+                        part.y = t1;
+                        part.z = FX32_CONST(32);
+                        id1 = Particle::System::New(
+                                0, PTCL_MG_SNOWBALL_HIT_A, part.x << 3, part.y << 3, part.z << 3, 0, 0
+                        );
+                        id2 = Particle::System::New(
+                                0, PTCL_MG_SNOWBALL_HIT_B, part.x << 3, part.y << 3, part.z << 3, 0, 0
+                        );
+                        p = Particle::System::from_unique_id(id1);
+                        if (p != 0) {
+                            ((int*)p)[SNOWBALL_PTCL_WORD44_OFF / 4] = SNOWBALL_MELT_WORD44;
+                            p->callbackParam = SNOWBALL_MELT_A_PARAM;
+                            p->callbackVelocity = SNOWBALL_MELT_A_VEL;
+                            p->callbackScale = SNOWBALL_MELT_A_SCALE;
+                        }
+                        p = Particle::System::from_unique_id(id2);
+                        if (p != 0) {
+                            p->callbackParam = SNOWBALL_MELT_B_PARAM;
+                            p->callbackScale = SNOWBALL_MELT_B_SCALE;
+                        }
+                        play_bank2_at_screen_x(NCS_SE_MGM_SB_OVER, m_pos.x);
+                        m_crash_timer += 1;
+                    }
+                }
+            } else {
+                m_crash_timer += 1;
+                if (m_crash_timer >= SNOWBALL_SEC(1) + SNOWBALL_SEC(1) / 2) {
+                    mg_set_next_banner(MG_BANNER_TIME_OVER);
+                    mg_set_shared_state(MG_STATE_RETRY_PROMPT);
+                    m_state = SNOWBALL_OVER;
+                }
+            }
+
+            if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
+                v = m_vel.Len();
+                q = v * SNOWBALL_ROLL_RATE / m_ball_size;
+                m_roll_angle += (u16)q;
+                m_heading_angle = cstd::atan2(m_vel.x, m_vel.y);
+            }
+            break;
+
+        case SNOWBALL_OVER:
+            m_prompt_enabled = 0;
+            break;
     }
 
     bit_update_all();
@@ -1739,7 +1818,8 @@ s32 dScMgSnowball_c::Behavior() {
     return 1;
 }
 
-int dScMgSnowball_c::on_graph_callback2() {
+int dScMgSnowball_c::on_graph_callback2()
+{
     if (m_menu_open == 0) {
         if (m_screens_swapped == 0) {
             GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
@@ -1766,20 +1846,24 @@ int dScMgSnowball_c::on_graph_callback2() {
     return dScMgBase_c::on_graph_callback2() != 0;
 }
 
-int dScMgSnowball_c::on_graph_callback3() {
+int dScMgSnowball_c::on_graph_callback3()
+{
     return dScMgBase_c::on_graph_callback3() != 0;
 }
 
-int dScMgSnowball_c::on_graph_callback0() {
+int dScMgSnowball_c::on_graph_callback0()
+{
     return dScMgBase_c::on_graph_callback0() != 0;
 }
 
-s32 dScMgSnowball_c::cleanup_resources() {
+s32 dScMgSnowball_c::cleanup_resources()
+{
     ov004_deallocate(m_ball_bmd);
     return 1;
 }
 
-void dScMgSnowball_c::start_round(int i) {
+void dScMgSnowball_c::start_round(int i)
+{
     mg_submit_score(0);
     reset_scene();
     if (i != MG_STATE_FINISHED)
@@ -1788,39 +1872,48 @@ void dScMgSnowball_c::start_round(int i) {
     redraw_course();
 }
 
-s32 dScMgSnowball_c::init_resources() {
-    void *buf;
+s32 dScMgSnowball_c::init_resources()
+{
+    void* buf;
 
     g_frame_step = 1;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     m_screens_swapped = 1;
 
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x14000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x14000
+    );
     G2_BG2Mosaic(false);
     G2_SetBG2Offset(0, 0);
     G2_SetBG2Priority(SNOWBALL_BG2_PRIORITY);
 
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                          GX_BG_CHARBASE_0x14000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x14000
+    );
     G2S_BG2Mosaic(false);
     G2S_SetBG2Offset(0, 0);
     G2S_SetBG2Priority(SNOWBALL_BG2_PRIORITY);
 
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
-                         GX_BG_CHARBASE_0x14000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000, GX_BG_CHARBASE_0x14000
+    );
     G2_BG3Mosaic(false);
     G2_SetBG3Offset(0, 0);
     G2_SetBG3Priority(SNOWBALL_BG3_PRIORITY);
 
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
-                          GX_BG_CHARBASE_0x14000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000, GX_BG_CHARBASE_0x14000
+    );
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(SNOWBALL_BG3_PRIORITY);
 
-    load_compressed_file_at(ASSET_D_2D_MG_BG_YUKIDAMA_NCG_BIN, (u8 *)G2_GetBG2CharPtr() + SNOWBALL_CHAR_OFFSET);
-    load_compressed_file_at(ASSET_D_2D_MG_BG_YUKIDAMA_NCG_BIN, (u8 *)G2S_GetBG2CharPtr() + SNOWBALL_CHAR_OFFSET);
+    load_compressed_file_at(
+            ASSET_D_2D_MG_BG_YUKIDAMA_NCG_BIN, (u8*)G2_GetBG2CharPtr() + SNOWBALL_CHAR_OFFSET
+    );
+    load_compressed_file_at(
+            ASSET_D_2D_MG_BG_YUKIDAMA_NCG_BIN, (u8*)G2S_GetBG2CharPtr() + SNOWBALL_CHAR_OFFSET
+    );
     load_compressed_file_at(ASSET_D_2D_MG_BG_YUKA_NSC_BIN, G2_GetBG3ScrPtr());
     load_compressed_file_at(ASSET_D_2D_MG_BG_YUKA_NSC_BIN, G2S_GetBG3ScrPtr());
 
@@ -1849,7 +1942,7 @@ s32 dScMgSnowball_c::init_resources() {
     G3X_AlphaBlend(true);
     initialise_vram_globals();
 
-    m_ball_bmd = (BMDFile *)ov004_load_file_by_path(&s_snowball_snowman_head_bmd_path);
+    m_ball_bmd = (BMDFile*)ov004_load_file_by_path(&s_snowball_snowman_head_bmd_path);
     dExtSimpleModel_c::update_file_offsets(*m_ball_bmd);
 
     if (!m_model.set_file(m_ball_bmd, 1, -1))
@@ -1864,9 +1957,12 @@ s32 dScMgSnowball_c::init_resources() {
     return 1;
 }
 
-dScMgSnowball_c::dScMgSnowball_c() : m_ball_bmd(0) {}
+dScMgSnowball_c::dScMgSnowball_c()
+    : m_ball_bmd(0)
+{ }
 
-void dScMgSnowball_c::bit_draw_all() {
+void dScMgSnowball_c::bit_draw_all()
+{
     int i;
     for (i = 0; i < BIT_NUM; i++) {
         if (m_bits[i].visible != 0) {
@@ -1878,7 +1974,8 @@ void dScMgSnowball_c::bit_draw_all() {
     }
 }
 
-void dScMgSnowball_c::bit_state_fall_slow_down(int idx) {
+void dScMgSnowball_c::bit_state_fall_slow_down(int idx)
+{
     if (m_bits[idx].fall_timer != 0) {
         m_bits[idx].fall_timer--;
         if ((s16)m_bits[idx].fall_timer < 0)
@@ -1894,7 +1991,8 @@ void dScMgSnowball_c::bit_state_fall_slow_down(int idx) {
     m_bits[idx].fall_state = BIT_FALL_START;
 }
 
-void dScMgSnowball_c::bit_state_fall_speed_up(int idx) {
+void dScMgSnowball_c::bit_state_fall_speed_up(int idx)
+{
     if (m_bits[idx].fall_speed > m_bits[idx].vy) {
         m_bits[idx].vy += SNOWBALL_BIT_FALL_STEP;
         if (m_bits[idx].fall_speed > m_bits[idx].vy)
@@ -1910,14 +2008,16 @@ void dScMgSnowball_c::bit_state_fall_speed_up(int idx) {
     m_bits[idx].fall_timer = (u8)(mg_random(SNOWBALL_BIT_TIME_SPREAD) + SNOWBALL_BIT_TIME_BASE);
 }
 
-void dScMgSnowball_c::bit_state_fall_start(int i) {
+void dScMgSnowball_c::bit_state_fall_start(int i)
+{
     m_bits[i].vy = 0;
     m_bits[i].fall_speed = (mg_random(SNOWBALL_BIT_FALL_SPREAD) << 4) + SNOWBALL_BIT_FALL_BASE;
     m_bits[i].fall_state = BIT_FALL_SPEED_UP;
     m_bits[i].fall_timer = (u8)(mg_random(SNOWBALL_BIT_TIME_SPREAD) + SNOWBALL_BIT_TIME_BASE);
 }
 
-void dScMgSnowball_c::bit_a_state_drift_stop(int idx) {
+void dScMgSnowball_c::bit_a_state_drift_stop(int idx)
+{
     m_bits[idx].x += m_bits[idx].vx;
     m_bits[idx].y += m_bits[idx].vy;
     if (m_bits[idx].hold_timer != 0) {
@@ -1941,7 +2041,8 @@ void dScMgSnowball_c::bit_a_state_drift_stop(int idx) {
     m_bits[idx].drift_state = BIT_DRIFT_PAUSE;
 }
 
-void dScMgSnowball_c::bit_a_state_drift_left(int i) {
+void dScMgSnowball_c::bit_a_state_drift_left(int i)
+{
     m_bits[i].x += m_bits[i].vx;
     m_bits[i].y += m_bits[i].vy;
     if (m_bits[i].hold_timer != 0) {
@@ -1965,7 +2066,8 @@ void dScMgSnowball_c::bit_a_state_drift_left(int i) {
     m_bits[i].drift_timer = (u8)(mg_random(SNOWBALL_BIT_TIME_SPREAD) + SNOWBALL_BIT_TIME_BASE);
 }
 
-void dScMgSnowball_c::bit_a_state_drift_right(int index) {
+void dScMgSnowball_c::bit_a_state_drift_right(int index)
+{
     m_bits[index].x += m_bits[index].vx;
     m_bits[index].y += m_bits[index].vy;
     if (m_bits[index].hold_timer != 0) {
@@ -1989,7 +2091,8 @@ void dScMgSnowball_c::bit_a_state_drift_right(int index) {
     m_bits[index].drift_timer = (u8)(mg_random(SNOWBALL_BIT_TIME_SPREAD) + SNOWBALL_BIT_TIME_BASE);
 }
 
-void dScMgSnowball_c::bit_a_state_pause(int i) {
+void dScMgSnowball_c::bit_a_state_pause(int i)
+{
     if (m_bits[i].hold_timer != 0) {
         m_bits[i].hold_timer--;
         if ((s16)m_bits[i].hold_timer < 0)
@@ -2008,12 +2111,14 @@ struct SnowballBitStateEntry {
 };
 extern SnowballBitStateEntry s_snowball_bit_a_state_table[];
 extern SnowballBitStateEntry s_snowball_bit_state_table[];
-void dScMgSnowball_c::bit_run_kind_a(int i) {
+void dScMgSnowball_c::bit_run_kind_a(int i)
+{
     (this->*s_snowball_bit_a_state_table[m_bits[i].drift_state].pmf)(i);
     (this->*s_snowball_bit_state_table[m_bits[i].fall_state].pmf)(i);
 }
 
-void dScMgSnowball_c::bit_b_state_drift_stop(int i) {
+void dScMgSnowball_c::bit_b_state_drift_stop(int i)
+{
     m_bits[i].x += m_bits[i].vx;
     m_bits[i].y += m_bits[i].vy;
     if (m_bits[i].vx > 0) {
@@ -2029,7 +2134,8 @@ void dScMgSnowball_c::bit_b_state_drift_stop(int i) {
     }
 }
 
-void dScMgSnowball_c::bit_b_state_drift_left(int idx) {
+void dScMgSnowball_c::bit_b_state_drift_left(int idx)
+{
     m_bits[idx].x += m_bits[idx].vx;
     m_bits[idx].y += m_bits[idx].vy;
     if (m_bits[idx].hold_timer != 0) {
@@ -2052,7 +2158,8 @@ void dScMgSnowball_c::bit_b_state_drift_left(int idx) {
     m_bits[idx].drift_state = BIT_DRIFT_STOP;
 }
 
-void dScMgSnowball_c::bit_b_state_drift_right(int index) {
+void dScMgSnowball_c::bit_b_state_drift_right(int index)
+{
     m_bits[index].x += m_bits[index].vx;
     m_bits[index].y += m_bits[index].vy;
     if (m_bits[index].hold_timer != 0) {
@@ -2075,7 +2182,8 @@ void dScMgSnowball_c::bit_b_state_drift_right(int index) {
     m_bits[index].drift_state = BIT_DRIFT_STOP;
 }
 
-void dScMgSnowball_c::bit_b_state_pause(int idx) {
+void dScMgSnowball_c::bit_b_state_pause(int idx)
+{
     if (m_bits[idx].hold_timer != 0) {
         m_bits[idx].hold_timer--;
         if ((s16)m_bits[idx].hold_timer < 0)
@@ -2092,11 +2200,13 @@ void dScMgSnowball_c::bit_b_state_pause(int idx) {
 typedef void (dScMgSnowball_c::*snowball_bit_b_state_pmf)(int);
 extern "C" snowball_bit_b_state_pmf s_snowball_bit_b_state_table[];
 
-void dScMgSnowball_c::bit_run_kind_b(int idx) {
+void dScMgSnowball_c::bit_run_kind_b(int idx)
+{
     (this->*s_snowball_bit_b_state_table[m_bits[idx].drift_state])(idx);
 }
 
-void dScMgSnowball_c::bit_pick_kind(int idx) {
+void dScMgSnowball_c::bit_pick_kind(int idx)
+{
     unsigned int v = mg_random(SNOWBALL_BIT_KIND_ROLL);
     int b = 0;
     if (v == SNOWBALL_BIT_KIND_B_ROLL)
@@ -2109,7 +2219,8 @@ typedef void (dScMgSnowball_c::*snowball_bit_kind_pmf)(int);
 
 extern "C" snowball_bit_kind_pmf s_snowball_bit_kind_table[];
 
-void dScMgSnowball_c::bit_update_all() {
+void dScMgSnowball_c::bit_update_all()
+{
     int i;
     for (i = 0; i < BIT_NUM; i++) {
         if (m_bits[i].active != 0) {
@@ -2125,7 +2236,8 @@ void dScMgSnowball_c::bit_update_all() {
     }
 }
 
-void dScMgSnowball_c::bit_init_all() {
+void dScMgSnowball_c::bit_init_all()
+{
     int i;
     int j;
     unsigned int r;
@@ -2160,7 +2272,8 @@ void dScMgSnowball_c::bit_init_all() {
         m_bits[j].drift_state = BIT_DRIFT_PAUSE;
         m_bits[j].sprite_a = mg_random(SNOWBALL_BIT_NUM_SPRITES);
         r = random_int_internal(&g_minigame_rng.value);
-        v = m_bits[j].sprite_a + ((((r >> 16) & SNOWBALL_RAND_MASK) * SNOWBALL_BIT_SPRITE_B_SPREAD) >> 15) + 1;
+        v = m_bits[j].sprite_a + ((((r >> 16) & SNOWBALL_RAND_MASK) * SNOWBALL_BIT_SPRITE_B_SPREAD) >> 15)
+                + 1;
         v = v & SNOWBALL_BYTE_MASK;
         if (v >= SNOWBALL_BIT_NUM_SPRITES)
             v = (v - SNOWBALL_BIT_NUM_SPRITES) & SNOWBALL_BYTE_MASK;
@@ -2169,7 +2282,7 @@ void dScMgSnowball_c::bit_init_all() {
     }
 }
 
-dScMgSnowball_c *d_sc_mg_snowball_c_class_init(void);
+dScMgSnowball_c* d_sc_mg_snowball_c_class_init(void);
 BaseSpawnInfo<dScMgSnowball_c> g_profile_mg_snowball = {
     d_sc_mg_snowball_c_class_init,
     0x179,
@@ -2188,17 +2301,18 @@ extern "C" snowball_bit_b_state_pmf s_snowball_bit_b_state_table[4] = {
     &dScMgSnowball_c::bit_b_state_drift_stop,
 };
 SnowballBitStateEntry s_snowball_bit_a_state_table[6] = {
-    {&dScMgSnowball_c::bit_a_state_pause},
-    {&dScMgSnowball_c::bit_a_state_drift_right},
-    {&dScMgSnowball_c::bit_a_state_drift_left},
-    {&dScMgSnowball_c::bit_a_state_drift_stop},
+    { &dScMgSnowball_c::bit_a_state_pause },
+    { &dScMgSnowball_c::bit_a_state_drift_right },
+    { &dScMgSnowball_c::bit_a_state_drift_left },
+    { &dScMgSnowball_c::bit_a_state_drift_stop },
 };
 SnowballBitStateEntry s_snowball_bit_state_table[3] = {
-    {&dScMgSnowball_c::bit_state_fall_start},
-    {&dScMgSnowball_c::bit_state_fall_speed_up},
-    {&dScMgSnowball_c::bit_state_fall_slow_down},
+    { &dScMgSnowball_c::bit_state_fall_start },
+    { &dScMgSnowball_c::bit_state_fall_speed_up },
+    { &dScMgSnowball_c::bit_state_fall_slow_down },
 };
 
-dScMgSnowball_c *d_sc_mg_snowball_c_class_init(void) {
+dScMgSnowball_c* d_sc_mg_snowball_c_class_init(void)
+{
     return new dScMgSnowball_c;
 }

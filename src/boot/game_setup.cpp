@@ -13,7 +13,8 @@
 
 #define GAME_HEAP_SIZE 0x3b000
 
-static inline int OS_EnableIrq(void) {
+static inline int OS_EnableIrq(void)
+{
     u16 prep = REG_IME;
     REG_IME = 1;
     return prep;
@@ -33,7 +34,7 @@ extern void init_touch_panel(void);
 
 extern void touch_boot_stub(void);
 extern void start_link(void);
-extern void init_save_card(int backup_type, unsigned char *magic);
+extern void init_save_card(int backup_type, unsigned char* magic);
 extern "C" {
 extern void init_file_system(void);
 }
@@ -50,14 +51,15 @@ extern void install_scene_overlay_hooks(void);
 
 char s_save_magic[12] = "ds mario";
 extern char ACTOR_SPAWN_TABLE[];
-extern void *g_actor_info_table;
+extern void* g_actor_info_table;
 struct S0209Ee90 {
     char pad[0x44];
     u32 f44;
 };
 extern struct S0209Ee90 g_debug_settings;
 
-void init_game(void) {
+void init_game(void)
+{
     int is_child = MB_IsMultiBootChild();
     OS_InitTick_Veneer();
     tick_get_microseconds();
@@ -75,7 +77,7 @@ void init_game(void) {
     touch_boot_stub();
     if (!is_child)
         start_link();
-    init_save_card(0xd01, (unsigned char *)s_save_magic);
+    init_save_card(0xd01, (unsigned char*)s_save_magic);
     if (!is_child)
         init_file_system();
     if (is_child)

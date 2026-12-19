@@ -31,20 +31,20 @@ extern void link_set_mode(int v);
 extern u8 g_soft_reset_disabled;
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
-extern void *s_connection_error_chars[];
-extern void *s_connection_error_screens[];
-extern void *s_connection_lost_screens[];
+extern void* s_connection_error_chars[];
+extern void* s_connection_error_screens[];
+extern void* s_connection_lost_screens[];
 extern u8 s_connection_error_palette;
 extern u8 g_session_active;
 extern int g_session_unused_flag;
 extern u8 g_link_started;
 extern u8 g_sound_initialized;
 extern u8 g_linked_player_count;
-extern struct OamAttr *g_link_icon_oam_table[];
+extern struct OamAttr* g_link_icon_oam_table[];
 extern void (*g_session_state_handlers[])(void);
 
 extern void disable3_d_engines(void);
-extern void decompress_lz16(const void *src, void *dst);
+extern void decompress_lz16(const void* src, void* dst);
 extern void set_bg1_offset(int a, int b);
 extern void set_sub_bg1_offset(int a, int b);
 extern void turn_screens_back_on(void);
@@ -63,9 +63,11 @@ extern s32 link_get_signal_level(void);
 extern void session_end_on_error(void);
 extern void session_draw_stub(void);
 
-int session_update(void) {
+int session_update(void)
+{
     void (*fn)(void);
-    if (g_session_state != SESSION_NONE && g_session_state < SESSION_SYNC_HOST_MASK && get_link_status(LINK_STATUS_ERRORS)) {
+    if (g_session_state != SESSION_NONE && g_session_state < SESSION_SYNC_HOST_MASK
+        && get_link_status(LINK_STATUS_ERRORS)) {
         if (get_link_status(LINK_STATUS_PLAYERS_CHANGED)) {
             g_session_disconnect_bits |= SESSION_DISCONNECT_COUNT_CHANGED;
         } else if (get_link_status(LINK_STATUS_FILE_READ_FAILED)) {
@@ -92,7 +94,8 @@ int session_update(void) {
     return 1;
 }
 
-void session_seat_posted_players(void) {
+void session_seat_posted_players(void)
+{
     int n = link_get_posted_player_count();
     int i;
     int j;
@@ -107,7 +110,8 @@ void session_seat_posted_players(void) {
     g_session_player_count = n;
 }
 
-void session_gather_present_players(void) {
+void session_gather_present_players(void)
+{
     int count;
     int i;
     signed char cnt;
@@ -143,9 +147,10 @@ void session_gather_present_players(void) {
     set_session_player_mask(mask);
 }
 
-void session_check_peers_present(void) {
+void session_check_peers_present(void)
+{
     int i;
-    unsigned char *p = g_session_slot_present + 1;
+    unsigned char* p = g_session_slot_present + 1;
     for (i = 1; i < SESSION_MAX_PLAYERS; i++) {
         if (*p != 0 && link_is_player_present(i) == 0) {
             g_session_disconnect_bits |= 1 << i;
@@ -155,7 +160,8 @@ void session_check_peers_present(void) {
     }
 }
 
-void session_sync_host_player_mask(void) {
+void session_sync_host_player_mask(void)
+{
     if (link_is_host() != 0) {
         u8 flags = 0;
         int j;
@@ -182,7 +188,8 @@ void session_sync_host_player_mask(void) {
     session_end_on_error();
 }
 
-void session_start(int arg) {
+void session_start(int arg)
+{
     int i;
     link_set_mode(arg);
     clear_link_errors();
@@ -201,26 +208,30 @@ void session_start(int arg) {
     g_soft_reset_disabled = 1;
 }
 
-void session_leave(void) {
+void session_leave(void)
+{
     link_set_mode(LINK_MODE_LOCAL);
     g_session_state = SESSION_NONE;
 }
 
-void link_release_download_play_wait_veneer(void) {
+void link_release_download_play_wait_veneer(void)
+{
     link_release_download_play_wait();
 }
 
-void session_stop(void) {
+void session_stop(void)
+{
     link_request_download_play_stop();
     g_session_state = SESSION_NONE;
     g_soft_reset_disabled = 0;
 }
 
-void session_rank_present_players(void) {
+void session_rank_present_players(void)
+{
     signed char acc;
     int i;
-    unsigned char *src;
-    signed char *dst;
+    unsigned char* src;
+    signed char* dst;
     if (g_session_state == SESSION_NONE)
         return;
     acc = 0;
@@ -244,9 +255,10 @@ void session_rank_present_players(void) {
     g_session_state = SESSION_WATCH_PEERS;
 }
 
-int session_get_slot_of_rank(int val) {
+int session_get_slot_of_rank(int val)
+{
     signed char i = 0;
-    signed char *p = g_session_slot_rank;
+    signed char* p = g_session_slot_rank;
     do {
         if (val == *p)
             return i;
@@ -256,7 +268,8 @@ int session_get_slot_of_rank(int val) {
     return -1;
 }
 
-void session_seat_local_players(int n) {
+void session_seat_local_players(int n)
+{
     int i;
     g_session_player_count = n;
     for (i = 0; i < n; i++) {
@@ -269,30 +282,35 @@ void session_seat_local_players(int n) {
     }
 }
 
-void session_arm_handshake(void) {
+void session_arm_handshake(void)
+{
     link_clear_handshake_latch();
     link_raise_handshake_flag();
 }
 
-int session_is_handshake_done(void) {
+int session_is_handshake_done(void)
+{
     return link_poll_handshake();
 }
 
-void session_draw_link_icon(void) {
+void session_draw_link_icon(void)
+{
     if (g_session_state != SESSION_NONE) {
-        struct OamAttr *oam = g_link_icon_oam_table[link_get_signal_level()];
+        struct OamAttr* oam = g_link_icon_oam_table[link_get_signal_level()];
         OAM::Render(false, oam, SESSION_ICON_X, SESSION_ICON_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
     session_draw_stub();
 }
 
-void session_draw_stub(void) {}
+void session_draw_stub(void)
+{ }
 }
 
 extern s32 get_language_index_vs(void);
 void show_connection_error_screen(void);
 
-extern "C" void session_end_on_error(void) {
+extern "C" void session_end_on_error(void)
+{
     g_session_state = SESSION_CONNECTION_ERROR;
     if (g_session_active == 0)
         return;
@@ -309,8 +327,9 @@ extern "C" void session_end_on_error(void) {
     run_link_error_loop();
 }
 
-void show_connection_error_screen(void) {
-    void *p;
+void show_connection_error_screen(void)
+{
+    void* p;
 
     g_main_screen_layers = 0;
     g_sub_screen_layers = 0;
@@ -334,14 +353,24 @@ void show_connection_error_screen(void) {
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
 
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                     GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x08000,
+            GX_BG_EXTPLTT_01
+    );
     G2_BG1Mosaic(0);
     GXS_SetGraphicsMode(GX_BGMODE_0);
 
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                      GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x08000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_BG1Mosaic(0);
 
     decompress_lz16(s_connection_error_chars[get_language_index_vs()], G2_GetBG1CharPtr());

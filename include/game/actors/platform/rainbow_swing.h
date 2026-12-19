@@ -8,9 +8,10 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjRcBuranko_c : dBgActor_c {
-    s16 m_swing_vel_z; 
+    s16 m_swing_vel_z;
 
-    virtual ~daObjRcBuranko_c() {}
+    virtual ~daObjRcBuranko_c()
+    { }
 
     int init_resources();
     int Behavior();

@@ -38,23 +38,23 @@ typedef struct Oam {
 } Oam;
 
 extern "C" {
-MgCamera *s_mg_cur_camera;
-void *s_d3_d_sub_obj_palette;
-MgCamera *s_mg_sub_camera;
-MgCamera *s_mg_main_camera;
-void *s_d3_d_language_file;
+MgCamera* s_mg_cur_camera;
+void* s_d3_d_sub_obj_palette;
+MgCamera* s_mg_sub_camera;
+MgCamera* s_mg_main_camera;
+void* s_d3_d_language_file;
 Oam s_d3_d_oam_shadow[128];
-extern const unsigned char s_d3_d_sound_pan_offsets[8] = {0x00, 0x40, 0x80, 0xc0,
-                                                     0xc0, 0x00, 0x00, 0x00};
+extern const unsigned char s_d3_d_sound_pan_offsets[8] = { 0x00, 0x40, 0x80, 0xc0, 0xc0, 0x00, 0x00, 0x00 };
 extern char s_mg_menu_screen_english[];
 extern char s_mg_menu_screen_spanish[];
 extern char s_mg_menu_screen_french[];
 extern char s_mg_menu_screen_german[];
 extern char s_mg_menu_screen_italian[];
-unsigned int s_d3_d_sub_screen_bg_by_language[5] = {
-    (unsigned int)s_mg_menu_screen_english, (unsigned int)s_mg_menu_screen_spanish,
-    (unsigned int)s_mg_menu_screen_french, (unsigned int)s_mg_menu_screen_german,
-    (unsigned int)s_mg_menu_screen_italian};
+unsigned int s_d3_d_sub_screen_bg_by_language[5] = { (unsigned int)s_mg_menu_screen_english,
+                                                     (unsigned int)s_mg_menu_screen_spanish,
+                                                     (unsigned int)s_mg_menu_screen_french,
+                                                     (unsigned int)s_mg_menu_screen_german,
+                                                     (unsigned int)s_mg_menu_screen_italian };
 unsigned int s_d3_d_common_ncg_by_language[5] = {
     194, 196, 191, 192, 193,
 };
@@ -66,20 +66,20 @@ extern unsigned char g_sub_screen_layers;
 extern unsigned char g_main_screen_layers;
 extern unsigned char g_oam_main_screen_only;
 extern unsigned char g_wipe_main_screen_only;
-extern dGraph_c::callback_c *g_graph_callback;
+extern dGraph_c::callback_c* g_graph_callback;
 extern int g_global_timer;
 extern int g_frame_step;
 extern dScMgBase_c::graphCallback_c s_mg_graph_callback;
 
-void *ov004_load_file(int id);
+void* ov004_load_file(int id);
 void mg_reset_overlays(void);
 void mg_reset_bg_offsets(void);
 void mg_disable_all_banks(void);
 int get_game_language(void);
-void  decompress_lz16(void *src, void *dst);
+void decompress_lz16(void* src, void* dst);
 
-u32 load_compressed_file_at(int fileID, void *target);
-void ov004_deallocate(void *x);
+u32 load_compressed_file_at(int fileID, void* target);
+void ov004_deallocate(void* x);
 }
 int screen_x_to_pan(int a);
 void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
@@ -89,12 +89,15 @@ void d3_d_clear_capture_table(void);
 void d3_d_draw_sprite_table(void);
 void d3_d_capture_to_sub(void);
 void d3_d_capture_to_main(void);
-void d3_d_release_sub_bg1(void *self);
+void d3_d_release_sub_bg1(void* self);
 int d3_d_pan_for_x(int a);
 
-namespace Particle { void render_all(); }
+namespace Particle {
+void render_all();
+}
 
-void d3_d_capture_to_main(void) {
+void d3_d_capture_to_main(void)
+{
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
@@ -103,13 +106,13 @@ void d3_d_capture_to_main(void) {
     g_sub_screen_layers &= ~DISPLAY_LAYER_OBJ;
     g_sub_screen_layers |= DISPLAY_LAYER_BG2;
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (g_sub_screen_layers << 8);
-    G2S_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU,
-                           GX_BG_BMPSCRBASE_0x08000);
+    G2S_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU, GX_BG_BMPSCRBASE_0x08000);
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(false);
 }
 
-void d3_d_capture_to_sub(void) {
+void d3_d_capture_to_sub(void)
+{
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_ResetBankForSubBG();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
@@ -121,7 +124,8 @@ void d3_d_capture_to_sub(void) {
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (g_sub_screen_layers << 8);
 }
 
-void d3_d_draw_sprite_table(void) {
+void d3_d_draw_sprite_table(void)
+{
     int entry;
     int x;
     int y;
@@ -136,7 +140,7 @@ void d3_d_draw_sprite_table(void) {
     sprite = 0;
     for (entry = 0; entry < D3D_OAM_ENTRIES; entry++) {
         s_d3_d_oam_shadow[entry].attr01 = 0;
-        *(u32 *)&s_d3_d_oam_shadow[(((long long)entry))].attr2 = 0;
+        *(u32*)&s_d3_d_oam_shadow[(((long long)entry))].attr2 = 0;
     }
 
     y = 0;
@@ -146,8 +150,9 @@ void d3_d_draw_sprite_table(void) {
         tile_x = 0;
         for (; x < D3D_SCREEN_W; x += D3D_CAPTURE_TILE_PX) {
             s_d3_d_oam_shadow[sprite].attr01 = ((y & 0xff) | D3D_CAPTURE_OAM_FLAGS) | ((x & 0x1ff) << 16);
-            s_d3_d_oam_shadow[sprite].attr2 =
-                (((int)(((long long)tile_x)) + ((int)(((long long)tile_y)) << 5)) | D3D_CAPTURE_OAM_ATTR2);
+            s_d3_d_oam_shadow[sprite].attr2
+                    = (((int)(((long long)tile_x)) + ((int)(((long long)tile_y)) << 5))
+                       | D3D_CAPTURE_OAM_ATTR2);
             tile_x += D3D_CAPTURE_TILE_STEP;
             sprite++;
         }
@@ -158,11 +163,13 @@ void d3_d_draw_sprite_table(void) {
     GXS_LoadOAM(s_d3_d_oam_shadow, 0, D3D_OAM_BYTES);
 }
 
-void d3_d_clear_capture_table(void) {
+void d3_d_clear_capture_table(void)
+{
     GXS_LoadOAM(s_d3_d_oam_shadow, 0, D3D_OAM_BYTES);
 }
 
-void d3_d_init_dual_screen(void) {
+void d3_d_init_dual_screen(void)
+{
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
@@ -170,17 +177,25 @@ void d3_d_init_dual_screen(void) {
     REG_DISPCNT_SUB &= ~0x300010;
 }
 
-void dScMgD3DBase_c::init_sub_screen_bg() {
+void dScMgD3DBase_c::init_sub_screen_bg()
+{
     m_saved_sub_obj_bank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
     load_compressed_file_at(s_d3_d_common_ncg_by_language[get_game_language()], G2S_GetOBJCharPtr());
-    decompress_lz16((void *)s_d3_d_sub_screen_bg_by_language[get_game_language()],
-                   (u8 *)G2S_GetOBJCharPtr() + D3D_SUB_OBJ_CHAR_OFFSET);
+    decompress_lz16(
+            (void*)s_d3_d_sub_screen_bg_by_language[get_game_language()],
+            (u8*)G2S_GetOBJCharPtr() + D3D_SUB_OBJ_CHAR_OFFSET
+    );
     GX_SetBankForSubOBJ(m_saved_sub_obj_bank);
     m_sub_bg_bank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x4000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_SetBG1Priority(0);
     G2S_BG1Mosaic(false);
     set_sub_bg1_offset(0, 0);
@@ -195,7 +210,7 @@ void dScMgD3DBase_c::init_sub_screen_bg() {
 
 void dScMgD3DBase_c::init_engines()
 {
-    void *file;
+    void* file;
 
     GXS_DispOn();
     g_main_screen_layers = DISPLAY_LAYER_OBJ;
@@ -213,7 +228,7 @@ void dScMgD3DBase_c::init_engines()
     GX_SetBankForBG(GX_VRAM_BG_128_B);
     file = ov004_load_file(s_d3_d_common_ncg_by_language[get_game_language()]);
     s_d3_d_language_file = file;
-    decompress_lz16(file, (u8 *)G2_GetOBJCharPtr() + D3D_MAIN_OBJ_CHAR_OFFSET);
+    decompress_lz16(file, (u8*)G2_GetOBJCharPtr() + D3D_MAIN_OBJ_CHAR_OFFSET);
     file = ov004_load_file(ASSET_D_2D_MG_COMMON_NCL_BIN);
     s_d3_d_sub_obj_palette = file;
     GX_LoadOBJPltt(file, D3D_OBJ_PLTT_BYTES, D3D_OBJ_PLTT_BYTES);
@@ -232,13 +247,15 @@ void dScMgD3DBase_c::init_engines()
     g_graph_callback = &s_mg_graph_callback;
 }
 
-void d3_d_release_sub_bg1(void *) {
+void d3_d_release_sub_bg1(void*)
+{
     g_oam_main_screen_only = 0;
 }
 
 bool dScMgD3DBase_c::before_init_resources()
 {
-    if (dScMgBase_c::before_init_resources() == 0) return 0;
+    if (dScMgBase_c::before_init_resources() == 0)
+        return 0;
     m_unused_tail_word = 0;
     return 1;
 }
@@ -251,7 +268,8 @@ void dScMgD3DBase_c::after_init_resources(unsigned int vf_success)
 
 int dScMgD3DBase_c::before_behavior()
 {
-    if (dScMgBase_c::before_behavior() == 0) return 0;
+    if (dScMgBase_c::before_behavior() == 0)
+        return 0;
     if (g_global_timer & 1)
         m_particle.Update();
     return 1;
@@ -297,14 +315,16 @@ void dScMgD3DBase_c::after_cleanup_resources(unsigned int vf_success)
 
 int dScMgD3DBase_c::on_graph_callback2()
 {
-    if (dScMgBase_c::on_graph_callback2() == 0) return 0;
+    if (dScMgBase_c::on_graph_callback2() == 0)
+        return 0;
     if (m_menu_open == 0) {
-        if (g3_d_swap_pending == 0) return 0;
+        if (g3_d_swap_pending == 0)
+            return 0;
         if (m_draw_sub_screen == 0)
             m_draw_sub_screen = 1;
         else
             m_draw_sub_screen = 0;
-        MgCamera *camera = &m_cameras[m_draw_sub_screen];
+        MgCamera* camera = &m_cameras[m_draw_sub_screen];
         s_mg_cur_camera = camera;
         camera_update_matrices(camera);
         if (m_draw_sub_screen == 1) {
@@ -330,22 +350,26 @@ int dScMgD3DBase_c::get_display_mode()
     return MG_DISPLAY_D3D;
 }
 
-void d3_d_play_se_at_x(int a, int b) {
+void d3_d_play_se_at_x(int a, int b)
+{
     play_bank2_at_screen_x(a, b + D3D_SOUND_X_BIAS);
 }
 
-void sound_play_bank1_panned(int a0, int a1, int a2) {
+void sound_play_bank1_panned(int a0, int a1, int a2)
+{
     a1 += s_d3_d_sound_pan_offsets[a0];
     int pan = d3_d_pan_for_x(a2);
-    play_sound_with_track_params(NCS_SEQARC_VOICE, a1, 4 , 0, 0, pan);
+    play_sound_with_track_params(NCS_SEQARC_VOICE, a1, 4, 0, 0, pan);
 }
 
-void d3_d_play_se_panned_loop(int a0, int a1, int a2) {
+void d3_d_play_se_panned_loop(int a0, int a1, int a2)
+{
     int pan = screen_x_to_pan(a1 + D3D_SOUND_X_BIAS);
-    play_bank2_with_track_params(a0, 6 , 0, a2, pan);
+    play_bank2_with_track_params(a0, 6, 0, a2, pan);
 }
 
-int d3_d_pan_for_x(int a) {
+int d3_d_pan_for_x(int a)
+{
     return screen_x_to_pan(a + D3D_SOUND_X_BIAS);
 }
 
@@ -354,11 +378,13 @@ void dScMgD3DBase_c::open_menu()
     dScMgBase_c::open_menu();
 }
 
-void dScMgD3DBase_c::close_menu() {
+void dScMgD3DBase_c::close_menu()
+{
     dScMgBase_c::close_menu();
 }
 
-void dScMgD3DBase_c::save_screen_for_menu() {
+void dScMgD3DBase_c::save_screen_for_menu()
+{
     d3_d_init_dual_screen();
     GXS_LoadOBJPltt(s_d3_d_sub_obj_palette, D3D_OBJ_PLTT_BYTES, D3D_OBJ_PLTT_BYTES);
     g_oam_main_screen_only = 0;
@@ -380,6 +406,7 @@ void dScMgD3DBase_c::restore_screen_from_menu()
         d3_d_capture_to_sub();
     } else {
         d3_d_capture_to_main();
-        if (g_wipe_main_screen_only == 0) g_wipe_main_screen_only = 1;
+        if (g_wipe_main_screen_only == 0)
+            g_wipe_main_screen_only = 1;
     }
 }

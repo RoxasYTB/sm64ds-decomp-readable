@@ -8,7 +8,7 @@
 #include "engine/path/path_cursor.h"
 
 struct daOnms_c : dBgActor_c {
-    dActor_c *m_player_actor;
+    dActor_c* m_player_actor;
     dBgCh_Actr m_with_mesh_clsn;
     s16 m_tumble_vel_x;
     s16 m_tumble_vel_y;
@@ -16,11 +16,11 @@ struct daOnms_c : dBgActor_c {
     u8 pad_4e6[0x2];
     dCcAcPos_c md_cc_ac_pos_c;
     Matrix4x3 m_base_mtx;
-    Vector3 m_rest_pos;               
+    Vector3 m_rest_pos;
     u16 m_state_timer;
     u8 pad_566[0x2];
     s32 m_move_dir;
-    s32 *m_move_seq;
+    s32* m_move_seq;
     s32 m_move_seq_index;
     u8 m_move_kind;
     u8 m_orient_bits;
@@ -47,18 +47,18 @@ struct daOnms_c : dBgActor_c {
     void state_roll_neg_x();
     void state_roll_pos_x();
     void state_knocked();
-    int  state_bounce();
+    int state_bounce();
     void state_sink();
 
     void next_move();
     void Roll(s32 step_z, s32 step_x, s32 pitch, s16 bank);
-    void launch(dActor_c *player, u32 how);
+    void launch(dActor_c* player, u32 how);
     void check_player_hit();
     void update_model_mtx();
 
     static const s32 s_launch_vert_speed[3];
     static const s32 s_launch_horz_speed[3];
-    static const s8  s_bank_axis[64];
+    static const s8 s_bank_axis[64];
 };
 
 typedef char DaOnmsCSizeMustBe0x594[sizeof(struct daOnms_c) == 0x594 ? 1 : -1];

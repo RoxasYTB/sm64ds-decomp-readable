@@ -17,15 +17,16 @@ struct daBbl_c : dEnemyBase_c {
 
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    State *m_state;
+    State* m_state;
     Vector3 m_spawn_pos;
-    u8 m_jumps;                
+    u8 m_jumps;
 
     u8 pad_311[0x3];
-    s32 m_fire_particle;  
+    s32 m_fire_particle;
     s32 m_smoke_particle;
 
-    virtual ~daBbl_c() {}
+    virtual ~daBbl_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -38,7 +39,7 @@ struct daBbl_c : dEnemyBase_c {
     int enter_jump();
     int execute_fountain();
     int enter_fountain();
-    int set_state(State *state);
+    int set_state(State* state);
 };
 
 typedef char DaBblCSizeMustBe0x31c[sizeof(daBbl_c) == 0x31c ? 1 : -1];

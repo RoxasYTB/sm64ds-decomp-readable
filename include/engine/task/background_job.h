@@ -10,8 +10,7 @@ extern "C" {
 
 typedef void (*AsyncJobCallback)(int argument);
 
-int async_job_start(AsyncJobCallback callback, int argument, int priority, void *stack_base,
-                  int stackSize);
+int async_job_start(AsyncJobCallback callback, int argument, int priority, void* stack_base, int stackSize);
 
 void run_boot_job(int unused);
 void load_multi_boot_resources(int unused);

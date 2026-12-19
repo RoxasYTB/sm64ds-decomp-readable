@@ -5,7 +5,8 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_vector.h"
 
-void picker_measure_blended_links(Ov007Picker *self, int group_index, int weight) {
+void picker_measure_blended_links(Ov007Picker* self, int group_index, int weight)
+{
     int i;
     int inverse_weight;
     VecFx32 point;
@@ -17,13 +18,14 @@ void picker_measure_blended_links(Ov007Picker *self, int group_index, int weight
 
     inverse_weight = FX32_CONST(1.0) - weight;
     do {
-        VecFx32 *points = self->group_points[group_index];
-        VecFx32 *copies = self->group_point_copies[group_index];
+        VecFx32* points = self->group_points[group_index];
+        VecFx32* copies = self->group_point_copies[group_index];
         int point_value = points[i].x;
         int copy_value = copies[i].x;
         int blended = point_value;
         if (weight < FX32_CONST(1.0)) {
-            if (weight <= 0) blended = copy_value;
+            if (weight <= 0)
+                blended = copy_value;
             else
                 blended = (((s64)inverse_weight * copy_value + (s64)weight * point_value) >> 12);
         }
@@ -35,7 +37,8 @@ void picker_measure_blended_links(Ov007Picker *self, int group_index, int weight
         copy_value = copies[i].y;
         blended = point_value;
         if (weight < FX32_CONST(1.0)) {
-            if (weight <= 0) blended = copy_value;
+            if (weight <= 0)
+                blended = copy_value;
             else
                 blended = (((s64)inverse_weight * copy_value + (s64)weight * point_value) >> 12);
         }
@@ -44,7 +47,7 @@ void picker_measure_blended_links(Ov007Picker *self, int group_index, int weight
         point.z = self->group_point_copies[group_index][i].z;
 
         if (i > 0) {
-            Ov007Link *link = self->point_lists[group_index]->links[i - 1];
+            Ov007Link* link = self->point_lists[group_index]->links[i - 1];
             VEC_Subtract(&previous, &point, &link->dir);
             link->length = VEC_Mag(&link->dir);
         }

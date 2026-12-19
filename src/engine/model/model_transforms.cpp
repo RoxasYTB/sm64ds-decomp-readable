@@ -42,75 +42,94 @@ extern u32 s_vram_tex4_x4_texel_data_end;
 }
 
 #define REBASE(p) ((char *)(p) + base)
-void dExtSimpleModel_c::update_file_offsets(BMDFile &file) {
+void dExtSimpleModel_c::update_file_offsets(BMDFile& file)
+{
     u32 i;
     int k;
     int base = (int)&file;
 
-    if (file.bones) file.bones = (BMDBone *)REBASE(file.bones);
+    if (file.bones)
+        file.bones = (BMDBone*)REBASE(file.bones);
     for (i = 0; i < file.num_bones; i++) {
-        BMDBone *b = file.bones + i;
-        if (b->name) b->name = REBASE(b->name);
-        if (b->material_ids) b->material_ids = (u8 *)REBASE(b->material_ids);
+        BMDBone* b = file.bones + i;
+        if (b->name)
+            b->name = REBASE(b->name);
+        if (b->material_ids)
+            b->material_ids = (u8*)REBASE(b->material_ids);
         if (b->display_list_ids)
-            b->display_list_ids = (u8 *)REBASE(b->display_list_ids);
+            b->display_list_ids = (u8*)REBASE(b->display_list_ids);
     }
 
     if (file.display_list_groups)
-        file.display_list_groups = (BMDDisplayListGroup *)REBASE(file.display_list_groups);
+        file.display_list_groups = (BMDDisplayListGroup*)REBASE(file.display_list_groups);
     for (i = 0; i < file.num_display_list_groups; i++) {
-        BMDDisplayListGroup *g = file.display_list_groups + i;
-        if (g->lists) g->lists = (BMDDisplayList *)((int)g->lists + base);
+        BMDDisplayListGroup* g = file.display_list_groups + i;
+        if (g->lists)
+            g->lists = (BMDDisplayList*)((int)g->lists + base);
         for (k = 0; k < (int)g->num_lists; k++) {
-            BMDDisplayList *d = g->lists + k;
-            if (d->transform_ids) d->transform_ids = (void *)((int)d->transform_ids + base);
-            if (d->data) d->data = (void *)((int)d->data + base);
+            BMDDisplayList* d = g->lists + k;
+            if (d->transform_ids)
+                d->transform_ids = (void*)((int)d->transform_ids + base);
+            if (d->data)
+                d->data = (void*)((int)d->data + base);
         }
     }
 
-    if (file.textures) file.textures = (BMDTexture *)REBASE(file.textures);
+    if (file.textures)
+        file.textures = (BMDTexture*)REBASE(file.textures);
     for (i = 0; i < file.num_textures; i++) {
-        BMDTexture *e = file.textures + i;
-        if (e->name) e->name = REBASE(e->name);
-        if (e->data) e->data = REBASE(e->data);
+        BMDTexture* e = file.textures + i;
+        if (e->name)
+            e->name = REBASE(e->name);
+        if (e->data)
+            e->data = REBASE(e->data);
     }
 
-    if (file.palettes) file.palettes = (BMDPalette *)REBASE(file.palettes);
+    if (file.palettes)
+        file.palettes = (BMDPalette*)REBASE(file.palettes);
     for (i = 0; i < file.num_palettes; i++) {
-        BMDPalette *e = file.palettes + i;
-        if (e->name) e->name = REBASE(e->name);
-        if (e->data) e->data = REBASE(e->data);
+        BMDPalette* e = file.palettes + i;
+        if (e->name)
+            e->name = REBASE(e->name);
+        if (e->data)
+            e->data = REBASE(e->data);
     }
 
-    if (file.materials) file.materials = (BMDMaterial *)REBASE(file.materials);
+    if (file.materials)
+        file.materials = (BMDMaterial*)REBASE(file.materials);
     for (i = 0; i < file.num_materials; i++) {
-        BMDMaterial *e = file.materials + i;
-        if (e->name) e->name = REBASE(e->name);
+        BMDMaterial* e = file.materials + i;
+        if (e->name)
+            e->name = REBASE(e->name);
     }
 
     if (file.transform_bone_map)
-        file.transform_bone_map = (u16 *)REBASE(file.transform_bone_map);
+        file.transform_bone_map = (u16*)REBASE(file.transform_bone_map);
     if (file.num_weighted_matrices == 0)
         return;
     if (file.skin)
         file.skin = REBASE(file.skin);
     {
-        void **e = (void **)file.skin;
-        if (e[0]) e[0] = REBASE(e[0]);
-        if (e[1]) e[1] = REBASE(e[1]);
-        if (e[2]) e[2] = REBASE(e[2]);
-        if (e[3]) e[3] = REBASE(e[3]);
+        void** e = (void**)file.skin;
+        if (e[0])
+            e[0] = REBASE(e[0]);
+        if (e[1])
+            e[1] = REBASE(e[1]);
+        if (e[2])
+            e[2] = REBASE(e[2]);
+        if (e[3])
+            e[3] = REBASE(e[3]);
     }
 }
 #undef REBASE
 
-int bmd_find_material(const BMDFile *t, const char *name) {
+int bmd_find_material(const BMDFile* t, const char* name)
+{
     u32 count = t->num_materials;
     u32 i = 0;
     if (i < count) {
-        BMDMaterial *entry = t->materials;
-        while (1)
-        {
+        BMDMaterial* entry = t->materials;
+        while (1) {
             if (strcmp(entry->name, name) == 0)
                 return i;
             i++;
@@ -123,12 +142,13 @@ int bmd_find_material(const BMDFile *t, const char *name) {
     return -1;
 }
 
-extern "C" int bmd_get_transform_buffer_size(void *p) {
-    BMDFile *s = (BMDFile *)p;
+extern "C" int bmd_get_transform_buffer_size(void* p)
+{
+    BMDFile* s = (BMDFile*)p;
     int a = s->num_bones;
     int b = s->num_weighted_matrices;
     int c = s->num_materials;
-    int t = (int)&((Matrix4x3 *)0)[a + b];
+    int t = (int)&((Matrix4x3*)0)[a + b];
     t += c * 0x30;
     t += a * 0x34;
     return t;
@@ -172,22 +192,23 @@ typedef struct T16 {
 typedef struct Desc {
     int f0;
     u32 f4;
-    SrcB *f8;
+    SrcB* f8;
     int fc, f10, f14;
-    T14 *f18;
+    T14* f18;
     int f1c;
-    T16 *f20;
+    T16* f20;
     u32 f24;
-    SrcA *f28;
+    SrcA* f28;
     int f2c;
     int f30;
 } Desc;
 
-void RuntimeModel::build_from_bmd(Desc *h, ElemA *arr) {
+void RuntimeModel::build_from_bmd(Desc* h, ElemA* arr)
+{
     u32 i;
-    ElemA *p;
-    SrcB *s2;
-    ElemB *e2;
+    ElemA* p;
+    SrcB* s2;
+    ElemB* e2;
 
     p = arr;
     this->f0 = h;
@@ -197,8 +218,8 @@ void RuntimeModel::build_from_bmd(Desc *h, ElemA *arr) {
     this->f4 = p;
     p += h->f24;
     for (i = 0; i < h->f24; i++) {
-        SrcA *s;
-        ElemA *e;
+        SrcA* s;
+        ElemA* e;
         u32 shift;
         int idx2;
         int c1;
@@ -233,7 +254,7 @@ void RuntimeModel::build_from_bmd(Desc *h, ElemA *arr) {
         e->f14 = s->f18;
         e->f18 = s->f1c;
     }
-    this->f8 = (ElemB *)p;
+    this->f8 = (ElemB*)p;
     for (i = 0; i < h->f4; i++) {
         s2 = &h->f8[i];
         e2 = &this->f8[i];
@@ -259,46 +280,53 @@ void RuntimeModel::build_from_bmd(Desc *h, ElemA *arr) {
     }
 }
 
-extern "C" int bmd_get_blend_buffer_size(void *p) {
-    BMDFile *s = (BMDFile *)p;
-    return (int)&((Matrix4x3 *)0)[s->num_bones];
+extern "C" int bmd_get_blend_buffer_size(void* p)
+{
+    BMDFile* s = (BMDFile*)p;
+    return (int)&((Matrix4x3*)0)[s->num_bones];
 }
 
-void model_set_blend_buffer(int *p, int v) {
+void model_set_blend_buffer(int* p, int v)
+{
     p[4] = v;
 }
 
-void ModelComponents::set_material_polygon_mode(int mode, int index) {
-    BMDMaterial *e = &materials[index];
+void ModelComponents::set_material_polygon_mode(int mode, int index)
+{
+    BMDMaterial* e = &materials[index];
     e->flags &= ~MAT_POLYMODE_MASK;
     e->flags |= mode << 4;
 }
 
-void ModelComponents::set_polygon_mode(int mode) {
+void ModelComponents::set_polygon_mode(int mode)
+{
     int i;
     int count = model_file->num_materials;
     for (i = 0; i < count; i++)
         set_material_polygon_mode(mode, i);
 }
 
-void ModelComponents::set_material_alpha(unsigned int value, int index) {
-    BMDMaterial *e = &materials[index];
+void ModelComponents::set_material_alpha(unsigned int value, int index)
+{
+    BMDMaterial* e = &materials[index];
     e->flags &= ~MAT_ALPHA_MASK;
     e->flags |= value << 16;
 }
 
-void ModelComponents::set_alpha(unsigned int alpha) {
+void ModelComponents::set_alpha(unsigned int alpha)
+{
     int i;
     int count = model_file->num_materials;
     for (i = 0; i < count; i++)
         set_material_alpha(alpha, i);
 }
 
-void ModelComponents::set_shadow_mask(int alpha) {
+void ModelComponents::set_shadow_mask(int alpha)
+{
     int i;
     int n = model_file->num_materials;
     for (i = 0; i < n; i++) {
-        BMDMaterial *e = &materials[i];
+        BMDMaterial* e = &materials[i];
         e->flags &= ~(MAT_POLYMODE_MASK | MAT_RENDER_BACK | MAT_RENDER_FRONT | MAT_POLYID_MASK);
         e->flags |= MAT_RENDER_BACK;
         e->flags |= MAT_POLYMODE_SHADOW;
@@ -307,11 +335,12 @@ void ModelComponents::set_shadow_mask(int alpha) {
     }
 }
 
-void ModelComponents::set_shadow_draw(int alpha, int polygonID) {
+void ModelComponents::set_shadow_draw(int alpha, int polygonID)
+{
     int i;
     int n = model_file->num_materials;
     for (i = 0; i < n; i++) {
-        BMDMaterial *e = &materials[i];
+        BMDMaterial* e = &materials[i];
         e->flags &= ~(MAT_POLYMODE_MASK | MAT_RENDER_BACK | MAT_RENDER_FRONT | MAT_POLYID_MASK);
         e->flags |= polygonID << 24;
         e->flags |= MAT_RENDER_FRONT;
@@ -321,75 +350,93 @@ void ModelComponents::set_shadow_draw(int alpha, int polygonID) {
     }
 }
 
-void ModelComponents::set_material_polygon_id(int id, int index) {
-    BMDMaterial *e = &materials[index];
+void ModelComponents::set_material_polygon_id(int id, int index)
+{
+    BMDMaterial* e = &materials[index];
     e->flags &= ~MAT_POLYID_MASK;
     e->flags |= id << 24;
 }
 
-void ModelComponents::set_polygon_id(int id) {
+void ModelComponents::set_polygon_id(int id)
+{
     int i;
     int count = model_file->num_materials;
     for (i = 0; i < count; i++)
         set_material_polygon_id(id, i);
 }
 
-void ModelComponents::set_material_diffuse(unsigned int color, int index) {
-    BMDMaterial *e = &materials[index];
+void ModelComponents::set_material_diffuse(unsigned int color, int index)
+{
+    BMDMaterial* e = &materials[index];
     e->diffuse_ambient &= ~MAT_DIFFUSE_MASK;
     e->diffuse_ambient |= color;
 }
 
-void ModelComponents::set_diffuse(unsigned int color) {
+void ModelComponents::set_diffuse(unsigned int color)
+{
     int i;
     int count = model_file->num_materials;
     for (i = 0; i < count; i++)
         set_material_diffuse(color, i);
 }
 
-void ModelComponents::set_material_ambient(unsigned int color, int index) {
-    BMDMaterial *e = &materials[index];
+void ModelComponents::set_material_ambient(unsigned int color, int index)
+{
+    BMDMaterial* e = &materials[index];
     e->diffuse_ambient &= MAT_LOW_HALF_MASK;
     e->diffuse_ambient |= color << 16;
 }
 
-void ModelComponents::set_ambient(unsigned int color) {
+void ModelComponents::set_ambient(unsigned int color)
+{
     int i;
     int count = model_file->num_materials;
     for (i = 0; i < count; i++)
         set_material_ambient(color, i);
 }
 
-void ModelComponents::set_material_emission(unsigned int color, int index) {
-    BMDMaterial *e = &materials[index];
+void ModelComponents::set_material_emission(unsigned int color, int index)
+{
+    BMDMaterial* e = &materials[index];
     e->specular_emission &= MAT_LOW_HALF_MASK;
     e->specular_emission |= color << 16;
 }
 
-void ModelComponents::set_emission(unsigned int color) {
+void ModelComponents::set_emission(unsigned int color)
+{
     int i;
     int count = model_file->num_materials;
     for (i = 0; i < count; i++)
         set_material_emission(color, i);
 }
 
-void ModelComponents::set_material_tex_coord_gen(unsigned int value, int index) {
-    struct Element { char pad[MAT_FLAGS_OFFSET]; unsigned int flags; char pad2[MAT_RECORD_SIZE - MAT_FLAGS_OFFSET - sizeof(unsigned int)]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)this;
-    struct Element *e = &obj->arr[index];
-    unsigned int *flags = &e->flags;
+void ModelComponents::set_material_tex_coord_gen(unsigned int value, int index)
+{
+    struct Element {
+        char pad[MAT_FLAGS_OFFSET];
+        unsigned int flags;
+        char pad2[MAT_RECORD_SIZE - MAT_FLAGS_OFFSET - sizeof(unsigned int)];
+    };
+    struct Obj {
+        void* pad0;
+        struct Element* arr;
+    };
+    struct Obj* obj = (struct Obj*)this;
+    struct Element* e = &obj->arr[index];
+    unsigned int* flags = &e->flags;
     *flags &= ~MAT_TEXGEN_MASK;
     *flags |= value << MAT_TEXGEN_SHIFT;
 }
 
-extern "C" void model_components_set_bone_animation(int obj, int i, BCAFile *a, short b) {
-    ModelBone *e = &((ModelComponents *)obj)->bones[i];
+extern "C" void model_components_set_bone_animation(int obj, int i, BCAFile* a, short b)
+{
+    ModelBone* e = &((ModelComponents*)obj)->bones[i];
     e->anim = a;
     e->anim_frame = b;
 }
 
-void initialise_render_state(void) {
+void initialise_render_state(void)
+{
     OS_EnableDTCM();
     G3X_AlphaTest(true, 0);
     G3X_AlphaBlend(true);
@@ -403,7 +450,8 @@ void initialise_render_state(void) {
     OS_Terminate();
 }
 
-extern "C" void initialise_vram_globals(void) {
+extern "C" void initialise_vram_globals(void)
+{
     int r = GX_GetSizeOfTex();
     s_vram_tex_size = 0;
     s_vram_tex4_x4_texel_data_start = 0;
@@ -414,24 +462,29 @@ extern "C" void initialise_vram_globals(void) {
     s_vram_pal_start = 0;
 }
 
-extern "C" int vram_get_tex4_x4_texel_data_start(void) {
+extern "C" int vram_get_tex4_x4_texel_data_start(void)
+{
     return s_vram_tex4_x4_texel_data_start;
 }
 
-int vram_get_tex_end(void) {
+int vram_get_tex_end(void)
+{
     return s_vram_tex_end;
 }
 
-extern "C" int vram_get_palette_start(void) {
+extern "C" int vram_get_palette_start(void)
+{
     return s_vram_pal_start;
 }
 
-extern "C" int vram_get_palette_end(void) {
+extern "C" int vram_get_palette_end(void)
+{
     return s_vram_pal_end;
 }
 
-u32 dExtSimpleModel_c::get_vram_offset(u32 size) {
-    u32 *p;
+u32 dExtSimpleModel_c::get_vram_offset(u32 size)
+{
+    u32* p;
     u32 b = s_vram_tex4_x4_texel_data_end - s_vram_tex4_x4_texel_data_start;
     u32 a = s_vram_tex_end - s_vram_tex4_x4_index_data_start;
     if ((a << 1) > b && a > size) {
@@ -445,7 +498,8 @@ u32 dExtSimpleModel_c::get_vram_offset(u32 size) {
     return *p;
 }
 
-u32 dExtSimpleModel_c::load_texture_to_vram(char *tex_data, u32 size) {
+u32 dExtSimpleModel_c::load_texture_to_vram(char* tex_data, u32 size)
+{
     u32 vram_offset = get_vram_offset(size);
     GX_BeginLoadTex();
     GX_LoadTex(tex_data, vram_offset, size);
@@ -454,7 +508,8 @@ u32 dExtSimpleModel_c::load_texture_to_vram(char *tex_data, u32 size) {
     return vram_offset;
 }
 
-u32 dExtSimpleModel_c::load_compressed_texture_to_vram(char *src, u32 size, char *dst) {
+u32 dExtSimpleModel_c::load_compressed_texture_to_vram(char* src, u32 size, char* dst)
+{
     u32 vram_offset;
 
     if ((s_vram_tex4_x4_texel_data_end - s_vram_tex4_x4_texel_data_start) < size)
@@ -471,7 +526,8 @@ u32 dExtSimpleModel_c::load_compressed_texture_to_vram(char *src, u32 size, char
     return vram_offset;
 }
 
-u32 vram_alloc_palette(const void *src, u32 size) {
+u32 vram_alloc_palette(const void* src, u32 size)
+{
     u32 slot;
     u32 end;
 
@@ -491,7 +547,8 @@ u32 vram_alloc_palette(const void *src, u32 size) {
     return slot;
 }
 
-u32 vram_alloc_palette_from_end(const void *src, u32 size) {
+u32 vram_alloc_palette_from_end(const void* src, u32 size)
+{
     u32 slot;
     u32 end;
 
@@ -510,12 +567,13 @@ u32 vram_alloc_palette_from_end(const void *src, u32 size) {
     return s_vram_pal_end;
 }
 
-void dExtSimpleModel_c::load_tex_and_pal(BMDFile &file) {
+void dExtSimpleModel_c::load_tex_and_pal(BMDFile& file)
+{
     u32 i;
     u32 ret;
     u32 sz;
-    BMDPalette *p;
-    BMDTexture *t;
+    BMDPalette* p;
+    BMDTexture* t;
 
     for (i = 0; i < file.num_textures; i++) {
         t = &file.textures[i];

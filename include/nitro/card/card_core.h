@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-typedef void (*MIDmaCallback)(void *);
+typedef void (*MIDmaCallback)(void*);
 
 #define CARD_RESULT_SUCCESS 0
 #define CARD_RESULT_TIMEOUT 4
@@ -38,10 +38,10 @@ typedef struct CARDiCommandArg {
 } CARDiCommandArg;
 
 struct CARDiCommon;
-typedef void (*CARDiTask)(struct CARDiCommon *);
+typedef void (*CARDiTask)(struct CARDiCommon*);
 
 typedef struct CARDiCommon {
-    CARDiCommandArg *cmd;
+    CARDiCommandArg* cmd;
     s32 command;
     volatile int lock_owner;
     volatile int lock_ref;
@@ -53,12 +53,12 @@ typedef struct CARDiCommon {
     u32 len;
     u32 dma;
     MIDmaCallback callback;
-    void *callback_arg;
+    void* callback_arg;
     CARDiTask task_func;
     volatile u32 flag;
     int priority;
     OSThread thread;
-    OSThread *cur_th;
+    OSThread* cur_th;
     u16 busy_q;
     u16 pad_d6;
     u8 dummy[8];
@@ -78,10 +78,10 @@ void CARD_UnlockBackup(u16);
 int CARD_GetCurrentBackupType(void);
 
 void CARDi_OnFifoRecv(PXIFifoTag, u32, int);
-void CARDi_TaskThread(void *);
-int CARDi_Request(CARDiCommon *, s32, s32);
+void CARDi_TaskThread(void*);
+int CARDi_Request(CARDiCommon*, s32, s32);
 
-void CARDi_EndTask(CARDiCommon *);
+void CARDi_EndTask(CARDiCommon*);
 
 #ifdef __cplusplus
 }

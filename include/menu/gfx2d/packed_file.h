@@ -16,14 +16,14 @@ typedef struct Ov007BinBlockHeader {
 } Ov007BinBlockHeader;
 
 typedef struct Ov007BinFile {
-    Ov007BinFileHeader *header;
-    Ov007BinBlockHeader *blocks[16];
-    void *block_data[16];
+    Ov007BinFileHeader* header;
+    Ov007BinBlockHeader* blocks[16];
+    void* block_data[16];
 } Ov007BinFile;
 
 typedef char Ov007BinFileSizeMustBe0x84[sizeof(Ov007BinFile) == 0x84 ? 1 : -1];
 
-void bin_file_index(Ov007BinFile *bin_file, int file);
+void bin_file_index(Ov007BinFile* bin_file, int file);
 
 #ifdef __cplusplus
 }

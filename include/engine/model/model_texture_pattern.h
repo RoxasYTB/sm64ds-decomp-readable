@@ -12,18 +12,18 @@ struct BMDFile;
 struct SharedFilePtr;
 
 struct dExtAnmTexPat_c : dExtFrameCtrl_c {
-    BTPFile *file;
+    BTPFile* file;
 
     virtual ~dExtAnmTexPat_c();
 
     dExtAnmTexPat_c();
 
-    void Update(ModelComponents &model);
-    void set_file(BTPFile &anim_file, int flags, fx32 speed, u16 start_frame);
+    void Update(ModelComponents& model);
+    void set_file(BTPFile& anim_file, int flags, fx32 speed, u16 start_frame);
 
-    static void prepare(BMDFile &model, BTPFile &anim_file);
-    static BTPFile *load_file(SharedFilePtr &ptr);
-    static void update_file_offsets(BTPFile &file);
+    static void prepare(BMDFile& model, BTPFile& anim_file);
+    static BTPFile* load_file(SharedFilePtr& ptr);
+    static void update_file_offsets(BTPFile& file);
 };
 
 typedef char DExtAnmTexPatCSizeMustBe0x14[sizeof(dExtAnmTexPat_c) == 0x14 ? 1 : -1];

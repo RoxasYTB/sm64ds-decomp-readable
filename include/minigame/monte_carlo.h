@@ -12,13 +12,13 @@ struct dMgMCarloCardObj_c {
     virtual void Update(int event);
 
     int hit_test();
-    int is_pair_with(dMgMCarloCardObj_c *other);
+    int is_pair_with(dMgMCarloCardObj_c* other);
     void flip_away(int n);
     void deal_in(int m);
     void Init(int n);
 
-    dMgMCarloCardObj_c *m_prev;
-    dMgMCarloCardObj_c *m_next;
+    dMgMCarloCardObj_c* m_prev;
+    dMgMCarloCardObj_c* m_next;
     Vector2 m_pos;
     Vector2 m_target;
     Vector2 m_step;
@@ -45,7 +45,8 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
         STATE_EXIT_DELAY
     };
 
-    virtual ~dScMgMCarlo_c() {}
+    virtual ~dScMgMCarlo_c()
+    { }
 
     s32 init_resources();
     s32 Render();
@@ -59,7 +60,7 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
     static int board_ready();
     static int board_busy();
     static int has_removable_pair();
-    static void setup_board(dMgMCarloCardObj_c *cards);
+    static void setup_board(dMgMCarloCardObj_c* cards);
     void render_hud();
 
     Dealer m_dealer;

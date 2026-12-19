@@ -16,11 +16,13 @@ unsigned short FX_Atan2(fx32, fx32);
 }
 #endif
 
-static inline fx16 FX_SinIdx(int idx) {
+static inline fx16 FX_SinIdx(int idx)
+{
     return FX_SinCosTable_[idx * 2];
 }
 
-static inline fx16 FX_CosIdx(int idx) {
+static inline fx16 FX_CosIdx(int idx)
+{
     return FX_SinCosTable_[idx * 2 + 1];
 }
 

@@ -22,11 +22,11 @@ struct Dealer {
     void play_idle();
     int is_idle();
     int is_idle_at_rest();
-    void start_shuffle(int, short count, s16 *counter);
+    void start_shuffle(int, short count, s16* counter);
     void state_shuffle();
-    void start_deal(short count, s16 *counter);
+    void start_deal(short count, s16* counter);
     void state_deal();
-    void start_reveal(int count, s16 *counter);
+    void start_reveal(int count, s16* counter);
     void state_reveal();
     int is_busy();
     int is_anim_done();
@@ -48,7 +48,7 @@ struct Dealer {
 
     dExtSimpleModel_c m_table;
     MascotWalker m_walker;
-    s16 *m_deal_counter;
+    s16* m_deal_counter;
     s16 m_shuffle_left;
     s16 m_deal_done_at;
     s16 m_shuffle_round;
@@ -56,7 +56,7 @@ struct Dealer {
     s16 m_lamp_timer;
     s16 m_lamp_pattern;
     s16 m_light_angle;
-    s16 m_reserved;        
+    s16 m_reserved;
 
     ModelFile m_model_file;
     ModelFile m_table_file;
@@ -73,8 +73,8 @@ struct Dealer {
     AnimFile m_win_anim;
     AnimFile m_win_end_anim;
     AnimFile m_lose_anim;
-    void *m_model_data;
-    void *m_table_data;
+    void* m_model_data;
+    void* m_table_data;
     s32 m_shuffle_sound_played;
     s32 m_deal_sound_played;
 };

@@ -22,16 +22,17 @@ struct daObjBk_Lift_c : dBgActor_c {
     u8 m_just_stepped_on;
     u8 m_move;
 
-    virtual ~daObjBk_Lift_c() {}
+    virtual ~daObjBk_Lift_c()
+    { }
 
     int init_resources();
     int cleanup_resources();
     int Behavior();
     int Render();
     void update_shadow();
-    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    void on_stood_on(dActor_c *);
-    virtual void on_hit_by_mega_char(daPly_c &player);
+    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    void on_stood_on(dActor_c*);
+    virtual void on_hit_by_mega_char(daPly_c& player);
 
     virtual void kill();
 };

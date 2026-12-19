@@ -8,7 +8,8 @@
 struct daObjBkBillboard_c : dActor_c {
     dExtSimpleModel_c m_model;
 
-    virtual ~daObjBkBillboard_c() {}
+    virtual ~daObjBkBillboard_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

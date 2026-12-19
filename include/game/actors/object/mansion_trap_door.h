@@ -17,34 +17,34 @@
 struct daTrsTrap_c : dActor_c {
     dExtSimpleModel_c m_model;
 
-    dActor_c *m_standing_actor;
+    dActor_c* m_standing_actor;
 
     u32 m_parent_unique_id;
     Vector3 m_home_pos;
     s16 m_ang_vel_x;
     s16 m_ang_vel_y;
     s16 m_ang_vel_z;
-    u8  pad_13e[0x2];
+    u8 pad_13e[0x2];
 
     s32 m_index;
     s32 m_rise_progress;
     u32 m_sound_handle;
     u16 m_state_timer;
     u16 m_sound_timer;
-    u8  m_state;
+    u8 m_state;
 
-    u8  m_step_index;
-    u8  m_init_latch;
+    u8 m_step_index;
+    u8 m_init_latch;
 
-    u8  m_occupied_flag;
+    u8 m_occupied_flag;
     u8 m_unused_flag;
 
-    u8  m_triggered;
-    u8  m_visible;
+    u8 m_triggered;
+    u8 m_visible;
 
-    u8  m_book_flags;
-    s8  m_saved_area_id;
-    u8  pad_159[0x3];
+    u8 m_book_flags;
+    s8 m_saved_area_id;
+    u8 pad_159[0x3];
     dBgW_KcMbg m_moving_mesh_collider;
     Matrix4x3 m_clsn_mat;
 
@@ -65,8 +65,8 @@ struct daTrsTrap_c : dActor_c {
     int settle_staircase(int);
     void update_occupied_flag();
 
-    static void on_mesh_clsn_touch(dBgW *, dActor_c *, dActor_c *);
-    void latch_standing_actor(dActor_c *);
+    static void on_mesh_clsn_touch(dBgW*, dActor_c*, dActor_c*);
+    void latch_standing_actor(dActor_c*);
     void on_book_switch(int m);
 };
 

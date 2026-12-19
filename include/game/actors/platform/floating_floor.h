@@ -7,9 +7,9 @@
 
 struct daObjUkiyuka_c : dBgActor_c {
     struct Resources {
-        SharedFilePtr *model;
-        SharedFilePtr *collision;
-        CLPSBlock *clps;
+        SharedFilePtr* model;
+        SharedFilePtr* collision;
+        CLPSBlock* clps;
     };
 
     s32 m_rest_y;
@@ -17,7 +17,8 @@ struct daObjUkiyuka_c : dBgActor_c {
     u16 m_bob_phase;
     u16 m_rest_timer;
 
-    virtual ~daObjUkiyuka_c() {}
+    virtual ~daObjUkiyuka_c()
+    { }
 
     s32 Behavior();
     s32 Render();
@@ -25,8 +26,8 @@ struct daObjUkiyuka_c : dBgActor_c {
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
 
-    int cleanup_resources_from(Resources *);
-    int init_resources_from(Resources *, int);
+    int cleanup_resources_from(Resources*);
+    int init_resources_from(Resources*, int);
 };
 
 typedef char DaObjUkiyukaCSizeMustBe0x32c[sizeof(daObjUkiyuka_c) == 0x32c ? 1 : -1];

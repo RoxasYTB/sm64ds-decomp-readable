@@ -30,105 +30,112 @@ extern CLPSBlock s_kpa2_bg_clps;
 extern StandardEntry s_koopa2_boss_entrances[4];
 extern StandardEntry s_koopa2_boss_area0_objects[11];
 
-u16 s_koopa2_boss_minimap_tiles[1] = {0x0776};
+u16 s_koopa2_boss_minimap_tiles[1] = { 0x0776 };
 
 const u16 s_koopa2_boss_area0_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-const fx32 s_koopa2_boss_area0_tex_anim_scales[1] = {0x00001000};
+const fx32 s_koopa2_boss_area0_tex_anim_scales[1] = { 0x00001000 };
 
 char s_koopa2_boss_area0_tex_anim_material_name[] = "yogan";
 
-ObjTable s_koopa2_boss_obj_table = {0x0004, {0x00, 0x00}, &s_koopa2_boss_obj_sub_tables[0]};
+ObjTable s_koopa2_boss_obj_table = { 0x0004, { 0x00, 0x00 }, &s_koopa2_boss_obj_sub_tables[0] };
 
 ObjSubTable s_koopa2_boss_area0_obj_sub_tables[1] = {
-    {LVL_OBJ_STANDARD, 11, {0, 0}, &s_koopa2_boss_area0_objects[0]},
+    { LVL_OBJ_STANDARD, 11, { 0, 0 }, &s_koopa2_boss_area0_objects[0] },
 };
 
-ObjTable s_koopa2_boss_area0_obj_table = {0x0001, {0x00, 0x00}, &s_koopa2_boss_area0_obj_sub_tables[0]};
+ObjTable s_koopa2_boss_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_koopa2_boss_area0_obj_sub_tables[0] };
 
 u8 s_koopa2_boss_fog[8] = {
     0x01, 0xff, 0x00, 0x00, 0x4c, 0x1d, 0x40, 0x9c,
 };
 
-Area s_koopa2_boss_areas[1] = {
-    {(struct ObjTable *)&s_koopa2_boss_area0_obj_table, &s_koopa2_boss_area0_tex_anim, 0x00, {0x00, 0xdc, 0x05}}};
+Area s_koopa2_boss_areas[1] = { { (struct ObjTable*)&s_koopa2_boss_area0_obj_table,
+                                  &s_koopa2_boss_area0_tex_anim,
+                                  0x00,
+                                  { 0x00, 0xdc, 0x05 } } };
 
-ViewEntry s_koopa2_boss_views[1] = {
-    {0x07, 0xff, 0x0000, (s16)0xff06, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
+ViewEntry s_koopa2_boss_views[1]
+        = { { 0x07, 0xff, 0x0000, (s16)0xff06, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
 
-BTAFile s_koopa2_boss_area0_tex_anim = {0x00c8,
-                                0,
-                                (fx32 *)&s_koopa2_boss_area0_tex_anim_scales[0],
-                                (u16 *)&s_koopa2_boss_area0_tex_anim_rotations[0],
-                                (fx32 *)&s_koopa2_boss_area0_tex_anim_translations[0],
-                                0x0001,
-                                0,
-                                (BTAMaterialRecord *)&s_koopa2_boss_area0_tex_anim_materials[0]};
+BTAFile s_koopa2_boss_area0_tex_anim = { 0x00c8,
+                                         0,
+                                         (fx32*)&s_koopa2_boss_area0_tex_anim_scales[0],
+                                         (u16*)&s_koopa2_boss_area0_tex_anim_rotations[0],
+                                         (fx32*)&s_koopa2_boss_area0_tex_anim_translations[0],
+                                         0x0001,
+                                         0,
+                                         (BTAMaterialRecord*)&s_koopa2_boss_area0_tex_anim_materials[0] };
 
-LevelRec s_koopa2_boss_level_info = {(struct CLPSBlock *)&s_koopa2_boss_clps,
-                                (struct ObjTable *)&s_koopa2_boss_obj_table,
-                                ASSET_KOOPA2_BOSS_ALL_BMD,
-                                ASSET_KOOPA2_BOSS_KCL,
-                                ASSET_KOOPA2_BOSS_ICG_BIN,
-                                ASSET_KOOPA2_BOSS_ICL_BIN,
-                                (struct Area *)&s_koopa2_boss_areas[0],
-                                0x01,
-                                0x00,
-                                0x0578,
-                                0x0000007f};
+LevelRec s_koopa2_boss_level_info = { (struct CLPSBlock*)&s_koopa2_boss_clps,
+                                      (struct ObjTable*)&s_koopa2_boss_obj_table,
+                                      ASSET_KOOPA2_BOSS_ALL_BMD,
+                                      ASSET_KOOPA2_BOSS_KCL,
+                                      ASSET_KOOPA2_BOSS_ICG_BIN,
+                                      ASSET_KOOPA2_BOSS_ICL_BIN,
+                                      (struct Area*)&s_koopa2_boss_areas[0],
+                                      0x01,
+                                      0x00,
+                                      0x0578,
+                                      0x0000007f };
 
-const BTAMaterialRecord s_koopa2_boss_area0_tex_anim_materials[1] = {{0xffff,
-                                                   0x0000,
-                                                   (char *)&s_koopa2_boss_area0_tex_anim_material_name[0],
-                                                   {0x0001, 0x0000},
-                                                   {0x0001, 0x0000},
-                                                   {0x0001, 0x0000},
-                                                   {0x0001, 0x0000},
-                                                   {0x00c8, 0x0001}}};
+const BTAMaterialRecord s_koopa2_boss_area0_tex_anim_materials[1]
+        = { { 0xffff,
+              0x0000,
+              (char*)&s_koopa2_boss_area0_tex_anim_material_name[0],
+              { 0x0001, 0x0000 },
+              { 0x0001, 0x0000 },
+              { 0x0001, 0x0000 },
+              { 0x0001, 0x0000 },
+              { 0x00c8, 0x0001 } } };
 
 CLPSBlock s_koopa2_boss_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0003,
-    {{CLPS_W0(1, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
+    { { CLPS_W0(1, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH } },
 };
 
 ObjSubTable s_koopa2_boss_obj_sub_tables[4] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &s_koopa2_boss_views[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_koopa2_boss_minimap_tiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_koopa2_boss_entrances[0]},
-    {LVL_OBJ_FOG, 1, {0, 0}, &s_koopa2_boss_fog[0]},
+    { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_koopa2_boss_views[0] },
+    { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_koopa2_boss_minimap_tiles[0] },
+    { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_koopa2_boss_entrances[0] },
+    { LVL_OBJ_FOG, 1, { 0, 0 }, &s_koopa2_boss_fog[0] },
 };
 
 CLPSBlock s_kpa2_bg_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 StandardEntry s_koopa2_boss_entrances[4] = {
-    {0x0000, 0x0000, 0x07d0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
-    {0x0000, 0x0000, 0x04b0, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
-    {0x0000, (s16)0xfe0c, 0x04b0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
-    {0x0000, 0x0000, 0x04b0, (s16)0xfe0c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
+    { 0x0000, 0x0000, 0x07d0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278 },
+    { 0x0000, 0x0000, 0x04b0, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
+    { 0x0000, (s16)0xfe0c, 0x04b0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
+    { 0x0000, 0x0000, 0x04b0, (s16)0xfe0c, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
 };
 
 StandardEntry s_koopa2_boss_area0_objects[11] = {
-    {0x0028, (s16)0xfffd, 0x04b0, (s16)0xf967, 0x0000, 0x0000, 0x0000, 0x0001},
-    {0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x0000, 0x04b0, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x0dac, 0x04b0, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x0000, 0x04b0, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, (s16)0xf254, 0x04b0, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x008f, 0x0000, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, (s16)0xf655, 0x04b0, (s16)0xf655, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, (s16)0xf655, 0x04b0, 0x09ab, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x09ab, 0x04b0, 0x09ab, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x09ab, 0x04b0, (s16)0xf655, 0x0000, 0x0000, 0x0000, 0xffff},
+    { 0x0028, (s16)0xfffd, 0x04b0, (s16)0xf967, 0x0000, 0x0000, 0x0000, 0x0001 },
+    { 0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x0000, 0x04b0, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x0dac, 0x04b0, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x0000, 0x04b0, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, (s16)0xf254, 0x04b0, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x008f, 0x0000, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, (s16)0xf655, 0x04b0, (s16)0xf655, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, (s16)0xf655, 0x04b0, 0x09ab, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x09ab, 0x04b0, 0x09ab, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x09ab, 0x04b0, (s16)0xf655, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
 const fx32 s_koopa2_boss_area0_tex_anim_translations[201] = {

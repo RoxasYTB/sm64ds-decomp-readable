@@ -15,7 +15,8 @@ struct daObjCtMecha10_c : dBgActor_c {
     u8 pad_328[0x4];
     s32 m_rotation_state;
 
-    virtual ~daObjCtMecha10_c() {}
+    virtual ~daObjCtMecha10_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

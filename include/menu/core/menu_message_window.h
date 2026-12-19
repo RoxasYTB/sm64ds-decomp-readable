@@ -44,10 +44,10 @@ extern u16 g_glyph_sheet_first_tile;
 
 int message_window_is_open(void);
 int message_window_is_shown(void);
-void *menu_text_get_main_screen(void);
-void *menu_text_get_source_screen(void);
-void *menu_text_get_sub_screen(void);
-void menu_text_draw_record_board(int slot, Ov007Settings *settings, int alt);
+void* menu_text_get_main_screen(void);
+void* menu_text_get_source_screen(void);
+void* menu_text_get_sub_screen(void);
+void menu_text_draw_record_board(int slot, Ov007Settings* settings, int alt);
 void menu_text_scroll_record_board(int n);
 void message_window_close(void);
 void message_window_open(int kind);
@@ -62,8 +62,10 @@ void menu_text_clear_main_plane(void);
 void menu_text_draw_glyph(int plane, int glyph);
 void menu_text_draw_number(int plane, int value);
 void menu_text_draw_slot_heading(int plane, int slot);
-void menu_text_draw_string(int plane, u8 *s, int mode);
-void menu_text_init(void *unused, void *sheet, int base_tile, void *plane0, void *plane1, int plane2, void *bank);
+void menu_text_draw_string(int plane, u8* s, int mode);
+void menu_text_init(
+        void* unused, void* sheet, int base_tile, void* plane0, void* plane1, int plane2, void* bank
+);
 void menu_text_load_font_palette(void);
 void menu_text_repeat_glyph(int plane, int glyph, int n);
 void message_window_create(int camera, int texture, int language);

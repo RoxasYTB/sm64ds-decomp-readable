@@ -6,12 +6,13 @@
 struct dScTitle_c : dScene_c {
     u16 m_repeat_delay;
 
-    virtual ~dScTitle_c() {}
+    virtual ~dScTitle_c()
+    { }
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
     void title_scroll_level_list();
 };

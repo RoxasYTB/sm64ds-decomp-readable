@@ -6,10 +6,12 @@
 #include "nitro/wm/wm_types.h"
 #include "nitro/wbt/wbt_interface.h"
 
-enum { FILE_SHARE_NODE_SIZE = 0xcc0 };
+enum {
+    FILE_SHARE_NODE_SIZE = 0xcc0
+};
 
 typedef struct WFSiFileList {
-    struct WFSiFileList *next;
+    struct WFSiFileList* next;
 
     WBTBlockInfoList info;
 
@@ -47,9 +49,9 @@ typedef struct WFSiMessage {
 typedef struct WFSParentContext {
     unsigned char recv_msg[0x10][0xc];
     WFSiFileList list[3];
-    WFSiFileList *free_list;
-    WFSiFileList *alive_list;
-    WFSiFileList *busy_list;
+    WFSiFileList* free_list;
+    WFSiFileList* alive_list;
+    WFSiFileList* busy_list;
 
     int ack_bitmap;
 
@@ -69,38 +71,37 @@ typedef struct WFSParentContext {
 } WFSParentContext;
 
 typedef struct WFSChildContext {
-    void *block_info_table[0x10];
+    void* block_info_table[0x10];
 
-    void *recv_buf_table[0x10];
+    void* recv_buf_table[0x10];
 
-    void *recv_buf_packet_bmp_table[0x10];
+    void* recv_buf_packet_bmp_table[0x10];
 
     unsigned char block_info[0x10][0x28];
 
     WMStatus status;
 
-    void *recv_pkt_bmp_buf;
+    void* recv_pkt_bmp_buf;
     int max_file_size;
 
     int block_id;
 } WFSChildContext;
 
 typedef struct WFSWork {
-    int is_parent;           
+    int is_parent;
 
-    int send_idle;           
+    int send_idle;
     int is_running;
-    int state;               
+    int state;
     void (*state_func)(int);
-    void *(*alloc_func)(void *arg, unsigned int size,
-                        void *ptr); 
-    void *alloc_arg;
-    struct FSFile *target_file;     
-    void *table;                    
+    void* (*alloc_func)(void* arg, unsigned int size, void* ptr);
+    void* alloc_arg;
+    struct FSFile* target_file;
+    void* table;
     unsigned int table_size;
-    int parent_packet_size; 
+    int parent_packet_size;
     int child_packet_size;
-    unsigned short port;    
+    unsigned short port;
     unsigned char padding1[0xe];
 
     unsigned char send_buf[0x400] __attribute__((aligned(32)));

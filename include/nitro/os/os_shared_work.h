@@ -30,8 +30,8 @@ typedef struct {
     u8 ctrdg_SetModuleInfoFlag;
     u8 ctrdg_IsExisting;
     u32 component_param;
-    OSThreadInfo *threadinfo_mainp;
-    OSThreadInfo *threadinfo_subp;
+    OSThreadInfo* threadinfo_mainp;
+    OSThreadInfo* threadinfo_subp;
     u16 button_XY;
     u8 touch_panel[4];
     u16 autoloadSync;

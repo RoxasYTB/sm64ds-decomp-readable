@@ -13,16 +13,18 @@
 
 #include "engine/math/matrix_2d.h"
 
-namespace GX { void disable_all_banks(); }
+namespace GX {
+void disable_all_banks();
+}
 
 extern "C" {
 extern Matrix2x2 s_identity_matrix2_x2;
 
 extern void initialise3_d_graphics(int arg);
 
-fBase_c *g_current_scene;
+fBase_c* g_current_scene;
 
-extern dFader_c *g_soft_reset_fader;
+extern dFader_c* g_soft_reset_fader;
 
 struct SndRegTable;
 extern SndRegTable g_sound_registry;
@@ -31,7 +33,7 @@ extern u8 g_scene_alive;
 
 extern u8 g_soft_reset_pending;
 
-dFdBrightness_c *g_scene_fader;
+dFdBrightness_c* g_scene_fader;
 
 extern u16 g_next_scene_id;
 #define NO_SCENE_PENDING PROFILE_COUNT
@@ -44,10 +46,10 @@ u32 g_next_scene_param;
 
 extern int link_is_host(void);
 
-extern dFdBrightness_c *g_active_scene_fader;
+extern dFdBrightness_c* g_active_scene_fader;
 }
 extern void reset_music_volumes(void);
-extern void snd_reg_table_unlink_all(void *object);
+extern void snd_reg_table_unlink_all(void* object);
 extern int spawn_root(s32 scene_id, s32 param, int a);
 
 dFdColor_c g_scene_color_fader;
@@ -75,14 +77,26 @@ void dScene_c::reset_hardware_registers()
     GX_HBlankOBJProc(0);
     REG_DISPCAPCNT = 0x80000000;
 
-    G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                     GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                     GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                         GX_BG_CHARBASE_0x00000);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                         GX_BG_CHARBASE_0x00000);
+    G2_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x00000
+    );
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x00000
+    );
     G2_BG0Mosaic(0);
     G2_BG1Mosaic(0);
     G2_BG2Mosaic(0);
@@ -119,14 +133,26 @@ void dScene_c::reset_hardware_registers()
     GXS_SetOBJVRamModeBmp(GX_OBJVRAMMODE_BMP_2D_W128);
     GXS_HBlankOBJProc(0);
 
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                          GX_BG_CHARBASE_0x00000);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                          GX_BG_CHARBASE_0x00000);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x00000
+    );
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x00000
+    );
     G2S_BG0Mosaic(0);
     G2S_BG1Mosaic(0);
     G2S_BG2Mosaic(0);
@@ -158,7 +184,8 @@ void dScene_c::reset_hardware_registers()
 }
 
 namespace GX {
-void disable_all_banks() {
+void disable_all_banks()
+{
     GX_DisableBankForLCDC();
     GX_DisableBankForBG();
     GX_DisableBankForOBJ();
@@ -175,7 +202,8 @@ void disable_all_banks() {
 }
 }
 
-void dScStage_c::set_vram_banks() {
+void dScStage_c::set_vram_banks()
+{
     GX::disable_all_banks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
@@ -237,7 +265,8 @@ void dScene_c::after_cleanup_resources(u32 vf_success)
     fBase_c::after_cleanup_resources(vf_success);
 }
 
-static inline int is_actor_id(fBase_c *base, int id) {
+static inline int is_actor_id(fBase_c* base, int id)
+{
     return base->actorID == id;
 }
 
@@ -341,7 +370,7 @@ int dScene_c::spawn_if_necessary()
     }
 }
 
-void dScene_c::set_faders(dFdBrightness_c *fader)
+void dScene_c::set_faders(dFdBrightness_c* fader)
 {
     if (g_scene_fader) {
         if (g_scene_fader->is_at_start()) {

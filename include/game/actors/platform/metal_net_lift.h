@@ -29,13 +29,13 @@ struct daObjFl_Amilift_c : dBgActor_c {
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void face_toward(Vector3 *, Vector3 *);
+    void face_toward(Vector3*, Vector3*);
     int move_along_path();
     void state_backward();
     int state_forward();
     void state_wait();
-    void on_stood_on(dActor_c *);
-    static void StoodOnCallback(dBgW *, daObjFl_Amilift_c *, dActor_c *);
+    void on_stood_on(dActor_c*);
+    static void StoodOnCallback(dBgW*, daObjFl_Amilift_c*, dActor_c*);
 
     enum {
         STATE_WAIT = 0,

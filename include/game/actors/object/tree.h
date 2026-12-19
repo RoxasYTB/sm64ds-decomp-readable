@@ -7,7 +7,8 @@
 struct daTree_c : dActor_c {
     dExtSimpleModel_c m_model[5];
 
-    virtual ~daTree_c() {}
+    virtual ~daTree_c()
+    { }
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
     virtual s32 Behavior();

@@ -3,10 +3,10 @@
 #pragma defer_codegen off
 
 dScBoot_c::~dScBoot_c()
-{
-}
+{ }
 
-dScBoot_c *d_sc_boot_c_class_init(void) {
+dScBoot_c* d_sc_boot_c_class_init(void)
+{
     return new dScBoot_c();
 }
 

@@ -16,16 +16,16 @@ typedef struct {
 extern "C" {
 extern int g_map_cap_icon_owners[];
 }
-extern void cap_icon_mgr_set_map_icon_shown(dCapIcon_c *icon, int shown);
+extern void cap_icon_mgr_set_map_icon_shown(dCapIcon_c* icon, int shown);
 extern void cap_icon_mgr_clear_dispatched(int character);
 
 void dCapIcon_c::unlink()
 {
-    if (((cap_icon_flags *)&m_flags)->unlinked)
+    if (((cap_icon_flags*)&m_flags)->unlinked)
         return;
 
     if (m_slot != -1) {
-        if ((dActor_c *)g_map_cap_icon_owners[m_slot] == m_owner) {
+        if ((dActor_c*)g_map_cap_icon_owners[m_slot] == m_owner) {
             cap_icon_mgr_set_map_icon_shown(this, 0);
             g_map_cap_icon_owners[m_slot] = 0;
             cap_icon_mgr_clear_dispatched(m_character);
@@ -55,7 +55,8 @@ void dCapIcon_c::unlink()
         --g_cap_icon_counts[m_character];
 }
 
-void dCapIcon_c::Link(dActor_c *owner, int character, int icon_kind, unsigned char bank) {
+void dCapIcon_c::Link(dActor_c* owner, int character, int icon_kind, unsigned char bank)
+{
     m_character = character;
     m_owner = owner;
     m_owner_unique_id = owner->unique_id;
@@ -69,14 +70,15 @@ void dCapIcon_c::Link(dActor_c *owner, int character, int icon_kind, unsigned ch
         g_cap_icon_request_flags[character] |= CAPREQ_FORCE_DISPATCH;
     m_flash_frames = 0;
     m_flags = 0;
-    ((cap_icon_flags *)&m_flags)->bank = bank;
+    ((cap_icon_flags*)&m_flags)->bank = bank;
     if (bank != 0 || icon_kind == CAPICON_KIND_PRIORITY)
         cap_icon_mgr_clear_dispatched(character);
     m_slot = -1;
 }
 #pragma defer_codegen on
 
-void dThIcon_c::press() {
+void dThIcon_c::press()
+{
     if (m_on != 0) {
         m_on = 0;
     } else {
@@ -98,7 +100,8 @@ dCapIcon_c::~dCapIcon_c()
     unlink();
 }
 
-void cap_icon_mgr_reset_lists(void) {
+void cap_icon_mgr_reset_lists(void)
+{
     int i;
     for (i = 0; i < CAPICON_NUM_CHARACTERS; i++) {
         g_cap_icon_list_heads[i] = 0;

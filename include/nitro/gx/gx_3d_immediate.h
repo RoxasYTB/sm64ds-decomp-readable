@@ -58,7 +58,10 @@ typedef enum {
     GX_TEXFLIP_ST = 3
 } GXTexFlip;
 
-typedef enum { GX_TEXPLTTCOLOR0_USE = 0, GX_TEXPLTTCOLOR0_TRNS = 1 } GXTexPlttColor0;
+typedef enum {
+    GX_TEXPLTTCOLOR0_USE = 0,
+    GX_TEXPLTTCOLOR0_TRNS = 1
+} GXTexPlttColor0;
 
 #define GX_PACK_TEXIMAGE_PARAM(texFmt, texGen, s, t, repeat, flip, pltt0, addr)                \
     ((u32)(((addr) >> 3) | ((texFmt) << 26) | ((texGen) << 30) | ((s) << 20) | ((t) << 23) | \
@@ -67,13 +70,22 @@ typedef enum { GX_TEXPLTTCOLOR0_USE = 0, GX_TEXPLTTCOLOR0_TRNS = 1 } GXTexPlttCo
 #define GX_PACK_TEXPLTTBASE_PARAM(addr, texFmt) \
     ((u32)((addr) >> (4 - ((texFmt) == GX_TEXFMT_PLTT4))))
 
-static inline void G3_TexImageParam(GXTexFmt texFmt, GXTexGen texGen, GXTexSizeS s, GXTexSizeT t,
-                                    GXTexRepeat repeat, GXTexFlip flip, GXTexPlttColor0 pltt0,
-                                    u32 addr) {
+static inline void G3_TexImageParam(
+        GXTexFmt texFmt,
+        GXTexGen texGen,
+        GXTexSizeS s,
+        GXTexSizeT t,
+        GXTexRepeat repeat,
+        GXTexFlip flip,
+        GXTexPlttColor0 pltt0,
+        u32 addr
+)
+{
     reg_G3_TEXIMAGE_PARAM = GX_PACK_TEXIMAGE_PARAM(texFmt, texGen, s, t, repeat, flip, pltt0, addr);
 }
 
-static inline void G3_TexPlttBase(u32 addr, GXTexFmt texFmt) {
+static inline void G3_TexPlttBase(u32 addr, GXTexFmt texFmt)
+{
     reg_G3_TEXPLTT_BASE = GX_PACK_TEXPLTTBASE_PARAM(addr, texFmt);
 }
 
@@ -81,7 +93,7 @@ static inline void G3_TexPlttBase(u32 addr, GXTexFmt texFmt) {
 extern "C" {
 #endif
 
-void G3_MultTransMtx33(int *mtx, int *trans);
+void G3_MultTransMtx33(int* mtx, int* trans);
 
 #ifdef __cplusplus
 }

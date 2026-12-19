@@ -132,8 +132,12 @@
 
 struct OamAttr;
 
-typedef struct Pair { int x, y; } Pair;
-struct Off9 { int v[9]; };
+typedef struct Pair {
+    int x, y;
+} Pair;
+struct Off9 {
+    int v[9];
+};
 
 extern u8 g_mg_save_dirty;
 extern u8 g_mg_menu_page;
@@ -143,197 +147,189 @@ extern u8 g_sub_screen_layers;
 extern u8 g_main_screen_layers;
 extern short g_sub_bg3_h_offset;
 extern short g_sub_bg0_h_offset;
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 extern u8 g_wipe_main_screen_only;
 extern int g_frame_step;
 extern unsigned short g_pad_data_pressed[];
 
 extern "C" {
-extern const int s_mini_gm_group_bases[] = {3, 0, 1, 2};
+extern const int s_mini_gm_group_bases[] = { 3, 0, 1, 2 };
 
-extern const int s_mini_gm_bg_files[] = {80, 79, 81, 82, 85, 84, 86, 87};
+extern const int s_mini_gm_bg_files[] = { 80, 79, 81, 82, 85, 84, 86, 87 };
 
-extern const Pair s_mini_gm_record_pos[] = {{0x58, 0x10}, {0x88, 0x10}, {0xb8, 0x10},
-                                        {0x58, 0xb0}, {0x88, 0xb0}, {0xb8, 0xb0},
-                                        {0x78, 0x30}, {0xa8, 0x30}, {0xd8, 0x30}};
+extern const Pair s_mini_gm_record_pos[]
+        = { { 0x58, 0x10 }, { 0x88, 0x10 }, { 0xb8, 0x10 }, { 0x58, 0xb0 }, { 0x88, 0xb0 },
+            { 0xb8, 0xb0 }, { 0x78, 0x30 }, { 0xa8, 0x30 }, { 0xd8, 0x30 } };
 
-extern const Pair s_mini_gm_badge_pos[] = {{0x58, 0x28}, {0x88, 0x28}, {0xb8, 0x28},
-                                       {0x58, 0x70}, {0x88, 0x70}, {0xb8, 0x70},
-                                       {0x78, 0x48}, {0xa8, 0x48}, {0xd8, 0x48}};
+extern const Pair s_mini_gm_badge_pos[]
+        = { { 0x58, 0x28 }, { 0x88, 0x28 }, { 0xb8, 0x28 }, { 0x58, 0x70 }, { 0x88, 0x70 },
+            { 0xb8, 0x70 }, { 0x78, 0x48 }, { 0xa8, 0x48 }, { 0xd8, 0x48 } };
 
-extern const u32 s_mini_gm_icon_palettes[] = {
-    415, 471, 465, 461, 459, 463, 483, 481, 421, 429, 417, 477, 479, 469, 423, 467, 427, 413,
-    431, 475, 433, 419, 473, 425, 437, 447, 449, 443, 441, 453, 439, 445, 455, 435, 457, 451};
+extern const u32 s_mini_gm_icon_palettes[]
+        = { 415, 471, 465, 461, 459, 463, 483, 481, 421, 429, 417, 477, 479, 469, 423, 467, 427, 413,
+            431, 475, 433, 419, 473, 425, 437, 447, 449, 443, 441, 453, 439, 445, 455, 435, 457, 451 };
 
-extern const int s_mini_gm_icon_chars[] = {414, 470, 464, 460, 458, 462, 482, 480, 420, 428, 416, 476,
-                                       478, 468, 422, 466, 426, 412, 430, 474, 432, 418, 472, 424,
-                                       436, 446, 448, 442, 440, 452, 438, 444, 454, 434, 456, 450};
+extern const int s_mini_gm_icon_chars[]
+        = { 414, 470, 464, 460, 458, 462, 482, 480, 420, 428, 416, 476, 478, 468, 422, 466, 426, 412,
+            430, 474, 432, 418, 472, 424, 436, 446, 448, 442, 440, 452, 438, 444, 454, 434, 456, 450 };
 
-struct Off9 s_mini_gm_icon_screen_offsets = {
-    {0x68, 0x6e, 0x74, 0x188, 0x18e, 0x194, 0x4e2, 0x4e8, 0x4ee}};
+struct Off9 s_mini_gm_icon_screen_offsets
+        = { { 0x68, 0x6e, 0x74, 0x188, 0x18e, 0x194, 0x4e2, 0x4e8, 0x4ee } };
 
-MgEntry s_mini_gm_rows[] = {{371, 0, 0x0, 1, 9999, 0, {0, 0, 0, 0, 0}, 13, 1, 0},
-                         {362, 0, 0x10100, 2, 9999, 1, {12, 0, 0, 0, 0}, 9, 2, 0},
-                         {368, 0, 0xa0600, 3, 999999, 0, {0, 0, 0, 0, 0}, 11, 1, 0},
-                         {366, 0, 0x30300, 1, 9999, 0, {0, 0, 0, 0, 0}, 13, 1, 0},
-                         {372, 0, 0x40400, 1, 9999, 0, {0, 0, 0, 0, 0}, 15, 1, 0},
-                         {381, 0, 0xd0500, 2, 9999, 1, {10, 0, 0, 0, 0}, 9, 2, 0},
-                         {377, 0, 0x60a00, 5, 0, 0, {1200, 1200, 1200, 1200, 1200}, 12, 1, 0},
-                         {390, 0, 0x171300, 0, 0, 1, {0, 0, 0, 0, 0}, 19, 2, 0},
-                         {370, 0, 0x140800, 3, 9999, 0, {0, 0, 0, 0, 0}, 11, 1, 0},
-                         {379, 0, 0x50900, 2, 9999, 1, {10, 0, 0, 0, 0}, 9, 2, 0},
-                         {376, 0, 0x20200, 3, 999999, 0, {0, 0, 0, 0, 0}, 10, 2, 0},
-                         {387, 0, 0x130b00, 1, 9999, 0, {0, 0, 0, 0, 0}, 14, 1, 0},
-                         {384, 0, 0xc0c00, 3, 9999, 0, {0, 0, 0, 0, 0}, 16, 1, 0},
-                         {383, 0, 0x90d00, 2, 9999, 1, {10, 0, 0, 0, 0}, 9, 2, 0},
-                         {378, 0, 0xe0e00, 3, 9999, 0, {0, 0, 0, 0, 0}, 14, 1, 0},
-                         {380, 0, 0x160f00, 1, 9999, 0, {0, 0, 0, 0, 0}, 8, 1, 0},
-                         {374, 0, 0x101000, 3, 9999, 0, {0, 0, 0, 0, 0}, 12, 2, 0},
-                         {364, 0, 0x111100, 2, 9999, 1, {10, 0, 0, 0, 0}, 9, 2, 0},
-                         {389, 0, 0x121200, 1, 9999, 0, {0, 0, 0, 0, 0}, 20, 2, 0},
-                         {367, 0, 0x70700, 1, 9999, 0, {0, 0, 0, 0, 0}, 6, 0, 0},
-                         {373, 0, 0x1c1c01, 3, 9999, 0, {0, 0, 0, 0, 0}, 15, 1, 0},
-                         {388, 0, 0x151500, 2, 9999, 1, {10, 0, 0, 0, 0}, 9, 2, 0},
-                         {376, 0, 0x221601, 3, 999999, 0, {0, 0, 0, 0, 0}, 10, 2, 0},
-                         {361, 0, 0xb1700, 1, 9999, 0, {0, 0, 0, 0, 0}, 17, 2, 0},
-                         {371, 0, 0x181802, 1, 9999, 0, {0, 0, 0, 0, 0}, 13, 1, 0},
-                         {382, 0, 0x191901, 3, 9999, 0, {0, 0, 0, 0, 0}, 9, 2, 0},
-                         {369, 0, 0x1a1a01, 3, 9999, 0, {0, 0, 0, 0, 0}, 10, 1, 0},
-                         {386, 0, 0xf1b00, 1, 9999, 0, {0, 0, 0, 0, 0}, 18, 2, 0},
-                         {375, 0, 0x1f1f01, 3, 999999, 0, {0, 0, 0, 0, 0}, 12, 2, 0},
-                         {363, 0, 0x1d1d01, 2, 9999, 1, {15, 0, 0, 0, 0}, 9, 2, 0},
-                         {378, 0, 0x1e1e01, 3, 9999, 0, {0, 0, 0, 0, 0}, 14, 1, 0},
-                         {365, 0, 0x1b1400, 1, 9999, 0, {0, 0, 0, 0, 0}, 8, 2, 0},
-                         {385, 0, 0x202001, 3, 999999, 0, {0, 0, 0, 0, 0}, 16, 1, 0},
-                         {364, 0, 0x212101, 2, 9999, 1, {10, 0, 0, 0, 0}, 9, 2, 0},
-                         {377, 0, 0x82201, 5, 0, 0, {2400, 2400, 2400, 2400, 2400}, 12, 1, 0},
-                         {380, 0, 0x232301, 1, 9999, 0, {0, 0, 0, 0, 0}, 7, 2, 0}};
+MgEntry s_mini_gm_rows[] = { { 371, 0, 0x0, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
+                             { 362, 0, 0x10100, 2, 9999, 1, { 12, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 368, 0, 0xa0600, 3, 999999, 0, { 0, 0, 0, 0, 0 }, 11, 1, 0 },
+                             { 366, 0, 0x30300, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
+                             { 372, 0, 0x40400, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 15, 1, 0 },
+                             { 381, 0, 0xd0500, 2, 9999, 1, { 10, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 377, 0, 0x60a00, 5, 0, 0, { 1200, 1200, 1200, 1200, 1200 }, 12, 1, 0 },
+                             { 390, 0, 0x171300, 0, 0, 1, { 0, 0, 0, 0, 0 }, 19, 2, 0 },
+                             { 370, 0, 0x140800, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 11, 1, 0 },
+                             { 379, 0, 0x50900, 2, 9999, 1, { 10, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 376, 0, 0x20200, 3, 999999, 0, { 0, 0, 0, 0, 0 }, 10, 2, 0 },
+                             { 387, 0, 0x130b00, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 14, 1, 0 },
+                             { 384, 0, 0xc0c00, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 16, 1, 0 },
+                             { 383, 0, 0x90d00, 2, 9999, 1, { 10, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 378, 0, 0xe0e00, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 14, 1, 0 },
+                             { 380, 0, 0x160f00, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 8, 1, 0 },
+                             { 374, 0, 0x101000, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 12, 2, 0 },
+                             { 364, 0, 0x111100, 2, 9999, 1, { 10, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 389, 0, 0x121200, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 20, 2, 0 },
+                             { 367, 0, 0x70700, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 6, 0, 0 },
+                             { 373, 0, 0x1c1c01, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 15, 1, 0 },
+                             { 388, 0, 0x151500, 2, 9999, 1, { 10, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 376, 0, 0x221601, 3, 999999, 0, { 0, 0, 0, 0, 0 }, 10, 2, 0 },
+                             { 361, 0, 0xb1700, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 17, 2, 0 },
+                             { 371, 0, 0x181802, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
+                             { 382, 0, 0x191901, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 369, 0, 0x1a1a01, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 10, 1, 0 },
+                             { 386, 0, 0xf1b00, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 18, 2, 0 },
+                             { 375, 0, 0x1f1f01, 3, 999999, 0, { 0, 0, 0, 0, 0 }, 12, 2, 0 },
+                             { 363, 0, 0x1d1d01, 2, 9999, 1, { 15, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 378, 0, 0x1e1e01, 3, 9999, 0, { 0, 0, 0, 0, 0 }, 14, 1, 0 },
+                             { 365, 0, 0x1b1400, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 8, 2, 0 },
+                             { 385, 0, 0x202001, 3, 999999, 0, { 0, 0, 0, 0, 0 }, 16, 1, 0 },
+                             { 364, 0, 0x212101, 2, 9999, 1, { 10, 0, 0, 0, 0 }, 9, 2, 0 },
+                             { 377, 0, 0x82201, 5, 0, 0, { 2400, 2400, 2400, 2400, 2400 }, 12, 1, 0 },
+                             { 380, 0, 0x232301, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 7, 2, 0 } };
 
-OamAttr s_mini_gm_group_tab6[9] = {
-    {0x00f1, 0x81f1, 0x200e, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
-    {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
-    {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
-    {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
-    {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr s_mini_gm_group_tab1[9] = {
-    {0x00f1, 0x81f1, 0x100a, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
-    {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
-    {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
-    {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
-    {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr s_mini_gm_group_tab4[9] = {
-    {0x00f1, 0x81f1, 0x5016, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
-    {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
-    {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
-    {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
-    {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr s_mini_gm_group_tab3[9] = {
-    {0x00f1, 0x81f1, 0x3012, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
-    {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
-    {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
-    {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
-    {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr s_mini_gm_group_tab2[9] = {
-    {0x00f1, 0x81f1, 0x200e, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
-    {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
-    {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
-    {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
-    {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr s_mini_gm_group_tab5[9] = {
-    {0x00f1, 0x81f1, 0x100a, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
-    {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
-    {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
-    {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
-    {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr s_mini_gm_group_tab0[9] = {
-    {0x00f1, 0x81f1, 0x5016, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
-    {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
-    {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
-    {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
-    {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr s_mini_gm_group_tab7[9] = {
-    {0x00f1, 0x81f1, 0x3012, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
-    {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
-    {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
-    {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
-    {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr s_mini_gm_exit_button_oam[1] = {{0x00e0, 0xc1e0, 0x0198, 0xffff}};
-OamAttr s_mini_gm_page_arrow1[1] = {{0x80e0, 0xc1f0, 0x0194, 0xffff}};
-OamAttr s_mini_gm_page_arrow0[1] = {{0x80e0, 0xc1f0, 0x0190, 0xffff}};
-OamAttr s_mini_gm_digit9[1] = {{0x80f8, 0x01fc, 0x408f, 0xffff}};
-OamAttr s_mini_gm_digit8[1] = {{0x80f8, 0x01fc, 0x408e, 0xffff}};
-OamAttr s_mini_gm_digit7[1] = {{0x80f8, 0x01fc, 0x408d, 0xffff}};
-OamAttr s_mini_gm_digit6[1] = {{0x80f8, 0x01fc, 0x408c, 0xffff}};
-OamAttr s_mini_gm_digit5[1] = {{0x80f8, 0x01fc, 0x408b, 0xffff}};
-OamAttr s_mini_gm_digit4[1] = {{0x80f8, 0x01fc, 0x408a, 0xffff}};
-OamAttr s_mini_gm_digit3[1] = {{0x80f8, 0x01fc, 0x4089, 0xffff}};
-OamAttr s_mini_gm_digit2[1] = {{0x80f8, 0x01fc, 0x4088, 0xffff}};
-OamAttr s_mini_gm_digit1[1] = {{0x80f8, 0x01fc, 0x4087, 0xffff}};
-OamAttr s_mini_gm_digit0[1] = {{0x80f8, 0x01fc, 0x4086, 0xffff}};
-OamAttr s_mini_gm_record_label4[1] = {{0x00fc, 0x01fc, 0x70b4, 0xffff}};
-OamAttr s_mini_gm_record_label3[1] = {{0x00fc, 0x01fc, 0x7094, 0xffff}};
-OamAttr s_mini_gm_record_label2[1] = {{0x00f8, 0x41f8, 0x6095, 0xffff}};
-OamAttr s_mini_gm_record_label1[1] = {{0x00f8, 0x41f8, 0x6092, 0xffff}};
-OamAttr s_mini_gm_record_label0[1] = {{0x00f8, 0x41f8, 0x6090, 0xffff}};
-OamAttr s_mini_gm_new_badge_sprite0[2] = {{0x40f8, 0x81e0, 0x60c6, 0x0000},
-                                  {0x40f8, 0x8000, 0x60ca, 0xffff}};
-OamAttr s_mini_gm_new_badge_sprite1[2] = {{0x40f8, 0x81e0, 0x00c6, 0x0000},
-                                  {0x40f8, 0x8000, 0x00ca, 0xffff}};
-OamAttr s_mini_gm_saving_caption_oam[8] = {
-    {0x40f8, 0x8180, 0x4140, 0x0000}, {0x40f8, 0x81a0, 0x4144, 0x0000},
-    {0x40f8, 0x81c0, 0x4148, 0x0000}, {0x40f8, 0x81e0, 0x414c, 0x0000},
-    {0x40f8, 0x8000, 0x4150, 0x0000}, {0x40f8, 0x8020, 0x4154, 0x0000},
-    {0x40f8, 0x8040, 0x4158, 0x0000}, {0x40f8, 0x8060, 0x415c, 0xffff}};
-OamAttr s_mini_gm_caption_oam[10] = {
-    {0x40f8, 0x8180, 0x4100, 0x0000}, {0x40f8, 0x81a0, 0x4104, 0x0000},
-    {0x40f8, 0x81c0, 0x4108, 0x0000}, {0x40f8, 0x81e0, 0x410c, 0x0000},
-    {0x40f8, 0x8000, 0x4110, 0x0000}, {0x40f8, 0x8020, 0x4114, 0x0000},
-    {0x40f8, 0x8040, 0x4118, 0x0000}, {0x40f8, 0x8060, 0x411c, 0xffff},
-    {0x0000, 0x0000, 0x0000, 0x0000}, {0x0000, 0x0000, 0x0000, 0x0000}};
+OamAttr s_mini_gm_group_tab6[9] = { { 0x00f1, 0x81f1, 0x200e, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x7084, 0xffff } };
+OamAttr s_mini_gm_group_tab1[9] = { { 0x00f1, 0x81f1, 0x100a, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x4084, 0xffff } };
+OamAttr s_mini_gm_group_tab4[9] = { { 0x00f1, 0x81f1, 0x5016, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x7084, 0xffff } };
+OamAttr s_mini_gm_group_tab3[9] = { { 0x00f1, 0x81f1, 0x3012, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x4084, 0xffff } };
+OamAttr s_mini_gm_group_tab2[9] = { { 0x00f1, 0x81f1, 0x200e, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x4084, 0xffff } };
+OamAttr s_mini_gm_group_tab5[9] = { { 0x00f1, 0x81f1, 0x100a, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x7084, 0xffff } };
+OamAttr s_mini_gm_group_tab0[9] = { { 0x00f1, 0x81f1, 0x5016, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x4084, 0xffff } };
+OamAttr s_mini_gm_group_tab7[9] = { { 0x00f1, 0x81f1, 0x3012, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
+                                    { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
+                                    { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
+                                    { 0x0008, 0x4008, 0x7084, 0xffff } };
+OamAttr s_mini_gm_exit_button_oam[1] = { { 0x00e0, 0xc1e0, 0x0198, 0xffff } };
+OamAttr s_mini_gm_page_arrow1[1] = { { 0x80e0, 0xc1f0, 0x0194, 0xffff } };
+OamAttr s_mini_gm_page_arrow0[1] = { { 0x80e0, 0xc1f0, 0x0190, 0xffff } };
+OamAttr s_mini_gm_digit9[1] = { { 0x80f8, 0x01fc, 0x408f, 0xffff } };
+OamAttr s_mini_gm_digit8[1] = { { 0x80f8, 0x01fc, 0x408e, 0xffff } };
+OamAttr s_mini_gm_digit7[1] = { { 0x80f8, 0x01fc, 0x408d, 0xffff } };
+OamAttr s_mini_gm_digit6[1] = { { 0x80f8, 0x01fc, 0x408c, 0xffff } };
+OamAttr s_mini_gm_digit5[1] = { { 0x80f8, 0x01fc, 0x408b, 0xffff } };
+OamAttr s_mini_gm_digit4[1] = { { 0x80f8, 0x01fc, 0x408a, 0xffff } };
+OamAttr s_mini_gm_digit3[1] = { { 0x80f8, 0x01fc, 0x4089, 0xffff } };
+OamAttr s_mini_gm_digit2[1] = { { 0x80f8, 0x01fc, 0x4088, 0xffff } };
+OamAttr s_mini_gm_digit1[1] = { { 0x80f8, 0x01fc, 0x4087, 0xffff } };
+OamAttr s_mini_gm_digit0[1] = { { 0x80f8, 0x01fc, 0x4086, 0xffff } };
+OamAttr s_mini_gm_record_label4[1] = { { 0x00fc, 0x01fc, 0x70b4, 0xffff } };
+OamAttr s_mini_gm_record_label3[1] = { { 0x00fc, 0x01fc, 0x7094, 0xffff } };
+OamAttr s_mini_gm_record_label2[1] = { { 0x00f8, 0x41f8, 0x6095, 0xffff } };
+OamAttr s_mini_gm_record_label1[1] = { { 0x00f8, 0x41f8, 0x6092, 0xffff } };
+OamAttr s_mini_gm_record_label0[1] = { { 0x00f8, 0x41f8, 0x6090, 0xffff } };
+OamAttr s_mini_gm_new_badge_sprite0[2]
+        = { { 0x40f8, 0x81e0, 0x60c6, 0x0000 }, { 0x40f8, 0x8000, 0x60ca, 0xffff } };
+OamAttr s_mini_gm_new_badge_sprite1[2]
+        = { { 0x40f8, 0x81e0, 0x00c6, 0x0000 }, { 0x40f8, 0x8000, 0x00ca, 0xffff } };
+OamAttr s_mini_gm_saving_caption_oam[8]
+        = { { 0x40f8, 0x8180, 0x4140, 0x0000 }, { 0x40f8, 0x81a0, 0x4144, 0x0000 },
+            { 0x40f8, 0x81c0, 0x4148, 0x0000 }, { 0x40f8, 0x81e0, 0x414c, 0x0000 },
+            { 0x40f8, 0x8000, 0x4150, 0x0000 }, { 0x40f8, 0x8020, 0x4154, 0x0000 },
+            { 0x40f8, 0x8040, 0x4158, 0x0000 }, { 0x40f8, 0x8060, 0x415c, 0xffff } };
+OamAttr s_mini_gm_caption_oam[10]
+        = { { 0x40f8, 0x8180, 0x4100, 0x0000 }, { 0x40f8, 0x81a0, 0x4104, 0x0000 },
+            { 0x40f8, 0x81c0, 0x4108, 0x0000 }, { 0x40f8, 0x81e0, 0x410c, 0x0000 },
+            { 0x40f8, 0x8000, 0x4110, 0x0000 }, { 0x40f8, 0x8020, 0x4114, 0x0000 },
+            { 0x40f8, 0x8040, 0x4118, 0x0000 }, { 0x40f8, 0x8060, 0x411c, 0xffff },
+            { 0x0000, 0x0000, 0x0000, 0x0000 }, { 0x0000, 0x0000, 0x0000, 0x0000 } };
 
-OamAttr *s_mini_gm_group_tabs[] = {
+OamAttr* s_mini_gm_group_tabs[] = {
     s_mini_gm_group_tab0, s_mini_gm_group_tab1, s_mini_gm_group_tab2, s_mini_gm_group_tab3,
     s_mini_gm_group_tab4, s_mini_gm_group_tab5, s_mini_gm_group_tab6, s_mini_gm_group_tab7,
 };
-OamAttr *s_mini_gm_exit_button = s_mini_gm_exit_button_oam;
-OamAttr *s_mini_gm_page_arrows[] = {s_mini_gm_page_arrow0, s_mini_gm_page_arrow1};
-OamAttr *s_mini_gm_digits[] = {
-    s_mini_gm_digit0, s_mini_gm_digit1, s_mini_gm_digit2, s_mini_gm_digit3,
-    s_mini_gm_digit4, s_mini_gm_digit5, s_mini_gm_digit6, s_mini_gm_digit7,
-    s_mini_gm_digit8, s_mini_gm_digit9,
+OamAttr* s_mini_gm_exit_button = s_mini_gm_exit_button_oam;
+OamAttr* s_mini_gm_page_arrows[] = { s_mini_gm_page_arrow0, s_mini_gm_page_arrow1 };
+OamAttr* s_mini_gm_digits[] = {
+    s_mini_gm_digit0, s_mini_gm_digit1, s_mini_gm_digit2, s_mini_gm_digit3, s_mini_gm_digit4,
+    s_mini_gm_digit5, s_mini_gm_digit6, s_mini_gm_digit7, s_mini_gm_digit8, s_mini_gm_digit9,
 };
-OamAttr *s_mini_gm_record_labels[] = {
+OamAttr* s_mini_gm_record_labels[] = {
     s_mini_gm_record_label0, s_mini_gm_record_label1, s_mini_gm_record_label2,
     s_mini_gm_record_label3, s_mini_gm_record_label4,
 };
-OamAttr *s_mini_gm_new_badge[] = {s_mini_gm_new_badge_sprite0, s_mini_gm_new_badge_sprite1};
-OamAttr *s_mini_gm_saving_caption = s_mini_gm_saving_caption_oam;
-OamAttr *s_mini_gm_caption = s_mini_gm_caption_oam;
+OamAttr* s_mini_gm_new_badge[] = { s_mini_gm_new_badge_sprite0, s_mini_gm_new_badge_sprite1 };
+OamAttr* s_mini_gm_saving_caption = s_mini_gm_saving_caption_oam;
+OamAttr* s_mini_gm_caption = s_mini_gm_caption_oam;
 }
 void set_minigame_record(int a, int b, int v);
-int  get_minigame_record(int a, int b);
+int get_minigame_record(int a, int b);
 void mark_minigame_seen(int x);
-int  is_minigame_unseen(int r0);
+int is_minigame_unseen(int r0);
 int is_minigame_unlocked(int n);
-extern "C" void *load_file(int id);
-extern "C" void decompress_lz16(void *src, void *dst);
+extern "C" void* load_file(int id);
+extern "C" void decompress_lz16(void* src, void* dst);
 
-dScMiniGm_c *d_sc_mini_gm_c_class_init() {
+dScMiniGm_c* d_sc_mini_gm_c_class_init()
+{
     return new dScMiniGm_c();
 }
 
 s32 dScMiniGm_c::init_resources()
 {
     int i, j;
-    const MgEntry *tbl;
+    const MgEntry* tbl;
     int i2;
     int flag;
     int j2, j3;
-    const MgEntry *tbl2;
+    const MgEntry* tbl2;
     volatile u16 char_fill;
     volatile u16 scr_fill;
-    char *dst;
-    void *f;
+    char* dst;
+    void* f;
 
     load_text_narcs();
     load_archive(0);
@@ -394,10 +390,12 @@ s32 dScMiniGm_c::init_resources()
     GX_SetBankForOBJ(GX_VRAM_OBJ_64_E);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_F);
 
-    g_main_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 |
-                           DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
-    g_sub_screen_layers &=
-        ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
+    g_main_screen_layers
+            &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3
+                 | DISPLAY_LAYER_OBJ);
+    g_sub_screen_layers
+            &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3
+                 | DISPLAY_LAYER_OBJ);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
@@ -416,8 +414,9 @@ s32 dScMiniGm_c::init_resources()
     clear_debug_font_loaded();
 
     G2_SetBG2Priority(1);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000, GX_BG_CHARBASE_0x10000
+    );
     G2_BG2Mosaic(false);
     G2_SetBG2Offset(0, 0);
     set_bg2_offset(0, 0);
@@ -455,15 +454,17 @@ s32 dScMiniGm_c::init_resources()
     deallocate(f);
 
     G2S_SetBG2Priority(1);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
-                          GX_BG_CHARBASE_0x04000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000, GX_BG_CHARBASE_0x04000
+    );
     G2S_BG2Mosaic(false);
     G2S_SetBG2Offset(0, 0);
     set_sub_bg2_offset(0, 0);
 
     G2S_SetBG3Priority(MINIGM_SUB_BG3_PRIORITY);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
-                          GX_BG_CHARBASE_0x04000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000, GX_BG_CHARBASE_0x04000
+    );
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(m_sub_bg_scroll_x, 0);
     set_sub_bg3_offset(m_sub_bg_scroll_x, 0);
@@ -478,16 +479,21 @@ s32 dScMiniGm_c::init_resources()
     deallocate(f);
 
     G2S_SetBG0Priority(MINIGM_SUB_BG0_PRIORITY);
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_23);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_512x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x10000,
+            GX_BG_EXTPLTT_23
+    );
     G2S_BG0Mosaic(false);
     G2S_SetBG0Offset(m_sub_bg_scroll_x, 0);
     set_sub_bg0_offset(m_sub_bg_scroll_x, 0);
 
-    dst = (char *)G2S_GetBG0CharPtr();
+    dst = (char*)G2S_GetBG0CharPtr();
     char_fill = 0;
     MI_CpuFill16(dst, char_fill, MINIGM_BG0_CHAR_BYTES);
-    dst = (char *)G2S_GetBG0ScrPtr();
+    dst = (char*)G2S_GetBG0ScrPtr();
     scr_fill = MINIGM_SCREEN_FILL;
     MI_CpuFill16(dst, scr_fill, MINIGM_SCREEN_FILL_BYTES);
 
@@ -546,7 +552,8 @@ s32 dScMiniGm_c::init_resources()
     return 1;
 }
 
-void dScMiniGm_c::load_group_icons() {
+void dScMiniGm_c::load_group_icons()
+{
     int i;
     int row_b;
     int j;
@@ -562,7 +569,7 @@ void dScMiniGm_c::load_group_icons() {
     volatile u16 val_a;
     volatile u16 val_b;
     struct Off9 tbl;
-    void *f;
+    void* f;
     int fill;
     int nbytes;
     int t;
@@ -597,7 +604,7 @@ void dScMiniGm_c::load_group_icons() {
             int row;
             int col;
             int dest_off;
-            char *scr;
+            char* scr;
 
             off = tbl.v[i];
             row = n1;
@@ -605,8 +612,8 @@ void dScMiniGm_c::load_group_icons() {
                 col = n2;
                 dest_off = off << 1;
                 do {
-                    char *dstp;
-                    scr = (char *)G2S_GetBG0ScrPtr();
+                    char* dstp;
+                    scr = (char*)G2S_GetBG0ScrPtr();
                     dstp = scr + dest_off;
                     dstp = dest_off ? dstp : dstp;
                     val_a = (u16)fill;
@@ -622,23 +629,24 @@ void dScMiniGm_c::load_group_icons() {
             int row;
             int dest_off;
             int idx;
-            char *ch;
-            char *scr;
+            char* ch;
+            char* scr;
             int off;
             int q;
             int p;
 
             f = load_file(s_mini_gm_icon_chars[g_mg_group_base + j]);
-            decompress_lz16(f, (char *)G2S_GetBG0CharPtr() + MINIGM_BG0_CHAR_BYTES);
+            decompress_lz16(f, (char*)G2S_GetBG0CharPtr() + MINIGM_BG0_CHAR_BYTES);
             deallocate(f);
 
             row = m;
             dest_off = row;
             do {
                 idx = m_gfx_slot;
-                ch = (char *)G2S_GetBG0CharPtr();
-                scr = ch + (idx / MINIGM_SLOT_COLUMNS) * MINIGM_CHAR_SLOT_BYTES + (idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_ROW_BYTES + dest_off;
-                ch = (char *)G2S_GetBG0CharPtr();
+                ch = (char*)G2S_GetBG0CharPtr();
+                scr = ch + (idx / MINIGM_SLOT_COLUMNS) * MINIGM_CHAR_SLOT_BYTES
+                        + (idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_ROW_BYTES + dest_off;
+                ch = (char*)G2S_GetBG0CharPtr();
                 MI_CpuCopy32(ch + MINIGM_BG0_CHAR_BYTES + dest_off, scr, copy_len);
                 dest_off += MINIGM_CHAR_ROW_BYTES;
             } while (++row < MINIGM_GAMES_PER_GROUP);
@@ -657,12 +665,16 @@ void dScMiniGm_c::load_group_icons() {
                 q = q_init;
                 dest_off = off << 1;
                 do {
-                    char *dstp;
+                    char* dstp;
                     idx = m_gfx_slot;
-                    scr = (char *)G2S_GetBG0ScrPtr();
+                    scr = (char*)G2S_GetBG0ScrPtr();
                     dstp = scr + dest_off;
                     dstp = idx ? dstp : dstp;
-                    val_b = (u16)(q + (p + ((idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_TILES_W + ((idx / MINIGM_SLOT_COLUMNS) * MINIGM_SLOT_ROW_TILES + (idx << 12)))));
+                    val_b = (u16)(q
+                                  + (p
+                                     + ((idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_TILES_W
+                                        + ((idx / MINIGM_SLOT_COLUMNS) * MINIGM_SLOT_ROW_TILES + (idx << 12)))
+                                  ));
                     MI_CpuFill16(dstp, val_b, nbytes);
                     dest_off += sizeof(u16);
                     off += 1;
@@ -684,11 +696,12 @@ void dScMiniGm_c::load_group_icons() {
     } while (i < MINIGM_GAMES_PER_GROUP);
 }
 
-void dScMiniGm_c::load_icon_palette(int index) {
-    void *file = load_file(s_mini_gm_icon_palettes[index]);
+void dScMiniGm_c::load_icon_palette(int index)
+{
+    void* file = load_file(s_mini_gm_icon_palettes[index]);
     DC_FlushRange(file, MINIGM_ICON_PLTT_BYTES);
     u32 slot = m_gfx_slots[index / 4];
-    GXS_LoadBGPltt((u16 *)file + 16, slot << 5, MINIGM_TILE_BYTES);
+    GXS_LoadBGPltt((u16*)file + 16, slot << 5, MINIGM_TILE_BYTES);
     deallocate(file);
 }
 
@@ -736,9 +749,11 @@ s32 dScMiniGm_c::Behavior()
         }
     } else {
         m_arrow_bob_phase += 1;
-        if (m_arrow_bob_phase >= MINIGM_BLINK_PERIOD) m_arrow_bob_phase = 0;
+        if (m_arrow_bob_phase >= MINIGM_BLINK_PERIOD)
+            m_arrow_bob_phase = 0;
         m_icon_blink_phase += 1;
-        if (m_icon_blink_phase >= MINIGM_BLINK_PERIOD) m_icon_blink_phase = 0;
+        if (m_icon_blink_phase >= MINIGM_BLINK_PERIOD)
+            m_icon_blink_phase = 0;
     }
     update_group_tabs();
     update_page_arrows();
@@ -748,7 +763,8 @@ s32 dScMiniGm_c::Behavior()
     return 1;
 }
 
-void dScMiniGm_c::draw_records() {
+void dScMiniGm_c::draw_records()
+{
     int end;
     int i;
     int type;
@@ -822,7 +838,8 @@ void dScMiniGm_c::draw_records() {
     }
 }
 
-void dScMiniGm_c::draw_number(int x, int y, int val) {
+void dScMiniGm_c::draw_number(int x, int y, int val)
+{
     if (val == 0) {
         OAM::render_sub(s_mini_gm_digits[0], x, y, -1, 0);
         return;
@@ -846,7 +863,8 @@ void dScMiniGm_c::draw_number(int x, int y, int val) {
     } while (val > 0);
 }
 
-void dScMiniGm_c::draw_new_badges() {
+void dScMiniGm_c::draw_new_badges()
+{
     int g = m_icon_blink_phase >= MINIGM_BLINK_HALF;
     int start, end;
     if (g_mg_menu_page == 1) {
@@ -864,8 +882,13 @@ void dScMiniGm_c::draw_new_badges() {
             continue;
         if (is_new(g_mg_group_base + i * 4) == 0)
             continue;
-        OAM::render_sub(s_mini_gm_new_badge[g], s_mini_gm_badge_pos[i].x, s_mini_gm_badge_pos[i].y + MINIGM_BADGE_DY, -1,
-                       0);
+        OAM::render_sub(
+                s_mini_gm_new_badge[g],
+                s_mini_gm_badge_pos[i].x,
+                s_mini_gm_badge_pos[i].y + MINIGM_BADGE_DY,
+                -1,
+                0
+        );
     }
 }
 
@@ -879,9 +902,22 @@ s32 dScMiniGm_c::Render()
     int scale;
 
     if (g_mg_save_dirty == 1) {
-        OAM::Render(0, s_mini_gm_saving_caption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0,
+                s_mini_gm_saving_caption,
+                MINIGM_CAPTION_X,
+                MINIGM_CAPTION_Y,
+                -1,
+                0,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
     } else {
-        OAM::Render(0, s_mini_gm_caption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0, s_mini_gm_caption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1
+        );
     }
 
     y0 = MINIGM_TAB_Y0;
@@ -894,8 +930,8 @@ s32 dScMiniGm_c::Render()
         else
             blink = 0;
         for (j = 0; j < MINIGM_GAMES_PER_GROUP; j++) {
-            if (is_unlocked(s_mini_gm_group_bases[i] + j * 4) != 0 &&
-                is_new(j * 4 + s_mini_gm_group_bases[i]) != 0) {
+            if (is_unlocked(s_mini_gm_group_bases[i] + j * 4) != 0
+                && is_new(j * 4 + s_mini_gm_group_bases[i]) != 0) {
                 OAM::render_sub(s_mini_gm_new_badge[blink], MINIGM_TAB_X, y1, -1, 0);
                 break;
             }
@@ -917,10 +953,27 @@ s32 dScMiniGm_c::Render()
             else
                 scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             if (m_arrow_bob_phase < MINIGM_BLINK_HALF)
-                OAM::Render(1, s_mini_gm_page_arrows[0], MINIGM_PREV_ARROW_X - m_arrow_bob_phase / 2, MINIGM_ARROW_Y, -1, 0, scale, 0);
+                OAM::Render(
+                        1,
+                        s_mini_gm_page_arrows[0],
+                        MINIGM_PREV_ARROW_X - m_arrow_bob_phase / 2,
+                        MINIGM_ARROW_Y,
+                        -1,
+                        0,
+                        scale,
+                        0
+                );
             else
-                OAM::Render(1, s_mini_gm_page_arrows[0], MINIGM_PREV_ARROW_X - (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2, MINIGM_ARROW_Y, -1, 0,
-                            scale, 0);
+                OAM::Render(
+                        1,
+                        s_mini_gm_page_arrows[0],
+                        MINIGM_PREV_ARROW_X - (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2,
+                        MINIGM_ARROW_Y,
+                        -1,
+                        0,
+                        scale,
+                        0
+                );
         } else if (has_second_page() != 0) {
             t = m_next_page_timer;
             if (t < MINIGM_BUMP_START)
@@ -930,10 +983,27 @@ s32 dScMiniGm_c::Render()
             else
                 scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             if (m_arrow_bob_phase < MINIGM_BLINK_HALF)
-                OAM::Render(1, s_mini_gm_page_arrows[1], m_arrow_bob_phase / 2 + MINIGM_NEXT_ARROW_X, MINIGM_ARROW_Y, -1, 0, scale, 0);
+                OAM::Render(
+                        1,
+                        s_mini_gm_page_arrows[1],
+                        m_arrow_bob_phase / 2 + MINIGM_NEXT_ARROW_X,
+                        MINIGM_ARROW_Y,
+                        -1,
+                        0,
+                        scale,
+                        0
+                );
             else
-                OAM::Render(1, s_mini_gm_page_arrows[1], (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2 + MINIGM_NEXT_ARROW_X, MINIGM_ARROW_Y, -1, 0,
-                            scale, 0);
+                OAM::Render(
+                        1,
+                        s_mini_gm_page_arrows[1],
+                        (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2 + MINIGM_NEXT_ARROW_X,
+                        MINIGM_ARROW_Y,
+                        -1,
+                        0,
+                        scale,
+                        0
+                );
         }
     }
 
@@ -952,10 +1022,10 @@ s32 dScMiniGm_c::Render()
 }
 
 void dScMiniGm_c::on_pending_destroy()
-{
-}
+{ }
 
-void dScMiniGm_c::update_group_tabs() {
+void dScMiniGm_c::update_group_tabs()
+{
     if (g_scene_fader->is_at_start() == 0)
         return;
     if (m_exiting != 0)
@@ -993,11 +1063,12 @@ void dScMiniGm_c::update_group_tabs() {
             int i;
             int lo;
             int hi;
-            for (i = 0, lo = MINIGM_TAB_TOUCH_TOP, hi = MINIGM_TAB_TOUCH_BOTTOM; i < MINIGM_NUM_GROUPS; i++, lo += MINIGM_TAB_PITCH, hi += MINIGM_TAB_PITCH) {
+            for (i = 0, lo = MINIGM_TAB_TOUCH_TOP, hi = MINIGM_TAB_TOUCH_BOTTOM; i < MINIGM_NUM_GROUPS;
+                 i++, lo += MINIGM_TAB_PITCH, hi += MINIGM_TAB_PITCH) {
                 int e = s_mini_gm_group_bases[i];
                 if (g_mg_group_base != e) {
                     unsigned char ix = g_active_player_slot;
-                    TouchInfo *touch = &g_touch_info[ix];
+                    TouchInfo* touch = &g_touch_info[ix];
                     if (touch->x <= MINIGM_TAB_TOUCH_W && touch->y >= lo && touch->y <= hi) {
                         g_mg_group_base = e;
                         m_group_base = e;
@@ -1018,11 +1089,12 @@ void dScMiniGm_c::update_group_tabs() {
             int i;
             int lo;
             int hi;
-            for (i = 0, lo = MINIGM_TAB_TOUCH_TOP, hi = MINIGM_TAB_TOUCH_BOTTOM; i < MINIGM_NUM_GROUPS; i++, lo += MINIGM_TAB_PITCH, hi += MINIGM_TAB_PITCH) {
+            for (i = 0, lo = MINIGM_TAB_TOUCH_TOP, hi = MINIGM_TAB_TOUCH_BOTTOM; i < MINIGM_NUM_GROUPS;
+                 i++, lo += MINIGM_TAB_PITCH, hi += MINIGM_TAB_PITCH) {
                 int e = s_mini_gm_group_bases[i];
                 if (m_group_base != e) {
                     unsigned char ix = g_active_player_slot;
-                    TouchInfo *touch = &g_touch_info[ix];
+                    TouchInfo* touch = &g_touch_info[ix];
                     if (touch->x <= MINIGM_TAB_TOUCH_W && touch->y >= lo && touch->y <= hi) {
                         m_group_base = e;
                         sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
@@ -1034,7 +1106,8 @@ void dScMiniGm_c::update_group_tabs() {
     }
 }
 
-void dScMiniGm_c::update_page_arrows() {
+void dScMiniGm_c::update_page_arrows()
+{
     if (g_scene_fader->is_at_start() == 0)
         return;
     if (m_exiting != 0)
@@ -1057,11 +1130,14 @@ void dScMiniGm_c::update_page_arrows() {
             if (g_touch_info[idx].edge)
                 has = 1;
         }
-        if (has == 0) return;
+        if (has == 0)
+            return;
         if (g_mg_menu_page == 0) {
             u8 v = g_touch_info[idx].x;
-            if (v < MINIGM_EXIT_X - MINIGM_EXIT_HALF) return;
-            if (v > MINIGM_EXIT_X + MINIGM_EXIT_HALF) return;
+            if (v < MINIGM_EXIT_X - MINIGM_EXIT_HALF)
+                return;
+            if (v > MINIGM_EXIT_X + MINIGM_EXIT_HALF)
+                return;
             if (g_touch_info[idx].y < MINIGM_ARROW_TOUCH_Y0)
                 return;
             if (g_touch_info[idx].y > MINIGM_ARROW_TOUCH_Y1)
@@ -1071,8 +1147,10 @@ void dScMiniGm_c::update_page_arrows() {
             return;
         } else {
             u8 v = g_touch_info[idx].x;
-            if (v < MINIGM_PREV_TOUCH_X0) return;
-            if (v > MINIGM_PREV_TOUCH_X1) return;
+            if (v < MINIGM_PREV_TOUCH_X0)
+                return;
+            if (v > MINIGM_PREV_TOUCH_X1)
+                return;
             if (g_touch_info[idx].y < MINIGM_ARROW_TOUCH_Y0)
                 return;
             if (g_touch_info[idx].y > MINIGM_ARROW_TOUCH_Y1)
@@ -1092,11 +1170,16 @@ void dScMiniGm_c::update_game_select()
 
     if (g_scene_fader->is_at_start() == 0)
         return;
-    if (m_exiting != 0) return;
-    if (m_page_flipped == 1) return;
-    if (m_prev_page_timer > 0) return;
-    if (m_next_page_timer > 0) return;
-    if (m_exit_timer > 0) return;
+    if (m_exiting != 0)
+        return;
+    if (m_page_flipped == 1)
+        return;
+    if (m_prev_page_timer > 0)
+        return;
+    if (m_next_page_timer > 0)
+        return;
+    if (m_exit_timer > 0)
+        return;
 
     sel = -1;
     ok = 0;
@@ -1108,19 +1191,23 @@ void dScMiniGm_c::update_game_select()
         if (g_mg_menu_page == 0) {
             for (row = 0; row < MINIGM_GRID_ROWS; row++) {
                 for (int col = 0; col < MINIGM_GRID_COLS; col++) {
-                    if (g_touch_info[g_active_player_slot].x >= MINIGM_GRID_X + col * MINIGM_CELL_W &&
-                        g_touch_info[g_active_player_slot].x < MINIGM_GRID_X + MINIGM_CELL_W + col * MINIGM_CELL_W &&
-                        g_touch_info[g_active_player_slot].y >= MINIGM_GRID_Y + row * MINIGM_CELL_H &&
-                        g_touch_info[g_active_player_slot].y < MINIGM_GRID_Y + MINIGM_CELL_H + row * MINIGM_CELL_H)
-                        sel = g_mg_group_base + (row * MINIGM_GRID_COLS * MINIGM_ICON_STRIDE + col * MINIGM_ICON_STRIDE);
+                    if (g_touch_info[g_active_player_slot].x >= MINIGM_GRID_X + col * MINIGM_CELL_W
+                        && g_touch_info[g_active_player_slot].x
+                                < MINIGM_GRID_X + MINIGM_CELL_W + col * MINIGM_CELL_W
+                        && g_touch_info[g_active_player_slot].y >= MINIGM_GRID_Y + row * MINIGM_CELL_H
+                        && g_touch_info[g_active_player_slot].y
+                                < MINIGM_GRID_Y + MINIGM_CELL_H + row * MINIGM_CELL_H)
+                        sel = g_mg_group_base
+                                + (row * MINIGM_GRID_COLS * MINIGM_ICON_STRIDE + col * MINIGM_ICON_STRIDE);
                 }
             }
         } else {
             for (int col = 0; col < MINIGM_GRID_COLS; col++) {
-                if (g_touch_info[g_active_player_slot].x >= MINIGM_ROW_X + col * MINIGM_CELL_W &&
-                    g_touch_info[g_active_player_slot].x < MINIGM_ROW_X + MINIGM_CELL_W + col * MINIGM_CELL_W &&
-                    g_touch_info[g_active_player_slot].y >= MINIGM_ROW_Y &&
-                    g_touch_info[g_active_player_slot].y < MINIGM_ROW_Y + MINIGM_CELL_H)
+                if (g_touch_info[g_active_player_slot].x >= MINIGM_ROW_X + col * MINIGM_CELL_W
+                    && g_touch_info[g_active_player_slot].x
+                            < MINIGM_ROW_X + MINIGM_CELL_W + col * MINIGM_CELL_W
+                    && g_touch_info[g_active_player_slot].y >= MINIGM_ROW_Y
+                    && g_touch_info[g_active_player_slot].y < MINIGM_ROW_Y + MINIGM_CELL_H)
                     sel = g_mg_group_base + (MINIGM_PAGE1_FIRST_GAME + col * MINIGM_ICON_STRIDE);
             }
         }
@@ -1132,7 +1219,7 @@ void dScMiniGm_c::update_game_select()
         return;
 
     {
-        const MgEntry *src = &s_mini_gm_rows[sel];
+        const MgEntry* src = &s_mini_gm_rows[sel];
         g_mg_last_selected[0] = sel;
         g_mg_menu_row.id = src->id;
         g_mg_menu_row.scene_param = src->scene_param;
@@ -1149,14 +1236,16 @@ void dScMiniGm_c::update_game_select()
     dScene_c::set_faders(&g_scene_wipe);
     g_scene_wipe.set_type(0);
     g_mg_menu_row.level = m_start_level;
-    dScene_c::start_scene_fade(s_mini_gm_rows[g_mg_last_selected[0]].id,
-                             s_mini_gm_rows[g_mg_last_selected[0]].scene_param, 0);
+    dScene_c::start_scene_fade(
+            s_mini_gm_rows[g_mg_last_selected[0]].id, s_mini_gm_rows[g_mg_last_selected[0]].scene_param, 0
+    );
     Sound::stop_loaded_music_layer1(MINIGM_MUSIC_FADE_FRAMES);
     m_exiting = 1;
     g_mini_gm_launched_game = 1;
 }
 
-void dScMiniGm_c::update_exit_button() {
+void dScMiniGm_c::update_exit_button()
+{
     if (g_scene_fader->is_at_start() == 0)
         return;
     if (m_exiting != 0)
@@ -1175,18 +1264,24 @@ void dScMiniGm_c::update_exit_button() {
         if (g_touch_info[i].edge != 0)
             ok = true;
     }
-    if (!ok) return;
+    if (!ok)
+        return;
     unsigned char x = g_touch_info[i].x;
-    if (x < MINIGM_EXIT_X - MINIGM_EXIT_HALF) return;
-    if (x > MINIGM_EXIT_X + MINIGM_EXIT_HALF) return;
+    if (x < MINIGM_EXIT_X - MINIGM_EXIT_HALF)
+        return;
+    if (x > MINIGM_EXIT_X + MINIGM_EXIT_HALF)
+        return;
     unsigned char y = g_touch_info[i].y;
-    if (y < MINIGM_EXIT_Y - MINIGM_EXIT_HALF) return;
-    if (y > MINIGM_EXIT_Y + MINIGM_EXIT_HALF) return;
+    if (y < MINIGM_EXIT_Y - MINIGM_EXIT_HALF)
+        return;
+    if (y > MINIGM_EXIT_Y + MINIGM_EXIT_HALF)
+        return;
     sound_play_bank2_2_d(NCS_SE_SYS_TITLE_RETBUTTON);
     m_exit_timer = MINIGM_EXIT_FRAMES;
 }
 
-void dScMiniGm_c::update_page_scroll() {
+void dScMiniGm_c::update_page_scroll()
+{
     if (g_scene_fader->is_at_start() == 0)
         return;
     if (m_exiting != 0)
@@ -1218,7 +1313,8 @@ void dScMiniGm_c::update_page_scroll() {
     g_sub_bg3_h_offset = (short)m_sub_bg_scroll_x;
 }
 
-int dScMiniGm_c::has_second_page() {
+int dScMiniGm_c::has_second_page()
+{
     int i, j;
     for (i = 0; i < MINIGM_NUM_GROUPS; i++) {
         for (j = MINIGM_PAGE1_FIRST_ROW; j < MINIGM_GAMES_PER_GROUP; j++) {
@@ -1229,14 +1325,16 @@ int dScMiniGm_c::has_second_page() {
     return 0;
 }
 
-int dScMiniGm_c::is_unlocked(int n) {
+int dScMiniGm_c::is_unlocked(int n)
+{
     if (n < MINIGM_NUM_FREE_GAMES) {
         return 1;
     }
     return is_minigame_unlocked(n - MINIGM_NUM_FREE_GAMES);
 }
 
-int dScMiniGm_c::is_new(int n) {
+int dScMiniGm_c::is_new(int n)
+{
     if (n < MINIGM_NUM_FREE_GAMES) {
         return is_minigame_unseen(n + MINIGM_NUM_GAMES - MINIGM_NUM_FREE_GAMES);
     } else {
@@ -1244,7 +1342,8 @@ int dScMiniGm_c::is_new(int n) {
     }
 }
 
-void dScMiniGm_c::clear_new(int n) {
+void dScMiniGm_c::clear_new(int n)
+{
     int seen = is_new(n);
     if (seen == 0)
         return;
@@ -1255,24 +1354,29 @@ void dScMiniGm_c::clear_new(int n) {
     g_mg_save_dirty = 1;
 }
 
-int dScMiniGm_c::get_save_table(int i) {
+int dScMiniGm_c::get_save_table(int i)
+{
     return ((u32)s_mini_gm_rows[i].scene_param >> 8) & MINIGM_SCENE_PARAM_MASK;
 }
 
-int dScMiniGm_c::get_record(int b, int c) {
+int dScMiniGm_c::get_record(int b, int c)
+{
     int res = get_save_table(b);
     return get_minigame_record(res, c);
 }
 
-void dScMiniGm_c::set_record(int a1, int r2, int r3) {
+void dScMiniGm_c::set_record(int a1, int r2, int r3)
+{
     int r5 = r2;
     int r4 = r3;
     int r0 = get_save_table(a1);
     set_minigame_record(r0, r5, r4);
 }
 
-void dScMiniGm_c::save_if_dirty() {
-    if (g_mg_save_dirty != 1) return;
+void dScMiniGm_c::save_if_dirty()
+{
+    if (g_mg_save_dirty != 1)
+        return;
     if (g_scene_fader->is_at_start() == 0)
         return;
     SaveData::save_minigames(&g_minigame_save);

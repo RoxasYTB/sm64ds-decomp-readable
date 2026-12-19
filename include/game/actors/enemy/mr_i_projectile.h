@@ -18,7 +18,8 @@ struct daEyBm_c : dActor_c {
     u16 m_life_timer;
     u8 pad_332[0x2];
 
-    virtual ~daEyBm_c() {}
+    virtual ~daEyBm_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -28,9 +29,8 @@ struct daEyBm_c : dActor_c {
     virtual int on_yoshi_try_eat();
 
 private:
-
     void spawn_destroy_effect();
-    void update_collision(dBgCh_Actr &collision);
+    void update_collision(dBgCh_Actr& collision);
     void hurt_player();
     void update_shadow();
 };

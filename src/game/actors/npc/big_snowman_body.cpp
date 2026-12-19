@@ -36,7 +36,9 @@ extern dClipper g_clipper;
 extern Matrix4x3 g_view_mtx;
 }
 
-enum BgSnmBdyAssetId { ASSET_BIG_SNOWMAN_BODY_BMD = 0x02ad };
+enum BgSnmBdyAssetId {
+    ASSET_BIG_SNOWMAN_BODY_BMD = 0x02ad
+};
 
 ModelFile g_bg_snm_bdy_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
 
@@ -48,22 +50,24 @@ ModelFile g_bg_snm_bdy_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
 #define SNM_BDY_STATE_RESPAWN 5
 
 daBgSnmBdy_c::StateEntry g_bg_snm_bdy_states[6] = {
-    {&daBgSnmBdy_c::init_state0, &daBgSnmBdy_c::State0},
-    {&daBgSnmBdy_c::init_state1, &daBgSnmBdy_c::State1},
-    {&daBgSnmBdy_c::init_state2, &daBgSnmBdy_c::State2},
-    {&daBgSnmBdy_c::init_state3, &daBgSnmBdy_c::State3},
-    {&daBgSnmBdy_c::init_state4, &daBgSnmBdy_c::State4},
-    {&daBgSnmBdy_c::init_state5, &daBgSnmBdy_c::state5},
+    { &daBgSnmBdy_c::init_state0, &daBgSnmBdy_c::State0 },
+    { &daBgSnmBdy_c::init_state1, &daBgSnmBdy_c::State1 },
+    { &daBgSnmBdy_c::init_state2, &daBgSnmBdy_c::State2 },
+    { &daBgSnmBdy_c::init_state3, &daBgSnmBdy_c::State3 },
+    { &daBgSnmBdy_c::init_state4, &daBgSnmBdy_c::State4 },
+    { &daBgSnmBdy_c::init_state5, &daBgSnmBdy_c::state5 },
 };
 
 Vector3 g_bg_snm_bdy_reach_point(-0xad0000, 0x290000, -0x9d0000);
 Vector3 g_bg_snm_bdy_landing_point(-0x1004000, -0x591000, 0x6fe000);
 
-static inline int FX_Mul(int v1, int v2) {
+static inline int FX_Mul(int v1, int v2)
+{
     return (int)(((s64)v1 * v2 + 0x800) >> 12);
 }
 
-static inline int FX_Mul32x64c(int v32, s64 v64c) {
+static inline int FX_Mul32x64c(int v32, s64 v64c)
+{
     return (int)(((s64)v32 * v64c + 0x80000000LL) >> 32);
 }
 
@@ -71,39 +75,35 @@ static inline int FX_Mul32x64c(int v32, s64 v64c) {
 
 #define ANGLE_FULL_TURN 0xffff
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline short abs_angle(short angle) {
+static inline short abs_angle(short angle)
+{
     if (angle < 0)
         angle = -angle;
     return angle;
 }
 
-daBgSnmBdy_c *da_bg_snm_bdy_c_class_init() {
+daBgSnmBdy_c* da_bg_snm_bdy_c_class_init()
+{
     return new daBgSnmBdy_c();
 }
 
-SpawnInfo<daBgSnmBdy_c> g_profile_big_snowman_body = {
-    da_bg_snm_bdy_c_class_init,
-    0x0112,
-    0x0085,
-    2,
-    0x82000,
-    0x82000,
-    0x01000000,
-    0x01000000
-};
+SpawnInfo<daBgSnmBdy_c> g_profile_big_snowman_body
+        = { da_bg_snm_bdy_c_class_init, 0x0112, 0x0085, 2, 0x82000, 0x82000, 0x01000000, 0x01000000 };
 
 int daBgSnmBdy_c::init_resources()
 {
     Vector3 pos;
-    BMDFile *file = dExtSimpleModel_c::load_file(g_bg_snm_bdy_model_file);
+    BMDFile* file = dExtSimpleModel_c::load_file(g_bg_snm_bdy_model_file);
     m_model.set_file(file, 1, 1);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
@@ -150,8 +150,7 @@ int daBgSnmBdy_c::Render()
 }
 
 void daBgSnmBdy_c::on_pending_destroy()
-{
-}
+{ }
 
 int daBgSnmBdy_c::cleanup_resources()
 {
@@ -195,7 +194,7 @@ int daBgSnmBdy_c::init_state0()
 
 int daBgSnmBdy_c::State0()
 {
-    daPly_c *player = closest_player();
+    daPly_c* player = closest_player();
     if (vec3_horz_dist(&m_pos, &player->m_pos) < FX32_CONST(270)) {
         if (player->start_talk(*this, 1)) {
             m_talk_player = player;
@@ -221,20 +220,20 @@ int daBgSnmBdy_c::State1()
     message_pos.z = m_pos.z;
     message_pos.y += FX32_CONST(150);
     switch (m_substate) {
-    case 0:
-        if (m_talk_player->show_message(*this, SNM_BDY_MSG_TALK, &message_pos, 0, 0) == 0)
+        case 0:
+            if (m_talk_player->show_message(*this, SNM_BDY_MSG_TALK, &message_pos, 0, 0) == 0)
+                break;
+            m_substate++;
             break;
-        m_substate++;
-        break;
-    case 1:
-        if (m_talk_player->get_talk_state() != PLAYER_TALK_NONE)
+        case 1:
+            if (m_talk_player->get_talk_state() != PLAYER_TALK_NONE)
+                break;
+            m_substate++;
             break;
-        m_substate++;
-        break;
-    case 2:
-        if (dec_if_above0_short(&m_state_timer) == 0)
-            set_state(SNM_BDY_STATE_ROLL);
-        break;
+        case 2:
+            if (dec_if_above0_short(&m_state_timer) == 0)
+                set_state(SNM_BDY_STATE_ROLL);
+            break;
     }
     return 1;
 }
@@ -295,43 +294,49 @@ int daBgSnmBdy_c::init_state3()
     return 1;
 }
 
-int daBgSnmBdy_c::State3() {
+int daBgSnmBdy_c::State3()
+{
     switch (m_substate) {
-    case 0: {
-        int dist_to_landing = vec3_horz_dist(&g_bg_snm_bdy_landing_point, &m_pos);
-        update_angle(m_angle.y, vec3_horz_angle(&m_pos, &g_bg_snm_bdy_landing_point), SNM_BDY_TURN_SHIFT, DEG(8.4375));
-        m_prev_angle.y = m_angle.y;
-        Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
-        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0);
-        if (dist_to_landing < FX32_CONST(380)) {
-            daBgSnmHed_c *head =
-                (daBgSnmHed_c *)dActor_c::find_with_actor_id(ACTOR_BIG_SNOWMAN_HEAD, 0);
-            head->m_body_arriving = 1;
-            play_bank3_sound_at(NCS_SE_SCT_GYK_JUMP, &m_cam_space_pos);
-            m_speed.y = FX32_CONST(29);
-            m_horz_speed = FX32_CONST(14);
-            m_substate++;
-        }
-    } break;
-    case 1:
-        if (m_with_mesh_clsn.just_hit_ground() != 0) {
-            Vector3 land_pos;
-            land_pos.x = m_pos.x;
-            land_pos.y = m_pos.y;
-            land_pos.z = m_pos.z;
-            earthquake(land_pos, FX32_CONST(1500));
-            m_pos.x = g_bg_snm_bdy_landing_point.x;
-            m_pos.y = g_bg_snm_bdy_landing_point.y;
-            m_pos.z = g_bg_snm_bdy_landing_point.z;
-            m_angle.x = 0;
-            m_angle.y = DEG(-90);
-            m_horz_speed = 0;
-            m_substate++;
-        }
-        break;
-    case 2:
-    default:
-        break;
+        case 0: {
+            int dist_to_landing = vec3_horz_dist(&g_bg_snm_bdy_landing_point, &m_pos);
+            update_angle(
+                    m_angle.y,
+                    vec3_horz_angle(&m_pos, &g_bg_snm_bdy_landing_point),
+                    SNM_BDY_TURN_SHIFT,
+                    DEG(8.4375)
+            );
+            m_prev_angle.y = m_angle.y;
+            Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+            m_sound_id
+                    = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0);
+            if (dist_to_landing < FX32_CONST(380)) {
+                daBgSnmHed_c* head = (daBgSnmHed_c*)dActor_c::find_with_actor_id(ACTOR_BIG_SNOWMAN_HEAD, 0);
+                head->m_body_arriving = 1;
+                play_bank3_sound_at(NCS_SE_SCT_GYK_JUMP, &m_cam_space_pos);
+                m_speed.y = FX32_CONST(29);
+                m_horz_speed = FX32_CONST(14);
+                m_substate++;
+            }
+        } break;
+        case 1:
+            if (m_with_mesh_clsn.just_hit_ground() != 0) {
+                Vector3 land_pos;
+                land_pos.x = m_pos.x;
+                land_pos.y = m_pos.y;
+                land_pos.z = m_pos.z;
+                earthquake(land_pos, FX32_CONST(1500));
+                m_pos.x = g_bg_snm_bdy_landing_point.x;
+                m_pos.y = g_bg_snm_bdy_landing_point.y;
+                m_pos.z = g_bg_snm_bdy_landing_point.z;
+                m_angle.x = 0;
+                m_angle.y = DEG(-90);
+                m_horz_speed = 0;
+                m_substate++;
+            }
+            break;
+        case 2:
+        default:
+            break;
     }
 
     update_roll_angle();
@@ -404,15 +409,17 @@ void daBgSnmBdy_c::update_model()
     drop_shadow_rad_height(m_shadow_model, m_shadow_mat, m_radius << 1, m_radius << 1, SNM_BDY_SHADOW_ALPHA);
 }
 
-void daBgSnmBdy_c::update_ground_collision(dBgCh_Actr *mc)
+void daBgSnmBdy_c::update_ground_collision(dBgCh_Actr* mc)
 {
     Vector3 normal;
-    dBgPi *floorResult;
+    dBgPi* floorResult;
     d_bg_ch_actr_update_continuous_veneer(mc);
-    if (mc->is_on_ground() == 0) return;
+    if (mc->is_on_ground() == 0)
+        return;
     floorResult = mc->get_floor_result();
     floorResult->surface.copy_normal_to(normal);
-    if (normal.y == 0) return;
+    if (normal.y == 0)
+        return;
     {
         int along_x = FX_Mul(normal.x, m_speed.x);
         int along_z = FX_Mul(normal.z, m_speed.z);
@@ -422,12 +429,13 @@ void daBgSnmBdy_c::update_ground_collision(dBgCh_Actr *mc)
 
 int daBgSnmBdy_c::hurt_player()
 {
-    dActor_c *actor;
+    dActor_c* actor;
     u32 id;
     Vector3 pos;
 
     id = m_cylinder.other_owner;
-    if (id == 0) return 0;
+    if (id == 0)
+        return 0;
     actor = dActor_c::find_with_id(id);
     if (actor == 0 || !is_player_actor(actor))
         return 0;
@@ -435,7 +443,7 @@ int daBgSnmBdy_c::hurt_player()
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
-        static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+        static_cast<daPly_c*>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
     return 1;
 }
@@ -471,8 +479,8 @@ int daBgSnmBdy_c::is_player_near_center()
     int body_angle = vec3_horz_angle(&g_bg_snm_bdy_landing_point, &m_pos);
     int player_angle = vec3_horz_angle(&g_bg_snm_bdy_landing_point, &m_talk_player->m_pos);
     int angleDiff = body_angle - player_angle;
-    if ((player_dist < body_dist && abs_angle((short)angleDiff) < DEG(9.84375)) ||
-        vec3_dist(&g_bg_snm_bdy_landing_point, &m_talk_player->m_pos) < FX32_CONST(768))
+    if ((player_dist < body_dist && abs_angle((short)angleDiff) < DEG(9.84375))
+        || vec3_dist(&g_bg_snm_bdy_landing_point, &m_talk_player->m_pos) < FX32_CONST(768))
         return 1;
     return 0;
 }

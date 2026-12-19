@@ -1,7 +1,8 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "menu/util/menu_math.h"
 
-int math_split_digits(int value, int digit_count, char *digits, int base) {
+int math_split_digits(int value, int digit_count, char* digits, int base)
+{
     int significant = 0;
     int found_first = 0;
     int place_value = 1;

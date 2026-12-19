@@ -18,7 +18,8 @@ struct daObjTbox_c : dActor_c {
 
     typedef void (daObjTbox_c::*StateFunc)();
 
-    virtual ~daObjTbox_c() {}
+    virtual ~daObjTbox_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();

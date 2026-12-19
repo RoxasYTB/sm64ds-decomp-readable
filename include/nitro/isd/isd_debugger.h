@@ -7,7 +7,10 @@
 extern "C" {
 #endif
 
-typedef enum { OVERLAYPROC_ARM9, OVERLAYPROC_ARM7 } OVERLAYPROC;
+typedef enum {
+    OVERLAYPROC_ARM9,
+    OVERLAYPROC_ARM7
+} OVERLAYPROC;
 
 int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC, u32, u32, u32);
 int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC, u32, u32);

@@ -5,7 +5,8 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjFl_London_c : dBgActor_c {
-    virtual ~daObjFl_London_c() {}
+    virtual ~daObjFl_London_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

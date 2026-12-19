@@ -19,7 +19,8 @@ struct daDgr_c : dBgActor_c {
     u32 m_dust_particle1;
     u32 m_dust_particle2;
 
-    virtual ~daDgr_c() {}
+    virtual ~daDgr_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

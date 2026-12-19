@@ -3,6 +3,7 @@
 
 #pragma long_calls on
 
-void menu_state_free(void *state) {
+void menu_state_free(void* state)
+{
     menu_mem_free(state);
 }

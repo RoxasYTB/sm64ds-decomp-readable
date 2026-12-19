@@ -2,13 +2,14 @@
 #include "menu/gfx2d/menu_sprite.h"
 #include "menu/core/menu_memory.h"
 
-Ov007Sprite *sprite_create(int count) {
-    Ov007Sprite *sprite = (Ov007Sprite *)menu_mem_alloc(0, sizeof(Ov007Sprite));
+Ov007Sprite* sprite_create(int count)
+{
+    Ov007Sprite* sprite = (Ov007Sprite*)menu_mem_alloc(0, sizeof(Ov007Sprite));
     int i;
 
     sprite->frame = 0;
     sprite->frameCount = count;
-    sprite->frames = (void **)menu_mem_alloc(0, count << 2);
+    sprite->frames = (void**)menu_mem_alloc(0, count << 2);
     for (i = 0; i < count; i++) {
         sprite->frames[i] = 0;
     }
@@ -22,7 +23,7 @@ Ov007Sprite *sprite_create(int count) {
     sprite->width = sprite->height;
 
     {
-        VecFx32 z3 = {0, 0, 0};
+        VecFx32 z3 = { 0, 0, 0 };
         sprite->pos = z3;
 
         sprite->world_height = 0;
@@ -34,7 +35,7 @@ Ov007Sprite *sprite_create(int count) {
         sprite->rot_x = sprite->rot_y;
 
         {
-            VecFx32 z3b = {0, 0, 0};
+            VecFx32 z3b = { 0, 0, 0 };
             sprite->pos_offset = z3b;
         }
     }
@@ -58,7 +59,7 @@ Ov007Sprite *sprite_create(int count) {
     sprite->shadow_polygon_id = SPRITE_SHADOW_POLYGON_ID;
 
     {
-        VecFx16 zero = {0, 0, 0};
+        VecFx16 zero = { 0, 0, 0 };
         sprite->shadow_offset = zero;
     }
     sprite->tilemap = 0;

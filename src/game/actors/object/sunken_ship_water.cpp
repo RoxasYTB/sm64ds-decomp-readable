@@ -1,4 +1,7 @@
-enum DAObjKsWaterAssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 0x068a };
+enum DAObjKsWaterAssetId {
+    ASSET_KS_MIZU_BMD = 0x0689,
+    ASSET_KS_MIZU_KCL = 0x068a
+};
 
 #include "audio/sound_player.h"
 
@@ -22,29 +25,37 @@ extern ModelFile g_ks_mizu_model_file;
 extern BTAFile s_obj_ks_water_tex_anim;
 extern CLPSBlock s_obj_ks_water_clps;
 
-daObjKsWater_c *da_obj_ks_water_c_class_init() {
+daObjKsWater_c* da_obj_ks_water_c_class_init()
+{
     return new daObjKsWater_c();
 }
 
-int daObjKsWater_c::init_resources() {
+int daObjKsWater_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_ks_mizu_model_file), 1, -1);
-    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_ks_mizu_model_file.file_ptr, s_obj_ks_water_tex_anim);
+    dExtAnmTexSRT_c::prepare(*(BMDFile*)g_ks_mizu_model_file.file_ptr, s_obj_ks_water_tex_anim);
     m_texture_transformer.set_file(s_obj_ks_water_tex_anim, ANIM_LOOP, FX32_ONE, 0);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(g_ks_mizu_collision_file), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
-                          s_obj_ks_water_clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(g_ks_mizu_collision_file),
+            m_clsn_mat,
+            FX32_CONST(1.0),
+            m_angle.y,
+            s_obj_ks_water_clps
+    );
     m_mesh_collider.Enable(this);
     m_original_pos_y = m_pos.y;
     return 1;
 }
 
-int daObjKsWater_c::Behavior() {
+int daObjKsWater_c::Behavior()
+{
     if (m_chests_open == 0) {
         int ok = 1;
-        dActor_c *p = dActor_c::find_with_actor_id(ACTOR_TREASURE_BOX, 0);
+        dActor_c* p = dActor_c::find_with_actor_id(ACTOR_TREASURE_BOX, 0);
         while (p != 0) {
-            int state = ((daObjTbox_c *)p)->m_state;
+            int state = ((daObjTbox_c*)p)->m_state;
             int cond = 1;
             if (state != 1) {
                 if (state != OBJ_KS_WATER_TBOX_STATE_OPEN)
@@ -61,7 +72,9 @@ int daObjKsWater_c::Behavior() {
         if (d < 0)
             d = -d;
         if (d < FX32_CONST(2350)) {
-            m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0);
+            m_sound_id = Sound::play_long(
+                    m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0
+            );
             m_pos.y -= FX32_CONST(5);
         }
     }
@@ -72,13 +85,15 @@ int daObjKsWater_c::Behavior() {
     return 1;
 }
 
-int daObjKsWater_c::Render() {
+int daObjKsWater_c::Render()
+{
     m_texture_transformer.Update(m_model.data);
     m_model.Render(0);
     return 1;
 }
 
-int daObjKsWater_c::cleanup_resources() {
+int daObjKsWater_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }

@@ -3,6 +3,7 @@
 
 #pragma long_calls on
 
-void char_record_free(void *block) {
+void char_record_free(void* block)
+{
     menu_mem_free(block);
 }

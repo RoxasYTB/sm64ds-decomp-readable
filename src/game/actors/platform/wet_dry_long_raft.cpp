@@ -1,4 +1,7 @@
-enum DAObjWcObj06AssetId { ASSET_WC_OBJ06_BMD = 0x06d5, ASSET_WC_OBJ06_KCL = 0x06d6 };
+enum DAObjWcObj06AssetId {
+    ASSET_WC_OBJ06_BMD = 0x06d5,
+    ASSET_WC_OBJ06_KCL = 0x06d6
+};
 
 #include "game/actors/platform/wet_dry_long_raft.h"
 #include "engine/collision/terrain_query_ray.h"
@@ -19,11 +22,13 @@ enum {
     RAY_START_ABOVE = 0x14000
 };
 
-daObjWcObj06_c *da_obj_wc_obj06_c_class_init() {
+daObjWcObj06_c* da_obj_wc_obj06_c_class_init()
+{
     return new daObjWcObj06_c();
 }
 
-int daObjWcObj06_c::init_resources() {
+int daObjWcObj06_c::init_resources()
+{
     Vector3 start, end;
     int water_y;
     int x, y, z;

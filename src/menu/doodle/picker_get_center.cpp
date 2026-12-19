@@ -6,7 +6,8 @@
 #include "menu/doodle/doodle.h"
 #include "msl/msl_stdlib.h"
 
-void picker_get_center(Ov007Picker *self, VecFx32 *out) {
+void picker_get_center(Ov007Picker* self, VecFx32* out)
+{
     int i;
     int minX, maxX, minY, maxY;
     int min_x_index, min_y_index, max_x_index, max_y_index;
@@ -16,8 +17,17 @@ void picker_get_center(Ov007Picker *self, VecFx32 *out) {
     maxY = OV007_INT_MIN;
     camera_unproject(self->camera, 0, 0, -self->camera->distance, out);
     for (i = 0; i < self->group_count; i++) {
-        VecFx32 *points = self->group_points[i];
-        math_get_point_bounds(points, self->groups[i]->point_count, &min_x_index, &max_x_index, &min_y_index, &max_y_index, 0, 0);
+        VecFx32* points = self->group_points[i];
+        math_get_point_bounds(
+                points,
+                self->groups[i]->point_count,
+                &min_x_index,
+                &max_x_index,
+                &min_y_index,
+                &max_y_index,
+                0,
+                0
+        );
         if (points[min_x_index].x < minX)
             minX = points[min_x_index].x;
         if (points[max_x_index].x > maxX)

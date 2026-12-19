@@ -19,11 +19,11 @@ extern "C" {
 #endif
 
 void OS_InitLock(void);
-s32 OSi_DoLockByWord(u16, OSLockWord *, void (*)(void), u32);
-s32 OS_TryLockByWord(u16, OSLockWord *, void (*)(void));
-s32 OSi_DoUnlockByWord(u16, OSLockWord *, void (*)(void), u32);
-s32 OS_UnlockByWord(u16, OSLockWord *, void (*)(void));
-s32 OSi_DoTryLockByWord(u16, OSLockWord *, void (*)(void), u32);
+s32 OSi_DoLockByWord(u16, OSLockWord*, void (*)(void), u32);
+s32 OS_TryLockByWord(u16, OSLockWord*, void (*)(void));
+s32 OSi_DoUnlockByWord(u16, OSLockWord*, void (*)(void), u32);
+s32 OS_UnlockByWord(u16, OSLockWord*, void (*)(void));
+s32 OSi_DoTryLockByWord(u16, OSLockWord*, void (*)(void), u32);
 s32 OS_UnlockCartridge(u16);
 s32 OS_UnLockCartridge(u16);
 s32 OS_TryLockCartridge(u16);
@@ -33,7 +33,7 @@ s32 OS_TryLockCard(u16);
 s32 OS_UnlockCard(u16);
 void OSi_AllocateCardBus(void);
 void OSi_FreeCardBus(void);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *);
+u16 OS_ReadOwnerOfLockWord(OSLockWord*);
 void OSi_WaitByLoop(void);
 s32 OS_GetLockID(void);
 void OS_ReleaseLockID(u16);

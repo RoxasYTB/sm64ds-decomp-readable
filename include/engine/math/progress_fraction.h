@@ -3,7 +3,8 @@
 
 #include "nitro/fx/fx_types.h"
 
-static inline int progress_ratio(int ticks, int frames) {
+static inline int progress_ratio(int ticks, int frames)
+{
     if (ticks <= 0)
         return 0;
     if (ticks >= frames)
@@ -11,7 +12,8 @@ static inline int progress_ratio(int ticks, int frames) {
     return FX_DivS32(ticks << 12, frames);
 }
 
-static inline int range_ratio(int v, int lo, int hi) {
+static inline int range_ratio(int v, int lo, int hi)
+{
     if (v <= lo)
         return 0;
     if (v >= hi)

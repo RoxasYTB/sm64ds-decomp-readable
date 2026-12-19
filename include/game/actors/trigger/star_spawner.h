@@ -5,7 +5,8 @@
 #include "game/actor/game_actor.h"
 
 struct daSCre_c : dActor_c {
-    virtual ~daSCre_c() {}
+    virtual ~daSCre_c()
+    { }
     virtual s32 Behavior();
 };
 

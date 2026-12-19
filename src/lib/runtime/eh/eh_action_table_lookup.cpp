@@ -1,13 +1,14 @@
 #include "runtime/cxx_runtime.h"
 
-extern int EH_GetIndexTableBounds(ActionIterator *info, int pc);
-extern struct EHIndexEntry *EH_SearchIndexTable(struct EHIndexEntry *base, int count, unsigned int key);
-extern unsigned char *EH_SkipActionTableHeader(unsigned char *p);
-extern unsigned char *ReadUnsignedVarInt(unsigned char *p, int *out);
+extern int EH_GetIndexTableBounds(ActionIterator* info, int pc);
+extern struct EHIndexEntry* EH_SearchIndexTable(struct EHIndexEntry* base, int count, unsigned int key);
+extern unsigned char* EH_SkipActionTableHeader(unsigned char* p);
+extern unsigned char* ReadUnsignedVarInt(unsigned char* p, int* out);
 
-void EH_FindActionTable(int pc, ActionIterator *info) {
-    struct EHIndexEntry *e;
-    unsigned char *p;
+void EH_FindActionTable(int pc, ActionIterator* info)
+{
+    struct EHIndexEntry* e;
+    unsigned char* p;
     int gap, length, actionOffset;
     unsigned int end;
     unsigned int acc;
@@ -21,9 +22,9 @@ void EH_FindActionTable(int pc, ActionIterator *info) {
     if (!e)
         return;
     if (e->sizeFlags & 1)
-        info->mActionTable = (unsigned char *)&e->table;
+        info->mActionTable = (unsigned char*)&e->table;
     else
-        info->mActionTable = (unsigned char *)e->table;
+        info->mActionTable = (unsigned char*)e->table;
     info->mFuncStart = e->start;
     end = pc - e->start;
     p = EH_SkipActionTableHeader(info->mActionTable);

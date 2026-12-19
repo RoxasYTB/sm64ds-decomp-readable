@@ -31,32 +31,28 @@ extern ModelFile g_km1_dorifu4_model_file;
 extern ClsnFile g_km1_dorifu4_collision_file;
 extern CLPSBlock s_km1_dorifu4_clps;
 
-daObjKm1_Dorifu_c *da_obj_km1_dorifu_c_class_init() {
+daObjKm1_Dorifu_c* da_obj_km1_dorifu_c_class_init()
+{
     return new daObjKm1_Dorifu_c();
 }
 
-extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_km1_dorifu = {
-    da_obj_km1_dorifu_c_class_init,
-    0x0086,
-    0x00af,
-    0,
-    0x00500000,
-    0x01000000,
-    0x02000000,
-    0};
+extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_km1_dorifu
+        = { da_obj_km1_dorifu_c_class_init, 0x0086, 0x00af, 0, 0x00500000, 0x01000000, 0x02000000, 0 };
 
-DaObjDorifuResources s_km1_dorifu_resources[5] = {
-    {&g_km1_dorifu0_model_file, &g_km1_dorifu0_collision_file, &s_km1_dorifu0_clps},
-    {&g_km1_dorifu1_model_file, &g_km1_dorifu1_collision_file, &s_km1_dorifu1_clps},
-    {&g_km1_dorifu2_model_file, &g_km1_dorifu2_collision_file, &s_km1_dorifu2_clps},
-    {&g_km1_dorifu3_model_file, &g_km1_dorifu3_collision_file, &s_km1_dorifu3_clps},
-    {&g_km1_dorifu4_model_file, &g_km1_dorifu4_collision_file, &s_km1_dorifu4_clps}};
+DaObjDorifuResources s_km1_dorifu_resources[5]
+        = { { &g_km1_dorifu0_model_file, &g_km1_dorifu0_collision_file, &s_km1_dorifu0_clps },
+            { &g_km1_dorifu1_model_file, &g_km1_dorifu1_collision_file, &s_km1_dorifu1_clps },
+            { &g_km1_dorifu2_model_file, &g_km1_dorifu2_collision_file, &s_km1_dorifu2_clps },
+            { &g_km1_dorifu3_model_file, &g_km1_dorifu3_collision_file, &s_km1_dorifu3_clps },
+            { &g_km1_dorifu4_model_file, &g_km1_dorifu4_collision_file, &s_km1_dorifu4_clps } };
 
-s32 daObjKm1_Dorifu_c::init_resources() {
+s32 daObjKm1_Dorifu_c::init_resources()
+{
     return daObjDorifu_c::init_resources(s_km1_dorifu_resources);
 }
 
-s32 daObjKm1_Dorifu_c::cleanup_resources() {
+s32 daObjKm1_Dorifu_c::cleanup_resources()
+{
     return daObjDorifu_c::cleanup_resources(s_km1_dorifu_resources);
 }
 

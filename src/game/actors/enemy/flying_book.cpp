@@ -44,7 +44,9 @@ enum {
     HIT_STOMPED = -2
 };
 
-enum { FLIGHT_SPEED = 0x32000 };
+enum {
+    FLIGHT_SPEED = 0x32000
+};
 
 #define BOOK_PARTNER_X_STEP 0x1f4
 #define BOOK_PARTNER_X_HALF_STEP 0xfa
@@ -65,7 +67,7 @@ enum { FLIGHT_SPEED = 0x32000 };
 #define BOOK_SPIT_OUT_FRAME 5
 #define BOOK_GEN_INTERVAL 40
 
-u8 s_book_push_order[4] = {0, 1, 3, 0};
+u8 s_book_push_order[4] = { 0, 1, 3, 0 };
 
 extern "C" ModelFile g_book_model_file;
 extern "C" ModelFile g_nom_book_model_file;
@@ -74,15 +76,18 @@ extern "C" AnimFile g_book_attack_loop_animation_file;
 
 #pragma defer_codegen off
 
-daBook_c::~daBook_c() {}
+daBook_c::~daBook_c()
+{ }
 
-daBookGen_c::~daBookGen_c() {}
+daBookGen_c::~daBookGen_c()
+{ }
 
-void daBook_c::aim_at_player() {
-    daPly_c *player = closest_player();
+void daBook_c::aim_at_player()
+{
+    daPly_c* player = closest_player();
     if (!player)
         return;
-    Vector3 *player_pos = &player->m_pos;
+    Vector3* player_pos = &player->m_pos;
     Vector3 target;
     target.x = player_pos->x;
     target.y = player_pos->y;
@@ -94,18 +99,19 @@ void daBook_c::aim_at_player() {
     m_aim_roll = DEG(90);
 }
 
-void daBook_c::spawn_shoot_book() {
+void daBook_c::spawn_shoot_book()
+{
     int bit = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & 1;
     if (m_touched_player == 0)
         return;
     {
-        dActor_c *partner = dActor_c::find_with_id(m_linked_actor_id);
+        dActor_c* partner = dActor_c::find_with_id(m_linked_actor_id);
         if (partner == 0)
             return;
         {
             struct Vector3 pos;
             struct Vector316 rot;
-            int *fp = &partner->m_pos.x;
+            int* fp = &partner->m_pos.x;
             int mul = BOOK_PARTNER_X_STEP * bit;
             int x = fp[0];
             int dx = mul - BOOK_PARTNER_X_HALF_STEP;
@@ -131,11 +137,13 @@ void daBook_c::spawn_shoot_book() {
     }
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
-int daBook_c::check_attacks() {
+int daBook_c::check_attacks()
+{
     int r = get_hit_type();
     if (r == HIT_ATTACKED) {
         die();
@@ -175,15 +183,16 @@ int daBook_c::check_attacks() {
     return 1;
 }
 
-int daBook_c::get_hit_type() {
+int daBook_c::get_hit_type()
+{
     u32 id;
-    daPly_c *found;
+    daPly_c* found;
     int t;
 
     id = md_cc_ac_pos_c.other_owner;
     if (id == 0)
         return HIT_NONE;
-    found = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+    found = static_cast<daPly_c*>(dActor_c::find_with_id(id));
     if (found == 0)
         return HIT_NONE;
 
@@ -206,7 +215,7 @@ int daBook_c::get_hit_type() {
         return HIT_ATTACKED;
 
     if (bumped_underneath_by_player(*found) != 0) {
-        Vector3 *p = &found->m_speed;
+        Vector3* p = &found->m_speed;
         Vector3 v(p->x, 0, p->z);
         found->m_speed = v;
         m_touched_player = found;
@@ -229,81 +238,83 @@ int daBook_c::get_hit_type() {
     return HIT_TOUCHED_PLAYER;
 }
 
-void daBook_c::update_switch_book() {
-    daTrsTrap_c *partner;
+void daBook_c::update_switch_book()
+{
+    daTrsTrap_c* partner;
 
     dActor_c::find_with_id(m_linked_actor_id);
-    partner = (daTrsTrap_c *)dActor_c::find_with_id(m_linked_actor_id);
+    partner = (daTrsTrap_c*)dActor_c::find_with_id(m_linked_actor_id);
     if (partner == 0)
         return;
 
     switch (m_state) {
-    case STATE_SWITCH_WAIT:
-        if ((partner->m_book_flags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0)
-            return;
-        m_state = STATE_SWITCH_RETRACT;
-        m_state_timer = 0;
-        return;
-    case STATE_SWITCH_RETRACT: {
-        if (m_state_timer != 0) {
-            m_state_timer -= 1;
-            return;
-        }
-        m_pos.z -= FX32_CONST(4);
-        if (m_home_pos_z - m_pos.z < FX32_CONST(40))
-            return;
-        m_pos.z = m_home_pos_z - FX32_CONST(40);
-        m_state = STATE_SWITCH_READY;
-        md_cc_ac_pos_c.flags &= ~HIT_ATTACKED;
-        return;
-    }
-    case STATE_SWITCH_READY: {
-        if (get_hit_type() <= 0)
-            return;
-        m_state = STATE_SWITCH_PUSH;
-        md_cc_ac_pos_c.flags |= HIT_ATTACKED;
-        Sound::play_bank0(SFX_SWITCH_PUSH, m_cam_space_pos);
-        return;
-    }
-    case STATE_SWITCH_PUSH: {
-        m_pos.z += FX32_CONST(10);
-        if (m_pos.z < m_home_pos_z)
-            return;
-        {
-            int idx = param1;
-            if ((partner->m_book_flags & BOOKSHELF_BOOKS_MASK) != s_book_push_order[idx])
-                spawn_shoot_book();
-        }
-        m_touched_player = 0;
-        partner->on_book_switch((1u << param1) & 0xff);
-        m_pos.z = m_home_pos_z;
-        m_state = STATE_SWITCH_DONE;
-        return;
-    }
-    case STATE_SWITCH_DONE: {
-        if ((partner->m_book_flags & (1 << param1)) == 0) {
+        case STATE_SWITCH_WAIT:
+            if ((partner->m_book_flags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0)
+                return;
             m_state = STATE_SWITCH_RETRACT;
-            m_state_timer = BOOK_SWITCH_RETRACT_FRAMES;
+            m_state_timer = 0;
+            return;
+        case STATE_SWITCH_RETRACT: {
+            if (m_state_timer != 0) {
+                m_state_timer -= 1;
+                return;
+            }
+            m_pos.z -= FX32_CONST(4);
+            if (m_home_pos_z - m_pos.z < FX32_CONST(40))
+                return;
+            m_pos.z = m_home_pos_z - FX32_CONST(40);
+            m_state = STATE_SWITCH_READY;
+            md_cc_ac_pos_c.flags &= ~HIT_ATTACKED;
             return;
         }
-        if (partner->m_state == BOOKSHELF_STATE_SLIDE) {
-            m_pos.x += FX32_CONST(5);
-            if (m_pos.x < -FX32_CONST(1500))
+        case STATE_SWITCH_READY: {
+            if (get_hit_type() <= 0)
+                return;
+            m_state = STATE_SWITCH_PUSH;
+            md_cc_ac_pos_c.flags |= HIT_ATTACKED;
+            Sound::play_bank0(SFX_SWITCH_PUSH, m_cam_space_pos);
+            return;
+        }
+        case STATE_SWITCH_PUSH: {
+            m_pos.z += FX32_CONST(10);
+            if (m_pos.z < m_home_pos_z)
+                return;
+            {
+                int idx = param1;
+                if ((partner->m_book_flags & BOOKSHELF_BOOKS_MASK) != s_book_push_order[idx])
+                    spawn_shoot_book();
+            }
+            m_touched_player = 0;
+            partner->on_book_switch((1u << param1) & 0xff);
+            m_pos.z = m_home_pos_z;
+            m_state = STATE_SWITCH_DONE;
+            return;
+        }
+        case STATE_SWITCH_DONE: {
+            if ((partner->m_book_flags & (1 << param1)) == 0) {
+                m_state = STATE_SWITCH_RETRACT;
+                m_state_timer = BOOK_SWITCH_RETRACT_FRAMES;
+                return;
+            }
+            if (partner->m_state == BOOKSHELF_STATE_SLIDE) {
+                m_pos.x += FX32_CONST(5);
+                if (m_pos.x < -FX32_CONST(1500))
+                    return;
+                mark_for_destruction();
+                return;
+            }
+            if (partner->m_state != BOOKSHELF_STATE_WAIT_CHIME_END)
                 return;
             mark_for_destruction();
             return;
         }
-        if (partner->m_state != BOOKSHELF_STATE_WAIT_CHIME_END)
+        default:
             return;
-        mark_for_destruction();
-        return;
-    }
-    default:
-        return;
     }
 }
 
-void daBook_c::state_yoshi_skid() {
+void daBook_c::state_yoshi_skid()
+{
     m_with_mesh_clsn.set_radius(FX32_CONST(100));
     if (m_spit_out_timer != 0) {
         m_spit_out_timer--;
@@ -323,7 +334,8 @@ void daBook_c::state_yoshi_skid() {
     update_pos(0);
 }
 
-void daBook_c::state_spawned() {
+void daBook_c::state_spawned()
+{
     m_coin_type = ENEMY_COIN_NONE;
     m_state_timer++;
     if (m_state_timer >= BOOK_TILT_FRAMES) {
@@ -336,7 +348,8 @@ void daBook_c::state_spawned() {
     update_pos(0);
 }
 
-void daBook_c::state_fly() {
+void daBook_c::state_fly()
+{
     if (m_uses_anm_model != 0) {
         m_anm_model.Advance();
     }
@@ -354,7 +367,7 @@ void daBook_c::state_fly() {
         return;
     {
         Vector3 normal;
-        dBgPi *w = m_with_mesh_clsn.get_wall_result();
+        dBgPi* w = m_with_mesh_clsn.get_wall_result();
         w->surface.copy_normal_to(normal);
         short angle = cstd::atan2(normal.x, normal.z);
         if (get_subtraction(m_prev_angle.y, angle) <= DEG(90))
@@ -365,7 +378,8 @@ void daBook_c::state_fly() {
     play_bank3_sound_at(SFX_IMPACT, &m_cam_space_pos);
 }
 
-void daBook_c::state_wind_up() {
+void daBook_c::state_wind_up()
+{
     if (check_attacks())
         return;
 
@@ -377,7 +391,7 @@ void daBook_c::state_wind_up() {
     }
 
     if (m_anm_model.Finished()) {
-        m_anm_model.set_anim((BCAFile *)g_book_attack_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_book_attack_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_state = STATE_FLY;
         m_horz_speed = 0;
         aim_at_player();
@@ -424,18 +438,19 @@ void daBook_c::state_wind_up() {
     }
 }
 
-void daBook_c::state_tilt_back() {
+void daBook_c::state_tilt_back()
+{
     int r = check_attacks();
     if (r)
         return;
     if (approach_linear(m_angle.x, DEG(-45), BOOK_PITCH_STEP)) {
         int s;
         m_horz_speed = 0;
-        s = m_anm_model.set_file((BMDFile *)g_book_model_file.file_ptr, 1, -1);
+        s = m_anm_model.set_file((BMDFile*)g_book_model_file.file_ptr, 1, -1);
         if (s == 0)
             return;
         m_state = STATE_WIND_UP;
-        m_anm_model.set_anim((BCAFile *)g_book_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_book_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         m_uses_anm_model = 1;
         m_state_timer = 0;
         m_pos.y += FX32_CONST(50);
@@ -444,11 +459,12 @@ void daBook_c::state_tilt_back() {
     update_pos(0);
 }
 
-void daBook_c::state_wait() {
+void daBook_c::state_wait()
+{
     Vector3 v;
-    daPly_c *p = closest_player();
+    daPly_c* p = closest_player();
     {
-        int *s = &p->m_pos.x;
+        int* s = &p->m_pos.x;
         v.x = s[0];
         v.y = s[1];
         v.z = s[2];
@@ -464,36 +480,38 @@ void daBook_c::state_wait() {
     m_horz_speed = FX32_CONST(5);
     m_state_timer = 0;
     {
-        u32 *p234 = &md_cc_ac_pos_c.flags;
+        u32* p234 = &md_cc_ac_pos_c.flags;
         *p234 = *p234 & ~1;
     }
     play_bank3_sound_at(SFX_TAKE_OFF, &m_cam_space_pos);
 }
 
-void daBook_c::update_flying_book() {
+void daBook_c::update_flying_book()
+{
     switch (m_state) {
-    case STATE_WAIT:
-        state_wait();
-        break;
-    case STATE_TILT_BACK:
-        state_tilt_back();
-        break;
-    case STATE_WIND_UP:
-        state_wind_up();
-        break;
-    case STATE_FLY:
-        state_fly();
-        break;
-    case STATE_SPAWNED:
-        state_spawned();
-        break;
-    case STATE_YOSHI_SKID:
-        state_yoshi_skid();
-        break;
+        case STATE_WAIT:
+            state_wait();
+            break;
+        case STATE_TILT_BACK:
+            state_tilt_back();
+            break;
+        case STATE_WIND_UP:
+            state_wind_up();
+            break;
+        case STATE_FLY:
+            state_fly();
+            break;
+        case STATE_SPAWNED:
+            state_spawned();
+            break;
+        case STATE_YOSHI_SKID:
+            state_yoshi_skid();
+            break;
     }
 }
 
-void daBook_c::die() {
+void daBook_c::die()
+{
     if (m_coin_type) {
         int param = m_area_id;
         dActor_c::spawn(BLUE_COIN_ACTOR_ID, BOOK_BLUE_COIN_PARAM, m_pos, 0, param, -1);
@@ -502,8 +520,9 @@ void daBook_c::die() {
     mark_for_destruction();
 }
 
-void daBook_c::update_model_matrix() {
-    Matrix4x3 *m = (m_uses_anm_model != 0) ? &m_anm_model.mat4x3 : &m_model.mat4x3;
+void daBook_c::update_model_matrix()
+{
+    Matrix4x3* m = (m_uses_anm_model != 0) ? &m_anm_model.mat4x3 : &m_model.mat4x3;
     matrix4_x3_from_rotation_zxy_ext(m, m_angle.x, m_angle.y, m_angle.z);
     m->t.x = m_pos.x >> 3;
     m->t.y = m_pos.y >> 3;
@@ -513,10 +532,13 @@ void daBook_c::update_model_matrix() {
     m_shadow_mat.t.x = m_pos.x >> 3;
     m_shadow_mat.t.y = m_home_pos_y >> 3;
     m_shadow_mat.t.z = m_pos.z >> 3;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, m_scale.x * BOOK_SHADOW_SCALE, FX32_CONST(300), BOOK_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_mat, m_scale.x * BOOK_SHADOW_SCALE, FX32_CONST(300), BOOK_SHADOW_ALPHA
+    );
 }
 
-int daBook_c::cleanup_resources() {
+int daBook_c::cleanup_resources()
+{
     g_book_model_file.Release();
     g_nom_book_model_file.Release();
     g_book_attack_animation_file.Release();
@@ -525,14 +547,16 @@ int daBook_c::cleanup_resources() {
     return 1;
 }
 
-int daBookGen_c::cleanup_resources() {
+int daBookGen_c::cleanup_resources()
+{
     g_book_model_file.Release();
     g_nom_book_model_file.Release();
     unload_blue_coin_model();
     return 1;
 }
 
-int daBook_c::Render() {
+int daBook_c::Render()
+{
     bool is_hidden = m_flags & MFLAG_YOSHI_MOUTH_B;
     if (is_hidden != 0)
         return 1;
@@ -545,7 +569,8 @@ int daBook_c::Render() {
     return 1;
 }
 
-int daBook_c::Behavior() {
+int daBook_c::Behavior()
+{
     make_vanish_luigi_work_by_ptr(&md_cc_ac_pos_c);
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         if (m_eaten_by_yoshi != 0 && m_spit_out_timer == BOOK_SPIT_OUT_FRAME) {
@@ -559,12 +584,12 @@ int daBook_c::Behavior() {
         return 1;
     }
     switch (m_kind) {
-    case KIND_FLYING_BOOK:
-        update_flying_book();
-        break;
-    case KIND_SWITCH_BOOK:
-        update_switch_book();
-        break;
+        case KIND_FLYING_BOOK:
+            update_flying_book();
+            break;
+        case KIND_SWITCH_BOOK:
+            update_switch_book();
+            break;
     }
     update_model_matrix();
     md_cc_ac_pos_c.clear();
@@ -573,12 +598,13 @@ int daBook_c::Behavior() {
     return 1;
 }
 
-int daBookGen_c::Behavior() {
+int daBookGen_c::Behavior()
+{
     if (m_spawn_timer > BOOK_GEN_INTERVAL) {
-        daPly_c *player = closest_player();
+        daPly_c* player = closest_player();
         if (player != 0) {
             Vector3 target;
-            Vector3 *ps = &player->m_pos;
+            Vector3* ps = &player->m_pos;
             target = *ps;
 
             if (vec3_horz_dist(&m_pos, &target) < FX32_CONST(600)) {
@@ -596,7 +622,8 @@ int daBookGen_c::Behavior() {
     return 1;
 }
 
-int daBook_c::init_resources() {
+int daBook_c::init_resources()
+{
     dExtSimpleModel_c::load_file(g_book_model_file);
     dExtSimpleModel_c::load_file(g_nom_book_model_file);
     dExtFrameCtrl_c::load_file(g_book_attack_animation_file);
@@ -622,7 +649,7 @@ int daBook_c::init_resources() {
     m_home_pos_y = m_pos.y;
     m_home_pos_z = m_pos.z;
 
-    if (m_model.set_file((BMDFile *)g_nom_book_model_file.file_ptr, 1, -1) == 0)
+    if (m_model.set_file((BMDFile*)g_nom_book_model_file.file_ptr, 1, -1) == 0)
         return 0;
 
     m_shadow_mat = IDENTITY_MATRIX4X3;
@@ -655,7 +682,8 @@ int daBook_c::init_resources() {
     return 1;
 }
 
-int daBookGen_c::init_resources() {
+int daBookGen_c::init_resources()
+{
     m_spawn_timer = 0;
     dExtSimpleModel_c::load_file(g_book_model_file);
     dExtSimpleModel_c::load_file(g_nom_book_model_file);
@@ -663,29 +691,35 @@ int daBookGen_c::init_resources() {
     return 1;
 }
 
-s32 daBook_c::on_aimed_at_with_egg() {
+s32 daBook_c::on_aimed_at_with_egg()
+{
     if (is_actor_id(this, KILLER_BOOK_ACTOR_ID))
         return 0;
     return FX32_CONST(25);
 }
 
-s32 daBook_c::on_yoshi_try_eat() {
+s32 daBook_c::on_yoshi_try_eat()
+{
     return is_actor_id(this, KILLER_BOOK_ACTOR_ID) ? YOSHI_EAT_HURTS : YOSHI_EAT_NONE;
 }
 
-daBook_c *da_book_c_class_init_book_switch() {
+daBook_c* da_book_c_class_init_book_switch()
+{
     return new daBook_c;
 }
 
-daBookGen_c *da_book_gen_c_class_init() {
+daBookGen_c* da_book_gen_c_class_init()
+{
     return new daBookGen_c;
 }
 
-daBook_c *da_book_c_class_init_killer_book() {
+daBook_c* da_book_c_class_init_killer_book()
+{
     return new daBook_c;
 }
 
-daBook_c *da_book_c_class_init_shoot_book() {
+daBook_c* da_book_c_class_init_shoot_book()
+{
     return new daBook_c;
 }
 
@@ -701,32 +735,17 @@ ModelFile g_nom_book_model_file(ASSET_NOM_BOOK_BMD);
 AnimFile g_book_attack_animation_file(ASSET_BOOK_ATTACK_BCA);
 AnimFile g_book_attack_loop_animation_file(ASSET_BOOK_ATTACK_LOOP_BCA);
 
-extern "C" SpawnInfo<daBook_c> g_profile_killer_book = {da_book_c_class_init_killer_book,
-                                                        327,
-                                                        328,
-                                                        0x10000002,
-                                                        0x00064000,
-                                                        0x00064000,
-                                                        0x01000000,
-                                                        0x01000000};
+extern "C" SpawnInfo<daBook_c> g_profile_killer_book = {
+    da_book_c_class_init_killer_book, 327, 328, 0x10000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000
+};
 
-extern "C" SpawnInfo<daBookGen_c> g_profile_book_generator = {
-    da_book_gen_c_class_init, 328, 329, 0x00000001, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daBookGen_c> g_profile_book_generator
+        = { da_book_gen_c_class_init, 328, 329, 0x00000001, 0x00064000, 0x00064000, 0x01000000, 0x01000000 };
 
-extern "C" SpawnInfo<daBook_c> g_profile_book_switch = {da_book_c_class_init_book_switch,
-                                                        213,
-                                                        54,
-                                                        0x00000002,
-                                                        0x00064000,
-                                                        0x00064000,
-                                                        0x01000000,
-                                                        0x01000000};
+extern "C" SpawnInfo<daBook_c> g_profile_book_switch = {
+    da_book_c_class_init_book_switch, 213, 54, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000
+};
 
-extern "C" SpawnInfo<daBook_c> g_profile_shoot_book = {da_book_c_class_init_shoot_book,
-                                                       325,
-                                                       327,
-                                                       0x00000002,
-                                                       0x00064000,
-                                                       0x00064000,
-                                                       0x01000000,
-                                                       0x01000000};
+extern "C" SpawnInfo<daBook_c> g_profile_shoot_book = {
+    da_book_c_class_init_shoot_book, 325, 327, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000
+};

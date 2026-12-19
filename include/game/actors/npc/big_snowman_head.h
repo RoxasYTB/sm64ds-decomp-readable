@@ -19,8 +19,8 @@ struct daBgSnmHed_c : dActor_c {
         StateFunc init;
         StateFunc behavior;
     };
-    StateEntry *m_state;
-    daPly_c *m_talk_player;
+    StateEntry* m_state;
+    daPly_c* m_talk_player;
     s32 m_state_value;
     u8 m_substate;
     u8 m_state_timer;

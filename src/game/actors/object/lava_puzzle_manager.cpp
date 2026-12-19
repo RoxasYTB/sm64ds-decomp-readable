@@ -52,46 +52,57 @@ enum {
 };
 
 extern Entry s_fl_puzzle_states[];
-extern SharedFilePtr *const s_fl_coin_model_files[];
+extern SharedFilePtr* const s_fl_coin_model_files[];
 extern ClsnFile g_fl1400_collision_file;
 extern CLPSBlock s_fl_coin_clps_block;
-extern const s8 *s_fl_puzzle_step_scripts[];
+extern const s8* s_fl_puzzle_step_scripts[];
 
-daObjFl_Puzzle_c *da_obj_fl_puzzle_c_class_init(void) {
+daObjFl_Puzzle_c* da_obj_fl_puzzle_c_class_init(void)
+{
     return new daObjFl_Puzzle_c;
 }
 
-daObjFl_Coin_c *da_obj_fl_coin_c_class_init(void) {
+daObjFl_Coin_c* da_obj_fl_coin_c_class_init(void)
+{
     return new daObjFl_Coin_c;
 }
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Puzzle_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daObjFl_Puzzle_c *>(owner)->mark_touched_by_player(other);
+void daObjFl_Puzzle_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+{
+    static_cast<daObjFl_Puzzle_c*>(owner)->mark_touched_by_player(other);
 }
 #pragma pop
 
-void daObjFl_Puzzle_c::mark_touched_by_player(dActor_c *other) {
+void daObjFl_Puzzle_c::mark_touched_by_player(dActor_c* other)
+{
     u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         m_had_clsn = 1;
 }
 
-s32 daObjFl_Coin_c::init_resources() {
+s32 daObjFl_Coin_c::init_resources()
+{
     m_phase = 0;
     m_piece_flags = 0;
     m_live_coin_count = 0;
     return 1;
 }
 
-int daObjFl_Puzzle_c::init_resources() {
+int daObjFl_Puzzle_c::init_resources()
+{
     m_type = param1 & OBJ_FL_COIN_TYPE_PARAM_MASK;
     m_model.set_file(dExtSimpleModel_c::load_file(*s_fl_coin_model_files[m_type]), 1, -1);
     update_model_matrix();
     update_clsn_matrix();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(g_fl1400_collision_file), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
-                          s_fl_coin_clps_block);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(g_fl1400_collision_file),
+            m_clsn_mat,
+            FX32_CONST(1.0),
+            m_angle.y,
+            s_fl_coin_clps_block
+    );
     m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
     m_step_script = s_fl_puzzle_step_scripts[m_type];
     m_step_index = 0;
@@ -104,28 +115,30 @@ int daObjFl_Puzzle_c::init_resources() {
     return 1;
 }
 
-s32 daObjFl_Coin_c::Behavior() {
+s32 daObjFl_Coin_c::Behavior()
+{
     switch (m_phase) {
-    case 0:
-        if (m_piece_flags == (FLCOIN_FLAG_PLAYER_TOUCHED | FLCOIN_FLAG_SCRIPT_WRAPPED)) {
-            if (dist_to_c_player() < FX32_CONST(1000)) {
-                m_phase++;
+        case 0:
+            if (m_piece_flags == (FLCOIN_FLAG_PLAYER_TOUCHED | FLCOIN_FLAG_SCRIPT_WRAPPED)) {
+                if (dist_to_c_player() < FX32_CONST(1000)) {
+                    m_phase++;
+                }
             }
-        }
-        break;
-    case 1:
-        break;
+            break;
+        case 1:
+            break;
     }
     return 1;
 }
 
-int daObjFl_Puzzle_c::Behavior() {
+int daObjFl_Puzzle_c::Behavior()
+{
     advance_step_script();
     (this->*s_fl_puzzle_states[m_state].pmf)();
-    daObjFl_Coin_c *mgr = 0;
+    daObjFl_Coin_c* mgr = 0;
     unsigned int id = m_coin_mgr_id;
     if (id != 0)
-        mgr = (daObjFl_Coin_c *)dActor_c::find_with_id(id);
+        mgr = (daObjFl_Coin_c*)dActor_c::find_with_id(id);
     if (mgr == 0 || mgr->m_live_coin_count == 0) {
         m_step_timer++;
     }
@@ -135,12 +148,14 @@ int daObjFl_Puzzle_c::Behavior() {
     return 1;
 }
 
-int daObjFl_Puzzle_c::Render() {
+int daObjFl_Puzzle_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjFl_Puzzle_c::cleanup_resources() {
+int daObjFl_Puzzle_c::cleanup_resources()
+{
     unsigned char idx;
     m_mesh_collider.disable();
     idx = m_type;
@@ -149,24 +164,27 @@ int daObjFl_Puzzle_c::cleanup_resources() {
     return 1;
 }
 
-void daObjFl_Puzzle_c::update_model_matrix() {
+void daObjFl_Puzzle_c::update_model_matrix()
+{
     int x = m_pos.x >> 3;
     int y = (m_pos.y + m_shake_offset_y) >> 3;
     int z = m_pos.z >> 3;
     matrix4_x3_from_translation(&m_model.mat4x3, x, y, z);
 }
 
-void daObjFl_Puzzle_c::update_clsn_matrix() {
+void daObjFl_Puzzle_c::update_clsn_matrix()
+{
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y + m_shake_offset_y, m_pos.z);
     m_clsn_mat = g_scratch_mtx;
     m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-void daObjFl_Puzzle_c::advance_step_script() {
-    daObjFl_Coin_c *a;
+void daObjFl_Puzzle_c::advance_step_script()
+{
+    daObjFl_Coin_c* a;
     if (m_had_clsn) {
         if (m_coin_mgr_id) {
-            a = (daObjFl_Coin_c *)dActor_c::find_with_id(m_coin_mgr_id);
+            a = (daObjFl_Coin_c*)dActor_c::find_with_id(m_coin_mgr_id);
             if (a)
                 a->m_piece_flags = FLCOIN_FLAG_PLAYER_TOUCHED;
         }
@@ -178,7 +196,7 @@ void daObjFl_Puzzle_c::advance_step_script() {
     if (m_step_script[m_step_index] == -1) {
         m_step_index = 0;
         if (m_coin_mgr_id) {
-            a = (daObjFl_Coin_c *)dActor_c::find_with_id(m_coin_mgr_id);
+            a = (daObjFl_Coin_c*)dActor_c::find_with_id(m_coin_mgr_id);
             if (a)
                 a->m_piece_flags |= FLCOIN_FLAG_SCRIPT_WRAPPED;
         }
@@ -187,7 +205,8 @@ void daObjFl_Puzzle_c::advance_step_script() {
     m_step_timer = 0;
 }
 
-void daObjFl_Puzzle_c::shake_then_slide(int dx, int dz, int slide_ticks) {
+void daObjFl_Puzzle_c::shake_then_slide(int dx, int dz, int slide_ticks)
+{
     unsigned int st = m_step_timer;
 
     if (st < OBJ_FL_COIN_SHAKE_FRAMES) {
@@ -214,10 +233,11 @@ void daObjFl_Puzzle_c::shake_then_slide(int dx, int dz, int slide_ticks) {
     m_pos.z += dz;
 }
 
-void daObjFl_Puzzle_c::state_init() {
-    daObjFl_Coin_c *a = (daObjFl_Coin_c *)dActor_c::find_with_actor_id(ACTOR_ID_FL_COIN, 0);
+void daObjFl_Puzzle_c::state_init()
+{
+    daObjFl_Coin_c* a = (daObjFl_Coin_c*)dActor_c::find_with_actor_id(ACTOR_ID_FL_COIN, 0);
     if (a != 0) {
-        Vector3 &p = a->m_pos;
+        Vector3& p = a->m_pos;
         m_coin_mgr_id = a->unique_id;
         a->m_pos = Vector3(p.x, m_pos.y, p.z);
         m_step_active = 0;
@@ -227,11 +247,12 @@ void daObjFl_Puzzle_c::state_init() {
     mark_for_destruction();
 }
 
-void daObjFl_Puzzle_c::state_wait() {
+void daObjFl_Puzzle_c::state_wait()
+{
     if (m_can_spawn_coin != 0) {
         unsigned int id = m_coin_mgr_id;
         if (id != 0) {
-            daObjFl_Coin_c *a = (daObjFl_Coin_c *)dActor_c::find_with_id(id);
+            daObjFl_Coin_c* a = (daObjFl_Coin_c*)dActor_c::find_with_id(id);
             if (a != 0 && a->m_phase == 1) {
                 m_can_spawn_coin = 0;
                 spawn_coin();
@@ -242,49 +263,58 @@ void daObjFl_Puzzle_c::state_wait() {
         m_step_active = 0;
 }
 
-void daObjFl_Puzzle_c::state_move_neg_x() {
+void daObjFl_Puzzle_c::state_move_neg_x()
+{
     shake_then_slide(-FX32_CONST(120), 0, OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-void daObjFl_Puzzle_c::state_move_pos_x() {
+void daObjFl_Puzzle_c::state_move_pos_x()
+{
     shake_then_slide(FX32_CONST(120), 0, OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-void daObjFl_Puzzle_c::state_move_neg_z() {
+void daObjFl_Puzzle_c::state_move_neg_z()
+{
     shake_then_slide(0, -FX32_CONST(120), OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-void daObjFl_Puzzle_c::state_move_pos_z() {
+void daObjFl_Puzzle_c::state_move_pos_z()
+{
     shake_then_slide(0, FX32_CONST(120), OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-void daObjFl_Puzzle_c::spawn_coin() {
-    dActor_c *spawned = dActor_c::spawn(ACTOR_ID_COIN, OBJ_FL_COIN_PIECE_COIN_PARAM, m_pos, 0, m_area_id, -1);
-    daObjFl_Coin_c *found;
+void daObjFl_Puzzle_c::spawn_coin()
+{
+    dActor_c* spawned = dActor_c::spawn(ACTOR_ID_COIN, OBJ_FL_COIN_PIECE_COIN_PARAM, m_pos, 0, m_area_id, -1);
+    daObjFl_Coin_c* found;
     if (spawned == 0)
         return;
     if (m_coin_mgr_id == 0)
         return;
-    found = (daObjFl_Coin_c *)dActor_c::find_with_id(m_coin_mgr_id);
+    found = (daObjFl_Coin_c*)dActor_c::find_with_id(m_coin_mgr_id);
     if (found == 0)
         return;
-    ((daCoin_c *)spawned)->m_puzzle_manager_id = found->unique_id;
+    ((daCoin_c*)spawned)->m_puzzle_manager_id = found->unique_id;
     found->m_live_coin_count += 1;
 }
 
-void da_obj_fl_puzzle_c_emit_deleting_destructor(daObjFl_Puzzle_c *piece) {
+void da_obj_fl_puzzle_c_emit_deleting_destructor(daObjFl_Puzzle_c* piece)
+{
     delete piece;
 }
 
-void da_obj_fl_puzzle_c_emit_destructor(daObjFl_Puzzle_c *piece) {
+void da_obj_fl_puzzle_c_emit_destructor(daObjFl_Puzzle_c* piece)
+{
     piece->~daObjFl_Puzzle_c();
 }
 
-void da_obj_fl_coin_c_emit_deleting_destructor(daObjFl_Coin_c *coin) {
+void da_obj_fl_coin_c_emit_deleting_destructor(daObjFl_Coin_c* coin)
+{
     delete coin;
 }
 
-void da_obj_fl_coin_c_emit_destructor(daObjFl_Coin_c *coin) {
+void da_obj_fl_coin_c_emit_destructor(daObjFl_Coin_c* coin)
+{
     coin->~daObjFl_Coin_c();
 }
 
@@ -313,51 +343,52 @@ extern Entry s_fl_puzzle_state_move_neg_z_pmf;
 extern Entry s_fl_puzzle_state_move_neg_x_pmf;
 }
 Entry s_fl_puzzle_states[6] = {
-    s_fl_puzzle_state_init_pmf, s_fl_puzzle_state_wait_pmf, s_fl_puzzle_state_move_neg_x_pmf,
+    s_fl_puzzle_state_init_pmf,       s_fl_puzzle_state_wait_pmf,       s_fl_puzzle_state_move_neg_x_pmf,
     s_fl_puzzle_state_move_pos_x_pmf, s_fl_puzzle_state_move_neg_z_pmf, s_fl_puzzle_state_move_pos_z_pmf,
 };
 
-extern SharedFilePtr *const s_fl_coin_model_files[] = {
-    &g_fl1400_model_file, &g_fl1401_model_file, &g_fl1402_model_file, &g_fl1403_model_file, &g_fl1404_model_file,
-    &g_fl1405_model_file, &g_fl1406_model_file, &g_fl1407_model_file, &g_fl1408_model_file, &g_fl1409_model_file,
-    &g_fl1410_model_file, &g_fl1411_model_file, &g_fl1412_model_file, &g_fl1413_model_file,
+extern SharedFilePtr* const s_fl_coin_model_files[] = {
+    &g_fl1400_model_file, &g_fl1401_model_file, &g_fl1402_model_file, &g_fl1403_model_file,
+    &g_fl1404_model_file, &g_fl1405_model_file, &g_fl1406_model_file, &g_fl1407_model_file,
+    &g_fl1408_model_file, &g_fl1409_model_file, &g_fl1410_model_file, &g_fl1411_model_file,
+    &g_fl1412_model_file, &g_fl1413_model_file,
 };
 
 CLPSBlock s_fl_coin_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-s8 s_fl_puzzle_unused_pattern0[] = {1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern1[] = {1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern2[] = {1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern3[] = {1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern4[] = {1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern5[] = {1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern6[] = {1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern7[] = {1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1,  1,
-                            1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern8[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1,  1,
-                            1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern9[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1,  1,
-                            1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern10[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1,  1,
-                            4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern11[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2,  3,
-                            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern12[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 s_fl_puzzle_unused_pattern13[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
-                            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
+s8 s_fl_puzzle_unused_pattern0[]
+        = { 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern1[]
+        = { 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern2[]
+        = { 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern3[]
+        = { 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern4[]
+        = { 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern5[]
+        = { 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern6[]
+        = { 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern7[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern8[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern9[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern10[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern11[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern12[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
+s8 s_fl_puzzle_unused_pattern13[]
+        = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0 };
 
 SpawnInfo<daObjFl_Puzzle_c> g_profile_fl_puzzle = {
     da_obj_fl_puzzle_c_class_init, 0x004e, 0x011e, 2, 0, 0x180000, 0x02000000, 0x02000000,

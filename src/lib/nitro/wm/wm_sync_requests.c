@@ -18,7 +18,8 @@ typedef int BOOL;
 
 #define WM_NUM_MAX_CHILD 15
 
-WMErrCode WM_SetIndCallback(WMCallbackFunc callback) {
+WMErrCode WM_SetIndCallback(WMCallbackFunc callback)
+{
     WMErrCode result;
     OSIntrMode e;
 
@@ -36,7 +37,8 @@ WMErrCode WM_SetIndCallback(WMCallbackFunc callback) {
     return WM_ERRCODE_SUCCESS;
 }
 
-WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg) {
+WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void* arg)
+{
     WMErrCode result;
     OSIntrMode e;
 
@@ -49,7 +51,7 @@ WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg) {
     }
 
     {
-        WMArm9Buf *p = WM_GetSystemWork();
+        WMArm9Buf* p = WM_GetSystemWork();
 
         p->portCallbackTable[port] = callback;
         p->portCallbackArgument[port] = arg;
@@ -60,9 +62,10 @@ WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg) {
     return WM_ERRCODE_SUCCESS;
 }
 
-WMErrCode WM_ReadStatus(WMStatus *statusBuf) {
+WMErrCode WM_ReadStatus(WMStatus* statusBuf)
+{
     WMErrCode result;
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMArm9Buf* p = WM_GetSystemWork();
 
     result = WMi_CheckInitialized();
     if (result != WM_ERRCODE_SUCCESS)
@@ -77,10 +80,11 @@ WMErrCode WM_ReadStatus(WMStatus *statusBuf) {
     return WM_ERRCODE_SUCCESS;
 }
 
-int WM_GetMPSendBufferSize(void) {
+int WM_GetMPSendBufferSize(void)
+{
     WMErrCode result;
     int maxSendSize;
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMArm9Buf* p = WM_GetSystemWork();
 
     result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
@@ -96,12 +100,13 @@ int WM_GetMPSendBufferSize(void) {
     return ((maxSendSize + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1));
 }
 
-int WM_GetMPReceiveBufferSize(void) {
+int WM_GetMPReceiveBufferSize(void)
+{
     WMErrCode result;
     BOOL isParent;
     int maxReceiveSize;
     int maxEntry;
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMArm9Buf* p = WM_GetSystemWork();
 
     result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
@@ -119,20 +124,25 @@ int WM_GetMPReceiveBufferSize(void) {
     if (isParent == TRUE) {
         DC_InvalidateRange(&(p->status->pparam.maxEntry), sizeof(u16));
         maxEntry = p->status->pparam.maxEntry;
-        return (int)((sizeof(WMMpRecvHeader) - sizeof(WMMpRecvData) +
-                      ((sizeof(WMMpRecvData) + maxReceiveSize - WM_CDATA_SIZE + WM_MP_ENTRY_EXTRA) * maxEntry) + WM_BUF_ALIGN - 1) &
-                     ~(WM_BUF_ALIGN - 1)) *
-               2;
+        return (int)((sizeof(WMMpRecvHeader) - sizeof(WMMpRecvData)
+                      + ((sizeof(WMMpRecvData) + maxReceiveSize - WM_CDATA_SIZE + WM_MP_ENTRY_EXTRA)
+                         * maxEntry)
+                      + WM_BUF_ALIGN - 1)
+                     & ~(WM_BUF_ALIGN - 1))
+                * 2;
     } else {
-        return (int)((sizeof(WMMpRecvBuf) + maxReceiveSize - WM_RECV_DATA_SIZE + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1)) * 2;
+        return (int)((sizeof(WMMpRecvBuf) + maxReceiveSize - WM_RECV_DATA_SIZE + WM_BUF_ALIGN - 1)
+                     & ~(WM_BUF_ALIGN - 1))
+                * 2;
     }
 }
 
-WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
+WMMpRecvData* WM_ReadMPData(const WMMpRecvHeader* header, u16 aid)
+{
     int i;
     WMErrCode result;
-    WMMpRecvData *recvdata_p[WM_NUM_MAX_CHILD];
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMMpRecvData* recvdata_p[WM_NUM_MAX_CHILD];
+    WMArm9Buf* p = WM_GetSystemWork();
 
     result = WMi_CheckInitialized();
     if (result != WM_ERRCODE_SUCCESS)
@@ -148,7 +158,7 @@ WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
     if (header->count == 0)
         return NULL;
 
-    recvdata_p[0] = (WMMpRecvData *)(header->data);
+    recvdata_p[0] = (WMMpRecvData*)(header->data);
 
     i = 0;
     do {
@@ -156,15 +166,16 @@ WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
             return recvdata_p[i];
 
         ++i;
-        recvdata_p[i] = (WMMpRecvData *)((u32)(recvdata_p[i - 1]) + header->length);
+        recvdata_p[i] = (WMMpRecvData*)((u32)(recvdata_p[i - 1]) + header->length);
     } while (i < header->count);
 
     return NULL;
 }
 
-u16 WM_GetAllowedChannel(void) {
+u16 WM_GetAllowedChannel(void)
+{
     WMErrCode result;
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMArm9Buf* p = WM_GetSystemWork();
 
     result = WMi_CheckIdle();
     if (result != WM_ERRCODE_SUCCESS)
@@ -174,9 +185,10 @@ u16 WM_GetAllowedChannel(void) {
     return p->status->allowedChannel;
 }
 
-WMLinkLevel WM_GetLinkLevel(void) {
+WMLinkLevel WM_GetLinkLevel(void)
+{
     WMErrCode result;
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMArm9Buf* p = WM_GetSystemWork();
 
     result = WMi_CheckInitialized();
     if (result != WM_ERRCODE_SUCCESS)
@@ -184,14 +196,14 @@ WMLinkLevel WM_GetLinkLevel(void) {
 
     DC_InvalidateRange(&(p->status->state), sizeof(u16));
     switch (p->status->state) {
-    case WM_STATE_MP_PARENT:
-        DC_InvalidateRange(&(p->status->child_bitmap), sizeof(u16));
-        if (p->status->child_bitmap == 0)
-            return WM_LINK_LEVEL_0;
-    case WM_STATE_MP_CHILD:
-    case WM_STATE_DCF_CHILD:
-        DC_InvalidateRange(&(p->status->linkLevel), sizeof(u16));
-        return (WMLinkLevel)(p->status->linkLevel);
+        case WM_STATE_MP_PARENT:
+            DC_InvalidateRange(&(p->status->child_bitmap), sizeof(u16));
+            if (p->status->child_bitmap == 0)
+                return WM_LINK_LEVEL_0;
+        case WM_STATE_MP_CHILD:
+        case WM_STATE_DCF_CHILD:
+            DC_InvalidateRange(&(p->status->linkLevel), sizeof(u16));
+            return (WMLinkLevel)(p->status->linkLevel);
     }
 
     return WM_LINK_LEVEL_0;

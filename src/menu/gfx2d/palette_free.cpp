@@ -3,6 +3,7 @@
 
 #pragma long_calls on
 
-void palette_free(void *block) {
+void palette_free(void* block)
+{
     menu_mem_free(block);
 }

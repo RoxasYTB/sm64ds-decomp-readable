@@ -1,8 +1,9 @@
 #include "engine/input/input_devices.h"
 #include "engine/link/wireless_session.h"
 
-void clear_touch_info(void) {
-    TouchInfo *p = g_touch_info;
+void clear_touch_info(void)
+{
+    TouchInfo* p = g_touch_info;
     int i = 0;
     if (link_get_present_player_count() <= 0)
         return;

@@ -7,13 +7,14 @@
 #define SEND_VTX(p) G3_Vtx(((p)->x >> shift), ((p)->y >> shift), ((p)->z >> shift))
 #define SEND_NRM(q) G3_Normal((q)->x, (q)->y, (q)->z)
 
-void mesh_emit_flat(VecFx32 *points, Vector316 *face_normals, s32 cell_columns, s32 cell_rows, s32 shift) {
+void mesh_emit_flat(VecFx32* points, Vector316* face_normals, s32 cell_columns, s32 cell_rows, s32 shift)
+{
     s32 column, row;
     s32 direction;
     s32 points_per_row;
     s32 row_start;
-    Vector316 *normal;
-    Vector316 *second_normal;
+    Vector316* normal;
+    Vector316* second_normal;
     VecFx32 *top_left, *bottom_left, *top_right, *bottom_right;
 
     G3_Begin(GX_BEGIN_TRIANGLES);

@@ -2,7 +2,8 @@
 #include "nitro/os/os_threads.h"
 #include "nitro/os/os_message_queue.h"
 
-void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount) {
+void OS_InitMessageQueue(OSMessageQueue* mq, OSMessage* msgArray, s32 msgCount)
+{
     mq->queueSend = 0;
     mq->queueReceive = 0;
     mq->msgArray = msgArray;
@@ -11,7 +12,8 @@ void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount) 
     mq->usedCount = 0;
 }
 
-int OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags) {
+int OS_SendMessage(OSMessageQueue* mq, OSMessage msg, s32 flags)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     while (mq->msgCount <= mq->usedCount) {
         if (!(flags & OS_MESSAGE_BLOCK)) {
@@ -30,7 +32,8 @@ int OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags) {
     }
 }
 
-int OS_ReceiveMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
+int OS_ReceiveMessage(OSMessageQueue* mq, OSMessage* msg, s32 flags)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     while (mq->usedCount == 0) {
         if (!(flags & OS_MESSAGE_BLOCK)) {

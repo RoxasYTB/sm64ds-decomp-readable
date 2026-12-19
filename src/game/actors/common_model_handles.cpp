@@ -38,7 +38,8 @@ ModelFile g_kokuten_model_file(0x9c0c);
 #define OV002_DEATH_ENDED     2
 #define OV002_POS_TO_MODEL_SHIFT 3
 
-int dEnemyBase_c::update_kill_by_wall_or_ground(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
+int dEnemyBase_c::update_kill_by_wall_or_ground(dBgCh_Actr* clsn, dExtSimpleModel_c* model, int flags)
+{
     Vector3 v;
 
     if (m_death_state != ENEMY_DEATH_INVINCIBLE_CHAR)

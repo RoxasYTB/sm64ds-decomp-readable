@@ -1,4 +1,7 @@
-enum DaObjTboxCAssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04a7 };
+enum DaObjTboxCAssetId {
+    ASSET_T_BOX_BMD = 0x04a6,
+    ASSET_T_BOX_OPEN_BCA = 0x04a7
+};
 #define OBJ_TBOX_ACTOR_PLAYER 0xbf
 #define OBJ_TBOX_REVEAL_FRAME 0x14
 #define OBJ_TBOX_STAR_HOW_TO_SPAWN 4
@@ -27,7 +30,7 @@ enum DaObjTboxCActorId {
 extern "C" {
 s32 AngleDiff(s32 a, s32 b);
 }
-void play_bank3_sound_at_position(u32 code, const Vector3 *pos);
+void play_bank3_sound_at_position(u32 code, const Vector3* pos);
 
 extern daObjTbox_c::StateFunc s_tbox_states[][2];
 extern ModelFile g_t_box_model_file;
@@ -35,15 +38,19 @@ extern AnimFile g_t_box_open_animation_file;
 extern ModelFile g_number_model_file;
 extern ModelFile g_abuku_model_file;
 
-daObjTbox_c *da_obj_tbox_c_class_init() {
+daObjTbox_c* da_obj_tbox_c_class_init()
+{
     return new daObjTbox_c();
 }
 
-int daObjTbox_c::init_resources() {
+int daObjTbox_c::init_resources()
+{
     dExtSimpleModel_c::load_file(g_number_model_file);
     dExtSimpleModel_c::load_file(g_abuku_model_file);
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_t_box_model_file), 1, -1);
-    m_anm_model.set_anim(dExtFrameCtrl_c::load_file(g_t_box_open_animation_file), ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim(
+            dExtFrameCtrl_c::load_file(g_t_box_open_animation_file), ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     m_cylinder.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     update_model_transform();
     m_order = param1;
@@ -54,19 +61,22 @@ int daObjTbox_c::init_resources() {
     return 1;
 }
 
-int daObjTbox_c::Behavior() {
+int daObjTbox_c::Behavior()
+{
     call_state_behavior();
     m_cylinder.clear();
     m_cylinder.Update();
     return 1;
 }
 
-int daObjTbox_c::Render() {
+int daObjTbox_c::Render()
+{
     m_anm_model.Render(0);
     return 1;
 }
 
-int daObjTbox_c::cleanup_resources() {
+int daObjTbox_c::cleanup_resources()
+{
     g_t_box_model_file.Release();
     g_t_box_open_animation_file.Release();
     g_number_model_file.Release();
@@ -74,7 +84,8 @@ int daObjTbox_c::cleanup_resources() {
     return 1;
 }
 
-void daObjTbox_c::call_state_behavior() {
+void daObjTbox_c::call_state_behavior()
+{
     s32 index = m_state;
     (this->*s_tbox_states[index][1])();
 }
@@ -83,17 +94,20 @@ void daObjTbox_c::call_state_behavior() {
 #define TBOX_STATE_OPENING 1
 #define TBOX_STATE_OPEN 2
 
-void daObjTbox_c::set_state(s32 state) {
+void daObjTbox_c::set_state(s32 state)
+{
     m_state = state;
     s32 index = m_state;
     (this->*s_tbox_states[index][0])();
 }
 
-void daObjTbox_c::init_state0() {
+void daObjTbox_c::init_state0()
+{
     m_anm_model.curr_frame = 0;
 }
 
-void daObjTbox_c::State0() {
+void daObjTbox_c::State0()
+{
     dec_if_above0_short(&m_state_timer);
 
     if (m_state_timer == OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT)
@@ -105,14 +119,14 @@ void daObjTbox_c::State0() {
     if (m_state_timer != 0)
         return;
 
-    daPly_c *player = (daPly_c *)find_with_id(id);
+    daPly_c* player = (daPly_c*)find_with_id(id);
     if (player == 0)
         return;
 
     int isPlayer = player->actorID;
     isPlayer = isPlayer == OBJ_TBOX_ACTOR_PLAYER;
     if (isPlayer != false) {
-        Vector3 *player_pos_ptr = &player->m_pos;
+        Vector3* player_pos_ptr = &player->m_pos;
         Vector3 player_pos;
         player_pos.x = player_pos_ptr->x;
         player_pos.y = player_pos_ptr->y;
@@ -120,11 +134,11 @@ void daObjTbox_c::State0() {
         if (AngleDiff(vec3_horz_angle(&m_pos, &player_pos), m_angle.y) < DEG(90)) {
             int open_count = 0;
             int chest_count = 0;
-            dActor_c *chest = find_with_actor_id(ACTOR_TREASURE_BOX, 0);
+            dActor_c* chest = find_with_actor_id(ACTOR_TREASURE_BOX, 0);
             while (chest != 0) {
                 chest_count++;
                 if (chest != this) {
-                    s32 other_state = ((daObjTbox_c *)chest)->m_state;
+                    s32 other_state = ((daObjTbox_c*)chest)->m_state;
                     int is_open = 1;
                     if (other_state != TBOX_STATE_OPENING) {
                         if (other_state != TBOX_STATE_OPEN)
@@ -160,24 +174,26 @@ void daObjTbox_c::State0() {
                     if (chest == 0)
                         break;
                     if (chest != this)
-                        ((daObjTbox_c *)chest)->set_state(TBOX_STATE_CLOSED);
+                        ((daObjTbox_c*)chest)->set_state(TBOX_STATE_CLOSED);
                 }
             }
         }
     }
 }
 
-void daObjTbox_c::init_state1() {
+void daObjTbox_c::init_state1()
+{
     if (m_is_last_chest != 0)
         m_state_timer = OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES;
 
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::State1() {
+void daObjTbox_c::State1()
+{
     m_anm_model.Advance();
     if (((u32)(m_anm_model.curr_frame << 4) >> 0x10) == OBJ_TBOX_REVEAL_FRAME) {
-        daPly_c *player = closest_player();
+        daPly_c* player = closest_player();
 
         Vector3 spawn_pos;
         spawn_pos.x = m_pos.x;
@@ -194,7 +210,7 @@ void daObjTbox_c::State1() {
         }
 
         if (player->m_is_underwater != 0) {
-            dActor_c *bubble = dActor_c::spawn(ACTOR_OBJ_ABUKU, 0, spawn_pos, 0, m_area_id, -1);
+            dActor_c* bubble = dActor_c::spawn(ACTOR_OBJ_ABUKU, 0, spawn_pos, 0, m_area_id, -1);
             bubble->m_speed.x = 0;
             bubble->m_speed.y = FX32_CONST(0.5);
             bubble->m_speed.z = 0;
@@ -205,12 +221,14 @@ void daObjTbox_c::State1() {
         set_state(TBOX_STATE_OPEN);
 }
 
-void daObjTbox_c::init_state2() {
+void daObjTbox_c::init_state2()
+{
     if (m_is_last_chest == 0)
         m_flags |= MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::State2() {
+void daObjTbox_c::State2()
+{
     if (m_is_last_chest == 0)
         return;
     if (m_state_timer == 0)
@@ -230,7 +248,8 @@ void daObjTbox_c::State2() {
     m_flags |= MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::update_model_transform() {
+void daObjTbox_c::update_model_transform()
+{
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;
@@ -241,7 +260,7 @@ ModelFile g_t_box_model_file(ASSET_T_BOX_BMD);
 AnimFile g_t_box_open_animation_file(ASSET_T_BOX_OPEN_BCA);
 
 daObjTbox_c::StateFunc s_tbox_states[3][2] = {
-    {&daObjTbox_c::init_state0, &daObjTbox_c::State0},
-    {&daObjTbox_c::init_state1, &daObjTbox_c::State1},
-    {&daObjTbox_c::init_state2, &daObjTbox_c::State2},
+    { &daObjTbox_c::init_state0, &daObjTbox_c::State0 },
+    { &daObjTbox_c::init_state1, &daObjTbox_c::State1 },
+    { &daObjTbox_c::init_state2, &daObjTbox_c::State2 },
 };

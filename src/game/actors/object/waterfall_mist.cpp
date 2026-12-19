@@ -12,35 +12,32 @@ enum {
     WATERFALL_MIST_COURSE21 = 0xeb
 };
 
-daObjWaterfall_c *da_obj_waterfall_c_class_init() {
+daObjWaterfall_c* da_obj_waterfall_c_class_init()
+{
     return new daObjWaterfall_c();
 }
 
 extern "C" SpawnInfo<daObjWaterfall_c> g_profile_waterfall = {
-    da_obj_waterfall_c_class_init,
-    0x00c5,
-    0x0015,
-    0x00800003,
-    0x00060000,
-    0x00300000,
-    0x02000000,
-    0};
+    da_obj_waterfall_c_class_init, 0x00c5, 0x0015, 0x00800003, 0x00060000, 0x00300000, 0x02000000, 0
+};
 
-s32 daObjWaterfall_c::init_resources() {
+s32 daObjWaterfall_c::init_resources()
+{
     mParticleID = WATERFALL_MIST_DEFAULT;
     switch (g_current_sublevel) {
-    case COURSE16:
-        mParticleID = WATERFALL_MIST_COURSE16;
-        break;
-    case COURSE21:
-        mParticleID = WATERFALL_MIST_COURSE21;
-        break;
+        case COURSE16:
+            mParticleID = WATERFALL_MIST_COURSE16;
+            break;
+        case COURSE21:
+            mParticleID = WATERFALL_MIST_COURSE21;
+            break;
     }
     return 1;
 }
 
-s32 daObjWaterfall_c::Behavior() {
-    m_particle_handle =
-        Particle::System::New(m_particle_handle, mParticleID, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+s32 daObjWaterfall_c::Behavior()
+{
+    m_particle_handle
+            = Particle::System::New(m_particle_handle, mParticleID, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     return 1;
 }

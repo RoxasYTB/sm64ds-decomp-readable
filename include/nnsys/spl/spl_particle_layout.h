@@ -81,12 +81,12 @@ typedef struct PtclChild {
 } PtclChild;
 
 typedef struct PtclDef {
-    PtclData *data;
-    struct ScaleAnim *scaleAnim;
-    struct SPLColorAnim *colorAnim;
-    struct AlphaAnim *alphaAnim;
-    struct SPLTexAnim *texAnim;
-    PtclChild *child;
+    PtclData* data;
+    struct ScaleAnim* scaleAnim;
+    struct SPLColorAnim* colorAnim;
+    struct AlphaAnim* alphaAnim;
+    struct SPLTexAnim* texAnim;
+    PtclChild* child;
 } PtclDef;
 
 typedef struct PolygonIDs {
@@ -97,16 +97,16 @@ typedef struct PolygonIDs {
 } PolygonIDs;
 
 typedef struct ParticleList {
-    struct ParticleElement *head;
+    struct ParticleElement* head;
     int count;
 } ParticleList;
 
 typedef struct ParticleSystem {
-    void *next;
-    void *previous;
+    void* next;
+    void* previous;
     ParticleList particles;
     ParticleList particles2;
-    PtclDef *mDefinition;
+    PtclDef* mDefinition;
     int callbackFlags;
 
     Vector3 position;
@@ -126,7 +126,7 @@ typedef struct ParticleSystem {
     char pad_5a[2];
     Vector3s basisU;
     Vector3s basisV;
-    void *callback;
+    void* callback;
     int m6c;
     int m70;
     PolygonIDs polygonIDs;
@@ -139,8 +139,8 @@ typedef struct Visibility {
 } Visibility;
 
 typedef struct ParticleElement {
-    struct ParticleElement *next;
-    struct ParticleElement *previous;
+    struct ParticleElement* next;
+    struct ParticleElement* previous;
     Vector3 basePosition;
     VecFx32 offset;
     VecFx32 velocity;
@@ -159,11 +159,11 @@ typedef struct ParticleElement {
 
 typedef struct ManagerView {
     char pad_00[0x20];
-    struct SPLTexture *mTextures;
+    struct SPLTexture* mTextures;
     char pad_24[0x30 - 0x24];
     u32 mPolygonAttr;
-    ParticleSystem *mCurrentSystem;
-    MtxFx43 *mDrawMatrix;
+    ParticleSystem* mCurrentSystem;
+    MtxFx43* mDrawMatrix;
 } ManagerView;
 
 struct TrackingRecord;
@@ -172,8 +172,8 @@ struct TrackingRecord;
 extern "C" {
 #endif
 
-void ParticleTrack_Clear(char *self);
-void Particle_UpdateTracking(void *sys, struct TrackingRecord *buf, int count, unsigned int mask, void *cb);
+void ParticleTrack_Clear(char* self);
+void Particle_UpdateTracking(void* sys, struct TrackingRecord* buf, int count, unsigned int mask, void* cb);
 
 #ifdef __cplusplus
 }

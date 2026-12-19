@@ -2,13 +2,14 @@
 
 #define REBASE(type, p) ((type *)((char *)(p) + base))
 
-void dExtAnmTexPat_c::update_file_offsets(BTPFile &file) {
+void dExtAnmTexPat_c::update_file_offsets(BTPFile& file)
+{
     int base = (int)&file;
     int i = 0;
     if (file.tex_records)
         file.tex_records = REBASE(BTPNameRecord, file.tex_records);
     {
-        BTPNameRecord *p = file.tex_records;
+        BTPNameRecord* p = file.tex_records;
         while (i < file.num_tex_records) {
             if (p->name)
                 p->name = REBASE(char, p->name);
@@ -19,7 +20,7 @@ void dExtAnmTexPat_c::update_file_offsets(BTPFile &file) {
     if (file.pal_records)
         file.pal_records = REBASE(BTPNameRecord, file.pal_records);
     {
-        BTPNameRecord *q = file.pal_records;
+        BTPNameRecord* q = file.pal_records;
         int j = 0;
         while (j < file.num_pal_records) {
             if (q->name)
@@ -37,7 +38,7 @@ void dExtAnmTexPat_c::update_file_offsets(BTPFile &file) {
     if (file.seq_records)
         file.seq_records = REBASE(BTPSeqRecord, file.seq_records);
     {
-        BTPSeqRecord *r = file.seq_records;
+        BTPSeqRecord* r = file.seq_records;
         int k = 0;
         while (k < file.num_seq_records) {
             if (r->name)

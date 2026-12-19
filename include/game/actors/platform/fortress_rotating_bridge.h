@@ -8,7 +8,8 @@ struct daObjBk_Rotebar_c : dBgActor_c {
     u8 m_pause_timer;
     s32 m_turn_sound;
 
-    virtual ~daObjBk_Rotebar_c() {}
+    virtual ~daObjBk_Rotebar_c()
+    { }
 
     s32 init_resources();
     s32 Behavior();

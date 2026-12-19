@@ -1,4 +1,7 @@
-enum DAObjWcMizuAssetId { ASSET_WC_MIZU_BMD = 0x06ca, ASSET_WC_MIZU_KCL = 0x06cb };
+enum DAObjWcMizuAssetId {
+    ASSET_WC_MIZU_BMD = 0x06ca,
+    ASSET_WC_MIZU_KCL = 0x06cb
+};
 
 #include "audio/sound_player.h"
 
@@ -31,17 +34,19 @@ extern int g_water_height;
 extern BTAFile s_obj_wc_mizu_tex_anim;
 extern CLPSBlock s_obj_wc_mizu_clps;
 
-daObjWc_Mizu_c *da_obj_wc_mizu_c_class_init() {
+daObjWc_Mizu_c* da_obj_wc_mizu_c_class_init()
+{
     return new daObjWc_Mizu_c();
 }
 
-int daObjWc_Mizu_c::init_resources() {
-    void *m;
-    void *k;
+int daObjWc_Mizu_c::init_resources()
+{
+    void* m;
+    void* k;
 
     m = dExtSimpleModel_c::load_file(da_obj_wc_obj07_c_model_file);
-    m_model.set_file((BMDFile *)m, 1, -1);
-    dExtAnmTexSRT_c::prepare(*(BMDFile *)da_obj_wc_obj07_c_model_file.file_ptr, s_obj_wc_mizu_tex_anim);
+    m_model.set_file((BMDFile*)m, 1, -1);
+    dExtAnmTexSRT_c::prepare(*(BMDFile*)da_obj_wc_obj07_c_model_file.file_ptr, s_obj_wc_mizu_tex_anim);
     m_texture_transformer.set_file(s_obj_wc_mizu_tex_anim, ANIM_LOOP, FX32_ONE, 0);
 
     m_use_spawn_pos_y = (u8)(param1 & 1);
@@ -58,7 +63,7 @@ int daObjWc_Mizu_c::init_resources() {
     update_clsn_pos_and_rot();
 
     k = dBgW_Kc::load_file(da_obj_wc_obj07_c_clsn_file);
-    m_mesh_collider.set_file((KCLFile *)k, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_wc_mizu_clps);
+    m_mesh_collider.set_file((KCLFile*)k, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_wc_mizu_clps);
     m_mesh_collider.Enable(this);
 
     m_true_area_id = m_area_id;
@@ -68,7 +73,8 @@ int daObjWc_Mizu_c::init_resources() {
     return 1;
 }
 
-int daObjWc_Mizu_c::Behavior() {
+int daObjWc_Mizu_c::Behavior()
+{
     int t;
 
     m_area_id = -1;
@@ -98,7 +104,9 @@ int daObjWc_Mizu_c::Behavior() {
     }
 
     if (m_pos.y != m_prev_pos.y) {
-        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0);
+        m_sound_id = Sound::play_long(
+                m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0
+        );
     }
 
     m_phase_angle += DEG(2.8125);
@@ -111,13 +119,15 @@ int daObjWc_Mizu_c::Behavior() {
     return 1;
 }
 
-int daObjWc_Mizu_c::Render() {
+int daObjWc_Mizu_c::Render()
+{
     m_texture_transformer.Update(m_model.data);
     m_model.Render(0);
     return 1;
 }
 
-int daObjWc_Mizu_c::cleanup_resources() {
+int daObjWc_Mizu_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -126,11 +136,13 @@ int daObjWc_Mizu_c::cleanup_resources() {
     return 1;
 }
 
-void daObjWc_Mizu_c::update_model_transform() {
+void daObjWc_Mizu_c::update_model_transform()
+{
     matrix4_x3_from_translation(&m_model.mat4x3, m_pos.x >> 3, m_water_height >> 3, m_pos.z >> 3);
 }
 
-void daObjWc_Mizu_c::update_clsn_transform() {
+void daObjWc_Mizu_c::update_clsn_transform()
+{
     m_clsn_mat = m_model.mat4x3;
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_water_height;

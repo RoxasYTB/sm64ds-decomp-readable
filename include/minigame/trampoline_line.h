@@ -14,7 +14,7 @@ struct TrmpLine {
     TrmpLine();
     ~TrmpLine();
 
-    void point_distance(Vector3 *reference_point, const Vector3 *offset_vector);
+    void point_distance(Vector3* reference_point, const Vector3* offset_vector);
     void compute_normals();
     void Draw();
     void Update();
@@ -25,9 +25,9 @@ struct TrmpLine {
     void state_flex();
     void set_state_flex();
     int push_jumper();
-    void build(short *start_point, short *end_point);
+    void build(short* start_point, short* end_point);
 
-    static int create(s16 *start_point, s16 *end_point);
+    static int create(s16* start_point, s16* end_point);
     static void draw_all();
     static void update_all();
     static void clear_all(u32);
@@ -48,17 +48,17 @@ struct TrmpLine {
     VecFx32 m_verts[16];
     VecFx32 m_rest_verts[16];
     VecFx32 m_normals[16];
-    s32 m_flex_amplitude[16]; 
+    s32 m_flex_amplitude[16];
     s32 m_packed_normals[16];
     s16 m_life_timer;
-    s16 m_slot_index;         
+    s16 m_slot_index;
 
     u16 m_wobble_phase;
     u16 m_wobble_speed;
     u16 m_bounces_left;
     u16 m_bounce_count;
     u8 m_status;
-    u8 m_alpha;              
+    u8 m_alpha;
     u8 pad_32a[0x2];
 };
 

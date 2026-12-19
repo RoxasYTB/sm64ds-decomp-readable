@@ -3,7 +3,8 @@
 #define TOUCH_WINDOW      4
 #define TOUCH_NO_COORD    0xff
 
-void read_touch_panel(TPData *out) {
+void read_touch_panel(TPData* out)
+{
     TPData samples[TOUCH_WINDOW];
     int i;
     int flag;

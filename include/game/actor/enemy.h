@@ -27,7 +27,7 @@ struct mm_;
 struct OutAngle;
 struct ww_;
 
-extern "C" mHeap::Heap_t *GAME_HEAP_PTR;
+extern "C" mHeap::Heap_t* GAME_HEAP_PTR;
 
 struct dEnemyBase_c : dActor_c {
     Vector3 m_floor_normal;
@@ -52,53 +52,55 @@ struct dEnemyBase_c : dActor_c {
     u8 m_eaten_by_yoshi;
 
     u8 m_coin_type;
-    u8  pad_109[0x1];
+    u8 pad_109[0x1];
 
     u8 m_extra_coin_count;
-    u8  pad_10b[0x1];
+    u8 pad_10b[0x1];
     s32 m_death_state;
 
     dEnemyBase_c();
 
     virtual ~dEnemyBase_c();
 
-    void operator delete(void *ptr) {
+    void operator delete(void* ptr)
+    {
         Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 
-    int angle_away_from_wall_or_cliff(dBgCh_Actr & clsn_, short & OutAngle);
-    int update_death(dBgCh_Actr & clsn_);
-    int update_yoshi_eat(dBgCh_Actr & clsn_);
-    void update_wm_clsn(dBgCh_Actr & clsn_, unsigned int sel);
+    int angle_away_from_wall_or_cliff(dBgCh_Actr& clsn_, short& OutAngle);
+    int update_death(dBgCh_Actr& clsn_);
+    int update_yoshi_eat(dBgCh_Actr& clsn_);
+    void update_wm_clsn(dBgCh_Actr& clsn_, unsigned int sel);
 
-    int is_going_off_cliff(dBgCh_Actr &clsn_, fx32 down_, s16 max_slope_, bool detect_water_,
-                        bool allow_obj_floor_, fx32 up_);
+    int is_going_off_cliff(
+            dBgCh_Actr& clsn_, fx32 down_, s16 max_slope_, bool detect_water_, bool allow_obj_floor_, fx32 up_
+    );
     void spawn_coin();
-    int spawn_particles_if_hit_other_obj(dCc_c & clsn_);
+    int spawn_particles_if_hit_other_obj(dCc_c& clsn_);
 
-    void spawn_mega_char_particles(dActor_c &other_, char *p_);
-    int update_kill_by_invincible_char(dBgCh_Actr &clsn_, dExtAnmModel_c &anim_, unsigned int flags_);
+    void spawn_mega_char_particles(dActor_c& other_, char* p_);
+    int update_kill_by_invincible_char(dBgCh_Actr& clsn_, dExtAnmModel_c& anim_, unsigned int flags_);
 
-    void kill_by_invincible_char(const Vector316 &spin_, daPly_c &player_, fx32 unused_);
-    int update_kill_by_wall_or_ground(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags);
+    void kill_by_invincible_char(const Vector316& spin_, daPly_c& player_, fx32 unused_);
+    int update_kill_by_wall_or_ground(dBgCh_Actr* clsn, dExtSimpleModel_c* model, int flags);
 
-    void kill_by_attack(dActor_c *, dBgCh_Actr *);
-    void start_stomp_death(dActor_c *, dBgCh_Actr *);
-    void start_punch_death(dActor_c *, dBgCh_Actr *);
-    void start_kick_death(dActor_c *, dBgCh_Actr *);
-    void start_fire_death(dActor_c *, dBgCh_Actr *);
-    void start_dive_death(dActor_c *, dBgCh_Actr *);
-    void start_explosion_death(dActor_c *, dBgCh_Actr *);
-    void start_short_knockback_death(dActor_c *, dBgCh_Actr *);
-    void start_invincible_char_death(dActor_c *, dBgCh_Actr *);
-    int update_stomp_death(dBgCh_Actr &);
-    int update_knockback_death(dBgCh_Actr &);
-    int update_fire_death(dBgCh_Actr &);
-    int update_short_knockback_death(dBgCh_Actr &);
-    int update_invincible_char_death(dBgCh_Actr &);
+    void kill_by_attack(dActor_c*, dBgCh_Actr*);
+    void start_stomp_death(dActor_c*, dBgCh_Actr*);
+    void start_punch_death(dActor_c*, dBgCh_Actr*);
+    void start_kick_death(dActor_c*, dBgCh_Actr*);
+    void start_fire_death(dActor_c*, dBgCh_Actr*);
+    void start_dive_death(dActor_c*, dBgCh_Actr*);
+    void start_explosion_death(dActor_c*, dBgCh_Actr*);
+    void start_short_knockback_death(dActor_c*, dBgCh_Actr*);
+    void start_invincible_char_death(dActor_c*, dBgCh_Actr*);
+    int update_stomp_death(dBgCh_Actr&);
+    int update_knockback_death(dBgCh_Actr&);
+    int update_fire_death(dBgCh_Actr&);
+    int update_short_knockback_death(dBgCh_Actr&);
+    int update_invincible_char_death(dBgCh_Actr&);
 
-    void set_low_knockback(dActor_c *);
-    void set_high_knockback(dActor_c *);
+    void set_low_knockback(dActor_c*);
+    void set_high_knockback(dActor_c*);
     int finish_stomp_death(int);
 };
 

@@ -31,9 +31,13 @@ struct daStar_c : dEnemyBase_c {
     };
 
     enum Kind {
-        KIND_0 = 0, KIND_1 = 1, KIND_2 = 2, KIND_3 = 3, KIND_4 = 4,
+        KIND_0 = 0,
+        KIND_1 = 1,
+        KIND_2 = 2,
+        KIND_3 = 3,
+        KIND_4 = 4,
         KIND_5 = 5,
-        KIND_6 = 6,   
+        KIND_6 = 6,
         KIND_7 = 7,
         KIND_8 = 8,
         KIND_9 = 9
@@ -75,23 +79,23 @@ struct daStar_c : dEnemyBase_c {
         WATER_IN = 2
     };
 
-    dCcAcPos_c    md_cc_c;
-    dBgCh_Actr                 m_with_mesh_clsn;
+    dCcAcPos_c md_cc_c;
+    dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model1;
     dExtAnmModel_c m_anm_model2;
-    dExtShadowModel_c                  m_shadow_model;
+    dExtShadowModel_c m_shadow_model;
 
     Matrix4x3 m_shadow_mtx;
 
     s32 m_ground_y;
     u32 m_sound_obj_id;
-    u32  m_marker_id;
-    daPly_c *m_player;
-    s32  m_kind;
+    u32 m_marker_id;
+    daPly_c* m_player;
+    s32 m_kind;
 
     union {
-        s32  m_state;
-        s32  m_state_alias;
+        s32 m_state;
+        s32 m_state_alias;
     };
     s32 m_home_state;
     Vector3 m_safe_pos;
@@ -100,42 +104,42 @@ struct daStar_c : dEnemyBase_c {
     Vector3 m_cam_look_at;
     Vector3 m_cam_pos;
     Vector3 m_init_pos;
-    s32  m_min_pos_y;
+    s32 m_min_pos_y;
     s32 m_water_height;
     s32 m_sound_obj_sound_id;
-    u16  m_seq_timer;
-    u16  m_appear_timer;
+    u16 m_seq_timer;
+    u16 m_appear_timer;
     u16 m_sparkle_timer;
     u16 m_cam_seq;
-    s8   m_marker_slot;
-    s8   m_saved_area_id;
-    u8   m_marker_type;
-    u8   m_talk_step;
+    s8 m_marker_slot;
+    s8 m_saved_area_id;
+    u8 m_marker_type;
+    u8 m_talk_step;
     u8 m_sound_obj_mode;
     union {
-        u8   mStarID;
-        u8   m_star_id_alias;
+        u8 mStarID;
+        u8 m_star_id_alias;
     };
     u8 m_sound_obj6_state;
     union {
-        u8   m_in_ice_block;
-        u8   m_in_ice_block_alias;
+        u8 m_in_ice_block;
+        u8 m_in_ice_block_alias;
     };
     u8 m_ice_checked;
-    u8   m_music_timer;
+    u8 m_music_timer;
     union {
-        u16  m_star_flags;
-        u16  m_star_flags_alias;
+        u16 m_star_flags;
+        u16 m_star_flags_alias;
         StarFlagBits m_bits;
     };
-    u8   pad_4a4[0x4];
+    u8 pad_4a4[0x4];
     Vector3 m_center;
-    u32  m_particle[4];
+    u32 m_particle[4];
 
     virtual ~daStar_c();
 
-    virtual s32   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
 
     void add_star_marker();
     void set_switch_state(int r1);
@@ -149,14 +153,14 @@ struct daStar_c : dEnemyBase_c {
     void init_kind8();
     void spawn_collect_sound_obj(int arg);
     void check_ice_block();
-    void collect_no_pose(daPly_c *arg);
-    void seek_new_marker(daPly_c *player, int gate);
+    void collect_no_pose(daPly_c* arg);
+    void seek_new_marker(daPly_c* player, int gate);
     u8 pick_talk_state();
     void relink_marker();
     void link_random_free_marker();
     void step_camera_cutscene();
-    void place_camera_on_ring(dCamera_c *cam);
-    int place_camera_at_star_camera(dCamera_c *cam);
+    void place_camera_on_ring(dCamera_c* cam);
+    int place_camera_at_star_camera(dCamera_c* cam);
     void probe_ground();
     int rearm_sound_obj6();
     void spawn_sound_obj6();
@@ -176,12 +180,12 @@ struct daStar_c : dEnemyBase_c {
     void return_to_home();
     void check_bounds();
     void maybe_add_star_marker();
-    void collect_by_egg(daPly_c *player);
-    int collect(daPly_c *player);
+    void collect_by_egg(daPly_c* player);
+    int collect(daPly_c* player);
     void check_pickup();
     void set_default_gravity();
     void stop_motion();
-    void aim_arc_to(Vector3 *p, int n);
+    void aim_arc_to(Vector3* p, int n);
     void find_marker();
     int is_collect_talk_level();
     void state_spin_and_end();

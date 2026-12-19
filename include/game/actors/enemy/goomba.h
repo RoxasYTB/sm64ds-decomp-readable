@@ -22,7 +22,7 @@ struct daKrb_c : dCapEnemy_c {
     Vector3 m_home_pos;
     Vector3 m_stuck_check_pos;
     s32 m_state;
-    daPly_c *m_closest_player;
+    daPly_c* m_closest_player;
     s32 m_target_unique_id;
 
     s32 m_dist_to_player;
@@ -42,21 +42,21 @@ struct daKrb_c : dCapEnemy_c {
 
     s16 m_init_angle_y;
     s16 m_target_angle_y;
-    u8  pad_45e[0x2];
+    u8 pad_45e[0x2];
     s32 m_goomba_type;
-    u8  m_reward_type;
-    s8  m_star_tracked;
-    u8  mStarID;
+    u8 m_reward_type;
+    s8 m_star_tracked;
+    u8 mStarID;
     u8 m_bounce_count;
-    u8  m_move_flags;
-    u8  pad_469[0x3];
+    u8 m_move_flags;
+    u8 pad_469[0x3];
     u32 m_last_hit_flags;
-    u8  pad_470[0x4];
+    u8 pad_470[0x4];
 
-    u8  m_minion_index;
+    u8 m_minion_index;
 
     u8 m_free_roam_timer;
-    u8  pad_476[0x2];
+    u8 pad_476[0x2];
 
     virtual ~daKrb_c();
 
@@ -67,18 +67,18 @@ struct daKrb_c : dCapEnemy_c {
     int Render();
 
     int on_yoshi_try_eat();
-    void on_turn_into_egg(daPly_c &player);
+    void on_turn_into_egg(daPly_c& player);
     int on_aimed_at_with_egg();
 
     u32 get_param1() const;
 
     void update_chase_radius();
-    void enter_tumble(dActor_c *actor);
+    void enter_tumble(dActor_c* actor);
     void check_hazard_below();
     void play_footstep_sound();
     void remove_self();
     void check_ground_surface();
-    void set_home_pos(Vector3 *pos);
+    void set_home_pos(Vector3* pos);
     void pay_out_reward();
     void track_silver_star();
     int update_death_state();
@@ -127,11 +127,9 @@ struct daKrb_c : dCapEnemy_c {
         DEATH_PUNCHED = 2,
         DEATH_KICKED = 3,
         DEATH_FIRE = 4,
-        DEATH_DIVE_OR_EGG =
-            5,
+        DEATH_DIVE_OR_EGG = 5,
         DEATH_EXPLOSION = 6,
-        DEATH_HIT_20000 =
-            7
+        DEATH_HIT_20000 = 7
     };
 
     enum CoinKind {

@@ -9,16 +9,17 @@
 #include "engine/model/model_simple.h"
 
 struct daObjDpBrock_c : dBgActor_c {
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
 
     dExtSimpleModel_c m_step_model;
     u16 m_state_timer;
-    u8  m_state;
-    u8  pad_373[0x1];
+    u8 m_state;
+    u8 pad_373[0x1];
 
     Matrix4x3 m_clsn_mat2;
 
-    virtual ~daObjDpBrock_c() {}
+    virtual ~daObjDpBrock_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

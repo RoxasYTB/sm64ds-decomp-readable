@@ -9,10 +9,10 @@ struct Matrix2x2;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void G2x_SetBGyAffine_(volatile unsigned short *, struct Matrix2x2 *, int, int, int, int);
-void G2x_SetBlendAlpha_(volatile unsigned short *, int, int, int, int);
-void G2x_SetBlendBrightness_(volatile unsigned short *, int, int);
-void G2x_ChangeBlendBrightness_(volatile unsigned short *, int);
+void G2x_SetBGyAffine_(volatile unsigned short*, struct Matrix2x2*, int, int, int, int);
+void G2x_SetBlendAlpha_(volatile unsigned short*, int, int, int, int);
+void G2x_SetBlendBrightness_(volatile unsigned short*, int, int);
+void G2x_ChangeBlendBrightness_(volatile unsigned short*, int);
 #ifdef __cplusplus
 }
 #endif

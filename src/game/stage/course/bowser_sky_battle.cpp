@@ -42,173 +42,193 @@ extern CLPSBlock64 s_koopa3_boss_clps;
 extern StandardEntry s_koopa3_boss_entrances[4];
 extern StandardEntry s_koopa3_boss_area0_objects[16];
 
-u16 s_koopa3_boss_minimap_tiles[1] = {0x0786};
+u16 s_koopa3_boss_minimap_tiles[1] = { 0x0786 };
 
 const u16 s_f_ring_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-ObjTable s_koopa3_boss_obj_table = {0x0003, {0x00, 0x00}, &s_koopa3_boss_obj_sub_tables[0]};
+ObjTable s_koopa3_boss_obj_table = { 0x0003, { 0x00, 0x00 }, &s_koopa3_boss_obj_sub_tables[0] };
 
-ObjTable s_koopa3_boss_area0_obj_table = {0x0001, {0x00, 0x00}, &s_koopa3_boss_area0_obj_sub_tables[0]};
+ObjTable s_koopa3_boss_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_koopa3_boss_area0_obj_sub_tables[0] };
 
 ObjSubTable s_koopa3_boss_area0_obj_sub_tables[1] = {
-    {LVL_OBJ_STANDARD, 16, {0, 0}, &s_koopa3_boss_area0_objects[0]},
+    { LVL_OBJ_STANDARD, 16, { 0, 0 }, &s_koopa3_boss_area0_objects[0] },
 };
 
 char s_f_ring_tex_anim_material_name[] = "shockwave";
 
-Area s_koopa3_boss_areas[1] = {
-    {(struct ObjTable *)&s_koopa3_boss_area0_obj_table, 0, 0x00, {0x00, 0x20, 0x03}}};
+Area s_koopa3_boss_areas[1]
+        = { { (struct ObjTable*)&s_koopa3_boss_area0_obj_table, 0, 0x00, { 0x00, 0x20, 0x03 } } };
 
-ViewEntry s_koopa3_boss_views[1] = {
-    {0x07, 0xff, 0x0000, (s16)0xfa24, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
+ViewEntry s_koopa3_boss_views[1]
+        = { { 0x07, 0xff, 0x0000, (s16)0xfa24, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
 
-BMAFile s_f_ring_mat_anim = {0x0064, 0, (u8 *)&s_f_ring_mat_anim_key_values[0],
-                                0x0001, 0, (BMAMaterialRecord *)&s_f_ring_mat_anim_materials[0]};
+BMAFile s_f_ring_mat_anim = { 0x0064, 0, (u8*)&s_f_ring_mat_anim_key_values[0],
+                              0x0001, 0, (BMAMaterialRecord*)&s_f_ring_mat_anim_materials[0] };
 
-BTAFile s_f_ring_tex_anim = {0x0064,
-                                0,
-                                (fx32 *)&s_f_ring_tex_anim_scales[0],
-                                (u16 *)&s_f_ring_tex_anim_rotations[0],
-                                (fx32 *)&s_f_ring_tex_anim_translations[0],
-                                0x0001,
-                                0,
-                                (BTAMaterialRecord *)&s_f_ring_tex_anim_materials[0]};
+BTAFile s_f_ring_tex_anim = { 0x0064,
+                              0,
+                              (fx32*)&s_f_ring_tex_anim_scales[0],
+                              (u16*)&s_f_ring_tex_anim_rotations[0],
+                              (fx32*)&s_f_ring_tex_anim_translations[0],
+                              0x0001,
+                              0,
+                              (BTAMaterialRecord*)&s_f_ring_tex_anim_materials[0] };
 
 ObjSubTable s_koopa3_boss_obj_sub_tables[3] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &s_koopa3_boss_views[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_koopa3_boss_minimap_tiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_koopa3_boss_entrances[0]},
+    { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_koopa3_boss_views[0] },
+    { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_koopa3_boss_minimap_tiles[0] },
+    { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_koopa3_boss_entrances[0] },
 };
 
-const BTAMaterialRecord s_f_ring_tex_anim_materials[1] = {{0xffff,
-                                                   0x0000,
-                                                   (char *)&s_f_ring_tex_anim_material_name[0],
-                                                   {0x0001, 0x0000},
-                                                   {0x0064, 0x0001},
-                                                   {0x0001, 0x0000},
-                                                   {0x0001, 0x0000},
-                                                   {0x0064, 0x0001}}};
+const BTAMaterialRecord s_f_ring_tex_anim_materials[1] = { { 0xffff,
+                                                             0x0000,
+                                                             (char*)&s_f_ring_tex_anim_material_name[0],
+                                                             { 0x0001, 0x0000 },
+                                                             { 0x0064, 0x0001 },
+                                                             { 0x0001, 0x0000 },
+                                                             { 0x0001, 0x0000 },
+                                                             { 0x0064, 0x0001 } } };
 
-LevelRec s_koopa3_boss_level_info = {(struct CLPSBlock *)&s_koopa3_boss_clps,
-                                (struct ObjTable *)&s_koopa3_boss_obj_table,
-                                ASSET_KOOPA3_BOSS_ALL_BMD,
-                                ASSET_KOOPA3_BOSS_KCL,
-                                ASSET_KOOPA3_BOSS_ICG_BIN,
-                                ASSET_KOOPA3_BOSS_ICL_BIN,
-                                (struct Area *)&s_koopa3_boss_areas[0],
-                                0x01,
-                                0x00,
-                                0x0320,
-                                0x000000bf};
+LevelRec s_koopa3_boss_level_info = { (struct CLPSBlock*)&s_koopa3_boss_clps,
+                                      (struct ObjTable*)&s_koopa3_boss_obj_table,
+                                      ASSET_KOOPA3_BOSS_ALL_BMD,
+                                      ASSET_KOOPA3_BOSS_KCL,
+                                      ASSET_KOOPA3_BOSS_ICG_BIN,
+                                      ASSET_KOOPA3_BOSS_ICL_BIN,
+                                      (struct Area*)&s_koopa3_boss_areas[0],
+                                      0x01,
+                                      0x00,
+                                      0x0320,
+                                      0x000000bf };
 
 CLPSBlock s_kb3_g_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_c_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_d_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_j_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_e_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_h_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_a_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_f_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_b_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 CLPSBlock s_kb3_i_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
-const BMAMaterialRecord s_f_ring_mat_anim_materials[1] = {{0xffff,
-                                                   0x0000,
-                                                   (char *)&s_f_ring_tex_anim_material_name[0],
-                                                   {{0x01, 0x00, 0x0000},
-                                                    {0x01, 0x00, 0x0000},
-                                                    {0x01, 0x00, 0x0000},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x00, 0x0001},
-                                                    {0x01, 0x01, 0x0002}}}};
+const BMAMaterialRecord s_f_ring_mat_anim_materials[1] = { { 0xffff,
+                                                             0x0000,
+                                                             (char*)&s_f_ring_tex_anim_material_name[0],
+                                                             { { 0x01, 0x00, 0x0000 },
+                                                               { 0x01, 0x00, 0x0000 },
+                                                               { 0x01, 0x00, 0x0000 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x00, 0x0001 },
+                                                               { 0x01, 0x01, 0x0002 } } } };
 
 CLPSBlock64 s_koopa3_boss_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0004,
-    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH},
-     {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
-     CLPS_UNUSED_ENTRY,
-     CLPS_UNUSED_ENTRY,
-     CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY,
+      CLPS_UNUSED_ENTRY,
+      CLPS_UNUSED_ENTRY },
 };
 
 StandardEntry s_koopa3_boss_entrances[4] = {
-    {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
-    {0x0000, 0x0000, 0x012c, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
-    {0x0000, (s16)0xfed4, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
-    {0x0000, 0x0000, 0x012c, (s16)0xfed4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
+    { 0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278 },
+    { 0x0000, 0x0000, 0x012c, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
+    { 0x0000, (s16)0xfed4, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
+    { 0x0000, 0x0000, 0x012c, (s16)0xfed4, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
 };
 
 const u8 s_f_ring_mat_anim_key_values[104] = {
@@ -222,22 +242,22 @@ const u8 s_f_ring_mat_anim_key_values[104] = {
 };
 
 StandardEntry s_koopa3_boss_area0_objects[16] = {
-    {0x0028, (s16)0xfffb, 0x012c, (s16)0xfc86, 0x0000, 0x0000, 0x0000, 0x0002},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff00},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff01},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff02},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff03},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff04},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff05},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff06},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff07},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff08},
-    {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff09},
-    {0x00ec, (s16)0xf32c, 0x01f4, 0x0446, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x0000, 0x01f4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x0cd4, 0x01f4, 0x0446, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, 0x0819, 0x01f4, (s16)0xf4e4, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x00ec, (s16)0xf7e7, 0x01f4, (s16)0xf4e4, 0x0000, 0x0000, 0x0000, 0xffff},
+    { 0x0028, (s16)0xfffb, 0x012c, (s16)0xfc86, 0x0000, 0x0000, 0x0000, 0x0002 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff00 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff01 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff02 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff03 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff04 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff05 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff06 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff07 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff08 },
+    { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff09 },
+    { 0x00ec, (s16)0xf32c, 0x01f4, 0x0446, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x0000, 0x01f4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x0cd4, 0x01f4, 0x0446, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, 0x0819, 0x01f4, (s16)0xf4e4, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x00ec, (s16)0xf7e7, 0x01f4, (s16)0xf4e4, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
 const fx32 s_f_ring_tex_anim_scales[101] = {

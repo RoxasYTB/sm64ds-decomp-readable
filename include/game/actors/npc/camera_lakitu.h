@@ -14,25 +14,25 @@ struct daC_Jugem_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model1;
     dExtAnmModel_c m_anm_model2;
     dExtAnmTexPat_c m_texture_sequence;
-    state_fn                     *m_state;
-    dExtShadowModel_c            m_shadow_model1;
-    dExtShadowModel_c            m_shadow_model2;
+    state_fn* m_state;
+    dExtShadowModel_c m_shadow_model1;
+    dExtShadowModel_c m_shadow_model2;
     Matrix4x3 m_shadow_mat1;
     Matrix4x3 m_shadow_mat2;
-    daPly_c *m_talk_player;
+    daPly_c* m_talk_player;
     Vector3 m_target;
     Vector3 m_cam_look;
     Vector3 m_cam_pos;
-    s32                          m_timer;
-    s32                          m_aux_counter;
-    s32                          m_variant;
-    s16                          m_saved_angle_y;
-    u8                           pad_2d6[0x2];
-    s32                          m_talk_step;
-    u8                           m_hidden;
-    u8                           pad_2dd[0x3];
-    s32                          m_unused_approach_word;
-    u32                          m_sfx_handle;
+    s32 m_timer;
+    s32 m_aux_counter;
+    s32 m_variant;
+    s16 m_saved_angle_y;
+    u8 pad_2d6[0x2];
+    s32 m_talk_step;
+    u8 m_hidden;
+    u8 pad_2dd[0x3];
+    s32 m_unused_approach_word;
+    u32 m_sfx_handle;
 
     virtual ~daC_Jugem_c();
 
@@ -42,7 +42,7 @@ struct daC_Jugem_c : dEnemyBase_c {
     void on_pending_destroy();
     int Render();
 
-    int set_state(state_fn *record);
+    int set_state(state_fn* record);
 
     int state_hover_init();
     int state_hover_main();

@@ -22,19 +22,19 @@ struct daBtfly_c : dActor_c {
     dCcAcPos_c md_cc_ac_pos_c;
 
     Vector3 m_home_pos;
-    s32 m_scale;             
+    s32 m_scale;
 
-    s32 m_state;             
+    s32 m_state;
 
-    s32 m_state_timer;        
+    s32 m_state_timer;
 
-    s16 m_wander_angle;       
+    s16 m_wander_angle;
 
-    u16 m_flutter_phase;      
+    u16 m_flutter_phase;
 
-    u8  m_kind;              
+    u8 m_kind;
 
-    u8 m_use_anim_model;       
+    u8 m_use_anim_model;
 
 #ifdef __cplusplus
     virtual ~daBtfly_c();

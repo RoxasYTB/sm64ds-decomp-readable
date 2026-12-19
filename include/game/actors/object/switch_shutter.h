@@ -9,7 +9,8 @@
 struct ResourceDescriptor;
 
 struct daObjSwdoor_c : dBgActor_c {
-    virtual ~daObjSwdoor_c() {}
+    virtual ~daObjSwdoor_c()
+    { }
 
     s32 Render();
 
@@ -17,8 +18,8 @@ struct daObjSwdoor_c : dBgActor_c {
     virtual s32 cleanup_resources() = 0;
     virtual s32 Behavior() = 0;
 
-    s32 init_resources_from(ResourceDescriptor *);
-    s32 cleanup_resources_from(ResourceDescriptor *);
+    s32 init_resources_from(ResourceDescriptor*);
+    s32 cleanup_resources_from(ResourceDescriptor*);
     s32 update_shutter();
 
     u8 m_turn_dir;

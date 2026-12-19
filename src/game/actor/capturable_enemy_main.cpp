@@ -15,35 +15,41 @@
 #define CAP_ACTOR_ID          0x10d
 
 extern "C" {
-extern SharedFilePtr *g_cap_model_files[];
+extern SharedFilePtr* g_cap_model_files[];
 
 extern unsigned char g_game_mode;
 extern unsigned char g_match_player_count;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & ACTOR_FLAG_OFF_SCREEN) != 0;
 }
 
-dCapEnemy_c::dCapEnemy_c() {}
+dCapEnemy_c::dCapEnemy_c()
+{ }
 
-void pin_d1(dCapEnemy_c *self) {
+void pin_d1(dCapEnemy_c* self)
+{
     self->~dCapEnemy_c();
 }
 
 #pragma never_inline on
-inline dCapEnemy_c::~dCapEnemy_c() {}
+inline dCapEnemy_c::~dCapEnemy_c()
+{ }
 #pragma never_inline off
 
 void dCapEnemy_c::unload_cap_model()
 {
     s32 idx = m_cap_id & CAP_ID_MASK;
-    if (idx >= CAP_ID_NONE) return;
+    if (idx >= CAP_ID_NONE)
+        return;
     g_cap_model_files[idx]->Release();
 }
 
@@ -59,12 +65,13 @@ int dCapEnemy_c::add_cap(unsigned int param)
 
     if (param >= CAPS_PER_BANK) {
         m_cap_bank = 1;
-        if (m_had_bank1_cap == 0) m_had_bank1_cap = 1;
+        if (m_had_bank1_cap == 0)
+            m_had_bank1_cap = 1;
     } else {
         m_cap_bank = 0;
     }
 
-    BMDFile *file = dExtSimpleModel_c::load_file(*g_cap_model_files[m_cap_id]);
+    BMDFile* file = dExtSimpleModel_c::load_file(*g_cap_model_files[m_cap_id]);
     int ok = m_model.set_file(file, 1, -1);
     if (ok == 0) {
         m_cap_id = CAP_ID_NONE;
@@ -77,7 +84,7 @@ int dCapEnemy_c::add_cap(unsigned int param)
 
     int result = is_cap_character_in_play();
     if (result != 0) {
-        unsigned char *p = (unsigned char *)(&m_cap_id);
+        unsigned char* p = (unsigned char*)(&m_cap_id);
         result = *p | CAP_ID_HIDDEN;
         *p = result;
     }
@@ -92,15 +99,15 @@ void dCapEnemy_c::update_cap_pos(const Vector3& pos, const Vector316& rot)
         unsigned char unlinked : 1;
         unsigned char rest : 5;
     };
-    if (((CapFlags *)&m_cap_icon.m_flags)->unlinked != 0 ||
-        ((CapFlags *)&m_cap_icon.m_flags)->real == 0) {
+    if (((CapFlags*)&m_cap_icon.m_flags)->unlinked != 0 || ((CapFlags*)&m_cap_icon.m_flags)->real == 0) {
         if ((m_cap_id & CAP_ID_BANK_MASK) < CAP_ID_NONE) {
             m_cap_id |= CAP_ID_HIDDEN;
         }
     } else {
         m_cap_id &= CAP_ID_MASK;
     }
-    if (m_cap_id >= CAP_ID_NONE) return;
+    if (m_cap_id >= CAP_ID_NONE)
+        return;
 
     Vector3 sum, asr;
     vec3_add(&sum, &m_pos, &pos);
@@ -110,21 +117,25 @@ void dCapEnemy_c::update_cap_pos(const Vector3& pos, const Vector316& rot)
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-void dCapEnemy_c::render_cap_model(const Vector3 * v)
+void dCapEnemy_c::render_cap_model(const Vector3* v)
 {
-    if (m_cap_id >= CAP_ID_NONE) return;
+    if (m_cap_id >= CAP_ID_NONE)
+        return;
     m_model.Render(v);
 }
 
-struct dActor_c *dCapEnemy_c::release_cap(const Vector3 &v) {
-    struct dActor_c *ret = 0;
+struct dActor_c* dCapEnemy_c::release_cap(const Vector3& v)
+{
+    struct dActor_c* ret = 0;
 
     if ((m_cap_id & CAP_ID_MASK) < CAP_ID_NONE) {
         unlink_cap_icon();
         if (m_cap_id < CAP_ID_NONE) {
             Vector3 out;
             vec3_add(&out, &m_pos, &v);
-            ret = dActor_c::spawn(CAP_ACTOR_ID, CAP_SPAWN_PARAM_BASE | (m_cap_id << 8), out, &m_angle, m_area_id, -1);
+            ret = dActor_c::spawn(
+                    CAP_ACTOR_ID, CAP_SPAWN_PARAM_BASE | (m_cap_id << 8), out, &m_angle, m_area_id, -1
+            );
             if (m_cap_bank != 0) {
                 m_cap_id |= CAP_ID_RELEASED_BANK1;
             } else {
@@ -137,9 +148,10 @@ struct dActor_c *dCapEnemy_c::release_cap(const Vector3 &v) {
     return ret;
 }
 
-int dCapEnemy_c::get_cap_eaten_off_it(const Vector3 &v) {
+int dCapEnemy_c::get_cap_eaten_off_it(const Vector3& v)
+{
     Vector3 local = v;
-    dActor_c *p;
+    dActor_c* p;
     p = release_cap(local);
     if (p != 0 && p != this) {
         unsigned char idx;
@@ -157,17 +169,18 @@ int dCapEnemy_c::get_cap_eaten_off_it(const Vector3 &v) {
     return 0;
 }
 
-struct dActor_c * dCapEnemy_c::respawn_if_has_cap()
+struct dActor_c* dCapEnemy_c::respawn_if_has_cap()
 {
-    struct dActor_c *r;
+    struct dActor_c* r;
     unlink_cap_icon();
     if ((m_cap_id & CAP_ID_BANK_MASK) >= CAP_ID_NONE)
         return 0;
     r = dActor_c::spawn(actorID, param1, m_pos, &m_angle, m_area_id, -1);
-    if (!r) return r;
-    ((dCapEnemy_c *)r)->m_is_dormant = 1;
-    ((dCapEnemy_c *)r)->m_dormant_flags = r->m_flags;
-    ((dEnemyBase_c *)r)->m_coin_type = 0;
+    if (!r)
+        return r;
+    ((dCapEnemy_c*)r)->m_is_dormant = 1;
+    ((dCapEnemy_c*)r)->m_dormant_flags = r->m_flags;
+    ((dEnemyBase_c*)r)->m_coin_type = 0;
     {
         r->m_flags &= ~1;
         r->m_flags &= ~0x10000000;
@@ -175,13 +188,14 @@ struct dActor_c * dCapEnemy_c::respawn_if_has_cap()
     return r;
 }
 
-int dCapEnemy_c::get_cap_state() {
+int dCapEnemy_c::get_cap_state()
+{
     if (m_is_dormant == 0) {
         return CAP_STATE_ACTIVE;
     }
 
     if (!IsVsMode()) {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0) {
             int s = m_cap_id & CAP_ID_MASK;
             int ps = p->param1;
@@ -202,12 +216,13 @@ int dCapEnemy_c::get_cap_state() {
     return CAP_STATE_DORMANT;
 }
 
-int dCapEnemy_c::destroy_if_cap_not_needed() {
+int dCapEnemy_c::destroy_if_cap_not_needed()
+{
     if (m_cap_id >= CAP_ID_NONE)
         return 1;
     if (IsVsMode())
         return 1;
-    daPly_c *p = closest_player();
+    daPly_c* p = closest_player();
     if (p == 0) {
         unlink_cap_icon();
         return 0;
@@ -218,7 +233,8 @@ int dCapEnemy_c::destroy_if_cap_not_needed() {
     return 0;
 }
 
-void dCapEnemy_c::unlink_cap_icon() {
+void dCapEnemy_c::unlink_cap_icon()
+{
     if (((unsigned)m_cap_icon.m_flags << 29) >> 31)
         return;
     m_cap_icon.unlink();
@@ -231,24 +247,28 @@ int dCapEnemy_c::is_cap_character_in_play()
     if (IsVsMode()) {
         n = g_match_player_count;
         for (i = 0; i < n; i++) {
-            daPly_c *p = g_players[i];
+            daPly_c* p = g_players[i];
             if (p != 0) {
-                if (p->param1 == m_cap_id) return 1;
+                if (p->param1 == m_cap_id)
+                    return 1;
             }
         }
         return 0;
     } else {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         int r1;
-        if (p != 0) r1 = p->param1;
-        else r1 = m_cap_id;
+        if (p != 0)
+            r1 = p->param1;
+        else
+            r1 = m_cap_id;
         return r1 == m_cap_id;
     }
 }
 
 void dCapEnemy_c::refresh_cap_ownership()
 {
-    if (!(m_cap_id & CAP_ID_HIDDEN)) return;
+    if (!(m_cap_id & CAP_ID_HIDDEN))
+        return;
     if (!is_off_screen(this) && !IsVsMode())
         return;
     m_cap_id &= CAP_ID_MASK;

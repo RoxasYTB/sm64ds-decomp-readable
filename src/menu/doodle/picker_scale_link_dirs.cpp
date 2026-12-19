@@ -3,14 +3,15 @@
 #include "menu/util/fixed_point.h"
 #include "menu/doodle/doodle.h"
 
-void picker_scale_link_dirs(struct Ov007Picker *self, int scale_x, int scale_y) {
+void picker_scale_link_dirs(struct Ov007Picker* self, int scale_x, int scale_y)
+{
     int i;
     int j;
     int rest_x, rest_y;
     int x, y;
     int dx, dy;
-    struct Ov007Link *link;
-    int *dir;
+    struct Ov007Link* link;
+    int* dir;
     long long scale_x64, scale_y64;
 
     i = 0;

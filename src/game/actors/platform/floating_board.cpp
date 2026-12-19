@@ -24,17 +24,20 @@ extern "C" {
 extern s8 g_current_sublevel;
 extern int g_water_height;
 }
-int surface_info_test_flag0_x20(int *p);
+int surface_info_test_flag0_x20(int* p);
 
-void da_obj_float_board_c_emit_deleting_destructor(daObjFloatBoard_c *p) {
+void da_obj_float_board_c_emit_deleting_destructor(daObjFloatBoard_c* p)
+{
     delete p;
 }
 
-void da_obj_float_board_c_emit_destructor(daObjFloatBoard_c *p) {
+void da_obj_float_board_c_emit_destructor(daObjFloatBoard_c* p)
+{
     p->~daObjFloatBoard_c();
 }
 
-int daObjFloatBoard_c::update_water_y() {
+int daObjFloatBoard_c::update_water_y()
+{
     if (g_current_sublevel == SUBLEVEL_WATER_CITY) {
         s32 fallback = m_fallback_water_y;
         m_water_y = fallback;
@@ -58,22 +61,24 @@ int daObjFloatBoard_c::update_water_y() {
     rg.set_obj_and_pos(vec, this);
     if (rg.detect_clsn() != 0) {
         m_water_y = rg.clsn_y;
-        if (surface_info_test_flag0_x20((int *)&rg.surface) != 0) {
+        if (surface_info_test_flag0_x20((int*)&rg.surface) != 0) {
             return 1;
         }
     }
     return 0;
 }
 
-void daObjFloatBoard_c::update_model_matrix() {
+void daObjFloatBoard_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjFloatBoard_c::cleanup_resources() {
-    DaObjFloatBoardCResources *files;
+int daObjFloatBoard_c::cleanup_resources()
+{
+    DaObjFloatBoardCResources* files;
 
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
@@ -85,12 +90,14 @@ int daObjFloatBoard_c::cleanup_resources() {
     return 1;
 }
 
-s32 daObjFloatBoard_c::Render() {
+s32 daObjFloatBoard_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjFloatBoard_c::Behavior() {
+int daObjFloatBoard_c::Behavior()
+{
     Vector3 tpos;
     int dist;
     short atanRes;
@@ -110,7 +117,7 @@ int daObjFloatBoard_c::Behavior() {
             val2 = 0;
             val1 = val2;
         } else {
-            Vector3 *rider_pos = &m_rider->m_pos;
+            Vector3* rider_pos = &m_rider->m_pos;
             tpos.x = rider_pos->x;
             tpos.y = rider_pos->y;
             tpos.z = rider_pos->z;
@@ -143,10 +150,11 @@ int daObjFloatBoard_c::Behavior() {
     return 1;
 }
 
-int daObjFloatBoard_c::init_resources_from(DaObjFloatBoardCResources *fp) {
+int daObjFloatBoard_c::init_resources_from(DaObjFloatBoardCResources* fp)
+{
     Vector3 v;
-    BMDFile *bmd;
-    KCLFile *kcl;
+    BMDFile* bmd;
+    KCLFile* kcl;
     int vy, vz, vx;
 
     bmd = dExtSimpleModel_c::load_file(*fp->model);
@@ -188,8 +196,12 @@ int daObjFloatBoard_c::init_resources_from(DaObjFloatBoardCResources *fp) {
     return 1;
 }
 
-void daObjFloatBoard_c::on_stood_on(dActor_c *rider) {
-    enum Bool { FALSE, TRUE };
+void daObjFloatBoard_c::on_stood_on(dActor_c* rider)
+{
+    enum Bool {
+        FALSE,
+        TRUE
+    };
     unsigned short t = rider->actorID;
     enum Bool eq = (enum Bool)(t == OBJ_FLOAT_BOARD_PLAYER_ACTOR);
     if (eq) {
@@ -198,6 +210,7 @@ void daObjFloatBoard_c::on_stood_on(dActor_c *rider) {
     }
 }
 
-void daObjFloatBoard_c::StoodOnCallback(dBgW *collider, dActor_c *board, dActor_c *other) {
-    static_cast<daObjFloatBoard_c *>(board)->on_stood_on(other);
+void daObjFloatBoard_c::StoodOnCallback(dBgW* collider, dActor_c* board, dActor_c* other)
+{
+    static_cast<daObjFloatBoard_c*>(board)->on_stood_on(other);
 }

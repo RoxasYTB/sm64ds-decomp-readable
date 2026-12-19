@@ -22,17 +22,21 @@ extern ModelFile g_km1_ukishima_model_file;
 
 extern CLPSBlock s_obj_km1_ukishima_clps;
 
-daObjKm1_Ukishima_c *da_obj_km1_ukishima_c_class_init() {
+daObjKm1_Ukishima_c* da_obj_km1_ukishima_c_class_init()
+{
     return new daObjKm1_Ukishima_c();
 }
 
-s32 daObjKm1_Ukishima_c::init_resources() {
+s32 daObjKm1_Ukishima_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_km1_ukishima_model_file), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    KCLFile *kcl = dBgW_Kc::load_file(g_km1_ukishima_collision_file);
-    m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_KM1_UKISHIMA_CLSN_SCALE, m_angle.y, s_obj_km1_ukishima_clps);
+    KCLFile* kcl = dBgW_Kc::load_file(g_km1_ukishima_collision_file);
+    m_mesh_collider.set_file(
+            kcl, m_clsn_mat, OBJ_KM1_UKISHIMA_CLSN_SCALE, m_angle.y, s_obj_km1_ukishima_clps
+    );
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
 
@@ -42,7 +46,8 @@ s32 daObjKm1_Ukishima_c::init_resources() {
     return 1;
 }
 
-s32 daObjKm1_Ukishima_c::Behavior() {
+s32 daObjKm1_Ukishima_c::Behavior()
+{
     if (!dec_if_above0_byte(&m_turn_timer)) {
         m_turn_timer = OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES;
 
@@ -57,12 +62,14 @@ s32 daObjKm1_Ukishima_c::Behavior() {
     return 1;
 }
 
-s32 daObjKm1_Ukishima_c::Render() {
+s32 daObjKm1_Ukishima_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjKm1_Ukishima_c::cleanup_resources() {
+s32 daObjKm1_Ukishima_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
@@ -74,11 +81,6 @@ s32 daObjKm1_Ukishima_c::cleanup_resources() {
 ModelFile g_km1_ukishima_model_file(ASSET_KM1_UKISHIMA_BMD);
 ClsnFile g_km1_ukishima_collision_file(ASSET_KM1_UKISHIMA_KCL);
 
-extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_km1_ukishima = {da_obj_km1_ukishima_c_class_init,
-                                                                    135,
-                                                                    176,
-                                                                    0x00000002,
-                                                                    0x00000000,
-                                                                    0x00300000,
-                                                                    0x01000000,
-                                                                    0x00000000};
+extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_km1_ukishima = {
+    da_obj_km1_ukishima_c_class_init, 135, 176, 0x00000002, 0x00000000, 0x00300000, 0x01000000, 0x00000000
+};

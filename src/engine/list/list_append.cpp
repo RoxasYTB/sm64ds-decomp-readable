@@ -1,7 +1,8 @@
 #include "engine/list/linked_list.h"
 
-int linked_list_push_back(LinkedList *l, LinkedListNode *n) {
-    LinkedListNode *old;
+int linked_list_push_back(LinkedList* l, LinkedListNode* n)
+{
+    LinkedListNode* old;
     if (n != 0) {
         old = l->tail;
         if (old != 0) {

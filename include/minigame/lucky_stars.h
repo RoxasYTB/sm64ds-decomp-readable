@@ -5,7 +5,8 @@
 #include "engine/math/vector_2d.h"
 
 struct dScMgBSC_c : dScMgSingle3DBase_c {
-    virtual ~dScMgBSC_c() {}
+    virtual ~dScMgBSC_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 Behavior();

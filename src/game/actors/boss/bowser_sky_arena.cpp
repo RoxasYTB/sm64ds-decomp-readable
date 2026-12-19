@@ -33,8 +33,8 @@ struct BMDFile;
 struct KCLFile;
 struct CLPSBlock;
 
-void play_bank3_sound_at_position(unsigned int, const Vector3 *);
-extern "C" int copy_tex_pal_from_level_model(void *);
+void play_bank3_sound_at_position(unsigned int, const Vector3*);
+extern "C" int copy_tex_pal_from_level_model(void*);
 
 typedef struct Kpa3BgPieceSpot {
     int x;
@@ -45,9 +45,9 @@ typedef struct Kpa3BgPieceSpot {
 extern const Kpa3BgPieceSpot s_fall_piece_rows[10];
 extern Matrix4x3 g_view_mtx;
 
-extern SharedFilePtr *const s_kpa3_bg_model_files[];
-extern SharedFilePtr *const s_kpa3_bg_collision_files[];
-extern CLPSBlock *s_kpa3_bg_clps_blocks[];
+extern SharedFilePtr* const s_kpa3_bg_model_files[];
+extern SharedFilePtr* const s_kpa3_bg_collision_files[];
+extern CLPSBlock* s_kpa3_bg_clps_blocks[];
 extern CLPSBlock s_kb3_a_clps_block;
 extern CLPSBlock s_kb3_b_clps_block;
 extern CLPSBlock s_kb3_c_clps_block;
@@ -61,25 +61,31 @@ extern CLPSBlock s_kb3_j_clps_block;
 extern int g_load_textures_on_register;
 
 typedef void (daKpa3Bg_c::*Handler)();
-struct HandlerEntry { Handler pmf; };
+struct HandlerEntry {
+    Handler pmf;
+};
 extern HandlerEntry s_kpa3_bg_states[];
 
 #pragma defer_codegen off
-daKpa3Bg_c::~daKpa3Bg_c() {}
+daKpa3Bg_c::~daKpa3Bg_c()
+{ }
 #pragma defer_codegen on
 
-daKpa3Bg_c *da_kpa3_bg_c_class_init(void) {
+daKpa3Bg_c* da_kpa3_bg_c_class_init(void)
+{
     return new daKpa3Bg_c;
 }
 
-extern "C" SpawnInfo<daKpa3Bg_c> g_profile_koopa3_bg = {
-    da_kpa3_bg_c_class_init, 0x00a7, 0x0092, 0, 0x00190000, 0x00190000, 0x01000000, 0x01900000};
+extern "C" SpawnInfo<daKpa3Bg_c> g_profile_koopa3_bg
+        = { da_kpa3_bg_c_class_init, 0x00a7, 0x0092, 0, 0x00190000, 0x00190000, 0x01000000, 0x01900000 };
 
-void daKpa3Bg_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daKpa3Bg_c *>(owner)->on_stood_on(other);
+void daKpa3Bg_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+{
+    static_cast<daKpa3Bg_c*>(owner)->on_stood_on(other);
 }
 
-void daKpa3Bg_c::on_stood_on(dActor_c *other) {
+void daKpa3Bg_c::on_stood_on(dActor_c* other)
+{
     int is_koopa = other->actorID == ACTOR_KOOPA;
     if (is_koopa != 0)
         m_touched_koopa = 1;
@@ -93,8 +99,13 @@ s32 daKpa3Bg_c::init_resources()
     copy_tex_pal_from_level_model(&m_model.data);
     g_load_textures_on_register = 1;
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_kpa3_bg_collision_files[m_variant]), m_clsn_mat, FX32_ONE,
-                          m_angle.y, *s_kpa3_bg_clps_blocks[m_variant]);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_kpa3_bg_collision_files[m_variant]),
+            m_clsn_mat,
+            FX32_ONE,
+            m_angle.y,
+            *s_kpa3_bg_clps_blocks[m_variant]
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
     m_mesh_collider.Enable(this);
@@ -132,16 +143,18 @@ s32 daKpa3Bg_c::cleanup_resources()
     return 1;
 }
 
-void daKpa3Bg_c::state_start() {
-    dActor_c *koopa = dActor_c::find_with_actor_id(ACTOR_KOOPA, 0);
+void daKpa3Bg_c::state_start()
+{
+    dActor_c* koopa = dActor_c::find_with_actor_id(ACTOR_KOOPA, 0);
     if (koopa) {
         m_koopa_unique_id = koopa->unique_id;
         m_state = STATE_CHECK;
     }
 }
 
-void daKpa3Bg_c::state_check() {
-    daKpa_c *koopa = (daKpa_c *)dActor_c::find_with_id(m_koopa_unique_id);
+void daKpa3Bg_c::state_check()
+{
+    daKpa_c* koopa = (daKpa_c*)dActor_c::find_with_id(m_koopa_unique_id);
     if (koopa == 0) {
         mark_for_destruction();
         return;
@@ -163,7 +176,8 @@ void daKpa3Bg_c::state_check() {
     m_timer++;
 }
 
-void daKpa3Bg_c::state_fall() {
+void daKpa3Bg_c::state_fall()
+{
     u16 phase = m_phase;
     if (phase == 0 || phase == KPA3_BG_CRUMBLE_PHASE_B) {
         Vector3 saved = m_cam_space_pos;
@@ -260,28 +274,28 @@ ClsnFile g_kb3_h_collision_file(ASSET_KB3_H_KCL);
 ClsnFile g_kb3_i_collision_file(ASSET_KB3_I_KCL);
 ClsnFile g_kb3_j_collision_file(ASSET_KB3_J_KCL);
 
-extern SharedFilePtr *const s_kpa3_bg_model_files[] = {
-    &g_kb3_a_model_file, &g_kb3_b_model_file, &g_kb3_c_model_file, &g_kb3_d_model_file,
-    &g_kb3_e_model_file, &g_kb3_f_model_file, &g_kb3_g_model_file, &g_kb3_h_model_file,
-    &g_kb3_i_model_file, &g_kb3_j_model_file};
-extern SharedFilePtr *const s_kpa3_bg_collision_files[] = {
-    &g_kb3_a_collision_file, &g_kb3_b_collision_file, &g_kb3_c_collision_file, &g_kb3_d_collision_file,
-    &g_kb3_e_collision_file, &g_kb3_f_collision_file, &g_kb3_g_collision_file, &g_kb3_h_collision_file,
-    &g_kb3_i_collision_file, &g_kb3_j_collision_file};
+extern SharedFilePtr* const s_kpa3_bg_model_files[]
+        = { &g_kb3_a_model_file, &g_kb3_b_model_file, &g_kb3_c_model_file, &g_kb3_d_model_file,
+            &g_kb3_e_model_file, &g_kb3_f_model_file, &g_kb3_g_model_file, &g_kb3_h_model_file,
+            &g_kb3_i_model_file, &g_kb3_j_model_file };
+extern SharedFilePtr* const s_kpa3_bg_collision_files[]
+        = { &g_kb3_a_collision_file, &g_kb3_b_collision_file, &g_kb3_c_collision_file,
+            &g_kb3_d_collision_file, &g_kb3_e_collision_file, &g_kb3_f_collision_file,
+            &g_kb3_g_collision_file, &g_kb3_h_collision_file, &g_kb3_i_collision_file,
+            &g_kb3_j_collision_file };
 extern const Kpa3BgPieceSpot s_fall_piece_rows[10] = {
-    {-770, -1000, -0x5200}, {-1155, 385, -0x4800}, {-1155, 385, -0x1e00}, {0, 1232, -0x1800},
-    {0, 1232, 0x1800},      {1155, 385, 0x1e00},   {1155, 385, 0x4800},   {770, -1000, 0x5200},
-    {770, -1000, -0x7c00},  {-770, -1000, 0x7c00},
+    { -770, -1000, -0x5200 }, { -1155, 385, -0x4800 }, { -1155, 385, -0x1e00 }, { 0, 1232, -0x1800 },
+    { 0, 1232, 0x1800 },      { 1155, 385, 0x1e00 },   { 1155, 385, 0x4800 },   { 770, -1000, 0x5200 },
+    { 770, -1000, -0x7c00 },  { -770, -1000, 0x7c00 },
 };
 
 HandlerEntry s_kpa3_bg_states[3] = {
-    {&daKpa3Bg_c::state_start},
-    {&daKpa3Bg_c::state_check},
-    {&daKpa3Bg_c::state_fall},
+    { &daKpa3Bg_c::state_start },
+    { &daKpa3Bg_c::state_check },
+    { &daKpa3Bg_c::state_fall },
 };
 
-CLPSBlock *s_kpa3_bg_clps_blocks[10] = {
-    &s_kb3_a_clps_block, &s_kb3_b_clps_block, &s_kb3_c_clps_block, &s_kb3_d_clps_block,
-    &s_kb3_e_clps_block, &s_kb3_f_clps_block, &s_kb3_g_clps_block, &s_kb3_h_clps_block,
-    &s_kb3_i_clps_block, &s_kb3_j_clps_block,
+CLPSBlock* s_kpa3_bg_clps_blocks[10] = {
+    &s_kb3_a_clps_block, &s_kb3_b_clps_block, &s_kb3_c_clps_block, &s_kb3_d_clps_block, &s_kb3_e_clps_block,
+    &s_kb3_f_clps_block, &s_kb3_g_clps_block, &s_kb3_h_clps_block, &s_kb3_i_clps_block, &s_kb3_j_clps_block,
 };

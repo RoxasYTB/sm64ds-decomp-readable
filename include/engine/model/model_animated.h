@@ -9,17 +9,17 @@
 #include "engine/math/matrix_types.h"
 
 struct dExtAnmModel_c : dExtSimpleModel_c, dExtFrameCtrl_c {
-    BCAFile *file;
+    BCAFile* file;
 
     virtual ~dExtAnmModel_c();
     virtual void update_verts();
-    virtual void virtual10(Matrix4x3 &mat);
-    virtual void Render(const VecFx32 *scale);
-    virtual void virtual18(u32 mat, const Vector3 *scale);
+    virtual void virtual10(Matrix4x3& mat);
+    virtual void Render(const VecFx32* scale);
+    virtual void virtual18(u32 mat, const Vector3* scale);
 
     dExtAnmModel_c();
-    void set_anim(BCAFile *anim_file, int flags, fx32 speed, u16 start_frame);
-    void Copy(const dExtAnmModel_c &src, char *new_file);
+    void set_anim(BCAFile* anim_file, int flags, fx32 speed, u16 start_frame);
+    void Copy(const dExtAnmModel_c& src, char* new_file);
     void update_bones_only();
 };
 

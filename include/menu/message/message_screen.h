@@ -214,10 +214,10 @@ struct Message {
     static void load_player_name_vs(int);
     static void add_number_vs();
     static void scroll_text_vs();
-    static void blit_glyph_vs(int, int, u32, void *);
+    static void blit_glyph_vs(int, int, u32, void*);
     static void draw_glyph_run_vs(int);
     static void draw_line_vs(int);
-    static void measure_line_vs(void *);
+    static void measure_line_vs(void*);
     static int update_window_vs();
     static void update_vs();
     static void update_open_message_vs();

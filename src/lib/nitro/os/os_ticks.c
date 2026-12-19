@@ -16,7 +16,8 @@ volatile u64 OSi_TickCounter;
 
 void OSi_CountUpTick(void);
 
-void OS_InitTick(void) {
+void OS_InitTick(void)
+{
     if (OSi_UseTick != 0)
         return;
     OSi_UseTick = 1;
@@ -30,7 +31,8 @@ void OS_InitTick(void) {
     OSi_NeedResetTimer = 0;
 }
 
-void OSi_CountUpTick(void) {
+void OSi_CountUpTick(void)
+{
     OSi_TickCounter++;
     if (OSi_NeedResetTimer != 0) {
         REG_TM0CNT_H = 0;
@@ -38,10 +40,11 @@ void OSi_CountUpTick(void) {
         REG_TM0CNT_H = OSi_TICK_TIMERCONTROL;
         OSi_NeedResetTimer = 0;
     }
-    OSi_EnterTimerCallback(0, (void (*)(void *))OSi_CountUpTick, 0);
+    OSi_EnterTimerCallback(0, (void (*)(void*))OSi_CountUpTick, 0);
 }
 
-long long OS_GetTick(void) {
+long long OS_GetTick(void)
+{
     OSIntrMode saved = OS_DisableInterrupts();
     volatile u16 countL = REG_TM0CNT_L;
     volatile u64 countH = OSi_TickCounter & OS_TICK_COUNTER_MASK;
@@ -51,6 +54,7 @@ long long OS_GetTick(void) {
     return (countH << 16) | countL;
 }
 
-int OS_GetTickLo(void) {
+int OS_GetTickLo(void)
+{
     return REG_TM0CNT_L;
 }

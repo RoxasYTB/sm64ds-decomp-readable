@@ -3,7 +3,8 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void link_spring_to_offset(Ov007Link *link, int stiffness, int damping) {
+void link_spring_to_offset(Ov007Link* link, int stiffness, int damping)
+{
     VecFx32 offset_error, scaled, offset;
     int neg_stiffness, neg_damping;
 

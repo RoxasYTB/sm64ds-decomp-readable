@@ -58,13 +58,16 @@ struct MantaCylinderOffset {
 };
 extern MantaCylinderOffset s_manta_hurt_offset;
 
-daManta_c::~daManta_c() {}
+daManta_c::~daManta_c()
+{ }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == MANTA_PLAYER;
 }
 
-void daManta_c::hurt_touching_player() {
+void daManta_c::hurt_touching_player()
+{
     Vector3 offset;
     offset.x = s_manta_hurt_offset.x;
     offset.y = s_manta_hurt_offset.y;
@@ -73,7 +76,7 @@ void daManta_c::hurt_touching_player() {
     unsigned int id = md_cc_ac_pos_c.other_owner;
     if (id == 0)
         return;
-    dActor_c *actor = dActor_c::find_with_id(id);
+    dActor_c* actor = dActor_c::find_with_id(id);
     if (!is_player_actor(actor))
         return;
     {
@@ -81,12 +84,13 @@ void daManta_c::hurt_touching_player() {
         hit.x = m_pos.x;
         hit.y = m_pos.y;
         hit.z = m_pos.z;
-        ((daPly_c *)actor)->Hurt(hit, 1, FX32_CONST(12), 1, 0, 1);
+        ((daPly_c*)actor)->Hurt(hit, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-int daManta_c::execute_swim() {
-    dActor_c *spawned;
+int daManta_c::execute_swim()
+{
+    dActor_c* spawned;
     Vector3 num1;
     Vector3 num2;
 
@@ -101,7 +105,7 @@ int daManta_c::execute_swim() {
                 m_ring_write += 1;
                 if (m_ring_write >= MANTA_RING_SLOTS)
                     m_ring_write = 0;
-                ((daWater_Ring_c *)spawned)->m_spawner = this;
+                ((daWater_Ring_c*)spawned)->m_spawner = this;
             }
             m_state_timer = MANTA_RING_INTERVAL;
         }
@@ -129,8 +133,8 @@ int daManta_c::execute_swim() {
 
                 int slot = m_ring_read;
                 int ring_id = (int)m_hit_ring;
-                s32 *ids = m_ring_i_ds;
-                ring_id = ((dActor_c *)ring_id)->unique_id;
+                s32* ids = m_ring_i_ds;
+                ring_id = ((dActor_c*)ring_id)->unique_id;
                 slot = ids[slot];
                 if (slot == ring_id) {
                     m_ring_count += 1;
@@ -157,8 +161,9 @@ int daManta_c::execute_swim() {
     return 1;
 }
 
-int daManta_c::enter_swim() {
-    m_anm_model.set_anim((BCAFile *)g_manta_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daManta_c::enter_swim()
+{
+    m_anm_model.set_anim((BCAFile*)g_manta_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_hit_ring = 0;
     m_ring_write = 0;
     m_ring_read = 0;
@@ -169,15 +174,17 @@ int daManta_c::enter_swim() {
     return 1;
 }
 
-int daManta_c::change_state(MantaState *state) {
+int daManta_c::change_state(MantaState* state)
+{
     m_state = state;
-    MantaState *current = m_state;
+    MantaState* current = m_state;
     if (current->init == 0)
         return 1;
     return (this->*(current->init))();
 }
 
-void daManta_c::update_model_and_ring_pos() {
+void daManta_c::update_model_and_ring_pos()
+{
     Vector3 scaled;
     vec3_asr(&scaled, &m_pos, MANTA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, scaled.x, scaled.y, scaled.z);
@@ -196,7 +203,8 @@ void daManta_c::update_model_and_ring_pos() {
     m_ring_pos.z <<= 3;
 }
 
-int daManta_c::cleanup_resources() {
+int daManta_c::cleanup_resources()
+{
     g_manta_model_file.Release();
     g_w_ring_model_file.Release();
     g_number_model_file.Release();
@@ -204,17 +212,20 @@ int daManta_c::cleanup_resources() {
     return 1;
 }
 
-void daManta_c::on_pending_destroy() {}
+void daManta_c::on_pending_destroy()
+{ }
 
-int daManta_c::Render() {
+int daManta_c::Render()
+{
     m_anm_model.Render(0);
     return 1;
 }
 
-int daManta_c::Behavior() {
+int daManta_c::Behavior()
+{
     dec_if_above0_short(&m_state_timer);
     {
-        MantaState *state = m_state;
+        MantaState* state = m_state;
         if (state->execute != 0)
             (this->*(state->execute))();
     }
@@ -261,11 +272,13 @@ int daManta_c::Behavior() {
     return 1;
 }
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
-int daManta_c::init_resources() {
+int daManta_c::init_resources()
+{
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_manta_model_file), 1, -1);
     dExtSimpleModel_c::load_file(g_w_ring_model_file);
     dExtSimpleModel_c::load_file(g_number_model_file);
@@ -289,7 +302,9 @@ int daManta_c::init_resources() {
         offset.x = s_manta_hurt_offset.x;
         offset.y = s_manta_hurt_offset.y;
         offset.z = s_manta_hurt_offset.z;
-        md_cc_ac_pos_c.Init(this, offset, FX32_CONST(336), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+        md_cc_ac_pos_c.Init(
+                this, offset, FX32_CONST(336), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
+        );
     }
 
     {
@@ -316,7 +331,8 @@ int daManta_c::init_resources() {
     return 1;
 }
 
-daManta_c *da_manta_c_class_init() {
+daManta_c* da_manta_c_class_init()
+{
     return new daManta_c();
 }
 
@@ -327,4 +343,4 @@ MantaState s_swim_state = {
     &daManta_c::execute_swim,
 };
 
-MantaCylinderOffset s_manta_hurt_offset = {0, -0x3c000, 0x50000};
+MantaCylinderOffset s_manta_hurt_offset = { 0, -0x3c000, 0x50000 };

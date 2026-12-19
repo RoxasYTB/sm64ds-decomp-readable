@@ -4,11 +4,12 @@
 #include "nitro/os/os_cpu_mode.h"
 
 extern "C" {
-int bmd_find_palette(const BMDFile *tbl, const char *name) {
+int bmd_find_palette(const BMDFile* tbl, const char* name)
+{
     u32 count = tbl->num_palettes;
     u32 i = 0;
     if (i < count) {
-        BMDPalette *entries = tbl->palettes;
+        BMDPalette* entries = tbl->palettes;
         do {
             if (strcmp(entries[i].name, name) == 0)
                 return i;

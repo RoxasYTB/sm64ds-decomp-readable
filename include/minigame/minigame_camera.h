@@ -4,7 +4,8 @@
 #include "nitro/fx/fx_types.h"
 
 struct MgCamera {
-    MgCamera() {}
+    MgCamera()
+    { }
 
     MtxFx43 m_view_mtx;
     u8 pad_30[0x30];
@@ -20,12 +21,12 @@ typedef char VecFx32SizeMustBe0xc[sizeof(VecFx32) == 0xc ? 1 : -1];
 typedef char MtxFx43SizeMustBe0x30[sizeof(MtxFx43) == 0x30 ? 1 : -1];
 typedef char MgCameraSizeMustBe0xbc[sizeof(MgCamera) == 0xbc ? 1 : -1];
 
-void camera_project_to_screen(MgCamera *, void *, int *, int *);
-void camera_project_to_screen16(MgCamera *, void *, short *);
-void camera_update_matrices(MgCamera *);
-void camera_init_dealer_view(MgCamera *);
-void camera_init_presenter_view(MgCamera *);
-void camera_init_slots_view(MgCamera *);
-void camera_init_flower_view(MgCamera *);
+void camera_project_to_screen(MgCamera*, void*, int*, int*);
+void camera_project_to_screen16(MgCamera*, void*, short*);
+void camera_update_matrices(MgCamera*);
+void camera_init_dealer_view(MgCamera*);
+void camera_init_presenter_view(MgCamera*);
+void camera_init_slots_view(MgCamera*);
+void camera_init_flower_view(MgCamera*);
 
 #endif

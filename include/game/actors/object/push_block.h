@@ -13,18 +13,19 @@ struct daObjPushblock_c : dBgActor_c {
     Vector3 m_home_pos;
     s32 m_ground_y;
     u32 m_slide_sound;
-    dActor_c *m_linked_actor;
+    dActor_c* m_linked_actor;
 
-    virtual ~daObjPushblock_c() {}
+    virtual ~daObjPushblock_c()
+    { }
 
     int init_resources();
     int cleanup_resources();
     int Behavior();
     int Render();
 
-    void on_pushed(dActor_c &other);
+    void on_pushed(dActor_c& other);
 
-    void on_hit_by_mega_char(daPly_c &player);
+    void on_hit_by_mega_char(daPly_c& player);
 
     void kill();
 };

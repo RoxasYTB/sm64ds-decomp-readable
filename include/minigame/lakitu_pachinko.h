@@ -5,33 +5,33 @@
 struct DScMgPachinkoBall {
     s32 x;
     s32 y;
-    s32 vel_x;           
-    s32 vel_y;           
-    s32 off_x;           
+    s32 vel_x;
+    s32 vel_y;
+    s32 off_x;
     s32 off_y;
-    s32 spin_radius;     
-    s32 sound;          
-    s32 scale;          
-    u16 rotation;       
+    s32 spin_radius;
+    s32 sound;
+    s32 scale;
+    u16 rotation;
 
     u16 angle;
-    u16 timer;          
+    u16 timer;
 
-    u8  pad2a[0x2];
-    u8  active;
-    u8 visible;         
+    u8 pad2a[0x2];
+    u8 active;
+    u8 visible;
 
-    u8  pad2e;
-    u8  state;
-    u8 started;         
-    u8 drift_dir;        
+    u8 pad2e;
+    u8 state;
+    u8 started;
+    u8 drift_dir;
 
     u8 pad32;
-    u8 sprite;          
+    u8 sprite;
     u8 target;
-    u8 fall_played;      
-    u8 level;           
-    u8  pad37;
+    u8 fall_played;
+    u8 level;
+    u8 pad37;
 };
 
 typedef char DScMgPachinkoBallSizeMustBe0x38[sizeof(struct DScMgPachinkoBall) == 0x38 ? 1 : -1];
@@ -46,17 +46,17 @@ struct DScMgPachinkoShot {
     s32 prev_x;
     s32 prev_y;
     s32 speed;
-    s32 gravity;        
+    s32 gravity;
 
     s32 sound;
     s32 dist;
     u16 angle;
     u16 timer;
-    u8  active;
-    u8  state;
-    u8 visible;         
+    u8 active;
+    u8 state;
+    u8 visible;
 
-    u8 combo;           
+    u8 combo;
 };
 
 typedef char DScMgPachinkoShotSizeMustBe0x38[sizeof(struct DScMgPachinkoShot) == 0x38 ? 1 : -1];
@@ -64,43 +64,43 @@ typedef char DScMgPachinkoShotSizeMustBe0x38[sizeof(struct DScMgPachinkoShot) ==
 struct DScMgPachinkoPopup {
     s32 x;
     s32 y;
-    u16 points;         
-    u16 timer;          
+    u16 points;
+    u16 timer;
 };
 
 struct DScMgPachinkoRow {
     s32 x;
     s32 y;
-    u8  pad08[0x8];
+    u8 pad08[0x8];
     u16 angle;
     s16 unused_angle_step;
-    u8  active;
-    u8  visible;
-    u8  dir;
-    u8  pad17;
+    u8 active;
+    u8 visible;
+    u8 dir;
+    u8 pad17;
 };
 
 struct DScMgPachinkoPipe {
-    s32 x;              
+    s32 x;
 
     s32 y;
     s32 vel;
-    s32 vel_y;           
+    s32 vel_y;
 
     u16 timer;
-    u8  pad12;
-    u8 state;           
+    u8 pad12;
+    u8 state;
 
-    u8 phase;           
+    u8 phase;
 
-    u8 sprite;          
-    u8  frame;
-    u8 active;          
-    u8 visible;         
-    u8 sinking;         
+    u8 sprite;
+    u8 frame;
+    u8 active;
+    u8 visible;
+    u8 sinking;
 
-    u8  laps;
-    u8  pad1b;
+    u8 laps;
+    u8 pad1b;
 };
 
 struct DScMgPachinkoFx {
@@ -108,12 +108,12 @@ struct DScMgPachinkoFx {
     s32 y;
     u16 timer;
     u16 points;
-    u8  active;
-    u8  frame;
-    u8  visible;
-    u8  kind;
-    u8  target;
-    u8  pad11[0x3];
+    u8 active;
+    u8 frame;
+    u8 visible;
+    u8 kind;
+    u8 target;
+    u8 pad11[0x3];
 };
 
 struct DScMgPachinkoFlyer {
@@ -123,21 +123,21 @@ struct DScMgPachinkoFlyer {
     s32 vy;
     s32 sound;
     u16 delay;
-    u8  active;
-    u8  visible;
-    u8  state;
-    u8  facing;
-    u8  passes;
-    u8  pad1b;
+    u8 active;
+    u8 visible;
+    u8 state;
+    u8 facing;
+    u8 passes;
+    u8 pad1b;
 };
 
 struct DScMgPachinkoTarget {
     s32 x;
     s32 y;
-    u8  active;
-    u8  visible;
-    u8  sprite;
-    u8  pad0b;
+    u8 active;
+    u8 visible;
+    u8 sprite;
+    u8 pad0b;
 };
 
 struct DScMgPachinkoBg {
@@ -146,8 +146,8 @@ struct DScMgPachinkoBg {
     s32 vx;
     s32 vy;
     u16 timer;
-    u8  active;
-    u8  state;
+    u8 active;
+    u8 state;
 };
 
 typedef char DScMgPachinkoPopupSizeMustBe0xc[sizeof(DScMgPachinkoPopup) == 0xc ? 1 : -1];
@@ -239,25 +239,25 @@ struct dScMgPachinko_c : dScMgBase_c {
     DScMgPachinkoBall m_ball[BALL_NUM];
     static const int POPUP_NUM = 30;
     DScMgPachinkoPopup m_popup[POPUP_NUM];
-    DScMgPachinkoRow   m_row[3];
-    DScMgPachinkoPipe  m_pipe[2];
+    DScMgPachinkoRow m_row[3];
+    DScMgPachinkoPipe m_pipe[2];
 
     static const int SHOT_NUM = 48;
     DScMgPachinkoShot m_shot[SHOT_NUM];
     static const int FX_NUM = 30;
     DScMgPachinkoFx m_fx[FX_NUM];
 
-    DScMgPachinkoFlyer  m_flyer[1];
+    DScMgPachinkoFlyer m_flyer[1];
     DScMgPachinkoTarget m_target[4];
-    DScMgPachinkoBg     m_bg[1];
+    DScMgPachinkoBg m_bg[1];
     s32 m_phase;
-    s32 m_line_err;                     
+    s32 m_line_err;
 
     u16 m_end_timer;
     u8 pad_5c1a[0x2];
     u16 m_next_ball_delay;
     u16 m_unused5_c1_e;
-    u16 m_balls_served;   
+    u16 m_balls_served;
 
     u16 m_unused5_c22;
     u16 m_wave_timer;
@@ -265,14 +265,14 @@ struct dScMgPachinko_c : dScMgBase_c {
     u16 m_wave_level;
     u16 m_hit_pause;
     u8 pad_5c2c[0x3];
-    u8 m_aim_shot; 
+    u8 m_aim_shot;
 
-    u8 m_unused5_c30; 
-    u8 m_unused5_c31; 
-    u8 m_play_started; 
+    u8 m_unused5_c30;
+    u8 m_unused5_c31;
+    u8 m_play_started;
 
     u8 pad_5c33;
-    u8 m_flyer_out; 
+    u8 m_flyer_out;
 
     u8 pad_5c35[0x3];
 };

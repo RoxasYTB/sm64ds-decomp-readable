@@ -17,22 +17,22 @@ enum DaObjEmmYukaCAssetId {
 struct CLPSBlock;
 
 struct EmmYukaFiles {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
-    CLPSBlock *clps;
+    SharedFilePtr* model;
+    SharedFilePtr* collision;
+    CLPSBlock* clps;
 };
 
 extern "C" {
 extern EmmYukaFiles s_emm_yuka_resources;
-extern void hold_d_a_obj_emm_yuka(dBgW_KcMbg *self, KCLFile *kcl, const Matrix4x3 *mtx, int scale,
-                                  s16 angle_y, CLPSBlock *clps);
+extern void hold_d_a_obj_emm_yuka(
+        dBgW_KcMbg* self, KCLFile* kcl, const Matrix4x3* mtx, int scale, s16 angle_y, CLPSBlock* clps
+);
 }
 
 #pragma defer_codegen off
 
 daObjEmmYuka_c::~daObjEmmYuka_c()
-{
-}
+{ }
 
 int daObjEmmYuka_c::cleanup_resources()
 {
@@ -113,8 +113,13 @@ int daObjEmmYuka_c::init_resources()
     m_model.set_file(dExtSimpleModel_c::load_file(*s_emm_yuka_resources.model), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_emm_yuka_resources.collision), m_clsn_mat, OBJ_EMM_YUKA_CLSN_SCALE,
-                          m_angle.y, *(s_emm_yuka_resources.clps));
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_emm_yuka_resources.collision),
+            m_clsn_mat,
+            OBJ_EMM_YUKA_CLSN_SCALE,
+            m_angle.y,
+            *(s_emm_yuka_resources.clps)
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_path.from_id(param1 & OBJ_EMM_YUKA_PARAM_PATH_ID_MASK);
     m_path_dir = 1;
@@ -122,7 +127,8 @@ int daObjEmmYuka_c::init_resources()
     return 1;
 }
 
-daObjEmmYuka_c *da_obj_emm_yuka_c_class_init() {
+daObjEmmYuka_c* da_obj_emm_yuka_c_class_init()
+{
     return new daObjEmmYuka_c();
 }
 

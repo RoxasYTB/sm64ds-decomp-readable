@@ -3,6 +3,6 @@
 
 int Isd_IsDebuggerFlagSet(int mask)
 {
-    struct DebuggerBlock *sh = (struct DebuggerBlock *)HW_ISD_RESERVED;
+    struct DebuggerBlock* sh = (struct DebuggerBlock*)HW_ISD_RESERVED;
     return (mask & sh->flags) != 0;
 }

@@ -45,9 +45,9 @@ typedef u32 OSIrqMask;
 typedef void (*OSIrqFunction)(void);
 
 typedef struct OSIrqCallbackInfo {
-    void (*func)(void *);
+    void (*func)(void*);
     u32 enable;
-    void *arg;
+    void* arg;
 } OSIrqCallbackInfo;
 
 extern OSIrqFunction OS_IRQTable[];
@@ -60,8 +60,8 @@ OSIrqMask OS_SetIrqMask(OSIrqMask);
 OSIrqMask OS_EnableIrqMask(OSIrqMask);
 OSIrqMask OS_DisableIrqMask(OSIrqMask);
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask);
-void OSi_EnterDmaCallback(u32, void (*)(void *), void *);
-void OSi_EnterTimerCallback(u32, void (*)(void *), void *);
+void OSi_EnterDmaCallback(u32, void (*)(void*), void*);
+void OSi_EnterTimerCallback(u32, void (*)(void*), void*);
 
 void OS_IrqDummy(void);
 void OSi_IrqCallback(s32);

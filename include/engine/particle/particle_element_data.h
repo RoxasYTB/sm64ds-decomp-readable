@@ -5,8 +5,8 @@
 
 namespace Particle {
 struct Element {
-    Element *next;
-    Element *prev;
+    Element* next;
+    Element* prev;
     Vector3 basePosition;
     Vector3 offset;
     Vector3 velocity;
@@ -14,8 +14,7 @@ struct Element {
     u16 age;
 };
 
-typedef char ElementSizeMustBe0x30[
-    sizeof(Element) == 0x30 ? 1 : -1];
+typedef char ElementSizeMustBe0x30[sizeof(Element) == 0x30 ? 1 : -1];
 }
 
 #endif

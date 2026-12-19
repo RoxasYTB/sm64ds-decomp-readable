@@ -79,11 +79,11 @@ struct dScEntry_c : dScene_c {
         Step render;
     };
 
-    dEntObj_c *m_ent_obj;
+    dEntObj_c* m_ent_obj;
     Step m_enter_step;
     Step m_behavior_step;
     Step m_render_step;
-    const StepSet *m_pending_steps;
+    const StepSet* m_pending_steps;
     icon_c m_icons[9];
     OamAnimation m_oam_animations[4];
     struct WaitingWork {
@@ -138,13 +138,13 @@ struct dScEntry_c : dScene_c {
     void update_results();
     void enter_results();
     void arm_link_handshake();
-    void set_steps(const StepSet *steps);
-    void change_steps_after_delay(const StepSet *steps, s32 delay);
-    void change_steps_with_fade(const StepSet *steps);
+    void set_steps(const StepSet* steps);
+    void change_steps_after_delay(const StepSet* steps, s32 delay);
+    void change_steps_with_fade(const StepSet* steps);
     void update_step_delay();
     void enter_step_fade_out();
     void update_step_fade_out();
-    void handle_player_disconnect(const StepSet *resume_steps);
+    void handle_player_disconnect(const StepSet* resume_steps);
     enum MatchLoadPhase {
         MATCH_LOAD_RESOURCES,
         MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR,
@@ -189,7 +189,11 @@ struct dScEntry_c : dScene_c {
     virtual void on_pending_destroy();
 };
 
-inline dScEntry_c::dScEntry_c() : m_enter_step(0), m_behavior_step(0), m_render_step(0) {}
+inline dScEntry_c::dScEntry_c()
+    : m_enter_step(0)
+    , m_behavior_step(0)
+    , m_render_step(0)
+{ }
 
 extern dScEntry_c::StepSet entry_player_select_intro_steps;
 extern dScEntry_c::StepSet entry_course_select_steps;
@@ -201,7 +205,10 @@ extern dScEntry_c::StepSet s_entry_quit_message_steps;
 struct EntryPair {
     short w;
     short h;
-    EntryPair(int pw, int ph) : w((short)pw), h((short)ph) {}
+    EntryPair(int pw, int ph)
+        : w((short)pw)
+        , h((short)ph)
+    { }
     ~EntryPair();
 };
 extern "C" EntryPair s_icon_half_extents[];
@@ -210,16 +217,16 @@ extern "C" EntryPair s_backlight_caption_half_extents_by_language[];
 extern "C" EntryPair s_center_button_half_extents_by_language[];
 
 struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
-    void *compressed_bg2_screen;
-    dScEntry_c *entry_scene;
+    void* compressed_bg2_screen;
+    dScEntry_c* entry_scene;
     s32 bg2_screen_base;
 
     graphCallback_c();
     virtual int graph_callback2();
 
-    void Init(dScEntry_c *, int);
+    void Init(dScEntry_c*, int);
     void set_bg2_screen_base(int);
-    void queue_bg2_screen(void *);
+    void queue_bg2_screen(void*);
 };
 
 extern dScEntry_c::graphCallback_c s_entry_graph_callback;
@@ -229,8 +236,6 @@ typedef char DScEntryCStepSizeMustBe0x8[sizeof(dScEntry_c::Step) == 0x8 ? 1 : -1
 typedef char DScEntryCStepSetSizeMustBe0x18[sizeof(dScEntry_c::StepSet) == 0x18 ? 1 : -1];
 typedef char icon_c_size_must_be_0x24[sizeof(dScEntry_c::icon_c) == 0x24 ? 1 : -1];
 typedef char DScEntryOamAnimationSizeMustBe0x2c[sizeof(OamAnimation) == 0x2c ? 1 : -1];
-typedef char DScEntryGraphCallbackCSizeMustBe0x10[sizeof(dScEntry_c::graphCallback_c) == 0x10
-                                                            ? 1
-                                                            : -1];
+typedef char DScEntryGraphCallbackCSizeMustBe0x10[sizeof(dScEntry_c::graphCallback_c) == 0x10 ? 1 : -1];
 
 #endif

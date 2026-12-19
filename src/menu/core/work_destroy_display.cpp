@@ -3,7 +3,8 @@
 #include "menu/item/menu_item.h"
 #include "menu/core/menu.h"
 
-void work_destroy_display(void) {
+void work_destroy_display(void)
+{
     int i;
     for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
         g_menu_work->item_nodes[i]->destroy();

@@ -5,8 +5,9 @@
 
 #define TICKS_PER_MSEC 33514
 
-extern "C" void watchdog_alarm_handler(void *arg) {
-    WatchdogAlarm *w = (WatchdogAlarm *)arg;
+extern "C" void watchdog_alarm_handler(void* arg)
+{
+    WatchdogAlarm* w = (WatchdogAlarm*)arg;
     unsigned long long elapsed = (unsigned long long)OS_GetTick() - w->base;
 
     if (elapsed < w->limit) {

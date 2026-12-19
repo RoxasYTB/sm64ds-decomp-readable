@@ -21,7 +21,7 @@ struct daBasabasa_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model2;
     dExtShadowModel_c m_shadow_model;
     Matrix4x3 m_shadow_matrix;
-    State *m_current_state;
+    State* m_current_state;
     Vector3 m_home_pos;
     s32 m_perch_timer;
     s16 m_target_angle_y;
@@ -31,7 +31,7 @@ struct daBasabasa_c : dEnemyBase_c {
     virtual ~daBasabasa_c();
 
     virtual s32 on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual void on_turn_into_egg(daPly_c& player);
     virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
@@ -43,7 +43,7 @@ struct daBasabasa_c : dEnemyBase_c {
     void check_touch();
     void update_model_transform();
 
-    int set_state(State *state);
+    int set_state(State* state);
     int enter_return();
     int execute_return();
     int enter_chase();

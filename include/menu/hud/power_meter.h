@@ -5,7 +5,7 @@
 #include "game/framework/process_base.h"
 
 struct dMeter_c : dBase_c {
-    u8  pad_050[0x10];
+    u8 pad_050[0x10];
 
     u16 m_vs_timer;
 
@@ -21,13 +21,14 @@ struct dMeter_c : dBase_c {
 
     s16 m_star_count_x;
 
-    u8  m_unused_health_flag;
-    u8  m_health_meter_state;
+    u8 m_unused_health_flag;
+    u8 m_health_meter_state;
 
-    s8  m_digits[3];
-    u8  pad_077[0x1];
+    s8 m_digits[3];
+    u8 pad_077[0x1];
 
-    virtual ~dMeter_c() {}
+    virtual ~dMeter_c()
+    { }
 
     s32 init_resources();
     s32 Behavior();

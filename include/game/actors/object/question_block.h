@@ -10,7 +10,7 @@
 #include "engine/model/model_shadow.h"
 
 struct daObjHatenaBlock_c : dBgActor_c {
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
 
@@ -30,23 +30,24 @@ struct daObjHatenaBlock_c : dBgActor_c {
     u8 m_hitter_param;
     u8 m_content_type;
 
-    dActor_c *m_held_actor;
+    dActor_c* m_held_actor;
 
-    virtual ~daObjHatenaBlock_c() {}
+    virtual ~daObjHatenaBlock_c()
+    { }
 
     int Behavior();
     int cleanup_resources();
     int init_resources();
     int Render();
 
-    void on_ground_pounded(dActor_c &other);
-    void on_attacked1(dActor_c &other);
-    void on_kicked(dActor_c &other);
-    void on_hit_by_mega_char(daPly_c &player);
-    void on_hit_from_underneath(dActor_c &other);
+    void on_ground_pounded(dActor_c& other);
+    void on_attacked1(dActor_c& other);
+    void on_kicked(dActor_c& other);
+    void on_hit_by_mega_char(daPly_c& player);
+    void on_hit_from_underneath(dActor_c& other);
 
     int is_hit_blocked();
-    void spawn_coin_spray(Vector3 *pos, int n, unsigned int speed, short base_angle);
+    void spawn_coin_spray(Vector3* pos, int n, unsigned int speed, short base_angle);
     void spawn_prize_bob_omb();
     void spawn_prize_power_up_item();
     void spawn_prize_feather();
@@ -72,7 +73,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     enum State {
         STATE_IDLE = 0,
         STATE_BOUNCING = 1,
-        STATE_POPPED = 2    
+        STATE_POPPED = 2
     };
 
     enum Content {

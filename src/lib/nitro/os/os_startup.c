@@ -15,7 +15,8 @@ extern void OS_InitVAlarm(void);
 extern void CTRDG_Init(void);
 extern void CARD_Init(void);
 
-void OS_Init(void) {
+void OS_Init(void)
+{
     OS_InitArena();
     PXI_Init();
     OS_InitLock();

@@ -10,14 +10,15 @@
 #define FILE_SLIDE_STEP 0xa0
 #define FILE_SLIDE_ARRIVED 2
 
-void Ov007ItemView::update_file_slot() {
-    Ov007Item *item;
-    Ov007Work *work;
+void Ov007ItemView::update_file_slot()
+{
+    Ov007Item* item;
+    Ov007Work* work;
     int slot;
     int x;
     int step;
     int y;
-    Ov007Tween *tween;
+    Ov007Tween* tween;
     int t;
 
     item = this->item;
@@ -28,29 +29,29 @@ void Ov007ItemView::update_file_slot() {
     y = slide_to_y;
 
     switch (step) {
-    case FILE_ACTION_BUTTONS:
-        x = item->layout->home_x;
-        y = item->layout->home_y;
-        break;
-    case FILE_SLOTS:
-        y = FILE_BUTTON_Y_RAISED;
-        break;
-    case FILE_RECORDS_PICK:
-    case FILE_RECORDS_HIDE:
-        y = FILE_BUTTON_Y_LOWERED;
-        break;
-    case FILE_COPY_PICK:
-        if (slot == work->selected_slot || slot == work->target_slot)
+        case FILE_ACTION_BUTTONS:
+            x = item->layout->home_x;
+            y = item->layout->home_y;
+            break;
+        case FILE_SLOTS:
             y = FILE_BUTTON_Y_RAISED;
-        else
+            break;
+        case FILE_RECORDS_PICK:
+        case FILE_RECORDS_HIDE:
             y = FILE_BUTTON_Y_LOWERED;
-        break;
-    case FILE_ERASE_PICK:
-        if (slot == work->selected_slot)
-            y = FILE_BUTTON_Y_RAISED;
-        else
-            y = FILE_BUTTON_Y_LOWERED;
-        break;
+            break;
+        case FILE_COPY_PICK:
+            if (slot == work->selected_slot || slot == work->target_slot)
+                y = FILE_BUTTON_Y_RAISED;
+            else
+                y = FILE_BUTTON_Y_LOWERED;
+            break;
+        case FILE_ERASE_PICK:
+            if (slot == work->selected_slot)
+                y = FILE_BUTTON_Y_RAISED;
+            else
+                y = FILE_BUTTON_Y_LOWERED;
+            break;
     }
 
     if (item->state->state_work == FILE_SLIDE_ARRIVED)
@@ -78,10 +79,10 @@ void Ov007ItemView::update_file_slot() {
         return;
 
     t = slide_t;
-    item->posX = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_x << 12) +
-                     (s64)t * ((int)slide_to_x << 12)) >>
-                    12);
-    item->posY = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_y << 12) +
-                     (s64)t * ((int)slide_to_y << 12)) >>
-                    12);
+    item->posX = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_x << 12)
+                        + (s64)t * ((int)slide_to_x << 12))
+                       >> 12);
+    item->posY = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_y << 12)
+                        + (s64)t * ((int)slide_to_y << 12))
+                       >> 12);
 }

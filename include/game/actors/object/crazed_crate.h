@@ -22,9 +22,9 @@ struct daBttBk_c : dActor_c {
 
     dBgCh_Actr m_with_mesh_clsn;
     Matrix4x3 m_shadow_mtx;
-    StateRow *m_state_row;
+    StateRow* m_state_row;
     s32 m_state;
-    dActor_c *m_carrier;
+    dActor_c* m_carrier;
 
     virtual ~daBttBk_c();
 
@@ -34,7 +34,7 @@ struct daBttBk_c : dActor_c {
     virtual s32 Render();
     virtual void on_pending_destroy();
     virtual s32 on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual void on_turn_into_egg(daPly_c& player);
 
     void handle_collision();
     void update_model_transform();

@@ -103,7 +103,8 @@ const u8 sVolumeTable[724] = {
     126, 127,
 };
 
-u16 SND_CalcChannelVolume(s32 x) {
+u16 SND_CalcChannelVolume(s32 x)
+{
     u8 resultLo;
     int resultHi;
     if (x < SND_VOL_MIN)

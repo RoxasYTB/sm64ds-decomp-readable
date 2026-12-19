@@ -7,7 +7,8 @@
 struct daBar_c : dActor_c {
     dCcAc_c m_clsn;
 
-    virtual ~daBar_c() {}
+    virtual ~daBar_c()
+    { }
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
     virtual s32 Behavior();

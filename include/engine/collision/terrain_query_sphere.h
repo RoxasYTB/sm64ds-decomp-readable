@@ -34,34 +34,34 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     Vector3 m_floor_normal;
 
     s32 m_max_normal_y;
-    Vector316 *m_motion_ang_ptr; 
+    Vector316* m_motion_ang_ptr;
 
     virtual ~dBgCh_SphCrr();
 
     dBgCh_SphCrr();
 
-    void set_floor_result(const dBgPi &result);
-    void set_obj_and_sphere(const Vector3 &pos, fx32 radius, dActor_c *actor);
+    void set_floor_result(const dBgPi& result);
+    void set_obj_and_sphere(const Vector3& pos, fx32 radius, dActor_c* actor);
     int detect_clsn();
 
-    dBgPi *get_floor_result();
-    dBgPi *get_wall_result();
-    dBgPi *get_under_result();
-    void set_wall_result(const dBgPi &result);
-    void set_under_result(const dBgPi &result);
+    dBgPi* get_floor_result();
+    dBgPi* get_wall_result();
+    dBgPi* get_under_result();
+    void set_wall_result(const dBgPi& result);
+    void set_under_result(const dBgPi& result);
 
     void reset_displacement();
     void expand_push_out_bounds(s32 minX, s32 minY, s32 min_z, s32 maxX, s32 maxY, s32 max_z);
-    void get_push_out_bounds(Vector3 *out_min, Vector3 *out_max);
+    void get_push_out_bounds(Vector3* out_min, Vector3* out_max);
     void update_displacement();
 
-    void set_floor_normal(const s32 *normal);
-    void set_floor_collider(int i, int clsn_id, dActor_c *owner, dBgW *collider);
-    void record_floor_hit(int tri_id, SurfaceInfo *src);
-    void set_wall_collider(int i, int clsn_id, dActor_c *owner, dBgW *collider);
-    void record_wall_hit(int tri_id, SurfaceInfo *src);
-    void set_under_collider(int i, int clsn_id, dActor_c *owner, dBgW *collider);
-    void record_under_hit(int tri_id, SurfaceInfo *src);
+    void set_floor_normal(const s32* normal);
+    void set_floor_collider(int i, int clsn_id, dActor_c* owner, dBgW* collider);
+    void record_floor_hit(int tri_id, SurfaceInfo* src);
+    void set_wall_collider(int i, int clsn_id, dActor_c* owner, dBgW* collider);
+    void record_wall_hit(int tri_id, SurfaceInfo* src);
+    void set_under_collider(int i, int clsn_id, dActor_c* owner, dBgW* collider);
+    void record_under_hit(int tri_id, SurfaceInfo* src);
 
     void set_query_flags(u8 flags_);
     void reset_query();
@@ -69,7 +69,6 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     int detect_clsn_slot0();
 };
 
-typedef char DBgChSphCrrSizeMustBe0x110[
-    sizeof(dBgCh_SphCrr) == 0x110 ? 1 : -1];
+typedef char DBgChSphCrrSizeMustBe0x110[sizeof(dBgCh_SphCrr) == 0x110 ? 1 : -1];
 
 #endif

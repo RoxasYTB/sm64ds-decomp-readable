@@ -6,7 +6,7 @@ typedef struct ChannelMeasureReply {
     unsigned short channel;
 } ChannelMeasureReply;
 
-typedef void (*ChannelMeasureCallback)(ChannelMeasureReply *);
+typedef void (*ChannelMeasureCallback)(ChannelMeasureReply*);
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,7 +14,7 @@ extern "C" {
 
 extern ChannelMeasureCallback g_channel_measure_callback;
 
-void channel_measure_start(void *, ChannelMeasureCallback);
+void channel_measure_start(void*, ChannelMeasureCallback);
 
 #ifdef __cplusplus
 }

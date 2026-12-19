@@ -22,20 +22,23 @@ extern int sublevel_to_level(int level_id);
 extern void clear_cap_held_by_toad(void);
 extern void unlock_minigame(int minigame);
 
-void clear_save_block(void) {
+void clear_save_block(void)
+{
     MI_CpuClear8(&g_save_block, sizeof(g_save_block));
 }
 
-u32 SaveData::erase_all_save_data() {
+u32 SaveData::erase_all_save_data()
+{
     u32 rc;
-    rc = SaveData::erase_save_file(0, (char *)&g_save_block.file);
-    rc |= SaveData::erase_save_file(1, (char *)&g_save_block.file);
-    rc |= SaveData::erase_save_file(2, (char *)&g_save_block.file);
+    rc = SaveData::erase_save_file(0, (char*)&g_save_block.file);
+    rc |= SaveData::erase_save_file(1, (char*)&g_save_block.file);
+    rc |= SaveData::erase_save_file(2, (char*)&g_save_block.file);
     SaveData::set_default_values_mg(&g_save_block.mg);
     return rc | SaveData::save_minigames(&g_save_block.mg);
 }
 
-void SaveData::set_default_values(FileSaveData *fsd_) {
+void SaveData::set_default_values(FileSaveData* fsd_)
+{
     MI_CpuClear8(fsd_, FILE_SAVE_DATA_SIZE);
     fsd_->magic8000 = SAVE_MAGIC_FILE;
     fsd_->m_character = SAVE_CHAR_YOSHI;
@@ -43,8 +46,9 @@ void SaveData::set_default_values(FileSaveData *fsd_) {
     fsd_->controller_mode = 0;
 }
 
-int SaveData::read_file_data(u32 fileID, FileSaveData *dest) {
-    s32 result = SaveData::read_data_from_cart((char *)dest, FILE_SAVE_DATA_SIZE, fileID);
+int SaveData::read_file_data(u32 fileID, FileSaveData* dest)
+{
+    s32 result = SaveData::read_data_from_cart((char*)dest, FILE_SAVE_DATA_SIZE, fileID);
     if (result) {
         SaveData::set_default_values(dest);
         if (result == SAVE_READ_RESULT_FRESH)
@@ -55,21 +59,24 @@ int SaveData::read_file_data(u32 fileID, FileSaveData *dest) {
     return 1;
 }
 
-int SaveData::save_file(u32 fileID, FileSaveData *data) {
+int SaveData::save_file(u32 fileID, FileSaveData* data)
+{
     data->flags1 |= FILE_FLAGS1_SAVED;
-    if (SaveData::save_data_to_cart((char *)data, FILE_SAVE_DATA_SIZE, fileID) == 0)
+    if (SaveData::save_data_to_cart((char*)data, FILE_SAVE_DATA_SIZE, fileID) == 0)
         return 1;
     return 0;
 }
 
-int SaveData::erase_save_file(u32 fileID, char *save_area) {
-    SaveData::set_default_values((FileSaveData *)save_area);
+int SaveData::erase_save_file(u32 fileID, char* save_area)
+{
+    SaveData::set_default_values((FileSaveData*)save_area);
     if (SaveData::save_data_to_cart(save_area, FILE_SAVE_DATA_SIZE, fileID) == 0)
         return 1;
     return 0;
 }
 
-extern "C" int copy_file_save_data(int fileID, FileSaveData *src, s32 fileIndex, FileSaveData *dest) {
+extern "C" int copy_file_save_data(int fileID, FileSaveData* src, s32 fileIndex, FileSaveData* dest)
+{
     MI_CpuCopy8(src, dest, FILE_SAVE_DATA_SIZE);
     if (fileIndex < 0) {
         g_save_block.active_file = fileID;
@@ -78,13 +85,15 @@ extern "C" int copy_file_save_data(int fileID, FileSaveData *src, s32 fileIndex,
     return SaveData::save_file(fileIndex, dest);
 }
 
-void SaveData::set_default_values_mg(MinigameSaveData *mg_) {
+void SaveData::set_default_values_mg(MinigameSaveData* mg_)
+{
     MI_CpuClear8(mg_, MINIGAME_SAVE_DATA_SIZE);
     mg_->magic5000 = SAVE_MAGIC_MINIGAMES;
 }
 
-int SaveData::read_minigame_data(MinigameSaveData *dest) {
-    s32 result = SaveData::read_data_from_cart((char *)dest, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES);
+int SaveData::read_minigame_data(MinigameSaveData* dest)
+{
+    s32 result = SaveData::read_data_from_cart((char*)dest, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES);
     if (result) {
         SaveData::set_default_values_mg(dest);
         if (result == SAVE_READ_RESULT_FRESH)
@@ -94,23 +103,27 @@ int SaveData::read_minigame_data(MinigameSaveData *dest) {
     return 1;
 }
 
-int SaveData::save_minigames(MinigameSaveData *data) {
-    if (SaveData::save_data_to_cart((char *)data, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES) == 0)
+int SaveData::save_minigames(MinigameSaveData* data)
+{
+    if (SaveData::save_data_to_cart((char*)data, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES) == 0)
         return 1;
     return 0;
 }
 
-int SaveData::save_current_file() {
+int SaveData::save_current_file()
+{
     if (!SaveData::save_file(g_save_block.active_file, &g_save_block.file))
         return 0;
     return SaveData::save_minigames(&g_save_block.mg);
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == 1;
 }
 
-int SaveData::can_player_have_cap() {
+int SaveData::can_player_have_cap()
+{
     if (g_save_block.file.m_character != SAVE_CHAR_YOSHI) {
         if (!IsVsMode())
             return 1;
@@ -118,44 +131,51 @@ int SaveData::can_player_have_cap() {
     return 0;
 }
 
-int SaveData::has_player_lost_cap() {
+int SaveData::has_player_lost_cap()
+{
     if (!SaveData::can_player_have_cap())
         return 0;
     return g_save_block.file.flags1 & (SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
 }
 
-void SaveData::player_lose_cap() {
+void SaveData::player_lose_cap()
+{
     if (!SaveData::can_player_have_cap())
         return;
     g_save_block.file.flags1 |= (SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
 }
 
-void player_regain_cap(void) {
+void player_regain_cap(void)
+{
     if (!SaveData::can_player_have_cap())
         return;
     g_save_block.file.flags1 &= ~(SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
     clear_cap_held_by_toad();
 }
 
-extern "C" int is_cap_held_by_toad(void) {
+extern "C" int is_cap_held_by_toad(void)
+{
     if (!SaveData::can_player_have_cap())
         return 0;
     return g_save_block.file.flags1 & (0x8000000u << g_save_block.file.m_character);
 }
 
-void set_cap_held_by_toad(void) {
+void set_cap_held_by_toad(void)
+{
     if (!SaveData::can_player_have_cap())
         return;
     g_save_block.file.flags1 |= (SAVE_FILE_CAP_TOAD_FIRST << g_save_block.file.m_character);
 }
 
-void clear_cap_held_by_toad(void) {
+void clear_cap_held_by_toad(void)
+{
     if (!SaveData::can_player_have_cap())
         return;
     g_save_block.file.flags1 &= ~(SAVE_FILE_CAP_TOAD_FIRST << g_save_block.file.m_character);
 }
 
-int SaveData::num_glowing_rabbits_found() {
+int SaveData::num_glowing_rabbits_found()
+{
     int count = 0;
     int f = g_save_block.file.flags2;
     unsigned int mask = FILE_FLAGS2_GLOWING_RABBIT_0;
@@ -169,22 +189,26 @@ int SaveData::num_glowing_rabbits_found() {
     return count;
 }
 
-void mark_glowing_rabbit_found(void) {
+void mark_glowing_rabbit_found(void)
+{
     int count = SaveData::num_glowing_rabbits_found();
     g_save_block.file.flags2 |= (FILE_FLAGS2_GLOWING_RABBIT_0 << count);
     if (count >= SAVE_NUM_RABBITS_FOR_FLAG)
         g_save_block.file.flags1 |= SAVE_FILE_ALL_RABBITS;
 }
 
-s32 SaveData::is_character_unlocked(u32 character) {
+s32 SaveData::is_character_unlocked(u32 character)
+{
     return g_save_block.file.flags2 & (1 << character);
 }
 
-void SaveData::set_character_intro(s32 character) {
+void SaveData::set_character_intro(s32 character)
+{
     g_save_block.file.flags2 |= 1 << character;
 }
 
-int num_rabbits_caught(void) {
+int num_rabbits_caught(void)
+{
     int count = 0;
     int i;
     int f = g_save_block.file.minigame_rabbits;
@@ -195,7 +219,8 @@ int num_rabbits_caught(void) {
     return count;
 }
 
-extern "C" int is_rabbit_caught(int rabbit, int character) {
+extern "C" int is_rabbit_caught(int rabbit, int character)
+{
     if (character < 0) {
         int f = g_save_block.file.minigame_rabbits;
         int m = SAVE_RABBIT_ALL_BITS << (rabbit * SAVE_CHARACTER_BITS);
@@ -206,38 +231,46 @@ extern "C" int is_rabbit_caught(int rabbit, int character) {
     }
 }
 
-void collect_minigame_key(int rabbit, int character) {
+void collect_minigame_key(int rabbit, int character)
+{
     int minigame = (rabbit << 2) | character;
     g_save_block.file.minigame_rabbits |= 1 << minigame;
     unlock_minigame(minigame);
 }
 
-int is_cannon_open(int n) {
+int is_cannon_open(int n)
+{
     return g_save_block.file.cannon_flags & (1 << n);
 }
 
-void open_cannon(int n) {
+void open_cannon(int n)
+{
     g_save_block.file.cannon_flags |= 1 << n;
 }
 
-int is_cannon_open_in_level(s8 level_id) {
+int is_cannon_open_in_level(s8 level_id)
+{
     return is_cannon_open(sublevel_to_level(level_id));
 }
 
-void open_cannon_in_level(s8 level_id) {
+void open_cannon_in_level(s8 level_id)
+{
     open_cannon(sublevel_to_level(level_id));
 }
 
-int is_star_collected(s32 course_id, s32 star_id) {
+int is_star_collected(s32 course_id, s32 star_id)
+{
     return ((1 << star_id) & g_course_star_bits[course_id]) & 0xff;
 }
 
-void collect_star(int course_id, int star_id) {
+void collect_star(int course_id, int star_id)
+{
     g_course_star_bits[course_id] |= 1 << star_id;
     g_last_collected_star_id = star_id;
 }
 
-u8 SaveData::count_stars_collected_in_level(u32 course_id) {
+u8 SaveData::count_stars_collected_in_level(u32 course_id)
+{
     u8 count = 0;
     s32 star;
     for (star = 0; star < SAVE_STARS_PER_COURSE; star++) {
@@ -247,7 +280,8 @@ u8 SaveData::count_stars_collected_in_level(u32 course_id) {
     return count;
 }
 
-extern "C" u8 count_stars_collected_in_level_to_display(s32 course_id) {
+extern "C" u8 count_stars_collected_in_level_to_display(s32 course_id)
+{
     u8 total;
     s32 course;
     if (course_id <= 0xe)
@@ -261,15 +295,18 @@ extern "C" u8 count_stars_collected_in_level_to_display(s32 course_id) {
     return total;
 }
 
-int is_star_collected_in_level(s8 level_id, s32 star_id) {
+int is_star_collected_in_level(s8 level_id, s32 star_id)
+{
     return is_star_collected(sublevel_to_level(level_id), star_id);
 }
 
-void collect_star_in_level(s8 level_id, s32 star_id) {
+void collect_star_in_level(s8 level_id, s32 star_id)
+{
     collect_star(sublevel_to_level(level_id), star_id);
 }
 
-u8 NumStars(void) {
+u8 NumStars(void)
+{
     u8 count = 0;
     s8 level = 0;
     s32 star;
@@ -282,24 +319,29 @@ u8 NumStars(void) {
     return count;
 }
 
-u8 SaveData::get_coin_record(u32 course_id) {
+u8 SaveData::get_coin_record(u32 course_id)
+{
     return g_course_coin_records[course_id];
 }
 
-void SaveData::set_coin_record_if_higher(int course_id, u8 coins) {
+void SaveData::set_coin_record_if_higher(int course_id, u8 coins)
+{
     if (coins > g_course_coin_records[course_id])
         g_course_coin_records[course_id] = coins;
 }
 
-int is_minigame_unlocked(int minigame) {
+int is_minigame_unlocked(int minigame)
+{
     return g_save_block.mg.unlocked & (1 << minigame);
 }
 
-void unlock_minigame(int minigame) {
+void unlock_minigame(int minigame)
+{
     g_save_block.mg.unlocked |= 1 << minigame;
 }
 
-int is_minigame_unseen(int minigame) {
+int is_minigame_unseen(int minigame)
+{
     int res;
     if (minigame < SAVE_MINIGAMES_IN_LO_WORD) {
         res = !(g_save_block.mg.seen_lo & (1 << minigame));
@@ -309,16 +351,19 @@ int is_minigame_unseen(int minigame) {
     return res;
 }
 
-void mark_minigame_seen(int minigame) {
+void mark_minigame_seen(int minigame)
+{
     if (minigame < SAVE_MINIGAMES_IN_LO_WORD)
         g_save_block.mg.seen_lo |= 1 << minigame;
     g_save_block.mg.seen_hi |= 1 << (minigame - SAVE_MINIGAMES_IN_LO_WORD);
 }
 
-int get_minigame_record(int table, int index) {
+int get_minigame_record(int table, int index)
+{
     return g_minigame_records[table][index];
 }
 
-void set_minigame_record(int table, int index, int value) {
+void set_minigame_record(int table, int index, int value)
+{
     g_minigame_records[table][index] = value;
 }

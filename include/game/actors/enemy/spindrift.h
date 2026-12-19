@@ -23,7 +23,7 @@ struct daHuwa_c : dEnemyBase_c {
     virtual ~daHuwa_c();
 
     virtual s32 on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual void on_turn_into_egg(daPly_c& player);
     virtual s32 on_aimed_at_with_egg();
 
     int Behavior();

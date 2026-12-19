@@ -3,7 +3,8 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "engine/animation/texture_pattern_anim_file.h"
 
-void model_bind_tex_pattern_anims(Ov007Model *m, struct BTPFile **files, int n) {
+void model_bind_tex_pattern_anims(Ov007Model* m, struct BTPFile** files, int n)
+{
     int i;
 
     m->num_tex_seq_anims = n;

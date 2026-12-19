@@ -4,7 +4,7 @@
 #include "base_types.h"
 
 typedef struct SNDCommand {
-    struct SNDCommand *next;
+    struct SNDCommand* next;
     s32 id;
     u32 arg[4];
 } SNDCommand;

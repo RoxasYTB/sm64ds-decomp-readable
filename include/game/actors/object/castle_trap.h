@@ -18,7 +18,8 @@ struct daObjC1_Trap_c : dBgActor_c {
     u8 m_is_spawner;
     s32 m_spawner_id;
 
-    virtual ~daObjC1_Trap_c() {}
+    virtual ~daObjC1_Trap_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -30,11 +31,11 @@ struct daObjC1_Trap_c : dBgActor_c {
     void state_open();
     void state_closing();
     void state_held_open();
-    daObjC1_Trap_c *get_spawner();
+    daObjC1_Trap_c* get_spawner();
     void update_collision_transform();
     void update_model_transform();
-    void on_collision(dActor_c &other);
-    static void StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other);
+    void on_collision(dActor_c& other);
+    static void StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other);
 };
 
 typedef char TrapSizeMustBe0x3b0[sizeof(daObjC1_Trap_c) == 0x3b0 ? 1 : -1];

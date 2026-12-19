@@ -10,18 +10,18 @@ struct DScMgPachinko2Ball {
     s32 px;
     s32 py;
     s32 prev_x;
-    s32 prev_y;      
+    s32 prev_y;
     s32 speed;
-    s32 gravity;    
+    s32 gravity;
 
     s32 sound;
     s32 prev_dist;
-    u16 rotation;   
+    u16 rotation;
 
     s16 spin;
-    u16 angle;      
+    u16 angle;
 
-    u16 timer;      
+    u16 timer;
     u8 active;
     u8 state;
     u8 visible;
@@ -31,8 +31,7 @@ struct DScMgPachinko2Ball {
     u8 facing_right;
     u8 pad_3f;
 };
-typedef char
-    DScMgPachinko2BallSizeMustBe0x40[sizeof(struct DScMgPachinko2Ball) == 0x40 ? 1 : -1];
+typedef char DScMgPachinko2BallSizeMustBe0x40[sizeof(struct DScMgPachinko2Ball) == 0x40 ? 1 : -1];
 
 struct DScMgPachinko2Paddle {
     s32 x;
@@ -46,7 +45,7 @@ struct DScMgPachinko2Paddle {
     s32 saved_vx;
     s32 saved_vy;
     s32 sound;
-    u16 angle;      
+    u16 angle;
 
     u16 timer;
     u8 active;
@@ -84,16 +83,16 @@ struct DScMgPachinko2ScorePop {
     u8 pad_12[0x2];
     u8 active;
     u8 visible;
-    u8 score;   
+    u8 score;
 
-    u8 settled; 
+    u8 settled;
 };
 
 struct DScMgPachinko2Cup {
     s32 x;
     s32 y;
     s32 vx;
-    s32 vy; 
+    s32 vy;
     u16 timer;
     u8 pad_12[0x2];
     u8 active;
@@ -110,15 +109,10 @@ struct DScMgPachinko2Cup {
     u8 pad_1f;
 };
 
-typedef char
-    DScMgPachinko2PaddleSizeMustBe0x40[sizeof(struct DScMgPachinko2Paddle) == 0x40 ? 1 : -1];
-typedef char
-    DScMgPachinko2HitFxSizeMustBe0x18[sizeof(struct DScMgPachinko2HitFx) == 0x18 ? 1 : -1];
-typedef char
-    DScMgPachinko2ScorePopSizeMustBe0x18[sizeof(struct DScMgPachinko2ScorePop) == 0x18 ? 1
-                                                                                             : -1];
-typedef char
-    DScMgPachinko2CupSizeMustBe0x20[sizeof(struct DScMgPachinko2Cup) == 0x20 ? 1 : -1];
+typedef char DScMgPachinko2PaddleSizeMustBe0x40[sizeof(struct DScMgPachinko2Paddle) == 0x40 ? 1 : -1];
+typedef char DScMgPachinko2HitFxSizeMustBe0x18[sizeof(struct DScMgPachinko2HitFx) == 0x18 ? 1 : -1];
+typedef char DScMgPachinko2ScorePopSizeMustBe0x18[sizeof(struct DScMgPachinko2ScorePop) == 0x18 ? 1 : -1];
+typedef char DScMgPachinko2CupSizeMustBe0x20[sizeof(struct DScMgPachinko2Cup) == 0x20 ? 1 : -1];
 
 struct dScMgPachinko2_c : dScMgBase_c {
     virtual ~dScMgPachinko2_c();
@@ -220,7 +214,6 @@ struct dScMgPachinko2_c : dScMgBase_c {
     u8 pad_567b;
 };
 
-typedef char
-    DScMgPachinko2CSizeMustBe0x567c[sizeof(struct dScMgPachinko2_c) == 0x567c ? 1 : -1];
+typedef char DScMgPachinko2CSizeMustBe0x567c[sizeof(struct dScMgPachinko2_c) == 0x567c ? 1 : -1];
 
 #endif

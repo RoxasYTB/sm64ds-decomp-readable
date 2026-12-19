@@ -1,4 +1,7 @@
-enum DaObjFlKomaUCAssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL = 0x05f8 };
+enum DaObjFlKomaUCAssetId {
+    ASSET_FL_KOMA_U_BMD = 0x05f7,
+    ASSET_FL_KOMA_U_KCL = 0x05f8
+};
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/object/lava_firebar.h"
@@ -26,16 +29,18 @@ enum DaObjFlKomaUCActorId {
 #pragma defer_codegen off
 
 struct FileTable {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
-    CLPSBlock *clps;
+    SharedFilePtr* model;
+    SharedFilePtr* collision;
+    CLPSBlock* clps;
 };
 
 extern const FileTable s_fl_koma_u_files;
 
-daObjFl_KomaU_c::~daObjFl_KomaU_c() {}
+daObjFl_KomaU_c::~daObjFl_KomaU_c()
+{ }
 
-s32 daObjFl_KomaU_c::cleanup_resources() {
+s32 daObjFl_KomaU_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     s_fl_koma_u_files.model->Release();
@@ -43,20 +48,24 @@ s32 daObjFl_KomaU_c::cleanup_resources() {
     return 1;
 }
 
-s32 daObjFl_KomaU_c::Render() {
+s32 daObjFl_KomaU_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-s32 daObjFl_KomaU_c::Behavior() {
+s32 daObjFl_KomaU_c::Behavior()
+{
     m_angle.y -= DEG(1.40625);
 
     if (is_off_screen(this)) {
@@ -79,7 +88,11 @@ s32 daObjFl_KomaU_c::Behavior() {
         in.x = 0;
         in.y = 0;
 
-        in.z = i < OBJ_FL_KOMA_U_FLAMES_PER_SIDE ? (i - OBJ_FL_KOMA_U_FLAMES_PER_SIDE) * OBJ_FL_KOMA_U_FLAME_SPACING - OBJ_FL_KOMA_U_FLAME_INNER : (i - (OBJ_FL_KOMA_U_FLAMES_PER_SIDE - 1)) * OBJ_FL_KOMA_U_FLAME_SPACING + OBJ_FL_KOMA_U_FLAME_INNER;
+        in.z = i < OBJ_FL_KOMA_U_FLAMES_PER_SIDE
+                ? (i - OBJ_FL_KOMA_U_FLAMES_PER_SIDE) * OBJ_FL_KOMA_U_FLAME_SPACING
+                        - OBJ_FL_KOMA_U_FLAME_INNER
+                : (i - (OBJ_FL_KOMA_U_FLAMES_PER_SIDE - 1)) * OBJ_FL_KOMA_U_FLAME_SPACING
+                        + OBJ_FL_KOMA_U_FLAME_INNER;
 
         MTX_MultVec43(&in, &g_scratch_mtx, &out);
         VEC_Add(&out, &m_pos, &out);
@@ -88,16 +101,16 @@ s32 daObjFl_KomaU_c::Behavior() {
 
         u32 id = m_colliders[i].other_owner;
         if (id != 0) {
-            dActor_c *actor = dActor_c::find_with_id(id);
+            dActor_c* actor = dActor_c::find_with_id(id);
             if (actor != 0 && is_player_actor(actor))
-                ((daPly_c *)actor)->burn();
+                ((daPly_c*)actor)->burn();
         }
 
         out.y += FX32_CONST(100);
-        mParticleID[0][i] =
-            Particle::System::New(mParticleID[0][i], PTCL_FIRE_BAR_A, out.x, out.y, out.z, 0, 0);
-        mParticleID[1][i] =
-            Particle::System::New(mParticleID[1][i], PTCL_FIRE_BAR_B, out.x, out.y, out.z, 0, 0);
+        mParticleID[0][i]
+                = Particle::System::New(mParticleID[0][i], PTCL_FIRE_BAR_A, out.x, out.y, out.z, 0, 0);
+        mParticleID[1][i]
+                = Particle::System::New(mParticleID[1][i], PTCL_FIRE_BAR_B, out.x, out.y, out.z, 0, 0);
 
         m_colliders[i].clear();
         m_colliders[i].Update();
@@ -108,7 +121,8 @@ s32 daObjFl_KomaU_c::Behavior() {
     return 1;
 }
 
-s32 daObjFl_KomaU_c::init_resources() {
+s32 daObjFl_KomaU_c::init_resources()
+{
     int i;
 
     m_model.set_file(dExtSimpleModel_c::load_file(*s_fl_koma_u_files.model), 1, -1);
@@ -116,13 +130,19 @@ s32 daObjFl_KomaU_c::init_resources() {
         m_colliders[i].Init(m_pos, FX32_CONST(75), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_fl_koma_u_files.collision), m_clsn_mat, OBJ_FL_KOMA_U_CLSN_SCALE,
-                          m_angle.y, *s_fl_koma_u_files.clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_fl_koma_u_files.collision),
+            m_clsn_mat,
+            OBJ_FL_KOMA_U_CLSN_SCALE,
+            m_angle.y,
+            *s_fl_koma_u_files.clps
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
     return 1;
 }
 
-daObjFl_KomaU_c *da_obj_fl_koma_u_c_class_init() {
+daObjFl_KomaU_c* da_obj_fl_koma_u_c_class_init()
+{
     return new daObjFl_KomaU_c();
 }
 
@@ -133,8 +153,8 @@ CLPSBlock s_fl_koma_u_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-extern const FileTable s_fl_koma_u_files = {&g_fl_koma_u_model_file, &g_fl_koma_u_collision_file,
-                                              &s_fl_koma_u_clps_block};
+extern const FileTable s_fl_koma_u_files
+        = { &g_fl_koma_u_model_file, &g_fl_koma_u_collision_file, &s_fl_koma_u_clps_block };

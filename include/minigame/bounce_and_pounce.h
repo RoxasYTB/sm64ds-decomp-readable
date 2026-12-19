@@ -6,11 +6,12 @@
 #include "minigame/shy_guy_host.h"
 
 struct dScMgJump_c : dScMgD3DBase_c {
-    virtual ~dScMgJump_c() {}
+    virtual ~dScMgJump_c()
+    { }
 
     s32 init_resources();
     virtual void start_round(int arg);
-    virtual int  can_end_state(int mode);
+    virtual int can_end_state(int mode);
     s32 cleanup_resources();
     s32 Behavior();
     s32 Render();

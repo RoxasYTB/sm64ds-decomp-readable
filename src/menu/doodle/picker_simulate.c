@@ -8,7 +8,8 @@
 #define POS_LINK_STIFFNESS 3000
 #define PICKER_POS_LINK_DAMPING 2000
 
-void picker_simulate(Ov007Picker *self, int shift) {
+void picker_simulate(Ov007Picker* self, int shift)
+{
     int substep_shift;
     int substep;
     int count;
@@ -21,8 +22,8 @@ void picker_simulate(Ov007Picker *self, int shift) {
     int pos_link_damping;
     int no_damping;
     VecFx32 backup;
-    VecFx32 *min;
-    VecFx32 *max;
+    VecFx32* min;
+    VecFx32* max;
 
     substep_shift = shift;
     damping = self->params->damping;
@@ -43,23 +44,36 @@ void picker_simulate(Ov007Picker *self, int shift) {
             group_index = first_group;
             if (self->group_count > 0) {
                 do {
-                    Ov007PointList *point_list = self->point_lists[group_index];
-                    point_list_step_springs(point_list, self->spring_constants[PICKER_SPRING_LIST_STIFFNESS], self->spring_constants[PICKER_SPRING_LIST_DAMPING]);
+                    Ov007PointList* point_list = self->point_lists[group_index];
+                    point_list_step_springs(
+                            point_list,
+                            self->spring_constants[PICKER_SPRING_LIST_STIFFNESS],
+                            self->spring_constants[PICKER_SPRING_LIST_DAMPING]
+                    );
                     if (group_index >= 1) {
-                        link_spring_xy(self->head_links[group_index], self->spring_constants[PICKER_SPRING_ENDLINK_STIFFNESS],
-                                            self->spring_constants[PICKER_SPRING_ENDLINK_DAMPING]);
-                        link_spring_xy(self->tail_links[group_index], self->spring_constants[PICKER_SPRING_ENDLINK_STIFFNESS],
-                                            self->spring_constants[PICKER_SPRING_ENDLINK_DAMPING]);
+                        link_spring_xy(
+                                self->head_links[group_index],
+                                self->spring_constants[PICKER_SPRING_ENDLINK_STIFFNESS],
+                                self->spring_constants[PICKER_SPRING_ENDLINK_DAMPING]
+                        );
+                        link_spring_xy(
+                                self->tail_links[group_index],
+                                self->spring_constants[PICKER_SPRING_ENDLINK_STIFFNESS],
+                                self->spring_constants[PICKER_SPRING_ENDLINK_DAMPING]
+                        );
                     }
                     point_index = first_point;
                     if (point_list->count > 0) {
                         do {
-                            Ov007Follower *node = point_list->items[point_index];
-                            link_spring_xy(self->group_links[group_index][point_index], self->spring_constants[PICKER_SPRING_POINT_STIFFNESS],
-                                                self->spring_constants[PICKER_SPRING_POINT_DAMPING]);
+                            Ov007Follower* node = point_list->items[point_index];
+                            link_spring_xy(
+                                    self->group_links[group_index][point_index],
+                                    self->spring_constants[PICKER_SPRING_POINT_STIFFNESS],
+                                    self->spring_constants[PICKER_SPRING_POINT_DAMPING]
+                            );
                             follower_integrate_xy(node, damping, substep_shift);
                             {
-                                VecFx32 *pt = node->target;
+                                VecFx32* pt = node->target;
                                 if (min->x > pt->x) {
                                     pt->x = min->x;
                                     node->velocity.x = BOUNCE_BACK(node->velocity.x);
@@ -69,7 +83,7 @@ void picker_simulate(Ov007Picker *self, int shift) {
                                 }
                             }
                             {
-                                VecFx32 *pt = node->target;
+                                VecFx32* pt = node->target;
                                 if (min->y > pt->y) {
                                     pt->y = min->y;
                                     node->velocity.y = BOUNCE_BACK(node->velocity.y);

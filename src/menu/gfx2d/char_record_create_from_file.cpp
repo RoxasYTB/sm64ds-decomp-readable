@@ -2,7 +2,10 @@
 #include "menu/gfx2d/packed_file.h"
 #include "menu/gfx2d/gfx2d.h"
 
-typedef enum { FALSE, TRUE } Bool;
+typedef enum {
+    FALSE,
+    TRUE
+} Bool;
 
 typedef struct Ov007CharBlock {
     unsigned char width;
@@ -16,9 +19,10 @@ typedef struct Ov007CharBlock {
 
 typedef char Ov007CharBlockSizeMustBe0xc[sizeof(Ov007CharBlock) == 0xc ? 1 : -1];
 
-Ov007CharRecord *Ov007CharRecord::create_from_file(int char_file) {
+Ov007CharRecord* Ov007CharRecord::create_from_file(int char_file)
+{
     Ov007BinFile bin_file;
-    Ov007CharBlock *block;
+    Ov007CharBlock* block;
     unsigned char is8_bpp_byte;
     unsigned char width;
     unsigned char height;
@@ -28,7 +32,7 @@ Ov007CharRecord *Ov007CharRecord::create_from_file(int char_file) {
         return 0;
     }
     bin_file_index(&bin_file, char_file);
-    block = (Ov007CharBlock *)bin_file.block_data[0];
+    block = (Ov007CharBlock*)bin_file.block_data[0];
     is8_bpp_byte = block->is8bpp;
     width = block->width;
     height = block->height;

@@ -25,7 +25,8 @@ struct daFish_c : dActor_c {
 
     daFish_c();
 
-    virtual ~daFish_c() {}
+    virtual ~daFish_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

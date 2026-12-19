@@ -2,7 +2,8 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/doodle/doodle.h"
 
-void mesh_step_springs(Ov007Mesh *mesh, int shift) {
+void mesh_step_springs(Ov007Mesh* mesh, int shift)
+{
     int i;
     int n;
     grid_step_springs(mesh->grid, mesh->params.stiffness, mesh->params.damping);

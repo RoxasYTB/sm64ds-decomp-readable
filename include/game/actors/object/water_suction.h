@@ -17,7 +17,7 @@ struct daWater_Suikomi_c : dEnemyBase_c {
 
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
-    State *m_state;
+    State* m_state;
     u8 pad_310[0x4];
     s32 m_unused_param;
 
@@ -32,7 +32,7 @@ struct daWater_Suikomi_c : dEnemyBase_c {
     void check_contact();
     int State0();
     int init_state0();
-    int set_state(State *);
+    int set_state(State*);
     void empty_suikomi_step();
 };
 

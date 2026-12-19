@@ -48,8 +48,8 @@
 #define SCREEN_FADE_COS_FACTOR     96
 
 typedef struct Ov007Fade {
-    Ov007Transition *transition;
-    Ov007Model *model;
+    Ov007Transition* transition;
+    Ov007Model* model;
     int flags;
     void (*on_end)(void);
 
@@ -58,15 +58,16 @@ typedef struct Ov007Fade {
 
 typedef char Ov007FadeSizeMustBe0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
 
-Ov007Fade *s_screen_fade;
+Ov007Fade* s_screen_fade;
 
-void screen_fade_create(void) {
-    BMDFile *file;
+void screen_fade_create(void)
+{
+    BMDFile* file;
 
-    s_screen_fade = (Ov007Fade *)menu_mem_alloc(0, sizeof(Ov007Fade));
+    s_screen_fade = (Ov007Fade*)menu_mem_alloc(0, sizeof(Ov007Fade));
     s_screen_fade->transition = Ov007Transition::create();
     initialise_vram_globals();
-    file = (BMDFile *)file_cache_get(FILE_CACHE_WIPE_STAR_BMD);
+    file = (BMDFile*)file_cache_get(FILE_CACHE_WIPE_STAR_BMD);
     s_screen_fade->model = model_create(file, 0);
     s_screen_fade->model->visible = 0;
     s_screen_fade->request = 0;
@@ -74,7 +75,8 @@ void screen_fade_create(void) {
     s_screen_fade->on_end = 0;
 }
 
-void screen_fade_destroy(void) {
+void screen_fade_destroy(void)
+{
     file_cache_release(FILE_CACHE_WIPE_STAR_BMD);
 
     if (s_screen_fade->transition != 0) {
@@ -94,8 +96,9 @@ void screen_fade_destroy(void) {
     s_screen_fade = 0;
 }
 
-void Ov007Camera::place_screen_fade_model() {
-    Ov007Model *model = s_screen_fade->model;
+void Ov007Camera::place_screen_fade_model()
+{
+    Ov007Model* model = s_screen_fade->model;
     Vector3 vec;
     Matrix4x3 mat;
 
@@ -110,8 +113,9 @@ void Ov007Camera::place_screen_fade_model() {
     MTX_MultVec43(&vec, &mat, &model->pos);
 }
 
-void screen_fade_draw(Ov007Camera *cam) {
-    Ov007Model *model = s_screen_fade->model;
+void screen_fade_draw(Ov007Camera* cam)
+{
+    Ov007Model* model = s_screen_fade->model;
     if (model->visible == 0)
         return;
     int fovy_idx = cam->fovy >> 4;
@@ -126,111 +130,113 @@ void screen_fade_draw(Ov007Camera *cam) {
     model_render(model);
 }
 
-void request_screen_fade(int kind, int flags, void (*on_end)(void)) {
+void request_screen_fade(int kind, int flags, void (*on_end)(void))
+{
     s_screen_fade->request = kind;
     s_screen_fade->flags = flags;
     s_screen_fade->on_end = on_end;
 }
 
-void screen_fade_start(void) {
-    Ov007Fade *fade = s_screen_fade;
-    Ov007Transition *tr = fade->transition;
+void screen_fade_start(void)
+{
+    Ov007Fade* fade = s_screen_fade;
+    Ov007Transition* tr = fade->transition;
     int flags = fade->flags;
     int kind = fade->request;
     int screens = TRANSITION_SCREEN_SUB;
 
     switch (kind) {
-    default:
-        break;
-    case SCREEN_FADE_FROM_WHITE:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_ALL;
-        tr->step = SCREEN_FADE_STEP_LONG;
-        tr->fx.brightness.from = TRANSITION_BRIGHTNESS_FULL;
-        tr->fx.brightness.to = 0;
-        break;
-    case SCREEN_FADE_FROM_BLACK:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_ALL;
-        tr->step = SCREEN_FADE_STEP_LONG;
-        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
-        tr->fx.brightness.to = 0;
-        break;
-    case SCREEN_FADE_FROM_BLACK_NO_OBJ:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_STOP;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_NO_OBJ;
-        tr->step = SCREEN_FADE_STEP_LONG;
-        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
-        tr->fx.brightness.to = 0;
-        break;
-    case SCREEN_FADE_FROM_BLACK_SLOW:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_STOP;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_ALL;
-        tr->step = SCREEN_FADE_STEP_SHORT;
-        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
-        tr->fx.brightness.to = 0;
-        break;
-    case SCREEN_FADE_CLEAR:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_ALL;
-        tr->step = SCREEN_FADE_STEP_LONG;
-        tr->fx.brightness.from = 0;
-        tr->fx.brightness.to = 0;
-        break;
-    case SCREEN_FADE_BLACK:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_ALL;
-        tr->step = SCREEN_FADE_STEP_INSTANT;
-        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
-        tr->fx.brightness.to = -TRANSITION_BRIGHTNESS_FULL;
-        break;
-    case SCREEN_FADE_BLACK_NO_OBJ:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_NO_OBJ;
-        tr->step = SCREEN_FADE_STEP_INSTANT;
-        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
-        tr->fx.brightness.to = -TRANSITION_BRIGHTNESS_FULL;
-        break;
-    case SCREEN_FADE_DIM:
-        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = TRANSITION_PLANES_NO_BG1;
-        tr->step = SCREEN_FADE_STEP_SHORT;
-        tr->fx.brightness.from = 0;
-        tr->fx.brightness.to = SCREEN_FADE_DIM_BRIGHTNESS;
-        break;
-    case SCREEN_FADE_CROSSFADE:
-        tr->effect = TRANSITION_EFFECT_CROSSFADE;
-        tr->end_action = TRANSITION_END_HOLD;
-        tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->step = SCREEN_FADE_STEP_CROSSFADE;
-        tr->planes = 1;
-        tr->fx.alpha.planes2 = SCREEN_FADE_CROSSFADE_TARGETS;
-        tr->fx.alpha.eva_from = TRANSITION_ALPHA_FULL;
-        tr->fx.alpha.eva_to = 0;
-        tr->fx.alpha.evb_from = 0;
-        tr->fx.alpha.evb_to = 0;
-        break;
+        default:
+            break;
+        case SCREEN_FADE_FROM_WHITE:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_ALL;
+            tr->step = SCREEN_FADE_STEP_LONG;
+            tr->fx.brightness.from = TRANSITION_BRIGHTNESS_FULL;
+            tr->fx.brightness.to = 0;
+            break;
+        case SCREEN_FADE_FROM_BLACK:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_ALL;
+            tr->step = SCREEN_FADE_STEP_LONG;
+            tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+            tr->fx.brightness.to = 0;
+            break;
+        case SCREEN_FADE_FROM_BLACK_NO_OBJ:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_STOP;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_NO_OBJ;
+            tr->step = SCREEN_FADE_STEP_LONG;
+            tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+            tr->fx.brightness.to = 0;
+            break;
+        case SCREEN_FADE_FROM_BLACK_SLOW:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_STOP;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_ALL;
+            tr->step = SCREEN_FADE_STEP_SHORT;
+            tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+            tr->fx.brightness.to = 0;
+            break;
+        case SCREEN_FADE_CLEAR:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_ALL;
+            tr->step = SCREEN_FADE_STEP_LONG;
+            tr->fx.brightness.from = 0;
+            tr->fx.brightness.to = 0;
+            break;
+        case SCREEN_FADE_BLACK:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_ALL;
+            tr->step = SCREEN_FADE_STEP_INSTANT;
+            tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+            tr->fx.brightness.to = -TRANSITION_BRIGHTNESS_FULL;
+            break;
+        case SCREEN_FADE_BLACK_NO_OBJ:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_NO_OBJ;
+            tr->step = SCREEN_FADE_STEP_INSTANT;
+            tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+            tr->fx.brightness.to = -TRANSITION_BRIGHTNESS_FULL;
+            break;
+        case SCREEN_FADE_DIM:
+            tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->planes = TRANSITION_PLANES_NO_BG1;
+            tr->step = SCREEN_FADE_STEP_SHORT;
+            tr->fx.brightness.from = 0;
+            tr->fx.brightness.to = SCREEN_FADE_DIM_BRIGHTNESS;
+            break;
+        case SCREEN_FADE_CROSSFADE:
+            tr->effect = TRANSITION_EFFECT_CROSSFADE;
+            tr->end_action = TRANSITION_END_HOLD;
+            tr->curve = TRANSITION_CURVE_LINEAR;
+            tr->step = SCREEN_FADE_STEP_CROSSFADE;
+            tr->planes = 1;
+            tr->fx.alpha.planes2 = SCREEN_FADE_CROSSFADE_TARGETS;
+            tr->fx.alpha.eva_from = TRANSITION_ALPHA_FULL;
+            tr->fx.alpha.eva_to = 0;
+            tr->fx.alpha.evb_from = 0;
+            tr->fx.alpha.evb_to = 0;
+            break;
     }
 
     if (flags & SCREEN_FADE_MODEL) {
         int color;
-        ModelComponents *parts = s_screen_fade->model->model;
+        ModelComponents* parts = s_screen_fade->model->model;
         if (kind == SCREEN_FADE_FROM_WHITE) {
             color = GX_RGB(31, 31, 31);
         } else {
@@ -267,9 +273,10 @@ void screen_fade_start(void) {
     s_screen_fade->transition->on_end = s_screen_fade->on_end;
 }
 
-void screen_fade_update(void) {
-    Ov007Fade *fade = s_screen_fade;
-    Ov007Transition *tr = fade->transition;
+void screen_fade_update(void)
+{
+    Ov007Fade* fade = s_screen_fade;
+    Ov007Transition* tr = fade->transition;
     int flags = fade->flags;
     int started = 0;
     if (fade->request != 0) {
@@ -292,7 +299,7 @@ void screen_fade_update(void) {
         return;
     s_screen_fade->model->visible = 0;
     {
-        const Ov007Fade *cur = s_screen_fade;
+        const Ov007Fade* cur = s_screen_fade;
         s_screen_fade->flags = cur->flags & ~SCREEN_FADE_MODEL;
     }
     if (tr->reversed == 0)

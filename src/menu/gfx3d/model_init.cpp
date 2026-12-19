@@ -6,15 +6,16 @@
 
 #define MATERIAL_TEX_PARAM_OFFSET 0x1c
 
-void model_init(Ov007Model *self) {
-    ModelComponents *components = self->model;
+void model_init(Ov007Model* self)
+{
+    ModelComponents* components = self->model;
 
     if ((self->flags & 8) == 0) {
         dExtSimpleModel_c::load_tex_and_pal(*components->model_file);
     }
-    ((RuntimeModel *)components)->build_from_bmd((Desc *)components->model_file, (ElemA *)self->transforms);
+    ((RuntimeModel*)components)->build_from_bmd((Desc*)components->model_file, (ElemA*)self->transforms);
     if ((self->flags & 4) != 0) {
-        model_set_blend_buffer((int *)components, (int)self->blend_buffer);
+        model_set_blend_buffer((int*)components, (int)self->blend_buffer);
     }
     model_reset_placement(self);
 
@@ -23,8 +24,9 @@ void model_init(Ov007Model *self) {
         int i = 0;
         if (material_count > 0) {
             do {
-                self->material_tex_params[i] =
-                    *(int *)((unsigned char *)self->model->materials + i * (int)sizeof(struct BMDMaterial) + MATERIAL_TEX_PARAM_OFFSET);
+                self->material_tex_params[i]
+                        = *(int*)((unsigned char*)self->model->materials + i * (int)sizeof(struct BMDMaterial)
+                                  + MATERIAL_TEX_PARAM_OFFSET);
                 i++;
             } while (i < material_count);
         }

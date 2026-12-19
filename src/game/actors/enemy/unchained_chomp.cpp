@@ -43,23 +43,23 @@ s16 atan2(s32, s32);
 #define WANWAN2_UNUSED_COUNT 3
 
 enum {
-    da_wanwan2_actor_yoshi_egg   = 9,
-    da_wanwan2_actor_star        = 0xb2,
+    da_wanwan2_actor_yoshi_egg = 9,
+    da_wanwan2_actor_star = 0xb2,
     da_wanwan2_actor_silver_star = 0xb3,
-    da_wanwan2_actor_starbase    = 0xb4,
-    da_wanwan2_actor_player      = 0xbf,
-    da_wanwan2_actor_coin        = 0x120
+    da_wanwan2_actor_starbase = 0xb4,
+    da_wanwan2_actor_player = 0xbf,
+    da_wanwan2_actor_coin = 0x120
 };
 
 enum {
-    da_wanwan2_hit_mega      = 0x10,
-    da_wanwan2_hit_egg       = 0x2000,
+    da_wanwan2_hit_mega = 0x10,
+    da_wanwan2_hit_egg = 0x2000,
     da_wanwan2_hit_explosion = 0x4000
 };
 
 enum {
-    da_wanwan2_snd_floor_hit   = 0x39,
-    da_wanwan2_snd_coin_spawn  = 0x3a
+    da_wanwan2_snd_floor_hit = 0x39,
+    da_wanwan2_snd_coin_spawn = 0x3a
 };
 
 struct ChompPmfSelf;
@@ -70,7 +70,7 @@ struct ChompState {
 };
 struct ChompPmfSelf {
     char pad[0x668];
-    ChompState *state;
+    ChompState* state;
 };
 
 extern ModelFile g_wanwan2_model_file;
@@ -81,31 +81,35 @@ extern AnimFile g_wanwan2_attack_animation_file;
 struct Vector316;
 struct dCc_c;
 
-void play_bank3_sound_at_position(unsigned int, const Vector3 *);
+void play_bank3_sound_at_position(unsigned int, const Vector3*);
 void load_silver_star_and_number();
 void unload_silver_star_and_number();
 
 extern ModelFile g_star_box_model_file;
 extern ChompState s_wanwan2_walk_state;
-int wanwan2_execute_walk(daWanwan2_c *);
-int wanwan2_enter_walk(daWanwan2_c *);
-int s_walk_execute_pmf[2] = {(int)&wanwan2_execute_walk, 0};
-int s_walk_enter_pmf[2] = {(int)&wanwan2_enter_walk, 0};
-s32 s_contact_body_offset[3] = {0, -0xa0000, 0};
+int wanwan2_execute_walk(daWanwan2_c*);
+int wanwan2_enter_walk(daWanwan2_c*);
+int s_walk_execute_pmf[2] = { (int)&wanwan2_execute_walk, 0 };
+int s_walk_enter_pmf[2] = { (int)&wanwan2_enter_walk, 0 };
+s32 s_contact_body_offset[3] = { 0, -0xa0000, 0 };
 extern unsigned char g_game_mode;
 
 daWanwan2_c::~daWanwan2_c()
-{
-}
+{ }
 
-int daWanwan2_c::probe_floor_below() {
+int daWanwan2_c::probe_floor_below()
+{
     Vector3 va;
     Vector3 vb;
     int ya, yb;
     dBgCh_Lin line1;
     dBgCh_Lin line2;
-    va.x = 0; va.y = 0; va.z = 0;
-    vb.x = 0; vb.y = 0; vb.z = 0;
+    va.x = 0;
+    va.y = 0;
+    va.z = 0;
+    vb.x = 0;
+    vb.y = 0;
+    vb.z = 0;
     va.x = m_pos.x;
     ya = m_pos.y;
     va.y = ya;
@@ -116,18 +120,22 @@ int daWanwan2_c::probe_floor_below() {
     vb.z = m_pos.z;
     va.y = ya + FX32_CONST(10);
     vb.y = yb - FX32_CONST(184);
-    line1.set_obj_and_line(va, vb, (dActor_c *)this);
+    line1.set_obj_and_line(va, vb, (dActor_c*)this);
     if (line1.detect_clsn()) {
         return 1;
     }
     return 0;
 }
 
-enum Bool { FALSE, TRUE };
+enum Bool {
+    FALSE,
+    TRUE
+};
 
-void daWanwan2_c::check_chomp_contact() {
+void daWanwan2_c::check_chomp_contact()
+{
     Vector3 v;
-    daPly_c *other;
+    daPly_c* other;
 
     int flags;
     u32 id;
@@ -137,9 +145,11 @@ void daWanwan2_c::check_chomp_contact() {
     v.z = s_contact_body_offset[2];
     this->md_cc_ac_pos_c.set_pos_relative_to_actor(v);
     id = this->md_cc_ac_pos_c.other_owner;
-    if (id == 0) return;
-    other = static_cast<daPly_c *>(dActor_c::find_with_id(id));
-    if (other == 0) return;
+    if (id == 0)
+        return;
+    other = static_cast<daPly_c*>(dActor_c::find_with_id(id));
+    if (other == 0)
+        return;
     flags = this->md_cc_ac_pos_c.hit_flags;
     if (flags & da_wanwan2_hit_explosion) {
         this->m_halt_timer = WANWAN2_HALT_FRAMES;
@@ -168,7 +178,8 @@ void daWanwan2_c::check_chomp_contact() {
     }
     {
         enum Bool b = (enum Bool)(other->actorID == da_wanwan2_actor_player);
-        if (b == FALSE) return;
+        if (b == FALSE)
+            return;
     }
     if (other->m_is_vanish != 0)
         return;
@@ -181,24 +192,32 @@ void daWanwan2_c::check_chomp_contact() {
     }
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
-void daWanwan2_c::update_chain_end_actor() {
+void daWanwan2_c::update_chain_end_actor()
+{
     if (this->m_chain_end_done != 0)
         return;
 
     if (!IsVsMode()) {
         if (this->m_chain_end_actor_id == 0) {
-            dActor_c *a = dActor_c::spawn(da_wanwan2_actor_silver_star, 0, this->m_link_pos[WANWAN2_CHAIN_END], 0,
-                                          this->m_area_id, -1);
+            dActor_c* a = dActor_c::spawn(
+                    da_wanwan2_actor_silver_star,
+                    0,
+                    this->m_link_pos[WANWAN2_CHAIN_END],
+                    0,
+                    this->m_area_id,
+                    -1
+            );
             if (a != 0)
                 this->m_chain_end_actor_id = a->unique_id;
         } else {
-            dActor_c *a = dActor_c::find_with_id(this->m_chain_end_actor_id);
+            dActor_c* a = dActor_c::find_with_id(this->m_chain_end_actor_id);
             if (a != 0) {
-                if (((daStar_c *)a)->m_state == daStar_c::STATE_COLLECT_BEGIN) {
+                if (((daStar_c*)a)->m_state == daStar_c::STATE_COLLECT_BEGIN) {
                     this->m_chain_end_done = 1;
                     this->m_chain_end_actor_id = 0;
                     return;
@@ -213,16 +232,28 @@ void daWanwan2_c::update_chain_end_actor() {
         }
     } else {
         if (this->m_chain_end_actor_id == 0) {
-            dActor_c *a = dActor_c::spawn(da_wanwan2_actor_star, this->m_spawn_param | WANWAN2_VS_STAR_PARAM,
-                                          this->m_link_pos[WANWAN2_CHAIN_END], 0, this->m_area_id, -1);
+            dActor_c* a = dActor_c::spawn(
+                    da_wanwan2_actor_star,
+                    this->m_spawn_param | WANWAN2_VS_STAR_PARAM,
+                    this->m_link_pos[WANWAN2_CHAIN_END],
+                    0,
+                    this->m_area_id,
+                    -1
+            );
             if (a != 0)
                 this->m_chain_end_actor_id = a->unique_id;
-            dActor_c::spawn(da_wanwan2_actor_starbase, this->m_spawn_param | WANWAN2_VS_STAR_PARAM, this->m_link_pos[WANWAN2_CHAIN_END],
-                            0, this->m_area_id, -1);
+            dActor_c::spawn(
+                    da_wanwan2_actor_starbase,
+                    this->m_spawn_param | WANWAN2_VS_STAR_PARAM,
+                    this->m_link_pos[WANWAN2_CHAIN_END],
+                    0,
+                    this->m_area_id,
+                    -1
+            );
         } else {
-            dActor_c *a = dActor_c::find_with_id(this->m_chain_end_actor_id);
+            dActor_c* a = dActor_c::find_with_id(this->m_chain_end_actor_id);
             if (a != 0) {
-                if (((daStar_c *)a)->m_state == daStar_c::STATE_COLLECT_BEGIN) {
+                if (((daStar_c*)a)->m_state == daStar_c::STATE_COLLECT_BEGIN) {
                     this->m_chain_end_done = 1;
                     this->m_chain_end_actor_id = 0;
                     return;
@@ -238,10 +269,11 @@ void daWanwan2_c::update_chain_end_actor() {
     }
 }
 
-void daWanwan2_c::update_chain() {
+void daWanwan2_c::update_chain()
+{
     Vector3 in, out, cur, delta, added, v48, v54, v60;
     Vector3 *pos, *vel, *src;
-    int *heights;
+    int* heights;
     int loop;
     int ang_off;
     int idx, val, ang, hlen;
@@ -251,8 +283,12 @@ void daWanwan2_c::update_chain() {
     vel = this->m_link_vel;
     heights = this->m_link_min_y;
 
-    in.z = -FX32_CONST(250); in.x = 0; in.y = 0;
-    out.x = 0; out.y = 0; out.z = 0;
+    in.z = -FX32_CONST(250);
+    in.x = 0;
+    in.y = 0;
+    out.x = 0;
+    out.y = 0;
+    out.z = 0;
 
     matrix4_x3_from_rotation_xyz_ext(&g_scratch_mtx, this->m_angle.x, this->m_angle.y, this->m_angle.z);
     MTX_MultVec43(&in, &g_scratch_mtx, &out);
@@ -260,10 +296,12 @@ void daWanwan2_c::update_chain() {
 
     {
         int ax = added.x, ay = added.y, az = added.z;
-        int *p6a0;
+        int* p6a0;
         int zin;
         loop = 0;
-        cur.x = ax; cur.y = ay; cur.z = az;
+        cur.x = ax;
+        cur.y = ay;
+        cur.z = az;
         this->m_link_pos[0].x = ax;
         ay = cur.y;
         p6a0 = &this->m_chain_timer;
@@ -283,7 +321,7 @@ void daWanwan2_c::update_chain() {
         in.y = 0;
     }
 
-    for (; loop < WANWAN2_NUM_LINKS; ) {
+    for (; loop < WANWAN2_NUM_LINKS;) {
         if (loop != 0)
             src = pos - 1;
         else
@@ -291,8 +329,9 @@ void daWanwan2_c::update_chain() {
         delta.x = vel->x + (pos->x - src->x);
         delta.z = vel->z + (pos->z - src->z);
         val = (pos->y + vel->y) - FX32_CONST(2)
-              + FX_MUL(FX_SinIdx((u16)(s16)(ang_off + (this->m_chain_timer << 12)) >> 4), -FX32_CONST(10));
-        if (val <= *heights) val = *heights;
+                + FX_MUL(FX_SinIdx((u16)(s16)(ang_off + (this->m_chain_timer << 12)) >> 4), -FX32_CONST(10));
+        if (val <= *heights)
+            val = *heights;
         delta.y = val - src->y;
         ang = cstd::atan2(delta.x, delta.z);
         hlen = vec3_horz_len(&delta);
@@ -300,14 +339,21 @@ void daWanwan2_c::update_chain() {
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, angz);
         MTX_MultVec43(&in, &g_scratch_mtx, &out);
-        vel->x = pos->x; vel->y = pos->y; vel->z = pos->z;
+        vel->x = pos->x;
+        vel->y = pos->y;
+        vel->z = pos->z;
         vec3_add(&v48, src, &out);
-        pos->x = v48.x; pos->y = v48.y; pos->z = v48.z;
+        pos->x = v48.x;
+        pos->y = v48.y;
+        pos->z = v48.z;
         vec3_sub(&v54, pos, vel);
         vec3_mul_scalar(&v60, &v54, WANWAN2_LINK_DAMPING);
-        vel->x = v60.x; vel->y = v60.y; vel->z = v60.z;
+        vel->x = v60.x;
+        vel->y = v60.y;
+        vel->z = v60.z;
         *heights = this->m_pos.y - FX32_CONST(200);
-        if (*heights - pos->y > FX32_CONST(200)) *heights = pos->y;
+        if (*heights - pos->y > FX32_CONST(200))
+            *heights = pos->y;
         ang_off += DEG(45);
         vel++;
         pos++;
@@ -316,7 +362,8 @@ void daWanwan2_c::update_chain() {
     }
 }
 
-int wanwan2_execute_walk(daWanwan2_c *c) {
+int wanwan2_execute_walk(daWanwan2_c* c)
+{
     c->m_anm_model.speed = FX32_ONE;
     c->m_anm_model.Advance();
     c->update_chain();
@@ -325,28 +372,34 @@ int wanwan2_execute_walk(daWanwan2_c *c) {
     return 1;
 }
 
-int wanwan2_enter_walk(daWanwan2_c *c) {
-    c->m_anm_model.set_anim((BCAFile *)g_wanwan2_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int wanwan2_enter_walk(daWanwan2_c* c)
+{
+    c->m_anm_model.set_anim((BCAFile*)g_wanwan2_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daWanwan2_c::set_state(ChompState *p) {
-    ChompPmfSelf *c = (ChompPmfSelf *)this;
+int daWanwan2_c::set_state(ChompState* p)
+{
+    ChompPmfSelf* c = (ChompPmfSelf*)this;
     c->state = p;
-    ChompState *q = c->state;
-    if (q->enter == 0) return 1;
+    ChompState* q = c->state;
+    if (q->enter == 0)
+        return 1;
     return (c->*(q->enter))();
 }
 
-void daWanwan2_c::update_body_and_link_matrices() {
+void daWanwan2_c::update_body_and_link_matrices()
+{
     Matrix4x3 identity;
     int i;
-    dExtSimpleModel_c *mdst;
+    dExtSimpleModel_c* mdst;
     matrix4_x3_from_rotation_xyz_ext(&m_anm_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;
     m_anm_model.mat4x3.t.z = m_pos.z >> 3;
-    drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, FX32_CONST(350), FX32_CONST(500), WANWAN2_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_anm_model.mat4x3, FX32_CONST(350), FX32_CONST(500), WANWAN2_SHADOW_ALPHA
+    );
     identity = IDENTITY_MATRIX4X3;
     i = 0;
     mdst = m_models;
@@ -355,7 +408,9 @@ void daWanwan2_c::update_body_and_link_matrices() {
         m_models[i].mat4x3.t.x = m_link_pos[i].x >> 3;
         m_models[i].mat4x3.t.y = m_link_pos[i].y >> 3;
         m_models[i].mat4x3.t.z = m_link_pos[i].z >> 3;
-        drop_shadow_rad_height(m_shadow_models[i], mdst->mat4x3, FX32_CONST(120), FX32_CONST(500), WANWAN2_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_models[i], mdst->mat4x3, FX32_CONST(120), FX32_CONST(500), WANWAN2_SHADOW_ALPHA
+        );
         mdst++;
     }
 }
@@ -372,8 +427,7 @@ int daWanwan2_c::cleanup_resources()
 }
 
 void daWanwan2_c::on_pending_destroy()
-{
-}
+{ }
 
 int daWanwan2_c::Render()
 {
@@ -405,9 +459,9 @@ int daWanwan2_c::Behavior()
     m_terminal_velocity = -FX32_CONST(60);
 
     {
-        ChompState *q = (ChompState *)m_state_pair;
+        ChompState* q = (ChompState*)m_state_pair;
         if (q->execute != 0) {
-            (((ChompPmfSelf *)this)->*(q->execute))();
+            (((ChompPmfSelf*)this)->*(q->execute))();
         }
     }
 
@@ -429,8 +483,9 @@ int daWanwan2_c::Behavior()
 
         Vector3 v(0, WANWAN2_COIN_LAUNCH_SPEED_Y, 0);
 
-        dActor_c *sp =
-            dActor_c::spawn(da_wanwan2_actor_coin, WANWAN2_COIN_SPAWN_BEHAVIOR, m_pos, (const Vector316 *)0, m_area_id, -1);
+        dActor_c* sp = dActor_c::spawn(
+                da_wanwan2_actor_coin, WANWAN2_COIN_SPAWN_BEHAVIOR, m_pos, (const Vector316*)0, m_area_id, -1
+        );
         if (m_mute_sound_timer == 0) {
             play_bank3_sound_at_position(da_wanwan2_snd_coin_spawn, &m_cam_space_pos);
         }
@@ -467,14 +522,16 @@ int daWanwan2_c::Behavior()
         short ang = vec3_horz_angle(&m_pos, &node);
         m_target_angle = ang;
 
-        approach_angle(&m_prev_angle.y, m_target_angle, WANWAN2_TURN_DIVISOR, WANWAN2_TURN_BAND, DEG(7.03125));
+        approach_angle(
+                &m_prev_angle.y, m_target_angle, WANWAN2_TURN_DIVISOR, WANWAN2_TURN_BAND, DEG(7.03125)
+        );
 
         m_angle.y = m_prev_angle.y;
 
         update_body_and_link_matrices();
         md_cc_ac_pos_c.clear();
 
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
             md_cc_ac_pos_c.Update();
         }
@@ -492,7 +549,7 @@ int daWanwan2_c::init_resources()
     load_silver_star_and_number();
 
     for (int i = 0; i < da_wanwan2_num_links; i++)
-        m_models[i].set_file((BMDFile *)g_wanwan2_chain_model_file.file_ptr, 1, -1);
+        m_models[i].set_file((BMDFile*)g_wanwan2_chain_model_file.file_ptr, 1, -1);
 
     m_shadow_model.init_cylinder();
     for (int i = 0; i < da_wanwan2_num_links; i++)
@@ -517,8 +574,14 @@ int daWanwan2_c::init_resources()
         offset.x = s_contact_body_offset[0];
         offset.y = s_contact_body_offset[1];
         offset.z = s_contact_body_offset[2];
-        md_cc_ac_pos_c.Init(this, offset, FX32_CONST(170), FX32_CONST(320), DCC_CHAR_PROJECTILE | DCC_ENEMY,
-                         DCC_MEGA_CHARACTER | DCC_EGG | DCC_EXPLOSION);
+        md_cc_ac_pos_c.Init(
+                this,
+                offset,
+                FX32_CONST(170),
+                FX32_CONST(320),
+                DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                DCC_MEGA_CHARACTER | DCC_EGG | DCC_EXPLOSION
+        );
     }
 
     m_unused_alpha = WANWAN2_UNUSED_ALPHA;
@@ -563,19 +626,13 @@ s32 daWanwan2_c::on_aimed_at_with_egg()
     return 0;
 }
 
-daWanwan2_c *da_wanwan2_c_class_init() {
+daWanwan2_c* da_wanwan2_c_class_init()
+{
     return new daWanwan2_c();
 }
 
 extern "C" SpawnInfo<daWanwan2_c> g_profile_wanwan2 = {
-    da_wanwan2_c_class_init,
-    0x0151,
-    0x0151,
-    0x10000002,
-    0x00190000,
-    0x00190000,
-    0x01f40000,
-    0x01f40000,
+    da_wanwan2_c_class_init, 0x0151, 0x0151, 0x10000002, 0x00190000, 0x00190000, 0x01f40000, 0x01f40000,
 };
 
 enum DaWanwan2CAssetId {
@@ -590,6 +647,6 @@ ModelFile g_wanwan2_chain_model_file(ASSET_CHAIN_BMD);
 AnimFile g_wanwan2_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
 AnimFile g_wanwan2_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
 ChompState s_wanwan2_walk_state = {
-    *(chomp_pmf *)&s_walk_enter_pmf,
-    *(chomp_pmf *)&s_walk_execute_pmf,
+    *(chomp_pmf*)&s_walk_enter_pmf,
+    *(chomp_pmf*)&s_walk_execute_pmf,
 };

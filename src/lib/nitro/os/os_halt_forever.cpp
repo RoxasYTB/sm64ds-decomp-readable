@@ -2,11 +2,12 @@
 #include "nitro/os/os_cpu_mode.h"
 
 extern "C" {
-extern void GameExceptionHandler(u32 context, void *arg);
+extern void GameExceptionHandler(u32 context, void* arg);
 
 extern u8 gTerminateHandlerRan;
 
-void OS_Terminate(void) {
+void OS_Terminate(void)
+{
     OS_DisableInterrupts();
     if (gTerminateHandlerRan == 0) {
         gTerminateHandlerRan = 1;

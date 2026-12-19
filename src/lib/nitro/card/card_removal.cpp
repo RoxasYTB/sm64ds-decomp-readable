@@ -17,18 +17,21 @@ extern CARDPulledOutCallback CARD_UserCallback;
 }
 
 extern "C" {
-void CARD_InitPulledOutCallback(void) {
+void CARD_InitPulledOutCallback(void)
+{
     OSIntrMode saved = OS_DisableInterrupts();
     OS_SetIrqFunction(OS_IE_CARD_IREQ, IRQ::GameCardIREQMCHandler);
     OS_EnableIrqMask(OS_IE_CARD_IREQ);
     OS_RestoreInterrupts(saved);
 }
 
-void CARD_SetPulledOutCallback(CARDPulledOutCallback callback) {
+void CARD_SetPulledOutCallback(CARDPulledOutCallback callback)
+{
     CARD_UserCallback = callback;
 }
 
-void CARD_TerminateForPulledOut(void) {
+void CARD_TerminateForPulledOut(void)
+{
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, CARD_PXI_PULLED_OUT, FALSE) != PXI_FIFO_SUCCESS)
         ;
     for (;;)
@@ -37,10 +40,11 @@ void CARD_TerminateForPulledOut(void) {
 }
 
 namespace IRQ {
-void GameCardIREQMCHandler() {
+void GameCardIREQMCHandler()
+{
     CARDPulledOutCallback callback = CARD_UserCallback;
     int result = 1;
-    *(int *)CARDi_IsPulledOutFlag = result;
+    *(int*)CARDi_IsPulledOutFlag = result;
     if (callback)
         result = callback();
     if (result == 0)

@@ -12,48 +12,57 @@
 #define ROOT_HEAP_ALIGN       0x20
 #define ROOT_HEAP_ALIGN_MASK  (ROOT_HEAP_ALIGN - 1)
 
-inline void* operator new(size_t, void* p) { return p; }
+inline void* operator new(size_t, void* p)
+{
+    return p;
+}
 
 u8 Memory::heap_damaged;
 
 extern "C" {
-mHeap::Heap_t *GAME_HEAP_PTR;
+mHeap::Heap_t* GAME_HEAP_PTR;
 u32 ROOT_HEAP_ARENA_ID;
 }
 
-Heap *Memory::root_heap_ptr;
-Heap *Memory::default_heap_ptr;
-Heap *Memory::tmp_heap_ptr;
+Heap* Memory::root_heap_ptr;
+Heap* Memory::default_heap_ptr;
+Heap* Memory::tmp_heap_ptr;
 
 extern "C" {
 unsigned int OS_GetArenaLo(s32 arena);
 unsigned int OS_GetArenaHi(s32 arena);
-void *OS_InitAlloc(s32 arena, void *lo, void *hi, int maxHeaps);
+void* OS_InitAlloc(s32 arena, void* lo, void* hi, int maxHeaps);
 void OS_SetArenaLo(s32 arena, unsigned int lo);
-void *OS_AllocFromArenaLo(s32 arena, unsigned int size, unsigned int align);
+void* OS_AllocFromArenaLo(s32 arena, unsigned int size, unsigned int align);
 }
 
-void *default_heap_allocate(u32 size) {
+void* default_heap_allocate(u32 size)
+{
     return Memory::default_heap_ptr->allocate(size);
 }
 
-void default_heap_deallocate(void *ptr) {
+void default_heap_deallocate(void* ptr)
+{
     Memory::default_heap_ptr->_Deallocate(ptr);
 }
 
-void *operator new(size_t size) {
+void* operator new(size_t size)
+{
     return default_heap_allocate(size);
 }
 
-void *operator new[](size_t size) {
+void* operator new[](size_t size)
+{
     return default_heap_allocate(size);
 }
 
-void operator delete(void *ptr) throw() {
+void operator delete(void* ptr) throw()
+{
     default_heap_deallocate(ptr);
 }
 
-void operator delete[](void *ptr) throw() {
+void operator delete[](void* ptr) throw()
+{
     default_heap_deallocate(ptr);
 }
 
@@ -63,18 +72,17 @@ Heap_t* Heap_t::setup_root_heap()
     int lo = OS_GetArenaLo(ROOT_HEAP_ARENA_ID);
     int hi = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
 
-    lo = (int)OS_InitAlloc(ROOT_HEAP_ARENA_ID, (void *)lo, (void *)hi, 4);
+    lo = (int)OS_InitAlloc(ROOT_HEAP_ARENA_ID, (void*)lo, (void*)hi, 4);
     OS_SetArenaLo(ROOT_HEAP_ARENA_ID, lo);
 
     int top = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
     int sz = top - ((lo + ROOT_HEAP_ALIGN_MASK) & ~ROOT_HEAP_ALIGN_MASK);
 
-    void *mem = OS_AllocFromArenaLo(ROOT_HEAP_ARENA_ID, sz, ROOT_HEAP_ALIGN);
+    void* mem = OS_AllocFromArenaLo(ROOT_HEAP_ARENA_ID, sz, ROOT_HEAP_ALIGN);
 
     if (mem != 0) {
         Heap* heap = create_root_heap(mem, sz);
-        if (heap != 0)
-        {
+        if (heap != 0) {
             Memory::root_heap_ptr = heap;
             Memory::default_heap_ptr = heap;
         }
@@ -90,28 +98,32 @@ void Heap_t::initialize_root_heap()
 }
 
 Heap_t::Heap_t(void* start, u32 size, Heap_t* root)
-    : heapStart(start), heap_size(size), parent_heap(root), flags(0)
+    : heapStart(start)
+    , heap_size(size)
+    , parent_heap(root)
+    , flags(0)
 {
     flags = HEAP_FLAG_FAIL_FAST;
 }
 
-ExpHeap_t::ExpHeap_t(void *start, u32 size, Heap_t *root, NNSFndHeapHandle allocator_)
-    : Heap_t(start, size, root), allocator(allocator_) {}
+ExpHeap_t::ExpHeap_t(void* start, u32 size, Heap_t* root, NNSFndHeapHandle allocator_)
+    : Heap_t(start, size, root)
+    , allocator(allocator_)
+{ }
 
-SolidHeap_t::SolidHeap_t(void *start, u32 size, Heap_t *root, NNSFndHeapHandle allocator_)
-    : Heap_t(start, size, root), allocator(allocator_) {}
+SolidHeap_t::SolidHeap_t(void* start, u32 size, Heap_t* root, NNSFndHeapHandle allocator_)
+    : Heap_t(start, size, root)
+    , allocator(allocator_)
+{ }
 
 Heap_t::~Heap_t()
-{
-}
+{ }
 
 ExpHeap_t::~ExpHeap_t()
-{
-}
+{ }
 
 SolidHeap_t::~SolidHeap_t()
-{
-}
+{ }
 
 Heap_t* Heap_t::create_root_heap(void* mem, u32 size)
 {
@@ -119,8 +131,7 @@ Heap_t* Heap_t::create_root_heap(void* mem, u32 size)
 
     heap->heapStart = heap + 1;
     heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size - HEAP_HEADER_SIZE, HEAP_FND_OPTIONS);
-    if (heap->allocator != 0)
-    {
+    if (heap->allocator != 0) {
         heap->heap_size = size - HEAP_HEADER_SIZE;
         new (heap) ExpHeap_t(heap->heapStart, heap->heap_size, 0, heap->allocator);
         return heap;
@@ -137,17 +148,13 @@ Heap_t* Heap_t::create_expanding_heap(u32 size, Heap_t* root, int align)
         parent = Memory::default_heap_ptr;
 
     ExpandingHeap* heap = (ExpandingHeap*)parent->allocate(size + HEAP_HEADER_SIZE, align);
-    if (heap != 0)
-    {
+    if (heap != 0) {
         heap->heapStart = heap + 1;
         heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size, HEAP_FND_OPTIONS);
-        if (heap->allocator == 0)
-        {
+        if (heap->allocator == 0) {
             parent->deallocate(heap);
             heap = 0;
-        }
-        else
-        {
+        } else {
             heap->heap_size = size;
             new (heap) ExpHeap_t(heap->heapStart, heap->heap_size, parent, heap->allocator);
         }
@@ -162,17 +169,13 @@ Heap_t* Heap_t::create_solid_heap(u32 size, Heap_t* root, int align)
         parent = Memory::default_heap_ptr;
 
     SolidHeap* heap = (SolidHeap*)parent->allocate(size + HEAP_HEADER_SIZE, align);
-    if (heap != 0)
-    {
+    if (heap != 0) {
         heap->heapStart = heap + 1;
         heap->allocator = NNS_FndCreateFrmHeapEx(heap->heapStart, size, HEAP_FND_OPTIONS);
-        if (heap->allocator == 0)
-        {
+        if (heap->allocator == 0) {
             parent->deallocate(heap);
             heap = 0;
-        }
-        else
-        {
+        } else {
             heap->heap_size = size;
             new (heap) SolidHeap_t(heap->heapStart, heap->heap_size, parent, heap->allocator);
         }
@@ -257,12 +260,10 @@ void Heap_t::rescue()
 }
 
 void ExpHeap_t::v_rescue()
-{
-}
+{ }
 
 void SolidHeap_t::v_rescue()
-{
-}
+{ }
 
 u32 Heap_t::max_allocation_unit_size()
 {
@@ -335,7 +336,8 @@ void SolidHeap_t::v_deallocate(void* ptr)
 }
 }
 
-void free_visited_block(void *memBlock, NNSFndHeapHandle heap, u32 userParam) {
+void free_visited_block(void* memBlock, NNSFndHeapHandle heap, u32 userParam)
+{
     NNS_FndFreeToExpHeap(heap, memBlock);
 }
 
@@ -397,10 +399,8 @@ u32 SolidHeap_t::v_get_node_id()
 u32 Heap_t::resize_to_fit()
 {
     u32 shrunk = v_resize_to_fit();
-    if (!shrunk)
-    {
-        if (flags & HEAP_FLAG_FAIL_FAST)
-        {
+    if (!shrunk) {
+        if (flags & HEAP_FLAG_FAIL_FAST) {
             rescue();
             OS_Terminate();
         }
@@ -483,31 +483,31 @@ void Heap_t::initialize_game_heap(u32 size, Heap_t* root)
 }
 
 namespace Memory {
-void *allocate(u32 size, int align, Heap *heap)
+void* allocate(u32 size, int align, Heap* heap)
 {
     if (!heap)
         heap = default_heap_ptr;
     return heap->allocate(size, align);
 }
 
-void deallocate(void *ptr, Heap *heap)
+void deallocate(void* ptr, Heap* heap)
 {
     if (!heap)
         heap = default_heap_ptr;
     heap->deallocate(ptr);
 }
 
-void *allocate(u32 size, int align)
+void* allocate(u32 size, int align)
 {
     return allocate(size, align, 0);
 }
 
-void *allocate(u32 size)
+void* allocate(u32 size)
 {
     return allocate(size, HEAP_DEFAULT_ALIGN, 0);
 }
 
-void deallocate(void *ptr)
+void deallocate(void* ptr)
 {
     deallocate(ptr, 0);
 }
@@ -515,7 +515,8 @@ void deallocate(void *ptr)
 
 struct VecOff {
     int x, y, z;
-    VecOff(int px, int py, int pz) {
+    VecOff(int px, int py, int pz)
+    {
         x = px;
         y = py;
         z = pz;

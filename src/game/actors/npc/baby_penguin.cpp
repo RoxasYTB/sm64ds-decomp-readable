@@ -70,29 +70,38 @@ extern AnimFile g_penguin_baby_wait_animation_file;
 extern AnimFile g_penguin_baby_stand_up_animation_file;
 extern AnimFile g_penguin_baby_slide_animation_file;
 extern AnimFile g_penguin_baby_walk_animation_file;
-extern SharedFilePtr *const g_penguin_baby_animation_files[5];
+extern SharedFilePtr* const g_penguin_baby_animation_files[5];
 extern Vector3 g_penguin_baby_carry_offsets[4];
 extern daPgBby_c::State g_penguin_baby_states[6];
 }
 
-daPgBby_c *da_pg_bby_c_class_init() {
+daPgBby_c* da_pg_bby_c_class_init()
+{
     return new daPgBby_c();
 }
 
-void daPgBby_c::on_turn_into_egg(daPly_c &player) {
+void daPgBby_c::on_turn_into_egg(daPly_c& player)
+{
     mark_for_destruction();
 }
 
 s32 daPgBby_c::init_resources()
 {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_penguin_baby_model_file);
+    BMDFile* f = dExtSimpleModel_c::load_file(g_penguin_baby_model_file);
     m_anm_model.set_file(f, 1, -1);
     int i;
     for (i = 0; i < PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES; i++) {
         dExtFrameCtrl_c::load_file(*g_penguin_baby_animation_files[i]);
     }
-    if (m_shadow_model.init_cylinder() == 0) return 0;
-    m_cyl_clsn.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE);
+    if (m_shadow_model.init_cylinder() == 0)
+        return 0;
+    m_cyl_clsn.Init(
+            this,
+            FX32_CONST(40),
+            FX32_CONST(80),
+            DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT,
+            DCC_GRAB | DCC_YOSHI_TONGUE
+    );
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
     m_spawn_pos.x = m_pos.x;
@@ -123,7 +132,8 @@ s32 daPgBby_c::Behavior()
     return 1;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
@@ -136,8 +146,7 @@ s32 daPgBby_c::Render()
 }
 
 void daPgBby_c::on_pending_destroy()
-{
-}
+{ }
 
 s32 daPgBby_c::cleanup_resources()
 {
@@ -152,30 +161,35 @@ s32 daPgBby_c::cleanup_resources()
     return 1;
 }
 
-void daPgBby_c::change_state(int state) {
+void daPgBby_c::change_state(int state)
+{
     m_state = &g_penguin_baby_states[state];
     call_state_enter();
 }
 
-void daPgBby_c::call_state_enter() {
-    StateFunc *step = &m_state->enter;
+void daPgBby_c::call_state_enter()
+{
+    StateFunc* step = &m_state->enter;
     (this->**step)();
 }
 
-void daPgBby_c::call_state_update() {
-    StateFunc *step = &m_state->update;
+void daPgBby_c::call_state_update()
+{
+    StateFunc* step = &m_state->update;
     (this->**step)();
 }
 
-int daPgBby_c::state_keep_distance_enter() {
+int daPgBby_c::state_keep_distance_enter()
+{
     m_sub_state = KEEP_STEP_FLEE;
-    m_anm_model.set_anim((BCAFile *)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     mStateId = STATE_KEEP_DISTANCE;
     return 1;
 }
 
-int daPgBby_c::state_keep_distance_update() {
-    daPly_c *player;
+int daPgBby_c::state_keep_distance_update()
+{
+    daPly_c* player;
     int dist;
     short angle;
     int frame;
@@ -183,41 +197,41 @@ int daPgBby_c::state_keep_distance_update() {
     player = closest_player();
     dist = vec3_dist(&m_pos, &player->m_pos);
     switch (m_sub_state) {
-    case KEEP_STEP_FLEE:
-        angle = (vec3_horz_angle(&m_pos, &player->m_pos) + DEG(180));
-        approach_linear(m_angle.y, angle, PG_BBY_TURN_RATE);
-        m_prev_angle.y = m_angle.y;
-        m_horz_speed = FX32_CONST(5);
-        if (dist >= FX32_CONST(450)) {
-            m_sub_state = KEEP_STEP_STAND;
-        }
-        break;
-    case KEEP_STEP_APPROACH:
-        angle = vec3_horz_angle(&m_pos, &player->m_pos);
-        approach_linear(m_angle.y, angle, PG_BBY_TURN_RATE);
-        m_prev_angle.y = m_angle.y;
-        m_horz_speed = FX32_CONST(5);
-        if (dist > FX32_CONST(900)) {
-            m_sub_state = KEEP_STEP_STAND;
-        } else if (dist < FX32_CONST(450)) {
-            m_sub_state = KEEP_STEP_STAND;
-        }
-        break;
-    case KEEP_STEP_STAND:
-        m_horz_speed = 0;
-        if (dist < FX32_CONST(350)) {
-            m_sub_state = KEEP_STEP_FLEE;
-        } else if (dist >= FX32_CONST(550)) {
-            if (dist < FX32_CONST(900)) {
-                m_sub_state = KEEP_STEP_APPROACH;
+        case KEEP_STEP_FLEE:
+            angle = (vec3_horz_angle(&m_pos, &player->m_pos) + DEG(180));
+            approach_linear(m_angle.y, angle, PG_BBY_TURN_RATE);
+            m_prev_angle.y = m_angle.y;
+            m_horz_speed = FX32_CONST(5);
+            if (dist >= FX32_CONST(450)) {
+                m_sub_state = KEEP_STEP_STAND;
             }
-        }
-        break;
+            break;
+        case KEEP_STEP_APPROACH:
+            angle = vec3_horz_angle(&m_pos, &player->m_pos);
+            approach_linear(m_angle.y, angle, PG_BBY_TURN_RATE);
+            m_prev_angle.y = m_angle.y;
+            m_horz_speed = FX32_CONST(5);
+            if (dist > FX32_CONST(900)) {
+                m_sub_state = KEEP_STEP_STAND;
+            } else if (dist < FX32_CONST(450)) {
+                m_sub_state = KEEP_STEP_STAND;
+            }
+            break;
+        case KEEP_STEP_STAND:
+            m_horz_speed = 0;
+            if (dist < FX32_CONST(350)) {
+                m_sub_state = KEEP_STEP_FLEE;
+            } else if (dist >= FX32_CONST(550)) {
+                if (dist < FX32_CONST(900)) {
+                    m_sub_state = KEEP_STEP_APPROACH;
+                }
+            }
+            break;
     }
     if (m_horz_speed != 0) {
-        m_anm_model.set_anim((BCAFile *)g_penguin_baby_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_penguin_baby_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     } else {
-        m_anm_model.set_anim((BCAFile *)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
     m_anm_model.speed = FX32_ONE;
     m_anm_model.Advance();
@@ -229,7 +243,7 @@ int daPgBby_c::state_keep_distance_update() {
     check_carrier_contact();
     m_cyl_clsn.clear();
     m_cyl_clsn.Update();
-    if (m_anm_model.file == (BCAFile *)g_penguin_baby_walk_animation_file.file_ptr) {
+    if (m_anm_model.file == (BCAFile*)g_penguin_baby_walk_animation_file.file_ptr) {
         frame = (((u32)m_anm_model.curr_frame << 4) >> 16);
         if (frame == PG_BBY_FOOT_FRAME_A || frame == PG_BBY_FOOT_FRAME_B) {
             play_bank3_sound_at(NCS_SE_SCT_SPN_WALK, &m_cam_space_pos);
@@ -238,38 +252,43 @@ int daPgBby_c::state_keep_distance_update() {
     return 1;
 }
 
-int daPgBby_c::state_dive_enter() {
+int daPgBby_c::state_dive_enter()
+{
     m_horz_speed = FX32_CONST(25);
     m_speed.y = FX32_CONST(12);
-    m_anm_model.set_anim((BCAFile *)g_penguin_baby_dive_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_penguin_baby_dive_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_sub_state = DIVE_STEP_DIVE;
     mStateId = STATE_DIVE;
     return 1;
 }
 
-int daPgBby_c::state_dive_update() {
+int daPgBby_c::state_dive_update()
+{
     switch (m_sub_state) {
-    case DIVE_STEP_DIVE:
-        if (m_anm_model.Finished()) {
-            m_anm_model.set_anim((BCAFile *)g_penguin_baby_slide_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-            m_anm_model.speed = FX32_ONE;
-            m_sub_state++;
-        }
-        break;
-    case DIVE_STEP_SLIDE:
-        m_horz_speed -= FX32_CONST(3);
-        if (m_horz_speed < 0) {
-            m_anm_model.set_anim((BCAFile *)g_penguin_baby_stand_up_animation_file.file_ptr, ANIM_PLAY_ONCE,
-                              FX32_ONE, 0);
-            m_horz_speed = 0;
-            m_sub_state++;
-        }
-        break;
-    case DIVE_STEP_STAND_UP:
-        if (m_anm_model.Finished()) {
-            change_state(STATE_KEEP_DISTANCE);
-        }
-        break;
+        case DIVE_STEP_DIVE:
+            if (m_anm_model.Finished()) {
+                m_anm_model.set_anim(
+                        (BCAFile*)g_penguin_baby_slide_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+                );
+                m_anm_model.speed = FX32_ONE;
+                m_sub_state++;
+            }
+            break;
+        case DIVE_STEP_SLIDE:
+            m_horz_speed -= FX32_CONST(3);
+            if (m_horz_speed < 0) {
+                m_anm_model.set_anim(
+                        (BCAFile*)g_penguin_baby_stand_up_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
+                m_horz_speed = 0;
+                m_sub_state++;
+            }
+            break;
+        case DIVE_STEP_STAND_UP:
+            if (m_anm_model.Finished()) {
+                change_state(STATE_KEEP_DISTANCE);
+            }
+            break;
     }
     m_anm_model.Advance();
     update_pos(&m_cyl_clsn);
@@ -281,22 +300,25 @@ int daPgBby_c::state_dive_update() {
     return 1;
 }
 
-int daPgBby_c::state_held_enter() {
-    m_anm_model.set_anim((BCAFile *)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daPgBby_c::state_held_enter()
+{
+    m_anm_model.set_anim((BCAFile*)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     mStateId = STATE_HELD;
     return 1;
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 bit) {
+static inline int is_flag_set(dActor_c* actor, u32 bit)
+{
     return (actor->m_flags & bit) != 0;
 }
 
-int daPgBby_c::state_held_update() {
+int daPgBby_c::state_held_update()
+{
     m_angle.y = m_carrier->m_angle.y;
     m_prev_angle.y = m_angle.y;
     if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
-        daPly_c *carrier = m_carrier;
+        daPly_c* carrier = m_carrier;
         Vector3 from;
         int y = carrier->m_pos.y;
         int z = carrier->m_pos.z;
@@ -320,15 +342,17 @@ int daPgBby_c::state_held_update() {
     return 1;
 }
 
-int daPgBby_c::state_walk_to_mother_enter() {
-    m_anm_model.set_anim((BCAFile *)g_penguin_baby_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daPgBby_c::state_walk_to_mother_enter()
+{
+    m_anm_model.set_anim((BCAFile*)g_penguin_baby_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_horz_speed = FX32_CONST(5);
     mStateId = STATE_WALK_TO_MOTHER;
     return 1;
 }
 
-int daPgBby_c::state_walk_to_mother_update() {
+int daPgBby_c::state_walk_to_mother_update()
+{
     int dist = vec3_dist(&m_pos, &m_mother->m_pos);
     short tgt = m_angle.y;
     if (dist > FX32_CONST(220)) {
@@ -366,47 +390,46 @@ int daPgBby_c::state_eaten_enter()
 int daPgBby_c::state_eaten_update()
 {
     switch (m_sub_state) {
-    case 0:
-    {
-        u32 flags = m_flags;
-        int in_mouth = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
-        if (in_mouth) {
-            m_sub_state++;
-        } else {
-            int talking = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
-            if (talking) break;
-            if (in_mouth) break;
-            m_eating_player = 0;
-            change_state(STATE_KEEP_DISTANCE);
+        case 0: {
+            u32 flags = m_flags;
+            int in_mouth = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
+            if (in_mouth) {
+                m_sub_state++;
+            } else {
+                int talking = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
+                if (talking)
+                    break;
+                if (in_mouth)
+                    break;
+                m_eating_player = 0;
+                change_state(STATE_KEEP_DISTANCE);
+            }
+            break;
         }
-        break;
-    }
-    case EATEN_STEP_SHOW_MESSAGE:
-    {
-        if (m_carrier->show_message(*this, PG_BBY_MSG_STATE_EATEN_UPDATE, 0, 0, 0)) {
-            play_bank3_sound_at(NCS_SE_SCT_SPN_VOICE, &m_cam_space_pos);
-            m_sub_state++;
+        case EATEN_STEP_SHOW_MESSAGE: {
+            if (m_carrier->show_message(*this, PG_BBY_MSG_STATE_EATEN_UPDATE, 0, 0, 0)) {
+                play_bank3_sound_at(NCS_SE_SCT_SPN_VOICE, &m_cam_space_pos);
+                m_sub_state++;
+            }
+            int spat = (m_flags & ACTOR_FLAG_SPAT_OUT) != 0;
+            if (spat) {
+                change_state(STATE_SPAT_OUT);
+            }
+            break;
         }
-        int spat = (m_flags & ACTOR_FLAG_SPAT_OUT) != 0;
-        if (spat) {
-            change_state(STATE_SPAT_OUT);
+        case EATEN_STEP_WAIT_TALK_END:
+            if (m_carrier->get_talk_state() == PLAYER_TALK_NONE) {
+                m_carrier->drop_actor();
+                m_sub_state++;
+            }
+            break;
+        case EATEN_STEP_WAIT_SPIT: {
+            int spat = (m_flags & ACTOR_FLAG_SPAT_OUT) != 0;
+            if (spat) {
+                change_state(STATE_SPAT_OUT);
+            }
+            break;
         }
-        break;
-    }
-    case EATEN_STEP_WAIT_TALK_END:
-        if (m_carrier->get_talk_state() == PLAYER_TALK_NONE) {
-            m_carrier->drop_actor();
-            m_sub_state++;
-        }
-        break;
-    case EATEN_STEP_WAIT_SPIT:
-    {
-        int spat = (m_flags & ACTOR_FLAG_SPAT_OUT) != 0;
-        if (spat) {
-            change_state(STATE_SPAT_OUT);
-        }
-        break;
-    }
     }
     return 1;
 }
@@ -414,11 +437,11 @@ int daPgBby_c::state_eaten_update()
 int daPgBby_c::state_spat_out_enter()
 {
     Vector3 from;
-    Vector3 *fromp;
-    daPly_c *eater;
-    s32 *posX;
-    s32 *posY;
-    s32 *pos_z;
+    Vector3* fromp;
+    daPly_c* eater;
+    s32* posX;
+    s32* posY;
+    s32* pos_z;
     s16 angle;
     u16 index;
     int dist;
@@ -446,7 +469,7 @@ int daPgBby_c::state_spat_out_enter()
 
     eater = m_eating_player;
     {
-        s32 *src = &eater->m_pos.x;
+        s32* src = &eater->m_pos.x;
         s32 src_x = src[0];
         fromp = &from;
         m_pos.x = src_x;
@@ -499,9 +522,10 @@ int daPgBby_c::state_spat_out_update()
     return 1;
 }
 
-void daPgBby_c::update_model_and_shadow() {
+void daPgBby_c::update_model_and_shadow()
+{
     int idx;
-    Matrix4x3 *carry;
+    Matrix4x3* carry;
     Vector3 v;
     int shadow_height;
     int shadow_radius;
@@ -538,18 +562,24 @@ void daPgBby_c::update_model_and_shadow() {
         ground.set_obj_and_pos(v, 0);
         if (ground.detect_clsn()) {
             shadow_height = m_pos.y - ground.clsn_y;
-            if (shadow_height < FX32_CONST(1.0)) shadow_height = FX32_CONST(1.0);
+            if (shadow_height < FX32_CONST(1.0))
+                shadow_height = FX32_CONST(1.0);
             shadow_radius = shadow_radius - FX_MUL(shadow_height, FX32_CONST(0.09375));
-            if (shadow_radius < FX32_CONST(1.0)) shadow_radius = FX32_CONST(1.0);
-            if (shadow_radius > FX32_CONST(90)) shadow_radius = FX32_CONST(90);
+            if (shadow_radius < FX32_CONST(1.0))
+                shadow_radius = FX32_CONST(1.0);
+            if (shadow_radius > FX32_CONST(90))
+                shadow_radius = FX32_CONST(90);
             shadow_height = shadow_height + FX32_CONST(40);
         }
     }
 
-    drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, shadow_radius, shadow_height, PG_BBY_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_anm_model.mat4x3, shadow_radius, shadow_height, PG_BBY_SHADOW_ALPHA
+    );
 }
 
-void daPgBby_c::update_floor_and_walls(dBgCh_Actr *clsn) {
+void daPgBby_c::update_floor_and_walls(dBgCh_Actr* clsn)
+{
     Vector3 floorNormal;
     Vector3 wall_normal;
     if (is_flag_set(this, ACTOR_FLAG_CARRIED))
@@ -568,11 +598,13 @@ void daPgBby_c::update_floor_and_walls(dBgCh_Actr *clsn) {
     }
 }
 
-static inline int Abs(int v) {
+static inline int Abs(int v)
+{
     return v < 0 ? -v : v;
 }
 
-int daPgBby_c::guard_step_height() {
+int daPgBby_c::guard_step_height()
+{
     Vector3 v;
 
     if (m_with_mesh_clsn.is_on_ground()) {
@@ -598,12 +630,14 @@ int daPgBby_c::guard_step_height() {
 
 int daPgBby_c::check_carrier_contact()
 {
-    daPly_c *a;
+    daPly_c* a;
     int is_type;
     int flag;
-    if (m_cyl_clsn.other_owner == 0) return 0;
-    a = static_cast<daPly_c *>(dActor_c::find_with_id(m_cyl_clsn.other_owner));
-    if (a == 0 || (is_type = (a->actorID == ACTOR_PLAYER)) == 0) return 0;
+    if (m_cyl_clsn.other_owner == 0)
+        return 0;
+    a = static_cast<daPly_c*>(dActor_c::find_with_id(m_cyl_clsn.other_owner));
+    if (a == 0 || (is_type = (a->actorID == ACTOR_PLAYER)) == 0)
+        return 0;
     flag = ((m_flags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (flag) {
         m_carrier = a;
@@ -615,14 +649,16 @@ int daPgBby_c::check_carrier_contact()
     return 1;
 }
 
-void daPgBby_c::check_dive() {
-    daPly_c *player = closest_player();
+void daPgBby_c::check_dive()
+{
+    daPly_c* player = closest_player();
     if (player->is_diving())
         change_state(STATE_DIVE);
 }
 
-void daPgBby_c::check_near_mother() {
-    dActor_c *mother = m_mother;
+void daPgBby_c::check_near_mother()
+{
+    dActor_c* mother = m_mother;
     if (mother == 0)
         return;
     if (vec3_dist(&m_pos, &mother->m_pos) >= FX32_CONST(400))
@@ -630,14 +666,17 @@ void daPgBby_c::check_near_mother() {
     change_state(STATE_WALK_TO_MOTHER);
 }
 
-void daPgBby_c::check_respawn() {
+void daPgBby_c::check_respawn()
+{
     Vector3 out;
     Vector3 scaled_pos;
-    if (mStateId == STATE_WALK_TO_MOTHER) return;
+    if (mStateId == STATE_WALK_TO_MOTHER)
+        return;
     if ((unsigned)m_pos.y > (unsigned)(-FX32_CONST(6144))) {
         if (vec3_dist(&m_spawn_pos, &m_pos) < FX32_CONST(400))
             return;
-        if (dec_if_above0_short(&m_respawn_timer) != 0) return;
+        if (dec_if_above0_short(&m_respawn_timer) != 0)
+            return;
     }
     vec3_asr(&scaled_pos, &m_spawn_pos, PG_BBY_POS_SHIFT);
     if (g_clipper.transform_and_clip(g_view_mtx, scaled_pos, FX32_CONST(31.25), out) <= FX32_CONST(50000))
@@ -668,19 +707,19 @@ AnimFile g_penguin_baby_dive_animation_file(ASSET_PENGUIN_DIVE_BCA);
 AnimFile g_penguin_baby_slide_animation_file(ASSET_PENGUIN_SLIDER_BCA);
 AnimFile g_penguin_baby_stand_up_animation_file(ASSET_PENGUIN_STAND_UP_BCA);
 
-SharedFilePtr *const g_penguin_baby_animation_files[5] = {
-    &g_penguin_baby_wait_animation_file,    &g_penguin_baby_walk_animation_file,
-    &g_penguin_baby_dive_animation_file,    &g_penguin_baby_slide_animation_file,
+SharedFilePtr* const g_penguin_baby_animation_files[5] = {
+    &g_penguin_baby_wait_animation_file,     &g_penguin_baby_walk_animation_file,
+    &g_penguin_baby_dive_animation_file,     &g_penguin_baby_slide_animation_file,
     &g_penguin_baby_stand_up_animation_file,
 };
 
 daPgBby_c::State g_penguin_baby_states[6] = {
-    {&daPgBby_c::state_keep_distance_enter, &daPgBby_c::state_keep_distance_update},
-    {&daPgBby_c::state_dive_enter, &daPgBby_c::state_dive_update},
-    {&daPgBby_c::state_held_enter, &daPgBby_c::state_held_update},
-    {&daPgBby_c::state_walk_to_mother_enter, &daPgBby_c::state_walk_to_mother_update},
-    {&daPgBby_c::state_eaten_enter, &daPgBby_c::state_eaten_update},
-    {&daPgBby_c::state_spat_out_enter, &daPgBby_c::state_spat_out_update},
+    { &daPgBby_c::state_keep_distance_enter, &daPgBby_c::state_keep_distance_update },
+    { &daPgBby_c::state_dive_enter, &daPgBby_c::state_dive_update },
+    { &daPgBby_c::state_held_enter, &daPgBby_c::state_held_update },
+    { &daPgBby_c::state_walk_to_mother_enter, &daPgBby_c::state_walk_to_mother_update },
+    { &daPgBby_c::state_eaten_enter, &daPgBby_c::state_eaten_update },
+    { &daPgBby_c::state_spat_out_enter, &daPgBby_c::state_spat_out_update },
 };
 
 Vector3 g_penguin_baby_carry_offsets[4] = {

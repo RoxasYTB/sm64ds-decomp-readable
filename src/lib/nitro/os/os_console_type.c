@@ -8,11 +8,13 @@ int OSi_ConsoleTypeCache = (int)OSi_CONSOLE_NOT_DETECT;
 int OSi_GetDeviceType(void);
 int OSi_IsRunOnDebugger(void);
 
-int OS_IsRunOnEmulator(void) {
+int OS_IsRunOnEmulator(void)
+{
     return 0;
 }
 
-u32 OS_GetConsoleType(void) {
+u32 OS_GetConsoleType(void)
+{
     if (OSi_ConsoleTypeCache == (int)OSi_CONSOLE_NOT_DETECT) {
         int type = OSi_GetDeviceType();
 
@@ -25,12 +27,13 @@ u32 OS_GetConsoleType(void) {
         else
             type |= OS_CONSOLE_NITRO;
 
-        OSi_ConsoleTypeCache = type | *(u16 *)HW_MMEMCHECKER_SUB;
+        OSi_ConsoleTypeCache = type | *(u16*)HW_MMEMCHECKER_SUB;
     }
     return OSi_ConsoleTypeCache;
 }
 
-int OSi_GetDeviceType(void) {
+int OSi_GetDeviceType(void)
+{
     int result;
     int checked = 0;
     u16 lockId;
@@ -44,9 +47,9 @@ int OSi_GetDeviceType(void) {
         ret = -1;
         enabled = OS_DisableInterrupts();
 
-        if ((OS_ReadOwnerOfLockCartridge() & OS_MAINP_LOCKED_FLAG) != 0 ||
-            (ret = OS_TryLockCartridge(lockId)) == 0) {
-            if (((u32 *)HW_CTRDG_ROM)[0] == 'TNIN' && ((u32 *)HW_CTRDG_ROM)[1] == 'ODNE')
+        if ((OS_ReadOwnerOfLockCartridge() & OS_MAINP_LOCKED_FLAG) != 0
+            || (ret = OS_TryLockCartridge(lockId)) == 0) {
+            if (((u32*)HW_CTRDG_ROM)[0] == 'TNIN' && ((u32*)HW_CTRDG_ROM)[1] == 'ODNE')
                 result = OS_CONSOLE_DEV_CARTRIDGE;
             else
                 result = OS_CONSOLE_DEV_CARD;
@@ -63,11 +66,12 @@ int OSi_GetDeviceType(void) {
     return result;
 }
 
-int OSi_IsRunOnDebugger(void) {
+int OSi_IsRunOnDebugger(void)
+{
     u32 checkAddress;
-    if (*(volatile u16 *)HW_CHECK_DEBUGGER_SW == 0)
+    if (*(volatile u16*)HW_CHECK_DEBUGGER_SW == 0)
         checkAddress = HW_CHECK_DEBUGGER_BUF1;
     else
         checkAddress = HW_CHECK_DEBUGGER_BUF2;
-    return *(volatile u16 *)checkAddress == 1;
+    return *(volatile u16*)checkAddress == 1;
 }

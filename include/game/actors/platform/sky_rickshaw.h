@@ -5,7 +5,8 @@
 #include "game/actors/platform/rickshaw.h"
 
 struct daObjKm3_Kuruma_c : daObjKuruma_c {
-    virtual ~daObjKm3_Kuruma_c() {}
+    virtual ~daObjKm3_Kuruma_c()
+    { }
     s32 cleanup_resources();
     s32 init_resources();
 };

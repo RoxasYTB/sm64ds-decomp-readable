@@ -7,9 +7,9 @@
 #include "menu/util/tween.h"
 
 typedef struct Ov007PickerScene {
-    Ov007Picker *picker;
+    Ov007Picker* picker;
 
-    Ov007MenuState *states[4];
+    Ov007MenuState* states[4];
 
     int total_points;
 
@@ -29,7 +29,7 @@ typedef struct Ov007PickerScene {
 
     int replay_frames;
     s32 tween_out[2];
-    Ov007Tween *tweens[2];
+    Ov007Tween* tweens[2];
 } Ov007PickerScene;
 
 typedef char Ov007PickerSceneSizeMustBe0x4c[sizeof(Ov007PickerScene) == 0x4c ? 1 : -1];

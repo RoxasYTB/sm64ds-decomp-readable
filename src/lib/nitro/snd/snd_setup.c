@@ -4,7 +4,8 @@
 
 extern s32 sSndInitialized;
 
-void SND_Init(void) {
+void SND_Init(void)
+{
     if (sSndInitialized)
         return;
     sSndInitialized = 1;

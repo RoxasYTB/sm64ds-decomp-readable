@@ -41,9 +41,9 @@ typedef struct OSContext {
     CPContext cp_context;
 } OSContext;
 
-void OS_InitContext(OSContext *, u32, u32);
-int OS_SaveContext(OSContext *);
-void OS_LoadContext(OSContext *);
+void OS_InitContext(OSContext*, u32, u32);
+int OS_SaveContext(OSContext*);
+void OS_LoadContext(OSContext*);
 
 #ifdef __cplusplus
 }

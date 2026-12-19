@@ -25,7 +25,9 @@ CLPSBlock s_dosune_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 DsnBaseFileTable s_dosune_file_table = {
     &g_dosune_model_file,
@@ -36,13 +38,15 @@ DsnBaseFileTable s_dosune_file_table = {
     0xe6000,
 };
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
-daDsn_c *da_dsn_c_class_init() {
+daDsn_c* da_dsn_c_class_init()
+{
     return new daDsn_c();
 }
 
-int daDsn_c::init_resources() {
+int daDsn_c::init_resources()
+{
     m_file_table = &s_dosune_file_table;
     int result = Init();
     m_state = DSN_STATE_RISE;
@@ -51,62 +55,63 @@ int daDsn_c::init_resources() {
     return result;
 }
 
-int daDsn_c::Behavior() {
+int daDsn_c::Behavior()
+{
     if (m_state < DSN_STATE_SLAM) {
         if (m_triggered != 0)
             m_state = DSN_STATE_SLAM;
     }
     switch (m_state) {
-    case DSN_STATE_RISE: {
-        unsigned short frame = (unsigned short)(m_texture_sequence.curr_frame >> 12);
-        if (frame != 0) {
-            m_texture_sequence.curr_frame = (((unsigned)frame - 1) << 16) >> 4;
-            frame = (unsigned short)(m_texture_sequence.curr_frame >> 12);
-            if (frame == 0)
-                m_hold_timer = DSN_HOLD_RISE;
-        } else {
-            if (m_hold_timer != 0)
-                m_hold_timer--;
-            else
-                state_rise();
-        }
-        break;
-    }
-    case DSN_STATE_HOVER:
-        state_hover();
-        break;
-    case DSN_STATE_SLAM:
-        if (m_triggered != 0) {
-            m_texture_sequence.curr_frame = 0;
-            state_slam();
-        } else {
-            m_texture_sequence.Advance();
-            if (m_texture_sequence.Finished() != 0) {
+        case DSN_STATE_RISE: {
+            unsigned short frame = (unsigned short)(m_texture_sequence.curr_frame >> 12);
+            if (frame != 0) {
+                m_texture_sequence.curr_frame = (((unsigned)frame - 1) << 16) >> 4;
+                frame = (unsigned short)(m_texture_sequence.curr_frame >> 12);
+                if (frame == 0)
+                    m_hold_timer = DSN_HOLD_RISE;
+            } else {
                 if (m_hold_timer != 0)
                     m_hold_timer--;
                 else
-                    state_slam();
-            } else {
-                m_hold_timer = DSN_HOLD_SLAM;
+                    state_rise();
             }
+            break;
         }
-        break;
-    case DSN_STATE_REST:
-        state_rest();
-        if (m_state == DSN_STATE_RECOVER) {
+        case DSN_STATE_HOVER:
+            state_hover();
+            break;
+        case DSN_STATE_SLAM:
             if (m_triggered != 0) {
-                m_timer = DSN_TRIGGER_WAIT;
-                m_triggered = 0;
+                m_texture_sequence.curr_frame = 0;
+                state_slam();
+            } else {
+                m_texture_sequence.Advance();
+                if (m_texture_sequence.Finished() != 0) {
+                    if (m_hold_timer != 0)
+                        m_hold_timer--;
+                    else
+                        state_slam();
+                } else {
+                    m_hold_timer = DSN_HOLD_SLAM;
+                }
             }
-        }
-        break;
-    case DSN_STATE_RECOVER:
-        if (m_triggered != 0) {
-            m_triggered = 0;
-            m_timer = DSN_TRIGGER_WAIT;
-        }
-        state_recover();
-        break;
+            break;
+        case DSN_STATE_REST:
+            state_rest();
+            if (m_state == DSN_STATE_RECOVER) {
+                if (m_triggered != 0) {
+                    m_timer = DSN_TRIGGER_WAIT;
+                    m_triggered = 0;
+                }
+            }
+            break;
+        case DSN_STATE_RECOVER:
+            if (m_triggered != 0) {
+                m_triggered = 0;
+                m_timer = DSN_TRIGGER_WAIT;
+            }
+            state_recover();
+            break;
     }
     update_model_pos_and_rot_y();
     update_drop_shadow();
@@ -115,7 +120,8 @@ int daDsn_c::Behavior() {
     return 1;
 }
 
-void daDsn_c::on_hit_by_mega_char(daPly_c &player) {
+void daDsn_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     Vector3 poof_pos;
     poof_pos.x = m_pos.x;
@@ -132,7 +138,8 @@ void daDsn_c::on_hit_by_mega_char(daPly_c &player) {
     play_bank3_sound_at_position(NCS_SE_SCT_HIT_LARGE, &m_cam_space_pos);
 }
 
-int daDsn_c::on_aimed_at_with_egg() {
+int daDsn_c::on_aimed_at_with_egg()
+{
     return FX32_CONST(206);
 }
 

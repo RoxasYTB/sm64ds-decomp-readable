@@ -20,19 +20,20 @@ struct daObjMaruta_c : dBgActor_c {
     u8 m_hit_by_player;
     u8 pad_343;
 
-    virtual ~daObjMaruta_c() {}
+    virtual ~daObjMaruta_c()
+    { }
 
-    void on_hit_by_mega_char(daPly_c &player);
+    void on_hit_by_mega_char(daPly_c& player);
 
     s32 Render();
 
     void update_model_transform();
 
-    void handle_player_contact(dActor_c *);
-    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    int cleanup_resources_from(ResourceDescriptor *arg);
-    int update_rolling(const int *max_dist);
-    int init_resources_from(ResourceDescriptor *arg);
+    void handle_player_contact(dActor_c*);
+    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    int cleanup_resources_from(ResourceDescriptor* arg);
+    int update_rolling(const int* max_dist);
+    int init_resources_from(ResourceDescriptor* arg);
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;

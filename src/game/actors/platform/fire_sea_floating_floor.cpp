@@ -17,27 +17,25 @@ daObjUkiyuka_c::Resources s_km2_ukishima_resources = {
     &s_obj_km2_ukishima_clps,
 };
 
-enum { BOB_AMPLITUDE = 0xf50 };
+enum {
+    BOB_AMPLITUDE = 0xf50
+};
 
-daObjKm2_Ukishima_c *da_obj_km2_ukishima_c_class_init() {
+daObjKm2_Ukishima_c* da_obj_km2_ukishima_c_class_init()
+{
     return new daObjKm2_Ukishima_c();
 }
 
-extern "C" SpawnInfo<daObjKm2_Ukishima_c> g_profile_km2_ukishima = {
-    da_obj_km2_ukishima_c_class_init,
-    0x0091,
-    0x00d8,
-    2,
-    0x00060000,
-    0x01000000,
-    0x02000000,
-    0};
+extern "C" SpawnInfo<daObjKm2_Ukishima_c> g_profile_km2_ukishima
+        = { da_obj_km2_ukishima_c_class_init, 0x0091, 0x00d8, 2, 0x00060000, 0x01000000, 0x02000000, 0 };
 
-s32 daObjKm2_Ukishima_c::init_resources() {
+s32 daObjKm2_Ukishima_c::init_resources()
+{
     return init_resources_from(&s_km2_ukishima_resources, BOB_AMPLITUDE);
 }
 
-s32 daObjKm2_Ukishima_c::cleanup_resources() {
+s32 daObjKm2_Ukishima_c::cleanup_resources()
+{
     return cleanup_resources_from(&s_km2_ukishima_resources);
 }
 

@@ -1,4 +1,7 @@
-enum DAObjWcObj01AssetId { ASSET_WC_OBJ01_BMD = 0x06cc, ASSET_WC_OBJ01_KCL = 0x06cd };
+enum DAObjWcObj01AssetId {
+    ASSET_WC_OBJ01_BMD = 0x06cc,
+    ASSET_WC_OBJ01_KCL = 0x06cd
+};
 
 #include "game/actors/platform/wet_dry_square_raft.h"
 #include "engine/collision/terrain_query_ray.h"
@@ -16,20 +19,23 @@ DaObjFloatBoardCResources s_wc_obj01_resources = {
     &s_obj_wc_obj01_clps,
 };
 
-daObjWcObj01_c *da_obj_wc_obj01_c_class_init();
+daObjWcObj01_c* da_obj_wc_obj01_c_class_init();
 
 extern "C" SpawnInfo<daObjWcObj01_c> g_profile_wc_obj01 = {
-    da_obj_wc_obj01_c_class_init, 95, 271, 0x00000002, 0x00060000, 0x00300000, 0x02000000, 0x00000000};
+    da_obj_wc_obj01_c_class_init, 95, 271, 0x00000002, 0x00060000, 0x00300000, 0x02000000, 0x00000000
+};
 
 enum {
     RAY_START_ABOVE = 0x14000
 };
 
-daObjWcObj01_c *da_obj_wc_obj01_c_class_init() {
+daObjWcObj01_c* da_obj_wc_obj01_c_class_init()
+{
     return new daObjWcObj01_c();
 }
 
-int daObjWcObj01_c::init_resources() {
+int daObjWcObj01_c::init_resources()
+{
     Vector3 start, end;
     int water_y;
     int x, y, z;

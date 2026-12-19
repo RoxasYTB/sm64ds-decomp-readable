@@ -11,7 +11,7 @@ struct dMap_c : dBase_c {
     s32 m_bg_matrix_d;
     s32 m_map_center_x;
     s32 m_map_center_y;
-    u8  pad_068[0x8];
+    u8 pad_068[0x8];
     s32 m_player_icon_x[4];
     s32 m_player_icon_y[4];
 
@@ -23,12 +23,12 @@ struct dMap_c : dBase_c {
     s32 m_star_icon_y[12];
     s32 m_cap_icon_x[9];
     s32 m_cap_icon_y[9];
-    u8  pad_148[0x30];
+    u8 pad_148[0x30];
     s32 m_star_key_icon_x;
     s32 m_star_key_icon_y;
     s32 m_spike_bomb_icon_x[8];
     s32 m_spike_bomb_icon_y[8];
-    u8  pad_1c0[0x14];
+    u8 pad_1c0[0x14];
     s32 m_scale;
     s32 m_map_width;
     s32 m_map_center_offset;
@@ -52,11 +52,11 @@ struct dMap_c : dBase_c {
 
     u8 m_star_icon_anim_frame[12];
     s8 m_cap_map_i_ds[9];
-    u8  pad_243[0x5];
+    u8 pad_243[0x5];
     s8 m_star_key_map_id;
     s8 m_spike_bomb_map_i_ds[8];
     u8 m_arrow_type;
-    u8  pad_252[0x2];
+    u8 pad_252[0x2];
     u8 m_touch_circle_timer;
     u8 m_in_intro_cutscene;
 
@@ -65,10 +65,10 @@ struct dMap_c : dBase_c {
     virtual ~dMap_c();
 
     int Behavior();
-    static void fix_thi_painting_room_pos(Vector3 & v_);
+    static void fix_thi_painting_room_pos(Vector3& v_);
     static void update_level_specific();
-    static void get_pos_on_minimap(Vector3 *, Vector3 *, fx32, short, Vector3 *);
-    static void get_pos_from_minimap_pos(Vector3 &, Vector3 &, fx32, short, Vector3 &);
+    static void get_pos_on_minimap(Vector3*, Vector3*, fx32, short, Vector3*);
+    static void get_pos_from_minimap_pos(Vector3&, Vector3&, fx32, short, Vector3&);
     int init_resources();
     int Render();
     s32 cleanup_resources();

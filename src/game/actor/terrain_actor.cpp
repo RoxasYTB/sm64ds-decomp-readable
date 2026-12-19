@@ -11,12 +11,13 @@
 #include "nitro/fx/fx_trigonometry.h"
 
 extern "C" {
-int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr *clsn);
-void *d_bg_ch_actr_get_under_result(void *clsn);
-void mark_hit_level_object(daPly_c *player);
+int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr* clsn);
+void* d_bg_ch_actr_get_under_result(void* clsn);
+void mark_hit_level_object(daPly_c* player);
 }
 
-static inline int is_actor_id(const dActor_c *actor, int id) {
+static inline int is_actor_id(const dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
@@ -35,12 +36,13 @@ static inline int is_actor_id(const dActor_c *actor, int id) {
 #define ACTOR_FLAG_OFF_SCREEN 0x8
 #define BG_MEGA_KNOCKBACK_FRAMES 30
 
-int BgChEvt::notify_floor_ground_pounded(dActor_c *other) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
+int BgChEvt::notify_floor_ground_pounded(dActor_c* other)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
     if (clsn->is_on_ground()) {
-        dBgPi *hit = clsn->get_floor_result();
+        dBgPi* hit = clsn->get_floor_result();
         if (hit->get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
                 owner->on_ground_pounded(*other);
                 return 1;
@@ -50,12 +52,13 @@ int BgChEvt::notify_floor_ground_pounded(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::notify_wall_attacked1(dActor_c *other) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
+int BgChEvt::notify_wall_attacked1(dActor_c* other)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
     if (clsn->is_on_wall()) {
-        dBgPi *hit = clsn->get_wall_result();
+        dBgPi* hit = clsn->get_wall_result();
         if (hit->get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
                 owner->on_attacked1(*other);
                 return 1;
@@ -65,12 +68,13 @@ int BgChEvt::notify_wall_attacked1(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::notify_front_attacked2(dActor_c *mover) {
+int BgChEvt::notify_front_attacked2(dActor_c* mover)
+{
     Vector3 start, end;
 
     dBgCh_Lin line;
 
-    Vector3 *pos = &mover->m_pos;
+    Vector3* pos = &mover->m_pos;
     int x = pos->x;
     start.x = x;
     int y = pos->y;
@@ -91,10 +95,10 @@ int BgChEvt::notify_front_attacked2(dActor_c *mover) {
     line.set_obj_and_line(start, end, mover);
     if (line.detect_clsn()) {
         if (is_actor_id(mover, BG_ACTOR_ID_PLAYER))
-            ((daPly_c *)mover)->mark_hit_level_object();
+            ((daPly_c*)mover)->mark_hit_level_object();
         dBgPi hit(line);
         if (hit.get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit.get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit.get_clsn_id());
             if (owner) {
                 owner->on_attacked2(*mover);
                 return 1;
@@ -104,12 +108,13 @@ int BgChEvt::notify_front_attacked2(dActor_c *mover) {
     return 0;
 }
 
-int BgChEvt::notify_front_kicked(dActor_c *mover) {
+int BgChEvt::notify_front_kicked(dActor_c* mover)
+{
     Vector3 start, end;
 
     dBgCh_Lin line;
 
-    Vector3 *pos = &mover->m_pos;
+    Vector3* pos = &mover->m_pos;
     int x = pos->x;
     start.x = x;
     int y = pos->y;
@@ -132,11 +137,11 @@ int BgChEvt::notify_front_kicked(dActor_c *mover) {
 
     if (line.detect_clsn()) {
         if (is_actor_id(mover, BG_ACTOR_ID_PLAYER))
-            ((daPly_c *)mover)->mark_hit_level_object();
+            ((daPly_c*)mover)->mark_hit_level_object();
 
         dBgPi hit(line);
         if (hit.get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit.get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit.get_clsn_id());
             if (owner) {
                 owner->on_kicked(*mover);
                 return 1;
@@ -147,12 +152,13 @@ int BgChEvt::notify_front_kicked(dActor_c *mover) {
     return 0;
 }
 
-int BgChEvt::notify_wall_pushed(dActor_c *other) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
+int BgChEvt::notify_wall_pushed(dActor_c* other)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
     if (clsn->is_on_wall()) {
-        dBgPi *hit = clsn->get_wall_result();
+        dBgPi* hit = clsn->get_wall_result();
         if (hit->get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
                 owner->on_pushed(*other);
                 return 1;
@@ -162,12 +168,13 @@ int BgChEvt::notify_wall_pushed(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::notify_wall_hit_by_cannon_blasted_char(dActor_c *other) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
+int BgChEvt::notify_wall_hit_by_cannon_blasted_char(dActor_c* other)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
     if (clsn->is_on_wall()) {
-        dBgPi *hit = clsn->get_wall_result();
+        dBgPi* hit = clsn->get_wall_result();
         if (hit->get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
                 owner->on_hit_by_cannon_blasted_char(*other);
                 return 1;
@@ -177,10 +184,11 @@ int BgChEvt::notify_wall_hit_by_cannon_blasted_char(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::notify_hit_by_mega_char(daPly_c *player) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    dBgPi *hit;
-    dActor_c *owner;
+int BgChEvt::notify_hit_by_mega_char(daPly_c* player)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
+    dBgPi* hit;
+    dActor_c* owner;
     if (clsn->is_on_wall() || clsn->is_on_ground() || d_bg_ch_actr_is_on_ceiling(clsn)) {
         hit = clsn->get_sphere_result();
         if (hit->get_clsn_id() != -1) {
@@ -194,12 +202,13 @@ int BgChEvt::notify_hit_by_mega_char(daPly_c *player) {
     return 0;
 }
 
-int BgChEvt::notify_ceiling_hit_from_underneath(dActor_c *other) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
+int BgChEvt::notify_ceiling_hit_from_underneath(dActor_c* other)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
     if (d_bg_ch_actr_is_on_ceiling(clsn)) {
-        dBgPi *hit = clsn->get_sphere_result();
+        dBgPi* hit = clsn->get_sphere_result();
         if (hit->get_clsn_id() != -1) {
-            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
+            dActor_c* owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
                 owner->on_hit_from_underneath(*other);
                 return 1;
@@ -209,44 +218,45 @@ int BgChEvt::notify_ceiling_hit_from_underneath(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::check_hazard_surfaces(dActor_c *player) {
-    dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    dActor_c *owner;
+int BgChEvt::check_hazard_surfaces(dActor_c* player)
+{
+    dBgCh_Actr* clsn = (dBgCh_Actr*)this;
+    dActor_c* owner;
 
     if (!is_actor_id(player, BG_ACTOR_ID_PLAYER))
         return 0;
 
     if (d_bg_ch_actr_is_on_ceiling(clsn)) {
-        dBgPi hit(*(const dBgPi *)d_bg_ch_actr_get_under_result(clsn));
+        dBgPi hit(*(const dBgPi*)d_bg_ch_actr_get_under_result(clsn));
         if (hit.get_clsn_id() != -1) {
             owner = dActor_c::find_with_id(hit.get_clsn_id());
             if (owner != 0 && is_actor_id(owner, BG_ACTOR_ID_KI_HASIRA)) {
                 Vector3 hurt_from;
                 {
-                    Vector3 *from = &player->m_pos;
+                    Vector3* from = &player->m_pos;
                     hurt_from.x = from->x;
                     hurt_from.y = from->y;
                     hurt_from.z = from->z;
                 }
-                ((daPly_c *)player)->Hurt(hurt_from, 3, FX32_CONST(12), 1, 0, 1);
+                ((daPly_c*)player)->Hurt(hurt_from, 3, FX32_CONST(12), 1, 0, 1);
                 return 1;
             }
         }
     }
 
     if (clsn->is_on_wall()) {
-        dBgPi *wall_hit = clsn->get_wall_result();
+        dBgPi* wall_hit = clsn->get_wall_result();
         if (wall_hit->get_clsn_id() != -1) {
             owner = dActor_c::find_with_id(wall_hit->get_clsn_id());
             if (owner != 0 && is_actor_id(owner, BG_ACTOR_ID_SLIDE_BOX)) {
                 Vector3 hurt_from2;
                 {
-                    Vector3 *from = &owner->m_pos;
+                    Vector3* from = &owner->m_pos;
                     hurt_from2.x = from->x;
                     hurt_from2.y = from->y;
                     hurt_from2.z = from->z;
                 }
-                if (((daPly_c *)player)->Hurt(hurt_from2, 1, FX32_CONST(12), 1, 0, 1) != 0)
+                if (((daPly_c*)player)->Hurt(hurt_from2, 1, FX32_CONST(12), 1, 0, 1) != 0)
                     Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, owner->m_cam_space_pos);
                 return 1;
             }
@@ -256,10 +266,10 @@ int BgChEvt::check_hazard_surfaces(dActor_c *player) {
 }
 
 dBgActor_c::dBgActor_c()
-{
-}
+{ }
 
-int dBgActor_c::is_clsn_in_range_on_screen(fx32 radius, fx32 y_offset) {
+int dBgActor_c::is_clsn_in_range_on_screen(fx32 radius, fx32 y_offset)
+{
     int off_screen = (m_flags & ACTOR_FLAG_OFF_SCREEN) != 0;
     if (off_screen) {
         if (m_mesh_collider.is_enabled())
@@ -278,7 +288,7 @@ int dBgActor_c::is_clsn_in_range_on_screen(fx32 radius, fx32 y_offset) {
             center.y += m_clip_offset_y;
         else
             center.y += y_offset;
-        daPly_c *player = closest_player();
+        daPly_c* player = closest_player();
         int dist = vec3_dist(&center, &player->m_pos);
         if (dist > radius) {
             if (m_mesh_collider.is_enabled())
@@ -291,7 +301,8 @@ int dBgActor_c::is_clsn_in_range_on_screen(fx32 radius, fx32 y_offset) {
     return 1;
 }
 
-int dBgActor_c::is_clsn_in_range(fx32 radius, fx32 y_offset) {
+int dBgActor_c::is_clsn_in_range(fx32 radius, fx32 y_offset)
+{
     Vector3 center;
     center.x = m_pos.x;
     center.y = m_pos.y;
@@ -302,7 +313,7 @@ int dBgActor_c::is_clsn_in_range(fx32 radius, fx32 y_offset) {
         center.y += m_clip_offset_y;
     else
         center.y += y_offset;
-    daPly_c *player = closest_player();
+    daPly_c* player = closest_player();
     int dist = vec3_dist(&center, &player->m_pos);
     if (dist > radius) {
         if (m_mesh_collider.is_enabled())
@@ -331,7 +342,8 @@ void dBgActor_c::update_clsn_pos_and_rot()
     m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-int dBgActor_c::update_kill_by_mega_char(s16 ang_step_x, s16 ang_step_y, s16 ang_step_z, fx32 pivot_y) {
+int dBgActor_c::update_kill_by_mega_char(s16 ang_step_x, s16 ang_step_y, s16 ang_step_z, fx32 pivot_y)
+{
     Vector3 probe;
     Vector3 ray_end;
     Vector3 sum;
@@ -364,7 +376,8 @@ int dBgActor_c::update_kill_by_mega_char(s16 ang_step_x, s16 ang_step_y, s16 ang
     return 1;
 }
 
-void dBgActor_c::update_model_matrix_about_pivot(int pivot_y) {
+void dBgActor_c::update_model_matrix_about_pivot(int pivot_y)
+{
     Vector3 model_pos;
     vec3_asr(&model_pos, &m_pos, MODEL_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, model_pos.x, model_pos.y, model_pos.z);
@@ -393,7 +406,8 @@ void dBgActor_c::kill()
     mark_for_destruction();
 }
 
-void dBgActor_c::kill_by_mega_char(daPly_c &player) {
+void dBgActor_c::kill_by_mega_char(daPly_c& player)
+{
     Vector3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;

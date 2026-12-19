@@ -5,7 +5,8 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu.h"
 
-void work_create_palettes(void) {
+void work_create_palettes(void)
+{
     int i;
 
     g_menu_work->model = 0;
@@ -17,7 +18,7 @@ void work_create_palettes(void) {
         g_menu_work->strokeStage[i] = 0;
     }
 
-    g_menu_work->palette_state = (Ov007MenuState *)Ov007MenuState::create(0);
+    g_menu_work->palette_state = (Ov007MenuState*)Ov007MenuState::create(0);
 
     for (i = 0; i < MENU_PALETTE_BUF_COUNT; i++) {
         g_menu_work->palette_bufs[i] = Ov007PaletteBuf::create(0);

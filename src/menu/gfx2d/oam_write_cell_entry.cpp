@@ -1,15 +1,29 @@
 #include "nitro/gx/gx_shared.h"
 #include "menu/gfx2d/sprite_bank.h"
 #include "menu/gfx2d/gfx2d.h"
-enum { FLIP_HORIZONTAL = 0x10000000, FLIP_VERTICAL = 0x20000000, FLIP_BOTH = 0x30000000 };
-static inline int has_oam_flip(int mode, int axis) {
+enum {
+    FLIP_HORIZONTAL = 0x10000000,
+    FLIP_VERTICAL = 0x20000000,
+    FLIP_BOTH = 0x30000000
+};
+static inline int has_oam_flip(int mode, int axis)
+{
     int singleAxis = mode == axis ? 1 : 0;
     int both_axes = mode == FLIP_BOTH ? 1 : 0;
     return singleAxis | both_axes;
 }
 
-void oam_write_cell_entry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
-                         unsigned char prio, int flip, int mosaic, int affine_idx) {
+void oam_write_cell_entry(
+        GXOamAttr* dst,
+        const Ov007CellEntry* src,
+        int xoff,
+        int yoff,
+        unsigned char prio,
+        int flip,
+        int mosaic,
+        int affine_idx
+)
+{
     unsigned short attr0;
     unsigned short attr1;
     unsigned short attr2;
@@ -48,11 +62,13 @@ void oam_write_cell_entry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, i
     dst->attr2 = attr2;
 
     if (affine_idx >= 0) {
-        dst->attr01 = (dst->attr01 & OAM_KEEP_ALL_BUT_AFFINE) | OAM_ATTR0_AFFINE | (affine_idx << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01);
+        dst->attr01 = (dst->attr01 & OAM_KEEP_ALL_BUT_AFFINE) | OAM_ATTR0_AFFINE
+                | (affine_idx << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01);
     }
     sy = y + yoff;
     sx = x + xoff;
-    dst->attr01 = (dst->attr01 & OAM_KEEP_ALL_BUT_POSITION) | (sy & OAM_Y_MASK) | ((sx & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01);
+    dst->attr01 = (dst->attr01 & OAM_KEEP_ALL_BUT_POSITION) | (sy & OAM_Y_MASK)
+            | ((sx & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01);
     dst->attr2 = (dst->attr2 & ~OAM_ATTR2_PRIORITY_MASK) | (prio << OAM_ATTR2_PRIORITY_SHIFT);
     if (mosaic) {
         dst->attr01 |= OAM_ATTR0_MOSAIC;

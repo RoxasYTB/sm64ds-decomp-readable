@@ -12,8 +12,8 @@
 #define OSi_TICK_TIMERCONTROL 0xc1
 
 typedef struct OSiAlarmQueue {
-    OSAlarm *head;
-    OSAlarm *tail;
+    OSAlarm* head;
+    OSAlarm* tail;
 } OSiAlarmQueue;
 
 extern void OSi_SetTimerReserved(int timerNum);
@@ -21,11 +21,12 @@ extern void OSi_SetTimerReserved(int timerNum);
 u16 OSi_UseAlarm;
 OSiAlarmQueue OSi_AlarmQueue;
 
-void OSi_AlarmHandler(void *arg);
-void OSi_InsertAlarm(OSAlarm *alarm, u64 fire);
+void OSi_AlarmHandler(void* arg);
+void OSi_InsertAlarm(OSAlarm* alarm, u64 fire);
 void OSi_ArrangeTimer(void);
 
-void OSi_SetTimer(OSAlarm *alarm) {
+void OSi_SetTimer(OSAlarm* alarm)
+{
     long long tick;
     long long delta;
     u16 timerCount;
@@ -36,7 +37,7 @@ void OSi_SetTimer(OSAlarm *alarm) {
     if (delta < 0)
         timerCount = OS_ALARM_TIMER_OVERDUE;
     else if (delta < OS_ALARM_TIMER_RANGE)
-        timerCount = (u16)~(u32)delta;
+        timerCount = (u16) ~(u32)delta;
     else
         timerCount = 0;
     REG_TM1CNT_L = timerCount;
@@ -44,7 +45,8 @@ void OSi_SetTimer(OSAlarm *alarm) {
     OS_EnableIrqMask(OS_IE_TIMER1);
 }
 
-void OS_InitAlarm(void) {
+void OS_InitAlarm(void)
+{
     if (OSi_UseAlarm != 0)
         return;
     OSi_UseAlarm = 1;
@@ -54,17 +56,20 @@ void OS_InitAlarm(void) {
     OS_DisableIrqMask(OS_IE_TIMER1);
 }
 
-int OS_IsAlarmAvailable(void) {
+int OS_IsAlarmAvailable(void)
+{
     return OSi_UseAlarm;
 }
 
-void OS_CreateAlarm(OSAlarm *alarm) {
+void OS_CreateAlarm(OSAlarm* alarm)
+{
     alarm->handler = 0;
     alarm->tag = 0;
 }
 
-void OSi_InsertAlarm(OSAlarm *alarm, u64 fire) {
-    OSAlarm *next;
+void OSi_InsertAlarm(OSAlarm* alarm, u64 fire)
+{
+    OSAlarm* next;
 
     if (alarm->period != 0) {
         u64 tick = OS_GetTick();
@@ -95,7 +100,7 @@ void OSi_InsertAlarm(OSAlarm *alarm, u64 fire) {
 
     alarm->next = 0;
     {
-        OSAlarm *prev = OSi_AlarmQueue.tail;
+        OSAlarm* prev = OSi_AlarmQueue.tail;
         OSi_AlarmQueue.tail = alarm;
         alarm->prev = prev;
         if (prev) {
@@ -108,7 +113,8 @@ void OSi_InsertAlarm(OSAlarm *alarm, u64 fire) {
     OSi_SetTimer(alarm);
 }
 
-void OS_SetAlarm(OSAlarm *alarm, long long tick, OSAlarmHandler handler, void *arg) {
+void OS_SetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler, void* arg)
+{
     OSIntrMode saved;
     if (alarm == 0 || alarm->handler != 0)
         OS_Terminate();
@@ -120,9 +126,10 @@ void OS_SetAlarm(OSAlarm *alarm, long long tick, OSAlarmHandler handler, void *a
     OS_RestoreInterrupts(saved);
 }
 
-void OS_CancelAlarm(OSAlarm *alarm) {
+void OS_CancelAlarm(OSAlarm* alarm)
+{
     OSIntrMode saved = OS_DisableInterrupts();
-    OSAlarm *next;
+    OSAlarm* next;
     if (alarm->handler == 0) {
         OS_RestoreInterrupts(saved);
         return;
@@ -151,10 +158,11 @@ asm void OSi_AlarmHandler(void *arg) {
     bx lr
 }
 
-void OSi_ArrangeTimer(void) {
-    OSAlarm *alarm;
+void OSi_ArrangeTimer(void)
+{
+    OSAlarm* alarm;
     OSAlarmHandler handler;
-    OSAlarm *next;
+    OSAlarm* next;
     u64 tick;
     REG_TM1CNT_H = 0;
     OS_DisableIrqMask(OS_IE_TIMER1);

@@ -4,7 +4,8 @@
 
 #define TITLE_GROWTH_EASE_FRAMES 60
 
-int title_get_growth_ease(int frame, int *out) {
+int title_get_growth_ease(int frame, int* out)
+{
     if (frame >= 0 && frame <= TITLE_GROWTH_EASE_FRAMES) {
         int progress;
         progress = progress_ratio(frame, TITLE_GROWTH_EASE_FRAMES);

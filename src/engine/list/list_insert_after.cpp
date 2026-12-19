@@ -1,7 +1,8 @@
 #include "engine/list/linked_list.h"
 
-int linked_list_insert_after(LinkedList *l, LinkedListNode *p, LinkedListNode *n) {
-    LinkedListNode *t;
+int linked_list_insert_after(LinkedList* l, LinkedListNode* p, LinkedListNode* n)
+{
+    LinkedListNode* t;
     if (n == 0)
         return linked_list_push_front(l, p);
     if (p != 0) {

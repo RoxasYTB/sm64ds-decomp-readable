@@ -9,7 +9,8 @@ struct daDonketu_c : daOts_c {
 
     s32 m_big_bully_id;
 
-    virtual ~daDonketu_c() {}
+    virtual ~daDonketu_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

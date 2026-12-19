@@ -1,4 +1,7 @@
-enum DaHuwaCAssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_BCA = 0x032e };
+enum DaHuwaCAssetId {
+    ASSET_HUWAHUWA_MODEL_BMD = 0x032d,
+    ASSET_HUWAHUWA_MOVE_BCA = 0x032e
+};
 
 #pragma defer_codegen off
 
@@ -40,21 +43,26 @@ enum {
     RECOIL_FRAMES = 20
 };
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == kPlayerActorId;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & FLAG_YOSHI_MOUTH) != 0;
 }
 
-daHuwa_c::~daHuwa_c() {}
+daHuwa_c::~daHuwa_c()
+{ }
 
-s32 daHuwa_c::on_aimed_at_with_egg() {
+s32 daHuwa_c::on_aimed_at_with_egg()
+{
     return FX32_CONST(60);
 }
 
-void daHuwa_c::kill_with_coins() {
+void daHuwa_c::kill_with_coins()
+{
     Vector3 dust;
     Vector3 dust_copy;
     Vector3 coins;
@@ -86,11 +94,12 @@ void daHuwa_c::kill_with_coins() {
     kill_and_track_in_death_table();
 }
 
-void daHuwa_c::handle_cylinder_hit() {
-    dActor_c *other;
+void daHuwa_c::handle_cylinder_hit()
+{
+    dActor_c* other;
     unsigned int id;
     int flags;
-    daPly_c *player;
+    daPly_c* player;
     Vector316 knock;
     Vector3 pos;
 
@@ -108,7 +117,7 @@ void daHuwa_c::handle_cylinder_hit() {
         knock.y = 0;
         knock.z = 0;
         height = on_aimed_at_with_egg();
-        kill_by_invincible_char(knock, *(daPly_c *)other, height);
+        kill_by_invincible_char(knock, *(daPly_c*)other, height);
         return;
     }
 
@@ -120,7 +129,7 @@ void daHuwa_c::handle_cylinder_hit() {
     if (!is_player_actor(other))
         return;
 
-    player = (daPly_c *)other;
+    player = (daPly_c*)other;
     if (player->m_is_metal != 0 || player->is_on_shell() != 0 || (md_cc_ac_c.hit_flags & kHitFire) != 0) {
         kill_with_coins();
         return;
@@ -160,7 +169,8 @@ void daHuwa_c::handle_cylinder_hit() {
     player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
 }
 
-void daHuwa_c::update_model_transform() {
+void daHuwa_c::update_model_transform()
+{
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;
@@ -168,26 +178,33 @@ void daHuwa_c::update_model_transform() {
     if (is_in_yoshi_mouth(this))
         return;
     if (m_with_mesh_clsn.is_on_ground() != 0) {
-        drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, FX32_CONST(80), FX32_CONST(30), HUWA_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_model, m_anm_model.mat4x3, FX32_CONST(80), FX32_CONST(30), HUWA_SHADOW_ALPHA
+        );
     } else {
-        drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, FX32_CONST(80), FX32_CONST(150), HUWA_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_model, m_anm_model.mat4x3, FX32_CONST(80), FX32_CONST(150), HUWA_SHADOW_ALPHA
+        );
     }
 }
 
-int daHuwa_c::cleanup_resources() {
+int daHuwa_c::cleanup_resources()
+{
     g_huwahuwa_model_model_file.Release();
     g_huwahuwa_move_animation_file.Release();
     return 1;
 }
 
-int daHuwa_c::Render() {
+int daHuwa_c::Render()
+{
     if (is_in_yoshi_mouth(this))
         return 1;
     m_anm_model.Render(0);
     return 1;
 }
 
-int daHuwa_c::Behavior() {
+int daHuwa_c::Behavior()
+{
     int killed = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, HUWA_KILL_MODE);
     if (killed != 0) {
         if (killed == HUWA_KILL_WITH_COINS)
@@ -209,32 +226,32 @@ int daHuwa_c::Behavior() {
     handle_cylinder_hit();
 
     switch (m_state) {
-    case kStateChase: {
-        daPly_c *player;
-        approach_linear(m_horz_speed, FX32_CONST(4), FX32_ONE);
-        player = closest_player();
-        if (player != 0) {
-            Vector3 *src = &player->m_pos;
-            Vector3 player_pos;
-            player_pos.x = src->x;
-            player_pos.y = src->y;
-            player_pos.z = src->z;
-            if (vec3_horz_dist(&m_home_pos, &player_pos) > FX32_CONST(1000))
+        case kStateChase: {
+            daPly_c* player;
+            approach_linear(m_horz_speed, FX32_CONST(4), FX32_ONE);
+            player = closest_player();
+            if (player != 0) {
+                Vector3* src = &player->m_pos;
+                Vector3 player_pos;
+                player_pos.x = src->x;
+                player_pos.y = src->y;
+                player_pos.z = src->z;
+                if (vec3_horz_dist(&m_home_pos, &player_pos) > FX32_CONST(1000))
+                    m_target_ang_y = vec3_horz_angle(&m_pos, &m_home_pos);
+                else if (vec3_horz_dist(&m_pos, &player_pos) > FX32_CONST(300))
+                    m_target_ang_y = vec3_horz_angle(&m_pos, &player_pos);
+            } else {
                 m_target_ang_y = vec3_horz_angle(&m_pos, &m_home_pos);
-            else if (vec3_horz_dist(&m_pos, &player_pos) > FX32_CONST(300))
-                m_target_ang_y = vec3_horz_angle(&m_pos, &player_pos);
-        } else {
-            m_target_ang_y = vec3_horz_angle(&m_pos, &m_home_pos);
+            }
+            approach_linear(m_angle.y, m_target_ang_y, HUWA_TURN_STEP);
+            m_prev_angle.y = m_angle.y;
+            break;
         }
-        approach_linear(m_angle.y, m_target_ang_y, HUWA_TURN_STEP);
-        m_prev_angle.y = m_angle.y;
-        break;
-    }
-    case kStateRecoil:
-        m_state_timer += 1;
-        if (m_state_timer >= RECOIL_FRAMES)
-            m_state = kStateChase;
-        break;
+        case kStateRecoil:
+            m_state_timer += 1;
+            if (m_state_timer >= RECOIL_FRAMES)
+                m_state = kStateChase;
+            break;
     }
 
     m_anm_model.Advance();
@@ -252,11 +269,12 @@ int daHuwa_c::Behavior() {
     return 1;
 }
 
-int daHuwa_c::init_resources() {
-    BMDFile *model_file = dExtSimpleModel_c::load_file(g_huwahuwa_model_model_file);
+int daHuwa_c::init_resources()
+{
+    BMDFile* model_file = dExtSimpleModel_c::load_file(g_huwahuwa_model_model_file);
     m_anm_model.dExtModel_c::set_file(model_file, 1, -1);
     dExtFrameCtrl_c::load_file(g_huwahuwa_move_animation_file);
-    m_anm_model.set_anim((BCAFile *)g_huwahuwa_move_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_huwahuwa_move_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
     md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_ENEMY, HUWA_HIT_FLAGS);
@@ -271,7 +289,8 @@ int daHuwa_c::init_resources() {
     return 1;
 }
 
-void daHuwa_c::on_turn_into_egg(daPly_c &player) {
+void daHuwa_c::on_turn_into_egg(daPly_c& player)
+{
     if (!player.is_collecting_cap())
         player.register_egg_coin_count(HUWA_COIN_COUNT, 0, 0);
     else
@@ -279,11 +298,13 @@ void daHuwa_c::on_turn_into_egg(daPly_c &player) {
     kill_and_track_in_death_table();
 }
 
-s32 daHuwa_c::on_yoshi_try_eat() {
+s32 daHuwa_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_HOLD;
 }
 
-daHuwa_c *da_huwa_c_class_init() {
+daHuwa_c* da_huwa_c_class_init()
+{
     return new daHuwa_c();
 }
 

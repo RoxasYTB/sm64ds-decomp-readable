@@ -29,7 +29,7 @@ struct MascotWalker {
 
     dExtBlendAnmModel_c m_model;
     dExtShadowModel_c m_shadow;
-    WalkPath *m_path;
+    WalkPath* m_path;
     void (MascotWalker::*m_state)();
 
     Vector3 m_scale;

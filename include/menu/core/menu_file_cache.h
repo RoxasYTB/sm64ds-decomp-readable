@@ -10,7 +10,7 @@ extern "C" {
 
 extern const u16 g_file_cache_file_ids[FILE_CACHE_SLOT_COUNT];
 
-void *file_cache_get(int idx);
+void* file_cache_get(int idx);
 void file_cache_release(int idx);
 
 #ifdef __cplusplus

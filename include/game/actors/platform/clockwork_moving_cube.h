@@ -7,13 +7,14 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjCtMecha08_c : dBgActor_c {
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
 
     Vector3 m_home_pos;
     u16 m_move_timer;
     u8 m_move_dir;
 
-    virtual ~daObjCtMecha08_c() {}
+    virtual ~daObjCtMecha08_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

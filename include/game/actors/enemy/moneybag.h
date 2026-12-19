@@ -20,48 +20,48 @@ struct daGmch_c : dActor_c {
 
     Vector3 m_spawn_pos;
 
-    void *m_state_pmf_pair;
+    void* m_state_pmf_pair;
 
     s32 m_state_index;
 
     s32 m_next_state;
-    u8  pad_3e8[0x4];
+    u8 pad_3e8[0x4];
 
     s16 m_spin_angle_y;
 
     s16 m_target_angle_y;
 
-    u8  m_state;
+    u8 m_state;
 
-    u8  m_phase;
+    u8 m_phase;
 
-    u8  m_timer;
-    u8  pad_3f3[0x1];
+    u8 m_timer;
+    u8 pad_3f3[0x1];
 
     virtual ~daGmch_c();
 
-    virtual int   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual int   on_aimed_at_with_egg();
+    virtual int on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual int on_aimed_at_with_egg();
 
-    int  enter_state0();
-    int  update_state0();
+    int enter_state0();
+    int update_state0();
     void enter_state1();
-    int  update_state1();
-    int  enter_state2();
-    int  update_state2();
-    int  enter_state3();
-    int  update_state3();
-    int  enter_state4();
-    int  update_state4();
-    int  enter_state5();
-    int  update_state5();
-    int  enter_state6();
-    int  update_state6();
-    int  enter_state7();
-    int  update_state7();
-    int  enter_state8();
-    int  update_state8();
+    int update_state1();
+    int enter_state2();
+    int update_state2();
+    int enter_state3();
+    int update_state3();
+    int enter_state4();
+    int update_state4();
+    int enter_state5();
+    int update_state5();
+    int enter_state6();
+    int update_state6();
+    int enter_state7();
+    int update_state7();
+    int enter_state8();
+    int update_state8();
 
     void set_state(int n);
     void call_state_enter();
@@ -71,7 +71,7 @@ struct daGmch_c : dActor_c {
     void spawn_coins_and_die();
     void check_player_contact();
 
-    void apply_slope_to_vert_speed(dBgCh_Actr *clsn);
+    void apply_slope_to_vert_speed(dBgCh_Actr* clsn);
     void update_draw_matrices();
 
     int Behavior();

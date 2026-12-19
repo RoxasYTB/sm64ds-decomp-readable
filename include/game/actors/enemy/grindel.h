@@ -8,7 +8,8 @@
 #include "game/actors/enemy/thwomp_base.h"
 
 struct daDkk_c : daDsnBase_c {
-    virtual ~daDkk_c() {}
+    virtual ~daDkk_c()
+    { }
 
     int init_resources();
     int Behavior();

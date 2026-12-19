@@ -32,20 +32,26 @@ int g_speed_loop_quiet_frames;
 int g_speed_loop_update_count;
 int g_speed_loop_input_y;
 int g_speed_loop_input_x;
-int *g_menu_sound_loop_requests;
-NNSSndHandle *g_menu_sound_handles;
+int* g_menu_sound_loop_requests;
+NNSSndHandle* g_menu_sound_handles;
 
-int menu_sound_start_seq(int idx) {
+int menu_sound_start_seq(int idx)
+{
     NNS_SndHandleInit(&g_menu_sound_handles[idx]);
-    return NNS_SndArcPlayerStartSeqArc(&g_menu_sound_handles[idx], NCS_SEQARC_SYSTEM, g_menu_sound_seq_ids[idx]);
+    return NNS_SndArcPlayerStartSeqArc(
+            &g_menu_sound_handles[idx], NCS_SEQARC_SYSTEM, g_menu_sound_seq_ids[idx]
+    );
 }
 
-void menu_sound_create(void) {
+void menu_sound_create(void)
+{
     int i;
     int j;
 
-    g_menu_sound_handles = (NNSSndHandle *)menu_mem_alloc(g_menu_sound_heap_name, MENU_SOUND_COUNT * sizeof(NNSSndHandle));
-    g_menu_sound_loop_requests = (int *)menu_mem_alloc(g_menu_sound_request_heap_name, MENU_SOUND_LOOP_COUNT * sizeof(int));
+    g_menu_sound_handles
+            = (NNSSndHandle*)menu_mem_alloc(g_menu_sound_heap_name, MENU_SOUND_COUNT * sizeof(NNSSndHandle));
+    g_menu_sound_loop_requests
+            = (int*)menu_mem_alloc(g_menu_sound_request_heap_name, MENU_SOUND_LOOP_COUNT * sizeof(int));
 
     for (i = 0; i < MENU_SOUND_COUNT; i++)
         NNS_SndHandleInit(&g_menu_sound_handles[i]);
@@ -54,7 +60,8 @@ void menu_sound_create(void) {
         g_menu_sound_loop_requests[j] = 0;
 }
 
-void menu_sound_destroy(void) {
+void menu_sound_destroy(void)
+{
     int i;
     for (i = 0; i < MENU_SOUND_COUNT; i++) {
         if (g_menu_sound_handles[i].player != 0) {
@@ -72,8 +79,9 @@ void menu_sound_destroy(void) {
     }
 }
 
-int *menu_sound_update_loops(void) {
-    int *arr;
+int* menu_sound_update_loops(void)
+{
+    int* arr;
     int i;
     int sound;
     for (i = 0; i < MENU_SOUND_LOOP_COUNT; i++) {
@@ -95,35 +103,40 @@ int *menu_sound_update_loops(void) {
     return arr;
 }
 
-int menu_sound_play(int idx) {
+int menu_sound_play(int idx)
+{
     return menu_sound_start_seq(idx);
 }
 
-void menu_sound_stop(int idx, int arg) {
+void menu_sound_stop(int idx, int arg)
+{
     if (g_menu_sound_handles[idx].player == 0)
         return;
     NNS_SndPlayerStopSeq(&g_menu_sound_handles[idx], arg);
 }
 
-void menu_sound_keep_loop(int idx) {
+void menu_sound_keep_loop(int idx)
+{
     if (g_menu_sound_handles[idx].player == 0) {
         menu_sound_start_seq(idx);
     }
     g_menu_sound_loop_requests[idx - MENU_SOUND_FIRST_LOOP] = 1;
 }
 
-static inline int blend_fx(int from, int to, int t) {
+static inline int blend_fx(int from, int to, int t)
+{
     return (int)(((s64)(FX32_CONST(1.0) - t) * from + (s64)t * to) >> 12);
 }
 
-void menu_sound_update_speed_loop(int dx, int dy) {
+void menu_sound_update_speed_loop(int dx, int dy)
+{
     int x = blend_fx(g_speed_loop_input_x, dx << 12, SPEEDLOOP_SMOOTH_WEIGHT);
     int y = blend_fx(g_speed_loop_input_y, dy << 12, SPEEDLOOP_SMOOTH_WEIGHT);
     int length_sq;
     int speed;
     int loudness;
     int active;
-    NNSSndHandle *handle;
+    NNSSndHandle* handle;
     int volume;
     int t;
 
@@ -177,19 +190,23 @@ void menu_sound_update_speed_loop(int dx, int dy) {
     handle = &g_menu_sound_handles[MENU_SOUND_TITLE_DRAWLINE];
     menu_sound_keep_loop(MENU_SOUND_TITLE_DRAWLINE);
     NNS_SndPlayerSetVolume(handle, volume);
-    NNS_SndPlayerSetTrackPitch(handle, MENU_SOUND_ALL_TRACKS, -(((FX32_CONST(1.0) - t) * SPEEDLOOP_PITCH_DROP) >> 12));
+    NNS_SndPlayerSetTrackPitch(
+            handle, MENU_SOUND_ALL_TRACKS, -(((FX32_CONST(1.0) - t) * SPEEDLOOP_PITCH_DROP) >> 12)
+    );
 
     g_speed_loop_update_count = g_speed_loop_update_count + 1;
 }
 
-static inline int scale_div(int v, int range, int scale) {
+static inline int scale_div(int v, int range, int scale)
+{
     int q;
     q = progress_ratio(v, range);
     return (q * scale) >> 12;
 }
 
-void menu_sound_update_modulation_loop(int frames, int fading_out) {
-    NNSSndHandle *handle = &g_menu_sound_handles[MENU_SOUND_FACE_SUCK_LV];
+void menu_sound_update_modulation_loop(int frames, int fading_out)
+{
+    NNSSndHandle* handle = &g_menu_sound_handles[MENU_SOUND_FACE_SUCK_LV];
     int depth, speed;
 
     if (fading_out == 0) {
@@ -208,15 +225,17 @@ void menu_sound_update_modulation_loop(int frames, int fading_out) {
     NNS_SndPlayerSetTrackModSpeed(handle, MENU_SOUND_ALL_TRACKS, speed);
 }
 
-void menu_sound_update_tempo_loop(int v) {
-    NNSSndHandle *handle = &g_menu_sound_handles[MENU_SOUND_FACE_REV_LV];
+void menu_sound_update_tempo_loop(int v)
+{
+    NNSSndHandle* handle = &g_menu_sound_handles[MENU_SOUND_FACE_REV_LV];
     menu_sound_keep_loop(MENU_SOUND_FACE_REV_LV);
     int shift = (v << 8) >> 12;
     NNS_SndPlayerSetTempoRatio(handle, shift + MENU_SOUND_TEMPO_NORMAL);
     NNS_SndPlayerSetTrackPitch(handle, MENU_SOUND_ALL_TRACKS, shift);
 }
 
-void menu_sound_stop_all(int arg) {
+void menu_sound_stop_all(int arg)
+{
     int i;
     for (i = 0; i < MENU_SOUND_COUNT; i++) {
         if (g_menu_sound_handles[i].player != 0) {
@@ -230,6 +249,6 @@ int g_menu_sound_seq_ids[MENU_SOUND_COUNT] = {
     117, 98,  99,  100, 101, 102, 103, 30,  147, 145, 146, 135, 144, 136, 137, 138, 139, 142, 143,
     111, 112, 113, 148, 149, 129, 130, 131, 132, 133, 109, 110, 114, 115, 116, 97,  134, 140, 141,
 };
-char g_menu_sound_heap_name[] = {'s', 'o', 'u', 'n', 'd', 0};
-char g_menu_sound_request_heap_name[] = {'s', 'o', 'u', 'n', 'd', ' ', 'r', 'e',
-                              'q', 'u', 'e', 's', 't', 0,   0,   0};
+char g_menu_sound_heap_name[] = { 's', 'o', 'u', 'n', 'd', 0 };
+char g_menu_sound_request_heap_name[]
+        = { 's', 'o', 'u', 'n', 'd', ' ', 'r', 'e', 'q', 'u', 'e', 's', 't', 0, 0, 0 };

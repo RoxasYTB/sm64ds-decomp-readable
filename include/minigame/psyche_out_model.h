@@ -40,7 +40,6 @@ struct DMg3DEspModelC {
     u8 pad_21b;
 };
 
-typedef char DMg3DEspModelCSizeMustBe0x21c[
-    sizeof(DMg3DEspModelC) == 0x21c ? 1 : -1];
+typedef char DMg3DEspModelCSizeMustBe0x21c[sizeof(DMg3DEspModelC) == 0x21c ? 1 : -1];
 
 #endif

@@ -45,7 +45,8 @@ typedef void (daSBird_c::*bird_state)();
 struct SBirdStateTable {
     bird_state slots[4];
 
-    SBirdStateTable() {
+    SBirdStateTable()
+    {
         slots[0] = &daSBird_c::state_spawn_flock;
         slots[1] = &daSBird_c::state_wait_for_player;
         slots[2] = &daSBird_c::state_launch_flock;
@@ -55,20 +56,24 @@ struct SBirdStateTable {
 
 extern SBirdStateTable s_s_bird_states;
 
-static inline u32 Random() {
+static inline u32 Random()
+{
     return random_int_internal(&g_actor_rng.value);
 }
 
-daSBird_c::~daSBird_c() {}
+daSBird_c::~daSBird_c()
+{ }
 
-void daSBird_c::attach_to_leader(int ownerID) {
+void daSBird_c::attach_to_leader(int ownerID)
+{
     m_is_leader = 0;
     m_owner_id = ownerID;
 }
 
-void daSBird_c::state_fly() {
+void daSBird_c::state_fly()
+{
     update_pos(0);
-    dActor_c *owner = dActor_c::find_with_id(m_owner_id);
+    dActor_c* owner = dActor_c::find_with_id(m_owner_id);
     if (owner == 0 || owner->m_pos.y > FX32_CONST(3000)) {
         mark_for_destruction();
         return;
@@ -107,9 +112,10 @@ void daSBird_c::state_fly() {
     m_speed.y = FX_MUL(m_fly_speed, FX_SinIdx((u16)m_prev_angle.x >> 4));
 }
 
-void daSBird_c::state_launch_flock() {
+void daSBird_c::state_launch_flock()
+{
     if (m_is_leader) {
-        daPly_c *player = closest_player();
+        daPly_c* player = closest_player();
         if (player != 0) {
             Vector3 copy;
             Vector3 diff;
@@ -122,8 +128,9 @@ void daSBird_c::state_launch_flock() {
             int n = param1 & S_BIRD_N_PARAM_MASK;
             if (n > 1) {
                 for (int i = 0; i < n - 1; i++) {
-                    daSBird_c *follower =
-                        (daSBird_c *)dActor_c::spawn(ACTOR_SBIRD, S_BIRD_FOLLOWER_PARAM, m_pos, 0, m_area_id, -1);
+                    daSBird_c* follower = (daSBird_c*)dActor_c::spawn(
+                            ACTOR_SBIRD, S_BIRD_FOLLOWER_PARAM, m_pos, 0, m_area_id, -1
+                    );
                     if (follower)
                         follower->attach_to_leader(unique_id);
                 }
@@ -142,9 +149,10 @@ void daSBird_c::state_launch_flock() {
     m_flags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
-void daSBird_c::state_wait_for_player() {
+void daSBird_c::state_wait_for_player()
+{
     if (m_is_leader) {
-        daPly_c *player = closest_player();
+        daPly_c* player = closest_player();
         if (player != 0) {
             Vector3 copy;
             Vector3 diff;
@@ -159,7 +167,7 @@ void daSBird_c::state_wait_for_player() {
         }
         play_bank3_sound_at(NCS_SE_SCT_BIRD_FLY, &m_cam_space_pos);
     } else {
-        daSBird_c *leader = (daSBird_c *)dActor_c::find_with_id(m_owner_id);
+        daSBird_c* leader = (daSBird_c*)dActor_c::find_with_id(m_owner_id);
         if (leader == 0) {
             mark_for_destruction();
             return;
@@ -173,19 +181,21 @@ void daSBird_c::state_wait_for_player() {
     m_flags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
-void daSBird_c::state_spawn_flock() {
+void daSBird_c::state_spawn_flock()
+{
     if (m_is_leader) {
         int n = param1 & S_BIRD_N_PARAM_MASK;
         if (n > 1) {
             Vector316 rot = m_prev_angle;
             for (int i = 0; i < n - 1; i++) {
                 Vector3 pos;
-                pos.x = m_pos.x + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
+                pos.x = m_pos.x
+                        + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
                 pos.y = m_pos.y;
-                pos.z = m_pos.z + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
+                pos.z = m_pos.z
+                        + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
                 rot.y = (short)(rot.y + (short)(Random() >> 16));
-                daSBird_c *follower =
-                    (daSBird_c *)dActor_c::spawn(ACTOR_SBIRD, 0, pos, &rot, m_area_id, -1);
+                daSBird_c* follower = (daSBird_c*)dActor_c::spawn(ACTOR_SBIRD, 0, pos, &rot, m_area_id, -1);
                 if (follower)
                     follower->attach_to_leader(unique_id);
             }
@@ -196,20 +206,24 @@ void daSBird_c::state_spawn_flock() {
     m_state = SBIRD_STATE_WAIT_FOR_PLAYER;
 }
 
-s32 daSBird_c::cleanup_resources() {
+s32 daSBird_c::cleanup_resources()
+{
     g_bird_fly_animation_file.Release();
     g_bird_model_file.Release();
     return 1;
 }
 
-void daSBird_c::on_pending_destroy() {}
+void daSBird_c::on_pending_destroy()
+{ }
 
-s32 daSBird_c::Render() {
+s32 daSBird_c::Render()
+{
     m_anm_model.Render(0);
     return 1;
 }
 
-s32 daSBird_c::Behavior() {
+s32 daSBird_c::Behavior()
+{
     (this->*s_s_bird_states.slots[m_state])();
     Vector3 scaled_pos;
     vec3_asr(&scaled_pos, &m_pos, S_BIRD_POS_SHIFT);
@@ -218,16 +232,19 @@ s32 daSBird_c::Behavior() {
     matrix4_x3_apply_in_place_to_rotation_z(&MtxStack::get(), m_angle.z);
     MtxStack::yrot_m(m_angle.y);
     m_anm_model.mat4x3 = MtxStack::get();
-    drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, FX32_CONST(30), FX32_CONST(2000), S_BIRD_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_anm_model.mat4x3, FX32_CONST(30), FX32_CONST(2000), S_BIRD_SHADOW_ALPHA
+    );
     m_anm_model.Advance();
     return 1;
 }
 
-s32 daSBird_c::init_resources() {
-    BMDFile *model_file = dExtSimpleModel_c::load_file(g_bird_model_file);
+s32 daSBird_c::init_resources()
+{
+    BMDFile* model_file = dExtSimpleModel_c::load_file(g_bird_model_file);
     m_anm_model.set_file(model_file, 1, 1);
-    BCAFile *anim_file = dExtFrameCtrl_c::load_file(g_bird_fly_animation_file);
-    m_anm_model.set_anim((BCAFile *)anim_file, ANIM_LOOP, FX32_ONE, 0);
+    BCAFile* anim_file = dExtFrameCtrl_c::load_file(g_bird_fly_animation_file);
+    m_anm_model.set_anim((BCAFile*)anim_file, ANIM_LOOP, FX32_ONE, 0);
     m_shadow_model.init_cylinder();
     m_pos.y += FX32_CONST(10);
     m_vert_accel = 0;
@@ -241,7 +258,8 @@ s32 daSBird_c::init_resources() {
     return 1;
 }
 
-daSBird_c *da_s_bird_c_class_init() {
+daSBird_c* da_s_bird_c_class_init()
+{
     return new daSBird_c();
 }
 

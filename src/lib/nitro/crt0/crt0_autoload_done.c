@@ -1,1 +1,2 @@
-void AutoloadCallback(void *argv[]) {}
+void AutoloadCallback(void* argv[])
+{ }

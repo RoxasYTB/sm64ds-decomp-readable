@@ -1,4 +1,7 @@
-enum DAObjEmmLogAssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0x05e4 };
+enum DAObjEmmLogAssetId {
+    ASSET_EMM_LOG_BMD = 0x05e3,
+    ASSET_EMM_LOG_KCL = 0x05e4
+};
 
 #include "game/actors/platform/big_moving_log.h"
 #include "engine/file/shared_file_ref.h"
@@ -11,24 +14,31 @@ enum DAObjEmmLogAssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0x05e4
 #define OBJ_EMM_LOG_BOB_PHASE_STEP DEG(2.8125)
 
 struct DaObjEmmLogCResources {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
-    CLPSBlock *clps;
+    SharedFilePtr* model;
+    SharedFilePtr* collision;
+    CLPSBlock* clps;
 };
 
 extern DaObjEmmLogCResources s_emm_log_resources;
 
-daObjEmmLog_c *da_obj_emm_log_c_class_init() {
+daObjEmmLog_c* da_obj_emm_log_c_class_init()
+{
     return new daObjEmmLog_c();
 }
 
-s32 daObjEmmLog_c::init_resources() {
+s32 daObjEmmLog_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(*s_emm_log_resources.model), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_emm_log_resources.collision), m_clsn_mat, FX32_ONE,
-                          m_angle.y, *s_emm_log_resources.clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_emm_log_resources.collision),
+            m_clsn_mat,
+            FX32_ONE,
+            m_angle.y,
+            *s_emm_log_resources.clps
+    );
 
     m_base_pos_y = m_pos.y;
     u8 amplitude = param1 & OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK;
@@ -41,7 +51,8 @@ s32 daObjEmmLog_c::init_resources() {
     return 1;
 }
 
-s32 daObjEmmLog_c::Behavior() {
+s32 daObjEmmLog_c::Behavior()
+{
     m_mesh_collider.set_clip_radius(FX32_CONST(1536));
 
     int s = FX_SinIdx((u16)m_bob_phase >> 4);
@@ -56,12 +67,14 @@ s32 daObjEmmLog_c::Behavior() {
     return 1;
 }
 
-s32 daObjEmmLog_c::Render() {
+s32 daObjEmmLog_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjEmmLog_c::cleanup_resources() {
+s32 daObjEmmLog_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     s_emm_log_resources.model->Release();

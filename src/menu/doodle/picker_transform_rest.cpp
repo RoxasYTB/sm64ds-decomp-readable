@@ -3,11 +3,12 @@
 #include "engine/math/matrix_2d.h"
 #include "menu/doodle/doodle.h"
 
-void picker_transform_rest(Ov007Picker *self, struct Matrix2x2 *matrix) {
+void picker_transform_rest(Ov007Picker* self, struct Matrix2x2* matrix)
+{
     int i;
     int j;
     int rest_x, rest_y;
-    VecFx32 *rest;
+    VecFx32* rest;
     int x, y;
     int dx, dy;
 

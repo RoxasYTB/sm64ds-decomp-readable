@@ -8,12 +8,14 @@
 
 #define TRUE 1
 
-static inline void CARDi_SendPxi(u32 data) {
+static inline void CARDi_SendPxi(u32 data)
+{
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_FS, data, TRUE) < 0)
         ;
 }
 
-int CARDi_Request(CARDiCommon *p, int req_type, int retry_count) {
+int CARDi_Request(CARDiCommon* p, int req_type, int retry_count)
+{
     if ((p->flag & CARD_STAT_INIT_CMD) == 0) {
         p->flag |= CARD_STAT_INIT_CMD;
         while (!PXI_IsCallbackReady(PXI_FIFO_TAG_FS, PXI_PROC_ARM7)) {
@@ -32,9 +34,9 @@ int CARDi_Request(CARDiCommon *p, int req_type, int retry_count) {
         CARDi_SendPxi((u32)req_type);
 
         switch (req_type) {
-        case CARD_REQ_INIT:
-            CARDi_SendPxi((u32)p->cmd);
-            break;
+            case CARD_REQ_INIT:
+                CARDi_SendPxi((u32)p->cmd);
+                break;
         }
         {
             OSIntrMode bak_psr = OS_DisableInterrupts();

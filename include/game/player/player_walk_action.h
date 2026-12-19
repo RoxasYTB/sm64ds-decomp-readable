@@ -20,8 +20,6 @@ struct ActionWalk {
 #endif
 };
 
-typedef char
-    ActionWalkThrowStateMustStartAt0x18[(int)&((struct ActionWalk *)0)->mThrow == 0x18 ? 1
-                                                                                             : -1];
+typedef char ActionWalkThrowStateMustStartAt0x18[(int)&((struct ActionWalk*)0)->mThrow == 0x18 ? 1 : -1];
 
 #endif

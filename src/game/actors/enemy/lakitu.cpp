@@ -70,20 +70,22 @@ extern AnimFile g_jugem_wait_animation_file;
 extern AnimFile g_jugem_throw_animation_file;
 extern TexSeqFile g_jugem_wait_texture_sequence_file;
 extern TexSeqFile g_jugem_throw_texture_sequence_file;
-extern SharedFilePtr *const s_jgm_anim_files[];
-extern TexSeqFile *const s_jgm_tex_seq_files[];
+extern SharedFilePtr* const s_jgm_anim_files[];
+extern TexSeqFile* const s_jgm_tex_seq_files[];
 extern DaJgmStateHandlers s_jgm_states[];
 extern Vector3 s_jgm_cylinder_offset;
 }
 
-daJgm_c *da_jgm_c_class_init() {
+daJgm_c* da_jgm_c_class_init()
+{
     return new daJgm_c();
 }
 
-extern "C" SpawnInfo<daJgm_c> g_profile_jugem = {
-    da_jgm_c_class_init, 0x0109, 0x007c, 0x10000006, 0x0001e000, 0x00064000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daJgm_c> g_profile_jugem
+        = { da_jgm_c_class_init, 0x0109, 0x007c, 0x10000006, 0x0001e000, 0x00064000, 0x01000000, 0x01000000 };
 
-void daJgm_c::on_turn_into_egg(daPly_c &player) {
+void daJgm_c::on_turn_into_egg(daPly_c& player)
+{
     if (player.is_collecting_cap())
         give_player_coins(player, JGM_NUM_COINS, 0);
     else
@@ -94,20 +96,27 @@ void daJgm_c::on_turn_into_egg(daPly_c &player) {
 s32 daJgm_c::init_resources()
 {
     dExtSimpleModel_c::load_file(g_togezo_model_file);
-    BMDFile *body_file = dExtSimpleModel_c::load_file(g_jugem_model_file);
+    BMDFile* body_file = dExtSimpleModel_c::load_file(g_jugem_model_file);
     m_anm_model.set_file(body_file, 1, 1);
-    BMDFile *held_file = dExtSimpleModel_c::load_file(g_paipo_model_file);
+    BMDFile* held_file = dExtSimpleModel_c::load_file(g_paipo_model_file);
     m_model.set_file(held_file, 1, 1);
     for (int i = 0; i < JGM_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::load_file(*s_jgm_anim_files[i]);
     for (int i = 0; i < JGM_NUM_TEX_SEQ_FILES; i++) {
-        TexSeqFile *t = s_jgm_tex_seq_files[i];
+        TexSeqFile* t = s_jgm_tex_seq_files[i];
         dExtAnmTexPat_c::load_file(*t);
-        dExtAnmTexPat_c::prepare(*(BMDFile *)g_jugem_model_file.file_ptr, *(BTPFile *)t->file_ptr);
+        dExtAnmTexPat_c::prepare(*(BMDFile*)g_jugem_model_file.file_ptr, *(BTPFile*)t->file_ptr);
     }
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_pos_c.Init(this, s_jgm_cylinder_offset, FX32_CONST(65), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, JGM_VULN_FLAGS);
+    md_cc_ac_pos_c.Init(
+            this,
+            s_jgm_cylinder_offset,
+            FX32_CONST(65),
+            FX32_CONST(120),
+            DCC_CHAR_MOVEMENT | DCC_ENEMY,
+            JGM_VULN_FLAGS
+    );
     m_with_mesh_clsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     m_vert_accel = 0;
@@ -134,7 +143,8 @@ s32 daJgm_c::Behavior()
     return 1;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
@@ -153,8 +163,7 @@ s32 daJgm_c::Render()
 }
 
 void daJgm_c::on_pending_destroy()
-{
-}
+{ }
 
 s32 daJgm_c::cleanup_resources()
 {
@@ -179,22 +188,24 @@ void daJgm_c::set_state(int state)
 
 void daJgm_c::enter_state()
 {
-    da_jgm_state_handler *handler = &m_state_handlers->enter;
+    da_jgm_state_handler* handler = &m_state_handlers->enter;
     (this->**handler)();
 }
 
 void daJgm_c::update_state()
 {
-    da_jgm_state_handler *handler = &m_state_handlers->update;
+    da_jgm_state_handler* handler = &m_state_handlers->update;
     (this->**handler)();
 }
 
 s32 daJgm_c::enter_hover_state()
 {
     m_horz_speed = FX32_CONST(12);
-    m_anm_model.set_anim((BCAFile *)g_jugem_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_jugem_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
-    m_texture_sequence.set_file(*(BTPFile *)g_jugem_wait_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_texture_sequence.set_file(
+            *(BTPFile*)g_jugem_wait_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
     m_texture_sequence.speed = FX32_ONE;
     m_timer = JGM_ENTER_HOVER_STATE_TIMER_FRAMES;
     m_state = STATE_HOVER;
@@ -205,10 +216,10 @@ s32 daJgm_c::update_hover_state()
 {
     m_horz_speed = FX32_CONST(12);
     if (dec_if_above0_byte(&m_timer) == 0) {
-        daPly_c *p = closest_non_vanish_player();
+        daPly_c* p = closest_non_vanish_player();
         if (p != 0) {
-            if (p->m_pos.y < m_pos.y && vec3_horz_dist(&m_pos, &p->m_pos) < FX32_CONST(400) &&
-                count_spinies() < JGM_MAX_SPINIES)
+            if (p->m_pos.y < m_pos.y && vec3_horz_dist(&m_pos, &p->m_pos) < FX32_CONST(400)
+                && count_spinies() < JGM_MAX_SPINIES)
                 set_state(STATE_THROW);
             else
                 m_timer = JGM_UPDATE_HOVER_STATE_TIMER_FRAMES;
@@ -222,7 +233,7 @@ s32 daJgm_c::update_hover_state()
     m_texture_sequence.Advance();
     handle_player_collision();
     {
-        const Vector3 &offset = s_jgm_cylinder_offset;
+        const Vector3& offset = s_jgm_cylinder_offset;
         Vector3 pos;
         pos.y = offset.y + m_bob_offset_y;
         pos.x = offset.x;
@@ -231,17 +242,20 @@ s32 daJgm_c::update_hover_state()
     }
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.Update();
-    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
+    m_sound_handle
+            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
     return 1;
 }
 
 s32 daJgm_c::enter_throw_state()
 {
-    m_anm_model.set_anim((BCAFile *)g_jugem_throw_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_jugem_throw_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.set_flags(ANIM_PLAY_ONCE);
     m_anm_model.speed = FX32_ONE;
     m_anm_model.curr_frame = 0;
-    m_texture_sequence.set_file(*(BTPFile *)g_jugem_throw_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_texture_sequence.set_file(
+            *(BTPFile*)g_jugem_throw_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
     m_texture_sequence.set_flags(ANIM_PLAY_ONCE);
     m_texture_sequence.speed = FX32_ONE;
     m_texture_sequence.curr_frame = 0;
@@ -264,7 +278,7 @@ s32 daJgm_c::update_throw_state()
     m_texture_sequence.Advance();
     handle_player_collision();
     {
-        const Vector3 &offset = s_jgm_cylinder_offset;
+        const Vector3& offset = s_jgm_cylinder_offset;
         Vector3 pos;
         pos.y = offset.y + m_bob_offset_y;
         pos.x = offset.x;
@@ -273,7 +287,8 @@ s32 daJgm_c::update_throw_state()
     }
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.Update();
-    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
+    m_sound_handle
+            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
     return 1;
 }
 
@@ -285,19 +300,21 @@ s32 daJgm_c::enter_yoshi_mouth_state()
     return 1;
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 bit) {
+static inline int is_flag_set(dActor_c* actor, u32 bit)
+{
     return (actor->m_flags & bit) != 0;
 }
 
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 s32 daJgm_c::update_yoshi_mouth_state()
 {
     if (is_in_yoshi_mouth(this)) {
-        dActor_c *carrier = m_eating_player;
-        s32 *carrier_pos = &carrier->m_pos.x;
+        dActor_c* carrier = m_eating_player;
+        s32* carrier_pos = &carrier->m_pos.x;
         m_pos.x = carrier_pos[0];
         m_pos.y = carrier_pos[1];
         m_pos.z = carrier_pos[2];
@@ -349,7 +366,7 @@ s32 daJgm_c::enter_fall_state()
     m_horz_speed = FX32_CONST(10);
     m_speed.y = FX32_CONST(40);
     m_timer = JGM_ENTER_FALL_STATE_TIMER_FRAMES;
-    m_anm_model.set_anim((BCAFile *)g_jugem_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_jugem_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_CONST(4);
     {
         int aim_height = on_aimed_at_with_egg();
@@ -427,7 +444,7 @@ void daJgm_c::update_models()
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-void daJgm_c::update_wall_and_water(dBgCh_Actr &collision)
+void daJgm_c::update_wall_and_water(dBgCh_Actr& collision)
 {
     Vector3 nrm;
     Vector3 pos;
@@ -454,7 +471,7 @@ void daJgm_c::update_wall_and_water(dBgCh_Actr &collision)
 
 void daJgm_c::handle_player_collision()
 {
-    dActor_c *other;
+    dActor_c* other;
     int b;
 
     if (find_egg(md_cc_ac_pos_c) != 0) {
@@ -482,11 +499,9 @@ void daJgm_c::handle_player_collision()
         return;
     }
 
-    daPly_c *player = (daPly_c *)other;
-    if ((md_cc_ac_pos_c.hit_flags & JGM_HIT_MASK)
-        || bumped_underneath_by_player(*player) != 0
-        || player->is_on_shell() != 0
-        || player->m_is_metal != 0) {
+    daPly_c* player = (daPly_c*)other;
+    if ((md_cc_ac_pos_c.hit_flags & JGM_HIT_MASK) || bumped_underneath_by_player(*player) != 0
+        || player->is_on_shell() != 0 || player->m_is_metal != 0) {
         Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         die_and_drop_coins();
         return;
@@ -523,9 +538,10 @@ void daJgm_c::die_and_drop_coins()
     kill_and_track_in_death_table();
 }
 
-void daJgm_c::update_flight() {
-    daPly_c *p = closest_non_vanish_player();
-    const Vector3 *target;
+void daJgm_c::update_flight()
+{
+    daPly_c* p = closest_non_vanish_player();
+    const Vector3* target;
     int chase_range;
     if (p != 0) {
         chase_range = (param1 != 0) ? FX32_CONST(4200) : FX32_CONST(2000);
@@ -572,7 +588,7 @@ int daJgm_c::turn_offset_from_dist(int dist)
 int daJgm_c::count_spinies()
 {
     int count = 0;
-    dActor_c *spiny = 0;
+    dActor_c* spiny = 0;
     do {
         spiny = dActor_c::find_with_actor_id(ACTOR_TOGEZO, spiny);
         if (spiny)
@@ -603,19 +619,19 @@ AnimFile g_jugem_throw_animation_file(ASSET_JUGEM_THROW_BCA);
 TexSeqFile g_jugem_wait_texture_sequence_file(ASSET_JUGEM_WAIT_BTP);
 TexSeqFile g_jugem_throw_texture_sequence_file(ASSET_JUGEM_THROW_BTP);
 DaJgmStateHandlers s_jgm_states[5] = {
-    {&daJgm_c::enter_hover_state, &daJgm_c::update_hover_state},
-    {&daJgm_c::enter_throw_state, &daJgm_c::update_throw_state},
-    {&daJgm_c::enter_yoshi_mouth_state, &daJgm_c::update_yoshi_mouth_state},
-    {&daJgm_c::enter_spit_state, &daJgm_c::update_spit_state},
-    {&daJgm_c::enter_fall_state, &daJgm_c::update_fall_state},
+    { &daJgm_c::enter_hover_state, &daJgm_c::update_hover_state },
+    { &daJgm_c::enter_throw_state, &daJgm_c::update_throw_state },
+    { &daJgm_c::enter_yoshi_mouth_state, &daJgm_c::update_yoshi_mouth_state },
+    { &daJgm_c::enter_spit_state, &daJgm_c::update_spit_state },
+    { &daJgm_c::enter_fall_state, &daJgm_c::update_fall_state },
 };
 Vector3 s_jgm_cylinder_offset(0, -0x1e000, 0);
 
-extern TexSeqFile *const s_jgm_tex_seq_files[2] = {
+extern TexSeqFile* const s_jgm_tex_seq_files[2] = {
     &g_jugem_wait_texture_sequence_file,
     &g_jugem_throw_texture_sequence_file,
 };
-extern SharedFilePtr *const s_jgm_anim_files[2] = {
+extern SharedFilePtr* const s_jgm_anim_files[2] = {
     &g_jugem_wait_animation_file,
     &g_jugem_throw_animation_file,
 };

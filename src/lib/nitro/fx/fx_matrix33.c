@@ -9,11 +9,12 @@ typedef struct {
     int m[9];
 } Mat9;
 
-void MTX_Concat33(const int *A, const int *B, int *dst) {
+void MTX_Concat33(const int* A, const int* B, int* dst)
+{
     int tmp[MTX33_ELEMS];
     int a0, a1, a2;
     int b0, b1, b2;
-    int *d = dst;
+    int* d = dst;
 
     if (dst == B)
         d = tmp;
@@ -46,21 +47,19 @@ void MTX_Concat33(const int *A, const int *B, int *dst) {
     d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12);
 
     if (d == tmp) {
-        *(Mat9 *)dst = *(Mat9 *)tmp;
+        *(Mat9*)dst = *(Mat9*)tmp;
     }
 }
 
-void MTX_MultVec33(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst) {
+void MTX_MultVec33(const VecFx32* vec, const MtxFx33* m, VecFx32* dst)
+{
     fx32 x = vec->x;
     fx32 y = vec->y;
     fx32 z = vec->z;
 
-    dst->x =
-        (fx32)(((fx64)x * m->m[0][0] + (fx64)y * m->m[1][0] + (fx64)z * m->m[2][0]) >> FX32_SHIFT);
-    dst->y =
-        (fx32)(((fx64)x * m->m[0][1] + (fx64)y * m->m[1][1] + (fx64)z * m->m[2][1]) >> FX32_SHIFT);
-    dst->z =
-        (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
+    dst->x = (fx32)(((fx64)x * m->m[0][0] + (fx64)y * m->m[1][0] + (fx64)z * m->m[2][0]) >> FX32_SHIFT);
+    dst->y = (fx32)(((fx64)x * m->m[0][1] + (fx64)y * m->m[1][1] + (fx64)z * m->m[2][1]) >> FX32_SHIFT);
+    dst->z = (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
 }
 
 asm void MTX_Identity33_(Matrix3x3 *m)

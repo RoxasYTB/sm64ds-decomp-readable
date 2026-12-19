@@ -16,7 +16,8 @@ struct daObjClockHuriko_c : dActor_c {
     s16 m_ang_speed;
     u8 pad_126[0x2];
 
-    virtual ~daObjClockHuriko_c() {}
+    virtual ~daObjClockHuriko_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

@@ -67,14 +67,15 @@ int s_jump3_d_move_speed = 0x200;
 int s_jump3_d_marios_left;
 int s_jump3_d_risen_out_count;
 
-BCAFile *s_jump3_d_anim_sdown;
-BCAFile *s_jump3_d_anim_double_jump1;
-BCAFile *s_jump3_d_anim_roll_jump;
-BCAFile *s_jump3_d_anim_wall_jump;
-BCAFile *s_jump3_d_anim_struggle;
-BCAFile *s_jump3_d_anim_jump;
+BCAFile* s_jump3_d_anim_sdown;
+BCAFile* s_jump3_d_anim_double_jump1;
+BCAFile* s_jump3_d_anim_roll_jump;
+BCAFile* s_jump3_d_anim_wall_jump;
+BCAFile* s_jump3_d_anim_struggle;
+BCAFile* s_jump3_d_anim_jump;
 
-BCAFile **s_jump3_d_anim_table[] = {&s_jump3_d_anim_jump, &s_jump3_d_anim_double_jump1, &s_jump3_d_anim_wall_jump};
+BCAFile** s_jump3_d_anim_table[]
+        = { &s_jump3_d_anim_jump, &s_jump3_d_anim_double_jump1, &s_jump3_d_anim_wall_jump };
 
 extern AnimFile s_jump3_d_mario_wall_jump_anim_file;
 extern AnimFile s_jump3_d_mario_sdown_anim_file;
@@ -87,29 +88,31 @@ extern AnimFile s_jump3_d_mario_double_jump1_anim_file;
 int s_jump3_d_arrange_level;
 int s_jump3_d_layout;
 int s_jump3_d_mario_count;
-char *s_jump3_d_mario_pool;
-extern char *s_jump_adapters[];
+char* s_jump3_d_mario_pool;
+extern char* s_jump_adapters[];
 
 u8 s_jump3_d_input_enabled;
 u16 s_jump3_d_spin_angle;
-extern struct MgCamera *s_mg_main_camera;
-extern MgCamera *s_mg_cur_camera;
+extern struct MgCamera* s_mg_main_camera;
+extern MgCamera* s_mg_cur_camera;
 extern "C" OamAttr s_jump3_d_marker_oam[1];
-OamAttr *s_jump3_d_marker_sprite = s_jump3_d_marker_oam;
+OamAttr* s_jump3_d_marker_sprite = s_jump3_d_marker_oam;
 
-extern fBase_c *g_current_scene;
+extern fBase_c* g_current_scene;
 }
 void sound_play_bank1_panned(int a, int b, int c);
-int set_model_file_of(SharedFilePtr *f, dExtModel_c *m, int extra);
+int set_model_file_of(SharedFilePtr* f, dExtModel_c* m, int extra);
 void d3_d_play_se_at_x(int a, int b);
 void puff_spawn(int a, int b);
 void puff_draw_all(void);
 void puff_update_all(void);
-void puff_clear_all(int a, OamAttr **b);
+void puff_clear_all(int a, OamAttr** b);
 
-void jump3_d_set_tuning(int a) {
+void jump3_d_set_tuning(int a)
+{
     int b;
-    if (a > JUMP3D_MAX_TUNING) a = JUMP3D_MAX_TUNING;
+    if (a > JUMP3D_MAX_TUNING)
+        a = JUMP3D_MAX_TUNING;
     b = FX_Sqrt(a);
     s_jump3_d_fall_speed = FX_MUL(b, -FX32_CONST(2.25));
     s_jump3_d_gravity_step = FX_MUL(a, FX32_CONST(0.0546875));
@@ -119,19 +122,21 @@ void jump3_d_set_tuning(int a) {
     s_jump3_d_bounce_vy = FX_MUL(b, FX32_CONST(5.0));
 }
 
-void jump3_d_draw_all(void) {
+void jump3_d_draw_all(void)
+{
     int i;
     for (i = 0; i < s_jump3_d_mario_count; i++) {
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + i * JUMP3D_MARIO_SIZE))->Draw();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + i * JUMP3D_MARIO_SIZE))->Draw();
     }
     puff_draw_all();
 }
 
-void jump3_d_update_all(void) {
+void jump3_d_update_all(void)
+{
     int i;
     s_jump3_d_spin_angle = s_jump3_d_spin_angle + DEG(11.25);
     for (i = 0; i < s_jump3_d_mario_count; i++) {
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + i * JUMP3D_MARIO_SIZE))->Update();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + i * JUMP3D_MARIO_SIZE))->Update();
     }
     puff_update_all();
 }
@@ -152,34 +157,39 @@ extern "C" void jump3_d_arrange(u32 a0, u32 a1)
         s_jump3_d_marios_left = s_jump3_d_mario_count;
     }
     for (i = 0; i < s_jump3_d_mario_count; i++) {
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + i * JUMP3D_MARIO_SIZE))->hide_and_idle();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + i * JUMP3D_MARIO_SIZE))->hide_and_idle();
     }
     puff_clear_all(s_jump3_d_mario_count - s_jump3_d_marios_left, 0);
     s_jump3_d_risen_out_count = 0;
 }
 
-void jump3_d_disable_input(void) {
+void jump3_d_disable_input(void)
+{
     s_jump3_d_input_enabled = 0;
 }
 
-void jump3_d_enable_input(void) {
+void jump3_d_enable_input(void)
+{
     s_jump3_d_input_enabled = 1;
 }
 
-void jump3_d_restore_count(void) {
+void jump3_d_restore_count(void)
+{
     approach_linear(s_jump3_d_marios_left, s_jump3_d_mario_count, 1);
 }
 
-int jump3_d_all_idle(void) {
+int jump3_d_all_idle(void)
+{
     int i;
     for (i = 0; i < s_jump3_d_mario_count; i++) {
-        if (((dMgJump3DMario_c *)s_jump3_d_mario_pool)[i].m_state != &dMgJump3DMario_c::StateIdle)
+        if (((dMgJump3DMario_c*)s_jump3_d_mario_pool)[i].m_state != &dMgJump3DMario_c::StateIdle)
             return 0;
     }
     return 1;
 }
 
-void jump3_d_set_low_gravity(void) {
+void jump3_d_set_low_gravity(void)
+{
     int i;
     int off;
     i = 0;
@@ -189,27 +199,26 @@ void jump3_d_set_low_gravity(void) {
         return;
     off = 0;
     do {
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->start_fall_out();
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->update_model_matrix();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->start_fall_out();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->update_model_matrix();
         i++;
         off += JUMP3D_MARIO_SIZE;
     } while (i < s_jump3_d_mario_count);
 }
 
-void jump3_d_stop_gravity(void) {
+void jump3_d_stop_gravity(void)
+{
     int n = s_jump3_d_mario_count;
     int i = 0;
     int off;
     s_jump3_d_gravity_step = 0;
-    if (n <= 0)
-    {
+    if (n <= 0) {
         return;
     }
     off = 0;
-    do
-    {
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->start_rise_out();
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->update_model_matrix();
+    do {
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->start_rise_out();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->update_model_matrix();
         i++;
         off += JUMP3D_MARIO_SIZE;
     } while (i < s_jump3_d_mario_count);
@@ -222,87 +231,88 @@ struct Jump3DLayoutSlot {
 };
 typedef char Jump3DLayoutSlotSizeMustBe0xc[sizeof(Jump3DLayoutSlot) == 0xc ? 1 : -1];
 
-extern "C" const VecFx32 s_jump3_d_mario_scale = {0x2000, 0x2000, 0x2000};
+extern "C" const VecFx32 s_jump3_d_mario_scale = { 0x2000, 0x2000, 0x2000 };
 
 extern "C" const Jump3DLayoutSlot s_jump3_d_round_layouts[15][3] = {
     {
-        {0, 0, 0},
-        {128, -0x20000, -0x1000},
-        {256, 0x20000, 0x1000},
+            { 0, 0, 0 },
+            { 128, -0x20000, -0x1000 },
+            { 256, 0x20000, 0x1000 },
     },
     {
-        {0, 0, 0x1000},
-        {64, 0x18000, 0},
-        {128, 0x30000, -0x1000},
+            { 0, 0, 0x1000 },
+            { 64, 0x18000, 0 },
+            { 128, 0x30000, -0x1000 },
     },
     {
-        {0, -0x20000, 0x1000},
-        {32, -0x10000, 0x800},
-        {64, 0, 0},
+            { 0, -0x20000, 0x1000 },
+            { 32, -0x10000, 0x800 },
+            { 64, 0, 0 },
     },
     {
-        {0, 0, 0},
-        {0, -0xc000, -0x1000},
-        {0, -0x18000, -0x2000},
+            { 0, 0, 0 },
+            { 0, -0xc000, -0x1000 },
+            { 0, -0x18000, -0x2000 },
     },
     {
-        {0, -0x10000, -0x800},
-        {0, 0x10000, 0x800},
-        {0, 0, 0},
+            { 0, -0x10000, -0x800 },
+            { 0, 0x10000, 0x800 },
+            { 0, 0, 0 },
     },
     {
-        {0, -0x40000, -0x800},
-        {0, 0, -0x800},
-        {0, 0x40000, 0x800},
+            { 0, -0x40000, -0x800 },
+            { 0, 0, -0x800 },
+            { 0, 0x40000, 0x800 },
     },
     {
-        {0, 0, 0},
-        {32, -0x20000, 0x800},
-        {64, -0x40000, 0x1000},
+            { 0, 0, 0 },
+            { 32, -0x20000, 0x800 },
+            { 64, -0x40000, 0x1000 },
     },
     {
-        {0, -0x20000, 0x1000},
-        {32, -0x10000, 0x800},
-        {64, 0, 0},
+            { 0, -0x20000, 0x1000 },
+            { 32, -0x10000, 0x800 },
+            { 64, 0, 0 },
     },
     {
-        {0, 0, 0},
-        {0, -0xc000, -0x1000},
-        {0, -0x18000, -0x2000},
+            { 0, 0, 0 },
+            { 0, -0xc000, -0x1000 },
+            { 0, -0x18000, -0x2000 },
     },
     {
-        {0, -0x10000, -0x800},
-        {0, 0x10000, 0x800},
-        {0, 0, 0},
+            { 0, -0x10000, -0x800 },
+            { 0, 0x10000, 0x800 },
+            { 0, 0, 0 },
     },
     {
-        {0, 0, 0},
-        {0, -0x20000, -0x1000},
-        {0, 0x20000, 0x1000},
+            { 0, 0, 0 },
+            { 0, -0x20000, -0x1000 },
+            { 0, 0x20000, 0x1000 },
     },
     {
-        {0, 0, 0},
-        {0, -0x18000, 0},
-        {0, -0x30000, 0},
+            { 0, 0, 0 },
+            { 0, -0x18000, 0 },
+            { 0, -0x30000, 0 },
     },
     {
-        {0, 0, 0},
-        {96, -0x20000, -0x800},
-        {96, 0x20000, 0x800},
+            { 0, 0, 0 },
+            { 96, -0x20000, -0x800 },
+            { 96, 0x20000, 0x800 },
     },
     {
-        {0, -0x5c000, 0},
-        {64, 0x5c000, 0},
-        {128, -0x5c000, 0},
+            { 0, -0x5c000, 0 },
+            { 64, 0x5c000, 0 },
+            { 128, -0x5c000, 0 },
     },
     {
-        {0, -0x20000, -0x1000},
-        {0, 0x20000, 0x1000},
-        {48, 0, 0},
+            { 0, -0x20000, -0x1000 },
+            { 0, 0x20000, 0x1000 },
+            { 48, 0, 0 },
     },
 };
 
-void jump3_d_start_round_layout(void) {
+void jump3_d_start_round_layout(void)
+{
     int i;
     int eoff;
     int ooff;
@@ -313,24 +323,24 @@ void jump3_d_start_round_layout(void) {
     eoff = 0;
     ooff = 0;
     do {
-        Jump3DLayoutSlot *e =
-            (Jump3DLayoutSlot *)((char *)s_jump3_d_round_layouts + s_jump3_d_layout * JUMP3D_LAYOUT_SIZE + eoff);
+        Jump3DLayoutSlot* e = (Jump3DLayoutSlot*)((char*)s_jump3_d_round_layouts
+                                                  + s_jump3_d_layout * JUMP3D_LAYOUT_SIZE + eoff);
         s16 wind_up = e->wind_up_timer;
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + ooff))->start_wind_up(wind_up);
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + ooff))->m_pos.x = e->x;
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + ooff))->start_wind_up(wind_up);
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + ooff))->m_pos.x = e->x;
         {
             int s = s_jump3_d_start_vx;
             int c = e->vx_scale;
-            ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + ooff))->m_vel.x = FX_MUL(s, c);
+            ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + ooff))->m_vel.x = FX_MUL(s, c);
         }
-        ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + ooff))->update_model_matrix();
+        ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + ooff))->update_model_matrix();
         i++;
         eoff += JUMP3D_LAYOUT_SLOT_SIZE;
         ooff += JUMP3D_MARIO_SIZE;
     } while (i < s_jump3_d_mario_count);
 }
 
-extern "C" int jump3_d_init_pool(char *base, int count)
+extern "C" int jump3_d_init_pool(char* base, int count)
 {
     int i;
     int off;
@@ -341,11 +351,11 @@ extern "C" int jump3_d_init_pool(char *base, int count)
     if (count > 0) {
         off = i;
         do {
-            char *q;
-            if (!((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->load_resources())
+            char* q;
+            if (!((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->load_resources())
                 return 0;
-            ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->hide_and_idle();
-            ((dMgJump3DMario_c *)(s_jump3_d_mario_pool + off))->update_model_matrix();
+            ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->hide_and_idle();
+            ((dMgJump3DMario_c*)(s_jump3_d_mario_pool + off))->update_model_matrix();
             q = s_jump3_d_mario_pool + off;
             if (i < JUMP3D_NUM_ADAPTERS)
                 s_jump_adapters[i] = q;
@@ -357,7 +367,8 @@ extern "C" int jump3_d_init_pool(char *base, int count)
     return 1;
 }
 
-int dMgJump3DMario_c::is_launched() {
+int dMgJump3DMario_c::is_launched()
+{
     int r = 0;
     int m = 1;
 
@@ -373,11 +384,13 @@ int dMgJump3DMario_c::is_launched() {
     return r;
 }
 
-void *dMgJump3DMario_c::get_velocity() {
+void* dMgJump3DMario_c::get_velocity()
+{
     return &m_vel;
 }
 
-void *dMgJump3DMario_c::get_pos() {
+void* dMgJump3DMario_c::get_pos()
+{
     return &m_pos;
 }
 
@@ -408,8 +421,11 @@ void dMgJump3DMario_c::Draw()
 
         scale_y = -FX_Inv((FX_CosIdx(s_jump3_d_spin_angle >> 4) >> 2) + FX32_CONST(1.0));
 
-        int *mp = (int *)&mtx;
-        mp[0] = 0; mp[1] = 0; mp[2] = 0; mp[3] = 0;
+        int* mp = (int*)&mtx;
+        mp[0] = 0;
+        mp[1] = 0;
+        mp[2] = 0;
+        mp[3] = 0;
         mtx.m11 = scale_y;
         mtx.m00 = scale_x;
         OAM::Render(false, s_jump3_d_marker_sprite, screen[0], screen[1], -1, -1, &mtx);
@@ -482,7 +498,7 @@ void dMgJump3DMario_c::state_hold()
                 dx = -dx;
             }
             if (dx < JUMP3D_TOUCH_HALF_H) {
-                approach_linear2(m_timer, 0, 8 );
+                approach_linear2(m_timer, 0, 8);
             }
         }
     }
@@ -572,7 +588,8 @@ void dMgJump3DMario_c::state_move()
 
             if (t < JUMP3D_TOUCH_HALF_W) {
                 t = ym - az;
-                if (t < 0) t = -t;
+                if (t < 0)
+                    t = -t;
                 if (t < JUMP3D_TOUCH_HALF_H && (int)y < SCREEN_Y_MAX) {
                     Vector3 v;
                     v.x = (ax - JUMP3D_SCREEN_CENTER_X) << 12;
@@ -586,8 +603,9 @@ void dMgJump3DMario_c::state_move()
                         m_anim_idx = 1;
                     m_anm_model.set_anim((*s_jump3_d_anim_table[m_anim_idx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
                     m_anm_model.dExtFrameCtrl_c::curr_frame = 0;
-                    Particle::System::new_simple(PTCL_MG_JUMP3_D_JUMP_A, m_pos.x << 3, m_pos.y << 3,
-                                                m_pos.z << 3);
+                    Particle::System::new_simple(
+                            PTCL_MG_JUMP3_D_JUMP_A, m_pos.x << 3, m_pos.y << 3, m_pos.z << 3
+                    );
                     Particle::System::new_simple(PTCL_MG_JUMP3_D_JUMP_B, v.x << 3, v.y << 3, v.z << 3);
                     Particle::System::new_simple(PTCL_MG_JUMP3_D_JUMP_C, v.x << 3, v.y << 3, v.z << 3);
                     sound_play_bank1_panned(0, m_anim_idx, m_pos.x);
@@ -662,8 +680,8 @@ void dMgJump3DMario_c::start_fall_out()
 void dMgJump3DMario_c::state_rise_out()
 {
     if (m_anm_model.file == s_jump3_d_anim_roll_jump) {
-        if (m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_A) ||
-            m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_B))
+        if (m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_A)
+            || m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_B))
             d3_d_play_se_at_x(NCS_SE_MGS_MJUMP1, m_pos.x);
     }
     if (m_pos.y <= FX32_CONST(384))
@@ -706,8 +724,8 @@ void dMgJump3DMario_c::state_bounce()
     }
 
     if (m_anm_model.file == s_jump3_d_anim_roll_jump) {
-        if (m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_A) != 0 ||
-            m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_B) != 0)
+        if (m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_A) != 0
+            || m_anm_model.dExtFrameCtrl_c::will_hit_frame(JUMP3D_STEP_FRAME_B) != 0)
             d3_d_play_se_at_x(NCS_SE_MGS_MJUMP1, m_pos.x);
     }
 
@@ -862,8 +880,7 @@ dMgJump3DMario_c::~dMgJump3DMario_c()
 }
 
 dMgJump3DMario_c::dMgJump3DMario_c()
-{
-}
+{ }
 
 AnimFile s_jump3_d_mario_jump_anim_file(ASSET_JUMP_BCA);
 AnimFile s_jump3_d_mario_double_jump1_anim_file(ASSET_2JMP1_BCA);
@@ -874,5 +891,5 @@ AnimFile s_jump3_d_mario_struggle_anim_file(ASSET_STRUGGLE_BCA);
 ModelFileA g_mario_model_mg_model_file(ASSET_MARIO_MODEL_MG_BMD);
 
 OamAttr s_jump3_d_marker_oam[1] = {
-    {0x00f8, 0x41f8, 0x001e, 0xffff},
+    { 0x00f8, 0x41f8, 0x001e, 0xffff },
 };

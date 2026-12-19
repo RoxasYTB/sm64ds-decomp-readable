@@ -33,19 +33,22 @@ extern char ITCM_TEXT_START;
 
 CARDRomStat rom_stat;
 
-static inline int CARDi_IsInTcm(u32 buf, u32 len) {
+static inline int CARDi_IsInTcm(u32 buf, u32 len)
+{
     const u32 d = OS_GetDTCMAddress();
-    return (buf + len > (u32)&ITCM_TEXT_START && buf < HW_MAIN_MEM) ||
-           (d < buf + len && d + HW_DTCM_SIZE > buf);
+    return (buf + len > (u32)&ITCM_TEXT_START && buf < HW_MAIN_MEM)
+            || (d < buf + len && d + HW_DTCM_SIZE > buf);
 }
 
-static inline u32 CARDi_GetRomFlag(u32 flag) {
-    const u32 rom_ctrl = *(vu32 *)(HW_ROM_HEADER_BUF + 0x60);
+static inline u32 CARDi_GetRomFlag(u32 flag)
+{
+    const u32 rom_ctrl = *(vu32*)(HW_ROM_HEADER_BUF + 0x60);
     return ((rom_ctrl & ~CARD_COMMAND_MASK) | flag | CARD_READ_MODE | CARD_START | CARD_RESET_HI);
 }
 
-static inline int CARDi_OnReadPageDirect(CARDRomStat *arg) {
-    CARDiCommon *p = &cardi_common;
+static inline int CARDi_OnReadPageDirect(CARDRomStat* arg)
+{
+    CARDiCommon* p = &cardi_common;
     arg;
 
     p->src += CARD_ROM_PAGE_SIZE;
@@ -55,8 +58,9 @@ static inline int CARDi_OnReadPageDirect(CARDRomStat *arg) {
     return (p->len > 0);
 }
 
-static int CARDi_ReadFromCache(CARDRomStat *p) {
-    CARDiCommon *c = &cardi_common;
+static int CARDi_ReadFromCache(CARDRomStat* p)
+{
+    CARDiCommon* c = &cardi_common;
     const u32 cur_page = CARD_ALIGN_HI_BIT(c->src);
 
     if (cur_page == (u32)p->cache_page) {
@@ -66,7 +70,7 @@ static int CARDi_ReadFromCache(CARDRomStat *p) {
         if (len > c->len)
             len = c->len;
 
-        MI_CpuCopy8(p->cache_buf + mod, (void *)c->dst, len);
+        MI_CpuCopy8(p->cache_buf + mod, (void*)c->dst, len);
 
         c->src += len;
         c->dst += len;
@@ -76,10 +80,11 @@ static int CARDi_ReadFromCache(CARDRomStat *p) {
     return (c->len > 0);
 }
 
-static void CARDi_ReadEnd(void) {
-    CARDiCommon *const p = &cardi_common;
+static void CARDi_ReadEnd(void)
+{
+    CARDiCommon* const p = &cardi_common;
     const MIDmaCallback func = p->callback;
-    void *const arg = p->callback_arg;
+    void* const arg = p->callback_arg;
     OSIntrMode bak_psr;
 
     p->cmd->result = CARD_RESULT_SUCCESS;
@@ -95,13 +100,14 @@ static void CARDi_ReadEnd(void) {
     }
 }
 
-static void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
+static void CARDi_SetRomOp(u32 cmd1, u32 cmd2)
+{
     while ((REG_CARD_CNT & CARD_START) != 0)
         ;
 
     REG_CARD_MASTERCNT = CARDMST_SEL_ROM | CARDMST_ENABLE | CARDMST_IF_ENABLE;
     {
-        vu8 *const p_cmd = REG_CARD_CMD;
+        vu8* const p_cmd = REG_CARD_CMD;
         p_cmd[0] = (cmd1 >> (8 * 3));
         p_cmd[1] = (cmd1 >> (8 * 2));
         p_cmd[2] = (cmd1 >> (8 * 1));
@@ -113,7 +119,8 @@ static void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
     }
 }
 
-static inline void CARDi_SetRomOpReadPage1(u32 src) {
+static inline void CARDi_SetRomOpReadPage1(u32 src)
+{
     CARDi_SetRomOp((MROMOP_G_READ_PAGE | (src >> 8)), (src << 24));
 }
 
@@ -123,10 +130,11 @@ typedef struct {
     u32 ctrl;
 } DmaCh;
 
-static void CARDi_SetCardDma(void) {
-    CARDiCommon *const c = &cardi_common;
-    CARDRomStat *const p = &rom_stat;
-    DmaCh *ch = (DmaCh *)(REG_DMA0SAD_ADDR + c->dma * sizeof(DmaCh));
+static void CARDi_SetCardDma(void)
+{
+    CARDiCommon* const c = &cardi_common;
+    CARDRomStat* const p = &rom_stat;
+    DmaCh* ch = (DmaCh*)(REG_DMA0SAD_ADDR + c->dma * sizeof(DmaCh));
     ch->src = REG_CARD_DATA_ADDR;
     ch->dst = c->dst;
     ch->ctrl = 0xaf000001;
@@ -135,8 +143,9 @@ static void CARDi_SetCardDma(void) {
     REG_CARD_CNT = p->ctrl;
 }
 
-static void CARDi_OnReadCard(void) {
-    CARDRomStat *const p = &rom_stat;
+static void CARDi_OnReadCard(void)
+{
+    CARDRomStat* const p = &rom_stat;
 
     if (!CARDi_OnReadPageDirect(p)) {
         MI_StopDma(cardi_common.dma);
@@ -148,8 +157,9 @@ static void CARDi_OnReadCard(void) {
     }
 }
 
-int CARDi_TryReadCardDma(CARDRomStat *p) {
-    CARDiCommon *const c = &cardi_common;
+int CARDi_TryReadCardDma(CARDRomStat* p)
+{
+    CARDiCommon* const c = &cardi_common;
     u32 len;
     int is_async = 0;
     int whole_pages = 0;
@@ -172,8 +182,8 @@ int CARDi_TryReadCardDma(CARDRomStat *p) {
     p->ctrl = CARDi_GetRomFlag(CARD_COMMAND_PAGE);
     if (is_async) {
         OSIntrMode bak_psr = OS_DisableInterrupts();
-        DC_FlushRange((void *)c->dst, c->len);
-        IC_InvalidateRange((void *)c->dst, c->len);
+        DC_FlushRange((void*)c->dst, c->len);
+        IC_InvalidateRange((void*)c->dst, c->len);
         OS_SetIrqFunction(OS_IE_CARD_DATA, CARDi_OnReadCard);
         OS_ResetRequestIrqMask(OS_IE_CARD_DATA);
         OS_EnableIrqMask(OS_IE_CARD_DATA);
@@ -184,8 +194,9 @@ int CARDi_TryReadCardDma(CARDRomStat *p) {
     return is_async;
 }
 
-void CARDi_ReadCard(CARDRomStat *p) {
-    CARDiCommon *const c = &cardi_common;
+void CARDi_ReadCard(CARDRomStat* p)
+{
+    CARDiCommon* const c = &cardi_common;
     for (;;) {
         const u32 len = CARD_ROM_PAGE_SIZE;
         u32 src = CARD_ALIGN_HI_BIT(c->src);
@@ -193,7 +204,7 @@ void CARDi_ReadCard(CARDRomStat *p) {
 
         if ((src != c->src) || ((c->dst & 3) != 0) || (c->len < len)) {
             dst = (u32)p->cache_buf;
-            p->cache_page = (void *)src;
+            p->cache_page = (void*)src;
         } else {
             dst = c->dst;
         }
@@ -207,7 +218,7 @@ void CARDi_ReadCard(CARDRomStat *p) {
                 if ((ctrl & CARD_DATA_READY) != 0) {
                     u32 data = REG_CARD_DATA;
                     if (pos < len)
-                        ((u32 *)dst)[pos++] = data;
+                        ((u32*)dst)[pos++] = data;
                 }
                 if (!(ctrl & CARD_START))
                     break;
@@ -224,8 +235,9 @@ void CARDi_ReadCard(CARDRomStat *p) {
     }
 }
 
-static void CARDi_ReadRomSyncCore(CARDiCommon *c) {
-    CARDRomStat *const p = &rom_stat;
+static void CARDi_ReadRomSyncCore(CARDiCommon* c)
+{
+    CARDRomStat* const p = &rom_stat;
     c;
 
     if (CARDi_ReadFromCache(p)) {
@@ -234,10 +246,12 @@ static void CARDi_ReadRomSyncCore(CARDiCommon *c) {
     CARDi_ReadEnd();
 }
 
-void CARDi_ReadRom(u32 dma, const void *src, void *dst, u32 len, MIDmaCallback callback, void *arg,
-                   int is_async) {
-    CARDRomStat *const p = &rom_stat;
-    CARDiCommon *const c = &cardi_common;
+void CARDi_ReadRom(
+        u32 dma, const void* src, void* dst, u32 len, MIDmaCallback callback, void* arg, int is_async
+)
+{
+    CARDRomStat* const p = &rom_stat;
+    CARDiCommon* const c = &cardi_common;
 
     {
         OSIntrMode bak_psr = OS_DisableInterrupts();
@@ -268,12 +282,14 @@ void CARDi_ReadRom(u32 dma, const void *src, void *dst, u32 len, MIDmaCallback c
     }
 }
 
-void CARD_WaitRomAsync(void) {
+void CARD_WaitRomAsync(void)
+{
     CARDi_WaitAsync();
 }
 
-void CARD_Init(void) {
-    CARDiCommon *const p = &cardi_common;
+void CARD_Init(void)
+{
+    CARDiCommon* const p = &cardi_common;
 
     if (!p->flag) {
         p->flag = CARD_STAT_INIT;

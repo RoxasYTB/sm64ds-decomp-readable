@@ -22,25 +22,25 @@ struct daPgBby_c : dActor_c {
     dBgCh_Actr m_with_mesh_clsn;
 
     Vector3 m_spawn_pos;
-    State *m_state;
-    daPly_c *m_carrier;
+    State* m_state;
+    daPly_c* m_carrier;
 
-    dActor_c *m_mother;
+    dActor_c* m_mother;
     s32 mStateId;
     u16 m_respawn_timer;
-    u8  m_sub_state;
+    u8 m_sub_state;
 
     void check_respawn();
     void check_near_mother();
     void check_dive();
-    int  check_carrier_contact();
+    int check_carrier_contact();
     int guard_step_height();
-    void update_floor_and_walls(dBgCh_Actr *clsn);
+    void update_floor_and_walls(dBgCh_Actr* clsn);
     void update_model_and_shadow();
-    int  state_spat_out_update();
-    int  state_spat_out_enter();
-    int  state_eaten_update();
-    int  state_eaten_enter();
+    int state_spat_out_update();
+    int state_spat_out_enter();
+    int state_eaten_update();
+    int state_eaten_enter();
     int state_walk_to_mother_update();
     int state_walk_to_mother_enter();
     int state_held_update();
@@ -53,15 +53,16 @@ struct daPgBby_c : dActor_c {
     void call_state_enter();
     void change_state(int state);
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
-    virtual s32  on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
 
-    virtual ~daPgBby_c() {}
+    virtual ~daPgBby_c()
+    { }
 };
 
 typedef char DaPgBbyCSizeMustBe0x370[sizeof(daPgBby_c) == 0x370 ? 1 : -1];

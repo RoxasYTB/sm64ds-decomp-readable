@@ -4,7 +4,7 @@
 namespace cstd {
 int sqrt(unsigned long long);
 short atan2(int, int);
-void __assert(const char *, int, const char *, int);
+void __assert(const char*, int, const char*, int);
 }
 
 #endif

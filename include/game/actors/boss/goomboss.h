@@ -27,14 +27,14 @@ struct daKuriKing_c : dEnemyBase_c {
     dExtAnmTexPat_c m_texture_sequence;
     dExtAnmTexSRT_c m_texture_transformer;
     dBgCh_Actr m_with_mesh_clsn;
-    daPly_c *m_talk_player;
+    daPly_c* m_talk_player;
     s32 m_state;
 
     s32 m_spawn_pos_x;
     s32 m_spawn_pos_y;
     s32 m_spawn_pos_z;
     s32 m_mega_mushroom_id;
-    u8  pad_5e0[0x4];
+    u8 pad_5e0[0x4];
     s32 m_current_scale;
     s32 m_goomba_target_speed;
     s32 m_target_scale;
@@ -44,24 +44,24 @@ struct daKuriKing_c : dEnemyBase_c {
     s16 m_max_walk_speed;
     s16 m_scale_phase;
     u16 m_timer;
-    u8  m_left_foot_stepped_on_ground;
-    u8  m_right_foot_stepped_on_ground;
+    u8 m_left_foot_stepped_on_ground;
+    u8 m_right_foot_stepped_on_ground;
 
-    u8  m_foot2_latch;
-    u8  m_foot1_latch;
-    u8  m_spawned_count;
-    u8  m_sub_state;
-    u8  m_size_index;
-    u8  m_hurt_timer;
-    u8  pad_606;
-    u8  m_scale_steps;
-    u8  m_no_shadow;
-    u8  m_launched;
-    u8  m_should_render;
-    u8  m_wave_finished;
-    u8  m_music_started;
+    u8 m_foot2_latch;
+    u8 m_foot1_latch;
+    u8 m_spawned_count;
+    u8 m_sub_state;
+    u8 m_size_index;
+    u8 m_hurt_timer;
+    u8 pad_606;
+    u8 m_scale_steps;
+    u8 m_no_shadow;
+    u8 m_launched;
+    u8 m_should_render;
+    u8 m_wave_finished;
+    u8 m_music_started;
 
-    u8  pad_60d[0x3];
+    u8 pad_60d[0x3];
 
     virtual ~daKuriKing_c();
 
@@ -99,7 +99,7 @@ struct daKuriKing_c : dEnemyBase_c {
     void turn_if_player_behind();
     int calc_walk_anim_speed();
     void update_max_walk_speed();
-    void spawn_hit_particles(dActor_c *other, dCcAcPos_c *clsn, int mode);
+    void spawn_hit_particles(dActor_c* other, dCcAcPos_c* clsn, int mode);
     void handle_cylinder_hits();
     void update_body_matrix();
     void update_cylinders_and_footsteps();

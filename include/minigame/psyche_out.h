@@ -47,7 +47,7 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
         u8 mFrame;
         u8 m_visible;
         u8 m_state;
-        u8 m_type;      
+        u8 m_type;
         u8 pad_1f;
     };
 
@@ -69,15 +69,15 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
     u16 m_timer;
     u16 m_fade_tick;
     u16 m_idle_timer;
-    u8  m_fade;
-    u8  m_touched;
-    u8  m_correct;
-    u8  m_target;
-    u8  m_flash_mode;
-    u8  m_flash_step;
-    u8  m_flash_beats;
-    u8  m_done;
-    u8  pad_5556[0x2];
+    u8 m_fade;
+    u8 m_touched;
+    u8 m_correct;
+    u8 m_target;
+    u8 m_flash_mode;
+    u8 m_flash_step;
+    u8 m_flash_beats;
+    u8 m_done;
+    u8 pad_5556[0x2];
 
     s32 init_resources();
     s32 cleanup_resources();

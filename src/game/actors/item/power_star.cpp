@@ -176,17 +176,18 @@ typedef void (daStar_c::*state_handler)();
 extern AnimFile g_power_star_get_animation_file;
 
 enum {
-    ACTOR_ICE_BLOCK_LL   = 0x12,
-    ACTOR_CAMERA_MARKER  = 0xb1,
-    ACTOR_STAR           = 0xb2,
-    ACTOR_SILVER_STAR    = 0xb3,
-    ACTOR_STAR_MARKER    = 0xb4
+    ACTOR_ICE_BLOCK_LL = 0x12,
+    ACTOR_CAMERA_MARKER = 0xb1,
+    ACTOR_STAR = 0xb2,
+    ACTOR_SILVER_STAR = 0xb3,
+    ACTOR_STAR_MARKER = 0xb4
 };
 
-enum { CUTSCENE_FLAG = ACTOR_UPDATE_MASK_STAR_CUTSCENE };
+enum {
+    CUTSCENE_FLAG = ACTOR_UPDATE_MASK_STAR_CUTSCENE
+};
 
-extern "C" {
-}
+extern "C" { }
 
 extern "C" void death_table_clear_bit(int);
 extern "C" void show_vs_new_star_banner(void);
@@ -204,32 +205,34 @@ extern "C" {
 extern unsigned char g_game_mode;
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
-static inline int is_silver_star(dActor_c *actor) {
+static inline int is_silver_star(dActor_c* actor)
+{
     return actor->actorID == ACTOR_SILVER_STAR;
 }
 
-extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr *o, const Vector3 *src);
+extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* o, const Vector3* src);
 extern "C" {
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 }
 
 extern unsigned char is_area_showing(int idx);
-extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
 
-extern int surface_info_test_flag0_x20(int *p);
+extern int surface_info_test_flag0_x20(int* p);
 extern "C" {
 extern int g_water_height;
 extern signed char g_current_sublevel;
 }
 
-extern void set_star_marker(int i, dActor_c *actor, int v2);
+extern void set_star_marker(int i, dActor_c* actor, int v2);
 extern int is_star_collected_in_cur_level(int star_id);
 extern "C" {
-extern dActor_c *STAR_MARKERS[12];
+extern dActor_c* STAR_MARKERS[12];
 extern u8 g_num_vs_stars_collected;
 extern unsigned char g_current_entrance_id;
 }
@@ -247,7 +250,7 @@ extern u8 g_msg_choice_result;
 
 extern "C" s16 get_angle_to_camera(int i);
 extern "C" {
-extern u8 *g_vs_star_spawn_order;
+extern u8* g_vs_star_spawn_order;
 }
 
 extern "C" {
@@ -280,24 +283,27 @@ extern s32 is_star_collected(s32 level, s32 idx);
 #pragma defer_codegen off
 
 daStar_c::~daStar_c()
-{
-}
+{ }
 
 #pragma defer_codegen on
 
-daStar_c *da_star_c_class_init_star() {
+daStar_c* da_star_c_class_init_star()
+{
     return new daStar_c();
 }
 
-daStar_c *da_star_c_class_init_silver_star() {
+daStar_c* da_star_c_class_init_silver_star()
+{
     return new daStar_c();
 }
 
-daStarBase_c *da_star_base_c_class_init() {
+daStarBase_c* da_star_base_c_class_init()
+{
     return new daStarBase_c();
 }
 
-void *star_camera_spawn(void) {
+void* star_camera_spawn(void)
+{
     return new dActor_c;
 }
 
@@ -308,8 +314,8 @@ s32 daStar_c::init_resources()
     u32 p;
     u32 k;
     s32 kind;
-    char *sp;
-    Vector3 *q;
+    char* sp;
+    Vector3* q;
     Vector3 v;
     Vector3 v2;
 
@@ -340,13 +346,15 @@ s32 daStar_c::init_resources()
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
-        if (m_anm_model1.set_file((BMDFile *)g_power_star_model_file.file_ptr, 1, 1) == 0 ||
-            m_anm_model2.set_file((BMDFile *)g_transparent_star_model_file.file_ptr, 1, STAR_TRANSPARENT_STAR_POLYGON_ID) == 0)
+        if (m_anm_model1.set_file((BMDFile*)g_power_star_model_file.file_ptr, 1, 1) == 0
+            || m_anm_model2.set_file(
+                       (BMDFile*)g_transparent_star_model_file.file_ptr, 1, STAR_TRANSPARENT_STAR_POLYGON_ID
+               ) == 0)
             ret = 0;
     } else {
         load_silver_star_and_number();
-        if (m_anm_model1.set_file((BMDFile *)g_silver_star_model_file.file_ptr, 1, 1) == 0 ||
-            m_anm_model2.set_file((BMDFile *)g_silver_star_model_file.file_ptr, 1, 1) == 0)
+        if (m_anm_model1.set_file((BMDFile*)g_silver_star_model_file.file_ptr, 1, 1) == 0
+            || m_anm_model2.set_file((BMDFile*)g_silver_star_model_file.file_ptr, 1, 1) == 0)
             ret = 0;
     }
 
@@ -364,7 +372,8 @@ s32 daStar_c::init_resources()
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
-        if (g_current_star_id == (param1 & STAR_PARAM_ID_MASK) || sublevel_to_level(g_current_sublevel) > COURSE_RAINBOW_CRUISE)
+        if (g_current_star_id == (param1 & STAR_PARAM_ID_MASK)
+            || sublevel_to_level(g_current_sublevel) > COURSE_RAINBOW_CRUISE)
             m_marker_type = STAR_MARKER_POWER;
         else
             m_marker_type = STAR_MARKER_AUTO;
@@ -376,15 +385,17 @@ s32 daStar_c::init_resources()
         m_marker_type = STAR_MARKER_SILVER;
     }
 
-    m_anm_model1.set_anim((BCAFile *)g_power_star_wait_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    m_anm_model2.set_anim((BCAFile *)g_power_star_wait_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model1.set_anim((BCAFile*)g_power_star_wait_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model2.set_anim((BCAFile*)g_power_star_wait_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
     v2.x = g_star_clsn_offset[0];
     v2.y = g_star_clsn_offset[1];
     v2.z = g_star_clsn_offset[2];
-    md_cc_c.Init(this, v2, FX32_CONST(100), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
+    md_cc_c.Init(
+            this, v2, FX32_CONST(100), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE
+    );
     m_with_mesh_clsn.Init(this, FX32_CONST(80), 0, 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
     mStarID = (u8)(param1 & STAR_PARAM_ID_MASK);
@@ -405,9 +416,9 @@ s32 daStar_c::init_resources()
             v.y = m_pos.y;
             v.z = m_pos.z;
             v.y = v.y + FX32_CONST(10);
-            sp = (char *)dActor_c::spawn(ACTOR_STAR_MARKER, STAR_BASE_PARAM_PLAIN, v, 0, m_saved_area_id, -1);
+            sp = (char*)dActor_c::spawn(ACTOR_STAR_MARKER, STAR_BASE_PARAM_PLAIN, v, 0, m_saved_area_id, -1);
             if (sp != 0) {
-                m_marker_id = ((dActor_c *)sp)->unique_id;
+                m_marker_id = ((dActor_c*)sp)->unique_id;
             } else {
                 return 0;
             }
@@ -449,8 +460,8 @@ s32 daStar_c::init_resources()
     if (!m_bits.visible)
         md_cc_c.flags |= DCC_DISABLED;
 
-    if (mStarID < STAR_NUM_COURSE_STARS && m_kind != KIND_5 && m_kind != KIND_3 && !IsVsMode() &&
-        is_star_collected_in_cur_level(mStarID) != 0) {
+    if (mStarID < STAR_NUM_COURSE_STARS && m_kind != KIND_5 && m_kind != KIND_3 && !IsVsMode()
+        && is_star_collected_in_cur_level(mStarID) != 0) {
         if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
             mark_for_destruction();
             return 0;
@@ -466,9 +477,11 @@ s32 daStar_c::init_resources()
         Event::clear_bit(EVENT_COLLECTING_STAR);
         if (m_kind != KIND_3) {
             if (IsVsMode() || is_silver_star(this)) {
-                sp = (char *)dActor_c::spawn(ACTOR_STAR_MARKER, STAR_BASE_PARAM_VS_OR_SILVER, m_pos, 0, m_saved_area_id, -1);
+                sp = (char*)dActor_c::spawn(
+                        ACTOR_STAR_MARKER, STAR_BASE_PARAM_VS_OR_SILVER, m_pos, 0, m_saved_area_id, -1
+                );
                 if (sp != 0) {
-                    m_marker_id = ((dActor_c *)sp)->unique_id;
+                    m_marker_id = ((dActor_c*)sp)->unique_id;
                 } else {
                     return 0;
                 }
@@ -476,9 +489,9 @@ s32 daStar_c::init_resources()
         }
     }
 
-    sp = (char *)dActor_c::find_with_id(m_marker_id);
+    sp = (char*)dActor_c::find_with_id(m_marker_id);
     if (sp != 0)
-        ((daStarBase_c *)(sp))->link_silver_star_and_star_marker(this);
+        ((daStarBase_c*)(sp))->link_silver_star_and_star_marker(this);
     if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE && mStarID == 7) {
         if (is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), 1) == 0 || g_current_star_id == 1) {
             mark_for_destruction();
@@ -493,9 +506,9 @@ s32 daStar_c::init_resources()
     }
     if (get_bit_in_death_table() != 0 && mStarID == 1 && g_current_sublevel == SUBLEVEL_EX_L_MAP) {
         kill_and_track_in_death_table();
-        sp = (char *)dActor_c::find_with_id(m_marker_id);
+        sp = (char*)dActor_c::find_with_id(m_marker_id);
         if (sp != 0)
-            ((daStarBase_c *)(sp))->link_silver_star_and_star_marker(0);
+            ((daStarBase_c*)(sp))->link_silver_star_and_star_marker(0);
     }
     return ret;
 }
@@ -516,7 +529,9 @@ int daStarBase_c::init_resources()
     v0.x = 0;
     v0.y = -FX32_CONST(80);
     v0.z = 0;
-    md_cc_ac_pos_c.Init(this, v0, FX32_CONST(80), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
+    md_cc_ac_pos_c.Init(
+            this, v0, FX32_CONST(80), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE
+    );
     dBgCh_Gnd ground;
     ground.start_detecting_water();
 
@@ -538,10 +553,12 @@ int daStarBase_c::init_resources()
     m_state = 0;
 
     if (kind == daStar_c::KIND_6) {
-        void *sp;
-        sp = dActor_c::spawn(ACTOR_STAR, mStarID | STAR_PARAM_COIN_STAR | STAR_PARAM_NO_MARKER, m_pos, 0, m_area_id, -1);
+        void* sp;
+        sp = dActor_c::spawn(
+                ACTOR_STAR, mStarID | STAR_PARAM_COIN_STAR | STAR_PARAM_NO_MARKER, m_pos, 0, m_area_id, -1
+        );
         if (sp != 0) {
-            ((daStar_c *)sp)->m_bits.switch_star = 1;
+            ((daStar_c*)sp)->m_bits.switch_star = 1;
         }
         m_model.set_file(dExtSimpleModel_c::load_file(g_star_base_model_file), 1, STAR_BASE_POLYGON_ID);
         return 0;
@@ -553,7 +570,9 @@ int daStarBase_c::init_resources()
         v4.x = 0;
         v4.y = -FX32_CONST(80);
         v4.z = 0;
-        md_cc_ac_pos_c.Init(this, v4, FX32_CONST(80), FX32_CONST(160), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0);
+        md_cc_ac_pos_c.Init(
+                this, v4, FX32_CONST(80), FX32_CONST(160), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0
+        );
         m_appear_timer = 0;
     } else if (kind == daStar_c::KIND_5) {
         m_state = daStar_c::STATE_LAND;
@@ -573,11 +592,13 @@ int daStarBase_c::init_resources()
 
     if (m_state != 0) {
         dExtSimpleModel_c::load_file(g_number_model_file);
-        if (m_model.set_file(dExtSimpleModel_c::load_file(g_star_box_model_file), 1, STAR_BOX_POLYGON_ID) == 0) {
+        if (m_model.set_file(dExtSimpleModel_c::load_file(g_star_box_model_file), 1, STAR_BOX_POLYGON_ID)
+            == 0) {
             return 0;
         }
     } else {
-        if (m_model.set_file(dExtSimpleModel_c::load_file(g_star_base_model_file), 1, STAR_BASE_POLYGON_ID) == 0) {
+        if (m_model.set_file(dExtSimpleModel_c::load_file(g_star_base_model_file), 1, STAR_BASE_POLYGON_ID)
+            == 0) {
             return 0;
         }
     }
@@ -599,8 +620,8 @@ int daStarBase_c::init_resources()
 
     if (g_game_mode == GAME_MODE_VS)
         r3 = 1;
-    if (r3 == 0 && sublevel_to_level(g_current_sublevel) == COURSE_CASTLE &&
-        is_star_collected_in_cur_level(mStarID) != 0) {
+    if (r3 == 0 && sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+        && is_star_collected_in_cur_level(mStarID) != 0) {
         mark_for_destruction();
         return 0;
     }
@@ -630,7 +651,7 @@ int daStar_c::Behavior()
         }
         if ((g_next_actor_update_mask & CUTSCENE_FLAG) != 0) {
             if ((int)((m_flags & CUTSCENE_FLAG) != 0) != 0) {
-                dActor_c *p = m_eating_player;
+                dActor_c* p = m_eating_player;
                 if (p != 0)
                     p->m_flags |= CUTSCENE_FLAG;
             }
@@ -705,13 +726,15 @@ int daStarBase_c::Behavior()
             int rad = FX32_CONST(160);
             if (m_state != 0)
                 rad = FX32_CONST(200);
-            this->drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, rad, d + FX32_CONST(40), STAR_SHADOW_ALPHA);
+            this->drop_shadow_rad_height(
+                    m_shadow_model, m_shadow_mtx, rad, d + FX32_CONST(40), STAR_SHADOW_ALPHA
+            );
         }
     }
     if (m_state != 0) {
         if (m_bits.visible) {
             if (m_state != daStar_c::STATE_FLY_TO_MARKER && md_cc_ac_pos_c.other_owner != 0) {
-                dActor_c *a = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
+                dActor_c* a = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
                 if (a != 0) {
                     if ((md_cc_ac_pos_c.hit_flags & (DCC_YOSHI_TONGUE | DCC_PLAYER)) != 0) {
                         m_hit_actor = a;
@@ -748,7 +771,8 @@ int daStarBase_c::Render()
     return 1;
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
@@ -785,16 +809,19 @@ int daStarBase_c::cleanup_resources()
 
 void daStarBase_c::on_pending_destroy()
 {
-    dActor_c *star = dActor_c::find_with_id(m_linked_star_id);
-    if (star == 0) return;
-    if (star->m_death_table_id >= 0) return;
+    dActor_c* star = dActor_c::find_with_id(m_linked_star_id);
+    if (star == 0)
+        return;
+    if (star->m_death_table_id >= 0)
+        return;
     death_table_clear_bit(m_linked_star_death_table_id);
 }
 
-void daStar_c::state_launch() {
-    dActor_c *other;
+void daStar_c::state_launch()
+{
+    dActor_c* other;
     s32 area;
-    struct Vector3 *op;
+    struct Vector3* op;
     struct Vector3 v0;
     struct Vector3 v1;
     struct Vector3 v2;
@@ -851,14 +878,15 @@ void daStar_c::state_launch() {
     probe_ground();
 }
 
-void daStar_c::state_rise() {
+void daStar_c::state_rise()
+{
     if (m_speed.y <= -FX32_CONST(32)) {
-        dActor_c *other = dActor_c::find_with_id(m_marker_id);
+        dActor_c* other = dActor_c::find_with_id(m_marker_id);
         if (other == 0 || vec3_horz_dist(&m_pos, &other->m_pos) == 0) {
             m_speed.y = FX32_CONST(24);
             m_state = STATE_LAND;
         } else {
-            Vector3 *pp = &other->m_pos;
+            Vector3* pp = &other->m_pos;
             Vector3 v;
             int yv;
             v.x = pp->x;
@@ -877,11 +905,15 @@ void daStar_c::state_rise() {
     probe_ground();
 }
 
-void daStar_c::state_fly_to_marker() {
-    dActor_c *o = dActor_c::find_with_id(m_marker_id);
-    if (o == 0) { mark_for_destruction(); return; }
+void daStar_c::state_fly_to_marker()
+{
+    dActor_c* o = dActor_c::find_with_id(m_marker_id);
+    if (o == 0) {
+        mark_for_destruction();
+        return;
+    }
     if (vec3_horz_dist(&m_pos, &o->m_pos) < m_horz_speed) {
-        int *src = &o->m_pos.x;
+        int* src = &o->m_pos.x;
         m_pos.x = src[0];
         m_pos.y = src[1];
         m_pos.z = src[2];
@@ -900,7 +932,8 @@ void daStar_c::state_fly_to_marker() {
     probe_ground();
 }
 
-void daStar_c::state_land() {
+void daStar_c::state_land()
+{
     if (m_speed.y <= -FX32_CONST(24)) {
         stop_motion();
         md_cc_c.flags &= ~DCC_DISABLED;
@@ -916,7 +949,8 @@ void daStar_c::state_land() {
     probe_ground();
 }
 
-void daStar_c::StateIdle() {
+void daStar_c::StateIdle()
+{
     int spd;
     int spd2;
     int en;
@@ -974,8 +1008,7 @@ void daStar_c::StateIdle() {
                 else
                     m_appear_timer = 0;
             }
-            if (m_appear_timer >= lim + STAR_APPEAR_END_OFFSET &&
-                !m_bits.appeared) {
+            if (m_appear_timer >= lim + STAR_APPEAR_END_OFFSET && !m_bits.appeared) {
                 m_bits.appeared = 1;
                 sound_play_bank2_2_d(NCS_SE_SYS_STAR_APPEAR);
             }
@@ -1027,24 +1060,28 @@ void daStar_c::StateIdle() {
     check_pickup();
 }
 
-void daStar_c::state_touched() {
+void daStar_c::state_touched()
+{
     collect(m_player);
 }
 
-int daStar_c::pick_collect_sound_id() {
+int daStar_c::pick_collect_sound_id()
+{
     if (is_actor_id(this, ACTOR_SILVER_STAR)) {
         unsigned char idx = m_player->m_player_no;
         m_sound_obj_sound_id = g_num_stage_stars[idx] + STAR_SILVER_SOUND_BASE;
     } else {
         if (IsVsMode())
             m_sound_obj_sound_id = STAR_COLLECT_SOUND_VS;
-        else m_sound_obj_sound_id = STAR_COLLECT_SOUND;
+        else
+            m_sound_obj_sound_id = STAR_COLLECT_SOUND;
     }
     return m_sound_obj_sound_id;
 }
 
-void daStar_c::state_collect_begin() {
-    daPly_c *common;
+void daStar_c::state_collect_begin()
+{
+    daPly_c* common;
     u8 state;
 
     common = m_player;
@@ -1065,9 +1102,9 @@ void daStar_c::state_collect_begin() {
         m_seq_timer = 0;
 
         {
-            Vector3 *src = &m_player->m_pos;
+            Vector3* src = &m_player->m_pos;
 
-            Vector3 *cache = &m_home_pos;
+            Vector3* cache = &m_home_pos;
             m_home_pos.x = src->x;
             m_home_pos.y = src->y;
             m_home_pos.z = src->z;
@@ -1093,9 +1130,13 @@ void daStar_c::state_collect_begin() {
         stop_motion();
 
         if (common->m_is_underwater != 0) {
-            m_anm_model1.set_anim((BCAFile *)g_power_star_swim_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_anm_model1.set_anim(
+                    (BCAFile*)g_power_star_swim_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+            );
         } else {
-            m_anm_model1.set_anim((BCAFile *)g_power_star_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_anm_model1.set_anim(
+                    (BCAFile*)g_power_star_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+            );
         }
 
         {
@@ -1108,7 +1149,7 @@ void daStar_c::state_collect_begin() {
         }
     } else {
         if ((common)->is_state_no_control() != 0) {
-            int *s = &m_player->m_pos.x;
+            int* s = &m_player->m_pos.x;
             m_pos.x = s[0];
             m_pos.y = s[1];
             m_pos.z = s[2];
@@ -1132,8 +1173,9 @@ void daStar_c::state_collect_begin() {
     m_particle[0] = m_particle[1];
 }
 
-void daStar_c::state_collect_hold() {
-    int *s = &m_player->m_pos.x;
+void daStar_c::state_collect_hold()
+{
+    int* s = &m_player->m_pos.x;
     m_pos.x = s[0];
     m_pos.y = s[1];
     m_pos.z = s[2];
@@ -1149,11 +1191,12 @@ void daStar_c::state_collect_hold() {
     ++m_music_timer;
 }
 
-void daStar_c::state_collect_talk() {
+void daStar_c::state_collect_talk()
+{
     u32 r2v;
     u32 b2;
     bool st;
-    int *src;
+    int* src;
     u8 st2;
 
     src = &m_player->m_pos.x;
@@ -1206,32 +1249,33 @@ void daStar_c::state_collect_talk() {
     } else {
         if (m_kind == KIND_9) {
             st2 = STAR_PROMPT_KIND9_TALK_STATE;
-LA:
-        if (m_bits.answer == 0) {
-            u16 *star_flags = &m_star_flags;
-            *star_flags = (*star_flags & ~STAR_FLAG_CHOICE_MASK) | ((g_msg_choice_result & STAR_CHOICE_MASK) << STAR_FLAG_CHOICE_SHIFT);
-            {
-                u32 b3 = m_bits.answer;
-                if (b3 == STAR_ANSWER_YES) {
-                    sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE);
-                } else if (b3 != STAR_ANSWER_NO) {
-                    m_bits.answer = 0;
-                } else {
-                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_BACK);
+        LA:
+            if (m_bits.answer == 0) {
+                u16* star_flags = &m_star_flags;
+                *star_flags = (*star_flags & ~STAR_FLAG_CHOICE_MASK)
+                        | ((g_msg_choice_result & STAR_CHOICE_MASK) << STAR_FLAG_CHOICE_SHIFT);
+                {
+                    u32 b3 = m_bits.answer;
+                    if (b3 == STAR_ANSWER_YES) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE);
+                    } else if (b3 != STAR_ANSWER_NO) {
+                        m_bits.answer = 0;
+                    } else {
+                        sound_play_bank2_2_d(NCS_SE_SYS_KEY_BACK);
+                    }
                 }
             }
-        }
-        m_seq_timer = STAR_STATE_COLLECT_TALK_SEQ_TIMER_FRAMES;
-        if (m_player->is_in_no_control_kind(st2) == 0) {
-            m_talk_step = SAVE_STEP_WAIT_ANSWER;
-            m_state = STATE_SAVE_MESSAGE;
-            m_seq_timer = 0;
-            m_player->m_flags &= ~CUTSCENE_FLAG;
-            KuppaScript::End();
-        }
-        m_anm_model1.Advance();
-        spawn_collect_effects();
-        return;
+            m_seq_timer = STAR_STATE_COLLECT_TALK_SEQ_TIMER_FRAMES;
+            if (m_player->is_in_no_control_kind(st2) == 0) {
+                m_talk_step = SAVE_STEP_WAIT_ANSWER;
+                m_state = STATE_SAVE_MESSAGE;
+                m_seq_timer = 0;
+                m_player->m_flags &= ~CUTSCENE_FLAG;
+                KuppaScript::End();
+            }
+            m_anm_model1.Advance();
+            spawn_collect_effects();
+            return;
         }
         if (mStarID == 0 || is_collect_talk_level() != 0) {
             st2 = 1;
@@ -1244,7 +1288,8 @@ LA:
     spawn_collect_effects();
 }
 
-void daStar_c::state_save_message() {
+void daStar_c::state_save_message()
+{
     if (m_kind == KIND_9) {
         if (m_music_timer < STAR_STATE_SAVE_MESSAGE_MUSIC_TIMER_FRAMES_LIMIT) {
             Sound::change_music_volume(0, FX32_CONST(127));
@@ -1255,46 +1300,47 @@ void daStar_c::state_save_message() {
     }
     m_prev_angle.y = m_player->m_angle.y;
     switch (m_talk_step) {
-    case SAVE_STEP_WAIT_ANSWER:
-        if (m_player->get_talk_state() == PLAYER_TALK_NONE) {
-            u32 t = m_bits.answer;
-            if (t == STAR_ANSWER_YES) {
-                Message::display_saving(MSG_SAVING);
-                m_talk_step++;
-                m_player->m_state_flags |= PLAYER_SF_HELD_BY_MESSAGE;
-            } else if (t == STAR_ANSWER_NO) {
-                m_talk_step += SAVE_STEP_STAR_COUNT - SAVE_STEP_WAIT_ANSWER;
-                Message::end_talk();
+        case SAVE_STEP_WAIT_ANSWER:
+            if (m_player->get_talk_state() == PLAYER_TALK_NONE) {
+                u32 t = m_bits.answer;
+                if (t == STAR_ANSWER_YES) {
+                    Message::display_saving(MSG_SAVING);
+                    m_talk_step++;
+                    m_player->m_state_flags |= PLAYER_SF_HELD_BY_MESSAGE;
+                } else if (t == STAR_ANSWER_NO) {
+                    m_talk_step += SAVE_STEP_STAR_COUNT - SAVE_STEP_WAIT_ANSWER;
+                    Message::end_talk();
+                }
             }
-        }
-        break;
-    case SAVE_STEP_WAIT_SAVED:
-        if (g_msg_box_open == 0) {
-            m_talk_step++;
-        }
-        break;
-    case SAVE_STEP_STAR_COUNT:
-        if (m_player->show_star_count_message() != 0) {
-            m_talk_step++;
-        } else {
-            m_talk_step += SAVE_STEP_FINISH - SAVE_STEP_STAR_COUNT;
-        }
-        break;
-    case SAVE_STEP_WAIT_COUNT_CLOSED:
-        if (g_msg_box_open == 0) {
-            Message::end_talk();
-            m_talk_step++;
-        }
-        break;
-    case SAVE_STEP_FINISH:
-        m_player->m_state_flags &= ~PLAYER_SF_HELD_BY_MESSAGE;
-        m_bits.visible = 0;
-        finish_collection();
-        break;
+            break;
+        case SAVE_STEP_WAIT_SAVED:
+            if (g_msg_box_open == 0) {
+                m_talk_step++;
+            }
+            break;
+        case SAVE_STEP_STAR_COUNT:
+            if (m_player->show_star_count_message() != 0) {
+                m_talk_step++;
+            } else {
+                m_talk_step += SAVE_STEP_FINISH - SAVE_STEP_STAR_COUNT;
+            }
+            break;
+        case SAVE_STEP_WAIT_COUNT_CLOSED:
+            if (g_msg_box_open == 0) {
+                Message::end_talk();
+                m_talk_step++;
+            }
+            break;
+        case SAVE_STEP_FINISH:
+            m_player->m_state_flags &= ~PLAYER_SF_HELD_BY_MESSAGE;
+            m_bits.visible = 0;
+            finish_collection();
+            break;
     }
 }
 
-void daStar_c::state_bounce() {
+void daStar_c::state_bounce()
+{
     check_bounds();
     m_prev_pos.y = m_pos.y;
     update_wm_clsn(m_with_mesh_clsn, 2);
@@ -1321,20 +1367,23 @@ void daStar_c::state_bounce() {
     update_sparkle_effect();
 }
 
-void daStar_c::state_wait_marker() {
-    daStarBase_c *actor;
+void daStar_c::state_wait_marker()
+{
+    daStarBase_c* actor;
 
-    actor = (daStarBase_c *)dActor_c::find_with_id(m_marker_id);
+    actor = (daStarBase_c*)dActor_c::find_with_id(m_marker_id);
     if (actor == 0) {
         find_marker();
         return;
     }
-    if (actor == 0) return;
+    if (actor == 0)
+        return;
 
     if (!m_bits.visible) {
         if (mStarID != g_vs_star_spawn_order[g_num_vs_stars_collected])
             return;
-        if (actor->m_appear_timer != 0) return;
+        if (actor->m_appear_timer != 0)
+            return;
 
         m_bits.visible = 1;
         maybe_add_star_marker();
@@ -1342,7 +1391,8 @@ void daStar_c::state_wait_marker() {
         return;
     }
 
-    if (!actor->m_bits.hold) return;
+    if (!actor->m_bits.hold)
+        return;
 
     m_bits.no_pickup = 0;
     m_state_timer = STAR_STATE_WAIT_MARKER_STATE_TIMER_FRAMES;
@@ -1353,7 +1403,7 @@ void daStar_c::state_wait_marker() {
     md_cc_c.flags &= ~DCC_DISABLED;
 
     {
-        daPly_c *player = static_cast<daPly_c *>(actor->m_hit_actor);
+        daPly_c* player = static_cast<daPly_c*>(actor->m_hit_actor);
         if (!IsVsMode() || player == 0)
             return;
 
@@ -1363,7 +1413,8 @@ void daStar_c::state_wait_marker() {
     }
 }
 
-void daStar_c::state_play_and_end() {
+void daStar_c::state_play_and_end()
+{
     m_anm_model1.Advance();
     spawn_pose_effects();
     if (!m_anm_model1.Finished())
@@ -1371,9 +1422,10 @@ void daStar_c::state_play_and_end() {
     mark_for_destruction();
 }
 
-void daStar_c::state_spin_and_end() {
-    char *p;
-    int *src;
+void daStar_c::state_spin_and_end()
+{
+    char* p;
+    int* src;
     unsigned short t;
 
     m_seq_timer += 1;
@@ -1383,8 +1435,8 @@ void daStar_c::state_spin_and_end() {
         if (t == STAR_SPIN_VS_STAR_FRAME) {
             give_vs_stars(m_player->m_player_no, 1);
             Vector3 center = this->compute_star_center();
-            p = (char *)m_player;
-            spawn_number(center, g_num_stage_stars[m_player->m_player_no], 1, 0, (dActor_c *)p);
+            p = (char*)m_player;
+            spawn_number(center, g_num_stage_stars[m_player->m_player_no], 1, 0, (dActor_c*)p);
             untrack_star(m_marker_slot);
         }
         m_bits.visible = 0;
@@ -1406,21 +1458,23 @@ void daStar_c::state_spin_and_end() {
     }
 }
 
-int daStar_c::is_collect_talk_level() {
+int daStar_c::is_collect_talk_level()
+{
     int lv = sublevel_to_level(g_current_sublevel);
-    if (lv == COURSE_KOOPA1 || lv == COURSE_KOOPA2 || lv == COURSE_KOOPA3 || lv == COURSE_EX_MARIO ||
-        lv == COURSE_EX_LUIGI || lv == COURSE_EX_WARIO || lv == COURSE_CASTLE)
+    if (lv == COURSE_KOOPA1 || lv == COURSE_KOOPA2 || lv == COURSE_KOOPA3 || lv == COURSE_EX_MARIO
+        || lv == COURSE_EX_LUIGI || lv == COURSE_EX_WARIO || lv == COURSE_CASTLE)
         return STAR_TALK_COLLECT_LEVEL;
     return 0;
 }
 
-void daStar_c::find_marker() {
-    daStarBase_c *found;
+void daStar_c::find_marker()
+{
+    daStarBase_c* found;
     if (dActor_c::find_with_id(m_marker_id))
         return;
     found = 0;
     for (;;) {
-        found = (daStarBase_c *)dActor_c::find_with_actor_id(ACTOR_STAR_MARKER, found);
+        found = (daStarBase_c*)dActor_c::find_with_actor_id(ACTOR_STAR_MARKER, found);
         if (!found)
             return;
         if (mStarID == found->mStarID) {
@@ -1437,7 +1491,8 @@ void daStar_c::find_marker() {
     found->link_silver_star_and_star_marker(this);
 }
 
-void daStar_c::aim_arc_to(Vector3 *p, int n) {
+void daStar_c::aim_arc_to(Vector3* p, int n)
+{
     int dy = p->y - m_pos.y;
     if (dy < 0)
         dy = -dy;
@@ -1469,57 +1524,67 @@ void daStar_c::aim_arc_to(Vector3 *p, int n) {
     m_prev_angle.y = vec3_horz_angle(&m_pos, p);
 }
 
-void daStar_c::stop_motion() {
+void daStar_c::stop_motion()
+{
     m_speed.y = 0;
     m_vert_accel = 0;
     m_terminal_velocity = 0;
     m_horz_speed = 0;
 }
 
-void daStar_c::set_default_gravity() {
+void daStar_c::set_default_gravity()
+{
     m_vert_accel = -FX32_CONST(1.375);
     m_terminal_velocity = -FX32_CONST(32);
 }
 
-void daStar_c::check_pickup() {
+void daStar_c::check_pickup()
+{
     void* o;
-    daPly_c *b;
+    daPly_c* b;
     int flags;
     unsigned int id;
 
     id = md_cc_c.other_owner;
-    if (id == 0) return;
+    if (id == 0)
+        return;
     o = dActor_c::find_with_id(id);
-    if (o == 0) return;
-    b = (daPly_c *)o;
+    if (o == 0)
+        return;
+    b = (daPly_c*)o;
 
     flags = md_cc_c.hit_flags;
     if (flags & DCC_PLAYER) {
-        if (b->m_is_no_control != 0) return;
+        if (b->m_is_no_control != 0)
+            return;
         if (Event::get_bit(STAR_EVENT_BIT_COLLECTING) != 0)
             return;
         if (collect(b) == 0)
             return;
-        if (m_kind != KIND_6) return;
+        if (m_kind != KIND_6)
+            return;
         o = dActor_c::find_with_id(m_marker_id);
         if (o == 0)
             return;
-        ((daStarBase_c *)o)->collect();
+        ((daStarBase_c*)o)->collect();
     } else {
         if (flags & DCC_YOSHI_TONGUE) {
-            if (b->m_is_no_control != 0) return;
+            if (b->m_is_no_control != 0)
+                return;
             if (Event::get_bit(STAR_EVENT_BIT_COLLECTING) != 0)
                 return;
-            if (m_kind != KIND_6) return;
+            if (m_kind != KIND_6)
+                return;
             o = dActor_c::find_with_id(m_marker_id);
             if (o == 0)
                 return;
-            ((daStarBase_c *)o)->collect();
+            ((daStarBase_c*)o)->collect();
         }
     }
 }
 
-int daStar_c::collect(daPly_c *player) {
+int daStar_c::collect(daPly_c* player)
+{
     void* found;
     int r5;
     u8 r4;
@@ -1528,7 +1593,7 @@ int daStar_c::collect(daPly_c *player) {
     m_state = STATE_TOUCHED;
     found = dActor_c::find_with_id(m_marker_id);
     if (found) {
-        ((daStarBase_c *)((char *)found))->link_silver_star_and_star_marker(0);
+        ((daStarBase_c*)((char*)found))->link_silver_star_and_star_marker(0);
     }
     m_player = player;
 
@@ -1553,8 +1618,8 @@ int daStar_c::collect(daPly_c *player) {
     {
         int t1;
         int t2;
-        if (r4 != 0 && !(t1 = (g_game_mode == GAME_MODE_VS)) && !(t2 = (actorID == ACTOR_SILVER_STAR)) &&
-            m_home_state != STATE_WAIT_MARKER) {
+        if (r4 != 0 && !(t1 = (g_game_mode == GAME_MODE_VS)) && !(t2 = (actorID == ACTOR_SILVER_STAR))
+            && m_home_state != STATE_WAIT_MARKER) {
             if (mStarID == 0) {
                 sb = player->set_no_control_state(r4, STAR_COLLECT_MSG_FIRST_STAR, 0);
                 Message::prepare_talk();
@@ -1585,8 +1650,8 @@ int daStar_c::collect(daPly_c *player) {
 
         {
             int b3;
-            if (!IsVsMode() && !(b3 = (actorID == ACTOR_SILVER_STAR)) && mStarID < STAR_NUM_COURSE_STARS &&
-                m_home_state != STATE_WAIT_MARKER) {
+            if (!IsVsMode() && !(b3 = (actorID == ACTOR_SILVER_STAR)) && mStarID < STAR_NUM_COURSE_STARS
+                && m_home_state != STATE_WAIT_MARKER) {
                 g_collected_star_id = mStarID;
                 if (is_star_collected_in_cur_level(mStarID) != 0) {
                     g_new_star_collected = 0;
@@ -1597,14 +1662,15 @@ int daStar_c::collect(daPly_c *player) {
                 if (r5 != 0) {
                     int lvl;
                     if (m_bits.coin_reward != 0 && found != 0) {
-                        ((dActor_c *)found)->track_in_death_table();
+                        ((dActor_c*)found)->track_in_death_table();
                     }
                     lvl = sublevel_to_level(g_current_sublevel);
                     if (lvl <= STAR_LAST_COIN_RECORD_LEVEL) {
                         int rec = SaveData::get_coin_record(lvl);
                         if (rec < num_coins()) {
                             SaveData::set_coin_record_if_higher(
-                                lvl, (u8)(g_num_coins[player->m_player_no] & STAR_NUM_COIN_RECORD_MASK));
+                                    lvl, (u8)(g_num_coins[player->m_player_no] & STAR_NUM_COIN_RECORD_MASK)
+                            );
                         }
                     }
                 }
@@ -1638,16 +1704,19 @@ int daStar_c::collect(daPly_c *player) {
     return 0;
 }
 
-s32 daStar_c::on_yoshi_try_eat() {
+s32 daStar_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_SWALLOW;
 }
 
-void daStar_c::on_turn_into_egg(daPly_c &player) {
+void daStar_c::on_turn_into_egg(daPly_c& player)
+{
     return collect_by_egg(&player);
 }
 
-void daStar_c::collect_by_egg(daPly_c *player) {
-    daStarBase_c *marker = (daStarBase_c *)dActor_c::find_with_id(m_marker_id);
+void daStar_c::collect_by_egg(daPly_c* player)
+{
+    daStarBase_c* marker = (daStarBase_c*)dActor_c::find_with_id(m_marker_id);
     if (marker != 0)
         marker->link_silver_star_and_star_marker(0);
 
@@ -1657,7 +1726,8 @@ void daStar_c::collect_by_egg(daPly_c *player) {
     collect(player);
 }
 
-void daStar_c::maybe_add_star_marker() {
+void daStar_c::maybe_add_star_marker()
+{
     signed char g1 = g_current_sublevel;
     int t;
     if (g1 == SUBLEVEL_CASTLE_2F) {
@@ -1686,7 +1756,8 @@ void daStar_c::maybe_add_star_marker() {
 void daStar_c::add_star_marker()
 {
     s8 i;
-    if (m_marker_slot >= 0) return;
+    if (m_marker_slot >= 0)
+        return;
     for (i = 0; i < STAR_NUM_MARKER_SLOTS; i++) {
         if (STAR_MARKERS[i] != 0)
             continue;
@@ -1700,8 +1771,9 @@ void daStar_c::add_star_marker()
         } else {
             if (m_marker_type == STAR_MARKER_POWER) {
                 int f43c;
-                if (m_bits.collected_model ||
-                    (((f43c = m_kind) == KIND_5 || f43c == KIND_7) && is_star_collected_in_cur_level(mStarID) != 0))
+                if (m_bits.collected_model
+                    || (((f43c = m_kind) == KIND_5 || f43c == KIND_7)
+                        && is_star_collected_in_cur_level(mStarID) != 0))
                     m_marker_type = STAR_MARKER_COLLECTED;
             }
             set_star_marker(i, this, m_marker_type);
@@ -1717,7 +1789,8 @@ void daStar_c::add_star_marker()
     }
 }
 
-void daStar_c::check_bounds() {
+void daStar_c::check_bounds()
+{
     int v;
     int y;
     v = m_pos.x;
@@ -1740,10 +1813,11 @@ void daStar_c::check_bounds() {
     return_to_home();
 }
 
-void daStar_c::return_to_home() {
-    daStarBase_c *a;
+void daStar_c::return_to_home()
+{
+    daStarBase_c* a;
 
-    a = (daStarBase_c *)dActor_c::find_with_id(m_marker_id);
+    a = (daStarBase_c*)dActor_c::find_with_id(m_marker_id);
     if (a == 0) {
         mark_for_destruction();
         return;
@@ -1751,7 +1825,7 @@ void daStar_c::return_to_home() {
 
     if (m_home_state == STATE_WAIT_MARKER) {
         m_pos = m_home_pos;
-        d_bg_ch_actr_set_actor_pos((dBgCh_Actr *)(void *)&m_with_mesh_clsn, &m_pos);
+        d_bg_ch_actr_set_actor_pos((dBgCh_Actr*)(void*)&m_with_mesh_clsn, &m_pos);
         m_state = m_home_state;
         stop_motion();
         md_cc_c.flags |= DCC_DISABLED;
@@ -1777,17 +1851,18 @@ void daStar_c::return_to_home() {
     }
 
     m_pos = m_home_pos;
-    d_bg_ch_actr_set_actor_pos((dBgCh_Actr *)(void *)&m_with_mesh_clsn, &m_pos);
+    d_bg_ch_actr_set_actor_pos((dBgCh_Actr*)(void*)&m_with_mesh_clsn, &m_pos);
     m_state = m_home_state;
     m_speed.y = FX32_CONST(32);
     set_default_gravity();
     m_state_timer = STAR_RETURN_TO_HOME_STATE_TIMER_FRAMES;
 }
 
-void daStar_c::on_bounce_land() {
+void daStar_c::on_bounce_land()
+{
     struct Vector3 v;
     struct Vector3 w;
-    dActor_c *p;
+    dActor_c* p;
     int r;
 
     if (m_bits.no_pickup) {
@@ -1814,10 +1889,11 @@ void daStar_c::on_bounce_land() {
     }
     set_default_gravity();
     m_safe_pos = m_pos;
-    p = (dActor_c *)closest_player();
-    if (p == 0) return;
+    p = (dActor_c*)closest_player();
+    if (p == 0)
+        return;
     {
-        int *s = &p->m_pos.x;
+        int* s = &p->m_pos.x;
         v.x = s[0];
         v.y = s[1];
         v.z = s[2];
@@ -1832,14 +1908,15 @@ void daStar_c::on_bounce_land() {
         }
         m_prev_angle.y += DEG(180);
     } else {
-        dActor_c *q = farthest_player();
+        dActor_c* q = farthest_player();
         if (q != 0) {
             m_prev_angle.y = vec3_horz_angle(&m_pos, &q->m_pos);
         }
     }
 }
 
-void daStar_c::update_water() {
+void daStar_c::update_water()
+{
     struct Vector3 v;
     int tx, ty, tz, ta;
 
@@ -1866,7 +1943,7 @@ void daStar_c::update_water() {
         v.z = tz;
         rc.set_obj_and_pos(v, this);
         if (rc.detect_clsn() != 0) {
-            if (surface_info_test_flag0_x20((int *)&rc.surface) != 0) {
+            if (surface_info_test_flag0_x20((int*)&rc.surface) != 0) {
                 m_water_height = rc.clsn_y;
                 g_water_height = m_water_height;
                 if (m_water_height >= m_pos.y + FX32_CONST(60)) {
@@ -1887,7 +1964,8 @@ void daStar_c::update_water() {
     }
 }
 
-void daStar_c::finish_collection() {
+void daStar_c::finish_collection()
+{
     if (m_anm_model1.Finished() == 0)
         return;
     stop_collect_sound_obj();
@@ -1905,7 +1983,8 @@ void daStar_c::finish_collection() {
     Event::clear_bit(EVENT_COLLECTING_STAR);
 }
 
-void daStar_c::update_model_matrix() {
+void daStar_c::update_model_matrix()
+{
     struct Vector3 v;
     s16* ang;
     int t;
@@ -1934,7 +2013,8 @@ void daStar_c::update_model_matrix() {
     draw_shadow();
 }
 
-void daStar_c::draw_shadow() {
+void daStar_c::draw_shadow()
+{
     int r2, rad, delta, r8, t;
     int flag2;
 
@@ -1973,10 +2053,11 @@ void daStar_c::draw_shadow() {
     drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, r8, t, STAR_SHADOW_ALPHA);
 }
 
-Vector3 daStar_c::compute_star_center() {
+Vector3 daStar_c::compute_star_center()
+{
     Vector3 result;
-    Vector3 *out = &result;
-    daStar_c *b = this;
+    Vector3* out = &result;
+    daStar_c* b = this;
     Matrix4x3 local;
     Vector3 zero;
     zero.x = 0;
@@ -1999,7 +2080,7 @@ Vector3 daStar_c::compute_star_center() {
     vec3_lsl_in_place(&b->m_center, STAR_CENTER_OFFSET_SHIFT);
     VEC_Add(&b->m_center, &b->m_pos, &b->m_center);
     {
-        int *p = &b->m_center.y;
+        int* p = &b->m_center.y;
         *p = b->m_anm_model1.data.bones->scale_x * STAR_CENTER_LIFT_SCALE + *p;
     }
     out->x = b->m_center.x;
@@ -2008,7 +2089,8 @@ Vector3 daStar_c::compute_star_center() {
     return result;
 }
 
-void daStar_c::update_trail_effect() {
+void daStar_c::update_trail_effect()
+{
     Vector3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
@@ -2017,7 +2099,8 @@ void daStar_c::update_trail_effect() {
     m_particle[0] = Particle::System::New(m_particle[0], PTCL_STAR_TRAIL, v.x, v.y, v.z, 0, 0);
 }
 
-void daStar_c::spawn_collect_effects() {
+void daStar_c::spawn_collect_effects()
+{
     Vector3 vc;
     if (m_anm_model1.Finished())
         return;
@@ -2036,13 +2119,14 @@ void daStar_c::spawn_collect_effects() {
     m_particle[1] = Particle::System::New(m_particle[1], PTCL_STAR_COLLECT_B, vc.x, vc.y, vc.z, 0, 0);
 }
 
-void daStar_c::spawn_pose_effects() {
-    ModelBone *root;
+void daStar_c::spawn_pose_effects()
+{
+    ModelBone* root;
 
     root = m_anm_model1.data.bones;
 
-    if (!m_anm_model1.Finished() && (((u32)m_anm_model1.curr_frame << 4) >> 0x10) >= STAR_POSE_FIRST_FRAME &&
-        root->scale_x != 0) {
+    if (!m_anm_model1.Finished() && (((u32)m_anm_model1.curr_frame << 4) >> 0x10) >= STAR_POSE_FIRST_FRAME
+        && root->scale_x != 0) {
         struct Vector3 v1 = this->compute_star_center();
         m_particle[0] = Particle::System::New(m_particle[0], PTCL_STAR_POSE, v1.x, v1.y, v1.z, 0, 0);
         return;
@@ -2054,7 +2138,8 @@ void daStar_c::spawn_pose_effects() {
     Particle::System::new_simple(PTCL_STAR_POSE_END, v2.x, v2.y, v2.z);
 }
 
-void daStar_c::update_sparkle_effect() {
+void daStar_c::update_sparkle_effect()
+{
     if (m_sparkle_timer == 0)
         return;
     m_sparkle_timer--;
@@ -2065,38 +2150,46 @@ void daStar_c::update_sparkle_effect() {
     m_particle[2] = Particle::System::New(m_particle[2], PTCL_STAR_SPARKLE, pos.x, pos.y, pos.z, 0, 0);
 }
 
-void daStar_c::update_silver_trail_effect() {
+void daStar_c::update_silver_trail_effect()
+{
     if (!is_actor_id(this, ACTOR_SILVER_STAR))
         return;
     Vector3 v = this->compute_star_center();
     m_particle[3] = Particle::System::New(m_particle[3], PTCL_SILVER_STAR_TRAIL, v.x, v.y, v.z, 0, 0);
 }
 
-void daStar_c::empty_collect_talk_step() {
-}
+void daStar_c::empty_collect_talk_step()
+{ }
 
-void daStar_c::stop_collect_sound_obj() {
+void daStar_c::stop_collect_sound_obj()
+{
     unsigned int id;
-    daSoundObj_c *a;
-    if (m_sound_obj_mode == 0) return;
+    daSoundObj_c* a;
+    if (m_sound_obj_mode == 0)
+        return;
     id = m_sound_obj_id;
-    if (id == 0) return;
-    a = (daSoundObj_c *)dActor_c::find_with_id(id);
+    if (id == 0)
+        return;
+    a = (daSoundObj_c*)dActor_c::find_with_id(id);
     if (a != 0) {
-        if (m_sound_obj_mode == 1) a->m_counter_limit = 0;
-        else a->mark_for_destruction();
+        if (m_sound_obj_mode == 1)
+            a->m_counter_limit = 0;
+        else
+            a->mark_for_destruction();
     }
     m_sound_obj_id = 0;
 }
 
-void daStar_c::spawn_sound_obj6() {
+void daStar_c::spawn_sound_obj6()
+{
     if (m_sound_obj6_state != SOUND_OBJ6_IDLE)
         return;
     if (spawn_sound_obj(STAR_SOUND_OBJ_AMBIENT))
         m_sound_obj6_state = STAR_SOUND_OBJ6_SPAWNED;
 }
 
-int daStar_c::rearm_sound_obj6() {
+int daStar_c::rearm_sound_obj6()
+{
     m_sound_obj6_state = SOUND_OBJ6_IDLE;
     return 1;
 }
@@ -2114,7 +2207,8 @@ void daStarBase_c::collect()
     Particle::System::new_simple(PTCL_STAR_MARKER_COLLECT_C, m_pos.x, m_pos.y, m_pos.z);
 }
 
-void daStar_c::probe_ground() {
+void daStar_c::probe_ground()
+{
     dBgCh_Gnd rc;
     Vector3 v;
     v.x = m_pos.x;
@@ -2129,11 +2223,13 @@ void daStar_c::probe_ground() {
         m_ground_y = STAR_GROUND_Y_NONE;
 }
 
-int daStar_c::place_camera_at_star_camera(dCamera_c *cam) {
-    dActor_c *a = 0;
+int daStar_c::place_camera_at_star_camera(dCamera_c* cam)
+{
+    dActor_c* a = 0;
     for (;;) {
         a = dActor_c::find_with_actor_id(ACTOR_CAMERA_MARKER, a);
-        if (a == 0) break;
+        if (a == 0)
+            break;
         if (mStarID == (a->param1 & STAR_PARAM_ID_MASK)) {
             cam->set_look_at(m_pos);
             cam->set_pos(a->m_pos);
@@ -2143,7 +2239,8 @@ int daStar_c::place_camera_at_star_camera(dCamera_c *cam) {
     return 0;
 }
 
-void daStar_c::place_camera_on_ring(dCamera_c *cam) {
+void daStar_c::place_camera_on_ring(dCamera_c* cam)
+{
     Vector3 vec[2];
     int flag;
     int dist;
@@ -2159,9 +2256,9 @@ void daStar_c::place_camera_on_ring(dCamera_c *cam) {
     dist = vec3_dist(&vec[0], &m_cam_pos);
 
     unsigned short mode = m_cam_seq;
-    flag = ((mode == STAR_CAM_SEQ_APPEAR_START && (dist > FX32_CONST(1000) || dist < FX32_CONST(500))) ||
-            (mode != STAR_CAM_SEQ_APPEAR_START && dist > FX32_CONST(1000))) &&
-           is_area_showing(m_saved_area_id);
+    flag = ((mode == STAR_CAM_SEQ_APPEAR_START && (dist > FX32_CONST(1000) || dist < FX32_CONST(500)))
+            || (mode != STAR_CAM_SEQ_APPEAR_START && dist > FX32_CONST(1000)))
+            && is_area_showing(m_saved_area_id);
 
     while (1) {
         if (r6 >= STAR_CAM_TRY_DROP_FAR)
@@ -2175,8 +2272,10 @@ void daStar_c::place_camera_on_ring(dCamera_c *cam) {
 
         if (flag) {
             short ang = vec3_horz_angle(&vec[0], &m_cam_pos);
-            vec[0].x = FX_SinIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].x;
-            vec[0].z = FX_CosIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].z;
+            vec[0].x = FX_SinIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4) * STAR_CAM_PUSH_DISTANCE
+                    + vec[0].x;
+            vec[0].z = FX_CosIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4) * STAR_CAM_PUSH_DISTANCE
+                    + vec[0].z;
             cam->set_pos(vec[0]);
         } else {
             if (!is_area_showing(m_area_id))
@@ -2215,9 +2314,10 @@ void daStar_c::place_camera_on_ring(dCamera_c *cam) {
     }
 }
 
-void daStar_c::step_camera_cutscene() {
+void daStar_c::step_camera_cutscene()
+{
     Vector3 v;
-    dCamera_c *cam;
+    dCamera_c* cam;
 
     if ((g_next_actor_update_mask & CUTSCENE_FLAG) == 0)
         return;
@@ -2231,81 +2331,81 @@ void daStar_c::step_camera_cutscene() {
     v.z = m_pos.z;
 
     switch (m_cam_seq) {
-    case STAR_CAM_SEQ_FLY_START:
-    {
-        Vector3 *s1 = &cam->lookAt;
-        Vector3 *s2 = &cam->pos;
-        m_cam_look_at.x = s1->x;
-        m_cam_look_at.y = s1->y;
-        m_cam_look_at.z = s1->z;
-        m_cam_pos.x = s2->x;
-        m_cam_pos.y = s2->y;
-        m_cam_pos.z = s2->z;
-    }
-        place_camera_at_star_camera(cam);
-        cam->set_flag_3();
-        if (place_camera_at_star_camera(cam) == 0)
-            place_camera_on_ring(cam);
-        m_cam_seq += 1;
-        break;
-    case STAR_CAM_SEQ_FLY:
-        if (m_state != STATE_FLY_TO_MARKER)
-            return;
-        cam->set_look_at(v);
-        break;
-    case STAR_CAM_SEQ_APPEAR_START:
-    {
-        Vector3 *s1 = &cam->lookAt;
-        Vector3 *s2 = &cam->pos;
-        m_cam_look_at.x = s1->x;
-        m_cam_look_at.y = s1->y;
-        m_cam_look_at.z = s1->z;
-        m_cam_pos.x = s2->x;
-        m_cam_pos.y = s2->y;
-        m_cam_pos.z = s2->z;
-    }
-        cam->set_flag_3();
-        if (place_camera_at_star_camera(cam) == 0)
-            place_camera_on_ring(cam);
-        m_cam_seq += 1;
-        break;
-    case STAR_CAM_SEQ_APPEAR:
-        cam->set_look_at(v);
-        if (m_scale.x == FX32_ONE || m_scale.x == 0)
-            m_cam_seq = STAR_CAM_SEQ_APPEAR_WAIT;
-        break;
-    case STAR_CAM_SEQ_RESTORE:
-        cam->set_look_at(m_cam_look_at);
-        cam->set_pos(m_cam_pos);
-        m_cam_seq += 1;
-        break;
-    case STAR_CAM_SEQ_END:
-        cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-        m_flags &= ~CUTSCENE_FLAG;
-        g_next_actor_update_mask &= ~CUTSCENE_FLAG;
-        m_cam_seq = STAR_CAM_SEQ_NONE;
-        m_area_id = m_saved_area_id;
-        break;
-    default:
-        m_cam_seq += 1;
-        break;
+        case STAR_CAM_SEQ_FLY_START: {
+            Vector3* s1 = &cam->lookAt;
+            Vector3* s2 = &cam->pos;
+            m_cam_look_at.x = s1->x;
+            m_cam_look_at.y = s1->y;
+            m_cam_look_at.z = s1->z;
+            m_cam_pos.x = s2->x;
+            m_cam_pos.y = s2->y;
+            m_cam_pos.z = s2->z;
+        }
+            place_camera_at_star_camera(cam);
+            cam->set_flag_3();
+            if (place_camera_at_star_camera(cam) == 0)
+                place_camera_on_ring(cam);
+            m_cam_seq += 1;
+            break;
+        case STAR_CAM_SEQ_FLY:
+            if (m_state != STATE_FLY_TO_MARKER)
+                return;
+            cam->set_look_at(v);
+            break;
+        case STAR_CAM_SEQ_APPEAR_START: {
+            Vector3* s1 = &cam->lookAt;
+            Vector3* s2 = &cam->pos;
+            m_cam_look_at.x = s1->x;
+            m_cam_look_at.y = s1->y;
+            m_cam_look_at.z = s1->z;
+            m_cam_pos.x = s2->x;
+            m_cam_pos.y = s2->y;
+            m_cam_pos.z = s2->z;
+        }
+            cam->set_flag_3();
+            if (place_camera_at_star_camera(cam) == 0)
+                place_camera_on_ring(cam);
+            m_cam_seq += 1;
+            break;
+        case STAR_CAM_SEQ_APPEAR:
+            cam->set_look_at(v);
+            if (m_scale.x == FX32_ONE || m_scale.x == 0)
+                m_cam_seq = STAR_CAM_SEQ_APPEAR_WAIT;
+            break;
+        case STAR_CAM_SEQ_RESTORE:
+            cam->set_look_at(m_cam_look_at);
+            cam->set_pos(m_cam_pos);
+            m_cam_seq += 1;
+            break;
+        case STAR_CAM_SEQ_END:
+            cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+            m_flags &= ~CUTSCENE_FLAG;
+            g_next_actor_update_mask &= ~CUTSCENE_FLAG;
+            m_cam_seq = STAR_CAM_SEQ_NONE;
+            m_area_id = m_saved_area_id;
+            break;
+        default:
+            m_cam_seq += 1;
+            break;
     }
 }
 
-void daStar_c::link_random_free_marker() {
-    daStarBase_c *found;
-    daStarBase_c *arr[STAR_NUM_FREE_MARKERS] = {0};
+void daStar_c::link_random_free_marker()
+{
+    daStarBase_c* found;
+    daStarBase_c* arr[STAR_NUM_FREE_MARKERS] = { 0 };
     int cnt;
     unsigned int idx;
 
     found = 0;
     cnt = 0;
     do {
-        found = (daStarBase_c *)dActor_c::find_with_actor_id(ACTOR_STAR_MARKER, found);
-        if (found == 0) break;
-        if ((found->m_state == STATE_LAND && dActor_c::find_with_id(found->m_linked_star_id) == 0) ||
-            (found->m_state != STATE_LAUNCH && found->m_bits.hold &&
-             dActor_c::find_with_id(found->m_linked_star_id) == 0)) {
+        found = (daStarBase_c*)dActor_c::find_with_actor_id(ACTOR_STAR_MARKER, found);
+        if (found == 0)
+            break;
+        if ((found->m_state == STATE_LAND && dActor_c::find_with_id(found->m_linked_star_id) == 0)
+            || (found->m_state != STATE_LAUNCH && found->m_bits.hold
+                && dActor_c::find_with_id(found->m_linked_star_id) == 0)) {
             arr[cnt] = found;
             cnt++;
         }
@@ -2313,24 +2413,27 @@ void daStar_c::link_random_free_marker() {
 
     idx = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) % (unsigned int)cnt;
     found = arr[idx];
-    if (found == 0) return;
+    if (found == 0)
+        return;
     m_marker_id = found->unique_id;
     found->link_silver_star_and_star_marker(this);
 }
 
-void daStar_c::relink_marker() {
-    daStarBase_c *a = (daStarBase_c *)dActor_c::find_with_id(m_marker_id);
+void daStar_c::relink_marker()
+{
+    daStarBase_c* a = (daStarBase_c*)dActor_c::find_with_id(m_marker_id);
     int* s;
     m_bits.water = WATER_NONE;
     s = &a->m_pos.x;
     m_pos.x = s[0];
     m_pos.y = s[1];
     m_pos.z = s[2];
-    d_bg_ch_actr_set_actor_pos((dBgCh_Actr *)(void *)&m_with_mesh_clsn, &m_pos);
+    d_bg_ch_actr_set_actor_pos((dBgCh_Actr*)(void*)&m_with_mesh_clsn, &m_pos);
     if (a->m_state == STATE_LAND) {
         m_home_state = a->m_linked_star_state;
         m_state = m_home_state;
-        if (m_state != STATE_IDLE) return;
+        if (m_state != STATE_IDLE)
+            return;
         stop_motion();
     } else {
         a->m_bits.hold = 0;
@@ -2342,14 +2445,16 @@ void daStar_c::relink_marker() {
     }
 }
 
-u8 daStar_c::pick_talk_state() {
+u8 daStar_c::pick_talk_state()
+{
     int c, a, b;
     unsigned char r2 = mStarID;
     if (r2 == STAR_ID_UNRECORDED)
         return STAR_TALK_UNRECORDED;
 
     a = g_game_mode == GAME_MODE_VS;
-    if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = m_home_state) == STATE_WAIT_MARKER)
+    if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false
+        || (c = m_home_state) == STATE_WAIT_MARKER)
         return STAR_TALK_VS_OR_MARKER;
 
     if (r2 == 0 || is_collect_talk_level() != 0)
@@ -2360,24 +2465,28 @@ u8 daStar_c::pick_talk_state() {
 void daStarBase_c::spawn_red_coin_star_if_necessary()
 {
     Vector3 v;
-    daStar_c *star;
+    daStar_c* star;
     int y;
-    if (m_bits.spawned) return;
-    if (num_red_coins() != STAR_NUM_RED_COINS) return;
+    if (m_bits.spawned)
+        return;
+    if (num_red_coins() != STAR_NUM_RED_COINS)
+        return;
     v.x = m_pos.x;
     y = m_pos.y;
     v.y = y;
     v.z = m_pos.z;
     v.y = y + FX32_CONST(120);
-    star = (daStar_c *)dActor_c::spawn(ACTOR_STAR, mStarID, v, 0, m_area_id, -1);
-    if (star == 0) return;
+    star = (daStar_c*)dActor_c::spawn(ACTOR_STAR, mStarID, v, 0, m_area_id, -1);
+    if (star == 0)
+        return;
     star->add_star_marker();
     star->m_bits.coin_reward = 1;
     star->m_marker_id = unique_id;
     m_bits.spawned = 1;
 }
 
-void daStar_c::seek_new_marker(daPly_c *player, int gate) {
+void daStar_c::seek_new_marker(daPly_c* player, int gate)
+{
     if (gate == 0) {
         struct Vector3 pos[2];
         bool b;
@@ -2398,12 +2507,14 @@ void daStar_c::seek_new_marker(daPly_c *player, int gate) {
     link_random_free_marker();
 }
 
-void daStarBase_c::link_silver_star_and_star_marker(daStar_c *star) {
+void daStarBase_c::link_silver_star_and_star_marker(daStar_c* star)
+{
     if (star != 0) {
         m_linked_star_id = star->unique_id;
         m_linked_star_state = star->m_state;
         short s = star->m_death_table_id;
-        if (s >= 0) m_linked_star_death_table_id = s;
+        if (s >= 0)
+            m_linked_star_death_table_id = s;
     } else {
         m_linked_star_death_table_id = -1;
         m_linked_star_id = 0;
@@ -2422,7 +2533,8 @@ void unload_silver_star_and_number(void)
     g_silver_star_model_file.Release();
 }
 
-void daStar_c::set_switch_state(int r1) {
+void daStar_c::set_switch_state(int r1)
+{
     if (r1 == 0) {
         m_bits.switch_on = 0;
         if (g_next_actor_update_mask & CUTSCENE_FLAG)
@@ -2435,7 +2547,8 @@ void daStar_c::set_switch_state(int r1) {
     m_bits.switch_on = 1;
 }
 
-void daStar_c::collect_no_pose(daPly_c *arg) {
+void daStar_c::collect_no_pose(daPly_c* arg)
+{
     m_player = arg;
     m_player->m_flags |= CUTSCENE_FLAG;
     m_flags |= CUTSCENE_FLAG;
@@ -2447,15 +2560,16 @@ void daStar_c::collect_no_pose(daPly_c *arg) {
     sound_play_bank2_2_d(NCS_SE_SYS_GET_STAR);
 }
 
-void daStar_c::check_ice_block() {
-    dActor_c *o;
+void daStar_c::check_ice_block()
+{
+    dActor_c* o;
     if (m_ice_checked)
         return;
     o = dActor_c::find_with_actor_id(ACTOR_ICE_BLOCK_LL, 0);
     while (o) {
         if (vec3_dist(&m_pos, &o->m_pos) < FX32_CONST(200)) {
             m_in_ice_block = 1;
-            ((daObjIceBlock_c *)o)->m_contained_actor = this;
+            ((daObjIceBlock_c*)o)->m_contained_actor = this;
             break;
         }
         o = dActor_c::find_with_actor_id(ACTOR_ICE_BLOCK_LL, o);
@@ -2463,10 +2577,11 @@ void daStar_c::check_ice_block() {
     m_ice_checked = 1;
 }
 
-void daStar_c::spawn_collect_sound_obj(int arg) {
+void daStar_c::spawn_collect_sound_obj(int arg)
+{
     if (m_sound_obj_id != 0)
         return;
-    daSoundObj_c *s = (daSoundObj_c *)spawn_sound_obj(STAR_SOUND_OBJ_COLLECT);
+    daSoundObj_c* s = (daSoundObj_c*)spawn_sound_obj(STAR_SOUND_OBJ_COLLECT);
     if (s == 0)
         return;
     m_sound_obj_id = s->unique_id;
@@ -2474,11 +2589,16 @@ void daStar_c::spawn_collect_sound_obj(int arg) {
     s->m_volume = arg;
 }
 
-void daStar_c::init_kind8() {
+void daStar_c::init_kind8()
+{
     struct Vector3 v;
     m_kind = KIND_8;
-    m_anm_model1.set_anim((struct BCAFile *)g_power_star_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    m_anm_model2.set_anim((struct BCAFile *)g_power_star_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model1.set_anim(
+            (struct BCAFile*)g_power_star_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
+    m_anm_model2.set_anim(
+            (struct BCAFile*)g_power_star_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     v.x = g_star_clsn_offset[0];
     v.y = g_star_clsn_offset[1];
     v.z = g_star_clsn_offset[2];
@@ -2488,10 +2608,11 @@ void daStar_c::init_kind8() {
     m_bits.visible = 1;
 }
 
-void daStar_c::init_kind9() {
+void daStar_c::init_kind9()
+{
     m_kind = KIND_9;
-    m_anm_model1.set_anim((BCAFile *)g_power_star_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    m_anm_model2.set_anim((BCAFile *)g_power_star_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model1.set_anim((BCAFile*)g_power_star_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model2.set_anim((BCAFile*)g_power_star_get_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     {
         Vector3 v;
         v.x = g_star_clsn_offset[0];
@@ -2505,7 +2626,8 @@ void daStar_c::init_kind9() {
     m_state = STATE_COLLECT_HOLD;
 }
 
-void daStar_c::reset_appearance() {
+void daStar_c::reset_appearance()
+{
     m_scale.x = 0;
     m_scale.y = 0;
     m_scale.z = 0;
@@ -2516,8 +2638,9 @@ void daStar_c::reset_appearance() {
     m_state_timer = 0;
 }
 
-void force_da_star_base_c_dtor_order() {
-    daStarBase_c *p = 0;
+void force_da_star_base_c_dtor_order()
+{
+    daStarBase_c* p = 0;
     delete p;
     p->~daStarBase_c();
     sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
@@ -2534,18 +2657,9 @@ AnimFile g_power_star_wait_animation_file(ASSET_OBJ_STAR_WAIT_BCA);
 AnimFile g_power_star_open_animation_file(ASSET_OBJ_STAR_OPEN_BCA);
 
 state_handler s_power_star_states[14] = {
-    &daStar_c::state_launch,
-    &daStar_c::state_rise,
-    &daStar_c::state_fly_to_marker,
-    &daStar_c::state_land,
-    &daStar_c::StateIdle,
-    &daStar_c::state_collect_begin,
-    &daStar_c::state_collect_hold,
-    &daStar_c::state_collect_talk,
-    &daStar_c::state_bounce,
-    &daStar_c::state_wait_marker,
-    &daStar_c::state_touched,
-    &daStar_c::state_save_message,
-    &daStar_c::state_play_and_end,
-    &daStar_c::state_spin_and_end,
+    &daStar_c::state_launch,       &daStar_c::state_rise,         &daStar_c::state_fly_to_marker,
+    &daStar_c::state_land,         &daStar_c::StateIdle,          &daStar_c::state_collect_begin,
+    &daStar_c::state_collect_hold, &daStar_c::state_collect_talk, &daStar_c::state_bounce,
+    &daStar_c::state_wait_marker,  &daStar_c::state_touched,      &daStar_c::state_save_message,
+    &daStar_c::state_play_and_end, &daStar_c::state_spin_and_end,
 };

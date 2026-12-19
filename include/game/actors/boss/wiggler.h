@@ -14,7 +14,7 @@ struct daHanachan_c : dEnemyBase_c {
     struct State {
         void (daHanachan_c::*m_init)();
         void (daHanachan_c::*m_main)();
-        const char *m_name;
+        const char* m_name;
     };
 
     dExtAnmModel_c m_anm_models[5];
@@ -23,30 +23,30 @@ struct daHanachan_c : dEnemyBase_c {
     Vector3 m_segment_pos[5];
     Vector3 m_segment_scale[5];
     Vector3s m_segment_rot[5];
-    u8  pad_462[0x2];
+    u8 pad_462[0x2];
     s32 m_segment_spacing[5];
     dCcAcPos_c md_cc_cs1[5];
     dCcAcPos_c md_cc_cs2[5];
     s16 m_segment_bounce_phase[5];
-    u8  m_segment_bounce_timer[5];
-    u8  pad_707[0x1];
+    u8 m_segment_bounce_timer[5];
+    u8 pad_707[0x1];
     dBgCh_Actr m_with_mesh_clsn;
 
     s32 m_state;
-    daPly_c *m_player;
+    daPly_c* m_player;
     Vector3 m_home_pos;
     s16 m_target_angle_y;
-    u8  m_state_timer;
-    u8  m_health;
-    u8  m_death_delay;
-    u8  m_death_segment;
-    u8  m_intro_done;
-    u8  m_falling;
-    u8  m_defeated;
-    u8  m_drive_camera;
-    u8  mStarID;
-    u8  m_star_track_id;
-    void *m_particle;
+    u8 m_state_timer;
+    u8 m_health;
+    u8 m_death_delay;
+    u8 m_death_segment;
+    u8 m_intro_done;
+    u8 m_falling;
+    u8 m_defeated;
+    u8 m_drive_camera;
+    u8 mStarID;
+    u8 m_star_track_id;
+    void* m_particle;
 
     virtual ~daHanachan_c();
 
@@ -79,7 +79,7 @@ struct daHanachan_c : dEnemyBase_c {
     void state_demo_wait_init();
     void set_state(int state);
     void exec_state();
-    int  is_stomped_by(dCcAcPos_c *cyl, dActor_c *actor);
+    int is_stomped_by(dCcAcPos_c* cyl, dActor_c* actor);
     void handle_player_hits();
     void update_segments();
     void update_segment_models();

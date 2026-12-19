@@ -10,16 +10,18 @@ typedef struct FSDirPosWords {
     u32 w[3];
 } FSDirPosWords;
 
-static inline void FSi_CopyDirPos(FSDirPos *dst, const FSDirPos *src) {
-    *(FSDirPosWords *)dst = *(const FSDirPosWords *)src;
+static inline void FSi_CopyDirPos(FSDirPos* dst, const FSDirPos* src)
+{
+    *(FSDirPosWords*)dst = *(const FSDirPosWords*)src;
 }
 
 typedef struct FSFileIDWords {
     u32 w[2];
 } FSFileIDWords;
 
-static inline void FSi_CopyFileID(FSFileID *dst, const FSFileID *src) {
-    *(FSFileIDWords *)dst = *(const FSFileIDWords *)src;
+static inline void FSi_CopyFileID(FSFileID* dst, const FSFileID* src)
+{
+    *(FSFileIDWords*)dst = *(const FSFileIDWords*)src;
 }
 
 typedef struct FSDirEntry {
@@ -46,16 +48,16 @@ typedef struct FSArchiveFNT {
 } FSArchiveFNT;
 
 typedef struct FSiSyncReadParam {
-    FSArchive *arc;
+    FSArchive* arc;
     u32 pos;
 } FSiSyncReadParam;
 
-int FSi_TranslateCommand(FSFile *p_file, int command);
+int FSi_TranslateCommand(FSFile* p_file, int command);
 char sFsArchiveSeparator[] = ":/";
 
-void FSi_ReadTable(FSiSyncReadParam *p, void *dst, u32 len);
-void FSi_SeekDirDirect(FSFile *p_dir, u32 id);
-int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len);
+void FSi_ReadTable(FSiSyncReadParam* p, void* dst, u32 len);
+void FSi_SeekDirDirect(FSFile* p_dir, u32 id);
+int FSi_StrNICmp(const u8* str1, const u8* str2, int len);
 }
 
 #include "nitro/os/os_cpu_mode.h"
@@ -69,33 +71,36 @@ int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len);
 #define FS_PACK_2_CHARS_MAX 0xff00
 
 extern "C" {
-static inline int FSi_IsArchiveSync(FSArchive *p_arc) {
+static inline int FSi_IsArchiveSync(FSArchive* p_arc)
+{
     if (p_arc->flag & FS_ARCHIVE_FLAG_IS_SYNC)
         return 1;
     return 0;
 }
 
-void FSi_ReadTable(FSiSyncReadParam *p, void *dst, u32 len) {
-    FSArchive *p_arc = p->arc;
+void FSi_ReadTable(FSiSyncReadParam* p, void* dst, u32 len)
+{
+    FSArchive* p_arc = p->arc;
     p_arc->flag |= FS_ARCHIVE_FLAG_IS_SYNC;
     switch (p_arc->table_func(p_arc, dst, p->pos, len)) {
-    case FS_RESULT_SUCCESS:
-    case FS_RESULT_FAILURE:
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_IS_SYNC;
-        break;
-    case FS_RESULT_PROC_ASYNC: {
-        OSIntrMode saved = OS_DisableInterrupts();
-        while (FSi_IsArchiveSync(p_arc)) {
-            OS_SleepThread(&p_arc->sync_q);
+        case FS_RESULT_SUCCESS:
+        case FS_RESULT_FAILURE:
+            p_arc->flag &= ~FS_ARCHIVE_FLAG_IS_SYNC;
+            break;
+        case FS_RESULT_PROC_ASYNC: {
+            OSIntrMode saved = OS_DisableInterrupts();
+            while (FSi_IsArchiveSync(p_arc)) {
+                OS_SleepThread(&p_arc->sync_q);
+            }
+            OS_RestoreInterrupts(saved);
+            break;
         }
-        OS_RestoreInterrupts(saved);
-        break;
-    }
     }
     p->pos += len;
 }
 
-void FSi_SeekDirDirect(FSFile *p_dir, u32 id) {
+void FSi_SeekDirDirect(FSFile* p_dir, u32 id)
+{
     p_dir->stat |= FS_FILE_STATUS_SYNC;
     p_dir->arg.seekdir.pos.arc = p_dir->arc;
     p_dir->arg.seekdir.pos.pos = 0;
@@ -104,7 +109,8 @@ void FSi_SeekDirDirect(FSFile *p_dir, u32 id) {
     FSi_TranslateCommand(p_dir, FS_COMMAND_SEEKDIR);
 }
 
-int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len) {
+int FSi_StrNICmp(const u8* str1, const u8* str2, int len)
+{
     int i;
     for (i = 0; i < len; i++) {
         u32 c = str1[i] - 'A';
@@ -119,27 +125,30 @@ int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len) {
     return 0;
 }
 
-void FSi_ReadFileCommand(FSFile *p_file) {
-    FSArchive *p_arc = p_file->arc;
+void FSi_ReadFileCommand(FSFile* p_file)
+{
+    FSArchive* p_arc = p_file->arc;
     u32 len = p_file->arg.readfile.len;
     u32 pos = p_file->prop.file.pos;
-    void *dst = p_file->arg.readfile.dst;
+    void* dst = p_file->arg.readfile.dst;
     p_file->prop.file.pos += len;
     p_arc->read_func(p_arc, dst, pos, len);
 }
 
-void FSi_WriteFileCommand(FSFile *p_file) {
-    FSArchive *p_arc = p_file->arc;
+void FSi_WriteFileCommand(FSFile* p_file)
+{
+    FSArchive* p_arc = p_file->arc;
     u32 len = p_file->arg.writefile.len;
     u32 pos = p_file->prop.file.pos;
-    const void *src = p_file->arg.writefile.src;
+    const void* src = p_file->arg.writefile.src;
     p_file->prop.file.pos += len;
     p_arc->write_func(p_arc, src, pos, len);
 }
 
-int FSi_SeekDirCommand(FSFile *p_dir) {
-    FSArchive *p_arc = p_dir->arc;
-    FSDirPos *arg = &p_dir->arg.seekdir.pos;
+int FSi_SeekDirCommand(FSFile* p_dir)
+{
+    FSArchive* p_arc = p_dir->arc;
+    FSDirPos* arg = &p_dir->arg.seekdir.pos;
     FSArchiveFNT fnt_entry;
     FSiSyncReadParam param;
 
@@ -162,8 +171,9 @@ typedef struct FSiDirEntryHead {
     u16 id;
 } FSiDirEntryHead;
 
-int FSi_ReadDirCommand(FSFile *p_dir) {
-    FSDirEntry *p_entry = p_dir->arg.readdir.p_entry;
+int FSi_ReadDirCommand(FSFile* p_dir)
+{
+    FSDirEntry* p_entry = p_dir->arg.readdir.p_entry;
     FSiDirEntryHead head;
     FSiSyncReadParam param;
     u8 len;
@@ -201,16 +211,18 @@ int FSi_ReadDirCommand(FSFile *p_dir) {
     return FS_RESULT_SUCCESS;
 }
 
-static inline int FSi_IsNameChar(int c) {
+static inline int FSi_IsNameChar(int c)
+{
     int f = 0;
     if (c != '\0' && c != '/' && c != '\\')
         f = 1;
     return f;
 }
 
-int FSi_FindPathCommand(FSFile *p_dir) {
+int FSi_FindPathCommand(FSFile* p_dir)
+{
     int find_dir = p_dir->arg.findpath.find_directory;
-    const u8 *path = (const u8 *)p_dir->arg.findpath.path;
+    const u8* path = (const u8*)p_dir->arg.findpath.path;
     u8 c;
 
     int want_dir;
@@ -282,12 +294,13 @@ int FSi_FindPathCommand(FSFile *p_dir) {
     return FS_RESULT_SUCCESS;
 }
 
-int FSi_GetPathCommand(FSFile *p_file) {
-    FSArchive *p_arc;
+int FSi_GetPathCommand(FSFile* p_file)
+{
+    FSArchive* p_arc;
     FSDirEntry entry;
     FSFile tmp;
 
-    FSGetPathInfo *m;
+    FSGetPathInfo* m;
     int dir_id;
     int file_id;
     u32 i;
@@ -376,7 +389,7 @@ int FSi_GetPathCommand(FSFile *p_file) {
     }
 
     {
-        u8 *buf = m->buf;
+        u8* buf = m->buf;
         int count;
 
         if (buf == 0)
@@ -450,8 +463,9 @@ int FSi_GetPathCommand(FSFile *p_file) {
     }
 }
 
-int FSi_OpenFileFastCommand(FSFile *p_file) {
-    FSArchive *p_arc = p_file->arc;
+int FSi_OpenFileFastCommand(FSFile* p_file)
+{
+    FSArchive* p_arc = p_file->arc;
     u32 index = p_file->arg.openfilefast.id.file_id;
     FSArchiveFAT fat;
     FSiSyncReadParam param;
@@ -466,7 +480,8 @@ int FSi_OpenFileFastCommand(FSFile *p_file) {
     return FSi_TranslateCommand(p_file, FS_COMMAND_OPENFILEDIRECT);
 }
 
-int FSi_OpenFileDirectCommand(FSFile *p_file) {
+int FSi_OpenFileDirectCommand(FSFile* p_file)
+{
     p_file->prop.file.top = p_file->arg.openfiledirect.top;
     p_file->prop.file.pos = p_file->arg.openfiledirect.top;
     p_file->prop.file.bottom = p_file->arg.openfiledirect.bottom;
@@ -474,13 +489,14 @@ int FSi_OpenFileDirectCommand(FSFile *p_file) {
     return FS_RESULT_SUCCESS;
 }
 
-int FSi_CloseFileCommand(FSFile *p_file) {
+int FSi_CloseFileCommand(FSFile* p_file)
+{
     return FS_RESULT_SUCCESS;
 }
 
-extern int (*const fsi_default_command[9])(FSFile *p_file) = {
-    (int (*)(FSFile *))FSi_ReadFileCommand,
-    (int (*)(FSFile *))FSi_WriteFileCommand,
+extern int (*const fsi_default_command[9])(FSFile* p_file) = {
+    (int (*)(FSFile*))FSi_ReadFileCommand,
+    (int (*)(FSFile*))FSi_WriteFileCommand,
     FSi_SeekDirCommand,
     FSi_ReadDirCommand,
     FSi_FindPathCommand,

@@ -5,8 +5,9 @@
 #include "menu/core/menu_screen_fade.h"
 #include "menu/title/title_screen.h"
 
-void title_update_leave(void) {
-    Ov007Work *work = g_menu_work;
+void title_update_leave(void)
+{
+    Ov007Work* work = g_menu_work;
     if (work->states[STATES_STEP]->state_ticks != 0)
         return;
     {

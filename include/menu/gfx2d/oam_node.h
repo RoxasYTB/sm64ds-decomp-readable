@@ -19,7 +19,7 @@ typedef struct Ov007OamNode {
     s8 affine_index;
     char pad_16[2];
 
-    Ov007CellAnim **anims;
+    Ov007CellAnim** anims;
     u8 anim_count;
     u8 anim_index;
     char pad_1e[2];
@@ -30,26 +30,26 @@ typedef struct Ov007OamNode {
     short frame;
     short tick;
     int changed;
-    struct Ov007OamNode *owner;
-    struct Ov007OamNode *head;
-    struct Ov007OamNode *next;
-    struct Ov007OamNode *prev;
+    struct Ov007OamNode* owner;
+    struct Ov007OamNode* head;
+    struct Ov007OamNode* next;
+    struct Ov007OamNode* prev;
 #ifdef __cplusplus
-    static Ov007OamNode *create(int n);
+    static Ov007OamNode* create(int n);
     void destroy();
     void Reset();
-    void step_anim(Ov007CellAnim *anim);
+    void step_anim(Ov007CellAnim* anim);
 #endif
 } Ov007OamNode;
 
 typedef struct Ov007OamList {
-    Ov007OamNode *head;
-    Ov007OamNode *tail;
+    Ov007OamNode* head;
+    Ov007OamNode* tail;
     char pad_08[4];
 #ifdef __cplusplus
-    void append(Ov007OamNode *node);
+    void append(Ov007OamNode* node);
     void clear();
-    static Ov007OamList *create(void);
+    static Ov007OamList* create(void);
 #endif
 } Ov007OamList;
 

@@ -37,11 +37,12 @@
 #define OV007_FIGURE_TOUCHED 2
 #define OV007_FIGURE_RISE 4
 
-void title_opening_figure_hook(Ov007Figure *figure) {
-    Ov007Model *model = figure->model;
-    Ov007MenuState *step = g_menu_work->states[STATES_STEP];
+void title_opening_figure_hook(Ov007Figure* figure)
+{
+    Ov007Model* model = figure->model;
+    Ov007MenuState* step = g_menu_work->states[STATES_STEP];
     int ticks = step->state_ticks;
-    Matrix4x3 *bone = model->model->transforms;
+    Matrix4x3* bone = model->model->transforms;
     int no_save_files = menu_is_first_boot_with_no_save();
 
     if (ticks == 1) {
@@ -61,7 +62,7 @@ void title_opening_figure_hook(Ov007Figure *figure) {
         offset.z = 0;
 
         if (!(step->state_work & OV007_FIGURE_TOUCHED) && ticks >= OPENING_TOUCH_FIRST_TICK) {
-            Ov007Touch *touch = g_menu_work->touch;
+            Ov007Touch* touch = g_menu_work->touch;
             if (touch->cur.touch != 0) {
                 int x = touch->cur.x;
                 if (x >= OPENING_TOUCH_X_MIN && x <= OPENING_TOUCH_X_MAX) {
@@ -70,7 +71,8 @@ void title_opening_figure_hook(Ov007Figure *figure) {
                         step->state_work |= OV007_FIGURE_TOUCHED;
                         g_opening_touch_tick = ticks;
                         menu_sound_play(MENU_SOUND_TOUCH_STAR);
-                        g_menu_work->item_nodes[ITEM_NODE_OPENING_PROMPT]->item->state->requested_state = ITEM_SLIDE_OUT;
+                        g_menu_work->item_nodes[ITEM_NODE_OPENING_PROMPT]->item->state->requested_state
+                                = ITEM_SLIDE_OUT;
                     }
                 }
             }
@@ -88,7 +90,12 @@ void title_opening_figure_hook(Ov007Figure *figure) {
                 int swing = FX_SinIdx((u16)(((rock * 2 + FX32_CONST(0.5)) * ANGLE_TURN_MAX) >> 12) >> 4);
                 int reach = FX_SinIdx((u16)((rock * ANGLE_TURN_MAX) >> 12) >> 4);
                 int tilt = FX_MUL((reach + OPENING_ROCK_REACH_BIAS) / 2, FX_MUL(swing, OPENING_ROCK_GAIN));
-                math_rotate_zyx(bone, 0, 0, (u16)(short)(OPENING_ROCK_BASE_ANGLE + ((tilt * OPENING_ROCK_ANGLE_RANGE) >> 12)));
+                math_rotate_zyx(
+                        bone,
+                        0,
+                        0,
+                        (u16)(short)(OPENING_ROCK_BASE_ANGLE + ((tilt * OPENING_ROCK_ANGLE_RANGE) >> 12))
+                );
             }
 
             if ((step->state_work & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == FX32_CONST(0.5))) {

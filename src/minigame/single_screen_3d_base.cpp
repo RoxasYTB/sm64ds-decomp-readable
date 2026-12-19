@@ -30,14 +30,14 @@ enum DSMgSingle3DBaseAssetId {
 #include "nitro/os/os_cache_ops.h"
 
 extern "C" {
-void *load_file(int fileId);
-void decompress_lz16(void *src, void *dst);
-void ov004_deallocate(void *p);
+void* load_file(int fileId);
+void decompress_lz16(void* src, void* dst);
+void ov004_deallocate(void* p);
 void mg_reset_bg_offsets(void);
 void mg_disable_all_banks(void);
 s32 get_game_language(void);
 
-void *ov004_load_file(int fileId);
+void* ov004_load_file(int fileId);
 void mg_reset_overlays(void);
 void free_gfx_slots_by_id(int id);
 extern u8 g_sub_screen_layers;
@@ -47,12 +47,12 @@ extern int s_mg_top_screen_y_offset;
 extern dScMgBase_c::graphCallback_c s_mg_graph_callback;
 extern int s_single3_d_common_ncg_by_language[];
 extern int g_frame_step;
-extern dGraph_c::callback_c *g_graph_callback;
+extern dGraph_c::callback_c* g_graph_callback;
 }
 
 void dScMgSingle3DBase_c::init_engines()
 {
-    void *file_data;
+    void* file_data;
 
     GXS_DispOn();
     s_mg_top_screen_y_offset = 0;
@@ -71,8 +71,8 @@ void dScMgSingle3DBase_c::init_engines()
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
     file_data = ov004_load_file(s_single3_d_common_ncg_by_language[get_game_language()]);
-    decompress_lz16(file_data, (u8 *)G2_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
-    decompress_lz16(file_data, (u8 *)G2S_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
+    decompress_lz16(file_data, (u8*)G2_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
+    decompress_lz16(file_data, (u8*)G2S_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
     ov004_deallocate(file_data);
     file_data = ov004_load_file(ASSET_D_2D_MG_COMMON_NCL_BIN);
     DC_FlushRange(file_data, SINGLE3D_OBJ_PLTT_BYTES);
@@ -81,7 +81,7 @@ void dScMgSingle3DBase_c::init_engines()
     ov004_deallocate(file_data);
     mg_reset_overlays();
     g_frame_step = 1;
-    G3X_SetFog(false, 0, 2 , 0x1000 );
+    G3X_SetFog(false, 0, 2, 0x1000);
     initialise_vram_globals();
     free_gfx_slots_by_id(MG_BANNER_NONE);
     s_mg_graph_callback.m_scene = this;
@@ -128,11 +128,13 @@ int dScMgSingle3DBase_c::get_display_mode()
     return MG_DISPLAY_SINGLE3D;
 }
 
-void load_card2_sub_bg3(void *) {
-    void *file_data = load_file(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
+void load_card2_sub_bg3(void*)
+{
+    void* file_data = load_file(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
     g_sub_screen_layers |= DISPLAY_LAYER_BG3;
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
-                          GX_BG_CHARBASE_0x14000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000, GX_BG_CHARBASE_0x14000
+    );
     decompress_lz16(file_data, G2S_GetBG3CharPtr());
     ov004_deallocate(file_data);
     file_data = load_file(ASSET_D_2D_MG_BG_CARD2_NCL_BIN);

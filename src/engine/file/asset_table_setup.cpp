@@ -2,9 +2,12 @@
 #include "engine/watchdog/hang_detector.h"
 #include "engine/file/file_load.h"
 
-enum { ASSET_HANDLE_COUNT = 2058, ASSET_LOOKUP_PRIORITY = 31 };
+enum {
+    ASSET_HANDLE_COUNT = 2058,
+    ASSET_LOOKUP_PRIORITY = 31
+};
 
-static const char *s_asset_paths[ASSET_HANDLE_COUNT] = {
+static const char* s_asset_paths[ASSET_HANDLE_COUNT] = {
     "MG/casino_back.bmd",
     "MG/d_2d_badwizer_nsc.bin",
     "MG/d_2d_blue_shadow_nsc.bin",
@@ -2065,11 +2068,12 @@ static const char *s_asset_paths[ASSET_HANDLE_COUNT] = {
     "data/Y_vs_wait_1P.bca",
 };
 
-void initialize_asset_handle_table(void) {
+void initialize_asset_handle_table(void)
+{
     unsigned char saved_timer_state = watchdog_suspend(&g_watchdog);
     alloc_asset_handle_table(ASSET_HANDLE_COUNT);
 
-    OSThread *currentThread = OSi_ThreadInfo.current;
+    OSThread* currentThread = OSi_ThreadInfo.current;
     unsigned int saved_priority = OS_GetThreadPriority(currentThread);
     OS_SetThreadPriority(currentThread, ASSET_LOOKUP_PRIORITY);
 

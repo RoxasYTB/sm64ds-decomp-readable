@@ -15,8 +15,8 @@ typedef struct CPContext {
     u16 sqrt_mode;
 } CPContext;
 
-void CP_SaveContext(CPContext *);
-void CPi_RestoreContext(const CPContext *);
+void CP_SaveContext(CPContext*);
+void CPi_RestoreContext(const CPContext*);
 
 #ifdef __cplusplus
 }

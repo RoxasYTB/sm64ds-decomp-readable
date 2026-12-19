@@ -31,7 +31,8 @@
 
 int s_frame_ready;
 
-int Ov007MenuHooks::start_menu(Ov007BootArgs *boot_args) {
+int Ov007MenuHooks::start_menu(Ov007BootArgs* boot_args)
+{
     int flags;
 
     s_frame_ready = 0;
@@ -56,8 +57,11 @@ int Ov007MenuHooks::start_menu(Ov007BootArgs *boot_args) {
     g_menu_work->callback = this->callback;
     cursor_create();
     menu_sound_create();
-    message_window_create((int)g_menu_work->cameras[1], (int)g_menu_work->textures[MENU_TEXTURE_COUNT - 1],
-                        g_menu_work->settings->language);
+    message_window_create(
+            (int)g_menu_work->cameras[1],
+            (int)g_menu_work->textures[MENU_TEXTURE_COUNT - 1],
+            g_menu_work->settings->language
+    );
     menu_effect_create();
     screen_fade_create();
     particle_sprites_create();
@@ -70,12 +74,13 @@ int Ov007MenuHooks::start_menu(Ov007BootArgs *boot_args) {
     return 1;
 }
 
-int menu_update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
+int menu_update(u16 x, u16 y, u16 touch, u16 validity, int keys)
+{
     TPData sample;
     int choice = 0;
 
     s_frame_ready = 0;
-    g_menu_work->pad->Update((u16 *)&keys);
+    g_menu_work->pad->Update((u16*)&keys);
     sample.x = x;
     sample.y = y;
     sample.touch = touch;
@@ -89,7 +94,8 @@ int menu_update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     return choice;
 }
 
-int menu_draw(void) {
+int menu_draw(void)
+{
     menu_draw3_d();
     display_draw_oam(g_menu_work->display);
     g_menu_work->frameCount++;
@@ -97,14 +103,17 @@ int menu_draw(void) {
     return 1;
 }
 
-int menu_shutdown(void) {
-    Ov007Work *work = g_menu_work;
+int menu_shutdown(void)
+{
+    Ov007Work* work = g_menu_work;
     int flags = work->next_figure_index;
-    unsigned int strokeBits = (work->strokeStage[0] << MENU_BOOT_STROKE0_SHIFT) | (work->strokeStage[1] << MENU_BOOT_STROKE1_SHIFT);
+    unsigned int strokeBits = (work->strokeStage[0] << MENU_BOOT_STROKE0_SHIFT)
+            | (work->strokeStage[1] << MENU_BOOT_STROKE1_SHIFT);
 
     s_frame_ready = 0;
     flags |= strokeBits;
-    if (work->pending_choice != MENU_CHOICE_UNUSED_A && work->pending_choice != MENU_CHOICE_UNUSED_B && work->choice_ready != 0) {
+    if (work->pending_choice != MENU_CHOICE_UNUSED_A && work->pending_choice != MENU_CHOICE_UNUSED_B
+        && work->choice_ready != 0) {
         G2_SetBlendBrightness(MENU_BLEND_ALL_PLANES, MENU_BLEND_FULL);
         G2S_SetBlendBrightness(MENU_BLEND_ALL_PLANES, MENU_BLEND_FULL);
         GX_SetVisiblePlane(0);
@@ -124,7 +133,8 @@ int menu_shutdown(void) {
     return flags;
 }
 
-int menu_update_display(void) {
+int menu_update_display(void)
+{
     CPContext cpContext;
     if (s_frame_ready != 0) {
         CP_SaveContext(&cpContext);

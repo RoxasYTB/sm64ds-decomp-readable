@@ -5,7 +5,8 @@
 #include "engine/math/matrix_stack.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void camera_unproject(Ov007Camera *camera, int screen_x, int screen_y, int depth, VecFx32 *out) {
+void camera_unproject(Ov007Camera* camera, int screen_x, int screen_y, int depth, VecFx32* out)
+{
     VecFx32 local;
     Matrix4x3 inverse_view;
     int angle_index, sine, cosine, absDepth, half_extent;
@@ -21,5 +22,5 @@ void camera_unproject(Ov007Camera *camera, int screen_x, int screen_y, int depth
     local.y = FX_DivS32(FX_MUL(local.y, half_extent), SCREEN_CENTER_Y);
     MTX_Inverse43(&camera->view_matrix, &inverse_view);
 
-    MTX_MultVec43(&local, (MtxFx43 *)&inverse_view, out);
+    MTX_MultVec43(&local, (MtxFx43*)&inverse_view, out);
 }

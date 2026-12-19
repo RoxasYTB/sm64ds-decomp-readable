@@ -1,4 +1,7 @@
-enum DaObjTtFutaCAssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_KCL = 0x06c6 };
+enum DaObjTtFutaCAssetId {
+    ASSET_TT_OBJ_FUTA_BMD = 0x06c5,
+    ASSET_TT_OBJ_FUTA_KCL = 0x06c6
+};
 
 #include "game/actors/object/tiny_island_cover.h"
 #include "engine/file/shared_file_ref.h"
@@ -18,17 +21,20 @@ extern CLPSBlock s_obj_tt_futa_clps;
 
 #pragma defer_codegen off
 
-daObjTtFuta_c::~daObjTtFuta_c() {}
+daObjTtFuta_c::~daObjTtFuta_c()
+{ }
 
-void daObjTtFuta_c::on_ground_pounded(dActor_c &other) {
-    Vector3 *v = &other.m_pos;
+void daObjTtFuta_c::on_ground_pounded(dActor_c& other)
+{
+    Vector3* v = &other.m_pos;
     Particle::System::new_simple(PTCL_DRAIN_LID_POUNDED, v->x, v->y, v->z);
     Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
     Event::set_bit(OBJ_TT_FUTA_DRAIN_EVENT_BIT);
     mark_for_destruction();
 }
 
-s32 daObjTtFuta_c::cleanup_resources() {
+s32 daObjTtFuta_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -37,27 +43,31 @@ s32 daObjTtFuta_c::cleanup_resources() {
     return 1;
 }
 
-s32 daObjTtFuta_c::Render() {
+s32 daObjTtFuta_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjTtFuta_c::Behavior() {
+s32 daObjTtFuta_c::Behavior()
+{
     is_clsn_in_range(0, 0);
     return 1;
 }
 
-s32 daObjTtFuta_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_tt_obj_futa_model_file);
+s32 daObjTtFuta_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(g_tt_obj_futa_model_file);
     m_model.set_file(f, 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    KCLFile *k = dBgW_Kc::load_file(g_tt_obj_futa_collision_file);
+    KCLFile* k = dBgW_Kc::load_file(g_tt_obj_futa_collision_file);
     m_mesh_collider.set_file(k, m_clsn_mat, OBJ_TT_FUTA_CLSN_SCALE, m_angle.y, s_obj_tt_futa_clps);
     return Event::get_bit(OBJ_TT_FUTA_DRAIN_EVENT_BIT) == 0;
 }
 
-daObjTtFuta_c *da_obj_tt_futa_c_class_init() {
+daObjTtFuta_c* da_obj_tt_futa_c_class_init()
+{
     return new daObjTtFuta_c();
 }
 

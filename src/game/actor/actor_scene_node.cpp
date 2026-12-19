@@ -1,14 +1,14 @@
 #include "game/framework/process_root.h"
 
 struct TreeNd {
-    TreeNd *parent;
-    TreeNd *child;
-    TreeNd *prev;
-    TreeNd *next;
-    fBase_c *owner;
+    TreeNd* parent;
+    TreeNd* child;
+    TreeNd* prev;
+    TreeNd* next;
+    fBase_c* owner;
 
-    TreeNd *get_tree_next();
-    TreeNd *get_tree_next_not_child();
+    TreeNd* get_tree_next();
+    TreeNd* get_tree_next_not_child();
 };
 
 typedef char SceneNodeSizeMustBe0x14[sizeof(fBase_c::SceneNode) == 0x14 ? 1 : -1];
@@ -28,17 +28,18 @@ void fBase_c::SceneNode::Reset()
 
 namespace Absorb0203B438 {
 struct N {
-    struct N *f0;
-    struct N *f4;
-    struct N *f8;
-    struct N *fc;
+    struct N* f0;
+    struct N* f4;
+    struct N* f8;
+    struct N* fc;
 
-    int add_tree_node(struct N *b, struct N *c);
+    int add_tree_node(struct N* b, struct N* c);
 };
 
-int N::add_tree_node(struct N *b, struct N *c) {
-    struct N *t;
-    struct N *n;
+int N::add_tree_node(struct N* b, struct N* c)
+{
+    struct N* t;
+    struct N* n;
     if (b != 0) {
         if (c != 0) {
             b->f0 = c;
@@ -68,15 +69,16 @@ int N::add_tree_node(struct N *b, struct N *c) {
 
 namespace Absorb0203B3C0 {
 struct Node {
-    struct Node *f0;
-    struct Node *f4;
-    struct Node *f8;
-    struct Node *fc;
+    struct Node* f0;
+    struct Node* f4;
+    struct Node* f8;
+    struct Node* fc;
 
-    int remove_tree_node(struct Node *n);
+    int remove_tree_node(struct Node* n);
 };
 
-int Node::remove_tree_node(struct Node *n) {
+int Node::remove_tree_node(struct Node* n)
+{
     if (n != 0) {
         if (n->f4 != 0)
             return 0;
@@ -102,15 +104,17 @@ int Node::remove_tree_node(struct Node *n) {
 }
 }
 
-TreeNd *TreeNd::get_tree_next() {
-    TreeNd *p = child;
+TreeNd* TreeNd::get_tree_next()
+{
+    TreeNd* p = child;
     if (p == 0)
         p = get_tree_next_not_child();
     return p;
 }
 
-TreeNd *TreeNd::get_tree_next_not_child() {
-    TreeNd *n;
+TreeNd* TreeNd::get_tree_next_not_child()
+{
+    TreeNd* n;
     if (next)
         return next;
     n = parent;

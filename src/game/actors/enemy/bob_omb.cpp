@@ -16,7 +16,10 @@
 
 extern ModelFile g_bombhei_model_file;
 
-enum DaBmbCAssetId { ASSET_BOMBHEI_CARRY_BCA = 0x02b7, ASSET_BOMBHEI_WALK_BCA = 0x02b8 };
+enum DaBmbCAssetId {
+    ASSET_BOMBHEI_CARRY_BCA = 0x02b7,
+    ASSET_BOMBHEI_WALK_BCA = 0x02b8
+};
 
 AnimFile g_bmb_walk_anim_file(ASSET_BOMBHEI_WALK_BCA);
 AnimFile g_bmb_carry_anim_file(ASSET_BOMBHEI_CARRY_BCA);
@@ -31,14 +34,14 @@ Vector3 g_bmb_carry_offsets[4] = {
 extern "C" {
 int AngleDiff(int, int);
 
-int approach_asymptotic_min_step(int *out, int a1, int a2, int a3, int a4);
+int approach_asymptotic_min_step(int* out, int a1, int a2, int a3, int a4);
 
 extern signed char g_current_sublevel;
 extern unsigned char g_current_star_id;
 extern unsigned char g_game_mode;
 }
 void give_coins(int who, int count);
-int surface_info_test_flag0_x20(int *si);
+int surface_info_test_flag0_x20(int* si);
 #include "engine/collision/terrain_event.h"
 #include "audio/sound_ids.h"
 #include "game/stage/area_ids.h"
@@ -99,23 +102,17 @@ int surface_info_test_flag0_x20(int *si);
 #define BMB_SPIT_OUT_FRAMES 5
 #define BMB_UNUSED_STATE_LANDED 3
 
-daBmb_c *da_bmb_c_class_init(void)
+daBmb_c* da_bmb_c_class_init(void)
 {
     return new daBmb_c();
 }
 
 extern "C" SpawnInfo<daBmb_c> g_profile_bombhei = {
-    da_bmb_c_class_init,
-    0x00ce,
-    0x002d,
-    0x10008083,
-    0x00032000,
-    0x00046000,
-    0x01000000,
-    0x01000000,
+    da_bmb_c_class_init, 0x00ce, 0x002d, 0x10008083, 0x00032000, 0x00046000, 0x01000000, 0x01000000,
 };
 
-s32 daBmb_c::on_yoshi_try_eat() {
+s32 daBmb_c::on_yoshi_try_eat()
+{
     return m_eaten_by_yoshi == 0;
 }
 
@@ -172,7 +169,7 @@ int daBmb_c::Behavior()
 {
     int flag;
     int kill_result;
-    void *other;
+    void* other;
 
     if (m_detonate != 0) {
         explode();
@@ -213,7 +210,7 @@ int daBmb_c::Behavior()
         if (m_vert_accel != 0) {
             if ((md_cc_c.hit_flags & DCC_MEGA_CHARACTER) != 0) {
                 Vector316 spin;
-                daPly_c *player = (daPly_c *)dActor_c::find_with_id(md_cc_c.other_owner);
+                daPly_c* player = (daPly_c*)dActor_c::find_with_id(md_cc_c.other_owner);
                 spin.x = -DEG(45);
                 spin.y = 0;
                 spin.z = 0;
@@ -236,7 +233,7 @@ int daBmb_c::Behavior()
             }
 
             if (m_with_mesh_clsn.is_on_ground()) {
-                if (surface_info_test_flag0_x20((int *)&m_with_mesh_clsn.get_floor_result()->surface)) {
+                if (surface_info_test_flag0_x20((int*)&m_with_mesh_clsn.get_floor_result()->surface)) {
                     explode();
                     return 1;
                 }
@@ -260,7 +257,7 @@ int daBmb_c::Behavior()
                 if (b == BMB_VARIANT_INERT || b == BMB_VARIANT_ACTIVATED) {
                     other = dActor_c::find_with_id(md_cc_c.other_owner);
                     if (other != 0) {
-                        int flag2 = ((dActor_c *)other)->actorID;
+                        int flag2 = ((dActor_c*)other)->actorID;
                         flag2 = flag2 == BMB_ACTOR_BOMBKING;
                         if (flag2 != false) {
                             light_fuse(BMB_FUSE_CHAIN_FRAMES);
@@ -298,23 +295,26 @@ int daBmb_c::cleanup_resources()
     return 1;
 }
 
-void daBmb_c::begin_walk() {
+void daBmb_c::begin_walk()
+{
     m_state = STATE_WALK;
     if (m_variant == BMB_VARIANT_STILL)
         m_horz_speed = 0;
     else
         m_horz_speed = FX32_CONST(5);
-    m_anm_model.set_anim((BCAFile *)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_turn_timer = BMB_TURN_TIMER;
     m_vert_accel = -FX32_CONST(2);
     m_carrier = 0;
 }
 
-static inline int is_grabbed(daPly_c *player) {
+static inline int is_grabbed(daPly_c* player)
+{
     return player->m_grabbed_by_actor != 0;
 }
 
-void daBmb_c::State0() {
+void daBmb_c::State0()
+{
     dec_if_above0_short(&m_turn_timer);
     if (m_variant != BMB_VARIANT_STILL) {
         if (m_chase_player == 0) {
@@ -352,12 +352,13 @@ void daBmb_c::State0() {
 }
 
 extern "C" {
-void daBmb_c::begin_turn() {
+void daBmb_c::begin_turn()
+{
     extern int g_actor_rng;
 
     m_state = STATE_TURN;
     m_turn_count += 1;
-    daPly_c *o = m_chase_player;
+    daPly_c* o = m_chase_player;
     if (o == 0) {
         m_target_ang_y = vec3_horz_angle(&m_pos, &m_home_pos);
         if (vec3_dist(&m_pos, &m_home_pos) >= FX32_CONST(1280))
@@ -370,7 +371,8 @@ void daBmb_c::begin_turn() {
 }
 }
 
-void daBmb_c::State1() {
+void daBmb_c::State1()
+{
     if (m_chase_player == 0) {
         m_anm_model.speed = FX32_CONST(0.5);
         approach_linear(m_prev_angle.y, m_target_ang_y, DEG(5.625));
@@ -380,13 +382,15 @@ void daBmb_c::State1() {
     }
     m_angle.y = m_prev_angle.y;
     m_anm_model.dExtFrameCtrl_c::Advance();
-    if (m_state == STATE_NOTICE_HOP) return;
+    if (m_state == STATE_NOTICE_HOP)
+        return;
     if (m_prev_angle.y != m_target_ang_y)
         return;
     begin_walk();
 }
 
-void daBmb_c::State2() {
+void daBmb_c::State2()
+{
     if (m_with_mesh_clsn.just_hit_ground()) {
         struct Vector3 v;
         v.x = m_pos.x;
@@ -404,17 +408,19 @@ void daBmb_c::State2() {
     }
 }
 
-void daBmb_c::begin_carried() {
+void daBmb_c::begin_carried()
+{
     m_state = STATE_CARRIED;
     m_vert_accel = 0;
     m_horz_speed = 0;
-    m_anm_model.set_anim((BCAFile *)g_bmb_carry_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_bmb_carry_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     light_fuse(BMB_FUSE_FRAMES);
     md_cc_c.flags |= DCC_CHAR_MOVEMENT;
     md_cc_c.flags &= ~DCC_CHAR_PROJECTILE;
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 bit) {
+static inline int is_flag_set(dActor_c* actor, u32 bit)
+{
     return (actor->m_flags & bit) != 0;
 }
 
@@ -430,16 +436,19 @@ void daBmb_c::State3()
 }
 
 extern "C" {
-typedef struct { int v[4]; } quad;
+typedef struct {
+    int v[4];
+} quad;
 
-extern "C" quad s_throw_horz_speeds = {{0x28000, 0x28000, 0x50000, 0x28000}};
-extern "C" quad s_throw_vert_speeds = {{0xa000, 0xa000, 0x1a000, 0xa000}};
+extern "C" quad s_throw_horz_speeds = { { 0x28000, 0x28000, 0x50000, 0x28000 } };
+extern "C" quad s_throw_vert_speeds = { { 0xa000, 0xa000, 0x1a000, 0xa000 } };
 }
 
-void daBmb_c::begin_thrown() {
+void daBmb_c::begin_thrown()
+{
     quad a1 = s_throw_horz_speeds;
     quad a2 = s_throw_vert_speeds;
-    daPly_c *p = m_carrier;
+    daPly_c* p = m_carrier;
     u32 idx = 0;
     if (p != 0) {
         idx = p->param1;
@@ -449,21 +458,24 @@ void daBmb_c::begin_thrown() {
     m_horz_speed = a1.v[idx];
     m_speed.y = a2.v[idx];
     m_state = STATE_THROWN;
-    m_anm_model.set_anim((BCAFile *)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_vert_accel = -FX32_CONST(2);
 }
 
-int daBmb_c::State4() {
+int daBmb_c::State4()
+{
     if (m_with_mesh_clsn.is_on_ground() == 0) {
         int r = m_with_mesh_clsn.is_on_wall();
-        if (r == 0) return r;
+        if (r == 0)
+            return r;
     }
     light_fuse(BMB_FUSE_EXPLODE_FRAMES);
     m_horz_speed = 0;
     return 0;
 }
 
-void daBmb_c::begin_respawn() {
+void daBmb_c::begin_respawn()
+{
     u8 variant;
 
     m_flags &= ~BMB_FLAGS_BASE;
@@ -512,7 +524,8 @@ void daBmb_c::begin_respawn() {
     param1 = 0;
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
@@ -529,17 +542,19 @@ void daBmb_c::state5()
     m_should_render = 1;
 }
 
-void daBmb_c::notice_player() {
-    daPly_c *pl;
+void daBmb_c::notice_player()
+{
+    daPly_c* pl;
     struct Vector3 v;
 
     m_chase_player = 0;
     pl = closest_player();
-    if (!pl) return;
+    if (!pl)
+        return;
     if (vec3_dist(&m_pos, &pl->m_pos) > FX32_CONST(400))
         return;
     {
-        const Vector3 &p = pl->m_pos;
+        const Vector3& p = pl->m_pos;
         v = p;
     }
     if (AngleDiff(vec3_horz_angle(&m_pos, &v), m_angle.y) >= m_notice_angle)
@@ -548,40 +563,60 @@ void daBmb_c::notice_player() {
     light_fuse(BMB_FUSE_FRAMES);
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-void daBmb_c::update_attached_pose() {
+void daBmb_c::update_attached_pose()
+{
     extern Matrix4x3 g_scratch_mtx;
 
     Vector3 p;
     Vector3 eater_pos;
     Vector3 d;
-    Matrix4x3 *src;
+    Matrix4x3* src;
 
     if ((m_variant == BMB_VARIANT_INERT) && ((src = m_carry_matrix) != 0)) {
         m_anm_model.mat4x3 = *src;
     } else {
-        daPly_c *player0;
-        if ((is_flag_set(this, ACTOR_FLAG_CARRIED) && ((player0 = m_carrier) != 0)) &&
-            (player0->m_carry_matrix != 0)) {
-            dExtAnmModel_c *ret = (dExtAnmModel_c *)player0->get_body_model();
+        daPly_c* player0;
+        if ((is_flag_set(this, ACTOR_FLAG_CARRIED) && ((player0 = m_carrier) != 0))
+            && (player0->m_carry_matrix != 0)) {
+            dExtAnmModel_c* ret = (dExtAnmModel_c*)player0->get_body_model();
             u8 idx = 0;
             if (m_carrier->is_front_sliding() != 0) {
                 idx = 1;
             }
-            if ((m_carrier->lost_grabbed_object() != 0) &&
-                ((((u32)(ret->curr_frame << 4)) >> 0x10) < BMB_CARRY_ANIM_FRAME)) {
+            if ((m_carrier->lost_grabbed_object() != 0)
+                && ((((u32)(ret->curr_frame << 4)) >> 0x10) < BMB_CARRY_ANIM_FRAME)) {
                 idx = 1;
             }
             if (m_carrier->param1 == PLAYER_CHAR_WARIO) {
                 idx = (idx + BMB_CARRY_WARIO_ROWS);
             }
-            approach_asymptotic_min_step(m_carry_off, g_bmb_carry_offsets[idx].x, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
-            approach_asymptotic_min_step(&m_carry_off[1], g_bmb_carry_offsets[idx].y, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
-            approach_asymptotic_min_step(&m_carry_off[2], g_bmb_carry_offsets[idx].z, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
-            Matrix4x3 *rmtx = update_carry(*m_carrier, *(Vector3 *)m_carry_off);
+            approach_asymptotic_min_step(
+                    m_carry_off,
+                    g_bmb_carry_offsets[idx].x,
+                    FX32_CONST(0.5),
+                    FX32_CONST(1000),
+                    FX32_CONST(0.0010)
+            );
+            approach_asymptotic_min_step(
+                    &m_carry_off[1],
+                    g_bmb_carry_offsets[idx].y,
+                    FX32_CONST(0.5),
+                    FX32_CONST(1000),
+                    FX32_CONST(0.0010)
+            );
+            approach_asymptotic_min_step(
+                    &m_carry_off[2],
+                    g_bmb_carry_offsets[idx].z,
+                    FX32_CONST(0.5),
+                    FX32_CONST(1000),
+                    FX32_CONST(0.0010)
+            );
+            Matrix4x3* rmtx = update_carry(*m_carrier, *(Vector3*)m_carry_off);
             m_anm_model.mat4x3 = *rmtx;
         } else {
             m_carry_off[0] = 0;
@@ -605,8 +640,8 @@ void daBmb_c::update_attached_pose() {
         vec3_lsl(&d, &p, BMB_POS_SHIFT);
         p = d;
         if (is_flag_set(this, ACTOR_FLAG_CARRIED)) {
-            m_carry_particle =
-                Particle::System::New(m_carry_particle, PTCL_BOB_OMB_CARRIED, p.x, p.y, p.z, 0, 0);
+            m_carry_particle
+                    = Particle::System::New(m_carry_particle, PTCL_BOB_OMB_CARRIED, p.x, p.y, p.z, 0, 0);
         }
         if (m_fuse != 0) {
             if (is_in_yoshi_mouth(this)) {
@@ -617,9 +652,9 @@ void daBmb_c::update_attached_pose() {
                     p.y = g_scratch_mtx.t.y;
                     p.z = g_scratch_mtx.t.z;
                     vec3_lsl_in_place(&p, BMB_POS_SHIFT);
-                    daPly_c *eater = m_eating_player;
+                    daPly_c* eater = m_eating_player;
                     Vector316 rot = eater->m_angle;
-                    Vector316 head = (const Vector316 &)eater->m_head_bone_rot;
+                    Vector316 head = (const Vector316&)eater->m_head_bone_rot;
                     rot.y = rot.y + DEG(33.75) - head.y;
                     p.x += FX_SinIdx((u16)rot.y >> 4) * BMB_EAT_HEAD_DIST;
                     p.y += FX32_CONST(20);
@@ -627,14 +662,14 @@ void daBmb_c::update_attached_pose() {
                     p.z += FX_CosIdx((u16)rot.y >> 4) * BMB_EAT_HEAD_DIST;
                 }
             }
-            m_fuse_particle =
-                Particle::System::New(m_fuse_particle, PTCL_BOB_OMB_FUSE, p.x, p.y, p.z, 0, 0);
+            m_fuse_particle = Particle::System::New(m_fuse_particle, PTCL_BOB_OMB_FUSE, p.x, p.y, p.z, 0, 0);
         }
     }
     update_shadow();
 }
 
-void daBmb_c::update_shadow() {
+void daBmb_c::update_shadow()
+{
     int v;
     int b = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b)
@@ -643,7 +678,7 @@ void daBmb_c::update_shadow() {
     v = m_pos.y;
     if (m_with_mesh_clsn.is_on_ground() == 0) {
         dBgCh_Gnd rg;
-        rg.set_obj_and_pos(m_pos, (dActor_c *)0);
+        rg.set_obj_and_pos(m_pos, (dActor_c*)0);
         if (rg.detect_clsn() != 0)
             v = rg.clsn_y;
     }
@@ -651,7 +686,7 @@ void daBmb_c::update_shadow() {
     {
         int b2 = (m_flags & ACTOR_FLAG_CARRIED) != 0;
         if (b2) {
-            daPly_c *p = m_carrier;
+            daPly_c* p = m_carrier;
             if (p != 0) {
                 if (p->m_carry_matrix != 0)
                     v = p->m_pos.y;
@@ -663,22 +698,26 @@ void daBmb_c::update_shadow() {
     m_matrix.t.y = v >> 3;
     m_matrix.t.z = m_pos.z >> 3;
 
-    drop_shadow_rad_height(m_shadow_model, m_matrix, m_scale.x * BMB_SHADOW_SCALE, FX32_CONST(30), BMB_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_matrix, m_scale.x * BMB_SHADOW_SCALE, FX32_CONST(30), BMB_SHADOW_ALPHA
+    );
 }
 
 extern "C" {
-void daBmb_c::pick_up(int a1) {
+void daBmb_c::pick_up(int a1)
+{
     if (m_state == STATE_CARRIED || m_state == STATE_THROWN)
         return;
     if (m_fuse > BMB_FUSE_EXPLODE_FRAMES || m_fuse == 0) {
-        m_carrier = (daPly_c *)a1;
+        m_carrier = (daPly_c*)a1;
         begin_carried();
     }
 }
 }
 
 extern "C" {
-void daBmb_c::Throw() {
+void daBmb_c::Throw()
+{
     if (m_state != STATE_CARRIED)
         return;
     begin_thrown();
@@ -687,7 +726,8 @@ void daBmb_c::Throw() {
 }
 }
 
-void daBmb_c::light_fuse(unsigned int count) {
+void daBmb_c::light_fuse(unsigned int count)
+{
     unsigned int cur = m_fuse;
     if (cur == 0 || cur > count) {
         m_fuse = (unsigned short)count;
@@ -695,9 +735,11 @@ void daBmb_c::light_fuse(unsigned int count) {
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
 }
 
-int daBmb_c::update_fuse() {
+int daBmb_c::update_fuse()
+{
     if (dec_if_above0_short(&m_fuse)) {
-        m_fuse_sound = Sound::play_long(m_fuse_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_BMH_STEAM, m_cam_space_pos, 0);
+        m_fuse_sound
+                = Sound::play_long(m_fuse_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_BMH_STEAM, m_cam_space_pos, 0);
     }
 
     {
@@ -717,7 +759,7 @@ int daBmb_c::update_fuse() {
                 md_cc_c.height = v * BMB_HEIGHT;
                 m_with_mesh_clsn.set_radius(v * BMB_RADIUS);
                 m_with_mesh_clsn.set_height(v * BMB_RADIUS);
-                ((BgChEvt *)&m_with_mesh_clsn)->notify_wall_attacked1(this);
+                ((BgChEvt*)&m_with_mesh_clsn)->notify_wall_attacked1(this);
             }
             {
                 md_cc_c.flags &= ~DCC_CHAR_PROJECTILE;
@@ -732,7 +774,8 @@ int daBmb_c::update_fuse() {
     return 1;
 }
 
-void daBmb_c::check_interactions() {
+void daBmb_c::check_interactions()
+{
     int t;
     if (find_egg(md_cc_c) || (md_cc_c.hit_flags & BMB_HIT_EGG_THROWN)) {
         m_fuse = BMB_FUSE_EXPLODE_FRAMES;
@@ -750,13 +793,17 @@ void daBmb_c::check_interactions() {
         light_fuse(BMB_FUSE_EXPLODE_FRAMES);
         return;
     }
-    if (!(t & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))) return;
+    if (!(t & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)))
+        return;
     t = m_state;
-    if (t < 0) return;
-    if (t > BMB_MAX_HIT_STATE) return;
+    if (t < 0)
+        return;
+    if (t > BMB_MAX_HIT_STATE)
+        return;
     {
-        dActor_c *hitter = dActor_c::find_with_id(md_cc_c.other_owner);
-        if (!hitter) return;
+        dActor_c* hitter = dActor_c::find_with_id(md_cc_c.other_owner);
+        if (!hitter)
+            return;
         begin_thrown();
         m_prev_angle.y = hitter->m_angle.y;
         update_pos(&md_cc_c);
@@ -764,35 +811,37 @@ void daBmb_c::check_interactions() {
     }
 }
 
-void daBmb_c::update_state() {
-    if (m_state < STATE_NOTICE_HOP && m_anm_model.file == (BCAFile *)g_bmb_walk_anim_file.file_ptr) {
+void daBmb_c::update_state()
+{
+    if (m_state < STATE_NOTICE_HOP && m_anm_model.file == (BCAFile*)g_bmb_walk_anim_file.file_ptr) {
         if (m_anm_model.will_hit_frame(0) != 0 || m_anm_model.will_hit_frame(BMB_STEP_FRAME) != 0) {
             play_bank3_sound_at(NCS_SE_SCT_BMH_WALK, &m_cam_space_pos);
         }
     }
     switch (m_state) {
-    case STATE_WALK:
-        State0();
-        return;
-    case STATE_TURN:
-        State1();
-        return;
-    case STATE_NOTICE_HOP:
-        State2();
-        return;
-    case STATE_CARRIED:
-        State3();
-        return;
-    case STATE_THROWN:
-        State4();
-        return;
-    case STATE_RESPAWN:
-        state5();
-        return;
+        case STATE_WALK:
+            State0();
+            return;
+        case STATE_TURN:
+            State1();
+            return;
+        case STATE_NOTICE_HOP:
+            State2();
+            return;
+        case STATE_CARRIED:
+            State3();
+            return;
+        case STATE_THROWN:
+            State4();
+            return;
+        case STATE_RESPAWN:
+            state5();
+            return;
     }
 }
 
-void daBmb_c::explode() {
+void daBmb_c::explode()
+{
     Vector3 v;
     int y, z, w;
     md_cc_c.flags &= ~DCC_YOSHI_TONGUE;
@@ -813,7 +862,7 @@ void daBmb_c::explode() {
     Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_C, v.x, v.y, v.z);
     Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_D, v.x, v.y, v.z);
     Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_E, v.x, v.y, v.z);
-    ((BgChEvt *)&m_with_mesh_clsn)->notify_wall_attacked1(this);
+    ((BgChEvt*)&m_with_mesh_clsn)->notify_wall_attacked1(this);
     if (m_carrier) {
         Vector3 w;
         m_carrier->drop_actor();
@@ -823,14 +872,14 @@ void daBmb_c::explode() {
         m_carrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1);
         m_carrier = 0;
     } else if (md_cc_c.other_owner) {
-        dActor_c *a = dActor_c::find_with_id(md_cc_c.other_owner);
+        dActor_c* a = dActor_c::find_with_id(md_cc_c.other_owner);
         if (a) {
             if (md_cc_c.hit_flags & DCC_PLAYER) {
                 Vector3 w;
                 w.x = m_pos.x;
                 w.y = m_pos.y;
                 w.z = m_pos.z;
-                ((daPly_c *)a)->Hurt(w, m_hurt_damage, FX32_CONST(12), 1, 0, 1);
+                ((daPly_c*)a)->Hurt(w, m_hurt_damage, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
@@ -846,7 +895,8 @@ void daBmb_c::explode() {
     begin_respawn();
 }
 
-void daBmb_c::on_turn_into_egg(daPly_c &player) {
+void daBmb_c::on_turn_into_egg(daPly_c& player)
+{
     if (m_coin_type == ENEMY_COIN_PLAIN) {
         Sound::play_bank3(NCS_SE_SCT_COIN_OUTDOOR, m_cam_space_pos);
         give_coins(player.m_player_no, 1);
@@ -855,7 +905,8 @@ void daBmb_c::on_turn_into_egg(daPly_c &player) {
     begin_respawn();
 }
 
-void daBmb_c::explode_when_fallen_below_home() {
+void daBmb_c::explode_when_fallen_below_home()
+{
     if ((unsigned char)(m_variant + (0x100 - BMB_VARIANT_INERT)) > 1)
         return;
     if (m_pos.y >= m_home_pos.y - FX32_CONST(300))
@@ -873,14 +924,16 @@ void daBmb_c::explode_when_fallen_below_home() {
     begin_walk();
 }
 
-void daBmb_c::chase_closest_player() {
+void daBmb_c::chase_closest_player()
+{
     light_fuse(BMB_FUSE_FRAMES);
     m_chase_player = closest_player();
     begin_walk();
 }
 
-int daBmb_c::update_eaten_by_yoshi() {
-    daPly_c *player;
+int daBmb_c::update_eaten_by_yoshi()
+{
+    daPly_c* player;
 
     int eat_state = update_yoshi_eat(m_with_mesh_clsn);
     if (eat_state != 0) {
@@ -902,7 +955,7 @@ int daBmb_c::update_eaten_by_yoshi() {
         if (m_variant == BMB_VARIANT_INERT) {
             m_variant = BMB_VARIANT_ACTIVATED;
             m_state = STATE_WALK;
-            m_anm_model.set_anim((BCAFile *)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+            m_anm_model.set_anim((BCAFile*)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
             m_turn_timer = BMB_TURN_TIMER;
             m_vert_accel = -FX32_CONST(2);
             md_cc_c.flags &= ~DCC_CHAR_MOVEMENT;
@@ -924,8 +977,8 @@ int daBmb_c::update_eaten_by_yoshi() {
             }
         }
 
-        if (spawn_particles_if_hit_other_obj(md_cc_c) != 0 ||
-            (eat_state == YOSHI_EAT_STATE_SPAT_OUT && m_with_mesh_clsn.is_on_ground() != 0)) {
+        if (spawn_particles_if_hit_other_obj(md_cc_c) != 0
+            || (eat_state == YOSHI_EAT_STATE_SPAT_OUT && m_with_mesh_clsn.is_on_ground() != 0)) {
             light_fuse(BMB_FUSE_EXPLODE_FRAMES);
             m_eaten_by_yoshi = 0;
             return 1;
@@ -943,7 +996,8 @@ int daBmb_c::update_eaten_by_yoshi() {
     return 0;
 }
 
-int daBmb_c::update_inert_variant() {
+int daBmb_c::update_inert_variant()
+{
     if (m_variant == BMB_VARIANT_INERT) {
         if (m_carry_matrix != 0) {
             update_attached_pose();
@@ -972,6 +1026,7 @@ int daBmb_c::update_inert_variant() {
     return 0;
 }
 
-s32 daBmb_c::on_aimed_at_with_egg() {
+s32 daBmb_c::on_aimed_at_with_egg()
+{
     return FX32_CONST(50);
 }

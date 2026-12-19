@@ -15,7 +15,7 @@ extern int get_sound_mode(void);
 extern void set_sound_mode(int mode);
 }
 
-extern "C" u32 FS_TryLoadTable(void *p_mem, u32 size);
+extern "C" u32 FS_TryLoadTable(void* p_mem, u32 size);
 extern "C" {
 extern void load_overlay(int id);
 extern void initialize_asset_handle_table(void);
@@ -28,9 +28,10 @@ extern int OVERLAY_0_ID;
 extern int OVERLAY_1_ID;
 extern char s_rom_archive_name[];
 
-extern "C" void run_boot_job(int unused) {
+extern "C" void run_boot_job(int unused)
+{
     int is_child = MB_IsMultiBootChild();
-    void *ptr;
+    void* ptr;
     if (is_child) {
         start_link();
         init_file_system();

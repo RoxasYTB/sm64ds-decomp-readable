@@ -5,7 +5,8 @@
 #include "game/actor/game_actor.h"
 
 struct daObjRc_Hane_c : dActor_c {
-    virtual ~daObjRc_Hane_c() {}
+    virtual ~daObjRc_Hane_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

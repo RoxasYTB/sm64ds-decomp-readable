@@ -6,13 +6,15 @@
 Short2 g_short2_zero(0, 0);
 Short2 g_short2_one(1, 1);
 
-void Short2::set_diff(const short *a, const short *b) {
+void Short2::set_diff(const short* a, const short* b)
+{
     int ax = a[0], bx = b[0], ay = a[1], by = b[1];
     x = ax - bx;
     y = ay - by;
 }
 
-int approach_linear(Vector3 &dst, const Vector3 &target, int step) {
+int approach_linear(Vector3& dst, const Vector3& target, int step)
+{
     Vector3 diff;
     Vector3 scaled;
     if (step != 0) {
@@ -30,7 +32,8 @@ int approach_linear(Vector3 &dst, const Vector3 &target, int step) {
     return 0;
 }
 
-int vec3_approach_horz(Vector3 *out, Vector3 *a, int max_step) {
+int vec3_approach_horz(Vector3* out, Vector3* a, int max_step)
+{
     Vector3 diff;
     Vector3 scaled;
     int len;
@@ -49,7 +52,8 @@ int vec3_approach_horz(Vector3 *out, Vector3 *a, int max_step) {
             VEC_Subtract(out, &scaled, out);
         }
     } else {
-        if (len == 0) return 1;
+        if (len == 0)
+            return 1;
     }
     return 0;
 }

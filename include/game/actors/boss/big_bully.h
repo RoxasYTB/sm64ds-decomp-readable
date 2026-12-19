@@ -12,7 +12,8 @@ struct daBDonketu_c : daOts_c {
     u8 m_num_bullies_killed;
     u8 pad_3ff[0x1];
 
-    virtual ~daBDonketu_c() {}
+    virtual ~daBDonketu_c()
+    { }
 
     int Behavior();
     int init_resources();

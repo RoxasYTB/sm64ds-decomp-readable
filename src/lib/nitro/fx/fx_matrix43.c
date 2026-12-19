@@ -7,9 +7,10 @@
 #include "nitro/fx/fx_types.h"
 #include "nitro/mi/mi_memory_ops.h"
 
-int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
+int MTX_Inverse43(const MtxFx43* src, MtxFx43* dst)
+{
     MtxFx43 buf;
-    MtxFx43 *out;
+    MtxFx43* out;
     int p, q, r;
     int det;
     int recip;
@@ -20,8 +21,8 @@ int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     q = (int)(((s64)src->m[1][0] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][0] + FX32_CONST(0.5)) >> 12);
     r = (int)(((s64)src->m[1][0] * src->m[2][1] - (s64)src->m[1][1] * src->m[2][0] + FX32_CONST(0.5)) >> 12);
 
-    det = (int)(((s64)src->m[0][0] * p - (s64)src->m[0][1] * q + (s64)src->m[0][2] * r + FX32_CONST(0.5)) >>
-                12);
+    det = (int)(((s64)src->m[0][0] * p - (s64)src->m[0][1] * q + (s64)src->m[0][2] * r + FX32_CONST(0.5))
+                >> 12);
     if (det == 0) {
         return -1;
     }
@@ -54,15 +55,15 @@ int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
         out->m[2][2] = (int)(((s64)recip * x6) >> 12);
     }
 
-    out->m[3][0] = -(int)((((s64)out->m[0][0] * src->m[3][0]) + ((s64)out->m[1][0] * src->m[3][1]) +
-                           ((s64)out->m[2][0] * src->m[3][2])) >>
-                          FX32_SHIFT);
-    out->m[3][1] = -(int)((((s64)out->m[0][1] * src->m[3][0]) + ((s64)out->m[1][1] * src->m[3][1]) +
-                           ((s64)out->m[2][1] * src->m[3][2])) >>
-                          FX32_SHIFT);
-    out->m[3][2] = -(int)((((s64)out->m[0][2] * src->m[3][0]) + ((s64)out->m[1][2] * src->m[3][1]) +
-                           ((s64)out->m[2][2] * src->m[3][2])) >>
-                          FX32_SHIFT);
+    out->m[3][0] = -(int)((((s64)out->m[0][0] * src->m[3][0]) + ((s64)out->m[1][0] * src->m[3][1])
+                           + ((s64)out->m[2][0] * src->m[3][2]))
+                          >> FX32_SHIFT);
+    out->m[3][1] = -(int)((((s64)out->m[0][1] * src->m[3][0]) + ((s64)out->m[1][1] * src->m[3][1])
+                           + ((s64)out->m[2][1] * src->m[3][2]))
+                          >> FX32_SHIFT);
+    out->m[3][2] = -(int)((((s64)out->m[0][2] * src->m[3][0]) + ((s64)out->m[1][2] * src->m[3][1])
+                           + ((s64)out->m[2][2] * src->m[3][2]))
+                          >> FX32_SHIFT);
 
     if (out == &buf) {
         MI_Copy48B(&buf, dst);
@@ -73,11 +74,12 @@ int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
 
 typedef long long s64;
 
-void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
+void MTX_Concat43(const Matrix4x3* A, const Matrix4x3* B, Matrix4x3* dst)
+{
     Matrix4x3 tmp;
     int a0, a1, a2;
     int b0, b1, b2;
-    Matrix4x3 *d = dst;
+    Matrix4x3* d = dst;
 
     if (dst == B)
         d = &tmp;
@@ -85,10 +87,8 @@ void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
     a0 = A->r.m[0][0];
     a1 = A->r.m[0][1];
     a2 = A->r.m[0][2];
-    d->r.m[0][0] =
-        (((s64)a0 * B->r.m[0][0] + (s64)a1 * B->r.m[1][0] + (s64)a2 * B->r.m[2][0]) >> 12);
-    d->r.m[0][1] =
-        (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
+    d->r.m[0][0] = (((s64)a0 * B->r.m[0][0] + (s64)a1 * B->r.m[1][0] + (s64)a2 * B->r.m[2][0]) >> 12);
+    d->r.m[0][1] = (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
     b0 = B->r.m[0][2];
     b1 = B->r.m[1][2];
     b2 = B->r.m[2][2];
@@ -98,8 +98,7 @@ void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
     a1 = A->r.m[1][1];
     a2 = A->r.m[1][2];
     d->r.m[1][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d->r.m[1][1] =
-        (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
+    d->r.m[1][1] = (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
     b0 = B->r.m[0][0];
     b1 = B->r.m[1][0];
     b2 = B->r.m[2][0];
@@ -109,8 +108,7 @@ void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
     a1 = A->r.m[2][1];
     a2 = A->r.m[2][2];
     d->r.m[2][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d->r.m[2][1] =
-        (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
+    d->r.m[2][1] = (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
     b0 = B->r.m[0][2];
     b1 = B->r.m[1][2];
     b2 = B->r.m[2][2];
@@ -120,29 +118,29 @@ void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
     a1 = A->t.y;
     a2 = A->t.z;
     d->t.z = ((s64)B->t.z + (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12));
-    d->t.y = ((s64)B->t.y +
-              (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12));
-    d->t.x = ((s64)B->t.x +
-              (((s64)a0 * B->r.m[0][0] + (s64)a1 * B->r.m[1][0] + (s64)a2 * B->r.m[2][0]) >> 12));
+    d->t.y
+            = ((s64)B->t.y
+               + (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12));
+    d->t.x
+            = ((s64)B->t.x
+               + (((s64)a0 * B->r.m[0][0] + (s64)a1 * B->r.m[1][0] + (s64)a2 * B->r.m[2][0]) >> 12));
 
     if (d == &tmp) {
         *dst = tmp;
     }
 }
 
-void MTX_MultVec43(const VecFx32 *vec, const MtxFx43 *m, VecFx32 *dst) {
+void MTX_MultVec43(const VecFx32* vec, const MtxFx43* m, VecFx32* dst)
+{
     fx32 x = vec->x;
     fx32 y = vec->y;
     fx32 z = vec->z;
 
-    dst->x =
-        (fx32)(((fx64)x * m->m[0][0] + (fx64)y * m->m[1][0] + (fx64)z * m->m[2][0]) >> FX32_SHIFT);
+    dst->x = (fx32)(((fx64)x * m->m[0][0] + (fx64)y * m->m[1][0] + (fx64)z * m->m[2][0]) >> FX32_SHIFT);
     dst->x += m->m[3][0];
-    dst->y =
-        (fx32)(((fx64)x * m->m[0][1] + (fx64)y * m->m[1][1] + (fx64)z * m->m[2][1]) >> FX32_SHIFT);
+    dst->y = (fx32)(((fx64)x * m->m[0][1] + (fx64)y * m->m[1][1] + (fx64)z * m->m[2][1]) >> FX32_SHIFT);
     dst->y += m->m[3][1];
-    dst->z =
-        (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
+    dst->z = (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
     dst->z += m->m[3][2];
 }
 

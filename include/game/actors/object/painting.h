@@ -10,16 +10,16 @@ struct daPicGate_c : dActor_c {
     struct Vertex {
         VecFx32 pos;
         s32 dist;
-        u32 normal;              
+        u32 normal;
 
         u32 tex_coord;
     };
 
     struct WaveParams {
-        s32 amplitude;           
+        s32 amplitude;
         s32 phase_step;
-        s32 wavelength;          
-        s32 radius;              
+        s32 wavelength;
+        s32 radius;
         s32 duration;
     };
 
@@ -32,30 +32,30 @@ struct daPicGate_c : dActor_c {
 
     Matrix4x3 m_mtx;
     Matrix4x3 m_inv_mtx;
-    Vector3 m_wave_origin;         
+    Vector3 m_wave_origin;
     Vertex m_corners[4];
-    Vertex *m_cells;
-    State *m_state;
+    Vertex* m_cells;
+    State* m_state;
     s32 m_tex_record;
-    const WaveParams *m_wave_params;
+    const WaveParams* m_wave_params;
     s32 m_closed_pos_x;
     s16 m_wave_phase;
     u16 m_wave_timer;
     u16 m_num_cells;
-    u8  m_cols;
-    u8  m_rows;
+    u8 m_cols;
+    u8 m_rows;
 
     virtual ~daPicGate_c();
 
-    virtual s32   init_resources();
-    virtual s32   cleanup_resources();
-    virtual s32   Behavior();
-    virtual s32   Render();
-    virtual void  on_pending_destroy();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual void on_pending_destroy();
 
     void load_material();
     void build_gate_matrix();
-    u8 *load_texture(s32 picture);
+    u8* load_texture(s32 picture);
     void hit_test();
     void build_normals();
     void flatten_frame();
@@ -77,8 +77,7 @@ struct daPicGate_c : dActor_c {
     void init_proximity_ripple();
 };
 
-typedef char DaPicGateVertexSizeMustBe0x18[
-    sizeof(daPicGate_c::Vertex) == 0x18 ? 1 : -1];
+typedef char DaPicGateVertexSizeMustBe0x18[sizeof(daPicGate_c::Vertex) == 0x18 ? 1 : -1];
 typedef char DaPicGateCSizeMustBe0x1bc[sizeof(daPicGate_c) == 0x1bc ? 1 : -1];
 
 #define PIC_GATE_CELL_SIZE FX32_CONST(100)

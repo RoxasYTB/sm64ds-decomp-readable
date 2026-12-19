@@ -5,11 +5,12 @@
 
 struct dMgTrmpObjAdapter_c {
     dMgTrmpObjAdapter_c();
-    ~dMgTrmpObjAdapter_c() {}
+    ~dMgTrmpObjAdapter_c()
+    { }
 
-    virtual Vector3 *get_pos() = 0;
-    virtual Vector3 *get_prev_pos() = 0;
-    virtual Vector3 *get_velocity() = 0;
+    virtual Vector3* get_pos() = 0;
+    virtual Vector3* get_prev_pos() = 0;
+    virtual Vector3* get_velocity() = 0;
     virtual int is_active() = 0;
     virtual void clear();
 
@@ -22,7 +23,8 @@ struct dMgTrmpObjAdapter_c {
 
 struct dMgTrmpRingObjAdapter_c : dMgTrmpObjAdapter_c {
     dMgTrmpRingObjAdapter_c();
-    ~dMgTrmpRingObjAdapter_c() {}
+    ~dMgTrmpRingObjAdapter_c()
+    { }
 
     virtual void clear();
 
@@ -32,7 +34,6 @@ struct dMgTrmpRingObjAdapter_c : dMgTrmpObjAdapter_c {
 };
 
 typedef char DMgTrmpObjAdapterCSizeMustBe0x1c[sizeof(dMgTrmpObjAdapter_c) == 0x1c ? 1 : -1];
-typedef char
-    DMgTrmpRingObjAdapterCSizeMustBe0x24[sizeof(dMgTrmpRingObjAdapter_c) == 0x24 ? 1 : -1];
+typedef char DMgTrmpRingObjAdapterCSizeMustBe0x24[sizeof(dMgTrmpRingObjAdapter_c) == 0x24 ? 1 : -1];
 
 #endif

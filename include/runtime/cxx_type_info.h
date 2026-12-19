@@ -7,7 +7,7 @@ public:
     virtual ~type_info();
 
 protected:
-    const char *typeName;
+    const char* typeName;
 };
 }
 
@@ -22,11 +22,11 @@ public:
     virtual ~__si_class_type_info();
 
 private:
-    const __class_type_info *baseType;
+    const __class_type_info* baseType;
 };
 
 struct __base_class_type_info {
-    const __class_type_info *baseType;
+    const __class_type_info* baseType;
     long offsetFlags;
 };
 

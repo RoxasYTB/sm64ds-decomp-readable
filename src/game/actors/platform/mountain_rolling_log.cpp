@@ -1,4 +1,7 @@
-enum DaObjHmMarutaCAssetId { ASSET_HM_MARUTA_BMD = 0x061a, ASSET_HM_MARUTA_KCL = 0x061b };
+enum DaObjHmMarutaCAssetId {
+    ASSET_HM_MARUTA_BMD = 0x061a,
+    ASSET_HM_MARUTA_KCL = 0x061b
+};
 
 #include "game/actors/platform/mountain_rolling_log.h"
 #include "engine/file/shared_file_ref.h"
@@ -15,19 +18,23 @@ extern "C" {
 
 extern int s_hm_maruta_max_roll_distance;
 
-daObjHmMaruta_c *da_obj_hm_maruta_c_class_init() {
+daObjHmMaruta_c* da_obj_hm_maruta_c_class_init()
+{
     return new daObjHmMaruta_c();
 }
 
-int daObjHmMaruta_c::init_resources() {
+int daObjHmMaruta_c::init_resources()
+{
     return this->init_resources_from(&s_hm_maruta_resources);
 }
 
-int daObjHmMaruta_c::Behavior() {
+int daObjHmMaruta_c::Behavior()
+{
     return this->update_rolling(&s_hm_maruta_max_roll_distance);
 }
 
-int daObjHmMaruta_c::cleanup_resources() {
+int daObjHmMaruta_c::cleanup_resources()
+{
     return this->cleanup_resources_from(&s_hm_maruta_resources);
 }
 

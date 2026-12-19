@@ -8,8 +8,9 @@ struct ScaleAnim {
     unsigned char out;
 };
 
-void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
-    struct ScaleAnim *anim = def->scaleAnim;
+void SPLAnim_Scale(ParticleElement* ptcl, PtclDef* def, int lifeRate)
+{
+    struct ScaleAnim* anim = def->scaleAnim;
     unsigned char in = anim->in;
     unsigned char out = anim->out;
     if (lifeRate < in) {
@@ -23,13 +24,15 @@ void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     }
     {
         short end = anim->end;
-        ptcl->animScale = end + (lifeRate - SPL_LIFE_RATE_MAX) * (end - anim->mid) / (SPL_LIFE_RATE_MAX - out);
+        ptcl->animScale
+                = end + (lifeRate - SPL_LIFE_RATE_MAX) * (end - anim->mid) / (SPL_LIFE_RATE_MAX - out);
     }
 }
 
-void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
-    PtclData *header = data->data;
-    struct SPLColorAnim *ramp = data->colorAnim;
+void SPLAnim_Color(ParticleElement* ptcl, PtclDef* data, int age)
+{
+    PtclData* header = data->data;
+    struct SPLColorAnim* ramp = data->colorAnim;
     u8 stop1 = ramp->stop1;
     u8 stop2 = ramp->stop2;
     u8 stop3 = ramp->stop3;
@@ -122,8 +125,9 @@ struct AlphaAnim {
     u8 out;
 };
 
-void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
-    struct AlphaAnim *anim = def->alphaAnim;
+void SPLAnim_Alpha(struct ParticleAlphaView* ptcl, PtclDef* def, int lifeRate)
+{
+    struct AlphaAnim* anim = def->alphaAnim;
     int in = anim->in;
     int out = anim->out;
     int value;
@@ -142,18 +146,21 @@ void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
         int step = (lifeRate - SPL_LIFE_RATE_MAX) * diff / (SPL_LIFE_RATE_MAX - out);
         value = step + end;
     }
-    u16 *visibility = &ptcl->visibility;
+    u16* visibility = &ptcl->visibility;
     u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = s;
     int range = anim->randomRange;
     u16 old = *visibility;
-    *visibility =
-        ((old & ~SPL_RGB555_GREEN_MASK) |
-         ((((u32)((value * (SPL_LIFE_RATE_MAX - ((range * (int)(s >> 0x18)) >> 8))) << 8) >> 0x10) & SPL_RGB555_CHANNEL_MASK) << 5));
+    *visibility
+            = ((old & ~SPL_RGB555_GREEN_MASK)
+               | ((((u32)((value * (SPL_LIFE_RATE_MAX - ((range * (int)(s >> 0x18)) >> 8))) << 8) >> 0x10)
+                   & SPL_RGB555_CHANNEL_MASK)
+                  << 5));
 }
 
-void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
-    struct SPLTexAnim *anim = def->texAnim;
+void SPLAnim_Texture(ParticleElement* ptcl, PtclDef* def, int lifeRate)
+{
+    struct SPLTexAnim* anim = def->texAnim;
     int i;
     for (i = 0; i < anim->param.frameCount; i++) {
         if (lifeRate < anim->param.step * (i + 1)) {
@@ -163,7 +170,8 @@ void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     }
 }
 
-void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
+void SPLAnim_ChildScale(ParticleElement* ptcl, PtclDef* def, int lifeRate)
+{
     int endScale;
     int delta;
     endScale = def->child->endScale;
@@ -171,8 +179,9 @@ void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     ptcl->animScale = endScale + delta;
 }
 
-void SPLAnim_ChildAlpha(struct ParticleAlphaView *ptcl, void *def, int lifeRate) {
-    u16 *visibility = &ptcl->visibility;
+void SPLAnim_ChildAlpha(struct ParticleAlphaView* ptcl, void* def, int lifeRate)
+{
+    u16* visibility = &ptcl->visibility;
     u16 alpha = ((SPL_LIFE_RATE_MAX - lifeRate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;
     *visibility = (*visibility & ~SPL_RGB555_GREEN_MASK) | ((alpha & SPL_RGB555_CHANNEL_MASK) << 5);
 }

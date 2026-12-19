@@ -47,7 +47,7 @@
 void collect_minigame_key(int t, int x);
 void start_minigame_menu(u8 a);
 
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern u8 g_msg_box_open;
 extern u8 g_msg_choice_result;
 
@@ -62,9 +62,11 @@ extern mip_key_pmf s_state_carried_pmf;
 
 #pragma defer_codegen off
 
-daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
+daObj_Mip_Key_c::~daObj_Mip_Key_c()
+{ }
 
-void daObj_Mip_Key_c::finish_conversation() {
+void daObj_Mip_Key_c::finish_conversation()
+{
     Sound::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
     Message::end_talk();
     g_camera->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
@@ -72,10 +74,11 @@ void daObj_Mip_Key_c::finish_conversation() {
     mark_for_destruction();
 }
 
-int daObj_Mip_Key_c::state_carried() {
-    daPly_c *other = m_player;
+int daObj_Mip_Key_c::state_carried()
+{
+    daPly_c* other = m_player;
     unsigned char mode;
-    Vector3 *player_pos;
+    Vector3* player_pos;
 
     if (other == 0)
         return 1;
@@ -91,79 +94,92 @@ int daObj_Mip_Key_c::state_carried() {
     mode = g_msg_choice_result;
 
     switch (m_talk_state) {
-    case TALK_STEP_START_JINGLE:
-        if (!Sound::play_sub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, OBJ_MIP_KEY_MUSIC_FADE_DUCK, 0))
+        case TALK_STEP_START_JINGLE:
+            if (!Sound::play_sub(
+                        NCS_BGM_KAGI,
+                        OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE,
+                        SOUND_VOLUME_MAX,
+                        OBJ_MIP_KEY_MUSIC_FADE_DUCK,
+                        0
+                ))
+                break;
+            m_talk_state = TALK_STEP_WAIT_CHOICE;
+        case TALK_STEP_WAIT_CHOICE:
+            if (g_msg_box_open == 0) {
+                if (mode == 1) {
+                    sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
+                    Message::display_saving(MSG_SAVING);
+                    m_talk_state = TALK_STEP_WAIT_SAVED;
+                } else if (mode == OBJ_MIP_KEY_CHOICE3_SAVE_MINIGAME) {
+                    sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
+                    Message::display_saving(MSG_SAVING);
+                    m_talk_state = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
+                } else if (mode == OBJ_MIP_KEY_CHOICE3_CONTINUE) {
+                    sound_play_bank2_2_d(NCS_SE_SYS_MENU_DECIDE);
+                    if (m_wait_for_talk) {
+                        m_talk_state = TALK_STEP_WAIT_TALK_END;
+                    } else {
+                        finish_conversation();
+                    }
+                }
+            }
             break;
-        m_talk_state = TALK_STEP_WAIT_CHOICE;
-    case TALK_STEP_WAIT_CHOICE:
-        if (g_msg_box_open == 0) {
-            if (mode == 1) {
-                sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::display_saving(MSG_SAVING);
-                m_talk_state = TALK_STEP_WAIT_SAVED;
-            } else if (mode == OBJ_MIP_KEY_CHOICE3_SAVE_MINIGAME) {
-                sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::display_saving(MSG_SAVING);
-                m_talk_state = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
-            } else if (mode == OBJ_MIP_KEY_CHOICE3_CONTINUE) {
-                sound_play_bank2_2_d(NCS_SE_SYS_MENU_DECIDE);
+        case TALK_STEP_WAIT_SAVED:
+            if (g_msg_box_open == 0) {
                 if (m_wait_for_talk) {
                     m_talk_state = TALK_STEP_WAIT_TALK_END;
                 } else {
                     finish_conversation();
                 }
             }
-        }
-        break;
-    case TALK_STEP_WAIT_SAVED:
-        if (g_msg_box_open == 0) {
-            if (m_wait_for_talk) {
-                m_talk_state = TALK_STEP_WAIT_TALK_END;
-            } else {
-                finish_conversation();
-            }
-        }
-        break;
-    case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
-        if (g_msg_box_open == 0) {
-            Sound::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
-            start_minigame_menu(1);
-            Message::end_talk();
-            mark_for_destruction();
-        }
-        break;
-    case TALK_STEP_MESSAGE: {
-        int shown;
-        shown = m_player->show_message(*this, OBJ_MIP_KEY_MSG_STATE_CARRIED, 0, 1, 0);
-        if (shown == 1) {
-            m_wait_for_talk = 1;
-            m_talk_state = TALK_STEP_START_JINGLE;
-        }
-    } break;
-    case TALK_STEP_JINGLE_AND_CHOICE:
-        if (Sound::play_sub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, OBJ_MIP_KEY_MUSIC_FADE_DUCK, 0)) {
+            break;
+        case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
             if (g_msg_box_open == 0) {
-                if (mode == 1) {
-                    sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                    Message::display_saving(MSG_SAVING);
-                    m_talk_state = TALK_STEP_WAIT_SAVED;
-                } else if (mode == OBJ_MIP_KEY_CHOICE2_CONTINUE) {
-                    sound_play_bank2_2_d(NCS_SE_SYS_MENU_DECIDE);
-                    finish_conversation();
+                Sound::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
+                start_minigame_menu(1);
+                Message::end_talk();
+                mark_for_destruction();
+            }
+            break;
+        case TALK_STEP_MESSAGE: {
+            int shown;
+            shown = m_player->show_message(*this, OBJ_MIP_KEY_MSG_STATE_CARRIED, 0, 1, 0);
+            if (shown == 1) {
+                m_wait_for_talk = 1;
+                m_talk_state = TALK_STEP_START_JINGLE;
+            }
+        } break;
+        case TALK_STEP_JINGLE_AND_CHOICE:
+            if (Sound::play_sub(
+                        NCS_BGM_KAGI,
+                        OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE,
+                        SOUND_VOLUME_MAX,
+                        OBJ_MIP_KEY_MUSIC_FADE_DUCK,
+                        0
+                )) {
+                if (g_msg_box_open == 0) {
+                    if (mode == 1) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
+                        Message::display_saving(MSG_SAVING);
+                        m_talk_state = TALK_STEP_WAIT_SAVED;
+                    } else if (mode == OBJ_MIP_KEY_CHOICE2_CONTINUE) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_MENU_DECIDE);
+                        finish_conversation();
+                    }
                 }
             }
-        }
-        break;
-    case TALK_STEP_WAIT_TALK_END:
-        if (m_player->has_finished_talking() == 1) {
-            finish_conversation();
-        }
-        break;
+            break;
+        case TALK_STEP_WAIT_TALK_END:
+            if (m_player->has_finished_talking() == 1) {
+                finish_conversation();
+            }
+            break;
     }
     return 1;
 }
 
-int daObj_Mip_Key_c::state_carried_enter() {
+int daObj_Mip_Key_c::state_carried_enter()
+{
     int kind;
     m_speed.x = 0;
     m_speed.y = 0;
@@ -188,12 +204,13 @@ int daObj_Mip_Key_c::state_carried_enter() {
     return 1;
 }
 
-int daObj_Mip_Key_c::state_loose() {
+int daObj_Mip_Key_c::state_loose()
+{
     Vector3 v;
     Vector3 out;
     Vector3 pp;
-    daPly_c *player;
-    Vector3 *ppos;
+    daPly_c* player;
+    Vector3* ppos;
 
     m_angle.x += DEG(22.5);
     if (m_state_timer != 0) {
@@ -230,37 +247,45 @@ int daObj_Mip_Key_c::state_loose() {
     return 1;
 }
 
-int daObj_Mip_Key_c::state_loose_enter() {
+int daObj_Mip_Key_c::state_loose_enter()
+{
     m_state_timer = OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES;
     m_speed.y = FX32_CONST(20);
     return 1;
 }
 
-int daObj_Mip_Key_c::change_state(MipKeyState *p) {
+int daObj_Mip_Key_c::change_state(MipKeyState* p)
+{
     m_state = p;
     if (m_state->enter == 0)
         return 1;
     return (this->*m_state->enter)();
 }
 
-void daObj_Mip_Key_c::update_model_and_shadow() {
+void daObj_Mip_Key_c::update_model_and_shadow()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, OBJ_MIP_KEY_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3 = g_scratch_mtx;
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(50)) >> 3, m_pos.z >> 3);
-    drop_shadow_rad_height(m_shadow_model, m_model.mat4x3, FX32_CONST(35), FX32_CONST(300), OBJ_MIP_KEY_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_model.mat4x3, FX32_CONST(35), FX32_CONST(300), OBJ_MIP_KEY_SHADOW_ALPHA
+    );
 }
 
-int daObj_Mip_Key_c::cleanup_resources() {
+int daObj_Mip_Key_c::cleanup_resources()
+{
     g_mip_key_model_file.Release();
     return 1;
 }
 
-void daObj_Mip_Key_c::on_pending_destroy() {}
+void daObj_Mip_Key_c::on_pending_destroy()
+{ }
 
-int daObj_Mip_Key_c::Render() {
+int daObj_Mip_Key_c::Render()
+{
     if (m_state == &s_mip_key_carried_state) {
         m_angle.y += OBJ_MIP_KEY_CARRIED_SPIN;
     }
@@ -269,7 +294,8 @@ int daObj_Mip_Key_c::Render() {
     return 1;
 }
 
-int daObj_Mip_Key_c::Behavior() {
+int daObj_Mip_Key_c::Behavior()
+{
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute)
         (this->*m_state->execute)();
@@ -284,8 +310,9 @@ int daObj_Mip_Key_c::Behavior() {
     return 1;
 }
 
-int daObj_Mip_Key_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_mip_key_model_file);
+int daObj_Mip_Key_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(g_mip_key_model_file);
     if (m_model.set_file(f, 1, -1) == 0)
         return 0;
     m_shadow_model.init_cylinder();
@@ -296,18 +323,14 @@ int daObj_Mip_Key_c::init_resources() {
     return 1;
 }
 
-daObj_Mip_Key_c *da_obj_mip_key_c_class_init(void) {
+daObj_Mip_Key_c* da_obj_mip_key_c_class_init(void)
+{
     return new daObj_Mip_Key_c();
 }
 
-extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_obj_mip_key = {da_obj_mip_key_c_class_init,
-                                                               0x00e5,
-                                                               0x0054,
-                                                               0x00000002,
-                                                               0x00064000,
-                                                               0x00064000,
-                                                               0x01000000,
-                                                               0x01000000};
+extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_obj_mip_key = {
+    da_obj_mip_key_c_class_init, 0x00e5, 0x0054, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000
+};
 
-MipKeyState s_mip_key_loose_state = {s_state_loose_enter_pmf, s_state_loose_pmf};
-MipKeyState s_mip_key_carried_state = {s_state_carried_enter_pmf, s_state_carried_pmf};
+MipKeyState s_mip_key_loose_state = { s_state_loose_enter_pmf, s_state_loose_pmf };
+MipKeyState s_mip_key_carried_state = { s_state_carried_enter_pmf, s_state_carried_pmf };

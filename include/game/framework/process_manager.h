@@ -13,7 +13,14 @@ struct Thing;
 
 class FManagerC {
 public:
-    enum LOOPPROCE { NONE, CONNECT, CREATE, EXECUTE, DELETE, DRAW };
+    enum LOOPPROCE {
+        NONE,
+        CONNECT,
+        CREATE,
+        EXECUTE,
+        DELETE,
+        DRAW
+    };
 
     static void main_loop();
 

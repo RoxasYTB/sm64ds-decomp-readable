@@ -4,14 +4,13 @@
 struct CLPSBlock;
 
 struct CLPSBlockRef {
-    CLPSBlock *ptr;
+    CLPSBlock* ptr;
 
     CLPSBlockRef();
     ~CLPSBlockRef();
-    CLPSBlockRef &operator=(CLPSBlock &block);
+    CLPSBlockRef& operator=(CLPSBlock& block);
 };
 
-typedef char CLPSBlockRefSizeMustBe0x4[
-    sizeof(CLPSBlockRef) == 0x4 ? 1 : -1];
+typedef char CLPSBlockRefSizeMustBe0x4[sizeof(CLPSBlockRef) == 0x4 ? 1 : -1];
 
 #endif

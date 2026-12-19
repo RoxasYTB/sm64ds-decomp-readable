@@ -17,18 +17,20 @@
 extern "C" {
 int link_get_mode(void);
 u32 CARD_GetBackupTotalSize(void);
-int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async);
-int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
-                  int is_async);
+int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* arg, int is_async);
+int CARDi_WriteAndVerifyBackup(
+        u32 dst, const void* src, u32 len, MIDmaCallback callback, void* arg, int is_async
+);
 void CARD_Init(void);
 void CARD_IdentifyBackup(int type);
 }
 
 u8 g_save_magic[SAVE_MAGIC_SIZE];
 
-void init_save_card(int type, unsigned char *magic) {
+void init_save_card(int type, unsigned char* magic)
+{
     int i;
-    unsigned char *d;
+    unsigned char* d;
     if (link_get_mode() == LINK_MODE_CHILD)
         return;
     CARD_Init();
@@ -96,9 +98,9 @@ int SaveData::save_data_to_cart(char* data, u32 size, u32 fileID)
     retry = 0;
     hdr_off = need + SAVE_CHECKSUM_SIZE;
     data_off = need + SAVE_HEADER_SIZE;
-    while (CARDi_WriteAndVerifyBackup(need, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdr_off, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(data_off, data, size, 0, 0, 0) != 1) {
+    while (CARDi_WriteAndVerifyBackup(need, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+           || CARDi_WriteAndVerifyBackup(hdr_off, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
+           || CARDi_WriteAndVerifyBackup(data_off, data, size, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0) {
             CARD_UnlockBackup(lockID);
@@ -114,9 +116,9 @@ int SaveData::save_data_to_cart(char* data, u32 size, u32 fileID)
     new_base = freeVal + need;
     hdr_off2 = new_base + SAVE_CHECKSUM_SIZE;
     data_off2 = new_base + SAVE_HEADER_SIZE;
-    while (CARDi_WriteAndVerifyBackup(new_base, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdr_off2, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(data_off2, data, size, 0, 0, 0) != 1) {
+    while (CARDi_WriteAndVerifyBackup(new_base, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+           || CARDi_WriteAndVerifyBackup(hdr_off2, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
+           || CARDi_WriteAndVerifyBackup(data_off2, data, size, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
             CARD_UnlockBackup(lockID);
@@ -167,8 +169,9 @@ int SaveData::read_data_from_cart(char* buf, u32 len, u32 slot)
     retry = 0;
     a2 = off + SAVE_CHECKSUM_SIZE;
     a10 = off + SAVE_HEADER_SIZE;
-    while (CARDi_ReadBackup(off, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 || CARDi_ReadBackup(a2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
-           CARDi_ReadBackup(a10, buf, len, 0, 0, 0) != 1) {
+    while (CARDi_ReadBackup(off, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+           || CARDi_ReadBackup(a2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
+           || CARDi_ReadBackup(a10, buf, len, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0)
             break;
@@ -190,9 +193,8 @@ int SaveData::read_data_from_cart(char* buf, u32 len, u32 slot)
             for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++)
                 sum = sum + *pd;
             for (j = 0; j < len; j++) {
-                sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) |
-                            ((sum >> 15) & 1)) ^
-                      ((u8)buf[j] & SAVE_BYTE_MASK);
+                sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) | ((sum >> 15) & 1))
+                        ^ ((u8)buf[j] & SAVE_BYTE_MASK);
             }
             if (sum == crc) {
                 OS_ReleaseLockID(lock);
@@ -205,9 +207,9 @@ int SaveData::read_data_from_cart(char* buf, u32 len, u32 slot)
     off2 = half + off;
     b2 = off2 + SAVE_CHECKSUM_SIZE;
     b10 = off2 + SAVE_HEADER_SIZE;
-    while (CARDi_ReadBackup(off2, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
-           CARDi_ReadBackup(b2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
-           CARDi_ReadBackup(b10, buf, len, 0, 0, 0) != 1) {
+    while (CARDi_ReadBackup(off2, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+           || CARDi_ReadBackup(b2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
+           || CARDi_ReadBackup(b10, buf, len, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
             CARD_UnlockBackup(lock);
@@ -228,9 +230,7 @@ int SaveData::read_data_from_cart(char* buf, u32 len, u32 slot)
     for (i = 0; i < SAVE_MAGIC_SIZE; i++, pm++)
         sum = sum + *pm;
     for (j = 0; j < len; j++) {
-        sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) |
-                    ((sum >> 15) & 1)) ^
-              ((u8)buf[j] & SAVE_BYTE_MASK);
+        sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) | ((sum >> 15) & 1)) ^ ((u8)buf[j] & SAVE_BYTE_MASK);
     }
     if (sum == crc)
         return 0;

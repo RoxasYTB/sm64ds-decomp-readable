@@ -10,15 +10,15 @@
 struct ModelComponents;
 struct BMDFile;
 struct dExtAnmTexSRT_c : dExtFrameCtrl_c {
-    BTAFile *file;
+    BTAFile* file;
 
     virtual ~dExtAnmTexSRT_c();
 
     dExtAnmTexSRT_c();
 
-    static void prepare(BMDFile &model, BTAFile &anim_file);
-    void Update(ModelComponents &model);
-    void set_file(BTAFile &anim_file, int flags, fx32 speed, u16 start_frame);
+    static void prepare(BMDFile& model, BTAFile& anim_file);
+    void Update(ModelComponents& model);
+    void set_file(BTAFile& anim_file, int flags, fx32 speed, u16 start_frame);
 };
 
 typedef char DExtAnmTexSRTCSizeMustBe0x14[sizeof(dExtAnmTexSRT_c) == 0x14 ? 1 : -1];

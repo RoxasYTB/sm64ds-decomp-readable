@@ -6,21 +6,26 @@
 
 dBgPc g_kc_scratch_pc;
 
-dBgW_Kc::dBgW_Kc() {
+dBgW_Kc::dBgW_Kc()
+{
     kcl_file = 0;
 }
 
-dBgW_Kc::~dBgW_Kc() {}
+dBgW_Kc::~dBgW_Kc()
+{ }
 
-bool dBgW_Kc::is_near_zero_divisor(int value) {
+bool dBgW_Kc::is_near_zero_divisor(int value)
+{
     return value <= NEAR_ZERO_DIVISOR && value >= -NEAR_ZERO_DIVISOR;
 }
 
-bool dBgW_Kc::is_wall_normal(fx32 normal_y) {
+bool dBgW_Kc::is_wall_normal(fx32 normal_y)
+{
     return normal_y < FX32_CONST(0.375) && normal_y > -DBGW_KC_WALL_NORMAL_Y;
 }
 
-int dBgW_Kc::classify_normal_y(int normal_y) {
+int dBgW_Kc::classify_normal_y(int normal_y)
+{
     if (normal_y > FX32_CONST(0.375))
         return 0;
     if (normal_y > -DBGW_KC_WALL_NORMAL_Y)
@@ -28,15 +33,17 @@ int dBgW_Kc::classify_normal_y(int normal_y) {
     return DBGW_KC_BAND_UNDER;
 }
 
-void dBgW_Kc::update_file_offsets(KCLFile &file) {
+void dBgW_Kc::update_file_offsets(KCLFile& file)
+{
     unsigned int base = (unsigned int)&file;
     file.positions = (s32(*)[3])(base + (int)file.positions);
     file.normals = (s16(*)[3])(base + (int)file.normals);
-    file.tris = (KCLTri *)(base + (int)file.tris);
-    file.octree = (char *)(base + (int)file.octree);
+    file.tris = (KCLTri*)(base + (int)file.tris);
+    file.octree = (char*)(base + (int)file.octree);
 }
 
-void dBgW_Kc::set_file(KCLFile *file, CLPSBlock &clps_block) {
+void dBgW_Kc::set_file(KCLFile* file, CLPSBlock& clps_block)
+{
     Reset();
     kcl_file = file;
     clps = clps_block;
@@ -54,8 +61,10 @@ void dBgW_Kc::set_file(KCLFile *file, CLPSBlock &clps_block) {
     tolerant_wall_edges = false;
 }
 
-unsigned d_bg_w_kc_get_tri_index(dBgW_Kc *self, KCLTri *tri) {
+unsigned d_bg_w_kc_get_tri_index(dBgW_Kc* self, KCLTri* tri)
+{
     return ((unsigned)tri - (unsigned)self->kcl_file->tris) >> 4;
 }
 
-void dBgW_Kc::virtual08() {}
+void dBgW_Kc::virtual08()
+{ }

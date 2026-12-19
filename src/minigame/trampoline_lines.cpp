@@ -71,9 +71,9 @@
 #pragma defer_codegen off
 
 struct TrampolineObjectCallbacks {
-    virtual Vector3 *get_pos();
-    virtual Vector3 *get_prev_pos();
-    virtual Vector3 *get_velocity();
+    virtual Vector3* get_pos();
+    virtual Vector3* get_prev_pos();
+    virtual Vector3* get_velocity();
     virtual int is_active();
     virtual void clear();
 };
@@ -97,23 +97,23 @@ extern ModelFile s_trmp_item_ring_c_model_file;
 
 extern TrmpLine s_trmp_lines[TRMP_LINE_NUM_SLOTS];
 
-void *s_trmp_line_pltt_addr;
-void *s_trmp_line_tex_addr;
+void* s_trmp_line_pltt_addr;
+void* s_trmp_line_tex_addr;
 int s_trmp_items_hit;
 int s_trmp_items_active;
-TrmpItem *s_trmp_items;
+TrmpItem* s_trmp_items;
 int s_trmp2_score;
 int s_trmp_item_count;
-void *s_trmp2_mario_ptrs[5];
-void *s_trmp_jumpers[5];
+void* s_trmp2_mario_ptrs[5];
+void* s_trmp_jumpers[5];
 
-extern MgCamera *s_mg_sub_camera;
+extern MgCamera* s_mg_sub_camera;
 extern int s_trmp_item_hits_off;
-extern const unsigned short s_trmp_line_diffuse[4] = {0x7fff, 0x13ff, 0x011f, 0x0000};
-extern const unsigned short s_trmp_line_ambient[4] = {0x3def, 0x018c, 0x318c, 0x0000};
-extern const int s_trmp_item_hit_widths[3] = {0x16000, 0x20000, 0x30000};
-extern const int s_trmp_item_patrol_limits[3] = {0x48000, 0x40000, 0x38000};
-extern const int s_trmp_item_patrol_speed[3] = {0x1200, 0x1000, 0x0e00};
+extern const unsigned short s_trmp_line_diffuse[4] = { 0x7fff, 0x13ff, 0x011f, 0x0000 };
+extern const unsigned short s_trmp_line_ambient[4] = { 0x3def, 0x018c, 0x318c, 0x0000 };
+extern const int s_trmp_item_hit_widths[3] = { 0x16000, 0x20000, 0x30000 };
+extern const int s_trmp_item_patrol_limits[3] = { 0x48000, 0x40000, 0x38000 };
+extern const int s_trmp_item_patrol_speed[3] = { 0x1200, 0x1000, 0x0e00 };
 extern int s_trmp_line_flex_weights[];
 extern int s_trmp_line_tex_coords[];
 char s_trmp_line_pltt[32] = {
@@ -121,70 +121,67 @@ char s_trmp_line_pltt[32] = {
     0x1f, 0x42, 0x5f, 0x4a, 0xbf, 0x52, 0xff, 0x5e, 0x7f, 0x6f, 0x9f, 0x73, 0xdf, 0x7b, 0xff, 0x7f,
 };
 char s_trmp_line_tex[0x400] = {
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbd, 0x78, 0x34, 0x01,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xcf, 0x69, 0x12, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0x27, 0x01, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xdf, 0x28, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x5b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x30, 0x86, 0xca, 0xfe,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x61, 0xda, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0x08, 0x00, 0x00, 0x00, 0x00, 0x71, 0xfb, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0x9f, 0x01, 0x00, 0x00, 0x00, 0x50, 0xfa, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0x3b, 0x01, 0x00, 0x00, 0x00, 0xc7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xdf, 0x05, 0x00, 0x00, 0x00, 0x81, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x10, 0xf8, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0x2b, 0x01, 0x00, 0x00, 0x80, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0x07, 0x00, 0x00, 0x00, 0xf7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xbf, 0x01, 0x00, 0x00, 0x50, 0xfc, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x7f, 0x00, 0x00, 0x00, 0xa1, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x2c, 0x01, 0x00, 0x00, 0xf7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xa7, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x09, 0x00, 0x00, 0x10, 0xfb, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x41, 0xfb, 0xff, 0xff,
-    0xff, 0xff, 0x06, 0x00, 0x00, 0x60, 0xff, 0xff, 0xff, 0xff, 0xff, 0x6f, 0x00, 0xa3, 0xff, 0xff,
-    0xff, 0xdf, 0x12, 0x00, 0x00, 0xa0, 0xff, 0xff, 0xff, 0xff, 0xff, 0x19, 0x00, 0x30, 0xfb, 0xff,
-    0xff, 0xbf, 0x00, 0x00, 0x00, 0xd3, 0xff, 0xff, 0xff, 0xff, 0xff, 0x06, 0x00, 0x10, 0xb5, 0xff,
-    0xff, 0x8f, 0x00, 0x00, 0x00, 0xf6, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x02, 0x00, 0x00, 0x41, 0xe9,
-    0xff, 0x7f, 0x00, 0x00, 0x00, 0xf8, 0xff, 0xff, 0xff, 0xff, 0x3b, 0x00, 0x00, 0x10, 0x00, 0x63,
-    0xff, 0x4f, 0x00, 0x00, 0x00, 0xfa, 0xff, 0xff, 0xff, 0xff, 0x06, 0x00, 0x62, 0x04, 0x00, 0x00,
-    0xff, 0x3f, 0x00, 0x00, 0x00, 0xfc, 0xff, 0xff, 0xff, 0xbf, 0x13, 0x00, 0xb4, 0x1a, 0x11, 0x00,
-    0xff, 0x2f, 0x00, 0x00, 0x00, 0xfe, 0xff, 0xff, 0xff, 0x6f, 0x02, 0x01, 0xf7, 0x9f, 0x03, 0x00,
-    0xff, 0x0f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xef, 0x18, 0x00, 0x30, 0xfa, 0xff, 0x28, 0x00,
-    0xff, 0x0f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xcf, 0x14, 0x00, 0x50, 0xfc, 0xff, 0x7f, 0x00,
-    0xff, 0x2f, 0x01, 0x00, 0x00, 0xfe, 0xff, 0xff, 0x8f, 0x01, 0x00, 0x70, 0xff, 0xff, 0xff, 0x36,
-    0xff, 0x3f, 0x00, 0x00, 0x00, 0xfc, 0xff, 0xff, 0x3b, 0x00, 0x10, 0x90, 0xff, 0xff, 0xff, 0x1d,
-    0xff, 0x4f, 0x00, 0x00, 0x00, 0xfa, 0xff, 0xff, 0x17, 0x00, 0x00, 0xb4, 0xff, 0xff, 0xff, 0xcf,
-    0xff, 0x7f, 0x00, 0x00, 0x00, 0xf8, 0xff, 0xbf, 0x13, 0x00, 0x00, 0xd6, 0xfe, 0xff, 0xff, 0xff,
-    0xff, 0x8f, 0x00, 0x00, 0x00, 0xf6, 0xff, 0x7f, 0x00, 0x00, 0x00, 0xe8, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xbf, 0x00, 0x00, 0x10, 0xd3, 0xff, 0xaf, 0x00, 0x01, 0x30, 0xfb, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xdf, 0x02, 0x00, 0x00, 0xa0, 0xff, 0xef, 0x3a, 0x00, 0x50, 0xfe, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x06, 0x00, 0x00, 0x60, 0xff, 0xff, 0xbe, 0x06, 0x80, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x09, 0x00, 0x00, 0x10, 0xfb, 0xff, 0xff, 0x9d, 0xf6, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x2c, 0x00, 0x00, 0x00, 0xf7, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0x7f, 0x00, 0x00, 0x00, 0xa1, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xbf, 0x01, 0x00, 0x00, 0x50, 0xfc, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0x07, 0x00, 0x00, 0x00, 0xf7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0x2b, 0x00, 0x00, 0x00, 0x80, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x10, 0xf8, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xdf, 0x05, 0x00, 0x00, 0x00, 0x81, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0x3b, 0x00, 0x00, 0x00, 0x00, 0xc7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0x9f, 0x01, 0x00, 0x00, 0x00, 0x50, 0xfa, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0x08, 0x00, 0x00, 0x00, 0x00, 0x71, 0xfb, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x61, 0xda, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x31, 0x86, 0xca, 0xfe,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x5b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xdf, 0x28, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0x27, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xcf, 0x69, 0x02, 0x00, 0x00, 0x01,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbd, 0x78, 0x34, 0x02,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbd, 0x78, 0x34, 0x01, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xcf, 0x69, 0x12, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xbf, 0x27, 0x01, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xbf, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xdf, 0x28, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x5b,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x13, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x30, 0x86, 0xca, 0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x61, 0xda, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x08, 0x00, 0x00, 0x00, 0x00, 0x71, 0xfb,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x01, 0x00, 0x00, 0x00, 0x50, 0xfa, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x3b, 0x01, 0x00, 0x00, 0x00, 0xc7, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xdf, 0x05, 0x00, 0x00, 0x00, 0x81, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x10, 0xf8, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x2b, 0x01, 0x00, 0x00, 0x80, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0x07, 0x00, 0x00, 0x00, 0xf7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xbf, 0x01, 0x00, 0x00, 0x50, 0xfc, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f,
+    0x00, 0x00, 0x00, 0xa1, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x2c, 0x01,
+    0x00, 0x00, 0xf7, 0xff, 0xff, 0xff, 0xff, 0xff, 0xa7, 0xff, 0xff, 0xff, 0xff, 0xff, 0x09, 0x00, 0x00,
+    0x10, 0xfb, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x41, 0xfb, 0xff, 0xff, 0xff, 0xff, 0x06, 0x00, 0x00, 0x60,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0x6f, 0x00, 0xa3, 0xff, 0xff, 0xff, 0xdf, 0x12, 0x00, 0x00, 0xa0, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0x19, 0x00, 0x30, 0xfb, 0xff, 0xff, 0xbf, 0x00, 0x00, 0x00, 0xd3, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x06, 0x00, 0x10, 0xb5, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0xf6, 0xff, 0xff, 0xff,
+    0xff, 0x8f, 0x02, 0x00, 0x00, 0x41, 0xe9, 0xff, 0x7f, 0x00, 0x00, 0x00, 0xf8, 0xff, 0xff, 0xff, 0xff,
+    0x3b, 0x00, 0x00, 0x10, 0x00, 0x63, 0xff, 0x4f, 0x00, 0x00, 0x00, 0xfa, 0xff, 0xff, 0xff, 0xff, 0x06,
+    0x00, 0x62, 0x04, 0x00, 0x00, 0xff, 0x3f, 0x00, 0x00, 0x00, 0xfc, 0xff, 0xff, 0xff, 0xbf, 0x13, 0x00,
+    0xb4, 0x1a, 0x11, 0x00, 0xff, 0x2f, 0x00, 0x00, 0x00, 0xfe, 0xff, 0xff, 0xff, 0x6f, 0x02, 0x01, 0xf7,
+    0x9f, 0x03, 0x00, 0xff, 0x0f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xef, 0x18, 0x00, 0x30, 0xfa, 0xff,
+    0x28, 0x00, 0xff, 0x0f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xcf, 0x14, 0x00, 0x50, 0xfc, 0xff, 0x7f,
+    0x00, 0xff, 0x2f, 0x01, 0x00, 0x00, 0xfe, 0xff, 0xff, 0x8f, 0x01, 0x00, 0x70, 0xff, 0xff, 0xff, 0x36,
+    0xff, 0x3f, 0x00, 0x00, 0x00, 0xfc, 0xff, 0xff, 0x3b, 0x00, 0x10, 0x90, 0xff, 0xff, 0xff, 0x1d, 0xff,
+    0x4f, 0x00, 0x00, 0x00, 0xfa, 0xff, 0xff, 0x17, 0x00, 0x00, 0xb4, 0xff, 0xff, 0xff, 0xcf, 0xff, 0x7f,
+    0x00, 0x00, 0x00, 0xf8, 0xff, 0xbf, 0x13, 0x00, 0x00, 0xd6, 0xfe, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x00,
+    0x00, 0x00, 0xf6, 0xff, 0x7f, 0x00, 0x00, 0x00, 0xe8, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0x00, 0x00,
+    0x10, 0xd3, 0xff, 0xaf, 0x00, 0x01, 0x30, 0xfb, 0xff, 0xff, 0xff, 0xff, 0xff, 0xdf, 0x02, 0x00, 0x00,
+    0xa0, 0xff, 0xef, 0x3a, 0x00, 0x50, 0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x06, 0x00, 0x00, 0x60,
+    0xff, 0xff, 0xbe, 0x06, 0x80, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x09, 0x00, 0x00, 0x10, 0xfb,
+    0xff, 0xff, 0x9d, 0xf6, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x2c, 0x00, 0x00, 0x00, 0xf7, 0xff,
+    0xff, 0xff, 0xfb, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f, 0x00, 0x00, 0x00, 0xa1, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0x01, 0x00, 0x00, 0x50, 0xfc, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x07, 0x00, 0x00, 0x00, 0xf7, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x2b, 0x00, 0x00, 0x00, 0x80, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x10, 0xf8, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xdf, 0x05, 0x00, 0x00, 0x00, 0x81, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x3b, 0x00, 0x00, 0x00, 0x00, 0xc7, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0x9f, 0x01, 0x00, 0x00, 0x00, 0x50, 0xfa, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0x08, 0x00, 0x00, 0x00, 0x00, 0x71, 0xfb, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0x8f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x61, 0xda, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x31, 0x86, 0xca, 0xfe, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x9f, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x5b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xdf, 0x28, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xbf, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xbf, 0x27, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xcf, 0x69, 0x02, 0x00, 0x00, 0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xbd, 0x78, 0x34, 0x02, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff,
 };
 extern BTAFile s_trmp_item_texture_anim;
 int s_trmp_line_push_strong_pitch_mid = 0x118;
@@ -200,7 +197,8 @@ extern Matrix4x3 g_view_mtx;
 extern Quaternion g_identity_quaternion;
 extern int g_global_timer;
 
-void TrmpItem::GrowScale() {
+void TrmpItem::GrowScale()
+{
     approach_linear(m_scale.x, FX32_CONST(1.125), FX32_CONST(0.03125));
     approach_linear(m_scale.z, FX32_CONST(1.125), FX32_CONST(0.03125));
     approach_linear(m_scale.y, FX32_CONST(32), FX32_CONST(0.25));
@@ -210,7 +208,8 @@ void TrmpItem::GrowScale() {
     approach_linear(s_trmp_items_active, 0, 1);
 }
 
-void TrmpItem::project_to_screen(unsigned short score_value) {
+void TrmpItem::project_to_screen(unsigned short score_value)
+{
     int screen_x, screen_y;
     if (m_pos.y > 0) {
         camera_project_to_screen(s_mg_sub_camera, &m_pos, &screen_x, &screen_y);
@@ -222,7 +221,8 @@ void TrmpItem::project_to_screen(unsigned short score_value) {
     m_state = &TrmpItem::GrowScale;
 }
 
-void TrmpItem::motion_spin_hover() {
+void TrmpItem::motion_spin_hover()
+{
     static Vector3 s_unit_y(0, FX32_ONE, 0);
     static Vector3 s_unit_z(0, 0, FX32_ONE);
 
@@ -241,12 +241,14 @@ void TrmpItem::motion_spin_hover() {
     motion_hover();
 }
 
-void TrmpItem::set_motion_spin_hover() {
+void TrmpItem::set_motion_spin_hover()
+{
     m_phase = 0;
     m_state = &TrmpItem::motion_spin_hover;
 }
 
-void TrmpItem::motion_spin_drift() {
+void TrmpItem::motion_spin_drift()
+{
     static Vector3 s_unit_y(0, FX32_ONE, 0);
     static Vector3 s_unit_z(0, 0, FX32_ONE);
 
@@ -263,11 +265,13 @@ void TrmpItem::motion_spin_drift() {
     quaternion_normalize(m_rotation);
 }
 
-void TrmpItem::set_motion_spin_drift() {
+void TrmpItem::set_motion_spin_drift()
+{
     m_state = &TrmpItem::motion_spin_drift;
 }
 
-void TrmpItem::motion_spin_sway() {
+void TrmpItem::motion_spin_sway()
+{
     static Vector3 s_unit_y(0, FX32_ONE, 0);
     static Vector3 s_unit_z(0, 0, FX32_ONE);
 
@@ -286,26 +290,30 @@ void TrmpItem::motion_spin_sway() {
     motion_sway();
 }
 
-void TrmpItem::set_motion_spin_sway() {
+void TrmpItem::set_motion_spin_sway()
+{
     m_phase = DEG(45);
     m_state = &TrmpItem::motion_spin_sway;
 }
 
-void TrmpItem::motion_hover() {
+void TrmpItem::motion_hover()
+{
     m_phase += DEG(1.40625);
-    if (m_phase & 0x8000 ) {
+    if (m_phase & 0x8000) {
         m_vel.y = FX32_CONST(0.75);
     } else {
         m_vel.y = -FX32_CONST(0.75);
     }
 }
 
-void TrmpItem::set_motion_hover() {
+void TrmpItem::set_motion_hover()
+{
     m_phase = 0;
     m_state = &TrmpItem::motion_hover;
 }
 
-void TrmpItem::motion_sway() {
+void TrmpItem::motion_sway()
+{
     int distance_from_center_y;
     int x_speed = FX32_CONST(0.25);
 
@@ -316,18 +324,20 @@ void TrmpItem::motion_sway() {
         distance_from_center_y = -distance_from_center_y;
     x_speed += FX_Div(distance_from_center_y, FX32_CONST(76)) >> 3;
 
-    if (m_phase & 0x4000 )
+    if (m_phase & 0x4000)
         m_vel.x = x_speed;
     else
         m_vel.x = -x_speed;
 }
 
-void TrmpItem::set_motion_sway() {
+void TrmpItem::set_motion_sway()
+{
     m_phase = DEG(45);
     m_state = &TrmpItem::motion_sway;
 }
 
-void TrmpItem::motion_spin() {
+void TrmpItem::motion_spin()
+{
     static Vector3 s_unit_y(0, FX32_ONE, 0);
     static Vector3 s_unit_z(0, 0, FX32_ONE);
 
@@ -344,12 +354,14 @@ void TrmpItem::motion_spin() {
     quaternion_normalize(m_rotation);
 }
 
-void TrmpItem::set_motion_spin() {
+void TrmpItem::set_motion_spin()
+{
     m_vel.y = 0;
     m_state = &TrmpItem::motion_spin;
 }
 
-void TrmpItem::motion_bob() {
+void TrmpItem::motion_bob()
+{
     int y = m_pos.y;
     if (y > FX32_CONST(128)) {
         m_vel.y = -FX32_ONE;
@@ -359,12 +371,14 @@ void TrmpItem::motion_bob() {
         m_vel.y = FX32_ONE;
 }
 
-void TrmpItem::set_motion_bob() {
+void TrmpItem::set_motion_bob()
+{
     m_vel.y = FX32_ONE;
     m_state = &TrmpItem::motion_bob;
 }
 
-void TrmpItem::motion_patrol() {
+void TrmpItem::motion_patrol()
+{
     int item_type = m_size_idx;
     if (m_pos.x > s_trmp_item_patrol_limits[item_type]) {
         m_vel.x = -s_trmp_item_patrol_speed[item_type];
@@ -375,19 +389,23 @@ void TrmpItem::motion_patrol() {
     }
 }
 
-void TrmpItem::set_motion_patrol() {
+void TrmpItem::set_motion_patrol()
+{
     int item_type = m_size_idx;
     m_vel.x = s_trmp_item_patrol_speed[item_type];
     m_state = &TrmpItem::motion_patrol;
 }
 
-void TrmpItem::motion_still() {}
+void TrmpItem::motion_still()
+{ }
 
-void TrmpItem::set_motion_still() {
+void TrmpItem::set_motion_still()
+{
     m_state = &TrmpItem::motion_still;
 }
 
-void TrmpItem::state_appear() {
+void TrmpItem::state_appear()
+{
     int y_scale_ready = approach_linear(m_scale.y, FX32_ONE, FX32_CONST(0.046875));
     int x_scale_ready = approach_linear(m_scale.x, FX32_ONE, FX32_CONST(0.09375));
     int z_scale_ready = approach_linear(m_scale.z, FX32_ONE, FX32_CONST(0.09375));
@@ -399,37 +417,38 @@ void TrmpItem::state_appear() {
     if ((z_scale_ready & response_scale_ready) == 0)
         return;
     switch (m_motion_kind) {
-    case TRMP_MOTION_PATROL:
-        set_motion_patrol();
-        break;
-    case TRMP_MOTION_BOB:
-        set_motion_bob();
-        break;
-    case TRMP_MOTION_SPIN:
-        set_motion_spin();
-        break;
-    case TRMP_MOTION_STILL:
-        set_motion_still();
-        break;
-    case TRMP_MOTION_SWAY:
-        set_motion_sway();
-        break;
-    case TRMP_MOTION_HOVER:
-        set_motion_hover();
-        break;
-    case TRMP_MOTION_SPIN_DRIFT:
-        set_motion_spin_drift();
-        break;
-    case TRMP_MOTION_SPIN_SWAY:
-        set_motion_spin_sway();
-        break;
-    case TRMP_MOTION_SPIN_HOVER:
-        set_motion_spin_hover();
-        break;
+        case TRMP_MOTION_PATROL:
+            set_motion_patrol();
+            break;
+        case TRMP_MOTION_BOB:
+            set_motion_bob();
+            break;
+        case TRMP_MOTION_SPIN:
+            set_motion_spin();
+            break;
+        case TRMP_MOTION_STILL:
+            set_motion_still();
+            break;
+        case TRMP_MOTION_SWAY:
+            set_motion_sway();
+            break;
+        case TRMP_MOTION_HOVER:
+            set_motion_hover();
+            break;
+        case TRMP_MOTION_SPIN_DRIFT:
+            set_motion_spin_drift();
+            break;
+        case TRMP_MOTION_SPIN_SWAY:
+            set_motion_spin_sway();
+            break;
+        case TRMP_MOTION_SPIN_HOVER:
+            set_motion_spin_hover();
+            break;
     }
 }
 
-void TrmpItem::start_appear() {
+void TrmpItem::start_appear()
+{
     approach_linear(s_trmp_items_active, s_trmp_item_count, 1);
     m_alpha = TRMP_LINE_MAX_ALPHA;
     m_vel.x = 0;
@@ -438,7 +457,8 @@ void TrmpItem::start_appear() {
     m_state = &TrmpItem::state_appear;
 }
 
-void TrmpItem::reflect_off_line(TrampolineObjectCallbacks *jumper) {
+void TrmpItem::reflect_off_line(TrampolineObjectCallbacks* jumper)
+{
     Vector3 negative_end_offset;
     Vector3 positive_end_offset;
     Vector3 item_to_jumper;
@@ -449,9 +469,9 @@ void TrmpItem::reflect_off_line(TrampolineObjectCallbacks *jumper) {
     Vector3 negative_end_correction;
     Vector3 positive_end_correction;
     Vector3 end_velocity_change;
-    Vector3 *position;
+    Vector3* position;
     int along;
-    Vector3 *velocity;
+    Vector3* velocity;
     int negative_end_distance;
     int positive_end_distance;
     int across;
@@ -488,14 +508,15 @@ void TrmpItem::reflect_off_line(TrampolineObjectCallbacks *jumper) {
         vec3_mul_scalar(&negative_end_correction, &negative_end_offset, m_appear_scale);
         VEC_Add(position, &negative_end_correction, position);
         VEC_Add(&push_sum, &negative_end_offset, &push_sum);
-        ((TrampolineJumperCounts *)jumper)->m_item_push_count += 1;
-    } else if (positive_end_distance < FX32_CONST(14) && normalize_vec3_if_non_zero(&positive_end_offset) != 0) {
+        ((TrampolineJumperCounts*)jumper)->m_item_push_count += 1;
+    } else if (positive_end_distance < FX32_CONST(14)
+               && normalize_vec3_if_non_zero(&positive_end_offset) != 0) {
         vec3_mul_scalar_in_place(&positive_end_offset, FX32_CONST(14) - positive_end_distance);
         positive_end_offset.y <<= 1;
         vec3_mul_scalar(&positive_end_correction, &positive_end_offset, m_appear_scale);
         VEC_Add(position, &positive_end_correction, position);
         VEC_Add(&push_sum, &positive_end_offset, &push_sum);
-        ((TrampolineJumperCounts *)jumper)->m_item_push_count += 1;
+        ((TrampolineJumperCounts*)jumper)->m_item_push_count += 1;
     }
 
     vec3_mul_scalar(&end_velocity_change, &push_sum, FX32_CONST(0.0625));
@@ -542,8 +563,9 @@ void TrmpItem::reflect_off_line(TrampolineObjectCallbacks *jumper) {
     VEC_Add(velocity, &normal_velocity_change, velocity);
 }
 
-void TrmpItem::update_with_jumper(TrampolineObjectCallbacks *jumper_object, int arg1) {
-    TrampolineJumperCounts *jumper = (TrampolineJumperCounts *)jumper_object;
+void TrmpItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object, int arg1)
+{
+    TrampolineJumperCounts* jumper = (TrampolineJumperCounts*)jumper_object;
     int item_index;
     int doubling;
     int score_increment;
@@ -567,22 +589,22 @@ void TrmpItem::update_with_jumper(TrampolineObjectCallbacks *jumper_object, int 
         for (doubling = 0; doubling < score_doublings; doubling++)
             score_increment <<= 1;
         switch (hit_count) {
-        case 0:
-            d3_d_play_se_at_x(NCS_SE_MGM_RING1, s_trmp_items[item_index].m_pos.x);
-            break;
-        case 1:
-            d3_d_play_se_at_x(NCS_SE_MGM_RING2, s_trmp_items[item_index].m_pos.x);
-            break;
-        case 2:
-            d3_d_play_se_at_x(NCS_SE_MGM_RING3, s_trmp_items[item_index].m_pos.x);
-            break;
-        case 3:
-            d3_d_play_se_at_x(NCS_SE_MGM_RING4, s_trmp_items[item_index].m_pos.x);
-            break;
-        case 4:
-        default:
-            d3_d_play_se_at_x(NCS_SE_MGM_RING5, s_trmp_items[item_index].m_pos.x);
-            break;
+            case 0:
+                d3_d_play_se_at_x(NCS_SE_MGM_RING1, s_trmp_items[item_index].m_pos.x);
+                break;
+            case 1:
+                d3_d_play_se_at_x(NCS_SE_MGM_RING2, s_trmp_items[item_index].m_pos.x);
+                break;
+            case 2:
+                d3_d_play_se_at_x(NCS_SE_MGM_RING3, s_trmp_items[item_index].m_pos.x);
+                break;
+            case 3:
+                d3_d_play_se_at_x(NCS_SE_MGM_RING4, s_trmp_items[item_index].m_pos.x);
+                break;
+            case 4:
+            default:
+                d3_d_play_se_at_x(NCS_SE_MGM_RING5, s_trmp_items[item_index].m_pos.x);
+                break;
         }
         approach_linear(s_trmp2_score, TRMP_LINE_MAX_SCORE, score_increment);
         trmp2_spinner_init_all(jumper->m_item_hit_count);
@@ -591,7 +613,8 @@ void TrmpItem::update_with_jumper(TrampolineObjectCallbacks *jumper_object, int 
     }
 }
 
-int TrmpItem::hit_test2_d(TrampolineObjectCallbacks *jumper, int) {
+int TrmpItem::hit_test2_d(TrampolineObjectCallbacks* jumper, int)
+{
     Vector2 current_projection, previous_projection, line_start, line_end;
     Vector2 test_direction, first_offset, second_offset;
     Vector2 movement_direction, to_end, to_start;
@@ -605,7 +628,7 @@ int TrmpItem::hit_test2_d(TrampolineObjectCallbacks *jumper, int) {
     project_on_line(jumper, &current_projection, &previous_projection);
 
     {
-        const int *half_lengths = s_trmp_item_hit_widths;
+        const int* half_lengths = s_trmp_item_hit_widths;
         line_start.x = -half_lengths[m_size_idx];
         line_start.y = 0;
         line_end.x = half_lengths[m_size_idx];
@@ -648,10 +671,12 @@ int TrmpItem::hit_test2_d(TrampolineObjectCallbacks *jumper, int) {
     return result;
 }
 
-void TrmpItem::project_on_line(TrampolineObjectCallbacks *jumper, Vector2 *current_projection,
-                             Vector2 *previous_projection) {
+void TrmpItem::project_on_line(
+        TrampolineObjectCallbacks* jumper, Vector2* current_projection, Vector2* previous_projection
+)
+{
     struct Vector3 current_position, previous_position, current_relative, previous_relative;
-    struct Vector3 *position;
+    struct Vector3* position;
     int across;
 
     position = jumper->get_pos();
@@ -673,9 +698,10 @@ void TrmpItem::project_on_line(TrampolineObjectCallbacks *jumper, Vector2 *curre
     previous_projection->y = across;
 }
 
-void TrmpItem::update_matrix() {
+void TrmpItem::update_matrix()
+{
     Matrix4x3 rotation;
-    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion *>(m_rotation), &rotation);
+    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion*>(m_rotation), &rotation);
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     MTX_Concat43(&rotation, &g_scratch_mtx, &g_scratch_mtx);
     m_model->mat4x3 = g_scratch_mtx;
@@ -684,7 +710,8 @@ void TrmpItem::update_matrix() {
     m_model->Render(&m_scale);
 }
 
-void TrmpItem::Update() {
+void TrmpItem::Update()
+{
     (this->*m_state)();
     VEC_Add(&m_pos, &m_vel, &m_pos);
     m_tex_anim.Advance();
@@ -699,7 +726,8 @@ void TrmpItem::Update() {
     m_prev_side.z = m_side.z;
 }
 
-void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int item_type, short motion) {
+void TrmpItem::Init(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
+{
     static Vector3 s_unit_y(0, FX32_ONE, 0);
 
     m_pos.x = pos->x;
@@ -709,7 +737,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int item_type, sh
     m_forward.y = normal->y;
     m_forward.z = normal->z;
     {
-        Vector3 *normal_components = &m_forward;
+        Vector3* normal_components = &m_forward;
         m_side.x = normal_components->x;
         m_side.y = normal_components->y;
         m_side.z = normal_components->z;
@@ -719,7 +747,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int item_type, sh
     m_prev_pos.y = m_pos.y;
     m_prev_pos.z = m_pos.z;
     {
-        Vector3 *cached_position = &m_prev_pos;
+        Vector3* cached_position = &m_prev_pos;
         m_spawn_pos.x = cached_position->x;
         m_spawn_pos.y = cached_position->y;
         m_spawn_pos.z = cached_position->z;
@@ -739,16 +767,16 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int item_type, sh
     m_motion_kind = motion;
     m_active = 1;
     switch (m_size_idx) {
-    case TRMP_ITEM_RING_A:
-        m_model = &m_ring_a;
-        break;
-    case TRMP_ITEM_RING_B:
-        m_model = &m_ring_b;
-        break;
-    case TRMP_ITEM_RING_C:
-    default:
-        m_model = &m_ring_c;
-        break;
+        case TRMP_ITEM_RING_A:
+            m_model = &m_ring_a;
+            break;
+        case TRMP_ITEM_RING_B:
+            m_model = &m_ring_b;
+            break;
+        case TRMP_ITEM_RING_C:
+        default:
+            m_model = &m_ring_c;
+            break;
     }
     m_scale.x = g_zero_vector3.x;
     m_scale.y = g_zero_vector3.y;
@@ -758,41 +786,46 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int item_type, sh
     start_appear();
 }
 
-void TrmpItem::hide() {
+void TrmpItem::hide()
+{
     m_active = 0;
 }
 
-void TrmpItem::Load() {
-    m_ring_a.set_file((BMDFile *)s_trmp_item_ring_a_model_file.file_ptr, 1, -1);
-    m_ring_b.set_file((BMDFile *)s_trmp_item_ring_b_model_file.file_ptr, 1, -1);
-    m_ring_c.set_file((BMDFile *)s_trmp_item_ring_c_model_file.file_ptr, 1, -1);
+void TrmpItem::Load()
+{
+    m_ring_a.set_file((BMDFile*)s_trmp_item_ring_a_model_file.file_ptr, 1, -1);
+    m_ring_b.set_file((BMDFile*)s_trmp_item_ring_b_model_file.file_ptr, 1, -1);
+    m_ring_c.set_file((BMDFile*)s_trmp_item_ring_c_model_file.file_ptr, 1, -1);
     m_ring_a.set_polygon_id(1);
     m_ring_b.set_polygon_id(TRMP_LINE_RING_B_POLYGON_ID);
     m_ring_c.set_polygon_id(TRMP_LINE_RING_C_POLYGON_ID);
-    dExtAnmTexSRT_c::prepare(*(BMDFile *)s_trmp_item_ring_a_model_file.file_ptr, s_trmp_item_texture_anim);
+    dExtAnmTexSRT_c::prepare(*(BMDFile*)s_trmp_item_ring_a_model_file.file_ptr, s_trmp_item_texture_anim);
     m_tex_anim.set_file(s_trmp_item_texture_anim, ANIM_LOOP, FX32_ONE, 0);
     hide();
 }
 
-void TrmpItem::update_matrices_all() {
+void TrmpItem::update_matrices_all()
+{
     int item_index;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++) {
-        TrmpItem *p = &s_trmp_items[item_index];
+        TrmpItem* p = &s_trmp_items[item_index];
         if (p->m_active != 0)
             p->update_matrix();
     }
 }
 
-void TrmpItem::update_all() {
+void TrmpItem::update_all()
+{
     int item_index;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++) {
-        TrmpItem *p = &s_trmp_items[item_index];
+        TrmpItem* p = &s_trmp_items[item_index];
         if (p->m_active != 0)
             p->Update();
     }
 }
 
-void TrmpItem::hide_all(u32) {
+void TrmpItem::hide_all(u32)
+{
     int item_index;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++)
         s_trmp_items[item_index].hide();
@@ -801,26 +834,29 @@ void TrmpItem::hide_all(u32) {
     s_trmp2_score = 0;
 }
 
-void TrmpItem::release_files() {
+void TrmpItem::release_files()
+{
     s_trmp_item_ring_a_model_file.Release();
     s_trmp_item_ring_b_model_file.Release();
     s_trmp_item_ring_c_model_file.Release();
 }
 
-void TrmpItem::load_all(char *items, int count) {
+void TrmpItem::load_all(char* items, int count)
+{
     int item_index;
     dExtSimpleModel_c::load_file(s_trmp_item_ring_a_model_file);
     dExtSimpleModel_c::load_file(s_trmp_item_ring_b_model_file);
     dExtSimpleModel_c::load_file(s_trmp_item_ring_c_model_file);
-    s_trmp_items = (TrmpItem *)items;
+    s_trmp_items = (TrmpItem*)items;
     s_trmp_item_count = count;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++)
         s_trmp_items[item_index].Load();
 }
 
-TrmpItem *TrmpItem::spawn(const VecFx32 *pos, const Vector3 *normal, int item_type, short motion) {
+TrmpItem* TrmpItem::spawn(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
+{
     int item_index = 0;
-    TrmpItem *base;
+    TrmpItem* base;
     if (s_trmp_item_count > 0) {
         base = s_trmp_items;
         do {
@@ -835,13 +871,14 @@ TrmpItem *TrmpItem::spawn(const VecFx32 *pos, const Vector3 *normal, int item_ty
     return 0;
 }
 
-void TrmpLine::point_distance(Vector3 *reference_point, const Vector3 *offset_vector) {
+void TrmpLine::point_distance(Vector3* reference_point, const Vector3* offset_vector)
+{
     int row;
     int negated_projection = -VEC_DotProduct(offset_vector, &m_normal);
-    int *amplitude = m_flex_amplitude;
-    VecFx32 *rest_vertex = m_rest_verts;
+    int* amplitude = m_flex_amplitude;
+    VecFx32* rest_vertex = m_rest_verts;
     int weighted_amplitude;
-    int *grid_weight = s_trmp_line_flex_weights;
+    int* grid_weight = s_trmp_line_flex_weights;
     for (row = 0; row < TRMP_LINE_GRID; row++) {
         int column;
         for (column = 0; column < TRMP_LINE_GRID; column++) {
@@ -861,12 +898,13 @@ void TrmpLine::point_distance(Vector3 *reference_point, const Vector3 *offset_ve
     }
 }
 
-void TrmpLine::compute_normals() {
+void TrmpLine::compute_normals()
+{
     Vector3 column_edge;
     Vector3 row_edge;
-    VecFx32 *v;
-    VecFx32 *normal;
-    int *packed_normal;
+    VecFx32* v;
+    VecFx32* normal;
+    int* packed_normal;
     int row;
     int column;
 
@@ -876,13 +914,13 @@ void TrmpLine::compute_normals() {
 
     for (row = 0; row < TRMP_LINE_GRID; row++) {
         for (column = 0; column < TRMP_LINE_GRID; column++) {
-            int *components;
+            int* components;
 
-            components = (int *)&column_edge;
+            components = (int*)&column_edge;
             components[0] = 0;
             components[1] = 0;
             components[2] = 0;
-            components = (int *)&row_edge;
+            components = (int*)&row_edge;
             components[0] = 0;
             components[1] = 0;
             components[2] = 0;
@@ -908,9 +946,9 @@ void TrmpLine::compute_normals() {
             normal->y = FX_MUL(normal->y, TRMP_LINE_NORMAL_SCALE);
             normal->z = FX_MUL(normal->z, TRMP_LINE_NORMAL_SCALE);
 
-            *packed_normal = ((normal->x >> 3) & TRMP_LINE_NORMAL_COMPONENT) |
-                            (((normal->y >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 10) |
-                            (((normal->z >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 20);
+            *packed_normal = ((normal->x >> 3) & TRMP_LINE_NORMAL_COMPONENT)
+                    | (((normal->y >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 10)
+                    | (((normal->z >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 20);
 
             normal++;
             packed_normal++;
@@ -919,7 +957,8 @@ void TrmpLine::compute_normals() {
     }
 }
 
-void TrmpLine::Draw() {
+void TrmpLine::Draw()
+{
     int i;
     Matrix4x3 m2;
     Matrix4x3 m1;
@@ -934,14 +973,22 @@ void TrmpLine::Draw() {
     G3_Scale(FX32_CONST(256), FX32_CONST(256), FX32_CONST(256));
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_TexImageParam(GX_TEXFMT_PLTT16, GX_TEXGEN_NORMAL, GX_TEXSIZE_S32, GX_TEXSIZE_T64,
-                     GX_TEXREPEAT_ST, GX_TEXFLIP_S, GX_TEXPLTTCOLOR0_USE, (u32)s_trmp_line_tex_addr);
+    G3_TexImageParam(
+            GX_TEXFMT_PLTT16,
+            GX_TEXGEN_NORMAL,
+            GX_TEXSIZE_S32,
+            GX_TEXSIZE_T64,
+            GX_TEXREPEAT_ST,
+            GX_TEXFLIP_S,
+            GX_TEXPLTTCOLOR0_USE,
+            (u32)s_trmp_line_tex_addr
+    );
     G3_TexPlttBase((u32)s_trmp_line_pltt_addr, GX_TEXFMT_PLTT16);
     {
         int polygon_id = m_slot_index;
-        const unsigned short *diffuse = s_trmp_line_diffuse;
+        const unsigned short* diffuse = s_trmp_line_diffuse;
 
-        volatile unsigned char *alpha = &m_alpha;
+        volatile unsigned char* alpha = &m_alpha;
         int polygon_alpha = *alpha;
         REG_POLYGON_ATTR = (((polygon_id + 1) << 24) | TRMP_LINE_POLY_ATTR) | (polygon_alpha << 16);
         {
@@ -952,10 +999,10 @@ void TrmpLine::Draw() {
     REG_SPE_EMI = 0x8000;
 
     for (i = 0; i < TRMP_LINE_LAST; i++) {
-        VecFx32 *v0 = &m_verts[i * 4];
-        VecFx32 *v1 = &m_verts[(i + 1) * 4];
-        int *n0 = &m_packed_normals[i * 4];
-        int *n1 = &m_packed_normals[(i + 1) * 4];
+        VecFx32* v0 = &m_verts[i * 4];
+        VecFx32* v1 = &m_verts[(i + 1) * 4];
+        int* n0 = &m_packed_normals[i * 4];
+        int* n1 = &m_packed_normals[(i + 1) * 4];
         int k;
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (k = 0; k < TRMP_LINE_GRID; k++) {
@@ -974,10 +1021,10 @@ void TrmpLine::Draw() {
     }
 
     for (i = 0; i < TRMP_LINE_LAST; i++) {
-        VecFx32 *v0 = &m_verts[i * 4];
-        VecFx32 *v1 = &m_verts[(i + 1) * 4];
-        int *n0 = &m_packed_normals[i * 4];
-        int *n1 = &m_packed_normals[(i + 1) * 4];
+        VecFx32* v0 = &m_verts[i * 4];
+        VecFx32* v1 = &m_verts[(i + 1) * 4];
+        int* n0 = &m_packed_normals[i * 4];
+        int* n1 = &m_packed_normals[(i + 1) * 4];
         int k;
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (k = 0; k < TRMP_LINE_GRID; k++) {
@@ -996,11 +1043,13 @@ void TrmpLine::Draw() {
     }
 }
 
-void TrmpLine::Update() {
+void TrmpLine::Update()
+{
     (this->*m_state)();
 }
 
-void TrmpLine::state_fade() {
+void TrmpLine::state_fade()
+{
     if (approach_linear2(m_alpha, 0, 1) != 0) {
         m_status = 0;
         return;
@@ -1011,11 +1060,13 @@ void TrmpLine::state_fade() {
     compute_normals();
 }
 
-void TrmpLine::set_state_fade() {
+void TrmpLine::set_state_fade()
+{
     m_state = &TrmpLine::state_fade;
 }
 
-void TrmpLine::state_settle() {
+void TrmpLine::state_settle()
+{
     int normal_x, normal_y;
     int negative_sine;
     int deflection_x, deflection_y;
@@ -1041,8 +1092,8 @@ void TrmpLine::state_settle() {
     deflection_x = FX_MUL(normal_x, negative_sine);
     deflection_y = FX_MUL(normal_y, negative_sine);
 
-    rest_position = (int *)m_rest_verts;
-    position = (int *)m_verts;
+    rest_position = (int*)m_rest_verts;
+    position = (int*)m_verts;
     amplitude = m_flex_amplitude;
 
     target_amplitude = 0;
@@ -1065,11 +1116,13 @@ void TrmpLine::state_settle() {
     compute_normals();
 }
 
-void TrmpLine::set_state_settle() {
+void TrmpLine::set_state_settle()
+{
     m_state = &TrmpLine::state_settle;
 }
 
-void TrmpLine::state_flex() {
+void TrmpLine::state_flex()
+{
     int row, column;
     int normal_x, normal_y;
     int angle_index;
@@ -1079,9 +1132,9 @@ void TrmpLine::state_flex() {
     int target_amplitude;
     int first_column;
     int decay_step;
-    VecFx32 *rest_position;
-    VecFx32 *position;
-    int *amplitude;
+    VecFx32* rest_position;
+    VecFx32* position;
+    int* amplitude;
 
     push_jumper();
 
@@ -1132,13 +1185,15 @@ void TrmpLine::state_flex() {
     set_state_fade();
 }
 
-void TrmpLine::set_state_flex() {
+void TrmpLine::set_state_flex()
+{
     m_state = &TrmpLine::state_flex;
 }
 
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : (v) > (hi) ? (hi) : (v))
 
-int TrmpLine::push_jumper() {
+int TrmpLine::push_jumper()
+{
     int jumper_index;
     int current_along;
 
@@ -1151,20 +1206,20 @@ int TrmpLine::push_jumper() {
         Vector2 edge_direction, first_offset, second_offset;
         int crossed_line, previous_side, current_side;
         Vector3 from_start, from_end, half_line_for_start, half_line_for_end;
-        Vector3 *current_position_ptr;
-        Vector3 *previous_position_ptr;
+        Vector3* current_position_ptr;
+        Vector3* previous_position_ptr;
 
         if (s_trmp_jumpers[jumper_index] == 0)
             continue;
-        if (((TrampolineContactView *)s_trmp_jumpers[jumper_index])->is_active() == 0)
+        if (((TrampolineContactView*)s_trmp_jumpers[jumper_index])->is_active() == 0)
             continue;
 
-        current_position_ptr = ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->get_pos();
+        current_position_ptr = ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->get_pos();
         current_pos.x = current_position_ptr->x;
         current_pos.y = current_position_ptr->y;
         current_pos.z = current_position_ptr->z;
 
-        previous_position_ptr = ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->get_prev_pos();
+        previous_position_ptr = ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->get_prev_pos();
         previous_pos.x = previous_position_ptr->x;
         previous_pos.y = previous_position_ptr->y;
         previous_pos.z = previous_position_ptr->z;
@@ -1235,29 +1290,32 @@ int TrmpLine::push_jumper() {
             }
 
             if (offset_times_half_length < FX32_CONST(1024)) {
-                ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->contact_state =
-                    TRMP_CONTACT_HARD_HIT;
-                d3_d_play_se_panned_loop(NCS_SE_MGS_TRP_SUPER, m_center.x,
-                                     (s_trmp_line_push_weak_pitch_end * edge_ratio +
-                                      s_trmp_line_push_weak_pitch_mid * (FX32_CONST(1) - edge_ratio)) >>
-                                         FX32_SHIFT);
+                ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->contact_state = TRMP_CONTACT_HARD_HIT;
+                d3_d_play_se_panned_loop(
+                        NCS_SE_MGS_TRP_SUPER,
+                        m_center.x,
+                        (s_trmp_line_push_weak_pitch_end * edge_ratio
+                         + s_trmp_line_push_weak_pitch_mid * (FX32_CONST(1) - edge_ratio))
+                                >> FX32_SHIFT
+                );
             } else {
-                ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->contact_state =
-                    TRMP_CONTACT_HIT;
-                d3_d_play_se_panned_loop(NCS_SE_MGS_TRPOL1, m_center.x,
-                                     (s_trmp_line_push_strong_pitch_end * edge_ratio +
-                                      s_trmp_line_push_strong_pitch_mid * (FX32_CONST(1) - edge_ratio)) >>
-                                         FX32_SHIFT);
+                ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->contact_state = TRMP_CONTACT_HIT;
+                d3_d_play_se_panned_loop(
+                        NCS_SE_MGS_TRPOL1,
+                        m_center.x,
+                        (s_trmp_line_push_strong_pitch_end * edge_ratio
+                         + s_trmp_line_push_strong_pitch_mid * (FX32_CONST(1) - edge_ratio))
+                                >> FX32_SHIFT
+                );
             }
 
             {
-                Vector3 *line_normal =
-                    &((TrampolineContactView *)s_trmp_jumpers[jumper_index])->line_normal;
+                Vector3* line_normal = &((TrampolineContactView*)s_trmp_jumpers[jumper_index])->line_normal;
                 line_normal->x = m_normal.x;
                 line_normal->y = m_normal.y;
                 line_normal->z = m_normal.z;
-                ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->along_line = current_along;
-                ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->line_half_length = m_half_width;
+                ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->along_line = current_along;
+                ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->line_half_length = m_half_width;
                 m_wobble_phase = 0;
                 point_distance(&m_contact_point, &m_contact_motion);
 
@@ -1278,15 +1336,15 @@ int TrmpLine::push_jumper() {
             if (from_start.y < 0 && from_start.y > -FX32_CONST(48)) {
                 if (from_start.x > -FX32_CONST(8) && from_start.x < 0) {
                     if (movement_delta.x > 0) {
-                        ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->contact_state =
-                            TRMP_CONTACT_LINE_END;
+                        ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->contact_state
+                                = TRMP_CONTACT_LINE_END;
                     }
                 }
             } else {
-                if (from_end.y < 0 && from_end.y > -FX32_CONST(48) && from_end.x > 0 && from_end.x < FX32_CONST(8) &&
-                    movement_delta.x < 0) {
-                    ((TrampolineContactView *)s_trmp_jumpers[jumper_index])->contact_state =
-                        TRMP_CONTACT_LINE_END;
+                if (from_end.y < 0 && from_end.y > -FX32_CONST(48) && from_end.x > 0
+                    && from_end.x < FX32_CONST(8) && movement_delta.x < 0) {
+                    ((TrampolineContactView*)s_trmp_jumpers[jumper_index])->contact_state
+                            = TRMP_CONTACT_LINE_END;
                 }
             }
         }
@@ -1296,10 +1354,12 @@ int TrmpLine::push_jumper() {
 
 struct Spare4 {
     s32 v;
-    ~Spare4() {}
+    ~Spare4()
+    { }
 };
 
-void TrmpLine::build(short *start_point, short *end_point) {
+void TrmpLine::build(short* start_point, short* end_point)
+{
     Spare4 spare4;
     Vector3 start_position, end_position;
     Vector3 selected_position, selected_velocity;
@@ -1311,8 +1371,8 @@ void TrmpLine::build(short *start_point, short *end_point) {
     s32 row;
     s32 flag;
     VecFx32 *cell, *mirror;
-    void *best_obj;
-    void *jumper;
+    void* best_obj;
+    void* jumper;
     Vector3 *position_ptr, *velocity_ptr;
     s32 selected_across, selected_along;
     s32 jumper_index;
@@ -1330,8 +1390,8 @@ void TrmpLine::build(short *start_point, short *end_point) {
     end_point[0] = end_point[0] - TRMP_LINE_SCREEN_HALF_W;
     end_point[1] = -end_point[1];
 
-    const s16 *start_cmp = start_point;
-    const s16 *end_cmp = end_point;
+    const s16* start_cmp = start_point;
+    const s16* end_cmp = end_point;
     if (*start_cmp > *end_cmp) {
         swap_x = start_point[0];
         swap_y = start_point[1];
@@ -1474,14 +1534,14 @@ void TrmpLine::build(short *start_point, short *end_point) {
     do {
         jumper = s_trmp_jumpers[jumper_index];
         if (jumper != 0) {
-            if (((TrampolineObjectCallbacks *)jumper)->is_active() != 0) {
+            if (((TrampolineObjectCallbacks*)jumper)->is_active() != 0) {
                 jumper = s_trmp_jumpers[jumper_index];
-                position_ptr = ((TrampolineObjectCallbacks *)jumper)->get_pos();
+                position_ptr = ((TrampolineObjectCallbacks*)jumper)->get_pos();
                 relative_position.x = position_ptr->x;
                 relative_position.y = position_ptr->y;
                 relative_position.z = position_ptr->z;
                 jumper = s_trmp_jumpers[jumper_index];
-                velocity_ptr = ((TrampolineObjectCallbacks *)jumper)->get_velocity();
+                velocity_ptr = ((TrampolineObjectCallbacks*)jumper)->get_velocity();
                 velocity.x = velocity_ptr->x;
                 velocity.y = velocity_ptr->y;
                 velocity.z = velocity_ptr->z;
@@ -1492,7 +1552,8 @@ void TrmpLine::build(short *start_point, short *end_point) {
                 normal_velocity = VEC_DotProduct(&m_normal, &velocity);
                 VEC_DotProduct(&m_axis, &velocity);
 
-                if (normal_velocity < FX32_CONST(0.0625) && across <= selected_across && across > -FX32_CONST(36)) {
+                if (normal_velocity < FX32_CONST(0.0625) && across <= selected_across
+                    && across > -FX32_CONST(36)) {
                     s32 half_length = m_half_width;
                     if (along > -half_length && along < half_length) {
                         selected_position = relative_position;
@@ -1521,23 +1582,29 @@ void TrmpLine::build(short *start_point, short *end_point) {
         absoluteAlong = (selected_along < 0) ? (0 - selected_along) : selected_along;
         offset_times_half_length = FX_MUL(absoluteAlong, half_length);
         if (offset_times_half_length < FX32_CONST(1024)) {
-            ((TrampolineContactView *)best_obj)->contact_state = TRMP_CONTACT_HARD_HIT;
-            d3_d_play_se_panned_loop(NCS_SE_MGS_TRP_SUPER, m_center.x,
-                                 (s_trmp_line_weak_pitch_end * edge_ratio +
-                                  s_trmp_line_weak_pitch_mid * (FX32_CONST(1) - edge_ratio)) >>
-                                     FX32_SHIFT);
+            ((TrampolineContactView*)best_obj)->contact_state = TRMP_CONTACT_HARD_HIT;
+            d3_d_play_se_panned_loop(
+                    NCS_SE_MGS_TRP_SUPER,
+                    m_center.x,
+                    (s_trmp_line_weak_pitch_end * edge_ratio
+                     + s_trmp_line_weak_pitch_mid * (FX32_CONST(1) - edge_ratio))
+                            >> FX32_SHIFT
+            );
         } else {
-            ((TrampolineContactView *)best_obj)->contact_state = TRMP_CONTACT_HIT;
-            d3_d_play_se_panned_loop(NCS_SE_MGS_TRPOL1, m_center.x,
-                                 (s_trmp_line_strong_pitch_end * edge_ratio +
-                                  s_trmp_line_strong_pitch_mid * (FX32_CONST(1) - edge_ratio)) >>
-                                     FX32_SHIFT);
+            ((TrampolineContactView*)best_obj)->contact_state = TRMP_CONTACT_HIT;
+            d3_d_play_se_panned_loop(
+                    NCS_SE_MGS_TRPOL1,
+                    m_center.x,
+                    (s_trmp_line_strong_pitch_end * edge_ratio
+                     + s_trmp_line_strong_pitch_mid * (FX32_CONST(1) - edge_ratio))
+                            >> FX32_SHIFT
+            );
         }
-        ((TrampolineContactView *)best_obj)->line_normal.x = m_normal.x;
-        ((TrampolineContactView *)best_obj)->line_normal.y = m_normal.y;
-        ((TrampolineContactView *)best_obj)->line_normal.z = m_normal.z;
-        ((TrampolineContactView *)best_obj)->along_line = selected_along;
-        ((TrampolineContactView *)best_obj)->line_half_length = m_half_width;
+        ((TrampolineContactView*)best_obj)->line_normal.x = m_normal.x;
+        ((TrampolineContactView*)best_obj)->line_normal.y = m_normal.y;
+        ((TrampolineContactView*)best_obj)->line_normal.z = m_normal.z;
+        ((TrampolineContactView*)best_obj)->along_line = selected_along;
+        ((TrampolineContactView*)best_obj)->line_half_length = m_half_width;
         m_status = TRMP_LINE_STATUS_SETTLING;
         point_distance(&m_contact_point, &m_contact_motion);
         set_state_settle();
@@ -1549,7 +1616,8 @@ void TrmpLine::build(short *start_point, short *end_point) {
     set_state_flex();
 }
 
-void TrmpLine::draw_all() {
+void TrmpLine::draw_all()
+{
     Vector3 light;
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&g_view_mtx);
@@ -1567,7 +1635,8 @@ void TrmpLine::draw_all() {
     }
 }
 
-void TrmpLine::update_all() {
+void TrmpLine::update_all()
+{
     int i;
     for (i = 0; i < TRMP_LINE_NUM_SLOTS; i++) {
         if (s_trmp_lines[i].m_status != 0)
@@ -1575,19 +1644,23 @@ void TrmpLine::update_all() {
     }
 }
 
-void TrmpLine::clear_all(u32) {
+void TrmpLine::clear_all(u32)
+{
     int i;
     for (i = 0; i < TRMP_LINE_NUM_PLAYER_SLOTS; i++) {
         s_trmp_lines[i].m_status = 0;
     }
 }
 
-void TrmpLine::load_textures() {
-    s_trmp_line_tex_addr = (void *)dExtSimpleModel_c::load_texture_to_vram(s_trmp_line_tex, TRMP_LINE_TEX_BYTES);
-    s_trmp_line_pltt_addr = (void *)vram_alloc_palette_from_end(s_trmp_line_pltt, TRMP_LINE_PLTT_BYTES);
+void TrmpLine::load_textures()
+{
+    s_trmp_line_tex_addr
+            = (void*)dExtSimpleModel_c::load_texture_to_vram(s_trmp_line_tex, TRMP_LINE_TEX_BYTES);
+    s_trmp_line_pltt_addr = (void*)vram_alloc_palette_from_end(s_trmp_line_pltt, TRMP_LINE_PLTT_BYTES);
 }
 
-void TrmpLine::create_start_line_t2() {
+void TrmpLine::create_start_line_t2()
+{
     short start[2];
     short end[2];
     start[0] = TRMP_LINE_T2_START_X;
@@ -1600,7 +1673,8 @@ void TrmpLine::create_start_line_t2() {
     s_trmp_lines[TRMP_LINE_START_SLOT].m_slot_index = TRMP_LINE_START_SLOT;
 }
 
-void TrmpLine::create_start_line_t1() {
+void TrmpLine::create_start_line_t1()
+{
     short start[2];
     short end[2];
     start[0] = TRMP_LINE_T1_START_X;
@@ -1613,7 +1687,8 @@ void TrmpLine::create_start_line_t1() {
     s_trmp_lines[TRMP_LINE_START_SLOT].m_slot_index = TRMP_LINE_START_SLOT;
 }
 
-int TrmpLine::create(s16 *start_point, s16 *end_point) {
+int TrmpLine::create(s16* start_point, s16* end_point)
+{
     Short2 delta_pixels;
     Vector2 delta;
     Vector2 direction;
@@ -1634,15 +1709,15 @@ int TrmpLine::create(s16 *start_point, s16 *end_point) {
     int absoluteX;
     int slot_index;
     int other_slot_index;
-    TrmpLine *candidate_slot;
-    TrmpLine *p;
+    TrmpLine* candidate_slot;
+    TrmpLine* p;
     int first_cross;
     int second_cross;
     long long weighted_y_product;
     int weighted_y;
     int scaled_direction_length;
     int slot_offset;
-    TrmpLine *new_line;
+    TrmpLine* new_line;
 
     delta_pixels.set_diff(start_point, end_point);
 
@@ -1766,9 +1841,9 @@ int TrmpLine::create(s16 *start_point, s16 *end_point) {
             slot_offset = slot_index * TRMP_LINE_SIZE;
             new_line = &s_trmp_lines[slot_index];
             new_line->build(start_copy, end_copy);
-            *(s16 *)((int)&s_trmp_lines[0].m_bounces_left + slot_offset) = 1;
-            *(u16 *)((int)&s_trmp_lines[0].m_bounce_count + slot_offset) = 0;
-            *(s16 *)((int)&s_trmp_lines[0].m_slot_index + slot_offset) = (s16)slot_index;
+            *(s16*)((int)&s_trmp_lines[0].m_bounces_left + slot_offset) = 1;
+            *(u16*)((int)&s_trmp_lines[0].m_bounce_count + slot_offset) = 0;
+            *(s16*)((int)&s_trmp_lines[0].m_slot_index + slot_offset) = (s16)slot_index;
             return (int)new_line;
         }
         slot_index++;
@@ -1780,9 +1855,11 @@ int TrmpLine::create(s16 *start_point, s16 *end_point) {
 
 TrmpLine s_trmp_lines[TRMP_LINE_NUM_SLOTS];
 
-inline TrmpLine::~TrmpLine() {}
+inline TrmpLine::~TrmpLine()
+{ }
 
-inline TrmpLine::TrmpLine() {
+inline TrmpLine::TrmpLine()
+{
     m_status = 0;
 }
 

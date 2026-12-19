@@ -8,20 +8,20 @@ struct dExtModel_c;
 struct SharedFilePtr {
     u16 fileID;
     u8 num_refs;
-    void *file_ptr;
+    void* file_ptr;
 
     SharedFilePtr(unsigned int fileID);
     ~SharedFilePtr();
 
     void reallocate_model_file();
     void Release();
-    void *load_file();
+    void* load_file();
 
-    void *Load();
+    void* Load();
     void init_handle(unsigned int);
     void free_file();
-    int set_model_file_of(dExtModel_c *, int);
-    void *load_bmd_rebased();
+    int set_model_file_of(dExtModel_c*, int);
+    void* load_bmd_rebased();
 };
 
 typedef char SharedFilePtrSizeMustBe0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -1];

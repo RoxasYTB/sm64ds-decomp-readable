@@ -18,11 +18,11 @@ struct Ov007BgLayer;
 #define LAYER_FILL_TILE          0x300
 
 typedef struct Ov007LayerSlot {
-    struct Ov007MenuState *state;
-    struct Ov007BgLayer *layer;
+    struct Ov007MenuState* state;
+    struct Ov007BgLayer* layer;
     u8 kind;
 #ifdef __cplusplus
-    static Ov007LayerSlot *create(int type, Ov007BgLayer *layer);
+    static Ov007LayerSlot* create(int type, Ov007BgLayer* layer);
     void destroy();
     void Update();
 #endif

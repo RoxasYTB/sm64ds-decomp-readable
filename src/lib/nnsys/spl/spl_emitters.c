@@ -5,10 +5,10 @@
 #define SPL_DRAW_POLYGON   2
 #define SPL_DRAG_BASE      0x180
 
-void SPLUtil_SetTexture(struct SPLTexture *self) {
+void SPLUtil_SetTexture(struct SPLTexture* self)
+{
     struct SPLTextureParam p = self->param;
-    G3_TexImageParam(p.fmt, GX_TEXGEN_TEXCOORD, p.sizeS, p.sizeT, p.repeat, p.flip, p.color0,
-                     self->texAddr);
+    G3_TexImageParam(p.fmt, GX_TEXGEN_TEXCOORD, p.sizeS, p.sizeT, p.repeat, p.flip, p.color0, self->texAddr);
     G3_TexPlttBase(self->pltAddr, p.fmt);
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
@@ -16,13 +16,15 @@ void SPLUtil_SetTexture(struct SPLTexture *self) {
     G3_MtxMode(GX_MTXMODE_POSITION);
 }
 
-void SPLUtil_SetTexture_Stub(struct SPLTexture *texture) {}
+void SPLUtil_SetTexture_Stub(struct SPLTexture* texture)
+{ }
 
 struct H2 {
     u16 a, b;
 };
 
-void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
+void SPLEmitter_Init(ParticleSystem* o, void* p18, struct Vector3* src3)
+{
     o->mDefinition = p18;
     o->callbackFlags = 0;
     o->position = *src3;
@@ -32,8 +34,8 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->age = 0;
     o->callbackValue = 0;
     {
-        PtclData *s = o->mDefinition->data;
-        *(struct H2 *)&o->direction = *(struct H2 *)s->axis;
+        PtclData* s = o->mDefinition->data;
+        *(struct H2*)&o->direction = *(struct H2*)s->axis;
         o->direction.z = s->axis[2];
         o->emitRadius = o->mDefinition->data->emitRadius;
         o->callbackParam = o->mDefinition->data->callbackParam;
@@ -54,8 +56,8 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->m70 = 0;
 }
 
-typedef void (*Cb1)(void *, void *, int);
-typedef void (*Cb2)(u32, void *, void *);
+typedef void (*Cb1)(void*, void*, int);
+typedef void (*Cb2)(u32, void*, void*);
 
 typedef struct {
     Cb1 func;
@@ -68,8 +70,8 @@ typedef struct {
 } Ent2;
 
 typedef struct PtclNode {
-    struct PtclNode *next;
-    void *prev;
+    struct PtclNode* next;
+    void* prev;
     Vector3 basePosition;
     Vector3 offset;
     Vector3 velocity;
@@ -84,7 +86,7 @@ typedef struct PtclNode {
 } PtclNode;
 
 typedef struct {
-    PtclNode *head;
+    PtclNode* head;
     s32 count;
 } PtclList;
 
@@ -158,22 +160,22 @@ typedef struct {
 } UpdateTexAnim;
 
 typedef struct {
-    UpdateData *data;
-    UpdateScaleAnim *scaleAnim;
-    UpdateColorAnim *colorAnim;
-    UpdateAlphaAnim *alphaAnim;
-    UpdateTexAnim *texAnim;
-    UpdateChild *child;
-    Ent2 *behaviors;
+    UpdateData* data;
+    UpdateScaleAnim* scaleAnim;
+    UpdateColorAnim* colorAnim;
+    UpdateAlphaAnim* alphaAnim;
+    UpdateTexAnim* texAnim;
+    UpdateChild* child;
+    Ent2* behaviors;
     u16 behaviorCount;
 } UpdateDef;
 
 typedef struct {
-    void *next;
-    void *previous;
+    void* next;
+    void* previous;
     PtclList particles;
     PtclList particles2;
-    UpdateDef *def;
+    UpdateDef* def;
     u32 terminate : 1;
     u32 stopGenerate : 1;
     u32 : 30;
@@ -183,7 +185,7 @@ typedef struct {
     u8 pad_3a[0x1e];
     u8 emitInterval;
     u8 pad_59[0xf];
-    void (*callback)(void *);
+    void (*callback)(void*);
 } PtclSystem;
 
 typedef struct {
@@ -191,28 +193,29 @@ typedef struct {
     PtclList freeParticles;
 } PtclManager;
 
-void SPLEmitter_Update(void *manager, void *self) {
-    UpdateDef *sb;
-    PtclNode *next;
-    UpdateChild *cfg;
+void SPLEmitter_Update(void* manager, void* self)
+{
+    UpdateDef* sb;
+    PtclNode* next;
+    UpdateChild* cfg;
     s32 drag;
     s32 followEmitter;
     s32 emitChildren;
-    PtclNode *childNext;
+    PtclNode* childNext;
     UpdateFlags flags;
     u16 emitterLifeTime;
     u16 behaviorCount;
-    PtclNode *node;
+    PtclNode* node;
     u8 time[2];
     Ent1 table1[4];
     Ent1 tableB[4];
     s32 acc[3];
-    UpdateData *data;
+    UpdateData* data;
     int childTime;
     s32 i;
     s32 n;
-    PtclSystem *sys = (PtclSystem *)self;
-    PtclManager *mgr = (PtclManager *)manager;
+    PtclSystem* sys = (PtclSystem*)self;
+    PtclManager* mgr = (PtclManager*)manager;
 
     sb = sys->def;
     cfg = sb->child;
@@ -227,7 +230,7 @@ void SPLEmitter_Update(void *manager, void *self) {
     if (emitterLifeTime == 0 || sys->age < emitterLifeTime) {
         if (sys->age % sys->emitInterval == 0) {
             if (!sys->terminate && !sys->stopGenerate) {
-                SPLEmitter_EmitParticles(self, (SPLList *)&mgr->freeParticles);
+                SPLEmitter_EmitParticles(self, (SPLList*)&mgr->freeParticles);
             }
         }
     }
@@ -237,7 +240,7 @@ void SPLEmitter_Update(void *manager, void *self) {
         table1[n++].data = sb->scaleAnim->loop;
     }
     if (flags.hasColorAnim) {
-        UpdateColorAnim *anim = sb->colorAnim;
+        UpdateColorAnim* anim = sb->colorAnim;
         if (!anim->randomStartColor) {
             table1[n].func = (Cb1)SPLAnim_Color;
             table1[n++].data = anim->loop;
@@ -248,7 +251,7 @@ void SPLEmitter_Update(void *manager, void *self) {
         table1[n++].data = sb->alphaAnim->loop;
     }
     if (flags.hasTexAnim) {
-        UpdateTexAnim *anim = sb->texAnim;
+        UpdateTexAnim* anim = sb->texAnim;
         if (!anim->randomizeInit) {
             table1[n].func = (Cb1)SPLAnim_Texture;
             table1[n].data = anim->loop;
@@ -289,7 +292,7 @@ void SPLEmitter_Update(void *manager, void *self) {
 
             if ((s32)behaviorCount > 0) {
                 do {
-                    Ent2 *tbl2 = sb->behaviors;
+                    Ent2* tbl2 = sb->behaviors;
                     tbl2[j].func(tbl2[j].data, node, &acc[0]);
                     j += 1;
                 } while (j < behaviorCount);
@@ -313,16 +316,16 @@ void SPLEmitter_Update(void *manager, void *self) {
                 s32 r1 = FX_MUL(a, b);
                 s32 r0 = (life << 12) - (r1 >> 8);
                 if (life != 0 && r0 >= 0 && ((r0 >> 12) % cfg->emissionInterval) == 0) {
-                    SPLEmitter_EmitChildren((ParticleElement *)node, self,
-                                            (SPLList *)&mgr->freeParticles);
+                    SPLEmitter_EmitChildren((ParticleElement*)node, self, (SPLList*)&mgr->freeParticles);
                 }
             }
 
             node->age++;
             if (node->age > node->lifetime) {
                 SPLList_PushFront(
-                    (SPLList *)&mgr->freeParticles,
-                    (SPLNode *)SPLList_Erase((SPLList *)&sys->particles, (SPLNode *)node));
+                        (SPLList*)&mgr->freeParticles,
+                        (SPLNode*)SPLList_Erase((SPLList*)&sys->particles, (SPLNode*)node)
+                );
             }
 
             node = next;
@@ -331,7 +334,7 @@ void SPLEmitter_Update(void *manager, void *self) {
 
     if (flags.hasChildResource) {
         s32 n2 = 0;
-        PtclNode *child;
+        PtclNode* child;
         s32 k;
 
         if (cfg->flags.hasScaleAnim) {
@@ -379,7 +382,7 @@ void SPLEmitter_Update(void *manager, void *self) {
 
                 if ((s32)behaviorCount > 0) {
                     do {
-                        Ent2 *tbl2 = sb->behaviors;
+                        Ent2* tbl2 = sb->behaviors;
                         tbl2[k].func(tbl2[k].data, child, &acc[0]);
                         k += 1;
                     } while (k < behaviorCount);
@@ -399,8 +402,9 @@ void SPLEmitter_Update(void *manager, void *self) {
 
                 if (child->age > child->lifetime) {
                     SPLList_PushFront(
-                        (SPLList *)&mgr->freeParticles,
-                        (SPLNode *)SPLList_Erase((SPLList *)&sys->particles2, (SPLNode *)child));
+                            (SPLList*)&mgr->freeParticles,
+                            (SPLNode*)SPLList_Erase((SPLList*)&sys->particles2, (SPLNode*)child)
+                    );
                 }
 
                 child = childNext;
@@ -411,7 +415,7 @@ void SPLEmitter_Update(void *manager, void *self) {
     sys->age++;
 
     {
-        void (*cb)(void *) = sys->callback;
+        void (*cb)(void*) = sys->callback;
         if (cb == 0) {
             return;
         }
@@ -419,27 +423,28 @@ void SPLEmitter_Update(void *manager, void *self) {
     }
 }
 
-void SPLManager_DoDraw(void *self) {
-    ManagerView *mgr = self;
-    ParticleSystem *system = mgr->mCurrentSystem;
-    PtclDef *def = system->mDefinition;
-    ParticleElement *n;
-    PtclData *data = def->data;
-    void (*draw)(ManagerView *, ParticleElement *) = 0;
-    void (*setTexture)(struct SPLTexture *);
+void SPLManager_DoDraw(void* self)
+{
+    ManagerView* mgr = self;
+    ParticleSystem* system = mgr->mCurrentSystem;
+    PtclDef* def = system->mDefinition;
+    ParticleElement* n;
+    PtclData* data = def->data;
+    void (*draw)(ManagerView*, ParticleElement*) = 0;
+    void (*setTexture)(struct SPLTexture*);
 
     SPLUtil_SetTexture(&mgr->mTextures[data->texture]);
 
     switch (data->drawType) {
-    case 0:
-        draw = SPLDraw_Billboard;
-        break;
-    case 1:
-        draw = SPLDraw_DirectionalBillboard;
-        break;
-    case SPL_DRAW_POLYGON:
-        draw = SPLDraw_Polygon;
-        break;
+        case 0:
+            draw = SPLDraw_Billboard;
+            break;
+        case 1:
+            draw = SPLDraw_DirectionalBillboard;
+            break;
+        case SPL_DRAW_POLYGON:
+            draw = SPLDraw_Polygon;
+            break;
     }
 
     setTexture = data->hasTexAnim ? SPLUtil_SetTexture : SPLUtil_SetTexture_Stub;
@@ -459,15 +464,15 @@ void SPLManager_DoDraw(void *self) {
     SPLUtil_SetTexture(&mgr->mTextures[def->child->texture]);
 
     switch (def->child->flags.drawType) {
-    case 0:
-        draw = SPLDraw_Child_Billboard;
-        break;
-    case 1:
-        draw = SPLDraw_Child_DirectionalBillboard;
-        break;
-    case SPL_DRAW_POLYGON:
-        draw = SPLDraw_Child_Polygon;
-        break;
+        case 0:
+            draw = SPLDraw_Child_Billboard;
+            break;
+        case 1:
+            draw = SPLDraw_Child_DirectionalBillboard;
+            break;
+        case SPL_DRAW_POLYGON:
+            draw = SPLDraw_Child_Polygon;
+            break;
     }
 
     n = system->particles2.head;
@@ -479,6 +484,7 @@ void SPLManager_DoDraw(void *self) {
     } while (n != 0);
 }
 
-void SPLEmitter_Emit(void *self, void *list) {
+void SPLEmitter_Emit(void* self, void* list)
+{
     SPLEmitter_EmitParticles(self, list);
 }

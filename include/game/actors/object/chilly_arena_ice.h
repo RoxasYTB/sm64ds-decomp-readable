@@ -9,7 +9,7 @@ struct DaObjEwbIceState;
 
 struct daObjEwbIce_c : dBgActor_c {
     u8 pad_31e[0x2];
-    DaObjEwbIceState *m_state;
+    DaObjEwbIceState* m_state;
     u8 pad_324[0x4];
     s32 m_wobble_amp;
     u8 m_variant;
@@ -37,9 +37,9 @@ struct daObjEwbIce_c : dBgActor_c {
     int state_sink_enter();
     int state_report_update();
     int state_report_enter();
-    int set_state(DaObjEwbIceState *);
-    void on_stood_on(dActor_c *);
-    static void StoodOnCallback(dBgW *, daObjEwbIce_c *, dActor_c *);
+    int set_state(DaObjEwbIceState*);
+    void on_stood_on(dActor_c*);
+    static void StoodOnCallback(dBgW*, daObjEwbIce_c*, dActor_c*);
 };
 
 typedef char DaObjEwbIceCSizeMustBe0x33c[sizeof(daObjEwbIce_c) == 0x33c ? 1 : -1];

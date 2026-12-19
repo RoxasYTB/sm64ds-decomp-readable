@@ -1,8 +1,9 @@
 #include "nitro/fs/fs_internal_views.h"
 
-void FSi_AppendToList(FSFile *elem, FSFile *list) {
-    FSFile *prev = elem->link.prev;
-    FSFile *next = elem->link.next;
+void FSi_AppendToList(FSFile* elem, FSFile* list)
+{
+    FSFile* prev = elem->link.prev;
+    FSFile* next = elem->link.next;
 
     if (prev != 0)
         prev->link.next = next;

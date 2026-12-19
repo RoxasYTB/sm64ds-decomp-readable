@@ -8,15 +8,18 @@
 
 struct daObjSwitch_c : dBgActor_c {
     struct Resources {
-        SharedFilePtr *model;
-        SharedFilePtr *collision;
-        CLPSBlock *clps;
+        SharedFilePtr* model;
+        SharedFilePtr* collision;
+        CLPSBlock* clps;
     };
 
     typedef void (daObjSwitch_c::*State)();
-    struct StateEntry { State init; State exec; };
+    struct StateEntry {
+        State init;
+        State exec;
+    };
 
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
     Vector3 m_draw_scale;
     s32 m_displacement_y;
     s32 m_tick_sound_handle;
@@ -26,26 +29,27 @@ struct daObjSwitch_c : dBgActor_c {
     s32 m_switch_type;
     s32 m_state;
     u32 m_target_actor_id;
-    struct dActor_c *m_target_actor;
+    struct dActor_c* m_target_actor;
     u8 m_resource_idx;
     u8 m_music_fade_done;
     u8 m_event_bit;
     u8 m_press_timer;
     u8 m_player_nearby;
     u8 mStarID;
-    u8  pad_352[0x1];
+    u8 pad_352[0x1];
     s8 m_home_area_id;
 
-    virtual ~daObjSwitch_c() {}
+    virtual ~daObjSwitch_c()
+    { }
 
     int Behavior();
     int cleanup_resources();
     int init_resources();
     int Render();
-    void on_ground_pounded(dActor_c &other);
+    void on_ground_pounded(dActor_c& other);
 
-    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    void on_stood_on(dActor_c *);
+    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    void on_stood_on(dActor_c*);
 
     int find_target_star();
     void update_clsn_matrix();

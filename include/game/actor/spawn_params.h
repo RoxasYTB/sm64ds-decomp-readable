@@ -3,8 +3,9 @@
 
 #include "base_types.h"
 
-template <class T> struct SpawnInfo {
-    T *(*class_init)();
+template <class T>
+struct SpawnInfo {
+    T* (*class_init)();
     u16 behavior_priority;
     u16 render_priority;
     u32 actor_flags;
@@ -16,8 +17,9 @@ template <class T> struct SpawnInfo {
 
 typedef char SpawnInfoSizeMustBe0x1c[sizeof(SpawnInfo<void>) == 0x1c ? 1 : -1];
 
-template <class T> struct BaseSpawnInfo {
-    T *(*class_init)();
+template <class T>
+struct BaseSpawnInfo {
+    T* (*class_init)();
     u16 behavior_priority;
     u16 render_priority;
 };

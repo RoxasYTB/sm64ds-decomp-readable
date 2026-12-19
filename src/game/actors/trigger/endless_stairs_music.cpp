@@ -22,32 +22,27 @@
 
 extern signed char s_endless_stairs_fog_area_id;
 extern signed char g_current_area_id;
-extern Fog *s_endless_stairs_fog;
+extern Fog* s_endless_stairs_fog;
 extern u8 g_local_player_id;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 extern Vector3 g_zero_vector3;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 
 u8 NumStars(void);
-daMugenBGM_c *da_mugen_bgm_c_class_init(void) {
+daMugenBGM_c* da_mugen_bgm_c_class_init(void)
+{
     return new daMugenBGM_c;
 }
 
 extern "C" SpawnInfo<daMugenBGM_c> g_profile_mugen_bgm = {
-    da_mugen_bgm_c_class_init,
-    0x015f,
-    0x015f,
-    0,
-    0,
-    0,
-    0,
-    0,
+    da_mugen_bgm_c_class_init, 0x015f, 0x015f, 0, 0, 0, 0, 0,
 };
 
-int daMugenBGM_c::init_resources() {
-    Fog *p;
+int daMugenBGM_c::init_resources()
+{
+    Fog* p;
 
-    const daMugenBGM_c *ro = this;
+    const daMugenBGM_c* ro = this;
     param1 = ro->param1 & MUGEN_BGM_PARAM1_MASK;
     if (param1 != 1) {
         s_endless_stairs_fog_angle = m_angle.y;
@@ -63,7 +58,8 @@ int daMugenBGM_c::init_resources() {
     return 1;
 }
 
-int daMugenBGM_c::Behavior() {
+int daMugenBGM_c::Behavior()
+{
     int vol;
     int flag;
     int depth;
@@ -117,7 +113,7 @@ int daMugenBGM_c::Behavior() {
     }
 
     {
-        Fog *fog = s_endless_stairs_fog;
+        Fog* fog = s_endless_stairs_fog;
         if (fog != 0)
             fog->Init(0, (u16)depth, color);
     }
@@ -135,17 +131,21 @@ int daMugenBGM_c::Behavior() {
     return 1;
 }
 
-int daMugenBGM_c::Render() {
+int daMugenBGM_c::Render()
+{
     return 1;
 }
 
-void daMugenBGM_c::on_pending_destroy() {}
+void daMugenBGM_c::on_pending_destroy()
+{ }
 
-int daMugenBGM_c::cleanup_resources() {
+int daMugenBGM_c::cleanup_resources()
+{
     return 1;
 }
 
-Fog *daMugenBGM_c::get_active_fog() {
+Fog* daMugenBGM_c::get_active_fog()
+{
     if (s_endless_stairs_fog_area_id == g_current_area_id)
         return s_endless_stairs_fog;
     return 0;

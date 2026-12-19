@@ -2,7 +2,7 @@
 
 void clear_pad_data(void)
 {
-    PadData *p = g_pad_data;
+    PadData* p = g_pad_data;
     int i;
     for (i = 0; i < PAD_PLAYERS; i++) {
         p->held = 0;

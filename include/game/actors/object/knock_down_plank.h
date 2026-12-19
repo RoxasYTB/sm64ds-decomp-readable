@@ -32,13 +32,13 @@ struct daObjBk_Botaosi_c : dBgActor_c {
     int Behavior();
     int Render();
 
-    void handle_hit(dActor_c *other);
+    void handle_hit(dActor_c* other);
     void update_shadow();
     void update_model_matrix();
 
-    virtual void on_attacked2(dActor_c &other);
-    virtual void on_kicked(dActor_c &other);
-    virtual void on_hit_by_mega_char(daPly_c &player);
+    virtual void on_attacked2(dActor_c& other);
+    virtual void on_kicked(dActor_c& other);
+    virtual void on_hit_by_mega_char(daPly_c& player);
 };
 
 typedef char DaObjBkBotaosiCSizeMustBe0x39c[sizeof(daObjBk_Botaosi_c) == 0x39c ? 1 : -1];

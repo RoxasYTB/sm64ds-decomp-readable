@@ -32,7 +32,7 @@ struct daKirai_c : dActor_c {
     int Render();
 
     void disarm();
-    int is_in_trigger_range(Vector3 *pos);
+    int is_in_trigger_range(Vector3* pos);
     void explode();
     void update_model_transform();
     void rearm();

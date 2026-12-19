@@ -1,8 +1,9 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_vector.h"
 
-void picker_measure_all_rest_links(Ov007Picker *self, int b) {
-    Ov007Link *link;
+void picker_measure_all_rest_links(Ov007Picker* self, int b)
+{
+    Ov007Link* link;
     int i;
     for (i = 0; i < self->group_count; i++) {
         picker_measure_rest_links(self, i, b);

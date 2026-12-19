@@ -37,11 +37,11 @@ struct dCc_c {
     u32 vuln_flags;
     u32 hit_flags;
     u32 other_owner;
-    dCc_c *prev;
-    dCc_c *next;
+    dCc_c* prev;
+    dCc_c* next;
 
     virtual ~dCc_c();
-    virtual Vector3 &get_pos() = 0;
+    virtual Vector3& get_pos() = 0;
     virtual u32 get_owner_id() = 0;
 
     dCc_c();
@@ -54,7 +54,7 @@ struct dCc_c {
     void start_player_climb(u32);
     static void process();
 
-    static dCc_c *listHead;
+    static dCc_c* listHead;
 };
 
 typedef char DCcCSizeMustBe0x30[sizeof(dCc_c) == 0x30 ? 1 : -1];

@@ -10,7 +10,7 @@ struct daKpaTail_c : dActor_c {
 
     u32 m_bowser_unique_id;
 
-    daPly_c *m_held_player;
+    daPly_c* m_held_player;
 
     s32 m_state;
 

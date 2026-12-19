@@ -4,7 +4,8 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "menu/doodle/doodle.h"
 
-int follower_pull_toward(Ov007Follower *follower, VecFx32 *target, int pull, int reach, int snap_radius) {
+int follower_pull_toward(Ov007Follower* follower, VecFx32* target, int pull, int reach, int snap_radius)
+{
     int dx, dy, distance_squared, distance, pull_per_unit;
     s64 dx_wide, dy_wide;
 

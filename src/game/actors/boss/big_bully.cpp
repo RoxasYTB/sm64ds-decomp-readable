@@ -34,11 +34,13 @@ enum DaBDonketuCAssetId {
 
 extern BullyResourceConfig s_b_donketu_file_table;
 
-daBDonketu_c *da_b_donketu_c_class_init() {
+daBDonketu_c* da_b_donketu_c_class_init()
+{
     return new daBDonketu_c();
 }
 
-int daBDonketu_c::init_resources() {
+int daBDonketu_c::init_resources()
+{
     int result;
 
     m_file_table = &s_b_donketu_file_table;
@@ -74,14 +76,14 @@ int daBDonketu_c::init_resources() {
         ang = 0;
         do {
             int idx = (u16)(s16)ang >> 4;
-            dActor_c *spawned;
+            dActor_c* spawned;
 
             spawn_pos.x = m_pos.x + FX_SinIdx(idx) * BDONKETU_RING_RADIUS - FX32_CONST(100);
             spawn_pos.z = m_pos.z - FX_CosIdx(idx) * BDONKETU_RING_RADIUS;
 
-            spawned = dActor_c::spawn(ACTOR_DONKETU, -1, spawn_pos, (Vector316 *)0, m_area_id, -1);
+            spawned = dActor_c::spawn(ACTOR_DONKETU, -1, spawn_pos, (Vector316*)0, m_area_id, -1);
             if (spawned != 0) {
-                ((daDonketu_c *)spawned)->m_big_bully_id = unique_id;
+                ((daDonketu_c*)spawned)->m_big_bully_id = unique_id;
             } else {
                 return 0;
             }
@@ -95,7 +97,8 @@ int daBDonketu_c::init_resources() {
     return result;
 }
 
-int daBDonketu_c::Behavior() {
+int daBDonketu_c::Behavior()
+{
     u8 killed = m_num_bullies_killed;
     if (killed >= BDONKETU_BOSS_PHASE) {
         if (m_secret_sound_counter != 0) {
@@ -125,13 +128,15 @@ int daBDonketu_c::Behavior() {
     return 1;
 }
 
-int daBDonketu_c::Render() {
+int daBDonketu_c::Render()
+{
     if (m_num_bullies_killed >= BDONKETU_NUM_BULLIES)
         m_anm_model.Render(0);
     return 1;
 }
 
-void daBDonketu_c::update_death_state() {
+void daBDonketu_c::update_death_state()
+{
     int result = update_death_sink();
     if (result == 0)
         return;
@@ -141,10 +146,16 @@ void daBDonketu_c::update_death_state() {
     pos.y = m_pos.y;
     pos.z = m_pos.z;
     pos.y += FX32_CONST(100);
-    untrack_and_spawn_star(m_track_star_id, (mStarID | BDONKETU_STAR_PARAM_FLAG) & BDONKETU_BYTE_MASK, pos, BDONKETU_STAR_SPAWN_KIND);
+    untrack_and_spawn_star(
+            m_track_star_id,
+            (mStarID | BDONKETU_STAR_PARAM_FLAG) & BDONKETU_BYTE_MASK,
+            pos,
+            BDONKETU_STAR_SPAWN_KIND
+    );
 }
 
-void daBDonketu_c::update_run_state() {
+void daBDonketu_c::update_run_state()
+{
     if (m_state_timer < BDONKETU_TURN_FRAMES) {
         m_horz_speed = 0;
         if (turn_toward_player(BDONKETU_TURN_STEP))

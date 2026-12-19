@@ -20,13 +20,14 @@ struct dBgActor_c : dActor_c {
     u8 m_mega_knockback;
     u8 m_mega_knockback_timer;
 
-    virtual ~dBgActor_c() {}
+    virtual ~dBgActor_c()
+    { }
 
     virtual void kill();
 
     dBgActor_c();
 
-    void kill_by_mega_char(daPly_c &player_);
+    void kill_by_mega_char(daPly_c& player_);
     void update_model_matrix_about_pivot(int);
     void update_clsn_pos_and_rot();
     void update_model_pos_and_rot_y();

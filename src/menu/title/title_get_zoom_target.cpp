@@ -11,11 +11,12 @@
 #define TITLE_ZOOM_BASE_WEIGHT_FIGURE_0 0xbb8
 #define TITLE_ZOOM_BASE_WEIGHT_FIGURE_1 0x960
 
-void title_get_zoom_target(VecFx32 *out, fx32 *distance) {
+void title_get_zoom_target(VecFx32* out, fx32* distance)
+{
     int weight;
-    struct Ov007Work *work;
-    Matrix4x3 *head;
-    VecFx32 *base;
+    struct Ov007Work* work;
+    Matrix4x3* head;
+    VecFx32* base;
     VecFx32 below;
     VecFx32 offset;
 
@@ -27,16 +28,16 @@ void title_get_zoom_target(VecFx32 *out, fx32 *distance) {
     base = &head->t;
 
     switch (work->figure_index) {
-    case 0:
-        offset.y = FX_MUL((-head->r.m[1][1]), TITLE_ZOOM_Y_GAIN_FIGURE_0);
-        weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_0;
-        *distance = *distance - FX32_CONST(5);
-        break;
-    case 1:
-        offset.y = FX_MUL(head->r.m[0][1], TITLE_ZOOM_Y_GAIN_FIGURE_1);
-        weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_1;
-        *distance = *distance - FX32_CONST(10);
-        break;
+        case 0:
+            offset.y = FX_MUL((-head->r.m[1][1]), TITLE_ZOOM_Y_GAIN_FIGURE_0);
+            weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_0;
+            *distance = *distance - FX32_CONST(5);
+            break;
+        case 1:
+            offset.y = FX_MUL(head->r.m[0][1], TITLE_ZOOM_Y_GAIN_FIGURE_1);
+            weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_1;
+            *distance = *distance - FX32_CONST(10);
+            break;
     }
     VEC_Add(base, &offset, &below);
     out->x = base->x;

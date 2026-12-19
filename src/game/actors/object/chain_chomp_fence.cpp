@@ -14,36 +14,41 @@ extern ModelFile g_b_wan_shutter_model_file;
 extern ClsnFile g_b_wan_shutter_collision_file;
 extern CLPSBlock s_wanwan_shutter_clps_block;
 
-daObjWanwanShutter_c *da_obj_wanwan_shutter_c_class_init(void) {
+daObjWanwanShutter_c* da_obj_wanwan_shutter_c_class_init(void)
+{
     return new daObjWanwanShutter_c();
 }
 
-int daObjWanwanShutter_c::init_resources() {
+int daObjWanwanShutter_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_b_wan_shutter_model_file), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     {
-        KCLFile *kcl = dBgW_Kc::load_file(g_b_wan_shutter_collision_file);
+        KCLFile* kcl = dBgW_Kc::load_file(g_b_wan_shutter_collision_file);
         m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_wanwan_shutter_clps_block);
     }
     return 1;
 }
 
-int daObjWanwanShutter_c::Behavior() {
+int daObjWanwanShutter_c::Behavior()
+{
     if (m_disabled != 0)
         return 1;
     is_clsn_in_range(0, 0);
     return 1;
 }
 
-int daObjWanwanShutter_c::Render() {
+int daObjWanwanShutter_c::Render()
+{
     if (m_disabled != 0)
         return 1;
     m_model.Render(0);
     return 1;
 }
 
-int daObjWanwanShutter_c::cleanup_resources() {
+int daObjWanwanShutter_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     g_b_wan_shutter_model_file.Release();
@@ -51,7 +56,8 @@ int daObjWanwanShutter_c::cleanup_resources() {
     return 1;
 }
 
-void daObjWanwanShutter_c::Break() {
+void daObjWanwanShutter_c::Break()
+{
     Vector3 v[2];
     Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
     {

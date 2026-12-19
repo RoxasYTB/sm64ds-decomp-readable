@@ -19,41 +19,45 @@ enum DaObjAbukuCActorId {
     ACTOR_PLAYER = 191,
 };
 
-int surface_info_test_flag0_x20(int *p);
+int surface_info_test_flag0_x20(int* p);
 
-daObjAbuku_c *da_obj_abuku_c_class_init() {
+daObjAbuku_c* da_obj_abuku_c_class_init()
+{
     return new daObjAbuku_c();
 }
 
-extern "C" SpawnInfo<daObjAbuku_c> g_profile_obj_abuku = {
-    da_obj_abuku_c_class_init, 0x0123, 0x00a1, 0, 0x00060000, 0x00200000, 0x01000000, 0};
+extern "C" SpawnInfo<daObjAbuku_c> g_profile_obj_abuku
+        = { da_obj_abuku_c_class_init, 0x0123, 0x00a1, 0, 0x00060000, 0x00200000, 0x01000000, 0 };
 
-int daObjAbuku_c::init_resources() {
+int daObjAbuku_c::init_resources()
+{
     md_cc_ac_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     m_life_timer = OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES;
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daObjAbuku_c::Behavior() {
+int daObjAbuku_c::Behavior()
+{
     m_sway_angle += DEG(5.625);
     m_horz_speed = FX_MUL(m_drift_speed, FX_CosIdx((u16)m_sway_angle >> 4));
     approach_linear(m_drift_speed, FX32_CONST(6), OBJ_ABUKU_DRIFT_DECEL);
-    update_pos((dCc_c *)0);
+    update_pos((dCc_c*)0);
     unsigned int id = md_cc_ac_c.other_owner;
     if (id) {
-        dActor_c *found = dActor_c::find_with_id(id);
+        dActor_c* found = dActor_c::find_with_id(id);
         if (found) {
             if (is_player_actor(found)) {
-                ((daPly_c *)found)->heal(OBJ_ABUKU_HEAL_AMOUNT);
+                ((daPly_c*)found)->heal(OBJ_ABUKU_HEAL_AMOUNT);
                 Pop();
             }
         }
     }
-    if (dec_if_above0_short((unsigned short *)(&m_life_timer)) == 0 || is_near_water_surface()) {
+    if (dec_if_above0_short((unsigned short*)(&m_life_timer)) == 0 || is_near_water_surface()) {
         Pop();
     }
     m_particle = Particle::System::New(m_particle, PTCL_ABUKU_BUBBLE, m_pos.x, m_pos.y, m_pos.z, 0, 0);
@@ -62,7 +66,8 @@ int daObjAbuku_c::Behavior() {
     return 1;
 }
 
-int daObjAbuku_c::is_near_water_surface() {
+int daObjAbuku_c::is_near_water_surface()
+{
     dBgCh_Gnd rg;
     Vector3 probe;
     rg.start_detecting_water();
@@ -75,14 +80,15 @@ int daObjAbuku_c::is_near_water_surface() {
     probe.z = z;
     rg.set_obj_and_pos(probe, this);
     if (rg.detect_clsn()) {
-        if (surface_info_test_flag0_x20((int *)&rg.surface)) {
+        if (surface_info_test_flag0_x20((int*)&rg.surface)) {
             return 1;
         }
     }
     return 0;
 }
 
-void daObjAbuku_c::Pop() {
+void daObjAbuku_c::Pop()
+{
     Sound::play_bank3(NCS_SE_SCT_BIGBUBBLE, m_cam_space_pos);
     Particle::System::new_simple(PTCL_ABUKU_POP, m_pos.x, m_pos.y, m_pos.z);
     mark_for_destruction();

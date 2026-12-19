@@ -2,7 +2,8 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007SpriteBank::destroy() {
+void Ov007SpriteBank::destroy()
+{
     int i;
     int j;
     for (i = 0; i < cell_count; i++) {

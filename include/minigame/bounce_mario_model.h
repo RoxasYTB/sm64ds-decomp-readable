@@ -9,10 +9,11 @@ typedef void (dMgJump3DMario_c::*jump3_d_state)();
 
 struct dMg3DHeyhoObjAdapter_c {
     dMg3DHeyhoObjAdapter_c();
-    ~dMg3DHeyhoObjAdapter_c() {}
+    ~dMg3DHeyhoObjAdapter_c()
+    { }
 
-    virtual void *get_pos() = 0;
-    virtual void *get_velocity() = 0;
+    virtual void* get_pos() = 0;
+    virtual void* get_velocity() = 0;
     virtual int is_launched() = 0;
 
     Vector3 m_anchor;
@@ -38,8 +39,8 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     dMgJump3DMario_c();
     ~dMgJump3DMario_c();
 
-    virtual void *get_pos();
-    virtual void *get_velocity();
+    virtual void* get_pos();
+    virtual void* get_velocity();
     virtual int is_launched();
 
     void update_model_matrix();
@@ -70,9 +71,7 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     u8 pad_0b0[0x08];
 };
 
-typedef char DMg3DHeyhoObjAdapterCSizeMustBe0x4c[
-    sizeof(dMg3DHeyhoObjAdapter_c) == 0x4c ? 1 : -1];
-typedef char DMgJump3DMarioCSizeMustBe0xb8[
-    sizeof(dMgJump3DMario_c) == 0xb8 ? 1 : -1];
+typedef char DMg3DHeyhoObjAdapterCSizeMustBe0x4c[sizeof(dMg3DHeyhoObjAdapter_c) == 0x4c ? 1 : -1];
+typedef char DMgJump3DMarioCSizeMustBe0xb8[sizeof(dMgJump3DMario_c) == 0xb8 ? 1 : -1];
 
 #endif

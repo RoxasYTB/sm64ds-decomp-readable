@@ -41,15 +41,17 @@ extern PukuStateRow s_pukupuku_pause_state;
 
 extern PukuBodyOffset s_pukupuku_collider_offset;
 
-int *da_pukupuku_c_class_init(void) {
-    return (int *)new daPukupuku_c;
+int* da_pukupuku_c_class_init(void)
+{
+    return (int*)new daPukupuku_c;
 }
 
-int daPukupuku_c::init_resources() {
-    struct BMDFile *bmd;
+int daPukupuku_c::init_resources()
+{
+    struct BMDFile* bmd;
     struct Vector3 v;
 
-    bmd = (struct BMDFile *)dExtSimpleModel_c::load_file(g_pukupuku_model_file);
+    bmd = (struct BMDFile*)dExtSimpleModel_c::load_file(g_pukupuku_model_file);
     m_anm_model.set_file(bmd, 1, -1);
 
     dExtFrameCtrl_c::load_file(g_pukupuku_swim_animation_file);
@@ -57,7 +59,9 @@ int daPukupuku_c::init_resources() {
     v.x = s_pukupuku_collider_offset.x;
     v.y = s_pukupuku_collider_offset.y;
     v.z = s_pukupuku_collider_offset.z;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(50), FX32_CONST(60), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    md_cc_ac_pos_c.Init(
+            this, v, FX32_CONST(50), FX32_CONST(60), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_YOSHI_TONGUE
+    );
 
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
@@ -65,13 +69,14 @@ int daPukupuku_c::init_resources() {
     m_angle.y = m_prev_angle.y;
     m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
-    m_anm_model.set_anim((BCAFile *)g_pukupuku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pukupuku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
-    set_state((puku_state_pmf *)&s_pukupuku_swim_state);
+    set_state((puku_state_pmf*)&s_pukupuku_swim_state);
     return 1;
 }
 
-int daPukupuku_c::Behavior() {
+int daPukupuku_c::Behavior()
+{
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_pos_c.clear();
         if (m_eaten_by_yoshi != 0) {
@@ -86,18 +91,18 @@ int daPukupuku_c::Behavior() {
     dec_if_above0_short(&m_state_timer);
     update_pos(&md_cc_ac_pos_c);
     {
-        PukuMainView *q = (PukuMainView *)m_state;
+        PukuMainView* q = (PukuMainView*)m_state;
         if (q->main != 0)
             (this->*(q->main))();
     }
     m_angle.y = m_prev_angle.y;
     m_anm_model.speed = FX32_ONE;
-    static_cast<dExtFrameCtrl_c &>(m_anm_model).Advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model).Advance();
     update_model_matrix();
     check_player_hit();
     md_cc_ac_pos_c.clear();
     {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
             md_cc_ac_pos_c.Update();
         }
@@ -105,26 +110,31 @@ int daPukupuku_c::Behavior() {
     return 1;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daPukupuku_c::Render() {
+int daPukupuku_c::Render()
+{
     if (is_in_yoshi_mouth(this))
         return 1;
     m_anm_model.Render(0);
     return 1;
 }
 
-void daPukupuku_c::on_pending_destroy() {}
+void daPukupuku_c::on_pending_destroy()
+{ }
 
-int daPukupuku_c::cleanup_resources() {
+int daPukupuku_c::cleanup_resources()
+{
     g_pukupuku_model_file.Release();
     g_pukupuku_swim_animation_file.Release();
     return 1;
 }
 
-void daPukupuku_c::update_model_matrix() {
+void daPukupuku_c::update_model_matrix()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, PUKUPUKU_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -132,16 +142,18 @@ void daPukupuku_c::update_model_matrix() {
     m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-struct PukuStateC {};
-int daPukupuku_c::set_state(puku_state_pmf *p) {
+struct PukuStateC { };
+int daPukupuku_c::set_state(puku_state_pmf* p)
+{
     m_state = p;
-    puku_state_pmf *q = m_state;
+    puku_state_pmf* q = m_state;
     if (*q == 0)
         return 1;
-    return (((PukuStateC *)this)->**q)();
+    return (((PukuStateC*)this)->**q)();
 }
 
-int daPukupuku_c::init_state_swim() {
+int daPukupuku_c::init_state_swim()
+{
     unsigned int r = random_int_internal(&g_actor_rng.value);
     m_target_angle_y = ((r >> 8) & PUKUPUKU_DIRECTION_MASK) << 0xc;
     r = random_int_internal(&g_actor_rng.value);
@@ -150,36 +162,41 @@ int daPukupuku_c::init_state_swim() {
     return 1;
 }
 
-int daPukupuku_c::state_swim() {
+int daPukupuku_c::state_swim()
+{
     if (vec3_dist(&m_pos, &m_home_pos) > FX32_CONST(1000)) {
         m_state_timer = PUKUPUKU_STATE_SWIM_STATE_TIMER_FRAMES;
         m_target_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
     }
     approach_angle(&m_prev_angle.y, m_target_angle_y, 1, DEG(1.40625), DEG(2.8125));
     if (m_state_timer == 0)
-        set_state((puku_state_pmf *)&s_pukupuku_pause_state);
+        set_state((puku_state_pmf*)&s_pukupuku_pause_state);
     return 1;
 }
 
-int daPukupuku_c::init_state_pause() {
+int daPukupuku_c::init_state_pause()
+{
     unsigned int r = random_int_internal(&g_actor_rng.value);
     m_state_timer = (s16)(((r >> 8) & PUKUPUKU_PHASE_TIMER_RANDOM_MASK) + PUKUPUKU_PHASE_TIMER_MIN);
     m_horz_speed = 0;
     return 1;
 }
 
-int daPukupuku_c::state_pause() {
+int daPukupuku_c::state_pause()
+{
     if (m_state_timer == 0) {
-        set_state((puku_state_pmf *)&s_pukupuku_swim_state);
+        set_state((puku_state_pmf*)&s_pukupuku_swim_state);
     }
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daPukupuku_c::check_player_hit() {
+void daPukupuku_c::check_player_hit()
+{
     Vector3 v;
     v.x = s_pukupuku_collider_offset.x;
     v.y = s_pukupuku_collider_offset.y;
@@ -190,7 +207,7 @@ void daPukupuku_c::check_player_hit() {
         if (id == 0)
             return;
         {
-            daPly_c *a = (daPly_c *)dActor_c::find_with_id(id);
+            daPly_c* a = (daPly_c*)dActor_c::find_with_id(id);
             if (!is_player_actor(a))
                 return;
             if (a->m_is_vanish != 0)
@@ -213,7 +230,7 @@ enum DaPukupukuCAssetId {
 
 ModelFile g_pukupuku_model_file(ASSET_PUKUPUKU_BMD);
 AnimFile g_pukupuku_swim_animation_file(ASSET_PUKUPUKU_SWIM_BCA);
-PukuStateRow s_pukupuku_swim_state = {&daPukupuku_c::init_state_swim, &daPukupuku_c::state_swim};
-PukuStateRow s_pukupuku_pause_state = {&daPukupuku_c::init_state_pause, &daPukupuku_c::state_pause};
+PukuStateRow s_pukupuku_swim_state = { &daPukupuku_c::init_state_swim, &daPukupuku_c::state_swim };
+PukuStateRow s_pukupuku_pause_state = { &daPukupuku_c::init_state_pause, &daPukupuku_c::state_pause };
 
-PukuBodyOffset s_pukupuku_collider_offset = {0, -0x1e000, 0};
+PukuBodyOffset s_pukupuku_collider_offset = { 0, -0x1e000, 0 };

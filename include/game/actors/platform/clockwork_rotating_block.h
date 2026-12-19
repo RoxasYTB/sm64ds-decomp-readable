@@ -29,7 +29,6 @@ struct daObjCtRotateBlock_c : dBgActor_c {
     void update_model();
 };
 
-typedef char
-    DaObjCtRotateBlockCSizeMustBe0x3d8[sizeof(daObjCtRotateBlock_c) == 0x3d8 ? 1 : -1];
+typedef char DaObjCtRotateBlockCSizeMustBe0x3d8[sizeof(daObjCtRotateBlock_c) == 0x3d8 ? 1 : -1];
 
 #endif

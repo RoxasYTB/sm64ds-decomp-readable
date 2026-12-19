@@ -47,56 +47,60 @@ void G3X_ClearFifo(void);
 void G3X_InitMtxStack(void);
 void G3X_ResetMtxStack(void);
 void G3X_SetFog(int, int, int, int);
-void G3X_SetFogTable(void *);
-void G3X_SetToonTable(void *);
+void G3X_SetFogTable(void*);
+void G3X_SetToonTable(void*);
 void G3X_SetClearColor(unsigned short, int, int, int, int);
 void G3X_InitTable(void);
-int G3X_GetMtxStackLevelPV(int *);
-int G3X_GetMtxStackLevelPJ(int *);
+int G3X_GetMtxStackLevelPV(int*);
+int G3X_GetMtxStackLevelPJ(int*);
 void G3X_SetHOffset(int);
 #ifdef __cplusplus
 }
 #endif
 
-typedef enum { GX_SHADING_TOON = 0, GX_SHADING_HIGHLIGHT = 1 } GXShading;
+typedef enum {
+    GX_SHADING_TOON = 0,
+    GX_SHADING_HIGHLIGHT = 1
+} GXShading;
 
-static inline void G3X_SetShading(GXShading shading) {
-    REG_DISP3DCNT =
-        (u16)((REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_THS_MASK | REG_G3X_DISP3DCNT_RO_MASK |
-                                 REG_G3X_DISP3DCNT_GO_MASK)) |
-              (shading << REG_G3X_DISP3DCNT_THS_SHIFT));
+static inline void G3X_SetShading(GXShading shading)
+{
+    REG_DISP3DCNT
+            = (u16)((REG_DISP3DCNT
+                     & ~(REG_G3X_DISP3DCNT_THS_MASK | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK))
+                    | (shading << REG_G3X_DISP3DCNT_THS_SHIFT));
 }
 
-static inline void G3X_AlphaBlend(bool enable) {
+static inline void G3X_AlphaBlend(bool enable)
+{
     if (enable) {
-        REG_DISP3DCNT =
-            (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK) |
-                  REG_G3X_DISP3DCNT_ABE_MASK);
+        REG_DISP3DCNT = (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK)
+                              | REG_G3X_DISP3DCNT_ABE_MASK);
     } else {
-        REG_DISP3DCNT &= (u16) ~(REG_G3X_DISP3DCNT_ABE_MASK | REG_G3X_DISP3DCNT_RO_MASK |
-                                 REG_G3X_DISP3DCNT_GO_MASK);
+        REG_DISP3DCNT &= (u16
+        ) ~(REG_G3X_DISP3DCNT_ABE_MASK | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK);
     }
 }
 
-static inline void G3X_AntiAlias(bool enable) {
+static inline void G3X_AntiAlias(bool enable)
+{
     if (enable) {
-        REG_DISP3DCNT =
-            (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK) |
-                  REG_G3X_DISP3DCNT_AAE_MASK);
+        REG_DISP3DCNT = (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK)
+                              | REG_G3X_DISP3DCNT_AAE_MASK);
     } else {
-        REG_DISP3DCNT &= (u16) ~(REG_G3X_DISP3DCNT_AAE_MASK | REG_G3X_DISP3DCNT_RO_MASK |
-                                 REG_G3X_DISP3DCNT_GO_MASK);
+        REG_DISP3DCNT &= (u16
+        ) ~(REG_G3X_DISP3DCNT_AAE_MASK | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK);
     }
 }
 
-static inline void G3X_EdgeMarking(bool enable) {
+static inline void G3X_EdgeMarking(bool enable)
+{
     if (enable) {
-        REG_DISP3DCNT =
-            (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK) |
-                  REG_G3X_DISP3DCNT_EME_MASK);
+        REG_DISP3DCNT = (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK)
+                              | REG_G3X_DISP3DCNT_EME_MASK);
     } else {
-        REG_DISP3DCNT &= (u16) ~(REG_G3X_DISP3DCNT_EME_MASK | REG_G3X_DISP3DCNT_RO_MASK |
-                                 REG_G3X_DISP3DCNT_GO_MASK);
+        REG_DISP3DCNT &= (u16
+        ) ~(REG_G3X_DISP3DCNT_EME_MASK | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK);
     }
 }
 

@@ -47,15 +47,15 @@ struct dScMgSmartball_c : dScMgBase_c {
     dScMgSmartball_c();
 
     virtual void start_round(int arg);
-    virtual int  on_graph_callback3();
+    virtual int on_graph_callback3();
     virtual void init_sub_screen_bg();
-    s32  init_resources();
+    s32 init_resources();
     void after_cleanup_resources(u32 vf_success);
-    s32  Behavior();
-    s32  Render();
+    s32 Behavior();
+    s32 Render();
 
-    int  sparks_active();
-    void emit_sparks(Vector2 *pair, int a3);
+    int sparks_active();
+    void emit_sparks(Vector2* pair, int a3);
     void render_sparks();
     void update_sparks();
     void reset_sparks();
@@ -67,16 +67,16 @@ struct dScMgSmartball_c : dScMgBase_c {
     void count_ana();
     void count_kinoko();
     void count_bingo();
-    int  count_line(int i);
+    int count_line(int i);
     void count_cell();
-    unsigned short get_tile(int *pos);
+    unsigned short get_tile(int* pos);
     void update_dust();
-    void spawn_dust(int *origin);
+    void spawn_dust(int* origin);
     void update_scores();
-    void emit_score(Vector2 *src, int v2, int v3, int v5);
+    void emit_score(Vector2* src, int v2, int v3, int v5);
     void kick_gate(int idx);
-    int  is_table_at_rest();
-    void resolve_ball_pair(int b, int c, u8 *d, u8 *e);
+    int is_table_at_rest();
+    void resolve_ball_pair(int b, int c, u8* d, u8* e);
     void collide_balls();
     void spawn_objects();
 
@@ -91,17 +91,17 @@ struct dScMgSmartball_c : dScMgBase_c {
     s32 m_dokan_count;
     s32 m_pakkun_count;
     s32 m_push_switch_count;
-    cMgSmartball_spring_c *mp_spring;
-    cMgSmartball_ball_c *mp_balls[SMARTBALL_NUM_BALLS];
-    cMgSmartball_kinoko_c *mp_kinokos[SMARTBALL_NUM_KINOKOS];
-    cMgSmartball_ana_c *mp_anas[SMARTBALL_NUM_ANAS];
-    cMgSmartball_propeller_c *mp_propellers[SMARTBALL_NUM_PROPELLERS];
-    cMgSmartball_dokan_c *mp_dokans[SMARTBALL_NUM_DOKANS];
-    cMgSmartball_pakkun_c *mp_pakkuns[SMARTBALL_NUM_PAKKUNS];
-    cMgSmartball_pushswitch_c *mp_push_switches[SMARTBALL_NUM_PUSHSWITCHES];
-    cMgSmartball_slot_c *mp_slot;
-    cMgSmartball_board_c *mp_board;
-    cMgSmartball_wing_c *mp_wing;
+    cMgSmartball_spring_c* mp_spring;
+    cMgSmartball_ball_c* mp_balls[SMARTBALL_NUM_BALLS];
+    cMgSmartball_kinoko_c* mp_kinokos[SMARTBALL_NUM_KINOKOS];
+    cMgSmartball_ana_c* mp_anas[SMARTBALL_NUM_ANAS];
+    cMgSmartball_propeller_c* mp_propellers[SMARTBALL_NUM_PROPELLERS];
+    cMgSmartball_dokan_c* mp_dokans[SMARTBALL_NUM_DOKANS];
+    cMgSmartball_pakkun_c* mp_pakkuns[SMARTBALL_NUM_PAKKUNS];
+    cMgSmartball_pushswitch_c* mp_push_switches[SMARTBALL_NUM_PUSHSWITCHES];
+    cMgSmartball_slot_c* mp_slot;
+    cMgSmartball_board_c* mp_board;
+    cMgSmartball_wing_c* mp_wing;
 
     s32 m_gate_lamp_timer[2];
 

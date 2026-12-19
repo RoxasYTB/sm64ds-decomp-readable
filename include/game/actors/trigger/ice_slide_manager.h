@@ -11,10 +11,10 @@ struct daSldMng_c : dActor_c {
     virtual int init_resources();
     virtual int Behavior();
 
-    virtual ~daSldMng_c() {}
+    virtual ~daSldMng_c()
+    { }
 };
 
-typedef char DaSldMngCSizeMustBe0xd8[
-    sizeof(daSldMng_c) == 0xd8 ? 1 : -1];
+typedef char DaSldMngCSizeMustBe0xd8[sizeof(daSldMng_c) == 0xd8 ? 1 : -1];
 
 #endif

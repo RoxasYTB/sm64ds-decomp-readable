@@ -7,7 +7,7 @@ struct dScGameOver_c : dScene_c {
     s16 m_glyph_x[8];
     s16 m_glyph_y[8];
     u16 m_glyph_delay[8];
-    s16 m_glyph_unused[8]; 
+    s16 m_glyph_unused[8];
 
     u8 m_cursor_state;
     u8 m_selection;
@@ -16,12 +16,13 @@ struct dScGameOver_c : dScene_c {
     u8 m_intro_phase;
     u8 pad_095[0x3];
 
-    virtual ~dScGameOver_c() {}
+    virtual ~dScGameOver_c()
+    { }
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
 
     void update_intro();

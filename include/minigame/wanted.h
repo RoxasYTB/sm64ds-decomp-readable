@@ -61,7 +61,12 @@ struct dScMgLuigi_c : dScMgBase_c {
     virtual s32 Render();
     virtual void start_round(int arg);
 
-    enum SceneState { STATE_SETUP = 0, STATE_PLACE, STATE_PLAY, STATE_CATCH };
+    enum SceneState {
+        STATE_SETUP = 0,
+        STATE_PLACE,
+        STATE_PLAY,
+        STATE_CATCH
+    };
 
     enum PictureState {
         PICTURE_RESTART = 0,
@@ -76,11 +81,23 @@ struct dScMgLuigi_c : dScMgBase_c {
         PICTURE_FLASH
     };
 
-    enum CurtainState { CURTAIN_START = 0, CURTAIN_UPDATE, CURTAIN_SLOW };
+    enum CurtainState {
+        CURTAIN_START = 0,
+        CURTAIN_UPDATE,
+        CURTAIN_SLOW
+    };
 
-    enum CurtainPhase { CURTAIN_BOUNCE = 0, CURTAIN_HOLD, CURTAIN_FAST };
+    enum CurtainPhase {
+        CURTAIN_BOUNCE = 0,
+        CURTAIN_HOLD,
+        CURTAIN_FAST
+    };
 
-    enum IrisState { IRIS_HOLD = 0, IRIS_GROW, IRIS_STOP };
+    enum IrisState {
+        IRIS_HOLD = 0,
+        IRIS_GROW,
+        IRIS_STOP
+    };
 
     void build_iris_table(int i);
     void iris_stop(int idx);
@@ -143,7 +160,7 @@ struct dScMgLuigi_c : dScMgBase_c {
     fx32 m_vel_x[PICTURE_NUM];
     fx32 m_vel_y[PICTURE_NUM];
     s32 m_state;
-    u16 m_move_phase[PICTURE_NUM]; 
+    u16 m_move_phase[PICTURE_NUM];
     u16 m_blink[PICTURE_NUM];
     u16 m_level_phase[4];
     u16 m_icon_on;
@@ -153,7 +170,7 @@ struct dScMgLuigi_c : dScMgBase_c {
     s16 m_unused_timer;
     s16 m_unused_count;
     u8 pad_5170[2];
-    u16 m_time;       
+    u16 m_time;
 
     u16 m_board;
     u16 m_prev_board;
@@ -168,7 +185,7 @@ struct dScMgLuigi_c : dScMgBase_c {
     u8 m_character[PICTURE_NUM];
     u8 m_shown[PICTURE_NUM];
     u8 m_filled;
-    u8 m_target;         
+    u8 m_target;
     u8 m_clears;
     u8 m_board_pending;
     u8 m_found;

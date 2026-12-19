@@ -13,15 +13,16 @@ struct daObjIceBlock_c : dBgActor_c {
     s32 m_scale;
     u32 m_particle_handle1;
     u32 m_particle_handle2;
-    dActor_c *m_contained_actor;
+    dActor_c* m_contained_actor;
 
-    virtual ~daObjIceBlock_c() {}
+    virtual ~daObjIceBlock_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void on_hit_by_mega_char(daPly_c &player);
+    virtual void on_hit_by_mega_char(daPly_c& player);
     virtual void kill();
 
     void release_star();

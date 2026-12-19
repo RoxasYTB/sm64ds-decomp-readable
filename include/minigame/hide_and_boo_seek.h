@@ -10,32 +10,32 @@ struct dScMgTeresa_c : dScMgBase_c {
         u16 m_heading;
         u16 m_timer;
         u16 m_anim_timer;
-        u16 m_turn_timer;  
+        u16 m_turn_timer;
 
         u16 m_delay;
-        u8  m_fade;
-        u8  m_in_play;
-        u8  m_state;
-        u8 m_settled;     
+        u8 m_fade;
+        u8 m_in_play;
+        u8 m_state;
+        u8 m_settled;
 
-        u8  m_visible;
-        u8  m_priority;
-        u8  m_found;
-        u8  mFrame;
-        u8  m_anim;
-        u8  m_kind;
-        u8  m_found_order;
+        u8 m_visible;
+        u8 m_priority;
+        u8 m_found;
+        u8 mFrame;
+        u8 m_anim;
+        u8 m_kind;
+        u8 m_found_order;
         u8 m_play_settle_sound;
-        u8  pad_22[0x2];
+        u8 pad_22[0x2];
     };
 
     struct Exclaim {
         s32 x;
         s32 y;
-        u8  timer;
-        u8  active;
-        u8  visible;
-        u8  pad0b;
+        u8 timer;
+        u8 active;
+        u8 visible;
+        u8 pad0b;
     };
 
     struct VanishPuff {
@@ -44,9 +44,9 @@ struct dScMgTeresa_c : dScMgBase_c {
         u16 timer;
         u16 pad0a;
         u8 frame;
-        u8  active;
-        u8  visible;
-        u8  pad0f;
+        u8 active;
+        u8 visible;
+        u8 pad0f;
     };
 
     struct FoundNumber {
@@ -54,10 +54,10 @@ struct dScMgTeresa_c : dScMgBase_c {
         s32 y;
         s32 vy;
         s32 timer;
-        u8  active;
-        u8  visible;
+        u8 active;
+        u8 visible;
         u8 sprite;
-        u8  state;
+        u8 state;
     };
 
     struct Reveal {
@@ -69,22 +69,22 @@ struct dScMgTeresa_c : dScMgBase_c {
         u16 frame_timer;
         u16 timer;
         u16 pad16;
-        u8  sprite;
-        u8  visible;
-        u8  state;
-        u8  unused_flag;
-        u8  active;
-        u8  frame;
+        u8 sprite;
+        u8 visible;
+        u8 state;
+        u8 unused_flag;
+        u8 active;
+        u8 frame;
         u8 phase;
-        u8  pad1f;
+        u8 pad1f;
     };
 
     struct Marker {
         s32 x;
         s32 y;
-        u8  active;
-        u8  visible;
-        u8  pad0a[0x2];
+        u8 active;
+        u8 visible;
+        u8 pad0a[0x2];
     };
 
     struct BigBoo {
@@ -194,8 +194,8 @@ struct dScMgTeresa_c : dScMgBase_c {
     static const int FOUND_NUMBER_NUM = 16;
     FoundNumber m_found_numbers[FOUND_NUMBER_NUM];
 
-    Reveal     m_reveal[1];
-    Marker     m_marker;
+    Reveal m_reveal[1];
+    Marker m_marker;
 
     BigBoo m_big_boo[1];
     s32 m_scene_state;
@@ -216,10 +216,10 @@ struct dScMgTeresa_c : dScMgBase_c {
     u8 pad_4c12[0x2];
 
     u16 m_time_left;
-    u16 m_banner_timer;    
+    u16 m_banner_timer;
     u16 m_bg3_flash_tick;
     u8 m_countdown_frames;
-    u8 m_countdown_shown;  
+    u8 m_countdown_shown;
     u8 m_countdown_running;
     u8 m_rub_touching;
     u8 pad_4c1e[0x1];
@@ -227,12 +227,12 @@ struct dScMgTeresa_c : dScMgBase_c {
     u8 m_round_cleared;
 
     u8 m_reveal_done;
-    u8  m_found_count;
-    u8  m_last_settled_boo;
+    u8 m_found_count;
+    u8 m_last_settled_boo;
     u8 m_boo_pattern;
     u8 m_bg3_flash_step;
-    u8  m_boo_count;
-    u8  m_first_found_boo;
+    u8 m_boo_count;
+    u8 m_first_found_boo;
     u8 m_rub_locked;
 };
 
@@ -240,11 +240,8 @@ typedef char DScMgTeresaCRevealSizeMustBe0x20[sizeof(dScMgTeresa_c::Reveal) == 0
 typedef char DScMgTeresaCBigBooSizeMustBe0x1c[sizeof(dScMgTeresa_c::BigBoo) == 0x1c ? 1 : -1];
 typedef char DScMgTeresaCMarkerSizeMustBe0xc[sizeof(dScMgTeresa_c::Marker) == 0xc ? 1 : -1];
 typedef char DScMgTeresaCExclaimSizeMustBe0xc[sizeof(dScMgTeresa_c::Exclaim) == 0xc ? 1 : -1];
-typedef char
-    DScMgTeresaCVanishPuffSizeMustBe0x10[sizeof(dScMgTeresa_c::VanishPuff) == 0x10 ? 1 : -1];
-typedef char DScMgTeresaCFoundNumberSizeMustBe0x14[sizeof(dScMgTeresa_c::FoundNumber) == 0x14
-                                                             ? 1
-                                                             : -1];
+typedef char DScMgTeresaCVanishPuffSizeMustBe0x10[sizeof(dScMgTeresa_c::VanishPuff) == 0x10 ? 1 : -1];
+typedef char DScMgTeresaCFoundNumberSizeMustBe0x14[sizeof(dScMgTeresa_c::FoundNumber) == 0x14 ? 1 : -1];
 typedef char DScMgTeresaCSmallBooSizeMustBe0x24[sizeof(dScMgTeresa_c::SmallBoo) == 0x24 ? 1 : -1];
 typedef char DScMgTeresaCSizeMustBe0x4c28[sizeof(struct dScMgTeresa_c) == 0x4c28 ? 1 : -1];
 

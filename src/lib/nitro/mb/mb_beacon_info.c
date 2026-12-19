@@ -34,9 +34,9 @@ extern u16 MBi_GetTgid(void);
 extern u8 MBi_GetAttribute(void);
 
 typedef struct MbBeaconSendStatus {
-    MBGameInfo *gameInfoListTop;
-    MBGameInfo *nowGameInfop;
-    u8 *srcp;
+    MBGameInfo* gameInfoListTop;
+    MBGameInfo* nowGameInfop;
+    u8* srcp;
     u8 state;
     u8 seqNoFixed;
     u8 seqNoVolat;
@@ -78,11 +78,11 @@ extern MbBeaconSendStatus mbss;
 
 extern MbBeacon bsendBuf;
 
-void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent);
-int MBi_ReadIconInfo(const char *filePathp, char *iconp, int char_flag);
-void MB_UpdateGameInfoMember(char *self, void *src, unsigned int flags, int s);
-int mystrlen(const u16 *str);
-void MB_AddGameInfo(MBGameInfo *n);
+void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent);
+int MBi_ReadIconInfo(const char* filePathp, char* iconp, int char_flag);
+void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s);
+int mystrlen(const u16* str);
+void MB_AddGameInfo(MBGameInfo* n);
 void MB_InitSendGameInfoStatus(void);
 void MBi_ClearSendStatus(void);
 void MB_SendGameInfoBeacon(void);
@@ -92,15 +92,16 @@ void MBi_SendFixedBeacon(void);
 void MBi_InitSendVolatBeacon(void);
 void MBi_SendVolatBeacon(void);
 
-void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent) {
-    MBGameInfo *info = (MBGameInfo *)dst;
+void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent)
+{
+    MBGameInfo* info = (MBGameInfo*)dst;
     volatile unsigned short tmp;
     volatile int z;
     tmp = 0;
     MI_CpuFill16(dst, tmp, MB_GAME_INFO_SIZE);
     info->dataAttr = 0;
-    if (MBi_ReadIconInfo(src->iconCharPathp, dst, 1) == 0 |
-        MBi_ReadIconInfo(src->iconPalettePathp, dst, 0) == 0) {
+    if (MBi_ReadIconInfo(src->iconCharPathp, dst, 1) == 0
+        | MBi_ReadIconInfo(src->iconPalettePathp, dst, 0) == 0) {
         info->dataAttr = 1;
         z = 0;
         MI_CpuFillFast(dst, z, MB_ICON_SIZE);
@@ -110,16 +111,19 @@ void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent) {
         MI_CpuCopy16(parent, &info->fixed.parent, sizeof(MBUserInfo));
     }
     info->fixed.maxPlayerNum = src->maxPlayerNum;
-    MI_CpuCopy16(src->gameNamep, info->fixed.gameName,
-                 (unsigned)(mystrlen(src->gameNamep) << 17) >> 16);
-    MI_CpuCopy16(src->gameIntroductionp, info->fixed.gameIntroduction,
-                 (unsigned)(mystrlen(src->gameIntroductionp) << 17) >> 16);
+    MI_CpuCopy16(src->gameNamep, info->fixed.gameName, (unsigned)(mystrlen(src->gameNamep) << 17) >> 16);
+    MI_CpuCopy16(
+            src->gameIntroductionp,
+            info->fixed.gameIntroduction,
+            (unsigned)(mystrlen(src->gameIntroductionp) << 17) >> 16
+    );
     info->volat.nowPlayerNum = 1;
     info->volat.nowPlayerFlag = 1;
     info->volat.broadcastedPlayerFlag = 1;
 }
 
-int MBi_ReadIconInfo(const char *filePathp, char *iconp, int char_flag) {
+int MBi_ReadIconInfo(const char* filePathp, char* iconp, int char_flag)
+{
     FSFile file;
     int sz;
     int param;
@@ -147,8 +151,9 @@ int MBi_ReadIconInfo(const char *filePathp, char *iconp, int char_flag) {
     return 1;
 }
 
-void MB_UpdateGameInfoMember(char *self, void *src, unsigned int flags, int s) {
-    MBGameInfo *gameInfo = (MBGameInfo *)self;
+void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s)
+{
+    MBGameInfo* gameInfo = (MBGameInfo*)self;
     int i;
     int cnt;
     cnt = 1;
@@ -163,7 +168,8 @@ void MB_UpdateGameInfoMember(char *self, void *src, unsigned int flags, int s) {
     gameInfo->seqNoVolat += 1;
 }
 
-int mystrlen(const u16 *str) {
+int mystrlen(const u16* str)
+{
     int count = 0;
 
     while (*str++ != 0) {
@@ -172,8 +178,9 @@ int mystrlen(const u16 *str) {
     return count;
 }
 
-void MB_AddGameInfo(MBGameInfo *n) {
-    MBGameInfo *p = mbss.gameInfoListTop;
+void MB_AddGameInfo(MBGameInfo* n)
+{
+    MBGameInfo* p = mbss.gameInfoListTop;
     if (p == 0) {
         mbss.gameInfoListTop = n;
     } else {
@@ -185,14 +192,16 @@ void MB_AddGameInfo(MBGameInfo *n) {
     n->nextp = 0;
 }
 
-void MB_InitSendGameInfoStatus(void) {
+void MB_InitSendGameInfoStatus(void)
+{
     mbss.gameInfoListTop = 0;
     mbss.nowGameInfop = 0;
     mbss.state = 1;
     MBi_ClearSendStatus();
 }
 
-void MBi_ClearSendStatus(void) {
+void MBi_ClearSendStatus(void)
+{
     mbss.seqNoFixed = 0;
     mbss.seqNoVolat = 0;
     mbss.fragmentNo = 0;
@@ -200,36 +209,38 @@ void MBi_ClearSendStatus(void) {
     mbss.beaconNo = 0;
 }
 
-void MB_SendGameInfoBeacon(void) {
+void MB_SendGameInfoBeacon(void)
+{
     for (;;) {
         switch (mbss.state) {
-        case 0:
-        case 1:
-            if (MBi_ReadyBeaconSendStatus() != 0)
+            case 0:
+            case 1:
+                if (MBi_ReadyBeaconSendStatus() != 0)
+                    break;
+                return;
+            case MB_BEACON_INIT_FIXED:
+                MBi_InitSendFixedBeacon();
                 break;
-            return;
-        case MB_BEACON_INIT_FIXED:
-            MBi_InitSendFixedBeacon();
-            break;
-        case MB_BEACON_SEND_FIXED:
-            MBi_SendFixedBeacon();
-            return;
-        case MB_BEACON_INIT_VOLAT:
-            MBi_InitSendVolatBeacon();
-            break;
-        case MB_BEACON_SEND_VOLAT:
-            MBi_SendVolatBeacon();
-            return;
-        case MB_BEACON_NOP:
-            break;
+            case MB_BEACON_SEND_FIXED:
+                MBi_SendFixedBeacon();
+                return;
+            case MB_BEACON_INIT_VOLAT:
+                MBi_InitSendVolatBeacon();
+                break;
+            case MB_BEACON_SEND_VOLAT:
+                MBi_SendVolatBeacon();
+                return;
+            case MB_BEACON_NOP:
+                break;
         }
     }
 }
 
-int MBi_ReadyBeaconSendStatus(void) {
-    MBGameInfo *sel = mbss.gameInfoListTop;
-    MBGameInfo *p;
-    MBGameInfo *res;
+int MBi_ReadyBeaconSendStatus(void)
+{
+    MBGameInfo* sel = mbss.gameInfoListTop;
+    MBGameInfo* p;
+    MBGameInfo* res;
 
     if (sel == 0)
         return 0;
@@ -247,27 +258,29 @@ int MBi_ReadyBeaconSendStatus(void) {
     return 1;
 }
 
-void MBi_InitSendFixedBeacon(void) {
-    MBGameInfo *p;
+void MBi_InitSendFixedBeacon(void)
+{
+    MBGameInfo* p;
     if (mbss.state != MB_BEACON_INIT_FIXED)
         return;
     p = mbss.nowGameInfop;
     if (p->dataAttr == 0) {
         mbss.fragmentMaxNum = MB_FIXED_FRAGMENTS_WITH_ICON;
-        mbss.srcp = (u8 *)p;
+        mbss.srcp = (u8*)p;
     } else {
         mbss.fragmentMaxNum = MB_FIXED_FRAGMENTS_NO_ICON;
-        mbss.srcp = (u8 *)&p->fixed.parent;
+        mbss.srcp = (u8*)&p->fixed.parent;
     }
     mbss.state = MB_BEACON_SEND_FIXED;
 }
 
-void MBi_SendFixedBeacon(void) {
+void MBi_SendFixedBeacon(void)
+{
     volatile u16 v;
 
     {
-        u8 *p = (u8 *)mbss.nowGameInfop;
-        u8 *cur = mbss.srcp;
+        u8* p = (u8*)mbss.nowGameInfop;
+        u8* cur = mbss.srcp;
         unsigned lim = (unsigned)p + MB_FIXED_SEND_SIZE;
         unsigned nxt = (unsigned)cur + MB_FIXED_FRAGMENT_SIZE;
         if (nxt <= lim) {
@@ -275,8 +288,11 @@ void MBi_SendFixedBeacon(void) {
         } else {
             bsendBuf.data.fixed.size = (u8)(lim - (unsigned)cur);
             v = 0;
-            MI_CpuFill16(bsendBuf.data.fixed.data + bsendBuf.data.fixed.size, v,
-                         MB_FIXED_FRAGMENT_SIZE - bsendBuf.data.fixed.size);
+            MI_CpuFill16(
+                    bsendBuf.data.fixed.data + bsendBuf.data.fixed.size,
+                    v,
+                    MB_FIXED_FRAGMENT_SIZE - bsendBuf.data.fixed.size
+            );
         }
     }
     MI_CpuCopy16(mbss.srcp, bsendBuf.data.fixed.data, bsendBuf.data.fixed.size);
@@ -297,23 +313,32 @@ void MBi_SendFixedBeacon(void) {
     else
         mbss.state = MB_BEACON_INIT_VOLAT;
 
-    WM_SetGameInfo(0, (u16 *)&bsendBuf, MB_BEACON_SIZE, MBi_GetGgidLow(), MBi_GetGgidHigh(), MBi_GetTgid(),
-                   (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
+    WM_SetGameInfo(
+            0,
+            (u16*)&bsendBuf,
+            MB_BEACON_SIZE,
+            MBi_GetGgidLow(),
+            MBi_GetGgidHigh(),
+            MBi_GetTgid(),
+            (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB)
+    );
 }
 
-void MBi_InitSendVolatBeacon(void) {
+void MBi_InitSendVolatBeacon(void)
+{
     mbss.nowGameInfop->volat.broadcastedPlayerFlag = 1;
     mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
     mbss.state = MB_BEACON_SEND_VOLAT;
 }
 
-void MBi_SendVolatBeacon(void) {
-    MBGameInfo *ptr;
+void MBi_SendVolatBeacon(void)
+{
+    MBGameInfo* ptr;
     volatile u16 zero;
     u16 mask;
     int i;
     u32 count;
-    u8 *dst;
+    u8* dst;
     u16 a;
     u16 b;
     u16 c;
@@ -370,6 +395,5 @@ void MBi_SendVolatBeacon(void) {
     a = MBi_GetGgidLow();
     b = MBi_GetGgidHigh();
     c = MBi_GetTgid();
-    WM_SetGameInfo(0, (u16 *)&bsendBuf, MB_BEACON_SIZE, a, b, c,
-                   (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
+    WM_SetGameInfo(0, (u16*)&bsendBuf, MB_BEACON_SIZE, a, b, c, (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
 }

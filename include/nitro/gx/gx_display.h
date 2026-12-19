@@ -40,7 +40,7 @@ void GX_DispOff(void);
 void GX_DispOn(void);
 void GX_SetGraphicsMode(int, int, int);
 void GXS_SetGraphicsMode(int);
-void GXx_SetMasterBrightness_(volatile unsigned short *, int);
+void GXx_SetMasterBrightness_(volatile unsigned short*, int);
 
 #ifdef __cplusplus
 }

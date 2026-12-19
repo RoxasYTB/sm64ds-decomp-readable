@@ -1,7 +1,8 @@
 #include "nitro/gx/gx_saved_state.h"
 #include "nitro/hw/io_registers.h"
 
-void GX_InitGXState(void) {
+void GX_InitGXState(void)
+{
     gGXState.lcdc = 0;
     gGXState.bg = 0;
     gGXState.obj = 0;

@@ -6,7 +6,7 @@ struct DebuggerBlock {
     volatile unsigned short busMirror;
     int flags;
     char pad_18[0x1c - 0x18];
-    char *buf;
+    char* buf;
 };
 
 #endif

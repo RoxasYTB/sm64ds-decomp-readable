@@ -39,9 +39,9 @@ typedef struct {
     WMBssDesc scanBuf;
     unsigned short parentMaxSize;
     unsigned short childMaxSize;
-    char *sendBuf;
-    char *recvBuf;
-    void (*stateCallback)(void *);
+    char* sendBuf;
+    char* recvBuf;
+    void (*stateCallback)(void*);
     unsigned char mpSending;
     unsigned char initialized;
     unsigned char pad_1412[6];
@@ -49,8 +49,8 @@ typedef struct {
     unsigned char pad_1d48[0xd0];
     unsigned short sendBufSize;
     unsigned short recvBufSize;
-    void (*userCallback)(int, void *);
-    struct WMBssDesc *connectBssDesc;
+    void (*userCallback)(int, void*);
+    struct WMBssDesc* connectBssDesc;
     unsigned short mode;
     unsigned short resetting;
     unsigned short mpStarted;

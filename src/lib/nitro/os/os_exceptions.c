@@ -48,7 +48,7 @@ typedef char OSiExContext_size_must_be_0x80[sizeof(OSiExContext) == 0x80 ? 1 : -
 #define HW_EXCP_VECTOR_BUF_FOR_DEBUGGER HW_EXCP_VECTOR_MAIN
 
 u32 OSi_DebuggerHandler;
-void *OSi_UserExceptionHandlerArg;
+void* OSi_UserExceptionHandlerArg;
 OSExceptionHandler OSi_UserExceptionHandler;
 OSiExContext OSi_ExContext;
 
@@ -57,20 +57,22 @@ void OSi_GetAndDisplayContext(void);
 void OSi_SetExContext(void);
 void OSi_DisplayExContext(void);
 
-void OS_InitException(void) {
-    u32 debugger = *(u32 *)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER;
+void OS_InitException(void)
+{
+    u32 debugger = *(u32*)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER;
     if (debugger >= OS_DEBUGGER_HANDLER_MIN && debugger < OS_DEBUGGER_HANDLER_MAX)
         OSi_DebuggerHandler = debugger;
     else
         OSi_DebuggerHandler = 0;
     if (OSi_DebuggerHandler == 0 || (OS_GetConsoleType() & OS_CONSOLE_ISDEBUGGER) == 0) {
-        *(void **)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER = (void *)OSi_ExceptionHandler;
-        *(void **)HW_EXCP_VECTOR_BUF = (void *)OSi_ExceptionHandler;
+        *(void**)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER = (void*)OSi_ExceptionHandler;
+        *(void**)HW_EXCP_VECTOR_BUF = (void*)OSi_ExceptionHandler;
     }
     OSi_UserExceptionHandler = 0;
 }
 
-void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg) {
+void OS_SetUserExceptionHandler(OSExceptionHandler handler, void* arg)
+{
     OSi_UserExceptionHandler = handler;
     OSi_UserExceptionHandlerArg = arg;
 }
@@ -155,7 +157,8 @@ asm void OSi_SetExContext(void) {
     bx lr
 }
 
-void OSi_DisplayExContext(void) {
+void OSi_DisplayExContext(void)
+{
     if (OSi_UserExceptionHandler == 0)
         return;
     asm {

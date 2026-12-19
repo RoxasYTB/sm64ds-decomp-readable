@@ -11,7 +11,8 @@ void initialise_render_state(void);
 
 #include "nitro/gx/gx_3d_util.h"
 
-extern "C" void initialise3_d_graphics(int arg) {
+extern "C" void initialise3_d_graphics(int arg)
+{
     G3X_Init();
     G3X_InitTable();
     G3X_InitMtxStack();
@@ -26,7 +27,8 @@ extern "C" void initialise3_d_graphics(int arg) {
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_W);
 }
 
-void initialise3_d_graphics_and_view(void) {
+void initialise3_d_graphics_and_view(void)
+{
     initialise3_d_graphics(0);
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
@@ -35,14 +37,16 @@ void initialise3_d_graphics_and_view(void) {
     MTX_Inverse43(&g_view_mtx, &g_inv_view_mtx);
 }
 
-void reset_matrix_stacks(void) {
+void reset_matrix_stacks(void)
+{
     G3X_Reset();
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
 }
 
-void copy_to_view_mat(const Matrix4x3 *src) {
+void copy_to_view_mat(const Matrix4x3* src)
+{
     g_view_mtx = *src;
     MTX_Inverse43(&g_view_mtx, &g_inv_view_mtx);
 }

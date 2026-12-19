@@ -2,8 +2,19 @@
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/matrix_stack.h"
 
-void matrix4_x3_from_scale_rotation_translation(Matrix4x3 *out, int sa, int sb, int sc, unsigned short ax, unsigned short ay,
-                   unsigned short az, int tx, int ty, int tz) {
+void matrix4_x3_from_scale_rotation_translation(
+        Matrix4x3* out,
+        int sa,
+        int sb,
+        int sc,
+        unsigned short ax,
+        unsigned short ay,
+        unsigned short az,
+        int tx,
+        int ty,
+        int tz
+)
+{
     int ia = ax >> 4;
     int ib = ay >> 4;
     int ic = az >> 4;

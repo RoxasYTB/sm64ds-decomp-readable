@@ -25,12 +25,13 @@ typedef struct Ov007Pad {
 #ifdef __cplusplus
     void clear();
     void clear_frame_counts();
-    static Ov007Pad *create(void);
-    void Update(u16 *src);
+    static Ov007Pad* create(void);
+    void Update(u16* src);
 #endif
 } Ov007Pad;
 
-static inline int pad_get_input_lock(const Ov007Pad *pad) {
+static inline int pad_get_input_lock(const Ov007Pad* pad)
+{
     return pad->input_lock;
 }
 

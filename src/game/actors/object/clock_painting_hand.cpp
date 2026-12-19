@@ -15,14 +15,17 @@ enum DaObjClockCAssetId {
 
 extern ModelFile g_c2_hari_long_model_file;
 
-extern const s16 s_clock_hand_speeds[2] = {0xfe80, 0xffe0};
+extern const s16 s_clock_hand_speeds[2] = { 0xfe80, 0xffe0 };
 
-extern SharedFilePtr *const s_clock_hand_model_files[2] = {
+extern SharedFilePtr* const s_clock_hand_model_files[2] = {
     &g_c2_hari_long_model_file,
     &g_c2_hari_short_model_file,
 };
 
-enum { ACTOR_CLOCK_SHORT = 0x124, ACTOR_CLOCK_LONG = 0x125 };
+enum {
+    ACTOR_CLOCK_SHORT = 0x124,
+    ACTOR_CLOCK_LONG = 0x125
+};
 
 enum {
     CLOCK_SETTING_SLOW = 0,
@@ -31,11 +34,13 @@ enum {
     CLOCK_SETTING_STOPPED = 3
 };
 
-daObjClock_c *da_obj_clock_c_class_init_clock_long() {
+daObjClock_c* da_obj_clock_c_class_init_clock_long()
+{
     return new daObjClock_c();
 }
 
-daObjClock_c *da_obj_clock_c_class_init_clock_short() {
+daObjClock_c* da_obj_clock_c_class_init_clock_short()
+{
     return new daObjClock_c();
 }
 
@@ -61,7 +66,8 @@ extern "C" SpawnInfo<daObjClock_c> g_profile_clock_short = {
     0x00640000,
 };
 
-int daObjClock_c::init_resources() {
+int daObjClock_c::init_resources()
+{
     int is_long_hand = actorID == ACTOR_CLOCK_LONG;
     if (is_long_hand)
         m_hand_index = 0;
@@ -72,7 +78,8 @@ int daObjClock_c::init_resources() {
     return 1;
 }
 
-int daObjClock_c::Behavior() {
+int daObjClock_c::Behavior()
+{
     if (g_next_sublevel <= 0) {
         m_angle.z += s_clock_hand_speeds[m_hand_index];
     } else if (is_area_showing(m_area_id) && m_hand_index == 0) {
@@ -92,17 +99,20 @@ int daObjClock_c::Behavior() {
     return 1;
 }
 
-int daObjClock_c::Render() {
+int daObjClock_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjClock_c::cleanup_resources() {
+int daObjClock_c::cleanup_resources()
+{
     s_clock_hand_model_files[m_hand_index]->Release();
     return 1;
 }
 
-void daObjClock_c::update_model_transform() {
+void daObjClock_c::update_model_transform()
+{
     matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;

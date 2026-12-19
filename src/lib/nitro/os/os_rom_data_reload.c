@@ -20,13 +20,14 @@ extern void OSi_SendToPxi(u16 data);
 extern void OSi_ReloadRomData(void);
 extern void OSi_DoBoot(void);
 extern vu16 OSi_IsResetOccurred;
-extern void OSReadROMArea(u32 src, void *dst, int len);
+extern void OSReadROMArea(u32 src, void* dst, int len);
 
-void OS_ResetSystem(u32 resetArg) {
+void OS_ResetSystem(u32 resetArg)
+{
     if (MB_IsMultiBootChild())
         OS_Terminate();
 
-    *(u32 *)HW_RESET_PARAMETER_BUF = resetArg;
+    *(u32*)HW_RESET_PARAMETER_BUF = resetArg;
     OSi_SendToPxi(OS_PXI_RESET_REQUEST);
 
     while (OSi_IsResetOccurred == 0)
@@ -37,11 +38,12 @@ void OS_ResetSystem(u32 resetArg) {
     OSi_DoBoot();
 }
 
-void OSi_ReloadRomData(void) {
+void OSi_ReloadRomData(void)
+{
     u32 p = (u32)HW_ROM_HEADER_BUF;
-    u32 src_arm9 = *(u32 *)(p + ROMHDR_ARM9_ROM_OFFSET);
-    u32 dst_arm9 = *(u32 *)(p + ROMHDR_ARM9_RAM_ADDR);
-    u32 len_arm9 = *(u32 *)(p + ROMHDR_ARM9_SIZE);
+    u32 src_arm9 = *(u32*)(p + ROMHDR_ARM9_ROM_OFFSET);
+    u32 dst_arm9 = *(u32*)(p + ROMHDR_ARM9_RAM_ADDR);
+    u32 len_arm9 = *(u32*)(p + ROMHDR_ARM9_SIZE);
 
     OS_TryLockCard((u16)OS_GetLockID());
     DC_FlushAll();
@@ -53,13 +55,13 @@ void OSi_ReloadRomData(void) {
         len_arm9 -= diff;
     }
 
-    OSReadROMArea(src_arm9, (void *)dst_arm9, (int)len_arm9);
+    OSReadROMArea(src_arm9, (void*)dst_arm9, (int)len_arm9);
 
     {
-        u32 src_arm7 = *(u32 *)(p + ROMHDR_ARM7_ROM_OFFSET);
-        u32 dst_arm7 = *(u32 *)(p + ROMHDR_ARM7_RAM_ADDR);
-        u32 len_arm7 = *(u32 *)(p + ROMHDR_ARM7_SIZE);
+        u32 src_arm7 = *(u32*)(p + ROMHDR_ARM7_ROM_OFFSET);
+        u32 dst_arm7 = *(u32*)(p + ROMHDR_ARM7_RAM_ADDR);
+        u32 len_arm7 = *(u32*)(p + ROMHDR_ARM7_SIZE);
 
-        OSReadROMArea(src_arm7, (void *)dst_arm7, (int)len_arm7);
+        OSReadROMArea(src_arm7, (void*)dst_arm7, (int)len_arm7);
     }
 }

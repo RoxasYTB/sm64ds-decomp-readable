@@ -27,11 +27,20 @@ enum {
     ACTOR_PLAYER = 191
 };
 
-enum { MFLAG_YOSHI_MOUTH_A = 0x20000, MFLAG_YOSHI_MOUTH_B = 0x40000 };
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
 
-enum { VARIANT_DROPS_ITEM = 0, VARIANT_KEEPS_HEADING = 3, VARIANT_COIN_DROP = 4 };
+enum {
+    VARIANT_DROPS_ITEM = 0,
+    VARIANT_KEEPS_HEADING = 3,
+    VARIANT_COIN_DROP = 4
+};
 
-enum { HIT_MEGA_CHARACTER = 0x10 };
+enum {
+    HIT_MEGA_CHARACTER = 0x10
+};
 
 #define FPKN_DROP_ROLLS 10
 #define FPKN_DROP_THRESHOLD 4
@@ -47,17 +56,20 @@ enum { HIT_MEGA_CHARACTER = 0x10 };
 #define FPKN_TURN_STEP 0x200
 #define FPKN_VARIANT_MASK 7
 
-const s32 s_trail_particle_by_variant[5] = {0xa0, 0x105, 0x7f, 0xa0, 0xaf};
-const s32 s_trail_height_by_variant[5] = {0x78000, 0x46000, 0x82000, 0x78000, 0x6e000};
-const s32 s_spark_particle_by_variant[5] = {0xa1, 0x106, 0x80, 0xa1, 0xb0};
+const s32 s_trail_particle_by_variant[5] = { 0xa0, 0x105, 0x7f, 0xa0, 0xaf };
+const s32 s_trail_height_by_variant[5] = { 0x78000, 0x46000, 0x82000, 0x78000, 0x6e000 };
+const s32 s_spark_particle_by_variant[5] = { 0xa1, 0x106, 0x80, 0xa1, 0xb0 };
 
-void play_bank3_sound_at_position(unsigned int, const Vector3 *);
+void play_bank3_sound_at_position(unsigned int, const Vector3*);
 
-daFPknBall_c::~daFPknBall_c() {}
+daFPknBall_c::~daFPknBall_c()
+{ }
 
-void daFPknBall_c::try_drop_coin() {
-    dActor_c *coin;
-    if (((unsigned int)random_int_internal(&g_actor_rng.value) >> 0x10) % FPKN_DROP_ROLLS >= FPKN_DROP_THRESHOLD)
+void daFPknBall_c::try_drop_coin()
+{
+    dActor_c* coin;
+    if (((unsigned int)random_int_internal(&g_actor_rng.value) >> 0x10) % FPKN_DROP_ROLLS
+        >= FPKN_DROP_THRESHOLD)
         return;
     coin = dActor_c::spawn(ACTOR_COIN, 0, m_pos, 0, m_area_id, -1);
     if (coin != 0) {
@@ -67,18 +79,19 @@ void daFPknBall_c::try_drop_coin() {
     }
 }
 
-void daFPknBall_c::try_drop_item() {
+void daFPknBall_c::try_drop_item()
+{
     u8 roll = (((u32)random_int_internal(&g_actor_rng.value) >> 0x10) % FPKN_DROP_ROLLS);
     if (roll >= FPKN_DROP_THRESHOLD) {
         if (closest_with_actor_id(ACTOR_FPAKUN_BALL) != 0)
             return;
     }
     {
-        daPly_c *player = closest_player();
-        daKpa_c *koopa;
-        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI &&
-            (koopa = (daKpa_c *)dActor_c::find_with_actor_id(ACTOR_KOOPA, 0)) != 0 &&
-            koopa->m_cap_actor_alive == 0) {
+        daPly_c* player = closest_player();
+        daKpa_c* koopa;
+        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI
+            && (koopa = (daKpa_c*)dActor_c::find_with_actor_id(ACTOR_KOOPA, 0)) != 0
+            && koopa->m_cap_actor_alive == 0) {
             int c;
             int idx;
             int unlocked = 0;
@@ -90,8 +103,10 @@ void daFPknBall_c::try_drop_item() {
             do {
                 idx = ((u32)random_int_internal(&g_actor_rng.value) >> 0x10) % FPKN_NUM_CAP_CHARS;
             } while ((unlocked & (1 << idx)) == 0);
-            if (dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, (idx << 8) | FPKN_CAP_SPAWN_KIND, m_pos, &m_angle, m_area_id,
-                                -1) != 0) {
+            if (dActor_c::spawn(
+                        ACTOR_OBJ_MARIO_CAP, (idx << 8) | FPKN_CAP_SPAWN_KIND, m_pos, &m_angle, m_area_id, -1
+                )
+                != 0) {
                 koopa->m_cap_actor_alive = 1;
                 return;
             }
@@ -100,7 +115,7 @@ void daFPknBall_c::try_drop_item() {
     if (roll >= FPKN_DROP_THRESHOLD)
         return;
     {
-        dActor_c *coin = dActor_c::spawn(ACTOR_COIN, 0, m_pos, 0, m_area_id, -1);
+        dActor_c* coin = dActor_c::spawn(ACTOR_COIN, 0, m_pos, 0, m_area_id, -1);
         if (coin != 0) {
             coin->m_speed.x = 0;
             coin->m_speed.y = 0;
@@ -109,7 +124,8 @@ void daFPknBall_c::try_drop_item() {
     }
 }
 
-void daFPknBall_c::update_visuals() {
+void daFPknBall_c::update_visuals()
+{
     Vector3 pos;
     Vector3 shadow_pos;
 
@@ -118,11 +134,13 @@ void daFPknBall_c::update_visuals() {
         pos.x *= -1;
     pos.y += s_trail_height_by_variant[m_variant];
 
-    m_trail_effect = Particle::System::new_clean_particle(m_trail_effect, s_trail_particle_by_variant[m_variant],
-                                                      pos.x, pos.y, pos.z, 0);
+    m_trail_effect = Particle::System::new_clean_particle(
+            m_trail_effect, s_trail_particle_by_variant[m_variant], pos.x, pos.y, pos.z, 0
+    );
 
-    m_spark_effect = (void *)Particle::System::New((u32)m_spark_effect, s_spark_particle_by_variant[m_variant],
-                                                 pos.x, pos.y, pos.z, 0, 0);
+    m_spark_effect = (void*)Particle::System::New(
+            (u32)m_spark_effect, s_spark_particle_by_variant[m_variant], pos.x, pos.y, pos.z, 0, 0
+    );
 
     pos = m_pos;
     if (m_mirrored != 0)
@@ -133,17 +151,19 @@ void daFPknBall_c::update_visuals() {
     drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(40), FX32_CONST(100), FPKN_SHADOW_ALPHA);
 }
 
-int daFPknBall_c::Render() {
+int daFPknBall_c::Render()
+{
     return 1;
 }
 
-int daFPknBall_c::Behavior() {
+int daFPknBall_c::Behavior()
+{
     Vector3 dust_pos1;
     Vector3 spark_pos;
     Vector3 dust_pos2, dust_pos3, dust_arg1, dust_arg2, dust_arg3;
     int flags;
     int clsn_result;
-    void *hit_actor;
+    void* hit_actor;
     int flat_speed;
     int hit_by_id;
 
@@ -190,7 +210,7 @@ int daFPknBall_c::Behavior() {
             if (hit_actor != 0) {
                 if (md_cc_ac_c.hit_flags & HIT_MEGA_CHARACTER) {
                     m_flags &= ~FPKN_BALL_CLEAR_FLAGS;
-                    m_prev_angle.y = vec3_horz_angle(&((dActor_c *)hit_actor)->m_pos, &m_pos);
+                    m_prev_angle.y = vec3_horz_angle(&((dActor_c*)hit_actor)->m_pos, &m_pos);
                     m_horz_speed = FX32_CONST(10);
                     m_speed.y = FX32_CONST(40);
                     m_death_timer = FPKN_DEATH_FRAMES;
@@ -203,19 +223,17 @@ int daFPknBall_c::Behavior() {
                     Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
                     spark_pos = m_pos;
                     spark_pos.y += on_aimed_at_with_egg();
-                    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, spark_pos.x, spark_pos.y,
-                                                spark_pos.z);
-                    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, spark_pos.x, spark_pos.y,
-                                                spark_pos.z);
+                    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, spark_pos.x, spark_pos.y, spark_pos.z);
+                    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, spark_pos.x, spark_pos.y, spark_pos.z);
                     update_visuals();
                     md_cc_ac_c.clear();
                     return 1;
                 }
                 {
-                    int hitPlayer = ((daPly_c *)hit_actor)->actorID == ACTOR_PLAYER;
-                    if (hitPlayer && ((daPly_c *)hit_actor)->m_is_metal == 0 &&
-                        ((daPly_c *)hit_actor)->m_is_vanish == 0) {
-                        ((daPly_c *)hit_actor)->burn();
+                    int hitPlayer = ((daPly_c*)hit_actor)->actorID == ACTOR_PLAYER;
+                    if (hitPlayer && ((daPly_c*)hit_actor)->m_is_metal == 0
+                        && ((daPly_c*)hit_actor)->m_is_vanish == 0) {
+                        ((daPly_c*)hit_actor)->burn();
                         {
                             dust_pos2 = m_pos;
                             if (m_mirrored != 0)
@@ -252,8 +270,8 @@ int daFPknBall_c::Behavior() {
     md_cc_ac_c.Update();
     m_distance_flown += m_horz_speed;
 
-    if (m_distance_flown > m_max_distance || m_with_mesh_clsn.is_on_wall() != 0 ||
-        m_with_mesh_clsn.touches_water() != 0) {
+    if (m_distance_flown > m_max_distance || m_with_mesh_clsn.is_on_wall() != 0
+        || m_with_mesh_clsn.touches_water() != 0) {
         u8 variant = m_variant;
         if (variant == VARIANT_DROPS_ITEM) {
             try_drop_item();
@@ -278,7 +296,8 @@ int daFPknBall_c::Behavior() {
     return 1;
 }
 
-int daFPknBall_c::init_resources() {
+int daFPknBall_c::init_resources()
+{
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
     md_cc_ac_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
@@ -300,24 +319,19 @@ int daFPknBall_c::init_resources() {
     return 1;
 }
 
-s32 daFPknBall_c::on_yoshi_try_eat() {
+s32 daFPknBall_c::on_yoshi_try_eat()
+{
     unsigned char b = m_variant;
     if (b != VARIANT_DROPS_ITEM && b != VARIANT_COIN_DROP)
         return YOSHI_EAT_FIRE;
     return YOSHI_EAT_NONE;
 }
 
-daFPknBall_c *da_f_pkn_ball_c_class_init() {
+daFPknBall_c* da_f_pkn_ball_c_class_init()
+{
     return new daFPknBall_c();
 }
 
 extern "C" SpawnInfo<daFPknBall_c> g_profile_fpakun_ball = {
-    da_f_pkn_ball_c_class_init,
-    0x00fe,
-    0x0070,
-    0x00000002,
-    0x00050000,
-    0x00050000,
-    0x01000000,
-    0x00500000,
+    da_f_pkn_ball_c_class_init, 0x00fe, 0x0070, 0x00000002, 0x00050000, 0x00050000, 0x01000000, 0x00500000,
 };

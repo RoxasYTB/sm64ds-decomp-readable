@@ -201,77 +201,97 @@ extern "C" {
 extern int s_mg_main_banner_y;
 void set_bg1_offset(int a, int b);
 int get_game_language(void);
-unsigned int load_compressed_file_at(int fileID, void *target);
+unsigned int load_compressed_file_at(int fileID, void* target);
 extern unsigned char g_main_screen_layers;
 extern void mg_submit_score(int self);
 extern int s_slot3_reel_step_by_stopped_count[];
-void oam_render10_d_s_mg_slots(int b, void *attr, int a2, int a3, int a4, int a5, int a6, int a7,
-                              int a8, int a9);
-void hud_render_sprite(OamAttr *a0, int a1, int a2, int a3, int a4);
-extern OamAttr **s_slot_lang_sprites[];
+void oam_render10_d_s_mg_slots(
+        int b, void* attr, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9
+);
+void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern OamAttr** s_slot_lang_sprites[];
 extern slot_state s_slot3_state_table[];
-extern void *load_file(int handle);
+extern void* load_file(int handle);
 
 extern u8 g_sub_screen_layers;
 extern int g_frame_step;
-extern void render_oam_main_screen(OamAttr *, int, int, int, int);
+extern void render_oam_main_screen(OamAttr*, int, int, int, int);
 extern OamAttr s_slots_slot_blink_sprites[];
 extern void mg_lose_credits(int c);
-void mg_render_sub_sprite_mtx(OamAttr *a, int b, int c, Matrix2x2 *m);
+void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, Matrix2x2* m);
 void mg_gain_credits(int x);
 extern int mg_get_saved_record0(void);
 extern int s_slot1_reel_pos[][2];
-extern OamAttr *s_slot1_sprites[];
-unsigned char s_slot1_payouts[8] = {15, 10, 10, 5, 5, 20, 0, 0};
+extern OamAttr* s_slot1_sprites[];
+unsigned char s_slot1_payouts[8] = { 15, 10, 10, 5, 5, 20, 0, 0 };
 extern void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx);
-extern void mg_render_sub_sprite_pal_mtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+extern void mg_render_sub_sprite_pal_mtx(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
 extern void mg_save_record_pair(int a, int b);
-extern void mg_play_jingle(void *c);
+extern void mg_play_jingle(void* c);
 extern int s_slot_reel_scroll_speeds[];
 extern s16 s_slot_match_blink_x[][2];
 extern s16 s_slot_match_blink_y[][2];
 
-extern int mg_render_sub_sprite_scaled(void *a0, int a1, int a2, int a3, int a4, int a5,
-                                    unsigned short a6);
+extern int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
 }
 extern int sound_play_if_not_active(int, int, int, short);
 
-OamAttr s_slot1_symbol_icon0 = {0x00f8, 0x41f8, 0x009e, 0xffff};
-OamAttr s_slot1_symbol_icon1 = {0x00f8, 0x41f8, 0x005e, 0xffff};
-OamAttr s_slot1_symbol_icon2 = {0x00f8, 0x41f8, 0x00de, 0xffff};
-OamAttr s_slot1_symbol_icon3 = {0x00f8, 0x41f8, 0x001e, 0xffff};
-OamAttr s_slot1_symbol_icon4 = {0x00f8, 0x41f8, 0x00dc, 0xffff};
-OamAttr s_slot1_symbol_icon5 = {0x00f8, 0x41f8, 0x00da, 0xffff};
-OamAttr s_slot1_game_over_reel_sprite = {0x40f0, 0xc1e0, 0x012c, 0xffff};
+OamAttr s_slot1_symbol_icon0 = { 0x00f8, 0x41f8, 0x009e, 0xffff };
+OamAttr s_slot1_symbol_icon1 = { 0x00f8, 0x41f8, 0x005e, 0xffff };
+OamAttr s_slot1_symbol_icon2 = { 0x00f8, 0x41f8, 0x00de, 0xffff };
+OamAttr s_slot1_symbol_icon3 = { 0x00f8, 0x41f8, 0x001e, 0xffff };
+OamAttr s_slot1_symbol_icon4 = { 0x00f8, 0x41f8, 0x00dc, 0xffff };
+OamAttr s_slot1_symbol_icon5 = { 0x00f8, 0x41f8, 0x00da, 0xffff };
+OamAttr s_slot1_game_over_reel_sprite = { 0x40f0, 0xc1e0, 0x012c, 0xffff };
 
-OamAttr s_slot_bet_icon_sprite = {0x40f7, 0x81f0, 0x00d6, 0xffff};
-OamAttr s_slot_bet_icon_lit_sprite = {0x40f8, 0x81f0, 0x10d6, 0xffff};
-OamAttr *s_slot_bet_icon_sprites[2] = {&s_slot_bet_icon_sprite, &s_slot_bet_icon_lit_sprite};
+OamAttr s_slot_bet_icon_sprite = { 0x40f7, 0x81f0, 0x00d6, 0xffff };
+OamAttr s_slot_bet_icon_lit_sprite = { 0x40f8, 0x81f0, 0x10d6, 0xffff };
+OamAttr* s_slot_bet_icon_sprites[2] = { &s_slot_bet_icon_sprite, &s_slot_bet_icon_lit_sprite };
 
-s16 s_slot_wild_blink_pos[2][2] = {{0xd8, 0xa0}, {0xd8, 0x88}};
+s16 s_slot_wild_blink_pos[2][2] = { { 0xd8, 0xa0 }, { 0xd8, 0x88 } };
 
-dScMgSlot1_c::~dScMgSlot1_c() {}
+dScMgSlot1_c::~dScMgSlot1_c()
+{ }
 
-dScMgSlot3_c::~dScMgSlot3_c() {}
+dScMgSlot3_c::~dScMgSlot3_c()
+{ }
 
-void dScMgSlot3_c::restore_screen_from_menu() {
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                     GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
+void dScMgSlot3_c::restore_screen_from_menu()
+{
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x8800,
+            GX_BG_CHARBASE_0x18000,
+            GX_BG_EXTPLTT_01
+    );
     dScMgBase_c::restore_screen_from_menu();
 }
 
-void dScMgSlot3_c::save_screen_for_menu() {
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                     GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+void dScMgSlot3_c::save_screen_for_menu()
+{
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x8000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
     dScMgBase_c::save_screen_for_menu();
 }
 
-void dScMgSlot3_c::init_main_screen_bg() {
+void dScMgSlot3_c::init_main_screen_bg()
+{
     int idx;
 
     G2_SetBG1Priority(0);
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                     GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x8000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
     G2_BG1Mosaic(0);
 
     set_bg1_offset(0, 0);
@@ -282,11 +302,17 @@ void dScMgSlot3_c::init_main_screen_bg() {
     load_compressed_file_at(s_slot_pause_bg_ncg_by_language[idx], G2_GetBG1CharPtr());
     load_compressed_file_at(ASSET_D_2D_MG_BG_PAUSE_NSC_BIN, G2_GetBG1ScrPtr());
 
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                     GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x8800,
+            GX_BG_CHARBASE_0x18000,
+            GX_BG_EXTPLTT_01
+    );
 }
 
-void dScMgSlot3_c::reel_digits(int reel_index) {
+void dScMgSlot3_c::reel_digits(int reel_index)
+{
     int symbol_index = (m_reel_pos[reel_index] >> 12) / SLOT3_SYMBOL_SIZE;
     int column;
     for (column = 0; column < SLOT_REEL_COUNT; column++) {
@@ -295,9 +321,11 @@ void dScMgSlot3_c::reel_digits(int reel_index) {
     }
 }
 
-void dScMgSlot3_c::state_done() {}
+void dScMgSlot3_c::state_done()
+{ }
 
-void dScMgSlot3_c::state_game_over() {
+void dScMgSlot3_c::state_game_over()
+{
     if (dec_if_above0_byte(&m_state_timer) == 0) {
         m_state = SLOT3_DONE;
         mg_set_shared_state(MG_STATE_GAME_OVER);
@@ -310,9 +338,11 @@ void dScMgSlot3_c::state_game_over() {
     m_reel_win_pos[2] += FX32_CONST(16);
 }
 
-void dScMgSlot3_c::state_wait() {}
+void dScMgSlot3_c::state_wait()
+{ }
 
-void dScMgSlot3_c::state_payout() {
+void dScMgSlot3_c::state_payout()
+{
     if (dec_if_above0_byte(&m_state_timer) == 0) {
         if (m_state == SLOT3_PAYOUT_WIN) {
             if (m_hud_score < MG_COUNTER_MAX)
@@ -355,31 +385,32 @@ void dScMgSlot3_c::state_payout() {
     Sound::play_bank2_2_d(NCS_SE_MGM_COIN_LOST);
 }
 
-void dScMgSlot3_c::state_judge() {
+void dScMgSlot3_c::state_judge()
+{
     unsigned char column_symbols[3];
     int column;
     int payout;
     int score;
-    char *self;
+    char* self;
 
     if (dec_if_above0_byte(&m_state_timer) != 0)
         return;
 
-    self = (char *)this;
+    self = (char*)this;
     for (column = 0; column < SLOT_REEL_COUNT; column++) {
         int reel_index;
-        column_symbols[column] = ((dScMgSlot3_c *)self)->m_result_symbols[0][column];
+        column_symbols[column] = ((dScMgSlot3_c*)self)->m_result_symbols[0][column];
         reel_index = 1;
         do {
-            int symbol_index = (column + (((dScMgSlot3_c *)self)->m_reel_pos[reel_index] >> 12) / SLOT3_SYMBOL_SIZE) %
-                              ((dScMgSlot3_c *)self)->m_strip_length;
-            if (column_symbols[column] !=
-                ((dScMgSlot3_c *)self)->m_reel_strip[reel_index][symbol_index]) {
+            int symbol_index
+                    = (column + (((dScMgSlot3_c*)self)->m_reel_pos[reel_index] >> 12) / SLOT3_SYMBOL_SIZE)
+                    % ((dScMgSlot3_c*)self)->m_strip_length;
+            if (column_symbols[column] != ((dScMgSlot3_c*)self)->m_reel_strip[reel_index][symbol_index]) {
                 column_symbols[column] = SLOT_SYMBOL_WILD;
                 break;
             }
         } while (++reel_index < SLOT_REEL_COUNT);
-        self = (char *)((unsigned)self | (column - column));
+        self = (char*)((unsigned)self | (column - column));
     }
 
     m_win_column = -1;
@@ -417,7 +448,8 @@ void dScMgSlot3_c::state_judge() {
     m_prompt_enabled = 0;
 }
 
-void dScMgSlot3_c::state_spin() {
+void dScMgSlot3_c::state_spin()
+{
     u8 player_slot;
     int touch_pressed;
     int reel_index;
@@ -447,11 +479,13 @@ void dScMgSlot3_c::state_spin() {
             int new_symbol;
             old_symbol = (m_reel_pos[reel_index] >> 12) / SLOT3_SYMBOL_SIZE;
             if (m_reel_reverse[reel_index] == 1) {
-                m_reel_pos[reel_index] -= s_slot3_reel_step_by_stopped_count[m_stopped_reel_count * SLOT_REEL_COUNT + reel_index];
+                m_reel_pos[reel_index] -= s_slot3_reel_step_by_stopped_count
+                        [m_stopped_reel_count * SLOT_REEL_COUNT + reel_index];
                 if (m_reel_pos[reel_index] < 0)
                     m_reel_pos[reel_index] += m_reel_period;
             } else {
-                m_reel_pos[reel_index] += s_slot3_reel_step_by_stopped_count[m_stopped_reel_count * SLOT_REEL_COUNT + reel_index];
+                m_reel_pos[reel_index] += s_slot3_reel_step_by_stopped_count
+                        [m_stopped_reel_count * SLOT_REEL_COUNT + reel_index];
                 if (m_reel_pos[reel_index] >= m_reel_period)
                     m_reel_pos[reel_index] -= m_reel_period;
             }
@@ -471,7 +505,8 @@ void dScMgSlot3_c::state_spin() {
             }
         }
     }
-    m_spin_sound_handle = sound_play_if_not_active(m_spin_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_MSLOT_DRUM, 0);
+    m_spin_sound_handle
+            = sound_play_if_not_active(m_spin_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_MSLOT_DRUM, 0);
     if (m_stopped_reel_count >= (unsigned)SLOT_REEL_COUNT) {
         m_state_timer = SLOT_HALF_SECOND;
         m_state = SLOT3_JUDGE;
@@ -483,7 +518,8 @@ void mg_show_banner(int c, int a1, int a2, int a3, int arg5, short arg6);
 void free_gfx_slots_by_id(int arg);
 }
 
-void dScMgSlot3_c::StateIntro() {
+void dScMgSlot3_c::StateIntro()
+{
     if (m_reel_draw_y == SLOT3_SYMBOL_SIZE) {
         m_mascot.LookAt(0);
         mg_show_banner(MG_BANNER_LEVEL, SLOT3_BANNER_X, SLOT3_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
@@ -512,7 +548,8 @@ void dScMgSlot3_c::StateIntro() {
     m_state++;
 }
 
-void dScMgSlot3_c::start_round(int mode) {
+void dScMgSlot3_c::start_round(int mode)
+{
     if (mode == MG_STATE_RETRY_PROMPT || mode == MG_STATE_GAME_OVER) {
         m_credits = SLOT3_START_CREDITS;
         m_credits_shown = m_credits;
@@ -614,8 +651,9 @@ void dScMgSlot3_c::start_round(int mode) {
 
 #pragma opt_strength_reduction off
 
-s32 dScMgSlot3_c::Render() {
-    char *c = (char *)this;
+s32 dScMgSlot3_c::Render()
+{
+    char* c = (char*)this;
     int i;
 
     camera_init_slots_view(&m_camera);
@@ -623,49 +661,88 @@ s32 dScMgSlot3_c::Render() {
 
     if (m_reel_draw_y > 0) {
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            OAM::Render(0, s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i], SLOT3_REEL_CENTRE_X, m_reel_draw_y + SLOT3_WIN_REEL_DY, -1, SLOT_SPRITE_PRIORITY,
-                        FX32_CONST(1), FX32_CONST(1), 0, 1);
+            OAM::Render(
+                    0,
+                    s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i],
+                    SLOT3_REEL_CENTRE_X,
+                    m_reel_draw_y + SLOT3_WIN_REEL_DY,
+                    -1,
+                    SLOT_SPRITE_PRIORITY,
+                    FX32_CONST(1),
+                    FX32_CONST(1),
+                    0,
+                    1
+            );
         }
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            OAM::Render(0, s_slot3_face_sprites[m_next_win_symbol * SLOT3_FACE_PARTS + i], SLOT3_REEL_CENTRE_X, m_reel_draw_y + SLOT3_REEL_ROW_Y, -1, SLOT_SPRITE_PRIORITY,
-                        FX32_CONST(1), FX32_CONST(1), 0, 1);
+            OAM::Render(
+                    0,
+                    s_slot3_face_sprites[m_next_win_symbol * SLOT3_FACE_PARTS + i],
+                    SLOT3_REEL_CENTRE_X,
+                    m_reel_draw_y + SLOT3_REEL_ROW_Y,
+                    -1,
+                    SLOT_SPRITE_PRIORITY,
+                    FX32_CONST(1),
+                    FX32_CONST(1),
+                    0,
+                    1
+            );
         }
     } else {
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            OAM::Render(0, s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i], SLOT3_REEL_CENTRE_X, SLOT3_REEL_ROW_Y, -1, SLOT_SPRITE_PRIORITY, FX32_CONST(1), FX32_CONST(1), 0,
-                        1);
+            OAM::Render(
+                    0,
+                    s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i],
+                    SLOT3_REEL_CENTRE_X,
+                    SLOT3_REEL_ROW_Y,
+                    -1,
+                    SLOT_SPRITE_PRIORITY,
+                    FX32_CONST(1),
+                    FX32_CONST(1),
+                    0,
+                    1
+            );
         }
     }
 
     if (m_state != SLOT3_DONE) {
         if (m_state == SLOT3_GAME_OVER) {
             int i2, j2;
-            char *p = c;
+            char* p = c;
             for (i2 = 0; i2 < SLOT_REEL_COUNT; i2++) {
                 int y;
                 for (j2 = 0, y = SLOT3_FIRST_SYMBOL_X; j2 < SLOT_REEL_COUNT; j2++) {
                     hud_render_sprite(
-                        s_slot3_face_sprites[((dScMgSlot3_c *)(p + j2))->m_result_symbols[0][0] * SLOT3_FACE_PARTS +
-                                          i2],
-                        y - (*(int *)((int)c + i2 * 4 + SLOT3_OFF(m_reel_win_pos)) >> 12), SLOT3_REEL_ROW_Y, -1,
-                        -1);
+                            s_slot3_face_sprites
+                                    [((dScMgSlot3_c*)(p + j2))->m_result_symbols[0][0] * SLOT3_FACE_PARTS
+                                     + i2],
+                            y - (*(int*)((int)c + i2 * 4 + SLOT3_OFF(m_reel_win_pos)) >> 12),
+                            SLOT3_REEL_ROW_Y,
+                            -1,
+                            -1
+                    );
                     y += SLOT3_SYMBOL_SIZE;
                 }
                 p += SLOT_REEL_COUNT;
             }
         } else {
-            char *p = c;
+            char* p = c;
             int row, rem;
             int i2, j2;
             for (i2 = 0; i2 < SLOT_REEL_COUNT; i2++) {
-                int a = *(int *)(((int)c + i2 * 4 + SLOT3_OFF(m_reel_pos))) >> 12;
+                int a = *(int*)(((int)c + i2 * 4 + SLOT3_OFF(m_reel_pos))) >> 12;
                 int y;
                 row = a / SLOT3_SYMBOL_SIZE;
                 rem = a % SLOT3_SYMBOL_SIZE;
                 for (j2 = 0, y = SLOT3_FIRST_SYMBOL_X; j2 < SLOT3_SYMBOLS_DRAWN; j2++) {
                     hud_render_sprite(
-                        s_slot3_face_sprites[((dScMgSlot3_c *)(p + row))->m_reel_strip[0][0] * SLOT3_FACE_PARTS + i2],
-                        y - rem, SLOT3_REEL_ROW_Y, -1, -1);
+                            s_slot3_face_sprites
+                                    [((dScMgSlot3_c*)(p + row))->m_reel_strip[0][0] * SLOT3_FACE_PARTS + i2],
+                            y - rem,
+                            SLOT3_REEL_ROW_Y,
+                            -1,
+                            -1
+                    );
                     row = (row + 1) % m_strip_length;
                     y += SLOT3_SYMBOL_SIZE;
                 }
@@ -678,16 +755,16 @@ s32 dScMgSlot3_c::Render() {
         int slot = SLOT_REEL_COUNT;
         int ok = 1;
         int i3, j3;
-        char *p = c;
+        char* p = c;
         for (i3 = 0; i3 < SLOT_REEL_COUNT; i3++) {
             if (m_reel_stopped[i3] != 0) {
                 if (slot < SLOT_REEL_COUNT) {
-                    if (m_win_symbol != ((dScMgSlot3_c *)(p + slot))->m_result_symbols[0][0])
+                    if (m_win_symbol != ((dScMgSlot3_c*)(p + slot))->m_result_symbols[0][0])
                         ok = 0;
                 } else {
                     u8 t = m_win_symbol;
                     for (j3 = 0; j3 < SLOT_REEL_COUNT; j3++) {
-                        if (t == ((dScMgSlot3_c *)(p + j3))->m_result_symbols[0][0]) {
+                        if (t == ((dScMgSlot3_c*)(p + j3))->m_result_symbols[0][0]) {
                             slot = j3;
                             break;
                         }
@@ -706,7 +783,13 @@ s32 dScMgSlot3_c::Render() {
             int y = SLOT3_MATCH_MARKER_Y;
             for (i4 = 0; i4 < SLOT_REEL_COUNT; i4++) {
                 if (m_reel_stopped[i4] != 0) {
-                    hud_render_sprite(&s_slot3_match_marker_sprite, slot * SLOT3_SYMBOL_SIZE + SLOT3_FIRST_SYMBOL_X, y, -1, -1);
+                    hud_render_sprite(
+                            &s_slot3_match_marker_sprite,
+                            slot * SLOT3_SYMBOL_SIZE + SLOT3_FIRST_SYMBOL_X,
+                            y,
+                            -1,
+                            -1
+                    );
                     count++;
                 }
                 y += SLOT3_MATCH_MARKER_DY;
@@ -721,30 +804,71 @@ s32 dScMgSlot3_c::Render() {
     draw_score_tally(SLOT_TALLY_X, SLOT_TALLY_Y, 1);
 
     if (m_state == SLOT3_PAYOUT_WIN && m_win_column >= 0) {
-        mg_render_sub_sprite_mtx(s_slot_lang_sprites[get_game_language()][SLOT_LANG_SPRITE_BET], m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_ICON_DX,
-                              SLOT3_WIN_PANEL_Y, 0);
-        mg_render_sub_sprite_mtx(s_slot_lang_sprites[get_game_language()][SLOT3_LANG_SPRITE_WIN_LABEL], m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_LABEL_DX,
-                              SLOT3_WIN_PANEL_Y, 0);
+        mg_render_sub_sprite_mtx(
+                s_slot_lang_sprites[get_game_language()][SLOT_LANG_SPRITE_BET],
+                m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_ICON_DX,
+                SLOT3_WIN_PANEL_Y,
+                0
+        );
+        mg_render_sub_sprite_mtx(
+                s_slot_lang_sprites[get_game_language()][SLOT3_LANG_SPRITE_WIN_LABEL],
+                m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_LABEL_DX,
+                SLOT3_WIN_PANEL_Y,
+                0
+        );
         if (m_win_column == 1) {
-            mg_draw_big_number(m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_NUMBER_DX, SLOT3_WIN_PANEL_Y, SLOT3_PAYOUT_CENTRE, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_20);
+            mg_draw_big_number(
+                    m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_NUMBER_DX,
+                    SLOT3_WIN_PANEL_Y,
+                    SLOT3_PAYOUT_CENTRE,
+                    0,
+                    0,
+                    MG_BIGNUM_CENTRE,
+                    MG_BIGNUM_SET_20
+            );
         } else {
-            mg_draw_big_number(m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_NUMBER_DX, SLOT3_WIN_PANEL_Y, SLOT3_PAYOUT_SIDE, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_20);
+            mg_draw_big_number(
+                    m_win_column * SLOT3_SYMBOL_SIZE + SLOT3_WIN_NUMBER_DX,
+                    SLOT3_WIN_PANEL_Y,
+                    SLOT3_PAYOUT_SIDE,
+                    0,
+                    0,
+                    MG_BIGNUM_CENTRE,
+                    MG_BIGNUM_SET_20
+            );
         }
     } else if (m_state == SLOT3_PAYOUT_NONE && m_win_column < 0) {
-        mg_render_sub_sprite_mtx(s_slot_lang_sprites[get_game_language()][SLOT_LANG_SPRITE_BET], SLOT3_LOSS_ICON_X, SLOT3_WIN_PANEL_Y, 0);
-        mg_render_sub_sprite_mtx(s_slot_lang_sprites[get_game_language()][SLOT3_LANG_SPRITE_LOSE_LABEL], SLOT3_LOSS_LABEL_X, SLOT3_WIN_PANEL_Y, 0);
-        mg_draw_big_number(SLOT3_LOSS_NUMBER_X, SLOT3_WIN_PANEL_Y, 3, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_40);
+        mg_render_sub_sprite_mtx(
+                s_slot_lang_sprites[get_game_language()][SLOT_LANG_SPRITE_BET],
+                SLOT3_LOSS_ICON_X,
+                SLOT3_WIN_PANEL_Y,
+                0
+        );
+        mg_render_sub_sprite_mtx(
+                s_slot_lang_sprites[get_game_language()][SLOT3_LANG_SPRITE_LOSE_LABEL],
+                SLOT3_LOSS_LABEL_X,
+                SLOT3_WIN_PANEL_Y,
+                0
+        );
+        mg_draw_big_number(
+                SLOT3_LOSS_NUMBER_X, SLOT3_WIN_PANEL_Y, 3, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_40
+        );
     }
 
-    mg_render_main_sprite_scaled(s_slot_lamp1_sprite, SLOT3_LAMP1_X, SLOT3_LAMP1_Y, -1, 0, FX32_CONST(1.0), m_lamp1_angle);
-    mg_render_main_sprite_scaled(s_slot_lamp2_sprite, SLOT3_LAMP2_X, SLOT3_LAMP2_Y, -1, 0, FX32_CONST(1.0), m_lamp2_angle);
+    mg_render_main_sprite_scaled(
+            s_slot_lamp1_sprite, SLOT3_LAMP1_X, SLOT3_LAMP1_Y, -1, 0, FX32_CONST(1.0), m_lamp1_angle
+    );
+    mg_render_main_sprite_scaled(
+            s_slot_lamp2_sprite, SLOT3_LAMP2_X, SLOT3_LAMP2_Y, -1, 0, FX32_CONST(1.0), m_lamp2_angle
+    );
 
     return 1;
 }
 
 #pragma opt_strength_reduction on
 
-s32 dScMgSlot3_c::Behavior() {
+s32 dScMgSlot3_c::Behavior()
+{
     int i;
     u8 lights_on;
 
@@ -770,15 +894,23 @@ s32 dScMgSlot3_c::Behavior() {
     return 1;
 }
 
-s32 dScMgSlot3_c::init_resources() {
-    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                     GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
+s32 dScMgSlot3_c::init_resources()
+{
+    G2_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x8800,
+            GX_BG_CHARBASE_0x18000,
+            GX_BG_EXTPLTT_01
+    );
     G2_BG1Mosaic(0);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x18000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x18000
+    );
     G2_BG2Mosaic(0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                         GX_BG_CHARBASE_0x18000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x18000
+    );
     G2_BG3Mosaic(0);
 
     G2_SetBG0Priority(0);
@@ -786,10 +918,10 @@ s32 dScMgSlot3_c::init_resources() {
     G2_SetBG2Priority(1);
     G2_SetBG3Priority(SLOT_BG3_PRIORITY);
 
-    load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_FACE_NCG_BIN, (void *)G2_GetBG3CharPtr());
+    load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_FACE_NCG_BIN, (void*)G2_GetBG3CharPtr());
 
     {
-        void *h = load_file(ASSET_D_2D_MG_BG_SLOT_FACE_NCL_BIN);
+        void* h = load_file(ASSET_D_2D_MG_BG_SLOT_FACE_NCL_BIN);
         GX_LoadBGPltt(h, SLOT_BG_PLTT_OFFSET, SLOT_BG_PLTT_BYTES);
         GXS_LoadBGPltt(h, SLOT_BG_PLTT_OFFSET, SLOT_BG_PLTT_BYTES);
         deallocate(h);
@@ -799,18 +931,19 @@ s32 dScMgSlot3_c::init_resources() {
     load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_FACE_NUKI_NSC_BIN, G2_GetBG2ScrPtr());
 
     {
-        void *h = load_file(ASSET_D_2D_MG_BG_SLOT_FACE_NSC_BIN);
+        void* h = load_file(ASSET_D_2D_MG_BG_SLOT_FACE_NSC_BIN);
         GX_LoadBG3Scr(h, 0, SLOT_SCREEN_BYTES);
         deallocate(h);
     }
 
     load_compressed_file_at(ASSET_D_2D_MG_SLOT_FACE_NCG_BIN, G2_GetOBJCharPtr());
 
-    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 |
-                        DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3
+            | DISPLAY_LAYER_OBJ;
     G2S_SetBG2Priority(SLOT_BG3_PRIORITY);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                          GX_BG_CHARBASE_0x18000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x18000
+    );
     G2S_BG2Mosaic(0);
 
     load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_FACE_NCG_BIN, G2S_GetBG2CharPtr());
@@ -818,7 +951,7 @@ s32 dScMgSlot3_c::init_resources() {
     load_compressed_file_at(ASSET_D_2D_MG_SLOT_FACE_NCG_BIN, G2S_GetOBJCharPtr());
 
     {
-        void *h = load_file(ASSET_D_2D_MG_SLOT_FACE_NCL_BIN);
+        void* h = load_file(ASSET_D_2D_MG_SLOT_FACE_NCL_BIN);
         DC_FlushRange(h, SLOT3_OBJ_PLTT_BYTES);
         GX_LoadOBJPltt(h, 0, SLOT3_OBJ_PLTT_BYTES);
         GXS_LoadOBJPltt(h, 0, SLOT3_OBJ_PLTT_BYTES);
@@ -863,21 +996,25 @@ s32 dScMgSlot3_c::init_resources() {
     return 1;
 }
 
-inline dScMgSlot3_c::dScMgSlot3_c() {}
+inline dScMgSlot3_c::dScMgSlot3_c()
+{ }
 
-void *d_sc_mg_slot3_c_class_init(void) {
+void* d_sc_mg_slot3_c_class_init(void)
+{
     return new dScMgSlot3_c;
 }
 
-BaseSpawnInfo<void> g_profile_mg_slot3 = {d_sc_mg_slot3_c_class_init, 365, 365};
+BaseSpawnInfo<void> g_profile_mg_slot3 = { d_sc_mg_slot3_c_class_init, 365, 365 };
 
-void SlotLamp::Start() {
+void SlotLamp::Start()
+{
     m_timer = SLOT_BLINK_FRAMES;
     m_on = 1;
     g_sub_screen_layers |= DISPLAY_LAYER_BG1;
 }
 
-void SlotLamp::Tick() {
+void SlotLamp::Tick()
+{
     if (m_timer <= 0)
         return;
     m_timer -= 1;
@@ -890,25 +1027,29 @@ void SlotLamp::Tick() {
         g_sub_screen_layers &= ~DISPLAY_LAYER_BG1;
 }
 
-void SlotLamp::clear() {
+void SlotLamp::clear()
+{
     m_timer = 0;
     m_on = 0;
 }
 
-void SlotBlink::Start(s16 x, s16 y) {
+void SlotBlink::Start(s16 x, s16 y)
+{
     m_x = x;
     m_y = y;
     m_timer = SLOT_BLINK_FRAMES;
     m_visible = 1;
 }
 
-void SlotBlink::Draw() {
+void SlotBlink::Draw()
+{
     if (m_visible == 0)
         return;
     render_oam_main_screen(s_slots_slot_blink_sprites, m_x, m_y, -1, -1);
 }
 
-void SlotBlink::Tick() {
+void SlotBlink::Tick()
+{
     if (m_timer <= 0)
         return;
     m_timer -= 1;
@@ -917,7 +1058,8 @@ void SlotBlink::Tick() {
     }
 }
 
-void SlotBlink::clear() {
+void SlotBlink::clear()
+{
     m_timer = 0;
     m_visible = 0;
 }
@@ -930,12 +1072,14 @@ struct SlotBetIcon {
 typedef char SlotBetIconSizeMustBe0x24[sizeof(SlotBetIcon) == 0x24 ? 1 : -1];
 #define BET_ICON(p) ((SlotBetIcon *)(p))
 
-void dScMgSlot1_c::betIcon_c::arm_payout(int value) {
+void dScMgSlot1_c::betIcon_c::arm_payout(int value)
+{
     BET_ICON(this)->m_payout_ticks = (BET_ICON(this)->m_bet_count * value) << 2;
 }
 
-void dScMgSlot1_c::betIcon_c::on_touch() {
-    void *scene;
+void dScMgSlot1_c::betIcon_c::on_touch()
+{
+    void* scene;
     int count;
     unsigned int sid;
 
@@ -946,7 +1090,7 @@ void dScMgSlot1_c::betIcon_c::on_touch() {
         return;
     }
     scene = g_mg_scene;
-    count = (scene != 0) ? ((dScMgBase_c *)scene)->m_credits : 0;
+    count = (scene != 0) ? ((dScMgBase_c*)scene)->m_credits : 0;
     if (count <= 0) {
         return;
     }
@@ -957,22 +1101,30 @@ void dScMgSlot1_c::betIcon_c::on_touch() {
     Sound::play_bank2_2_d(sid);
 }
 
-void dScMgSlot1_c::betIcon_c::Reset() {
+void dScMgSlot1_c::betIcon_c::Reset()
+{
     BET_ICON(this)->m_bet_count = 0;
     BET_ICON(this)->m_payout_ticks = 0;
     if (m_touch_kind >= 1)
         m_ready = 1;
 }
 
-void dScMgSlot1_c::betIcon_c::Render() {
+void dScMgSlot1_c::betIcon_c::Render()
+{
     OAM::render_sub(s_slot_bet_icon_sprites[m_on], m_x, m_y, -1, 1);
     int i;
     for (i = 0; i < BET_ICON(this)->m_bet_count; i++) {
-        mg_render_sub_sprite_mtx(s_slot_lang_sprites[get_game_language()][SLOT_LANG_SPRITE_BET], SLOT_BET_ICON_X + i * SLOT_BET_ICON_PITCH, SLOT_BET_ICON_Y, 0);
+        mg_render_sub_sprite_mtx(
+                s_slot_lang_sprites[get_game_language()][SLOT_LANG_SPRITE_BET],
+                SLOT_BET_ICON_X + i * SLOT_BET_ICON_PITCH,
+                SLOT_BET_ICON_Y,
+                0
+        );
     }
 }
 
-void dScMgSlot1_c::betIcon_c::Behavior() {
+void dScMgSlot1_c::betIcon_c::Behavior()
+{
     int val;
     if (this->touch_area_update(-1))
         on_touch();
@@ -987,22 +1139,26 @@ void dScMgSlot1_c::betIcon_c::Behavior() {
     dThIcon_c::Behavior();
 }
 
-void dScMgSlot1_c::betIcon_c::Place() {
+void dScMgSlot1_c::betIcon_c::Place()
+{
     dThIcon_c::Place(1, SLOT1_BET_PLACE_X, SLOT_BET_ICON_Y, SLOT1_BET_PLACE_W, SLOT1_BET_PLACE_H);
     m_press_time = SLOT_PRESS_FRAMES;
 }
 
-void dScMgSlot1_c::close_menu() {
+void dScMgSlot1_c::close_menu()
+{
     dScMgBase_c::close_menu();
     set_sub_bg1_offset(SLOT_SUB_BG1_SCROLL_X, 0);
 }
 
-void dScMgSlot1_c::open_menu() {
+void dScMgSlot1_c::open_menu()
+{
     set_sub_bg1_offset(0, 0);
     dScMgBase_c::open_menu();
 }
 
-int dScMgSlot1_c::slot_reels_check_stopped() {
+int dScMgSlot1_c::slot_reels_check_stopped()
+{
     int matches;
     int matched_symbol;
     int reel_index;
@@ -1038,7 +1194,8 @@ int dScMgSlot1_c::slot_reels_check_stopped() {
     return matches;
 }
 
-void dScMgSlot1_c::init_hud() {
+void dScMgSlot1_c::init_hud()
+{
     m_prev_matched_symbol = -1;
     m_unused_flag = 1;
     m_speed_table_offset = 0;
@@ -1046,7 +1203,8 @@ void dScMgSlot1_c::init_hud() {
     m_credits_shown = m_credits;
 }
 
-void dScMgSlot1_c::start_round(int i) {
+void dScMgSlot1_c::start_round(int i)
+{
     if (i == MG_STATE_WIN) {
         m_prev_matched_symbol = m_matched_symbol;
     } else if (i == MG_STATE_RETRY_PROMPT) {
@@ -1056,14 +1214,21 @@ void dScMgSlot1_c::start_round(int i) {
     m_state = SLOT1_START;
 }
 
-s32 dScMgSlot1_c::Render() {
+s32 dScMgSlot1_c::Render()
+{
     int i, pos, draw_y, j;
     unsigned char wild_count;
     for (i = 0; i < SLOT_REEL_COUNT; i++) {
         pos = m_symbol_index[i];
         draw_y = s_slot1_reel_pos[i][1] - ((s32)m_reel_scroll[i] >> 12);
         for (j = 0; j < SLOT1_REEL_ROWS_DRAWN; j++) {
-            hud_render_sprite(s_slot1_sprites[m_reel_strip[i][pos]], s_slot1_reel_pos[i][0], draw_y, -1, SLOT_BG3_PRIORITY);
+            hud_render_sprite(
+                    s_slot1_sprites[m_reel_strip[i][pos]],
+                    s_slot1_reel_pos[i][0],
+                    draw_y,
+                    -1,
+                    SLOT_BG3_PRIORITY
+            );
             pos--;
             draw_y += SLOT1_REEL_ROW_H;
             if (pos < 0)
@@ -1072,31 +1237,77 @@ s32 dScMgSlot1_c::Render() {
     }
     m_bet_icon.Render();
     mg_draw_big_number(SLOT1_CREDITS_X, SLOT1_CREDITS_Y, m_credits, 0, 1, MG_BIGNUM_END, MG_BIGNUM_SET_20);
-    if (m_state >= SLOT1_PAYOUT_DELAY && (m_has_match != 0 || (m_wild_count != 0 && m_wild_count < SLOT_REEL_COUNT))) {
+    if (m_state >= SLOT1_PAYOUT_DELAY
+        && (m_has_match != 0 || (m_wild_count != 0 && m_wild_count < SLOT_REEL_COUNT))) {
         wild_count = m_wild_count;
         if (wild_count != 0 && wild_count < SLOT_REEL_COUNT) {
             i = 0;
             if ((int)wild_count > 0) {
                 pos = SLOT1_PAYOUT_ICON_X;
                 do {
-                    mg_render_sub_sprite_scaled(s_slot1_sprites[SLOT1_WILD_ICON_SPRITE], pos, SLOT1_WILD_ROW_Y, -1, SLOT_SPRITE_PRIORITY, FX32_CONST(1.0), 0);
+                    mg_render_sub_sprite_scaled(
+                            s_slot1_sprites[SLOT1_WILD_ICON_SPRITE],
+                            pos,
+                            SLOT1_WILD_ROW_Y,
+                            -1,
+                            SLOT_SPRITE_PRIORITY,
+                            FX32_CONST(1.0),
+                            0
+                    );
                     pos += SLOT1_PAYOUT_ICON_PITCH;
                     i++;
                 } while (i < m_wild_count);
             }
-            mg_render_sub_sprite_pal_mtx(s_slot_lang_sprites[get_game_language()][SLOT1_LANG_SPRITE_PAYOUT_LABEL], SLOT1_PAYOUT_LABEL_X, SLOT1_WILD_ROW_Y, -1, SLOT_SPRITE_PRIORITY, 0);
-            mg_draw_big_number(SLOT1_PAYOUT_NUMBER_X, SLOT1_WILD_ROW_Y, m_wild_count * 2, 0, SLOT_SPRITE_PRIORITY, MG_BIGNUM_START, MG_BIGNUM_SET_20);
+            mg_render_sub_sprite_pal_mtx(
+                    s_slot_lang_sprites[get_game_language()][SLOT1_LANG_SPRITE_PAYOUT_LABEL],
+                    SLOT1_PAYOUT_LABEL_X,
+                    SLOT1_WILD_ROW_Y,
+                    -1,
+                    SLOT_SPRITE_PRIORITY,
+                    0
+            );
+            mg_draw_big_number(
+                    SLOT1_PAYOUT_NUMBER_X,
+                    SLOT1_WILD_ROW_Y,
+                    m_wild_count * 2,
+                    0,
+                    SLOT_SPRITE_PRIORITY,
+                    MG_BIGNUM_START,
+                    MG_BIGNUM_SET_20
+            );
         }
         if (m_has_match != 0) {
             i = 0;
             pos = SLOT1_PAYOUT_ICON_X;
             for (; i < SLOT_REEL_COUNT; i++) {
-                mg_render_sub_sprite_scaled(s_slot1_sprites[m_matched_symbol + SLOT1_SYMBOL_ICON_BASE], pos, SLOT1_MATCH_ROW_Y, -1, SLOT_SPRITE_PRIORITY,
-                                         FX32_CONST(1.0), 0);
+                mg_render_sub_sprite_scaled(
+                        s_slot1_sprites[m_matched_symbol + SLOT1_SYMBOL_ICON_BASE],
+                        pos,
+                        SLOT1_MATCH_ROW_Y,
+                        -1,
+                        SLOT_SPRITE_PRIORITY,
+                        FX32_CONST(1.0),
+                        0
+                );
                 pos += SLOT1_PAYOUT_ICON_PITCH;
             }
-            mg_render_sub_sprite_pal_mtx(s_slot_lang_sprites[get_game_language()][SLOT1_LANG_SPRITE_PAYOUT_LABEL], SLOT1_PAYOUT_LABEL_X, SLOT1_MATCH_ROW_Y, -1, SLOT_SPRITE_PRIORITY, 0);
-            mg_draw_big_number(SLOT1_PAYOUT_NUMBER_X, SLOT1_MATCH_ROW_Y, s_slot1_payouts[m_matched_symbol], 0, SLOT_SPRITE_PRIORITY, MG_BIGNUM_START, MG_BIGNUM_SET_20);
+            mg_render_sub_sprite_pal_mtx(
+                    s_slot_lang_sprites[get_game_language()][SLOT1_LANG_SPRITE_PAYOUT_LABEL],
+                    SLOT1_PAYOUT_LABEL_X,
+                    SLOT1_MATCH_ROW_Y,
+                    -1,
+                    SLOT_SPRITE_PRIORITY,
+                    0
+            );
+            mg_draw_big_number(
+                    SLOT1_PAYOUT_NUMBER_X,
+                    SLOT1_MATCH_ROW_Y,
+                    s_slot1_payouts[m_matched_symbol],
+                    0,
+                    SLOT_SPRITE_PRIORITY,
+                    MG_BIGNUM_START,
+                    MG_BIGNUM_SET_20
+            );
         }
     }
     m_match_blink.Draw();
@@ -1104,201 +1315,210 @@ s32 dScMgSlot1_c::Render() {
     return 1;
 }
 
-s32 dScMgSlot1_c::Behavior() {
+s32 dScMgSlot1_c::Behavior()
+{
     int i;
 
     switch (m_state) {
-    case SLOT1_START:
-        for (i = 0; i < SLOT_REEL_COUNT; i++) {
-            m_reel_spinning[i] = 1;
-        }
-        m_stopped_reel_count = 0;
-        m_has_match = 0;
-        m_wild_count = 0;
-        m_state = SLOT1_READY;
-        m_bet_icon.on_touch();
-        if (m_prompt_blink_count == 0) {
-            m_prompt_enabled = 1;
-            m_prompt_blink_count = 1;
-            m_prompt_blink_timer = 0;
-        }
-        m_state_timer = SLOT_ONE_SECOND;
-        break;
-    case SLOT1_READY:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            Sound::play_bank2_2_d(NCS_SE_MGM_SLOT_START);
-            m_state_timer = SLOT_HALF_SECOND;
-            m_state = SLOT1_SPIN_DELAY;
-        }
-        break;
-    case SLOT1_SPIN_DELAY:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            m_state = SLOT1_SPIN;
-        }
-        break;
-    case SLOT1_SPIN: {
-        int moving = 0;
-        for (i = 0; i < SLOT_REEL_COUNT; i++) {
-            if (m_reel_spinning[i] == 1 || m_reel_scroll[i] != 0) {
-                moving++;
-                m_reel_scroll[i] -= s_slot_reel_scroll_speeds[m_speed_table_offset + i];
-                if ((int)m_reel_scroll[i] < 0) {
-                    if (m_reel_spinning[i] == 1) {
-                        m_symbol_index[i]++;
-                        m_symbol_index[i] %= SLOT1_STRIP_LENGTH;
-                        m_reel_scroll[i] += FX32_CONST(SLOT1_REEL_SCROLL_UNIT);
-                    } else {
-                        m_reel_scroll[i] = 0;
-                    }
-                }
+        case SLOT1_START:
+            for (i = 0; i < SLOT_REEL_COUNT; i++) {
+                m_reel_spinning[i] = 1;
             }
-        }
-        if (moving != 0) {
-            m_spin_sound_handle = sound_play_if_not_active(m_spin_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_SLOT_DRUM, 0);
-        }
-        if (m_stopped_reel_count < SLOT_REEL_COUNT) {
-            int hit = 0;
-            u8 idx = g_active_player_slot;
-            if (g_touch_info[idx].held != 0) {
-                if (g_touch_info[idx].edge != 0) {
-                    hit = 1;
-                }
+            m_stopped_reel_count = 0;
+            m_has_match = 0;
+            m_wild_count = 0;
+            m_state = SLOT1_READY;
+            m_bet_icon.on_touch();
+            if (m_prompt_blink_count == 0) {
+                m_prompt_enabled = 1;
+                m_prompt_blink_count = 1;
+                m_prompt_blink_timer = 0;
             }
-            if (hit != 0) {
-                for (i = 0; i < SLOT_REEL_COUNT; i++) {
-                    if (m_reel_spinning[i] == 1) {
-                        int dx = g_touch_info[idx].x - s_slot1_reel_pos[i][0];
-                        int dy = g_touch_info[idx].y - s_slot1_reel_pos[i][1];
-                        if (dx <= SLOT1_TOUCH_RADIUS && dx >= -SLOT1_TOUCH_RADIUS && dy <= SLOT1_TOUCH_RADIUS && dy >= -SLOT1_TOUCH_RADIUS) {
-                            m_reel_spinning[i] = 0;
-                            m_stopped_reel_count++;
-                            if (m_bet_icon.m_ready != 0) {
-                                m_bet_icon.m_ready = 0;
-                                mg_save_record_pair(m_credits, m_hud_score);
-                            }
-                            play_bank2_at_screen_x(NCS_SE_MGM_SLOT_STOP, s_slot1_reel_pos[i][0] << 12);
-                            break;
+            m_state_timer = SLOT_ONE_SECOND;
+            break;
+        case SLOT1_READY:
+            if (dec_if_above0_byte(&m_state_timer) == 0) {
+                Sound::play_bank2_2_d(NCS_SE_MGM_SLOT_START);
+                m_state_timer = SLOT_HALF_SECOND;
+                m_state = SLOT1_SPIN_DELAY;
+            }
+            break;
+        case SLOT1_SPIN_DELAY:
+            if (dec_if_above0_byte(&m_state_timer) == 0) {
+                m_state = SLOT1_SPIN;
+            }
+            break;
+        case SLOT1_SPIN: {
+            int moving = 0;
+            for (i = 0; i < SLOT_REEL_COUNT; i++) {
+                if (m_reel_spinning[i] == 1 || m_reel_scroll[i] != 0) {
+                    moving++;
+                    m_reel_scroll[i] -= s_slot_reel_scroll_speeds[m_speed_table_offset + i];
+                    if ((int)m_reel_scroll[i] < 0) {
+                        if (m_reel_spinning[i] == 1) {
+                            m_symbol_index[i]++;
+                            m_symbol_index[i] %= SLOT1_STRIP_LENGTH;
+                            m_reel_scroll[i] += FX32_CONST(SLOT1_REEL_SCROLL_UNIT);
+                        } else {
+                            m_reel_scroll[i] = 0;
                         }
                     }
                 }
             }
-        } else {
-            int stopped = 1;
-            for (i = 0; i < SLOT_REEL_COUNT; i++) {
-                if (m_reel_scroll[i] != 0) {
-                    stopped = 0;
+            if (moving != 0) {
+                m_spin_sound_handle = sound_play_if_not_active(
+                        m_spin_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_SLOT_DRUM, 0
+                );
+            }
+            if (m_stopped_reel_count < SLOT_REEL_COUNT) {
+                int hit = 0;
+                u8 idx = g_active_player_slot;
+                if (g_touch_info[idx].held != 0) {
+                    if (g_touch_info[idx].edge != 0) {
+                        hit = 1;
+                    }
+                }
+                if (hit != 0) {
+                    for (i = 0; i < SLOT_REEL_COUNT; i++) {
+                        if (m_reel_spinning[i] == 1) {
+                            int dx = g_touch_info[idx].x - s_slot1_reel_pos[i][0];
+                            int dy = g_touch_info[idx].y - s_slot1_reel_pos[i][1];
+                            if (dx <= SLOT1_TOUCH_RADIUS && dx >= -SLOT1_TOUCH_RADIUS
+                                && dy <= SLOT1_TOUCH_RADIUS && dy >= -SLOT1_TOUCH_RADIUS) {
+                                m_reel_spinning[i] = 0;
+                                m_stopped_reel_count++;
+                                if (m_bet_icon.m_ready != 0) {
+                                    m_bet_icon.m_ready = 0;
+                                    mg_save_record_pair(m_credits, m_hud_score);
+                                }
+                                play_bank2_at_screen_x(NCS_SE_MGM_SLOT_STOP, s_slot1_reel_pos[i][0] << 12);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } else {
+                int stopped = 1;
+                for (i = 0; i < SLOT_REEL_COUNT; i++) {
+                    if (m_reel_scroll[i] != 0) {
+                        stopped = 0;
+                    }
+                }
+                if (stopped == 1) {
+                    m_has_match = slot_reels_check_stopped();
+                    m_payout_multiplier = 0;
+                    if (m_has_match != 0) {
+                        m_payout_multiplier += s_slot1_payouts[m_matched_symbol];
+                    }
+                    if (m_wild_count != 0 && m_wild_count < SLOT_REEL_COUNT) {
+                        m_payout_multiplier += m_wild_count << 1;
+                    }
+                    mg_save_record_pair(
+                            m_credits + m_payout_multiplier * BET_ICON(&m_bet_icon)->m_bet_count, m_hud_score
+                    );
+                    m_state = SLOT1_JUDGE;
+                    m_state_timer = SLOT_ONE_SECOND;
                 }
             }
-            if (stopped == 1) {
-                m_has_match = slot_reels_check_stopped();
-                m_payout_multiplier = 0;
+            break;
+        }
+        case SLOT1_JUDGE:
+            if (dec_if_above0_byte(&m_state_timer) == 0) {
                 if (m_has_match != 0) {
-                    m_payout_multiplier += s_slot1_payouts[m_matched_symbol];
+                    m_match_blink.Start(
+                            s_slot_match_blink_x[m_matched_symbol][0],
+                            s_slot_match_blink_y[m_matched_symbol][0]
+                    );
                 }
                 if (m_wild_count != 0 && m_wild_count < SLOT_REEL_COUNT) {
-                    m_payout_multiplier += m_wild_count << 1;
+                    m_wild_blink.Start(
+                            s_slot_wild_blink_pos[m_wild_count - 1][0],
+                            s_slot_wild_blink_pos[m_wild_count - 1][1]
+                    );
                 }
-                mg_save_record_pair(m_credits + m_payout_multiplier * BET_ICON(&m_bet_icon)->m_bet_count,
-                                  m_hud_score);
-                m_state = SLOT1_JUDGE;
-                m_state_timer = SLOT_ONE_SECOND;
+                if (m_payout_multiplier != 0) {
+                    m_state = SLOT1_PAYOUT_DELAY;
+                    m_state_timer = SLOT1_PAYOUT_DELAY_FRAMES;
+                    m_payout_lamp.Start();
+                    sound_play_bank2_2_d(NCS_SE_SYS_CORRECT_CHIME);
+                } else {
+                    m_state = SLOT1_NO_WIN;
+                    m_state_timer = SLOT_ONE_SECOND;
+                    sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
+                }
+                m_prompt_enabled = 0;
             }
-        }
-        break;
-    }
-    case SLOT1_JUDGE:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            if (m_has_match != 0) {
-                m_match_blink.Start(s_slot_match_blink_x[m_matched_symbol][0],
-                                  s_slot_match_blink_y[m_matched_symbol][0]);
-            }
-            if (m_wild_count != 0 && m_wild_count < SLOT_REEL_COUNT) {
-                m_wild_blink.Start(s_slot_wild_blink_pos[m_wild_count - 1][0],
-                                 s_slot_wild_blink_pos[m_wild_count - 1][1]);
-            }
-            if (m_payout_multiplier != 0) {
-                m_state = SLOT1_PAYOUT_DELAY;
-                m_state_timer = SLOT1_PAYOUT_DELAY_FRAMES;
-                m_payout_lamp.Start();
-                sound_play_bank2_2_d(NCS_SE_SYS_CORRECT_CHIME);
-            } else {
-                m_state = SLOT1_NO_WIN;
-                m_state_timer = SLOT_ONE_SECOND;
-                sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
-            }
-            m_prompt_enabled = 0;
-        }
-        break;
-    case SLOT1_PAYOUT_DELAY:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            m_bet_icon.arm_payout(m_payout_multiplier);
-            m_state_timer = SLOT_ONE_SECOND;
-            m_state = SLOT1_PAYOUT;
-        }
-        break;
-    case SLOT1_PAYOUT: {
-        int done = BET_ICON(&m_bet_icon)->m_payout_ticks == 0;
-        if (done != 0) {
-            mg_submit_score(m_credits);
+            break;
+        case SLOT1_PAYOUT_DELAY:
             if (dec_if_above0_byte(&m_state_timer) == 0) {
-                start_round(MG_STATE_WIN);
+                m_bet_icon.arm_payout(m_payout_multiplier);
+                m_state_timer = SLOT_ONE_SECOND;
+                m_state = SLOT1_PAYOUT;
             }
-        }
-        break;
-    }
-    case SLOT1_NO_WIN:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            if (m_credits > 0) {
-                start_round(MG_STATE_LOSE);
-            } else {
-                int j;
-                for (j = 0; j < SLOT_REEL_COUNT; j++) {
-                    m_reel_scroll[j] += FX32_CONST(SLOT1_REEL_SCROLL_UNIT);
-                    m_symbol_index[j]++;
-                    m_symbol_index[j] %= SLOT1_STRIP_LENGTH;
-                    m_reel_strip[j][m_symbol_index[j]] = SLOT1_SYMBOL_OVER;
+            break;
+        case SLOT1_PAYOUT: {
+            int done = BET_ICON(&m_bet_icon)->m_payout_ticks == 0;
+            if (done != 0) {
+                mg_submit_score(m_credits);
+                if (dec_if_above0_byte(&m_state_timer) == 0) {
+                    start_round(MG_STATE_WIN);
                 }
-                m_state = SLOT1_OVER_REEL0;
             }
+            break;
         }
-        break;
-    case SLOT1_OVER_REEL0:
-    case SLOT1_OVER_REEL1: {
-        int idx = (m_state - SLOT1_OVER_REEL0) >> 1;
-        m_reel_scroll[idx] -= DEG(45);
-        if ((int)m_reel_scroll[idx] < 0) {
-            m_reel_scroll[idx] = 0;
-            m_state_timer = SLOT1_OVER_PAUSE_FRAMES;
-            m_state++;
-            play_bank2_at_screen_x(NCS_SE_MGM_SLOT_OVER, s_slot1_reel_pos[idx][0] << 12);
-            if (idx == 0) {
-                mg_play_jingle((void *)NCS_BGM_OVERSLOT);
+        case SLOT1_NO_WIN:
+            if (dec_if_above0_byte(&m_state_timer) == 0) {
+                if (m_credits > 0) {
+                    start_round(MG_STATE_LOSE);
+                } else {
+                    int j;
+                    for (j = 0; j < SLOT_REEL_COUNT; j++) {
+                        m_reel_scroll[j] += FX32_CONST(SLOT1_REEL_SCROLL_UNIT);
+                        m_symbol_index[j]++;
+                        m_symbol_index[j] %= SLOT1_STRIP_LENGTH;
+                        m_reel_strip[j][m_symbol_index[j]] = SLOT1_SYMBOL_OVER;
+                    }
+                    m_state = SLOT1_OVER_REEL0;
+                }
             }
+            break;
+        case SLOT1_OVER_REEL0:
+        case SLOT1_OVER_REEL1: {
+            int idx = (m_state - SLOT1_OVER_REEL0) >> 1;
+            m_reel_scroll[idx] -= DEG(45);
+            if ((int)m_reel_scroll[idx] < 0) {
+                m_reel_scroll[idx] = 0;
+                m_state_timer = SLOT1_OVER_PAUSE_FRAMES;
+                m_state++;
+                play_bank2_at_screen_x(NCS_SE_MGM_SLOT_OVER, s_slot1_reel_pos[idx][0] << 12);
+                if (idx == 0) {
+                    mg_play_jingle((void*)NCS_BGM_OVERSLOT);
+                }
+            }
+            break;
         }
-        break;
-    }
-    case SLOT1_OVER_REEL2:
-        m_reel_scroll[2] -= DEG(45);
-        if ((int)m_reel_scroll[2] < 0) {
-            m_reel_scroll[2] = 0;
-            m_state_timer = SLOT_ONE_SECOND;
-            m_state = SLOT1_GAME_OVER;
-            play_bank2_at_screen_x(NCS_SE_MGM_SLOT_OVER, s_slot1_reel_pos[2][0] << 12);
-        }
-        break;
-    case SLOT1_GAME_OVER:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            dScene_c::set_faders(&g_scene_wipe);
-            g_scene_wipe.set_type(SLOT1_SCENE_WIPE_TYPE);
-            dScene_c::start_scene_fade(SLOT1_SCENE_FADE_SCENE, 0, 0);
-        }
-        break;
-    case SLOT1_OVER_PAUSE0:
-    case SLOT1_OVER_PAUSE1:
-        if (dec_if_above0_byte(&m_state_timer) == 0) {
-            m_state++;
-        }
-        break;
+        case SLOT1_OVER_REEL2:
+            m_reel_scroll[2] -= DEG(45);
+            if ((int)m_reel_scroll[2] < 0) {
+                m_reel_scroll[2] = 0;
+                m_state_timer = SLOT_ONE_SECOND;
+                m_state = SLOT1_GAME_OVER;
+                play_bank2_at_screen_x(NCS_SE_MGM_SLOT_OVER, s_slot1_reel_pos[2][0] << 12);
+            }
+            break;
+        case SLOT1_GAME_OVER:
+            if (dec_if_above0_byte(&m_state_timer) == 0) {
+                dScene_c::set_faders(&g_scene_wipe);
+                g_scene_wipe.set_type(SLOT1_SCENE_WIPE_TYPE);
+                dScene_c::start_scene_fade(SLOT1_SCENE_FADE_SCENE, 0, 0);
+            }
+            break;
+        case SLOT1_OVER_PAUSE0:
+        case SLOT1_OVER_PAUSE1:
+            if (dec_if_above0_byte(&m_state_timer) == 0) {
+                m_state++;
+            }
+            break;
     }
     m_bet_icon.Behavior();
     m_match_blink.Tick();
@@ -1307,23 +1527,28 @@ s32 dScMgSlot1_c::Behavior() {
     return 1;
 }
 
-s32 dScMgSlot1_c::init_resources() {
+s32 dScMgSlot1_c::init_resources()
+{
     volatile unsigned short fill;
     int i, j;
 
     G2_SetBG2Priority(SLOT1_BG2_PRIORITY);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000
+    );
     G2_BG2Mosaic(0);
     G2_SetBG3Priority(SLOT_BG3_PRIORITY);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x10000
+    );
     G2_BG3Mosaic(0);
 
-    load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_UP_NCG_BIN, (void *)G2_GetBG3CharPtr());
-    load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_GRADE_NCG_BIN, (char *)G2_GetBG2CharPtr() + SLOT1_GRADE_CHAR_OFFSET);
+    load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_UP_NCG_BIN, (void*)G2_GetBG3CharPtr());
+    load_compressed_file_at(
+            ASSET_D_2D_MG_BG_SLOT_GRADE_NCG_BIN, (char*)G2_GetBG2CharPtr() + SLOT1_GRADE_CHAR_OFFSET
+    );
     {
-        void *h = load_file(ASSET_D_2D_MG_BG_SLOT_UP_NCL_BIN);
+        void* h = load_file(ASSET_D_2D_MG_BG_SLOT_UP_NCL_BIN);
         GX_LoadBGPltt(h, SLOT_BG_PLTT_OFFSET, SLOT_BG_PLTT_BYTES);
         deallocate(h);
     }
@@ -1333,37 +1558,51 @@ s32 dScMgSlot1_c::init_resources() {
     g_main_screen_layers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
 
     G2S_SetBG0Priority(1);
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0xa000,
+            GX_BG_CHARBASE_0x10000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_BG0Mosaic(0);
     G2S_SetBG1Priority(1);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_512x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x10000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_BG0Mosaic(0);
     set_sub_bg1_offset(SLOT_SUB_BG1_SCROLL_X, 0);
 
     G2S_SetBG2Priority(SLOT1_BG2_PRIORITY);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                          GX_BG_CHARBASE_0x18000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x18000
+    );
     G2S_BG2Mosaic(0);
     G2S_SetBG3Priority(SLOT_BG3_PRIORITY);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x10000
+    );
     G2S_BG3Mosaic(0);
 
     load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_DOWN_NCG_BIN, G2S_GetBG2CharPtr());
-    load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_GRADE_NCG_BIN, (char *)G2S_GetBG0CharPtr() + SLOT1_GRADE_CHAR_OFFSET);
+    load_compressed_file_at(
+            ASSET_D_2D_MG_BG_SLOT_GRADE_NCG_BIN, (char*)G2S_GetBG0CharPtr() + SLOT1_GRADE_CHAR_OFFSET
+    );
     {
-        void *h = load_file(ASSET_D_2D_MG_BG_SLOT_DOWN_NCL_BIN);
+        void* h = load_file(ASSET_D_2D_MG_BG_SLOT_DOWN_NCL_BIN);
         GXS_LoadBGPltt(h, SLOT_BG_PLTT_OFFSET, SLOT_BG_PLTT_BYTES);
         deallocate(h);
     }
     load_compressed_file_at(ASSET_D_2D_GRADE_NSC_BIN, G2S_GetBG0ScrPtr());
-    load_compressed_file_at(ASSET_D_2D_BADWIZER_NSC_BIN, (char *)G2S_GetBG1ScrPtr() + SLOT_SCREEN_BYTES);
+    load_compressed_file_at(ASSET_D_2D_BADWIZER_NSC_BIN, (char*)G2S_GetBG1ScrPtr() + SLOT_SCREEN_BYTES);
     load_compressed_file_at(ASSET_D_2D_MG_BG_SLOT_DOWN_NSC_BIN, G2S_GetBG2ScrPtr());
 
     {
-        char *d3 = (char *)G2S_GetBG3ScrPtr();
+        char* d3 = (char*)G2S_GetBG3ScrPtr();
         fill = SLOT1_BG1_FILL;
         MI_CpuFill16(d3, fill, SLOT_SCREEN_BYTES);
     }
@@ -1372,14 +1611,13 @@ s32 dScMgSlot1_c::init_resources() {
     load_compressed_file_at(s_slot_ncg_by_language[get_game_language()], G2S_GetOBJCharPtr());
 
     {
-        void *h = load_file(ASSET_D_2D_MG_SLOT_NCL_BIN);
+        void* h = load_file(ASSET_D_2D_MG_SLOT_NCL_BIN);
         GX_LoadOBJPltt(h, 0, SLOT1_OBJ_PLTT_BYTES);
         GXS_LoadOBJPltt(h, 0, SLOT1_OBJ_PLTT_BYTES);
         deallocate(h);
     }
 
-    g_sub_screen_layers =
-        DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
+    g_sub_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_BlendNone();
     G2S_SetBlendAlpha(1, SLOT1_BLEND_PLANE2, SLOT1_BLEND_EV1, SLOT1_BLEND_EV2);
 
@@ -1391,7 +1629,7 @@ s32 dScMgSlot1_c::init_resources() {
     s_mg_main_banner_y = SLOT1_BANNER_Y;
 
     if (param1 & SLOT1_ALT_REELS_MASK) {
-        unsigned char *tbl = s_slot_reel_symbols_alt;
+        unsigned char* tbl = s_slot_reel_symbols_alt;
         for (j = 0; j < SLOT_REEL_COUNT; j++) {
             for (i = 0; i < SLOT1_STRIP_LENGTH; i++) {
                 m_reel_strip[j][i] = tbl[i];
@@ -1403,7 +1641,7 @@ s32 dScMgSlot1_c::init_resources() {
         }
     } else {
         int k;
-        unsigned char *tbl = s_slot_reel_symbols;
+        unsigned char* tbl = s_slot_reel_symbols;
         for (k = 0; k < SLOT_REEL_COUNT; k++) {
             for (i = 0; i < SLOT1_STRIP_LENGTH; i++) {
                 m_reel_strip[k][i] = tbl[i];
@@ -1425,21 +1663,23 @@ s32 dScMgSlot1_c::init_resources() {
     return 1;
 }
 
-inline dScMgSlot1_c::dScMgSlot1_c() {
+inline dScMgSlot1_c::dScMgSlot1_c()
+{
     m_match_blink.clear();
     m_wild_blink.clear();
     m_payout_lamp.clear();
 }
 
-void *d_sc_mg_slot1_c_class_init(void) {
+void* d_sc_mg_slot1_c_class_init(void)
+{
     return new dScMgSlot1_c;
 }
 
-BaseSpawnInfo<void> g_profile_mg_slot1 = {d_sc_mg_slot1_c_class_init, 364, 364};
+BaseSpawnInfo<void> g_profile_mg_slot1 = { d_sc_mg_slot1_c_class_init, 364, 364 };
 
 slot_state s_slot3_state_table[8] = {
-    &dScMgSlot3_c::StateIntro,    &dScMgSlot3_c::state_spin,   &dScMgSlot3_c::state_judge,
-    &dScMgSlot3_c::state_payout,   &dScMgSlot3_c::state_payout, &dScMgSlot3_c::state_wait,
+    &dScMgSlot3_c::StateIntro,      &dScMgSlot3_c::state_spin,   &dScMgSlot3_c::state_judge,
+    &dScMgSlot3_c::state_payout,    &dScMgSlot3_c::state_payout, &dScMgSlot3_c::state_wait,
     &dScMgSlot3_c::state_game_over, &dScMgSlot3_c::state_done,
 };
 

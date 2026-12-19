@@ -7,7 +7,8 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void link_spring_to_length(Ov007Link *link, int stiffness, int damping) {
+void link_spring_to_length(Ov007Link* link, int stiffness, int damping)
+{
     VecFx32 direction;
     s64 length_squared;
     int double_length, current_length, speed_along, neg_damping, rest;
@@ -36,7 +37,7 @@ void link_spring_to_length(Ov007Link *link, int stiffness, int damping) {
     CP_WaitDiv();
 
     {
-        s64 inverse_scale = (s64)double_length * *(volatile s64 *)REG_DIV_RESULT_ADDR;
+        s64 inverse_scale = (s64)double_length * *(volatile s64*)REG_DIV_RESULT_ADDR;
         direction.x = (int)((inverse_scale * direction.x + (1LL << 44)) >> 45);
         direction.y = (int)((inverse_scale * direction.y + (1LL << 44)) >> 45);
         direction.z = (int)((inverse_scale * direction.z + (1LL << 44)) >> 45);

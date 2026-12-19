@@ -15,11 +15,11 @@ typedef void (*FSOverlayInitFunc)(void);
 
 typedef struct FSOverlayInfoHeader {
     u32 id;
-    u8 *ram_address;
+    u8* ram_address;
     u32 ram_size;
     u32 bss_size;
-    FSOverlayInitFunc *sinit_init;
-    FSOverlayInitFunc *sinit_init_end;
+    FSOverlayInitFunc* sinit_init;
+    FSOverlayInitFunc* sinit_init_end;
     u32 file_id;
     u32 compressed : 24;
     u32 flag : 8;
@@ -32,28 +32,31 @@ typedef struct FSOverlayInfo {
 
 typedef char FSOverlayInfo_size_must_be_0x24[sizeof(FSOverlayInfo) == 0x24 ? 1 : -1];
 
-static inline u32 FS_GetOverlayTotalSize(const FSOverlayInfo *p_ovi) {
+static inline u32 FS_GetOverlayTotalSize(const FSOverlayInfo* p_ovi)
+{
     return (u32)(p_ovi->header.ram_size + p_ovi->header.bss_size);
 }
 
-static inline u32 FS_GetOverlayImageSize(const FSOverlayInfo *p_ovi) {
+static inline u32 FS_GetOverlayImageSize(const FSOverlayInfo* p_ovi)
+{
     return (u32)(p_ovi->header.ram_size);
 }
 
-static inline void *FS_GetOverlayAddress(const FSOverlayInfo *p_ovi) {
+static inline void* FS_GetOverlayAddress(const FSOverlayInfo* p_ovi)
+{
     return p_ovi->header.ram_address;
 }
 
-FSFileID FS_GetOverlayFileID(const FSOverlayInfo *p_ovi);
-int FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id);
-void FS_ClearOverlayImage(FSOverlayInfo *p_ovi);
-void FS_StartOverlay(FSOverlayInfo *p_ovi);
-void FS_EndOverlay(FSOverlayInfo *p_ovi);
-int FS_UnloadOverlayImage(FSOverlayInfo *p_ovi);
+FSFileID FS_GetOverlayFileID(const FSOverlayInfo* p_ovi);
+int FS_LoadOverlayInfo(FSOverlayInfo* p_ovi, MIProcessor target, FSOverlayID id);
+void FS_ClearOverlayImage(FSOverlayInfo* p_ovi);
+void FS_StartOverlay(FSOverlayInfo* p_ovi);
+void FS_EndOverlay(FSOverlayInfo* p_ovi);
+int FS_UnloadOverlayImage(FSOverlayInfo* p_ovi);
 int FS_UnloadOverlay(MIProcessor target, FSOverlayID id);
-void FS_AttachOverlayTable(MIProcessor target, const void *ptr, u32 len);
+void FS_AttachOverlayTable(MIProcessor target, const void* ptr, u32 len);
 
-void PoisonOverlayMemory(FSOverlayInfo *info);
+void PoisonOverlayMemory(FSOverlayInfo* info);
 
 int FS_LoadOverlay(MIProcessor, FSOverlayID);
 

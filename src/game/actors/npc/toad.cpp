@@ -61,7 +61,7 @@ AnimFile g_kinopio_idle_anim_file(ASSET_KINOPIO_WAIT1_BCA);
 AnimFile g_kinopio_talk_anim_file(ASSET_KINOPIO_WAIT2_BCA);
 
 extern "C" {
-extern const u8 s_star_requirements[4] = {20, 40, 60, 0};
+extern const u8 s_star_requirements[4] = { 20, 40, 60, 0 };
 
 extern ModelFile g_mario_cap_model_file;
 extern ModelFile g_luigi_cap_model_file;
@@ -78,32 +78,33 @@ int num_rabbits_caught(void);
 int is_star_collected_in_cur_level(int star_id);
 u8 NumStars(void);
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
 #pragma defer_codegen off
 
 daKinopio_c::~daKinopio_c()
-{
-}
+{ }
 
-int daKinopio_c::get_message_id() {
-    daPly_c *player = m_talk_player;
+int daKinopio_c::get_message_id()
+{
+    daPly_c* player = m_talk_player;
     u16 messageID = mMessageID;
 
     if (g_current_sublevel == SUBLEVEL_PLAYROOM) {
         int state = num_rabbits_caught();
         switch (state) {
-        case KINOPIO_ALL_RABBITS_CAUGHT:
-            return KINOPIO_MSG_ALL_RABBITS_CAUGHT;
-        case 0: {
-            int message = object_message_id_to_actual_message_id(messageID);
-            int sum = message + player->param1;
-            return (u16)sum;
-        }
-        default:
-            return KINOPIO_MSG_RABBITS_MISSING;
+            case KINOPIO_ALL_RABBITS_CAUGHT:
+                return KINOPIO_MSG_ALL_RABBITS_CAUGHT;
+            case 0: {
+                int message = object_message_id_to_actual_message_id(messageID);
+                int sum = message + player->param1;
+                return (u16)sum;
+            }
+            default:
+                return KINOPIO_MSG_RABBITS_MISSING;
         }
     }
 
@@ -121,7 +122,7 @@ int daKinopio_c::get_message_id() {
 
 void daKinopio_c::st_talk_main()
 {
-    daPly_c *player;
+    daPly_c* player;
     int messageID;
     s16 angle_to_player;
     Vector3 player_pos;
@@ -132,7 +133,7 @@ void daKinopio_c::st_talk_main()
     player = m_talk_player;
     messageID = get_message_id();
     {
-        Vector3 *pos = &player->m_pos;
+        Vector3* pos = &player->m_pos;
         player_pos.x = pos->x;
         player_pos.y = pos->y;
         player_pos.z = pos->z;
@@ -140,29 +141,30 @@ void daKinopio_c::st_talk_main()
     angle_to_player = vec3_horz_angle(&m_pos, &player_pos);
     talk_state = player->get_talk_state();
     switch (talk_state) {
-    case 0: {
-        if (approach_linear(m_angle.y, angle_to_player, DEG(11.25)) == 0)
+        case 0: {
+            if (approach_linear(m_angle.y, angle_to_player, DEG(11.25)) == 0)
+                return;
+            if (g_current_sublevel == SUBLEVEL_PLAYROOM) {
+                if ((g_save_block.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
+                    g_save_block.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
+            }
+            if (Sound::play_sub(NCS_BGM_KINOPIO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 1)
+                == 0)
+                return;
+            {
+                int z = m_pos.z;
+                int y = m_pos.y + FX32_CONST(70);
+                message_pos.x = m_pos.x;
+                message_pos.y = y;
+                message_pos.z = z;
+            }
+            player->show_message(*this, (s16)messageID, &message_pos, 0, 0);
             return;
-        if (g_current_sublevel == SUBLEVEL_PLAYROOM) {
-            if ((g_save_block.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
-                g_save_block.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
         }
-        if (Sound::play_sub(NCS_BGM_KINOPIO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 1) == 0)
+        case 1:
             return;
-        {
-            int z = m_pos.z;
-            int y = m_pos.y + FX32_CONST(70);
-            message_pos.x = m_pos.x;
-            message_pos.y = y;
-            message_pos.z = z;
-        }
-        player->show_message(*this, (s16)messageID, &message_pos, 0, 0);
-        return;
-    }
-    case 1:
-        return;
-    default:
-        break;
+        default:
+            break;
     }
 
     if (m_talk_finished == 0) {
@@ -173,8 +175,7 @@ void daKinopio_c::st_talk_main()
                 star_pos.y = m_pos.y;
                 star_pos.z = m_pos.z;
                 star_pos.y += FX32_CONST(200);
-                dActor_c::spawn(
-                    ACTOR_STAR, mStarID | KINOPIO_STAR_PARAM_FLAG, star_pos, 0, m_area_id, -1);
+                dActor_c::spawn(ACTOR_STAR, mStarID | KINOPIO_STAR_PARAM_FLAG, star_pos, 0, m_area_id, -1);
                 mMessageID++;
             }
         }
@@ -183,7 +184,7 @@ void daKinopio_c::st_talk_main()
     if (m_variant == 1 && is_cap_held_by_toad() != 0) {
         u32 id = m_cap_unique_id;
         if (id != 0) {
-            dActor_c *found = dActor_c::find_with_id(id);
+            dActor_c* found = dActor_c::find_with_id(id);
             if (found != 0) {
                 found->mark_for_destruction();
                 m_cap_unique_id = 0;
@@ -205,7 +206,7 @@ void daKinopio_c::st_talk_main()
 
 void daKinopio_c::st_talk_init()
 {
-    m_anm_model.set_anim((BCAFile *)g_kinopio_talk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_kinopio_talk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 void daKinopio_c::st_idle_main()
@@ -213,13 +214,13 @@ void daKinopio_c::st_idle_main()
     if ((m_collider.hit_flags & DCC_TOUCHED) == 0)
         return;
 
-    void *actor = dActor_c::find_with_id(m_collider.other_owner);
+    void* actor = dActor_c::find_with_id(m_collider.other_owner);
     if (actor == 0)
         return;
-    if (!is_player_actor((dActor_c *)actor))
+    if (!is_player_actor((dActor_c*)actor))
         return;
 
-    m_talk_player = (daPly_c *)actor;
+    m_talk_player = (daPly_c*)actor;
     if (m_talk_player->start_talk(*this, 0) == 0)
         return;
 
@@ -229,7 +230,7 @@ void daKinopio_c::st_idle_main()
 
 void daKinopio_c::st_idle_init()
 {
-    m_anm_model.set_anim((BCAFile *)g_kinopio_idle_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_kinopio_idle_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 void daKinopio_c::set_state(s32 state)
@@ -247,8 +248,8 @@ void daKinopio_c::run_state()
 
 void daKinopio_c::update_model_pose()
 {
-    Matrix4x3 *dst;
-    dActor_c *actor;
+    Matrix4x3* dst;
+    dActor_c* actor;
     u32 id;
     Vector3 cap_pos;
 
@@ -294,7 +295,9 @@ void daKinopio_c::update_model_pose()
     m_shadow_transform.t.x = m_pos.x >> 3;
     m_shadow_transform.t.y = (m_pos.y - FX32_CONST(8)) >> 3;
     m_shadow_transform.t.z = m_pos.z >> 3;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_transform, FX32_CONST(80), FX32_CONST(100), KINOPIO_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_transform, FX32_CONST(80), FX32_CONST(100), KINOPIO_SHADOW_ALPHA
+    );
 }
 
 int daKinopio_c::cleanup_resources()
@@ -321,13 +324,13 @@ int daKinopio_c::Behavior()
     run_state();
     m_anm_model.update_verts();
 
-    daPly_c *player = closest_player();
+    daPly_c* player = closest_player();
     if (player != 0) {
         s32 threshold = FX32_CONST(250);
         if (g_current_sublevel == SUBLEVEL_PLAYROOM)
             threshold = FX32_CONST(500);
 
-        Vector3 *psrc = &player->m_pos;
+        Vector3* psrc = &player->m_pos;
         Vector3 player_pos;
         player_pos.x = psrc->x;
         player_pos.y = psrc->y;
@@ -415,11 +418,11 @@ int daKinopio_c::init_resources()
         dExtSimpleModel_c::load_file(g_luigi_cap_model_file);
         dExtSimpleModel_c::load_file(g_wario_cap_model_file);
         if (is_cap_held_by_toad() != 0) {
-            daPly_c *player = closest_player();
+            daPly_c* player = closest_player();
             if (player != 0) {
                 u32 param = KINOPIO_CAP_TYPE_DORMANT;
                 param |= player->m_character << KINOPIO_CAP_CHARACTER_SHIFT;
-                dActor_c *spawned = dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, param, m_pos, 0, m_area_id, -1);
+                dActor_c* spawned = dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, param, m_pos, 0, m_area_id, -1);
                 if (spawned != 0)
                     m_cap_unique_id = spawned->unique_id;
             }
@@ -428,12 +431,18 @@ int daKinopio_c::init_resources()
     if (mStarID != STAR_ID_NONE) {
         u16 message = mMessageID;
         switch (message) {
-        case KINOPIO_MSG_STAR_0: m_star_req_index = 0; break;
-        case KINOPIO_MSG_STAR_1: m_star_req_index = 1; break;
-        case KINOPIO_MSG_STAR_2: m_star_req_index = 2; break;
+            case KINOPIO_MSG_STAR_0:
+                m_star_req_index = 0;
+                break;
+            case KINOPIO_MSG_STAR_1:
+                m_star_req_index = 1;
+                break;
+            case KINOPIO_MSG_STAR_2:
+                m_star_req_index = 2;
+                break;
         }
-        if (is_star_collected_in_cur_level(mStarID) != 0 ||
-            NumStars() < s_star_requirements[m_star_req_index]) {
+        if (is_star_collected_in_cur_level(mStarID) != 0
+            || NumStars() < s_star_requirements[m_star_req_index]) {
             mMessageID++;
         }
     }
@@ -451,22 +460,15 @@ int daKinopio_c::init_resources()
     return 1;
 }
 
-daKinopio_c *da_kinopio_c_class_init(void) {
+daKinopio_c* da_kinopio_c_class_init(void)
+{
     return new daKinopio_c();
 }
 
-SpawnInfo<daKinopio_c> g_profile_kinopio = {
-    da_kinopio_c_class_init,
-    0x00b9,
-    0x00ab,
-    0x00000003,
-    0x40000,
-    0x80000,
-    0x01000000,
-    0x01000000
-};
+SpawnInfo<daKinopio_c> g_profile_kinopio
+        = { da_kinopio_c_class_init, 0x00b9, 0x00ab, 0x00000003, 0x40000, 0x80000, 0x01000000, 0x01000000 };
 
 daKinopio_c::State s_kinopio_states[2] = {
-    {&daKinopio_c::st_idle_init, &daKinopio_c::st_idle_main, "WAIT"},
-    {&daKinopio_c::st_talk_init, &daKinopio_c::st_talk_main, "TALK"},
+    { &daKinopio_c::st_idle_init, &daKinopio_c::st_idle_main, "WAIT" },
+    { &daKinopio_c::st_talk_init, &daKinopio_c::st_talk_main, "TALK" },
 };

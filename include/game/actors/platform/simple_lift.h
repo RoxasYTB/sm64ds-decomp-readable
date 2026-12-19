@@ -8,7 +8,7 @@
 
 struct daObjSimpleLift_c : dBgActor_c {
     u8 m_pause_timer;
-    u8  pad_31f[0x1];
+    u8 pad_31f[0x1];
     u16 m_move_timer;
     u8 m_variant;
 

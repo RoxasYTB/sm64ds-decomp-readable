@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-typedef void (*WBTCallback)(void *);
+typedef void (*WBTCallback)(void*);
 
 typedef enum WBTCommandType {
     WBT_CMD_REQ_NONE,
@@ -43,8 +43,8 @@ typedef struct WBTBlockInfo {
 
 typedef struct WBTBlockInfoList {
     WBTBlockInfo data_info;
-    struct WBTBlockInfoList *next;
-    void *data_ptr;
+    struct WBTBlockInfoList* next;
+    void* data_ptr;
     u16 permission_bmp;
     u16 block_type;
 } WBTBlockInfoList;
@@ -64,7 +64,7 @@ typedef struct WBTGetBlockDoneCallback {
 typedef struct WBTPrepareSendDataCallback {
     u32 block_id;
     s32 block_seq_no;
-    void *data_ptr;
+    void* data_ptr;
     s16 own_packet_size;
     u16 padd;
 } WBTPrepareSendDataCallback;
@@ -78,8 +78,8 @@ typedef struct WBTRecvUserDataCallback {
 typedef struct WBTGetBlockCallback {
     u32 block_id;
     u32 recv_data_size;
-    u8 *recv_buf_table[16];
-    u32 *pkt_bmp_table[16];
+    u8* recv_buf_table[16];
+    u32* pkt_bmp_table[16];
 } WBTGetBlockCallback;
 
 typedef struct WBTCommand {
@@ -108,16 +108,16 @@ int WBT_GetOwnAid(void);
 void WBT_SetOwnAid(int);
 int WBT_CalcPacketbitmapSize(int);
 int WBT_NumOfRegisteredBlock(void);
-int WBT_RegisterBlock(WBTBlockInfoList *, u32, const void *, const void *, int, u16);
-WBTBlockInfoList *WBT_UnregisterBlock(u32);
+int WBT_RegisterBlock(WBTBlockInfoList*, u32, const void*, const void*, int, u16);
+WBTBlockInfoList* WBT_UnregisterBlock(u32);
 int WBT_SetPacketSize(int, int);
-int WBT_MpParentSendHook(void *, int);
-int WBT_MpChildSendHook(void *, int);
+int WBT_MpParentSendHook(void*, int);
+int WBT_MpChildSendHook(void*, int);
 
 void WBT_RequestSync(u16, WBTCallback);
-void WBT_GetBlockInfo(u16, int, const void *, WBTCallback);
-void WBT_GetBlock(u16, u32, const void *, u32, const void *, WBTCallback);
-int WBT_PutUserData(u16, const void *, int, WBTCallback);
+void WBT_GetBlockInfo(u16, int, const void*, WBTCallback);
+void WBT_GetBlock(u16, u32, const void*, u32, const void*, WBTCallback);
+int WBT_PutUserData(u16, const void*, int, WBTCallback);
 
 #ifdef __cplusplus
 }

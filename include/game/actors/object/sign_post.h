@@ -27,30 +27,31 @@ struct daObjTatefuda_c : dBgActor_c {
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
-    u8  pad_3c2[0x6];
+    u8 pad_3c2[0x6];
 
     dBgCh_Actr m_with_mesh_clsn;
 
     u32 m_particle_handle1;
     u32 m_particle_handle2;
-    u8  m_break_timer;
-    u8  m_talk_step;
-    u8  m_pounds_left;
-    u8  m_pound_cooldown;
-    u8  m_hidden;
-    u8  m_respawn_delay;
-    u8  pad_592[0x2];
+    u8 m_break_timer;
+    u8 m_talk_step;
+    u8 m_pounds_left;
+    u8 m_pound_cooldown;
+    u8 m_hidden;
+    u8 m_respawn_delay;
+    u8 pad_592[0x2];
 
-    u8  m_flag_seen;
-    u8  pad_595[0x3];
+    u8 m_flag_seen;
+    u8 pad_595[0x3];
 
-    daPly_c *m_talking_player;
+    daPly_c* m_talking_player;
 
-    daPly_c *m_holding_player;
+    daPly_c* m_holding_player;
 
-    daPly_c *m_last_holder;
+    daPly_c* m_last_holder;
 
-    virtual ~daObjTatefuda_c() {}
+    virtual ~daObjTatefuda_c()
+    { }
 
     virtual void kill();
 
@@ -59,18 +60,23 @@ struct daObjTatefuda_c : dBgActor_c {
     int init_resources();
     int Render();
 
-    void on_ground_pounded(dActor_c &other);
-    void on_attacked1(dActor_c &other);
-    void on_hit_by_mega_char(daPly_c &player);
+    void on_ground_pounded(dActor_c& other);
+    void on_attacked1(dActor_c& other);
+    void on_hit_by_mega_char(daPly_c& player);
 
     void set_state(int state);
     void update_state();
-    void init_idle();  void Idle();
-    void init_talk();  void Talk();
-    void init_carried();  void Carried();
-    void init_thrown();   void Thrown();
-    void init_dropped();  void Dropped();
-    int  try_start_talk();
+    void init_idle();
+    void Idle();
+    void init_talk();
+    void Talk();
+    void init_carried();
+    void Carried();
+    void init_thrown();
+    void Thrown();
+    void init_dropped();
+    void Dropped();
+    int try_start_talk();
     void check_grab_or_break();
     void Reset();
     void update_shadow_matrix();
@@ -78,10 +84,10 @@ struct daObjTatefuda_c : dBgActor_c {
     void attach_to_holder();
 
     enum State {
-        STATE_IDLE    = 0,
-        STATE_TALK    = 1,
+        STATE_IDLE = 0,
+        STATE_TALK = 1,
         STATE_CARRIED = 2,
-        STATE_THROWN  = 3,
+        STATE_THROWN = 3,
         STATE_DROPPED = 4
     };
 };

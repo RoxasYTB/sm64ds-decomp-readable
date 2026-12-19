@@ -1,6 +1,6 @@
 #include "runtime/softfp_traps.h"
 
-extern unsigned int *__rt_fp_status_addr(void);
+extern unsigned int* __rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);
 
 asm int _ffix(int bits)

@@ -42,7 +42,8 @@ enum {
     RC_RIFT02 = 0x83
 };
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
@@ -53,40 +54,46 @@ extern ClsnFile g_th_lift_collision_file;
 extern ClsnFile g_cv_ud_lift_collision_file;
 extern ClsnFile g_rc_rift02_collision_file;
 
-extern SharedFilePtr *const s_udlift_model_files[3] = {
+extern SharedFilePtr* const s_udlift_model_files[3] = {
     &g_th_lift_model_file,
     &g_cv_ud_lift_model_file,
     &g_rc_rift02_model_file,
 };
-extern SharedFilePtr *const s_udlift_collision_files[3] = {
+extern SharedFilePtr* const s_udlift_collision_files[3] = {
     &g_th_lift_collision_file,
     &g_cv_ud_lift_collision_file,
     &g_rc_rift02_collision_file,
 };
-extern CLPSBlock *s_udlift_clps_blocks[];
+extern CLPSBlock* s_udlift_clps_blocks[];
 extern State s_udlift_states[];
 
-daUdlift_c *da_udlift_c_class_init_udlift_teresa() {
+daUdlift_c* da_udlift_c_class_init_udlift_teresa()
+{
     return new daUdlift_c();
 }
 
-daUdlift_c *da_udlift_c_class_init_udlift() {
+daUdlift_c* da_udlift_c_class_init_udlift()
+{
     return new daUdlift_c();
 }
 
-daUdlift_c *da_udlift_c_class_init_rc_rift02() {
+daUdlift_c* da_udlift_c_class_init_rc_rift02()
+{
     return new daUdlift_c();
 }
 
-void daUdlift_c::on_mesh_clsn_touch(void *collider, daUdlift_c *self, daPly_c *player) {
+void daUdlift_c::on_mesh_clsn_touch(void* collider, daUdlift_c* self, daPly_c* player)
+{
     self->latch_rider(player);
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daUdlift_c::latch_rider(daPly_c *player) {
+void daUdlift_c::latch_rider(daPly_c* player)
+{
     if (is_player_actor(player)) {
         m_rider = player;
         m_is_ridden = 1;
@@ -109,8 +116,13 @@ int daUdlift_c::init_resources()
 
     m_model.set_file(dExtSimpleModel_c::load_file(*s_udlift_model_files[m_variant]), 1, -1);
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_udlift_collision_files[m_variant]), m_clsn_mat, UDLIFT_CLSN_SCALE,
-                          m_angle.y, *s_udlift_clps_blocks[m_variant]);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_udlift_collision_files[m_variant]),
+            m_clsn_mat,
+            UDLIFT_CLSN_SCALE,
+            m_angle.y,
+            *s_udlift_clps_blocks[m_variant]
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&daUdlift_c::on_mesh_clsn_touch);
     m_rider = 0;
@@ -174,7 +186,7 @@ int daUdlift_c::cleanup_resources()
 
 void daUdlift_c::state_wait()
 {
-    daPly_c *player;
+    daPly_c* player;
     int middle_y;
 
     if (m_is_at_bottom == 0) {
@@ -221,7 +233,7 @@ void daUdlift_c::state_wait()
 
 void daUdlift_c::state_move_up()
 {
-    Vector3 &camPos = m_cam_space_pos;
+    Vector3& camPos = m_cam_space_pos;
     m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
     approach_linear(m_speed.y, UDLIFT_TOP_SPEED, UDLIFT_ACCEL);
     m_pos.y += m_speed.y;
@@ -274,7 +286,7 @@ void daUdlift_c::state_stop_at_bottom()
 {
     m_speed.y = 0;
     if (m_state_timer == 0) {
-        Vector3 &camPos = m_cam_space_pos;
+        Vector3& camPos = m_cam_space_pos;
         Sound::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
         Vector3 pos;
         pos.x = m_pos.x;
@@ -290,7 +302,7 @@ void daUdlift_c::state_stop()
 {
     m_speed.y = 0;
     if (m_state_timer == 0) {
-        Vector3 &camPos = m_cam_space_pos;
+        Vector3& camPos = m_cam_space_pos;
         Sound::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
         Vector3 pos;
         pos.x = m_pos.x;
@@ -309,6 +321,6 @@ ClsnFile g_th_lift_collision_file(ASSET_TH_LIFT_KCL);
 ClsnFile g_cv_ud_lift_collision_file(ASSET_CV_UD_LIFT_KCL);
 ClsnFile g_rc_rift02_collision_file(ASSET_RC_RIFT02_KCL);
 State s_udlift_states[6] = {
-    &daUdlift_c::state_wait, &daUdlift_c::state_move_up,       &daUdlift_c::state_move_down,
+    &daUdlift_c::state_wait, &daUdlift_c::state_move_up,        &daUdlift_c::state_move_down,
     &daUdlift_c::state_stop, &daUdlift_c::state_stop_at_bottom,
 };

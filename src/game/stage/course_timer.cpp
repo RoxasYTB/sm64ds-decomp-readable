@@ -3,10 +3,11 @@
 
 #pragma defer_codegen off
 
-extern "C" void random_state_seed(int *p, int v);
+extern "C" void random_state_seed(int* p, int v);
 #include "engine/math/course_random.h"
 
-inline LevelRng::LevelRng() {
+inline LevelRng::LevelRng()
+{
     random_state_seed(&value, 1);
 }
 
@@ -40,6 +41,7 @@ void Timer::reset_timer()
     m_time = 0;
 }
 
-Timer::Timer() {
+Timer::Timer()
+{
     reset_timer();
 }

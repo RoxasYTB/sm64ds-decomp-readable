@@ -5,9 +5,9 @@
 extern "C" {
 #endif
 
-extern void (*OS_PutString)(const char *);
+extern void (*OS_PutString)(const char*);
 
-int OS_SPrintf(char *, const char *, ...);
+int OS_SPrintf(char*, const char*, ...);
 
 #ifdef __cplusplus
 }

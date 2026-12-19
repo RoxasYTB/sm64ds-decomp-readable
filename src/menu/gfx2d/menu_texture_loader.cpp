@@ -19,7 +19,8 @@ u32 g_palette_region_end;
 u32 g_texture_region_end;
 u32 g_palette_next_slot;
 
-void texture_reset_regions(void) {
+void texture_reset_regions(void)
+{
     int tex_banks = GX_GetBankForTex();
     int pltt_banks = GX_GetBankForTexPltt();
 
@@ -29,116 +30,123 @@ void texture_reset_regions(void) {
     g_palette_region_end = 0;
 
     switch (tex_banks) {
-    case GX_VRAM_A:
-    case GX_VRAM_B:
-    case GX_VRAM_C:
-    case GX_VRAM_D:
-        g_texture_region_end = TEXTURE_BANK_SIZE;
-        break;
-    case GX_VRAM_A | GX_VRAM_B:
-    case GX_VRAM_A | GX_VRAM_C:
-    case GX_VRAM_B | GX_VRAM_C:
-    case GX_VRAM_A | GX_VRAM_D:
-    case GX_VRAM_B | GX_VRAM_D:
-    case GX_VRAM_C | GX_VRAM_D:
-        g_texture_region_end = TEXTURE_BANK_SIZE * 2;
-        break;
-    case GX_VRAM_A | GX_VRAM_B | GX_VRAM_C:
-    case GX_VRAM_A | GX_VRAM_B | GX_VRAM_D:
-    case GX_VRAM_A | GX_VRAM_C | GX_VRAM_D:
-    case GX_VRAM_B | GX_VRAM_C | GX_VRAM_D:
-        g_texture_region_end = TEXTURE_BANK_SIZE * 2 + TEXTURE_BANK_SIZE;
-        break;
-    case GX_VRAM_A | GX_VRAM_B | GX_VRAM_C | GX_VRAM_D:
-        g_texture_region_end = TEXTURE_BANK_SIZE * 4;
-        break;
+        case GX_VRAM_A:
+        case GX_VRAM_B:
+        case GX_VRAM_C:
+        case GX_VRAM_D:
+            g_texture_region_end = TEXTURE_BANK_SIZE;
+            break;
+        case GX_VRAM_A | GX_VRAM_B:
+        case GX_VRAM_A | GX_VRAM_C:
+        case GX_VRAM_B | GX_VRAM_C:
+        case GX_VRAM_A | GX_VRAM_D:
+        case GX_VRAM_B | GX_VRAM_D:
+        case GX_VRAM_C | GX_VRAM_D:
+            g_texture_region_end = TEXTURE_BANK_SIZE * 2;
+            break;
+        case GX_VRAM_A | GX_VRAM_B | GX_VRAM_C:
+        case GX_VRAM_A | GX_VRAM_B | GX_VRAM_D:
+        case GX_VRAM_A | GX_VRAM_C | GX_VRAM_D:
+        case GX_VRAM_B | GX_VRAM_C | GX_VRAM_D:
+            g_texture_region_end = TEXTURE_BANK_SIZE * 2 + TEXTURE_BANK_SIZE;
+            break;
+        case GX_VRAM_A | GX_VRAM_B | GX_VRAM_C | GX_VRAM_D:
+            g_texture_region_end = TEXTURE_BANK_SIZE * 4;
+            break;
     }
 
     switch (pltt_banks) {
-    case 0:
-        break;
-    case GX_VRAM_F:
-    case GX_VRAM_G:
-        g_palette_region_end = TEXPLTT_BANK_FG_SIZE;
-        break;
-    case GX_VRAM_F | GX_VRAM_G:
-        g_palette_region_end = TEXPLTT_BANK_FG_SIZE * 2;
-        break;
-    case GX_VRAM_E:
-        g_palette_region_end = TEXPLTT_BANK_E_SIZE;
-        break;
-    case GX_VRAM_E | GX_VRAM_F:
-        g_palette_region_end = TEXPLTT_BANK_E_SIZE + TEXPLTT_BANK_FG_SIZE;
-        break;
-    case GX_VRAM_E | GX_VRAM_F | GX_VRAM_G:
-        g_palette_region_end = TEXPLTT_BANK_E_SIZE + TEXPLTT_BANK_FG_SIZE * 2;
-        break;
+        case 0:
+            break;
+        case GX_VRAM_F:
+        case GX_VRAM_G:
+            g_palette_region_end = TEXPLTT_BANK_FG_SIZE;
+            break;
+        case GX_VRAM_F | GX_VRAM_G:
+            g_palette_region_end = TEXPLTT_BANK_FG_SIZE * 2;
+            break;
+        case GX_VRAM_E:
+            g_palette_region_end = TEXPLTT_BANK_E_SIZE;
+            break;
+        case GX_VRAM_E | GX_VRAM_F:
+            g_palette_region_end = TEXPLTT_BANK_E_SIZE + TEXPLTT_BANK_FG_SIZE;
+            break;
+        case GX_VRAM_E | GX_VRAM_F | GX_VRAM_G:
+            g_palette_region_end = TEXPLTT_BANK_E_SIZE + TEXPLTT_BANK_FG_SIZE * 2;
+            break;
     }
 }
 
-void texture_init_regions(int texture_offset, int palette_offset) {
+void texture_init_regions(int texture_offset, int palette_offset)
+{
     texture_reset_regions();
     g_texture_next_slot = texture_offset;
     g_palette_next_slot = palette_offset;
 }
 
-int texture_get_next_texture_slot(void) {
+int texture_get_next_texture_slot(void)
+{
     return g_texture_next_slot;
 }
 
-int texture_get_next_palette_slot(void) {
+int texture_get_next_palette_slot(void)
+{
     return g_palette_next_slot;
 }
 
-void texture_get_sizes(int fmt, int width, int height, int color_count, u32 *tex_size, u32 *pltt_size) {
+void texture_get_sizes(int fmt, int width, int height, int color_count, u32* tex_size, u32* pltt_size)
+{
     switch (fmt) {
-    case GX_TEXFMT_NONE:
-        *tex_size = 0;
-        *pltt_size = 0;
-        break;
-    case GX_TEXFMT_A3I5:
-        *tex_size = width * height;
-        *pltt_size = color_count << 1;
-        break;
-    case GX_TEXFMT_PLTT4:
-        *tex_size = (unsigned)(width * height) >> 2;
-        *pltt_size = color_count << 1;
-        break;
-    case GX_TEXFMT_PLTT16:
-        *tex_size = (unsigned)(width * height) >> 1;
-        *pltt_size = color_count << 1;
-        break;
-    case GX_TEXFMT_PLTT256:
-        *tex_size = width * height;
-        *pltt_size = color_count << 1;
-        break;
-    case GX_TEXFMT_COMP4x4:
-        *tex_size = 0;
-        *pltt_size = 0;
-        break;
-    case GX_TEXFMT_A5I3:
-        *tex_size = width * height;
-        *pltt_size = color_count << 1;
-        break;
-    case GX_TEXFMT_DIRECT:
-        *tex_size = 0;
-        *pltt_size = 0;
-        break;
-    default:
-        break;
+        case GX_TEXFMT_NONE:
+            *tex_size = 0;
+            *pltt_size = 0;
+            break;
+        case GX_TEXFMT_A3I5:
+            *tex_size = width * height;
+            *pltt_size = color_count << 1;
+            break;
+        case GX_TEXFMT_PLTT4:
+            *tex_size = (unsigned)(width * height) >> 2;
+            *pltt_size = color_count << 1;
+            break;
+        case GX_TEXFMT_PLTT16:
+            *tex_size = (unsigned)(width * height) >> 1;
+            *pltt_size = color_count << 1;
+            break;
+        case GX_TEXFMT_PLTT256:
+            *tex_size = width * height;
+            *pltt_size = color_count << 1;
+            break;
+        case GX_TEXFMT_COMP4x4:
+            *tex_size = 0;
+            *pltt_size = 0;
+            break;
+        case GX_TEXFMT_A5I3:
+            *tex_size = width * height;
+            *pltt_size = color_count << 1;
+            break;
+        case GX_TEXFMT_DIRECT:
+            *tex_size = 0;
+            *pltt_size = 0;
+            break;
+        default:
+            break;
     }
 }
 
-Ov007Texture *Ov007Texture::create(int fmt, int tex_src, int sizeS, int sizeT, int pltt_src, unsigned short pltt_color_count) {
-    Ov007Texture *tex = (Ov007Texture *)menu_mem_alloc(0, sizeof(Ov007Texture));
+Ov007Texture* Ov007Texture::create(
+        int fmt, int tex_src, int sizeS, int sizeT, int pltt_src, unsigned short pltt_color_count
+)
+{
+    Ov007Texture* tex = (Ov007Texture*)menu_mem_alloc(0, sizeof(Ov007Texture));
     int width = TEXTURE_MIN_SIZE << sizeS;
     int height = TEXTURE_MIN_SIZE << sizeT;
     tex->clear_record();
     tex->fmt = fmt;
-    tex->tex_src = (const void *)tex_src;
+    tex->tex_src = (const void*)tex_src;
     tex->sizeS = sizeS;
     tex->sizeT = sizeT;
-    tex->pltt_src = (const void *)pltt_src;
+    tex->pltt_src = (const void*)pltt_src;
     tex->pltt_color_count = pltt_color_count;
     if (tex_src != 0)
         tex->flags |= OV007_TEXTURE_HAS_TEXELS;
@@ -149,12 +157,14 @@ Ov007Texture *Ov007Texture::create(int fmt, int tex_src, int sizeS, int sizeT, i
 }
 
 #pragma long_calls on
-void Ov007Texture::free_record() {
+void Ov007Texture::free_record()
+{
     menu_mem_free(this);
 }
 #pragma long_calls off
 
-void Ov007Texture::clear_record() {
+void Ov007Texture::clear_record()
+{
     this->flags = 0;
     this->fmt = 0;
     this->tex_src = 0;
@@ -168,7 +178,8 @@ void Ov007Texture::clear_record() {
     this->pltt_addr = 0;
 }
 
-void Ov007Texture::load_texels() {
+void Ov007Texture::load_texels()
+{
     if (!(flags & OV007_TEXTURE_HAS_TEXELS))
         return;
 
@@ -184,7 +195,8 @@ void Ov007Texture::load_texels() {
     }
 }
 
-void Ov007Texture::load_palette() {
+void Ov007Texture::load_palette()
+{
     if (!(flags & OV007_TEXTURE_HAS_PALETTE))
         return;
 
@@ -200,22 +212,32 @@ void Ov007Texture::load_palette() {
     }
 }
 
-void Ov007Texture::upload_to_vram() {
+void Ov007Texture::upload_to_vram()
+{
     load_texels();
     load_palette();
 }
 
-void Ov007Texture::bind_tex_image_param(u32 texGen, u32 repeat, u32 flip, u32 color0) {
+void Ov007Texture::bind_tex_image_param(u32 texGen, u32 repeat, u32 flip, u32 color0)
+{
     if (this != 0) {
-        G3_TexImageParam((GXTexFmt)this->fmt, (GXTexGen)texGen, (GXTexSizeS)this->sizeS,
-                         (GXTexSizeT)this->sizeT, (GXTexRepeat)repeat, (GXTexFlip)flip,
-                         (GXTexPlttColor0)color0, this->texAddr);
+        G3_TexImageParam(
+                (GXTexFmt)this->fmt,
+                (GXTexGen)texGen,
+                (GXTexSizeS)this->sizeS,
+                (GXTexSizeT)this->sizeT,
+                (GXTexRepeat)repeat,
+                (GXTexFlip)flip,
+                (GXTexPlttColor0)color0,
+                this->texAddr
+        );
     } else {
         reg_G3_TEXIMAGE_PARAM = TEXIMAGE_PARAM_NONE;
     }
 }
 
-void Ov007Texture::bind_palette() {
+void Ov007Texture::bind_palette()
+{
     if (this) {
         G3_TexPlttBase(pltt_addr, (GXTexFmt)fmt);
     } else {

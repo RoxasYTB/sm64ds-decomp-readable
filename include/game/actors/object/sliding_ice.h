@@ -20,7 +20,7 @@ struct daObjSlIceBlock_c : dBgActor_c {
     int init_resources();
     int Render();
 
-    virtual void on_hit_by_mega_char(daPly_c &player);
+    virtual void on_hit_by_mega_char(daPly_c& player);
 };
 
 typedef char DaObjSlIceBlockCSizeMustBe0x32c[sizeof(daObjSlIceBlock_c) == 0x32c ? 1 : -1];

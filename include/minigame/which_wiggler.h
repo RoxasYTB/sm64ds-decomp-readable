@@ -15,7 +15,7 @@ struct dScMgHanachan_c : dScMgBase_c {
     typedef void (dScMgHanachan_c::*Phase)();
     Phase m_phase;
     s32 m_delay;
-    s32 m_phase_timer; 
+    s32 m_phase_timer;
 
     s32 m_time_left;
     s32 m_time_tick;
@@ -51,8 +51,10 @@ struct dScMgHanachan_c : dScMgBase_c {
         u8 face;
         u8 pad96[2];
 
-        Wiggler() {}
-        ~Wiggler() {}
+        Wiggler()
+        { }
+        ~Wiggler()
+        { }
 
         void Update();
         void state_hold();
@@ -66,7 +68,7 @@ struct dScMgHanachan_c : dScMgBase_c {
 
         void update_sway();
         void move();
-        int hit_test(const Vector2 *);
+        int hit_test(const Vector2*);
         int is_star_visible();
         void stop_if_idle();
         void on_touched();
@@ -87,7 +89,7 @@ struct dScMgHanachan_c : dScMgBase_c {
         void spawn(int, int);
     };
     Wiggler m_wiggler[15];
-    Wiggler *m_target;
+    Wiggler* m_target;
     u8 m_hit;
 
     void phase_none_a();
@@ -103,10 +105,8 @@ struct dScMgHanachan_c : dScMgBase_c {
     void phase_setup_round();
 };
 
-typedef char
-    DScMgHanachanCPhaseSizeMustBe0x08[sizeof(dScMgHanachan_c::Phase) == 0x08 ? 1 : -1];
-typedef char
-    DScMgHanachanCWigglerSizeMustBe0x98[sizeof(dScMgHanachan_c::Wiggler) == 0x98 ? 1 : -1];
+typedef char DScMgHanachanCPhaseSizeMustBe0x08[sizeof(dScMgHanachan_c::Phase) == 0x08 ? 1 : -1];
+typedef char DScMgHanachanCWigglerSizeMustBe0x98[sizeof(dScMgHanachan_c::Wiggler) == 0x98 ? 1 : -1];
 typedef char DScMgHanachanCSizeMustBe0x4f68[sizeof(dScMgHanachan_c) == 0x4f68 ? 1 : -1];
 
 #endif

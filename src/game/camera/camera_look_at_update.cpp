@@ -6,17 +6,17 @@
 
 #define LOOKTARGET_VERT_LIMIT 0x2800
 
-extern "C" {
-}
+extern "C" { }
 
-int dCamera_c::look_target_state_main() {
+int dCamera_c::look_target_state_main()
+{
     Vector3 eye;
     Vector3 aim;
-    Vector3 *target;
+    Vector3* target;
     s32 horz_angle;
     s32 eye_dist;
     {
-        Vector3 *p = &this->m_target_player->m_pos;
+        Vector3* p = &this->m_target_player->m_pos;
         eye.x = p->x;
         eye.y = p->y;
         eye.z = p->z;
@@ -28,7 +28,7 @@ int dCamera_c::look_target_state_main() {
         aim.x = eye.x;
         aim.y = eye.y;
         aim.z = eye.z;
-        if (((daPly_c *)this->m_target_player)->m_owl_far_camera != 0) {
+        if (((daPly_c*)this->m_target_player)->m_owl_far_camera != 0) {
             eye_dist = FX32_CONST(208);
         }
         horz_angle = this->m_target_player->m_angle.y;
@@ -56,7 +56,7 @@ int dCamera_c::look_target_state_main() {
         }
         fall = DEG(45);
         {
-            Vector3 *player_pos = &this->m_target_player->m_pos;
+            Vector3* player_pos = &this->m_target_player->m_pos;
             s32 fall_dist = vec3_dist(this->m_look_target, player_pos);
             s32 t = fall_dist - FX32_CONST(512);
             if (t > 0) {

@@ -19,30 +19,42 @@
 
 extern Vector3 s_ey_bm_collider_offset;
 
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daEyBm_c *da_ey_bm_c_class_init() {
+daEyBm_c* da_ey_bm_c_class_init()
+{
     return new daEyBm_c();
 }
 
-extern "C" SpawnInfo<daEyBm_c> g_profile_eyekun_beam = {
-    da_ey_bm_c_class_init, 0x0108, 0x007a, 0x00000002, 0, 0x00019000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daEyBm_c> g_profile_eyekun_beam
+        = { da_ey_bm_c_class_init, 0x0108, 0x007a, 0x00000002, 0, 0x00019000, 0x01000000, 0x01000000 };
 
-int daEyBm_c::init_resources() {
+int daEyBm_c::init_resources()
+{
     if (!m_shadow_model.init_cylinder())
         return 0;
 
-    md_cc_ac_pos_c.Init(this, s_ey_bm_collider_offset, FX32_CONST(35), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    md_cc_ac_pos_c.Init(
+            this,
+            s_ey_bm_collider_offset,
+            FX32_CONST(35),
+            FX32_CONST(60),
+            DCC_CHAR_MOVEMENT | DCC_ENEMY,
+            DCC_YOSHI_TONGUE
+    );
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
@@ -56,7 +68,8 @@ int daEyBm_c::init_resources() {
     return 1;
 }
 
-int daEyBm_c::Behavior() {
+int daEyBm_c::Behavior()
+{
     Vector3 offset;
     Vector3 velocity;
     if (is_in_yoshi_mouth(this))
@@ -91,20 +104,26 @@ int daEyBm_c::Behavior() {
     return 1;
 }
 
-int daEyBm_c::Render() {
-    m_particle1 =
-        Particle::System::new_clean_particle(m_particle1, PTCL_MR_I_BEAM_A, m_pos.x, m_pos.y, m_pos.z, 0);
-    m_particle2 =
-        Particle::System::new_clean_particle(m_particle2, PTCL_MR_I_BEAM_B, m_pos.x, m_pos.y, m_pos.z, 0);
+int daEyBm_c::Render()
+{
+    m_particle1 = Particle::System::new_clean_particle(
+            m_particle1, PTCL_MR_I_BEAM_A, m_pos.x, m_pos.y, m_pos.z, 0
+    );
+    m_particle2 = Particle::System::new_clean_particle(
+            m_particle2, PTCL_MR_I_BEAM_B, m_pos.x, m_pos.y, m_pos.z, 0
+    );
     return 1;
 }
-void daEyBm_c::on_pending_destroy() {}
+void daEyBm_c::on_pending_destroy()
+{ }
 
-int daEyBm_c::cleanup_resources() {
+int daEyBm_c::cleanup_resources()
+{
     return 1;
 }
 
-void daEyBm_c::update_shadow() {
+void daEyBm_c::update_shadow()
+{
     m_matrix.t.x = m_pos.x >> 3;
     m_matrix.t.y = m_pos.y >> 3;
     m_matrix.t.z = m_pos.z >> 3;
@@ -119,11 +138,12 @@ void daEyBm_c::update_shadow() {
     drop_shadow_rad_height(m_shadow_model, m_matrix, FX32_CONST(80), depth, EYBM_SHADOW_ALPHA);
 }
 
-void daEyBm_c::hurt_player() {
+void daEyBm_c::hurt_player()
+{
     u32 ownerID = md_cc_ac_pos_c.other_owner;
     if (!ownerID)
         return;
-    dActor_c *found = dActor_c::find_with_id(ownerID);
+    dActor_c* found = dActor_c::find_with_id(ownerID);
     if (!found)
         return;
     if (!is_player_actor(found))
@@ -131,7 +151,7 @@ void daEyBm_c::hurt_player() {
     if (md_cc_ac_pos_c.hit_flags & DCC_YOSHI_TONGUE)
         return;
 
-    daPly_c *player = (daPly_c *)found;
+    daPly_c* player = (daPly_c*)found;
     if (player->m_is_vanish)
         return;
 
@@ -143,18 +163,21 @@ void daEyBm_c::hurt_player() {
     spawn_destroy_effect();
 }
 
-void daEyBm_c::update_collision(dBgCh_Actr &collision) {
+void daEyBm_c::update_collision(dBgCh_Actr& collision)
+{
     d_bg_ch_actr_update_discrete_no_lava_veneer(&collision);
     if (collision.is_on_ground() || collision.is_on_wall())
         spawn_destroy_effect();
 }
 
-void daEyBm_c::spawn_destroy_effect() {
+void daEyBm_c::spawn_destroy_effect()
+{
     m_particle1 = Particle::System::New(0, PTCL_MR_I_BEAM_BURST, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     mark_for_destruction();
 }
 
-int daEyBm_c::on_yoshi_try_eat() {
+int daEyBm_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_SWALLOW;
 }
 

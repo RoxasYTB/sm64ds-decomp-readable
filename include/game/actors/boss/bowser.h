@@ -19,8 +19,8 @@ struct daKpa_c : dActor_c {
 
     dCcAcPos_c md_cc_ac_pos_c;
 
-    daPly_c *m_target_player;
-    daPly_c *m_grabbed_player;
+    daPly_c* m_target_player;
+    daPly_c* m_grabbed_player;
     s32 m_tail_unique_id;
 
     u32 m_arena_bg_unique_id;
@@ -42,39 +42,39 @@ struct daKpa_c : dActor_c {
     u16 m_step_counter;
     u16 m_fire_timer;
     s16 m_spin_speed;
-    u8  pad_404[0x2];
+    u8 pad_404[0x2];
     s16 m_angle_to_target;
     s16 m_angle_to_center;
-    u8  pad_40a[0x2];
+    u8 pad_40a[0x2];
     s32 m_state;
     s32 m_hold_state;
-    u8  m_variant_id;
-    u8  m_pick_toggle;
+    u8 m_variant_id;
+    u8 m_pick_toggle;
     u8 m_choose_jump_only;
-    u8  pad_417[0x1];
+    u8 pad_417[0x1];
     u32 m_cond_flags;
-    u8  m_opacity;
-    u8  m_target_opacity;
-    s8  m_health;
-    u8  pad_41f[0x1];
+    u8 m_opacity;
+    u8 m_target_opacity;
+    s8 m_health;
+    u8 pad_41f[0x1];
     u16 m_unused_word;
-    u8  m_airborne;
-    u8  m_step;
+    u8 m_airborne;
+    u8 m_step;
     u8 m_talk_step;
-    u8  m_hold_step;
-    u8  m_drops_shadow;
-    u8  m_bounce_on_land;
-    u8  m_fireball_shots;
-    u8  m_skip_idle_roll;
-    u8  m_vanish_chance;
-    u8  m_cap_actor_alive;
+    u8 m_hold_step;
+    u8 m_drops_shadow;
+    u8 m_bounce_on_land;
+    u8 m_fireball_shots;
+    u8 m_skip_idle_roll;
+    u8 m_vanish_chance;
+    u8 m_cap_actor_alive;
 
     Vector3 m_cam_look_at;
     Vector3 m_cam_pos;
-    u8  m_cutscene_step;
-    u8  m_cutscene_timer;
-    u8  m_footfall_latch;
-    u8  pad_447[0x1];
+    u8 m_cutscene_step;
+    u8 m_cutscene_timer;
+    u8 m_footfall_latch;
+    u8 pad_447[0x1];
     s32 m_particle_handle;
     s32 m_sound_handle;
     s32 m_sound_id;
@@ -146,7 +146,7 @@ struct daKpa_c : dActor_c {
     int set_anim_look_up_and_walk();
     void update_model_matrix();
     bool bowser_is_anim_at_last_frame();
-    void bounce_effects(u16 *counter);
+    void bounce_effects(u16* counter);
     void spawn_shockwave();
 };
 

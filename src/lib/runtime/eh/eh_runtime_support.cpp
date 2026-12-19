@@ -5,11 +5,13 @@ typedef void (*terminate_handler)();
 
 extern terminate_handler thandler;
 
-void dthandler() {
+void dthandler()
+{
     abort();
 }
 
-void terminate() {
+void terminate()
+{
     thandler();
 }
 }

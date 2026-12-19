@@ -30,17 +30,17 @@ extern ClsnFile g_km3_rift_collision_file;
 extern ClsnFile g_km2_susumu_collision_file;
 extern ModelFile g_km3_rift_model_file;
 extern ModelFile g_km2_susumu_model_file;
-extern SharedFilePtr *const g_linelift2_collision_files[2] = {
+extern SharedFilePtr* const g_linelift2_collision_files[2] = {
     &g_km3_rift_collision_file,
     &g_km2_susumu_collision_file,
 };
-extern SharedFilePtr *const g_linelift2_model_files[2] = {
+extern SharedFilePtr* const g_linelift2_model_files[2] = {
     &g_km3_rift_model_file,
     &g_km2_susumu_model_file,
 };
 extern CLPSBlock s_km3_rift_clps_block;
 extern CLPSBlock s_km2_susumu_clps_block;
-CLPSBlock *g_linelift2_clps_blocks[2] = {
+CLPSBlock* g_linelift2_clps_blocks[2] = {
     &s_km3_rift_clps_block,
     &s_km2_susumu_clps_block,
 };
@@ -55,32 +55,42 @@ enum {
 static const int c_sink_depth = 0x1e000;
 static const int c_sink_rate = 0x5000;
 
-daLinelift2_c *da_linelift2_c_class_init_km3_lift() {
+daLinelift2_c* da_linelift2_c_class_init_km3_lift()
+{
     return new daLinelift2_c();
 }
 
-daLinelift2_c *da_linelift2_c_class_init_km2_susumu() {
+daLinelift2_c* da_linelift2_c_class_init_km2_susumu()
+{
     return new daLinelift2_c();
 }
 
 #pragma long_calls on
-void daLinelift2_c::StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider) {
-    ((daLinelift2_c *)lift)->on_stood_on(rider);
+void daLinelift2_c::StoodOnCallback(dBgW* collider, dActor_c* lift, dActor_c* rider)
+{
+    ((daLinelift2_c*)lift)->on_stood_on(rider);
 }
 #pragma long_calls off
 
-void daLinelift2_c::on_stood_on(dActor_c *rider) {
+void daLinelift2_c::on_stood_on(dActor_c* rider)
+{
     unsigned char isPlayer = rider->actorID == kPlayerActorID;
     if (isPlayer)
         m_is_pressed = 1;
 }
 
-int daLinelift2_c::init_resources() {
+int daLinelift2_c::init_resources()
+{
     m_variant = param1 >> 8;
     m_model.set_file(dExtSimpleModel_c::load_file(*g_linelift2_model_files[m_variant]), 1, -1);
 
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*g_linelift2_collision_files[m_variant]), m_clsn_mat, LINELIFT2_CLSN_SCALE,
-                          m_angle.y, *g_linelift2_clps_blocks[m_variant]);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*g_linelift2_collision_files[m_variant]),
+            m_clsn_mat,
+            LINELIFT2_CLSN_SCALE,
+            m_angle.y,
+            *g_linelift2_clps_blocks[m_variant]
+    );
 
     update_clsn_pos_and_rot();
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
@@ -105,7 +115,8 @@ int daLinelift2_c::init_resources() {
     return 1;
 }
 
-int daLinelift2_c::Behavior() {
+int daLinelift2_c::Behavior()
+{
     int old = m_state;
     (this->*g_linelift2_state_funcs[old])();
     m_state_timer += 1;
@@ -129,19 +140,22 @@ int daLinelift2_c::Behavior() {
     return 1;
 }
 
-int daLinelift2_c::Render() {
+int daLinelift2_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daLinelift2_c::cleanup_resources() {
+int daLinelift2_c::cleanup_resources()
+{
     g_linelift2_model_files[m_variant]->Release();
     g_linelift2_collision_files[m_variant]->Release();
     m_mesh_collider.disable();
     return 1;
 }
 
-void daLinelift2_c::state_wait() {
+void daLinelift2_c::state_wait()
+{
     if (m_is_pressed != 0) {
         if (m_state_timer <= WAIT_FRAMES)
             return;
@@ -160,7 +174,8 @@ void daLinelift2_c::state_wait() {
     m_state_timer = 0;
 }
 
-void daLinelift2_c::state_forward() {
+void daLinelift2_c::state_forward()
+{
     if (step_along_path() == -1) {
         m_state = STATE_RETURN;
     }
@@ -173,7 +188,8 @@ void daLinelift2_c::state_forward() {
     }
 }
 
-void daLinelift2_c::state_return() {
+void daLinelift2_c::state_return()
+{
     s16 old = m_angle.y;
     m_angle.y = m_base_angle_y + DEG(180);
     if (old != m_angle.y) {
@@ -193,7 +209,8 @@ void daLinelift2_c::state_return() {
     m_angle.y = m_base_angle_y;
 }
 
-int daLinelift2_c::step_along_path() {
+int daLinelift2_c::step_along_path()
+{
     int result;
     VEC_Add(&m_pos, &m_speed, &m_pos);
     if (vec3_dist(&m_pos, &m_target_pos) < (m_horz_speed >> 1)) {
@@ -234,7 +251,8 @@ int daLinelift2_c::step_along_path() {
     return 0;
 }
 
-void daLinelift2_c::set_velocity_toward(const Vector3 *to, const Vector3 *from) {
+void daLinelift2_c::set_velocity_toward(const Vector3* to, const Vector3* from)
+{
     Vector3 d;
     vec3_sub(&d, to, from);
     m_prev_angle.y = cstd::atan2(d.x, d.z);

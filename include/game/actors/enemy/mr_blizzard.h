@@ -15,7 +15,9 @@ struct daSnowman_c : dEnemyBase_c {
         int (daSnowman_c::*execute)();
 
         State(int (daSnowman_c::*enter_fn)(), int (daSnowman_c::*execute_fn)())
-            : enter(enter_fn), execute(execute_fn) {}
+            : enter(enter_fn)
+            , execute(execute_fn)
+        { }
     };
 
     dCcAcPos_c md_cc_ac_pos_c;
@@ -25,22 +27,22 @@ struct daSnowman_c : dEnemyBase_c {
     Matrix4x3 m_shadow_matrix;
 
     Matrix4x3 m_cap_matrix;
-    State *m_state;
+    State* m_state;
 
     u32 m_snowball_id;
     s32 m_cap_unique_id;
-    u8  pad_404[0x4];
+    u8 pad_404[0x4];
 
     s32 m_step;
     s32 m_closest_player_idx;
     s32 m_timer;
     s16 m_init_angle_y;
-    u8  pad_416[0x2];
+    u8 pad_416[0x2];
     s32 mPathId;
     s32 m_type;
     s32 m_path_node_count;
     s32 m_path_node_index;
-    u8  pad_428[0xc];
+    u8 pad_428[0xc];
     Vector3 m_hand_pos;
     Vector3 m_cap_pos;
     Vector3 m_home_pos;
@@ -49,14 +51,14 @@ struct daSnowman_c : dEnemyBase_c {
     u32 mParticleID1;
     u32 m_particle_id2;
 
-    u8  m_death_sound;
+    u8 m_death_sound;
 
-    u8  m_cap_phase;
-    u8  pad_46a[0x2];
+    u8 m_cap_phase;
+    u8 pad_46a[0x2];
 
     virtual ~daSnowman_c();
 
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -88,7 +90,7 @@ struct daSnowman_c : dEnemyBase_c {
     int state_hop_enter();
     int state_walk_execute();
     int state_walk_enter();
-    int set_state(State *state);
+    int set_state(State* state);
     void update_model_matrices();
 };
 

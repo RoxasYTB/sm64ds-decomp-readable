@@ -3,13 +3,15 @@
 
 int sDgtOverlayTableMode;
 
-int DGT_SetOverlayTableMode(int flag) {
+int DGT_SetOverlayTableMode(int flag)
+{
     int prev = sDgtOverlayTableMode;
     sDgtOverlayTableMode = flag;
     return prev;
 }
 
-int SHA1Reset(SHA1Context *context) {
+int SHA1Reset(SHA1Context* context)
+{
     if (context == 0)
         return 1;
     context->Length_Low = 0;
@@ -25,9 +27,10 @@ int SHA1Reset(SHA1Context *context) {
     return 0;
 }
 
-extern void SHA1PadMessage(SHA1Context *context);
+extern void SHA1PadMessage(SHA1Context* context);
 
-int SHA1Result(SHA1Context *context, unsigned char *out) {
+int SHA1Result(SHA1Context* context, unsigned char* out)
+{
     int i;
     unsigned int r;
     if (context == 0 || out == 0)
@@ -51,9 +54,10 @@ int SHA1Result(SHA1Context *context, unsigned char *out) {
     return 0;
 }
 
-extern void SHA1ProcessMessageBlock(SHA1Context *context);
+extern void SHA1ProcessMessageBlock(SHA1Context* context);
 
-int SHA1Input(SHA1Context *context, const u8 *p, int count) {
+int SHA1Input(SHA1Context* context, const u8* p, int count)
+{
     if (count == 0)
         return 0;
     if (context == 0 || p == 0)
@@ -83,26 +87,27 @@ typedef struct {
     unsigned int w[4];
 } T4;
 
-T4 sSha1KTable = {{0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6}};
+T4 sSha1KTable = { { 0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6 } };
 
 #define SHA1CircularShift(bits, word) (((word) << (bits)) | ((word) >> (32 - (bits))))
 
-void SHA1ProcessMessageBlock(SHA1Context *context) {
+void SHA1ProcessMessageBlock(SHA1Context* context)
+{
     T4 K;
     int t;
     unsigned int temp;
     unsigned int W[SHA1_NUM_ROUNDS];
     unsigned int A, B, C, D, E;
     unsigned int save[2];
-    unsigned char *blk;
+    unsigned char* blk;
 
     K = sSha1KTable;
     blk = context->Message_Block;
     if (sDgtOverlayTableMode != 0) {
-        save[0] = ((unsigned int *)blk)[6];
-        save[1] = ((unsigned int *)blk)[14];
-        ((unsigned int *)blk)[6] = 0;
-        ((unsigned int *)blk)[14] = 0;
+        save[0] = ((unsigned int*)blk)[6];
+        save[1] = ((unsigned int*)blk)[14];
+        ((unsigned int*)blk)[6] = 0;
+        ((unsigned int*)blk)[14] = 0;
     }
 
     for (t = 0; t < SHA1_BLOCK_SIZE / 4; t++) {
@@ -166,12 +171,13 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     context->Message_Block_Index = 0;
 
     if (sDgtOverlayTableMode != 0) {
-        ((unsigned int *)blk)[6] = save[0];
-        ((unsigned int *)blk)[14] = save[1];
+        ((unsigned int*)blk)[6] = save[0];
+        ((unsigned int*)blk)[14] = save[1];
     }
 }
 
-void SHA1PadMessage(SHA1Context *context) {
+void SHA1PadMessage(SHA1Context* context)
+{
     if (context->Message_Block_Index > SHA1_LENGTH_OFFSET - 1) {
         context->Message_Block[context->Message_Block_Index++] = SHA1_PAD_BYTE;
         while (context->Message_Block_Index < SHA1_BLOCK_SIZE) {

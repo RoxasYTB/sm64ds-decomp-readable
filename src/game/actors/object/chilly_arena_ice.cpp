@@ -30,11 +30,11 @@ enum DaObjEwbIceCAssetId {
 struct CLPSBlock;
 
 struct EwbIceFileSlot {
-    SharedFilePtr *file;
+    SharedFilePtr* file;
     u8 pad[8];
 };
 struct EwbIceClpsSlot {
-    CLPSBlock *clps;
+    CLPSBlock* clps;
     u8 pad[8];
 };
 typedef char EwbIceFileSlotMustBe0xc[sizeof(EwbIceFileSlot) == 0xc ? 1 : -1];
@@ -82,9 +82,8 @@ enum {
     TILT_STEP = 0x80
 };
 
-extern "C" {
-}
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+extern "C" { }
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
 extern int g_level_min_y;
 
@@ -95,13 +94,16 @@ extern char s_ewb_ice_collision_column[];
 extern char s_ewb_ice_clps_column[];
 extern DaObjEwbIceState s_ewb_ice_settled_state;
 
-daObjEwbIce_c::~daObjEwbIce_c() {}
+daObjEwbIce_c::~daObjEwbIce_c()
+{ }
 
-int daObjEwbIce_c::state_settled_update() {
+int daObjEwbIce_c::state_settled_update()
+{
     return 1;
 }
 
-int daObjEwbIce_c::state_settled_enter() {
+int daObjEwbIce_c::state_settled_enter()
+{
     Vector3 pos;
     int y;
 
@@ -121,7 +123,8 @@ int daObjEwbIce_c::state_settled_enter() {
     return 1;
 }
 
-int daObjEwbIce_c::state_arena_update() {
+int daObjEwbIce_c::state_arena_update()
+{
     m_wobble_amp = WOBBLE_AMP;
     if (dec_if_above0_short(&m_timer) != 0) {
         s16 angle;
@@ -152,13 +155,15 @@ int daObjEwbIce_c::state_arena_update() {
     return 1;
 }
 
-int daObjEwbIce_c::state_arena_enter() {
+int daObjEwbIce_c::state_arena_enter()
+{
     m_timer = ARENA_FRAMES;
     m_terminal_velocity = -DEATH_BELOW_VOID;
     return 1;
 }
 
-int daObjEwbIce_c::state_sink_update() {
+int daObjEwbIce_c::state_sink_update()
+{
     update_pos(0);
     if (m_timer < SINK_QUIET_BELOW) {
         m_vert_accel = 0;
@@ -176,7 +181,8 @@ int daObjEwbIce_c::state_sink_update() {
     return 1;
 }
 
-int daObjEwbIce_c::state_sink_enter() {
+int daObjEwbIce_c::state_sink_enter()
+{
     int neg = -SINK_SPEED;
     m_timer = SINK_FRAMES;
     m_vert_accel = neg;
@@ -184,46 +190,50 @@ int daObjEwbIce_c::state_sink_enter() {
     return 1;
 }
 
-int daObjEwbIce_c::state_report_update() {
+int daObjEwbIce_c::state_report_update()
+{
     if (dec_if_above0_short(&m_timer) == 1) {
-        char *boss = (char *)dActor_c::find_with_actor_id(ACTOR_KING_DONKETU, 0);
+        char* boss = (char*)dActor_c::find_with_actor_id(ACTOR_KING_DONKETU, 0);
         if (boss != 0) {
             switch (actorID) {
-            case ACTOR_EWB_ICE_A:
-                m_boss_id = ((dActor_c *)boss)->unique_id;
-                break;
-            case ACTOR_EWB_ICE_B: {
-                char *slot = boss + m_spawn_index * EWB_ICE_SLOT_STRIDE;
-                ((daKing_Donketu_c *)slot)->m_waypoints_a[0].x = m_pos.x;
-                ((daKing_Donketu_c *)slot)->m_waypoints_a[0].y = m_pos.y;
-                ((daKing_Donketu_c *)slot)->m_waypoints_a[0].z = m_pos.z;
-                break;
-            }
-            case ACTOR_EWB_ICE_C: {
-                char *slot = boss + m_spawn_index * EWB_ICE_SLOT_STRIDE;
-                ((daKing_Donketu_c *)slot)->m_waypoints_b[0].x = m_pos.x;
-                ((daKing_Donketu_c *)slot)->m_waypoints_b[0].y = m_pos.y;
-                ((daKing_Donketu_c *)slot)->m_waypoints_b[0].z = m_pos.z;
-                break;
-            }
+                case ACTOR_EWB_ICE_A:
+                    m_boss_id = ((dActor_c*)boss)->unique_id;
+                    break;
+                case ACTOR_EWB_ICE_B: {
+                    char* slot = boss + m_spawn_index * EWB_ICE_SLOT_STRIDE;
+                    ((daKing_Donketu_c*)slot)->m_waypoints_a[0].x = m_pos.x;
+                    ((daKing_Donketu_c*)slot)->m_waypoints_a[0].y = m_pos.y;
+                    ((daKing_Donketu_c*)slot)->m_waypoints_a[0].z = m_pos.z;
+                    break;
+                }
+                case ACTOR_EWB_ICE_C: {
+                    char* slot = boss + m_spawn_index * EWB_ICE_SLOT_STRIDE;
+                    ((daKing_Donketu_c*)slot)->m_waypoints_b[0].x = m_pos.x;
+                    ((daKing_Donketu_c*)slot)->m_waypoints_b[0].y = m_pos.y;
+                    ((daKing_Donketu_c*)slot)->m_waypoints_b[0].z = m_pos.z;
+                    break;
+                }
             }
         }
     }
     return 1;
 }
 
-int daObjEwbIce_c::state_report_enter() {
+int daObjEwbIce_c::state_report_enter()
+{
     return 1;
 }
 
-int daObjEwbIce_c::set_state(DaObjEwbIceState *state) {
+int daObjEwbIce_c::set_state(DaObjEwbIceState* state)
+{
     m_state = state;
     if (m_state->enter == 0)
         return 1;
     return (this->*(m_state->enter))();
 }
 
-void daObjEwbIce_c::kill() {
+void daObjEwbIce_c::kill()
+{
     Vector3 pos;
     Vector3 dust;
 
@@ -237,20 +247,23 @@ void daObjEwbIce_c::kill() {
     Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
 }
 
-int daObjEwbIce_c::cleanup_resources() {
+int daObjEwbIce_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    ((EwbIceFileSlot *)s_ewb_ice_model_column)[m_variant].file->Release();
-    ((EwbIceFileSlot *)s_ewb_ice_collision_column)[m_variant].file->Release();
+    ((EwbIceFileSlot*)s_ewb_ice_model_column)[m_variant].file->Release();
+    ((EwbIceFileSlot*)s_ewb_ice_collision_column)[m_variant].file->Release();
     return 1;
 }
 
-int daObjEwbIce_c::Render() {
+int daObjEwbIce_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjEwbIce_c::Behavior() {
+int daObjEwbIce_c::Behavior()
+{
     if (m_state->update != 0)
         (this->*(m_state->update))();
     matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
@@ -261,30 +274,31 @@ int daObjEwbIce_c::Behavior() {
     return 1;
 }
 
-int daObjEwbIce_c::init_resources() {
-    BMDFile *bmd;
-    KCLFile *kcl;
+int daObjEwbIce_c::init_resources()
+{
+    BMDFile* bmd;
+    KCLFile* kcl;
 
     switch (actorID) {
-    case ACTOR_EWB_ICE_A:
-        m_timer = REPORT_FRAMES;
-        m_variant = EWB_ICE_VARIANT_A;
-        break;
-    case ACTOR_EWB_ICE_B:
-        m_timer = REPORT_FRAMES;
-        m_spawn_index = s_ewb_ice_b_spawn_count[0];
-        s_ewb_ice_b_spawn_count[0]++;
-        m_variant = EWB_ICE_VARIANT_B;
-        break;
-    case ACTOR_EWB_ICE_C:
-        m_timer = REPORT_FRAMES;
-        m_spawn_index = s_ewb_ice_c_spawn_count[0];
-        s_ewb_ice_c_spawn_count[0]++;
-        m_variant = EWB_ICE_VARIANT_C;
-        break;
+        case ACTOR_EWB_ICE_A:
+            m_timer = REPORT_FRAMES;
+            m_variant = EWB_ICE_VARIANT_A;
+            break;
+        case ACTOR_EWB_ICE_B:
+            m_timer = REPORT_FRAMES;
+            m_spawn_index = s_ewb_ice_b_spawn_count[0];
+            s_ewb_ice_b_spawn_count[0]++;
+            m_variant = EWB_ICE_VARIANT_B;
+            break;
+        case ACTOR_EWB_ICE_C:
+            m_timer = REPORT_FRAMES;
+            m_spawn_index = s_ewb_ice_c_spawn_count[0];
+            s_ewb_ice_c_spawn_count[0]++;
+            m_variant = EWB_ICE_VARIANT_C;
+            break;
     }
 
-    bmd = dExtSimpleModel_c::load_file(*((EwbIceFileSlot *)s_ewb_ice_model_column)[m_variant].file);
+    bmd = dExtSimpleModel_c::load_file(*((EwbIceFileSlot*)s_ewb_ice_model_column)[m_variant].file);
     m_model.set_file(bmd, 1, -1);
     matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
@@ -294,9 +308,14 @@ int daObjEwbIce_c::init_resources() {
 
     {
         u8 variant = m_variant;
-        kcl = dBgW_Kc::load_file(*((EwbIceFileSlot *)s_ewb_ice_collision_column)[variant].file);
-        m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y,
-                              *(((EwbIceClpsSlot *)s_ewb_ice_clps_column)[variant].clps));
+        kcl = dBgW_Kc::load_file(*((EwbIceFileSlot*)s_ewb_ice_collision_column)[variant].file);
+        m_mesh_collider.set_file(
+                kcl,
+                m_clsn_mat,
+                FX32_CONST(1.0),
+                m_angle.y,
+                *(((EwbIceClpsSlot*)s_ewb_ice_clps_column)[variant].clps)
+        );
     }
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
@@ -308,8 +327,9 @@ int daObjEwbIce_c::init_resources() {
     return 1;
 }
 
-void daObjEwbIce_c::on_stood_on(dActor_c *other) {
-    daKing_Donketu_c *boss = static_cast<daKing_Donketu_c *>(other);
+void daObjEwbIce_c::on_stood_on(dActor_c* other)
+{
+    daKing_Donketu_c* boss = static_cast<daKing_Donketu_c*>(other);
     int is_boss = other->actorID == ACTOR_KING_DONKETU;
     if (is_boss == 0)
         return;
@@ -326,20 +346,24 @@ void daObjEwbIce_c::on_stood_on(dActor_c *other) {
 
 #pragma push
 #pragma long_calls on
-void daObjEwbIce_c::StoodOnCallback(dBgW *collider, daObjEwbIce_c *ice, dActor_c *other) {
+void daObjEwbIce_c::StoodOnCallback(dBgW* collider, daObjEwbIce_c* ice, dActor_c* other)
+{
     ice->on_stood_on(other);
 }
 #pragma pop
 
-daObjEwbIce_c *da_obj_ewb_ice_c_class_init_ewb_ice_c(void) {
+daObjEwbIce_c* da_obj_ewb_ice_c_class_init_ewb_ice_c(void)
+{
     return new daObjEwbIce_c;
 }
 
-daObjEwbIce_c *da_obj_ewb_ice_c_class_init_ewb_ice_b(void) {
+daObjEwbIce_c* da_obj_ewb_ice_c_class_init_ewb_ice_b(void)
+{
     return new daObjEwbIce_c;
 }
 
-daObjEwbIce_c *da_obj_ewb_ice_c_class_init_ewb_ice_a(void) {
+daObjEwbIce_c* da_obj_ewb_ice_c_class_init_ewb_ice_a(void)
+{
     return new daObjEwbIce_c;
 }
 

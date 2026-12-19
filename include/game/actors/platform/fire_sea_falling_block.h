@@ -5,12 +5,12 @@
 #include "game/actors/platform/falling_block.h"
 
 struct daObjKm2_Fall_Block_c : daObjFallBlock_c {
-    virtual ~daObjKm2_Fall_Block_c() {}
+    virtual ~daObjKm2_Fall_Block_c()
+    { }
     virtual s32 cleanup_resources();
     virtual s32 init_resources();
 };
 
-typedef char DaObjKm2FallBlockCSizeMustBe0x34c[
-    sizeof(daObjKm2_Fall_Block_c) == 0x34c ? 1 : -1];
+typedef char DaObjKm2FallBlockCSizeMustBe0x34c[sizeof(daObjKm2_Fall_Block_c) == 0x34c ? 1 : -1];
 
 #endif

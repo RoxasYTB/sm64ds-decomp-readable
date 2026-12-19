@@ -18,9 +18,9 @@ struct daWanwan_c : dEnemyBase_c {
     Vector3 m_link_pos[7];
 
     Vector3 m_link_delta[7];
-    u8  pad_5cc[4];
+    u8 pad_5cc[4];
     s32 m_link_floor_y[6];
-    u8  pad_5e8[4];
+    u8 pad_5e8[4];
 
     Vector3 m_spawn_pos;
     s32 m_chain_extension;
@@ -30,16 +30,17 @@ struct daWanwan_c : dEnemyBase_c {
     s16 m_target_ang_y;
     u8 m_release_step;
     u8 m_chain_broken;
-    u8  pad_606[2];
+    u8 pad_606[2];
     s32 m_stump_unique_id;
     s32 m_fence_unique_id;
     s32 m_state;
-    u8  pad_614[4];
+    u8 pad_614[4];
     s32 m_release_speed;
     u8 m_is_on_ground;
-    u8  m_was_on_ground;
+    u8 m_was_on_ground;
 
-    virtual ~daWanwan_c() {}
+    virtual ~daWanwan_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

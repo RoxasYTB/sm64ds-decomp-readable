@@ -1,8 +1,9 @@
 #include "menu/item/item_state.h"
 #include "menu/item/menu_item.h"
 
-void Ov007Item::set_slide_position(int t) {
-    Ov007ItemLayout *layout = this->layout;
+void Ov007Item::set_slide_position(int t)
+{
+    Ov007ItemLayout* layout = this->layout;
     int dx = layout->slide_x << 12;
     if (t < FX32_CONST(1.0)) {
         if (t <= 0)

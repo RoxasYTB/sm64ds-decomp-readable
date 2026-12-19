@@ -1,7 +1,8 @@
 #include "menu/gfx2d/menu_sprite.h"
 #include "nitro/fx/fx_vector.h"
 
-void Ov007Sprite::draw_relative(Ov007Sprite *child, struct Ov007Camera *camera) {
+void Ov007Sprite::draw_relative(Ov007Sprite* child, struct Ov007Camera* camera)
+{
     int saved_depth, saved_x, saved_y;
 
     child->scale_x = scale_x;

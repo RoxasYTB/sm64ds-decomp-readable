@@ -24,33 +24,33 @@ typedef struct Ov007SwingParams {
     s16 max_normal_x;
     s16 max_normal_y;
 #ifdef __cplusplus
-    Ov007Swing *create_swing();
+    Ov007Swing* create_swing();
 #endif
 } Ov007SwingParams;
 
 typedef char Ov007SwingParamsSizeMustBe0x30[sizeof(Ov007SwingParams) == 0x30 ? 1 : -1];
 
 typedef struct Ov007Swing {
-    Ov007Mesh *mesh;
-    Ov007SwingParams *params;
+    Ov007Mesh* mesh;
+    Ov007SwingParams* params;
     int mesh_point;
     VecFx32 anchor;
 
-    VecFx32 *chain_positions;
+    VecFx32* chain_positions;
 
-    Ov007PointList *chain;
+    Ov007PointList* chain;
     VecFx32 x_point_pos[2];
     VecFx32 y_point_pos[2];
-    Ov007Follower *x_points[2];
-    Ov007Follower *y_points[2];
-    Ov007Link *x_links[2];
-    Ov007Link *y_links[2];
+    Ov007Follower* x_points[2];
+    Ov007Follower* y_points[2];
+    Ov007Link* x_links[2];
+    Ov007Link* y_links[2];
 #ifdef __cplusplus
     void free_swing();
-    void place_swing(VecFx32 *pos, int w, int h);
-    void bind_to_mesh(Ov007Mesh *mesh);
+    void place_swing(VecFx32* pos, int w, int h);
+    void bind_to_mesh(Ov007Mesh* mesh);
     void step_swing(int shift);
-    void get_sprite_offset(VecFx32 *offset, u16 *rot_x, u16 *rot_y);
+    void get_sprite_offset(VecFx32* offset, u16* rot_x, u16* rot_y);
 #endif
 } Ov007Swing;
 

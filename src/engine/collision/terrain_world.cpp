@@ -9,25 +9,30 @@
 extern "C" {
 u8 g_default_clps[0x68];
 }
-extern int surface_info_test_flag0_x20(int *clps_words);
+extern int surface_info_test_flag0_x20(int* clps_words);
 
-void dBgW_Kc::set_depth_dir_min_dot(fx32 value) {
+void dBgW_Kc::set_depth_dir_min_dot(fx32 value)
+{
     depth_dir_min_dot = value;
 }
 
-void dBgW_Kc::set_edge_tolerance_shift(int value) {
+void dBgW_Kc::set_edge_tolerance_shift(int value)
+{
     if (value < 0)
         value = 0;
     edge_tolerance_shift = value;
 }
 
-dBgW::dBgW() {
+dBgW::dBgW()
+{
     Reset();
 }
 
-dBgW::~dBgW() {}
+dBgW::~dBgW()
+{ }
 
-void dBgW::Reset() {
+void dBgW::Reset()
+{
     owner = 0;
     owner_unique_id = -1;
     slot_idx = NUM_MESH_COLLIDERS;
@@ -37,9 +42,11 @@ void dBgW::Reset() {
     clip_offset_y = 0;
 }
 
-void dBgW::virtual08() {}
+void dBgW::virtual08()
+{ }
 
-void dBgW::set_actor(dActor_c *actor) {
+void dBgW::set_actor(dActor_c* actor)
+{
     if (actor == 0) {
         owner = 0;
         owner_unique_id = -1;
@@ -49,9 +56,11 @@ void dBgW::set_actor(dActor_c *actor) {
     }
 }
 
-bool dBgCh::should_pass_through_impl(void *unused, const CLPS &surface_properties, const dBgCh &query,
-                                  bool check_type14) {
-    int *clps_words = (int *)&surface_properties;
+bool dBgCh::should_pass_through_impl(
+        void* unused, const CLPS& surface_properties, const dBgCh& query, bool check_type14
+)
+{
+    int* clps_words = (int*)&surface_properties;
     bool rule_applies = false;
 
     if (surface_info_test_flag0_x20(clps_words)) {
@@ -89,95 +98,117 @@ bool dBgCh::should_pass_through_impl(void *unused, const CLPS &surface_propertie
     return false;
 }
 
-int dBgW::detect_clsn(dBgCh_Gnd &ray) {
+int dBgW::detect_clsn(dBgCh_Gnd& ray)
+{
     return 0;
 }
 
-int dBgW::detect_clsn(dBgCh_Lin &ray) {
+int dBgW::detect_clsn(dBgCh_Lin& ray)
+{
     return 0;
 }
 
-int dBgW::detect_clsn(dBgCh_SphCrr &sphere) {
+int dBgW::detect_clsn(dBgCh_SphCrr& sphere)
+{
     return 0;
 }
 
-void dBgW::before_clsn(dBgPi &res, dActor_c *actor, Vector3 &pos, Vector316 *motion_ang,
-                      Vector316 *ang) {
+void dBgW::before_clsn(dBgPi& res, dActor_c* actor, Vector3& pos, Vector316* motion_ang, Vector316* ang)
+{
     before_clsn_callback(*this, actor, res, pos, motion_ang, ang);
 }
 
-int dBgW::transform_pos(const Vector3 &pos, Vector3 &res) {
+int dBgW::transform_pos(const Vector3& pos, Vector3& res)
+{
     return 0;
 }
 
-s16 dBgW::get_angular_vel_y() {
+s16 dBgW::get_angular_vel_y()
+{
     return 0;
 }
 
-void dBgW::get_velocity(Vector3 &res) {
+void dBgW::get_velocity(Vector3& res)
+{
     res.z = 0;
     res.y = res.z;
     res.x = res.y;
 }
 
-int dBgW::get_slot_index() const {
+int dBgW::get_slot_index() const
+{
     return slot_idx;
 }
 
-void dBgW::set_slot_index(int slot) {
+void dBgW::set_slot_index(int slot)
+{
     slot_idx = slot;
 }
 
-void dBgW::clear_slot_index() {
+void dBgW::clear_slot_index()
+{
     slot_idx = NUM_MESH_COLLIDERS;
 }
 
-int dBgW::is_enabled() {
+int dBgW::is_enabled()
+{
     return slot_idx != NUM_MESH_COLLIDERS;
 }
 
-void dBgW::set_before_clsn_callback(BeforeClsnCallback callback) {
+void dBgW::set_before_clsn_callback(BeforeClsnCallback callback)
+{
     before_clsn_callback = callback;
 }
 
-BeforeClsnCallback dBgW::get_before_clsn_callback() const {
+BeforeClsnCallback dBgW::get_before_clsn_callback() const
+{
     return before_clsn_callback;
 }
 
-void dBgW::set_stood_on_callback(StoodOnCallback callback) {
+void dBgW::set_stood_on_callback(StoodOnCallback callback)
+{
     stood_on_callback = callback;
 }
 
-StoodOnCallback dBgW::get_stood_on_callback() const {
+StoodOnCallback dBgW::get_stood_on_callback() const
+{
     return stood_on_callback;
 }
 
-dActor_c *dBgW::get_actor() const {
+dActor_c* dBgW::get_actor() const
+{
     return owner;
 }
 
-s32 dBgW::get_actor_unique_id() const {
+s32 dBgW::get_actor_unique_id() const
+{
     return owner_unique_id;
 }
 
-void dBgW::set_clip_radius(fx32 radius) {
+void dBgW::set_clip_radius(fx32 radius)
+{
     clip_radius = radius;
 }
 
-fx32 dBgW::get_clip_radius() const {
+fx32 dBgW::get_clip_radius() const
+{
     return clip_radius;
 }
 
-void dBgW::set_clip_offset_y(fx32 offset_y) {
+void dBgW::set_clip_offset_y(fx32 offset_y)
+{
     clip_offset_y = offset_y;
 }
 
-fx32 dBgW::get_clip_offset_y() const {
+fx32 dBgW::get_clip_offset_y() const
+{
     return clip_offset_y;
 }
 
-void dBgW::update_pos_with_transform(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
-                                  Vector316 *motion_ang, Vector316 *ang) {
+void dBgW::update_pos_with_transform(
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+)
+{
     Vector3 prev_pos;
     prev_pos.x = pos.x;
     prev_pos.y = pos.y;
@@ -186,8 +217,10 @@ void dBgW::update_pos_with_transform(dBgW &clsn, dActor_c *clsn_actor, dBgPi &re
         return;
 }
 
-void dBgW::update_angs_with_angular_vel_y(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
-                                     Vector316 *motion_ang, Vector316 *ang) {
+void dBgW::update_angs_with_angular_vel_y(
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+)
+{
     int angular_velocity_y = clsn.get_angular_vel_y();
     if (ang)
         ang->y += angular_velocity_y;
@@ -195,14 +228,18 @@ void dBgW::update_angs_with_angular_vel_y(dBgW &clsn, dActor_c *clsn_actor, dBgP
         motion_ang->y += angular_velocity_y;
 }
 
-void dBgW::update_pos_and_angs(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
-                            Vector316 *motion_ang, Vector316 *ang) {
+void dBgW::update_pos_and_angs(
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+)
+{
     update_pos_with_transform(clsn, clsn_actor, res, pos, motion_ang, ang);
     update_angs_with_angular_vel_y(clsn, clsn_actor, res, pos, motion_ang, ang);
 }
 
-void dBgW::update_pos_with_velocity(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
-                                 Vector316 *motion_ang, Vector316 *ang) {
+void dBgW::update_pos_with_velocity(
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+)
+{
     Vector3 velocity;
     clsn.get_velocity(velocity);
     pos.x += velocity.x;
@@ -210,21 +247,25 @@ void dBgW::update_pos_with_velocity(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res
     pos.z += velocity.z;
 }
 
-void clear_active_mesh_colliders(void) {
+void clear_active_mesh_colliders(void)
+{
     int slot;
     for (slot = 0; slot < NUM_MESH_COLLIDERS; slot++)
         g_active_mesh_colliders[slot] = 0;
 }
 
-void dScStage_c::reset_mesh_colliders() {
+void dScStage_c::reset_mesh_colliders()
+{
     int slot;
     for (slot = 0; slot < NUM_MESH_COLLIDERS; slot++)
         g_active_mesh_colliders[slot] = 0;
 }
 
-void stage_render_hook_stub(void) {}
+void stage_render_hook_stub(void)
+{ }
 
-int dBgW::Enable(dActor_c *actor) {
+int dBgW::Enable(dActor_c* actor)
+{
     for (s32 slot = 0; slot < NUM_MESH_COLLIDERS; slot++) {
         if (g_active_mesh_colliders[slot] == 0) {
             set_actor(actor);
@@ -236,7 +277,8 @@ int dBgW::Enable(dActor_c *actor) {
     return 0;
 }
 
-int dBgW::disable() {
+int dBgW::disable()
+{
     int slot = get_slot_index();
     if (slot != NUM_MESH_COLLIDERS) {
         clear_slot_index();

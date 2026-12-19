@@ -21,7 +21,8 @@ struct daBgSnwmn_c : dActor_c {
 
     void update_model_transform();
 
-    virtual ~daBgSnwmn_c() {}
+    virtual ~daBgSnwmn_c()
+    { }
 };
 
 typedef char DaBgSnwmnCSizeMustBe0x1f0[sizeof(daBgSnwmn_c) == 0x1f0 ? 1 : -1];

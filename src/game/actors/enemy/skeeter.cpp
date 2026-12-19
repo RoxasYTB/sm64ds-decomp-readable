@@ -61,19 +61,19 @@
 struct BMDFile;
 struct BCAFile;
 
-extern "C" void vec3_lsl(Vector3 *out, const Vector3 *in, int n);
-extern "C" void vec3_asr(void *dst, void *src, int n);
-extern "C" int vec3_dist(const VecFx32 *a, const VecFx32 *b);
-extern "C" int vec3_horz_dist(const Vector3 *a, const Vector3 *b);
-extern "C" s16 vec3_horz_angle(const Vector3 *v0, const Vector3 *v1);
+extern "C" void vec3_lsl(Vector3* out, const Vector3* in, int n);
+extern "C" void vec3_asr(void* dst, void* src, int n);
+extern "C" int vec3_dist(const VecFx32* a, const VecFx32* b);
+extern "C" int vec3_horz_dist(const Vector3* a, const Vector3* b);
+extern "C" s16 vec3_horz_angle(const Vector3* v0, const Vector3* v1);
 extern "C" int AngleDiff(int a, int b);
-extern "C" int approach_angle(s16 *cur, s16 target, int divisor, int band, int max_step);
-extern "C" u16 dec_if_above0_short(u16 *p);
-extern "C" int random_int_internal(int *seed);
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+extern "C" int approach_angle(s16* cur, s16 target, int divisor, int band, int max_step);
+extern "C" u16 dec_if_above0_short(u16* p);
+extern "C" int random_int_internal(int* seed);
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
-int surface_info_test_flag0_x20(int *p);
-extern "C" int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr *clsn);
+int surface_info_test_flag0_x20(int* p);
+extern "C" int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr* clsn);
 
 extern int g_level_min_y;
 extern unsigned char g_game_mode;
@@ -95,31 +95,35 @@ extern daMenbo_c::state_fn s_water_chase_state[2];
 extern daMenbo_c::state_fn s_water_rest_state[2];
 extern daMenbo_c::state_fn s_patrol_state[2];
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
 daMenbo_c::~daMenbo_c()
-{
-}
+{ }
 
-void daMenbo_c::update_leg_ripples() {
+void daMenbo_c::update_leg_ripples()
+{
     int zero;
     int sh;
     int i;
-    Matrix4x3 *src;
+    Matrix4x3* src;
     unsigned int id;
 
     if (is_off_screen(this))
@@ -134,8 +138,12 @@ void daMenbo_c::update_leg_ripples() {
         Vector3 r;
 
         g_scratch_mtx = *src;
-        MTX_Concat43((const Matrix4x3 *)m_anm_model.data.transforms + (MENBO_LEG_FIRST_JOINT + i * MENBO_LEG_JOINT_STRIDE), &g_scratch_mtx,
-                     &g_scratch_mtx);
+        MTX_Concat43(
+                (const Matrix4x3*)m_anm_model.data.transforms
+                        + (MENBO_LEG_FIRST_JOINT + i * MENBO_LEG_JOINT_STRIDE),
+                &g_scratch_mtx,
+                &g_scratch_mtx
+        );
         v.x = g_scratch_mtx.t.x;
         v.y = g_scratch_mtx.t.y;
         v.z = g_scratch_mtx.t.z;
@@ -144,13 +152,20 @@ void daMenbo_c::update_leg_ripples() {
         v.y = r.y;
         v.z = r.z;
         v.y = m_surface_y;
-        m_ripple_particles[i] = Particle::System::New(m_ripple_particles[i], id, v.x, v.y, r.z,
-                                                    (const Vector316f *)(zero),
-                                                    (dPa_c::level_c::callback_c *)(zero));
+        m_ripple_particles[i] = Particle::System::New(
+                m_ripple_particles[i],
+                id,
+                v.x,
+                v.y,
+                r.z,
+                (const Vector316f*)(zero),
+                (dPa_c::level_c::callback_c*)(zero)
+        );
     }
 }
 
-void daMenbo_c::handle_contact() {
+void daMenbo_c::handle_contact()
+{
     Vector316 hv;
     Vector3 sv;
     Vector3 cv;
@@ -163,7 +178,7 @@ void daMenbo_c::handle_contact() {
     if (md_cc_ac_pos_c.other_owner == 0)
         return;
 
-    dActor_c *p = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
+    dActor_c* p = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
     if (p == 0)
         return;
     int flags = md_cc_ac_pos_c.hit_flags;
@@ -183,8 +198,8 @@ void daMenbo_c::handle_contact() {
         kill_by_attack(p, 0);
         return;
     }
-    if (jumped_on_by_player(md_cc_ac_pos_c, *(daPly_c *)p)) {
-        ((daPly_c *)p)->Bounce(FX32_CONST(40));
+    if (jumped_on_by_player(md_cc_ac_pos_c, *(daPly_c*)p)) {
+        ((daPly_c*)p)->Bounce(FX32_CONST(40));
         m_death_state = ENEMY_DEATH_STOMP;
         kill_by_attack(p, 0);
         return;
@@ -202,7 +217,7 @@ void daMenbo_c::handle_contact() {
         hv.x = FX32_CONST(1);
         hv.y = 0;
         hv.z = 0;
-        kill_by_invincible_char(hv, *(daPly_c *)p, 0);
+        kill_by_invincible_char(hv, *(daPly_c*)p, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
         return;
     }
@@ -214,7 +229,7 @@ void daMenbo_c::handle_contact() {
     }
     if (!is_player_actor(p))
         return;
-    if (((daPly_c *)p)->m_is_metal == 1 || ((daPly_c *)p)->is_on_shell() == 1) {
+    if (((daPly_c*)p)->m_is_metal == 1 || ((daPly_c*)p)->is_on_shell() == 1) {
         cv.x = m_pos.x;
         cv.y = m_pos.y;
         cv.z = m_pos.z;
@@ -226,10 +241,11 @@ void daMenbo_c::handle_contact() {
     hurt.x = m_pos.x;
     hurt.y = m_pos.y;
     hurt.z = m_pos.z;
-    ((daPly_c *)p)->Hurt(hurt, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)p)->Hurt(hurt, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-void daMenbo_c::update_surface_y() {
+void daMenbo_c::update_surface_y()
+{
     if (is_game_mode(GAME_MODE_CASTLE_FALL) && g_current_sublevel == SUBLEVEL_WATER_LAND) {
         this->update_leg_ripples();
         return;
@@ -262,10 +278,11 @@ void daMenbo_c::update_surface_y() {
     }
 }
 
-int daMenbo_c::update_chase_target() {
-    daPly_c *p = this->closest_non_vanish_player();
+int daMenbo_c::update_chase_target()
+{
+    daPly_c* p = this->closest_non_vanish_player();
     if (p != 0 && AngleDiff(this->m_prev_angle.y, this->horz_angle_to_c_player()) < DEG(45)) {
-        int *sv = &p->m_pos.x;
+        int* sv = &p->m_pos.x;
         Vector3 v;
         v.x = sv[0];
         v.y = sv[1];
@@ -288,7 +305,8 @@ int daMenbo_c::update_chase_target() {
     return 0;
 }
 
-int daMenbo_c::st_idle_main() {
+int daMenbo_c::st_idle_main()
+{
     unsigned int v;
     m_horz_speed = 0;
     v = ((unsigned int)m_anm_model.curr_frame << 4) >> 0x10;
@@ -301,23 +319,25 @@ int daMenbo_c::st_idle_main() {
     return 1;
 }
 
-int daMenbo_c::st_idle_init() {
+int daMenbo_c::st_idle_init()
+{
     m_anim_loops = 0;
     m_anim_speed = FX32_CONST(1.0);
-    m_anm_model.set_anim((BCAFile *)g_menbo_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_menbo_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daMenbo_c::st_patrol_main() {
+int daMenbo_c::st_patrol_main()
+{
     int dist;
     u32 rnd;
     int self_y;
     Vector3 a, b, in, out;
     int angle_set;
-    s16 *p39a;
+    s16* p39a;
     int sh;
     s16 ha;
-    s32 *p390;
+    s32* p390;
 
     rnd = (u32)random_int_internal(&g_actor_rng.value) >> 8;
     dist = vec3_dist(&m_pos, &m_anchor_pos);
@@ -329,10 +349,18 @@ int daMenbo_c::st_patrol_main() {
     angle_set = 0;
     dBgCh_Lin line;
 
-    a.x = 0; a.y = 0; a.z = 0;
-    b.x = 0; b.y = 0; b.z = 0;
-    in.x = 0; in.y = 0; in.z = 0;
-    out.x = 0; out.y = 0; out.z = 0;
+    a.x = 0;
+    a.y = 0;
+    a.z = 0;
+    b.x = 0;
+    b.y = 0;
+    b.z = 0;
+    in.x = 0;
+    in.y = 0;
+    in.z = 0;
+    out.x = 0;
+    out.y = 0;
+    out.z = 0;
 
     a.x = m_pos.x;
     self_y = m_pos.y;
@@ -446,18 +474,21 @@ int daMenbo_c::st_patrol_main() {
     return 1;
 }
 
-int daMenbo_c::st_patrol_init() {
+int daMenbo_c::st_patrol_init()
+{
     m_anim_speed = FX32_CONST(1.0);
     m_speed_hold_timer = 0;
     m_wander_timer = MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES;
     m_anim_loops = 0;
-    m_anm_model.set_anim((BCAFile *)g_menbo_move2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_menbo_move2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daMenbo_c::st_water_rest_main() {
+int daMenbo_c::st_water_rest_main()
+{
     approach_linear(m_horz_speed, 0, FX32_ONE);
-    if (m_horz_speed > 0) return 1;
+    if (m_horz_speed > 0)
+        return 1;
     if (m_on_water == 0) {
         m_anchor_pos.x = m_pos.x;
         m_anchor_pos.y = m_pos.y;
@@ -471,9 +502,10 @@ int daMenbo_c::st_water_rest_main() {
     return 1;
 }
 
-int daMenbo_c::st_water_rest_init() {
+int daMenbo_c::st_water_rest_init()
+{
     unsigned int r;
-    short *s;
+    short* s;
     r = random_int_internal(&g_actor_rng.value);
     s = &m_target_angle_y;
     *s = (*s + ((int)(((r >> 8) & MENBO_WATER_JITTER_A_MASK) << 0x1e) >> 16));
@@ -483,19 +515,20 @@ int daMenbo_c::st_water_rest_init() {
     r = random_int_internal(&g_actor_rng.value);
     m_state_timer = (short)(((r >> 8) & MENBO_WATER_STATE_RAND_MASK) + MENBO_WATER_STATE_MIN_FRAMES);
     m_anim_speed = FX32_CONST(1.0);
-    m_anm_model.set_anim((BCAFile *)g_menbo_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_menbo_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daMenbo_c::st_water_chase_main() {
+int daMenbo_c::st_water_chase_main()
+{
     if ((((unsigned)m_anm_model.curr_frame) << 4) >> 16 >= MENBO_WATER_SWIM_FRAME)
         m_horz_speed = FX32_CONST(25);
 
     if ((((unsigned)m_anm_model.curr_frame) << 4) >> 16 == MENBO_WATER_SWIM_FRAME)
         play_bank3_sound_at_position(NCS_SE_SCT_AME_WALK_W, &m_cam_space_pos);
 
-    if (m_turn_timer == 0 && m_with_mesh_clsn.is_on_wall() &&
-        AngleDiff(m_prev_angle.y, m_target_angle_y) < DEG(2.8125)) {
+    if (m_turn_timer == 0 && m_with_mesh_clsn.is_on_wall()
+        && AngleDiff(m_prev_angle.y, m_target_angle_y) < DEG(2.8125)) {
         m_target_angle_y += DEG(90);
         m_turn_timer = MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES;
     }
@@ -521,21 +554,24 @@ int daMenbo_c::st_water_chase_main() {
     return 1;
 }
 
-int daMenbo_c::st_water_chase_init() {
-    m_anm_model.set_anim((BCAFile *)g_menbo_move1_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+int daMenbo_c::st_water_chase_init()
+{
+    m_anm_model.set_anim((BCAFile*)g_menbo_move1_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_anim_speed = FX32_CONST(1.0);
     m_anim_loops = 0;
     return 1;
 }
 
-int daMenbo_c::set_state(state_fn *state) {
+int daMenbo_c::set_state(state_fn* state)
+{
     m_state = state;
     if (*m_state == 0)
         return 1;
     return (this->**m_state)();
 }
 
-void daMenbo_c::update_model_matrix() {
+void daMenbo_c::update_model_matrix()
+{
     int src[3];
     int dst[3];
     src[0] = m_pos.x;
@@ -558,8 +594,7 @@ int daMenbo_c::cleanup_resources()
 }
 
 void daMenbo_c::on_pending_destroy()
-{
-}
+{ }
 
 int daMenbo_c::Render()
 {
@@ -592,7 +627,7 @@ int daMenbo_c::Behavior()
         if (m_death_state == ENEMY_DEATH_NONE)
             poof_dust();
         if (m_death_tumble == MENBO_TUMBLE_KICKED) {
-            approach_linear(m_angle.x, -32767 , DEG(7.03125));
+            approach_linear(m_angle.x, -32767, DEG(7.03125));
             if (AngleDiff(m_angle.x, -DEG(179.995)) < DEG(22.5)) {
                 m_angle.y += DEG(22.5);
             }
@@ -610,25 +645,25 @@ int daMenbo_c::Behavior()
     }
 
     {
-    int flag = (m_flags & MFLAG_OFF_SCREEN) != 0;
-    if (flag) {
-        m_horz_speed = 0;
-        update_pos(&md_cc_ac_pos_c);
-        update_surface_y();
-        if (g_current_sublevel == SUBLEVEL_WATER_CITY && m_area_id == 1) {
-            update_wm_clsn(m_with_mesh_clsn, MENBO_WMCLSN_MODE);
-            if (d_bg_ch_actr_is_on_ceiling(&m_with_mesh_clsn)) {
-                m_vert_accel = 0;
-                m_speed.x = 0;
-                m_speed.y = 0;
-                m_speed.z = 0;
-                m_death_state = ENEMY_DEATH_STOMP;
-                kill_by_attack(closest_player(), 0);
-                return 1;
+        int flag = (m_flags & MFLAG_OFF_SCREEN) != 0;
+        if (flag) {
+            m_horz_speed = 0;
+            update_pos(&md_cc_ac_pos_c);
+            update_surface_y();
+            if (g_current_sublevel == SUBLEVEL_WATER_CITY && m_area_id == 1) {
+                update_wm_clsn(m_with_mesh_clsn, MENBO_WMCLSN_MODE);
+                if (d_bg_ch_actr_is_on_ceiling(&m_with_mesh_clsn)) {
+                    m_vert_accel = 0;
+                    m_speed.x = 0;
+                    m_speed.y = 0;
+                    m_speed.z = 0;
+                    m_death_state = ENEMY_DEATH_STOMP;
+                    kill_by_attack(closest_player(), 0);
+                    return 1;
+                }
             }
+            return 1;
         }
-        return 1;
-    }
     }
 
     update_pos(&md_cc_ac_pos_c);
@@ -640,7 +675,8 @@ int daMenbo_c::Behavior()
     update_wm_clsn(m_with_mesh_clsn, MENBO_WMCLSN_MODE);
     if (m_pos.y <= m_surface_y)
         m_pos.y = m_surface_y;
-    if (g_current_sublevel == SUBLEVEL_WATER_CITY && m_area_id == 1 && d_bg_ch_actr_is_on_ceiling(&m_with_mesh_clsn)) {
+    if (g_current_sublevel == SUBLEVEL_WATER_CITY && m_area_id == 1
+        && d_bg_ch_actr_is_on_ceiling(&m_with_mesh_clsn)) {
         m_vert_accel = 0;
         m_speed.x = 0;
         m_speed.y = 0;
@@ -659,7 +695,7 @@ int daMenbo_c::Behavior()
     handle_contact();
     md_cc_ac_pos_c.clear();
     {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0)
             md_cc_ac_pos_c.Update();
     }
@@ -668,7 +704,7 @@ int daMenbo_c::Behavior()
 
 int daMenbo_c::init_resources()
 {
-    BMDFile *f;
+    BMDFile* f;
     u32 r;
     Vector3 pos;
     Vector3 v;
@@ -724,7 +760,7 @@ int daMenbo_c::init_resources()
         ground.set_obj_and_pos(pos, this);
         m_floor_y = g_level_min_y;
         if (ground.detect_clsn() != 0) {
-            if (surface_info_test_flag0_x20((int *)&ground.surface) != 0) {
+            if (surface_info_test_flag0_x20((int*)&ground.surface) != 0) {
                 m_on_water = 1;
                 m_surface_y = ground.clsn_y;
             } else {
@@ -761,7 +797,8 @@ s32 daMenbo_c::on_aimed_at_with_egg()
     return FX32_CONST(32);
 }
 
-void daMenbo_c::on_turn_into_egg(daPly_c &player) {
+void daMenbo_c::on_turn_into_egg(daPly_c& player)
+{
     give_player_coins(player, (m_extra_coin_count + 1), 0);
     kill_and_track_in_death_table();
 }
@@ -801,8 +838,9 @@ daMenbo_c::state_fn s_idle_state[2] = {
     &daMenbo_c::st_idle_main,
 };
 
-MenboCylinderOffset s_menbo_cylinder_offset = {0, 0x1e000, 0};
+MenboCylinderOffset s_menbo_cylinder_offset = { 0, 0x1e000, 0 };
 
-daMenbo_c *da_menbo_c_class_init(void) {
+daMenbo_c* da_menbo_c_class_init(void)
+{
     return new daMenbo_c;
 }

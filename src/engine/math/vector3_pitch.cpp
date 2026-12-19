@@ -3,7 +3,7 @@
 #include "engine/math/calc.h"
 
 extern "C" {
-s16 vec3_vert_angle(const Vector3 *v1, const Vector3 *v0)
+s16 vec3_vert_angle(const Vector3* v1, const Vector3* v0)
 {
     Vector3 diff;
     vec3_sub(&diff, v1, v0);

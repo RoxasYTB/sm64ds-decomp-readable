@@ -8,15 +8,18 @@
 
 #define OBJ_UKIYUKA_BEHAVIOR_REST_TIMER_FRAMES 60
 
-void da_obj_ukiyuka_c_emit_deleting_destructor(daObjUkiyuka_c *p) {
+void da_obj_ukiyuka_c_emit_deleting_destructor(daObjUkiyuka_c* p)
+{
     delete p;
 }
 
-void da_obj_ukiyuka_c_emit_destructor(daObjUkiyuka_c *p) {
+void da_obj_ukiyuka_c_emit_destructor(daObjUkiyuka_c* p)
+{
     p->~daObjUkiyuka_c();
 }
 
-int daObjUkiyuka_c::cleanup_resources_from(Resources *resources) {
+int daObjUkiyuka_c::cleanup_resources_from(Resources* resources)
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     resources->model->Release();
@@ -24,12 +27,14 @@ int daObjUkiyuka_c::cleanup_resources_from(Resources *resources) {
     return 1;
 }
 
-s32 daObjUkiyuka_c::Render() {
+s32 daObjUkiyuka_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjUkiyuka_c::Behavior() {
+s32 daObjUkiyuka_c::Behavior()
+{
     if (dec_if_above0_short(&m_rest_timer) != 0) {
         is_clsn_in_range(0, 0);
         return 1;
@@ -52,12 +57,18 @@ s32 daObjUkiyuka_c::Behavior() {
     return 1;
 }
 
-int daObjUkiyuka_c::init_resources_from(Resources *resources, int bob_amplitude) {
+int daObjUkiyuka_c::init_resources_from(Resources* resources, int bob_amplitude)
+{
     m_model.set_file(dExtSimpleModel_c::load_file(*resources->model), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*resources->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
-                          *resources->clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*resources->collision),
+            m_clsn_mat,
+            FX32_CONST(1.0),
+            m_angle.y,
+            *resources->clps
+    );
     m_rest_y = m_pos.y;
     m_bob_amplitude = bob_amplitude;
     return 1;

@@ -8,12 +8,12 @@ struct TrmpScorePopup {
     TrmpScorePopup();
     ~TrmpScorePopup();
 
-    TrmpScorePopup *next;
+    TrmpScorePopup* next;
     int x;
     int y;
     int target_x;
     int target_y;
-    Vector2 speed; 
+    Vector2 speed;
     s16 life;
     s16 number;
     s16 active;

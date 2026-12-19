@@ -67,35 +67,45 @@ typedef struct NvTpData {
 typedef void (*TPRecvCallback)(TPRequestCommand command, TPRequestResult result, u16 index);
 
 void TP_Init(void);
-void TP_SetCalibrateParam(const TPCalibrateParam *param);
+void TP_SetCalibrateParam(const TPCalibrateParam* param);
 void TP_RequestSamplingAsync(void);
-u32 TP_WaitCalibratedResult(TPData *result);
-u32 TP_GetCalibratedResult(TPData *result);
-void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData samplingBufs[],
-                                      u16 bufSize);
+u32 TP_WaitCalibratedResult(TPData* result);
+u32 TP_GetCalibratedResult(TPData* result);
+void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData samplingBufs[], u16 bufSize);
 void TP_RequestSetStabilityAsync(u8 retry, u16 range);
 void TP_WaitBusy(TPRequestCommandFlag command_flgs);
 u32 TP_CheckError(TPRequestCommandFlag command);
 u16 TP_GetLatestIndexInAuto(void);
-u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 raw_x1, u16 raw_y1, u16 dx1, u16 dy1,
-                          u16 raw_x2, u16 raw_y2, u16 dx2, u16 dy2);
-int TP_GetUserInfo(TPCalibrateParam *calibrate);
-void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);
+u32 TP_CalcCalibrateParam(
+        TPCalibrateParam* calibrate,
+        u16 raw_x1,
+        u16 raw_y1,
+        u16 dx1,
+        u16 dy1,
+        u16 raw_x2,
+        u16 raw_y2,
+        u16 dx2,
+        u16 dy2
+);
+int TP_GetUserInfo(TPCalibrateParam* calibrate);
+void TP_GetCalibratedPoint(TPData* disp, const TPData* raw);
 
-static inline u32 TP_RequestSetStability(u8 retry, u16 range) {
+static inline u32 TP_RequestSetStability(u8 retry, u16 range)
+{
     TP_RequestSetStabilityAsync(retry, range);
     TP_WaitBusy(TP_REQUEST_COMMAND_FLAG_SET_STABILITY);
     return TP_CheckError(TP_REQUEST_COMMAND_FLAG_SET_STABILITY);
 }
 
-static inline u32 TP_RequestAutoSamplingStart(u16 vcount, u16 frequence, TPData samplingBufs[],
-                                              u16 bufSize) {
+static inline u32 TP_RequestAutoSamplingStart(u16 vcount, u16 frequence, TPData samplingBufs[], u16 bufSize)
+{
     TP_RequestAutoSamplingStartAsync(vcount, frequence, samplingBufs, bufSize);
     TP_WaitBusy(TP_REQUEST_COMMAND_FLAG_AUTO_ON);
     return TP_CheckError(TP_REQUEST_COMMAND_FLAG_AUTO_ON);
 }
 
-static inline u32 TP_RequestCalibratedSampling(TPData *result) {
+static inline u32 TP_RequestCalibratedSampling(TPData* result)
+{
     TP_RequestSamplingAsync();
     return TP_WaitCalibratedResult(result);
 }

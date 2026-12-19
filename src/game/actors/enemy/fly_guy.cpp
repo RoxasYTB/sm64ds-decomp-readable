@@ -38,30 +38,28 @@ enum DAPropellerHeyhoAssetId {
 
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-daPropeller_Heyho_c *da_propeller_heyho_c_class_init(void);
+daPropeller_Heyho_c* da_propeller_heyho_c_class_init(void);
 
-SpawnInfo<daPropeller_Heyho_c> g_profile_propeller_heyho = {da_propeller_heyho_c_class_init,
-                                                            0x00e8,
-                                                            0x0057,
-                                                            0x10000003,
-                                                            0x00064000,
-                                                            0x000c8000,
-                                                            0x01000000,
-                                                            0x01000000};
+SpawnInfo<daPropeller_Heyho_c> g_profile_propeller_heyho = { da_propeller_heyho_c_class_init,
+                                                             0x00e8,
+                                                             0x0057,
+                                                             0x10000003,
+                                                             0x00064000,
+                                                             0x000c8000,
+                                                             0x01000000,
+                                                             0x01000000 };
 
 struct V3W {
     int w[3];
 };
 
 enum {
-    LEVEL0_X16 = 0x16, 
+    LEVEL0_X16 = 0x16,
 
     kPlayerActorId = 191,
 
-    HOME_LIFT_ESCAPE =
-        0xc8000,
-    HOME_LIFT_RECOVER =
-        0x12c000,
+    HOME_LIFT_ESCAPE = 0xc8000,
+    HOME_LIFT_RECOVER = 0x12c000,
     AIM_ABOVE_PLAYER = 0xc8000,
     ATTACK_COOLDOWN = 0x5a,
 
@@ -78,33 +76,39 @@ enum {
     HIT_MEGA_CHAR = 0x10,
     HIT_SPIN_POUND = 0x20,
     kHitFire = 0x40000,
-    HIT_ATTACK_MASK = 0x67c0 
+    HIT_ATTACK_MASK = 0x67c0
 };
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == kPlayerActorId;
 }
 
-daPropeller_Heyho_c *da_propeller_heyho_c_class_init(void) {
+daPropeller_Heyho_c* da_propeller_heyho_c_class_init(void)
+{
     return new daPropeller_Heyho_c();
 }
 
-s32 daPropeller_Heyho_c::on_yoshi_try_eat() {
+s32 daPropeller_Heyho_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_FIRE;
 }
 
 #include "game/player/player_actor.h"
 
-void daPropeller_Heyho_c::on_turn_into_egg(daPly_c &player) {
+void daPropeller_Heyho_c::on_turn_into_egg(daPly_c& player)
+{
     give_player_coins(player, (u8)(m_extra_coin_count + 1), 0);
     kill_and_track_in_death_table();
 }
 
-s32 daPropeller_Heyho_c::on_aimed_at_with_egg() {
+s32 daPropeller_Heyho_c::on_aimed_at_with_egg()
+{
     return 0x2b000;
 }
 
@@ -134,7 +138,7 @@ extern void (daPropeller_Heyho_c::*s_fire_main_pmf)();
 extern int (daPropeller_Heyho_c::*s_knocked_init_pmf)();
 extern void (daPropeller_Heyho_c::*s_knocked_main_pmf)();
 
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 
 int daPropeller_Heyho_c::init_resources()
 {
@@ -147,7 +151,8 @@ int daPropeller_Heyho_c::init_resources()
     dExtFrameCtrl_c::load_file(g_propeller_heyho_attack04_animation_file);
     dExtFrameCtrl_c::load_file(g_propeller_heyho_fire_attack_animation_file);
     m_can_spit_fire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
-    if (m_can_spit_fire == PROPELLER_HEYHO_NO_FIRE_PARAM) m_can_spit_fire = 0;
+    if (m_can_spit_fire == PROPELLER_HEYHO_NO_FIRE_PARAM)
+        m_can_spit_fire = 0;
     m_terminal_velocity = -FX32_CONST(30);
     md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
     m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
@@ -188,7 +193,7 @@ int daPropeller_Heyho_c::Behavior()
     dec_if_above0_short(&m_cooldown);
 
     {
-        State *q = m_current_state;
+        State* q = m_current_state;
         if (q->m_main != 0) {
             (this->*(q->m_main))();
         }
@@ -221,7 +226,7 @@ int daPropeller_Heyho_c::Behavior()
 
     md_cc_ac_c.clear();
     {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
             md_cc_ac_c.Update();
         }
@@ -241,8 +246,7 @@ int daPropeller_Heyho_c::Render()
 }
 
 void daPropeller_Heyho_c::on_pending_destroy()
-{
-}
+{ }
 
 int daPropeller_Heyho_c::cleanup_resources()
 {
@@ -259,7 +263,8 @@ int daPropeller_Heyho_c::cleanup_resources()
 #include "game/game_common.h"
 #include "engine/math/matrix_stack.h"
 
-void daPropeller_Heyho_c::update_model_and_shadow() {
+void daPropeller_Heyho_c::update_model_and_shadow()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, PROPELLER_HEYHO_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -267,37 +272,46 @@ void daPropeller_Heyho_c::update_model_and_shadow() {
     m_anm_model.mat4x3 = g_scratch_mtx;
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(10)) >> 3, m_pos.z >> 3);
     m_shadow_matrix = g_scratch_mtx;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, FX32_CONST(118), FX32_CONST(800), PROPELLER_HEYHO_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_matrix, FX32_CONST(118), FX32_CONST(800), PROPELLER_HEYHO_SHADOW_ALPHA
+    );
 }
 
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p)
+{
     c->m_current_state = p;
-    daPropeller_Heyho_c::State *q = c->m_current_state;
+    daPropeller_Heyho_c::State* q = c->m_current_state;
     if (q->m_init == 0)
         return 1;
     return (c->*(q->m_init))();
 }
 
-int daPropeller_Heyho_c::st_wander_init() {
-    this->m_target_ang_y =
-        (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & PROPELLER_HEYHO_WANDER_DIRECTION_MASK) << 0xc);
-    this->m_state_timer =
-        (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK) + PROPELLER_HEYHO_WANDER_TIMER_MIN);
-    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daPropeller_Heyho_c::st_wander_init()
+{
+    this->m_target_ang_y = (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8)
+                                    & PROPELLER_HEYHO_WANDER_DIRECTION_MASK)
+                                   << 0xc);
+    this->m_state_timer = (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8)
+                                   & PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK)
+                                  + PROPELLER_HEYHO_WANDER_TIMER_MIN);
+    this->m_anm_model.set_anim(
+            (BCAFile*)g_propeller_heyho_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
     return 1;
 }
 
 typedef short s16;
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 
 extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 extern daPropeller_Heyho_c::State s_propeller_heyho_chase_state;
 
-int daPropeller_Heyho_c::st_wander_main() {
+int daPropeller_Heyho_c::st_wander_main()
+{
     Vector3 in;
     Vector3 out;
     Vector3 t;
-    daPly_c *p;
+    daPly_c* p;
 
     in.x = 0;
     in.y = 0;
@@ -306,18 +320,29 @@ int daPropeller_Heyho_c::st_wander_main() {
     out.y = 0;
     out.z = 0;
 
-    if (vec3_dist(&this->m_pos, &this->m_home_pos) > WANDER_TURN_BACK_DIST ||
-        this->m_with_mesh_clsn.is_on_wall()) {
+    if (vec3_dist(&this->m_pos, &this->m_home_pos) > WANDER_TURN_BACK_DIST
+        || this->m_with_mesh_clsn.is_on_wall()) {
         this->m_target_ang_y = vec3_horz_angle(&this->m_pos, &this->m_home_pos);
         if (this->m_state_timer < PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT)
             this->m_state_timer = PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES;
     }
-    approach_angle(&this->m_prev_angle.y, this->m_target_ang_y, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
+    approach_angle(
+            &this->m_prev_angle.y,
+            this->m_target_ang_y,
+            PROPELLER_HEYHO_TURN_DIVISOR,
+            DEG(2.8125),
+            DEG(1.40625)
+    );
 
     approach_linear(this->m_prev_angle.x, vec3_vert_angle(&this->m_pos, &this->m_home_pos), DEG(1.40625));
 
-    approach_angle(&this->m_prev_angle.z, (this->m_prev_angle.y - this->m_target_ang_y) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
-                  DEG(0.44));
+    approach_angle(
+            &this->m_prev_angle.z,
+            (this->m_prev_angle.y - this->m_target_ang_y) / 2,
+            PROPELLER_HEYHO_TURN_DIVISOR,
+            DEG(1.40625),
+            DEG(0.44)
+    );
 
     in.z = FX32_CONST(10);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
@@ -337,9 +362,7 @@ int daPropeller_Heyho_c::st_wander_main() {
     if (vec3_dist(&this->m_pos, &this->m_home_pos) < HOME_LEASH_DIST) {
         p = this->closest_non_vanish_player();
         if (p) {
-            int *pos =
-                &p->m_pos
-                     .x;
+            int* pos = &p->m_pos.x;
             t.x = pos[0];
             t.y = pos[1];
             t.z = pos[2];
@@ -350,12 +373,15 @@ int daPropeller_Heyho_c::st_wander_main() {
     return 1;
 }
 
-int daPropeller_Heyho_c::st_chase_init() {
-    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daPropeller_Heyho_c::st_chase_init()
+{
+    this->m_anm_model.set_anim(
+            (BCAFile*)g_propeller_heyho_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
     return 1;
 }
 
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 
 extern signed char g_current_sublevel;
 extern daPropeller_Heyho_c::State s_settle_state;
@@ -363,8 +389,9 @@ extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 extern daPropeller_Heyho_c::State s_propeller_heyho_dive_state;
 extern daPropeller_Heyho_c::State s_fire_state;
 
-int daPropeller_Heyho_c::st_chase_main() {
-    daPly_c *player;
+int daPropeller_Heyho_c::st_chase_main()
+{
+    daPly_c* player;
     Vector3 vin;
     Vector3 vb;
     Vector3 vc;
@@ -393,9 +420,7 @@ int daPropeller_Heyho_c::st_chase_main() {
     vin.z = 0;
 
     {
-        int *q =
-            &player->m_pos
-                 .x;
+        int* q = &player->m_pos.x;
         vb.x = q[0];
         vb.y = q[1];
         vb.z = q[2];
@@ -413,8 +438,13 @@ int daPropeller_Heyho_c::st_chase_main() {
     vd.z = vb.z;
     approach_angle(&this->m_prev_angle.x, vec3_vert_angle(&this->m_pos, &vd), 1, DEG(7.03125), DEG(7.03125));
 
-    approach_angle(&this->m_prev_angle.z, (this->m_prev_angle.y - this->m_target_ang_y) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
-                  DEG(0.44));
+    approach_angle(
+            &this->m_prev_angle.z,
+            (this->m_prev_angle.y - this->m_target_ang_y) / 2,
+            PROPELLER_HEYHO_TURN_DIVISOR,
+            DEG(1.40625),
+            DEG(0.44)
+    );
 
     vin.z = FX32_CONST(15);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
@@ -435,8 +465,8 @@ int daPropeller_Heyho_c::st_chase_main() {
             this->m_speed.x = 0;
             this->m_speed.y = 0;
             this->m_speed.z = 0;
-            if (this->m_can_spit_fire == 0 ||
-                (((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 1) == 0) {
+            if (this->m_can_spit_fire == 0
+                || (((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 1) == 0) {
                 fly_guy_change_state(this, &s_propeller_heyho_dive_state);
             } else {
                 fly_guy_change_state(this, &s_fire_state);
@@ -447,12 +477,15 @@ int daPropeller_Heyho_c::st_chase_main() {
     return 1;
 }
 
-int daPropeller_Heyho_c::st_dive_init() {
+int daPropeller_Heyho_c::st_dive_init()
+{
     this->m_hit_during_attack = 0;
     this->m_state_timer = PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES;
     this->m_state_step = 0;
     this->m_target_ang_y = this->horz_angle_to_c_player_or_ang();
-    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack01_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    this->m_anm_model.set_anim(
+            (BCAFile*)g_propeller_heyho_attack01_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     return 1;
 }
 
@@ -467,10 +500,11 @@ extern s8 g_current_sublevel;
 extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 extern daPropeller_Heyho_c::State s_settle_state;
 extern s32 g_water_height;
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 
-int daPropeller_Heyho_c::st_dive_main() {
-    daPly_c *player;
+int daPropeller_Heyho_c::st_dive_main()
+{
+    daPly_c* player;
     Vector3 above_player;
     Vector3 v;
     Vector3 aim;
@@ -483,7 +517,9 @@ int daPropeller_Heyho_c::st_dive_main() {
 
     if (m_anm_model.dExtFrameCtrl_c::Finished()) {
         if (m_state_step == 0) {
-            m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack02_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+            m_anm_model.set_anim(
+                    (BCAFile*)g_propeller_heyho_attack02_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+            );
             m_state_step = 1;
         }
         if (m_hit_during_attack == 1) {
@@ -536,8 +572,7 @@ int daPropeller_Heyho_c::st_dive_main() {
         return 1;
     }
 
-    *(V3W *)&above_player =
-        *(V3W *)&player->m_pos.x;
+    *(V3W*)&above_player = *(V3W*)&player->m_pos.x;
     z = 0;
     v.x = z;
     v.y = z;
@@ -559,8 +594,8 @@ int daPropeller_Heyho_c::st_dive_main() {
     approach_angle(&m_prev_angle.x, v_angle, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
     v.z = FX32_CONST(17);
-    if (m_pos.y <= above_player.y + FX32_CONST(5) || m_pos.y <= player->m_pos.y + FX32_CONST(5) ||
-        vec3_dist(&m_pos, &m_home_pos) > HOME_LEASH_DIST) {
+    if (m_pos.y <= above_player.y + FX32_CONST(5) || m_pos.y <= player->m_pos.y + FX32_CONST(5)
+        || vec3_dist(&m_pos, &m_home_pos) > HOME_LEASH_DIST) {
         dec_if_above0_short(&m_state_timer);
         v.z = FX32_CONST(9);
     }
@@ -575,19 +610,23 @@ int daPropeller_Heyho_c::st_dive_main() {
     return 1;
 }
 
-int daPropeller_Heyho_c::st_settle_init() {
+int daPropeller_Heyho_c::st_settle_init()
+{
     this->m_state_step = 0;
     if (this->m_hit_during_attack == 0) {
-        this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack04_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        this->m_anm_model.set_anim(
+                (BCAFile*)g_propeller_heyho_attack04_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+        );
     }
     return 1;
 }
 
 extern signed char g_current_sublevel;
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 
-int daPropeller_Heyho_c::st_settle_main() {
+int daPropeller_Heyho_c::st_settle_main()
+{
     if (m_anm_model.dExtFrameCtrl_c::Finished() != 0) {
         if (g_current_sublevel != LEVEL0_X16)
             m_home_pos_y += HOME_LIFT_RECOVER;
@@ -600,19 +639,21 @@ int daPropeller_Heyho_c::st_settle_main() {
 
 struct BCAFile;
 
-int daPropeller_Heyho_c::st_fire_init() {
+int daPropeller_Heyho_c::st_fire_init()
+{
     unsigned int flags = 0;
-    BCAFile *file = (BCAFile *)g_propeller_heyho_fire_attack_animation_file.file_ptr;
+    BCAFile* file = (BCAFile*)g_propeller_heyho_fire_attack_animation_file.file_ptr;
     this->m_anm_model.set_anim(file, ANIM_PLAY_ONCE, FX32_ONE, flags);
     return 1;
 }
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
 int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 
-int daPropeller_Heyho_c::st_fire_main() {
-    daPly_c *pl;
+int daPropeller_Heyho_c::st_fire_main()
+{
+    daPly_c* pl;
     struct Vector3 posbuf;
     struct Vector3 fp;
     struct Vector3 target;
@@ -620,19 +661,21 @@ int daPropeller_Heyho_c::st_fire_main() {
     pl = closest_player();
     if ((unsigned)(m_anm_model.curr_frame << 4) >> 0x10 < FIRE_FRAME) {
         if (pl != 0) {
-            *(V3W *)&posbuf = *(V3W *)&pl->m_pos.x;
+            *(V3W*)&posbuf = *(V3W*)&pl->m_pos.x;
             target.x = posbuf.x;
             target.y = posbuf.y;
             target.z = posbuf.z;
             m_target_ang_y = vec3_horz_angle(&m_pos, &target);
         }
-        approach_angle(&m_prev_angle.y, m_target_ang_y, PROPELLER_HEYHO_TURN_DIVISOR, DEG(5.625), DEG(2.8125));
+        approach_angle(
+                &m_prev_angle.y, m_target_ang_y, PROPELLER_HEYHO_TURN_DIVISOR, DEG(5.625), DEG(2.8125)
+        );
     }
 
     if (m_anm_model.dExtFrameCtrl_c::will_hit_frame(FIRE_FRAME) != 0) {
         Vector316 vel = m_angle;
         if (pl != 0) {
-            Vector3 *base = &pl->m_pos;
+            Vector3* base = &pl->m_pos;
             fp.x = base->x;
             fp.y = base->y;
             fp.z = base->z;
@@ -649,7 +692,8 @@ int daPropeller_Heyho_c::st_fire_main() {
     return 1;
 }
 
-short daPropeller_Heyho_c::st_knocked_init() {
+short daPropeller_Heyho_c::st_knocked_init()
+{
     this->m_speed.x = 0;
     this->m_speed.y = 0;
     this->m_speed.z = 0;
@@ -660,7 +704,8 @@ short daPropeller_Heyho_c::st_knocked_init() {
     return 1;
 }
 
-int daPropeller_Heyho_c::st_knocked_main() {
+int daPropeller_Heyho_c::st_knocked_main()
+{
     if (this->m_state_step != 0) {
         Vector3 v;
         int x, y, z;
@@ -670,10 +715,9 @@ int daPropeller_Heyho_c::st_knocked_main() {
         v.x = x;
         v.y = y;
         v.z = z;
-        this->m_particle0 =
-            Particle::System::New(this->m_particle0, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
-        this->m_particle1 =
-            Particle::System::new_clean_particle(this->m_particle1, PTCL_DEATH_B, v.x, v.y, v.z, 0);
+        this->m_particle0 = Particle::System::New(this->m_particle0, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+        this->m_particle1
+                = Particle::System::new_clean_particle(this->m_particle1, PTCL_DEATH_B, v.x, v.y, v.z, 0);
     }
     approach_angle(&this->m_angle.x, -DEG(90), PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     approach_linear(this->m_angle.x, -DEG(90), DEG(2.8125));
@@ -693,16 +737,17 @@ struct BCAFile;
 extern daPropeller_Heyho_c::State s_knocked_state;
 extern daPropeller_Heyho_c::State s_propeller_heyho_dive_state;
 
-int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
-extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
 
-void daPropeller_Heyho_c::handle_contact() {
-    daPly_c *hitPlayer;
+void daPropeller_Heyho_c::handle_contact()
+{
+    daPly_c* hitPlayer;
     s32 hit_flags;
 
     if (this->md_cc_ac_c.other_owner == 0)
         return;
-    hitPlayer = (daPly_c *)dActor_c::find_with_id(this->md_cc_ac_c.other_owner);
+    hitPlayer = (daPly_c*)dActor_c::find_with_id(this->md_cc_ac_c.other_owner);
     if (!hitPlayer)
         return;
 
@@ -736,7 +781,7 @@ void daPropeller_Heyho_c::handle_contact() {
     }
 
     if (hit_flags & HIT_MEGA_CHAR) {
-        this->spawn_mega_char_particles(*hitPlayer, (char *)0);
+        this->spawn_mega_char_particles(*hitPlayer, (char*)0);
         hitPlayer->inc_mega_kill_count();
         play_bank3_sound_at_position(kSndMegaKill, &this->m_cam_space_pos);
         fly_guy_change_state(this, &s_knocked_state);
@@ -761,12 +806,15 @@ void daPropeller_Heyho_c::handle_contact() {
     if (this->m_current_state != &s_propeller_heyho_dive_state)
         return;
 
-    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack03_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    this->m_anm_model.set_anim(
+            (BCAFile*)g_propeller_heyho_attack03_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     this->m_state_step = 1;
     this->m_hit_during_attack = 1;
 }
 
-void daPropeller_Heyho_c::defeat_into_coins() {
+void daPropeller_Heyho_c::defeat_into_coins()
+{
     this->small_poof_dust();
     Vector3 pos;
     pos.x = this->m_pos.x;
@@ -784,9 +832,9 @@ AnimFile g_propeller_heyho_attack02_animation_file(ASSET_PROPELLER_HEYHO_ATTACK0
 AnimFile g_propeller_heyho_attack03_animation_file(ASSET_PROPELLER_HEYHO_ATTACK03_BCA);
 AnimFile g_propeller_heyho_attack04_animation_file(ASSET_PROPELLER_HEYHO_ATTACK04_BCA);
 AnimFile g_propeller_heyho_fire_attack_animation_file(ASSET_PROPELLER_HEYHO_FIRE_ATTACK_BCA);
-daPropeller_Heyho_c::State s_propeller_heyho_wander_state = {s_wander_init_pmf, s_wander_main_pmf};
-daPropeller_Heyho_c::State s_propeller_heyho_chase_state = {s_chase_init_pmf, s_chase_main_pmf};
-daPropeller_Heyho_c::State s_propeller_heyho_dive_state = {s_dive_init_pmf, s_dive_main_pmf};
-daPropeller_Heyho_c::State s_settle_state = {s_settle_init_pmf, s_settle_main_pmf};
-daPropeller_Heyho_c::State s_fire_state = {s_fire_init_pmf, s_fire_main_pmf};
-daPropeller_Heyho_c::State s_knocked_state = {s_knocked_init_pmf, s_knocked_main_pmf};
+daPropeller_Heyho_c::State s_propeller_heyho_wander_state = { s_wander_init_pmf, s_wander_main_pmf };
+daPropeller_Heyho_c::State s_propeller_heyho_chase_state = { s_chase_init_pmf, s_chase_main_pmf };
+daPropeller_Heyho_c::State s_propeller_heyho_dive_state = { s_dive_init_pmf, s_dive_main_pmf };
+daPropeller_Heyho_c::State s_settle_state = { s_settle_init_pmf, s_settle_main_pmf };
+daPropeller_Heyho_c::State s_fire_state = { s_fire_init_pmf, s_fire_main_pmf };
+daPropeller_Heyho_c::State s_knocked_state = { s_knocked_init_pmf, s_knocked_main_pmf };

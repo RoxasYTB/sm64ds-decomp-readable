@@ -1,4 +1,6 @@
-enum DaBttBkCAssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
+enum DaBttBkCAssetId {
+    ASSET_BATTA_BLOCK_BMD = 0x02ac
+};
 
 #include "game/game_decls.h"
 #include "game/actors/object/crazed_crate.h"
@@ -39,30 +41,35 @@ extern DaBttBkStateRow s_btt_bk_states[3];
 
 #pragma defer_codegen off
 
-daBttBk_c::~daBttBk_c() {}
+daBttBk_c::~daBttBk_c()
+{ }
 
-s32 daBttBk_c::on_yoshi_try_eat() {
+s32 daBttBk_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_PLAYER;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-void daBttBk_c::handle_collision() {
+void daBttBk_c::handle_collision()
+{
     if (md_cc_ac_c.other_owner == 0)
         return;
-    void *p = get_grabbing_player(&md_cc_ac_c);
+    void* p = get_grabbing_player(&md_cc_ac_c);
     if (p != 0) {
-        m_carrier = (dActor_c *)p;
+        m_carrier = (dActor_c*)p;
         set_state(STATE_CARRIED);
         return;
     }
-    dActor_c *other = dActor_c::find_with_id(md_cc_ac_c.other_owner);
+    dActor_c* other = dActor_c::find_with_id(md_cc_ac_c.other_owner);
     if (other == 0)
         return;
     if (!is_player_actor(other))
@@ -73,7 +80,7 @@ void daBttBk_c::handle_collision() {
     }
     if ((md_cc_ac_c.hit_flags & DCC_MEGA_CHARACTER) == 0)
         return;
-    ((daPly_c *)other)->inc_mega_kill_count();
+    ((daPly_c*)other)->inc_mega_kill_count();
     Vector3 v;
     Vector3 v2;
     Vector3 v3;
@@ -99,14 +106,15 @@ void daBttBk_c::handle_collision() {
     mark_for_destruction();
 }
 
-void daBttBk_c::update_model_transform() {
+void daBttBk_c::update_model_transform()
+{
     Vector3 t;
     Vector3 pos;
     int flags = m_flags;
     int in_yoshi_mouth_b = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (in_yoshi_mouth_b != false)
         return;
-    dActor_c *carrier = m_carrier;
+    dActor_c* carrier = m_carrier;
     if (carrier != 0) {
         int has_bit14 = (flags & ACTOR_FLAG_CARRIED) != 0;
         if (has_bit14 != false) {
@@ -150,15 +158,24 @@ void daBttBk_c::update_model_transform() {
         if (sv < 0)
             sv = -sv;
         int result = FX_MUL(sv, BTTBK_SHADOW_STRETCH);
-        drop_shadow_scale_xyz(m_shadow_model, m_shadow_mtx, FX32_CONST(150), FX32_CONST(50), result + FX32_CONST(150), BTTBK_SHADOW_ALPHA);
+        drop_shadow_scale_xyz(
+                m_shadow_model,
+                m_shadow_mtx,
+                FX32_CONST(150),
+                FX32_CONST(50),
+                result + FX32_CONST(150),
+                BTTBK_SHADOW_ALPHA
+        );
     }
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daBttBk_c::state_yoshi_mouth_main() {
+int daBttBk_c::state_yoshi_mouth_main()
+{
     if (!is_being_eaten(this) && !is_in_yoshi_mouth(this)) {
         m_eating_player = 0;
         set_state(STATE_FALL);
@@ -166,18 +183,21 @@ int daBttBk_c::state_yoshi_mouth_main() {
     return 1;
 }
 
-int daBttBk_c::state_yoshi_mouth_init() {
+int daBttBk_c::state_yoshi_mouth_init()
+{
     m_horz_speed = 0;
     md_cc_ac_c.clear();
     m_state = STATE_YOSHI_MOUTH;
     return 1;
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 bit) {
+static inline int is_flag_set(dActor_c* actor, u32 bit)
+{
     return (actor->m_flags & bit) != 0;
 }
 
-int daBttBk_c::state_carried_main() {
+int daBttBk_c::state_carried_main()
+{
     m_angle.x = m_carrier->m_angle.x;
     m_angle.y = m_carrier->m_angle.y;
     m_prev_angle.x = m_angle.x;
@@ -217,17 +237,19 @@ int daBttBk_c::state_carried_main() {
     return 1;
 }
 
-int daBttBk_c::state_carried_init() {
+int daBttBk_c::state_carried_init()
+{
     m_state = STATE_CARRIED;
     m_flags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     return 1;
 }
 
-int daBttBk_c::state_fall_main() {
+int daBttBk_c::state_fall_main()
+{
     d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.just_hit_ground()) {
         int v = m_speed.y * -BTTBK_BOUNCE_PERCENT;
-        m_speed.y = v / 100 ;
+        m_speed.y = v / 100;
     } else if (m_with_mesh_clsn.is_on_ground()) {
         m_speed.y = FX32_CONST(12);
     }
@@ -238,54 +260,69 @@ int daBttBk_c::state_fall_main() {
     return 1;
 }
 
-int daBttBk_c::state_fall_init() {
+int daBttBk_c::state_fall_init()
+{
     m_speed.y = FX32_CONST(12);
     m_with_mesh_clsn.set_lim_mov_flag();
     m_state = STATE_FALL;
     return 1;
 }
 
-void daBttBk_c::update_state() {
-    StateFunc *p = &m_state_row->update;
+void daBttBk_c::update_state()
+{
+    StateFunc* p = &m_state_row->update;
     (this->**p)();
 }
 
-void daBttBk_c::enter_state() {
-    StateFunc *p = &m_state_row->enter;
+void daBttBk_c::enter_state()
+{
+    StateFunc* p = &m_state_row->enter;
     (this->**p)();
 }
 
-void daBttBk_c::set_state(int i) {
+void daBttBk_c::set_state(int i)
+{
     m_state_row = &s_btt_bk_states[i];
     enter_state();
 }
 
-s32 daBttBk_c::cleanup_resources() {
+s32 daBttBk_c::cleanup_resources()
+{
     g_batta_block_model_file.Release();
     return 1;
 }
 
-void daBttBk_c::on_pending_destroy() {}
+void daBttBk_c::on_pending_destroy()
+{ }
 
-int daBttBk_c::Render() {
+int daBttBk_c::Render()
+{
     if (is_in_yoshi_mouth(this))
         return 1;
     m_model.Render(0);
     return 1;
 }
 
-int daBttBk_c::Behavior() {
+int daBttBk_c::Behavior()
+{
     update_state();
     update_model_transform();
     return 1;
 }
 
-int daBttBk_c::init_resources() {
+int daBttBk_c::init_resources()
+{
     Vector3 pos;
-    BMDFile *file = dExtSimpleModel_c::load_file(g_batta_block_model_file);
+    BMDFile* file = dExtSimpleModel_c::load_file(g_batta_block_model_file);
     m_model.set_file(file, 1, 1);
     m_shadow_model.init_cuboid();
-    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_YOSHI_TONGUE);
+    md_cc_ac_c.Init(
+            this,
+            FX32_CONST(100),
+            FX32_CONST(120),
+            DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT,
+            DCC_MEGA_CHARACTER | DCC_GRAB | DCC_YOSHI_TONGUE
+    );
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
     {
@@ -312,7 +349,8 @@ int daBttBk_c::init_resources() {
     return 1;
 }
 
-void daBttBk_c::on_turn_into_egg(daPly_c &player) {
+void daBttBk_c::on_turn_into_egg(daPly_c& player)
+{
     if (player.is_collecting_cap()) {
         give_player_coins(player, BTTBK_COIN_COUNT, 0);
     }
@@ -333,13 +371,14 @@ void daBttBk_c::on_turn_into_egg(daPly_c &player) {
     mark_for_destruction();
 }
 
-daBttBk_c *da_btt_bk_c_class_init() {
+daBttBk_c* da_btt_bk_c_class_init()
+{
     return new daBttBk_c();
 }
 
 ModelFile g_batta_block_model_file(ASSET_BATTA_BLOCK_BMD);
 DaBttBkStateRow s_btt_bk_states[3] = {
-    {&daBttBk_c::state_fall_init, &daBttBk_c::state_fall_main},
-    {&daBttBk_c::state_carried_init, &daBttBk_c::state_carried_main},
-    {&daBttBk_c::state_yoshi_mouth_init, &daBttBk_c::state_yoshi_mouth_main},
+    { &daBttBk_c::state_fall_init, &daBttBk_c::state_fall_main },
+    { &daBttBk_c::state_carried_init, &daBttBk_c::state_carried_main },
+    { &daBttBk_c::state_yoshi_mouth_init, &daBttBk_c::state_yoshi_mouth_main },
 };

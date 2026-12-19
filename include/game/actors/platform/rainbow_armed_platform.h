@@ -7,7 +7,8 @@
 struct daObjRc_Guruguru_c : dBgActor_c {
     s16 m_ang_vel_y;
 
-    virtual ~daObjRc_Guruguru_c() {}
+    virtual ~daObjRc_Guruguru_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

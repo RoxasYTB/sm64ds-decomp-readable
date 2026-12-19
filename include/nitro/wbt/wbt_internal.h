@@ -10,8 +10,8 @@ typedef struct WBTPacketBitmap {
 
     int current;
     int recv_count;
-    unsigned int *bitmap;
-    unsigned char *buffer;
+    unsigned int* bitmap;
+    unsigned char* buffer;
 } WBTPacketBitmap;
 
 typedef struct WBTPeerRecv {
@@ -34,7 +34,7 @@ typedef struct WBTPeerRecord {
     int block_id;
     int seq_no;
     unsigned char pad_18[8];
-    const unsigned char *user_data;
+    const unsigned char* user_data;
     WBTPeerRecv recv;
 } WBTPeerRecord;
 
@@ -48,15 +48,15 @@ typedef struct WBTWork {
 #ifdef __cplusplus
 extern "C" {
 #endif
-int WBTi_MakeParentSendPacket(void *, int);
-int WBTi_MakeChildSendPacket(void *, int);
-int WBTi_TryResUserData(WBTWork *, int, void *, int);
-int WBTi_TryResSync(WBTWork *, int, void *, int);
-int WBTi_TryResGetBlockInfo(WBTWork *, int, void *, int);
-int WBTi_TryResGetBlockDone(WBTWork *, int, void *, int);
-int WBTi_TryResGetBlock(WBTWork *, int, void *, int);
-int WBTi_ContinueCommand(WBTWork *, void *, int);
-int WBTi_StartQueuedCommand(WBTWork *, void *, int);
+int WBTi_MakeParentSendPacket(void*, int);
+int WBTi_MakeChildSendPacket(void*, int);
+int WBTi_TryResUserData(WBTWork*, int, void*, int);
+int WBTi_TryResSync(WBTWork*, int, void*, int);
+int WBTi_TryResGetBlockInfo(WBTWork*, int, void*, int);
+int WBTi_TryResGetBlockDone(WBTWork*, int, void*, int);
+int WBTi_TryResGetBlock(WBTWork*, int, void*, int);
+int WBTi_ContinueCommand(WBTWork*, void*, int);
+int WBTi_StartQueuedCommand(WBTWork*, void*, int);
 #ifdef __cplusplus
 }
 #endif
@@ -64,7 +64,7 @@ int WBTi_StartQueuedCommand(WBTWork *, void *, int);
 typedef char WBTCommand_size_must_be_0x9c[sizeof(WBTCommand) == 0x9c ? 1 : -1];
 typedef char WBTBlockInfoList_size_must_be_0x34[sizeof(WBTBlockInfoList) == 0x34 ? 1 : -1];
 typedef char WBTPeerRecord_size_must_be_0x68[sizeof(WBTPeerRecord) == 0x68 ? 1 : -1];
-typedef char WBTWork_peer_must_be_at_0x1d4[(int)&((WBTWork *)0)->peer == 0x1d4 ? 1 : -1];
+typedef char WBTWork_peer_must_be_at_0x1d4[(int)&((WBTWork*)0)->peer == 0x1d4 ? 1 : -1];
 
 #define WBT_MAX_PEERS           16
 #define WBT_TARGET_BMP_PEERS    0xfffe

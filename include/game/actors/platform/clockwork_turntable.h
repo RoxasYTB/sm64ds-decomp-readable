@@ -21,7 +21,8 @@ struct daObjCtKaitendai_c : dBgActor_c {
 
     void update_shadow();
 
-    virtual ~daObjCtKaitendai_c() {}
+    virtual ~daObjCtKaitendai_c()
+    { }
 };
 
 typedef char DaObjCtKaitendaiCSizeMustBe0x37c[sizeof(daObjCtKaitendai_c) == 0x37c ? 1 : -1];

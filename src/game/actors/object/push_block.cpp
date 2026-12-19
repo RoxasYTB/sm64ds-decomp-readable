@@ -26,25 +26,20 @@ enum DaObjPushblockCActorId {
 extern ModelFile g_obj_pushblock_model_file;
 extern ClsnFile g_obj_pushblock_collision_file;
 
-daObjPushblock_c *da_obj_pushblock_c_class_init() {
+daObjPushblock_c* da_obj_pushblock_c_class_init()
+{
     return new daObjPushblock_c();
 }
 
 extern "C" SpawnInfo<daObjPushblock_c> g_profile_pushblock = {
-    da_obj_pushblock_c_class_init,
-    0x00c0,
-    0x001f,
-    0x00000002,
-    0x00096000,
-    0x0012c000,
-    0x01000000,
-    0,
+    da_obj_pushblock_c_class_init, 0x00c0, 0x001f, 0x00000002, 0x00096000, 0x0012c000, 0x01000000, 0,
 };
 
-int daObjPushblock_c::init_resources() {
+int daObjPushblock_c::init_resources()
+{
     Vector3 v;
-    BMDFile *bmd;
-    KCLFile *kcl;
+    BMDFile* bmd;
+    KCLFile* kcl;
 
     bmd = dExtSimpleModel_c::load_file(g_obj_pushblock_model_file);
     m_model.set_file(bmd, 1, -1);
@@ -72,11 +67,12 @@ int daObjPushblock_c::init_resources() {
     return 1;
 }
 
-int daObjPushblock_c::Behavior() {
+int daObjPushblock_c::Behavior()
+{
     Vector3 v;
     Vector3 dst;
     Vector3 pos;
-    dActor_c *q;
+    dActor_c* q;
 
     if (update_kill_by_mega_char(OBJ_PUSHBLOCK_MEGA_KILL_ANGLE, 0, 0, FX32_CONST(150)) != 0) {
         return 1;
@@ -112,7 +108,9 @@ int daObjPushblock_c::Behavior() {
     is_clsn_in_range_on_screen(FX32_CONST(1000), FX32_CONST(150));
 
     if (m_horz_speed != 0 && vec3_dist(&m_pos, &m_prev_pos) != 0) {
-        m_slide_sound = Sound::play_long(m_slide_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, m_cam_space_pos, 0);
+        m_slide_sound = Sound::play_long(
+                m_slide_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, m_cam_space_pos, 0
+        );
     }
 
     if (vec3_horz_dist(&m_home_pos, &m_pos) >= FX32_CONST(300)) {
@@ -129,7 +127,7 @@ int daObjPushblock_c::Behavior() {
                 q->m_pos.x = home_x;
                 q->m_pos.y = pos.y;
                 q->m_pos.z = pos.z;
-                ((daSCoin_c *)m_linked_actor)->collect();
+                ((daSCoin_c*)m_linked_actor)->collect();
             }
             m_linked_actor = 0;
         }
@@ -139,12 +137,14 @@ int daObjPushblock_c::Behavior() {
     return 1;
 }
 
-int daObjPushblock_c::Render() {
+int daObjPushblock_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjPushblock_c::cleanup_resources() {
+int daObjPushblock_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -153,8 +153,9 @@ int daObjPushblock_c::cleanup_resources() {
     return 1;
 }
 
-void daObjPushblock_c::on_pushed(dActor_c &other) {
-    dActor_c *pusher = &other;
+void daObjPushblock_c::on_pushed(dActor_c& other)
+{
+    dActor_c* pusher = &other;
     if (pusher != 0) {
         m_prev_angle.y = pusher->m_angle.y;
         if (pusher->param1 == PLAYER_CHAR_WARIO)
@@ -164,12 +165,14 @@ void daObjPushblock_c::on_pushed(dActor_c &other) {
     }
 }
 
-void daObjPushblock_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjPushblock_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     kill();
 }
 
-void daObjPushblock_c::kill() {
+void daObjPushblock_c::kill()
+{
     Vector3 vec;
     Vector3 vec2;
     vec.x = m_pos.x;

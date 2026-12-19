@@ -4,10 +4,10 @@
 #include "base_types.h"
 
 typedef struct Ov007PaletteBuf {
-    const void *source;
+    const void* source;
     u16 colors[0x20];
 #ifdef __cplusplus
-    static Ov007PaletteBuf *create(const void *source);
+    static Ov007PaletteBuf* create(const void* source);
     void load_toon_table();
     void reload();
 #endif

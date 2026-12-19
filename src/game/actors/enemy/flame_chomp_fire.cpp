@@ -12,12 +12,14 @@
 
 #define KP_FR_INIT_CHASE_STATE_TIMER_FRAMES 105
 
-daKpFr_c *da_kp_fr_c_class_init(void) {
+daKpFr_c* da_kp_fr_c_class_init(void)
+{
     return new daKpFr_c();
 }
 
 SpawnInfo<daKpFr_c> g_profile_keronpa_fire = {
-    da_kp_fr_c_class_init, 0x010f, 0x0082, 0x00000006, 0x0001e000, 0x0003c000, 0x01000000, 0x01000000};
+    da_kp_fr_c_class_init, 0x010f, 0x0082, 0x00000006, 0x0001e000, 0x0003c000, 0x01000000, 0x01000000
+};
 
 #include "game/game_decls.h"
 #include "engine/collision/terrain_query_actor.h"
@@ -58,18 +60,20 @@ int daKpFr_c::Behavior()
 
 int daKpFr_c::Render()
 {
-  int hidden = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
-  if (hidden) return 1;
-  m_particle1 = Particle::System::new_clean_particle(m_particle1, PTCL_KERONPA_FIRE_A, m_pos.x,
-                                                  m_pos.y + FX32_CONST(75), m_pos.z, 0);
-  m_particle2 = Particle::System::new_clean_particle(m_particle2, PTCL_KERONPA_FIRE_B, m_pos.x,
-                                                  m_pos.y + FX32_CONST(75), m_pos.z, 0);
-  return 1;
+    int hidden = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
+    if (hidden)
+        return 1;
+    m_particle1 = Particle::System::new_clean_particle(
+            m_particle1, PTCL_KERONPA_FIRE_A, m_pos.x, m_pos.y + FX32_CONST(75), m_pos.z, 0
+    );
+    m_particle2 = Particle::System::new_clean_particle(
+            m_particle2, PTCL_KERONPA_FIRE_B, m_pos.x, m_pos.y + FX32_CONST(75), m_pos.z, 0
+    );
+    return 1;
 }
 
 void daKpFr_c::on_pending_destroy()
-{
-}
+{ }
 
 int daKpFr_c::cleanup_resources()
 {
@@ -78,18 +82,21 @@ int daKpFr_c::cleanup_resources()
 
 extern DaKpFrState s_kp_fr_states[];
 
-void daKpFr_c::set_state(int idx) {
+void daKpFr_c::set_state(int idx)
+{
     m_state_methods = &s_kp_fr_states[idx];
     call_state_init();
 }
 
-void daKpFr_c::call_state_init() {
-    da_kp_fr_state_method *method = &m_state_methods->init;
+void daKpFr_c::call_state_init()
+{
+    da_kp_fr_state_method* method = &m_state_methods->init;
     (this->**method)();
 }
 
-void daKpFr_c::call_state_behavior() {
-    da_kp_fr_state_method *method = &m_state_methods->behavior;
+void daKpFr_c::call_state_behavior()
+{
+    da_kp_fr_state_method* method = &m_state_methods->behavior;
     (this->**method)();
 }
 
@@ -101,8 +108,9 @@ int daKpFr_c::init_chase()
     return 1;
 }
 
-int daKpFr_c::chase() {
-    daPly_c *player;
+int daKpFr_c::chase()
+{
+    daPly_c* player;
     if (dec_if_above0_byte(&m_state_timer) == 0)
         put_out();
     player = closest_non_vanish_player();
@@ -111,13 +119,13 @@ int daKpFr_c::chase() {
         approach_linear(m_angle.y, angle_to_player, 0x180);
         m_prev_angle.y = m_angle.y;
     }
-  update_pos(&md_cc_ac_c);
-  undo_ledge_step();
-  follow_ground(&m_with_mesh_clsn);
-  burn_touched_player();
-  md_cc_ac_c.clear();
-  md_cc_ac_c.Update();
-  return 1;
+    update_pos(&md_cc_ac_c);
+    undo_ledge_step();
+    follow_ground(&m_with_mesh_clsn);
+    burn_touched_player();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    return 1;
 }
 
 int daKpFr_c::init_eaten()
@@ -127,21 +135,25 @@ int daKpFr_c::init_eaten()
     return 1;
 }
 
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daKpFr_c::Eaten() {
+int daKpFr_c::Eaten()
+{
     if (!is_being_eaten(this) && !is_in_yoshi_mouth(this))
         put_out();
     return 1;
 }
 
-void daKpFr_c::update_shadow() {
+void daKpFr_c::update_shadow()
+{
     int shadow_depth;
     m_matrix.t.x = m_pos.x >> 3;
     m_matrix.t.y = m_pos.y >> 3;
@@ -155,7 +167,8 @@ void daKpFr_c::update_shadow() {
     drop_shadow_rad_height(m_shadow_model, m_matrix, FX32_CONST(100), shadow_depth, KP_FR_SHADOW_ALPHA);
 }
 
-void daKpFr_c::follow_ground(dBgCh_Actr *clsn) {
+void daKpFr_c::follow_ground(dBgCh_Actr* clsn)
+{
     Vector3 normal;
     d_bg_ch_actr_update_continuous_veneer(clsn);
     if (clsn->is_on_ground()) {
@@ -170,27 +183,32 @@ void daKpFr_c::follow_ground(dBgCh_Actr *clsn) {
         put_out();
 }
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
-void daKpFr_c::burn_touched_player(){
-  dActor_c* found;
-  daPly_c *player;
-  int b;
-  unsigned int id = md_cc_ac_c.other_owner;
-  if (id == 0) return;
-  found = dActor_c::find_with_id(id);
-  if (found == 0) return;
-  b = (found->actorID == ACTOR_PLAYER);
-  if (b == 0) return;
-  player = (daPly_c *)found;
-  b = ((m_flags & MFLAG_YOSHI_MOUTH_A) != 0);
-  if (b != 0) {
-      set_state(STATE_EATEN);
-      return;
-  }
-  if (player->m_is_vanish != 0) return;
-  player->burn();
-  put_out();
+void daKpFr_c::burn_touched_player()
+{
+    dActor_c* found;
+    daPly_c* player;
+    int b;
+    unsigned int id = md_cc_ac_c.other_owner;
+    if (id == 0)
+        return;
+    found = dActor_c::find_with_id(id);
+    if (found == 0)
+        return;
+    b = (found->actorID == ACTOR_PLAYER);
+    if (b == 0)
+        return;
+    player = (daPly_c*)found;
+    b = ((m_flags & MFLAG_YOSHI_MOUTH_A) != 0);
+    if (b != 0) {
+        set_state(STATE_EATEN);
+        return;
+    }
+    if (player->m_is_vanish != 0)
+        return;
+    player->burn();
+    put_out();
 }
 
 void daKpFr_c::put_out()
@@ -204,7 +222,8 @@ void daKpFr_c::undo_ledge_step()
 {
     Vector3 pos;
 
-    if (!m_with_mesh_clsn.is_on_ground()) return;
+    if (!m_with_mesh_clsn.is_on_ground())
+        return;
 
     dBgCh_Gnd ground;
     {
@@ -229,6 +248,6 @@ int daKpFr_c::on_yoshi_try_eat()
 }
 
 DaKpFrState s_kp_fr_states[2] = {
-    {&daKpFr_c::init_chase, &daKpFr_c::chase},
-    {&daKpFr_c::init_eaten, &daKpFr_c::Eaten},
+    { &daKpFr_c::init_chase, &daKpFr_c::chase },
+    { &daKpFr_c::init_eaten, &daKpFr_c::Eaten },
 };

@@ -9,8 +9,9 @@
 
 #define BANNER_WIGGLE_DEGREES_PER_FRAME 45
 
-void Ov007ItemNode::update_wiggle() {
-    Ov007Item *item = this->item;
+void Ov007ItemNode::update_wiggle()
+{
+    Ov007Item* item = this->item;
     if (item->id != ITEM_NODE_BANNER)
         return;
     if (item->state->current_state != ITEM_SHOWN)

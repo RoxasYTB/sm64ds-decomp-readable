@@ -32,149 +32,152 @@ extern StandardEntry s_snow_kama_entrances[4];
 extern SimpleEntry s_snow_kama_area0_simple_objects[30];
 extern StandardEntry s_snow_kama_area0_objects[16];
 
-u16 s_snow_kama_minimap_tiles[1] = {0x07b4};
+u16 s_snow_kama_minimap_tiles[1] = { 0x07b4 };
 
-const fx32 s_snow_kama_area0_tex_anim_scales[1] = {0x00001000};
+const fx32 s_snow_kama_area0_tex_anim_scales[1] = { 0x00001000 };
 
-u32 s_snow_kama_star_camera[1] = {0x00101024};
+u32 s_snow_kama_star_camera[1] = { 0x00101024 };
 
 const u16 s_snow_kama_area0_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-ObjTable s_snow_kama_area0_obj_table = {0x0003, {0x00, 0x00}, &s_snow_kama_area0_obj_sub_tables[0]};
+ObjTable s_snow_kama_area0_obj_table = { 0x0003, { 0x00, 0x00 }, &s_snow_kama_area0_obj_sub_tables[0] };
 
-ObjTable s_snow_kama_obj_table = {0x0005, {0x00, 0x00}, &s_snow_kama_obj_sub_tables[0]};
+ObjTable s_snow_kama_obj_table = { 0x0005, { 0x00, 0x00 }, &s_snow_kama_obj_sub_tables[0] };
 
 char s_snow_kama_area0_tex_anim_material_name[] = "water_mat";
 
-Area s_snow_kama_areas[1] = {
-    {(struct ObjTable *)&s_snow_kama_area0_obj_table, &s_snow_kama_area0_tex_anim, 0x00, {0x00, 0x58, 0x02}}};
+Area s_snow_kama_areas[1] = { { (struct ObjTable*)&s_snow_kama_area0_obj_table,
+                                &s_snow_kama_area0_tex_anim,
+                                0x00,
+                                { 0x00, 0x58, 0x02 } } };
 
-ViewEntry s_snow_kama_views[1] = {
-    {0x02, 0xff, 0x012c, 0x0096, 0x0834, {0x00, 0x00}, (s16)0xe889, 0x0000}};
+ViewEntry s_snow_kama_views[1]
+        = { { 0x02, 0xff, 0x012c, 0x0096, 0x0834, { 0x00, 0x00 }, (s16)0xe889, 0x0000 } };
 
-ExitEntry s_snow_kama_exits[1] = {
-    {0x0000, 0x0000, 0x0bb8, 0x0000, (s16)0x8000, {SUBLEVEL_SNOW_LAND, 0x04, 0xff, 0x23}}};
+ExitEntry s_snow_kama_exits[1]
+        = { { 0x0000, 0x0000, 0x0bb8, 0x0000, (s16)0x8000, { SUBLEVEL_SNOW_LAND, 0x04, 0xff, 0x23 } } };
 
-StandardEntry s_snow_kama_area0_star7_objects[1] = {
-    {0x0014, 0x04b0, 0x0000, 0x0802, 0x0003, (s16)0xa000, 0x0000, 0xffff}};
+StandardEntry s_snow_kama_area0_star7_objects[1]
+        = { { 0x0014, 0x04b0, 0x0000, 0x0802, 0x0003, (s16)0xa000, 0x0000, 0xffff } };
 
 ObjSubTable s_snow_kama_area0_obj_sub_tables[3] = {
-    {LVL_OBJ_STANDARD, 16, {0, 0}, &s_snow_kama_area0_objects[0]},
-    {LVL_OBJ_SIMPLE, 30, {0, 0}, &s_snow_kama_area0_simple_objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_snow_kama_area0_star7_objects[0]},
+    { LVL_OBJ_STANDARD, 16, { 0, 0 }, &s_snow_kama_area0_objects[0] },
+    { LVL_OBJ_SIMPLE, 30, { 0, 0 }, &s_snow_kama_area0_simple_objects[0] },
+    { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_snow_kama_area0_star7_objects[0] },
 };
 
-BTAFile s_snow_kama_area0_tex_anim = {0x005b,
-                                0,
-                                (fx32 *)&s_snow_kama_area0_tex_anim_scales[0],
-                                (u16 *)&s_snow_kama_area0_tex_anim_rotations[0],
-                                (fx32 *)&s_snow_kama_area0_tex_anim_translations[0],
-                                0x0001,
-                                0,
-                                (BTAMaterialRecord *)&s_snow_kama_area0_tex_anim_materials[0]};
+BTAFile s_snow_kama_area0_tex_anim = { 0x005b,
+                                       0,
+                                       (fx32*)&s_snow_kama_area0_tex_anim_scales[0],
+                                       (u16*)&s_snow_kama_area0_tex_anim_rotations[0],
+                                       (fx32*)&s_snow_kama_area0_tex_anim_translations[0],
+                                       0x0001,
+                                       0,
+                                       (BTAMaterialRecord*)&s_snow_kama_area0_tex_anim_materials[0] };
 
-LevelRec s_snow_kama_level_info = {(struct CLPSBlock *)&s_snow_kama_clps,
-                                (struct ObjTable *)&s_snow_kama_obj_table,
-                                ASSET_SNOW_KAMA_ALL_BMD,
-                                ASSET_SNOW_KAMA_KCL,
-                                ASSET_SNOW_KAMA_ICG_BIN,
-                                ASSET_SNOW_KAMA_ICL_BIN,
-                                (struct Area *)&s_snow_kama_areas[0],
-                                0x01,
-                                0x00,
-                                0x02bc,
-                                0x0000000f};
+LevelRec s_snow_kama_level_info = { (struct CLPSBlock*)&s_snow_kama_clps,
+                                    (struct ObjTable*)&s_snow_kama_obj_table,
+                                    ASSET_SNOW_KAMA_ALL_BMD,
+                                    ASSET_SNOW_KAMA_KCL,
+                                    ASSET_SNOW_KAMA_ICG_BIN,
+                                    ASSET_SNOW_KAMA_ICL_BIN,
+                                    (struct Area*)&s_snow_kama_areas[0],
+                                    0x01,
+                                    0x00,
+                                    0x02bc,
+                                    0x0000000f };
 
-const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1] = {{0xffff,
-                                                   0x0000,
-                                                   (char *)&s_snow_kama_area0_tex_anim_material_name[0],
-                                                   {0x0001, 0x0000},
-                                                   {0x0001, 0x0000},
-                                                   {0x0001, 0x0000},
-                                                   {0x005b, 0x0000},
-                                                   {0x005b, 0x0000}}};
+const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1]
+        = { { 0xffff,
+              0x0000,
+              (char*)&s_snow_kama_area0_tex_anim_material_name[0],
+              { 0x0001, 0x0000 },
+              { 0x0001, 0x0000 },
+              { 0x0001, 0x0000 },
+              { 0x005b, 0x0000 },
+              { 0x005b, 0x0000 } } };
 
 ObjSubTable s_snow_kama_obj_sub_tables[5] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &s_snow_kama_views[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_snow_kama_minimap_tiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_snow_kama_entrances[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_snow_kama_star_camera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &s_snow_kama_exits[0]},
+    { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_snow_kama_views[0] },
+    { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_snow_kama_minimap_tiles[0] },
+    { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_snow_kama_entrances[0] },
+    { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_snow_kama_star_camera[0] },
+    { LVL_OBJ_EXIT, 1, { 0, 0 }, &s_snow_kama_exits[0] },
 };
 
 CLPSBlock64 s_snow_kama_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0005,
-    {{CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
-     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 3, 6, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 2, CLPS_WATER), CLPS_NO_PATH},
-     {CLPS_W0(0, 3, 6, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH},
-     CLPS_UNUSED_ENTRY,
-     CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 6, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 2, CLPS_WATER), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 6, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY,
+      CLPS_UNUSED_ENTRY },
 };
 
 StandardEntry s_snow_kama_entrances[4] = {
-    {0x0000, 0x0008, 0x0000, 0x0b10, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    {0x0000, (s16)0xff79, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    {0x0000, 0x0009, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    {0x0000, 0x0096, 0x0000, 0x0a8a, 0x0000, (s16)0x8000, 0x0000, 0x0000},
+    { 0x0000, 0x0008, 0x0000, 0x0b10, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
+    { 0x0000, (s16)0xff79, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
+    { 0x0000, 0x0009, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
+    { 0x0000, 0x0096, 0x0000, 0x0a8a, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
 };
 
 SimpleEntry s_snow_kama_area0_simple_objects[30] = {
-    {0x0c3d, 0x00c8, (s16)0xff06, 0x0898},
-    {0xe225, 0x015e, 0x0000, 0x0258},
-    {0xe225, 0x015e, 0x0000, 0x0384},
-    {0xe225, (s16)0xfea2, 0x01c2, 0x0190},
-    {0xee25, 0x04e2, 0x0000, (s16)0xf8c6},
-    {0xee25, 0x04e2, 0x0000, (s16)0xf9c0},
-    {0xee25, 0x04e2, 0x0000, (s16)0xfaba},
-    {0xee25, 0x05dc, 0x0000, (s16)0xfaba},
-    {0xee25, 0x06d6, 0x0000, (s16)0xfaba},
-    {0xee25, 0x044c, 0x0000, (s16)0xff6a},
-    {0xee25, 0x0190, 0x0000, (s16)0xff6a},
-    {0xee25, 0x0000, 0x0000, (s16)0xfcae},
-    {0xee25, (s16)0xfea2, 0x01c2, 0x0320},
-    {0xee25, (s16)0xfb82, (s16)0xff06, (s16)0xf92a},
-    {0xee25, 0x0352, (s16)0xff06, 0x03b6},
-    {0xee25, 0x041a, (s16)0xff06, 0x03b6},
-    {0xee25, 0x04e2, (s16)0xff06, 0x03b6},
-    {0xee25, 0x05aa, (s16)0xff06, 0x03b6},
-    {0xee25, 0x0672, (s16)0xff06, 0x03b6},
-    {0xee25, (s16)0xfc7c, (s16)0xff06, (s16)0xf92a},
-    {0xee25, (s16)0xfd76, (s16)0xff06, (s16)0xf92a},
-    {0xe226, (s16)0xfa88, (s16)0xff06, (s16)0xf92a},
-    {0xe226, 0x015e, (s16)0xff06, (s16)0xfe0c},
-    {0xe226, (s16)0xfea2, 0x01c2, 0x0258},
-    {0xe226, 0x028a, 0x0000, (s16)0xfa24},
-    {0xe226, 0x0672, 0x015e, (s16)0xfd44},
-    {0xe226, (s16)0xfbe6, 0x01c2, (s16)0xff38},
-    {0xe226, 0x06a4, 0x01c2, (s16)0xf92a},
-    {0xe226, 0x028a, 0x012c, 0x00fa},
-    {0x0e3f, 0x0708, 0x0064, (s16)0xffce},
+    { 0x0c3d, 0x00c8, (s16)0xff06, 0x0898 },
+    { 0xe225, 0x015e, 0x0000, 0x0258 },
+    { 0xe225, 0x015e, 0x0000, 0x0384 },
+    { 0xe225, (s16)0xfea2, 0x01c2, 0x0190 },
+    { 0xee25, 0x04e2, 0x0000, (s16)0xf8c6 },
+    { 0xee25, 0x04e2, 0x0000, (s16)0xf9c0 },
+    { 0xee25, 0x04e2, 0x0000, (s16)0xfaba },
+    { 0xee25, 0x05dc, 0x0000, (s16)0xfaba },
+    { 0xee25, 0x06d6, 0x0000, (s16)0xfaba },
+    { 0xee25, 0x044c, 0x0000, (s16)0xff6a },
+    { 0xee25, 0x0190, 0x0000, (s16)0xff6a },
+    { 0xee25, 0x0000, 0x0000, (s16)0xfcae },
+    { 0xee25, (s16)0xfea2, 0x01c2, 0x0320 },
+    { 0xee25, (s16)0xfb82, (s16)0xff06, (s16)0xf92a },
+    { 0xee25, 0x0352, (s16)0xff06, 0x03b6 },
+    { 0xee25, 0x041a, (s16)0xff06, 0x03b6 },
+    { 0xee25, 0x04e2, (s16)0xff06, 0x03b6 },
+    { 0xee25, 0x05aa, (s16)0xff06, 0x03b6 },
+    { 0xee25, 0x0672, (s16)0xff06, 0x03b6 },
+    { 0xee25, (s16)0xfc7c, (s16)0xff06, (s16)0xf92a },
+    { 0xee25, (s16)0xfd76, (s16)0xff06, (s16)0xf92a },
+    { 0xe226, (s16)0xfa88, (s16)0xff06, (s16)0xf92a },
+    { 0xe226, 0x015e, (s16)0xff06, (s16)0xfe0c },
+    { 0xe226, (s16)0xfea2, 0x01c2, 0x0258 },
+    { 0xe226, 0x028a, 0x0000, (s16)0xfa24 },
+    { 0xe226, 0x0672, 0x015e, (s16)0xfd44 },
+    { 0xe226, (s16)0xfbe6, 0x01c2, (s16)0xff38 },
+    { 0xe226, 0x06a4, 0x01c2, (s16)0xf92a },
+    { 0xe226, 0x028a, 0x012c, 0x00fa },
+    { 0x0e3f, 0x0708, 0x0064, (s16)0xffce },
 };
 
 StandardEntry s_snow_kama_area0_objects[16] = {
-    {0x0103, (s16)0xfbb4, 0x0064, 0x0096, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, 0x060e, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, 0x0000, 0x0064, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0031, 0x028a, (s16)0xff06, (s16)0xf8c6, 0x0000, 0x0000, 0x0000, 0x00f3},
-    {0x001e, (s16)0xf95c, 0x00fa, (s16)0xfaba, 0x0000, 0x0000, 0x0000, 0xff06},
-    {0x001f, (s16)0xff06, 0x00fa, (s16)0xfcae, 0x0000, 0x0000, 0x0000, 0xff02},
-    {0x001f, (s16)0xf9c0, 0x00fa, 0x0096, 0x0000, 0x0000, 0x0000, 0x0300},
-    {0x0014, (s16)0xf8f8, 0x0000, (s16)0xfd76, 0x0001, 0x2000, 0x0000, 0x0b22},
-    {0x001e, (s16)0xff38, (s16)0xff06, 0x0898, 0x0000, 0x0000, 0x0000, 0xff06},
-    {0x0103, (s16)0xff38, 0x0064, (s16)0xfe3e, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, 0x0352, 0x0064, (s16)0xfe3e, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, (s16)0xfea2, 0x0064, (s16)0xf92a, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, (s16)0xf9f2, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, 0x05aa, 0x0064, (s16)0xf9c0, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, (s16)0xfd44, 0x0064, 0x03b6, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0103, 0x04b0, 0x0064, 0x0258, 0x0000, 0x0000, 0x0000, 0xffff},
+    { 0x0103, (s16)0xfbb4, 0x0064, 0x0096, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, 0x060e, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, 0x0000, 0x0064, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0031, 0x028a, (s16)0xff06, (s16)0xf8c6, 0x0000, 0x0000, 0x0000, 0x00f3 },
+    { 0x001e, (s16)0xf95c, 0x00fa, (s16)0xfaba, 0x0000, 0x0000, 0x0000, 0xff06 },
+    { 0x001f, (s16)0xff06, 0x00fa, (s16)0xfcae, 0x0000, 0x0000, 0x0000, 0xff02 },
+    { 0x001f, (s16)0xf9c0, 0x00fa, 0x0096, 0x0000, 0x0000, 0x0000, 0x0300 },
+    { 0x0014, (s16)0xf8f8, 0x0000, (s16)0xfd76, 0x0001, 0x2000, 0x0000, 0x0b22 },
+    { 0x001e, (s16)0xff38, (s16)0xff06, 0x0898, 0x0000, 0x0000, 0x0000, 0xff06 },
+    { 0x0103, (s16)0xff38, 0x0064, (s16)0xfe3e, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, 0x0352, 0x0064, (s16)0xfe3e, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, (s16)0xfea2, 0x0064, (s16)0xf92a, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, (s16)0xf9f2, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, 0x05aa, 0x0064, (s16)0xf9c0, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, (s16)0xfd44, 0x0064, 0x03b6, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0103, 0x04b0, 0x0064, 0x0258, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
 const fx32 s_snow_kama_area0_tex_anim_translations[91] = {

@@ -18,9 +18,9 @@ struct dBgCh_Gnd : dBgCh, dBgPi {
 
     dBgCh_Gnd();
 
-    void set_obj_and_pos(const Vector3 &pos, dActor_c *actor);
-    void get_clsn_pos(Vector3 &res);
-    void set_clsn_pos(const Vector3 &pos);
+    void set_obj_and_pos(const Vector3& pos, dActor_c* actor);
+    void get_clsn_pos(Vector3& res);
+    void set_clsn_pos(const Vector3& pos);
     void reset_result();
     int detect_clsn();
     int detect_clsn_slot0();

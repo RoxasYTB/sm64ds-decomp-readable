@@ -24,9 +24,9 @@ struct Heyho {
     ~Heyho();
 
     int load_resources();
-    void start_motion_fly_in(const HeyhoPath *);
+    void start_motion_fly_in(const HeyhoPath*);
     void motion_fly_in();
-    void start_motion_regroup(const HeyhoPath *);
+    void start_motion_regroup(const HeyhoPath*);
     void motion_regroup();
     void react();
     void motion_leave();
@@ -66,16 +66,16 @@ struct Heyho {
 
     HeyhoPath m_path;
     void (Heyho::*m_motion)();
-    dExtAnmModel_c m_anm_model; 
+    dExtAnmModel_c m_anm_model;
     Vector3 m_pos;
     Vector3 m_vel;
-    Vector3 m_waypoint;   
+    Vector3 m_waypoint;
 
     u8 pad_c0[0xc];
     Vector3 m_scale;
-    s32 m_size;           
+    s32 m_size;
     s32 m_speed;
-    s32 m_separated;      
+    s32 m_separated;
     u8 pad_e4[0x2];
     s16 m_lean;
     u8 pad_e8[0x2];

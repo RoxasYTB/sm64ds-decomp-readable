@@ -7,15 +7,15 @@ enum {
     STAR_SPAWN_STYLE = 0x40
 };
 
-daSCre_c *da_s_cre_c_class_init(void) {
+daSCre_c* da_s_cre_c_class_init(void)
+{
     return new daSCre_c;
 }
 
 s32 daSCre_c::Behavior()
 {
     if (dist_to_c_player() < PLAYER_RANGE) {
-        spawn(kStarActorId, (param1 & STAR_INDEX_MASK) | STAR_SPAWN_STYLE, m_pos, 0, m_area_id,
-              -1);
+        spawn(kStarActorId, (param1 & STAR_INDEX_MASK) | STAR_SPAWN_STYLE, m_pos, 0, m_area_id, -1);
     }
     mark_for_destruction();
     return 1;

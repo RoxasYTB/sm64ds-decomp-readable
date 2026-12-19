@@ -31,31 +31,36 @@ enum DaObjMarutaCActorId {
     ACTOR_PLAYER = 191,
 };
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
 extern "C" int AngleDiff(int a, int b);
 
-void da_obj_maruta_c_emit_deleting_destructor(daObjMaruta_c *p) {
+void da_obj_maruta_c_emit_deleting_destructor(daObjMaruta_c* p)
+{
     delete p;
 }
 
-void da_obj_maruta_c_emit_destructor(daObjMaruta_c *p) {
+void da_obj_maruta_c_emit_destructor(daObjMaruta_c* p)
+{
     p->~daObjMaruta_c();
 }
 
-void daObjMaruta_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjMaruta_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     play_bank3_sound_at_position(NCS_SE_SCT_HIT_LARGE, &m_cam_space_pos);
     kill_by_mega_char(player);
 }
 
-void daObjMaruta_c::update_model_transform() {
+void daObjMaruta_c::update_model_transform()
+{
     matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjMaruta_c::cleanup_resources_from(ResourceDescriptor *arg) {
+int daObjMaruta_c::cleanup_resources_from(ResourceDescriptor* arg)
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     arg->model->Release();
@@ -63,16 +68,19 @@ int daObjMaruta_c::cleanup_resources_from(ResourceDescriptor *arg) {
     return 1;
 }
 
-s32 daObjMaruta_c::Render() {
+s32 daObjMaruta_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
-int daObjMaruta_c::update_rolling(const int *max_dist) {
+int daObjMaruta_c::update_rolling(const int* max_dist)
+{
     Vector3 offset;
     int len;
     int ang;
@@ -103,7 +111,8 @@ int daObjMaruta_c::update_rolling(const int *max_dist) {
                     m_roll_ang_vel += OBJ_MARUTA_ROLL_STEP;
                 }
                 v = m_roll_ang_vel;
-                if (v < OBJ_MARUTA_ROLL_IDLE + OBJ_MARUTA_ROLL_STEP && v > OBJ_MARUTA_ROLL_IDLE - OBJ_MARUTA_ROLL_STEP)
+                if (v < OBJ_MARUTA_ROLL_IDLE + OBJ_MARUTA_ROLL_STEP
+                    && v > OBJ_MARUTA_ROLL_IDLE - OBJ_MARUTA_ROLL_STEP)
                     m_roll_ang_vel = DEG(1.40625);
             }
         }
@@ -173,13 +182,15 @@ int daObjMaruta_c::update_rolling(const int *max_dist) {
     return 1;
 }
 
-int daObjMaruta_c::init_resources_from(ResourceDescriptor *arg) {
+int daObjMaruta_c::init_resources_from(ResourceDescriptor* arg)
+{
     struct Vector3 d;
     m_model.set_file(dExtSimpleModel_c::load_file(*arg->model), 1, -1);
     update_model_transform();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*arg->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
-                          *(arg->clps));
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*arg->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y, *(arg->clps)
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
     m_mesh_collider.set_stood_on_callback(&daObjMaruta_c::StoodOnCallback);
     m_rest_pos.x = m_pos.x;
@@ -191,15 +202,17 @@ int daObjMaruta_c::init_resources_from(ResourceDescriptor *arg) {
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daObjMaruta_c::handle_player_contact(dActor_c *other) {
+void daObjMaruta_c::handle_player_contact(dActor_c* other)
+{
     int half;
 
     if (is_player_actor(other)) {
-        Vector3 *position = &other->m_pos;
+        Vector3* position = &other->m_pos;
         m_hit_pos = *position;
         m_hit_by_player = 1;
         m_hit_timer = OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES;
@@ -211,7 +224,8 @@ void daObjMaruta_c::handle_player_contact(dActor_c *other) {
 }
 
 #pragma long_calls on
-void daObjMaruta_c::StoodOnCallback(dBgW *collider, dActor_c *log, dActor_c *other) {
-    static_cast<daObjMaruta_c *>(log)->handle_player_contact(other);
+void daObjMaruta_c::StoodOnCallback(dBgW* collider, dActor_c* log, dActor_c* other)
+{
+    static_cast<daObjMaruta_c*>(log)->handle_player_contact(other);
 }
 #pragma long_calls off

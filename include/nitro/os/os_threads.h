@@ -19,18 +19,18 @@ typedef u16 OSThreadQueue;
 struct OSMutex;
 
 typedef struct OSMutexQueue {
-    struct OSMutex *head;
-    struct OSMutex *tail;
+    struct OSMutex* head;
+    struct OSMutex* tail;
 } OSMutexQueue;
 
 typedef struct OSThread {
     OSContext context;
     s32 state;
-    struct OSThread *next;
+    struct OSThread* next;
     u32 id;
     u32 priority;
-    void *profiler;
-    struct OSMutex *mutex;
+    void* profiler;
+    struct OSMutex* mutex;
     OSMutexQueue mutexQueue;
     u32 stackTop;
     u32 stackBottom;
@@ -39,28 +39,28 @@ typedef struct OSThread {
 } OSThread;
 
 typedef struct OSMutexLink {
-    struct OSMutex *prev;
-    struct OSMutex *next;
+    struct OSMutex* prev;
+    struct OSMutex* next;
 } OSMutexLink;
 
 typedef struct OSMutex {
     u16 queue;
-    OSThread *thread;
+    OSThread* thread;
     s32 count;
     OSMutexLink link;
 } OSMutex;
 
-typedef void (*OSSwitchThreadCallback)(OSThread *, OSThread *);
+typedef void (*OSSwitchThreadCallback)(OSThread*, OSThread*);
 
 typedef struct OSThreadInfo {
     u16 isNeedRescheduling;
     u16 max_entry;
     u16 irqDepth;
     u16 padding;
-    OSThread *current;
-    OSThread *list;
+    OSThread* current;
+    OSThread* list;
     OSSwitchThreadCallback switchCallback;
-    OSThread *entry[OS_THREAD_MAX_NUM];
+    OSThread* entry[OS_THREAD_MAX_NUM];
 } OSThreadInfo;
 
 #define OS_THREADINFO_OFFSET_ISNEEDRESCHEDULING 0
@@ -81,18 +81,18 @@ extern OSThreadInfo OSi_ThreadInfo;
 extern OSThread OSi_LauncherThread;
 
 void OS_InitThread(void);
-void OS_CreateThread(OSThread *, void (*)(void *), void *, void *, u32, u32);
+void OS_CreateThread(OSThread*, void (*)(void*), void*, void*, u32, u32);
 void OS_ExitThread(void);
-void OS_JoinThread(OSThread *);
-int OS_IsThreadTerminated(const OSThread *);
-void OS_SleepThread(OSThreadQueue *);
-void OS_WakeupThread(OSThreadQueue *);
-void OS_WakeupThreadDirect(OSThread *);
-OSThread *OS_SelectThread(void);
+void OS_JoinThread(OSThread*);
+int OS_IsThreadTerminated(const OSThread*);
+void OS_SleepThread(OSThreadQueue*);
+void OS_WakeupThread(OSThreadQueue*);
+void OS_WakeupThreadDirect(OSThread*);
+OSThread* OS_SelectThread(void);
 void OS_RescheduleThread(void);
-void OS_SetThreadStackWarningOffset(OSThread *, u32);
-int OS_SetThreadPriority(OSThread *, u32);
-u32 OS_GetThreadPriority(const OSThread *);
+void OS_SetThreadStackWarningOffset(OSThread*, u32);
+int OS_SetThreadPriority(OSThread*, u32);
+u32 OS_GetThreadPriority(const OSThread*);
 
 #ifdef __cplusplus
 }

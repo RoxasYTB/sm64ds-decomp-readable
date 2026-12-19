@@ -23,7 +23,8 @@ struct daObjCvNewsLift_c : dBgActor_c {
     u8 m_player_on_mesh;
     u8 pad_c7f;
 
-    virtual ~daObjCvNewsLift_c() {}
+    virtual ~daObjCvNewsLift_c()
+    { }
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
     virtual s32 Behavior();
@@ -31,20 +32,19 @@ struct daObjCvNewsLift_c : dBgActor_c {
 
     void update_clsn_transforms();
     void update_model_transforms();
-    void on_platform3_ride(dActor_c *player);
-    void on_platform2_ride(dActor_c *player);
-    void on_platform1_ride(dActor_c *player);
-    void on_platform0_ride(dActor_c *player);
-    void on_main_mesh_ride(dActor_c *player);
+    void on_platform3_ride(dActor_c* player);
+    void on_platform2_ride(dActor_c* player);
+    void on_platform1_ride(dActor_c* player);
+    void on_platform0_ride(dActor_c* player);
+    void on_main_mesh_ride(dActor_c* player);
 
-    static void platform3_callback(dBgW *clsn, dActor_c *owner, dActor_c *other);
-    static void platform2_callback(dBgW *clsn, dActor_c *owner, dActor_c *other);
-    static void platform1_callback(dBgW *clsn, dActor_c *owner, dActor_c *other);
-    static void platform0_callback(dBgW *clsn, dActor_c *owner, dActor_c *other);
-    static void main_mesh_callback(dBgW *clsn, dActor_c *owner, dActor_c *other);
+    static void platform3_callback(dBgW* clsn, dActor_c* owner, dActor_c* other);
+    static void platform2_callback(dBgW* clsn, dActor_c* owner, dActor_c* other);
+    static void platform1_callback(dBgW* clsn, dActor_c* owner, dActor_c* other);
+    static void platform0_callback(dBgW* clsn, dActor_c* owner, dActor_c* other);
+    static void main_mesh_callback(dBgW* clsn, dActor_c* owner, dActor_c* other);
 };
 
-typedef char
-    DaObjCvNewsLiftCSizeMustBe0xc80[sizeof(struct daObjCvNewsLift_c) == 0xc80 ? 1 : -1];
+typedef char DaObjCvNewsLiftCSizeMustBe0xc80[sizeof(struct daObjCvNewsLift_c) == 0xc80 ? 1 : -1];
 
 #endif

@@ -12,36 +12,37 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daNknk_c : dEnemyBase_c {
-    dCcAc_c         md_cc_c;
-    dBgCh_Actr      m_with_mesh_clsn;
+    dCcAc_c md_cc_c;
+    dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    dExtShadowModel_c     m_shadow_model;
-    s32             m_state;
-    s32             m_koopa_variant;
-    s32             m_model_index;
-    u8              m_anim_index;
-    u8              pad_399[3];
+    dExtShadowModel_c m_shadow_model;
+    s32 m_state;
+    s32 m_koopa_variant;
+    s32 m_model_index;
+    u8 m_anim_index;
+    u8 pad_399[3];
     Vector3 m_home_pos;
     Vector3 m_safe_pos;
-    daPly_c *m_closest_player;
-    s32             m_player_dist;
-    s32             m_anim_speed;
-    s16             m_aim_angle;
-    s16             m_target_angle;
-    u16             m_walk_state;
-    u16             m_timer;
-    u16             m_turn_timer;
-    u16             m_invincible_timer;
-    u8              m_turning;
-    u8              m_footstep;
-    u8              m_landing_dust_timer;
-    u8              pad_3cf;
+    daPly_c* m_closest_player;
+    s32 m_player_dist;
+    s32 m_anim_speed;
+    s16 m_aim_angle;
+    s16 m_target_angle;
+    u16 m_walk_state;
+    u16 m_timer;
+    u16 m_turn_timer;
+    u16 m_invincible_timer;
+    u8 m_turning;
+    u8 m_footstep;
+    u8 m_landing_dust_timer;
+    u8 pad_3cf;
 
-    virtual ~daNknk_c() {}
+    virtual ~daNknk_c()
+    { }
 
-    virtual s32   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -58,7 +59,7 @@ struct daNknk_c : dEnemyBase_c {
     void update_state_with_shell();
     void bounce_off_hurt_player();
     int dist_to_closest_player();
-    dActor_c *find_nearest_shell();
+    dActor_c* find_nearest_shell();
     void drop_shell();
     void handle_collision();
     void slide_to_stop(int limit);

@@ -1,8 +1,9 @@
 #include "menu/gfx3d/menu_mesh.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void mesh_push(Ov007Mesh *mesh, int i, int j, int strength) {
-    Ov007Follower *lr;
+void mesh_push(Ov007Mesh* mesh, int i, int j, int strength)
+{
+    Ov007Follower* lr;
     int lo, hi;
     int push;
 

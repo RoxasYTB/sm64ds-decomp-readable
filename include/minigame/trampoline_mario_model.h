@@ -9,9 +9,9 @@ struct dMgTrmpln2Mario_c : dMgTrmpRingObjAdapter_c {
     dMgTrmpln2Mario_c();
     ~dMgTrmpln2Mario_c();
 
-    virtual Vector3 *get_pos();
-    virtual Vector3 *get_prev_pos();
-    virtual Vector3 *get_velocity();
+    virtual Vector3* get_pos();
+    virtual Vector3* get_prev_pos();
+    virtual Vector3* get_velocity();
     virtual int is_active();
 
     void Render();
@@ -54,7 +54,7 @@ struct dMgTrmpln2Mario_c : dMgTrmpRingObjAdapter_c {
     s16 m_timer;
     s16 m_visible;
     void (dMgTrmpln2Mario_c::*m_state)();
-    dExtAnmModel_c m_anm_model; 
+    dExtAnmModel_c m_anm_model;
 };
 
 typedef char DMgTrmpln2MarioCSizeMustBe0xdc[sizeof(dMgTrmpln2Mario_c) == 0xdc ? 1 : -1];

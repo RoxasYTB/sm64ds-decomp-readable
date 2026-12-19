@@ -8,15 +8,15 @@
 #ifdef __cplusplus
 
 struct dExtAnm2Model_c : dExtAnmModel_c {
-    BCAFile *other_file;
+    BCAFile* other_file;
     dExtFrameCtrl_c other_anim;
 
     virtual ~dExtAnm2Model_c();
 
     dExtAnm2Model_c();
 
-    void Copy(const dExtAnm2Model_c &src, char *new_file, BCAFile *new_other_file);
-    void set_other_anim(BCAFile *anim_file, int flags, fx32 speed, u16 start_frame);
+    void Copy(const dExtAnm2Model_c& src, char* new_file, BCAFile* new_other_file);
+    void set_other_anim(BCAFile* anim_file, int flags, fx32 speed, u16 start_frame);
     void pose_bone_from_other_anim(int);
     void release_bone_to_main_anim(int);
 };

@@ -15,7 +15,8 @@ extern "C" {
 extern ModelFile g_c1_peach_model_file;
 }
 
-daObjC1Peach_c *da_obj_c1_peach_c_class_init() {
+daObjC1Peach_c* da_obj_c1_peach_c_class_init()
+{
     return new daObjC1Peach_c();
 }
 
@@ -70,12 +71,13 @@ void daObjC1Peach_c::update_model_transform()
 ModelFile g_c1_peach_model_file(ASSET_C1_PEACH_BMD);
 
 extern "C" SpawnInfo<daObjC1Peach_c> g_profile_c1_peach = {
-    da_obj_c1_peach_c_class_init, 38, 325, 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000};
+    da_obj_c1_peach_c_class_init, 38, 325, 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000
+};
 
 extern "C" {
 u32 s_c1_peach_bss_tail[2];
 }
 
 #pragma explicit_zero_data on
-extern "C" u32 s_c1_peach_zero_data[7] = {0, 0, 0, 0, 0, 0, 0};
+extern "C" u32 s_c1_peach_zero_data[7] = { 0, 0, 0, 0, 0, 0, 0 };
 #pragma explicit_zero_data off

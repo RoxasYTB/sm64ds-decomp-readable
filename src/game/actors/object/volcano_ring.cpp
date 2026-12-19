@@ -1,4 +1,7 @@
-enum DaObjFlRingCAssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x060f };
+enum DaObjFlRingCAssetId {
+    ASSET_FL_RING_BMD = 0x060e,
+    ASSET_FL_RING_KCL = 0x060f
+};
 
 #include "game/actor/spawn_params.h"
 #include "game/actors/object/volcano_ring.h"
@@ -23,44 +26,48 @@ enum DaObjFlRingCActorId {
 };
 
 struct DaObjFlRingCFiles {
-    SharedFilePtr *m_model_file;
-    SharedFilePtr *m_clsn_file;
-    CLPSBlock *m_clps;
+    SharedFilePtr* m_model_file;
+    SharedFilePtr* m_clsn_file;
+    CLPSBlock* m_clps;
 };
 
 extern DaObjFlRingCFiles s_fl_ring_files;
 extern ModelFile g_fl_ring_model_file;
 extern ClsnFile g_fl_ring_collision_file;
 
-extern "C" {
-}
+extern "C" { }
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-daObjFl_Ring_c *da_obj_fl_ring_c_class_init(void) {
+daObjFl_Ring_c* da_obj_fl_ring_c_class_init(void)
+{
     return new daObjFl_Ring_c;
 }
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Ring_c::StoodOnCallback(dBgW *collider, daObjFl_Ring_c *self, dActor_c *other) {
+void daObjFl_Ring_c::StoodOnCallback(dBgW* collider, daObjFl_Ring_c* self, dActor_c* other)
+{
     self->on_stood_on(other);
 }
 #pragma pop
 
-void daObjFl_Ring_c::on_stood_on(dActor_c *other) {
+void daObjFl_Ring_c::on_stood_on(dActor_c* other)
+{
     m_triggered = 1;
 }
 
-s32 daObjFl_Ring_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(*s_fl_ring_files.m_model_file);
+s32 daObjFl_Ring_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(*s_fl_ring_files.m_model_file);
     m_model.set_file(f, 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    KCLFile *k = dBgW_Kc::load_file(*s_fl_ring_files.m_clsn_file);
+    KCLFile* k = dBgW_Kc::load_file(*s_fl_ring_files.m_clsn_file);
     m_mesh_collider.set_file(k, m_clsn_mat, OBJ_FL_RING_CLSN_SCALE, m_angle.y, *s_fl_ring_files.m_clps);
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
@@ -72,47 +79,64 @@ s32 daObjFl_Ring_c::init_resources() {
     return 1;
 }
 
-s32 daObjFl_Ring_c::Behavior() {
+s32 daObjFl_Ring_c::Behavior()
+{
     switch (m_state) {
-    case 0:
+        case 0:
 
-        if (dec_if_above0_short(&m_cooldown) != 0)
-            break;
-        if (m_triggered == 0)
-            break;
-        if (approach_angle(&m_prev_angle.z, 0, OBJ_FL_RING_SPIN_DIV, OBJ_FL_RING_SPIN_MAX_STEP, OBJ_FL_RING_SPIN_MIN_STEP) != 0)
-            break;
-        m_cooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
-        m_state = 1;
-        Sound::play_bank3(NCS_SE_SCT_VOLCANO, m_cam_space_pos);
-        break;
-
-    case 1:
-        if (dec_if_above0_short(&m_cooldown) == 0) {
-            if (approach_angle(&m_prev_angle.z, -DEG(1.40625), OBJ_FL_RING_SPIN_DIV, OBJ_FL_RING_SPIN_MAX_STEP, OBJ_FL_RING_SPIN_MIN_STEP) != 0)
+            if (dec_if_above0_short(&m_cooldown) != 0)
+                break;
+            if (m_triggered == 0)
+                break;
+            if (approach_angle(
+                        &m_prev_angle.z,
+                        0,
+                        OBJ_FL_RING_SPIN_DIV,
+                        OBJ_FL_RING_SPIN_MAX_STEP,
+                        OBJ_FL_RING_SPIN_MIN_STEP
+                )
+                != 0)
                 break;
             m_cooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
-            m_state = 0;
+            m_state = 1;
+            Sound::play_bank3(NCS_SE_SCT_VOLCANO, m_cam_space_pos);
             break;
-        }
-        if (is_off_screen(this))
+
+        case 1:
+            if (dec_if_above0_short(&m_cooldown) == 0) {
+                if (approach_angle(
+                            &m_prev_angle.z,
+                            -DEG(1.40625),
+                            OBJ_FL_RING_SPIN_DIV,
+                            OBJ_FL_RING_SPIN_MAX_STEP,
+                            OBJ_FL_RING_SPIN_MIN_STEP
+                    )
+                    != 0)
+                    break;
+                m_cooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
+                m_state = 0;
+                break;
+            }
+            if (is_off_screen(this))
+                break;
+            if (dec_if_above0_byte(&m_spawn_guard) != 0)
+                break;
+            {
+                int v[3];
+                daObj_volcanoCannon_c* s;
+                v[0] = m_pos.x;
+                v[1] = m_pos.y;
+                v[2] = m_pos.z;
+                v[1] = m_pos.y + FX32_CONST(500);
+                s = (daObj_volcanoCannon_c*)dActor_c::spawn(
+                        ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3*)v, 0, m_area_id, -1
+                );
+                s->m_spawner = this;
+                s->m_kill_pos_y = m_pos.y;
+                m_spawn_count++;
+                m_spawn_guard = OBJ_FL_RING_SPAWN_GUARD_FRAMES;
+            }
             break;
-        if (dec_if_above0_byte(&m_spawn_guard) != 0)
-            break;
-        {
-            int v[3];
-            daObj_volcanoCannon_c *s;
-            v[0] = m_pos.x;
-            v[1] = m_pos.y;
-            v[2] = m_pos.z;
-            v[1] = m_pos.y + FX32_CONST(500);
-            s = (daObj_volcanoCannon_c *)dActor_c::spawn(ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3 *)v, 0, m_area_id, -1);
-            s->m_spawner = this;
-            s->m_kill_pos_y = m_pos.y;
-            m_spawn_count++;
-            m_spawn_guard = OBJ_FL_RING_SPAWN_GUARD_FRAMES;
-        }
-        break;
     }
 
     m_prev_angle.y += m_prev_angle.z;
@@ -128,12 +152,14 @@ s32 daObjFl_Ring_c::Behavior() {
     return 1;
 }
 
-s32 daObjFl_Ring_c::Render() {
+s32 daObjFl_Ring_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjFl_Ring_c::cleanup_resources() {
+s32 daObjFl_Ring_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
@@ -146,12 +172,13 @@ ModelFile g_fl_ring_model_file(ASSET_FL_RING_BMD);
 ClsnFile g_fl_ring_collision_file(ASSET_FL_RING_KCL);
 
 extern "C" SpawnInfo<daObjFl_Ring_c> g_profile_fl_ring = {
-    da_obj_fl_ring_c_class_init, 71, 279, 0x00000002, 0x00000000, 0x00780000, 0x02000000, 0x00000000};
+    da_obj_fl_ring_c_class_init, 71, 279, 0x00000002, 0x00000000, 0x00780000, 0x02000000, 0x00000000
+};
 
 extern "C" u32 s_fl_ring_clps_block[];
 
 DaObjFlRingCFiles s_fl_ring_files = {
     &g_fl_ring_model_file,
     &g_fl_ring_collision_file,
-    (CLPSBlock *)s_fl_ring_clps_block,
+    (CLPSBlock*)s_fl_ring_clps_block,
 };

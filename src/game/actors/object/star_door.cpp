@@ -24,7 +24,7 @@ enum DAStarGateAssetId {
 #define STAR_GATE_MSG_LAST_ARG_BOSS 2
 #define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES_LIMIT 8
 
-void play_bank3_sound_at_position(unsigned int soundID, const Vector3 *position);
+void play_bank3_sound_at_position(unsigned int soundID, const Vector3* position);
 extern "C" void change_area(int areaID);
 void show_area(int areaID);
 unsigned char NumStars(void);
@@ -34,8 +34,8 @@ extern "C" {
 int AngleDiff(int a, int b);
 }
 extern u8 g_local_player_id;
-extern dCamera_c *g_camera;
-extern daPly_c *g_players[];
+extern dCamera_c* g_camera;
+extern daPly_c* g_players[];
 extern Vector3 g_zero_vector3;
 
 ModelFile g_obj_stargate_model_file(ASSET_OBJ_STARGATE_BMD);
@@ -43,44 +43,35 @@ ModelFile g_obj_stargate_model_file(ASSET_OBJ_STARGATE_BMD);
 extern VecFx32 s_star_gate_local_speed;
 VecFx32 s_star_gate_local_speed;
 
-daStarGate_c::State daStarGate_c::ST_WAIT = {
-    0,
-    &daStarGate_c::st_wait_main
-};
-daStarGate_c::State daStarGate_c::ST_TALKING_TO_PLAYER = {
-    &daStarGate_c::st_talking_to_player_init,
-    &daStarGate_c::st_talking_to_player_main
-};
-daStarGate_c::State daStarGate_c::ST_UNLOCKING = {
-    &daStarGate_c::st_unlocking_init,
-    &daStarGate_c::st_unlocking_main
-};
-daStarGate_c::State daStarGate_c::ST_OPEN_CLOSE = {
-    &daStarGate_c::st_open_close_init,
-    &daStarGate_c::st_open_close_main
-};
-daStarGate_c::State daStarGate_c::ST_STAY_CLOSED = {
-    0,
-    &daStarGate_c::st_stay_closed_main
-};
+daStarGate_c::State daStarGate_c::ST_WAIT = { 0, &daStarGate_c::st_wait_main };
+daStarGate_c::State daStarGate_c::ST_TALKING_TO_PLAYER
+        = { &daStarGate_c::st_talking_to_player_init, &daStarGate_c::st_talking_to_player_main };
+daStarGate_c::State daStarGate_c::ST_UNLOCKING
+        = { &daStarGate_c::st_unlocking_init, &daStarGate_c::st_unlocking_main };
+daStarGate_c::State daStarGate_c::ST_OPEN_CLOSE
+        = { &daStarGate_c::st_open_close_init, &daStarGate_c::st_open_close_main };
+daStarGate_c::State daStarGate_c::ST_STAY_CLOSED = { 0, &daStarGate_c::st_stay_closed_main };
 
-DaStarGateInfo s_star_gate_infos[] = {
-    {12, 5, 28, 37}, {30, 6, 29, 38}, {50, 7, 30, 39}, {80, 8, 31, 36}};
+DaStarGateInfo s_star_gate_infos[]
+        = { { 12, 5, 28, 37 }, { 30, 6, 29, 38 }, { 50, 7, 30, 39 }, { 80, 8, 31, 36 } };
 
-daStarGate_c *da_star_gate_c_class_init();
+daStarGate_c* da_star_gate_c_class_init();
 
-SpawnInfo<daStarGate_c> g_profile_star_gate = {
-    da_star_gate_c_class_init, 0x0162, 0x0162, 0x00000002, 0x00096000, 0x00096000, 0x01f40000, 0};
+SpawnInfo<daStarGate_c> g_profile_star_gate
+        = { da_star_gate_c_class_init, 0x0162, 0x0162, 0x00000002, 0x00096000, 0x00096000, 0x01f40000, 0 };
 
-static inline int Abs(int v) {
+static inline int Abs(int v)
+{
     return v < 0 ? -v : v;
 }
 
-daStarGate_c *da_star_gate_c_class_init() {
+daStarGate_c* da_star_gate_c_class_init()
+{
     return new daStarGate_c();
 }
 
-inline u32 daStarGate_c::get_param1() const {
+inline u32 daStarGate_c::get_param1() const
+{
     return param1;
 }
 
@@ -88,7 +79,7 @@ int daStarGate_c::init_resources()
 {
     param1 = get_param1() >> 16;
 
-    BMDFile *file = dExtSimpleModel_c::load_file(g_obj_stargate_model_file);
+    BMDFile* file = dExtSimpleModel_c::load_file(g_obj_stargate_model_file);
     if (!m_model.set_file(file, 1, 1))
         return 0;
 
@@ -102,7 +93,7 @@ int daStarGate_c::init_resources()
 
 int daStarGate_c::Behavior()
 {
-    daPly_c *player = calculate_relative_player_pos();
+    daPly_c* player = calculate_relative_player_pos();
     if (m_state->main != 0)
         (this->*(m_state->main))(player);
     return 1;
@@ -128,8 +119,7 @@ int daStarGate_c::Render()
 }
 
 void daStarGate_c::on_pending_destroy()
-{
-}
+{ }
 
 int daStarGate_c::cleanup_resources()
 {
@@ -137,24 +127,28 @@ int daStarGate_c::cleanup_resources()
     return 1;
 }
 
-bool daStarGate_c::change_state(State *next_state, daPly_c *player) {
+bool daStarGate_c::change_state(State* next_state, daPly_c* player)
+{
     m_state = next_state;
     if (m_state->init == 0)
         return true;
     return (this->*(m_state->init))(player);
 }
 
-daPly_c *daStarGate_c::calculate_relative_player_pos() {
+daPly_c* daStarGate_c::calculate_relative_player_pos()
+{
     Vector3 to_player;
-    daPly_c *player = g_players[g_local_player_id];
+    daPly_c* player = g_players[g_local_player_id];
     vec3_sub(&to_player, &player->m_pos, &m_pos);
     vec3_rotate_y_and_translate(&m_scale, &g_zero_vector3, -m_angle.y, &to_player);
     return player;
 }
 
-bool daStarGate_c::is_in_front_of_player(daPly_c *player) {
+bool daStarGate_c::is_in_front_of_player(daPly_c* player)
+{
     int a;
-    if (Abs(m_scale.x) <= FX32_CONST(130) && Abs(m_scale.y) <= FX32_CONST(50) && Abs(m_scale.z) <= FX32_CONST(120)) {
+    if (Abs(m_scale.x) <= FX32_CONST(130) && Abs(m_scale.y) <= FX32_CONST(50)
+        && Abs(m_scale.z) <= FX32_CONST(120)) {
         if (m_scale.z < 0)
             a = m_angle.y;
         else
@@ -165,7 +159,8 @@ bool daStarGate_c::is_in_front_of_player(daPly_c *player) {
     return false;
 }
 
-void daStarGate_c::try_open_door(daPly_c *player) {
+void daStarGate_c::try_open_door(daPly_c* player)
+{
     int a;
     int z = m_scale.z;
     if (z < 0)
@@ -177,8 +172,9 @@ void daStarGate_c::try_open_door(daPly_c *player) {
     set_touch_screen_delay();
 }
 
-bool daStarGate_c::st_wait_main(daPly_c *player) {
-    DaStarGateInfo *entry;
+bool daStarGate_c::st_wait_main(daPly_c* player)
+{
+    DaStarGateInfo* entry;
     int is_special, not_enough_stars, is_mario, messageID;
 
     if (is_in_front_of_player(player)) {
@@ -195,7 +191,8 @@ bool daStarGate_c::st_wait_main(daPly_c *player) {
                     if (daDoor_c::is_kuppa_msg_bgm_over() == 0)
                         return true;
                     messageID = is_mario ? entry->not_enough_stars_msg_id : entry->not_mario_msg_id;
-                    if (player->show_message(*this, messageID, &message_pos, 0, STAR_GATE_MSG_LAST_ARG_BOSS) != 0) {
+                    if (player->show_message(*this, messageID, &message_pos, 0, STAR_GATE_MSG_LAST_ARG_BOSS)
+                        != 0) {
                         if (is_special)
                             player->open_big_door();
                         change_state(&ST_TALKING_TO_PLAYER, player);
@@ -213,13 +210,15 @@ bool daStarGate_c::st_wait_main(daPly_c *player) {
     return true;
 }
 
-bool daStarGate_c::st_talking_to_player_init(daPly_c *) {
+bool daStarGate_c::st_talking_to_player_init(daPly_c*)
+{
     play_bank3_sound_at_position(NCS_SE_SCT_KPP_MESSAGE_MUTE, &m_cam_space_pos);
     daDoor_c::start_kuppa_msg_bgm(STAR_GATE_KUPPA_MSG);
     return true;
 }
 
-bool daStarGate_c::st_talking_to_player_main(daPly_c *player) {
+bool daStarGate_c::st_talking_to_player_main(daPly_c* player)
+{
     daDoor_c::update_kuppa_msg_bgm();
     if (player->get_talk_state() == PLAYER_TALK_NONE) {
         if (s_star_gate_infos[param1].numStars == STAR_GATE_SPECIAL_STAR_COUNT) {
@@ -231,14 +230,16 @@ bool daStarGate_c::st_talking_to_player_main(daPly_c *player) {
     return true;
 }
 
-bool daStarGate_c::st_unlocking_init(daPly_c *player) {
+bool daStarGate_c::st_unlocking_init(daPly_c* player)
+{
     player->open_big_door();
     return true;
 }
 
-bool daStarGate_c::st_unlocking_main(daPly_c *player) {
+bool daStarGate_c::st_unlocking_main(daPly_c* player)
+{
     if (!player->is_opening_door_with_star()) {
-        DaStarGateInfo *entry = &s_star_gate_infos[param1];
+        DaStarGateInfo* entry = &s_star_gate_infos[param1];
         s8 sh = entry->save_flag;
         g_save_block.file.flags1 |= STAR_GATE_UNLOCKED_FLAG << sh;
         try_open_door(player);
@@ -246,7 +247,8 @@ bool daStarGate_c::st_unlocking_main(daPly_c *player) {
     return true;
 }
 
-bool daStarGate_c::st_open_close_init(daPly_c *) {
+bool daStarGate_c::st_open_close_init(daPly_c*)
+{
     show_area((s8)m_angle.x);
     show_area((s8)m_angle.z);
     g_camera->set_flag_3();
@@ -255,7 +257,8 @@ bool daStarGate_c::st_open_close_init(daPly_c *) {
     return true;
 }
 
-bool daStarGate_c::st_open_close_main(daPly_c *player) {
+bool daStarGate_c::st_open_close_main(daPly_c* player)
+{
     int ready;
     Vector3 vec;
     int gy, gz, vd;
@@ -297,7 +300,8 @@ bool daStarGate_c::st_open_close_main(daPly_c *player) {
     return true;
 }
 
-bool daStarGate_c::st_stay_closed_main(daPly_c *player) {
+bool daStarGate_c::st_stay_closed_main(daPly_c* player)
+{
     if (daDoor_c::fade_out_kuppa_msg_bgm())
         change_state(&ST_WAIT, player);
     return true;

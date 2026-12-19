@@ -10,25 +10,24 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct BooFlags16 {
-    u16 limit_z:1, carrying:1, follow_heading:1, visible:1, can_appear:1,
-        ground_seen:1, hit_by_param3_player:1, defeated:1, mirrored:1,
-        sound_started:1, cam_held:1;
+    u16 limit_z : 1, carrying : 1, follow_heading : 1, visible : 1, can_appear : 1, ground_seen : 1,
+            hit_by_param3_player : 1, defeated : 1, mirrored : 1, sound_started : 1, cam_held : 1;
 };
 typedef char BooFlags16SizeMustBe0x2[sizeof(BooFlags16) == 0x2 ? 1 : -1];
 
 struct daTrs_c : dCapEnemy_c {
     s32 m_boo_defeat_count;
     dCcAcPos_c md_cc_ac_pos_c;
-    dBgCh_Actr               m_with_mesh_clsn;
+    dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
 
     dExtSimpleModel_c m_carried_model;
-    dExtShadowModel_c                m_shadow_model1;
-    dExtShadowModel_c                m_shadow_model2;
+    dExtShadowModel_c m_shadow_model1;
+    dExtShadowModel_c m_shadow_model2;
 
-    daPly_c *m_closest_player;
-    daPly_c *m_talk_player;
-    dActor_c *m_found_actor;
+    daPly_c* m_closest_player;
+    daPly_c* m_talk_player;
+    dActor_c* m_found_actor;
 
     u32 m_big_boo_id;
 
@@ -39,7 +38,7 @@ struct daTrs_c : dCapEnemy_c {
     u32 m_spawned_actor_id;
 
     u16 m_carried_id;
-    u8  pad_4a2[0x2];
+    u8 pad_4a2[0x2];
 
     Matrix4x3 m_shadow_mtx;
     Matrix4x3 m_shadow_mtx2;
@@ -63,7 +62,7 @@ struct daTrs_c : dCapEnemy_c {
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
-    u8  pad_576[0x6];
+    u8 pad_576[0x6];
 
     s32 m_saved_music_volume;
     s32 m_dist_to_player;
@@ -103,42 +102,42 @@ struct daTrs_c : dCapEnemy_c {
     u16 m_next_relocate_timer;
     u16 m_sound_count;
 
-    u8  m_opacity;
-    u8  m_target_opacity;
+    u8 m_opacity;
+    u8 m_target_opacity;
 
-    u8  m_hit_points;
-    u8  m_spawn_count;
-    u8  m_state;
-    u8  m_prev_state;
-    u8  m_sub_state;
+    u8 m_hit_points;
+    u8 m_spawn_count;
+    u8 m_state;
+    u8 m_prev_state;
+    u8 m_sub_state;
 
-    u8  m_variant;
-    s8  m_area_idx;
-    u8  m_talk_step;
+    u8 m_variant;
+    s8 m_area_idx;
+    u8 m_talk_step;
 
-    u8  m_attack_repeats;
-    u8  m_unused_flag;
+    u8 m_attack_repeats;
+    u8 m_unused_flag;
 
     union {
         BooFlags16 m_boo_flags;
         u16 m_trs_flags;
     };
-    u8  pad_5d6[0x2];
+    u8 pad_5d6[0x2];
     u32 m_particle0;
     u32 m_particle1;
 
     virtual ~daTrs_c();
 
-    virtual int  on_yoshi_try_eat();
-    virtual int  on_aimed_at_with_egg();
+    virtual int on_yoshi_try_eat();
+    virtual int on_aimed_at_with_egg();
 
     u32 get_param1() const;
 
-    int  Behavior();
-    int  cleanup_resources();
-    int  init_resources();
+    int Behavior();
+    int cleanup_resources();
+    int init_resources();
     void on_pending_destroy();
-    int  Render();
+    int Render();
 
     void update_clsn_offset();
     int is_player_beyond_limit();
@@ -206,7 +205,7 @@ struct daTrs_c : dCapEnemy_c {
     void move_during_hit(int cond, int val);
     void set_move_yaw_for_during_hit(int cond);
     int vanish_or_appear();
-    void          empty_oscillate_step();
+    void empty_oscillate_step();
     void oscillate(int force);
     void approach_target_opacity_and_update_scale();
     void spawn_courtyard_boo_triplet();

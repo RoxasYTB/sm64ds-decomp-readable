@@ -4,10 +4,10 @@
 
 struct dScMiniGm_c : dScene_c {
     s32 m_sub_bg_scroll_x;
-    u8  m_page_flipped;
-    u8  pad_055[0x3];
+    u8 m_page_flipped;
+    u8 pad_055[0x3];
     s32 m_group_base;
-    s32 m_start_level;             
+    s32 m_start_level;
 
     s32 m_unused_word_a;
     s32 m_gfx_slot;
@@ -20,15 +20,16 @@ struct dScMiniGm_c : dScene_c {
     s32 m_scroll_delay;
     s32 m_unused_word_b;
     s32 m_unused_word_c;
-    u8  m_exiting;
-    u8  pad_0ad[0x3];
+    u8 m_exiting;
+    u8 pad_0ad[0x3];
 
-    virtual ~dScMiniGm_c() {}
+    virtual ~dScMiniGm_c()
+    { }
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
 
     void set_record(int, int, int);

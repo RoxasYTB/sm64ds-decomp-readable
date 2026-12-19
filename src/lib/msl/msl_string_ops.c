@@ -19,77 +19,84 @@ extern void exit(int status);
 typedef void (*sig_func)(int);
 extern sig_func signal_funcs[];
 
-unsigned int strlen(const char *s)
+unsigned int strlen(const char* s)
 {
-  int n = -1;
-  unsigned char c;
-  do {
-    c = *s++;
-    n = n + 1;
-  } while (c != 0);
-  return n;
+    int n = -1;
+    unsigned char c;
+    do {
+        c = *s++;
+        n = n + 1;
+    } while (c != 0);
+    return n;
 }
 
-char *strcpy(char *dst, const char *src) {
-    u8 *s = (u8 *)src;
-    u8 *d = (u8 *)dst;
-    u8 *d2 = (u8 *)dst;
+char* strcpy(char* dst, const char* src)
+{
+    u8* s = (u8*)src;
+    u8* d = (u8*)dst;
+    u8* d2 = (u8*)dst;
     u32 a;
     if (((u32)dst & STR_ALIGN_MASK) == ((u32)src & STR_ALIGN_MASK)) {
         a = ((u32)src & STR_ALIGN_MASK) & 0xFFFFFFFFFFFFFFFFull;
         if (a != 0) {
             *d = *s;
-            if (*d == 0) return dst;
+            if (*d == 0)
+                return dst;
             a = STR_ALIGN_MASK - a;
             if (a != 0) {
                 do {
                     *++d2 = *++s;
-                    if (*d2 == 0) return dst;
+                    if (*d2 == 0)
+                        return dst;
                 } while (--a);
             }
             d2++;
             s++;
         }
         {
-            u32 w = *(u32 *)s;
+            u32 w = *(u32*)s;
             if (((w + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS) == 0) {
                 d2 -= STR_WORD_BYTES;
                 do {
                     d2 += STR_WORD_BYTES;
-                    *(u32 *)d2 = w;
+                    *(u32*)d2 = w;
                     s += STR_WORD_BYTES;
-                    w = *(u32 *)s;
+                    w = *(u32*)s;
                 } while (((w + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS) == 0);
                 d2 += STR_WORD_BYTES;
             }
         }
     }
     *d2 = *s;
-    if (*d2 == 0) return dst;
+    if (*d2 == 0)
+        return dst;
     do {
         *++d2 = *++s;
     } while (*d2 != 0);
     return dst;
 }
 
-char *strncpy(char *dst, const char *src, unsigned int n)
+char* strncpy(char* dst, const char* src, unsigned int n)
 {
-  char *d = dst;
-  const unsigned char *s = (const unsigned char *)src;
-  if (n == 0) return dst;
-  do {
-    unsigned char c = *s++;
-    char *p = d;
-    *d++ = c;
-    if (*(unsigned char *)p == 0) {
-      while (--n) *d++ = 0;
-      return dst;
-    }
-  } while (--n);
-  return dst;
+    char* d = dst;
+    const unsigned char* s = (const unsigned char*)src;
+    if (n == 0)
+        return dst;
+    do {
+        unsigned char c = *s++;
+        char* p = d;
+        *d++ = c;
+        if (*(unsigned char*)p == 0) {
+            while (--n)
+                *d++ = 0;
+            return dst;
+        }
+    } while (--n);
+    return dst;
 }
 
-int strcmp(const char *a, const char *b) {
+int strcmp(const char* a, const char* b)
+{
     unsigned int wb, wa, t;
     unsigned int cnt;
     unsigned int align_a, align_b;
@@ -121,14 +128,14 @@ int strcmp(const char *a, const char *b) {
             ++b;
         }
 
-        wa = *(unsigned int *)a;
+        wa = *(unsigned int*)a;
         t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
-        wb = *(unsigned int *)b;
+        wb = *(unsigned int*)b;
         if (t != 0)
             goto scalar_reload;
         while (wa == wb) {
-            wa = *(unsigned int *)(a += STR_WORD_BYTES);
-            wb = *(unsigned int *)(b += STR_WORD_BYTES);
+            wa = *(unsigned int*)(a += STR_WORD_BYTES);
+            wb = *(unsigned int*)(b += STR_WORD_BYTES);
             t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
             if (t != 0)
                 goto scalar_reload;
@@ -155,21 +162,25 @@ int strcmp(const char *a, const char *b) {
     }
 }
 
-char *strchr(const char *s, int ch_in) {
+char* strchr(const char* s, int ch_in)
+{
     unsigned char ch = ch_in;
     unsigned char c = *s;
-    const char *p = s + 1;
+    const char* p = s + 1;
     if (c != 0) {
         do {
-            if (c == ch) return (char *)(p - 1);
+            if (c == ch)
+                return (char*)(p - 1);
             c = *p++;
         } while (c != 0);
     }
-    if (ch != 0) return 0;
-    return (char *)(p - 1);
+    if (ch != 0)
+        return 0;
+    return (char*)(p - 1);
 }
 
-int raise(int sig) {
+int raise(int sig)
+{
     sig_func signal_func;
     if (sig < 1 || sig > RAISE_MAX_SIGNAL)
         return -1;
@@ -197,7 +208,8 @@ int raise(int sig) {
     return 0;
 }
 
-int rand(void) {
+int rand(void)
+{
     unsigned int s = random_next * RAND_MULTIPLIER + RAND_INCREMENT;
     random_next = s;
     return (s >> 16) & RAND_RESULT_MASK;

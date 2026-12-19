@@ -7,14 +7,14 @@ struct Vector316;
 
 struct PathDef {
     u16 first_node;
-    u8  numNodes;
-    u8  pad_003;
-    u8  param;
-    u8  flags;
+    u8 numNodes;
+    u8 pad_003;
+    u8 param;
+    u8 flags;
 };
 
 struct PathPtr {
-    struct PathDef *def;
+    struct PathDef* def;
     s32 unused_word;
 #ifdef __cplusplus
 
@@ -24,11 +24,11 @@ struct PathPtr {
     unsigned int NumNodes() const;
     unsigned int get_pull_factor() const;
     unsigned int get_unk004() const;
-    void get_node(Vector3 &node, unsigned int idx) const;
-    void set_def(PathDef *def);
-    static void set_path_table(PathDef *defs, int num_paths);
-    static void set_node_table(void *nodes);
-    static Vector316 *get_node_table();
+    void get_node(Vector3& node, unsigned int idx) const;
+    void set_def(PathDef* def);
+    static void set_path_table(PathDef* defs, int num_paths);
+    static void set_node_table(void* nodes);
+    static Vector316* get_node_table();
 #endif
 };
 

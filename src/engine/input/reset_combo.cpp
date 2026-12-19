@@ -22,9 +22,10 @@ static u8 s_soft_reset_combo_held;
 
 u8 g_soft_reset_disabled;
 
-dFader_c *g_soft_reset_fader;
+dFader_c* g_soft_reset_fader;
 
-extern "C" void clear_soft_reset(void) {
+extern "C" void clear_soft_reset(void)
+{
     g_soft_reset_pending = 0;
     clear_kuppa_scripts();
     g_mini_gm_launched_game = 0;
@@ -34,7 +35,8 @@ extern "C" void clear_soft_reset(void) {
     set_sound_mode(get_sound_mode());
 }
 
-void update_soft_reset(void) {
+void update_soft_reset(void)
+{
     if (g_soft_reset_pending != 0) {
         clear_pad_data();
         clear_touch_info();
@@ -54,8 +56,9 @@ void update_soft_reset(void) {
     }
 }
 
-void advance_soft_reset_fader(void) {
-    dFader_c *fader = g_soft_reset_fader;
+void advance_soft_reset_fader(void)
+{
+    dFader_c* fader = g_soft_reset_fader;
     if (!fader)
         return;
     fader->advance_fade();

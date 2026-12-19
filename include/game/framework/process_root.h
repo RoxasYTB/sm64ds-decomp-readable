@@ -21,15 +21,15 @@
 #include "game/framework/process_tree_node.h"
 
 #include "engine/heap/memory_api.h"
-extern "C" mHeap::Heap_t *GAME_HEAP_PTR;
+extern "C" mHeap::Heap_t* GAME_HEAP_PTR;
 
 struct fBase_c {
     struct SceneNode {
-        SceneNode *parent;
-        SceneNode *child;
-        SceneNode *prev;
-        SceneNode *next;
-        fBase_c *owner;
+        SceneNode* parent;
+        SceneNode* child;
+        SceneNode* prev;
+        SceneNode* next;
+        fBase_c* owner;
 
         SceneNode();
         void Reset();
@@ -40,11 +40,11 @@ struct fBase_c {
         FLiNdBaPrC behavior_node;
         FLiNdBaPrC render_node;
 
-        Manager(fBase_c *owner_)
+        Manager(fBase_c* owner_)
         {
             scene_node.owner = owner_;
             {
-                FLiNdBaPrC *node = &behavior_node;
+                FLiNdBaPrC* node = &behavior_node;
                 node->prev = 0;
                 node->next = 0;
                 node->owner = owner_;
@@ -52,7 +52,7 @@ struct fBase_c {
                 node->next_priority = 0;
             }
             {
-                FLiNdBaPrC *node = &render_node;
+                FLiNdBaPrC* node = &render_node;
                 node->prev = 0;
                 node->next = 0;
                 node->owner = owner_;
@@ -63,14 +63,14 @@ struct fBase_c {
 
         void set_behavior_priority(u16 priority)
         {
-            FLiNdBaPrC *node = &behavior_node;
+            FLiNdBaPrC* node = &behavior_node;
             node->current_priority = priority;
             node->next_priority = priority;
         }
 
         void set_render_priority(u16 priority)
         {
-            FLiNdBaPrC *node = &render_node;
+            FLiNdBaPrC* node = &render_node;
             node->current_priority = priority;
             node->next_priority = priority;
         }
@@ -79,36 +79,36 @@ struct fBase_c {
     u32 unique_id;
     u32 param1;
     u16 actorID;
-    u8  alive_state;
-    u8  should_be_killed;
+    u8 alive_state;
+    u8 should_be_killed;
 
     u8 m_defer_execute;
     u8 m_defer_retry_create;
     u8 m_group_type;
 
-    u8  pause_flags;
+    u8 pause_flags;
     Manager manager;
 
-    void *lifecycle_state;
-    void *heap;
+    void* lifecycle_state;
+    void* heap;
 
     fBase_c();
 
-    virtual s32  init_resources();
+    virtual s32 init_resources();
     virtual bool before_init_resources();
     virtual void after_init_resources(u32 vf_success);
-    virtual s32  cleanup_resources();
-    virtual int  before_cleanup_resources();
+    virtual s32 cleanup_resources();
+    virtual int before_cleanup_resources();
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual s32  Behavior();
-    virtual int  before_behavior();
+    virtual s32 Behavior();
+    virtual int before_behavior();
     virtual void after_behavior(u32 vf_success);
-    virtual s32  Render();
-    virtual int  before_render();
+    virtual s32 Render();
+    virtual int before_render();
     virtual void after_render(u32 vf_success);
     virtual void on_pending_destroy();
-    virtual int  virtual34(u32 a, u32 b);
-    virtual int  virtual38(u32 a, u32 b);
+    virtual int virtual34(u32 a, u32 b);
+    virtual int virtual38(u32 a, u32 b);
     virtual bool on_heap_created();
     virtual ~fBase_c();
 
@@ -116,11 +116,10 @@ struct fBase_c {
     typedef bool (fBase_c::*before_process_function)();
     typedef void (fBase_c::*after_process_function)(u32);
 
-    int process(process_function action, before_process_function before,
-                after_process_function after);
+    int process(process_function action, before_process_function before, after_process_function after);
     void mark_for_destruction();
 
-    fBase_c *get_connect_parent();
+    fBase_c* get_connect_parent();
     int connect_proc();
     int create_pack();
     int delete_pack();
@@ -129,20 +128,21 @@ struct fBase_c {
     void run_create();
     int check_child_process_create_state();
 
-    static void set_tmp_ct_data(int, void *, u32, int);
-    static fBase_c *f_base_make(int, void *, u32, int);
-    static fBase_c *create_child(u32, fBase_c *, u32, int);
+    static void set_tmp_ct_data(int, void*, u32, int);
+    static fBase_c* f_base_make(int, void*, u32, int);
+    static fBase_c* create_child(u32, fBase_c*, u32, int);
     static int create_root(int, u32, int);
 
     static u32 m_root_unique_id;
     static u32 m_tmp_ct_param;
     static u16 m_tmp_ct_prof_name;
     static u8 m_tmp_ct_group_type;
-    static void *m_tmp_ct_connect_parent;
+    static void* m_tmp_ct_connect_parent;
 
-    static void *operator new(size_t);
+    static void* operator new(size_t);
 
-    void operator delete(void *ptr) {
+    void operator delete(void* ptr)
+    {
         Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 };
@@ -150,19 +150,19 @@ struct fBase_c {
 #else
 
 struct fBase_c {
-    void **vtable;
+    void** vtable;
     u32 unique_id;
     u32 param1;
     u16 actorID;
-    u8  alive_state;
-    u8  should_be_killed;
+    u8 alive_state;
+    u8 should_be_killed;
     u8 m_defer_execute;
     u8 m_defer_retry_create;
     u8 m_group_type;
-    u8  pause_flags;
-    u8  manager[0x34];
-    void *lifecycle_state;
-    void *heap;
+    u8 pause_flags;
+    u8 manager[0x34];
+    void* lifecycle_state;
+    void* heap;
 };
 
 #endif

@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-void MTX_MultVec43(const VecFx32 *, const MtxFx43 *, VecFx32 *);
+void MTX_MultVec43(const VecFx32*, const MtxFx43*, VecFx32*);
 
-int MTX_Inverse43(const MtxFx43 *, MtxFx43 *);
+int MTX_Inverse43(const MtxFx43*, MtxFx43*);
 
 #ifdef __cplusplus
 }

@@ -20,32 +20,32 @@ struct daSanbo_c : dActor_c {
     Vector3 m_root_pos;
 
     Vector3 m_offset;
-    StateFunc *m_state_functions;
-    dActor_c *m_hit_actor;
+    StateFunc* m_state_functions;
+    dActor_c* m_hit_actor;
 
     s32 m_state;
 
-    daSanbo_c *m_prev_segment;
-    daSanbo_c *m_next_segment;
-    u8  pad_398[0x8];
+    daSanbo_c* m_prev_segment;
+    daSanbo_c* m_next_segment;
+    u8 pad_398[0x8];
 
     s32 m_particle0;
     s32 m_particle1;
 
     u8 m_instant_sprout;
-    u8  pad_3a9[0x1];
+    u8 pad_3a9[0x1];
 
     s16 m_seg_ang_y;
 
-    u8  m_timer;
-    u8  pad_3ad[0x3];
+    u8 m_timer;
+    u8 pad_3ad[0x3];
 
-    virtual ~daSanbo_c() {
-    }
+    virtual ~daSanbo_c()
+    { }
 
-    virtual int   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual int   on_aimed_at_with_egg();
+    virtual int on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual int on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -53,14 +53,14 @@ struct daSanbo_c : dActor_c {
     int Render();
     void on_pending_destroy();
 
-    daSanbo_c *get_head();
+    daSanbo_c* get_head();
     void unlink_segment();
     int get_segment_index();
     void poof_and_destroy();
     int calc_shy_away_angle(int x);
     void update_wander_yaw();
     void handle_attacks();
-    void update_floor_and_walls(dBgCh_Actr *clsn);
+    void update_floor_and_walls(dBgCh_Actr* clsn);
     void update_model_and_shadow();
     int update_mega_kill();
     int enter_mega_kill();

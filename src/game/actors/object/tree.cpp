@@ -15,7 +15,7 @@
 struct TreeNode {
     Vector3 pos;
     dCcPos_c clsn;
-    TreeNode *next;
+    TreeNode* next;
 };
 
 typedef char TreeNodeSizeMustBe0x4c[sizeof(TreeNode) == 0x4c ? 1 : -1];
@@ -36,32 +36,26 @@ enum {
     OPACITY_FULL = 31,
 };
 
-TreeNode *s_tree_list_by_variant[NUM_VARIANTS];
-u16 s_tree_model_file_ids[] = {0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10};
+TreeNode* s_tree_list_by_variant[NUM_VARIANTS];
+u16 s_tree_model_file_ids[] = { 0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10 };
 extern dClipper g_clipper;
 extern Matrix4x3 g_view_mtx;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 
-daTree_c *da_tree_c_class_init() {
+daTree_c* da_tree_c_class_init()
+{
     return new daTree_c();
 }
 
 extern "C" SpawnInfo<daTree_c> g_profile_tree = {
-    da_tree_c_class_init,
-    0x011e,
-    0x0098,
-    0,
-    0,
-    0,
-    0,
-    0,
+    da_tree_c_class_init, 0x011e, 0x0098, 0, 0, 0, 0, 0,
 };
 
 int daTree_c::init_resources()
 {
     int variant = (param1 >> TREE_VARIANT_PARAM_SHIFT) & TREE_VARIANT_PARAM_MASK;
-    TreeNode **slot;
-    TreeNode *node;
+    TreeNode** slot;
+    TreeNode* node;
 
     if (variant >= MAX_VARIANT)
         variant = MAX_VARIANT;
@@ -86,11 +80,11 @@ int daTree_c::init_resources()
 
 int daTree_c::Behavior()
 {
-    TreeNode **slot = s_tree_list_by_variant;
+    TreeNode** slot = s_tree_list_by_variant;
     int i;
 
     for (i = 0; i < NUM_VARIANTS; i++) {
-        TreeNode *node = *slot;
+        TreeNode* node = *slot;
         while (node != 0) {
             node->clsn.clear();
             node->clsn.Update();
@@ -103,14 +97,14 @@ int daTree_c::Behavior()
 
 int daTree_c::Render()
 {
-    dCamera_c *cam = g_camera;
-    TreeNode **slot = s_tree_list_by_variant;
-    dExtSimpleModel_c *model = m_model;
+    dCamera_c* cam = g_camera;
+    TreeNode** slot = s_tree_list_by_variant;
+    dExtSimpleModel_c* model = m_model;
     int i;
 
     for (i = 0; i < NUM_VARIANTS; i++) {
-        TreeNode *node;
-        Matrix4x3 *mat = &model->mat4x3;
+        TreeNode* node;
+        Matrix4x3* mat = &model->mat4x3;
 
         matrix4_x3_from_rotation_y(mat, cam->m_angle_y);
         node = *slot;
@@ -137,19 +131,18 @@ int daTree_c::Render()
 }
 
 void daTree_c::on_pending_destroy()
-{
-}
+{ }
 
 int daTree_c::cleanup_resources()
 {
-    dExtSimpleModel_c *model = m_model;
-    TreeNode **slot = s_tree_list_by_variant;
+    dExtSimpleModel_c* model = m_model;
+    TreeNode** slot = s_tree_list_by_variant;
     int i;
 
     for (i = 0; i < NUM_VARIANTS; i++) {
         if (model->transforms_buf != 0) {
             while (*slot != 0) {
-                TreeNode *node = *slot;
+                TreeNode* node = *slot;
                 *slot = node->next;
 
                 if (node != 0) {

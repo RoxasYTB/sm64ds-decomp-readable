@@ -21,19 +21,19 @@ struct dBgCh {
     u8 m_detect_flags;
     u8 pad_005[0x3];
     s32 m_owner_unique_id;
-    dActor_c *m_owner;
+    dActor_c* m_owner;
 
     virtual ~dBgCh();
 
     dBgCh();
 
-    static bool should_pass_through_impl(void *p, const CLPS &clps, const dBgCh &bg, bool flag);
+    static bool should_pass_through_impl(void* p, const CLPS& clps, const dBgCh& bg, bool flag);
 
-    void set_actor(dActor_c *);
+    void set_actor(dActor_c*);
 
-    bool is_owned_by(dActor_c *) const;
+    bool is_owned_by(dActor_c*) const;
 
-    dBgCh &operator=(const dBgCh &);
+    dBgCh& operator=(const dBgCh&);
 
     int is_ignoring_vanish_surfaces() const;
     void stop_ignoring_vanish_surfaces();

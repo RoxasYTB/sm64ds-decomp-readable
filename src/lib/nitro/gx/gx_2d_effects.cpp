@@ -15,8 +15,9 @@ typedef struct GXBGAffineRegs {
     volatile int y;
 } GXBGAffineRegs;
 
-void G2x_SetBGyAffine_(volatile unsigned short *p, Matrix2x2 *m, int a, int b, int c, int d) {
-    GXBGAffineRegs *regs = (GXBGAffineRegs *)p;
+void G2x_SetBGyAffine_(volatile unsigned short* p, Matrix2x2* m, int a, int b, int c, int d)
+{
+    GXBGAffineRegs* regs = (GXBGAffineRegs*)p;
 
     u16 pa = (u16)(s16)(m->m00 >> 4);
     u16 pb = (u16)(s16)(m->m01 >> 4);
@@ -35,14 +36,14 @@ void G2x_SetBGyAffine_(volatile unsigned short *p, Matrix2x2 *m, int a, int b, i
     regs->y = y >> 4;
 }
 
-void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget, int secondTarget, int firstAlpha,
-                        int secondAlpha) {
-    *(volatile u32 *)reg =
-        ((firstTarget | BLDCNT_MODE_ALPHA) | (secondTarget << 8)) |
-        ((firstAlpha | (secondAlpha << 8)) << 16);
+void G2x_SetBlendAlpha_(volatile u16* reg, int firstTarget, int secondTarget, int firstAlpha, int secondAlpha)
+{
+    *(volatile u32*)reg = ((firstTarget | BLDCNT_MODE_ALPHA) | (secondTarget << 8))
+            | ((firstAlpha | (secondAlpha << 8)) << 16);
 }
 
-void G2x_SetBlendBrightness_(volatile unsigned short *p, int val, int amt) {
+void G2x_SetBlendBrightness_(volatile unsigned short* p, int val, int amt)
+{
     if (amt < 0) {
         p[0] = val | BLDCNT_MODE_BLACK;
         p[2] = -amt;
@@ -52,7 +53,8 @@ void G2x_SetBlendBrightness_(volatile unsigned short *p, int val, int amt) {
     }
 }
 
-void G2x_ChangeBlendBrightness_(volatile unsigned short *p, int amt) {
+void G2x_ChangeBlendBrightness_(volatile unsigned short* p, int amt)
+{
     unsigned short h = p[0];
     if (amt < 0) {
         if ((h & BLDCNT_MODE_MASK) == BLDCNT_MODE_WHITE) {

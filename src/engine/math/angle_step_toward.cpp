@@ -1,6 +1,6 @@
 extern "C" int __aeabi_idiv(int a, int b);
 
-extern "C" int approach_angle(short *cur, short target, int divisor, int band, int max_step)
+extern "C" int approach_angle(short* cur, short target, int divisor, int band, int max_step)
 {
     int diff;
     short c;
@@ -9,21 +9,26 @@ extern "C" int approach_angle(short *cur, short target, int divisor, int band, i
     if (c != target) {
         int step = (short)__aeabi_idiv(diff, divisor);
         if (step > max_step || step < -max_step) {
-            if (step > band) step = band;
-            else if (step < -band) step = (short)-band;
+            if (step > band)
+                step = band;
+            else if (step < -band)
+                step = (short)-band;
             *cur = *cur + step;
         } else if (diff >= 0) {
             *cur = *cur + max_step;
-            if ((short)(target - *cur) <= 0) *cur = target;
+            if ((short)(target - *cur) <= 0)
+                *cur = target;
         } else {
             *cur = *cur - max_step;
-            if ((short)(target - *cur) >= 0) *cur = target;
+            if ((short)(target - *cur) >= 0)
+                *cur = target;
         }
     }
     return target - *cur;
 }
 
-void update_angle(short &angle, short target, int divisor, short max_step) {
+void update_angle(short& angle, short target, int divisor, short max_step)
+{
     short diff = target - angle;
     short step = diff / divisor;
     if (step > max_step) {
@@ -35,7 +40,8 @@ void update_angle(short &angle, short target, int divisor, short max_step) {
     }
 }
 
-int approach_linear2(unsigned char &value, int target, int step) {
+int approach_linear2(unsigned char& value, int target, int step)
+{
     int cur;
     int ip;
     if (step != 0) {
@@ -54,10 +60,11 @@ int approach_linear2(unsigned char &value, int target, int step) {
     return 0;
 }
 
-int approach_linear2(short &x, short target, short step)
+int approach_linear2(short& x, short target, short step)
 {
     if (step != 0) {
-        if (x > target) step = -step;
+        if (x > target)
+            step = -step;
         x += step;
         if (step * (x - target) >= 0) {
             x = target;
@@ -69,7 +76,7 @@ int approach_linear2(short &x, short target, short step)
     return 0;
 }
 
-int approach_linear(int &ref, int target, int step)
+int approach_linear(int& ref, int target, int step)
 {
     if (step != 0) {
         if (ref > target)
@@ -85,11 +92,12 @@ int approach_linear(int &ref, int target, int step)
     return 0;
 }
 
-bool approach_linear(short &x, short target, short step)
+bool approach_linear(short& x, short target, short step)
 {
     if (step != 0) {
         short d = (x - target);
-        if (d > 0) step = -step;
+        if (d > 0)
+            step = -step;
         x += step;
         d = (x - target);
         if (step * d >= 0) {

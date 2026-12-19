@@ -22,23 +22,26 @@
 #define KC_DEEP_DEPTH        FX32_CONST(160)
 #define KC_TRI_LENGTH_FLAGS  0xf0000000
 
-extern "C" {
-}
-s16 d_bg_w_kc_get_tri_index(dBgW_Kc *self, KCLTri *tri);
-void clps_get_entry(void *block, int idx, void **out);
-void surface_info_set(SurfaceInfo *info, CLPS clps, Vector3 *normal);
+extern "C" { }
+s16 d_bg_w_kc_get_tri_index(dBgW_Kc* self, KCLTri* tri);
+void clps_get_entry(void* block, int idx, void** out);
+void surface_info_set(SurfaceInfo* info, CLPS clps, Vector3* normal);
 
 #ifdef SM64DS_MOD_OPT
-static inline bool kc_is_near_zero_divisor(int value) {
+static inline bool kc_is_near_zero_divisor(int value)
+{
     return value <= NEAR_ZERO_DIVISOR && value >= -NEAR_ZERO_DIVISOR;
 }
-static inline s16 kc_get_tri_index(dBgW_Kc *self, KCLTri *tri) {
+static inline s16 kc_get_tri_index(dBgW_Kc* self, KCLTri* tri)
+{
     return (s16)(((unsigned)tri - (unsigned)self->kcl_file->tris) >> 4);
 }
-static inline bool kc_is_wall_normal(fx32 normal_y) {
+static inline bool kc_is_wall_normal(fx32 normal_y)
+{
     return normal_y < FX32_CONST(0.375) && normal_y > -DBGW_KC_WALL_NORMAL_Y;
 }
-static inline int kc_classify_normal_y(int normal_y) {
+static inline int kc_classify_normal_y(int normal_y)
+{
     if (normal_y > FX32_CONST(0.375))
         return DBGW_KC_BAND_FLOOR;
     if (normal_y > -DBGW_KC_WALL_NORMAL_Y)
@@ -132,93 +135,99 @@ extern dBgPc g_kc_scratch_pc;
     else if (v < (lo))                                                             \
         (lo) = v;
 
-void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceInfo &res)
+void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceInfo& res)
 {
-    CLPS *entry;
+    CLPS* entry;
     Vector3 normal;
-    KCLTri *tri = &kcl_file->tris[tri_id];
+    KCLTri* tri = &kcl_file->tris[tri_id];
 
     get_normal(tri_id, normal);
-    clps_get_entry(&clps, tri->attribute, (void **)&entry);
+    clps_get_entry(&clps, tri->attribute, (void**)&entry);
     surface_info_set(&res, *entry, &normal);
 }
 
-void dBgW_Kc::get_normal(s16 tri_id, Vector3 &res)
+void dBgW_Kc::get_normal(s16 tri_id, Vector3& res)
 {
-    s16 *normal = kcl_file->normals[kcl_file->tris[tri_id].normal_idx];
+    s16* normal = kcl_file->normals[kcl_file->tris[tri_id].normal_idx];
 
     res.x = normal[0] << 2;
     res.y = normal[1] << 2;
     res.z = normal[2] << 2;
 }
 
-void dBgW_Kc::get_triangle_origin(s16 tri_id, Vector3 &res)
+void dBgW_Kc::get_triangle_origin(s16 tri_id, Vector3& res)
 {
-    s32 *vertex = kcl_file->positions[kcl_file->tris[tri_id].pos_idx];
+    s32* vertex = kcl_file->positions[kcl_file->tris[tri_id].pos_idx];
 
     res.x = vertex[0] << 6;
     res.y = vertex[1] << 6;
     res.z = vertex[2] << 6;
 }
 
-int dBgW_Kc::detect_clsn(dBgCh_Gnd &ray)
+int dBgW_Kc::detect_clsn(dBgCh_Gnd& ray)
 {
-    KCLFile *file = kcl_file;
-    Vector3 *pos = &ray.pos;
+    KCLFile* file = kcl_file;
+    Vector3* pos = &ray.pos;
     s32 x, z, y;
-    KCLTri *found;
+    KCLTri* found;
     s32 best_y;
-    u16 *leaf;
-    s16 *normal;
+    u16* leaf;
+    s16* normal;
     s32 raw_x, raw_z, raw_y;
     u32 shift;
-    u32 *node;
+    u32* node;
     s32 word;
     u32 idx;
-    KCLTri *tri;
-    s32 *vtx;
-    s16 *en;
+    KCLTri* tri;
+    s32* vtx;
+    s16* en;
     s32 dy, dx, dz, dot, dyv;
 
     raw_x = pos->x >> 6;
     x = (raw_x - file->origin.x) >> 6;
-    if (x < 0) return 0;
-    if (x > (s32)~file->x_mask) return 0;
+    if (x < 0)
+        return 0;
+    if (x > (s32)~file->x_mask)
+        return 0;
 
     raw_z = pos->z >> 6;
     z = (raw_z - file->origin.z) >> 6;
-    if (z < 0) return 0;
-    if (z > (s32)~file->z_mask) return 0;
+    if (z < 0)
+        return 0;
+    if (z > (s32)~file->z_mask)
+        return 0;
 
     raw_y = pos->y >> 6;
     y = (raw_y - file->origin.y) >> 6;
-    if (y < 0) return 0;
-    if (y > (s32)~file->y_mask) y = ~file->y_mask;
+    if (y < 0)
+        return 0;
+    if (y > (s32)~file->y_mask)
+        y = ~file->y_mask;
 
     found = 0;
     best_y = ray.clsn_y >> 6;
 
     do {
         shift = file->coord_shift;
-        idx = ((u32)z >> shift) << file->z_shift
-            | ((u32)y >> shift) << file->y_shift;
+        idx = ((u32)z >> shift) << file->z_shift | ((u32)y >> shift) << file->y_shift;
         idx |= (u32)x >> shift;
-        node = (u32 *)file->octree;
+        node = (u32*)file->octree;
         word = node[idx];
 
         while (word >= 0) {
-            node = (u32 *)((char *)node + word);
+            node = (u32*)((char*)node + word);
             shift--;
-            word = node[((((u32)z >> shift) & 1) << 2)
-                      | ((((u32)y >> shift) & 1) << 1)
-                      | (((u32)x >> shift) & 1)];
+            word
+                    = node[((((u32)z >> shift) & 1) << 2) | ((((u32)y >> shift) & 1) << 1)
+                           | (((u32)x >> shift) & 1)];
         }
 
-        leaf = (u16 *)((char *)node + (word & KC_LEAF_OFFSET_MASK));
+        leaf = (u16*)((char*)node + (word & KC_LEAF_OFFSET_MASK));
         while (*++leaf) {
             tri = &file->tris[*leaf];
             normal = file->normals[tri->normal_idx];
-            if (normal[1] <= 0) continue;
+            if (normal[1] <= 0)
+                continue;
 
             vtx = file->positions[tri->pos_idx];
             dx = raw_x - vtx[0];
@@ -230,7 +239,8 @@ int dBgW_Kc::detect_clsn(dBgCh_Gnd &ray)
                 dy = 0;
             } else {
                 dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10),
-                              normal[1]) >> 2);
+                              normal[1])
+                       >> 2);
             }
             {
                 s32 hit_y = dy + vtx[1];
@@ -241,52 +251,59 @@ int dBgW_Kc::detect_clsn(dBgCh_Gnd &ray)
             if (is_near_zero_divisor(normal[1]))
                 continue;
 
-            dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10),
-                          normal[1]) >>
-                   2);
+            dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10), normal[1])
+                   >> 2);
 #endif
 
             en = file->normals[tri->edge_normal1_idx];
-            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
+            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE)
+                continue;
             en = file->normals[tri->edge_normal2_idx];
-            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
+            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE)
+                continue;
             en = file->normals[tri->edge_normal3_idx];
             dot = dx * en[0] + dy * en[1] + dz * en[2];
-            if (dot < -KC_EDGE_TOLERANCE) continue;
-            if (dot > tri->length + FX32_CONST(32)) continue;
+            if (dot < -KC_EDGE_TOLERANCE)
+                continue;
+            if (dot > tri->length + FX32_CONST(32))
+                continue;
 
             dyv = raw_y - vtx[1];
-            if ((s64)dx * normal[0] + (s64)dyv * normal[1]
-              + (s64)dz * normal[2] < 0) continue;
+            if ((s64)dx * normal[0] + (s64)dyv * normal[1] + (s64)dz * normal[2] < 0)
+                continue;
 
             get_surface_info(d_bg_w_kc_get_tri_index(this, tri), g_kc_scratch_pc.surface);
             if (dBgCh::should_pass_through_impl(this, g_kc_scratch_pc.surface.clps, ray, false))
                 continue;
 
 #ifndef SM64DS_MOD_OPT
-            if (dy + vtx[1] < file->origin.y) continue;
-            if (best_y >= dy + vtx[1]) continue;
-            if (raw_y <= dy + vtx[1]) continue;
+            if (dy + vtx[1] < file->origin.y)
+                continue;
+            if (best_y >= dy + vtx[1])
+                continue;
+            if (raw_y <= dy + vtx[1])
+                continue;
 #endif
 
             best_y = dy + vtx[1];
             found = tri;
-            ((dBgPi &)ray).record_hit(d_bg_w_kc_get_tri_index(this, tri), &g_kc_scratch_pc.surface);
+            ((dBgPi&)ray).record_hit(d_bg_w_kc_get_tri_index(this, tri), &g_kc_scratch_pc.surface);
         }
 
         y = (y & ~((1 << shift) - 1)) - 1;
     } while (y >= 0);
 
-    if (!found) return 0;
+    if (!found)
+        return 0;
 
     ray.clsn_y = best_y << 6;
     ray.has_clsn = 1;
     return 1;
 }
 
-s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
+s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
 {
-    KCLFile *f;
+    KCLFile* f;
     s32 lo_x;
     s32 hi_x;
     s32 lo_y;
@@ -301,12 +318,12 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
     s32 hi_pz;
     s32 hit_flags;
     s32 hit_flags2;
-    u16 *prev1;
-    u16 *prev2;
-    u16 *prev3;
-    u16 *p1;
-    u16 *p2;
-    u16 *p3;
+    u16* prev1;
+    u16* prev2;
+    u16* prev3;
+    u16* p1;
+    u16* p2;
+    u16* p3;
     s64 rsq;
     s32 step_x;
     s32 step_y;
@@ -316,9 +333,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
     s32 s3;
     u32 y;
     u32 x;
-    u16 *leaf;
-    KCLTri *tri;
-    s32 *vtx;
+    u16* leaf;
+    KCLTri* tri;
+    s32* vtx;
     s32 d1h;
     s32 d2h;
     s32 d3h;
@@ -333,7 +350,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
     s32 tlen;
     u32 z;
     u32 shift;
-    u32 *node;
+    u32* node;
     u32 idx;
     s32 word;
     s32 size;
@@ -353,10 +370,10 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
     s32 dot3;
     Vector3s cr;
     VecFx32 nrm;
-    s16 *en1;
-    s16 *en2;
-    s16 *en3;
-    s16 *fn;
+    s16* en1;
+    s16* en2;
+    s16* en3;
+    s16* fn;
     s32 depth;
     s16 tri_id;
     s32 cls;
@@ -367,7 +384,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
     s32 den12;
     s32 den23;
     s32 den31;
-    const Vector3 *c;
+    const Vector3* c;
     s32 rsc;
     s32 raw_x;
     s32 raw_y;
@@ -384,28 +401,37 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
         raw_y = c->y >> 6;
         raw_z = c->z >> 6;
         s32 rad6 = sphere.radius >> 6;
-        const Vector3 *origin = &f->origin;
+        const Vector3* origin = &f->origin;
 
         s32 d_x = raw_x - origin->x;
         lo_x = (d_x - (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (lo_x < 0) lo_x = 0;
+        if (lo_x < 0)
+            lo_x = 0;
         hi_x = (d_x + (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (hi_x > (s32)~f->x_mask) hi_x = ~f->x_mask;
-        if (lo_x >= hi_x) return 0;
+        if (hi_x > (s32)~f->x_mask)
+            hi_x = ~f->x_mask;
+        if (lo_x >= hi_x)
+            return 0;
 
         s32 d_y = raw_y - origin->y;
         lo_y = (d_y - (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (lo_y < 0) lo_y = 0;
+        if (lo_y < 0)
+            lo_y = 0;
         hi_y = (d_y + (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (hi_y > (s32)~f->y_mask) hi_y = ~f->y_mask;
-        if (lo_y >= hi_y) return 0;
+        if (hi_y > (s32)~f->y_mask)
+            hi_y = ~f->y_mask;
+        if (lo_y >= hi_y)
+            return 0;
 
         s32 d_z = raw_z - origin->z;
         lo_z = (d_z - (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (lo_z < 0) lo_z = 0;
+        if (lo_z < 0)
+            lo_z = 0;
         hi_z = (d_z + (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (hi_z > (s32)~f->z_mask) hi_z = ~f->z_mask;
-        if (lo_z >= hi_z) return 0;
+        if (hi_z > (s32)~f->z_mask)
+            hi_z = ~f->z_mask;
+        if (lo_z >= hi_z)
+            return 0;
     }
 
     rsc = sphere.radius << 4;
@@ -432,47 +458,55 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
         y = lo_y;
         do {
             step_y = KC_NO_STEP;
-            s1 = z108; s2 = z108; s3 = z108;
+            s1 = z108;
+            s2 = z108;
+            s3 = z108;
             x = lo_x;
             do {
                 shift = f->coord_shift;
 
-                idx = (z >> shift) << f->z_shift
-                    | (y >> shift) << f->y_shift;
+                idx = (z >> shift) << f->z_shift | (y >> shift) << f->y_shift;
                 idx |= x >> shift;
-                node = (u32 *)f->octree;
+                node = (u32*)f->octree;
                 word = node[idx];
 
                 while (word >= 0) {
-                    node = (u32 *)((u8 *)node + word);
+                    node = (u32*)((u8*)node + word);
                     shift--;
-                    word = node[((z >> shift) & 1) << 2
-                              | ((y >> shift) & 1) << 1
-                              | ((x >> shift) & 1)];
+                    word = node[((z >> shift) & 1) << 2 | ((y >> shift) & 1) << 1 | ((x >> shift) & 1)];
                 }
 
-                leaf = (u16 *)((u8 *)node + (word & KC_LEAF_OFFSET_MASK));
+                leaf = (u16*)((u8*)node + (word & KC_LEAF_OFFSET_MASK));
 
                 size = k1 << shift;
                 mask = size - 1;
                 step_x = size - (x & mask);
                 cy = size - (y & mask);
                 cz = size - (z & mask);
-                if (cz < step_z) step_z = cz;
-                if (cy < step_y) step_y = cy;
+                if (cz < step_z)
+                    step_z = cz;
+                if (cy < step_y)
+                    step_y = cy;
 
                 if (leaf != prev1 && leaf != prev2 && leaf != prev3) {
                     if (leaf[1] != 0 && cy > s3) {
                         if (cy > s2) {
                             if (cy > s1) {
-                                s3 = s2; s2 = s1; s1 = cy;
-                                p3 = p2; p2 = p1; p1 = leaf;
+                                s3 = s2;
+                                s2 = s1;
+                                s1 = cy;
+                                p3 = p2;
+                                p2 = p1;
+                                p1 = leaf;
                             } else {
-                                s3 = s2; s2 = cy;
-                                p3 = p2; p2 = leaf;
+                                s3 = s2;
+                                s2 = cy;
+                                p3 = p2;
+                                p2 = leaf;
                             }
                         } else {
-                            s3 = cy; p3 = leaf;
+                            s3 = cy;
+                            p3 = leaf;
                         }
                     }
 
@@ -504,7 +538,8 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
                         }
 
                         if (shallow_only) {
-                            if (face_dot < -KC_SHALLOW_DEPTH) continue;
+                            if (face_dot < -KC_SHALLOW_DEPTH)
+                                continue;
                         } else if (depth_by_dir) {
                             nrm.x = fn[0] << 2;
                             nrm.y = fn[1] << 2;
@@ -513,7 +548,8 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
                                 if (face_dot < -f->prism_thickness)
                                     continue;
                             } else {
-                                if (face_dot < -KC_DEEP_DEPTH) continue;
+                                if (face_dot < -KC_DEEP_DEPTH)
+                                    continue;
                             }
                         } else {
                             if (face_dot < -f->prism_thickness)
@@ -528,8 +564,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
 
                         cls = classify_normal_y(sn.y);
                         contact_kind = k0;
-                        if (dBgCh::should_pass_through_impl(this, g_kc_scratch_pc.surface.clps, sphere,
-                                                         cls == 1))
+                        if (dBgCh::should_pass_through_impl(
+                                    this, g_kc_scratch_pc.surface.clps, sphere, cls == 1
+                            ))
                             continue;
 
                         if (dot1 > dot2) {
@@ -620,9 +657,12 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
                         dsq = rsq - (s64)dot3 * dot3;
                         goto tail;
 
-                    v12:  VERTEX_BLOCK(nn, nnh, den12, en1, en2, dot1, dot2)
-                    v23:  VERTEX_BLOCK(nn, nnh, den23, en2, en3, dot2, dot3)
-                    v31:  VERTEX_BLOCK(nn, nnh, den31, en3, en1, dot3, dot1)
+                    v12:
+                        VERTEX_BLOCK(nn, nnh, den12, en1, en2, dot1, dot2)
+                    v23:
+                        VERTEX_BLOCK(nn, nnh, den23, en2, en3, dot2, dot3)
+                    v31:
+                        VERTEX_BLOCK(nn, nnh, den31, en3, en1, dot3, dot1)
 
                     vtail:
                         if (sphere.flags & SPHCRR_WATER_TRACK)
@@ -654,8 +694,8 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
                         if (sphere.m_max_normal_y < sn.y)
                             continue;
 
-                        if (sphere.m_wall_reject_half_extent > 0 && cls == 1 &&
-                            !(tri->length & KC_TRI_LENGTH_FLAGS)) {
+                        if (sphere.m_wall_reject_half_extent > 0 && cls == 1
+                            && !(tri->length & KC_TRI_LENGTH_FLAGS)) {
                             tp.x = vtx[0] << 6;
                             tp.y = vtx[1] << 6;
                             tp.z = vtx[2] << 6;
@@ -678,15 +718,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
                                 dc = AXIS_DOT0(vc);
                                 s32 ext = sphere.m_wall_reject_half_extent;
                                 s32 rad = sphere.radius;
-                                if (da >= -(ext + rad) && da <= ext - rad && db >= -(ext + rad) &&
-                                    db <= ext - rad && dc >= -(ext + rad) && dc <= ext - rad)
+                                if (da >= -(ext + rad) && da <= ext - rad && db >= -(ext + rad)
+                                    && db <= ext - rad && dc >= -(ext + rad) && dc <= ext - rad)
                                     continue;
                             }
                         }
                         if (!contact_kind)
                             contact_kind = k1;
 
-                        ((dBgPi &)sphere).record_hit(tri_id, &g_kc_scratch_pc.surface);
+                        ((dBgPi&)sphere).record_hit(tri_id, &g_kc_scratch_pc.surface);
                         sphere.flags |= SPHCRR_HIT;
 
                         if (cls == 0) {
@@ -698,7 +738,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
                             sphere.flags |= SPHCRR_FLOOR;
                             WIDEN_PUSH_OUT(lo_py, hi_py, sn.y)
                             if (sn.y > sphere.m_floor_normal.y)
-                                sphere.set_floor_normal((const s32 *)&sn);
+                                sphere.set_floor_normal((const s32*)&sn);
                         } else if (cls == 1) {
                             sphere.flags |= SPHCRR_WALL;
                             sphere.record_wall_hit(tri_id, &g_kc_scratch_pc.surface);
@@ -741,7 +781,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
 
 #define REL_DOT(n) ((n)[0] * rel.x + (n)[1] * rel.y + (n)[2] * rel.z)
 
-s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
+s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
 {
     s32 lo_x, hi_x;
     s32 lo_y, hi_y;
@@ -749,8 +789,8 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
     s32 step_x, step_y, step_z;
     s32 row_step;
     bool found;
-    u16 *row_leaf;
-    u16 *prev_leaf;
+    u16* row_leaf;
+    u16* prev_leaf;
     s32 bestDist;
     u32 y, x, z;
     Vector3 s;
@@ -758,10 +798,10 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
     Vector3 d0, d1, delta, scaled, rel;
     Vector3 hit;
 
-    const Vector3 *line_start = &ray.start;
-    const Vector3 *line_end = &ray.line_end;
-    KCLFile *f;
-    const Vector3 *origin;
+    const Vector3* line_start = &ray.start;
+    const Vector3* line_end = &ray.line_end;
+    KCLFile* f;
+    const Vector3* origin;
 
     s.x = line_start->x >> 6;
     s.y = line_start->y >> 6;
@@ -776,36 +816,54 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
     max.x = s.x;
     max.y = s.y;
     max.z = s.z;
-    if (s.x > e.x) min.x = e.x; else max.x = e.x;
-    if (min.y > e.y) min.y = e.y; else max.y = e.y;
-    if (min.z > e.z) min.z = e.z; else max.z = e.z;
+    if (s.x > e.x)
+        min.x = e.x;
+    else
+        max.x = e.x;
+    if (min.y > e.y)
+        min.y = e.y;
+    else
+        max.y = e.y;
+    if (min.z > e.z)
+        min.z = e.z;
+    else
+        max.z = e.z;
 
     f = this->kcl_file;
     origin = &f->origin;
 
     min.x -= FX32_CONST(0.015625);
     lo_x = (min.x - origin->x) >> 6;
-    if (lo_x < 0) lo_x = 0;
+    if (lo_x < 0)
+        lo_x = 0;
     max.x += FX32_CONST(0.015625);
     hi_x = (max.x - origin->x) >> 6;
-    if (hi_x > (s32)~f->x_mask) hi_x = ~f->x_mask;
-    if (lo_x >= hi_x) return 0;
+    if (hi_x > (s32)~f->x_mask)
+        hi_x = ~f->x_mask;
+    if (lo_x >= hi_x)
+        return 0;
 
     min.y -= FX32_CONST(0.015625);
     lo_y = (min.y - origin->y) >> 6;
-    if (lo_y < 0) lo_y = 0;
+    if (lo_y < 0)
+        lo_y = 0;
     max.y += FX32_CONST(0.015625);
     hi_y = (max.y - origin->y) >> 6;
-    if (hi_y > (s32)~f->y_mask) hi_y = ~f->y_mask;
-    if (lo_y >= hi_y) return 0;
+    if (hi_y > (s32)~f->y_mask)
+        hi_y = ~f->y_mask;
+    if (lo_y >= hi_y)
+        return 0;
 
     min.z -= FX32_CONST(0.015625);
     lo_z = (min.z - origin->z) >> 6;
-    if (lo_z < 0) lo_z = 0;
+    if (lo_z < 0)
+        lo_z = 0;
     max.z += FX32_CONST(0.015625);
     hi_z = (max.z - origin->z) >> 6;
-    if (hi_z > (s32)~f->z_mask) hi_z = ~f->z_mask;
-    if (lo_z >= hi_z) return 0;
+    if (hi_z > (s32)~f->z_mask)
+        hi_z = ~f->z_mask;
+    if (lo_z >= hi_z)
+        return 0;
 
     found = false;
     row_leaf = 0;
@@ -822,33 +880,32 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
             x = lo_x;
             do {
                 u32 shift = f->coord_shift;
-                u32 *node;
+                u32* node;
                 u32 idx;
                 s32 v;
-                idx = (z >> shift) << f->z_shift
-                    | (y >> shift) << f->y_shift;
+                idx = (z >> shift) << f->z_shift | (y >> shift) << f->y_shift;
                 idx |= x >> shift;
-                node = (u32 *)f->octree;
+                node = (u32*)f->octree;
                 v = node[idx];
-                u16 *leaf;
+                u16* leaf;
                 s32 size, mask, cy, cz;
 
                 while (v >= 0) {
-                    node = (u32 *)((u8 *)node + v);
+                    node = (u32*)((u8*)node + v);
                     shift--;
-                    v = node[((z >> shift) & 1) << 2
-                           | ((y >> shift) & 1) << 1
-                           | ((x >> shift) & 1)];
+                    v = node[((z >> shift) & 1) << 2 | ((y >> shift) & 1) << 1 | ((x >> shift) & 1)];
                 }
-                leaf = (u16 *)((u8 *)node + (v & ~KC_LEAF_FLAG));
+                leaf = (u16*)((u8*)node + (v & ~KC_LEAF_FLAG));
 
                 size = 1 << shift;
                 mask = size - 1;
                 step_x = size - (x & mask);
                 cy = size - (y & mask);
                 cz = size - (z & mask);
-                if (cz < step_z) step_z = cz;
-                if (cy < step_y) step_y = cy;
+                if (cz < step_z)
+                    step_z = cz;
+                if (cy < step_y)
+                    step_y = cy;
 
                 if (leaf != prev_leaf) {
                     if (cy > row_step && leaf[1] != 0) {
@@ -857,9 +914,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
                     }
 
                     while (*++leaf != 0) {
-                        KCLTri *prism = &f->tris[*leaf];
-                        s16 *fnrm = f->normals[prism->normal_idx];
-                        s32 *v0 = f->positions[prism->pos_idx];
+                        KCLTri* prism = &f->tris[*leaf];
+                        s16* fnrm = f->normals[prism->normal_idx];
+                        s32* v0 = f->positions[prism->pos_idx];
                         s32 dot_s, dot_e, denom, t, dot, dist;
                         s32 dx, dy, dz;
                         s16 tri_idx;
@@ -924,13 +981,14 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
                             tri_idx = d_bg_w_kc_get_tri_index(this, prism);
                             get_surface_info(tri_idx, pc.surface);
                             pc.surface.copy_normal_to(normal);
-                            if (!dBgCh::should_pass_through_impl(this, pc.surface.clps, ray,
-                                                              is_wall_normal(normal.y))) {
+                            if (!dBgCh::should_pass_through_impl(
+                                        this, pc.surface.clps, ray, is_wall_normal(normal.y)
+                                )) {
                                 best.x = hit.x;
                                 best.y = hit.y;
                                 best.z = hit.z;
                                 bestDist = dist;
-                                ((dBgPi &)ray).record_hit(tri_idx, &pc.surface);
+                                ((dBgPi&)ray).record_hit(tri_idx, &pc.surface);
                                 found = true;
                             }
                         }
@@ -944,7 +1002,8 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
         z += step_z;
     } while (z <= hi_z);
 
-    if (!found) return 0;
+    if (!found)
+        return 0;
 
     ray.clsn_dist = bestDist << 6;
     {
@@ -958,35 +1017,43 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
     return 1;
 }
 
-fx32 dBgW_Kc::get_octree_origin_y() const {
+fx32 dBgW_Kc::get_octree_origin_y() const
+{
     return kcl_file->origin.y << 6;
 }
 
-fx32 dBgW_Kc::get_unk_octree_y() const {
+fx32 dBgW_Kc::get_unk_octree_y() const
+{
     return (kcl_file->origin.y << 6) + (~kcl_file->y_mask << 12);
 }
 
-KCLFile *dBgW_Kc::get_file() const {
+KCLFile* dBgW_Kc::get_file() const
+{
     return kcl_file;
 }
 
-void dBgW_Kc::set_shallow_only() {
+void dBgW_Kc::set_shallow_only()
+{
     shallow_only = true;
 }
 
-void dBgW_Kc::clear_shallow_only() {
+void dBgW_Kc::clear_shallow_only()
+{
     shallow_only = false;
 }
 
-void dBgW_Kc::set_depth_by_dir() {
+void dBgW_Kc::set_depth_by_dir()
+{
     depth_by_dir = true;
 }
 
-void dBgW_Kc::clear_depth_by_dir() {
+void dBgW_Kc::clear_depth_by_dir()
+{
     depth_by_dir = false;
 }
 
-void dBgW_Kc::set_depth_dir(const Vector3 *v) {
+void dBgW_Kc::set_depth_dir(const Vector3* v)
+{
     depth_dir.x = v->x;
     depth_dir.y = v->y;
     depth_dir.z = v->z;

@@ -11,7 +11,8 @@ extern void set_debug_font_loaded(void);
 extern u8 g_debug_font_chars[];
 extern u8 g_font2_d_ncl[];
 
-void load_debug_font(void) {
+void load_debug_font(void)
+{
     GX_LoadBG1Char(g_debug_font_chars, 0, DEBUG_FONT_CHAR_SIZE);
     GX_LoadBGPltt(g_font2_d_ncl, DEBUG_FONT_PLTT_OFFSET, DEBUG_FONT_PLTT_SIZE);
     set_debug_font_loaded();

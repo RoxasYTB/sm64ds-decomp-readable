@@ -5,7 +5,8 @@
 #include "game/actors/object/switch_shutter.h"
 
 struct daObjCvShutter_c : daObjSwdoor_c {
-    virtual ~daObjCvShutter_c() {}
+    virtual ~daObjCvShutter_c()
+    { }
     virtual s32 Behavior();
     virtual s32 cleanup_resources();
     virtual s32 init_resources();

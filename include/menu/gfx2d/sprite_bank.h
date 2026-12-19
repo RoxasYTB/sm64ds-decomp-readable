@@ -27,7 +27,7 @@ typedef struct Ov007CellEntry {
 } Ov007CellEntry;
 
 typedef struct Ov007Cell {
-    Ov007CellEntry *oam;
+    Ov007CellEntry* oam;
     int count;
 #ifdef __cplusplus
     void Free();
@@ -35,8 +35,8 @@ typedef struct Ov007Cell {
 } Ov007Cell;
 
 typedef struct Ov007CellAnim {
-    Ov007Cell **frames;
-    u16 *durations;
+    Ov007Cell** frames;
+    u16* durations;
 
     u16 offset_x;
     u16 offset_y;
@@ -49,12 +49,12 @@ typedef struct Ov007CellAnim {
 
 typedef struct Ov007SpriteBank {
     int cell_count;
-    Ov007Cell *cells;
+    Ov007Cell* cells;
     int anim_count;
-    Ov007CellAnim *anims;
+    Ov007CellAnim* anims;
 #ifdef __cplusplus
-    static Ov007SpriteBank *create(int cell_count, int anim_count);
-    static Ov007SpriteBank *create_from_file(int sprite_file);
+    static Ov007SpriteBank* create(int cell_count, int anim_count);
+    static Ov007SpriteBank* create_from_file(int sprite_file);
     void destroy();
 #endif
 } Ov007SpriteBank;

@@ -21,19 +21,22 @@ typedef struct SNDSharedWork {
     s16 globalVariable[SND_GLOBAL_VARIABLE_COUNT];
 } SNDSharedWork;
 
-extern SNDSharedWork *SNDi_SharedWork;
+extern SNDSharedWork* SNDi_SharedWork;
 
-u32 SND_GetPlayerStatus(void) {
+u32 SND_GetPlayerStatus(void)
+{
     DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));
     return SNDi_SharedWork->playerStatus;
 }
 
-u32 SNDi_GetFinishedCommandTag(void) {
+u32 SNDi_GetFinishedCommandTag(void)
+{
     DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));
     return SNDi_SharedWork->finishCommandTag;
 }
 
-void SNDi_InitSharedWork(SNDSharedWork *sw) {
+void SNDi_InitSharedWork(SNDSharedWork* sw)
+{
     int i, j;
 
     sw->playerStatus = 0;

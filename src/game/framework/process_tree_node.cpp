@@ -3,7 +3,7 @@
 
 #pragma defer_codegen off
 
-extern void *g_executing_process_node;
+extern void* g_executing_process_node;
 
 char s_loop_proc_name_draw[8] = "DRAW";
 char s_loop_proc_name_null[8] = "NULL";
@@ -11,32 +11,36 @@ char s_loop_proc_name_delete[8] = "DELETE";
 char s_loop_proc_name_create[8] = "CREATE";
 extern char s_loop_proc_name_execute[8], s_loop_proc_name_connect[8];
 
-extern const char *const s_loop_proc_names[6] = {
-    s_loop_proc_name_null, s_loop_proc_name_connect, s_loop_proc_name_create, s_loop_proc_name_execute, s_loop_proc_name_delete, s_loop_proc_name_draw,
+extern const char* const s_loop_proc_names[6] = {
+    s_loop_proc_name_null,    s_loop_proc_name_connect, s_loop_proc_name_create,
+    s_loop_proc_name_execute, s_loop_proc_name_delete,  s_loop_proc_name_draw,
 };
 
 namespace Absorb02043Fdc {
 struct ProcessListDescriptor {
-    void *run_each_node();
+    void* run_each_node();
 };
 }
 
-FLiNdBaPrC::~FLiNdBaPrC() {
+FLiNdBaPrC::~FLiNdBaPrC()
+{
     if (g_executing_process_node == this)
         g_executing_process_node = 0;
 }
 
-FLiNdBaC::~FLiNdBaC() {
+FLiNdBaC::~FLiNdBaC()
+{
     if (g_executing_process_node == this)
         g_executing_process_node = 0;
 }
 
 namespace ProcessTree {
 struct Thing {
-    fBase_c::SceneNode *head;
+    fBase_c::SceneNode* head;
     fBase_c::process_function callback;
 
-    Thing(fBase_c::process_function &p) {
+    Thing(fBase_c::process_function& p)
+    {
         callback = p;
         head = 0;
     }
@@ -45,7 +49,8 @@ struct Thing {
 }
 
 extern fBase_c::process_function g_connect_process_function;
-extern fBase_c::process_function g_create_process_function, g_execute_process_function, g_draw_process_function, g_delete_process_function;
+extern fBase_c::process_function g_create_process_function, g_execute_process_function,
+        g_draw_process_function, g_delete_process_function;
 
 #include "game/framework/process_manager.h"
 
@@ -57,36 +62,39 @@ ProcessList FManagerC::m_execute_manage(g_execute_process_function);
 ProcessList FManagerC::m_draw_manage(g_draw_process_function);
 ProcessList FManagerC::m_delete_manage(g_delete_process_function);
 
-void FManagerC::main_loop() {
+void FManagerC::main_loop()
+{
     m_now_loop_proc = DELETE;
-    ((Absorb02043Fdc::ProcessListDescriptor *)&m_delete_manage)->run_each_node();
+    ((Absorb02043Fdc::ProcessListDescriptor*)&m_delete_manage)->run_each_node();
     m_now_loop_proc = CREATE;
-    ((Absorb02043Fdc::ProcessListDescriptor *)&m_create_manage)->run_each_node();
+    ((Absorb02043Fdc::ProcessListDescriptor*)&m_create_manage)->run_each_node();
     m_now_loop_proc = EXECUTE;
-    ((Absorb02043Fdc::ProcessListDescriptor *)&m_execute_manage)->run_each_node();
+    ((Absorb02043Fdc::ProcessListDescriptor*)&m_execute_manage)->run_each_node();
     m_now_loop_proc = DRAW;
-    ((Absorb02043Fdc::ProcessListDescriptor *)&m_draw_manage)->run_each_node();
+    ((Absorb02043Fdc::ProcessListDescriptor*)&m_draw_manage)->run_each_node();
     m_now_loop_proc = CONNECT;
     m_connect_manage.run_callbacks();
     m_now_loop_proc = NONE;
 }
 
-const char *ProcessList::get_loop_proc_name(int i) {
+const char* ProcessList::get_loop_proc_name(int i)
+{
     return s_loop_proc_names[i];
 }
 
 struct TreeNd {
-    fBase_c::SceneNode *get_tree_next();
+    fBase_c::SceneNode* get_tree_next();
 };
 
 namespace ProcessTree {
-int Thing::run_callbacks() {
-    fBase_c::SceneNode *node;
+int Thing::run_callbacks()
+{
+    fBase_c::SceneNode* node;
     if (callback == 0)
         return 1;
     node = head;
     while (node) {
-        fBase_c::SceneNode *next = ((TreeNd *)node)->get_tree_next();
+        fBase_c::SceneNode* next = ((TreeNd*)node)->get_tree_next();
         (node->owner->*callback)();
         node = next;
     }
@@ -97,12 +105,12 @@ int Thing::run_callbacks() {
 struct LifecycleSequence {
     virtual void v00();
     virtual void v04();
-    virtual int v08(void *p);
-    virtual void m3(void *p);
+    virtual int v08(void* p);
+    virtual void m3(void* p);
 
     s16 state;
     s16 idx;
-    void **arr;
+    void** arr;
     int f0c;
     s16 f10;
     s16 f12;
@@ -112,7 +120,8 @@ struct LifecycleSequence {
     void undo_started();
 };
 
-int LifecycleSequence::step_pending() {
+int LifecycleSequence::step_pending()
+{
     if (state == 1)
         state = run_entries(0);
     if (state == 1)
@@ -120,8 +129,9 @@ int LifecycleSequence::step_pending() {
     return 1;
 }
 
-int LifecycleSequence::run_entries(int flag) {
-    void **arr = this->arr;
+int LifecycleSequence::run_entries(int flag)
+{
+    void** arr = this->arr;
     s16 i;
 
     if (arr == 0 || this->state == LIFECYCLE_CONTINUE)
@@ -142,7 +152,8 @@ int LifecycleSequence::run_entries(int flag) {
     return this->state;
 }
 
-void LifecycleSequence::undo_started() {
+void LifecycleSequence::undo_started()
+{
     if (arr == 0)
         return;
     if (state == 0)

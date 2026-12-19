@@ -19,8 +19,9 @@
 #define ITEM_LIT_COLOR 0x7fff
 #define ITEM_FULL_ALPHA (31 << FX32_SHIFT)
 
-void Ov007ItemView::update_look() {
-    Ov007Item *item = this->item;
+void Ov007ItemView::update_look()
+{
+    Ov007Item* item = this->item;
     int dims = 0;
     int fades = 0;
     int slides = 0;
@@ -59,53 +60,55 @@ void Ov007ItemView::update_look() {
         int level;
 
         switch (kind) {
-        case ITEM_VIEW_KIND_TITLE:
-        case ITEM_VIEW_KIND_PICKER:
-        case ITEM_VIEW_KIND_TITLE_FADE:
-            fades = 1;
-            break;
-        case ITEM_VIEW_KIND_FILE_PAGE: {
-            s16 item_state = this->item->state->current_state;
-            if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
-                slides = 1;
-            } else {
+            case ITEM_VIEW_KIND_TITLE:
+            case ITEM_VIEW_KIND_PICKER:
+            case ITEM_VIEW_KIND_TITLE_FADE:
                 fades = 1;
+                break;
+            case ITEM_VIEW_KIND_FILE_PAGE: {
+                s16 item_state = this->item->state->current_state;
+                if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
+                    slides = 1;
+                } else {
+                    fades = 1;
+                }
+                break;
             }
-            break;
-        }
-        case ITEM_VIEW_KIND_SLIDER:
-            slides = 1;
-            break;
-        case ITEM_VIEW_KIND_SETTINGS: {
-            u16 id = item->id;
-            Ov007BootArgs *boot_args = g_menu_work->settings->boot_args;
-            s16 item_state = item->state->current_state;
-
-            if ((item_state == ITEM_PRESSED &&
-                 (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on != 0) ||
-                  (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0))) ||
-                (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on == 0) ||
-                (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on != 0)) {
-                Ov007Sprite *sprite = this->sprite;
-                sprite->tex_s = sprite->width;
-            } else if (item_state != ITEM_PRESSED &&
-                       (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on != 0) ||
-                        (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0))) {
-                this->sprite->tex_s = 0;
-            }
-            break;
-        }
-        case ITEM_VIEW_KIND_FILE_ACTION: {
-            s16 item_state = this->item->state->current_state;
-            if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
+            case ITEM_VIEW_KIND_SLIDER:
                 slides = 1;
-            } else {
-                dims = 1;
+                break;
+            case ITEM_VIEW_KIND_SETTINGS: {
+                u16 id = item->id;
+                Ov007BootArgs* boot_args = g_menu_work->settings->boot_args;
+                s16 item_state = item->state->current_state;
+
+                if ((item_state == ITEM_PRESSED
+                     && (id == BUTTON_SOUND_MODE
+                         || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on != 0)
+                         || (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0)))
+                    || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on == 0)
+                    || (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on != 0)) {
+                    Ov007Sprite* sprite = this->sprite;
+                    sprite->tex_s = sprite->width;
+                } else if (item_state != ITEM_PRESSED
+                           && (id == BUTTON_SOUND_MODE
+                               || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on != 0)
+                               || (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0))) {
+                    this->sprite->tex_s = 0;
+                }
+                break;
             }
-            break;
-        }
-        default:
-            break;
+            case ITEM_VIEW_KIND_FILE_ACTION: {
+                s16 item_state = this->item->state->current_state;
+                if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
+                    slides = 1;
+                } else {
+                    dims = 1;
+                }
+                break;
+            }
+            default:
+                break;
         }
 
         level = (slides != 0) ? (FX32_ONE - item->slide_out) : item->fade;

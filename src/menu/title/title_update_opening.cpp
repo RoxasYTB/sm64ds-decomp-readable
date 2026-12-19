@@ -18,13 +18,14 @@
 #include "menu/core/menu_screen_fade.h"
 #include "menu/title/title_screen.h"
 
-void title_update_opening(void) {
-    Ov007Model *model;
+void title_update_opening(void)
+{
+    Ov007Model* model;
     int ticks;
     int done;
     int start_fade;
     int no_save_files;
-    Ov007Work *work;
+    Ov007Work* work;
 
     done = 0;
     start_fade = 0;
@@ -66,17 +67,15 @@ void title_update_opening(void) {
             model->scale.x = model->scale.y;
         }
     }
-    if (model->bone_anim->anim != -1 &&
-        model->bone_anim->frame == model->bone_anim->frameCount - 0x1F) {
+    if (model->bone_anim->anim != -1 && model->bone_anim->frame == model->bone_anim->frameCount - 0x1F) {
         start_fade = 1;
-    } else if (model->bone_anim->anim != -1 &&
-               model->bone_anim->frame == model->bone_anim->frameCount - 6) {
+    } else if (model->bone_anim->anim != -1 && model->bone_anim->frame == model->bone_anim->frameCount - 6) {
         done = 1;
     }
-    if (((g_menu_work->pad->keys & ~g_menu_work->pad->prev_keys) ||
-         (g_menu_work->touch->cur.touch != 0 && g_menu_work->touch->prev.touch == 0)) &&
-        ticks >= 4 && no_save_files == 0 && model->bone_anim->anim != -1 &&
-        model->bone_anim->frame <= model->bone_anim->frameCount - 0x1F) {
+    if (((g_menu_work->pad->keys & ~g_menu_work->pad->prev_keys)
+         || (g_menu_work->touch->cur.touch != 0 && g_menu_work->touch->prev.touch == 0))
+        && ticks >= 4 && no_save_files == 0 && model->bone_anim->anim != -1
+        && model->bone_anim->frame <= model->bone_anim->frameCount - 0x1F) {
         done = 1;
         start_fade = 1;
         if (no_save_files != 0) {

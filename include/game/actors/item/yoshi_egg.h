@@ -10,9 +10,9 @@
 
 enum DaYeggState {
     da_yegg_state_follow_player = 0,
-    da_yegg_state_seek          = 1,
-    da_yegg_state_wobble        = 2,
-    da_yegg_state_drop          = 3
+    da_yegg_state_seek = 1,
+    da_yegg_state_wobble = 2,
+    da_yegg_state_drop = 3
 };
 
 enum DaYeggFlag {
@@ -22,12 +22,12 @@ enum DaYeggFlag {
 };
 
 struct daYegg_c : dEnemyBase_c {
-    dCcAc_c             md_cc_ac_c;
-    dBgCh_Actr          m_with_mesh_clsn;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    dExtShadowModel_c         m_shadow_model;
+    dExtShadowModel_c m_shadow_model;
 
-    daPly_c *m_player;
+    daPly_c* m_player;
 
     Matrix4x3 m_shadow_mtx;
 
@@ -47,27 +47,27 @@ struct daYegg_c : dEnemyBase_c {
     s32 m_state;
 
     s32 m_hold_offset_z;
-    u8  pad_3f8[0x4];
+    u8 pad_3f8[0x4];
 
     s32 m_targeted_ids[5];
-    u32 mTargetId;                              
-    s32 m_particle_handle;                        
-    s32 m_sound_handle;                           
-    u8  m_targeted_count;
-    u8  m_wobbling;                              
+    u32 mTargetId;
+    s32 m_particle_handle;
+    s32 m_sound_handle;
+    u8 m_targeted_count;
+    u8 m_wobbling;
 
     u8 m_hold_freeze_timer;
 
-    u8  m_stall_timer;
+    u8 m_stall_timer;
 
-    u8  m_payout_idx;
-    u8  m_payout_done[5];
-    u8  m_burst_done;                             
+    u8 m_payout_idx;
+    u8 m_payout_done[5];
+    u8 m_burst_done;
 
-    s8 m_star_slot;                               
+    s8 m_star_slot;
 
-    u8  m_param_high;
-    u8  pad_429[0x3];
+    u8 m_param_high;
+    u8 pad_429[0x3];
 
     virtual ~daYegg_c();
 
@@ -77,7 +77,7 @@ struct daYegg_c : dEnemyBase_c {
     int is_even_param_variant();
     void handle_wall_hit(int arg);
     void pay_out();
-    void spawn_blue_coins(const Vector3 *b, int count, int sl, short heading);
+    void spawn_blue_coins(const Vector3* b, int count, int sl, short heading);
     void execute_drop();
     void enter_drop();
     void execute_wobble();

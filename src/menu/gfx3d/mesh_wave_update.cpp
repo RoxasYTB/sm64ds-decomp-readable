@@ -19,9 +19,10 @@
 #define WAVE_CHANCE_PER_UNIT 10
 #define WAVE_IDLE_STATE (-2)
 
-void Ov007MeshWave::Step(Ov007Mesh *mesh, int i) {
-    Ov007MenuState *state;
-    Ov007MeshWaveParams *params;
+void Ov007MeshWave::Step(Ov007Mesh* mesh, int i)
+{
+    Ov007MenuState* state;
+    Ov007MeshWaveParams* params;
     int line;
     int amplitude;
     int count;
@@ -43,11 +44,11 @@ void Ov007MeshWave::Step(Ov007Mesh *mesh, int i) {
     ticks = waves[i]->state_ticks;
 
     if (i == WAVE_ROWS_A || i == WAVE_ROWS_B) {
-        Ov007Grid *grid = mesh->grid;
+        Ov007Grid* grid = mesh->grid;
         count = grid->rows;
         lines = grid->columns;
     } else if (i == WAVE_COLUMNS_A || i == WAVE_COLUMNS_B) {
-        Ov007Grid *grid = mesh->grid;
+        Ov007Grid* grid = mesh->grid;
         count = grid->columns;
         lines = grid->rows;
     }
@@ -87,11 +88,12 @@ void Ov007MeshWave::Step(Ov007Mesh *mesh, int i) {
     waves[i]->requested_state = math_random(lines);
 }
 
-Ov007MeshWave *Ov007MeshWave::create(Ov007MeshWaveParams *params) {
-    Ov007MeshWave *wave = (Ov007MeshWave *)menu_mem_alloc(0, sizeof(Ov007MeshWave));
+Ov007MeshWave* Ov007MeshWave::create(Ov007MeshWaveParams* params)
+{
+    Ov007MeshWave* wave = (Ov007MeshWave*)menu_mem_alloc(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
-        wave->waves[i] = (Ov007MenuState *)Ov007MenuState::create(WAVE_IDLE_STATE);
+        wave->waves[i] = (Ov007MenuState*)Ov007MenuState::create(WAVE_IDLE_STATE);
     }
     wave->params = params;
     wave->delay = 0;
@@ -99,7 +101,8 @@ Ov007MeshWave *Ov007MeshWave::create(Ov007MeshWaveParams *params) {
     return wave;
 }
 
-void Ov007MeshWave::destroy() {
+void Ov007MeshWave::destroy()
+{
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
         menu_state_free(waves[i]);
@@ -107,19 +110,20 @@ void Ov007MeshWave::destroy() {
     menu_mem_free(this);
 }
 
-void Ov007MeshWave::Update(Ov007Mesh *mesh) {
+void Ov007MeshWave::Update(Ov007Mesh* mesh)
+{
     int i;
     if (delay <= 0) {
         for (i = 0; i < MESH_WAVE_COUNT; i++) {
             menu_state_update(waves[i]);
             switch (i) {
-            case WAVE_ROWS_A:
-            case WAVE_COLUMNS_A:
-                Step(mesh, i);
-                break;
-            case WAVE_ROWS_B:
-            case WAVE_COLUMNS_B:
-                break;
+                case WAVE_ROWS_A:
+                case WAVE_COLUMNS_A:
+                    Step(mesh, i);
+                    break;
+                case WAVE_ROWS_B:
+                case WAVE_COLUMNS_B:
+                    break;
             }
         }
     } else {

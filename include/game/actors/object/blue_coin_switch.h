@@ -15,15 +15,16 @@ struct daObjBC_Switch_c : dBgActor_c {
     u8 m_event_bit;
     s8 m_home_area_id;
 
-    virtual ~daObjBC_Switch_c() {}
+    virtual ~daObjBC_Switch_c()
+    { }
 
     s32 Behavior();
     int cleanup_resources();
     int init_resources();
     int Render();
 
-    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    void on_stood_on(dActor_c *);
+    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    void on_stood_on(dActor_c*);
 };
 
 typedef char DaObjBCSwitchCSizeMustBe0x330[sizeof(daObjBC_Switch_c) == 0x330 ? 1 : -1];

@@ -5,7 +5,7 @@
 #include "nitro/mb/mb_api.h"
 
 typedef struct MbSegmentInfo {
-    u32 recv_addr;  
+    u32 recv_addr;
     u32 load_addr;
     u32 size;
     u32 target : 1;
@@ -44,8 +44,8 @@ typedef struct MbParentFile {
     MBGameInfo game_info;
     MB_BlockInfoTable blockinfo_table;
 
-    MBGameRegistry *game_reg;
-    u32 *src_adr;
+    MBGameRegistry* game_reg;
+    u32* src_adr;
     u16 currentb;
 
     u16 nextb;
@@ -122,11 +122,11 @@ typedef struct MB_CommPWork {
 extern "C" {
 #endif
 
-extern MB_CommCommonWork *mbc;
+extern MB_CommCommonWork* mbc;
 
-int MBi_get_blockinfo(MB_BlockInfo *, MB_BlockInfoTable *, u32, MbDownloadFileInfoHeader *);
+int MBi_get_blockinfo(MB_BlockInfo*, MB_BlockInfoTable*, u32, MbDownloadFileInfoHeader*);
 
-void MBi_CommParentCallback(u16, void *);
+void MBi_CommParentCallback(u16, void*);
 
 #ifdef __cplusplus
 }

@@ -52,7 +52,7 @@ void link_step(void);
 int link_get_mode(void);
 int link_get_present_player_count(void);
 unsigned short link_get_player_keys(int);
-struct TPData *link_get_player_touch(int);
+struct TPData* link_get_player_touch(int);
 void link_set_local_input_yaw(int);
 int link_is_load_signal_raised(void);
 void link_drop_load_request(void);

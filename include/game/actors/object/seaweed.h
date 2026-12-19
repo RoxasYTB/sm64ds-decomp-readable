@@ -15,7 +15,8 @@ struct daObjWakame_c : dActor_c {
 
     void update_model_transform();
 
-    virtual ~daObjWakame_c() {}
+    virtual ~daObjWakame_c()
+    { }
 };
 
 typedef char DaObjWakameCSizeMustBe0x138[sizeof(daObjWakame_c) == 0x138 ? 1 : -1];

@@ -2,8 +2,10 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-int stroke_path_accepts_point(Ov007StrokePath *path, const VecFx32 *point, const VecFx32 *last, int min_len,
-                        int max_len) {
+int stroke_path_accepts_point(
+        Ov007StrokePath* path, const VecFx32* point, const VecFx32* last, int min_len, int max_len
+)
+{
     fx32 dist;
     if (path->point_count != 0 && min_len >= 0 && max_len >= 0) {
         if (path->point_count < path->capacity) {

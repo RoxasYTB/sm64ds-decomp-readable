@@ -19,7 +19,7 @@ void menu_sound_stop_all(int arg);
 }
 #endif
 
-int *menu_sound_update_loops(void);
+int* menu_sound_update_loops(void);
 int menu_sound_start_seq(int idx);
 void menu_sound_create(void);
 void menu_sound_destroy(void);

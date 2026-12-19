@@ -15,10 +15,21 @@ typedef int BOOL;
 #define FALSE 0
 #define NULL 0
 
-WMErrCode WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u16 *sendBuf,
-                       u16 sendBufSize, u16 mpFreq, u16 defaultRetryCount, BOOL minPollBmpMode,
-                       BOOL singlePacketMode, BOOL fixFreqMode, BOOL ignoreFatalError) {
-    WMArm9Buf *p;
+WMErrCode WM_StartMPEx(
+        WMCallbackFunc callback,
+        u16* recvBuf,
+        u16 recvBufSize,
+        u16* sendBuf,
+        u16 sendBufSize,
+        u16 mpFreq,
+        u16 defaultRetryCount,
+        BOOL minPollBmpMode,
+        BOOL singlePacketMode,
+        BOOL fixFreqMode,
+        BOOL ignoreFatalError
+)
+{
+    WMArm9Buf* p;
     WMErrCode result;
 
     p = WM_GetSystemWork();
@@ -37,16 +48,27 @@ WMErrCode WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u
     if (sendBufSize & (WM_BUF_ALIGN - 1))
         return WM_ERRCODE_INVALID_PARAM;
     WM_SetCallbackTable(WM_APIID_START_MP, callback);
-    result =
-        WM_SendCommand(WM_APIID_START_MP, 10, (u32)recvBuf, (u32)recvBufSize / 2, (u32)sendBuf,
-                       (u32)sendBufSize, (u32)mpFreq, (u32)defaultRetryCount, (u32)minPollBmpMode,
-                       (u32)singlePacketMode, (u32)fixFreqMode, (u32)ignoreFatalError);
+    result = WM_SendCommand(
+            WM_APIID_START_MP,
+            10,
+            (u32)recvBuf,
+            (u32)recvBufSize / 2,
+            (u32)sendBuf,
+            (u32)sendBufSize,
+            (u32)mpFreq,
+            (u32)defaultRetryCount,
+            (u32)minPollBmpMode,
+            (u32)singlePacketMode,
+            (u32)fixFreqMode,
+            (u32)ignoreFatalError
+    );
     if (result == WM_ERRCODE_SUCCESS)
         result = WM_ERRCODE_OPERATING;
     return result;
 }
 
-WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param) {
+WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param)
+{
     WMErrCode result;
 
     (void)WM_GetSystemWork();
@@ -60,11 +82,19 @@ WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param) {
     return result;
 }
 
-WMErrCode WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *sendData,
-                               u16 sendDataSize, u16 destBitmap, u16 port, u16 prio) {
+WMErrCode WM_SetMPDataToPortEx(
+        WMCallbackFunc callback,
+        void* arg,
+        const u16* sendData,
+        u16 sendDataSize,
+        u16 destBitmap,
+        u16 port,
+        u16 prio
+)
+{
     int maxSendSize;
     u16 childBitmap;
-    WMArm9Buf *p;
+    WMArm9Buf* p;
     WMErrCode result;
     BOOL isParent;
 
@@ -93,15 +123,26 @@ WMErrCode WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *se
     if (sendDataSize == 0)
         return WM_ERRCODE_INVALID_PARAM;
 
-    DC_StoreRange((void *)sendData, sendDataSize);
-    result = WM_SendCommand(WM_APIID_SET_MP_DATA, 7, (u32)sendData, (u32)sendDataSize,
-                            (u32)destBitmap, (u32)port, (u32)prio, (u32)callback, (u32)arg);
+    DC_StoreRange((void*)sendData, sendDataSize);
+    result = WM_SendCommand(
+            WM_APIID_SET_MP_DATA,
+            7,
+            (u32)sendData,
+            (u32)sendDataSize,
+            (u32)destBitmap,
+            (u32)port,
+            (u32)prio,
+            (u32)callback,
+            (u32)arg
+    );
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_SetMPDataToPort(WMCallbackFunc callback, const u16 *sendData, u16 sendDataSize,
-                             u16 destBitmap, u16 port, u16 prio) {
+WMErrCode WM_SetMPDataToPort(
+        WMCallbackFunc callback, const u16* sendData, u16 sendDataSize, u16 destBitmap, u16 port, u16 prio
+)
+{
     return WM_SetMPDataToPortEx(callback, NULL, sendData, sendDataSize, destBitmap, port, prio);
 }

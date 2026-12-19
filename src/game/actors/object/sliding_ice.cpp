@@ -1,4 +1,7 @@
-enum DaObjSlIceBlockCAssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_BROCK_KCL = 0x06b2 };
+enum DaObjSlIceBlockCAssetId {
+    ASSET_SL_ICE_BROCK_BMD = 0x06b1,
+    ASSET_SL_ICE_BROCK_KCL = 0x06b2
+};
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/object/sliding_ice.h"
@@ -28,14 +31,17 @@ extern ClsnFile g_sl_ice_brock_collision_file;
 
 #pragma defer_codegen off
 
-daObjSlIceBlock_c::~daObjSlIceBlock_c() {}
+daObjSlIceBlock_c::~daObjSlIceBlock_c()
+{ }
 
-void daObjSlIceBlock_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjSlIceBlock_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     kill();
 }
 
-int daObjSlIceBlock_c::cleanup_resources() {
+int daObjSlIceBlock_c::cleanup_resources()
+{
     unsigned char ok = (actorID == ACTOR_SL_ICEBLOCK_SHOT);
     if (ok) {
         m_mesh_collider.disable();
@@ -45,7 +51,8 @@ int daObjSlIceBlock_c::cleanup_resources() {
     return 1;
 }
 
-int daObjSlIceBlock_c::Render() {
+int daObjSlIceBlock_c::Render()
+{
     int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
         update_model_pos_and_rot_y();
@@ -55,11 +62,13 @@ int daObjSlIceBlock_c::Render() {
     return 1;
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
-int daObjSlIceBlock_c::Behavior() {
+int daObjSlIceBlock_c::Behavior()
+{
     if (is_actor_id(this, ACTOR_SL_ICEBLOCK_SHOT)) {
         if (dec_if_above0_short(&m_delay_timer) == 0) {
             approach_linear(m_horz_speed, 0, FX32_CONST(3));
@@ -68,7 +77,9 @@ int daObjSlIceBlock_c::Behavior() {
             }
         }
         update_pos(0);
-        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_TRIANGLE_SLIDE, m_cam_space_pos, 0);
+        m_sound_id = Sound::play_long(
+                m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_TRIANGLE_SLIDE, m_cam_space_pos, 0
+        );
     } else {
         if (dec_if_above0_short(&m_delay_timer) == 0) {
             Vector3 pos;
@@ -90,17 +101,23 @@ int daObjSlIceBlock_c::Behavior() {
     return 1;
 }
 
-int daObjSlIceBlock_c::init_resources() {
+int daObjSlIceBlock_c::init_resources()
+{
     dExtSimpleModel_c::load_file(g_sl_ice_brock_model_file);
     dBgW_Kc::load_file(g_sl_ice_brock_collision_file);
 
     if (is_actor_id(this, ACTOR_SL_ICEBLOCK_SHOT)) {
-        if (m_model.set_file((BMDFile *)g_sl_ice_brock_model_file.file_ptr, 1, -1) == 0)
+        if (m_model.set_file((BMDFile*)g_sl_ice_brock_model_file.file_ptr, 1, -1) == 0)
             return 0;
         update_model_pos_and_rot_y();
         update_clsn_pos_and_rot();
-        m_mesh_collider.set_file((KCLFile *)g_sl_ice_brock_collision_file.file_ptr, m_clsn_mat, FX32_CONST(1.0), m_angle.y,
-                              s_obj_sl_ice_block_clps);
+        m_mesh_collider.set_file(
+                (KCLFile*)g_sl_ice_brock_collision_file.file_ptr,
+                m_clsn_mat,
+                FX32_CONST(1.0),
+                m_angle.y,
+                s_obj_sl_ice_block_clps
+        );
         m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
         m_mesh_collider.edge_contacts = false;
         m_mesh_collider.Enable(this);
@@ -115,11 +132,13 @@ int daObjSlIceBlock_c::init_resources() {
     return 1;
 }
 
-daObjSlIceBlock_c *da_obj_sl_ice_block_c_class_init_sl_iceblock_shot() {
+daObjSlIceBlock_c* da_obj_sl_ice_block_c_class_init_sl_iceblock_shot()
+{
     return new daObjSlIceBlock_c();
 }
 
-daObjSlIceBlock_c *da_obj_sl_ice_block_c_class_init_sl_iceblock() {
+daObjSlIceBlock_c* da_obj_sl_ice_block_c_class_init_sl_iceblock()
+{
     return new daObjSlIceBlock_c();
 }
 

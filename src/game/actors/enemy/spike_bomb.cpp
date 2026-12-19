@@ -1,4 +1,6 @@
-enum DaKiraiCAssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
+enum DaKiraiCAssetId {
+    ASSET_KOOPA_BOMB_BMD = 0x0382
+};
 
 #include "game/actors/enemy/spike_bomb.h"
 #include "game/actor/spawn_params.h"
@@ -40,27 +42,31 @@ enum DaKiraiCAssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 typedef void (daKirai_c::*kirai_state)();
 
 void clear_spike_bomb(int idx);
-extern "C" int add_spike_bomb(dActor_c *p);
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
+extern "C" int add_spike_bomb(dActor_c* p);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
 
 extern ModelFile g_koopa_bomb_model_file;
 extern kirai_state s_kirai_states[4];
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daKirai_c::~daKirai_c() {}
+daKirai_c::~daKirai_c()
+{ }
 
-void daKirai_c::disarm() {
+void daKirai_c::disarm()
+{
     int i;
     int j;
     unsigned int id;
-    dActor_c *a;
+    dActor_c* a;
 
     clear_spike_bomb(m_slot_index);
     md_cc_ac_pos_c.flags |= DCC_DISABLED;
@@ -83,7 +89,8 @@ void daKirai_c::disarm() {
     }
 }
 
-int daKirai_c::is_in_trigger_range(Vector3 *pos) {
+int daKirai_c::is_in_trigger_range(Vector3* pos)
+{
     int horz, home_horz;
     if (m_state_index != STATE_ARMED)
         return 0;
@@ -96,7 +103,8 @@ int daKirai_c::is_in_trigger_range(Vector3 *pos) {
     return 0;
 }
 
-void daKirai_c::explode() {
+void daKirai_c::explode()
+{
     Vector3 v;
     m_state_index = STATE_SWELLING;
     Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_A, m_pos.x, m_pos.y, m_pos.z);
@@ -113,12 +121,14 @@ void daKirai_c::explode() {
     disarm();
 }
 
-void daKirai_c::update_model_transform() {
+void daKirai_c::update_model_transform()
+{
     matrix4_x3_from_translation(&m_model.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
     m_model.apply_opacity((u8)(m_opacity >> 3), 1);
 }
 
-void daKirai_c::rearm() {
+void daKirai_c::rearm()
+{
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
@@ -129,11 +139,12 @@ void daKirai_c::rearm() {
     m_slot_index = add_spike_bomb(this);
 }
 
-void daKirai_c::state_spent() {
+void daKirai_c::state_spent()
+{
     Vector3 v;
-    daPly_c *player;
-    daKirai_c *best_actor;
-    daKirai_c *actor;
+    daPly_c* player;
+    daKirai_c* best_actor;
+    daKirai_c* actor;
     int best;
     int i;
 
@@ -144,7 +155,7 @@ void daKirai_c::state_spent() {
         return;
 
     {
-        Vector3 *pp = &player->m_pos;
+        Vector3* pp = &player->m_pos;
         v.x = pp->x;
         v.y = pp->y;
         v.z = pp->z;
@@ -156,7 +167,7 @@ void daKirai_c::state_spent() {
         int id = m_other_bomb_i_ds[i];
         if (id == 0)
             continue;
-        actor = (daKirai_c *)dActor_c::find_with_id(id);
+        actor = (daKirai_c*)dActor_c::find_with_id(id);
         if (actor != 0) {
             if (actor->m_state_index != STATE_SPENT)
                 return;
@@ -176,7 +187,8 @@ void daKirai_c::state_spent() {
     best_actor->rearm();
 }
 
-void daKirai_c::state_exploding() {
+void daKirai_c::state_exploding()
+{
     int scale = (m_timer * KIRAI_SCALE_GROWTH_NUM << 12) / KIRAI_SCALE_GROWTH_DEN + FX32_ONE;
     m_scale.x = scale;
     m_scale.y = scale;
@@ -190,7 +202,8 @@ void daKirai_c::state_exploding() {
     m_timer++;
 }
 
-void daKirai_c::state_swelling() {
+void daKirai_c::state_swelling()
+{
     int scale;
     md_cc_ac_pos_c.flags |= DCC_DISABLED;
     scale = (m_timer * KIRAI_SCALE_GROWTH_NUM << 12) / KIRAI_SCALE_GROWTH_DEN + FX32_ONE;
@@ -202,8 +215,9 @@ void daKirai_c::state_swelling() {
     m_timer++;
 }
 
-void daKirai_c::state_armed() {
-    dActor_c *a;
+void daKirai_c::state_armed()
+{
+    dActor_c* a;
     Vector3 quake_pos, hurt_pos;
     unsigned int id;
     id = md_cc_ac_pos_c.other_owner;
@@ -227,16 +241,18 @@ void daKirai_c::state_armed() {
     hurt_pos.x = m_pos.x;
     hurt_pos.y = m_pos.y;
     hurt_pos.z = m_pos.z;
-    ((daPly_c *)a)->Hurt(hurt_pos, KIRAI_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)a)->Hurt(hurt_pos, KIRAI_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     disarm();
 }
 
-int daKirai_c::cleanup_resources() {
+int daKirai_c::cleanup_resources()
+{
     g_koopa_bomb_model_file.Release();
     return 1;
 }
 
-int daKirai_c::Render() {
+int daKirai_c::Render()
+{
     if (m_state_index != STATE_ARMED)
         return 1;
     if (m_opacity < KIRAI_MIN_VISIBLE_OPACITY)
@@ -245,7 +261,8 @@ int daKirai_c::Render() {
     return 1;
 }
 
-int daKirai_c::Behavior() {
+int daKirai_c::Behavior()
+{
     (this->*s_kirai_states[m_state_index])();
     update_model_transform();
     md_cc_ac_pos_c.clear();
@@ -258,7 +275,8 @@ int daKirai_c::Behavior() {
     return 1;
 }
 
-int daKirai_c::init_resources() {
+int daKirai_c::init_resources()
+{
     Vector3 v;
     Vector3 z;
 
@@ -266,7 +284,9 @@ int daKirai_c::init_resources() {
     v.x = 0;
     v.y = -FX32_CONST(150);
     v.z = 0;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
+    md_cc_ac_pos_c.Init(
+            this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0
+    );
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
@@ -295,9 +315,10 @@ kirai_state s_kirai_states[4] = {
     &daKirai_c::state_spent,
 };
 
-daKirai_c *da_kirai_c_class_init(void) {
+daKirai_c* da_kirai_c_class_init(void)
+{
     return new daKirai_c;
 }
 
-extern "C" SpawnInfo<daKirai_c> g_profile_kirai = {
-    da_kirai_c_class_init, 0x011c, 0x0093, 0x00000002, 0, 400 * FX32_ONE, 24000 * FX32_ONE, 0};
+extern "C" SpawnInfo<daKirai_c> g_profile_kirai
+        = { da_kirai_c_class_init, 0x011c, 0x0093, 0x00000002, 0, 400 * FX32_ONE, 24000 * FX32_ONE, 0 };

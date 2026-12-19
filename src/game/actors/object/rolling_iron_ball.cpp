@@ -37,32 +37,37 @@
 #define IBL_SPAWN_DELAY_SHORT 63
 #define IBL_SPAWN_DELAY 127
 
-inline void *Particle::System::new_simple(u32 id, const Vector3 &pos) {
+inline void* Particle::System::new_simple(u32 id, const Vector3& pos)
+{
     return new_simple(id, pos.x, pos.y, pos.z);
 }
 
 enum {
-    da_ibl_actor_player   = 191,
+    da_ibl_actor_player = 191,
     da_ibl_actor_ironball = 220
 };
 
 enum {
-    da_ibl_hit_mega   = 0x10,
+    da_ibl_hit_mega = 0x10,
     da_ibl_hit_attack = 0x3c0
 };
 
-enum { da_ibl_death_knocked = 8 };
+enum {
+    da_ibl_death_knocked = 8
+};
 
 enum {
-    da_ibl_snd_land          = 0x40,
-    da_ibl_snd_roll          = 0x8a,
-    da_ibl_snd_break         = 0x173,
+    da_ibl_snd_land = 0x40,
+    da_ibl_snd_roll = 0x8a,
+    da_ibl_snd_break = 0x173,
     da_ibl_snd_hit_not_broken = 0xb5
 };
 
-enum { da_ibl_ptcl_break = 0xf };
+enum {
+    da_ibl_ptcl_break = 0xf
+};
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
 
 extern signed char g_current_sublevel;
 extern int g_level_min_y;
@@ -76,43 +81,49 @@ enum DaIblCAssetId {
 ModelFile g_iron_ball_model_file(ASSET_IRON_BALL_BMD);
 
 ibl_kind_handler g_ibl_kind_handlers[5] = {
-    &daIbl_c::spawner_behavior, &daIbl_c::free_roll_behavior, &daIbl_c::path_behavior,
+    &daIbl_c::spawner_behavior,  &daIbl_c::free_roll_behavior, &daIbl_c::path_behavior,
     &daIbl_c::roll_off_behavior, &daIbl_c::path_behavior,
 };
 
 daIbl_c::~daIbl_c()
-{
-}
+{ }
 
 s32 daIbl_c::on_aimed_at_with_egg()
 {
     return FX32_CONST(130);
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == da_ibl_actor_player;
 }
 
-void daIbl_c::check_contact() {
-    daPly_c *a;
+void daIbl_c::check_contact()
+{
+    daPly_c* a;
     u32 fl;
     u32 id = md_cc_ac_c.other_owner;
 
-    if (id == 0) return;
-    dActor_c *actor = dActor_c::find_with_id(id);
-    if (actor == 0) return;
+    if (id == 0)
+        return;
+    dActor_c* actor = dActor_c::find_with_id(id);
+    if (actor == 0)
+        return;
     {
         if (!is_player_actor(actor))
             return;
     }
-    a = static_cast<daPly_c *>(actor);
-    if (a->m_is_vanish != 0) return;
+    a = static_cast<daPly_c*>(actor);
+    if (a->m_is_vanish != 0)
+        return;
     fl = md_cc_ac_c.hit_flags;
     if ((fl & da_ibl_hit_mega) != 0) {
         Vector316 s;
         u32 r = on_aimed_at_with_egg();
         m_pos.y += r;
-        s.x = 0; s.y = 0; s.z = 0;
+        s.x = 0;
+        s.y = 0;
+        s.z = 0;
         kill_by_invincible_char(s, *a, 0);
         m_with_mesh_clsn.clear_ground_flag();
         return;
@@ -137,7 +148,8 @@ void daIbl_c::check_contact() {
     }
 }
 
-void daIbl_c::update_wall_and_floor() {
+void daIbl_c::update_wall_and_floor()
+{
     m_hit_wall = 0;
     if (g_current_sublevel == SUBLEVEL_TIBI_DEKA_T)
         d_bg_ch_actr_update_continuous_no_lava_veneer(&m_with_mesh_clsn);
@@ -152,7 +164,8 @@ void daIbl_c::update_wall_and_floor() {
     if (m_with_mesh_clsn.is_on_ground() == 0)
         return;
     m_with_mesh_clsn.get_floor_result()->surface.copy_normal_to(m_floor_normal);
-    if (m_hit_wall != 0) return;
+    if (m_hit_wall != 0)
+        return;
     m_pos.x = m_prev_pos.x;
     m_pos.z = m_prev_pos.z;
     if (m_floor_normal.y == 0)
@@ -161,7 +174,8 @@ void daIbl_c::update_wall_and_floor() {
     m_speed.y = -(FX_Div(s, m_floor_normal.y) + FX32_CONST(8));
 }
 
-void daIbl_c::update_model_matrix() {
+void daIbl_c::update_model_matrix()
+{
     m_model.mat4x3 = IDENTITY_MATRIX4X3;
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
@@ -173,10 +187,17 @@ void daIbl_c::update_model_matrix() {
         k += IBL_SHADOW_DEPTH_GROUND;
     else
         k += IBL_SHADOW_DEPTH_AIR;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, m_draw_scale.x * IBL_SHADOW_RADIUS, k * m_draw_scale.x, IBL_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model,
+            m_shadow_mtx,
+            m_draw_scale.x * IBL_SHADOW_RADIUS,
+            k * m_draw_scale.x,
+            IBL_SHADOW_ALPHA
+    );
 }
 
-int daIbl_c::advance_path() {
+int daIbl_c::advance_path()
+{
     int px = m_next_node_pos.x;
     int ax = m_pos.x;
     int prevx = m_prev_node_pos.x;
@@ -264,7 +285,8 @@ int daIbl_c::advance_path() {
     return 0;
 }
 
-void daIbl_c::path_behavior() {
+void daIbl_c::path_behavior()
+{
     int r;
     int vy;
 
@@ -308,8 +330,9 @@ void daIbl_c::path_behavior() {
                     m_speed.y = (int)(-vy + ((u32)-vy >> 31)) >> 1;
                 m_roll_sound_handle = 0;
             } else {
-                m_roll_sound_handle =
-                    Sound::play_long(m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0);
+                m_roll_sound_handle = Sound::play_long(
+                        m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0
+                );
             }
             if (m_horz_speed >= FX32_CONST(35)) {
                 m_horz_speed = FX32_CONST(35);
@@ -329,7 +352,8 @@ void daIbl_c::path_behavior() {
     md_cc_ac_c.Update();
 }
 
-void daIbl_c::roll_off_behavior() {
+void daIbl_c::roll_off_behavior()
+{
     int r;
 
     make_vanish_luigi_work(md_cc_ac_c);
@@ -366,10 +390,11 @@ void daIbl_c::roll_off_behavior() {
             landing_dust(1);
 
             if (m_speed.y < -FX32_CONST(8))
-                m_speed.y = m_speed.y * -3 / 2 ;
+                m_speed.y = m_speed.y * -3 / 2;
         } else {
-            m_roll_sound_handle =
-                Sound::play_long(m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0);
+            m_roll_sound_handle = Sound::play_long(
+                    m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0
+            );
         }
     }
 
@@ -390,7 +415,8 @@ void daIbl_c::roll_off_behavior() {
     md_cc_ac_c.Update();
 }
 
-void daIbl_c::free_roll_behavior() {
+void daIbl_c::free_roll_behavior()
+{
     int r;
     make_vanish_luigi_work(md_cc_ac_c);
     r = this->update_kill_by_wall_or_ground(&m_with_mesh_clsn, &m_model, IBL_KILL_MODE);
@@ -428,8 +454,9 @@ void daIbl_c::free_roll_behavior() {
             play_bank3_sound_at_position(da_ibl_snd_land, &m_cam_space_pos);
             landing_dust(1);
         } else {
-            m_roll_sound_handle =
-                Sound::play_long(m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0);
+            m_roll_sound_handle = Sound::play_long(
+                    m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0
+            );
         }
     }
 
@@ -446,9 +473,10 @@ void daIbl_c::free_roll_behavior() {
     md_cc_ac_c.Update();
 }
 
-void daIbl_c::spawner_behavior() {
+void daIbl_c::spawner_behavior()
+{
     Vector3 pos;
-    daPly_c *pl;
+    daPly_c* pl;
     u32 r1;
 
     if (m_state_timer != 0) {
@@ -464,13 +492,14 @@ void daIbl_c::spawner_behavior() {
         return;
 
     pl = closest_player();
-    if (pl == 0) return;
+    if (pl == 0)
+        return;
 
     {
-        const unsigned char *coords = reinterpret_cast<const unsigned char *>(pl) + IBL_PLAYER_POS_OFFSET;
-        pos.x = *reinterpret_cast<const s32 *>(coords);
-        pos.y = *reinterpret_cast<const s32 *>(coords + 4 );
-        pos.z = *reinterpret_cast<const s32 *>(coords + 8 );
+        const unsigned char* coords = reinterpret_cast<const unsigned char*>(pl) + IBL_PLAYER_POS_OFFSET;
+        pos.x = *reinterpret_cast<const s32*>(coords);
+        pos.y = *reinterpret_cast<const s32*>(coords + 4);
+        pos.z = *reinterpret_cast<const s32*>(coords + 8);
     }
 
     if ((param1 & IBL_PARAM_MASK) != da_ibl_kind_path_ramp) {
@@ -480,8 +509,10 @@ void daIbl_c::spawner_behavior() {
 
     {
         int d = vec3_horz_dist(&m_pos, &pos);
-        if (d < m_min_spawn_dist) return;
-        if (d > m_max_spawn_dist) return;
+        if (d < m_min_spawn_dist)
+            return;
+        if (d > m_max_spawn_dist)
+            return;
     }
 
     if (g_current_sublevel == SUBLEVEL_HIGH_MT) {
@@ -493,10 +524,11 @@ void daIbl_c::spawner_behavior() {
     }
 
     {
-        daIbl_c *a;
+        daIbl_c* a;
         int cc = m_area_id;
-        a = (daIbl_c *)dActor_c::spawn(da_ibl_actor_ironball, param1, m_pos, &m_prev_angle, cc, -1);
-        if (a == 0) return;
+        a = (daIbl_c*)dActor_c::spawn(da_ibl_actor_ironball, param1, m_pos, &m_prev_angle, cc, -1);
+        if (a == 0)
+            return;
         {
             m_live_balls++;
         }
@@ -506,7 +538,7 @@ void daIbl_c::spawner_behavior() {
 
 int daIbl_c::cleanup_resources()
 {
-    daIbl_c *dispenser = m_dispenser;
+    daIbl_c* dispenser = m_dispenser;
 
     if (dispenser != 0) {
         (dispenser->m_live_balls)--;
@@ -531,7 +563,8 @@ int daIbl_c::Behavior()
     return 1;
 }
 
-inline u32 daIbl_c::get_param1() const {
+inline u32 daIbl_c::get_param1() const
+{
     return param1;
 }
 
@@ -572,14 +605,26 @@ int daIbl_c::init_resources()
             m_draw_scale.x = FX32_CONST(0.5);
             m_draw_scale.y = FX32_CONST(0.5);
             m_draw_scale.z = FX32_CONST(0.5);
-            md_cc_ac_c.Init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+            md_cc_ac_c.Init(
+                    this,
+                    FX32_CONST(30),
+                    FX32_CONST(30),
+                    DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                    DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
+            );
             m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
             m_kill_y = -0x640000;
         } else {
             m_draw_scale.x = FX32_ONE;
             m_draw_scale.y = FX32_ONE;
             m_draw_scale.z = FX32_ONE;
-            md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+            md_cc_ac_c.Init(
+                    this,
+                    FX32_CONST(100),
+                    FX32_CONST(100),
+                    DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                    DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
+            );
             m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
 
             d = g_current_sublevel;
@@ -603,7 +648,13 @@ int daIbl_c::init_resources()
         m_draw_scale.x = FX32_ONE;
         m_draw_scale.y = FX32_ONE;
         m_draw_scale.z = FX32_ONE;
-        md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+        md_cc_ac_c.Init(
+                this,
+                FX32_CONST(100),
+                FX32_CONST(100),
+                DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
+        );
         m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
         m_with_mesh_clsn.set_lim_mov_flag();
     } else if (kind == da_ibl_kind_spawner) {
@@ -632,17 +683,10 @@ int daIbl_c::init_resources()
     return 1;
 }
 
-daIbl_c *da_ibl_c_class_init(void) {
+daIbl_c* da_ibl_c_class_init(void)
+{
     return new daIbl_c;
 }
 
-SpawnInfo<daIbl_c> g_profile_ironball = {
-    da_ibl_c_class_init,
-    0x00dc,
-    0x0045,
-    2,
-    0x64000,
-    0x7d0000,
-    0x01800000,
-    0x01800000
-};
+SpawnInfo<daIbl_c> g_profile_ironball
+        = { da_ibl_c_class_init, 0x00dc, 0x0045, 2, 0x64000, 0x7d0000, 0x01800000, 0x01800000 };

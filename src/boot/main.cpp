@@ -8,14 +8,15 @@
 #define HEAP_NODE_ID_INIT 2
 #define HEAP_NODE_ID_MAIN 3
 
-extern "C" void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg);
+extern "C" void OS_SetUserExceptionHandler(OSExceptionHandler handler, void* arg);
 extern void init_game(void);
 extern void run_main_loop(void);
 extern "C" {
-extern void GameExceptionHandler(u32 context, void *arg);
+extern void GameExceptionHandler(u32 context, void* arg);
 }
 
-void NitroMain(void) {
+void NitroMain(void)
+{
     OS_InitTick();
     OS_InitAlarm();
     OS_SetUserExceptionHandler(GameExceptionHandler, &OSi_LauncherThread);

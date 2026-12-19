@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 MI_SwapWord(u32, volatile u32 *);
+u32 MI_SwapWord(u32, volatile u32*);
 
 #ifdef __cplusplus
 }

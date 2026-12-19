@@ -37,37 +37,36 @@ typedef void (dPathLiftActor_c::*path_lift_state_fn)();
 struct PathLiftState {
     path_lift_state_fn init;
     path_lift_state_fn behavior;
-    const char *name;
+    const char* name;
 };
 
 struct BMDFile;
 
 extern ModelFile g_kokuten_model_file;
 
-extern "C" {
-}
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *cam_space_pos);
-void on_path_lift_stood_on(dBgW *collider, dActor_c *lift, dActor_c *rider);
+extern "C" { }
+void play_bank3_sound_at_position(unsigned int id, const Vector3* cam_space_pos);
+void on_path_lift_stood_on(dBgW* collider, dActor_c* lift, dActor_c* rider);
 
 extern PathLiftState s_path_lift_states[];
 
-static inline int is_actor_id(const dActor_c *actor, int id) {
+static inline int is_actor_id(const dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
-void d_path_lift_actor_c_emit_deleting_destructor(dPathLiftActor_c *p)
+void d_path_lift_actor_c_emit_deleting_destructor(dPathLiftActor_c* p)
 {
     delete p;
 }
 
-void d_path_lift_actor_c_emit_destructor(dPathLiftActor_c *p)
+void d_path_lift_actor_c_emit_destructor(dPathLiftActor_c* p)
 {
     p->~dPathLiftActor_c();
 }
 
 void dPathLiftActor_c::state_wait()
-{
-}
+{ }
 
 void dPathLiftActor_c::state_wait_init()
 {
@@ -111,7 +110,8 @@ void dPathLiftActor_c::state_fall()
     mark_for_destruction();
 }
 
-void dPathLiftActor_c::state_fall_init() {
+void dPathLiftActor_c::state_fall_init()
+{
     if (is_actor_id(this, PATH_LIFT_ACTOR_ID_RC_CARPET)) {
         m_vert_accel = -FX32_CONST(1.0);
         m_terminal_velocity = -FX32_CONST(30);
@@ -167,9 +167,11 @@ void dPathLiftActor_c::state_path()
     arrived = 0;
     if (m_path.Loops()) {
         if (m_path_direction > 0) {
-            if (src_idx < 0) src_idx = m_path.NumNodes() - 1;
+            if (src_idx < 0)
+                src_idx = m_path.NumNodes() - 1;
         } else {
-            if (src_idx >= (int)m_path.NumNodes()) src_idx = 0;
+            if (src_idx >= (int)m_path.NumNodes())
+                src_idx = 0;
         }
         m_path.get_node(src_node, src_idx);
     } else {
@@ -220,7 +222,8 @@ void dPathLiftActor_c::state_path()
         VEC_Subtract(&m_pos, &step_b, &m_pos);
     }
 
-    if (arrived == 0) return;
+    if (arrived == 0)
+        return;
 
     m_curr_path_node += m_path_direction;
     if (m_curr_path_node < 0) {
@@ -254,7 +257,8 @@ void dPathLiftActor_c::state_path_init()
     m_wait_timer = PATH_LIFT_RESET_FRAMES;
 }
 
-void dPathLiftActor_c::set_state(int state) {
+void dPathLiftActor_c::set_state(int state)
+{
     m_state = state;
     int next = m_state;
     (this->*s_path_lift_states[next].init)();
@@ -262,7 +266,7 @@ void dPathLiftActor_c::set_state(int state) {
 
 void dPathLiftActor_c::base_behavior()
 {
-    PathLiftState &state = s_path_lift_states[m_state];
+    PathLiftState& state = s_path_lift_states[m_state];
     (this->*state.behavior)();
     m_after_clsn_ran = 0;
 }
@@ -270,11 +274,13 @@ void dPathLiftActor_c::base_behavior()
 void dPathLiftActor_c::base_init_resources()
 {
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++)
-        m_models[i].set_file((BMDFile *)g_kokuten_model_file.file_ptr, 1, -1);
+        m_models[i].set_file((BMDFile*)g_kokuten_model_file.file_ptr, 1, -1);
 
     m_path.from_id(param1 & 0xff);
-    if (param08_mode_is1_or2()) set_state(PATH_LIFT_STATE_WAIT);
-    else set_state(PATH_LIFT_STATE_PATH);
+    if (param08_mode_is1_or2())
+        set_state(PATH_LIFT_STATE_WAIT);
+    else
+        set_state(PATH_LIFT_STATE_PATH);
 
     m_prev_path_angle.x = m_angle.x;
     m_prev_path_angle.y = m_angle.y;
@@ -301,14 +307,18 @@ void dPathLiftActor_c::reset_path()
     m_prev_angle.z = m_initial_angle.z;
     m_curr_path_node = 0;
     m_horz_speed = m_path_speed;
-    if (param08_mode_is1_or2()) set_state(PATH_LIFT_STATE_WAIT);
-    else set_state(PATH_LIFT_STATE_PATH);
+    if (param08_mode_is1_or2())
+        set_state(PATH_LIFT_STATE_WAIT);
+    else
+        set_state(PATH_LIFT_STATE_PATH);
 }
 
 void dPathLiftActor_c::render_path_models()
 {
-    if (param12_mode_is1() == 0) return;
-    if (m_state == PATH_LIFT_STATE_FALL) return;
+    if (param12_mode_is1() == 0)
+        return;
+    if (m_state == PATH_LIFT_STATE_FALL)
+        return;
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++) {
         VecFx32 local = s_path_model_scale;
         m_models[i].Render(&local);
@@ -371,19 +381,23 @@ void dPathLiftActor_c::update_path_models()
     }
 }
 
-int dPathLiftActor_c::has_nonzero_angle_z() const {
+int dPathLiftActor_c::has_nonzero_angle_z() const
+{
     return m_angle.z != 0;
 }
 
-int dPathLiftActor_c::param10_mode_is1() const {
+int dPathLiftActor_c::param10_mode_is1() const
+{
     return (unsigned char)((param1 >> 0xa) & PATHLIFT_MODE_MASK) == 1;
 }
 
-int dPathLiftActor_c::param12_mode_is1() const {
+int dPathLiftActor_c::param12_mode_is1() const
+{
     return (unsigned char)((param1 >> 0xc) & PATHLIFT_MODE_MASK) == 1;
 }
 
-int dPathLiftActor_c::param08_mode_is2() const {
+int dPathLiftActor_c::param08_mode_is2() const
+{
     return (unsigned char)((param1 >> 8) & PATHLIFT_MODE_MASK) == PATHLIFT_MODE_2;
 }
 
@@ -391,21 +405,23 @@ int dPathLiftActor_c::param08_mode_is1_or2() const
 {
     unsigned char v = (param1 >> 8) & PATHLIFT_MODE_MASK;
     int r = 1;
-    if (v == 1) return r;
-    if (v != PATHLIFT_MODE_2) r = 0;
+    if (v == 1)
+        return r;
+    if (v != PATHLIFT_MODE_2)
+        r = 0;
     return r;
 }
 
-int dPathLiftActor_c::is_unk42_c_set() const {
+int dPathLiftActor_c::is_unk42_c_set() const
+{
     u8 respawn = m_respawn_after_fall;
     return respawn != 0;
 }
 
 void dPathLiftActor_c::after_clsn(int)
 {
-    if (param08_mode_is1_or2() != 0 &&
-        m_state == PATH_LIFT_STATE_WAIT &&
-        dec_if_above0_byte(&m_trigger_delay) == 0) {
+    if (param08_mode_is1_or2() != 0 && m_state == PATH_LIFT_STATE_WAIT
+        && dec_if_above0_byte(&m_trigger_delay) == 0) {
         if (is_actor_id(this, PATH_LIFT_ACTOR_ID_PATH_LIFT))
             play_bank3_sound_at_position(NCS_SE_SCT_PATHLIFT_START, &m_cam_space_pos);
         set_state(PATH_LIFT_STATE_PATH);
@@ -413,11 +429,12 @@ void dPathLiftActor_c::after_clsn(int)
     m_after_clsn_ran = 1;
 }
 
-void on_path_lift_stood_on(dBgW *collider, dActor_c *lift, dActor_c *rider) {
-    static_cast<dPathLiftActor_c *>(lift)->after_clsn((int)rider);
+void on_path_lift_stood_on(dBgW* collider, dActor_c* lift, dActor_c* rider)
+{
+    static_cast<dPathLiftActor_c*>(lift)->after_clsn((int)rider);
 }
 
-VecFx32 s_path_model_scale = {0x2000, 0x2000, 0x2000};
+VecFx32 s_path_model_scale = { 0x2000, 0x2000, 0x2000 };
 
 static char s_wait_name[8] = "WAIT";
 static char s_path_name[8] = "PATH";

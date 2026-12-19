@@ -1,4 +1,4 @@
-unsigned char *ReadUnsignedVarInt(unsigned char *p, int *out)
+unsigned char* ReadUnsignedVarInt(unsigned char* p, int* out)
 {
     unsigned int b0 = p[0];
     if ((b0 & 1) == 0) {

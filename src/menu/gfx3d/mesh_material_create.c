@@ -5,8 +5,9 @@
 
 #define MESH_ALPHA_OPAQUE 0x1f
 
-Ov007MeshMaterial *mesh_material_create(Ov007MeshMaterial *src) {
-    Ov007MeshMaterial *mat = (Ov007MeshMaterial *)menu_mem_alloc(0, sizeof(Ov007MeshMaterial));
+Ov007MeshMaterial* mesh_material_create(Ov007MeshMaterial* src)
+{
+    Ov007MeshMaterial* mat = (Ov007MeshMaterial*)menu_mem_alloc(0, sizeof(Ov007MeshMaterial));
     if (src != 0) {
         *mat = *src;
     } else {

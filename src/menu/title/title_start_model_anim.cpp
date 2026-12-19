@@ -4,7 +4,8 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/title/title_screen.h"
 
-void title_start_model_anim(int anim, int start_frame, int fade_frames) {
+void title_start_model_anim(int anim, int start_frame, int fade_frames)
+{
     if (fade_frames > 0) {
         model_cross_fade_bone_anim(g_menu_work->model, anim, start_frame, fade_frames);
     } else {

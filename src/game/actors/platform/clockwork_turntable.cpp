@@ -34,9 +34,9 @@ enum DaObjCtKaitendaiCActorId {
 struct CLPSBlock;
 
 struct KaitendaiResources {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
-    CLPSBlock *clps;
+    SharedFilePtr* model;
+    SharedFilePtr* collision;
+    CLPSBlock* clps;
 };
 
 typedef char KaitendaiResourcesSizeMustBe0x0c[sizeof(KaitendaiResources) == 0x0c ? 1 : -1];
@@ -48,15 +48,18 @@ s16 s_ttc_cog_normal_speeds[2] = {
 };
 extern KaitendaiResources s_ct_kaitendai_resources[];
 
-daObjCtKaitendai_c *da_obj_ct_kaitendai_c_class_init_ct_mecha06() {
+daObjCtKaitendai_c* da_obj_ct_kaitendai_c_class_init_ct_mecha06()
+{
     return new daObjCtKaitendai_c();
 }
 
-daObjCtKaitendai_c *da_obj_ct_kaitendai_c_class_init_ct_mecha07() {
+daObjCtKaitendai_c* da_obj_ct_kaitendai_c_class_init_ct_mecha07()
+{
     return new daObjCtKaitendai_c();
 }
 
-int daObjCtKaitendai_c::init_resources() {
+int daObjCtKaitendai_c::init_resources()
+{
     Vector3 pos;
 
     if (actorID != ACTOR_CT_MECHA06) {
@@ -72,8 +75,13 @@ int daObjCtKaitendai_c::init_resources() {
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_ct_kaitendai_resources[m_variant].collision), m_clsn_mat,
-                          OBJ_CT_KAITENDAI_CLSN_SCALE, m_angle.y, *s_ct_kaitendai_resources[m_variant].clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_ct_kaitendai_resources[m_variant].collision),
+            m_clsn_mat,
+            OBJ_CT_KAITENDAI_CLSN_SCALE,
+            m_angle.y,
+            *s_ct_kaitendai_resources[m_variant].clps
+    );
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
@@ -94,27 +102,28 @@ int daObjCtKaitendai_c::init_resources() {
     return 1;
 }
 
-int daObjCtKaitendai_c::Behavior() {
+int daObjCtKaitendai_c::Behavior()
+{
     switch (g_level_entry_band) {
-    case CLOCK_SETTING_SLOW:
-    case CLOCK_SETTING_FAST:
-        m_prev_angle.z = s_ttc_cog_normal_speeds[g_level_entry_band];
-        break;
+        case CLOCK_SETTING_SLOW:
+        case CLOCK_SETTING_FAST:
+            m_prev_angle.z = s_ttc_cog_normal_speeds[g_level_entry_band];
+            break;
 
-    case CLOCK_SETTING_RANDOM:
-        if (approach_linear(m_prev_angle.z, m_prev_angle.x, OBJ_CT_KAITENDAI_TURN_STEP) != 0) {
-            u16 roll = ((u32)random_int_internal(&g_actor_rng.value) >> 16);
+        case CLOCK_SETTING_RANDOM:
+            if (approach_linear(m_prev_angle.z, m_prev_angle.x, OBJ_CT_KAITENDAI_TURN_STEP) != 0) {
+                u16 roll = ((u32)random_int_internal(&g_actor_rng.value) >> 16);
 
-            m_prev_angle.x = ((roll % OBJ_CT_KAITENDAI_RAND_STEPS) * OBJ_CT_KAITENDAI_RAND_STEP_SIZE);
-            if (roll >= DEG(179.995)) {
-                m_prev_angle.x *= -1;
+                m_prev_angle.x = ((roll % OBJ_CT_KAITENDAI_RAND_STEPS) * OBJ_CT_KAITENDAI_RAND_STEP_SIZE);
+                if (roll >= DEG(179.995)) {
+                    m_prev_angle.x *= -1;
+                }
             }
-        }
-        break;
+            break;
 
-    case CLOCK_SETTING_STOPPED:
-        m_prev_angle.z = 0;
-        break;
+        case CLOCK_SETTING_STOPPED:
+            m_prev_angle.z = 0;
+            break;
     }
 
     m_prev_angle.y += m_prev_angle.z;
@@ -129,12 +138,14 @@ int daObjCtKaitendai_c::Behavior() {
     return 1;
 }
 
-int daObjCtKaitendai_c::Render() {
+int daObjCtKaitendai_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjCtKaitendai_c::cleanup_resources() {
+int daObjCtKaitendai_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     s_ct_kaitendai_resources[m_variant].model->Release();
@@ -142,10 +153,13 @@ int daObjCtKaitendai_c::cleanup_resources() {
     return 1;
 }
 
-void daObjCtKaitendai_c::update_shadow() {
+void daObjCtKaitendai_c::update_shadow()
+{
     m_shadow_mat = m_model.mat4x3;
     m_shadow_mat.t.y = (m_ground_y + OBJ_CT_KAITENDAI_SHADOW_Y) >> 3;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(600), FX32_CONST(200), OBJ_CT_KAITENDAI_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_mat, FX32_CONST(600), FX32_CONST(200), OBJ_CT_KAITENDAI_SHADOW_ALPHA
+    );
 }
 
 ModelFile g_ct_mecha_obj06_model_file(ASSET_CT_MECHA_OBJ06_BMD);

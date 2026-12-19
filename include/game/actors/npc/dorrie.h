@@ -21,39 +21,39 @@ struct DorriePlatform {
     ~DorriePlatform();
 };
 
-typedef char DorriePlatformSizeMustBe0x200[
-    sizeof(DorriePlatform) == 0x200 ? 1 : -1];
+typedef char DorriePlatformSizeMustBe0x200[sizeof(DorriePlatform) == 0x200 ? 1 : -1];
 
 struct daDossy_c : dActor_c {
-    daDossyCap_c *m_cap;
+    daDossyCap_c* m_cap;
     Vector3 m_cap_pos;
     s16 m_head_rot_x;
 
     u16 m_ride_cooldown;
-    u8  m_has_cap;
-    u8  pad_0e9[0x3];
+    u8 m_has_cap;
+    u8 pad_0e9[0x3];
     dExtAnmModel_c m_anm_model;
     DorriePlatform m_platforms[7];
     dBgCh_Actr m_with_mesh_clsn;
     dCcAc_c m_cyl_clsn1;
     dCcAcPos_c m_cyl_clsn2;
     Vector3 m_home_pos;
-    dActor_c *m_clsn_player;
-    dActor_c *m_rider;
+    dActor_c* m_clsn_player;
+    dActor_c* m_rider;
     Vector3 m_spawn_pos;
     s32 m_dist_to_center;
     s16 m_ang_to_center;
     s16 m_ang_vel_y;
     s32 m_push_down_height;
     s32 m_sink_height;
-    u8  m_state_state;
-    u8  pad_11b1;
+    u8 m_state_state;
+    u8 pad_11b1;
     u16 m_state_timer;
-    u8  m_state;
-    u8  m_clsn_state;
-    u8  pad_11b6[0x2];
+    u8 m_state;
+    u8 m_clsn_state;
+    u8 pad_11b6[0x2];
 
-    virtual ~daDossy_c() {}
+    virtual ~daDossy_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -69,13 +69,12 @@ struct daDossy_c : dActor_c {
     void update_platform_matrices();
     void update_model_matrix();
 
-    void on_head_stood_on(dActor_c *other);
-    void on_body_stood_on(dActor_c *other);
-    static void body_stood_on_callback(dBgW *collider, dActor_c *owner, dActor_c *other);
-    static void head_stood_on_callback(dBgW *collider, dActor_c *owner, dActor_c *other);
+    void on_head_stood_on(dActor_c* other);
+    void on_body_stood_on(dActor_c* other);
+    static void body_stood_on_callback(dBgW* collider, dActor_c* owner, dActor_c* other);
+    static void head_stood_on_callback(dBgW* collider, dActor_c* owner, dActor_c* other);
 };
 
-typedef char DaDossyCSizeMustBe0x11b8[
-    sizeof(daDossy_c) == 0x11b8 ? 1 : -1];
+typedef char DaDossyCSizeMustBe0x11b8[sizeof(daDossy_c) == 0x11b8 ? 1 : -1];
 
 #endif

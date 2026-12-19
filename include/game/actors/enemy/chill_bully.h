@@ -11,7 +11,8 @@ struct daIDonketu_c : daOts_c {
 
     s8 m_star_slot;
 
-    virtual ~daIDonketu_c() {}
+    virtual ~daIDonketu_c()
+    { }
 
     int Behavior();
     int init_resources();

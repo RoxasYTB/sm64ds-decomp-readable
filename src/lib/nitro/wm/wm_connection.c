@@ -31,7 +31,7 @@ typedef int BOOL;
 typedef struct WMStartScanReq {
     u16 apiid;
     u16 channel;
-    WMBssDesc *scanBuf;
+    WMBssDesc* scanBuf;
     u16 maxChannelTime;
     u16 bssid[3];
 } WMStartScanReq;
@@ -39,13 +39,14 @@ typedef struct WMStartScanReq {
 typedef struct WMStartConnectReq {
     u16 apiid;
     u16 reserved;
-    WMBssDesc *pInfo;
+    WMBssDesc* pInfo;
     u8 ssid[WM_SIZE_CHILD_SSID];
 } WMStartConnectReq;
 
-static BOOL WmCheckParentParameter(const WMParentParam *param);
+static BOOL WmCheckParentParameter(const WMParentParam* param);
 
-WMErrCode WM_Enable(WMCallbackFunc callback) {
+WMErrCode WM_Enable(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_READY);
@@ -53,17 +54,17 @@ WMErrCode WM_Enable(WMCallbackFunc callback) {
         return result;
     WM_SetCallbackTable(WM_APIID_ENABLE, callback);
     {
-        WMArm9Buf *p = WM_GetSystemWork();
+        WMArm9Buf* p = WM_GetSystemWork();
 
-        result =
-            WM_SendCommand(WM_APIID_ENABLE, 3, (u32)(p->WM7), (u32)(p->status), (u32)(p->fifo7to9));
+        result = WM_SendCommand(WM_APIID_ENABLE, 3, (u32)(p->WM7), (u32)(p->status), (u32)(p->fifo7to9));
         if (result != WM_ERRCODE_SUCCESS)
             return result;
     }
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_Disable(WMCallbackFunc callback) {
+WMErrCode WM_Disable(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_STOP);
@@ -76,7 +77,8 @@ WMErrCode WM_Disable(WMCallbackFunc callback) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_PowerOn(WMCallbackFunc callback) {
+WMErrCode WM_PowerOn(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_STOP);
@@ -89,7 +91,8 @@ WMErrCode WM_PowerOn(WMCallbackFunc callback) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_PowerOff(WMCallbackFunc callback) {
+WMErrCode WM_PowerOff(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_IDLE);
@@ -102,7 +105,8 @@ WMErrCode WM_PowerOff(WMCallbackFunc callback) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo) {
+WMErrCode WM_Initialize(void* wmSysBuf, WMCallbackFunc callback, u16 dmaNo)
+{
     WMErrCode result;
 
     result = WM_Init(wmSysBuf, dmaNo);
@@ -110,17 +114,17 @@ WMErrCode WM_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo) {
         return result;
     WM_SetCallbackTable(WM_APIID_INITIALIZE, callback);
     {
-        WMArm9Buf *p = WM_GetSystemWork();
+        WMArm9Buf* p = WM_GetSystemWork();
 
-        result = WM_SendCommand(WM_APIID_INITIALIZE, 3, (u32)(p->WM7), (u32)(p->status),
-                                (u32)(p->fifo7to9));
+        result = WM_SendCommand(WM_APIID_INITIALIZE, 3, (u32)(p->WM7), (u32)(p->status), (u32)(p->fifo7to9));
         if (result != WM_ERRCODE_SUCCESS)
             return result;
     }
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_Reset(WMCallbackFunc callback) {
+WMErrCode WM_Reset(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WMi_CheckIdle();
@@ -133,7 +137,8 @@ WMErrCode WM_Reset(WMCallbackFunc callback) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_End(WMCallbackFunc callback) {
+WMErrCode WM_End(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_IDLE);
@@ -146,7 +151,8 @@ WMErrCode WM_End(WMCallbackFunc callback) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pparaBuf) {
+WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam* pparaBuf)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_IDLE);
@@ -158,16 +164,16 @@ WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pp
         if (pparaBuf->userGameInfo == NULL)
             return WM_ERRCODE_INVALID_PARAM;
     }
-    if ((pparaBuf->parentMaxSize +
-             (pparaBuf->KS_Flag ? WM_SIZE_KS_PARENT_DATA + WM_SIZE_MP_PARENT_PADDING : 0) >
-         WM_SIZE_MP_DATA_MAX) ||
-        (pparaBuf->childMaxSize +
-             (pparaBuf->KS_Flag ? WM_SIZE_KS_CHILD_DATA + WM_SIZE_MP_CHILD_PADDING : 0) >
-         WM_SIZE_MP_DATA_MAX))
+    if ((pparaBuf->parentMaxSize
+                 + (pparaBuf->KS_Flag ? WM_SIZE_KS_PARENT_DATA + WM_SIZE_MP_PARENT_PADDING : 0)
+         > WM_SIZE_MP_DATA_MAX)
+        || (pparaBuf->childMaxSize
+                    + (pparaBuf->KS_Flag ? WM_SIZE_KS_CHILD_DATA + WM_SIZE_MP_CHILD_PADDING : 0)
+            > WM_SIZE_MP_DATA_MAX))
         return WM_ERRCODE_INVALID_PARAM;
     WmCheckParentParameter(pparaBuf);
     WM_SetCallbackTable(WM_APIID_SET_P_PARAM, callback);
-    DC_StoreRange((void *)pparaBuf, sizeof(WMParentParam));
+    DC_StoreRange((void*)pparaBuf, sizeof(WMParentParam));
     if (pparaBuf->userGameInfoLength > 0)
         DC_StoreRange(pparaBuf->userGameInfo, pparaBuf->userGameInfoLength);
     result = WM_SendCommand(WM_APIID_SET_P_PARAM, 1, (u32)pparaBuf);
@@ -176,21 +182,23 @@ WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pp
     return WM_ERRCODE_OPERATING;
 }
 
-static BOOL WmCheckParentParameter(const WMParentParam *param) {
+static BOOL WmCheckParentParameter(const WMParentParam* param)
+{
     if (param->userGameInfoLength > WM_SIZE_USER_GAMEINFO)
         return FALSE;
     if ((param->beaconPeriod < WM_BEACON_PERIOD_MIN) || (param->beaconPeriod > WM_BEACON_PERIOD_MAX))
         return FALSE;
     if ((param->channel < WM_CHANNEL_MIN) || (param->channel > WM_CHANNEL_MAX))
         return FALSE;
-    if ((WM_PARENT_BUF_FIXED + (param->parentMaxSize + WM_PARENT_BUF_OVERHEAD) * 4) +
-            param->maxEntry * (WM_CHILD_BUF_FIXED + (param->childMaxSize + WM_CHILD_BUF_OVERHEAD) * 4) >
-        WM_BUF_LIMIT)
+    if ((WM_PARENT_BUF_FIXED + (param->parentMaxSize + WM_PARENT_BUF_OVERHEAD) * 4)
+                + param->maxEntry * (WM_CHILD_BUF_FIXED + (param->childMaxSize + WM_CHILD_BUF_OVERHEAD) * 4)
+        > WM_BUF_LIMIT)
         return FALSE;
     return TRUE;
 }
 
-WMErrCode WM_StartParent(WMCallbackFunc callback) {
+WMErrCode WM_StartParent(WMCallbackFunc callback)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_IDLE);
@@ -203,7 +211,8 @@ WMErrCode WM_StartParent(WMCallbackFunc callback) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_StartScan(WMCallbackFunc callback, const WMScanParam *param) {
+WMErrCode WM_StartScan(WMCallbackFunc callback, const WMScanParam* param)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(3, WM_STATE_IDLE, WM_STATE_CLASS1, WM_STATE_SCAN);
@@ -215,10 +224,10 @@ WMErrCode WM_StartScan(WMCallbackFunc callback, const WMScanParam *param) {
         return WM_ERRCODE_INVALID_PARAM;
     if ((param->channel < WM_CHANNEL_MIN) || (param->channel > WM_CHANNEL_MAX))
         return WM_ERRCODE_INVALID_PARAM;
-    DC_StoreRange((void *)param, sizeof(WMScanParam));
+    DC_StoreRange((void*)param, sizeof(WMScanParam));
     WM_SetCallbackTable(WM_APIID_START_SCAN, callback);
     {
-        WMStartScanReq *req = (WMStartScanReq *)WM_GetSystemWork()->fifo9to7;
+        WMStartScanReq* req = (WMStartScanReq*)WM_GetSystemWork()->fifo9to7;
 
         req->apiid = WM_APIID_START_SCAN;
         req->channel = param->channel;
@@ -234,7 +243,8 @@ WMErrCode WM_StartScan(WMCallbackFunc callback, const WMScanParam *param) {
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_StartConnect(WMCallbackFunc callback, const WMBssDesc *pInfo, const u8 *ssid) {
+WMErrCode WM_StartConnect(WMCallbackFunc callback, const WMBssDesc* pInfo, const u8* ssid)
+{
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_IDLE);
@@ -242,13 +252,13 @@ WMErrCode WM_StartConnect(WMCallbackFunc callback, const WMBssDesc *pInfo, const
         return result;
     if (pInfo == NULL)
         return WM_ERRCODE_INVALID_PARAM;
-    DC_StoreRange((void *)pInfo, sizeof(WMBssDesc));
+    DC_StoreRange((void*)pInfo, sizeof(WMBssDesc));
     WM_SetCallbackTable(WM_APIID_START_CONNECT, callback);
     {
-        WMStartConnectReq *req = (WMStartConnectReq *)WM_GetSystemWork()->fifo9to7;
+        WMStartConnectReq* req = (WMStartConnectReq*)WM_GetSystemWork()->fifo9to7;
 
         req->apiid = WM_APIID_START_CONNECT;
-        req->pInfo = (WMBssDesc *)pInfo;
+        req->pInfo = (WMBssDesc*)pInfo;
         if (ssid != NULL) {
             MI_CpuCopy8(ssid, req->ssid, WM_SIZE_CHILD_SSID);
         } else {
@@ -261,12 +271,14 @@ WMErrCode WM_StartConnect(WMCallbackFunc callback, const WMBssDesc *pInfo, const
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_Disconnect(WMCallbackFunc callback, u16 aid) {
+WMErrCode WM_Disconnect(WMCallbackFunc callback, u16 aid)
+{
     WMErrCode result;
-    WMArm9Buf *p = WM_GetSystemWork();
+    WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(5, WM_STATE_PARENT, WM_STATE_MP_PARENT, WM_STATE_CHILD,
-                             WM_STATE_MP_CHILD, WM_STATE_DCF_CHILD);
+    result = WM_CheckStateEx(
+            5, WM_STATE_PARENT, WM_STATE_MP_PARENT, WM_STATE_CHILD, WM_STATE_MP_CHILD, WM_STATE_DCF_CHILD
+    );
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if ((p->status->state == WM_STATE_PARENT) || (p->status->state == WM_STATE_MP_PARENT)) {

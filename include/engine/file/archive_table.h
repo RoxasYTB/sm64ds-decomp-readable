@@ -6,15 +6,17 @@
 struct S82;
 
 typedef struct ArchiveTableEntry {
-    struct S82 *archive;
-    void *heap;
+    struct S82* archive;
+    void* heap;
     unsigned short first_file_id;
     unsigned short end_file_id;
-    char *name;
-    char *path;
+    char* name;
+    char* path;
 } ArchiveTableEntry;
 
-enum { ARCHIVE_TABLE_COUNT = 13 };
+enum {
+    ARCHIVE_TABLE_COUNT = 13
+};
 
 typedef char ArchiveTableEntrySizeMustBe0x14[sizeof(ArchiveTableEntry) == 0x14 ? 1 : -1];
 

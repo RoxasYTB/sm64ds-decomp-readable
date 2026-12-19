@@ -12,7 +12,8 @@ struct daObjClock_c : dActor_c {
     u8 m_hand_index;
     u8 pad_125[0x3];
 
-    virtual ~daObjClock_c() {}
+    virtual ~daObjClock_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();

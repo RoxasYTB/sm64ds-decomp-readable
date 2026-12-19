@@ -30,17 +30,19 @@
 
 extern ModelFile g_number_model_file;
 
-static inline int has_actor_id(dActor_c *actor, unsigned int id) {
+static inline int has_actor_id(dActor_c* actor, unsigned int id)
+{
     return actor->actorID == id;
 }
 
-daSCoin_c *da_s_coin_c_class_init() {
+daSCoin_c* da_s_coin_c_class_init()
+{
     return new daSCoin_c();
 }
 
 extern "C" SpawnInfo<daSCoin_c> g_profile_secret_coin = {
-    da_s_coin_c_class_init, 0x0149,     0x014a,     0x00000000,
-    0x00000000,          0x00320000, 0x01f40000, 0x00050000};
+    da_s_coin_c_class_init, 0x0149, 0x014a, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000
+};
 
 s32 daSCoin_c::init_resources()
 {
@@ -69,10 +71,11 @@ s32 daSCoin_c::Behavior()
         if (group == 0 || group == S_COIN_GROUP_ANY_ORDER) {
             m_group_role = S_COIN_ROLE_LEADER;
             m_leader_unique_id = unique_id;
-            daSCoin_c *other = 0;
+            daSCoin_c* other = 0;
             for (;;) {
-                other = (daSCoin_c *)dActor_c::find_with_actor_id(ACTOR_SECRET_COIN, other);
-                if (other == 0) break;
+                other = (daSCoin_c*)dActor_c::find_with_actor_id(ACTOR_SECRET_COIN, other);
+                if (other == 0)
+                    break;
                 if (other != this) {
                     other->m_group_role = S_COIN_ROLE_FOLLOWER;
                     other->m_leader_unique_id = unique_id;
@@ -103,19 +106,21 @@ s32 daSCoin_c::cleanup_resources()
 
 void daSCoin_c::spawn_star()
 {
-    daStarBase_c *marker = 0;
+    daStarBase_c* marker = 0;
     for (;;) {
-        marker = (daStarBase_c *)dActor_c::find_with_actor_id(ACTOR_STARBASE, marker);
-        if (marker == 0) return;
+        marker = (daStarBase_c*)dActor_c::find_with_actor_id(ACTOR_STARBASE, marker);
+        if (marker == 0)
+            return;
         if (mStarID == marker->mStarID) {
-            int *base = &marker->m_pos.x;
+            int* base = &marker->m_pos.x;
             Vector3 pos;
             pos.x = base[0];
             pos.y = base[1];
             pos.z = base[2];
             pos.y += FX32_CONST(300);
-            daStar_c *star = (daStar_c *)dActor_c::spawn(
-                ACTOR_STAR, mStarID | S_COIN_STAR_NO_MARKER, pos, 0, m_area_id, -1);
+            daStar_c* star = (daStar_c*)dActor_c::spawn(
+                    ACTOR_STAR, mStarID | S_COIN_STAR_NO_MARKER, pos, 0, m_area_id, -1
+            );
             if (star != 0) {
                 star->add_star_marker();
             }
@@ -126,18 +131,19 @@ void daSCoin_c::spawn_star()
 
 void daSCoin_c::link_to_block()
 {
-    if (m_block_scan_done != 0) return;
-    for (dActor_c *other = dActor_c::Next(0); other != 0; other = dActor_c::Next(other)) {
+    if (m_block_scan_done != 0)
+        return;
+    for (dActor_c* other = dActor_c::Next(0); other != 0; other = dActor_c::Next(other)) {
         if (has_actor_id(other, ACTOR_HATENA_BLOCK) || has_actor_id(other, ACTOR_ITEM_BLOCK)) {
             if (vec3_dist(&m_pos, &other->m_pos) < FX32_CONST(200)) {
                 m_clsn_disabled = 1;
-                ((daObjHatenaBlock_c *)other)->m_held_actor = this;
+                ((daObjHatenaBlock_c*)other)->m_held_actor = this;
                 break;
             }
         } else if (has_actor_id(other, ACTOR_PUSHBLOCK)) {
             if (vec3_dist(&m_pos, &other->m_pos) < FX32_CONST(200)) {
                 m_clsn_disabled = 1;
-                ((daObjPushblock_c *)other)->m_linked_actor = this;
+                ((daObjPushblock_c*)other)->m_linked_actor = this;
                 break;
             }
         }
@@ -147,9 +153,11 @@ void daSCoin_c::link_to_block()
 
 void daSCoin_c::collect()
 {
-    daSCoin_c *leader = (daSCoin_c *)dActor_c::find_with_id(m_leader_unique_id);
-    if (!leader) return;
-    if (m_group_id != S_COIN_GROUP_ANY_ORDER && m_group_id != leader->m_collected_count) return;
+    daSCoin_c* leader = (daSCoin_c*)dActor_c::find_with_id(m_leader_unique_id);
+    if (!leader)
+        return;
+    if (m_group_id != S_COIN_GROUP_ANY_ORDER && m_group_id != leader->m_collected_count)
+        return;
     sound_play_bank2_2_d(NCS_SE_SYS_SECRETPOINT);
     leader->m_collected_count++;
     {
@@ -161,6 +169,7 @@ void daSCoin_c::collect()
         m_death_timer = S_COIN_COLLECT_DEATH_TIMER_FRAMES;
         return;
     }
-    if (m_group_role != S_COIN_ROLE_FOLLOWER) return;
+    if (m_group_role != S_COIN_ROLE_FOLLOWER)
+        return;
     mark_for_destruction();
 }

@@ -24,8 +24,7 @@ struct DScMgCurling2Stone {
     u8 pad2e[0x2];
 };
 
-typedef char
-    DScMgCurling2StoneSizeMustBe0x30[sizeof(struct DScMgCurling2Stone) == 0x30 ? 1 : -1];
+typedef char DScMgCurling2StoneSizeMustBe0x30[sizeof(struct DScMgCurling2Stone) == 0x30 ? 1 : -1];
 
 struct DScMgCurling2Piece {
     s32 x;
@@ -48,8 +47,7 @@ struct DScMgCurling2Piece {
     u8 pad23;
 };
 
-typedef char
-    DScMgCurling2PieceSizeMustBe0x24[sizeof(struct DScMgCurling2Piece) == 0x24 ? 1 : -1];
+typedef char DScMgCurling2PieceSizeMustBe0x24[sizeof(struct DScMgCurling2Piece) == 0x24 ? 1 : -1];
 
 struct DScMgCurling2Value {
     s32 x;
@@ -63,8 +61,7 @@ struct DScMgCurling2Value {
     u8 pad16[2];
 };
 
-typedef char
-    DScMgCurling2ValueSizeMustBe0x18[sizeof(struct DScMgCurling2Value) == 0x18 ? 1 : -1];
+typedef char DScMgCurling2ValueSizeMustBe0x18[sizeof(struct DScMgCurling2Value) == 0x18 ? 1 : -1];
 
 struct DScMgCurling2Mark {
     s32 x;
@@ -76,8 +73,7 @@ struct DScMgCurling2Mark {
     u8 pad0e[0x2];
 };
 
-typedef char
-    DScMgCurling2MarkSizeMustBe0x10[sizeof(struct DScMgCurling2Mark) == 0x10 ? 1 : -1];
+typedef char DScMgCurling2MarkSizeMustBe0x10[sizeof(struct DScMgCurling2Mark) == 0x10 ? 1 : -1];
 
 struct dScMgCurling2_c : dScMgBase_c {
     virtual ~dScMgCurling2_c();

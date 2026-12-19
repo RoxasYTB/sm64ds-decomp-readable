@@ -49,7 +49,7 @@ struct dScMgCup_c : dScMgSingle3DBase_c {
     s32 Render();
 
     void play_anim_sound(int anim, int frame, int cup);
-    void draw_oam_list(OamAttr *list, int x, int y, int scale, int content);
+    void draw_oam_list(OamAttr* list, int x, int y, int scale, int content);
     void update_anim(int cup);
     void setup_swap();
 

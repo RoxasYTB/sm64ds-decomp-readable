@@ -16,10 +16,11 @@ struct daPukupuku_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
 
-    puku_state_pmf *m_state;
+    puku_state_pmf* m_state;
     Vector3 m_home_pos;
 
-    virtual ~daPukupuku_c() {}
+    virtual ~daPukupuku_c()
+    { }
 
     int Behavior();
     int cleanup_resources();
@@ -31,7 +32,7 @@ struct daPukupuku_c : dEnemyBase_c {
     int init_state_pause();
     int state_swim();
     int init_state_swim();
-    int set_state(puku_state_pmf *p);
+    int set_state(puku_state_pmf* p);
     void update_model_matrix();
 
     u8 pad_380[0x4];

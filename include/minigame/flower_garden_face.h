@@ -9,8 +9,8 @@ struct FallingPetal {
     FallingPetal();
     ~FallingPetal();
 
-    void set_model(BMDFile *model);
-    void spawn(const VecFx32 *pos, const VecFx32 *vel);
+    void set_model(BMDFile* model);
+    void spawn(const VecFx32* pos, const VecFx32* vel);
     void Update();
     void Draw();
     void update_matrix();

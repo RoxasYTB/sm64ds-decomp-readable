@@ -27,7 +27,7 @@ struct daObj1UpLogo_c : dActor_c {
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void set_follow_target(dActor_c *);
+    void set_follow_target(dActor_c*);
 };
 
 typedef char DaObj1UpLogoCSizeMustBe0x150[sizeof(daObj1UpLogo_c) == 0x150 ? 1 : -1];

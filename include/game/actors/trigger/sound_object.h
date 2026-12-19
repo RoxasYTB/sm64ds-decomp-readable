@@ -10,9 +10,10 @@ struct daSoundObj_c : dActor_c {
     u16 m_counter;
     u16 m_counter_limit;
     bool m_loop;
-    u8  pad_0e1[0x3];
+    u8 pad_0e1[0x3];
 
-    virtual ~daSoundObj_c() {}
+    virtual ~daSoundObj_c()
+    { }
 
     virtual int init_resources();
     virtual int Behavior();

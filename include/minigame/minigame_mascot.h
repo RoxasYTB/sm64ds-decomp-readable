@@ -13,7 +13,7 @@ struct Mascot {
     void Update();
     void Draw();
     void update_matrix();
-    void LookAt(int *src);
+    void LookAt(int* src);
     void stop_looking();
 
     ModelFile m_model_file;

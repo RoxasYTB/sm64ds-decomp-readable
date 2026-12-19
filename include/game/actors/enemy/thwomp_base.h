@@ -13,10 +13,10 @@ struct SharedFilePtr;
 struct CLPSBlock;
 
 struct DsnBaseFileTable {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
-    CLPSBlock *clps;
-    SharedFilePtr *texAnim;
+    SharedFilePtr* model;
+    SharedFilePtr* collision;
+    CLPSBlock* clps;
+    SharedFilePtr* texAnim;
     int shadow_extent_x;
     int shadow_extent_z;
 };
@@ -24,7 +24,7 @@ struct DsnBaseFileTable {
 typedef char DsnBaseFileTableSizeMustBe0x18[sizeof(DsnBaseFileTable) == 0x18 ? 1 : -1];
 
 struct daDsnBase_c : dBgActor_c {
-    DsnBaseFileTable *m_file_table;
+    DsnBaseFileTable* m_file_table;
     dExtAnmTexPat_c m_texture_sequence;
     dExtShadowModel_c m_shadow_model;
 
@@ -36,7 +36,8 @@ struct daDsnBase_c : dBgActor_c {
     u8 m_timer;
     u8 m_land_count;
 
-    virtual ~daDsnBase_c() {}
+    virtual ~daDsnBase_c()
+    { }
 
     virtual s32 init_resources() = 0;
     virtual s32 Behavior() = 0;

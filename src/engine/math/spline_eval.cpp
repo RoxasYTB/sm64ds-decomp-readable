@@ -7,62 +7,66 @@
 
 #define TERM(p, w) ((FX_MUL(p, w) + 8) >> 4)
 
-int slope_is_steep(unsigned int sel, int normal_y) {
+int slope_is_steep(unsigned int sel, int normal_y)
+{
     int threshold;
     switch (sel) {
-    case 4:
-        threshold = 0xff0;
-        break;
-    case 5:
-        threshold = 0xfff;
-        break;
-    case 3:
-        threshold = 0xfc1;
-        break;
-    default:
-        threshold = 0xf74;
-        break;
-    case 1:
-    case 2:
-        threshold = 0xf08;
-        break;
+        case 4:
+            threshold = 0xff0;
+            break;
+        case 5:
+            threshold = 0xfff;
+            break;
+        case 3:
+            threshold = 0xfc1;
+            break;
+        default:
+            threshold = 0xf74;
+            break;
+        case 1:
+        case 2:
+            threshold = 0xf08;
+            break;
     }
     return normal_y <= threshold;
 }
 
-int slope_get_slide_loss_factor(int sel) {
+int slope_get_slide_loss_factor(int sel)
+{
     switch (sel) {
-    case 4:
-    case 5:
-        return 0xfae;
-    case 3:
-        return 0xf5c;
-    default:
-    case 0:
-        return 0xeb8;
-    case 1:
-    case 2:
-        return 0xeb8;
+        case 4:
+        case 5:
+            return 0xfae;
+        case 3:
+            return 0xf5c;
+        default:
+        case 0:
+            return 0xeb8;
+        case 1:
+        case 2:
+            return 0xeb8;
     }
 }
 
-int slope_get_slide_accel(int sel) {
+int slope_get_slide_accel(int sel)
+{
     switch (sel) {
-    case 4:
-    case 5:
-        return FX32_CONST(10);
-    case 3:
-        return FX32_CONST(8);
-    case 0:
-    default:
-        return FX32_CONST(7);
-    case 1:
-    case 2:
-        return FX32_CONST(5);
+        case 4:
+        case 5:
+            return FX32_CONST(10);
+        case 3:
+            return FX32_CONST(8);
+        case 0:
+        default:
+            return FX32_CONST(7);
+        case 1:
+        case 2:
+            return FX32_CONST(5);
     }
 }
 
-void evaluate_cubic_spline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2, Vector3 *p3) {
+void evaluate_cubic_spline(Vector3* out, s32 t, Vector3* p0, Vector3* p1, Vector3* p2, Vector3* p3)
+{
     s32 half_t3, rest;
     s32 t16, u, u16;
     s32 t_sq, t_cube, u_sq, u_cube;

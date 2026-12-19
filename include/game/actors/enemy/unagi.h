@@ -17,7 +17,7 @@ struct daMoray_c : dEnemyBase_c {
     dCcAcPos_c md_cc_ac_pos_c1;
     dCcAcPos_c md_cc_ac_pos_c2;
     dBgCh_Actr m_with_mesh_clsn;
-    const State *m_state;
+    const State* m_state;
     dExtBlendAnmModel_c m_blend_anm_model;
 
     Matrix4x3 m_star_mtx;
@@ -29,14 +29,14 @@ struct daMoray_c : dEnemyBase_c {
     s32 m_variant;
     s32 m_path_node_count;
     s32 m_path_node_index;
-    u8  m_star_param;
-    u8  pad_415[0x1];
+    u8 m_star_param;
+    u8 pad_415[0x1];
     s16 m_star_spin_angle;
     s16 m_segment_angle[8];
     s16 m_init_angle_x;
     s16 m_init_angle_y;
     s16 m_init_angle_z;
-    u8  pad_42e[0xe];
+    u8 pad_42e[0xe];
     Vector3 m_star_pos;
     Vector3 m_segment_pos[7];
     s32 m_star_unique_id;
@@ -61,7 +61,7 @@ struct daMoray_c : dEnemyBase_c {
     int state_swim_out_init();
     int state_den_wait_main();
     int state_den_wait_init();
-    int set_state(State *state);
+    int set_state(State* state);
     void update_pose();
 };
 

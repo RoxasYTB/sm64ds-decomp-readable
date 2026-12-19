@@ -24,9 +24,9 @@ struct daTgz_c : dActor_c {
 
     Matrix4x3 m_shadow_matrix;
 
-    State *m_state_desc;
+    State* m_state_desc;
 
-    daPly_c *m_chase_player;
+    daPly_c* m_chase_player;
 
     s32 m_state;
     s32 m_water_y;
@@ -41,9 +41,9 @@ struct daTgz_c : dActor_c {
 
     virtual ~daTgz_c();
 
-    virtual int   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual int   on_aimed_at_with_egg();
+    virtual int on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual int on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -65,7 +65,7 @@ struct daTgz_c : dActor_c {
     int st_spin_init();
     int get_height_above_water();
     int is_underwater();
-    void update_ground_collision(dBgCh_Actr *clsn);
+    void update_ground_collision(dBgCh_Actr* clsn);
     void handle_player_collision();
     void handle_player_collision_spinning();
     void update_tumble_matrix();

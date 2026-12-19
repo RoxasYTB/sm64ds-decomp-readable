@@ -39,7 +39,7 @@
 
 #define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
 
-dScMgJump_c *d_sc_mg_jump_c_class_init();
+dScMgJump_c* d_sc_mg_jump_c_class_init();
 
 BaseSpawnInfo<dScMgJump_c> g_profile_mg_jump = {
     d_sc_mg_jump_c_class_init,
@@ -73,38 +73,40 @@ typedef char MaterialStateSizeMustBe0x30[sizeof(MaterialState) == 0x30 ? 1 : -1]
 
 extern ModelFile g_jump_back02_model_file;
 extern ModelFile g_jump_back01_model_file;
-extern SharedFilePtr *s_jump_back_file;
+extern SharedFilePtr* s_jump_back_file;
 
 extern "C" {
 void mg_commit_records(void);
-void mg_draw_score_tally(void *a, int b, int c, int d);
+void mg_draw_score_tally(void* a, int b, int c, int d);
 int get_game_language(void);
 struct OamAttr;
 struct Matrix2x2;
-void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
+void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
+void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
 void free_gfx_slots_by_id(int arg);
-void *load_file(int handle);
-void decompress_lz16(void *src, void *dst);
+void* load_file(int handle);
+void decompress_lz16(void* src, void* dst);
 
-int jump3_d_init_pool(void *base, int count);
+int jump3_d_init_pool(void* base, int count);
 
 int s_jump_last_pick = -1;
-VecFx32 s_jump_render_scale = {0x2800, 0x2800, 0x1000};
+VecFx32 s_jump_render_scale = { 0x2800, 0x2800, 0x1000 };
 extern u8 g_main_screen_layers;
 extern int s_jump3_d_mario_count;
 extern int s_heyho_unsettled_count;
 extern int s_jump3_d_risen_out_count;
 
-int s_jump_ncg_by_language[5] = {208, 210, 205, 206, 207};
-extern OamAttr *s_mg_text_sprites_english[];
-extern OamAttr *s_mg_text_sprites_spanish[];
-extern OamAttr *s_mg_text_sprites_french[];
-extern OamAttr *s_mg_text_sprites_german[];
-extern OamAttr *s_mg_text_sprites_italian[];
-OamAttr **s_jump_text_sprites_by_language[] = {s_mg_text_sprites_english, s_mg_text_sprites_spanish,
-                                          s_mg_text_sprites_french, s_mg_text_sprites_german,
-                                          s_mg_text_sprites_italian};
+int s_jump_ncg_by_language[5] = { 208, 210, 205, 206, 207 };
+extern OamAttr* s_mg_text_sprites_english[];
+extern OamAttr* s_mg_text_sprites_spanish[];
+extern OamAttr* s_mg_text_sprites_french[];
+extern OamAttr* s_mg_text_sprites_german[];
+extern OamAttr* s_mg_text_sprites_italian[];
+OamAttr** s_jump_text_sprites_by_language[] = { s_mg_text_sprites_english,
+                                                s_mg_text_sprites_spanish,
+                                                s_mg_text_sprites_french,
+                                                s_mg_text_sprites_german,
+                                                s_mg_text_sprites_italian };
 }
 void heyho_react_all(void);
 void heyho_separate_all(void);
@@ -114,10 +116,11 @@ void jump3_d_stop_gravity(void);
 void jump3_d_start_round_layout(void);
 int jump3_d_all_idle(void);
 int heyho_all_idle(void);
-int heyho_init_pool(Heyho *ptr, int n);
+int heyho_init_pool(Heyho* ptr, int n);
 void jump3_d_enable_input(void);
 
-dScMgJump_c *d_sc_mg_jump_c_class_init(void) {
+dScMgJump_c* d_sc_mg_jump_c_class_init(void)
+{
     return new dScMgJump_c;
 }
 
@@ -127,10 +130,12 @@ void dScMgJump_c::start_round(int arg)
 
     if (arg == MG_STATE_ROUND_CLEAR) {
         m_level = m_level + 1;
-        if (m_level > FX32_CONST(2.4409179688)) m_level = FX32_CONST(2.4409179688);
+        if (m_level > FX32_CONST(2.4409179688))
+            m_level = FX32_CONST(2.4409179688);
     } else if (arg == MG_STATE_GAME_OVER) {
         m_level = 0;
-        if (m_level > FX32_CONST(2.4409179688)) m_level = FX32_CONST(2.4409179688);
+        if (m_level > FX32_CONST(2.4409179688))
+            m_level = FX32_CONST(2.4409179688);
         if (g_mg_scene != 0)
             g_mg_scene->m_hud_score = 0;
         mg_submit_score(m_hud_score);
@@ -165,7 +170,7 @@ void dScMgJump_c::start_round(int arg)
     else
         s_heyho_count = JUMP_MAX_HEYHOS;
 
-    heyho_spawn_all((void *)m_level, idx);
+    heyho_spawn_all((void*)m_level, idx);
     begin_intro();
 }
 
@@ -194,7 +199,7 @@ s32 dScMgJump_c::init_resources()
     s32 idx;
     void *buf1, *buf2;
     s32 fov;
-    void *model_file;
+    void* model_file;
     int r;
 
     idx = get_game_language();
@@ -240,7 +245,7 @@ s32 dScMgJump_c::init_resources()
         s_jump_back_file = &g_jump_back01_model_file;
     }
     model_file = dExtSimpleModel_c::load_file(*s_jump_back_file);
-    r = m_model.set_file((BMDFile *)model_file, 1, -1);
+    r = m_model.set_file((BMDFile*)model_file, 1, -1);
     if (r == 0) {
         matrix4_x3_from_translation(&g_scratch_mtx, 0, 0, 0);
         m_model.mat4x3 = g_scratch_mtx;
@@ -307,7 +312,8 @@ void dScMgJump_c::begin_end()
     m_state = &dScMgJump_c::state_end;
 }
 
-void dScMgJump_c::state_end() {
+void dScMgJump_c::state_end()
+{
     m_accum += m_accum_step >> 12;
     if (m_accum > FX32_CONST(1.0)) {
         m_accum -= FX32_CONST(1.0);
@@ -344,36 +350,36 @@ void dScMgJump_c::begin_final()
     m_state = &dScMgJump_c::state_final;
 }
 
-static inline int all_marios_risen_out() {
+static inline int all_marios_risen_out()
+{
     return s_jump3_d_risen_out_count == s_jump3_d_mario_count;
 }
 
 void dScMgJump_c::state_final()
 {
-  m_accum += m_accum_step >> 12;
-  m_accum_step += DEG(8.4375) ;
-  jump3_d_update_all();
-  if (!all_marios_risen_out())
-      return;
-  dScMgBase_c *shared = g_mg_scene;
-  if(shared != 0){
-    if(shared->m_hud_score < MG_COUNTER_MAX){
-      shared->m_hud_score += 1;
+    m_accum += m_accum_step >> 12;
+    m_accum_step += DEG(8.4375);
+    jump3_d_update_all();
+    if (!all_marios_risen_out())
+        return;
+    dScMgBase_c* shared = g_mg_scene;
+    if (shared != 0) {
+        if (shared->m_hud_score < MG_COUNTER_MAX) {
+            shared->m_hud_score += 1;
+        }
+        if (shared->m_hud_score > shared->m_best_hud_score) {
+            shared->m_best_hud_score = shared->m_hud_score;
+        }
     }
-    if(shared->m_hud_score > shared->m_best_hud_score){
-      shared->m_best_hud_score = shared->m_hud_score;
-    }
-  }
-  mg_submit_score(m_hud_score);
-  mg_set_shared_state(MG_STATE_ROUND_CLEAR);
-  m_prompt_enabled = 0;
-  m_state_timer = 0;
-  m_state = &dScMgJump_c::State_Idle;
+    mg_submit_score(m_hud_score);
+    mg_set_shared_state(MG_STATE_ROUND_CLEAR);
+    m_prompt_enabled = 0;
+    m_state_timer = 0;
+    m_state = &dScMgJump_c::State_Idle;
 }
 
 void dScMgJump_c::State_Idle()
-{
-}
+{ }
 
 s32 dScMgJump_c::Behavior()
 {
@@ -427,11 +433,11 @@ s32 dScMgJump_c::Render()
 
     {
         VecFx32 t = s_jump_render_scale;
-        ModelComponents *obj;
-        MaterialState *mat;
+        ModelComponents* obj;
+        MaterialState* mat;
 
         obj = &m_model.data;
-        mat = (MaterialState *)obj->materials;
+        mat = (MaterialState*)obj->materials;
         obj->set_material_tex_coord_gen(1, 0);
         mat->tex_trans_t = m_accum;
 

@@ -7,25 +7,25 @@ struct DMgSoundSpriteC {
     s32 x;
     s32 y;
     u16 timer;
-    u8  pad_0a[2];
-    u8  active;
-    u8  visible;
-    u8  frame;
-    u8  pad_0f;
+    u8 pad_0a[2];
+    u8 active;
+    u8 visible;
+    u8 frame;
+    u8 pad_0f;
 };
 
 struct DMgSoundNoteC {
     s32 x;
     s32 y;
     u16 timer;
-    u8  pad_0a[2];
-    u8  state;
-    u8  alive;
-    u8  shown;
-    u8  frame;
-    u8  note;
-    u8  checked;
-    u8  pad_12[2];
+    u8 pad_0a[2];
+    u8 state;
+    u8 alive;
+    u8 shown;
+    u8 frame;
+    u8 note;
+    u8 checked;
+    u8 pad_12[2];
 };
 
 struct DMgSoundPopC {
@@ -37,14 +37,14 @@ struct DMgSoundPopC {
     s32 scale;
     u16 timer;
     u16 pad_1a;
-    u8  active;
-    u8  visible;
-    u8  sprite;
-    u8  unused_flag;
-    u8  state;
-    u8  phase;
-    u8  kind;
-    u8  dir;
+    u8 active;
+    u8 visible;
+    u8 sprite;
+    u8 unused_flag;
+    u8 state;
+    u8 phase;
+    u8 kind;
+    u8 dir;
 };
 
 typedef char DMgSoundSpriteCSizeMustBe0x10[sizeof(DMgSoundSpriteC) == 0x10 ? 1 : -1];
@@ -52,14 +52,15 @@ typedef char DMgSoundNoteCSizeMustBe0x14[sizeof(DMgSoundNoteC) == 0x14 ? 1 : -1]
 typedef char DMgSoundPopCSizeMustBe0x24[sizeof(DMgSoundPopC) == 0x24 ? 1 : -1];
 
 struct dScMgSound_c : dScMgSingle3DBase_c {
-    virtual ~dScMgSound_c() {}
+    virtual ~dScMgSound_c()
+    { }
 
     dScMgSound_c();
     virtual void start_round(int arg);
     virtual void on_new_record();
 
     Presenter m_table;
-    u8  pad_50e4[4];
+    u8 pad_50e4[4];
     DMgSoundNoteC m_notes[10];
     static const int POP_NUM = 30;
     DMgSoundPopC m_pops[POP_NUM];
@@ -71,15 +72,15 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     u16 m_queue_timer;
     u16 m_result_timer;
     u16 m_intro_timer;
-    u8  m_pair_uses[5];
-    u8  m_pair_notes[5];               
+    u8 m_pair_uses[5];
+    u8 m_pair_notes[5];
 
-    u8  m_touch_count;
-    u8  m_queue_len;
-    u8  m_tries;
-    u8  m_pattern;
-    u8  m_prev_pattern;
-    u8  pad_5629[3];
+    u8 m_touch_count;
+    u8 m_queue_len;
+    u8 m_tries;
+    u8 m_pattern;
+    u8 m_prev_pattern;
+    u8 pad_5629[3];
 
     s32 init_resources();
     s32 Behavior();

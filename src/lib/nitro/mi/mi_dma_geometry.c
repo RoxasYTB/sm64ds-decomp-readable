@@ -19,12 +19,13 @@ typedef struct MIiGXDmaParams {
     u32 src;
     u32 length;
     MIDmaCallback callback;
-    void *arg;
+    void* arg;
     u32 fifoCond;
     OSIrqFunction fifoFunc;
 } MIiGXDmaParams;
 
-static inline void MIi_CallCallback(MIDmaCallback callback, void *arg) {
+static inline void MIi_CallCallback(MIDmaCallback callback, void* arg)
+{
     if (callback)
         callback(arg);
 }
@@ -32,10 +33,10 @@ static inline void MIi_CallCallback(MIDmaCallback callback, void *arg) {
 MIiGXDmaParams MIi_GXDmaParams;
 
 void MIi_FIFOCallback(void);
-void MIi_DMACallback(void *arg);
+void MIi_DMACallback(void* arg);
 
-void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaCallback callback,
-                           void *arg) {
+void MI_SendGXCommandAsync(u32 dmaNo, const void* src, u32 commandLength, MIDmaCallback callback, void* arg)
+{
     if (!commandLength) {
         MIi_CallCallback(callback, arg);
         return;
@@ -61,7 +62,8 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaC
         MIi_GXDmaParams.fifoCond = (REG_GXSTAT & GXSTAT_FIFO_COND_MASK) >> GXSTAT_FIFO_COND_SHIFT;
         MIi_GXDmaParams.fifoFunc = OS_GetIrqFunction(OS_IE_GXFIFO);
 
-        REG_GXSTAT = (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK) | (GX_FIFOINTR_COND_UNDERHALF << GXSTAT_FIFO_COND_SHIFT);
+        REG_GXSTAT = (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK)
+                | (GX_FIFOINTR_COND_UNDERHALF << GXSTAT_FIFO_COND_SHIFT);
         OS_SetIrqFunction(OS_IE_GXFIFO, MIi_FIFOCallback);
         OS_EnableIrqMask(OS_IE_GXFIFO);
 
@@ -71,12 +73,12 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaC
     }
 }
 
-void MIi_FIFOCallback(void) {
+void MIi_FIFOCallback(void)
+{
     if (!MIi_GXDmaParams.length)
         return;
 
-    u32 length = (MIi_GXDmaParams.length >= MIi_GX_LENGTH_ONCE) ? MIi_GX_LENGTH_ONCE
-                                                                : MIi_GXDmaParams.length;
+    u32 length = (MIi_GXDmaParams.length >= MIi_GX_LENGTH_ONCE) ? MIi_GX_LENGTH_ONCE : MIi_GXDmaParams.length;
     u32 src = MIi_GXDmaParams.src;
 
     MIi_GXDmaParams.length -= length;
@@ -92,7 +94,8 @@ void MIi_FIFOCallback(void) {
     }
 }
 
-void MIi_DMACallback(void *arg) {
+void MIi_DMACallback(void* arg)
+{
     OS_DisableIrqMask(OS_IE_GXFIFO);
 
     REG_GXSTAT = (MIi_GXDmaParams.fifoCond << 30) | (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK);

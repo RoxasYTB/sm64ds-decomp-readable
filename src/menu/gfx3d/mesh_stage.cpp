@@ -48,28 +48,30 @@
 #define MESH_LIGHT_FADE_FRAMES   30
 
 typedef struct Ov007MeshScene {
-    Ov007Mesh *mesh;
-    Ov007MeshMaterial *materials[MESH_NUM_MATERIALS];
-    Ov007MeshWave *wave;
-    Ov007Swing *swings[MESH_NUM_SWINGS];
+    Ov007Mesh* mesh;
+    Ov007MeshMaterial* materials[MESH_NUM_MATERIALS];
+    Ov007MeshWave* wave;
+    Ov007Swing* swings[MESH_NUM_SWINGS];
 } Ov007MeshScene;
 
 typedef char Ov007MeshSceneSizeMustBe0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
-Ov007MeshScene *s_mesh_scene;
+Ov007MeshScene* s_mesh_scene;
 
-int Ov007Mesh::pick_vertex(Ov007Camera *camera, int x, int y, int max_dist) {
+int Ov007Mesh::pick_vertex(Ov007Camera* camera, int x, int y, int max_dist)
+{
     VecFx32 local;
     camera_unproject(camera, x << 0xc, y << 0xc, -camera->distance, &local);
     {
-        Ov007Grid *grid = this->grid;
+        Ov007Grid* grid = this->grid;
         return math_find_nearest_point(this->verts, grid->columns * grid->rows, &local, max_dist, 0);
     }
 }
 
-void mesh_scene_bind_swing(Ov007Camera *camera, int idx) {
-    Ov007Sprite *e = g_menu_work->item_views[idx + MESH_FIRST_SWING_VIEW]->sprite;
-    Ov007Swing *swing = s_mesh_scene->swings[idx];
+void mesh_scene_bind_swing(Ov007Camera* camera, int idx)
+{
+    Ov007Sprite* e = g_menu_work->item_views[idx + MESH_FIRST_SWING_VIEW]->sprite;
+    Ov007Swing* swing = s_mesh_scene->swings[idx];
 
     Ov007Sprite buf = *e;
     buf.depth = -camera->distance;
@@ -79,16 +81,17 @@ void mesh_scene_bind_swing(Ov007Camera *camera, int idx) {
     swing->bind_to_mesh(s_mesh_scene->mesh);
 }
 
-void mesh_scene_create(void) {
+void mesh_scene_create(void)
+{
     int i;
-    Ov007MeshMaterial *w;
-    u8 *bp;
-    Ov007MeshMaterial *ret;
+    Ov007MeshMaterial* w;
+    u8* bp;
+    Ov007MeshMaterial* ret;
 
     if (s_mesh_scene != 0)
         return;
 
-    s_mesh_scene = (Ov007MeshScene *)menu_mem_alloc(0, sizeof(Ov007MeshScene));
+    s_mesh_scene = (Ov007MeshScene*)menu_mem_alloc(0, sizeof(Ov007MeshScene));
     s_mesh_scene->mesh = mesh_create(MESH_COLUMNS, MESH_ROWS, MESH_WIDTH, &g_mesh_template);
 
     w = g_mesh_material_templates;
@@ -97,7 +100,7 @@ void mesh_scene_create(void) {
         ret = mesh_material_create(w);
         w++;
         s_mesh_scene->materials[i] = ret;
-        s_mesh_scene->materials[i]->texture = (struct Ov007Texture *)g_menu_work->textures[*bp];
+        s_mesh_scene->materials[i]->texture = (struct Ov007Texture*)g_menu_work->textures[*bp];
         bp++;
     }
 
@@ -117,9 +120,10 @@ void mesh_scene_create(void) {
     }
 }
 
-void mesh_scene_destroy(void) {
+void mesh_scene_destroy(void)
+{
     int i;
-    Ov007MeshScene *g;
+    Ov007MeshScene* g;
 
     g = s_mesh_scene;
     if (g == 0) {
@@ -127,7 +131,7 @@ void mesh_scene_destroy(void) {
     }
 
     {
-        Ov007Mesh *mesh = g->mesh;
+        Ov007Mesh* mesh = g->mesh;
         if (mesh != 0) {
             mesh_destroy(mesh);
             s_mesh_scene->mesh = 0;
@@ -135,7 +139,7 @@ void mesh_scene_destroy(void) {
     }
 
     {
-        Ov007MeshWave *wave = s_mesh_scene->wave;
+        Ov007MeshWave* wave = s_mesh_scene->wave;
         if (wave != 0) {
             wave->destroy();
             s_mesh_scene->wave = 0;
@@ -164,11 +168,12 @@ void mesh_scene_destroy(void) {
     s_mesh_scene = 0;
 }
 
-void mesh_scene_update(void) {
+void mesh_scene_update(void)
+{
     s16 palette;
     int diffuse_target;
     int ambient_target;
-    Ov007Mesh *mesh;
+    Ov007Mesh* mesh;
 
     mesh = s_mesh_scene->mesh;
 
@@ -189,15 +194,15 @@ void mesh_scene_update(void) {
         }
         mesh_scene_poke(g_menu_work->touch->cur.x, g_menu_work->touch->cur.y, strength);
     } else {
-        Ov007MenuState *cursor = cursor_get_state();
+        Ov007MenuState* cursor = cursor_get_state();
         int state;
         if (cursor->state_ticks == 0) {
             state = cursor->current_state;
             if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
                 state = cursor->previous_state;
                 if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
-                    Ov007ItemView *view = g_menu_work->item_views[state];
-                    Ov007Item *item = view->item;
+                    Ov007ItemView* view = g_menu_work->item_views[state];
+                    Ov007Item* item = view->item;
                     mesh_scene_poke(item->posX >> 0xc, item->posY >> 0xc, MESH_POKE_CURSOR);
                 }
             }
@@ -208,14 +213,13 @@ void mesh_scene_update(void) {
     mesh_step_springs(mesh, MESH_SPRING_SHIFT);
 
     for (int i = 0; i < MESH_NUM_SWINGS; i++) {
-        Ov007Swing *swing = s_mesh_scene->swings[i];
-        Ov007ItemView *view = g_menu_work->item_views[i + MESH_FIRST_SWING_VIEW];
+        Ov007Swing* swing = s_mesh_scene->swings[i];
+        Ov007ItemView* view = g_menu_work->item_views[i + MESH_FIRST_SWING_VIEW];
         if (view->item->state->state_work == MESH_ITEM_SLID_IN)
             mesh_scene_bind_swing(g_menu_work->cameras[0], i);
         if (view->item->visible != 0) {
             swing->step_swing(MESH_SPRING_SHIFT);
-            swing->get_sprite_offset(&view->sprite->pos_offset, &view->sprite->rot_x,
-                                       &view->sprite->rot_y);
+            swing->get_sprite_offset(&view->sprite->pos_offset, &view->sprite->rot_x, &view->sprite->rot_y);
             view->sprite->pos_offset.x = FX_MUL(view->sprite->pos_offset.x, MESH_SWING_OFFSET_SCALE);
             view->sprite->pos_offset.y = FX_MUL(view->sprite->pos_offset.y, MESH_SWING_OFFSET_SCALE);
         }
@@ -223,50 +227,50 @@ void mesh_scene_update(void) {
 
     int fade_frames;
     switch (g_menu_work->states[STATES_STEP]->current_state) {
-    case FILE_ACTION_BUTTONS:
-    case FILE_SLOTS:
-    case FILE_LEAVE:
-    case FILE_CHOICE_READY:
-        palette = MESH_PALETTE_BLUE;
-        fade_frames = MESH_FADE_QUICK_FRAMES;
-        diffuse_target = GX_RGB(31, 31, 31);
-        ambient_target = GX_RGB(0, 0, 18);
-        break;
-    case FILE_RECORDS_WAIT:
-    case FILE_RECORDS_PICK:
-    case FILE_RECORDS_SHOW:
-    case FILE_RECORDS_SWITCH:
-    case FILE_RECORDS_HIDE:
-        palette = MESH_PALETTE_ORANGE;
-        fade_frames = MESH_FADE_SLOW_FRAMES;
-        diffuse_target = GX_RGB(28, 26, 21);
-        ambient_target = GX_RGB(24, 11, 0);
-        break;
-    case FILE_COPY_PICK:
-    case FILE_COPY_RUN:
-        palette = MESH_PALETTE_LILAC;
-        fade_frames = MESH_FADE_SLOW_FRAMES;
-        diffuse_target = GX_RGB(26, 24, 24);
-        ambient_target = GX_RGB(31, 29, 31);
-        break;
-    case FILE_ERASE_PICK:
-    case FILE_ERASE_RUN:
-        fade_frames = MESH_FADE_SLOW_FRAMES;
-        diffuse_target = GX_RGB(31, 31, 31);
-        ambient_target = GX_RGB(0, 15, 18);
-        palette = MESH_PALETTE_TEAL;
-        break;
-    default:
-        break;
+        case FILE_ACTION_BUTTONS:
+        case FILE_SLOTS:
+        case FILE_LEAVE:
+        case FILE_CHOICE_READY:
+            palette = MESH_PALETTE_BLUE;
+            fade_frames = MESH_FADE_QUICK_FRAMES;
+            diffuse_target = GX_RGB(31, 31, 31);
+            ambient_target = GX_RGB(0, 0, 18);
+            break;
+        case FILE_RECORDS_WAIT:
+        case FILE_RECORDS_PICK:
+        case FILE_RECORDS_SHOW:
+        case FILE_RECORDS_SWITCH:
+        case FILE_RECORDS_HIDE:
+            palette = MESH_PALETTE_ORANGE;
+            fade_frames = MESH_FADE_SLOW_FRAMES;
+            diffuse_target = GX_RGB(28, 26, 21);
+            ambient_target = GX_RGB(24, 11, 0);
+            break;
+        case FILE_COPY_PICK:
+        case FILE_COPY_RUN:
+            palette = MESH_PALETTE_LILAC;
+            fade_frames = MESH_FADE_SLOW_FRAMES;
+            diffuse_target = GX_RGB(26, 24, 24);
+            ambient_target = GX_RGB(31, 29, 31);
+            break;
+        case FILE_ERASE_PICK:
+        case FILE_ERASE_RUN:
+            fade_frames = MESH_FADE_SLOW_FRAMES;
+            diffuse_target = GX_RGB(31, 31, 31);
+            ambient_target = GX_RGB(0, 15, 18);
+            palette = MESH_PALETTE_TEAL;
+            break;
+        default:
+            break;
     }
 
     menu_fade_toon_palette(palette, fade_frames);
 
     {
-        Ov007MeshMaterial *mat = s_mesh_scene->materials[1];
+        Ov007MeshMaterial* mat = s_mesh_scene->materials[1];
         int ticks = g_menu_work->palette_state->state_ticks;
-        u16 *diffuse = &mat->diffuse;
-        u16 *ambient = &mat->ambient;
+        u16* diffuse = &mat->diffuse;
+        u16* ambient = &mat->ambient;
         int ratio = progress_ratio(ticks, fade_frames);
         *diffuse = color_blend(ratio, *diffuse, diffuse_target);
         *ambient = color_blend(ratio, *ambient, ambient_target);
@@ -274,7 +278,7 @@ void mesh_scene_update(void) {
 
     {
         int ratio;
-        Ov007MenuState *file_state = g_menu_work->states[STATES_BUTTONS];
+        Ov007MenuState* file_state = g_menu_work->states[STATES_BUTTONS];
         int color = GX_RGB(31, 31, 31);
         ratio = FX32_CONST(1.0);
         int state = file_state->current_state;
@@ -284,12 +288,12 @@ void mesh_scene_update(void) {
         } else if (state == BUTTONS_RECORDS_PICK) {
             ratio = progress_ratio(file_state->state_ticks, MESH_LIGHT_FADE_FRAMES);
         }
-        g_menu_work->lights[0]->color =
-            color_blend(ratio, g_menu_work->lights[0]->color, color);
+        g_menu_work->lights[0]->color = color_blend(ratio, g_menu_work->lights[0]->color, color);
     }
 }
 
-void mesh_scene_draw(void) {
+void mesh_scene_draw(void)
+{
     VecFx32 v = g_mesh_draw_origin;
     v.z += FX32_CONST(0.125);
     mesh_draw(s_mesh_scene->mesh, s_mesh_scene->materials[0], &v, MESH_DRAW_SCALE_Z, 1);
@@ -298,9 +302,10 @@ void mesh_scene_draw(void) {
     mesh_draw(s_mesh_scene->mesh, s_mesh_scene->materials[1], &v, MESH_DRAW_SCALE_Z, 1);
 }
 
-void mesh_scene_poke(int x, int y, int strength) {
-    Ov007Mesh *mesh = s_mesh_scene->mesh;
-    Ov007Camera *camera = g_menu_work->cameras[0];
+void mesh_scene_poke(int x, int y, int strength)
+{
+    Ov007Mesh* mesh = s_mesh_scene->mesh;
+    Ov007Camera* camera = g_menu_work->cameras[0];
     int res = mesh->pick_vertex(camera, x, y, -1);
     if (res == -1)
         return;

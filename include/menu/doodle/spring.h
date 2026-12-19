@@ -5,7 +5,7 @@
 #include "nitro/fx/fx_types.h"
 
 typedef struct Ov007Follower {
-    VecFx32 *target;
+    VecFx32* target;
     VecFx32 velocity;
     VecFx32 force;
 
@@ -15,16 +15,16 @@ typedef struct Ov007Follower {
 } Ov007Follower;
 
 typedef struct Ov007Link {
-    Ov007Follower *from;
-    Ov007Follower *to;
+    Ov007Follower* from;
+    Ov007Follower* to;
     int length;
     VecFx32 dir;
 } Ov007Link;
 
 typedef struct Ov007PointList {
-    Ov007Follower **items;
+    Ov007Follower** items;
     int count;
-    Ov007Link **links;
+    Ov007Link** links;
     int flags;
     int spring_mode;
 } Ov007PointList;
@@ -32,8 +32,8 @@ typedef struct Ov007PointList {
 typedef struct Ov007Grid {
     int columns;
     int rows;
-    Ov007PointList **row_lists;
-    Ov007PointList **column_lists;
+    Ov007PointList** row_lists;
+    Ov007PointList** column_lists;
 } Ov007Grid;
 
 typedef char Ov007FollowerSizeMustBe0x24[sizeof(Ov007Follower) == 0x24 ? 1 : -1];

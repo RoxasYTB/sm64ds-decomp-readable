@@ -23,27 +23,22 @@ extern ModelFile g_fl_london_model_file;
 extern ClsnFile g_fl_london_collision_file;
 extern CLPSBlock s_fl_london_clps_block;
 
-daObjFl_London_c *da_obj_fl_london_c_class_init() {
+daObjFl_London_c* da_obj_fl_london_c_class_init()
+{
     return new daObjFl_London_c();
 }
 
 extern "C" SpawnInfo<daObjFl_London_c> g_profile_fl_london = {
-    da_obj_fl_london_c_class_init,
-    0x0049,
-    0x0119,
-    0x00000002,
-    0x00100000,
-    0x00300000,
-    0x02000000,
-    0x00000000,
+    da_obj_fl_london_c_class_init, 0x0049, 0x0119, 0x00000002, 0x00100000, 0x00300000, 0x02000000, 0x00000000,
 };
 
-s32 daObjFl_London_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_fl_london_model_file);
+s32 daObjFl_London_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(g_fl_london_model_file);
     m_model.set_file(f, 1, -1);
     update_model_matrix();
     update_clsn_pos_and_rot();
-    KCLFile *k = dBgW_Kc::load_file(g_fl_london_collision_file);
+    KCLFile* k = dBgW_Kc::load_file(g_fl_london_collision_file);
     m_mesh_collider.set_file(k, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_fl_london_clps_block);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_flag = 0;
@@ -51,7 +46,8 @@ s32 daObjFl_London_c::init_resources() {
     return 1;
 }
 
-s32 daObjFl_London_c::Behavior() {
+s32 daObjFl_London_c::Behavior()
+{
     if (dec_if_above0_byte(&m_cooldown) == 0) {
         if (m_flag == 0) {
             m_prev_angle.z -= DEG(1.40625);
@@ -83,12 +79,14 @@ s32 daObjFl_London_c::Behavior() {
     return 1;
 }
 
-s32 daObjFl_London_c::Render() {
+s32 daObjFl_London_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjFl_London_c::cleanup_resources() {
+s32 daObjFl_London_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -97,7 +95,8 @@ s32 daObjFl_London_c::cleanup_resources() {
     return 1;
 }
 
-void daObjFl_London_c::update_model_matrix() {
+void daObjFl_London_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;

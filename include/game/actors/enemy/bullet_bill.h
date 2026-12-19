@@ -17,9 +17,10 @@ struct daKlr_c : dEnemyBase_c {
     s32 m_state;
     u32 m_smoke_trail_id;
 
-    dActor_c *m_launcher;
+    dActor_c* m_launcher;
 
-    virtual ~daKlr_c() {}
+    virtual ~daKlr_c()
+    { }
 
     virtual int on_aimed_at_with_egg();
 

@@ -4,17 +4,17 @@
 #define HMAC_IPAD_BYTE 0x36
 #define HMAC_OPAD_BYTE 0x5c
 
-extern int SHA1Reset(SHA1Context *context);
-extern int SHA1Input(SHA1Context *context, const u8 *p, int count);
-extern int SHA1Result(SHA1Context *context, unsigned char *out);
+extern int SHA1Reset(SHA1Context* context);
+extern int SHA1Input(SHA1Context* context, const u8* p, int count);
+extern int SHA1Result(SHA1Context* context, unsigned char* out);
 
-void DGT_Hash2CalcHmac(unsigned char *out, unsigned char *msg, int msglen, unsigned char *key,
-                       int keylen) {
+void DGT_Hash2CalcHmac(unsigned char* out, unsigned char* msg, int msglen, unsigned char* key, int keylen)
+{
     unsigned char ipad[SHA1_BLOCK_SIZE];
     unsigned char opad[SHA1_BLOCK_SIZE];
     unsigned char digest[SHA1_HASH_SIZE];
     SHA1Context ctx;
-    unsigned char *dg = digest;
+    unsigned char* dg = digest;
     int i;
 
     if (out == 0)

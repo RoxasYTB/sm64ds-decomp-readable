@@ -1,4 +1,6 @@
-enum DScBootCAssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
+enum DScBootCAssetId {
+    ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d
+};
 
 #include "boot/boot_scene.h"
 #include "game/actor/profile_ids.h"
@@ -54,7 +56,7 @@ enum BootFileId {
 };
 
 extern "C" {
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 
 extern u8 s_boot_job_done;
 extern PadData g_pad_data[];
@@ -63,10 +65,10 @@ extern u8 g_sub_screen_layers;
 extern u8 g_main_screen_layers;
 extern dFdColor_c g_scene_color_fader;
 
-u32 load_compressed_file_at(int fileID, void *target);
-void *load_file(int handle);
+u32 load_compressed_file_at(int fileID, void* target);
+void* load_file(int handle);
 
-void decompress_lz16(const void *src, void *dst);
+void decompress_lz16(const void* src, void* dst);
 }
 
 enum BootMenuState {
@@ -80,7 +82,8 @@ enum BootMenuState {
     STATE_POST_ERASE_WAIT = 7
 };
 
-s32 dScBoot_c::init_resources() {
+s32 dScBoot_c::init_resources()
+{
     GX::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_B);
@@ -98,8 +101,13 @@ s32 dScBoot_c::init_resources() {
 
     GXS_DispOn();
     G2_SetBG0Priority(1);
-    G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb800,
-                     GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
+    G2_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0xb800,
+            GX_BG_CHARBASE_0x10000,
+            GX_BG_EXTPLTT_01
+    );
     G2_BG0Mosaic(0);
     set_bg0_offset(0, 0);
 
@@ -108,25 +116,37 @@ s32 dScBoot_c::init_resources() {
     decompress_lz16(&s_boot_main_bg_screen, G2_GetBG0ScrPtr());
 
     G2_SetBG3Priority(0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                         GX_BG_CHARBASE_0x00000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800, GX_BG_CHARBASE_0x00000
+    );
     G2_BG3Mosaic(0);
     G2S_SetBG0Priority(0);
     G2S_BG0Mosaic(0);
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
-                      GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0000,
+            GX_BG_CHARBASE_0x18000,
+            GX_BG_EXTPLTT_01
+    );
     set_sub_bg0_offset(0, 0);
 
     G2S_SetBG1Priority(0);
     G2S_BG1Mosaic(0);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0800,
-                      GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x0800,
+            GX_BG_CHARBASE_0x18000,
+            GX_BG_EXTPLTT_01
+    );
     set_sub_bg1_offset(0, 0);
 
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1800,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1800, GX_BG_CHARBASE_0x10000
+    );
     set_sub_bg2_offset(0, 0);
 
     decompress_lz16(&s_boot_bg_chars, G2S_GetBG2CharPtr());
@@ -148,11 +168,13 @@ s32 dScBoot_c::init_resources() {
 
     g_scene_color_fader.color = FADE_COLOR_WHITE;
     Sound::play2_d(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
-    s_boot_job_done = async_job_start(run_boot_job, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
+    s_boot_job_done
+            = async_job_start(run_boot_job, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
     return 1;
 }
 
-s32 dScBoot_c::Behavior() {
+s32 dScBoot_c::Behavior()
+{
     u16 keys_held, keys_pressed;
     int frame_step;
 
@@ -184,180 +206,200 @@ s32 dScBoot_c::Behavior() {
         }
 
         switch (m_state) {
-        case STATE_BOOT_WAIT:
-        case STATE_POST_ERASE_WAIT:
-            if (m_fade_timer != 0) {
-                m_fade_timer -= frame_step;
-                if (m_fade_timer == 0) {
-                    start_scene_fade(link_get_mode() != LINK_MODE_LOCAL ? PROFILE_ENTRY : PROFILE_DSMT, 0,
-                                   FADE_COLOR_BLACK);
-                } else if (m_state == STATE_BOOT_WAIT &&
-                           keys_held == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y |
-                                        PAD_BUTTON_L | PAD_BUTTON_R)) {
-                    u16 lang_file_id;
-                    void *palette;
+            case STATE_BOOT_WAIT:
+            case STATE_POST_ERASE_WAIT:
+                if (m_fade_timer != 0) {
+                    m_fade_timer -= frame_step;
+                    if (m_fade_timer == 0) {
+                        start_scene_fade(
+                                link_get_mode() != LINK_MODE_LOCAL ? PROFILE_ENTRY : PROFILE_DSMT,
+                                0,
+                                FADE_COLOR_BLACK
+                        );
+                    } else if (m_state == STATE_BOOT_WAIT
+                               && keys_held
+                                       == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y
+                                           | PAD_BUTTON_L | PAD_BUTTON_R)) {
+                        u16 lang_file_id;
+                        void* palette;
 
-                    if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-                        lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN;
-                    } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-                        lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN;
-                    } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-                        lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN;
-                    } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-                        lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN;
-                    } else {
-                        lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN;
-                    }
-                    load_compressed_file_at(lang_file_id, G2S_GetBG1CharPtr());
-                    palette = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
-                    GXS_LoadBGPltt(palette, 0, 0x1c0);
-                    deallocate(palette);
-                    load_compressed_file_at(ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN,
-                                         G2S_GetBG1ScrPtr());
-                    load_compressed_file_at(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN,
-                                         (char *)G2S_GetBG1ScrPtr() + 0x800);
-                    Message::display_boot_confirm_text(MSG_ERASE_ALL_CONFIRM);
-                    m_selected_button = 1;
-                    update_button_palettes();
-                    set_sub_bg0_offset(0, 0);
-                    set_sub_bg1_offset(0, 0);
-                    g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-                    g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
-                    m_state = STATE_CONFIRM_ERASE;
-                }
-            }
-            break;
-
-        case STATE_CONFIRM_ERASE:
-        case STATE_FINAL_CONFIRM: {
-            int player_slot = g_active_player_slot;
-            int touch_started = 0;
-            if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
-                touch_started = 1;
-            }
-            if (touch_started != 0 ||
-                (keys_pressed & (PAD_BUTTON_A | PAD_BUTTON_START | PAD_KEY_LEFT | PAD_KEY_RIGHT))) {
-                int left_touch_started;
-
-                if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
-                    left_touch_started = 1;
-                } else {
-                    left_touch_started = 0;
-                }
-                if ((left_touch_started != 0 && (u8)(g_touch_info[player_slot].x - BOOT_LEFT_BUTTON_X) < BOOT_BUTTON_WIDTH &&
-                     (u8)(g_touch_info[player_slot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) ||
-                    (keys_pressed & PAD_KEY_LEFT)) {
-                    if (m_selected_button == 0) {
-                        m_button_flash_timer = BOOT_BUTTON_FLASH_FRAMES;
-                    }
-                    m_selected_button = 0;
-                    update_button_palettes();
-                    sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
-                    if ((u8)(g_touch_info[g_active_player_slot].x - BOOT_LEFT_BUTTON_X) < BOOT_BUTTON_WIDTH &&
-                        (u8)(g_touch_info[g_active_player_slot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) {
-                        m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
-                        if (m_state == STATE_CONFIRM_ERASE) {
-                            m_state = STATE_OPEN_FINAL_CONFIRM;
+                        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                            lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN;
+                        } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+                            lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN;
+                        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                            lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN;
+                        } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+                            lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN;
                         } else {
-                            m_state = STATE_BEGIN_ERASE;
+                            lang_file_id = FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN;
                         }
-                    }
-                } else {
-                    int right_touch_started;
-
-                    if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
-                        right_touch_started = 1;
-                    } else {
-                        right_touch_started = 0;
-                    }
-                    if ((right_touch_started != 0 && (u8)(g_touch_info[player_slot].x - BOOT_RIGHT_BUTTON_X) < BOOT_BUTTON_WIDTH &&
-                         (u8)(g_touch_info[player_slot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) ||
-                        (keys_pressed & PAD_KEY_RIGHT)) {
-                        if (m_selected_button == 1) {
-                            m_button_flash_timer = BOOT_BUTTON_FLASH_FRAMES;
-                        }
+                        load_compressed_file_at(lang_file_id, G2S_GetBG1CharPtr());
+                        palette = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
+                        GXS_LoadBGPltt(palette, 0, 0x1c0);
+                        deallocate(palette);
+                        load_compressed_file_at(ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN, G2S_GetBG1ScrPtr());
+                        load_compressed_file_at(
+                                FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, (char*)G2S_GetBG1ScrPtr() + 0x800
+                        );
+                        Message::display_boot_confirm_text(MSG_ERASE_ALL_CONFIRM);
                         m_selected_button = 1;
                         update_button_palettes();
-                        sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
-                        if ((u8)(g_touch_info[g_active_player_slot].x - BOOT_RIGHT_BUTTON_X) < BOOT_BUTTON_WIDTH) {
-                            if ((u8)(g_touch_info[g_active_player_slot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) {
-                                m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
-                                m_state = STATE_CANCEL_ERASE;
-                            }
+                        set_sub_bg0_offset(0, 0);
+                        set_sub_bg1_offset(0, 0);
+                        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+                        g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
+                        m_state = STATE_CONFIRM_ERASE;
+                    }
+                }
+                break;
+
+            case STATE_CONFIRM_ERASE:
+            case STATE_FINAL_CONFIRM: {
+                int player_slot = g_active_player_slot;
+                int touch_started = 0;
+                if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
+                    touch_started = 1;
+                }
+                if (touch_started != 0
+                    || (keys_pressed & (PAD_BUTTON_A | PAD_BUTTON_START | PAD_KEY_LEFT | PAD_KEY_RIGHT))) {
+                    int left_touch_started;
+
+                    if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
+                        left_touch_started = 1;
+                    } else {
+                        left_touch_started = 0;
+                    }
+                    if ((left_touch_started != 0
+                         && (u8)(g_touch_info[player_slot].x - BOOT_LEFT_BUTTON_X) < BOOT_BUTTON_WIDTH
+                         && (u8)(g_touch_info[player_slot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT)
+                        || (keys_pressed & PAD_KEY_LEFT)) {
+                        if (m_selected_button == 0) {
+                            m_button_flash_timer = BOOT_BUTTON_FLASH_FRAMES;
                         }
-                    } else if (keys_pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) {
-                        m_button_flash_timer = BOOT_BUTTON_FLASH_FRAMES;
-                        m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
+                        m_selected_button = 0;
                         update_button_palettes();
                         sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
-                        if (m_selected_button == 0) {
+                        if ((u8)(g_touch_info[g_active_player_slot].x - BOOT_LEFT_BUTTON_X)
+                                    < BOOT_BUTTON_WIDTH
+                            && (u8)(g_touch_info[g_active_player_slot].y - BOOT_BUTTON_Y)
+                                    < BOOT_BUTTON_HEIGHT) {
+                            m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
                             if (m_state == STATE_CONFIRM_ERASE) {
                                 m_state = STATE_OPEN_FINAL_CONFIRM;
                             } else {
                                 m_state = STATE_BEGIN_ERASE;
                             }
+                        }
+                    } else {
+                        int right_touch_started;
+
+                        if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
+                            right_touch_started = 1;
                         } else {
-                            m_state = STATE_CANCEL_ERASE;
+                            right_touch_started = 0;
+                        }
+                        if ((right_touch_started != 0
+                             && (u8)(g_touch_info[player_slot].x - BOOT_RIGHT_BUTTON_X) < BOOT_BUTTON_WIDTH
+                             && (u8)(g_touch_info[player_slot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT)
+                            || (keys_pressed & PAD_KEY_RIGHT)) {
+                            if (m_selected_button == 1) {
+                                m_button_flash_timer = BOOT_BUTTON_FLASH_FRAMES;
+                            }
+                            m_selected_button = 1;
+                            update_button_palettes();
+                            sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
+                            if ((u8)(g_touch_info[g_active_player_slot].x - BOOT_RIGHT_BUTTON_X)
+                                < BOOT_BUTTON_WIDTH) {
+                                if ((u8)(g_touch_info[g_active_player_slot].y - BOOT_BUTTON_Y)
+                                    < BOOT_BUTTON_HEIGHT) {
+                                    m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
+                                    m_state = STATE_CANCEL_ERASE;
+                                }
+                            }
+                        } else if (keys_pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) {
+                            m_button_flash_timer = BOOT_BUTTON_FLASH_FRAMES;
+                            m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
+                            update_button_palettes();
+                            sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
+                            if (m_selected_button == 0) {
+                                if (m_state == STATE_CONFIRM_ERASE) {
+                                    m_state = STATE_OPEN_FINAL_CONFIRM;
+                                } else {
+                                    m_state = STATE_BEGIN_ERASE;
+                                }
+                            } else {
+                                m_state = STATE_CANCEL_ERASE;
+                            }
                         }
                     }
                 }
+                break;
             }
-            break;
-        }
 
-        case STATE_OPEN_FINAL_CONFIRM:
-            Message::display_boot_confirm_text(MSG_ERASE_ALL_FINAL_CONFIRM);
-            m_selected_button = 1;
-            update_button_palettes();
-            m_state = STATE_FINAL_CONFIRM;
-            break;
+            case STATE_OPEN_FINAL_CONFIRM:
+                Message::display_boot_confirm_text(MSG_ERASE_ALL_FINAL_CONFIRM);
+                m_selected_button = 1;
+                update_button_palettes();
+                m_state = STATE_FINAL_CONFIRM;
+                break;
 
-        case STATE_BEGIN_ERASE:
-            G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
-                              GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
-            Message::display_save_status_text(MSG_ERASING_ALL);
-            m_erase_effect_timer = BOOT_ERASE_FRAMES;
-            m_state = STATE_ERASING;
-            break;
+            case STATE_BEGIN_ERASE:
+                G2S_SetBG1Control(
+                        GX_BG_SCRSIZE_TEXT_256x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x1000,
+                        GX_BG_CHARBASE_0x18000,
+                        GX_BG_EXTPLTT_01
+                );
+                Message::display_save_status_text(MSG_ERASING_ALL);
+                m_erase_effect_timer = BOOT_ERASE_FRAMES;
+                m_state = STATE_ERASING;
+                break;
 
-        case STATE_ERASING:
-            if (m_erase_effect_timer == BOOT_ERASE_FRAMES / 2) {
-                SaveData::erase_all_save_data();
-            }
-            if (m_erase_effect_timer != 0) {
-                u8 erase_frames_left;
-
-                m_erase_effect_timer -= frame_step;
-                erase_frames_left = m_erase_effect_timer;
-                if (erase_frames_left == BOOT_ERASE_FRAMES / 2) {
-                    Message::display_save_status_text(MSG_ERASED_ALL);
-                } else if (erase_frames_left == 0) {
-                    g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
-                    g_sub_screen_layers |= DISPLAY_LAYER_BG2;
-                    m_fade_timer = BOOT_FADE_FRAMES;
-                    m_state = STATE_POST_ERASE_WAIT;
+            case STATE_ERASING:
+                if (m_erase_effect_timer == BOOT_ERASE_FRAMES / 2) {
+                    SaveData::erase_all_save_data();
                 }
-            }
-            break;
+                if (m_erase_effect_timer != 0) {
+                    u8 erase_frames_left;
 
-        case STATE_CANCEL_ERASE:
-            g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
-            g_sub_screen_layers |= DISPLAY_LAYER_BG2;
-            m_fade_timer = BOOT_FADE_FRAMES;
-            m_state = STATE_BOOT_WAIT;
-            break;
+                    m_erase_effect_timer -= frame_step;
+                    erase_frames_left = m_erase_effect_timer;
+                    if (erase_frames_left == BOOT_ERASE_FRAMES / 2) {
+                        Message::display_save_status_text(MSG_ERASED_ALL);
+                    } else if (erase_frames_left == 0) {
+                        g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+                        g_sub_screen_layers |= DISPLAY_LAYER_BG2;
+                        m_fade_timer = BOOT_FADE_FRAMES;
+                        m_state = STATE_POST_ERASE_WAIT;
+                    }
+                }
+                break;
+
+            case STATE_CANCEL_ERASE:
+                g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+                g_sub_screen_layers |= DISPLAY_LAYER_BG2;
+                m_fade_timer = BOOT_FADE_FRAMES;
+                m_state = STATE_BOOT_WAIT;
+                break;
         }
     }
     return 1;
 }
 
-void dScBoot_c::update_button_palettes() {
+void dScBoot_c::update_button_palettes()
+{
     int button;
     for (button = 0; button < BOOT_NUM_BUTTONS; button++) {
         u16(*rows)[BOOT_SCR_ROW_ENTRIES];
         int column;
-        u16 palette_bits = (button == m_selected_button && m_button_flash_timer == 0) ? BOOT_PLTT_HIGHLIGHT : BOOT_PLTT_NORMAL;
-        rows = (u16(*)[BOOT_SCR_ROW_ENTRIES])((u16 *)G2S_GetBG1ScrPtr() + BOOT_BUTTONS_ROW * BOOT_SCR_ROW_ENTRIES + button * BOOT_BUTTON_WIDTH_TILES);
+        u16 palette_bits = (button == m_selected_button && m_button_flash_timer == 0) ? BOOT_PLTT_HIGHLIGHT
+                                                                                      : BOOT_PLTT_NORMAL;
+        rows = (u16(*)[BOOT_SCR_ROW_ENTRIES])(
+                (u16*)G2S_GetBG1ScrPtr() + BOOT_BUTTONS_ROW * BOOT_SCR_ROW_ENTRIES
+                + button * BOOT_BUTTON_WIDTH_TILES
+        );
         for (column = 0; column < BOOT_BUTTON_WIDTH_TILES; column++) {
             rows[0][column] = palette_bits + (rows[0][column] & BOOT_SCR_TILE_MASK);
             rows[1][column] = palette_bits + (rows[1][column] & BOOT_SCR_TILE_MASK);
@@ -367,8 +409,9 @@ void dScBoot_c::update_button_palettes() {
     }
 }
 
-int prepare_camera_for_talk(void *p) {
-    ((dCamera_c *)p)->save_camera_state_before_talk();
-    ((dCamera_c *)p)->set_mode(0x19);
+int prepare_camera_for_talk(void* p)
+{
+    ((dCamera_c*)p)->save_camera_state_before_talk();
+    ((dCamera_c*)p)->set_mode(0x19);
     return 1;
 }

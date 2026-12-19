@@ -16,11 +16,12 @@ struct daObjNumber_c : dActor_c {
 
     u16 m_delay;
 
-    u8  m_state;
+    u8 m_state;
 
-    virtual ~daObjNumber_c() {}
+    virtual ~daObjNumber_c()
+    { }
 
-    daObjNumber_c *set_owner(dActor_c *owner);
+    daObjNumber_c* set_owner(dActor_c* owner);
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -28,7 +29,6 @@ struct daObjNumber_c : dActor_c {
     virtual s32 Render();
 };
 
-typedef char DaObjNumberCSizeMustBe0x150[
-    sizeof(daObjNumber_c) == 0x150 ? 1 : -1];
+typedef char DaObjNumberCSizeMustBe0x150[sizeof(daObjNumber_c) == 0x150 ? 1 : -1];
 
 #endif

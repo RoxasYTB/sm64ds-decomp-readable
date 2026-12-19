@@ -12,16 +12,16 @@ struct Ov007Figure {
 
     u8 particle_index;
     char pad_03;
-    struct Ov007Model *model;
+    struct Ov007Model* model;
 
     int yaw;
     Vector3 prev_pos;
 
-    void (*update)(Ov007Figure *);
+    void (*update)(Ov007Figure*);
 #ifdef __cplusplus
     void aim_particles();
     void destroy_figure();
-    void pose_figure(struct Ov007Model *owner, void *view_matrix);
+    void pose_figure(struct Ov007Model* owner, void* view_matrix);
     void start_anim(int anim, int a2);
     int hold_anim();
 #endif
