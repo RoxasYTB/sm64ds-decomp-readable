@@ -119,6 +119,8 @@ enum { AMIDA_SPEEDUP_NONE, AMIDA_SPEEDUP_EVERY_OTHER, AMIDA_SPEEDUP_EVERY };
 #define AMIDA_BLEND_EV1 6
 #define AMIDA_BLEND_EV2 16
 #define AMIDA_PARAM_MASK 0xff /* param1's low byte picks the variant */
+#define AMIDA_PARAM_VARIANT2 2 /* the low byte of param1 that selects the second Rec Room entry */
+#define AMIDA_SOUND_FADE_FRAMES 5 /* fade-out frames StopMinigameSounds gives the minigame sound player */
 #define AMIDA_PEN_SE_TRACK 4 /* track argument of the pen's scratching sound */
 #define AMIDA_LANE0_X 0x20
 #define AMIDA_LANE1_X 0x60
@@ -320,7 +322,7 @@ int dScMgAmida_c::IsAltVariant() {
    so this picks that variant. IsAltVariant above is the == 1 test (the
    base's own asks only for nonzero). */
 int dScMgAmida_c::IsVariant2() {
-    return ((param1) & AMIDA_PARAM_MASK) == 2;
+    return ((param1) & AMIDA_PARAM_MASK) == AMIDA_PARAM_VARIANT2;
 }
 
 /* Slot 31: the sub screen's BG1 set up for this game. Same shape as the
@@ -363,7 +365,7 @@ void dScMgAmida_c::ShuffleGoals(int count) {
             break;
         case 1:
         case 3: // patterns 1, 3 and 5 share this goal layout
-        case 5:
+        case 5: // pattern 5
             mLaneResult[0] = AMIDA_GOAL_MARIO;
             mLaneResult[1] = AMIDA_GOAL_MARIO;
             mLaneResult[2] = AMIDA_GOAL_LUIGI;
@@ -1192,7 +1194,7 @@ void dScMgAmida_c::StepWalkers() {
                     }
 
                     if (IsVariant2() != 0) {
-                        StopMinigameSounds(5);
+                        StopMinigameSounds(AMIDA_SOUND_FADE_FRAMES);
                         if (mRoundFailed == 0) {
                             PlayBank2AtScreenX(NCS_SE_MGS_MIAIMISS, mWalkerCell[walker].x << 0xc);
                         } else {
@@ -1421,7 +1423,7 @@ void dScMgAmida_c::InitWalkers() {
                     break;
                 case 1:
                 case 3: // patterns 1, 3 and 5 share this goal layout
-                case 5:
+                case 5: // pattern 5
                     this->mLaneWants[0] = AMIDA_GOAL_MARIO;
                     this->mLaneWants[1] = AMIDA_GOAL_MARIO;
                     this->mLaneWants[2] = AMIDA_GOAL_LUIGI;
@@ -1662,7 +1664,7 @@ void dScMgAmida_c::SetupRound() {
                 skip[MG_RAND(5)] = 1; // one of the first five rungs
                 break;
             case AMIDA_RUNGS_ELEVEN: {
-                int count = MG_RAND(3) + 1;
+                int count = MG_RAND(3) + 1; // skips one to three rungs, picked at random, from the eleven
                 int j = 0;
                 if (count > 0) {
                     do {
@@ -1684,11 +1686,11 @@ void dScMgAmida_c::SetupRound() {
             switch (mPatternIndex) {
             case 0:
             case 1:
-            case 2:
+            case 2: // patterns 0-2 draw every rung
                 sel2 = AMIDA_RUNGS_NONE;
                 break;
-            case 3:
-            case 4:
+            case 3: // patterns 3 and 4 may skip one of the first five rungs
+            case 4: // same as pattern 3
                 sel2 = AMIDA_RUNGS_FIVE;
                 break;
             default:
@@ -1714,7 +1716,7 @@ void dScMgAmida_c::SetupRound() {
             break;
         }
         case AMIDA_RUNGS_ELEVEN:
-        case 3: {
+        case 3: { // a rungSkip value of 3 draws all eleven rungs like AMIDA_RUNGS_ELEVEN
             int i;
             for (i = 0; i < AMIDA_NUM_RUNGS; i++) {
                 if (skip[i] == 0) {

@@ -1345,18 +1345,18 @@ void MgFx::DrawSparkle() {
         d[1] = s[0];
         d[2] = s[0];
         d[3] = s[0];
-        d[4] = s[0];
-        d[5] = s[4];
-        d[6] = s[4];
-        d[7] = s[3];
-        d[8] = s[2];
-        d[9] = s[1];
-        d[10] = s[2];
-        d[11] = s[2];
-        d[12] = s[3];
-        d[13] = s[4];
-        d[14] = s[4];
-        d[15] = s[0];
+        d[4] = s[0]; // step 4 of the twinkle shows source sprite 0
+        d[5] = s[4]; // step 5 of the twinkle shows source sprite 4
+        d[6] = s[4]; // step 6 of the twinkle shows source sprite 4
+        d[7] = s[3]; // step 7 of the twinkle shows source sprite 3
+        d[8] = s[2]; // step 8 of the twinkle shows source sprite 2
+        d[9] = s[1]; // step 9 of the twinkle shows source sprite 1
+        d[10] = s[2]; // step 10 of the twinkle shows source sprite 2
+        d[11] = s[2]; // step 11 of the twinkle shows source sprite 2
+        d[12] = s[3]; // step 12 of the twinkle shows source sprite 3
+        d[13] = s[4]; // step 13 of the twinkle shows source sprite 4
+        d[14] = s[4]; // step 14 of the twinkle shows source sprite 4
+        d[15] = s[0]; // step 15 of the twinkle shows source sprite 0
         sMgSparkleSpritesGuard |= 1;
     }
     {
