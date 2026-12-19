@@ -616,7 +616,7 @@ void dScMg3DEsp_c::SlotFall(int idx)
     (this->*s3DEspSlotRiseTable[b])(idx);
 
     unsigned char c = mSlots[idx].mGravity;
-    mSlots[idx].mVelY -= (c << 3) + 0x10;
+    mSlots[idx].mVelY -= (c << 3) + FX32_CONST(0.00390625);
     int sh = mSlots[idx].mLife >> 3;
     if (sh >= 7)
         sh = 7;

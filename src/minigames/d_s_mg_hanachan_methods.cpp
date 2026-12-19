@@ -93,6 +93,96 @@ enum dScMgHanachan_c_AssetId {
     ASSET_D_2D_MG_HANA_SAGASE_NCL_BIN = 0x00cc
 };
 
+/* Popups: sprite indices in the language's text table and in sMgDigitSprites, and timings. */
+#define HANA_POPUP_STAR_TEXT_SPRITE  13 /* index in the language's text sprite table */
+#define HANA_POPUP_STAR_DIGIT_SPRITE 25 /* index in sMgDigitSprites */
+#define HANA_POPUP_STAR_HALF_GAP     8  /* px between the star popup's two sprites, each side of its x */
+#define HANA_POPUP_HOLD_FRAMES       64 /* frames a popup stays after its rise */
+#define HANA_POPUP_TICK_FRAMES       8  /* frames between two steps of mTimeLeft */
+#define HANA_POPUP_TIME_TARGET       0x32 /* value the scene's mTimeLeft is stepped toward, one per tick */
+#define HANA_STAR_POPUP_NUM_TICKS    5
+#define HANA_STAR_POPUP_RISE_SPEED   FX32_CONST(0.5) /* initial upward speed of the star popup */
+#define HANA_POPUP_TEXT_SPRITE       14 /* index in the language's text sprite table */
+#define HANA_POPUP_DIGIT_SPRITE_A    41 /* indices in sMgDigitSprites of the two sprites right of the text */
+#define HANA_POPUP_DIGIT_SPRITE_B    40
+#define HANA_POPUP_SPRITE_SPACING    16 /* px between the three sprites of a popup */
+
+/* Wiggler body: each segment is swayed 33.75 degrees later than the one before it, with
+   an amplitude 0.125 smaller. */
+#define WIGGLER_SWAY_PHASE_STEP    DEG(33.75)
+#define WIGGLER_SWAY_AMP_START     FX32_CONST(1.5)
+#define WIGGLER_SWAY_AMP_STEP      FX32_CONST(0.125)
+#define WIGGLER_TARGET_PULSE_BASE  FX32_CONST(0.75)
+#define WIGGLER_FIRST_GAP          FX32_CONST(2.0) /* extra spacing of the head's segment on the target screen */
+#define WIGGLER_CROWD_MIN          6          /* from this many field wigglers the sprite angle is snapped */
+#define WIGGLER_CROWD_ROT_MASK     0xfc00     /* ... to 64 steps */
+#define WIGGLER_STAR_ROT_MASK      0xf800     /* angle of the hint sprite, 32 steps */
+#define WIGGLER_BLOOM_START        0x3000     /* flower value when the star blooms; >> 12 picks the target sprite */
+#define WIGGLER_BLOOM_DECAY        0x200      /* flower drop per frame */
+#define WIGGLER_HOLD_START         0x31       /* hold value after a wrong touch / on retarget (+ speed / 4) */
+#define WIGGLER_HOLD_NOTICE        0x30       /* hold value at which the wiggler turns alarmed (and growls) */
+#define WIGGLER_HINT_FIRST_HOLD    0x1a       /* hint sprite drawn while hold is in (this, WIGGLER_HOLD_NOTICE) */
+#define WIGGLER_HINT_RISE_HOLD     0x26       /* below this hold the hint rises */
+#define WIGGLER_HINT_RISE_SPEED    0x600
+#define WIGGLER_RETARGET_FRAMES    96         /* frames of a StateMoveA after a touch */
+#define WIGGLER_BLINK_BIT          0x10       /* bit of the timer that blinks the face */
+#define WIGGLER_BLINK_AFTER        0x38       /* timer below this: always blinking */
+#define WIGGLER_RUN_FLASH          0x78       /* frames the wiggler flashes while running off */
+#define WIGGLER_HOLD_FLASH         0x21       /* ... and after a hold */
+#define WIGGLER_FLASH_FAST         0x20       /* flash above this: frame 1; above 0x10: frame 5; else 4 */
+#define WIGGLER_FLASH_SLOW         0x10
+#define WIGGLER_HOLD_FRAME_NEAR    0x10       /* hold below this: frame 5, below 0x20: frame 4 */
+#define WIGGLER_HOLD_FRAME_FAR     0x20
+#define WIGGLER_BOB_RATE_RUN       0x900      /* bob angle step per frame while running */
+#define WIGGLER_BOB_RATE_CRUISE    0x600      /* ... and while cruising */
+#define WIGGLER_VOICE_VOLUME_BUSY  0x1f4
+#define WIGGLER_VOICE_TRACKS       2
+#define WIGGLER_SLOW_SPEED_SHIFT   2          /* below cruise speed the speed step is divided by 4 */
+#define WIGGLER_MAX_RETRIES        3
+#define WIGGLER_RETARGET_FRAMES_BASE 0x60
+#define WIGGLER_RETARGET_FRAMES_RAND 0x20
+#define WIGGLER_COLOR_SPRITE_BASE  7          /* sWigglerSprites index of the first body colour */
+#define WIGGLER_ASYM_TARGET        0x9800     /* stretch the segments approach after a pop */
+#define WIGGLER_ASYM_RATE          0x400
+#define WIGGLER_POP_SCALE_STEP     0x140
+#define WIGGLER_POP_SEGMENT_DELAY  3          /* frames between two segments popping */
+#define WIGGLER_FACE_IDLE    0 /* wiggler head sprite indices (sWigglerSprites) */
+#define WIGGLER_FACE_BLINK   1
+#define WIGGLER_FACE_CRUISE  2
+#define WIGGLER_FACE_NOTICE  3
+#define WIGGLER_FACE_RUSH    4
+#define WIGGLER_FACE_TOUCHED 5
+#define WIGGLER_FACE_HURT    6
+
+#define HANA_LAST_SEGMENT          (HANA_NUM_SEGMENTS - 1)
+#define WIGGLER_PATTERN_PATH_C     0 /* sHanaRoundPattern values: how the field wigglers enter */
+#define WIGGLER_PATTERN_PATH_B     1
+#define WIGGLER_PATTERN_BOUNCE     2
+#define WIGGLER_PATTERN_PATH_A     3
+#define WIGGLER_COLOR_ID_MASK      0xff       /* Hana_PickUnused mask for a wiggler's colour word */
+#define WIGGLER_COLOR_SHARED_MASK  0xf        /* low nibble the star wigglers share (sHanaPickedLow) */
+#define WIGGLER_COLOR_OWN_MASK     0xf0       /* high nibble that stays the wiggler's own */
+#define WIGGLER_HEAD_TURN_DIV      8
+#define WIGGLER_FOLLOW_TURN_DIV    2
+#define WIGGLER_FIRST_FOLLOWER     2          /* segments 0 and 1 are placed first; the rest follow */
+#define WIGGLER_SEGMENT_SPACING    FX32_CONST(2.0)
+#define WIGGLER_SEGMENT_LENGTH_BASE 16        /* px; a segment's length is 2 px per index more */
+#define WIGGLER_TAIL_SPACING       FX32_CONST(8.0)
+#define WIGGLER_PATH_A_GROUP       3          /* path A lines the wigglers up in groups of three */
+#define WIGGLER_PATH_B_TOP_Y       0x28       /* px, row of the first wiggler */
+#define WIGGLER_PATH_B_BOTTOM_Y    0x98       /* px, row of the last wiggler */
+#define WIGGLER_PATH_C_TOP_Y       0x40       /* px, same for path C */
+#define WIGGLER_PATH_SPREAD_FROM   2
+#define WIGGLER_FILE_SPACING       FX32_CONST(32.0) /* gap between neighbouring segments when a path starts */
+#define WIGGLER_BOUNCE_FIRST_TURN  30         /* frames before the first heading change of a bounce */
+#define WIGGLER_BOB_RATE_SLOW      0x200
+#define WIGGLER_BOB_PHASE_MASK     0xfff0
+#define HANA_STARS_SCRIPTED 2 /* star wigglers chosen among the field wigglers in the scripted levels */
+#define HANA_STARS_RANDOM   3 /* ... and in the random levels */
+#define HANA_SUB_BG3_PRIORITY 2
+#define WIGGLER_STRETCH_START      FX32_CONST(16.0)
+#define HANA_TIMER_SCALE           FX32_CONST(0.5)
+
 #pragma defer_codegen off
 
 #include "types.h"
@@ -304,8 +394,8 @@ void StarPopup_Draw(void) {
     x = popup->x >> 12;
     y = popup->y >> 12;
     r = GetGameLanguage();
-    Mg_RenderSubSpriteMtx(sHanaTextSpritesByLanguage[r][13], x - 8, y, 0);
-    Mg_RenderSubSpriteMtx(sMgDigitSprites[25], x + 8, y, 0);
+    Mg_RenderSubSpriteMtx(sHanaTextSpritesByLanguage[r][HANA_POPUP_STAR_TEXT_SPRITE], x - HANA_POPUP_STAR_HALF_GAP, y, 0);
+    Mg_RenderSubSpriteMtx(sMgDigitSprites[HANA_POPUP_STAR_DIGIT_SPRITE], x + HANA_POPUP_STAR_HALF_GAP, y, 0);
 }
 
 /* Steps the single popup through three phases. Phase 0 moves it by its
@@ -342,7 +432,7 @@ void StarPopup_Update(int *timeLeft) {
                     sHanaStarPopups[i].t = 0;
                 return;
             }
-            f->timer = 64;
+            f->timer = HANA_POPUP_HOLD_FRAMES;
             f->phase += 1;
         } else if (ph == 1) {
             if (f->timer != 0) {
@@ -368,11 +458,11 @@ void StarPopup_Update(int *timeLeft) {
         } else {
             if (f->ticks != 0) {
                 f->timer += 1;
-                if (f->timer >= 8) {
+                if (f->timer >= HANA_POPUP_TICK_FRAMES) {
                     f->timer = 0;
                     f->ticks -= 1;
                     if (timeLeft != 0)
-                        ApproachLinear(*timeLeft, 0x32, 1);
+                        ApproachLinear(*timeLeft, HANA_POPUP_TIME_TARGET, 1);
                 }
             } else {
                 f->active = 0;
@@ -394,11 +484,11 @@ void StarPopup_Start(int x, int y) {
         x = FX32_CONST(244);
     g->x = x;
     g->y = y;
-    g->timer = 24;
+    g->timer = HANA_POPUP_FRAMES;
     g->phase = 0;
     g->visible = 1;
-    g->ticks = 5;
-    g->vy = -0x800;
+    g->ticks = HANA_STAR_POPUP_NUM_TICKS;
+    g->vy = -HANA_STAR_POPUP_RISE_SPEED;
 }
 
 /* Clears the single popup's active and draw flags. */
@@ -420,9 +510,9 @@ void HanaPopup_DrawAll(void) {
             int r8 = e->y >> 12;
             int idx = GetGameLanguage();
             OamAttr **obj = sHanaTextSpritesByLanguage[idx];
-            Mg_RenderSubSpriteMtx(obj[14], sb - 0x10, r8, a);
-            Mg_RenderSubSpriteMtx(sMgDigitSprites[41], sb, r8, b);
-            Mg_RenderSubSpriteMtx(sMgDigitSprites[40], sb + 0x10, r8, c);
+            Mg_RenderSubSpriteMtx(obj[HANA_POPUP_TEXT_SPRITE], sb - HANA_POPUP_SPRITE_SPACING, r8, a);
+            Mg_RenderSubSpriteMtx(sMgDigitSprites[HANA_POPUP_DIGIT_SPRITE_A], sb, r8, b);
+            Mg_RenderSubSpriteMtx(sMgDigitSprites[HANA_POPUP_DIGIT_SPRITE_B], sb + HANA_POPUP_SPRITE_SPACING, r8, c);
         }
     }
 }
@@ -446,7 +536,7 @@ void HanaPopup_UpdateAll(void) {
                     ((HanaPopup *)(int)e)->y += e->velY;
                     ((HanaPopup *)(int)e)->velY += FX32_CONST(0.0625);
                 } else {
-                    e->timer = 64;
+                    e->timer = HANA_POPUP_HOLD_FRAMES;
                     ((HanaPopup *)(int)e)->phase += 1;
                 }
             } else {
@@ -521,16 +611,16 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
     Vector2 vout;
     Vector2 pts[HANA_NUM_SEGMENTS];
 
-    pts[4].x = FX32_CONST(180);
-    pts[4].y = FX32_CONST(128);
-    for (j = 3; j >= 1; j--) {
+    pts[HANA_LAST_SEGMENT].x = FX32_CONST(180);
+    pts[HANA_LAST_SEGMENT].y = FX32_CONST(128);
+    for (j = HANA_LAST_SEGMENT - 1; j >= 1; j--) {
         pts[j].x = pts[j + 1].x;
         pts[j].y = pts[j + 1].y;
         pts[j].x = pts[j].x - (stretch[j] + ((j + 1) << 13));
     }
     pts[0].x = pts[1].x;
     pts[0].y = pts[1].y;
-    pts[0].x = pts[0].x - (stretch[0] + 0x2000);
+    pts[0].x = pts[0].x - (stretch[0] + WIGGLER_FIRST_GAP);
 
     for (i = 0, A = 0, B = 0; i < HANA_NUM_SEGMENTS; i++) {
         rot = -DEG(90);
@@ -545,7 +635,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
                 rot += FX_SinIdx((u16)ang >> 4) >> 1;
             } else {
                 s32 v = FX_SinIdx((u16)ang >> 4);
-                rot += (s16)FX_MUL(v, 0x1800 - B);
+                rot += (s16)FX_MUL(v, WIGGLER_SWAY_AMP_START - B);
             }
         }
         vout.SetScaled(&va, FX_SinIdx((u16)(ang * 2) >> 4));
@@ -565,12 +655,12 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
                     vb.x = vb.x + pos.x;
                     vb.y = vb.y + pos.y;
                     OAM::Render(0, sHanaWigglerTargetSprites[0], vb.x >> 12, vb.y >> 12, -1, -1,
-                                FX_Inv((FX_SinIdx((u16)ang >> 4) >> 2) + 0xc00), (u16)rot);
+                                FX_Inv((FX_SinIdx((u16)ang >> 4) >> 2) + WIGGLER_TARGET_PULSE_BASE), (u16)rot);
                 }
             }
         }
-        A = A + 0x1800;
-        B = B + 0x200;
+        A = A + WIGGLER_SWAY_PHASE_STEP;
+        B = B + WIGGLER_SWAY_AMP_STEP;
     }
 }
 
@@ -620,12 +710,12 @@ void dScMgHanachan_c::Wiggler::DrawField() {
                 rot = (short)(rot + (FX_SinIdx((unsigned short)sway >> 4) >> 1));
             } else {
                 int sinv = FX_SinIdx((unsigned short)sway >> 4);
-                rot = (short)(rot + (short)FX_MUL(sinv, 0x1800 - t.B));
+                rot = (short)(rot + (short)FX_MUL(sinv, WIGGLER_SWAY_AMP_START - t.B));
             }
         }
 
-        if (sHanaFieldWigglerCount >= 6) {
-            rot = (short)(rot & 0xfc00);
+        if (sHanaFieldWigglerCount >= WIGGLER_CROWD_MIN) {
+            rot = (short)(rot & WIGGLER_CROWD_ROT_MASK);
         }
         s.vout.SetScaled(&s.va, FX_SinIdx((unsigned short)(sway << 1) >> 4));
         s.pos.x += s.vout.x;
@@ -635,13 +725,13 @@ void dScMgHanachan_c::Wiggler::DrawField() {
         px = s.pos.y >> 12;
         py = s.pos.x >> 12;
         OAM::Render(1, sWigglerSprites[(a2i = GetFlag(i), (t.urot = (unsigned short)rot), a2i)], py,
-                    px, t.res, -1, 0x1000, t.urot);
+                    px, t.res, -1, FX32_ONE, t.urot);
 
         if (i == 0) {
             if (bloom != 0 && flower > 0) {
                 int fp2;
                 int scale;
-                fp2 = (0x3000 - flower) >> 12;
+                fp2 = (WIGGLER_BLOOM_START - flower) >> 12;
                 s.vb.x = vb0.x;
                 s.vb.y = vb0.y;
                 s.vb.Rotate(rot);
@@ -650,29 +740,29 @@ void dScMgHanachan_c::Wiggler::DrawField() {
                 if (fp2 != 0)
                     scale = FX32_CONST(1.0);
                 else
-                    scale = FX_Inv((FX_SinIdx((unsigned short)sway >> 4) >> 2) + 0xc00);
+                    scale = FX_Inv((FX_SinIdx((unsigned short)sway >> 4) >> 2) + WIGGLER_TARGET_PULSE_BASE);
                 OAM::Render(1, sHanaWigglerTargetSprites[fp2], s.vb.x >> 12, s.vb.y >> 12, -1, -1,
                             scale, t.urot);
             } else if (state == &Wiggler::StateWait) {
-                if (hold > 0x1a && hold < 0x30) {
+                if (hold > WIGGLER_HINT_FIRST_HOLD && hold < WIGGLER_HOLD_NOTICE) {
                     int idx = s3.vc0.x;
                     s.vc.x = s3.vc0.x;
                     s.vc.y = s3.vc0.y;
-                    if (hold < 0x26) {
+                    if (hold < WIGGLER_HINT_RISE_HOLD) {
                         idx = 1;
-                        s.vc.y -= (0x30 - hold) * 0x600;
+                        s.vc.y -= (WIGGLER_HOLD_NOTICE - hold) * WIGGLER_HINT_RISE_SPEED;
                     }
                     s.vc.Rotate(rot);
                     s.vc.x += s.pos.x;
                     s.vc.y += s.pos.y;
                     OAM::Render(1, sHanaWigglerFieldSprites[idx], s.vc.x >> 12, s.vc.y >> 12, -1,
-                                -1, 0x1000, (unsigned short)(short)(rot & 0xf800));
+                                -1, FX32_ONE, (unsigned short)(short)(rot & WIGGLER_STAR_ROT_MASK));
                 }
             }
         }
 
-        t.A += 0x1800;
-        t.B += 0x200;
+        t.A += WIGGLER_SWAY_PHASE_STEP;
+        t.B += WIGGLER_SWAY_AMP_STEP;
     }
 }
 
@@ -680,18 +770,18 @@ void dScMgHanachan_c::Wiggler::DrawField() {
 #pragma O3 /* the default schedule misses */
 void dScMgHanachan_c::Wiggler::Update() {
     (this->*sub)();
-    if (face != 5)
+    if (face != WIGGLER_FACE_TOUCHED)
         return;
     popCount += 1;
     {
         int i = 0;
-        int max = 0x200;
+        int max = FX32_CONST(0.125);
         int *p = stretch;
         do {
-            if (popCount > (HANA_NUM_SEGMENTS - i) * 3)
-                ApproachAsymptotic(p, 0x9800, 0x400, max);
+            if (popCount > (HANA_NUM_SEGMENTS - i) * WIGGLER_POP_SEGMENT_DELAY)
+                ApproachAsymptotic(p, WIGGLER_ASYM_TARGET, WIGGLER_ASYM_RATE, max);
             i++;
-            max += 0x140;
+            max += WIGGLER_POP_SCALE_STEP;
             p++;
         } while (i < HANA_NUM_SEGMENTS);
     }
@@ -702,19 +792,19 @@ void dScMgHanachan_c::Wiggler::StateHold() {
     if (ApproachLinear2(hold, 0, 1)) {
         bloom = 0;
         busy = 1;
-        flash = 0x21;
+        flash = WIGGLER_HOLD_FLASH;
         speedTarget = FX32_CONST(1.0);
-        bobRate = 0x900;
-        face = 6;
+        bobRate = WIGGLER_BOB_RATE_RUN;
+        face = WIGGLER_FACE_HURT;
     } else {
         (this->*sub)();
-        if (hold == 0x30) {
-            if (face != 4)
-                face = 3;
+        if (hold == WIGGLER_HOLD_NOTICE) {
+            if (face != WIGGLER_FACE_RUSH)
+                face = WIGGLER_FACE_NOTICE;
         }
     }
 
-    if (face != 6)
+    if (face != WIGGLER_FACE_HURT)
         return;
 
     popCount += 1;
@@ -723,10 +813,10 @@ void dScMgHanachan_c::Wiggler::StateHold() {
     int scale = FX32_CONST(0.125);
     int *q = stretch;
     do {
-        if (popCount > (HANA_NUM_SEGMENTS - i) * 3) {
-            ApproachAsymptotic(q, 0x9800, 0x400, scale);
+        if (popCount > (HANA_NUM_SEGMENTS - i) * WIGGLER_POP_SEGMENT_DELAY) {
+            ApproachAsymptotic(q, WIGGLER_ASYM_TARGET, WIGGLER_ASYM_RATE, scale);
         }
-        scale += 0x140;
+        scale += WIGGLER_POP_SCALE_STEP;
         q += 1;
         i++;
     } while (i < HANA_NUM_SEGMENTS);
@@ -739,30 +829,30 @@ void dScMgHanachan_c::Wiggler::StateMoveA() {
     Vector2 vb;
     short tgt;
 
-    ApproachLinear(flower, 0, 0x200);
+    ApproachLinear(flower, 0, WIGGLER_BLOOM_DECAY);
     if (ApproachLinear2(timer, 0, 1) != 0) {
         if (sub == &Wiggler::TurnTowardAim) {
             bloom = 1;
-            flower = 0x3000;
+            flower = WIGGLER_BLOOM_START;
             busy = 0;
-            face = 0;
+            face = WIGGLER_FACE_IDLE;
         }
         return;
     }
     va.x = 0;
     va.y = -FX32_CONST(16);
-    tgt = aim - 0x1000;
-    ApproachLinear(ang[0], tgt, 0x400);
+    tgt = aim - DEG(22.5);
+    ApproachLinear(ang[0], tgt, DEG(5.625));
     va.Rotate(ang[0]);
     vb.SetSum(&seg[1], &va);
     seg[0].x = vb.x;
     seg[0].y = vb.y;
     {
         short cnt = timer;
-        if ((cnt & 0x10) == 0 || cnt < 0x38)
-            face = 1;
+        if ((cnt & WIGGLER_BLINK_BIT) == 0 || cnt < WIGGLER_BLINK_AFTER)
+            face = WIGGLER_FACE_BLINK;
         else
-            face = 0;
+            face = WIGGLER_FACE_IDLE;
     }
 }
 
@@ -774,20 +864,20 @@ void dScMgHanachan_c::Wiggler::StateWait() {
         bloom = 0;
         busy = 1;
         speedTarget = FX32_CONST(1.0);
-        bobRate = 0x900;
-        face = 4;
-        flash = 0x78;
+        bobRate = WIGGLER_BOB_RATE_RUN;
+        face = WIGGLER_FACE_RUSH;
+        flash = WIGGLER_RUN_FLASH;
         {
             state = sub;
         }
         return;
     }
     (this->*sub)();
-    if (hold != 0x30)
+    if (hold != WIGGLER_HOLD_NOTICE)
         return;
     if (decoy == 0)
         Sound::PlayBank2_2D(NCS_SE_MGS_HGEKIDO);
-    face = 3;
+    face = WIGGLER_FACE_NOTICE;
 }
 
 void dScMgHanachan_c::Wiggler::StateMoveB() {
@@ -796,20 +886,20 @@ void dScMgHanachan_c::Wiggler::StateMoveB() {
     short tgt;
     short cnt;
 
-    ApproachLinear(flower, 0, 0x200);
+    ApproachLinear(flower, 0, WIGGLER_BLOOM_DECAY);
     timer -= 1;
     if (timer == 0) {
         if (sub == &Wiggler::TurnTowardAim) {
             bloom = 1;
-            flower = 0x3000;
+            flower = WIGGLER_BLOOM_START;
             busy = 0;
-            face = 0;
+            face = WIGGLER_FACE_IDLE;
         } else {
             bloom = 0;
             busy = 0;
             speedTarget = FX32_CONST(0.625);
-            bobRate = 0x600;
-            face = 2;
+            bobRate = WIGGLER_BOB_RATE_CRUISE;
+            face = WIGGLER_FACE_CRUISE;
             voice = 0;
             voiceId = NCS_SE_MGS_HWALK;
         }
@@ -818,17 +908,17 @@ void dScMgHanachan_c::Wiggler::StateMoveB() {
     }
     va.x = 0;
     va.y = -FX32_CONST(16);
-    tgt = aim - 0x1000;
-    ApproachLinear(ang[0], tgt, 0x400);
+    tgt = aim - DEG(22.5);
+    ApproachLinear(ang[0], tgt, DEG(5.625));
     va.Rotate(ang[0]);
     vb.SetSum(&seg[1], &va);
     seg[0].x = vb.x;
     seg[0].y = vb.y;
     cnt = timer;
-    if ((cnt & 0x10) == 0 || cnt < 0x38)
-        face = 1;
+    if ((cnt & WIGGLER_BLINK_BIT) == 0 || cnt < WIGGLER_BLINK_AFTER)
+        face = WIGGLER_FACE_BLINK;
     else
-        face = 0;
+        face = WIGGLER_FACE_IDLE;
 }
 
 void dScMgHanachan_c::Wiggler::UpdateSway() {
@@ -849,9 +939,9 @@ void dScMgHanachan_c::Wiggler::Move() {
     int v93;
 
     if (alive != 0) {
-        step = 0x1000;
+        step = FX32_ONE;
         if (speed < FX32_CONST(0.625))
-            step = step >> 2;
+            step = step >> WIGGLER_SLOW_SPEED_SHIFT;
         ApproachLinear(speed, speedTarget, step);
         v.y = -speed;
         v.x = 0;
@@ -868,8 +958,8 @@ void dScMgHanachan_c::Wiggler::Move() {
     if (voiceId != 0 && decoy == 0) {
         v93 = 0;
         if (busy != 0)
-            v93 = 0x1f4;
-        voice = Sound_KeepLoopingWithTrackParams(voice, NCS_SEQARC_SYSTEM, voiceId, 2, 0, v93, 0, 0);
+            v93 = WIGGLER_VOICE_VOLUME_BUSY;
+        voice = Sound_KeepLoopingWithTrackParams(voice, NCS_SEQARC_SYSTEM, voiceId, WIGGLER_VOICE_TRACKS, 0, v93, 0, 0);
     } else {
         voice = 0;
     }
@@ -900,14 +990,14 @@ int dScMgHanachan_c::Wiggler::IsStarVisible() {
 void dScMgHanachan_c::Wiggler::StopIfIdle() {
     if (state == &Wiggler::TurnTowardAim) {
         busy = 0;
-        timer = 96;
+        timer = WIGGLER_RETARGET_FRAMES;
         if (decoy == 0) {
             Sound::PlayBank2_2D(NCS_SE_MGS_HAJIKE);
         }
         state = &Wiggler::StateMoveA;
     } else {
         if (state != &Wiggler::StateWait) {
-            hold = 0x31;
+            hold = WIGGLER_HOLD_START;
             sub = saved;
             Sound::PlayBank2_2D(NCS_SE_MGS_HDAMAGE);
         }
@@ -919,12 +1009,12 @@ void dScMgHanachan_c::Wiggler::StopIfIdle() {
 void dScMgHanachan_c::Wiggler::OnTouched() {
     if (state == &Wiggler::TurnTowardAim) {
         busy = 0;
-        timer = 96;
+        timer = WIGGLER_RETARGET_FRAMES;
         if (decoy == 0)
             Sound::PlayBank2_2D(NCS_SE_MGS_HAJIKE);
         state = &Wiggler::StateMoveA;
     } else {
-        face = 5;
+        face = WIGGLER_FACE_TOUCHED;
         popCount = 0;
         sub = saved;
         state = &Wiggler::Update;
@@ -933,18 +1023,18 @@ void dScMgHanachan_c::Wiggler::OnTouched() {
 
 void dScMgHanachan_c::Wiggler::SetCruiseSpeed() {
     speedTarget = FX32_CONST(0.625);
-    bobRate = 0x600;
+    bobRate = WIGGLER_BOB_RATE_CRUISE;
     flash = 0;
     busy = 0;
     bloom = 0;
-    face = 2;
+    face = WIGGLER_FACE_CRUISE;
 }
 
 void dScMgHanachan_c::Wiggler::Retarget(int v) {
     tries++;
-    if (saved == &Wiggler::TurnTowardAim && tries < 3) {
+    if (saved == &Wiggler::TurnTowardAim && tries < WIGGLER_MAX_RETRIES) {
         busy = 0;
-        timer = (RandomIntInternal(&gActorRng.value) & 0x20) + 0x60;
+        timer = (RandomIntInternal(&gActorRng.value) & WIGGLER_RETARGET_FRAMES_RAND) + WIGGLER_RETARGET_FRAMES_BASE;
         if (tries == 1) {
             sub = &Wiggler::TurnTowardAim;
             saved = sub;
@@ -958,7 +1048,7 @@ void dScMgHanachan_c::Wiggler::Retarget(int v) {
         state = &Wiggler::StateMoveB;
     } else {
         speed = 0;
-        hold = (v >> 12) / 4 + 0x31;
+        hold = (v >> 12) / 4 + WIGGLER_HOLD_START;
         sub = saved;
         state = &Wiggler::StateWait;
     }
@@ -969,19 +1059,19 @@ void dScMgHanachan_c::Wiggler::Retarget(int v) {
 int dScMgHanachan_c::Wiggler::GetFrame(int) {
     int frame = 0;
     if (busy != 0) {
-        if (flash > 0x20) {
+        if (flash > WIGGLER_FLASH_FAST) {
             frame = 1;
-        } else if (flash > 0x10) {
-            face = 3;
-            frame = 5;
+        } else if (flash > WIGGLER_FLASH_SLOW) {
+            face = WIGGLER_FACE_NOTICE;
+            frame = 5; /* OAM::Render animation frame */
         } else if (flash > 0) {
-            frame = 4;
+            frame = 4; /* OAM::Render animation frame */
         }
     } else if (state == &Wiggler::StateWait || state == &Wiggler::StateHold) {
-        if (hold < 0x10)
-            frame = 5;
-        else if (hold < 0x20)
-            frame = 4;
+        if (hold < WIGGLER_HOLD_FRAME_NEAR)
+            frame = 5; /* OAM::Render animation frame */
+        else if (hold < WIGGLER_HOLD_FRAME_FAR)
+            frame = 4; /* OAM::Render animation frame */
         else
             frame = 0;
     } else {
@@ -995,13 +1085,13 @@ int dScMgHanachan_c::Wiggler::GetFlag(int n) {
     case 0:
         return face;
     case 1:
-        return ((struct B72 *)&color)->f0 + 7;
-    case 2:
-        return ((struct B72 *)&color)->f1 + 7;
-    case 3:
-        return ((struct B72 *)&color)->f2 + 7;
+        return ((struct B72 *)&color)->f0 + WIGGLER_COLOR_SPRITE_BASE;
+    case 2: /* colour field f1 of the second body segment */
+        return ((struct B72 *)&color)->f1 + WIGGLER_COLOR_SPRITE_BASE;
+    case 3: /* colour field f2 of the third body segment */
+        return ((struct B72 *)&color)->f2 + WIGGLER_COLOR_SPRITE_BASE;
     default:
-        return ((struct B72 *)&color)->f3 + 7;
+        return ((struct B72 *)&color)->f3 + WIGGLER_COLOR_SPRITE_BASE;
     }
 }
 
@@ -1019,13 +1109,13 @@ int Hana_PickUnused(int n, int mask) {
 
     v = (unsigned short)(mask & RandomIntInternal(&gActorRng.value));
     if (found)
-        v = sHanaPickedLow | (unsigned short)(v & 0xf0);
+        v = sHanaPickedLow | (unsigned short)(v & WIGGLER_COLOR_OWN_MASK);
 
     for (i = 0; i < n; i++) {
         if (v == sHanaUsedIds[i]) {
             v = (unsigned short)(mask & RandomIntInternal(&gActorRng.value));
             if (found)
-                v = sHanaPickedLow | (unsigned short)(v & 0xf0);
+                v = sHanaPickedLow | (unsigned short)(v & WIGGLER_COLOR_OWN_MASK);
             i = -1;
         }
     }
@@ -1037,7 +1127,7 @@ int Hana_PickUnused(int n, int mask) {
 void Hana_ChooseStarWiggler(int count) {
     int i, j;
     fx32 r;
-    sHanaPickedLow = (short)(RandomIntInternal(&gActorRng.value) & 0xf);
+    sHanaPickedLow = (short)(RandomIntInternal(&gActorRng.value) & WIGGLER_COLOR_SHARED_MASK);
     sHanaPickedCount = (short)count;
     for (i = 0; i < count; i++) {
         r = RAND_FX();
@@ -1056,14 +1146,14 @@ void Hana_ChooseStarWiggler(int count) {
 }
 
 int Hana_PickMoveKind(void) {
-    int v = 3;
+    int v = WIGGLER_PATTERN_PATH_A;
     fx32 r = RAND_FX();
     if (r < FX32_CONST(0.25))
-        v = 0;
+        v = WIGGLER_PATTERN_PATH_C;
     else if (r < FX32_CONST(0.5))
-        v = 1;
+        v = WIGGLER_PATTERN_PATH_B;
     else if (r < FX32_CONST(0.75))
-        v = 2;
+        v = WIGGLER_PATTERN_BOUNCE;
     return v;
 }
 
@@ -1115,10 +1205,10 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
     if (bloom != 0)
         return;
 
-    UpdateAngle(ang[1], aim, 8, DEG(1.40625));
+    UpdateAngle(ang[1], aim, WIGGLER_HEAD_TURN_DIV, DEG(1.40625));
 
-    segmentIndex = 2;
-    step = 2;
+    segmentIndex = WIGGLER_FIRST_FOLLOWER;
+    step = WIGGLER_FOLLOW_TURN_DIV;
     zero = 0;
     angleStep = DEG(1.40625);
 
@@ -1155,7 +1245,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
         s16 dd = (s16)(aim - ang[1]);
         headOffset.x = 0;
         headOffset.y = -FX32_CONST(16);
-        UpdateAngle(ang[0], (s16)(ang[1] + dd), 8, DEG(1.40625));
+        UpdateAngle(ang[0], (s16)(ang[1] + dd), WIGGLER_HEAD_TURN_DIV, DEG(1.40625));
     }
     headOffset.Rotate(ang[0]);
     segments = seg;
@@ -1169,9 +1259,9 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
     Vector2 headOffset;
     Vector2 segmentPosition;
     Vector2 headPosition;
-    int segmentIndex = 4;
+    int segmentIndex = HANA_LAST_SEGMENT;
     Vector2 *segment = &seg[segmentIndex];
-    int baseSpacing = 0x8000;
+    int baseSpacing = WIGGLER_TAIL_SPACING;
     int previousIndex;
 
     for (; segmentIndex >= 1; segmentIndex--) {
@@ -1202,7 +1292,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
         seg[previousIndex].x = segmentPosition.x;
         seg[previousIndex].y = segmentPosition.y;
         segment--;
-        baseSpacing -= 0x2000;
+        baseSpacing -= WIGGLER_SEGMENT_SPACING;
     }
     headOffset.x = 0;
     headOffset.y = -FX32_CONST(16);
@@ -1220,7 +1310,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
     Vector2 headOffset;
     Vector2 segmentPosition;
     Vector2 headPosition;
-    int segmentIndex = 2;
+    int segmentIndex = WIGGLER_FIRST_FOLLOWER;
     Vector2 *segment = &seg[segmentIndex];
     int previousIndex;
 
@@ -1229,7 +1319,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
         segmentOffset.SetDiff(segment, &seg[previousIndex]);
         if (segmentOffset.Normalize() != 0) {
             s16 offsetAngle, previousAngle, targetAngle, bendExcess, angleDifference, currentAngle;
-            segmentOffset.Scale((segmentIndex * 2 + 0x10) << 12);
+            segmentOffset.Scale((segmentIndex * 2 + WIGGLER_SEGMENT_LENGTH_BASE) << 12);
             offsetAngle = cstd::atan2(segmentOffset.x, segmentOffset.y);
             previousAngle = ang[previousIndex];
             bendExcess = 0;
@@ -1275,8 +1365,8 @@ void dScMgHanachan_c::Wiggler::CheckOffLeftA() {
 }
 
 void dScMgHanachan_c::Wiggler::StartPathA(int n) {
-    int b = n % 3;
-    int a = n / 3;
+    int b = n % WIGGLER_PATH_A_GROUP;
+    int a = n / WIGGLER_PATH_A_GROUP;
     int rA, rB, rC, rD;
     int g1;
     int cm, dm;
@@ -1284,23 +1374,23 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
 
     speed = FX32_CONST(0.625);
     speedTarget = FX32_CONST(0.625);
-    g1 = sHanaFieldWigglerCount / 3 - 1;
+    g1 = sHanaFieldWigglerCount / WIGGLER_PATH_A_GROUP - 1;
 
     rA = FX_Div(a << 12, g1 << 12);
     rB = FX_Div((g1 - a) << 12, g1 << 12);
     rC = FX_Div(b << 12, FX32_CONST(2));
-    rD = FX_Div((2 - b) << 12, FX32_CONST(2));
+    rD = FX_Div((WIGGLER_PATH_A_GROUP - 1 - b) << 12, FX32_CONST(WIGGLER_PATH_A_GROUP - 1));
 
     if (a & 1) {
-        aim = -0x4000;
-        bob = -0x8000;
-        cm = 0x8000;
-        dm = 0xfe000;
+        aim = -DEG(90);
+        bob = -DEG(180);
+        cm = FX32_CONST(8);
+        dm = FX32_CONST(254);
     } else {
-        aim = 0x4000;
+        aim = DEG(90);
         bob = 0;
-        cm = 0x100000;
-        dm = 0xa000;
+        cm = FX32_CONST(256);
+        dm = FX32_CONST(10);
     }
 
     {
@@ -1311,7 +1401,7 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
         base.y = 0;
         delta = 0;
         base.x = FX_MUL(cm, rC) + FX_MUL(dm, rD);
-        base.y = (int)((((long long)rA << 16) + 0x800) >> 12) + FX_MUL(rB, 0xb0000);
+        base.y = (int)((((long long)rA << 16) + FX32_CONST(0.5)) >> 12) + FX_MUL(rB, FX32_CONST(176));
 
         for (; i < HANA_NUM_SEGMENTS; i++) {
             seg[i].x = base.x;
@@ -1321,7 +1411,7 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
             else
                 seg[i].x -= delta;
             ang[i] = aim;
-            delta += 0x20000;
+            delta += WIGGLER_FILE_SPACING;
         }
     }
 
@@ -1394,7 +1484,7 @@ void dScMgHanachan_c::Wiggler::StartBounce(int) {
     aim = (short)((ang[0] + ang[1]) >> 1);
     ClampToScreen();
     StepSegmentsC();
-    timer = 30;
+    timer = WIGGLER_BOUNCE_FIRST_TURN;
     voice = 0;
     voiceId = NCS_SE_MGS_HWALK;
     state = &Wiggler::MoveBounce;
@@ -1431,19 +1521,19 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
     A = FX_Div(idx << 12, n1 << 12);
     B = FX_Div((n1 - idx) << 12, n1 << 12);
 
-    p = (n1 - 2) << 3;
-    valY = FX_MUL(((0x28 - p) << 12), A) + FX_MUL(((p + 0x98) << 12), B);
+    p = (n1 - WIGGLER_PATH_SPREAD_FROM) << 3; /* 8 px more per field wiggler beyond three */
+    valY = FX_MUL(((WIGGLER_PATH_B_TOP_Y - p) << 12), A) + FX_MUL(((p + WIGGLER_PATH_B_BOTTOM_Y) << 12), B);
 
     pos.y = 0;
     pos.x = 0;
     pos.y = valY;
 
     if (RandomIntInternal(&gActorRng.value) & WIGGLER_RANDOM_HEADING_BIT) {
-        aim = -0x4000;
+        aim = -DEG(90);
         pos.x = FX32_CONST(128);
         pos.x += RAND_FX() << 7;
     } else {
-        aim = 0x4000;
+        aim = DEG(90);
         pos.x = FX32_CONST(128);
         pos.x -= RAND_FX() << 7;
     }
@@ -1456,7 +1546,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
         else
             seg[i].x -= off;
         ang[i] = aim;
-        off += 0x20000;
+        off += WIGGLER_FILE_SPACING;
     }
 
     StepSegmentsC();
@@ -1467,7 +1557,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
 }
 
 void dScMgHanachan_c::Wiggler::TurnTowardAim() {
-    ApproachLinear(ang[0], (short)(aim - 0x2000), 0x100);
+    ApproachLinear(ang[0], (short)(aim - DEG(45)), DEG(1.40625));
 }
 
 void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
@@ -1479,35 +1569,35 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
     int lastIndex, indexWeight, reverseWeight, spacingOffset, segmentIndex, previousIndex;
 
     bloom = 1;
-    flower = 0x3000;
-    face = 0;
-    bobRate = 0x200;
+    flower = WIGGLER_BLOOM_START;
+    face = WIGGLER_FACE_IDLE;
+    bobRate = WIGGLER_BOB_RATE_SLOW;
     speed = 0;
     speedTarget = 0;
 
     lastIndex = sHanaFieldWigglerCount - 1;
     indexWeight = FX_Div(wigglerIndex << 12, lastIndex << 12);
     reverseWeight = FX_Div((lastIndex - wigglerIndex) << 12, lastIndex << 12);
-    spacingOffset = (lastIndex - 2) * 8;
+    spacingOffset = (lastIndex - WIGGLER_PATH_SPREAD_FROM) * 8; /* 8 px more per field wiggler beyond three */
 
     initialHead.y = 0;
     initialHead.y =
-        (int)(((long long)((0x40 - spacingOffset) << 12) * indexWeight + 0x800) >> 12) +
-        (int)(((long long)((spacingOffset + 0x98) << 12) * reverseWeight + 0x800) >> 12);
+        (int)(((long long)((WIGGLER_PATH_C_TOP_Y - spacingOffset) << 12) * indexWeight + FX32_CONST(0.5)) >> 12) +
+        (int)(((long long)((spacingOffset + WIGGLER_PATH_B_BOTTOM_Y) << 12) * reverseWeight + FX32_CONST(0.5)) >> 12);
     initialHead.x = 0;
     if (wigglerIndex & 1)
         initialHead.x = FX32_CONST(168);
     else
         initialHead.x = FX32_CONST(56);
 
-    aim = -0x8000;
+    aim = -DEG(180);
     seg[0] = initialHead;
-    ang[0] = aim - 0x2000;
+    ang[0] = aim - DEG(45);
 
     for (segmentIndex = 1; segmentIndex < HANA_NUM_SEGMENTS; segmentIndex++) {
         previousIndex = segmentIndex - 1;
         segmentOffset.x = 0;
-        segmentOffset.y = (segmentIndex * 2 + 0x10) << 12;
+        segmentOffset.y = (segmentIndex * 2 + WIGGLER_SEGMENT_LENGTH_BASE) << 12;
         segmentOffset.Rotate((s16)(ang[previousIndex] + DEG(45)));
         ang[segmentIndex] = ang[previousIndex] + DEG(45);
         segmentPosition.SetSum(&seg[previousIndex], &segmentOffset);
@@ -1519,7 +1609,7 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
 
     headOffset.x = 0;
     headOffset.y = -FX32_CONST(16);
-    ang[0] = aim - 0x2000;
+    ang[0] = aim - DEG(45);
     headOffset.Rotate(ang[0]);
     headPosition.SetSum(&seg[1], &headOffset);
     seg[0].x = headPosition.x;
@@ -1537,30 +1627,30 @@ void dScMgHanachan_c::Wiggler::Spawn(int slot, int roundNo) {
     decoy = 1;
     index = slot;
     tries = 0;
-    bob = (short)(RandomIntInternal(&gActorRng.value) & 0xfff0);
-    bobRate = 0x600;
+    bob = (short)(RandomIntInternal(&gActorRng.value) & WIGGLER_BOB_PHASE_MASK);
+    bobRate = WIGGLER_BOB_RATE_CRUISE;
     busy = 0;
     bloom = 0;
-    face = 2;
+    face = WIGGLER_FACE_CRUISE;
     round = roundNo;
     alive = 1;
 
     for (i = 0; i < HANA_NUM_SEGMENTS; i++)
-        stretch[i] = 0x10000;
+        stretch[i] = WIGGLER_STRETCH_START;
 
-    color = (short)Hana_PickUnused(slot, 0xff);
+    color = (short)Hana_PickUnused(slot, WIGGLER_COLOR_ID_MASK);
 
     switch (sHanaRoundPattern) {
-    case 0:
+    case WIGGLER_PATTERN_PATH_C:
         StartPathC(slot);
         return;
-    case 1:
+    case WIGGLER_PATTERN_PATH_B:
         StartPathB(slot);
         return;
-    case 2:
+    case WIGGLER_PATTERN_BOUNCE:
         StartBounce(slot);
         return;
-    case 3:
+    case WIGGLER_PATTERN_PATH_A:
     default:
         StartPathA(slot);
         return;
@@ -1599,7 +1689,7 @@ s32 dScMgHanachan_c::Render() {
         OamAttr **e = sHanaTextSpritesByLanguage[idx];
         OamAttr *f = e[3];
         DrawOamSprite(f, HANA_CAPTION_X, HANA_CAPTION_Y, 0);
-        Mg_DrawNumberRotated(HANA_TIMER_X, HANA_TIMER_Y, mTimeLeft, 1, -1, 0x800, 0);
+        Mg_DrawNumberRotated(HANA_TIMER_X, HANA_TIMER_Y, mTimeLeft, 1, -1, HANA_TIMER_SCALE, 0);
     }
 
     return 1;
@@ -1836,7 +1926,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
     } else {
         int ret = Hana_PickMoveKind();
         sHanaRoundPattern = ret;
-        if (ret == 3) {
+        if (ret == WIGGLER_PATTERN_PATH_A) {
             sHanaFieldWigglerCount = HANA_ALL_MOVES_WIGGLERS;
         } else {
             unsigned int rnd = RandomIntInternal(&gActorRng.value) & HANA_RAND_MASK;
@@ -1845,9 +1935,9 @@ void dScMgHanachan_c::Phase_SetupRound() {
     }
 
     if (mLevel < HANA_SCRIPTED_LEVELS)
-        Hana_ChooseStarWiggler(2);
+        Hana_ChooseStarWiggler(HANA_STARS_SCRIPTED);
     else
-        Hana_ChooseStarWiggler(3);
+        Hana_ChooseStarWiggler(HANA_STARS_RANDOM);
 
     {
         int i = 0;
@@ -1923,18 +2013,18 @@ s32 dScMgHanachan_c::InitResources() {
     mCreditsShown = mCredits;
     Mg_SetTopScreenYOffset(HANA_TOP_SCREEN_Y_OFFSET);
     StartRound(-1);
-    *sHanaBackgroundParts[0] = (*sHanaBackgroundParts[0] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[1] = (*sHanaBackgroundParts[1] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[2] = (*sHanaBackgroundParts[2] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[3] = (*sHanaBackgroundParts[3] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[4] = (*sHanaBackgroundParts[4] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[5] = (*sHanaBackgroundParts[5] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[6] = (*sHanaBackgroundParts[6] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[7] = (*sHanaBackgroundParts[7] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[8] = (*sHanaBackgroundParts[8] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[9] = (*sHanaBackgroundParts[9] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[10] = (*sHanaBackgroundParts[10] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
-    *sHanaBackgroundParts[11] = (*sHanaBackgroundParts[11] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[0] = (*sHanaBackgroundParts[0] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 0 of 12
+    *sHanaBackgroundParts[1] = (*sHanaBackgroundParts[1] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 1 of 12
+    *sHanaBackgroundParts[2] = (*sHanaBackgroundParts[2] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 2 of 12
+    *sHanaBackgroundParts[3] = (*sHanaBackgroundParts[3] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 3 of 12
+    *sHanaBackgroundParts[4] = (*sHanaBackgroundParts[4] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 4 of 12
+    *sHanaBackgroundParts[5] = (*sHanaBackgroundParts[5] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 5 of 12
+    *sHanaBackgroundParts[6] = (*sHanaBackgroundParts[6] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 6 of 12
+    *sHanaBackgroundParts[7] = (*sHanaBackgroundParts[7] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 7 of 12
+    *sHanaBackgroundParts[8] = (*sHanaBackgroundParts[8] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 8 of 12
+    *sHanaBackgroundParts[9] = (*sHanaBackgroundParts[9] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 9 of 12
+    *sHanaBackgroundParts[10] = (*sHanaBackgroundParts[10] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 10 of 12
+    *sHanaBackgroundParts[11] = (*sHanaBackgroundParts[11] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 11 of 12
     return 1;
 }
 
@@ -1957,7 +2047,7 @@ void Hana_LoadBackground(void) {
     ncg = LoadFile(ASSET_D_2D_MG_BG_HANA_SAGASE2_NCG_BIN);
     nsc = LoadFile(ASSET_D_2D_MG_BG_HANA_SAGASE2_NSC_BIN);
     ncl = LoadFile(ASSET_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN);
-    G2S_SetBG3Priority(2);
+    G2S_SetBG3Priority(HANA_SUB_BG3_PRIORITY);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                           GX_BG_CHARBASE_0x14000);
     DecompressLZ16(ncg, G2S_GetBG3CharPtr());

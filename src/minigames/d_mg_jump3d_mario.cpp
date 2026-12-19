@@ -125,10 +125,10 @@ void Jump3D_SetTuning(int a) {
     int b;
     if (a > 0x3000) a = 0x3000;
     b = FX_Sqrt(a);
-    sJump3DFallSpeed = FX_MUL(b, -0x2400);
+    sJump3DFallSpeed = FX_MUL(b, -FX32_CONST(2.25));
     sJump3DGravityStep = FX_MUL(a, 0xe0);
     sJump3DRiseVy = FX_MUL(b, 0x4c00);
-    sJump3DMoveSpeed = FX_MUL(b, 0x200);
+    sJump3DMoveSpeed = FX_MUL(b, FX32_CONST(0.125));
     sJump3DStartVx = FX_MUL(b, 0x180);
     sJump3DBounceVy = FX_MUL(b, 0x5000);
 }
@@ -462,7 +462,7 @@ void dMgJump3DMario_c::StateDamp()
         EnterRespawn();
         return;
     }
-    mVel.x = FX_MUL(mVel.x, 0xc00);
+    mVel.x = FX_MUL(mVel.x, FX32_CONST(0.75));
     if (mPos.x < -kWallX) {
         mPos.x = -kWallX;
         return;
@@ -636,7 +636,7 @@ void dMgJump3DMario_c::StateMove()
     {
         int pos = mPos.x;
         if (pos < -kWallX && mVel.x < 0) {
-            mVel.x = -FX_MUL(mVel.x, 0xd00);
+            mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
             if (mVel.y > 0) {
                 mAnimIdx = 2;
                 mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
@@ -644,7 +644,7 @@ void dMgJump3DMario_c::StateMove()
                 Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
             }
         } else if (pos > kWallX && mVel.x > 0) {
-            mVel.x = -FX_MUL(mVel.x, 0xd00);
+            mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
             if (mVel.y > 0) {
                 mAnimIdx = 2;
                 mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
@@ -747,7 +747,7 @@ void dMgJump3DMario_c::StateBounce()
     }
 
     if (mPos.x < -kWallX && mVel.x < 0) {
-        mVel.x = -FX_MUL(mVel.x, 0xd00);
+        mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
         if (mVel.y > 0) {
             mAnimIdx = 2;
             mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
@@ -755,7 +755,7 @@ void dMgJump3DMario_c::StateBounce()
             Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
         }
     } else if (mPos.x > kWallX && mVel.x > 0) {
-        mVel.x = -FX_MUL(mVel.x, 0xd00);
+        mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
         if (mVel.y > 0) {
             mAnimIdx = 2;
             mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);

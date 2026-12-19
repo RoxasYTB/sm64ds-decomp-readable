@@ -31,6 +31,7 @@
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 #include "mg_display_mode_ids.h"
+#include "mg_number.h"
 
 struct SlotCharNos {
     int v[3];
@@ -38,6 +39,26 @@ struct SlotCharNos {
 /* The banner files: 29 graphics, loaded together. An MgBanner whose mFileIndex
    is MG_BANNER_FILE_NUM shows nothing. */
 #define MG_BANNER_FILE_NUM 29
+#define MG_BANNER_OAM_END       0xffff /* attr3 of the last record of a banner's OAM list */
+#define MG_BANNER_OAM_X_SIGN    0x100  /* an OAM record's x is 9 bits signed: from here on it is negative */
+#define MG_BANNER_OAM_X_WRAP    0x200
+#define MG_BANNER_SQUEEZE_RATE  0xcc   /* squeeze amount gained per fixed-point frame of the timer */
+#define MG_BANNER_DIGIT_W       0x10   /* px width of a level digit */
+#define MG_BANNER_RADIX         10
+#define MG_BANNER_DROP_DELAY    48     /* frames before a dropped banner starts moving */
+#define MG_BANNER_DROP_SPEED    16     /* px per frame of the drop */
+#define MG_BANNER_DROP_START_DY 96     /* px above the top of the screen where it starts */
+#define MG_BANNER_FALL_START_Y  96
+#define MG_BANNER_BURST_PARTICLES 32   /* a full turn in 11.25 degree steps */
+#define MG_BANNER_BURST_LIFE_RAND 60   /* the burst particles live 90 to 150 frames */
+#define MG_BANNER_BURST_LIFE_MIN  90
+#define MG_BANNER_ZOOM_HOLD     0x1e   /* frames the zoom holds after one frame per four OAM records */
+#define MG_BANNER_OFFSCREEN_RIGHT 320  /* px where a banner sliding in from the right starts */
+#define MG_BANNER_OFFSCREEN_LEFT  (-0x40)
+#define MG_BANNER_OFFSCREEN_BOTTOM 200
+#define MG_BANNER_OFFSCREEN_TOP   (-8)
+#define MG_BANNER_SLIDE_X_SPEED 0x10   /* px per frame of a horizontal slide */
+#define MG_BANNER_SLIDE_Y_SPEED 4      /* ... and of a vertical one */
 
 struct Entry {
     int file;
@@ -1205,7 +1226,7 @@ extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen,
             DecompressLZ16(sMgBannerFiles[file], chars + MG_BANNER_SLOT2_CHARS);
             if (mirrorChars != 0)
                 DecompressLZ16(sMgBannerFiles[file], mirrorChars + MG_BANNER_SLOT2_CHARS);
-            e->mGfxSlot = 2;
+            e->mGfxSlot = 2; // the third banner graphics slot, loaded at MG_BANNER_SLOT2_CHARS
             sMgBannerGfxSlotUsed[2] = 1;
             break;
         }
@@ -1226,26 +1247,26 @@ extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen,
     } else {
         switch (file) {
         case MG_BANNER_DRAW:
-            e->mStyle = 7;
+            e->mStyle = MG_BANNER_STYLE_ZOOM_B;
             break;
         case MG_BANNER_LEVEL_CLEAR: case MG_BANNER_GOAL: case MG_BANNER_HI_SCORE:
         case MG_BANNER_PERFECT: case MG_BANNER_ESPER: case MG_BANNER_SUPER_ESPER:
-            e->mStyle = 8;
+            e->mStyle = MG_BANNER_STYLE_ZOOM_BURST_A;
             break;
         case MG_BANNER_GAME_OVER: case MG_BANNER_TIME_OVER:
-            e->mStyle = 9;
+            e->mStyle = MG_BANNER_STYLE_POP_SPIN_A;
             break;
         case MG_BANNER_RETRY:
-            e->mStyle = 3;
+            e->mStyle = MG_BANNER_STYLE_SLIDE_LEFT;
             break;
         case MG_BANNER_GIVE_UP: case MG_BANNER_QUIT:
-            e->mStyle = 4;
+            e->mStyle = MG_BANNER_STYLE_SLIDE_RIGHT;
             break;
         case MG_BANNER_LEVEL:
-            e->mStyle = 0xc;
+            e->mStyle = MG_BANNER_STYLE_LEVEL_NUMBER;
             break;
         default:
-            e->mStyle = 0;
+            e->mStyle = MG_BANNER_STYLE_NONE;
             break;
         }
     }
@@ -1272,19 +1293,19 @@ void MgBanner::DrawLevelNumber() {
     int w;
     unsigned long left;
     n = Mg_GetLevel() + 1;
-    if (oamX > 0x100) {
-        oamX -= 0x200;
+    if (oamX > MG_BANNER_OAM_X_SIGN) {
+        oamX -= MG_BANNER_OAM_X_WRAP;
     }
     if (oamX < 0) {
         oamX = -oamX;
     }
-    x = mX + oamX + 0x10;
-    w = 0x10;
+    x = mX + oamX + MG_BANNER_DIGIT_W;
+    w = MG_BANNER_DIGIT_W;
     {
         int p = 1;
         while (p < n) {
-            p *= 10;
-            w += 0x10;
+            p *= MG_BANNER_RADIX;
+            w += MG_BANNER_DIGIT_W;
         }
     }
     /* both draws shift left by w/2; w grows 0x10 per power of ten below n */
@@ -1295,7 +1316,7 @@ void MgBanner::DrawLevelNumber() {
     left = w >> 1;
     left = originX - left;
     Mg_RenderSpriteOn((OamAttr *)mOam, left, mY, mScreen, mPriority);
-    Mg_DrawBigNumber(x, mY, n, mScreen, mPriority, 2, 0);
+    Mg_DrawBigNumber(x, mY, n, mScreen, mPriority, MG_BIGNUM_START, 0);
 }
 
 void MgBanner::SetupNone() {}
@@ -1306,11 +1327,11 @@ void MgBanner::DrawSpin() {
     Matrix2x2 m;
     u16 flag;
     do {
-        int mm = FX_MUL(FX_SinIdx(angle >> 4), 0x800);
+        int mm = FX_MUL(FX_SinIdx(angle >> 4), FX32_CONST(0.5));
         int cos1 = FX_CosIdx((u16)mm >> 4);
         int sin1 = FX_SinIdx((u16)mm >> 4);
-        int fc = FX_MUL(cos1, 0x1000);
-        int fs = FX_MUL(sin1, 0x1000);
+        int fc = FX_MUL(cos1, FX32_ONE);
+        int fs = FX_MUL(sin1, FX32_ONE);
         m.m00 = fc;
         m.m11 = fc;
         m.m01 = fs;
@@ -1319,48 +1340,48 @@ void MgBanner::DrawSpin() {
         angle = (u16)(angle + DEG(90));
         flag = oam->attr3;
         oam++;
-    } while (flag != 0xffff);
+    } while (flag != MG_BANNER_OAM_END);
 }
 
 void MgBanner::UpdateSpin() {
-    if (ApproachLinear(mTimer, mTimerEnd, 0x1000)) {
+    if (ApproachLinear(mTimer, mTimerEnd, FX32_ONE)) {
         mTimer = 0;
     }
 }
 
 void MgBanner::StartSpin() {
     mTimer = 0;
-    mTimerEnd = 0x27000;
+    mTimerEnd = FX32_CONST(39);
     mBehavior = &MgBanner::UpdateSpin;
     mRender = &MgBanner::DrawSpin;
 }
 
 void MgBanner::UpdateDrop() {
-    if (mTimer < 48) {
+    if (mTimer < MG_BANNER_DROP_DELAY) {
         mTimer++;
         return;
     }
-    if (ApproachLinear2(mY, mTargetY, 16)) {
+    if (ApproachLinear2(mY, mTargetY, MG_BANNER_DROP_SPEED)) {
         StartSpin();
     }
 }
 
 void MgBanner::SetupDrop() {
     mTimer = 0;
-    mY = -(sMgTopScreenYOffset + 96);
+    mY = -(sMgTopScreenYOffset + MG_BANNER_DROP_START_DY);
 }
 
 void MgBanner::DrawWave() {
     GXOamAttr *oam = mOam;
     int x = mTimer >> 2;
-    int t = 0x1000;
+    int t = FX32_ONE;
     u16 flag;
     do {
-        int v = 0x1000;
+        int v = FX32_ONE;
         int d = x - t;
         if (d < 0) d = -d;
-        if (d < 0x1000)
-            v += FX_MUL((0x1000 - d), 0x400);
+        if (d < FX32_ONE)
+            v += FX_MUL((FX32_ONE - d), FX32_CONST(0.25));
         v = FX_Inv(v);
         {
             Matrix2x2 m = {0};
@@ -1368,14 +1389,14 @@ void MgBanner::DrawWave() {
             m.m11 = v;
             Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m);
         }
-        t += 0x1000;
+        t += FX32_ONE;
         flag = oam->attr3;
         oam++;
-    } while (flag != 0xffff);
+    } while (flag != MG_BANNER_OAM_END);
 }
 
 void MgBanner::UpdateWave() {
-    if (ApproachLinear(mTimer, mTimerEnd, 0x1000)) {
+    if (ApproachLinear(mTimer, mTimerEnd, FX32_ONE)) {
         mTimer = 0;
     }
 }
@@ -1401,13 +1422,13 @@ void MgBanner::StartWaveBurst() {
        for destruction at exit. */
     static Vector2 sBannerWaveFxGravity(0, FX32_CONST(0.046875));
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < MG_BANNER_BURST_PARTICLES; i++) {
         spawnPos.SetSum(&center, &ringOffset);
         burstVel.Rotate(DEG(11.25));
         ringOffset.Rotate(DEG(11.25));
         spawnVel.SetSum(&liftVel, &burstVel);
 
-        Mg_SpawnFx(0, RAND_FX_SCALE(60) + 90, &spawnPos, &spawnVel, &sBannerWaveFxGravity);
+        Mg_SpawnFx(0, RAND_FX_SCALE(MG_BANNER_BURST_LIFE_RAND) + MG_BANNER_BURST_LIFE_MIN, &spawnPos, &spawnVel, &sBannerWaveFxGravity);
     }
 }
 
@@ -1416,40 +1437,40 @@ void MgBanner::DrawSqueeze() {
     unsigned short term;
     if (mTimer == 0)
         return;
-    m = FX_MUL(mTimer, 0xcc);
+    m = FX_MUL(mTimer, MG_BANNER_SQUEEZE_RATE);
     {
         GXOamAttr *oam = mOam;
-        t = FX_MUL(FX_Div(m, 0x1000), 0x1000);
+        t = FX_MUL(FX_Div(m, FX32_ONE), FX32_ONE);
         v = FX_Inv(m);
         {
             Matrix2x2 buf = {0};
             buf.m00 = v;
             buf.m11 = v;
-            t = 0x1000 - t;
+            t = FX32_ONE - t;
             do {
                 s16 x = oam->x;
-                if (x > 0x100)
-                    x -= 0x200;
+                if (x > MG_BANNER_OAM_X_SIGN)
+                    x -= MG_BANNER_OAM_X_WRAP;
                 x = x * t >> 12;
                 Mg_RenderSpriteOnMtx(oam, mX - x, mY, mScreen, mPriority, &buf);
                 term = oam->attr3;
                 oam++;
-            } while (term != 0xffff);
+            } while (term != MG_BANNER_OAM_END);
         }
     }
 }
 
 void MgBanner::UpdateFall() {
-    ApproachLinear(mTimer, mTimerEnd, 0x1000);
-    if (ApproachLinear2(mY, mTargetY, 0x10) == 0)
+    ApproachLinear(mTimer, mTimerEnd, FX32_ONE);
+    if (ApproachLinear2(mY, mTargetY, MG_BANNER_SLIDE_X_SPEED) == 0)
         return;
     StartWaveBurst();
 }
 
 void MgBanner::SetupFall() {
     mTimer = 0;
-    mTimerEnd = 0x14000;
-    mY = 96;
+    mTimerEnd = FX32_CONST(20);
+    mY = MG_BANNER_FALL_START_Y;
 }
 
 void MgBanner::DrawPopSpinA() {
@@ -1458,10 +1479,10 @@ void MgBanner::DrawPopSpinA() {
         return;
     {
         GXOamAttr *oam = mOam;
-        if (mTimer < 0x18000) {
-            int v = 0x2000;
-            if (mTimer >= 0x14000) {
-                v = 0x1000;
+        if (mTimer < FX32_CONST(24)) {
+            int v = FX32_CONST(2);
+            if (mTimer >= FX32_CONST(20)) {
+                v = FX32_ONE;
             } else {
                 int t = FX_Div(FX32_ONE, FX32_CONST(24));
                 v -= FX_MUL(mTimer, t);
@@ -1475,17 +1496,17 @@ void MgBanner::DrawPopSpinA() {
                     Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m);
                     flag = oam->attr3;
                     oam++;
-                } while (flag != 0xffff);
+                } while (flag != MG_BANNER_OAM_END);
             }
         } else {
-            int angle = (u16)(mTimer - 0x18000);
+            int angle = (u16)(mTimer - FX32_CONST(24));
             Matrix2x2 m2;
             do {
-                int mm = FX_MUL(FX_SinIdx(angle >> 4), 0x800);
+                int mm = FX_MUL(FX_SinIdx(angle >> 4), FX32_CONST(0.5));
                 int cos1 = FX_CosIdx((u16)mm >> 4);
                 int sin1 = FX_SinIdx((u16)mm >> 4);
-                int fc = FX_MUL(cos1, 0x1000);
-                int fs = FX_MUL(sin1, 0x1000);
+                int fc = FX_MUL(cos1, FX32_ONE);
+                int fs = FX_MUL(sin1, FX32_ONE);
                 m2.m00 = fc;
                 m2.m11 = fc;
                 m2.m01 = fs;
@@ -1494,7 +1515,7 @@ void MgBanner::DrawPopSpinA() {
                 angle = (u16)(angle + DEG(90));
                 flag = oam->attr3;
                 oam++;
-            } while (flag != 0xffff);
+            } while (flag != MG_BANNER_OAM_END);
         }
     }
 }
@@ -1505,10 +1526,10 @@ void MgBanner::DrawPopSpinB() {
         return;
     {
         GXOamAttr *oam = mOam;
-        if (mTimer < 0x18000) {
-            int v = 0x2000;
-            if (mTimer >= 0x14000) {
-                v = 0x1000;
+        if (mTimer < FX32_CONST(24)) {
+            int v = FX32_CONST(2);
+            if (mTimer >= FX32_CONST(20)) {
+                v = FX32_ONE;
             } else {
                 int t = FX_Div(FX32_ONE, FX32_CONST(24));
                 v -= FX_MUL(mTimer, t);
@@ -1522,17 +1543,17 @@ void MgBanner::DrawPopSpinB() {
                     Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m);
                     flag = oam->attr3;
                     oam++;
-                } while (flag != 0xffff);
+                } while (flag != MG_BANNER_OAM_END);
             }
         } else {
-            int angle = (u16)(mTimer - 0x18000);
+            int angle = (u16)(mTimer - FX32_CONST(24));
             Matrix2x2 m2;
             do {
-                int mm = FX_MUL(FX_SinIdx(angle >> 4), 0x800);
+                int mm = FX_MUL(FX_SinIdx(angle >> 4), FX32_CONST(0.5));
                 int cos1 = FX_CosIdx((u16)mm >> 4);
                 int sin1 = FX_SinIdx((u16)mm >> 4);
-                int fc = FX_MUL(cos1, 0x1000);
-                int fs = FX_MUL(sin1, 0x1000);
+                int fc = FX_MUL(cos1, FX32_ONE);
+                int fs = FX_MUL(sin1, FX32_ONE);
                 m2.m00 = fc;
                 m2.m11 = fc;
                 m2.m01 = fs;
@@ -1541,20 +1562,20 @@ void MgBanner::DrawPopSpinB() {
                 angle = (u16)(angle + DEG(90));
                 flag = oam->attr3;
                 oam++;
-            } while (flag != 0xffff);
+            } while (flag != MG_BANNER_OAM_END);
         }
     }
 }
 
 void MgBanner::UpdatePopSpin() {
-    if (ApproachLinear(mTimer, mTimerEnd, 0x1000)) {
-        mTimer = 0x18000;
+    if (ApproachLinear(mTimer, mTimerEnd, FX32_ONE)) {
+        mTimer = FX32_CONST(24);
     }
 }
 
 void MgBanner::SetupPopSpin() {
     mTimer = 0;
-    mTimerEnd = 0x27000;
+    mTimerEnd = FX32_CONST(39);
 }
 
 int Banner_IsPressFinished(MgBanner *e) {
@@ -1568,7 +1589,7 @@ void MgBanner::DrawPressed() {
     int x = mTimer;
     u16 ang = (unsigned int)x >> 1;
     fx16 s = FX_SinIdx(ang >> 4);
-    int v = FX_Inv(FX_MUL(s, 0x800) + FX32_CONST(1.0));
+    int v = FX_Inv(FX_MUL(s, FX32_CONST(0.5)) + FX32_CONST(1.0));
     Matrix2x2 m = {0};
     u16 flag;
     m.m00 = v;
@@ -1577,31 +1598,31 @@ void MgBanner::DrawPressed() {
         Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m);
         flag = oam->attr3;
         oam++;
-    } while (flag != 0xffff);
+    } while (flag != MG_BANNER_OAM_END);
 
     x = mFileIndex;
-    if (x != 0 && x != 1 && x != 2)
+    if (x != MG_BANNER_RETRY && x != MG_BANNER_GIVE_UP && x != MG_BANNER_QUIT)
         return;
     Mg_RenderSpriteOn(sMgButtonFrameSprites, mX, mY, mScreen, mPriority);
 }
 
 void MgBanner::UpdatePressed() {
-    ApproachLinear(mTimer, mTimerEnd, 0x1000);
+    ApproachLinear(mTimer, mTimerEnd, FX32_ONE);
 }
 
 void Banner_Press(MgBanner *e) {
     sMgBannerButtonsArmed = 0;
     switch (e->mFileIndex) {
-    case 0:
+    case MG_BANNER_RETRY:
         Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
         break;
-    case 1:
-    case 2:
+    case MG_BANNER_GIVE_UP:
+    case MG_BANNER_QUIT:
         Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
         break;
     }
     e->mTimer = 0;
-    e->mTimerEnd = 0x10000;
+    e->mTimerEnd = FX32_CONST(16);
     e->mBehavior = &MgBanner::UpdatePressed;
     e->mRender = &MgBanner::DrawPressed;
 }
@@ -1615,7 +1636,7 @@ void MgBanner::DrawPlain() {
 
 void MgBanner::SetupZoom() {
     mTimer = 0;
-    mTimerEnd = ((mOamCount + 1) << 2) + 0x1e << 0xc;
+    mTimerEnd = ((mOamCount + 1) << 2) + MG_BANNER_ZOOM_HOLD << 0xc;
 }
 
 void MgBanner::DrawZoomA() {
@@ -1624,19 +1645,19 @@ void MgBanner::DrawZoomA() {
     if (val == 0) return;
     {
         GXOamAttr *oam = mOam;
-        if (val < 0x1e000) {
+        if (val < FX32_CONST(30)) {
             int d;
             int scale;
-            if (val < 0x14000) {
+            if (val < FX32_CONST(20)) {
                 int t;
-                d = FX_MUL(val, 0x100);
+                d = FX_MUL(val, FX32_CONST(0.0625));
                 t = FX_Div(d, FX32_CONST(1.25));
-                scale = FX_MUL(t, 0x1400);
+                scale = FX_MUL(t, FX32_CONST(1.25));
             } else {
-                int a = FX_MUL((val - 0x14000), 0x66);
-                int b = 0x1400 - a;
-                int t = FX_Div(b - 0x1000, FX32_CONST(0.25));
-                scale = (0x1000 - t) + FX_MUL(t, 0x1400);
+                int a = FX_MUL((val - FX32_CONST(20)), FX32_CONST(0.0249));
+                int b = FX32_CONST(1.25) - a;
+                int t = FX_Div(b - FX32_ONE, FX32_CONST(0.25));
+                scale = (FX32_ONE - t) + FX_MUL(t, FX32_CONST(1.25));
                 d = b;
             }
             d = FX_Inv(d);
@@ -1647,23 +1668,23 @@ void MgBanner::DrawZoomA() {
                 scale = FX32_CONST(1.0) - scale;
                 do {
                     s16 x = oam->x;
-                    if (x > 0x100)
-                        x -= 0x200;
+                    if (x > MG_BANNER_OAM_X_SIGN)
+                        x -= MG_BANNER_OAM_X_WRAP;
                     x = x * scale >> 12;
                     Mg_RenderSpriteOnMtx(oam, mX - x, mY, mScreen, mPriority, &m);
                     flag = oam->attr3;
                     oam++;
-                } while (flag != 0xffff);
+                } while (flag != MG_BANNER_OAM_END);
             }
         } else {
-            int idx = (val - 0x1e000) >> 2;
-            int i = 0x1000;
+            int idx = (val - FX32_CONST(30)) >> 2;
+            int i = FX32_ONE;
             do {
                 int diff = idx - i;
-                int r = 0x1000;
+                int r = FX32_ONE;
                 if (diff < 0) diff = -diff;
-                if (diff < 0x1000) {
-                    r += FX_MUL((0x1000 - diff), 0x400);
+                if (diff < FX32_ONE) {
+                    r += FX_MUL((FX32_ONE - diff), FX32_CONST(0.25));
                 }
                 r = FX_Inv(r);
                 {
@@ -1672,10 +1693,10 @@ void MgBanner::DrawZoomA() {
                     m2.m11 = r;
                     Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m2);
                 }
-                i += 0x1000;
+                i += FX32_ONE;
                 flag = oam->attr3;
                 oam++;
-            } while (flag != 0xffff);
+            } while (flag != MG_BANNER_OAM_END);
         }
     }
 }
@@ -1686,19 +1707,19 @@ void MgBanner::DrawZoomB() {
     if (val == 0) return;
     {
         GXOamAttr *oam = mOam;
-        if (val < 0x1e000) {
+        if (val < FX32_CONST(30)) {
             int d;
             int scale;
-            if (val < 0x14000) {
+            if (val < FX32_CONST(20)) {
                 int t;
-                d = FX_MUL(val, 0x100);
+                d = FX_MUL(val, FX32_CONST(0.0625));
                 t = FX_Div(d, FX32_CONST(1.25));
-                scale = FX_MUL(t, 0x1400);
+                scale = FX_MUL(t, FX32_CONST(1.25));
             } else {
-                int a = FX_MUL((val - 0x14000), 0x66);
-                int b = 0x1400 - a;
-                int t = FX_Div(b - 0x1000, FX32_CONST(0.25));
-                scale = (0x1000 - t) + FX_MUL(t, 0x1400);
+                int a = FX_MUL((val - FX32_CONST(20)), FX32_CONST(0.0249));
+                int b = FX32_CONST(1.25) - a;
+                int t = FX_Div(b - FX32_ONE, FX32_CONST(0.25));
+                scale = (FX32_ONE - t) + FX_MUL(t, FX32_CONST(1.25));
                 d = b;
             }
             d = FX_Inv(d);
@@ -1709,23 +1730,23 @@ void MgBanner::DrawZoomB() {
                 scale = FX32_CONST(1.0) - scale;
                 do {
                     s16 x = oam->x;
-                    if (x > 0x100)
-                        x -= 0x200;
+                    if (x > MG_BANNER_OAM_X_SIGN)
+                        x -= MG_BANNER_OAM_X_WRAP;
                     x = x * scale >> 12;
                     Mg_RenderSpriteOnMtx(oam, mX - x, mY, mScreen, mPriority, &m);
                     flag = oam->attr3;
                     oam++;
-                } while (flag != 0xffff);
+                } while (flag != MG_BANNER_OAM_END);
             }
         } else {
-            int idx = (val - 0x1e000) >> 2;
-            int i = 0x1000;
+            int idx = (val - FX32_CONST(30)) >> 2;
+            int i = FX32_ONE;
             do {
                 int diff = idx - i;
-                int r = 0x1000;
+                int r = FX32_ONE;
                 if (diff < 0) diff = -diff;
-                if (diff < 0x1000) {
-                    r += FX_MUL((0x1000 - diff), 0x400);
+                if (diff < FX32_ONE) {
+                    r += FX_MUL((FX32_ONE - diff), FX32_CONST(0.25));
                 }
                 r = FX_Inv(r);
                 {
@@ -1734,17 +1755,17 @@ void MgBanner::DrawZoomB() {
                     m2.m11 = r;
                     Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m2);
                 }
-                i += 0x1000;
+                i += FX32_ONE;
                 flag = oam->attr3;
                 oam++;
-            } while (flag != 0xffff);
+            } while (flag != MG_BANNER_OAM_END);
         }
     }
 }
 
 void MgBanner::UpdateZoom() {
-    if (ApproachLinear(mTimer, mTimerEnd, 0x1000)) {
-        mTimer = 0x1e000;
+    if (ApproachLinear(mTimer, mTimerEnd, FX32_ONE)) {
+        mTimer = FX32_CONST(30);
     }
 }
 
@@ -1752,7 +1773,7 @@ void MgBanner::SetupZoomBurst() {
     int i;
 
     mTimer = 0;
-    mTimerEnd = (((mOamCount + 1) << 2) + 0x1e) << 0xc;
+    mTimerEnd = (((mOamCount + 1) << 2) + MG_BANNER_ZOOM_HOLD) << 0xc;
 
     Vector2 burstVel(0, -FX32_CONST(2));
     Vector2 liftVel(0, -FX32_CONST(1.5));
@@ -1763,48 +1784,48 @@ void MgBanner::SetupZoomBurst() {
 
     static Vector2 sBannerZoomFxGravity(0, FX32_CONST(0.046875));
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < MG_BANNER_BURST_PARTICLES; i++) {
         spawnPos.SetSum(&center, &ringOffset);
         burstVel.Rotate(DEG(11.25));
         ringOffset.Rotate(DEG(11.25));
         spawnVel.SetSum(&liftVel, &burstVel);
 
-        Mg_SpawnFx(0, RAND_FX_SCALE(60) + 90, &spawnPos, &spawnVel, &sBannerZoomFxGravity);
+        Mg_SpawnFx(0, RAND_FX_SCALE(MG_BANNER_BURST_LIFE_RAND) + MG_BANNER_BURST_LIFE_MIN, &spawnPos, &spawnVel, &sBannerZoomFxGravity);
     }
 }
 
 void MgBanner::UpdateSlideFromRight() {
-    if (ApproachLinear2(mX, mTargetX, 0x10))
+    if (ApproachLinear2(mX, mTargetX, MG_BANNER_SLIDE_X_SPEED))
         mArrived = 1;
 }
 
 void MgBanner::SetupSlideFromRight() {
-    mX = 320;
+    mX = MG_BANNER_OFFSCREEN_RIGHT;
 }
 
 void MgBanner::UpdateSlideFromLeft() {
-    if (ApproachLinear2(mX, mTargetX, 0x10))
+    if (ApproachLinear2(mX, mTargetX, MG_BANNER_SLIDE_X_SPEED))
         mArrived = 1;
 }
 
 void MgBanner::SetupSlideFromLeft() {
-    mX = -0x40;
+    mX = MG_BANNER_OFFSCREEN_LEFT;
 }
 
 void MgBanner::UpdateSlideFromBottom() {
-    ApproachLinear2(mY, mTargetY, 4);
+    ApproachLinear2(mY, mTargetY, MG_BANNER_SLIDE_Y_SPEED);
 }
 
 void MgBanner::SetupSlideFromBottom() {
-    mY = 200;
+    mY = MG_BANNER_OFFSCREEN_BOTTOM;
 }
 
 void MgBanner::UpdateSlideFromTop() {
-    ApproachLinear2(mY, mTargetY, 4);
+    ApproachLinear2(mY, mTargetY, MG_BANNER_SLIDE_Y_SPEED);
 }
 
 void MgBanner::SetupSlideFromTop() {
-    mY = -8;
+    mY = MG_BANNER_OFFSCREEN_TOP;
 }
 
 MgBanner::MgBanner() {

@@ -949,7 +949,7 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
 
     oldVy = mBlocks[i].vy;
     mBlocks[i].y += oldVy;
-    mBlocks[i].vy += 0x600;
+    mBlocks[i].vy += FX32_CONST(0.375);
 
     if (oldVy <= 0 && mBlocks[i].vy >= 0) {
         int v = ((mBlocks[i].x >> 12) - COIN_CENTER_X) >> 1;
@@ -991,7 +991,7 @@ void dScMgCoin_c::Block_StateResting(int) {}
    sCoinBlockDropRowY, takes the coin's x and rests (state 4). */
 void dScMgCoin_c::Block_StateDropOnCoin(int index) {
     mBlocks[index].y += mBlocks[index].vy;
-    mBlocks[index].vy += 0x400;
+    mBlocks[index].vy += FX32_CONST(0.25);
     int rowY = sCoinBlockDropRowY[mBlocks[index].row];
     if ((mBlocks[index].y >> 12) <= rowY)
         return;
@@ -1016,7 +1016,7 @@ void dScMgCoin_c::Block_StateWander(int i) {
 
     mBlocks[i].x += mBlocks[i].vx;
     mBlocks[i].y += mBlocks[i].vy;
-    mBlocks[i].vy += 0x400;
+    mBlocks[i].vy += FX32_CONST(0.25);
     Block_ClampToWalls(i);
 
     row = mBlocks[i].row;
@@ -1026,9 +1026,9 @@ void dScMgCoin_c::Block_StateWander(int i) {
         mBlocks[i].vy = 0;
         if (mBlocks[i].vx == 0) {
             if (MG_RAND(COIN_NUM_HOP_SIDES))
-                mBlocks[i].vx = 0xc00;
+                mBlocks[i].vx = FX32_CONST(0.75);
             else
-                mBlocks[i].vx = -0xc00;
+                mBlocks[i].vx = -FX32_CONST(0.75);
         }
     }
     {
@@ -1052,7 +1052,7 @@ void dScMgCoin_c::Block_StateWander(int i) {
             continue;
         mCoins[first + j].value++;
         mBlocks[i].state = BLOCK_DROP_ON_COIN;
-        mBlocks[i].vy = 0x200;
+        mBlocks[i].vy = FX32_CONST(0.125);
         mBlocks[i].coin = first + j;
         return;
     }
@@ -1068,7 +1068,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
 
     mBlocks[i].x += mBlocks[i].vx;
     mBlocks[i].y += mBlocks[i].vy;
-    mBlocks[i].vy += 0x400;
+    mBlocks[i].vy += FX32_CONST(0.25);
     Block_ClampToWalls(i);
 
     hops = mBlocks[i].hops;
@@ -1081,7 +1081,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
             return;
 
         mBlocks[i].vx = sCoinBlockHopVX[MG_RAND(3)];
-        mBlocks[i].vy = -0x2e00;
+        mBlocks[i].vy = -FX32_CONST(2.875);
         mBlocks[i].y = (sCoinBlockHopRowY[stage] - sCoinBlockHopRowHeight[stage]) << 12;
         mBlocks[i].hops--;
 

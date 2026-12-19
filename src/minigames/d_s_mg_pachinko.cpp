@@ -40,6 +40,67 @@
 //   functions, opt_common_subs off 32, opt_propagation off 51, and
 //   opt_prelinearize off is an internal compiler error in Bg_Update.
 
+#define PACHINKO_HIT_RADIUS         0x18 /* px: a shot or a ball this close to a target counts as a hit */
+#define PACHINKO_HIT_NEAR           0x10 /* px: the target's box reaches this far left and above */
+#define PACHINKO_HIT_PAUSE_FRAMES   0x20
+#define PACHINKO_FX_KIND_B          2    /* Fx_Spawn kind drawn from sPachinkoFxSpritesB */
+#define PACHINKO_FX_FRAME_TICKS     6    /* frames per effect frame */
+#define PACHINKO_FX_LAST_FRAME_A    3
+#define PACHINKO_FX_LAST_FRAME_B    5
+#define PACHINKO_FX_TARGET_LEAD     2    /* the hit target disappears this many frames before the effect ends */
+#define PACHINKO_BALL_POP_FRAMES    16
+#define PACHINKO_FLYER_TRACKS       4
+#define PACHINKO_FLYER_SLOW_RIGHT_X 0xc0 /* a flyer heading right starts slowing here, px */
+#define PACHINKO_FLYER_TURN_RIGHT_X 0xf0 /* ... and turns round here */
+#define PACHINKO_FLYER_SLOW_LEFT_X  0x40
+#define PACHINKO_FLYER_TURN_LEFT_X  0x10
+#define PACHINKO_FLYER_PAUSE_RAND   8    /* it then pauses 16 to 30 frames, in steps of two */
+#define PACHINKO_FLYER_PAUSE_MIN    16
+#define PACHINKO_FLYER_DESCEND_END  0xc0 /* px above the screen where the descent stops */
+#define PACHINKO_FLYER_PASSES_RAND  3    /* passes across the screen before it leaves: 2 to 4 */
+#define PACHINKO_FLYER_PASSES_MIN   2
+#define PACHINKO_FLYER_DELAY_RAND   32   /* frames before a flyer appears: 512 plus 0..31 times 8 (or 4 with one target left) */
+#define PACHINKO_FLYER_DELAY_MIN    512
+#define PACHINKO_PIPE_TICKS         4    /* frames per pipe animation frame */
+#define PACHINKO_PIPE_START_FRAMES  3
+#define PACHINKO_PIPE_LOOP_FRAMES   6
+#define PACHINKO_PIPE_IDLE_FRAMES   8
+#define PACHINKO_PIPE_IDLE_LAPS     2
+#define PACHINKO_SPRITE_PRIORITY    2
+#define PACHINKO_SUB_BG3_PRIORITY   2
+#define PACHINKO_DECO_ROWS          PACHINKO_NUM_ROWS
+#define PACHINKO_SCORE_DIGITS       6
+#define PACHINKO_BG_SINK_Y          0x40 /* the sinking background is off the screen from here, px */
+#define PACHINKO_BG_SCROLL_END_X    (-0x90)
+#define PACHINKO_BG_WAIT_FRAMES     600
+#define PACHINKO_BALL_SIDE_BASE     FX32_CONST(0.375) /* sideways drift speed at wave level 0 */
+#define PACHINKO_BALL_SIDE_PER_LEVEL_SHIFT 7
+#define PACHINKO_BALL_FALL_BASE     FX32_CONST(0.25)  /* initial fall speed at low levels */
+#define PACHINKO_BALL_FALL_PER_LEVEL FX32_CONST(0.0390625)
+#define PACHINKO_BALL_FALL_HIGH_BASE FX32_CONST(0.71875) /* ... above PACHINKO_WAVE_LEVEL_BOOST */
+#define PACHINKO_BALL_LIMIT_BASE    FX32_CONST(0.375)
+#define PACHINKO_BALL_LIMIT_HIGH    FX32_CONST(0.84375)
+#define PACHINKO_BALL_FALL_RAND     8
+#define PACHINKO_BALL_ACCEL_PER_LEVEL 4
+#define PACHINKO_BALL_ACCEL_BASE    8
+#define PACHINKO_BALL_WALL_RIGHT    0xf0
+#define PACHINKO_BALL_WALL_LEFT     0x10
+#define PACHINKO_BALL_DRIFT_ACCEL   FX32_CONST(0.0078125)
+#define PACHINKO_DRIFT_RIGHT        1 /* mBall driftDir values besides 0 (straight) */
+#define PACHINKO_DRIFT_LEFT         2
+#define PACHINKO_DRIFT_TIMER_RAND   32
+#define PACHINKO_DRIFT_TIMER_MIN    32
+#define PACHINKO_DRIFT_RETURN_MIN   16
+#define PACHINKO_DRIFT_PAUSE_RAND   16
+#define PACHINKO_GLIDE_NUM          9 /* glide speed: nine tenths of the distance */
+#define PACHINKO_GLIDE_DEN          10
+#define PACHINKO_FALL_TRACKS        6
+#define PACHINKO_FALL_PITCH_RANGE   0x180
+#define PACHINKO_FALL_PITCH_CENTRE  0x80
+#define PACHINKO_WAVE_COLUMNS       5
+#define PACHINKO_WAVE_JITTER_STEPS  4
+#define PACHINKO_WAVE_JITTER_PX     8
+
 #pragma defer_codegen off
 
 #include "types.h"
@@ -313,7 +374,7 @@ dScMgPachinko_c::~dScMgPachinko_c()
 }
 
 void dScMgPachinko_c::Deco_DrawAll() {
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < PACHINKO_DECO_ROWS; i++) {
         if (mRow[i].visible != 0) {
             OAM::Render(false, sPachinkoDecoSprite, mRow[i].x >> 12, mRow[i].y >> 12, -1, -1,
                         FX32_CONST(1), FX32_CONST(1), mRow[i].angle, -1);
@@ -370,14 +431,14 @@ void dScMgPachinko_c::Bg_StateSinkOut(int i) {
     int y;
     mBg[i].x += mBg[i].vx;
     mBg[i].y += mBg[i].vy;
-    if (mBg[i].vx <= -0x1000)
-        mBg[i].vx += 0x40;
+    if (mBg[i].vx <= -FX32_ONE)
+        mBg[i].vx += FX32_CONST(0.015625);
     if (mBg[i].vy >= FX32_CONST(3))
-        mBg[i].vy += 0x100;
+        mBg[i].vy += FX32_CONST(0.0625);
     y = mBg[i].y >> 12;
     SetBg2Offset(mBg[i].x >> 12, y);
-    if (y < 0x40) return;
-    mBg[i].timer = 600;
+    if (y < PACHINKO_BG_SINK_Y) return;
+    mBg[i].timer = PACHINKO_BG_WAIT_FRAMES;
     mBg[i].state = BG_WAITING;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     Deco_HideAll();
@@ -388,14 +449,14 @@ void dScMgPachinko_c::Bg_StateScroll(int i) {
 
     mBg[i].x += mBg[i].vx;
     if (mBg[i].vx <= -FX32_CONST(2))
-        mBg[i].vx -= 0x100;
+        mBg[i].vx -= FX32_CONST(0.0625);
 
     x = mBg[i].x >> 12;
     SetBg2Offset(x, mBg[i].y >> 12);
 
-    if (x > -0x90) return;
+    if (x > PACHINKO_BG_SCROLL_END_X) return;
 
-    mBg[i].vy = 0x800;
+    mBg[i].vy = FX32_CONST(0.5);
     mBg[i].state = BG_SINK_OUT;
 }
 
@@ -406,9 +467,9 @@ void dScMgPachinko_c::Bg_StateRiseIn(int i) {
     mBg[i].x += mBg[i].vx;
     mBg[i].y += mBg[i].vy;
     if (mBg[i].vx <= -FX32_CONST(2))
-        mBg[i].vx -= 0x100;
-    if (mBg[i].vy <= -0xc00)
-        mBg[i].vy += 0x40;
+        mBg[i].vx -= FX32_CONST(0.0625);
+    if (mBg[i].vy <= -FX32_CONST(0.75))
+        mBg[i].vy += FX32_CONST(0.015625);
     x = mBg[i].x >> 12;
     y = mBg[i].y >> 12;
     if (y <= 0) {
@@ -432,8 +493,8 @@ void dScMgPachinko_c::Bg_StateWaiting(int idx) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     mBg[idx].x = FX32_CONST(256);
     mBg[idx].y = FX32_CONST(64);
-    mBg[idx].vx = -0x1000;
-    mBg[idx].vy = -0x1000;
+    mBg[idx].vx = -FX32_ONE;
+    mBg[idx].vy = -FX32_ONE;
     x = mBg[idx].x >> 12;
     y = mBg[idx].y >> 12;
     mBg[idx].state = BG_RISE_IN;
@@ -519,13 +580,13 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
             continue;
         dx = (mFlyer[idx].x - mShot[i].x) >> 12;
         dy = (mFlyer[idx].y - mShot[i].y) >> 12;
-        if (cstd::sqrt(dx * dx + dy * dy) > 0x18)
+        if (cstd::sqrt(dx * dx + dy * dy) > PACHINKO_HIT_RADIUS)
             continue;
 
-        mHitPause = 0x20;
+        mHitPause = PACHINKO_HIT_PAUSE_FRAMES;
         mShot[i].active = 0;
         mShot[i].visible = 0;
-        Fx_Spawn(mFlyer[idx].x, mFlyer[idx].y, 2, 0, 0);
+        Fx_Spawn(mFlyer[idx].x, mFlyer[idx].y, PACHINKO_FX_KIND_B, 0, 0);
         for (j = 0; j < BALL_NUM; j++) {
             if (mBall[j].active == 0)
                 continue;
@@ -534,7 +595,7 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
                 continue;
             if (state < BALL_SPIN_AWAY) {
                 mBall[j].state = BALL_POP;
-                mBall[j].timer = 16;
+                mBall[j].timer = PACHINKO_BALL_POP_FRAMES;
             }
         }
         mFlyer[idx].visible = 0;
@@ -547,7 +608,7 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
 
 void dScMgPachinko_c::Flyer_StateLeave(int i) {
     mFlyer[i].sound =
-        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_MOVE, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
+        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_MOVE, PACHINKO_FLYER_TRACKS, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     if ((mFlyer[i].x >> 12) >= PACHINKO_FLYER_EXIT_RIGHT_X || (mFlyer[i].x >> 12) <= -PACHINKO_FLYER_EXIT_LEFT_X) {
         mFlyer[i].active = 0;
@@ -571,16 +632,16 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
     int x;
     u8 flag;
     mFlyer[i].sound =
-        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_MOVE, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
+        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_MOVE, PACHINKO_FLYER_TRACKS, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     flag = mFlyer[i].facing;
     x = mFlyer[i].x >> 12;
     if (flag != 0) {
-        if (x >= 0xc0)
-            mFlyer[i].vx -= 0x80;
+        if (x >= PACHINKO_FLYER_SLOW_RIGHT_X)
+            mFlyer[i].vx -= FX32_CONST(0.03125);
         else if (mFlyer[i].vx <= FX32_CONST(3))
-            mFlyer[i].vx += 0x200;
-        if (x >= 0xf0) {
+            mFlyer[i].vx += FX32_CONST(0.125);
+        if (x >= PACHINKO_FLYER_TURN_RIGHT_X) {
             if (mFlyer[i].passes == 0) {
                 mFlyer[i].state = FLYER_LEAVE;
                 return;
@@ -588,16 +649,16 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
             mFlyer[i].x = FX32_CONST(240);
             mFlyer[i].vx = 0;
             mFlyer[i].facing ^= 1;
-            mFlyer[i].delay = PACHINKO_RAND(8) * 2 + 16;
+            mFlyer[i].delay = PACHINKO_RAND(PACHINKO_FLYER_PAUSE_RAND) * 2 + PACHINKO_FLYER_PAUSE_MIN;
             mFlyer[i].state = FLYER_PAUSE;
             return;
         }
     } else {
-        if (x <= 0x40)
-            mFlyer[i].vx += 0x80;
+        if (x <= PACHINKO_FLYER_SLOW_LEFT_X)
+            mFlyer[i].vx += FX32_CONST(0.03125);
         else if (mFlyer[i].vx >= -FX32_CONST(3))
-            mFlyer[i].vx -= 0x200;
-        if (x <= 0x10) {
+            mFlyer[i].vx -= FX32_CONST(0.125);
+        if (x <= PACHINKO_FLYER_TURN_LEFT_X) {
             if (mFlyer[i].passes == 0) {
                 mFlyer[i].state = FLYER_LEAVE;
                 return;
@@ -605,7 +666,7 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
             mFlyer[i].x = FX32_CONST(16);
             mFlyer[i].vx = 0;
             mFlyer[i].facing ^= 1;
-            mFlyer[i].delay = PACHINKO_RAND(8) * 2 + 16;
+            mFlyer[i].delay = PACHINKO_RAND(PACHINKO_FLYER_PAUSE_RAND) * 2 + PACHINKO_FLYER_PAUSE_MIN;
             mFlyer[i].state = FLYER_PAUSE;
             return;
         }
@@ -617,11 +678,11 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
    Then hands on to Flyer_StateCross. */
 void dScMgPachinko_c::Flyer_StateDescend(int i) {
     mFlyer[i].y += mFlyer[i].vy;
-    if (mFlyer[i].y >> 12 >= -0xc0) {
+    if (mFlyer[i].y >> 12 >= -PACHINKO_FLYER_DESCEND_END) {
         mFlyer[i].y = -FX32_CONST(192);
         mFlyer[i].vy = 0;
     } else {
-        mFlyer[i].vy -= 0x60;
+        mFlyer[i].vy -= FX32_CONST(0.0234375);
     }
     Flyer_StateCross(i);
 }
@@ -641,14 +702,14 @@ void dScMgPachinko_c::Flyer_StateWaiting(int idx) {
     if (side != 0) {
         mFlyer[idx].visible = 1;
         mFlyer[idx].x = -FX32_CONST(16);
-        mFlyer[idx].vx = 0x400;
+        mFlyer[idx].vx = FX32_CONST(0.25);
     } else {
         mFlyer[idx].visible = 1;
         mFlyer[idx].x = FX32_CONST(272);
-        mFlyer[idx].vx = -0x400;
+        mFlyer[idx].vx = -FX32_CONST(0.25);
     }
     mFlyer[idx].y = -FX32_CONST(248);
-    mFlyer[idx].passes = PACHINKO_RAND(3) + 2;
+    mFlyer[idx].passes = PACHINKO_RAND(PACHINKO_FLYER_PASSES_RAND) + PACHINKO_FLYER_PASSES_MIN;
     mFlyer[idx].vy = FX32_CONST(2);
 }
 
@@ -669,7 +730,7 @@ void dScMgPachinko_c::Target_Choose() {
     mFlyer[0].active = 1;
     mFlyer[0].state = FLYER_WAITING;
     mFlyer[0].sound = 0;
-    mFlyer[0].delay = (PACHINKO_RAND(32) << 3) + 512;
+    mFlyer[0].delay = (PACHINKO_RAND(PACHINKO_FLYER_DELAY_RAND) << 3) + PACHINKO_FLYER_DELAY_MIN;
     targets = 0;
     for (i = 0; i < PACHINKO_NUM_TARGETS; i++) {
         if (mTarget[i].active != 0) {
@@ -678,7 +739,7 @@ void dScMgPachinko_c::Target_Choose() {
     }
 
     if (targets == 1) {
-        mFlyer[0].delay = (PACHINKO_RAND(32) << 2) + 512;
+        mFlyer[0].delay = (PACHINKO_RAND(PACHINKO_FLYER_DELAY_RAND) << 2) + PACHINKO_FLYER_DELAY_MIN;
     }
     mFlyerOut++;
 }
@@ -691,7 +752,7 @@ void dScMgPachinko_c::Fx_DrawAll() {
             int x = mFx[i].x >> 12;
             int y = mFx[i].y >> 12;
             int idx = mFx[i].frame;
-            if (type != 2) {
+            if (type != PACHINKO_FX_KIND_B) {
                 Mg_RenderSpriteBoth(sPachinkoFxSpritesA[idx], x, y, -1, -1);
             } else {
                 Mg_RenderSpriteBoth(sPachinkoFxSpritesB[idx], x, y, -1, -1);
@@ -709,15 +770,15 @@ void dScMgPachinko_c::Fx_UpdateAll() {
         if (mFx[i].active == 0)
             continue;
         mFx[i].timer++;
-        if (mFx[i].timer < 6)
+        if (mFx[i].timer < PACHINKO_FX_FRAME_TICKS)
             continue;
         mFx[i].timer = 0;
         mFx[i].frame++;
-        lastFrame = 3;
-        if (mFx[i].kind == 2)
-            lastFrame = 5;
+        lastFrame = PACHINKO_FX_LAST_FRAME_A;
+        if (mFx[i].kind == PACHINKO_FX_KIND_B)
+            lastFrame = PACHINKO_FX_LAST_FRAME_B;
         target = mFx[i].target;
-        if (target != 0 && lastFrame - 2 == mFx[i].frame) {
+        if (target != 0 && lastFrame - PACHINKO_FX_TARGET_LEAD == mFx[i].frame) {
             mTarget[target - 1].active = 0;
             mTarget[target - 1].sprite = 1;
         }
@@ -774,7 +835,7 @@ void dScMgPachinko_c::CheckTargetsLeft() {
 
 /* Does not read `this`. */
 void dScMgPachinko_c::DrawScore() {
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6);
+    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), PACHINKO_SCORE_DIGITS);
 }
 
 /* Draws the high score: the stored best comes back from Mg_GetTopRecord
@@ -1005,7 +1066,7 @@ void dScMgPachinko_c::Pipe_DrawAll() {
     for (i = 0; i < PACHINKO_NUM_PIPES; i++) {
         if (mPipe[i].visible != 0)
             Mg_RenderSpriteBoth(sPachinkoPipeSprites[mPipe[i].sprite], mPipe[i].x >> 12,
-                                mPipe[i].y >> 12, -1, 2);
+                                mPipe[i].y >> 12, -1, PACHINKO_SPRITE_PRIORITY);
     }
 }
 
@@ -1029,7 +1090,7 @@ void dScMgPachinko_c::Pipe_StateIdle(int idx) {
     if (*counter >= sPachinkoPipeIdleTimes[oldFrame]) {
         *counter = 0;
         *frame = *frame + 1;
-        if (*frame >= 8) {
+        if (*frame >= PACHINKO_PIPE_IDLE_FRAMES) {
             *frame = 0;
             mPipe[idx].laps = mPipe[idx].laps + 1;
         }
@@ -1039,7 +1100,7 @@ void dScMgPachinko_c::Pipe_StateIdle(int idx) {
         mPipe[idx].laps = 0;
         return;
     }
-    if (mPipe[idx].laps >= 2) {
+    if (mPipe[idx].laps >= PACHINKO_PIPE_IDLE_LAPS) {
         mPipe[idx].state = PIPE_PICK;
         mPipe[idx].laps = 0;
     }
@@ -1050,11 +1111,11 @@ void dScMgPachinko_c::Pipe_StateSink(int i) {
 
     if (mPipe[i].phase != 0) {
         mPipe[i].timer++;
-        if (mPipe[i].timer < 4)
+        if (mPipe[i].timer < PACHINKO_PIPE_TICKS)
             return;
         mPipe[i].timer = 0;
         mPipe[i].frame++;
-        if (mPipe[i].frame >= 3) {
+        if (mPipe[i].frame >= PACHINKO_PIPE_START_FRAMES) {
             mPipe[i].frame = 0;
             mPipe[i].state = PIPE_RISE;
             mPipe[i].phase = 0;
@@ -1065,21 +1126,21 @@ void dScMgPachinko_c::Pipe_StateSink(int i) {
     }
 
     mPipe[i].timer++;
-    if (mPipe[i].timer >= 4) {
+    if (mPipe[i].timer >= PACHINKO_PIPE_TICKS) {
         mPipe[i].timer = 0;
         mPipe[i].frame++;
-        if (mPipe[i].frame >= 6)
+        if (mPipe[i].frame >= PACHINKO_PIPE_LOOP_FRAMES)
             mPipe[i].frame = 0;
         mPipe[i].sprite = sPachinkoPipeSinkFrames[mPipe[i].frame];
     }
 
     mPipe[i].x += mPipe[i].vel;
     x = mPipe[i].x >> 12;
-    if (x >= sPachinkoPipeSinkStops[i + 2]) {
+    if (x >= sPachinkoPipeSinkStops[i + PACHINKO_NUM_PIPES]) {
         if (mPipe[i].vel >= FX32_CONST(0.5))
-            mPipe[i].vel -= 0x80;
+            mPipe[i].vel -= FX32_CONST(0.03125);
     } else {
-        mPipe[i].vel += 0x80;
+        mPipe[i].vel += FX32_CONST(0.03125);
     }
     if (x < sPachinkoPipeSinkStops[i])
         return;
@@ -1097,12 +1158,12 @@ void dScMgPachinko_c::Pipe_StateRise(int i) {
 
     if (mPipe[i].phase != 0) {
         (mPipe[i].timer)++;
-        if (mPipe[i].timer < 4) {
+        if (mPipe[i].timer < PACHINKO_PIPE_TICKS) {
             return;
         }
         mPipe[i].timer = 0;
         (mPipe[i].frame)++;
-        if (mPipe[i].frame >= 3) {
+        if (mPipe[i].frame >= PACHINKO_PIPE_START_FRAMES) {
             mPipe[i].frame = 0;
             mPipe[i].state = PIPE_SINK;
             mPipe[i].phase = 0;
@@ -1113,10 +1174,10 @@ void dScMgPachinko_c::Pipe_StateRise(int i) {
     }
 
     (mPipe[i].timer)++;
-    if (mPipe[i].timer >= 4) {
+    if (mPipe[i].timer >= PACHINKO_PIPE_TICKS) {
         mPipe[i].timer = 0;
         (mPipe[i].frame)++;
-        if (mPipe[i].frame >= 6) {
+        if (mPipe[i].frame >= PACHINKO_PIPE_LOOP_FRAMES) {
             mPipe[i].frame = 0;
         }
         mPipe[i].sprite = sPachinkoPipeRiseFrames[mPipe[i].frame];
@@ -1124,12 +1185,12 @@ void dScMgPachinko_c::Pipe_StateRise(int i) {
 
     mPipe[i].x = mPipe[i].x + mPipe[i].vel;
     x = mPipe[i].x >> 0xc;
-    if (x <= sPachinkoPipeRiseStops[i + 2]) {
+    if (x <= sPachinkoPipeRiseStops[i + PACHINKO_NUM_PIPES]) {
         if (mPipe[i].vel <= -FX32_CONST(0.5)) {
-            mPipe[i].vel = mPipe[i].vel + 0x80;
+            mPipe[i].vel = mPipe[i].vel + FX32_CONST(0.03125);
         }
     } else {
-        mPipe[i].vel = mPipe[i].vel - 0x80;
+        mPipe[i].vel = mPipe[i].vel - FX32_CONST(0.03125);
     }
 
     if (x > sPachinkoPipeRiseStops[i]) {
@@ -1269,12 +1330,12 @@ void dScMgPachinko_c::Ball_CheckPipes(int idx) {
 
         dx = (mTarget[i].x - mBall[idx].x) >> 12;
         dy = (mTarget[i].y - mBall[idx].y) >> 12;
-        if (dx < -0x10 || dx > 0x18 || dy < -0x10 || dy > 0x18)
+        if (dx < -PACHINKO_HIT_NEAR || dx > PACHINKO_HIT_RADIUS || dy < -PACHINKO_HIT_NEAR || dy > PACHINKO_HIT_RADIUS)
             continue;
 
         mBall[idx].active = 0;
         mBall[idx].visible = 0;
-        Fx_Spawn(mTarget[i].x, mTarget[i].y, 2, 0, i + 1);
+        Fx_Spawn(mTarget[i].x, mTarget[i].y, PACHINKO_FX_KIND_B, 0, i + 1);
         Pipe_SetAll(0);
         PlayBank2AtScreenX(NCS_SE_MGM_KINO_DEAD, mBall[idx].x);
         return;
@@ -1340,7 +1401,7 @@ void dScMgPachinko_c::Ball_AimAtTarget(int i) {
         pVy = velYBase;
         dist = cstd::sqrt((u64)distSq);
     }
-    factor = dist * 9 / 10;
+    factor = dist * PACHINKO_GLIDE_NUM / PACHINKO_GLIDE_DEN;
     idx = PACHINKO_RAND(PACHINKO_NUM_TARGETS);
     for (;;) {
         if (mTarget[idx].active != 0)
@@ -1368,9 +1429,9 @@ void dScMgPachinko_c::Ball_AimAtTarget(int i) {
             *pVy = FX_MUL(sinv, factor);
         }
         int fieldByte = ((dScMgPachinko_ball *)((char *)mBall + n))->level;
-        int div40 = (fieldByte * 0x180) / 40;
+        int div40 = (fieldByte * PACHINKO_FALL_PITCH_RANGE) / PACHINKO_WAVE_LEVEL_LIMIT;
         int e8ret = ScreenXToPan(*xBase);
-        PlayBank2WithTrackParams(NCS_SE_MGM_BOMB_FALL, 6, 0, div40 - 0x80, e8ret);
+        PlayBank2WithTrackParams(NCS_SE_MGM_BOMB_FALL, PACHINKO_FALL_TRACKS, 0, div40 - PACHINKO_FALL_PITCH_CENTRE, e8ret);
         ((dScMgPachinko_ball *)((char *)mBall + n))->state = BALL_GLIDE;
         ((dScMgPachinko_ball *)((char *)mBall + n))->target = (u8)idx;
     }
@@ -1391,7 +1452,7 @@ void dScMgPachinko_c::Ball_StatePop(int i) {
         mBall[i].timer--;
         if (mBall[i].timer != 0)
             return;
-        Fx_Spawn(mBall[i].x, mBall[i].y, 2, sPachinkoPopScores[0], 0);
+        Fx_Spawn(mBall[i].x, mBall[i].y, PACHINKO_FX_KIND_B, sPachinkoPopScores[0], 0);
         PlayBank2AtScreenX(NCS_SE_MGM_BAKUHATSU, mBall[i].x);
         return;
     }
@@ -1471,17 +1532,17 @@ void dScMgPachinko_c::Ball_StateDive(int i) {
     mBall[i].y += mBall[i].velY;
 
     t = mWaveLevel;
-    if (t > 12)
+    if (t > PACHINKO_WAVE_LEVEL_BOOST)
     {
-        lim = 0xd80 + ((t - 12) << 7);
+        lim = PACHINKO_BALL_LIMIT_HIGH + ((t - PACHINKO_WAVE_LEVEL_BOOST) << 7);
     }
     else
     {
-        lim = 0x600 + t * 0xa0;
+        lim = PACHINKO_BALL_LIMIT_BASE + t * PACHINKO_BALL_FALL_PER_LEVEL;
     }
 
     if (mBall[i].velY <= lim) {
-        mBall[i].velY += t * 4 + 8;
+        mBall[i].velY += t * PACHINKO_BALL_ACCEL_PER_LEVEL + PACHINKO_BALL_ACCEL_BASE;
     }
 
     Ball_CheckHitByBobOmb(i);
@@ -1499,39 +1560,39 @@ void dScMgPachinko_c::Ball_StateDrift(int i) {
     if (mBall[i].started == 0) {
         mBall[i].started++;
         if (mWaveLevel > PACHINKO_WAVE_LEVEL_BOOST)
-            mBall[i].velY = ((PACHINKO_RAND(8)) << 7) + 0xb80 + ((mWaveLevel - PACHINKO_WAVE_LEVEL_BOOST) << 7);
+            mBall[i].velY = ((PACHINKO_RAND(PACHINKO_BALL_FALL_RAND)) << 7) + PACHINKO_BALL_FALL_HIGH_BASE + ((mWaveLevel - PACHINKO_WAVE_LEVEL_BOOST) << 7);
         else
-            mBall[i].velY = mWaveLevel * 0xa0 + (((PACHINKO_RAND(8)) << 7) + 0x400);
+            mBall[i].velY = mWaveLevel * PACHINKO_BALL_FALL_PER_LEVEL + (((PACHINKO_RAND(PACHINKO_BALL_FALL_RAND)) << 7) + PACHINKO_BALL_FALL_BASE);
         if (PACHINKO_COIN_FLIP() != 0) {
-            mBall[i].velX = (mWaveLevel << 7) + 0x600;
+            mBall[i].velX = (mWaveLevel << 7) + PACHINKO_BALL_SIDE_BASE;
             mBall[i].driftDir = 0;
         } else {
-            mBall[i].velX = -((mWaveLevel << 7) + 0x600);
+            mBall[i].velX = -((mWaveLevel << 7) + PACHINKO_BALL_SIDE_BASE);
             mBall[i].driftDir = 0;
         }
-        mBall[i].timer = (PACHINKO_RAND(32) << 3) + 32;
+        mBall[i].timer = (PACHINKO_RAND(PACHINKO_DRIFT_TIMER_RAND) << 3) + PACHINKO_DRIFT_TIMER_MIN;
     } else {
         int x;
         mBall[i].y += mBall[i].velY;
         mBall[i].x += mBall[i].velX;
         x = mBall[i].x >> 12;
-        if (x > 0xf0) {
+        if (x > PACHINKO_BALL_WALL_RIGHT) {
             mBall[i].velX = -mBall[i].velX;
             if (mBall[i].driftDir != 0) {
-                if (mBall[i].driftDir == 1)
-                    mBall[i].driftDir = 2;
+                if (mBall[i].driftDir == PACHINKO_DRIFT_RIGHT)
+                    mBall[i].driftDir = PACHINKO_DRIFT_LEFT;
                 else
-                    mBall[i].driftDir = 1;
+                    mBall[i].driftDir = PACHINKO_DRIFT_RIGHT;
             }
             mBall[i].x = FX32_CONST(240);
         }
-        if (x < 0x10) {
+        if (x < PACHINKO_BALL_WALL_LEFT) {
             mBall[i].velX = -mBall[i].velX;
             if (mBall[i].driftDir != 0) {
-                if (mBall[i].driftDir == 1)
-                    mBall[i].driftDir = 2;
+                if (mBall[i].driftDir == PACHINKO_DRIFT_RIGHT)
+                    mBall[i].driftDir = PACHINKO_DRIFT_LEFT;
                 else
-                    mBall[i].driftDir = 1;
+                    mBall[i].driftDir = PACHINKO_DRIFT_RIGHT;
             }
             mBall[i].x = FX32_CONST(16);
         }
@@ -1555,45 +1616,45 @@ void dScMgPachinko_c::Ball_StateDrift(int i) {
         }
         if (mBall[i].driftDir == 0) {
             if (mBall[i].velX > 0) {
-                mBall[i].velX -= 0x20;
+                mBall[i].velX -= PACHINKO_BALL_DRIFT_ACCEL;
                 mBall[i].rotation += DEG(0.703125);
                 if ((s16)mBall[i].rotation >= 0)
                     mBall[i].rotation = 0;
                 if (mBall[i].velX <= 0) {
                     mBall[i].driftDir = PACHINKO_COIN_FLIP() + 1;
-                    mBall[i].timer = PACHINKO_RAND(16) << 2;
+                    mBall[i].timer = PACHINKO_RAND(PACHINKO_DRIFT_PAUSE_RAND) << 2;
                     mBall[i].rotation = 0;
                 }
             } else if (mBall[i].velX < 0) {
-                mBall[i].velX += 0x20;
+                mBall[i].velX += PACHINKO_BALL_DRIFT_ACCEL;
                 mBall[i].rotation -= DEG(0.703125);
                 if ((s16)mBall[i].rotation < 0)
                     mBall[i].rotation = 0;
                 if (mBall[i].velX >= 0) {
                     mBall[i].driftDir = PACHINKO_COIN_FLIP() + 1;
-                    mBall[i].timer = PACHINKO_RAND(16) << 2;
+                    mBall[i].timer = PACHINKO_RAND(PACHINKO_DRIFT_PAUSE_RAND) << 2;
                     mBall[i].rotation = 0;
                 }
             }
         } else if (mBall[i].driftDir == 1) {
-            mBall[i].velX += 0x20;
+            mBall[i].velX += PACHINKO_BALL_DRIFT_ACCEL;
             mBall[i].rotation -= DEG(0.703125);
             if ((s16)mBall[i].rotation <= -PACHINKO_ROTATION_LIMIT)
                 mBall[i].rotation = -DEG(33.75);
-            if (mBall[i].velX >= (mWaveLevel << 7) + 0x600) {
+            if (mBall[i].velX >= (mWaveLevel << 7) + PACHINKO_BALL_SIDE_BASE) {
                 mBall[i].driftDir = 0;
-                mBall[i].velX = (mWaveLevel << 7) + 0x600;
-                mBall[i].timer = (PACHINKO_RAND(32) << 3) + 16;
+                mBall[i].velX = (mWaveLevel << 7) + PACHINKO_BALL_SIDE_BASE;
+                mBall[i].timer = (PACHINKO_RAND(PACHINKO_DRIFT_TIMER_RAND) << 3) + PACHINKO_DRIFT_RETURN_MIN;
             }
         } else {
-            mBall[i].velX -= 0x20;
+            mBall[i].velX -= PACHINKO_BALL_DRIFT_ACCEL;
             mBall[i].rotation += DEG(0.703125);
             if ((s16)mBall[i].rotation >= PACHINKO_ROTATION_LIMIT)
                 mBall[i].rotation = DEG(33.75);
-            if (mBall[i].velX <= -((mWaveLevel << 7) + 0x600)) {
+            if (mBall[i].velX <= -((mWaveLevel << 7) + PACHINKO_BALL_SIDE_BASE)) {
                 mBall[i].driftDir = 0;
-                mBall[i].velX = -((mWaveLevel << 7) + 0x600);
-                mBall[i].timer = (PACHINKO_RAND(32) << 3) + 16;
+                mBall[i].velX = -((mWaveLevel << 7) + PACHINKO_BALL_SIDE_BASE);
+                mBall[i].timer = (PACHINKO_RAND(PACHINKO_DRIFT_TIMER_RAND) << 3) + PACHINKO_DRIFT_RETURN_MIN;
             }
         }
     }
@@ -1604,9 +1665,9 @@ void dScMgPachinko_c::Ball_StateFall(int i) {
     if (mBall[i].started == 0) {
         mBall[i].started++;
         if (mWaveLevel > PACHINKO_WAVE_LEVEL_BOOST) {
-            mBall[i].velY = (PACHINKO_RAND(8) << 7) + 0xb80 + ((mWaveLevel - PACHINKO_WAVE_LEVEL_BOOST) << 7);
+            mBall[i].velY = (PACHINKO_RAND(PACHINKO_BALL_FALL_RAND) << 7) + PACHINKO_BALL_FALL_HIGH_BASE + ((mWaveLevel - PACHINKO_WAVE_LEVEL_BOOST) << 7);
         } else {
-            mBall[i].velY = mWaveLevel * 0xa0 + ((PACHINKO_RAND(8) << 7) + 0x400);
+            mBall[i].velY = mWaveLevel * PACHINKO_BALL_FALL_PER_LEVEL + ((PACHINKO_RAND(PACHINKO_BALL_FALL_RAND) << 7) + PACHINKO_BALL_FALL_BASE);
         }
     } else {
         mBall[i].y += mBall[i].velY;
@@ -1674,7 +1735,7 @@ void dScMgPachinko_c::Ball_CheckHitByBobOmb(int i) {
         dx = (mBall[i].x - mShot[j].x) >> 12;
         dy = (mBall[i].y - mShot[j].y) >> 12;
         distsq = (s64)dx * (s64)dx + (s64)dy * (s64)dy;
-        if (cstd::sqrt(distsq) <= 0x18) {
+        if (cstd::sqrt(distsq) <= PACHINKO_HIT_RADIUS) {
             fx16 cosv;
             fx16 sinv;
             int cc;
@@ -1692,7 +1753,7 @@ void dScMgPachinko_c::Ball_CheckHitByBobOmb(int i) {
             if (cc >= PACHINKO_MAX_COMBO)
                 cc = PACHINKO_MAX_COMBO;
             PlayBank2AtScreenX(sPachinkoPopSfx[cc], mBall[i].x);
-            Fx_Spawn(mBall[i].x, mBall[i].y, 2, sPachinkoPopScores[cc], 0);
+            Fx_Spawn(mBall[i].x, mBall[i].y, PACHINKO_FX_KIND_B, sPachinkoPopScores[cc], 0);
             mShot[j].combo++;
             return;
         }
@@ -1719,8 +1780,8 @@ void dScMgPachinko_c::SpawnWave() {
         mBall[i].active = 1;
         ra = RandomIntInternal(&gMinigameRng.value);
         rb = RandomIntInternal(&gMinigameRng.value);
-        mBall[i].x = (sPachinkoWaveColumnX[((rb >> 16) & PACHINKO_RAND_MASK) * 5 >> 15] +
-                      (((ra >> 16) & PACHINKO_RAND_MASK) * 4 >> 15) * 8)
+        mBall[i].x = (sPachinkoWaveColumnX[((rb >> 16) & PACHINKO_RAND_MASK) * PACHINKO_WAVE_COLUMNS >> 15] +
+                      (((ra >> 16) & PACHINKO_RAND_MASK) * PACHINKO_WAVE_JITTER_STEPS >> 15) * PACHINKO_WAVE_JITTER_PX)
                      << 12;
         mBall[i].y = -FX32_CONST(256);
         mBall[i].velX = 0;
@@ -1760,7 +1821,7 @@ void dScMgPachinko_c::SpawnWave() {
         mBall[i].visible = 1;
         mBall[i].sprite = 0;
         mBall[i].scale = FX32_CONST(1.0);
-        mBall[i].timer = 16;
+        mBall[i].timer = PACHINKO_BALL_POP_FRAMES;
         break;
     }
     ones = mWaveSpawns;
@@ -2010,7 +2071,7 @@ void dScMgPachinko_c::BobOmb_StateFallAway(int i) {
     u16 v;
     mShot[i].speed = mShot[i].speed + mShot[i].gravity;
     mShot[i].gravity = mShot[i].gravity + PACHINKO_GRAVITY_STEP;
-    mShot[i].x += FX_MUL(FX_CosIdx(mShot[i].angle >> 4), 0x800);
+    mShot[i].x += FX_MUL(FX_CosIdx(mShot[i].angle >> 4), FX32_CONST(0.5));
     {
         fx16 s = FX_SinIdx(mShot[i].angle >> 4);
         mShot[i].y += FX_MUL(s, mShot[i].speed);
@@ -2318,7 +2379,7 @@ s32 dScMgPachinko_c::InitResources()
         }
     }
 
-    G2S_SetBG3Priority(2);
+    G2S_SetBG3Priority(PACHINKO_SUB_BG3_PRIORITY);
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,

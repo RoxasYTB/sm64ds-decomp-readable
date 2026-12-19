@@ -37,6 +37,20 @@
 
 /* The style argument of Mg_ShowBanner (Banner_Init) that picks the banner's
  * own style from its id. */
-#define MG_BANNER_STYLE_AUTO 0xd
+/* How a banner enters and animates: indices into the per-style setup, update and draw tables. */
+#define MG_BANNER_STYLE_NONE         0
+#define MG_BANNER_STYLE_SLIDE_TOP    1  /* slides in from above */
+#define MG_BANNER_STYLE_SLIDE_BOTTOM 2
+#define MG_BANNER_STYLE_SLIDE_LEFT   3
+#define MG_BANNER_STYLE_SLIDE_RIGHT  4
+#define MG_BANNER_STYLE_ZOOM_BURST_B 5
+#define MG_BANNER_STYLE_POP_SPIN_B   6
+#define MG_BANNER_STYLE_ZOOM_B       7
+#define MG_BANNER_STYLE_ZOOM_BURST_A 8
+#define MG_BANNER_STYLE_POP_SPIN_A   9
+#define MG_BANNER_STYLE_FALL         10
+#define MG_BANNER_STYLE_DROP         11
+#define MG_BANNER_STYLE_LEVEL_NUMBER 12 /* draws the level number */
+#define MG_BANNER_STYLE_AUTO 0xd /* pick the style from the banner */
 
 #endif

@@ -1673,7 +1673,7 @@ void dScMgLuigi_c::StartRound(int mode) {
         mTime = LUIGI_START_TIME;
         mLevel = 0;
         if (mLevel > LUIGI_MAX_LEVEL)
-            mLevel = 0x270e;
+            mLevel = FX32_CONST(2.4409179688);
 
         if (gMgScene != 0)
             gMgScene->mHudScore = 0;

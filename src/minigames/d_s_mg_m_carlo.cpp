@@ -15,6 +15,14 @@
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 
+#define MCARLO_BOARD_COLS   5
+#define MCARLO_BOARD_CARDS  20 /* the board is 5 columns x 4 rows */
+#define MCARLO_NUM_FACES    8
+#define MCARLO_DECK_CARDS   80 /* faces x copies: every face appears up to 10 times */
+#define MCARLO_CARD_STEP_X  32 /* column spacing of the board, in pixels */
+#define MCARLO_BOARD_LEFT   0x30
+#define MCARLO_ROW_STEP_Y   0x30
+
 #include "dScMgMCarlo_c.h"
 #include "nitro/hw/registers.h"
 #include "types.h"
@@ -379,7 +387,7 @@ s32 dScMgMCarlo_c::Render() {
                 card->Render();
             cardIndex++;
             card = card->mPrev;
-            if (cardIndex >= 0x14)
+            if (cardIndex >= MCARLO_BOARD_CARDS)
                 break;
         }
     }
@@ -393,7 +401,7 @@ s32 dScMgMCarlo_c::Render() {
                 card->Render();
             cardIndex++;
             card = card->mPrev;
-            if (cardIndex >= 0x14)
+            if (cardIndex >= MCARLO_BOARD_CARDS)
                 break;
         }
     }
@@ -419,13 +427,13 @@ void dScMgMCarlo_c::RenderHud(void) {
  * column; reserve cards wait one frame. Slot 19 marks the last visible card. */
 void dMgMCarloCardObj_c::Init(int slot) {
     mSlot = (short)slot;
-    if (slot >= 0x14) {
+    if (slot >= MCARLO_BOARD_CARDS) {
         mDealDelay = 1;
     } else {
-        mDealDelay = (short)((slot % 5) * 2 + 1);
+        mDealDelay = (short)((slot % MCARLO_BOARD_COLS) * 2 + 1);
     }
     mLift = 0;
-    if (slot == 0x13)
+    if (slot == MCARLO_BOARD_CARDS - 1)
         sMCarloCardsTail = this;
     mVisible = 1;
     mStep.x = 0;
@@ -442,11 +450,11 @@ void dMgMCarloCardObj_c::Init(int slot) {
 void dMgMCarloCardObj_c::DealIn(int slot) {
     Vector2 delta;
 
-    if (slot >= 0x14) {
+    if (slot >= MCARLO_BOARD_CARDS) {
         return;
     }
 
-    if (mSlot >= 0x14) {
+    if (mSlot >= MCARLO_BOARD_CARDS) {
         mPos.x = (0x70 - ((sMCarloDeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
         sMCarloCardsTail = this;
@@ -461,8 +469,8 @@ void dMgMCarloCardObj_c::DealIn(int slot) {
         sMCarloCardsMoving++;
     }
 
-    mTarget.x = ((slot % 5) * 32 + 0x30) << 12;
-    mTarget.y = ((slot / 5) * 0x30) << 12;
+    mTarget.x = ((slot % MCARLO_BOARD_COLS) * MCARLO_CARD_STEP_X + MCARLO_BOARD_LEFT) << 12;
+    mTarget.y = ((slot / MCARLO_BOARD_COLS) * MCARLO_ROW_STEP_Y) << 12;
     mSlot = (short)slot;
 
     delta.SetDiff(&mTarget, &mPos);
@@ -479,7 +487,7 @@ void dMgMCarloCardObj_c::DealIn(int slot) {
 
 /* Leave in reverse column order after the round ends. */
 void dMgMCarloCardObj_c::FlipAway(int slot) {
-    mDealDelay = (short)((4 - slot % 5) * 2);
+    mDealDelay = (short)((MCARLO_BOARD_COLS - 1 - slot % MCARLO_BOARD_COLS) * 2);
     mState = CARD_LEAVING;
 }
 
@@ -691,7 +699,7 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
     sMCarloCardTotal = sMCarloRows * sMCarloCols;
 
     do {
-        for (face = 0; face < 8; face++) {
+        for (face = 0; face < MCARLO_NUM_FACES; face++) {
             if (face < sMCarloRows)
                 sMCarloFaceCounts[face] = sMCarloCols;
             else
@@ -700,7 +708,7 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
 
         cardIndex = 0;
         card = cards;
-        for (; cardIndex < 80; cardIndex++) {
+        for (; cardIndex < MCARLO_DECK_CARDS; cardIndex++) {
             card->Init(cardIndex);
             if (cardIndex < sMCarloCardTotal) {
                 card->mFace = (unsigned char)dScMgMCarlo_c::DrawCardValue();
@@ -743,9 +751,9 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
 int dScMgMCarlo_c::HasRemovablePair(void) {
     dMgMCarloCardObj_c *first, *second;
     first = sMCarloCards;
-    while (first != 0 && first->mSlot < 20) {
+    while (first != 0 && first->mSlot < MCARLO_BOARD_CARDS) {
         second = first->mNext;
-        while (second != 0 && second->mSlot < 20) {
+        while (second != 0 && second->mSlot < MCARLO_BOARD_CARDS) {
             if (first->IsPairWith(second) != 0)
                 return 1;
             second = second->mNext;
@@ -763,8 +771,8 @@ int dScMgMCarlo_c::BoardBusy(void) {
     short shown;
     shown = (short)(sMCarloDealProgress >> 12);
     target = (short)sMCarloCardTotal;
-    if (target > 20)
-        target = 20;
+    if (target > MCARLO_BOARD_CARDS)
+        target = MCARLO_BOARD_CARDS;
     if (shown == target) {
         if (sMCarloCardsMoving == 0) {
             if (sMCarloFirstPick == 0 || sMCarloSecondPick == 0)
@@ -782,8 +790,8 @@ int dScMgMCarlo_c::BoardReady(void) {
     short shown;
     shown = (short)(sMCarloDealProgress >> 12);
     target = (short)sMCarloCardTotal;
-    if (target > 20)
-        target = 20;
+    if (target > MCARLO_BOARD_CARDS)
+        target = MCARLO_BOARD_CARDS;
     if (shown == target) {
         if (sMCarloCardsMoving == 0) {
             if (sMCarloFirstPick == 0 || sMCarloSecondPick == 0)
@@ -803,10 +811,10 @@ int dScMgMCarlo_c::DrawCardValue(void) {
     unsigned char drawnFace = 0;
     int total = 0;
     int face;
-    for (face = 0; face < 8; face++)
+    for (face = 0; face < MCARLO_NUM_FACES; face++)
         total += sMCarloFaceCounts[face];
     total = RAND_FX_SCALE(total);
-    for (face = 0; face < 8; face++) {
+    for (face = 0; face < MCARLO_NUM_FACES; face++) {
         total -= sMCarloFaceCounts[face];
         if (total < 0) {
             drawnFace = (unsigned char)face;
