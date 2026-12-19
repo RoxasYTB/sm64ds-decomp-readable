@@ -154,6 +154,25 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "player_talk_ids.h"
 #include "enemy_death_ids.h"
 
+/* A Boo is fully visible, fading or translucent depending on mOpacity (0..0xff). */
+#define TRS_OPACITY_PARTIAL 0xb4   /* mOpacity a Boo reappears with */
+#define TRS_OPACITY_FADED 0x28     /* mOpacity of a Boo that is not being watched */
+#define TRS_OPACITY_STEP 0x14      /* mOpacity change per frame while fading */
+#define TRS_OPACITY_FADE_IN_STEP 5 /* mOpacity gained per frame while the intro fades the Boo in */
+
+/* SetPolygonID of the Boo's model: it follows opacity and the mirrored copy. */
+#define TRS_POLYGON_ID_OPAQUE 1
+#define TRS_POLYGON_ID_MIRRORED 2
+#define TRS_POLYGON_ID_TRANSLUCENT 0x16
+
+#define TRS_BOOS_TO_DEFEAT 5   /* mBooDefeatCount at which the Big Boo / key Boo is reachable */
+#define TRS_NUM_CHILD_BOOS 5   /* Boos the child spawner releases before it is done */
+#define TRS_STARS_REQUIRED 15  /* NumStars() the star-gated Boos wait for */
+#define TRS_MAX_HIT_POINTS 3   /* mHitPoints a Big Boo or key Boo starts with */
+#define TRS_CAP_ID_MASK 0xf    /* mCapId's low nibble */
+#define TRS_HIT_WOBBLE_SCALE 0x28     /* UpdateDuringNonlethalHit's amplitude argument */
+#define TRS_BOUNCED_WOBBLE_SCALE 0x14 /* UpdateAfterBouncedOn's amplitude argument */
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define TRS_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | 0x20000)
 
@@ -344,7 +363,7 @@ int daTrs_c::IsPlayerBeyondLimit() {
 
 void daTrs_c::SpawnStarMarker() {
 
-    if (this->mBooDefeatCount < 5) return;
+    if (this->mBooDefeatCount < TRS_BOOS_TO_DEFEAT) return;
     if (this->mSpawnedActorID != 0) return;
     this->mFoundActor =
         dActor_c::Spawn(TRS_ID_ICON_TERESA, this->param1, this->mPos, (0), this->mAreaIdx, -1);
@@ -543,13 +562,13 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     a = this->mState;
     if (a == 0) {
         this->mBooFlags.visible = 0;
-        if (NumStars() < 0xf) {
+        if (NumStars() < TRS_STARS_REQUIRED) {
             this->MarkForDestruction();
             return;
         }
         if (this->mBooFlags.canAppear) {
             this->mTrsFlags |= TRS_FLAG_VISIBLE;
-            this->mOpacity = 0xb4;
+            this->mOpacity = TRS_OPACITY_PARTIAL;
             scale = this->mClsnScale;
             this->mScale.x = scale;
             this->mScale.y = scale;
@@ -573,8 +592,8 @@ void daTrs_c::UpdateStarGatedPathBoo() {
         if (this->mPos.z < -FX32_CONST(5000)) {
             /* invert: laundered RMW as THEN, plain zero as ELSE
                -> movls/strbls + bls + unpredicated RMW */
-            if (this->mOpacity > 0x14) {
-                this->mOpacity -= 0x14;
+            if (this->mOpacity > TRS_OPACITY_STEP) {
+                this->mOpacity -= TRS_OPACITY_STEP;
             } else {
                 this->mOpacity = 0;
             }
@@ -607,7 +626,7 @@ void daTrs_c::UpdateChildSpawner() {
     case SPAWNER_STATE_SPAWN:
         if (this->mDistToPlayer >= FX32_CONST(1000))
             return;
-        if (this->mChildDeaths < 5) {
+        if (this->mChildDeaths < TRS_NUM_CHILD_BOOS) {
             unsigned char cb = this->mSpawnCount;
             if (cb != 5 && cb - this->mChildDeaths < 2) {
                 daTrs_c *p = (daTrs_c *)dActor_c::Spawn(TRS_ID_TERESA, 0xfff1, this->mPos,
@@ -620,7 +639,7 @@ void daTrs_c::UpdateChildSpawner() {
             }
             this->mState++;
         }
-        if (this->mChildDeaths >= 5)
+        if (this->mChildDeaths >= TRS_NUM_CHILD_BOOS)
             this->mState = SPAWNER_STATE_DONE;
         break;
     case SPAWNER_STATE_COOLDOWN:
@@ -656,7 +675,7 @@ void daTrs_c::UpdateCageBoo() {
 }
 
 void daTrs_c::UpdateCageNonlethalHit() {
-    if (UpdateDuringNonlethalHit(0x28)) {
+    if (UpdateDuringNonlethalHit(TRS_HIT_WOBBLE_SCALE)) {
         this->mState = BOO_STATE_CHASE;
     }
 }
@@ -670,7 +689,7 @@ void daTrs_c::UpdateCageDying() {
 }
 
 void daTrs_c::UpdateCageBouncedOn() {
-    if (UpdateAfterBouncedOn(0x14)) {
+    if (UpdateAfterBouncedOn(TRS_BOUNCED_WOBBLE_SCALE)) {
         this->mState = BOO_STATE_CHASE;
     }
 }
@@ -740,7 +759,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         this->mBooFlags.visible = 0;
         if (this->mBooFlags.canAppear) {
             this->mState++;
-            this->mOpacity = 0xb4;
+            this->mOpacity = TRS_OPACITY_PARTIAL;
             this->mBooFlags.visible = 1;
         }
         break;
@@ -1023,7 +1042,7 @@ void daTrs_c::UpdateKeyBooHit() {
 
     if (this->mStateTimer == 0)
         this->mClsnScale -= 0x255;
-    if (UpdateDuringNonlethalHit(0x28) == 0)
+    if (UpdateDuringNonlethalHit(TRS_HIT_WOBBLE_SCALE) == 0)
         return;
     this->mState = KEY_BOO_STATE_RELOCATE;
     this->mdCcAcPos_c.flags |= DCC_DISABLED;
@@ -1219,8 +1238,8 @@ void daTrs_c::UpdateKeyBooIntro() {
     }
     case INTRO_STEP_FADE_IN:
         /* invert so ELSE (=0xff) is predicated and THEN (RMW) is branched (codegen 6c) */
-        if (this->mOpacity + 5 < 0xff) {
-            this->mOpacity += 5;
+        if (this->mOpacity + TRS_OPACITY_FADE_IN_STEP < 0xff) {
+            this->mOpacity += TRS_OPACITY_FADE_IN_STEP;
         } else {
             this->mOpacity = TRS_OPACITY_FULL;
         }
@@ -1412,7 +1431,7 @@ void daTrs_c::UpdateKeyBooInit() {
     this->mOpacity = 0;
     this->mTargetOpacity = this->mOpacity;
     this->mClsnScale = FX32_CONST(1.0);
-    this->mHitPoints = 3;
+    this->mHitPoints = TRS_MAX_HIT_POINTS;
 
     scale = this->mClsnScale;
     this->mScale.x = scale;
@@ -1552,7 +1571,7 @@ void daTrs_c::UpdateBigBooHit() {
     if (this->mStateTimer == 0) {
         this->mClsnScale -= 0x255;
     }
-    if (UpdateDuringNonlethalHit(0x28) != 0) {
+    if (UpdateDuringNonlethalHit(TRS_HIT_WOBBLE_SCALE) != 0) {
         this->mState = BIG_BOO_STATE_CHASE;
     }
 }
@@ -1621,7 +1640,7 @@ void daTrsIcon_c::SpawnTrackedStar(const Vector3 &pos) {
 
 void daTrs_c::UpdateBigBooBouncedOn() {
 
-    if (UpdateAfterBouncedOn(0x14))
+    if (UpdateAfterBouncedOn(TRS_BOUNCED_WOBBLE_SCALE))
         this->mState = BIG_BOO_STATE_CHASE;
 }
 
@@ -1683,21 +1702,21 @@ void daTrs_c::UpdateBigBooInactive() {
         FindTrap(TRS_ID_MERRYGOROUND);
 
     this->mBigBooID = 0;
-    this->mOpacity = 0x28;
+    this->mOpacity = TRS_OPACITY_FADED;
 
-    if (ShouldBeActive() != 0 && this->mBooDefeatCount >= 5) {
+    if (ShouldBeActive() != 0 && this->mBooDefeatCount >= TRS_BOOS_TO_DEFEAT) {
         char *r;
         s32 scale;
 
         this->mBooFlags.visible = 1;
-        this->mHitPoints = 3;
+        this->mHitPoints = TRS_MAX_HIT_POINTS;
         this->mClsnScale =
             sBigBooClsnScaleByVariant[this->mVariant - TRS_VARIANT_BIG_GHOST_HUNT];
         scale = this->mClsnScale;
         /* the Vector3 temporary's stack home is the frame's 12 spare bytes */
         this->mScale = Vector3(scale, scale, scale);
 
-        this->mAnmModel.SetPolygonID(0x16);
+        this->mAnmModel.SetPolygonID(TRS_POLYGON_ID_TRANSLUCENT);
 
         if (this->mVariant == TRS_VARIANT_BIG_MERRY_GO_ROUND) {
             this->mSavedMusicVolume = gMusicVolume;
@@ -1802,7 +1821,7 @@ void daTrs_c::UpdateDefeated() {
     if (r4 == 0 || this->mVariant != TRS_VARIANT_GHOST_HUNT) {
         KillAndTrackInDeathTable();
         PlayBank3SoundAt(NCS_SE_SCT_CHO_DOWN, &this->mCamSpacePos);
-        if (((this->mCapId) & 0xf) >= TRS_NO_CAP)
+        if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
             return;
         
         {
@@ -1847,7 +1866,7 @@ void daTrs_c::UpdateDefeated() {
             *cnt = *cnt + 1;
         }
         found = this->mFoundActor;
-        if (found != 0 && ((daTrs_c *)found)->mBooDefeatCount == 5) {
+        if (found != 0 && ((daTrs_c *)found)->mBooDefeatCount == TRS_BOOS_TO_DEFEAT) {
             ((daPly_c *)r4)->ShowMessage(*this, 0xb5, &this->mPos, 0, 2);
         } else {
             ((daPly_c *)r4)->ShowMessage(*this, 0xb4, &this->mPos, 0, 2);
@@ -1866,7 +1885,7 @@ void daTrs_c::UpdateDefeated() {
             void *found;
             this->mFoundActor = dActor_c::FindWithID(this->mBigBooID);
             found = this->mFoundActor;
-            if (found != 0 && ((daTrs_c *)found)->mBooDefeatCount == 5) {
+            if (found != 0 && ((daTrs_c *)found)->mBooDefeatCount == TRS_BOOS_TO_DEFEAT) {
                 ((daTrs_c *)found)->SpawnStarMarker();
                 this->mSoundCount++;
             }
@@ -1879,7 +1898,7 @@ void daTrs_c::UpdateDefeated() {
             if (Sound::PlaySecretSound(this, (&this->mSoundCount)) == 0)
                 return;
             this->MarkForDestruction();
-            if (((this->mCapId) & 0xf) >= TRS_NO_CAP)
+            if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
                 return;
             
         {
@@ -1904,7 +1923,7 @@ void daTrs_c::UpdateDefeated() {
             return;
         }
         this->MarkForDestruction();
-        if (((this->mCapId) & 0xf) >= TRS_NO_CAP)
+        if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
             return;
         
         {
@@ -1937,7 +1956,7 @@ void daTrs_c::UpdateDying() {
     if (this->mDeathMode != 0) {
         KillAndTrackInDeathTable();
         PlayBank3SoundAt(NCS_SE_SCT_CHO_DOWN, &this->mCamSpacePos);
-        if ((this->mCapId & 0xf) >= TRS_NO_CAP) return;
+        if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP) return;
         this->mPos.x = this->mHomePos.x;
         this->mPos.y = this->mHomePos.y;
         this->mPos.z = this->mHomePos.z;
@@ -1966,7 +1985,7 @@ void daTrs_c::UpdateDying() {
 
 void daTrs_c::UpdateBouncedOn() {
 
-    if (UpdateAfterBouncedOn(0x14))
+    if (UpdateAfterBouncedOn(TRS_BOUNCED_WOBBLE_SCALE))
         this->mState = BOO_STATE_CHASE;
 }
 
@@ -2010,7 +2029,7 @@ void daTrs_c::UpdateChase() {
 
 void daTrs_c::UpdateNonlethalHit() {
 
-    if (UpdateDuringNonlethalHit(0x28))
+    if (UpdateDuringNonlethalHit(TRS_HIT_WOBBLE_SCALE))
         this->mState = BOO_STATE_CHASE;
 }
 
@@ -2461,17 +2480,17 @@ int daTrs_c::VanishOrAppear() {
     int ret = 0;
     this->mSpeed.y = 0;
     if (r6 > 0x1568 || r0 < 0x6b58) {
-        if (this->mOpacity == 0x28) {
+        if (this->mOpacity == TRS_OPACITY_FADED) {
             this->mTargetOpacity = TRS_OPACITY_FULL;
             if (this->mVariant != TRS_VARIANT_BIG_KEY)
                 PlayBank3SoundAt(NCS_SE_SCT_TEL_MESSAGE, &this->mCamSpacePos);
             this->mChaseDelay = 30;
         }
-        if (this->mOpacity > 0xb4)
+        if (this->mOpacity > TRS_OPACITY_PARTIAL)
             ret = 1;
     } else {
         if (this->mOpacity == TRS_OPACITY_FULL)
-            this->mTargetOpacity = 0x28;
+            this->mTargetOpacity = TRS_OPACITY_FADED;
     }
     return ret;
 }
@@ -2499,14 +2518,14 @@ void daTrs_c::ApproachTargetOpacityAndUpdateScale() {
     int v;
     if (tgt != cur) {
         if (tgt > cur) {
-            if (cur + 0x14 >= tgt) {
+            if (cur + TRS_OPACITY_STEP >= tgt) {
                 this->mOpacity = tgt;
             } else {
-                this->mOpacity += 0x14;
+                this->mOpacity += TRS_OPACITY_STEP;
             }
         } else {
-            if (cur - 0x14 > tgt) {
-                this->mOpacity -= 0x14;
+            if (cur - TRS_OPACITY_STEP > tgt) {
+                this->mOpacity -= TRS_OPACITY_STEP;
             } else {
                 this->mOpacity = tgt;
             }
@@ -2515,9 +2534,9 @@ void daTrs_c::ApproachTargetOpacityAndUpdateScale() {
     if (this->mOpacity == TRS_OPACITY_FULL) {
         this->mAnmModel.SetPolygonID(1);
     } else if (this->mBooFlags.mirrored) {
-        this->mAnmModel.SetPolygonID(2);
+        this->mAnmModel.SetPolygonID(TRS_POLYGON_ID_MIRRORED);
     } else {
-        this->mAnmModel.SetPolygonID(0x16);
+        this->mAnmModel.SetPolygonID(TRS_POLYGON_ID_TRANSLUCENT);
     }
     v = this->mClsnScale * 8 / 10
         + this->mClsnScale * (this->mOpacity * 2) / 2550;
@@ -2544,7 +2563,7 @@ void daTrs_c::SpawnCourtyardBooTriplet() {
         Vector3(-FX32_CONST(210), FX32_CONST(70), -FX32_CONST(210)),
     };
 
-    if (NumStars() < 15) {
+    if (NumStars() < TRS_STARS_REQUIRED) {
         this->MarkForDestruction();
         return;
     }
@@ -2737,7 +2756,7 @@ int daTrs_c::Behavior()
             if (mDeathMode != 0) {
                 KillAndTrackInDeathTable();
                 PlayBank3SoundAt(NCS_SE_SCT_CHO_DOWN, &mCamSpacePos);
-                if (((mCapId) & 0xf) < TRS_NO_CAP) {
+                if ((mCapId & TRS_CAP_ID_MASK) < TRS_NO_CAP) {
                     mPos.x = mHomePos.x;
                     mPos.y = mHomePos.y;
                     mPos.z = mHomePos.z;
@@ -3032,10 +3051,10 @@ int daTrs_c::InitResources()
         dExtFrameCtrl_c::LoadFile(gBossTeresaWaitAnimationFile);
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gBossTeresaModelFile), 1, 1);
         mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mHitPoints = 3;
-        mClsnRadius = 0xc8;
-        mClsnHeight = 0x104;
-        mClsnZBias = -0x14000;
+        mHitPoints = TRS_MAX_HIT_POINTS;
+        mClsnRadius = 0xc8; /* collision radius, units */
+        mClsnHeight = 0x104; /* collision height, units */
+        mClsnZBias = -0x14000; /* collision depth offset */
         zBias = mClsnZBias;
         mClsnOff.x = 0;
         mClsnOff.y = 0;
@@ -3049,25 +3068,25 @@ int daTrs_c::InitResources()
     } else {
         mVariant = param1 & 0xf;
         dExtFrameCtrl_c::LoadFile(gTeresaWaitAnimationFile);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, 0x16);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, TRS_POLYGON_ID_TRANSLUCENT);
         mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mHitPoints = 1;
         if (mVariant == TRS_VARIANT_CAGE) {
-            mClsnZBias = -0x24000;
+            mClsnZBias = -0x24000; /* collision depth offset */
             zBias = mClsnZBias;
             mClsnOff.x = 0;
             mClsnOff.y = 0;
             mClsnOff.z = zBias;
-            mClsnRadius = 0x43;
-            mClsnHeight = 0x5a;
+            mClsnRadius = 0x43; /* collision radius, units */
+            mClsnHeight = 0x5a; /* collision height, units */
         } else {
-            mClsnZBias = -0x14000;
+            mClsnZBias = -0x14000; /* collision depth offset */
             zBias = mClsnZBias;
             mClsnOff.x = 0;
             mClsnOff.y = 0;
             mClsnOff.z = zBias;
-            mClsnRadius = 0x4a;
-            mClsnHeight = 0x64;
+            mClsnRadius = 0x4a; /* collision radius, units */
+            mClsnHeight = 0x64; /* collision height, units */
         }
         mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, TRS_HIT_MASK);
         if (gCurrentSublevel == SUBLEVEL_TERESA_HOUSE && mPos.x == FX32_CONST(3000) && mAreaId == 2) {
@@ -3118,7 +3137,7 @@ int daTrs_c::InitResources()
             MarkForDestruction();
             return 0;
         }
-        if (mVariant == TRS_VARIANT_SCRIPTED_PATH && (unsigned)NumStars() >= 0xf) {
+        if (mVariant == TRS_VARIANT_SCRIPTED_PATH && (unsigned)NumStars() >= TRS_STARS_REQUIRED) {
             MarkForDestruction();
             return 0;
         }
@@ -3169,7 +3188,7 @@ int daTrs_c::InitResources()
     mCarriedScale.z = FX32_CONST(0.75);
 
     if (mVariant == TRS_VARIANT_CAGE) {
-        if ((unsigned)NumStars() < 0xf) {
+        if ((unsigned)NumStars() < TRS_STARS_REQUIRED) {
             MarkForDestruction();
             return 1;
         }
