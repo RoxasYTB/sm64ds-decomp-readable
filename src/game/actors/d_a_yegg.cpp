@@ -61,6 +61,23 @@
 #define YEGG_STALL_FRAMES 15             /* mStallTimer after a stall or at spawn */
 #define YEGG_ROLL_PER_SPEED 0xe39        /* angle per unit of speed/32 the egg tilts by */
 #define YEGG_MAX_ROLL_SPEED FX32_CONST(32) /* mSpeed.x / .z clamp */
+#define YEGG_NO_PREV_ANGLE 0xff          /* SpawnBlueCoins: no previous coin angle yet (the random angle is never 0xff) */
+#define YEGG_COIN_SPAWN_BEHAVIOR 2       /* param1 of the blue coins: coin behavior 2 */
+#define YEGG_COIN_SPEED_BASE_PERCENT 100 /* each coin's speed is the last one's times 100..149 percent */
+#define YEGG_COIN_SPEED_SPREAD_PERCENT 50
+#define YEGG_HOLD_MIN_STEP FX32_CONST(1000) /* ApproachAsymptoticMinStep limit while the egg is held */
+#define YEGG_HOLD_STEP 4
+#define YEGG_ANGLE_EASE_RATE 8           /* ApproachAngle rate of the held egg's tilt */
+#define YEGG_TILT_RATE 4                 /* UpdateAngle rate of the egg's roll toward the slope */
+#define YEGG_ANIM_SPEED_MASK 0x3f        /* the run animation's speed is a 6-bit step of 1/16 above 1.0 */
+#define YEGG_CARRY_OFFSET_X 0x3f         /* offset from the carrier's matrix, in matrix units (position >> 3) */
+#define YEGG_CARRY_OFFSET_Y 9
+#define YEGG_CARRY_OFFSET_Z 0xb
+#define YEGG_CARRY_ROT_Z 0xffffb60b      /* carried egg rotation, ZXY order */
+#define YEGG_CARRY_ROT_X 0xfffff3e9
+#define YEGG_CARRY_ROT_Y 0xffffd6c1
+#define YEGG_SILVER_STAR_PARAM 0x10      /* param1 of the silver star: star kind 1 */
+#define YEGG_PLAYER_ATTACK_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | 0x800 | DCC_EGG | DCC_EXPLOSION | 0x20000) /* a player touching the egg with none of these hit flags (not attacking) is hurt by it */
 #define YEGG_LARGE_VARIANT 2             /* param1 & 3: the double-size egg */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -232,7 +249,7 @@ void daYegg_c::PayOut() {
         v3.x = vec.x;
         v3.y = vec.y;
         v3.z = vec.z;
-        SpawnBlueCoins(&v3, 1, 0x2000, 0);
+        SpawnBlueCoins(&v3, 1, FX32_CONST(2), 0);
     }
     mPayoutDone[mPayoutIdx] = 1;
 }
@@ -256,7 +273,7 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
     int rv;
     int prev;
     int i;
-    prev = 0xff;
+    prev = YEGG_NO_PREV_ANGLE;
     if (count > 1) {
         if (sl < FX32_CONST(4.0))
             sl = FX32_CONST(4.0);
@@ -266,7 +283,7 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
         return;
     zero = i;
     do {
-        coin = dActor_c::Spawn(ACTOR_BLUE_COIN, 2, *b, 0, mAreaId, -1);
+        coin = dActor_c::Spawn(ACTOR_BLUE_COIN, YEGG_COIN_SPAWN_BEHAVIOR, *b, 0, mAreaId, -1);
         if (coin != 0) {
             do {
                 rv = (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) << 27) >>
@@ -275,7 +292,7 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
             r = RandomIntInternal(&gActorRng.value);
             r = r >> 16;
             coin->mPrevAngle.x = zero;
-            sl = sl * ((r % 50) + 100) / 100;
+            sl = sl * ((r % YEGG_COIN_SPEED_SPREAD_PERCENT) + YEGG_COIN_SPEED_BASE_PERCENT) / YEGG_COIN_SPEED_BASE_PERCENT;
             prev = rv;
             coin->mPrevAngle.y = heading + rv;
             coin->mPrevAngle.z = zero;
@@ -674,25 +691,25 @@ void daYegg_c::ExecuteFollowPlayer() {
     {
         /* 0x1000 / 0x3000 as fx32: a third. */
         int fd = FX_Div(FX32_ONE, FX32_CONST(3));
-        ApproachAsymptoticMinStep(&mPos.x, mHoldTarget.x, fd, FX32_CONST(1000), 4);
-        ApproachAsymptoticMinStep(&mPos.y, mHoldTarget.y, fd, FX32_CONST(1000), 4);
-        ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, FX32_CONST(1000), 4);
+        ApproachAsymptoticMinStep(&mPos.x, mHoldTarget.x, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
+        ApproachAsymptoticMinStep(&mPos.y, mHoldTarget.y, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
+        ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
     }
 
-    ApproachAngle(&mEasedAngleX, mGoalAngleX, 8, DEG(90), DEG(1.40625));
-    ApproachAngle(&mEasedAngleY, mGoalAngleY, 8, DEG(90), DEG(1.40625));
-    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, 8, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleX, mGoalAngleX, YEGG_ANGLE_EASE_RATE, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleY, mGoalAngleY, YEGG_ANGLE_EASE_RATE, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, YEGG_ANGLE_EASE_RATE, DEG(90), DEG(1.40625));
 
     mAngle.y = mEasedAngleY;
 
     {
         int v98 = mHorzSpeed;
         int t = v98 >> 5;
-        if (t > 0x1000) t = 0x1000;
+        if (t > FX32_ONE) t = FX32_ONE;
         if (t < 0) t = 0;
-        t = (t + 0x1000) >> 8;
+        t = (t + FX32_ONE) >> 8;
         unsigned char byteVal = t;
-        int idx = byteVal & 0x3f;
+        int idx = byteVal & YEGG_ANIM_SPEED_MASK;
         int speed = idx << 8;
         if (mPlayer->mIsAirborne != 0) speed = 0;
         if (v98 != 0) {
@@ -846,8 +863,8 @@ void daYegg_c::UpdateTilt() {
             }
         }
     }
-    UpdateAngle(mAngle.x, e4, 4, DEG(22.5));
-    UpdateAngle(mAngle.z, e6, 4, DEG(22.5));
+    UpdateAngle(mAngle.x, e4, YEGG_TILT_RATE, DEG(22.5));
+    UpdateAngle(mAngle.z, e6, YEGG_TILT_RATE, DEG(22.5));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -915,8 +932,8 @@ void daYegg_c::UpdateModelMatrix() {
     if (on && mPlayer) {
         Vector3 v(0, 0, 0);
         gScratchMtx = *mPlayer->mCarryMatrix;
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0x3f, 9, 0xb);
-        Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, 0xffffb60b, 0xfffff3e9, 0xffffd6c1);
+        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, YEGG_CARRY_OFFSET_X, YEGG_CARRY_OFFSET_Y, YEGG_CARRY_OFFSET_Z);
+        Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, YEGG_CARRY_ROT_Z, YEGG_CARRY_ROT_X, YEGG_CARRY_ROT_Y);
         v.x = gScratchMtx.t.x;
         v.y = gScratchMtx.t.y;
         v.z = gScratchMtx.t.z;
@@ -925,9 +942,9 @@ void daYegg_c::UpdateModelMatrix() {
         mPos.z = v.z << 3;
         return;
     }
-    Matrix4x3_FromTranslation(&gScratchMtx, ((((long long)mPos.x << 9) + 0x800) >> 12),
-                              FX_MUL(mPos.y + FX32_CONST(20), 0x200),
-                              ((((long long)mPos.z << 9) + 0x800) >> 12));
+    Matrix4x3_FromTranslation(&gScratchMtx, FX_MUL(mPos.x, FX32_CONST(0.125)),
+                              FX_MUL(mPos.y + FX32_CONST(20), FX32_CONST(0.125)),
+                              FX_MUL(mPos.z, FX32_CONST(0.125)));
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
 }
@@ -1037,7 +1054,7 @@ void daYegg_c::BurstAndPayOut() {
     if (HasStarPayout() != 0) {
         UntrackStar(mStarSlot);
 
-        spawned = (char *)dActor_c::Spawn(ACTOR_SILVER_STAR, 0x10, pos, 0, mPlayer->mAreaId, -1);
+        spawned = (char *)dActor_c::Spawn(ACTOR_SILVER_STAR, YEGG_SILVER_STAR_PARAM, pos, 0, mPlayer->mAreaId, -1);
         if (spawned != 0) {
             ((daStar_c *)spawned)->SeekNewMarker(mPlayer, 1);
         }
@@ -1048,7 +1065,7 @@ void daYegg_c::BurstAndPayOut() {
     Particle::System::NewSimple(kPtclYoshiEggBreakC, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclYoshiEggBreakD, mPos.x, mPos.y, mPos.z);
     MarkForDestruction();
-    Sound::PlayCharVoice(0, 0x103, mCamSpacePos);
+    Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_EGG_BURST, mCamSpacePos);
 
     mBurstDone = 1;
 }
@@ -1093,7 +1110,7 @@ int daYegg_c::HandleCylinderHit() {
                         this->ChangeYeggState(daYegg_STATE_DROP);
                         return 1;
                     }
-                    if (!(flags & 0x26fe0)) {
+                    if (!(flags & YEGG_PLAYER_ATTACK_MASK)) {
                         struct Vector3 pos;
                         pos.x = mPos.x;
                         pos.y = mPos.y;
