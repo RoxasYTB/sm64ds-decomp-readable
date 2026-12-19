@@ -69,6 +69,11 @@ enum ChairSfxId {
 #define CHAIR_WOBBLE_FRAMES 30
 #define CHAIR_STATE_VALUE2_START 0xc8
 #define CHAIR_ACTION_FRAMES 40
+#define CHAIR_SWING_ACCEL 0x14 /* ApproachStateValue: velocity change per frame towards the target angle */
+#define CHAIR_BRAKE_MULT 2 /* ApproachStateValue: braking is twice the push while moving away from the target */
+#define CHAIR_WINDUP_TILT (-0xfa0) /* target pitch (mAngle.x) the chair leans back to before launch */
+#define CHAIR_WINDUP_SNAP_SPEED 0xc8 /* the windup tilt snaps to its target when crossed slower than this per frame */
+#define CHAIR_TIP_SNAP_SPEED 0xfa0 /* same for the tipping angle in State3 */
 #define CHAIR_WINDUP_END 70
 #define CHAIR_WINDUP_RISE_END 50 /* mSpeed.y is 6.0 before this frame, 0 after */
 #define CHAIR_SPIN_FRAMES 20
@@ -155,6 +160,11 @@ void daChair_c::Break() {
     MarkForDestruction();
 }
 
+/* One step of a spring-like approach of the angle *pos to target, with velocity *vel.
+   The angle moves by the velocity; when it reaches the target, or crosses it while the
+   speed is below thresh, it snaps to the target, stops, and 1 is returned. Otherwise the
+   velocity gains accel towards the target, multiplied by mult while it still points away
+   from the target (the braking is mult times stronger than the push). */
 int daChair_c::ApproachStateValue(s16 *pos, s16 *vel, s32 target, s16 thresh, s16 accel, s16 mult) {
     short old = pos[0];
     pos[0] = old + vel[0];
@@ -278,8 +288,8 @@ void daChair_c::State2() {
             mSpeed.y = FX32_CONST(6);
         else
             mSpeed.y = 0;
-        ApproachStateValue(&mAngle.x, &mStateValue0, -0xfa0, 0xc8, 0x14, 2); /* the last four arguments of ApproachStateValue are tuning values */
-        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0, 0x14, 1); /* the last four arguments of ApproachStateValue are tuning values */
+        ApproachStateValue(&mAngle.x, &mStateValue0, CHAIR_WINDUP_TILT, CHAIR_WINDUP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
+        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0 /* snaps only on an exact hit */, CHAIR_SWING_ACCEL, 1 /* no extra braking */);
         if (mStateTimer == CHAIR_WINDUP_END)
             PlayBank3SoundAt(kSfxWindup, &mCamSpacePos);
     } else {
@@ -363,7 +373,7 @@ void daChair_c::State3() {
     s16 wrapped;
     int offset;
 
-    ApproachStateValue(tracked, &mStateValue0, mTargetAngle, 0xfa0, 0x14, 2); /* the last four arguments of ApproachStateValue are tuning values */
+    ApproachStateValue(tracked, &mStateValue0, mTargetAngle, CHAIR_TIP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
     angle = AngleDiff(*mTrackedAngle, 0);
     ip = mTrackedAngle;
     sample = FX_SinIdx((u16)*ip >> 4);
