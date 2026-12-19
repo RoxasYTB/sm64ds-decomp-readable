@@ -68,6 +68,8 @@ void G2x_ChangeBlendBrightness_(volatile unsigned short *, int);
 #define GX_WND_PLANEMASK_BG2  0x04
 #define GX_WND_PLANEMASK_BG3  0x08
 #define GX_WND_PLANEMASK_OBJ  0x10
+/* The backdrop, as G2_SetBlendBrightness takes it (BLDCNT bit 5; bits 0-4 are the planes above). */
+#define GX_BLEND_PLANEMASK_BD 0x20
 
 #define G2x_SetWndPlane_(reg, mask, shift, wnd, effect) \
     do { \
