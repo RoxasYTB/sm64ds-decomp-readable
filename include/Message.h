@@ -70,6 +70,8 @@
 #define MSG_GLYPH_CHAR_OFFSET 0x4000
 #define MSG_GLYPH_CHAR_SIZE   0x2000
 #define MSG_SCREEN_SIZE       0x800 /* a 256x256 text screen, in bytes */
+/* The VS message bank (Message3.cpp). */
+#define VS_MSG_SOUND_MODES    9 /* + the sound mode */
 
 /* fwd */
 struct msg;

@@ -178,7 +178,6 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define OPTIONS_PLTT_BOX_HIGHLIGHT  0x6000
 #define OPTIONS_SOUND_BOX_TILE_OFFSET 0xae
 
-#define NUM_SOUND_MODES             3
 /* The pause screen's castle page shows one main course at a time; past the
    fifteen comes the page with the castle's star total. */
 #define PAUSE_PAGE_TOTAL            0xf
@@ -187,6 +186,9 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define COINS_PER_LIFE              50
 #define CIRCLE_WIPE_FRAMES          30
 #define ZOOM_BUTTON_ACTIVE_FRAMES   16
+/* StopLoadedMusic_Layer1's argument: the fade-out in frames. */
+#define MUSIC_FADE_FRAMES           60 /* leaving the stage, unpausing to a stop */
+#define MUSIC_QUIT_FADE_FRAMES      10 /* the fade to the main menu */
 
 /* PS_Init and the pause's close ignore the pause buttons this long. */
 #define PAUSE_INPUT_LOCKOUT_FRAMES 0xf
@@ -1236,7 +1238,7 @@ void dScStage_c::LC_Update() {
         } else {
             dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
             gMeterCounterSlideState = COUNTER_SLIDE_IDLE;
-            Sound::StopLoadedMusic_Layer1(10);
+            Sound::StopLoadedMusic_Layer1(MUSIC_QUIT_FADE_FRAMES);
             {
                 int t = gNextActorUpdateMask | ACTOR_UPDATE_MASK_STAGE_ENDING;
                 gNextActorUpdateMask = t;
@@ -1710,7 +1712,7 @@ void dScStage_c::PS_Cleanup() {
     if (sStopMusicDuringFade == 0)
         Sound::UnpauseMusic();
     else
-        Sound::StopLoadedMusic_Layer1(60);
+        Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
     sPauseInputLockout = PAUSE_INPUT_LOCKOUT_FRAMES;
     G2_BlendNone();
     G2S_BlendNone();
@@ -2808,7 +2810,7 @@ void dScStage_c::PS_Update() {
         dScStage_c::PS_Cleanup();
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
-        Sound::StopLoadedMusic_Layer1(10);
+        Sound::StopLoadedMusic_Layer1(MUSIC_QUIT_FADE_FRAMES);
         return;
     }
     case PAUSE_STATE_DONT_SAVE_INIT: {
@@ -4399,7 +4401,7 @@ int dScStage_c::Behavior() {
                     gSessionActive = 1;
                     gTransitionFader = 0;
                 }
-                Sound::StopLoadedMusic_Layer1(60);
+                Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
             }
         }
     }
@@ -4418,7 +4420,7 @@ int dScStage_c::Behavior() {
             (IsLevelTinyHugeIslandOutside(gCurrentSublevel) == 0 ||
              IsLevelTinyHugeIslandOutside(gNextSublevel) == 0)) {
             if (!IsCastleFallCutsceneRunning())
-                Sound::StopLoadedMusic_Layer1(60);
+                Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
         }
     } else if (gLevelClearScreenActive != 0) {
         LC_Update();

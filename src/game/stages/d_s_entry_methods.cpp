@@ -116,6 +116,43 @@ extern dFdBrightness_c *gSceneFader;
 /* The VS "one moment, please" message the sync screens show. */
 #define VS_MSG_ONE_MOMENT 0x145
 
+/* Durations in frames (mStepDelay and the waiting counters). */
+#define ENTRY_QUIT_FRAMES                 20  /* EnterQuit: before the fade */
+#define ENTRY_RESULTS_FRAMES              600 /* the results stay up at most this long */
+#define ENTRY_RESULTS_SKIP_DELAY          540 /* below it a touch skips them */
+#define ENTRY_RESULTS_READY_DELAY         480
+#define ENTRY_MATCH_LOAD_MAX_FRAMES       240
+#define ENTRY_PLAYER_SELECT_INTRO_FRAMES  180
+#define ENTRY_PLAYER_WAIT_TIMEOUT         900  /* playerWaitTicks: then the session aborts */
+#define ENTRY_SYNC_TIMEOUT                2700 /* syncTicks: then the session aborts */
+#define ENTRY_WAVE_PAUSE_FRAMES           120  /* between two waves of the waiting text */
+/* StopLoadedMusic_Layer1's argument: the fade-out in frames. */
+#define ENTRY_MUSIC_FADE_FRAMES           60
+#define ENTRY_ERROR_MUSIC_FADE_FRAMES     4
+
+/* The sound settings' icons (mIcons) and rows (mSelectedIcon). */
+#define ENTRY_SOUND_ICON_LEFT_ARROW        0
+#define ENTRY_SOUND_ICON_RIGHT_ARROW       1
+#define ENTRY_SOUND_ICON_MODE              2
+#define ENTRY_SOUND_ICON_BACKLIGHT_ON      3
+#define ENTRY_SOUND_ICON_BACKLIGHT_OFF     4
+#define ENTRY_SOUND_ICON_OK                5
+#define ENTRY_SOUND_ICON_SOUND_CAPTION     6
+#define ENTRY_SOUND_ICON_BACKLIGHT_CAPTION 7
+#define ENTRY_SOUND_ICON_BACK              8
+#define ENTRY_SOUND_NUM_ICONS              9
+#define ENTRY_SOUND_ROW_SOUND              0
+#define ENTRY_SOUND_ROW_BACKLIGHT          1
+#define ENTRY_SOUND_ROW_OK                 2
+/* The control settings: icons 0-2 and their rows are the CONTROLLER_MODE_*. */
+#define ENTRY_CONTROL_ICON_OK              3
+#define ENTRY_CONTROL_ICON_BACK            4
+#define ENTRY_CONTROL_NUM_ICONS            5
+/* The sound settings' row labels on BG2: palette 4 lit, 3 plain. */
+#define ENTRY_PLTT_SELECTED                0x4000
+#define ENTRY_PLTT_NORMAL                  0x3000
+#define BG_SCR_ENTRY_NO_PALETTE            0xfff /* a screen entry's tile and flip bits */
+
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
  * language from 0xa000: English, French, German, Italian, Spanish) plus the
@@ -570,7 +607,7 @@ void dScEntry_c::StartMatch() {
     PrepareVsMode();
     u8 course = gVsCourseIndex;
     LoadLevelNoReturn(sVsCourseSublevels[course], 0, 2, 0);
-    Sound::StopLoadedMusic_Layer1(60);
+    Sound::StopLoadedMusic_Layer1(ENTRY_MUSIC_FADE_FRAMES);
     gSessionActive = 1;
 }
 
@@ -667,7 +704,7 @@ void dScEntry_c::EnterSettingsSync() {
 void dScEntry_c::RenderSoundSettings() {
     unsigned char idx = mSelectedIcon;
     int cursorX, cursorY;
-    if (idx < 2) {
+    if (idx < ENTRY_SOUND_ROW_OK) {
         cursorY = (short)(idx * 48 + 56);
         cursorX = 14;
     } else {
@@ -691,70 +728,70 @@ void dScEntry_c::UpdateSoundSettings() {
     int dir;
     u16 flags;
 
-    if (mIcons[5].TouchArea_Update(-1) != 0 || mIcons[8].TouchArea_Update(-1) != 0 ||
+    if (mIcons[ENTRY_SOUND_ICON_OK].TouchArea_Update(-1) != 0 || mIcons[ENTRY_SOUND_ICON_BACK].TouchArea_Update(-1) != 0 ||
         ((flags = gPadData[w].pressed) & PAD_BUTTON_START) != 0 || (flags & PAD_BUTTON_SELECT) != 0 ||
-        (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
-        mIcons[5].Select();
-        mSelectedIcon = 2;
+        (CheckMenuConfirm(-1) != 0 && mSelectedIcon == ENTRY_SOUND_ROW_OK)) {
+        mIcons[ENTRY_SOUND_ICON_OK].Select();
+        mSelectedIcon = ENTRY_SOUND_ROW_OK;
         LeaveSettings();
         Sound_PlayBank2_2D(NCS_SE_BTL_OPT_DECIDE);
     } else {
         dir = 0;
-        if (mIcons[2].mReady != 0) {
-            if (mIcons[2].TouchArea_Update(-1) != 0 || mIcons[1].TouchArea_Update(-1) != 0 ||
-                mIcons[6].TouchArea_Update(-1) != 0) {
-                mSelectedIcon = 0;
+        if (mIcons[ENTRY_SOUND_ICON_MODE].mReady != 0) {
+            if (mIcons[ENTRY_SOUND_ICON_MODE].TouchArea_Update(-1) != 0 || mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].TouchArea_Update(-1) != 0 ||
+                mIcons[ENTRY_SOUND_ICON_SOUND_CAPTION].TouchArea_Update(-1) != 0) {
+                mSelectedIcon = ENTRY_SOUND_ROW_SOUND;
                 dir = 1;
-            } else if (mIcons[0].TouchArea_Update(-1) != 0) {
+            } else if (mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].TouchArea_Update(-1) != 0) {
                 mSelectedIcon = dir;
                 dir = -1;
             } else if (CheckMenuConfirm(-1) != 0) {
-                if (mSelectedIcon == 0)
+                if (mSelectedIcon == ENTRY_SOUND_ROW_SOUND)
                     dir = 1;
             }
-            if (dir != 0 && mSelectedIcon == 0) {
+            if (dir != 0 && mSelectedIcon == ENTRY_SOUND_ROW_SOUND) {
                 int mode = GetSoundMode();
                 unsigned newmode;
                 if (dir > 0) {
-                    if (mode == 2)
+                    if (mode == NUM_SOUND_MODES - 1)
                         newmode = 0;
                     else
                         newmode = (mode + 1) & 0xff;
-                    mIcons[1].mOn = 0;
-                    mIcons[1].Press();
+                    mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].mOn = 0;
+                    mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].Press();
                 } else {
                     if (mode == 0)
-                        newmode = 2;
+                        newmode = NUM_SOUND_MODES - 1;
                     else
                         newmode = (mode - 1) & 0xff;
-                    mIcons[0].mOn = 0;
-                    mIcons[0].Press();
+                    mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].mOn = 0;
+                    mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].Press();
                 }
                 SetSoundMode(newmode);
-                Message::DisplayOptionsMenuTextVS((GetSoundMode() + 9));
-                mIcons[2].Select();
+                Message::DisplayOptionsMenuTextVS((GetSoundMode() + VS_MSG_SOUND_MODES));
+                mIcons[ENTRY_SOUND_ICON_MODE].Select();
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
             }
         }
-        if (mIcons[3].mReady != 0 && mIcons[4].mReady != 0) {
-            if ((CheckMenuConfirm(-1) != 0 && mSelectedIcon == 1) ||
-                mIcons[7].TouchArea_Update(-1) != 0) {
+        if (mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].mReady != 0 && mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].mReady != 0) {
+            if ((CheckMenuConfirm(-1) != 0 && mSelectedIcon == ENTRY_SOUND_ROW_BACKLIGHT) ||
+                mIcons[ENTRY_SOUND_ICON_BACKLIGHT_CAPTION].TouchArea_Update(-1) != 0) {
                 dir = 1;
-                mSelectedIcon = 1;
-                if (mIcons[3].mOn == 0)
+                mSelectedIcon = ENTRY_SOUND_ROW_BACKLIGHT;
+                if (mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].mOn == 0)
                     dir = -1;
             }
-            if (mIcons[3].TouchArea_Update(-1) != 0 || (dir < 0 && mSelectedIcon == 1)) {
+            if (mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].TouchArea_Update(-1) != 0 || (dir < 0 && mSelectedIcon == ENTRY_SOUND_ROW_BACKLIGHT)) {
                 TurnBacklightOn();
-                mIcons[3].Select();
-                mIcons[4].mOn = 0;
-                mSelectedIcon = 1;
+                mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].Select();
+                mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].mOn = 0;
+                mSelectedIcon = ENTRY_SOUND_ROW_BACKLIGHT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
-            } else if (mIcons[4].TouchArea_Update(-1) != 0 || (dir > 0 && mSelectedIcon == 1)) {
+            } else if (mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].TouchArea_Update(-1) != 0 || (dir > 0 && mSelectedIcon == ENTRY_SOUND_ROW_BACKLIGHT)) {
                 TurnBacklightOff();
-                mIcons[3].mOn = 0;
-                mIcons[4].Select();
-                mSelectedIcon = 1;
+                mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].mOn = 0;
+                mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].Select();
+                mSelectedIcon = ENTRY_SOUND_ROW_BACKLIGHT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
             }
         }
@@ -767,11 +804,11 @@ void dScEntry_c::UpdateSoundSettings() {
         int i;
         for (i = 0; i < 2; i++) {
             u16 *p = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + 6 * 32 + 2 + i * 6 * 32;
-            int pal = (i == mSelectedIcon) ? 0x4000 : 0x3000;
+            int pal = (i == mSelectedIcon) ? ENTRY_PLTT_SELECTED : ENTRY_PLTT_NORMAL;
             int j;
             for (j = 0; j < 11; j++, p++) {
-                *p = (*p & 0xfff) | pal;
-                p[32] = (p[32] & 0xfff) | pal;
+                *p = (*p & BG_SCR_ENTRY_NO_PALETTE) | pal;
+                p[32] = (p[32] & BG_SCR_ENTRY_NO_PALETTE) | pal;
             }
         }
     }
@@ -781,35 +818,35 @@ void dScEntry_c::UpdateSoundSettings() {
 void dScEntry_c::EnterSoundSettings() {
     sEntryGraphCallback.QueueBg2Screen(LoadFile(sOptionScreenFiles[GetLanguageIndex()]));
 
-    Message::DisplayOptionsMenuTextVS((GetSoundMode() + 9));
+    Message::DisplayOptionsMenuTextVS((GetSoundMode() + VS_MSG_SOUND_MODES));
 
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(0xb, ~5);
 
     mSelectedIcon = 0;
 
-    mIcons[6].Place(ENTRY_ICON_SOUND_CAPTION, 0,
+    mIcons[ENTRY_SOUND_ICON_SOUND_CAPTION].Place(ENTRY_ICON_SOUND_CAPTION, 0,
                     sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 56);
-    mIcons[7].Place(ENTRY_ICON_BACKLIGHT_CAPTION, 0,
+    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_CAPTION].Place(ENTRY_ICON_BACKLIGHT_CAPTION, 0,
                     sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 104);
-    mIcons[8].Place(ENTRY_ICON_LEFT_BUTTON, 0, 86, 168);
-    mIcons[2].Place(ENTRY_ICON_SOUND_MODE, 0, 172, 56);
-    mIcons[0].Place(ENTRY_ICON_LEFT_ARROW, 0, 100, 56);
-    mIcons[1].Place(ENTRY_ICON_RIGHT_ARROW, 0, 244, 56);
+    mIcons[ENTRY_SOUND_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, 86, 168);
+    mIcons[ENTRY_SOUND_ICON_MODE].Place(ENTRY_ICON_SOUND_MODE, 0, 172, 56);
+    mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].Place(ENTRY_ICON_LEFT_ARROW, 0, 100, 56);
+    mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].Place(ENTRY_ICON_RIGHT_ARROW, 0, 244, 56);
 
-    mIcons[2].mOn = 1;
+    mIcons[ENTRY_SOUND_ICON_MODE].mOn = 1;
 
-    mIcons[3].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 140, 104);
-    mIcons[4].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 204, 104);
+    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 140, 104);
+    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 204, 104);
 
     if (gBacklightEnabled != 0)
-        mIcons[3].mOn = 1;
+        mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].mOn = 1;
     else
-        mIcons[4].mOn = 1;
+        mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].mOn = 1;
 
-    mIcons[5].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
+    mIcons[ENTRY_SOUND_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
 
-    mIconCount = 9;
+    mIconCount = ENTRY_SOUND_NUM_ICONS;
 
     ClearLocalPlayerReady();
 }
@@ -824,7 +861,7 @@ void dScEntry_c::RenderControlSettings() {
 
     int cursorX, cursorY;
     unsigned char idx = mSelectedIcon;
-    if (idx < 3) {
+    if (idx < ENTRY_CONTROL_ICON_OK) {
         cursorY = (short)(idx * 40 + 48);
         cursorX = 38;
     } else {
@@ -839,74 +876,74 @@ void dScEntry_c::RenderControlSettings() {
 void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
-    if (mIcons[3].TouchArea_Update(-1) != 0 || mIcons[4].TouchArea_Update(-1) != 0 ||
+    if (mIcons[ENTRY_CONTROL_ICON_OK].TouchArea_Update(-1) != 0 || mIcons[ENTRY_CONTROL_ICON_BACK].TouchArea_Update(-1) != 0 ||
         (gPadData[w].pressed & PAD_BUTTON_START) != 0 || (gPadData[w].pressed & PAD_BUTTON_SELECT) != 0 ||
-        (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 3)) {
+        (CheckMenuConfirm(-1) != 0 && mSelectedIcon == ENTRY_CONTROL_ICON_OK)) {
         int i;
-        for (i = 0; i <= 2; i++) {
+        for (i = 0; i <= CONTROLLER_MODE_DUAL_HAND; i++) {
             if (mIcons[i].mOn != 0) {
                 SetControllerMode(i);
                 PostControllerMode(w, i);
             }
         }
-        mIcons[3].Select();
-        mSelectedIcon = 3;
+        mIcons[ENTRY_CONTROL_ICON_OK].Select();
+        mSelectedIcon = ENTRY_CONTROL_ICON_OK;
         LeaveSettings();
         Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         return;
     }
 
-    if (mIcons[0].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 0)) {
-        mSelectedIcon = 0;
-        if (mIcons[0].mOn != 0) {
+    if (mIcons[CONTROLLER_MODE_STANDARD].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == CONTROLLER_MODE_STANDARD)) {
+        mSelectedIcon = CONTROLLER_MODE_STANDARD;
+        if (mIcons[CONTROLLER_MODE_STANDARD].mOn != 0) {
             SetControllerMode(CONTROLLER_MODE_STANDARD);
             PostControllerMode(w, CONTROLLER_MODE_STANDARD);
             LeaveSettings();
             Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
-            mIcons[1].mOn = 0;
-            mIcons[2].mOn = 0;
+            mIcons[CONTROLLER_MODE_TOUCH].mOn = 0;
+            mIcons[CONTROLLER_MODE_DUAL_HAND].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(0, 0);
             Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
-        mIcons[0].Select();
+        mIcons[CONTROLLER_MODE_STANDARD].Select();
         return;
     }
 
-    if (mIcons[1].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 1)) {
-        mSelectedIcon = 1;
-        if (mIcons[1].mOn != 0) {
+    if (mIcons[CONTROLLER_MODE_TOUCH].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == CONTROLLER_MODE_TOUCH)) {
+        mSelectedIcon = CONTROLLER_MODE_TOUCH;
+        if (mIcons[CONTROLLER_MODE_TOUCH].mOn != 0) {
             SetControllerMode(CONTROLLER_MODE_TOUCH);
             PostControllerMode(w, CONTROLLER_MODE_TOUCH);
             LeaveSettings();
             Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
-            mIcons[0].mOn = 0;
-            mIcons[2].mOn = 0;
+            mIcons[CONTROLLER_MODE_STANDARD].mOn = 0;
+            mIcons[CONTROLLER_MODE_DUAL_HAND].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(256, 0);
             Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
-        mIcons[1].Select();
+        mIcons[CONTROLLER_MODE_TOUCH].Select();
         return;
     }
 
-    if (mIcons[2].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
-        mSelectedIcon = 2;
-        if (mIcons[2].mOn != 0) {
+    if (mIcons[CONTROLLER_MODE_DUAL_HAND].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == CONTROLLER_MODE_DUAL_HAND)) {
+        mSelectedIcon = CONTROLLER_MODE_DUAL_HAND;
+        if (mIcons[CONTROLLER_MODE_DUAL_HAND].mOn != 0) {
             SetControllerMode(CONTROLLER_MODE_DUAL_HAND);
             PostControllerMode(w, CONTROLLER_MODE_DUAL_HAND);
             LeaveSettings();
             Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
-            mIcons[0].mOn = 0;
-            mIcons[1].mOn = 0;
+            mIcons[CONTROLLER_MODE_STANDARD].mOn = 0;
+            mIcons[CONTROLLER_MODE_TOUCH].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(0, 256);
             Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
-        mIcons[2].Select();
+        mIcons[CONTROLLER_MODE_DUAL_HAND].Select();
         return;
     }
 }
@@ -923,7 +960,7 @@ void dScEntry_c::EnterControlSettings() {
     y = 48;
     mSelectedIcon = gControllerInputs[gActivePlayerSlot].mode;
 
-    for (; i <= 2; i++) {
+    for (; i <= CONTROLLER_MODE_DUAL_HAND; i++) {
         icon->Place(ENTRY_ICON_OPTION_ROW, 0, 128, y);
         y += 40;
         icon++;
@@ -931,18 +968,18 @@ void dScEntry_c::EnterControlSettings() {
 
     mIcons[mSelectedIcon].mOn = 1;
 
-    mIcons[3].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
+    mIcons[ENTRY_CONTROL_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
 
     r = GetLanguageIndex();
-    mIcons[4].Place(ENTRY_ICON_LEFT_BUTTON, 0, sLeftButtonXByLanguage[r], 168);
+    mIcons[ENTRY_CONTROL_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, sLeftButtonXByLanguage[r], 168);
 
-    mIconCount = 5;
+    mIconCount = ENTRY_CONTROL_NUM_ICONS;
     gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
 
     r = GetLanguageIndex();
     sEntryGraphCallback.QueueBg2Screen(LoadFile(sPlayModeSelectScreenFiles[r]));
 
-    if (mSelectedIcon == 0)
+    if (mSelectedIcon == CONTROLLER_MODE_STANDARD)
         SetBg2Offset(0, 0);
     else if (mSelectedIcon == 1)
         SetBg2Offset(256, 0);
@@ -977,14 +1014,14 @@ void dScEntry_c::UpdateQuit() {
     if (mStepDelay > 0)
         return;
     dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-    Sound::StopLoadedMusic_Layer1(60);
+    Sound::StopLoadedMusic_Layer1(ENTRY_MUSIC_FADE_FRAMES);
     gSessionActive = 1;
 }
 
 /* Unloads the VS overlays before quitting. */
 void dScEntry_c::EnterQuit() {
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-    mStepDelay = 20;
+    mStepDelay = ENTRY_QUIT_FRAMES;
     UnloadOverlay((int)&OVERLAY_100_ID);
     UnloadOverlay((int)&OVERLAY_102_ID);
 }
@@ -1292,7 +1329,7 @@ void dScEntry_c::UpdateResults() {
                     }
                 }
                 mStepDelay -= gFrameStep;
-                if (mStepDelay <= 0 || (mStepDelay < 540 && acc != 0)) {
+                if (mStepDelay <= 0 || (mStepDelay < ENTRY_RESULTS_SKIP_DELAY && acc != 0)) {
                     SetLocalPlayerReady();
                     mStepWork[3] = 1;
                 }
@@ -1302,7 +1339,7 @@ void dScEntry_c::UpdateResults() {
             }
         } else if (mStepWork[3] == 0) {
             mStepDelay -= gFrameStep;
-            if (mStepDelay < 480) {
+            if (mStepDelay < ENTRY_RESULTS_READY_DELAY) {
                 SetLocalPlayerReady();
                 mStepWork[3] = 1;
             }
@@ -1337,7 +1374,7 @@ void dScEntry_c::EnterResults() {
     int id;
 
     id = GetLocalPlayerId();
-    mStepDelay = 600;
+    mStepDelay = ENTRY_RESULTS_FRAMES;
     mStepWork[0] = 0;
     mStepWork[1] = 0;
 
@@ -1439,7 +1476,7 @@ void dScEntry_c::LoadCourseResources(int course) {
 /* Opens the match loading: the figures walk out and the load takes 240 frames at most. */
 void dScEntry_c::EnterMatchLoading() {
     mEntObj->SendPlayersToExits();
-    mStepDelay = 240;
+    mStepDelay = ENTRY_MATCH_LOAD_MAX_FRAMES;
     mStepPhase = MATCH_LOAD_RESOURCES;
     mSawLoadSignal = 0;
     if (gSessionState != SESSION_NONE)
@@ -1615,7 +1652,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     }
     gSubScreenLayers |= DISPLAY_LAYER_BG2;
     mIconCount = 0;
-    mStepDelay = 180;
+    mStepDelay = ENTRY_PLAYER_SELECT_INTRO_FRAMES;
     if (Link_IsNotHost()) {
         mStepPhase = 0;
         mPlayerSelectReady = 0;
@@ -1639,7 +1676,7 @@ void dScEntry_c::UpdatePlayerSync() {
             ++mStepPhase;
         } else {
             ++mWaiting.playerWaitTicks;
-            if (mWaiting.playerWaitTicks >= 900)
+            if (mWaiting.playerWaitTicks >= ENTRY_PLAYER_WAIT_TIMEOUT)
                 gSessionAbortRequested = 1;
         }
         break;
@@ -1672,7 +1709,7 @@ void dScEntry_c::UpdatePlayerSync() {
     if (mStepPhase < 1)
         return;
     ++mWaiting.syncTicks;
-    if (mWaiting.syncTicks >= 2700)
+    if (mWaiting.syncTicks >= ENTRY_SYNC_TIMEOUT)
         gSessionAbortRequested = 1;
 }
 
@@ -1687,7 +1724,7 @@ void dScEntry_c::EnterPlayerSync() {
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
         mIconCount = 0;
         mWaiting.wavePhase = 0;
-        mWaiting.waveDelay = 120;
+        mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
     }
     mStepPhase = 0;
     mWaiting.playerWaitTicks = 0;
@@ -1722,7 +1759,7 @@ void dScEntry_c::RenderWaitingText() {
 
         mWaiting.wavePhase += 0x800;
         if (!waving)
-            mWaiting.waveDelay = 120;
+            mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
     } else {
         OAM::RenderSub(glyph, 128, 96);
         mWaiting.waveDelay -= gFrameStep;
@@ -1766,7 +1803,7 @@ void dScEntry_c::EnterSessionStart() {
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mWaiting.wavePhase = 0;
-    mWaiting.waveDelay = 120;
+    mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
     Sound_PlayBank2_2D(NCS_SE_BTL_START_DOWNLOAD);
     mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
 }
@@ -1873,7 +1910,7 @@ void dScEntry_c::RenderRecruitText() {
         mWaiting.wavePhase += 0x800;
 
         if (!flag)
-            mWaiting.waveDelay = 120;
+            mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
     } else {
         OAM::RenderSub(attr, 128, 28);
         mWaiting.waveDelay -= gFrameStep;
@@ -1919,7 +1956,7 @@ void dScEntry_c::EnterRecruit() {
     mIconCount = 1;
     mStepPhase = 0;
     mWaiting.wavePhase = 0;
-    mWaiting.waveDelay = 120;
+    mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
 }
 
 /* One step of the fade out, every other frame; at full brightness the pending steps start. */
@@ -1954,7 +1991,7 @@ void dScEntry_c::UpdateStepDelay() {
 /* State 6 is written by the wireless teardown path. Keep the materialized
  * predicate: flattening it changes the retail branch sequence. */
 static inline int HasConnectionError() {
-    return gSessionState == 6;
+    return gSessionState == SESSION_CONNECTION_ERROR;
 }
 
 /* A player left: hides the screens, shows who left and resumes with resumeSteps. */
@@ -1992,7 +2029,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             mRenderStep = 0;
         G2_SetBlendBrightness(0x1f, -6);
         G2S_BlendNone();
-        Sound::StopLoadedMusic_Layer1(4);
+        Sound::StopLoadedMusic_Layer1(ENTRY_ERROR_MUSIC_FADE_FRAMES);
         Sound_PlayBank2_2D(NCS_SE_BTL_CONNECT_ERROR);
         mEntObj->mSuspended = 1;
     } else {

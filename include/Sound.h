@@ -119,6 +119,7 @@ bool PlaySub(u32, u32, u32, fx32, int);
    and a sub volume of 0 brings the music back. */
 #define SOUND_VOLUME_MAX    0x7f
 #define SOUND_VOLUME_DUCKED 0x14
+#define NUM_SOUND_MODES     3 /* GetSoundMode / SetSoundMode: 0 .. NUM_SOUND_MODES - 1 */
 /* A named parameter here numbers @NNN in every includer. */
 int ChangeMusicVolume(u32, fx32);
 int  PlaySecretSound(dActor_c *actor, u16 *counter);

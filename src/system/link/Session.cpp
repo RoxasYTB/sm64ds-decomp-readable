@@ -355,7 +355,7 @@ void Session_DrawStub(void) {}
 extern s32 GetLanguageIndexVS(void);
 void ShowConnectionErrorScreen(void);
 
-/* End the VS session on an error: session state gSessionState becomes 6,
+/* End the VS session on an error: session state gSessionState becomes SESSION_CONNECTION_ERROR (6),
    which dScEntry_c::HandlePlayerDisconnect reads as a connection error. If
    a session was running (gSessionActive, which d_s_entry_methods.cpp sets),
    drop to local link mode (Link_SetMode(LINK_MODE_LOCAL)), put the BG1 picture up on
@@ -366,7 +366,7 @@ void ShowConnectionErrorScreen(void);
    and Session_CheckPeersPresent and the error checks in Session_Update call it after
    setting their disconnect bits in gSessionDisconnectBits. */
 extern "C" void Session_EndOnError(void) {
-    gSessionState = 6;
+    gSessionState = SESSION_CONNECTION_ERROR;
     if (gSessionActive == 0)
         return;
     Link_SetMode(LINK_MODE_LOCAL);
