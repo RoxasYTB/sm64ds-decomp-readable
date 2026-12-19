@@ -66,6 +66,21 @@
 #include "menu_pad_ids.h"
 #include "nitro/pad/pad.h"
 
+/* A sprite's or the picker's alpha runs to PICKER_ALPHA_MAX (Q12 in the sprites'
+   alpha field, FX32_CONST(PICKER_ALPHA_MAX) when full). */
+#define PICKER_ALPHA_MAX 31
+/* The frames the board waits untouched before the idle test (PickerScene_IsIdle) passes. */
+#define PICKER_IDLE_FRAMES 240
+/* A replay with no frame count of its own (PickerScene_UpdateReplay, mode 1) lasts this long. */
+#define PICKER_REPLAY_FRAMES 360
+/* PickerScene_SetDeform's modes. */
+#define PICKER_DEFORM_RESET          0
+#define PICKER_DEFORM_RESET_RECENTER 1 /* re-anchors pos first */
+#define PICKER_DEFORM_JITTER_HALF    2 /* jitters by range / 2 */
+#define PICKER_DEFORM_JITTER         3
+/* A Q12 ratio (0 to FX32_ONE) as the 12-bit index FX_SinIdx takes: the turn it spans. */
+#define PICKER_SIN_IDX(ratio) ((u16)(((ratio) * 0xffff) >> 12) >> 4)
+
 /* sPickerScene->states[]: the scene's four menu-state machines. */
 #define PICKER_MACHINE_MAIN       0 /* PickerScene_Update */
 #define PICKER_MACHINE_DISPLAY    1 /* PickerScene_UpdateDisplay */
@@ -167,11 +182,11 @@ int PickerScene_UpdateReplay(int param) {
     if (param == 0)
         r4 = sPickerScene->replayFrames;
     else
-        r4 = 0x168;
+        r4 = PICKER_REPLAY_FRAMES;
 
     r4 = FX_DivS32(sPickerScene->totalStrokeTime << 0xc, r4);
-    if (r4 < 0x1000)
-        r4 = 0x1000;
+    if (r4 < FX32_ONE)
+        r4 = FX32_ONE;
 
     r5 = sPickerScene->picker->AdvanceDrawLimit(sPickerScene->strokeTime >> 0xc);
     if (r5 == 1) {
@@ -181,25 +196,25 @@ int PickerScene_UpdateReplay(int param) {
         *fp += r4;
     }
 
-    MenuSound_UpdateSpeedLoop(4, 4);
+    MenuSound_UpdateSpeedLoop(4, 4); /* the drawing loop's speed args (see MenuSound_UpdateSpeedLoop) */
 
     switch (param) {
     case 0: {
         int *q = (int *)(((int)&sPickerSprites->sprites[0]->alpha));
         int v = *q;
-        if (v <= 0x5000) {
-            *q = v + 0x7d0;
+        if (v <= FX32_CONST(5)) {
+            *q = v + 0x7d0; /* alpha step while it is at most 5 */
             break;
         }
-        if (v <= 0x14000) {
-            *q = v + 0x190;
+        if (v <= FX32_CONST(20)) {
+            *q = v + 0x190; /* ... at most 20 */
             break;
         }
-        if (v <= 0x1f000) {
-            *q = v + 0xbb8;
+        if (v <= FX32_CONST(31)) {
+            *q = v + 0xbb8; /* ... at most 31 */
             break;
         }
-        *q = 0x1f000;
+        *q = FX32_CONST(PICKER_ALPHA_MAX);
         return r5 == 2;
     }
     case 1:
@@ -228,11 +243,11 @@ void PickerScene_SetDeform(int mode, int percent, int range) {
         sPickerScene->picker->posOffset.x = sPickerScene->picker->posOffset.y;
         break;
 
-    case 2:
+    case PICKER_DEFORM_JITTER_HALF:
         Picker_JitterLinks(sPickerScene->picker, 1, percent, range / 2, range / 2, 8);
         break;
 
-    case 3:
+    case PICKER_DEFORM_JITTER:
         Picker_JitterLinks(sPickerScene->picker, 2, percent, range, range, 6);
         break;
     }
@@ -279,7 +294,7 @@ void PickerScene_HandleEditKeys(void) {
             v = w;
         }
         if (FX_ModS32(v, 5) == 1) {
-            PickerScene_SetDeform(2, 0xa, 0x1000);
+            PickerScene_SetDeform(PICKER_DEFORM_JITTER_HALF, 10, FX32_ONE); /* 10 percent of the links */
             sPickerScene->springSet = 0;
         } else {
             h = pad->keys;
@@ -311,16 +326,16 @@ void PickerScene_HandleEditKeys(void) {
             int extra;
             int a;
             int b;
-            a = 0x1000;
+            a = FX32_ONE;
             extra = 0;
             b = a;
             int ratio, ease, v2, half, fpv;
             sPickerScene->springSet = 0;
             ratio = ProgressRatio(t1, 100);
-            ease = (int)(((s64)ratio * (0x2000 - ratio)) >> 0xc);
+            ease = (int)(((s64)ratio * (FX32_CONST(2) - ratio)) >> 0xc);
             v2 = RangeRatio(t1, 80, 200);
-            half = ((int)(((s64)v2 * (0x2000 - v2)) >> 0xc)) / 2;
-            fpv = half + 0x1000;
+            half = ((int)(((s64)v2 * (FX32_CONST(2) - v2)) >> 0xc)) / 2;
+            fpv = half + FX32_ONE;
             if (t1 >= 160) {
                 int m = FX_ModS32(t1 - 160, 5);
                 int mc, v3, v3sq;
@@ -328,7 +343,7 @@ void PickerScene_HandleEditKeys(void) {
                 mc = ProgressRatio(m, 5);
                 v3 = RangeRatio(t1, 160, 200);
                 v3sq = (int)(((s64)v3 * v3) >> 0xc);
-                tbl = FX_SinIdx((u16)((mc * 0xffff) >> 12) >> 4);
+                tbl = FX_SinIdx(PICKER_SIN_IDX(mc));
                 extra = FX_MUL(v3sq, (tbl * 0xa));
             }
             if (dir > 0) {
@@ -378,13 +393,13 @@ void PickerScene_HandleEditKeys(void) {
                 int v, sq;
                 v = RangeRatio(c1, 100, 300);
                 sq = (int)(((s64)v * v) >> 0xc);
-                amp = sq / 2 + 0x800;
+                amp = sq / 2 + FX32_CONST(0.5);
                 if (c1 >= 300) {
                     int m2 = FX_ModS32(c1, 100);
                     int mc2;
                     int t2v;
                     mc2 = ProgressRatio(m2, 100);
-                    t2v = FX_SinIdx((u16)((mc2 * 0xffff) >> 12) >> 4);
+                    t2v = FX_SinIdx(PICKER_SIN_IDX(mc2));
                     if (t2v < 0) {
                         t2v = -t2v;
                     }
@@ -392,7 +407,7 @@ void PickerScene_HandleEditKeys(void) {
                 }
             }
             if (md == 0) {
-                int idx = (u16)(((dir2 * amp) * 0x3555) >> 12) >> 4;
+                int idx = (u16)(((dir2 * amp) * DEG(75)) >> 12) >> 4;
                 MTX_Rot22_(&mat, FX_SinIdx(idx), FX_CosIdx(idx));
                 Picker_TransformRest(s, &mat);
             } else {
@@ -442,10 +457,10 @@ void PickerScene_HandleDrawingKeys(void) {
         r1 = r3p->to;
         switch (r1) {
         case 0:
-            ip = 0x800;
+            ip = FX32_CONST(0.5);
             break;
         case 0x800:
-            ip = 0x1000;
+            ip = FX32_ONE;
             break;
         case 0x1000:
             ip = -1;
@@ -478,7 +493,7 @@ void PickerScene_HandleDrawingKeys(void) {
             ip = 0;
             break;
         case 0x1000:
-            ip = 0x800;
+            ip = FX32_CONST(0.5);
             break;
         default:
             ip = 0;
@@ -505,7 +520,7 @@ void PickerScene_HandleDrawingKeys(void) {
             r3b = 1;
         }
         if (r3b != 0 || ((r1 & PAD_BUTTON_L) && !(r2p->prevKeys & PAD_BUTTON_L))) {
-            if (sPickerSprites->sprites[1]->alpha == 0x1f000) {
+            if (sPickerSprites->sprites[1]->alpha == FX32_CONST(31)) {
                 sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_DIM;
                 MenuSound_Play(MENU_SOUND_FACE_TRANS_ON);
             } else {
@@ -612,29 +627,29 @@ void PickerScene_UpdateScaleAnim(void) {
         }
         {
             int v;
-            if (phase >= 0x800) {
-                v = 0x1000 - ((phase - 0x800) * 2);
+            if (phase >= FX32_CONST(0.5)) {
+                v = FX32_ONE - ((phase - FX32_CONST(0.5)) * 2);
             } else {
                 v = phase * 2;
             }
-            PickerScene_SetDeform(3, 0xa, (int)(((long long)v * (0x2000 - v)) >> 0xc));
+            PickerScene_SetDeform(PICKER_DEFORM_JITTER, 10, (int)(((long long)v * (FX32_CONST(2) - v)) >> 0xc));
         }
         return;
     case 2: {
         int v;
         int amt;
-        if (phase >= 0x800) {
-            v = 0x1000 - ((phase - 0x800) * 2);
+        if (phase >= FX32_CONST(0.5)) {
+            v = FX32_ONE - ((phase - FX32_CONST(0.5)) * 2);
         } else {
             v = phase * 2;
         }
-        amt = (int)(((long long)v * (0x2000 - v)) >> 0xc) + 0x1000;
+        amt = (int)(((long long)v * (FX32_CONST(2) - v)) >> 0xc) + FX32_ONE;
         Picker_ScaleLinkDirs(r6, amt, amt);
         obj = sPickerScene->states[PICKER_MACHINE_SCALE_ANIM];
         if (r5 >= gPickerScaleAnimPeriods[obj->currentState]) {
             obj->requestedState = 0;
         }
-        if (phase <= 0x800) {
+        if (phase <= FX32_CONST(0.5)) {
             sPickerScene->springSet = 4;
         } else {
             sPickerScene->springSet = 0;
@@ -658,12 +673,12 @@ void PickerScene_UpdateScaleAnim(void) {
         m = FX_ModS32(d, p3);
         wobble = ProgressRatio(m, p3);
         {
-            int idx = (u16)((wobble * 0xffff) >> 12) >> 4;
+            int idx = PICKER_SIN_IDX(wobble);
             short tblval;
             int amt;
             tblval = FX_SinIdx(idx);
             amt = FX_MUL(tblval, 0x258);
-            Picker_ScaleLinkDirs(r6, amt + 0x1000, 0x1000 - amt);
+            Picker_ScaleLinkDirs(r6, amt + FX32_ONE, FX32_ONE - amt);
         }
         sPickerScene->springSet = 2;
         return;
@@ -678,7 +693,7 @@ void PickerScene_UpdateScaleAnim(void) {
         if (m != 30) {
             return;
         }
-        PickerScene_SetDeform(3, 0x1e, FX_MUL(phase, 0x7d0) + 0xc8);
+        PickerScene_SetDeform(PICKER_DEFORM_JITTER, 30, FX_MUL(phase, 0x7d0) + 0xc8); /* 30 percent of the links */
         return;
     }
     case 5:
@@ -719,7 +734,7 @@ void PickerScene_UpdateMoveAnim(void) {
         int v;
         int m = FX_ModS32(counter, 60);
         v = ProgressRatio(m, 60);
-        s = FX_SinIdx((u16)((v * 0xffff) >> 12) >> 4);
+        s = FX_SinIdx(PICKER_SIN_IDX(v));
         if (state == 2) {
             a->posOffset.x = -dx / 48 + Math_Random(dx / 48 - -dx / 48);
             a->posOffset.y = FX_MUL(s, (dy / 2 - dy / 8));
@@ -736,8 +751,8 @@ void PickerScene_UpdateMoveAnim(void) {
         int m = FX_ModS32(counter, 60);
         v = ProgressRatio(m, 60);
         if (sPickerScene->states[PICKER_MACHINE_MOVE_ANIM]->currentState == 4)
-            v = 0x1000 - v;
-        idx = (u16)((v * 0xffff) >> 12) >> 4;
+            v = FX32_ONE - v;
+        idx = PICKER_SIN_IDX(v);
         a->posOffset.x = FX_MUL((dx / 4), FX_CosIdx(idx));
         a->posOffset.y = FX_MUL((dy / 4), FX_SinIdx(idx));
         return;
@@ -796,8 +811,8 @@ int PickerScene_UpdateIntro(int t) {
     if (s->groupCount == 0 || sPickerScene->totalPoints == 0) {
         int ratio;
         ratio = ProgressRatio(t, 30);
-        sPickerSprites->sprites[1]->alpha = ratio * 0x1f;
-        return ratio >= 0x1000;
+        sPickerSprites->sprites[1]->alpha = ratio * PICKER_ALPHA_MAX;
+        return ratio >= FX32_ONE;
     }
 
     state = sPickerScene->introVariant;
@@ -814,14 +829,14 @@ int PickerScene_UpdateIntro(int t) {
         if (t <= 0) {
             ratio = 0;
         } else if (t >= 40) {
-            ratio = 0x1000;
+            ratio = FX32_ONE;
         } else {
             ratio = FX_DivS32(t << 0xc, 40);
         }
-        ease = (int)(((s64)ratio * (0x2000 - ratio)) >> 0xc);
+        ease = (int)(((s64)ratio * (FX32_CONST(2) - ratio)) >> 0xc);
         sPickerScene->springSet = 1;
         if (t == 0) {
-            sPickerSprites->sprites[1]->alpha = 0x1f000;
+            sPickerSprites->sprites[1]->alpha = FX32_CONST(31);
             MenuSound_Play(MENU_SOUND_CLEAN_CANVAS);
         }
         *p2 = d / 2 - FX_MUL(ease, d);
@@ -830,7 +845,7 @@ int PickerScene_UpdateIntro(int t) {
         *p1 = v1;
         *p2 = v2;
         sPickerSprites->slideProgress = ease;
-        done = ratio >= 0x1000;
+        done = ratio >= FX32_ONE;
         break;
     }
     case 1:
@@ -838,7 +853,7 @@ int PickerScene_UpdateIntro(int t) {
         int r8arg, v, ratio;
         ratio = ProgressRatio(t, 120);
         if (t == 0) {
-            sPickerSprites->slideProgress = 0x1000;
+            sPickerSprites->slideProgress = FX32_ONE;
             gPickerAllSnappedFrames[0] = -1;
         }
         if (t >= 150) {
@@ -852,8 +867,8 @@ int PickerScene_UpdateIntro(int t) {
         }
         PickerScene_UpdatePicker();
         v = RangeRatio(t, 200, 600);
-        ratio += FX_MUL(v, 0x1e000);
-        r8arg = 0x1000;
+        ratio += FX_MUL(v, FX32_CONST(30));
+        r8arg = FX32_ONE;
         if (sPickerScene->introVariant == 4) {
             if (t <= 200) {
                 if (t <= 100) {
@@ -871,8 +886,8 @@ int PickerScene_UpdateIntro(int t) {
             int ret =
                 Picker_PullToward(s, &local, (ratio * 0xc8) >> 0xc, FX32_CONST(2), ratio * 0x12c, r8arg);
             int dv = FX_DivS32(ret << 0xc, sPickerScene->totalPoints);
-            sPickerSprites->sprites[1]->alpha = dv * 0x1f;
-            if (dv >= 0x1000) {
+            sPickerSprites->sprites[1]->alpha = dv * PICKER_ALPHA_MAX;
+            if (dv >= FX32_ONE) {
                 s16 c = gPickerAllSnappedFrames[0];
                 if (c < 0) {
                     gPickerAllSnappedFrames[0] = 0;
@@ -891,29 +906,29 @@ int PickerScene_UpdateIntro(int t) {
         break;
     }
     case 2: {
-        int a = 0x1000;
-        int b = 0x1000;
+        int a = FX32_ONE;
+        int b = FX32_ONE;
         if (t == 0) {
-            sPickerSprites->slideProgress = 0x1000;
+            sPickerSprites->slideProgress = FX32_ONE;
         }
         if (t <= 80) {
             int ratio, m, mc, r2c, ease1, ease2, term, sinval;
             int idx;
             short tblval;
             ratio = ProgressRatio(t, 40);
-            ease1 = (int)(((s64)ratio * (0x2000 - ratio)) >> 0xc);
+            ease1 = (int)(((s64)ratio * (FX32_CONST(2) - ratio)) >> 0xc);
             m = FX_ModS32(t, 6);
             /* ProgressRatio(m, 6), spelled out for the same reason. */
             if (m <= 0) {
                 mc = 0;
             } else if (m >= 6) {
-                mc = 0x1000;
+                mc = FX32_ONE;
             } else {
                 mc = FX_DivS32(m << 0xc, 6);
             }
             r2c = RangeRatio(t, 20, 60);
-            ease2 = (int)(((s64)r2c * (0x2000 - r2c)) >> 0xc);
-            idx = (u16)((mc * 0xffff) >> 12) >> 4;
+            ease2 = (int)(((s64)r2c * (FX32_CONST(2) - r2c)) >> 0xc);
+            idx = PICKER_SIN_IDX(mc);
             tblval = FX_SinIdx(idx);
             term = FX_MUL(ease2, 0x3e8);
             sinval = FX_MUL(tblval, term);
@@ -922,8 +937,8 @@ int PickerScene_UpdateIntro(int t) {
                 a += sinval;
                 b += sinval;
             } else {
-                a = 0x2000;
-                b = 0x2000;
+                a = FX32_CONST(2);
+                b = FX32_CONST(2);
             }
             sPickerScene->springSet = 2;
         } else {
@@ -935,8 +950,8 @@ int PickerScene_UpdateIntro(int t) {
                 MenuSound_Play(MENU_SOUND_FACE_SMALLDOWN);
             }
             sPickerScene->springSet = 5;
-            sPickerSprites->sprites[1]->alpha = v * 0x1f;
-            if (v >= 0x1000) {
+            sPickerSprites->sprites[1]->alpha = v * PICKER_ALPHA_MAX;
+            if (v >= FX32_ONE) {
                 done = 1;
             }
         }
@@ -951,8 +966,8 @@ int PickerScene_UpdateIntro(int t) {
 void PickerScene_StartDrawing(void) {
     Picker_ResetPoints(sPickerScene->picker);
     sPickerScene->awaitingTap = 1;
-    sPickerScene->tweenOut[1] = 0x1000;
-    sPickerScene->tweens[0]->to = 0x800;
+    sPickerScene->tweenOut[1] = FX32_ONE;
+    sPickerScene->tweens[0]->to = FX32_CONST(0.5);
     sPickerScene->tweenOut[0] = sPickerScene->tweens[0]->to;
     sPickerScene->restartCount += 1;
     sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_SHOW;
@@ -976,7 +991,7 @@ int PickerScene_UpdateDrawing(void) {
         if (o->pointCount == 0)
             m->strokeTime = 0;
         else
-            m->strokeTime += 0x1000;
+            m->strokeTime += FX32_ONE;
     }
     if (InputLock_IsSet(0) == 0) {
         Ov007PickerScene *r3 = sPickerScene;
@@ -1051,19 +1066,19 @@ int PickerScene_FadeToEdit(void) {
     s32 *addr4 = &p2->alpha;
     s32 *addr1 = &p1->alpha;
 
-    if (*addr1 < 0x1f000) {
+    if (*addr1 < FX32_CONST(31)) {
         Ov007PickerScene *c = sPickerScene;
         if (c->states[PICKER_MACHINE_DISPLAY]->currentState == DISPLAY_SHOW) {
-            *addr1 = 0x1f000;
+            *addr1 = FX32_CONST(PICKER_ALPHA_MAX);
         }
     } else {
-        *addr4 -= 0x1000;
+        *addr4 -= FX32_ONE; /* one alpha unit a frame */
         if (*addr4 <= 0) {
             *addr4 = 0;
         }
     }
 
-    sPickerScene->tweenOut[1] = FX_DivS32(*addr4, 0x1f);
+    sPickerScene->tweenOut[1] = FX_DivS32(*addr4, PICKER_ALPHA_MAX);
 
     return *addr4 == 0;
 }
@@ -1081,8 +1096,8 @@ void PickerScene_BeginEdit(void) {
     sPickerScene->idleFrames = 0;
     sPickerScene->states[PICKER_MACHINE_SCALE_ANIM]->requestedState = 0;
     sPickerScene->states[PICKER_MACHINE_MOVE_ANIM]->requestedState = 0;
-    sPickerScene->idleFrames = 240;
-    sPickerSprites->slideProgress = 0x1000;
+    sPickerScene->idleFrames = PICKER_IDLE_FRAMES;
+    sPickerSprites->slideProgress = FX32_ONE;
 }
 
 void PickerScene_UpdateEdit(void) {
@@ -1126,7 +1141,7 @@ void PickerScene_UpdateEdit(void) {
             if ((int)t <= 5)
                 f = 0;
             else if ((int)t >= 300)
-                f = 0x1000;
+                f = FX32_ONE;
             else
                 f = FX_DivS32((t - 5) << 12, 295);
             picker = sPickerScene->picker;
@@ -1183,7 +1198,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     sPickerScene->tweens[1] = Tween_Create(&sPickerScene->tweenOut[1]);
 
     startAlpha = 0;
-    centerY = 0x60000;
+    centerY = FX32_CONST(96);
     size = 256;
     spriteMode = 1;
 
@@ -1193,7 +1208,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
 
         if (i == 0) {
             sprite->frames[0] = gMenuWork->textures[3];
-            sprite->depth = 0xfffcdf01;
+            sprite->depth = 0xfffcdf01; /* the sprite's depth (negative: in front) */
             sprite->polygonId = 0x18;
         } else {
             sprite->frames[0] = gMenuWork->textures[4];
@@ -1203,7 +1218,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
 
         sprite->repeatV = 8;
         sprite->repeatU = sprite->repeatV;
-        sprite->screenX = 0x80000;
+        sprite->screenX = FX32_CONST(128);
         sprite->screenY = centerY;
         sprite->width = (s16)size;
         sprite->height = (s16)size;
@@ -1229,7 +1244,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     bar->width = 72;
     bar->height = 8;
     bar->color = 0x294a;
-    bar->alpha = 0x5000;
+    bar->alpha = FX32_CONST(5);
     bar->drawFlags = bar->drawFlags | 1;
     bar->polygonId = 0x1a;
 
@@ -1241,7 +1256,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     Sprite_SizeForCamera(sPickerSprites->sprites[3], gMenuWork->cameras[1]);
 
     sPickerScene->strokeTime = 0;
-    sPickerScene->tweens[0]->to = 0x800;
+    sPickerScene->tweens[0]->to = FX32_CONST(0.5);
     sPickerScene->tweenOut[0] = sPickerScene->tweens[0]->to;
 
     if (mode != 0) {
@@ -1252,7 +1267,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
         }
     } else {
         sPickerScene->awaitingTap = 1;
-        sPickerScene->tweenOut[1] = 0x1000;
+        sPickerScene->tweenOut[1] = FX32_ONE;
         sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_FADE_IN;
     }
 
@@ -1344,12 +1359,12 @@ void PickerScene_UpdateDisplay(void) {
     sPickerScene->totalPoints = Picker_CountPoints(sPickerScene->picker);
     r5 = Color_Blend(sPickerScene->tweenOut[1], 0, GX_RGB(8, 15, 22));
     t = sPickerScene->tweenOut[0];
-    if (t >= 0x1000) {
+    if (t >= FX32_ONE) {
         r7 = 0x200;
     } else if (t <= 0) {
         r7 = 0xc0;
     } else {
-        r7 = (int)(((long long)(0x1000 - t) * 0xc0 + (long long)t * 0x200) >> 12);
+        r7 = (int)(((long long)(FX32_ONE - t) * 0xc0 + (long long)t * 0x200) >> 12);
     }
     st = sPickerScene->states[PICKER_MACHINE_DISPLAY]->currentState;
     switch (st) {
@@ -1366,7 +1381,7 @@ void PickerScene_UpdateDisplay(void) {
         {
             int b = PickerScene_UpdateReplay(
                 (int)(((sPickerScene->states[PICKER_MACHINE_DISPLAY]->currentState) == DISPLAY_REPLAY) ? ((char *)0) : ((char *)1)));
-            Picker_DrawToLimit(r6, r7, r5, 0x1f);
+            Picker_DrawToLimit(r6, r7, r5, PICKER_ALPHA_MAX);
             if (b == 0) {
                 return;
             }
@@ -1378,13 +1393,13 @@ void PickerScene_UpdateDisplay(void) {
         if (r4 == 0) {
             sPickerSprites->sprites[0]->alpha = 0;
             sPickerSprites->sprites[1]->alpha = 0;
-            sPickerSprites->slideProgress = 0x1000;
+            sPickerSprites->slideProgress = FX32_ONE;
         }
         {
             int q;
             q = ProgressRatio(r4, 40);
             sPickerSprites->sprites[1]->alpha = q * 0xc;
-            if (q < 0x1000) {
+            if (q < FX32_ONE) {
                 return;
             }
         }
@@ -1395,26 +1410,26 @@ void PickerScene_UpdateDisplay(void) {
     case DISPLAY_SHOW: {
         int *p = &sPickerSprites->sprites[1]->alpha;
         if (st == DISPLAY_UNDIM) {
-            *p += 0x1000;
-            if ((*p) >= 0x1f000) {
-                *p = 0x1f000;
-                sPickerSprites->sprites[0]->alpha = 0x1f000;
+            *p += FX32_ONE; /* fades in one alpha unit a frame */
+            if ((*p) >= FX32_CONST(31)) {
+                *p = FX32_CONST(PICKER_ALPHA_MAX);
+                sPickerSprites->sprites[0]->alpha = FX32_CONST(31);
                 sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_SHOW;
             }
         } else if (st == DISPLAY_DIM) {
             if (r4 == 0) {
                 sPickerSprites->sprites[0]->alpha = 0;
             }
-            *p -= 0x1000;
-            if ((*p) <= 0xc000) {
-                *p = 0xc000;
+            *p -= FX32_ONE; /* fades down one alpha unit a frame */
+            if ((*p) <= FX32_CONST(12)) {
+                *p = FX32_CONST(12); /* the dimmed trace's alpha */
                 sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_SHOW;
             }
         }
         if ((sPickerScene->awaitingTap) != 0) {
             return;
         }
-        Picker_DrawAll(r6, r7, r5, 0x1f, 1);
+        Picker_DrawAll(r6, r7, r5, PICKER_ALPHA_MAX, 1);
         return;
     }
     case DISPLAY_UNDO:
@@ -1429,13 +1444,13 @@ void PickerScene_UpdateDisplay(void) {
         }
         q = ProgressRatio(r4, 15);
         if ((sPickerScene->states[PICKER_MACHINE_DISPLAY]->currentState) == DISPLAY_UNDO) {
-            q = 0x1000 - q;
+            q = FX32_ONE - q;
         }
-        sb = (q * 0x1f) >> 0xc;
+        sb = (q * PICKER_ALPHA_MAX) >> 0xc;
         if (sb <= 0) {
             sb = 1;
         }
-        Picker_DrawHighlighted(r6, r7, r5, 0x1f, r8v, Color_Blend(q, GX_RGB(31, 6, 6), r5), sb);
+        Picker_DrawHighlighted(r6, r7, r5, PICKER_ALPHA_MAX, r8v, Color_Blend(q, GX_RGB(31, 6, 6), r5), sb);
         if (r4 < 15) {
             return;
         }
@@ -1453,7 +1468,7 @@ void PickerScene_UpdateDisplay(void) {
             sPickerScene->states[DISPLAY_REPLAY_AGAIN]->requestedState = DISPLAY_REPLAY_AGAIN;
             return;
         }
-        Picker_DrawAll(r6, r7, r5, 0x1f, 1);
+        Picker_DrawAll(r6, r7, r5, PICKER_ALPHA_MAX, 1);
         return;
     }
 }
@@ -1477,18 +1492,18 @@ void PickerScene_DrawSprites(Ov007Camera *camera) {
     int f14;
     int sh;
     v = sPickerSprites->slideProgress;
-    if (v <= 0x1000) {
-        sPickerSprites->sprites[1]->screenX = 0x80000;
+    if (v <= FX32_ONE) {
+        sPickerSprites->sprites[1]->screenX = FX32_CONST(128);
         b = sPickerSprites->sprites[1];
-        b->screenY = 0x60000;
+        b->screenY = FX32_CONST(96);
         mode = sPickerScene->introVariant;
         switch (mode) {
         case 0:
             b = sPickerSprites->sprites[1];
-            b->screenX += (0x1000 - v) << 8;
+            b->screenX += (FX32_ONE - v) << 8;
             break;
         case 3:
-            d = 0x1000 - v;
+            d = FX32_ONE - v;
             b = sPickerSprites->sprites[1];
             b->screenY += (-d) << 8;
             break;
@@ -1549,7 +1564,7 @@ void PickerScene_DrawSprites(Ov007Camera *camera) {
 
 int PickerScene_IsIdle(void) {
     Ov007PickerScene *p = sPickerScene;
-    return p->idleFrames >= 240;
+    return p->idleFrames >= PICKER_IDLE_FRAMES;
 }
 
 /* Getters for the rest of the menu. */
@@ -1576,7 +1591,7 @@ Ov007MenuState *PickerScene_GetMoveAnimState(void) {
 extern const u16 gPickerScaleAnimPeriods[6] = {
     1, 160, 200, 60, 180, 1,
 };
-extern const Ov007PickerParams gPickerParams = {0x1000,     0x64, 0x4, 0x40,
+extern const Ov007PickerParams gPickerParams = {FX32_ONE,     0x64, 0x4, 0x40,
                                                       0xffffffff, 0x0,  0x8, 0x333};
 extern const unsigned char gPickerSpringSets[168] = {
     0xe8, 0x3, 0x0, 0x0, 0x2c, 0x1, 0x0, 0x0, 0x8,  0x0, 0x0, 0x0, 0x4,  0x0, 0x0, 0x0,
