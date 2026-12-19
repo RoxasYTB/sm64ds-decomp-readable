@@ -8,6 +8,14 @@
 
 #pragma defer_codegen off
 
+/* daBgSnmHed_c::mStateValue, the index into gBgSnmHedStates: the head cries
+ * and talks while it waits for its body, jumps onto it, then gives the star. */
+#define SNM_HED_STATE_CRY 0
+#define SNM_HED_STATE_TALK 1
+#define SNM_HED_STATE_JUMP_ON_BODY 2
+#define SNM_HED_STATE_GIVE_STAR 3
+
+
 #include "decl_common.h"
 #include "daBgSnmHed_c.h"
 #include "SpawnInfo.h"
@@ -108,7 +116,7 @@ int daBgSnmHed_c::InitState3() {
     mVertAccel = 0;
     mTerminalVelocity = 0;
     mSubstate = 0;
-    mStateValue = 3;
+    mStateValue = SNM_HED_STATE_GIVE_STAR;
     return 1;
 }
 
@@ -132,7 +140,7 @@ int daBgSnmHed_c::State2() {
     case 1:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, FX32_CONST(21.4), 0);
-            SetState(3);
+            SetState(SNM_HED_STATE_GIVE_STAR);
         }
         break;
     }
@@ -146,7 +154,7 @@ int daBgSnmHed_c::InitState2() {
     mSpeed.y = FX32_CONST(45);
     mStateTimer = 120;
     mSubstate = 0;
-    mStateValue = 2;
+    mStateValue = SNM_HED_STATE_JUMP_ON_BODY;
     return 1;
 }
 
@@ -167,7 +175,7 @@ int daBgSnmHed_c::State1() {
     }
     case 1:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
-            SetState(0);
+            SetState(SNM_HED_STATE_CRY);
         break;
     }
     return 1;
@@ -176,7 +184,7 @@ int daBgSnmHed_c::State1() {
 int daBgSnmHed_c::InitState1() {
     mSubstate = 0;
     mStateTimer = 150;
-    mStateValue = 1;
+    mStateValue = SNM_HED_STATE_TALK;
     return 1;
 }
 
@@ -184,14 +192,14 @@ int daBgSnmHed_c::State0() {
     ApproachLinear(mAngle.y, -0x4000, 0x514);
     mTextureSequence.Advance();
     if (mBodyArriving) {
-        SetState(2);
+        SetState(SNM_HED_STATE_JUMP_ON_BODY);
         return 1;
     }
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
         daPly_c *player = ClosestPlayer();
         if (Vec3_HorzDist(&mPos, &player->mPos) < FX32_CONST(280) && player->StartTalk(*this, true) != 0) {
             mTalkPlayer = player;
-            SetState(1);
+            SetState(SNM_HED_STATE_TALK);
         }
     }
     return 1;
@@ -201,7 +209,7 @@ int daBgSnmHed_c::InitState0() {
     mTextureSequence.SetFile(*(BTP_File *)gBigSnowmanCryTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mStateValue = 0;
+    mStateValue = SNM_HED_STATE_CRY;
     return 1;
 }
 
@@ -274,7 +282,7 @@ int daBgSnmHed_c::InitResources() {
     else
         mPos.y = pos.y;
 
-    SetState(0);
+    SetState(SNM_HED_STATE_CRY);
     UpdateModel();
     return 1;
 }
