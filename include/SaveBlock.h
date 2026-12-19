@@ -70,6 +70,15 @@ enum FileSaveFlags2 {
     FILE_FLAGS2_INTRO_DONE = 0x80
 };
 
+/* The other flags2 bits daPly_c::StartEvent sets: the power-up and first-cap
+   explanations are shown once per file. */
+#define FILE_FLAGS2_WING_CAP_EVENT_DONE   0x400
+#define FILE_FLAGS2_BALLOON_EVENT_DONE    0x800
+#define FILE_FLAGS2_VANISH_EVENT_DONE     0x1000
+#define FILE_FLAGS2_METAL_EVENT_DONE      0x2000
+#define FILE_FLAGS2_FIRE_EVENT_DONE       0x4000
+#define FILE_FLAGS2_FIRST_CAP_EVENT_DONE  0x10000000
+
 #ifdef __cplusplus
 /* The minigame block: 0x2e4 bytes at block + 0x44, saved to cart slot 3. */
 struct MinigameSaveData {

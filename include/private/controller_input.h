@@ -47,4 +47,16 @@ typedef struct ControllerInput {
 
 typedef char ControllerInput_size_must_be_0x18[sizeof(ControllerInput) == 0x18 ? 1 : -1];
 
+/* ControllerInput::held / pressed bits: game actions, after the button map of
+   the control mode (gButtonMapsByControlMode), not raw PAD_ keys. Both camera
+   buttons held together add CAM_CENTER. */
+#define PLAYER_INPUT_ATTACK      0x0001
+#define PLAYER_INPUT_JUMP        0x0002
+#define PLAYER_INPUT_CAM_RIGHT   0x0100
+#define PLAYER_INPUT_CAM_LEFT    0x0200
+#define PLAYER_INPUT_CROUCH      0x0400
+#define PLAYER_INPUT_DASH        0x0800
+#define PLAYER_INPUT_CAM_CENTER  0x4000
+#define PLAYER_INPUT_CAMERA_VIEW 0x8000   /* UpdateCameraMode: near/far camera */
+
 #endif

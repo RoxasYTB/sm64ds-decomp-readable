@@ -89,6 +89,7 @@
 #include "math/Approach.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
+#include "nitro/pad/pad_keys.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_FAR_AWAY 0x10
@@ -873,6 +874,16 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define PHASE_JUMBO_STAR_CUTSCENE_FALLING 0
 #define PHASE_JUMBO_STAR_CUTSCENE_FLYING 2
 
+/* StartEvent ids (mEventId): the once-per-file explanation messages of the
+   power-ups and of the first cap; 7 and up are the level events. */
+#define PLAYER_EVENT_WING_CAP 1
+#define PLAYER_EVENT_BALLOON 2
+#define PLAYER_EVENT_VANISH 3
+#define PLAYER_EVENT_METAL 4
+#define PLAYER_EVENT_FIRE 5
+#define PLAYER_EVENT_FIRST_CAP 6
+#define PLAYER_EVENT_FIRST_LEVEL_EVENT 7
+
 extern "C" int GiveHealth(int, int);
 extern "C" void GiveLives(int);
 extern "C" {
@@ -1507,18 +1518,18 @@ void daPly_c::UpdateAnimScript() {
     this->SetAnim(cur.w[0], cur.w[1], FX32_ONE, 0);
 
     if (cur.w[0] == PLAYER_ANIM_ED_CAP_OFF) {
-        id = this->GetBodyModelID(this->param1 & 0xff, 0);
+        id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
         if (anim->WillHitFrame(0xc)) {
             this->mHasNoCap = 1;
         }
     } else if (cur.w[0] == PLAYER_ANIM_ED_KISS_TO_POSE) {
-        id = this->GetBodyModelID(this->param1 & 0xff, 0);
+        id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
         if (anim->WillHitFrame(0x5d)) {
             this->mHasNoCap = 0;
         } else {
-            id = this->GetBodyModelID(this->param1 & 0xff, 0);
+            id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
             anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
             if (anim->WillHitFrame(0x45)) {
                 Vector3 ptclPos(this->mPos.x, this->mPos.y + FX32_CONST(80), this->mPos.z);
@@ -1532,7 +1543,7 @@ void daPly_c::UpdateAnimScript() {
     if (this->param1 == PLAYER_CHAR_MARIO) {
         if (cur.w[0] == PLAYER_ANIM_ED_NOD) {
             anim = &static_cast<dExtFrameCtrl_c &>(
-                *this->mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)]);
+                *this->mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)]);
             frame = (unsigned int)(anim->currFrame << 4) >> 0x10;
             // a spawn flag grows the function 0x27c -> 0x288. Kept (#821 r93): the
             // frame test folded into one `(0xbb && frame >= 0x1e) || 0xbc` is 0x278.
@@ -1726,7 +1737,7 @@ int daPly_c::FallAsleepCommand(unsigned char *params, int beginFrame, int endFra
 
 /* Kuppa script command 2: sets two mFlags bits and nothing else. */
 int daPly_c::SetActorFlagsCommand(unsigned char *params, int beginFrame, int endFrame) {
-    mFlags |= 0x24000000;
+    mFlags |= (ACTOR_UPDATE_MASK_KUPPA_SCRIPT | ACTOR_UPDATE_MASK_STAR_CUTSCENE);
     return 1;
 }
 
@@ -1758,7 +1769,7 @@ int daPly_c::WalkToPos(unsigned char *data, int beginFrame, int endFrame) {
         s16 v6 = ReadUnalignedShort(data + 6);
         gControllerInputs[this->mPlayerNo].mag = v6;
         gControllerInputs[this->mPlayerNo].touching = 1;
-        gControllerInputs[this->mPlayerNo].held = gControllerInputs[gActivePlayerSlot].held | 0x800;
+        gControllerInputs[this->mPlayerNo].held = gControllerInputs[gActivePlayerSlot].held | PLAYER_INPUT_DASH;
         return 1;
     }
 }
@@ -1912,7 +1923,7 @@ void daPly_c::ReleaseHeldAndMouthObjs(int arg) {
         dActor_c *obj = mObjInMouth;
         if (IsPlayerActor(obj)) {
             ((daPly_c *)obj)->BeSpitOut();
-            (this->mStateFlags) &= ~2;
+            (this->mStateFlags) &= ~PLAYER_SF_MOUTHFUL;
         } else {
             obj->OnTurnIntoEgg(*this);
         }
@@ -1963,9 +1974,9 @@ void daPly_c::EndMega() {
     if (this->mIsMega == 1) {
         StartScaleAnim(3);
         {
-            gCamera->mFlags &= ~0x80;
+            gCamera->mFlags &= ~CAMERA_FLAG_MEGA;
         }
-        this->EndPowerupMusic(0x31);
+        this->EndPowerupMusic(NCS_BGM_BIG);
         this->mWaterStillParticle = 0;
         this->mWaterMoveParticle = this->mWaterStillParticle;
         this->mParticle1 = 0;
@@ -1982,7 +1993,7 @@ void daPly_c::EndMetal() {
     int id = this->GetBodyModelID(v & 0xff, 0);
     SharedFilePtr *t = gPlayerAnimFiles[mCharFileBase + v];
     mModels.mBodyModels[id]->Copy(*mModels.mBodyModels[4], (char *)t->filePtr, 0);
-    EndPowerupMusic(0x34);
+    EndPowerupMusic(NCS_BGM_METAL);
 }
 
 void daPly_c::InitMetalWario() {
@@ -2010,7 +2021,7 @@ void daPly_c::InitMetalWario() {
 
     mPowerupTimer = 600;
     StartPowerupMusic(NCS_BGM_METAL);
-    StartEvent(4);
+    StartEvent(PLAYER_EVENT_METAL);
 }
 
 void daPly_c::EndVanish() {
@@ -2021,7 +2032,7 @@ void daPly_c::EndVanish() {
     mModels.mTexSeqPlayer[0].currFrame = 0;
     mModels.mTexSeqPlayer[1].currFrame = 0;
     mIsVanish = 0;
-    EndPowerupMusic(0x33);
+    EndPowerupMusic(NCS_BGM_MUTEKI);
 }
 
 /* Starts the vanish cap: sets the flag, arms mPowerupTimer to 0x258 (the same 600
@@ -2035,7 +2046,7 @@ void daPly_c::InitVanishLuigi() {
     mIsVanish = 1;
     mPowerupTimer = 600;
     StartPowerupMusic(NCS_BGM_MUTEKI);
-    StartEvent(3);
+    StartEvent(PLAYER_EVENT_VANISH);
 }
 
 void daPly_c::InitMega() {
@@ -2048,7 +2059,7 @@ void daPly_c::InitMega() {
     }
     mIsMega = 1;
     mMegaTimer = 600;
-    gCamera->mFlags |= 0x80;
+    gCamera->mFlags |= CAMERA_FLAG_MEGA;
     StartPowerupMusic(NCS_BGM_BIG);
 }
 
@@ -2119,7 +2130,7 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     mCapFlags = 0;
 
     m1 = this->GetBodyModelID(chr, 0);
-    m2 = this->GetBodyModelID(param1 & 0xff, 0);
+    m2 = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     mModels.mBodyModels[m1]->Copy(*mModels.mBodyModels[m2],
                                   (char *)gPlayerAnimFiles[mCharFileBase + chr]->filePtr, 0);
     m1 = this->GetBodyModelID(chr, 0);
@@ -2343,7 +2354,7 @@ void daPly_c::StartCapChange() {
     this->mHatCharacter = this->mPrevCharacter;
     unsigned int id = GetBodyModelID(this->mCharacter, 0);
     mModels.mBodyModels[id]->SetPolygonMode(2);
-    unsigned int id2 = GetHeadModelID(param1 & 0xff, 0);
+    unsigned int id2 = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     mModels.mHeadModels[id2]->SetPolygonMode(2);
 }
 
@@ -2353,11 +2364,11 @@ int daPly_c::CountMashInputs() {
   unsigned char idx = gActivePlayerSlot;
   unsigned char count = 0;
   unsigned short f = gControllerInputs[idx].pressed;
-  if (f & 1) count++;
+  if (f & PLAYER_SF_ON_SLIPPERY_FLOOR) count++;
   if (f & 2) count++;
   if (f & 0x400) count++;
   if (f & 0x800) count++;
-  if (gPadData[idx].pressed & 0xf0)
+  if (gPadData[idx].pressed & PAD_PLUS_KEY_MASK)
       count++;
   if (AngleDiff(mPrevDesiredAngleY, mDesiredAngleY) >= 0x4000) count += 8;
   return count;
@@ -2439,14 +2450,14 @@ int daPly_c::GetHeadModelID(int v, int arg2) {
 }
 
 int daPly_c::FinishedAnim() {
-    unsigned int modelID = GetBodyModelID(param1 & 0xff, 0);
+    unsigned int modelID = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     // GetBodyModelID can return 4; the shared array currently declares four slots.
     dExtAnmModel_c *model = mModels.mBodyModels[modelID];
     return model->Finished() != 0;
 }
 
 void daPly_c::AdvanceAnims() {
-    unsigned int modelID = GetBodyModelID(param1 & 0xff, 0);
+    unsigned int modelID = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     dExtAnmModel_c *model = mModels.mBodyModels[modelID];
     model->Advance();
 
@@ -2481,7 +2492,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
 
     if (IsVsMode()) {
         if ((int)animId < 0x11 || (int)animId >= 0x72) {
-            mStateFlags |= 0x80;
+            mStateFlags |= PLAYER_SF_ANIM_CHANGED;
             return;
         }
     }
@@ -2491,7 +2502,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
         gPlayerAnimFiles[mCharFileBase + (param1 & 3)]->Release();
         dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[fileBase + (param1 & 3)]);
 
-        body = mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+        body = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         body->file = 0;
 
         if ((mCapFlags & 7) == 4) {
@@ -2602,7 +2613,7 @@ void daPly_c::SetVertSpeedByCharFactor(fx32 speed) {
 }
 
 fx32 daPly_c::ScaleByCharFactor(fx32 a) {
-    int idx = param1 & 0xff;
+    int idx = param1 & PLAYER_PARAM_CHAR_MASK;
     fx32 t = sCharacterSpeedFactors[idx];
     return FX_MUL(a, t);
 }
@@ -2628,12 +2639,12 @@ void daPly_c::UpdatePosWithSurfaceForces(dCc_c *clsn) {
     unsigned char f = this->mIsNoControl;
     if (f == 0)
         this->ApplyCurrentFlow();
-    if ((this->mClsnFlags & 1) || this->mIsUnderwater)
+    if ((this->mClsnFlags & PLAYER_CLSN_GROUND) || this->mIsUnderwater)
         this->ApplyFloorPathPush(1);
     if (mClimbClsn != 0)
         return;
     saved = this->mHorzSpeed;
-    if (this->mClsnFlags & 1)
+    if (this->mClsnFlags & PLAYER_CLSN_GROUND)
         this->mHorzSpeed = FX_MUL(saved, this->mFloorNormal.y);
     UpdatePos(clsn);
     this->mHorzSpeed = saved;
@@ -2722,15 +2733,15 @@ void daPly_c::SpawnMegaFootstep() {
 
     flag = 0;
     if (this->IsAnim(PLAYER_ANIM_SU_WALK) || this->IsAnim(PLAYER_ANIM_SU_RUN)) {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0xe) ||
-            mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(0x1c))
+            mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(0x1c))
             flag = 1;
     }
     if (!flag)
         return;
 
-    id = this->GetBodyModelID(param1 & 0xff, 0);
+    id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x1c)) {
         src.x = FX32_CONST(64);
     } else {
@@ -3065,7 +3076,7 @@ void daPly_c::BeginSliding(u32 arg) {
 }
 
 int daPly_c::ShouldBeginSliding() {
-    unsigned short aboveSlide = mStateFlags & 1;
+    unsigned short aboveSlide = mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR;
     if (aboveSlide) {
         if (mFloorClass == 5)
             return 1;
@@ -3244,7 +3255,7 @@ int daPly_c::UpdateSliding(int arg) {
         slide.z = FX_MUL(slide.z, len);
     }
 
-    if ((this->mClsnFlags & 2) != 0 && (u16)(this->mStateFlags & 1) == 0 && this->mHorzSpeed <= FX32_CONST(16)) {
+    if ((this->mClsnFlags & PLAYER_CLSN_WALL) != 0 && (u16)(this->mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR) == 0 && this->mHorzSpeed <= FX32_CONST(16)) {
         int r6b = cstd::atan2(slide.x, slide.z);
         dBgCh_Lin ray;
         {
@@ -3312,7 +3323,7 @@ int daPly_c::UpdateSliding(int arg) {
 int daPly_c::FloorIsSlippery() {
     int t;
     int floorDist;
-    if ((mClsnFlags & 1) == 0)
+    if ((mClsnFlags & PLAYER_CLSN_GROUND) == 0)
         return 0;
     floorDist = mGroundY - this->mPos.y;
     if (floorDist < 0)
@@ -3329,7 +3340,7 @@ int daPly_c::FloorIsSlippery() {
     case 2: t = 0; break;
     }
     if (mFloorNormal.y <= t) {
-        (this->mStateFlags) |= 1;
+        (this->mStateFlags) |= PLAYER_SF_ON_SLIPPERY_FLOOR;
         return 1;
     }
   return 0;
@@ -3601,7 +3612,7 @@ void daPly_c::ProbeSurfaces() {
         }
     }
 
-    mStateFlags &= ~1;
+    mStateFlags &= ~PLAYER_SF_ON_SLIPPERY_FLOOR;
     mStateFlags &= ~0x10;
     UpdateToxicDamage();
 
@@ -3768,7 +3779,7 @@ int daPly_c::TryEnterWallSlide(int arg) {
     int a;
     int p;
 
-    if ((u16)(this->mStateFlags & 0x200) || !this->mIsAirborne || (this)->IsHangingFromCeiling() ||
+    if ((u16)(this->mStateFlags & PLAYER_SF_NO_WALL_SLIDE) || !this->mIsAirborne || (this)->IsHangingFromCeiling() ||
         this->mIsMega || IsFlying() || this->mEatingPlayer || this->mIsUnderwater)
         return 0;
 
@@ -4044,18 +4055,18 @@ void daPly_c::UpdateMeshCollision(int arg1) {
         mMeshClsn.ClearGroundFlag();
 
     if (mMeshClsn.IsOnGround())
-        mClsnFlags |= 1;
+        mClsnFlags |= PLAYER_CLSN_GROUND;
 
     if (mMeshClsn.IsOnWall())
-        mClsnFlags |= 2;
+        mClsnFlags |= PLAYER_CLSN_WALL;
 
     if (dBgCh_Actr_IsOnCeiling(&mMeshClsn))
-        mClsnFlags |= 4;
+        mClsnFlags |= PLAYER_CLSN_CEILING;
 
     if (mIsUnderwater == 0)
         mMeshClsn.SnapToGroundOnLanding();
 
-    if (mClsnFlags & 1) {
+    if (mClsnFlags & PLAYER_CLSN_GROUND) {
         fr = mMeshClsn.GetFloorResult();
         {
             dBgPi floor(*fr);
@@ -4087,12 +4098,12 @@ void daPly_c::UpdateMeshCollision(int arg1) {
     }
 
     if (arg1 != 0) {
-        mClsnFlags |= 1;
+        mClsnFlags |= PLAYER_CLSN_GROUND;
         mIsAirborne = 0;
         mIsInAirState = 0;
     }
 
-    if ((mClsnFlags & 2) == 0)
+    if ((mClsnFlags & PLAYER_CLSN_WALL) == 0)
         return;
 
     mMeshClsn.GetWallResult()->surface.CopyNormalTo(wn);
@@ -4278,7 +4289,7 @@ void daPly_c::CheckWarpRequest() {
     }
   mTeleportId = w;
   unsigned short *p = &this->mStateFlags;
-  *p |= 8;
+  *p |= PLAYER_SF_TELEPORT_REQUEST;
 }
 
 /* Warping is allowed from exactly two states. One of them is now spelt as the
@@ -4444,9 +4455,9 @@ void daPly_c::SplineGetWeights(fx32 *out) {
 /* Transforms body bone 8 by the offset and starts kPtclJumboStarFlyA/B there. Called from
  * JumboStarCutsceneFlying and JumboStarCutsceneTakingOff. */
 void daPly_c::SpawnJumboStarFlyParticles(const Vector3 *offset) {
-    unsigned int id = this->GetBodyModelID(param1 & 0xff, 0);
+    unsigned int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[8];
-    unsigned int id2 = this->GetBodyModelID(param1 & 0xff, 0);
+    unsigned int id2 = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     Vector3 v;
     Vector3 s;
     MTX_MultVec43(&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
@@ -4518,7 +4529,7 @@ int daPly_c::JumboStarCutsceneTakingOff() {
 
     if (mStateWork == 0) {
         mAttachOffsetY = 0;
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x5a)) {
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JUMP_S0, mCamSpacePos);
@@ -4533,7 +4544,7 @@ int daPly_c::JumboStarCutsceneTakingOff() {
         particleOffset.y = 0;
         particleOffset.z = 0;
         SpawnJumboStarFlyParticles(&particleOffset);
-        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         r5 = (unsigned int)(anim.currFrame << 4) >> 0x10;
         if (r5 == 0x6d || r5 == 0x8d) {
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
@@ -4772,22 +4783,22 @@ int daPly_c::UpdateEvent() {
 
     switch (mEventStep) {
     case 0:
-        if (mEventId == 6) {
+        if (mEventId == PLAYER_EVENT_FIRST_CAP) {
             mEventStep++;
         } else {
-            if (mEventId < 7) {
+            if (mEventId < PLAYER_EVENT_FIRST_LEVEL_EVENT) {
                 p->SetLookTargetState(mPlayerNo, 0);
             } else {
                 p->SetFlag_3();
             }
             mEventStep++;
-            if (mEventId >= 7) {
+            if (mEventId >= PLAYER_EVENT_FIRST_LEVEL_EVENT) {
                 break;
             }
             return 0;
         }
     case 1:
-        mFlags |= 0x800000;
+        mFlags |= ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mEventWait = 10;
         mEventStep++;
@@ -4798,7 +4809,7 @@ int daPly_c::UpdateEvent() {
             break;
         }
         Message::OpenMessage(sEventMessages[mEventId - 1]);
-        if (mEventId == 6) {
+        if (mEventId == PLAYER_EVENT_FIRST_CAP) {
             mAttachedActor = SpawnSoundObj(5);
         }
         mEventStep++;
@@ -4808,13 +4819,13 @@ int daPly_c::UpdateEvent() {
             break;
         }
         mEventStep++;
-        mFlags &= ~0x800000;
+        mFlags &= ~ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
-        if (mEventId >= 7) {
+        if (mEventId >= PLAYER_EVENT_FIRST_LEVEL_EVENT) {
             p->mFlags &= ~8;
         }
         p->SetDefaultState(mPlayerNo);
-        if (mEventId == 6) {
+        if (mEventId == PLAYER_EVENT_FIRST_CAP) {
             daSoundObj_c *obj = (daSoundObj_c *)mAttachedActor;
             if (obj->mSoundID == 0x2a) {
                 obj->mCounterLimit = 0;
@@ -4827,7 +4838,7 @@ int daPly_c::UpdateEvent() {
         }
         mEventId = 0;
         mEventStep = 0;
-        mFlags &= ~0x800000;
+        mFlags &= ~ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         break;
     }
@@ -4840,35 +4851,35 @@ void daPly_c::StartEvent(unsigned int idx) {
     if (IsVsMode())
         return;
     switch (idx) {
-    case 1:
-        if (gSaveBlock.file.flags2 & 0x400)
+    case PLAYER_EVENT_WING_CAP:
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_WING_CAP_EVENT_DONE)
             return;
-        gSaveBlock.file.flags2 |= 0x400;
+        gSaveBlock.file.flags2 |= FILE_FLAGS2_WING_CAP_EVENT_DONE;
         break;
-    case 2:
-        if (gSaveBlock.file.flags2 & 0x800)
+    case PLAYER_EVENT_BALLOON:
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_BALLOON_EVENT_DONE)
             return;
-        gSaveBlock.file.flags2 |= 0x800;
+        gSaveBlock.file.flags2 |= FILE_FLAGS2_BALLOON_EVENT_DONE;
         break;
-    case 3:
-        if (gSaveBlock.file.flags2 & 0x1000)
+    case PLAYER_EVENT_VANISH:
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_VANISH_EVENT_DONE)
             return;
-        gSaveBlock.file.flags2 |= 0x1000;
+        gSaveBlock.file.flags2 |= FILE_FLAGS2_VANISH_EVENT_DONE;
         break;
-    case 4:
-        if (gSaveBlock.file.flags2 & 0x2000)
+    case PLAYER_EVENT_METAL:
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_METAL_EVENT_DONE)
             return;
-        gSaveBlock.file.flags2 |= 0x2000;
+        gSaveBlock.file.flags2 |= FILE_FLAGS2_METAL_EVENT_DONE;
         break;
-    case 5:
-        if (gSaveBlock.file.flags2 & 0x4000)
+    case PLAYER_EVENT_FIRE:
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_FIRE_EVENT_DONE)
             return;
-        gSaveBlock.file.flags2 |= 0x4000;
+        gSaveBlock.file.flags2 |= FILE_FLAGS2_FIRE_EVENT_DONE;
         break;
-    case 6:
-        if (gSaveBlock.file.flags2 & 0x10000000)
+    case PLAYER_EVENT_FIRST_CAP:
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_FIRST_CAP_EVENT_DONE)
             return;
-        gSaveBlock.file.flags2 |= 0x10000000;
+        gSaveBlock.file.flags2 |= FILE_FLAGS2_FIRST_CAP_EVENT_DONE;
         break;
     case 0:
         break;
@@ -4967,12 +4978,12 @@ int daPly_c::St_Talk_Cleanup() {
     extern dCamera_c *gCamera;
     dActor_c *p = (dActor_c *)mTalkActor;
     if (p) {
-        p->mFlags &= ~0x800000;
+        p->mFlags &= ~ACTOR_UPDATE_MASK_TALK;
         mTalkActor = 0;
     }
-    mFlags &= ~0x800000;
+    mFlags &= ~ACTOR_UPDATE_MASK_TALK;
     gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
-    gCamera->mFlags &= ~8;
+    gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     if (mPlayMusicAfterTalk) {
         Sound::LoadAndSetMusic_Layer1(NCS_BGM_SHIRO);
         mPlayMusicAfterTalk = 0;
@@ -5015,8 +5026,8 @@ int daPly_c::St_Talk_Main() {
     if (mNoCtrlKind == 0) {
         dActor_c *p = (dActor_c *)mTalkActor;
         if (p != 0)
-            p->mFlags |= 0x800000;
-        mFlags |= 0x800000;
+            p->mFlags |= ACTOR_UPDATE_MASK_TALK;
+        mFlags |= ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mNoCtrlKind = 1;
     }
@@ -5078,7 +5089,7 @@ int daPly_c::St_Talk_Main() {
             mPrevAngle.y = mAngle.y;
             dCamera_c *cam = gCamera;
             cam->SetDefaultState(mPlayerNo);
-            cam->mFlags &= ~8;
+            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             mHeadRotMode = HEAD_ROT_EASE_BACK;
         }
         break;
@@ -5086,7 +5097,7 @@ int daPly_c::St_Talk_Main() {
         if (mStateWaitTimer != 0)
             break;
     case PLAYER_TALK_STEP_RELEASE:
-        if ((gCamera->mFlags & 0x8000) != 0)
+        if ((gCamera->mFlags & CAMERA_FLAG_TALK_RESTORE) != 0)
             break;
         if (mIsOpeningBigDoor != 0) {
             mNoCtrlKind = PLAYER_NOCTRL_WAIT_FOR_BIG_DOOR;
@@ -5258,7 +5269,7 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
         return 0;
 
     if (b_ == 0) {
-        if (((gControllerInputs[gActivePlayerSlot].pressed) & 3) &&
+        if (((gControllerInputs[gActivePlayerSlot].pressed) & (PLAYER_INPUT_ATTACK | PLAYER_INPUT_JUMP)) &&
             ((IsState(St_Walk) && mHorzSpeed < FX32_CONST(8)) ||
              IsState(St_OnWall) || IsState(daPly_c::ST_WAIT))) {
             mStateStep = PLAYER_TALK_STEP_TURN;
@@ -5268,7 +5279,7 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
         }
     } else {
         if (IsState(St_Land) || IsState(St_GroundPound)) {
-            this->mStateFlags |= 0x40;
+            this->mStateFlags |= PLAYER_SF_TALK_PENDING;
             return 0;
         }
 
@@ -5328,14 +5339,14 @@ int daPly_c::St_StuckInGround_Main() {
         break;
     case 1:
         if (this->FinishedAnim() == 0) {
-            if ((gControllerInputs[gActivePlayerSlot].pressed & 2) == 0)
+            if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) == 0)
                 break;
         }
         this->SetAnim(sStuckInGroundEndAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateWork++;
         break;
     case 2: {
-        dExtAnmModel_c *anim = mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
+        dExtAnmModel_c *anim = mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         if (anim->WillHitFrame(sStuckInGroundPopOutFrames[mStateStep])) {
             SpawnStuckInGroundParticles();
             Sound::PlayBank0(NCS_SE_PT_OUT_OF_GROUND, mCamSpacePos);
@@ -5546,11 +5557,11 @@ int daPly_c::St_DeadPit_Init() {
     if (mObjInMouth != 0) {
         if (IsPlayerActor(mObjInMouth)) {
             ((daPly_c *)mObjInMouth)->BeSpitOut();
-            mStateFlags &= ~2;
+            mStateFlags &= ~PLAYER_SF_MOUTHFUL;
             mObjInMouth->mEatingPlayer = 0;
         }
         mUseAltBodyModel = 0;
-        mObjInMouth->mFlags |= 0x80000;
+        mObjInMouth->mFlags |= ACTOR_FLAG_SPAT_OUT;
         mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
         mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
         mObjInMouth = 0;
@@ -5650,7 +5661,7 @@ int daPly_c::CheckDeathBarrier() {
     if (this->mPos.y - mGroundY >= 0x100000)
         return 0;
     p = &this->mStateFlags;
-    *p |= 0x400;
+    *p |= PLAYER_SF_RELEASE_NO_CONTROL;
     return Die(PLAYER_DEATH_FELL_OUT);
 }
 
@@ -5670,7 +5681,7 @@ void daPly_c::CheckFellOutOfWorld() {
         return;
     if (this->IsState(St_InYoshiMouth))
         return;
-    (this->mStateFlags) |= 0x400;
+    (this->mStateFlags) |= PLAYER_SF_RELEASE_NO_CONTROL;
     this->Die(PLAYER_DEATH_FELL_OUT);
 }
 
@@ -5724,7 +5735,7 @@ int daPly_c::St_DeadHit_Main() {
 
     switch (mStateWork) {
     case 0:
-        if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(
+        if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(
                 sDeadHitFallFrames[mStateStep & 1]) != 0)
             mStateWork = 1;
         break;
@@ -5802,11 +5813,11 @@ int daPly_c::TryEnterSquishState() {
     int a;
     int b;
 
-    if ((mClsnFlags & 5) == 0)
+    if ((mClsnFlags & (PLAYER_CLSN_GROUND | PLAYER_CLSN_CEILING)) == 0)
         return 0;
     if (this->IsState(St_Squish) || this->IsState(St_Climb) || this->IsState(St_Headstand) || this->IsState(St_TornadoSpin) || this->IsState(St_LedgeHang) || this->IsState(St_CeilingGrate) || mIsUnderwater != 0)
         return 0;
-    if ((mClsnFlags & 5) == 5) {
+    if ((mClsnFlags & (PLAYER_CLSN_GROUND | PLAYER_CLSN_CEILING)) == 5) {
         if (mIsBalloon != 0 || mIsMega != 0) {
             int d;
             int yv, zv, xv;
@@ -6071,7 +6082,7 @@ int daPly_c::CrushFromAbove(unsigned int arg_) {
 
     int flag;
 
-    if (!(mClsnFlags & 1)) return 0;
+    if (!(mClsnFlags & PLAYER_CLSN_GROUND)) return 0;
     if (this->IsState(St_Squish)) return 0;
     if (!IsVulnerable())
         return 0;
@@ -6098,10 +6109,10 @@ extern daPly_c::State St_Teleport;
 
 int daPly_c::TryEnterTeleportState() {
 
-    unsigned short v = (unsigned short)(mStateFlags & 8);
+    unsigned short v = (unsigned short)(mStateFlags & PLAYER_SF_TELEPORT_REQUEST);
     if (v == 0)
         return 0;
-    mStateFlags &= ~8;
+    mStateFlags &= ~PLAYER_SF_TELEPORT_REQUEST;
     this->ChangeState(St_Teleport);
     return 1;
 }
@@ -6278,11 +6289,11 @@ int daPly_c::St_LevelEnter_Main() {
 void daPly_c::UpdateLevelEnterShowKey() {
     int id;
 
-    id = this->GetBodyModelID(this->param1 & 0xff, 0);
+    id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x58))
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_RETURN, mCamSpacePos);
 
-    id = this->GetBodyModelID(this->param1 & 0xff, 0);
+    id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x75))
         gLevelClearScreenActive = 1;
 
@@ -6413,27 +6424,27 @@ void daPly_c::UpdateLevelEnterLanding() {
         return;
 
     if (this->IsAnim(PLAYER_ANIM_RETURN_DOWN)) {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x52)) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_MAMMAMIA, mCamSpacePos);
         }
     }
 
     if (this->IsAnim(PLAYER_ANIM_RETURN_STAR)) {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x20)) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_RETURN, mCamSpacePos);
         }
     }
 
     if (this->IsAnim(PLAYER_ANIM_RETURN_NOCAP)) {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x23)) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_RET_NOCAP, mCamSpacePos);
         }
     }
 
-    id = this->GetBodyModelID(param1 & 0xff, 0);
+    id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x8e)) {
         if (this->IsAnim(PLAYER_ANIM_RETURN_NOCAP)) {
             gLevelClearScreenActive = 1;
@@ -6480,7 +6491,7 @@ void daPly_c::UpdateLevelEnterFall() {
     extern u8 gPrevReturnState;
     if (this->IsAnim(PLAYER_ANIM_ROLL))
     {
-        int model = this->GetBodyModelID(param1 & 0xff, 0);
+        int model = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[model]->WillHitFrame(0)) {
             Sound::PlayBank0(NCS_SE_PT_ROLL, mCamSpacePos);
         }
@@ -6914,7 +6925,7 @@ int daPly_c::St_NoControl_Main() {
         }
         break;
     case PLAYER_NOCTRL_STEP_PUT_CAP_ON: {
-        int id = this->GetBodyModelID(param1 & 0xff, 0);
+        int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x1c))
             mHasNoCap = 0;
         if (this->FinishedAnim())
@@ -6980,10 +6991,10 @@ int daPly_c::UpdateFirstChange() {
         id = this->GetBodyModelID(s8 & 0xff, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(sFirstChangeMessageFrames[s8])) {
             char* o;
-            mFlags |= 0x800000;
+            mFlags |= ACTOR_UPDATE_MASK_TALK;
             o = (char *)mTalkActor;
             if (o != 0) {
-                ((dActor_c *)o)->mFlags &= ~0x800000;
+                ((dActor_c *)o)->mFlags &= ~ACTOR_UPDATE_MASK_TALK;
             }
             gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
             Message::OpenMessage(sFirstChangeMessages[this->param1]);
@@ -6994,10 +7005,10 @@ int daPly_c::UpdateFirstChange() {
         char* o;
         if (gMsgBoxOpen != 0) return 1;
         gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
-        mFlags &= ~0x800000;
+        mFlags &= ~ACTOR_UPDATE_MASK_TALK;
         o = (char *)mTalkActor;
         if (o != 0) {
-            ((dActor_c *)o)->mFlags |= 0x800000;
+            ((dActor_c *)o)->mFlags |= ACTOR_UPDATE_MASK_TALK;
             mTalkActor = 0;
         }
         if (this->FinishedAnim()) {
@@ -7073,11 +7084,11 @@ int daPly_c::UpdateUnlockKeyDoor() {
     extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *);
     int id;
 
-    id = this->GetBodyModelID(this->param1 & 0xff, 0);
+    id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x5f)) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_UNLOCK, &mCamSpacePos);
     } else {
-        id = this->GetBodyModelID(this->param1 & 0xff, 0);
+        id = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x3c)) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_KEY_SET, &mCamSpacePos);
         } else if (this->FinishedAnim()) {
@@ -7129,7 +7140,7 @@ int daPly_c::UpdateUnlockStarDoor() {
     Vector3 v;
     Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
     {
-        int id = GetBodyModelID(param1 & 0xff, false);
+        int id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, false);
         dExtAnmModel_c *model = mModels.mBodyModels[id];
         dExtFrameCtrl_c *a = &static_cast<dExtFrameCtrl_c &>(*model);
         if (a->WillHitFrame(0x40))
@@ -7142,7 +7153,7 @@ int daPly_c::UpdateUnlockStarDoor() {
         mRestoreMusicVolume = 1;
         {
             u16 *fl = &this->mStateFlags;
-            *fl |= 0x400;
+            *fl |= PLAYER_SF_RELEASE_NO_CONTROL;
         }
         {
             u8 saved = mIsOpeningBigDoor;
@@ -7191,23 +7202,23 @@ int daPly_c::UpdateMegaGrow() {
     v.z = this->mPos.z;
     v.y = this->mPos.y + FX_MUL(this->mScale.y, 0x50000);
 
-    id = this->GetBodyModelID(param1 & 0xff, 0);
+    id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(4)) {
         Particle::System::NewSimple(kPtclMegaGrowA, v.x, v.y, v.z);
     } else {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(2)) {
             Particle::System::NewSimple(kPtclMegaGrowB, v.x, v.y, v.z);
         }
     }
 
-    id = this->GetBodyModelID(param1 & 0xff, 0);
+    id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x2f)) {
         ClearNoControl();
         mMegaTimer = 600;
     }
 
-    dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+    dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
     if ((unsigned int)(anim.currFrame << 4) >> 0x10 >= 0x2f) {
         if (mIsUnderwater == 0) {
             if (CheckWaitCancels(0))
@@ -7254,7 +7265,7 @@ int daPly_c::UpdateBooCageShrink() {
     this->mScale.y -= 0x80;
     this->mScale.z -= 0x80;
 
-    unsigned int id = GetBodyModelID(param1 & 0xff, false);
+    unsigned int id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, false);
     if (mModels.mBodyModels[id]->WillHitFrame(1)) {
         if (this->mStateArg == 0) {
             this->mStateArg = 1;
@@ -7318,7 +7329,7 @@ int daPly_c::UpdateNoControlHeadTurn() {
 int daPly_c::WaitNoControlMessage() {
     extern int gNextActorUpdateMask;
     if (gMsgBoxOpen != 0) return 1;
-    mFlags &= ~0x800000;
+    mFlags &= ~ACTOR_UPDATE_MASK_TALK;
     gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
     if (this->FinishedAnim()) {
         if (mIsUnderwater != 0)
@@ -7345,7 +7356,7 @@ int daPly_c::UpdateFirstCapEvent() {
 
     if (!IsChangingCap()) {
         if (mStatePhase == 0) {
-            StartEvent(6);
+            StartEvent(PLAYER_EVENT_FIRST_CAP);
             mStatePhase = 1;
         } else if (mIsUnderwater != 0) {
             this->ChangeState(St_Swim);
@@ -7366,7 +7377,7 @@ int daPly_c::UpdateCollectEnd() {
 
     if (mAttachOffsetY != -1) {
         if (mIsUnderwater == 0) {
-            int id = this->GetBodyModelID(param1 & 0xff, flag);
+            int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, flag);
             if (mModels.mBodyModels[id]->WillHitFrame(0x20))
                 flag = 1;
         } else {
@@ -7378,7 +7389,7 @@ int daPly_c::UpdateCollectEnd() {
         mStateTimer = 20;
         mStateStep = PLAYER_NOCTRL_STEP_OPEN_MESSAGE;
         this->mSpeed.y = 0;
-        mFlags |= 0x800000;
+        mFlags |= ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         return 0;
     }
@@ -7455,7 +7466,7 @@ int daPly_c::UpdateStarExit() {
     }
 
     {
-        int id = this->GetBodyModelID(param1 & 0xff, 0);
+        int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(0x20))
             mStateTimer = 60;
     }
@@ -8044,7 +8055,7 @@ int daPly_c::St_DebugFly_Main() {
         mPos.y -= FX32_CONST(40);
     }
 
-    if (gPadData[idx].pressed & 0x400) {
+    if (gPadData[idx].pressed & PAD_BUTTON_X) {
         this->ChangeState(St_Walk);
     }
 
@@ -8086,7 +8097,7 @@ void daPly_c::UpdateCameraMode() {
     if (!IsVsMode() && !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE))
         return;
 
-    if (gControllerInputs[gActivePlayerSlot].pressed & 0x8000) {
+    if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_CAMERA_VIEW) {
         old = mUseFarCamera;
         h = gCamera;
         (mUseFarCamera)++;
@@ -8105,7 +8116,7 @@ void daPly_c::UpdateCameraMode() {
                 if (!IsVsMode()) {
                     if (IsState(St_Walk) || IsState(St_OnWall) ||
                         IsState(daPly_c::ST_WAIT)) {
-                        mStateFlags |= 4;
+                        mStateFlags |= PLAYER_SF_CAMERA_ZOOM;
                         break;
                     }
                 }
@@ -8118,7 +8129,7 @@ void daPly_c::UpdateCameraMode() {
             mUseFarCamera = 0;
         case 0:
             h->ZoomIn(mPlayerNo);
-            if ((u16)(mStateFlags & 4) || IsState(St_CameraZoom)) {
+            if ((u16)(mStateFlags & PLAYER_SF_CAMERA_ZOOM) || IsState(St_CameraZoom)) {
                 mUseFarCamera = 2;
             }
             break;
@@ -8140,14 +8151,14 @@ void daPly_c::UpdateCameraMode() {
     if (IsState(St_Null))
         return;
 
-    if ((u16)(mStateFlags & 4)) {
-        mStateFlags &= ~4;
+    if ((u16)(mStateFlags & PLAYER_SF_CAMERA_ZOOM)) {
+        mStateFlags &= ~PLAYER_SF_CAMERA_ZOOM;
     }
 }
 
 void daPly_c::TryEnterCameraZoomState() {
 
-    unsigned short v = (unsigned short)(mStateFlags & 4);
+    unsigned short v = (unsigned short)(mStateFlags & PLAYER_SF_CAMERA_ZOOM);
     if (v == 0)
         return;
     ChangeState(St_CameraZoom);
@@ -8181,7 +8192,7 @@ int daPly_c::St_Null_Init() {
 }
 
 int daPly_c::St_CameraZoom_Cleanup() {
-    mStateFlags &= ~4;
+    mStateFlags &= ~PLAYER_SF_CAMERA_ZOOM;
     mUseFarCamera = 0;
     return 1;
 }
@@ -8214,19 +8225,19 @@ int daPly_c::TryEnterEndingFromZoom() {
 int daPly_c::St_CameraZoom_Main() {
     extern unsigned short gControllerInputsPressed;
     if (gNextSublevel < 0) {
-        if ((unsigned short)(mStateFlags & 4) == 0) {
+        if ((unsigned short)(mStateFlags & PLAYER_SF_CAMERA_ZOOM) == 0) {
             this->ChangeState(St_Walk);
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim.currFrame = 0;
             mPrevAngle.y = mAngle.y;
             return 1;
         }
         if (mIsAirborne) {
-            mStateFlags &= ~4;
+            mStateFlags &= ~PLAYER_SF_CAMERA_ZOOM;
         }
         LookAtCamera();
-        if (gControllerInputs[gActivePlayerSlot].pressed & 0x8f03) {
-            mStateFlags &= ~4;
+        if (gControllerInputs[gActivePlayerSlot].pressed & (PLAYER_INPUT_CAMERA_VIEW | PLAYER_INPUT_DASH | PLAYER_INPUT_CROUCH | PLAYER_INPUT_CAM_LEFT | PLAYER_INPUT_CAM_RIGHT | PLAYER_INPUT_JUMP | PLAYER_INPUT_ATTACK)) {
+            mStateFlags &= ~PLAYER_SF_CAMERA_ZOOM;
         }
         TryEnterEndingFromZoom();
     }
@@ -8334,7 +8345,7 @@ int daPly_c::St_Headstand_Main() {
         }
         UpdateClimbTurn(mag);
         mAngle.y += mAngleYSpeed;
-        if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+        if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
             mPrevAngle.y = mAngle.y;
             this->ChangeState(St_HeadstandJump);
             return 1;
@@ -8367,7 +8378,7 @@ int daPly_c::St_Headstand_Init() {
 int daPly_c::PlayClimbStepSound() {
     int a = IsAnim(PLAYER_ANIM_TREE_CLIMB);
     if (a == 0) return a;
-    dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+    dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
     if ((int)((unsigned int)(anim.currFrame << 4) >> 0x10) < 8) {
         unsigned char f = mStateArg;
         if (f != 0) return f;
@@ -8519,7 +8530,7 @@ int daPly_c::St_Climb_Main() {
                 } else {
                     s32 mag;
                     if (gControllerInputs[gActivePlayerSlot].touching == 0) {
-                        mag = (gControllerInputs[gActivePlayerSlot].held & 0x800) ? 0xc000 : 0x6660;
+                        mag = (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH) ? 0xc000 : 0x6660;
                     } else {
                         mag = 0xc000;
                     }
@@ -8544,7 +8555,7 @@ int daPly_c::St_Climb_Main() {
                 {
                     s32 mag;
                     if (gControllerInputs[gActivePlayerSlot].touching == 0) {
-                        mag = (gControllerInputs[gActivePlayerSlot].held & 0x800) ? 0x1e000 : 0xfff0;
+                        mag = (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH) ? 0x1e000 : 0xfff0;
                     } else {
                         mag = 0x1e000;
                     }
@@ -8581,7 +8592,7 @@ int daPly_c::St_Climb_Main() {
             this->ChangeState(St_Walk);
             return 1;
         }
-        if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+        if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
             mPrevAngle.y = mAngle.y;
             this->ChangeState(St_ClimbJump);
             return 1;
@@ -8811,7 +8822,7 @@ int daPly_c::St_Shell_Cleanup() {
         mPos.y += FX32_CONST(70);
         mIsAirborne = 1;
         mLandSoundPlayed = 0;
-        EndStateMusic(0x33);
+        EndStateMusic(NCS_BGM_MUTEKI);
     }
     return 1;
 }
@@ -8876,14 +8887,14 @@ int daPly_c::St_Shell_Main() {
             mLandSoundPlayed = 0;
         }
         {
-            if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+            if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
                 mStateStep++;
                 mSpeed.y = (mHorzSpeed >> 2) + 0x2a000;
                 mIsAirborne = 1;
                 mLandSoundPlayed = 0;
                 PlayJumpSound(0);
                 return 1;
-            } else if (gControllerInputs[gActivePlayerSlot].held & 0x400) {
+            } else if (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) {
                 if (HasSwallowableMouthObj()) {
                     this->ChangeState(St_Swallow);
                 } else {
@@ -8906,11 +8917,11 @@ int daPly_c::St_Shell_Main() {
             mTerminalVelocity = -FX32_CONST(75);
             if (mSpeed.y >= 0) {
                 mVertAccel = -FX32_CONST(8);
-                if (gControllerInputs[gActivePlayerSlot].held & 2) {
+                if (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) {
                     mVertAccel = -FX32_CONST(3.25);
                 }
             } else {
-                if ((gControllerInputs[gActivePlayerSlot].held & 2) && mHasWings != 0) {
+                if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) && mHasWings != 0) {
                     mVertAccel = -FX32_CONST(2);
                     mTerminalVelocity = -FX32_CONST(37.5);
                 }
@@ -8983,7 +8994,7 @@ int daPly_c::St_HurtWater_Main() {
         }
     }
     int lim = gWaterHeight - FX32_CONST(80);
-    if (mPos.y >= lim && (mClsnFlags & 1) == 0) {
+    if (mPos.y >= lim && (mClsnFlags & PLAYER_CLSN_GROUND) == 0) {
         if (mSpeed.y >= 0) {
             mPos.y = lim;
             mSpeed.y = 0;
@@ -9116,7 +9127,7 @@ int daPly_c::St_MetalWaterGround_Main() {
         this->ChangeState(St_Walk);
         return 1;
     }
-    if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+    if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
         mStateStep = 0;
         this->ChangeState(St_MetalWaterWater);
         return 1;
@@ -9180,8 +9191,8 @@ int daPly_c::St_MetalWaterGround_Init() {
     dActor_c *p = mHeldObj;
     if (IsHoldingObject(this)) {
         if (IsActorID(p, daPly_ACTOR_MONKEY_STAR) || IsActorID(p, daPly_ACTOR_MONKEY_THIEF)) {
-            p->mFlags &= ~0x4000;
-            mHeldObj->mFlags &= ~0x100;
+            p->mFlags &= ~ACTOR_FLAG_CARRIED;
+            mHeldObj->mFlags &= ~ACTOR_FLAG_HELD;
             mHeldObj = 0;
         }
     }
@@ -9206,7 +9217,7 @@ void daPly_c::UpdateMegaWaterSurfaceEffect() {
 int daPly_c::St_Swim_Cleanup() {
     if (mSwimMusicPushed != 0) {
         mSwimMusicPushed = 0;
-        EndStateMusic(0x33);
+        EndStateMusic(NCS_BGM_MUTEKI);
     }
     return 1;
 }
@@ -9438,7 +9449,7 @@ int daPly_c::St_Swim_Main() {
     if (UpdateSwimHealth() != 0)
         return 1;
 
-    t4 = (gControllerInputs[gActivePlayerSlot].held) & 0x802;
+    t4 = (gControllerInputs[gActivePlayerSlot].held) & (PLAYER_INPUT_DASH | PLAYER_INPUT_JUMP);
     mAngleXSpeed = mAngle.z;
     UpdateSwimTurn();
     UpdateSwimPitch();
@@ -9521,7 +9532,7 @@ int daPly_c::St_Swim_Main() {
         }
         if (TryEnterWaterJumpState() != 0)
             return 1;
-        if ((gControllerInputs[gActivePlayerSlot].pressed) & 1) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed) & PLAYER_INPUT_ATTACK) {
             StartSwimAttack();
         } else if (t4 != 0) {
             StartPaddleStroke1();
@@ -9593,7 +9604,7 @@ int daPly_c::St_Swim_Main() {
             if (IsHoldingObject(this)) {
                 mStateStep = PLAYER_SWIM_STEP_CARRY;
                 mStateTimer = 240;
-                mHeldObj->mFlags |= 0x4000;
+                mHeldObj->mFlags |= ACTOR_FLAG_CARRIED;
                 this->SetAnim(PLAYER_ANIM_PADDLE_CARRY, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             } else {
                 StartPaddleEnd();
@@ -9614,22 +9625,22 @@ int daPly_c::St_Swim_Main() {
             mStateStep = PLAYER_SWIM_STEP_CARRY;
             mStateTimer = 240;
             this->SetAnim(PLAYER_ANIM_PADDLE_CARRY, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-            mHeldObj->mFlags |= 0x4000;
+            mHeldObj->mFlags |= ACTOR_FLAG_CARRIED;
             StartStateMusic(NCS_BGM_MUTEKI);
             mSwimMusicPushed = 1;
         }
         break;
     case PLAYER_SWIM_STEP_CARRY:
         ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(30)), 0x400);
-        if ((gControllerInputs[gActivePlayerSlot].pressed) & 1) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed) & PLAYER_INPUT_ATTACK) {
             this->SetAnim(PLAYER_ANIM_SWIM_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_SWIM_STEP_THROW;
-            EndStateMusic(0x33);
+            EndStateMusic(NCS_BGM_MUTEKI);
         }
         if (mStateTimer == 0 || !IsHoldingObject(this)) {
             ReleaseHeldActor();
             StartPaddleEnd();
-            EndStateMusic(0x33);
+            EndStateMusic(NCS_BGM_MUTEKI);
             mSwimMusicPushed = 0;
         }
         if (mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(0) !=
@@ -9759,7 +9770,7 @@ int daPly_c::UpdateSwimWaterSurface() {
     threshold = gWaterHeight - FX32_CONST(80);
     y = mPos.y;
     if (y >= threshold) {
-        if ((mClsnFlags & 1) == 0) {
+        if ((mClsnFlags & PLAYER_CLSN_GROUND) == 0) {
             if (mSpeed.y >= 0) {
                 mPos.y = threshold;
                 mSpeed.y = 0;
@@ -9786,13 +9797,13 @@ int daPly_c::UpdateSwimWaterSurface() {
     UpdateWaterCamera();
 
     {
-        u32 idx = GetBodyModelID(param1 & 0xff, 0);
+        u32 idx = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c *m1 = mModels.mBodyModels[idx];
         Matrix4x3 *base;
         u32 idx2;
         dExtAnmModel_c *m2;
         base = &m1->data.transforms[15];
-        idx2 = GetBodyModelID(param1 & 0xff, 0);
+        idx2 = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         m2 = mModels.mBodyModels[idx2];
         MTX_MultVec43(&base->t, &m2->mat4x3, &pos);
     }
@@ -10080,7 +10091,7 @@ int daPly_c::CheckCeilingHit() {
             if (d < 0) d = -d;
             if (d < lim) {
                 mSpeed.y = -FX32_ONE;
-                mClsnFlags |= 8;
+                mClsnFlags |= PLAYER_CLSN_HEAD_BONK;
                 dBgPi hit(line);
                 dActor_c *a = dActor_c::FindWithID(hit.GetClsnID());
                 if (a)
@@ -10149,11 +10160,11 @@ int daPly_c::St_CeilingGrate_Main() {
     }
 
     {
-        if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0) {
+        if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) == 0) {
             this->ChangeState(St_Walk);
             return 1;
         }
-        if (gControllerInputs[gActivePlayerSlot].pressed & 0x400) {
+        if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_CROUCH) {
             if (HasSwallowableMouthObj() != 0)
                 this->ChangeState(St_Swallow);
             else
@@ -10172,7 +10183,7 @@ int daPly_c::St_CeilingGrate_Main() {
             this->SetAnim(sCeilingGrateAnims[mStateWork & 1], PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
         {
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             if ((u32)(anim.currFrame << 4) >> 0x10 < 0x21)
                 break;
         }
@@ -10193,7 +10204,7 @@ int daPly_c::St_CeilingGrate_Main() {
         if (spd < 0x800)
             spd = 0x800;
         {
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim.speed = spd;
         }
         if (this->FinishedAnim() != 0) {
@@ -10229,12 +10240,12 @@ int daPly_c::IsHangingFromCeiling() {
 int daPly_c::St_OnWall_Main() {
     extern ControllerInput gControllerInputs[];
     u16 f = mStateFlags;
-    u16 b0 = f & 1;
+    u16 b0 = f & PLAYER_SF_ON_SLIPPERY_FLOOR;
     if (b0 != 0) {
         BeginSliding(3);
         return 1;
     }
-    u16 b1 = f & 4;
+    u16 b1 = f & PLAYER_SF_CAMERA_ZOOM;
     if (b1 != 0) {
         TryEnterCameraZoomState();
         return 1;
@@ -10245,7 +10256,7 @@ int daPly_c::St_OnWall_Main() {
         mPrevAngle.y = mAngle.y;
         return 1;
     }
-    if ((mClsnFlags & 2) == 0) {
+    if ((mClsnFlags & PLAYER_CLSN_WALL) == 0) {
         this->ChangeState(St_Walk);
         return 1;
     }
@@ -10356,7 +10367,7 @@ int daPly_c::CheckLedgeHangFall() {
     int r5 = FX_SinCosTable_[idx * 2 + 1];
 
     if (mStateWaitTimer == 0) {
-        if ((mClsnFlags & 2) != 0) {
+        if ((mClsnFlags & PLAYER_CLSN_WALL) != 0) {
             if (mMeshClsn.IsOnGround() != 0) {
                 dBgPi *fr = mMeshClsn.GetFloorResult();
                 if (fr->GetClsnID() != -1) {
@@ -10453,7 +10464,7 @@ int daPly_c::IsLedgeUnstable() {
     dBgPi *fr;
     void *other;
     int idx, dx, dz;
-    if (mStateWaitTimer == 0 && (mClsnFlags & 2) != 0) {
+    if (mStateWaitTimer == 0 && (mClsnFlags & PLAYER_CLSN_WALL) != 0) {
         if (mMeshClsn.IsOnGround() != 0) {
             fr = mMeshClsn.GetFloorResult();
             if (fr->GetClsnID() != -1) {
@@ -10715,7 +10726,7 @@ int daPly_c::St_LedgeGrab_Main() {
     if (this->FinishedAnim())
         this->ChangeState(St_Walk);
     if (this->IsAnim(PLAYER_ANIM_HANG_JUMP_UP)) {
-        int id = this->GetBodyModelID(param1 & 0xff, 0);
+        int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c *anim = mModels.mBodyModels[id];
         if (anim->WillHitFrame(0x1e))
             Sound::PlayBank0(mGroundSoundType + NCS_SE_PT_LAND_NOCODE, mCamSpacePos);
@@ -10794,14 +10805,14 @@ int daPly_c::St_LedgeHang_Main() {
             mStateStep++;
         }
     } else {
-        if ((!HasLedgeWall() && (gControllerInputs[gActivePlayerSlot].pressed & 2)) ||
+        if ((!HasLedgeWall() && (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP)) ||
             IsLedgeUnstable()) {
             mStateStep = 1;
             this->ChangeState(St_LedgeGrab);
         } else {
             if (CheckLedgeHangFall())
                 return 1;
-            if (gControllerInputs[gActivePlayerSlot].pressed & 0x400) {
+            if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_CROUCH) {
                 DropFromLedge();
                 return 1;
             }
@@ -10877,13 +10888,13 @@ int daPly_c::St_WallSlide_Main() {
         }
         mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + 0xe2,
                                             &mCamSpacePos, mHorzSpeed, 0);
-        if ((gControllerInputs[gActivePlayerSlot].pressed) & 2) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed) & PLAYER_INPUT_JUMP) {
             if (mStateTimer) {
                 mAngle.y = mAngleYSpeed;
             }
             this->ChangeState(St_WallJump);
         } else {
-            if (((mClsnFlags) & 2) == 0) {
+            if (((mClsnFlags) & PLAYER_CLSN_WALL) == 0) {
                 this->ChangeState(St_Fall);
             }
         }
@@ -10918,15 +10929,15 @@ int daPly_c::St_Crawl_Main() {
     case 4: {
         s16 val1 = gControllerInputs[gActivePlayerSlot].mag;
         if (val1 >= 0x200 &&
-            ((gControllerInputs[gActivePlayerSlot].held & 0x400) != 0 || HasLowCeiling() != 0)) {
-            int id = this->GetBodyModelID(param1 & 0xff, 0);
+            ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) != 0 || HasLowCeiling() != 0)) {
+            int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
             dExtAnmModel_c *anim = mModels.mBodyModels[id];
             if (anim->WillHitFrame(0xe) ||
-                mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(0x1c)) {
+                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(0x1c)) {
                 Sound::PlayBank0(mGroundSoundType + NCS_SE_PT_CRAWL_NOCODE, mCamSpacePos);
             }
             int shifted = mHorzSpeed >> 2;
-            dExtFrameCtrl_c &anim3 = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim3 = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim3.speed = shifted;
             if (CheckGroundCancels(1))
                 return 1;
@@ -10987,7 +10998,7 @@ int daPly_c::HasLowCeiling() {
 int daPly_c::CheckCrouchJump() {
     extern unsigned char gControllerInputsPressed[];
 
-    if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+    if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
         int speed = mHorzSpeed;
         if (speed == 0) {
             ChangeState(St_BackFlip);
@@ -11005,7 +11016,7 @@ int daPly_c::CheckCrouchJump() {
 int daPly_c::TryCrouchAttack() {
     extern u8 gControllerInputsPressed[];
 
-    if ((gControllerInputs[gActivePlayerSlot].pressed & 1) != 0) {
+    if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_ATTACK) != 0) {
         if (mIsMega != 0) {
             mPunchKickStep = PUNCH_KICK_STEP_KICK;
             ChangeState(St_PunchKick);
@@ -11044,7 +11055,7 @@ int daPly_c::St_Crouch_Main() {
         CheckCrouchJump();
         break;
     case 1:
-        if ((gControllerInputs[gActivePlayerSlot].held & 0x400) != 0 || mHorzSpeed != 0 ||
+        if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) != 0 || mHorzSpeed != 0 ||
             HasLowCeiling() != 0) {
             if (mHorzSpeed != 0) {
                 UpdateSliding(0x4000);
@@ -11057,7 +11068,7 @@ int daPly_c::St_Crouch_Main() {
                     }
                 }
             }
-            u16 bit = mStateFlags & 1;
+            u16 bit = mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR;
             if (bit != 0) {
                 BeginSliding(1);
                 return 1;
@@ -11092,7 +11103,7 @@ int daPly_c::St_Crouch_Init() {
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
     }
     mStateTimer = 30;
-    if (gControllerInputs[gActivePlayerSlot].held & 2) {
+    if (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) {
         if (CheckCrouchJump())
             return 1;
     }
@@ -11129,7 +11140,7 @@ int daPly_c::St_HoldHeavy_Main() {
                 if (mModels.mBodyModels[modelIdx]->WillHitFrame(6)) {
                     dActor_c *heavy = mHeldObj;
                     if (heavy != 0) {
-                        heavy->mFlags |= 0x4000;
+                        heavy->mFlags |= ACTOR_FLAG_CARRIED;
                     }
                 }
             }
@@ -11162,7 +11173,7 @@ int daPly_c::St_HoldHeavy_Main() {
 
         {
             if (gControllerInputs[gActivePlayerSlot].touching == 0) {
-                if (!(gControllerInputs[gActivePlayerSlot].held & 0x800)) {
+                if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH)) {
                     targetSpeed >>= 1;
                 }
             } else {
@@ -11202,7 +11213,7 @@ int daPly_c::St_HoldHeavy_Init() {
 
 int daPly_c::St_HoldLight_Cleanup() {
     if (mHeldObj) {
-        mHeldObj->mFlags |= 0x4000;
+        mHeldObj->mFlags |= ACTOR_FLAG_CARRIED;
     }
     return 1;
 }
@@ -11276,7 +11287,7 @@ int daPly_c::St_HoldLight_Main() {
         }
 
         if (gControllerInputs[gActivePlayerSlot].touching == 0) {
-            if (!(gControllerInputs[gActivePlayerSlot].held & 0x800)) {
+            if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH)) {
                 targetSpeed = FX_MUL(targetSpeed, 0xa00);
             }
         } else {
@@ -11326,7 +11337,7 @@ int daPly_c::St_HoldLight_Main() {
                 dActor_c *light = mHeldObj;
                 u32 animId = PLAYER_ANIM_CARRY_WAIT;
                 if (light != 0) {
-                    if (IsFlagSet(light, 0x8000)) {
+                    if (IsFlagSet(light, ACTOR_FLAG_CARRY_HIGH)) {
                         animId = PLAYER_ANIM_N_CARRY_WAIT;
                         if (param1 == PLAYER_CHAR_WARIO) {
                             if (IsActorID(light, daPly_ACTOR_BOMBHEI)) {
@@ -11354,7 +11365,7 @@ int daPly_c::St_HoldLight_Init() {
         dActor_c *held = mHeldObj;
         unsigned int anim = PLAYER_ANIM_CARRY_START;
         if (held != 0) {
-            if (IsFlagSet(held, 0x8000)) {
+            if (IsFlagSet(held, ACTOR_FLAG_CARRY_HIGH)) {
                 anim = PLAYER_ANIM_N_CARRY_START;
                 if (param1 == PLAYER_CHAR_WARIO) {
                     if (IsActorID(held, daPly_ACTOR_BOMBHEI))
@@ -11387,7 +11398,7 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
     idx = gActivePlayerSlot;
     flag = 0;
     if (gControllerInputs[idx].touching == 0) {
-        if ((gControllerInputs[idx].held & 0x800) == 0)
+        if ((gControllerInputs[idx].held & PLAYER_INPUT_DASH) == 0)
             flag = 1;
     } else {
         if (gControllerInputs[idx].mag < 0xb33)
@@ -11395,7 +11406,7 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
     }
 
     if (param1 == PLAYER_CHAR_WARIO && flag == 0) {
-        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         w = anim.currFrame;
         /* The whole frame of the 20.12 counter; the u16 parameter's narrowing
            folds with the shift into the ROM's lsl #4 / lsr #16. */
@@ -11408,9 +11419,9 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
         SetAnim(param, PLAYER_ANIM_FLAG_LOOP, shift, 0);
     }
 
-    id = GetBodyModelID(param1 & 0xff, 0);
+    id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (!mModels.mBodyModels[id]->WillHitFrame(4)) {
-        id = GetBodyModelID(param1 & 0xff, 0);
+        id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (!mModels.mBodyModels[id]->WillHitFrame(0x13))
             return;
     }
@@ -11494,7 +11505,7 @@ int daPly_c::CheckWaitCancels(int arg) {
         ChangeState(St_Walk);
         return 1;
     }
-    if ((unsigned short)(mStateFlags & 4)) {
+    if ((unsigned short)(mStateFlags & PLAYER_SF_CAMERA_ZOOM)) {
         TryEnterCameraZoomState();
         return 1;
     }
@@ -11505,7 +11516,7 @@ int daPly_c::St_Wait_Cleanup() {
     extern dCamera_c *gCamera;
 
     dCamera_c *r4 = gCamera;
-    r4->mFlags &= ~0x2000;
+    r4->mFlags &= ~ACTOR_FLAG_DROPPED;
     mSleepStage = 0;
     if (!IsVsMode() &&
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || IsCastleFallCutsceneRunning())) {
@@ -11522,7 +11533,7 @@ int daPly_c::St_Wait_Main() {
     extern dCamera_c *gCamera;
     extern unsigned char gControllerInputsHeld[];
     extern unsigned char gControllerInputsPressed[];
-    if ((unsigned short)(mStateFlags & 1)) {
+    if ((unsigned short)(mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR)) {
         BeginSliding(3);
         return 1;
     }
@@ -11545,8 +11556,8 @@ int daPly_c::St_Wait_Main() {
             break;
 
         case PLAYER_WAIT_STEP_TIRED: {
-            if (!(gControllerInputs[gActivePlayerSlot].held & 0x800) &&
-                mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(0)) {
+            if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH) &&
+                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(0)) {
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_TIRED, mCamSpacePos);
             }
         }
@@ -11611,9 +11622,9 @@ int daPly_c::St_Wait_Main() {
                     dExtAnmModel_c *animA = mModels.mBodyModels[idA];
                     if (animA->WillHitFrame(0x5a)) {
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AKUBI, mCamSpacePos);
-                    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]
+                    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                    ->WillHitFrame(0x3a) ||
-                               mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]
+                               mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                    ->WillHitFrame(0x44)) {
                         Sound::PlayBank0(NCS_SE_PT_MARIO_TAPWAIST, mCamSpacePos);
                     }
@@ -11625,7 +11636,7 @@ int daPly_c::St_Wait_Main() {
                     if (animD->WillHitFrame(0x6e)) {
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AKUBI, mCamSpacePos);
                     } else {
-                        int idE = this->GetBodyModelID(param1 & 0xff, 0);
+                        int idE = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
                         dExtAnmModel_c *animE = mModels.mBodyModels[idE];
                         if (animE->WillHitFrame(0x32)) {
                             Sound::PlayBank0(NCS_SE_PT_HANDRUB, mCamSpacePos);
@@ -11638,9 +11649,9 @@ int daPly_c::St_Wait_Main() {
                     dExtAnmModel_c *animF = mModels.mBodyModels[idF];
                     if (animF->WillHitFrame(0x20)) {
                         Sound::PlayBank0(NCS_SE_PT_WARIO_NECK, mCamSpacePos);
-                    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]
+                    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                    ->WillHitFrame(0x47) ||
-                               mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]
+                               mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                    ->WillHitFrame(0x60)) {
                         Sound::PlayBank0(NCS_SE_PT_WARIO_SHOULDER, mCamSpacePos);
                     }
@@ -11657,7 +11668,7 @@ int daPly_c::St_Wait_Main() {
                 }
             }
             if (CheckWaitCancels(0)) {
-                r4->mFlags &= ~0x2000;
+                r4->mFlags &= ~ACTOR_FLAG_DROPPED;
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
             }
             break;
@@ -11665,7 +11676,7 @@ int daPly_c::St_Wait_Main() {
 
         case PLAYER_WAIT_STEP_ASLEEP: {
             if (mMuteSleepVoice == 0 &&
-                mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(1)) {
+                mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(1)) {
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_SLEEP0, mCamSpacePos);
             }
             if (!IsVsMode() && ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 ||
@@ -11677,13 +11688,13 @@ int daPly_c::St_Wait_Main() {
                 mStateStep = PLAYER_WAIT_STEP_LIE_DOWN;
                 mSleepStage = 1;
             }
-            if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+            if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
                 this->ChangeState(St_Jump);
-                r4->mFlags &= ~0x2000;
+                r4->mFlags &= ~ACTOR_FLAG_DROPPED;
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
                 return 1;
             }
-            if (CheckWakeUpInput() == 1 || (unsigned short)(mStateFlags & 4) != 0) {
+            if (CheckWakeUpInput() == 1 || (unsigned short)(mStateFlags & PLAYER_SF_CAMERA_ZOOM) != 0) {
                 this->SetAnim(PLAYER_ANIM_SLEEP_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_END;
             }
@@ -11700,7 +11711,7 @@ int daPly_c::St_Wait_Main() {
                 mSleepStage = 2;
                 mStateArg = 1;
             }
-            if ((unsigned short)(mStateFlags & 4) != 0) {
+            if ((unsigned short)(mStateFlags & PLAYER_SF_CAMERA_ZOOM) != 0) {
                 TryEnterCameraZoomState();
                 return 1;
             }
@@ -11720,7 +11731,7 @@ int daPly_c::St_Wait_Main() {
             if (mStatePhase == 0) {
                 UpdateSleepBubble();
                 if (mMuteSleepVoice == 0 &&
-                    mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(
+                    mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(
                         0xd)) {
                     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_SLEEP1, mCamSpacePos);
                 }
@@ -11730,7 +11741,7 @@ int daPly_c::St_Wait_Main() {
                                     IsCastleFallCutsceneRunning()))
                     break;
                 if (CheckWakeUpInput() == 1 || mSleepBubbleScale.x >= FX32_CONST(3) ||
-                    mIsInShallowWater != 0 || (unsigned short)(mStateFlags & 4)) {
+                    mIsInShallowWater != 0 || (unsigned short)(mStateFlags & PLAYER_SF_CAMERA_ZOOM)) {
                     (this)->PlayYoshiWakeUpEffect();
                     mSleepStage = 0;
                     this->SetAnim(PLAYER_ANIM_LIE_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
@@ -11753,7 +11764,7 @@ int daPly_c::St_Wait_Main() {
                 this->SetAnim(PLAYER_ANIM_DAMAGE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_TIRED;
             }
-            if ((unsigned short)(mStateFlags & 0x800) == 0) {
+            if ((unsigned short)(mStateFlags & PLAYER_SF_HELD_BY_MESSAGE) == 0) {
                 CheckWaitCancels(0);
             }
             break;
@@ -11787,13 +11798,13 @@ int daPly_c::CheckWakeUpInput() {
     dCamera_c *p = gCamera;
     int cond = (gControllerInputsMag[idx].v >= 0x200);
     if (cond | (((unsigned short)gControllerInputsPressed[idx].v) & 0xc03)) {
-        p->mFlags &= ~0x2000;
+        p->mFlags &= ~ACTOR_FLAG_DROPPED;
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
         return 1;
     }
     if (mIsAirborne == 0)
         return 0;
-    p->mFlags &= ~0x2000;
+    p->mFlags &= ~ACTOR_FLAG_DROPPED;
     ChangeState(St_Fall);
     return 2;
 }
@@ -11862,11 +11873,11 @@ int daPly_c::UpdateWaitAnim() {
         return 0;
     }
 
-    if ((unsigned short)(mStateFlags & 0x800)) {
+    if ((unsigned short)(mStateFlags & PLAYER_SF_HELD_BY_MESSAGE)) {
         return 1;
     }
 
-    if (gControllerInputsHeld[gActivePlayerSlot].flags & 0x800) {
+    if (gControllerInputsHeld[gActivePlayerSlot].flags & PLAYER_INPUT_DASH) {
         if (mStateWork < 30) {
             mStateWork += 1;
             r5 = mStateWork * 0x111 + 0x1000;
@@ -11880,9 +11891,9 @@ int daPly_c::UpdateWaitAnim() {
 
         SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, r5, 0);
 
-        id = GetBodyModelID(param1 & 0xff, 0);
+        id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(4) ||
-            (id = GetBodyModelID(param1 & 0xff, 0), mModels.mBodyModels[id]->WillHitFrame(0x13))) {
+            (id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0), mModels.mBodyModels[id]->WillHitFrame(0x13))) {
             PlayLandingEffects();
         }
         return 0;
@@ -11916,7 +11927,7 @@ int daPly_c::UpdateWaitAnim() {
                 SetAnim(PLAYER_ANIM_SLEEP_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_FALL_ASLEEP;
             }
-            gCamera->mFlags |= 0x2000;
+            gCamera->mFlags |= CAMERA_FLAG_FOV_BLEND;
         }
     } else {
         SetAnim(PLAYER_ANIM_DAMAGE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
@@ -11992,7 +12003,7 @@ int daPly_c::St_TurnAround_Main() {
 
     ApproachAngle(&mAngle.y, mPrevAngle.y, 8, 0x2000, 0x800);
 
-    if ((gControllerInputs[gActivePlayerSlot].pressed & 2) != 0) {
+    if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) != 0) {
         this->ChangeState(St_SideFlip);
     } else if (mIsAirborne != 0) {
         this->ChangeState(St_Fall);
@@ -12024,7 +12035,7 @@ int daPly_c::CheckGroundCancels(int arg) {
     extern unsigned char gControllerInputsPressed[];
     extern unsigned char gControllerInputsHeld[];
 
-    if ((unsigned short)(mStateFlags & 0x40))
+    if ((unsigned short)(mStateFlags & PLAYER_SF_TALK_PENDING))
         return 0;
 
     if (ShouldBeginSliding() != 0) {
@@ -12041,7 +12052,7 @@ int daPly_c::CheckGroundCancels(int arg) {
         if (buttons & 1) {
             return BeginAttack() != 0;
         }
-        if ((gControllerInputs[gActivePlayerSlot].held & 0x400) && (arg & 1) == 0) {
+        if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) && (arg & 1) == 0) {
             if (HasSwallowableMouthObj() != 0) {
                 ChangeState(St_Swallow);
             } else {
@@ -12071,7 +12082,7 @@ int daPly_c::CheckGroundCancels(int arg) {
 
 int daPly_c::St_Walk_Main() {
 
-    if ((u16)(mStateFlags & 0x800)) {
+    if ((u16)(mStateFlags & PLAYER_SF_HELD_BY_MESSAGE)) {
         this->ChangeState(daPly_c::ST_WAIT);
         return 1;
     }
@@ -12113,7 +12124,7 @@ int daPly_c::St_Walk_Main() {
                (gControllerInputs[gActivePlayerSlot].mag <
                     ((gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x471 : 0x555) -
                         (mIsWalkPace << 7) ||
-                (u16)(mStateFlags & 0xc) != 0)) {
+                (u16)(mStateFlags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST)) != 0)) {
         if (mIsMega != 0) {
             if (this->FinishedAnim() && this->IsAnim(PLAYER_ANIM_SU_WALK_END)) {
                 this->ChangeState(daPly_c::ST_WAIT);
@@ -12168,12 +12179,12 @@ int daPly_c::UpdateWalkingSpeed() {
     targetSpeed = 0;
     stick = *((s16 *)(((char *)gControllerInputsMag) + (gActivePlayerSlot * 0x18)));
     acc = targetSpeed;
-    if ((stick != 0) && (((u16)(mStateFlags & 0xc)) == 0)) {
+    if ((stick != 0) && (((u16)(mStateFlags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST))) == 0)) {
         mStickGraceTimer = 4;
         if ((*((u8 *)(gControllerInputsTouching + (gActivePlayerSlot * 0x18)))) == 0) {
             targetSpeed = ScaleByCharFactor(FX32_CONST(20));
             acc = 0x1000;
-            if (((gControllerInputs[gActivePlayerSlot].held) & 0x800) == 0) {
+            if (((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_DASH) == 0) {
                 if (mStateTimer != 0) {
                     targetSpeed = ScaleByCharFactor(FX32_CONST(10));
                 }
@@ -12198,7 +12209,7 @@ int daPly_c::UpdateWalkingSpeed() {
             }
         }
         if (mDashBoostTimer != 0) {
-            if (((gControllerInputs[gActivePlayerSlot].held) & 0x800) != 0) {
+            if (((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_DASH) != 0) {
                 u8 *p = &mDashBoostTimer;
                 *p = (u8)((*p) - 1);
                 targetSpeed = FX_MUL(targetSpeed, 0x1333);
@@ -12382,7 +12393,7 @@ int daPly_c::St_Walk_Init() {
     if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(36))) {
         mStateArg = 1;
     }
-    mStateFlags &= ~0x100;
+    mStateFlags &= ~PLAYER_SF_JUMP_BUFFERED;
     mIsUnderwater = 0;
     ClearBraking();
 
@@ -12444,7 +12455,7 @@ void daPly_c::UpdateRunDust() {
     if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(36))) {
         if (gControllerInputs[gActivePlayerSlot].mag >= 0xe00) {
             if (gControllerInputs[gActivePlayerSlot].touching != 0 ||
-                (gControllerInputs[gActivePlayerSlot].held & 0x800)) {
+                (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH)) {
                 if (mIsMega != 0)
                     Particle::MegaRunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
                 else
@@ -12485,7 +12496,7 @@ void daPly_c::UpdateWalkAnim() {
     int flag = 0;
 
     if (gControllerInputs[gActivePlayerSlot].touching == 0) {
-        if (!(gControllerInputs[gActivePlayerSlot].held & 0x800))
+        if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH))
             flag = 1;
     } else {
         int k = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0xdc7 : 0xe00;
@@ -12604,7 +12615,7 @@ void daPly_c::PlayLandingEffects() {
  * (state flag bit 0). Returns 1 when the slope was applied. */
 int daPly_c::UpdateGroundSpeed(int targetSpeed, int accel) {
     ApproachLinear(mHorzSpeed, targetSpeed, accel);
-    if (targetSpeed != 0 || (unsigned short)(mStateFlags & 1)) {
+    if (targetSpeed != 0 || (unsigned short)(mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR)) {
         ApplySlopeAccel();
         return 1;
     }
@@ -12849,13 +12860,13 @@ int daPly_c::St_BurnFire_Main() {
         if (mIsAirborne == 0) {
             mStateStep = 1;
             this->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim.speed = FX32_CONST(4);
         }
         break;
     case 1:
         {
-        if ((gControllerInputs[gActivePlayerSlot].pressed & 2) != 0) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) != 0) {
             mStateStep = 0;
             this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mIsAirborne = 1;
@@ -12873,7 +12884,7 @@ int daPly_c::St_BurnFire_Main() {
         }
         this->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         {
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim.speed = FX32_CONST(4);
         }
         {
@@ -13052,12 +13063,12 @@ int daPly_c::TurnIntoYoshiEgg() {
 /* Back to St_YoshiPower while a hidden player is still in Yoshi's mouth. */
 int daPly_c::TryResumeMouthful() {
     void* p;
-    u16 f = mStateFlags & 2;
+    u16 f = mStateFlags & PLAYER_SF_MOUTHFUL;
     if (f == 0)
         return 0;
     p = (void *)mObjInMouth;
     if (p == 0 || ((daPly_c *)p)->IsHiddenInYoshiMouth() == 0) {
-        *(u16 *)(void *)(int)(&mStateFlags) &= ~2;
+        *(u16 *)(void *)(int)(&mStateFlags) &= ~PLAYER_SF_MOUTHFUL;
         return 0;
     }
     ChangeState(St_YoshiPower);
@@ -13336,9 +13347,9 @@ int daPly_c::St_Swallow_Main() {
     extern int gDebugSettings[];
     dActor_c *p360;
 
-    if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(3)) {
+    if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(3)) {
         ResetYoshiMouthAnim();
-    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(7) != 0) {
+    } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(7) != 0) {
         p360 = mObjInMouth;
         if (p360 != 0) {
             if (IsPlayerActor(p360)) {
@@ -13351,7 +13362,7 @@ int daPly_c::St_Swallow_Main() {
                 p360->OnTurnIntoEgg(*this);
                 void *q = mObjInMouth;
                 if (((dActor_c *)q)->OnYoshiTryEat() != 1 &&
-                    (unsigned short)(mStateFlags & 0x1000) == 0) {
+                    (unsigned short)(mStateFlags & PLAYER_SF_FIRE_IN_MOUTH) == 0) {
                     unsigned char flag = 0;
                     if (IsActorID(mObjInMouth, daPly_ACTOR_BLOCK_S) ||
                         *(int *)((char *)gDebugSettings + 0x238) != 0) {
@@ -13483,7 +13494,7 @@ int daPly_c::CheckTongueHit() {
         if (this->mHatCharacter != PLAYER_CHAR_YOSHI) return 0;
     }
     {
-        u16 flag = (u16)(this->mStateFlags & 0x1000);
+        u16 flag = (u16)(this->mStateFlags & PLAYER_SF_FIRE_IN_MOUTH);
         if (flag) return 0;
     }
     {
@@ -13609,7 +13620,7 @@ int daPly_c::TongueWallProbe() {
         u8 b = mUseAltBodyModel;
         int model;
         Matrix4x3 *m1 = mModels.mHeadModels[(b << 2) + 3]->data.transforms;
-        model = GetBodyModelID(param1 & 0xff, 0);
+        model = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         MTX_MultVec43(&m1->t, &mModels.mBodyModels[model]->mat4x3, &p1);
         Vec3_MulScalarInPlace(&p1, 0x8000);
     }
@@ -13617,7 +13628,7 @@ int daPly_c::TongueWallProbe() {
     {
         u8 b2 = mUseAltBodyModel;
         Matrix4x3 *m2i = &mModels.mHeadModels[(b2 << 2) + 3]->data.transforms[3];
-        int model2 = GetBodyModelID(param1 & 0xff, 0);
+        int model2 = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         void *a0, *a1, *a2;
         a1 = mModels.mBodyModels[model2];
         a0 = &m2i->t;
@@ -13658,7 +13669,7 @@ int daPly_c::TongueWallProbe() {
  * actor, stores mEatingPlayer and mObjInMouth and calls EndTongue(1). Called from
  * CheckTongueHit and TrySwallowPlayer. */
 int daPly_c::TakeIntoMouth(dActor_c *b) {
-    if (IsFlagSet(b, 0x60000))
+    if (IsFlagSet(b, (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)))
         return 0;
     b->mFlags |= MFLAG_YOSHI_MOUTH_A;
     b->mEatingPlayer = this;
@@ -13739,7 +13750,7 @@ void daPly_c::EndTongue(int animIdx) {
     u32 val;
 
     if (animIdx != 2) {
-        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         shifted = ((u32)anim.currFrame << 4) >> 0x10;
         slot[0] = sTongueEndAnims;
         slot[1] = sTongueEndHeadAnims;
@@ -13753,7 +13764,7 @@ void daPly_c::EndTongue(int animIdx) {
 
         if (animIdx == 1) {
             val = sEatSuccessStartFrames[shifted];
-            dExtFrameCtrl_c &body = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &body = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             val = (val << 0x10) >> 4;
             body.currFrame = val;
             ((dExtAnmModel_c *)mModels.mHeadModels[3])->currFrame = val;
@@ -13774,7 +13785,7 @@ int daPly_c::St_YoshiPower_Cleanup() {
     dActor_c *eaten = mObjInMouth;
     if (eaten != 0) {
         if (IsBeingEaten(eaten)) {
-            eaten->mFlags &= ~0xe0000;
+            eaten->mFlags &= ~(MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B | ACTOR_FLAG_SPAT_OUT);
             ClearMouthObject();
             return 1;
         }
@@ -13842,7 +13853,7 @@ int daPly_c::St_YoshiPower_Main() {
     case PLAYER_YOSHI_STEP_TONGUE_OUT: {
         if (mStateArg == 0) {
             u32 t4 = (((dExtAnmModel_c *)mModels.mHeadModels[3])->currFrame >> 0xc) << 0x10;
-            dExtFrameCtrl_c &anim0 = *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim0 = *mModels.mBodyModels[GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim0.currFrame = t4 >> 4;
             mStateArg = 1;
         }
@@ -13867,7 +13878,7 @@ int daPly_c::St_YoshiPower_Main() {
                 if (!(mObjInMouth->mFlags & MFLAG_YOSHI_MOUTH_A))
                     flag = 0;
                 if (flag != 0) {
-                    int id1 = this->GetBodyModelID(this->param1 & 0xff, 0);
+                    int id1 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
                     MTX_MultVec43(&t4->t, &mModels.mBodyModels[id1]->mat4x3, &jointPos);
                     Vec3_MulScalarInPlace(&jointPos, 0x8000);
                     dp = mObjInMouth;
@@ -13876,7 +13887,7 @@ int daPly_c::St_YoshiPower_Main() {
                     dp->mPos.z = jointPos.z;
                 }
             }
-            int id2 = this->GetBodyModelID(this->param1 & 0xff, 0);
+            int id2 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
             if (mModels.mBodyModels[id2]->WillHitFrame(0xa) != 0) {
                 Vector3 *src = &mPos;
                 dp = mObjInMouth;
@@ -13906,7 +13917,7 @@ int daPly_c::St_YoshiPower_Main() {
                     }
                 }
             } else {
-                int id3 = this->GetBodyModelID(this->param1 & 0xff, 0);
+                int id3 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
                 if (mModels.mBodyModels[id3]->WillHitFrame(0xc) != 0) {
                     mUseAltBodyModel = 1;
                     if (mObjInMouth->OnYoshiTryEat() == 5) {
@@ -13949,7 +13960,7 @@ int daPly_c::St_YoshiPower_Main() {
         if (mStateTimer != 0) {
             return 1;
         }
-        dExtFrameCtrl_c &anim4 = *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, 0)];
+        dExtFrameCtrl_c &anim4 = *mModels.mBodyModels[GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         if ((unsigned short)(anim4.currFrame >> 0xc) == 0) {
             if (mIsAirborne != 0) {
                 this->ChangeState(St_Fall);
@@ -13977,13 +13988,13 @@ int daPly_c::St_YoshiPower_Main() {
         break;
 
     case PLAYER_YOSHI_STEP_SPIT: {
-        int id5 = this->GetBodyModelID(this->param1 & 0xff, 0);
+        int id5 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id5]->WillHitFrame(3) != 0) {
             int z = 0;
             mUseAltBodyModel = z;
             if (mUseAltBodyModel == 0) {
                 dExtFrameCtrl_c &anim6 =
-                    *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, z)];
+                    *mModels.mBodyModels[GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, z)];
                 /* The u16 startFrame takes the whole frame, currFrame >> 12;
                    its narrowing folds into the ROM's lsl #4 / lsr #16. */
                 ((dExtAnmModel_c *)mModels.mHeadModels[3])
@@ -13991,13 +14002,13 @@ int daPly_c::St_YoshiPower_Main() {
                               anim6.currFrame >> 12);
             }
         }
-        int id7 = this->GetBodyModelID(this->param1 & 0xff, 0);
+        int id7 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id7]->WillHitFrame(4) != 0) {
             obj0 = mObjInMouth;
             if (obj0 != 0) {
                 if (IsPlayerActor(obj0)) {
                     ((daPly_c *)obj0)->BeSpitOut();
-                    mStateFlags &= ~2;
+                    mStateFlags &= ~PLAYER_SF_MOUTHFUL;
                 } else {
                     (obj0)->mFlags |= 0x80000;
                     mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
@@ -14015,7 +14026,7 @@ int daPly_c::St_YoshiPower_Main() {
 
     case PLAYER_YOSHI_STEP_BREATHE_FIRE: {
         if (mStateTimer != 0) {
-            dExtFrameCtrl_c &anim8 = *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim8 = *mModels.mBodyModels[GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             if (((unsigned int)(anim8.currFrame << 4) >> 0x10) >= 4) {
                 int i2 = ((u16)mAngle.y >> 4) * 2;
                 const short *tbl = FX_SinCosTable_;
@@ -14037,7 +14048,7 @@ int daPly_c::St_YoshiPower_Main() {
                 if (mStateTimer == 1 && mFireBreaths == 0) {
                     mUseAltBodyModel = 0;
                     dExtFrameCtrl_c &anim9 =
-                        *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, 0)];
+                        *mModels.mBodyModels[GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                     ((dExtAnmModel_c *)mModels.mHeadModels[3])
                         ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], PLAYER_ANIM_FLAG_ONCE, FX32_ONE,
                                   anim9.currFrame >> 12);
@@ -14058,7 +14069,7 @@ int daPly_c::St_YoshiPower_Main() {
             ApproachAngle(&mAngle.y, p->mAngle.y, 4, 0x2000, 0x10);
         }
         mPrevAngle.y = mAngle.y;
-        int id10 = this->GetBodyModelID(this->param1 & 0xff, 0);
+        int id10 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id10]->WillHitFrame(6) != 0) {
             this->ThrowHeldObj();
             Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_THROW_EGG, mCamSpacePos);
@@ -14083,7 +14094,7 @@ int daPly_c::St_YoshiPower_Main() {
 }
 
 int daPly_c::St_YoshiPower_Init() {
-    mStateFlags |= 0x200;
+    mStateFlags |= PLAYER_SF_NO_WALL_SLIDE;
     mUnusedYoshiPowerFlag = 0;
     mEggParams = 0;
     if (mFireTimer != 0) {
@@ -14118,7 +14129,7 @@ int daPly_c::St_YoshiPower_Init() {
         this->SetAnim(PLAYER_ANIM_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateStep = PLAYER_YOSHI_STEP_THROW_EGG;
         mHeldObj = mHeldObjQueue[0];
-        mHeldObj->mFlags |= 0x100;
+        mHeldObj->mFlags |= ACTOR_FLAG_HELD;
         ((daYegg_c *)mHeldObj)->ChangeYeggState(1);
         mHeldObjQueue[0] = 0;
         for (i = 1; i < 5; i++) {
@@ -14140,14 +14151,14 @@ void daPly_c::EndFire() {
     mIsFire = 0;
     mFireBreaths = 0;
     mUseAltBodyModel = 0;
-    EndPowerupMusic(0x32);
+    EndPowerupMusic(NCS_BGM_FIRE);
 }
 
 void daPly_c::InitFire() {
     EndAllPowerups();
     mFireTimer = 600;
     StartPowerupMusic(NCS_BGM_FIRE);
-    StartEvent(5);
+    StartEvent(PLAYER_EVENT_FIRE);
     mIsFire = 1;
 }
 
@@ -14157,7 +14168,7 @@ void daPly_c::InitFire() {
  * model. */
 void daPly_c::TryBecomeFireYoshi() {
     if (param1 != PLAYER_CHAR_YOSHI) {
-        mStateFlags &= ~0x1000;
+        mStateFlags &= ~PLAYER_SF_FIRE_IN_MOUTH;
         return;
     }
     if (IsState(St_YoshiPower))
@@ -14166,12 +14177,12 @@ void daPly_c::TryBecomeFireYoshi() {
         return;
     if (mIsNoControl != 0)
         return;
-    if ((u16)(mStateFlags & 0x1000) == 0)
+    if ((u16)(mStateFlags & PLAYER_SF_FIRE_IN_MOUTH) == 0)
         return;
     InitFire();
     mFireBreaths = 1;
     ClearHeldObjQueue();
-    mStateFlags &= ~0x1000;
+    mStateFlags &= ~PLAYER_SF_FIRE_IN_MOUTH;
     mUseAltBodyModel = 1;
 }
 
@@ -14182,7 +14193,7 @@ extern daPly_c::State St_Swallow;
 void daPly_c::InitFireYoshi() {
 
     u16 *p = &this->mStateFlags;
-    *p |= 0x1000;
+    *p |= PLAYER_SF_FIRE_IN_MOUTH;
     if (mObjInMouth == 0)
         return;
     this->ChangeState(St_Swallow);
@@ -14310,7 +14321,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
 int daPly_c::IsOpenToAttackFrom(dActor_c *o) {
     if (IsState(St_PunchKick)) {
         int j = (mPunchKickStep << 1) & 0xff;
-        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         int v = anim.currFrame;
         int k = (unsigned short)(v >> 12);
         if (k < sPunchKickGuardFrames[j] || k > sPunchKickGuardFrames[j + 1])
@@ -14386,7 +14397,7 @@ int daPly_c::UpdatePlayerContact() {
 // Set bit 0x20 in mStateFlags. d_bg_actor.cpp calls it when a ray from the player
 // hits a level object.
 void daPly_c::MarkHitLevelObject() {
-    this->mStateFlags |= 0x20;
+    this->mStateFlags |= PLAYER_SF_HIT_LEVEL_OBJECT;
 }
 
 /* UpdatePunchKickAttack: a clash with another player's attack, or the hit effect. */
@@ -14459,7 +14470,7 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     dExtAnmModel_c *model;
     int frame;
 
-    dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+    dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
     frame = (u16)(anim.currFrame >> 12);
     if (frame < sPunchKickHitFrames[i2] || frame > sPunchKickHitFrames[i2 + 1]) {
         flag = 0;
@@ -14494,7 +14505,7 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     if (flag == 1)
         mAttackClsn.Update();
 
-    model = mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+    model = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
     if (!model->WillHitFrame(sPunchKickHitFrames[i2]))
         return;
 
@@ -14510,12 +14521,12 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     }
 
     {
-        u16 t = mStateFlags & 0x20;
+        u16 t = mStateFlags & PLAYER_SF_HIT_LEVEL_OBJECT;
         if (t == 0)
             return;
     }
 
-    mStateFlags &= ~0x20;
+    mStateFlags &= ~PLAYER_SF_HIT_LEVEL_OBJECT;
     Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
 
     {
@@ -14601,11 +14612,11 @@ int daPly_c::Hurt(const Vector3 &a, u32 b, fx32 dmg, u8 scaleByChar, u8 arg5, u8
     if (eaten != 0) {
         if (IsPlayerActor(eaten)) {
             ((daPly_c *)eaten)->BeSpitOut();
-            this->mStateFlags &= ~2;
+            this->mStateFlags &= ~PLAYER_SF_MOUTHFUL;
         }
         this->mUseAltBodyModel = 0;
         {
-            this->mObjInMouth->mFlags |= 0x80000;
+            this->mObjInMouth->mFlags |= ACTOR_FLAG_SPAT_OUT;
         }
         {
             this->mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
@@ -14749,7 +14760,7 @@ int daPly_c::BlowOffCap() {
     int ang, xx, zz;
 
     if (!this->HasNoCap()) {
-        chr = this->param1 & 0xff;
+        chr = this->param1 & PLAYER_PARAM_CHAR_MASK;
         if (this->mCharacter != chr && chr != PLAYER_CHAR_YOSHI) {
             this->SetNewHatCharacter(this->mCharacter, 0, false);
             this->mHasNoCap = 1;
@@ -14942,9 +14953,9 @@ void daPly_c::UpdateDizzyStars() {
             mStateTimer = 0;
     }
     {
-        unsigned int id = this->GetBodyModelID(param1 & 0xff, 0);
+        unsigned int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[15];
-        unsigned int id2 = this->GetBodyModelID(param1 & 0xff, 0);
+        unsigned int id2 = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         Vector3 v;
         Vector3 s;
         MTX_MultVec43(&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
@@ -14968,7 +14979,7 @@ void daPly_c::StartHurtFallAnim() {
 
 /* St_Hurt_Main: marks mStateWork at the hurt anim's landing frame. */
 void daPly_c::CheckHurtLandFrame() {
-    int idx = GetBodyModelID(param1 & 0xff, 0);
+    int idx = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     dExtAnmModel_c *anim = mModels.mBodyModels[idx];
     if (anim->WillHitFrame(sHurtLandFrames[mStateStep & 7]) != 0)
         mStateWork |= 1;
@@ -15007,7 +15018,7 @@ int daPly_c::St_Hurt_Init() {
     char *m;
     u8 old;
     this->SetAnim(sHurtAnims[mStateStep & 7], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    mid = this->GetBodyModelID(param1 & 0xff, 0);
+    mid = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     m = (char *)mModels.mBodyModels[mid];
     /* r19: the ROM forms the dExtFrameCtrl_c base (+0x50) in a register and
      * stores currFrame at +8 from it. Every typed form folds that to one
@@ -15165,7 +15176,7 @@ int daPly_c::TryStartSwingPlayer() {
 
 int daPly_c::St_SwingPlayer_Cleanup() {
     if (mHeldObj) {
-        mHeldObj->mFlags &= ~0x800;
+        mHeldObj->mFlags &= ~ACTOR_FLAG_SWUNG;
     }
     mPrevAngle.y = mAngle.y;
     return 1;
@@ -15191,10 +15202,10 @@ int daPly_c::St_SwingPlayer_Main() {
     case 1: {
         Vector3 offset;
         Vector3 v;
-        if ((gControllerInputs[gActivePlayerSlot].pressed & 1) != 0) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_ATTACK) != 0) {
             dActor_c *p = mHeldObj;
             if (p != 0) {
-                if (!IsFlagSet(p, 0x200)) {
+                if (!IsFlagSet(p, ACTOR_FLAG_NOT_THROWABLE)) {
                     ThrowSwungObj();
                     DropHeldObject();
                     SetAnim(PLAYER_ANIM_Y_EAT_FAIL, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
@@ -15281,7 +15292,7 @@ int daPly_c::St_SwingPlayer_Init() {
     {
         dActor_c *obj = mHeldObj;
         if (obj != 0)
-            obj->mFlags |= 0x800;
+            obj->mFlags |= ACTOR_FLAG_SWUNG;
     }
     return 1;
 }
@@ -15305,7 +15316,7 @@ int daPly_c::St_GrabBowserTail_Main() {
         }
         break;
     case PLAYER_KOOPA_STEP_SWING:
-        if ((gControllerInputs[gActivePlayerSlot].pressed & 1) != 0) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_ATTACK) != 0) {
             s16 x = mAngleYSpeed;
             if (x < 0) x = -x;
             if (x > 0xe00)
@@ -15391,7 +15402,7 @@ int daPly_c::DropActor() {
 
     u32 *s = (u32 *)mHeldObj;
     if (IsHoldingObject(this)) {
-        if (!IsFlagSet((dActor_c *)s, 0x200)) {
+        if (!IsFlagSet((dActor_c *)s, ACTOR_FLAG_NOT_THROWABLE)) {
             u32 *s_ptr1 = &((dActor_c *)s)->mFlags;
             *s_ptr1 &= ~0x4000u;
 
@@ -15439,10 +15450,10 @@ int daPly_c::DropHeldObject() {
     dActor_c *p = mHeldObj;
     if (!IsHoldingObject(this))
         return 0;
-    p->mFlags &= ~0x800;
-    mHeldObj->mFlags &= ~0x4000;
-    mHeldObj->mFlags |= 0x1000;
-    mHeldObj->mFlags &= ~0x100;
+    p->mFlags &= ~ACTOR_FLAG_SWUNG;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_CARRIED;
+    mHeldObj->mFlags |= ACTOR_FLAG_LET_GO;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_HELD;
     mHeldObj = 0;
     return 1;
 }
@@ -15455,9 +15466,9 @@ int daPly_c::DropHeldObj() {
         if (IsPlayerActor(s))
             ((daPly_c *)s)->BeThrown(0x10000, 0x10000, mAngle.y);
     }
-    mHeldObj->mFlags &= ~0x4000;
-    mHeldObj->mFlags |= 0x2000;
-    mHeldObj->mFlags &= ~0x100;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_CARRIED;
+    mHeldObj->mFlags |= ACTOR_FLAG_DROPPED;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_HELD;
     mHeldObj = 0;
     return 1;
 }
@@ -15466,9 +15477,9 @@ int daPly_c::ThrowHeldObj() {
     dActor_c *s = mHeldObj;
     if (!IsHoldingObject(this))
         return 0;
-    s->mFlags &= ~0x4000;
-    mHeldObj->mFlags |= 0x400;
-    mHeldObj->mFlags &= ~0x100;
+    s->mFlags &= ~ACTOR_FLAG_CARRIED;
+    mHeldObj->mFlags |= ACTOR_FLAG_THROWN;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_HELD;
     {
         dActor_c *s2 = mHeldObj;
         if (IsPlayerActor(s2)) {
@@ -15487,8 +15498,8 @@ int daPly_c::ReleaseHeldActor() {
     if (IsPlayerActor(p)) {
         ((daPly_c *)p)->BeThrown(0x10000, 0x10000, mAngle.y);
     }
-    mHeldObj->mFlags &= ~0x4000;
-    mHeldObj->mFlags &= ~0x100;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_CARRIED;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_HELD;
     mHeldObj = 0;
     return 1;
 }
@@ -15506,7 +15517,7 @@ int daPly_c::TryGrab(dActor_c &actor_) {
     dActor_c *actor = &actor_;
     if (IsHoldingObject(this))
         return 0;
-    if ((actor->mFlags & 0x80) == 0) return 0;
+    if ((actor->mFlags & ACTOR_FLAG_GRABBABLE) == 0) return 0;
     if ((IsState(St_PunchKick) && mPunchKickStep != PUNCH_KICK_STEP_KICK) || IsState(St_Swim)) {
         StartHolding(actor);
         return 1;
@@ -15527,9 +15538,9 @@ int daPly_c::TryGrab(dActor_c &actor_) {
 int daPly_c::StartHolding(dActor_c *actor) {
 
     mHeldObj = actor;
-    mHeldObj->mFlags &= ~0x400;
-    mHeldObj->mFlags &= ~0x2000;
-    mHeldObj->mFlags |= 0x100;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_THROWN;
+    mHeldObj->mFlags &= ~ACTOR_FLAG_DROPPED;
+    mHeldObj->mFlags |= ACTOR_FLAG_HELD;
     mHorzSpeed = 0;
 
     if (mIsUnderwater != 0) {
@@ -15552,7 +15563,7 @@ int daPly_c::StartHolding(dActor_c *actor) {
     {
         dActor_c *a2 = mHeldObj;
         int offset = 0xc4;
-        if (IsFlagSet(a2, 0x8000)) {
+        if (IsFlagSet(a2, ACTOR_FLAG_CARRY_HIGH)) {
             offset = 0x224;
             if (param1 == PLAYER_CHAR_WARIO) {
                 if (IsActorID(a2, daPly_ACTOR_BOMBHEI))
@@ -15576,7 +15587,7 @@ int daPly_c::St_Throw_Main() {
     }
     if (mHeldObj) {
         int r4 = 5;
-        int id = this->GetBodyModelID(param1 & 0xff, 0);
+        int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c *anim = mModels.mBodyModels[id];
         if (anim->WillHitFrame(0)) {
             if (IsWallAhead(0x40, 0x32))
@@ -15585,13 +15596,13 @@ int daPly_c::St_Throw_Main() {
         dActor_c *q = mHeldObj;
         if (IsActorID(q, daPly_ACTOR_BOMBKING) || IsActorID(q, daPly_ACTOR_HOLHEI)) {
             r4 = 7;
-        } else if (IsFlagSet(q, 0x200)) {
+        } else if (IsFlagSet(q, ACTOR_FLAG_NOT_THROWABLE)) {
             r4 = 0xd;
         }
-        int id2 = this->GetBodyModelID(param1 & 0xff, 0);
+        int id2 = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c *anim2 = mModels.mBodyModels[id2];
         if (anim2->WillHitFrame(r4)) {
-            if (!IsFlagSet(mHeldObj, 0x200))
+            if (!IsFlagSet(mHeldObj, ACTOR_FLAG_NOT_THROWABLE))
                 ThrowHeldObj();
             else
                 DropHeldObj();
@@ -15608,7 +15619,7 @@ int daPly_c::St_Throw_Main() {
  */
 int daPly_c::St_Throw_Init() {
     dActor_c *held = mHeldObj;
-    if (!IsFlagSet(held, 0x200)) {
+    if (!IsFlagSet(held, ACTOR_FLAG_NOT_THROWABLE)) {
         if (IsActorID(held, daPly_ACTOR_BOMBKING) || IsActorID(held, daPly_ACTOR_HOLHEI)) {
             this->SetAnim(PLAYER_ANIM_H_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         } else {
@@ -15693,7 +15704,7 @@ int daPly_c::St_Thrown_Main() {
 }
 
 int daPly_c::St_Thrown_Init() {
-    if (IsFlagSet(this, 0x400))
+    if (IsFlagSet(this, ACTOR_FLAG_THROWN))
         mStateTimer = 4;
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_FALL, mCamSpacePos);
     this->SetAnim(PLAYER_ANIM_JFDWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0x12);
@@ -15759,13 +15770,13 @@ int daPly_c::St_Grabbed_Main() {
      * dExtFrameCtrl_c * from the reference cast, both locals) fold them
      * into one offset, 0x11c -> 0x114. */
     if (mStateTimer != 0) {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         model = (char *)mModels.mBodyModels[id];
         pRate = (int *)&(dExtFrameCtrl_c &)*(dExtAnmModel_c *)model;
         pRate = (int *)&((dExtFrameCtrl_c *)pRate)->speed;
         *pRate = 0x4000;
     } else {
-        id = this->GetBodyModelID(param1 & 0xff, 0);
+        id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         model = (char *)mModels.mBodyModels[id];
         pRate = (int *)&(dExtFrameCtrl_c &)*(dExtAnmModel_c *)model;
         pRate = (int *)&((dExtFrameCtrl_c *)pRate)->speed;
@@ -15920,7 +15931,7 @@ void daPly_c::SetTongueAttackClsn() {
     backup = mPos;
     b = this->mUseAltBodyModel;
     m = &mModels.mHeadModels[(b << 2) + 3]->data.transforms[3];
-    model = this->GetBodyModelID(param1 & 0xff, 0);
+    model = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     MTX_MultVec43(&m->t, &mModels.mBodyModels[model]->mat4x3, &jointPos);
     Vec3_MulScalar(&scaled, &jointPos, 0x8000);
     mPos = scaled;
@@ -16228,7 +16239,7 @@ int daPly_c::St_SlideKick_Main() {
         if (SnapToSlideGround() != 0) {
             if (mStateWork == 0) {
                 if (mPrevVertSpeed < 0) {
-                    u16 bit = mStateFlags & 1;
+                    u16 bit = mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR;
                     if (bit == 0) {
                         int t = -mPrevVertSpeed;
                         if (t > 0x14000)
@@ -16255,7 +16266,7 @@ int daPly_c::St_SlideKick_Main() {
         }
 
         {
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             u32 w = anim.currFrame;
             if ((u16)(w >> 12) >= 4) {
                 SetSlideKickAttackClsn();
@@ -16289,7 +16300,7 @@ int daPly_c::St_SlideKick_Init() {
 
 int daPly_c::St_SweepKick_Main() {
     extern unsigned short gControllerInputsPressed[];
-    if (gControllerInputs[gActivePlayerSlot].pressed & 2)
+    if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP)
         this->ChangeState(St_Jump);
     UpdatePunchKickAttack(3);
     if (this->FinishedAnim()) {
@@ -16382,7 +16393,7 @@ int daPly_c::St_ButtSlide_Main() {
             mSlideStoppedTimer = 0;
         }
         if (SnapToSlideGround() != 0) {
-            if ((gControllerInputs[gActivePlayerSlot].pressed & 2) != 0 && mStateWaitTimer == 0) {
+            if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) != 0 && mStateWaitTimer == 0) {
                 mJumpComboStage = JUMP_COMBO_SINGLE;
                 this->ChangeState(St_Jump);
                 return 1;
@@ -16506,7 +16517,7 @@ int daPly_c::St_StomachSlide_Main() {
                     UpdateSliding(arg);
                 }
                 DeflectSlideOffWall();
-                if (this->IsState(St_Dive) && (u16)(mStateFlags & 1)) {
+                if (this->IsState(St_Dive) && (u16)(mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR)) {
                     BeginSliding(2);
                 }
             }
@@ -16542,7 +16553,7 @@ int daPly_c::St_StomachSlide_Main() {
             {
                 u16 flags = gControllerInputs[gActivePlayerSlot].pressed;
                 if ((flags & 1) || (flags & 2)) {
-                    if (!(u16)(mStateFlags & 1)) {
+                    if (!(u16)(mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR)) {
                         this->ChangeState(St_SlideKickRecover);
                     }
                 }
@@ -16596,7 +16607,7 @@ int daPly_c::St_StomachSlide_Main() {
             dActor_c *light = mHeldObj;
             if (IsHoldingObject(this)) {
                 u32 animId = PLAYER_ANIM_CARRY_LOST;
-                if (IsFlagSet(light, 0x8000)) {
+                if (IsFlagSet(light, ACTOR_FLAG_CARRY_HIGH)) {
                     animId = PLAYER_ANIM_N_CARRY_LOST;
                     if (param1 == PLAYER_CHAR_WARIO) {
                         if (IsActorID(light, daPly_ACTOR_BOMBHEI)) {
@@ -16691,7 +16702,7 @@ int daPly_c::IsFrontSliding() {
 int daPly_c::DeflectSlideOffWall() {
     int atan;
 
-    if (!(mClsnFlags & 2))
+    if (!(mClsnFlags & PLAYER_CLSN_WALL))
         return 0;
 
     atan = cstd::atan2(mWallNormal.x, mWallNormal.z);
@@ -16786,18 +16797,18 @@ void daPly_c::StartPunchKickStep() {
     int model;
     u32 r;
     int idx;
-    if (gControllerInputs[gActivePlayerSlot].held & 2) {
+    if (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) {
         mPunchKickStep = PUNCH_KICK_STEP_KICK;
     }
     SetAnim(sPunchKickAnims[mPunchKickStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    model = GetBodyModelID(param1 & 0xff, 0);
+    model = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     dExtFrameCtrl_c *ctrl = &(dExtFrameCtrl_c &)*mModels.mBodyModels[model];
     if ((this && this) && this) {
     }
     ctrl->currFrame = 0;
     mPunchKickCooldown = sPunchKickCooldowns[mPunchKickStep];
     if ((mPunchKickStep) == PUNCH_KICK_STEP_KICK) {
-        if (((gControllerInputs[gActivePlayerSlot].held & 2) != 0) || ((mIsAirborne) != 0)) {
+        if (((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) != 0) || ((mIsAirborne) != 0)) {
             mSpeed.y = FX32_CONST(32);
             mVertAccel = -FX32_CONST(4);
         } else {
@@ -16943,7 +16954,7 @@ int daPly_c::St_GroundPound_Main() {
                 *&mdCcAcPos_c.flags &= ~0x20;
             }
             {
-                u16 f = mStateFlags & 1;
+                u16 f = mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR;
                 if (f != 0) {
                     BeginSliding(1);
                     return 1;
@@ -17052,7 +17063,7 @@ int daPly_c::BeginAttack() {
         ChangeState(St_YoshiPower);
         return 1;
     }
-    if (!(gControllerInputs[gActivePlayerSlot].held & 2) && mIsMega == 0 &&
+    if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) && mIsMega == 0 &&
         (mHorzSpeed >= ScaleByCharFactor(FX32_CONST(32)) || IsState(St_SideFlip) ||
          (IsState(St_Jump) && mJumpComboStage == JUMP_COMBO_TRIPLE))) {
         if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(36)))
@@ -17092,7 +17103,7 @@ int daPly_c::St_TornadoSpin_Main() {
         mAttachOffsetY = 0;
     /* The attached actor is the tornado: EnterTornado, the only way
        into this state, is called only by daTor_c with itself. */
-    if (mAttachOffsetY > ((daTor_c *)mAttachedActor)->mdCcAc_c.height || (mClsnFlags & 4) != 0) {
+    if (mAttachOffsetY > ((daTor_c *)mAttachedActor)->mdCcAc_c.height || (mClsnFlags & PLAYER_CLSN_CEILING) != 0) {
         mStatePhase = 0;
         this->ChangeState(St_Spin);
         if (mSpeed.y < FX32_CONST(20))
@@ -17240,7 +17251,7 @@ s32 daPly_c::St_Balloon_Main() {
         mStateTimer = 8;
     }
 
-    if (mClsnFlags & 2) {
+    if (mClsnFlags & PLAYER_CLSN_WALL) {
         s16 ang = cstd::atan2(mWallNormal.x, mWallNormal.z);
         s16 diff = AngleDiff(ang, mPrevAngle.y);
         if (diff > 0x4000) {
@@ -17324,7 +17335,7 @@ void daPly_c::EndBalloon() {
         return;
     mIsBalloon = 0;
     mOpacity = 0x1f;
-    EndPowerupMusic(0x30);
+    EndPowerupMusic(NCS_BGM_BALLOON);
     Vector3 v;
     v.x = mPos.x;
     v.y = mPos.y;
@@ -17345,7 +17356,7 @@ void daPly_c::InitBalloonMario() {
     mBalloonTimer = 600;
     this->ChangeState(St_Balloon);
     StartPowerupMusic(NCS_BGM_BALLOON);
-    StartEvent(2);
+    StartEvent(PLAYER_EVENT_BALLOON);
 
     v.x = mPos.x;
     v.y = mPos.y;
@@ -17471,7 +17482,7 @@ int daPly_c::St_Cannon_Main() {
     case CANNON_STEP_ENTER:
         break;
     case CANNON_STEP_AIM: {
-        if ((gControllerInputs[gActivePlayerSlot].pressed & 3) == 0)
+        if ((gControllerInputs[gActivePlayerSlot].pressed & (PLAYER_INPUT_ATTACK | PLAYER_INPUT_JUMP)) == 0)
             break;
 
         dCamera_c *p = gCamera;
@@ -17496,7 +17507,7 @@ int daPly_c::St_Cannon_Main() {
         break;
     }
     case CANNON_STEP_SHOT:
-        if ((mClsnFlags & 6) != 0) {
+        if ((mClsnFlags & (PLAYER_CLSN_WALL | PLAYER_CLSN_CEILING)) != 0) {
             StartWallBonk((short)(mAngle.y + 0x8000));
             return 1;
         }
@@ -17604,7 +17615,7 @@ int daPly_c::TryEnterCannonState() {
 }
 
 int daPly_c::St_Owl_Cleanup() {
-    EndStateMusic(0x2f);
+    EndStateMusic(NCS_BGM_OWLFLY);
     mHeldObj = 0;
     return 1;
 }
@@ -17618,7 +17629,7 @@ int daPly_c::St_Owl_Main() {
     mPeakY = mPos.y;
     st = mStateStep;
     if (st != 2 && st != 3) {
-        if (mHeldObj == 0 || (gControllerInputs[gActivePlayerSlot].held & 2) == 0 || (mClsnFlags & 2)) {
+        if (mHeldObj == 0 || (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) == 0 || (mClsnFlags & PLAYER_CLSN_WALL)) {
             this->ChangeState(St_Fall);
             return 1;
         }
@@ -17681,7 +17692,7 @@ int daPly_c::St_Owl_Main() {
         break;
 
     case 3:
-        if ((gCamera->mFlags & 0x8000) == 0) {
+        if ((gCamera->mFlags & CAMERA_FLAG_TALK_RESTORE) == 0) {
             mStateStep = 4;
             mStateTimer = 60;
             ClearNoControl();
@@ -17729,7 +17740,7 @@ int daPly_c::GrabOwl(dActor_c *obj, Vector3 *pos) {
     extern u16 gControllerInputsHeld[];
     if (this->mIsMega != 0 || this->mIsBalloon != 0)
         return 0;
-    if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0)
+    if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) == 0)
         return 0;
     if (this->mHeldObj != 0)
         return 0;
@@ -17887,7 +17898,7 @@ int daPly_c::St_Fly_Main() {
     extern u16 gControllerInputsHeld;
     mPeakY = mPos.y;
 
-    if ((gControllerInputs[gActivePlayerSlot].pressed & 0x400) != 0) {
+    if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_CROUCH) != 0) {
         if (HasSwallowableMouthObj() != 0) {
             this->ChangeState(St_Swallow);
         } else {
@@ -17912,7 +17923,7 @@ int daPly_c::St_Fly_Main() {
         if (mSpeed.y > FX32_CONST(32)) {
             mVertAccel = -FX32_CONST(3.25);
             if (mSpeed.y >= 0) {
-                if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0) {
+                if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) == 0) {
                     mVertAccel = -FX32_CONST(8);
                 }
             } else {
@@ -17958,10 +17969,10 @@ int daPly_c::St_Fly_Main() {
             }
             {
                 Matrix4x3 *bone =
-                    &mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)]
+                    &mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                          ->data.transforms[14];
                 dExtAnmModel_c *m2 =
-                    mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)];
+                    mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                 MTX_MultVec43(&bone->t, &m2->mat4x3, &jointPos);
                 Vec3_MulScalarInPlace(&jointPos, 0x8000);
                 mParticle2 = Particle::System::New(mParticle2, 0xd0, jointPos.x, jointPos.y,
@@ -17969,10 +17980,10 @@ int daPly_c::St_Fly_Main() {
             }
             {
                 Matrix4x3 *bone =
-                    &mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)]
+                    &mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                          ->data.transforms[11];
                 dExtAnmModel_c *m2 =
-                    mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)];
+                    mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                 MTX_MultVec43(&bone->t, &m2->mat4x3, &jointPos);
                 Vec3_MulScalarInPlace(&jointPos, 0x8000);
                 mParticle3 = Particle::System::New(mParticle3, 0xd0, jointPos.x, jointPos.y,
@@ -18026,7 +18037,7 @@ void daPly_c::EndWings() {
         if (IsCastleFallCutsceneRunning())
             return;
     }
-    EndPowerupMusic(0x33);
+    EndPowerupMusic(NCS_BGM_MUTEKI);
 }
 
 void daPly_c::InitWingFeathers(bool b_) {
@@ -18045,7 +18056,7 @@ void daPly_c::InitWingFeathers(bool b_) {
             StartPowerupMusic(NCS_BGM_VSMUTEKI);
     }
     if (b == 0) return;
-    StartEvent(1);
+    StartEvent(PLAYER_EVENT_WING_CAP);
 }
 
 int daPly_c::IsFlying() {
@@ -18071,11 +18082,11 @@ int daPly_c::St_Land_Main() {
     SpawnLandingRunDust();
     u16 stateFlags = mStateFlags;
 
-    if ((u16)(stateFlags & 0x40) == 0) {
-        if ((gControllerInputs[gActivePlayerSlot].pressed & 2) || (u16)(stateFlags & 0x100) != 0) {
-            mStateFlags &= ~0x100;
+    if ((u16)(stateFlags & PLAYER_SF_TALK_PENDING) == 0) {
+        if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) || (u16)(stateFlags & PLAYER_SF_JUMP_BUFFERED) != 0) {
+            mStateFlags &= ~PLAYER_SF_JUMP_BUFFERED;
             if (WasState(&St_LongJump) != 0 &&
-                (gControllerInputs[gActivePlayerSlot].held & 0x400) && mHorzSpeed >= 0) {
+                (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) && mHorzSpeed >= 0) {
                 this->ChangeState(St_LongJump);
                 return 1;
             }
@@ -18091,11 +18102,11 @@ int daPly_c::St_Land_Main() {
         if (TryResumeMouthful() != 0) {
             return 1;
         }
-        if (gControllerInputs[gActivePlayerSlot].pressed & 1) {
+        if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_ATTACK) {
             return BeginAttack();
         }
     } else {
-        mStateFlags &= ~0x100;
+        mStateFlags &= ~PLAYER_SF_JUMP_BUFFERED;
     }
 
     ApproachLinear(mHorzSpeed, ScaleByStickMag(ScaleByCharFactor(FX32_CONST(32)), 0), 0x4000);
@@ -18234,7 +18245,7 @@ int daPly_c::St_SlopeJump_Main() {
     if (mIsAirborne == 0) {
         this->ChangeState(St_Walk);
     }
-    if (gControllerInputs[gActivePlayerSlot].pressed & 1) {
+    if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_ATTACK) {
         mPrevAngle.y = mAngle.y;
         if (mIsMega == 0) {
             if (param1 == PLAYER_CHAR_YOSHI) {
@@ -18285,7 +18296,7 @@ int daPly_c::St_CrazedCrate_Cleanup() {
 int daPly_c::St_CrazedCrate_Main() {
     UpdateAirMovement(0x1000, 0x1800);
 
-    if (mClsnFlags & 2) {
+    if (mClsnFlags & PLAYER_CLSN_WALL) {
         int atan = cstd::atan2(mWallNormal.x, this->mWallNormal.z);
         int diff = AngleDiff(atan, this->mAngle.y);
         if (diff >= 0x6000) {
@@ -18387,7 +18398,7 @@ int daPly_c::St_Spin_Main() {
         mAngle.y = mPrevAngle.y;
         this->ChangeState(St_Land);
     }
-    if (gControllerInputs[gActivePlayerSlot].held & 2) {
+    if (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) {
         mTerminalVelocity = -FX32_CONST(9);
         mAngle.y += 0x2000;
     } else {
@@ -18519,7 +18530,7 @@ int daPly_c::St_SideFlip_Main() {
         }
 
         if (IsState(St_SideFlip)) {
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             u32 w = anim.currFrame;
             if ((u16)(w >> 12) == 0x10) {
                 Sound::PlayBank0(NCS_SE_PT_ROLL_SWING, mCamSpacePos);
@@ -18568,7 +18579,7 @@ int daPly_c::St_WallJump_Main() {
     if (mIsAirborne == 0) {
         this->ChangeState(St_Land);
     } else {
-        if (gControllerInputs[gActivePlayerSlot].pressed & 0x400) {
+        if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_CROUCH) {
             if (this->IsState(St_BackFlip)) {
                 mPrevAngle.y = mAngle.y;
             }
@@ -18725,14 +18736,14 @@ int daPly_c::St_Fall_Init() {
  * speed.y passes 0x11000 or the button is released. */
 void daPly_c::UpdateYoshiFlutter() {
     extern unsigned char gControllerInputsHeld[];
-    if ((mClsnFlags) & 0xc) {
+    if ((mClsnFlags) & (PLAYER_CLSN_CEILING | PLAYER_CLSN_HEAD_BONK)) {
         ChangeState(St_Fall);
         return;
     }
 
     if ((mStateStep) != 0) {
-        if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
-            if ((mClsnFlags) & 4) {
+        if ((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_JUMP) {
+            if ((mClsnFlags) & PLAYER_CLSN_CEILING) {
                 mSpeed.y = -FX32_CONST(32);
             }
             mLoopingSoundHandle =
@@ -18758,7 +18769,7 @@ void daPly_c::UpdateYoshiFlutter() {
     mVertAccel = ScaleGravityByCharFactor(-0x4000);
     if ((mSpeed.y) >= 0) {
         mVertAccel = -FX32_CONST(8);
-        if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
+        if ((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_JUMP) {
             mVertAccel = ScaleGravityByCharFactor(-0x3000);
         }
         return;
@@ -18768,12 +18779,12 @@ void daPly_c::UpdateYoshiFlutter() {
         return;
     }
 
-    if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
+    if ((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_JUMP) {
         if ((mStateWork) == 1) {
             mStateStep = 1;
             mVertAccel = 0;
             SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+            dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim.speed = FX32_CONST(4);
         }
     }
@@ -18788,17 +18799,17 @@ void Player_UpdateLuigiScuttle(daPly_c *player) {
     player->mTerminalVelocity = -FX32_CONST(75);
     if ((player->mSpeed.y) >= 0) {
         player->mVertAccel = -FX32_CONST(8);
-        if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
+        if ((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_JUMP) {
             player->mVertAccel = -FX32_CONST(3.25);
         }
     }
     if ((player->mSpeed.y) >= 0) {
         return;
     }
-    if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
+    if ((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_JUMP) {
         player->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         dExtFrameCtrl_c &anim =
-            *player->mModels.mBodyModels[player->GetBodyModelID(player->param1 & 0xff, 0)];
+            *player->mModels.mBodyModels[player->GetBodyModelID(player->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         anim.speed = FX32_CONST(4);
         player->mLoopingSoundHandle = PlayCharVoiceLong(player->mLoopingSoundHandle, player->mCharacter,
                                                     0x18, &player->mCamSpacePos, 0);
@@ -18823,14 +18834,14 @@ void Player_UpdateJumpGravity(daPly_c *player) {
     player->mTerminalVelocity = -FX32_CONST(75);
     if (player->mSpeed.y >= 0) {
         player->mVertAccel = -FX32_CONST(8);
-        if (gControllerInputs[gActivePlayerSlot].held & 2)
+        if (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP)
             player->mVertAccel = -FX32_CONST(3.25);
     }
     if (player->mSpeed.y >= 0)
         return;
     if (player->mJumpComboStage == JUMP_COMBO_DOUBLE)
         player->SetAnim(PLAYER_ANIM_2JMP2, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0)
+    if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_JUMP) == 0)
         return;
     if (player->mHasWings == 0)
         return;
@@ -18847,7 +18858,7 @@ int daPly_c::St_Jump_Main() {
 
     if (mIsAirborne == 0) {
         if (mStateTimer != 0) {
-            mStateFlags |= 0x100;
+            mStateFlags |= PLAYER_SF_JUMP_BUFFERED;
         }
         this->ChangeState(St_Land);
     } else {
@@ -18855,7 +18866,7 @@ int daPly_c::St_Jump_Main() {
             if (gControllerInputs[gActivePlayerSlot].cnt != 0) {
                 gControllerInputs[gActivePlayerSlot].cnt = 5;
             }
-            if (gControllerInputs[gActivePlayerSlot].pressed & 2) {
+            if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
                 mStateTimer = 5;
             }
         }
@@ -18871,7 +18882,7 @@ int daPly_c::St_Jump_Main() {
             }
 
             {
-                dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+                dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                 u32 w = anim.currFrame;
                 u16 t = (u16)(w >> 12);
                 if (t == 4 || t == 0x18 || t == 0x2c) {
@@ -18970,7 +18981,7 @@ int daPly_c::St_Jump_Init() {
     }
 
     if (IsWallAhead(0x64, 0x32) != 0) {
-        mStateFlags |= 0x200;
+        mStateFlags |= PLAYER_SF_NO_WALL_SLIDE;
         mHorzSpeed = 0;
     }
     return 1;
@@ -19023,7 +19034,7 @@ int daPly_c::CheckAirCancels() {
     if (buttons & 1) {
         held = mHeldObj;
         if (IsHoldingObject(this)) {
-            if (!IsFlagSet(held, 0x200)) {
+            if (!IsFlagSet(held, ACTOR_FLAG_NOT_THROWABLE)) {
                 ChangeState(St_Throw);
             }
             return 1;
@@ -19069,7 +19080,7 @@ void daPly_c::UpdateAirMovement(int accel, int decel) {
         accel <<= 1;
 
     if (gControllerInputs[gActivePlayerSlot].mag != 0) {
-        if (mClsnFlags & 2) {
+        if (mClsnFlags & PLAYER_CLSN_WALL) {
             int t = cstd::atan2(mWallNormal.x, mWallNormal.z);
             if (AngleDiff((s16)(t + 0x8000), mPrevAngle.y) < 0x2000) {
                 if (mHorzSpeed >= FX32_CONST(3))
@@ -19330,7 +19341,7 @@ int daPly_c::ChangeState(daPly_c::State &state) {
     }
 
     if (mState == &St_NoControl
-        && (unsigned short)(mStateFlags & 0x400) == 0
+        && (unsigned short)(mStateFlags & PLAYER_SF_RELEASE_NO_CONTROL) == 0
         && mIsNoControl != 0
         && newState != &St_Walk
         && newState != &St_Swim
@@ -19372,7 +19383,7 @@ int daPly_c::ChangeState(daPly_c::State &state) {
     mDetectWater = 0;
     mAttackClashed = 0;
 
-    mStateFlags &= ~0x200;
+    mStateFlags &= ~PLAYER_SF_NO_WALL_SLIDE;
 
     {
         int v1 = 0x4000;
@@ -19780,7 +19791,7 @@ int daPly_c::UpdateGrabbedPose() {
     if (IsPlayerActor(p)) {
         if (!IsHoldingObject(p))
             return 0;
-        if (!IsFlagSet(this, 0x4000))
+        if (!IsFlagSet(this, ACTOR_FLAG_CARRIED))
             return 0;
         if ((unsigned int)(((int)p->mCharFileBase >> 2) - 0x6c) <= 1) {
             tgt.x = -FX32_CONST(3);
@@ -19825,11 +19836,11 @@ int daPly_c::UpdateGrabbedPose() {
     mPos.y = v.y << 3;
     mPos.z = v.z << 3;
     mPrevAngle.y = mGrabbedByActor->mAngle.y;
-    n = GetBodyModelID(param1 & 0xff, 0);
+    n = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     m = (char *)mModels.mBodyModels[n];
     ((dExtSimpleModel_c *)m)->mat4x3 = gScratchMtx;
     mModels.mAnmModel2.mat4x3 = gScratchMtx;
-    n = GetHeadModelID(param1 & 0xff, 0);
+    n = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (n != 9 && n != 8) {
         m = (char *)mModels.mHeadModels[n];
         if (m != 0) {
@@ -19886,7 +19897,7 @@ void daPly_c::UpdatePlayerMatrices() {
         Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);
 
         if (mIsBalloon == 0) {
-            int bodyID = GetBodyModelID(param1 & 0xff, 0);
+            int bodyID = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
             mModels.mBodyModels[bodyID]->mat4x3 = gScratchMtx;
             mModels.mAnmModel2.mat4x3 = gScratchMtx;
         } else {
@@ -19894,7 +19905,7 @@ void daPly_c::UpdatePlayerMatrices() {
         }
 
         {
-            int r0 = GetHeadModelID(param1 & 0xff, 0);
+            int r0 = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
             if (r0 != 9 && r0 != 8) {
                 dExtSimpleModel_c *q = mModels.mHeadModels[r0];
                 if (q != 0) {
@@ -19942,30 +19953,30 @@ void daPly_c::UpdateBoneMatrices() {
     dExtAnm2Model_c *comp;
     int idx;
 
-    mid = GetBodyModelID(param1 & 0xff, 0);
+    mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     comp = mModels.mBodyModels[mid];
     comp->UpdateBonesOnly();
 
     UpdateBoneRotations();
 
-    mid = GetBodyModelID(param1 & 0xff, 0);
+    mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     comp = mModels.mBodyModels[mid];
     comp->data.UpdateVertsUsingBones();
 
-    idx = GetHeadModelID(param1 & 0xff, 0);
+    idx = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
 
     if (idx == 3) {
-        comp = mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
+        comp = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         mModels.mHeadModels[idx]->Virtual10(comp->data.transforms[15]);
     }
 
     {
         if (IsHoldingObject(this)) {
-            mid = GetBodyModelID(param1 & 0xff, 0);
+            mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
             comp = mModels.mBodyModels[mid];
             gScratchMtx = comp->mat4x3;
 
-            mid = GetBodyModelID(param1 & 0xff, 0);
+            mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
             comp = mModels.mBodyModels[mid];
             MTX_Concat43(&comp->data.transforms[14], &gScratchMtx, &gScratchMtx);
 
@@ -19974,11 +19985,11 @@ void daPly_c::UpdateBoneMatrices() {
         }
     }
 
-    mid = GetBodyModelID(param1 & 0xff, 0);
+    mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     comp = mModels.mBodyModels[mid];
     gScratchMtx = comp->mat4x3;
 
-    mid = GetBodyModelID(param1 & 0xff, 0);
+    mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     comp = mModels.mBodyModels[mid];
     MTX_Concat43(&comp->data.transforms[15], &gScratchMtx, &gScratchMtx);
 
@@ -19993,7 +20004,7 @@ dExtAnm2Model_c *daPly_c::GetBodyModel() {
 /* Sets the hands' model flag while carrying outside the carry anims. */
 int daPly_c::UpdateCarryHandPose() {
     int id;
-    id = GetBodyModelID(param1 & 0xff, 0);
+    id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     mModels.mBodyModels[id]->ReleaseBoneToMainAnim(8);
     if (!IsHoldingObject(this))
         return 0;
@@ -20003,7 +20014,7 @@ int daPly_c::UpdateCarryHandPose() {
         IsAnim(PLAYER_ANIM_MONKEY_START) || IsAnim(PLAYER_ANIM_MONKEY_WAIT_R) || IsAnim(PLAYER_ANIM_P_KOOPA_HOLD) || IsAnim(PLAYER_ANIM_P_KOOPA_H_WAIT) || IsAnim(PLAYER_ANIM_SWIM_CARRY) ||
         IsAnim(PLAYER_ANIM_PADDLE_CARRY))
         return 0;
-    id = GetBodyModelID(param1 & 0xff, 0);
+    id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     mModels.mBodyModels[id]->PoseBoneFromOtherAnim(8);
     return 1;
 }
@@ -20204,9 +20215,9 @@ int daPly_c::Behavior() {
             (this->*(st->mMain))();
     }
 
-    if ((u16)(mStateFlags & 0x80) != 0) {
+    if ((u16)(mStateFlags & PLAYER_SF_ANIM_CHANGED) != 0) {
         this->ChangeState(St_Respawn);
-        mStateFlags &= ~0x80;
+        mStateFlags &= ~PLAYER_SF_ANIM_CHANGED;
     }
 
     if (mIsNoControl != 0)
@@ -20233,7 +20244,7 @@ int daPly_c::Behavior() {
         SpawnWaterSurfaceEffect(mHorzSpeed);
 
     mPreClsnAngleY = mAngle.y;
-    mStateFlags &= ~0x440;
+    mStateFlags &= ~(PLAYER_SF_RELEASE_NO_CONTROL | PLAYER_SF_TALK_PENDING);
 
     if (mHasWings != 0)
         mModels.mAnmModel2.Advance();
@@ -20710,7 +20721,7 @@ void daPly_c::UpdateBoneRotations() {
     int id;
     Vector3 d;
 
-    id = GetBodyModelID(param1 & 0xff, 0);
+    id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     {
         ModelComponents *p = &mModels.mBodyModels[id]->data;
         md = p->bones;
