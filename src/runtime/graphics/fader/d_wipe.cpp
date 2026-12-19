@@ -32,6 +32,14 @@
 #include "nitro/gx/gx.h"
 #include "nitro/mi/memory.h"
 
+
+#define WIPE_SCREEN_WIDTH      256
+#define WIPE_HALF_WIDTH        0x80 /* window 0 covers the left half, window 1 the right */
+#define WIPE_BLEND_ALL_PLANES  0x3f /* BG0-3, OBJ and the backdrop */
+#define WIPE_FADE_BRIGHTNESS   0x10 /* the brightness the screen fades by: up for the star, down for the circle */
+/* a scanline's four window edges with both windows meeting at the centre: win0 ends at 0x7f, win1 starts at 0x80 */
+#define WIPE_WINDOWS_AT_CENTRE 0x80807F7F
+
 /* wipeInterp runs from 0 to WIPE_INTERP_END (FX32_CONST(512)) over a wipe. */
 #define WIPE_INTERP_END   0x200000
 #define WIPE_SCREEN_LINES 192 /* one window entry per scanline */
@@ -119,21 +127,21 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         }
 
         if (type == WIPE_TYPE_CIRCLE) {
-            DC_FlushRange(sCircleWipeOpenColor, 2);
-            GX_LoadBGPltt(sCircleWipeOpenColor, 0, 2);
-            GXS_LoadBGPltt(sCircleWipeOpenColor, 0, 2);
+            DC_FlushRange(sCircleWipeOpenColor, sizeof(u16));
+            GX_LoadBGPltt(sCircleWipeOpenColor, 0, sizeof(u16));
+            GXS_LoadBGPltt(sCircleWipeOpenColor, 0, sizeof(u16));
         } else {
-            DC_FlushRange(sStarWipeOpenColor, 2);
-            GX_LoadBGPltt(sStarWipeOpenColor, 0, 2);
-            GXS_LoadBGPltt(sStarWipeOpenColor, 0, 2);
+            DC_FlushRange(sStarWipeOpenColor, sizeof(u16));
+            GX_LoadBGPltt(sStarWipeOpenColor, 0, sizeof(u16));
+            GXS_LoadBGPltt(sStarWipeOpenColor, 0, sizeof(u16));
         }
 
         wipeInterp = 0;
 
-        G2_SetWnd0Position(0x7f, 0, 0x7f, 0xc0);
-        G2S_SetWnd0Position(0x7f, 0, 0x7f, 0xc0);
-        G2_SetWnd1Position(0x80, 0, 0x80, 0xc0);
-        G2S_SetWnd1Position(0x80, 0, 0x80, 0xc0);
+        G2_SetWnd0Position(WIPE_HALF_WIDTH - 1, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
+        G2S_SetWnd0Position(WIPE_HALF_WIDTH - 1, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
+        G2_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_HALF_WIDTH, WIPE_SCREEN_LINES);
+        G2S_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_HALF_WIDTH, WIPE_SCREEN_LINES);
 
         state = WIPE_STATE_OPENING;
         EnableWindows();
@@ -181,20 +189,20 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
         }
 
         if (type == WIPE_TYPE_CIRCLE) {
-            DC_FlushRange(sCircleWipeCloseColor, 2);
-            GX_LoadBGPltt(sCircleWipeCloseColor, 0, 2);
-            GXS_LoadBGPltt(sCircleWipeCloseColor, 0, 2);
+            DC_FlushRange(sCircleWipeCloseColor, sizeof(u16));
+            GX_LoadBGPltt(sCircleWipeCloseColor, 0, sizeof(u16));
+            GXS_LoadBGPltt(sCircleWipeCloseColor, 0, sizeof(u16));
         } else {
-            DC_FlushRange(sStarWipeCloseColor, 2);
-            GX_LoadBGPltt(sStarWipeCloseColor, 0, 2);
-            GXS_LoadBGPltt(sStarWipeCloseColor, 0, 2);
+            DC_FlushRange(sStarWipeCloseColor, sizeof(u16));
+            GX_LoadBGPltt(sStarWipeCloseColor, 0, sizeof(u16));
+            GXS_LoadBGPltt(sStarWipeCloseColor, 0, sizeof(u16));
         }
 
         wipeInterp = WIPE_INTERP_END;
-        G2_SetWnd0Position(0, 0, 0x7f, 0xc0);
-        G2S_SetWnd0Position(0, 0, 0x7f, 0xc0);
-        G2_SetWnd1Position(0x80, 0, 0xff, 0xc0);
-        G2S_SetWnd1Position(0x80, 0, 0xff, 0xc0);
+        G2_SetWnd0Position(0, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
+        G2S_SetWnd0Position(0, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
+        G2_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_SCREEN_WIDTH - 1, WIPE_SCREEN_LINES);
+        G2S_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_SCREEN_WIDTH - 1, WIPE_SCREEN_LINES);
 
         state = WIPE_STATE_CLOSING;
         EnableWindows();
@@ -296,9 +304,9 @@ void dWipe_c::AdvanceFade()
             int b;
             wipeInterp = 0;
             needsCleanup = 0;
-            b = (type == WIPE_TYPE_STAR) ? 0x10 : -0x10;
-            G2_SetBlendBrightness(0x3f, b);
-            G2S_SetBlendBrightness(0x3f, b);
+            b = (type == WIPE_TYPE_STAR) ? WIPE_FADE_BRIGHTNESS : -WIPE_FADE_BRIGHTNESS;
+            G2_SetBlendBrightness(WIPE_BLEND_ALL_PLANES, b);
+            G2S_SetBlendBrightness(WIPE_BLEND_ALL_PLANES, b);
             DisableWindows();
             state = WIPE_STATE_CLOSED;
         }
@@ -314,8 +322,8 @@ void dWipe_c::AdvanceFade()
    line-0 windows from it. */
 void Wipe_LatchTable(void) {
     gWipeIrqTableIndex = gWipeFillTableIndex;
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_WIN0H_ADDR, 4);
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_DB_WIN0H_ADDR, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_WIN0H_ADDR, sizeof(u32));
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_DB_WIN0H_ADDR, sizeof(u32));
     gWipeLineReady = 1;
 }
 
@@ -336,11 +344,11 @@ void Wipe_HBlankHandler(void) {
         return;
     }
 
-    if ((REG_DISPSTAT & 2) == 0)
+    if ((REG_DISPSTAT & DISPSTAT_HBLANK) == 0)
         return;
 
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_WIN0H_ADDR, 4);
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_DB_WIN0H_ADDR, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_WIN0H_ADDR, sizeof(u32));
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_DB_WIN0H_ADDR, sizeof(u32));
 
     gWipeLineReady = 0;
 }
@@ -377,13 +385,13 @@ void dWipe_c::BuildStarTable() {
 
     idx = gWipeIrqTableIndex == 0;
     buf = (struct WindowEdges *)&gWipeScanlineTables[idx];
-    fill = 0x80807F7F;
+    fill = WIPE_WINDOWS_AT_CENTRE;
     i = 0;
-    MI_CpuFill32(buf, fill, 0x300);
+    MI_CpuFill32(buf, fill, sizeof(gWipeScanlineTables[0]));
 
     dur = wipeInterp;
     if (dur > 0) {
-        pos = (int)(-0x6000000000LL / dur) + 0x100000;
+        pos = (int)(-0x6000000000LL / dur) + FX32_CONST(256);
         d64 = dur;
         step = (int)(0x100000000LL / d64);
         while (pos < 0) {
@@ -394,68 +402,68 @@ void dWipe_c::BuildStarTable() {
         }
 
         v = (int)(d64 * ((s64)pos * 0x532DLL) / 0x10000000000LL);
-        while (pos < 0xB0E00) {
+        while (pos < FX32_CONST(176.875)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
-            a = (0x8000 - v) / 256;
+            a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
-            if (a > 0x7F) a = 0x7F;
+            if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
             buf[i].win1Left = a;
-            buf[i].win0Right = 256 - buf[i].win1Left;
+            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
             pos += step;
             i++;
         }
 
         v = (int)((s64)wipeInterp * 0x0F37292CLL / 0x100000000LL);
-        while (pos < 0x11E200) {
+        while (pos < FX32_CONST(286.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v -= 0x160;
-            a = (0x8000 - v) / 256;
+            a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
-            if (a > 0x7F) a = 0x7F;
+            if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
             buf[i].win1Left = a;
-            buf[i].win0Right = 256 - buf[i].win1Left;
+            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
             pos += step;
             i++;
         }
 
-        while (pos < 0x161D00) {
+        while (pos < FX32_CONST(353.8125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
-            a = (0x8000 - v) / 256;
+            a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
-            if (a > 0x7F) a = 0x7F;
+            if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
             buf[i].win1Left = a;
-            buf[i].win0Right = 256 - buf[i].win1Left;
+            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
             pos += step;
             i++;
         }
 
         w = 0;
-        while (pos < 0x1CF200) {
+        while (pos < FX32_CONST(463.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
             w += 0x160;
-            a = (0x8000 - v) / 256;
-            b = (0x8000 - w) / 256;
+            a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
+            b = ((WIPE_HALF_WIDTH << 8) - w) / 256;
             if (a < 0) a = 0;
-            if (a > 0x7F) a = 0x7F;
+            if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
             if (b < a) b = a;
-            if (b > 0x7F) b = 0x7F;
+            if (b > WIPE_HALF_WIDTH - 1) b = WIPE_HALF_WIDTH - 1;
             buf[i].win1Left = a;
             buf[i].win1Right = b;
-            buf[i].win0Left = 256 - buf[i].win1Right;
-            buf[i].win0Right = 256 - buf[i].win1Left;
+            buf[i].win0Left = WIPE_SCREEN_WIDTH - buf[i].win1Right;
+            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
             pos += step;
             i++;
         }
     }
 
-    DC_FlushRange(gWipeScanlineTables, 0x600);
+    DC_FlushRange(gWipeScanlineTables, sizeof(gWipeScanlineTables));
     gWipeFillTableIndex = idx;
 }
 
@@ -475,37 +483,37 @@ void dWipe_c::BuildCircleTable() {
     volatile int fill;
 
     idx = gWipeIrqTableIndex == 0;
-    fill = 0x80807f7f;
+    fill = WIPE_WINDOWS_AT_CENTRE;
     buf = (struct WindowEdges *)&gWipeScanlineTables[idx];
 
-    MI_CpuFill32(buf, fill, 0x300);
+    MI_CpuFill32(buf, fill, sizeof(gWipeScanlineTables[0]));
 
     radius = wipeInterp >> 0xc;
-    start = 96 - radius;
+    start = WIPE_SCREEN_LINES / 2 - radius;
     diameter = radius << 1;
-    for (i = 0; i < 96; i++) {
+    for (i = 0; i < WIPE_SCREEN_LINES / 2; i++) {
         if (start <= i) {
-            int a = i - 96 + radius;
+            int a = i - WIPE_SCREEN_LINES / 2 + radius;
             int s = cstd::sqrt((a * (diameter - a)));
-            int lo = 0x80 - s;
-            int hi = s + 0x80;
+            int lo = WIPE_HALF_WIDTH - s;
+            int hi = s + WIPE_HALF_WIDTH;
             if (lo < 0)
                 lo = 0;
-            if (hi > 0xff)
+            if (hi > WIPE_SCREEN_WIDTH - 1)
                 hi = 0;
             buf[i].win1Left = (u8)lo;
             buf[i].win0Right = (u8)hi;
         }
     }
 
-    src = 0x5f;
-    for (j = 0; j < 96; j++) {
-        buf[j + 96].win0Right = buf[src].win0Right;
-        buf[j + 96].win1Left = buf[src].win1Left;
+    src = WIPE_SCREEN_LINES / 2 - 1;
+    for (j = 0; j < WIPE_SCREEN_LINES / 2; j++) {
+        buf[j + WIPE_SCREEN_LINES / 2].win0Right = buf[src].win0Right;
+        buf[j + WIPE_SCREEN_LINES / 2].win1Left = buf[src].win1Left;
         src--;
     }
 
-    DC_FlushRange(gWipeScanlineTables, 0x600);
+    DC_FlushRange(gWipeScanlineTables, sizeof(gWipeScanlineTables));
     gWipeFillTableIndex = idx;
 }
 

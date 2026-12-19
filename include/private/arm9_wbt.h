@@ -94,4 +94,12 @@ typedef char WBTBlockInfoList_size_must_be_0x34[sizeof(WBTBlockInfoList) == 0x34
 typedef char WBTPeerRecord_size_must_be_0x68[sizeof(WBTPeerRecord) == 0x68 ? 1 : -1];
 typedef char WBTWork_peer_must_be_at_0x1d4[(int)&((WBTWork *)0)->peer == 0x1d4 ? 1 : -1];
 
+/* WBT's fixed sizes and bitmaps, shared by the API and the context code */
+#define WBT_MAX_PEERS           16     /* one record per aid; aid 0 is the parent */
+#define WBT_TARGET_BMP_PEERS    0xfffe /* every aid but 0, the parent */
+#define WBT_TARGET_BMP_ALL      0xffff /* every aid */
+#define WBT_BITMAP_BIT_MASK     0x1f   /* the bit of a 32-bit bitmap word; the index >> 5 picks the word */
+#define WBT_PACKET_OVERHEAD     0xe    /* what an MP packet carries besides block payload: the packet size less this is the payload size */
+#define WBT_COMMAND_SIZE        0x9c   /* sizeof(WBTCommand), the queued command copied by value */
+
 #endif

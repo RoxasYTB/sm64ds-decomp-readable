@@ -21,6 +21,9 @@
 #include "dScene_c.h"
 #include "nitro/hw/mmap_global.h"
 
+#define CRASH_COLS 32 /* the crash screen is a 32-column text grid */
+#define CRASH_POS(row, col) ((row) * CRASH_COLS + (col))
+
 #define CRASH_PRINT_BUFFER_SIZE 0x100
 #define CRASH_NUM_LOOP_PROCS    6      /* fManager_c::m_nowLoopProc 1..5 */
 #define CRASH_NO_ACTOR          0xffff /* no process running, no spawn */
@@ -114,13 +117,13 @@ void nds_printt(unsigned short *dest, const char *str, int value) {
         len--;
         c = str[len];
         p--;
-        if (c >= 0x30 && c <= 0x39) {
-            out = value % (c - 0x2f);
-            value = value / (c - 0x2f);
-            out += 0x30;
-        } else if (c >= 0x61 && c <= 0x7a) {
+        if (c >= '0' && c <= '9') {
+            out = value % (c - ('0' - 1));
+            value = value / (c - ('0' - 1));
+            out += '0';
+        } else if (c >= 'a' && c <= 'z') {
             out = c;
-        } else if (c >= 0x41 && c <= 0x5a) {
+        } else if (c >= 'A' && c <= 'Z') {
             out = c;
         } else {
             out = (int)(c);
@@ -131,7 +134,7 @@ void nds_printt(unsigned short *dest, const char *str, int value) {
         return;
     {
         unsigned short *q = dest + len;
-        int space = 0x20;
+        int space = ' ';
         do {
             q--;
             len--;
@@ -146,36 +149,36 @@ void ShowCrashScreen(void) {
     int rr;
     int cc;
 
-    nds_printt(scr + 0x2f4, sCrashTimeTemplate, (u32)Tick_GetMilliseconds());
+    nds_printt(scr + CRASH_POS(23, 20), sCrashTimeTemplate, (u32)Tick_GetMilliseconds());
     nds_print(scr, sCrashHeaderString);
-    nds_print(scr + 3, gBuildTimeString);
+    nds_print(scr + CRASH_POS(0, 3), gBuildTimeString);
     cc = gCurrentSublevel;
-    nds_printf(scr + 0x20, sCrashStageNoFormat, cc, GetStageDebugName());
-    nds_printf(scr + 0x40, sCrashPlayerIdFormat, gCurrentEntranceId);
-    nds_printf(scr + 0x60, sCrashLayerNoFormat, gCurrentStarId);
-    nds_printf(scr + 0x80, sCrashRoomNoFormat, gCurrentAreaId);
+    nds_printf(scr + CRASH_POS(1, 0), sCrashStageNoFormat, cc, GetStageDebugName());
+    nds_printf(scr + CRASH_POS(2, 0), sCrashPlayerIdFormat, gCurrentEntranceId);
+    nds_printf(scr + CRASH_POS(3, 0), sCrashLayerNoFormat, gCurrentStarId);
+    nds_printf(scr + CRASH_POS(4, 0), sCrashRoomNoFormat, gCurrentAreaId);
 
     rr = fManager_c::m_nowLoopProc;
     if (rr != 0 && rr < CRASH_NUM_LOOP_PROCS)
-        nds_printf(scr + 0xc0, sCrashLoopProcFormat, rr, ProcessList::GetLoopProcName(rr));
+        nds_printf(scr + CRASH_POS(6, 0), sCrashLoopProcFormat, rr, ProcessList::GetLoopProcName(rr));
 
     hp = (gExecutingProcessNode != 0) ? ((fLiNdBaPr_c *)gExecutingProcessNode)->owner->actorID : *&gCurrentSpawnID;
     if (hp != CRASH_NO_ACTOR) {
         int bb = gBaseCreationState;
-        nds_printf(scr + 0xe0, sCrashProfNameFormat, hp, bb, GetActorDebugName(hp));
+        nds_printf(scr + CRASH_POS(7, 0), sCrashProfNameFormat, hp, bb, GetActorDebugName(hp));
     }
 
     if (gLastUsedFileID != 0)
-        nds_printf(scr + 0x100, sCrashFileIdFormat, gLastUsedFileID);
+        nds_printf(scr + CRASH_POS(8, 0), sCrashFileIdFormat, gLastUsedFileID);
 
     {
         u32 dispb = REG_IF;
         u32 dispa = REG_IE;
-        nds_printf(scr + 0x140, sCrashIrqFormat, dispa, dispb);
+        nds_printf(scr + CRASH_POS(10, 0), sCrashIrqFormat, dispa, dispb);
     }
 
     if (gWfsStat != 0)
-        nds_printf(scr + 0x160, sCrashWfsStatFormat, gWfsStat);
+        nds_printf(scr + CRASH_POS(11, 0), sCrashWfsStatFormat, gWfsStat);
 
     {
         int *regs = gSavedRegisterValues;
@@ -187,36 +190,36 @@ void ShowCrashScreen(void) {
                 i = 0;
                 if (i < CRASH_NUM_REGISTERS)
                     do {
-                        nds_printf(scr + (i + 3) * 0x20 + 0x14, sCrashRegisterFormat, &buf.c[i * 3],
+                        nds_printf(scr + CRASH_POS(i + 3, 0) + 20, sCrashRegisterFormat, &buf.c[i * 3],
                                    regs[i]);
                         i++;
                     } while (i < CRASH_NUM_REGISTERS);
             }
             tail = gSavedRegisterValues + CRASH_SAVED_SPSR_INDEX;
-            nds_printf(scr + 0x294, sCrashSpsrFormat, tail[0]);
-            nds_printf(scr + 0x2b4, sCrashCp15Format, tail[1]);
+            nds_printf(scr + CRASH_POS(20, 20), sCrashSpsrFormat, tail[0]);
+            nds_printf(scr + CRASH_POS(21, 20), sCrashCp15Format, tail[1]);
         }
     }
 
     if (gCrashAssertFile != 0) {
-        nds_printf(scr + 0x1e0, sCrashNameValueFormat, gCrashAssertFile, gCrashAssertLine);
-        nds_print(scr + 0x200, gCrashAssertMessage);
+        nds_printf(scr + CRASH_POS(15, 0), sCrashNameValueFormat, gCrashAssertFile, gCrashAssertLine);
+        nds_print(scr + CRASH_POS(16, 0), gCrashAssertMessage);
     }
 
     if (Memory::rootHeapPtr->Intact()) {
         int mx = Memory::rootHeapPtr->MaxAllocationUnitSize();
-        nds_printf(scr + 0x280, sCrashRootHeapFormat, ((int)Memory::rootHeapPtr->heapSize - mx) / 1024,
+        nds_printf(scr + CRASH_POS(20, 0), sCrashRootHeapFormat, ((int)Memory::rootHeapPtr->heapSize - mx) / 1024,
                    mx / 1024);
     } else {
-        nds_print(scr + 0x280, sCrashRootHeapBrokenString);
+        nds_print(scr + CRASH_POS(20, 0), sCrashRootHeapBrokenString);
     }
 
     if (GAME_HEAP_PTR->Intact()) {
         int mx = GAME_HEAP_PTR->MaxAllocationUnitSize();
-        nds_printf(scr + 0x2a0, sCrashGameHeapFormat, ((int)GAME_HEAP_PTR->heapSize - mx) / 1024,
+        nds_printf(scr + CRASH_POS(21, 0), sCrashGameHeapFormat, ((int)GAME_HEAP_PTR->heapSize - mx) / 1024,
                    mx / 1024);
     } else {
-        nds_print(scr + 0x280, sCrashGameHeapBrokenString);
+        nds_print(scr + CRASH_POS(20, 0), sCrashGameHeapBrokenString);
     }
 
     gCrashScreenShown = 1;

@@ -338,7 +338,7 @@ int dPa_c::level_c::clipCallback_c::OnUpdate(
                 } else if (clipPos.z > 0) {
                     clipPos.z -= FX32_CONST(128);
                 } else {
-                    clipPos.x = clipPos.x < 0 ? 0x20000 : -0x20000;
+                    clipPos.x = clipPos.x < 0 ? FX32_CONST(32) : -FX32_CONST(32);
                 }
 
                 MTX_MultVec43(&clipPos, &gInvViewMtx, &adjustment);

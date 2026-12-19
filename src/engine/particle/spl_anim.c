@@ -29,7 +29,7 @@ void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     }
     {
         short end = anim->end;
-        ptcl->animScale = end + (lifeRate - 255) * (end - anim->mid) / (255 - out);
+        ptcl->animScale = end + (lifeRate - SPL_LIFE_RATE_MAX) * (end - anim->mid) / (SPL_LIFE_RATE_MAX - out);
     }
 }
 
@@ -52,16 +52,16 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     if (age < stop2) {
         u16 hiColor = header->color;
         u16 loColor = ramp->startColor;
-        int redHi = hiColor & 0x1f;
-        int redLo = loColor & 0x1f;
+        int redHi = hiColor & SPL_RGB555_CHANNEL_MASK;
+        int redLo = loColor & SPL_RGB555_CHANNEL_MASK;
         int greenHiRaw = hiColor >> 5;
-        int greenHi = greenHiRaw & 0x1f;
+        int greenHi = greenHiRaw & SPL_RGB555_CHANNEL_MASK;
         int greenLoRaw = loColor >> 5;
-        int greenLo = greenLoRaw & 0x1f;
+        int greenLo = greenLoRaw & SPL_RGB555_CHANNEL_MASK;
         int blueHiRaw = hiColor >> 10;
-        int blueHi = blueHiRaw & 0x1f;
+        int blueHi = blueHiRaw & SPL_RGB555_CHANNEL_MASK;
         int blueLoRaw = loColor >> 10;
-        int blueLo = blueLoRaw & 0x1f;
+        int blueLo = blueLoRaw & SPL_RGB555_CHANNEL_MASK;
         int lerp = ramp->flags.interpolate;
         int num = age - stop1;
         int denom = stop2 - stop1;
@@ -85,16 +85,16 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     if (age < stop3) {
         u16 loColor = header->color;
         u16 hiColor = ramp->endColor;
-        int redLo = loColor & 0x1f;
-        int redHi = hiColor & 0x1f;
+        int redLo = loColor & SPL_RGB555_CHANNEL_MASK;
+        int redHi = hiColor & SPL_RGB555_CHANNEL_MASK;
         int greenLoRaw = loColor >> 5;
-        int greenLo = greenLoRaw & 0x1f;
+        int greenLo = greenLoRaw & SPL_RGB555_CHANNEL_MASK;
         int greenHiRaw = hiColor >> 5;
-        int greenHi = greenHiRaw & 0x1f;
+        int greenHi = greenHiRaw & SPL_RGB555_CHANNEL_MASK;
         int blueLoRaw = loColor >> 10;
-        int blueLo = blueLoRaw & 0x1f;
+        int blueLo = blueLoRaw & SPL_RGB555_CHANNEL_MASK;
         int blueHiRaw = hiColor >> 10;
-        int blueHi = blueHiRaw & 0x1f;
+        int blueHi = blueHiRaw & SPL_RGB555_CHANNEL_MASK;
         int lerp = ramp->flags.interpolate;
         int num = age - stop2;
         int denom = stop3 - stop2;
@@ -162,17 +162,17 @@ void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
         int mid = anim->alpha.mid;
         int end = anim->alpha.end;
         int diff = end - mid;
-        int step = (lifeRate - 255) * diff / (255 - out);
+        int step = (lifeRate - SPL_LIFE_RATE_MAX) * diff / (SPL_LIFE_RATE_MAX - out);
         value = step + end;
     }
     u16 *visibility = &ptcl->visibility;
-    u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = s;
     int range = anim->randomRange;
     u16 old = *visibility;
     *visibility =
-        ((old & ~0x3e0) |
-         ((((u32)((value * (255 - ((range * (int)(s >> 0x18)) >> 8))) << 8) >> 0x10) & 0x1f) << 5));
+        ((old & ~SPL_RGB555_GREEN_MASK) |
+         ((((u32)((value * (SPL_LIFE_RATE_MAX - ((range * (int)(s >> 0x18)) >> 8))) << 8) >> 0x10) & SPL_RGB555_CHANNEL_MASK) << 5));
 }
 
 /* The texture animation callback: picks the frame whose span holds
@@ -189,13 +189,13 @@ void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
 }
 
 /* The child particles' scale callback: the scale runs from 1.0 at birth to
- * child->endScale at lifeRate 255. The name is pret's SPL coinage, not a ROM
+ * child->endScale at lifeRate SPL_LIFE_RATE_MAX. The name is pret's SPL coinage, not a ROM
  * or SDK symbol. */
 void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     int endScale;
     int delta;
     endScale = def->child->endScale;
-    delta = (endScale - FX32_CONST(1.0)) * (lifeRate - 255) / 255;
+    delta = (endScale - FX32_CONST(1.0)) * (lifeRate - SPL_LIFE_RATE_MAX) / SPL_LIFE_RATE_MAX;
     ptcl->animScale = endScale + delta;
 }
 
@@ -205,10 +205,10 @@ void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
  * above rather than spl_particle_views.h's bitfield spelling. */
 
 /* The child particles' alpha callback: the animated alpha fades from 31 at
- * birth to 0 at lifeRate 255. The name is pret's SPL coinage, not a ROM or
+ * birth to 0 at lifeRate SPL_LIFE_RATE_MAX. The name is pret's SPL coinage, not a ROM or
  * SDK symbol. */
 void SPLAnim_ChildAlpha(struct ParticleAlphaView *ptcl, void *def, int lifeRate) {
     u16 *visibility = &ptcl->visibility;
-    u16 alpha = ((255 - lifeRate) * 31) / 255;
-    *visibility = (*visibility & ~0x3e0) | ((alpha & 0x1f) << 5);
+    u16 alpha = ((SPL_LIFE_RATE_MAX - lifeRate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;
+    *visibility = (*visibility & ~SPL_RGB555_GREEN_MASK) | ((alpha & SPL_RGB555_CHANNEL_MASK) << 5);
 }

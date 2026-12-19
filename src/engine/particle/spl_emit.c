@@ -1,11 +1,14 @@
 /* libspl spl_emit.c: particle and child emission. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
+
+#define SPL_FACTOR_ONE 0xffff     /* 1.0 in the 16-bit loop-time and life-rate factors */
+
 /* World up for SPLEmitter_ComputeOrthogonalAxes. Y is one unit in 20.12. */
 VecFx16 sUpVector = {0, 0x1000, 0};
 
 static inline u32 RandVal(void) {
-    u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = s;
     return s;
 }
@@ -144,11 +147,11 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
         {
             u32 s;
             int b;
-            s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+            s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
             mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
-            s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+            s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
             mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
@@ -164,16 +167,16 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
         {
             u32 s;
             int b;
-            s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+            s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->scaleRandom;
             p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
-        p->animScale = 0x1000;
+        p->animScale = FX32_ONE;
         if (def->hasColorAnim && emitter->colorAnim->flags.randomStartColor) {
             u32 s;
             struct SPLColorAnim *anim;
-            s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+            s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             anim = emitter->colorAnim;
             arr[0] = anim->startColor;
@@ -185,11 +188,11 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
         }
         {
             u16 *q = (u16 *)&p->visibility;
-            *q = (u16)((*q & ~0x1f) | (sys->baseAlpha & 0x1f));
-            *q = (u16)((*q & ~0x3e0) | 0x3e0);
+            *q = (u16)((*q & ~SPL_RGB555_CHANNEL_MASK) | (sys->baseAlpha & SPL_RGB555_CHANNEL_MASK));
+            *q = (u16)((*q & ~SPL_RGB555_GREEN_MASK) | SPL_RGB555_GREEN_MASK);
         }
         if (def->randomInitAngle) {
-            u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+            u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             p->angle = (u16)s;
         } else {
@@ -204,7 +207,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             p->angularSpeed = 0;
         }
         {
-            u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+            u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             p->lifetime = (u16)(((sys->particleLifetime *
                                   (0xff - ((def->lifetimeRandom * (int)(s >> 0x18)) >> 8))) >>
@@ -217,7 +220,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             if (hasTexAnim != 0 && emitter->texAnim->param.randomizeInit) {
                 u32 s;
                 struct SPLTexAnim *anim;
-                s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+                s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
                 gSPLRandomState = s;
                 anim = emitter->texAnim;
                 p->texture = anim->textures[(s >> 0x14) % anim->param.frameCount];
@@ -227,8 +230,8 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
                 p->texture = def->texture;
             }
         }
-        p->loopTimeFactor = (u16)(0xffff / emitter->data->loopFrames);
-        p->lifeRateFactor = (u16)(0xffff / p->lifetime);
+        p->loopTimeFactor = (u16)(SPL_FACTOR_ONE / emitter->data->loopFrames);
+        p->lifeRateFactor = (u16)(SPL_FACTOR_ONE / p->lifetime);
         i += 1;
     } while (i < count);
 }
@@ -257,9 +260,9 @@ void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList
     eA = 0;
     eB = 0;
     eC = 0;
-    d1c = 0x1000;
-    rngA = 0x5eedf715u;
-    rngC = 0x1b0cb173u;
+    d1c = FX32_ONE;
+    rngA = SPL_RAND_MUL;
+    rngC = SPL_RAND_ADD;
 
     do {
         int ratio;
@@ -328,8 +331,8 @@ void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList
         p->lifetime = def->lifetime;
         p->age = eC;
         p->texture = def->texture;
-        p->loopTimeFactor = 0xffff / (int)((u32)self->lifetime >> 1);
-        p->lifeRateFactor = 0xffff / self->lifetime;
+        p->loopTimeFactor = SPL_FACTOR_ONE / (int)((u32)self->lifetime >> 1);
+        p->lifeRateFactor = SPL_FACTOR_ONE / self->lifetime;
 
         i += 1;
     } while (i < def->count);

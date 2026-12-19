@@ -26,6 +26,22 @@
 #include "types.h"
 #include "Decimal.h"
 
+
+/* fpclassify's classes, as __num2dec_internal tests them */
+#define MSL_FP_NAN       1
+#define MSL_FP_INFINITE  2
+#define MSL_FP_ZERO      3
+#define MSL_FP_NORMAL    4
+#define MSL_FP_SUBNORMAL 5
+#define MSL_DOUBLE_EXP_MASK_HI    0x7ff00000 /* the exponent, in the high word of a double */
+#define MSL_DOUBLE_MANT_MASK_HI   0x000fffff /* the top 20 mantissa bits, in the high word */
+#define MSL_DOUBLE_SIGN_BIT       0x80000000
+#define MSL_DOUBLE_IMPLICIT_BIT_HI 0x100000  /* the implicit leading 1, in the high word */
+#define MSL_DOUBLE_PRECISION      53         /* mantissa bits with the implicit 1 */
+#define MSL_WORD_BITS             32
+#define MSL_SIG_DIGITS_MAX        32         /* the most significant digits a Decimal holds */
+#define MSL_ROUND_HALF            5          /* a dropped digit of 5 is the tie in round-half-even */
+
 extern double frexp(double, int *);
 extern double ldexp(double, int);
 
@@ -80,9 +96,9 @@ int __must_round(const Decimal *d, int digits) {
     const u8 *p = d->sig.text + digits;
     u8 e = *p;
     const u8 *end;
-    if (e > 5)
+    if (e > MSL_ROUND_HALF)
         return 1;
-    if (e < 5)
+    if (e < MSL_ROUND_HALF)
         return -1;
     p = p + 1;
     end = d->sig.text + d->sig.length;
@@ -160,7 +176,7 @@ void __ull2dec(Decimal *result, unsigned long long v) {
 
 void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
     unsigned int accumulator = 0;
-    unsigned char mantissa[64];
+    unsigned char mantissa[2 * MSL_SIG_DIGITS_MAX];
     int i = x->sig.length + y->sig.length - 1;
     unsigned char *ip = mantissa + i + 1;
     unsigned char *ep = ip;
@@ -204,13 +220,13 @@ void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
         result->exp++;
     }
 
-    for (i = 0; i < 32 && ip < ep; i++, ip++) {
+    for (i = 0; i < MSL_SIG_DIGITS_MAX && ip < ep; i++, ip++) {
         result->sig.text[i] = *ip;
     }
     result->sig.length = i;
 
-    if (ip < ep && *ip >= 5) {
-        if (*ip == 5) {
+    if (ip < ep && *ip >= MSL_ROUND_HALF) {
+        if (*ip == MSL_ROUND_HALF) {
             unsigned char *jp = ip + 1;
             for (; jp < ep; jp++) {
                 if (*jp != 0) {
@@ -232,19 +248,19 @@ void __str2dec(Decimal *result, const char *digits, short exp) {
     result->exp = exp;
     result->sign = 0;
     i = 0;
-    while (i < 0x20 && digits[0] != 0) {
-        result->sig.text[i++] = (*digits++ - 0x30);
+    while (i < MSL_SIG_DIGITS_MAX && digits[0] != 0) {
+        result->sig.text[i++] = (*digits++ - '0');
     }
     result->sig.length = i;
     if (digits[0] == 0)
         return;
-    if (digits[0] < 5)
+    if (digits[0] < MSL_ROUND_HALF)
         return;
-    if (digits[0] <= 5) {
+    if (digits[0] <= MSL_ROUND_HALF) {
         c = digits[1];
         digits++;
         while (c != 0) {
-            if (c != 0x30)
+            if (c != '0')
                 goto docall;
             c = *++digits;
         }
@@ -330,7 +346,7 @@ void __two_exp(Decimal *out, int n) {
         __str2dec(out, "256", 2);
         return;
     default:
-        __two_exp(&half, (int)(n + ((n & 0x80000000u) >> 31)) >> 1);
+        __two_exp(&half, (int)(n + ((n & MSL_DOUBLE_SIGN_BIT) >> 31)) >> 1);
         __timesdec(out, &half, &half);
         if (n & 1) {
             copy = *out;
@@ -352,7 +368,7 @@ void __num2dec_internal(Decimal *d, double x) {
     Decimal dec;
     Decimal big;
     double v = x;
-    unsigned char neg = (((int *)&x)[1] & 0x80000000) != 0;
+    unsigned char neg = (((int *)&x)[1] & MSL_DOUBLE_SIGN_BIT) != 0;
     int cls;
     int cls2;
 
@@ -368,47 +384,47 @@ void __num2dec_internal(Decimal *d, double x) {
 
     /* fpclassify, open-coded: an inline helper's temporaries would take
        frame slots after mm and reorder the stack. */
-    switch (((int *)&t1)[1] & 0x7ff00000) {
-    case 0x7ff00000:
-        if ((((int *)&t1)[1] & 0xfffff) != 0 || ((int *)&t1)[0] != 0)
+    switch (((int *)&t1)[1] & MSL_DOUBLE_EXP_MASK_HI) {
+    case MSL_DOUBLE_EXP_MASK_HI:
+        if ((((int *)&t1)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t1)[0] != 0)
             cls = 1;
         else
-            cls = 2;
+            cls = MSL_FP_INFINITE;
         break;
     case 0:
-        if ((((int *)&t1)[1] & 0xfffff) != 0 || ((int *)&t1)[0] != 0)
-            cls = 5;
+        if ((((int *)&t1)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t1)[0] != 0)
+            cls = MSL_FP_SUBNORMAL;
         else
-            cls = 3;
+            cls = MSL_FP_ZERO;
         break;
     default:
-        cls = 4;
+        cls = MSL_FP_NORMAL;
         break;
     }
-    if (cls <= 2) {
+    if (cls <= MSL_FP_INFINITE) {
         d->sign = neg;
         d->exp = 0;
         d->sig.length = 1;
 
         t2 = x;
-        switch (((int *)&t2)[1] & 0x7ff00000) {
-        case 0x7ff00000:
-            if ((((int *)&t2)[1] & 0xfffff) != 0 || ((int *)&t2)[0] != 0)
+        switch (((int *)&t2)[1] & MSL_DOUBLE_EXP_MASK_HI) {
+        case MSL_DOUBLE_EXP_MASK_HI:
+            if ((((int *)&t2)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t2)[0] != 0)
                 cls2 = 1;
             else
-                cls2 = 2;
+                cls2 = MSL_FP_INFINITE;
             break;
         case 0:
-            if ((((int *)&t2)[1] & 0xfffff) != 0 || ((int *)&t2)[0] != 0)
-                cls2 = 5;
+            if ((((int *)&t2)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t2)[0] != 0)
+                cls2 = MSL_FP_SUBNORMAL;
             else
-                cls2 = 3;
+                cls2 = MSL_FP_ZERO;
             break;
         default:
-            cls2 = 4;
+            cls2 = MSL_FP_NORMAL;
             break;
         }
-        d->sig.text[0] = (cls2 == 1) ? 0x4e : 0x49;
+        d->sig.text[0] = (cls2 == MSL_FP_NAN) ? 'N' : 'I';
     } else {
         double m;
         int nbits, k;
@@ -422,8 +438,8 @@ void __num2dec_internal(Decimal *d, double x) {
         if (mp[0] != 0)
             nbits = __count_trailing_zerol(mp[0]);
         else
-            nbits = __count_trailing_zerol(mp[1] | 0x100000) + 0x20;
-        k = 0x35 - nbits;
+            nbits = __count_trailing_zerol(mp[1] | MSL_DOUBLE_IMPLICIT_BIT_HI) + MSL_WORD_BITS;
+        k = MSL_DOUBLE_PRECISION - nbits;
         __two_exp(&big, e - k);
         __ull2dec(&dec, ldexp(m, k));
         __timesdec(d, &dec, &big);
@@ -443,8 +459,8 @@ void __num2dec(void *a0, double x, void *d) {
     __num2dec_internal(c, x);
     if (c->sig.text[0] > 9) /* inf or nan: no digits to round */
         return;
-    if (n > 0x20)
-        n = 0x20;
+    if (n > MSL_SIG_DIGITS_MAX)
+        n = MSL_SIG_DIGITS_MAX;
     __rounddec(c, n);
     while (c->sig.length < n) {
         c->sig.text[c->sig.length++] = 0;

@@ -147,7 +147,7 @@ void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
                 int b = FX_MUL(nz, vz);
                 int num = a + b;
                 int q = FX_Div(num, dz);
-                mSpeed.y = -(q + 0x8000);
+                mSpeed.y = -(q + FX32_CONST(8));
             }
         }
     }
@@ -470,7 +470,7 @@ int dEnemyBase_c::AngleAwayFromWallOrCliff(dBgCh_Actr &clsn, short &outAngle) {
     if (clsn.IsOnWall()) {
         outAngle = ReflectAngle(mWallNormal.x, mWallNormal.z, outAngle);
     } else if (mCliffState) {
-        outAngle = (short)(mPrevAngle.y + 0x8000);
+        outAngle = (short)(mPrevAngle.y + DEG(180));
     } else {
         return 0;
     }
@@ -543,8 +543,8 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
                 mPos.y += FX32_CONST(50);
                 {
                     u16 ang = mEatingPlayer->mAngle.y;
-                    mPos.x += FX_MUL(FX_SinIdx(ang >> 4), 0x32000);
-                    mPos.z += FX_MUL(FX_CosIdx(ang >> 4), 0x32000);
+                    mPos.x += FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(50));
+                    mPos.z += FX_MUL(FX_CosIdx(ang >> 4), FX32_CONST(50));
                 }
                 {
                     Vector3_16 *p = &mEatingPlayer->mAngle;
@@ -559,7 +559,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
             if (v >= 0x14000)
                 mHorzSpeed = v + 0xa000;
             else
-                mHorzSpeed = FX_MUL(v, 0x800) + FX32_CONST(20.0);
+                mHorzSpeed = FX_MUL(v, FX32_CONST(0.5)) + FX32_CONST(20.0);
             mHorzSpeed = FX_MUL(mHorzSpeed, 0x14cc);
             mSpeed.y = FX32_CONST(12);
             mEatingPlayer = 0;

@@ -312,7 +312,7 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             en = file->normals[tri->edgeNormal3Idx];
             dot = dx * en[0] + dy * en[1] + dz * en[2];
             if (dot < -0x20000) continue;
-            if (dot > tri->length + 0x20000) continue;
+            if (dot > tri->length + FX32_CONST(32)) continue;
 
             /* The probe itself has to be on the front side of the plane. */
             dyv = rawY - vtx[1];
@@ -1116,7 +1116,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         dot = REL_DOT(f->normals[prism->edgeNormal3Idx]);
                         if (dot < -0x20000)
                             continue;
-                        if (dot > prism->length + 0x20000)
+                        if (dot > prism->length + FX32_CONST(32))
                             continue;
 
                         hit.x = rel.x + v0[0];

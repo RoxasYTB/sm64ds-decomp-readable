@@ -20,6 +20,25 @@
 #include "nitro/os/tcm.h"
 #include "nitro/os/system.h"
 
+
+/* BMD_Material::flags is a POLYGON_ATTR word (bits as the hardware register) */
+#define MAT_POLYMODE_MASK   0x30       /* polygon mode, bits 4-5 */
+#define MAT_POLYMODE_SHADOW 0x30       /* mode 3: a shadow polygon */
+#define MAT_RENDER_BACK     0x40       /* draw back faces */
+#define MAT_RENDER_FRONT    0x80       /* draw front faces */
+#define MAT_ALPHA_MASK      0x1f0000   /* alpha, bits 16-20 */
+#define MAT_POLYID_MASK     0x3f000000 /* polygon ID, bits 24-29 */
+#define MAT_DIFFUSE_MASK    0x7fff     /* the diffuse colour of diffuseAmbient (the ambient is above it) */
+#define MAT_LOW_HALF_MASK   0xffff
+/* texture format and VRAM address of a texture's flags (TEXIMAGE_PARAM) */
+#define MAT_TEXFMT_SHIFT    26
+#define MAT_TEXFMT_MASK     7
+#define MAT_TEXFMT_COMP4X4  5          /* the 4x4-texel compressed format */
+#define MAT_PAL_ROUND_16    0xf        /* a VRAM palette block is rounded up to 16 bytes... */
+#define MAT_PAL_MASK_16     0xfff0     /* ...and held to 16 bits */
+#define MAT_PAL_ROUND_8     7          /* the small blocks round up to 8 bytes */
+#define MAT_PAL_MASK_8      0xfff8
+
 /* The texture and palette VRAM allocators. Each value is a VRAM offset.
    InitialiseVramGlobals resets them, and the getters below hand them to
    other allocators. Texture VRAM has two free spans:
@@ -244,11 +263,11 @@ void RuntimeModel::BuildFromBmd(Desc *h, ElemA *arr) {
         s2 = &h->f8[i];
         e2 = &this->f8[i];
         e2->f18 = 0;
-        if (s2->f10 != 0x1000)
+        if (s2->f10 != FX32_ONE)
             e2->f18 |= 1;
-        if (s2->f14 != 0x1000)
+        if (s2->f14 != FX32_ONE)
             e2->f18 |= 1;
-        if (s2->f18 != 0x1000)
+        if (s2->f18 != FX32_ONE)
             e2->f18 |= 1;
         e2->f18 |= e2[s2->f8].f18;
         e2->fc = s2->f10;
@@ -276,7 +295,7 @@ void Model_SetBlendBuffer(int *p, int v) {
 
 void ModelComponents::SetMaterialPolygonMode(int mode, int index) {
     BMD_Material *e = &materials[index];
-    e->flags &= ~0x30;
+    e->flags &= ~MAT_POLYMODE_MASK;
     e->flags |= mode << 4;
 }
 
@@ -289,7 +308,7 @@ void ModelComponents::SetPolygonMode(int mode) {
 
 void ModelComponents::SetMaterialAlpha(unsigned int value, int index) {
     BMD_Material *e = &materials[index];
-    e->flags &= ~0x1f0000;
+    e->flags &= ~MAT_ALPHA_MASK;
     e->flags |= value << 16;
 }
 
@@ -309,10 +328,10 @@ void ModelComponents::SetShadowMask(int alpha) {
     int n = modelFile->numMaterials;
     for (i = 0; i < n; i++) {
         BMD_Material *e = &materials[i];
-        e->flags &= 0xc0ffff0f;
+        e->flags &= ~(MAT_POLYMODE_MASK | MAT_RENDER_BACK | MAT_RENDER_FRONT | MAT_POLYID_MASK);
         e->flags |= 0x40;
-        e->flags |= 0x30;
-        e->flags &= ~0x1f0000;
+        e->flags |= MAT_POLYMODE_SHADOW;
+        e->flags &= ~MAT_ALPHA_MASK;
         e->flags |= alpha << 16;
     }
 }
@@ -322,18 +341,18 @@ void ModelComponents::SetShadowDraw(int alpha, int polygonID) {
     int n = modelFile->numMaterials;
     for (i = 0; i < n; i++) {
         BMD_Material *e = &materials[i];
-        e->flags &= 0xc0ffff0f;
+        e->flags &= ~(MAT_POLYMODE_MASK | MAT_RENDER_BACK | MAT_RENDER_FRONT | MAT_POLYID_MASK);
         e->flags |= polygonID << 24;
         e->flags |= 0x80;
-        e->flags |= 0x30;
-        e->flags &= ~0x1f0000;
+        e->flags |= MAT_POLYMODE_SHADOW;
+        e->flags &= ~MAT_ALPHA_MASK;
         e->flags |= alpha << 16;
     }
 }
 
 void ModelComponents::SetMaterialPolygonID(int id, int index) {
     BMD_Material *e = &materials[index];
-    e->flags &= ~0x3f000000;
+    e->flags &= ~MAT_POLYID_MASK;
     e->flags |= id << 24;
 }
 
@@ -346,7 +365,7 @@ void ModelComponents::SetPolygonID(int id) {
 
 void ModelComponents::SetMaterialDiffuse(unsigned int color, int index) {
     BMD_Material *e = &materials[index];
-    e->diffuseAmbient &= 0xffff8000;
+    e->diffuseAmbient &= ~MAT_DIFFUSE_MASK;
     e->diffuseAmbient |= color;
 }
 
@@ -359,7 +378,7 @@ void ModelComponents::SetDiffuse(unsigned int color) {
 
 void ModelComponents::SetMaterialAmbient(unsigned int color, int index) {
     BMD_Material *e = &materials[index];
-    e->diffuseAmbient &= 0xffff;
+    e->diffuseAmbient &= MAT_LOW_HALF_MASK;
     e->diffuseAmbient |= color << 16;
 }
 
@@ -372,7 +391,7 @@ void ModelComponents::SetAmbient(unsigned int color) {
 
 void ModelComponents::SetMaterialEmission(unsigned int color, int index) {
     BMD_Material *e = &materials[index];
-    e->specularEmission &= 0xffff;
+    e->specularEmission &= MAT_LOW_HALF_MASK;
     e->specularEmission |= color << 16;
 }
 
@@ -496,7 +515,7 @@ u32 Vram_AllocPalette(const void *src, u32 size) {
     GX_EndLoadTexPltt();
 
     slot = sVramPalStart;
-    sVramPalStart = slot + ((size + 0xf) & 0xfff0);
+    sVramPalStart = slot + ((size + MAT_PAL_ROUND_16) & MAT_PAL_MASK_16);
 
     return slot;
 }
@@ -511,7 +530,7 @@ u32 Vram_AllocPaletteFromEnd(const void *src, u32 size) {
     if (slot + size > end)
         OS_Terminate();
 
-    sVramPalEnd -= (size + 0xf) & 0xfff0;
+    sVramPalEnd -= (size + MAT_PAL_ROUND_16) & MAT_PAL_MASK_16;
 
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt(src, sVramPalEnd, size);
@@ -530,12 +549,12 @@ void dExtSimpleModel_c::LoadTexAndPal(BMD_File &file) {
     for (i = 0; i < file.numTextures; i++) {
         t = &file.textures[i];
         sz = t->size;
-        if (((t->flags >> 26) & 7) == 5) {
+        if (((t->flags >> MAT_TEXFMT_SHIFT) & MAT_TEXFMT_MASK) == MAT_TEXFMT_COMP4X4) {
             ret = LoadCompressedTextureToVram(t->data, sz, t->data + sz);
         } else {
             ret = LoadTextureToVram(t->data, sz);
         }
-        t->flags = (t->flags & ~0xffff) | ((ret >> 3) & 0xffff);
+        t->flags = (t->flags & ~MAT_LOW_HALF_MASK) | ((ret >> 3) & MAT_LOW_HALF_MASK);
     }
 
     GX_BeginLoadTexPltt();
@@ -548,9 +567,9 @@ void dExtSimpleModel_c::LoadTexAndPal(BMD_File &file) {
         if (sz <= 8) {
             GX_LoadTexPltt(p->data, sVramPalStart, sz);
             p->vramOffset = sVramPalStart;
-            sVramPalStart = sVramPalStart + ((sz + 7) & 0xfff8);
+            sVramPalStart = sVramPalStart + ((sz + MAT_PAL_ROUND_8) & MAT_PAL_MASK_8);
         } else {
-            sVramPalEnd = sVramPalEnd - ((sz + 0xf) & 0xfff0);
+            sVramPalEnd = sVramPalEnd - ((sz + MAT_PAL_ROUND_16) & MAT_PAL_MASK_16);
             GX_LoadTexPltt(p->data, sVramPalEnd, sz);
             p->vramOffset = sVramPalEnd;
         }

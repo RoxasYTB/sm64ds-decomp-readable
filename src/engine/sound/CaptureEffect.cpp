@@ -10,6 +10,10 @@
 #include "CaptureEffect.h"
 #include "sound_data.h"
 
+
+#define CAPTURE_SAMPLE_MIN (-0x8000) /* the lowest 16-bit PCM sample */
+#define CAPTURE_SAMPLE_MAX 0x7fff    /* the highest */
+
 #define CAPTURE_SURROUND_DECAY 0x3000
 #define CAPTURE_SAMPLE_RATE    32000
 
@@ -83,10 +87,10 @@ extern "C" void CaptureEffect_ApplySurround(s16 *left, s16 *right, unsigned int 
     for (i = 0; i < 2; i++) {
         int idx = i + n - 2;
         int d = left[idx] - right[idx];
-        if (d < -0x8000)
-            d = -0x8000;
-        else if (d >= 0x8000)
-            d = 0x7fff;
+        if (d < CAPTURE_SAMPLE_MIN)
+            d = CAPTURE_SAMPLE_MIN;
+        else if (d >= (CAPTURE_SAMPLE_MAX + 1))
+            d = CAPTURE_SAMPLE_MAX;
         carry[i] = d;
     }
 
@@ -94,34 +98,34 @@ extern "C" void CaptureEffect_ApplySurround(s16 *left, s16 *right, unsigned int 
         int d = left[i - 2] - right[i - 2];
         if (d >= 0) {
             int hi = d + left[i];
-            left[i] = (hi < 0x8000) ? (s16)hi : 0x7fff;
+            left[i] = (hi < (CAPTURE_SAMPLE_MAX + 1)) ? (s16)hi : CAPTURE_SAMPLE_MAX;
             {
                 int lo = right[i] - d;
-                right[i] = (lo >= -0x8000) ? (s16)lo : -0x8000;
+                right[i] = (lo >= CAPTURE_SAMPLE_MIN) ? (s16)lo : CAPTURE_SAMPLE_MIN;
             }
         } else {
             int lo = d + left[i];
-            left[i] = (lo >= -0x8000) ? (s16)lo : -0x8000;
+            left[i] = (lo >= CAPTURE_SAMPLE_MIN) ? (s16)lo : CAPTURE_SAMPLE_MIN;
             {
                 int hi = right[i] - d;
-                right[i] = (hi < 0x8000) ? (s16)hi : 0x7fff;
+                right[i] = (hi < (CAPTURE_SAMPLE_MAX + 1)) ? (s16)hi : CAPTURE_SAMPLE_MAX;
             }
         }
     }
 
     for (i = 1; i >= 0; i--) {
         int v = left[i] + ctx->work.history[i];
-        if (v < -0x8000)
-            v = -0x8000;
-        else if (v >= 0x8000)
-            v = 0x7fff;
+        if (v < CAPTURE_SAMPLE_MIN)
+            v = CAPTURE_SAMPLE_MIN;
+        else if (v >= (CAPTURE_SAMPLE_MAX + 1))
+            v = CAPTURE_SAMPLE_MAX;
         left[i] = v;
         {
             int w = right[i] - ctx->work.history[i];
-            if (w < -0x8000)
-                w = -0x8000;
-            else if (w >= 0x8000)
-                w = 0x7fff;
+            if (w < CAPTURE_SAMPLE_MIN)
+                w = CAPTURE_SAMPLE_MIN;
+            else if (w >= (CAPTURE_SAMPLE_MAX + 1))
+                w = CAPTURE_SAMPLE_MAX;
             right[i] = w;
         }
     }
@@ -149,17 +153,17 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
             int v1 = p1[idx] + st->work.echo[j].r;
             int s0 = v0;
             int s1;
-            if (v0 < -0x8000) {
-                s0 = -0x8000;
-            } else if (v0 >= 0x8000) {
-                s0 = 0x7fff;
+            if (v0 < CAPTURE_SAMPLE_MIN) {
+                s0 = CAPTURE_SAMPLE_MIN;
+            } else if (v0 >= (CAPTURE_SAMPLE_MAX + 1)) {
+                s0 = CAPTURE_SAMPLE_MAX;
             }
             p0[idx] = s0;
             s1 = v1;
-            if (v1 < -0x8000) {
-                s1 = -0x8000;
-            } else if (v1 >= 0x8000) {
-                s1 = 0x7fff;
+            if (v1 < CAPTURE_SAMPLE_MIN) {
+                s1 = CAPTURE_SAMPLE_MIN;
+            } else if (v1 >= (CAPTURE_SAMPLE_MAX + 1)) {
+                s1 = CAPTURE_SAMPLE_MAX;
             }
             p1[idx] = s1;
             st->work.echo[j].l = (v1 + 1) >> 2;
@@ -173,16 +177,16 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
         int idx = n + pos;
         int v0 = p0[idx] + st->work.echo[n].l;
         int v1 = p1[idx] + st->work.echo[n].r;
-        if (v0 < -0x8000) {
-            v0 = -0x8000;
-        } else if (v0 >= 0x8000) {
-            v0 = 0x7fff;
+        if (v0 < CAPTURE_SAMPLE_MIN) {
+            v0 = CAPTURE_SAMPLE_MIN;
+        } else if (v0 >= (CAPTURE_SAMPLE_MAX + 1)) {
+            v0 = CAPTURE_SAMPLE_MAX;
         }
         p0[idx] = v0;
-        if (v1 < -0x8000) {
-            v1 = -0x8000;
-        } else if (v1 >= 0x8000) {
-            v1 = 0x7fff;
+        if (v1 < CAPTURE_SAMPLE_MIN) {
+            v1 = CAPTURE_SAMPLE_MIN;
+        } else if (v1 >= (CAPTURE_SAMPLE_MAX + 1)) {
+            v1 = CAPTURE_SAMPLE_MAX;
         }
         p1[idx] = v1;
     }

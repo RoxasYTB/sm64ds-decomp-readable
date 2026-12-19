@@ -33,29 +33,29 @@ CatchInfo *EH_FindRethrowCatchInfo(ThrowContext *c, struct ActionCursor *cursor)
     for (;;) {
         switch (sel) {
         case 1:
-        case 14:
+        case EH_ACTION_TERMINATE:
         default:
             std::terminate();
             break;
         case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-        case 15:
-        case 16:
+        case EH_ACTION_DESTROY_LOCAL:
+        case EH_ACTION_DESTROY_LOCAL_COND:
+        case EH_ACTION_DESTROY_LOCAL_POINTER:
+        case EH_ACTION_DESTROY_LOCAL_ARRAY:
+        case EH_ACTION_DESTROY_BASE:
+        case EH_ACTION_DESTROY_MEMBER:
+        case EH_ACTION_DESTROY_MEMBER_COND:
+        case EH_ACTION_DESTROY_MEMBER_ARRAY:
+        case EH_ACTION_DELETE_POINTER:
+        case EH_ACTION_DELETE_POINTER_COND:
+        case EH_ACTION_CATCH_BLOCK:
+        case EH_ACTION_SPECIFICATION:
+        case EH_ACTION_CATCH_BLOCK_32:
         case 17:
         case 18:
             sel = EH_NextAction(&l);
             continue;
-        case 13:
+        case EH_ACTION_ACTIVE_CATCH_BLOCK:
             break;
         }
         break;

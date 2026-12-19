@@ -75,10 +75,10 @@ int CutsceneGrandStarFlyAppCvars(dCamera_c *cam) {
     int dist;
     short ang, angY;
     /* mScriptParam is a speed here; SetLookAtAboveDemoActor reads it as a height. */
-    ApproachLinear(cam->mScriptParam, 0x5a000, 0x2800);
+    ApproachLinear(cam->mScriptParam, FX32_CONST(90), FX32_CONST(2.5));
     {
         dActor_c *o = reinterpret_cast<dActor_c *>(cam->mTargetPlayer);
-        short a = (o->mAngle.y + 0x8000);
+        short a = (o->mAngle.y + DEG(180));
         const Vector3 *trans = &o->mPos;
         Vec3_RotateYAndTranslate(&va, trans, a, &cam->savedLookAt);
         Vec3_RotateYAndTranslate(&vb, trans, a, &cam->savedPos);
@@ -87,7 +87,7 @@ int CutsceneGrandStarFlyAppCvars(dCamera_c *cam) {
     ApproachLinear(dist, 0, cam->mScriptParam);
     Vec3fSetDistAndAngle(&cam->pos, &va, dist, ang, angY);
     ApproachVec3fAsymptoticUniform(&cam->pos, &va, 0x28);
-    ApproachVec3fAsymptotic(&cam->lookAt, &vb, 0x800, 0xccc, 0x800);
+    ApproachVec3fAsymptotic(&cam->lookAt, &vb, FX32_CONST(0.5), 0xccc, FX32_CONST(0.5));
     return 1;
 }
 

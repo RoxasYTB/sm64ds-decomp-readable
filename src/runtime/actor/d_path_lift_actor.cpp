@@ -145,13 +145,13 @@ void dPathLiftActor_c::StateFall()
     if (DecIfAbove0_Byte(&mFallBounceTimer) != 0) {
         raw = mFallAngle;
         v = FX_SinIdx((u16)raw >> 4);
-        mPos.y = mFallStartY + (s32)(u32)((((long long)v << 15) + 0x800) >> 12);
+        mPos.y = mFallStartY + (s32)(u32)((((long long)v << 15) + FX32_CONST(0.5)) >> 12);
         mFallAngle += DEG(67.5);
         return;
     }
     UpdatePos(0);
     if (HasNonzeroAngleZ() != 0)
-        ApproachLinear(mAngle.x, 0x3000, 0x100);
+        ApproachLinear(mAngle.x, DEG(67.5), DEG(1.40625));
     if (DecIfAbove0_Byte(&mTriggerDelay) != 0)
         return;
     if (IsUnk42cSet() != 0) {
