@@ -153,7 +153,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
 s32 daObjHatenaSwitch_c::Behavior() {
     if (mSoundDelay != 0) {
         if (DecIfAbove0_Short(&mSoundDelay) == 0)
-            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x8777, false);
+            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, 0x8777, false);
     }
 
     if (mTalking != 0) {
@@ -161,7 +161,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
         if (player != 0) {
             switch (player->GetTalkState()) {
             case PLAYER_TALK_STARTING:
-                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), false);
+                Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), false);
                 mSoundDelay = 75;
                 if (mAnmModel.Finished() != 0) {
                     Message::PrepareTalk();

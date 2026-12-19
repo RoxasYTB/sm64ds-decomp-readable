@@ -58,13 +58,13 @@ int daSldMng_c::Behavior() {
     switch (mState) {
     case 0:
         if (DistToCPlayer() < FX32_CONST(384)) {
-            Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(21.4), false);
+            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), false);
             ++mState;
         }
         break;
     case 1:
         if (DecIfAbove0_Short(&mKillTimer) == 0) {
-            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, FX32_CONST(21.4), false);
+            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), false);
             KillAndTrackInDeathTable();
         }
         break;

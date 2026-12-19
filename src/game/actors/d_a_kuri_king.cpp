@@ -80,6 +80,9 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Full music volume (of 127), SOUND_VOLUME_MAX in Sound.h. */
+#define KURI_KING_MUSIC_VOLUME_MAX 0x7f
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define KURI_KING_POS_SHIFT 3
 
@@ -525,7 +528,7 @@ void daKuriKing_c::UpdateDefeat() {
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
         Sound_SetRange0();
-        Sound::ChangeMusicVolume(0x7f, 0x15666);
+        Sound::ChangeMusicVolume(KURI_KING_MUSIC_VOLUME_MAX, 0x15666);
         this->mNoShadow = 1;
         this->mTimer = 15;
         this->mSubState += 1;

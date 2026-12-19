@@ -71,7 +71,7 @@ int daRFlag_c::Behavior() {
                     mHasTouchedFlag = 1;
                     gRaceTimer.StopTimer();
                     mVictoryTimer = 1;
-                    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7F, FX32_CONST(107), 0);
+                    Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
                 }
             }
         }
@@ -80,7 +80,7 @@ int daRFlag_c::Behavior() {
     if (mVictoryTimer != 0) {
         mVictoryTimer += 1;
         if (mVictoryTimer >= 90) {
-            if (Sound::PlaySub(NCS_BGM_GOAL, 0x7F, 0, 0x8777, 0) != 0) {
+            if (Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, 0x8777, 0) != 0) {
                 mVictoryTimer = 0;
             }
         }

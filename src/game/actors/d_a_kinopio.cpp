@@ -178,7 +178,7 @@ void daKinopio_c::St_Talk_Main()
             if ((gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
                 gSaveBlock.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
         }
-        if (Sound::PlaySub(NCS_BGM_KINOPIO, 20, 127, FX32_CONST(21.4), 1) == 0)
+        if (Sound::PlaySub(NCS_BGM_KINOPIO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 1) == 0)
             return;
         {
             int z = mPos.z;
@@ -228,7 +228,7 @@ void daKinopio_c::St_Talk_Main()
         }
     }
 
-    if (Sound::PlaySub(NCS_BGM_KINOPIO, 127, 0, 0x7222, 0) == 0)
+    if (Sound::PlaySub(NCS_BGM_KINOPIO, SOUND_VOLUME_MAX, 0, 0x7222, 0) == 0)
         return;
     Message::EndTalk();
     SetState(STATE_WAIT);

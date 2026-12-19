@@ -24,6 +24,9 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Music volume (of 127) while the jingle plays on the sub channel. */
+#define OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE 18
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_MIP_KEY_POS_SHIFT 3
 
@@ -66,7 +69,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 // End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
-    Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
+    Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, 0x7444, 0);
     Message::EndTalk();
     gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
@@ -95,7 +98,7 @@ int daObj_Mip_Key_c::StateCarried() {
 
     switch (mTalkState) {
     case TALK_STEP_START_JINGLE:
-        if (!Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0))
+        if (!Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0))
             break;
         mTalkState = TALK_STEP_WAIT_CHOICE;
     case TALK_STEP_WAIT_CHOICE:
@@ -129,7 +132,7 @@ int daObj_Mip_Key_c::StateCarried() {
         break;
     case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
         if (gMsgBoxOpen == 0) {
-            Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, 0x7444, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
             MarkForDestruction();
@@ -144,7 +147,7 @@ int daObj_Mip_Key_c::StateCarried() {
         }
     } break;
     case TALK_STEP_JINGLE_AND_CHOICE:
-        if (Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0)) {
+        if (Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);

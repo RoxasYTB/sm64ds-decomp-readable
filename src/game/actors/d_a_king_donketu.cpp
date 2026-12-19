@@ -582,7 +582,7 @@ int daKing_Donketu_c::UpdateDefeat() {
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
         Sound_SetRange0();
-        Sound::ChangeMusicVolume(0x7f, FX32_CONST(21.4));
+        Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
         pos.y = pos.y + FX32_CONST(400);
         SpawnBossLandingDustHere(1);
 
@@ -705,7 +705,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene2() {
         int msg;
         mTalkPlayer = player;
         msg = (short)(mTalkPlayer->param1 + 0xe7);
-        Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+        Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         Message::PrepareTalk();
         if (mTalkPlayer->StartTalk(*this, 1)) {
             cam->SetFlag_3();

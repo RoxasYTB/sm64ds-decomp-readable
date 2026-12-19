@@ -316,7 +316,7 @@ int daPgRcer_c::InitStatePrepareForRace() {
     mTerminalVelocity = -FX32_CONST(60);
     mSpeed.y = FX32_CONST(22);
     mActionStep = PREPARE_STEP_RELEASE_TALK;
-    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, FX32_CONST(21.4), 0);
+    Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
     PlayBank3SoundAt(NCS_SE_SCT_SPN_JUMP, &mCamSpacePos);
     mAction = STATE_PREPARE_FOR_RACE;
     return 1;
@@ -345,7 +345,7 @@ int daPgRcer_c::StatePrepareForRace() {
             mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         }
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-            Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, FX32_CONST(21.4), 0);
+            Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
             PlayBank3SoundAt(NCS_SE_SCT_READY_GO_SHOT, &mCamSpacePos);
             SetState(STATE_RACE);
         }

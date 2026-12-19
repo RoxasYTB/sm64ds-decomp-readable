@@ -1043,7 +1043,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         if (!this->mTalkPlayer->StartTalk(*this, 1))
             return;
         this->mSubState++;
-        Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+        Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         break;
     case TALK_STEP_SKIP_FRAME:
         this->mSubState++;
@@ -1075,7 +1075,7 @@ void daTrs_c::UpdateKeyBooTalk() {
             return;
         this->mState = KEY_BOO_STATE_DEFEATED;
         Sound::StopLoadedMusic_Layer3();
-        Sound::ChangeMusicVolume(0x7f, 0x7222);
+        Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x7222);
         Sound_SetRange0();
         this->mTrsFlags &= ~TRS_FLAG_CAM_HELD;
         {
@@ -1437,7 +1437,7 @@ void daTrs_c::UpdateBigBoo() {
     if (this->mSoundCount != 0) {
         if (this->mVariant == TRS_VARIANT_BIG_MERRY_GO_ROUND) {
             if (this->mSoundCount < 0x4b) {
-                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), 1);
+                Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 1);
                 this->mSoundCount += 1;
             } else {
                 int r = Sound::PlaySub(NCS_BGM_NAZO, this->mSavedMusicVolume >> 0xc, 0, FX32_CONST(127), 1);
@@ -1703,7 +1703,7 @@ void daTrs_c::UpdateBigBooInactive() {
             this->mSavedMusicVolume = gMusicVolume;
 
             if (!this->mBooFlags.soundStarted) {
-                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), 1);
+                Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 1);
                 this->mSoundCount = 1;
                 this->mBooFlags.soundStarted = 1;
             }

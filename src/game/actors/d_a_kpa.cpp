@@ -2338,7 +2338,7 @@ int daKpa_c::DeadDefaultStageEnding() {
         switch (inner) {
         case 0:
             if (this->mTargetPlayer->StartTalk(*this, 1)) {
-                Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+                Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
                 this->mTalkStep++;
             }
             break;
@@ -2357,7 +2357,7 @@ int daKpa_c::DeadDefaultStageEnding() {
                 this->mTalkStep++;
                 InitAnimation(ANIM_DEAD_ED, ANIM_PLAY_ONCE);
                 Sound::StopLoadedMusic_Layer1(0x3c);
-                Sound::ChangeMusicVolume(0x7f, 0x7222);
+                Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x7222);
             }
             break;
         }

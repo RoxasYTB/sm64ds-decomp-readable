@@ -1291,7 +1291,7 @@ void daStar_c::StateCollectTalk() {
             Sound::ChangeMusicVolume(0, FX32_CONST(127));
             mMusicTimer++;
         } else {
-            Sound::ChangeMusicVolume(0x40, FX32_CONST(12.7));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, FX32_CONST(12.7));
         }
     }
     if (mAnmModel1.Finished() != 0) {
@@ -1388,7 +1388,7 @@ void daStar_c::StateSaveMessage() {
             Sound::ChangeMusicVolume(0, FX32_CONST(127));
             mMusicTimer++;
         } else {
-            Sound::ChangeMusicVolume(0x40, FX32_CONST(12.7));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, FX32_CONST(12.7));
         }
     }
     mPrevAngle.y = mPlayer->mAngle.y;

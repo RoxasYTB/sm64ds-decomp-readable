@@ -249,7 +249,7 @@ s32 daObjBC_Switch_c::Behavior() {
     if (mPressed == 1) {
         mAreaId = -1;
         if (IsAreaShowing(mHomeAreaId) == 0)
-            Sound::ChangeMusicVolume(127, FX32_CONST(63));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(63));
     }
     if (mPressed == 1) {
         if (mPos.y > mStopPosY) {
@@ -265,7 +265,7 @@ s32 daObjBC_Switch_c::Behavior() {
         if (mCoinTimer != 0) {
             if (DecIfAbove0_Short(&mCoinTimer) == 0) {
                 mCoinTimer = 1;
-                if (Sound::ChangeMusicVolume(127, 0x64cc) != 0)
+                if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x64cc) != 0)
                     KillAndTrackInDeathTable();
             } else {
                 t = mCoinTimer;
@@ -275,7 +275,7 @@ s32 daObjBC_Switch_c::Behavior() {
                     mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_FAST, 0);
                 else
                     mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_SLOW, 0);
-                Sound::ChangeMusicVolume(64, 0xc999);
+                Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, 0xc999);
                 if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
                     mCoinTimer = 1;
             }

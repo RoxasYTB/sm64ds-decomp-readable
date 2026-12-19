@@ -2104,7 +2104,7 @@ int daIwante_c::BodyTalkExecute() {
             msgid = MSG_BEFORE_FIGHT;
             if (sHandsAlive == 0) {
                 msgid = MSG_AFTER_FIGHT;
-                Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+                Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
             }
 
             mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
@@ -2124,7 +2124,7 @@ int daIwante_c::BodyTalkExecute() {
                     Sound_SetRange4();
                     SetState(&sBodyDecisionState);
                 } else {
-                    Sound::ChangeMusicVolume(0x7f, FX32_CONST(21.4));
+                    Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
                     Sound::StopLoadedMusic_Layer3();
                     Sound_SetRange0();
                     star.x = 0;
