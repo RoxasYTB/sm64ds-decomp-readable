@@ -50,6 +50,9 @@ enum daObjPile_c_AssetId { ASSET_PILE_BMD = 0x0481, ASSET_PILE_KCL = 0x0482 };
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_PILE_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjPile_c_ActorId {
     ACTOR_KINOKO_TAG = 320,
@@ -203,7 +206,7 @@ s32 daObjPile_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(gPileCollisionFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *(CLPS_Block *)gPileClps);
+    mMeshCollider.SetFile(k, mClsnMat, OBJ_PILE_CLSN_SCALE, mAngle.y, *(CLPS_Block *)gPileClps);
     mStepsLeft = 3;
     return 1;
 }

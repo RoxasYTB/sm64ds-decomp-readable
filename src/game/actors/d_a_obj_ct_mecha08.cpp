@@ -33,6 +33,9 @@ enum daObjCtMecha08_c_AssetId {
 #include "math/CalcLib.h"
 #include "LevelRng.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_MECHA08_CLSN_SCALE 0x199
+
 struct CLPS_Block;
 
 /* File-scope objects at the end of this file construct the four resource
@@ -87,7 +90,7 @@ int daObjCtMecha08_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj08aModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj08aCollisionFile), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj08aCollisionFile), mClsnMat, OBJ_CT_MECHA08_CLSN_SCALE, mAngle.y,
                           sObjCtMecha08Clps);
 
     mHomePos.x = mPos.x;

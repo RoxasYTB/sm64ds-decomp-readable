@@ -21,6 +21,9 @@
 
 #include "ResourceDescriptor.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_KAITENDAI_CLSN_SCALE 0x199
+
 /* No source here: both destructor variants come from the ONE
  * inline body in include/daObjKaitendai_c.h, which the class's descendants need
  * visible to inline its vptr store.
@@ -75,7 +78,7 @@ int daObjKaitendai_c::InitResourcesFrom(ResourceDescriptor *descriptor, s16 angl
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*descriptor->model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, OBJ_KAITENDAI_CLSN_SCALE, mAngle.y,
                           *descriptor->clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPrevAngle.z = angle;

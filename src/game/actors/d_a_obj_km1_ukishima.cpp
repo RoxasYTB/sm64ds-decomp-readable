@@ -32,6 +32,9 @@ enum d_a_obj_km1_ukishima_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_KM1_UKISHIMA_CLSN_SCALE 0x199
+
 struct KCL_File;
 struct CLPS_Block;
 
@@ -61,7 +64,7 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gKm1UkishimaCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjKm1UkishimaClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_KM1_UKISHIMA_CLSN_SCALE, mAngle.y, sObjKm1UkishimaClps);
 
     /* The mesh moves with the actor's velocity rather than its transform --
        the island slides, it does not carry a rotating platform's matrix. */

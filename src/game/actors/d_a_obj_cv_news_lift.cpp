@@ -51,6 +51,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CV_NEWS_LIFT_CLSN_SCALE 0x199
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_CV_NEWS_LIFT_POS_SHIFT 3
 
@@ -189,7 +192,7 @@ s32 daObjCvNewsLift_c::InitResources() {
     UpdateModelTransforms();
     UpdateClsnTransforms();
 
-    mMeshCollider.SetFile((KCL_File *)gCvNewsLiftCollisionFile.filePtr, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)gCvNewsLiftCollisionFile.filePtr, mClsnMat, OBJ_CV_NEWS_LIFT_CLSN_SCALE, mAngle.y,
                           sObjCvNewsLiftClps0);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&MainMeshCallback);

@@ -45,6 +45,9 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_DL_PYRAMID_CLSN_SCALE 0x199
+
 /* mState. */
 #define STATE_WAIT_TAGS 0
 #define STATE_DESCEND 1
@@ -219,7 +222,7 @@ int daObjDlPyramid_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnMatrix();
     KCL_File *kcl = dBgW_Kc::LoadFile(gDlPyramidCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, sObjDlPyramidClps);
+    mMeshCollider.SetFile(kcl, mClsnMat2, OBJ_DL_PYRAMID_CLSN_SCALE, mAngle.y, sObjDlPyramidClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.Enable(this);
     mHomePos.x = mPos.x;

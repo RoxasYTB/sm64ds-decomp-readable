@@ -42,6 +42,9 @@ enum daObjCtMecha04_c_AssetId {
 #include "Sound.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_MECHA04_CLSN_SCALE 0x199
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA04_SHADOW_ALPHA 15
 
@@ -155,7 +158,7 @@ int daObjCtMecha04_c::InitResources() {
 
     variant = mVariant;
     collisionFile = dBgW_Kc::LoadFile(*sCtMecha04CollisionColumn[variant][0]);
-    mMeshCollider.SetFile((KCL_File *)collisionFile, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)collisionFile, mClsnMat, OBJ_CT_MECHA04_CLSN_SCALE, mAngle.y,
                           *sCtMecha04ClpsColumn[variant][0]);
 
     mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);

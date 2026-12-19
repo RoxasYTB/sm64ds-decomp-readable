@@ -29,6 +29,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define PIANO_CLSN_SCALE 0x199
+
 /* Opacity (0..31) of the drop shadow. */
 #define PIANO_SHADOW_ALPHA 15
 
@@ -77,7 +80,7 @@ int daPiano_c::InitResources() {
         cylinder++;
     }
     f = dBgW_Kc::LoadFile(sPianoCollisionFile);
-    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x199, mAngle.y, sPianoClpsBlock);
+    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, PIANO_CLSN_SCALE, mAngle.y, sPianoClpsBlock);
     UpdateModelMatrix();
     UpdateClsnMatrix();
     UpdateShadows();

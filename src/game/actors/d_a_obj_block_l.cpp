@@ -32,6 +32,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BLOCK_L_CLSN_SCALE 0x199
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_STAR 178
 #define ACTOR_ICE_BLOCK_LL 18
@@ -423,7 +426,7 @@ int daObjBlockL_c::InitResources() {
         }
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *gBigBrickBlockAssets[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_BLOCK_L_CLSN_SCALE, mAngle.y, *gBigBrickBlockAssets[idx].clps);
     }
 
     if (IsActorID(this, ACTOR_SW_BLOCK_L))

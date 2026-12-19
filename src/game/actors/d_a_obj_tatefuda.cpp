@@ -79,6 +79,9 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_TATEFUDA_CLSN_SCALE 0x199
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_TATEFUDA_POS_SHIFT 3
 
@@ -185,7 +188,7 @@ int daObjTatefuda_c::InitResources()
     UpdateShadowMatrix();
 
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
+    mMeshCollider.SetFile(kf, mClsnMat, OBJ_TATEFUDA_CLSN_SCALE, mAngle.y, gTatefudaClps);
 
     mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
 

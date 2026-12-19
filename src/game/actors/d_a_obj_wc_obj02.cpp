@@ -27,6 +27,9 @@ enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL 
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_WC_OBJ02_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj02_ActorId {
     ACTOR_PLAYER = 191,
@@ -76,7 +79,7 @@ int daObjWc_Obj02_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gWcObj02CollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjWcObj02Clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_WC_OBJ02_CLSN_SCALE, mAngle.y, sObjWcObj02Clps);
     }
     {
         mPrevAngle.y += DEG(90);

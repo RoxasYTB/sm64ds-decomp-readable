@@ -59,6 +59,9 @@ enum daObjSimpleLift_c_AssetId {
 
 #include "daObjSimpleLift_c.h"
 #include "decl_common.h"
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_SIMPLE_LIFT_CLSN_SCALE 0x199
 extern const u16 sSimpleLiftMoveTimers[8] = {
     69, 80, 78, 80, 60, 150, 50, 0,
 };
@@ -211,7 +214,7 @@ int daObjSimpleLift_c::InitResources() {
         mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleLiftAssets[v].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleLiftAssets[v].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_SIMPLE_LIFT_CLSN_SCALE, mAngle.y, *sSimpleLiftAssets[v].clps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;

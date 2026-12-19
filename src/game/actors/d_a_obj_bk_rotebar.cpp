@@ -29,6 +29,9 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BK_ROTEBAR_CLSN_SCALE 0x199
+
 struct KCL_File;
 struct CLPS_Block;
 
@@ -46,7 +49,7 @@ s32 daObjBk_Rotebar_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gBkRotebarCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjBkRotebarClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_BK_ROTEBAR_CLSN_SCALE, mAngle.y, sObjBkRotebarClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 

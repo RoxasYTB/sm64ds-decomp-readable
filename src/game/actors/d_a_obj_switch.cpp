@@ -35,6 +35,9 @@ enum daObjSwitch_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_SWITCH_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSwitch_c_ActorId {
     ACTOR_HANSWITCH = 11,
@@ -176,7 +179,7 @@ int daObjSwitch_c::InitResources()
 
     idx = mResourceIdx;
     f = dBgW_Kc::LoadFile(*gSwitchResources[idx].collision);
-    mMeshCollider.SetFile((KCL_File *)(f), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)(f), mClsnMat, OBJ_SWITCH_CLSN_SCALE, mAngle.y,
                           *gSwitchResources[idx].clps);
 
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);

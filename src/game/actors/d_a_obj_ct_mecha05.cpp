@@ -38,6 +38,9 @@ enum daObjCtMecha05_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_MECHA05_CLSN_SCALE 0x199
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA05_SHADOW_ALPHA 15
 
@@ -97,7 +100,7 @@ int daObjCtMecha05_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(TTC_MovingBar_ClsnFile);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, sObjCtMecha05Clps);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, OBJ_CT_MECHA05_CLSN_SCALE, mAngle.y, sObjCtMecha05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetClipRadius(FX32_CONST(448));
     mMeshCollider.SetClipOffsetY(FX32_ONE);

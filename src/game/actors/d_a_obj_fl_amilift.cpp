@@ -42,6 +42,9 @@ enum daObjFl_Amilift_c_AssetId { ASSET_FL_AMILIFT_BMD = 0x05ef, ASSET_FL_AMILIFT
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_FL_AMILIFT_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Amilift_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -246,7 +249,7 @@ s32 daObjFl_Amilift_c::InitResources() {
     UpdateClsnPosAndRot();
 
     kcl = dBgW_Kc::LoadFile(gFlAmiliftCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sFlAmiliftClpsBlock);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_FL_AMILIFT_CLSN_SCALE, mAngle.y, sFlAmiliftClpsBlock);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);

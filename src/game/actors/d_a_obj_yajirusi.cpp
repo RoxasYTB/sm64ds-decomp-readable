@@ -53,6 +53,9 @@
 #include "decl_ShadowModel.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_YAJIRUSI_CLSN_SCALE 0x199
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_YAJIRUSI_SHADOW_ALPHA 15
 
@@ -109,7 +112,7 @@ int daObjYajirusi_c::InitResources() {
 
     u32 collisionIndex = mVariant;
     KCL_File *kcl = dBgW_Kc::LoadFile(*sYajirusiAssets[collisionIndex].clsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_YAJIRUSI_CLSN_SCALE, mAngle.y,
                           *sYajirusiAssets[collisionIndex].clps);
     return 1;
 }

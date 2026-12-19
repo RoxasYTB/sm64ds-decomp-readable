@@ -35,6 +35,9 @@
 #include "nitro/fx/fx_trig.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_FLOAT_BOARD_CLSN_SCALE 0x199
+
 /* local extern: no shared header declares these. */
 extern "C" {
 extern s8 gCurrentSublevel; /* current stage id */
@@ -214,7 +217,7 @@ int daObjFloatBoard_c::InitResourcesFrom(daObjFloatBoard_c_Resources *fp) {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     kcl = dBgW_Kc::LoadFile(*fp->collision);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *fp->clps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_FLOAT_BOARD_CLSN_SCALE, mAngle.y, *fp->clps);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 

@@ -19,6 +19,9 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_KURUMAJIKU_CLSN_SCALE 0x199
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -125,7 +128,7 @@ int daObjKurumajiku_c::InitResourcesFrom(Resources *resources, unsigned int ride
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     file = dBgW_Kc::LoadFile(*resources->collision);
-    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, 0x199, mAngle.y, *resources->clps);
+    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, OBJ_KURUMAJIKU_CLSN_SCALE, mAngle.y, *resources->clps);
     for (i = 0; i < 4; i++) {
         mMountedActorIds[i] = 0;
         dActor_c *rider = dActor_c::Spawn(riderActorID, 0, mPos, 0, mAreaId, -1);

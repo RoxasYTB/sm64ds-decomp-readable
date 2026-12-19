@@ -30,6 +30,9 @@ enum d_a_obj_rc_carpet_AssetId {
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_RC_CARPET_CLSN_SCALE 0x199
+
 struct FlyingCarpetResources {
     SharedFilePtr *model;
     SharedFilePtr *collision;
@@ -79,7 +82,7 @@ int daObjRcCarpet_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(*sRcCarpetResources.collision);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *sRcCarpetResources.clps);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, OBJ_RC_CARPET_CLSN_SCALE, mAngle.y, *sRcCarpetResources.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = FX32_CONST(10);
     mHorzSpeed = mPathSpeed;

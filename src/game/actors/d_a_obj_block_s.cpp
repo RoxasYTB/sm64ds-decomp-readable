@@ -91,6 +91,9 @@ enum daObjBlockS_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BLOCK_S_CLSN_SCALE 0x199
+
 /* Actor profile IDs this file compares against (symbols/actor_debug_names.tsv). */
 enum {
     ACTOR_BLOCK_L   = 15,
@@ -1201,7 +1204,7 @@ int daObjBlockS_c::InitResources()
     mHomeAngleZ = mAngle.z;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*res->model), 1, -1);
     mShadowModel.InitCuboid();
-    mMeshCollider.SetFile((KCL_File *)dBgW_Kc::LoadFile(*res->collision), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)dBgW_Kc::LoadFile(*res->collision), mClsnMat, OBJ_BLOCK_S_CLSN_SCALE, mAngle.y,
                           *res->clps);
     mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mWithMeshClsn.StartDetectingWater();

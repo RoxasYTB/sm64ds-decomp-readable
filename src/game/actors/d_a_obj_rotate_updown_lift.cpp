@@ -62,6 +62,9 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE 0x199
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA 15
 
@@ -516,7 +519,7 @@ int daObjRotateUpdownLift_c::InitResources()
 
     variant = mVariant;
     kcl = dBgW_Kc::LoadFile(*sRotateUpdownLiftCollisionColumn[variant].file);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE, mAngle.y,
                           *(sRotateUpdownLiftClpsColumn[variant].clps));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 

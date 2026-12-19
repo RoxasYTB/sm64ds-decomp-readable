@@ -39,6 +39,9 @@ enum daObjCtRotateBlock_c_AssetId {
 };
 
 #include "decl_common.h"
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_ROTATE_BLOCK_CLSN_SCALE 0x199
 u8 sTTCRotatingSolidInitialDelays[4] = {
     120,
     40,
@@ -231,7 +234,7 @@ int daObjCtRotateBlock_c::InitResources() {
         mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sCtRotateBlockFiles[idx].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sCtRotateBlockFiles[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_CT_ROTATE_BLOCK_CLSN_SCALE, mAngle.y, *sCtRotateBlockFiles[idx].clps);
     }
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);

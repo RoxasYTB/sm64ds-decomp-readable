@@ -37,6 +37,9 @@ enum daObjCasket_c_AssetId { ASSET_CASKET_BMD = 0x05b4, ASSET_CASKET_KCL = 0x05b
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CASKET_CLSN_SCALE 0x199
+
 typedef void (daObjCasket_c::*StateFunc)();
 
 struct CasketState {
@@ -101,7 +104,7 @@ int daObjCasket_c::InitResources() {
 
     UpdateModelTransform();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCasketCollisionFile), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCasketCollisionFile), mClsnMat, OBJ_CASKET_CLSN_SCALE, mAngle.y,
                           sCasketClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;

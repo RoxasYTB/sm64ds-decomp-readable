@@ -102,6 +102,9 @@ enum d_a_obj_bc_switch_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BC_SWITCH_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_bc_switch_ActorId {
     ACTOR_PLAYER = 191,
@@ -201,7 +204,7 @@ int daObjBC_Switch_c::InitResources() {
 
     kcl = dBgW_Kc::LoadFile(daObjBC_Switch_c_ClsnFile);
     /* Collision scale 0x199 is 0.1 in 20.12. */
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y, gBcSwitchClps);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, OBJ_BC_SWITCH_CLSN_SCALE, mAngle.y, gBcSwitchClps);
 
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 

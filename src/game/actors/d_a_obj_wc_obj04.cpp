@@ -28,6 +28,9 @@ enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL 
 #include "Event.h"
 #include "math/MtxStack.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_WC_OBJ04_CLSN_SCALE 0x199
+
 extern ModelFile gWcObj04ModelFile;
 extern ClsnFile gWcObj04CollisionFile;
 
@@ -59,7 +62,7 @@ int daObjWc_Obj04_c::InitResources() {
     UpdateClsnMatrix();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gWcObj04CollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, sObjWcObj04Clps);
+        mMeshCollider.SetFile(kcl, mClsnMat2, OBJ_WC_OBJ04_CLSN_SCALE, mAngle.y, sObjWcObj04Clps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mState = 0;

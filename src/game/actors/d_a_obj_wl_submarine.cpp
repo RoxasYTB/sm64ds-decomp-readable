@@ -29,6 +29,9 @@ enum daObjWlSubmarine_c_AssetId {
 #include "SharedFilePtr.h"
 #include "SaveBlock.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_WL_SUBMARINE_CLSN_SCALE 0x199
+
 /* BSS file homes (symbols.txt); Init loads them, Cleanup releases them. */
 extern ModelFile Submarine_ModelFile;
 extern ClsnFile Submarine_ClsnFile;
@@ -67,7 +70,7 @@ s32 daObjWlSubmarine_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *k = dBgW_Kc::LoadFile(Submarine_ClsnFile);
-        mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y,
+        mMeshCollider.SetFile(k, mClsnMat, OBJ_WL_SUBMARINE_CLSN_SCALE, mAngle.y,
                               *reinterpret_cast<CLPS_Block *>(&sObjWlSubmarineClps));
     }
     if (gSaveBlock.file.flags1 & 0x204)

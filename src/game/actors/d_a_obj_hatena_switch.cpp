@@ -43,6 +43,9 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_HATENA_SWITCH_CLSN_SCALE 0x199
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_HATENA_SWITCH_POS_SHIFT 3
 
@@ -128,10 +131,10 @@ s32 daObjHatenaSwitch_c::InitResources() {
     UpdateModelTransform();
 
     KCL_File *staticClsn = dBgW_Kc::LoadFile(gHatenaSwitchStartCollisionFile);
-    mStaticMeshCollider.SetFile(staticClsn, mClsnMat, 0x199, mAngle.y, gHatenaSwitchStaticClps);
+    mStaticMeshCollider.SetFile(staticClsn, mClsnMat, OBJ_HATENA_SWITCH_CLSN_SCALE, mAngle.y, gHatenaSwitchStaticClps);
 
     KCL_File *movingClsn = dBgW_Kc::LoadFile(gHatenaSwitchEndCollisionFile);
-    mMovingMeshCollider.SetFile(movingClsn, mClsnMat, 0x199, mAngle.y, gHatenaSwitchMovingClps);
+    mMovingMeshCollider.SetFile(movingClsn, mClsnMat, OBJ_HATENA_SWITCH_CLSN_SCALE, mAngle.y, gHatenaSwitchMovingClps);
 
     mStaticMeshCollider.SetStoodOnCallback(&daObjHatenaSwitch_c::AfterClsnCallback);
 

@@ -46,6 +46,9 @@ enum daPgDfdr_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define PG_DFDR_CLSN_SCALE 0x199
+
 struct BMD_File;
 struct BTP_File;
 
@@ -116,7 +119,7 @@ s32 daPgDfdr_c::InitResources() {
     UpdateModelMatrix();
 
     file = dBgW_Kc::LoadFile(gPenguinCollisionFile);
-    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, 0x199, mAngle.y, sPgDfdrClps);
+    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, PG_DFDR_CLSN_SCALE, mAngle.y, sPgDfdrClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
     mVertAccel = 0;

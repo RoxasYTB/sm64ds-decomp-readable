@@ -16,6 +16,9 @@ enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_K
 #include "ParticleIds.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_TT_FUTA_CLSN_SCALE 0x199
+
 /* BSS file homes; Init loads them, Cleanup releases them. Defined at the
    end of this file so the constructors do not enter .text. */
 extern ModelFile gTtObjFutaModelFile;
@@ -67,7 +70,7 @@ s32 daObjTtFuta_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(gTtObjFutaCollisionFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjTtFutaClps);
+    mMeshCollider.SetFile(k, mClsnMat, OBJ_TT_FUTA_CLSN_SCALE, mAngle.y, sObjTtFutaClps);
     return Event::GetBit(0xe) == 0;
 }
 

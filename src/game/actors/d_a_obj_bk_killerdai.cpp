@@ -50,6 +50,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BK_KILLERDAI_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBkKillerdai_c_ActorId {
     ACTOR_KILLER = 222,
@@ -180,7 +183,7 @@ s32 daObjBkKillerdai_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     file = dBgW_Kc::LoadFile(*sBkKillerDaiFiles.collision);
-    mMeshCollider.SetFile((KCL_File *)(file), mClsnMat, 0x199, mAngle.y, *sBkKillerDaiFiles.clps);
+    mMeshCollider.SetFile((KCL_File *)(file), mClsnMat, OBJ_BK_KILLERDAI_CLSN_SCALE, mAngle.y, *sBkKillerDaiFiles.clps);
 
     mSpawnedUniqueID = 0;
 

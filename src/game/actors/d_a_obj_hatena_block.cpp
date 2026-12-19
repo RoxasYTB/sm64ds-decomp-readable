@@ -128,6 +128,9 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_HATENA_BLOCK_CLSN_SCALE 0x199
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_HATENA_BLOCK_SHADOW_ALPHA 15
 
@@ -358,7 +361,7 @@ int daObjHatenaBlock_c::InitResources()
     mShadowMat = mModel.mat4x3;
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gHatenaBoxCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gHatenaBlockClps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_HATENA_BLOCK_CLSN_SCALE, mAngle.y, gHatenaBlockClps);
     }
     mHomePosY = mPos.y;
     mContentType = (unsigned char)param1;
