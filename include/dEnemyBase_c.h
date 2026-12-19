@@ -7,6 +7,12 @@
 #include "types.h"
 #include "dActor_c.h"
 
+/* UpdateYoshiEat's answer: where the enemy is with Yoshi's mouth this frame. */
+#define YOSHI_EAT_STATE_NONE 0
+#define YOSHI_EAT_STATE_SWALLOWED 1
+#define YOSHI_EAT_STATE_HELD 2
+#define YOSHI_EAT_STATE_SPAT_OUT 3
+
 /* fwd */
 struct dCc_c;
 struct dExtAnmModel_c;

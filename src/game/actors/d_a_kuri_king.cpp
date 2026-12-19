@@ -670,9 +670,9 @@ void daKuriKing_c::UpdateSummonGoombas() {
     pp.z = pos.z;
     this->DisappearPoofDustAt(pp);
 
-    u32 sid = 0xeeee;
+    u32 sid = KURIBO_PARAM_KING_MINION_NO_COIN;
     if (pl->param1 != PLAYER_CHAR_YOSHI) {
-        if (this->mSpawnedCount % 2 == 0) sid = 0xeeef;
+        if (this->mSpawnedCount % 2 == 0) sid = KURIBO_PARAM_KING_MINION;
     }
 
     daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(ACTOR_KURIBO, sid, pos, &this->mAngle, this->mAreaId, -1);

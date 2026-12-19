@@ -571,7 +571,7 @@ int daKrb_c::UpdateDeathState() {
 int daKrb_c::UpdateYoshiEatAndHit() {
     int eatState = UpdateYoshiEat(mWithMeshClsn);
     if (eatState != 0) {
-        if (eatState == 1) {
+        if (eatState == YOSHI_EAT_STATE_SWALLOWED) {
             Vector3 v;
             dActor_c *actor = mEatingPlayer;
             v.x = 0;
@@ -588,7 +588,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 (&mdCcAc_c)->Clear();
                 return 0;
             }
-        } else if (eatState == 3) {
+        } else if (eatState == YOSHI_EAT_STATE_SPAT_OUT) {
             if (mWithMeshClsn.IsOnGround())
                 mHorzSpeed >>= 1;
         }
@@ -1729,10 +1729,10 @@ int daKrb_c::InitResources() {
             mGoombaType = GOOMBA_SMALL;
         } else {
             if (IsActorID(this, ACTOR_KURIBO)) {
-                if (param1 == 0xeeee || param1 == 0xeeef) {
+                if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN || param1 == KURIBO_PARAM_KING_MINION) {
                     mGoombaType = GOOMBA_KING_MINION;
                     mFlags &= ~MFLAG_CLIP_RENDER;
-                    if (param1 == 0xeeee)
+                    if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN)
                         mCoinType = COIN_NONE;
                 } else {
                     mGoombaType = GOOMBA_NORMAL;

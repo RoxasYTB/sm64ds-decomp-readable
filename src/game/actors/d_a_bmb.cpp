@@ -103,6 +103,13 @@ int SurfaceInfo_TestFlag0x20(int *si);
 #define STATE_THROWN 4
 #define STATE_RESPAWN 5
 
+/* mVariant, param1 & 7 (0 is the plain walking Bob-omb). */
+#define BMB_VARIANT_STILL 1        /* does not walk */
+#define BMB_VARIANT_INERT 2        /* starts inert; wakes as ACTIVATED */
+#define BMB_VARIANT_ACTIVATED 3
+#define BMB_VARIANT_NO_COIN 4
+#define BMB_VARIANT_HOME_BOUND 5   /* keeps turning back to mHomePos */
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_OFF_SCREEN 0x8
@@ -181,13 +188,13 @@ int daBmb_c::InitResources()
     mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0xa6d380);
     mTerminalVelocity = -FX32_CONST(55);
 
-    if (mVariant == 2) {
+    if (mVariant == BMB_VARIANT_INERT) {
         /* Variant 2 starts inert: set the cylinder's flags bit 2 and clear
            mFlags bit 0 (the profile clip-enable bit). */
         mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mCoinType = 0;
-    } else if (mVariant == 4) {
+    } else if (mVariant == BMB_VARIANT_NO_COIN) {
         mCoinType = 0;
     } else {
         mCoinType = 1;
@@ -307,7 +314,7 @@ int daBmb_c::Behavior()
             }
             if (mState == STATE_THROWN) {
                 unsigned char b = mVariant;
-                if (b == 2 || b == 3) {
+                if (b == BMB_VARIANT_INERT || b == BMB_VARIANT_ACTIVATED) {
                     other = dActor_c::FindWithID(mdCc_c.otherOwner);
                     if (other != 0) {
                         int flag2 = ((dActor_c *)other)->actorID;
@@ -365,7 +372,7 @@ int daBmb_c::CleanupResources()
 
 void daBmb_c::BeginWalk() {
     mState = STATE_WALK;
-    if (mVariant == 1)
+    if (mVariant == BMB_VARIANT_STILL)
         mHorzSpeed = 0;
     else
         mHorzSpeed = FX32_CONST(5);
@@ -392,7 +399,7 @@ static inline int IsGrabbed(daPly_c *player) {
 
 void daBmb_c::State0() {
     DecIfAbove0_Short(&mTurnTimer);
-    if (mVariant != 1) {
+    if (mVariant != BMB_VARIANT_STILL) {
         if (mChasePlayer == 0) {
             ApproachLinear(mHorzSpeed, 0x5000, 0x2aa);
             NoticePlayer();
@@ -401,7 +408,7 @@ void daBmb_c::State0() {
                 mSpeed.y = FX32_CONST(20);
                 mState = STATE_NOTICE_HOP;
             } else {
-                if (mVariant == 5) {
+                if (mVariant == BMB_VARIANT_HOME_BOUND) {
                     s16 ang = Vec3_HorzAngle(&mPos, &mHomePos);
                     ApproachLinear(mPrevAngle.y, ang, 0x200);
                     mAngle.y = mPrevAngle.y;
@@ -415,7 +422,7 @@ void daBmb_c::State0() {
         } else {
             ApproachLinear(mHorzSpeed, 0x10000, 0x1000);
             s16 target = Vec3_HorzAngle(&mPos, &mChasePlayer->mPos);
-            if (mVariant == 3) {
+            if (mVariant == BMB_VARIANT_ACTIVATED) {
                 /* daPly_c::mGrabbedByActor: stop turning toward a held player. */
                 if (IsGrabbed(mChasePlayer))
                     target = mPrevAngle.y;
@@ -715,7 +722,7 @@ void daBmb_c::UpdateAttachedPose() {
     Matrix4x3 *src;
     /* Plain short-circuit.  A chain of `& 0xFFFFFFFFu` masks is C-only: under
      -lang c++ the `&&` is a bool and the mask costs three instructions. */
-    if ((mVariant == 2) && ((src = mCarryMatrix) != 0)) {
+    if ((mVariant == BMB_VARIANT_INERT) && ((src = mCarryMatrix) != 0)) {
         mAnmModel.mat4x3 = *src;
     } else {
         daPly_c *player0;
@@ -1071,7 +1078,7 @@ void daBmb_c::ExplodeWhenFallenBelowHome() {
             return;
     }
     LightFuse(4);
-    mVariant = 3;
+    mVariant = BMB_VARIANT_ACTIVATED;
     mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
     BeginWalk();
 }
@@ -1111,8 +1118,8 @@ int daBmb_c::UpdateEatenByYoshi() {
             }
         }
 
-        if (mVariant == 2) {
-            mVariant = 3;
+        if (mVariant == BMB_VARIANT_INERT) {
+            mVariant = BMB_VARIANT_ACTIVATED;
             mState = STATE_WALK;
             mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             mTurnTimer = 512;
@@ -1120,11 +1127,11 @@ int daBmb_c::UpdateEatenByYoshi() {
             mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
         }
 
-        if (eatState == 2) {
+        if (eatState == YOSHI_EAT_STATE_HELD) {
             LightFuse(0x50);
         }
 
-        if (eatState == 3) {
+        if (eatState == YOSHI_EAT_STATE_SPAT_OUT) {
             if (mWithMeshClsn.IsOnGround() != 0) {
                 mUnusedState = 3;
             }
@@ -1137,7 +1144,7 @@ int daBmb_c::UpdateEatenByYoshi() {
         }
 
         if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0 ||
-            (eatState == 3 && mWithMeshClsn.IsOnGround() != 0)) {
+            (eatState == YOSHI_EAT_STATE_SPAT_OUT && mWithMeshClsn.IsOnGround() != 0)) {
             LightFuse(4);
             mEatenByYoshi = 0;
             return 1;
@@ -1164,7 +1171,7 @@ int daBmb_c::UpdateEatenByYoshi() {
  * Behavior
  */
 int daBmb_c::UpdateInertVariant() {
-    if (mVariant == 2) {
+    if (mVariant == BMB_VARIANT_INERT) {
         if (mCarryMatrix != 0) {
             UpdateAttachedPose();
             return 1;
@@ -1185,7 +1192,7 @@ int daBmb_c::UpdateInertVariant() {
         if (mWithMeshClsn.IsOnGround() == 0)
             return 1;
         mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
-        mVariant = 3;
+        mVariant = BMB_VARIANT_ACTIVATED;
         BeginWalk();
         return 1;
     }
