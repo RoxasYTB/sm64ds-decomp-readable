@@ -115,14 +115,11 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_MENU_DELAY_FRAMES 20
 
 /* Screen layout and counts of the VS entry scenes, in pixels unless noted (the DS screens are 256x192). */
-#define ENTRY_MAX_PLAYERS              4
 #define ENTRY_MIN_PLAYERS              2
-#define ENTRY_NUM_VS_COURSES           4
 #define ENTRY_MAX_ROUND_WINS           99
 #define ENTRY_VS_STAR_ID               2 /* the star id VS levels are entered with */
 #define ENTRY_SCREEN_CENTER_X          128
 #define ENTRY_OK_ROW_Y                 168 /* the OK / Back buttons of the bottom screen */
-#define ENTRY_SCR_WIDTH_TILES          32
 #define ENTRY_SCREEN_MAP_BYTES         0x800
 #define ENTRY_FRAME_STEP               2
 #define ENTRY_FADE_MAX_BRIGHTNESS      16
@@ -188,19 +185,14 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_RESULT_FIGURE_PLTT_BASE  0xa /* the figures' palettes, then one per player */
 #define ENTRY_SCORE_ROW_Y              48
 #define ENTRY_SCORE_ROW_PITCH          40
-#define ENTRY_SCORE_MODULUS            100
-#define ENTRY_SCORE_BASE               10
 #define ENTRY_SCORE_TENS_X             206
 #define ENTRY_SCORE_ONES_X             216
-#define ENTRY_OAM_TILE_MASK            0x3ff /* attr2's tile number */
 #define ENTRY_BLINK_FRAMES             3
-#define DEBUG_SETTINGS_WIN_COUNT_ADD   0x1d4 /* offset in gDebugSettings of an int added to every displayed win count */
 
 /* Course select and player select. */
 #define ENTRY_COURSE_ICON_X            32
 #define ENTRY_COURSE_ICON_Y            72
 #define ENTRY_COURSE_ICON_PITCH        64
-#define ENTRY_COURSE_PRESS_FRAMES      8
 #define ENTRY_COURSE_MARKER_START_Y    20 /* the marker starts this far above the screen */
 #define ENTRY_PANEL_TILE_ROW           11
 #define ENTRY_PANEL_TILE_COL           11
