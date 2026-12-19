@@ -112,7 +112,7 @@ extern daPicGate_c::State sStates[];
 
 /* State 1 behavior. Picture 7 slides open; every picture then ripples. */
 void daPicGate_c::UpdateContinuousRipple() {
-    if ((u8)((this->param1 >> 8) & 0x1f) == kPicSlide && !(gSaveBlock.file.flags2 & kOpened) &&
+    if ((u8)((this->param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicSlide && !(gSaveBlock.file.flags2 & kOpened) &&
         IsStarCollectedInLevel(kGateLevel, kGateStar)) {
         if (ApproachLinear(this->mPos.x, this->mClosedPosX + kSlide, kSlideStep))
             gSaveBlock.file.flags2 |= kOpened;
@@ -143,20 +143,20 @@ void daPicGate_c::InitContinuousRipple() {
             v->pos.z = 0;
             v->normal = kFlatNormal;
             if (col == this->mCols - 2)
-                x = ((u8)(this->param1 & 15) + 1) * kCell;
+                x = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
             else
-                x += ((u8)(this->param1 & 15) + 1) * kCell / (this->mCols - 1);
+                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell / (this->mCols - 1);
         }
         x = 0;
         if (row == this->mRows - 2)
-            y = ((u8)((this->param1 >> 4) & 15) + 1) * kCell;
+            y = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
         else
-            y += ((u8)((this->param1 >> 4) & 15) + 1) * kCell / (this->mRows - 1);
+            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell / (this->mRows - 1);
     }
     this->PlaceCorners();
     {
-        int width = ((u8)(this->param1 & 15) + 1) * kCell;
-        int height = ((u8)((this->param1 >> 4) & 15) + 1) * kCell;
+        int width = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
+        int height = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
         this->BeginWave(width / 2, height / 2, 0);
     }
 }
@@ -240,15 +240,15 @@ void daPicGate_c::InitProximityRipple() {
             int t = kTexSpan - dv * row;
             v->texCoord = GX_ST(s, t);
             if (col == this->mCols - 2)
-                x = (u8)(this->param1 & 15) * kCell + kCell;
+                x = (u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell;
             else
-                x += ((u8)(this->param1 & 15) * kCell + kCell) / (this->mCols - 1);
+                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell) / (this->mCols - 1);
         }
         x = 0;
         if (row == this->mRows - 2)
-            y = (u8)((this->param1 >> 4) & 15) * kCell + kCell;
+            y = (u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell;
         else
-            y += ((u8)((this->param1 >> 4) & 15) * kCell + kCell) / (this->mRows - 1);
+            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell) / (this->mRows - 1);
     }
     this->PlaceCorners();
 }
@@ -272,14 +272,14 @@ s32 daPicGate_c::Behavior() {
 }
 
 s32 daPicGate_c::InitResources() {
-    unsigned int state = (unsigned char)((param1 >> 13) & 3);
+    unsigned int state = (unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK);
 
     if (state >= 2) {
         mRows = 2;
         mCols = mRows;
         mNumCells = (u16)(mCols * mRows);
     } else {
-        unsigned int size = (unsigned char)(param1 & 15) + 1;
+        unsigned int size = (unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1;
         switch (size) {
         case 0:
         case 1:
@@ -325,23 +325,23 @@ s32 daPicGate_c::InitResources() {
         mNumCells = (u16)(mCols * mRows);
     }
 
-    mCells = (Vertex *)::operator new[]((unsigned)mNumCells * 0x18u);
-    mTexRecord = (s32)this->LoadTexture((unsigned char)((param1 >> 8) & 0x1f));
+    mCells = (Vertex *)::operator new[]((unsigned)mNumCells * sizeof(Vertex));
+    mTexRecord = (s32)this->LoadTexture((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK));
     mWaveParams = &sDefaultWave;
-    mState = &sStates[(unsigned char)((param1 >> 13) & 3)];
+    mState = &sStates[(unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)];
     (this->*mState->init)();
 
     {
-        int width = ((unsigned char)(param1 & 15) + 1) * kCell;
-        int height = ((unsigned char)((param1 >> 4) & 15) + 1) * kCell;
+        int width = ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
+        int height = ((unsigned char)((param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
         SetRanges(height / 2, width / 2 + kRangePad, kFar, kFar);
     }
-    if ((unsigned char)((param1 >> 8) & 0x1f) == kPicUnclipped) {
-        if ((unsigned char)((param1 >> 13) & 3) == 1)
+    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicUnclipped) {
+        if ((unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1)
             mFlags &= ~kClipEnable;
     }
-    if ((unsigned char)((param1 >> 8) & 0x1f) == kPicSlide) {
-        if ((unsigned char)((param1 >> 13) & 3) == 1) {
+    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicSlide) {
+        if ((unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1) {
             mClosedPosX = mPos.x;
             if (gSaveBlock.file.flags2 & kOpened)
                 mPos.x += kSlide;
