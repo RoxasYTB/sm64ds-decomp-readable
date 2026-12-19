@@ -13,6 +13,30 @@
 #define TRMP_LINE_NORMAL_REG_MASK  0x3fffffff         /* the 30 payload bits of REG_NORMAL */
 #define TRMP_LINE_SCREEN_HALF_W    0x80
 #define TRMP_LINE_NUM_JUMPERS      5
+#define TRMP_MOTION_STILL         0 /* TrmpItem::mMotionKind values */
+#define TRMP_MOTION_PATROL        1
+#define TRMP_MOTION_BOB           2
+#define TRMP_MOTION_SPIN          3
+#define TRMP_MOTION_SWAY          4
+#define TRMP_MOTION_SPIN_SWAY     5
+#define TRMP_MOTION_HOVER         6
+#define TRMP_MOTION_SPIN_HOVER    7
+#define TRMP_MOTION_SPIN_DRIFT    8
+#define TRMP_LINE_MAX_DOUBLINGS   6
+#define TRMP_LINE_RING_B_POLYGON_ID 2
+#define TRMP_LINE_RING_C_POLYGON_ID 3
+#define TRMP_LINE_POLY_ATTR       0x82
+#define TRMP_LINE_STATUS_SETTLING 3
+#define TRMP_LINE_NUM_COLUMN_STEPS 3
+#define TRMP_LINE_START_SLOT      3
+#define TRMP_LINE_START_BOUNCES   3
+#define TRMP_LINE_START_Y         0xb0
+#define TRMP_LINE_T2_START_X      0x10
+#define TRMP_LINE_T2_END_X        0xf0
+#define TRMP_LINE_T1_START_X      0x18
+#define TRMP_LINE_T1_END_X        0xe8
+#define TRMP_LINE_MIN_SPAN_PX     8
+#define TRMP_LINE_MIN_DIRECTION_X 1401 /* |x| of the unit direction (20.12) below which a line is too steep */
 
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -205,8 +229,8 @@ extern Quaternion gIdentityQuaternion; /* identity */
 extern int gGlobalTimer;
 
 void TrmpItem::GrowScale() {
-    ApproachLinear(mScale.x, FX32_CONST(1.125), 0x80);
-    ApproachLinear(mScale.z, FX32_CONST(1.125), 0x80);
+    ApproachLinear(mScale.x, FX32_CONST(1.125), FX32_CONST(0.03125));
+    ApproachLinear(mScale.z, FX32_CONST(1.125), FX32_CONST(0.03125));
     ApproachLinear(mScale.y, FX32_CONST(32), FX32_CONST(0.25));
     if (ApproachLinear2(mAlpha, 0, 1) == 0)
         return;
@@ -294,13 +318,13 @@ void TrmpItem::MotionSpinSway() {
 }
 
 void TrmpItem::SetMotionSpinSway() {
-    mPhase = 0x2000;
+    mPhase = DEG(45);
     mState = &TrmpItem::MotionSpinSway;
 }
 
 void TrmpItem::MotionHover() {
-    mPhase += 0x100;
-    if (mPhase & 0x8000) {
+    mPhase += DEG(1.40625);
+    if (mPhase & 0x8000 /* the half-turn bit of the phase */) {
         mVel.y = FX32_CONST(0.75);
     } else {
         mVel.y = -FX32_CONST(0.75);
@@ -316,21 +340,21 @@ void TrmpItem::MotionSway() {
     int distanceFromCenterY;
     int xSpeed = FX32_CONST(0.25);
 
-    mPhase += 0x40;
+    mPhase += DEG(0.3515625);
 
     distanceFromCenterY = mPos.y - FX32_CONST(116);
     if (distanceFromCenterY < 0)
         distanceFromCenterY = -distanceFromCenterY;
     xSpeed += FX_Div(distanceFromCenterY, FX32_CONST(76)) >> 3;
 
-    if (mPhase & 0x4000)
+    if (mPhase & 0x4000 /* the quarter-turn bit of the phase */)
         mVel.x = xSpeed;
     else
         mVel.x = -xSpeed;
 }
 
 void TrmpItem::SetMotionSway() {
-    mPhase = 0x2000;
+    mPhase = DEG(45);
     mState = &TrmpItem::MotionSway;
 }
 
@@ -396,10 +420,10 @@ void TrmpItem::SetMotionStill() {
 }
 
 void TrmpItem::StateAppear() {
-    int yScaleReady = ApproachLinear(mScale.y, FX32_ONE, 0xc0);
-    int xScaleReady = ApproachLinear(mScale.x, FX32_ONE, 0x180);
-    int zScaleReady = ApproachLinear(mScale.z, FX32_ONE, 0x180);
-    int responseScaleReady = ApproachLinear(mAppearScale, FX32_CONST(0.5), 0x60);
+    int yScaleReady = ApproachLinear(mScale.y, FX32_ONE, FX32_CONST(0.046875));
+    int xScaleReady = ApproachLinear(mScale.x, FX32_ONE, FX32_CONST(0.09375));
+    int zScaleReady = ApproachLinear(mScale.z, FX32_ONE, FX32_CONST(0.09375));
+    int responseScaleReady = ApproachLinear(mAppearScale, FX32_CONST(0.5), FX32_CONST(0.0234375));
     if (yScaleReady == 0)
         return;
     if (xScaleReady == 0)
@@ -407,31 +431,31 @@ void TrmpItem::StateAppear() {
     if ((zScaleReady & responseScaleReady) == 0)
         return;
     switch (mMotionKind) {
-    case 1:
+    case TRMP_MOTION_PATROL:
         SetMotionPatrol();
         break;
-    case 2:
+    case TRMP_MOTION_BOB:
         SetMotionBob();
         break;
-    case 3:
+    case TRMP_MOTION_SPIN:
         SetMotionSpin();
         break;
-    case 0:
+    case TRMP_MOTION_STILL:
         SetMotionStill();
         break;
-    case 4:
+    case TRMP_MOTION_SWAY:
         SetMotionSway();
         break;
-    case 6:
+    case TRMP_MOTION_HOVER:
         SetMotionHover();
         break;
-    case 8:
+    case TRMP_MOTION_SPIN_DRIFT:
         SetMotionSpinDrift();
         break;
-    case 5:
+    case TRMP_MOTION_SPIN_SWAY:
         SetMotionSpinSway();
         break;
-    case 7:
+    case TRMP_MOTION_SPIN_HOVER:
         SetMotionSpinHover();
         break;
     }
@@ -538,13 +562,13 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     if (along >= sTrmpItemHitWidths[mSizeIdx])
         return;
 
-    Vec3_MulScalar(&normalVelocityChange, &mForward, 0x70);
+    Vec3_MulScalar(&normalVelocityChange, &mForward, FX32_CONST(0.02734375));
     if (across > 0)
         Vec3_MulScalarInPlace(&normalVelocityChange, -FX32_CONST(1));
     {
         int yChange = normalVelocityChange.y;
-        if (yChange > 0x80)
-            yChange = 0x80;
+        if (yChange > FX32_CONST(0.03125))
+            yChange = FX32_CONST(0.03125);
         normalVelocityChange.y = yChange;
     }
     VEC_Add(velocity, &normalVelocityChange, velocity);
@@ -576,7 +600,7 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
         hitCount = jumper->mItemHitCount;
         // Double the award for each prior hit, up to six doublings.
         scoreIncrement = TRMP_LINE_SCORE_STEP;
-        scoreDoublings = (hitCount > 6) ? 6 : hitCount;
+        scoreDoublings = (hitCount > TRMP_LINE_MAX_DOUBLINGS) ? TRMP_LINE_MAX_DOUBLINGS : hitCount;
         for (doubling = 0; doubling < scoreDoublings; doubling++)
             scoreIncrement <<= 1;
         switch (hitCount) {
@@ -773,7 +797,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
     mScale.y = gZeroVector3.y;
     mScale.z = gZeroVector3.z;
     mAppearScale = 0;
-    mUnusedInit = 0x5a;
+    mUnusedInit = 0x5a; /* never read */
     StartAppear();
 }
 
@@ -786,8 +810,8 @@ void TrmpItem::Load() {
     mRingB.SetFile((BMD_File *)sTrmpItemRingBModelFile.filePtr, 1, -1);
     mRingC.SetFile((BMD_File *)sTrmpItemRingCModelFile.filePtr, 1, -1);
     mRingA.SetPolygonID(1);
-    mRingB.SetPolygonID(2);
-    mRingC.SetPolygonID(3);
+    mRingB.SetPolygonID(TRMP_LINE_RING_B_POLYGON_ID);
+    mRingC.SetPolygonID(TRMP_LINE_RING_C_POLYGON_ID);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)sTrmpItemRingAModelFile.filePtr, sTrmpItemTextureAnim);
     mTexAnim.SetFile(sTrmpItemTextureAnim, ANIM_LOOP, FX32_ONE, 0);
     Hide();
@@ -974,7 +998,7 @@ void TrmpLine::Draw() {
            polygonAlpha or written into the attribute, is 30 words off. */
         volatile unsigned char *alpha = &mAlpha;
         int polygonAlpha = *alpha;
-        REG_POLYGON_ATTR = (((polygonId + 1) << 24) | 0x82) | (polygonAlpha << 16);
+        REG_POLYGON_ATTR = (((polygonId + 1) << 24) | TRMP_LINE_POLY_ATTR) | (polygonAlpha << 16); /* light 1, mode, culling and fog flags of the line polygons */
         {
             unsigned bounce = mBounceCount;
             REG_DIF_AMB = diffuse[bounce] | (sTrmpLineAmbient[bounce] << 16);
@@ -1319,7 +1343,7 @@ int TrmpLine::PushJumper() {
 
                 mBouncesLeft -= 1;
                 if (mBouncesLeft == 0) {
-                    mStatus = 3;
+                    mStatus = TRMP_LINE_STATUS_SETTLING;
                     SetStateSettle();
                     return 1;
                 }
@@ -1483,7 +1507,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     VEC_Subtract(&endPosition, &mCenter, &endPosition);
     lineLength = Vec3_Dist(&startPosition, &endPosition);
     mHalfWidth = lineLength >> 1;
-    rowStep = lineLength / 3;
+    rowStep = lineLength / TRMP_LINE_NUM_COLUMN_STEPS;
 
     {
         s32 column;
@@ -1529,7 +1553,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
 
                 column++;
                 colFrac += FX32_CONST(0.0625);
-                colWeight += 0x555;
+                colWeight += FX32_CONST(1.0 / 3.0); /* one third (the grid is 4 wide, 3 steps) */
                 cell++;
                 mirror++;
             } while (column < TRMP_LINE_GRID);
@@ -1614,20 +1638,20 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                  (sTrmpLineWeakPitchEnd * edgeRatio +
                                   sTrmpLineWeakPitchMid * (FX32_CONST(1) - edgeRatio)) >>
-                                     0xC);
+                                     12);
         } else {
             ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                  (sTrmpLineStrongPitchEnd * edgeRatio +
                                   sTrmpLineStrongPitchMid * (FX32_CONST(1) - edgeRatio)) >>
-                                     0xC);
+                                     12);
         }
         ((TrampolineContactView *)bestObj)->lineNormal.x = mNormal.x;
         ((TrampolineContactView *)bestObj)->lineNormal.y = mNormal.y;
         ((TrampolineContactView *)bestObj)->lineNormal.z = mNormal.z;
         ((TrampolineContactView *)bestObj)->alongLine = selectedAlong;
         ((TrampolineContactView *)bestObj)->lineHalfLength = mHalfWidth;
-        mStatus = 3;
+        mStatus = TRMP_LINE_STATUS_SETTLING;
         PointDistance(&mContactPoint, &mContactMotion);
         SetStateSettle();
         return;
@@ -1680,28 +1704,28 @@ void TrmpLine::LoadTextures() {
 void TrmpLine::CreateStartLineT2() {
     short start[2];
     short end[2];
-    start[0] = 0x10;
-    start[1] = 0xb0;
-    end[0] = 0xf0;
-    end[1] = 0xb0;
-    sTrmpLines[3].Build(start, end);
-    sTrmpLines[3].mBouncesLeft = 3;
-    sTrmpLines[3].mBounceCount = 0;
-    sTrmpLines[3].mSlotIndex = 3;
+    start[0] = TRMP_LINE_T2_START_X;
+    start[1] = TRMP_LINE_START_Y;
+    end[0] = TRMP_LINE_T2_END_X;
+    end[1] = TRMP_LINE_START_Y;
+    sTrmpLines[TRMP_LINE_START_SLOT].Build(start, end);
+    sTrmpLines[TRMP_LINE_START_SLOT].mBouncesLeft = TRMP_LINE_START_BOUNCES;
+    sTrmpLines[TRMP_LINE_START_SLOT].mBounceCount = 0;
+    sTrmpLines[TRMP_LINE_START_SLOT].mSlotIndex = TRMP_LINE_START_SLOT;
 }
 
 /* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */
 void TrmpLine::CreateStartLineT1() {
     short start[2];
     short end[2];
-    start[0] = 0x18;
-    start[1] = 0xb0;
-    end[0] = 0xe8;
-    end[1] = 0xb0;
-    sTrmpLines[3].Build(start, end);
-    sTrmpLines[3].mBouncesLeft = 3;
-    sTrmpLines[3].mBounceCount = 0;
-    sTrmpLines[3].mSlotIndex = 3;
+    start[0] = TRMP_LINE_T1_START_X;
+    start[1] = TRMP_LINE_START_Y;
+    end[0] = TRMP_LINE_T1_END_X;
+    end[1] = TRMP_LINE_START_Y;
+    sTrmpLines[TRMP_LINE_START_SLOT].Build(start, end);
+    sTrmpLines[TRMP_LINE_START_SLOT].mBouncesLeft = TRMP_LINE_START_BOUNCES;
+    sTrmpLines[TRMP_LINE_START_SLOT].mBounceCount = 0;
+    sTrmpLines[TRMP_LINE_START_SLOT].mSlotIndex = TRMP_LINE_START_SLOT;
 }
 
 /*
@@ -1760,7 +1784,7 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
         absoluteX = (s16)(-deltaX);
     else
         absoluteX = deltaX;
-    if (absoluteX < 8)
+    if (absoluteX < TRMP_LINE_MIN_SPAN_PX)
         return 0;
 
     deltaY = deltaPixels.y;
@@ -1789,12 +1813,12 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
         int absoluteDirectionX = direction.x;
         if (absoluteDirectionX < 0)
             absoluteDirectionX = -absoluteDirectionX;
-        if (absoluteDirectionX < 1401)
+        if (absoluteDirectionX < TRMP_LINE_MIN_DIRECTION_X)
             return 0;
     }
 
     if (delta.Len() < FX32_CONST(48)) {
-        weightedYProduct = (long long)direction.y * 0xc00 + 0x800;
+        weightedYProduct = (long long)direction.y * FX32_CONST(0.75) + FX32_CONST(0.5);
         weightedY = (int)(weightedYProduct >> 12);
         scaledDirection.x = direction.x;
         scaledDirection.y = direction.y;
