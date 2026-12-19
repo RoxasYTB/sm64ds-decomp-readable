@@ -215,6 +215,18 @@ struct Flags3eb {
 #define CAP_PARAM_TYPE_MASK 0xff
 #define CAP_ICON_NONE 0xff
 
+#define CAP_ICON_KIND_RESPAWNING_LARGE 2 /* mIconKind of TYPE_RESPAWNING_LARGE */
+#define CAP_ICON_KIND_SLIDING 3 /* mIconKind of the sliding caps (TYPE_SLIDE_TOUCH_A and TYPE_SLIDE_SPAWNED) */
+#define CAP_ICON_KIND_RESTING 4 /* mIconKind of the caps that wait, fall or lie dormant */
+#define CAP_MAX_ICON_KIND_WIDE 2 /* highest icon kind types 17 and 4 accept (the others stop at 1) */
+#define CAP_SPAWN_COOLDOWN_FRAMES 3 /* Wait: timer value set after it spawns its landed cap */
+#define CAP_SHADOW_LIFT_BASE_MODELS -10 /* shadow height offset (whole units, shifted by 12) for models 0 and 1 */
+#define CAP_BLINK_SLOW_MASK 4 /* timer bit that toggles the blink in the first half of the countdown */
+#define CAP_BLINK_FAST_MASK 2 /* timer bit that toggles the blink in the last quarter */
+#define CAP_TILT_UPDATE_RATE 4 /* UpdateAngle's third argument for the floor pitch and roll */
+#define CAP_ONE_UP_LOGO_PARAM 8 /* spawnParam of the 1-up logo shown when Yoshi takes the cap */
+#define TAKEN_STEP_PUT_ON 1 /* player puts the cap back on */
+#define TAKEN_STEP_WAIT_ANIM 2 /* wait for the put-on animation to finish, then destroy */
 /* The other mType values, by the state InitResources enters (see the top;
    the header's enum names 4, 6..9 and 19). 5, 11 and 16..18 slide as well. */
 #define TYPE_WAIT 0
@@ -361,7 +373,7 @@ int daObjMarioCap_c::InitResources()
 
     /* Types 17 and 4 accept icon kinds 0..2; every other type only 0..1. */
     if (mType == TYPE_SLIDE_TOUCH_B || mType == TYPE_RESPAWNING) {
-        if (mIconKind > 2)
+        if (mIconKind > CAP_MAX_ICON_KIND_WIDE)
             mIconKind = 0;
     } else {
         if (mIconKind > 1)
@@ -430,7 +442,7 @@ int daObjMarioCap_c::InitResources()
         break;
     case TYPE_WAIT:
         mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
-        mIconKind = 4;
+        mIconKind = CAP_ICON_KIND_RESTING;
         EnterState(&sMarioCapWaitState);
         break;
     case TYPE_TIMED_WAIT:
@@ -439,7 +451,7 @@ int daObjMarioCap_c::InitResources()
         break;
     case TYPE_TOUCH_WAIT:
         mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
-        mIconKind = 4;
+        mIconKind = CAP_ICON_KIND_RESTING;
         EnterState(&sMarioCapTouchWaitState);
         break;
     case TYPE_TIMED_WAIT2:
@@ -465,15 +477,15 @@ int daObjMarioCap_c::InitResources()
         EnterState(&sMarioCapAnimState);
         break;
     case TYPE_FALL:
-        mIconKind = 4;
+        mIconKind = CAP_ICON_KIND_RESTING;
         EnterState(&sMarioCapFallState);
         break;
     case TYPE_DORMANT:
-        mIconKind = 4;
+        mIconKind = CAP_ICON_KIND_RESTING;
         EnterState(&sMarioCapDormantState);
         break;
     case TYPE_RESPAWNING_LARGE:
-        mIconKind = 2;
+        mIconKind = CAP_ICON_KIND_RESPAWNING_LARGE;
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
         param1 = GetParam1() - 0xa; /* low byte 14 becomes 4, matching mType below */
@@ -501,7 +513,7 @@ int daObjMarioCap_c::InitResources()
         mAreaId = -1;           /* not bound to an area */
         /* fallthrough */
     case TYPE_SLIDE_TOUCH_A:
-        mIconKind = 3;
+        mIconKind = CAP_ICON_KIND_SLIDING;
         /* fallthrough */
     case TYPE_RESPAWNING:
         mdCcAc_c.radius = kClsnSizeLarge;
@@ -771,7 +783,7 @@ void daObjMarioCap_c::UpdateMatrix()
         switch (mModelIndex) {
         case 0:
         case 1:
-            off = -10;
+            off = CAP_SHADOW_LIFT_BASE_MODELS;
             break;
         }
         Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
@@ -813,7 +825,7 @@ int daObjMarioCap_c::Wait() {
     if (mCarryMatrix == 0 && !SaveData::HasPlayerLostCap()) {
         if (CAP_TIMER(this) == 0 && mWithMeshClsn.IsOnGround()) {
             if (dActor_c::Spawn(kActorMarioCap, param1 | TYPE_SLIDE_SPAWNED, mPos, 0, mAreaId, -1)) {
-                CAP_TIMER(this) = 3;
+                CAP_TIMER(this) = CAP_SPAWN_COOLDOWN_FRAMES;
             }
         }
         if (DecIfAbove0_Short(&CAP_TIMER(this)) == 1) {
@@ -1004,9 +1016,9 @@ int daObjMarioCap_c::Slide()
     }
     CheckTouch();
     if (CAP_TIMER(this) < mStartTimer >> 1) {
-        mBlinkHidden = (CAP_TIMER(this) & 4) >> 2;
+        mBlinkHidden = (CAP_TIMER(this) & CAP_BLINK_SLOW_MASK) >> 2;
         if (CAP_TIMER(this) < mStartTimer >> 2)
-            mBlinkHidden = (CAP_TIMER(this) & 2) >> 1;
+            mBlinkHidden = (CAP_TIMER(this) & CAP_BLINK_FAST_MASK) >> 1;
     }
     if (mType == TYPE_SLIDE_SPAWNED) {
         mHorzSpeed = 0;
@@ -1043,8 +1055,8 @@ int daObjMarioCap_c::Slide()
                  FX32_CONST(8));
     pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
     roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - DEG(90));
-    UpdateAngle(mAngle.x, pitch, 4, DEG(22.5));
-    UpdateAngle(mAngle.z, roll, 4, DEG(22.5));
+    UpdateAngle(mAngle.x, pitch, CAP_TILT_UPDATE_RATE, DEG(22.5));
+    UpdateAngle(mAngle.z, roll, CAP_TILT_UPDATE_RATE, DEG(22.5));
     return 1;
 }
 
@@ -1085,7 +1097,7 @@ int daObjMarioCap_c::InitTaken()
                 v.y = mPos.y;
                 v.z = mPos.z;
                 v.y += FX32_CONST(100);
-                dActor_c::Spawn(kActor1UpLogo, 8, v, 0, mAreaId, -1);
+                dActor_c::Spawn(kActor1UpLogo, CAP_ONE_UP_LOGO_PARAM, v, 0, mAreaId, -1);
             }
         }
     }
@@ -1137,15 +1149,15 @@ int daObjMarioCap_c::Taken() {
     }
 
     switch (mTakenStep) {
-    case 1:
+    case TAKEN_STEP_PUT_ON:
         if (mPlayer->SetNoControlState(PLAYER_NOCTRL_PUT_CAP_BACK_ON, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
             PlayerRegainCap();
             mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-            mTakenStep = 2;
+            mTakenStep = TAKEN_STEP_WAIT_ANIM;
         }
         break;
-    case 2:
+    case TAKEN_STEP_WAIT_ANIM:
         if (mAnmModel.Finished() != 0) {
             MarkForDestruction();
         }
