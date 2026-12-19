@@ -460,7 +460,7 @@ int daEykn_c::St_Die_Init()
     mWobblePhase = 0;
     PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mStateID = 2;
+    mStateID = STATE_DIE;
     mWobbleAmp = 0x500;
     return 1;
 }
@@ -604,7 +604,7 @@ int daEykn_c::St_Attack_Init()
     mUnusedTimer = 0xf0;
     mShotTimer = 0;
     mCircleAngle = 0;
-    mStateID = 1;
+    mStateID = STATE_ATTACK;
     ResetEyeAnim();
     return 1;
 }
@@ -627,7 +627,7 @@ int daEykn_c::St_Wait_Init()
     else mHorzSpeed = -0xc8;
     ResetEyeAnim();
     mTarget = 0;
-    mStateID = 0;
+    mStateID = STATE_WAIT;
     return 1;
 }
 
