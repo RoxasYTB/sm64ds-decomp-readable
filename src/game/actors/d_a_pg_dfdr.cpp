@@ -54,6 +54,13 @@ enum daPgDfdr_c_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define PG_DFDR_CLSN_SCALE 0x199
+#define PG_DFDR_START_ANGLE_Y 0xdd30 /* InitResources places the penguin at a fixed spot and heading */
+#define PG_DFDR_START_POS_Z 0x182bb8
+#define PG_DFDR_TURN_STEP 0x514 /* per-frame step of the turn toward a step's end heading (about 7.1 degrees) */
+#define PG_DFDR_WALK2_STEP_FRAME_A 10 /* animation frames on which the walk plays a footstep sound */
+#define PG_DFDR_WALK2_STEP_FRAME_B 22
+#define PG_DFDR_BACK_STEP_FRAME_A 9 /* same for the backwards walk */
+#define PG_DFDR_BACK_STEP_FRAME_B 22
 
 struct BMD_File;
 struct BTP_File;
@@ -117,11 +124,11 @@ s32 daPgDfdr_c::InitResources() {
                              *(BTP_File *)gPgDfdrPenguinWait1TextureSequenceFile.filePtr);
     mTextureSequence.SetFile(*(BTP_File *)gPgDfdrPenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
-    mAngle.y = 0xdd30;
+    mAngle.y = PG_DFDR_START_ANGLE_Y;
     mPrevAngle.y = mAngle.y;
     mPos.x = FX32_CONST(1732);
     mPos.y = FX32_CONST(3250);
-    mPos.z = 0x182bb8;
+    mPos.z = PG_DFDR_START_POS_Z;
     UpdateModelMatrix();
 
     file = dBgW_Kc::LoadFile(gPenguinCollisionFile);
@@ -217,7 +224,7 @@ int daPgDfdr_c::StateTurn() {
     if (DecIfAbove0_Byte(&mTimer) == 0) {
         unsigned char step = mStepIndex;
         short endHeading = sPgDfdrPatrolSteps[step].endHeading;
-        if (ApproachLinear(mAngle.y, endHeading, 0x514) != 0) {
+        if (ApproachLinear(mAngle.y, endHeading, PG_DFDR_TURN_STEP) != 0) {
             SetState(kStateWalk);
         }
     }
@@ -267,11 +274,11 @@ int daPgDfdr_c::StateWalk() {
     {
         unsigned short frame = (unsigned short)(mAnmModel.currFrame >> 12);
         if (mAnmModel.file == (BCA_File *)gPenguinWalk2AnimationFile.filePtr) {
-            if (frame == 10 || frame == 22) {
+            if (frame == PG_DFDR_WALK2_STEP_FRAME_A || frame == PG_DFDR_WALK2_STEP_FRAME_B) {
                 PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
             }
         } else if (mAnmModel.file == (BCA_File *)gPenguinBackAnimationFile.filePtr) {
-            if (frame == 9 || frame == 22) {
+            if (frame == PG_DFDR_BACK_STEP_FRAME_A || frame == PG_DFDR_BACK_STEP_FRAME_B) {
                 PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
             }
         }

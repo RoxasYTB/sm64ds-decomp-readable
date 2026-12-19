@@ -44,6 +44,8 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define PIANO_SHADOW_ALPHA 15
+#define PIANO_CLSN_REACH FX32_CONST(36) /* the second cylinder sits this far ahead of the piano along its heading */
+#define PIANO_TURN_STEP 0x200 /* per-frame step of the turn toward the target (about 2.8 degrees) */
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -82,7 +84,7 @@ int daPiano_c::InitResources() {
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mWithMeshClsn.Init(this, FX32_CONST(345), FX32_CONST(345), 0, 0);
-    for (i = 0, cylinder = mCylinderClsn; i < 2; i++) {
+    for (i = 0, cylinder = mCylinderClsn; i < PIANO_NUM_CYLINDER_CLSN; i++) {
         /* Sensor cylinders, 155.0 radius by 250.0 tall, tracking mPos.
          * 0x200004 is enemy | char-projectile: what can hit the piano.
          * Players are Hurt manually (StateAttack), not via dCc. */
@@ -216,8 +218,8 @@ void daPiano_c::StateSearch() {
     }
 
     tip = this->mPos;
-    tip.x += FX_MUL(FX_SinIdx((u16)this->mAngle.y >> 4), 0x24000);
-    tip.z += FX_MUL(FX_CosIdx((u16)this->mAngle.y >> 4), 0x24000);
+    tip.x += FX_MUL(FX_SinIdx((u16)this->mAngle.y >> 4), PIANO_CLSN_REACH);
+    tip.z += FX_MUL(FX_CosIdx((u16)this->mAngle.y >> 4), PIANO_CLSN_REACH);
 
     this->mCylinderClsn[0].pos = this->mPos;
     this->mCylinderClsn[1].pos = tip;
@@ -281,7 +283,7 @@ void daPiano_c::StateAttack() {
         Vec3_Sub(&diff, &this->mPos, &target->mPos);
         dist = VEC_Mag(&diff);
         ApproachLinear(this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &this->mTarget->mPos),
-                       0x200);
+                       PIANO_TURN_STEP);
         this->mAngle.y = this->mPrevAngle.y;
         if (dist > FX32_CONST(939)) {
             if ((u16)(this->mAnmModel.currFrame >> 12) == 0) {
@@ -299,8 +301,8 @@ void daPiano_c::StateAttack() {
     this->mAnmModel.Advance();
 
     tip = this->mPos;
-    tip.x += FX_MUL(FX_SinIdx((u16)this->mAngle.y >> 4), 0x24000);
-    tip.z += FX_MUL(FX_CosIdx((u16)this->mAngle.y >> 4), 0x24000);
+    tip.x += FX_MUL(FX_SinIdx((u16)this->mAngle.y >> 4), PIANO_CLSN_REACH);
+    tip.z += FX_MUL(FX_CosIdx((u16)this->mAngle.y >> 4), PIANO_CLSN_REACH);
 
     this->mCylinderClsn[0].pos = this->mPos;
     this->mCylinderClsn[1].pos = tip;

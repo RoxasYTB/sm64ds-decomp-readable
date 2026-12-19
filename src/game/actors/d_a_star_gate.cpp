@@ -44,6 +44,10 @@ enum d_a_star_gate_AssetId {
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES 28
+#define STAR_GATE_SPECIAL_STAR_COUNT 0x50 /* the gate that needs 80 stars: opened with the big door animation */
+#define STAR_GATE_UNLOCKED_FLAG 0x8000 /* gSaveBlock.file.flags1 bit 15 + saveFlag: this gate was unlocked */
+#define STAR_GATE_KUPPA_MSG 0x87 /* StartKuppaMsgBgm's argument, same as daDoor */
+#define STAR_GATE_MSG_LAST_ARG_BOSS 2 /* value of ShowMessage's unexplained last parameter that boss talks pass (ordinary NPCs pass 0) */
 #define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES_LIMIT 8
 
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
@@ -233,7 +237,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
 
     if (IsInFrontOfPlayer(player)) {
         entry = &sStarGateInfos[param1];
-        isSpecial = entry->numStars == 0x50;
+        isSpecial = entry->numStars == STAR_GATE_SPECIAL_STAR_COUNT;
         notEnoughStars = NumStars() < entry->numStars;
         isMario = gSaveBlock.file.mCharacter == PLAYER_CHAR_MARIO;
 
@@ -242,7 +246,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
            Otherwise it shows its message (or, for Mario with enough stars,
            starts the unlock talk) and falls back to TryOpenDoor when that
            call returns 0. */
-        if (!(gSaveBlock.file.flags1 & (0x8000 << entry->saveFlag))) {
+        if (!(gSaveBlock.file.flags1 & (STAR_GATE_UNLOCKED_FLAG << entry->saveFlag))) {
             if (!isSpecial || (mScale.z > 0 && (notEnoughStars || !isMario))) {
                 Vector3 messagePos(mPos.x, mPos.y + FX32_CONST(180), mPos.z);
 
@@ -250,7 +254,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
                     if (daDoor_c::IsKuppaMsgBgmOver() == 0)
                         return true;
                     messageID = isMario ? entry->notEnoughStarsMsgID : entry->notMarioMsgID;
-                    if (player->ShowMessage(*this, messageID, &messagePos, 0, 2) != 0) {
+                    if (player->ShowMessage(*this, messageID, &messagePos, 0, STAR_GATE_MSG_LAST_ARG_BOSS) != 0) {
                         if (isSpecial)
                             player->OpenBigDoor();
                         ChangeState(&ST_TALKING_TO_PLAYER, player);
@@ -272,7 +276,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
     PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
-    daDoor_c::StartKuppaMsgBgm(0x87);
+    daDoor_c::StartKuppaMsgBgm(STAR_GATE_KUPPA_MSG);
     return true;
 }
 
@@ -281,7 +285,7 @@ bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
 bool daStarGate_c::St_TalkingToPlayer_Main(daPly_c *player) {
     daDoor_c::UpdateKuppaMsgBgm();
     if (player->GetTalkState() == PLAYER_TALK_NONE) {
-        if (sStarGateInfos[param1].numStars == 0x50) {
+        if (sStarGateInfos[param1].numStars == STAR_GATE_SPECIAL_STAR_COUNT) {
             TryOpenDoor(player);
         } else if (!IsInFrontOfPlayer(player)) {
             ChangeState(&ST_STAY_CLOSED, player);
@@ -303,7 +307,7 @@ bool daStarGate_c::St_Unlocking_Main(daPly_c *player) {
     if (!player->IsOpeningDoorWithStar()) {
         daStarGateInfo *entry = &sStarGateInfos[param1];
         s8 sh = entry->saveFlag;
-        gSaveBlock.file.flags1 |= 0x8000 << sh;
+        gSaveBlock.file.flags1 |= STAR_GATE_UNLOCKED_FLAG << sh;
         TryOpenDoor(player);
     }
     return true;
