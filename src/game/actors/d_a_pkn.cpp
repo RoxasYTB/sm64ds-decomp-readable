@@ -41,6 +41,23 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PKN_POS_SHIFT 3
+#define PKN_BUBBLE_DIST 0xe0 /* units in front of the Piranha that its bubble sits */
+#define PKN_KILL_MODE 1 /* last argument of UpdateKillByInvincibleChar */
+#define PKN_KILLED_BY_INVINCIBLE_CHAR 2 /* its result once the Piranha is killed */
+#define PKN_BGM_FADE_RATE 0x1451 /* PlaySub fade rate of the Pukkun music */
+#define PKN_BITE_FRAME_1 0x10 /* frames of the bite animation on which the attack sound plays */
+#define PKN_BITE_FRAME_2 0x20
+#define PKN_BITE_FRAME_3 0x34
+#define PKN_BITE_FRAME_4 0x4b
+#define PKN_SHRINK_STEP 0xa3 /* scale lost per frame while it shrinks away (~0.04) */
+#define PKN_REGROW_START_SCALE 0x4cc /* scale it starts regrowing from (~0.3) */
+#define PKN_REGROW_STEP 0x52 /* scale gained per frame while it regrows (~0.02) */
+#define PKN_HEAD_BONE 6 /* animation transform of the head, which the head collider follows */
+#define PKN_HEAD_LIFT_UNITS 0x14 /* the head collider drops by sin(pitch) times this many units */
+#define PKN_BUBBLE_PEAK_FRAME 0x28 /* animation frame at which the bubble is smallest */
+#define PKN_BUBBLE_GROWTH_DIVISOR 10 /* the bubble grows by a tenth of a unit per frame away from that frame... */
+#define PKN_BUBBLE_BASE_SCALE 0x400 /* ...on top of this base scale (0.25) */
+#define PKN_BUBBLE_RAISE_UNITS 0x18 /* the bubble rises by this times its scale offset */
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define PKN_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_FIRE)
@@ -195,9 +212,9 @@ int daPkn_c::InitResources()
         int z0 = mPos.z;
         int cosv = FX_CosIdx(ang);
         int sinv = FX_SinIdx(ang);
-        int z = cosv * 0xe0 + z0;
+        int z = cosv * PKN_BUBBLE_DIST + z0;
         int y = y0 + FX32_CONST(55.5);
-        int x = sinv * 0xe0 + mPos.x;
+        int x = sinv * PKN_BUBBLE_DIST + mPos.x;
         mBubblePos.x = x;
         mBubblePos.y = y;
         mBubblePos.z = z;
@@ -215,9 +232,9 @@ int daPkn_c::Behavior()
     int r;
     int old;
     int cur;
-    r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 1);
+    r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, PKN_KILL_MODE);
     if (r != 0) {
-        if (r == 2) {
+        if (r == PKN_KILLED_BY_INVINCIBLE_CHAR) {
             mCoinType = ENEMY_COIN_NONE;
             mState = STATE_GONE;
             mScale.x = 0;
@@ -237,7 +254,7 @@ int daPkn_c::Behavior()
     mStateTimer++;
     cur = mState;
     if (old != cur) {
-        if (cur == 5) {
+        if (cur == STATE_DIE) {
             mFlags &= ~PKN_FLAGS_BASE;
         }
         mStateTimer = 0;
@@ -324,10 +341,10 @@ void daPkn_c::StateSleep()
     }
     mLoopSoundHandle = Sound::PlayLong(mLoopSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_PKF_SLEEP_LV, mCamSpacePos, 0);
     if (mPlayerDist < FX32_CONST(850)) {
-        Sound::PlaySub(NCS_BGM_PUKKUN, 0, SOUND_VOLUME_MAX, 0x1451, 0);
+        Sound::PlaySub(NCS_BGM_PUKKUN, 0, SOUND_VOLUME_MAX, PKN_BGM_FADE_RATE, 0);
         mSubSoundFadedOut = 0;
     } else if (mSubSoundFadedOut == 0) {
-        if (Sound::PlaySub(NCS_BGM_PUKKUN, SOUND_VOLUME_MAX, 0, 0x1451, 0))
+        if (Sound::PlaySub(NCS_BGM_PUKKUN, SOUND_VOLUME_MAX, 0, PKN_BGM_FADE_RATE, 0))
             mSubSoundFadedOut = 1;
     }
     CheckHits();
@@ -351,8 +368,8 @@ void daPkn_c::StateBite()
 
     mClsnEnabled = 1;
 
-    if (mAnmModel.WillHitFrame(0x10) || mAnmModel.WillHitFrame(0x20) ||
-        mAnmModel.WillHitFrame(0x34) || mAnmModel.WillHitFrame(0x4b)) {
+    if (mAnmModel.WillHitFrame(PKN_BITE_FRAME_1) || mAnmModel.WillHitFrame(PKN_BITE_FRAME_2) ||
+        mAnmModel.WillHitFrame(PKN_BITE_FRAME_3) || mAnmModel.WillHitFrame(PKN_BITE_FRAME_4)) {
         PlayBank3SoundAt(NCS_SE_SCT_PKF_ATTACK, &mCamSpacePos);
     }
 
@@ -533,7 +550,7 @@ void daPkn_c::StateShrink()
                                              mPos.y + FX32_CONST(30), mPos.z, 0, 0);
 
     if (scale > 0) {
-        scale = scale - 0xa3;
+        scale = scale - PKN_SHRINK_STEP;
     } else {
         scale = 0;
         if (mCoinType != ENEMY_COIN_NONE) {
@@ -566,9 +583,9 @@ void daPkn_c::StateRegrow()
     mClsnEnabled = 0;
     v = mScale.x;
     if (mStateTimer == 0)
-        v = 0x4cc;
+        v = PKN_REGROW_START_SCALE;
     if (v < FX32_CONST(1)) {
-        v += 0x52;
+        v += PKN_REGROW_STEP;
     } else {
         mState = STATE_WAIT;
         v = FX32_CONST(1);
@@ -727,27 +744,27 @@ void daPkn_c::UpdatePose()
     mHeadClsnOffset.y = 0;
     mHeadClsnOffset.z = 0;
     gScratchMtx = saved;
-    MTX_Concat43(&mAnmModel.data.transforms[6], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&mAnmModel.data.transforms[PKN_HEAD_BONE], &gScratchMtx, &gScratchMtx);
     mHeadClsnOffset.x = gScratchMtx.t.x;
     mHeadClsnOffset.y = gScratchMtx.t.y;
     mHeadClsnOffset.z = gScratchMtx.t.z;
-    Vec3_LslInPlace(&mHeadClsnOffset, 3);
+    Vec3_LslInPlace(&mHeadClsnOffset, PKN_POS_SHIFT);
     VEC_Subtract(&mHeadClsnOffset, &mPos, &mHeadClsnOffset);
 
     /* Still a hand-indexed FX_SinIdx: through the inline the table base loads
        before mHeadClsnOffset.y and ang.x, and no spelling tried (local, index
        local, y read first, split subtraction) gets the ROM's order back. */
-    mHeadClsnOffset.y -= FX_SinCosTable_[((u16)ang.x >> 4) << 1] * 0x14 + FX32_CONST(50);
+    mHeadClsnOffset.y -= FX_SinCosTable_[((u16)ang.x >> 4) << 1] * PKN_HEAD_LIFT_UNITS + FX32_CONST(50);
     mHeadClsnOffset.z += FX32_CONST(50);
 
     bubblePos = mPos;
 
     {
         int rr = ((u32)(mAnmModel.currFrame << 4) >> 0x10);
-        int d = rr - 0x28;
+        int d = rr - PKN_BUBBLE_PEAK_FRAME;
         if (d < 0)
             d = -d;
-        scale = ((d << 12) / 10) + 0x400;
+        scale = ((d << 12) / PKN_BUBBLE_GROWTH_DIVISOR) + PKN_BUBBLE_BASE_SCALE;
         if (scale < FX32_CONST(0.5))
             scale = FX32_CONST(0.5);
         mBubbleScale.x = scale;
@@ -755,10 +772,10 @@ void daPkn_c::UpdatePose()
         mBubbleScale.z = scale;
     }
 
-    bubblePos.x += FX_SinIdx((u16)mAngle.y >> 4) * 0xe0;
+    bubblePos.x += FX_SinIdx((u16)mAngle.y >> 4) * PKN_BUBBLE_DIST;
     scale = scale - FX32_CONST(0.75);
-    bubblePos.z += FX_CosIdx((u16)mAngle.y >> 4) * 0xe0;
-    bubblePos.y += scale * 0x18 + FX32_CONST(56);
+    bubblePos.z += FX_CosIdx((u16)mAngle.y >> 4) * PKN_BUBBLE_DIST;
+    bubblePos.y += scale * PKN_BUBBLE_RAISE_UNITS + FX32_CONST(56);
 
     mBubblePos = bubblePos;
 
