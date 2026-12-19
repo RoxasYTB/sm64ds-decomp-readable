@@ -676,9 +676,9 @@ void daObjTatefuda_c::Talk()
             if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
                 if (mPoundsLeft == 1) {
                     if ((player)->IsSignAnim(1) != 0 || (player)->IsSignAnim(0) != 0) {
-                        player->SetSignAnim(2, 0x40000000, FX32_ONE, 0);
+                        player->SetSignAnim(2, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                     } else if ((player)->IsSignAnim(2) != 0 && player->FinishedAnim() != 0) {
-                        player->SetSignAnim(3, 0x40000000, FX32_ONE, 0);
+                        player->SetSignAnim(3, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                     } else if ((player)->IsSignAnim(3) != 0 && player->FinishedAnim() != 0) {
                         player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                     }

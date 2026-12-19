@@ -606,7 +606,7 @@ int daKing_Donketu_c::UpdateDefeat() {
             found->MarkForDestruction();
         }
         if (spawned != 0) {
-            cam->mFlags &= ~8;
+            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             MarkForDestruction();
         }
     }
@@ -1443,7 +1443,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     cam->SetPos(ps);
 
     if (player->GetTalkState() == PLAYER_TALK_NONE) {
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
         Sound_SetRange7();
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);

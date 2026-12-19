@@ -62,7 +62,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 void daObj_Mip_Key_c::FinishConversation() {
     Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
     Message::EndTalk();
-    gCamera->mFlags &= ~8;
+    gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
     MarkForDestruction();
 }

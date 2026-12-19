@@ -645,7 +645,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
         this->mFlags |= MFLAG_CLIP_BEHAVIOR;
         OpenCannonInCurLevel();
         this->mCannonOpened = 1;
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         ChangeState(kStateIdle);
         return;
     }

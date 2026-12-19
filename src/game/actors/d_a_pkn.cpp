@@ -625,7 +625,7 @@ int daPkn_c::CheckHits()
                     v.z = mPos.z;
                     actor->Hurt(v, 3, FX32_CONST(12), 1, 0, 1);
                     mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-                    mAnmModel.SetFlags(0x40000000);
+                    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
                     mState = STATE_WAKE;
                     PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
                     return 0;

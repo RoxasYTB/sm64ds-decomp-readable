@@ -509,7 +509,7 @@ void daKuriKing_c::UpdateDefeat() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_DOWN, &this->mCamSpacePos);
         SetOtherCopiesShouldRender(1);
         LaunchVanishCopies();
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
         Sound_SetRange0();
@@ -753,7 +753,7 @@ void Sound_SetRange5(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
         return;
-    gCamera->mFlags &= ~8;
+    gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
     Sound_SetRange5();
     Message::EndTalk();

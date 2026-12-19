@@ -210,7 +210,7 @@ int daEykn_c::UpdateEyeAnim()
     case BLINK_STEP_CLOSE_1:
     case BLINK_STEP_CLOSE_2:
         mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mTextureSequence.SetFlags(0x40000000);
+        mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
         mTextureSequence.speed = FX32_ONE;
         mTextureSequence.currFrame = 0;
         mSubState++;
@@ -220,7 +220,7 @@ int daEykn_c::UpdateEyeAnim()
         if (mTextureSequence.Finished() != 0) {
             mTextureSequence.SetFile(*(BTP_File *)gEyknOpenTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
                                      0);
-            mTextureSequence.SetFlags(0x40000000);
+            mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
             mTextureSequence.speed = FX32_ONE;
             mTextureSequence.currFrame = 0;
             mSubState++;
@@ -244,7 +244,7 @@ int daEykn_c::UpdateEyeAnim()
 void daEykn_c::ResetEyeAnim()
 {
     mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mTextureSequence.SetFlags(0x40000000);
+    mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
     mTextureSequence.speed = FX32_ONE;
     mTextureSequence.currFrame = 0;
     mSubState = BLINK_STEP_IDLE;
@@ -452,7 +452,7 @@ int daEykn_c::St_Die_Init()
     else
         mDeathSpinSpeed = -0x2500;
     mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.SetFlags(0x40000000);
+    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mAnmModel.speed = FX32_CONST(2.5);
     mAnmModel.currFrame = 0;
     mSubState = DIE_STEP_WOBBLE;

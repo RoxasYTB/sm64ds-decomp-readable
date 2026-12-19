@@ -292,7 +292,7 @@ int daBtn_c::InitResources() {
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gBattanKingModelFile.filePtr,
                                  *(BTP_File *)gBattanKingTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gBattanKingTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mTextureSequence.SetFlags(0x40000000);
+        mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
         mTextureSequence.speed = FX32_ONE;
         mTextureSequence.currFrame = 0;
         mStarID = (param1 & 0xf);

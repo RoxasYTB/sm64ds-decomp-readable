@@ -177,7 +177,7 @@ int daC_Jugem_c::StateIntroMain() {
     mTimer++;
     if (mTimer > 100) {
         if (Sound::PlaySub(NCS_BGM_WAKEUP, 0x7f, 0, 0x7222, false) != 0) {
-            cam->mFlags &= ~8;
+            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             mHorzSpeed = 0;
             mTimer = 0;
             mAuxCounter = 0;

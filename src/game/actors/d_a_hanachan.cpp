@@ -448,7 +448,7 @@ void daHanachan_c::StateMoveStartMain() {
                         mVertAccel = -FX32_CONST(4);
                     }
                 }
-                gCamera->mFlags &= ~8;
+                gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                 mDriveCamera = 0;
                 SetState(STATE_MOVE);
             }

@@ -2111,7 +2111,7 @@ int daIwante_c::BodyTalkExecute() {
     } else {
         if (mTalkPlayer != 0) {
             if (mTalkPlayer->GetTalkState() < 0) {
-                cam->mFlags &= ~8;
+                cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                 Message::EndTalk();
                 if (sHandsAlive == HANDS_BOTH) {
                     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);

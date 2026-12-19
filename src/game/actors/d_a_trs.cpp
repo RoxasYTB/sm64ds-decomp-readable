@@ -1068,7 +1068,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         Sound_SetRange0();
         this->mTrsFlags &= ~TRS_FLAG_CAM_HELD;
         {
-            gCamera->mFlags &= ~8;
+            gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         }
         break;
     }
@@ -1262,7 +1262,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mState = KEY_BOO_STATE_CHASE;
         this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
         this->mAttackTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 0x3f) + 180;
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         rr = RandomIntInternal(&gActorRng.value);
         this->mNextRelocateTimer = ((rr >> 0x10) % 150) + 300;
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);

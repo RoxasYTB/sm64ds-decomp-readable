@@ -370,7 +370,7 @@ void daObjKey_c::StateFlyToCenter()
                     mStep++;
                     mStateTimer = 0;
                     mdCcAcPos_c.flags &= ~CC_DISABLED;
-                    cam->mFlags &= ~8;
+                    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                     mFlags &= ~FLAG_CAM_TAKEOVER;
                     gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
                 }
@@ -522,7 +522,7 @@ void daObjKey_c::StateStarJump()
             return;
         cam->SetLookAt(mSavedCamLookAt);
         cam->SetPos(mSavedCamPos);
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         mFlags &= ~FLAG_CAM_TAKEOVER;
         gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
         mStep++;
@@ -612,7 +612,7 @@ void daObjKey_c::StateDrop()
             return;
         cam->SetLookAt(mSavedCamLookAt);
         cam->SetPos(mSavedCamPos);
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         mFlags &= ~FLAG_CAM_TAKEOVER;
         gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
         mStep++;

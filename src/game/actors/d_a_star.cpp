@@ -2584,7 +2584,7 @@ void daStar_c::StepCameraCutscene() {
         mCamSeq += 1;
         break;
     case 0x1f5:
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         mFlags &= ~CUTSCENE_FLAG;
         gNextActorUpdateMask &= ~CUTSCENE_FLAG;
         mCamSeq = 0xffff;

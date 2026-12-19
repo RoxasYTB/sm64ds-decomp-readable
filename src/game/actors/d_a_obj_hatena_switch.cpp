@@ -120,7 +120,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
 
     BCA_File *anim = dExtFrameCtrl_c::LoadFile(gHatenaSwitchAnimationFile);
     mAnmModel.SetAnim(anim, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.SetFlags(0x40000000);
+    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mAnmModel.speed = FX32_ONE;
     UpdateModelTransform();
 

@@ -216,7 +216,7 @@ int daBombking_c::TickDefeated() {
         return 1;
     }
 
-    cam->mFlags &= ~8;
+    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     v.x = 0;
     v.y = 0;
     v.z = 0;
@@ -631,7 +631,7 @@ int daBombking_c::TickHomeTalk() {
         this->mPrevAngle.y = this->mAngle.y;
         return 1;
     }
-    cam->mFlags &= ~8;
+    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     if ((&this->mBlendAnmModel)->Finished()) {
         KingBobOmb_SetState(&sBombkingChaseState);
     }
