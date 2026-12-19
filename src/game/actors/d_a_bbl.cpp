@@ -9,6 +9,8 @@
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -82,7 +84,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
  * gravity -- collide with the mesh. */
 int daBbl_c::Behavior() {
     int flags = mFlags;
-    int held = (flags & 0x20000) != 0;
+    int held = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
 
     if (held) {
         if (mState->mExecute != 0)
@@ -91,7 +93,7 @@ int daBbl_c::Behavior() {
     }
 
     {
-        int dying = (flags & 0x40000) != 0;
+        int dying = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
         if (dying)
             return 1;
     }

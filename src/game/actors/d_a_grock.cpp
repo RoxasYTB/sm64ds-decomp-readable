@@ -134,7 +134,7 @@ void daGrock_c::HandleCylinderHit() {
         return;
 
     if ((hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) != 0) {
-        if (other->param1 == 2) {
+        if (other->param1 == PLAYER_CHAR_WARIO) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
             MarkForDestruction();
             TriplePoofDust();
