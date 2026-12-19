@@ -239,7 +239,7 @@ void dScStarSel_c::RenderLifeCount() {
         x = 16;
         y = 172;
     }
-    OAM::Render(0, OAM::LIFE_ICONS[mLifeIcon], x, y + 8, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, OAM::LIFE_ICONS[mLifeIcon], x, y + 8, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     OAM::Render(0, &OAM::TIMES, x + 16, y + 8, -1, -1, 0);
     CalculateDigits((unsigned short)gNumLives);
     {

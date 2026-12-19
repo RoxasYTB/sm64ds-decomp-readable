@@ -680,9 +680,9 @@ void dScEntry_c::RenderSoundSettings() {
     /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
     int arrowY = (mStepWork[1] & 8) ? 172 : 174;
-    OAM::Render(false, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-    OAM::Render(false, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-    OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* Per frame of the sound settings: leave, or change the sound mode and the backlight. */
@@ -820,7 +820,7 @@ void dScEntry_c::EnterSoundSettings() {
 void dScEntry_c::RenderControlSettings() {
     int *tbl = sControllerModeTextsByLanguage[GetLanguageIndex()];
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
-    OAM::Render(false, attr, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, attr, 128, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 
     int cursorX, cursorY;
     unsigned char idx = mSelectedIcon;
@@ -1136,7 +1136,7 @@ void dScEntry_c::RenderWinCounts() {
                     *q = (val & ~0x3ff) | ((tens + ((u32)(val << 22) >> 22)) & 0x3ff);
                 }
             }
-            p = (int *)OAM::Render(false, sDigitSprite, 216, yBase + yOff, 8, -1, 0x1000, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, 216, yBase + yOff, 8, -1, FX32_ONE, 0);
             if (p != 0) {
                 int *q = (p + 1);
                 int val = *q;
@@ -1223,7 +1223,7 @@ void dScEntry_c::EnterRematchPrompt() {
 /* Draws the results: the title, every score and the win or lose text. */
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
-    OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     RenderPlayerScores();
 
     u8 *p = gVsRoundWinners + id;
@@ -1449,7 +1449,7 @@ void dScEntry_c::EnterMatchLoading() {
 
 /* Draws the course select title. */
 void dScEntry_c::RenderCourseSelectTitle() {
-    OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* Per frame of the course select: follows the host's pick and its go signal. */
@@ -1713,7 +1713,7 @@ void dScEntry_c::RenderWaitingText() {
             } else {
                 y = 96;
             }
-            OAM::Render(true, glyph, 128, y, -1, -1, 0x1000, 0);
+            OAM::Render(true, glyph, 128, y, -1, -1, FX32_ONE, 0);
             if (glyph->attr3 == 0xffff)
                 break;
             ++glyph;
@@ -1861,7 +1861,7 @@ void dScEntry_c::RenderRecruitText() {
                 y = 28;
             }
 
-            OAM::Render(true, attr, 128, y, -1, -1, 0x1000, 0);
+            OAM::Render(true, attr, 128, y, -1, -1, FX32_ONE, 0);
 
             if (attr->attr3 == 0xffff)
                 break;

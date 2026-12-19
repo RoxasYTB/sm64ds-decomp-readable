@@ -810,9 +810,9 @@ s32 dScMiniGm_c::Render()
     int scale;
 
     if (gMgSaveDirty == 1) {
-        OAM::Render(0, sMiniGmSavingCaption, 128, 164, -1, 0, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, sMiniGmSavingCaption, 128, 164, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
     } else {
-        OAM::Render(0, sMiniGmCaption, 128, 164, -1, 0, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, sMiniGmCaption, 128, 164, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
     }
 
     y0 = 0x18;

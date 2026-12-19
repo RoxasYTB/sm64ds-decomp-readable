@@ -595,7 +595,7 @@ int dCamera_c::Render()
         s32 flags = mFlags;
         if (!(flags & CAM_FLAG_SCRIPT_HOLD)) {
             if ((u8 *)mMode == &sCameraModeInsideCannon) {
-                OAM::Render(0, &sCannonReticleSprite, 0x80, 0x60, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &sCannonReticleSprite, 0x80, 0x60, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 G2_SetBlendAlpha(0x10, 0x2f, 0xc, 6);
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {

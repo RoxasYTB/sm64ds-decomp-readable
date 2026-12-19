@@ -342,7 +342,7 @@ int Session_IsHandshakeDone(void) {
 void Session_DrawLinkIcon(void) {
     if (gSessionState != SESSION_NONE) {
         struct OamAttr *oam = gLinkIconOamTable[Link_GetSignalLevel()];
-        OAM::Render(false, oam, 8, 184, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(false, oam, 8, 184, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
     Session_DrawStub();
 }

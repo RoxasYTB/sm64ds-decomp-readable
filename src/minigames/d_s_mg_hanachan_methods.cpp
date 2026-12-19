@@ -499,7 +499,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
         px = pos.y >> 12;
         py = pos.x >> 12;
         a2i = GetFlag(i);
-        OAM::Render(0, sWigglerSprites[a2i], py, px, res, -1, 0x1000, (u16)rot);
+        OAM::Render(0, sWigglerSprites[a2i], py, px, res, -1, FX32_ONE, (u16)rot);
         if (i == 0) {
             if (bloom != 0) {
                 if (IsStarVisible() != 0) {

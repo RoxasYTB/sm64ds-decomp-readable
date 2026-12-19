@@ -820,9 +820,9 @@ void Message::Update() {
             int r5 = gMsgChoicePositions[gMsgChoiceIndex] + gMsgBoxLeft + 12;
             int r4 = gMsgBoxTop + (gMsgChoiceLine * 16) + 14;
             if (gGlobalTimer & (0x10 / gFrameStep)) {
-                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
@@ -854,9 +854,9 @@ void Message::Update() {
             int r5 = gMsgBoxLeft + 12;
             int r4 = gMsgBoxTop + (gMsgChoicePositions[gMsgChoiceIndex] * 16) + 14;
             if (gGlobalTimer & (0x10 / gFrameStep)) {
-                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
@@ -934,9 +934,9 @@ void Message::Update() {
             int r5 = gMsgBoxLeft + 12;
             int r4 = gMsgBoxTop + (gMsgChoicePositions[gMsgChoiceIndex] * 16) + 14;
             if (gGlobalTimer & (0x10 / gFrameStep)) {
-                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
@@ -962,9 +962,9 @@ void Message::Update() {
                 return;
             }
             if (gMsgBoxStyle != 0) {
-                OAM::Render(0, &gMessageWaitMarkerTinted, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageWaitMarkerTinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageWaitMarker, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageWaitMarker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }

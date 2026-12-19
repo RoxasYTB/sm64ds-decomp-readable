@@ -924,12 +924,12 @@ void dScStage_c::RenderBouncingArrows() {
     paused = gGamePaused;
     if ((paused == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
         (paused != 0 && (unsigned char)(sPauseState + 0xf7) <= 2u)) {
-        OAM::Render(0, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     } else {
-        OAM::Render(0, OAM::BOUNCING_ARROW, 12, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 244, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 12, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 244, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 }
 /* Draws the level clear screen: the cycling message palette and the course clear text. */
@@ -951,40 +951,40 @@ void dScStage_c::LC_Render() {
     if (SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1 &&
         SublevelToLevel(gLastCourseSublevel) < COURSE_PEACH_SLIDER) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 
     if (sLevelClearNewRecord != 0) {
         if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1) {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else
-                OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else
-                OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 
@@ -1337,7 +1337,7 @@ void dScStage_c::PS_Render() {
     }
 
     if (IsVsMode() && gSessionState == SESSION_NONE) {
-        OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     } else if (sPauseState == PAUSE_STATE_CASTLE || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                                     (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS))) {
         int star;
@@ -1353,17 +1353,17 @@ void dScStage_c::PS_Render() {
         }
         if (sPauseState == PAUSE_STATE_CASTLE && sCourseArrowsHidden == 0) {
             if (sPressedPauseArrow == 1) {
-                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 18, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 18, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, 18, 16);
             } else {
-                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 20, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 20, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, 20, 16);
             }
             if (sPressedPauseArrow == 2) {
-                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, 238, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, 238, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, 238, 16);
             } else {
-                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, 236, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, 236, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, 236, 16);
             }
         }
@@ -3276,15 +3276,15 @@ void dScStage_c::RenderVsModeNewStar() {
     sVsNewStarTimer = timer - gFrameStep;
     if (sVsNewStarTimer % 60 >= 10) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         if (sVsNewStarSoundPlayed != 0)
             return;
         Sound_PlayBank2_2D(NCS_SE_SYS_ATTENTION);
@@ -3319,15 +3319,15 @@ void dScStage_c::RenderVsModeCountdown() {
         return;
     if (gVsCountdownNumber != 0) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
-            OAM::Render(0, &OAM::VS_GET_THE_STAR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         OAM::Render(0, OAM::VS_RED_NUMBERS[3 - gVsCountdownNumber], 128, 80, -1, -1, 0x1000, 0x1000, 0,
                     -1);
         return;
@@ -3335,15 +3335,15 @@ void dScStage_c::RenderVsModeCountdown() {
     if (sVsCountdownTimer == 0)
         return;
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-        OAM::Render(0, &OAM::VS_GO_ES, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_ES, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-        OAM::Render(0, &OAM::VS_GO_IT, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_IT, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-        OAM::Render(0, &OAM::VS_GO_DE, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_DE, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-        OAM::Render(0, &OAM::VS_GO_FR, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_FR, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else
-        OAM::Render(0, &OAM::VS_GO, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::VS_GO, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* The stars all players have collected in this VS round. */

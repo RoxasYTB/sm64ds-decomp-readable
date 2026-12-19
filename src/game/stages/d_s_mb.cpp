@@ -164,8 +164,8 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                     y = 128;
                 }
 
-                OAM::Render(false, sprite, 128, y, -1, -1, 0x1000, 0);
-                OAM::Render(true, sprite, 128, y, -1, -1, 0x1000, 0);
+                OAM::Render(false, sprite, 128, y, -1, -1, FX32_ONE, 0);
+                OAM::Render(true, sprite, 128, y, -1, -1, FX32_ONE, 0);
 
                 if (sprite->attr3 == 0xffff)
                     break;
@@ -179,7 +179,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                     mStillTimer = 120;
             }
         } else {
-            OAM::Render(0, sprite, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, sprite, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             OAM::RenderSub(sprite, 128, 128);
             mStillTimer -= gFrameStep;
             mSpinAngle = 0;

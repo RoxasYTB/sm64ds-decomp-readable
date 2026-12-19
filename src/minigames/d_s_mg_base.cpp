@@ -2199,7 +2199,7 @@ void Hud_RenderSprite(OamAttr *attr, int x, int y, int palette, int priority) {
         if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
                 return;
-            OAM::Render(0, attr, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, attr, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
@@ -2282,11 +2282,11 @@ extern "C" void RenderOamMainScreen(OamAttr *oam, int x, int y, int palette, int
         if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
                 return;
-            OAM::Render(0, oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
-    OAM::Render(0, oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 }
 }
@@ -2362,11 +2362,11 @@ void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4) {
                             -1);
                 return;
             }
-            OAM::Render(0, a0, a1, a2, a3, a4, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, a0, a1, a2, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
-    OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, a4, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
     OAM::RenderSub(a0, a1, a2, a3, a4);
 }
 }
