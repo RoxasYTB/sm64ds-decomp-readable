@@ -48,6 +48,38 @@ typedef struct Ov007Transition {
     } fx;
 } Ov007Transition;
 
+/* effect */
+#define TRANSITION_EFFECT_NONE       0
+#define TRANSITION_EFFECT_MOSAIC     1
+#define TRANSITION_EFFECT_ALPHA      2
+#define TRANSITION_EFFECT_CROSSFADE  3 /* alpha with EVB = 16 - EVA */
+#define TRANSITION_EFFECT_BRIGHTNESS 4
+
+/* state */
+#define TRANSITION_IDLE    0
+#define TRANSITION_RUNNING 1
+#define TRANSITION_HELD    3
+
+/* endAction */
+#define TRANSITION_END_STOP      0
+#define TRANSITION_END_HOLD      1
+#define TRANSITION_END_LOOP      2 /* restart in the same direction */
+#define TRANSITION_END_PING_PONG 3 /* restart in the other direction */
+
+/* curve */
+#define TRANSITION_CURVE_LINEAR       0
+#define TRANSITION_CURVE_OUT_AND_BACK 1
+#define TRANSITION_CURVE_SQUARED      2
+#define TRANSITION_CURVE_NONE         3
+
+/* request */
+#define TRANSITION_REQUEST_START 1
+#define TRANSITION_REQUEST_STOP  2
+
+/* screens */
+#define TRANSITION_SCREEN_MAIN 1
+#define TRANSITION_SCREEN_SUB  2
+
 typedef char Ov007Transition_size_must_be_0x34[sizeof(Ov007Transition) == 0x34 ? 1 : -1];
 
 #endif

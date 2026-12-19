@@ -45,6 +45,27 @@
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 #include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_ESP_CARD_BMD           0x01e7
+#define ASSET_ESP_CARD_BTP           0x01e8
+#define ASSET_ESP_CARD_OPEN_BCA      0x01e9
+#define ASSET_ESP_CARD_OPEN_WAIT_BCA 0x01ea
+#define ASSET_ESP_CARD_START_BCA     0x01eb
+#define ASSET_ESP_CARD_WAIT_BCA      0x01ec
+#define ASSET_ESP_HAMON_BCA          0x01ed
+#define ASSET_ESP_HAMON_BMD          0x01ee
+#define ASSET_ESP_IRIE_BMD           0x01ef
+#define ASSET_IRIE_BACK_BMD          0x0202
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_3D_ESP_NCG_BIN    0x0008
+#define ASSET_D_2D_MG_3D_ESP_NCL_BIN    0x0009
+#define ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN 0x0012
+#define ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN 0x0013
+#define ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN 0x0014
+
 
 /* Indices into s3DEspPhaseTable, named after the state each row runs. */
 #define ESP_PHASE_DEAL    0
@@ -1032,7 +1053,7 @@ void dScMg3DEsp_c::Deal() {
     mEspModel.StartIntro();
     DealCards();
     mPhase = ESP_PHASE_FADE;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1066,7 +1087,7 @@ void dScMg3DEsp_c::Results() {
                     idx -= 5;
                 if (gMgScene != 0) {
                     dScMgBase_c *g = gMgScene;
-                    if (g->mHudScore < 9999)
+                    if (g->mHudScore < MG_COUNTER_MAX)
                         g->mHudScore++;
                     if (g->mHudScore > g->mBestHudScore)
                         g->mBestHudScore = g->mHudScore;
@@ -1103,7 +1124,7 @@ void dScMg3DEsp_c::Results() {
         } else {
             mIdleTimer = 0;
             mDone = 0;
-            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
             Mg_SetSharedState(MG_STATE_GAME_OVER);
             mEspModel.mMuted = 1;
         }
@@ -1154,7 +1175,7 @@ void dScMg3DEsp_c::Wait()
    shared results state shows a new record. See dScMgBase_c.h. */
 void dScMg3DEsp_c::OnNewRecord()
 {
-    FreeGfxSlotsById(8);
+    FreeGfxSlotsById(MG_BANNER_GAME_OVER);
 }
 
 /* Vtable slot 18. The name is a placeholder borrowed from dActor_c by slot
@@ -1174,7 +1195,7 @@ void dScMg3DEsp_c::StartRound(int a)
     }
     mEspModel.mMuted = 0;
     mEspModel.Reset();
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 /* Vtable slot 3. Releases the files of the two models; InitResources loads
@@ -1233,7 +1254,7 @@ s32 dScMg3DEsp_c::InitResources()
     void *r4v;
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
 
@@ -1266,7 +1287,7 @@ s32 dScMg3DEsp_c::InitResources()
     mModel1.mat4x3 = sEsp3DIdentityMtx;
     mModel2.mat4x3 = identity;
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     /* sub BG2CNT, then the sub BG2 scroll offsets */
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
@@ -1274,20 +1295,20 @@ s32 dScMg3DEsp_c::InitResources()
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(0x12);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN);
     DecompressLZ16(f, (void *)((unsigned)G2S_GetBG2CharPtr() + 0x4000));
     Deallocate(f);
 
-    f = LoadFile(0x13);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN);
     GXS_LoadBGPltt(f, 0x1e0, 0x20);
     Deallocate(f);
 
-    f = LoadFile(0x14);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN);
     GXS_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 
-    r5v = LoadFile(8);
-    r4v = LoadFile(9);
+    r5v = LoadFile(ASSET_D_2D_MG_3D_ESP_NCG_BIN);
+    r4v = LoadFile(ASSET_D_2D_MG_3D_ESP_NCL_BIN);
     DecompressLZ16(r5v, G2S_GetOBJCharPtr());
     GXS_LoadOBJPltt(r4v, 0, 0x100);
     Deallocate(r5v);
@@ -1307,7 +1328,7 @@ s32 dScMg3DEsp_c::InitResources()
 
     mRunDuringFade = 1;
 
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 
     sMgClearBannerX = 0x80;
     sMgClearBannerY = ~0x3f;
@@ -1325,16 +1346,16 @@ dScMg3DEsp_c *dScMg3DEsp_c_classInit(void) {
  * Retail order: the four model handles, the five animation handles, the
  * texture sequence, then the seven state tables, which the initializer
  * fills from mwcc's {fn, 0} literal for each &dScMg3DEsp_c member. */
-ModelFileA gEspIrieModelFile(0x1ef);
-ModelFileA gIrieBackModelFile(0x202);
-ModelFileA gEspCardModelFile(0x1e7);
-ModelFileA gEspHamonModelFile(0x1ee);
-AnimFile gEspCardStartAnimFile(0x1eb);
-AnimFile gEspCardWaitAnimFile(0x1ec);
-AnimFile gEspCardOpenAnimFile(0x1e9);
-AnimFile gEspCardOpenWaitAnimFile(0x1ea);
-AnimFile gEspHamonAnimFile(0x1ed);
-TexSeqFile gEspCardTexSeqFile(0x1e8);
+ModelFileA gEspIrieModelFile(ASSET_ESP_IRIE_BMD);
+ModelFileA gIrieBackModelFile(ASSET_IRIE_BACK_BMD);
+ModelFileA gEspCardModelFile(ASSET_ESP_CARD_BMD);
+ModelFileA gEspHamonModelFile(ASSET_ESP_HAMON_BMD);
+AnimFile gEspCardStartAnimFile(ASSET_ESP_CARD_START_BCA);
+AnimFile gEspCardWaitAnimFile(ASSET_ESP_CARD_WAIT_BCA);
+AnimFile gEspCardOpenAnimFile(ASSET_ESP_CARD_OPEN_BCA);
+AnimFile gEspCardOpenWaitAnimFile(ASSET_ESP_CARD_OPEN_WAIT_BCA);
+AnimFile gEspHamonAnimFile(ASSET_ESP_HAMON_BCA);
+TexSeqFile gEspCardTexSeqFile(ASSET_ESP_CARD_BTP);
 
 dScMg3DEsp_cState s3DEspRoundTable[3] = {
     &dScMg3DEsp_c::Wait,

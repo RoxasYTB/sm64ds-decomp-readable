@@ -32,6 +32,11 @@
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* UpdateBg2Lift's state (mBg2State): idle, raising BG2, holding then lowering it */
+#define BG2_LIFT_IDLE  0
+#define BG2_LIFT_RAISE 1
+#define BG2_LIFT_HOLD  2
+
 /* Indices into sBomroomTopDoorStateTable, named after the state each row runs. */
 #define TOP_DOOR_SHUT    0
 #define TOP_DOOR_OPENING 1
@@ -373,11 +378,11 @@ void dScMgBomroom_c::SetRoundOver() {
 void dScMgBomroom_c::UpdateBg2Lift() {
     u8 state = mBg2State;
 
-    if (state == 0) {
+    if (state == BG2_LIFT_IDLE) {
         return;
     }
 
-    if (state == 1) {
+    if (state == BG2_LIFT_RAISE) {
         s32 v;
         s32 shifted;
         mBg2Y += 0x3000;
@@ -385,7 +390,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
         shifted = v >> 0xc;
         if (shifted >= 0xc0) {
             mBg2Y = 0xc0000;
-            mBg2State = 2;
+            mBg2State = BG2_LIFT_HOLD;
             shifted = 0xc0;
             mBg2Hold = shifted;
             Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
@@ -395,7 +400,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
         return;
     }
 
-    if (state != 2) {
+    if (state != BG2_LIFT_HOLD) {
         return;
     }
 
@@ -417,7 +422,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
         if (shifted <= 0) {
             shifted = 0;
             mBg2Y = 0;
-            mBg2State = 0;
+            mBg2State = BG2_LIFT_IDLE;
             Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
         }
         SetBg2Offset(0, shifted);
@@ -426,7 +431,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
 
 void dScMgBomroom_c::ResetBg2Lift() {
     mBg2Y = 0;
-    mBg2State = 0;
+    mBg2State = BG2_LIFT_IDLE;
     mBg2Hold = 0;
     SetBg2Offset(0, 0);
 }
@@ -1130,7 +1135,7 @@ void dScMgBomroom_c::DrawBombs() {
             x = mBombs[i].x >> 12;
             fy = mBombs[i].y;
             y = fy >> 12;
-            if (state == 6) {
+            if (state == BOMB_MARCH) {
                 if (mBombs[i].substate == 4) {
                     y = (fy - mBg2Y) >> 12;
                 }
@@ -1750,7 +1755,7 @@ void dScMgBomroom_c::RoundEnd_Tally() {
         mStateTimer = 0;
         mTallyDelay = 16;
         if (AnyBombMarching() != 0) {
-            mBg2State = 1;
+            mBg2State = BG2_LIFT_RAISE;
             Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT0);
         }
         return;
@@ -1809,7 +1814,7 @@ void dScMgBomroom_c::RoundEnd_WaitLinedUp() {
         }
         i++;
     } while (i < 112);
-    if (c2 == 0 && mBg2State == 0) {
+    if (c2 == 0 && mBg2State == BG2_LIFT_IDLE) {
         CheckColorComplete();
     }
     if (c4 != 0) return;

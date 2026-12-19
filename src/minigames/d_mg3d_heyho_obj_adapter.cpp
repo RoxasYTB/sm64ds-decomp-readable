@@ -30,6 +30,12 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 #include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
+#include "mg_profile_ids.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_MG_P_HEYHO_MINI_BMD 0x0217
+#define ASSET_MG_P_HEYHO_WAIT_BCA 0x0218
 
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
@@ -900,7 +906,7 @@ int Heyho::LoadResources() {
     mAnmModel.SetAnim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.ClearMaterialFlags(1);
     mAnmModel.SetMaterialFlags(2);
-    int b = gCurrentScene->actorID == 0x175;
+    int b = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (b != 0) {
         mAnmModel.SetDiffuseColor(0x7fff);
         mAnmModel.SetAmbientColor(0x7d40);
@@ -1853,7 +1859,7 @@ void Heyho::Settle() {
         a->callbackScale = t;
 
     ApproachLinear(sHeyhoUnsettledCount, 0, 1);
-    ApproachLinear(sJumpComboCount, 9999, 1);
+    ApproachLinear(sJumpComboCount, MG_COUNTER_MAX, 1);
 
     if (sHeyhoScorePopups != 0) {
         if (mPos.y > 0) {
@@ -2167,5 +2173,5 @@ int sHeyhoTakenRows[3];
 char *sJumpAdapters[3];
 }
 
-ModelFile gMgPHeyhoMiniModelFile(0x217);
-AnimFile gMgPHeyhoWaitAnimFile(0x218);
+ModelFile gMgPHeyhoMiniModelFile(ASSET_MG_P_HEYHO_MINI_BMD);
+AnimFile gMgPHeyhoWaitAnimFile(ASSET_MG_P_HEYHO_WAIT_BCA);

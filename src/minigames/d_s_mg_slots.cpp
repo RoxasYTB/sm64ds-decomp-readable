@@ -57,6 +57,7 @@ enum dScMgSlots_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Indices into sSlot3StateTable, named after the state each row runs. */
 #define SLOT3_INTRO       0
@@ -263,7 +264,7 @@ void dScMgSlot3_c::StateWait() {}
 void dScMgSlot3_c::StatePayout() {
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
         if (mState == SLOT3_PAYOUT_WIN) {
-            if (mHudScore < 0x270f)
+            if (mHudScore < MG_COUNTER_MAX)
                 mHudScore += 1;
             if (mHudScore > mBestHudScore)
                 mBestHudScore = mHudScore;
@@ -441,7 +442,7 @@ void FreeGfxSlotsById(int arg);
 void dScMgSlot3_c::StateIntro() {
     if (mReelDrawY == 0x50) {
         mMascot.LookAt(0);
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     }
 
     if (mReelDrawY > 0) {
@@ -457,7 +458,7 @@ void dScMgSlot3_c::StateIntro() {
     if (mStateTimer != 0)
         return;
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
 
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
@@ -477,7 +478,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
         mHudScore = 0;
         Mg_SubmitScore(mHudScore);
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     } else if (mode == MG_STATE_WIN) {
         if (mReelDifficulty < 5) {
             mReelDifficulty += 1;
@@ -825,7 +826,7 @@ s32 dScMgSlot3_c::InitResources() {
         Deallocate(h);
     }
 
-    gSubScreenLayers = 0x14;
+    gSubScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     G2_SetBlendAlpha(0, 0xc, 0xc, 4);
 
     mMascot.Load();
@@ -876,7 +877,7 @@ BaseSpawnInfo<void> g_profile_MG_SLOT3 = {dScMgSlot3_c_classInit, 365, 365};
 void SlotLamp::Start() {
     mTimer = 72;
     mOn = 1;
-    gSubScreenLayers |= 2;
+    gSubScreenLayers |= DISPLAY_LAYER_BG1;
 }
 
 void SlotLamp::Tick() {
@@ -887,9 +888,9 @@ void SlotLamp::Tick() {
         return;
     mOn ^= 1;
     if (mOn != 0)
-        gSubScreenLayers |= 2;
+        gSubScreenLayers |= DISPLAY_LAYER_BG1;
     else
-        gSubScreenLayers &= ~2;
+        gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
 }
 
 /* mPayoutLamp (0x469c, a SlotLamp) blinks bit 1 of gSubScreenLayers the same
@@ -1422,7 +1423,8 @@ s32 dScMgSlot1_c::InitResources() {
         Deallocate(h);
     }
 
-    gSubScreenLayers = 0x1d;
+    gSubScreenLayers =
+        DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_BlendNone();
     G2S_SetBlendAlpha(1, 0x1c, 7, 9);
 

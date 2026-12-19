@@ -100,6 +100,34 @@ enum dMeter_c_AssetId {
 #include "owner_language_ids.h"
 #include "meter_ids.h"
 #include "nitro/pad/pad.h"
+#include "nitro/hw/registers.h"
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN   0x8000
+#define ASSET_D_2D_BATTLE_BTM_ICON_NCL_BIN   0x8001
+#define ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN   0x8002
+#define ASSET_D_2D_BATTLE_UPR_ICON_NCL_BIN   0x8003
+#define ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN 0xa003
+#define ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN 0xa007
+#define ASSET_D_2D_CMN_ICON_E_NCL_BIN        0xa00a
+#define ASSET_D_2D_UPR_ICON_E_NCG_BIN        0xa00e
+#define ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN 0xa403
+#define ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN 0xa407
+#define ASSET_D_2D_CMN_ICON_F_NCL_BIN        0xa40a
+#define ASSET_D_2D_UPR_ICON_F_NCG_BIN        0xa40e
+#define ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN 0xa803
+#define ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN 0xa807
+#define ASSET_D_2D_CMN_ICON_G_NCL_BIN        0xa80a
+#define ASSET_D_2D_UPR_ICON_G_NCG_BIN        0xa80e
+#define ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN 0xac03
+#define ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN 0xac07
+#define ASSET_D_2D_CMN_ICON_I_NCL_BIN        0xac0a
+#define ASSET_D_2D_UPR_ICON_I_NCG_BIN        0xac0e
+#define ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN 0xb003
+#define ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN 0xb007
+#define ASSET_D_2D_CMN_ICON_S_NCL_BIN        0xb00a
+#define ASSET_D_2D_UPR_ICON_S_NCG_BIN        0xb00e
+
 
 /* The declarations below are the union of what the nineteen shards declared
  * locally, minus everything a shared header already supplies. What is left is
@@ -248,57 +276,57 @@ int dMeter_c::InitResources() {
     if (IsVsMode()) {
         void *h;
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-            h = LoadFile(0xB003);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xB007);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-            h = LoadFile(0xAC03);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xAC07);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-            h = LoadFile(0xA803);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xA807);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            h = LoadFile(0xA403);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xA407);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else {
-            h = LoadFile(0xA003);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xA007);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         }
-        h = LoadFile(0x8000);
+        h = LoadFile(ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
-        h = LoadFile(0x8002);
+        h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, 0, 0x120);
         GXS_LoadOBJPltt(h, 0, 0x120);
         Deallocate(h);
-        h = LoadFile(0x8003);
+        h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, 0x120, 0xE0);
         Deallocate(h);
-        h = LoadFile(0x8001);
+        h = LoadFile(ASSET_D_2D_BATTLE_BTM_ICON_NCL_BIN);
         GXS_LoadOBJPltt(h, 0x120, 0xE0);
         Deallocate(h);
     } else {
@@ -317,30 +345,30 @@ int dMeter_c::InitResources() {
         DecompressLZ16(h, G2S_GetOBJCharPtr());
         Deallocate(h);
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(0xB00E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_S_NCG_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(0xAC0E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_I_NCG_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(0xA80E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_G_NCG_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(0xA40E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_F_NCG_BIN);
         else
-            h = LoadFile(0xA00E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_E_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
         h = LoadFile(ASSET_D_2D_BTM_ICON_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(0xB00A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_S_NCL_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(0xAC0A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_I_NCL_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(0xA80A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_G_NCL_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(0xA40A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_F_NCL_BIN);
         else
-            h = LoadFile(0xA00A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_E_NCL_BIN);
         GX_LoadOBJPltt(h, 0, 0x120);
         GXS_LoadOBJPltt(h, 0, 0x120);
         Deallocate(h);
@@ -420,12 +448,12 @@ int dMeter_c::InitResources() {
         mLifeCountX = -0x3A;
         mStarCountX = (s16)(starDigitsWidth + 0x120);
         mStarCountSlideIn = 1;
-    } else if (gPrevReturnState == 2) {
+    } else if (gPrevReturnState == LEVEL_RETURN_DEATH) {
         gMeterCounterSlideState = COUNTER_SLIDE_HIDDEN;
         mLifeCountX = -0x3A;
         mStarCountX = 0xF0;
         mStarCountSlideIn = 0;
-    } else if (gPrevReturnState == 1) {
+    } else if (gPrevReturnState == LEVEL_RETURN_EXIT) {
         gMeterCounterSlideState = COUNTER_SLIDE_START_IN;
         mLifeCountX = -0x3A;
         mStarCountX = (s16)(starDigitsWidth + 0x120);
@@ -476,7 +504,7 @@ int dMeter_c::Behavior() {
             } else {
                 mLifeCountX += 4;
             }
-            if (gPrevReturnState == 1) {
+            if (gPrevReturnState == LEVEL_RETURN_EXIT) {
                 if (mStarCountX <= 0xf0) {
                     mStarCountX = 0xf0;
                     flags |= 2;
@@ -496,7 +524,7 @@ int dMeter_c::Behavior() {
                 } else {
                     mLifeCountX -= 4;
                 }
-                if (gPrevReturnState == 1) {
+                if (gPrevReturnState == LEVEL_RETURN_EXIT) {
                     if (mStarCountX <= n + 0x120) {
                         mStarCountX += 4;
                     } else {
@@ -516,7 +544,7 @@ int dMeter_c::Behavior() {
             } else {
                 mLifeCountX += 4;
             }
-            if (gPrevReturnState == 1 || mStarCountSlideIn != 0) {
+            if (gPrevReturnState == LEVEL_RETURN_EXIT || mStarCountSlideIn != 0) {
                 if (mStarCountX <= 0xf0) {
                     mStarCountX = 0xf0;
                     flags |= 2;
@@ -766,7 +794,7 @@ void dMeter_c::UpdateVsTimer() {
             gGameOverScreenActive = 1;
             gVsTimerTickTimer = 60;
             Sound_PlayBank2_2D(NCS_SE_SYS_FINISH);
-            gSubScreenLayers &= ~4;
+            gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
         }
     }
 
@@ -948,8 +976,9 @@ void dMeter_c::RenderStarCount() {
 
     {
         unsigned char mode = gPrevReturnState;
-        if ((mode != 2 && gMeterCounterSlideState == COUNTER_SLIDE_SHOWN) ||
-            (mode == 1 && gMeterCounterSlideState >= COUNTER_SLIDE_IN && gMeterCounterSlideState < COUNTER_SLIDE_RETURN)) {
+        if ((mode != LEVEL_RETURN_DEATH && gMeterCounterSlideState == COUNTER_SLIDE_SHOWN) ||
+            (mode == LEVEL_RETURN_EXIT && gMeterCounterSlideState >= COUNTER_SLIDE_IN &&
+             gMeterCounterSlideState < COUNTER_SLIDE_RETURN)) {
             if (!StarCountVisible()) {
                 return;
             }

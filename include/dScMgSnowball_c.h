@@ -237,7 +237,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     s32 mMeltStarted;       /* 0xb9f0 -- Behavior sets it as it moves to state 4
                                 (water or time out); ResetScene clears it. Not
                                 read in this TU */
-    s32   mState;           /* 0xb9f4 -- 0 count-in, 1 rolling, 2/3 crash,
+    s32   mState;           /* 0xb9f4 -- 0 count-in, 1 rolling, 2/3 goal,
                                 4 melt, 5 over */
     u8 mScreensSwapped;     /* 0xb9f8 -- set once mPos.y passes 0xe8000; swaps
                                 which physical screen shows the upper half */

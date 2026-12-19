@@ -53,7 +53,7 @@ void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
         hi = (int)((((s64)(0x1000 - t) * (hiFrom << 12) + (s64)t * (hiTo << 12)) >> 12)) >> 12;
     }
 
-    if (tr->screens & 1) {
+    if (tr->screens & TRANSITION_SCREEN_MAIN) {
         REG_MOSAIC; /* read and dropped, as the ROM does */
         if ((flags & 1) || (flags & 2) || (flags & 4) || (flags & 8))
             REG_MOSAIC_BG = (unsigned char)(lo | (hi << 4));
@@ -61,7 +61,7 @@ void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
             REG_MOSAIC_OBJ = (unsigned char)(lo | (hi << 4));
     }
 
-    if (!(tr->screens & 2))
+    if (!(tr->screens & TRANSITION_SCREEN_SUB))
         return;
 
     if (flags & 0x10)
@@ -93,11 +93,11 @@ void Transition_ApplyAlpha(Ov007Transition *tr, int t) {
             else
                 vip = (int)(((s64)(0x1000 - t) * (d0 << 12) + (s64)t * (d1 << 12)) >> 12) >> 12;
         }
-        if (tr->effect == 3)
+        if (tr->effect == TRANSITION_EFFECT_CROSSFADE)
             vip = 0x10 - v2;
-        if (tr->screens & 1)
+        if (tr->screens & TRANSITION_SCREEN_MAIN)
             REG_BLDALPHA = (u16)(v2 | (vip << 8));
-        if (tr->screens & 2)
+        if (tr->screens & TRANSITION_SCREEN_SUB)
             REG_DB_BLDALPHA = (u16)(v2 | (vip << 8));
     }
 }
@@ -116,9 +116,9 @@ void Transition_ApplyBrightness(Ov007Transition *tr, int t) {
                 (int)(((s64)(0x1000 - t) * (from << 12) + (s64)t * (brightness << 12)) >> 12) >> 12;
         }
     }
-    if (tr->screens & 1)
+    if (tr->screens & TRANSITION_SCREEN_MAIN)
         G2_ChangeBlendBrightness(brightness);
-    if (tr->screens & 2)
+    if (tr->screens & TRANSITION_SCREEN_SUB)
         G2S_ChangeBlendBrightness(brightness);
 }
 
@@ -138,10 +138,10 @@ void Transition_Destroy(void *p) {
 // @symbol Transition_Clear
 void Transition_Clear(Ov007Transition *tr) {
     tr->screens = 0;
-    tr->effect = 0;
-    tr->state = 0;
-    tr->endAction = 0;
-    tr->curve = 0;
+    tr->effect = TRANSITION_EFFECT_NONE;
+    tr->state = TRANSITION_IDLE;
+    tr->endAction = TRANSITION_END_STOP;
+    tr->curve = TRANSITION_CURVE_LINEAR;
     tr->t = 0;
     tr->step = 0;
     tr->reversed = 0;
@@ -155,31 +155,31 @@ void Transition_Clear(Ov007Transition *tr) {
 /* Ends the transition (state 0, t = 0x1000) and turns its mosaic or blending off. */
 // @symbol Transition_Finish
 void Transition_Finish(Ov007Transition *tr) {
-    tr->state = 0;
+    tr->state = TRANSITION_IDLE;
     tr->t = 0x1000;
     tr->request = 0;
     switch (tr->effect) {
-    case 1:
-        if (tr->screens & 1) {
+    case TRANSITION_EFFECT_MOSAIC:
+        if (tr->screens & TRANSITION_SCREEN_MAIN) {
             G2_BG0Mosaic(0);
             G2_BG1Mosaic(0);
             G2_BG2Mosaic(0);
             G2_BG3Mosaic(0);
         }
-        if (tr->screens & 2) {
+        if (tr->screens & TRANSITION_SCREEN_SUB) {
             G2S_BG0Mosaic(0);
             G2S_BG1Mosaic(0);
             G2S_BG2Mosaic(0);
             G2S_BG3Mosaic(0);
         }
         break;
-    case 2:
-    case 3:
-    case 4:
-        if (tr->screens & 1) {
+    case TRANSITION_EFFECT_ALPHA:
+    case TRANSITION_EFFECT_CROSSFADE:
+    case TRANSITION_EFFECT_BRIGHTNESS:
+        if (tr->screens & TRANSITION_SCREEN_MAIN) {
             G2_BlendNone();
         }
-        if (tr->screens & 2) {
+        if (tr->screens & TRANSITION_SCREEN_SUB) {
             G2S_BlendNone();
         }
         break;
@@ -195,17 +195,17 @@ void Transition_Stop(Ov007Transition *tr) {
 /* Starts the transition (state 1, t = 0) and writes its effect's starting registers. */
 // @symbol Transition_Begin
 void Transition_Begin(Ov007Transition *tr) {
-    tr->state = 1;
+    tr->state = TRANSITION_RUNNING;
     tr->t = 0;
     tr->request = 0;
 
     switch (tr->effect) {
-    case 0:
+    case TRANSITION_EFFECT_NONE:
         break;
 
-    case 1: {
+    case TRANSITION_EFFECT_MOSAIC: {
         s32 mask = tr->planes;
-        if (tr->screens & 1) {
+        if (tr->screens & TRANSITION_SCREEN_MAIN) {
             if (mask & 1)
                 REG_BG0CNT |= BG_CONTROL_MOSAIC;
             else
@@ -223,7 +223,7 @@ void Transition_Begin(Ov007Transition *tr) {
             else
                 REG_BG3CNT &= ~BG_CONTROL_MOSAIC;
         }
-        if (!(tr->screens & 2))
+        if (!(tr->screens & TRANSITION_SCREEN_SUB))
             return;
         if (mask & 1)
             REG_DB_BG0CNT |= BG_CONTROL_MOSAIC;
@@ -244,26 +244,26 @@ void Transition_Begin(Ov007Transition *tr) {
         return;
     }
 
-    case 2:
-    case 3:
-        if (tr->screens & 1) {
+    case TRANSITION_EFFECT_ALPHA:
+    case TRANSITION_EFFECT_CROSSFADE:
+        if (tr->screens & TRANSITION_SCREEN_MAIN) {
             G2_SetBlendAlpha(tr->planes, tr->fx.alpha.planes2,
                              tr->reversed ? tr->fx.alpha.evaTo : tr->fx.alpha.evaFrom,
                              tr->reversed ? tr->fx.alpha.evbTo : tr->fx.alpha.evbFrom);
         }
-        if (!(tr->screens & 2))
+        if (!(tr->screens & TRANSITION_SCREEN_SUB))
             return;
         G2S_SetBlendAlpha(tr->planes, tr->fx.alpha.planes2,
                           tr->reversed ? tr->fx.alpha.evaTo : tr->fx.alpha.evaFrom,
                           tr->reversed ? tr->fx.alpha.evbTo : tr->fx.alpha.evbFrom);
         return;
 
-    case 4:
-        if (tr->screens & 1) {
+    case TRANSITION_EFFECT_BRIGHTNESS:
+        if (tr->screens & TRANSITION_SCREEN_MAIN) {
             G2_SetBlendBrightness(tr->planes,
                                   tr->reversed ? tr->fx.brightness.to : tr->fx.brightness.from);
         }
-        if (!(tr->screens & 2))
+        if (!(tr->screens & TRANSITION_SCREEN_SUB))
             return;
         G2S_SetBlendBrightness(tr->planes,
                                tr->reversed ? tr->fx.brightness.to : tr->fx.brightness.from);
@@ -292,34 +292,34 @@ void Transition_Update(Ov007Transition *tr) {
     int eased = 0;
     void (*onEnd)(void);
 
-    if (tr->request == 1) {
+    if (tr->request == TRANSITION_REQUEST_START) {
         Transition_Begin(tr);
-    } else if (tr->request == 2) {
+    } else if (tr->request == TRANSITION_REQUEST_STOP) {
         Transition_Finish(tr);
     }
 
-    if (tr->state == 0)
+    if (tr->state == TRANSITION_IDLE)
         return;
 
-    if (tr->state == 1) {
+    if (tr->state == TRANSITION_RUNNING) {
         int *progress = &tr->t;
         *progress += tr->step;
         if (tr->t > 0x1000) {
             tr->t = 0x1000;
             switch (tr->endAction) {
-            case 0:
+            case TRANSITION_END_STOP:
                 Transition_Stop(tr);
                 break;
-            case 1:
-                tr->state = 3;
+            case TRANSITION_END_HOLD:
+                tr->state = TRANSITION_HELD;
                 break;
-            case 2:
+            case TRANSITION_END_LOOP:
                 if (tr->reversed == 1)
                     Transition_StartBackward(tr, tr->screens);
                 else
                     Transition_StartForward(tr, tr->screens);
                 break;
-            case 3:
+            case TRANSITION_END_PING_PONG:
                 if (tr->reversed == 1)
                     Transition_StartForward(tr, tr->screens);
                 else
@@ -336,22 +336,22 @@ void Transition_Update(Ov007Transition *tr) {
         }
     }
 
-    if (tr->state == 0)
+    if (tr->state == TRANSITION_IDLE)
         return;
 
     switch (tr->curve) {
-    case 0:
+    case TRANSITION_CURVE_LINEAR:
         eased = tr->t;
         break;
-    case 1:
+    case TRANSITION_CURVE_OUT_AND_BACK:
         eased = tr->t << 1;
         if (eased > 0x1000)
             eased = -(eased - 0x2000);
         break;
-    case 2:
+    case TRANSITION_CURVE_SQUARED:
         eased = (int)(((long long)tr->t * tr->t) >> 12);
         break;
-    case 3:
+    case TRANSITION_CURVE_NONE:
         break;
     }
 
@@ -359,14 +359,14 @@ void Transition_Update(Ov007Transition *tr) {
         eased = 0x1000 - eased;
 
     switch (tr->effect) {
-    case 1:
+    case TRANSITION_EFFECT_MOSAIC:
         Transition_ApplyMosaic(tr, eased);
         break;
-    case 2:
-    case 3:
+    case TRANSITION_EFFECT_ALPHA:
+    case TRANSITION_EFFECT_CROSSFADE:
         Transition_ApplyAlpha(tr, eased);
         break;
-    case 4:
+    case TRANSITION_EFFECT_BRIGHTNESS:
         Transition_ApplyBrightness(tr, eased);
         break;
     default:

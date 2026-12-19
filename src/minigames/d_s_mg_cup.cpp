@@ -29,6 +29,7 @@ enum dScMgCup_c_AssetId {
 #include "Sound.h"
 #include "nitro/fx/fx_cp.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Indices into sCupStateTable, named after the state each row runs. */
 #define CUP_SETUP           0
@@ -331,7 +332,7 @@ void dScMgCup_c::StateFinish() {
     if (mTimer > 0)
         return;
     if (mCorrect != 0) {
-        if (mHudScore < 0x270f)
+        if (mHudScore < MG_COUNTER_MAX)
             mHudScore += 1;
         if (mHudScore > mBestHudScore)
             mBestHudScore = mHudScore;
@@ -416,7 +417,7 @@ void dScMgCup_c::StateSelect() {
 
         mState = CUP_RESULT;
         mTimer = 60;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
 
         /* The ROM loads touch y and x before it stores mTouchLocked. Without
            the volatile reads mwcc folds the loads into the stores (8-11 of 97
@@ -439,7 +440,7 @@ void dScMgCup_c::StateWaitForInput() {
     mTimer -= 1;
     if (mTimer > 0)
         return;
-    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, MG_BANNER_STYLE_AUTO);
     mState = CUP_SELECT;
 }
 
@@ -645,7 +646,7 @@ void dScMgCup_c::StateSetup() {
     mTimer = 30;
     mRevealCup = 0xff;
     mShuffleSound = 0;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
 
     rnd = RandomIntInternal(&gActorRng.value);
     fakeOutSwap = (rnd % 10) + 1;
@@ -712,7 +713,7 @@ void dScMgCup_c::StartRound(int msg) {
     if (mLevel > 0x270e) {
         mLevel = 0x270e;
     }
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 /* Slot 9: submits cups in descending screen-y order. The animation frame
@@ -797,14 +798,14 @@ s32 dScMgCup_c::InitResources() {
     G2S_SetBG0Priority(0);
     SetSubBg0Offset(0, 0);
 
-    gSubScreenLayers |= 1;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0;
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG2Mosaic(false);
     G2S_SetBG2Priority(3);
     SetSubBg2Offset(0, 0);
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
 
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_CUP_NCG_BIN, (char *)G2S_GetBG2CharPtr() + 0x4000);
     file = LoadFile(ASSET_D_2D_MG_BG_CUP_NCL_BIN);

@@ -57,6 +57,12 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "owner_language_ids.h"
 #include "mg_banner_ids.h"
 
+/* Behavior's phase (mPhase): the balls roll, the table has rested (the
+ * result shows), the result was tapped away. */
+#define SMARTBALL_ROLLING 0
+#define SMARTBALL_RESULT  1
+#define SMARTBALL_DONE    2
+
 /* Value types the board objects pass around; no shared header declares them. */
 /* Nine-word copy of sSmartballCellStartOrder. Kept (#821 r72): a local
    `int order[9] = {...}` matches ShuffleCells' code but makes its initializer
@@ -512,7 +518,7 @@ void cMgSmartball_board_c::Update() {
     s32 k;
 
     for (i = 0; i < 8; i++) {
-        if (mLineTimer[i] > 0 || (mpManager->mPhase != 0 && mLineScored[i] == 1)) {
+        if (mLineTimer[i] > 0 || (mpManager->mPhase != SMARTBALL_ROLLING && mLineScored[i] == 1)) {
             switch (i) {
             case 0:
             case 1:
@@ -3416,7 +3422,7 @@ void dScMgSmartball_c::EndRound() {
     mDrainTimer = 0;
     mDraining = 1;
     mRoundEnded = 1;
-    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, MG_BANNER_STYLE_AUTO);
     Mg_PlayJingle((void *)NCS_BGM_PERFECT);
     for (i = 0; i < mBallCount; i++) {
         if (((i >= 0xd) ? 0 : mpBalls[i])->mIsActive)
@@ -4349,7 +4355,7 @@ void dScMgSmartball_c::SpawnObjects() {
         mDustVel[i].x = 0;
         mDustVel[i].y = 0;
     }
-    mPhase = 0;
+    mPhase = SMARTBALL_ROLLING;
     mResultSlideX = 0x100;
     SetSubBg0Offset(mResultSlideX, 0);
     ResetSparks();
@@ -4382,7 +4388,7 @@ s32 dScMgSmartball_c::Render() {
     SetSubBg0Offset(mResultSlideX, 0);
     col = 0;
 
-    if (mPhase == 1 && mResultSlideX <= 0) {
+    if (mPhase == SMARTBALL_RESULT && mResultSlideX <= 0) {
         xpos = 0x18;
         slot[0] = 0;
 
@@ -4528,7 +4534,7 @@ s32 dScMgSmartball_c::Render() {
         }
 
         /* Continue prompt. */
-        if (mPhase == 1 && mResultTimer >= 300) {
+        if (mPhase == SMARTBALL_RESULT && mResultTimer >= 300) {
             if (col >= 7)
                 DrawBlinkSprite(0x80, 0xa8);
             else if (col == 6)
@@ -4720,7 +4726,7 @@ s32 dScMgSmartball_c::Behavior() {
     }
 
     switch (mPhase) {
-    case 0: {
+    case SMARTBALL_ROLLING: {
         char *o;
         int i;
 
@@ -4775,7 +4781,7 @@ s32 dScMgSmartball_c::Behavior() {
 
         if (IsTableAtRest() != 0) {
             if (mRestFrames >= 60) {
-                mPhase = 1;
+                mPhase = SMARTBALL_RESULT;
             } else {
                 mRestFrames++;
             }
@@ -4798,7 +4804,7 @@ s32 dScMgSmartball_c::Behavior() {
             mDrainTimer++;
             if (mDrainTimer == 180) {
                 Mg_RestoreMusic();
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
             }
             t = mDrainTimer;
             if (t >= 0xb4 && t % 0x1e == 0) {
@@ -4823,11 +4829,11 @@ s32 dScMgSmartball_c::Behavior() {
             }
         }
     } break;
-    case 1:
+    case SMARTBALL_RESULT:
         UpdateScores();
         mPromptEnabled = 0;
         if (mResultTimer == 0) {
-            gSubScreenLayers |= 1;
+            gSubScreenLayers |= DISPLAY_LAYER_BG0;
         }
         if (mResultSlideX > 0) {
             mResultSlideX -= 4;
@@ -4847,13 +4853,13 @@ s32 dScMgSmartball_c::Behavior() {
                         sMgResultsBannerY = -0x30;
                     }
                     Mg_SetSharedState(MG_STATE_RESULTS);
-                    mPhase = 2;
+                    mPhase = SMARTBALL_DONE;
                     Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
                 }
             }
         }
         break;
-    case 2:
+    case SMARTBALL_DONE:
         UpdateScores();
         break;
     }
@@ -4889,7 +4895,7 @@ void dScMgSmartball_c::InitSubScreenBg() {
     G2S_BG1Mosaic(0);
     G2S_SetBG1Priority(0);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
     LoadCompressedFileAt(sSmartballOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
@@ -5015,7 +5021,7 @@ s32 dScMgSmartball_c::InitResources() {
     }
     gMainScreenLayers &= ~DISPLAY_LAYER_BG0;
     gMainScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 0xd;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     f = Ov004_LoadFileByPath(&sSmartballNclPath);
     DC_FlushRange(f, 0x100);
     GX_LoadOBJPltt(f, 0, 0x100);

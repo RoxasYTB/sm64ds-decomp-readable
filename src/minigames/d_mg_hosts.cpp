@@ -37,6 +37,49 @@
 #include "sound_data.h"
 #include "dExtFrameCtrl_c.h"
 
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_FACE_LOSE_BCA             0x01f0
+#define ASSET_FACE_LOSE_BTP             0x01f1
+#define ASSET_FACE_LOSE_ED_BCA          0x01f2
+#define ASSET_FACE_LOSE_ED_BTP          0x01f3
+#define ASSET_FACE_LOSE_ST_BCA          0x01f4
+#define ASSET_FACE_LOSE_ST_BTP          0x01f5
+#define ASSET_FACE_MISTAKE_BCA          0x01f6
+#define ASSET_FACE_MISTAKE_BTP          0x01f7
+#define ASSET_FACE_SMILE_BCA            0x01f8
+#define ASSET_FACE_SMILE_BTP            0x01f9
+#define ASSET_FACE_SURPRISED_BCA        0x01fa
+#define ASSET_FACE_SURPRISED_BTP        0x01fb
+#define ASSET_FACE_WAIT_BCA             0x01fc
+#define ASSET_FACE_WAIT_BTP             0x01fd
+#define ASSET_FACE_WIN_BCA              0x01fe
+#define ASSET_FACE_WIN_BTP              0x01ff
+#define ASSET_F_DEMO_BACK_BMD           0x0200
+#define ASSET_F_PARTS_BMD               0x0201
+#define ASSET_KINO_D_BMD                0x0205
+#define ASSET_KINO_WAIT_BCA             0x0206
+#define ASSET_KINO_WALK_BCA             0x0207
+#define ASSET_LUIGI_D_BMD               0x0208
+#define ASSET_LUIGI_D_DEAL_BCA          0x0209
+#define ASSET_LUIGI_D_DEAL_END_BCA      0x020a
+#define ASSET_LUIGI_D_DEAL_END2_BCA     0x020b
+#define ASSET_LUIGI_D_DEAL_START_BCA    0x020c
+#define ASSET_LUIGI_D_DEAL_WAIT_BCA     0x020d
+#define ASSET_LUIGI_D_LOSE_BCA          0x020e
+#define ASSET_LUIGI_D_SHUFFLE_BCA       0x020f
+#define ASSET_LUIGI_D_SHUFFLE_START_BCA 0x0210
+#define ASSET_LUIGI_D_THROW_BCA         0x0211
+#define ASSET_LUIGI_D_WAIT_BCA          0x0212
+#define ASSET_LUIGI_D_WIN_BCA           0x0213
+#define ASSET_LUIGI_D_WIN_END_BCA       0x0214
+#define ASSET_LUIGI_D_WIN_START_BCA     0x0215
+#define ASSET_YOSHI_HATE_BCA            0x0220
+#define ASSET_YOSHI_LIKE_BCA            0x0221
+#define ASSET_YOSHI_MODEL_BMD           0x0222
+#define ASSET_YOSHI_PICK_BCA            0x0223
+#define ASSET_YOSHI_WAIT_BCA            0x0224
+#define ASSET_FACE_DEMO_MARIO_BMD       0x0286
+
 struct Sound {
     static void PlayBank2_2D(unsigned int);
 };
@@ -129,8 +172,9 @@ FallingPetal::FallingPetal() {}
    compiler builds them in declaration order: the petal array through
    __cxa_vec_ctor with FallingPetal's own constructor and destructor. */
 FlowerFace::FlowerFace()
-    : mModelFile(0x222), mPetalFile(0x201), mWaitAnim(0x224), mPickAnim(0x223), mLikeAnim(0x221),
-      mHateAnim(0x220) {}
+    : mModelFile(ASSET_YOSHI_MODEL_BMD), mPetalFile(ASSET_F_PARTS_BMD),
+      mWaitAnim(ASSET_YOSHI_WAIT_BCA), mPickAnim(ASSET_YOSHI_PICK_BCA),
+      mLikeAnim(ASSET_YOSHI_LIKE_BCA), mHateAnim(ASSET_YOSHI_HATE_BCA) {}
 
 /* ---- FlowerFace::~FlowerFace ---- */
 /* Releases every file; the members' destructors then run in reverse
@@ -385,11 +429,15 @@ void FallingPetal::UpdateMatrix() {
 /* The four model parts and the eighteen file handles are members, so the
    compiler builds them in declaration order before the body runs. */
 Presenter::Presenter()
-    : mFaceModel(0x286), mBackModel(0x200), mWaitAnim(0x1fc), mMistakeAnim(0x1f6), mWinAnim(0x1fe),
-      mLoseAnim(0x1f0), mLoseStartAnim(0x1f4), mLoseEndAnim(0x1f2), mSmileAnim(0x1f8),
-      mSurprisedAnim(0x1fa), mWaitTexSeq(0x1fd), mMistakeTexSeq(0x1f7), mWinTexSeq(0x1ff),
-      mLoseTexSeq(0x1f1), mLoseStartTexSeq(0x1f5), mLoseEndTexSeq(0x1f3), mSmileTexSeq(0x1f9),
-      mSurprisedTexSeq(0x1fb) {
+    : mFaceModel(ASSET_FACE_DEMO_MARIO_BMD), mBackModel(ASSET_F_DEMO_BACK_BMD),
+      mWaitAnim(ASSET_FACE_WAIT_BCA), mMistakeAnim(ASSET_FACE_MISTAKE_BCA),
+      mWinAnim(ASSET_FACE_WIN_BCA), mLoseAnim(ASSET_FACE_LOSE_BCA),
+      mLoseStartAnim(ASSET_FACE_LOSE_ST_BCA), mLoseEndAnim(ASSET_FACE_LOSE_ED_BCA),
+      mSmileAnim(ASSET_FACE_SMILE_BCA), mSurprisedAnim(ASSET_FACE_SURPRISED_BCA),
+      mWaitTexSeq(ASSET_FACE_WAIT_BTP), mMistakeTexSeq(ASSET_FACE_MISTAKE_BTP),
+      mWinTexSeq(ASSET_FACE_WIN_BTP), mLoseTexSeq(ASSET_FACE_LOSE_BTP),
+      mLoseStartTexSeq(ASSET_FACE_LOSE_ST_BTP), mLoseEndTexSeq(ASSET_FACE_LOSE_ED_BTP),
+      mSmileTexSeq(ASSET_FACE_SMILE_BTP), mSurprisedTexSeq(ASSET_FACE_SURPRISED_BTP) {
     mTouchLocked = 0;
     mQuiet = 0;
 }
@@ -740,7 +788,7 @@ void Camera_InitPresenterView(MgCamera *camera) {
 /* ---- Mascot::Mascot ---- */
 /* The two file handles and the model are members, so the compiler builds
    them in declaration order before the body runs. */
-Mascot::Mascot() : mModelFile(0x205), mWaitAnimFile(0x206) {
+Mascot::Mascot() : mModelFile(ASSET_KINO_D_BMD), mWaitAnimFile(ASSET_KINO_WAIT_BCA) {
     mLooking = 0;
 }
 
@@ -849,10 +897,14 @@ void Camera_InitSlotsView(MgCamera *camera) {
    constructors, so the compiler builds them in declaration order; the
    animation handles take their files in the body. */
 Dealer::Dealer()
-    : mHand(0), mShuffleRound(0), mReserved(0), mModelFile(0x208), mTableFile(0), mWaitAnim(0x212),
-      mShuffleStartAnim(0x210), mShuffleAnim(0x20f), mDealStartAnim(0x20c), mDealAnim(0x209),
-      mDealEndAnim(0x20a), mDealEnd2Anim(0x20b), mDealWaitAnim(0x20d), mThrowAnim(0x211),
-      mWinStartAnim(0x215), mWinAnim(0x213), mWinEndAnim(0x214), mLoseAnim(0x20e) {
+    : mHand(0), mShuffleRound(0), mReserved(0), mModelFile(ASSET_LUIGI_D_BMD), mTableFile(0),
+      mWaitAnim(ASSET_LUIGI_D_WAIT_BCA), mShuffleStartAnim(ASSET_LUIGI_D_SHUFFLE_START_BCA),
+      mShuffleAnim(ASSET_LUIGI_D_SHUFFLE_BCA), mDealStartAnim(ASSET_LUIGI_D_DEAL_START_BCA),
+      mDealAnim(ASSET_LUIGI_D_DEAL_BCA), mDealEndAnim(ASSET_LUIGI_D_DEAL_END_BCA),
+      mDealEnd2Anim(ASSET_LUIGI_D_DEAL_END2_BCA), mDealWaitAnim(ASSET_LUIGI_D_DEAL_WAIT_BCA),
+      mThrowAnim(ASSET_LUIGI_D_THROW_BCA), mWinStartAnim(ASSET_LUIGI_D_WIN_START_BCA),
+      mWinAnim(ASSET_LUIGI_D_WIN_BCA), mWinEndAnim(ASSET_LUIGI_D_WIN_END_BCA),
+      mLoseAnim(ASSET_LUIGI_D_LOSE_BCA) {
     mModelData = 0;
     mTableData = 0;
     mShuffleSoundPlayed = 0;
@@ -1285,7 +1337,9 @@ void Camera_InitDealerView(MgCamera *camera) {
 /* ---- MascotWalker::MascotWalker ---- */
 /* The file handles, the model and the shadow are members, so the compiler
    constructs them in declaration order before the body runs. */
-MascotWalker::MascotWalker() : mModelFile(0x205), mPauseAnimFile(0x206), mWalkAnimFile(0x207) {
+MascotWalker::MascotWalker()
+    : mModelFile(ASSET_KINO_D_BMD), mPauseAnimFile(ASSET_KINO_WAIT_BCA),
+      mWalkAnimFile(ASSET_KINO_WALK_BCA) {
     mPathIndex = 0;
     mHeadAngle = 0;
     mPaused = 0;

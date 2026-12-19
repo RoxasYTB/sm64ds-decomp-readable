@@ -1240,7 +1240,7 @@ void dScMgCoin_c::Phase_StateResult() {
         return;
     mCountdown = 0;
     if (mClearedAll != 0) {
-        FreeGfxSlotsById(6);
+        FreeGfxSlotsById(MG_BANNER_PERFECT);
         Mg_RestoreMusic();
     }
     Mg_SetSharedState(MG_STATE_RESULTS);
@@ -1298,7 +1298,7 @@ void dScMgCoin_c::Phase_StateSettle() {
         if (mCountdown == 32 && mClearedAll == 0)
             this->Caption_Finish();
         if (mCountdown == 32 && mClearedAll != 0) {
-            Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x80, -1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x80, -1, -1, MG_BANNER_STYLE_AUTO);
             Mg_PlayJingle((void *)NCS_BGM_PERFECT);
         }
         if (mCountdown <= 0)
@@ -1386,7 +1386,7 @@ void dScMgCoin_c::StartRound(int arg) {
     mCredits = 0;
     mCreditsShown = mCredits;
     this->ResetRound();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     this->LayOutCoins();
     this->Caption_Show();
     this->Bag_Show();
@@ -1448,7 +1448,7 @@ int dScMgCoin_c::InitResources() {
     DecompressLZ16(b, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(a, 0, 0x100);
 
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(3);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                           GX_BG_CHARBASE_0x10000);

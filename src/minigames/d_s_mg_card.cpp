@@ -28,6 +28,12 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_CARD_UP_NCG_BIN 0x00bd
+#define ASSET_D_2D_MG_CARD_UP_NCL_BIN 0x00be
+
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
@@ -138,9 +144,9 @@ s32 dScMgCard_c::InitResources()
     Mg_SetTopScreenYOffset(0x20);
     LoadCard2SubBg3(this);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x18;
-    mainTiles = LoadFile(0xbd);
-    mainPalette = LoadFile(0xbe);
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
+    mainTiles = LoadFile(ASSET_D_2D_MG_CARD_UP_NCG_BIN);
+    mainPalette = LoadFile(ASSET_D_2D_MG_CARD_UP_NCL_BIN);
     subTiles = LoadFile(sCardNcgByLanguage[GetGameLanguage()]);
     subPalette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(mainTiles, G2_GetOBJCharPtr());
@@ -250,9 +256,9 @@ int dScMgCard_c::CanEndState(int mode)
     case 0xe: {
         int r = dScMgCard_c::CompareHands(mArray1, mArray2);
         if (r == -1)
-            FreeGfxSlotsById(0xa);
+            FreeGfxSlotsById(MG_BANNER_TOO_BAD);
         else if (r == 1)
-            FreeGfxSlotsById(9);
+            FreeGfxSlotsById(MG_BANNER_YOU_WIN);
         mStateTimer = 0;
         mState += 1;
         break;
@@ -285,7 +291,7 @@ int dScMgCard_c::CanEndState(int mode)
             }
         } else {
             if (ApproachLinear2(mStateTimer, 0, 1) != 0)
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
         }
         break;
     case 0x11: {
@@ -606,7 +612,7 @@ void dScMgCard_c::UpdateState()
                 mDealer.PlayWin();
                 g = gMgScene;
                 if (g != 0) {
-                    if (g->mHudScore < 0x270f) {
+                    if (g->mHudScore < MG_COUNTER_MAX) {
                         g->mHudScore++;
                     }
                     a1 = g->mHudScore;

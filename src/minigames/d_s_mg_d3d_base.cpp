@@ -26,6 +26,10 @@
 #include "sound_data.h"
 #include "mg_display_mode_ids.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
+
+
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
 
@@ -109,8 +113,8 @@ void D3D_CaptureToMain(void) {
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForLCDC(GX_VRAM_LCDC_D);
     REG_DISPCAPCNT = 0x80330010;
-    gSubScreenLayers &= ~0x10;
-    gSubScreenLayers |= 4;
+    gSubScreenLayers &= ~DISPLAY_LAYER_OBJ;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8);
     G2S_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU,
                            GX_BG_BMPSCRBASE_0x08000);
@@ -125,8 +129,8 @@ void D3D_CaptureToSub(void) {
     GX_SetBankForLCDC(GX_VRAM_LCDC_C);
     REG_DISPCAPCNT = 0x80360010;
     GXS_SetGraphicsMode(GX_BGMODE_5);
-    gSubScreenLayers |= 0x10;
-    gSubScreenLayers &= ~4;
+    gSubScreenLayers |= DISPLAY_LAYER_OBJ;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8);
 }
 
@@ -199,7 +203,7 @@ void dScMgD3DBase_c::InitSubScreenBg() {
     G2S_SetBG1Priority(0);
     G2S_BG1Mosaic(false);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     {
         s32 language = GetGameLanguage();
         LoadCompressedFileAt(sD3DOptionNcgByLanguage[language], G2S_GetBG1CharPtr());
@@ -217,7 +221,7 @@ void dScMgD3DBase_c::InitEngines()
 
     GXS_DispOn();
     gMainScreenLayers = DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     Mg_ResetBgOffsets();
     Mg_DisableAllBanks();
     gOamMainScreenOnly = 1;
@@ -232,7 +236,7 @@ void dScMgD3DBase_c::InitEngines()
     file = Ov004_LoadFile(sD3DCommonNcgByLanguage[GetGameLanguage()]);
     sD3DLanguageFile = file;
     DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + 0x4000);
-    file = Ov004_LoadFile(0xc3);
+    file = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
     sD3DSubObjPalette = file;
     GX_LoadOBJPltt(file, 0x100u, 0x100u);
     GXS_LoadOBJPltt(sD3DSubObjPalette, 0x100u, 0x100u);

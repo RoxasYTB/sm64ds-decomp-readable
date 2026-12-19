@@ -2,6 +2,24 @@
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "mg_limits.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_MARIO_MODEL_MG_BMD 0x0216
+#define ASSET_2JMP1_BCA          0x801d
+#define ASSET_2JMP2_BCA          0x801e
+#define ASSET_HANG_UP_BCA        0x8071
+#define ASSET_JMPED_BCA          0x8077
+#define ASSET_JUMP_BCA           0x8078
+#define ASSET_ROLL_JUMP_BCA      0x808e
+#define ASSET_ROLL_JUMP_END_BCA  0x808f
+#define ASSET_SDOWN_BCA          0x8092
+#define ASSET_STRUGGLE_BCA       0x80a4
+#define ASSET_TRNED_BCA          0x80ab
+#define ASSET_TURN_BCA           0x80ac
+#define ASSET_WALK_BCA           0x80b4
+#define ASSET_WJMP_BCA           0x80be
+
 #pragma defer_codegen off
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -1059,7 +1077,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
         return;
 
     PlayBank2AtScreenX(NCS_SE_MGS_GOLSTA, 0x100000);
-    ApproachLinear(sTrmpComboCount, 0x270f, 1);
+    ApproachLinear(sTrmpComboCount, MG_COUNTER_MAX, 1);
     sTrmpMariosInPlay -= 1;
     sTrmpMariosOnLedges -= 1;
 
@@ -2043,20 +2061,20 @@ extern const volatile int sTrmp2DriftScaleDefault = 0x180;
 extern const volatile int sTrmp3DGravityStepDefault = 0xe0;
 extern const volatile int sTrmpRowBaseHeights[2] = {0x28000, -0x98000};
 
-ModelFileA sTrmpMarioModelFile(0x216);
-AnimFile sTrmpMarioJumpAnimFile(0x8078);
-AnimFile sTrmpMarioDoubleJump1AnimFile(0x801d);
-AnimFile sTrmpMarioWallJumpAnimFile(0x80be);
-AnimFile sTrmpMarioHangUpAnimFile(0x8071);
-AnimFile sTrmpMarioRollJumpEndAnimFile(0x808f);
-AnimFile sTrmpMarioWalkAnimFile(0x80b4);
-AnimFile sTrmpMarioDoubleJump2AnimFile(0x801e);
-AnimFile sTrmpMarioJumpEndAnimFile(0x8077);
-AnimFile sTrmpMarioTurnAnimFile(0x80ac);
-AnimFile sTrmpMarioTurnEndAnimFile(0x80ab);
-AnimFile sTrmpMarioRollJumpAnimFile(0x808e);
-AnimFile sTrmpMarioStruggleAnimFile(0x80a4);
-AnimFile sTrmpMarioSdownAnimFile(0x8092);
+ModelFileA sTrmpMarioModelFile(ASSET_MARIO_MODEL_MG_BMD);
+AnimFile sTrmpMarioJumpAnimFile(ASSET_JUMP_BCA);
+AnimFile sTrmpMarioDoubleJump1AnimFile(ASSET_2JMP1_BCA);
+AnimFile sTrmpMarioWallJumpAnimFile(ASSET_WJMP_BCA);
+AnimFile sTrmpMarioHangUpAnimFile(ASSET_HANG_UP_BCA);
+AnimFile sTrmpMarioRollJumpEndAnimFile(ASSET_ROLL_JUMP_END_BCA);
+AnimFile sTrmpMarioWalkAnimFile(ASSET_WALK_BCA);
+AnimFile sTrmpMarioDoubleJump2AnimFile(ASSET_2JMP2_BCA);
+AnimFile sTrmpMarioJumpEndAnimFile(ASSET_JMPED_BCA);
+AnimFile sTrmpMarioTurnAnimFile(ASSET_TURN_BCA);
+AnimFile sTrmpMarioTurnEndAnimFile(ASSET_TRNED_BCA);
+AnimFile sTrmpMarioRollJumpAnimFile(ASSET_ROLL_JUMP_BCA);
+AnimFile sTrmpMarioStruggleAnimFile(ASSET_STRUGGLE_BCA);
+AnimFile sTrmpMarioSdownAnimFile(ASSET_SDOWN_BCA);
 
 int sTrmpRowHeights[2] = {sTrmpRowBaseHeights[0], sTrmpRowBaseHeights[1]};
 int sTrmp3DFallSpeed = sTrmp3DFallSpeedDefault;

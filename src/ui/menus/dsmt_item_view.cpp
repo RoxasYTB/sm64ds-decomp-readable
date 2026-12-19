@@ -170,7 +170,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
             ItemView_RequestItemState(view->item->id, 1, 6);
             ItemView_RequestItemState(view->item->id, 2, 6);
             ItemView_RequestItemState(view->item->id, 7, 6);
-        } else if ((u32)(id - 0xe) <= 2 && pv->currentState == 0) {
+        } else if ((u32)(id - 0xe) <= 2 && pv->currentState == FILE_ACTION_BUTTONS) {
             ItemView_RequestItemState(view->item->id, 0xe, 4);
             ItemView_RequestItemState(view->item->id, 0xf, 4);
             ItemView_RequestItemState(view->item->id, 0x10, 4);
@@ -288,19 +288,19 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
             Menu_Choose(7);
             break;
         case 7:
-            pv->requestedState = 8;
+            pv->requestedState = TITLE_SETTINGS;
             next = 6;
             break;
         case 3:
             next = 1;
-            gMenuWork->states[0]->requestedState = 2;
+            gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_SHOW;
             break;
         case 4:
             next = 1;
-            gMenuWork->states[0]->requestedState = 3;
+            gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_DRAW;
             break;
         case 6:
-            gMenuWork->states[0]->requestedState = 4;
+            gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_EXIT;
             break;
         case 8:
             pv->requestedState = next;
@@ -311,43 +311,43 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
             FileSelect_OnSlotTapped(s - 0xe);
             break;
         case 21:
-            pv->requestedState = 1;
+            pv->requestedState = FILE_SLOTS;
             break;
         case 17:
-            pv->requestedState = 3;
+            pv->requestedState = FILE_RECORDS_PICK;
             break;
         case 18:
-            pv->requestedState = 7;
+            pv->requestedState = FILE_COPY_PICK;
             break;
         case 19:
-            pv->requestedState = 9;
+            pv->requestedState = FILE_ERASE_PICK;
             break;
         case 20:
             switch (pv->currentState) {
-            case 0:
-                pv->requestedState = 0xb;
+            case FILE_ACTION_BUTTONS:
+                pv->requestedState = FILE_LEAVE;
                 break;
-            case 1:
+            case FILE_SLOTS:
                 pv->requestedState = next;
                 break;
-            case 2:
-                pv->requestedState = 6;
+            case FILE_RECORDS_WAIT:
+                pv->requestedState = FILE_RECORDS_HIDE;
                 break;
-            case 3:
-            case 9:
-                pv->requestedState = 1;
+            case FILE_RECORDS_PICK:
+            case FILE_ERASE_PICK:
+                pv->requestedState = FILE_SLOTS;
                 break;
-            case 7: {
+            case FILE_COPY_PICK: {
                 Ov007Work *d;
                 d = gMenuWork;
                 if (d->selectedSlot != -1) {
                     d->selectedSlot = -1;
                 } else {
-                    pv->requestedState = 1;
+                    pv->requestedState = FILE_SLOTS;
                 }
                 break;
             }
-            case 12:
+            case FILE_CHOICE_READY:
                 break;
             }
             break;
@@ -654,7 +654,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
                 }
             }
         }
-    } else if (gMenuWork->states[0]->currentState == 3) {
+    } else if (gMenuWork->states[STATES_SCREEN]->currentState == SCREEN_PICKER_DRAW) {
         /* Through self, not elem: reading it through elem lets the compiler
          * keep the item in a register for elem_selectable and drops 12 bytes. */
         u16 t0 = ((Ov007ItemView *)self)->item->id;

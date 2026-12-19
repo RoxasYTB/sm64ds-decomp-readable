@@ -41,6 +41,20 @@
 #include "sound_data.h"
 #include "owner_language_ids.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_BG_MENU1_NCG_BIN     0x004e
+#define ASSET_D_2D_MG_BG_MENU2_NCG_BIN     0x0053
+#define ASSET_D_2D_MG_BG_MENU_1_NCL_BIN    0x0058
+#define ASSET_D_2D_MG_BG_MENU_1_NSC_BIN    0x0059
+#define ASSET_D_2D_MG_BG_MENU_2_NCL_BIN    0x005a
+#define ASSET_D_2D_MG_MENU_TOUCH_F_NCG_BIN 0x00d5
+#define ASSET_D_2D_MG_MENU_TOUCH_G_NCG_BIN 0x00d6
+#define ASSET_D_2D_MG_MENU_TOUCH_I_NCG_BIN 0x00d7
+#define ASSET_D_2D_MG_MENU_TOUCH_NCG_BIN   0x00d8
+#define ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN   0x00d9
+#define ASSET_D_2D_MG_MENU_TOUCH_S_NCG_BIN 0x00da
+
+
 struct OamAttr;
 
 typedef struct Pair { int x, y; } Pair;
@@ -313,7 +327,8 @@ s32 dScMiniGm_c::InitResources()
 
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 |
                            DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
-    gSubScreenLayers &= ~0x1f;
+    gSubScreenLayers &=
+        ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
@@ -338,34 +353,34 @@ s32 dScMiniGm_c::InitResources()
     G2_SetBG2Offset(0, 0);
     SetBg2Offset(0, 0);
 
-    f = LoadFile(0x4e);
+    f = LoadFile(ASSET_D_2D_MG_BG_MENU1_NCG_BIN);
     DecompressLZ16(f, G2_GetBG2CharPtr());
     Deallocate(f);
 
-    f = LoadFile(0x58);
+    f = LoadFile(ASSET_D_2D_MG_BG_MENU_1_NCL_BIN);
     DC_FlushRange(f, 0x200);
     GX_LoadBGPltt(f, 0, 0x200);
     Deallocate(f);
 
-    f = LoadFile(0x59);
+    f = LoadFile(ASSET_D_2D_MG_BG_MENU_1_NSC_BIN);
     DecompressLZ16(f, G2_GetBG2ScrPtr());
     Deallocate(f);
 
     if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-        f = LoadFile(0xda);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_S_NCG_BIN);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-        f = LoadFile(0xd7);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_I_NCG_BIN);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-        f = LoadFile(0xd6);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_G_NCG_BIN);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-        f = LoadFile(0xd5);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_F_NCG_BIN);
     } else {
-        f = LoadFile(0xd8);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCG_BIN);
     }
     DecompressLZ16(f, G2_GetOBJCharPtr());
     Deallocate(f);
 
-    f = LoadFile(0xd9);
+    f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN);
     DC_FlushRange(f, 0x100);
     GX_LoadOBJPltt(f, 0, 0x100);
     Deallocate(f);
@@ -384,11 +399,11 @@ s32 dScMiniGm_c::InitResources()
     G2S_SetBG3Offset(mSubBgScrollX, 0);
     SetSubBg3Offset(mSubBgScrollX, 0);
 
-    f = LoadFile(0x53);
+    f = LoadFile(ASSET_D_2D_MG_BG_MENU2_NCG_BIN);
     DecompressLZ16(f, G2S_GetBG2CharPtr());
     Deallocate(f);
 
-    f = LoadFile(0x5a);
+    f = LoadFile(ASSET_D_2D_MG_BG_MENU_2_NCL_BIN);
     DC_FlushRange(f, 0x200);
     GXS_LoadBGPltt(f, 0, 0x200);
     Deallocate(f);
@@ -410,20 +425,20 @@ s32 dScMiniGm_c::InitResources()
     LoadGroupIcons();
 
     if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-        f = LoadFile(0xda);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_S_NCG_BIN);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-        f = LoadFile(0xd7);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_I_NCG_BIN);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-        f = LoadFile(0xd6);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_G_NCG_BIN);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-        f = LoadFile(0xd5);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_F_NCG_BIN);
     } else {
-        f = LoadFile(0xd8);
+        f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCG_BIN);
     }
     DecompressLZ16(f, G2S_GetOBJCharPtr());
     Deallocate(f);
 
-    f = LoadFile(0xd9);
+    f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN);
     DC_FlushRange(f, 0x100);
     GXS_LoadOBJPltt(f, 0, 0x100);
     Deallocate(f);
@@ -452,12 +467,12 @@ s32 dScMiniGm_c::InitResources()
 
     gMiniGmLaunchedGame = 0;
     gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers |= 0x11;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 0xc;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_PLAYROOM);
     return 1;
 }

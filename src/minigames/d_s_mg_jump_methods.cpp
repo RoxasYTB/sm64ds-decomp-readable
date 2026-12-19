@@ -27,6 +27,11 @@
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_JUMP_BACK01_BMD 0x0203
+#define ASSET_JUMP_BACK02_BMD 0x0204
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
@@ -294,7 +299,7 @@ void dScMgJump_c::State_Intro()
     mStateTimer--;
     left = mStateTimer;
     if (left == 0) {
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -303,7 +308,7 @@ void dScMgJump_c::State_Intro()
         Jump3D_StartRoundLayout();
         BeginPlay();
     } else if (left == 0x77) {
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
     }
     Heyho_SeparateAll();
 }
@@ -388,7 +393,7 @@ void dScMgJump_c::State_Final()
       return;
   dScMgBase_c *shared = gMgScene;
   if(shared != 0){
-    if(shared->mHudScore < 0x270f){
+    if(shared->mHudScore < MG_COUNTER_MAX){
       shared->mHudScore += 1;
     }
     if(shared->mHudScore > shared->mBestHudScore){
@@ -498,8 +503,8 @@ s32 dScMgJump_c::CleanupResources()
  * dScMgJump_c.h; defining it here would emit D0 before D1 and break the
  * ROM order. */
 
-ModelFile gJumpBack01ModelFile(0x203);
-ModelFile gJumpBack02ModelFile(0x204);
+ModelFile gJumpBack01ModelFile(ASSET_JUMP_BACK01_BMD);
+ModelFile gJumpBack02ModelFile(ASSET_JUMP_BACK02_BMD);
 
 /* Sixteen HanaPopup records, then sJumpBackFile. sJump2Popups heads the next gap. */
 unsigned char sHanaPopups[0x144];

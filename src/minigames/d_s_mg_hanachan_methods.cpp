@@ -59,6 +59,7 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 int sHanaStartCredits = 10;
 int sHanaFieldWigglerCount = 3;
@@ -298,7 +299,7 @@ void StarPopup_Update(int *timeLeft) {
             {
                 dScMgBase_c *g = gMgScene;
                 if (g != 0) {
-                    if (g->mHudScore < 9999)
+                    if (g->mHudScore < MG_COUNTER_MAX)
                         g->mHudScore += 1;
                     if (g->mHudScore > g->mBestHudScore)
                         g->mBestHudScore = g->mHudScore;
@@ -1759,7 +1760,7 @@ void dScMgHanachan_c::BeginPlay() {
 void dScMgHanachan_c::Phase_WaitIntro() {
     if (ApproachLinear(mDelay, 0, 1) == 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1807,7 +1808,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
         mTarget = mWiggler + k;
         mTarget->decoy = 0;
         mDelay = 60;
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, MG_BANNER_STYLE_AUTO);
         mTimeTick = 0x3c;
         mHit = 0;
         mPhase = &dScMgHanachan_c::Phase_WaitIntro;
@@ -1903,7 +1904,7 @@ void Hana_LoadBackground(void) {
     DecompressLZ16(ncg, G2S_GetBG3CharPtr());
     GXS_LoadBG3Scr(nsc, 0, 0x800);
     GXS_LoadBGPltt(ncl, 0x60, 0x1a0);
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     Deallocate(ncg);
     Deallocate(nsc);
     Deallocate(ncl);

@@ -53,6 +53,7 @@ enum dScMgLuigi_c_AssetId {
 #include "nitro/gx/gx.h"
 #include "nitro/gx/gx_load.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
 #define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
@@ -340,7 +341,7 @@ void dScMgLuigi_c::UpdateReward() {
         {
             dScMgBase_c *scene = gMgScene;
             if (scene != 0) {
-                if (scene->mHudScore < 0x270f)
+                if (scene->mHudScore < MG_COUNTER_MAX)
                     scene->mHudScore += 1;
                 if (scene->mHudScore > scene->mBestHudScore)
                     scene->mBestHudScore = scene->mHudScore;
@@ -455,7 +456,7 @@ void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0xd);
+        FreeGfxSlotsById(MG_BANNER_LEVEL);
     } else {
         mCurtain[curtainIndex].velX += 0x140;
         if (screenX > 0x80)
@@ -534,7 +535,7 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount != 0)
             return;
         mPromptEnabled = 1;
@@ -547,7 +548,7 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -1593,7 +1594,7 @@ void dScMgLuigi_c::StartRound(int mode) {
         Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
     }
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetBoard();
     ChooseBoard();
 
@@ -1601,7 +1602,7 @@ void dScMgLuigi_c::StartRound(int mode) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
 
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 s32 dScMgLuigi_c::Render() {
@@ -1720,7 +1721,7 @@ s32 dScMgLuigi_c::InitResources() {
     Ov004_Deallocate(arc);
     Mg_SetTopScreenYOffset(0x30);
     mTime = 0xa;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     sMgResultsBannerX = 0x80;
     sMgResultsBannerY = ~0x1b;
     mHudScore = 0;

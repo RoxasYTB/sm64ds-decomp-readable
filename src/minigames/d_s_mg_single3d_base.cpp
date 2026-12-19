@@ -31,6 +31,11 @@ enum d_s_mg_single3_d_base_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/gx/g3x.h"
 #include "mg_display_mode_ids.h"
+#include "mg_banner_ids.h"
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
+
 
 /* SDK calls this file makes. */
 #include "nitro/os/cache.h"
@@ -70,7 +75,7 @@ void dScMgSingle3DBase_c::InitEngines()
     Mg_ResetBgOffsets(); /* zero all eight BG scroll offsets */
     Mg_DisableAllBanks(); /* GX::DisableAllBanks */
     gMainScreenLayers = DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     GX_SetBGCharOffset(0);
     GX_SetBGScrOffset(0);
     GX_SetBankForBG(GX_VRAM_BG_128_B);
@@ -85,7 +90,7 @@ void dScMgSingle3DBase_c::InitEngines()
     DecompressLZ16(fileData, (u8 *)G2_GetOBJCharPtr() + 0x4000);
     DecompressLZ16(fileData, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
     Ov004_Deallocate(fileData);
-    fileData = Ov004_LoadFile(0xc3);
+    fileData = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
     DC_FlushRange(fileData, 0x100u);
     GX_LoadOBJPltt(fileData, 0x100u, 0x100u);
     GXS_LoadOBJPltt(fileData, 0x100u, 0x100u);
@@ -94,7 +99,7 @@ void dScMgSingle3DBase_c::InitEngines()
     gFrameStep = 1;
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     sMgGraphCallback.mScene = this;
     gGraphCallback = &sMgGraphCallback;
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -150,7 +155,7 @@ int dScMgSingle3DBase_c::GetDisplayMode()
  * buffer. */
 void LoadCard2SubBg3(void *) {
     void *fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x14000);
     DecompressLZ16(fileData, G2S_GetBG3CharPtr());

@@ -1178,9 +1178,12 @@ extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen,
     }
 
     switch (file) {
-    case 3: case 4: case 5: case 6:
-    case 8: case 9: case 10: case 11: case 12:
-    case 14: case 16: case 17: case 18: case 19: case 20: case 21:
+    case MG_BANNER_LEVEL_CLEAR: case MG_BANNER_GOAL: case MG_BANNER_HI_SCORE:
+    case MG_BANNER_PERFECT:
+    case MG_BANNER_GAME_OVER: case MG_BANNER_YOU_WIN: case MG_BANNER_TOO_BAD: case MG_BANNER_DRAW:
+    case MG_BANNER_START:
+    case MG_BANNER_TIME_OVER: case MG_BANNER_LIKE: case MG_BANNER_HATE: case MG_BANNER_LOVE:
+    case MG_BANNER_DISLIKE: case MG_BANNER_ESPER: case MG_BANNER_SUPER_ESPER:
         if (sMgBannerGfxSlotUsed[0] != 0)
             return;
         DecompressLZ16(sMgBannerFiles[file], chars + MG_BANNER_SLOT0_CHARS);
@@ -1218,26 +1221,27 @@ extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen,
     e->mPriority = priority;
     e->mArrived = 0;
 
-    if (style != 0xd) {
+    if (style != MG_BANNER_STYLE_AUTO) {
         e->mStyle = style;
     } else {
         switch (file) {
-        case 11:
+        case MG_BANNER_DRAW:
             e->mStyle = 7;
             break;
-        case 3: case 4: case 5: case 6: case 20: case 21:
+        case MG_BANNER_LEVEL_CLEAR: case MG_BANNER_GOAL: case MG_BANNER_HI_SCORE:
+        case MG_BANNER_PERFECT: case MG_BANNER_ESPER: case MG_BANNER_SUPER_ESPER:
             e->mStyle = 8;
             break;
-        case 8: case 14:
+        case MG_BANNER_GAME_OVER: case MG_BANNER_TIME_OVER:
             e->mStyle = 9;
             break;
-        case 0:
+        case MG_BANNER_RETRY:
             e->mStyle = 3;
             break;
-        case 1: case 2:
+        case MG_BANNER_GIVE_UP: case MG_BANNER_QUIT:
             e->mStyle = 4;
             break;
-        case 13:
+        case MG_BANNER_LEVEL:
             e->mStyle = 0xc;
             break;
         default:
@@ -1604,7 +1608,7 @@ void Banner_Press(MgBanner *e) {
 
 void MgBanner::DrawPlain() {
     Mg_RenderSpriteOn((OamAttr *)mOam, mX, mY, mScreen, mPriority);
-    if (mFileIndex != 0 && mFileIndex != 1 && mFileIndex != 2)
+    if (mFileIndex != MG_BANNER_RETRY && mFileIndex != MG_BANNER_GIVE_UP && mFileIndex != MG_BANNER_QUIT)
         return;
     Mg_RenderSpriteOn(sMgButtonFrameSprites, mX, mY, mScreen, mPriority);
 }

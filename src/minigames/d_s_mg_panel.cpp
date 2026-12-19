@@ -46,6 +46,7 @@ enum dScMgPanel_c_AssetId {
 #include "LevelRng.h"
 #include "SpawnInfo.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Indices into sPanelShakeStateTable, named after the state each row runs. */
 #define SHAKE_IDLE     0
@@ -324,7 +325,7 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         mShake[index].timer = 0;
         mShake[index].state = SHAKE_IDLE;
         SetSubBg0Offset(0, 0);
-        gSubScreenLayers &= ~1;
+        gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
         Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
         mCredits--;
         return;
@@ -481,7 +482,7 @@ void dScMgPanel_c::IntroCard_StateSlideOut() {
     mSlideStep = INTRO_CARD_DONE;
     mSlide = 0x10000;
     mSlideY = 0x24000;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1430,7 +1431,7 @@ void dScMgPanel_c::Scene_StateResult() {
             mPromptEnabled = 0;
             g = gMgScene;
             if (g != 0) {
-                if (g->mHudScore < 9999)
+                if (g->mHudScore < MG_COUNTER_MAX)
                     g->mHudScore++;
                 if (g->mHudScore > g->mBestHudScore)
                     g->mBestHudScore = g->mHudScore;
@@ -1571,7 +1572,7 @@ void dScMgPanel_c::StartRound(int flag) {
         Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
     }
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
     ScramblePanels();
     DealPuzzle();
@@ -1579,10 +1580,10 @@ void dScMgPanel_c::StartRound(int flag) {
 
     mCredits = 3;
     mState = SCENE_INIT;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
     SetSubBg0Offset(0, 0);
 
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
 }
 
 /* Vtable slot 9. */
@@ -1668,7 +1669,7 @@ s32 dScMgPanel_c::InitResources() {
     DecompressLZ16(msgFile, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(file, 0, 0x100);
 
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(1);
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
@@ -1689,7 +1690,7 @@ s32 dScMgPanel_c::InitResources() {
         GXS_LoadBG3Scr(subFile, 0, 0x800);
         Deallocate(subFile);
 
-        gSubScreenLayers |= 4;
+        gSubScreenLayers |= DISPLAY_LAYER_BG2;
         G2S_BG2Mosaic(false);
         G2S_SetBG2Offset(0, 0);
         G2S_SetBG2Priority(1);
@@ -1718,7 +1719,7 @@ s32 dScMgPanel_c::InitResources() {
     Deallocate(msgFile);
     Deallocate(file);
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
     ClearGrid();
 
@@ -1736,7 +1737,7 @@ s32 dScMgPanel_c::InitResources() {
     mCredits = 3;
 
     Mg_SetTopScreenYOffset(0x20);
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
     mHudScore = 0;
     return 1;
 }
