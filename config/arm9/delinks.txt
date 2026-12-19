@@ -6,135 +6,135 @@
     .ctor       start:0x02086b60 end:0x02086bbc kind:rodata align:4
     .data       start:0x02086bc0 end:0x0209b000 kind:data align:32
     .bss        start:0x0209b000 end:0x020aa420 kind:bss align:32
-src/SVC_Div.c:
+src/lib/nitro/bios/bios_divide.c:
     complete
     .text start:0x02004068 end:0x02004070
 
-src/SVC_WaitIntr.c:
+src/lib/nitro/bios/bios_interrupt_wait.c:
     complete
     .text start:0x020040f4 end:0x020040f8
 
-src/SVC_SoftReset.c:
+src/lib/nitro/bios/bios_soft_reset.c:
     complete
     .text start:0x0200414c end:0x02004150
 
-src/SVC_GetCRC16.c:
+src/lib/nitro/bios/bios_crc16.c:
     complete
     .text start:0x020041d0 end:0x020041d8
 
-src/SVC_UncompressRL16FromDevice.c:
+src/lib/nitro/bios/bios_rle_stream.c:
     complete
     .text start:0x02004244 end:0x02004248
 
-src/SVC_Halt.c:
+src/lib/nitro/bios/bios_halt.c:
     complete
     .text start:0x020042b4 end:0x020042bc
 
-src/SVC_UnpackBits.c:
+src/lib/nitro/bios/bios_bit_unpack.c:
     complete
     .text start:0x0200432c end:0x02004330
 
-src/SVC_CpuSet.c:
+src/lib/nitro/bios/bios_cpu_set.c:
     complete
     .text start:0x02004388 end:0x02004390
 
-src/SVC_Sqrt.c:
+src/lib/nitro/bios/bios_square_root.c:
     complete
     .text start:0x020043d0 end:0x020043d4
 
-src/SVC_UncompressLZ8.c:
+src/lib/nitro/bios/bios_lz_bytes.c:
     complete
     .text start:0x02004438 end:0x0200443c
 
-src/SVC_IsMmemExpanded.c:
+src/lib/nitro/bios/bios_main_memory_size.c:
     complete
     .text start:0x020044ac end:0x020044b4
 
-src/SVC_CpuSetFast.c:
+src/lib/nitro/bios/bios_cpu_set_fast.c:
     complete
     .text start:0x0200451c end:0x02004524
 
-src/SVC_UncompressRL8.c:
+src/lib/nitro/bios/bios_rle_bytes.c:
     complete
     .text start:0x0200456c end:0x02004574
 
-src/SVC_UncompressHuffmanFromDevice.c:
+src/lib/nitro/bios/bios_huffman_stream.c:
     complete
     .text start:0x020045e4 end:0x020045ec
 
-src/SVC_UncompressLZ16FromDevice.c:
+src/lib/nitro/bios/bios_lz_stream.c:
     complete
     .text start:0x02004654 end:0x0200465c
 
-src/SVC_WaitVBlankIntr.c:
+src/lib/nitro/bios/bios_vblank_wait.c:
     complete
     .text start:0x020046c0 end:0x020046c8
 
-src/SVC_WaitByLoop.c:
+src/lib/nitro/bios/bios_delay_loop.c:
     complete
     .text start:0x02004728 end:0x02004730
 
-src/SVC_DivRem.c:
+src/lib/nitro/bios/bios_remainder.c:
     complete
     .text start:0x02004780 end:0x02004788
 
-src/_start.c:
+src/lib/nitro/crt0/crt0_entry.c:
     complete
     .text start:0x02004800 end:0x020048d8
 
-src/MIi_UncompressBackward.c:
+src/lib/nitro/mi/mi_backward_decompress.c:
     complete
     .text start:0x020048d8 end:0x0200497c
 
-src/do_autoload.c:
+src/lib/nitro/crt0/crt0_autoload.c:
     complete
     .text start:0x0200497c end:0x020049ec
 
-src/AutoloadCallback.c:
+src/lib/nitro/crt0/crt0_autoload_done.c:
     complete
     .text start:0x020049ec end:0x020049f0
 
-src/init_cp15.c:
+src/lib/nitro/crt0/crt0_cp15_setup.c:
     complete
     .text start:0x020049f0 end:0x02004ad8
 
-src/engine/view/d_camera_grab_bowser_tail_main.cpp:
+src/game/camera/camera_tail_swing_update.cpp:
     complete
     .text start:0x02005000 end:0x02005060
 
-src/engine/view/d_camera_grab_bowser_tail_init.cpp:
+src/game/camera/camera_tail_swing_enter.cpp:
     complete
     .text start:0x02005060 end:0x02005098
 
-src/engine/view/d_camera_go_behind_player_main.cpp:
+src/game/camera/camera_follow_behind_update.cpp:
     complete
     .text start:0x02005098 end:0x020050dc
 
-src/engine/view/d_camera_go_behind_player_init.cpp:
+src/game/camera/camera_follow_behind_enter.cpp:
     complete
     .text start:0x020050dc end:0x02005110
 
-src/engine/view/d_camera_look_target_main.cpp:
+src/game/camera/camera_look_at_update.cpp:
     complete
     .text start:0x02005110 end:0x02005324
 
-src/game/stages/d_s_boot_methods.cpp:
+src/boot/boot_scene_steps.cpp:
     complete
     .text start:0x02005324 end:0x02005d94
 
-src/runtime/actor/d_cap_enemy_arm9.cpp:
+src/game/actor/capturable_enemy_main.cpp:
     complete
     .text start:0x02005d94 end:0x02006588
 
-src/NitroMain.cpp:
+src/boot/main.cpp:
     complete
     .text start:0x02007000 end:0x0200705c
 
-src/engine/view/d_camera_dtor.cpp:
+src/game/camera/camera_teardown.cpp:
     complete
     .text start:0x0200705c end:0x020072c4
 
-src/engine/view/d_camera.cpp:
+src/game/camera/camera.cpp:
     complete
     .text start:0x020072c4 end:0x0200e494
     .init start:0x02073a24 end:0x02073e6c
@@ -142,7 +142,7 @@ src/engine/view/d_camera.cpp:
     .bss start:0x0209b000 end:0x0209b270
     .data start:0x02086fcc end:0x020874cc
 
-src/KuppaScript.cpp:
+src/game/cutscene/cutscene_script.cpp:
     complete
     .text start:0x0200e494 end:0x0200f0bc
     .init start:0x02073e6c end:0x02074d90
@@ -150,16 +150,16 @@ src/KuppaScript.cpp:
     .data start:0x0208751c end:0x0208a0e0
     .bss start:0x0209b270 end:0x0209b2e4
 
-src/system/display/MultiplayerScreens.cpp:
+src/engine/display/versus_screens.cpp:
     complete
     .text start:0x0200f0bc end:0x0200f470
     .data start:0x0208a0e0 end:0x0208a170
 
-src/engine/view/Graphics3D.cpp:
+src/engine/render/render_3d_setup.cpp:
     complete
     .text start:0x0200f470 end:0x0200f658
 
-src/runtime/actor/d_actor.cpp:
+src/game/actor/game_actor.cpp:
     complete
     .text start:0x0200f658 end:0x02011654
     .init start:0x02074d90 end:0x02074da8
@@ -168,7 +168,7 @@ src/runtime/actor/d_actor.cpp:
     .bss start:0x0209b2e4 end:0x0209b470
     .rodata start:0x02075230 end:0x02075250
 
-src/engine/sound/Sound.cpp:
+src/audio/sound_player.cpp:
     complete
     .text start:0x02011654 end:0x02013548
     .init start:0x02074da8 end:0x02074dbc
@@ -177,242 +177,242 @@ src/engine/sound/Sound.cpp:
     .bss start:0x0209b470 end:0x0209cdcc
     .rodata start:0x02075250 end:0x02075264
 
-src/GetLevelPart.cpp:
+src/game/stage/level_part_lookup.cpp:
     complete
     .text start:0x02013548 end:0x02013558
     .init start:0x02074dbc end:0x02074dc0
     .ctor start:0x02086b70 end:0x02086b74
     .rodata start:0x02075264 end:0x02075298
 
-src/SublevelToLevel.cpp:
+src/game/stage/area_to_course.cpp:
     complete
     .text start:0x02013558 end:0x02013568
     .init start:0x02074dc0 end:0x02074dc4
     .ctor start:0x02086b74 end:0x02086b78
     .rodata start:0x02075298 end:0x020752cc
 
-src/engine/save/SaveData.cpp:
+src/engine/save/save_file.cpp:
     complete
     .text start:0x02013568 end:0x02013e80
 
-src/runtime/actor/ActorDerived.cpp:
+src/game/actor/actor_derived_classes.cpp:
     complete
     .text start:0x02013e80 end:0x02013f4c
 
-src/CrashScreen.cpp:
+src/boot/fatal_error_screen.cpp:
     complete
     .text start:0x02013f4c end:0x020147bc
     .bss start:0x0209cdcc end:0x0209cee8
     .data start:0x0208e548 end:0x0208e5b0
 
-src/engine/collision/d_cc_pos.cpp:
+src/engine/collision/hitbox_position.cpp:
     complete
     .text start:0x020147bc end:0x0201489c
 
-src/engine/collision/d_cc_ac.cpp:
+src/engine/collision/hitbox_actor.cpp:
     complete
     .text start:0x0201489c end:0x02014aa8
 
-src/engine/collision/d_cc.cpp:
+src/engine/collision/hitbox.cpp:
     complete
     .text start:0x02014aa8 end:0x020150e8
 
-src/engine/collision/d_clipper.cpp:
+src/engine/collision/view_culling.cpp:
     complete
     .text start:0x020150e8 end:0x0201577c
     .data start:0x0208e714 end:0x0208e738
 
-src/engine/model/d_ext_model.cpp:
+src/engine/model/model_variants.cpp:
     complete
     .text start:0x0201577c end:0x020171c8
     .bss start:0x0209cef4 end:0x0209d3ac
     .data start:0x0208e738 end:0x0208e73c
 
-src/runtime/graphics/fader/d_fader.cpp:
+src/engine/display/screen_fader.cpp:
     complete
     .text start:0x020171c8 end:0x0201787c
     .data start:0x0208ea50 end:0x0208eb54
     .bss start:0x0209d3ac end:0x0209d3b0
 
-src/SharedFilePtr.cpp:
+src/engine/file/shared_file_ref.cpp:
     complete
     .text start:0x0201787c end:0x02017e60
 
-src/FileLoader.cpp:
+src/engine/file/file_load.cpp:
     complete
     .text start:0x02017e60 end:0x02018aa4
     .data start:0x0208eb54 end:0x0208eb58
     .bss start:0x0209d3b0 end:0x0209d454
 
-src/system/file/InitFileSystem.cpp:
+src/engine/file/file_system_setup.cpp:
     complete
     .text start:0x02018aa4 end:0x02018ac4
 
-src/system/file/GetLZDecompressedSize.cpp:
+src/engine/file/lz_output_size.cpp:
     complete
     .text start:0x02018ac4 end:0x02018ad0
 
-src/FS_LoadOverlay.cpp:
+src/lib/nitro/fs/fs_overlay_loader.cpp:
     complete
     .text start:0x02018ad0 end:0x02018b64
 
-src/system/file/myFS_LoadOverlayImage.cpp:
+src/engine/file/overlay_image_load.cpp:
     complete
     .text start:0x02018b64 end:0x02018c00
 
-src/system/file/myFS_LoadOverlayInfo.cpp:
+src/engine/file/overlay_info_load.cpp:
     complete
     .text start:0x02018c00 end:0x02018d48
-src/myFS_ReadFile.cpp:
+src/engine/file/file_read_whole.cpp:
     complete
     .text start:0x02018d48 end:0x02018ea0
     .data start:0x0208ecc4 end:0x0208ecf4
-src/engine/graph/d_graph_c_callback.cpp:
+src/engine/render/graphics_callback.cpp:
     complete
     .text start:0x02018ea0 end:0x02018ec0
 
-src/system/display/TransitionFaders.cpp:
+src/engine/display/transition_fade.cpp:
     complete
     .text start:0x02018ec0 end:0x02018f38
-src/Display.cpp:
+src/engine/render/frame_display.cpp:
     complete
     .text start:0x02018f38 end:0x02019584
     .data start:0x0208ee00 end:0x0208ee04
     .bss start:0x0209d454 end:0x0209d4b8
 
-src/Timer.cpp:
+src/game/stage/course_timer.cpp:
     complete
     .text start:0x02019584 end:0x02019664
     .init start:0x02074dc4 end:0x02074e0c
     .ctor start:0x02086b78 end:0x02086b7c
     .bss start:0x0209d4b8 end:0x0209d4d4
 
-src/TurnBacklightOff.cpp:
+src/engine/display/backlight_disable.cpp:
     complete
     .text start:0x02019664 end:0x02019698
 
-src/TurnBacklightOn.cpp:
+src/engine/display/backlight_enable.cpp:
     complete
     .text start:0x02019698 end:0x020196cc
 
-src/system/boot/InitBacklightAndRandom.cpp:
+src/boot/backlight_and_seed_setup.cpp:
     complete
     .text start:0x020196cc end:0x02019740
-src/OS_Terminate.cpp:
+src/lib/nitro/os/os_halt_forever.cpp:
     complete
     .text start:0x02019740 end:0x02019780
 
-src/NitroStartUp.cpp:
+src/boot/startup.cpp:
     complete
     .text start:0x02019780 end:0x020197b8
 
-src/system/boot/MainLoop.cpp:
+src/boot/main_loop.cpp:
     complete
     .text start:0x020197b8 end:0x02019f10
     .data start:0x0208ee48 end:0x0208ee4c
     .bss start:0x0209d4d4 end:0x0209d528
 
-src/system/boot/CardPulledOut.cpp:
+src/boot/card_removed.cpp:
     complete
     .text start:0x02019f10 end:0x0201a03c
-src/system/boot/GameExceptionHandler.cpp:
+src/boot/exception_hook.cpp:
     complete
     .text start:0x0201a03c end:0x0201a054
 
-src/system/boot/InitGame.cpp:
+src/boot/game_setup.cpp:
     complete
     .text start:0x0201a054 end:0x0201a1bc
     .data start:0x0208ee50 end:0x0208ee5c
 
-src/system/thread/AsyncJob_IsDone.cpp:
+src/engine/task/background_job_done.cpp:
     complete
     .text start:0x0201a1bc end:0x0201a244
 
-src/system/thread/AsyncJob_Start.cpp:
+src/engine/task/background_job_start.cpp:
     complete
     .text start:0x0201a244 end:0x0201a2f8
 
-src/system/boot/RunBootJob.cpp:
+src/boot/boot_job.cpp:
     complete
     .text start:0x0201a2f8 end:0x0201a3e4
 
-src/system/memory/CreateHeapInSoundMemory.cpp:
+src/engine/heap/heap_in_sound_memory.cpp:
     complete
     .text start:0x0201a3e4 end:0x0201a428
 
-src/system/memory/OverlayGapHeap.cpp:
+src/engine/heap/heap_overlay_gap.cpp:
     complete
     .text start:0x0201a428 end:0x0201a490
-src/PutStartupNewlines.cpp:
+src/boot/startup_console.cpp:
     complete
     .text start:0x0201a490 end:0x0201a4bc
 
-src/IRQ2.cpp:
+src/engine/render/vblank_handler.cpp:
     complete
     .text start:0x0201a4bc end:0x0201a5cc
 
-src/system/overlay/SceneOverlayHooks.cpp:
+src/engine/file/scene_overlay_hooks.cpp:
     complete
     .text start:0x0201a5cc end:0x0201a8b4
 
-src/system/watchdog/Watchdog_AlarmHandler.cpp:
+src/engine/watchdog/hang_detector_fire.cpp:
     complete
     .text start:0x0201a8b4 end:0x0201a96c
 
-src/system/watchdog/Watchdog_SetSuspended.cpp:
+src/engine/watchdog/hang_detector_pause_set.cpp:
     complete
     .text start:0x0201a96c end:0x0201a9ec
     .init start:0x02074e0c end:0x02074e44
     .ctor start:0x02086b7c end:0x02086b80
     .bss start:0x0209d528 end:0x0209d64c
 
-src/system/watchdog/Watchdog_Suspend.cpp:
+src/engine/watchdog/hang_detector_pause.cpp:
     complete
     .text start:0x0201a9ec end:0x0201a9fc
 
-src/system/watchdog/Watchdog_ResetBase.cpp:
+src/engine/watchdog/hang_detector_rearm.cpp:
     complete
     .text start:0x0201a9fc end:0x0201aa18
 
-src/system/watchdog/Watchdog_Construct.cpp:
+src/engine/watchdog/hang_detector_init.cpp:
     complete
     .text start:0x0201aa18 end:0x0201aa50
 
-src/system/watchdog/SetAlarmIfAvailable.cpp:
+src/engine/watchdog/timer_alarm_try_set.cpp:
     complete
     .text start:0x0201aa50 end:0x0201aaa4
 
-src/system/watchdog/Alarm_Cancel.cpp:
+src/engine/watchdog/timer_alarm_cancel.cpp:
     complete
     .text start:0x0201aaa4 end:0x0201aab0
 
-src/system/watchdog/Alarm_Destruct.cpp:
+src/engine/watchdog/timer_alarm_fini.cpp:
     complete
     .text start:0x0201aab0 end:0x0201aac8
 
-src/system/watchdog/Alarm_Create.cpp:
+src/engine/watchdog/timer_alarm_new.cpp:
     complete
     .text start:0x0201aac8 end:0x0201aad4
 
-src/system/watchdog/Alarm_Construct.cpp:
+src/engine/watchdog/timer_alarm_init.cpp:
     complete
     .text start:0x0201aad4 end:0x0201aaec
 
-src/system/watchdog/Watchdog_Destruct.cpp:
+src/engine/watchdog/hang_detector_fini.cpp:
     complete
     .text start:0x0201aaec end:0x0201ab04
 
-src/Message2.cpp:
+src/menu/message/message_dialog.cpp:
     complete
     .text start:0x0201ab04 end:0x0201cb2c
     .data start:0x0208ee64 end:0x0208eeec
 
-src/Message.cpp:
+src/menu/message/message_screen.cpp:
     complete
     .text start:0x0201cb2c end:0x0201fec8
     .bss start:0x0209d64c end:0x0209e64c
 
-src/system/link/StartLink.cpp:
+src/engine/link/wireless_start.cpp:
     complete
     .text start:0x0201fec8 end:0x0201ffcc
     .init start:0x02074e44 end:0x02074e80
@@ -421,69 +421,69 @@ src/system/link/StartLink.cpp:
     .bss start:0x0209e64c end:0x0209e660
     .rodata start:0x020752cc end:0x020755a0
 
-src/engine/link/LinkSettings.cpp:
+src/engine/link/wireless_settings.cpp:
     complete
     .text start:0x0201ffcc end:0x0202043c
 
-src/system/oam/OamAnimation_Restart.cpp:
+src/engine/render/sprite_anim_restart.cpp:
     complete
     .text start:0x0202043c end:0x0202044c
     .init start:0x02074e80 end:0x02074e84
     .ctor start:0x02086b84 end:0x02086b88
 
-src/system/oam/OamAnimation_SetFrame.cpp:
+src/engine/render/sprite_anim_seek.cpp:
     complete
     .text start:0x0202044c end:0x0202048c
 
-src/system/oam/OamAnimation_Draw.cpp:
+src/engine/render/sprite_anim_draw.cpp:
     complete
     .text start:0x0202048c end:0x02020768
 
-src/system/oam/OamAnimation_Update.cpp:
+src/engine/render/sprite_anim_step.cpp:
     complete
     .text start:0x02020768 end:0x02020820
 
-src/engine/oam/OAM.cpp:
+src/engine/render/sprite_oam.cpp:
     complete
     .text start:0x02020820 end:0x02021a04
     .bss start:0x0209e660 end:0x0209f1d8
     .rodata start:0x020755a0 end:0x020755b8
 
-src/engine/particle/Particle_SysTracker_Contents.cpp:
+src/engine/particle/particle_tracker_contents.cpp:
     complete
     .text start:0x02021a04 end:0x02021e40
 
-src/engine/particle/d_pa.cpp:
+src/engine/particle/particle_effects.cpp:
     complete
     .text start:0x02021e40 end:0x020226d4
 
-src/engine/particle/Particle.cpp:
+src/engine/particle/particle_engine.cpp:
     complete
     .text start:0x020226d4 end:0x020233d4
     .data start:0x0208f668 end:0x0208f670
 
-src/GetActorDebugName.cpp:
+src/game/actor/actor_name_lookup.cpp:
     complete
     .text start:0x020233d4 end:0x020233f0
     .data start:0x020914a0 end:0x020914a8
 
-src/system/debug/DebugFontLoaded.cpp:
+src/engine/debug/debug_font_ready.cpp:
     complete
     .text start:0x020233f0 end:0x0202341c
-src/LoadDebugFont.cpp:
+src/engine/debug/debug_font_setup.cpp:
     complete
     .text start:0x0202341c end:0x0202345c
 
-src/system/input/SoftReset.cpp:
+src/engine/input/reset_combo.cpp:
     complete
     .text start:0x0202345c end:0x02023598
     .bss start:0x0209f1d8 end:0x0209f1e8
-src/game/stages/d_s_boot.cpp:
+src/boot/boot_scene.cpp:
     complete
     .text start:0x02023598 end:0x02023688
     .bss start:0x0209f1e8 end:0x0209f1ec
 
-src/game/stages/d_s_stage_methods.cpp:
+src/game/stage/stage_scene.cpp:
     complete
     .text start:0x02023688 end:0x0202e118
     .init start:0x02074e84 end:0x02074edc
@@ -492,19 +492,19 @@ src/game/stages/d_s_stage_methods.cpp:
     .data start:0x02092110 end:0x0209213c
     .rodata start:0x020755b8 end:0x02075b04
 
-src/GetStageDebugName.cpp:
+src/game/stage/stage_name_lookup.cpp:
     complete
     .text start:0x0202e118 end:0x0202e140
     .data start:0x02092654 end:0x02092660
 
-src/game/stages/d_scene.cpp:
+src/game/scene/scene_base.cpp:
     complete
     .text start:0x0202e140 end:0x0202ec9c
     .init start:0x02074edc end:0x02074f80
     .ctor start:0x02086b8c end:0x02086b90
     .bss start:0x0209f5b8 end:0x0209f5f8
 
-src/runtime/graphics/fader/d_wipe.cpp:
+src/engine/display/screen_wipe.cpp:
     complete
     .text start:0x0202ec9c end:0x0202fc98
     .init start:0x02074f80 end:0x02074fb8
@@ -512,50 +512,50 @@ src/runtime/graphics/fader/d_wipe.cpp:
     .data start:0x020926c8 end:0x02092718
     .bss start:0x0209f5f8 end:0x0209fc48
 
-src/engine/view/d_view.cpp:
+src/game/camera/view_base.cpp:
     complete
     .text start:0x0202fc98 end:0x0202fd4c
     .bss start:0x0209fc48 end:0x0209fc50
 
-src/Quaternion_FromVector3.cpp:
+src/engine/math/quat_from_vector.cpp:
     complete
     .text start:0x0202fd4c end:0x0202fef8
     .rodata start:0x02075b04 end:0x02075b14
 
-src/Quaternion_SLerp.cpp:
+src/engine/math/quat_interpolate.cpp:
     complete
     .text start:0x0202fef8 end:0x0202ffec
 
-src/Quaternion_Multiply.cpp:
+src/engine/math/quat_product.cpp:
     complete
     .text start:0x0202ffec end:0x020301c4
 
-src/Matrix4x3_FromQuaternion.cpp:
+src/engine/math/transform_from_quaternion.cpp:
     complete
     .text start:0x020301c4 end:0x020301e8
 
-src/Matrix3x3_FromQuaternion.cpp:
+src/engine/math/rotation_from_quaternion.cpp:
     complete
     .text start:0x020301e8 end:0x02030450
 
-src/Quaternion_Normalize.cpp:
+src/engine/math/quat_unit.cpp:
     complete
     .text start:0x02030450 end:0x02030500
 
-src/system/link/Session.cpp:
+src/engine/link/wireless_session_state.cpp:
     complete
     .text start:0x02030500 end:0x02030fa8
     .bss start:0x0209fc50 end:0x0209fc6c
 
 
-src/Message3.cpp:
+src/menu/message/message_versus.cpp:
     complete
     .text start:0x02030fa8 end:0x02034a78
     .rodata start:0x02075b14 end:0x02075f14
     .bss start:0x0209fc6c end:0x020a0c5c
     .data start:0x02092808 end:0x0209289c
 
-src/game/stages/d_s_mb.cpp:
+src/game/scene/download_play_scene.cpp:
     complete
     .text start:0x02034a78 end:0x02035354
     .init start:0x02074fb8 end:0x02074fe4
@@ -563,42 +563,42 @@ src/game/stages/d_s_mb.cpp:
     .bss start:0x020a0c5c end:0x020a0c78
     .data start:0x0209444c end:0x020945f0
 
-src/engine/collision/d_bg_ch.cpp:
+src/engine/collision/terrain_query.cpp:
     complete
     .text start:0x02035354 end:0x0203553c
     .data start:0x020991c0 end:0x020991e0
 
-src/engine/collision/d_bg_ch_actr.cpp:
+src/engine/collision/terrain_query_actor.cpp:
     complete
     .text start:0x0203553c end:0x02037464
     .data start:0x020991e0 end:0x0209920c
 
-src/engine/collision/d_bg_ch_gnd.cpp:
+src/engine/collision/terrain_query_ground.cpp:
     complete
     .text start:0x02037464 end:0x020375d0
     .data start:0x0209920c end:0x0209927c
 
-src/engine/collision/d_bg_ch_lin.cpp:
+src/engine/collision/terrain_query_ray.cpp:
     complete
     .text start:0x020375d0 end:0x0203782c
     .data start:0x02099290 end:0x020992e4
 
-src/engine/collision/d_bg_ch_sph_crr.cpp:
+src/engine/collision/terrain_query_sphere.cpp:
     complete
     .text start:0x0203782c end:0x02037dc4
     .data start:0x020992f8 end:0x02099360
 
-src/engine/collision/d_bg_ch_sph_crr_query.cpp:
+src/engine/collision/terrain_query_sphere_push.cpp:
     complete
     .text start:0x02037dc4 end:0x02039140
 
-src/engine/collision/d_bg_w.cpp:
+src/engine/collision/terrain_world.cpp:
     complete
     .text start:0x02039140 end:0x020396d8
     .data start:0x02099370 end:0x020993bc
     .bss start:0x020a0c78 end:0x020a0ce0
 
-src/engine/collision/d_bg_w_kc.cpp:
+src/engine/collision/terrain_mesh.cpp:
     complete
     .text start:0x020396d8 end:0x020398fc
     .init start:0x02074fe4 end:0x0207501c
@@ -606,7 +606,7 @@ src/engine/collision/d_bg_w_kc.cpp:
     .data start:0x020993bc end:0x02099410
     .bss start:0x020a0ce0 end:0x020a0d00
 
-src/engine/collision/d_bg_w_kc_mbg.cpp:
+src/engine/collision/terrain_mesh_moving.cpp:
     complete
     .text start:0x020398fc end:0x0203a4dc
     .init start:0x0207501c end:0x02075054
@@ -614,141 +614,141 @@ src/engine/collision/d_bg_w_kc_mbg.cpp:
     .data start:0x02099410 end:0x02099468
     .bss start:0x020a0d00 end:0x020a0d84
 
-src/engine/collision/d_bg_w_kc_mbg_scl_y.cpp:
+src/engine/collision/terrain_mesh_moving_scaled.cpp:
     complete
     .text start:0x0203a4dc end:0x0203abb0
 
-src/engine/collision/d_m3d_g_sph.cpp:
+src/engine/collision/geometry_sphere.cpp:
     complete
     .text start:0x0203abb0 end:0x0203ac80
 
-src/engine/path/PathPtr.cpp:
+src/engine/path/path_cursor.cpp:
     complete
     .text start:0x0203ac80 end:0x0203adbc
     .data start:0x020994d4 end:0x020994e0
     .bss start:0x020a0d84 end:0x020a0db8
 
-src/DecIfAbove0_Short.cpp:
+src/engine/math/countdown_u16.cpp:
     complete
     .text start:0x0203adbc end:0x0203add4
 
-src/DecIfAbove0_Byte.cpp:
+src/engine/math/countdown_u8.cpp:
     complete
     .text start:0x0203add4 end:0x0203adec
 
-src/ApproachAngle.cpp:
+src/engine/math/angle_step_toward.cpp:
     complete
     .text start:0x0203adec end:0x0203b0e8
 
-src/AngleDiff.cpp:
+src/engine/math/angle_delta.cpp:
     complete
     .text start:0x0203b0e8 end:0x0203b0fc
 
-src/ApproachAsymptotic.cpp:
+src/engine/math/ease_toward.cpp:
     complete
     .text start:0x0203b0fc end:0x0203b14c
 
-src/ApproachAsymptoticMinStep.cpp:
+src/engine/math/ease_toward_min_step.cpp:
     complete
     .text start:0x0203b14c end:0x0203b20c
 
-src/system/list/LinkedList_PushFront.cpp:
+src/engine/list/list_prepend.cpp:
     complete
     .text start:0x0203b20c end:0x0203b244
 
-src/system/list/LinkedList_PushBack.cpp:
+src/engine/list/list_append.cpp:
     complete
     .text start:0x0203b244 end:0x0203b27c
 
-src/system/list/LinkedList_Remove.cpp:
+src/engine/list/list_unlink.cpp:
     complete
     .text start:0x0203b27c end:0x0203b2ec
 
-src/system/list/LinkedList_InsertAfter.cpp:
+src/engine/list/list_insert_after.cpp:
     complete
     .text start:0x0203b2ec end:0x0203b358
 
-src/runtime/actor/ActorBase_SceneNode.cpp:
+src/game/actor/actor_scene_node.cpp:
     complete
     .text start:0x0203b358 end:0x0203b4dc
 
-src/cstd_atan2.cpp:
+src/lib/msl/math/msl_arctangent2.cpp:
     complete
     .text start:0x0203b4dc end:0x0203b684
 
-src/system/timer/ResetGlobalTimers.cpp:
+src/engine/task/frame_counters_reset.cpp:
     complete
     .text start:0x0203b684 end:0x0203b6a4
 
-src/Vec3_RotateYAndTranslate.cpp:
+src/engine/math/vector3_yaw_offset.cpp:
     complete
     .text start:0x0203b6a4 end:0x0203b770
 
-src/Vec3_VertAngle.cpp:
+src/engine/math/vector3_pitch.cpp:
     complete
     .text start:0x0203b770 end:0x0203b7ac
 
-src/Vec3_HorzAngle.cpp:
+src/engine/math/vector3_heading.cpp:
     complete
     .text start:0x0203b7ac end:0x0203b7dc
 
-src/Vec3_ApproachHorz.cpp:
+src/engine/math/vector3_step_horizontal.cpp:
     complete
     .text start:0x0203b7dc end:0x0203b990
     .init start:0x02075054 end:0x020750b4
     .ctor start:0x02086ba0 end:0x02086ba4
     .bss start:0x020a0db8 end:0x020a0dd8
 
-src/RandomIntInternal.cpp:
+src/engine/math/random_next.cpp:
     complete
     .text start:0x0203b990 end:0x0203b9b4
 
-src/system/math/RandomState_Seed.cpp:
+src/engine/math/random_seed.cpp:
     complete
     .text start:0x0203b9b4 end:0x0203b9bc
 
-src/system/input/ReadTouchPanel.c:
+src/engine/input/touch_sample.c:
     complete
     .text start:0x0203b9bc end:0x0203bb14
 
-src/system/input/ClearTouchInfo.cpp:
+src/engine/input/touch_reset.cpp:
     complete
     .text start:0x0203bb14 end:0x0203bb5c
     .bss start:0x020a0dd8 end:0x020a0de8
 
-src/system/input/TouchInfo.cpp:
+src/engine/input/touch_state.cpp:
     complete
     .text start:0x0203bb5c end:0x0203bb60
     .init start:0x020750b4 end:0x020750b8
     .ctor start:0x02086ba4 end:0x02086ba8
     .bss start:0x020a0de8 end:0x020a0df8
 
-src/system/input/UpdateTouchInfo.cpp:
+src/engine/input/touch_refresh.cpp:
     complete
     .text start:0x0203bb60 end:0x0203bbc0
 
-src/system/input/InitTouchPanel.cpp:
+src/engine/input/touch_setup.cpp:
     complete
     .text start:0x0203bbc0 end:0x0203bc50
     .bss start:0x020a0df8 end:0x020a0e40
 
-src/system/input/ClearPadData.cpp:
+src/engine/input/pad_reset.cpp:
     complete
     .text start:0x0203bc50 end:0x0203bc7c
 
-src/system/input/UpdatePadData.cpp:
+src/engine/input/pad_refresh.cpp:
     complete
     .text start:0x0203bc7c end:0x0203bd24
 
-src/system/display/DisplayPowerOnStub.cpp:
+src/engine/display/display_power_stub.cpp:
     complete
     .text start:0x0203bd24 end:0x0203bd28
 
-src/runtime/math/Matrix4x3.cpp:
+src/engine/math/transform_ops.cpp:
     complete
     .text start:0x0203bd28 end:0x0203c1b4
 
-src/engine/heap/Heap.cpp:
+src/engine/heap/heap_core.cpp:
     complete
     .text start:0x0203c1b4 end:0x0203cc28
     .init start:0x020750b8 end:0x020750ec
@@ -756,102 +756,102 @@ src/engine/heap/Heap.cpp:
     .data start:0x02099d28 end:0x02099e18
     .bss start:0x020a0e98 end:0x020a0ec8
 
-src/system/math/Vec3_Rotate.cpp:
+src/engine/math/vector3_rotate.cpp:
     complete
     .text start:0x0203cc28 end:0x0203ce2c
-src/NormalizeVec3IfNonZero.cpp:
+src/engine/math/vector_safe_normalize.cpp:
     complete
     .text start:0x0203ce2c end:0x0203ce80
 
-src/system/math/Vec3_NormalizeTo.cpp:
+src/engine/math/vector3_set_length.cpp:
     complete
     .text start:0x0203ce80 end:0x0203cf40
-src/Vec3_HorzDist.cpp:
+src/engine/math/vector3_distance_xz.cpp:
     complete
     .text start:0x0203cf40 end:0x0203cf78
 
-src/Vec3_HorzLen.cpp:
+src/engine/math/vector3_length_xz.cpp:
     complete
     .text start:0x0203cf78 end:0x0203cf94
 
-src/system/math/Vec3_DistanceSquared.cpp:
+src/engine/math/vector3_distance_squared.cpp:
     complete
     .text start:0x0203cf94 end:0x0203cfdc
 
-src/Vec3_Dist.cpp:
+src/engine/math/vector3_distance.cpp:
     complete
     .text start:0x0203cfdc end:0x0203d024
 
-src/system/math/Vec3_NotEqual.cpp:
+src/engine/math/vector3_differs.cpp:
     complete
     .text start:0x0203d024 end:0x0203d064
 
-src/Vec3_Equal.cpp:
+src/engine/math/vector3_equals.cpp:
     complete
     .text start:0x0203d064 end:0x0203d0a0
 
-src/Vec3_LslInPlace.cpp:
+src/engine/math/vector3_shift_left_self.cpp:
     complete
     .text start:0x0203d0a0 end:0x0203d0d0
 
-src/Vec3_Lsl.cpp:
+src/engine/math/vector3_shift_left.cpp:
     complete
     .text start:0x0203d0d0 end:0x0203d108
 
-src/Vec3_AsrInPlace.cpp:
+src/engine/math/vector3_shift_right_self.cpp:
     complete
     .text start:0x0203d108 end:0x0203d138
 
-src/Vec3_Asr.cpp:
+src/engine/math/vector3_shift_right.cpp:
     complete
     .text start:0x0203d138 end:0x0203d170
 
-src/Vec3_DivScalarInPlace.cpp:
+src/engine/math/vector3_divide_self.cpp:
     complete
     .text start:0x0203d170 end:0x0203d224
 
-src/Vec3_MulScalarInPlace.cpp:
+src/engine/math/vector3_scale_self.cpp:
     complete
     .text start:0x0203d224 end:0x0203d290
 
-src/Vec3_MulScalar.cpp:
+src/engine/math/vector3_scale.cpp:
     complete
     .text start:0x0203d290 end:0x0203d2fc
 
-src/Vec3_Sub.cpp:
+src/engine/math/vector3_difference.cpp:
     complete
     .text start:0x0203d2fc end:0x0203d340
 
-src/Vec3_Add.cpp:
+src/engine/math/vector3_sum.cpp:
     complete
     .text start:0x0203d340 end:0x0203d384
 
-src/system/math/Vector3_EmptyConstructor.cpp:
+src/engine/math/vector3_default.cpp:
     complete
     .text start:0x0203d384 end:0x0203d388
 
-src/Vector2.cpp:
+src/engine/math/vector2_ops.cpp:
     complete
     .text start:0x0203d388 end:0x0203d738
     .init start:0x020750ec end:0x0207511c
     .ctor start:0x02086bac end:0x02086bb0
     .bss start:0x020a0ec8 end:0x020a0edc
 
-src/system/math/Vector2_EmptyConstructor.cpp:
+src/engine/math/vector2_default.cpp:
     complete
     .text start:0x0203d738 end:0x0203d744
-src/cstd_sqrt.cpp:
+src/lib/msl/math/msl_square_root.cpp:
     complete
     .text start:0x0203d744 end:0x0203d7b8
     .init start:0x0207511c end:0x02075150
     .ctor start:0x02086bb0 end:0x02086bb4
     .bss start:0x020a0edc end:0x020a0ef0
 
-src/IDENTITY_MATRIX4X3.cpp:
+src/engine/math/identity_transform.cpp:
     complete
     .rodata start:0x02082128 end:0x02082158
 
-src/engine/link/Link.cpp:
+src/engine/link/wireless_session.cpp:
     complete
     .text start:0x0203d7b8 end:0x02042804
     .init start:0x02075150 end:0x02075154
@@ -860,18 +860,18 @@ src/engine/link/Link.cpp:
     .data start:0x02099e18 end:0x02099e70
     .bss start:0x020a0ef0 end:0x020a4b40
 
-src/engine/save/SaveData2.cpp:
+src/engine/save/save_progress.cpp:
     complete
     .text start:0x02042804 end:0x02042fe4
     .bss start:0x020a4b40 end:0x020a4b48
 
-src/runtime/actor/ActorBase.cpp:
+src/game/actor/actor_core.cpp:
     complete
     .text start:0x02042fe4 end:0x020440e8
     .data start:0x02099e70 end:0x02099f24
     .bss start:0x020a4b48 end:0x020a4b6c
 
-src/fListNode.cpp:
+src/game/framework/process_tree_node.cpp:
     complete
     .text start:0x020440e8 end:0x020443c8
     .init start:0x02075154 end:0x02075230
@@ -880,809 +880,809 @@ src/fListNode.cpp:
     .rodata start:0x02082178 end:0x02082190
     .data start:0x02099f28 end:0x02099f48
 
-src/engine/model/ModelComponents.cpp:
+src/engine/model/model_parts.cpp:
     complete
     .text start:0x020443c8 end:0x0204547c
     .bss start:0x020a4bb8 end:0x020a4c48
     .rodata start:0x02082190 end:0x020821c0
     .data start:0x02099f88 end:0x02099fa4
 
-src/system/model/BCA_SampleBone.cpp:
+src/engine/animation/bone_anim_sample.cpp:
     complete
     .text start:0x0204547c end:0x020458a8
-src/system/math/Matrix3x3_NormalizeRows.cpp:
+src/engine/math/rotation_orthonormalize.cpp:
     complete
     .text start:0x020458a8 end:0x020458e0
 
-src/engine/model/Model4.cpp:
+src/engine/model/model_transforms.cpp:
     complete
     .text start:0x020458e0 end:0x020468a0
 
-src/engine/model/dExtAnmTexPat_c_UpdateFileOffsets.cpp:
+src/engine/model/texture_pattern_relocate.cpp:
     complete
     .text start:0x020468a0 end:0x020469ac
 
-src/engine/animation/dExtFrameCtrl_c_UpdateFileOffsets.cpp:
+src/engine/animation/frame_control_relocate.cpp:
     complete
     .text start:0x020469ac end:0x020469e0
 
-src/system/model/ModelFile_GetKeptSize.cpp:
+src/engine/model/model_resident_size.cpp:
     complete
     .text start:0x020469e0 end:0x020469e8
 
-src/system/model/BTA_ApplyFrame.cpp:
+src/engine/animation/texture_srt_anim_apply.cpp:
     complete
     .text start:0x020469e8 end:0x02046b64
 
-src/system/model/BTA_BindToModel.cpp:
+src/engine/animation/texture_srt_anim_bind.cpp:
     complete
     .text start:0x02046b64 end:0x02046bbc
 
-src/system/model/BTP_ApplyFrame.cpp:
+src/engine/animation/texture_pattern_anim_apply.cpp:
     complete
     .text start:0x02046bbc end:0x02046d50
 
-src/system/model/BTP_BindToModel.cpp:
+src/engine/animation/texture_pattern_anim_bind.cpp:
     complete
     .text start:0x02046d50 end:0x02046e28
 
-src/system/model/BMA_ApplyFrame.cpp:
+src/engine/animation/material_anim_apply.cpp:
     complete
     .text start:0x02046e28 end:0x020470e8
 
-src/system/model/BMA_BindToModel.cpp:
+src/engine/animation/material_anim_bind.cpp:
     complete
     .text start:0x020470e8 end:0x02047144
 
-src/system/model/BMD_FindPalette.cpp:
+src/engine/model/model_palette_lookup.cpp:
     complete
     .text start:0x02047144 end:0x020471ac
 
-src/system/model/BMD_FindTexture.cpp:
+src/engine/model/model_texture_lookup.cpp:
     complete
     .text start:0x020471ac end:0x02047218
 
-src/system/model/Matrix4x3_AddScaledProduct.cpp:
+src/engine/animation/transform_weighted_add.cpp:
     complete
     .text start:0x02047218 end:0x02047910
 
-src/system/model/Matrix4x3_Blend.cpp:
+src/engine/animation/transform_blend.cpp:
     complete
     .text start:0x02047910 end:0x02048234
 
-src/system/math/Matrix4x3_FromScaleRotationTranslation.cpp:
+src/engine/math/transform_compose.cpp:
     complete
     .text start:0x02048234 end:0x02048528
 
-src/engine/sound/Sound2.cpp:
+src/audio/sound_effects.cpp:
     complete
     .text start:0x02048528 end:0x020490b0
     .rodata start:0x020821c0 end:0x02082200
     .data start:0x02099fa4 end:0x02099fb4
 
-src/engine/sound/CaptureEffect.cpp:
+src/audio/audio_capture_effect.cpp:
     complete
     .text start:0x020490b0 end:0x02049d60
     .bss start:0x020a4c48 end:0x020a4d30
     .rodata start:0x02082200 end:0x02082214
 
-src/engine/particle/Particle_Manager.cpp:
+src/engine/particle/particle_pool.cpp:
     complete
     .text start:0x02049d60 end:0x0204a5bc
 
-src/engine/particle/spl_emitter.c:
+src/lib/nnsys/spl/spl_emitters.c:
     complete
     .text start:0x0204a5bc end:0x0204b028
 
-src/engine/particle/spl_draw.c:
+src/lib/nnsys/spl/spl_rendering.c:
     complete
     .text start:0x0204b028 end:0x0204c304
     .data start:0x02099fb4 end:0x02099fc4
 
-src/engine/particle/spl_emit.c:
+src/lib/nnsys/spl/spl_emission.c:
     complete
     .text start:0x0204c304 end:0x0204d0b8
     .data start:0x02099fc4 end:0x02099fcc
 
-src/engine/particle/spl_anim.c:
+src/lib/nnsys/spl/spl_animation.c:
     complete
     .text start:0x0204d0b8 end:0x0204d4d0
 
-src/engine/particle/Particle_Behavior.cpp:
+src/engine/particle/particle_behaviors.cpp:
     complete
     .text start:0x0204d4d0 end:0x0204d8e8
 
-src/engine/particle/spl_list.c:
+src/lib/nnsys/spl/spl_lists.c:
     complete
     .text start:0x0204d8e8 end:0x0204d9f0
 
-src/engine/particle/spl_random.c:
+src/lib/nnsys/spl/spl_rng.c:
     complete
     .text start:0x0204d9f0 end:0x0204dab4
 
-src/engine/particle/Particle_Tracker.c:
+src/engine/particle/particle_tracker_list.c:
     complete
     .text start:0x0204dab4 end:0x0204dcfc
 
-src/engine/heap/NestedHeapIterator.cpp:
+src/engine/heap/heap_child_walk.cpp:
     complete
     .text start:0x0204dcfc end:0x0204e084
     .bss start:0x020a4d34 end:0x020a4d44
 
-src/engine/heap/ExpandingHeapAllocator.cpp:
+src/engine/heap/heap_expanding.cpp:
     complete
     .text start:0x0204e084 end:0x0204e964
 
-src/engine/heap/SolidHeapAllocator.cpp:
+src/engine/heap/heap_frame.cpp:
     complete
     .text start:0x0204e964 end:0x0204eda4
 
-src/engine/sound/SoundEngine.cpp:
+src/audio/sound_system.cpp:
     complete
     .text start:0x0204eda4 end:0x020524e4
     .bss start:0x020a4d44 end:0x020a552c
 
-src/MTX_Rot22_.c:
+src/lib/nitro/fx/fx_mtx22_rotation.c:
     complete
     .text start:0x020524e4 end:0x020524f0
 
-src/engine/fx/FX_mtx33.c:
+src/lib/nitro/fx/fx_matrix33.c:
     complete
     .text start:0x020524f0 end:0x020527c0
 
-src/engine/fx/FX_mtx43.c:
+src/lib/nitro/fx/fx_matrix43.c:
     complete
     .text start:0x020527c0 end:0x02052ec8
 
-src/MTX_Identity44_.c:
+src/lib/nitro/fx/fx_mtx44_identity.c:
     complete
     .text start:0x02052ec8 end:0x02052ef4
 
-src/engine/fx/FX_cp.c:
+src/lib/nitro/fx/fx_coprocessor.c:
     complete
     .text start:0x02052ef4 end:0x02053274
 
-src/engine/fx/FX_vec.c:
+src/lib/nitro/fx/fx_vector.c:
     complete
     .text start:0x02053274 end:0x020538b8
 
-src/FX_SinCosTable_.c:
+src/lib/nitro/fx/fx_sine_table.c:
     complete
     .rodata start:0x02082214 end:0x02086214
 
-src/FX_AtanTable_.c:
+src/lib/nitro/fx/fx_arctangent_table.c:
     complete
     .rodata start:0x02086214 end:0x02086314
 
-src/FX_Atan2.c:
+src/lib/nitro/fx/fx_arctangent.c:
     complete
     .text start:0x020538b8 end:0x02053a8c
 
-src/FX_Init.c:
+src/lib/nitro/fx/fx_setup.c:
     complete
     .text start:0x02053a8c end:0x02053a90
 
-src/engine/gx/GX_Init.c:
+src/lib/nitro/gx/gx_setup.c:
     complete
     .text start:0x02053a90 end:0x02053d9c
     .data start:0x02099fcc end:0x02099fd0
 
-src/GX_InitGXState.c:
+src/lib/nitro/gx/gx_state_setup.c:
     complete
     .text start:0x02053d9c end:0x02053e1c
 
-src/engine/gx/GX_VramCnt.c:
+src/lib/nitro/gx/gx_vram_banks.c:
     complete
     .text start:0x02053e1c end:0x02054d38
 
-src/engine/gx/GX_BgCnt.c:
+src/lib/nitro/gx/gx_background_control.c:
     complete
     .text start:0x02054d38 end:0x020551f0
 
-src/engine/gx/G2x.cpp:
+src/lib/nitro/gx/gx_2d_effects.cpp:
     complete
     .text start:0x020551f0 end:0x0205532c
 
-src/engine/gx/GX_g3imm.c:
+src/lib/nitro/gx/gx_3d_immediate.c:
     complete
     .text start:0x0205532c end:0x020553c0
 
-src/GXi_NopClearFifo128_.c:
+src/lib/nitro/gx/gx_fifo_clear.c:
     complete
     .text start:0x020553c0 end:0x02055454
 
-src/engine/gx/G3X.cpp:
+src/lib/nitro/gx/gx_3d_engine.cpp:
     complete
     .text start:0x02055454 end:0x02055998
 
-src/engine/gx/G3i.c:
+src/lib/nitro/gx/gx_3d_commands.c:
     complete
     .text start:0x02055998 end:0x02055dec
 
-src/engine/gx/GXS.c:
+src/lib/nitro/gx/gx_sub_display.c:
     complete
     .text start:0x02055dec end:0x020568cc
     .bss start:0x020a60a4 end:0x020a60ac
 
-src/engine/gx/GX.c:
+src/lib/nitro/gx/gx_display.c:
     complete
     .text start:0x020568cc end:0x02056c1c
     .rodata start:0x02086314 end:0x02086384
     .bss start:0x020a60ac end:0x020a60c4
 
-src/GX_SendFifo48B.c:
+src/lib/nitro/gx/gx_fifo_send.c:
     complete
     .text start:0x02056c1c end:0x02056c40
 
-src/OSi_IrqCallbackInfoIndex.c:
+src/lib/nitro/os/os_irq_callback_slots.c:
     complete
     .data start:0x02099fd4 end:0x02099fe4
 
-src/engine/os/OS_IrqTable.c:
+src/lib/nitro/os/os_irq_table_data.c:
     complete
     .text start:0x02056c40 end:0x02056d64
 
-src/engine/os/OS_Interrupt.c:
+src/lib/nitro/os/os_interrupts.c:
     complete
     .text start:0x02056d64 end:0x02057014
     .data start:0x02099fe4 end:0x0209a03c
 
-src/engine/os/OS_SpinLock.c:
+src/lib/nitro/os/os_spin_locks.c:
     complete
     .text start:0x02057014 end:0x02057410
     .bss start:0x020a6124 end:0x020a6128
 
-src/engine/os/OS_Printf.c:
+src/lib/nitro/os/os_formatted_print.c:
     complete
     .text start:0x02057410 end:0x02057e34
 
-src/engine/os/OS_Thread.c:
+src/lib/nitro/os/os_threads.c:
     complete
     .text start:0x02057e34 end:0x02058568
     .bss start:0x020a6128 end:0x020a621c
 
-src/engine/os/OS_Context.c:
+src/lib/nitro/os/os_cpu_context.c:
     complete
     .text start:0x02058568 end:0x0205865c
 
-src/engine/os/OS_Emulator.c:
+src/lib/nitro/os/os_console_type.c:
     complete
     .text start:0x0205865c end:0x020587e4
     .data start:0x0209a040 end:0x0209a044
 
-src/engine/os/OS_Message.c:
+src/lib/nitro/os/os_message_queue.c:
     complete
     .text start:0x020587e4 end:0x02058960
 
-src/engine/os/OS_Mutex.c:
+src/lib/nitro/os/os_mutexes.c:
     complete
     .text start:0x02058960 end:0x02058bb0
 
-src/engine/cp15/CP15.c:
+src/lib/nitro/os/os_cp15_cache.c:
     .text start:0x02058bb0 end:0x02058c84
     complete
 
-src/OS_Init.c:
+src/lib/nitro/os/os_startup.c:
     .text start:0x02058c84 end:0x02058cd0
     complete
 
-src/engine/os/OS_Arena.c:
+src/lib/nitro/os/os_arenas.c:
     complete
     .text start:0x02058cd0 end:0x02059040
 
-src/engine/os/OS_Alloc.c:
+src/lib/nitro/os/os_allocator.c:
     complete
     .text start:0x02059040 end:0x020593a8
     .bss start:0x020a637c end:0x020a63a0
 
-src/engine/cp15/CP15_TCM.c:
+src/lib/nitro/os/os_tightly_coupled_memory.c:
     complete
     .text start:0x020593a8 end:0x020593cc
 
-src/engine/cp15/CP15_ProtectionUnit.c:
+src/lib/nitro/os/os_protection_unit.c:
     complete
     .text start:0x020593cc end:0x020593ec
 
-src/engine/cp15/OS_SetProtectionRegion1.c:
+src/lib/nitro/os/os_protection_region_one.c:
     complete
     .text start:0x020593ec end:0x020593f4
 
-src/engine/os/OS_Exception.c:
+src/lib/nitro/os/os_exceptions.c:
     complete
     .text start:0x020593f4 end:0x02059624
     .bss start:0x020a63a0 end:0x020a642c
 
-src/OSi_SetTimerReserved.c:
+src/lib/nitro/os/os_timer_reserve.c:
     complete
     .text start:0x02059624 end:0x02059640
 
-src/engine/os/OS_Tick.c:
+src/lib/nitro/os/os_ticks.c:
     complete
     .text start:0x02059640 end:0x02059824
     .bss start:0x020a6430 end:0x020a6440
 
-src/engine/os/OS_Alarm.c:
+src/lib/nitro/os/os_alarms.c:
     complete
     .text start:0x02059824 end:0x02059cb4
     .bss start:0x020a6440 end:0x020a644c
 
-src/OS_InitVAlarm.c:
+src/lib/nitro/os/os_valarm_setup.c:
     .text start:0x02059cb4 end:0x02059d08
     complete
 
-src/IRQ3.c:
+src/lib/nitro/os/os_irq_enable.c:
     .text start:0x02059d08 end:0x02059d8c
     complete
 
-src/OS_SpinWait.c:
+src/lib/nitro/os/os_busy_wait.c:
     complete
     .text start:0x02059d8c end:0x02059d98
 
-src/system/memory/ClearMemory32ByteBlocks.c:
+src/engine/heap/memory_zero_blocks.c:
     complete
     .text start:0x02059d98 end:0x02059dd4
 
-src/engine/os/OS_Reset.c:
+src/lib/nitro/os/os_system_reset.c:
     complete
     .text start:0x02059dd4 end:0x02059eb0
 
-src/engine/os/OS_OwnerInfo.c:
+src/lib/nitro/os/os_user_info.c:
     complete
     .text start:0x02059eb0 end:0x02059f48
 
-src/MI_SetWramBank.c:
+src/lib/nitro/mi/mi_wram_bank.c:
     complete
     .text start:0x02059f48 end:0x02059f58
 
-src/engine/mi/MI_Dma.c:
+src/lib/nitro/mi/mi_dma_transfer.c:
     complete
     .text start:0x02059f58 end:0x0205a21c
 
-src/engine/mi/MI_DmaGXCommand.c:
+src/lib/nitro/mi/mi_dma_geometry.c:
     complete
     .text start:0x0205a21c end:0x0205a448
     .bss start:0x020a6460 end:0x020a6480
 
-src/engine/mi/MI_Memory.c:
+src/lib/nitro/mi/mi_memory_ops.c:
     complete
     .text start:0x0205a448 end:0x0205a74c
 
-src/MI_SwapWord.c:
+src/lib/nitro/mi/mi_word_swap.c:
     complete
     .text start:0x0205a74c end:0x0205a754
 
-src/DecompressLZ16.c:
+src/engine/file/lz_decompress_halfwords.c:
     complete
     .text start:0x0205a754 end:0x0205a82c
 
-src/SND_Init.c:
+src/lib/nitro/snd/snd_setup.c:
     complete
     .text start:0x0205a82c end:0x0205a86c
 
-src/engine/snd/SND_Interface.cpp:
+src/lib/nitro/snd/snd_api.cpp:
     complete
     .text start:0x0205a86c end:0x0205adf8
 
-src/engine/snd/SND_Command.cpp:
+src/lib/nitro/snd/snd_commands.cpp:
     complete
     .text start:0x0205adf8 end:0x0205b470
     .bss start:0x020a6484 end:0x020a7f60
 
-src/engine/snd/SND_Alarm.cpp:
+src/lib/nitro/snd/snd_alarms.cpp:
     complete
     .text start:0x0205b470 end:0x0205b554
     .bss start:0x020a7f60 end:0x020a7fc0
 
-src/engine/snd/SND_Work.c:
+src/lib/nitro/snd/snd_shared_work.c:
     complete
     .text start:0x0205b554 end:0x0205b63c
 
-src/SND_CalcChannelVolume.c:
+src/lib/nitro/snd/snd_channel_volume.c:
     complete
     .text start:0x0205b63c end:0x0205b6b0
     .rodata start:0x02086384 end:0x02086758
 
-src/engine/snd/SND_Bank.cpp:
+src/lib/nitro/snd/snd_instrument_bank.cpp:
     complete
     .text start:0x0205b6b0 end:0x0205b858
 
-src/PXI_Init.c:
+src/lib/nitro/pxi/pxi_setup.c:
     complete
     .text start:0x0205b858 end:0x0205b864
 
-src/engine/pxi/PXI_Fifo.c:
+src/lib/nitro/pxi/pxi_fifo_queue.c:
     complete
     .text start:0x0205b864 end:0x0205bbdc
     .bss start:0x020a7fc4 end:0x020a8048
 
-src/engine/fs/FS_CommandDefault.cpp:
+src/lib/nitro/fs/fs_default_commands.cpp:
     complete
     .text start:0x0205bbdc end:0x0205c5e4
     .rodata start:0x02086758 end:0x0208677c
     .data start:0x0209a044 end:0x0209a048
 
-src/engine/fs/FS_Command.c:
+src/lib/nitro/fs/fs_commands.c:
     complete
     .text start:0x0205c5e4 end:0x0205c7c4
 
-src/engine/fs/FS_Archive.cpp:
+src/lib/nitro/fs/fs_archives.cpp:
     complete
     .text start:0x0205c7c4 end:0x0205d368
     .bss start:0x020a8048 end:0x020a8058
 
-src/engine/fs/FS_File.c:
+src/lib/nitro/fs/fs_file_handle.c:
     complete
     .text start:0x0205d368 end:0x0205d8d8
     .bss start:0x020a8058 end:0x020a805c
 
-src/FSi_AppendToList.c:
+src/lib/nitro/fs/fs_list_append.c:
     complete
     .text start:0x0205d8d8 end:0x0205d920
 
-src/FSi_CutFromList.c:
+src/lib/nitro/fs/fs_list_remove.c:
     complete
     .text start:0x0205d920 end:0x0205d94c
 
-src/engine/fs/FS_Rom.c:
+src/lib/nitro/fs/fs_rom_archive.c:
     complete
     .text start:0x0205d94c end:0x0205db88
     .data start:0x0209a048 end:0x0209a04c
     .bss start:0x020a805c end:0x020a80c4
 
-src/engine/fs/FS_Overlay.c:
+src/lib/nitro/fs/fs_overlays.c:
     complete
     .text start:0x0205db88 end:0x0205e0f4
     .rodata start:0x0208677c end:0x020867bc
     .data start:0x0209a04c end:0x0209a054
 
-src/engine/dgt/DGT_Hash2CalcHmac.c:
+src/lib/nitro/dgt/digest_hmac.c:
     complete
     .text start:0x0205e0f4 end:0x0205e280
 
-src/engine/dgt/DGT_Hash2.c:
+src/lib/nitro/dgt/digest_sha1.c:
     complete
     .text start:0x0205e280 end:0x0205e91c
     .data start:0x0209a054 end:0x0209a064
     .bss start:0x020a80c4 end:0x020a80c8
 
-src/engine/cp/CP_Context.c:
+src/lib/nitro/cp/cp_state_save.c:
     complete
     .text start:0x0205e91c end:0x0205e9fc
 
-src/engine/spi/TP.c:
+src/lib/nitro/spi/spi_touch_panel.c:
     complete
     .text start:0x0205e9fc end:0x0205f5c0
     .bss start:0x020a80c8 end:0x020a8104
 
-src/engine/spi/PM.c:
+src/lib/nitro/spi/spi_power.c:
     complete
     .text start:0x0205f5c0 end:0x0205ff70
     .bss start:0x020a8104 end:0x020a8160
 
-src/engine/card/CARD_Common.c:
+src/lib/nitro/card/card_core.c:
     complete
     .text start:0x0205ff70 end:0x02060364
     .bss start:0x020a8160 end:0x020a8760
 
-src/engine/card/CARD_Backup.c:
+src/lib/nitro/card/card_save_memory.c:
     complete
     .text start:0x02060364 end:0x02060890
     .rodata start:0x020867bc end:0x0208685c
     .bss start:0x020a8760 end:0x020a8780
 
-src/engine/card/CARD_Rom.c:
+src/lib/nitro/card/card_rom_read.c:
     complete
     .text start:0x02060890 end:0x02060f60
     .bss start:0x020a8780 end:0x020a89a0
 
-src/engine/card/CARDi_Request.c:
+src/lib/nitro/card/card_requests.c:
     complete
     .text start:0x02060f60 end:0x020610ac
 
-src/engine/card/CARD_PullOut.cpp:
+src/lib/nitro/card/card_removal.cpp:
     complete
     .text start:0x020610ac end:0x0206116c
     .bss start:0x020a89a0 end:0x020a89a8
 
-src/engine/wm/WM_System.c:
+src/lib/nitro/wm/wm_core.c:
     complete
     .text start:0x0206116c end:0x020618b8
     .bss start:0x020a89a8 end:0x020a9440
 
-src/engine/wm/WM_Sync.c:
+src/lib/nitro/wm/wm_sync_requests.c:
     complete
     .text start:0x020618b8 end:0x02061d30
 
-src/engine/wm/WM_Standard.c:
+src/lib/nitro/wm/wm_connection.c:
     complete
     .text start:0x02061d30 end:0x020623ec
 
-src/engine/wm/WM_Mp.c:
+src/lib/nitro/wm/wm_multiplay.c:
     complete
     .text start:0x020623ec end:0x02062734
 
-src/engine/wm/WM_Ds.c:
+src/lib/nitro/wm/wm_data_sharing.c:
     complete
     .text start:0x02062734 end:0x020634fc
 
-src/engine/wm/WM_Etc.c:
+src/lib/nitro/wm/wm_misc.c:
     complete
     .text start:0x020634fc end:0x02063718
     .bss start:0x020a9440 end:0x020a94c0
 
-src/engine/wbt/wbt_context.c:
+src/lib/nitro/wbt/wbt_state.c:
     complete
     .text start:0x02063718 end:0x02065050
     .data start:0x0209a064 end:0x0209a070
 
-src/engine/wbt/wbt_api.c:
+src/lib/nitro/wbt/wbt_interface.c:
     complete
     .text start:0x02065050 end:0x02065c2c
     .data start:0x0209a070 end:0x0209a078
     .bss start:0x020a94c0 end:0x020aa420
 
-src/engine/mb/mb_block.c:
+src/lib/nitro/mb/mb_transfer_blocks.c:
     complete
     .text start:0x02065c2c end:0x02065eb8
 
-src/engine/mb/MB_Parent.c:
+src/lib/nitro/mb/mb_host.c:
     complete
     .text start:0x02065eb8 end:0x020672d0
     .data start:0x0209a078 end:0x0209a07c
 
-src/MB_ReadMultiBootParentBssDesc.c:
+src/lib/nitro/mb/mb_parent_bss_desc.c:
     complete
     .text start:0x020672d0 end:0x0206736c
 
-src/engine/mb/MB_FileInfo.c:
+src/lib/nitro/mb/mb_file_table.c:
     complete
     .text start:0x0206736c end:0x02067ee4
     .rodata start:0x0208685c end:0x02086880
     .data start:0x0209a07c end:0x0209a084
 
-src/engine/mb/MB_Common.c:
+src/lib/nitro/mb/mb_shared.c:
     complete
     .text start:0x02067ee4 end:0x02067f68
 
-src/engine/mb/MB_GameInfo.c:
+src/lib/nitro/mb/mb_beacon_info.c:
     complete
     .text start:0x02067f68 end:0x0206879c
 
-src/engine/mb/MB_WmBase.c:
+src/lib/nitro/mb/mb_wireless_base.c:
     complete
     .text start:0x0206879c end:0x0206a318
     .data start:0x0209a084 end:0x0209a0a0
 
-src/engine/ctrdg/CTRDG_Common.c:
+src/lib/nitro/ctrdg/cartridge_core.c:
     complete
     .text start:0x0206a318 end:0x0206a600
 
-src/engine/ctrdg/CTRDG_Proc.c:
+src/lib/nitro/ctrdg/cartridge_access.c:
     complete
     .text start:0x0206a600 end:0x0206a928
 
-src/engine/isd/isdprintf.c:
+src/lib/nitro/isd/isd_formatted_print.c:
     complete
     .text start:0x0206a928 end:0x0206ca7c
     .rodata start:0x02086880 end:0x020868a0
     .data start:0x0209a0a0 end:0x0209a330
 
-src/engine/isd/isdconsole.c:
+src/lib/nitro/isd/isd_console_output.c:
     complete
     .text start:0x0206ca7c end:0x0206ccd8
 
-src/cstd3.cpp:
+src/lib/nitro/isd/isd_assert_output.cpp:
     complete
     .text start:0x0206ccd8 end:0x0206ce90
     .rodata start:0x020868a0 end:0x020868fc
 
-src/system/isd/Isd_UnlockCartridge.cpp:
+src/lib/nitro/isd/isd_cartridge_unlock.cpp:
     complete
     .text start:0x0206ce90 end:0x0206cec0
 
-src/system/isd/Isd_LockCartridge.c:
+src/lib/nitro/isd/isd_cartridge_lock.c:
     complete
     .text start:0x0206cec0 end:0x0206cee0
 
-src/system/isd/Isd_TryLockCartridge.cpp:
+src/lib/nitro/isd/isd_cartridge_try_lock.cpp:
     complete
     .text start:0x0206cee0 end:0x0206cf7c
 
-src/system/isd/Isd_IsDebuggerFlagSet.c:
+src/lib/nitro/isd/isd_debugger_present.c:
     complete
     .text start:0x0206cf7c end:0x0206cf98
 
-src/engine/isd/isdoverlay.cpp:
+src/lib/nitro/isd/isd_overlay_notify.cpp:
     complete
     .text start:0x0206cf98 end:0x0206d9cc
     .rodata start:0x020868fc end:0x02086a58
 
-src/system/cpu/DisableFiqGetPrevious.c:
+src/lib/nitro/os/os_fiq_disable.c:
     complete
     .text start:0x0206d9cc end:0x0206da18
 
-src/system/cpu/DisableIrqGetPrevious.c:
+src/lib/nitro/os/os_irq_disable.c:
     complete
     .text start:0x0206da18 end:0x0206da64
 
-src/engine/cp15/CP154.cpp:
+src/lib/nitro/os/os_cp15_control.cpp:
     complete
     .text start:0x0206da64 end:0x0206dab4
 
-src/cstd4.cpp:
+src/lib/msl/msl_exit_handlers.cpp:
     complete
     .text start:0x0206dab4 end:0x0206ece0
     .data start:0x0209a330 end:0x0209a414
 
-src/lib/msl/printf.c:
+src/lib/msl/msl_formatted_output.c:
     complete
     .text start:0x0206ece0 end:0x02070348
     .rodata start:0x02086a58 end:0x02086b60
     .data start:0x0209a5fc end:0x0209a614
 
-src/cstd6.c:
+src/lib/msl/msl_string_ops.c:
     complete
     .text start:0x02070348 end:0x020707a4
     .data start:0x0209a624 end:0x0209a628
 
-src/copysign.c:
+src/lib/msl/math/msl_copy_sign.c:
     complete
     .text start:0x020707a4 end:0x020707cc
 
-src/fabs.c:
+src/lib/msl/math/msl_absolute.c:
     complete
     .text start:0x020707cc end:0x020707f4
 
-src/frexp.c:
+src/lib/msl/math/msl_split_exponent.c:
     complete
     .text start:0x020707f4 end:0x020708b4
 
-src/ldexp.c:
+src/lib/msl/math/msl_scale_exponent.c:
     complete
     .text start:0x020708b4 end:0x02070b98
 
-src/lib/msl/ansi_fp.c:
+src/lib/msl/msl_float_format.c:
     complete
     .text start:0x02070b98 end:0x02071784
     .data start:0x0209a628 end:0x0209a6fc
 
-src/_ExitProcess.c:
+src/lib/msl/msl_process_exit.c:
     complete
     .text start:0x02071784 end:0x02071790
 
-src/system/runtime/eh/JumpToLandingPad.cpp:
+src/lib/runtime/eh/eh_landing_pad.cpp:
     complete
     .text start:0x02071790 end:0x020717c0
 
-src/__rethrow.c:
+src/lib/runtime/eh/eh_rethrow.c:
     complete
     .text start:0x020717c0 end:0x0207180c
 
-src/system/runtime/eh/EH_SkipActionTableHeader.cpp:
+src/lib/runtime/eh/eh_action_header.cpp:
     complete
     .text start:0x0207180c end:0x02071844
 
-src/system/runtime/eh/EH_GetIndexTableBounds.cpp:
+src/lib/runtime/eh/eh_index_bounds.cpp:
     complete
     .text start:0x02071844 end:0x02071864
 
-src/system/runtime/eh/ReadFrameHeader.cpp:
+src/lib/runtime/eh/eh_frame_header.cpp:
     complete
     .text start:0x02071864 end:0x02071910
 
-src/system/runtime/eh/UnwindFrame.cpp:
+src/lib/runtime/eh/eh_frame_unwind.cpp:
     complete
     .text start:0x02071910 end:0x02071974
 
-src/lib/runtime/semihosted_console_io.c:
+src/lib/runtime/debug_console_io.c:
     complete
     .text start:0x02071974 end:0x02071a50
 
-src/system/runtime/eh/ReadUnsignedVarInt.cpp:
+src/lib/runtime/eh/eh_unsigned_leb128.cpp:
     complete
     .text start:0x02071a50 end:0x02071af8
 
-src/ReadSignedVarInt.c:
+src/lib/runtime/eh/eh_signed_leb128.c:
     complete
     .text start:0x02071af8 end:0x02071ba0
 
-src/__end__catch.c:
+src/lib/runtime/eh/eh_catch_end.c:
     complete
     .text start:0x02071ba0 end:0x02071be8
 
-src/system/runtime/eh/EH_HandleThrow.cpp:
+src/lib/runtime/eh/eh_throw.cpp:
     complete
     .text start:0x02071be8 end:0x02071ccc
 
-src/system/runtime/eh/SetupCatchInfo.cpp:
+src/lib/runtime/eh/eh_catch_setup.cpp:
     complete
     .text start:0x02071ccc end:0x02071d3c
 
-src/system/runtime/eh/FindHandler.cpp:
+src/lib/runtime/eh/eh_handler_search.cpp:
     complete
     .text start:0x02071d3c end:0x02071f1c
 
-src/system/runtime/eh/HandleUnexpected.cpp:
+src/lib/runtime/eh/eh_unexpected.cpp:
     complete
     .text start:0x02071f1c end:0x02071f88
 
-src/system/runtime/eh/EH_IsTypeInSpecification.cpp:
+src/lib/runtime/eh/eh_exception_spec.cpp:
     complete
     .text start:0x02071f88 end:0x02072014
 
-src/system/runtime/eh/EH_FindRethrowCatchInfo.cpp:
+src/lib/runtime/eh/eh_rethrow_info.cpp:
     complete
     .text start:0x02072014 end:0x02072168
 
-src/system/runtime/eh/UnwindToAction.cpp:
+src/lib/runtime/eh/eh_action_unwind.cpp:
     complete
     .text start:0x02072168 end:0x020729f4
 
-src/system/runtime/eh/EH_NextAction.cpp:
+src/lib/runtime/eh/eh_action_advance.cpp:
     complete
     .text start:0x020729f4 end:0x02072d90
 
-src/system/runtime/eh/CurrentAction.cpp:
+src/lib/runtime/eh/eh_action_current.cpp:
     complete
     .text start:0x02072d90 end:0x02072dac
 
-src/system/runtime/eh/EH_FindActionTable.cpp:
+src/lib/runtime/eh/eh_action_table_lookup.cpp:
     complete
     .text start:0x02072dac end:0x02072ed0
 
-src/system/runtime/eh/EH_SearchIndexTable.cpp:
+src/lib/runtime/eh/eh_index_search.cpp:
     complete
     .text start:0x02072ed0 end:0x02072f3c
 
-src/lib/runtime/StaticInitializers.c:
+src/lib/runtime/cxx/cxx_static_init.c:
     complete
     .text start:0x02072f3c end:0x02072fcc
 
-src/__throw_catch_compare.c:
+src/lib/runtime/eh/eh_catch_match.c:
     complete
     .text start:0x02072fcc end:0x020731dc
 
-src/__register_global_object.c:
+src/lib/runtime/cxx/cxx_global_dtor_chain.c:
     complete
     .text start:0x020731dc end:0x020731fc
 
-src/lib/runtime/NMWException.cpp:
+src/lib/runtime/eh/eh_runtime_support.cpp:
     complete
     .text start:0x020731fc end:0x0207322c
 
-src/system/runtime/fp/__rt_fp_status_addr.c:
+src/lib/runtime/fp/softfp_status.c:
     complete
     .text start:0x0207322c end:0x02073238
 
-src/system/runtime/fp/SoftFp_GetHandlerTable.c:
+src/lib/runtime/fp/softfp_trap_table.c:
     complete
     .text start:0x02073238 end:0x02073244
 
-src/__cxa_vec_delete.cpp:
+src/lib/runtime/cxx/cxx_array_delete.cpp:
     complete
     .text start:0x02073244 end:0x0207328c
 
-src/lib/runtime/__cxa_vec_cleanup.cpp:
+src/lib/runtime/cxx/cxx_array_cleanup.cpp:
     complete
     .text start:0x0207328c end:0x02073300
 
-src/system/runtime/cxx/DestroyArrayElements.cpp:
+src/lib/runtime/cxx/cxx_array_destroy.cpp:
     complete
     .text start:0x02073300 end:0x020733a8
 
-src/lib/runtime/__cxa_vec_ctor.cpp:
+src/lib/runtime/cxx/cxx_array_construct.cpp:
     complete
     .text start:0x020733a8 end:0x02073470
 
-src/lib/runtime/__cxa_vec_new.cpp:
+src/lib/runtime/cxx/cxx_array_new.cpp:
     complete
     .text start:0x02073470 end:0x02073534
 
-src/system/runtime/cxx/DestroyPartialArray.cpp:
+src/lib/runtime/cxx/cxx_array_unwind.cpp:
     complete
     .text start:0x02073534 end:0x0207359c
 
-src/typeinfo.cpp:
+src/lib/runtime/cxx/cxx_type_info.cpp:
     complete
     .text start:0x0207359c end:0x020736f4
 

@@ -4,19 +4,19 @@
     .ctor       start:0x02112fc4 end:0x02112fd4 kind:rodata align:4
     .data       start:0x02112fe0 end:0x02113be0 kind:data align:32
     .bss        start:0x02113be0 end:0x02113d20 kind:bss align:32
-src/game/stages/d_s_map_ov027.cpp:
+src/game/stage/course/snowmans_land.cpp:
     complete
     .rodata start:0x02112b14 end:0x02112ca4
     .data start:0x02112fe0 end:0x021137c4
 
-src/game/actors/d_a_obj_sl_ice_block.cpp:
+src/game/actors/object/sliding_ice.cpp:
     complete
     .text start:0x021111a0 end:0x021115c4
     .init start:0x02112cb0 end:0x02112d1c
     .ctor start:0x02112fc4 end:0x02112fc8
     .bss start:0x02113be0 end:0x02113c08
 
-src/game/actors/d_a_i_donketu.cpp:
+src/game/actors/enemy/chill_bully.cpp:
     complete
     .text start:0x021115c4 end:0x021118c8
     .init start:0x02112d1c end:0x02112df8
@@ -24,7 +24,7 @@ src/game/actors/d_a_i_donketu.cpp:
     .data start:0x021138f4 end:0x02113928
     .bss start:0x02113c08 end:0x02113c6c
 
-src/game/actors/d_a_pg_dfdr.cpp:
+src/game/actors/npc/bridge_penguin.cpp:
     complete
     .text start:0x021118c8 end:0x021120c4
     .init start:0x02112df8 end:0x02112f70
@@ -33,7 +33,7 @@ src/game/actors/d_a_pg_dfdr.cpp:
     .data start:0x021139c4 end:0x021139e4
     .bss start:0x02113c6c end:0x02113d04
 
-src/game/actors/d_a_snm_bth.cpp:
+src/game/actors/npc/big_snowman_breath.cpp:
     complete
     .text start:0x021120c4 end:0x02112b14
     .data start:0x02113b10 end:0x02113bcc

@@ -21,10 +21,10 @@ sObjTtWaterTexAnimMaterials kind:data(any) addr:0x021116d8
 sTibiDekaTArea0TexAnimMaterials kind:data(any) addr:0x021116f4
 sTibiDekaTArea0TexAnimTranslations kind:data(any) addr:0x02111710
 sObjTtWaterTexAnimTranslations kind:data(any) addr:0x0211187c
-__sinit_d_a_obj_tt_futa.cpp kind:function(arm,size=0x6c) addr:0x021119e8
-__sinit_d_a_obj_tt_water.cpp kind:function(arm,size=0x6c) addr:0x02111a54
-.p__sinit_d_a_obj_tt_futa.cpp kind:data(word) addr:0x02111ac0
-.p__sinit_d_a_obj_tt_water.cpp kind:data(word) addr:0x02111ac4
+__sinit_tiny_island_cover.cpp kind:function(arm,size=0x6c) addr:0x021119e8
+__sinit_tiny_island_water.cpp kind:function(arm,size=0x6c) addr:0x02111a54
+.p__sinit_tiny_island_cover.cpp kind:data(word) addr:0x02111ac0
+.p__sinit_tiny_island_water.cpp kind:data(word) addr:0x02111ac4
 sTibiDekaTMinimapTiles kind:data(any) addr:0x02111ae0
 sTibiDekaTMinimapScales kind:data(any) addr:0x02111ae4
 sTibiDekaTStarCamera kind:data(any) addr:0x02111ae8

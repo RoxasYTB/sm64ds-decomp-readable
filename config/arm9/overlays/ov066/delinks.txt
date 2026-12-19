@@ -4,7 +4,7 @@
     .data.iwanteHands start:0x0211abe0 end:0x0211abe8 kind:data align:32
     .data       start:0x0211abe8 end:0x0211ae00 kind:data align:4
     .bss        start:0x0211ae00 end:0x0211b100 kind:bss align:32
-src/game/actors/d_a_iwante.cpp:
+src/game/actors/boss/eyerok.cpp:
     complete
     .text start:0x02115ee0 end:0x0211a418
     .init start:0x0211a418 end:0x0211abc0

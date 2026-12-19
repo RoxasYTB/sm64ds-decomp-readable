@@ -77,7 +77,7 @@
     .data.menuplt start:0x020bea14 end:0x020beb48 kind:data align:4
     .data.gap29 start:0x020beb48 end:0x020beb60 kind:data align:4
     .bss        start:0x020beb60 end:0x020bfec0 kind:bss align:32
-src/minigames/d_s_mg_base.cpp:
+src/minigame/minigame_scene_base.cpp:
     complete
     .text start:0x020ad660 end:0x020b2c84
     .init start:0x020b948c end:0x020b955c
@@ -96,7 +96,7 @@ src/minigames/d_s_mg_base.cpp:
     .data.bannerArmed start:0x020bc150 end:0x020bc154
     .bss start:0x020beb60 end:0x020bf3ec
 
-src/minigames/d_mg_banner.cpp:
+src/minigame/minigame_banner.cpp:
     complete
     .text start:0x020b2c84 end:0x020b4aa4
     .init start:0x020b955c end:0x020b9ad0
@@ -157,7 +157,7 @@ src/minigames/d_mg_banner.cpp:
     .data.sMgMsgFullHouseFrenchSprite0 start:0x20ba034 end:0x20bbf4c
     .bss start:0x020bf3ec end:0x020bf9e4
 
-src/minigames/d_mg_coins.cpp:
+src/minigame/minigame_coin_counter.cpp:
     complete
     .text start:0x020b4aa4 end:0x020b67e8
     .init start:0x020b9ad0 end:0x020b9b24
@@ -167,7 +167,7 @@ src/minigames/d_mg_coins.cpp:
     .data.coinspr start:0x020bc828 end:0x020bc850
     .bss start:0x020bf9e4 end:0x020bfd04
 
-src/minigames/d_mg_state.cpp:
+src/minigame/minigame_state.cpp:
     complete
     .text start:0x020b67e8 end:0x020b8c18
     .data.layout start:0x020bc850 end:0x020bc8bc
@@ -175,7 +175,7 @@ src/minigames/d_mg_state.cpp:
     .data.statetext start:0x020bca44 end:0x020bca58
     .bss start:0x020bfd04 end:0x020bfda8
 
-src/minigames/d_mg_ps_opt.cpp:
+src/minigame/psyche_out_options.cpp:
     complete
     .text start:0x020b8c18 end:0x020b944c
     .init start:0x020b9b24 end:0x020b9de4

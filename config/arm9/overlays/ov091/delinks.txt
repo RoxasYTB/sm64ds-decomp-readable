@@ -13,7 +13,7 @@
     .data.dsnClps start:0x02135100 end:0x02135120 kind:data align:4
     .data.w135120 start:0x02135120 end:0x02135440 kind:data align:32
     .bss        start:0x02135440 end:0x021356e0 kind:bss align:32
-src/game/actors/d_a_obj_rotate_updown_lift.cpp:
+src/game/actors/platform/rotating_up_down_platform.cpp:
     complete
     .text start:0x02130f00 end:0x02131c14
     .init start:0x02134524 end:0x021345dc
@@ -24,11 +24,11 @@ src/game/actors/d_a_obj_rotate_updown_lift.cpp:
     .data.updownPath start:0x02134cdc end:0x02134e44
     .rodata start:0x021344e8 end:0x021344f4
 
-src/game/actors/d_a_obj_rotate_updown_lift_shadow.cpp:
+src/game/actors/platform/rotating_up_down_platform_shadow.cpp:
     complete
     .data start:0x02134bd0 end:0x02134bdc
 
-src/game/actors/d_a_linelift2.cpp:
+src/game/actors/platform/line_lift.cpp:
     complete
     .text start:0x02131c14 end:0x02132404
     .init start:0x021345dc end:0x021346e8
@@ -37,7 +37,7 @@ src/game/actors/d_a_linelift2.cpp:
     .rodata start:0x021344f4 end:0x02134504
     .bss start:0x02135490 end:0x021354f8
 
-src/game/actors/d_a_obj_simple_lift.cpp:
+src/game/actors/platform/simple_lift.cpp:
     complete
     .text start:0x02132404 end:0x02132938
     .init start:0x021346e8 end:0x02134930
@@ -46,7 +46,7 @@ src/game/actors/d_a_obj_simple_lift.cpp:
     .rodata start:0x02134504 end:0x02134524
     .data.simpleLift start:0x02135024 end:0x02135078
 
-src/game/actors/d_a_dsn.cpp:
+src/game/actors/enemy/thwomp.cpp:
     complete
     .text start:0x02132938 end:0x02132d04
     .init start:0x02134930 end:0x021349c4
@@ -55,18 +55,18 @@ src/game/actors/d_a_dsn.cpp:
     .bss start:0x02135610 end:0x0213564c
     .data.w135120 start:0x02135138 end:0x02135150
 
-src/game/actors/d_a_dsn_base.cpp:
+src/game/actors/enemy/thwomp_base.cpp:
     complete
     .text start:0x02132d04 end:0x021333fc
 
-src/game/actors/d_a_obj_pile.cpp:
+src/game/actors/object/stump.cpp:
     complete
     .text start:0x021333fc end:0x02133968
     .init start:0x021349c4 end:0x02134a30
     .ctor start:0x02134b78 end:0x02134b7c
     .bss start:0x0213564c end:0x02135674
 
-src/game/actors/d_a_hyuhyu.cpp:
+src/game/actors/enemy/fwoosh.cpp:
     complete
     .text start:0x02133968 end:0x021344e8
     .init start:0x02134a30 end:0x02134b68

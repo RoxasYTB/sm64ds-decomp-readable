@@ -62,8 +62,8 @@ _ZN10daIwante_c16OnAimedAtWithEggEv kind:function(arm,size=0x8) addr:0x0211a2dc
 _ZN10daIwante_c9OnStoodOnEP8dActor_c kind:function(arm,size=0x78) addr:0x0211a2e4
 _ZN10daIwante_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x0211a35c
 _Z20daIwante_c_classInitv kind:function(arm,size=0xa8) addr:0x0211a370
-__sinit_d_a_iwante.cpp kind:function(arm,size=0x7a8) addr:0x0211a418
-.p__sinit_d_a_iwante.cpp kind:data(word) addr:0x0211abc0
+__sinit_eyerok.cpp kind:function(arm,size=0x7a8) addr:0x0211a418
+.p__sinit_eyerok.cpp kind:data(word) addr:0x0211abc0
 sHandsAlive kind:data(byte) addr:0x0211abe0
 sSpecialPatternThreshold kind:data(any) addr:0x0211abe4
 sHandPattern4ExecutePmf kind:data(any) addr:0x0211abe8

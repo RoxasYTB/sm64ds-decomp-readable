@@ -6,12 +6,12 @@
     .data.m11Ang start:0x02112b80 end:0x02112b88 kind:data align:4
     .data.m11Rest start:0x02112b88 end:0x02112c60 kind:data align:4
     .bss        start:0x02112c60 end:0x02112ce0 kind:bss align:32
-src/game/stages/d_s_map_ov035.cpp:
+src/game/stage/course/tick_tock_clock.cpp:
     complete
     .rodata start:0x02111bd0 end:0x02111ef0
     .data start:0x02112040 end:0x02112a84
 
-src/game/actors/d_a_obj_ct_mecha10.cpp:
+src/game/actors/platform/clockwork_hand.cpp:
     complete
     .text start:0x021111a0 end:0x021116ec
     .init start:0x02111f04 end:0x02111fc0
@@ -19,7 +19,7 @@ src/game/actors/d_a_obj_ct_mecha10.cpp:
     .rodata start:0x02111ef0 end:0x02111f04
     .bss start:0x02112c60 end:0x02112cb0
 
-src/game/actors/d_a_obj_ct_mecha11.cpp:
+src/game/actors/platform/clockwork_spinning_platform.cpp:
     complete
     .text start:0x021116ec end:0x02111bd0
     .init start:0x02111fc0 end:0x02112028

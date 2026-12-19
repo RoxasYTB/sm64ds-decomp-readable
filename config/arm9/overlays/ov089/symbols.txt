@@ -21,8 +21,8 @@ _Z28daObjKey_c_classInit_OBJ_KEYv kind:function(arm,size=0x58) addr:0x02132828
 sKeyAnimationFiles kind:data(any) addr:0x02132880
 gKeyModelFiles kind:data(any) addr:0x02132894
 sKeyModelFiles kind:data(any) addr:0x021328b4
-__sinit_d_a_obj_key.cpp kind:function(arm,size=0x220) addr:0x021328d4
-.p__sinit_d_a_obj_key.cpp kind:data(word) addr:0x02132af4
+__sinit_key.cpp kind:function(arm,size=0x220) addr:0x021328d4
+.p__sinit_key.cpp kind:data(word) addr:0x02132af4
 @700 kind:data(any) addr:0x02132b08
 @702 kind:data(any) addr:0x02132b10
 @704 kind:data(any) addr:0x02132b20

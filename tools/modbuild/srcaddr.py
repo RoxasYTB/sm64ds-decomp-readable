@@ -42,7 +42,7 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 ROOTS = ("src", "include")
 EXTS = {".c", ".cpp", ".h", ".inc", ".s"}
 # owned by another brief tonight (N1: ov007 -> src/game/dsmt), reported apart
-OTHER_OWNER = ("src/unnamed/ov007/", "src/game/dsmt/")
+OTHER_OWNER = ("src/unnamed/ov007/", "src/menu/")
 DEF_DIRS = ("include/nitro/hw/",)
 
 HEX = re.compile(r"(?<![\w.])0[xX]([0-9a-fA-F]{7,8})(?![\w.])")

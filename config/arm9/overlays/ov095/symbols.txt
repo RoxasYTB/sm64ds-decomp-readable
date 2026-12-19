@@ -44,10 +44,10 @@ sUdliftCollisionFiles kind:data(any) addr:0x02136f74
 sFlamethrowerSegmentScales kind:data(any) addr:0x02136f80
 sFlamethrowerSegmentScalesB kind:data(any) addr:0x02136f98
 sFlamethrowerSegmentOffsetsZ kind:data(any) addr:0x02136fb0
-__sinit_d_a_obj_seesaw.cpp kind:function(arm,size=0x24c) addr:0x02136fe0
-__sinit_d_a_udlift.cpp kind:function(arm,size=0x188) addr:0x0213722c
-.p__sinit_d_a_obj_seesaw.cpp kind:data(word) addr:0x021373b4
-.p__sinit_d_a_udlift.cpp kind:data(word) addr:0x021373b8
+__sinit_seesaw.cpp kind:function(arm,size=0x24c) addr:0x02136fe0
+__sinit_up_down_lift.cpp kind:function(arm,size=0x188) addr:0x0213722c
+.p__sinit_seesaw.cpp kind:data(word) addr:0x021373b4
+.p__sinit_up_down_lift.cpp kind:data(word) addr:0x021373b8
 _ZTI13daObjSeesaw_c kind:data(any) addr:0x021373c0
 _ZTS13daObjSeesaw_c kind:data(any) addr:0x021373cc
 g_profile_SEESAW kind:data(any) addr:0x021373dc ambiguous

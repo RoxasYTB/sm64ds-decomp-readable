@@ -5,12 +5,12 @@
     .data       start:0x02112ea0 end:0x02114220 kind:data align:32
     .bss        start:0x02114220 end:0x02114360 kind:bss align:32
 
-src/game/stages/d_s_map_ov029.cpp:
+src/game/stage/course/wet_dry_world.cpp:
     complete
     .rodata start:0x0211299c end:0x02112b2c
     .data start:0x02112ea0 end:0x02113bdc
 
-src/game/actors/d_a_obj_wc_obj01.cpp:
+src/game/actors/platform/wet_dry_square_raft.cpp:
     complete
     .text start:0x021111a0 end:0x0211137c
     .init start:0x02112b38 end:0x02112ba4
@@ -18,7 +18,7 @@ src/game/actors/d_a_obj_wc_obj01.cpp:
     .bss start:0x02114220 end:0x02114248
     .data start:0x02113bdc end:0x02113cac
 
-src/game/actors/d_a_obj_wc_obj02.cpp:
+src/game/actors/platform/wet_dry_arrow_lift.cpp:
     complete
     .text start:0x0211137c end:0x02111728
     .init start:0x02112ba4 end:0x02112c10
@@ -26,7 +26,7 @@ src/game/actors/d_a_obj_wc_obj02.cpp:
     .bss start:0x02114248 end:0x02114270
     .data start:0x02113cac end:0x02113d70
 
-src/game/actors/d_a_obj_wc_obj03.cpp:
+src/game/actors/object/water_diamond.cpp:
     complete
     .text start:0x02111728 end:0x02111ac4
     .init start:0x02112c10 end:0x02112c4c
@@ -34,14 +34,14 @@ src/game/actors/d_a_obj_wc_obj03.cpp:
     .bss start:0x02114270 end:0x02114284
     .data start:0x02113d70 end:0x02113e30
 
-src/game/actors/d_a_obj_wc_obj04.cpp:
+src/game/actors/platform/wet_dry_switch_plank.cpp:
     complete
     .text start:0x02112630 end:0x0211299c
     .init start:0x02112dfc end:0x02112e68
     .ctor start:0x02112e84 end:0x02112e88
     .bss start:0x02114324 end:0x02114360
 
-src/game/actors/d_a_obj_wc_obj05.cpp:
+src/game/actors/platform/wet_dry_cage_lift.cpp:
     complete
     .text start:0x02111ac4 end:0x02111ea4
     .init start:0x02112c4c end:0x02112cb8
@@ -49,7 +49,7 @@ src/game/actors/d_a_obj_wc_obj05.cpp:
     .bss start:0x02114284 end:0x021142ac
     .data start:0x02113e30 end:0x02113ef4
 
-src/game/actors/d_a_obj_wc_obj06.cpp:
+src/game/actors/platform/wet_dry_long_raft.cpp:
     complete
     .text start:0x02111ea4 end:0x02112080
     .init start:0x02112cb8 end:0x02112d24
@@ -57,7 +57,7 @@ src/game/actors/d_a_obj_wc_obj06.cpp:
     .bss start:0x021142ac end:0x021142d4
     .data start:0x02113f00 end:0x02113f0c
 
-src/game/actors/d_a_obj_wc_obj07.cpp:
+src/game/actors/platform/wet_dry_rotating_platform.cpp:
     complete
     .text start:0x02112080 end:0x021121a4
     .init start:0x02112d24 end:0x02112d90
@@ -65,7 +65,7 @@ src/game/actors/d_a_obj_wc_obj07.cpp:
     .bss start:0x021142d4 end:0x021142fc
     .data start:0x02113fc4 end:0x02114098
 
-src/game/actors/d_a_obj_wc_mizu.cpp:
+src/game/actors/object/wet_dry_water.cpp:
     complete
     .text start:0x021121a4 end:0x02112630
     .init start:0x02112d90 end:0x02112dfc

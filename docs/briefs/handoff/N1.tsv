@@ -18,6 +18,6 @@ N10	main	0x020469e8	BTA_ApplyFrame	proposed: applies a texture SRT animation to 
 N10	main	0x02046bbc	BTP_ApplyFrame	proposed: applies a texture pattern animation to a model at a frame (Model_StepAnims)
 N10	main	0x02046b64	BTA_BindToModel	proposed: resolves a texture SRT animation's material names against a BMD (Model_BindTexSrtAnims)
 N10	main	0x02046d50	BTP_BindToModel	proposed: resolves a texture pattern animation against a BMD (Model_BindTexPatternAnims)
-N10	itcm	0x01ffaa34	_ll_sdiv	the runtime's signed 64-bit division (src/_ll_sdiv.c); Picker_GetCenter halves a 64-bit sum with it
+N10	itcm	0x01ffaa34	_ll_sdiv	the runtime's signed 64-bit division (src/lib/runtime/int/int64_signed_divide.c); Picker_GetCenter halves a 64-bit sum with it
 N10	ov007	0x020c0078	Camera_LoadProjection	sets the viewport, loads the camera's perspective (PerspectiveW_) and stores it in matrix slot 0 (Camera_ApplyPreset, Camera_FrameItemViews)
 N9	ident	REG_VTX_XY	REG_VTX_XY	Stroke_DrawRibbon.cpp defines (*(volatile u32 *)0x04000494) itself: please add the VTX_XY geometry port to nitro/hw/registers.h so the literal can go

@@ -7,7 +7,7 @@
     .data.bkKillerdaiClps start:0x02127e7c end:0x02127e9c kind:data align:4
     .data start:0x02127e9c end:0x02128140 kind:data align:4
     .bss        start:0x02128140 end:0x021283a0 kind:bss align:32
-src/game/actors/d_a_btn.cpp:
+src/game/actors/enemy/whomp.cpp:
     complete
     .text start:0x02123740 end:0x02126648
     .init start:0x02127618 end:0x021279d4
@@ -17,7 +17,7 @@ src/game/actors/d_a_btn.cpp:
     .data.w127c28 start:0x02127cfc end:0x02127e7c
     .bss start:0x02128140 end:0x021282e0
 
-src/game/actors/d_a_klr.cpp:
+src/game/actors/enemy/bullet_bill.cpp:
     complete
     .text start:0x02126648 end:0x02126dbc
     .init start:0x021279d4 end:0x02127a10
@@ -25,7 +25,7 @@ src/game/actors/d_a_klr.cpp:
     .data start:0x02127e9c end:0x02127eac
     .bss start:0x021282e0 end:0x021282f0
 
-src/game/actors/d_a_obj_bk_killerdai.cpp:
+src/game/actors/enemy/bill_blaster.cpp:
     complete
     .data.bkKillerdaiClps start:0x02127e7c end:0x02127e9c
     .data start:0x02127f64 end:0x02127f70
@@ -34,7 +34,7 @@ src/game/actors/d_a_obj_bk_killerdai.cpp:
     .ctor start:0x02127b90 end:0x02127b94
     .bss start:0x021282f0 end:0x02128340
 
-src/game/actors/d_a_obj_bk_kabe.cpp:
+src/game/actors/object/fortress_wall.cpp:
     complete
     .data start:0x02128058 end:0x02128070
     .text start:0x021271e4 end:0x021275dc

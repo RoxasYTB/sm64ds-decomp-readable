@@ -44,8 +44,8 @@ sSegmentWalkEndAnims kind:data(any) addr:0x0211389c
 sSegmentDamageAnims kind:data(any) addr:0x021138b0
 sSegmentSpacing kind:data(any) addr:0x021138c4
 sSegmentClipRadius kind:data(any) addr:0x021138d8
-__sinit_d_a_hanachan.cpp kind:function(arm,size=0x78c) addr:0x021138ec
-.p__sinit_d_a_hanachan.cpp kind:data(word) addr:0x02114078
+__sinit_wiggler.cpp kind:function(arm,size=0x78c) addr:0x021138ec
+.p__sinit_wiggler.cpp kind:data(word) addr:0x02114078
 sTibiDekaInMinimapTiles kind:data(any) addr:0x02114080
 sTibiDekaInStarCamera kind:data(any) addr:0x02114084
 sTibiDekaInMinimapScales kind:data(any) addr:0x02114088

@@ -53,12 +53,12 @@ sSnowMtArea0TexAnimTranslations kind:data(any) addr:0x02112a98
 sPgMthrTexPatFiles kind:data(any) addr:0x02112c04
 sPgMthrTexPatFiles1 kind:data(any) addr:0x02112c08 ambiguous
 sPgMthrAnimFiles kind:data(any) addr:0x02112c0c
-__sinit_d_a_obj_sm_lift.cpp kind:function(arm,size=0x6c) addr:0x02112c14
-__sinit_d_a_pg_mthr.cpp kind:function(arm,size=0x180) addr:0x02112c80
-__sinit_d_a_obj_ice_board.cpp kind:function(arm,size=0x6c) addr:0x02112e00
-.p__sinit_d_a_obj_sm_lift.cpp kind:data(word) addr:0x02112e6c
-.p__sinit_d_a_pg_mthr.cpp kind:data(word) addr:0x02112e70
-.p__sinit_d_a_obj_ice_board.cpp kind:data(word) addr:0x02112e74
+__sinit_ski_lift.cpp kind:function(arm,size=0x6c) addr:0x02112c14
+__sinit_mother_penguin.cpp kind:function(arm,size=0x180) addr:0x02112c80
+__sinit_ice_sheet.cpp kind:function(arm,size=0x6c) addr:0x02112e00
+.p__sinit_ski_lift.cpp kind:data(word) addr:0x02112e6c
+.p__sinit_mother_penguin.cpp kind:data(word) addr:0x02112e70
+.p__sinit_ice_sheet.cpp kind:data(word) addr:0x02112e74
 sSnowMtMinimapTiles kind:data(any) addr:0x02112e80
 sSnowMtStarCamera kind:data(any) addr:0x02112e84
 sSnowMtArea0Star1SimpleObjects kind:data(any) addr:0x02112e88

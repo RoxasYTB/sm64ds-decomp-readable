@@ -76,382 +76,382 @@
     .data.dsmtUnknownTail start:0x02103330 end:0x02103340 kind:data align:4
     .bss        start:0x02103340 end:0x02104c40 kind:bss align:32
 
-src/game/dsmt/g2d/LayerSlot_Update.cpp:
+src/menu/gfx2d/layer_slot_update.cpp:
     complete
     .text start:0x020ad660 end:0x020ada70
 
 
-src/game/dsmt/g2d/LayerSlot_LoadThemePalette.cpp:
+src/menu/gfx2d/layer_slot_load_theme_palette.cpp:
     complete
     .text start:0x020ada70 end:0x020adb84
 
 
-src/game/dsmt/g2d/LayerSlot_UncoverSubScreen.cpp:
+src/menu/gfx2d/layer_slot_uncover_sub_screen.cpp:
     complete
     .text start:0x020adb84 end:0x020adbc8
 
 
-src/game/dsmt/g2d/LayerSlot_Destroy.cpp:
+src/menu/gfx2d/layer_slot_destroy.cpp:
     complete
     .text start:0x020adbc8 end:0x020adc08
 
 
-src/game/dsmt/g2d/LayerSlot_Create.cpp:
+src/menu/gfx2d/layer_slot_create.cpp:
     complete
     .text start:0x020adc08 end:0x020add3c
 
 
-src/game/dsmt/item/ItemNode_Update.cpp:
+src/menu/item/item_node_update.cpp:
     complete
     .text start:0x020add3c end:0x020ade14
 
 
-src/game/dsmt/item/ItemNode_Destroy.cpp:
+src/menu/item/item_node_destroy.cpp:
     complete
     .text start:0x020ade14 end:0x020ade58
 
 
-src/game/dsmt/item/ItemNode_Create.cpp:
+src/menu/item/item_node_create.cpp:
     complete
     .text start:0x020ade58 end:0x020ae070
 
 
-src/game/dsmt/item/ItemNode_PlayModeAnim.cpp:
+src/menu/item/item_node_play_mode_anim.cpp:
     complete
     .text start:0x020ae070 end:0x020ae2d0
 
 
-src/game/dsmt/item/ItemNode_UpdateIdleEffects.cpp:
+src/menu/item/item_node_update_idle_effects.cpp:
     complete
     .text start:0x020ae2d0 end:0x020ae454
 
 
-src/game/dsmt/item/ItemNode_UpdateWiggle.cpp:
+src/menu/item/item_node_update_wiggle.cpp:
     complete
     .text start:0x020ae454 end:0x020ae558
 
 
-src/game/dsmt/item/ItemNode_PickNextState.cpp:
+src/menu/item/item_node_pick_next_state.cpp:
     complete
     .text start:0x020ae558 end:0x020ae810
 
 
-src/game/dsmt/item/Item_ResetPosition.cpp:
+src/menu/item/item_reset_position.cpp:
     complete
     .text start:0x020ae810 end:0x020ae834
 
 
-src/game/dsmt/item/Item_UpdateState.cpp:
+src/menu/item/item_update_state.cpp:
     complete
     .text start:0x020ae834 end:0x020aea4c
 
 
-src/game/dsmt/item/Item_Destroy.cpp:
+src/menu/item/item_destroy.cpp:
     complete
     .text start:0x020aea4c end:0x020aea6c
 
 
-src/game/dsmt/item/Item_Create.cpp:
+src/menu/item/item_create.cpp:
     complete
     .text start:0x020aea6c end:0x020aeaec
 
 
-src/game/dsmt/item/Item_GetStateProgress.cpp:
+src/menu/item/item_get_state_progress.cpp:
     complete
     .text start:0x020aeaec end:0x020aeb34
 
 
-src/game/dsmt/item/Item_SetSlidePosition.cpp:
+src/menu/item/item_set_slide_position.cpp:
     complete
     .text start:0x020aeb34 end:0x020aebac
 
 
-src/game/dsmt/menu/Menu_IsFirstBootWithNoSave.cpp:
+src/menu/core/menu_is_first_boot_with_no_save.cpp:
     complete
     .text start:0x020aebac end:0x020aec00
 
 
-src/game/dsmt/file_select/FileSelect_CountStars.cpp:
+src/menu/file_select/file_select_count_stars.cpp:
     complete
     .text start:0x020aec00 end:0x020aec94
 
 
-src/game/dsmt/menu/Menu_Choose.cpp:
+src/menu/core/menu_choose.cpp:
     complete
     .text start:0x020aec94 end:0x020aed98
 
 
-src/game/dsmt/menu/Menu_UpdateScreens.cpp:
+src/menu/core/menu_update_screens.cpp:
     complete
     .text start:0x020aed98 end:0x020aef78
 
 
-src/game/dsmt/picker/PickerExit_Update.cpp:
+src/menu/doodle/picker_exit_update.cpp:
     complete
     .text start:0x020aef78 end:0x020aef84
 
 
-src/game/dsmt/picker/PickerExit_Enter.cpp:
+src/menu/doodle/picker_exit_enter.cpp:
     complete
     .text start:0x020aef84 end:0x020aefb4
 
 
-src/game/dsmt/picker/PickerShow_Update.cpp:
+src/menu/doodle/picker_show_update.cpp:
     complete
     .text start:0x020aefb4 end:0x020af0e4
 
 
-src/game/dsmt/picker/PickerShow_Enter.cpp:
+src/menu/doodle/picker_show_enter.cpp:
     complete
     .text start:0x020af0e4 end:0x020af12c
 
 
-src/game/dsmt/picker/PickerDraw_Update.cpp:
+src/menu/doodle/picker_draw_update.cpp:
     complete
     .text start:0x020af12c end:0x020af1f4
 
 
-src/game/dsmt/picker/PickerDraw_Enter.cpp:
+src/menu/doodle/picker_draw_enter.cpp:
     complete
     .text start:0x020af1f4 end:0x020af260
 
 
-src/game/dsmt/picker/PickerShow_PickAnims.cpp:
+src/menu/doodle/picker_show_pick_anims.cpp:
     complete
     .text start:0x020af260 end:0x020af34c
 
 
-src/game/dsmt/menu/Menu_OpenFileSelect.cpp:
+src/menu/core/menu_open_file_select.cpp:
     complete
     .text start:0x020af34c end:0x020af390
 
 
-src/game/dsmt/file_select/FileSelect_Update.cpp:
+src/menu/file_select/file_select_update.cpp:
     complete
     .text start:0x020af390 end:0x020af434
 
 
-src/game/dsmt/file_select/FileSelect_Enter.cpp:
+src/menu/file_select/file_select_enter.cpp:
     complete
     .text start:0x020af434 end:0x020af4dc
 
 
-src/game/dsmt/file_select/FileSelect_UpdateLeave.cpp:
+src/menu/file_select/file_select_update_leave.cpp:
     complete
     .text start:0x020af4dc end:0x020af580
 
 
-src/game/dsmt/file_select/FileSelect_OnLeaveFaded.cpp:
+src/menu/file_select/file_select_on_leave_faded.cpp:
     complete
     .text start:0x020af580 end:0x020af59c
 
 
-src/game/dsmt/file_select/FileSelect_UpdateErase.cpp:
+src/menu/file_select/file_select_update_erase.cpp:
     complete
     .text start:0x020af59c end:0x020af84c
 
 
-src/game/dsmt/file_select/FileSelect_UpdateCopy.cpp:
+src/menu/file_select/file_select_update_copy.cpp:
     complete
     .text start:0x020af84c end:0x020afc44
 
 
-src/game/dsmt/file_select/FileSelect_UpdateRecordBoard.cpp:
+src/menu/file_select/file_select_update_record_board.cpp:
     complete
     .text start:0x020afc44 end:0x020b01a4
 
 
-src/game/dsmt/file_select/FileSelect_ShowFileSlots.cpp:
+src/menu/file_select/file_select_show_file_slots.cpp:
     complete
     .text start:0x020b01a4 end:0x020b01f4
 
 
-src/game/dsmt/file_select/FileSelect_ShowActionButtons.cpp:
+src/menu/file_select/file_select_show_action_buttons.cpp:
     complete
     .text start:0x020b01f4 end:0x020b0244
 
 
-src/game/dsmt/file_select/FileSelect_ResetSlotChoice.cpp:
+src/menu/file_select/file_select_reset_slot_choice.cpp:
     complete
     .text start:0x020b0244 end:0x020b0324
 
 
-src/game/dsmt/title/TitleRestart_Update.cpp:
+src/menu/title/title_restart_update.cpp:
     complete
     .text start:0x020b0324 end:0x020b0340
 
 
-src/game/dsmt/title/TitleRestart_Enter.cpp:
+src/menu/title/title_restart_enter.cpp:
     complete
     .text start:0x020b0340 end:0x020b0358
 
 
-src/game/dsmt/picker/PickerEntry_Update.cpp:
+src/menu/doodle/picker_entry_update.cpp:
     complete
     .text start:0x020b0358 end:0x020b0520
 
 
-src/game/dsmt/menu/Menu_ReturnToTitle.cpp:
+src/menu/core/menu_return_to_title.cpp:
     complete
     .text start:0x020b0520 end:0x020b0548
 
 
-src/game/dsmt/title/Title_Update.cpp:
+src/menu/title/title_update.cpp:
     complete
     .text start:0x020b0548 end:0x020b066c
 
 
-src/game/dsmt/title/Title_Enter.cpp:
+src/menu/title/title_enter.cpp:
     complete
     .text start:0x020b066c end:0x020b0834
 
 
-src/game/dsmt/title/Title_UpdateDialog.cpp:
+src/menu/title/title_update_dialog.cpp:
     complete
     .text start:0x020b0834 end:0x020b0a20
 
 
-src/game/dsmt/title/Title_UpdateOpening.cpp:
+src/menu/title/title_update_opening.cpp:
     complete
     .text start:0x020b0a20 end:0x020b0da0
 
 
-src/game/dsmt/title/Title_OpeningFigureHook.c:
+src/menu/title/title_opening_figure_hook.c:
     complete
     .text start:0x020b0da0 end:0x020b10dc
 
 
-src/game/dsmt/title/Title_UpdateShortOpening.cpp:
+src/menu/title/title_update_short_opening.cpp:
     complete
     .text start:0x020b10dc end:0x020b11bc
 
 
-src/game/dsmt/title/Title_UpdateSettings.cpp:
+src/menu/title/title_update_settings.cpp:
     complete
     .text start:0x020b11bc end:0x020b1224
 
 
-src/game/dsmt/menu/Settings_UpdateCursor.cpp:
+src/menu/core/settings_update_cursor.cpp:
     complete
     .text start:0x020b1224 end:0x020b12e8
 
 
-src/game/dsmt/menu/Settings_Open.cpp:
+src/menu/core/settings_open.cpp:
     complete
     .text start:0x020b12e8 end:0x020b131c
 
 
-src/game/dsmt/title/Title_ResetPanels.cpp:
+src/menu/title/title_reset_panels.cpp:
     complete
     .text start:0x020b131c end:0x020b1390
 
 
-src/game/dsmt/menu/Settings_HighlightRow.cpp:
+src/menu/core/settings_highlight_row.cpp:
     complete
     .text start:0x020b1390 end:0x020b155c
 
 
-src/game/dsmt/title/Title_UpdateLeave.cpp:
+src/menu/title/title_update_leave.cpp:
     complete
     .text start:0x020b155c end:0x020b1604
 
 
-src/game/dsmt/title/Title_OnLeaveFaded.cpp:
+src/menu/title/title_on_leave_faded.cpp:
     complete
     .text start:0x020b1604 end:0x020b166c
 
 
-src/game/dsmt/title/Title_UpdateReturn.cpp:
+src/menu/title/title_update_return.cpp:
     complete
     .text start:0x020b166c end:0x020b16f0
 
 
-src/game/dsmt/title/Title_OnFadedIn.cpp:
+src/menu/title/title_on_faded_in.cpp:
     complete
     .text start:0x020b16f0 end:0x020b1718
 
 
-src/game/dsmt/title/Title_UpdateZoom.c:
+src/menu/title/title_update_zoom.c:
     complete
     .text start:0x020b1718 end:0x020b1b4c
 
 
-src/game/dsmt/title/Title_UpdateGrowthEase.cpp:
+src/menu/title/title_update_growth_ease.cpp:
     complete
     .text start:0x020b1b4c end:0x020b1b70
 
 
-src/game/dsmt/title/Title_UpdateWait.cpp:
+src/menu/title/title_update_wait.cpp:
     complete
     .text start:0x020b1b70 end:0x020b1b74
 
 
-src/game/dsmt/title/Title_UpdateGrow.cpp:
+src/menu/title/title_update_grow.cpp:
     complete
     .text start:0x020b1b74 end:0x020b1cf0
 
 
-src/game/dsmt/title/Title_UpdateIdle.cpp:
+src/menu/title/title_update_idle.cpp:
     complete
     .text start:0x020b1cf0 end:0x020b1f2c
 
 
-src/game/dsmt/title/Title_GetGrowthEase.cpp:
+src/menu/title/title_get_growth_ease.cpp:
     complete
     .text start:0x020b1f2c end:0x020b1fa4
 
 
-src/game/dsmt/g3d/Camera_ApplyPreset.cpp:
+src/menu/gfx3d/camera_apply_preset.cpp:
     complete
     .text start:0x020b1fa4 end:0x020b20e8
 
 
-src/game/dsmt/g3d/Camera_FrameItemViews.cpp:
+src/menu/gfx3d/camera_frame_item_views.cpp:
     complete
     .text start:0x020b20e8 end:0x020b2160
 
 
-src/game/dsmt/g3d/Camera_Load.cpp:
+src/menu/gfx3d/camera_load.cpp:
     complete
     .text start:0x020b2160 end:0x020b22e0
 
 
-src/game/dsmt/g2d/Texture_BindBmdRecord.cpp:
+src/menu/gfx2d/texture_bind_bmd_record.cpp:
     complete
     .text start:0x020b22e0 end:0x020b2308
 
 
-src/game/dsmt/g2d/Texture_CreateFromBmd.cpp:
+src/menu/gfx2d/texture_create_from_bmd.cpp:
     complete
     .text start:0x020b2308 end:0x020b2370
 
 
-src/game/dsmt/title/Title_DrawModels.cpp:
+src/menu/title/title_draw_models.cpp:
     complete
     .text start:0x020b2370 end:0x020b2454
 
 
-src/game/dsmt/title/Title_GetZoomTarget.cpp:
+src/menu/title/title_get_zoom_target.cpp:
     complete
     .text start:0x020b2454 end:0x020b257c
 
 
-src/game/dsmt/title/Title_HoldAnims.cpp:
+src/menu/title/title_hold_anims.cpp:
     complete
     .text start:0x020b257c end:0x020b2614
 
 
-src/game/dsmt/title/Title_StartModelAnim.cpp:
+src/menu/title/title_start_model_anim.cpp:
     complete
     .text start:0x020b2614 end:0x020b2728
 
 
-src/game/dsmt/title/Title_DrawScreenSprites.cpp:
+src/menu/title/title_draw_screen_sprites.cpp:
     complete
     .text start:0x020b2728 end:0x020b2764
 
 
-src/ui/menus/dsmt_figure_scene.cpp:
+src/menu/core/figure_stage.cpp:
     complete
     .text start:0x020b2764 end:0x020b2cdc
     .rodata start:0x020ccc48 end:0x020ccca4
@@ -481,171 +481,171 @@ src/ui/menus/dsmt_figure_scene.cpp:
     .bss start:0x02103348 end:0x02103360
 
 
-src/ui/menus/dsmt_cursor.cpp:
+src/menu/core/menu_cursor.cpp:
     complete
     .text start:0x020b2cdc end:0x020b3edc
     .data.cursor start:0x020d7dc0 end:0x020d7e00
     .bss start:0x02103360 end:0x02103368
 
 
-src/ui/menus/dsmt_file_cache.cpp:
+src/menu/core/menu_file_cache.cpp:
     complete
     .text start:0x020b3edc end:0x020b413c
     .rodata.menu start:0x020d7584 end:0x020d75e0
     .bss start:0x02103368 end:0x02103428
 
 
-src/ui/menus/dsmt_item_view.cpp:
+src/menu/item/item_viewer.cpp:
     complete
     .text start:0x020b413c end:0x020b58e4
     .rodata.menu start:0x020d75e0 end:0x020d7a24
     .bss start:0x02103428 end:0x0210342c
 
 
-src/game/dsmt/item/ItemView_PickItemState.cpp:
+src/menu/item/item_view_pick_item_state.cpp:
     complete
     .text start:0x020b58e4 end:0x020b5bf0
 
 
-src/game/dsmt/item/ItemView_UpdateLook.cpp:
+src/menu/item/item_view_update_look.cpp:
     complete
     .text start:0x020b5bf0 end:0x020b5f64
 
 
-src/game/dsmt/item/ItemView_UpdateFileSlot.cpp:
+src/menu/item/item_view_update_file_slot.cpp:
     complete
     .text start:0x020b5f64 end:0x020b6134
 
 
-src/game/dsmt/file_select/FileSelect_OnSlotTapped.cpp:
+src/menu/file_select/file_select_on_slot_tapped.cpp:
     complete
     .text start:0x020b6134 end:0x020b6208
 
 
-src/game/dsmt/item/ItemView_PlayChooseSound.cpp:
+src/menu/item/item_view_play_choose_sound.cpp:
     complete
     .text start:0x020b6208 end:0x020b63e4
 
 
-src/game/dsmt/item/ItemView_Choose.cpp:
+src/menu/item/item_view_choose.cpp:
     complete
     .text start:0x020b63e4 end:0x020b647c
 
 
-src/game/dsmt/item/ItemView_RequestItemState.cpp:
+src/menu/item/item_view_request_item_state.cpp:
     complete
     .text start:0x020b647c end:0x020b64a8
 
 
-src/game/dsmt/menu/Settings_StepSoundMode.cpp:
+src/menu/core/settings_step_sound_mode.cpp:
     complete
     .text start:0x020b64a8 end:0x020b6544
 
 
-src/game/dsmt/menu/Menu_ResetVisit.cpp:
+src/menu/core/menu_reset_visit.cpp:
     complete
     .text start:0x020b6544 end:0x020b65e0
 
 
-src/game/dsmt/menu/Work_Destroy.cpp:
+src/menu/core/work_destroy.cpp:
     complete
     .text start:0x020b65e0 end:0x020b68e8
 
 
-src/Work_Create.cpp:
+src/menu/core/menu_work_setup.cpp:
     complete
     .text start:0x020b68e8 end:0x020b693c
 
 
-src/game/dsmt/menu/Work_CreateItemViews.cpp:
+src/menu/core/work_create_item_views.cpp:
     complete
     .text start:0x020b693c end:0x020b697c
 
 
-src/game/dsmt/menu/Work_CreateTextures.cpp:
+src/menu/core/work_create_textures.cpp:
     complete
     .text start:0x020b697c end:0x020b69c4
 
 
-src/game/dsmt/menu/Work_CreatePalettes.cpp:
+src/menu/core/work_create_palettes.cpp:
     complete
     .text start:0x020b69c4 end:0x020b6a84
 
 
-src/game/dsmt/menu/Work_CreateSystems.cpp:
+src/menu/core/work_create_systems.cpp:
     complete
     .text start:0x020b6a84 end:0x020b6c54
 
 
-src/game/dsmt/menu/Menu_Init3DEngine.cpp:
+src/menu/core/menu_init3_d_engine.cpp:
     complete
     .text start:0x020b6c54 end:0x020b6cd0
 
 
-src/game/dsmt/menu/Work_DestroyDisplay.cpp:
+src/menu/core/work_destroy_display.cpp:
     complete
     .text start:0x020b6cd0 end:0x020b6d40
 
 
-src/game/dsmt/menu/Work_CreateDisplay.cpp:
+src/menu/core/work_create_display.cpp:
     complete
     .text start:0x020b6d40 end:0x020b6eb4
 
 
-src/ui/menus/dsmt_menu_main.cpp:
+src/menu/core/menu_main_loop.cpp:
     complete
     .text start:0x020b6eb4 end:0x020b72a0
     .bss start:0x02103430 end:0x02103434
 
 
-src/Display_Upload.cpp:
+src/engine/render/frame_upload.cpp:
     complete
     .text start:0x020b72a0 end:0x020b72d8
 
 
-src/game/dsmt/menu/Display_AllocBgLayers.cpp:
+src/menu/core/display_alloc_bg_layers.cpp:
     complete
     .text start:0x020b72d8 end:0x020b72fc
 
 
-src/game/dsmt/menu/Display_AllocSpriteBanks.cpp:
+src/menu/core/display_alloc_sprite_banks.cpp:
     complete
     .text start:0x020b72fc end:0x020b7320
 
 
-src/game/dsmt/menu/Display_AllocCharsAndPalettes.cpp:
+src/menu/core/display_alloc_chars_and_palettes.cpp:
     complete
     .text start:0x020b7320 end:0x020b7364
 
 
-src/game/dsmt/menu/Display_ApplyBgLists.cpp:
+src/menu/core/display_apply_bg_lists.cpp:
     complete
     .text start:0x020b7364 end:0x020b7384
 
 
-src/game/dsmt/menu/Display_CopyOamBuffers.cpp:
+src/menu/core/display_copy_oam_buffers.cpp:
     complete
     .text start:0x020b7384 end:0x020b73b4
 
 
-src/game/dsmt/menu/Display_Destroy.cpp:
+src/menu/core/display_destroy.cpp:
     complete
     .text start:0x020b73b4 end:0x020b7594
 
 
-src/game/dsmt/menu/Display_Create.cpp:
+src/menu/core/display_create.cpp:
     complete
     .text start:0x020b7594 end:0x020b7658
 
 
-src/ui/menus/dsmt_menu_effect.cpp:
+src/menu/core/menu_effects.cpp:
     complete
     .text start:0x020b7658 end:0x020b797c
     .data start:0x02102dd0 end:0x02102dd8
     .bss start:0x02103434 end:0x02103458
 
 
-src/ui/menus/dsmt_message_window.cpp:
+src/menu/core/menu_message_window.cpp:
     complete
     .text start:0x020b797c end:0x020b8f50
     .rodata.menu start:0x020d7a34 end:0x020d7b54
@@ -653,14 +653,14 @@ src/ui/menus/dsmt_message_window.cpp:
     .bss start:0x0210345c end:0x02104b98
 
 
-src/ui/menus/dsmt_picker_scene.cpp:
+src/menu/doodle/doodle_stage.cpp:
     complete
     .text start:0x020b8f50 end:0x020bbe60
     .rodata.menu start:0x020d7b54 end:0x020d7c28
     .bss start:0x02104b9c end:0x02104ba0
 
 
-src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp:
+src/menu/core/portrait_load_next_drawing.cpp:
     complete
     .text start:0x020bbe60 end:0x020bbf98
     .rodata.gMarioDrawing2Stroke31X start:0x020ccca4 end:0x020cccd4
@@ -701,144 +701,144 @@ src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp:
     .data.strokeTbl start:0x020d7e68 end:0x020d7ec8
     .data.portraits start:0x020d7f0c end:0x020d87b8
 
-src/game/dsmt/g3d/Model_SetLightMask.cpp:
+src/menu/gfx3d/model_set_light_mask.cpp:
     complete
     .text start:0x020bbf98 end:0x020bbff0
 
 
-src/game/dsmt/g3d/Model_Render.cpp:
+src/menu/gfx3d/model_render.cpp:
     complete
     .text start:0x020bbff0 end:0x020bc02c
 
 
-src/game/dsmt/g3d/Model_Update.cpp:
+src/menu/gfx3d/model_update.cpp:
     complete
     .text start:0x020bc02c end:0x020bc2e4
 
 
-src/game/dsmt/g3d/Model_StartTexPatternAnim.cpp:
+src/menu/gfx3d/model_start_tex_pattern_anim.cpp:
     complete
     .text start:0x020bc2e4 end:0x020bc32c
 
 
-src/game/dsmt/g3d/Model_StartTexSrtAnim.cpp:
+src/menu/gfx3d/model_start_tex_srt_anim.cpp:
     complete
     .text start:0x020bc32c end:0x020bc374
 
 
-src/game/dsmt/g3d/Model_CrossFadeBoneAnim.c:
+src/menu/gfx3d/model_cross_fade_bone_anim.c:
     complete
     .text start:0x020bc374 end:0x020bc3dc
 
 
-src/game/dsmt/g3d/Model_StartBoneAnim.cpp:
+src/menu/gfx3d/model_start_bone_anim.cpp:
     complete
     .text start:0x020bc3dc end:0x020bc434
 
 
-src/game/dsmt/g3d/Model_ResetPlacement.cpp:
+src/menu/gfx3d/model_reset_placement.cpp:
     complete
     .text start:0x020bc434 end:0x020bc47c
 
 
-src/game/dsmt/g3d/Model_Init.cpp:
+src/menu/gfx3d/model_init.cpp:
     complete
     .text start:0x020bc47c end:0x020bc53c
 
 
-src/game/dsmt/g3d/Model_Destroy.cpp:
+src/menu/gfx3d/model_destroy.cpp:
     complete
     .text start:0x020bc53c end:0x020bc5fc
 
 
-src/game/dsmt/g3d/Model_BindTexPatternAnims.cpp:
+src/menu/gfx3d/model_bind_tex_pattern_anims.cpp:
     complete
     .text start:0x020bc5fc end:0x020bc658
 
 
-src/game/dsmt/g3d/Model_BindTexSrtAnims.cpp:
+src/menu/gfx3d/model_bind_tex_srt_anims.cpp:
     complete
     .text start:0x020bc658 end:0x020bc6b4
 
 
-src/game/dsmt/g3d/Model_BindBoneAnims.cpp:
+src/menu/gfx3d/model_bind_bone_anims.cpp:
     complete
     .text start:0x020bc6b4 end:0x020bc6d4
 
 
-src/game/dsmt/g3d/Model_Create.cpp:
+src/menu/gfx3d/model_create.cpp:
     complete
     .text start:0x020bc6d4 end:0x020bc7dc
 
 
-src/game/dsmt/g3d/Model_BlendPose.cpp:
+src/menu/gfx3d/model_blend_pose.cpp:
     complete
     .text start:0x020bc7dc end:0x020bc894
 
 
-src/game/dsmt/g3d/Model_StepAnims.cpp:
+src/menu/gfx3d/model_step_anims.cpp:
     complete
     .text start:0x020bc894 end:0x020bc968
 
 
-src/game/dsmt/g3d/Model_BuildMatrix.cpp:
+src/menu/gfx3d/model_build_matrix.cpp:
     complete
     .text start:0x020bc968 end:0x020bc9c8
 
 
-src/Display_DrawOam.cpp:
+src/engine/render/frame_sprites_draw.cpp:
     complete
     .text start:0x020bc9c8 end:0x020bca40
 
 
-src/game/dsmt/menu/Menu_ShowBgLayerSet.cpp:
+src/menu/core/menu_show_bg_layer_set.cpp:
     complete
     .text start:0x020bca40 end:0x020bcba8
 
 
-src/game/dsmt/menu/Menu_LoadScreenSet.cpp:
+src/menu/core/menu_load_screen_set.cpp:
     complete
     .text start:0x020bcba8 end:0x020bcdb8
 
 
-src/game/dsmt/menu/Menu_LoadSubObjChars.cpp:
+src/menu/core/menu_load_sub_obj_chars.cpp:
     complete
     .text start:0x020bcdb8 end:0x020bce70
 
 
-src/game/dsmt/menu/Menu_FadeToonPalette.cpp:
+src/menu/core/menu_fade_toon_palette.cpp:
     complete
     .text start:0x020bce70 end:0x020bcf90
 
 
-src/game/dsmt/menu/Menu_Draw3D.cpp:
+src/menu/core/menu_draw3_d.cpp:
     complete
     .text start:0x020bcf90 end:0x020bd1c0
 
 
-src/game/dsmt/menu/Menu_SetupScene3D.cpp:
+src/menu/core/menu_setup_scene3_d.cpp:
     complete
     .text start:0x020bd1c0 end:0x020bd4a0
 
 
-src/game/dsmt/menu/Menu_InitVramAllocators.cpp:
+src/menu/core/menu_init_vram_allocators.cpp:
     complete
     .text start:0x020bd4a0 end:0x020bd4e8
 
 
-src/ui/menus/dsmt_menu_gfx.cpp:
+src/menu/core/menu_graphics.cpp:
     complete
     .text start:0x020bd4e8 end:0x020bd9e4
 
 
-src/ui/menus/dsmt_menu_sound.cpp:
+src/menu/core/menu_sounds.cpp:
     complete
     .text start:0x020bd9e4 end:0x020be0dc
     .data start:0x02103134 end:0x02103230
     .bss start:0x02104ba4 end:0x02104bc0
 
 
-src/ui/menus/dsmt_figure.cpp:
+src/menu/core/figure_view.cpp:
     complete
     .text start:0x020be0dc end:0x020bed60
     .rodata.menu start:0x020d7c58 end:0x020d7c6c
@@ -846,1011 +846,1011 @@ src/ui/menus/dsmt_figure.cpp:
     .bss start:0x02104bc0 end:0x02104bc4
 
 
-src/ui/menus/dsmt_mesh_scene.cpp:
+src/menu/gfx3d/mesh_stage.cpp:
     complete
     .text start:0x020bed60 end:0x020bf690
     .bss start:0x02104bd4 end:0x02104bd8
 
 
-src/ui/menus/dsmt_screen_fade.cpp:
+src/menu/core/menu_screen_fade.cpp:
     complete
     .text start:0x020bf690 end:0x020bfd70
     .bss start:0x02104bd8 end:0x02104bdc
 
 
-src/game/dsmt/g3d/Camera_Project.cpp:
+src/menu/gfx3d/camera_project.cpp:
     complete
     .text start:0x020bfd70 end:0x020bfe4c
 
 
-src/game/dsmt/g3d/Camera_Unproject.cpp:
+src/menu/gfx3d/camera_unproject.cpp:
     complete
     .text start:0x020bfe4c end:0x020bff38
 
 
-src/game/dsmt/g3d/Camera_StepTweens.cpp:
+src/menu/gfx3d/camera_step_tweens.cpp:
     complete
     .text start:0x020bff38 end:0x020bffb8
 
 
-src/game/dsmt/g3d/Camera_PlaceEyeOnOrbit.cpp:
+src/menu/gfx3d/camera_place_eye_on_orbit.cpp:
     complete
     .text start:0x020bffb8 end:0x020c0078
 
 
-src/Camera_LoadProjection.cpp:
+src/game/camera/camera_projection_load.cpp:
     complete
     .text start:0x020c0078 end:0x020c0128
 
 
-src/game/dsmt/g3d/Camera_Reset.cpp:
+src/menu/gfx3d/camera_reset.cpp:
     complete
     .text start:0x020c0128 end:0x020c020c
 
 
-src/game/dsmt/g3d/Camera_Destroy.cpp:
+src/menu/gfx3d/camera_destroy.cpp:
     complete
     .text start:0x020c020c end:0x020c023c
 
 
-src/game/dsmt/g3d/Camera_Create.cpp:
+src/menu/gfx3d/camera_create.cpp:
     complete
     .text start:0x020c023c end:0x020c0288
 
 
-src/game/dsmt/g2d/BgScreen_SetPalette.cpp:
+src/menu/gfx2d/bg_screen_set_palette.cpp:
     complete
     .text start:0x020c0288 end:0x020c02d8
 
 
-src/game/dsmt/g2d/BgScreen_Fill.cpp:
+src/menu/gfx2d/bg_screen_fill.cpp:
     complete
     .text start:0x020c02d8 end:0x020c0308
 
 
-src/game/dsmt/g2d/BgScreen_FillTileSequence.cpp:
+src/menu/gfx2d/bg_screen_fill_tile_sequence.cpp:
     complete
     .text start:0x020c0308 end:0x020c0354
 
 
-src/game/dsmt/g2d/Oam_ClearEntries.cpp:
+src/menu/gfx2d/oam_clear_entries.cpp:
     complete
     .text start:0x020c0354 end:0x020c0384
 
 
-src/game/dsmt/g2d/BgList_Append.cpp:
+src/menu/gfx2d/bg_list_append.cpp:
     complete
     .text start:0x020c0384 end:0x020c03b0
 
 
-src/game/dsmt/g2d/BgList_Apply.cpp:
+src/menu/gfx2d/bg_list_apply.cpp:
     complete
     .text start:0x020c03b0 end:0x020c05e4
 
 
-src/game/dsmt/g2d/BgList_Clear.cpp:
+src/menu/gfx2d/bg_list_clear.cpp:
     complete
     .text start:0x020c05e4 end:0x020c05f8
 
 
-src/game/dsmt/g2d/BgList_Free.cpp:
+src/menu/gfx2d/bg_list_free.cpp:
     complete
     .text start:0x020c05f8 end:0x020c0604
 
 
-src/game/dsmt/g2d/BgList_Create.cpp:
+src/menu/gfx2d/bg_list_create.cpp:
     complete
     .text start:0x020c0604 end:0x020c0638
 
 
-src/game/dsmt/g2d/BgLayer_Scroll.cpp:
+src/menu/gfx2d/bg_layer_scroll.cpp:
     complete
     .text start:0x020c0638 end:0x020c076c
 
 
-src/game/dsmt/g2d/BgLayer_Upload.cpp:
+src/menu/gfx2d/bg_layer_upload.cpp:
     complete
     .text start:0x020c076c end:0x020c0a44
 
 
-src/game/dsmt/g2d/BgLayer_Reset.cpp:
+src/menu/gfx2d/bg_layer_reset.cpp:
     complete
     .text start:0x020c0a44 end:0x020c0af4
 
-src/game/dsmt/g2d/OamList_Append.cpp:
+src/menu/gfx2d/oam_list_append.cpp:
     complete
     .text start:0x020c0af4 end:0x020c0b20
 
 
-src/game/dsmt/g2d/OamList_Draw.cpp:
+src/menu/gfx2d/oam_list_draw.cpp:
     complete
     .text start:0x020c0b20 end:0x020c0b78
 
 
-src/game/dsmt/g2d/OamNode_Draw.cpp:
+src/menu/gfx2d/oam_node_draw.cpp:
     complete
     .text start:0x020c0b78 end:0x020c0d70
 
 
-src/game/dsmt/g2d/OamNode_StepAnim.cpp:
+src/menu/gfx2d/oam_node_step_anim.cpp:
     complete
     .text start:0x020c0d70 end:0x020c0eb0
 
 
-src/game/dsmt/g2d/Oam_WriteCellEntry.cpp:
+src/menu/gfx2d/oam_write_cell_entry.cpp:
     complete
     .text start:0x020c0eb0 end:0x020c1048
 
 
-src/game/dsmt/g2d/OamList_Clear.cpp:
+src/menu/gfx2d/oam_list_clear.cpp:
     complete
     .text start:0x020c1048 end:0x020c108c
 
-src/Sprite_SetAnimation.cpp:
+src/engine/render/sprite_animation_select.cpp:
     complete
     .text start:0x020c108c end:0x020c10b0
 
 
-src/game/dsmt/g2d/OamNode_AddChild.cpp:
+src/menu/gfx2d/oam_node_add_child.cpp:
     complete
     .text start:0x020c10b0 end:0x020c10ec
 
 
-src/game/dsmt/g2d/OamNode_Reset.cpp:
+src/menu/gfx2d/oam_node_reset.cpp:
     complete
     .text start:0x020c10ec end:0x020c1180
 
 
-src/game/dsmt/g2d/OamNode_Destroy.cpp:
+src/menu/gfx2d/oam_node_destroy.cpp:
     complete
     .text start:0x020c1180 end:0x020c11ac
 
 
-src/game/dsmt/g2d/OamNode_Create.cpp:
+src/menu/gfx2d/oam_node_create.cpp:
     complete
     .text start:0x020c11ac end:0x020c121c
 
 
-src/game/dsmt/g2d/SpriteBank_Destroy.cpp:
+src/menu/gfx2d/sprite_bank_destroy.cpp:
     complete
     .text start:0x020c121c end:0x020c12ac
 
 
-src/game/dsmt/g2d/SpriteBank_Create.cpp:
+src/menu/gfx2d/sprite_bank_create.cpp:
     complete
     .text start:0x020c12ac end:0x020c1384
 
 
-src/game/dsmt/g2d/CellAnim_Free.cpp:
+src/menu/gfx2d/cell_anim_free.cpp:
     complete
     .text start:0x020c1384 end:0x020c13a4
 
 
-src/game/dsmt/g2d/CellAnim_Alloc.cpp:
+src/menu/gfx2d/cell_anim_alloc.cpp:
     complete
     .text start:0x020c13a4 end:0x020c13f4
 
 
-src/game/dsmt/g2d/Cell_Free.cpp:
+src/menu/gfx2d/cell_free.cpp:
     complete
     .text start:0x020c13f4 end:0x020c1404
 
 
-src/ui/menus/dsmt_texture.cpp:
+src/menu/gfx2d/menu_texture_loader.cpp:
     complete
     .text start:0x020c1404 end:0x020c19cc
     .bss start:0x02104bdc end:0x02104bec
 
-src/game/dsmt/picker/Stroke_DrawRibbon.cpp:
+src/menu/doodle/stroke_draw_ribbon.cpp:
     complete
     .text start:0x020c19cc end:0x020c1d78
 
 
-src/ui/menus/dsmt_input_lock.cpp:
+src/menu/core/menu_input_lock.cpp:
     complete
     .text start:0x020c1d78 end:0x020c1db0
     .bss start:0x02104bec end:0x02104c14
 
 
-src/ui/menus/dsmt_touch.c:
+src/menu/core/menu_touch_input.c:
     complete
     .text start:0x020c1db0 end:0x020c2090
     .data start:0x02103240 end:0x0210324c
 
 
-src/game/dsmt/menu/Pad_ClearFrameCounts.cpp:
+src/menu/core/pad_clear_frame_counts.cpp:
     complete
     .text start:0x020c2090 end:0x020c20b8
 
 
-src/Pad_Update.cpp:
+src/engine/input/pad_poll.cpp:
     complete
     .text start:0x020c20b8 end:0x020c22a0
 
 
-src/game/dsmt/menu/Pad_Clear.cpp:
+src/menu/core/pad_clear.cpp:
     complete
     .text start:0x020c22a0 end:0x020c232c
 
-src/game/dsmt/menu/PadHeapNameAndDataMagic.cpp:
+src/menu/core/pad_heap_name_and_data_magic.cpp:
     complete
     .data start:0x0210324c end:0x02103254
 
 
-src/game/dsmt/g3d/Light_Load.cpp:
+src/menu/gfx3d/light_load.cpp:
     complete
     .text start:0x020c232c end:0x020c2390
 
 
-src/game/dsmt/g3d/Light_UpdateDirection.cpp:
+src/menu/gfx3d/light_update_direction.cpp:
     complete
     .text start:0x020c2390 end:0x020c2410
 
 
-src/game/dsmt/g3d/Light_Free.cpp:
+src/menu/gfx3d/light_free.cpp:
     complete
     .text start:0x020c2410 end:0x020c241c
 
 
-src/game/dsmt/g3d/Light_Create.c:
+src/menu/gfx3d/light_create.c:
     complete
     .text start:0x020c241c end:0x020c249c
 
 
-src/game/dsmt/picker/StrokePath_GetLength.cpp:
+src/menu/doodle/stroke_path_get_length.cpp:
     complete
     .text start:0x020c249c end:0x020c24d0
 
 
-src/game/dsmt/picker/StrokePath_RemovePoint.c:
+src/menu/doodle/stroke_path_remove_point.c:
     complete
     .text start:0x020c24d0 end:0x020c25fc
 
 
-src/game/dsmt/picker/StrokePath_AppendPoint.cpp:
+src/menu/doodle/stroke_path_append_point.cpp:
     complete
     .text start:0x020c25fc end:0x020c26fc
 
 
-src/game/dsmt/picker/StrokePath_UpdateExtrema.cpp:
+src/menu/doodle/stroke_path_update_extrema.cpp:
     complete
     .text start:0x020c26fc end:0x020c27b4
 
 
-src/game/dsmt/picker/StrokePath_UpdateSegments.cpp:
+src/menu/doodle/stroke_path_update_segments.cpp:
     complete
     .text start:0x020c27b4 end:0x020c281c
 
 
-src/game/dsmt/picker/StrokePath_Straighten.cpp:
+src/menu/doodle/stroke_path_straighten.cpp:
     complete
     .text start:0x020c281c end:0x020c28ac
 
 
-src/game/dsmt/picker/StrokePath_Clear.cpp:
+src/menu/doodle/stroke_path_clear.cpp:
     complete
     .text start:0x020c28ac end:0x020c29b4
 
 
-src/game/dsmt/picker/StrokePath_Init.cpp:
+src/menu/doodle/stroke_path_init.cpp:
     complete
     .text start:0x020c29b4 end:0x020c2a04
 
 
-src/game/dsmt/picker/StrokePath_CopyRange.cpp:
+src/menu/doodle/stroke_path_copy_range.cpp:
     complete
     .text start:0x020c2a04 end:0x020c2acc
 
 
-src/game/dsmt/picker/StrokePath_CreateFromBytes.cpp:
+src/menu/doodle/stroke_path_create_from_bytes.cpp:
     complete
     .text start:0x020c2acc end:0x020c2bf8
 
-src/game/dsmt/picker/StrokePath_Destroy.cpp:
+src/menu/doodle/stroke_path_destroy.cpp:
     complete
     .text start:0x020c2bf8 end:0x020c2c68
 
 
-src/game/dsmt/picker/StrokePath_Create.cpp:
+src/menu/doodle/stroke_path_create.cpp:
     complete
     .text start:0x020c2c68 end:0x020c2d44
 
 
-src/game/dsmt/picker/StrokePath_UpdateSegment.cpp:
+src/menu/doodle/stroke_path_update_segment.cpp:
     complete
     .text start:0x020c2d44 end:0x020c2dfc
 
 
-src/game/dsmt/picker/StrokePath_IsGentleTurn.cpp:
+src/menu/doodle/stroke_path_is_gentle_turn.cpp:
     complete
     .text start:0x020c2dfc end:0x020c2e90
 
 
-src/game/dsmt/picker/StrokePath_AcceptsPoint.cpp:
+src/menu/doodle/stroke_path_accepts_point.cpp:
     complete
     .text start:0x020c2e90 end:0x020c2f14
 
 
-src/game/dsmt/math/Math_GetPointBounds.cpp:
+src/menu/util/math_get_point_bounds.cpp:
     complete
     .text start:0x020c2f14 end:0x020c3054
 
 
-src/game/dsmt/math/Math_FindMinMaxIndices.cpp:
+src/menu/util/math_find_min_max_indices.cpp:
     complete
     .text start:0x020c3054 end:0x020c30ac
 
 
-src/game/dsmt/math/Math_FindNearestPoint.cpp:
+src/menu/util/math_find_nearest_point.cpp:
     complete
     .text start:0x020c30ac end:0x020c31e0
 
 
-src/game/dsmt/math/Math_FindNearestPointXY.cpp:
+src/menu/util/math_find_nearest_point_xy.cpp:
     complete
     .text start:0x020c31e0 end:0x020c32e8
 
 
-src/game/dsmt/g2d/Palette_Load.cpp:
+src/menu/gfx2d/palette_load.cpp:
     complete
     .text start:0x020c32e8 end:0x020c338c
 
 
-src/game/dsmt/g2d/Palette_Free.cpp:
+src/menu/gfx2d/palette_free.cpp:
     complete
     .text start:0x020c338c end:0x020c3398
 
 
-src/game/dsmt/g2d/Palette_Create.cpp:
+src/menu/gfx2d/palette_create.cpp:
     complete
     .text start:0x020c3398 end:0x020c33d0
 
 
-src/game/dsmt/g2d/CharRecord_Load.cpp:
+src/menu/gfx2d/char_record_load.cpp:
     complete
     .text start:0x020c33d0 end:0x020c3544
 
 
-src/game/dsmt/g2d/CharRecord_Free.cpp:
+src/menu/gfx2d/char_record_free.cpp:
     complete
     .text start:0x020c3544 end:0x020c3550
 
 
-src/game/dsmt/g2d/CharRecord_Create.cpp:
+src/menu/gfx2d/char_record_create.cpp:
     complete
     .text start:0x020c3550 end:0x020c3598
 
 
-src/game/dsmt/math/Math_SplitDigits.cpp:
+src/menu/util/math_split_digits.cpp:
     complete
     .text start:0x020c3598 end:0x020c368c
 
 
-src/game/dsmt/math/Math_NormalizeVectors16.cpp:
+src/menu/util/math_normalize_vectors16.cpp:
     complete
     .text start:0x020c368c end:0x020c39f8
 
 
-src/game/dsmt/math/Math_RotateZYX.cpp:
+src/menu/util/math_rotate_zyx.cpp:
     complete
     .text start:0x020c39f8 end:0x020c3abc
 
 
-src/game/dsmt/math/Math_RotateXYZ33.cpp:
+src/menu/util/math_rotate_xyz33.cpp:
     complete
     .text start:0x020c3abc end:0x020c3ba8
 
 
-src/game/dsmt/math/Math_Random.cpp:
+src/menu/util/math_random.cpp:
     complete
     .text start:0x020c3ba8 end:0x020c3bc8
 
 
-src/game/dsmt/menu/Menu_StampDataMagic.cpp:
+src/menu/core/menu_stamp_data_magic.cpp:
     complete
     .text start:0x020c3bc8 end:0x020c3be0
 
 
-src/game/dsmt/g2d/Color_Blend.cpp:
+src/menu/gfx2d/color_blend.cpp:
     complete
     .text start:0x020c3be0 end:0x020c3ce4
 
 
-src/ui/menus/dsmt_menu_mem.cpp:
+src/menu/core/menu_memory_pool.cpp:
     complete
     .text start:0x020c3ce4 end:0x020c3e7c
     .data start:0x02103254 end:0x0210325c
     .bss start:0x02104c14 end:0x02104c18
 
 
-src/game/dsmt/g2d/SpriteGroup_Destroy.cpp:
+src/menu/gfx2d/sprite_group_destroy.cpp:
     complete
     .text start:0x020c3e7c end:0x020c3ee8
 
 
-src/game/dsmt/g2d/SpriteGroup_AddToList.cpp:
+src/menu/gfx2d/sprite_group_add_to_list.cpp:
     complete
     .text start:0x020c3ee8 end:0x020c3f00
 
 
-src/game/dsmt/g2d/SpriteGroup_Create.cpp:
+src/menu/gfx2d/sprite_group_create.cpp:
     complete
     .text start:0x020c3f00 end:0x020c4090
 
-src/game/dsmt/g2d/SpriteItem_Reset.cpp:
+src/menu/gfx2d/sprite_item_reset.cpp:
     complete
     .text start:0x020c4090 end:0x020c40b4
 
 
-src/game/dsmt/g2d/SpriteItem_Destroy.cpp:
+src/menu/gfx2d/sprite_item_destroy.cpp:
     complete
     .text start:0x020c40b4 end:0x020c40d4
 
 
-src/game/dsmt/g2d/SpriteItem_Create.cpp:
+src/menu/gfx2d/sprite_item_create.cpp:
     complete
     .text start:0x020c40d4 end:0x020c4128
 
 
-src/game/dsmt/g2d/Sprite_DrawRelative.cpp:
+src/menu/gfx2d/sprite_draw_relative.cpp:
     complete
     .text start:0x020c4128 end:0x020c41dc
 
 
-src/game/dsmt/g2d/Sprite_SizeRelative.cpp:
+src/menu/gfx2d/sprite_size_relative.cpp:
     complete
     .text start:0x020c41dc end:0x020c421c
 
 
-src/game/dsmt/g2d/Sprite_Draw.cpp:
+src/menu/gfx2d/sprite_draw.cpp:
     complete
     .text start:0x020c421c end:0x020c42f8
 
 
-src/game/dsmt/g2d/Sprite_LoadTransform.cpp:
+src/menu/gfx2d/sprite_load_transform.cpp:
     complete
     .text start:0x020c42f8 end:0x020c4388
 
 
-src/game/dsmt/g2d/Sprite_PlaceInWorld.cpp:
+src/menu/gfx2d/sprite_place_in_world.cpp:
     complete
     .text start:0x020c4388 end:0x020c43bc
 
 
-src/game/dsmt/g2d/Sprite_SizeForCamera.cpp:
+src/menu/gfx2d/sprite_size_for_camera.cpp:
     complete
     .text start:0x020c43bc end:0x020c44c4
 
 
-src/game/dsmt/g2d/Sprite_Destroy.cpp:
+src/menu/gfx2d/sprite_destroy.cpp:
     complete
     .text start:0x020c44c4 end:0x020c44e4
 
 
-src/game/dsmt/g2d/Sprite_Create.c:
+src/menu/gfx2d/sprite_create.c:
     complete
     .text start:0x020c44e4 end:0x020c4684
 
 
-src/game/dsmt/g2d/Sprite_DrawQuad.cpp:
+src/menu/gfx2d/sprite_draw_quad.cpp:
     complete
     .text start:0x020c4684 end:0x020c49bc
 
 
-src/game/dsmt/g2d/Sprite_EmitCells.cpp:
+src/menu/gfx2d/sprite_emit_cells.cpp:
     complete
     .text start:0x020c49bc end:0x020c4dfc
 
 
-src/game/dsmt/picker/Picker_DrawToLimit.cpp:
+src/menu/doodle/picker_draw_to_limit.cpp:
     complete
     .text start:0x020c4dfc end:0x020c4e98
 
 
-src/game/dsmt/picker/Picker_DrawHighlighted.cpp:
+src/menu/doodle/picker_draw_highlighted.cpp:
     complete
     .text start:0x020c4e98 end:0x020c4f50
 
 
-src/game/dsmt/picker/Picker_DrawAll.cpp:
+src/menu/doodle/picker_draw_all.cpp:
     complete
     .text start:0x020c4f50 end:0x020c4fcc
 
 
-src/game/dsmt/picker/Stroke_SetPolygonStyle.cpp:
+src/menu/doodle/stroke_set_polygon_style.cpp:
     complete
     .text start:0x020c4fcc end:0x020c5014
 
 
-src/game/dsmt/picker/Ov007Picker_AdvanceDrawLimit.cpp:
+src/menu/doodle/picker_advance_draw_limit.cpp:
     complete
     .text start:0x020c5014 end:0x020c510c
 
 
-src/game/dsmt/picker/Ov007Picker_UpdateClampBounds.cpp:
+src/menu/doodle/picker_update_clamp_bounds.cpp:
     complete
     .text start:0x020c510c end:0x020c5188
 
 
-src/game/dsmt/picker/Picker_Simulate.c:
+src/menu/doodle/picker_simulate.c:
     complete
     .text start:0x020c5188 end:0x020c5490
 
 
-src/game/dsmt/picker/Picker_TransformRest.cpp:
+src/menu/doodle/picker_transform_rest.cpp:
     complete
     .text start:0x020c5490 end:0x020c55bc
 
 
-src/game/dsmt/picker/Picker_ScaleLinkDirs.cpp:
+src/menu/doodle/picker_scale_link_dirs.cpp:
     complete
     .text start:0x020c55bc end:0x020c56bc
 
 
-src/game/dsmt/picker/Picker_JitterLinks.cpp:
+src/menu/doodle/picker_jitter_links.cpp:
     complete
     .text start:0x020c56bc end:0x020c5854
 
 
-src/game/dsmt/picker/Picker_PullToward.cpp:
+src/menu/doodle/picker_pull_toward.cpp:
     complete
     .text start:0x020c5854 end:0x020c5948
 
 
-src/game/dsmt/picker/Picker_MoveGrab.c:
+src/menu/doodle/picker_move_grab.c:
     complete
     .text start:0x020c5948 end:0x020c5a6c
 
 
-src/game/dsmt/picker/Picker_Grab.c:
+src/menu/doodle/picker_grab.c:
     complete
     .text start:0x020c5a6c end:0x020c5c14
 
 
-src/game/dsmt/picker/Picker_GetCenter.cpp:
+src/menu/doodle/picker_get_center.cpp:
     complete
     .text start:0x020c5c14 end:0x020c5d5c
 
 
-src/game/dsmt/picker/Picker_SumProgress.cpp:
+src/menu/doodle/picker_sum_progress.cpp:
     complete
     .text start:0x020c5d5c end:0x020c5db0
 
 
-src/game/dsmt/picker/Picker_CountPoints.cpp:
+src/menu/doodle/picker_count_points.cpp:
     complete
     .text start:0x020c5db0 end:0x020c5dec
 
 
-src/game/dsmt/picker/Picker_ResetPoints.c:
+src/menu/doodle/picker_reset_points.c:
     complete
     .text start:0x020c5dec end:0x020c5ef0
 
 
-src/game/dsmt/picker/Picker_RebuildLinks.cpp:
+src/menu/doodle/picker_rebuild_links.cpp:
     complete
     .text start:0x020c5ef0 end:0x020c5fc8
 
 
-src/game/dsmt/picker/Picker_MeasureBlendedLinks.c:
+src/menu/doodle/picker_measure_blended_links.c:
     complete
     .text start:0x020c5fc8 end:0x020c6174
 
 
-src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp:
+src/menu/doodle/picker_measure_group_links.cpp:
     complete
     .text start:0x020c6174 end:0x020c62cc
 
 
-src/game/dsmt/picker/Picker_MeasureAllLinks.cpp:
+src/menu/doodle/picker_measure_all_links.cpp:
     complete
     .text start:0x020c62cc end:0x020c6314
 
 
-src/game/dsmt/picker/Picker_MeasureRestLinks.cpp:
+src/menu/doodle/picker_measure_rest_links.cpp:
     complete
     .text start:0x020c6314 end:0x020c64c4
 
 
-src/game/dsmt/picker/Picker_MeasureAllRestLinks.c:
+src/menu/doodle/picker_measure_all_rest_links.c:
     complete
     .text start:0x020c64c4 end:0x020c6550
 
 
-src/game/dsmt/picker/Picker_CommitStroke.cpp:
+src/menu/doodle/picker_commit_stroke.cpp:
     complete
     .text start:0x020c6550 end:0x020c65bc
 
 
-src/game/dsmt/picker/Picker_AppendPoint.cpp:
+src/menu/doodle/picker_append_point.cpp:
     complete
     .text start:0x020c65bc end:0x020c6684
 
 
-src/game/dsmt/picker/Picker_Destroy.cpp:
+src/menu/doodle/picker_destroy.cpp:
     complete
     .text start:0x020c6684 end:0x020c6724
 
 
-src/game/dsmt/picker/Picker_Clear.cpp:
+src/menu/doodle/picker_clear.cpp:
     complete
     .text start:0x020c6724 end:0x020c6784
 
 
-src/game/dsmt/picker/Picker_LoadDrawing.cpp:
+src/menu/doodle/picker_load_drawing.cpp:
     complete
     .text start:0x020c6784 end:0x020c684c
 
 
-src/game/dsmt/picker/Picker_Reset.c:
+src/menu/doodle/picker_reset.c:
     complete
     .text start:0x020c684c end:0x020c690c
 
 
-src/game/dsmt/picker/Picker_Create.cpp:
+src/menu/doodle/picker_create.cpp:
     complete
     .text start:0x020c690c end:0x020c6af0
 
 
-src/game/dsmt/picker/Picker_SnapshotRest.c:
+src/menu/doodle/picker_snapshot_rest.c:
     complete
     .text start:0x020c6af0 end:0x020c6b58
 
 
-src/game/dsmt/picker/Picker_TieGroupEnds.cpp:
+src/menu/doodle/picker_tie_group_ends.cpp:
     complete
     .text start:0x020c6b58 end:0x020c6d20
 
 
-src/game/dsmt/picker/Picker_CommitStrokeAt.cpp:
+src/menu/doodle/picker_commit_stroke_at.cpp:
     complete
     .text start:0x020c6d20 end:0x020c6d90
 
 
-src/game/dsmt/picker/Picker_FreeGroup.cpp:
+src/menu/doodle/picker_free_group.cpp:
     complete
     .text start:0x020c6d90 end:0x020c6e68
 
 
-src/game/dsmt/picker/Picker_BuildGroup.c:
+src/menu/doodle/picker_build_group.c:
     complete
     .text start:0x020c6e68 end:0x020c704c
 
 
-src/game/dsmt/picker/Follower_PullToward.c:
+src/menu/doodle/follower_pull_toward.c:
     complete
     .text start:0x020c704c end:0x020c71c0
 
 
-src/game/dsmt/picker/Grid_IntegrateZ.cpp:
+src/menu/doodle/grid_integrate_z.cpp:
     complete
     .text start:0x020c71c0 end:0x020c7240
 
 
-src/game/dsmt/picker/Grid_StepSprings.cpp:
+src/menu/doodle/grid_step_springs.cpp:
     complete
     .text start:0x020c7240 end:0x020c72d0
 
 
-src/game/dsmt/picker/Grid_BindLinks.cpp:
+src/menu/doodle/grid_bind_links.cpp:
     complete
     .text start:0x020c72d0 end:0x020c7348
 
 
-src/game/dsmt/picker/Grid_Clear.cpp:
+src/menu/doodle/grid_clear.cpp:
     complete
     .text start:0x020c7348 end:0x020c7368
 
 
-src/game/dsmt/picker/Grid_Destroy.cpp:
+src/menu/doodle/grid_destroy.cpp:
     complete
     .text start:0x020c7368 end:0x020c73f0
 
 
-src/game/dsmt/picker/Grid_Create.cpp:
+src/menu/doodle/grid_create.cpp:
     complete
     .text start:0x020c73f0 end:0x020c7504
 
 
-src/game/dsmt/picker/PointList_Integrate.cpp:
+src/menu/doodle/point_list_integrate.cpp:
     complete
     .text start:0x020c7504 end:0x020c7560
 
 
-src/game/dsmt/picker/PointList_StepSprings.cpp:
+src/menu/doodle/point_list_step_springs.cpp:
     complete
     .text start:0x020c7560 end:0x020c7694
 
 
-src/game/dsmt/picker/PointList_SetRestFromPoints.cpp:
+src/menu/doodle/point_list_set_rest_from_points.cpp:
     complete
     .text start:0x020c7694 end:0x020c775c
 
 
-src/game/dsmt/picker/PointList_RemeasureLinks.cpp:
+src/menu/doodle/point_list_remeasure_links.cpp:
     complete
     .text start:0x020c775c end:0x020c7804
 
 
-src/game/dsmt/picker/PointList_BindLinks.cpp:
+src/menu/doodle/point_list_bind_links.cpp:
     complete
     .text start:0x020c7804 end:0x020c78b0
 
 
-src/game/dsmt/picker/PointList_Clear.cpp:
+src/menu/doodle/point_list_clear.cpp:
     complete
     .text start:0x020c78b0 end:0x020c78dc
 
 
-src/game/dsmt/picker/PointList_Destroy.cpp:
+src/menu/doodle/point_list_destroy.cpp:
     complete
     .text start:0x020c78dc end:0x020c798c
 
 
-src/game/dsmt/picker/PointList_Create.cpp:
+src/menu/doodle/point_list_create.cpp:
     complete
     .text start:0x020c798c end:0x020c7a84
 
 
-src/game/dsmt/picker/Link_SpringZ.cpp:
+src/menu/doodle/link_spring_z.cpp:
     complete
     .text start:0x020c7a84 end:0x020c7b2c
 
 
-src/game/dsmt/picker/Link_SpringXY.cpp:
+src/menu/doodle/link_spring_xy.cpp:
     complete
     .text start:0x020c7b2c end:0x020c7c60
 
 
-src/game/dsmt/picker/Link_SpringToOffset.cpp:
+src/menu/doodle/link_spring_to_offset.cpp:
     complete
     .text start:0x020c7c60 end:0x020c7d60
 
 
-src/game/dsmt/picker/Link_SpringToLength.cpp:
+src/menu/doodle/link_spring_to_length.cpp:
     complete
     .text start:0x020c7d60 end:0x020c8010
 
 
-src/game/dsmt/picker/Link_Connect.cpp:
+src/menu/doodle/link_connect.cpp:
     complete
     .text start:0x020c8010 end:0x020c806c
 
 
-src/game/dsmt/picker/Link_Clear.cpp:
+src/menu/doodle/link_clear.cpp:
     complete
     .text start:0x020c806c end:0x020c80c8
 
-src/game/dsmt/picker/Follower_IntegrateZ.cpp:
+src/menu/doodle/follower_integrate_z.cpp:
     complete
     .text start:0x020c80c8 end:0x020c81a0
 
 
-src/game/dsmt/picker/Follower_IntegrateXY.cpp:
+src/menu/doodle/follower_integrate_xy.cpp:
     complete
     .text start:0x020c81a0 end:0x020c831c
 
 
-src/game/dsmt/picker/Follower_IntegrateXYZ.cpp:
+src/menu/doodle/follower_integrate_xyz.cpp:
     complete
     .text start:0x020c831c end:0x020c83fc
 
 
-src/game/dsmt/picker/Follower_Clear.cpp:
+src/menu/doodle/follower_clear.cpp:
     complete
     .text start:0x020c83fc end:0x020c8440
 
 
-src/game/dsmt/picker/Follower_Free.cpp:
+src/menu/doodle/follower_free.cpp:
     complete
     .text start:0x020c8440 end:0x020c844c
 
 
-src/game/dsmt/picker/Follower_Create.cpp:
+src/menu/doodle/follower_create.cpp:
     complete
     .text start:0x020c844c end:0x020c8498
 
 
-src/ui/menus/dsmt_transition.cpp:
+src/menu/core/menu_transitions.cpp:
     complete
     .text start:0x020c8498 end:0x020c8de0
 
 
-src/game/dsmt/math/VecTween_Update.c:
+src/menu/util/vec_tween_update.c:
     complete
     .text start:0x020c8de0 end:0x020c8f58
 
 
-src/game/dsmt/math/VecTween_Free.cpp:
+src/menu/util/vec_tween_free.cpp:
     complete
     .text start:0x020c8f58 end:0x020c8f64
 
 
-src/game/dsmt/math/VecTween_Create.cpp:
+src/menu/util/vec_tween_create.cpp:
     complete
     .text start:0x020c8f64 end:0x020c8f98
 
 
-src/game/dsmt/math/Tween_Update.cpp:
+src/menu/util/tween_update.cpp:
     complete
     .text start:0x020c8f98 end:0x020c9080
 
 
-src/game/dsmt/math/Tween_Free.cpp:
+src/menu/util/tween_free.cpp:
     complete
     .text start:0x020c9080 end:0x020c908c
 
 
-src/game/dsmt/math/Tween_Create.cpp:
+src/menu/util/tween_create.cpp:
     complete
     .text start:0x020c908c end:0x020c90c0
 
 
-src/game/dsmt/math/Tween_StepBlend.cpp:
+src/menu/util/tween_step_blend.cpp:
     complete
     .text start:0x020c90c0 end:0x020c90f8
 
 
-src/game/dsmt/math/Tween_Reset.cpp:
+src/menu/util/tween_reset.cpp:
     complete
     .text start:0x020c90f8 end:0x020c9110
 
 
-src/game/dsmt/g3d/AnimPlayer_Update.cpp:
+src/menu/gfx3d/anim_player_update.cpp:
     complete
     .text start:0x020c9110 end:0x020c9214
 
 
-src/game/dsmt/g3d/AnimPlayer_Start.cpp:
+src/menu/gfx3d/anim_player_start.cpp:
     complete
     .text start:0x020c9214 end:0x020c9268
 
 
-src/game/dsmt/g3d/AnimPlayer_Reset.cpp:
+src/menu/gfx3d/anim_player_reset.cpp:
     complete
     .text start:0x020c9268 end:0x020c92d0
 
-src/game/dsmt/menu/MenuState_Update.cpp:
+src/menu/core/menu_state_update.cpp:
     complete
     .text start:0x020c92d0 end:0x020c934c
 
 
-src/game/dsmt/menu/MenuState_Init.cpp:
+src/menu/core/menu_state_init.cpp:
     complete
     .text start:0x020c934c end:0x020c937c
 
 
-src/game/dsmt/menu/MenuState_Free.cpp:
+src/menu/core/menu_state_free.cpp:
     complete
     .text start:0x020c937c end:0x020c9388
 
 
-src/game/dsmt/menu/MenuState_Create.cpp:
+src/menu/core/menu_state_create.cpp:
     complete
     .text start:0x020c9388 end:0x020c93b4
 
 
-src/game/dsmt/g2d/PaletteBuf_LoadToonTable.cpp:
+src/menu/gfx2d/palette_buf_load_toon_table.cpp:
     complete
     .text start:0x020c93b4 end:0x020c93c4
 
 
-src/game/dsmt/g2d/PaletteBuf_Blend.cpp:
+src/menu/gfx2d/palette_buf_blend.cpp:
     complete
     .text start:0x020c93c4 end:0x020c940c
 
 
-src/game/dsmt/g2d/PaletteBuf_Reload.cpp:
+src/menu/gfx2d/palette_buf_reload.cpp:
     complete
     .text start:0x020c940c end:0x020c9460
 
 
-src/game/dsmt/g2d/PaletteBuf_Free.cpp:
+src/menu/gfx2d/palette_buf_free.cpp:
     complete
     .text start:0x020c9460 end:0x020c946c
 
 
-src/game/dsmt/g2d/PaletteBuf_Create.cpp:
+src/menu/gfx2d/palette_buf_create.cpp:
     complete
     .text start:0x020c946c end:0x020c94a0
 
 
-src/ui/menus/dsmt_message_bank.cpp:
+src/menu/core/menu_message_bank.cpp:
     complete
     .text start:0x020c94a0 end:0x020c95fc
     .bss start:0x02104c18 end:0x02104c28
 
 
-src/game/dsmt/g2d/BgLayer_CreateFromFile.c:
+src/menu/gfx2d/bg_layer_create_from_file.c:
     complete
     .text start:0x020c95fc end:0x020c9688
 
 
-src/game/dsmt/g2d/SpriteBank_CreateFromFile.cpp:
+src/menu/gfx2d/sprite_bank_create_from_file.cpp:
     complete
     .text start:0x020c9688 end:0x020c9988
 
 
-src/game/dsmt/g2d/Palette_CreateFromFile.cpp:
+src/menu/gfx2d/palette_create_from_file.cpp:
     complete
     .text start:0x020c9988 end:0x020c99d8
 
 
-src/game/dsmt/g2d/CharRecord_CreateFromFile.cpp:
+src/menu/gfx2d/char_record_create_from_file.cpp:
     complete
     .text start:0x020c99d8 end:0x020c9a2c
 
 
-src/game/dsmt/g2d/BinFile_Index.cpp:
+src/menu/gfx2d/bin_file_index.cpp:
     complete
     .text start:0x020c9a2c end:0x020c9a84
 
 
-src/ui/menus/dsmt_swing.cpp:
+src/menu/core/menu_swing.cpp:
     complete
     .text start:0x020c9a84 end:0x020ca1d4
 
 
-src/game/dsmt/g3d/MeshWave_Update.cpp:
+src/menu/gfx3d/mesh_wave_update.cpp:
     complete
     .text start:0x020ca1d4 end:0x020ca578
 
-src/game/dsmt/g3d/Mesh_Push.cpp:
+src/menu/gfx3d/mesh_push.cpp:
     complete
     .text start:0x020ca578 end:0x020ca5f0
 
 
-src/game/dsmt/g3d/Mesh_Draw.cpp:
+src/menu/gfx3d/mesh_draw.cpp:
     complete
     .text start:0x020ca5f0 end:0x020ca86c
 
 
-src/game/dsmt/g3d/Mesh_EmitFlat.cpp:
+src/menu/gfx3d/mesh_emit_flat.cpp:
     complete
     .text start:0x020ca86c end:0x020caeac
 
 
-src/game/dsmt/g3d/Mesh_EmitSmooth.cpp:
+src/menu/gfx3d/mesh_emit_smooth.cpp:
     complete
     .text start:0x020caeac end:0x020cb3dc
 
 
-src/game/dsmt/g3d/Mesh_UpdateNormals.cpp:
+src/menu/gfx3d/mesh_update_normals.cpp:
     complete
     .text start:0x020cb3dc end:0x020cb4b0
 
 
-src/game/dsmt/g3d/Mesh_SumPointNormal.cpp:
+src/menu/gfx3d/mesh_sum_point_normal.cpp:
     complete
     .text start:0x020cb4b0 end:0x020cb7c0
 
 
-src/game/dsmt/g3d/Mesh_ComputeFaceNormals.cpp:
+src/menu/gfx3d/mesh_compute_face_normals.cpp:
     complete
     .text start:0x020cb7c0 end:0x020cba78
 
 
-src/game/dsmt/g3d/Mesh_StepSprings.cpp:
+src/menu/gfx3d/mesh_step_springs.cpp:
     complete
     .text start:0x020cba78 end:0x020cbb04
 
 
-src/game/dsmt/g3d/Mesh_Destroy.cpp:
+src/menu/gfx3d/mesh_destroy.cpp:
     complete
     .text start:0x020cbb04 end:0x020cbbb0
 
 
-src/game/dsmt/g3d/Mesh_Create.c:
+src/menu/gfx3d/mesh_create.c:
     complete
     .text start:0x020cbbb0 end:0x020cbf8c
 
 
-src/game/dsmt/g3d/MeshMaterial_Create.c:
+src/menu/gfx3d/mesh_material_create.c:
     complete
     .text start:0x020cbf8c end:0x020cc028
 
 
-src/game/stages/d_s_dsmt.cpp:
+src/menu/menu_scene.cpp:
     complete
     .text start:0x020cc028 end:0x020ccb54
     .rodata.dsmtData start:0x020ccb54 end:0x020ccc48

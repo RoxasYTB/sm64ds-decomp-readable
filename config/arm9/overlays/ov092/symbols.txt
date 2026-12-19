@@ -24,8 +24,8 @@ _Z18daOnms_c_classInitv kind:function(arm,size=0x5c) addr:0x02132018
 _ZN8daOnms_c16sLaunchVertSpeedE kind:data(any) addr:0x02132074
 _ZN8daOnms_c16sLaunchHorzSpeedE kind:data(any) addr:0x02132080
 _ZN8daOnms_c9sBankAxisE kind:data(any) addr:0x0213208c
-__sinit_d_a_onms.cpp kind:function(arm,size=0x144) addr:0x021320cc
-.p__sinit_d_a_onms.cpp kind:data(word) addr:0x02132210
+__sinit_tox_box.cpp kind:function(arm,size=0x144) addr:0x021320cc
+.p__sinit_tox_box.cpp kind:data(word) addr:0x02132210
 sOnimasuClpsBlock kind:data(any) addr:0x02132220
 @972 kind:data(any) addr:0x02132240
 @978 kind:data(any) addr:0x02132248

@@ -4,7 +4,7 @@
     .ctor       start:0x0211d8cc end:0x0211d8e0 kind:rodata align:4
     .data       start:0x0211d900 end:0x0211dde0 kind:data align:32
     .bss        start:0x0211dde0 end:0x0211e1a0 kind:bss align:32
-src/game/actors/d_a_holhei.cpp:
+src/game/actors/enemy/chuckya.cpp:
     complete
     .text start:0x02115ee0 end:0x021174cc
     .init start:0x0211cf30 end:0x0211d2d8
@@ -12,7 +12,7 @@ src/game/actors/d_a_holhei.cpp:
     .data start:0x0211d900 end:0x0211da5c
     .bss start:0x0211dde0 end:0x0211df28
 
-src/game/actors/d_a_nknk.cpp:
+src/game/actors/enemy/koopa_troopa.cpp:
     complete
     .text start:0x021174cc end:0x0211975c
     .init start:0x0211d2d8 end:0x0211d4a0
@@ -20,7 +20,7 @@ src/game/actors/d_a_nknk.cpp:
     .bss start:0x0211df28 end:0x0211e004
     .rodata start:0x0211ced8 end:0x0211cf30
 
-src/game/actors/d_a_r_nk.cpp:
+src/game/actors/npc/koopa_the_quick.cpp:
     complete
     .text start:0x0211975c end:0x0211af38
     .init start:0x0211d4a0 end:0x0211d690
@@ -28,14 +28,14 @@ src/game/actors/d_a_r_nk.cpp:
     .data start:0x0211db30 end:0x0211db60
     .bss start:0x0211e004 end:0x0211e0d4
 
-src/game/actors/d_a_r_flag.cpp:
+src/game/actors/npc/koopa_race_flag.cpp:
     complete
     .text start:0x0211af38 end:0x0211b248
     .init start:0x0211d690 end:0x0211d6fc
     .ctor start:0x0211d8d8 end:0x0211d8dc
     .bss start:0x0211e0d4 end:0x0211e0fc
 
-src/game/actors/d_a_jango.cpp:
+src/game/actors/enemy/klepto_condor.cpp:
     complete
     .text start:0x0211b248 end:0x0211ced8
     .init start:0x0211d6fc end:0x0211d8cc

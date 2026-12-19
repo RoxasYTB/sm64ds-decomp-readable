@@ -16,10 +16,10 @@ sExMMapArea0TexAnimRotations kind:data(any) addr:0x02111868
 sExMMapArea0TexAnimScales kind:data(any) addr:0x0211186c
 sExMMapArea0TexAnimMaterials kind:data(any) addr:0x02111870
 sExMMapArea0TexAnimTranslations kind:data(any) addr:0x0211188c
-__sinit_d_a_obj_emm_log.cpp kind:function(arm,size=0x6c) addr:0x02111b64
-__sinit_d_a_obj_emm_yuka.cpp kind:function(arm,size=0x6c) addr:0x02111bd0
-.p__sinit_d_a_obj_emm_log.cpp kind:data(word) addr:0x02111c3c
-.p__sinit_d_a_obj_emm_yuka.cpp kind:data(word) addr:0x02111c40
+__sinit_big_moving_log.cpp kind:function(arm,size=0x6c) addr:0x02111b64
+__sinit_square_path_lift.cpp kind:function(arm,size=0x6c) addr:0x02111bd0
+.p__sinit_big_moving_log.cpp kind:data(word) addr:0x02111c3c
+.p__sinit_square_path_lift.cpp kind:data(word) addr:0x02111c40
 sExMMapMinimapTiles kind:data(any) addr:0x02111c60
 sExMMapFog kind:data(any) addr:0x02111c64
 sExMMapObjTable kind:data(any) addr:0x02111c6c

@@ -40,7 +40,7 @@
     .data.entry_meta4 start:0x0211d2fc end:0x0211d34c kind:data align:4
     .data.entry_tail start:0x0211d34c end:0x0211d380 kind:data align:4
     .bss        start:0x0211d380 end:0x0211d9c0 kind:bss align:32
-src/game/stages/d_ent_obj.cpp:
+src/game/scene/versus_entry_object.cpp:
     complete
     .text start:0x02113ee0 end:0x02115ab8
     .rodata.ent_pat start:0x0211b524 end:0x0211b52c
@@ -53,7 +53,7 @@ src/game/stages/d_ent_obj.cpp:
     .data.ent_anim2 start:0x0211c688 end:0x0211c698
     .bss start:0x0211d380 end:0x0211d5bc
 
-src/game/stages/d_s_entry.cpp:
+src/game/scene/versus_entry_scene.cpp:
     complete
     .text start:0x02115ab8 end:0x021165b0
     .init start:0x0211bb00 end:0x0211c51c
@@ -77,7 +77,7 @@ src/game/stages/d_s_entry.cpp:
     .data.entry_sprites12 start:0x211d144 end:0x211d264
     .data.entry_meta4 start:0x211d2fc end:0x211d34c
 
-src/game/stages/d_s_entry_methods.cpp:
+src/game/scene/versus_entry_steps.cpp:
     complete
     .text start:0x021165b0 end:0x0211a854
     .data.entry_sprite_gap4 start:0x0211c790 end:0x0211c798
@@ -85,7 +85,7 @@ src/game/stages/d_s_entry_methods.cpp:
     .data.entry_gap2 start:0x0211ca64 end:0x0211ca7c
     .data.entry_sprite_gap9 start:0x0211cb84 end:0x0211cbc4
 
-src/game/stages/d_s_entry_entry.cpp:
+src/game/scene/versus_entry_setup.cpp:
     complete
     .text start:0x0211a854 end:0x0211b524
     .init start:0x0211c51c end:0x0211c5a4

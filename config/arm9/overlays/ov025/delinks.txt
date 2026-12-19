@@ -4,12 +4,12 @@
     .ctor       start:0x02112b18 end:0x02112b28 kind:rodata align:4
     .data       start:0x02112b40 end:0x02113a60 kind:data align:32
     .bss        start:0x02113a60 end:0x02113b00 kind:bss align:32
-src/game/stages/d_s_map_ov025.cpp:
+src/game/stage/course/shifting_sand_land_pyramid.cpp:
     complete
     .rodata start:0x02112654 end:0x02112970
     .data start:0x02112b40 end:0x02113724
 
-src/game/actors/d_a_dgr.cpp:
+src/game/actors/enemy/spindel.cpp:
     complete
     .text start:0x021111a0 end:0x021118c8
     .init start:0x02112970 end:0x021129dc
@@ -17,7 +17,7 @@ src/game/actors/d_a_dgr.cpp:
     .data start:0x02113724 end:0x021137e0
     .bss start:0x02113a60 end:0x02113a88
 
-src/game/actors/d_a_dkk.cpp:
+src/game/actors/enemy/grindel.cpp:
     complete
     .text start:0x021118c8 end:0x02111d40
     .init start:0x021129dc end:0x02112a44
@@ -25,7 +25,7 @@ src/game/actors/d_a_dkk.cpp:
     .data start:0x02113814 end:0x0211382c
     .bss start:0x02113a88 end:0x02113ab0
 
-src/game/actors/d_a_obj_dp_brock.cpp:
+src/game/actors/platform/pyramid_step.cpp:
     complete
     .text start:0x02111d40 end:0x021120e4
     .init start:0x02112a44 end:0x02112aac
@@ -33,7 +33,7 @@ src/game/actors/d_a_obj_dp_brock.cpp:
     .data start:0x021138d0 end:0x02113994
     .bss start:0x02113ab0 end:0x02113ad8
 
-src/game/actors/d_a_dp_lift.cpp:
+src/game/actors/platform/pyramid_lift.cpp:
     complete
     .text start:0x021120e4 end:0x02112654
     .init start:0x02112aac end:0x02112b18

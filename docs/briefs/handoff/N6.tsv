@@ -1,4 +1,4 @@
-N1	ov007	0x02103458	gGlyphSheetFirstTile	the glyph sheet's first tile; MenuText_DrawGlyph adds it to the glyph index (src/ui/menus/dsmt_message_window.cpp)
+N1	ov007	0x02103458	gGlyphSheetFirstTile	the glyph sheet's first tile; MenuText_DrawGlyph adds it to the glyph index (src/menu/core/menu_message_window.cpp)
 N1	ov007	0x02104bc4	gFigureStarAnimFiles	[index][2] files Figure_Create loads: gFigureStarAnimSlots entry and opening_star(_short).bca (slot 0xe/0xf)
 N1	ov007	0x020cccd4	gFaceDemoWaitYoshiBtaRotations	keyRotations of gFaceDemoWaitYoshiBta (dsmt_figure_scene.cpp)
 N1	ov007	0x020cccd8	gFaceDemoMarioBtaRotations	keyRotations of gFaceDemoMarioBta

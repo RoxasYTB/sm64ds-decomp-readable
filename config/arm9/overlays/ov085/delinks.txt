@@ -5,7 +5,7 @@
     .ctor       start:0x0212fdf0 end:0x0212fe08 kind:rodata align:4
     .data       start:0x0212fe20 end:0x02130480 kind:data align:32
     .bss        start:0x02130480 end:0x02130880 kind:bss align:32
-src/game/actors/d_a_kinopio.cpp:
+src/game/actors/npc/toad.cpp:
     complete
     .rodata start:0x0212f27c end:0x0212f280
     .text start:0x02129020 end:0x02129d18
@@ -14,7 +14,7 @@ src/game/actors/d_a_kinopio.cpp:
     .data start:0x0212fe20 end:0x0212ff34
     .bss start:0x02130480 end:0x021304bc
 
-src/game/actors/d_a_peach.cpp:
+src/game/actors/npc/princess_peach.cpp:
     complete
     .rodata start:0x0212f280 end:0x0212f29c
     .text start:0x02129d18 end:0x0212a6d4
@@ -23,7 +23,7 @@ src/game/actors/d_a_peach.cpp:
     .data start:0x0212ff34 end:0x0213003c
     .bss start:0x021304bc end:0x021305ac
 
-src/game/actors/d_a_mip.cpp:
+src/game/actors/npc/mips.cpp:
     complete
     .text start:0x0212a6d4 end:0x0212cc88
     .init start:0x0212f5ec end:0x0212f9bc
@@ -31,7 +31,7 @@ src/game/actors/d_a_mip.cpp:
     .data start:0x021300bc end:0x02130174
     .bss start:0x021305ac end:0x0213071c
 
-src/game/actors/d_a_obj_mip_key.cpp:
+src/game/actors/item/rabbit_key.cpp:
     complete
     .text start:0x0212cc88 end:0x0212d528
     .init start:0x0212f9bc end:0x0212fa40
@@ -39,7 +39,7 @@ src/game/actors/d_a_obj_mip_key.cpp:
     .data start:0x02130194 end:0x02130254
     .bss start:0x0213071c end:0x0213073c
 
-src/game/actors/d_a_c_jugem.cpp:
+src/game/actors/npc/camera_lakitu.cpp:
     complete
     .text start:0x0212d528 end:0x0212edac
     .init start:0x0212fa40 end:0x0212fdb0
@@ -47,7 +47,7 @@ src/game/actors/d_a_c_jugem.cpp:
     .data start:0x02130304 end:0x021303c0
     .bss start:0x0213073c end:0x02130858
 
-src/game/actors/d_a_obj_kanban.cpp:
+src/game/actors/object/wall_sign.cpp:
     complete
     .text start:0x0212edac end:0x0212f27c
     .rodata.kanbanOff start:0x0212f29c end:0x0212f2a8

@@ -12,7 +12,7 @@
    "subject": "Game code in C++, the SDK in C, one declaration per function; no trace of the original decomp's name",
    "date": "2026-12-19T20:04:48+01:00"
   },
-  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals inside function bodies, outside asm blocks\n               (\"magic numbers\"), except the trivial ones, counted apart in\n               trivial_literals_in_function_bodies: 0, 1 and -1; a shift count\n               (x >> 12); a power-of-two factor, divisor or modulus (x * 2,\n               n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);\n               the numbers inside a unit macro (include/units.h), a value written\n               in its unit: FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800;\n               DEG(90) is a quarter turn, not 0x4000; GX_RGB(31, 16, 0) is a\n               colour by channel, not 0x21f. Data literals are counted apart\n               too (data_literals_in_function_bodies), by where they stand and\n               never by a comment, so both trees are judged alike: in a local\n               table (T t[] = { ... }); the whole value assigned to a named\n               variable or member (mClsnRadius = 0x4a;); a whole argument of a\n               call to a named function or macro (IsWallAhead(0x3c, 0x78)). A\n               placeholder name (unk_, param_N, func_0200...) names nothing, so\n               upstream's `unk_10 = 5;` or `func_02012345(5)` stays magic. Named\n               constants are numeric #defines, enumerators and file-scope\n               const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments (8 hex digits in main RAM or\n               ITCM, with or without 0x, outside identifiers; 0x02000000 and a\n               value after `&` are masks, not counted). The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
+  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals inside function bodies, outside asm blocks\n               (\"magic numbers\"), except the trivial ones, counted apart in\n               trivial_literals_in_function_bodies: 0, 1 and -1; a shift count\n               (x >> 12); a power-of-two factor, divisor or modulus (x * 2,\n               n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);\n               the numbers inside a unit macro (include/engine/math/unit_scales.h), a value written\n               in its unit: FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800;\n               DEG(90) is a quarter turn, not 0x4000; GX_RGB(31, 16, 0) is a\n               colour by channel, not 0x21f. Data literals are counted apart\n               too (data_literals_in_function_bodies), by where they stand and\n               never by a comment, so both trees are judged alike: in a local\n               table (T t[] = { ... }); the whole value assigned to a named\n               variable or member (mClsnRadius = 0x4a;); a whole argument of a\n               call to a named function or macro (IsWallAhead(0x3c, 0x78)). A\n               placeholder name (unk_, param_N, func_0200...) names nothing, so\n               upstream's `unk_10 = 5;` or `func_02012345(5)` stays magic. Named\n               constants are numeric #defines, enumerators and file-scope\n               const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments (8 hex digits in main RAM or\n               ITCM, with or without 0x, outside identifiers; 0x02000000 and a\n               value after `&` are masks, not counted). The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
  },
  "base": {
   "lines": {
@@ -490,42 +490,42 @@
     "functions": [
      {
       "module": "ov002",
-      "name": "__sinit_d_a_obj_pushblock.cpp",
+      "name": "__sinit_push_block.cpp",
       "addr": "0x02101478"
      },
      {
       "module": "ov002",
-      "name": "__sinit_d_a_obj_wakame.cpp",
+      "name": "__sinit_seaweed.cpp",
       "addr": "0x02101894"
      },
      {
       "module": "ov002",
-      "name": "__sinit_d_a_obj1up_logo.cpp",
+      "name": "__sinit_one_up_logo.cpp",
       "addr": "0x02107298"
      },
      {
       "module": "ov002",
-      "name": "__sinit_d_a_obj_bc_switch.cpp",
+      "name": "__sinit_blue_coin_switch.cpp",
       "addr": "0x02107304"
      },
      {
       "module": "ov009",
-      "name": "__sinit_d_a_obj_mc_metalnet.cpp",
+      "name": "__sinit_castle_metal_net.cpp",
       "addr": "0x02112a5c"
      },
      {
       "module": "ov009",
-      "name": "__sinit_d_a_mc_flag.cpp",
+      "name": "__sinit_castle_flag.cpp",
       "addr": "0x02112ac8"
      },
      {
       "module": "ov012",
-      "name": "__sinit_d_a_obj_c0_switch.cpp",
+      "name": "__sinit_basement_switch_pillar.cpp",
       "addr": "0x02111a88"
      },
      {
       "module": "ov012",
-      "name": "__sinit_d_a_obj_c0_water.cpp",
+      "name": "__sinit_basement_water.cpp",
       "addr": "0x02111af4"
      }
     ],

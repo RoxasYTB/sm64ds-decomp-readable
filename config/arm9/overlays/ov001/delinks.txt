@@ -3,69 +3,69 @@
     .ctor       start:0x020ab7e4 end:0x020ab7e4 kind:rodata align:4
     .data       start:0x020ab800 end:0x020ad620 kind:data align:32
     .bss        start:0x020ad620 end:0x020ad660 kind:bss align:32
-src/ui/hud/CapIconMgr.cpp:
+src/menu/hud/cap_icon_manager.cpp:
     complete
     .text start:0x020aa420 end:0x020ab110
     .bss start:0x020ad620 end:0x020ad640
 
-src/ui/hud/oam_mm_mario.cpp:
+src/menu/hud/sprites_minimap_mario.cpp:
     complete
     .data start:0x020ab800 end:0x020ab850
 
-src/ui/hud/oam_mm_luigi.cpp:
+src/menu/hud/sprites_minimap_luigi.cpp:
     complete
     .data start:0x020ab850 end:0x020ab8a0
 
-src/ui/hud/oam_mm_wario.cpp:
+src/menu/hud/sprites_minimap_wario.cpp:
     complete
     .data start:0x020ab8a0 end:0x020ab8e8
 
-src/ui/hud/oam_mm_yoshi.cpp:
+src/menu/hud/sprites_minimap_yoshi.cpp:
     complete
     .data start:0x020ab8e8 end:0x020ab938
 
-src/ui/hud/oam_life.cpp:
+src/menu/hud/sprites_lives.cpp:
     complete
     .data start:0x020ab938 end:0x020ab9c8
 
-src/ui/hud/oam_numbers.cpp:
+src/menu/hud/sprites_digits.cpp:
     complete
     .data start:0x020ab9c8 end:0x020abac0
 
-src/ui/hud/oam_player_select.cpp:
+src/menu/hud/sprites_player_select.cpp:
     complete
     .data start:0x020abac0 end:0x020abc34
 
-src/ui/hud/oam_char_icons.cpp:
+src/menu/hud/sprites_character_icons.cpp:
     complete
     .data start:0x020abc34 end:0x020abd78
 
-src/ui/hud/oam_prompts.cpp:
+src/menu/hud/sprites_prompts.cpp:
     complete
     .data start:0x020abd78 end:0x020ac218
 
-src/ui/hud/oam_ctrl_mode_it.cpp:
+src/menu/hud/sprites_control_mode_italian.cpp:
     complete
     .data start:0x020ac218 end:0x020ac64c
 
-src/ui/hud/oam_ctrl_mode_de.cpp:
+src/menu/hud/sprites_control_mode_german.cpp:
     complete
     .data start:0x020ac64c end:0x020acb68
 
-src/ui/hud/oam_ctrl_mode_fr.cpp:
+src/menu/hud/sprites_control_mode_french.cpp:
     complete
     .data start:0x020acb68 end:0x020ad04c
 
-src/ui/hud/oam_ctrl_mode.cpp:
+src/menu/hud/sprites_control_mode.cpp:
     complete
     .data start:0x020ad04c end:0x020ad450
 
-src/ui/hud/d_cap_icon.cpp:
+src/menu/hud/cap_status_icon.cpp:
     complete
     .text start:0x020ab110 end:0x020ab41c
     .data start:0x020ad450 end:0x020ad478
 
-src/ui/hud/d_th_icon.cpp:
+src/menu/hud/touch_icon.cpp:
     complete
     .text start:0x020ab41c end:0x020ab5f8
     .data start:0x020ad478 end:0x020ad49c

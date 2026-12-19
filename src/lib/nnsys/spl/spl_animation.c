@@ -1,0 +1,178 @@
+#include "nnsys/spl/spl_private.h"
+
+struct ScaleAnim {
+    short start;
+    short mid;
+    short end;
+    unsigned char in;
+    unsigned char out;
+};
+
+void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
+    struct ScaleAnim *anim = def->scaleAnim;
+    unsigned char in = anim->in;
+    unsigned char out = anim->out;
+    if (lifeRate < in) {
+        short start = anim->start;
+        ptcl->animScale = start + lifeRate * (anim->mid - start) / in;
+        return;
+    }
+    if (lifeRate < out) {
+        ptcl->animScale = anim->mid;
+        return;
+    }
+    {
+        short end = anim->end;
+        ptcl->animScale = end + (lifeRate - SPL_LIFE_RATE_MAX) * (end - anim->mid) / (SPL_LIFE_RATE_MAX - out);
+    }
+}
+
+void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
+    PtclData *header = data->data;
+    struct SPLColorAnim *ramp = data->colorAnim;
+    u8 stop1 = ramp->stop1;
+    u8 stop2 = ramp->stop2;
+    u8 stop3 = ramp->stop3;
+
+    if (age < stop1) {
+        ptcl->color = ramp->startColor;
+        return;
+    }
+    if (age < stop2) {
+        u16 hiColor = header->color;
+        u16 loColor = ramp->startColor;
+        int redHi = hiColor & SPL_RGB555_CHANNEL_MASK;
+        int redLo = loColor & SPL_RGB555_CHANNEL_MASK;
+        int greenHiRaw = hiColor >> 5;
+        int greenHi = greenHiRaw & SPL_RGB555_CHANNEL_MASK;
+        int greenLoRaw = loColor >> 5;
+        int greenLo = greenLoRaw & SPL_RGB555_CHANNEL_MASK;
+        int blueHiRaw = hiColor >> 10;
+        int blueHi = blueHiRaw & SPL_RGB555_CHANNEL_MASK;
+        int blueLoRaw = loColor >> 10;
+        int blueLo = blueLoRaw & SPL_RGB555_CHANNEL_MASK;
+        int lerp = ramp->flags.interpolate;
+        int num = age - stop1;
+        int denom = stop2 - stop1;
+        if (lerp == 0)
+            num = denom;
+        int blueDiff = blueHi - blueLo;
+        int blueMul = num * blueDiff;
+        int blueStep = blueMul / denom;
+        int redDiff = redHi - redLo;
+        int redMul = num * redDiff;
+        int redStep = redMul / denom;
+        int greenDiff = greenHi - greenLo;
+        int greenMul = num * greenDiff;
+        int greenStep = greenMul / denom;
+        int green = greenLo + greenStep;
+        int red = redLo + redStep;
+        int blue = blueLo + blueStep;
+        ptcl->color = (red | (green << 5) | (blue << 10));
+        return;
+    }
+    if (age < stop3) {
+        u16 loColor = header->color;
+        u16 hiColor = ramp->endColor;
+        int redLo = loColor & SPL_RGB555_CHANNEL_MASK;
+        int redHi = hiColor & SPL_RGB555_CHANNEL_MASK;
+        int greenLoRaw = loColor >> 5;
+        int greenLo = greenLoRaw & SPL_RGB555_CHANNEL_MASK;
+        int greenHiRaw = hiColor >> 5;
+        int greenHi = greenHiRaw & SPL_RGB555_CHANNEL_MASK;
+        int blueLoRaw = loColor >> 10;
+        int blueLo = blueLoRaw & SPL_RGB555_CHANNEL_MASK;
+        int blueHiRaw = hiColor >> 10;
+        int blueHi = blueHiRaw & SPL_RGB555_CHANNEL_MASK;
+        int lerp = ramp->flags.interpolate;
+        int num = age - stop2;
+        int denom = stop3 - stop2;
+        if (lerp == 0)
+            num = denom;
+        int blueDiff = blueHi - blueLo;
+        int blueMul = num * blueDiff;
+        int blueStep = blueMul / denom;
+        int redDiff = redHi - redLo;
+        int redMul = num * redDiff;
+        int redStep = redMul / denom;
+        int greenDiff = greenHi - greenLo;
+        int greenMul = num * greenDiff;
+        int greenStep = greenMul / denom;
+        int green = greenLo + greenStep;
+        int red = redLo + redStep;
+        int blue = blueLo + blueStep;
+        ptcl->color = (red | (green << 5) | (blue << 10));
+        return;
+    }
+    ptcl->color = ramp->endColor;
+}
+
+struct AlphaStops {
+    u16 start : 5;
+    u16 mid : 5;
+    u16 end : 5;
+    u16 pad : 1;
+};
+
+struct AlphaAnim {
+    struct AlphaStops alpha;
+    u8 randomRange;
+    u8 flags;
+    u8 in;
+    u8 out;
+};
+
+void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
+    struct AlphaAnim *anim = def->alphaAnim;
+    int in = anim->in;
+    int out = anim->out;
+    int value;
+    if (lifeRate < in) {
+        int start = anim->alpha.start;
+        int mid = anim->alpha.mid;
+        int diff = mid - start;
+        int step = lifeRate * diff / in;
+        value = step + start;
+    } else if (lifeRate < out) {
+        value = anim->alpha.mid;
+    } else {
+        int mid = anim->alpha.mid;
+        int end = anim->alpha.end;
+        int diff = end - mid;
+        int step = (lifeRate - SPL_LIFE_RATE_MAX) * diff / (SPL_LIFE_RATE_MAX - out);
+        value = step + end;
+    }
+    u16 *visibility = &ptcl->visibility;
+    u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
+    gSPLRandomState = s;
+    int range = anim->randomRange;
+    u16 old = *visibility;
+    *visibility =
+        ((old & ~SPL_RGB555_GREEN_MASK) |
+         ((((u32)((value * (SPL_LIFE_RATE_MAX - ((range * (int)(s >> 0x18)) >> 8))) << 8) >> 0x10) & SPL_RGB555_CHANNEL_MASK) << 5));
+}
+
+void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
+    struct SPLTexAnim *anim = def->texAnim;
+    int i;
+    for (i = 0; i < anim->param.frameCount; i++) {
+        if (lifeRate < anim->param.step * (i + 1)) {
+            ptcl->texture = anim->textures[i];
+            return;
+        }
+    }
+}
+
+void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
+    int endScale;
+    int delta;
+    endScale = def->child->endScale;
+    delta = (endScale - FX32_CONST(1.0)) * (lifeRate - SPL_LIFE_RATE_MAX) / SPL_LIFE_RATE_MAX;
+    ptcl->animScale = endScale + delta;
+}
+
+void SPLAnim_ChildAlpha(struct ParticleAlphaView *ptcl, void *def, int lifeRate) {
+    u16 *visibility = &ptcl->visibility;
+    u16 alpha = ((SPL_LIFE_RATE_MAX - lifeRate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;
+    *visibility = (*visibility & ~SPL_RGB555_GREEN_MASK) | ((alpha & SPL_RGB555_CHANNEL_MASK) << 5);
+}

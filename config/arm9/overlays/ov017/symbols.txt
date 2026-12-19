@@ -9,8 +9,8 @@ sObjKsWaterTexAnimRotations kind:data(any) addr:0x021114b8
 sObjKsWaterTexAnimScales kind:data(any) addr:0x021114bc
 sObjKsWaterTexAnimMaterials kind:data(any) addr:0x021114c0
 sObjKsWaterTexAnimTranslations kind:data(any) addr:0x021114dc
-__sinit_d_a_obj_ks_water.cpp kind:function(arm,size=0x6c) addr:0x0211198c
-.p__sinit_d_a_obj_ks_water.cpp kind:data(word) addr:0x021119f8
+__sinit_sunken_ship_water.cpp kind:function(arm,size=0x6c) addr:0x0211198c
+.p__sinit_sunken_ship_water.cpp kind:data(word) addr:0x021119f8
 sKaizokuShipMinimapTiles kind:data(any) addr:0x02111a00
 sKaizokuShipStarCamera kind:data(any) addr:0x02111a04
 sKaizokuShipObjTable kind:data(any) addr:0x02111a08

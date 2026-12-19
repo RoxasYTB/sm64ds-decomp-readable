@@ -1,0 +1,13 @@
+#ifndef DECL_SCENE_H
+#define DECL_SCENE_H
+#include "game/game_common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -1,0 +1,5 @@
+#include "engine/math/vector3.h"
+int Vec3_NotEqual(const Vector3 *a, const Vector3 *b) {
+    if (a->x != b->x || a->y != b->y || a->z != b->z) return 1;
+    return 0;
+}

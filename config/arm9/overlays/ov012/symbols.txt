@@ -21,10 +21,10 @@ sObjC0WaterTexAnimMaterials kind:data(any) addr:0x02111778
 sCastleB1Area2TexAnimMaterials kind:data(any) addr:0x02111794
 sCastleB1Area2TexAnimTranslations kind:data(any) addr:0x021117b0
 sObjC0WaterTexAnimTranslations kind:data(any) addr:0x0211191c
-__sinit_d_a_obj_c0_switch.cpp kind:function(arm,size=0x6c) addr:0x02111a88
-__sinit_d_a_obj_c0_water.cpp kind:function(arm,size=0x6c) addr:0x02111af4
-.p__sinit_d_a_obj_c0_switch.cpp kind:data(word) addr:0x02111b60
-.p__sinit_d_a_obj_c0_water.cpp kind:data(word) addr:0x02111b64
+__sinit_basement_switch_pillar.cpp kind:function(arm,size=0x6c) addr:0x02111a88
+__sinit_basement_water.cpp kind:function(arm,size=0x6c) addr:0x02111af4
+.p__sinit_basement_switch_pillar.cpp kind:data(word) addr:0x02111b60
+.p__sinit_basement_water.cpp kind:data(word) addr:0x02111b64
 sCastleB1StarCamera kind:data(any) addr:0x02111b80
 sCastleB1Area1ObjSubTables kind:data(any) addr:0x02111b84
 sCastleB1Area2ObjSubTables kind:data(any) addr:0x02111b8c
