@@ -5,6 +5,10 @@
  * through Puff_Spawn. Draw, Update and Clear act on one record; the pool
  * functions call them on each puff. */
 #include "units.h"
+#define PUFF_COUNT 3
+#define PUFF_MIN_X FX32_CONST(32) /* a puff is kept within x [32, 224] px, 20.12 */
+#define PUFF_MAX_X FX32_CONST(224)
+#define PUFF_FRAMES 90
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/Approach.h"
@@ -68,26 +72,26 @@ OamAttr **sPuffSprites[5] = {
 
 int sPuffNextIndex;
 OamAttr **sPuffXTable;
-Puff sPuffs[3];
+Puff sPuffs[PUFF_COUNT];
 
 void Puff_Spawn(int x, int y) {
     int i;
     int v;
 
-    if (sPuffNextIndex >= 3) {
+    if (sPuffNextIndex >= PUFF_COUNT) {
         return;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PUFF_COUNT; i++) {
         if (sPuffs[i].mActive != 0) {
             continue;
         }
         sPuffs[i].mIndex = sPuffNextIndex;
         sPuffs[i].x = x << 12;
         v = sPuffs[i].x;
-        if (v < 0x20000) {
-            v = 0x20000;
-        } else if (v > 0xE0000) {
-            v = 0xE0000;
+        if (v < PUFF_MIN_X) {
+            v = PUFF_MIN_X;
+        } else if (v > PUFF_MAX_X) {
+            v = PUFF_MAX_X;
         }
         sPuffs[i].x = v;
         sPuffs[i].y = y << 12;
@@ -96,8 +100,8 @@ void Puff_Spawn(int x, int y) {
         sPuffs[i].mActive = 1;
         sPuffs[i].mAngle = 0;
         sPuffs[i].mScale = FX32_CONST(1.0);
-        sPuffs[i].mSpread = 0x30000;
-        sPuffs[i].mTimer = 90;
+        sPuffs[i].mSpread = FX32_CONST(48);
+        sPuffs[i].mTimer = PUFF_FRAMES;
         sPuffNextIndex++;
         return;
     }
@@ -113,9 +117,9 @@ void Puff::Update() {
     mAngle += DEG(2.8125);
     mSpread = FX_MUL(mSpread, mScale);
     mVelY -= FX32_CONST(0.015625);
-    ApproachLinear(mScale, 0x800, 0x10);
+    ApproachLinear(mScale, FX32_CONST(0.5), FX32_CONST(0.00390625));
     if (ApproachLinear2(mTimer, 0, 1) != 0) {
-        if (mIndex != 2)
+        if (mIndex != PUFF_COUNT - 1)
             mActive = 0;
     } else {
         x += mVelX;
@@ -144,7 +148,7 @@ void Puff::Draw() {
 
 void Puff_ClearAll(int nextIndex, OamAttr **xTable) {
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PUFF_COUNT; i++) {
         sPuffs[i].Clear();
     }
     sPuffNextIndex = nextIndex;
@@ -153,14 +157,14 @@ void Puff_ClearAll(int nextIndex, OamAttr **xTable) {
 
 void Puff_UpdateAll(void) {
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PUFF_COUNT; i++) {
         sPuffs[i].Update();
     }
 }
 
 void Puff_DrawAll(void) {
     int i;
-    for (i = 2; i >= 0; i--) {
+    for (i = PUFF_COUNT - 1; i >= 0; i--) {
         sPuffs[i].Draw();
     }
 }
