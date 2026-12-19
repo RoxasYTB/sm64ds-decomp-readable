@@ -138,11 +138,6 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define CAMERA_TOUCH_ARROWS 1 /* a touch-screen camera button (L or R) */
 #define CAMERA_TOUCH_ZOOM   2 /* the zoom button */
 
-/* ControllerInput::mode, the save file's controllerMode. */
-#define CONTROLLER_MODE_STANDARD  0
-#define CONTROLLER_MODE_TOUCH     1
-#define CONTROLLER_MODE_DUAL_HAND 2
-
 /* The menu buttons on the touch screen: full-width rows MENU_BUTTON_PITCH
  * pixels apart, each from its page's top row; BG_TILE_OFFSET is the first tile
  * of the 32-tile screen-map row under pixel row y. */

@@ -15,6 +15,12 @@
  * clears it; SetControllerMode and InitControllerMode write its mode byte.
  * The layout is CheckInput's; d_s_stage_methods.cpp still
  * carries it as its local PadData and CamInput. */
+/* ControllerInput::mode, the save file's controllerMode (the pause and VS
+ * control pages, InitControllerMode). */
+#define CONTROLLER_MODE_STANDARD  0
+#define CONTROLLER_MODE_TOUCH     1
+#define CONTROLLER_MODE_DUAL_HAND 2
+
 typedef struct PadData {
     u16 held;    /* 0x00 */
     u16 pressed; /* 0x02 */

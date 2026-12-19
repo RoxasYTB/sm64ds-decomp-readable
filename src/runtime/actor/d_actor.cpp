@@ -1160,9 +1160,9 @@ namespace Sound {
 
 int PlaySecretSound(dActor_c *actor, u16 *counter) {
     if (*counter < 75) {
-        Sound::PlaySub(0x20, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(0x20, 0x7f, 0, kPoolDist, 0)) {
+    } else if (Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, kPoolDist, 0)) {
         return 1;
     }
     return 0;
@@ -1173,9 +1173,9 @@ namespace Sound {
 
 int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
     if (*counter < 25) {
-        Sound::PlaySub(0x29, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_HAPPY, 0x14, 0x7f, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(0x29, 0x7f, 0, kPoolDist, 0)) {
+    } else if (Sound::PlaySub(NCS_BGM_HAPPY, 0x7f, 0, kPoolDist, 0)) {
         return 1;
     }
     return 0;
@@ -1184,9 +1184,9 @@ int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
 
 int PlayStarSound(dActor_c *actor, u16 *counter) {
     if (*counter < 105) {
-        Sound::PlaySub(0x21, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_STAR, 0x14, 0x7f, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(0x21, 0x7f, 0, kPoolDist, 0)) {
+    } else if (Sound::PlaySub(NCS_BGM_STAR, 0x7f, 0, kPoolDist, 0)) {
         return 1;
     }
     return 0;
