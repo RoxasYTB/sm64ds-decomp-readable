@@ -455,4 +455,7 @@ typedef char dActor_c_size_must_be_0xd4[sizeof(struct dActor_c) == 0xd4 ? 1 : -1
 #define YOSHI_EAT_HOLD     6   /* an enemy, held in the mouth: St_Swallow makes it an egg */
 #define YOSHI_EAT_CARRY    7   /* an animal carried in the mouth: daMip_c, daMky_c, daPgBby_c */
 
+/* A star id (usually param1 & 0xff of a star-giving actor) that names no star. */
+#define STAR_ID_NONE 0xff
+
 #endif

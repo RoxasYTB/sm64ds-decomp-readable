@@ -192,7 +192,7 @@ void daKinopio_c::St_Talk_Main()
 
     if (mTalkFinished == 0) {
         mTalkFinished = 1;
-        if (mStarID != 0xff && IsStarCollectedInCurLevel(mStarID) == 0) {
+        if (mStarID != STAR_ID_NONE && IsStarCollectedInCurLevel(mStarID) == 0) {
             if (NumStars() >= sStarRequirements[mStarReqIndex]) {
                 starPos.x = mPos.x;
                 starPos.y = mPos.y;
@@ -497,7 +497,7 @@ int daKinopio_c::InitResources()
             }
         }
     }
-    if (mStarID != 0xff) {
+    if (mStarID != STAR_ID_NONE) {
         u16 message = mMessageID;
         switch (message) {
         case 0xaf5: mStarReqIndex = 0; break;

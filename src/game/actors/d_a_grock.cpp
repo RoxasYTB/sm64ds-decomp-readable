@@ -80,7 +80,7 @@ s32 daGrock_c::OnAimedAtWithEgg() {
 /* Retire the marker and spawn the star. Still rocks pass spawn mode 2;
  * rolling rocks pass 4. No star (index 0xff) does nothing. */
 void daGrock_c::SpawnStar() {
-    if (mStarID == 0xff)
+    if (mStarID == STAR_ID_NONE)
         return;
     if (mType == kGrockStill) {
         UntrackAndSpawnStar(mTrackStarID, mStarID, mPos, 2);
@@ -317,7 +317,7 @@ int daGrock_c::Behavior() {
 int daGrock_c::InitResources() {
 
     mType = (u8)(param1 & 0xf);
-    mStarID = 0xff;
+    mStarID = STAR_ID_NONE;
     mTrackStarID = -1;
     mSpawnCount = 0;
 
@@ -359,7 +359,7 @@ int daGrock_c::InitResources() {
         mStarID = (u8)((param1 >> 8) & 0xf);
     }
 
-    if (mType != kGrockStarSpawner && mStarID != 0xff)
+    if (mType != kGrockStarSpawner && mStarID != STAR_ID_NONE)
         mTrackStarID = TrackStar(mStarID, 2);
     mDustParticleID = 0;
     mDeathState = ENEMY_DEATH_NONE;

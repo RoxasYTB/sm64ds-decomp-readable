@@ -1373,7 +1373,7 @@ int daKing_Donketu_c::UpdateChase() {
         if (mPhase == CHASE_PHASE_BRAKE_AFTER_HIT) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
-                if (p->GetHurtState() == 4 || p->GetHurtState() == 5 || IsNoControl(p) == 1)
+                if (p->GetHurtState() == HURT_KIND_AIR || p->GetHurtState() == HURT_KIND_AIR_FROM_BEHIND || IsNoControl(p) == 1)
                     mTargetAngle = Vec3_HorzAngle(&mPos, &mSpawnPos);
                 else
                     mTargetAngle = HorzAngleToCPlayer();

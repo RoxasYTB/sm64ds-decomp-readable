@@ -363,7 +363,7 @@ int daObjHatenaBlock_c::InitResources()
         mContentType = 0;
     if (mContentType == CONTENT_STAR) {
         mStarId = (unsigned char)(param1 >> 8);
-        if (mStarId == 0xff)
+        if (mStarId == STAR_ID_NONE)
             mStarId = 0;
         mStarTracked = TrackStar(mStarId, 2);
     }

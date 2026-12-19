@@ -63,7 +63,7 @@ int daObjTbox_c::InitResources() {
     UpdateModelTransform();
     mOrder = param1;
     mStarID = param1 >> 8;
-    if (mStarID != 0xff) {
+    if (mStarID != STAR_ID_NONE) {
         mTrackedStarID = TrackStar(mStarID, 2);
     }
     return 1;
@@ -232,7 +232,7 @@ void daObjTbox_c::State2() {
     if (DecIfAbove0_Short(&mStateTimer) != 0)
         return;
 
-    if (mStarID != 0xff) {
+    if (mStarID != STAR_ID_NONE) {
         Vector3 spawnPos;
         spawnPos.x = mPos.x;
         spawnPos.y = mPos.y;

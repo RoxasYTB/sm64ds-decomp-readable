@@ -148,7 +148,7 @@ int daObjSwitch_c::InitResources()
         mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         mSwitchType = 2;
         mStarID = param1;
-        if (mStarID == 0xff)
+        if (mStarID == STAR_ID_NONE)
             mStarID = 0;
         mTimeLimit = (param1 >> 8) & 0xff;
         LoadSilverStarAndNumber();

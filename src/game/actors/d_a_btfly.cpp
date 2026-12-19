@@ -54,6 +54,31 @@ enum daBtfly_c_AssetId {
 #define ACTOR_ONEUPKINOKO 276
 #define ACTOR_BUTTERFLY 336
 
+/* daBtfly_c::mState, the index into sBtflyStates. */
+#define BTFLY_STATE_SPAWN_SWARM 0
+#define BTFLY_STATE_WAIT 1
+#define BTFLY_STATE_FOLLOW_PLAYER 2
+#define BTFLY_STATE_RETURN_HOME 3
+#define BTFLY_STATE_RELEASE 4
+#define BTFLY_STATE_WANDER 5
+#define BTFLY_STATE_TRANSFORM 6
+#define BTFLY_STATE_BOMB_CHASE 7
+
+/* daBtfly_c::mKind. A BOMB turns into an iron ball that chases the player,
+ * a ONE_UP into a 1-Up; a PLAIN one stays a butterfly. */
+#define BTFLY_KIND_SWARM 0
+#define BTFLY_KIND_ONE_UP 1
+#define BTFLY_KIND_BOMB 2
+#define BTFLY_KIND_PLAIN 3
+
+/* param1: how many butterflies the swarm holds (low nibble), the group of a
+ * released butterfly (bits 4-5), and its kind once picked (bits 6-7). */
+#define BTFLY_PARAM_COUNT_MASK 0xf
+#define BTFLY_PARAM_GROUP_MASK 0x30
+#define BTFLY_GROUP_PLAIN 0x10
+#define BTFLY_GROUP_BOMB 0x20
+#define BTFLY_PARAM_KIND_MASK 0xc0
+
 /* Lays .text down in source order (see the note at the top). */
 #pragma defer_codegen off
 
@@ -151,7 +176,7 @@ void daBtfly_c::State7()
 void daBtfly_c::State6()
 {
     if (mStateTimer == 20) {
-        if (mKind != 1) {
+        if (mKind != BTFLY_KIND_ONE_UP) {
             mScale = 0;
             mUseAnimModel = 0;
             return;
@@ -168,7 +193,7 @@ void daBtfly_c::State6()
     SetRanges(FX32_CONST(50), FX32_CONST(50), FX32_CONST(4096), FX32_CONST(800));
     mFlutterPhase = 0;
     mStateTimer = 0;
-    mState = 7;
+    mState = BTFLY_STATE_BOMB_CHASE;
 }
 
 void daBtfly_c::State5()
@@ -183,7 +208,7 @@ void daBtfly_c::State5()
     if (mStateTimer > 110 && DistToCPlayer() < FX32_CONST(200) && (unsigned char)(mKind + 0xff) <= 1) {
         mHorzSpeed = 0;
         mStateTimer = 0;
-        mState = 6;
+        mState = BTFLY_STATE_TRANSFORM;
         mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
     } else {
         ApproachLinear(mHorzSpeed, 0x8000, 0x800);
@@ -214,7 +239,7 @@ void daBtfly_c::State5()
 void daBtfly_c::State4()
 {
     int typ = param1 & 0xff;
-    if ((typ & 0xc0) != 0) {
+    if ((typ & BTFLY_PARAM_KIND_MASK) != 0) {
         mKind = (u8)(typ >> 6);
     } else {
         if (DistToCPlayer() >= FX32_CONST(200))
@@ -223,12 +248,12 @@ void daBtfly_c::State4()
             int sb = (unsigned int)RandomIntInternal(&gActorRng.value) % 3;
             int sel;
             int i;
-            int mask = typ & 0x30;
+            int mask = typ & BTFLY_PARAM_GROUP_MASK;
             Vector3_16 rot = mPrevAngle;
             for (i = 1; i < 3; i++) {
                 if (i == sb)
                     sel = 1;
-                else if (mask == 0x20)
+                else if (mask == BTFLY_GROUP_BOMB)
                     sel = 2;
                 else
                     sel = 3;
@@ -236,11 +261,11 @@ void daBtfly_c::State4()
                 dActor_c::Spawn(ACTOR_BUTTERFLY, mask | (sel << 6), mPos, &rot, mAreaId, -1);
             }
             if (sb == 0)
-                mKind = 1;
-            else if (mask == 0x20)
-                mKind = 2;
+                mKind = BTFLY_KIND_ONE_UP;
+            else if (mask == BTFLY_GROUP_BOMB)
+                mKind = BTFLY_KIND_BOMB;
             else
-                mKind = 3;
+                mKind = BTFLY_KIND_PLAIN;
         }
     }
 
@@ -252,7 +277,7 @@ void daBtfly_c::State4()
         (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) & 0xfff) * 0xf +
         0xf000;
     mStateTimer = 0;
-    mState = 5;
+    mState = BTFLY_STATE_WANDER;
 }
 
 void daBtfly_c::State3()
@@ -274,7 +299,7 @@ void daBtfly_c::State3()
     mPos.x = mHomePos.x;
     mPos.y = mHomePos.y;
     mPos.z = mHomePos.z;
-    mState = 1;
+    mState = BTFLY_STATE_WAIT;
 }
 
 void daBtfly_c::State2()
@@ -293,7 +318,7 @@ void daBtfly_c::State2()
         Vec3_Sub(&d, &mPos, &player->mPos);
         v = d;
         if (Vec3_HorzLen(&v) > FX32_CONST(1200))
-            mState = 3;
+            mState = BTFLY_STATE_RETURN_HOME;
 
         pp = &player->mPos.x;
         mPos.x = mPrevPos.x;
@@ -332,7 +357,7 @@ void daBtfly_c::State1()
 {
     if (IsPlayerInRange(0x3e8) == 0)
         return;
-    mState = 2;
+    mState = BTFLY_STATE_FOLLOW_PLAYER;
     daPly_c *p = ClosestPlayer();
     mPrevAngle.y = Vec3_HorzAngle(&mPos, &p->mPos);
 }
@@ -341,7 +366,7 @@ void daBtfly_c::State0()
 {
     int n;
     int i;
-    n = (param1 & 0xf) - 1;
+    n = (param1 & BTFLY_PARAM_COUNT_MASK) - 1;
     Vector3_16 rot = mPrevAngle;
     for (i = 0; i < n; i++) {
         Vector3 pos;
@@ -356,7 +381,7 @@ void daBtfly_c::State0()
         rot.y += (r << 1) >> 16;
         dActor_c::Spawn(ACTOR_BUTTERFLY, 0, pos, &rot, mAreaId, -1);
     }
-    mState = 1;
+    mState = BTFLY_STATE_WAIT;
 }
 
 int daBtfly_c::CleanupResources()
@@ -374,7 +399,7 @@ void daBtfly_c::OnPendingDestroy()
 
 int daBtfly_c::Render()
 {
-    if (mState == 4)
+    if (mState == BTFLY_STATE_RELEASE)
         return 1;
     if (mUseAnimModel != 0)
         mAnmModel.Render(0);
@@ -387,7 +412,7 @@ int daBtfly_c::Behavior()
 {
     (this->*sBtflyStates[mState])();
 
-    if (mKind != 0) {
+    if (mKind != BTFLY_KIND_SWARM) {
         int spd = mScale;
         dActor_c::mScale.x = spd;
         dActor_c::mScale.y = spd;
@@ -408,7 +433,7 @@ int daBtfly_c::Behavior()
         mStateTimer++;
     }
 
-    if (mState != 4) {
+    if (mState != BTFLY_STATE_RELEASE) {
         Vector3 t;
         Vec3_Asr(&t, &mPos, 3);
         Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
@@ -451,17 +476,17 @@ int daBtfly_c::InitResources()
     v.z = 0;
     mdCcAcPos_c.Init(this, v, FX32_CONST(50), FX32_CONST(100), DCC_ENEMY, 0);
 
-    int sub = (u8)(param1 & 0x30);
-    if (sub != 0x10 && sub != 0x20) {
-        mKind = 0;
+    int sub = (u8)(param1 & BTFLY_PARAM_GROUP_MASK);
+    if (sub != BTFLY_GROUP_PLAIN && sub != BTFLY_GROUP_BOMB) {
+        mKind = BTFLY_KIND_SWARM;
         mHorzSpeed = FX32_CONST(7.5);
         mStateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 100;
-        if ((u32)(u8)(param1 & 0xf) > 1)
-            mState = 0;
+        if ((u32)(u8)(param1 & BTFLY_PARAM_COUNT_MASK) > 1)
+            mState = BTFLY_STATE_SPAWN_SWARM;
         else
-            mState = 1;
+            mState = BTFLY_STATE_WAIT;
     } else {
-        mState = 4;
+        mState = BTFLY_STATE_RELEASE;
     }
 
     mHomePos.x = mPos.x;

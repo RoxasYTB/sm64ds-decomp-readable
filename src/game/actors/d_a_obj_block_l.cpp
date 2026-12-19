@@ -406,7 +406,7 @@ int daObjBlockL_c::InitResources() {
         int byte1;
         mStarID = param1;
         byte1 = (param1 >> 8) & 0xff;
-        if (mStarID == 0xff)
+        if (mStarID == STAR_ID_NONE)
             mStarID = 0;
         if (mStarID != 0 && byte1 == 0xff)
             mTrackStarID = TrackStar(mStarID, 2);
