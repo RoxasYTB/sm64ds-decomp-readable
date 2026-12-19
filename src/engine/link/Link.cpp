@@ -30,6 +30,29 @@
 #include "nitro/os/interrupt.h"
 #include "WmWork.h"
 
+#define WFS_ROM_ARCHIVE_NAME_LEN 3 /* the ROM archive's name, "rom" */
+#define LINK_MEASURE_CCA_MODE    3    /* WM_MeasureChannel's ccaMode */
+#define LINK_MEASURE_ED_THRESHOLD 0x11 /* its edThreshold */
+#define LINK_MEASURE_TIME        0x1e /* ms to listen on each channel */
+#define LINK_MAX_CHANNEL         14   /* the channels measured are 1 to this */
+#define LINK_MB_PARENT_SIZE      0x1fe /* MB_SetParentCommParam: the parent packet size... */
+#define LINK_MB_CHILD_SIZE       8     /* ...the child packet size... */
+#define LINK_MB_MAX_CHILDREN     3     /* ...and the children a download-play parent serves */
+#define LINK_MB_AIDS_MAX         15    /* the aids 1 to 15 MB_CommResponseRequest is tried with */
+#define LINK_WM_SYSTEM_BUF_SIZE  0x1300 /* the WM_Initialize work buffer */
+#define LINK_MB_WORK_SIZE        0xB000 /* MB_Init's work buffer */
+#define LINK_MP_SEND_BUF_SIZE    0x220
+#define LINK_MP_RECV_BUF_SIZE    0x480
+/* gDownloadPlayParentStep, the steps of Link_StepDownloadPlayParent */
+#define LINK_DLP_STEP_MEASURE_CHANNELS 0 /* allocate the MB work buffer and measure the channels */
+#define LINK_DLP_STEP_WAIT_CHANNELS    1
+#define LINK_DLP_STEP_START_PARENT     2 /* MB_Init and MB_StartParent on the chosen channel */
+#define LINK_DLP_STEP_COLLECT_PROFILES 3 /* gather the connected children's profiles */
+#define LINK_DLP_STEP_WAIT_ACCEPTED    4 /* every child must have been accepted */
+#define LINK_DLP_STEP_REQUEST_BOOT     5 /* ask the children to boot (MB_COMM_RESPONSE_REQUEST_BOOT) */
+#define LINK_DLP_STEP_SHUT_DOWN        6 /* MB_End */
+#define LINK_DLP_STEP_WAIT_RELEASE     7
+
 /* Link layout constants (WFS = the wireless file share, N16 names) */
 #define LINK_MAX_PLAYERS         4  /* consoles in one link: one input record, MAC address and profile each */
 #define LINK_MAC_SIZE            6  /* bytes of a MAC address */
@@ -509,7 +532,7 @@ void WFSi_LoadTables(void) {
         int roundedSize;
         int j;
 
-        sb = FS_FindArchive(sWfsRomArchiveName, 3);
+        sb = FS_FindArchive(sWfsRomArchiveName, WFS_ROM_ARCHIVE_NAME_LEN);
         buf = (char *)&((WFSTableBlock *)fp)->fat;
         FS_InitFile(&file);
         j = 0;
@@ -575,7 +598,7 @@ int WFSi_ReplaceRomArchive(int *r6) {
     int r3;
     struct Pair arr[WFS_NUM_ROM_REGIONS];
 
-    h = FS_FindArchive(sWfsRomArchiveName, 3);
+    h = FS_FindArchive(sWfsRomArchiveName, WFS_ROM_ARCHIVE_NAME_LEN);
     FS_UnloadArchive(h);
     FS_SetArchiveProc(h, &WFSi_RomArchiveProc, -1);
     r5 = *r6;
@@ -607,7 +630,7 @@ void WFSi_NotifyBusy(void) {
 void WFSi_TaskThread(void) {
     int i;
     WFSiFileList *node;
-    FSArchive *arc = FS_FindArchive(sWfsRomArchiveName, 3);
+    FSArchive *arc = FS_FindArchive(sWfsRomArchiveName, WFS_ROM_ARCHIVE_NAME_LEN);
     WFSWork *work = &gWfsWork;
     char *base = gWfsWorkContext;
 
@@ -1627,7 +1650,7 @@ void Link_AllocateBuffers(unsigned short arg) {
     gWirelessStatus = WIRELESS_IDLE;
     gWirelessAid = 0;
     gWirelessEntryOpen = 1;
-    gWmSystemBuffer = Memory::Allocate(0x1300, 0x20);
+    gWmSystemBuffer = Memory::Allocate(LINK_WM_SYSTEM_BUF_SIZE, LINK_ALLOC_ALIGN);
     gWirelessParentParam = (WMParentParam *)Memory::Allocate(sizeof(WMParentParam), LINK_ALLOC_ALIGN);
     gLinkUnusedBuffer = Memory::Allocate(0x20, LINK_ALLOC_ALIGN);
     gParentBssDesc = (WMBssDesc *)Memory::Allocate(sizeof(WMBssDesc), LINK_ALLOC_ALIGN);
@@ -1638,10 +1661,10 @@ void Link_AllocateBuffers(unsigned short arg) {
     }
     gDataSharingInfo = (WMDataSharingInfo *)Memory::Allocate(sizeof(WMDataSharingInfo), LINK_ALLOC_ALIGN);
     gDataSharingSet = (WMDataSet *)Memory::Allocate(sizeof(WMDataSet), LINK_ALLOC_ALIGN);
-    gMpSendBufferSize = 0x220;
-    gMpSendBuffer = Memory::Allocate(0x220, LINK_ALLOC_ALIGN);
-    gMpRecvBufferSize = 0x480;
-    gMpRecvBuffer = Memory::Allocate(0x480, LINK_ALLOC_ALIGN);
+    gMpSendBufferSize = LINK_MP_SEND_BUF_SIZE;
+    gMpSendBuffer = Memory::Allocate(LINK_MP_SEND_BUF_SIZE, LINK_ALLOC_ALIGN);
+    gMpRecvBufferSize = LINK_MP_RECV_BUF_SIZE;
+    gMpRecvBuffer = Memory::Allocate(LINK_MP_RECV_BUF_SIZE, LINK_ALLOC_ALIGN);
     gLinkParentParamTemplate.channel = gLinkChannel;
     WM_Init(gWmSystemBuffer, 1);
 }
@@ -2339,10 +2362,10 @@ int ChannelMeasure_MeasureNext(u16 channel) {
     u16 mask = WM_GetAllowedChannel();
     while (((1 << (n - 1)) & mask) == 0) {
         n++;
-        if (n > 0xe)
+        if (n > LINK_MAX_CHANNEL)
             return 1;
     }
-    if (WM_MeasureChannel(ChannelMeasure_WmCallback, 3, 0x11, n, 0x1e) != WM_ERRCODE_OPERATING)
+    if (WM_MeasureChannel(ChannelMeasure_WmCallback, LINK_MEASURE_CCA_MODE, LINK_MEASURE_ED_THRESHOLD, n, LINK_MEASURE_TIME) != WM_ERRCODE_OPERATING)
         return 2;
     return 0;
 }
@@ -2516,7 +2539,7 @@ void Link_StepWireless(void) {
                 MI_CpuCopy8(&chunk, &gLinkSendPacket[0x2], 1);
                 MI_CpuCopy8(&gPlayerProfiles[chunk], &gLinkSendPacket[LINK_PKT_PROFILE], LINK_PROFILE_SIZE);
             } else {
-                gLocalInputRecord.flags &= 0xFFFE;
+                gLocalInputRecord.flags &= (u16)~INPUT_RECORD_WAITING;
             }
         }
         if (gProfileExchangeCountdown == 0) {
@@ -2590,7 +2613,7 @@ void Link_StepWireless(void) {
                             default:
                                 break;
                             case 0:
-                                gLocalInputRecord.flags &= 0xFFFE;
+                                gLocalInputRecord.flags &= (u16)~INPUT_RECORD_WAITING;
                                 MI_CpuClear8(&gPlayerProfiles[0], LINK_PROFILE_SIZE);
                                 MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[0], LINK_PROFILE_SIZE);
                                 break;
@@ -2694,7 +2717,7 @@ void Link_StepWireless(void) {
                                         gWirelessEntryOpen = 1;
                                         while (Wireless_SetEntry() != 1) {
                                         }
-                                        gLocalInputRecord.flags &= 0xDFFF;
+                                        gLocalInputRecord.flags &= (u16)~INPUT_RECORD_LOAD_SIGNAL;
                                     }
                                 }
                             }
@@ -2757,7 +2780,7 @@ void Link_StepWireless(void) {
             gLocalInputRecord.settings[LINK_BYTE_SYNC_POSITION] = 0;
             gLocalInputRecord.settings[LINK_BYTE_SYNC_WINGS] = 0;
             gLinkHandshakePassed = 0;
-            gLocalInputRecord.flags &= 0xEFFF;
+            gLocalInputRecord.flags &= (u16)~INPUT_RECORD_HANDSHAKE;
             gLinkResyncCountdown--;
         }
         if (gLinkResyncCountdown != 0) {
@@ -2776,7 +2799,7 @@ void Link_StepWireless(void) {
         if (allEnd == 0) {
             return;
         }
-        gLocalInputRecord.flags &= 0xEFFF;
+        gLocalInputRecord.flags &= (u16)~INPUT_RECORD_HANDSHAKE;
         gLinkHandshakePassed = 1;
         return;
     }
@@ -2845,20 +2868,20 @@ void Link_OnChannelMeasured(ChannelMeasureReply *reply) {
    four records of gPlayerInputRecords, and the channel goes into bits 8-11 of
    gLinkStatusFlags. */
 void Link_StepDownloadPlayParent(void) {
-    if (gDownloadPlayStopRequest != 0 && gDownloadPlayParentStep == 3) {
-        gDownloadPlayParentStep = 6;
+    if (gDownloadPlayStopRequest != 0 && gDownloadPlayParentStep == LINK_DLP_STEP_COLLECT_PROFILES) {
+        gDownloadPlayParentStep = LINK_DLP_STEP_SHUT_DOWN;
     }
-    if (gDownloadPlayParentStep > 3 && gDownloadPlayParentStep < 6 &&
+    if (gDownloadPlayParentStep > LINK_DLP_STEP_COLLECT_PROFILES && gDownloadPlayParentStep < LINK_DLP_STEP_SHUT_DOWN &&
         (gLinkPostedPlayerCount != (u8)(MB_CommGetChildrenNumber() + 1) ||
          (u32)MB_CommGetChildrenNumber() < 1)) {
         gDownloadPlayStopRequest = 1;
-        gDownloadPlayParentStep = 6;
+        gDownloadPlayParentStep = LINK_DLP_STEP_SHUT_DOWN;
         gLinkStatusFlags |= LINK_STATUS_PLAYERS_CHANGED;
     }
 
     switch (gDownloadPlayParentStep) {
-    case 0: {
-        void *ptr = Memory::Allocate(0xB000, LINK_ALLOC_ALIGN);
+    case LINK_DLP_STEP_MEASURE_CHANNELS: {
+        void *ptr = Memory::Allocate(LINK_MB_WORK_SIZE, LINK_ALLOC_ALIGN);
         gMbWorkBuffer = ptr;
         gChannelMeasureDone = 0;
         ChannelMeasure_Start(ptr, Link_OnChannelMeasured);
@@ -2867,19 +2890,19 @@ void Link_StepDownloadPlayParent(void) {
         break;
     }
 
-    case 1:
+    case LINK_DLP_STEP_WAIT_CHANNELS:
         if (gChannelMeasureDone != 0) {
             gDownloadPlayParentStep += 1;
         }
         break;
 
-    case 2: {
+    case LINK_DLP_STEP_START_PARENT: {
         void *p;
         int size;
         gParentTgid = (u16)OS_GetTickLo();
         MB_Init(gMbWorkBuffer, gDownloadPlayProfiles, gLinkParentParamTemplate.ggid[0], gLinkParentParamTemplate.ggid[1],
                 gParentTgid, 1);
-        MB_SetParentCommParam(0x1fe, 8, 3);
+        MB_SetParentCommParam(LINK_MB_PARENT_SIZE, LINK_MB_CHILD_SIZE, LINK_MB_MAX_CHILDREN);
         MB_CommSetParentStateCallback(Link_OnParentStateChanged);
         MB_StartParent(gLinkChannel);
         size = MB_GetSegmentLength(0);
@@ -2893,7 +2916,7 @@ void Link_StepDownloadPlayParent(void) {
         break;
     }
 
-    case 3: {
+    case LINK_DLP_STEP_COLLECT_PROFILES: {
         int cnt2;
         int i2;
         u8 *p9;
@@ -2962,7 +2985,7 @@ void Link_StepDownloadPlayParent(void) {
                         cnt = (u8)(cnt + 1);
                     }
                     j = (u8)(j + 1);
-                } while ((u32)j <= 15);
+                } while ((u32)j <= LINK_MB_AIDS_MAX);
                 result = cnt != 0;
             }
             gDownloadPlayParentStep += 1;
@@ -2970,7 +2993,7 @@ void Link_StepDownloadPlayParent(void) {
         break;
     }
 
-    case 4: {
+    case LINK_DLP_STEP_WAIT_ACCEPTED: {
         int ok = 1;
         u8 *p = gDownloadPlayChildAcceptedFromAid1;
         int k = 1;
@@ -2989,7 +3012,7 @@ void Link_StepDownloadPlayParent(void) {
         break;
     }
 
-    case 5:
+    case LINK_DLP_STEP_REQUEST_BOOT:
         if ((u32)gLinkPostedPlayerCount > 1U) {
             int result;
             do {
@@ -3002,21 +3025,21 @@ void Link_StepDownloadPlayParent(void) {
                         cnt = (u8)(cnt + 1);
                     }
                     m = (u8)(m + 1);
-                } while ((u32)m <= 15);
+                } while ((u32)m <= LINK_MB_AIDS_MAX);
                 result = cnt != 0;
             } while (result == 0);
         }
         gDownloadPlayParentStep += 1;
         break;
 
-    case 6:
+    case LINK_DLP_STEP_SHUT_DOWN:
         gDownloadPlayWaitReleased = 0;
         gLinkStatusFlags &= 0x6FFF;
         MB_End();
         gDownloadPlayParentStep += 1;
         break;
 
-    case 7:
+    case LINK_DLP_STEP_WAIT_RELEASE:
         if (gDownloadPlayWaitReleased != 0) {
             gDownloadPlayParentStep += 1;
         }
@@ -3085,7 +3108,7 @@ void Link_StepDownloadPlayParent(void) {
 void Link_StepLocal(void) {
     int i;
 
-    gLocalInputRecord.flags &= 0x7fff;
+    gLocalInputRecord.flags &= (u16)~INPUT_RECORD_PRESENT;
     gPlayerInputRecords[0].flags = gPlayerInputRecords[1].flags = gPlayerInputRecords[2].flags =
         gPlayerInputRecords[3].flags = gLocalInputRecord.flags;
     gPlayerInputRecords[0].keys = gPlayerInputRecords[1].keys = gPlayerInputRecords[2].keys = gPlayerInputRecords[3].keys =
@@ -3410,7 +3433,7 @@ int Link_IsPlayerPresent(int i) {
 /* Drop the load request, flag 0x4000 of this console's input record
    (Link_RaiseLoadRequest), once the course resources are in (dScEntry_c, dScMB_c). */
 void Link_DropLoadRequest(void) {
-    gLocalInputRecord.flags &= 0xbfff;
+    gLocalInputRecord.flags &= (u16)~INPUT_RECORD_LOAD_REQUEST;
 }
 
 /* Raise flag 0x4000 of this console's input record, the load request:
