@@ -260,7 +260,7 @@ token	fragmentMaxNum	fragment_max_num
 token	fragmentNo	fragment_no
 token	frameLifeTime	frame_life_time
 token	frameSize	frame_size
-token	funcPtr	func_ptr
+token	funcPtr	handler
 token	gameInfoListTop	game_info_list_top
 token	globalVariable	global_variable
 token	greenDiff	green_diff
