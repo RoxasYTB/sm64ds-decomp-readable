@@ -1233,6 +1233,38 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
 #define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
 #define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+#define JUMBO_STAR_FLY_WORK_START 0              /* JumboStarCutsceneFlying mStateWork: set the fly anim, init the spline */
+#define JUMBO_STAR_FLY_WORK_FOLLOW 1             /* mStateWork: follow the spline */
+#define JUMBO_STAR_FLY_WORK_DONE 2               /* mStateWork: spline finished, nothing left to do */
+#define STUCK_WORK_STRUGGLE 0                    /* St_StuckInGround mStateWork: start anim running */
+#define STUCK_WORK_WAIT 1                        /* waiting for the wait anim to end or a jump press */
+#define STUCK_WORK_POP_OUT 2                     /* exit anim: dust and sound at the pop-out frame, then St_Walk */
+#define PLAYER_TALK_STATE_TURNING 0              /* GetTalkState: still turning toward the target */
+#define PLAYER_TALK_STATE_READING 1              /* GetTalkState: the message is open (any other step) */
+#define PLAYER_TALK_STATE_HELD_BY_ACTOR 2        /* GetTalkState: the actor keeps the player held after the message */
+#define PLAYER_TALK_STATE_ENDING 3               /* GetTalkState: the delayed end or release step */
+#define BOWSER_QUAKE_WAIT_FRAMES 48              /* St_BowserEarthquake_Init: mStateTimer of the standing wait */
+#define HIT_DEATH_PLANE_NONE 0                   /* HitDeathPlane returnState (LEVEL_RETURN_NONE, dScStage_c.h): a safe pit, no life lost */
+#define HIT_DEATH_PLANE_DEATH 2                  /* HitDeathPlane returnState (LEVEL_RETURN_DEATH): the player died */
+#define DEATH_SHOCK_FRAMES 100                   /* PLAYER_DEATH_ELECTROCUTED: mStateTimer */
+#define DEATH_EATEN_FRAMES 60                    /* PLAYER_DEATH_EATEN: mStateTimer */
+#define DEATH_EATEN_INVISIBLE_FRAMES 30          /* PLAYER_DEATH_EATEN: invisible once the timer is below this */
+#define DEATH_VS_RESPAWN_WAIT_FRAMES 30          /* PLAYER_DEATH_FELL_OUT in VS: mStateWaitTimer before the respawn */
+#define LINE_CLSN_ACTOR_FLAG_KIND_1 0x1000000    /* an actor with this mFlags bit makes CastVerticalLine return 1 */
+#define LINE_CLSN_ACTOR_FLAG_KIND_2 0x2000000    /* an actor with this mFlags bit makes CastVerticalLine return 2 */
+#define SQUISH_WORK_ABOVE 1                      /* St_Squish mStateWork: squished by the actor found above (the first line cast) */
+#define SQUISH_WORK_BELOW 2                      /* St_Squish mStateWork: squished against the actor found below (the second line cast) */
+#define SQUISH_RELEASE_WAIT_FRAMES 10            /* St_Squish: mStateTimer once nothing presses from above any more */
+#define SQUISH_CRUSHED_FRAMES 30                 /* St_Squish: mStateTimer of the crushed step */
+#define PLY_BLEND_ALL_PLANES (GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD)
+#define LEVEL_ENTRY_EVENT_MESSAGE 0x177          /* the one-time message of TryStartLevelEntryEvent (Kuppa message music follows) */
+#define SLIDE_BUTT 1                        /* BeginSliding argument: bit 0 set starts the butt slide, clear the stomach slide */
+#define SLIDE_STOMACH 2                     /* BeginSliding argument: the stomach slide */
+#define SLIDE_BY_FACING 3                   /* BeginSliding argument: butt slide when facing within 90 degrees of the floor angle, stomach slide otherwise */
+#define YOSHI_TRAIL_FLAG_AIRBORNE 0x80      /* mTrailFlags byte: Yoshi is airborne */
+#define YOSHI_TRAIL_FLAG_MOVING 0x40        /* mTrailFlags byte: horizontal speed is not zero */
+#define SUBMUSIC_A_MUSIC_VOLUME 0x2d        /* UpdateGroundSubSound: music volume on ground type A */
+#define SUBMUSIC_A_SUB_VOLUME 0x28          /* UpdateGroundSubSound: sub channel volume on ground type A */
 
 
 extern "C" int GiveHealth(int, int);
@@ -2721,7 +2753,7 @@ int daPly_c::CountMashInputs() {
   if (f & PLAYER_INPUT_DASH) count++;
   if (gPadData[idx].pressed & PAD_PLUS_KEY_MASK)
       count++;
-  if (AngleDiff(mPrevDesiredAngleY, mDesiredAngleY) >= DEG(90)) count += 8;
+  if (AngleDiff(mPrevDesiredAngleY, mDesiredAngleY) >= DEG(90)) count += 8; // a turn of 90 degrees or more counts as 8 inputs
   return count;
 }
 
@@ -2797,7 +2829,7 @@ int daPly_c::GetHeadModelID(int v, int arg2) {
     } else {
         if (cond) r1 = PLY_HEAD_MODEL_ALT_OFFSET;
     }
-    return (r1 + v) & 0xff;
+    return (r1 + v) & 0xff; // head model ids are stored in a byte
 }
 
 int daPly_c::FinishedAnim() {
@@ -2877,8 +2909,8 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
         startFrame);
 
     character = param1;
-    if (texIdx >= 0x60)
-        texIdx = 0x60;
+    if (texIdx >= 0x60) // texture sequence index is clamped to 0x60 (24 animations of 4 characters)
+        texIdx = 0x60; // the clamp value
     texIdx += character & PLAYER_CHAR_INDEX_MASK;
     texFlags = PLAYER_ANIM_FLAG_LOOP;
     if ((texIdx >> 2) == 1)
@@ -2910,19 +2942,19 @@ void daPly_c::UpdateYoshiTrail() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    v.x = s * 0x78 + v.x;
-    v.z = cs * 0x78 + v.z;
+    v.x = s * 0x78 + v.x; // the trail anchor sits 120 units behind Yoshi
+    v.z = cs * 0x78 + v.z; // the trail anchor sits 120 units behind Yoshi
     r6 = vel >> 5;
     if (r6 > FX32_CONST(1)) r6 = FX32_CONST(1);
     if (r6 < 0) r6 = 0;
     {
         unsigned char f6de = mIsAirborne;
         int ip = (r6 + FX32_CONST(1)) >> 8;
-        flags = ip & 0xff;
+        flags = ip & 0xff; // the low byte of the trail flags holds the speed scale
         if (f6de != 0)
-            flags = (flags | 0x80) & 0xff;
+            flags = (flags | YOSHI_TRAIL_FLAG_AIRBORNE) & 0xff; // mTrailFlags is a byte
         if (vel != 0)
-            flags = (flags | 0x40) & 0xff;
+            flags = (flags | YOSHI_TRAIL_FLAG_MOVING) & 0xff; // mTrailFlags is a byte
         dst[0] = v.x;
         dst[1] = v.y + FX32_CONST(12);
         dst[2] = v.z;
@@ -2951,7 +2983,7 @@ int daPly_c::ScaleGravityByCharFactor(int value) {
         return value;
     isYoshi = (character == PLAYER_CHAR_YOSHI);
     if (isYoshi != 0)
-        return value * 0x5a / 100;
+        return value * 0x5a / 100; // Yoshi gets 90 percent of the gravity
     if (character == PLAYER_CHAR_LUIGI)
         value >>= 2;
     return value;
@@ -3232,7 +3264,7 @@ int daPly_c::ApplyCurrentFlow() {
         dir.x = FX_MUL(COS(vert), SIN(horz));
         dir.z = FX_MUL(COS(vert), COS(horz));
         SpawnCurrentFlowParticle(dir);
-        mSurfaceSoundHandle = Sound::PlayLong(mSurfaceSoundHandle, 3, NCS_SE_SCL_BLOWUP_WIND, mCamSpacePos, 0);
+        mSurfaceSoundHandle = Sound::PlayLong(mSurfaceSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BLOWUP_WIND, mCamSpacePos, 0);
         if (mIsMetal != 0 || mIsNoControl != 0 || IsFlying() != 0)
             return 0;
         if (mIsAirborne == 0) {
@@ -3241,7 +3273,7 @@ int daPly_c::ApplyCurrentFlow() {
                 this->IsState(St_Crawl) || this->IsState(St_Crouch) ||
                 this->IsState(St_HoldLight) || this->IsState(St_CameraZoom)) {
                 if (mHorzSpeed <= 0) {
-                    k = 0x8000;
+                    k = FX32_CONST(8);
                 } else {
                     scale = sCurrentFlowScales[idx];
                     k = FX_MUL(scale, mHorzSpeed);
@@ -3364,7 +3396,7 @@ int daPly_c::ApplyFloorPathPush(int p1) {
             path.GetNode(nodes[i], i);
         }
 
-        idx = path.GetUnk004() & 0xff;
+        idx = path.GetUnk004() & 0xff; // the path property selects the flow speed, a byte
         if (idx >= CURRENT_FLOW_NUM_SPEEDS)
             idx = 1;
 
@@ -3410,7 +3442,7 @@ void daPly_c::BeginSliding(u32 arg) {
     if (this->IsState(St_StomachSlide)) return;
 
     buttSlide = 0;
-    if (arg == 3) {
+    if (arg == SLIDE_BY_FACING) {
         if (AngleDiff(this->mFloorAngle, this->mAngle.y) < DEG(90))
             buttSlide = 1;
     } else {
@@ -3622,8 +3654,8 @@ int daPly_c::UpdateSliding(int arg) {
             rayStart.x = t.x;
             rayStart.y = t.y;
             rayStart.z = t.z;
-            tx = FX_SinCosTable_[j] * 0x46 + this->mPos.x;
-            tz = FX_SinCosTable_[j + 1] * 0x46 + this->mPos.z;
+            tx = FX_SinCosTable_[j] * 0x46 + this->mPos.x; // 70 units ahead
+            tz = FX_SinCosTable_[j + 1] * 0x46 + this->mPos.z; // 70 units ahead
             ty = this->mPos.y + FX32_CONST(50);
             rayEnd.x = tx;
             rayEnd.y = ty;
@@ -3653,7 +3685,7 @@ int daPly_c::UpdateSliding(int arg) {
         s16 cur = this->mPrevAngle.y;
         if (AngleDiff(cur, this->mAngle.y) >= DEG(90))
             cur = (s16)(this->mPrevAngle.y + DEG(180));
-        ApproachAngle(&this->mAngle.y, cur, 8, DEG(90), 0x10);
+        ApproachAngle(&this->mAngle.y, cur, 8, DEG(90), 0x10); // turn 1/8 of the gap each frame, at most 90 degrees, at least 16 units
     }
     {
         int s = this->mHorzSpeed;
@@ -3844,19 +3876,19 @@ void daPly_c::UpdateGroundSubSound() {
         return;
     switch (mGroundSoundType) {
     case GROUND_SOUND_SUBMUSIC_A:
-        a1 = 0x2d;
-        a2 = 0x28;
-        fx = (gSubVolume >> 12 > 0x28) ? 0x8b33 : 0xd1e;
+        a1 = SUBMUSIC_A_MUSIC_VOLUME;
+        a2 = SUBMUSIC_A_SUB_VOLUME;
+        fx = (gSubVolume >> 12 > SUBMUSIC_A_SUB_VOLUME) ? FX32_CONST(8.7) : FX32_CONST(0.8198); // PlaySub fade rate: slow while the sub channel is already loud, fast otherwise
         mGroundSubSoundActive = 1;
         break;
     case GROUND_SOUND_SUBMUSIC_B:
         mGroundSubSoundActive = 1;
         a1 = 0;
         a2 = SOUND_VOLUME_MAX;
-        fx = 0x8b33;
+        fx = FX32_CONST(8.7); // PlaySub fade rate, as above
         break;
     default:
-        fx = 0x1451;
+        fx = FX32_CONST(1.2698); // PlaySub fade rate when the sub music stops
         a1 = SOUND_VOLUME_MAX;
         a2 = 0;
         break;
@@ -3884,7 +3916,7 @@ void daPly_c::UpdateToxicDamage() {
                 return;
             if (this->GetHealth() <= LOW_HEALTH_ALARM_MAX)
                 mSurfaceSoundHandle =
-                    Sound::PlayLong(mSurfaceSoundHandle, 2, NCS_SE_SYS_ALARM_LV, mCamSpacePos, 0);
+                    Sound::PlayLong(mSurfaceSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_SYS_ALARM_LV, mCamSpacePos, 0);
             if (mDamageTickTimer != 0) {
                 mDamageTickTimer--;
                 return;
@@ -3964,7 +3996,7 @@ void daPly_c::ProbeSurfaces() {
     }
 
     mStateFlags &= ~PLAYER_SF_ON_SLIPPERY_FLOOR;
-    mStateFlags &= ~0x10;
+    mStateFlags &= ~0x10; // bit 0x10 of mStateFlags is cleared every frame here; nothing in this file sets it
     UpdateToxicDamage();
 
     if (savedY != (int)PLY_NO_FLOOR_Y)
@@ -3999,8 +4031,8 @@ int daPly_c::GetSlopeAngle(int angle) {
     idx >>= 4;
     short dx = FX_SinCosTable_[idx * 2];
     short dy = FX_SinCosTable_[idx * 2 + 1];
-    int ox = dx * 5;
-    int oy = dy * 5;
+    int ox = dx * 5; // probe 5 units ahead
+    int oy = dy * 5; // probe 5 units ahead
     dBgCh_Gnd rg;
     {
         int z = mPos.z + oy;
@@ -4088,13 +4120,13 @@ int daPly_c::TryEnterOnWall(int ang) {
 
     if (this->mIsAirborne != 0) return 0;
     if (this->ShouldBeginSliding() != 0) {
-        this->BeginSliding(3);
+        this->BeginSliding(SLIDE_BY_FACING);
         return 0;
     }
     if (!this->IsState(St_Walk)) {
         if (!this->IsState(St_OnWall)) return 0;
     }
-    if (this->IsWallAhead(0x50, 0x32) == 0)
+    if (this->IsWallAhead(0x50, 0x32) == 0) // wall probe: 80 units ahead, 50 units up
         return 0;
 
     a = (int)(a + DEG(180));
@@ -4153,10 +4185,10 @@ int daPly_c::TryEnterWallSlide(int arg) {
     this->mPrevAngle.y = this->mAngle.y;
 
     if (param1 == PLAYER_CHAR_MARIO) {
-        if (this->IsWallAhead(0x3c, 0x78))
+        if (this->IsWallAhead(0x3c, 0x78)) // wall probe: 60 units ahead, 120 units up
             this->ChangeState(St_WallSlide);
     } else {
-        if (this->IsWallAhead(0x64, 0x96)) {
+        if (this->IsWallAhead(0x64, 0x96)) { // wall probe: 100 units ahead, 150 units up
             this->mHorzSpeed = -FX32_CONST(18);
             this->ChangeState(St_Fall);
         } else {
@@ -4318,7 +4350,7 @@ int daPly_c::SnapToFloor() {
 
     if (this->IsState(St_Walk) || this->IsState(St_TurnAround) || this->IsState(St_Shell) || (this->IsState(St_HoldLight) && (this->IsAnim(PLAYER_ANIM_CARRY_WAIT) | this->IsAnim(PLAYER_ANIM_N_CARRY_WAIT)) == 0) || this->IsState(St_Crouch) || this->IsState(St_Crawl) || this->IsState(St_BurnFire))
     {
-        if (mFloorClass == FLOOR_CLASS_GRIPPY_A && mFloorNormal.y < 0xfff) {
+        if (mFloorClass == FLOOR_CLASS_GRIPPY_A && mFloorNormal.y < 0xfff) { // the floor is not exactly flat (normal.y below 0xfff)
             p644 = mGroundY;
             p60 = this->mPos.y;
             d = p60 - p644;
@@ -4331,8 +4363,8 @@ int daPly_c::SnapToFloor() {
 
             if (f70f == 0) {
                 idx = (u16)(s16)(this->mPrevAngle.y + DEG(180)) >> 4;
-                zz = FX_SinCosTable_[idx * 2 + 1] * 0x50 + this->mPos.z;
-                xx = FX_SinCosTable_[idx * 2] * 0x50 + this->mPos.x;
+                zz = FX_SinCosTable_[idx * 2 + 1] * 0x50 + this->mPos.z; // 80 units behind the previous heading
+                xx = FX_SinCosTable_[idx * 2] * 0x50 + this->mPos.x; // 80 units behind the previous heading
                 pos.x = xx;
                 pos.y = p60;
                 pos.z = zz;
@@ -4723,7 +4755,7 @@ int daPly_c::AnimSplinePoll(int *out) {
             ret = 1;
             break;
         case CURVE_MIDDLE:
-            if (gJumboStarKeyframes[mSplineKeyframe + 2].speed == 0) {
+            if (gJumboStarKeyframes[mSplineKeyframe + 2].speed == 0) { // the path ends when the keyframe two ahead has speed 0
                 mSplineState = CURVE_END_1;
             }
             break;
@@ -4836,7 +4868,7 @@ void daPly_c::JumboStarCutsceneFlying() {
     splinePos.y = 0;
     splinePos.z = 0;
     switch (mStateWork) {
-    case 0:
+    case JUMBO_STAR_FLY_WORK_START:
         this->SetAnim(PLAYER_ANIM_ED_FLY, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         mRootMotionMode = ROOT_MOTION_OFF;
         AnimSplineInit();
@@ -4844,7 +4876,7 @@ void daPly_c::JumboStarCutsceneFlying() {
         p = &this->mStateWork;
         *p = *p + 1;
         /* fallthrough */
-    case 1:
+    case JUMBO_STAR_FLY_WORK_FOLLOW:
         if (AnimSplinePoll((int *)&splinePos) != 0) {
             p = &this->mStateWork;
             *p = *p + 1;
@@ -4860,14 +4892,14 @@ void daPly_c::JumboStarCutsceneFlying() {
         this->mPos.z = splinePos.z;
         if ((delta.x | delta.z) == 0) {
             this->mAngle.x = 0;
-            this->mAngle.y = 0x7fff;
+            this->mAngle.y = 0x7fff; // no horizontal motion: face one unit short of 180 degrees
             return;
         }
         this->mAngle.x = -cstd::atan2(delta.y, hlen);
-        ApproachLinear2(this->mAngle.z, DEG(45), 0x10);
+        ApproachLinear2(this->mAngle.z, DEG(45), 0x10); // roll toward 45 degrees, 16 units a frame
         this->mAngle.y = ang;
         break;
-    case 2:
+    case JUMBO_STAR_FLY_WORK_DONE:
         break;
     }
 }
@@ -5029,7 +5061,7 @@ void daPly_c::StartWalk() {
 int daPly_c::StartOpeningWait() {
     this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = OPENING_STEP_STAND_UP;
-    return 2;
+    return 2; // returns the step it set; the only caller ignores it
 }
 
 int daPly_c::St_OpeningWakeUp_Init() {
@@ -5240,7 +5272,7 @@ void daPly_c::StartEvent(unsigned int idx) {
 }
 
 /* First-entry events of a level. Nothing outside VS before the intro is done, nothing once a
- * star of this level is collected; otherwise by sublevel it shows the one-time message 0x177
+ * star of this level is collected; otherwise by sublevel it shows the one-time message LEVEL_ENTRY_EVENT_MESSAGE
  * (with the Kuppa message BGM) or runs StartEvent(7..12). Returns 1 only when the message was
  * shown. Callers: FinishLevelEnter and the level-enter fly step. */
 int daPly_c::TryStartLevelEntryEvent() {
@@ -5267,7 +5299,7 @@ int daPly_c::TryStartLevelEntryEvent() {
             /* First entry constructs it: guard, three stores, ~Vector3() registration. */
             static Vector3 sLevelIntroOff(0, FX32_CONST(150), FX32_CONST(100));
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
-            this->ShowMessage(*this, 0x177, &pos, TALK_AFTER_FADE_MUSIC, TALK_CAMERA_FLAG_3);
+            this->ShowMessage(*this, LEVEL_ENTRY_EVENT_MESSAGE, &pos, TALK_AFTER_FADE_MUSIC, TALK_CAMERA_FLAG_3);
             daDoor_c::StartKuppaMsgBgm(KUPPA_MSG_BGM_FRAMES);
             daDoor_c::UpdateKuppaMsgBgm();
             PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
@@ -5310,7 +5342,7 @@ int daPly_c::TryStartLevelEntryEvent() {
     }
 
     this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    StartEvent(r4val & 0xff);
+    StartEvent(r4val & 0xff); // event ids are bytes
     return 0;
 }
 
@@ -5358,7 +5390,7 @@ int daPly_c::TurnTowardStateTarget() {
     mHeadRot[1] = 0;
     r = ApproachLinear2(mAngleYSpeed, (short)(-Vec3_VertAngle(&mStateTarget, &vec)), DEG(2.8125));
     mHeadRot[0] = mAngleYSpeed;
-    a = ApproachAngle(&this->mAngle.y, (short)(Vec3_HorzAngle(&mStateTarget, &vec) + DEG(180)), 4,
+    a = ApproachAngle(&this->mAngle.y, (short)(Vec3_HorzAngle(&mStateTarget, &vec) + DEG(180)), 4, // turn 1/4 of the gap, at most 22.5 degrees, at least 2.8 degrees
                       DEG(22.5), DEG(2.8125));
     mHeadRotMode = HEAD_ROT_SET_SWIZZLED;
     if (r != 0 && a == 0)
@@ -5370,7 +5402,7 @@ int daPly_c::St_Talk_Main() {
     extern int gNextActorUpdateMask;
     extern dCamera_c *gCamera;
     if (mRestoreMusicVolume != 0) {
-        if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x7222) != 0)
+        if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x7222) != 0) // ramp rate back to full volume (fx32)
             mRestoreMusicVolume = 0;
     }
 
@@ -5637,9 +5669,9 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
         mStateStep = PLAYER_TALK_STEP_TURN;
         ChangeState(St_Talk);
         mTalkActor = actor;
-        return 1;
+        return PLAYER_TALK_STATE_READING;
     }
-    return 0;
+    return PLAYER_TALK_STATE_TURNING;
 }
 
 /* While in St_Talk at step 0, stores the look-at target *st in mStateTarget and sets
@@ -5670,25 +5702,25 @@ int daPly_c::GetTalkState() {
         return -1;
     unsigned char v = mStateStep;
     if (v == PLAYER_TALK_STEP_TURN)
-        return 0;
+        return PLAYER_TALK_STATE_TURNING;
     if (v == PLAYER_TALK_STEP_HELD_BY_ACTOR)
-        return 2;
+        return PLAYER_TALK_STATE_HELD_BY_ACTOR;
     if (v == PLAYER_TALK_STEP_END_DELAYED || v == PLAYER_TALK_STEP_RELEASE_DELAYED)
-        return 3;
-    return 1;
+        return PLAYER_TALK_STATE_ENDING;
+    return PLAYER_TALK_STATE_READING;
 }
 
 int daPly_c::St_StuckInGround_Main() {
     extern ControllerInput gControllerInputs[];
     switch (mStateWork) {
-    case 0:
+    case STUCK_WORK_STRUGGLE:
         if (this->FinishedAnim()) {
             this->SetAnim(sStuckInGroundWaitAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateWork++;
             return 1;
         }
         break;
-    case 1:
+    case STUCK_WORK_WAIT:
         if (this->FinishedAnim() == 0) {
             if ((gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) == 0)
                 break;
@@ -5696,7 +5728,7 @@ int daPly_c::St_StuckInGround_Main() {
         this->SetAnim(sStuckInGroundEndAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateWork++;
         break;
-    case 2: {
+    case STUCK_WORK_POP_OUT: {
         dExtAnmModel_c *anim = mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         if (anim->WillHitFrame(sStuckInGroundPopOutFrames[mStateStep])) {
             SpawnStuckInGroundParticles();
@@ -5762,7 +5794,7 @@ int daPly_c::St_BowserEarthquake_Main() {
 
         mHorzSpeed = 0;
 
-        int radius = 0x4000 + ((0x6000 - ((t << 12) / 8)) << 3);
+        int radius = FX32_CONST(4) + ((FX32_CONST(6) - ((t << 12) / 8)) << 3); // ring radius: 4.0 plus 8 times (6.0 minus a stepped fraction of the timer)
 
         mSpeed.y = 0;
 
@@ -5788,7 +5820,7 @@ int daPly_c::St_BowserEarthquake_Init() {
         this->SetAnim(PLAYER_ANIM_SDOWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
         this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-        mStateTimer = 48;
+        mStateTimer = BOWSER_QUAKE_WAIT_FRAMES;
     }
     return 1;
 }
@@ -5800,7 +5832,7 @@ int daPly_c::HitByBowserLanding(unsigned char arg) {
     if (this->IsVulnerable() == 0)
         return 0;
     this->mStateStep = arg;
-    if (this->mStateStep == 0 && this->TakeDamage(3 * PLAYER_HEALTH_UNIT, 1) != 0) {
+    if (this->mStateStep == 0 && this->TakeDamage(3 * PLAYER_HEALTH_UNIT, 1) != 0) { // the Bowser landing takes 3 wedges
         this->ChangeState(St_DeadHit);
         return 1;
     }
@@ -5848,15 +5880,15 @@ int daPly_c::St_DeadPit_Main() {
         u32 snd = Sound::PlayLong(mLoopingSoundHandle, 0, NCS_SE_PL_SANDSINK, mCamSpacePos, 0);
         int *p = &mSinkDepth;
         mLoopingSoundHandle = snd;
-        *p += 0x5000;
+        *p += FX32_CONST(5);
         if (mStateWork == 0) {
             if (mSinkDepth >= FX32_CONST(180)) {
                 mStateWork = 1;
                 KillPlayer();
             } else {
-                *p += 0x2000;
+                *p += FX32_CONST(2);
                 if (mStateArg == 0) {
-                    if (mSinkDepth >= 0x64) {
+                    if (mSinkDepth >= 0x64) { // the voice plays as soon as the depth passes 0x64 (a small raw fx32 value)
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_ARIJIGOKU, mCamSpacePos);
                         mStateArg = 1;
                     }
@@ -5873,7 +5905,7 @@ int daPly_c::St_DeadPit_Main() {
         dActor_c *q = mAttachedActor;
         s16 angle = q->mAngle.y;
         Vec3_RotateYAndTranslate(&mPos, &q->mPos, angle, &src);
-        if (mStateTimer < 30) {
+        if (mStateTimer < DEATH_EATEN_INVISIBLE_FRAMES) {
             mOpacity = 0;
         }
     }
@@ -5929,13 +5961,13 @@ int daPly_c::St_DeadPit_Init() {
             if (gGameMode == GAME_MODE_VS)
                 t = 1;
             if (t == 0) {
-                int a = 2;
-                if (mSurfaceType == SURFACE_TYPE_SAFE_PIT) a = 0;
+                int a = HIT_DEATH_PLANE_DEATH;
+                if (mSurfaceType == SURFACE_TYPE_SAFE_PIT) a = HIT_DEATH_PLANE_NONE;
                 HitDeathPlane(a);
             } else {
                 if (mPlayerNo == gLocalPlayerId)
                     CloseCircleWipe();
-                mStateWaitTimer = 30;
+                mStateWaitTimer = DEATH_VS_RESPAWN_WAIT_FRAMES;
             }
             mSkipGroundUpdate = 1;
             break;
@@ -5955,7 +5987,7 @@ int daPly_c::St_DeadPit_Init() {
             break;
         case PLAYER_DEATH_ELECTROCUTED:
             this->SetAnim(PLAYER_ANIM_E_DOWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
-            mStateTimer = 100;
+            mStateTimer = DEATH_SHOCK_FRAMES;
             mSpeed.y = 0;
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
@@ -5967,7 +5999,7 @@ int daPly_c::St_DeadPit_Init() {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
         case PLAYER_DEATH_EATEN:
-            mStateTimer = 60;
+            mStateTimer = DEATH_EATEN_FRAMES;
             mSpeed.y = t;
             mHorzSpeed = t;
             mVertAccel = t;
@@ -6070,7 +6102,7 @@ int daPly_c::St_DeadHit_Main() {
     if (mIsAirborne == 0) {
         if (mStateArg == 0) {
             if (mPrevVertSpeed < 0) {
-                mSpeed.y = -mPrevVertSpeed / 3;
+                mSpeed.y = -mPrevVertSpeed / 3; // bounce back with a third of the fall speed
                 if (mSpeed.y <= FX32_ONE)
                     mSpeed.y = 0;
             }
@@ -6144,11 +6176,11 @@ int daPly_c::CastVerticalLine(int p1, int p2, int *outptr) {
             dActor_c *found = dActor_c::FindWithID(rc.GetClsnID());
             mLineClsnActor = found;
             if (found != 0) {
-                if (IsFlagSet(found, 0x1000000)) {
+                if (IsFlagSet(found, LINE_CLSN_ACTOR_FLAG_KIND_1)) {
                     return 1;
                 }
-                if (IsFlagSet(found, 0x2000000)) {
-                    return 2;
+                if (IsFlagSet(found, LINE_CLSN_ACTOR_FLAG_KIND_2)) {
+                    return 2; // kind 2
                 }
             }
         }
