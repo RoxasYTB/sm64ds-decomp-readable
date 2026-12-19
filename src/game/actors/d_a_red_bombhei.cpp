@@ -33,6 +33,17 @@
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define RED_BOMBHEI_MSG_UPDATE_TALK 0x15b
+#define RED_BOMBHEI_MSG_UPDATE_TALK_2 0x15c
+#define RED_BOMBHEI_MSG_UPDATE_TALK_3 0x15d
+#define RED_BOMBHEI_MSG_UPDATE_TALK_4 0x15e
+#define RED_BOMBHEI_MSG_UPDATE_TALK_5 0x15f
+#define RED_BOMBHEI_MSG_UPDATE_TALK_6 0x8f
+#define RED_BOMBHEI_MSG_UPDATE_TALK_7 0x14a
+#define RED_BOMBHEI_MSG_UPDATE_TALK_8 0x90
+#define RED_BOMBHEI_MSG_UPDATE_TALK_9 0x14b
+
 /* Opacity (0..31) of the drop shadow. */
 #define RED_BOMBHEI_SHADOW_ALPHA 15
 
@@ -465,29 +476,29 @@ void daRedBombhei_c::UpdateTalk() {
             if (IsRedCoinRole() != 0) {
                 if ((gSaveBlock.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
                     gSaveBlock.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
-                    msg = 0x15b;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK;
                 } else if (NumRedCoins() <= 3) {
-                    msg = 0x15c;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_2;
                 } else if (NumRedCoins() <= 6) {
-                    msg = 0x15d;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_3;
                 } else if (NumRedCoins() == 7) {
-                    msg = 0x15e;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_4;
                 } else {
-                    msg = 0x15f;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_5;
                 }
                 ShowTalkMessage(msg, 0);
                 gShowRedCoinMarkers = 1;
             } else if (IsCannonRole() != 0 && IsCannonOpenInCurLevel() != 0) {
                 if (this->mCannonOpened == 0) {
                     if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
-                        msg = 0x8f;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_6;
                     else
-                        msg = 0x14a;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_7;
                 } else {
                     if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
-                        msg = 0x90;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_8;
                     else
-                        msg = 0x14b;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_9;
                 }
                 this->mCannonOpened = 1;
                 ShowTalkMessage(msg, 0);

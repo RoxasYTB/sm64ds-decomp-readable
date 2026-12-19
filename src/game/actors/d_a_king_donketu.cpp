@@ -132,6 +132,10 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE 0xe7
+#define KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE 0xe3
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define KING_DONKETU_NUM_FOOT_POS 2
 #define KING_DONKETU_NUM_WAYPOINTS 8
@@ -721,7 +725,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene2() {
     if (player != 0) {
         int msg;
         mTalkPlayer = player;
-        msg = (short)(mTalkPlayer->param1 + 0xe7);
+        msg = (short)(mTalkPlayer->param1 + KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE);
         Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         Message::PrepareTalk();
         if (mTalkPlayer->StartTalk(*this, 1)) {
@@ -1538,7 +1542,7 @@ int daKing_Donketu_c::UpdateIntroTalk() {
 
     mTalkPlayer = player;
     p = mTalkPlayer;
-    msg = (short)(p->param1 + 0xe3);
+    msg = (short)(p->param1 + KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE);
     if (p->StartTalk(*this, 1)) {
         if (mPhase == 0) {
             Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSSINTRO);

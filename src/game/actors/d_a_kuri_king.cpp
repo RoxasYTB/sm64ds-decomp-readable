@@ -80,6 +80,10 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define KURI_KING_MSG_UPDATE_DEFEAT_BASE 0xd7
+#define KURI_KING_MSG_UPDATE_INTRO_TALK_BASE 0xd3
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KURI_KING_SPAWN_VANISH_COPY_TIMER_FRAMES 2
 #define KURI_KING_UPDATE_SUMMON_GOOMBAS_TIMER_FRAMES 2
@@ -455,7 +459,7 @@ void daKuriKing_c::UpdateDefeat() {
     case DEFEAT_STEP_MESSAGE:
         SetDefeatTalkCamera();
         {
-            u16 msgId = (u16)((s32)player->param1 + 0xd7);
+            u16 msgId = (u16)((s32)player->param1 + KURI_KING_MSG_UPDATE_DEFEAT_BASE);
             state = player->GetTalkState();
             if (state != PLAYER_TALK_STARTING) {
                 if (state == PLAYER_TALK_ACTIVE)
@@ -849,7 +853,7 @@ void daKuriKing_c::UpdateIntroTalk() {
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSSINTRO);
         this->mMusicStarted = 1;
     }
-    msg = (unsigned short)((int)player->param1 + 0xd3);
+    msg = (unsigned short)((int)player->param1 + KURI_KING_MSG_UPDATE_INTRO_TALK_BASE);
     if (player->ShowMessage(*this, msg, &msgpos[1], 0, 2) == 0) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
     ChangeState(STATE_INTRO_TALK_END);

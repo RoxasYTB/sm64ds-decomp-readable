@@ -53,6 +53,21 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE 0x11b
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE_2 0x123
+#define MIP_MSG_STATE_CAUGHT_MAIN 0x12b
+#define MIP_MSG_STATE_CAUGHT_MAIN_2 0x12c
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE_3 0x11f
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE_4 0x127
+#define MIP_MSG_STATE_CAUGHT_MAIN_3 0x143
+#define MIP_MSG_STATE_CAUGHT_MAIN_4 0x142
+#define MIP_MSG_STATE_CAUGHT_MAIN_5 0x12d
+#define MIP_MSG_STATE_CAUGHT_MAIN_6 0x12e
+#define MIP_MSG_STATE_CAUGHT_MAIN_7 0x147
+#define MIP_MSG_STATE_CAUGHT_MAIN_8 0x146
+#define MIP_MSG_STATE_CAUGHT_MAIN_9 0x13c
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES 30
 #define MIP_BEHAVIOR_SPIT_OUT_TIMER_FRAMES_LIMIT 5
@@ -477,17 +492,17 @@ int daMip_c::StateCaughtMain()
                         Message::PrepareTalk();
                         Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, false);
                         if (mRabbitId != 6) {
-                            msg = (s16)((s32)pl->param1 + 0x11b);
+                            msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE);
                             soundId = NCS_SE_SCT_USAGI_1_CAUGHT;
                         } else {
-                            msg = (s16)((s32)pl->param1 + 0x123);
+                            msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE_2);
                             soundId = NCS_SE_SCT_USAGI_0_CAUGHT;
                         }
                     } else {
                         if (mRabbitId != 6)
-                            msg = 0x12b;
+                            msg = MIP_MSG_STATE_CAUGHT_MAIN;
                         else
-                            msg = 0x12c;
+                            msg = MIP_MSG_STATE_CAUGHT_MAIN_2;
                     }
                 } else {
                     if (pl->param1 != PLAYER_CHAR_YOSHI) {
@@ -495,38 +510,38 @@ int daMip_c::StateCaughtMain()
                         if (mIsGlowing == 0) {
                             Sound::PlaySub(NCS_BGM_USAGI_0, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, false);
                             if (mRabbitId != 6) {
-                                msg = (s16)((s32)pl->param1 + 0x11f);
+                                msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE_3);
                                 soundId = NCS_SE_SCT_USAGI_1_CAUGHT;
                             } else {
-                                msg = (s16)((s32)pl->param1 + 0x127);
+                                msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE_4);
                                 soundId = NCS_SE_SCT_USAGI_0_CAUGHT;
                             }
                         } else {
                             Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, false);
                             if (SaveData::NumGlowingRabbitsFound() == 7) {
-                                msg = 0x143;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_3;
                                 soundId = NCS_SE_SCT_USAGI_0_EATEN;
                             } else {
                                 soundId = NCS_SE_SCT_USAGI_1_EATEN;
-                                msg = 0x142;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_4;
                             }
                         }
                     } else {
                         if (mIsGlowing == 0) {
                             if (mRabbitId != 6)
-                                msg = 0x12d;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_5;
                             else
-                                msg = 0x12e;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_6;
                         } else {
                             if (SaveData::NumGlowingRabbitsFound() == 7)
-                                msg = 0x147;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_7;
                             else
-                                msg = 0x146;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_8;
                         }
                     }
                 }
             } else {
-                msg = 0x13c;
+                msg = MIP_MSG_STATE_CAUGHT_MAIN_9;
             }
 
             pos.y += FX32_CONST(100);

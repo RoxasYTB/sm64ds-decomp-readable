@@ -29,6 +29,10 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define PG_RCER_MSG_STATE_SHOW_INIT_TEXT 0xab
+#define PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2 0xa7
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PG_RCER_NUM_ANIM_FILES 7
 #define PG_RCER_NUM_MODEL_FILES 3
@@ -289,9 +293,9 @@ int daPgRcer_c::StateShowInitText() {
             pos.y = y + FX32_CONST(400);
             eq = (NumStars() == 0x96);
             if (eq != 0)
-                msg = 0xab;
+                msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT;
             else
-                msg = 0xa7;
+                msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2;
             if (mTalkPlayer->ShowMessage(*this, (short)msg, &pos, 1, 2) != 0) {
                 ++mActionStep;
             }
