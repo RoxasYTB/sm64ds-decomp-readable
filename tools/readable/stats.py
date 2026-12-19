@@ -969,6 +969,8 @@ def main():
     ap.add_argument("--extracted", default=str(REPO / "extracted/dsd"))
     ap.add_argument("--shift-log", default=str(pathlib.Path.home() / "Projets/nuit-1812/gate-N7.log"),
                     help="a `./build.sh shift` log; its last audit gives the lcf pins")
+    ap.add_argument("--pins-before-log",
+                    help="take the 'before' pin count from this older shift log (the upstream-sized lcf)")
     ap.add_argument("--readme", nargs="?", const=str(REPO / "README.md"),
                     help="also rewrite the generated block of this README (default README.md)")
     a = ap.parse_args()
@@ -1027,6 +1029,13 @@ def main():
     moved_out, dest = moves(base, head)
     sl = shift_log(a.shift_log) or {"log": None, "pins_before": 2814, "pins_after": 0,
                                     "note": "no shift log given: numbers from the 18/12 gate log"}
+    if a.pins_before_log:
+        pb = shift_log(a.pins_before_log)
+        if pb:
+            sl["pins_before"] = pb["pins_before"]
+            sl["pins_before_log"] = a.pins_before_log
+            sl["pins_note"] = ("pins_before from an older gate log: the lcf of the latest one no longer has the "
+                               "interior labels N16 removed, so its own count is lower")
 
     st = {
         "meta": {

@@ -44,7 +44,7 @@ enum daOnms_c_AssetId {
 #define ONMS_HOW_KICK 1
 #define ONMS_HOW_BUMP 2
 #define ONMS_PLAYER_CHAR_MASK 3 /* param1's low bits are the character */
-#define ONMS_PROFILE_FLAG_2000000 0x2000000 /* profile-authored mFlags bit (consumer not recovered) that a launch clears */
+#define ONMS_PROFILE_FLAG_BIT25 0x2000000 /* profile-authored mFlags bit (consumer not recovered) that a launch clears */
 #define ONMS_PARAM_PATH_ID_MASK 0xf /* param1 bits 8..11 */
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
@@ -447,7 +447,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     mTumbleVelX = (FX_CosIdx(n) >> 2);
     mTumbleVelY = 0;
     mTumbleVelZ = ((-FX_SinIdx(n)) >> 2);
-    mFlags &= ~ONMS_PROFILE_FLAG_2000000;
+    mFlags &= ~ONMS_PROFILE_FLAG_BIT25;
     mdCcAcPos_c.radius = FX32_CONST(425);
 }
 
