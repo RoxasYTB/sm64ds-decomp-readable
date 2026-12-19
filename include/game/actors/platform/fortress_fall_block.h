@@ -6,11 +6,11 @@
 
 struct daObjBk_Fall_Block_c : daObjFallBlock_c {
     virtual ~daObjBk_Fall_Block_c() {}
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
 };
 
 typedef char
-    daObjBk_Fall_Block_c_size_must_be_0x34c[sizeof(daObjBk_Fall_Block_c) == 0x34c ? 1 : -1];
+    DaObjBkFallBlockCSizeMustBe0x34c[sizeof(daObjBk_Fall_Block_c) == 0x34c ? 1 : -1];
 
 #endif

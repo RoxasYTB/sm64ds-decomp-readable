@@ -1,4 +1,4 @@
-enum d_a_obj_km3_kaitendai_AssetId {
+enum DAObjKm3KaitendaiAssetId {
     ASSET_KM3_KAITENDAI_BMD = 0x067d,
     ASSET_KM3_KAITENDAI_KCL = 0x067e
 };
@@ -8,27 +8,27 @@ enum d_a_obj_km3_kaitendai_AssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ModelFile gKm3KaitendaiModelFile;
-extern ClsnFile gKm3KaitendaiCollisionFile;
+extern ModelFile g_km3_kaitendai_model_file;
+extern ClsnFile g_km3_kaitendai_collision_file;
 
-extern CLPS_Block gKm3KaitendaiClps;
+extern CLPSBlock g_km3_kaitendai_clps;
 
-ResourceDescriptor sKm3KaitendaiResources = {&gKm3KaitendaiModelFile, &gKm3KaitendaiCollisionFile,
-                                          &gKm3KaitendaiClps};
+ResourceDescriptor s_km3_kaitendai_resources = {&g_km3_kaitendai_model_file, &g_km3_kaitendai_collision_file,
+                                          &g_km3_kaitendai_clps};
 
 #include "game/actors/platform/sky_rotating_platform.h"
 #include "game/actor/spawn_params.h"
 
 #define OBJ_KM3_KAITENDAI_VARIANT_MASK 0xff
-s16 gKm3KaitendaiRotationIncrement = 312;
-s16 gKm3KaitendaiAlternateRotationIncrement = 624;
+s16 g_km3_kaitendai_rotation_increment = 312;
+s16 g_km3_kaitendai_alternate_rotation_increment = 624;
 
-daObjKm3_Kaitendai_c *daObjKm3_Kaitendai_c_classInit() {
+daObjKm3_Kaitendai_c *da_obj_km3_kaitendai_c_class_init() {
     return new daObjKm3_Kaitendai_c();
 }
 
-extern "C" SpawnInfo<daObjKm3_Kaitendai_c> g_profile_KM3_KAITENDAI = {
-    daObjKm3_Kaitendai_c_classInit,
+extern "C" SpawnInfo<daObjKm3_Kaitendai_c> g_profile_km3_kaitendai = {
+    da_obj_km3_kaitendai_c_class_init,
     0x009c,
     0x00e3,
     2,
@@ -37,16 +37,16 @@ extern "C" SpawnInfo<daObjKm3_Kaitendai_c> g_profile_KM3_KAITENDAI = {
     0x02000000,
     0};
 
-s32 daObjKm3_Kaitendai_c::InitResources() {
-    s16 rotationIncrement = gKm3KaitendaiRotationIncrement;
+s32 daObjKm3_Kaitendai_c::init_resources() {
+    s16 rotation_increment = g_km3_kaitendai_rotation_increment;
     if ((param1 & OBJ_KM3_KAITENDAI_VARIANT_MASK) == 1)
-        rotationIncrement = gKm3KaitendaiAlternateRotationIncrement;
-    return InitResourcesFrom(&sKm3KaitendaiResources, rotationIncrement);
+        rotation_increment = g_km3_kaitendai_alternate_rotation_increment;
+    return init_resources_from(&s_km3_kaitendai_resources, rotation_increment);
 }
 
-s32 daObjKm3_Kaitendai_c::CleanupResources() {
-    return CleanupResourcesFrom(&sKm3KaitendaiResources);
+s32 daObjKm3_Kaitendai_c::cleanup_resources() {
+    return cleanup_resources_from(&s_km3_kaitendai_resources);
 }
 
-ModelFile gKm3KaitendaiModelFile(ASSET_KM3_KAITENDAI_BMD);
-ClsnFile gKm3KaitendaiCollisionFile(ASSET_KM3_KAITENDAI_KCL);
+ModelFile g_km3_kaitendai_model_file(ASSET_KM3_KAITENDAI_BMD);
+ClsnFile g_km3_kaitendai_collision_file(ASSET_KM3_KAITENDAI_KCL);

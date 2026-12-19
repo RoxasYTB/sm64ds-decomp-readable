@@ -15,67 +15,67 @@
 #define OBJ_ABUKU_DRIFT_DECEL 0x332
 #define OBJ_ABUKU_HEAL_AMOUNT 0x300
 
-enum daObjAbuku_c_ActorId {
+enum DaObjAbukuCActorId {
     ACTOR_PLAYER = 191,
 };
 
-int SurfaceInfo_TestFlag0x20(int *p);
+int surface_info_test_flag0_x20(int *p);
 
-daObjAbuku_c *daObjAbuku_c_classInit() {
+daObjAbuku_c *da_obj_abuku_c_class_init() {
     return new daObjAbuku_c();
 }
 
-extern "C" SpawnInfo<daObjAbuku_c> g_profile_OBJ_ABUKU = {
-    daObjAbuku_c_classInit, 0x0123, 0x00a1, 0, 0x00060000, 0x00200000, 0x01000000, 0};
+extern "C" SpawnInfo<daObjAbuku_c> g_profile_obj_abuku = {
+    da_obj_abuku_c_class_init, 0x0123, 0x00a1, 0, 0x00060000, 0x00200000, 0x01000000, 0};
 
-int daObjAbuku_c::InitResources() {
-    mdCcAc_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
-    mLifeTimer = OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES;
+int daObjAbuku_c::init_resources() {
+    md_cc_ac_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    m_life_timer = OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES;
     return 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
 int daObjAbuku_c::Behavior() {
-    mSwayAngle += DEG(5.625);
-    mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
-    ApproachLinear(mDriftSpeed, FX32_CONST(6), OBJ_ABUKU_DRIFT_DECEL);
-    UpdatePos((dCc_c *)0);
-    unsigned int id = mdCcAc_c.otherOwner;
+    m_sway_angle += DEG(5.625);
+    m_horz_speed = FX_MUL(m_drift_speed, FX_CosIdx((u16)m_sway_angle >> 4));
+    approach_linear(m_drift_speed, FX32_CONST(6), OBJ_ABUKU_DRIFT_DECEL);
+    update_pos((dCc_c *)0);
+    unsigned int id = md_cc_ac_c.other_owner;
     if (id) {
-        dActor_c *found = dActor_c::FindWithID(id);
+        dActor_c *found = dActor_c::find_with_id(id);
         if (found) {
-            if (IsPlayerActor(found)) {
-                ((daPly_c *)found)->Heal(OBJ_ABUKU_HEAL_AMOUNT);
+            if (is_player_actor(found)) {
+                ((daPly_c *)found)->heal(OBJ_ABUKU_HEAL_AMOUNT);
                 Pop();
             }
         }
     }
-    if (DecIfAbove0_Short((unsigned short *)(&mLifeTimer)) == 0 || IsNearWaterSurface()) {
+    if (dec_if_above0_short((unsigned short *)(&m_life_timer)) == 0 || is_near_water_surface()) {
         Pop();
     }
-    mParticle = Particle::System::New(mParticle, kPtclAbukuBubble, mPos.x, mPos.y, mPos.z, 0, 0);
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    m_particle = Particle::System::New(m_particle, PTCL_ABUKU_BUBBLE, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
-int daObjAbuku_c::IsNearWaterSurface() {
+int daObjAbuku_c::is_near_water_surface() {
     dBgCh_Gnd rg;
     Vector3 probe;
-    rg.StartDetectingWater();
-    int x = mPos.x;
-    int y = mPos.y;
-    int z = mPos.z;
+    rg.start_detecting_water();
+    int x = m_pos.x;
+    int y = m_pos.y;
+    int z = m_pos.z;
     int yk = y + FX32_CONST(500);
     probe.x = x;
     probe.y = yk;
     probe.z = z;
-    rg.SetObjAndPos(probe, this);
-    if (rg.DetectClsn()) {
-        if (SurfaceInfo_TestFlag0x20((int *)&rg.surface)) {
+    rg.set_obj_and_pos(probe, this);
+    if (rg.detect_clsn()) {
+        if (surface_info_test_flag0_x20((int *)&rg.surface)) {
             return 1;
         }
     }
@@ -83,7 +83,7 @@ int daObjAbuku_c::IsNearWaterSurface() {
 }
 
 void daObjAbuku_c::Pop() {
-    Sound::PlayBank3(NCS_SE_SCT_BIGBUBBLE, mCamSpacePos);
-    Particle::System::NewSimple(kPtclAbukuPop, mPos.x, mPos.y, mPos.z);
-    MarkForDestruction();
+    Sound::play_bank3(NCS_SE_SCT_BIGBUBBLE, m_cam_space_pos);
+    Particle::System::new_simple(PTCL_ABUKU_POP, m_pos.x, m_pos.y, m_pos.z);
+    mark_for_destruction();
 }

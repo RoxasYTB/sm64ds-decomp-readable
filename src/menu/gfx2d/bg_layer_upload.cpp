@@ -6,9 +6,9 @@
 #include "game/game_decls.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgLayer::Upload(int engines) {
-    int x = (scrollX + fineScrollX) >> 12;
-    int y = (scrollY + fineScrollY) >> 12;
+void Ov007BgLayer::upload(int engines) {
+    int x = (scroll_x + fine_scroll_x) >> 12;
+    int y = (scroll_y + fine_scroll_y) >> 12;
     int size;
 
     if (screen == 0)
@@ -20,32 +20,32 @@ void Ov007BgLayer::Upload(int engines) {
         if (engines & BG_ENGINE_MAIN) {
             switch (bg) {
             case 0:
-                GX_LoadBG0Scr(screen, screenOffset, size);
+                GX_LoadBG0Scr(screen, screen_offset, size);
                 break;
             case 1:
-                GX_LoadBG1Scr(screen, screenOffset, size);
+                GX_LoadBG1Scr(screen, screen_offset, size);
                 break;
             case OV007_BG2:
-                GX_LoadBG2Scr(screen, screenOffset, size);
+                GX_LoadBG2Scr(screen, screen_offset, size);
                 break;
             case OV007_BG3:
-                GX_LoadBG3Scr(screen, screenOffset, size);
+                GX_LoadBG3Scr(screen, screen_offset, size);
                 break;
             }
         }
         if (engines & BG_ENGINE_SUB) {
             switch (bg) {
             case 0:
-                GXS_LoadBG0Scr(screen, screenOffset, size);
+                GXS_LoadBG0Scr(screen, screen_offset, size);
                 break;
             case 1:
-                GXS_LoadBG1Scr(screen, screenOffset, size);
+                GXS_LoadBG1Scr(screen, screen_offset, size);
                 break;
             case OV007_BG2:
-                GXS_LoadBG2Scr(screen, screenOffset, size);
+                GXS_LoadBG2Scr(screen, screen_offset, size);
                 break;
             case OV007_BG3:
-                GXS_LoadBG3Scr(screen, screenOffset, size);
+                GXS_LoadBG3Scr(screen, screen_offset, size);
                 break;
             }
         }

@@ -2,6 +2,6 @@
 #include "menu/core/menu_work.h"
 #include "menu/title/title_screen.h"
 
-void TitleRestart_Update(void) {
-    gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_TITLE;
+void title_restart_update(void) {
+    g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_TITLE;
 }

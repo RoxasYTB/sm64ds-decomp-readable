@@ -9,11 +9,11 @@ struct dActor_c;
 struct dBgW;
 
 struct dBgPi : dBgPc {
-    u16 triangleID;
+    u16 triangle_id;
 
-    u16 colliderIdx;
+    u16 collider_idx;
 
-    s32 clsnID;
+    s32 clsn_id;
     struct dActor_c *owner;
     struct dBgW *collider;
 
@@ -22,21 +22,21 @@ struct dBgPi : dBgPc {
     dBgPi();
 
     dBgPi &operator=(const dBgPi &other);
-    void CopyTo(dBgPi &dst) const;
-    u32 GetClsnID() const;
-    struct dActor_c *GetOwner() const;
+    void copy_to(dBgPi &dst) const;
+    u32 get_clsn_id() const;
+    struct dActor_c *get_owner() const;
 
-    int GetColliderIndex() const;
-    void SetColliderIndex(int idx);
-    int IsHitBy(int uid, struct dActor_c *owner, struct dBgW *collider) const;
-    int IsValid() const;
-    int HasCollider() const;
-    void RecordHit(int triID, SurfaceInfo *src);
-    void SetCollider(int idx, int uid, struct dActor_c *owner,
+    int get_collider_index() const;
+    void set_collider_index(int idx);
+    int is_hit_by(int uid, struct dActor_c *owner, struct dBgW *collider) const;
+    int is_valid() const;
+    int has_collider() const;
+    void record_hit(int tri_id, SurfaceInfo *src);
+    void set_collider(int idx, int uid, struct dActor_c *owner,
                      struct dBgW *collider);
     void Reset();
 };
 
-typedef char dBgPi_size_must_be_0x28[sizeof(struct dBgPi) == 0x28 ? 1 : -1];
+typedef char DBgPiSizeMustBe0x28[sizeof(struct dBgPi) == 0x28 ? 1 : -1];
 
 #endif

@@ -1,4 +1,4 @@
-enum dScGameOver_c_AssetId {
+enum DScGameOverCAssetId {
     ASSET_D_2D_BTM_GAME_OVER_BG_NSC_BIN = 0x0228,
     ASSET_D_2D_GAME_OVER_BG_NCL_BIN = 0x0231,
     ASSET_D_2D_GAME_OVER_BG_NSC_BIN = 0x0232,
@@ -66,61 +66,61 @@ enum GameOverFileId {
 };
 
 extern "C" {
-u16 sGameOverPromptTileOffsets[2] = {224, 416};
-s16 sGameOverGlyphStartX[8] = {-96, -69, -42, -16, 274, 297, 325, 352};
-s16 sGameOverGlyphTargetX[8] = {32, 59, 86, 112, 146, 169, 197, 224};
+u16 s_game_over_prompt_tile_offsets[2] = {224, 416};
+s16 s_game_over_glyph_start_x[8] = {-96, -69, -42, -16, 274, 297, 325, 352};
+s16 s_game_over_glyph_target_x[8] = {32, 59, 86, 112, 146, 169, 197, 224};
 
-OamAttr sGameOverGlyph0 = {0x00f0, 0x81f0, 0x0000, 0xffff};
-OamAttr sGameOverGlyph7 = {0x00f0, 0x81f0, 0x0018, 0xffff};
-OamAttr sGameOverGlyph6 = {0x00f0, 0x81f0, 0x000c, 0xffff};
-OamAttr sGameOverGlyph5 = {0x00f0, 0x81f0, 0x0014, 0xffff};
-OamAttr sGameOverGlyph4 = {0x00f0, 0x81f0, 0x0010, 0xffff};
-OamAttr sGameOverGlyph3 = {0x00f0, 0x81f0, 0x000c, 0xffff};
-OamAttr sGameOverGlyph2 = {0x00f0, 0x81f0, 0x0008, 0xffff};
-OamAttr sGameOverGlyph1 = {0x00f0, 0x81f0, 0x0004, 0xffff};
+OamAttr s_game_over_glyph0 = {0x00f0, 0x81f0, 0x0000, 0xffff};
+OamAttr s_game_over_glyph7 = {0x00f0, 0x81f0, 0x0018, 0xffff};
+OamAttr s_game_over_glyph6 = {0x00f0, 0x81f0, 0x000c, 0xffff};
+OamAttr s_game_over_glyph5 = {0x00f0, 0x81f0, 0x0014, 0xffff};
+OamAttr s_game_over_glyph4 = {0x00f0, 0x81f0, 0x0010, 0xffff};
+OamAttr s_game_over_glyph3 = {0x00f0, 0x81f0, 0x000c, 0xffff};
+OamAttr s_game_over_glyph2 = {0x00f0, 0x81f0, 0x0008, 0xffff};
+OamAttr s_game_over_glyph1 = {0x00f0, 0x81f0, 0x0004, 0xffff};
 
-OamAttr sGameOverCompositeTemplate[8] = {
+OamAttr s_game_over_composite_template[8] = {
     {0x00e8, 0x8190, 0x0000, 0}, {0x00e8, 0x81ab, 0x0004, 0},      {0x00e8, 0x81c6, 0x0008, 0},
     {0x00e8, 0x81e0, 0x000c, 0}, {0x00e8, 0x8002, 0x0010, 0},      {0x00e8, 0x8019, 0x0014, 0},
     {0x00e8, 0x8035, 0x000c, 0}, {0x00e8, 0x8050, 0x0018, 0xffff},
 };
-OamAttr *sGameOverGlyphTemplates[9] = {
-    &sGameOverGlyph0, &sGameOverGlyph1, &sGameOverGlyph2,
-    &sGameOverGlyph3, &sGameOverGlyph4, &sGameOverGlyph5,
-    &sGameOverGlyph6, &sGameOverGlyph7, sGameOverCompositeTemplate,
+OamAttr *s_game_over_glyph_templates[9] = {
+    &s_game_over_glyph0, &s_game_over_glyph1, &s_game_over_glyph2,
+    &s_game_over_glyph3, &s_game_over_glyph4, &s_game_over_glyph5,
+    &s_game_over_glyph6, &s_game_over_glyph7, s_game_over_composite_template,
 };
 }
 
 extern "C" {
-extern dFdBrightness_c *gSceneFader;
-extern int gFrameStep;
+extern dFdBrightness_c *g_scene_fader;
+extern int g_frame_step;
 
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
-extern u8 gGameOverScreenActive;
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
+extern u8 g_game_over_screen_active;
 
-void *LoadFile(int handle);
-void DecompressLZ16(void *src, void *dst);
+void *load_file(int handle);
+void decompress_lz16(void *src, void *dst);
 }
 
-static inline int IsTouchStarted() {
+static inline int is_touch_started() {
     int started = 0;
-    unsigned char slot = gActivePlayerSlot;
-    if (gTouchInfo[slot].held != 0)
-        started = gTouchInfo[slot].edge != 0;
+    unsigned char slot = g_active_player_slot;
+    if (g_touch_info[slot].held != 0)
+        started = g_touch_info[slot].edge != 0;
     return started;
 }
 
-dScGameOver_c *dScGameOver_c_classInit(void) {
+dScGameOver_c *d_sc_game_over_c_class_init(void) {
     return new dScGameOver_c();
 }
 
-s32 dScGameOver_c::InitResources() {
+s32 dScGameOver_c::init_resources() {
     void *f;
     int i;
 
-    Disable3dEngines();
-    GX::DisableAllBanks();
+    disable3_d_engines();
+    GX::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_16_G);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
@@ -141,190 +141,190 @@ s32 dScGameOver_c::InitResources() {
     G2_BG0Mosaic(0);
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
-    SetBg0Offset(0, 0);
+    set_bg0_offset(0, 0);
 
     G2_SetBG1Priority(0);
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                      GX_BG_CHARBASE_0x1c000, GX_BG_EXTPLTT_01);
     G2_BG1Mosaic(0);
-    SetBg1Offset(0, 0);
+    set_bg1_offset(0, 0);
 
-    LoadDebugFont();
+    load_debug_font();
 
     G2_SetBG2Priority(0);
     G2_BG2Mosaic(0);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                          GX_BG_CHARBASE_0x10000);
-    SetBg2Offset(0, 0);
+    set_bg2_offset(0, 0);
 
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-        f = LoadFile(FILE_D_2D_GAME_OVER_BG_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-        f = LoadFile(FILE_D_2D_GAME_OVER_BG_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-        f = LoadFile(FILE_D_2D_GAME_OVER_BG_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-        f = LoadFile(FILE_D_2D_GAME_OVER_BG_F_NCG_BIN);
+    if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+        f = load_file(FILE_D_2D_GAME_OVER_BG_S_NCG_BIN);
+    } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+        f = load_file(FILE_D_2D_GAME_OVER_BG_I_NCG_BIN);
+    } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+        f = load_file(FILE_D_2D_GAME_OVER_BG_G_NCG_BIN);
+    } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+        f = load_file(FILE_D_2D_GAME_OVER_BG_F_NCG_BIN);
     } else {
-        f = LoadFile(FILE_D_2D_GAME_OVER_BG_E_NCG_BIN);
+        f = load_file(FILE_D_2D_GAME_OVER_BG_E_NCG_BIN);
     }
-    DecompressLZ16(f, G2_GetBG2CharPtr());
-    Deallocate(f);
+    decompress_lz16(f, G2_GetBG2CharPtr());
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_GAME_OVER_BG_NCL_BIN);
+    f = load_file(ASSET_D_2D_GAME_OVER_BG_NCL_BIN);
     GX_LoadBGPltt(f, 0, GAME_OVER_BG_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_GAME_OVER_BG_NSC_BIN);
-    DecompressLZ16(f, G2_GetBG2ScrPtr());
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_GAME_OVER_BG_NSC_BIN);
+    decompress_lz16(f, G2_GetBG2ScrPtr());
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN);
-    DecompressLZ16(f, G2_GetBG0ScrPtr());
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN);
+    decompress_lz16(f, G2_GetBG0ScrPtr());
+    deallocate(f);
 
     G2_SetBG3Priority(0);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                          GX_BG_CHARBASE_0x00000);
     G2_BG3Mosaic(0);
-    LoadFont(0);
+    load_font(0);
 
-    f = LoadFile(ASSET_D_2D_GAME_OVER_NCG_BIN);
-    DecompressLZ16(f, G2_GetOBJCharPtr());
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_GAME_OVER_NCG_BIN);
+    decompress_lz16(f, G2_GetOBJCharPtr());
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_GAME_OVER_NCL_BIN);
+    f = load_file(ASSET_D_2D_GAME_OVER_NCL_BIN);
     GX_LoadOBJPltt(f, 0, GAME_OVER_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    gMainScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
 
     G2S_SetBG0Priority(0);
     G2S_BG0Mosaic(0);
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    SetSubBg0Offset(0, 0);
+    set_sub_bg0_offset(0, 0);
 
     G2S_SetBG1Priority(0);
     G2S_BG1Mosaic(0);
     G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    SetSubBg1Offset(0, 0);
+    set_sub_bg1_offset(0, 0);
 
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN);
+    if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+        f = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN);
+    } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+        f = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN);
+    } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+        f = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN);
+    } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+        f = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN);
     } else {
-        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN);
+        f = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN);
     }
-    DecompressLZ16(f, G2S_GetBG1CharPtr());
-    Deallocate(f);
+    decompress_lz16(f, G2S_GetBG1CharPtr());
+    deallocate(f);
 
-    f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
+    f = load_file(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
     GXS_LoadBGPltt(f, 0, GAME_OVER_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN);
-    DecompressLZ16(f, G2S_GetBG1ScrPtr());
-    Deallocate(f);
+    f = load_file(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN);
+    decompress_lz16(f, G2S_GetBG1ScrPtr());
+    deallocate(f);
 
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                           GX_BG_CHARBASE_0x00000);
-    SetSubBg2Offset(0, 0);
+    set_sub_bg2_offset(0, 0);
 
-    f = LoadFile(ASSET_D_2D_BTM_GAME_OVER_BG_NSC_BIN);
-    DecompressLZ16(f, G2S_GetBG2ScrPtr());
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_BTM_GAME_OVER_BG_NSC_BIN);
+    decompress_lz16(f, G2S_GetBG2ScrPtr());
+    deallocate(f);
 
-    Message::DisplayGameOverText(MSG_GAME_OVER);
-    UpdateButtonPalettes(1);
+    Message::display_game_over_text(MSG_GAME_OVER);
+    update_button_palettes(1);
 
-    mCursorState = GAME_OVER_CURSOR_CHOOSE;
-    mSelection = GAME_OVER_RETRY;
-    mCommitTimer = 0;
-    mFlashTimer = 0;
-    mIntroPhase = GAME_OVER_INTRO_SLIDE;
+    m_cursor_state = GAME_OVER_CURSOR_CHOOSE;
+    m_selection = GAME_OVER_RETRY;
+    m_commit_timer = 0;
+    m_flash_timer = 0;
+    m_intro_phase = GAME_OVER_INTRO_SLIDE;
     for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
-        mGlyphX[i] = sGameOverGlyphStartX[i];
-        mGlyphY[i] = GAME_OVER_GLYPH_Y;
-        mGlyphDelay[i] = GAME_OVER_GLYPH_START_DELAY;
-        mGlyphUnused[i] = 0;
+        m_glyph_x[i] = s_game_over_glyph_start_x[i];
+        m_glyph_y[i] = GAME_OVER_GLYPH_Y;
+        m_glyph_delay[i] = GAME_OVER_GLYPH_START_DELAY;
+        m_glyph_unused[i] = 0;
     }
 
-    gSubScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
-    GX_SetVisiblePlane(gMainScreenLayers);
+    g_sub_screen_layers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
+    GX_SetVisiblePlane(g_main_screen_layers);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
-    gGameOverScreenActive = 1;
-    Sound::LoadInitialGroup(GAME_OVER_SOUND_GROUP);
-    Sound::LoadAndSetMusic_Layer1(NCS_BGM_GAMEOVER);
-    gFrameStep = 1;
+    g_game_over_screen_active = 1;
+    Sound::load_initial_group(GAME_OVER_SOUND_GROUP);
+    Sound::load_and_set_music_layer1(NCS_BGM_GAMEOVER);
+    g_frame_step = 1;
     return 1;
 }
 
-s32 dScGameOver_c::CleanupResources() {
+s32 dScGameOver_c::cleanup_resources() {
     return 1;
 }
 
 s32 dScGameOver_c::Behavior() {
-    if (gSceneFader->IsAtStart() != 0) {
-        UpdateIntro();
+    if (g_scene_fader->is_at_start() != 0) {
+        update_intro();
 
-        if (mIntroPhase < GAME_OVER_INTRO_DONE)
+        if (m_intro_phase < GAME_OVER_INTRO_DONE)
             return 1;
 
-        switch (mCursorState) {
+        switch (m_cursor_state) {
         case GAME_OVER_CURSOR_CHOOSE: {
             unsigned char idx;
-            if (!IsTouchStarted() && !IsButtonInputValid())
+            if (!is_touch_started() && !is_button_input_valid())
                 break;
-            idx = gActivePlayerSlot;
-            if (((unsigned char)(gTouchInfo[idx].x - GAME_OVER_BUTTON_X) < GAME_OVER_BUTTON_WIDTH &&
-                 (unsigned char)(gTouchInfo[idx].y - GAME_OVER_CONTINUE_Y) < GAME_OVER_BUTTON_HEIGHT) ||
-                (mSelection == GAME_OVER_RETRY && IsButtonInputValid())) {
-                if (mSelection == GAME_OVER_RETRY)
-                    mFlashTimer = (gFrameStep << 3);
-                mSelection = GAME_OVER_RETRY;
-                UpdateButtonPalettes(0);
-                mCommitTimer = (gFrameStep << 4);
-                Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
-                mCursorState = GAME_OVER_CURSOR_COMMIT;
+            idx = g_active_player_slot;
+            if (((unsigned char)(g_touch_info[idx].x - GAME_OVER_BUTTON_X) < GAME_OVER_BUTTON_WIDTH &&
+                 (unsigned char)(g_touch_info[idx].y - GAME_OVER_CONTINUE_Y) < GAME_OVER_BUTTON_HEIGHT) ||
+                (m_selection == GAME_OVER_RETRY && is_button_input_valid())) {
+                if (m_selection == GAME_OVER_RETRY)
+                    m_flash_timer = (g_frame_step << 3);
+                m_selection = GAME_OVER_RETRY;
+                update_button_palettes(0);
+                m_commit_timer = (g_frame_step << 4);
+                sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_RETRY);
+                m_cursor_state = GAME_OVER_CURSOR_COMMIT;
                 break;
             }
-            idx = gActivePlayerSlot;
-            if (((unsigned char)(gTouchInfo[idx].x - GAME_OVER_BUTTON_X) < GAME_OVER_BUTTON_WIDTH &&
-                 (unsigned char)(gTouchInfo[idx].y - GAME_OVER_QUIT_Y) < GAME_OVER_BUTTON_HEIGHT) ||
-                (mSelection == GAME_OVER_QUIT && IsButtonInputValid())) {
-                if (mSelection == GAME_OVER_QUIT)
-                    mFlashTimer = (gFrameStep << 3);
-                mSelection = GAME_OVER_QUIT;
-                UpdateButtonPalettes(0);
-                mCommitTimer = (gFrameStep << 4);
-                Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_QUIT);
-                mCursorState = GAME_OVER_CURSOR_COMMIT;
+            idx = g_active_player_slot;
+            if (((unsigned char)(g_touch_info[idx].x - GAME_OVER_BUTTON_X) < GAME_OVER_BUTTON_WIDTH &&
+                 (unsigned char)(g_touch_info[idx].y - GAME_OVER_QUIT_Y) < GAME_OVER_BUTTON_HEIGHT) ||
+                (m_selection == GAME_OVER_QUIT && is_button_input_valid())) {
+                if (m_selection == GAME_OVER_QUIT)
+                    m_flash_timer = (g_frame_step << 3);
+                m_selection = GAME_OVER_QUIT;
+                update_button_palettes(0);
+                m_commit_timer = (g_frame_step << 4);
+                sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_QUIT);
+                m_cursor_state = GAME_OVER_CURSOR_COMMIT;
             }
             break;
         }
         case GAME_OVER_CURSOR_COMMIT:
-            if (mFlashTimer != 0) {
-                mFlashTimer -= gFrameStep;
-                if (mFlashTimer == 0)
-                    UpdateButtonPalettes(0);
+            if (m_flash_timer != 0) {
+                m_flash_timer -= g_frame_step;
+                if (m_flash_timer == 0)
+                    update_button_palettes(0);
             }
-            if (mCommitTimer != 0) {
-                mCommitTimer -= gFrameStep;
-                if (mCommitTimer == 0) {
-                    if (mSelection == GAME_OVER_RETRY)
-                        ContinueAfterGameOver();
+            if (m_commit_timer != 0) {
+                m_commit_timer -= g_frame_step;
+                if (m_commit_timer == 0) {
+                    if (m_selection == GAME_OVER_RETRY)
+                        continue_after_game_over();
                     else
-                        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-                    Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+                        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+                    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                 }
             }
             break;
@@ -336,28 +336,28 @@ s32 dScGameOver_c::Behavior() {
 s32 dScGameOver_c::Render() {
     int i;
     for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
-        OAM::Render(0, sGameOverGlyphTemplates[i], mGlyphX[i], mGlyphY[i], -1, -1, FX32_ONE, FX32_ONE,
+        OAM::Render(0, s_game_over_glyph_templates[i], m_glyph_x[i], m_glyph_y[i], -1, -1, FX32_ONE, FX32_ONE,
                     0, -1);
     }
-    if (mIntroPhase >= GAME_OVER_INTRO_DONE)
-        dScStage_c::RenderBouncingArrows();
+    if (m_intro_phase >= GAME_OVER_INTRO_DONE)
+        dScStage_c::render_bouncing_arrows();
     return 1;
 }
 
-void dScGameOver_c::OnPendingDestroy() {}
+void dScGameOver_c::on_pending_destroy() {}
 
-void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
+void dScGameOver_c::update_button_palettes(int unselect_all) {
     int i;
     for (i = 0; i < GAME_OVER_NUM_BUTTONS; i++) {
         unsigned int v;
         int j;
         unsigned short *p = (unsigned short *)G2S_GetBG1ScrPtr();
-        p += sGameOverPromptTileOffsets[i];
-        if (unselectAll) {
+        p += s_game_over_prompt_tile_offsets[i];
+        if (unselect_all) {
             v = MENU_PLTT_NORMAL;
         } else {
             unsigned int w;
-            if ((mSelection == i) && (mFlashTimer == 0))
+            if ((m_selection == i) && (m_flash_timer == 0))
                 w = MENU_PLTT_HIGHLIGHT;
             else
                 w = MENU_PLTT_NORMAL;
@@ -373,8 +373,8 @@ void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
     }
 }
 
-void dScGameOver_c::UpdateIntro() {
-    unsigned char s = this->mIntroPhase;
+void dScGameOver_c::update_intro() {
+    unsigned char s = this->m_intro_phase;
     int i;
     int ip;
     switch (s) {
@@ -382,24 +382,24 @@ void dScGameOver_c::UpdateIntro() {
         i = 0;
         ip = GAME_OVER_GLYPH_PAUSE;
         do {
-            if (mGlyphDelay[i] != 0) {
-                mGlyphDelay[i]--;
+            if (m_glyph_delay[i] != 0) {
+                m_glyph_delay[i]--;
             } else {
-                short tgt = sGameOverGlyphTargetX[i];
-                short x = mGlyphX[i];
+                short tgt = s_game_over_glyph_target_x[i];
+                short x = m_glyph_x[i];
                 if (x != tgt) {
                     if (i < GAME_OVER_NUM_GLYPHS / 2) {
-                        mGlyphX[i] += GAME_OVER_GLYPH_SPEED;
-                        if (mGlyphX[i] >= tgt) {
-                            mGlyphX[i] = tgt;
-                            mGlyphDelay[i] = ip;
+                        m_glyph_x[i] += GAME_OVER_GLYPH_SPEED;
+                        if (m_glyph_x[i] >= tgt) {
+                            m_glyph_x[i] = tgt;
+                            m_glyph_delay[i] = ip;
                         }
                     } else {
-                        mGlyphX[i] -= GAME_OVER_GLYPH_SPEED;
-                        if (mGlyphX[i] <= tgt) {
-                            mGlyphX[i] = tgt;
-                            mGlyphDelay[i] = ip;
-                            mIntroPhase = GAME_OVER_INTRO_WAIT;
+                        m_glyph_x[i] -= GAME_OVER_GLYPH_SPEED;
+                        if (m_glyph_x[i] <= tgt) {
+                            m_glyph_x[i] = tgt;
+                            m_glyph_delay[i] = ip;
+                            m_intro_phase = GAME_OVER_INTRO_WAIT;
                         }
                     }
                 }
@@ -410,17 +410,17 @@ void dScGameOver_c::UpdateIntro() {
         break;
 
     case GAME_OVER_INTRO_WAIT:
-        if (mGlyphDelay[0] != 0) {
-            mGlyphDelay[0]--;
+        if (m_glyph_delay[0] != 0) {
+            m_glyph_delay[0]--;
             return;
         }
-        this->mIntroPhase = GAME_OVER_INTRO_DONE;
-        gMainScreenLayers |= DISPLAY_LAYER_BG0;
-        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+        this->m_intro_phase = GAME_OVER_INTRO_DONE;
+        g_main_screen_layers |= DISPLAY_LAYER_BG0;
+        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         break;
     }
 }
 
 extern "C" {
-BaseSpawnInfo<dScGameOver_c> g_profile_GAME_OVER = {dScGameOver_c_classInit, 8, 11};
+BaseSpawnInfo<dScGameOver_c> g_profile_game_over = {d_sc_game_over_c_class_init, 8, 11};
 }

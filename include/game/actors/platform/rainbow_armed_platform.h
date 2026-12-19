@@ -5,16 +5,16 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjRc_Guruguru_c : dBgActor_c {
-    s16 mAngVelY;
+    s16 m_ang_vel_y;
 
     virtual ~daObjRc_Guruguru_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 };
 
-typedef char daObjRc_Guruguru_c_size_must_be_0x320[sizeof(daObjRc_Guruguru_c) == 0x320 ? 1 : -1];
+typedef char DaObjRcGuruguruCSizeMustBe0x320[sizeof(daObjRc_Guruguru_c) == 0x320 ? 1 : -1];
 
 #endif

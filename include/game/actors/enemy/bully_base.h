@@ -13,84 +13,84 @@ struct SharedFilePtr;
 struct BullyResourceConfig {
     SharedFilePtr *files[5];
 
-    s32 cylinderRadius;
-    s32 cylinderHeight;
-    s32 horzDecel;
-    s32 modelYOffset;
+    s32 cylinder_radius;
+    s32 cylinder_height;
+    s32 horz_decel;
+    s32 model_y_offset;
 
-    fx32 eggAimHeight;
-    s32 shadowRadius;
-    s32 cliffDown;
-    u32 particleId;
+    fx32 egg_aim_height;
+    s32 shadow_radius;
+    s32 cliff_down;
+    u32 particle_id;
 };
 
-typedef char BullyResourceConfig_size_must_be_0x34[sizeof(BullyResourceConfig) == 0x34 ? 1 : -1];
+typedef char BullyResourceConfigSizeMustBe0x34[sizeof(BullyResourceConfig) == 0x34 ? 1 : -1];
 
 struct daOts_c : dEnemyBase_c {
     struct Tail {
         u8  pad_000[0x398];
-        s32 mState;
+        s32 m_state;
 
-        Vector3 mPosBeforeMove;
+        Vector3 m_pos_before_move;
 
-        Vector3 mHomePos;
+        Vector3 m_home_pos;
 
-        Matrix4x3 mShadowMtx;
+        Matrix4x3 m_shadow_mtx;
 
-        s16 mHomeAngle;
+        s16 m_home_angle;
         u8  pad_3e6[0x2];
 
-        s32 mHorzDecel;
-        s32 mModelYOffset;
-        s32 mShadowRadius;
-        s32 mFloorY;
+        s32 m_horz_decel;
+        s32 m_model_y_offset;
+        s32 m_shadow_radius;
+        s32 m_floor_y;
         u8  pad_3f8[0x1];
 
-        u8  mHopCount;
+        u8  m_hop_count;
     };
 
     Tail &tail() { return *(Tail *)this; }
 
-    dExtAnmModel_c mAnmModel;
-    dBgCh_Actr        mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dBgCh_Actr        m_with_mesh_clsn;
 
-    BullyResourceConfig *mFileTable;
+    BullyResourceConfig *m_file_table;
 
-    u32                 mParticle0;
-    u32                 mParticle1;
-    dCcAc_c  mdCcAc_c;
-    dExtShadowModel_c         mShadowModel;
+    u32                 m_particle0;
+    u32                 m_particle1;
+    dCcAc_c  md_cc_ac_c;
+    dExtShadowModel_c         m_shadow_model;
 
     virtual ~daOts_c() {}
 
-    virtual int CleanupResources();
+    virtual int cleanup_resources();
     virtual int Render();
-    virtual int OnAimedAtWithEgg();
+    virtual int on_aimed_at_with_egg();
 
-    virtual void UpdateRunState();
-    virtual void UpdateDeathState();
-    virtual void PlayStepSound();
-    virtual void PlayHitSound();
-    virtual void PlayShellHitSound();
-    virtual void PlayDeathSound();
+    virtual void update_run_state();
+    virtual void update_death_state();
+    virtual void play_step_sound();
+    virtual void play_hit_sound();
+    virtual void play_shell_hit_sound();
+    virtual void play_death_sound();
 
-    virtual int InitResources() = 0;
+    virtual int init_resources() = 0;
     virtual int Behavior() = 0;
 
-    int InitResourcesCommon();
-    int BehaviorCommon();
-    void SpawnHitParticles(char *a1);
-    int TurnTowardPlayer(short step);
-    int UpdateDeathSink();
-    void UpdateModelAndShadow();
+    int init_resources_common();
+    int behavior_common();
+    void spawn_hit_particles(char *a1);
+    int turn_toward_player(short step);
+    int update_death_sink();
+    void update_model_and_shadow();
 
-    void CheckMarioCollision();
-    int ReturnHomeIfSafe();
+    void check_mario_collision();
+    int return_home_if_safe();
     void Step();
-    void CheckFloorDeath();
-    void ActChaseMario();
-    void ActKnockback();
-    void ActBackUp();
+    void check_floor_death();
+    void act_chase_mario();
+    void act_knockback();
+    void act_back_up();
 
     enum State {
         STATE_RETURN_HOME = 0,
@@ -102,9 +102,9 @@ struct daOts_c : dEnemyBase_c {
     };
 };
 
-typedef char daOts_c_size_must_be_0x398[sizeof(daOts_c) == 0x398 ? 1 : -1];
+typedef char DaOtsCSizeMustBe0x398[sizeof(daOts_c) == 0x398 ? 1 : -1];
 
-typedef daOts_c::Tail daOts_c_Tail;
-typedef char daOts_c_Tail_size_must_be_0x3fc[sizeof(daOts_c_Tail) == 0x3fc ? 1 : -1];
+typedef daOts_c::Tail DaOtsCTail;
+typedef char DaOtsCTailSizeMustBe0x3fc[sizeof(DaOtsCTail) == 0x3fc ? 1 : -1];
 
 #endif

@@ -14,7 +14,7 @@ struct RuntimeModel {
     ElemA *fc;
     int f10;
 
-    void BuildFromBmd(Desc *h, ElemA *arr);
+    void build_from_bmd(Desc *h, ElemA *arr);
 };
 
 #endif

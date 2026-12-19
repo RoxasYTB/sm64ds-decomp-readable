@@ -13,82 +13,82 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBmb_c : dEnemyBase_c {
-    dCcAc_c           mdCc_c;
-    dBgCh_Actr                 mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c                  mShadowModel;
+    dCcAc_c           md_cc_c;
+    dBgCh_Actr                 m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c                  m_shadow_model;
 
-    daPly_c *mChasePlayer;
+    daPly_c *m_chase_player;
 
-    daPly_c *mCarrier;
+    daPly_c *m_carrier;
 
-    Matrix4x3 mMatrix;
-    Vector3 mHomePos;
-    s32                          mCarryOff[3];
+    Matrix4x3 m_matrix;
+    Vector3 m_home_pos;
+    s32                          m_carry_off[3];
 
-    s32                          mState;
+    s32                          m_state;
 
-    s32 mHurtDamage;
-    u32                          mFuseSound;
-    u16                          mTurnTimer;
-    u16                          mFuse;
+    s32 m_hurt_damage;
+    u32                          m_fuse_sound;
+    u16                          m_turn_timer;
+    u16                          m_fuse;
 
-    u16                          mNoticeAngle;
+    u16                          m_notice_angle;
 
-    s16 mTargetAngY;
-    s16 mHomeAngleY;
-    u8                           mTurnCount;
-    u8                           mShouldRender;
-    u8                           mUnusedState;
-    u8                           mVariant;
+    s16 m_target_ang_y;
+    s16 m_home_angle_y;
+    u8                           m_turn_count;
+    u8                           m_should_render;
+    u8                           m_unused_state;
+    u8                           m_variant;
 
-    u8 mDetonate;
+    u8 m_detonate;
     u8                           pad_3f7;
-    u32                          mCarryParticle;
-    u32                          mFuseParticle;
+    u32                          m_carry_particle;
+    u32                          m_fuse_particle;
 
     virtual ~daBmb_c() {}
 
-    virtual s32   OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual s32   OnAimedAtWithEgg();
+    virtual s32   on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
     void State0();
     void State1();
     void State3();
     int  State4();
-    void State5();
+    void state5();
     void State2();
-    void BeginTurn();
-    void UpdateState();
-    void NoticePlayer();
+    void begin_turn();
+    void update_state();
+    void notice_player();
 
-    void BeginWalk();
+    void begin_walk();
 
-    int UpdateFuse();
+    int update_fuse();
     void Throw();
-    void PickUp(int);
+    void pick_up(int);
 
-    void UpdateShadow();
-    int UpdateInertVariant();
-    int UpdateEatenByYoshi();
-    void ExplodeWhenFallenBelowHome();
-    void CheckInteractions();
-    void UpdateAttachedPose();
+    void update_shadow();
+    int update_inert_variant();
+    int update_eaten_by_yoshi();
+    void explode_when_fallen_below_home();
+    void check_interactions();
+    void update_attached_pose();
 
-    void BeginCarried();
-    void BeginThrown();
-    void BeginRespawn();
-    void LightFuse(unsigned int);
-    void Explode();
-    void ChaseClosestPlayer();
+    void begin_carried();
+    void begin_thrown();
+    void begin_respawn();
+    void light_fuse(unsigned int);
+    void explode();
+    void chase_closest_player();
 };
 
-typedef char daBmb_c_size_must_be_0x400[sizeof(daBmb_c) == 0x400 ? 1 : -1];
+typedef char DaBmbCSizeMustBe0x400[sizeof(daBmb_c) == 0x400 ? 1 : -1];
 
 #endif

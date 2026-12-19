@@ -1,46 +1,46 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-void StrokePath_RemovePoint(Ov007StrokePath *path, int idx) {
+void stroke_path_remove_point(Ov007StrokePath *path, int idx) {
     int *lengths;
     int *xs;
     int *ys;
     unsigned short *angles;
     int i;
 
-    if (path->pointCount == 0)
+    if (path->point_count == 0)
         return;
-    if (idx >= path->pointCount)
+    if (idx >= path->point_count)
         return;
-    path->pointCount--;
-    if (idx == path->pointCount)
+    path->point_count--;
+    if (idx == path->point_count)
         return;
 
     i = (int)idx;
-    while (i < path->pointCount) {
+    while (i < path->point_count) {
         switch (path->representation) {
         case OV007_PATH_PLANAR:
-            xs = path->xCoords;
+            xs = path->x_coords;
             xs[i] = xs[i + 1];
-            ys = path->yCoords;
+            ys = path->y_coords;
             ys[i] = ys[i + 1];
-            angles = path->segmentAngles;
+            angles = path->segment_angles;
             angles[i] = angles[i + 1];
             break;
         case 1:
-            ((Vector3 *)path->pointStorage)[i] = ((Vector3 *)path->pointStorage)[i + 1];
+            ((Vector3 *)path->point_storage)[i] = ((Vector3 *)path->point_storage)[i + 1];
             break;
         }
-        lengths = path->segmentLengths;
+        lengths = path->segment_lengths;
         lengths[i] = lengths[i + 1];
         if (path->flags & OV007_PATH_HAS_PROGRESS)
-            path->progressThresholds[i] = path->progressThresholds[i + 1];
+            path->progress_thresholds[i] = path->progress_thresholds[i + 1];
         i++;
     }
 
     switch (path->representation) {
     case OV007_PATH_PLANAR:
-        StrokePath_UpdateSegment(path, idx);
+        stroke_path_update_segment(path, idx);
         break;
     case 1:
         break;

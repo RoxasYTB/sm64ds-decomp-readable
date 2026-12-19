@@ -1,4 +1,4 @@
-enum daObjFl_Ukiyuka_c_AssetId {
+enum DaObjFlUkiyukaCAssetId {
     ASSET_FL_SHISO_BMD = 0x0610,
     ASSET_FL_SHISO_KCL = 0x0611,
     ASSET_FL_UKI_YUKA_BMD = 0x0614,
@@ -10,60 +10,60 @@ enum daObjFl_Ukiyuka_c_AssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/collision/terrain_world.h"
 
-enum daObjFl_Ukiyuka_c_ActorId {
+enum DaObjFlUkiyukaCActorId {
     ACTOR_FL_UKIYUKA = 75,
     ACTOR_FL_UKIYUKA_L = 76,
 };
 
-extern "C" daObjUkiyuka_c::Resources sFlUkiyukaResources[];
-extern CLPS_Block sFlUkiYukaClpsBlock;
-extern CLPS_Block sFlShisoClpsBlock;
+extern "C" daObjUkiyuka_c::Resources s_fl_ukiyuka_resources[];
+extern CLPSBlock s_fl_uki_yuka_clps_block;
+extern CLPSBlock s_fl_shiso_clps_block;
 
 #pragma defer_codegen off
 
 daObjFl_Ukiyuka_c::~daObjFl_Ukiyuka_c() {}
 
-int daObjFl_Ukiyuka_c::CleanupResources() {
-    return CleanupResourcesFrom(&sFlUkiyukaResources[mVariant]);
+int daObjFl_Ukiyuka_c::cleanup_resources() {
+    return cleanup_resources_from(&s_fl_ukiyuka_resources[m_variant]);
 }
 
-enum { kBobAmplitude = 0x1051 };
+enum { BOB_AMPLITUDE = 0x1051 };
 
-int daObjFl_Ukiyuka_c::InitResources() {
+int daObjFl_Ukiyuka_c::init_resources() {
     switch (actorID) {
     case ACTOR_FL_UKIYUKA:
-        mVariant = 0;
-        mMeshCollider.SetClipRadius(FX32_CONST(1616));
+        m_variant = 0;
+        m_mesh_collider.set_clip_radius(FX32_CONST(1616));
         break;
     case ACTOR_FL_UKIYUKA_L:
-        mVariant = 1;
-        mMeshCollider.SetClipRadius(FX32_CONST(4096));
+        m_variant = 1;
+        m_mesh_collider.set_clip_radius(FX32_CONST(4096));
         break;
     }
-    return InitResourcesFrom(&sFlUkiyukaResources[mVariant], kBobAmplitude);
+    return init_resources_from(&s_fl_ukiyuka_resources[m_variant], BOB_AMPLITUDE);
 }
 
-ModelFile gFlUkiYukaModelFile(ASSET_FL_UKI_YUKA_BMD);
-ClsnFile gFlUkiYukaCollisionFile(ASSET_FL_UKI_YUKA_KCL);
-ModelFile gdaObjFl_UkiyukaFlShisoModelFile(ASSET_FL_SHISO_BMD);
-ClsnFile gdaObjFl_UkiyukaFlShisoCollisionFile(ASSET_FL_SHISO_KCL);
+ModelFile g_fl_uki_yuka_model_file(ASSET_FL_UKI_YUKA_BMD);
+ClsnFile g_fl_uki_yuka_collision_file(ASSET_FL_UKI_YUKA_KCL);
+ModelFile gda_obj_fl_ukiyuka_fl_shiso_model_file(ASSET_FL_SHISO_BMD);
+ClsnFile gda_obj_fl_ukiyuka_fl_shiso_collision_file(ASSET_FL_SHISO_KCL);
 
-daObjUkiyuka_c::Resources sFlUkiyukaResources[2] = {
-    {&gFlUkiYukaModelFile, &gFlUkiYukaCollisionFile, &sFlUkiYukaClpsBlock},
-    {&gdaObjFl_UkiyukaFlShisoModelFile, &gdaObjFl_UkiyukaFlShisoCollisionFile,
-     &sFlShisoClpsBlock},
+daObjUkiyuka_c::Resources s_fl_ukiyuka_resources[2] = {
+    {&g_fl_uki_yuka_model_file, &g_fl_uki_yuka_collision_file, &s_fl_uki_yuka_clps_block},
+    {&gda_obj_fl_ukiyuka_fl_shiso_model_file, &gda_obj_fl_ukiyuka_fl_shiso_collision_file,
+     &s_fl_shiso_clps_block},
 };
 
-daObjFl_Ukiyuka_c *daObjFl_Ukiyuka_c_classInit_FL_UKIYUKA_L(void) {
+daObjFl_Ukiyuka_c *da_obj_fl_ukiyuka_c_class_init_fl_ukiyuka_l(void) {
     return new daObjFl_Ukiyuka_c;
 }
 
-daObjFl_Ukiyuka_c *daObjFl_Ukiyuka_c_classInit_FL_UKIYUKA(void) {
+daObjFl_Ukiyuka_c *da_obj_fl_ukiyuka_c_class_init_fl_ukiyuka(void) {
     return new daObjFl_Ukiyuka_c;
 }
 
-extern "C" SpawnInfo<daObjFl_Ukiyuka_c> g_profile_FL_UKIYUKA = {
-    daObjFl_Ukiyuka_c_classInit_FL_UKIYUKA,
+extern "C" SpawnInfo<daObjFl_Ukiyuka_c> g_profile_fl_ukiyuka = {
+    da_obj_fl_ukiyuka_c_class_init_fl_ukiyuka,
     75,
     283,
     0x00000002,
@@ -72,8 +72,8 @@ extern "C" SpawnInfo<daObjFl_Ukiyuka_c> g_profile_FL_UKIYUKA = {
     0x02000000,
     0x00000000};
 
-extern "C" SpawnInfo<daObjFl_Ukiyuka_c> g_profile_FL_UKIYUKA_L = {
-    daObjFl_Ukiyuka_c_classInit_FL_UKIYUKA_L,
+extern "C" SpawnInfo<daObjFl_Ukiyuka_c> g_profile_fl_ukiyuka_l = {
+    da_obj_fl_ukiyuka_c_class_init_fl_ukiyuka_l,
     76,
     284,
     0x00000002,

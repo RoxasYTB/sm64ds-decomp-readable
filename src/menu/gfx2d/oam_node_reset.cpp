@@ -9,9 +9,9 @@ void Ov007OamNode::Reset() {
     flip = 0;
     priority = 0;
     mosaic = 0;
-    affineIndex = -1;
-    animCount = 0;
-    animIndex = 0;
+    affine_index = -1;
+    anim_count = 0;
+    anim_index = 0;
     mode = 0;
     rev = 0;
     paused = 0;
@@ -22,7 +22,7 @@ void Ov007OamNode::Reset() {
     next = prev;
     head = next;
     owner = head;
-    for (i = 0; i < animCount; i++) {
+    for (i = 0; i < anim_count; i++) {
         anims[i] = 0;
     }
 }

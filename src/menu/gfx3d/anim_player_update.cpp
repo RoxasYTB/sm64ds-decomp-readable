@@ -14,10 +14,10 @@ void Ov007AnimPlayer::Update() {
             int hit = 0;
             switch (state) {
             case ANIM_STATE_PLAYING:
-                framePos += speed;
-                if (framePos > last)
+                frame_pos += speed;
+                if (frame_pos > last)
                     hit = HIT_PAST_END;
-                else if (framePos < 0)
+                else if (frame_pos < 0)
                     hit = HIT_BELOW_START;
                 break;
             case ANIM_STATE_HELD:
@@ -42,11 +42,11 @@ void Ov007AnimPlayer::Update() {
                 }
                 if (hit == HIT_BELOW_START)
                     last = 0;
-                framePos = last;
+                frame_pos = last;
             }
         } else {
             this->flags = flags & ~1;
         }
     }
-    frame = framePos >> 12;
+    frame = frame_pos >> 12;
 }

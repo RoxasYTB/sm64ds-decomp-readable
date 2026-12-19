@@ -1,25 +1,25 @@
 _ZN19daObjKm1_Ukishima_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
 _ZN19daObjKm1_Ukishima_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
-_ZN19daObjKm1_Ukishima_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x0211123c
+_ZN19daObjKm1_Ukishima_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x0211123c
 _ZN19daObjKm1_Ukishima_c6RenderEv kind:function(arm,size=0x28) addr:0x02111280
 _ZN19daObjKm1_Ukishima_c8BehaviorEv kind:function(arm,size=0x78) addr:0x021112a8
-_ZN19daObjKm1_Ukishima_c13InitResourcesEv kind:function(arm,size=0xac) addr:0x02111320
-_Z29daObjKm1_Ukishima_c_classInitv kind:function(arm,size=0x30) addr:0x021113cc
+_ZN19daObjKm1_Ukishima_c14init_resourcesEv kind:function(arm,size=0xac) addr:0x02111320
+_Z32da_obj_km1_ukishima_c_class_initv kind:function(arm,size=0x30) addr:0x021113cc
 _ZN21daObjKm1_Kurumajiku_cD1Ev kind:function(arm,size=0x50) addr:0x021113fc
 _ZN21daObjKm1_Kurumajiku_cD0Ev kind:function(arm,size=0x64) addr:0x0211144c
-_ZN21daObjKm1_Kurumajiku_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x021114b0
-_ZN21daObjKm1_Kurumajiku_c13InitResourcesEv kind:function(arm,size=0x18) addr:0x021114c4
-_Z31daObjKm1_Kurumajiku_c_classInitv kind:function(arm,size=0x3c) addr:0x021114dc
+_ZN21daObjKm1_Kurumajiku_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x021114b0
+_ZN21daObjKm1_Kurumajiku_c14init_resourcesEv kind:function(arm,size=0x18) addr:0x021114c4
+_Z34da_obj_km1_kurumajiku_c_class_initv kind:function(arm,size=0x3c) addr:0x021114dc
 _ZN17daObjKm1_Kuruma_cD1Ev kind:function(arm,size=0x50) addr:0x02111518
 _ZN17daObjKm1_Kuruma_cD0Ev kind:function(arm,size=0x64) addr:0x02111568
-_ZN17daObjKm1_Kuruma_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x021115cc
-_ZN17daObjKm1_Kuruma_c13InitResourcesEv kind:function(arm,size=0x14) addr:0x021115e0
-_Z27daObjKm1_Kuruma_c_classInitv kind:function(arm,size=0x3c) addr:0x021115f4
+_ZN17daObjKm1_Kuruma_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x021115cc
+_ZN17daObjKm1_Kuruma_c14init_resourcesEv kind:function(arm,size=0x14) addr:0x021115e0
+_Z30da_obj_km1_kuruma_c_class_initv kind:function(arm,size=0x3c) addr:0x021115f4
 _ZN17daObjKm1_Dorifu_cD1Ev kind:function(arm,size=0x80) addr:0x02111630
 _ZN17daObjKm1_Dorifu_cD0Ev kind:function(arm,size=0x94) addr:0x021116b0
-_ZN17daObjKm1_Dorifu_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02111744
-_ZN17daObjKm1_Dorifu_c13InitResourcesEv kind:function(arm,size=0x14) addr:0x02111758
-_Z27daObjKm1_Dorifu_c_classInitv kind:function(arm,size=0x90) addr:0x0211176c
+_ZN17daObjKm1_Dorifu_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x02111744
+_ZN17daObjKm1_Dorifu_c14init_resourcesEv kind:function(arm,size=0x14) addr:0x02111758
+_Z30da_obj_km1_dorifu_c_class_initv kind:function(arm,size=0x90) addr:0x0211176c
 __sinit_dark_world_diamond_lift.cpp kind:function(arm,size=0x6c) addr:0x021117fc
 __sinit_dark_world_rickshaw_axle.cpp kind:function(arm,size=0x6c) addr:0x02111868
 __sinit_dark_world_rickshaw.cpp kind:function(arm,size=0x6c) addr:0x021118d4
@@ -28,50 +28,50 @@ __sinit_dark_world_stairs.cpp kind:function(arm,size=0x1a8) addr:0x02111940
 .p__sinit_dark_world_rickshaw_axle.cpp kind:data(word) addr:0x02111aec
 .p__sinit_dark_world_rickshaw.cpp kind:data(word) addr:0x02111af0
 .p__sinit_dark_world_stairs.cpp kind:data(word) addr:0x02111af4
-sKoopa1MapMinimapScales kind:data(any) addr:0x02111b00
-sKoopa1MapMinimapTiles kind:data(any) addr:0x02111b04
-sKoopa1MapObjTable kind:data(any) addr:0x02111b08
-sKoopa1MapArea0ObjTable kind:data(any) addr:0x02111b10
-sKoopa1MapAreas kind:data(any) addr:0x02111b18
-sKoopa1MapExits kind:data(any) addr:0x02111b24
-sKoopa1MapArea0ObjSubTables kind:data(any) addr:0x02111b34
-sKoopa1MapLevelInfo kind:data(any) addr:0x02111b44 ambiguous
-sKm1Dorifu1Clps kind:data(any) addr:0x02111b60
-sObjKm1KurumaClps kind:data(any) addr:0x02111b80
-sKm1Dorifu2Clps kind:data(any) addr:0x02111ba0
-sObjKm1KurumajikuClps kind:data(any) addr:0x02111bc0
-sKm1DeruClpsBlock kind:data(any) addr:0x02111be0 ambiguous
-sObjKm1UkishimaClps kind:data(any) addr:0x02111c00
-sKm1ShisoClpsBlock kind:data(any) addr:0x02111c20 ambiguous
-sKm1Dorifu0Clps kind:data(any) addr:0x02111c40
-sKm1Dorifu4Clps kind:data(any) addr:0x02111c60
-sKm1Dorifu3Clps kind:data(any) addr:0x02111c80
-sKoopa1MapObjSubTables kind:data(any) addr:0x02111ca0
-sKoopa1MapViews kind:data(any) addr:0x02111cc8
-sKoopa1MapEntrances kind:data(any) addr:0x02111d10
-sKoopa1MapClps kind:data(any) addr:0x02111d60
-sKoopa1MapArea0SimpleObjects kind:data(any) addr:0x02111dc0
-sKoopa1MapArea0Objects kind:data(any) addr:0x02111fd0
+s_koopa1_map_minimap_scales kind:data(any) addr:0x02111b00
+s_koopa1_map_minimap_tiles kind:data(any) addr:0x02111b04
+s_koopa1_map_obj_table kind:data(any) addr:0x02111b08
+s_koopa1_map_area0_obj_table kind:data(any) addr:0x02111b10
+s_koopa1_map_areas kind:data(any) addr:0x02111b18
+s_koopa1_map_exits kind:data(any) addr:0x02111b24
+s_koopa1_map_area0_obj_sub_tables kind:data(any) addr:0x02111b34
+s_koopa1_map_level_info kind:data(any) addr:0x02111b44 ambiguous
+s_km1_dorifu1_clps kind:data(any) addr:0x02111b60
+s_obj_km1_kuruma_clps kind:data(any) addr:0x02111b80
+s_km1_dorifu2_clps kind:data(any) addr:0x02111ba0
+s_obj_km1_kurumajiku_clps kind:data(any) addr:0x02111bc0
+s_km1_deru_clps_block kind:data(any) addr:0x02111be0 ambiguous
+s_obj_km1_ukishima_clps kind:data(any) addr:0x02111c00
+s_km1_shiso_clps_block kind:data(any) addr:0x02111c20 ambiguous
+s_km1_dorifu0_clps kind:data(any) addr:0x02111c40
+s_km1_dorifu4_clps kind:data(any) addr:0x02111c60
+s_km1_dorifu3_clps kind:data(any) addr:0x02111c80
+s_koopa1_map_obj_sub_tables kind:data(any) addr:0x02111ca0
+s_koopa1_map_views kind:data(any) addr:0x02111cc8
+s_koopa1_map_entrances kind:data(any) addr:0x02111d10
+s_koopa1_map_clps kind:data(any) addr:0x02111d60
+s_koopa1_map_area0_simple_objects kind:data(any) addr:0x02111dc0
+s_koopa1_map_area0_objects kind:data(any) addr:0x02111fd0
 _ZTI19daObjKm1_Ukishima_c kind:data(any) addr:0x02112270
 _ZTS19daObjKm1_Ukishima_c kind:data(any) addr:0x0211227c
-g_profile_KM1_UKISHIMA kind:data(any) addr:0x02112294 ambiguous
+g_profile_km1_ukishima kind:data(any) addr:0x02112294 ambiguous
 _ZTV19daObjKm1_Ukishima_c kind:data(any) addr:0x021122b8
 daObjKm1_Ukishima_c_vtblSlot26 kind:data(any) addr:0x02112320 ambiguous
 _ZTI21daObjKm1_Kurumajiku_c kind:data(any) addr:0x02112338
-sKm1KurumajikuResources kind:data(any) addr:0x02112344
+s_km1_kurumajiku_resources kind:data(any) addr:0x02112344
 _ZTS21daObjKm1_Kurumajiku_c kind:data(any) addr:0x02112350
 daObjKm1_Kurumajiku_c_typeNameTail0x8 kind:data(any) addr:0x02112358 ambiguous
-g_profile_KM1_KURUMAJIKU kind:data(any) addr:0x02112368 ambiguous
+g_profile_km1_kurumajiku kind:data(any) addr:0x02112368 ambiguous
 _ZTV21daObjKm1_Kurumajiku_c kind:data(any) addr:0x0211238c
 daObjKm1_Kurumajiku_c_vtblSlot22 kind:data(any) addr:0x021123e4 ambiguous
 daObjKm1_Kurumajiku_c_vtblSlot26 kind:data(any) addr:0x021123f4 ambiguous
 daObjKm1_Kurumajiku_c_vtblSlot30 kind:data(any) addr:0x02112404 ambiguous
 _ZTI17daObjKm1_Kuruma_c kind:data(any) addr:0x0211240c
-sKm1KurumaResources kind:data(any) addr:0x02112418
+s_km1_kuruma_resources kind:data(any) addr:0x02112418
 _ZTS17daObjKm1_Kuruma_c kind:data(any) addr:0x02112424
 daObjKm1_Kuruma_c_typeNameTail0x4 kind:data(any) addr:0x02112428 ambiguous
 daObjKm1_Kuruma_c_typeNameTail0x10 kind:data(any) addr:0x02112434 ambiguous
-g_profile_KM1_KURUMA kind:data(any) addr:0x02112438 ambiguous
+g_profile_km1_kuruma kind:data(any) addr:0x02112438 ambiguous
 _ZTV17daObjKm1_Kuruma_c kind:data(any) addr:0x0211245c
 daObjKm1_Kuruma_c_vtblSlot2 kind:data(any) addr:0x02112464 ambiguous
 daObjKm1_Kuruma_c_vtblSlot14 kind:data(any) addr:0x02112494 ambiguous
@@ -80,32 +80,32 @@ daObjKm1_Kuruma_c_vtblSlot26 kind:data(any) addr:0x021124c4 ambiguous
 daObjKm1_Kuruma_c_vtblSlot30 kind:data(any) addr:0x021124d4 ambiguous
 _ZTI17daObjKm1_Dorifu_c kind:data(any) addr:0x021124dc
 _ZTS17daObjKm1_Dorifu_c kind:data(any) addr:0x021124e8
-g_profile_KM1_DORIFU kind:data(any) addr:0x021124fc
-sKm1DorifuResources kind:data(any) addr:0x02112518
+g_profile_km1_dorifu kind:data(any) addr:0x021124fc
+s_km1_dorifu_resources kind:data(any) addr:0x02112518
 _ZTV17daObjKm1_Dorifu_c kind:data(any) addr:0x0211255c
 daObjKm1_Dorifu_c_vtblZeroPadding0x80 kind:data(any) addr:0x021125dc ambiguous
-gKm1UkishimaCollisionFile kind:bss addr:0x021125e0
-gKm1UkishimaModelFile kind:bss addr:0x021125e8
+g_km1_ukishima_collision_file kind:bss addr:0x021125e0
+g_km1_ukishima_model_file kind:bss addr:0x021125e8
 @378 kind:bss addr:0x021125f0
 @379 kind:bss addr:0x021125fc
-gKm1KurumajikuCollisionFile kind:bss addr:0x02112608
-gKm1KurumajikuModelFile kind:bss addr:0x02112610
+g_km1_kurumajiku_collision_file kind:bss addr:0x02112608
+g_km1_kurumajiku_model_file kind:bss addr:0x02112610
 @99 kind:bss addr:0x02112618
 @98 kind:bss addr:0x02112624
-gKm1KurumaCollisionFile kind:bss addr:0x02112630
-gKm1KurumaModelFile kind:bss addr:0x02112638
+g_km1_kuruma_collision_file kind:bss addr:0x02112630
+g_km1_kuruma_model_file kind:bss addr:0x02112638
 @615 kind:bss addr:0x02112640
 @614 kind:bss addr:0x0211264c
-gKm1Dorifu1CollisionFile kind:bss addr:0x02112658
-gKm1Dorifu4CollisionFile kind:bss addr:0x02112660
-gKm1Dorifu2ModelFile kind:bss addr:0x02112668
-gKm1Dorifu2CollisionFile kind:bss addr:0x02112670
-gKm1Dorifu0CollisionFile kind:bss addr:0x02112678
-gKm1Dorifu1ModelFile kind:bss addr:0x02112680
-gKm1Dorifu3ModelFile kind:bss addr:0x02112688
-gKm1Dorifu4ModelFile kind:bss addr:0x02112690
-gKm1Dorifu3CollisionFile kind:bss addr:0x02112698
-gKm1Dorifu0ModelFile kind:bss addr:0x021126a0
+g_km1_dorifu1_collision_file kind:bss addr:0x02112658
+g_km1_dorifu4_collision_file kind:bss addr:0x02112660
+g_km1_dorifu2_model_file kind:bss addr:0x02112668
+g_km1_dorifu2_collision_file kind:bss addr:0x02112670
+g_km1_dorifu0_collision_file kind:bss addr:0x02112678
+g_km1_dorifu1_model_file kind:bss addr:0x02112680
+g_km1_dorifu3_model_file kind:bss addr:0x02112688
+g_km1_dorifu4_model_file kind:bss addr:0x02112690
+g_km1_dorifu3_collision_file kind:bss addr:0x02112698
+g_km1_dorifu0_model_file kind:bss addr:0x021126a0
 @348 kind:bss addr:0x021126a8
 @349 kind:bss addr:0x021126b4
 @350 kind:bss addr:0x021126c0

@@ -14,147 +14,147 @@ struct Puff {
 
     int x;
     int y;
-    int mVelX;
-    int mVelY;
-    int mSpread;
-    int mScale;
-    short mActive;
-    short mIndex;
-    short mAngle;
-    short mTimer;
+    int m_vel_x;
+    int m_vel_y;
+    int m_spread;
+    int m_scale;
+    short m_active;
+    short m_index;
+    short m_angle;
+    short m_timer;
 
     void Draw();
     void Update();
-    void Clear();
+    void clear();
 };
 
 extern "C" {
-int GetGameLanguage(void);
-void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
+int get_game_language(void);
+void hud_render_sprite(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 
-extern "C" OamAttr sPuffGermanSprite1[3];
-extern "C" OamAttr sPuffGermanSprite2[3];
-extern "C" OamAttr sPuffItalianSprite1[3];
-extern "C" OamAttr sPuffFrenchSprite1[3];
-extern "C" OamAttr sPuffEnglishSprite0[3];
-extern "C" OamAttr sPuffFrenchSprite0[3];
-extern "C" OamAttr sPuffFrenchSprite2[3];
-extern "C" OamAttr sPuffSpanishSprite2[3];
-extern "C" OamAttr sPuffSpanishSprite1[3];
-extern "C" OamAttr sPuffEnglishSprite2[3];
-extern "C" OamAttr sPuffSpanishSprite0[3];
-extern "C" OamAttr sPuffGermanSprite0[3];
-extern "C" OamAttr sPuffEnglishSprite1[3];
-extern "C" OamAttr sPuffItalianSprite0[3];
-extern "C" OamAttr sPuffItalianSprite2[3];
-extern "C" OamAttr *sPuffSpritesItalian[3];
-extern "C" OamAttr *sPuffSpritesGerman[3];
-extern "C" OamAttr *sPuffSpritesEnglish[3];
-extern "C" OamAttr *sPuffSpritesSpanish[3];
-extern "C" OamAttr *sPuffSpritesFrench[3];
+extern "C" OamAttr s_puff_german_sprite1[3];
+extern "C" OamAttr s_puff_german_sprite2[3];
+extern "C" OamAttr s_puff_italian_sprite1[3];
+extern "C" OamAttr s_puff_french_sprite1[3];
+extern "C" OamAttr s_puff_english_sprite0[3];
+extern "C" OamAttr s_puff_french_sprite0[3];
+extern "C" OamAttr s_puff_french_sprite2[3];
+extern "C" OamAttr s_puff_spanish_sprite2[3];
+extern "C" OamAttr s_puff_spanish_sprite1[3];
+extern "C" OamAttr s_puff_english_sprite2[3];
+extern "C" OamAttr s_puff_spanish_sprite0[3];
+extern "C" OamAttr s_puff_german_sprite0[3];
+extern "C" OamAttr s_puff_english_sprite1[3];
+extern "C" OamAttr s_puff_italian_sprite0[3];
+extern "C" OamAttr s_puff_italian_sprite2[3];
+extern "C" OamAttr *s_puff_sprites_italian[3];
+extern "C" OamAttr *s_puff_sprites_german[3];
+extern "C" OamAttr *s_puff_sprites_english[3];
+extern "C" OamAttr *s_puff_sprites_spanish[3];
+extern "C" OamAttr *s_puff_sprites_french[3];
 
-OamAttr **sPuffSprites[5] = {
-    sPuffSpritesEnglish, sPuffSpritesSpanish, sPuffSpritesFrench,
-    sPuffSpritesGerman, sPuffSpritesItalian,
+OamAttr **s_puff_sprites[5] = {
+    s_puff_sprites_english, s_puff_sprites_spanish, s_puff_sprites_french,
+    s_puff_sprites_german, s_puff_sprites_italian,
 };
 
-int sPuffNextIndex;
-OamAttr **sPuffXTable;
-Puff sPuffs[PUFF_COUNT];
+int s_puff_next_index;
+OamAttr **s_puff_x_table;
+Puff s_puffs[PUFF_COUNT];
 
-void Puff_Spawn(int x, int y) {
+void puff_spawn(int x, int y) {
     int i;
     int v;
 
-    if (sPuffNextIndex >= PUFF_COUNT) {
+    if (s_puff_next_index >= PUFF_COUNT) {
         return;
     }
     for (i = 0; i < PUFF_COUNT; i++) {
-        if (sPuffs[i].mActive != 0) {
+        if (s_puffs[i].m_active != 0) {
             continue;
         }
-        sPuffs[i].mIndex = sPuffNextIndex;
-        sPuffs[i].x = x << 12;
-        v = sPuffs[i].x;
+        s_puffs[i].m_index = s_puff_next_index;
+        s_puffs[i].x = x << 12;
+        v = s_puffs[i].x;
         if (v < PUFF_MIN_X) {
             v = PUFF_MIN_X;
         } else if (v > PUFF_MAX_X) {
             v = PUFF_MAX_X;
         }
-        sPuffs[i].x = v;
-        sPuffs[i].y = y << 12;
-        sPuffs[i].mVelX = 0;
-        sPuffs[i].mVelY = -FX32_CONST(0.25);
-        sPuffs[i].mActive = 1;
-        sPuffs[i].mAngle = 0;
-        sPuffs[i].mScale = FX32_CONST(1.0);
-        sPuffs[i].mSpread = FX32_CONST(48);
-        sPuffs[i].mTimer = PUFF_FRAMES;
-        sPuffNextIndex++;
+        s_puffs[i].x = v;
+        s_puffs[i].y = y << 12;
+        s_puffs[i].m_vel_x = 0;
+        s_puffs[i].m_vel_y = -FX32_CONST(0.25);
+        s_puffs[i].m_active = 1;
+        s_puffs[i].m_angle = 0;
+        s_puffs[i].m_scale = FX32_CONST(1.0);
+        s_puffs[i].m_spread = FX32_CONST(48);
+        s_puffs[i].m_timer = PUFF_FRAMES;
+        s_puff_next_index++;
         return;
     }
 }
 
-void Puff::Clear() {
-    mActive = 0;
+void Puff::clear() {
+    m_active = 0;
 }
 
 void Puff::Update() {
-    if (mActive == 0)
+    if (m_active == 0)
         return;
-    mAngle += DEG(2.8125);
-    mSpread = FX_MUL(mSpread, mScale);
-    mVelY -= FX32_CONST(0.015625);
-    ApproachLinear(mScale, FX32_CONST(0.5), FX32_CONST(0.00390625));
-    if (ApproachLinear2(mTimer, 0, 1) != 0) {
-        if (mIndex != PUFF_COUNT - 1)
-            mActive = 0;
+    m_angle += DEG(2.8125);
+    m_spread = FX_MUL(m_spread, m_scale);
+    m_vel_y -= FX32_CONST(0.015625);
+    approach_linear(m_scale, FX32_CONST(0.5), FX32_CONST(0.00390625));
+    if (approach_linear2(m_timer, 0, 1) != 0) {
+        if (m_index != PUFF_COUNT - 1)
+            m_active = 0;
     } else {
-        x += mVelX;
-        y += mVelY;
+        x += m_vel_x;
+        y += m_vel_y;
     }
 }
 
 void Puff::Draw() {
     OamAttr *sprite;
     int sine;
-    int offsetX;
-    int drawX;
-    if (mActive == 0)
+    int offset_x;
+    int draw_x;
+    if (m_active == 0)
         return;
-    if (sPuffXTable != 0) {
-        sprite = sPuffXTable[mIndex];
+    if (s_puff_x_table != 0) {
+        sprite = s_puff_x_table[m_index];
     } else {
-        int language = GetGameLanguage();
-        sprite = sPuffSprites[language][mIndex];
+        int language = get_game_language();
+        sprite = s_puff_sprites[language][m_index];
     }
-    sine = FX_SinIdx((unsigned short)mAngle >> 4);
-    offsetX = FX_MUL(mSpread, sine);
-    drawX = x + offsetX;
-    Hud_RenderSprite(sprite, drawX >> 12, y >> 12, -1, -1);
+    sine = FX_SinIdx((unsigned short)m_angle >> 4);
+    offset_x = FX_MUL(m_spread, sine);
+    draw_x = x + offset_x;
+    hud_render_sprite(sprite, draw_x >> 12, y >> 12, -1, -1);
 }
 
-void Puff_ClearAll(int nextIndex, OamAttr **xTable) {
+void puff_clear_all(int next_index, OamAttr **x_table) {
     int i;
     for (i = 0; i < PUFF_COUNT; i++) {
-        sPuffs[i].Clear();
+        s_puffs[i].clear();
     }
-    sPuffNextIndex = nextIndex;
-    sPuffXTable = xTable;
+    s_puff_next_index = next_index;
+    s_puff_x_table = x_table;
 }
 
-void Puff_UpdateAll(void) {
+void puff_update_all(void) {
     int i;
     for (i = 0; i < PUFF_COUNT; i++) {
-        sPuffs[i].Update();
+        s_puffs[i].Update();
     }
 }
 
-void Puff_DrawAll(void) {
+void puff_draw_all(void) {
     int i;
     for (i = PUFF_COUNT - 1; i >= 0; i--) {
-        sPuffs[i].Draw();
+        s_puffs[i].Draw();
     }
 }
 
@@ -162,106 +162,106 @@ inline Puff::~Puff() {}
 
 inline Puff::Puff() {}
 
-OamAttr sPuffGermanSprite1[3] = {
+OamAttr s_puff_german_sprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffGermanSprite2[3] = {
+OamAttr s_puff_german_sprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffItalianSprite1[3] = {
+OamAttr s_puff_italian_sprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0040, 0x0000},
     {0x40f8, 0x81f8, 0x0044, 0xffff},
 };
-OamAttr sPuffFrenchSprite1[3] = {
+OamAttr s_puff_french_sprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffEnglishSprite0[3] = {
+OamAttr s_puff_english_sprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffFrenchSprite0[3] = {
+OamAttr s_puff_french_sprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffFrenchSprite2[3] = {
+OamAttr s_puff_french_sprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffSpanishSprite2[3] = {
+OamAttr s_puff_spanish_sprite2[3] = {
     {0x00f8, 0x41d8, 0x001c, 0x0000},
     {0x40f8, 0x81e8, 0x0040, 0x0000},
     {0x40f8, 0x8008, 0x0044, 0xffff},
 };
-OamAttr sPuffSpanishSprite1[3] = {
+OamAttr s_puff_spanish_sprite1[3] = {
     {0x00f8, 0x41d8, 0x001a, 0x0000},
     {0x40f8, 0x81e8, 0x0040, 0x0000},
     {0x40f8, 0x8008, 0x0044, 0xffff},
 };
-OamAttr sPuffEnglishSprite2[3] = {
+OamAttr s_puff_english_sprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffSpanishSprite0[3] = {
+OamAttr s_puff_spanish_sprite0[3] = {
     {0x00f8, 0x41d8, 0x0018, 0x0000},
     {0x40f8, 0x81e8, 0x0000, 0x0000},
     {0x40f8, 0x8008, 0x0004, 0xffff},
 };
-OamAttr sPuffGermanSprite0[3] = {
+OamAttr s_puff_german_sprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffEnglishSprite1[3] = {
+OamAttr s_puff_english_sprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffItalianSprite0[3] = {
+OamAttr s_puff_italian_sprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr sPuffItalianSprite2[3] = {
+OamAttr s_puff_italian_sprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0040, 0x0000},
     {0x40f8, 0x81f8, 0x0044, 0xffff},
 };
 
-OamAttr *sPuffSpritesItalian[3] = {
-    sPuffItalianSprite0,
-    sPuffItalianSprite1,
-    sPuffItalianSprite2,
+OamAttr *s_puff_sprites_italian[3] = {
+    s_puff_italian_sprite0,
+    s_puff_italian_sprite1,
+    s_puff_italian_sprite2,
 };
-OamAttr *sPuffSpritesGerman[3] = {
-    sPuffGermanSprite0,
-    sPuffGermanSprite1,
-    sPuffGermanSprite2,
+OamAttr *s_puff_sprites_german[3] = {
+    s_puff_german_sprite0,
+    s_puff_german_sprite1,
+    s_puff_german_sprite2,
 };
-OamAttr *sPuffSpritesEnglish[3] = {
-    sPuffEnglishSprite0,
-    sPuffEnglishSprite1,
-    sPuffEnglishSprite2,
+OamAttr *s_puff_sprites_english[3] = {
+    s_puff_english_sprite0,
+    s_puff_english_sprite1,
+    s_puff_english_sprite2,
 };
-OamAttr *sPuffSpritesSpanish[3] = {
-    sPuffSpanishSprite0,
-    sPuffSpanishSprite1,
-    sPuffSpanishSprite2,
+OamAttr *s_puff_sprites_spanish[3] = {
+    s_puff_spanish_sprite0,
+    s_puff_spanish_sprite1,
+    s_puff_spanish_sprite2,
 };
-OamAttr *sPuffSpritesFrench[3] = {
-    sPuffFrenchSprite0,
-    sPuffFrenchSprite1,
-    sPuffFrenchSprite2,
+OamAttr *s_puff_sprites_french[3] = {
+    s_puff_french_sprite0,
+    s_puff_french_sprite1,
+    s_puff_french_sprite2,
 };
 
-short sTrmpGoalRow[2];
+short s_trmp_goal_row[2];

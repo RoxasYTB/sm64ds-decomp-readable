@@ -6,16 +6,16 @@
 
 #ifndef VECTOR3_16F_DEFINED
 #define VECTOR3_16F_DEFINED
-struct Vector3_16f { s16 x, y, z; };
+struct Vector316f { s16 x, y, z; };
 #endif
 
 namespace Particle {
 struct ParticleNode {
     ParticleNode *next;
     ParticleNode *previous;
-    Vector3 positionAsr3;
-    Vector3 offsetAsr3;
-    Vector3 velocityAsr3;
+    Vector3 position_asr3;
+    Vector3 offset_asr3;
+    Vector3 velocity_asr3;
 
     u16 lifetime;
     u16 age;
@@ -45,8 +45,8 @@ struct System {
         struct {
             u32 terminate : 1;
             u32 stopGenerate : 1;
-            u32 skipUpdate : 1;
-            u32 skipDraw : 1;
+            u32 skip_update : 1;
+            u32 skip_draw : 1;
             u32 : 28;
         };
     };
@@ -56,7 +56,7 @@ struct System {
 
     u16 age;
     s16 callbackValue;
-    Vector3_16f direction;
+    Vector316f direction;
     u8 pad_042[0x02];
 
     s32 emitRadius;
@@ -72,47 +72,47 @@ struct System {
     u8 baseAlpha;
     u8 pad_05a[0x02];
 
-    Vector3_16f basisU;
-    Vector3_16f basisV;
+    Vector316f basisU;
+    Vector316f basisV;
     void (*callback)(void *);
     u8 pad_06c[0x08];
     PolygonIDs polygonIDs;
 
-    static System *FromUniqueID(u32 uniqueID);
-    static void *NewSimple(u32, fx32, fx32, fx32);
+    static System *from_unique_id(u32 unique_id);
+    static void *new_simple(u32, fx32, fx32, fx32);
 
-    static inline void *NewSimple(u32, const Vector3 &);
-    static int New(u32, u32, fx32, fx32, fx32, const Vector3_16f *, dPa_c::level_c::callback_c *);
-    static u32 NewRipple(fx32, fx32, fx32);
-    static void NewBigSplash(fx32, fx32, fx32);
+    static inline void *new_simple(u32, const Vector3 &);
+    static int New(u32, u32, fx32, fx32, fx32, const Vector316f *, dPa_c::level_c::callback_c *);
+    static u32 new_ripple(fx32, fx32, fx32);
+    static void new_big_splash(fx32, fx32, fx32);
 
-    static u32 NewCheckWater(u32, u32, fx32, fx32, fx32, const Vector3_16f *);
-    static u32 NewCheckWaterRipple(u32, u32, fx32, fx32, fx32, const Vector3_16f *);
-    static u32 NewFitWater(u32, u32, fx32, fx32, fx32, const Vector3_16f *);
-    static u32 NewFitWaterRaised(u32, u32, fx32, fx32, fx32, const Vector3_16f *);
-    static u32 NewCheckYogan(u32, u32, fx32, fx32, fx32, const Vector3_16f *);
-    static u32 NewCleanParticle(u32, u32, fx32, fx32, fx32, const Vector3_16f *);
+    static u32 new_check_water(u32, u32, fx32, fx32, fx32, const Vector316f *);
+    static u32 new_check_water_ripple(u32, u32, fx32, fx32, fx32, const Vector316f *);
+    static u32 new_fit_water(u32, u32, fx32, fx32, fx32, const Vector316f *);
+    static u32 new_fit_water_raised(u32, u32, fx32, fx32, fx32, const Vector316f *);
+    static u32 new_check_yogan(u32, u32, fx32, fx32, fx32, const Vector316f *);
+    static u32 new_clean_particle(u32, u32, fx32, fx32, fx32, const Vector316f *);
 
-    static u32 NewSplash(fx32, fx32, fx32);
-    static u32 NewBubble(fx32, fx32, fx32);
+    static u32 new_splash(fx32, fx32, fx32);
+    static u32 new_bubble(fx32, fx32, fx32);
 
-    static inline u32 NewBubble(const Vector3 &);
-    static u32 NewRedFlame(fx32, fx32, fx32);
-    static u32 NewBlueFlame(fx32, fx32, fx32);
-    static void NewFlamethrowerRedA(fx32, fx32, fx32, s16, s16);
-    static void NewFlamethrowerRedB(fx32, fx32, fx32, s16, s16);
-    static void NewFlamethrowerBlueA(fx32, fx32, fx32, s16, s16);
-    static void NewFlamethrowerBlueB(fx32, fx32, fx32, s16, s16);
+    static inline u32 new_bubble(const Vector3 &);
+    static u32 new_red_flame(fx32, fx32, fx32);
+    static u32 new_blue_flame(fx32, fx32, fx32);
+    static void new_flamethrower_red_a(fx32, fx32, fx32, s16, s16);
+    static void new_flamethrower_red_b(fx32, fx32, fx32, s16, s16);
+    static void new_flamethrower_blue_a(fx32, fx32, fx32, s16, s16);
+    static void new_flamethrower_blue_b(fx32, fx32, fx32, s16, s16);
 
-    static u32 NewWeather(u32, u32, fx32, fx32, fx32, const Vector3_16f *, u8);
+    static u32 new_weather(u32, u32, fx32, fx32, fx32, const Vector316f *, u8);
 };
 
-void RunningSlidingDustAt(fx32, fx32, fx32);
-void MegaRunningSlidingDustAt(fx32, fx32, fx32);
+void running_sliding_dust_at(fx32, fx32, fx32);
+void mega_running_sliding_dust_at(fx32, fx32, fx32);
 
-typedef char System_size_must_be_0x78[sizeof(System) == 0x78 ? 1 : -1];
+typedef char SystemSizeMustBe0x78[sizeof(System) == 0x78 ? 1 : -1];
 }
 
-extern "C" dPa_c *gParticleControl;
+extern "C" dPa_c *g_particle_control;
 
 #endif

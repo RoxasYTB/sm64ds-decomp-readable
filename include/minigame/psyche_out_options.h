@@ -11,25 +11,25 @@ struct dMgPsOpt_c {
         void Render();
     };
 
-    TouchIcon_c mIcons[8];
+    TouchIcon_c m_icons[8];
 
-    s32 mIconCount;
-    u8 mActive;
-    u8 mCloseTimer;
+    s32 m_icon_count;
+    u8 m_active;
+    u8 m_close_timer;
     u8 pad_126[0x2];
 
     dMgPsOpt_c();
     ~dMgPsOpt_c();
-    void Open();
+    void open();
     void Close();
     u8 Update();
     int Draw();
-    int IsIdle();
+    int is_idle();
 };
 
-typedef char dMgPsOpt_TouchIcon_c_size_must_be_0x24[
+typedef char DMgPsOptTouchIconCSizeMustBe0x24[
     sizeof(dMgPsOpt_c::TouchIcon_c) == 0x24 ? 1 : -1];
-typedef char dMgPsOpt_c_size_must_be_0x128[
+typedef char DMgPsOptCSizeMustBe0x128[
     sizeof(dMgPsOpt_c) == 0x128 ? 1 : -1];
 
 #endif

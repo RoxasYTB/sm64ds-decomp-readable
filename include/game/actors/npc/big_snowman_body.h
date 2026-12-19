@@ -9,19 +9,19 @@
 #include "engine/path/path_cursor.h"
 
 struct daBgSnmBdy_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mCylinder;
-    dBgCh_Actr mWithMeshClsn;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c m_cylinder;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 mHomePos;
-    s16 mHomeAngleX;
-    s16 mHomeAngleY;
-    s16 mHomeAngleZ;
-    u8 mPad34e[0x2];
-    Matrix4x3 mShadowMat;
-    PathPtr mPath;
-    s32 mPathNode;
+    Vector3 m_home_pos;
+    s16 m_home_angle_x;
+    s16 m_home_angle_y;
+    s16 m_home_angle_z;
+    u8 m_pad34_e[0x2];
+    Matrix4x3 m_shadow_mat;
+    PathPtr m_path;
+    s32 m_path_node;
 
     typedef int (daBgSnmBdy_c::*StateFunc)();
 
@@ -29,52 +29,52 @@ struct daBgSnmBdy_c : dActor_c {
         StateFunc init;
         StateFunc behavior;
     };
-    StateEntry *mState;
-    daPly_c *mTalkPlayer;
-    s32 mStateValue;
-    s32 mRadius;
-    u32 mSoundID;
-    u16 mStateTimer;
-    u8 mSubstate;
-    u8 mPlayerReachedPath;
-    u8 mUnusedTimer;
-    u8 mPad3a5[0x3];
+    StateEntry *m_state;
+    daPly_c *m_talk_player;
+    s32 m_state_value;
+    s32 m_radius;
+    u32 m_sound_id;
+    u16 m_state_timer;
+    u8 m_substate;
+    u8 m_player_reached_path;
+    u8 m_unused_timer;
+    u8 m_pad3_a5[0x3];
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    int InitState0();
+    int init_state0();
     int State0();
-    int InitState1();
+    int init_state1();
     int State1();
-    int InitState2();
+    int init_state2();
     int State2();
-    int InitState3();
+    int init_state3();
     int State3();
-    int InitState4();
+    int init_state4();
     int State4();
-    int InitState5();
-    int State5();
+    int init_state5();
+    int state5();
 
-    int IsPlayerNearCenter();
-    void UpdateRollAngle();
-    int AdvancePath();
-    int HurtPlayer();
+    int is_player_near_center();
+    void update_roll_angle();
+    int advance_path();
+    int hurt_player();
 
-    void UpdateGroundCollision(dBgCh_Actr *collision);
-    void UpdateModel();
-    void CallStateBehavior();
-    void CallStateInit();
+    void update_ground_collision(dBgCh_Actr *collision);
+    void update_model();
+    void call_state_behavior();
+    void call_state_init();
 
-    void SetState(int state);
+    void set_state(int state);
 
     virtual ~daBgSnmBdy_c() {}
 };
 
-typedef char daBgSnmBdy_c_size_must_be_0x3a8[
+typedef char DaBgSnmBdyCSizeMustBe0x3a8[
     sizeof(daBgSnmBdy_c) == 0x3a8 ? 1 : -1];
 
 #endif

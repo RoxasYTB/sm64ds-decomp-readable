@@ -1,4 +1,4 @@
-enum daObjSwitch_c_AssetId {
+enum DaObjSwitchCAssetId {
     ASSET_OBJ_BOX_SWITCH_BMD = 0x045c,
     ASSET_OBJ_BOX_SWITCH_KCL = 0x045d,
     ASSET_OBJ_STAR_SWITCH_BMD = 0x048f,
@@ -47,134 +47,134 @@ enum daObjSwitch_c_AssetId {
 #define OBJ_SWITCH_MUSIC_DUCK_RATE 0xc999
 #define OBJ_SWITCH_FAST_TICK_FRAMES 45
 
-enum daObjSwitch_c_ActorId {
+enum DaObjSwitchCActorId {
     ACTOR_HANSWITCH = 11,
     ACTOR_STAR_SWITCH = 12,
     ACTOR_STAR = 178,
     ACTOR_PLAYER = 191,
 };
 
-namespace Event { int ClearBit(unsigned int bit); void SetBit(unsigned int bit); }
+namespace Event { int clear_bit(unsigned int bit); void set_bit(unsigned int bit); }
 
 extern "C" {
-extern u32 gNextActorUpdateMask;
-extern signed char gCurrentSublevel;
-extern ModelFile gStarBoxModelFile;
-extern daObjSwitch_c::Resources gSwitchResources[];
-extern daObjSwitch_c::StateEntry sSwitchStates[];
+extern u32 g_next_actor_update_mask;
+extern signed char g_current_sublevel;
+extern ModelFile g_star_box_model_file;
+extern daObjSwitch_c::Resources g_switch_resources[];
+extern daObjSwitch_c::StateEntry s_switch_states[];
 
 #define SWITCH_TYPE_PERMANENT 0
 #define SWITCH_TYPE_HOLD 1
 #define SWITCH_TYPE_STAR 2
 
-enum daObjSwitch_c_State {
+enum DaObjSwitchCState {
     SWITCH_STATE_IDLE = 0,
     SWITCH_STATE_PRESSED = 1,
     SWITCH_STATE_TICKING = 2,
     SWITCH_STATE_UNPRESSED = 3,
     SWITCH_STATE_EXPIRED = 4,
 };
-extern ModelFile gObjBoxSwitchModelFile;
-extern ClsnFile gObjBoxSwitchCollisionFile;
-extern ModelFile gObjStarSwitchModelFile;
-extern ClsnFile gObjStarSwitchCollisionFile;
+extern ModelFile g_obj_box_switch_model_file;
+extern ClsnFile g_obj_box_switch_collision_file;
+extern ModelFile g_obj_star_switch_model_file;
+extern ClsnFile g_obj_star_switch_collision_file;
 extern void hold_d_a_obj_switch(void *self, void *file, const Matrix4x3 *matrix, int scale,
                                 s16 angle, void *clps);
-int PlayBank2IfNotActive(int handle, int sound, short arg);
+int play_bank2_if_not_active(int handle, int sound, short arg);
 }
-unsigned char IsAreaShowing(int area);
-void LoadSilverStarAndNumber();
-void UnloadSilverStarAndNumber();
+unsigned char is_area_showing(int area);
+void load_silver_star_and_number();
+void unload_silver_star_and_number();
 
-static inline int IsStarSwitch(dActor_c *actor) {
+static inline int is_star_switch(dActor_c *actor) {
     return actor->actorID == ACTOR_STAR_SWITCH;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daObjSwitch_c *daObjSwitch_c_classInit_HANSWITCH(void) {
+daObjSwitch_c *da_obj_switch_c_class_init_hanswitch(void) {
     return new daObjSwitch_c;
 }
 
-daObjSwitch_c *daObjSwitch_c_classInit_STAR_SWITCH(void) {
+daObjSwitch_c *da_obj_switch_c_class_init_star_switch(void) {
     return new daObjSwitch_c;
 }
 
 #pragma push
 #pragma long_calls on
 void daObjSwitch_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daObjSwitch_c *>(owner)->OnStoodOn(other);
+    static_cast<daObjSwitch_c *>(owner)->on_stood_on(other);
 }
 #pragma pop
 
-void daObjSwitch_c::OnStoodOn(dActor_c *other) {
+void daObjSwitch_c::on_stood_on(dActor_c *other) {
     daPly_c *player = static_cast<daPly_c *>(other);
-    if (!IsPlayerActor(other))
+    if (!is_player_actor(other))
         return;
-    if (player->mIsUnderwater != 0) {
-        if (player->mIsMetal == 0) {
-            if (player->mIsMega == 0) return;
+    if (player->m_is_underwater != 0) {
+        if (player->m_is_metal == 0) {
+            if (player->m_is_mega == 0) return;
         }
     }
-    if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(152))
-        mPlayerNearby = 1;
+    if (vec3_dist(&m_pos, &other->m_pos) < FX32_CONST(152))
+        m_player_nearby = 1;
 }
 
-int daObjSwitch_c::InitResources()
+int daObjSwitch_c::init_resources()
 {
     u8 idx;
     void *f;
 
-    mDrawScale.x = FX32_ONE;
-    mDrawScale.y = FX32_ONE;
-    mDrawScale.z = FX32_ONE;
-    mTargetActorID = 0;
-    mTargetActor = 0;
-    mHomeAreaId = mAreaId;
+    m_draw_scale.x = FX32_ONE;
+    m_draw_scale.y = FX32_ONE;
+    m_draw_scale.z = FX32_ONE;
+    m_target_actor_id = 0;
+    m_target_actor = 0;
+    m_home_area_id = m_area_id;
 
-    if (IsStarSwitch(this)) {
-        mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
-        mSwitchType = SWITCH_TYPE_STAR;
+    if (is_star_switch(this)) {
+        m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
+        m_switch_type = SWITCH_TYPE_STAR;
         mStarID = param1;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
-        mTimeLimit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
-        LoadSilverStarAndNumber();
-        dExtSimpleModel_c::LoadFile(gStarBoxModelFile);
-        mResourceIdx = 1;
+        m_time_limit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
+        load_silver_star_and_number();
+        dExtSimpleModel_c::load_file(g_star_box_model_file);
+        m_resource_idx = 1;
     } else {
-        mSwitchType = param1 & OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK;
-        mEventBit = (param1 >> OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT) & OBJ_SWITCH_EVENT_BIT_PARAM_MASK;
-        mTimeLimit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
-        Event::ClearBit(mEventBit);
-        mResourceIdx = 0;
+        m_switch_type = param1 & OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK;
+        m_event_bit = (param1 >> OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT) & OBJ_SWITCH_EVENT_BIT_PARAM_MASK;
+        m_time_limit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
+        Event::clear_bit(m_event_bit);
+        m_resource_idx = 0;
     }
 
-    idx = mResourceIdx;
-    f = dExtSimpleModel_c::LoadFile(*gSwitchResources[idx].model);
-    mModel.SetFile((BMD_File *)f, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnMatrix();
+    idx = m_resource_idx;
+    f = dExtSimpleModel_c::load_file(*g_switch_resources[idx].model);
+    m_model.set_file((BMDFile *)f, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_matrix();
 
-    idx = mResourceIdx;
-    f = dBgW_Kc::LoadFile(*gSwitchResources[idx].collision);
-    mMeshCollider.SetFile((KCL_File *)(f), mClsnMat, OBJ_SWITCH_CLSN_SCALE, mAngle.y,
-                          *gSwitchResources[idx].clps);
+    idx = m_resource_idx;
+    f = dBgW_Kc::load_file(*g_switch_resources[idx].collision);
+    m_mesh_collider.set_file((KCLFile *)(f), m_clsn_mat, OBJ_SWITCH_CLSN_SCALE, m_angle.y,
+                          *g_switch_resources[idx].clps);
 
-    mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
 
     {
-        u16 h = mTimeLimit;
+        u16 h = m_time_limit;
         if (h == OBJ_SWITCH_TIME_LIMIT_UNSET || h == 0)
-            mTimeLimit = OBJ_SWITCH_DEFAULT_TIME_LIMIT;
+            m_time_limit = OBJ_SWITCH_DEFAULT_TIME_LIMIT;
         else
-            mTimeLimit *= OBJ_SWITCH_TIME_LIMIT_UNIT;
+            m_time_limit *= OBJ_SWITCH_TIME_LIMIT_UNIT;
     }
-    mPressTimer = OBJ_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES;
-    mPos.y += FX32_CONST(5);
-    mMusicFadeDone = 1;
+    m_press_timer = OBJ_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES;
+    m_pos.y += FX32_CONST(5);
+    m_music_fade_done = 1;
     return 1;
 }
 
@@ -184,267 +184,267 @@ int daObjSwitch_c::Behavior()
     int id344;
     int v;
 
-    if (IsAreaShowing(mHomeAreaId) == 0) {
-        mAreaId = mHomeAreaId;
-        mTimer = 1;
-        ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_INSTANT_FRAMES, FX32_CONST(0.2), FX32_ONE);
-        SetState(SWITCH_STATE_IDLE);
-        a = dActor_c::FindWithID(mTargetActorID);
+    if (is_area_showing(m_home_area_id) == 0) {
+        m_area_id = m_home_area_id;
+        m_timer = 1;
+        scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_INSTANT_FRAMES, FX32_CONST(0.2), FX32_ONE);
+        set_state(SWITCH_STATE_IDLE);
+        a = dActor_c::find_with_id(m_target_actor_id);
         if (a != 0) {
-            static_cast<daStar_c *>(a)->ResetAppearance();
+            static_cast<daStar_c *>(a)->reset_appearance();
         }
     }
 
-    if (IsStarSwitch(this)) {
-        if (FindTargetStar() != 0) {
-            a = dActor_c::FindWithID(mTargetActorID);
+    if (is_star_switch(this)) {
+        if (find_target_star() != 0) {
+            a = dActor_c::find_with_id(m_target_actor_id);
             if (a != 0) {
-                mTargetActor = a;
+                m_target_actor = a;
             }
         }
     }
 
-    if (IsStarSwitch(this)) {
-        id344 = mTargetActorID;
+    if (is_star_switch(this)) {
+        id344 = m_target_actor_id;
         if (id344 == 0) {
-            ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
-            UpdateModelPosAndRotY();
-            if (IsClsnInRange(0, 0) != 0) {
-                UpdateClsnMatrix();
+            scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
+            update_model_pos_and_rot_y();
+            if (is_clsn_in_range(0, 0) != 0) {
+                update_clsn_matrix();
             }
             return 1;
         }
-        if (dActor_c::FindWithID(id344) == 0) {
-            mTargetActorID = 0;
-            mAreaId = mHomeAreaId;
+        if (dActor_c::find_with_id(id344) == 0) {
+            m_target_actor_id = 0;
+            m_area_id = m_home_area_id;
             return 1;
         }
     }
 
-    if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
-        mTimer++;
+    if ((g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
+        m_timer++;
     }
-    CallStateBehavior();
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0) != 0) {
-        UpdateClsnMatrix();
+    call_state_behavior();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0) != 0) {
+        update_clsn_matrix();
     }
 
-    if (mSwitchType == SWITCH_TYPE_STAR) {
-        if (mMusicFadeDone == 0) {
-            v = mMusicVolume;
+    if (m_switch_type == SWITCH_TYPE_STAR) {
+        if (m_music_fade_done == 0) {
+            v = m_music_volume;
             if (v != OBJ_SWITCH_MUSIC_DUCKED) {
                 if (v == OBJ_SWITCH_MUSIC_NORMAL) {
-                    if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
-                        mMusicFadeDone = Sound::ChangeMusicVolume(v, OBJ_SWITCH_MUSIC_RESTORE_RATE);
+                    if ((g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
+                        m_music_fade_done = Sound::change_music_volume(v, OBJ_SWITCH_MUSIC_RESTORE_RATE);
                     }
                 }
             } else {
-                mMusicFadeDone = Sound::ChangeMusicVolume(v, OBJ_SWITCH_MUSIC_DUCK_RATE);
+                m_music_fade_done = Sound::change_music_volume(v, OBJ_SWITCH_MUSIC_DUCK_RATE);
             }
         }
     }
 
-    mPlayerNearby = 0;
+    m_player_nearby = 0;
     return 1;
 }
 
 int daObjSwitch_c::Render()
 {
-    mModel.Render(&mDrawScale);
+    m_model.Render(&m_draw_scale);
     return 1;
 }
 
-int daObjSwitch_c::CleanupResources()
+int daObjSwitch_c::cleanup_resources()
 {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gSwitchResources[mResourceIdx].model->Release();
-    gSwitchResources[mResourceIdx].collision->Release();
-    if (IsStarSwitch(this)) {
-        UnloadSilverStarAndNumber();
-        gStarBoxModelFile.Release();
+    g_switch_resources[m_resource_idx].model->Release();
+    g_switch_resources[m_resource_idx].collision->Release();
+    if (is_star_switch(this)) {
+        unload_silver_star_and_number();
+        g_star_box_model_file.Release();
     }
     return 1;
 }
 
-void daObjSwitch_c::CallStateBehavior() {
-    int state = mState;
-    (this->*sSwitchStates[state].exec)();
+void daObjSwitch_c::call_state_behavior() {
+    int state = m_state;
+    (this->*s_switch_states[state].exec)();
 }
 
-void daObjSwitch_c::SetState(int nextState) {
-    mState = nextState;
-    int state = mState;
-    (this->*sSwitchStates[state].init)();
+void daObjSwitch_c::set_state(int next_state) {
+    m_state = next_state;
+    int state = m_state;
+    (this->*s_switch_states[state].init)();
 }
 
-void daObjSwitch_c::ResetTimers() {
-    mTimer = 0;
-    mPressTimer = OBJ_SWITCH_RESET_TIMERS_PRESS_TIMER_FRAMES;
+void daObjSwitch_c::reset_timers() {
+    m_timer = 0;
+    m_press_timer = OBJ_SWITCH_RESET_TIMERS_PRESS_TIMER_FRAMES;
 }
 
-void daObjSwitch_c::StateIdleInit() {
+void daObjSwitch_c::state_idle_init() {
     int ok = 1;
     dActor_c *p;
-    mTimer = 0;
-    mPressTimer = OBJ_SWITCH_STATE_IDLE_INIT_PRESS_TIMER_FRAMES;
-    mMusicFadeDone = 0;
-    p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, 0);
+    m_timer = 0;
+    m_press_timer = OBJ_SWITCH_STATE_IDLE_INIT_PRESS_TIMER_FRAMES;
+    m_music_fade_done = 0;
+    p = dActor_c::find_with_actor_id(ACTOR_HANSWITCH, 0);
     while (p != 0) {
         if (p != this) {
-            if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
+            if (static_cast<daObjSwitch_c *>(p)->m_state != SWITCH_STATE_IDLE) ok = 0;
         }
-        p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, p);
+        p = dActor_c::find_with_actor_id(ACTOR_HANSWITCH, p);
     }
     if (ok != 0) {
-        p = dActor_c::FindWithActorID(ACTOR_STAR_SWITCH, 0);
+        p = dActor_c::find_with_actor_id(ACTOR_STAR_SWITCH, 0);
         while (p != 0) {
             if (p != this) {
-                if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
+                if (static_cast<daObjSwitch_c *>(p)->m_state != SWITCH_STATE_IDLE) ok = 0;
             }
-            p = dActor_c::FindWithActorID(ACTOR_STAR_SWITCH, p);
+            p = dActor_c::find_with_actor_id(ACTOR_STAR_SWITCH, p);
         }
     }
     if (ok != 0)
-        mMusicVolume = OBJ_SWITCH_MUSIC_NORMAL;
+        m_music_volume = OBJ_SWITCH_MUSIC_NORMAL;
 }
 
-void daObjSwitch_c::StateIdleMain() {
-    if (mPlayerNearby) {
-        if (DecIfAbove0_Byte(&mPressTimer) != 0) return;
-        SetState(SWITCH_STATE_PRESSED);
+void daObjSwitch_c::state_idle_main() {
+    if (m_player_nearby) {
+        if (dec_if_above0_byte(&m_press_timer) != 0) return;
+        set_state(SWITCH_STATE_PRESSED);
         return;
     }
-    mPressTimer = OBJ_SWITCH_STATE_IDLE_MAIN_PRESS_TIMER_FRAMES;
+    m_press_timer = OBJ_SWITCH_STATE_IDLE_MAIN_PRESS_TIMER_FRAMES;
 }
 
-void daObjSwitch_c::StatePressedMain() {
-    ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_ONE, FX32_CONST(0.2));
-    if (mTimer != OBJ_SWITCH_STATE_PRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
-    Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
-    if (IsStarSwitch(this)) {
-        dActor_c *p = mTargetActor;
+void daObjSwitch_c::state_pressed_main() {
+    scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_ONE, FX32_CONST(0.2));
+    if (m_timer != OBJ_SWITCH_STATE_PRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
+    Sound::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
+    if (is_star_switch(this)) {
+        dActor_c *p = m_target_actor;
         if (p != 0) {
-            static_cast<daStar_c *>(p)->SetSwitchState(1);
-            mAreaId = -1;
+            static_cast<daStar_c *>(p)->set_switch_state(1);
+            m_area_id = -1;
         }
     } else {
-        if (gCurrentSublevel == SUBLEVEL_CAVE && mPos.x == -FX32_CONST(320)) {
-            SpawnSoundObj(0);
+        if (g_current_sublevel == SUBLEVEL_CAVE && m_pos.x == -FX32_CONST(320)) {
+            spawn_sound_obj(0);
         }
-        Event::SetBit(mEventBit);
+        Event::set_bit(m_event_bit);
     }
-    SetState(SWITCH_STATE_TICKING);
+    set_state(SWITCH_STATE_TICKING);
 }
 
-void daObjSwitch_c::StateTickingInit() {
-    mTimer = 0;
-    mPressTimer = OBJ_SWITCH_STATE_TICKING_INIT_PRESS_TIMER_FRAMES;
-    mMusicFadeDone = 0;
-    mMusicVolume = OBJ_SWITCH_MUSIC_DUCKED;
+void daObjSwitch_c::state_ticking_init() {
+    m_timer = 0;
+    m_press_timer = OBJ_SWITCH_STATE_TICKING_INIT_PRESS_TIMER_FRAMES;
+    m_music_fade_done = 0;
+    m_music_volume = OBJ_SWITCH_MUSIC_DUCKED;
 }
 
-void daObjSwitch_c::StateTickingMain() {
+void daObjSwitch_c::state_ticking_main() {
     int diff;
-    if (mSwitchType == SWITCH_TYPE_PERMANENT) return;
-    if (mSwitchType == SWITCH_TYPE_HOLD) {
-        if (mPlayerNearby == 0) {
-            SetState(SWITCH_STATE_UNPRESSED);
+    if (m_switch_type == SWITCH_TYPE_PERMANENT) return;
+    if (m_switch_type == SWITCH_TYPE_HOLD) {
+        if (m_player_nearby == 0) {
+            set_state(SWITCH_STATE_UNPRESSED);
             return;
         }
     }
-    diff = mTimeLimit - mTimer;
-    if (!(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE)) {
+    diff = m_time_limit - m_timer;
+    if (!(g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE)) {
         if (diff == OBJ_SWITCH_FAST_TICK_FRAMES) {
-            mTickSoundHandle = 0;
+            m_tick_sound_handle = 0;
         } else if (diff < OBJ_SWITCH_FAST_TICK_FRAMES) {
-            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, NCS_SE_SYS_TIMER_FAST, 0);
+            m_tick_sound_handle = play_bank2_if_not_active(m_tick_sound_handle, NCS_SE_SYS_TIMER_FAST, 0);
         } else {
-            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, NCS_SE_SYS_TIMER_SLOW, 0);
+            m_tick_sound_handle = play_bank2_if_not_active(m_tick_sound_handle, NCS_SE_SYS_TIMER_SLOW, 0);
         }
     }
-    if (mTimer > mTimeLimit) {
-        SetState(SWITCH_STATE_EXPIRED);
+    if (m_timer > m_time_limit) {
+        set_state(SWITCH_STATE_EXPIRED);
         return;
     }
-    if (mTargetActor == 0) return;
-    if (static_cast<daStar_c *>(mTargetActor)->mState != daStar_c::STATE_COLLECT_BEGIN) return;
-    SetState(SWITCH_STATE_EXPIRED);
+    if (m_target_actor == 0) return;
+    if (static_cast<daStar_c *>(m_target_actor)->m_state != daStar_c::STATE_COLLECT_BEGIN) return;
+    set_state(SWITCH_STATE_EXPIRED);
 }
 
-void daObjSwitch_c::StateUnpressedMain() {
-    ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
-    if (mTimer != OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
-    Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
-    if (IsStarSwitch(this)) {
-        dActor_c *p = mTargetActor;
-        if (p != 0 && static_cast<daStar_c *>(p)->mPlayer == 0) {
-            static_cast<daStar_c *>(p)->SetSwitchState(0);
+void daObjSwitch_c::state_unpressed_main() {
+    scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
+    if (m_timer != OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
+    Sound::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
+    if (is_star_switch(this)) {
+        dActor_c *p = m_target_actor;
+        if (p != 0 && static_cast<daStar_c *>(p)->m_player == 0) {
+            static_cast<daStar_c *>(p)->set_switch_state(0);
         }
-        mAreaId = mHomeAreaId;
+        m_area_id = m_home_area_id;
     } else {
-        Event::ClearBit(mEventBit);
+        Event::clear_bit(m_event_bit);
     }
-    SetState(SWITCH_STATE_IDLE);
+    set_state(SWITCH_STATE_IDLE);
 }
 
-void daObjSwitch_c::StateExpiredMain() {
-    if (!IsStarSwitch(this))
-        Event::ClearBit(mEventBit);
-    SetState(SWITCH_STATE_UNPRESSED);
+void daObjSwitch_c::state_expired_main() {
+    if (!is_star_switch(this))
+        Event::clear_bit(m_event_bit);
+    set_state(SWITCH_STATE_UNPRESSED);
 }
 
-void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target) {
-    fx32 d = FX_Div((fx32)mTimer, frames);
+void daObjSwitch_c::scale_over_time(int mask, fx32 frames, fx32 base, fx32 target) {
+    fx32 d = FX_Div((fx32)m_timer, frames);
     fx32 diff = target - base;
     fx32 e = FX_MUL(diff, d);
     fx32 v = base + FX_Div(e, FX32_ONE);
     fx32 h = FX_MUL(v, FX32_CONST(60));
-    mDisplacementY = FX32_CONST(60) - h;
-    if (mask & OBJ_SWITCH_SCALE_X) mDrawScale.x = v;
-    if (mask & OBJ_SWITCH_SCALE_Y) mDrawScale.y = v;
-    if (mask & OBJ_SWITCH_SCALE_Z) mDrawScale.z = v;
+    m_displacement_y = FX32_CONST(60) - h;
+    if (mask & OBJ_SWITCH_SCALE_X) m_draw_scale.x = v;
+    if (mask & OBJ_SWITCH_SCALE_Y) m_draw_scale.y = v;
+    if (mask & OBJ_SWITCH_SCALE_Z) m_draw_scale.z = v;
 }
 
-void daObjSwitch_c::OnGroundPounded(dActor_c &other)
+void daObjSwitch_c::on_ground_pounded(dActor_c &other)
 {
-    if (mState != SWITCH_STATE_IDLE) return;
-    SetState(SWITCH_STATE_PRESSED);
+    if (m_state != SWITCH_STATE_IDLE) return;
+    set_state(SWITCH_STATE_PRESSED);
 }
 
-void daObjSwitch_c::UpdateClsnMatrix() {
-    mClsnMat = mModel.mat4x3;
-    mClsnMat.t.x = mPos.x;
-    mClsnMat.t.y = mPos.y - mDisplacementY;
-    mClsnMat.t.z = mPos.z;
-    mMeshCollider.Transform(mClsnMat, mAngle.y);
+void daObjSwitch_c::update_clsn_matrix() {
+    m_clsn_mat = m_model.mat4x3;
+    m_clsn_mat.t.x = m_pos.x;
+    m_clsn_mat.t.y = m_pos.y - m_displacement_y;
+    m_clsn_mat.t.z = m_pos.z;
+    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-int daObjSwitch_c::FindTargetStar() {
+int daObjSwitch_c::find_target_star() {
     dActor_c *star;
-    if (mTargetActorID) return 0;
-    star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
+    if (m_target_actor_id) return 0;
+    star = dActor_c::find_with_actor_id(ACTOR_STAR, 0);
     while (star) {
         if (mStarID == static_cast<daStar_c *>(star)->mStarID) {
-            mTargetActorID = star->uniqueID;
+            m_target_actor_id = star->unique_id;
             return 1;
         }
-        star = dActor_c::FindWithActorID(ACTOR_STAR, star);
+        star = dActor_c::find_with_actor_id(ACTOR_STAR, star);
     }
     return 0;
 }
 
-ModelFile gObjBoxSwitchModelFile(ASSET_OBJ_BOX_SWITCH_BMD);
-ClsnFile gObjBoxSwitchCollisionFile(ASSET_OBJ_BOX_SWITCH_KCL);
-ModelFile gObjStarSwitchModelFile(ASSET_OBJ_STAR_SWITCH_BMD);
-ClsnFile gObjStarSwitchCollisionFile(ASSET_OBJ_STAR_SWITCH_KCL);
+ModelFile g_obj_box_switch_model_file(ASSET_OBJ_BOX_SWITCH_BMD);
+ClsnFile g_obj_box_switch_collision_file(ASSET_OBJ_BOX_SWITCH_KCL);
+ModelFile g_obj_star_switch_model_file(ASSET_OBJ_STAR_SWITCH_BMD);
+ClsnFile g_obj_star_switch_collision_file(ASSET_OBJ_STAR_SWITCH_KCL);
 
-daObjSwitch_c::StateEntry sSwitchStates[5] = {
-    {&daObjSwitch_c::StateIdleInit, &daObjSwitch_c::StateIdleMain},
-    {&daObjSwitch_c::ResetTimers, &daObjSwitch_c::StatePressedMain},
-    {&daObjSwitch_c::StateTickingInit, &daObjSwitch_c::StateTickingMain},
-    {&daObjSwitch_c::ResetTimers, &daObjSwitch_c::StateUnpressedMain},
-    {&daObjSwitch_c::ResetTimers, &daObjSwitch_c::StateExpiredMain},
+daObjSwitch_c::StateEntry s_switch_states[5] = {
+    {&daObjSwitch_c::state_idle_init, &daObjSwitch_c::state_idle_main},
+    {&daObjSwitch_c::reset_timers, &daObjSwitch_c::state_pressed_main},
+    {&daObjSwitch_c::state_ticking_init, &daObjSwitch_c::state_ticking_main},
+    {&daObjSwitch_c::reset_timers, &daObjSwitch_c::state_unpressed_main},
+    {&daObjSwitch_c::reset_timers, &daObjSwitch_c::state_expired_main},
 };

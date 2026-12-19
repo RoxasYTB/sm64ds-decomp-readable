@@ -1,4 +1,4 @@
-enum d_a_obj_km2_fall_block_AssetId {
+enum DAObjKm2FallBlockAssetId {
     ASSET_KM2_KUZURE_BMD = 0x0661,
     ASSET_KM2_KUZURE_KCL = 0x0662
 };
@@ -8,29 +8,29 @@ enum d_a_obj_km2_fall_block_AssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ModelFile gKm2KuzureModelFile;
-extern ClsnFile gKm2KuzureCollisionFile;
-extern CLPS_Block sObjKm2FallBlockClps;
+extern ModelFile g_km2_kuzure_model_file;
+extern ClsnFile g_km2_kuzure_collision_file;
+extern CLPSBlock s_obj_km2_fall_block_clps;
 
-ResourceDescriptor sKm2FallBlockResources = {
-    &gKm2KuzureModelFile,
-    &gKm2KuzureCollisionFile,
-    &sObjKm2FallBlockClps,
+ResourceDescriptor s_km2_fall_block_resources = {
+    &g_km2_kuzure_model_file,
+    &g_km2_kuzure_collision_file,
+    &s_obj_km2_fall_block_clps,
 };
 
-daObjKm2_Fall_Block_c *daObjKm2_Fall_Block_c_classInit() {
+daObjKm2_Fall_Block_c *da_obj_km2_fall_block_c_class_init() {
     return new daObjKm2_Fall_Block_c();
 }
 
-s32 daObjKm2_Fall_Block_c::InitResources() {
-    return InitResourcesFrom(&sKm2FallBlockResources);
+s32 daObjKm2_Fall_Block_c::init_resources() {
+    return init_resources_from(&s_km2_fall_block_resources);
 }
 
-s32 daObjKm2_Fall_Block_c::CleanupResources() {
-    return CleanupResourcesFrom(&sKm2FallBlockResources);
+s32 daObjKm2_Fall_Block_c::cleanup_resources() {
+    return cleanup_resources_from(&s_km2_fall_block_resources);
 }
 
-ModelFile gKm2KuzureModelFile(ASSET_KM2_KUZURE_BMD);
-ClsnFile gKm2KuzureCollisionFile(ASSET_KM2_KUZURE_KCL);
+ModelFile g_km2_kuzure_model_file(ASSET_KM2_KUZURE_BMD);
+ClsnFile g_km2_kuzure_collision_file(ASSET_KM2_KUZURE_KCL);
 
-u8 sKm2FallBlockBssTail[0x10];
+u8 s_km2_fall_block_bss_tail[0x10];

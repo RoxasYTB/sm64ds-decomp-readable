@@ -7,22 +7,22 @@
 struct daDonketu_c : daOts_c {
     u8 pad_398[0x64];
 
-    s32 mBigBullyID;
+    s32 m_big_bully_id;
 
     virtual ~daDonketu_c() {}
 
     int Behavior();
-    int CleanupResources();
+    int cleanup_resources();
     int Render();
-    int InitResources();
-    virtual void UpdateRunState();
-    virtual void UpdateDeathState();
-    virtual void PlayStepSound();
-    virtual void PlayHitSound();
-    virtual void PlayShellHitSound();
-    virtual void PlayDeathSound();
+    int init_resources();
+    virtual void update_run_state();
+    virtual void update_death_state();
+    virtual void play_step_sound();
+    virtual void play_hit_sound();
+    virtual void play_shell_hit_sound();
+    virtual void play_death_sound();
 };
 
-typedef char daDonketu_c_size_must_be_0x400[sizeof(daDonketu_c) == 0x400 ? 1 : -1];
+typedef char DaDonketuCSizeMustBe0x400[sizeof(daDonketu_c) == 0x400 ? 1 : -1];
 
 #endif

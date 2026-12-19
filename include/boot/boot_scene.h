@@ -4,22 +4,22 @@
 #include "game/scene/scene_base.h"
 
 struct dScBoot_c : dScene_c {
-    u16 mFadeTimer;
-    u8 mState;
-    u8 mSelectedButton;
-    u8 mButtonFlashTimer;
-    u8 mInputLockTimer;
-    u8 mEraseEffectTimer;
+    u16 m_fade_timer;
+    u8 m_state;
+    u8 m_selected_button;
+    u8 m_button_flash_timer;
+    u8 m_input_lock_timer;
+    u8 m_erase_effect_timer;
     u8 pad_057[0x1];
 
     virtual ~dScBoot_c();
 
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
 
-    void UpdateButtonPalettes();
+    void update_button_palettes();
 };
 
-typedef char dScBoot_c_size_must_be_0x58[sizeof(dScBoot_c) == 0x58 ? 1 : -1];
+typedef char DScBootCSizeMustBe0x58[sizeof(dScBoot_c) == 0x58 ? 1 : -1];
 
 #endif

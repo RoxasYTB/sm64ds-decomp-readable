@@ -24,34 +24,34 @@
 
 extern "C" {
 }
-s16 dBgW_Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri);
-void CLPS_GetEntry(void *block, int idx, void **out);
-void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal);
+s16 d_bg_w_kc_get_tri_index(dBgW_Kc *self, KCLTri *tri);
+void clps_get_entry(void *block, int idx, void **out);
+void surface_info_set(SurfaceInfo *info, CLPS clps, Vector3 *normal);
 
 #ifdef SM64DS_MOD_OPT
-static inline bool Kc_IsNearZeroDivisor(int value) {
+static inline bool kc_is_near_zero_divisor(int value) {
     return value <= NEAR_ZERO_DIVISOR && value >= -NEAR_ZERO_DIVISOR;
 }
-static inline s16 Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri) {
-    return (s16)(((unsigned)tri - (unsigned)self->kclFile->tris) >> 4);
+static inline s16 kc_get_tri_index(dBgW_Kc *self, KCLTri *tri) {
+    return (s16)(((unsigned)tri - (unsigned)self->kcl_file->tris) >> 4);
 }
-static inline bool Kc_IsWallNormal(fx32 normalY) {
-    return normalY < FX32_CONST(0.375) && normalY > -DBGW_KC_WALL_NORMAL_Y;
+static inline bool kc_is_wall_normal(fx32 normal_y) {
+    return normal_y < FX32_CONST(0.375) && normal_y > -DBGW_KC_WALL_NORMAL_Y;
 }
-static inline int Kc_ClassifyNormalY(int normalY) {
-    if (normalY > FX32_CONST(0.375))
+static inline int kc_classify_normal_y(int normal_y) {
+    if (normal_y > FX32_CONST(0.375))
         return DBGW_KC_BAND_FLOOR;
-    if (normalY > -DBGW_KC_WALL_NORMAL_Y)
+    if (normal_y > -DBGW_KC_WALL_NORMAL_Y)
         return DBGW_KC_BAND_WALL;
     return DBGW_KC_BAND_UNDER;
 }
-#define IsNearZeroDivisor(v) Kc_IsNearZeroDivisor(v)
-#define dBgW_Kc_GetTriIndex(s, t) Kc_GetTriIndex((s), (t))
-#define IsWallNormal(v) Kc_IsWallNormal(v)
-#define ClassifyNormalY(v) Kc_ClassifyNormalY(v)
+#define is_near_zero_divisor(v) kc_is_near_zero_divisor(v)
+#define d_bg_w_kc_get_tri_index(s, t) kc_get_tri_index((s), (t))
+#define is_wall_normal(v) kc_is_wall_normal(v)
+#define classify_normal_y(v) kc_classify_normal_y(v)
 #endif
 
-extern dBgPc gKcScratchPc;
+extern dBgPc g_kc_scratch_pc;
 
 #define SQRT_RESULT (*(const s32 *)&REG_SQRT_RESULT)
 
@@ -65,22 +65,22 @@ extern dBgPc gKcScratchPc;
     cr.y = (s16)(MUL10(fn[2], (ea)[0]) - MUL10(fn[0], (ea)[2]));             \
     cr.z = (s16)(MUL10(fn[0], (ea)[1]) - MUL10(fn[1], (ea)[0]));             \
     t = MUL10(cr.x, en3[0]) + MUL10(cr.y, en3[1]) + MUL10(cr.z, en3[2]);   \
-    if (IsNearZeroDivisor(t)) continue;                                           \
+    if (is_near_zero_divisor(t)) continue;                                           \
     u = FX_Div(tri->length, t) >> 2;                                \
     (out)[0] = (o0) + (s32)(((s64)cr.x * u) >> 14);                         \
     (out)[1] = (o1) + (s32)(((s64)cr.y * u) >> 14);                         \
     (out)[2] = (o2) + (s32)(((s64)cr.z * u) >> 14);
 
-#define AXIS_DOT0(v) (FX_MUL(upAxis.x, (v).x) \
-                    + FX_MUL(upAxis.y, (v).y) \
-                    + FX_MUL(upAxis.z, (v).z))
+#define AXIS_DOT0(v) (FX_MUL(up_axis.x, (v).x) \
+                    + FX_MUL(up_axis.y, (v).y) \
+                    + FX_MUL(up_axis.z, (v).z))
 
-#define VERTEX_BLOCK(nn, nnh, den, ea, eb, dotI, dotJ)                        \
+#define VERTEX_BLOCK(nn, nnh, den, ea, eb, dot_i, dot_j)                        \
     den = MUL10(nn, nn) - 0x400;                                              \
     den += (nnh) - (nnh);                                                     \
-    if (IsNearZeroDivisor(den)) continue;                                         \
-    t = FX_Div(MUL10(nn, dotJ) - (dotI), den) >> 2;                  \
-    u = (dotJ) - MUL10(t, nn);                                                \
+    if (is_near_zero_divisor(den)) continue;                                         \
+    t = FX_Div(MUL10(nn, dot_j) - (dot_i), den) >> 2;                  \
+    u = (dot_j) - MUL10(t, nn);                                                \
     vx = MUL10(t, (ea)[0]) + MUL10(u, (eb)[0]);                               \
     vy = MUL10(t, (ea)[1]) + MUL10(u, (eb)[1]);                               \
     vz = MUL10(t, (ea)[2]) + MUL10(u, (eb)[2]);                               \
@@ -89,18 +89,18 @@ extern dBgPc gKcScratchPc;
 #define EDGE_FILTER(d, hypv)                                                       \
     if (!(sphere.flags & 2)) {                                                     \
         if (cls == 1) {                                                            \
-            if (gKcScratchPc.surface.clps.GetFloorClass() == 1) {                         \
-                if ((d) > (faceDot >> edgeToleranceShift))                         \
+            if (g_kc_scratch_pc.surface.clps.get_floor_class() == 1) {                         \
+                if ((d) > (face_dot >> edge_tolerance_shift))                         \
                     continue;                                                      \
-            } else if (tolerantWallEdges) {                                        \
-                if ((d) > (faceDot >> edgeToleranceShift))                         \
+            } else if (tolerant_wall_edges) {                                        \
+                if ((d) > (face_dot >> edge_tolerance_shift))                         \
                     continue;                                                      \
             } else {                                                               \
-                if ((d) > faceDot)                                                 \
+                if ((d) > face_dot)                                                 \
                     continue;                                                      \
             }                                                                      \
-        } else if ((d) > (faceDot >> edgeToleranceShift)) {                        \
-            s32 axisDot;                                                           \
+        } else if ((d) > (face_dot >> edge_tolerance_shift)) {                        \
+            s32 axis_dot;                                                           \
             s32 dh;                                                                \
             s32 fh;                                                                \
             if (cls != 0)                                                          \
@@ -108,20 +108,20 @@ extern dBgPc gKcScratchPc;
             if (((const dBgCh_SphCrr &)sphere).flags & SPHCRR_RISING)              \
                 continue;                                                          \
             dh = (d) >> 4;                                                         \
-            fh = faceDot >> 4;                                                     \
-            axisDot = VEC_DotProduct(&sn, &upAxis);                                         \
+            fh = face_dot >> 4;                                                     \
+            axis_dot = VEC_DotProduct(&sn, &up_axis);                                         \
             CP_SetSqrt64((s64)fh * fh + (s64)dh * dh);                         \
             CP_WaitSqrt();                                                     \
             hypv = SQRT_RESULT;                                                    \
-            if (IsNearZeroDivisor(hypv))                                               \
+            if (is_near_zero_divisor(hypv))                                               \
                 continue;                                                          \
-            if (axisDot > FX_Div(fh, hypv))                                    \
+            if (axis_dot > FX_Div(fh, hypv))                                    \
                 continue;                                                          \
         }                                                                          \
     } else if (cls == 1) {                                                         \
-        if ((d) > faceDot)                                                         \
+        if ((d) > face_dot)                                                         \
             continue;                                                              \
-    } else if ((d) > (faceDot >> edgeToleranceShift)) {                            \
+    } else if ((d) > (face_dot >> edge_tolerance_shift)) {                            \
         continue;                                                                  \
     }
 
@@ -132,76 +132,76 @@ extern dBgPc gKcScratchPc;
     else if (v < (lo))                                                             \
         (lo) = v;
 
-void dBgW_Kc::GetSurfaceInfo(s16 triID, SurfaceInfo &res)
+void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceInfo &res)
 {
     CLPS *entry;
     Vector3 normal;
-    KCL_Tri *tri = &kclFile->tris[triID];
+    KCLTri *tri = &kcl_file->tris[tri_id];
 
-    GetNormal(triID, normal);
-    CLPS_GetEntry(&clps, tri->attribute, (void **)&entry);
-    SurfaceInfo_Set(&res, *entry, &normal);
+    get_normal(tri_id, normal);
+    clps_get_entry(&clps, tri->attribute, (void **)&entry);
+    surface_info_set(&res, *entry, &normal);
 }
 
-void dBgW_Kc::GetNormal(s16 triID, Vector3 &res)
+void dBgW_Kc::get_normal(s16 tri_id, Vector3 &res)
 {
-    s16 *normal = kclFile->normals[kclFile->tris[triID].normalIdx];
+    s16 *normal = kcl_file->normals[kcl_file->tris[tri_id].normal_idx];
 
     res.x = normal[0] << 2;
     res.y = normal[1] << 2;
     res.z = normal[2] << 2;
 }
 
-void dBgW_Kc::GetTriangleOrigin(s16 triID, Vector3 &res)
+void dBgW_Kc::get_triangle_origin(s16 tri_id, Vector3 &res)
 {
-    s32 *vertex = kclFile->positions[kclFile->tris[triID].posIdx];
+    s32 *vertex = kcl_file->positions[kcl_file->tris[tri_id].pos_idx];
 
     res.x = vertex[0] << 6;
     res.y = vertex[1] << 6;
     res.z = vertex[2] << 6;
 }
 
-int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
+int dBgW_Kc::detect_clsn(dBgCh_Gnd &ray)
 {
-    KCL_File *file = kclFile;
+    KCLFile *file = kcl_file;
     Vector3 *pos = &ray.pos;
     s32 x, z, y;
-    KCL_Tri *found;
-    s32 bestY;
+    KCLTri *found;
+    s32 best_y;
     u16 *leaf;
     s16 *normal;
-    s32 rawX, rawZ, rawY;
+    s32 raw_x, raw_z, raw_y;
     u32 shift;
     u32 *node;
     s32 word;
     u32 idx;
-    KCL_Tri *tri;
+    KCLTri *tri;
     s32 *vtx;
     s16 *en;
     s32 dy, dx, dz, dot, dyv;
 
-    rawX = pos->x >> 6;
-    x = (rawX - file->origin.x) >> 6;
+    raw_x = pos->x >> 6;
+    x = (raw_x - file->origin.x) >> 6;
     if (x < 0) return 0;
-    if (x > (s32)~file->xMask) return 0;
+    if (x > (s32)~file->x_mask) return 0;
 
-    rawZ = pos->z >> 6;
-    z = (rawZ - file->origin.z) >> 6;
+    raw_z = pos->z >> 6;
+    z = (raw_z - file->origin.z) >> 6;
     if (z < 0) return 0;
-    if (z > (s32)~file->zMask) return 0;
+    if (z > (s32)~file->z_mask) return 0;
 
-    rawY = pos->y >> 6;
-    y = (rawY - file->origin.y) >> 6;
+    raw_y = pos->y >> 6;
+    y = (raw_y - file->origin.y) >> 6;
     if (y < 0) return 0;
-    if (y > (s32)~file->yMask) y = ~file->yMask;
+    if (y > (s32)~file->y_mask) y = ~file->y_mask;
 
     found = 0;
-    bestY = ray.clsnY >> 6;
+    best_y = ray.clsn_y >> 6;
 
     do {
-        shift = file->coordShift;
-        idx = ((u32)z >> shift) << file->zShift
-            | ((u32)y >> shift) << file->yShift;
+        shift = file->coord_shift;
+        idx = ((u32)z >> shift) << file->z_shift
+            | ((u32)y >> shift) << file->y_shift;
         idx |= (u32)x >> shift;
         node = (u32 *)file->octree;
         word = node[idx];
@@ -217,14 +217,14 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
         leaf = (u16 *)((char *)node + (word & KC_LEAF_OFFSET_MASK));
         while (*++leaf) {
             tri = &file->tris[*leaf];
-            normal = file->normals[tri->normalIdx];
+            normal = file->normals[tri->normal_idx];
             if (normal[1] <= 0) continue;
 
-            vtx = file->positions[tri->posIdx];
-            dx = rawX - vtx[0];
-            dz = rawZ - vtx[2];
+            vtx = file->positions[tri->pos_idx];
+            dx = raw_x - vtx[0];
+            dz = raw_z - vtx[2];
 #ifdef SM64DS_MOD_OPT
-            if (IsNearZeroDivisor(normal[1]))
+            if (is_near_zero_divisor(normal[1]))
                 continue;
             if ((normal[0] | normal[2]) == 0) {
                 dy = 0;
@@ -233,12 +233,12 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
                               normal[1]) >> 2);
             }
             {
-                s32 hitY = dy + vtx[1];
-                if (hitY <= bestY || hitY >= rawY || hitY < file->origin.y)
+                s32 hit_y = dy + vtx[1];
+                if (hit_y <= best_y || hit_y >= raw_y || hit_y < file->origin.y)
                     continue;
             }
 #else
-            if (IsNearZeroDivisor(normal[1]))
+            if (is_near_zero_divisor(normal[1]))
                 continue;
 
             dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10),
@@ -246,32 +246,32 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
                    2);
 #endif
 
-            en = file->normals[tri->edgeNormal1Idx];
+            en = file->normals[tri->edge_normal1_idx];
             if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
-            en = file->normals[tri->edgeNormal2Idx];
+            en = file->normals[tri->edge_normal2_idx];
             if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
-            en = file->normals[tri->edgeNormal3Idx];
+            en = file->normals[tri->edge_normal3_idx];
             dot = dx * en[0] + dy * en[1] + dz * en[2];
             if (dot < -KC_EDGE_TOLERANCE) continue;
             if (dot > tri->length + FX32_CONST(32)) continue;
 
-            dyv = rawY - vtx[1];
+            dyv = raw_y - vtx[1];
             if ((s64)dx * normal[0] + (s64)dyv * normal[1]
               + (s64)dz * normal[2] < 0) continue;
 
-            GetSurfaceInfo(dBgW_Kc_GetTriIndex(this, tri), gKcScratchPc.surface);
-            if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, ray, false))
+            get_surface_info(d_bg_w_kc_get_tri_index(this, tri), g_kc_scratch_pc.surface);
+            if (dBgCh::should_pass_through_impl(this, g_kc_scratch_pc.surface.clps, ray, false))
                 continue;
 
 #ifndef SM64DS_MOD_OPT
             if (dy + vtx[1] < file->origin.y) continue;
-            if (bestY >= dy + vtx[1]) continue;
-            if (rawY <= dy + vtx[1]) continue;
+            if (best_y >= dy + vtx[1]) continue;
+            if (raw_y <= dy + vtx[1]) continue;
 #endif
 
-            bestY = dy + vtx[1];
+            best_y = dy + vtx[1];
             found = tri;
-            ((dBgPi &)ray).RecordHit(dBgW_Kc_GetTriIndex(this, tri), &gKcScratchPc.surface);
+            ((dBgPi &)ray).record_hit(d_bg_w_kc_get_tri_index(this, tri), &g_kc_scratch_pc.surface);
         }
 
         y = (y & ~((1 << shift) - 1)) - 1;
@@ -279,28 +279,28 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
 
     if (!found) return 0;
 
-    ray.clsnY = bestY << 6;
-    ray.hasClsn = 1;
+    ray.clsn_y = best_y << 6;
+    ray.has_clsn = 1;
     return 1;
 }
 
-s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
+s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr &sphere)
 {
-    KCL_File *f;
-    s32 loX;
-    s32 hiX;
-    s32 loY;
-    s32 hiY;
-    s32 loZ;
-    s32 hiZ;
-    s32 loPX;
-    s32 hiPX;
-    s32 loPY;
-    s32 hiPY;
-    s32 loPZ;
-    s32 hiPZ;
-    s32 hitFlags;
-    s32 hitFlags2;
+    KCLFile *f;
+    s32 lo_x;
+    s32 hi_x;
+    s32 lo_y;
+    s32 hi_y;
+    s32 lo_z;
+    s32 hi_z;
+    s32 lo_px;
+    s32 hi_px;
+    s32 lo_py;
+    s32 hi_py;
+    s32 lo_pz;
+    s32 hi_pz;
+    s32 hit_flags;
+    s32 hit_flags2;
     u16 *prev1;
     u16 *prev2;
     u16 *prev3;
@@ -308,16 +308,16 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     u16 *p2;
     u16 *p3;
     s64 rsq;
-    s32 stepX;
-    s32 stepY;
-    s32 stepZ;
+    s32 step_x;
+    s32 step_y;
+    s32 step_z;
     s32 s1;
     s32 s2;
     s32 s3;
     u32 y;
     u32 x;
     u16 *leaf;
-    KCL_Tri *tri;
+    KCLTri *tri;
     s32 *vtx;
     s32 d1h;
     s32 d2h;
@@ -346,7 +346,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     s32 vx;
     s32 vy;
     s32 vz;
-    s32 faceDot;
+    s32 face_dot;
     s32 v;
     s32 dot1;
     s32 dot2;
@@ -358,9 +358,9 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     s16 *en3;
     s16 *fn;
     s32 depth;
-    s16 triID;
+    s16 tri_id;
     s32 cls;
-    s32 contactKind;
+    s32 contact_kind;
     s32 hyp1;
     s32 hyp2;
     s32 hyp3;
@@ -369,76 +369,76 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     s32 den31;
     const Vector3 *c;
     s32 rsc;
-    s32 rawX;
-    s32 rawY;
-    s32 rawZ;
+    s32 raw_x;
+    s32 raw_y;
+    s32 raw_z;
     Vector3 sn;
     Vector3 tp;
     Vector3 vb;
     Vector3 vc;
 
     c = &sphere.centre;
-    f = kclFile;
+    f = kcl_file;
     {
-        rawX = c->x >> 6;
-        rawY = c->y >> 6;
-        rawZ = c->z >> 6;
+        raw_x = c->x >> 6;
+        raw_y = c->y >> 6;
+        raw_z = c->z >> 6;
         s32 rad6 = sphere.radius >> 6;
         const Vector3 *origin = &f->origin;
 
-        s32 dX = rawX - origin->x;
-        loX = (dX - (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (loX < 0) loX = 0;
-        hiX = (dX + (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (hiX > (s32)~f->xMask) hiX = ~f->xMask;
-        if (loX >= hiX) return 0;
+        s32 d_x = raw_x - origin->x;
+        lo_x = (d_x - (rad6 + KC_SEARCH_MARGIN)) >> 6;
+        if (lo_x < 0) lo_x = 0;
+        hi_x = (d_x + (rad6 + KC_SEARCH_MARGIN)) >> 6;
+        if (hi_x > (s32)~f->x_mask) hi_x = ~f->x_mask;
+        if (lo_x >= hi_x) return 0;
 
-        s32 dY = rawY - origin->y;
-        loY = (dY - (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (loY < 0) loY = 0;
-        hiY = (dY + (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (hiY > (s32)~f->yMask) hiY = ~f->yMask;
-        if (loY >= hiY) return 0;
+        s32 d_y = raw_y - origin->y;
+        lo_y = (d_y - (rad6 + KC_SEARCH_MARGIN)) >> 6;
+        if (lo_y < 0) lo_y = 0;
+        hi_y = (d_y + (rad6 + KC_SEARCH_MARGIN)) >> 6;
+        if (hi_y > (s32)~f->y_mask) hi_y = ~f->y_mask;
+        if (lo_y >= hi_y) return 0;
 
-        s32 dZ = rawZ - origin->z;
-        loZ = (dZ - (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (loZ < 0) loZ = 0;
-        hiZ = (dZ + (rad6 + KC_SEARCH_MARGIN)) >> 6;
-        if (hiZ > (s32)~f->zMask) hiZ = ~f->zMask;
-        if (loZ >= hiZ) return 0;
+        s32 d_z = raw_z - origin->z;
+        lo_z = (d_z - (rad6 + KC_SEARCH_MARGIN)) >> 6;
+        if (lo_z < 0) lo_z = 0;
+        hi_z = (d_z + (rad6 + KC_SEARCH_MARGIN)) >> 6;
+        if (hi_z > (s32)~f->z_mask) hi_z = ~f->z_mask;
+        if (lo_z >= hi_z) return 0;
     }
 
     rsc = sphere.radius << 4;
     rsc = (s32)rsc;
 
-    hiPX = loPX = 0;
-    hiPY = loPY = 0;
-    hiPZ = loPZ = 0;
-    hitFlags2 = hitFlags = 0;
+    hi_px = lo_px = 0;
+    hi_py = lo_py = 0;
+    hi_pz = lo_pz = 0;
+    hit_flags2 = hit_flags = 0;
     prev3 = prev2 = prev1 = 0;
     p3 = p2 = p1 = 0;
 
     rsq = (s64)rsc * rsc;
-    k0 = loPX;
+    k0 = lo_px;
     k1 = 1;
-    z154 = loPX;
+    z154 = lo_px;
     k3 = 3;
     k2 = 2;
-    z108 = loPX;
+    z108 = lo_px;
 
-    z = loZ;
+    z = lo_z;
     do {
-        stepZ = KC_NO_STEP;
-        y = loY;
+        step_z = KC_NO_STEP;
+        y = lo_y;
         do {
-            stepY = KC_NO_STEP;
+            step_y = KC_NO_STEP;
             s1 = z108; s2 = z108; s3 = z108;
-            x = loX;
+            x = lo_x;
             do {
-                shift = f->coordShift;
+                shift = f->coord_shift;
 
-                idx = (z >> shift) << f->zShift
-                    | (y >> shift) << f->yShift;
+                idx = (z >> shift) << f->z_shift
+                    | (y >> shift) << f->y_shift;
                 idx |= x >> shift;
                 node = (u32 *)f->octree;
                 word = node[idx];
@@ -455,11 +455,11 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
 
                 size = k1 << shift;
                 mask = size - 1;
-                stepX = size - (x & mask);
+                step_x = size - (x & mask);
                 cy = size - (y & mask);
                 cz = size - (z & mask);
-                if (cz < stepZ) stepZ = cz;
-                if (cy < stepY) stepY = cy;
+                if (cz < step_z) step_z = cz;
+                if (cy < step_y) step_y = cy;
 
                 if (leaf != prev1 && leaf != prev2 && leaf != prev3) {
                     if (leaf[1] != 0 && cy > s3) {
@@ -478,57 +478,57 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
 
                     while (*++leaf) {
                         tri = &f->tris[*leaf];
-                        vtx = f->positions[tri->posIdx];
+                        vtx = f->positions[tri->pos_idx];
                         {
-                            s32 dx = rawX - vtx[0];
-                            s32 dy = rawY - vtx[1];
-                            s32 dz = rawZ - vtx[2];
-                            en1 = f->normals[tri->edgeNormal1Idx];
+                            s32 dx = raw_x - vtx[0];
+                            s32 dy = raw_y - vtx[1];
+                            s32 dz = raw_z - vtx[2];
+                            en1 = f->normals[tri->edge_normal1_idx];
                             dot1 = dx * en1[0] + dy * en1[1] + dz * en1[2];
                             if (dot1 >= rsc)
                                 continue;
-                            en2 = f->normals[tri->edgeNormal2Idx];
+                            en2 = f->normals[tri->edge_normal2_idx];
                             dot2 = dx * en2[0] + dy * en2[1] + dz * en2[2];
                             if (dot2 >= rsc)
                                 continue;
-                            en3 = f->normals[tri->edgeNormal3Idx];
+                            en3 = f->normals[tri->edge_normal3_idx];
                             tlen = tri->length;
                             dot3 = dx * en3[0] + dy * en3[1] + dz * en3[2] - tlen;
                             if (dot3 >= rsc)
                                 continue;
 
-                            fn = f->normals[tri->normalIdx];
-                            faceDot = dx * fn[0] + dy * fn[1] + dz * fn[2];
-                            if (faceDot > rsc)
+                            fn = f->normals[tri->normal_idx];
+                            face_dot = dx * fn[0] + dy * fn[1] + dz * fn[2];
+                            if (face_dot > rsc)
                                 continue;
                         }
 
-                        if (shallowOnly) {
-                            if (faceDot < -KC_SHALLOW_DEPTH) continue;
-                        } else if (depthByDir) {
+                        if (shallow_only) {
+                            if (face_dot < -KC_SHALLOW_DEPTH) continue;
+                        } else if (depth_by_dir) {
                             nrm.x = fn[0] << 2;
                             nrm.y = fn[1] << 2;
                             nrm.z = fn[2] << 2;
-                            if (VEC_DotProduct(&nrm, &depthDir) > depthDirMinDot) {
-                                if (faceDot < -f->prismThickness)
+                            if (VEC_DotProduct(&nrm, &depth_dir) > depth_dir_min_dot) {
+                                if (face_dot < -f->prism_thickness)
                                     continue;
                             } else {
-                                if (faceDot < -KC_DEEP_DEPTH) continue;
+                                if (face_dot < -KC_DEEP_DEPTH) continue;
                             }
                         } else {
-                            if (faceDot < -f->prismThickness)
+                            if (face_dot < -f->prism_thickness)
                                 continue;
                         }
 
-                        depth = rsc - faceDot;
-                        triID = dBgW_Kc_GetTriIndex(this, tri);
+                        depth = rsc - face_dot;
+                        tri_id = d_bg_w_kc_get_tri_index(this, tri);
 
-                        GetSurfaceInfo(triID, gKcScratchPc.surface);
-                        gKcScratchPc.surface.CopyNormalTo(sn);
+                        get_surface_info(tri_id, g_kc_scratch_pc.surface);
+                        g_kc_scratch_pc.surface.copy_normal_to(sn);
 
-                        cls = ClassifyNormalY(sn.y);
-                        contactKind = k0;
-                        if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, sphere,
+                        cls = classify_normal_y(sn.y);
+                        contact_kind = k0;
+                        if (dBgCh::should_pass_through_impl(this, g_kc_scratch_pc.surface.clps, sphere,
                                                          cls == 1))
                             continue;
 
@@ -542,7 +542,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                     feat1:
                         if (dot1 <= 0)
                             goto face;
-                        if (!edgeContacts)
+                        if (!edge_contacts)
                             continue;
                         if (dot2 > dot3) {
                             nn = EDGENORMAL_DOT(en1, en2);
@@ -563,7 +563,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                     feat2:
                         if (dot2 <= 0)
                             goto face;
-                        if (!edgeContacts)
+                        if (!edge_contacts)
                             continue;
                         if (dot3 > dot1) {
                             nn = EDGENORMAL_DOT(en2, en3);
@@ -584,7 +584,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                     feat3:
                         if (dot3 <= 0)
                             goto face;
-                        if (!edgeContacts)
+                        if (!edge_contacts)
                             continue;
                         if (dot1 > dot2) {
                             nn = EDGENORMAL_DOT(en3, en1);
@@ -632,29 +632,29 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         if (!v)
                             continue;
                         dsq = (s64)vx * vx + (s64)vy * vy + (s64)vz * vz;
-                        if (faceDot < 0)
+                        if (face_dot < 0)
                             continue;
-                        if ((s64)faceDot * faceDot < dsq)
+                        if ((s64)face_dot * face_dot < dsq)
                             continue;
                         dsq = rsq - dsq;
                         if (dsq <= 0)
                             continue;
-                        contactKind = k3;
+                        contact_kind = k3;
 
                     tail:
                         CP_SetSqrt64((u64)dsq);
                         CP_WaitSqrt();
-                        depth = (s32)CP_GetSqrtResultImm32() - faceDot;
+                        depth = (s32)CP_GetSqrtResultImm32() - face_dot;
                         if (depth < 0)
                             continue;
-                        if (!contactKind)
-                            contactKind = k2;
+                        if (!contact_kind)
+                            contact_kind = k2;
 
                     face:
-                        if (sphere.mMaxNormalY < sn.y)
+                        if (sphere.m_max_normal_y < sn.y)
                             continue;
 
-                        if (sphere.mWallRejectHalfExtent > 0 && cls == 1 &&
+                        if (sphere.m_wall_reject_half_extent > 0 && cls == 1 &&
                             !(tri->length & KC_TRI_LENGTH_FLAGS)) {
                             tp.x = vtx[0] << 6;
                             tp.y = vtx[1] << 6;
@@ -676,81 +676,81 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 vc.y -= c->y;
                                 vc.z -= c->z;
                                 dc = AXIS_DOT0(vc);
-                                s32 ext = sphere.mWallRejectHalfExtent;
+                                s32 ext = sphere.m_wall_reject_half_extent;
                                 s32 rad = sphere.radius;
                                 if (da >= -(ext + rad) && da <= ext - rad && db >= -(ext + rad) &&
                                     db <= ext - rad && dc >= -(ext + rad) && dc <= ext - rad)
                                     continue;
                             }
                         }
-                        if (!contactKind)
-                            contactKind = k1;
+                        if (!contact_kind)
+                            contact_kind = k1;
 
-                        ((dBgPi &)sphere).RecordHit(triID, &gKcScratchPc.surface);
+                        ((dBgPi &)sphere).record_hit(tri_id, &g_kc_scratch_pc.surface);
                         sphere.flags |= SPHCRR_HIT;
 
                         if (cls == 0) {
                             if (!(sphere.flags & SPHCRR_FLOOR)) {
-                                sphere.RecordFloorHit(triID, &gKcScratchPc.surface);
-                                hitFlags |= BGW_HIT_FLOOR;
+                                sphere.record_floor_hit(tri_id, &g_kc_scratch_pc.surface);
+                                hit_flags |= BGW_HIT_FLOOR;
                             }
-                            hitFlags2 = k1;
+                            hit_flags2 = k1;
                             sphere.flags |= SPHCRR_FLOOR;
-                            WIDEN_PUSH_OUT(loPY, hiPY, sn.y)
-                            if (sn.y > sphere.mFloorNormal.y)
-                                sphere.SetFloorNormal((const s32 *)&sn);
+                            WIDEN_PUSH_OUT(lo_py, hi_py, sn.y)
+                            if (sn.y > sphere.m_floor_normal.y)
+                                sphere.set_floor_normal((const s32 *)&sn);
                         } else if (cls == 1) {
                             sphere.flags |= SPHCRR_WALL;
-                            sphere.RecordWallHit(triID, &gKcScratchPc.surface);
-                            hitFlags |= BGW_HIT_WALL;
-                            if (contactKind == 1) {
-                                WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
-                                WIDEN_PUSH_OUT(loPZ, hiPZ, sn.z)
+                            sphere.record_wall_hit(tri_id, &g_kc_scratch_pc.surface);
+                            hit_flags |= BGW_HIT_WALL;
+                            if (contact_kind == 1) {
+                                WIDEN_PUSH_OUT(lo_px, hi_px, sn.x)
+                                WIDEN_PUSH_OUT(lo_pz, hi_pz, sn.z)
                             } else {
-                                WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
-                                WIDEN_PUSH_OUT(loPY, hiPY, sn.y)
-                                WIDEN_PUSH_OUT(loPZ, hiPZ, sn.z)
+                                WIDEN_PUSH_OUT(lo_px, hi_px, sn.x)
+                                WIDEN_PUSH_OUT(lo_py, hi_py, sn.y)
+                                WIDEN_PUSH_OUT(lo_pz, hi_pz, sn.z)
                             }
                         } else {
                             sphere.flags |= SPHCRR_UNDERSIDE;
-                            sphere.RecordUnderHit(triID, &gKcScratchPc.surface);
-                            hitFlags |= BGW_HIT_UNDER;
-                            WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
-                            WIDEN_PUSH_OUT(loPY, hiPY, sn.y)
-                            WIDEN_PUSH_OUT(loPZ, hiPZ, sn.z)
+                            sphere.record_under_hit(tri_id, &g_kc_scratch_pc.surface);
+                            hit_flags |= BGW_HIT_UNDER;
+                            WIDEN_PUSH_OUT(lo_px, hi_px, sn.x)
+                            WIDEN_PUSH_OUT(lo_py, hi_py, sn.y)
+                            WIDEN_PUSH_OUT(lo_pz, hi_pz, sn.z)
                         }
                     }
                 }
 
-                x += stepX;
-            } while (x <= hiX);
-            y += stepY;
+                x += step_x;
+            } while (x <= hi_x);
+            y += step_y;
             prev1 = p1;
             prev2 = p2;
             prev3 = p3;
-        } while (y <= hiY);
-        z += stepZ;
-    } while (z <= hiZ);
+        } while (y <= hi_y);
+        z += step_z;
+    } while (z <= hi_z);
 
-    if (hitFlags || hitFlags2) {
-        sphere.ExpandPushOutBounds(loPX, loPY, loPZ, hiPX, hiPY, hiPZ);
-        return hitFlags;
+    if (hit_flags || hit_flags2) {
+        sphere.expand_push_out_bounds(lo_px, lo_py, lo_pz, hi_px, hi_py, hi_pz);
+        return hit_flags;
     }
     return 0;
 }
 
 #define REL_DOT(n) ((n)[0] * rel.x + (n)[1] * rel.y + (n)[2] * rel.z)
 
-s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
+s32 dBgW_Kc::detect_clsn(dBgCh_Lin &ray)
 {
-    s32 loX, hiX;
-    s32 loY, hiY;
-    s32 loZ, hiZ;
-    s32 stepX, stepY, stepZ;
-    s32 rowStep;
+    s32 lo_x, hi_x;
+    s32 lo_y, hi_y;
+    s32 lo_z, hi_z;
+    s32 step_x, step_y, step_z;
+    s32 row_step;
     bool found;
-    u16 *rowLeaf;
-    u16 *prevLeaf;
+    u16 *row_leaf;
+    u16 *prev_leaf;
     s32 bestDist;
     u32 y, x, z;
     Vector3 s;
@@ -758,17 +758,17 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
     Vector3 d0, d1, delta, scaled, rel;
     Vector3 hit;
 
-    const Vector3 *lineStart = &ray.start;
-    const Vector3 *lineEnd = &ray.lineEnd;
-    KCL_File *f;
+    const Vector3 *line_start = &ray.start;
+    const Vector3 *line_end = &ray.line_end;
+    KCLFile *f;
     const Vector3 *origin;
 
-    s.x = lineStart->x >> 6;
-    s.y = lineStart->y >> 6;
-    s.z = lineStart->z >> 6;
-    e.x = lineEnd->x >> 6;
-    e.y = lineEnd->y >> 6;
-    e.z = lineEnd->z >> 6;
+    s.x = line_start->x >> 6;
+    s.y = line_start->y >> 6;
+    s.z = line_start->z >> 6;
+    e.x = line_end->x >> 6;
+    e.y = line_end->y >> 6;
+    e.z = line_end->z >> 6;
 
     min.x = s.x;
     min.y = s.y;
@@ -780,53 +780,53 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
     if (min.y > e.y) min.y = e.y; else max.y = e.y;
     if (min.z > e.z) min.z = e.z; else max.z = e.z;
 
-    f = this->kclFile;
+    f = this->kcl_file;
     origin = &f->origin;
 
     min.x -= FX32_CONST(0.015625);
-    loX = (min.x - origin->x) >> 6;
-    if (loX < 0) loX = 0;
+    lo_x = (min.x - origin->x) >> 6;
+    if (lo_x < 0) lo_x = 0;
     max.x += FX32_CONST(0.015625);
-    hiX = (max.x - origin->x) >> 6;
-    if (hiX > (s32)~f->xMask) hiX = ~f->xMask;
-    if (loX >= hiX) return 0;
+    hi_x = (max.x - origin->x) >> 6;
+    if (hi_x > (s32)~f->x_mask) hi_x = ~f->x_mask;
+    if (lo_x >= hi_x) return 0;
 
     min.y -= FX32_CONST(0.015625);
-    loY = (min.y - origin->y) >> 6;
-    if (loY < 0) loY = 0;
+    lo_y = (min.y - origin->y) >> 6;
+    if (lo_y < 0) lo_y = 0;
     max.y += FX32_CONST(0.015625);
-    hiY = (max.y - origin->y) >> 6;
-    if (hiY > (s32)~f->yMask) hiY = ~f->yMask;
-    if (loY >= hiY) return 0;
+    hi_y = (max.y - origin->y) >> 6;
+    if (hi_y > (s32)~f->y_mask) hi_y = ~f->y_mask;
+    if (lo_y >= hi_y) return 0;
 
     min.z -= FX32_CONST(0.015625);
-    loZ = (min.z - origin->z) >> 6;
-    if (loZ < 0) loZ = 0;
+    lo_z = (min.z - origin->z) >> 6;
+    if (lo_z < 0) lo_z = 0;
     max.z += FX32_CONST(0.015625);
-    hiZ = (max.z - origin->z) >> 6;
-    if (hiZ > (s32)~f->zMask) hiZ = ~f->zMask;
-    if (loZ >= hiZ) return 0;
+    hi_z = (max.z - origin->z) >> 6;
+    if (hi_z > (s32)~f->z_mask) hi_z = ~f->z_mask;
+    if (lo_z >= hi_z) return 0;
 
     found = false;
-    rowLeaf = 0;
-    prevLeaf = 0;
-    bestDist = ray.clsnDist >> 6;
+    row_leaf = 0;
+    prev_leaf = 0;
+    bestDist = ray.clsn_dist >> 6;
 
-    z = loZ;
+    z = lo_z;
     do {
-        stepZ = KC_NO_STEP;
-        y = loY;
+        step_z = KC_NO_STEP;
+        y = lo_y;
         do {
-            stepY = KC_NO_STEP;
-            rowStep = 0;
-            x = loX;
+            step_y = KC_NO_STEP;
+            row_step = 0;
+            x = lo_x;
             do {
-                u32 shift = f->coordShift;
+                u32 shift = f->coord_shift;
                 u32 *node;
                 u32 idx;
                 s32 v;
-                idx = (z >> shift) << f->zShift
-                    | (y >> shift) << f->yShift;
+                idx = (z >> shift) << f->z_shift
+                    | (y >> shift) << f->y_shift;
                 idx |= x >> shift;
                 node = (u32 *)f->octree;
                 v = node[idx];
@@ -844,25 +844,25 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
 
                 size = 1 << shift;
                 mask = size - 1;
-                stepX = size - (x & mask);
+                step_x = size - (x & mask);
                 cy = size - (y & mask);
                 cz = size - (z & mask);
-                if (cz < stepZ) stepZ = cz;
-                if (cy < stepY) stepY = cy;
+                if (cz < step_z) step_z = cz;
+                if (cy < step_y) step_y = cy;
 
-                if (leaf != prevLeaf) {
-                    if (cy > rowStep && leaf[1] != 0) {
-                        rowStep = cy;
-                        rowLeaf = leaf;
+                if (leaf != prev_leaf) {
+                    if (cy > row_step && leaf[1] != 0) {
+                        row_step = cy;
+                        row_leaf = leaf;
                     }
 
                     while (*++leaf != 0) {
-                        KCL_Tri *prism = &f->tris[*leaf];
-                        s16 *fnrm = f->normals[prism->normalIdx];
-                        s32 *v0 = f->positions[prism->posIdx];
-                        s32 dotS, dotE, denom, t, dot, dist;
+                        KCLTri *prism = &f->tris[*leaf];
+                        s16 *fnrm = f->normals[prism->normal_idx];
+                        s32 *v0 = f->positions[prism->pos_idx];
+                        s32 dot_s, dot_e, denom, t, dot, dist;
                         s32 dx, dy, dz;
-                        s16 triIdx;
+                        s16 tri_idx;
 
                         dz = s.z - v0[2];
                         dy = s.y - v0[1];
@@ -870,8 +870,8 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         d0.x = dx;
                         d0.y = dy;
                         d0.z = dz;
-                        dotS = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * dz;
-                        if (dotS <= 0)
+                        dot_s = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * dz;
+                        if (dot_s <= 0)
                             continue;
 
                         dz = e.z - v0[2];
@@ -880,16 +880,16 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         d1.x = dx;
                         d1.y = dy;
                         d1.z = dz;
-                        dotE = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * dz;
-                        if (dotE >= 0)
+                        dot_e = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * dz;
+                        if (dot_e >= 0)
                             continue;
 
-                        denom = (dotS - dotE) >> 4;
+                        denom = (dot_s - dot_e) >> 4;
                         if (denom <= 0)
                             continue;
-                        if (IsNearZeroDivisor(denom))
+                        if (is_near_zero_divisor(denom))
                             continue;
-                        t = FX_Div(dotS >> 4, denom) << 4;
+                        t = FX_Div(dot_s >> 4, denom) << 4;
 
                         delta.x = d1.x - d0.x;
                         scaled.x = (s32)(((s64)delta.x * t) >> 16);
@@ -901,11 +901,11 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         scaled.z = (s32)(((s64)delta.z * t) >> 16);
                         rel.z = d0.z + scaled.z;
 
-                        if (REL_DOT(f->normals[prism->edgeNormal1Idx]) > KC_EDGE_TOLERANCE)
+                        if (REL_DOT(f->normals[prism->edge_normal1_idx]) > KC_EDGE_TOLERANCE)
                             continue;
-                        if (REL_DOT(f->normals[prism->edgeNormal2Idx]) > KC_EDGE_TOLERANCE)
+                        if (REL_DOT(f->normals[prism->edge_normal2_idx]) > KC_EDGE_TOLERANCE)
                             continue;
-                        dot = REL_DOT(f->normals[prism->edgeNormal3Idx]);
+                        dot = REL_DOT(f->normals[prism->edge_normal3_idx]);
                         if (dot < -KC_EDGE_TOLERANCE)
                             continue;
                         if (dot > prism->length + FX32_CONST(32))
@@ -914,80 +914,80 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         hit.x = rel.x + v0[0];
                         hit.y = rel.y + v0[1];
                         hit.z = rel.z + v0[2];
-                        dist = Vec3_Dist(&hit, &s) >> 6;
+                        dist = vec3_dist(&hit, &s) >> 6;
                         if (bestDist <= dist)
                             continue;
 
                         {
                             dBgPc pc;
                             Vector3 normal;
-                            triIdx = dBgW_Kc_GetTriIndex(this, prism);
-                            GetSurfaceInfo(triIdx, pc.surface);
-                            pc.surface.CopyNormalTo(normal);
-                            if (!dBgCh::ShouldPassThroughImpl(this, pc.surface.clps, ray,
-                                                              IsWallNormal(normal.y))) {
+                            tri_idx = d_bg_w_kc_get_tri_index(this, prism);
+                            get_surface_info(tri_idx, pc.surface);
+                            pc.surface.copy_normal_to(normal);
+                            if (!dBgCh::should_pass_through_impl(this, pc.surface.clps, ray,
+                                                              is_wall_normal(normal.y))) {
                                 best.x = hit.x;
                                 best.y = hit.y;
                                 best.z = hit.z;
                                 bestDist = dist;
-                                ((dBgPi &)ray).RecordHit(triIdx, &pc.surface);
+                                ((dBgPi &)ray).record_hit(tri_idx, &pc.surface);
                                 found = true;
                             }
                         }
                     }
                 }
-                x += stepX;
-            } while (x <= hiX);
-            prevLeaf = rowLeaf;
-            y += stepY;
-        } while (y <= hiY);
-        z += stepZ;
-    } while (z <= hiZ);
+                x += step_x;
+            } while (x <= hi_x);
+            prev_leaf = row_leaf;
+            y += step_y;
+        } while (y <= hi_y);
+        z += step_z;
+    } while (z <= hi_z);
 
     if (!found) return 0;
 
-    ray.clsnDist = bestDist << 6;
+    ray.clsn_dist = bestDist << 6;
     {
         Vector3 pos;
         pos.x = best.x << 6;
         pos.y = best.y << 6;
         pos.z = best.z << 6;
-        ray.SetClsnPos(pos);
+        ray.set_clsn_pos(pos);
     }
-    ray.hasClsn = 1;
+    ray.has_clsn = 1;
     return 1;
 }
 
-fx32 dBgW_Kc::GetOctreeOriginY() const {
-    return kclFile->origin.y << 6;
+fx32 dBgW_Kc::get_octree_origin_y() const {
+    return kcl_file->origin.y << 6;
 }
 
-fx32 dBgW_Kc::GetUnkOctreeY() const {
-    return (kclFile->origin.y << 6) + (~kclFile->yMask << 12);
+fx32 dBgW_Kc::get_unk_octree_y() const {
+    return (kcl_file->origin.y << 6) + (~kcl_file->y_mask << 12);
 }
 
-KCL_File *dBgW_Kc::GetFile() const {
-    return kclFile;
+KCLFile *dBgW_Kc::get_file() const {
+    return kcl_file;
 }
 
-void dBgW_Kc::SetShallowOnly() {
-    shallowOnly = true;
+void dBgW_Kc::set_shallow_only() {
+    shallow_only = true;
 }
 
-void dBgW_Kc::ClearShallowOnly() {
-    shallowOnly = false;
+void dBgW_Kc::clear_shallow_only() {
+    shallow_only = false;
 }
 
-void dBgW_Kc::SetDepthByDir() {
-    depthByDir = true;
+void dBgW_Kc::set_depth_by_dir() {
+    depth_by_dir = true;
 }
 
-void dBgW_Kc::ClearDepthByDir() {
-    depthByDir = false;
+void dBgW_Kc::clear_depth_by_dir() {
+    depth_by_dir = false;
 }
 
-void dBgW_Kc::SetDepthDir(const Vector3 *v) {
-    depthDir.x = v->x;
-    depthDir.y = v->y;
-    depthDir.z = v->z;
+void dBgW_Kc::set_depth_dir(const Vector3 *v) {
+    depth_dir.x = v->x;
+    depth_dir.y = v->y;
+    depth_dir.z = v->z;
 }

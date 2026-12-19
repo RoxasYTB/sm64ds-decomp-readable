@@ -4,38 +4,38 @@
 #include "base_types.h"
 
 struct dThIcon_c {
-    s16 mX;
-    s16 mY;
-    s16 mHalfW;
-    s16 mHalfH;
+    s16 m_x;
+    s16 m_y;
+    s16 m_half_w;
+    s16 m_half_h;
 
-    s32 mPressTimer;
+    s32 m_press_timer;
 
-    u8 mOn;
+    u8 m_on;
 
-    u8 mReady;
+    u8 m_ready;
 
-    u8 mPenInside;
+    u8 m_pen_inside;
     u8 pad_013[0x1];
 
-    s32 mTouchKind;
+    s32 m_touch_kind;
 
-    s32 mPressTime;
-    s32 mParamA;
-    s32 mParamB;
+    s32 m_press_time;
+    s32 m_param_a;
+    s32 m_param_b;
 
     dThIcon_c() {}
     ~dThIcon_c() {}
 
-    void Select();
+    void select();
 
     void Place(int, s16, s16, s16, s16);
     virtual void Behavior();
     virtual void Render();
-    void Press();
-    int TouchArea_Update(int);
+    void press();
+    int touch_area_update(int);
 };
 
-typedef char dThIcon_c_size_must_be_0x24[sizeof(dThIcon_c) == 0x24 ? 1 : -1];
+typedef char DThIconCSizeMustBe0x24[sizeof(dThIcon_c) == 0x24 ? 1 : -1];
 
 #endif

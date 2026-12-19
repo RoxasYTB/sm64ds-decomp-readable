@@ -9,23 +9,23 @@
 extern "C" {
 #endif
 
-extern char sMyFSOpenFileName[];
-extern char sMyFSOpenFileFastName[];
-extern char sMyFSOpenFileDirectName[];
-extern char sMyFSReadFileName[];
-extern char sMyFSConvertPathToFileIDName[];
+extern char s_my_fs_open_file_name[];
+extern char s_my_fs_open_file_fast_name[];
+extern char s_my_fs_open_file_direct_name[];
+extern char s_my_fs_read_file_name[];
+extern char s_my_fs_convert_path_to_file_id_name[];
 
-void InitFileSystem(void);
-unsigned GetLZDecompressedSize(const void *);
+void init_file_system(void);
+unsigned get_lz_decompressed_size(const void *);
 
-void myFS_ReportFailure(const char *);
+void my_fs_report_failure(const char *);
 int myFS_ConvertPathToFileID(FSFileID *, const char *);
 int myFS_OpenFileDirect(FSFile *, FSArchive *, u32, u32, u32);
 int myFS_OpenFileFast(FSFile *, FSFileID);
 int myFS_OpenFile(FSFile *, const char *);
 int myFS_ReadFile(FSFile *, void *, int);
 
-int myFS_LoadOverlayInfoFromCard(FSOverlayInfo *, int, int, FSArchive *, u32, u32, u32, u32);
+int my_fs_load_overlay_info_from_card(FSOverlayInfo *, int, int, FSArchive *, u32, u32, u32, u32);
 int myFS_LoadOverlayInfo(FSOverlayInfo *, int, int);
 int myFS_LoadOverlayImage(FSOverlayInfo *);
 

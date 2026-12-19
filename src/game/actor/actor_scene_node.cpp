@@ -7,11 +7,11 @@ struct TreeNd {
     TreeNd *next;
     fBase_c *owner;
 
-    TreeNd *GetTreeNext();
-    TreeNd *GetTreeNextNotChild();
+    TreeNd *get_tree_next();
+    TreeNd *get_tree_next_not_child();
 };
 
-typedef char SceneNode_size_must_be_0x14[sizeof(fBase_c::SceneNode) == 0x14 ? 1 : -1];
+typedef char SceneNodeSizeMustBe0x14[sizeof(fBase_c::SceneNode) == 0x14 ? 1 : -1];
 
 fBase_c::SceneNode::SceneNode()
 {
@@ -26,17 +26,17 @@ void fBase_c::SceneNode::Reset()
     next = 0;
 }
 
-namespace Absorb0203b438 {
+namespace Absorb0203B438 {
 struct N {
     struct N *f0;
     struct N *f4;
     struct N *f8;
     struct N *fc;
 
-    int AddTreeNode(struct N *b, struct N *c);
+    int add_tree_node(struct N *b, struct N *c);
 };
 
-int N::AddTreeNode(struct N *b, struct N *c) {
+int N::add_tree_node(struct N *b, struct N *c) {
     struct N *t;
     struct N *n;
     if (b != 0) {
@@ -66,17 +66,17 @@ int N::AddTreeNode(struct N *b, struct N *c) {
 }
 }
 
-namespace Absorb0203b3c0 {
+namespace Absorb0203B3C0 {
 struct Node {
     struct Node *f0;
     struct Node *f4;
     struct Node *f8;
     struct Node *fc;
 
-    int RemoveTreeNode(struct Node *n);
+    int remove_tree_node(struct Node *n);
 };
 
-int Node::RemoveTreeNode(struct Node *n) {
+int Node::remove_tree_node(struct Node *n) {
     if (n != 0) {
         if (n->f4 != 0)
             return 0;
@@ -102,14 +102,14 @@ int Node::RemoveTreeNode(struct Node *n) {
 }
 }
 
-TreeNd *TreeNd::GetTreeNext() {
+TreeNd *TreeNd::get_tree_next() {
     TreeNd *p = child;
     if (p == 0)
-        p = GetTreeNextNotChild();
+        p = get_tree_next_not_child();
     return p;
 }
 
-TreeNd *TreeNd::GetTreeNextNotChild() {
+TreeNd *TreeNd::get_tree_next_not_child() {
     TreeNd *n;
     if (next)
         return next;

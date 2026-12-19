@@ -14,28 +14,28 @@ typedef struct Ov007CharBlock {
     char pad_09[3];
 } Ov007CharBlock;
 
-typedef char Ov007CharBlock_size_must_be_0xc[sizeof(Ov007CharBlock) == 0xc ? 1 : -1];
+typedef char Ov007CharBlockSizeMustBe0xc[sizeof(Ov007CharBlock) == 0xc ? 1 : -1];
 
-Ov007CharRecord *Ov007CharRecord::CreateFromFile(int charFile) {
-    Ov007BinFile binFile;
+Ov007CharRecord *Ov007CharRecord::create_from_file(int char_file) {
+    Ov007BinFile bin_file;
     Ov007CharBlock *block;
-    unsigned char is8bppByte;
+    unsigned char is8_bpp_byte;
     unsigned char width;
     unsigned char height;
     Bool is8bpp;
 
-    if (charFile == 0) {
+    if (char_file == 0) {
         return 0;
     }
-    BinFile_Index(&binFile, charFile);
-    block = (Ov007CharBlock *)binFile.blockData[0];
-    is8bppByte = block->is8bpp;
+    bin_file_index(&bin_file, char_file);
+    block = (Ov007CharBlock *)bin_file.block_data[0];
+    is8_bpp_byte = block->is8bpp;
     width = block->width;
     height = block->height;
-    if (is8bppByte == 0) {
+    if (is8_bpp_byte == 0) {
         is8bpp = FALSE;
     } else {
         is8bpp = TRUE;
     }
-    return Ov007CharRecord::Create(block + 1, width, height, is8bpp);
+    return Ov007CharRecord::create(block + 1, width, height, is8bpp);
 }

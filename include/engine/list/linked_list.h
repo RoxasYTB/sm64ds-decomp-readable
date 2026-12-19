@@ -17,10 +17,10 @@ typedef struct LinkedList {
 extern "C" {
 #endif
 
-int LinkedList_PushFront(LinkedList *, LinkedListNode *);
-int LinkedList_PushBack(LinkedList *, LinkedListNode *);
-int LinkedList_InsertAfter(LinkedList *, LinkedListNode *, LinkedListNode *);
-int LinkedList_Remove(LinkedList *, LinkedListNode *);
+int linked_list_push_front(LinkedList *, LinkedListNode *);
+int linked_list_push_back(LinkedList *, LinkedListNode *);
+int linked_list_insert_after(LinkedList *, LinkedListNode *, LinkedListNode *);
+int linked_list_remove(LinkedList *, LinkedListNode *);
 
 #ifdef __cplusplus
 }

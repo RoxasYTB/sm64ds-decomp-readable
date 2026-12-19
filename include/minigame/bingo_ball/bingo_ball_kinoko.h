@@ -4,21 +4,21 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_kinoko_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_kinoko_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_kinoko_c() {}
 
-    int  HitRadiusSq();
+    int  hit_radius_sq();
 
-    s32 mVariant;     
+    s32 m_variant;     
 
-    u8  mWasHit;      
+    u8  m_was_hit;      
     u8  pad_039[0x3];
-    s32 mHitTimer;    
+    s32 m_hit_timer;    
 };
 
-typedef char cMgSmartball_kinoko_c_size_must_be_0x40[sizeof(cMgSmartball_kinoko_c) == 0x40 ? 1 : -1];
+typedef char CMgSmartballKinokoCSizeMustBe0x40[sizeof(cMgSmartball_kinoko_c) == 0x40 ? 1 : -1];
 
 #endif

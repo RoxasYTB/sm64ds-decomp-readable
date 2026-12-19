@@ -4,25 +4,25 @@
 #include "game/framework/process_queue.h"
 
 extern "C" {
-extern int (*gBeforeCreateHook)(int actorID);
-extern void (*gAfterDeleteHook)(int actorID);
+extern int (*g_before_create_hook)(int actorID);
+extern void (*g_after_delete_hook)(int actorID);
 }
 namespace ProcessTree {
 struct Thing;
 }
 
-class fManager_c {
+class FManagerC {
 public:
-    enum LOOP_PROC_e { NONE, CONNECT, CREATE, EXECUTE, DELETE, DRAW };
+    enum LOOPPROCE { NONE, CONNECT, CREATE, EXECUTE, DELETE, DRAW };
 
-    static void mainLoop();
+    static void main_loop();
 
-    static ProcessTree::Thing m_connectManage;
-    static ProcessList m_createManage;
-    static ProcessList m_executeManage;
-    static ProcessList m_drawManage;
-    static ProcessList m_deleteManage;
-    static LOOP_PROC_e m_nowLoopProc;
+    static ProcessTree::Thing m_connect_manage;
+    static ProcessList m_create_manage;
+    static ProcessList m_execute_manage;
+    static ProcessList m_draw_manage;
+    static ProcessList m_delete_manage;
+    static LOOPPROCE m_now_loop_proc;
 };
 
 #endif

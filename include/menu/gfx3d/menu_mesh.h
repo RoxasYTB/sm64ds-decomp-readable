@@ -9,17 +9,17 @@
 #define NORMALS_PER_CELL 2
 
 typedef struct Ov007MeshParams {
-    int pointMass;
+    int point_mass;
 
     int stiffness;
     int damping;
 
-    int pushMin;
-    int pushMax;
-    int restZ;
+    int push_min;
+    int push_max;
+    int rest_z;
 } Ov007MeshParams;
 
-typedef char Ov007MeshParams_size_must_be_0x18[sizeof(Ov007MeshParams) == 0x18 ? 1 : -1];
+typedef char Ov007MeshParamsSizeMustBe0x18[sizeof(Ov007MeshParams) == 0x18 ? 1 : -1];
 
 struct Ov007Camera;
 
@@ -29,20 +29,20 @@ typedef struct Ov007Mesh {
     VecFx32 *verts;
     Ov007Grid *grid;
 
-    Ov007Link **cellLinks;
+    Ov007Link **cell_links;
     Ov007MeshParams params;
-    s16 cellWidth;
-    s16 cellHeight;
-    Vector3_16 *faceNormals;
-    Vector3_16 *vertexNormals;
-    int *texOffsetS;
-    int *texOffsetT;
+    s16 cell_width;
+    s16 cell_height;
+    Vector316 *face_normals;
+    Vector316 *vertex_normals;
+    int *tex_offset_s;
+    int *tex_offset_t;
 #ifdef __cplusplus
-    int PickVertex(struct Ov007Camera *camera, int x, int y, int maxDist);
+    int pick_vertex(struct Ov007Camera *camera, int x, int y, int max_dist);
 #endif
 } Ov007Mesh;
 
-typedef char Ov007Mesh_size_must_be_0x38[sizeof(Ov007Mesh) == 0x38 ? 1 : -1];
+typedef char Ov007MeshSizeMustBe0x38[sizeof(Ov007Mesh) == 0x38 ? 1 : -1];
 
 struct Ov007Texture;
 
@@ -50,22 +50,22 @@ struct Ov007Texture;
 
 typedef struct Ov007MeshMaterial {
     struct Ov007Texture *texture;
-    s32 texS;
-    s32 texT;
-    s32 warpS;
-    s32 warpT;
-    s32 tilesS;
-    s32 tilesT;
-    s32 texRepeat;
-    s32 texColor0;
+    s32 tex_s;
+    s32 tex_t;
+    s32 warp_s;
+    s32 warp_t;
+    s32 tiles_s;
+    s32 tiles_t;
+    s32 tex_repeat;
+    s32 tex_color0;
     s32 alpha;
     u16 diffuse;
     u16 ambient;
-    s32 polygonMode;
-    s32 polygonId;
+    s32 polygon_mode;
+    s32 polygon_id;
 } Ov007MeshMaterial;
 
-typedef char Ov007MeshMaterial_size_must_be_0x34[sizeof(Ov007MeshMaterial) == 0x34 ? 1 : -1];
+typedef char Ov007MeshMaterialSizeMustBe0x34[sizeof(Ov007MeshMaterial) == 0x34 ? 1 : -1];
 
 #define NORMALS_PER_CELL 2
 
@@ -73,12 +73,12 @@ typedef struct Ov007MeshWaveParams {
     int speed;
     int spread;
     int amplitude;
-    u16 minIdle;
-    u16 keepChance;
-    u16 idleChance;
+    u16 min_idle;
+    u16 keep_chance;
+    u16 idle_chance;
 } Ov007MeshWaveParams;
 
-typedef char Ov007MeshWaveParams_size_must_be_0x14[sizeof(Ov007MeshWaveParams) == 0x14 ? 1 : -1];
+typedef char Ov007MeshWaveParamsSizeMustBe0x14[sizeof(Ov007MeshWaveParams) == 0x14 ? 1 : -1];
 
 #define NORMALS_PER_CELL 2
 
@@ -88,13 +88,13 @@ typedef struct Ov007MeshWave {
     Ov007MenuState *waves[4];
     Ov007MeshWaveParams *params;
 #ifdef __cplusplus
-    static Ov007MeshWave *Create(Ov007MeshWaveParams *params);
-    void Destroy();
+    static Ov007MeshWave *create(Ov007MeshWaveParams *params);
+    void destroy();
     void Step(Ov007Mesh *mesh, int i);
     void Update(Ov007Mesh *mesh);
 #endif
 } Ov007MeshWave;
 
-typedef char Ov007MeshWave_size_must_be_0x1c[sizeof(Ov007MeshWave) == 0x1c ? 1 : -1];
+typedef char Ov007MeshWaveSizeMustBe0x1c[sizeof(Ov007MeshWave) == 0x1c ? 1 : -1];
 
 #endif

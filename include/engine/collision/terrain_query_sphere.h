@@ -14,62 +14,62 @@
 #include "engine/collision/geometry_sphere.h"
 
 struct dActor_c;
-struct Vector3_16;
+struct Vector316;
 
 struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     Vector3 disp;
 
-    Vector3 mPushOutMin;
-    Vector3 mPushOutMax;
+    Vector3 m_push_out_min;
+    Vector3 m_push_out_max;
 
     u8 flags;
     u8 pad_071[0x3];
-    dBgPi mClsnResult1;
-    dBgPi mClsnResult2;
-    dBgPi mClsnResult3;
+    dBgPi m_clsn_result1;
+    dBgPi m_clsn_result2;
+    dBgPi m_clsn_result3;
 
-    s32 mWallRejectHalfExtent;
+    s32 m_wall_reject_half_extent;
     u8 pad_0f0[0xc];
 
-    Vector3 mFloorNormal;
+    Vector3 m_floor_normal;
 
-    s32 mMaxNormalY;
-    Vector3_16 *mMotionAngPtr; 
+    s32 m_max_normal_y;
+    Vector316 *m_motion_ang_ptr; 
 
     virtual ~dBgCh_SphCrr();
 
     dBgCh_SphCrr();
 
-    void SetFloorResult(const dBgPi &result);
-    void SetObjAndSphere(const Vector3 &pos, fx32 radius, dActor_c *actor);
-    int DetectClsn();
+    void set_floor_result(const dBgPi &result);
+    void set_obj_and_sphere(const Vector3 &pos, fx32 radius, dActor_c *actor);
+    int detect_clsn();
 
-    dBgPi *GetFloorResult();
-    dBgPi *GetWallResult();
-    dBgPi *GetUnderResult();
-    void SetWallResult(const dBgPi &result);
-    void SetUnderResult(const dBgPi &result);
+    dBgPi *get_floor_result();
+    dBgPi *get_wall_result();
+    dBgPi *get_under_result();
+    void set_wall_result(const dBgPi &result);
+    void set_under_result(const dBgPi &result);
 
-    void ResetDisplacement();
-    void ExpandPushOutBounds(s32 minX, s32 minY, s32 minZ, s32 maxX, s32 maxY, s32 maxZ);
-    void GetPushOutBounds(Vector3 *outMin, Vector3 *outMax);
-    void UpdateDisplacement();
+    void reset_displacement();
+    void expand_push_out_bounds(s32 minX, s32 minY, s32 min_z, s32 maxX, s32 maxY, s32 max_z);
+    void get_push_out_bounds(Vector3 *out_min, Vector3 *out_max);
+    void update_displacement();
 
-    void SetFloorNormal(const s32 *normal);
-    void SetFloorCollider(int i, int clsnID, dActor_c *owner, dBgW *collider);
-    void RecordFloorHit(int triID, SurfaceInfo *src);
-    void SetWallCollider(int i, int clsnID, dActor_c *owner, dBgW *collider);
-    void RecordWallHit(int triID, SurfaceInfo *src);
-    void SetUnderCollider(int i, int clsnID, dActor_c *owner, dBgW *collider);
-    void RecordUnderHit(int triID, SurfaceInfo *src);
+    void set_floor_normal(const s32 *normal);
+    void set_floor_collider(int i, int clsn_id, dActor_c *owner, dBgW *collider);
+    void record_floor_hit(int tri_id, SurfaceInfo *src);
+    void set_wall_collider(int i, int clsn_id, dActor_c *owner, dBgW *collider);
+    void record_wall_hit(int tri_id, SurfaceInfo *src);
+    void set_under_collider(int i, int clsn_id, dActor_c *owner, dBgW *collider);
+    void record_under_hit(int tri_id, SurfaceInfo *src);
 
-    void SetQueryFlags(u8 flags_);
-    void ResetQuery();
-    int DetectClsnExceptSlot0();
-    int DetectClsnSlot0();
+    void set_query_flags(u8 flags_);
+    void reset_query();
+    int detect_clsn_except_slot0();
+    int detect_clsn_slot0();
 };
 
-typedef char dBgCh_SphCrr_size_must_be_0x110[
+typedef char DBgChSphCrrSizeMustBe0x110[
     sizeof(dBgCh_SphCrr) == 0x110 ? 1 : -1];
 
 #endif

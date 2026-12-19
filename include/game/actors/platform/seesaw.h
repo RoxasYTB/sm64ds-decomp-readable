@@ -7,26 +7,26 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjSeesaw_c : dBgActor_c {
-    u8 mVariant;
+    u8 m_variant;
     u8 pad_31f[0x1];
-    s32 mTiltSound;
-    s16 mAngleXSpeed;
-    u8 mPoundedThisFrame;
+    s32 m_tilt_sound;
+    s16 m_angle_x_speed;
+    u8 m_pounded_this_frame;
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
     virtual ~daObjSeesaw_c();
-    virtual void OnGroundPounded(dActor_c &other);
+    virtual void on_ground_pounded(dActor_c &other);
 
-    int GetActorWeight(dActor_c *);
-    int SpringAngle(short *, short *, int, short, short, short);
-    void UpdateModelMatrix();
-    void OnStoodOn(dActor_c *);
+    int get_actor_weight(dActor_c *);
+    int spring_angle(short *, short *, int, short, short, short);
+    void update_model_matrix();
+    void on_stood_on(dActor_c *);
     static void StoodOnCallback(void *, daObjSeesaw_c *, dActor_c *);
 };
 
-typedef char daObjSeesaw_c_size_must_be_0x328[sizeof(daObjSeesaw_c) == 0x328 ? 1 : -1];
+typedef char DaObjSeesawCSizeMustBe0x328[sizeof(daObjSeesaw_c) == 0x328 ? 1 : -1];
 
 #endif

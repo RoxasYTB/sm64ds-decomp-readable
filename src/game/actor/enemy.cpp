@@ -49,310 +49,310 @@ dEnemyBase_c::~dEnemyBase_c()
 {
 }
 
-void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
+void dEnemyBase_c::update_wm_clsn(dBgCh_Actr &clsn, unsigned int sel) {
     switch (sel) {
     case ENEMY_CLSN_CONTINUOUS_NO_LAVA:
-        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&clsn);
+        d_bg_ch_actr_update_continuous_no_lava_veneer(&clsn);
         break;
     case ENEMY_CLSN_DISCRETE_NO_LAVA:
-        dBgCh_Actr_UpdateDiscreteNoLava_veneer(&clsn);
+        d_bg_ch_actr_update_discrete_no_lava_veneer(&clsn);
         break;
     case ENEMY_CLSN_DISCRETE_NO_LAVA_2:
-        clsn.UpdateDiscreteNoLava2Veneer();
+        clsn.update_discrete_no_lava2_veneer();
         break;
     default:
-        dBgCh_Actr_UpdateContinuous_Veneer(&clsn);
+        d_bg_ch_actr_update_continuous_veneer(&clsn);
         break;
     }
-    if (clsn.IsOnGround()) {
-        clsn.GetFloorResult()->surface.CopyNormalTo(mFloorNormal);
-        if (clsn.GetLimMovFlag() == 0) {
-            int dz = mFloorNormal.y;
+    if (clsn.is_on_ground()) {
+        clsn.get_floor_result()->surface.copy_normal_to(m_floor_normal);
+        if (clsn.get_lim_mov_flag() == 0) {
+            int dz = m_floor_normal.y;
             if (dz != 0) {
-                int nx = mFloorNormal.x;
-                int vx = mSpeed.x;
-                int nz = mFloorNormal.z;
-                int vz = mSpeed.z;
+                int nx = m_floor_normal.x;
+                int vx = m_speed.x;
+                int nz = m_floor_normal.z;
+                int vz = m_speed.z;
                 int a = FX_MUL(nx, vx);
                 int b = FX_MUL(nz, vz);
                 int num = a + b;
                 int q = FX_Div(num, dz);
-                mSpeed.y = -(q + FX32_CONST(8));
+                m_speed.y = -(q + FX32_CONST(8));
             }
         }
     }
-    if (clsn.IsOnWall()) {
-        clsn.GetWallResult()->surface.CopyNormalTo(mWallNormal);
+    if (clsn.is_on_wall()) {
+        clsn.get_wall_result()->surface.copy_normal_to(m_wall_normal);
     }
 }
 
-extern const u16 sEnemyCoinActorIds[];
+extern const u16 s_enemy_coin_actor_ids[];
 
-void dEnemyBase_c::SpawnCoin()
+void dEnemyBase_c::spawn_coin()
 {
     int i;
     Vector3 v;
-    if (mCoinType != 0) {
-        int tz = mPos.z;
-        int ty = mPos.y + FX32_CONST(120);
-        int tx = mPos.x;
+    if (m_coin_type != 0) {
+        int tz = m_pos.z;
+        int ty = m_pos.y + FX32_CONST(120);
+        int tx = m_pos.x;
         v.x = tx;
         v.y = ty;
         v.z = tz;
-        if (mCoinType >= ENEMY_NUM_COIN_TYPES)
-            mCoinType = 1;
-        for (i = 0; i < mExtraCoinCount + 1; i++) {
+        if (m_coin_type >= ENEMY_NUM_COIN_TYPES)
+            m_coin_type = 1;
+        for (i = 0; i < m_extra_coin_count + 1; i++) {
             dActor_c *coin =
-                dActor_c::Spawn(sEnemyCoinActorIds[mCoinType - 1], 0xf2, v, 0, mAreaId, -1);
+                dActor_c::spawn(s_enemy_coin_actor_ids[m_coin_type - 1], 0xf2, v, 0, m_area_id, -1);
             if (coin != 0) {
-                u32 rnd1 = RandomIntInternal(&gActorRng.value);
-                u32 rnd2 = RandomIntInternal(&gActorRng.value);
+                u32 rnd1 = random_int_internal(&g_actor_rng.value);
+                u32 rnd2 = random_int_internal(&g_actor_rng.value);
                 int a = (int)(rnd1 >> 16 << 27) >> 16;
                 u32 b = rnd2 >> 16;
-                coin->mPrevAngle.x = 0;
-                coin->mPrevAngle.y = (s16)(a * i);
-                coin->mPrevAngle.z = 0;
-                coin->mHorzSpeed = (((b % ENEMY_COIN_SPEED_RANGE_PERCENT) + ENEMY_COIN_SPEED_MIN_PERCENT) << 15) / ENEMY_PERCENT;
+                coin->m_prev_angle.x = 0;
+                coin->m_prev_angle.y = (s16)(a * i);
+                coin->m_prev_angle.z = 0;
+                coin->m_horz_speed = (((b % ENEMY_COIN_SPEED_RANGE_PERCENT) + ENEMY_COIN_SPEED_MIN_PERCENT) << 15) / ENEMY_PERCENT;
             }
         }
     }
-    PoofDust();
+    poof_dust();
 }
 
-typedef void (dEnemyBase_c::*DeathStartPMF)(dActor_c *, dBgCh_Actr *);
-extern DeathStartPMF sEnemyDeathStartFuncs[];
+typedef void (dEnemyBase_c::*death_start_pmf)(dActor_c *, dBgCh_Actr *);
+extern death_start_pmf s_enemy_death_start_funcs[];
 
-void dEnemyBase_c::KillByAttack(dActor_c *a, dBgCh_Actr *b) {
-    if (mDeathState == ENEMY_DEATH_NONE)
+void dEnemyBase_c::kill_by_attack(dActor_c *a, dBgCh_Actr *b) {
+    if (m_death_state == ENEMY_DEATH_NONE)
         return;
-    mFlags &= ~0x10000000;
-    mDeathTimer = 0;
-    (this->*sEnemyDeathStartFuncs[mDeathState - 1])(a, b);
-    mVertAccel = -FX32_CONST(2);
-    mFlags &= ~0x10000000;
+    m_flags &= ~0x10000000;
+    m_death_timer = 0;
+    (this->*s_enemy_death_start_funcs[m_death_state - 1])(a, b);
+    m_vert_accel = -FX32_CONST(2);
+    m_flags &= ~0x10000000;
 }
 
-void dEnemyBase_c::StartInvincibleCharDeath(dActor_c *, dBgCh_Actr *) {}
+void dEnemyBase_c::start_invincible_char_death(dActor_c *, dBgCh_Actr *) {}
 
-int dEnemyBase_c::UpdateInvincibleCharDeath(dBgCh_Actr &) {
+int dEnemyBase_c::update_invincible_char_death(dBgCh_Actr &) {
     return 0;
 }
 
-void dEnemyBase_c::StartStompDeath(dActor_c *, dBgCh_Actr *) {
-    mHorzSpeed = 0;
-    mSpeed.y = 0;
-    mDeathTimer = ENEMY_STOMP_DEATH_FRAMES;
-    mFlags &= ~0x1;
+void dEnemyBase_c::start_stomp_death(dActor_c *, dBgCh_Actr *) {
+    m_horz_speed = 0;
+    m_speed.y = 0;
+    m_death_timer = ENEMY_STOMP_DEATH_FRAMES;
+    m_flags &= ~0x1;
 }
 
 extern "C" {
-extern const u16 sPlayerKnockbackStrength[];
+extern const u16 s_player_knockback_strength[];
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ENEMY_ACTOR_ID_PLAYER;
 }
 
-void dEnemyBase_c::SetLowKnockback(dActor_c *arg) {
-    mSpeed.y = FX32_CONST(20);
-    if (IsPlayerActor(arg)) {
-        u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
-        mHorzSpeed = (t << 0xf) / 50;
+void dEnemyBase_c::set_low_knockback(dActor_c *arg) {
+    m_speed.y = FX32_CONST(20);
+    if (is_player_actor(arg)) {
+        u16 t = s_player_knockback_strength[(u16)arg->param1];
+        m_horz_speed = (t << 0xf) / 50;
     } else {
-        mHorzSpeed = FX32_CONST(20);
+        m_horz_speed = FX32_CONST(20);
     }
-    mFlags &= ~1;
-    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
+    m_flags &= ~1;
+    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
 }
 
-void dEnemyBase_c::StartPunchDeath(dActor_c *a, dBgCh_Actr *) {
-    mPrevAngle.y = a->mAngle.y;
-    SetLowKnockback(a);
+void dEnemyBase_c::start_punch_death(dActor_c *a, dBgCh_Actr *) {
+    m_prev_angle.y = a->m_angle.y;
+    set_low_knockback(a);
 }
 
-void dEnemyBase_c::SetHighKnockback(dActor_c *arg) {
-    if (IsPlayerActor(arg)) {
-        u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
+void dEnemyBase_c::set_high_knockback(dActor_c *arg) {
+    if (is_player_actor(arg)) {
+        u16 t = s_player_knockback_strength[(u16)arg->param1];
         int scaled = t << 3;
         int ip = scaled << 12;
         int d1 = ip / ENEMY_PERCENT;
         int d2 = scaled / ENEMY_PERCENT;
-        mHorzSpeed = d1;
-        mSpeed.y = (d2 + 0x20) << 12;
+        m_horz_speed = d1;
+        m_speed.y = (d2 + 0x20) << 12;
     } else {
-        mHorzSpeed = FX32_CONST(10);
-        mSpeed.y = FX32_CONST(40);
+        m_horz_speed = FX32_CONST(10);
+        m_speed.y = FX32_CONST(40);
     }
-    mFlags &= ~1;
+    m_flags &= ~1;
 }
 
-void dEnemyBase_c::StartKickDeath(dActor_c *a, dBgCh_Actr *) {
-    mPrevAngle.y = a->mAngle.y;
-    SetHighKnockback(a);
-    Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
+void dEnemyBase_c::start_kick_death(dActor_c *a, dBgCh_Actr *) {
+    m_prev_angle.y = a->m_angle.y;
+    set_high_knockback(a);
+    Sound::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
 }
 
-void dEnemyBase_c::StartFireDeath(dActor_c *a, dBgCh_Actr *) {
-    mPrevAngle.y = a->mAngle.y;
-    SetHighKnockback(a);
+void dEnemyBase_c::start_fire_death(dActor_c *a, dBgCh_Actr *) {
+    m_prev_angle.y = a->m_angle.y;
+    set_high_knockback(a);
 }
 
-void dEnemyBase_c::StartDiveDeath(dActor_c *a, dBgCh_Actr *) {
-    s16 angle = Vec3_HorzAngle(&a->mPos, &mPos);
-    mPrevAngle.y = angle;
-    SetLowKnockback(a);
+void dEnemyBase_c::start_dive_death(dActor_c *a, dBgCh_Actr *) {
+    s16 angle = vec3_horz_angle(&a->m_pos, &m_pos);
+    m_prev_angle.y = angle;
+    set_low_knockback(a);
 }
 
-void dEnemyBase_c::StartExplosionDeath(dActor_c *a, dBgCh_Actr *) {
-    mPrevAngle.y = Vec3_HorzAngle(&a->mPos, &mPos);
-    SetHighKnockback(a);
+void dEnemyBase_c::start_explosion_death(dActor_c *a, dBgCh_Actr *) {
+    m_prev_angle.y = vec3_horz_angle(&a->m_pos, &m_pos);
+    set_high_knockback(a);
 }
 
-void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
-    mPrevAngle.y = Vec3_HorzAngle(&a->mPos, &mPos);
-    mSpeed.y = FX32_CONST(10);
+void dEnemyBase_c::start_short_knockback_death(dActor_c *a, dBgCh_Actr *) {
+    m_prev_angle.y = vec3_horz_angle(&a->m_pos, &m_pos);
+    m_speed.y = FX32_CONST(10);
 
-    if (IsPlayerActor(a))
-        mHorzSpeed = (sPlayerKnockbackStrength[(unsigned short)a->param1] << 15) / 50;
+    if (is_player_actor(a))
+        m_horz_speed = (s_player_knockback_strength[(unsigned short)a->param1] << 15) / 50;
     else
-        mHorzSpeed = FX32_CONST(20);
+        m_horz_speed = FX32_CONST(20);
 
-    mHorzSpeed /= 6;
-    mDeathTimer = ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES;
-    mFlags &= ~1;
-    Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
+    m_horz_speed /= 6;
+    m_death_timer = ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES;
+    m_flags &= ~1;
+    Sound::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
 }
 
-typedef int (dEnemyBase_c::*DeathPMF)(dBgCh_Actr &);
-extern DeathPMF sEnemyDeathFuncs[];
+typedef int (dEnemyBase_c::*death_pmf)(dBgCh_Actr &);
+extern death_pmf s_enemy_death_funcs[];
 
-int dEnemyBase_c::UpdateDeath(dBgCh_Actr &clsn) {
+int dEnemyBase_c::update_death(dBgCh_Actr &clsn) {
     int ret;
-    if (mDeathState == ENEMY_DEATH_NONE)
+    if (m_death_state == ENEMY_DEATH_NONE)
         return 0;
-    DecIfAbove0_Short(&mDeathTimer);
-    ret = (this->*sEnemyDeathFuncs[mDeathState - 1])(clsn);
-    UpdatePos(0);
-    UpdateWMClsn(clsn, 0);
+    dec_if_above0_short(&m_death_timer);
+    ret = (this->*s_enemy_death_funcs[m_death_state - 1])(clsn);
+    update_pos(0);
+    update_wm_clsn(clsn, 0);
     return ret;
 }
 
-int dEnemyBase_c::UpdateStompDeath(dBgCh_Actr &clsn) {
+int dEnemyBase_c::update_stomp_death(dBgCh_Actr &clsn) {
     int x = (int)&clsn;
-    if (mDeathTimer >= ENEMY_STOMP_SQUASH_FRAMES) {
-        int v = mScale.y - FX32_CONST(0.14);
+    if (m_death_timer >= ENEMY_STOMP_SQUASH_FRAMES) {
+        int v = m_scale.y - FX32_CONST(0.14);
         if (v < ENEMY_STOMP_MIN_SCALE_Y)
             v = ENEMY_STOMP_MIN_SCALE_Y;
-        mScale.y = v;
-        mScale.z = FX32_CONST(2) - mScale.y;
-        mScale.x = mScale.z;
+        m_scale.y = v;
+        m_scale.z = FX32_CONST(2) - m_scale.y;
+        m_scale.x = m_scale.z;
     }
-    return FinishStompDeath(x);
+    return finish_stomp_death(x);
 }
 
-int dEnemyBase_c::UpdateKnockbackDeath(dBgCh_Actr &clsn) {
-    if (clsn.IsOnGround() == 0)
+int dEnemyBase_c::update_knockback_death(dBgCh_Actr &clsn) {
+    if (clsn.is_on_ground() == 0)
         return 0;
-    SpawnCoin();
-    KillAndTrackInDeathTable();
-    mDeathState = ENEMY_DEATH_NONE;
+    spawn_coin();
+    kill_and_track_in_death_table();
+    m_death_state = ENEMY_DEATH_NONE;
     return 1;
 }
 
-int dEnemyBase_c::FinishStompDeath(int x) {
-    if (mDeathTimer != 0)
+int dEnemyBase_c::finish_stomp_death(int x) {
+    if (m_death_timer != 0)
         return 0;
-    SpawnCoin();
-    KillAndTrackInDeathTable();
-    mDeathState = ENEMY_DEATH_NONE;
+    spawn_coin();
+    kill_and_track_in_death_table();
+    m_death_state = ENEMY_DEATH_NONE;
     return 1;
 }
 
-int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
+int dEnemyBase_c::update_fire_death(dBgCh_Actr &clsn) {
     Vector3 v;
-    int n = mScale.y;
+    int n = m_scale.y;
     if (n == 0) {
-        int z = mPos.z;
-        int y = mPos.y + FX32_CONST(80);
-        int x = mPos.x;
+        int z = m_pos.z;
+        int y = m_pos.y + FX32_CONST(80);
+        int x = m_pos.x;
         v.x = x;
         v.y = y;
         v.z = z;
     } else {
-        int z = mPos.z;
-        int y = mPos.y + n * 0x50;
-        int x = mPos.x;
+        int z = m_pos.z;
+        int y = m_pos.y + n * 0x50;
+        int x = m_pos.x;
         v.x = x;
         v.y = y;
         v.z = z;
     }
-    if (clsn.IsOnGround()) {
-        SpawnCoin();
-        KillAndTrackInDeathTable();
-        mDeathState = ENEMY_DEATH_NONE;
+    if (clsn.is_on_ground()) {
+        spawn_coin();
+        kill_and_track_in_death_table();
+        m_death_state = ENEMY_DEATH_NONE;
         return 1;
     }
-    mDeathParticleID0 = Particle::System::New(mDeathParticleID0, kPtclDeathA, v.x, v.y, v.z, 0, 0);
-    mDeathParticleID1 =
-        Particle::System::NewCleanParticle(mDeathParticleID1, kPtclDeathB, v.x, v.y, v.z, 0);
+    m_death_particle_id0 = Particle::System::New(m_death_particle_id0, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+    m_death_particle_id1 =
+        Particle::System::new_clean_particle(m_death_particle_id1, PTCL_DEATH_B, v.x, v.y, v.z, 0);
     return 0;
 }
 
-int dEnemyBase_c::UpdateShortKnockbackDeath(dBgCh_Actr &clsn) {
-    if (mDeathTimer == 0 || clsn.IsOnGround() != 0 || clsn.IsOnWall() != 0) {
-        SpawnCoin();
-        KillAndTrackInDeathTable();
-        mDeathState = ENEMY_DEATH_NONE;
+int dEnemyBase_c::update_short_knockback_death(dBgCh_Actr &clsn) {
+    if (m_death_timer == 0 || clsn.is_on_ground() != 0 || clsn.is_on_wall() != 0) {
+        spawn_coin();
+        kill_and_track_in_death_table();
+        m_death_state = ENEMY_DEATH_NONE;
         return 1;
     }
     return 0;
 }
 
-int dEnemyBase_c::IsGoingOffCliff(dBgCh_Actr &clsn, fx32 down, s16 maxSlope, bool detectWater,
-                                  bool allowObjFloor, fx32 up) {
+int dEnemyBase_c::is_going_off_cliff(dBgCh_Actr &clsn, fx32 down, s16 max_slope, bool detect_water,
+                                  bool allow_obj_floor, fx32 up) {
     Vector3 start;
     Vector3 end;
-    mCliffState = 0;
-    if (clsn.IsOnGround() != 0) {
+    m_cliff_state = 0;
+    if (clsn.is_on_ground() != 0) {
         dBgCh_Lin line;
-        start.x = mPos.x;
-        start.y = mPos.y;
-        start.z = mPos.z;
+        start.x = m_pos.x;
+        start.y = m_pos.y;
+        start.z = m_pos.z;
         start.y += up;
-        end.x = mPos.x;
-        end.y = mPos.y;
-        end.z = mPos.z;
+        end.x = m_pos.x;
+        end.y = m_pos.y;
+        end.z = m_pos.z;
         end.y -= down;
-        line.SetObjAndLine(start, end, this);
-        if (detectWater)
-            line.StartDetectingWater();
-        if (line.DetectClsn()) {
-            if (line.clsnDist - up >= down)
-                mCliffState = 1;
-            if (!allowObjFloor) {
+        line.set_obj_and_line(start, end, this);
+        if (detect_water)
+            line.start_detecting_water();
+        if (line.detect_clsn()) {
+            if (line.clsn_dist - up >= down)
+                m_cliff_state = 1;
+            if (!allow_obj_floor) {
                 dBgPi result;
-                line.CopyTo(result);
-                if (result.GetClsnID() != -1) {
-                    mCliffState = 1;
+                line.copy_to(result);
+                if (result.get_clsn_id() != -1) {
+                    m_cliff_state = 1;
                     return 1;
                 }
             }
             Vector3 normal;
-            line.surface.CopyNormalTo(normal);
-            if (normal.y < FX_CosIdx((u16)maxSlope >> 4))
-                mCliffState = 2;
+            line.surface.copy_normal_to(normal);
+            if (normal.y < FX_CosIdx((u16)max_slope >> 4))
+                m_cliff_state = 2;
         } else {
-            mCliffState = 1;
+            m_cliff_state = 1;
         }
     }
-    return mCliffState != 0;
+    return m_cliff_state != 0;
 }
 
-int dEnemyBase_c::AngleAwayFromWallOrCliff(dBgCh_Actr &clsn, short &outAngle) {
-    if (clsn.IsOnWall()) {
-        outAngle = ReflectAngle(mWallNormal.x, mWallNormal.z, outAngle);
-    } else if (mCliffState) {
-        outAngle = (short)(mPrevAngle.y + DEG(180));
+int dEnemyBase_c::angle_away_from_wall_or_cliff(dBgCh_Actr &clsn, short &out_angle) {
+    if (clsn.is_on_wall()) {
+        out_angle = reflect_angle(m_wall_normal.x, m_wall_normal.z, out_angle);
+    } else if (m_cliff_state) {
+        out_angle = (short)(m_prev_angle.y + DEG(180));
     } else {
         return 0;
     }
@@ -361,110 +361,110 @@ int dEnemyBase_c::AngleAwayFromWallOrCliff(dBgCh_Actr &clsn, short &outAngle) {
 
 enum { YOSHI_SWALLOWED = 0x20000, YOSHI_HOLDING = 0x40000, YOSHI_SPAT_OUT = 0x80000 };
 
-static inline int HasFlag(int flags, int bit) {
+static inline int has_flag(int flags, int bit) {
     return (flags & bit) != 0;
 }
 
-int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
+int dEnemyBase_c::update_yoshi_eat(dBgCh_Actr &clsn) {
     int flags;
     int v;
     int lim;
 
-    flags = mFlags;
-    if (HasFlag(flags, YOSHI_HOLDING)) {
-        if (mEatingPlayer == 0) {
-            mFlags &= ~YOSHI_HOLDING;
+    flags = m_flags;
+    if (has_flag(flags, YOSHI_HOLDING)) {
+        if (m_eating_player == 0) {
+            m_flags &= ~YOSHI_HOLDING;
         } else {
-            Vector3 *o = &mEatingPlayer->mPos;
-            mPos.x = o->x;
-            mPos.y = o->y;
-            mPos.z = o->z;
-            mPos.y += FX32_CONST(48);
+            Vector3 *o = &m_eating_player->m_pos;
+            m_pos.x = o->x;
+            m_pos.y = o->y;
+            m_pos.z = o->z;
+            m_pos.y += FX32_CONST(48);
         }
-        mEatenByYoshi = 0;
+        m_eaten_by_yoshi = 0;
         return 2;
     }
-    if (HasFlag(flags, YOSHI_SWALLOWED)) {
-        mEatenByYoshi = 0;
+    if (has_flag(flags, YOSHI_SWALLOWED)) {
+        m_eaten_by_yoshi = 0;
         return 1;
     }
-    if (HasFlag(flags, YOSHI_SPAT_OUT) || mEatenByYoshi != 0) {
-        if (mSpitOutTimer != 0)
-            mSpitOutTimer -= 1;
-        if (HasFlag(mFlags, YOSHI_SPAT_OUT)) {
-            mEatenByYoshi = 1;
-            mSpitOutTimer = ENEMY_SPIT_OUT_FRAMES;
-            mFlags &= ~YOSHI_SPAT_OUT;
-            if (mEatingPlayer != 0) {
-                Vector3 *o2 = &mEatingPlayer->mPos;
-                mPos.x = o2->x;
-                mPos.y = o2->y;
-                mPos.z = o2->z;
-                mPos.y += FX32_CONST(50);
+    if (has_flag(flags, YOSHI_SPAT_OUT) || m_eaten_by_yoshi != 0) {
+        if (m_spit_out_timer != 0)
+            m_spit_out_timer -= 1;
+        if (has_flag(m_flags, YOSHI_SPAT_OUT)) {
+            m_eaten_by_yoshi = 1;
+            m_spit_out_timer = ENEMY_SPIT_OUT_FRAMES;
+            m_flags &= ~YOSHI_SPAT_OUT;
+            if (m_eating_player != 0) {
+                Vector3 *o2 = &m_eating_player->m_pos;
+                m_pos.x = o2->x;
+                m_pos.y = o2->y;
+                m_pos.z = o2->z;
+                m_pos.y += FX32_CONST(50);
                 {
-                    u16 ang = mEatingPlayer->mAngle.y;
-                    mPos.x += FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(50));
-                    mPos.z += FX_MUL(FX_CosIdx(ang >> 4), FX32_CONST(50));
+                    u16 ang = m_eating_player->m_angle.y;
+                    m_pos.x += FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(50));
+                    m_pos.z += FX_MUL(FX_CosIdx(ang >> 4), FX32_CONST(50));
                 }
                 {
-                    Vector3_16 *p = &mEatingPlayer->mAngle;
-                    mPrevAngle.x = p->x;
-                    mPrevAngle.y = p->y;
-                    mPrevAngle.z = p->z;
+                    Vector316 *p = &m_eating_player->m_angle;
+                    m_prev_angle.x = p->x;
+                    m_prev_angle.y = p->y;
+                    m_prev_angle.z = p->z;
                 }
-                v = mEatingPlayer->mHorzSpeed;
+                v = m_eating_player->m_horz_speed;
             } else {
                 v = ENEMY_YOSHI_THROW_SPEED;
             }
             if (v >= ENEMY_YOSHI_THROW_SPEED)
-                mHorzSpeed = v + ENEMY_YOSHI_THROW_BONUS;
+                m_horz_speed = v + ENEMY_YOSHI_THROW_BONUS;
             else
-                mHorzSpeed = FX_MUL(v, FX32_CONST(0.5)) + FX32_CONST(20.0);
-            mHorzSpeed = FX_MUL(mHorzSpeed, ENEMY_YOSHI_THROW_SCALE);
-            mSpeed.y = FX32_CONST(12);
-            mEatingPlayer = 0;
+                m_horz_speed = FX_MUL(v, FX32_CONST(0.5)) + FX32_CONST(20.0);
+            m_horz_speed = FX_MUL(m_horz_speed, ENEMY_YOSHI_THROW_SCALE);
+            m_speed.y = FX32_CONST(12);
+            m_eating_player = 0;
         }
-        lim = clsn.GetLimMovFlag();
-        clsn.SetLimMovFlag();
-        UpdatePos(0);
-        dBgCh_Actr_UpdateContinuous_Veneer(&clsn);
-        if (clsn.IsOnGround() != 0) {
-            dBgPi *fr = clsn.GetFloorResult();
-            fr->surface.CopyNormalTo(mFloorNormal);
-            if (clsn.JustHitGround() == 0) {
-                mSpeed.y = 0;
-                mEatenByYoshi = 0;
+        lim = clsn.get_lim_mov_flag();
+        clsn.set_lim_mov_flag();
+        update_pos(0);
+        d_bg_ch_actr_update_continuous_veneer(&clsn);
+        if (clsn.is_on_ground() != 0) {
+            dBgPi *fr = clsn.get_floor_result();
+            fr->surface.copy_normal_to(m_floor_normal);
+            if (clsn.just_hit_ground() == 0) {
+                m_speed.y = 0;
+                m_eaten_by_yoshi = 0;
             } else {
-                fr->surface.CopyNormalTo(mFloorNormal);
-                mSpeed.y = FX_Div((mSpeed.y * -50) / 100, mFloorNormal.y);
+                fr->surface.copy_normal_to(m_floor_normal);
+                m_speed.y = FX_Div((m_speed.y * -50) / 100, m_floor_normal.y);
             }
-            mSpeed.x += mFloorNormal.x << 3;
-            mSpeed.z += mFloorNormal.z << 3;
-            mHorzSpeed = Vec3_HorzLen(&mSpeed);
+            m_speed.x += m_floor_normal.x << 3;
+            m_speed.z += m_floor_normal.z << 3;
+            m_horz_speed = vec3_horz_len(&m_speed);
         }
-        mAngle.y = mPrevAngle.y;
+        m_angle.y = m_prev_angle.y;
         if (lim == 0)
-            clsn.ClearLimMovFlag();
+            clsn.clear_lim_mov_flag();
         return 3;
     }
-    mEatingPlayer = 0;
-    mFlags &= ~(YOSHI_SWALLOWED | YOSHI_HOLDING | YOSHI_SPAT_OUT);
-    mEatenByYoshi = 0;
+    m_eating_player = 0;
+    m_flags &= ~(YOSHI_SWALLOWED | YOSHI_HOLDING | YOSHI_SPAT_OUT);
+    m_eaten_by_yoshi = 0;
     return 0;
 }
 
-int dEnemyBase_c::SpawnParticlesIfHitOtherObj(dCc_c &clsn) {
-    if (mEatenByYoshi != 0) {
-        unsigned int id = clsn.otherOwner;
+int dEnemyBase_c::spawn_particles_if_hit_other_obj(dCc_c &clsn) {
+    if (m_eaten_by_yoshi != 0) {
+        unsigned int id = clsn.other_owner;
         if (id != 0) {
-            dActor_c *other = dActor_c::FindWithID(id);
+            dActor_c *other = dActor_c::find_with_id(id);
             if (other != 0) {
                 unsigned short otherID = other->actorID;
-                int isCoin = otherID == ENEMY_ACTOR_ID_COIN;
-                if (!isCoin) {
-                    int isRedCoin = otherID == ENEMY_ACTOR_ID_RED_COIN;
-                    if (!isRedCoin) {
-                        SpawnMegaCharParticles(*other, (char *)&clsn);
+                int is_coin = otherID == ENEMY_ACTOR_ID_COIN;
+                if (!is_coin) {
+                    int is_red_coin = otherID == ENEMY_ACTOR_ID_RED_COIN;
+                    if (!is_red_coin) {
+                        spawn_mega_char_particles(*other, (char *)&clsn);
                         return 1;
                     }
                 }
@@ -480,140 +480,140 @@ int dEnemyBase_c::SpawnParticlesIfHitOtherObj(dCc_c &clsn) {
 extern "C" {
 }
 
-void dEnemyBase_c::SpawnMegaCharParticles(dActor_c &other, char *p) {
+void dEnemyBase_c::spawn_mega_char_particles(dActor_c &other, char *p) {
     s16 dirvec[3];
     Vector3 v;
     Vector3 dst, src;
 
-    dst.x = mPos.x;
-    dst.y = mPos.y;
+    dst.x = m_pos.x;
+    dst.y = m_pos.y;
     {
-        Vector3 *pv = &other.mPos;
-        dst.z = mPos.z;
+        Vector3 *pv = &other.m_pos;
+        dst.z = m_pos.z;
         src.x = pv->x;
         src.y = pv->y;
         src.z = pv->z;
     }
 
-    dirvec[0] = FX_SinIdx((u16)mAngle.y >> 4);
+    dirvec[0] = FX_SinIdx((u16)m_angle.y >> 4);
     dirvec[1] = 0;
-    dirvec[2] = FX_CosIdx((u16)mAngle.y >> 4);
+    dirvec[2] = FX_CosIdx((u16)m_angle.y >> 4);
 
     if (p != 0) {
         Vector3 delta;
         s32 w = ((dCc_c *)p)->radius;
-        s32 aX, aY;
-        s32 iX, iY;
+        s32 a_x, a_y;
+        s32 i_x, i_y;
         s32 s;
 
-        Vec3_Sub(&delta, &src, &dst);
+        vec3_sub(&delta, &src, &dst);
 
         v.x = delta.x;
         v.y = delta.y;
         v.z = delta.z;
 
-        aX = cstd::atan2(v.x, v.z);
-        aY = cstd::atan2(v.y, Vec3_HorzLen(&v));
+        a_x = cstd::atan2(v.x, v.z);
+        a_y = cstd::atan2(v.y, vec3_horz_len(&v));
 
-        iX = (u16)aX >> 4;
-        iY = (u16)aY >> 4;
+        i_x = (u16)a_x >> 4;
+        i_y = (u16)a_y >> 4;
 
-        s = FX_MUL(w, FX_CosIdx(iY));
-        dst.x += FX_MUL(s, FX_SinIdx(iX));
-        dst.y += FX_MUL(w, FX_SinIdx(iY));
-        dst.z += FX_MUL(s, FX_CosIdx(iX));
+        s = FX_MUL(w, FX_CosIdx(i_y));
+        dst.x += FX_MUL(s, FX_SinIdx(i_x));
+        dst.y += FX_MUL(w, FX_SinIdx(i_y));
+        dst.z += FX_MUL(s, FX_CosIdx(i_x));
 
         dst.y += ((dCc_c *)p)->height >> 1;
     } else {
         Vector3 delta;
-        Vec3_Sub(&delta, &src, &dst);
+        vec3_sub(&delta, &src, &dst);
         dst.x = delta.x;
         dst.y = delta.y;
         dst.z = delta.z;
-        Vec3_AsrInPlace(&dst, 1);
+        vec3_asr_in_place(&dst, 1);
         dst.y += FX32_CONST(70);
     }
 
-    Particle::System::New(0, kPtclKnockAwayA, dst.x, dst.y, dst.z, 0, 0);
-    Particle::System::New(0, kPtclKnockAwayB, dst.x, dst.y, dst.z, 0, 0);
-    Particle::System::New(0, kPtclAttackHitA, dst.x, dst.y, dst.z, (const Vector3_16f *)(dirvec),
+    Particle::System::New(0, PTCL_KNOCK_AWAY_A, dst.x, dst.y, dst.z, 0, 0);
+    Particle::System::New(0, PTCL_KNOCK_AWAY_B, dst.x, dst.y, dst.z, 0, 0);
+    Particle::System::New(0, PTCL_ATTACK_HIT_A, dst.x, dst.y, dst.z, (const Vector316f *)(dirvec),
                           0);
-    Particle::System::New(0, kPtclAttackHitB, dst.x, dst.y, dst.z, 0, 0);
+    Particle::System::New(0, PTCL_ATTACK_HIT_B, dst.x, dst.y, dst.z, 0, 0);
 }
 
-void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player, fx32) {
-    mFlags &= ~0x10000001;
-    mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
-    mHorzSpeed = FX32_CONST(10);
-    mSpeed.y = FX32_CONST(40);
-    mDeathTimer = ENEMY_INVINCIBLE_DEATH_FRAMES;
-    mSpinRateX = spin.x;
-    mSpinRateY = spin.y;
-    mSpinRateZ = spin.z;
-    mDeathState = ENEMY_DEATH_INVINCIBLE_CHAR;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(50);
-    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    Vector3 pos = mPos;
-    pos.y += OnAimedAtWithEgg();
-    Particle::System::NewSimple(kPtclKnockAwayA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclKnockAwayB, pos.x, pos.y, pos.z);
-    player.IncMegaKillCount();
+void dEnemyBase_c::kill_by_invincible_char(const Vector316 &spin, daPly_c &player, fx32) {
+    m_flags &= ~0x10000001;
+    m_prev_angle.y = vec3_horz_angle(&player.m_pos, &m_pos);
+    m_horz_speed = FX32_CONST(10);
+    m_speed.y = FX32_CONST(40);
+    m_death_timer = ENEMY_INVINCIBLE_DEATH_FRAMES;
+    m_spin_rate_x = spin.x;
+    m_spin_rate_y = spin.y;
+    m_spin_rate_z = spin.z;
+    m_death_state = ENEMY_DEATH_INVINCIBLE_CHAR;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(50);
+    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    Vector3 pos = m_pos;
+    pos.y += on_aimed_at_with_egg();
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, pos.x, pos.y, pos.z);
+    player.inc_mega_kill_count();
 }
 
-int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &anim,
+int dEnemyBase_c::update_kill_by_invincible_char(dBgCh_Actr &clsn, dExtAnmModel_c &anim,
                                              unsigned int flags) {
     Vector3 v;
 
-    if (mDeathState != ENEMY_DEATH_INVINCIBLE_CHAR)
+    if (m_death_state != ENEMY_DEATH_INVINCIBLE_CHAR)
         return 0;
 
-    if (mDeathTimer != 0)
-        mDeathTimer -= 1;
+    if (m_death_timer != 0)
+        m_death_timer -= 1;
 
-    if (mDeathTimer == 0 || (&clsn != 0 && clsn.IsOnGround() != 0 && mSpeed.y < 0)) {
+    if (m_death_timer == 0 || (&clsn != 0 && clsn.is_on_ground() != 0 && m_speed.y < 0)) {
         if (flags & ENEMY_KILL_SPAWN_COIN)
-            SpawnCoin();
+            spawn_coin();
         if (flags & ENEMY_KILL_TRACK_DEATH)
-            KillAndTrackInDeathTable();
-        mDeathState = ENEMY_DEATH_NONE;
+            kill_and_track_in_death_table();
+        m_death_state = ENEMY_DEATH_NONE;
         return 2;
     }
 
-    UpdatePos(0);
+    update_pos(0);
     if (&clsn != 0) {
-        UpdateWMClsn(clsn, 0);
-        if (clsn.IsOnWall() != 0)
-            mPrevAngle.y = ReflectAngle(mWallNormal.x, mWallNormal.z, mPrevAngle.y);
+        update_wm_clsn(clsn, 0);
+        if (clsn.is_on_wall() != 0)
+            m_prev_angle.y = reflect_angle(m_wall_normal.x, m_wall_normal.z, m_prev_angle.y);
     }
 
     if (&anim != 0) {
-        mAngle.x += mSpinRateX;
-        mAngle.y += mSpinRateY;
-        mAngle.z += mSpinRateZ;
-        Vec3_Asr(&v, &mPos, 3);
-        Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, OnAimedAtWithEgg() >> 3, 0);
-        Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, (-OnAimedAtWithEgg()) >> 3, 0);
-        anim.mat4x3 = gScratchMtx;
+        m_angle.x += m_spin_rate_x;
+        m_angle.y += m_spin_rate_y;
+        m_angle.z += m_spin_rate_z;
+        vec3_asr(&v, &m_pos, 3);
+        matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, on_aimed_at_with_egg() >> 3, 0);
+        matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, (-on_aimed_at_with_egg()) >> 3, 0);
+        anim.mat4x3 = g_scratch_mtx;
     }
     return 1;
 }
 
-DeathStartPMF sEnemyDeathStartFuncs[8] = {
-    &dEnemyBase_c::StartStompDeath,     &dEnemyBase_c::StartPunchDeath,
-    &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::StartFireDeath,
-    &dEnemyBase_c::StartDiveDeath,      &dEnemyBase_c::StartExplosionDeath,
-    &dEnemyBase_c::StartShortKnockbackDeath, &dEnemyBase_c::StartInvincibleCharDeath,
+death_start_pmf s_enemy_death_start_funcs[8] = {
+    &dEnemyBase_c::start_stomp_death,     &dEnemyBase_c::start_punch_death,
+    &dEnemyBase_c::start_kick_death,      &dEnemyBase_c::start_fire_death,
+    &dEnemyBase_c::start_dive_death,      &dEnemyBase_c::start_explosion_death,
+    &dEnemyBase_c::start_short_knockback_death, &dEnemyBase_c::start_invincible_char_death,
 };
 
-DeathPMF sEnemyDeathFuncs[8] = {
-    &dEnemyBase_c::UpdateStompDeath,     &dEnemyBase_c::UpdateKnockbackDeath,
-    &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateFireDeath,
-    &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateKnockbackDeath,
-    &dEnemyBase_c::UpdateShortKnockbackDeath,  &dEnemyBase_c::UpdateInvincibleCharDeath,
+death_pmf s_enemy_death_funcs[8] = {
+    &dEnemyBase_c::update_stomp_death,     &dEnemyBase_c::update_knockback_death,
+    &dEnemyBase_c::update_knockback_death, &dEnemyBase_c::update_fire_death,
+    &dEnemyBase_c::update_knockback_death, &dEnemyBase_c::update_knockback_death,
+    &dEnemyBase_c::update_short_knockback_death,  &dEnemyBase_c::update_invincible_char_death,
 };
 
-const unsigned short sEnemyCoinActorIds[4] = {288, 289, 290, 0};
-const unsigned short sPlayerKnockbackStrength[6] = {150, 150, 400, 80, 400, 0};
+const unsigned short s_enemy_coin_actor_ids[4] = {288, 289, 290, 0};
+const unsigned short s_player_knockback_strength[6] = {150, 150, 400, 80, 400, 0};

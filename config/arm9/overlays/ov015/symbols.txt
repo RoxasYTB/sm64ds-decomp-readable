@@ -1,81 +1,81 @@
 _ZN18daObjBkBillboard_cD1Ev kind:function(arm,size=0x30) addr:0x021111a0
 _ZN18daObjBkBillboard_cD0Ev kind:function(arm,size=0x44) addr:0x021111d0
-_ZN18daObjBkBillboard_c17UpdateModelMatrixEv kind:function(arm,size=0x40) addr:0x02111214
-_ZN18daObjBkBillboard_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x02111254
+_ZN18daObjBkBillboard_c19update_model_matrixEv kind:function(arm,size=0x40) addr:0x02111214
+_ZN18daObjBkBillboard_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x02111254
 _ZN18daObjBkBillboard_c6RenderEv kind:function(arm,size=0x28) addr:0x02111278
-_ZN18daObjBkBillboard_c13InitResourcesEv kind:function(arm,size=0x3c) addr:0x021112a0
-_Z28daObjBkBillboard_c_classInitv kind:function(arm,size=0x38) addr:0x021112dc
+_ZN18daObjBkBillboard_c14init_resourcesEv kind:function(arm,size=0x3c) addr:0x021112a0
+_Z32da_obj_bk_billboard_c_class_initv kind:function(arm,size=0x38) addr:0x021112dc
 _ZN17daObjBk_Botaosi_cD1Ev kind:function(arm,size=0x4c) addr:0x02111314
 _ZN17daObjBk_Botaosi_cD0Ev kind:function(arm,size=0x60) addr:0x02111360
-_ZN17daObjBk_Botaosi_c15OnHitByMegaCharER7daPly_c kind:function(arm,size=0x3c) addr:0x021113c0
-_ZN17daObjBk_Botaosi_c8OnKickedER8dActor_c kind:function(arm,size=0xc) addr:0x021113fc
-_ZN17daObjBk_Botaosi_c11OnAttacked2ER8dActor_c kind:function(arm,size=0xc) addr:0x02111408
-_ZN17daObjBk_Botaosi_c9HandleHitEP8dActor_c kind:function(arm,size=0xdc) addr:0x02111414
-_ZN17daObjBk_Botaosi_c12UpdateShadowEv kind:function(arm,size=0x17c) addr:0x021114f0
-_ZN17daObjBk_Botaosi_c17UpdateModelMatrixEv kind:function(arm,size=0x48) addr:0x0211166c
-_ZN17daObjBk_Botaosi_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x021116b4
+_ZN17daObjBk_Botaosi_c19on_hit_by_mega_charER7daPly_c kind:function(arm,size=0x3c) addr:0x021113c0
+_ZN17daObjBk_Botaosi_c9on_kickedER8dActor_c kind:function(arm,size=0xc) addr:0x021113fc
+_ZN17daObjBk_Botaosi_c12on_attacked2ER8dActor_c kind:function(arm,size=0xc) addr:0x02111408
+_ZN17daObjBk_Botaosi_c10handle_hitEP8dActor_c kind:function(arm,size=0xdc) addr:0x02111414
+_ZN17daObjBk_Botaosi_c13update_shadowEv kind:function(arm,size=0x17c) addr:0x021114f0
+_ZN17daObjBk_Botaosi_c19update_model_matrixEv kind:function(arm,size=0x48) addr:0x0211166c
+_ZN17daObjBk_Botaosi_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x021116b4
 _ZN17daObjBk_Botaosi_c6RenderEv kind:function(arm,size=0x28) addr:0x021116f8
 _ZN17daObjBk_Botaosi_c8BehaviorEv kind:function(arm,size=0x240) addr:0x02111720
-_ZN17daObjBk_Botaosi_c13InitResourcesEv kind:function(arm,size=0x208) addr:0x02111960
-_Z27daObjBk_Botaosi_c_classInitv kind:function(arm,size=0x38) addr:0x02111b68
+_ZN17daObjBk_Botaosi_c14init_resourcesEv kind:function(arm,size=0x208) addr:0x02111960
+_Z30da_obj_bk_botaosi_c_class_initv kind:function(arm,size=0x38) addr:0x02111b68
 _ZN19daObjBk_Dossunbar_cD1Ev kind:function(arm,size=0x44) addr:0x02111ba0
 _ZN19daObjBk_Dossunbar_cD0Ev kind:function(arm,size=0x58) addr:0x02111be4
-_ZN19daObjBk_Dossunbar_c4KillEv kind:function(arm,size=0x7c) addr:0x02111c3c
-_ZN19daObjBk_Dossunbar_c15OnHitByMegaCharER7daPly_c kind:function(arm,size=0x28) addr:0x02111cb8
-_ZN19daObjBk_Dossunbar_c16ExecuteTravelOutEv kind:function(arm,size=0x48) addr:0x02111ce0
-_ZN19daObjBk_Dossunbar_c14EnterTravelOutEv kind:function(arm,size=0x24) addr:0x02111d28
-_ZN19daObjBk_Dossunbar_c15ExecuteWaitHomeEv kind:function(arm,size=0x40) addr:0x02111d4c
-_ZN19daObjBk_Dossunbar_c13EnterWaitHomeEv kind:function(arm,size=0xc) addr:0x02111d8c
-_ZN19daObjBk_Dossunbar_c16ExecuteCoastHomeEv kind:function(arm,size=0x3c) addr:0x02111d98
-_ZN19daObjBk_Dossunbar_c14EnterCoastHomeEv kind:function(arm,size=0x20) addr:0x02111dd4
-_ZN19daObjBk_Dossunbar_c15ExecuteEaseHomeEv kind:function(arm,size=0x6c) addr:0x02111df4
-_ZN19daObjBk_Dossunbar_c13EnterEaseHomeEv kind:function(arm,size=0x20) addr:0x02111e60
-_ZN19daObjBk_Dossunbar_c14ExecuteWaitMidEv kind:function(arm,size=0x60) addr:0x02111e80
-_ZN19daObjBk_Dossunbar_c12EnterWaitMidEv kind:function(arm,size=0xc) addr:0x02111ee0
-_ZN19daObjBk_Dossunbar_c16ExecuteEaseToMidEv kind:function(arm,size=0x60) addr:0x02111eec
-_ZN19daObjBk_Dossunbar_c14EnterEaseToMidEv kind:function(arm,size=0x20) addr:0x02111f4c
-_ZN19daObjBk_Dossunbar_c14ExecuteWaitOutEv kind:function(arm,size=0x40) addr:0x02111f6c
-_ZN19daObjBk_Dossunbar_c12EnterWaitOutEv kind:function(arm,size=0xc) addr:0x02111fac
-_ZN19daObjBk_Dossunbar_c11ChangeStateEi kind:function(arm,size=0x4c) addr:0x02111fb8
-_ZN19daObjBk_Dossunbar_c16CleanupResourcesEv kind:function(arm,size=0x64) addr:0x02112004
+_ZN19daObjBk_Dossunbar_c4killEv kind:function(arm,size=0x7c) addr:0x02111c3c
+_ZN19daObjBk_Dossunbar_c19on_hit_by_mega_charER7daPly_c kind:function(arm,size=0x28) addr:0x02111cb8
+_ZN19daObjBk_Dossunbar_c18execute_travel_outEv kind:function(arm,size=0x48) addr:0x02111ce0
+_ZN19daObjBk_Dossunbar_c16enter_travel_outEv kind:function(arm,size=0x24) addr:0x02111d28
+_ZN19daObjBk_Dossunbar_c17execute_wait_homeEv kind:function(arm,size=0x40) addr:0x02111d4c
+_ZN19daObjBk_Dossunbar_c15enter_wait_homeEv kind:function(arm,size=0xc) addr:0x02111d8c
+_ZN19daObjBk_Dossunbar_c18execute_coast_homeEv kind:function(arm,size=0x3c) addr:0x02111d98
+_ZN19daObjBk_Dossunbar_c16enter_coast_homeEv kind:function(arm,size=0x20) addr:0x02111dd4
+_ZN19daObjBk_Dossunbar_c17execute_ease_homeEv kind:function(arm,size=0x6c) addr:0x02111df4
+_ZN19daObjBk_Dossunbar_c15enter_ease_homeEv kind:function(arm,size=0x20) addr:0x02111e60
+_ZN19daObjBk_Dossunbar_c16execute_wait_midEv kind:function(arm,size=0x60) addr:0x02111e80
+_ZN19daObjBk_Dossunbar_c14enter_wait_midEv kind:function(arm,size=0xc) addr:0x02111ee0
+_ZN19daObjBk_Dossunbar_c19execute_ease_to_midEv kind:function(arm,size=0x60) addr:0x02111eec
+_ZN19daObjBk_Dossunbar_c17enter_ease_to_midEv kind:function(arm,size=0x20) addr:0x02111f4c
+_ZN19daObjBk_Dossunbar_c16execute_wait_outEv kind:function(arm,size=0x40) addr:0x02111f6c
+_ZN19daObjBk_Dossunbar_c14enter_wait_outEv kind:function(arm,size=0xc) addr:0x02111fac
+_ZN19daObjBk_Dossunbar_c12change_stateEi kind:function(arm,size=0x4c) addr:0x02111fb8
+_ZN19daObjBk_Dossunbar_c17cleanup_resourcesEv kind:function(arm,size=0x64) addr:0x02112004
 _ZN19daObjBk_Dossunbar_c6RenderEv kind:function(arm,size=0x28) addr:0x02112068
 _ZN19daObjBk_Dossunbar_c8BehaviorEv kind:function(arm,size=0x6c) addr:0x02112090
-_ZN19daObjBk_Dossunbar_c13InitResourcesEv kind:function(arm,size=0x134) addr:0x021120fc
-_Z44daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_Lv kind:function(arm,size=0x30) addr:0x02112230
-_Z44daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_Sv kind:function(arm,size=0x30) addr:0x02112260
+_ZN19daObjBk_Dossunbar_c14init_resourcesEv kind:function(arm,size=0x134) addr:0x021120fc
+_Z47da_obj_bk_dossunbar_c_class_init_bk_dossunbar_lv kind:function(arm,size=0x30) addr:0x02112230
+_Z47da_obj_bk_dossunbar_c_class_init_bk_dossunbar_sv kind:function(arm,size=0x30) addr:0x02112260
 _ZN14daObjBk_Lift_cD1Ev kind:function(arm,size=0x4c) addr:0x02112290
 _ZN14daObjBk_Lift_cD0Ev kind:function(arm,size=0x60) addr:0x021122dc
-_ZN14daObjBk_Lift_c4KillEv kind:function(arm,size=0x64) addr:0x0211233c
-_ZN14daObjBk_Lift_c15OnHitByMegaCharER7daPly_c kind:function(arm,size=0x28) addr:0x021123a0
-_ZN14daObjBk_Lift_c12UpdateShadowEv kind:function(arm,size=0x9c) addr:0x021123c8
-_ZN14daObjBk_Lift_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02112464
+_ZN14daObjBk_Lift_c4killEv kind:function(arm,size=0x64) addr:0x0211233c
+_ZN14daObjBk_Lift_c19on_hit_by_mega_charER7daPly_c kind:function(arm,size=0x28) addr:0x021123a0
+_ZN14daObjBk_Lift_c13update_shadowEv kind:function(arm,size=0x9c) addr:0x021123c8
+_ZN14daObjBk_Lift_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x02112464
 _ZN14daObjBk_Lift_c6RenderEv kind:function(arm,size=0x28) addr:0x021124a8
 _ZN14daObjBk_Lift_c8BehaviorEv kind:function(arm,size=0x1cc) addr:0x021124d0
-_ZN14daObjBk_Lift_c13InitResourcesEv kind:function(arm,size=0x24c) addr:0x0211269c
-_ZN14daObjBk_Lift_c9OnStoodOnEP8dActor_c kind:function(arm,size=0x10) addr:0x021128e8
+_ZN14daObjBk_Lift_c14init_resourcesEv kind:function(arm,size=0x24c) addr:0x0211269c
+_ZN14daObjBk_Lift_c11on_stood_onEP8dActor_c kind:function(arm,size=0x10) addr:0x021128e8
 _ZN14daObjBk_Lift_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x021128f8
-_Z24daObjBk_Lift_c_classInitv kind:function(arm,size=0x38) addr:0x0211290c
+_Z27da_obj_bk_lift_c_class_initv kind:function(arm,size=0x38) addr:0x0211290c
 _ZN17daObjBk_Rotebar_cD1Ev kind:function(arm,size=0x44) addr:0x02112944
 _ZN17daObjBk_Rotebar_cD0Ev kind:function(arm,size=0x58) addr:0x02112988
-_ZN17daObjBk_Rotebar_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x021129e0
+_ZN17daObjBk_Rotebar_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x021129e0
 _ZN17daObjBk_Rotebar_c6RenderEv kind:function(arm,size=0x28) addr:0x02112a24
 _ZN17daObjBk_Rotebar_c8BehaviorEv kind:function(arm,size=0xb8) addr:0x02112a4c
-_ZN17daObjBk_Rotebar_c13InitResourcesEv kind:function(arm,size=0x9c) addr:0x02112b04
-_Z27daObjBk_Rotebar_c_classInitv kind:function(arm,size=0x30) addr:0x02112ba0
+_ZN17daObjBk_Rotebar_c14init_resourcesEv kind:function(arm,size=0x9c) addr:0x02112b04
+_Z30da_obj_bk_rotebar_c_class_initv kind:function(arm,size=0x30) addr:0x02112ba0
 _ZN17daObjBk_Ukisima_cD1Ev kind:function(arm,size=0x50) addr:0x02112bd0
 _ZN17daObjBk_Ukisima_cD0Ev kind:function(arm,size=0x64) addr:0x02112c20
-_ZN17daObjBk_Ukisima_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02112c84
-_ZN17daObjBk_Ukisima_c13InitResourcesEv kind:function(arm,size=0x20) addr:0x02112c98
-_Z27daObjBk_Ukisima_c_classInitv kind:function(arm,size=0x3c) addr:0x02112cb8
+_ZN17daObjBk_Ukisima_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x02112c84
+_ZN17daObjBk_Ukisima_c14init_resourcesEv kind:function(arm,size=0x20) addr:0x02112c98
+_Z30da_obj_bk_ukisima_c_class_initv kind:function(arm,size=0x3c) addr:0x02112cb8
 _ZN20daObjBk_Fall_Block_cD1Ev kind:function(arm,size=0x50) addr:0x02112cf4
 _ZN20daObjBk_Fall_Block_cD0Ev kind:function(arm,size=0x64) addr:0x02112d44
-_ZN20daObjBk_Fall_Block_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02112da8
-_ZN20daObjBk_Fall_Block_c13InitResourcesEv kind:function(arm,size=0x14) addr:0x02112dbc
-_Z30daObjBk_Fall_Block_c_classInitv kind:function(arm,size=0x3c) addr:0x02112dd0
-sBattanKingMapArea0TexAnimRotations kind:data(any) addr:0x02112e0c
-sBattanKingMapArea0TexAnimScales kind:data(any) addr:0x02112e10
-sBattanKingMapArea0TexAnimMaterials kind:data(any) addr:0x02112e14
-sBattanKingMapArea0TexAnimTranslations kind:data(any) addr:0x02112e30
+_ZN20daObjBk_Fall_Block_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x02112da8
+_ZN20daObjBk_Fall_Block_c14init_resourcesEv kind:function(arm,size=0x14) addr:0x02112dbc
+_Z33da_obj_bk_fall_block_c_class_initv kind:function(arm,size=0x3c) addr:0x02112dd0
+s_battan_king_map_area0_tex_anim_rotations kind:data(any) addr:0x02112e0c
+s_battan_king_map_area0_tex_anim_scales kind:data(any) addr:0x02112e10
+s_battan_king_map_area0_tex_anim_materials kind:data(any) addr:0x02112e14
+s_battan_king_map_area0_tex_anim_translations kind:data(any) addr:0x02112e30
 __sinit_fortress_pole_sign.cpp kind:function(arm,size=0x40) addr:0x02112f9c
 __sinit_knock_down_plank.cpp kind:function(arm,size=0x6c) addr:0x02112fdc
 __sinit_fortress_moving_bar.cpp kind:function(arm,size=0x21c) addr:0x02113048
@@ -90,50 +90,50 @@ __sinit_fortress_fall_block.cpp kind:function(arm,size=0x68) addr:0x021133a8
 .p__sinit_fortress_rotating_bridge.cpp kind:data(word) addr:0x02113420
 .p__sinit_fortress_rotating_platform.cpp kind:data(word) addr:0x02113424
 .p__sinit_fortress_fall_block.cpp kind:data(word) addr:0x02113428
-sBattanKingMapMinimapTiles kind:data(any) addr:0x02113440
-sBattanKingMapStarCamera kind:data(any) addr:0x02113444
-sBattanKingMapObjTable kind:data(any) addr:0x02113448
-sBattanKingMapArea0ObjTable kind:data(any) addr:0x02113450
-sBattanKingMapArea0TexAnimMaterialName kind:data(any) addr:0x02113458
-sBattanKingMapAreas kind:data(any) addr:0x02113464
-sBattanKingMapArea0Star5SimpleObjects kind:data(any) addr:0x02113470
-sBattanKingMapArea0Star1SimpleObjects kind:data(any) addr:0x02113480
-sBattanKingMapArea0Star6SimpleObjects kind:data(any) addr:0x02113490
-sBattanKingMapArea0Star7SimpleObjects kind:data(any) addr:0x021134a0
-sBattanKingMapArea0Star2SimpleObjects kind:data(any) addr:0x021134b0
-sBattanKingMapTeleportDests kind:data(any) addr:0x021134c0
-sBattanKingMapArea0Star3SimpleObjects kind:data(any) addr:0x021134d0
-sBattanKingMapArea0Star4SimpleObjects kind:data(any) addr:0x021134e0
-sBattanKingMapTeleportSources kind:data(any) addr:0x021134f0
-sBattanKingMapArea0TexAnim kind:data(any) addr:0x02113500
-sBattanKingMapLevelInfo kind:data(any) addr:0x02113518 ambiguous
-sBkKabe01ClpsBlock kind:data(any) addr:0x02113534 ambiguous
-sBkTransbarClpsBlock kind:data(any) addr:0x02113554 ambiguous
-sObjBkBotaosiClps kind:data(any) addr:0x02113574
-sObjBkLiftClps kind:data(any) addr:0x02113594
-sObjBkDossunbarClps0 kind:data(any) addr:0x021135b4
-sBtnClps kind:data(any) addr:0x021135d4 ambiguous
-sBkFutaClpsBlock kind:data(any) addr:0x021135f4 ambiguous
-sObjBkUkisimaClps kind:data(any) addr:0x02113614
-sObjBkDossunbarClps1 kind:data(any) addr:0x02113634
-sObjBkRotebarClps kind:data(any) addr:0x02113654
-sBattanKingMapArea0Star1Objects kind:data(any) addr:0x02113674
-sBattanKingMapArea0Star2Objects kind:data(any) addr:0x02113694
-sObjBkFallBlockClps kind:data(any) addr:0x021136b4
-sBkKabe00ClpsBlock kind:data(any) addr:0x021136d4 ambiguous
-sBkTowerClpsBlock kind:data(any) addr:0x021136f4 ambiguous
-sBattanKingMapArea0Star5Objects kind:data(any) addr:0x02113714
-sBattanKingMapArea0Star6Objects kind:data(any) addr:0x02113744
-sBattanKingMapArea0Star7Objects kind:data(any) addr:0x02113774
-sBattanKingMapArea0Star3Objects kind:data(any) addr:0x021137a4
-sBattanKingMapObjSubTables kind:data(any) addr:0x021137d4
-sBattanKingMapEntrances kind:data(any) addr:0x02113804
-sBattanKingMapArea0Star4Objects kind:data(any) addr:0x02113844
-sBattanKingMapViews kind:data(any) addr:0x02113884
-sBattanKingMapArea0ObjSubTables kind:data(any) addr:0x021138e8
-sBattanKingMapClps kind:data(any) addr:0x02113968
-sBattanKingMapArea0SimpleObjects kind:data(any) addr:0x02113aa8
-sBattanKingMapArea0Objects kind:data(any) addr:0x02113d58
+s_battan_king_map_minimap_tiles kind:data(any) addr:0x02113440
+s_battan_king_map_star_camera kind:data(any) addr:0x02113444
+s_battan_king_map_obj_table kind:data(any) addr:0x02113448
+s_battan_king_map_area0_obj_table kind:data(any) addr:0x02113450
+s_battan_king_map_area0_tex_anim_material_name kind:data(any) addr:0x02113458
+s_battan_king_map_areas kind:data(any) addr:0x02113464
+s_battan_king_map_area0_star5_simple_objects kind:data(any) addr:0x02113470
+s_battan_king_map_area0_star1_simple_objects kind:data(any) addr:0x02113480
+s_battan_king_map_area0_star6_simple_objects kind:data(any) addr:0x02113490
+s_battan_king_map_area0_star7_simple_objects kind:data(any) addr:0x021134a0
+s_battan_king_map_area0_star2_simple_objects kind:data(any) addr:0x021134b0
+s_battan_king_map_teleport_dests kind:data(any) addr:0x021134c0
+s_battan_king_map_area0_star3_simple_objects kind:data(any) addr:0x021134d0
+s_battan_king_map_area0_star4_simple_objects kind:data(any) addr:0x021134e0
+s_battan_king_map_teleport_sources kind:data(any) addr:0x021134f0
+s_battan_king_map_area0_tex_anim kind:data(any) addr:0x02113500
+s_battan_king_map_level_info kind:data(any) addr:0x02113518 ambiguous
+s_bk_kabe01_clps_block kind:data(any) addr:0x02113534 ambiguous
+s_bk_transbar_clps_block kind:data(any) addr:0x02113554 ambiguous
+s_obj_bk_botaosi_clps kind:data(any) addr:0x02113574
+s_obj_bk_lift_clps kind:data(any) addr:0x02113594
+s_obj_bk_dossunbar_clps0 kind:data(any) addr:0x021135b4
+s_btn_clps kind:data(any) addr:0x021135d4 ambiguous
+s_bk_futa_clps_block kind:data(any) addr:0x021135f4 ambiguous
+s_obj_bk_ukisima_clps kind:data(any) addr:0x02113614
+s_obj_bk_dossunbar_clps1 kind:data(any) addr:0x02113634
+s_obj_bk_rotebar_clps kind:data(any) addr:0x02113654
+s_battan_king_map_area0_star1_objects kind:data(any) addr:0x02113674
+s_battan_king_map_area0_star2_objects kind:data(any) addr:0x02113694
+s_obj_bk_fall_block_clps kind:data(any) addr:0x021136b4
+s_bk_kabe00_clps_block kind:data(any) addr:0x021136d4 ambiguous
+s_bk_tower_clps_block kind:data(any) addr:0x021136f4 ambiguous
+s_battan_king_map_area0_star5_objects kind:data(any) addr:0x02113714
+s_battan_king_map_area0_star6_objects kind:data(any) addr:0x02113744
+s_battan_king_map_area0_star7_objects kind:data(any) addr:0x02113774
+s_battan_king_map_area0_star3_objects kind:data(any) addr:0x021137a4
+s_battan_king_map_obj_sub_tables kind:data(any) addr:0x021137d4
+s_battan_king_map_entrances kind:data(any) addr:0x02113804
+s_battan_king_map_area0_star4_objects kind:data(any) addr:0x02113844
+s_battan_king_map_views kind:data(any) addr:0x02113884
+s_battan_king_map_area0_obj_sub_tables kind:data(any) addr:0x021138e8
+s_battan_king_map_clps kind:data(any) addr:0x02113968
+s_battan_king_map_area0_simple_objects kind:data(any) addr:0x02113aa8
+s_battan_king_map_area0_objects kind:data(any) addr:0x02113d58
 _ZTI18daObjBkBillboard_c kind:data(any) addr:0x02114318
 _ZTS18daObjBkBillboard_c kind:data(any) addr:0x02114324
 g_profile_BK_BILLBOARD kind:data(any) addr:0x0211433c ambiguous
@@ -162,7 +162,7 @@ sBkDossunbarExecuteWaitOutPmf kind:data(any) addr:0x02114500
 sBkDossunbarExecuteCoastHomePmf kind:data(any) addr:0x02114508
 _ZTI19daObjBk_Dossunbar_c kind:data(any) addr:0x02114510
 _ZTS19daObjBk_Dossunbar_c kind:data(any) addr:0x0211451c
-sBkDossunbarFiles kind:data(any) addr:0x02114534
+s_bk_dossunbar_files kind:data(any) addr:0x02114534
 sBkDossunbarFiles1 kind:data(any) addr:0x02114538
 sBkDossunbarFilesFrom2 kind:data(any) addr:0x0211453c
 g_profile_BK_DOSSUNBAR_S kind:data(any) addr:0x0211454c ambiguous
@@ -180,18 +180,18 @@ g_profile_BK_ROTEBAR kind:data(any) addr:0x021146f0 ambiguous
 _ZTV17daObjBk_Rotebar_c kind:data(any) addr:0x02114714
 VTable_daObjBk_Rotebar_c_Words15To20 kind:data(any) addr:0x02114750 ambiguous
 VTable_daObjBk_Rotebar_c_Words21To31 kind:data(any) addr:0x02114768 ambiguous
-sBkUkisimaSpinStep kind:data(any) addr:0x02114794
+s_bk_ukisima_spin_step kind:data(any) addr:0x02114794
 _ZTI17daObjBk_Ukisima_c kind:data(any) addr:0x02114798
-sBkUkisimaResources kind:data(any) addr:0x021147a4
+s_bk_ukisima_resources kind:data(any) addr:0x021147a4
 _ZTS17daObjBk_Ukisima_c kind:data(any) addr:0x021147b0
-g_profile_BK_UKISIMA kind:data(any) addr:0x021147c4 ambiguous
+g_profile_bk_ukisima kind:data(any) addr:0x021147c4 ambiguous
 _ZTV17daObjBk_Ukisima_c kind:data(any) addr:0x021147e8
 VTable_daObjBk_Ukisima_c_Words15To29 kind:data(any) addr:0x02114824 ambiguous
 VTable_daObjBk_Ukisima_c_Words30To31 kind:data(any) addr:0x02114860 ambiguous
 _ZTI20daObjBk_Fall_Block_c kind:data(any) addr:0x02114868
 _ZTI16daObjFallBlock_c kind:data(any) addr:0x02114874
 TypeInfo_daObjFallBlock_c_Words2To2 kind:data(any) addr:0x0211487c ambiguous
-sBkFallBlockResources kind:data(any) addr:0x02114880
+s_bk_fall_block_resources kind:data(any) addr:0x02114880
 _ZTS16daObjFallBlock_c kind:data(any) addr:0x0211488c
 TypeNameTail_daObjFallBlock_c kind:data(any) addr:0x02114898 ambiguous
 _ZTS20daObjBk_Fall_Block_c kind:data(any) addr:0x021148a0
@@ -200,36 +200,36 @@ g_profile_BK_DOWN_B kind:data(any) addr:0x021148b8 ambiguous
 _ZTV20daObjBk_Fall_Block_c kind:data(any) addr:0x021148dc
 VTable_daObjBk_Fall_Block_c_Words1To4 kind:data(any) addr:0x021148e0 ambiguous
 VTable_daObjBk_Fall_Block_c_Words5To32 kind:data(any) addr:0x021148f0 ambiguous
-gBkBillbordModelFile kind:bss addr:0x02114960
+g_bk_billbord_model_file kind:bss addr:0x02114960
 @253 kind:bss addr:0x02114968
-gBkBotaosiCollisionFile kind:bss addr:0x02114974
-gBkBotaosiModelFile kind:bss addr:0x0211497c
+g_bk_botaosi_collision_file kind:bss addr:0x02114974
+g_bk_botaosi_model_file kind:bss addr:0x0211497c
 @47 kind:bss addr:0x02114984
 @46 kind:bss addr:0x02114990
-gBkDossunbarLCollisionFile kind:bss addr:0x0211499c
-gBkDossunbarSModelFile kind:bss addr:0x021149a4
-gBkDossunbarSCollisionFile kind:bss addr:0x021149ac
-gBkDossunbarLModelFile kind:bss addr:0x021149b4
+g_bk_dossunbar_l_collision_file kind:bss addr:0x0211499c
+g_bk_dossunbar_s_model_file kind:bss addr:0x021149a4
+g_bk_dossunbar_s_collision_file kind:bss addr:0x021149ac
+g_bk_dossunbar_l_model_file kind:bss addr:0x021149b4
 @963 kind:bss addr:0x021149bc
 @939 kind:bss addr:0x021149c8
 @940 kind:bss addr:0x021149d4
 @943 kind:bss addr:0x021149e0
-sBkDossunbarExecuteStates kind:bss addr:0x021149ec
-sBkDossunbarEnterStates kind:bss addr:0x02114a24
-gBkLift01CollisionFile kind:bss addr:0x02114a5c
-gBkLift01ModelFile kind:bss addr:0x02114a64
+s_bk_dossunbar_execute_states kind:bss addr:0x021149ec
+s_bk_dossunbar_enter_states kind:bss addr:0x02114a24
+g_bk_lift01_collision_file kind:bss addr:0x02114a5c
+g_bk_lift01_model_file kind:bss addr:0x02114a64
 @45 kind:bss addr:0x02114a6c
 @44 kind:bss addr:0x02114a78
-gBkRotebarCollisionFile kind:bss addr:0x02114a84
-gBkRotebarModelFile kind:bss addr:0x02114a8c
+g_bk_rotebar_collision_file kind:bss addr:0x02114a84
+g_bk_rotebar_model_file kind:bss addr:0x02114a8c
 @49 kind:bss addr:0x02114a94
 @48 kind:bss addr:0x02114aa0
-gBkUkisimaModelFile kind:bss addr:0x02114aac
-gBkUkisimaCollisionFile kind:bss addr:0x02114ab4
+g_bk_ukisima_model_file kind:bss addr:0x02114aac
+g_bk_ukisima_collision_file kind:bss addr:0x02114ab4
 @638 kind:bss addr:0x02114abc
 @635 kind:bss addr:0x02114ac8
-gBkDownBCollisionFile kind:bss addr:0x02114ad4
-gBkDownBModelFile kind:bss addr:0x02114adc
+g_bk_down_b_collision_file kind:bss addr:0x02114ad4
+g_bk_down_b_model_file kind:bss addr:0x02114adc
 @626 kind:bss addr:0x02114ae4
 @173 kind:bss addr:0x02114af0
-sBkFallBlockBssTail kind:bss addr:0x02114afc
+s_bk_fall_block_bss_tail kind:bss addr:0x02114afc

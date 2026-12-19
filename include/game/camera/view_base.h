@@ -7,15 +7,15 @@
 extern "C" void MTX_Identity43_(Matrix4x3 *matrix);
 
 struct dView_c : dBase_c {
-    Matrix4x3 viewMat;
+    Matrix4x3 view_mat;
 
     dView_c() {
-        MTX_Identity43_(&viewMat);
+        MTX_Identity43_(&view_mat);
     }
     virtual ~dView_c() {}
     virtual s32 Render();
 };
 
-typedef char dView_c_size_must_be_0x80[sizeof(dView_c) == 0x80 ? 1 : -1];
+typedef char DViewCSizeMustBe0x80[sizeof(dView_c) == 0x80 ? 1 : -1];
 
 #endif

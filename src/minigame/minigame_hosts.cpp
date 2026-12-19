@@ -105,114 +105,114 @@
 #define ASSET_FACE_DEMO_MARIO_BMD       0x0286
 
 struct Sound {
-    static void PlayBank2_2D(unsigned int);
+    static void play_bank2_2_d(unsigned int);
 };
 
-void CopyToViewMat(const Matrix4x3 *);
+void copy_to_view_mat(const Matrix4x3 *);
 
 struct WalkPath {
     int count;
     Vector3 *points;
 };
 
-unsigned int PlayCharVoice2D(unsigned int, unsigned int);
-Matrix4x3 sFlowerFaceInitialMatrix = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
+unsigned int play_char_voice2_d(unsigned int, unsigned int);
+Matrix4x3 s_flower_face_initial_matrix = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
-extern Vector3 gZeroVector3;
-extern Vector3_16 gZeroRotation;
-extern Vector3 sPetalUpAxis;
-extern "C" const VecFx32 sMascotWalkerOffset = {0, 0x8000, 0x100000};
-extern Vector3 sPresenterScale;
-Matrix4x3 sDealerIdentityMtx = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
+extern Vector3 g_zero_vector3;
+extern Vector316 gZeroRotation;
+extern Vector3 s_petal_up_axis;
+extern "C" const VecFx32 s_mascot_walker_offset = {0, 0x8000, 0x100000};
+extern Vector3 s_presenter_scale;
+Matrix4x3 s_dealer_identity_mtx = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                 0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
-extern "C" const short sDealerLampTimes[8] = {120, 30, 30, 120, 30, 30, 180, 120};
+extern "C" const short s_dealer_lamp_times[8] = {120, 30, 30, 120, 30, 30, 180, 120};
 
-extern "C" VecFx32 sMascotWalkerPath0Points[4];
-extern "C" VecFx32 sMascotWalkerPath1Points[4];
-extern "C" VecFx32 sMascotWalkerPath2Points[3];
-extern "C" VecFx32 sMascotWalkerPath3Points[3];
-WalkPath sMascotWalkerPaths[] = {
-    {4, (Vector3 *)sMascotWalkerPath0Points},
-    {4, (Vector3 *)sMascotWalkerPath1Points},
-    {3, (Vector3 *)sMascotWalkerPath2Points},
-    {3, (Vector3 *)sMascotWalkerPath3Points},
+extern "C" VecFx32 s_mascot_walker_path0_points[4];
+extern "C" VecFx32 s_mascot_walker_path1_points[4];
+extern "C" VecFx32 s_mascot_walker_path2_points[3];
+extern "C" VecFx32 s_mascot_walker_path3_points[3];
+WalkPath s_mascot_walker_paths[] = {
+    {4, (Vector3 *)s_mascot_walker_path0_points},
+    {4, (Vector3 *)s_mascot_walker_path1_points},
+    {3, (Vector3 *)s_mascot_walker_path2_points},
+    {3, (Vector3 *)s_mascot_walker_path3_points},
 };
 
-VecFx32 sMascotWalkerPath0Points[4] = {
+VecFx32 s_mascot_walker_path0_points[4] = {
     {0x27000, 0, -0x34000},
     {0xc000, 0, -0x34000},
     {-0x4000, 0, -0x11000},
     {-0x27000, 0, -0x11000},
 };
-VecFx32 sMascotWalkerPath1Points[4] = {
+VecFx32 s_mascot_walker_path1_points[4] = {
     {-0x27000, 0, -0x11000},
     {-0x4000, 0, -0x11000},
     {0xc000, 0, -0x34000},
     {0x27000, 0, -0x34000},
 };
-VecFx32 sMascotWalkerPath2Points[3] = {
+VecFx32 s_mascot_walker_path2_points[3] = {
     {0x27000, 0, -0x11000},
     {0xc000, 0, -0x11000},
     {-0x27000, 0, -0x11000},
 };
-VecFx32 sMascotWalkerPath3Points[3] = {
+VecFx32 s_mascot_walker_path3_points[3] = {
     {-0x27000, 0, -0x11000},
     {0xc000, 0, -0x11000},
     {0x27000, 0, -0x11000},
 };
-extern Quaternion gIdentityQuaternion;
-extern dClipper gClipper;
-extern dFdBrightness_c *gSceneFader;
-extern BTA_File sPresenterLoseLoopTexAnim;
-extern BTA_File sPresenterSmileTexAnim;
-extern BTA_File sPresenterLoseTexAnim;
-extern BTA_File sPresenterIdleTexAnim;
-extern BTA_File sPresenterMissTexAnim;
-extern BTA_File sPresenterTextureAnim;
-extern BTA_File sPresenterCheerTexAnim;
-extern BTA_File sPresenterMatchTexAnim;
+extern Quaternion g_identity_quaternion;
+extern dClipper g_clipper;
+extern dFdBrightness_c *g_scene_fader;
+extern BTAFile s_presenter_lose_loop_tex_anim;
+extern BTAFile s_presenter_smile_tex_anim;
+extern BTAFile s_presenter_lose_tex_anim;
+extern BTAFile s_presenter_idle_tex_anim;
+extern BTAFile s_presenter_miss_tex_anim;
+extern BTAFile s_presenter_texture_anim;
+extern BTAFile s_presenter_cheer_tex_anim;
+extern BTAFile s_presenter_match_tex_anim;
 
 FallingPetal::FallingPetal() {}
 
 FlowerFace::FlowerFace()
-    : mModelFile(ASSET_YOSHI_MODEL_BMD), mPetalFile(ASSET_F_PARTS_BMD),
-      mWaitAnim(ASSET_YOSHI_WAIT_BCA), mPickAnim(ASSET_YOSHI_PICK_BCA),
-      mLikeAnim(ASSET_YOSHI_LIKE_BCA), mHateAnim(ASSET_YOSHI_HATE_BCA) {}
+    : m_model_file(ASSET_YOSHI_MODEL_BMD), m_petal_file(ASSET_F_PARTS_BMD),
+      m_wait_anim(ASSET_YOSHI_WAIT_BCA), m_pick_anim(ASSET_YOSHI_PICK_BCA),
+      m_like_anim(ASSET_YOSHI_LIKE_BCA), m_hate_anim(ASSET_YOSHI_HATE_BCA) {}
 
 FlowerFace::~FlowerFace() {
-    mModelFile.Release();
-    mPetalFile.Release();
-    mWaitAnim.Release();
-    mPickAnim.Release();
-    mLikeAnim.Release();
-    mHateAnim.Release();
+    m_model_file.Release();
+    m_petal_file.Release();
+    m_wait_anim.Release();
+    m_pick_anim.Release();
+    m_like_anim.Release();
+    m_hate_anim.Release();
 }
 
 FallingPetal::~FallingPetal() {}
 
 int FlowerFace::Load() {
-    BMD_File *bmd = dExtSimpleModel_c::LoadFile(mModelFile);
-    mModel.SetFile(bmd, 1, -1);
-    dExtFrameCtrl_c::LoadFile(mWaitAnim);
-    dExtFrameCtrl_c::LoadFile(mPickAnim);
-    dExtFrameCtrl_c::LoadFile(mLikeAnim);
-    dExtFrameCtrl_c::LoadFile(mHateAnim);
-    PlayIdle();
-    BMD_File *petalFile = dExtSimpleModel_c::LoadFile(mPetalFile);
+    BMDFile *bmd = dExtSimpleModel_c::load_file(m_model_file);
+    m_model.set_file(bmd, 1, -1);
+    dExtFrameCtrl_c::load_file(m_wait_anim);
+    dExtFrameCtrl_c::load_file(m_pick_anim);
+    dExtFrameCtrl_c::load_file(m_like_anim);
+    dExtFrameCtrl_c::load_file(m_hate_anim);
+    play_idle();
+    BMDFile *petal_file = dExtSimpleModel_c::load_file(m_petal_file);
     for (int i = 0; i < PETAL_NUM; i++) {
-        mPetals[i].SetModel(petalFile);
-        mPetals[i].mActive = 0;
+        m_petals[i].set_model(petal_file);
+        m_petals[i].m_active = 0;
     }
     return 1;
 }
 
 void FlowerFace::Update() {
-    (this->*mState)();
-    mModel.Advance();
+    (this->*m_state)();
+    m_model.Advance();
     int i = 0;
     do {
-        if (mPetals[i].mActive != 0)
-            mPetals[i].Update();
+        if (m_petals[i].m_active != 0)
+            m_petals[i].Update();
         i++;
     } while (i < PETAL_NUM);
 }
@@ -224,65 +224,65 @@ void FlowerFace::Draw() {
     light.x = 0;
     light.y = 0;
     light.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&light, 0);
-    Vec3_RotateY(&light, DEG(8.4375));
+    vec3_rotate_x(&light, 0);
+    vec3_rotate_y(&light, DEG(8.4375));
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
-    mModel.SetDiffuseColor(GX_RGB(31, 31, 10));
-    mModel.SetAmbientColor(GX_RGB(17, 16, 4));
+    m_model.set_diffuse_color(GX_RGB(31, 31, 10));
+    m_model.set_ambient_color(GX_RGB(17, 16, 4));
 
-    mModel.mat4x3 = sFlowerFaceInitialMatrix;
+    m_model.mat4x3 = s_flower_face_initial_matrix;
 
-    mModel.Render(0);
+    m_model.Render(0);
 
     for (i = 0; i < PETAL_NUM; i++) {
-        if (mPetals[i].mActive != 0)
-            mPetals[i].Draw();
+        if (m_petals[i].m_active != 0)
+            m_petals[i].Draw();
     }
 }
 
 void FlowerFace::Reset() {
     for (int i = 0; i < PETAL_NUM; i++)
-        mPetals[i].mActive = 0;
-    PlayIdle();
+        m_petals[i].m_active = 0;
+    play_idle();
 }
 
-int FlowerFace::IsIdle() {
-    return mState == &FlowerFace::StateIdle;
+int FlowerFace::is_idle() {
+    return m_state == &FlowerFace::StateIdle;
 }
 
-void Camera_InitFlowerView(MgCamera *camera) {
-    camera->mLookAt.x = FX32_CONST(27);
-    camera->mLookAt.y = FX32_CONST(23.375);
-    camera->mLookAt.z = -FX32_CONST(34.9375);
-    camera->mPos.x = FX32_CONST(56);
-    camera->mPos.y = FX32_CONST(34.3125);
-    camera->mPos.z = -FX32_CONST(81.125);
-    camera->mFovAngle = DEG(15.732);
-    Camera_UpdateMatrices(camera);
+void camera_init_flower_view(MgCamera *camera) {
+    camera->m_look_at.x = FX32_CONST(27);
+    camera->m_look_at.y = FX32_CONST(23.375);
+    camera->m_look_at.z = -FX32_CONST(34.9375);
+    camera->m_pos.x = FX32_CONST(56);
+    camera->m_pos.y = FX32_CONST(34.3125);
+    camera->m_pos.z = -FX32_CONST(81.125);
+    camera->m_fov_angle = DEG(15.732);
+    camera_update_matrices(camera);
 }
 
-void FlowerFace::PlayIdle() {
-    mModel.SetAnim((BCA_File *)mWaitAnim.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mState = &FlowerFace::StateIdle;
+void FlowerFace::play_idle() {
+    m_model.set_anim((BCAFile *)m_wait_anim.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_state = &FlowerFace::StateIdle;
 }
 
 void FlowerFace::StateIdle() {}
 
-void FlowerFace::PlayPetalPulled() {
+void FlowerFace::play_petal_pulled() {
     int i;
     struct PetalSpawn {
         VecFx32 pos, vel;
         VecFx32 pos2, vel2;
     } b;
 
-    mModel.SetAnim((BCA_File *)mPickAnim.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_model.set_anim((BCAFile *)m_pick_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
-    mModel.currFrame = 0;
+    m_model.curr_frame = 0;
 
     for (i = 0; i < PETAL_NUM; i++) {
-        if (mPetals[i].mActive == 0) {
+        if (m_petals[i].m_active == 0) {
             b.pos.x = FX32_CONST(2);
             b.pos.y = FX32_CONST(10);
             b.pos.z = FX32_ONE;
@@ -298,62 +298,62 @@ void FlowerFace::PlayPetalPulled() {
             b.vel2.x = b.vel.x;
             b.vel2.y = b.vel.y;
             b.vel2.z = b.vel.z;
-            mPetals[i].Spawn(&b.pos2, &b.vel2);
+            m_petals[i].spawn(&b.pos2, &b.vel2);
             break;
         }
     }
 
-    mState = &FlowerFace::StatePick;
+    m_state = &FlowerFace::state_pick;
 }
 
-void FlowerFace::StatePick() {
-    if (mModel.Finished() == 0)
+void FlowerFace::state_pick() {
+    if (m_model.Finished() == 0)
         return;
-    PlayIdle();
+    play_idle();
 }
 
-void FlowerFace::PlayLike() {
-    mModel.SetAnim((BCA_File *)mLikeAnim.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &FlowerFace::StateLike;
+void FlowerFace::play_like() {
+    m_model.set_anim((BCAFile *)m_like_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &FlowerFace::state_like;
 }
 
-void FlowerFace::StateLike() {}
+void FlowerFace::state_like() {}
 
-void FlowerFace::PlayHate() {
-    mModel.SetAnim((BCA_File *)mHateAnim.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &FlowerFace::StateHate;
+void FlowerFace::play_hate() {
+    m_model.set_anim((BCAFile *)m_hate_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &FlowerFace::state_hate;
 }
 
-void FlowerFace::StateHate() {}
+void FlowerFace::state_hate() {}
 
-void FallingPetal::SetModel(BMD_File *model) {
-    mModel.SetFile(model, 1, -1);
-    mActive = 0;
+void FallingPetal::set_model(BMDFile *model) {
+    m_model.set_file(model, 1, -1);
+    m_active = 0;
 }
 
-void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
-    static Vector3 sAxis(0, FX32_ONE, 0);
+void FallingPetal::spawn(const VecFx32 *pos, const VecFx32 *vel) {
+    static Vector3 s_axis(0, FX32_ONE, 0);
 
-    mPos.x = pos->x;
-    mPos.y = pos->y;
-    mPos.z = pos->z;
-    mVel.x = vel->x;
-    mVel.y = vel->y;
-    mVel.z = vel->z;
-    mAccel.x = 0;
-    mAccel.y = -FX32_CONST(0.015625);
-    mAccel.z = 0;
-    mLife = HOST_LIFE_FRAMES;
-    mAxis.x = sAxis.x;
-    mAxis.y = sAxis.y;
-    mAxis.z = sAxis.z;
-    Vec3_RotateX(&mAxis, RandomIntInternal(&gActorRng.value));
-    mRot[0] = gIdentityQuaternion.x;
-    mRot[1] = gIdentityQuaternion.y;
-    mRot[2] = gIdentityQuaternion.z;
-    mRot[3] = gIdentityQuaternion.w;
-    Quaternion_FromVector3(mRot, &sAxis, &mAxis);
-    mActive = 1;
+    m_pos.x = pos->x;
+    m_pos.y = pos->y;
+    m_pos.z = pos->z;
+    m_vel.x = vel->x;
+    m_vel.y = vel->y;
+    m_vel.z = vel->z;
+    m_accel.x = 0;
+    m_accel.y = -FX32_CONST(0.015625);
+    m_accel.z = 0;
+    m_life = HOST_LIFE_FRAMES;
+    m_axis.x = s_axis.x;
+    m_axis.y = s_axis.y;
+    m_axis.z = s_axis.z;
+    vec3_rotate_x(&m_axis, random_int_internal(&g_actor_rng.value));
+    m_rot[0] = g_identity_quaternion.x;
+    m_rot[1] = g_identity_quaternion.y;
+    m_rot[2] = g_identity_quaternion.z;
+    m_rot[3] = g_identity_quaternion.w;
+    quaternion_from_vector3(m_rot, &s_axis, &m_axis);
+    m_active = 1;
 }
 
 void FallingPetal::Update() {
@@ -366,613 +366,613 @@ void FallingPetal::Update() {
     int wave;
     int dot;
 
-    if (ApproachLinear2(mLife, 0, 1) != 0) {
-        mActive = 0;
+    if (approach_linear2(m_life, 0, 1) != 0) {
+        m_active = 0;
         return;
     }
-    VEC_Add(&mPos, &mVel, &mPos);
-    mAccel.y = -FX32_CONST(0.015625);
-    VEC_Add(&mVel, &mAccel, &mVel);
-    phase = ((mPos.y >> 1) << 16) >> 20;
+    VEC_Add(&m_pos, &m_vel, &m_pos);
+    m_accel.y = -FX32_CONST(0.015625);
+    VEC_Add(&m_vel, &m_accel, &m_vel);
+    phase = ((m_pos.y >> 1) << 16) >> 20;
     wave = FX_SinIdx(phase);
     sway.x = wave;
     sway.y = 0;
     sway.z = wave;
-    Vec3_MulScalarInPlace(&sway, FX32_CONST(0.25));
-    Vec3_Add(&flow, &mVel, &sway);
-    dot = VEC_DotProduct(&mAxis, &flow);
-    Vec3_MulScalar(&drag, &mAxis, dot);
-    Vec3_MulScalarInPlace(&drag, FX32_CONST(0.1875));
-    VEC_Subtract(&mVel, &drag, &mVel);
+    vec3_mul_scalar_in_place(&sway, FX32_CONST(0.25));
+    vec3_add(&flow, &m_vel, &sway);
+    dot = VEC_DotProduct(&m_axis, &flow);
+    vec3_mul_scalar(&drag, &m_axis, dot);
+    vec3_mul_scalar_in_place(&drag, FX32_CONST(0.1875));
+    VEC_Subtract(&m_vel, &drag, &m_vel);
     dir.x = flow.x;
     dir.y = flow.y;
     dir.z = flow.z;
-    if (NormalizeVec3IfNonZero(&dir) == 0)
+    if (normalize_vec3_if_non_zero(&dir) == 0)
         return;
-    Quaternion turn = gIdentityQuaternion;
-    Quaternion_FromVector3(&target, &mAxis, &dir);
-    Quaternion_SLerp((int *)&turn, (int *)&target, FX32_CONST(0.125), (int *)&turn);
-    Quaternion_Normalize((int *)&turn);
-    Quaternion_Multiply(reinterpret_cast<Quaternion *>(mRot), &turn, reinterpret_cast<Quaternion *>(mRot));
+    Quaternion turn = g_identity_quaternion;
+    quaternion_from_vector3(&target, &m_axis, &dir);
+    quaternion_s_lerp((int *)&turn, (int *)&target, FX32_CONST(0.125), (int *)&turn);
+    quaternion_normalize((int *)&turn);
+    quaternion_multiply(reinterpret_cast<Quaternion *>(m_rot), &turn, reinterpret_cast<Quaternion *>(m_rot));
 }
 
 void FallingPetal::Draw() {
-    UpdateMatrix();
+    update_matrix();
     Vector3 scale;
     scale.z = FX32_ONE;
     scale.y = FX32_ONE;
     scale.x = FX32_ONE;
-    mModel.Render(&scale);
+    m_model.Render(&scale);
 }
 
-void FallingPetal::UpdateMatrix() {
+void FallingPetal::update_matrix() {
     Matrix4x3 rot;
-    Matrix4x3_FromQuaternion(reinterpret_cast<const Quaternion *>(mRot), &rot);
-    MTX_MultVec33(&sPetalUpAxis, &rot.r, &mAxis);
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-    MTX_Concat43(&rot, &gScratchMtx, &gScratchMtx);
-    mModel.mat4x3 = gScratchMtx;
+    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion *>(m_rot), &rot);
+    MTX_MultVec33(&s_petal_up_axis, &rot.r, &m_axis);
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+    MTX_Concat43(&rot, &g_scratch_mtx, &g_scratch_mtx);
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
 Presenter::Presenter()
-    : mFaceModel(ASSET_FACE_DEMO_MARIO_BMD), mBackModel(ASSET_F_DEMO_BACK_BMD),
-      mWaitAnim(ASSET_FACE_WAIT_BCA), mMistakeAnim(ASSET_FACE_MISTAKE_BCA),
-      mWinAnim(ASSET_FACE_WIN_BCA), mLoseAnim(ASSET_FACE_LOSE_BCA),
-      mLoseStartAnim(ASSET_FACE_LOSE_ST_BCA), mLoseEndAnim(ASSET_FACE_LOSE_ED_BCA),
-      mSmileAnim(ASSET_FACE_SMILE_BCA), mSurprisedAnim(ASSET_FACE_SURPRISED_BCA),
-      mWaitTexSeq(ASSET_FACE_WAIT_BTP), mMistakeTexSeq(ASSET_FACE_MISTAKE_BTP),
-      mWinTexSeq(ASSET_FACE_WIN_BTP), mLoseTexSeq(ASSET_FACE_LOSE_BTP),
-      mLoseStartTexSeq(ASSET_FACE_LOSE_ST_BTP), mLoseEndTexSeq(ASSET_FACE_LOSE_ED_BTP),
-      mSmileTexSeq(ASSET_FACE_SMILE_BTP), mSurprisedTexSeq(ASSET_FACE_SURPRISED_BTP) {
-    mTouchLocked = 0;
-    mQuiet = 0;
+    : m_face_model(ASSET_FACE_DEMO_MARIO_BMD), m_back_model(ASSET_F_DEMO_BACK_BMD),
+      m_wait_anim(ASSET_FACE_WAIT_BCA), m_mistake_anim(ASSET_FACE_MISTAKE_BCA),
+      m_win_anim(ASSET_FACE_WIN_BCA), m_lose_anim(ASSET_FACE_LOSE_BCA),
+      m_lose_start_anim(ASSET_FACE_LOSE_ST_BCA), m_lose_end_anim(ASSET_FACE_LOSE_ED_BCA),
+      m_smile_anim(ASSET_FACE_SMILE_BCA), m_surprised_anim(ASSET_FACE_SURPRISED_BCA),
+      m_wait_tex_seq(ASSET_FACE_WAIT_BTP), m_mistake_tex_seq(ASSET_FACE_MISTAKE_BTP),
+      m_win_tex_seq(ASSET_FACE_WIN_BTP), m_lose_tex_seq(ASSET_FACE_LOSE_BTP),
+      m_lose_start_tex_seq(ASSET_FACE_LOSE_ST_BTP), m_lose_end_tex_seq(ASSET_FACE_LOSE_ED_BTP),
+      m_smile_tex_seq(ASSET_FACE_SMILE_BTP), m_surprised_tex_seq(ASSET_FACE_SURPRISED_BTP) {
+    m_touch_locked = 0;
+    m_quiet = 0;
 }
 
 Presenter::~Presenter() {
-    mFaceModel.Release();
-    mBackModel.Release();
-    mWaitAnim.Release();
-    mMistakeAnim.Release();
-    mWinAnim.Release();
-    mLoseAnim.Release();
-    mLoseStartAnim.Release();
-    mLoseEndAnim.Release();
-    mSmileAnim.Release();
-    mSurprisedAnim.Release();
-    mWaitTexSeq.Release();
-    mMistakeTexSeq.Release();
-    mWinTexSeq.Release();
-    mLoseTexSeq.Release();
-    mLoseStartTexSeq.Release();
-    mLoseEndTexSeq.Release();
-    mSmileTexSeq.Release();
-    mSurprisedTexSeq.Release();
+    m_face_model.Release();
+    m_back_model.Release();
+    m_wait_anim.Release();
+    m_mistake_anim.Release();
+    m_win_anim.Release();
+    m_lose_anim.Release();
+    m_lose_start_anim.Release();
+    m_lose_end_anim.Release();
+    m_smile_anim.Release();
+    m_surprised_anim.Release();
+    m_wait_tex_seq.Release();
+    m_mistake_tex_seq.Release();
+    m_win_tex_seq.Release();
+    m_lose_tex_seq.Release();
+    m_lose_start_tex_seq.Release();
+    m_lose_end_tex_seq.Release();
+    m_smile_tex_seq.Release();
+    m_surprised_tex_seq.Release();
 }
 
 int Presenter::Load() {
-    BMD_File *faceFile;
-    BMD_File *backFile;
+    BMDFile *face_file;
+    BMDFile *back_file;
 
-    faceFile = dExtSimpleModel_c::LoadFile(mFaceModel);
-    backFile = dExtSimpleModel_c::LoadFile(mBackModel);
-    dExtFrameCtrl_c::LoadFile(mWaitAnim);
-    dExtFrameCtrl_c::LoadFile(mMistakeAnim);
-    dExtFrameCtrl_c::LoadFile(mWinAnim);
-    dExtFrameCtrl_c::LoadFile(mLoseAnim);
-    dExtFrameCtrl_c::LoadFile(mLoseStartAnim);
-    dExtFrameCtrl_c::LoadFile(mLoseEndAnim);
-    dExtFrameCtrl_c::LoadFile(mSmileAnim);
-    dExtFrameCtrl_c::LoadFile(mSurprisedAnim);
-    dExtAnmTexPat_c::LoadFile(mWaitTexSeq);
-    dExtAnmTexPat_c::LoadFile(mMistakeTexSeq);
-    dExtAnmTexPat_c::LoadFile(mWinTexSeq);
-    dExtAnmTexPat_c::LoadFile(mLoseTexSeq);
-    dExtAnmTexPat_c::LoadFile(mLoseStartTexSeq);
-    dExtAnmTexPat_c::LoadFile(mLoseEndTexSeq);
-    dExtAnmTexPat_c::LoadFile(mSmileTexSeq);
-    dExtAnmTexPat_c::LoadFile(mSurprisedTexSeq);
+    face_file = dExtSimpleModel_c::load_file(m_face_model);
+    back_file = dExtSimpleModel_c::load_file(m_back_model);
+    dExtFrameCtrl_c::load_file(m_wait_anim);
+    dExtFrameCtrl_c::load_file(m_mistake_anim);
+    dExtFrameCtrl_c::load_file(m_win_anim);
+    dExtFrameCtrl_c::load_file(m_lose_anim);
+    dExtFrameCtrl_c::load_file(m_lose_start_anim);
+    dExtFrameCtrl_c::load_file(m_lose_end_anim);
+    dExtFrameCtrl_c::load_file(m_smile_anim);
+    dExtFrameCtrl_c::load_file(m_surprised_anim);
+    dExtAnmTexPat_c::load_file(m_wait_tex_seq);
+    dExtAnmTexPat_c::load_file(m_mistake_tex_seq);
+    dExtAnmTexPat_c::load_file(m_win_tex_seq);
+    dExtAnmTexPat_c::load_file(m_lose_tex_seq);
+    dExtAnmTexPat_c::load_file(m_lose_start_tex_seq);
+    dExtAnmTexPat_c::load_file(m_lose_end_tex_seq);
+    dExtAnmTexPat_c::load_file(m_smile_tex_seq);
+    dExtAnmTexPat_c::load_file(m_surprised_tex_seq);
 
-    if (!mFace.SetFile(faceFile, 1, -1))
+    if (!m_face.set_file(face_file, 1, -1))
         return 0;
 
-    mFace.SetMaterialFlags(HOST_MAT_LIGHT1);
+    m_face.set_material_flags(HOST_MAT_LIGHT1);
 
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mWaitTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mMistakeTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mWinTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mLoseTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mLoseStartTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mLoseEndTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mSmileTexSeq.filePtr);
-    dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mSurprisedTexSeq.filePtr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_wait_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_mistake_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_win_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_lose_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_lose_start_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_lose_end_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_smile_tex_seq.file_ptr);
+    dExtAnmTexPat_c::prepare(*face_file, *(BTPFile *)m_surprised_tex_seq.file_ptr);
 
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterIdleTexAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterMissTexAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterMatchTexAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterLoseLoopTexAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterLoseTexAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterTextureAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterCheerTexAnim);
-    dExtAnmTexSRT_c::Prepare(*faceFile, sPresenterSmileTexAnim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_idle_tex_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_miss_tex_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_match_tex_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_lose_loop_tex_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_lose_tex_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_texture_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_cheer_tex_anim);
+    dExtAnmTexSRT_c::prepare(*face_file, s_presenter_smile_tex_anim);
 
-    PlayIdle();
-    mPos.x = 0;
-    mPos.y = 0;
-    mPos.z = 0;
-    UpdateMatrix();
+    play_idle();
+    m_pos.x = 0;
+    m_pos.y = 0;
+    m_pos.z = 0;
+    update_matrix();
 
-    if (!mBack.SetFile(backFile, 1, -1))
+    if (!m_back.set_file(back_file, 1, -1))
         return 0;
 
-    Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, 0);
-    mBack.mat4x3 = gScratchMtx;
+    matrix4_x3_from_translation(&g_scratch_mtx, 0, 0, 0);
+    m_back.mat4x3 = g_scratch_mtx;
     return 1;
 }
 
 #define PRESENTER_TRACK(c, x, y) \
     { \
-        int fracX = ((x) << 12) / 255; \
-        int fracY = ((y) << 12) / 192; \
-        int below = 0x1000 - fracY; \
-        int tiltX; \
-        int tiltY; \
-        if (fracX > 0x800) { \
-            int dist = (fracX - 0x800) << 1; \
-            tiltX = FX_MUL(dist, -0x100); \
-            tiltY = FX_MUL(dist, -0x260); \
+        int frac_x = ((x) << 12) / 255; \
+        int frac_y = ((y) << 12) / 192; \
+        int below = 0x1000 - frac_y; \
+        int tilt_x; \
+        int tilt_y; \
+        if (frac_x > 0x800) { \
+            int dist = (frac_x - 0x800) << 1; \
+            tilt_x = FX_MUL(dist, -0x100); \
+            tilt_y = FX_MUL(dist, -0x260); \
         } else { \
-            int dist = (0x800 - fracX) << 1; \
-            tiltX = FX_MUL(dist, 0x260); \
-            tiltY = FX_MUL(dist, 0x100); \
+            int dist = (0x800 - frac_x) << 1; \
+            tilt_x = FX_MUL(dist, 0x260); \
+            tilt_y = FX_MUL(dist, 0x100); \
         } \
         { \
-            int lift = FX_MUL(fracY, 0x20) + FX_MUL(below, 0x500); \
-            int sway0 = c->mSway[0]; \
-            int sway2 = c->mSway[2]; \
-            tiltY -= sway2; \
-            int sway1 = c->mSway[1]; \
-            int sway3 = c->mSway[3]; \
-            c->mSway[0] += (tiltX - sway0) >> 2; \
-            c->mSway[2] += tiltY >> 2; \
+            int lift = FX_MUL(frac_y, 0x20) + FX_MUL(below, 0x500); \
+            int sway0 = c->m_sway[0]; \
+            int sway2 = c->m_sway[2]; \
+            tilt_y -= sway2; \
+            int sway1 = c->m_sway[1]; \
+            int sway3 = c->m_sway[3]; \
+            c->m_sway[0] += (tilt_x - sway0) >> 2; \
+            c->m_sway[2] += tilt_y >> 2; \
             sway1 = lift - sway1; \
-            c->mSway[1] += sway1 >> 2; \
+            c->m_sway[1] += sway1 >> 2; \
             sway3 = lift - sway3; \
-            c->mSway[3] += sway3 >> 2; \
+            c->m_sway[3] += sway3 >> 2; \
         } \
     }
 
-void Presenter::TrackStylus() {
-    if (mTouchLocked != 0) {
-        int x = mTouchX;
-        int y = mTouchY;
+void Presenter::track_stylus() {
+    if (m_touch_locked != 0) {
+        int x = m_touch_x;
+        int y = m_touch_y;
         PRESENTER_TRACK(this, x, y);
         return;
     }
-    if (IsIdle() != 0) {
-        int i = gActivePlayerSlot;
-        if (gTouchInfo[i].held != 0) {
-            int x = gTouchInfo[i].x;
-            int y = gTouchInfo[i].y;
+    if (is_idle() != 0) {
+        int i = g_active_player_slot;
+        if (g_touch_info[i].held != 0) {
+            int x = g_touch_info[i].x;
+            int y = g_touch_info[i].y;
             PRESENTER_TRACK(this, x, y);
             return;
         }
     }
-    mSway[0] = FX_MUL(mSway[0], HOST_SWAY_DAMPING);
-    mSway[1] = FX_MUL(mSway[1], HOST_SWAY_DAMPING);
-    mSway[2] = FX_MUL(mSway[2], HOST_SWAY_DAMPING);
-    mSway[3] = FX_MUL(mSway[3], HOST_SWAY_DAMPING);
+    m_sway[0] = FX_MUL(m_sway[0], HOST_SWAY_DAMPING);
+    m_sway[1] = FX_MUL(m_sway[1], HOST_SWAY_DAMPING);
+    m_sway[2] = FX_MUL(m_sway[2], HOST_SWAY_DAMPING);
+    m_sway[3] = FX_MUL(m_sway[3], HOST_SWAY_DAMPING);
 }
 
 void Presenter::Update() {
-    TrackStylus();
-    if (mState)
-        (this->*mState)();
-    mTexSeq.Advance();
-    mTexAnim.Advance();
-    mFace.Advance();
-    UpdateMatrix();
+    track_stylus();
+    if (m_state)
+        (this->*m_state)();
+    m_tex_seq.Advance();
+    m_tex_anim.Advance();
+    m_face.Advance();
+    update_matrix();
 }
 
 void Presenter::Draw() {
-    Vector3 keyLight;
-    Vector3 fillLight;
+    Vector3 key_light;
+    Vector3 fill_light;
     int *materials;
     ModelComponents *components;
 
-    keyLight.x = 0;
-    keyLight.y = 0;
-    keyLight.z = -FX32_CONST(0.998);
-    fillLight.x = 0;
-    fillLight.y = 0;
-    fillLight.z = -FX32_CONST(0.998);
-    mFace.SetAmbientColor(GX_RGB(13, 11, 15));
-    Vec3_RotateX(&keyLight, -DEG(45));
-    Vec3_RotateY(&keyLight, DEG(45));
-    Vec3_RotateX(&fillLight, DEG(92.8125));
-    Vec3_RotateY(&fillLight, DEG(157.5));
+    key_light.x = 0;
+    key_light.y = 0;
+    key_light.z = -FX32_CONST(0.998);
+    fill_light.x = 0;
+    fill_light.y = 0;
+    fill_light.z = -FX32_CONST(0.998);
+    m_face.set_ambient_color(GX_RGB(13, 11, 15));
+    vec3_rotate_x(&key_light, -DEG(45));
+    vec3_rotate_y(&key_light, DEG(45));
+    vec3_rotate_x(&fill_light, DEG(92.8125));
+    vec3_rotate_y(&fill_light, DEG(157.5));
 
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
-    G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
-    components = &mFace.data;
+    G3_LightVector(GX_LIGHTID_0, key_light.x, key_light.y, key_light.z);
+    components = &m_face.data;
     G3_LightColor(GX_LIGHTID_1, GX_RGB(11, 10, 10));
-    G3_LightVector(GX_LIGHTID_1, fillLight.x, fillLight.y, fillLight.z);
+    G3_LightVector(GX_LIGHTID_1, fill_light.x, fill_light.y, fill_light.z);
 
     materials = (int *)components->materials;
-    mTexSeq.Update(*components);
-    mTexAnim.Update(*components);
-    materials[0x41] -= mSway[2];
-    materials[0x42] += mSway[3];
-    materials[0x4d] += mSway[0];
-    materials[0x4e] += mSway[1];
-    mFace.Render(0);
-    mBack.Render(&sPresenterScale);
+    m_tex_seq.Update(*components);
+    m_tex_anim.Update(*components);
+    materials[0x41] -= m_sway[2];
+    materials[0x42] += m_sway[3];
+    materials[0x4d] += m_sway[0];
+    materials[0x4e] += m_sway[1];
+    m_face.Render(0);
+    m_back.Render(&s_presenter_scale);
 }
 
-int Presenter::IsIdle() {
-    return mState == &Presenter::StateIdle;
+int Presenter::is_idle() {
+    return m_state == &Presenter::StateIdle;
 }
 
-int Presenter::IsAnimDone() {
-    return mFace.Finished();
+int Presenter::is_anim_done() {
+    return m_face.Finished();
 }
 
-void Presenter::ResetPose() {
-    PlayIdle();
-    if (gSceneFader->IsAtEnd() == 0)
+void Presenter::reset_pose() {
+    play_idle();
+    if (g_scene_fader->is_at_end() == 0)
         return;
-    mSway[1] = 0;
-    mSway[0] = mSway[1];
-    mSway[3] = 0;
-    mSway[2] = mSway[3];
-    mFace.currFrame = 0;
-    mTexSeq.currFrame = 0;
-    mTexAnim.currFrame = 0;
+    m_sway[1] = 0;
+    m_sway[0] = m_sway[1];
+    m_sway[3] = 0;
+    m_sway[2] = m_sway[3];
+    m_face.curr_frame = 0;
+    m_tex_seq.curr_frame = 0;
+    m_tex_anim.curr_frame = 0;
 }
 
-void Presenter::PlayIdle() {
-    if (mFace.file != mWaitAnim.filePtr) {
-        int blendFrames = 0;
-        if (gSceneFader->IsAtEnd() == 0) {
-            if (mFace.Finished() == 0 || mFace.file == mSurprisedAnim.filePtr) {
-                blendFrames = HOST_BLEND_FRAMES;
+void Presenter::play_idle() {
+    if (m_face.file != m_wait_anim.file_ptr) {
+        int blend_frames = 0;
+        if (g_scene_fader->is_at_end() == 0) {
+            if (m_face.Finished() == 0 || m_face.file == m_surprised_anim.file_ptr) {
+                blend_frames = HOST_BLEND_FRAMES;
             }
         }
-        mFace.SetAnim(*(BCA_File *)mWaitAnim.filePtr, blendFrames, ANIM_LOOP, FX32_CONST(0.5), 0);
-        mTexSeq.SetFile(*(BTP_File *)mWaitTexSeq.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
-        mTexAnim.SetFile(sPresenterIdleTexAnim, ANIM_LOOP, FX32_CONST(0.5), 0);
+        m_face.set_anim(*(BCAFile *)m_wait_anim.file_ptr, blend_frames, ANIM_LOOP, FX32_CONST(0.5), 0);
+        m_tex_seq.set_file(*(BTPFile *)m_wait_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
+        m_tex_anim.set_file(s_presenter_idle_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
     }
-    mState = &Presenter::StateIdle;
+    m_state = &Presenter::StateIdle;
 }
 
 void Presenter::StateIdle() {
-    if (!mFace.Finished())
+    if (!m_face.Finished())
         return;
-    mFace.SetAnim(*(BCA_File *)mWaitAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mWaitTexSeq.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterIdleTexAnim, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_face.set_anim(*(BCAFile *)m_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_wait_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_idle_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
 
-void Presenter::PlayMatch() {
-    if (mQuiet == 0) {
-        PlayCharVoice2D(0, 0x1c);
+void Presenter::play_match() {
+    if (m_quiet == 0) {
+        play_char_voice2_d(0, 0x1c);
     }
-    mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mWinTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterMatchTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &Presenter::StateWin;
+    m_face.set_anim(*(BCAFile *)m_win_anim.file_ptr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_win_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_match_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &Presenter::state_win;
 }
 
-void Presenter::StateWin() {
-    int r = IsAnimDone();
+void Presenter::state_win() {
+    int r = is_anim_done();
     if (r == 0)
         return;
-    PlayIdle();
+    play_idle();
 }
 
-void Presenter::PlayMiss() {
-    mFace.SetAnim(*(BCA_File *)mMistakeAnim.filePtr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mMistakeTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterMissTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &Presenter::StateMistake;
+void Presenter::play_miss() {
+    m_face.set_anim(*(BCAFile *)m_mistake_anim.file_ptr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_mistake_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_miss_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &Presenter::state_mistake;
 }
 
-void Presenter::StateMistake() {
-    int r = IsAnimDone();
+void Presenter::state_mistake() {
+    int r = is_anim_done();
     if (r == 0)
         return;
-    PlayIdle();
+    play_idle();
 }
 
-void Presenter::PlayCheer() {
-    if ((mQuiet) == 0) {
-        PlayCharVoice2D(0, HOST_CHEER_VOICE);
+void Presenter::play_cheer() {
+    if ((m_quiet) == 0) {
+        play_char_voice2_d(0, HOST_CHEER_VOICE);
     }
-    mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterCheerTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &Presenter::StateSurprisedThenSmile;
+    m_face.set_anim(*(BCAFile *)m_surprised_anim.file_ptr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_surprised_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_cheer_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &Presenter::state_surprised_then_smile;
 }
 
-void Presenter::StateSurprisedThenSmile() {
-    if (!IsAnimDone())
+void Presenter::state_surprised_then_smile() {
+    if (!is_anim_done())
         return;
-    if (mFace.file != mSurprisedAnim.filePtr)
+    if (m_face.file != m_surprised_anim.file_ptr)
         return;
-    if (mQuiet == 0)
-        Sound::PlayBank2_2D(NCS_SE_MGS_MVKANKI);
-    mFace.SetAnim(*(BCA_File *)mSmileAnim.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mSmileTexSeq.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterSmileTexAnim, ANIM_LOOP, FX32_CONST(0.5), 0);
+    if (m_quiet == 0)
+        Sound::play_bank2_2_d(NCS_SE_MGS_MVKANKI);
+    m_face.set_anim(*(BCAFile *)m_smile_anim.file_ptr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_smile_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_smile_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
 
-void Presenter::PlayLose() {
-    if (mQuiet == 0)
-        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
-    mFace.SetAnim(*(BCA_File *)mLoseStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mLoseStartTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterLoseTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &Presenter::StateLoseStart;
+void Presenter::play_lose() {
+    if (m_quiet == 0)
+        Sound::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
+    m_face.set_anim(*(BCAFile *)m_lose_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_lose_start_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_lose_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &Presenter::state_lose_start;
 }
 
-void Presenter::StateLoseStart() {
-    if (!IsAnimDone())
+void Presenter::state_lose_start() {
+    if (!is_anim_done())
         return;
-    if (mFace.file != mLoseStartAnim.filePtr)
+    if (m_face.file != m_lose_start_anim.file_ptr)
         return;
-    mFace.SetAnim(*(BCA_File *)mLoseAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mLoseTexSeq.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterLoseLoopTexAnim, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_face.set_anim(*(BCAFile *)m_lose_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_lose_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_lose_loop_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
 
-void Presenter::PlayCheerLoop() {
-    if (mQuiet == 0) {
-        PlayCharVoice2D(0, HOST_CHEER_VOICE);
+void Presenter::play_cheer_loop() {
+    if (m_quiet == 0) {
+        play_char_voice2_d(0, HOST_CHEER_VOICE);
     }
-    mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mTexAnim.SetFile(sPresenterCheerTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &Presenter::StateSurprisedThenIdle;
+    m_face.set_anim(*(BCAFile *)m_surprised_anim.file_ptr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_seq.set_file(*(BTPFile *)m_surprised_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_tex_anim.set_file(s_presenter_cheer_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &Presenter::state_surprised_then_idle;
 }
 
-void Presenter::StateSurprisedThenIdle() {
-    int r = IsAnimDone();
+void Presenter::state_surprised_then_idle() {
+    int r = is_anim_done();
     if (r == 0)
         return;
-    PlayIdle();
+    play_idle();
 }
 
-void Presenter::UpdateMatrix() {
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-    mFace.mat4x3 = gScratchMtx;
+void Presenter::update_matrix() {
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+    m_face.mat4x3 = g_scratch_mtx;
 }
 
-void Camera_InitPresenterView(MgCamera *camera) {
-    camera->mLookAt.x = 0;
-    camera->mLookAt.y = 0;
-    camera->mLookAt.z = 0;
-    camera->mPos.x = 0;
-    camera->mPos.y = 0;
-    camera->mPos.z = FX32_CONST(45);
-    camera->mFovAngle = DEG(11.25);
-    Camera_UpdateMatrices(camera);
+void camera_init_presenter_view(MgCamera *camera) {
+    camera->m_look_at.x = 0;
+    camera->m_look_at.y = 0;
+    camera->m_look_at.z = 0;
+    camera->m_pos.x = 0;
+    camera->m_pos.y = 0;
+    camera->m_pos.z = FX32_CONST(45);
+    camera->m_fov_angle = DEG(11.25);
+    camera_update_matrices(camera);
 }
 
-Mascot::Mascot() : mModelFile(ASSET_KINO_D_BMD), mWaitAnimFile(ASSET_KINO_WAIT_BCA) {
-    mLooking = 0;
+Mascot::Mascot() : m_model_file(ASSET_KINO_D_BMD), m_wait_anim_file(ASSET_KINO_WAIT_BCA) {
+    m_looking = 0;
 }
 
 Mascot::~Mascot() {
-    mModelFile.Release();
-    mWaitAnimFile.Release();
+    m_model_file.Release();
+    m_wait_anim_file.Release();
 }
 
 void Mascot::Load() {
-    BMD_File *f;
-    f = dExtSimpleModel_c::LoadFile(mModelFile);
-    mModel.SetFile(f, 1, -1);
-    dExtFrameCtrl_c::LoadFile(mWaitAnimFile);
-    mModel.SetAnim(*(BCA_File *)mWaitAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mModel.HideMaterial(7, 0);
-    mPos.x = FX32_CONST(13);
-    mPos.y = 0;
-    mPos.z = 0;
-    mRot[0] = 0;
-    mRot[1] = -DEG(28.125);
-    mRot[2] = 0;
+    BMDFile *f;
+    f = dExtSimpleModel_c::load_file(m_model_file);
+    m_model.set_file(f, 1, -1);
+    dExtFrameCtrl_c::load_file(m_wait_anim_file);
+    m_model.set_anim(*(BCAFile *)m_wait_anim_file.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_model.hide_material(7, 0);
+    m_pos.x = FX32_CONST(13);
+    m_pos.y = 0;
+    m_pos.z = 0;
+    m_rot[0] = 0;
+    m_rot[1] = -DEG(28.125);
+    m_rot[2] = 0;
 }
 
 void Mascot::Update() {
-    mModel.Advance();
+    m_model.Advance();
 }
 
 void Mascot::Draw() {
-    if (mLooking != 0) {
-        s16 horzAngle = Vec3_HorzAngle(&mPos, &mLookTarget);
-        s16 vertAngle = Vec3_VertAngle(&mPos, &mLookTarget);
-        s16 deltaYaw = (horzAngle - mRot[1]);
-        if (deltaYaw < -DEG(56.25))
-            deltaYaw = -DEG(56.25);
-        else if (deltaYaw > DEG(56.25))
-            deltaYaw = DEG(56.25);
-        if (vertAngle < -DEG(22.5))
-            vertAngle = -DEG(22.5);
-        else if (vertAngle > DEG(22.5))
-            vertAngle = DEG(22.5);
-        UpdateAngle(mHeadYaw, deltaYaw, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
-        UpdateAngle(mHeadPitch, vertAngle, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
-        deltaYaw = (horzAngle - deltaYaw);
-        UpdateAngle(mRot[1], deltaYaw, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+    if (m_looking != 0) {
+        s16 horz_angle = vec3_horz_angle(&m_pos, &m_look_target);
+        s16 vert_angle = vec3_vert_angle(&m_pos, &m_look_target);
+        s16 delta_yaw = (horz_angle - m_rot[1]);
+        if (delta_yaw < -DEG(56.25))
+            delta_yaw = -DEG(56.25);
+        else if (delta_yaw > DEG(56.25))
+            delta_yaw = DEG(56.25);
+        if (vert_angle < -DEG(22.5))
+            vert_angle = -DEG(22.5);
+        else if (vert_angle > DEG(22.5))
+            vert_angle = DEG(22.5);
+        update_angle(m_head_yaw, delta_yaw, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_head_pitch, vert_angle, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        delta_yaw = (horz_angle - delta_yaw);
+        update_angle(m_rot[1], delta_yaw, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     } else {
-        UpdateAngle(mHeadPitch, 0, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
-        UpdateAngle(mHeadYaw, DEG(11.25), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
-        UpdateAngle(mRot[1], -DEG(28.125), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_head_pitch, 0, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_head_yaw, DEG(11.25), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_rot[1], -DEG(28.125), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     }
-    UpdateMatrix();
-    mModel.dExtSimpleModel_c::Render(0);
+    update_matrix();
+    m_model.dExtSimpleModel_c::Render(0);
 }
 
-void Mascot::UpdateMatrix() {
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mRot[1]);
-    mModel.mat4x3 = gScratchMtx;
-    mModel.UpdateVerts();
-    gScratchMtx = mModel.data.transforms[HOST_HEAD_BONE];
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mHeadYaw);
-    Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mHeadPitch);
-    mModel.data.transforms[HOST_HEAD_BONE] = gScratchMtx;
+void Mascot::update_matrix() {
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_rot[1]);
+    m_model.mat4x3 = g_scratch_mtx;
+    m_model.update_verts();
+    g_scratch_mtx = m_model.data.transforms[HOST_HEAD_BONE];
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_head_yaw);
+    matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_head_pitch);
+    m_model.data.transforms[HOST_HEAD_BONE] = g_scratch_mtx;
 }
 
 void Mascot::LookAt(int *src) {
     if (src != 0) {
-        mLookTarget.x = src[0];
-        mLookTarget.y = src[1];
-        mLookTarget.z = src[2];
+        m_look_target.x = src[0];
+        m_look_target.y = src[1];
+        m_look_target.z = src[2];
     } else {
-        mLookTarget.x = 0;
-        mLookTarget.y = FX32_CONST(2);
-        mLookTarget.z = -FX32_CONST(2);
+        m_look_target.x = 0;
+        m_look_target.y = FX32_CONST(2);
+        m_look_target.z = -FX32_CONST(2);
     }
-    mLooking = 1;
+    m_looking = 1;
 }
 
-void Mascot::StopLooking() {
-    mLooking = 0;
+void Mascot::stop_looking() {
+    m_looking = 0;
 }
 
-void Camera_InitSlotsView(MgCamera *camera) {
-    camera->mLookAt.x = 0;
-    camera->mLookAt.y = FX32_CONST(14);
-    camera->mLookAt.z = -FX32_CONST(34.9375);
-    camera->mPos.x = 0;
-    camera->mPos.y = FX32_CONST(15);
-    camera->mPos.z = FX32_CONST(50);
-    camera->mFovAngle = DEG(15.46875);
-    Camera_UpdateMatrices(camera);
+void camera_init_slots_view(MgCamera *camera) {
+    camera->m_look_at.x = 0;
+    camera->m_look_at.y = FX32_CONST(14);
+    camera->m_look_at.z = -FX32_CONST(34.9375);
+    camera->m_pos.x = 0;
+    camera->m_pos.y = FX32_CONST(15);
+    camera->m_pos.z = FX32_CONST(50);
+    camera->m_fov_angle = DEG(15.46875);
+    camera_update_matrices(camera);
 }
 
 Dealer::Dealer()
-    : mHand(0), mShuffleRound(0), mReserved(0), mModelFile(ASSET_LUIGI_D_BMD), mTableFile(0),
-      mWaitAnim(ASSET_LUIGI_D_WAIT_BCA), mShuffleStartAnim(ASSET_LUIGI_D_SHUFFLE_START_BCA),
-      mShuffleAnim(ASSET_LUIGI_D_SHUFFLE_BCA), mDealStartAnim(ASSET_LUIGI_D_DEAL_START_BCA),
-      mDealAnim(ASSET_LUIGI_D_DEAL_BCA), mDealEndAnim(ASSET_LUIGI_D_DEAL_END_BCA),
-      mDealEnd2Anim(ASSET_LUIGI_D_DEAL_END2_BCA), mDealWaitAnim(ASSET_LUIGI_D_DEAL_WAIT_BCA),
-      mThrowAnim(ASSET_LUIGI_D_THROW_BCA), mWinStartAnim(ASSET_LUIGI_D_WIN_START_BCA),
-      mWinAnim(ASSET_LUIGI_D_WIN_BCA), mWinEndAnim(ASSET_LUIGI_D_WIN_END_BCA),
-      mLoseAnim(ASSET_LUIGI_D_LOSE_BCA) {
-    mModelData = 0;
-    mTableData = 0;
-    mShuffleSoundPlayed = 0;
-    mDealSoundPlayed = 0;
+    : m_hand(0), m_shuffle_round(0), m_reserved(0), m_model_file(ASSET_LUIGI_D_BMD), m_table_file(0),
+      m_wait_anim(ASSET_LUIGI_D_WAIT_BCA), m_shuffle_start_anim(ASSET_LUIGI_D_SHUFFLE_START_BCA),
+      m_shuffle_anim(ASSET_LUIGI_D_SHUFFLE_BCA), m_deal_start_anim(ASSET_LUIGI_D_DEAL_START_BCA),
+      m_deal_anim(ASSET_LUIGI_D_DEAL_BCA), m_deal_end_anim(ASSET_LUIGI_D_DEAL_END_BCA),
+      m_deal_end2_anim(ASSET_LUIGI_D_DEAL_END2_BCA), m_deal_wait_anim(ASSET_LUIGI_D_DEAL_WAIT_BCA),
+      m_throw_anim(ASSET_LUIGI_D_THROW_BCA), m_win_start_anim(ASSET_LUIGI_D_WIN_START_BCA),
+      m_win_anim(ASSET_LUIGI_D_WIN_BCA), m_win_end_anim(ASSET_LUIGI_D_WIN_END_BCA),
+      m_lose_anim(ASSET_LUIGI_D_LOSE_BCA) {
+    m_model_data = 0;
+    m_table_data = 0;
+    m_shuffle_sound_played = 0;
+    m_deal_sound_played = 0;
 }
 
 Dealer::~Dealer() {
-    mModelFile.Release();
-    mTableFile.Release();
-    mWaitAnim.Release();
-    mShuffleStartAnim.Release();
-    mShuffleAnim.Release();
-    mDealStartAnim.Release();
-    mDealAnim.Release();
-    mDealEndAnim.Release();
-    mDealEnd2Anim.Release();
-    mDealWaitAnim.Release();
-    mThrowAnim.Release();
-    mWinStartAnim.Release();
-    mWinAnim.Release();
-    mWinEndAnim.Release();
-    mLoseAnim.Release();
+    m_model_file.Release();
+    m_table_file.Release();
+    m_wait_anim.Release();
+    m_shuffle_start_anim.Release();
+    m_shuffle_anim.Release();
+    m_deal_start_anim.Release();
+    m_deal_anim.Release();
+    m_deal_end_anim.Release();
+    m_deal_end2_anim.Release();
+    m_deal_wait_anim.Release();
+    m_throw_anim.Release();
+    m_win_start_anim.Release();
+    m_win_anim.Release();
+    m_win_end_anim.Release();
+    m_lose_anim.Release();
 }
 
 int Dealer::Load() {
     void *file;
-    BMD_Material *materials;
+    BMDMaterial *materials;
 
-    dExtShadowModel_c::CleanAll();
-    mModelData = dExtSimpleModel_c::LoadFile(mModelFile);
-    mTableData = dExtSimpleModel_c::LoadFile(mTableFile);
-    file = mModelData;
-    if (file == 0 || mModel.SetFile((BMD_File *)file, 1, -1) == 0) {
+    dExtShadowModel_c::clean_all();
+    m_model_data = dExtSimpleModel_c::load_file(m_model_file);
+    m_table_data = dExtSimpleModel_c::load_file(m_table_file);
+    file = m_model_data;
+    if (file == 0 || m_model.set_file((BMDFile *)file, 1, -1) == 0) {
         return 0;
     }
-    dExtFrameCtrl_c::LoadFile(mWaitAnim);
-    dExtFrameCtrl_c::LoadFile(mShuffleStartAnim);
-    dExtFrameCtrl_c::LoadFile(mShuffleAnim);
-    dExtFrameCtrl_c::LoadFile(mDealStartAnim);
-    dExtFrameCtrl_c::LoadFile(mDealAnim);
-    dExtFrameCtrl_c::LoadFile(mDealEndAnim);
-    dExtFrameCtrl_c::LoadFile(mDealEnd2Anim);
-    dExtFrameCtrl_c::LoadFile(mDealWaitAnim);
-    dExtFrameCtrl_c::LoadFile(mThrowAnim);
-    dExtFrameCtrl_c::LoadFile(mWinStartAnim);
-    dExtFrameCtrl_c::LoadFile(mWinAnim);
-    dExtFrameCtrl_c::LoadFile(mWinEndAnim);
-    dExtFrameCtrl_c::LoadFile(mLoseAnim);
-    mModel.SetAnim(*(BCA_File *)mWaitAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    ResetMatrices();
-    mPos.x = gZeroVector3.x;
-    mPos.y = gZeroVector3.y;
-    mPos.z = gZeroVector3.z;
-    mRot[0] = gZeroRotation.x;
-    mRot[1] = gZeroRotation.y;
-    mRot[2] = gZeroRotation.z;
-    mDealCounter = 0;
-    mModel.HideMaterial(HOST_DEALER_MAT_DURING_THROW, 0);
-    PlayIdle();
-    file = mTableData;
-    if (file == 0 || mTable.SetFile((BMD_File *)file, 1, -1) == 0) {
+    dExtFrameCtrl_c::load_file(m_wait_anim);
+    dExtFrameCtrl_c::load_file(m_shuffle_start_anim);
+    dExtFrameCtrl_c::load_file(m_shuffle_anim);
+    dExtFrameCtrl_c::load_file(m_deal_start_anim);
+    dExtFrameCtrl_c::load_file(m_deal_anim);
+    dExtFrameCtrl_c::load_file(m_deal_end_anim);
+    dExtFrameCtrl_c::load_file(m_deal_end2_anim);
+    dExtFrameCtrl_c::load_file(m_deal_wait_anim);
+    dExtFrameCtrl_c::load_file(m_throw_anim);
+    dExtFrameCtrl_c::load_file(m_win_start_anim);
+    dExtFrameCtrl_c::load_file(m_win_anim);
+    dExtFrameCtrl_c::load_file(m_win_end_anim);
+    dExtFrameCtrl_c::load_file(m_lose_anim);
+    m_model.set_anim(*(BCAFile *)m_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    reset_matrices();
+    m_pos.x = g_zero_vector3.x;
+    m_pos.y = g_zero_vector3.y;
+    m_pos.z = g_zero_vector3.z;
+    m_rot[0] = gZeroRotation.x;
+    m_rot[1] = gZeroRotation.y;
+    m_rot[2] = gZeroRotation.z;
+    m_deal_counter = 0;
+    m_model.hide_material(HOST_DEALER_MAT_DURING_THROW, 0);
+    play_idle();
+    file = m_table_data;
+    if (file == 0 || m_table.set_file((BMDFile *)file, 1, -1) == 0) {
         return 0;
     }
-    materials = mTable.data.materials;
+    materials = m_table.data.materials;
     materials[0].flags &= ~HOST_MAT_LIGHT0;
     materials[5].flags &= ~HOST_MAT_LIGHT0;
     materials[4].flags |= HOST_MAT_LIGHT1;
-    mWalker.Load();
-    mLampTimer = 0;
-    mLampPattern = 1;
-    mLightAngle = 0;
+    m_walker.Load();
+    m_lamp_timer = 0;
+    m_lamp_pattern = 1;
+    m_light_angle = 0;
     return 1;
 }
 
 void Dealer::Update() {
-    if (mState)
-        (this->*mState)();
-    mModel.Advance();
-    if (ApproachLinear2(mLampTimer, 0, 1) != 0) {
-        mLampPattern++;
-        if (mLampPattern > HOST_NUM_LAMP_PATTERNS)
-            mLampPattern = 1;
-        mLampTimer = sDealerLampTimes[mLampPattern];
+    if (m_state)
+        (this->*m_state)();
+    m_model.Advance();
+    if (approach_linear2(m_lamp_timer, 0, 1) != 0) {
+        m_lamp_pattern++;
+        if (m_lamp_pattern > HOST_NUM_LAMP_PATTERNS)
+            m_lamp_pattern = 1;
+        m_lamp_timer = s_dealer_lamp_times[m_lamp_pattern];
     }
-    mLightAngle += DEG(5.625);
-    mWalker.Update();
+    m_light_angle += DEG(5.625);
+    m_walker.Update();
 }
 
 void Dealer::Draw() {
-    Vector3 keyLight, spinLight;
+    Vector3 key_light, spin_light;
     short angle;
     unsigned char lamp[3];
     int i;
 
-    keyLight.x = 0;
-    keyLight.y = 0;
-    keyLight.z = -FX32_CONST(0.998);
-    spinLight.x = 0;
-    spinLight.y = 0;
-    spinLight.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&keyLight, -DEG(22.5));
-    Vec3_RotateY(&keyLight, DEG(22.5));
+    key_light.x = 0;
+    key_light.y = 0;
+    key_light.z = -FX32_CONST(0.998);
+    spin_light.x = 0;
+    spin_light.y = 0;
+    spin_light.z = -FX32_CONST(0.998);
+    vec3_rotate_x(&key_light, -DEG(22.5));
+    vec3_rotate_y(&key_light, DEG(22.5));
 
-    angle = mLightAngle;
-    Vec3_RotateY(&spinLight, angle);
+    angle = m_light_angle;
+    vec3_rotate_y(&spin_light, angle);
 
-    G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
-    G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
+    G3_LightVector(GX_LIGHTID_0, key_light.x, key_light.y, key_light.z);
+    G3_LightVector(GX_LIGHTID_1, spin_light.x, spin_light.y, spin_light.z);
 
-    mModel.SetDiffuseColor(GX_RGB(31, 31, 31));
-    mModel.SetAmbientColor(GX_RGB(16, 16, 16));
+    m_model.set_diffuse_color(GX_RGB(31, 31, 31));
+    m_model.set_ambient_color(GX_RGB(16, 16, 16));
 
     {
-        short pattern = mLampPattern;
+        short pattern = m_lamp_pattern;
 
         unsigned char *p = lamp;
         for (i = 0; i < HOST_NUM_LAMPS; i++) {
@@ -984,498 +984,498 @@ void Dealer::Draw() {
         }
     }
 
-    mTable.SetMaterialEmissionColor(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
-    mTable.SetMaterialEmissionColor(4, GX_RGB(24, 24, 24));
-    mTable.SetMaterialEmissionColor(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
+    m_table.set_material_emission_color(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
+    m_table.set_material_emission_color(4, GX_RGB(24, 24, 24));
+    m_table.set_material_emission_color(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
-    mModel.Render(0);
-    mWalker.Draw();
-    mTable.Render(0);
+    m_model.Render(0);
+    m_walker.Draw();
+    m_table.Render(0);
 
-    dExtShadowModel_c::RenderAll();
+    dExtShadowModel_c::render_all();
 }
 
-void Dealer::PlayIdle() {
-    if (mHand == DEALER_HAND_LOSE_FIRST) {
-        mModel.SetAnim(*(BCA_File *)mDealWaitAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-        if (mDealSoundPlayed == 0) {
-            Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
-            mDealSoundPlayed = 1;
+void Dealer::play_idle() {
+    if (m_hand == DEALER_HAND_LOSE_FIRST) {
+        m_model.set_anim(*(BCAFile *)m_deal_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+        if (m_deal_sound_played == 0) {
+            Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+            m_deal_sound_played = 1;
         }
     } else {
-        mModel.SetAnim(*(BCA_File *)mWaitAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+        m_model.set_anim(*(BCAFile *)m_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
     }
-    mState = &Dealer::StateIdle;
+    m_state = &Dealer::StateIdle;
 }
 
 void Dealer::StateIdle() {}
 
-int Dealer::IsIdle() {
-    return mState == &Dealer::StateIdle;
+int Dealer::is_idle() {
+    return m_state == &Dealer::StateIdle;
 }
 
-int Dealer::IsIdleAtRest() {
-    return mState == &Dealer::StateIdle && mModel.file == mWaitAnim.filePtr;
+int Dealer::is_idle_at_rest() {
+    return m_state == &Dealer::StateIdle && m_model.file == m_wait_anim.file_ptr;
 }
 
-void Dealer::StartShuffle(int, short count, s16 *counter) {
-    if (mShuffleRound == 0) {
-        mShuffleLeft = HOST_SHUFFLE_FIRST_LEFT;
-        mDealDoneAt = HOST_SHUFFLE_FIRST_DEAL_AT;
+void Dealer::start_shuffle(int, short count, s16 *counter) {
+    if (m_shuffle_round == 0) {
+        m_shuffle_left = HOST_SHUFFLE_FIRST_LEFT;
+        m_deal_done_at = HOST_SHUFFLE_FIRST_DEAL_AT;
     } else {
-        mShuffleLeft = 1;
-        mDealDoneAt = 1;
+        m_shuffle_left = 1;
+        m_deal_done_at = 1;
     }
-    if (ApproachLinear2(mShuffleRound, HOST_SHUFFLE_ROUNDS, 1) != 0) {
-        mShuffleRound = 0;
+    if (approach_linear2(m_shuffle_round, HOST_SHUFFLE_ROUNDS, 1) != 0) {
+        m_shuffle_round = 0;
     }
-    mDealSoundPlayed = 0;
-    mDealLeft = count;
-    mDealCounter = counter;
-    mModel.SetAnim(*(BCA_File *)mShuffleStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mState = &Dealer::StateShuffle;
+    m_deal_sound_played = 0;
+    m_deal_left = count;
+    m_deal_counter = counter;
+    m_model.set_anim(*(BCAFile *)m_shuffle_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_state = &Dealer::state_shuffle;
 }
 
-void Dealer::StateShuffle() {
-    if (mShuffleSoundPlayed == 0) {
-        Sound::PlayBank2_2D(NCS_SE_MGM_L_START);
-        mShuffleSoundPlayed = 1;
+void Dealer::state_shuffle() {
+    if (m_shuffle_sound_played == 0) {
+        Sound::play_bank2_2_d(NCS_SE_MGM_L_START);
+        m_shuffle_sound_played = 1;
     }
 
-    if (mModel.file == mShuffleStartAnim.filePtr) {
-        if (mModel.Finished())
-            mModel.SetAnim(*(BCA_File *)mShuffleAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    if (m_model.file == m_shuffle_start_anim.file_ptr) {
+        if (m_model.Finished())
+            m_model.set_anim(*(BCAFile *)m_shuffle_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
 
-    if (mModel.WillHitFrame(0)) {
-        if (mShuffleLeft-- <= 0) {
-            StartDeal(mDealLeft, mDealCounter);
+    if (m_model.will_hit_frame(0)) {
+        if (m_shuffle_left-- <= 0) {
+            start_deal(m_deal_left, m_deal_counter);
             return;
         }
     }
 
-    if (!mModel.WillHitFrame(HOST_SHUFFLE_SOUND_FRAME))
+    if (!m_model.will_hit_frame(HOST_SHUFFLE_SOUND_FRAME))
         return;
 
-    Sound::PlayBank2_2D(NCS_SE_MGM_C_SHUFFLE);
-    if (mShuffleLeft == mDealDoneAt) {
-        dScMgBase_c *scene = gMgScene;
+    Sound::play_bank2_2_d(NCS_SE_MGM_C_SHUFFLE);
+    if (m_shuffle_left == m_deal_done_at) {
+        dScMgBase_c *scene = g_mg_scene;
         if (scene)
-            scene->OnDealDone();
+            scene->on_deal_done();
     }
 }
 
-void Dealer::StartDeal(short count, s16 *counter) {
-    mDealLeft = count;
-    mDealCounter = counter;
-    if (IsIdle() && mModel.file != mDealWaitAnim.filePtr) {
-        mModel.SetAnim(*(BCA_File *)mShuffleStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+void Dealer::start_deal(short count, s16 *counter) {
+    m_deal_left = count;
+    m_deal_counter = counter;
+    if (is_idle() && m_model.file != m_deal_wait_anim.file_ptr) {
+        m_model.set_anim(*(BCAFile *)m_shuffle_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     } else {
-        mModel.SetAnim(*(BCA_File *)mDealStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+        m_model.set_anim(*(BCAFile *)m_deal_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     }
-    mState = &Dealer::StateDeal;
+    m_state = &Dealer::state_deal;
 }
 
-void Dealer::StateDeal() {
-    BCA_File *anim = mModel.file;
+void Dealer::state_deal() {
+    BCAFile *anim = m_model.file;
 
-    if (anim == mDealStartAnim.filePtr) {
-        if (mModel.Finished()) {
-            mModel.SetAnim(*(BCA_File *)mDealAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    if (anim == m_deal_start_anim.file_ptr) {
+        if (m_model.Finished()) {
+            m_model.set_anim(*(BCAFile *)m_deal_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         }
     }
 
-    anim = mModel.file;
-    if (anim == mDealEndAnim.filePtr || anim == mDealEnd2Anim.filePtr) {
-        if (mModel.Finished()) {
-            mDealCounter = 0;
-            PlayIdle();
+    anim = m_model.file;
+    if (anim == m_deal_end_anim.file_ptr || anim == m_deal_end2_anim.file_ptr) {
+        if (m_model.Finished()) {
+            m_deal_counter = 0;
+            play_idle();
         }
         return;
     }
 
-    if (anim == mDealAnim.filePtr) {
-        if (mModel.WillHitFrame(0)) {
-            if (mDealLeft-- <= 0) {
-                short state = mHand;
+    if (anim == m_deal_anim.file_ptr) {
+        if (m_model.will_hit_frame(0)) {
+            if (m_deal_left-- <= 0) {
+                short state = m_hand;
                 if (state == 0) {
-                    mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-                    if (mDealSoundPlayed != 0)
+                    m_model.set_anim(*(BCAFile *)m_deal_end_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+                    if (m_deal_sound_played != 0)
                         return;
-                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
-                    mDealSoundPlayed = 1;
+                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    m_deal_sound_played = 1;
                     return;
                 } else if (state == DEALER_HAND_DEAL_END2) {
-                    mModel.SetAnim(*(BCA_File *)mDealEnd2Anim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-                    if (mDealSoundPlayed != 0)
+                    m_model.set_anim(*(BCAFile *)m_deal_end2_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+                    if (m_deal_sound_played != 0)
                         return;
-                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
-                    mDealSoundPlayed = 1;
+                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    m_deal_sound_played = 1;
                     return;
                 } else {
-                    PlayIdle();
+                    play_idle();
                     return;
                 }
             }
         }
 
-        if (mDealCounter == 0)
+        if (m_deal_counter == 0)
             return;
-        if (!mModel.WillHitFrame(HOST_DEAL_SOUND_FRAME))
+        if (!m_model.will_hit_frame(HOST_DEAL_SOUND_FRAME))
             return;
-        Sound::PlayBank2_2D(NCS_SE_MGM_C_KUBARU);
-        *mDealCounter += 1;
+        Sound::play_bank2_2_d(NCS_SE_MGM_C_KUBARU);
+        *m_deal_counter += 1;
         return;
     }
 
-    if (anim == mShuffleStartAnim.filePtr) {
-        if (mModel.Finished()) {
-            mModel.SetAnim(*(BCA_File *)mDealStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    if (anim == m_shuffle_start_anim.file_ptr) {
+        if (m_model.Finished()) {
+            m_model.set_anim(*(BCAFile *)m_deal_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
         }
     }
 }
 
-void Dealer::StartReveal(int count, s16 *counter) {
-    mDealLeft = count;
-    mDealCounter = counter;
-    mModel.SetAnim(*(BCA_File *)mDealAnim.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mState = &Dealer::StateReveal;
+void Dealer::start_reveal(int count, s16 *counter) {
+    m_deal_left = count;
+    m_deal_counter = counter;
+    m_model.set_anim(*(BCAFile *)m_deal_anim.file_ptr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_state = &Dealer::state_reveal;
 }
 
-void Dealer::StateReveal() {
-    if (mModel.file == mDealAnim.filePtr) {
-        if (mModel.WillHitFrame(0)) {
-            if (mDealLeft-- <= 0) {
+void Dealer::state_reveal() {
+    if (m_model.file == m_deal_anim.file_ptr) {
+        if (m_model.will_hit_frame(0)) {
+            if (m_deal_left-- <= 0) {
                 int hand;
-                mDealCounter = 0;
-                hand = mHand;
+                m_deal_counter = 0;
+                hand = m_hand;
                 if (hand == 0) {
-                    mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-                    if (mDealSoundPlayed != 0)
+                    m_model.set_anim(*(BCAFile *)m_deal_end_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+                    if (m_deal_sound_played != 0)
                         return;
-                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
-                    mDealSoundPlayed = 1;
+                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    m_deal_sound_played = 1;
                     return;
                 } else if (hand == DEALER_HAND_DEAL_END2) {
-                    mModel.SetAnim(*(BCA_File *)mDealEnd2Anim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-                    if (mDealSoundPlayed != 0)
+                    m_model.set_anim(*(BCAFile *)m_deal_end2_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+                    if (m_deal_sound_played != 0)
                         return;
-                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
-                    mDealSoundPlayed = 1;
+                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    m_deal_sound_played = 1;
                     return;
                 } else {
-                    PlayIdle();
+                    play_idle();
                     return;
                 }
             }
         }
 
-        if (mDealCounter != 0 && mModel.WillHitFrame(HOST_DEAL_SOUND_FRAME)) {
-            Sound::PlayBank2_2D(NCS_SE_MGM_C_KUBARU);
-            *mDealCounter += 1;
+        if (m_deal_counter != 0 && m_model.will_hit_frame(HOST_DEAL_SOUND_FRAME)) {
+            Sound::play_bank2_2_d(NCS_SE_MGM_C_KUBARU);
+            *m_deal_counter += 1;
         }
         return;
     }
 
-    if (mModel.file == (BCA_File *)mDealEndAnim.filePtr || mModel.file == mDealEnd2Anim.filePtr) {
-        if (mModel.Finished())
-            PlayIdle();
+    if (m_model.file == (BCAFile *)m_deal_end_anim.file_ptr || m_model.file == m_deal_end2_anim.file_ptr) {
+        if (m_model.Finished())
+            play_idle();
     }
 }
 
-int Dealer::IsBusy() {
-    return mState == &Dealer::StateDeal || mState == &Dealer::StateReveal;
+int Dealer::is_busy() {
+    return m_state == &Dealer::state_deal || m_state == &Dealer::state_reveal;
 }
 
-int Dealer::IsAnimDone() {
-    return mModel.Finished();
+int Dealer::is_anim_done() {
+    return m_model.Finished();
 }
 
-void Dealer::StartSwap() {
-    mModel.SetAnim(*(BCA_File *)mThrowAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mModel.HideMaterial(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
-    mModel.ShowMaterial(HOST_DEALER_MAT_DURING_THROW, 0);
-    mState = &Dealer::StateSwap;
+void Dealer::start_swap() {
+    m_model.set_anim(*(BCAFile *)m_throw_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_model.hide_material(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
+    m_model.show_material(HOST_DEALER_MAT_DURING_THROW, 0);
+    m_state = &Dealer::state_swap;
 }
 
-void Dealer::StateSwap() {
-    if (mShuffleSoundPlayed == 0) {
-        Sound::PlayBank2_2D(NCS_SE_MGM_L_START);
-        mShuffleSoundPlayed = 1;
+void Dealer::state_swap() {
+    if (m_shuffle_sound_played == 0) {
+        Sound::play_bank2_2_d(NCS_SE_MGM_L_START);
+        m_shuffle_sound_played = 1;
     }
-    if (mModel.file == (BCA_File *)mThrowAnim.filePtr && mModel.Finished()) {
-        mModel.HideMaterial(HOST_DEALER_MAT_DURING_THROW, 0);
-        mModel.ShowMaterial(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
+    if (m_model.file == (BCAFile *)m_throw_anim.file_ptr && m_model.Finished()) {
+        m_model.hide_material(HOST_DEALER_MAT_DURING_THROW, 0);
+        m_model.show_material(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
         return;
     }
-    if (mModel.WillHitFrame(HOST_THROW_SOUND_FRAME))
-        Sound::PlayBank2_2D(NCS_SE_MGM_RL_THROW);
+    if (m_model.will_hit_frame(HOST_THROW_SOUND_FRAME))
+        Sound::play_bank2_2_d(NCS_SE_MGM_RL_THROW);
 }
 
-void Dealer::PlayLose() {
-    if (mHand == DEALER_HAND_LOSE_FIRST) {
-        mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+void Dealer::play_lose() {
+    if (m_hand == DEALER_HAND_LOSE_FIRST) {
+        m_model.set_anim(*(BCAFile *)m_deal_end_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     } else {
-        Sound::PlayBank2_2D(NCS_SE_MGM_L_LOSE);
-        mModel.SetAnim(*(BCA_File *)mLoseAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+        Sound::play_bank2_2_d(NCS_SE_MGM_L_LOSE);
+        m_model.set_anim(*(BCAFile *)m_lose_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     }
-    mState = &Dealer::StateLose;
+    m_state = &Dealer::state_lose;
 }
 
-void Dealer::StateLose() {
-    if (!mModel.Finished())
+void Dealer::state_lose() {
+    if (!m_model.Finished())
         return;
-    if (mModel.file == mLoseAnim.filePtr) {
-        PlayIdle();
-        return;
-    }
-    Sound::PlayBank2_2D(NCS_SE_MGM_L_LOSE);
-    mHand = 0;
-    mModel.SetAnim(*(BCA_File *)mLoseAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-}
-
-void Dealer::PlayWin() {
-    Sound::PlayBank2_2D(NCS_SE_MGM_L_CLAP);
-    mModel.SetAnim(*(BCA_File *)mWinStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mShuffleLeft = HOST_WIN_CLAPS;
-    mState = &Dealer::StateWin;
-}
-
-void Dealer::StateWin() {
-    if (mModel.file == (BCA_File *)mWinStartAnim.filePtr && mModel.Finished()) {
-        mModel.SetAnim(*(BCA_File *)mWinAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    if (m_model.file == m_lose_anim.file_ptr) {
+        play_idle();
         return;
     }
-    if (mModel.file == (BCA_File *)mWinAnim.filePtr && mModel.WillHitFrame(0)) {
-        mShuffleLeft -= 1;
-        if (mShuffleLeft == 0) {
-            mModel.SetAnim(*(BCA_File *)mWinEndAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    Sound::play_bank2_2_d(NCS_SE_MGM_L_LOSE);
+    m_hand = 0;
+    m_model.set_anim(*(BCAFile *)m_lose_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+}
+
+void Dealer::play_win() {
+    Sound::play_bank2_2_d(NCS_SE_MGM_L_CLAP);
+    m_model.set_anim(*(BCAFile *)m_win_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    m_shuffle_left = HOST_WIN_CLAPS;
+    m_state = &Dealer::state_win;
+}
+
+void Dealer::state_win() {
+    if (m_model.file == (BCAFile *)m_win_start_anim.file_ptr && m_model.Finished()) {
+        m_model.set_anim(*(BCAFile *)m_win_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+        return;
+    }
+    if (m_model.file == (BCAFile *)m_win_anim.file_ptr && m_model.will_hit_frame(0)) {
+        m_shuffle_left -= 1;
+        if (m_shuffle_left == 0) {
+            m_model.set_anim(*(BCAFile *)m_win_end_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             return;
         }
     }
-    if (mModel.file == (BCA_File *)mWinEndAnim.filePtr && mModel.Finished()) {
-        PlayIdle();
+    if (m_model.file == (BCAFile *)m_win_end_anim.file_ptr && m_model.Finished()) {
+        play_idle();
     }
 }
 
-void Dealer::ResetMatrices() {
-    Matrix4x3 identity = sDealerIdentityMtx;
-    mModel.mat4x3 = sDealerIdentityMtx;
-    mTable.mat4x3 = identity;
+void Dealer::reset_matrices() {
+    Matrix4x3 identity = s_dealer_identity_mtx;
+    m_model.mat4x3 = s_dealer_identity_mtx;
+    m_table.mat4x3 = identity;
 }
 
-void Camera_InitDealerView(MgCamera *camera) {
-    camera->mLookAt.x = FX32_CONST(0.125);
-    camera->mLookAt.y = FX32_CONST(9.375);
-    camera->mLookAt.z = -FX32_CONST(34.9375);
-    camera->mPos.x = -FX32_CONST(0.0625);
-    camera->mPos.y = FX32_CONST(16.3125);
-    camera->mPos.z = FX32_CONST(30.875);
-    camera->mFovAngle = DEG(16.436);
-    Camera_UpdateMatrices(camera);
+void camera_init_dealer_view(MgCamera *camera) {
+    camera->m_look_at.x = FX32_CONST(0.125);
+    camera->m_look_at.y = FX32_CONST(9.375);
+    camera->m_look_at.z = -FX32_CONST(34.9375);
+    camera->m_pos.x = -FX32_CONST(0.0625);
+    camera->m_pos.y = FX32_CONST(16.3125);
+    camera->m_pos.z = FX32_CONST(30.875);
+    camera->m_fov_angle = DEG(16.436);
+    camera_update_matrices(camera);
 }
 
 MascotWalker::MascotWalker()
-    : mModelFile(ASSET_KINO_D_BMD), mPauseAnimFile(ASSET_KINO_WAIT_BCA),
-      mWalkAnimFile(ASSET_KINO_WALK_BCA) {
-    mPathIndex = 0;
-    mHeadAngle = 0;
-    mPaused = 0;
+    : m_model_file(ASSET_KINO_D_BMD), m_pause_anim_file(ASSET_KINO_WAIT_BCA),
+      m_walk_anim_file(ASSET_KINO_WALK_BCA) {
+    m_path_index = 0;
+    m_head_angle = 0;
+    m_paused = 0;
 }
 
 MascotWalker::~MascotWalker() {
-    mModelFile.Release();
-    mWalkAnimFile.Release();
-    mPauseAnimFile.Release();
+    m_model_file.Release();
+    m_walk_anim_file.Release();
+    m_pause_anim_file.Release();
 }
 
 void MascotWalker::Load() {
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(mModelFile);
-        mModel.SetFile(bmd, 1, -1);
+        BMDFile *bmd = dExtSimpleModel_c::load_file(m_model_file);
+        m_model.set_file(bmd, 1, -1);
     }
-    dExtFrameCtrl_c::LoadFile(mWalkAnimFile);
-    dExtFrameCtrl_c::LoadFile(mPauseAnimFile);
-    mModel.SetAnim(*(BCA_File *)mPauseAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mModel.SetPolygonID(1);
-    mShadow.InitCylinder();
-    mScale.x = FX32_ONE;
-    mScale.y = FX32_ONE;
-    mScale.z = FX32_ONE;
-    mPos.x = gZeroVector3.x;
-    mPos.y = gZeroVector3.y;
-    mPos.z = gZeroVector3.z;
-    mAngleX = gZeroRotation.x;
-    mAngleY = gZeroRotation.y;
-    mAngleZ = gZeroRotation.z;
-    StartNextPath();
+    dExtFrameCtrl_c::load_file(m_walk_anim_file);
+    dExtFrameCtrl_c::load_file(m_pause_anim_file);
+    m_model.set_anim(*(BCAFile *)m_pause_anim_file.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_model.set_polygon_id(1);
+    m_shadow.init_cylinder();
+    m_scale.x = FX32_ONE;
+    m_scale.y = FX32_ONE;
+    m_scale.z = FX32_ONE;
+    m_pos.x = g_zero_vector3.x;
+    m_pos.y = g_zero_vector3.y;
+    m_pos.z = g_zero_vector3.z;
+    m_angle_x = gZeroRotation.x;
+    m_angle_y = gZeroRotation.y;
+    m_angle_z = gZeroRotation.z;
+    start_next_path();
 }
 
 void MascotWalker::Update() {
-    (this->*mState)();
+    (this->*m_state)();
 
-    mModel.Advance();
+    m_model.Advance();
 
-    if (mPaused != 0) {
+    if (m_paused != 0) {
         Vector3 target;
-        target.x = sMascotWalkerOffset.x;
-        target.y = sMascotWalkerOffset.y;
-        target.z = sMascotWalkerOffset.z;
+        target.x = s_mascot_walker_offset.x;
+        target.y = s_mascot_walker_offset.y;
+        target.z = s_mascot_walker_offset.z;
         short turn;
         int angle;
-        angle = Vec3_HorzAngle(&mPos, &target);
-        turn = (angle - mAngleY);
+        angle = vec3_horz_angle(&m_pos, &target);
+        turn = (angle - m_angle_y);
         if (turn < -DEG(67.5))
             turn = -DEG(67.5);
         else if (turn > DEG(67.5))
             turn = DEG(67.5);
-        UpdateAngle(mHeadAngle, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_head_angle, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
 
-        if (mState == &MascotWalker::StateWalk)
+        if (m_state == &MascotWalker::state_walk)
             return;
         turn = (angle - turn);
-        UpdateAngle(mAngleY, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_angle_y, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     } else {
-        UpdateAngle(mHeadAngle, 0, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        update_angle(m_head_angle, 0, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     }
 }
 
 void MascotWalker::Draw() {
-    UpdateMatrix();
-    mShadow.InitModel(&mModel.mat4x3, FX32_CONST(60), FX32_CONST(20), FX32_CONST(60), 0xc );
-    mModel.dExtSimpleModel_c::Render(0);
+    update_matrix();
+    m_shadow.init_model(&m_model.mat4x3, FX32_CONST(60), FX32_CONST(20), FX32_CONST(60), 0xc );
+    m_model.dExtSimpleModel_c::Render(0);
 }
 
-void MascotWalker::UpdateMatrix() {
-    mModel.UpdateVerts();
-    gScratchMtx = mModel.data.transforms[HOST_HEAD_BONE];
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mHeadAngle);
-    mModel.data.transforms[HOST_HEAD_BONE] = gScratchMtx;
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
-    mModel.mat4x3 = gScratchMtx;
+void MascotWalker::update_matrix() {
+    m_model.update_verts();
+    g_scratch_mtx = m_model.data.transforms[HOST_HEAD_BONE];
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_head_angle);
+    m_model.data.transforms[HOST_HEAD_BONE] = g_scratch_mtx;
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle_y);
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-void MascotWalker::StartNextPath() {
-    Vector3 toNext;
+void MascotWalker::start_next_path() {
+    Vector3 to_next;
     Vector3 target;
-    mModel.SetAnim(*(BCA_File *)mWalkAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    if (mPathIndex < HOST_PATH_LAST) {
-        mPathIndex += 1;
+    m_model.set_anim(*(BCAFile *)m_walk_anim_file.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    if (m_path_index < HOST_PATH_LAST) {
+        m_path_index += 1;
     } else {
-        mPathIndex = 0;
+        m_path_index = 0;
     }
-    mPath = &sMascotWalkerPaths[mPathIndex];
-    mPathPoint = 0;
+    m_path = &s_mascot_walker_paths[m_path_index];
+    m_path_point = 0;
     {
-        Vector3 *point = &mPath->points[mPathPoint];
-        mPos.x = point->x;
-        mPos.y = point->y;
-        mPos.z = point->z;
+        Vector3 *point = &m_path->points[m_path_point];
+        m_pos.x = point->x;
+        m_pos.y = point->y;
+        m_pos.z = point->z;
     }
-    mPathPoint += 1;
-    Vec3_Sub(&toNext, &mPos, &mPath->points[mPathPoint]);
-    mDir.x = toNext.x;
-    mDir.y = toNext.y;
-    mDir.z = toNext.z;
-    if (NormalizeVec3IfNonZero(&mDir) == 0) {
-        mDir.x = FX32_CONST(0.707);
-        mDir.y = FX32_CONST(0.707);
-        mDir.z = 0;
+    m_path_point += 1;
+    vec3_sub(&to_next, &m_pos, &m_path->points[m_path_point]);
+    m_dir.x = to_next.x;
+    m_dir.y = to_next.y;
+    m_dir.z = to_next.z;
+    if (normalize_vec3_if_non_zero(&m_dir) == 0) {
+        m_dir.x = FX32_CONST(0.707);
+        m_dir.y = FX32_CONST(0.707);
+        m_dir.z = 0;
     }
     {
-        Vector3 *point = &mPath->points[mPathPoint];
+        Vector3 *point = &m_path->points[m_path_point];
         target.x = point->x;
         target.y = point->y;
         target.z = point->z;
     }
-    mTargetAngle = Vec3_HorzAngle(&mPos, &target);
-    mState = &MascotWalker::StateWalk;
+    m_target_angle = vec3_horz_angle(&m_pos, &target);
+    m_state = &MascotWalker::state_walk;
 }
 
-void MascotWalker::StateWalk() {
+void MascotWalker::state_walk() {
     int dx, dz;
-    int stepX, stepZ;
-    int doneX, doneZ;
+    int step_x, step_z;
+    int done_x, done_z;
 
-    UpdateAngle(mAngleY, mTargetAngle, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP_SLOW);
+    update_angle(m_angle_y, m_target_angle, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP_SLOW);
 
-    dx = mDir.x;
+    dx = m_dir.x;
     if (dx < 0)
         dx = -dx;
-    stepX = FX_MUL(dx, HOST_WALK_SPEED);
+    step_x = FX_MUL(dx, HOST_WALK_SPEED);
 
-    dz = mDir.z;
+    dz = m_dir.z;
     if (dz < 0)
         dz = -dz;
 
-    doneX = ApproachLinear(mPos.x, mPath->points[mPathPoint].x, stepX);
+    done_x = approach_linear(m_pos.x, m_path->points[m_path_point].x, step_x);
 
-    stepZ = FX_MUL(dz, HOST_WALK_SPEED);
+    step_z = FX_MUL(dz, HOST_WALK_SPEED);
 
-    doneZ = ApproachLinear(mPos.z, mPath->points[mPathPoint].z, stepZ);
+    done_z = approach_linear(m_pos.z, m_path->points[m_path_point].z, step_z);
 
-    if (doneX != 0 && doneZ != 0) {
-        if (mPathPoint < mPath->count - 1) {
+    if (done_x != 0 && done_z != 0) {
+        if (m_path_point < m_path->count - 1) {
             Vector3 dir;
             Vector3 next;
 
-            mPathPoint++;
+            m_path_point++;
 
-            Vec3_Sub(&dir, &mPos, &mPath->points[mPathPoint]);
+            vec3_sub(&dir, &m_pos, &m_path->points[m_path_point]);
 
-            mDir.x = dir.x;
-            mDir.y = dir.y;
-            mDir.z = dir.z;
+            m_dir.x = dir.x;
+            m_dir.y = dir.y;
+            m_dir.z = dir.z;
 
-            if (NormalizeVec3IfNonZero(&mDir) == 0) {
-                mDir.x = FX32_CONST(0.707);
-                mDir.y = FX32_CONST(0.707);
-                mDir.z = 0;
+            if (normalize_vec3_if_non_zero(&m_dir) == 0) {
+                m_dir.x = FX32_CONST(0.707);
+                m_dir.y = FX32_CONST(0.707);
+                m_dir.z = 0;
             }
 
             {
-                Vector3 *point = &mPath->points[mPathPoint];
+                Vector3 *point = &m_path->points[m_path_point];
                 next.x = point->x;
                 next.y = point->y;
                 next.z = point->z;
             }
 
-            mTargetAngle = Vec3_HorzAngle(&mPos, &next);
+            m_target_angle = vec3_horz_angle(&m_pos, &next);
             return;
         }
 
-        StartNextPath();
+        start_next_path();
         return;
     }
 
-    if (ApproachLinear2(mStateTimer, 0, 1) == 0)
+    if (approach_linear2(m_state_timer, 0, 1) == 0)
         return;
 
-    if (mModel.WillHitFrame(0) == 0)
+    if (m_model.will_hit_frame(0) == 0)
         return;
 
-    StartPause();
+    start_pause();
 }
 
-void MascotWalker::StartPause() {
-    mModel.SetAnim(*(BCA_File *)mPauseAnimFile.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mStateTimer = HOST_PAUSE_FRAMES;
-    mPaused = 1;
-    mState = &MascotWalker::StatePause;
+void MascotWalker::start_pause() {
+    m_model.set_anim(*(BCAFile *)m_pause_anim_file.file_ptr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_state_timer = HOST_PAUSE_FRAMES;
+    m_paused = 1;
+    m_state = &MascotWalker::state_pause;
 }
 
-void MascotWalker::StatePause() {
-    if (ApproachLinear2(mStateTimer, 0, 1) == 0)
+void MascotWalker::state_pause() {
+    if (approach_linear2(m_state_timer, 0, 1) == 0)
         return;
-    mModel.SetAnim(*(BCA_File *)mWalkAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mStateTimer = RAND_FX_SCALE(HOST_WALK_FRAMES_MIN) + HOST_WALK_FRAMES_MIN;
-    mPaused = 0;
-    mState = &MascotWalker::StateWalk;
+    m_model.set_anim(*(BCAFile *)m_walk_anim_file.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
+    m_state_timer = RAND_FX_SCALE(HOST_WALK_FRAMES_MIN) + HOST_WALK_FRAMES_MIN;
+    m_paused = 0;
+    m_state = &MascotWalker::state_walk;
 }
 
-void Camera_UpdateMatrices(MgCamera *camera) {
+void camera_update_matrices(MgCamera *camera) {
     VecFx32 up;
     Vector3 forward;
     Vector3 right;
@@ -1486,11 +1486,11 @@ void Camera_UpdateMatrices(MgCamera *camera) {
     up.y = FX32_ONE;
     up.z = 0;
 
-    VEC_Subtract(&camera->mLookAt, &camera->mPos, &forward);
-    if (NormalizeVec3IfNonZero(&forward)) {
-        Vec3_CrossInto(&scratch0, &right, &forward, &up);
-        if (NormalizeVec3IfNonZero(&right)) {
-            Vec3_CrossInto(&scratch1, &up, &right, &forward);
+    VEC_Subtract(&camera->m_look_at, &camera->m_pos, &forward);
+    if (normalize_vec3_if_non_zero(&forward)) {
+        vec3_cross_into(&scratch0, &right, &forward, &up);
+        if (normalize_vec3_if_non_zero(&right)) {
+            vec3_cross_into(&scratch1, &up, &right, &forward);
         } else {
             up.x = 0;
             up.y = 0;
@@ -1498,42 +1498,42 @@ void Camera_UpdateMatrices(MgCamera *camera) {
         }
     }
 
-    G3i_PerspectiveW_(FX_SinIdx(camera->mFovAngle >> 4), FX_CosIdx(camera->mFovAngle >> 4), HOST_ASPECT,
-                      FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, (Matrix4x3 *)camera->mProjMtx);
+    G3i_PerspectiveW_(FX_SinIdx(camera->m_fov_angle >> 4), FX_CosIdx(camera->m_fov_angle >> 4), HOST_ASPECT,
+                      FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, (Matrix4x3 *)camera->m_proj_mtx);
 
-    G3i_LookAt_(&camera->mPos, &up, &camera->mLookAt, true, &camera->mViewMtx);
+    G3i_LookAt_(&camera->m_pos, &up, &camera->m_look_at, true, &camera->m_view_mtx);
 
-    CopyToViewMat((Matrix4x3 *)&camera->mViewMtx);
+    copy_to_view_mat((Matrix4x3 *)&camera->m_view_mtx);
 
-    gClipper.SetProjection(HOST_ASPECT, camera->mFovAngle, FX32_ONE, FX32_CONST(5000));
+    g_clipper.set_projection(HOST_ASPECT, camera->m_fov_angle, FX32_ONE, FX32_CONST(5000));
 }
 
-void Camera_ProjectToScreen(MgCamera *camera, void *pos, int *screenX, int *screenY) {
+void camera_project_to_screen(MgCamera *camera, void *pos, int *screen_x, int *screen_y) {
     VecFx32 view;
-    MTX_MultVec43((const VecFx32 *)pos, &camera->mViewMtx, &view);
-    int fovIdx = camera->mFovAngle >> 4;
-    int tanFov = FX_Div(FX_SinIdx(fovIdx), FX_CosIdx(fovIdx));
+    MTX_MultVec43((const VecFx32 *)pos, &camera->m_view_mtx, &view);
+    int fov_idx = camera->m_fov_angle >> 4;
+    int tanFov = FX_Div(FX_SinIdx(fov_idx), FX_CosIdx(fov_idx));
     int height = FX_MUL(tanFov, -view.z);
-    int fracY = FX_Div(view.y, height);
-    int pixelY = FX_MUL(fracY, HOST_SCREEN_HALF_H);
-    screenY[0] = -((pixelY - HOST_SCREEN_HALF_H) >> 12);
+    int frac_y = FX_Div(view.y, height);
+    int pixel_y = FX_MUL(frac_y, HOST_SCREEN_HALF_H);
+    screen_y[0] = -((pixel_y - HOST_SCREEN_HALF_H) >> 12);
     int width = FX_MUL(height, HOST_ASPECT);
-    int fracX = FX_Div(view.x, width);
-    int pixelX = FX_MUL(fracX, HOST_SCREEN_HALF_W);
-    screenX[0] = (pixelX + HOST_SCREEN_HALF_W) >> 12;
+    int frac_x = FX_Div(view.x, width);
+    int pixel_x = FX_MUL(frac_x, HOST_SCREEN_HALF_W);
+    screen_x[0] = (pixel_x + HOST_SCREEN_HALF_W) >> 12;
 }
 
-void Camera_ProjectToScreen16(MgCamera *camera, void *pos, short *screen) {
+void camera_project_to_screen16(MgCamera *camera, void *pos, short *screen) {
     VecFx32 view;
-    MTX_MultVec43((const VecFx32 *)pos, &camera->mViewMtx, &view);
-    int fovIdx = camera->mFovAngle >> 4;
-    int tanFov = FX_Div(FX_SinIdx(fovIdx), FX_CosIdx(fovIdx));
+    MTX_MultVec43((const VecFx32 *)pos, &camera->m_view_mtx, &view);
+    int fov_idx = camera->m_fov_angle >> 4;
+    int tanFov = FX_Div(FX_SinIdx(fov_idx), FX_CosIdx(fov_idx));
     int height = FX_MUL(tanFov, -view.z);
-    int fracY = FX_Div(view.y, height);
-    int pixelY = FX_MUL(fracY, HOST_SCREEN_HALF_H);
-    screen[1] = -((pixelY - HOST_SCREEN_HALF_H) >> 12);
+    int frac_y = FX_Div(view.y, height);
+    int pixel_y = FX_MUL(frac_y, HOST_SCREEN_HALF_H);
+    screen[1] = -((pixel_y - HOST_SCREEN_HALF_H) >> 12);
     int width = FX_MUL(height, HOST_ASPECT);
-    int fracX = FX_Div(view.x, width);
-    int pixelX = FX_MUL(fracX, HOST_SCREEN_HALF_W);
-    screen[0] = (pixelX + HOST_SCREEN_HALF_W) >> 12;
+    int frac_x = FX_Div(view.x, width);
+    int pixel_x = FX_MUL(frac_x, HOST_SCREEN_HALF_W);
+    screen[0] = (pixel_x + HOST_SCREEN_HALF_W) >> 12;
 }

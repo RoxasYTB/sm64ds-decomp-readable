@@ -1,4 +1,4 @@
-enum daObjSimpleLift_c_AssetId {
+enum DaObjSimpleLiftCAssetId {
     ASSET_BK_TRANSBAR_BMD = 0x059f,
     ASSET_BK_TRANSBAR_KCL = 0x05a0,
     ASSET_KM1_DERU_BMD = 0x0647,
@@ -28,17 +28,17 @@ enum daObjSimpleLift_c_AssetId {
 #define OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01 4
 #define OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02 5
 #define OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR 6
-extern const u16 sSimpleLiftMoveTimers[8] = {
+extern const u16 s_simple_lift_move_timers[8] = {
     69, 80, 78, 80, 60, 150, 50, 0,
 };
-extern const u16 sSimpleLiftAngleOffsets[8] = {
+extern const u16 s_simple_lift_angle_offsets[8] = {
     0x4000, 0x4000, 0x4000, 0x4000, 0x0, 0xc000, 0xc000, 0x0,
 };
 #include "engine/file/shared_file_ref.h"
 #include "engine/collision/terrain_world.h"
 #include "engine/math/calc.h"
 
-enum daObjSimpleLift_c_ActorId {
+enum DaObjSimpleLiftCActorId {
     ACTOR_BK_TRANSBAR = 55,
     ACTOR_RC_RIFT01 = 124,
     ACTOR_KM1_DERU = 138,
@@ -49,170 +49,170 @@ enum daObjSimpleLift_c_ActorId {
 };
 
 struct SimpleLiftAssets {
-    SharedFilePtr *modelFile;
-    SharedFilePtr *clsnFile;
-    CLPS_Block *clps;
+    SharedFilePtr *model_file;
+    SharedFilePtr *clsn_file;
+    CLPSBlock *clps;
 };
 
-extern SimpleLiftAssets sSimpleLiftAssets[7];
+extern SimpleLiftAssets s_simple_lift_assets[7];
 
-extern ModelFile gKm1DeruModelFile;
-extern ClsnFile gKm1DeruCollisionFile;
-extern ModelFile gKm3Deru01ModelFile;
-extern ClsnFile gKm3Deru01CollisionFile;
-extern ModelFile gKm3Deru02ModelFile;
-extern ClsnFile gKm3Deru02CollisionFile;
-extern ModelFile gRcRift01ModelFile;
-extern ClsnFile gRcRift01CollisionFile;
-extern ModelFile gKm2Rift01ModelFile;
-extern ClsnFile gKm2Rift01CollisionFile;
-extern ModelFile gKm2Rift02ModelFile;
-extern ClsnFile gKm2Rift02CollisionFile;
-extern ModelFile gBkTransbarModelFile;
-extern ClsnFile gBkTransbarCollisionFile;
+extern ModelFile g_km1_deru_model_file;
+extern ClsnFile g_km1_deru_collision_file;
+extern ModelFile g_km3_deru01_model_file;
+extern ClsnFile g_km3_deru01_collision_file;
+extern ModelFile g_km3_deru02_model_file;
+extern ClsnFile g_km3_deru02_collision_file;
+extern ModelFile g_rc_rift01_model_file;
+extern ClsnFile g_rc_rift01_collision_file;
+extern ModelFile g_km2_rift01_model_file;
+extern ClsnFile g_km2_rift01_collision_file;
+extern ModelFile g_km2_rift02_model_file;
+extern ClsnFile g_km2_rift02_collision_file;
+extern ModelFile g_bk_transbar_model_file;
+extern ClsnFile g_bk_transbar_collision_file;
 
-extern CLPS_Block sKm1DeruClpsBlock;
-extern CLPS_Block sKm3Deru01ClpsBlock;
-extern CLPS_Block sKm3Deru02ClpsBlock;
-extern CLPS_Block sRcRift01ClpsBlock;
-extern CLPS_Block sKm2Rift01ClpsBlock;
-extern CLPS_Block sKm2Rift02ClpsBlock;
-extern CLPS_Block sBkTransbarClpsBlock;
+extern CLPSBlock s_km1_deru_clps_block;
+extern CLPSBlock s_km3_deru01_clps_block;
+extern CLPSBlock s_km3_deru02_clps_block;
+extern CLPSBlock s_rc_rift01_clps_block;
+extern CLPSBlock s_km2_rift01_clps_block;
+extern CLPSBlock s_km2_rift02_clps_block;
+extern CLPSBlock s_bk_transbar_clps_block;
 
-SimpleLiftAssets sSimpleLiftAssets[7] = {
-    {&gKm1DeruModelFile, &gKm1DeruCollisionFile, &sKm1DeruClpsBlock},
-    {&gKm3Deru01ModelFile, &gKm3Deru01CollisionFile, &sKm3Deru01ClpsBlock},
-    {&gKm3Deru02ModelFile, &gKm3Deru02CollisionFile, &sKm3Deru02ClpsBlock},
-    {&gRcRift01ModelFile, &gRcRift01CollisionFile, &sRcRift01ClpsBlock},
-    {&gKm2Rift01ModelFile, &gKm2Rift01CollisionFile, &sKm2Rift01ClpsBlock},
-    {&gKm2Rift02ModelFile, &gKm2Rift02CollisionFile, &sKm2Rift02ClpsBlock},
-    {&gBkTransbarModelFile, &gBkTransbarCollisionFile, &sBkTransbarClpsBlock},
+SimpleLiftAssets s_simple_lift_assets[7] = {
+    {&g_km1_deru_model_file, &g_km1_deru_collision_file, &s_km1_deru_clps_block},
+    {&g_km3_deru01_model_file, &g_km3_deru01_collision_file, &s_km3_deru01_clps_block},
+    {&g_km3_deru02_model_file, &g_km3_deru02_collision_file, &s_km3_deru02_clps_block},
+    {&g_rc_rift01_model_file, &g_rc_rift01_collision_file, &s_rc_rift01_clps_block},
+    {&g_km2_rift01_model_file, &g_km2_rift01_collision_file, &s_km2_rift01_clps_block},
+    {&g_km2_rift02_model_file, &g_km2_rift02_collision_file, &s_km2_rift02_clps_block},
+    {&g_bk_transbar_model_file, &g_bk_transbar_collision_file, &s_bk_transbar_clps_block},
 };
 
 #pragma defer_codegen off
 
 daObjSimpleLift_c::~daObjSimpleLift_c() {}
 
-int daObjSimpleLift_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sSimpleLiftAssets[mVariant].modelFile->Release();
-    sSimpleLiftAssets[mVariant].clsnFile->Release();
+int daObjSimpleLift_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_simple_lift_assets[m_variant].model_file->Release();
+    s_simple_lift_assets[m_variant].clsn_file->Release();
     return 1;
 }
 
 int daObjSimpleLift_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daObjSimpleLift_c::Behavior() {
-    if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
-        if (DecIfAbove0_Short(&mMoveTimer) == 0) {
-            mMoveTimer = sSimpleLiftMoveTimers[mVariant];
-            mPrevAngle.y += DEG(180);
-            mPauseTimer = OBJ_SIMPLE_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
+    if (dec_if_above0_byte(&m_pause_timer) == 0) {
+        if (dec_if_above0_short(&m_move_timer) == 0) {
+            m_move_timer = s_simple_lift_move_timers[m_variant];
+            m_prev_angle.y += DEG(180);
+            m_pause_timer = OBJ_SIMPLE_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
         } else {
-            UpdatePos(0);
+            update_pos(0);
         }
     }
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0) != 0)
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0) != 0)
+        update_clsn_pos_and_rot();
     return 1;
 }
 
-int daObjSimpleLift_c::InitResources() {
+int daObjSimpleLift_c::init_resources() {
     switch (actorID) {
     case ACTOR_BK_TRANSBAR:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR;
         break;
     case ACTOR_RC_RIFT01:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_RC_RIFT01;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_RC_RIFT01;
         break;
     case ACTOR_KM2_RIFUT01:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01;
         break;
     case ACTOR_KM3_DERU02:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU02;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU02;
         break;
     case ACTOR_KM1_DERU:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM1_DERU;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM1_DERU;
         break;
     case ACTOR_KM3_DERU01:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU01;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU01;
         break;
     case ACTOR_KM2_RIFUT02:
-        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02;
+        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02;
         break;
     }
 
-    void *bmd = dExtSimpleModel_c::LoadFile(*sSimpleLiftAssets[mVariant].modelFile);
-    mModel.SetFile((BMD_File *)bmd, 1, -1);
+    void *bmd = dExtSimpleModel_c::load_file(*s_simple_lift_assets[m_variant].model_file);
+    m_model.set_file((BMDFile *)bmd, 1, -1);
 
-    mPrevAngle.y = mAngle.y + sSimpleLiftAngleOffsets[mVariant];
-    if (mAngle.x != 0)
-        mPrevAngle.y = mAngle.y + mAngle.x;
+    m_prev_angle.y = m_angle.y + s_simple_lift_angle_offsets[m_variant];
+    if (m_angle.x != 0)
+        m_prev_angle.y = m_angle.y + m_angle.x;
 
-    mMoveTimer = sSimpleLiftMoveTimers[mVariant];
-    mHorzSpeed = FX32_CONST(10);
-    mBasePos.x = mPos.x;
-    mBasePos.y = mPos.y;
-    mBasePos.z = mPos.z;
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    m_move_timer = s_simple_lift_move_timers[m_variant];
+    m_horz_speed = FX32_CONST(10);
+    m_base_pos.x = m_pos.x;
+    m_base_pos.y = m_pos.y;
+    m_base_pos.z = m_pos.z;
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    int v = mVariant;
+    int v = m_variant;
     if (v == OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleLiftAssets[v].clps);
+        KCLFile *kcl = dBgW_Kc::load_file(*s_simple_lift_assets[v].clsn_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *s_simple_lift_assets[v].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_SIMPLE_LIFT_CLSN_SCALE, mAngle.y, *sSimpleLiftAssets[v].clps);
+        KCLFile *kcl = dBgW_Kc::load_file(*s_simple_lift_assets[v].clsn_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_SIMPLE_LIFT_CLSN_SCALE, m_angle.y, *s_simple_lift_assets[v].clps);
     }
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     return 1;
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_BK_TRANSBAR() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_bk_transbar() {
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_KM2_RIFUT02() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km2_rifut02() {
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_KM2_RIFUT01() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km2_rifut01() {
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_RC_RIFT01() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_rc_rift01() {
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_KM3_DERU02() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km3_deru02() {
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_KM3_DERU01() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km3_deru01() {
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *daObjSimpleLift_c_classInit_KM1_DERU() {
+daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km1_deru() {
     return new daObjSimpleLift_c();
 }
 
-ModelFile gKm1DeruModelFile(ASSET_KM1_DERU_BMD);
-ClsnFile gKm1DeruCollisionFile(ASSET_KM1_DERU_KCL);
-ModelFile gKm3Deru01ModelFile(ASSET_KM3_DERU01_BMD);
-ClsnFile gKm3Deru01CollisionFile(ASSET_KM3_DERU01_KCL);
-ModelFile gKm3Deru02ModelFile(ASSET_KM3_DERU02_BMD);
-ClsnFile gKm3Deru02CollisionFile(ASSET_KM3_DERU02_KCL);
-ModelFile gRcRift01ModelFile(ASSET_RC_RIFT01_BMD);
-ClsnFile gRcRift01CollisionFile(ASSET_RC_RIFT01_KCL);
-ModelFile gKm2Rift01ModelFile(ASSET_KM2_RIFT01_BMD);
-ClsnFile gKm2Rift01CollisionFile(ASSET_KM2_RIFT01_KCL);
-ModelFile gKm2Rift02ModelFile(ASSET_KM2_RIFT02_BMD);
-ClsnFile gKm2Rift02CollisionFile(ASSET_KM2_RIFT02_KCL);
-ModelFile gBkTransbarModelFile(ASSET_BK_TRANSBAR_BMD);
-ClsnFile gBkTransbarCollisionFile(ASSET_BK_TRANSBAR_KCL);
+ModelFile g_km1_deru_model_file(ASSET_KM1_DERU_BMD);
+ClsnFile g_km1_deru_collision_file(ASSET_KM1_DERU_KCL);
+ModelFile g_km3_deru01_model_file(ASSET_KM3_DERU01_BMD);
+ClsnFile g_km3_deru01_collision_file(ASSET_KM3_DERU01_KCL);
+ModelFile g_km3_deru02_model_file(ASSET_KM3_DERU02_BMD);
+ClsnFile g_km3_deru02_collision_file(ASSET_KM3_DERU02_KCL);
+ModelFile g_rc_rift01_model_file(ASSET_RC_RIFT01_BMD);
+ClsnFile g_rc_rift01_collision_file(ASSET_RC_RIFT01_KCL);
+ModelFile g_km2_rift01_model_file(ASSET_KM2_RIFT01_BMD);
+ClsnFile g_km2_rift01_collision_file(ASSET_KM2_RIFT01_KCL);
+ModelFile g_km2_rift02_model_file(ASSET_KM2_RIFT02_BMD);
+ClsnFile g_km2_rift02_collision_file(ASSET_KM2_RIFT02_KCL);
+ModelFile g_bk_transbar_model_file(ASSET_BK_TRANSBAR_BMD);
+ClsnFile g_bk_transbar_collision_file(ASSET_BK_TRANSBAR_KCL);

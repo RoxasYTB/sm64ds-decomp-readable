@@ -6,28 +6,28 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daSCoin_c : dActor_c {
-    dCcAc_c mdCcAc_c;
-    s32 mLeaderUniqueID;
+    dCcAc_c md_cc_ac_c;
+    s32 m_leader_unique_id;
     u8  pad_10c[0x1];
     u8  mStarID;
-    u8  mGroupId;
-    u8  mGroupRole;
-    u8  mCollectedCount;
-    u8  mClsnDisabled;
-    u8  mBlockScanDone;
-    u8  mDeathTimer;
+    u8  m_group_id;
+    u8  m_group_role;
+    u8  m_collected_count;
+    u8  m_clsn_disabled;
+    u8  m_block_scan_done;
+    u8  m_death_timer;
 
     virtual ~daSCoin_c() {}
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
 
-    void Collect();
-    void LinkToBlock();
-    void SpawnStar();
+    void collect();
+    void link_to_block();
+    void spawn_star();
 };
 
-typedef char daSCoin_c_size_must_be_0x114[sizeof(daSCoin_c) == 0x114 ? 1 : -1];
+typedef char DaSCoinCSizeMustBe0x114[sizeof(daSCoin_c) == 0x114 ? 1 : -1];
 
 #endif

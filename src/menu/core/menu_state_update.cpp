@@ -1,26 +1,26 @@
 #include "menu/core/menu_state.h"
 #include "menu/core/menu.h"
 
-void MenuState_Update(Ov007MenuState *state) {
-    s16 pending = state->requestedState;
+void menu_state_update(Ov007MenuState *state) {
+    s16 pending = state->requested_state;
 
     if (pending != STATE_NONE) {
-        s16 current = state->currentState;
+        s16 current = state->current_state;
 
         if (pending != current) {
-            state->lastTickState = current;
-            state->currentState = state->requestedState;
+            state->last_tick_state = current;
+            state->current_state = state->requested_state;
         }
-        state->requestedState = STATE_NONE;
+        state->requested_state = STATE_NONE;
     }
 
-    if (state->currentState != state->lastTickState) {
-        state->stateTicks = 0;
-        state->previousState = state->lastTickState;
-        state->stateWork = 0;
-    } else if (state->stateTicks < STATE_TICKS_MAX) {
-        ++state->stateTicks;
+    if (state->current_state != state->last_tick_state) {
+        state->state_ticks = 0;
+        state->previous_state = state->last_tick_state;
+        state->state_work = 0;
+    } else if (state->state_ticks < STATE_TICKS_MAX) {
+        ++state->state_ticks;
     }
 
-    state->lastTickState = state->currentState;
+    state->last_tick_state = state->current_state;
 }

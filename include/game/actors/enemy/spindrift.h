@@ -10,32 +10,32 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daHuwa_c : dEnemyBase_c {
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 mHomePos;
-    s16 mTargetAngY;
-    u8 mState;
+    Vector3 m_home_pos;
+    s16 m_target_ang_y;
+    u8 m_state;
     u8 pad_39b[0x1];
 
     virtual ~daHuwa_c();
 
-    virtual s32 OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual s32 OnAimedAtWithEgg();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void KillWithCoins();
-    void HandleCylinderHit();
-    void UpdateModelTransform();
+    void kill_with_coins();
+    void handle_cylinder_hit();
+    void update_model_transform();
 };
 
-typedef char daHuwa_c_size_must_be_0x39c[sizeof(daHuwa_c) == 0x39c ? 1 : -1];
+typedef char DaHuwaCSizeMustBe0x39c[sizeof(daHuwa_c) == 0x39c ? 1 : -1];
 
 #endif

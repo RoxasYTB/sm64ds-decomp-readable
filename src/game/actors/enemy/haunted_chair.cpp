@@ -1,4 +1,4 @@
-enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
+enum DaChairCAssetId { ASSET_CHAIR_BMD = 0x02d0 };
 
 #include "game/actor/spawn_params.h"
 #include "game/game_common.h"
@@ -21,17 +21,17 @@ enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 #define CHAIR_STATE_LAUNCH 2
 #define CHAIR_STATE_TIP_OVER 3
 
-extern ModelFile gChairModelFile;
+extern ModelFile g_chair_model_file;
 
 enum ChairActorId {
-    kPianoActorId = 0xf9,
+    PIANO_ACTOR_ID = 0xf9,
     kPlayerActorId = 0xbf,
 };
 
 enum ChairSfxId {
-    kSfxWobble = 0x5f,
-    kSfxWindup = 0x5c,
-    kSfxHop = 0x5d,
+    SFX_WOBBLE = 0x5f,
+    SFX_WINDUP = 0x5c,
+    SFX_HOP = 0x5d,
 };
 
 #define CHAIR_SHADOW_ALPHA 0xf
@@ -59,30 +59,30 @@ extern "C" {
 int AngleDiff(int a, int b);
 }
 
-daChair_c *daChair_c_classInit(void) {
+daChair_c *da_chair_c_class_init(void) {
     return new daChair_c();
 }
 
-s32 daChair_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(gChairModelFile);
-    mModel.SetFile(file, 1, -1);
-    mShadowModel.InitCylinder();
-    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
-    mClsnOffset.x = 0;
-    mClsnOffset.y = 0;
-    mClsnOffset.z = 0;
-    mCylinder.Init(this, mClsnOffset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    mState = CHAIR_STATE_INIT;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mShadowMat = IDENTITY_MATRIX4X3;
+s32 daChair_c::init_resources() {
+    BMDFile *file = dExtSimpleModel_c::load_file(g_chair_model_file);
+    m_model.set_file(file, 1, -1);
+    m_shadow_model.init_cylinder();
+    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
+    m_clsn_offset.x = 0;
+    m_clsn_offset.y = 0;
+    m_clsn_offset.z = 0;
+    m_cylinder.Init(this, m_clsn_offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_state = CHAIR_STATE_INIT;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_shadow_mat = IDENTITY_MATRIX4X3;
     return 1;
 }
 
 s32 daChair_c::Behavior() {
-    MakeVanishLuigiWorkByPtr(&mCylinder);
-    switch (mState) {
+    make_vanish_luigi_work_by_ptr(&m_cylinder);
+    switch (m_state) {
     case CHAIR_STATE_INIT:
         State0();
         break;
@@ -96,42 +96,42 @@ s32 daChair_c::Behavior() {
         State3();
         break;
     }
-    UpdateModel();
-    mCylinder.Clear();
-    mCylinder.SetPosRelativeToActor(mClsnOffset);
-    mCylinder.Update();
+    update_model();
+    m_cylinder.clear();
+    m_cylinder.set_pos_relative_to_actor(m_clsn_offset);
+    m_cylinder.Update();
     return 1;
 }
 
 s32 daChair_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daChair_c::CleanupResources() {
-    gChairModelFile.Release();
+s32 daChair_c::cleanup_resources() {
+    g_chair_model_file.Release();
     return 1;
 }
 
-void daChair_c::UpdateModel() {
-    Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
-    mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = mHomePos.y >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(50), FX32_CONST(30), CHAIR_SHADOW_ALPHA);
+void daChair_c::update_model() {
+    matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
+    m_shadow_mat.t.x = m_pos.x >> 3;
+    m_shadow_mat.t.y = m_home_pos.y >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
+    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(50), FX32_CONST(30), CHAIR_SHADOW_ALPHA);
 }
 
 void daChair_c::Break() {
-    Particle::System::NewSimple(kPtclChairBreakA, mPos.x, mPos.y, mPos.z);
-    Particle::System::NewSimple(kPtclChairBreakB, mPos.x, mPos.y, mPos.z);
-    PoofDust();
-    MarkForDestruction();
+    Particle::System::new_simple(PTCL_CHAIR_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
+    Particle::System::new_simple(PTCL_CHAIR_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
+    poof_dust();
+    mark_for_destruction();
 }
 
-int daChair_c::ApproachStateValue(s16 *pos, s16 *vel, s32 target, s16 thresh, s16 accel, s16 mult) {
+int daChair_c::approach_state_value(s16 *pos, s16 *vel, s32 target, s16 thresh, s16 accel, s16 mult) {
     short old = pos[0];
     pos[0] = old + vel[0];
     short now = pos[0];
@@ -152,222 +152,222 @@ int daChair_c::ApproachStateValue(s16 *pos, s16 *vel, s32 target, s16 thresh, s1
 void daChair_c::State0() {
     dActor_c *piano;
 
-    mState = CHAIR_STATE_WAIT;
-    mActionTimer = 1;
-    mTargetAngle = 0;
-    mStateValue0 = 0;
-    mStateValue1 = 0;
-    mStateValue2 = 0;
-    piano = dActor_c::FindWithActorID(kPianoActorId, 0);
+    m_state = CHAIR_STATE_WAIT;
+    m_action_timer = 1;
+    m_target_angle = 0;
+    m_state_value0 = 0;
+    m_state_value1 = 0;
+    m_state_value2 = 0;
+    piano = dActor_c::find_with_actor_id(PIANO_ACTOR_ID, 0);
     mTargetID = 0;
     if (piano == 0)
         return;
-    if (Vec3_Dist(&mPos, &piano->mPos) < FX32_CONST(300)) {
-        mTargetID = piano->uniqueID;
-        mActionTimer = 0;
+    if (vec3_dist(&m_pos, &piano->m_pos) < FX32_CONST(300)) {
+        mTargetID = piano->unique_id;
+        m_action_timer = 0;
     }
 }
 
 void daChair_c::State1() {
-    Vector3 targetPos;
+    Vector3 target_pos;
     dActor_c *target;
     short delta;
     daPly_c *player;
     int wobble;
     Vector3 *av;
 
-    target = dActor_c::FindWithID(mTargetID);
+    target = dActor_c::find_with_id(mTargetID);
     if (target != 0) {
-        av = &target->mPos;
-        targetPos.x = av->x;
-        targetPos.y = av->y;
-        targetPos.z = av->z;
-        if (Vec3_Dist(&mPos, &targetPos) >= FX32_CONST(250))
+        av = &target->m_pos;
+        target_pos.x = av->x;
+        target_pos.y = av->y;
+        target_pos.z = av->z;
+        if (vec3_dist(&m_pos, &target_pos) >= FX32_CONST(250))
             return;
-        delta = (Vec3_HorzAngle(&mPos, &targetPos) - mAngle.y + DEG(45));
+        delta = (vec3_horz_angle(&m_pos, &target_pos) - m_angle.y + DEG(45));
         if (delta & 0x4000)  {
-            mTrackedAngle = &mAngle.z;
+            m_tracked_angle = &m_angle.z;
             if (delta > 0)
-                mTargetAngle = DEG(90);
+                m_target_angle = DEG(90);
             else
-                mTargetAngle = -DEG(90);
+                m_target_angle = -DEG(90);
         } else {
-            mTrackedAngle = &mAngle.x;
+            m_tracked_angle = &m_angle.x;
             if (delta < 0)
-                mTargetAngle = DEG(123.75);
+                m_target_angle = DEG(123.75);
             else
-                mTargetAngle = -DEG(90);
+                m_target_angle = -DEG(90);
         }
-        if (mTargetAngle < 0)
-            mStateValue0 = CHAIR_TIP_START_LEFT;
+        if (m_target_angle < 0)
+            m_state_value0 = CHAIR_TIP_START_LEFT;
         else
-            mStateValue0 = CHAIR_TIP_START_RIGHT;
-        mState = CHAIR_STATE_TIP_OVER;
+            m_state_value0 = CHAIR_TIP_START_RIGHT;
+        m_state = CHAIR_STATE_TIP_OVER;
         return;
     }
 
-    if (mActionTimer != 0) {
-        player = ClosestPlayer();
+    if (m_action_timer != 0) {
+        player = closest_player();
         if (player != 0) {
-            if (Vec3_Dist(&mPos, &player->mPos) < FX32_CONST(500))
-                mActionTimer = 0;
+            if (vec3_dist(&m_pos, &player->m_pos) < FX32_CONST(500))
+                m_action_timer = 0;
         }
-        mStateTimer = 0;
+        m_state_timer = 0;
         return;
     }
 
-    mStateTimer++;
-    if (mStateTimer & CHAIR_WOBBLE_PERIOD_BIT) {
-        if (mAngle.x >= 0) {
+    m_state_timer++;
+    if (m_state_timer & CHAIR_WOBBLE_PERIOD_BIT) {
+        if (m_angle.x >= 0) {
             wobble = -CHAIR_WOBBLE_STEP;
         } else {
-            PlayBank3SoundAt(kSfxWobble, &mCamSpacePos);
+            play_bank3_sound_at(SFX_WOBBLE, &m_cam_space_pos);
             wobble = CHAIR_WOBBLE_STEP;
         }
-        mPos.x -= wobble << 12;
-        mPos.z -= wobble << 12;
-        mAngle.z = (wobble * CHAIR_WOBBLE_ANGLE);
-        mAngle.x = mAngle.z;
+        m_pos.x -= wobble << 12;
+        m_pos.z -= wobble << 12;
+        m_angle.z = (wobble * CHAIR_WOBBLE_ANGLE);
+        m_angle.x = m_angle.z;
     } else {
-        mAngle.z = 0;
-        mAngle.x = mAngle.z;
+        m_angle.z = 0;
+        m_angle.x = m_angle.z;
     }
 
-    if (mStateTimer < CHAIR_WOBBLE_FRAMES)
+    if (m_state_timer < CHAIR_WOBBLE_FRAMES)
         return;
-    mState = CHAIR_STATE_LAUNCH;
-    mStateValue0 = 0;
-    mStateValue1 = 0;
-    mStateValue2 = CHAIR_STATE_VALUE2_START;
-    mActionTimer = CHAIR_ACTION_FRAMES;
-    mStateTimer = 0;
+    m_state = CHAIR_STATE_LAUNCH;
+    m_state_value0 = 0;
+    m_state_value1 = 0;
+    m_state_value2 = CHAIR_STATE_VALUE2_START;
+    m_action_timer = CHAIR_ACTION_FRAMES;
+    m_state_timer = 0;
 }
 
 void daChair_c::State2() {
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    mStateTimer++;
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    m_state_timer++;
 
-    if (mStateTimer <= CHAIR_WINDUP_END) {
-        if (mStateTimer < CHAIR_WINDUP_RISE_END)
-            mSpeed.y = FX32_CONST(6);
+    if (m_state_timer <= CHAIR_WINDUP_END) {
+        if (m_state_timer < CHAIR_WINDUP_RISE_END)
+            m_speed.y = FX32_CONST(6);
         else
-            mSpeed.y = 0;
-        ApproachStateValue(&mAngle.x, &mStateValue0, CHAIR_WINDUP_TILT, CHAIR_WINDUP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
-        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0 , CHAIR_SWING_ACCEL, 1 );
-        if (mStateTimer == CHAIR_WINDUP_END)
-            PlayBank3SoundAt(kSfxWindup, &mCamSpacePos);
+            m_speed.y = 0;
+        approach_state_value(&m_angle.x, &m_state_value0, CHAIR_WINDUP_TILT, CHAIR_WINDUP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
+        approach_state_value(&m_angle.z, &m_state_value2, 0, 0 , CHAIR_SWING_ACCEL, 1 );
+        if (m_state_timer == CHAIR_WINDUP_END)
+            play_bank3_sound_at(SFX_WINDUP, &m_cam_space_pos);
     } else {
-        if (mActionTimer != 0) {
-            mActionTimer--;
-            if (mActionTimer == 0) {
+        if (m_action_timer != 0) {
+            m_action_timer--;
+            if (m_action_timer == 0) {
                 dActor_c *player;
                 VecFx32 *pp;
-                Vector3 playerPos;
+                Vector3 player_pos;
                 Vector3 diff;
                 s32 reach;
-                PlayBank3SoundAt(kSfxHop, &mCamSpacePos);
-                player = ClosestPlayer();
+                play_bank3_sound_at(SFX_HOP, &m_cam_space_pos);
+                player = closest_player();
                 if (player == 0)
                     return;
 
-                pp = (VecFx32 *)&player->mPos;
-                playerPos.x = pp->x;
-                playerPos.y = pp->y;
-                playerPos.z = pp->z;
-                Vec3_Sub(&diff, &playerPos, &mPos);
-                mPrevAngle.y = cstd::atan2(diff.x, diff.z);
-                mPrevAngle.x = cstd::atan2(diff.y, Vec3_HorzLen(&diff)) * -1;
-                reach = FX_MUL(FX_CosIdx((u16)mPrevAngle.x >> 4), FX32_CONST(50));
-                mSpeed.x = FX_MUL(reach, FX_SinIdx((u16)mPrevAngle.y >> 4));
-                mSpeed.y = FX_MUL(FX_SinIdx((u16)mPrevAngle.x >> 4), -FX32_CONST(50));
-                mSpeed.z = FX_MUL(reach, FX_CosIdx((u16)mPrevAngle.y >> 4));
+                pp = (VecFx32 *)&player->m_pos;
+                player_pos.x = pp->x;
+                player_pos.y = pp->y;
+                player_pos.z = pp->z;
+                vec3_sub(&diff, &player_pos, &m_pos);
+                m_prev_angle.y = cstd::atan2(diff.x, diff.z);
+                m_prev_angle.x = cstd::atan2(diff.y, vec3_horz_len(&diff)) * -1;
+                reach = FX_MUL(FX_CosIdx((u16)m_prev_angle.x >> 4), FX32_CONST(50));
+                m_speed.x = FX_MUL(reach, FX_SinIdx((u16)m_prev_angle.y >> 4));
+                m_speed.y = FX_MUL(FX_SinIdx((u16)m_prev_angle.x >> 4), -FX32_CONST(50));
+                m_speed.z = FX_MUL(reach, FX_CosIdx((u16)m_prev_angle.y >> 4));
             } else {
-                if (mActionTimer > CHAIR_SPIN_FRAMES) {
-                    mAngle.y += CHAIR_SPIN_STEP;
+                if (m_action_timer > CHAIR_SPIN_FRAMES) {
+                    m_angle.y += CHAIR_SPIN_STEP;
                 }
             }
         } else {
-            if (mWithMeshClsn.IsOnGround() != 0) {
+            if (m_with_mesh_clsn.is_on_ground() != 0) {
                 Break();
-            } else if (mWithMeshClsn.IsOnWall() != 0) {
-                dBgPi *wall = mWithMeshClsn.GetWallResult();
+            } else if (m_with_mesh_clsn.is_on_wall() != 0) {
+                dBgPi *wall = m_with_mesh_clsn.get_wall_result();
                 VecFx32 normal;
-                wall->surface.CopyNormalTo((Vector3 &)normal);
-                if (GetSubtraction(mPrevAngle.y, cstd::atan2(normal.x, normal.z)) > DEG(90))
+                wall->surface.copy_normal_to((Vector3 &)normal);
+                if (get_subtraction(m_prev_angle.y, cstd::atan2(normal.x, normal.z)) > DEG(90))
                     Break();
             }
         }
     }
 
-    VEC_Add(&mPos, &mSpeed, &mPos);
+    VEC_Add(&m_pos, &m_speed, &m_pos);
 
     {
-        u32 id = mCylinder.otherOwner;
+        u32 id = m_cylinder.other_owner;
         dActor_c *actor;
         int isPlayer;
         if (id == 0)
             return;
-        actor = dActor_c::FindWithID(id);
+        actor = dActor_c::find_with_id(id);
         if (actor == 0)
             return;
         isPlayer = (actor->actorID == kPlayerActorId);
         if (isPlayer == 0)
             return;
-        isPlayer = ((daPly_c *)actor)->mIsVanish;
+        isPlayer = ((daPly_c *)actor)->m_is_vanish;
         if (isPlayer != 0)
             return;
         {
             Vector3 pos;
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
             ((daPly_c *)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
         }
     }
 }
 
 void daChair_c::State3() {
-    s16 *tracked = mTrackedAngle;
+    s16 *tracked = m_tracked_angle;
     int angle;
     s16 *ip;
     s16 sample;
     s16 wrapped;
     int offset;
 
-    ApproachStateValue(tracked, &mStateValue0, mTargetAngle, CHAIR_TIP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
-    angle = AngleDiff(*mTrackedAngle, 0);
-    ip = mTrackedAngle;
+    approach_state_value(tracked, &m_state_value0, m_target_angle, CHAIR_TIP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
+    angle = AngleDiff(*m_tracked_angle, 0);
+    ip = m_tracked_angle;
     sample = FX_SinIdx((u16)*ip >> 4);
     wrapped = angle;
     offset = sample * CHAIR_OFFSET_SCALE;
-    if (ip != &mAngle.x) {
-        mClsnOffset.x = -offset;
-        mClsnOffset.y = 0;
-        mClsnOffset.z = 0;
+    if (ip != &m_angle.x) {
+        m_clsn_offset.x = -offset;
+        m_clsn_offset.y = 0;
+        m_clsn_offset.z = 0;
     } else {
-        mClsnOffset.x = 0;
-        mClsnOffset.y = 0;
-        mClsnOffset.z = offset;
+        m_clsn_offset.x = 0;
+        m_clsn_offset.y = 0;
+        m_clsn_offset.z = offset;
     }
     if (wrapped >= DEG(90)) {
         s16 past = (wrapped - DEG(90));
         s16 tip = FX_SinIdx((u16)past >> 4);
-        mPos.y = tip * CHAIR_LIFT_SCALE + (mHomePos.y + FX32_CONST(40));
+        m_pos.y = tip * CHAIR_LIFT_SCALE + (m_home_pos.y + FX32_CONST(40));
     } else {
         s16 tip = FX_SinIdx((u16)wrapped >> 4);
-        mPos.y = tip * CHAIR_LIFT_SCALE + mHomePos.y;
+        m_pos.y = tip * CHAIR_LIFT_SCALE + m_home_pos.y;
     }
 }
 
-ModelFile gChairModelFile(ASSET_CHAIR_BMD);
+ModelFile g_chair_model_file(ASSET_CHAIR_BMD);
 
-extern "C" SpawnInfo<daChair_c> g_profile_CHAIR = {
-    daChair_c_classInit, 326, 326, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daChair_c> g_profile_chair = {
+    da_chair_c_class_init, 326, 326, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
 
 #pragma explicit_zero_data on
-extern "C" u32 sChairZeroData[4] = {0, 0, 0, 0};
+extern "C" u32 s_chair_zero_data[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 
 extern "C" {
-u32 sChairBssTail[7];
+u32 s_chair_bss_tail[7];
 }

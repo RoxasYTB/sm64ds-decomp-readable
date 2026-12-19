@@ -3,26 +3,26 @@
 #include "engine/math/calc.h"
 #include "menu/util/menu_math.h"
 
-int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDistance,
-                                   int *outDistance) {
+int math_find_nearest_point(VecFx32 *points, int count, VecFx32 *target, int max_distance,
+                                   int *out_distance) {
     VecFx32 diff;
-    long long distanceSquared;
+    long long distance_squared;
     int i;
     int nearest;
-    long long nearestSquared = 0x7fffffffffffffffLL;
+    long long nearest_squared = 0x7fffffffffffffffLL;
     for (i = 0; i < count; i++) {
         VEC_Subtract(points, target, &diff);
-        distanceSquared = (long long)diff.x * diff.x + (long long)diff.y * diff.y + (long long)diff.z * diff.z;
+        distance_squared = (long long)diff.x * diff.x + (long long)diff.y * diff.y + (long long)diff.z * diff.z;
         points++;
-        if (distanceSquared < nearestSquared) {
+        if (distance_squared < nearest_squared) {
             nearest = i;
-            nearestSquared = distanceSquared;
+            nearest_squared = distance_squared;
         }
     }
-    if (maxDistance < 0 || (long long)maxDistance * maxDistance >= nearestSquared) {
-        CP_SetSqrt64((u64)nearestSquared << 2);
-        if (outDistance != 0) {
-            *outDistance = ((s32)CP_GetSqrtResult32() + 1) >> 1;
+    if (max_distance < 0 || (long long)max_distance * max_distance >= nearest_squared) {
+        CP_SetSqrt64((u64)nearest_squared << 2);
+        if (out_distance != 0) {
+            *out_distance = ((s32)CP_GetSqrtResult32() + 1) >> 1;
         }
         return nearest;
     }

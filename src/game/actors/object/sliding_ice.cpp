@@ -1,4 +1,4 @@
-enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_BROCK_KCL = 0x06b2 };
+enum DaObjSlIceBlockCAssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_BROCK_KCL = 0x06b2 };
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/object/sliding_ice.h"
@@ -17,111 +17,111 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 #define OBJ_SL_ICE_BLOCK_SPAWN_BIG 2
 #define OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT 20
 
-enum daObjSlIceBlock_c_ActorId {
+enum DaObjSlIceBlockCActorId {
     ACTOR_SL_ICEBLOCK_SHOT = 93,
 };
 
-extern CLPS_Block sObjSlIceBlockClps;
+extern CLPSBlock s_obj_sl_ice_block_clps;
 
-extern ModelFile gSlIceBrockModelFile;
-extern ClsnFile gSlIceBrockCollisionFile;
+extern ModelFile g_sl_ice_brock_model_file;
+extern ClsnFile g_sl_ice_brock_collision_file;
 
 #pragma defer_codegen off
 
 daObjSlIceBlock_c::~daObjSlIceBlock_c() {}
 
-void daObjSlIceBlock_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    Kill();
+void daObjSlIceBlock_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    kill();
 }
 
-int daObjSlIceBlock_c::CleanupResources() {
+int daObjSlIceBlock_c::cleanup_resources() {
     unsigned char ok = (actorID == ACTOR_SL_ICEBLOCK_SHOT);
     if (ok) {
-        mMeshCollider.Disable();
+        m_mesh_collider.disable();
     }
-    gSlIceBrockModelFile.Release();
-    gSlIceBrockCollisionFile.Release();
+    g_sl_ice_brock_model_file.Release();
+    g_sl_ice_brock_collision_file.Release();
     return 1;
 }
 
 int daObjSlIceBlock_c::Render() {
     int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
-        UpdateModelPosAndRotY();
-        UpdateClsnPosAndRot();
-        mModel.Render(0);
+        update_model_pos_and_rot_y();
+        update_clsn_pos_and_rot();
+        m_model.Render(0);
     }
     return 1;
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
 int daObjSlIceBlock_c::Behavior() {
-    if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
-        if (DecIfAbove0_Short(&mDelayTimer) == 0) {
-            ApproachLinear(mHorzSpeed, 0, FX32_CONST(3));
-            if (ApproachLinear(mPos.y, mMinPosY, FX32_CONST(10)) != 0) {
-                MarkForDestruction();
+    if (is_actor_id(this, ACTOR_SL_ICEBLOCK_SHOT)) {
+        if (dec_if_above0_short(&m_delay_timer) == 0) {
+            approach_linear(m_horz_speed, 0, FX32_CONST(3));
+            if (approach_linear(m_pos.y, m_min_pos_y, FX32_CONST(10)) != 0) {
+                mark_for_destruction();
             }
         }
-        UpdatePos(0);
-        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_TRIANGLE_SLIDE, mCamSpacePos, 0);
+        update_pos(0);
+        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_TRIANGLE_SLIDE, m_cam_space_pos, 0);
     } else {
-        if (DecIfAbove0_Short(&mDelayTimer) == 0) {
+        if (dec_if_above0_short(&m_delay_timer) == 0) {
             Vector3 pos;
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
-            int spawnType = OBJ_SL_ICE_BLOCK_SPAWN_SMALL;
-            if (DecIfAbove0_Byte(&mNumToBigIce) == 0) {
-                mNumToBigIce = OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE;
-                spawnType = OBJ_SL_ICE_BLOCK_SPAWN_BIG;
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
+            int spawn_type = OBJ_SL_ICE_BLOCK_SPAWN_SMALL;
+            if (dec_if_above0_byte(&m_num_to_big_ice) == 0) {
+                m_num_to_big_ice = OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE;
+                spawn_type = OBJ_SL_ICE_BLOCK_SPAWN_BIG;
             } else {
                 pos.y -= FX32_CONST(80);
             }
-            unsigned char cnt = mNumToBigIce;
-            mDelayTimer = (cnt + 1) * OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT;
-            dActor_c::Spawn(ACTOR_SL_ICEBLOCK_SHOT, spawnType, pos, &mAngle, mAreaId, -1);
+            unsigned char cnt = m_num_to_big_ice;
+            m_delay_timer = (cnt + 1) * OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT;
+            dActor_c::spawn(ACTOR_SL_ICEBLOCK_SHOT, spawn_type, pos, &m_angle, m_area_id, -1);
         }
     }
     return 1;
 }
 
-int daObjSlIceBlock_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(gSlIceBrockModelFile);
-    dBgW_Kc::LoadFile(gSlIceBrockCollisionFile);
+int daObjSlIceBlock_c::init_resources() {
+    dExtSimpleModel_c::load_file(g_sl_ice_brock_model_file);
+    dBgW_Kc::load_file(g_sl_ice_brock_collision_file);
 
-    if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
-        if (mModel.SetFile((BMD_File *)gSlIceBrockModelFile.filePtr, 1, -1) == 0)
+    if (is_actor_id(this, ACTOR_SL_ICEBLOCK_SHOT)) {
+        if (m_model.set_file((BMDFile *)g_sl_ice_brock_model_file.file_ptr, 1, -1) == 0)
             return 0;
-        UpdateModelPosAndRotY();
-        UpdateClsnPosAndRot();
-        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, FX32_CONST(1.0), mAngle.y,
-                              sObjSlIceBlockClps);
-        mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
-        mMeshCollider.edgeContacts = false;
-        mMeshCollider.Enable(this);
-        mHorzSpeed = FX32_CONST(45);
-        mDelayTimer = OBJ_SL_ICE_BLOCK_INIT_RESOURCES_DELAY_TIMER_FRAMES;
-        mPrevAngle.y = -DEG(90);
-        mMinPosY = mPos.y - FX32_CONST(200);
+        update_model_pos_and_rot_y();
+        update_clsn_pos_and_rot();
+        m_mesh_collider.set_file((KCLFile *)g_sl_ice_brock_collision_file.file_ptr, m_clsn_mat, FX32_CONST(1.0), m_angle.y,
+                              s_obj_sl_ice_block_clps);
+        m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
+        m_mesh_collider.edge_contacts = false;
+        m_mesh_collider.Enable(this);
+        m_horz_speed = FX32_CONST(45);
+        m_delay_timer = OBJ_SL_ICE_BLOCK_INIT_RESOURCES_DELAY_TIMER_FRAMES;
+        m_prev_angle.y = -DEG(90);
+        m_min_pos_y = m_pos.y - FX32_CONST(200);
     } else {
-        mDelayTimer = mNumToBigIce * OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT;
-        mNumToBigIce = OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE;
+        m_delay_timer = m_num_to_big_ice * OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT;
+        m_num_to_big_ice = OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE;
     }
     return 1;
 }
 
-daObjSlIceBlock_c *daObjSlIceBlock_c_classInit_SL_ICEBLOCK_SHOT() {
+daObjSlIceBlock_c *da_obj_sl_ice_block_c_class_init_sl_iceblock_shot() {
     return new daObjSlIceBlock_c();
 }
 
-daObjSlIceBlock_c *daObjSlIceBlock_c_classInit_SL_ICEBLOCK() {
+daObjSlIceBlock_c *da_obj_sl_ice_block_c_class_init_sl_iceblock() {
     return new daObjSlIceBlock_c();
 }
 
-ModelFile gSlIceBrockModelFile(ASSET_SL_ICE_BROCK_BMD);
-ClsnFile gSlIceBrockCollisionFile(ASSET_SL_ICE_BROCK_KCL);
+ModelFile g_sl_ice_brock_model_file(ASSET_SL_ICE_BROCK_BMD);
+ClsnFile g_sl_ice_brock_collision_file(ASSET_SL_ICE_BROCK_KCL);

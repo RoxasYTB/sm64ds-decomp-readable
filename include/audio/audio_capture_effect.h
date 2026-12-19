@@ -24,7 +24,7 @@ typedef union CaptureEffectWork {
     EchoChan echo[24];
 } CaptureEffectWork;
 
-typedef char CaptureEffectWork_size_must_be_0xc0[sizeof(CaptureEffectWork) == 0xc0 ? 1 : -1];
+typedef char CaptureEffectWorkSizeMustBe0xc0[sizeof(CaptureEffectWork) == 0xc0 ? 1 : -1];
 
 typedef struct CaptureEffect {
     int kind;
@@ -33,16 +33,16 @@ typedef struct CaptureEffect {
     CaptureEffectWork work;
 } CaptureEffect;
 
-typedef char CaptureEffect_size_must_be_0xcc[sizeof(CaptureEffect) == 0xcc ? 1 : -1];
+typedef char CaptureEffectSizeMustBe0xcc[sizeof(CaptureEffect) == 0xcc ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern CaptureEffect gCaptureEffect;
+extern CaptureEffect g_capture_effect;
 
-void CaptureEffect_Callback(short *, short *, unsigned int, int, CaptureEffect *);
-void CaptureEffect_ApplySurround(short *, short *, unsigned int, CaptureEffect *);
-void CaptureEffect_ApplyEcho(short *, short *, unsigned int, CaptureEffect *);
+void capture_effect_callback(short *, short *, unsigned int, int, CaptureEffect *);
+void capture_effect_apply_surround(short *, short *, unsigned int, CaptureEffect *);
+void capture_effect_apply_echo(short *, short *, unsigned int, CaptureEffect *);
 #ifdef __cplusplus
 }
 #endif

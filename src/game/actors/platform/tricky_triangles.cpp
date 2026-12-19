@@ -1,4 +1,4 @@
-enum d_a_obj_rc_dorifu_AssetId {
+enum DAObjRcDorifuAssetId {
     ASSET_RC_DORIFU0_BMD = 0x069a,
     ASSET_RC_DORIFU0_KCL = 0x069b,
     ASSET_RC_DORIFU1_BMD = 0x069c,
@@ -14,33 +14,33 @@ enum d_a_obj_rc_dorifu_AssetId {
 #include "game/actors/platform/tricky_triangles.h"
 #include "game/actor/spawn_params.h"
 
-extern CLPS_Block sObjRcDorifuClps2;
+extern CLPSBlock s_obj_rc_dorifu_clps2;
 
-extern CLPS_Block sObjRcDorifuClps3;
+extern CLPSBlock s_obj_rc_dorifu_clps3;
 
-extern CLPS_Block sObjRcDorifuClps1;
+extern CLPSBlock s_obj_rc_dorifu_clps1;
 
-extern CLPS_Block sObjRcDorifuClps0;
+extern CLPSBlock s_obj_rc_dorifu_clps0;
 
-extern CLPS_Block sObjRcDorifuClps4;
+extern CLPSBlock s_obj_rc_dorifu_clps4;
 
-extern ModelFile gRcDorifu0ModelFile;
-extern ClsnFile gRcDorifu0CollisionFile;
-extern ModelFile gRcDorifu1ModelFile;
-extern ClsnFile gRcDorifu1CollisionFile;
-extern ModelFile gRcDorifu2ModelFile;
-extern ClsnFile gRcDorifu2CollisionFile;
-extern ModelFile gRcDorifu3ModelFile;
-extern ClsnFile gRcDorifu3CollisionFile;
-extern ModelFile gRcDorifu4ModelFile;
-extern ClsnFile gRcDorifu4CollisionFile;
+extern ModelFile g_rc_dorifu0_model_file;
+extern ClsnFile g_rc_dorifu0_collision_file;
+extern ModelFile g_rc_dorifu1_model_file;
+extern ClsnFile g_rc_dorifu1_collision_file;
+extern ModelFile g_rc_dorifu2_model_file;
+extern ClsnFile g_rc_dorifu2_collision_file;
+extern ModelFile g_rc_dorifu3_model_file;
+extern ClsnFile g_rc_dorifu3_collision_file;
+extern ModelFile g_rc_dorifu4_model_file;
+extern ClsnFile g_rc_dorifu4_collision_file;
 
-daObjRc_Dorifu_c *daObjRc_Dorifu_c_classInit() {
+daObjRc_Dorifu_c *da_obj_rc_dorifu_c_class_init() {
     return new daObjRc_Dorifu_c();
 }
 
-extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_RC_DORIFU = {
-    daObjRc_Dorifu_c_classInit,
+extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_rc_dorifu = {
+    da_obj_rc_dorifu_c_class_init,
     0x007b,
     0x00fd,
     0,
@@ -49,28 +49,28 @@ extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_RC_DORIFU = {
     0x02000000,
     0};
 
-daObjDorifuResources sRcDorifuResources[5] = {
-    {&gRcDorifu0ModelFile, &gRcDorifu0CollisionFile, &sObjRcDorifuClps0},
-    {&gRcDorifu1ModelFile, &gRcDorifu1CollisionFile, &sObjRcDorifuClps1},
-    {&gRcDorifu2ModelFile, &gRcDorifu2CollisionFile, &sObjRcDorifuClps2},
-    {&gRcDorifu3ModelFile, &gRcDorifu3CollisionFile, &sObjRcDorifuClps3},
-    {&gRcDorifu4ModelFile, &gRcDorifu4CollisionFile, &sObjRcDorifuClps4}};
+DaObjDorifuResources s_rc_dorifu_resources[5] = {
+    {&g_rc_dorifu0_model_file, &g_rc_dorifu0_collision_file, &s_obj_rc_dorifu_clps0},
+    {&g_rc_dorifu1_model_file, &g_rc_dorifu1_collision_file, &s_obj_rc_dorifu_clps1},
+    {&g_rc_dorifu2_model_file, &g_rc_dorifu2_collision_file, &s_obj_rc_dorifu_clps2},
+    {&g_rc_dorifu3_model_file, &g_rc_dorifu3_collision_file, &s_obj_rc_dorifu_clps3},
+    {&g_rc_dorifu4_model_file, &g_rc_dorifu4_collision_file, &s_obj_rc_dorifu_clps4}};
 
-s32 daObjRc_Dorifu_c::InitResources() {
-    return daObjDorifu_c::InitResources(sRcDorifuResources);
+s32 daObjRc_Dorifu_c::init_resources() {
+    return daObjDorifu_c::init_resources(s_rc_dorifu_resources);
 }
 
-s32 daObjRc_Dorifu_c::CleanupResources() {
-    return daObjDorifu_c::CleanupResources(sRcDorifuResources);
+s32 daObjRc_Dorifu_c::cleanup_resources() {
+    return daObjDorifu_c::cleanup_resources(s_rc_dorifu_resources);
 }
 
-ModelFile gRcDorifu0ModelFile(ASSET_RC_DORIFU0_BMD);
-ModelFile gRcDorifu1ModelFile(ASSET_RC_DORIFU1_BMD);
-ModelFile gRcDorifu2ModelFile(ASSET_RC_DORIFU2_BMD);
-ModelFile gRcDorifu3ModelFile(ASSET_RC_DORIFU3_BMD);
-ModelFile gRcDorifu4ModelFile(ASSET_RC_DORIFU4_BMD);
-ClsnFile gRcDorifu0CollisionFile(ASSET_RC_DORIFU0_KCL);
-ClsnFile gRcDorifu1CollisionFile(ASSET_RC_DORIFU1_KCL);
-ClsnFile gRcDorifu2CollisionFile(ASSET_RC_DORIFU2_KCL);
-ClsnFile gRcDorifu3CollisionFile(ASSET_RC_DORIFU3_KCL);
-ClsnFile gRcDorifu4CollisionFile(ASSET_RC_DORIFU4_KCL);
+ModelFile g_rc_dorifu0_model_file(ASSET_RC_DORIFU0_BMD);
+ModelFile g_rc_dorifu1_model_file(ASSET_RC_DORIFU1_BMD);
+ModelFile g_rc_dorifu2_model_file(ASSET_RC_DORIFU2_BMD);
+ModelFile g_rc_dorifu3_model_file(ASSET_RC_DORIFU3_BMD);
+ModelFile g_rc_dorifu4_model_file(ASSET_RC_DORIFU4_BMD);
+ClsnFile g_rc_dorifu0_collision_file(ASSET_RC_DORIFU0_KCL);
+ClsnFile g_rc_dorifu1_collision_file(ASSET_RC_DORIFU1_KCL);
+ClsnFile g_rc_dorifu2_collision_file(ASSET_RC_DORIFU2_KCL);
+ClsnFile g_rc_dorifu3_collision_file(ASSET_RC_DORIFU3_KCL);
+ClsnFile g_rc_dorifu4_collision_file(ASSET_RC_DORIFU4_KCL);

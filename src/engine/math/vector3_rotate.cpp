@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_trigonometry.h"
 
-void Vec3_RotateX(Vector3 *v, short angle) {
+void vec3_rotate_x(Vector3 *v, short angle) {
     unsigned int i = (unsigned short)angle >> 4;
     short s = FX_SinIdx(i);
     short c = FX_CosIdx(i);
@@ -14,7 +14,7 @@ void Vec3_RotateX(Vector3 *v, short angle) {
     v->z = nz;
 }
 
-void Vec3_RotateY(Vector3 *v, short angle) {
+void vec3_rotate_y(Vector3 *v, short angle) {
     unsigned int i = (unsigned short)angle >> 4;
     short s = FX_SinIdx(i);
     short c = FX_CosIdx(i);
@@ -26,7 +26,7 @@ void Vec3_RotateY(Vector3 *v, short angle) {
     v->z = nz;
 }
 
-void Vec3_RotateZ(Vector3 *v, int angle) {
+void vec3_rotate_z(Vector3 *v, int angle) {
     int i = (unsigned short)angle >> 4;
     int s = FX_SinIdx(i);
     int c = FX_CosIdx(i);

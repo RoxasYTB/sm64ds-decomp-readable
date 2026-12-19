@@ -11,57 +11,57 @@
 struct ShlState;
 
 struct daShl_c : dEnemyBase_c {
-    dCcAc_c mdCc_c;
-    dBgCh_Actr mMeshClsn;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mdCc_c2;
+    dCcAc_c md_cc_c;
+    dBgCh_Actr m_mesh_clsn;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c md_cc_c2;
 
-    ShlState *mState;
+    ShlState *m_state;
 
-    Vector3 mSpawnPos;
-    s16 mSpawnAngleY;
+    Vector3 m_spawn_pos;
+    s16 m_spawn_angle_y;
     u8  pad_3be[0x2];
-    daPly_c *mCarrier;
+    daPly_c *m_carrier;
 
-    u8  mModelIndex;
-    u8  mVariant;
+    u8  m_model_index;
+    u8  m_variant;
 
-    u8  mDespawnTimer;
+    u8  m_despawn_timer;
     u8  pad_3c7[0x1];
-    s32 mParticleHandle_3c8;
-    s32 mParticleHandle_3cc;
-    s32 mParticleHandle_3d0;
-    s32 mParticleHandle_3d4;
-    s32 mSoundHandle;
-    s32 mSoundID;
+    s32 m_particle_handle_3c_8;
+    s32 m_particle_handle_3cc;
+    s32 m_particle_handle_3d_0;
+    s32 m_particle_handle_3d_4;
+    s32 m_sound_handle;
+    s32 m_sound_id;
 
     virtual ~daShl_c() {}
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual void OnPendingDestroy();
-    virtual int  OnYoshiTryEat();
+    virtual void on_pending_destroy();
+    virtual int  on_yoshi_try_eat();
 
-    void VanishOnWater();
-    void UpdateRideTrail();
-    void HandlePlayerTouch();
-    void UpdateModelAndShadow();
-    int OnKicked(dActor_c *kicker);
-    int OnJumpedOn(dActor_c *player);
-    int St_Held_Main();
-    int St_Held_Init();
-    int St_Ridden_Main();
-    int St_Ridden_Init();
-    int St_Sliding_Main();
-    int St_Sliding_Init();
-    int St_Idle_Main();
-    int St_Idle_Init();
-    int SetState(ShlState *state);
+    void vanish_on_water();
+    void update_ride_trail();
+    void handle_player_touch();
+    void update_model_and_shadow();
+    int on_kicked(dActor_c *kicker);
+    int on_jumped_on(dActor_c *player);
+    int st_held_main();
+    int st_held_init();
+    int st_ridden_main();
+    int st_ridden_init();
+    int st_sliding_main();
+    int st_sliding_init();
+    int st_idle_main();
+    int st_idle_init();
+    int set_state(ShlState *state);
 };
 
-typedef char daShl_c_size_must_be_0x3e0[sizeof(daShl_c) == 0x3e0 ? 1 : -1];
+typedef char DaShlCSizeMustBe0x3e0[sizeof(daShl_c) == 0x3e0 ? 1 : -1];
 
 #endif

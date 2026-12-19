@@ -10,184 +10,184 @@
 #include "engine/math/calc.h"
 
 extern "C" {
-extern dBgCh_Lin gKcMbgScratchLine;
+extern dBgCh_Lin g_kc_mbg_scratch_line;
 }
 
 dBgW_KcMbgSclY::dBgW_KcMbgSclY() {}
 
 dBgW_KcMbgSclY::~dBgW_KcMbgSclY() {}
 
-void dBgW_KcMbgSclY::SetFile(KCL_File *file, const Matrix4x3 &mat, fx32 scale, s16 angY,
-                             CLPS_Block &clps) {
-    dBgW_KcMbg::SetFile(file, mat, scale, angY, clps);
-    scaleY = FX32_ONE;
-    invScaleY = FX32_ONE;
+void dBgW_KcMbgSclY::set_file(KCLFile *file, const Matrix4x3 &mat, fx32 scale, s16 ang_y,
+                             CLPSBlock &clps) {
+    dBgW_KcMbg::set_file(file, mat, scale, ang_y, clps);
+    scale_y = FX32_ONE;
+    inv_scale_y = FX32_ONE;
 }
 
-void dBgW_KcMbgSclY::SetScaleY(fx32 newScaleY) {
-    scaleY = newScaleY;
-    if (scaleY == 0)
+void dBgW_KcMbgSclY::set_scale_y(fx32 new_scale_y) {
+    scale_y = new_scale_y;
+    if (scale_y == 0)
         return;
-    invScaleY = FX_Inv(scaleY);
+    inv_scale_y = FX_Inv(scale_y);
 }
 
-s32 dBgW_KcMbgSclY::GetScaleY() {
-    return scaleY;
+s32 dBgW_KcMbgSclY::get_scale_y() {
+    return scale_y;
 }
 
-void dBgW_KcMbgSclY::ToColliderSpace(Vector3 *worldPos, Vector3 *localPos) {
-    MTX_MultVec43(worldPos, &invScaledMat, localPos);
-    fx32 inverseVerticalScale = invScaleY;
-    if (inverseVerticalScale == FX32_ONE)
+void dBgW_KcMbgSclY::to_collider_space(Vector3 *world_pos, Vector3 *local_pos) {
+    MTX_MultVec43(world_pos, &inv_scaled_mat, local_pos);
+    fx32 inverse_vertical_scale = inv_scale_y;
+    if (inverse_vertical_scale == FX32_ONE)
         return;
-    localPos->y = FX_MUL(localPos->y, inverseVerticalScale);
+    local_pos->y = FX_MUL(local_pos->y, inverse_vertical_scale);
 }
 
-void dBgW_KcMbgSclY::ToWorldSpace(Vector3 *localPos, Vector3 *worldPos) {
-    Vector3 scaledPos;
-    scaledPos.x = localPos->x;
-    scaledPos.y = localPos->y;
-    scaledPos.z = localPos->z;
-    if (scaleY != FX32_ONE) {
-        fx32 verticalScale = scaleY;
-        scaledPos.y = FX_MUL(scaledPos.y, verticalScale);
+void dBgW_KcMbgSclY::to_world_space(Vector3 *local_pos, Vector3 *world_pos) {
+    Vector3 scaled_pos;
+    scaled_pos.x = local_pos->x;
+    scaled_pos.y = local_pos->y;
+    scaled_pos.z = local_pos->z;
+    if (scale_y != FX32_ONE) {
+        fx32 vertical_scale = scale_y;
+        scaled_pos.y = FX_MUL(scaled_pos.y, vertical_scale);
     }
-    MTX_MultVec43(&scaledPos, &newScaledMat, worldPos);
+    MTX_MultVec43(&scaled_pos, &new_scaled_mat, world_pos);
 }
 
-void dBgW_KcMbgSclY::Virtual08() {}
+void dBgW_KcMbgSclY::virtual08() {}
 
-int dBgW_KcMbgSclY::DetectClsn(dBgCh_Gnd &ground) {
-    Vector3 localStart;
-    Vector3 probePos;
-    Vector3 localEnd;
-    Vector3 lineEnd;
+int dBgW_KcMbgSclY::detect_clsn(dBgCh_Gnd &ground) {
+    Vector3 local_start;
+    Vector3 probe_pos;
+    Vector3 local_end;
+    Vector3 line_end;
 
-    ground.GetClsnPos(probePos);
-    lineEnd = probePos;
+    ground.get_clsn_pos(probe_pos);
+    line_end = probe_pos;
 
-    int probeHeight = ground.mProbeHeight;
-    if (ground.hasClsn != 0) {
-        int distanceToHit = probePos.y - ground.clsnY;
-        if (distanceToHit < probeHeight)
-            probeHeight = distanceToHit;
+    int probe_height = ground.m_probe_height;
+    if (ground.has_clsn != 0) {
+        int distance_to_hit = probe_pos.y - ground.clsn_y;
+        if (distance_to_hit < probe_height)
+            probe_height = distance_to_hit;
     }
-    lineEnd.y -= probeHeight;
+    line_end.y -= probe_height;
 
-    ToColliderSpace(&probePos, &localStart);
-    ToColliderSpace(&lineEnd, &localEnd);
+    to_collider_space(&probe_pos, &local_start);
+    to_collider_space(&line_end, &local_end);
 
     dBgCh_Lin ray;
-    ray.SetObjAndLine(localStart, localEnd, 0);
+    ray.set_obj_and_line(local_start, local_end, 0);
     (dBgCh &)ray = ground;
 
-    int hit = dBgW_Kc::DetectClsn(ray);
+    int hit = dBgW_Kc::detect_clsn(ray);
     if (hit != 0) {
-        Vector3 clsnPos = ray.GetClsnPos();
-        Vector3 worldPos;
-        ToWorldSpace(&clsnPos, &worldPos);
+        Vector3 clsn_pos = ray.get_clsn_pos();
+        Vector3 world_pos;
+        to_world_space(&clsn_pos, &world_pos);
         (dBgPi &)ground = (dBgPi &)ray;
-        ground.clsnY = worldPos.y;
-        ground.hasClsn = 1;
+        ground.clsn_y = world_pos.y;
+        ground.has_clsn = 1;
     }
     return hit;
 }
 
-int dBgW_KcMbgSclY::DetectClsn(dBgCh_SphCrr &sphere) {
+int dBgW_KcMbgSclY::detect_clsn(dBgCh_SphCrr &sphere) {
     Vector3 centre;
-    Vector3 localCentre;
-    Vector3 localMin, localMax;
-    Vector3 scaledMin, scaledMax;
-    int inverseScale;
-    int localRadius;
-    int localExtraExtent;
+    Vector3 local_centre;
+    Vector3 local_min, local_max;
+    Vector3 scaled_min, scaled_max;
+    int inverse_scale;
+    int local_radius;
+    int local_extra_extent;
     int hit;
 
-    sphere.GetCentre(centre);
-    ToColliderSpace(&centre, &localCentre);
+    sphere.get_centre(centre);
+    to_collider_space(&centre, &local_centre);
 
-    inverseScale = invScale;
-    localRadius = FX_MUL(sphere.radius, inverseScale);
-    localExtraExtent = FX_MUL(sphere.mWallRejectHalfExtent, inverseScale);
+    inverse_scale = inv_scale;
+    local_radius = FX_MUL(sphere.radius, inverse_scale);
+    local_extra_extent = FX_MUL(sphere.m_wall_reject_half_extent, inverse_scale);
 
-    dBgCh_SphCrr localSphere;
-    localSphere.SetObjAndSphere(localCentre, localRadius, 0);
-    localSphere.mWallRejectHalfExtent = localExtraExtent;
-    localSphere.SetQueryFlags(sphere.flags);
-    (dBgCh &)localSphere = sphere;
-    hit = dBgW_Kc::DetectClsn(localSphere);
+    dBgCh_SphCrr local_sphere;
+    local_sphere.set_obj_and_sphere(local_centre, local_radius, 0);
+    local_sphere.m_wall_reject_half_extent = local_extra_extent;
+    local_sphere.set_query_flags(sphere.flags);
+    (dBgCh &)local_sphere = sphere;
+    hit = dBgW_Kc::detect_clsn(local_sphere);
     if (hit) {
-        localSphere.GetPushOutBounds(&localMin, &localMax);
-        scaledMin.x = FX_MUL(localMin.x, scale);
-        scaledMin.y = FX_MUL(localMin.y, scale);
-        scaledMin.z = FX_MUL(localMin.z, scale);
-        scaledMax.x = FX_MUL(localMax.x, scale);
-        scaledMax.y = FX_MUL(localMax.y, scale);
-        scaledMax.z = FX_MUL(localMax.z, scale);
-        sphere.ExpandPushOutBounds(scaledMin.x, scaledMin.y, scaledMin.z, scaledMax.x, scaledMax.y,
-                                   scaledMax.z);
-        (dBgPi &)sphere = (dBgPi &)localSphere;
+        local_sphere.get_push_out_bounds(&local_min, &local_max);
+        scaled_min.x = FX_MUL(local_min.x, scale);
+        scaled_min.y = FX_MUL(local_min.y, scale);
+        scaled_min.z = FX_MUL(local_min.z, scale);
+        scaled_max.x = FX_MUL(local_max.x, scale);
+        scaled_max.y = FX_MUL(local_max.y, scale);
+        scaled_max.z = FX_MUL(local_max.z, scale);
+        sphere.expand_push_out_bounds(scaled_min.x, scaled_min.y, scaled_min.z, scaled_max.x, scaled_max.y,
+                                   scaled_max.z);
+        (dBgPi &)sphere = (dBgPi &)local_sphere;
         sphere.flags |= 1;
-        if (localSphere.flags & SPHCRR_FLOOR) {
+        if (local_sphere.flags & SPHCRR_FLOOR) {
             if (sphere.flags & SPHCRR_FLOOR) {
                 hit &= ~1;
             } else {
-                sphere.SetFloorResult(*localSphere.GetFloorResult());
+                sphere.set_floor_result(*local_sphere.get_floor_result());
             }
             sphere.flags |= SPHCRR_FLOOR;
-            if (sphere.mFloorNormal.y < localSphere.mFloorNormal.y) {
-                sphere.SetFloorNormal(&localSphere.mFloorNormal.x);
+            if (sphere.m_floor_normal.y < local_sphere.m_floor_normal.y) {
+                sphere.set_floor_normal(&local_sphere.m_floor_normal.x);
             }
         }
-        if (localSphere.flags & SPHCRR_WALL) {
-            sphere.SetWallResult(*localSphere.GetWallResult());
+        if (local_sphere.flags & SPHCRR_WALL) {
+            sphere.set_wall_result(*local_sphere.get_wall_result());
             sphere.flags |= SPHCRR_WALL;
         }
-        if (localSphere.flags & SPHCRR_UNDERSIDE) {
-            sphere.SetUnderResult(*localSphere.GetUnderResult());
+        if (local_sphere.flags & SPHCRR_UNDERSIDE) {
+            sphere.set_under_result(*local_sphere.get_under_result());
             sphere.flags |= SPHCRR_UNDERSIDE;
         }
     }
     return hit;
 }
 
-int dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin &ray) {
-    Vector3 start, end, worldPos;
+int dBgW_KcMbgSclY::detect_clsn(dBgCh_Lin &ray) {
+    Vector3 start, end, world_pos;
 
-    ToColliderSpace(&ray.start, &start);
-    ToColliderSpace(&ray.lineEnd, &end);
+    to_collider_space(&ray.start, &start);
+    to_collider_space(&ray.line_end, &end);
 
-    u8 hadClsn = ray.hasClsn;
-    gKcMbgScratchLine.SetObjAndLine(start, end, 0);
-    if (hadClsn != 0)
-        gKcMbgScratchLine.hasClsn = 1;
-    (dBgCh &)gKcMbgScratchLine = ray;
+    u8 had_clsn = ray.has_clsn;
+    g_kc_mbg_scratch_line.set_obj_and_line(start, end, 0);
+    if (had_clsn != 0)
+        g_kc_mbg_scratch_line.has_clsn = 1;
+    (dBgCh &)g_kc_mbg_scratch_line = ray;
 
-    int hit = dBgW_Kc::DetectClsn(gKcMbgScratchLine);
+    int hit = dBgW_Kc::detect_clsn(g_kc_mbg_scratch_line);
     if (hit != 0) {
-        fx32 dist = gKcMbgScratchLine.clsnDist;
-        ToWorldSpace(&gKcMbgScratchLine.lineEnd, &worldPos);
-        ray.SetClsnPos(worldPos);
-        ray.clsnDist = dist;
-        (dBgPi &)ray = gKcMbgScratchLine;
-        ray.hasClsn = 1;
+        fx32 dist = g_kc_mbg_scratch_line.clsn_dist;
+        to_world_space(&g_kc_mbg_scratch_line.line_end, &world_pos);
+        ray.set_clsn_pos(world_pos);
+        ray.clsn_dist = dist;
+        (dBgPi &)ray = g_kc_mbg_scratch_line;
+        ray.has_clsn = 1;
     }
     return hit;
 }
 
-void dBgW_KcMbgSclY::GetNormal(s16 triID, Vector3 &res) {
-    KCL_File *mesh = kclFile;
-    u16 normalIndex = mesh->tris[triID].normalIdx;
-    s16 *packedNormal = mesh->normals[normalIndex];
+void dBgW_KcMbgSclY::get_normal(s16 tri_id, Vector3 &res) {
+    KCLFile *mesh = kcl_file;
+    u16 normal_index = mesh->tris[tri_id].normal_idx;
+    s16 *packed_normal = mesh->normals[normal_index];
     Vector3 normal;
-    fx32 verticalScale;
-    normal.x = packedNormal[0] << 2;
-    normal.y = packedNormal[1] << 2;
-    normal.z = packedNormal[2] << 2;
-    verticalScale = scaleY;
-    normal.x = FX_MUL(normal.x, verticalScale);
-    verticalScale = scaleY;
-    normal.z = FX_MUL(normal.z, verticalScale);
+    fx32 vertical_scale;
+    normal.x = packed_normal[0] << 2;
+    normal.y = packed_normal[1] << 2;
+    normal.z = packed_normal[2] << 2;
+    vertical_scale = scale_y;
+    normal.x = FX_MUL(normal.x, vertical_scale);
+    vertical_scale = scale_y;
+    normal.z = FX_MUL(normal.z, vertical_scale);
     VEC_Normalize(&normal, &normal);
-    LocalToWorldDirection(normal, res);
+    local_to_world_direction(normal, res);
 }

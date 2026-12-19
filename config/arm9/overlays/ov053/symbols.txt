@@ -1,58 +1,58 @@
-sKurikingDownTexSrtAnimKeyRotations kind:data(any) addr:0x021111a0
-sKurikingAngerTexSrtAnimKeyRotations kind:data(any) addr:0x021111a4
-sKurikingDamageTexSrtAnimKeyRotations kind:data(any) addr:0x021111a8
-sKurikingWalkTexSrtAnimKeyRotations kind:data(any) addr:0x021111ac
-sKurikingUnplayedTexSrtAnimKeyRotations kind:data(any) addr:0x021111b0
-sExMarioArea0TexAnimRotations kind:data(any) addr:0x021111b4
-sKurikingSerchWaitTexSrtAnimKeyRotations kind:data(any) addr:0x021111b8
-sKurikingDownStartTexSrtAnimKeyRotations kind:data(any) addr:0x021111bc
-sKurikingDownStartTexSrtAnimKeyScales kind:data(any) addr:0x021111c0
-sKurikingWalkTexSrtAnimKeyScales kind:data(any) addr:0x021111c4
-sKurikingDownTexSrtAnimKeyScales kind:data(any) addr:0x021111c8
-sExMarioArea0TexAnimScales kind:data(any) addr:0x021111cc
-sKurikingDamageTexSrtAnimKeyScales kind:data(any) addr:0x021111d0
-sKurikingSerchWaitTexSrtAnimKeyScales kind:data(any) addr:0x021111d4
-sKurikingAngerTexSrtAnimKeyScales kind:data(any) addr:0x021111d8
-sKurikingUnplayedTexSrtAnimKeyScales kind:data(any) addr:0x021111dc
-sExMarioArea0TexAnimMaterials kind:data(any) addr:0x021111e0
-sKurikingSerchWaitTexSrtAnimMaterials kind:data(any) addr:0x021111fc
-sKurikingDamageTexSrtAnimMaterials kind:data(any) addr:0x02111234
-sKurikingDownStartTexSrtAnimMaterials kind:data(any) addr:0x0211126c
-sKurikingUnplayedTexSrtAnimMaterials kind:data(any) addr:0x021112a4
-sKurikingDownTexSrtAnimMaterials kind:data(any) addr:0x021112dc
-sKurikingAngerTexSrtAnimMaterials kind:data(any) addr:0x02111314
-sKurikingWalkTexSrtAnimMaterials kind:data(any) addr:0x0211134c
-sKurikingMaterialAnimMaterials kind:data(any) addr:0x02111384
-sKurikingDownTexSrtAnimKeyTranslations kind:data(any) addr:0x021113c0
-sKurikingWalkTexSrtAnimKeyTranslations kind:data(any) addr:0x02111404
-sKurikingDownStartTexSrtAnimKeyTranslations kind:data(any) addr:0x021114f8
-sKurikingDamageTexSrtAnimKeyTranslations kind:data(any) addr:0x021115ec
-sKurikingUnplayedTexSrtAnimKeyTranslations kind:data(any) addr:0x02111750
-sKurikingMaterialAnimKeyValues kind:data(any) addr:0x0211194c
-sKurikingAngerTexSrtAnimKeyTranslations kind:data(any) addr:0x02111b68
-sExMarioArea0TexAnimTranslations kind:data(any) addr:0x02111dc4
-sKurikingSerchWaitTexSrtAnimKeyTranslations kind:data(any) addr:0x02112098
-sExMarioMinimapTiles kind:data(any) addr:0x02112380
-sExMarioObjTable kind:data(any) addr:0x02112384
-sExMarioArea0ObjSubTables kind:data(any) addr:0x0211238c
-sExMarioArea0TexAnimMaterialName kind:data(any) addr:0x02112394
-sExMarioArea0ObjTable kind:data(any) addr:0x0211239c
-sKurikingFaceMaterialName kind:data(any) addr:0x021123a4
-sKurikingEyeLMaterialName kind:data(any) addr:0x021123b0
-sKurikingEyeRMaterialName kind:data(any) addr:0x021123bc
-sExMarioAreas kind:data(any) addr:0x021123c8
-sExMarioArea0Objects kind:data(any) addr:0x021123d4
-sExMarioEntrances kind:data(any) addr:0x021123e4
-gKurikingMaterialAnimationFile kind:data(any) addr:0x021123f4 ambiguous
-gKurikingAngerTexSrtAnimation kind:data(any) addr:0x02112404 ambiguous
-sExMarioArea0TexAnim kind:data(any) addr:0x0211241c
-gKurikingSerchWaitTexSrtAnimation kind:data(any) addr:0x02112434 ambiguous
-gKurikingDamageTexSrtAnimation kind:data(any) addr:0x0211244c ambiguous
-gKurikingDownStartTexSrtAnimation kind:data(any) addr:0x02112464 ambiguous
-sExMarioObjSubTables kind:data(any) addr:0x0211247c
-gKurikingUnplayedTexSrtAnimation kind:data(any) addr:0x02112494 ambiguous
-gKurikingWalkTexSrtAnimation kind:data(any) addr:0x021124ac ambiguous
-gKurikingDownTexSrtAnimation kind:data(any) addr:0x021124c4 ambiguous
-sExMarioViews kind:data(any) addr:0x021124dc
-sExMarioLevelInfo kind:data(any) addr:0x021124f8 ambiguous
-sExMarioClps kind:data(any) addr:0x02112514
+s_kuriking_down_tex_srt_anim_key_rotations kind:data(any) addr:0x021111a0
+s_kuriking_anger_tex_srt_anim_key_rotations kind:data(any) addr:0x021111a4
+s_kuriking_damage_tex_srt_anim_key_rotations kind:data(any) addr:0x021111a8
+s_kuriking_walk_tex_srt_anim_key_rotations kind:data(any) addr:0x021111ac
+s_kuriking_unplayed_tex_srt_anim_key_rotations kind:data(any) addr:0x021111b0
+s_ex_mario_area0_tex_anim_rotations kind:data(any) addr:0x021111b4
+s_kuriking_serch_wait_tex_srt_anim_key_rotations kind:data(any) addr:0x021111b8
+s_kuriking_down_start_tex_srt_anim_key_rotations kind:data(any) addr:0x021111bc
+s_kuriking_down_start_tex_srt_anim_key_scales kind:data(any) addr:0x021111c0
+s_kuriking_walk_tex_srt_anim_key_scales kind:data(any) addr:0x021111c4
+s_kuriking_down_tex_srt_anim_key_scales kind:data(any) addr:0x021111c8
+s_ex_mario_area0_tex_anim_scales kind:data(any) addr:0x021111cc
+s_kuriking_damage_tex_srt_anim_key_scales kind:data(any) addr:0x021111d0
+s_kuriking_serch_wait_tex_srt_anim_key_scales kind:data(any) addr:0x021111d4
+s_kuriking_anger_tex_srt_anim_key_scales kind:data(any) addr:0x021111d8
+s_kuriking_unplayed_tex_srt_anim_key_scales kind:data(any) addr:0x021111dc
+s_ex_mario_area0_tex_anim_materials kind:data(any) addr:0x021111e0
+s_kuriking_serch_wait_tex_srt_anim_materials kind:data(any) addr:0x021111fc
+s_kuriking_damage_tex_srt_anim_materials kind:data(any) addr:0x02111234
+s_kuriking_down_start_tex_srt_anim_materials kind:data(any) addr:0x0211126c
+s_kuriking_unplayed_tex_srt_anim_materials kind:data(any) addr:0x021112a4
+s_kuriking_down_tex_srt_anim_materials kind:data(any) addr:0x021112dc
+s_kuriking_anger_tex_srt_anim_materials kind:data(any) addr:0x02111314
+s_kuriking_walk_tex_srt_anim_materials kind:data(any) addr:0x0211134c
+s_kuriking_material_anim_materials kind:data(any) addr:0x02111384
+s_kuriking_down_tex_srt_anim_key_translations kind:data(any) addr:0x021113c0
+s_kuriking_walk_tex_srt_anim_key_translations kind:data(any) addr:0x02111404
+s_kuriking_down_start_tex_srt_anim_key_translations kind:data(any) addr:0x021114f8
+s_kuriking_damage_tex_srt_anim_key_translations kind:data(any) addr:0x021115ec
+s_kuriking_unplayed_tex_srt_anim_key_translations kind:data(any) addr:0x02111750
+s_kuriking_material_anim_key_values kind:data(any) addr:0x0211194c
+s_kuriking_anger_tex_srt_anim_key_translations kind:data(any) addr:0x02111b68
+s_ex_mario_area0_tex_anim_translations kind:data(any) addr:0x02111dc4
+s_kuriking_serch_wait_tex_srt_anim_key_translations kind:data(any) addr:0x02112098
+s_ex_mario_minimap_tiles kind:data(any) addr:0x02112380
+s_ex_mario_obj_table kind:data(any) addr:0x02112384
+s_ex_mario_area0_obj_sub_tables kind:data(any) addr:0x0211238c
+s_ex_mario_area0_tex_anim_material_name kind:data(any) addr:0x02112394
+s_ex_mario_area0_obj_table kind:data(any) addr:0x0211239c
+s_kuriking_face_material_name kind:data(any) addr:0x021123a4
+s_kuriking_eye_l_material_name kind:data(any) addr:0x021123b0
+s_kuriking_eye_r_material_name kind:data(any) addr:0x021123bc
+s_ex_mario_areas kind:data(any) addr:0x021123c8
+s_ex_mario_area0_objects kind:data(any) addr:0x021123d4
+s_ex_mario_entrances kind:data(any) addr:0x021123e4
+g_kuriking_material_animation_file kind:data(any) addr:0x021123f4 ambiguous
+g_kuriking_anger_tex_srt_animation kind:data(any) addr:0x02112404 ambiguous
+s_ex_mario_area0_tex_anim kind:data(any) addr:0x0211241c
+g_kuriking_serch_wait_tex_srt_animation kind:data(any) addr:0x02112434 ambiguous
+g_kuriking_damage_tex_srt_animation kind:data(any) addr:0x0211244c ambiguous
+g_kuriking_down_start_tex_srt_animation kind:data(any) addr:0x02112464 ambiguous
+s_ex_mario_obj_sub_tables kind:data(any) addr:0x0211247c
+g_kuriking_unplayed_tex_srt_animation kind:data(any) addr:0x02112494 ambiguous
+g_kuriking_walk_tex_srt_animation kind:data(any) addr:0x021124ac ambiguous
+g_kuriking_down_tex_srt_animation kind:data(any) addr:0x021124c4 ambiguous
+s_ex_mario_views kind:data(any) addr:0x021124dc
+s_ex_mario_level_info kind:data(any) addr:0x021124f8 ambiguous
+s_ex_mario_clps kind:data(any) addr:0x02112514

@@ -10,30 +10,30 @@
 struct daObjDlPyramid_c : dBgActor_c {
     u8 pad_31e[0x2];
 
-    dExtSimpleModel_c mTopModel;
+    dExtSimpleModel_c m_top_model;
 
-    Matrix4x3 mClsnMat2;
-    Vector3 mHomePos;
-    s32 mSpinParticleID;
-    s16 mAngVelY;
-    u16 mStateTimer;
-    u16 mSoundTimer;
-    u8 mNumTagsTriggered;
-    u8 mState;
+    Matrix4x3 m_clsn_mat2;
+    Vector3 m_home_pos;
+    s32 m_spin_particle_id;
+    s16 m_ang_vel_y;
+    u16 m_state_timer;
+    u16 m_sound_timer;
+    u8 m_num_tags_triggered;
+    u8 m_state;
 
     virtual ~daObjDlPyramid_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void FinishDescent();
-    void Descend();
-    void UpdateClsnMatrix();
-    void UpdateModelMatrix();
+    void finish_descent();
+    void descend();
+    void update_clsn_matrix();
+    void update_model_matrix();
 };
 
-typedef char daObjDlPyramid_c_size_must_be_0x3b8[sizeof(daObjDlPyramid_c) == 0x3b8 ? 1 : -1];
+typedef char DaObjDlPyramidCSizeMustBe0x3b8[sizeof(daObjDlPyramid_c) == 0x3b8 ? 1 : -1];
 
 #endif

@@ -1,10 +1,10 @@
 #include "menu/util/tween.h"
 #include "menu/util/menu_math.h"
 
-int Tween_Update(Ov007Tween *tween) {
+int tween_update(Ov007Tween *tween) {
     s16 fraction;
     int value;
-    int startValue;
+    int start_value;
     s32 *slot;
 
     if (tween->state == TWEEN_ARRIVED) {
@@ -14,21 +14,21 @@ int Tween_Update(Ov007Tween *tween) {
         case TWEEN_BLEND:
             fraction = tween->t;
             value = tween->to;
-            startValue = tween->from;
+            start_value = tween->from;
             if (fraction < FX32_ONE) {
                 if (fraction <= 0)
-                    value = startValue;
+                    value = start_value;
                 else
-                    value = (int)(((s64)(FX32_ONE - fraction) * startValue + (s64)fraction * value) >> 12);
+                    value = (int)(((s64)(FX32_ONE - fraction) * start_value + (s64)fraction * value) >> 12);
             }
             slot = tween->out;
             *slot = value;
-            Tween_StepBlend(tween);
+            tween_step_blend(tween);
             break;
         case TWEEN_STEP: {
             int current;
             int target;
-            int maxStep;
+            int max_step;
             int offset;
             int distance;
             int direction;
@@ -36,13 +36,13 @@ int Tween_Update(Ov007Tween *tween) {
 
             current = *tween->out;
             target = tween->to;
-            maxStep = tween->step;
+            max_step = tween->step;
             offset = target - current;
             if (offset >= 0)
                 distance = offset;
             else
                 distance = -offset;
-            if (distance <= maxStep) {
+            if (distance <= max_step) {
                 *tween->out = target;
                 arrived = 1;
             } else {
@@ -50,7 +50,7 @@ int Tween_Update(Ov007Tween *tween) {
                     direction = 1;
                 else
                     direction = -1;
-                *tween->out = maxStep * direction + current;
+                *tween->out = max_step * direction + current;
                 arrived = 0;
             }
             if (arrived != 0)

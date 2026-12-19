@@ -3,16 +3,16 @@
 #include "minigame/minigame_scene_base.h"
 #include "engine/math/vector_2d.h"
 
-struct dScMgAmida_c_Piece {
-    dScMgAmida_c_Piece() {}
-    ~dScMgAmida_c_Piece() {}
+struct DScMgAmidaCPiece {
+    DScMgAmidaCPiece() {}
+    ~DScMgAmidaCPiece() {}
 
     Vector2 pos;
     Vector2 vel;
     s32 timer;
     u8  active;
 };
-typedef char dScMgAmida_c_Piece_size_must_be_0x18[sizeof(dScMgAmida_c_Piece) == 0x18 ? 1 : -1];
+typedef char DScMgAmidaCPieceSizeMustBe0x18[sizeof(DScMgAmidaCPiece) == 0x18 ? 1 : -1];
 
 struct dScMgAmida_c : dScMgBase_c {
     struct Point {
@@ -24,97 +24,97 @@ struct dScMgAmida_c : dScMgBase_c {
     };
 
     virtual ~dScMgAmida_c();
-    virtual s32  InitResources();
-    virtual void AfterCleanupResources(u32 vfSuccess);
+    virtual s32  init_resources();
+    virtual void after_cleanup_resources(u32 vf_success);
     virtual s32  Behavior();
     virtual s32  Render();
 
-    virtual void StartRound(int arg);
-    virtual void InitSubScreenBg();
-    virtual void PaintSquare(int cx, int cy, int colour, int size);
-    virtual int  IsAltVariant();
-    virtual int IsVariant2();
+    virtual void start_round(int arg);
+    virtual void init_sub_screen_bg();
+    virtual void paint_square(int cx, int cy, int colour, int size);
+    virtual int  is_alt_variant();
+    virtual int is_variant2();
 
-    void ShuffleGoals(int count);
-    void ClearStroke();
-    void CheckHurryButton();
-    void CheckEdgeBoost();
-    void HandlePen();
-    int  ProbeRung(Point p1, Point p2);
-    int  StepWalker(int walker, int dir);
-    void StepWalkers();
-    void InitWalkers();
-    void SetupRound();
-    void RenderBoard();
-    void RenderBoardAlt();
+    void shuffle_goals(int count);
+    void clear_stroke();
+    void check_hurry_button();
+    void check_edge_boost();
+    void handle_pen();
+    int  probe_rung(Point p1, Point p2);
+    int  step_walker(int walker, int dir);
+    void step_walkers();
+    void init_walkers();
+    void setup_round();
+    void render_board();
+    void render_board_alt();
 
-    Vector2 mWalkerCell[4];
-    s8  mWalkerMark[4];
-    s32 mWalkerDir[4];
-    s32 mLanePerm[4];
-    s32 mLaneWants[4];
-    s8  mWalkerDone[4];
-    s32 mWalkerDelay[4];
-    s32 mWalkerCount;
-    s32 mWalkersDone;
-    s32 mState;               
-    u8  mFinished;            
-    u8  mRoundFailed;         
+    Vector2 m_walker_cell[4];
+    s8  m_walker_mark[4];
+    s32 m_walker_dir[4];
+    s32 m_lane_perm[4];
+    s32 m_lane_wants[4];
+    s8  m_walker_done[4];
+    s32 m_walker_delay[4];
+    s32 m_walker_count;
+    s32 m_walkers_done;
+    s32 m_state;               
+    u8  m_finished;            
+    u8  m_round_failed;         
     u8  pad_46d6[0x2];
 
-    Point mLineStart;
-    Point mLineEnd;
-    Point mPenStart;
-    Point mPen;
-    Point mPrev;
-    s32 mLineEndY;            
-    u8  mLineStartSet;
-    u8  mLineEndSet;
-    u8  mLineCommit;
-    u8  mSetupInk;            
+    Point m_line_start;
+    Point m_line_end;
+    Point m_pen_start;
+    Point m_pen;
+    Point m_prev;
+    s32 m_line_end_y;            
+    u8  m_line_start_set;
+    u8  m_line_end_set;
+    u8  m_line_commit;
+    u8  m_setup_ink;            
 
-    u8  mProbeMode;
-    u8  mProbeHit;
-    u8  mLineCount;
+    u8  m_probe_mode;
+    u8  m_probe_hit;
+    u8  m_line_count;
     u8  pad_470b;
-    u8 *mStrokeGrid;          
+    u8 *m_stroke_grid;          
 
-    u8 *mInkGrid;             
-    s32 mLaneResult[4];       
-    Vector2 mLanePos[4];      
-    Vector2 mLaneVel[4];      
-    s32 mFinaleTimer;
-    dScMgAmida_c_Piece mPieces[0x80];
-    s32 mScrollSpeed;          
-    s32 mScrollAccum;          
-    s32 mUnusedRoundFlag;
-    s32 mRoundCount;           
-    s32 mLaneFlashTimer[4];   
-    s32 mLaneFlashFrame[4];
-    u8  mLaneFlashFlag[4];    
-    s32 mLaneAnimTimer[4];    
-    s32 mLaneAnimFrame[4];    
-    u16 mBgScrollPhase;        
+    u8 *m_ink_grid;             
+    s32 m_lane_result[4];       
+    Vector2 m_lane_pos[4];      
+    Vector2 m_lane_vel[4];      
+    s32 m_finale_timer;
+    DScMgAmidaCPiece m_pieces[0x80];
+    s32 m_scroll_speed;          
+    s32 m_scroll_accum;          
+    s32 m_unused_round_flag;
+    s32 m_round_count;           
+    s32 m_lane_flash_timer[4];   
+    s32 m_lane_flash_frame[4];
+    u8  m_lane_flash_flag[4];    
+    s32 m_lane_anim_timer[4];    
+    s32 m_lane_anim_frame[4];    
+    u16 m_bg_scroll_phase;        
     u8  pad_53be[0x2];
-    s32 mResultWaitTimer;
-    s32 mStartBannerTimer;      
-    u8  mPenTapped;
+    s32 m_result_wait_timer;
+    s32 m_start_banner_timer;      
+    u8  m_pen_tapped;
     u8  pad_53c9[0x3];
-    s32 mPenSoundHandle;
-    s32 mEndDelayTimer;         
-    s32 mPatternIndex;          
-    s32 mEdgeBoostCount;       
-    u8  mEdgeBoost;            
-    u8  mHurry;                
-    u8  mPenLocked;
+    s32 m_pen_sound_handle;
+    s32 m_end_delay_timer;         
+    s32 m_pattern_index;          
+    s32 m_edge_boost_count;       
+    u8  m_edge_boost;            
+    u8  m_hurry;                
+    u8  m_pen_locked;
     u8  pad_53df;
-    s32 mRoundTimer;             
-    s32 mLineColor;
-    s32 mScore;                  
+    s32 m_round_timer;             
+    s32 m_line_color;
+    s32 m_score;                  
     u8  pad_53ec[0x10];
 };
 
-typedef char dScMgAmida_c_Point_size_must_be_0x8[sizeof(dScMgAmida_c::Point) == 0x8 ? 1 : -1];
-typedef char dScMgAmida_c_size_must_be_0x53fc[sizeof(dScMgAmida_c) == 0x53fc ? 1 : -1];
+typedef char DScMgAmidaCPointSizeMustBe0x8[sizeof(dScMgAmida_c::Point) == 0x8 ? 1 : -1];
+typedef char DScMgAmidaCSizeMustBe0x53fc[sizeof(dScMgAmida_c) == 0x53fc ? 1 : -1];
 
 #endif

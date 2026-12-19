@@ -11,9 +11,9 @@ typedef struct Ov007SpriteItem {
     short half8;
     u8 margin;
 #ifdef __cplusplus
-    static Ov007SpriteItem *Create(int animCount);
-    void CullOffscreen();
-    void Destroy();
+    static Ov007SpriteItem *create(int anim_count);
+    void cull_offscreen();
+    void destroy();
     void Reset();
 #endif
 } Ov007SpriteItem;
@@ -28,13 +28,13 @@ typedef struct Ov007SpriteGroup {
     int word10;
     int word14;
 #ifdef __cplusplus
-    void AddToList(Ov007OamList *list);
-    static Ov007SpriteGroup *Create(int *layout, int extraAnims);
-    void Destroy();
+    void add_to_list(Ov007OamList *list);
+    static Ov007SpriteGroup *create(int *layout, int extra_anims);
+    void destroy();
 #endif
 } Ov007SpriteGroup;
 
-typedef char Ov007SpriteItem_size_must_be_0xc[sizeof(Ov007SpriteItem) == 0xc ? 1 : -1];
-typedef char Ov007SpriteGroup_size_must_be_0x18[sizeof(Ov007SpriteGroup) == 0x18 ? 1 : -1];
+typedef char Ov007SpriteItemSizeMustBe0xc[sizeof(Ov007SpriteItem) == 0xc ? 1 : -1];
+typedef char Ov007SpriteGroupSizeMustBe0x18[sizeof(Ov007SpriteGroup) == 0x18 ? 1 : -1];
 
 #endif

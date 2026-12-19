@@ -4,7 +4,7 @@
 #include "base_types.h"
 #include "game/stage/area_ids.h"
 
-struct CLPS_Block;
+struct CLPSBlock;
 
 typedef struct ObjTable {
     u16 count;
@@ -13,7 +13,7 @@ typedef struct ObjTable {
 } ObjTable;
 
 typedef struct ObjSubTable {
-    u8 categoryAndStar;
+    u8 category_and_star;
     u8 count;
     u8 pad[2];
     void *entries;
@@ -51,9 +51,9 @@ typedef struct StandardEntry {
     s16 x;
     s16 y;
     s16 z;
-    s16 rotX;
-    s16 rotY;
-    s16 rotZ;
+    s16 rot_x;
+    s16 rot_y;
+    s16 rot_z;
     u16 param;
 } StandardEntry;
 
@@ -76,8 +76,8 @@ typedef struct ExitEntry {
     s16 x;
     s16 y;
     s16 z;
-    s16 rotX;
-    s16 rotY;
+    s16 rot_x;
+    s16 rot_y;
 
     u8 param[4];
 } ExitEntry;
@@ -110,43 +110,43 @@ typedef struct ViewEntry {
     s16 y;
     s16 z;
     u8 pad[2];
-    s16 angleY;
+    s16 angle_y;
     u16 pad_c;
 } ViewEntry;
 
 typedef struct Area {
-    struct ObjTable *objTable;
+    struct ObjTable *obj_table;
     void *bta;
-    s8 minimapId;
+    s8 minimap_id;
     u8 pad[3];
 } Area;
 
 typedef struct LevelRec {
-    struct CLPS_Block *clps;
-    struct ObjTable *objTable;
-    u16 modelFileId;
-    u16 kclFileId;
-    u16 minimapTilesFile;
-    u16 minimapPaletteFile;
+    struct CLPSBlock *clps;
+    struct ObjTable *obj_table;
+    u16 model_file_id;
+    u16 kcl_file_id;
+    u16 minimap_tiles_file;
+    u16 minimap_palette_file;
     struct Area *areas;
-    u8 areaCount;
-    u8 cameraFlags;
-    s16 minimapScale;
+    u8 area_count;
+    u8 camera_flags;
+    s16 minimap_scale;
     u32 skybox;
 } LevelRec;
 
-typedef char ObjTable_size_must_be_8[sizeof(ObjTable) == 8 ? 1 : -1];
-typedef char ObjSubTable_size_must_be_8[sizeof(ObjSubTable) == 8 ? 1 : -1];
-typedef char SimpleEntry_size_must_be_8[sizeof(SimpleEntry) == 8 ? 1 : -1];
-typedef char StandardEntry_size_must_be_0x10[sizeof(StandardEntry) == 0x10 ? 1 : -1];
-typedef char DoorEntry_size_must_be_0xc[sizeof(DoorEntry) == 0xc ? 1 : -1];
-typedef char ExitEntry_size_must_be_0xe[sizeof(ExitEntry) == 0xe ? 1 : -1];
-typedef char TeleportSourceEntry_size_must_be_8[sizeof(TeleportSourceEntry) == 8 ? 1 : -1];
-typedef char TeleportDest_size_must_be_8[sizeof(TeleportDest) == 8 ? 1 : -1];
-typedef char FogEntry_size_must_be_8[sizeof(FogEntry) == 8 ? 1 : -1];
-typedef char PathNode_size_must_be_6[sizeof(PathNode) == 6 ? 1 : -1];
-typedef char ViewEntry_size_must_be_0xe[sizeof(ViewEntry) == 0xe ? 1 : -1];
-typedef char Area_size_must_be_0xc[sizeof(Area) == 0xc ? 1 : -1];
-typedef char LevelRec_size_must_be_0x1c[sizeof(LevelRec) == 0x1c ? 1 : -1];
+typedef char ObjTableSizeMustBe8[sizeof(ObjTable) == 8 ? 1 : -1];
+typedef char ObjSubTableSizeMustBe8[sizeof(ObjSubTable) == 8 ? 1 : -1];
+typedef char SimpleEntrySizeMustBe8[sizeof(SimpleEntry) == 8 ? 1 : -1];
+typedef char StandardEntrySizeMustBe0x10[sizeof(StandardEntry) == 0x10 ? 1 : -1];
+typedef char DoorEntrySizeMustBe0xc[sizeof(DoorEntry) == 0xc ? 1 : -1];
+typedef char ExitEntrySizeMustBe0xe[sizeof(ExitEntry) == 0xe ? 1 : -1];
+typedef char TeleportSourceEntrySizeMustBe8[sizeof(TeleportSourceEntry) == 8 ? 1 : -1];
+typedef char TeleportDestSizeMustBe8[sizeof(TeleportDest) == 8 ? 1 : -1];
+typedef char FogEntrySizeMustBe8[sizeof(FogEntry) == 8 ? 1 : -1];
+typedef char PathNodeSizeMustBe6[sizeof(PathNode) == 6 ? 1 : -1];
+typedef char ViewEntrySizeMustBe0xe[sizeof(ViewEntry) == 0xe ? 1 : -1];
+typedef char AreaSizeMustBe0xc[sizeof(Area) == 0xc ? 1 : -1];
+typedef char LevelRecSizeMustBe0x1c[sizeof(LevelRec) == 0x1c ? 1 : -1];
 
 #endif

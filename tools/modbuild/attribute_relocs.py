@@ -6,10 +6,10 @@ a load address) as module:overlays(a,b,...). The delinker then binds it to
 the first overlay listed, which is right only while all of them move by the
 same amount. A row becomes module:overlay(N) when one overlay is certain:
 
-  1. the level table (gLevelInfoTable, one LevelInfo per level): entry i points
-     into level i's overlay, sLevelOverlayIds[i];
+  1. the level table (g_level_info_table, one LevelInfo per level): entry i points
+     into level i's overlay, s_level_overlay_ids[i];
   2. from an overlay the game loads for some levels only (a level overlay or
-     an actor bank, sLevelActorBanks/sActorBankOverlayIds): exactly one
+     an actor bank, s_level_actor_banks/s_actor_bank_overlay_ids): exactly one
      listed overlay is loaded with it in one of those levels;
   3. otherwise, outside the level overlays: exactly one listed overlay has an
      actor profile (g_profile_*, for a data pointer) or a function (for a
@@ -30,7 +30,7 @@ same amount. A row becomes module:overlay(N) when one overlay is certain:
      at the target: a base-class pointer or a vtable's typeinfo word.
 
   The Bowser fight overlay (60) loads with the three Bowser fight sublevels
-  (LoadOrUnloadObjectOverlays), so it takes part in rule 2 like a bank.
+  (load_or_unload_object_overlays), so it takes part in rule 2 like a bank.
 
   4. otherwise, by scene: overlays 2, 3, 4 and 7 load at one base (player and
      level code, title and menus, minigame scene, DS Mario Tech demo), and the
@@ -74,9 +74,9 @@ def level_tables():
     """{level: overlay} and {overlay: {levels it is loaded in}}."""
     main = main_image()
     at = lambda name: symbol_addr(name) - MAIN_BASE
-    level_ov = struct.unpack_from(f"<{LEVELS}i", main, at("sLevelOverlayIds"))
-    bank_ov = [struct.unpack_from("<7I", main, at("sActorBankOverlayIds") + 28 * s) for s in range(BANK_SLOTS)]
-    banks = at("sLevelActorBanks")
+    level_ov = struct.unpack_from(f"<{LEVELS}i", main, at("s_level_overlay_ids"))
+    bank_ov = [struct.unpack_from("<7I", main, at("s_actor_bank_overlay_ids") + 28 * s) for s in range(BANK_SLOTS)]
+    banks = at("s_level_actor_banks")
     loaded = {}
     for lv in range(LEVELS):
         ovs = {level_ov[lv]} if level_ov[lv] != -1 else set()
@@ -86,7 +86,7 @@ def level_tables():
                 ovs.add(bank_ov[s][v])
         for o in ovs:
             loaded.setdefault(o, set()).add(lv)
-    # LoadOrUnloadObjectOverlays: overlay 60 with the three Bowser fights (Sublevel.h:
+    # load_or_unload_object_overlays: overlay 60 with the three Bowser fights (Sublevel.h:
     # SUBLEVEL_KOOPA1_BOSS 36, KOOPA2_BOSS 38, KOOPA3_BOSS 40)
     for lv in BOWSER_FIGHTS:
         loaded.setdefault(BOWSER_FIGHT_OVERLAY, set()).add(lv)
@@ -277,7 +277,7 @@ def main():
     leave = set(argv[argv.index("--leave") + 1:]) if "--leave" in argv else set()
     syms = overlay_symbols()
     level_ov, loaded, coload = level_tables()
-    table = symbol_addr("gLevelInfoTable")
+    table = symbol_addr("g_level_info_table")
     spawn = symbol_addr("ACTOR_SPAWN_TABLE")
     names = actor_names()
     hand = hand_rows()

@@ -2,7 +2,7 @@
 #include "nitro/gx/gx_background_control.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgList::Apply() {
+void Ov007BgList::apply() {
     Ov007BgLayer *layers[OV007_NUM_BGS];
     int shown[OV007_NUM_BGS];
     Ov007BgLayer **pa;
@@ -10,7 +10,7 @@ void Ov007BgList::Apply() {
     Ov007BgLayer *node;
     int mask;
     int bg, pri;
-    int toMain, toSub;
+    int to_main, to_sub;
     int engines;
 
     pa = (Ov007BgLayer **)(layers);
@@ -27,8 +27,8 @@ void Ov007BgList::Apply() {
     engines = this->engines;
     node = head;
     mask = this->mask;
-    toMain = engines & BG_ENGINE_MAIN;
-    toSub = engines & BG_ENGINE_SUB;
+    to_main = engines & BG_ENGINE_MAIN;
+    to_sub = engines & BG_ENGINE_SUB;
     if (node == 0)
         return;
 
@@ -37,9 +37,9 @@ void Ov007BgList::Apply() {
         pri = node->priority;
         if (bg >= 0 && bg <= OV007_BG3 && pri >= 0 && pri <= BG_PRIORITY_MAX && shown[bg] == 0) {
             layers[bg] = node;
-            if (node->visible == 1 && (mask & gBgMaskBits[bg]) != 0) {
-                node->Upload(this->engines);
-                if (toMain) {
+            if (node->visible == 1 && (mask & g_bg_mask_bits[bg]) != 0) {
+                node->upload(this->engines);
+                if (to_main) {
                     switch (bg) {
                     case 0:
                         G2_SetBG0Priority(pri);
@@ -55,7 +55,7 @@ void Ov007BgList::Apply() {
                         break;
                     }
                 }
-                if (toSub) {
+                if (to_sub) {
                     switch (bg) {
                     case 0:
                         G2S_SetBG0Priority(pri);

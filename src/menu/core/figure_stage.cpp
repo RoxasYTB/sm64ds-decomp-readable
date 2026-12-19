@@ -37,77 +37,77 @@
 #define SCREEN_BLEND_ALPHA_MIN    FX32_CONST(16)
 #define SCREEN_BLEND_ALPHA_RANGE  15
 
-extern "C" const fx32 gFaceDemoBlendMarioFBtaScales[1] = {
+extern "C" const fx32 g_face_demo_blend_mario_f_bta_scales[1] = {
     0x1000,
 };
-extern "C" const fx32 gFaceDemoBlendMarioBtaScales[1] = {
+extern "C" const fx32 g_face_demo_blend_mario_bta_scales[1] = {
     0x1000,
 };
-extern "C" const fx32 gFaceDemoWaitMarioBtaScales[1] = {
+extern "C" const fx32 g_face_demo_wait_mario_bta_scales[1] = {
     0x1000,
 };
-extern "C" const u16 gFaceDemoBlendMarioBtaRotations[2] = {
+extern "C" const u16 g_face_demo_blend_mario_bta_rotations[2] = {
     0x0,
     0xffc5,
 };
-extern "C" const u16 gFaceDemoBlendMarioFBtaRotations[2] = {
+extern "C" const u16 g_face_demo_blend_mario_f_bta_rotations[2] = {
     0x0,
     0xffc5,
 };
-extern "C" const fx32 gFaceDemoMarioBtaScales[1] = {
+extern "C" const fx32 g_face_demo_mario_bta_scales[1] = {
     0x1000,
 };
-extern "C" const fx32 gFaceDemoWaitMarioBtaTranslations[1] = {
+extern "C" const fx32 g_face_demo_wait_mario_bta_translations[1] = {
     0x0,
 };
-extern "C" const fx32 gFaceDemoBlendMarioFBtaTranslations[1] = {
+extern "C" const fx32 g_face_demo_blend_mario_f_bta_translations[1] = {
     0x0,
 };
-extern "C" const fx32 gFaceDemoWaitYoshiBtaScales[2] = {
+extern "C" const fx32 g_face_demo_wait_yoshi_bta_scales[2] = {
     0xfc3,
     0x1000,
 };
-extern "C" const fx32 gFaceDemoWaitYoshiBtaTranslations[6] = {
+extern "C" const fx32 g_face_demo_wait_yoshi_bta_translations[6] = {
     -0x333, 0x0, 0x7f6, -0x13f, -0x534, 0xab,
 };
-extern "C" const BTAMaterialRecord gFaceDemoBlendMarioBtaMaterials[2] = {
-    {0xffff, 0, gFaceDemoMarioEyeLMaterialName, {1, 0}, {1, 0}, {1, 0}, {48, 0}, {48, 48}},
-    {0xffff, 0, gFaceDemoMarioEyeRMaterialName, {1, 0}, {1, 0}, {1, 1}, {48, 96}, {48, 144}},
+extern "C" const BTAMaterialRecord g_face_demo_blend_mario_bta_materials[2] = {
+    {0xffff, 0, g_face_demo_mario_eye_l_material_name, {1, 0}, {1, 0}, {1, 0}, {48, 0}, {48, 48}},
+    {0xffff, 0, g_face_demo_mario_eye_r_material_name, {1, 0}, {1, 0}, {1, 1}, {48, 96}, {48, 144}},
 };
-extern "C" const BTAMaterialRecord gFaceDemoBlendMarioFBtaMaterials[2] = {
-    {0xffff, 0, gFaceDemoMarioEyeLMaterialName, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
-    {0xffff, 0, gFaceDemoMarioEyeRMaterialName, {1, 0}, {1, 0}, {1, 1}, {1, 0}, {1, 0}},
+extern "C" const BTAMaterialRecord g_face_demo_blend_mario_f_bta_materials[2] = {
+    {0xffff, 0, g_face_demo_mario_eye_l_material_name, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
+    {0xffff, 0, g_face_demo_mario_eye_r_material_name, {1, 0}, {1, 0}, {1, 1}, {1, 0}, {1, 0}},
 };
-extern "C" const BTAMaterialRecord gFaceDemoWaitMarioBtaMaterials[2] = {
-    {0xffff, 0, gFaceDemoMarioEyeLMaterialName, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
-    {0xffff, 0, gFaceDemoMarioEyeRMaterialName, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
+extern "C" const BTAMaterialRecord g_face_demo_wait_mario_bta_materials[2] = {
+    {0xffff, 0, g_face_demo_mario_eye_l_material_name, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
+    {0xffff, 0, g_face_demo_mario_eye_r_material_name, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
 };
-extern "C" const BTAMaterialRecord gFaceDemoMarioBtaMaterials[2] = {
-    {0xffff, 0, gFaceDemoMarioEyeLMaterialName, {1, 0}, {1, 0}, {1, 0}, {700, 0}, {700, 700}},
-    {0xffff, 0, gFaceDemoMarioEyeRMaterialName, {1, 0}, {1, 0}, {1, 0}, {700, 1400}, {700, 2100}},
+extern "C" const BTAMaterialRecord g_face_demo_mario_bta_materials[2] = {
+    {0xffff, 0, g_face_demo_mario_eye_l_material_name, {1, 0}, {1, 0}, {1, 0}, {700, 0}, {700, 700}},
+    {0xffff, 0, g_face_demo_mario_eye_r_material_name, {1, 0}, {1, 0}, {1, 0}, {700, 1400}, {700, 2100}},
 };
-extern "C" const BTAMaterialRecord gFaceDemoYoshiBtaMaterials[3] = {
-    {0xffff, 0, gFaceDemoNoseMaterialName, {852, 0}, {852, 0}, {1, 0}, {1, 0}, {1, 1}},
-    {0xffff, 0, gFaceDemoEyeLMaterialName, {1, 0}, {1, 0}, {1, 0}, {852, 2}, {852, 854}},
-    {0xffff, 0, gFaceDemoEyeRMaterialName, {1, 0}, {1, 0}, {1, 0}, {852, 1706}, {852, 2558}},
+extern "C" const BTAMaterialRecord g_face_demo_yoshi_bta_materials[3] = {
+    {0xffff, 0, g_face_demo_nose_material_name, {852, 0}, {852, 0}, {1, 0}, {1, 0}, {1, 1}},
+    {0xffff, 0, g_face_demo_eye_l_material_name, {1, 0}, {1, 0}, {1, 0}, {852, 2}, {852, 854}},
+    {0xffff, 0, g_face_demo_eye_r_material_name, {1, 0}, {1, 0}, {1, 0}, {852, 1706}, {852, 2558}},
 };
-extern "C" const BTAMaterialRecord gFaceDemoWaitYoshiBtaMaterials[3] = {
-    {0xffff, 0, gFaceDemoNoseMaterialName, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 1}},
-    {0xffff, 0, gFaceDemoEyeLMaterialName, {1, 1}, {1, 1}, {1, 0}, {1, 2}, {1, 3}},
-    {0xffff, 0, gFaceDemoEyeRMaterialName, {1, 1}, {1, 1}, {1, 0}, {1, 4}, {1, 5}},
+extern "C" const BTAMaterialRecord g_face_demo_wait_yoshi_bta_materials[3] = {
+    {0xffff, 0, g_face_demo_nose_material_name, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 1}},
+    {0xffff, 0, g_face_demo_eye_l_material_name, {1, 1}, {1, 1}, {1, 0}, {1, 2}, {1, 3}},
+    {0xffff, 0, g_face_demo_eye_r_material_name, {1, 1}, {1, 1}, {1, 0}, {1, 4}, {1, 5}},
 };
-extern "C" const BTAMaterialRecord gFaceDemoBlendYoshiBtaMaterials[3] = {
-    {0xffff, 0, gFaceDemoNoseMaterialName, {41, 0}, {41, 0}, {1, 0}, {1, 0}, {1, 1}},
-    {0xffff, 0, gFaceDemoEyeLMaterialName, {1, 41}, {1, 41}, {1, 0}, {41, 2}, {41, 43}},
-    {0xffff, 0, gFaceDemoEyeRMaterialName, {1, 41}, {1, 41}, {1, 0}, {41, 84}, {41, 125}},
+extern "C" const BTAMaterialRecord g_face_demo_blend_yoshi_bta_materials[3] = {
+    {0xffff, 0, g_face_demo_nose_material_name, {41, 0}, {41, 0}, {1, 0}, {1, 0}, {1, 1}},
+    {0xffff, 0, g_face_demo_eye_l_material_name, {1, 41}, {1, 41}, {1, 0}, {41, 2}, {41, 43}},
+    {0xffff, 0, g_face_demo_eye_r_material_name, {1, 41}, {1, 41}, {1, 0}, {41, 84}, {41, 125}},
 };
-extern "C" const fx32 gFaceDemoBlendYoshiBtaScales[42] = {
+extern "C" const fx32 g_face_demo_blend_yoshi_bta_scales[42] = {
     0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3,  0xfc3, 0xfad,
     0xf73, 0xf1a, 0xeac, 0xe2e, 0xda9, 0xd23, 0xca6, 0xc37, 0xbde,  0xba4, 0xb8f,
     0xbad, 0xbff, 0xc77, 0xd0a, 0xda9, 0xe48, 0xedb, 0xf53, 0xfa5,  0xfc3, 0xfc3,
     0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0x1000,
 };
-extern "C" const fx32 gFaceDemoBlendYoshiBtaTranslations[166] = {
+extern "C" const fx32 g_face_demo_blend_yoshi_bta_translations[166] = {
     -0x333, 0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x2c,   0xa3,   0x156,  0x233,
     0x32b,  0x42c,  0x525,  0x607,  0x6c0,  0x73f,  0x78e,  0x7c3,  0x7e2,  0x7f2,  0x7f6,  0x7f6,
@@ -123,7 +123,7 @@ extern "C" const fx32 gFaceDemoBlendYoshiBtaTranslations[166] = {
     0x1b,   0x39,   0x5c,   0x83,   0xaa,   0xce,   0xeb,   0xff,   0x106,  0xfd,   0xe6,   0xcb,
     0xb5,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,
 };
-extern "C" const fx32 gFaceDemoBlendMarioBtaTranslations[192] = {
+extern "C" const fx32 g_face_demo_blend_mario_bta_translations[192] = {
     0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,
     0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x13,  0x46,  0x91,  0xeb,  0x14c, 0x1aa,
     0x1fd, 0x23d, 0x26e, 0x299, 0x2bc, 0x2d7, 0x2e9, 0x2ef, 0x2ef, 0x2ef, 0x2ef, 0x2ef, 0x2ef,
@@ -140,7 +140,7 @@ extern "C" const fx32 gFaceDemoBlendMarioBtaTranslations[192] = {
     0x7a,  0x9b,  0xbc,  0xe2,  0x10f, 0x13d, 0x166, 0x183, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e,
     0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e,
 };
-extern "C" const fx32 gFaceDemoYoshiBtaScales[852] = {
+extern "C" const fx32 g_face_demo_yoshi_bta_scales[852] = {
     0x1000, 0x1000, 0x1000, 0xfff, 0xfff, 0xffe, 0xffe, 0xffd, 0xffc, 0xffb, 0xffa, 0xff9, 0xff8,
     0xff6,  0xff5,  0xff4,  0xff2, 0xff1, 0xfef, 0xfee, 0xfec, 0xfea, 0xfe8, 0xfe7, 0xfe5, 0xfe3,
     0xfe1,  0xfe0,  0xfde,  0xfdc, 0xfda, 0xfd9, 0xfd7, 0xfd5, 0xfd4, 0xfd2, 0xfd1, 0xfcf, 0xfce,
@@ -208,7 +208,7 @@ extern "C" const fx32 gFaceDemoYoshiBtaScales[852] = {
     0xe7c,  0xe7c,  0xe7c,  0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c,
     0xe7c,  0xe7c,  0xe7c,  0xe7c, 0xe7c, 0xe7c, 0xe7c,
 };
-extern "C" const fx32 gFaceDemoMarioBtaTranslations[2800] = {
+extern "C" const fx32 g_face_demo_mario_bta_translations[2800] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x11,   0x40,   0x84,
@@ -444,7 +444,7 @@ extern "C" const fx32 gFaceDemoMarioBtaTranslations[2800] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,
 };
-extern "C" const fx32 gFaceDemoYoshiBtaTranslations[3410] = {
+extern "C" const fx32 g_face_demo_yoshi_bta_translations[3410] = {
     -0x333, 0x0,    0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,
     0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,
     0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,
@@ -731,244 +731,244 @@ extern "C" const fx32 gFaceDemoYoshiBtaTranslations[3410] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,
 };
-BCA_File *gFaceDemoBcaFiles[3];
-BTP_File *gFaceDemoBtpFiles[3];
+BCAFile *g_face_demo_bca_files[3];
+BTPFile *g_face_demo_btp_files[3];
 
-Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
-    BMD_File *file;
+Ov007Model *figure_scene_load_model(int figure_index, int stage) {
+    BMDFile *file;
     Ov007Model *model;
     int i, set;
-    const int *setFiles, *figureFiles;
+    const int *set_files, *figure_files;
 
-    if (figureIndex == 0 && stage == 0)
+    if (figure_index == 0 && stage == 0)
         set = FACE_DEMO_SET_MARIO_F;
     else
-        set = figureIndex;
-    file = (BMD_File *)FileCache_Get(gFaceDemoModelSlots[figureIndex]);
-    setFiles = (&gFaceDemoAnimSlots[2])[set];
-    figureFiles = gFaceDemoAnimSlots[figureIndex];
+        set = figure_index;
+    file = (BMDFile *)file_cache_get(g_face_demo_model_slots[figure_index]);
+    set_files = (&g_face_demo_anim_slots[2])[set];
+    figure_files = g_face_demo_anim_slots[figure_index];
     for (i = 0; i < FACE_DEMO_NUM_ANIMS; i++) {
-        gFaceDemoBcaFiles[i] = (BCA_File *)FileCache_Get(setFiles[i]);
-        gFaceDemoBtpFiles[i] = (BTP_File *)FileCache_Get(figureFiles[i]);
+        g_face_demo_bca_files[i] = (BCAFile *)file_cache_get(set_files[i]);
+        g_face_demo_btp_files[i] = (BTPFile *)file_cache_get(figure_files[i]);
     }
-    file->BuildInverseBindMatrices();
-    model = Model_Create(file, OV007_MODEL_HALF_RATE_FILL | OV007_MODEL_CROSSFADE);
-    Model_BindBoneAnims(model, gFaceDemoBcaFiles, FACE_DEMO_NUM_ANIMS);
-    Model_BindTexPatternAnims(model, gFaceDemoBtpFiles, FACE_DEMO_NUM_ANIMS);
-    Model_BindTexSrtAnims(model, const_cast<BTA_File **>(gFaceDemoBtaSets[set]), FACE_DEMO_NUM_ANIMS);
-    model->model->SetAmbient(FIGURE_AMBIENT_COLOR);
-    model->model->SetPolygonMode(FIGURE_POLYGON_MODE_TOON);
-    Model_SetLightMask(model, FIGURE_LIGHT_MASK);
+    file->build_inverse_bind_matrices();
+    model = model_create(file, OV007_MODEL_HALF_RATE_FILL | OV007_MODEL_CROSSFADE);
+    model_bind_bone_anims(model, g_face_demo_bca_files, FACE_DEMO_NUM_ANIMS);
+    model_bind_tex_pattern_anims(model, g_face_demo_btp_files, FACE_DEMO_NUM_ANIMS);
+    model_bind_tex_srt_anims(model, const_cast<BTAFile **>(g_face_demo_bta_sets[set]), FACE_DEMO_NUM_ANIMS);
+    model->model->set_ambient(FIGURE_AMBIENT_COLOR);
+    model->model->set_polygon_mode(FIGURE_POLYGON_MODE_TOON);
+    model_set_light_mask(model, FIGURE_LIGHT_MASK);
     return model;
 }
 
-void FigureScene_Create(void) {
+void figure_scene_create(void) {
     int i;
     Ov007Sprite *sprite;
     Vector3 pos;
 
-    FigureScene_Destroy();
-    gMenuWork->model =
-        FigureScene_LoadModel(gMenuWork->figureIndex, gMenuWork->strokeStage[gMenuWork->figureIndex]);
-    gMenuWork->figure = Figure_Create(0, gMenuWork->figureIndex);
-    gMenuWork->altFigure = Figure_Create(1, gMenuWork->figureIndex);
+    figure_scene_destroy();
+    g_menu_work->model =
+        figure_scene_load_model(g_menu_work->figure_index, g_menu_work->strokeStage[g_menu_work->figure_index]);
+    g_menu_work->figure = figure_create(0, g_menu_work->figure_index);
+    g_menu_work->alt_figure = figure_create(1, g_menu_work->figure_index);
     pos.x = pos.y = pos.z = 0;
-    MenuEffect_Spawn(0, &pos);
-    MenuEffect_Spawn(1, &pos);
-    gMenuWork->modelGrowth = 0x1000;
+    menu_effect_spawn(0, &pos);
+    menu_effect_spawn(1, &pos);
+    g_menu_work->model_growth = 0x1000;
     for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
-        gMenuWork->screenSprites[i] = Sprite_Create(1);
-        sprite = gMenuWork->screenSprites[i];
-        sprite->screenX = SCREEN_QUAD_X;
-        sprite->screenY = SCREEN_QUAD_Y;
+        g_menu_work->screen_sprites[i] = sprite_create(1);
+        sprite = g_menu_work->screen_sprites[i];
+        sprite->screen_x = SCREEN_QUAD_X;
+        sprite->screen_y = SCREEN_QUAD_Y;
         sprite->width = sprite->height = SCREEN_QUAD_SIZE;
-        sprite->cornerColors[0] = sprite->cornerColors[3] = 0;
-        sprite->cornerColors[1] = sprite->cornerColors[2] = 0;
+        sprite->corner_colors[0] = sprite->corner_colors[3] = 0;
+        sprite->corner_colors[1] = sprite->corner_colors[2] = 0;
         switch (i) {
         case SCREEN_QUAD_FILL:
-            sprite->polygonId = SCREEN_QUAD_FILL_POLYGON_ID;
+            sprite->polygon_id = SCREEN_QUAD_FILL_POLYGON_ID;
             sprite->depth = -SCREEN_QUAD_FILL_DEPTH;
-            sprite->drawFlags |= SPRITE_DRAW_CORNER_COLORS;
+            sprite->draw_flags |= SPRITE_DRAW_CORNER_COLORS;
             break;
         case SCREEN_QUAD_TILED:
-            sprite->polygonId = SCREEN_QUAD_TEXTURE_POLYGON_ID;
+            sprite->polygon_id = SCREEN_QUAD_TEXTURE_POLYGON_ID;
             sprite->depth = -FX32_CONST(50);
-            *sprite->frames = gMenuWork->textures[SCREEN_QUAD_TEXTURE];
-            sprite->texS = SCREEN_QUAD_TEX_WIDTH;
-            sprite->repeatU = SCREEN_QUAD_TEX_REPEAT_U;
-            sprite->repeatV = 1;
-            sprite->drawFlags |= SPRITE_DRAW_CORNER_COLORS;
+            *sprite->frames = g_menu_work->textures[SCREEN_QUAD_TEXTURE];
+            sprite->tex_s = SCREEN_QUAD_TEX_WIDTH;
+            sprite->repeat_u = SCREEN_QUAD_TEX_REPEAT_U;
+            sprite->repeat_v = 1;
+            sprite->draw_flags |= SPRITE_DRAW_CORNER_COLORS;
             break;
         case SCREEN_QUAD_WHITE:
-            sprite->polygonId = SCREEN_QUAD_WHITE_POLYGON_ID;
+            sprite->polygon_id = SCREEN_QUAD_WHITE_POLYGON_ID;
             sprite->depth = -SCREEN_QUAD_WHITE_DEPTH;
             sprite->color = GX_RGB(31, 31, 31);
             sprite->alpha = FX32_CONST(1.0);
-            sprite->drawFlags |= SPRITE_DRAW_PLAIN;
+            sprite->draw_flags |= SPRITE_DRAW_PLAIN;
             break;
         }
-        sprite->SizeForCamera(gMenuWork->cameras[1]);
-        sprite->PlaceInWorld(gMenuWork->cameras[1]);
+        sprite->size_for_camera(g_menu_work->cameras[1]);
+        sprite->place_in_world(g_menu_work->cameras[1]);
     }
-    gMenuWork->modelReady = 1;
+    g_menu_work->model_ready = 1;
 }
 
-void FigureScene_Destroy(void) {
-    int figureIndex;
+void figure_scene_destroy(void) {
+    int figure_index;
     int set;
     int stage;
     int i;
 
-    if (gMenuWork->modelReady == 0)
+    if (g_menu_work->model_ready == 0)
         return;
-    figureIndex = gMenuWork->figureIndex;
-    stage = gMenuWork->strokeStage[figureIndex];
-    set = figureIndex;
-    if (figureIndex == 0 && stage == 0)
+    figure_index = g_menu_work->figure_index;
+    stage = g_menu_work->strokeStage[figure_index];
+    set = figure_index;
+    if (figure_index == 0 && stage == 0)
         set = FACE_DEMO_SET_MARIO_F;
-    FileCache_Release(gFaceDemoModelSlots[figureIndex]);
+    file_cache_release(g_face_demo_model_slots[figure_index]);
     {
-        const int *setFiles = (&gFaceDemoAnimSlots[2])[set];
-        const int *figureFiles = gFaceDemoAnimSlots[set];
+        const int *set_files = (&g_face_demo_anim_slots[2])[set];
+        const int *figure_files = g_face_demo_anim_slots[set];
         for (i = 0; i < FACE_DEMO_NUM_ANIMS; i++) {
-            FileCache_Release(setFiles[i]);
-            FileCache_Release(figureFiles[i]);
+            file_cache_release(set_files[i]);
+            file_cache_release(figure_files[i]);
         }
     }
 
-    if (gMenuWork->model != 0) {
-        Model_Destroy(gMenuWork->model);
-        gMenuWork->model = 0;
+    if (g_menu_work->model != 0) {
+        model_destroy(g_menu_work->model);
+        g_menu_work->model = 0;
     }
-    if (gMenuWork->figure != 0) {
-        gMenuWork->figure->DestroyFigure();
-        gMenuWork->figure = 0;
+    if (g_menu_work->figure != 0) {
+        g_menu_work->figure->destroy_figure();
+        g_menu_work->figure = 0;
     }
-    if (gMenuWork->altFigure != 0) {
-        gMenuWork->altFigure->DestroyFigure();
-        gMenuWork->altFigure = 0;
+    if (g_menu_work->alt_figure != 0) {
+        g_menu_work->alt_figure->destroy_figure();
+        g_menu_work->alt_figure = 0;
     }
     for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
-        if (gMenuWork->screenSprites[i] != 0) {
-            gMenuWork->screenSprites[i]->Destroy();
-            gMenuWork->screenSprites[i] = 0;
+        if (g_menu_work->screen_sprites[i] != 0) {
+            g_menu_work->screen_sprites[i]->destroy();
+            g_menu_work->screen_sprites[i] = 0;
         }
     }
 
-    gMenuWork->modelReady = 0;
+    g_menu_work->model_ready = 0;
 }
 
-static inline int MulFx(int a, int b) {
+static inline int mul_fx(int a, int b) {
     return (int)(((s64)a * b) >> 12);
 }
 
-void FigureScene_SetScreenBlend(int t) {
+void figure_scene_set_screen_blend(int t) {
     int i;
     Ov007Sprite *sprite;
     int falling = FX32_CONST(1.0) - (t - FX32_CONST(0.5)) * 2;
     int rising = t * 2;
     for (i = 0; i < 2; i++) {
-        sprite = gMenuWork->screenSprites[i];
-        sprite->cornerColors[3] =
-            Color_Blend(t, gScreenBlendColorsFrom[i].outer, gScreenBlendColorsTo[i].outer);
-        sprite->cornerColors[0] = sprite->cornerColors[3];
-        sprite->cornerColors[2] =
-            Color_Blend(t, gScreenBlendColorsFrom[i].inner, gScreenBlendColorsTo[i].inner);
-        sprite->cornerColors[1] = sprite->cornerColors[2];
+        sprite = g_menu_work->screen_sprites[i];
+        sprite->corner_colors[3] =
+            color_blend(t, g_screen_blend_colors_from[i].outer, g_screen_blend_colors_to[i].outer);
+        sprite->corner_colors[0] = sprite->corner_colors[3];
+        sprite->corner_colors[2] =
+            color_blend(t, g_screen_blend_colors_from[i].inner, g_screen_blend_colors_to[i].inner);
+        sprite->corner_colors[1] = sprite->corner_colors[2];
         if (i == 1) {
             int ramp = (t >= FX32_CONST(0.5)) ? falling : rising;
-            int curve = MulFx(ramp, FX32_CONST(2.0) - ramp);
+            int curve = mul_fx(ramp, FX32_CONST(2.0) - ramp);
             sprite->alpha = (FX32_CONST(1.0) - curve) * SCREEN_BLEND_ALPHA_RANGE + SCREEN_BLEND_ALPHA_MIN;
         }
     }
 }
 
-extern const int gFaceDemoModelSlots[2] = {
+extern const int g_face_demo_model_slots[2] = {
     1,
     2,
 };
-extern const Ov007CornerPair gScreenBlendColorsFrom[3] = {
+extern const Ov007CornerPair g_screen_blend_colors_from[3] = {
     0x5fbf, 0x6bff, 0x537d, 0x579e, 0x0, 0x0,
 };
-extern const Ov007CornerPair gScreenBlendColorsTo[3] = {
+extern const Ov007CornerPair g_screen_blend_colors_to[3] = {
     0x7d8a, 0x7fd5, 0x69a4, 0x6b2b, 0x0, 0x0,
 };
-extern const int gFaceDemoAnimSlots[5][3] = {
+extern const int g_face_demo_anim_slots[5][3] = {
     16, 17, 18, 19, 20, 21, 4, 5, 7, 8, 9, 10, 4, 6, 7,
 };
-extern const BTA_File gFaceDemoBlendMarioBta = {
+extern const BTAFile g_face_demo_blend_mario_bta = {
     0x30,
     0,
-    (fx32 *)gFaceDemoBlendMarioBtaScales,
-    (u16 *)gFaceDemoBlendMarioBtaRotations,
-    (fx32 *)gFaceDemoBlendMarioBtaTranslations,
+    (fx32 *)g_face_demo_blend_mario_bta_scales,
+    (u16 *)g_face_demo_blend_mario_bta_rotations,
+    (fx32 *)g_face_demo_blend_mario_bta_translations,
     2,
     0,
-    (BTAMaterialRecord *)gFaceDemoBlendMarioBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_blend_mario_bta_materials,
 };
-extern const BTA_File gFaceDemoBlendYoshiBta = {
+extern const BTAFile g_face_demo_blend_yoshi_bta = {
     0x29,
     0,
-    (fx32 *)gFaceDemoBlendYoshiBtaScales,
-    gFaceDemoBlendYoshiBtaRotations,
-    (fx32 *)gFaceDemoBlendYoshiBtaTranslations,
+    (fx32 *)g_face_demo_blend_yoshi_bta_scales,
+    g_face_demo_blend_yoshi_bta_rotations,
+    (fx32 *)g_face_demo_blend_yoshi_bta_translations,
     3,
     0,
-    (BTAMaterialRecord *)gFaceDemoBlendYoshiBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_blend_yoshi_bta_materials,
 };
-extern const BTA_File gFaceDemoBlendMarioFBta = {
+extern const BTAFile g_face_demo_blend_mario_f_bta = {
     0x30,
     0,
-    (fx32 *)gFaceDemoBlendMarioFBtaScales,
-    (u16 *)gFaceDemoBlendMarioFBtaRotations,
-    (fx32 *)gFaceDemoBlendMarioFBtaTranslations,
+    (fx32 *)g_face_demo_blend_mario_f_bta_scales,
+    (u16 *)g_face_demo_blend_mario_f_bta_rotations,
+    (fx32 *)g_face_demo_blend_mario_f_bta_translations,
     2,
     0,
-    (BTAMaterialRecord *)gFaceDemoBlendMarioFBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_blend_mario_f_bta_materials,
 };
-extern const BTA_File gFaceDemoYoshiBta = {
+extern const BTAFile g_face_demo_yoshi_bta = {
     0x354,
     0,
-    (fx32 *)gFaceDemoYoshiBtaScales,
-    gFaceDemoYoshiBtaRotations,
-    (fx32 *)gFaceDemoYoshiBtaTranslations,
+    (fx32 *)g_face_demo_yoshi_bta_scales,
+    g_face_demo_yoshi_bta_rotations,
+    (fx32 *)g_face_demo_yoshi_bta_translations,
     3,
     0,
-    (BTAMaterialRecord *)gFaceDemoYoshiBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_yoshi_bta_materials,
 };
-extern const BTA_File gFaceDemoWaitYoshiBta = {
+extern const BTAFile g_face_demo_wait_yoshi_bta = {
     2,
     0,
-    (fx32 *)gFaceDemoWaitYoshiBtaScales,
-    gFaceDemoWaitYoshiBtaRotations,
-    (fx32 *)gFaceDemoWaitYoshiBtaTranslations,
+    (fx32 *)g_face_demo_wait_yoshi_bta_scales,
+    g_face_demo_wait_yoshi_bta_rotations,
+    (fx32 *)g_face_demo_wait_yoshi_bta_translations,
     3,
     0,
-    (BTAMaterialRecord *)gFaceDemoWaitYoshiBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_wait_yoshi_bta_materials,
 };
-extern const BTA_File gFaceDemoWaitMarioBta = {
+extern const BTAFile g_face_demo_wait_mario_bta = {
     2,
     0,
-    (fx32 *)gFaceDemoWaitMarioBtaScales,
-    gFaceDemoWaitMarioBtaRotations,
-    (fx32 *)gFaceDemoWaitMarioBtaTranslations,
+    (fx32 *)g_face_demo_wait_mario_bta_scales,
+    g_face_demo_wait_mario_bta_rotations,
+    (fx32 *)g_face_demo_wait_mario_bta_translations,
     2,
     0,
-    (BTAMaterialRecord *)gFaceDemoWaitMarioBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_wait_mario_bta_materials,
 };
-extern const BTA_File gFaceDemoMarioBta = {
+extern const BTAFile g_face_demo_mario_bta = {
     0x2bc,
     0,
-    (fx32 *)gFaceDemoMarioBtaScales,
-    gFaceDemoMarioBtaRotations,
-    (fx32 *)gFaceDemoMarioBtaTranslations,
+    (fx32 *)g_face_demo_mario_bta_scales,
+    g_face_demo_mario_bta_rotations,
+    (fx32 *)g_face_demo_mario_bta_translations,
     2,
     0,
-    (BTAMaterialRecord *)gFaceDemoMarioBtaMaterials,
+    (BTAMaterialRecord *)g_face_demo_mario_bta_materials,
 };
 
-const BTA_File *gFaceDemoBtaSets[3][3] = {
-    {&gFaceDemoMarioBta, &gFaceDemoBlendMarioBta, &gFaceDemoWaitMarioBta},
-    {&gFaceDemoYoshiBta, &gFaceDemoBlendYoshiBta, &gFaceDemoWaitYoshiBta},
-    {&gFaceDemoMarioBta, &gFaceDemoBlendMarioFBta, &gFaceDemoWaitMarioBta},
+const BTAFile *g_face_demo_bta_sets[3][3] = {
+    {&g_face_demo_mario_bta, &g_face_demo_blend_mario_bta, &g_face_demo_wait_mario_bta},
+    {&g_face_demo_yoshi_bta, &g_face_demo_blend_yoshi_bta, &g_face_demo_wait_yoshi_bta},
+    {&g_face_demo_mario_bta, &g_face_demo_blend_mario_f_bta, &g_face_demo_wait_mario_bta},
 };

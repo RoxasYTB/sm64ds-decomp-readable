@@ -20,72 +20,72 @@ enum EraseRunPhase {
     ERASE_RUN_WAIT_CLOSE = 3
 };
 
-void FileSelect_UpdateErase(void) {
-    Ov007Work *work = gMenuWork;
+void file_select_update_erase(void) {
+    Ov007Work *work = g_menu_work;
     Ov007MenuState *step = work->states[STATES_STEP];
-    int stepId = step->currentState;
-    int ticks = step->stateTicks;
-    unsigned char *fileUsed = work->settings->bootArgs->fileUsed;
+    int step_id = step->current_state;
+    int ticks = step->state_ticks;
+    unsigned char *file_used = work->settings->boot_args->file_used;
 
-    switch (stepId) {
+    switch (step_id) {
     case FILE_ERASE_PICK:
         if (ticks == 0) {
-            InputLock_Clear(0);
-            FileSelect_ResetSlotChoice();
-            gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_ERASE;
+            input_lock_clear(0);
+            file_select_reset_slot_choice();
+            g_menu_work->states[STATES_BUTTONS]->requested_state = BUTTONS_ERASE;
         }
-        switch (step->stateWork) {
+        switch (step->state_work) {
         case ERASE_PICK: {
-            int slot = gMenuWork->selectedSlot;
+            int slot = g_menu_work->selected_slot;
             if (slot == -1)
                 return;
-            if (fileUsed[slot] == 0) {
-                MessageWindow_Open(MSGWIN_EMPTY_FILE);
-                gMenuWork->selectedSlot = -1;
-                step->stateWork = ERASE_EMPTY_NOTICE;
+            if (file_used[slot] == 0) {
+                message_window_open(MSGWIN_EMPTY_FILE);
+                g_menu_work->selected_slot = -1;
+                step->state_work = ERASE_EMPTY_NOTICE;
             } else {
-                Choice_Open(MSGWIN_ERASE_CONFIRM);
-                step->stateWork = ERASE_CONFIRM;
+                choice_open(MSGWIN_ERASE_CONFIRM);
+                step->state_work = ERASE_CONFIRM;
             }
             return;
         }
         case ERASE_EMPTY_NOTICE:
-            if (MessageWindow_IsOpen() == 0)
-                step->stateWork = ERASE_PICK;
+            if (message_window_is_open() == 0)
+                step->state_work = ERASE_PICK;
             return;
         case ERASE_CONFIRM:
-            if (Choice_GetResult() == CHOICE_YES) {
-                step->requestedState = FILE_ERASE_RUN;
-                InputLock_Set(0);
+            if (choice_get_result() == CHOICE_YES) {
+                step->requested_state = FILE_ERASE_RUN;
+                input_lock_set(0);
                 return;
             }
-            if (Choice_GetResult() != CHOICE_NO)
+            if (choice_get_result() != CHOICE_NO)
                 return;
-            gMenuWork->selectedSlot = -1;
-            step->stateWork = ERASE_PICK;
+            g_menu_work->selected_slot = -1;
+            step->state_work = ERASE_PICK;
             return;
         }
         return;
 
     case FILE_ERASE_RUN:
         if (ticks == 0) {
-            MessageWindow_Open(MSGWIN_ERASING);
-            InputLock_Set(0);
+            message_window_open(MSGWIN_ERASING);
+            input_lock_set(0);
         }
-        switch (step->stateWork) {
+        switch (step->state_work) {
         case ERASE_RUN_START: {
             int result;
-            if (MessageWindow_IsShown() == 0)
+            if (message_window_is_shown() == 0)
                 return;
-            result = gMenuWork->callback(gMenuWork->selectedSlot + MENU_CMD_ERASE_FILE_A);
-            gMenuWork->selectedSlot = -1;
+            result = g_menu_work->callback(g_menu_work->selected_slot + MENU_CMD_ERASE_FILE_A);
+            g_menu_work->selected_slot = -1;
             switch (result) {
             case SAVE_OK:
-                FileSelect_CountStars();
-                step->stateWork = ERASE_RUN_DONE;
+                file_select_count_stars();
+                step->state_work = ERASE_RUN_DONE;
                 return;
             case SAVE_FAILED:
-                step->stateWork = ERASE_RUN_FAILED;
+                step->state_work = ERASE_RUN_FAILED;
                 return;
             case SAVE_CARD_ERROR:
                 OS_Terminate();
@@ -95,15 +95,15 @@ void FileSelect_UpdateErase(void) {
         }
         case ERASE_RUN_DONE:
         case ERASE_RUN_FAILED:
-            if (MessageWindow_IsOpen() != 0)
+            if (message_window_is_open() != 0)
                 return;
-            MessageWindow_Open(MSGWIN_ERASE_DONE);
-            step->stateWork = ERASE_RUN_WAIT_CLOSE;
+            message_window_open(MSGWIN_ERASE_DONE);
+            step->state_work = ERASE_RUN_WAIT_CLOSE;
             return;
         case ERASE_RUN_WAIT_CLOSE:
-            if (MessageWindow_IsOpen() == 0) {
-                step->requestedState = FILE_ACTION_BUTTONS;
-                step->requestedState = FILE_ERASE_PICK;
+            if (message_window_is_open() == 0) {
+                step->requested_state = FILE_ACTION_BUTTONS;
+                step->requested_state = FILE_ERASE_PICK;
             }
             return;
         }

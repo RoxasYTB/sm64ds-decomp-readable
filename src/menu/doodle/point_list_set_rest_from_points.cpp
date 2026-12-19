@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void PointList_SetRestFromPoints(Ov007PointList *list, VecFx32 *rest) {
+void point_list_set_rest_from_points(Ov007PointList *list, VecFx32 *rest) {
     int n;
     int cnt;
     int i;
@@ -14,7 +14,7 @@ void PointList_SetRestFromPoints(Ov007PointList *list, VecFx32 *rest) {
         cnt = n - ((list->flags & POINTLIST_CLOSED) ? 0 : 1);
     }
 
-    switch (list->springMode) {
+    switch (list->spring_mode) {
     case SPRING_MODE_LENGTH:
     case SPRING_MODE_OFFSET:
     case SPRING_MODE_XY:

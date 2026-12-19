@@ -16,8 +16,8 @@
 #define PICK_COIN_FLIP 2
 #define PICK_MOVE_DROP_ODDS 4
 
-void PickerShow_PickAnims(int cycle, int cycleTick, int *scaleAnim, int *moveAnim) {
-    int tick = cycleTick;
+void picker_show_pick_anims(int cycle, int cycle_tick, int *scaleAnim, int *move_anim) {
+    int tick = cycle_tick;
     int step = FX_ModS32(cycle, PICK_CYCLE_LENGTH);
     if (tick != 0)
         return;
@@ -25,27 +25,27 @@ void PickerShow_PickAnims(int cycle, int cycleTick, int *scaleAnim, int *moveAni
     case PICK_STEP_SWAY_A:
     case PICK_STEP_SWAY_B:
         *scaleAnim = SCALE_ANIM_JITTER;
-        *moveAnim = Math_Random(PICK_COIN_FLIP) ? MOVE_ANIM_SWAY_X : MOVE_ANIM_SWAY_Y;
+        *move_anim = math_random(PICK_COIN_FLIP) ? MOVE_ANIM_SWAY_X : MOVE_ANIM_SWAY_Y;
         break;
     case PICK_STEP_CIRCLE_A:
     case PICK_STEP_CIRCLE_B:
         *scaleAnim = SCALE_ANIM_JITTER;
-        *moveAnim = Math_Random(PICK_COIN_FLIP) ? MOVE_ANIM_CIRCLE_BACK : MOVE_ANIM_CIRCLE;
+        *move_anim = math_random(PICK_COIN_FLIP) ? MOVE_ANIM_CIRCLE_BACK : MOVE_ANIM_CIRCLE;
         break;
     case PICK_STEP_WOBBLE:
         *scaleAnim = SCALE_ANIM_WOBBLE;
-        *moveAnim = MOVE_ANIM_STILL;
+        *move_anim = MOVE_ANIM_STILL;
         break;
     case PICK_STEP_SWELL:
         *scaleAnim = SCALE_ANIM_SWELL;
-        *moveAnim = MOVE_ANIM_SCATTER;
+        *move_anim = MOVE_ANIM_SCATTER;
         break;
     case PICK_STEP_BURSTS_A:
     case PICK_STEP_BURSTS_B:
-        *moveAnim = MOVE_ANIM_STILL;
+        *move_anim = MOVE_ANIM_STILL;
         *scaleAnim = SCALE_ANIM_JITTER_BURSTS;
         break;
     }
-    if (Math_Random(PICK_MOVE_DROP_ODDS) == 0)
-        *moveAnim = MOVE_ANIM_STILL;
+    if (math_random(PICK_MOVE_DROP_ODDS) == 0)
+        *move_anim = MOVE_ANIM_STILL;
 }

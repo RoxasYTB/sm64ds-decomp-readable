@@ -8,101 +8,101 @@
 #include "engine/model/model_shadow.h"
 #include "engine/collision/terrain_query_actor.h"
 
-enum daYegg_State {
-    daYegg_STATE_FOLLOW_PLAYER = 0,
-    daYegg_STATE_SEEK          = 1,
-    daYegg_STATE_WOBBLE        = 2,
-    daYegg_STATE_DROP          = 3
+enum DaYeggState {
+    da_yegg_state_follow_player = 0,
+    da_yegg_state_seek          = 1,
+    da_yegg_state_wobble        = 2,
+    da_yegg_state_drop          = 3
 };
 
-enum daYegg_Flag {
-    daYegg_FLAG_ATTACHED = 0x100,
-    daYegg_FLAG_FLYING = 0x400,
-    daYegg_FLAG_DROPPED = 0x2000
+enum DaYeggFlag {
+    da_yegg_flag_attached = 0x100,
+    da_yegg_flag_flying = 0x400,
+    da_yegg_flag_dropped = 0x2000
 };
 
 struct daYegg_c : dEnemyBase_c {
-    dCcAc_c             mdCcAc_c;
-    dBgCh_Actr          mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c         mShadowModel;
+    dCcAc_c             md_cc_ac_c;
+    dBgCh_Actr          m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c         m_shadow_model;
 
-    daPly_c *mPlayer;
+    daPly_c *m_player;
 
-    Matrix4x3 mShadowMtx;
+    Matrix4x3 m_shadow_mtx;
 
-    Vector3 mSpawnPos;
+    Vector3 m_spawn_pos;
 
-    Vector3 mLastPos;
+    Vector3 m_last_pos;
 
-    Vector3 mHoldTarget;
+    Vector3 m_hold_target;
 
-    s16 mGoalAngleX;
-    s16 mGoalAngleY;
-    s16 mGoalAngleZ;
-    s16 mEasedAngleX;
-    s16 mEasedAngleY;
-    s16 mEasedAngleZ;
+    s16 m_goal_angle_x;
+    s16 m_goal_angle_y;
+    s16 m_goal_angle_z;
+    s16 m_eased_angle_x;
+    s16 m_eased_angle_y;
+    s16 m_eased_angle_z;
 
-    s32 mState;
+    s32 m_state;
 
-    s32 mHoldOffsetZ;
+    s32 m_hold_offset_z;
     u8  pad_3f8[0x4];
 
-    s32 mTargetedIds[5];
+    s32 m_targeted_ids[5];
     u32 mTargetId;                              
-    s32 mParticleHandle;                        
-    s32 mSoundHandle;                           
-    u8  mTargetedCount;
-    u8  mWobbling;                              
+    s32 m_particle_handle;                        
+    s32 m_sound_handle;                           
+    u8  m_targeted_count;
+    u8  m_wobbling;                              
 
-    u8 mHoldFreezeTimer;
+    u8 m_hold_freeze_timer;
 
-    u8  mStallTimer;
+    u8  m_stall_timer;
 
-    u8  mPayoutIdx;
-    u8  mPayoutDone[5];
-    u8  mBurstDone;                             
+    u8  m_payout_idx;
+    u8  m_payout_done[5];
+    u8  m_burst_done;                             
 
-    s8 mStarSlot;                               
+    s8 m_star_slot;                               
 
-    u8  mParamHigh;
+    u8  m_param_high;
     u8  pad_429[0x3];
 
     virtual ~daYegg_c();
 
-    int HasStarPayout();
-    int HasBlueCoinPayout();
-    unsigned char GetCoinPayoutCount();
-    int IsEvenParamVariant();
-    void HandleWallHit(int arg);
-    void PayOut();
-    void SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading);
-    void ExecuteDrop();
-    void EnterDrop();
-    void ExecuteWobble();
-    void EnterWobble();
-    void SeekStraight();
-    void SeekHoming();
-    void ExecuteSeek();
-    void EnterSeek();
-    void ExecuteFollowPlayer();
-    void EnterFollowPlayer();
-    void RunState();
-    void ChangeYeggState(int i);
-    void BurstAndPayOut();
-    int IsStalled();
-    void UpdateTilt();
-    void UpdateShadow();
-    void UpdateModelMatrix();
-    int FindTarget(int a1, int best);
-    int HandleCylinderHit();
+    int has_star_payout();
+    int has_blue_coin_payout();
+    unsigned char get_coin_payout_count();
+    int is_even_param_variant();
+    void handle_wall_hit(int arg);
+    void pay_out();
+    void spawn_blue_coins(const Vector3 *b, int count, int sl, short heading);
+    void execute_drop();
+    void enter_drop();
+    void execute_wobble();
+    void enter_wobble();
+    void seek_straight();
+    void seek_homing();
+    void execute_seek();
+    void enter_seek();
+    void execute_follow_player();
+    void enter_follow_player();
+    void run_state();
+    void change_yegg_state(int i);
+    void burst_and_pay_out();
+    int is_stalled();
+    void update_tilt();
+    void update_shadow();
+    void update_model_matrix();
+    int find_target(int a1, int best);
+    int handle_cylinder_hit();
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 };
 
-typedef char daYegg_c_size_must_be_0x42c[sizeof(daYegg_c) == 0x42c ? 1 : -1];
+typedef char DaYeggCSizeMustBe0x42c[sizeof(daYegg_c) == 0x42c ? 1 : -1];
 
 #endif

@@ -12,20 +12,20 @@ struct ExpHeap_t : Heap_t {
 
     virtual ~ExpHeap_t();
 
-    virtual void  VDestroy();
-    virtual void* VAllocate(u32 size, int align);
-    virtual void  VDeallocate(void* ptr);
-    virtual void  VDeallocateAll();
-    virtual bool  VIntact();
-    virtual void  VRescue();
-    virtual u32   VReallocate(void* ptr, u32 size);
-    virtual u32   VSizeof(void* ptr);
-    virtual u32   VMaxAllocationUnitSize();
-    virtual u32   VMaxAllocatableSize();
-    virtual u32   VMemoryLeft();
-    virtual u32   VSetNodeID(u32 id);
-    virtual u32   VGetNodeID();
-    virtual u32   VResizeToFit();
+    virtual void  v_destroy();
+    virtual void* v_allocate(u32 size, int align);
+    virtual void  v_deallocate(void* ptr);
+    virtual void  v_deallocate_all();
+    virtual bool  v_intact();
+    virtual void  v_rescue();
+    virtual u32   v_reallocate(void* ptr, u32 size);
+    virtual u32   v_sizeof(void* ptr);
+    virtual u32   v_max_allocation_unit_size();
+    virtual u32   v_max_allocatable_size();
+    virtual u32   v_memory_left();
+    virtual u32   v_set_node_id(u32 id);
+    virtual u32   v_get_node_id();
+    virtual u32   v_resize_to_fit();
 };
 }
 

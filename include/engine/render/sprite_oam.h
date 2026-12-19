@@ -19,26 +19,26 @@ struct OAM {
     s32 pad_46b4;
 #ifdef __cplusplus
 
-    static u8 GetObjWidth(int shape, int sizeBits);
-    static u8 GetObjHeight(int shape, int sizeBits);
-    static u32 EnableSubOAM(OamTmp *);
+    static u8 get_obj_width(int shape, int size_bits);
+    static u8 get_obj_height(int shape, int size_bits);
+    static u32 enable_sub_oam(OamTmp *);
     static void Flush();
     static void Load();
     static void Reset();
 
-    static int LoadAffineParams(OamAttr* attr, int* count, Matrix2x2* mtx);
+    static int load_affine_params(OamAttr* attr, int* count, Matrix2x2* mtx);
     static void Render(bool draw, OamAttr* obj, int x, int y, int palette, int priority, Matrix2x2* mtx);
     static void Render(bool, OamAttr *, int, int, int, int, int, int, int, int);
     static OamAttr *Render(bool, OamAttr *, int, int, int, int, int, int);
-    static void RenderSub(OamAttr* data, s32 x, s32 y);
-    static void RenderSub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority);
+    static void render_sub(OamAttr* data, s32 x, s32 y);
+    static void render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority);
 
-    static int objCountMain;
-    static int curAffineSetMain;
-    static int curAffineSetSub;
-    static int objCountSub;
-    static GXOamAttr bufferMain[];
-    static GXOamAttr bufferSub[];
+    static int obj_count_main;
+    static int cur_affine_set_main;
+    static int cur_affine_set_sub;
+    static int obj_count_sub;
+    static GXOamAttr buffer_main[];
+    static GXOamAttr buffer_sub[];
 
     static OamAttr *LIFE_ICONS[];
     static OamAttr *NUMBERS[];

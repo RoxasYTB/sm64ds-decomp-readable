@@ -11,7 +11,7 @@
 #define TITLE_ZOOM_BASE_WEIGHT_FIGURE_0 0xbb8
 #define TITLE_ZOOM_BASE_WEIGHT_FIGURE_1 0x960
 
-void Title_GetZoomTarget(VecFx32 *out, fx32 *distance) {
+void title_get_zoom_target(VecFx32 *out, fx32 *distance) {
     int weight;
     struct Ov007Work *work;
     Matrix4x3 *head;
@@ -19,14 +19,14 @@ void Title_GetZoomTarget(VecFx32 *out, fx32 *distance) {
     VecFx32 below;
     VecFx32 offset;
 
-    work = gMenuWork;
+    work = g_menu_work;
     head = work->model->model->transforms;
     offset.z = 0;
     offset.y = 0;
     offset.x = 0;
     base = &head->t;
 
-    switch (work->figureIndex) {
+    switch (work->figure_index) {
     case 0:
         offset.y = FX_MUL((-head->r.m[1][1]), TITLE_ZOOM_Y_GAIN_FIGURE_0);
         weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_0;

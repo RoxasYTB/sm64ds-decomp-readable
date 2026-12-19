@@ -5,10 +5,10 @@
 #include "menu/doodle/doodle.h"
 #include "menu/doodle/doodle_stage.h"
 
-void PickerShow_Enter(void) {
-    Ov007MenuState *picker = PickerScene_GetMainState();
-    picker->requestedState = PICKER_MAIN_FADE_TO_EDIT;
-    if (gMenuWork->states[STATES_SCREEN]->previousState != SCREEN_PICKER_ENTRY)
-        gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_PICKER_SHOW;
-    InputLock_Clear(0);
+void picker_show_enter(void) {
+    Ov007MenuState *picker = picker_scene_get_main_state();
+    picker->requested_state = PICKER_MAIN_FADE_TO_EDIT;
+    if (g_menu_work->states[STATES_SCREEN]->previous_state != SCREEN_PICKER_ENTRY)
+        g_menu_work->states[STATES_BUTTONS]->requested_state = BUTTONS_PICKER_SHOW;
+    input_lock_clear(0);
 }

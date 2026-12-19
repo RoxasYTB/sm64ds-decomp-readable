@@ -4,43 +4,43 @@
 #include "base_types.h"
 
 typedef struct BTAKeyRange {
-    u16 numKeys;
-    u16 firstKey;
+    u16 num_keys;
+    u16 first_key;
 } BTAKeyRange;
 
 typedef struct BTAMaterialRecord {
-    u16 materialId;
+    u16 material_id;
     u16 pad_02;
     char *name;
-    BTAKeyRange scaleS;
-    BTAKeyRange scaleT;
+    BTAKeyRange scale_s;
+    BTAKeyRange scale_t;
     BTAKeyRange rotation;
-    BTAKeyRange transS;
-    BTAKeyRange transT;
+    BTAKeyRange trans_s;
+    BTAKeyRange trans_t;
 } BTAMaterialRecord;
 
-typedef struct BTA_File {
-    u16 numFrames;
+typedef struct BTAFile {
+    u16 num_frames;
     u16 pad_02;
-    fx32 *keyScales;
-    u16 *keyRotations;
-    fx32 *keyTranslations;
-    u16 numMaterialRecords;
+    fx32 *key_scales;
+    u16 *key_rotations;
+    fx32 *key_translations;
+    u16 num_material_records;
     u16 pad_12;
-    BTAMaterialRecord *materialRecords;
-} BTA_File;
+    BTAMaterialRecord *material_records;
+} BTAFile;
 
-typedef char BTAMaterialRecord_size_must_be_0x1c[sizeof(BTAMaterialRecord) == 0x1c ? 1 : -1];
+typedef char BTAMaterialRecordSizeMustBe0x1c[sizeof(BTAMaterialRecord) == 0x1c ? 1 : -1];
 
 struct ModelComponents;
-struct BMD_File;
+struct BMDFile;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, int frame);
-void BTA_BindToModel(struct BMD_File *model, BTA_File *file);
+void bta_apply_frame(struct ModelComponents *model, BTAFile *file, int frame);
+void bta_bind_to_model(struct BMDFile *model, BTAFile *file);
 
 #ifdef __cplusplus
 }

@@ -5,25 +5,25 @@ inline long long mul_add(long long base, int factor, long long addend) {
     return base * factor + addend;
 }
 
-int Picker_PullToward(Ov007Picker *self, VecFx32 *target, int pull, int snapRadius, int reach,
+int picker_pull_toward(Ov007Picker *self, VecFx32 *target, int pull, int snap_radius, int reach,
                         int scale) {
     long long eased;
-    int groupIndex, pointIndex, snapped = 0;
+    int group_index, point_index, snapped = 0;
     eased = mul_add(scale, target->x, ((long long)(FX32_ONE - scale)) * self->pos.x);
     self->pos.x = (int)(eased >> 12);
     eased = mul_add(scale, target->y, ((long long)(FX32_ONE - scale)) * self->pos.y);
     self->pos.y = (int)(eased >> 12);
 
     self->pos.z = target->z;
-    for (groupIndex = 0; groupIndex < self->groupCount; groupIndex++) {
-        pointIndex = 0;
-        if (self->pointLists[groupIndex]->count > 0) {
+    for (group_index = 0; group_index < self->group_count; group_index++) {
+        point_index = 0;
+        if (self->point_lists[group_index]->count > 0) {
             do {
-                if (Follower_PullToward(self->pointLists[groupIndex]->items[pointIndex], target, pull, reach,
-                                        snapRadius) == PULL_SNAPPED)
+                if (follower_pull_toward(self->point_lists[group_index]->items[point_index], target, pull, reach,
+                                        snap_radius) == PULL_SNAPPED)
                     snapped++;
-                pointIndex++;
-            } while (pointIndex < self->pointLists[groupIndex]->count);
+                point_index++;
+            } while (point_index < self->point_lists[group_index]->count);
         }
     }
     return snapped;

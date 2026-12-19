@@ -32,303 +32,303 @@
 #define PATH_LIFT_TILTED_FALL_DELAY_FRAMES  30
 #define PATH_LIFT_BOUNCE_FRAMES             24
 
-typedef void (dPathLiftActor_c::*PathLiftStateFn)();
+typedef void (dPathLiftActor_c::*path_lift_state_fn)();
 
 struct PathLiftState {
-    PathLiftStateFn init;
-    PathLiftStateFn behavior;
+    path_lift_state_fn init;
+    path_lift_state_fn behavior;
     const char *name;
 };
 
-struct BMD_File;
+struct BMDFile;
 
-extern ModelFile gKokutenModelFile;
+extern ModelFile g_kokuten_model_file;
 
 extern "C" {
 }
-void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *camSpacePos);
-void OnPathLiftStoodOn(dBgW *collider, dActor_c *lift, dActor_c *rider);
+void play_bank3_sound_at_position(unsigned int id, const Vector3 *cam_space_pos);
+void on_path_lift_stood_on(dBgW *collider, dActor_c *lift, dActor_c *rider);
 
-extern PathLiftState sPathLiftStates[];
+extern PathLiftState s_path_lift_states[];
 
-static inline int IsActorID(const dActor_c *actor, int id) {
+static inline int is_actor_id(const dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void dPathLiftActor_c_EmitDeletingDestructor(dPathLiftActor_c *p)
+void d_path_lift_actor_c_emit_deleting_destructor(dPathLiftActor_c *p)
 {
     delete p;
 }
 
-void dPathLiftActor_c_EmitDestructor(dPathLiftActor_c *p)
+void d_path_lift_actor_c_emit_destructor(dPathLiftActor_c *p)
 {
     p->~dPathLiftActor_c();
 }
 
-void dPathLiftActor_c::StateWait()
+void dPathLiftActor_c::state_wait()
 {
 }
 
-void dPathLiftActor_c::StateWaitInit()
+void dPathLiftActor_c::state_wait_init()
 {
-    mTriggerDelay = PATH_LIFT_WAIT_TRIGGER_FRAMES;
-    mWaitTimer = PATH_LIFT_RESET_FRAMES;
+    m_trigger_delay = PATH_LIFT_WAIT_TRIGGER_FRAMES;
+    m_wait_timer = PATH_LIFT_RESET_FRAMES;
 }
 
-void dPathLiftActor_c::StateFall()
+void dPathLiftActor_c::state_fall()
 {
     s16 raw;
     s16 v;
 
-    if (Param08ModeIs2() != 0) {
-        if (mAfterClsnRan == 0) {
-            if (DecIfAbove0_Short(&mWaitTimer) == 0) {
-                ResetPath();
+    if (param08_mode_is2() != 0) {
+        if (m_after_clsn_ran == 0) {
+            if (dec_if_above0_short(&m_wait_timer) == 0) {
+                reset_path();
                 return;
             }
         } else {
-            mWaitTimer = PATH_LIFT_RESET_FRAMES;
+            m_wait_timer = PATH_LIFT_RESET_FRAMES;
         }
     }
-    if (DecIfAbove0_Byte(&mFallDelay) != 0)
+    if (dec_if_above0_byte(&m_fall_delay) != 0)
         return;
-    if (DecIfAbove0_Byte(&mFallBounceTimer) != 0) {
-        raw = mFallAngle;
+    if (dec_if_above0_byte(&m_fall_bounce_timer) != 0) {
+        raw = m_fall_angle;
         v = FX_SinIdx((u16)raw >> 4);
-        mPos.y = mFallStartY + (s32)(u32)((((long long)v << 15) + FX32_CONST(0.5)) >> 12);
-        mFallAngle += DEG(67.5);
+        m_pos.y = m_fall_start_y + (s32)(u32)((((long long)v << 15) + FX32_CONST(0.5)) >> 12);
+        m_fall_angle += DEG(67.5);
         return;
     }
-    UpdatePos(0);
-    if (HasNonzeroAngleZ() != 0)
-        ApproachLinear(mAngle.x, DEG(67.5), DEG(1.40625));
-    if (DecIfAbove0_Byte(&mTriggerDelay) != 0)
+    update_pos(0);
+    if (has_nonzero_angle_z() != 0)
+        approach_linear(m_angle.x, DEG(67.5), DEG(1.40625));
+    if (dec_if_above0_byte(&m_trigger_delay) != 0)
         return;
-    if (IsUnk42cSet() != 0) {
-        ResetPath();
+    if (is_unk42_c_set() != 0) {
+        reset_path();
         return;
     }
-    MarkForDestruction();
+    mark_for_destruction();
 }
 
-void dPathLiftActor_c::StateFallInit() {
-    if (IsActorID(this, PATH_LIFT_ACTOR_ID_RC_CARPET)) {
-        mVertAccel = -FX32_CONST(1.0);
-        mTerminalVelocity = -FX32_CONST(30);
+void dPathLiftActor_c::state_fall_init() {
+    if (is_actor_id(this, PATH_LIFT_ACTOR_ID_RC_CARPET)) {
+        m_vert_accel = -FX32_CONST(1.0);
+        m_terminal_velocity = -FX32_CONST(30);
     } else {
-        mVertAccel = -FX32_CONST(2);
-        mTerminalVelocity = -FX32_CONST(60);
+        m_vert_accel = -FX32_CONST(2);
+        m_terminal_velocity = -FX32_CONST(60);
     }
-    mTriggerDelay = PATH_LIFT_FALL_FRAMES;
-    mPrevAngle.x = mAngle.x;
-    mPrevAngle.y = mAngle.y;
-    mPrevAngle.z = mAngle.z;
-    mSpeed.y = 0;
-    if (HasNonzeroAngleZ() == 0) {
-        mFallDelay = PATH_LIFT_FALL_DELAY_FRAMES;
-        mFallBounceTimer = 0;
+    m_trigger_delay = PATH_LIFT_FALL_FRAMES;
+    m_prev_angle.x = m_angle.x;
+    m_prev_angle.y = m_angle.y;
+    m_prev_angle.z = m_angle.z;
+    m_speed.y = 0;
+    if (has_nonzero_angle_z() == 0) {
+        m_fall_delay = PATH_LIFT_FALL_DELAY_FRAMES;
+        m_fall_bounce_timer = 0;
     } else {
-        mFallDelay = PATH_LIFT_TILTED_FALL_DELAY_FRAMES;
-        mFallBounceTimer = PATH_LIFT_BOUNCE_FRAMES;
-        mFallAngle = 0;
-        mFallStartY = mPos.y;
+        m_fall_delay = PATH_LIFT_TILTED_FALL_DELAY_FRAMES;
+        m_fall_bounce_timer = PATH_LIFT_BOUNCE_FRAMES;
+        m_fall_angle = 0;
+        m_fall_start_y = m_pos.y;
     }
-    if (IsActorID(this, PATH_LIFT_ACTOR_ID_RC_CARPET))
-        mHorzSpeed = Vec3_HorzDist(&mPos, &mPrevPos);
+    if (is_actor_id(this, PATH_LIFT_ACTOR_ID_RC_CARPET))
+        m_horz_speed = vec3_horz_dist(&m_pos, &m_prev_pos);
 }
 
-void dPathLiftActor_c::StatePath()
+void dPathLiftActor_c::state_path()
 {
-    Vector3 destNode, srcNode, fromDest, segment, stepA, stepB;
+    Vector3 dest_node, src_node, from_dest, segment, step_a, step_b;
     int arrived;
-    int pitchDiff;
-    int yawDiff;
-    int horzDist;
-    int segFrames;
-    int segLen;
-    int srcIdx;
-    short targetYaw;
-    short targetPitch;
-    short pitchStep;
-    int destDist;
+    int pitch_diff;
+    int yaw_diff;
+    int horz_dist;
+    int seg_frames;
+    int seg_len;
+    int src_idx;
+    short target_yaw;
+    short target_pitch;
+    short pitch_step;
+    int dest_dist;
 
-    if (Param08ModeIs2() != 0) {
-        if (mAfterClsnRan == 0) {
-            if (DecIfAbove0_Short(&mWaitTimer) == 0) {
-                ResetPath();
+    if (param08_mode_is2() != 0) {
+        if (m_after_clsn_ran == 0) {
+            if (dec_if_above0_short(&m_wait_timer) == 0) {
+                reset_path();
                 return;
             }
         } else {
-            mWaitTimer = PATH_LIFT_RESET_FRAMES;
+            m_wait_timer = PATH_LIFT_RESET_FRAMES;
         }
     }
 
-    srcIdx = mCurrPathNode - mPathDirection;
+    src_idx = m_curr_path_node - m_path_direction;
     arrived = 0;
-    if (mPath.Loops()) {
-        if (mPathDirection > 0) {
-            if (srcIdx < 0) srcIdx = mPath.NumNodes() - 1;
+    if (m_path.Loops()) {
+        if (m_path_direction > 0) {
+            if (src_idx < 0) src_idx = m_path.NumNodes() - 1;
         } else {
-            if (srcIdx >= (int)mPath.NumNodes()) srcIdx = 0;
+            if (src_idx >= (int)m_path.NumNodes()) src_idx = 0;
         }
-        mPath.GetNode(srcNode, srcIdx);
+        m_path.get_node(src_node, src_idx);
     } else {
-        if (srcIdx < 0 || srcIdx >= (int)mPath.NumNodes()) {
-            srcNode.x = mPos.x;
-            srcNode.y = mPos.y;
-            srcNode.z = mPos.z;
+        if (src_idx < 0 || src_idx >= (int)m_path.NumNodes()) {
+            src_node.x = m_pos.x;
+            src_node.y = m_pos.y;
+            src_node.z = m_pos.z;
         } else {
-            mPath.GetNode(srcNode, srcIdx);
+            m_path.get_node(src_node, src_idx);
         }
     }
-    mPath.GetNode(destNode, mCurrPathNode);
+    m_path.get_node(dest_node, m_curr_path_node);
 
-    Vec3_Sub(&fromDest, &mPos, &destNode);
-    destDist = VEC_Mag(&fromDest);
-    Vec3_Sub(&segment, &srcNode, &destNode);
-    segLen = VEC_Mag(&segment);
-    segFrames = FX_Div(segLen, mHorzSpeed) / 0x1000;
+    vec3_sub(&from_dest, &m_pos, &dest_node);
+    dest_dist = VEC_Mag(&from_dest);
+    vec3_sub(&segment, &src_node, &dest_node);
+    seg_len = VEC_Mag(&segment);
+    seg_frames = FX_Div(seg_len, m_horz_speed) / 0x1000;
 
-    horzDist = Vec3_HorzDist(&srcNode, &destNode);
-    if (horzDist != 0) {
-        if (mPathDirection > 0) {
-            targetYaw = Vec3_HorzAngle(&srcNode, &destNode);
-            targetPitch = Vec3_VertAngle(&srcNode, &destNode);
+    horz_dist = vec3_horz_dist(&src_node, &dest_node);
+    if (horz_dist != 0) {
+        if (m_path_direction > 0) {
+            target_yaw = vec3_horz_angle(&src_node, &dest_node);
+            target_pitch = vec3_vert_angle(&src_node, &dest_node);
         } else {
-            targetYaw = Vec3_HorzAngle(&destNode, &srcNode);
-            targetPitch = Vec3_VertAngle(&destNode, &srcNode);
+            target_yaw = vec3_horz_angle(&dest_node, &src_node);
+            target_pitch = vec3_vert_angle(&dest_node, &src_node);
         }
     } else {
-        targetYaw = mAngle.y;
-        targetPitch = mAngle.x;
+        target_yaw = m_angle.y;
+        target_pitch = m_angle.x;
     }
 
-    yawDiff = AngleDiff(mPrevPathAngle.y, targetYaw);
-    pitchDiff = AngleDiff(mPrevPathAngle.x, targetPitch);
-    pitchStep = (pitchDiff / segFrames);
-    ApproachLinear(mAngle.y, targetYaw, (short)(yawDiff / segFrames));
-    if (HasNonzeroAngleZ() != 0) {
-        ApproachLinear(mAngle.x, targetPitch, pitchStep);
+    yaw_diff = AngleDiff(m_prev_path_angle.y, target_yaw);
+    pitch_diff = AngleDiff(m_prev_path_angle.x, target_pitch);
+    pitch_step = (pitch_diff / seg_frames);
+    approach_linear(m_angle.y, target_yaw, (short)(yaw_diff / seg_frames));
+    if (has_nonzero_angle_z() != 0) {
+        approach_linear(m_angle.x, target_pitch, pitch_step);
     }
 
-    if (destDist == 0 || destDist <= mHorzSpeed) {
-        Vec3_MulScalar(&stepA, &fromDest, FX_Div(mHorzSpeed, destDist));
-        VEC_Subtract(&mPos, &stepA, &mPos);
+    if (dest_dist == 0 || dest_dist <= m_horz_speed) {
+        vec3_mul_scalar(&step_a, &from_dest, FX_Div(m_horz_speed, dest_dist));
+        VEC_Subtract(&m_pos, &step_a, &m_pos);
         arrived = 1;
     } else {
-        Vec3_MulScalar(&stepB, &fromDest, FX_Div(mHorzSpeed, destDist));
-        VEC_Subtract(&mPos, &stepB, &mPos);
+        vec3_mul_scalar(&step_b, &from_dest, FX_Div(m_horz_speed, dest_dist));
+        VEC_Subtract(&m_pos, &step_b, &m_pos);
     }
 
     if (arrived == 0) return;
 
-    mCurrPathNode += mPathDirection;
-    if (mCurrPathNode < 0) {
-        if (mPath.Loops()) {
-            mCurrPathNode = mPath.NumNodes() - 1;
+    m_curr_path_node += m_path_direction;
+    if (m_curr_path_node < 0) {
+        if (m_path.Loops()) {
+            m_curr_path_node = m_path.NumNodes() - 1;
         } else {
-            mTriggerDelay = PATH_LIFT_TURN_FRAMES;
-            mPathDirection = 1;
-            mCurrPathNode += mPathDirection * 2;
+            m_trigger_delay = PATH_LIFT_TURN_FRAMES;
+            m_path_direction = 1;
+            m_curr_path_node += m_path_direction * 2;
         }
     }
-    if (mCurrPathNode >= (int)mPath.NumNodes()) {
-        if (mPath.Loops()) {
-            mCurrPathNode = 0;
-        } else if (Param10ModeIs1() != 0) {
-            SetState(PATH_LIFT_STATE_FALL);
+    if (m_curr_path_node >= (int)m_path.NumNodes()) {
+        if (m_path.Loops()) {
+            m_curr_path_node = 0;
+        } else if (param10_mode_is1() != 0) {
+            set_state(PATH_LIFT_STATE_FALL);
         } else {
-            mTriggerDelay = PATH_LIFT_TURN_FRAMES;
-            mPathDirection = -1;
-            mCurrPathNode += mPathDirection * 2;
+            m_trigger_delay = PATH_LIFT_TURN_FRAMES;
+            m_path_direction = -1;
+            m_curr_path_node += m_path_direction * 2;
         }
     }
 
-    mPrevPathAngle.x = mAngle.x;
-    mPrevPathAngle.y = mAngle.y;
-    mPrevPathAngle.z = mAngle.z;
+    m_prev_path_angle.x = m_angle.x;
+    m_prev_path_angle.y = m_angle.y;
+    m_prev_path_angle.z = m_angle.z;
 }
 
-void dPathLiftActor_c::StatePathInit()
+void dPathLiftActor_c::state_path_init()
 {
-    mWaitTimer = PATH_LIFT_RESET_FRAMES;
+    m_wait_timer = PATH_LIFT_RESET_FRAMES;
 }
 
-void dPathLiftActor_c::SetState(int state) {
-    mState = state;
-    int next = mState;
-    (this->*sPathLiftStates[next].init)();
+void dPathLiftActor_c::set_state(int state) {
+    m_state = state;
+    int next = m_state;
+    (this->*s_path_lift_states[next].init)();
 }
 
-void dPathLiftActor_c::BaseBehavior()
+void dPathLiftActor_c::base_behavior()
 {
-    PathLiftState &state = sPathLiftStates[mState];
+    PathLiftState &state = s_path_lift_states[m_state];
     (this->*state.behavior)();
-    mAfterClsnRan = 0;
+    m_after_clsn_ran = 0;
 }
 
-void dPathLiftActor_c::BaseInitResources()
+void dPathLiftActor_c::base_init_resources()
 {
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++)
-        mModels[i].SetFile((BMD_File *)gKokutenModelFile.filePtr, 1, -1);
+        m_models[i].set_file((BMDFile *)g_kokuten_model_file.file_ptr, 1, -1);
 
-    mPath.FromID(param1 & 0xff);
-    if (Param08ModeIs1Or2()) SetState(PATH_LIFT_STATE_WAIT);
-    else SetState(PATH_LIFT_STATE_PATH);
+    m_path.from_id(param1 & 0xff);
+    if (param08_mode_is1_or2()) set_state(PATH_LIFT_STATE_WAIT);
+    else set_state(PATH_LIFT_STATE_PATH);
 
-    mPrevPathAngle.x = mAngle.x;
-    mPrevPathAngle.y = mAngle.y;
-    mPrevPathAngle.z = mAngle.z;
-    mInitialPos.x = mPos.x;
-    mInitialPos.y = mPos.y;
-    mInitialPos.z = mPos.z;
-    mInitialAngle.x = mAngle.x;
-    mInitialAngle.y = mAngle.y;
-    mInitialAngle.z = mAngle.z;
-    mMeshCollider.SetStoodOnCallback(&OnPathLiftStoodOn);
+    m_prev_path_angle.x = m_angle.x;
+    m_prev_path_angle.y = m_angle.y;
+    m_prev_path_angle.z = m_angle.z;
+    m_initial_pos.x = m_pos.x;
+    m_initial_pos.y = m_pos.y;
+    m_initial_pos.z = m_pos.z;
+    m_initial_angle.x = m_angle.x;
+    m_initial_angle.y = m_angle.y;
+    m_initial_angle.z = m_angle.z;
+    m_mesh_collider.set_stood_on_callback(&on_path_lift_stood_on);
 }
 
-void dPathLiftActor_c::ResetPath()
+void dPathLiftActor_c::reset_path()
 {
-    mPos.x = mInitialPos.x;
-    mPos.y = mInitialPos.y;
-    mPos.z = mInitialPos.z;
-    mAngle.x = mInitialAngle.x;
-    mAngle.y = mInitialAngle.y;
-    mAngle.z = mInitialAngle.z;
-    mPrevAngle.x = mInitialAngle.x;
-    mPrevAngle.y = mInitialAngle.y;
-    mPrevAngle.z = mInitialAngle.z;
-    mCurrPathNode = 0;
-    mHorzSpeed = mPathSpeed;
-    if (Param08ModeIs1Or2()) SetState(PATH_LIFT_STATE_WAIT);
-    else SetState(PATH_LIFT_STATE_PATH);
+    m_pos.x = m_initial_pos.x;
+    m_pos.y = m_initial_pos.y;
+    m_pos.z = m_initial_pos.z;
+    m_angle.x = m_initial_angle.x;
+    m_angle.y = m_initial_angle.y;
+    m_angle.z = m_initial_angle.z;
+    m_prev_angle.x = m_initial_angle.x;
+    m_prev_angle.y = m_initial_angle.y;
+    m_prev_angle.z = m_initial_angle.z;
+    m_curr_path_node = 0;
+    m_horz_speed = m_path_speed;
+    if (param08_mode_is1_or2()) set_state(PATH_LIFT_STATE_WAIT);
+    else set_state(PATH_LIFT_STATE_PATH);
 }
 
-void dPathLiftActor_c::RenderPathModels()
+void dPathLiftActor_c::render_path_models()
 {
-    if (Param12ModeIs1() == 0) return;
-    if (mState == PATH_LIFT_STATE_FALL) return;
+    if (param12_mode_is1() == 0) return;
+    if (m_state == PATH_LIFT_STATE_FALL) return;
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++) {
-        VecFx32 local = sPathModelScale;
-        mModels[i].Render(&local);
+        VecFx32 local = s_path_model_scale;
+        m_models[i].Render(&local);
     }
 }
 
-void dPathLiftActor_c::UpdatePathModels()
+void dPathLiftActor_c::update_path_models()
 {
     int idx;
     int found;
     int i;
-    int modelNode;
+    int model_node;
     Vector3 node;
     int one;
 
-    if (Param12ModeIs1() == 0)
+    if (param12_mode_is1() == 0)
         return;
 
     found = 0;
-    idx = mCurrPathNode;
+    idx = m_curr_path_node;
     i = found;
     one = 1;
 
@@ -338,10 +338,10 @@ void dPathLiftActor_c::UpdatePathModels()
         node.z = 0;
 
         if (i == 0) {
-            if (idx < (int)mPath.NumNodes() && idx >= 0) {
+            if (idx < (int)m_path.NumNodes() && idx >= 0) {
                 Vector3 diff;
-                mPath.GetNode(node, idx);
-                Vec3_Sub(&diff, &node, &mPos);
+                m_path.get_node(node, idx);
+                vec3_sub(&diff, &node, &m_pos);
                 if (VEC_Mag(&diff) < FX32_CONST(200)) {
                     if (found == 0) {
                         found = one;
@@ -351,43 +351,43 @@ void dPathLiftActor_c::UpdatePathModels()
             }
         }
 
-        modelNode = i * mPathDirection + idx;
-        if (mPath.Loops()) {
-            if (modelNode >= (int)mPath.NumNodes()) {
-                modelNode -= mPath.NumNodes();
+        model_node = i * m_path_direction + idx;
+        if (m_path.Loops()) {
+            if (model_node >= (int)m_path.NumNodes()) {
+                model_node -= m_path.NumNodes();
             }
-            if (modelNode < 0) {
-                modelNode += mPath.NumNodes();
+            if (model_node < 0) {
+                model_node += m_path.NumNodes();
             }
-        } else if (modelNode >= (int)mPath.NumNodes()) {
+        } else if (model_node >= (int)m_path.NumNodes()) {
             continue;
         }
-        if (modelNode < (int)mPath.NumNodes() && modelNode >= 0) {
-            mPath.GetNode(node, modelNode);
-            mModels[i].mat4x3.t.x = node.x >> 3;
-            mModels[i].mat4x3.t.y = node.y >> 3;
-            mModels[i].mat4x3.t.z = node.z >> 3;
+        if (model_node < (int)m_path.NumNodes() && model_node >= 0) {
+            m_path.get_node(node, model_node);
+            m_models[i].mat4x3.t.x = node.x >> 3;
+            m_models[i].mat4x3.t.y = node.y >> 3;
+            m_models[i].mat4x3.t.z = node.z >> 3;
         }
     }
 }
 
-int dPathLiftActor_c::HasNonzeroAngleZ() const {
-    return mAngle.z != 0;
+int dPathLiftActor_c::has_nonzero_angle_z() const {
+    return m_angle.z != 0;
 }
 
-int dPathLiftActor_c::Param10ModeIs1() const {
+int dPathLiftActor_c::param10_mode_is1() const {
     return (unsigned char)((param1 >> 0xa) & PATHLIFT_MODE_MASK) == 1;
 }
 
-int dPathLiftActor_c::Param12ModeIs1() const {
+int dPathLiftActor_c::param12_mode_is1() const {
     return (unsigned char)((param1 >> 0xc) & PATHLIFT_MODE_MASK) == 1;
 }
 
-int dPathLiftActor_c::Param08ModeIs2() const {
+int dPathLiftActor_c::param08_mode_is2() const {
     return (unsigned char)((param1 >> 8) & PATHLIFT_MODE_MASK) == PATHLIFT_MODE_2;
 }
 
-int dPathLiftActor_c::Param08ModeIs1Or2() const
+int dPathLiftActor_c::param08_mode_is1_or2() const
 {
     unsigned char v = (param1 >> 8) & PATHLIFT_MODE_MASK;
     int r = 1;
@@ -396,35 +396,35 @@ int dPathLiftActor_c::Param08ModeIs1Or2() const
     return r;
 }
 
-int dPathLiftActor_c::IsUnk42cSet() const {
-    u8 respawn = mRespawnAfterFall;
+int dPathLiftActor_c::is_unk42_c_set() const {
+    u8 respawn = m_respawn_after_fall;
     return respawn != 0;
 }
 
-void dPathLiftActor_c::AfterClsn(int)
+void dPathLiftActor_c::after_clsn(int)
 {
-    if (Param08ModeIs1Or2() != 0 &&
-        mState == PATH_LIFT_STATE_WAIT &&
-        DecIfAbove0_Byte(&mTriggerDelay) == 0) {
-        if (IsActorID(this, PATH_LIFT_ACTOR_ID_PATH_LIFT))
-            PlayBank3SoundAtPosition(NCS_SE_SCT_PATHLIFT_START, &mCamSpacePos);
-        SetState(PATH_LIFT_STATE_PATH);
+    if (param08_mode_is1_or2() != 0 &&
+        m_state == PATH_LIFT_STATE_WAIT &&
+        dec_if_above0_byte(&m_trigger_delay) == 0) {
+        if (is_actor_id(this, PATH_LIFT_ACTOR_ID_PATH_LIFT))
+            play_bank3_sound_at_position(NCS_SE_SCT_PATHLIFT_START, &m_cam_space_pos);
+        set_state(PATH_LIFT_STATE_PATH);
     }
-    mAfterClsnRan = 1;
+    m_after_clsn_ran = 1;
 }
 
-void OnPathLiftStoodOn(dBgW *collider, dActor_c *lift, dActor_c *rider) {
-    static_cast<dPathLiftActor_c *>(lift)->AfterClsn((int)rider);
+void on_path_lift_stood_on(dBgW *collider, dActor_c *lift, dActor_c *rider) {
+    static_cast<dPathLiftActor_c *>(lift)->after_clsn((int)rider);
 }
 
-VecFx32 sPathModelScale = {0x2000, 0x2000, 0x2000};
+VecFx32 s_path_model_scale = {0x2000, 0x2000, 0x2000};
 
-static char s_waitName[8] = "WAIT";
-static char s_pathName[8] = "PATH";
-static char s_fallName[8] = "FALL";
+static char s_wait_name[8] = "WAIT";
+static char s_path_name[8] = "PATH";
+static char s_fall_name[8] = "FALL";
 
-PathLiftState sPathLiftStates[PATH_LIFT_NUM_STATES] = {
-    { &dPathLiftActor_c::StateWaitInit, &dPathLiftActor_c::StateWait, s_waitName },
-    { &dPathLiftActor_c::StatePathInit, &dPathLiftActor_c::StatePath, s_pathName },
-    { &dPathLiftActor_c::StateFallInit, &dPathLiftActor_c::StateFall, s_fallName },
+PathLiftState s_path_lift_states[PATH_LIFT_NUM_STATES] = {
+    { &dPathLiftActor_c::state_wait_init, &dPathLiftActor_c::state_wait, s_wait_name },
+    { &dPathLiftActor_c::state_path_init, &dPathLiftActor_c::state_path, s_path_name },
+    { &dPathLiftActor_c::state_fall_init, &dPathLiftActor_c::state_fall, s_fall_name },
 };

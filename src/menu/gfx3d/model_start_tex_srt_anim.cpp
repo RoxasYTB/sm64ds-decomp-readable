@@ -2,9 +2,9 @@
 #include "engine/animation/texture_srt_anim_file.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Model_StartTexSrtAnim(Ov007Model *model, int i, int startFrame) {
-    struct BTA_File *bta = model->texSrtAnims[i];
+void model_start_tex_srt_anim(Ov007Model *model, int i, int start_frame) {
+    struct BTAFile *bta = model->tex_srt_anims[i];
     if (bta == 0)
         return;
-    model->texSrtAnim->Start(i, 1, bta->numFrames, startFrame, ANIM_SPEED_NORMAL);
+    model->tex_srt_anim->Start(i, 1, bta->num_frames, start_frame, ANIM_SPEED_NORMAL);
 }

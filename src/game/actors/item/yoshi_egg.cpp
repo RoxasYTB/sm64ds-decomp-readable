@@ -76,84 +76,84 @@ enum {
 
 typedef void (daYegg_c::*PMF)();
 struct Entry { PMF pmf[2]; };
-extern Entry sYeggStates[];
+extern Entry s_yegg_states[];
 
 extern "C" {
-extern AnimFile gYEggRunAnimationFile;
-extern AnimFile gYEggWaitAnimationFile;
-extern const s16 sEggWobbleDirections[];
+extern AnimFile g_y_egg_run_animation_file;
+extern AnimFile g_y_egg_wait_animation_file;
+extern const s16 s_egg_wobble_directions[];
 
-extern int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
-extern ModelFile gYoshiEggModelFile;
-extern ModelFile gYoshiCubeEggModelFile;
-extern SharedFilePtr *const sEggModelFiles[2];
+extern int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr *clsn);
+extern ModelFile g_yoshi_egg_model_file;
+extern ModelFile g_yoshi_cube_egg_model_file;
+extern SharedFilePtr *const s_egg_model_files[2];
 }
 
 daYegg_c::~daYegg_c() {}
 
-static inline int IsFlagSet(dActor_c *actor, u32 bit) {
-    return (actor->mFlags & bit) != 0;
+static inline int is_flag_set(dActor_c *actor, u32 bit) {
+    return (actor->m_flags & bit) != 0;
 }
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daYegg_c::HasStarPayout() {
-    return ((mParamHigh >> 7) & 1) != 0;
+int daYegg_c::has_star_payout() {
+    return ((m_param_high >> 7) & 1) != 0;
 }
 
-int daYegg_c::HasBlueCoinPayout() {
-    return ((mParamHigh >> 6) & 1) != 0;
+int daYegg_c::has_blue_coin_payout() {
+    return ((m_param_high >> 6) & 1) != 0;
 }
 
-unsigned char daYegg_c::GetCoinPayoutCount() {
-    return (mParamHigh >> YEGG_COIN_COUNT_SHIFT) & YEGG_COIN_COUNT_MASK;
+unsigned char daYegg_c::get_coin_payout_count() {
+    return (m_param_high >> YEGG_COIN_COUNT_SHIFT) & YEGG_COIN_COUNT_MASK;
 }
 
-int daYegg_c::IsEvenParamVariant() {
-    return (((mParamHigh & YEGG_VARIANT_MASK) - 1) & 1) != 0;
+int daYegg_c::is_even_param_variant() {
+    return (((m_param_high & YEGG_VARIANT_MASK) - 1) & 1) != 0;
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void daYegg_c::HandleWallHit(int arg) {
+void daYegg_c::handle_wall_hit(int arg) {
     struct dBgPi* cr;
     struct dActor_c* actor;
 
-    cr = ((dBgCh_Actr *)arg)->GetSphereResult();
-    if (cr->GetClsnID() == -1)
+    cr = ((dBgCh_Actr *)arg)->get_sphere_result();
+    if (cr->get_clsn_id() == -1)
         return;
 
-    actor = dActor_c::FindWithID(cr->GetClsnID());
+    actor = dActor_c::find_with_id(cr->get_clsn_id());
     if (actor == 0) return;
 
-    if (IsActorID(actor, ACTOR_DOSUN)) {
-        ((daDsn_c *)actor)->mTriggered = 1;
+    if (is_actor_id(actor, ACTOR_DOSUN)) {
+        ((daDsn_c *)actor)->m_triggered = 1;
         return;
     }
-    if (!IsActorID(actor, ACTOR_BATAN) && !IsActorID(actor, ACTOR_BATANKING))
+    if (!is_actor_id(actor, ACTOR_BATAN) && !is_actor_id(actor, ACTOR_BATANKING))
         return;
-    ((daBtn_c *)actor)->OnHitByEgg(this);
+    ((daBtn_c *)actor)->on_hit_by_egg(this);
 }
 
-void daYegg_c::PayOut() {
-    unsigned int idx = mPayoutIdx;
+void daYegg_c::pay_out() {
+    unsigned int idx = m_payout_idx;
     unsigned int n;
     struct Vector3 vec;
     if (idx >= YEGG_NUM_TARGETS) return;
-    if (mPayoutDone[idx] != 0) return;
-    n = GetCoinPayoutCount();
+    if (m_payout_done[idx] != 0) return;
+    n = get_coin_payout_count();
     {
-        int tx = mPos.x;
-        int tz = mPos.z;
-        int ty = mPos.y + FX32_CONST(40);
+        int tx = m_pos.x;
+        int tz = m_pos.z;
+        int ty = m_pos.y + FX32_CONST(40);
         vec.x = tx;
         vec.y = ty;
         vec.z = tz;
@@ -163,19 +163,19 @@ void daYegg_c::PayOut() {
         v2.x = vec.x;
         v2.y = vec.y;
         v2.z = vec.z;
-        SpawnCoins(v2, n, FX32_CONST(2), 0);
+        spawn_coins(v2, n, FX32_CONST(2), 0);
     }
-    if (HasBlueCoinPayout()) {
+    if (has_blue_coin_payout()) {
         struct Vector3 v3;
         v3.x = vec.x;
         v3.y = vec.y;
         v3.z = vec.z;
-        SpawnBlueCoins(&v3, 1, FX32_CONST(2), 0);
+        spawn_blue_coins(&v3, 1, FX32_CONST(2), 0);
     }
-    mPayoutDone[mPayoutIdx] = 1;
+    m_payout_done[m_payout_idx] = 1;
 }
 
-void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading) {
+void daYegg_c::spawn_blue_coins(const Vector3 *b, int count, int sl, short heading) {
     unsigned int r;
     int zero;
     dActor_c *coin;
@@ -192,134 +192,134 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
         return;
     zero = i;
     do {
-        coin = dActor_c::Spawn(ACTOR_BLUE_COIN, YEGG_COIN_SPAWN_BEHAVIOR, *b, 0, mAreaId, -1);
+        coin = dActor_c::spawn(ACTOR_BLUE_COIN, YEGG_COIN_SPAWN_BEHAVIOR, *b, 0, m_area_id, -1);
         if (coin != 0) {
             do {
-                rv = (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) << 27) >>
+                rv = (int)(((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) << 27) >>
                      16;
             } while (rv == prev);
-            r = RandomIntInternal(&gActorRng.value);
+            r = random_int_internal(&g_actor_rng.value);
             r = r >> 16;
-            coin->mPrevAngle.x = zero;
+            coin->m_prev_angle.x = zero;
             sl = sl * ((r % YEGG_COIN_SPEED_SPREAD_PERCENT) + YEGG_COIN_SPEED_BASE_PERCENT) / YEGG_COIN_SPEED_BASE_PERCENT;
             prev = rv;
-            coin->mPrevAngle.y = heading + rv;
-            coin->mPrevAngle.z = zero;
-            coin->mHorzSpeed = sl;
+            coin->m_prev_angle.y = heading + rv;
+            coin->m_prev_angle.z = zero;
+            coin->m_horz_speed = sl;
         }
         i++;
     } while (i < count);
 }
 
-void daYegg_c::ExecuteDrop() {
-    UpdatePos(&mdCcAc_c);
-    if (mWithMeshClsn.IsOnGround())
-        this->BurstAndPayOut();
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    mdCcAc_c.Clear();
+void daYegg_c::execute_drop() {
+    update_pos(&md_cc_ac_c);
+    if (m_with_mesh_clsn.is_on_ground())
+        this->burst_and_pay_out();
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    md_cc_ac_c.clear();
 }
 
-void daYegg_c::EnterDrop() {
-    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mHorzSpeed = 0;
-    mVertAccel = -FX32_CONST(2);
+void daYegg_c::enter_drop() {
+    m_anm_model.set_anim((BCAFile *)g_y_egg_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_horz_speed = 0;
+    m_vert_accel = -FX32_CONST(2);
 }
 
-void daYegg_c::ExecuteWobble() {
-    if (mWobbling != 0) {
-        ApproachLinear2(mAngle.x, 0, DEG(5.625));
-        ApproachLinear2(mAngle.z, 0, DEG(5.625));
-        if (mAngle.x == 0) {
-            if (mAngle.y == 0)
-                mWobbling = 0;
+void daYegg_c::execute_wobble() {
+    if (m_wobbling != 0) {
+        approach_linear2(m_angle.x, 0, DEG(5.625));
+        approach_linear2(m_angle.z, 0, DEG(5.625));
+        if (m_angle.x == 0) {
+            if (m_angle.y == 0)
+                m_wobbling = 0;
         }
     } else {
         unsigned char a, b;
-        if (mPlayer->GetEggWobble(&a, &b)) {
+        if (m_player->get_egg_wobble(&a, &b)) {
             unsigned char ip;
             a = a * 2;
             ip = a;
-            mAngle.x = b * sEggWobbleDirections[ip];
-            mAngle.z = b * sEggWobbleDirections[ip + 1];
-            mWobbling = 1;
+            m_angle.x = b * s_egg_wobble_directions[ip];
+            m_angle.z = b * s_egg_wobble_directions[ip + 1];
+            m_wobbling = 1;
         }
     }
-    if (!mPlayer->IsInsideEgg())
-        MarkForDestruction();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    if (!mWithMeshClsn.IsOnGround())
-        UpdatePos(&mdCcAc_c);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    if (!m_player->is_inside_egg())
+        mark_for_destruction();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    if (!m_with_mesh_clsn.is_on_ground())
+        update_pos(&md_cc_ac_c);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 }
 
-void daYegg_c::EnterWobble() {
-    mHorzSpeed = 0;
-    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+void daYegg_c::enter_wobble() {
+    m_horz_speed = 0;
+    m_anm_model.set_anim((BCAFile *)g_y_egg_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
-void daYegg_c::SeekStraight() {
+void daYegg_c::seek_straight() {
     dActor_c *o;
     u32 id;
     s32 flag;
     s32 b;
     u32 fb0;
     s32 onwall;
-    Vector3_16f rot;
+    Vector316f rot;
 
     id = mTargetId;
     o = 0;
     if (id != 0)
-        o = dActor_c::FindWithID(id);
+        o = dActor_c::find_with_id(id);
     if (o != 0) {
-        b = ((o->mFlags & YEGG_TARGET_FLAG) != 0);
+        b = ((o->m_flags & YEGG_TARGET_FLAG) != 0);
         if (b == 0) {
-            PayOut();
-            this->ChangeYeggState(daYegg_STATE_SEEK);
+            pay_out();
+            this->change_yegg_state(da_yegg_state_seek);
             return;
         }
     }
-    fb0 = mFlags;
+    fb0 = m_flags;
     flag = 0;
-    b = ((fb0 & daYegg_FLAG_ATTACHED) != 0);
+    b = ((fb0 & da_yegg_flag_attached) != 0);
     if (b == 0) {
-        b = ((fb0 & daYegg_FLAG_DROPPED) != 0);
+        b = ((fb0 & da_yegg_flag_dropped) != 0);
         if (b != 0) {
-            this->ChangeYeggState(daYegg_STATE_DROP);
+            this->change_yegg_state(da_yegg_state_drop);
         } else {
-            b = ((fb0 & daYegg_FLAG_FLYING) != 0);
+            b = ((fb0 & da_yegg_flag_flying) != 0);
             if (b != 0) {
-                Vector3 pos(mPos.x, mPos.y + FX32_CONST(40), mPos.z);
-                rot.x = FX_SinIdx((u16)mAngle.y >> 4);
+                Vector3 pos(m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
+                rot.x = FX_SinIdx((u16)m_angle.y >> 4);
                 rot.y = 0;
-                rot.z = FX_CosIdx((u16)mAngle.y >> 4);
-                mParticleHandle = Particle::System::New(mParticleHandle, kPtclYoshiEggTrail, pos.x,
+                rot.z = FX_CosIdx((u16)m_angle.y >> 4);
+                m_particle_handle = Particle::System::New(m_particle_handle, PTCL_YOSHI_EGG_TRAIL, pos.x,
                                                         pos.y, pos.z, &rot, 0);
-                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
+                m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, m_cam_space_pos, 0);
                 flag = 1;
-                UpdateTilt();
-                if (HandleCylinderHit() != 0)
+                update_tilt();
+                if (handle_cylinder_hit() != 0)
                     return;
-                onwall = mWithMeshClsn.IsOnWall();
-                if ((onwall | dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) != 0) {
-                    this->BurstAndPayOut();
+                onwall = m_with_mesh_clsn.is_on_wall();
+                if ((onwall | d_bg_ch_actr_is_on_ceiling(&m_with_mesh_clsn)) != 0) {
+                    this->burst_and_pay_out();
                     return;
                 }
             }
         }
     }
-    if (IsStalled() != 0) {
-        this->BurstAndPayOut();
+    if (is_stalled() != 0) {
+        this->burst_and_pay_out();
         return;
     }
-    mdCcAc_c.Clear();
+    md_cc_ac_c.clear();
     if (flag == 1)
-        mdCcAc_c.Update();
-    UpdatePos(&mdCcAc_c);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+        md_cc_ac_c.Update();
+    update_pos(&md_cc_ac_c);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 }
 
-void daYegg_c::SeekHoming() {
+void daYegg_c::seek_homing() {
     dActor_c *o;
     s32 flag;
     s32 b;
@@ -327,36 +327,36 @@ void daYegg_c::SeekHoming() {
 
     o = 0;
     if (mTargetId != 0)
-        o = dActor_c::FindWithID(mTargetId);
+        o = dActor_c::find_with_id(mTargetId);
     if (o != 0) {
-        b = ((o->mFlags & YEGG_TARGET_FLAG) != 0);
+        b = ((o->m_flags & YEGG_TARGET_FLAG) != 0);
         if (b == 0) {
-            this->ChangeYeggState(daYegg_STATE_SEEK);
+            this->change_yegg_state(da_yegg_state_seek);
             return;
         }
     }
     if (mTargetId != 0 && o == 0) {
-        this->ChangeYeggState(daYegg_STATE_SEEK);
+        this->change_yegg_state(da_yegg_state_seek);
         return;
     }
-    fb0 = mFlags;
+    fb0 = m_flags;
     flag = 0;
-    b = ((fb0 & daYegg_FLAG_ATTACHED) != 0);
+    b = ((fb0 & da_yegg_flag_attached) != 0);
     if (b == 0) {
-        b = ((fb0 & daYegg_FLAG_DROPPED) != 0);
+        b = ((fb0 & da_yegg_flag_dropped) != 0);
         if (b != 0) {
-            this->ChangeYeggState(daYegg_STATE_DROP);
+            this->change_yegg_state(da_yegg_state_drop);
         } else {
-            b = ((fb0 & daYegg_FLAG_FLYING) != 0);
+            b = ((fb0 & da_yegg_flag_flying) != 0);
             if (b != 0) {
-                if (mWithMeshClsn.GetResultFlag1() != 0) {
-                    HandleWallHit((int)&mWithMeshClsn);
-                    this->BurstAndPayOut();
+                if (m_with_mesh_clsn.get_result_flag1() != 0) {
+                    handle_wall_hit((int)&m_with_mesh_clsn);
+                    this->burst_and_pay_out();
                     return;
                 }
                 if (o != 0) {
-                    Vector3 aimPos = o->OnAimedAtWithEggReturnVec();
-                    if (ApproachLinear(mPos, aimPos, mHorzSpeed) != 0) {
+                    Vector3 aim_pos = o->on_aimed_at_with_egg_return_vec();
+                    if (approach_linear(m_pos, aim_pos, m_horz_speed) != 0) {
                         switch (o->actorID) {
                         case ACTOR_BOMBKING:
                         case ACTOR_HOLHEI:
@@ -364,338 +364,338 @@ void daYegg_c::SeekHoming() {
                         case ACTOR_KURIBO_L:
                         case ACTOR_WANWAN:
                         case ACTOR_WANWAN2:
-                            this->BurstAndPayOut();
+                            this->burst_and_pay_out();
                             return;
                         default:
-                            PayOut();
-                            this->ChangeYeggState(daYegg_STATE_SEEK);
+                            pay_out();
+                            this->change_yegg_state(da_yegg_state_seek);
                             return;
                         }
                     }
-                    mAngle.y = Vec3_HorzAngle(&mPos, &aimPos);
+                    m_angle.y = vec3_horz_angle(&m_pos, &aim_pos);
                 }
-                Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
+                Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
                 flag = 1;
-                if (HandleCylinderHit() != 0)
+                if (handle_cylinder_hit() != 0)
                     return;
             }
         }
     }
-    if (IsStalled() != 0) {
-        this->BurstAndPayOut();
+    if (is_stalled() != 0) {
+        this->burst_and_pay_out();
         return;
     }
-    mdCcAc_c.Clear();
+    md_cc_ac_c.clear();
     if (flag == 1)
-        mdCcAc_c.Update();
+        md_cc_ac_c.Update();
     if (o == 0)
-        UpdatePos(&mdCcAc_c);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+        update_pos(&md_cc_ac_c);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 }
 
-void daYegg_c::ExecuteSeek() {
-    if (IsEvenParamVariant())
-        SeekStraight();
+void daYegg_c::execute_seek() {
+    if (is_even_param_variant())
+        seek_straight();
     else
-        SeekHoming();
+        seek_homing();
 }
 
-void daYegg_c::EnterSeek() {
+void daYegg_c::enter_seek() {
     dActor_c *r5;
     mTargetId = 0;
-    mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mHorzSpeed = FX32_CONST(100);
-    if (!IsEvenParamVariant()) {
-        mVertAccel = 0;
-        r5 = (dActor_c *)FindTarget(0, 0x7d0000);
-        mWithMeshClsn.SetRadius(FX32_CONST(42));
+    m_anm_model.set_anim((BCAFile *)g_y_egg_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_horz_speed = FX32_CONST(100);
+    if (!is_even_param_variant()) {
+        m_vert_accel = 0;
+        r5 = (dActor_c *)find_target(0, 0x7d0000);
+        m_with_mesh_clsn.set_radius(FX32_CONST(42));
     } else {
-        mVertAccel = -FX32_CONST(10);
-        r5 = (dActor_c *)FindTarget(0, 0xfa0000);
+        m_vert_accel = -FX32_CONST(10);
+        r5 = (dActor_c *)find_target(0, 0xfa0000);
     }
     if (r5) {
-        mAngle.y = Vec3_HorzAngle(&mPos, &r5->mPos);
+        m_angle.y = vec3_horz_angle(&m_pos, &r5->m_pos);
     } else {
-        if (mTargetedCount) {
-            if (!IsEvenParamVariant())
-                this->BurstAndPayOut();
+        if (m_targeted_count) {
+            if (!is_even_param_variant())
+                this->burst_and_pay_out();
         }
     }
-    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(200), DCC_EGG | DCC_ENEMY, 0);
-    mPrevAngle.y = mAngle.y;
+    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(200), DCC_EGG | DCC_ENEMY, 0);
+    m_prev_angle.y = m_angle.y;
 }
 
-void daYegg_c::ExecuteFollowPlayer() {
+void daYegg_c::execute_follow_player() {
     Vector3 in, out;
     daPly_c *com;
     const Vector3 *p;
     Vector3 t1, t2;
     Vector3 v1, v2;
-    Vector3 sumA, sumB, sumC;
+    Vector3 sum_a, sum_b, sum_c;
 
-    com = mPlayer;
-    mHoldOffsetZ = -FX32_CONST(104);
-    p = &com->mSpeed;
-    mSpeed.x = p->x;
-    mSpeed.y = p->y;
-    mSpeed.z = p->z;
-    mHorzSpeed = com->mHorzSpeed;
+    com = m_player;
+    m_hold_offset_z = -FX32_CONST(104);
+    p = &com->m_speed;
+    m_speed.x = p->x;
+    m_speed.y = p->y;
+    m_speed.z = p->z;
+    m_horz_speed = com->m_horz_speed;
 
-    if (DecIfAbove0_Byte(&mHoldFreezeTimer) == 0) {
+    if (dec_if_above0_byte(&m_hold_freeze_timer) == 0) {
         in.x = 0; in.y = 0; in.z = 0;
         out.x = 0; out.y = 0; out.z = 0;
-        in.z = mHoldOffsetZ;
+        in.z = m_hold_offset_z;
 
-        Matrix4x3_FromRotationZXYExt(&gScratchMtx, mEasedAngleX, mEasedAngleY, mEasedAngleZ);
-        MTX_MultVec43(&in, &gScratchMtx, &out);
+        matrix4_x3_from_rotation_zxy_ext(&g_scratch_mtx, m_eased_angle_x, m_eased_angle_y, m_eased_angle_z);
+        MTX_MultVec43(&in, &g_scratch_mtx, &out);
 
-        if (mPlayer->mClimbClsn != 0 || (mPlayer)->IsHangingFromCeiling() != 0 ||
-            mPlayer->IsHangingFromLedge() != 0) {
-            if (mWithMeshClsn.IsOnGround() != 0) {
-                mGoalAngleX = mPlayer->mAngle.x;
-                mGoalAngleZ = mPlayer->mAngle.z;
+        if (m_player->m_climb_clsn != 0 || (m_player)->is_hanging_from_ceiling() != 0 ||
+            m_player->is_hanging_from_ledge() != 0) {
+            if (m_with_mesh_clsn.is_on_ground() != 0) {
+                m_goal_angle_x = m_player->m_angle.x;
+                m_goal_angle_z = m_player->m_angle.z;
                 {
-                    const Vector3 &a = com->mPrevPos;
-                    const Vector3 &b = com->mPos;
+                    const Vector3 &a = com->m_prev_pos;
+                    const Vector3 &b = com->m_pos;
                     t1 = a;
                     t2 = b;
                 }
-                Vec3_Add(&sumA, &com->mPos, &out);
-                mHoldTarget.x = sumA.x;
-                mHoldTarget.y = sumA.y;
-                mHoldTarget.z = sumA.z;
+                vec3_add(&sum_a, &com->m_pos, &out);
+                m_hold_target.x = sum_a.x;
+                m_hold_target.y = sum_a.y;
+                m_hold_target.z = sum_a.z;
             } else {
-                mGoalAngleX = -DEG(90);
-                mGoalAngleZ = 0;
-                Vec3_Add(&sumB, &com->mPos, &out);
-                mHoldTarget.x = sumB.x;
-                mHoldTarget.y = sumB.y;
-                mHoldTarget.z = sumB.z;
+                m_goal_angle_x = -DEG(90);
+                m_goal_angle_z = 0;
+                vec3_add(&sum_b, &com->m_pos, &out);
+                m_hold_target.x = sum_b.x;
+                m_hold_target.y = sum_b.y;
+                m_hold_target.z = sum_b.z;
             }
         } else {
-            mGoalAngleX = com->mAngle.x;
-            mGoalAngleZ = com->mAngle.z;
+            m_goal_angle_x = com->m_angle.x;
+            m_goal_angle_z = com->m_angle.z;
             {
-                const Vector3 &a = com->mPrevPos;
-                const Vector3 &b = com->mPos;
+                const Vector3 &a = com->m_prev_pos;
+                const Vector3 &b = com->m_pos;
                 v1 = a;
                 v2 = b;
             }
-            if (Vec3_HorzDist(&v1, &v2) >= FX32_CONST(5)) {
-                mGoalAngleY = Vec3_HorzAngle(&v1, &v2);
+            if (vec3_horz_dist(&v1, &v2) >= FX32_CONST(5)) {
+                m_goal_angle_y = vec3_horz_angle(&v1, &v2);
             }
-            Vec3_Add(&sumC, &com->mPos, &out);
-            mHoldTarget.x = sumC.x;
-            mHoldTarget.y = sumC.y;
-            mHoldTarget.z = sumC.z;
+            vec3_add(&sum_c, &com->m_pos, &out);
+            m_hold_target.x = sum_c.x;
+            m_hold_target.y = sum_c.y;
+            m_hold_target.z = sum_c.z;
         }
-        mHoldFreezeTimer = 0;
+        m_hold_freeze_timer = 0;
     }
 
     {
         int fd = FX_Div(FX32_ONE, FX32_CONST(3));
-        ApproachAsymptoticMinStep(&mPos.x, mHoldTarget.x, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
-        ApproachAsymptoticMinStep(&mPos.y, mHoldTarget.y, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
-        ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
+        approach_asymptotic_min_step(&m_pos.x, m_hold_target.x, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
+        approach_asymptotic_min_step(&m_pos.y, m_hold_target.y, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
+        approach_asymptotic_min_step(&m_pos.z, m_hold_target.z, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
     }
 
-    ApproachAngle(&mEasedAngleX, mGoalAngleX, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
-    ApproachAngle(&mEasedAngleY, mGoalAngleY, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
-    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
+    approach_angle(&m_eased_angle_x, m_goal_angle_x, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
+    approach_angle(&m_eased_angle_y, m_goal_angle_y, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
+    approach_angle(&m_eased_angle_z, m_goal_angle_z, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
 
-    mAngle.y = mEasedAngleY;
+    m_angle.y = m_eased_angle_y;
 
     {
-        int v98 = mHorzSpeed;
+        int v98 = m_horz_speed;
         int t = v98 >> 5;
         if (t > FX32_ONE) t = FX32_ONE;
         if (t < 0) t = 0;
         t = (t + FX32_ONE) >> 8;
-        unsigned char byteVal = t;
-        int idx = byteVal & YEGG_ANIM_SPEED_MASK;
+        unsigned char byte_val = t;
+        int idx = byte_val & YEGG_ANIM_SPEED_MASK;
         int speed = idx << 8;
-        if (mPlayer->mIsAirborne != 0) speed = 0;
+        if (m_player->m_is_airborne != 0) speed = 0;
         if (v98 != 0) {
-            mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, ANIM_LOOP, speed, 0);
+            m_anm_model.set_anim((BCAFile *)g_y_egg_run_animation_file.file_ptr, ANIM_LOOP, speed, 0);
         } else {
-            mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, speed, 0);
+            m_anm_model.set_anim((BCAFile *)g_y_egg_wait_animation_file.file_ptr, ANIM_LOOP, speed, 0);
         }
     }
 
-    if (IsEvenParamVariant() == 0) {
-        int a4 = mSpeed.x;
+    if (is_even_param_variant() == 0) {
+        int a4 = m_speed.x;
         if (a4 < 0) a4 = -a4;
-        mSpeed.x = a4;
-        int ac = mSpeed.z;
+        m_speed.x = a4;
+        int ac = m_speed.z;
         if (ac < 0) ac = -ac;
-        mSpeed.z = ac;
-        a4 = mSpeed.x;
+        m_speed.z = ac;
+        a4 = m_speed.x;
         if (a4 > YEGG_MAX_ROLL_SPEED) {
             a4 = YEGG_MAX_ROLL_SPEED;
-            mSpeed.x = a4;
+            m_speed.x = a4;
         }
-        a4 = mSpeed.x;
+        a4 = m_speed.x;
         {
             int fd1 = FX_Div(a4, FX32_CONST(32));
             int r1 = FX_MUL(fd1, YEGG_ROLL_PER_SPEED);
             short a4ang = (-r1);
-            ac = mSpeed.z;
+            ac = m_speed.z;
             if (ac > YEGG_MAX_ROLL_SPEED) {
                 ac = YEGG_MAX_ROLL_SPEED;
-                mSpeed.z = ac;
+                m_speed.z = ac;
             }
-            ac = mSpeed.z;
+            ac = m_speed.z;
             {
                 int fd2 = FX_Div(ac, FX32_CONST(32));
                 int r2 = FX_MUL(fd2, YEGG_ROLL_PER_SPEED);
-                mAngle.x = a4ang;
-                mAngle.z = r2;
+                m_angle.x = a4ang;
+                m_angle.z = r2;
             }
         }
     } else {
-        UpdateTilt();
+        update_tilt();
     }
 
-    mdCcAc_c.Clear();
+    md_cc_ac_c.clear();
     {
-        int dist = Vec3_Dist(&mPos, &com->mPos);
-        if (mPlayer->mIsNoControl != 0) return;
+        int dist = vec3_dist(&m_pos, &com->m_pos);
+        if (m_player->m_is_no_control != 0) return;
         if (dist >= FX32_CONST(400)) return;
-        dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
+        d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
     }
 }
 
-void daYegg_c::EnterFollowPlayer() {
+void daYegg_c::enter_follow_player() {
     daPly_c *src;
     int* sp;
     short* m;
-    src = mPlayer;
-    sp = &src->mPos.x;
-    mPos.x = sp[0];
-    mPos.y = sp[1];
-    mPos.z = sp[2];
-    src = mPlayer;
-    mAngle.y = src->mAngle.y;
-    mHoldTarget.x = mPos.x;
-    mHoldTarget.y = mPos.y;
-    mHoldTarget.z = mPos.z;
-    src = mPlayer;
-    m = &src->mAngle.x;
-    mGoalAngleX = m[0];
-    mGoalAngleY = m[1];
-    mGoalAngleZ = m[2];
-    src = mPlayer;
-    m = &src->mAngle.x;
-    mEasedAngleX = m[0];
-    mEasedAngleY = m[1];
-    mEasedAngleZ = m[2];
+    src = m_player;
+    sp = &src->m_pos.x;
+    m_pos.x = sp[0];
+    m_pos.y = sp[1];
+    m_pos.z = sp[2];
+    src = m_player;
+    m_angle.y = src->m_angle.y;
+    m_hold_target.x = m_pos.x;
+    m_hold_target.y = m_pos.y;
+    m_hold_target.z = m_pos.z;
+    src = m_player;
+    m = &src->m_angle.x;
+    m_goal_angle_x = m[0];
+    m_goal_angle_y = m[1];
+    m_goal_angle_z = m[2];
+    src = m_player;
+    m = &src->m_angle.x;
+    m_eased_angle_x = m[0];
+    m_eased_angle_y = m[1];
+    m_eased_angle_z = m[2];
 }
 
-void daYegg_c::ChangeYeggState(int i) {
-    mState = i;
-    int j = mState;
-    (this->*sYeggStates[j].pmf[0])();
+void daYegg_c::change_yegg_state(int i) {
+    m_state = i;
+    int j = m_state;
+    (this->*s_yegg_states[j].pmf[0])();
 }
 
-void daYegg_c::RunState() {
-    int j = mState;
-    (this->*sYeggStates[j].pmf[1])();
+void daYegg_c::run_state() {
+    int j = m_state;
+    (this->*s_yegg_states[j].pmf[1])();
 }
 
-int daYegg_c::IsStalled() {
-    fx32 d = Vec3_HorzDist(&mLastPos, &mPos);
-    mLastPos.x = mPos.x;
-    mLastPos.y = mPos.y;
-    mLastPos.z = mPos.z;
+int daYegg_c::is_stalled() {
+    fx32 d = vec3_horz_dist(&m_last_pos, &m_pos);
+    m_last_pos.x = m_pos.x;
+    m_last_pos.y = m_pos.y;
+    m_last_pos.z = m_pos.z;
     if (d < FX32_CONST(50)) {
-        if (DecIfAbove0_Byte(&mStallTimer) == 0)
+        if (dec_if_above0_byte(&m_stall_timer) == 0)
             return 1;
     } else {
-        mStallTimer = YEGG_STALL_FRAMES;
+        m_stall_timer = YEGG_STALL_FRAMES;
     }
     return 0;
 }
 
-void daYegg_c::UpdateTilt() {
+void daYegg_c::update_tilt() {
     short e4 = 0;
     short e6 = 0;
-    if (mWithMeshClsn.IsOnGround()) {
+    if (m_with_mesh_clsn.is_on_ground()) {
         struct Vector3 n;
-        dBgPi *fr = mWithMeshClsn.GetFloorResult();
-        fr->surface.CopyNormalTo(n);
-        e4 = GetPitchAlongHeading(&n, mAngle.y);
-        e6 = GetPitchAlongHeading(&n, (mAngle.y - DEG(90)));
+        dBgPi *fr = m_with_mesh_clsn.get_floor_result();
+        fr->surface.copy_normal_to(n);
+        e4 = get_pitch_along_heading(&n, m_angle.y);
+        e6 = get_pitch_along_heading(&n, (m_angle.y - DEG(90)));
     } else {
-        if (mState == 0) {
-            daPly_c *p = mPlayer;
+        if (m_state == 0) {
+            daPly_c *p = m_player;
             if (p != 0) {
-                e4 = p->mAngle.x;
-                e6 = p->mAngle.z;
+                e4 = p->m_angle.x;
+                e6 = p->m_angle.z;
             }
         }
     }
-    UpdateAngle(mAngle.x, e4, YEGG_TILT_DIVISOR, DEG(22.5));
-    UpdateAngle(mAngle.z, e6, YEGG_TILT_DIVISOR, DEG(22.5));
+    update_angle(m_angle.x, e4, YEGG_TILT_DIVISOR, DEG(22.5));
+    update_angle(m_angle.z, e6, YEGG_TILT_DIVISOR, DEG(22.5));
 }
 
-void daYegg_c::UpdateShadow() {
+void daYegg_c::update_shadow() {
     Vector3 v;
     int r5;
     int r4;
 
-    if (mPlayer->mOpacity < 1)
+    if (m_player->m_opacity < 1)
         return;
 
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
     v.y += FX32_CONST(40);
     dBgCh_Gnd rg;
-    rg.SetObjAndPos(v, 0);
+    rg.set_obj_and_pos(v, 0);
     r4 = v.y;
-    if (rg.DetectClsn())
-        r4 = rg.clsnY;
-    r5 = mPos.y - r4;
+    if (rg.detect_clsn())
+        r4 = rg.clsn_y;
+    r5 = m_pos.y - r4;
     if (r5 <= FX32_CONST(1)) r5 = FX32_CONST(1);
     r4 = FX32_CONST(80) - FX_MUL(r5, FX32_CONST(0.09375));
     if (r4 < FX32_CONST(10)) r4 = FX32_CONST(10);
-    Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
-    mShadowMtx.t.x = mPos.x >> 3;
-    mShadowMtx.t.y = mPos.y >> 3;
-    mShadowMtx.t.z = mPos.z >> 3;
-    if (!IsInYoshiMouth(this) && mPlayer->mClimbClsn == 0 && !(mPlayer)->IsHangingFromCeiling() &&
-        !mPlayer->IsHangingFromLedge()) {
-        if (IsEvenParamVariant() == 0) {
-            DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), YEGG_SHADOW_ALPHA);
+    matrix4_x3_from_rotation_y(&m_shadow_mtx, m_angle.y);
+    m_shadow_mtx.t.x = m_pos.x >> 3;
+    m_shadow_mtx.t.y = m_pos.y >> 3;
+    m_shadow_mtx.t.z = m_pos.z >> 3;
+    if (!is_in_yoshi_mouth(this) && m_player->m_climb_clsn == 0 && !(m_player)->is_hanging_from_ceiling() &&
+        !m_player->is_hanging_from_ledge()) {
+        if (is_even_param_variant() == 0) {
+            drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), YEGG_SHADOW_ALPHA);
         } else {
-            DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), r4, YEGG_SHADOW_ALPHA);
+            drop_shadow_scale_xyz(m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), r4, YEGG_SHADOW_ALPHA);
         }
     }
 }
 
-void daYegg_c::UpdateModelMatrix() {
-    int on = (mFlags & daYegg_FLAG_ATTACHED) != 0;
-    if (on && mPlayer) {
+void daYegg_c::update_model_matrix() {
+    int on = (m_flags & da_yegg_flag_attached) != 0;
+    if (on && m_player) {
         Vector3 v(0, 0, 0);
-        gScratchMtx = *mPlayer->mCarryMatrix;
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, YEGG_CARRY_OFFSET_X, YEGG_CARRY_OFFSET_Y, YEGG_CARRY_OFFSET_Z);
-        Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, YEGG_CARRY_ROT_Z, YEGG_CARRY_ROT_X, YEGG_CARRY_ROT_Y);
-        v.x = gScratchMtx.t.x;
-        v.y = gScratchMtx.t.y;
-        v.z = gScratchMtx.t.z;
-        mPos.x = v.x << 3;
-        mPos.y = v.y << 3;
-        mPos.z = v.z << 3;
+        g_scratch_mtx = *m_player->m_carry_matrix;
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, YEGG_CARRY_OFFSET_X, YEGG_CARRY_OFFSET_Y, YEGG_CARRY_OFFSET_Z);
+        matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, YEGG_CARRY_ROT_Z, YEGG_CARRY_ROT_X, YEGG_CARRY_ROT_Y);
+        v.x = g_scratch_mtx.t.x;
+        v.y = g_scratch_mtx.t.y;
+        v.z = g_scratch_mtx.t.z;
+        m_pos.x = v.x << 3;
+        m_pos.y = v.y << 3;
+        m_pos.z = v.z << 3;
         return;
     }
-    Matrix4x3_FromTranslation(&gScratchMtx, FX_MUL(mPos.x, FX32_CONST(0.125)),
-                              FX_MUL(mPos.y + FX32_CONST(20), FX32_CONST(0.125)),
-                              FX_MUL(mPos.z, FX32_CONST(0.125)));
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mAnmModel.mat4x3 = gScratchMtx;
+    matrix4_x3_from_translation(&g_scratch_mtx, FX_MUL(m_pos.x, FX32_CONST(0.125)),
+                              FX_MUL(m_pos.y + FX32_CONST(20), FX32_CONST(0.125)),
+                              FX_MUL(m_pos.z, FX32_CONST(0.125)));
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-int daYegg_c::FindTarget(int a1, int best) {
+int daYegg_c::find_target(int a1, int best) {
     dActor_c *found;
     dActor_c *actor;
     int matched;
@@ -705,9 +705,9 @@ int daYegg_c::FindTarget(int a1, int best) {
     volatile struct P _p;
     struct P *_q = const_cast<struct P *>(&_p);
 
-    if (mTargetedCount >= YEGG_NUM_TARGETS) {
-        if (IsEvenParamVariant() == 0) {
-            this->BurstAndPayOut();
+    if (m_targeted_count >= YEGG_NUM_TARGETS) {
+        if (is_even_param_variant() == 0) {
+            this->burst_and_pay_out();
         }
         return 0;
     }
@@ -716,26 +716,26 @@ int daYegg_c::FindTarget(int a1, int best) {
     for (actor = dActor_c::Next(0); actor != 0; actor = dActor_c::Next(actor)) {
         if (actor == this)
             continue;
-        if (actor == (dActor_c *)mPlayer)
+        if (actor == (dActor_c *)m_player)
             continue;
-        if (!IsFlagSet(actor, YEGG_TARGET_FLAG))
+        if (!is_flag_set(actor, YEGG_TARGET_FLAG))
             continue;
-        if (IsOffScreen(actor))
+        if (is_off_screen(actor))
             continue;
         matched = 0;
         for (int i = 0; i < YEGG_NUM_TARGETS; i++) {
-            int bv = mTargetedIds[i];
-            if (bv == actor->uniqueID)
+            int bv = m_targeted_ids[i];
+            if (bv == actor->unique_id)
                 matched = 1;
         }
         if (matched != 0)
             continue;
-        if (IsEvenParamVariant() != 0) {
-            if (actor->Virtual50() == 0)
+        if (is_even_param_variant() != 0) {
+            if (actor->virtual50() == 0)
                 continue;
         }
         {
-            int d = Vec3_Dist(&mPos, &actor->mPos);
+            int d = vec3_dist(&m_pos, &actor->m_pos);
             if (d < best) {
                 best = d;
                 found = actor;
@@ -743,77 +743,77 @@ int daYegg_c::FindTarget(int a1, int best) {
         }
     }
     if (found != 0) {
-        int idx = mTargetedCount;
-        mTargetedIds[idx] = found->uniqueID;
-        mTargetId = found->uniqueID;
-        mTargetedCount += 1;
+        int idx = m_targeted_count;
+        m_targeted_ids[idx] = found->unique_id;
+        mTargetId = found->unique_id;
+        m_targeted_count += 1;
     }
     return (int)found;
 }
 
-void daYegg_c::BurstAndPayOut() {
+void daYegg_c::burst_and_pay_out() {
     struct Vector3 pos;
     char* spawned;
     int xv, zv, yv, sy;
 
-    if (mBurstDone != 0)
+    if (m_burst_done != 0)
         return;
 
-    PayOut();
+    pay_out();
 
-    yv = mPos.y;
-    zv = mPos.z;
+    yv = m_pos.y;
+    zv = m_pos.z;
     sy = yv + FX32_CONST(40);
-    xv = mPos.x;
+    xv = m_pos.x;
     pos.x = xv;
     pos.y = sy;
     pos.z = zv;
-    if (HasStarPayout() != 0) {
-        UntrackStar(mStarSlot);
+    if (has_star_payout() != 0) {
+        untrack_star(m_star_slot);
 
-        spawned = (char *)dActor_c::Spawn(ACTOR_SILVER_STAR, YEGG_SILVER_STAR_PARAM, pos, 0, mPlayer->mAreaId, -1);
+        spawned = (char *)dActor_c::spawn(ACTOR_SILVER_STAR, YEGG_SILVER_STAR_PARAM, pos, 0, m_player->m_area_id, -1);
         if (spawned != 0) {
-            ((daStar_c *)spawned)->SeekNewMarker(mPlayer, 1);
+            ((daStar_c *)spawned)->seek_new_marker(m_player, 1);
         }
     }
 
-    Particle::System::NewSimple(kPtclYoshiEggBreakA, mPos.x, mPos.y, mPos.z);
-    Particle::System::NewSimple(kPtclYoshiEggBreakB, mPos.x, mPos.y, mPos.z);
-    Particle::System::NewSimple(kPtclYoshiEggBreakC, mPos.x, mPos.y, mPos.z);
-    Particle::System::NewSimple(kPtclYoshiEggBreakD, mPos.x, mPos.y, mPos.z);
-    MarkForDestruction();
-    Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_EGG_BURST, mCamSpacePos);
+    Particle::System::new_simple(PTCL_YOSHI_EGG_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
+    Particle::System::new_simple(PTCL_YOSHI_EGG_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
+    Particle::System::new_simple(PTCL_YOSHI_EGG_BREAK_C, m_pos.x, m_pos.y, m_pos.z);
+    Particle::System::new_simple(PTCL_YOSHI_EGG_BREAK_D, m_pos.x, m_pos.y, m_pos.z);
+    mark_for_destruction();
+    Sound::play_char_voice(0, NCS_SE_PT_YOSSY_EGG_BURST, m_cam_space_pos);
 
-    mBurstDone = 1;
+    m_burst_done = 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daYegg_c::HandleCylinderHit() {
+int daYegg_c::handle_cylinder_hit() {
     daPly_c *actor;
     struct dActor_c* other;
     u32 id;
     u32 flags;
     u16 type;
 
-    id = mdCcAc_c.otherOwner;
+    id = md_cc_ac_c.other_owner;
     if (id != 0) {
-        actor = static_cast<daPly_c *>(dActor_c::FindWithID(id));
-        if (actor != 0 && actor != (struct dActor_c *)mPlayer) {
+        actor = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+        if (actor != 0 && actor != (struct dActor_c *)m_player) {
             {
-                if (IsPlayerActor(actor)) {
-                    flags = mdCcAc_c.hitFlags;
+                if (is_player_actor(actor)) {
+                    flags = md_cc_ac_c.hit_flags;
                     if (flags & DCC_YOSHI_TONGUE) {
-                        this->ChangeYeggState(daYegg_STATE_DROP);
+                        this->change_yegg_state(da_yegg_state_drop);
                         return 1;
                     }
                     if (!(flags & YEGG_PLAYER_ATTACK_MASK)) {
                         struct Vector3 pos;
-                        pos.x = mPos.x;
-                        pos.y = mPos.y;
-                        pos.z = mPos.z;
+                        pos.x = m_pos.x;
+                        pos.y = m_pos.y;
+                        pos.z = m_pos.z;
                         actor->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                     }
                 }
@@ -827,18 +827,18 @@ int daYegg_c::HandleCylinderHit() {
             case ACTOR_KURIBO_L:
             case ACTOR_WANWAN:
             case ACTOR_WANWAN2:
-                this->BurstAndPayOut();
+                this->burst_and_pay_out();
                 return 1;
             }
 
             other = 0;
             id = mTargetId;
             if (id != 0) {
-                other = dActor_c::FindWithID(id);
+                other = dActor_c::find_with_id(id);
             }
             if (other == actor) {
-                PayOut();
-                this->ChangeYeggState(daYegg_STATE_SEEK);
+                pay_out();
+                this->change_yegg_state(da_yegg_state_seek);
                 return 1;
             }
         }
@@ -846,25 +846,25 @@ int daYegg_c::HandleCylinderHit() {
     return 0;
 }
 
-int daYegg_c::CleanupResources()
+int daYegg_c::cleanup_resources()
 {
-    gYEggRunAnimationFile.Release();
-    gYEggWaitAnimationFile.Release();
-    if (HasBlueCoinPayout() != 0)
-        UnloadBlueCoinModel();
+    g_y_egg_run_animation_file.Release();
+    g_y_egg_wait_animation_file.Release();
+    if (has_blue_coin_payout() != 0)
+        unload_blue_coin_model();
     return 1;
 }
 
 int daYegg_c::Render()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
 
-    if (mPlayer->IsInsideOfCannon())
+    if (m_player->is_inside_of_cannon())
         return 1;
-    if (mPlayer->mOpacity < 1)
+    if (m_player->m_opacity < 1)
         return 1;
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
@@ -873,10 +873,10 @@ int daYegg_c::Behavior()
     Vector3 vin;
     Vector3 vmid;
     Vector3 vout;
-    RunState();
-    mAnmModel.Advance();
-    if (mState != daYegg_STATE_SEEK) {
-        if (mPlayer->mOpacity < YEGG_FAINT_PLAYER_OPACITY) {
+    run_state();
+    m_anm_model.Advance();
+    if (m_state != da_yegg_state_seek) {
+        if (m_player->m_opacity < YEGG_FAINT_PLAYER_OPACITY) {
             s16 *ang;
             vin.z = 0;
             vin.z = -FX32_CONST(104);
@@ -885,114 +885,114 @@ int daYegg_c::Behavior()
             vmid.x = 0;
             vmid.y = 0;
             vmid.z = 0;
-            ang = &mPlayer->mAngle.x;
-            Matrix4x3_FromRotationZXYExt(&gScratchMtx, ang[0], ang[1], ang[2]);
-            MTX_MultVec43(&vin, &gScratchMtx, &vmid);
-            Vec3_Add(&vout, &mPlayer->mPos, &vmid);
-            mPos.x = vout.x;
-            mPos.y = vout.y;
-            mPos.z = vout.z;
+            ang = &m_player->m_angle.x;
+            matrix4_x3_from_rotation_zxy_ext(&g_scratch_mtx, ang[0], ang[1], ang[2]);
+            MTX_MultVec43(&vin, &g_scratch_mtx, &vmid);
+            vec3_add(&vout, &m_player->m_pos, &vmid);
+            m_pos.x = vout.x;
+            m_pos.y = vout.y;
+            m_pos.z = vout.z;
         }
-        mAnmModel.ApplyOpacity(mPlayer->mOpacity, 0);
+        m_anm_model.apply_opacity(m_player->m_opacity, 0);
     } else {
-        mAnmModel.ApplyOpacity(YEGG_ALPHA_FULL, 0);
+        m_anm_model.apply_opacity(YEGG_ALPHA_FULL, 0);
     }
-    UpdateModelMatrix();
-    UpdateShadow();
-    if (mPayoutDone[mPayoutIdx] != 0)
-        mPayoutIdx++;
-    if (mPayoutIdx >= YEGG_NUM_TARGETS) {
-        this->BurstAndPayOut();
+    update_model_matrix();
+    update_shadow();
+    if (m_payout_done[m_payout_idx] != 0)
+        m_payout_idx++;
+    if (m_payout_idx >= YEGG_NUM_TARGETS) {
+        this->burst_and_pay_out();
     }
     return 1;
 }
 
-int daYegg_c::InitResources()
+int daYegg_c::init_resources()
 {
     int idx;
     int i;
 
-    mParamHigh = (param1 >> 4);
+    m_param_high = (param1 >> 4);
 
     idx = 0;
-    if (IsEvenParamVariant() != 0)
+    if (is_even_param_variant() != 0)
         idx = 1;
 
-    dExtFrameCtrl_c::LoadFile(gYEggRunAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gYEggWaitAnimationFile);
-    if (mAnmModel.SetFile((BMD_File *)sEggModelFiles[idx]->filePtr, 1, -1) == 0)
+    dExtFrameCtrl_c::load_file(g_y_egg_run_animation_file);
+    dExtFrameCtrl_c::load_file(g_y_egg_wait_animation_file);
+    if (m_anm_model.set_file((BMDFile *)s_egg_model_files[idx]->file_ptr, 1, -1) == 0)
         return 0;
 
-    if (IsEvenParamVariant() == 0) {
-        if (mShadowModel.InitCylinder() == 0)
+    if (is_even_param_variant() == 0) {
+        if (m_shadow_model.init_cylinder() == 0)
             return 0;
     } else {
-        if (mShadowModel.InitCuboid() == 0)
+        if (m_shadow_model.init_cuboid() == 0)
             return 0;
     }
 
-    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile *)g_y_egg_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
-    mAreaId = -1;
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mState = param1 & YEGG_VARIANT_MASK;
+    m_area_id = -1;
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_state = param1 & YEGG_VARIANT_MASK;
 
-    switch (mState) {
+    switch (m_state) {
     case 0:
     case 1:
-        mScale.x = FX32_ONE;
-        mScale.y = FX32_ONE;
-        mScale.z = FX32_ONE;
-        mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(140), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
-        mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+        m_scale.x = FX32_ONE;
+        m_scale.y = FX32_ONE;
+        m_scale.z = FX32_ONE;
+        md_cc_ac_c.Init(this, FX32_CONST(70), FX32_CONST(140), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
+        m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
         break;
     case YEGG_LARGE_VARIANT:
-        mScale.x = FX32_CONST(2);
-        mScale.y = FX32_CONST(2);
-        mScale.z = FX32_CONST(2);
-        mdCcAc_c.Init(this, FX32_CONST(120), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
-        mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+        m_scale.x = FX32_CONST(2);
+        m_scale.y = FX32_CONST(2);
+        m_scale.z = FX32_CONST(2);
+        md_cc_ac_c.Init(this, FX32_CONST(120), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
+        m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
         break;
     default:
         break;
     }
 
     for (i = 0; i < YEGG_NUM_TARGETS; i++)
-        mTargetedIds[i] = 0;
+        m_targeted_ids[i] = 0;
 
-    mEasedAngleX = mAngle.x;
-    mEasedAngleY = mAngle.y;
-    mEasedAngleZ = mAngle.z;
-    mGoalAngleX = mAngle.x;
-    mGoalAngleY = mAngle.y;
-    mGoalAngleZ = mAngle.z;
-    mStallTimer = YEGG_STALL_FRAMES;
+    m_eased_angle_x = m_angle.x;
+    m_eased_angle_y = m_angle.y;
+    m_eased_angle_z = m_angle.z;
+    m_goal_angle_x = m_angle.x;
+    m_goal_angle_y = m_angle.y;
+    m_goal_angle_z = m_angle.z;
+    m_stall_timer = YEGG_STALL_FRAMES;
 
-    if (HasBlueCoinPayout() != 0)
-        LoadBlueCoinModel();
-    if (HasStarPayout() != 0)
-        mStarSlot = TrackStar(0, 1);
+    if (has_blue_coin_payout() != 0)
+        load_blue_coin_model();
+    if (has_star_payout() != 0)
+        m_star_slot = track_star(0, 1);
     return 1;
 }
 
-daYegg_c *daYegg_c_classInit(void) {
+daYegg_c *da_yegg_c_class_init(void) {
     return new daYegg_c;
 }
 
-Entry sYeggStates[4] = {
-    {&daYegg_c::EnterFollowPlayer, &daYegg_c::ExecuteFollowPlayer},
-    {&daYegg_c::EnterSeek, &daYegg_c::ExecuteSeek},
-    {&daYegg_c::EnterWobble, &daYegg_c::ExecuteWobble},
-    {&daYegg_c::EnterDrop, &daYegg_c::ExecuteDrop},
+Entry s_yegg_states[4] = {
+    {&daYegg_c::enter_follow_player, &daYegg_c::execute_follow_player},
+    {&daYegg_c::enter_seek, &daYegg_c::execute_seek},
+    {&daYegg_c::enter_wobble, &daYegg_c::execute_wobble},
+    {&daYegg_c::enter_drop, &daYegg_c::execute_drop},
 };
 
-SharedFilePtr *const sEggModelFiles[2] = {
-    &gYoshiEggModelFile,
-    &gYoshiCubeEggModelFile,
+SharedFilePtr *const s_egg_model_files[2] = {
+    &g_yoshi_egg_model_file,
+    &g_yoshi_cube_egg_model_file,
 };
 
-const short sEggWobbleDirections[8] = {0x800, 0x0, -0x800, 0x0, 0x0, 0x800, 0x0, -0x800};
+const short s_egg_wobble_directions[8] = {0x800, 0x0, -0x800, 0x0, 0x0, 0x800, 0x0, -0x800};

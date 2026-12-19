@@ -14,57 +14,57 @@ struct daMoray_c : dEnemyBase_c {
         int (daMoray_c::*execute)();
     };
 
-    dCcAcPos_c mdCcAcPos_c1;
-    dCcAcPos_c mdCcAcPos_c2;
-    dBgCh_Actr mWithMeshClsn;
-    const State *mState;
-    dExtBlendAnmModel_c mBlendAnmModel;
+    dCcAcPos_c md_cc_ac_pos_c1;
+    dCcAcPos_c md_cc_ac_pos_c2;
+    dBgCh_Actr m_with_mesh_clsn;
+    const State *m_state;
+    dExtBlendAnmModel_c m_blend_anm_model;
 
-    Matrix4x3 mStarMtx;
-    Vector3 mHomePos;
+    Matrix4x3 m_star_mtx;
+    Vector3 m_home_pos;
 
-    s32 mCylSegment;
-    s32 mUnusedIdleWord;
+    s32 m_cyl_segment;
+    s32 m_unused_idle_word;
     s32 mPathID;
-    s32 mVariant;
-    s32 mPathNodeCount;
-    s32 mPathNodeIndex;
-    u8  mStarParam;
+    s32 m_variant;
+    s32 m_path_node_count;
+    s32 m_path_node_index;
+    u8  m_star_param;
     u8  pad_415[0x1];
-    s16 mStarSpinAngle;
-    s16 mSegmentAngle[8];
-    s16 mInitAngleX;
-    s16 mInitAngleY;
-    s16 mInitAngleZ;
+    s16 m_star_spin_angle;
+    s16 m_segment_angle[8];
+    s16 m_init_angle_x;
+    s16 m_init_angle_y;
+    s16 m_init_angle_z;
     u8  pad_42e[0xe];
-    Vector3 mStarPos;
-    Vector3 mSegmentPos[7];
-    s32 mStarUniqueID;
+    Vector3 m_star_pos;
+    Vector3 m_segment_pos[7];
+    s32 m_star_unique_id;
     u8 pad_4a0[0x10];
 
     virtual ~daMoray_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    void OnPendingDestroy();
+    void on_pending_destroy();
 
-    void UpdateHitCylinders();
-    int StateRetreatMain();
-    int StateRetreatInit();
-    int StatePathSwimMain();
-    int StatePathSwimInit();
-    int StateLungeMain();
-    int StateLungeInit();
-    int StateSwimOutMain();
-    int StateSwimOutInit();
-    int StateDenWaitMain();
-    int StateDenWaitInit();
-    int SetState(State *state);
-    void UpdatePose();
+    void update_hit_cylinders();
+    int state_retreat_main();
+    int state_retreat_init();
+    int state_path_swim_main();
+    int state_path_swim_init();
+    int state_lunge_main();
+    int state_lunge_init();
+    int state_swim_out_main();
+    int state_swim_out_init();
+    int state_den_wait_main();
+    int state_den_wait_init();
+    int set_state(State *state);
+    void update_pose();
 };
 
-typedef char daMoray_c_size_must_be_0x4b0[sizeof(struct daMoray_c) == 0x4b0 ? 1 : -1];
+typedef char DaMorayCSizeMustBe0x4b0[sizeof(struct daMoray_c) == 0x4b0 ? 1 : -1];
 
 #endif

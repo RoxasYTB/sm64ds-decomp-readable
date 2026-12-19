@@ -6,20 +6,20 @@
 typedef struct Ov007StrokePath {
     int representation;
     int flags;
-    u16 pointCount;
+    u16 point_count;
     u16 capacity;
 
-    u16 minPointIndices[3];
-    u16 maxPointIndices[3];
-    int *segmentLengths;
-    u16 *segmentAngles;
-    int *progressThresholds;
-    int *xCoords;
-    int *yCoords;
-    void *pointStorage;
+    u16 min_point_indices[3];
+    u16 max_point_indices[3];
+    int *segment_lengths;
+    u16 *segment_angles;
+    int *progress_thresholds;
+    int *x_coords;
+    int *y_coords;
+    void *point_storage;
 } Ov007StrokePath;
 
-typedef char Ov007StrokePath_size_must_be_48[sizeof(Ov007StrokePath) == 0x30 ? 1 : -1];
+typedef char Ov007StrokePathSizeMustBe48[sizeof(Ov007StrokePath) == 0x30 ? 1 : -1];
 
 enum { OV007_PATH_PLANAR = 0, OV007_PATH_SPATIAL = 1 };
 enum { OV007_PATH_HAS_PROGRESS = 1 };
@@ -28,11 +28,11 @@ enum { OV007_PATH_HAS_PROGRESS = 1 };
 extern "C" {
 #endif
 
-Ov007StrokePath *StrokePath_CreateFromBytes(int pointCount, const unsigned char *xCoords,
-                                     const unsigned char *yCoords, const int *progressThresholds);
-Ov007StrokePath *StrokePath_CreateFromInts(int pointCount, const int *xCoords, const int *yCoords,
-                                     const int *progressThresholds);
-Ov007StrokePath *StrokePath_CreatePlanar(int pointCount, const int *progressThresholds);
+Ov007StrokePath *stroke_path_create_from_bytes(int point_count, const unsigned char *x_coords,
+                                     const unsigned char *y_coords, const int *progress_thresholds);
+Ov007StrokePath *stroke_path_create_from_ints(int point_count, const int *x_coords, const int *y_coords,
+                                     const int *progress_thresholds);
+Ov007StrokePath *stroke_path_create_planar(int point_count, const int *progress_thresholds);
 
 #ifdef __cplusplus
 }

@@ -8,133 +8,133 @@
 #define MIN_ALIGNMENT 4
 
 #define NNSi_FndRoundUp(value, alignment) (((value) + (alignment - 1)) & ~(alignment - 1))
-#define NNSi_FndRoundUpPtr(ptr, alignment) ((void *)NNSi_FndRoundUp(NNSiGetUIntPtr(ptr), alignment))
+#define NNSi_FndRoundUpPtr(ptr, alignment) ((void *)NNSi_FndRoundUp(nn_si_get_u_int_ptr(ptr), alignment))
 #define NNSi_FndRoundDown(value, alignment) ((value) & ~(alignment - 1))
-#define NNSi_FndRoundDownPtr(ptr, alignment) ((void *)NNSi_FndRoundDown(NNSiGetUIntPtr(ptr), alignment))
+#define NNSi_FndRoundDownPtr(ptr, alignment) ((void *)NNSi_FndRoundDown(nn_si_get_u_int_ptr(ptr), alignment))
 
 #define NNSi_FndGetBitValue(data, st, bits) (((data) >> (st)) & ((1 << (bits)) - 1))
 
-static inline u32 NNSiGetUIntPtr(const void *ptr) {
+static inline u32 nn_si_get_u_int_ptr(const void *ptr) {
     return (u32)ptr;
 }
 
-static inline u32 GetOffsetFromPtr(const void *start, const void *end) {
-    return NNSiGetUIntPtr(end) - NNSiGetUIntPtr(start);
+static inline u32 get_offset_from_ptr(const void *start, const void *end) {
+    return nn_si_get_u_int_ptr(end) - nn_si_get_u_int_ptr(start);
 }
 
-static inline void *AddU32ToPtr(void *ptr, u32 val) {
-    return (void *)(NNSiGetUIntPtr(ptr) + val);
+static inline void *add_u32_to_ptr(void *ptr, u32 val) {
+    return (void *)(nn_si_get_u_int_ptr(ptr) + val);
 }
 
-static inline void *SubU32ToPtr(void *ptr, u32 val) {
-    return (void *)(NNSiGetUIntPtr(ptr) - val);
+static inline void *sub_u32_to_ptr(void *ptr, u32 val) {
+    return (void *)(nn_si_get_u_int_ptr(ptr) - val);
 }
 
-static inline int ComparePtr(const void *a, const void *b) {
+static inline int compare_ptr(const void *a, const void *b) {
     return (const u8 *)a - (const u8 *)b;
 }
 
-static inline u16 GetOptForHeap(const NNSiFndHeapHead *pHeapHd) {
-    return (u16)NNSi_FndGetBitValue(pHeapHd->attribute, HEAP_OPT_SHIFT, HEAP_OPT_BITS);
+static inline u16 get_opt_for_heap(const NNSiFndHeapHead *p_heap_hd) {
+    return (u16)NNSi_FndGetBitValue(p_heap_hd->attribute, HEAP_OPT_SHIFT, HEAP_OPT_BITS);
 }
 
-static inline void FillAllocMemory(NNSiFndHeapHead *pHeapHd, void *address, u32 size) {
-    if (GetOptForHeap(pHeapHd) & 1) {
+static inline void fill_alloc_memory(NNSiFndHeapHead *p_heap_hd, void *address, u32 size) {
+    if (get_opt_for_heap(p_heap_hd) & 1) {
         volatile int fill = 0;
         MI_CpuFill32(address, fill, size);
     }
 }
 
-static inline NNSiFndFrmHeapHead *GetFrmHeapHeadPtrFromHeapHead(NNSiFndHeapHead *pHHead) {
-    return (NNSiFndFrmHeapHead *)AddU32ToPtr(pHHead, sizeof(NNSiFndHeapHead));
+static inline NNSiFndFrmHeapHead *get_frm_heap_head_ptr_from_heap_head(NNSiFndHeapHead *p_h_head) {
+    return (NNSiFndFrmHeapHead *)add_u32_to_ptr(p_h_head, sizeof(NNSiFndHeapHead));
 }
 
-static inline NNSiFndHeapHead *GetHeapHeadPtrFromFrmHeapHead(NNSiFndFrmHeapHead *pFrmHeapHd) {
-    return (NNSiFndHeapHead *)SubU32ToPtr(pFrmHeapHd, sizeof(NNSiFndHeapHead));
+static inline NNSiFndHeapHead *get_heap_head_ptr_from_frm_heap_head(NNSiFndFrmHeapHead *p_frm_heap_hd) {
+    return (NNSiFndHeapHead *)sub_u32_to_ptr(p_frm_heap_hd, sizeof(NNSiFndHeapHead));
 }
 
-extern "C" NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {
-    NNSiFndHeapHead *pHeapHd = (NNSiFndHeapHead *)startAddress;
-    NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
+extern "C" NNSiFndHeapHead *init_frame_heap(void *startAddress, void *end_address, u16 optFlag) {
+    NNSiFndHeapHead *p_heap_hd = (NNSiFndHeapHead *)startAddress;
+    NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(p_heap_hd);
 
-    NNSi_FndInitHeapHead(pHeapHd, 0x46524d48,
-                         AddU32ToPtr(pFrmHeapHd, sizeof(NNSiFndFrmHeapHead)), endAddress, optFlag);
+    NNSi_FndInitHeapHead(p_heap_hd, 0x46524d48,
+                         add_u32_to_ptr(p_frm_heap_hd, sizeof(NNSiFndFrmHeapHead)), end_address, optFlag);
 
-    pFrmHeapHd->headAllocator = pHeapHd->heapStart;
-    pFrmHeapHd->tailAllocator = pHeapHd->heapEnd;
+    p_frm_heap_hd->headAllocator = p_heap_hd->heapStart;
+    p_frm_heap_hd->tailAllocator = p_heap_hd->heapEnd;
 
-    pFrmHeapHd->pState = 0;
+    p_frm_heap_hd->pState = 0;
 
-    return pHeapHd;
+    return p_heap_hd;
 }
 
-void *AllocFromHead(NNSiFndFrmHeapHead *pFrmHeapHd, u32 size, int alignment) {
-    void *newBlock = NNSi_FndRoundUpPtr(pFrmHeapHd->headAllocator, alignment);
-    void *endAddress = AddU32ToPtr(newBlock, size);
+void *alloc_from_head(NNSiFndFrmHeapHead *p_frm_heap_hd, u32 size, int alignment) {
+    void *new_block = NNSi_FndRoundUpPtr(p_frm_heap_hd->headAllocator, alignment);
+    void *end_address = add_u32_to_ptr(new_block, size);
 
-    if (NNSiGetUIntPtr(endAddress) > NNSiGetUIntPtr(pFrmHeapHd->tailAllocator)) {
+    if (nn_si_get_u_int_ptr(end_address) > nn_si_get_u_int_ptr(p_frm_heap_hd->tailAllocator)) {
         return 0;
     }
 
-    FillAllocMemory(GetHeapHeadPtrFromFrmHeapHead(pFrmHeapHd), pFrmHeapHd->headAllocator,
-                    GetOffsetFromPtr(pFrmHeapHd->headAllocator, endAddress));
+    fill_alloc_memory(get_heap_head_ptr_from_frm_heap_head(p_frm_heap_hd), p_frm_heap_hd->headAllocator,
+                    get_offset_from_ptr(p_frm_heap_hd->headAllocator, end_address));
 
-    pFrmHeapHd->headAllocator = endAddress;
+    p_frm_heap_hd->headAllocator = end_address;
 
-    return newBlock;
+    return new_block;
 }
 
-void *AllocFromTail(NNSiFndFrmHeapHead *pFrmHeapHd, u32 size, int alignment) {
-    void *newBlock = NNSi_FndRoundDownPtr(SubU32ToPtr(pFrmHeapHd->tailAllocator, size), alignment);
+void *alloc_from_tail(NNSiFndFrmHeapHead *p_frm_heap_hd, u32 size, int alignment) {
+    void *new_block = NNSi_FndRoundDownPtr(sub_u32_to_ptr(p_frm_heap_hd->tailAllocator, size), alignment);
 
-    if (NNSiGetUIntPtr(newBlock) < NNSiGetUIntPtr(pFrmHeapHd->headAllocator)) {
+    if (nn_si_get_u_int_ptr(new_block) < nn_si_get_u_int_ptr(p_frm_heap_hd->headAllocator)) {
         return 0;
     }
 
-    FillAllocMemory(GetHeapHeadPtrFromFrmHeapHead(pFrmHeapHd), newBlock,
-                    GetOffsetFromPtr(newBlock, pFrmHeapHd->tailAllocator));
+    fill_alloc_memory(get_heap_head_ptr_from_frm_heap_head(p_frm_heap_hd), new_block,
+                    get_offset_from_ptr(new_block, p_frm_heap_hd->tailAllocator));
 
-    pFrmHeapHd->tailAllocator = newBlock;
+    p_frm_heap_hd->tailAllocator = new_block;
 
-    return newBlock;
+    return new_block;
 }
 
 extern "C" {
-void FreeHead(NNSiFndHeapHead *pHeapHd) {
-    NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
+void free_head(NNSiFndHeapHead *p_heap_hd) {
+    NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(p_heap_hd);
 
-    pFrmHeapHd->headAllocator = pHeapHd->heapStart;
-    pFrmHeapHd->pState = 0;
+    p_frm_heap_hd->headAllocator = p_heap_hd->heapStart;
+    p_frm_heap_hd->pState = 0;
 }
 
-void FreeTail(NNSiFndHeapHead *pHeapHd) {
-    NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
+void free_tail(NNSiFndHeapHead *p_heap_hd) {
+    NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(p_heap_hd);
 
     {
         NNSiFndFrmHeapState *pState;
-        for (pState = pFrmHeapHd->pState; pState; pState = pState->pPrevState) {
-            pState->tailAllocator = pHeapHd->heapEnd;
+        for (pState = p_frm_heap_hd->pState; pState; pState = pState->pPrevState) {
+            pState->tailAllocator = p_heap_hd->heapEnd;
         }
     }
 
-    pFrmHeapHd->tailAllocator = pHeapHd->heapEnd;
+    p_frm_heap_hd->tailAllocator = p_heap_hd->heapEnd;
 }
 
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {
-    void *endAddress;
+    void *end_address;
 
-    endAddress = NNSi_FndRoundDownPtr(AddU32ToPtr(startAddress, size), MIN_ALIGNMENT);
+    end_address = NNSi_FndRoundDownPtr(add_u32_to_ptr(startAddress, size), MIN_ALIGNMENT);
     startAddress = NNSi_FndRoundUpPtr(startAddress, MIN_ALIGNMENT);
 
-    if (NNSiGetUIntPtr(startAddress) > NNSiGetUIntPtr(endAddress) ||
-        GetOffsetFromPtr(startAddress, endAddress) <
+    if (nn_si_get_u_int_ptr(startAddress) > nn_si_get_u_int_ptr(end_address) ||
+        get_offset_from_ptr(startAddress, end_address) <
             sizeof(NNSiFndHeapHead) + sizeof(NNSiFndFrmHeapHead)) {
         return 0;
     }
 
     {
-        NNSiFndHeapHead *pHHead = InitFrameHeap(startAddress, endAddress, optFlag);
-        return pHHead;
+        NNSiFndHeapHead *p_h_head = init_frame_heap(startAddress, end_address, optFlag);
+        return p_h_head;
     }
 }
 
@@ -144,9 +144,9 @@ void NNS_FndDestroyFrmHeap(NNSFndHeapHandle heap) {
 
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) {
     void *memory = 0;
-    NNSiFndFrmHeapHead *pFrmHeapHd;
+    NNSiFndFrmHeapHead *p_frm_heap_hd;
 
-    pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(heap);
+    p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(heap);
 
     if (size == 0) {
         size = 1;
@@ -155,9 +155,9 @@ void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) 
     size = NNSi_FndRoundUp(size, MIN_ALIGNMENT);
 
     if (alignment >= 0) {
-        memory = AllocFromHead(pFrmHeapHd, size, alignment);
+        memory = alloc_from_head(p_frm_heap_hd, size, alignment);
     } else {
-        memory = AllocFromTail(pFrmHeapHd, size, -alignment);
+        memory = alloc_from_tail(p_frm_heap_hd, size, -alignment);
     }
 
     return memory;
@@ -165,11 +165,11 @@ void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) 
 
 void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode) {
     if (mode & NNS_FND_FRMHEAP_FREE_HEAD) {
-        FreeHead(heap);
+        free_head(heap);
     }
 
     if (mode & NNS_FND_FRMHEAP_FREE_TAIL) {
-        FreeTail(heap);
+        free_tail(heap);
     }
 }
 
@@ -177,34 +177,34 @@ u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, int alignment) 
     alignment = abs(alignment);
 
     {
-        const NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(heap);
-        const void *block = NNSi_FndRoundUpPtr(pFrmHeapHd->headAllocator, alignment);
+        const NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(heap);
+        const void *block = NNSi_FndRoundUpPtr(p_frm_heap_hd->headAllocator, alignment);
 
-        if (NNSiGetUIntPtr(block) > NNSiGetUIntPtr(pFrmHeapHd->tailAllocator)) {
+        if (nn_si_get_u_int_ptr(block) > nn_si_get_u_int_ptr(p_frm_heap_hd->tailAllocator)) {
             return 0;
         }
 
-        return GetOffsetFromPtr(block, pFrmHeapHd->tailAllocator);
+        return get_offset_from_ptr(block, p_frm_heap_hd->tailAllocator);
     }
 }
 
 int NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     {
-        NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(heap);
-        void *oldHeadAllocator = pFrmHeapHd->headAllocator;
+        NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(heap);
+        void *old_head_allocator = p_frm_heap_hd->headAllocator;
 
-        NNSiFndFrmHeapState *pState = (NNSiFndFrmHeapState *)AllocFromHead(
-            pFrmHeapHd, sizeof(NNSiFndFrmHeapState), MIN_ALIGNMENT);
+        NNSiFndFrmHeapState *pState = (NNSiFndFrmHeapState *)alloc_from_head(
+            p_frm_heap_hd, sizeof(NNSiFndFrmHeapState), MIN_ALIGNMENT);
         if (!pState) {
             return 0;
         }
 
         pState->tagName = tagName;
-        pState->headAllocator = oldHeadAllocator;
-        pState->tailAllocator = pFrmHeapHd->tailAllocator;
-        pState->pPrevState = pFrmHeapHd->pState;
+        pState->headAllocator = old_head_allocator;
+        pState->tailAllocator = p_frm_heap_hd->tailAllocator;
+        pState->pPrevState = p_frm_heap_hd->pState;
 
-        pFrmHeapHd->pState = pState;
+        p_frm_heap_hd->pState = pState;
 
         return 1;
     }
@@ -212,8 +212,8 @@ int NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
 
 int NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     {
-        NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(heap);
-        NNSiFndFrmHeapState *pState = pFrmHeapHd->pState;
+        NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(heap);
+        NNSiFndFrmHeapState *pState = p_frm_heap_hd->pState;
 
         if (tagName != 0) {
             for (; pState; pState = pState->pPrevState) {
@@ -226,10 +226,10 @@ int NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
             return 0;
         }
 
-        pFrmHeapHd->headAllocator = pState->headAllocator;
-        pFrmHeapHd->tailAllocator = pState->tailAllocator;
+        p_frm_heap_hd->headAllocator = pState->headAllocator;
+        p_frm_heap_hd->tailAllocator = pState->tailAllocator;
 
-        pFrmHeapHd->pState = pState->pPrevState;
+        p_frm_heap_hd->pState = pState->pPrevState;
 
         return 1;
     }
@@ -237,24 +237,24 @@ int NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
 
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap) {
     {
-        NNSiFndHeapHead *pHeapHd = heap;
-        NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
+        NNSiFndHeapHead *p_heap_hd = heap;
+        NNSiFndFrmHeapHead *p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(p_heap_hd);
 
-        if (0 < GetOffsetFromPtr(pFrmHeapHd->tailAllocator, pHeapHd->heapEnd)) {
+        if (0 < get_offset_from_ptr(p_frm_heap_hd->tailAllocator, p_heap_hd->heapEnd)) {
             return 0;
         }
 
-        pFrmHeapHd->tailAllocator = pHeapHd->heapEnd = pFrmHeapHd->headAllocator;
-        return GetOffsetFromPtr(heap, pHeapHd->heapEnd);
+        p_frm_heap_hd->tailAllocator = p_heap_hd->heapEnd = p_frm_heap_hd->headAllocator;
+        return get_offset_from_ptr(heap, p_heap_hd->heapEnd);
     }
 }
 
 u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void *memBlock, u32 newSize) {
-    NNSiFndHeapHead *pHeapHd = 0;
-    NNSiFndFrmHeapHead *pFrmHeapHd = 0;
+    NNSiFndHeapHead *p_heap_hd = 0;
+    NNSiFndFrmHeapHead *p_frm_heap_hd = 0;
 
-    pHeapHd = heap;
-    pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
+    p_heap_hd = heap;
+    p_frm_heap_hd = get_frm_heap_head_ptr_from_heap_head(p_heap_hd);
 
     if (newSize == 0) {
         newSize = 1;
@@ -263,22 +263,22 @@ u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void *memBlock, u32 new
     newSize = NNSi_FndRoundUp(newSize, MIN_ALIGNMENT);
 
     {
-        const u32 oldSize = GetOffsetFromPtr(memBlock, pFrmHeapHd->headAllocator);
-        void *endAddress = AddU32ToPtr(memBlock, newSize);
+        const u32 old_size = get_offset_from_ptr(memBlock, p_frm_heap_hd->headAllocator);
+        void *end_address = add_u32_to_ptr(memBlock, newSize);
 
-        if (newSize == oldSize) {
+        if (newSize == old_size) {
             return newSize;
         }
 
-        if (newSize > oldSize) {
-            if (ComparePtr(endAddress, pFrmHeapHd->tailAllocator) > 0) {
+        if (newSize > old_size) {
+            if (compare_ptr(end_address, p_frm_heap_hd->tailAllocator) > 0) {
                 return 0;
             }
 
-            FillAllocMemory(heap, pFrmHeapHd->headAllocator, newSize - oldSize);
+            fill_alloc_memory(heap, p_frm_heap_hd->headAllocator, newSize - old_size);
         }
 
-        pFrmHeapHd->headAllocator = endAddress;
+        p_frm_heap_hd->headAllocator = end_address;
         return newSize;
     }
 }

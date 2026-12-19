@@ -7,20 +7,20 @@
 struct daObjC0Water_c : dBgActor_c {
     virtual ~daObjC0Water_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
     u8  pad_31e[0x2];
-    dExtAnmTexSRT_c mTextureTransformer;          
-    s32 mLoweredY;                                
+    dExtAnmTexSRT_c m_texture_transformer;          
+    s32 m_lowered_y;                                
 
-    u32 mSoundID;                                 
-    u16 mSoundTimer;                              
-    u8  mWasJustDrained;                          
+    u32 m_sound_id;                                 
+    u16 m_sound_timer;                              
+    u8  m_was_just_drained;                          
 };
 
-typedef char daObjC0Water_c_size_must_be_0x340[sizeof(daObjC0Water_c) == 0x340 ? 1 : -1];
+typedef char DaObjC0WaterCSizeMustBe0x340[sizeof(daObjC0Water_c) == 0x340 ? 1 : -1];
 
 #endif

@@ -1,7 +1,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void PointList_BindLinks(Ov007PointList *list) {
+void point_list_bind_links(Ov007PointList *list) {
     int count = list->count;
     int n;
     int i;
@@ -12,7 +12,7 @@ void PointList_BindLinks(Ov007PointList *list) {
         n = count - !(list->flags & POINTLIST_CLOSED);
     }
 
-    switch (list->springMode) {
+    switch (list->spring_mode) {
     case SPRING_MODE_LENGTH:
     case SPRING_MODE_OFFSET:
     case SPRING_MODE_XY:
@@ -23,7 +23,7 @@ void PointList_BindLinks(Ov007PointList *list) {
                 j = i + 1;
             else
                 j = 0;
-            Link_Connect(list->links[i], list->items[i], list->items[j]);
+            link_connect(list->links[i], list->items[i], list->items[j]);
         }
         break;
     default:

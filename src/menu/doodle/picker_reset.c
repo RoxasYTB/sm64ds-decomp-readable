@@ -1,7 +1,7 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_Reset(Ov007Picker *picker)
+void picker_reset(Ov007Picker *picker)
 {
     VecFx32 zero;
     VecFx32 *tp;
@@ -10,22 +10,22 @@ void Picker_Reset(Ov007Picker *picker)
     picker->pos.z = 0;
     picker->pos.y = picker->pos.z;
     picker->pos.x = picker->pos.y;
-    picker->posOffset.z = 0;
-    picker->posOffset.y = picker->posOffset.z;
-    picker->posOffset.x = picker->posOffset.y;
-    picker->restPos = picker->pos;
-    picker->anchorPos = picker->pos;
+    picker->pos_offset.z = 0;
+    picker->pos_offset.y = picker->pos_offset.z;
+    picker->pos_offset.x = picker->pos_offset.y;
+    picker->rest_pos = picker->pos;
+    picker->anchor_pos = picker->pos;
     tp = (VecFx32 *)(&zero);
     tp->x = 0;
     tp->y = 0;
     tp->z = 0;
-    picker->boundsMax = *tp;
-    picker->boundsMin = picker->boundsMax;
-    picker->hitIndex = -1;
-    picker->hitGroup = picker->hitIndex;
-    picker->hitOffset.z = 0;
-    picker->hitOffset.y = picker->hitOffset.z;
-    picker->hitOffset.x = picker->hitOffset.y;
-    picker->limitGroup = 0;
-    picker->limitIndex = 0;
+    picker->bounds_max = *tp;
+    picker->bounds_min = picker->bounds_max;
+    picker->hit_index = -1;
+    picker->hit_group = picker->hit_index;
+    picker->hit_offset.z = 0;
+    picker->hit_offset.y = picker->hit_offset.z;
+    picker->hit_offset.x = picker->hit_offset.y;
+    picker->limit_group = 0;
+    picker->limit_index = 0;
 }

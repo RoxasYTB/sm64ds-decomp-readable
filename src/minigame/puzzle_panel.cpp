@@ -1,4 +1,4 @@
-enum dScMgPanel_c_AssetId {
+enum DScMgPanelCAssetId {
     ASSET_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN = 0x0069,
     ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN = 0x006a,
     ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN = 0x006b,
@@ -143,438 +143,438 @@ enum dScMgPanel_c_AssetId {
 #include "menu/message/language_ids.h"
 
 extern "C" {
-void SetBg2Offset(int x, int y);
-void SetSubBg2Offset(int x, int y);
-void SetSubBg0Offset(int a, int b);
-void FreeGfxSlotsById(int arg);
+void set_bg2_offset(int x, int y);
+void set_sub_bg2_offset(int x, int y);
+void set_sub_bg0_offset(int a, int b);
+void free_gfx_slots_by_id(int arg);
 struct Matrix2x2;
-void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);
-void Mg_SubmitScore(int a);
-void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *d);
-void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
-void Mg_SetSharedState(int a);
-void Mg_RenderSubSpritePalMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
-void Mg_DrawBigNumber(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
+void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+void hud_render_sprite(OamAttr *a, int b, int c, int d, int e);
+void mg_submit_score(int a);
+void mg_render_sub_sprite_mtx(OamAttr *a, int b, int c, Matrix2x2 *d);
+void mg_render_sprite_both(OamAttr *a, int b, int c, int d, int e);
+void mg_set_shared_state(int a);
+void mg_render_sub_sprite_pal_mtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+void mg_draw_big_number(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
 }
 
-typedef void (dScMgPanel_c::*PanelStateFn)();
-typedef void (dScMgPanel_c::*PanelStateFnI)(int);
+typedef void (dScMgPanel_c::*panel_state_fn)();
+typedef void (dScMgPanel_c::*panel_state_fn_i)(int);
 
 dScMgPanel_c::~dScMgPanel_c() {}
 
-void dScMgPanel_c::Particle_DrawAll() {
-    extern OamAttr *sPanelParticleSprites[];
+void dScMgPanel_c::particle_draw_all() {
+    extern OamAttr *s_panel_particle_sprites[];
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
-        if (mParticles[i].visible != 0) {
-            Mg_RenderSpriteBoth(sPanelParticleSprites[mParticles[i].kind], mParticles[i].x >> 12,
-                                mParticles[i].y >> 12, -1, -1);
+        if (m_particles[i].visible != 0) {
+            mg_render_sprite_both(s_panel_particle_sprites[m_particles[i].kind], m_particles[i].x >> 12,
+                                m_particles[i].y >> 12, -1, -1);
         }
     }
 }
 
-void dScMgPanel_c::Particle_UpdateAll() {
+void dScMgPanel_c::particle_update_all() {
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
-        if (mParticles[i].active != 0) {
-            if (mParticles[i].stuck == 0) {
-                mParticles[i].x += mParticles[i].vx;
-                mParticles[i].y += mParticles[i].vy;
-                mParticles[i].vy -= FX32_CONST(0.1875);
-                if (mParticles[i].vx > 0)
-                    mParticles[i].vx += FX32_CONST(0.75);
+        if (m_particles[i].active != 0) {
+            if (m_particles[i].stuck == 0) {
+                m_particles[i].x += m_particles[i].vx;
+                m_particles[i].y += m_particles[i].vy;
+                m_particles[i].vy -= FX32_CONST(0.1875);
+                if (m_particles[i].vx > 0)
+                    m_particles[i].vx += FX32_CONST(0.75);
                 else
-                    mParticles[i].vx -= FX32_CONST(0.75);
+                    m_particles[i].vx -= FX32_CONST(0.75);
             }
-            mParticles[i].tick += 1;
-            if (mParticles[i].tick >= PANEL_PARTICLE_FRAME_TICKS) {
-                mParticles[i].frame += 1;
-                if (mParticles[i].frame >= PANEL_PARTICLE_FRAMES) {
-                    mParticles[i].active = 0;
-                    mParticles[i].visible = 0;
+            m_particles[i].tick += 1;
+            if (m_particles[i].tick >= PANEL_PARTICLE_FRAME_TICKS) {
+                m_particles[i].frame += 1;
+                if (m_particles[i].frame >= PANEL_PARTICLE_FRAMES) {
+                    m_particles[i].active = 0;
+                    m_particles[i].visible = 0;
                 }
             }
         }
     }
 }
 
-void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
+void dScMgPanel_c::particle_spawn(int x, int y, int mode) {
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
-        if (mParticles[i].active == 0) {
-            mParticles[i].active = 1;
-            mParticles[i].visible = 1;
-            mParticles[i].tick = 0;
-            mParticles[i].kind = 0;
-            mParticles[i].frame = 0;
-            mParticles[i].stuck = mode;
-            mParticles[i].vx = 0;
-            mParticles[i].vy = 0;
-            mParticles[i].x = x;
-            mParticles[i].y = y;
+        if (m_particles[i].active == 0) {
+            m_particles[i].active = 1;
+            m_particles[i].visible = 1;
+            m_particles[i].tick = 0;
+            m_particles[i].kind = 0;
+            m_particles[i].frame = 0;
+            m_particles[i].stuck = mode;
+            m_particles[i].vx = 0;
+            m_particles[i].vy = 0;
+            m_particles[i].x = x;
+            m_particles[i].y = y;
             if (mode != 0) {
-                mParticles[i].drift = 0;
+                m_particles[i].drift = 0;
             } else {
-                mParticles[i].drift =
-                    ((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) << 1) >> 15;
+                m_particles[i].drift =
+                    ((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & PANEL_RAND_MASK) << 1) >> 15;
             }
             if (x >= FX32_CONST(128))
-                mParticles[i].vx = -FX32_CONST(0.0625);
+                m_particles[i].vx = -FX32_CONST(0.0625);
             else
-                mParticles[i].vx = FX32_CONST(0.0625);
+                m_particles[i].vx = FX32_CONST(0.0625);
             return;
         }
     }
 }
 
-void dScMgPanel_c::Particle_ClearAll() {
+void dScMgPanel_c::particle_clear_all() {
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
-        mParticles[i].active = 0;
-        mParticles[i].visible = 0;
+        m_particles[i].active = 0;
+        m_particles[i].visible = 0;
     }
 }
 
-void dScMgPanel_c::Scroll_Update() {
+void dScMgPanel_c::scroll_update() {
     int x;
     int y;
     u32 r;
     u32 r2;
 
-    if (mScroll.phase == 0) {
-        mScroll.timer += 1;
-        if (((mScroll.timer >> 1) & 1) != 0)
-            mScroll.x = FX32_CONST(2);
+    if (m_scroll.phase == 0) {
+        m_scroll.timer += 1;
+        if (((m_scroll.timer >> 1) & 1) != 0)
+            m_scroll.x = FX32_CONST(2);
         else
-            mScroll.x = -FX32_CONST(2);
+            m_scroll.x = -FX32_CONST(2);
 
-        if (mScroll.spawnDelay != 0) {
-            mScroll.spawnDelay -= 1;
+        if (m_scroll.spawn_delay != 0) {
+            m_scroll.spawn_delay -= 1;
         } else {
-            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK;
+            r = ((u32)random_int_internal(&g_minigame_rng.value) >> 16) & PANEL_RAND_MASK;
             x = ((r * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
-            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK;
+            r = ((u32)random_int_internal(&g_minigame_rng.value) >> 16) & PANEL_RAND_MASK;
             y = ((r << 4) >> 15) + PANEL_PARTICLE_ROW_Y;
-            Particle_Spawn(x << 12, y << 12, 0);
+            particle_spawn(x << 12, y << 12, 0);
 
-            r = RandomIntInternal(&gMinigameRng.value);
-            r2 = RandomIntInternal(&gMinigameRng.value);
+            r = random_int_internal(&g_minigame_rng.value);
+            r2 = random_int_internal(&g_minigame_rng.value);
             x = (((r >> 16 & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
             y = ((((r2 >> 16) & PANEL_RAND_MASK) << 4) >> 15) + PANEL_PARTICLE_ROW_Y;
-            Particle_Spawn((PANEL_SCREEN_W - x) << 12, y << 12, 0);
-            mScroll.spawnDelay = PANEL_SPAWN_DELAY_SIDES;
+            particle_spawn((PANEL_SCREEN_W - x) << 12, y << 12, 0);
+            m_scroll.spawn_delay = PANEL_SPAWN_DELAY_SIDES;
         }
 
-        if (mScroll.timer >= PANEL_SCROLL_PHASE_FRAMES) {
-            mScroll.phase += 1;
-            mScroll.timer = 0;
-            mScroll.spawnDelay = 0;
-            mScroll.x = 0;
-            mScroll.vel = FX32_CONST(1.0);
+        if (m_scroll.timer >= PANEL_SCROLL_PHASE_FRAMES) {
+            m_scroll.phase += 1;
+            m_scroll.timer = 0;
+            m_scroll.spawn_delay = 0;
+            m_scroll.x = 0;
+            m_scroll.vel = FX32_CONST(1.0);
         }
-    } else if (mScroll.y < FX32_CONST(512)) {
-        mScroll.y += mScroll.vel;
-        mScroll.vel += FX32_CONST(0.125);
-        if (mScroll.y >= FX32_CONST(512))
-            mScroll.y = FX32_CONST(512);
+    } else if (m_scroll.y < FX32_CONST(512)) {
+        m_scroll.y += m_scroll.vel;
+        m_scroll.vel += FX32_CONST(0.125);
+        if (m_scroll.y >= FX32_CONST(512))
+            m_scroll.y = FX32_CONST(512);
 
-        if (mScroll.spawnDelay != 0) {
-            mScroll.spawnDelay -= 1;
+        if (m_scroll.spawn_delay != 0) {
+            m_scroll.spawn_delay -= 1;
         } else {
-            y = mScroll.y >> 12;
+            y = m_scroll.y >> 12;
             if (y >= 0 && y <= PANEL_SCREEN_H)
                 y = (PANEL_SCREEN_H - y) << 12;
             else if (y >= PANEL_SCREEN_W)
                 y = (-PANEL_PARTICLE_ROW_Y_ABOVE - (y - PANEL_SCREEN_W)) << 12;
 
-            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
-            Particle_Spawn(x << 12, y, 1);
-            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
-            Particle_Spawn((PANEL_SCREEN_W - x) << 12, y, 1);
-            mScroll.spawnDelay = PANEL_SPAWN_DELAY_FALL;
+            x = (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
+            particle_spawn(x << 12, y, 1);
+            x = (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
+            particle_spawn((PANEL_SCREEN_W - x) << 12, y, 1);
+            m_scroll.spawn_delay = PANEL_SPAWN_DELAY_FALL;
         }
     }
 
-    x = mScroll.x >> 12;
-    y = mScroll.y >> 12;
-    SetBg2Offset(x, y);
+    x = m_scroll.x >> 12;
+    y = m_scroll.y >> 12;
+    set_bg2_offset(x, y);
     if (y >= PANEL_SCREEN_W)
         y = PANEL_SCREEN_W;
-    SetSubBg2Offset(x, y);
+    set_sub_bg2_offset(x, y);
 }
 
 void dScMgPanel_c::Scroll_Start() {
-    mScroll.on = 1;
-    mScroll.x = 0;
-    mScroll.y = 0;
-    mScroll.z = 0;
-    mScroll.vel = 0;
-    mScroll.timer = 0;
-    mScroll.spawnDelay = 0;
-    mScroll.phase = 0;
-    Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI2);
+    m_scroll.on = 1;
+    m_scroll.x = 0;
+    m_scroll.y = 0;
+    m_scroll.z = 0;
+    m_scroll.vel = 0;
+    m_scroll.timer = 0;
+    m_scroll.spawn_delay = 0;
+    m_scroll.phase = 0;
+    Sound::play_bank2_2_d(NCS_SE_MGS_PNLYOSI2);
 }
 
-void dScMgPanel_c::Scroll_Stop() {
-    mScroll.on = 0;
-    SetBg2Offset(0, 0);
-    SetSubBg2Offset(0, 0);
+void dScMgPanel_c::scroll_stop() {
+    m_scroll.on = 0;
+    set_bg2_offset(0, 0);
+    set_sub_bg2_offset(0, 0);
 }
 
-void dScMgPanel_c::EnableOverlayLayer() {
-    extern u8 gSubScreenLayers[];
-    if (mShake[0].state != SHAKE_IDLE)
+void dScMgPanel_c::enable_overlay_layer() {
+    extern u8 g_sub_screen_layers[];
+    if (m_shake[0].state != SHAKE_IDLE)
         return;
-    mShake[0].state = SHAKE_SHAKE;
-    mShake[0].timer = 0;
-    gSubScreenLayers[0] |= 1;
+    m_shake[0].state = SHAKE_SHAKE;
+    m_shake[0].timer = 0;
+    g_sub_screen_layers[0] |= 1;
 }
 
-extern const int sPanelShakeOffsets[5] = {2, -2, 2, -2, 2};
-u8 sPanelFlipFrameSprites[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
-extern const int sPanelLoseShakeOffsets[5] = {1, -1, 1, -1, 1};
+extern const int s_panel_shake_offsets[5] = {2, -2, 2, -2, 2};
+u8 s_panel_flip_frame_sprites[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
+extern const int s_panel_lose_shake_offsets[5] = {1, -1, 1, -1, 1};
 
-void dScMgPanel_c::Shake_StateLoseTry(int index) {
-    extern u8 gSubScreenLayers;
-    mShake[index].timer++;
-    if (mShake[index].timer >= PANEL_SHAKE_FRAMES) {
-        mShake[index].timer = 0;
-        mShake[index].state = SHAKE_IDLE;
-        SetSubBg0Offset(0, 0);
-        gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
-        Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
-        mCredits--;
+void dScMgPanel_c::shake_state_lose_try(int index) {
+    extern u8 g_sub_screen_layers;
+    m_shake[index].timer++;
+    if (m_shake[index].timer >= PANEL_SHAKE_FRAMES) {
+        m_shake[index].timer = 0;
+        m_shake[index].state = SHAKE_IDLE;
+        set_sub_bg0_offset(0, 0);
+        g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
+        sound_play_bank2_2_d(NCS_SE_MGM_HERU_HEART);
+        m_credits--;
         return;
     }
-    mShake[index].offset = sPanelLoseShakeOffsets[mShake[index].timer >> 3];
-    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1)
-        Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
-    SetSubBg0Offset(0, mShake[index].offset);
+    m_shake[index].offset = s_panel_lose_shake_offsets[m_shake[index].timer >> 3];
+    if (m_shake[index].timer == 1 || m_shake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1)
+        Sound::play_bank2_2_d(NCS_SE_MGS_PNLYOSI);
+    set_sub_bg0_offset(0, m_shake[index].offset);
 }
 
 extern "C" {
-void SetSubBg0Offset(int a, int b);
+void set_sub_bg0_offset(int a, int b);
 }
-void dScMgPanel_c::Shake_StateShake(int index) {
-    mShake[index].timer++;
-    if (mShake[index].timer >= PANEL_SHAKE_FRAMES) {
-        mShake[index].timer = 0;
-        mShake[index].state = SHAKE_LOSE_TRY;
+void dScMgPanel_c::shake_state_shake(int index) {
+    m_shake[index].timer++;
+    if (m_shake[index].timer >= PANEL_SHAKE_FRAMES) {
+        m_shake[index].timer = 0;
+        m_shake[index].state = SHAKE_LOSE_TRY;
         return;
     }
-    mShake[index].offset = sPanelShakeOffsets[mShake[index].timer >> 3];
-    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1)
-        Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
-    SetSubBg0Offset(0, mShake[index].offset);
+    m_shake[index].offset = s_panel_shake_offsets[m_shake[index].timer >> 3];
+    if (m_shake[index].timer == 1 || m_shake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1)
+        Sound::play_bank2_2_d(NCS_SE_MGS_PNLYOSI);
+    set_sub_bg0_offset(0, m_shake[index].offset);
 }
 
-void dScMgPanel_c::Shake_StateIdle(int index) {}
+void dScMgPanel_c::shake_state_idle(int index) {}
 
-void dScMgPanel_c::Shake_Update() {
-    extern PanelStateFnI sPanelShakeStateTable[];
-    if (mShake[0].active == 0)
+void dScMgPanel_c::shake_update() {
+    extern panel_state_fn_i s_panel_shake_state_table[];
+    if (m_shake[0].active == 0)
         return;
-    int state = mShake[0].state;
-    (this->*sPanelShakeStateTable[state])(0);
+    int state = m_shake[0].state;
+    (this->*s_panel_shake_state_table[state])(0);
 }
 
-void dScMgPanel_c::Shake_Start() {
-    mShake[0].active = 1;
-    mShake[0].unusedWord = 0;
-    mShake[0].offset = 0;
-    mShake[0].timer = 0;
-    mShake[0].state = SHAKE_IDLE;
+void dScMgPanel_c::shake_start() {
+    m_shake[0].active = 1;
+    m_shake[0].unused_word = 0;
+    m_shake[0].offset = 0;
+    m_shake[0].timer = 0;
+    m_shake[0].state = SHAKE_IDLE;
 }
 
-void dScMgPanel_c::Shake_Stop() {
-    mShake[0].active = 0;
+void dScMgPanel_c::shake_stop() {
+    m_shake[0].active = 0;
 }
 
-void dScMgPanel_c::Banner_Draw() {
-    extern OamAttr *sPanelBannerSprites[];
-    if (mBanner.visible == 0)
+void dScMgPanel_c::banner_draw() {
+    extern OamAttr *s_panel_banner_sprites[];
+    if (m_banner.visible == 0)
         return;
-    Mg_RenderSubSpriteMtx(sPanelBannerSprites[0], mBanner.x >> 12, mBanner.y >> 12, 0);
+    mg_render_sub_sprite_mtx(s_panel_banner_sprites[0], m_banner.x >> 12, m_banner.y >> 12, 0);
 }
 
-void dScMgPanel_c::Banner_StateIdle() {}
+void dScMgPanel_c::banner_state_idle() {}
 
-void dScMgPanel_c::Banner_StateSettle() {
-    mBanner.hold++;
-    if (mBanner.hold < PANEL_BANNER_SETTLE_FRAMES)
+void dScMgPanel_c::banner_state_settle() {
+    m_banner.hold++;
+    if (m_banner.hold < PANEL_BANNER_SETTLE_FRAMES)
         return;
-    mBanner.hold = 0;
-    mBanner.y += FX32_CONST(4);
-    mBanner.state = BANNER_IDLE;
+    m_banner.hold = 0;
+    m_banner.y += FX32_CONST(4);
+    m_banner.state = BANNER_IDLE;
 }
 
-void dScMgPanel_c::Banner_StatePopUp() {
-    mBanner.hold++;
-    if (mBanner.hold < PANEL_BANNER_POP_FRAMES)
+void dScMgPanel_c::banner_state_pop_up() {
+    m_banner.hold++;
+    if (m_banner.hold < PANEL_BANNER_POP_FRAMES)
         return;
-    mBanner.hold = 0;
-    mBanner.y -= FX32_CONST(4);
-    mBanner.state = BANNER_SETTLE;
+    m_banner.hold = 0;
+    m_banner.y -= FX32_CONST(4);
+    m_banner.state = BANNER_SETTLE;
 }
 
-void dScMgPanel_c::Banner_Update() {
-    extern PanelStateFn sPanelBannerStateTable[];
-    if (mBanner.active == 0)
+void dScMgPanel_c::banner_update() {
+    extern panel_state_fn s_panel_banner_state_table[];
+    if (m_banner.active == 0)
         return;
-    mBanner.timer--;
-    if ((s16)mBanner.timer <= 0) {
-        mBanner.timer = 0;
-        mBanner.active = 0;
-        mBanner.visible = 0;
+    m_banner.timer--;
+    if ((s16)m_banner.timer <= 0) {
+        m_banner.timer = 0;
+        m_banner.active = 0;
+        m_banner.visible = 0;
         return;
     }
-    (this->*sPanelBannerStateTable[mBanner.state])();
+    (this->*s_panel_banner_state_table[m_banner.state])();
 }
 
-void dScMgPanel_c::Banner_Show(int i) {
-    mBanner.active = 1;
-    mBanner.visible = 1;
-    mBanner.x = mX[i];
-    mBanner.y = mY[i] + FX32_CONST(8);
-    mBanner.timer = PANEL_BANNER_SHOW_FRAMES;
-    mBanner.hold = 0;
-    mBanner.state = BANNER_POP_UP;
+void dScMgPanel_c::banner_show(int i) {
+    m_banner.active = 1;
+    m_banner.visible = 1;
+    m_banner.x = m_x[i];
+    m_banner.y = m_y[i] + FX32_CONST(8);
+    m_banner.timer = PANEL_BANNER_SHOW_FRAMES;
+    m_banner.hold = 0;
+    m_banner.state = BANNER_POP_UP;
 }
 
-void dScMgPanel_c::DrawCursor() {
-    extern OamAttr *sPanelCursorSprites[];
-    if (mCreditsOn == 0)
+void dScMgPanel_c::draw_cursor() {
+    extern OamAttr *s_panel_cursor_sprites[];
+    if (m_credits_on == 0)
         return;
-    Hud_RenderSprite(sPanelCursorSprites[mCredits], PANEL_CURSOR_X, PANEL_CURSOR_Y, -1, -1);
+    hud_render_sprite(s_panel_cursor_sprites[m_credits], PANEL_CURSOR_X, PANEL_CURSOR_Y, -1, -1);
 }
 
-void dScMgPanel_c::DrawHud() {
-    extern OamAttr *sPanelHudSprites[];
-    extern OamAttr *sPanelFlipCountdownSprites[];
-    if (mSlideFlag == 0)
+void dScMgPanel_c::draw_hud() {
+    extern OamAttr *s_panel_hud_sprites[];
+    extern OamAttr *s_panel_flip_countdown_sprites[];
+    if (m_slide_flag == 0)
         return;
-    if (mSlideStep != INTRO_CARD_DONE) {
-        int a = mSlide >> 12;
-        int b = mSlideY >> 12;
+    if (m_slide_step != INTRO_CARD_DONE) {
+        int a = m_slide >> 12;
+        int b = m_slide_y >> 12;
         int index;
-        Mg_DrawBigNumber(a, b, mFlipCount, -1, -1, 0, 0);
+        mg_draw_big_number(a, b, m_flip_count, -1, -1, 0, 0);
         index = 1;
-        if (mFlipCount >= PANEL_FLIP_SMALL)
+        if (m_flip_count >= PANEL_FLIP_SMALL)
             index = 0;
-        Mg_RenderSpriteBoth(sPanelHudSprites[index], a + PANEL_HUD_ICON_DX, b, -1, -1);
+        mg_render_sprite_both(s_panel_hud_sprites[index], a + PANEL_HUD_ICON_DX, b, -1, -1);
     } else {
-        int x = mSlideLeft;
-        Hud_RenderSprite(sPanelFlipCountdownSprites[x], mSlide >> 12, mSlideY >> 12, -1, -1);
+        int x = m_slide_left;
+        hud_render_sprite(s_panel_flip_countdown_sprites[x], m_slide >> 12, m_slide_y >> 12, -1, -1);
     }
 }
 
-void dScMgPanel_c::ReloadSlideDelay() {
-    mSlideLeft = mFlipCount;
+void dScMgPanel_c::reload_slide_delay() {
+    m_slide_left = m_flip_count;
 }
 
-void dScMgPanel_c::TickSlideDelay() {
-    if (mSlideLeft)
-        mSlideLeft -= 1;
+void dScMgPanel_c::tick_slide_delay() {
+    if (m_slide_left)
+        m_slide_left -= 1;
 }
 
-void dScMgPanel_c::ClearSlideFlag() {
-    mSlideFlag = 0;
+void dScMgPanel_c::clear_slide_flag() {
+    m_slide_flag = 0;
 }
 
-void dScMgPanel_c::SetSlideFlag() {
-    mSlideFlag = 1;
+void dScMgPanel_c::set_slide_flag() {
+    m_slide_flag = 1;
 }
 
-void dScMgPanel_c::IntroCard_StateDone() {}
+void dScMgPanel_c::intro_card_state_done() {}
 
-void dScMgPanel_c::IntroCard_StateSlideOut() {
-    mSlide += mSlideVel;
-    mSlideVel -= FX32_CONST(0.25);
-    if ((mSlide >> 12) > -PANEL_INTRO_OFFSCREEN_X)
+void dScMgPanel_c::intro_card_state_slide_out() {
+    m_slide += m_slide_vel;
+    m_slide_vel -= FX32_CONST(0.25);
+    if ((m_slide >> 12) > -PANEL_INTRO_OFFSCREEN_X)
         return;
-    mIntro++;
-    mSlideStep = INTRO_CARD_DONE;
-    mSlide = FX32_CONST(16);
-    mSlideY = FX32_CONST(36);
-    FreeGfxSlotsById(MG_BANNER_NONE);
-    if (mPromptBlinkCount == 0) {
-        mPromptEnabled = 1;
-        mPromptBlinkCount = 1;
-        mPromptBlinkTimer = 0;
+    m_intro++;
+    m_slide_step = INTRO_CARD_DONE;
+    m_slide = FX32_CONST(16);
+    m_slide_y = FX32_CONST(36);
+    free_gfx_slots_by_id(MG_BANNER_NONE);
+    if (m_prompt_blink_count == 0) {
+        m_prompt_enabled = 1;
+        m_prompt_blink_count = 1;
+        m_prompt_blink_timer = 0;
     }
-    mCreditsOn = 1;
-    mSlideLeft = mFlipCount;
-    mHold = 0;
-    ShowAllPanels();
-    Sound::PlayBank2_2D(NCS_SE_MGS_PNLBACK);
+    m_credits_on = 1;
+    m_slide_left = m_flip_count;
+    m_hold = 0;
+    show_all_panels();
+    Sound::play_bank2_2_d(NCS_SE_MGS_PNLBACK);
 }
 
-void dScMgPanel_c::IntroCard_StateHold() {
-    if (mHold != 0) {
-        mHold--;
-        if ((s16)mHold < 0)
-            mHold = 0;
+void dScMgPanel_c::intro_card_state_hold() {
+    if (m_hold != 0) {
+        m_hold--;
+        if ((s16)m_hold < 0)
+            m_hold = 0;
     } else {
-        mSlideVel = -FX32_CONST(3);
-        mSlideStep = INTRO_CARD_SLIDE_OUT;
+        m_slide_vel = -FX32_CONST(3);
+        m_slide_step = INTRO_CARD_SLIDE_OUT;
     }
 }
 
-void dScMgPanel_c::IntroCard_StateSlideIn() {
-    mSlide += mSlideVel;
-    mSlideVel -= FX32_CONST(0.25);
-    if (mSlide >> 12 > PANEL_INTRO_HOLD_X)
+void dScMgPanel_c::intro_card_state_slide_in() {
+    m_slide += m_slide_vel;
+    m_slide_vel -= FX32_CONST(0.25);
+    if (m_slide >> 12 > PANEL_INTRO_HOLD_X)
         return;
-    mSlide = FX32_CONST(88);
-    mSlideStep = INTRO_CARD_HOLD;
-    mHold = PANEL_INTRO_HOLD_FRAMES;
+    m_slide = FX32_CONST(88);
+    m_slide_step = INTRO_CARD_HOLD;
+    m_hold = PANEL_INTRO_HOLD_FRAMES;
 }
 
-void dScMgPanel_c::IntroCard_StateStart() {
-    mSlide = FX32_CONST(272);
-    mSlideY = FX32_CONST(96);
-    mSlideVel = -FX32_CONST(3);
-    mSlideFlag = 1;
-    mSlideStep = INTRO_CARD_SLIDE_IN;
+void dScMgPanel_c::intro_card_state_start() {
+    m_slide = FX32_CONST(272);
+    m_slide_y = FX32_CONST(96);
+    m_slide_vel = -FX32_CONST(3);
+    m_slide_flag = 1;
+    m_slide_step = INTRO_CARD_SLIDE_IN;
 }
 
-void dScMgPanel_c::IntroCard_Update() {
-    extern PanelStateFn sPanelIntroCardStateTable[];
-    if (!mSlideOn)
+void dScMgPanel_c::intro_card_update() {
+    extern panel_state_fn s_panel_intro_card_state_table[];
+    if (!m_slide_on)
         return;
-    (this->*sPanelIntroCardStateTable[mSlideStep])();
+    (this->*s_panel_intro_card_state_table[m_slide_step])();
 }
 
-void dScMgPanel_c::IntroCard_Start() {
-    mSlideOn = 1;
-    mSlideStep = INTRO_CARD_START;
-    mSlideLeft = 0;
+void dScMgPanel_c::intro_card_start() {
+    m_slide_on = 1;
+    m_slide_step = INTRO_CARD_START;
+    m_slide_left = 0;
 }
 
-void dScMgPanel_c::StartSolveCheck() {
-    if (mBusy != 0)
+void dScMgPanel_c::start_solve_check() {
+    if (m_busy != 0)
         return;
-    if (mState == SCENE_RESULT)
+    if (m_state == SCENE_RESULT)
         return;
-    if (mMovesUsed < mFlipCount)
+    if (m_moves_used < m_flip_count)
         return;
 
-    Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
-    EnableOverlayLayer();
+    sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
+    enable_overlay_layer();
 
-    if (mCredits > 1) {
-        mState = SCENE_SHOW_MISSES;
-        CountMatches();
+    if (m_credits > 1) {
+        m_state = SCENE_SHOW_MISSES;
+        count_matches();
     } else {
-        mSolved = 0;
-        CountMatches();
-        mState = SCENE_RESULT;
-        mResultTimer = PANEL_RESULT_LONG_FRAMES;
+        m_solved = 0;
+        count_matches();
+        m_state = SCENE_RESULT;
+        m_result_timer = PANEL_RESULT_LONG_FRAMES;
     }
 }
 
-void dScMgPanel_c::Answer_StateFlipSolution() {
+void dScMgPanel_c::answer_state_flip_solution() {
     int index;
     int w;
     int col;
@@ -584,22 +584,22 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
     int y;
     int x;
 
-    if (mDelay != 0) {
-        mDelay--;
-        if ((s16)mDelay < 0)
-            mDelay = 0;
+    if (m_delay != 0) {
+        m_delay--;
+        if ((s16)m_delay < 0)
+            m_delay = 0;
         return;
     }
 
-    if (mReplayStep >= mFlipCount) {
-        mResultTimer = PANEL_RESULT_LONG_FRAMES;
-        mState = SCENE_RESULT;
-        mSolved = 0;
+    if (m_replay_step >= m_flip_count) {
+        m_result_timer = PANEL_RESULT_LONG_FRAMES;
+        m_state = SCENE_RESULT;
+        m_solved = 0;
         return;
     }
 
-    index = mFlipAt[mReplayStep];
-    w = mWidth;
+    index = m_flip_at[m_replay_step];
+    w = m_width;
     hq = PANEL_FLIP_LARGE;
     wq = hq;
 
@@ -618,23 +618,23 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
 
     for (y = 0; y < hq; y++) {
         for (x = 0; x < wq; x++) {
-            int cell = mWidth * (row + y) + (col + x);
+            int cell = m_width * (row + y) + (col + x);
 
-            mKind[cell] = PANEL_KIND_FLIP;
-            mFace[cell] ^= 1;
-            mFlipDelay[cell] = PANEL_FLIP_DELAY_FRAMES;
+            m_kind[cell] = PANEL_KIND_FLIP;
+            m_face[cell] ^= 1;
+            m_flip_delay[cell] = PANEL_FLIP_DELAY_FRAMES;
         }
     }
 
-    Banner_Show(index);
-    mFlipDelay[index] = 0;
-    mDelay = PANEL_DELAY_48;
-    mReplayStep++;
+    banner_show(index);
+    m_flip_delay[index] = 0;
+    m_delay = PANEL_DELAY_48;
+    m_replay_step++;
 }
 
-void dScMgPanel_c::Answer_StateFindSolution() {
-    extern u8 *sPanelPuzzles[];
-    extern u8 *sPanelPuzzlesAlt[];
+void dScMgPanel_c::answer_state_find_solution() {
+    extern u8 *s_panel_puzzles[];
+    extern u8 *s_panel_puzzles_alt[];
     int found;
     int i;
     int j;
@@ -648,17 +648,17 @@ void dScMgPanel_c::Answer_StateFindSolution() {
     int y;
     int x;
 
-    if (mDelay != 0) {
-        mDelay--;
-        if ((s16)mDelay < 0) {
-            mDelay = 0;
+    if (m_delay != 0) {
+        m_delay--;
+        if ((s16)m_delay < 0) {
+            m_delay = 0;
         }
         return;
     }
 
     found = 0;
-    for (i = 0; i < mCount; i++) {
-        if (mKind[i] != PANEL_KIND_IDLE) {
+    for (i = 0; i < m_count; i++) {
+        if (m_kind[i] != PANEL_KIND_IDLE) {
             found++;
             break;
         }
@@ -671,25 +671,25 @@ void dScMgPanel_c::Answer_StateFindSolution() {
         arr[i] = 0;
     }
 
-    for (j = 0; j < mCount; j++) {
-        idx = mFaceSet;
-        if (IsAltVariant() != 0) {
-            arr[j] = sPanelPuzzlesAlt[idx][j];
+    for (j = 0; j < m_count; j++) {
+        idx = m_face_set;
+        if (is_alt_variant() != 0) {
+            arr[j] = s_panel_puzzles_alt[idx][j];
         } else {
-            arr[j] = sPanelPuzzles[idx][j];
+            arr[j] = s_panel_puzzles[idx][j];
         }
     }
 
-    for (li = 0; li < mFlipCount; li++) {
-        idx = mFlipAt[li];
+    for (li = 0; li < m_flip_count; li++) {
+        idx = m_flip_at[li];
         wq = PANEL_FLIP_LARGE;
         hq = PANEL_FLIP_LARGE;
-        col = idx % mWidth;
-        row = idx / mWidth;
-        if (col == 0 || col == mWidth - 1) {
+        col = idx % m_width;
+        row = idx / m_width;
+        if (col == 0 || col == m_width - 1) {
             wq = PANEL_FLIP_SMALL;
         }
-        if (row == 0 || row == mWidth - 1) {
+        if (row == 0 || row == m_width - 1) {
             hq = PANEL_FLIP_SMALL;
         }
         if (--col < 0) {
@@ -700,62 +700,62 @@ void dScMgPanel_c::Answer_StateFindSolution() {
         }
         for (y = 0; y < hq; y++) {
             for (x = 0; x < wq; x++) {
-                arr[mWidth * (row + y) + (col + x)] ^= 1;
+                arr[m_width * (row + y) + (col + x)] ^= 1;
             }
         }
     }
 
-    for (j = 0; j < mCount; j++) {
-        if (mFace[j] != arr[j]) {
-            mKind[j] = PANEL_KIND_FLIP;
-            mFace[j] ^= 1;
-            mFastFlip[j] = 1;
+    for (j = 0; j < m_count; j++) {
+        if (m_face[j] != arr[j]) {
+            m_kind[j] = PANEL_KIND_FLIP;
+            m_face[j] ^= 1;
+            m_fast_flip[j] = 1;
         }
     }
 
-    mDelay = PANEL_DELAY_64;
-    mInputState = ANSWER_FLIP_SOLUTION;
-    mReplayStep = 0;
+    m_delay = PANEL_DELAY_64;
+    m_input_state = ANSWER_FLIP_SOLUTION;
+    m_replay_step = 0;
 }
 
-void dScMgPanel_c::Answer_StateResetBoard() {
-    if (mDelay != 0) {
-        mDelay--;
-        if ((s16)mDelay < 0) {
-            mDelay = 0;
+void dScMgPanel_c::answer_state_reset_board() {
+    if (m_delay != 0) {
+        m_delay--;
+        if ((s16)m_delay < 0) {
+            m_delay = 0;
         }
         return;
     } else {
         int k;
-        for (k = 0; k < mCount; k++) {
-            mKind[k] = PANEL_KIND_FLIP;
-            mFace[k] ^= 1;
-            mFastFlip[k] = 1;
+        for (k = 0; k < m_count; k++) {
+            m_kind[k] = PANEL_KIND_FLIP;
+            m_face[k] ^= 1;
+            m_fast_flip[k] = 1;
         }
-        mInputState = ANSWER_FIND_SOLUTION;
-        mDelay = PANEL_DELAY_32;
+        m_input_state = ANSWER_FIND_SOLUTION;
+        m_delay = PANEL_DELAY_32;
     }
 }
 
-void dScMgPanel_c::Answer_StateWaitButton() {
+void dScMgPanel_c::answer_state_wait_button() {
     u8 idx;
     s32 b;
     s32 dx;
     s32 dy;
 
-    if (mBusy != 0) {
+    if (m_busy != 0) {
         return;
     }
-    idx = gActivePlayerSlot;
+    idx = g_active_player_slot;
     b = 0;
-    if (gTouchInfo[idx].held != 0) {
-        b = (gTouchInfo[idx].edge != 0);
+    if (g_touch_info[idx].held != 0) {
+        b = (g_touch_info[idx].edge != 0);
     }
     if (b == 0) {
         return;
     }
-    dx = gTouchInfo[idx].x - PANEL_ANSWER_BUTTON_X;
-    dy = gTouchInfo[idx].y - PANEL_ANSWER_BUTTON_Y;
+    dx = g_touch_info[idx].x - PANEL_ANSWER_BUTTON_X;
+    dy = g_touch_info[idx].y - PANEL_ANSWER_BUTTON_Y;
     if (dx < -PANEL_ANSWER_BUTTON_HALF_W) {
         return;
     }
@@ -768,33 +768,33 @@ void dScMgPanel_c::Answer_StateWaitButton() {
     if (dy > PANEL_ANSWER_BUTTON_HALF_H) {
         return;
     }
-    mInputState = ANSWER_RESET_BOARD;
-    mState = SCENE_SHOW_ANSWER;
-    mDelay = PANEL_DELAY_32;
+    m_input_state = ANSWER_RESET_BOARD;
+    m_state = SCENE_SHOW_ANSWER;
+    m_delay = PANEL_DELAY_32;
 }
 
-void dScMgPanel_c ::Answer_Update() {
-    extern PanelStateFn sPanelAnswerStateTable[];
-    if (IsAltVariant() != 0)
+void dScMgPanel_c ::answer_update() {
+    extern panel_state_fn s_panel_answer_state_table[];
+    if (is_alt_variant() != 0)
         return;
-    (this->*sPanelAnswerStateTable[mInputState])();
-    Banner_Update();
+    (this->*s_panel_answer_state_table[m_input_state])();
+    banner_update();
 }
 
-void dScMgPanel_c::UpdateMoves() {
-    if (mDelay != 0) {
-        mDelay--;
-        if ((s16)mDelay < 0)
-            mDelay = 0;
+void dScMgPanel_c::update_moves() {
+    if (m_delay != 0) {
+        m_delay--;
+        if ((s16)m_delay < 0)
+            m_delay = 0;
         return;
     }
 
     {
         int found = 0;
         int i;
-        int n = mCount;
+        int n = m_count;
         for (i = 0; i < n; i++) {
-            if (mKind[i] != PANEL_KIND_IDLE) {
+            if (m_kind[i] != PANEL_KIND_IDLE) {
                 found++;
                 break;
             }
@@ -803,30 +803,30 @@ void dScMgPanel_c::UpdateMoves() {
             return;
     }
 
-    if (mTouchCount == PANEL_NONE) {
-        mTouchCount = 0;
-        mState = SCENE_PLAY;
-        SetSlideFlag();
-        ReloadSlideDelay();
+    if (m_touch_count == PANEL_NONE) {
+        m_touch_count = 0;
+        m_state = SCENE_PLAY;
+        set_slide_flag();
+        reload_slide_delay();
         return;
     }
 
-    mTouchCount--;
+    m_touch_count--;
 
-    if (mTouchCount == PANEL_NONE) {
-        mTouchCount = 0;
-        mState = SCENE_PLAY;
-        mMovesUsed = 0;
-        SetSlideFlag();
-        ReloadSlideDelay();
+    if (m_touch_count == PANEL_NONE) {
+        m_touch_count = 0;
+        m_state = SCENE_PLAY;
+        m_moves_used = 0;
+        set_slide_flag();
+        reload_slide_delay();
         return;
     }
 
     {
-        u8 slot = mTouchCount;
+        u8 slot = m_touch_count;
         int hq = PANEL_FLIP_LARGE;
-        int index = mTouchLog[slot];
-        int w = mWidth;
+        int index = m_touch_log[slot];
+        int w = m_width;
         int wq = PANEL_FLIP_LARGE;
         int col = index % w;
         int row = index / w;
@@ -843,81 +843,81 @@ void dScMgPanel_c::UpdateMoves() {
 
         for (y = 0; y < hq; y++) {
             for (x = 0; x < wq; x++) {
-                int cell = mWidth * (row + y) + (col + x);
-                mKind[cell] = PANEL_KIND_FLIP;
-                mFace[cell] ^= 1;
-                mFlipDelay[cell] = PANEL_FLIP_DELAY_FRAMES;
-                mFastFlip[cell] = 1;
+                int cell = m_width * (row + y) + (col + x);
+                m_kind[cell] = PANEL_KIND_FLIP;
+                m_face[cell] ^= 1;
+                m_flip_delay[cell] = PANEL_FLIP_DELAY_FRAMES;
+                m_fast_flip[cell] = 1;
             }
         }
-        mFlipDelay[index] = 0;
-        Sound::PlayBank2_2D(NCS_SE_MGS_PNLBACK);
+        m_flip_delay[index] = 0;
+        Sound::play_bank2_2_d(NCS_SE_MGS_PNLBACK);
     }
 }
 
-void dScMgPanel_c::DrawPanels() {
-    extern OamAttr *sPanelSprites[];
+void dScMgPanel_c::draw_panels() {
+    extern OamAttr *s_panel_sprites[];
     int x;
     int y;
-    int spritePriority;
+    int sprite_priority;
     int kind;
     int face;
-    int spriteIndex;
+    int sprite_index;
     int panel;
 
-    for (panel = 0; panel < mCount; panel++) {
-        if (mVisible[panel] != 0) {
-            spritePriority = 0;
+    for (panel = 0; panel < m_count; panel++) {
+        if (m_visible[panel] != 0) {
+            sprite_priority = 0;
 
-            if (mState == SCENE_RESULT) {
-                spritePriority = 1;
+            if (m_state == SCENE_RESULT) {
+                sprite_priority = 1;
             }
 
-            kind = mKind[panel];
-            face = mFace[panel];
-            x = mX[panel] >> 12;
-            y = mY[panel] >> 12;
+            kind = m_kind[panel];
+            face = m_face[panel];
+            x = m_x[panel] >> 12;
+            y = m_y[panel] >> 12;
 
-            spriteIndex = face * PANEL_FACE_FRAMES;
+            sprite_index = face * PANEL_FACE_FRAMES;
             if (kind == 1) {
-                int flipFrame = mFlipFrame[panel];
-                spriteIndex = sPanelFlipFrameSprites[face * PANEL_FLIP_FRAMES + flipFrame];
+                int flip_frame = m_flip_frame[panel];
+                sprite_index = s_panel_flip_frame_sprites[face * PANEL_FLIP_FRAMES + flip_frame];
             }
 
-            Mg_RenderSubSpritePalMtx(sPanelSprites[spriteIndex], x, y, -1, spritePriority, 0);
+            mg_render_sub_sprite_pal_mtx(s_panel_sprites[sprite_index], x, y, -1, sprite_priority, 0);
 
-            if (mState == SCENE_INTRO) {
-                int goalFace = mGoal[panel];
-                int goalFrame = mGoalFrame;
-                DrawOamSprite(sPanelSprites[goalFace * PANEL_FACE_FRAMES + goalFrame], x, y, 0);
+            if (m_state == SCENE_INTRO) {
+                int goal_face = m_goal[panel];
+                int goal_frame = m_goal_frame;
+                draw_oam_sprite(s_panel_sprites[goal_face * PANEL_FACE_FRAMES + goal_frame], x, y, 0);
             } else {
-                int goalFace = mGoal[panel];
-                DrawOamSprite(sPanelSprites[goalFace * PANEL_FACE_FRAMES], x, y, 0);
+                int goal_face = m_goal[panel];
+                draw_oam_sprite(s_panel_sprites[goal_face * PANEL_FACE_FRAMES], x, y, 0);
             }
         }
     }
 }
 
-void dScMgPanel_c::CountMatches() {
+void dScMgPanel_c::count_matches() {
     int i;
 
-    for (i = 0; i < mCount; i++) {
-        if (mFace[i] != mGoal[i]) {
-            mKind[i] = PANEL_KIND_BLINK;
-            mAnimTimer[i] = 0;
+    for (i = 0; i < m_count; i++) {
+        if (m_face[i] != m_goal[i]) {
+            m_kind[i] = PANEL_KIND_BLINK;
+            m_anim_timer[i] = 0;
         }
     }
 }
 
-void dScMgPanel_c::CountFlipping() {
+void dScMgPanel_c::count_flipping() {
     int cnt;
     int i;
     cnt = 0;
-    if (mBusy != 0)
+    if (m_busy != 0)
         return;
 
-    for (i = 0; i < mCount; i++) {
-        if (mFace[i] != mGoal[i]) {
+    for (i = 0; i < m_count; i++) {
+        if (m_face[i] != m_goal[i]) {
             cnt++;
             break;
         }
@@ -925,79 +925,79 @@ void dScMgPanel_c::CountFlipping() {
     if (cnt != 0)
         return;
 
-    mState = SCENE_RESULT;
-    mSolved = 1;
-    mResultTimer = PANEL_RESULT_SHORT_FRAMES;
+    m_state = SCENE_RESULT;
+    m_solved = 1;
+    m_result_timer = PANEL_RESULT_SHORT_FRAMES;
 }
 
-void dScMgPanel_c::CheckSolved() {
+void dScMgPanel_c::check_solved() {
     int found;
     int i;
-    if (mBusy == 0)
+    if (m_busy == 0)
         return;
-    if (mCheckDelay == 0)
+    if (m_check_delay == 0)
         return;
-    mCheckDelay--;
-    if (mCheckDelay != 0)
+    m_check_delay--;
+    if (m_check_delay != 0)
         return;
     found = 0;
-    for (i = 0; i < mCount; i++) {
-        if (mFace[i] != mGoal[i]) {
+    for (i = 0; i < m_count; i++) {
+        if (m_face[i] != m_goal[i]) {
             found++;
             break;
         }
     }
     if (found != 0)
         return;
-    Sound::PlayBank2_2D(NCS_SE_MGS_SITAHIT);
+    Sound::play_bank2_2_d(NCS_SE_MGS_SITAHIT);
 }
 
-void dScMgPanel_c::UpdateTouch() {
-    u8 playerSlot;
+void dScMgPanel_c::update_touch() {
+    u8 player_slot;
     int n;
     int i;
-    int touchX, touchY;
+    int touch_x, touch_y;
 
-    if (mBusy != 0)
+    if (m_busy != 0)
         return;
 
-    playerSlot = gActivePlayerSlot;
+    player_slot = g_active_player_slot;
     n = 0;
-    if (gTouchInfo[playerSlot].held != 0)
-        n = gTouchInfo[playerSlot].edge != 0;
+    if (g_touch_info[player_slot].held != 0)
+        n = g_touch_info[player_slot].edge != 0;
     if (n == 0)
         return;
 
     i = 0;
-    n = mCount;
+    n = m_count;
     if (n <= 0)
         return;
 
     {
-        TouchInfo *touch = &gTouchInfo[playerSlot];
-        touchX = touch->x;
-        touchY = touch->y;
+        TouchInfo *touch = &g_touch_info[player_slot];
+        touch_x = touch->x;
+        touch_y = touch->y;
     }
 
     do {
-        int dx = touchX - (mX[i] >> 12);
-        int dy = touchY - (mY[i] >> 12);
+        int dx = touch_x - (m_x[i] >> 12);
+        int dy = touch_y - (m_y[i] >> 12);
         if (dx >= -PANEL_CELL_HIT_HALF && dx <= PANEL_CELL_HIT_HALF && dy >= -PANEL_CELL_HIT_HALF &&
             dy <= PANEL_CELL_HIT_HALF) {
-            int flipWidth = PANEL_FLIP_LARGE;
-            int flipHeight = PANEL_FLIP_LARGE;
-            int gridWidth, col, row;
+            int flip_width = PANEL_FLIP_LARGE;
+            int flip_height = PANEL_FLIP_LARGE;
+            int grid_width, col, row;
 
-            mTouchLog[mTouchCount] = i;
-            mTouchCount++;
-            gridWidth = mWidth;
-            col = i % gridWidth;
-            row = i / gridWidth;
+            m_touch_log[m_touch_count] = i;
+            m_touch_count++;
+            grid_width = m_width;
+            col = i % grid_width;
+            row = i / grid_width;
 
-            if (col == 0 || col == gridWidth - 1)
-                flipWidth = PANEL_FLIP_SMALL;
-            if (row == 0 || row == gridWidth - 1)
-                flipHeight = PANEL_FLIP_SMALL;
+            if (col == 0 || col == grid_width - 1)
+                flip_width = PANEL_FLIP_SMALL;
+            if (row == 0 || row == grid_width - 1)
+                flip_height = PANEL_FLIP_SMALL;
 
             if (--col < 0)
                 col = 0;
@@ -1006,36 +1006,36 @@ void dScMgPanel_c::UpdateTouch() {
 
             {
                 int y;
-                for (y = 0; y < flipHeight; y++) {
+                for (y = 0; y < flip_height; y++) {
                     int x;
-                    for (x = 0; x < flipWidth; x++) {
-                        int index = mWidth * (row + y) + (col + x);
-                        mKind[index] = PANEL_KIND_FLIP;
-                        mFace[index] ^= 1;
-                        mFlipDelay[index] = PANEL_FLIP_DELAY_FRAMES;
+                    for (x = 0; x < flip_width; x++) {
+                        int index = m_width * (row + y) + (col + x);
+                        m_kind[index] = PANEL_KIND_FLIP;
+                        m_face[index] ^= 1;
+                        m_flip_delay[index] = PANEL_FLIP_DELAY_FRAMES;
                     }
                 }
             }
 
-            mFlipDelay[i] = 0;
-            mCheckDelay = PANEL_CHECK_DELAY_FRAMES;
-            mMovesUsed++;
-            Sound::PlayBank2_2D(NCS_SE_MGS_PNLTURN);
-            TickSlideDelay();
+            m_flip_delay[i] = 0;
+            m_check_delay = PANEL_CHECK_DELAY_FRAMES;
+            m_moves_used++;
+            Sound::play_bank2_2_d(NCS_SE_MGS_PNLTURN);
+            tick_slide_delay();
             return;
         }
     } while (++i < n);
 }
 
-void dScMgPanel_c::ShowAllPanels() {
+void dScMgPanel_c::show_all_panels() {
     int i;
-    for (i = 0; i < mCount; i++) {
-        mVisible[i] = 1;
+    for (i = 0; i < m_count; i++) {
+        m_visible[i] = 1;
     }
 }
 
-void dScMgPanel_c::FlipAt(int index) {
-    int w = mWidth;
+void dScMgPanel_c::flip_at(int index) {
+    int w = m_width;
     int wq = PANEL_FLIP_LARGE;
     int hq = PANEL_FLIP_LARGE;
     int col = index % w;
@@ -1053,16 +1053,16 @@ void dScMgPanel_c::FlipAt(int index) {
     int y, x;
     for (y = 0; y < hq; y++) {
         for (x = 0; x < wq; x++) {
-            mFace[mWidth * (row + y) + (col + x)] ^= 1;
+            m_face[m_width * (row + y) + (col + x)] ^= 1;
         }
     }
 }
 
-void dScMgPanel_c::DealPuzzle() {
-    extern u16 *sPanelPuzzleXPerMode[];
-    extern u16 *sPanelPuzzleYPerMode[];
-    extern u8 *sPanelPuzzlesAlt[];
-    extern u8 *sPanelPuzzles[];
+void dScMgPanel_c::deal_puzzle() {
+    extern u16 *s_panel_puzzle_x_per_mode[];
+    extern u16 *s_panel_puzzle_y_per_mode[];
+    extern u8 *s_panel_puzzles_alt[];
+    extern u8 *s_panel_puzzles[];
     int i;
     int v;
     int cnt2;
@@ -1072,34 +1072,34 @@ void dScMgPanel_c::DealPuzzle() {
     u8 **pe;
     int mismatch, dup, a, b, k;
     do {
-        mFlipCount = 0;
-        for (i = 0; i < (cnt1 = mCount); i++) {
-            int m = mWidth - PANEL_MIN_WIDTH;
-            int idx4 = mFaceSet;
-            mX[i] = sPanelPuzzleXPerMode[m][i] << 12;
-            mY[i] = sPanelPuzzleYPerMode[m][i] << 12;
-            pe = sPanelPuzzles;
-            pd = sPanelPuzzlesAlt;
-            if (IsAltVariant()) {
-                mFace[i] = pd[idx4][i];
-                mGoal[i] = pd[idx4][i];
+        m_flip_count = 0;
+        for (i = 0; i < (cnt1 = m_count); i++) {
+            int m = m_width - PANEL_MIN_WIDTH;
+            int idx4 = m_face_set;
+            m_x[i] = s_panel_puzzle_x_per_mode[m][i] << 12;
+            m_y[i] = s_panel_puzzle_y_per_mode[m][i] << 12;
+            pe = s_panel_puzzles;
+            pd = s_panel_puzzles_alt;
+            if (is_alt_variant()) {
+                m_face[i] = pd[idx4][i];
+                m_goal[i] = pd[idx4][i];
             } else {
-                mFace[i] = pe[idx4][i];
-                mGoal[i] = pe[idx4][i];
+                m_face[i] = pe[idx4][i];
+                m_goal[i] = pe[idx4][i];
             }
         }
-        cnt2 = mFlips;
+        cnt2 = m_flips;
         for (j = 0; j < cnt2; j++) {
-            u32 rnd = RandomIntInternal(&gMinigameRng.value);
+            u32 rnd = random_int_internal(&g_minigame_rng.value);
             u32 s = (rnd >> 16) & PANEL_RAND_MASK;
             v = (cnt1 * s) >> 15;
-            FlipAt(v);
-            mFlipAt[mFlipCount] = v;
-            mFlipCount++;
+            flip_at(v);
+            m_flip_at[m_flip_count] = v;
+            m_flip_count++;
         }
         mismatch = 0;
-        for (k = 0; k < mCount; k++) {
-            if (mFace[k] != mGoal[k]) {
+        for (k = 0; k < m_count; k++) {
+            if (m_face[k] != m_goal[k]) {
                 mismatch++;
                 break;
             }
@@ -1107,7 +1107,7 @@ void dScMgPanel_c::DealPuzzle() {
         dup = 0;
         for (a = 0; a < cnt2; a++) {
             for (b = a + 1; b < cnt2; b++) {
-                if (mFlipAt[a] == mFlipAt[b]) {
+                if (m_flip_at[a] == m_flip_at[b]) {
                     dup++;
                     break;
                 }
@@ -1115,55 +1115,55 @@ void dScMgPanel_c::DealPuzzle() {
         }
         if (dup != 0)
             mismatch = 0;
-    } while (HasDuplicateRows() == 0 || mismatch == 0);
+    } while (has_duplicate_rows() == 0 || mismatch == 0);
 }
 
-#define PANEL_RAND ((((u32)RandomIntInternal(&gMinigameRng.value)) >> 16) & 0x7fff)
+#define PANEL_RAND ((((u32)random_int_internal(&g_minigame_rng.value)) >> 16) & 0x7fff)
 
-void dScMgPanel_c::ScramblePanels() {
-    extern u8 sPanelScrambleFlipEnabled[];
-    extern u8 sPanelScrambleFlips[];
-    extern u8 sPanelScrambleWidths[];
-    extern u8 sPanelScrambleFlipEnabledAlt[];
-    extern u8 sPanelScrambleFlipsAlt[];
-    extern u8 sPanelPuzzleSizes[];
-    int t = mLevel;
-    if (IsAltVariant() != 0) {
+void dScMgPanel_c::scramble_panels() {
+    extern u8 s_panel_scramble_flip_enabled[];
+    extern u8 s_panel_scramble_flips[];
+    extern u8 s_panel_scramble_widths[];
+    extern u8 s_panel_scramble_flip_enabled_alt[];
+    extern u8 s_panel_scramble_flips_alt[];
+    extern u8 s_panel_puzzle_sizes[];
+    int t = m_level;
+    if (is_alt_variant() != 0) {
         int nv;
         if (t >= PANEL_NUM_PUZZLES) {
             t = (PANEL_RAND * PANEL_NUM_PUZZLES) >> 15;
-            if (t == mLastPuzzle) {
+            if (t == m_last_puzzle) {
                 t += ((PANEL_RAND * (PANEL_NUM_PUZZLES - 1)) >> 15) + 1;
                 if (t >= PANEL_NUM_PUZZLES)
                     t -= PANEL_NUM_PUZZLES;
             }
         }
-        if (sPanelScrambleFlipEnabled[t] != 0 || mDealt == 0) {
-            if (mDealt == 0)
-                mDealt += 1;
+        if (s_panel_scramble_flip_enabled[t] != 0 || m_dealt == 0) {
+            if (m_dealt == 0)
+                m_dealt += 1;
             nv = (PANEL_RAND * PANEL_NUM_FACE_SETS) >> 15;
-            if (nv == mFaceSet) {
+            if (nv == m_face_set) {
                 nv = (nv + (((PANEL_RAND * (PANEL_NUM_FACE_SETS - 1)) >> 15) + 1)) & (PANEL_NUM_FACE_SETS - 1);
             }
-            mFaceSet = nv;
+            m_face_set = nv;
         }
-        mWidth = sPanelScrambleWidths[t];
-        mCount = mWidth * mWidth;
-        mFlips = sPanelScrambleFlips[t];
-        mLastPuzzle = t;
+        m_width = s_panel_scramble_widths[t];
+        m_count = m_width * m_width;
+        m_flips = s_panel_scramble_flips[t];
+        m_last_puzzle = t;
     } else {
         int nv;
         while (t >= PANEL_NUM_PUZZLES_ALT)
             t -= PANEL_NUM_PUZZLES_ALT;
-        if (sPanelScrambleFlipEnabledAlt[t] != 0 || mDealt == 0) {
-            if (mDealt == 0)
-                mDealt += 1;
+        if (s_panel_scramble_flip_enabled_alt[t] != 0 || m_dealt == 0) {
+            if (m_dealt == 0)
+                m_dealt += 1;
             nv = (PANEL_RAND * 4) >> 15;
-            if (sPanelPuzzleSizes[t] == PANEL_MAX_WIDTH) {
+            if (s_panel_puzzle_sizes[t] == PANEL_MAX_WIDTH) {
                 nv = ((PANEL_RAND * PANEL_MAX_WIDTH) >> 15) + PANEL_MIN_WIDTH;
             }
-            if (nv == mFaceSet) {
-                if (sPanelPuzzleSizes[t] == PANEL_MIN_WIDTH) {
+            if (nv == m_face_set) {
+                if (s_panel_puzzle_sizes[t] == PANEL_MIN_WIDTH) {
                     nv = (nv + (((PANEL_RAND * 3) >> 15) + 1)) & 3;
                 } else {
                     nv = nv + (((PANEL_RAND * 4) >> 15) + 1);
@@ -1171,22 +1171,22 @@ void dScMgPanel_c::ScramblePanels() {
                         nv -= PANEL_MAX_WIDTH;
                 }
             }
-            mFaceSet = nv;
+            m_face_set = nv;
         }
-        mWidth = sPanelPuzzleSizes[t];
-        mCount = mWidth * mWidth;
-        mFlips = sPanelScrambleFlipsAlt[t];
+        m_width = s_panel_puzzle_sizes[t];
+        m_count = m_width * m_width;
+        m_flips = s_panel_scramble_flips_alt[t];
     }
 }
 #undef PANEL_RAND
 
-int dScMgPanel_c::HasDuplicateRows() {
+int dScMgPanel_c::has_duplicate_rows() {
     int i, bad, j;
 
     for (i = 0; i < PANEL_HISTORY_ROWS; i++) {
         bad = 0;
         for (j = 0; j < PANEL_HISTORY_COLS; j++) {
-            if (mFlipAt[j] != mPastFlips[i][j]) {
+            if (m_flip_at[j] != m_past_flips[i][j]) {
                 bad = 1;
                 break;
             }
@@ -1198,98 +1198,98 @@ int dScMgPanel_c::HasDuplicateRows() {
         int r, k;
         for (r = 0; r < PANEL_HISTORY_ROWS - 1; r++) {
             for (k = 0; k < PANEL_HISTORY_COLS; k++) {
-                mPastFlips[r + 1][k] = mPastFlips[r][k];
+                m_past_flips[r + 1][k] = m_past_flips[r][k];
             }
         }
     }
     for (i = 0; i < PANEL_HISTORY_COLS; i++) {
-        mPastFlips[0][i] = mFlipAt[i];
+        m_past_flips[0][i] = m_flip_at[i];
     }
     return 1;
 }
 
-void dScMgPanel_c::ClearGrid() {
+void dScMgPanel_c::clear_grid() {
     int i, j;
     for (i = 0; i < PANEL_HISTORY_ROWS; i++) {
         for (j = 0; j < PANEL_HISTORY_COLS; j++) {
-            mPastFlips[i][j] = PANEL_NONE;
+            m_past_flips[i][j] = PANEL_NONE;
         }
     }
 }
 
-void dScMgPanel_c::ResetRound() {
+void dScMgPanel_c::reset_round() {
     int i;
     for (i = 0; i < PANEL_NUM_CELLS; i++) {
-        mX[i] = 0;
-        mY[i] = 0;
-        mFlipFrame[i] = 0;
-        mAnimTimer[i] = 0;
-        mFlipDelay[i] = 0;
-        mFace[i] = 0;
-        mKind[i] = PANEL_KIND_IDLE;
-        mGoal[i] = 0;
-        mVisible[i] = 0;
-        mFastFlip[i] = 0;
+        m_x[i] = 0;
+        m_y[i] = 0;
+        m_flip_frame[i] = 0;
+        m_anim_timer[i] = 0;
+        m_flip_delay[i] = 0;
+        m_face[i] = 0;
+        m_kind[i] = PANEL_KIND_IDLE;
+        m_goal[i] = 0;
+        m_visible[i] = 0;
+        m_fast_flip[i] = 0;
     }
-    mState = SCENE_INIT;
-    mBusy = 0;
-    mResultTimer = 0;
-    mUnusedDelay = 0;
-    mFlipCount = 0;
-    mMovesUsed = 0;
-    mCredits = 0;
+    m_state = SCENE_INIT;
+    m_busy = 0;
+    m_result_timer = 0;
+    m_unused_delay = 0;
+    m_flip_count = 0;
+    m_moves_used = 0;
+    m_credits = 0;
     for (i = 0; i < PANEL_FLIP_LOG_SIZE; i++) {
-        mFlipAt[i] = PANEL_NONE;
+        m_flip_at[i] = PANEL_NONE;
     }
     for (i = 0; i < PANEL_TOUCH_LOG_SIZE; i++) {
-        mTouchLog[i] = 0;
+        m_touch_log[i] = 0;
     }
-    mTouchCount = 0;
-    mInputState = ANSWER_WAIT_BUTTON;
-    mSlide = 0;
-    mSlideY = 0;
-    mSlideVel = 0;
-    mUnusedSlideWord = 0;
-    mHold = 0;
-    mSlideStep = INTRO_CARD_START;
-    mSlideFlag = 0;
-    mSlideOn = 0;
-    mBanner.x = 0;
-    mBanner.y = 0;
-    mBanner.timer = 0;
-    mBanner.active = 0;
-    mBanner.visible = 0;
-    mBanner.state = BANNER_POP_UP;
-    mSolved = 0;
-    mScrollFrames = 0;
-    Shake_Stop();
-    Scroll_Stop();
-    Particle_ClearAll();
+    m_touch_count = 0;
+    m_input_state = ANSWER_WAIT_BUTTON;
+    m_slide = 0;
+    m_slide_y = 0;
+    m_slide_vel = 0;
+    m_unused_slide_word = 0;
+    m_hold = 0;
+    m_slide_step = INTRO_CARD_START;
+    m_slide_flag = 0;
+    m_slide_on = 0;
+    m_banner.x = 0;
+    m_banner.y = 0;
+    m_banner.timer = 0;
+    m_banner.active = 0;
+    m_banner.visible = 0;
+    m_banner.state = BANNER_POP_UP;
+    m_solved = 0;
+    m_scroll_frames = 0;
+    shake_stop();
+    scroll_stop();
+    particle_clear_all();
 }
 
-void dScMgPanel_c::Panel_StartAll() {
+void dScMgPanel_c::panel_start_all() {
     int i;
-    for (i = 0; i < mWidth; i++) {
-        mKind[i] = PANEL_KIND_FALL;
+    for (i = 0; i < m_width; i++) {
+        m_kind[i] = PANEL_KIND_FALL;
     }
 }
 
-void dScMgPanel_c::Panel_StateFall(int index) {
-    int old = mY[index];
-    mY[index] = old + FX32_CONST(16);
-    if ((mY[index] >> 12) >= PANEL_FALL_END_Y) {
-        mKind[index] = PANEL_KIND_IDLE;
-        mVisible[index] = 0;
+void dScMgPanel_c::panel_state_fall(int index) {
+    int old = m_y[index];
+    m_y[index] = old + FX32_CONST(16);
+    if ((m_y[index] >> 12) >= PANEL_FALL_END_Y) {
+        m_kind[index] = PANEL_KIND_IDLE;
+        m_visible[index] = 0;
     }
 
     {
-        u8 *flag = &mFastFlip[index];
+        u8 *flag = &m_fast_flip[index];
         if (*flag != 0)
             return;
         {
             int col = index;
             int row = 0;
-            int div = mWidth;
+            int div = m_width;
             if (index >= div) {
                 do {
                     col -= div;
@@ -1302,285 +1302,285 @@ void dScMgPanel_c::Panel_StateFall(int index) {
             }
             {
                 int nxt = (row + 1) * div + col;
-                if (((mY[nxt] - mY[index]) >> 12) > 0)
+                if (((m_y[nxt] - m_y[index]) >> 12) > 0)
                     return;
                 *flag = 1;
-                mKind[nxt] = PANEL_KIND_FALL;
+                m_kind[nxt] = PANEL_KIND_FALL;
             }
         }
     }
 }
 
-void dScMgPanel_c::Panel_StateBlink(int idx) {
-    mAnimTimer[idx]++;
-    if ((mAnimTimer[idx] >> 3) & 1) {
-        mVisible[idx] = 1;
+void dScMgPanel_c::panel_state_blink(int idx) {
+    m_anim_timer[idx]++;
+    if ((m_anim_timer[idx] >> 3) & 1) {
+        m_visible[idx] = 1;
     } else {
-        mVisible[idx] = 0;
+        m_visible[idx] = 0;
     }
-    if (mAnimTimer[idx] < PANEL_ANIM_FRAMES)
+    if (m_anim_timer[idx] < PANEL_ANIM_FRAMES)
         return;
-    mAnimTimer[idx] = 0;
-    mKind[idx] = PANEL_KIND_IDLE;
-    mVisible[idx] = 1;
+    m_anim_timer[idx] = 0;
+    m_kind[idx] = PANEL_KIND_IDLE;
+    m_visible[idx] = 1;
 }
 
-void dScMgPanel_c::Panel_StateFlip(int index) {
-    mBusy++;
-    if (mFlipDelay[index] != 0) {
-        mFlipDelay[index]--;
-        if ((s16)mFlipDelay[index] < 0) {
-            mFlipDelay[index] = 0;
+void dScMgPanel_c::panel_state_flip(int index) {
+    m_busy++;
+    if (m_flip_delay[index] != 0) {
+        m_flip_delay[index]--;
+        if ((s16)m_flip_delay[index] < 0) {
+            m_flip_delay[index] = 0;
         }
     } else {
-        mAnimTimer[index]++;
-        u32 limit = mFastFlip[index] != 0 ? PANEL_FAST_FLIP_TICKS : PANEL_FLIP_TICKS;
-        if (mAnimTimer[index] < limit) {
+        m_anim_timer[index]++;
+        u32 limit = m_fast_flip[index] != 0 ? PANEL_FAST_FLIP_TICKS : PANEL_FLIP_TICKS;
+        if (m_anim_timer[index] < limit) {
             return;
         }
-        mAnimTimer[index] = 0;
-        mFlipFrame[index]++;
-        if (mFlipFrame[index] >= PANEL_FLIP_FRAMES) {
-            mFlipFrame[index] = 0;
-            mKind[index] = PANEL_KIND_IDLE;
+        m_anim_timer[index] = 0;
+        m_flip_frame[index]++;
+        if (m_flip_frame[index] >= PANEL_FLIP_FRAMES) {
+            m_flip_frame[index] = 0;
+            m_kind[index] = PANEL_KIND_IDLE;
         }
     }
 }
 
-void dScMgPanel_c::Panel_StateIdle(int index) {
-    mFastFlip[index] = 0;
+void dScMgPanel_c::panel_state_idle(int index) {
+    m_fast_flip[index] = 0;
 }
 
-void dScMgPanel_c::Scene_StateGameOver() {
-    extern PanelStateFnI sPanelPanelStateTable[];
+void dScMgPanel_c::scene_state_game_over() {
+    extern panel_state_fn_i s_panel_panel_state_table[];
     int i;
-    for (i = 0; i < mCount; i++) {
-        (this->*sPanelPanelStateTable[mKind[i]])(i);
+    for (i = 0; i < m_count; i++) {
+        (this->*s_panel_panel_state_table[m_kind[i]])(i);
     }
-    if (mResultTimer == 0)
+    if (m_result_timer == 0)
         return;
-    mResultTimer--;
-    if ((s16)mResultTimer > 0)
+    m_result_timer--;
+    if ((s16)m_result_timer > 0)
         return;
-    mResultTimer = 0;
-    Mg_SetSharedState(MG_STATE_GAME_OVER);
-    mPromptEnabled = 0;
-    mCreditsOn = 0;
-    ClearSlideFlag();
+    m_result_timer = 0;
+    mg_set_shared_state(MG_STATE_GAME_OVER);
+    m_prompt_enabled = 0;
+    m_credits_on = 0;
+    clear_slide_flag();
 }
 
-void dScMgPanel_c::Scene_StateResult() {
-    extern PanelStateFnI sPanelPanelStateTable[];
+void dScMgPanel_c::scene_state_result() {
+    extern panel_state_fn_i s_panel_panel_state_table[];
     int found;
     int i;
 
-    IntroCard_Update();
+    intro_card_update();
     found = 0;
-    for (i = 0; i < mCount; i++) {
-        (this->*sPanelPanelStateTable[mKind[i]])(i);
-        if (mKind[i] != PANEL_KIND_IDLE)
+    for (i = 0; i < m_count; i++) {
+        (this->*s_panel_panel_state_table[m_kind[i]])(i);
+        if (m_kind[i] != PANEL_KIND_IDLE)
             found++;
     }
     if (found != 0)
         return;
 
-    if (mResultTimer != 0) {
-        mResultTimer--;
-        if (mSolved == 0) {
+    if (m_result_timer != 0) {
+        m_result_timer--;
+        if (m_solved == 0) {
             int hit;
             u8 index;
             hit = 0;
-            index = gActivePlayerSlot;
-            if (gTouchInfo[index].held != 0) {
-                if (gTouchInfo[index].edge != 0)
+            index = g_active_player_slot;
+            if (g_touch_info[index].held != 0) {
+                if (g_touch_info[index].edge != 0)
                     hit = 1;
             }
             if (hit)
-                mResultTimer = 0;
+                m_result_timer = 0;
         }
-        if ((s16)mResultTimer > 0)
+        if ((s16)m_result_timer > 0)
             return;
-        mResultTimer = 0;
-        if (mSolved != 0) {
+        m_result_timer = 0;
+        if (m_solved != 0) {
             dScMgBase_c *g;
             Scroll_Start();
-            Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
-            ClearSlideFlag();
-            mCreditsOn = 0;
-            mPromptEnabled = 0;
-            g = gMgScene;
+            mg_set_shared_state(MG_STATE_ROUND_CLEAR);
+            clear_slide_flag();
+            m_credits_on = 0;
+            m_prompt_enabled = 0;
+            g = g_mg_scene;
             if (g != 0) {
-                if (g->mHudScore < MG_COUNTER_MAX)
-                    g->mHudScore++;
-                if (g->mHudScore > g->mBestHudScore)
-                    g->mBestHudScore = g->mHudScore;
+                if (g->m_hud_score < MG_COUNTER_MAX)
+                    g->m_hud_score++;
+                if (g->m_hud_score > g->m_best_hud_score)
+                    g->m_best_hud_score = g->m_hud_score;
             }
-            Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
+            mg_submit_score(g_mg_scene != 0 ? g_mg_scene->m_hud_score : 0);
             return;
         }
-        mResultTimer = PANEL_RESULT_PAUSE_FRAMES;
-        mState = SCENE_GAME_OVER;
-        Panel_StartAll();
+        m_result_timer = PANEL_RESULT_PAUSE_FRAMES;
+        m_state = SCENE_GAME_OVER;
+        panel_start_all();
         return;
     }
-    Scroll_Update();
-    mScrollFrames++;
+    scroll_update();
+    m_scroll_frames++;
 }
 
-void dScMgPanel_c::Scene_StateShowAnswer() {
-    extern PanelStateFnI sPanelPanelStateTable[];
+void dScMgPanel_c::scene_state_show_answer() {
+    extern panel_state_fn_i s_panel_panel_state_table[];
     int i;
-    IntroCard_Update();
-    Answer_Update();
-    for (i = 0; i < mCount; i++) {
-        (this->*sPanelPanelStateTable[mKind[i]])(i);
+    intro_card_update();
+    answer_update();
+    for (i = 0; i < m_count; i++) {
+        (this->*s_panel_panel_state_table[m_kind[i]])(i);
     }
 }
 
-void dScMgPanel_c::Scene_StateRewind() {
-    extern PanelStateFnI sPanelPanelStateTable[];
+void dScMgPanel_c::scene_state_rewind() {
+    extern panel_state_fn_i s_panel_panel_state_table[];
     int i;
-    IntroCard_Update();
-    mBusy = 1;
-    UpdateMoves();
-    for (i = 0; i < mCount; i++) {
-        (this->*sPanelPanelStateTable[mKind[i]])(i);
+    intro_card_update();
+    m_busy = 1;
+    update_moves();
+    for (i = 0; i < m_count; i++) {
+        (this->*s_panel_panel_state_table[m_kind[i]])(i);
     }
 }
 
-void dScMgPanel_c::Scene_StateShowMisses() {
-    extern PanelStateFnI sPanelPanelStateTable[];
+void dScMgPanel_c::scene_state_show_misses() {
+    extern panel_state_fn_i s_panel_panel_state_table[];
     u8 index;
     int found;
     int i;
-    IntroCard_Update();
+    intro_card_update();
     found = 0;
-    mBusy = 1;
-    for (i = 0; i < mCount; i++) {
-        index = mKind[i];
-        (this->*sPanelPanelStateTable[index])(i);
+    m_busy = 1;
+    for (i = 0; i < m_count; i++) {
+        index = m_kind[i];
+        (this->*s_panel_panel_state_table[index])(i);
         if (index != 0)
             found++;
     }
     if (found == 0) {
-        mState = SCENE_REWIND;
-        mClear = 1;
-        mDelay = PANEL_DELAY_64;
+        m_state = SCENE_REWIND;
+        m_clear = 1;
+        m_delay = PANEL_DELAY_64;
     }
 }
 
-void dScMgPanel_c::Scene_StatePlay() {
-    extern PanelStateFnI sPanelPanelStateTable[];
+void dScMgPanel_c::scene_state_play() {
+    extern panel_state_fn_i s_panel_panel_state_table[];
     int i;
-    UpdateTouch();
-    IntroCard_Update();
-    mBusy = 0;
-    for (i = 0; i < mCount; i++) {
-        (this->*sPanelPanelStateTable[mKind[i]])(i);
+    update_touch();
+    intro_card_update();
+    m_busy = 0;
+    for (i = 0; i < m_count; i++) {
+        (this->*s_panel_panel_state_table[m_kind[i]])(i);
     }
-    CheckSolved();
-    CountFlipping();
-    StartSolveCheck();
+    check_solved();
+    count_flipping();
+    start_solve_check();
 }
 
-void dScMgPanel_c::Scene_StateIntro() {
-    if (mIntro == 0) {
-        IntroCard_Update();
-        mGoalTimer = 0;
-        mGoalFrame = PANEL_GOAL_LAST_FRAME;
+void dScMgPanel_c::scene_state_intro() {
+    if (m_intro == 0) {
+        intro_card_update();
+        m_goal_timer = 0;
+        m_goal_frame = PANEL_GOAL_LAST_FRAME;
         return;
     }
-    mGoalTimer += 1;
-    if (mGoalTimer >= PANEL_GOAL_FRAME_TICKS) {
-        mGoalTimer = 0;
-        mGoalFrame -= 1;
+    m_goal_timer += 1;
+    if (m_goal_timer >= PANEL_GOAL_FRAME_TICKS) {
+        m_goal_timer = 0;
+        m_goal_frame -= 1;
     }
-    if (mGoalFrame == 0)
-        mState = SCENE_PLAY;
+    if (m_goal_frame == 0)
+        m_state = SCENE_PLAY;
 }
 
-void dScMgPanel_c::Scene_StateInit() {
-    IntroCard_Start();
-    mState = SCENE_INTRO;
-    mIntro = 0;
+void dScMgPanel_c::scene_state_init() {
+    intro_card_start();
+    m_state = SCENE_INTRO;
+    m_intro = 0;
 }
 
 extern "C" {
-extern void Deallocate(void *);
-extern int GetOwnerLanguage(void);
-extern void *LoadFile(int handle);
-extern void DecompressLZ16(void *src, void *dst);
-extern void FreeGfxSlotsById(int arg);
-extern void SetSubBg0Offset(int, int);
+extern void deallocate(void *);
+extern int get_owner_language(void);
+extern void *load_file(int handle);
+extern void decompress_lz16(void *src, void *dst);
+extern void free_gfx_slots_by_id(int arg);
+extern void set_sub_bg0_offset(int, int);
 
 extern void GX_LoadBG3Scr(void *, u32, u32);
-extern void Mg_SubmitScore(int);
-extern void Mg_SetTopScreenYOffset(int);
-extern void Mg_ShowBanner(int, int, int, int, int, s16);
-extern void Mg_DrawScoreTally(void *a, int b, int c, int d);
+extern void mg_submit_score(int);
+extern void mg_set_top_screen_y_offset(int);
+extern void mg_show_banner(int, int, int, int, int, s16);
+extern void mg_draw_score_tally(void *a, int b, int c, int d);
 }
 
-void dScMgPanel_c::StartRound(int flag) {
-    extern u8 gSubScreenLayers;
+void dScMgPanel_c::start_round(int flag) {
+    extern u8 g_sub_screen_layers;
 
     if (flag == MG_STATE_ROUND_CLEAR) {
-        mLevel++;
-        if (mLevel > PANEL_MAX_LEVEL)
-            mLevel = PANEL_MAX_LEVEL;
+        m_level++;
+        if (m_level > PANEL_MAX_LEVEL)
+            m_level = PANEL_MAX_LEVEL;
     } else {
-        mUnusedFlag = 0;
-        mLevel = 0;
-        if (mLevel > PANEL_MAX_LEVEL)
-            mLevel = PANEL_MAX_LEVEL;
+        m_unused_flag = 0;
+        m_level = 0;
+        if (m_level > PANEL_MAX_LEVEL)
+            m_level = PANEL_MAX_LEVEL;
 
-        if (gMgScene != 0)
-            gMgScene->mHudScore = 0;
+        if (g_mg_scene != 0)
+            g_mg_scene->m_hud_score = 0;
 
-        Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
+        mg_submit_score(g_mg_scene != 0 ? g_mg_scene->m_hud_score : 0);
     }
 
-    FreeGfxSlotsById(MG_BANNER_NONE);
-    ResetRound();
-    ScramblePanels();
-    DealPuzzle();
-    Shake_Start();
+    free_gfx_slots_by_id(MG_BANNER_NONE);
+    reset_round();
+    scramble_panels();
+    deal_puzzle();
+    shake_start();
 
-    mCredits = PANEL_START_CREDITS;
-    mState = SCENE_INIT;
-    Mg_ShowBanner(MG_BANNER_LEVEL, PANEL_BANNER_X, PANEL_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-    SetSubBg0Offset(0, 0);
+    m_credits = PANEL_START_CREDITS;
+    m_state = SCENE_INIT;
+    mg_show_banner(MG_BANNER_LEVEL, PANEL_BANNER_X, PANEL_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
+    set_sub_bg0_offset(0, 0);
 
-    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
+    g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
 }
 
 s32 dScMgPanel_c::Render() {
-    DrawScoreTally(PANEL_TALLY_X, PANEL_TALLY_Y, 1);
-    DrawCursor();
-    DrawHud();
-    Particle_DrawAll();
-    Banner_Draw();
-    DrawPanels();
+    draw_score_tally(PANEL_TALLY_X, PANEL_TALLY_Y, 1);
+    draw_cursor();
+    draw_hud();
+    particle_draw_all();
+    banner_draw();
+    draw_panels();
     return 1;
 }
 
 s32 dScMgPanel_c::Behavior() {
-    extern PanelStateFn sPanelSceneStateTable[];
-    (this->*sPanelSceneStateTable[mState])();
-    Shake_Update();
-    Particle_UpdateAll();
+    extern panel_state_fn s_panel_scene_state_table[];
+    (this->*s_panel_scene_state_table[m_state])();
+    shake_update();
+    particle_update_all();
     return 1;
 }
 
-s32 dScMgPanel_c::InitResources() {
-    extern u8 gMainScreenLayers;
-    extern u8 gSubScreenLayers;
+s32 dScMgPanel_c::init_resources() {
+    extern u8 g_main_screen_layers;
+    extern u8 g_sub_screen_layers;
     char *b;
-    volatile u16 mainFill;
-    volatile u16 subFill;
+    volatile u16 main_fill;
+    volatile u16 sub_fill;
     void *file;
-    void *msgFile;
+    void *msg_file;
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG3;
+    g_main_screen_layers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(1);
     G2_BG3Mosaic(false);
     G2_SetBG3Offset(0, 0);
@@ -1588,19 +1588,19 @@ s32 dScMgPanel_c::InitResources() {
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
 
-    file = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
-    DecompressLZ16(file, (void *)((int)G2_GetBG3CharPtr() + PANEL_BG3_CHAR_OFFSET));
-    Deallocate(file);
+    file = load_file(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
+    decompress_lz16(file, (void *)((int)G2_GetBG3CharPtr() + PANEL_BG3_CHAR_OFFSET));
+    deallocate(file);
 
-    file = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
+    file = load_file(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
     GX_LoadBGPltt(file, PANEL_BG_PLTT_OFFSET, PANEL_BG_PLTT_BYTES);
-    Deallocate(file);
+    deallocate(file);
 
-    file = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_UP_NSC_BIN);
+    file = load_file(ASSET_D_2D_MG_BG_PAZZLE_PANEL_UP_NSC_BIN);
     GX_LoadBG3Scr(file, 0, PANEL_SCREEN_BYTES);
-    Deallocate(file);
+    deallocate(file);
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG2;
+    g_main_screen_layers |= DISPLAY_LAYER_BG2;
     G2_BG2Mosaic(false);
     G2_SetBG2Offset(0, 0);
     G2_SetBG2Priority(1);
@@ -1608,29 +1608,29 @@ s32 dScMgPanel_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
 
     b = (char *)G2_GetBG2ScrPtr();
-    mainFill = PANEL_BG_FILL;
-    MI_CpuFill16(b, mainFill, PANEL_FILL_BYTES);
+    main_fill = PANEL_BG_FILL;
+    MI_CpuFill16(b, main_fill, PANEL_FILL_BYTES);
 
-    file = LoadFile(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
+    file = load_file(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
     GX_LoadBG2Scr(file, PANEL_SCREEN_BYTES, PANEL_SCREEN_BYTES);
-    Deallocate(file);
+    deallocate(file);
 
-    msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_NCG_BIN);
-    if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-        msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-        msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-        msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-        msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_F_NCG_BIN);
+    msg_file = load_file(ASSET_D_2D_MG_PAZZLE_PANEL_NCG_BIN);
+    if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
+        msg_file = load_file(ASSET_D_2D_MG_PAZZLE_PANEL_S_NCG_BIN);
+    } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
+        msg_file = load_file(ASSET_D_2D_MG_PAZZLE_PANEL_I_NCG_BIN);
+    } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
+        msg_file = load_file(ASSET_D_2D_MG_PAZZLE_PANEL_G_NCG_BIN);
+    } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+        msg_file = load_file(ASSET_D_2D_MG_PAZZLE_PANEL_F_NCG_BIN);
     }
 
-    file = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_NCL_BIN);
-    DecompressLZ16(msgFile, G2_GetOBJCharPtr());
+    file = load_file(ASSET_D_2D_MG_PAZZLE_PANEL_NCL_BIN);
+    decompress_lz16(msg_file, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(file, 0, PANEL_OBJ_PLTT_BYTES);
 
-    gSubScreenLayers |= DISPLAY_LAYER_BG3;
+    g_sub_screen_layers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(1);
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
@@ -1639,19 +1639,19 @@ s32 dScMgPanel_c::InitResources() {
                           GX_BG_CHARBASE_0x10000);
 
     {
-        void *subFile = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
-        DecompressLZ16(subFile, ((char *)G2S_GetBG3CharPtr() + PANEL_BG3_CHAR_OFFSET));
-        Deallocate(subFile);
+        void *sub_file = load_file(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
+        decompress_lz16(sub_file, ((char *)G2S_GetBG3CharPtr() + PANEL_BG3_CHAR_OFFSET));
+        deallocate(sub_file);
 
-        subFile = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
-        GXS_LoadBGPltt(subFile, PANEL_BG_PLTT_OFFSET, PANEL_BG_PLTT_BYTES);
-        Deallocate(subFile);
+        sub_file = load_file(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
+        GXS_LoadBGPltt(sub_file, PANEL_BG_PLTT_OFFSET, PANEL_BG_PLTT_BYTES);
+        deallocate(sub_file);
 
-        subFile = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN);
-        GXS_LoadBG3Scr(subFile, 0, PANEL_SCREEN_BYTES);
-        Deallocate(subFile);
+        sub_file = load_file(ASSET_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN);
+        GXS_LoadBG3Scr(sub_file, 0, PANEL_SCREEN_BYTES);
+        deallocate(sub_file);
 
-        gSubScreenLayers |= DISPLAY_LAYER_BG2;
+        g_sub_screen_layers |= DISPLAY_LAYER_BG2;
         G2S_BG2Mosaic(false);
         G2S_SetBG2Offset(0, 0);
         G2S_SetBG2Priority(1);
@@ -1659,96 +1659,96 @@ s32 dScMgPanel_c::InitResources() {
                               GX_BG_CHARBASE_0x10000);
 
         b = (char *)G2S_GetBG2ScrPtr();
-        subFill = PANEL_BG_FILL;
-        MI_CpuFill16(b, subFill, PANEL_FILL_BYTES);
+        sub_fill = PANEL_BG_FILL;
+        MI_CpuFill16(b, sub_fill, PANEL_FILL_BYTES);
 
-        subFile = LoadFile(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
-        GXS_LoadBG2Scr(subFile, 0, PANEL_SCREEN_BYTES);
-        Deallocate(subFile);
+        sub_file = load_file(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
+        GXS_LoadBG2Scr(sub_file, 0, PANEL_SCREEN_BYTES);
+        deallocate(sub_file);
 
         G2S_SetBG0Priority(0);
         G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                           GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
 
-        subFile = LoadFile(ASSET_D_2D_YOSIFINX_BIKKURI_NSC_BIN);
-        GXS_LoadBG0Scr(subFile, 0, PANEL_SCREEN_BYTES);
-        Deallocate(subFile);
+        sub_file = load_file(ASSET_D_2D_YOSIFINX_BIKKURI_NSC_BIN);
+        GXS_LoadBG0Scr(sub_file, 0, PANEL_SCREEN_BYTES);
+        deallocate(sub_file);
     }
 
-    DecompressLZ16(msgFile, G2S_GetOBJCharPtr());
+    decompress_lz16(msg_file, G2S_GetOBJCharPtr());
     GXS_LoadOBJPltt(file, 0, PANEL_OBJ_PLTT_BYTES);
-    Deallocate(msgFile);
-    Deallocate(file);
+    deallocate(msg_file);
+    deallocate(file);
 
-    FreeGfxSlotsById(MG_BANNER_NONE);
-    ResetRound();
-    ClearGrid();
+    free_gfx_slots_by_id(MG_BANNER_NONE);
+    reset_round();
+    clear_grid();
 
-    mDealt = 0;
-    mUnusedFlag = 0;
-    mFaceSet = PANEL_NONE;
+    m_dealt = 0;
+    m_unused_flag = 0;
+    m_face_set = PANEL_NONE;
 
-    ScramblePanels();
-    DealPuzzle();
-    IntroCard_Start();
-    Shake_Start();
+    scramble_panels();
+    deal_puzzle();
+    intro_card_start();
+    shake_start();
 
-    mState = SCENE_INTRO;
-    mIntro = 0;
-    mCredits = PANEL_START_CREDITS;
+    m_state = SCENE_INTRO;
+    m_intro = 0;
+    m_credits = PANEL_START_CREDITS;
 
-    Mg_SetTopScreenYOffset(PANEL_TOP_SCREEN_Y_OFFSET);
-    Mg_ShowBanner(MG_BANNER_LEVEL, PANEL_BANNER_X, PANEL_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-    mHudScore = 0;
+    mg_set_top_screen_y_offset(PANEL_TOP_SCREEN_Y_OFFSET);
+    mg_show_banner(MG_BANNER_LEVEL, PANEL_BANNER_X, PANEL_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
+    m_hud_score = 0;
     return 1;
 }
 
-dScMgPanel_c *dScMgPanel_c_classInit() {
+dScMgPanel_c *d_sc_mg_panel_c_class_init() {
     return new dScMgPanel_c;
 }
 
-extern "C" OamAttr *sPanelFace0Sprites[3];
-extern "C" OamAttr *sPanelFace1Sprites[3];
+extern "C" OamAttr *s_panel_face0_sprites[3];
+extern "C" OamAttr *s_panel_face1_sprites[3];
 
-OamAttr *sPanelSprites[6] = {
-    sPanelFace0Sprites[0], sPanelFace0Sprites[1], sPanelFace0Sprites[2],
-    sPanelFace1Sprites[0], sPanelFace1Sprites[1], sPanelFace1Sprites[2],
+OamAttr *s_panel_sprites[6] = {
+    s_panel_face0_sprites[0], s_panel_face0_sprites[1], s_panel_face0_sprites[2],
+    s_panel_face1_sprites[0], s_panel_face1_sprites[1], s_panel_face1_sprites[2],
 };
-PanelStateFn sPanelSceneStateTable[8] = {
-    &dScMgPanel_c::Scene_StateInit,   &dScMgPanel_c::Scene_StateIntro,
-    &dScMgPanel_c::Scene_StatePlay,   &dScMgPanel_c::Scene_StateShowMisses,
-    &dScMgPanel_c::Scene_StateRewind, &dScMgPanel_c::Scene_StateShowAnswer,
-    &dScMgPanel_c::Scene_StateResult, &dScMgPanel_c::Scene_StateGameOver,
+panel_state_fn s_panel_scene_state_table[8] = {
+    &dScMgPanel_c::scene_state_init,   &dScMgPanel_c::scene_state_intro,
+    &dScMgPanel_c::scene_state_play,   &dScMgPanel_c::scene_state_show_misses,
+    &dScMgPanel_c::scene_state_rewind, &dScMgPanel_c::scene_state_show_answer,
+    &dScMgPanel_c::scene_state_result, &dScMgPanel_c::scene_state_game_over,
 };
-PanelStateFnI sPanelPanelStateTable[4] = {
-    &dScMgPanel_c::Panel_StateIdle,
-    &dScMgPanel_c::Panel_StateFlip,
-    &dScMgPanel_c::Panel_StateBlink,
-    &dScMgPanel_c::Panel_StateFall,
+panel_state_fn_i s_panel_panel_state_table[4] = {
+    &dScMgPanel_c::panel_state_idle,
+    &dScMgPanel_c::panel_state_flip,
+    &dScMgPanel_c::panel_state_blink,
+    &dScMgPanel_c::panel_state_fall,
 };
-PanelStateFn sPanelAnswerStateTable[4] = {
-    &dScMgPanel_c::Answer_StateWaitButton,
-    &dScMgPanel_c::Answer_StateResetBoard,
-    &dScMgPanel_c::Answer_StateFindSolution,
-    &dScMgPanel_c::Answer_StateFlipSolution,
+panel_state_fn s_panel_answer_state_table[4] = {
+    &dScMgPanel_c::answer_state_wait_button,
+    &dScMgPanel_c::answer_state_reset_board,
+    &dScMgPanel_c::answer_state_find_solution,
+    &dScMgPanel_c::answer_state_flip_solution,
 };
-PanelStateFn sPanelIntroCardStateTable[5] = {
-    &dScMgPanel_c::IntroCard_StateStart, &dScMgPanel_c::IntroCard_StateSlideIn,
-    &dScMgPanel_c::IntroCard_StateHold,  &dScMgPanel_c::IntroCard_StateSlideOut,
-    &dScMgPanel_c::IntroCard_StateDone,
+panel_state_fn s_panel_intro_card_state_table[5] = {
+    &dScMgPanel_c::intro_card_state_start, &dScMgPanel_c::intro_card_state_slide_in,
+    &dScMgPanel_c::intro_card_state_hold,  &dScMgPanel_c::intro_card_state_slide_out,
+    &dScMgPanel_c::intro_card_state_done,
 };
-PanelStateFn sPanelBannerStateTable[3] = {
-    &dScMgPanel_c::Banner_StatePopUp,
-    &dScMgPanel_c::Banner_StateSettle,
-    &dScMgPanel_c::Banner_StateIdle,
+panel_state_fn s_panel_banner_state_table[3] = {
+    &dScMgPanel_c::banner_state_pop_up,
+    &dScMgPanel_c::banner_state_settle,
+    &dScMgPanel_c::banner_state_idle,
 };
-PanelStateFnI sPanelShakeStateTable[3] = {
-    &dScMgPanel_c::Shake_StateIdle,
-    &dScMgPanel_c::Shake_StateShake,
-    &dScMgPanel_c::Shake_StateLoseTry,
+panel_state_fn_i s_panel_shake_state_table[3] = {
+    &dScMgPanel_c::shake_state_idle,
+    &dScMgPanel_c::shake_state_shake,
+    &dScMgPanel_c::shake_state_lose_try,
 };
 
-u16 sPanelPuzzleYMode2[36] = {
+u16 s_panel_puzzle_y_mode2[36] = {
     0x0010, 0x0010, 0x0010, 0x0010, 0x0010, 0x0010,
     0x0030, 0x0030, 0x0030, 0x0030, 0x0030, 0x0030,
     0x0050, 0x0050, 0x0050, 0x0050, 0x0050, 0x0050,
@@ -1757,10 +1757,10 @@ u16 sPanelPuzzleYMode2[36] = {
     0x00b0, 0x00b0, 0x00b0, 0x00b0, 0x00b0, 0x00b0,
 };
 
-BaseSpawnInfo<dScMgPanel_c> g_profile_MG_PANEL = {
-    dScMgPanel_c_classInit,
+BaseSpawnInfo<dScMgPanel_c> g_profile_mg_panel = {
+    d_sc_mg_panel_c_class_init,
     0x17c,
     0x17c,
 };
-unsigned int sPanelParticleSprite7[2] = {0x01fc00fc, 0xffff2099};
-int sPanelPuzzle7[7];
+unsigned int s_panel_particle_sprite7[2] = {0x01fc00fc, 0xffff2099};
+int s_panel_puzzle7[7];

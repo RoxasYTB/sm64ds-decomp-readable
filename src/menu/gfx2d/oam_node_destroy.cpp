@@ -2,9 +2,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007OamNode::Destroy() {
-    if (animCount) {
-        MenuMem_Free(anims);
+void Ov007OamNode::destroy() {
+    if (anim_count) {
+        menu_mem_free(anims);
     }
-    MenuMem_Free(this);
+    menu_mem_free(this);
 }

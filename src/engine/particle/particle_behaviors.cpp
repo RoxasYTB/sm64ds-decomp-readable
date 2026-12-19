@@ -14,18 +14,18 @@ void MTX_RotY33_(Matrix3x3 *matrix, int sin, int cos);
 void MTX_RotZ33_(Matrix3x3 *matrix, int sin, int cos);
 }
 
-static inline u32 SPLRandom_Next(void) {
+static inline u32 spl_random_next(void) {
     gSPLRandomState = gSPLRandomState * SPL_RANDOM_MULTIPLIER + SPL_RANDOM_INCREMENT;
     return gSPLRandomState;
 }
 
-static inline u32 SPLRandom_U32(u32 bits) {
-    return SPLRandom_Next() >> (sizeof(u32) * 8 - bits);
+static inline u32 spl_random_u32(u32 bits) {
+    return spl_random_next() >> (sizeof(u32) * 8 - bits);
 }
 
-#define SPLRandom_RangeFX32(num) (((num) * (s32)SPLRandom_U32(9) - ((num) << 8)) >> 8)
+#define spl_random_range_fx32(num) (((num) * (s32)spl_random_u32(9) - ((num) << 8)) >> 8)
 
-void SPLBehavior_ApplyGravity(const void *obj, Particle::Element *, Vector3 *acc) {
+void spl_behavior_apply_gravity(const void *obj, Particle::Element *, Vector3 *acc) {
     const SPLGravityBehavior *gravity = (const SPLGravityBehavior *)obj;
 
     acc->x += gravity->magnitude.x;
@@ -33,18 +33,18 @@ void SPLBehavior_ApplyGravity(const void *obj, Particle::Element *, Vector3 *acc
     acc->z += gravity->magnitude.z;
 }
 
-void SPLBehavior_ApplyRandom(const void *obj, Particle::Element *ptcl, Vector3 *acc) {
+void spl_behavior_apply_random(const void *obj, Particle::Element *ptcl, Vector3 *acc) {
     const SPLRandomBehavior *rng = (const SPLRandomBehavior *)obj;
 
-    if (ptcl->age % rng->applyInterval != 0)
+    if (ptcl->age % rng->apply_interval != 0)
         return;
 
-    acc->x += SPLRandom_RangeFX32(rng->magnitude.x);
-    acc->y += SPLRandom_RangeFX32(rng->magnitude.y);
-    acc->z += SPLRandom_RangeFX32(rng->magnitude.z);
+    acc->x += spl_random_range_fx32(rng->magnitude.x);
+    acc->y += spl_random_range_fx32(rng->magnitude.y);
+    acc->z += spl_random_range_fx32(rng->magnitude.z);
 }
 
-void SPLBehavior_ApplyMagnet(const void *obj, Particle::Element *ptcl, Vector3 *acc) {
+void spl_behavior_apply_magnet(const void *obj, Particle::Element *ptcl, Vector3 *acc) {
     const SPLMagnetBehavior *magnet = (const SPLMagnetBehavior *)obj;
 
     acc->x += magnet->force * ((magnet->target.x - ptcl->offset.x) - ptcl->velocity.x) >> 12;
@@ -52,7 +52,7 @@ void SPLBehavior_ApplyMagnet(const void *obj, Particle::Element *ptcl, Vector3 *
     acc->z += magnet->force * ((magnet->target.z - ptcl->offset.z) - ptcl->velocity.z) >> 12;
 }
 
-void SPLBehavior_ApplySpin(const void *obj, Particle::Element *ptcl, Vector3 *) {
+void spl_behavior_apply_spin(const void *obj, Particle::Element *ptcl, Vector3 *) {
     const SPLSpinBehavior *spin = (const SPLSpinBehavior *)obj;
     Matrix3x3 matrix;
     int idx;
@@ -75,10 +75,10 @@ void SPLBehavior_ApplySpin(const void *obj, Particle::Element *ptcl, Vector3 *) 
     MTX_MultVec33(&ptcl->offset, &matrix, &ptcl->offset);
 }
 
-void SPLBehavior_ApplyCollisionPlane(const void *obj, Particle::Element *ptcl, Vector3 *) {
+void spl_behavior_apply_collision_plane(const void *obj, Particle::Element *ptcl, Vector3 *) {
     const SPLCollisionPlaneBehavior *plane = (const SPLCollisionPlaneBehavior *)obj;
 
-    switch (plane->collisionType) {
+    switch (plane->collision_type) {
     case SPL_COLLISION_BEHAVIOR_TYPE_KILL: {
         int ey, y;
         y = plane->y;
@@ -115,7 +115,7 @@ void SPLBehavior_ApplyCollisionPlane(const void *obj, Particle::Element *ptcl, V
     }
 }
 
-void SPLBehavior_ApplyConvergence(const void *obj, Particle::Element *ptcl, Vector3 *) {
+void spl_behavior_apply_convergence(const void *obj, Particle::Element *ptcl, Vector3 *) {
     const SPLConvergenceBehavior *conv = (const SPLConvergenceBehavior *)obj;
 
     ptcl->offset.x += FX_MUL(conv->force, (conv->target.x - ptcl->offset.x));

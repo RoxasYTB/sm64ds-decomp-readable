@@ -8,11 +8,11 @@
 
 struct daObjFl_Fall_Block_c : daObjFallBlock_c {
     virtual ~daObjFl_Fall_Block_c() {}
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
 };
 
-typedef char daObjFl_Fall_Block_c_size_must_be_0x34c[sizeof(daObjFl_Fall_Block_c) == 0x34c ? 1 : -1];
+typedef char DaObjFlFallBlockCSizeMustBe0x34c[sizeof(daObjFl_Fall_Block_c) == 0x34c ? 1 : -1];
 
 #endif
 

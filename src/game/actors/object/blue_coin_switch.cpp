@@ -1,4 +1,4 @@
-enum d_a_obj_bc_switch_AssetId {
+enum DAObjBcSwitchAssetId {
     ASSET_B_COIN_SWITCH_BMD = 0x043c,
     ASSET_B_COIN_SWITCH_KCL = 0x043d
 };
@@ -26,27 +26,27 @@ enum d_a_obj_bc_switch_AssetId {
 
 #define OBJ_BC_SWITCH_CLSN_SCALE 0x199
 
-enum d_a_obj_bc_switch_ActorId {
+enum DAObjBcSwitchActorId {
     ACTOR_PLAYER = 191,
     ACTOR_BLUE_COIN = 290,
 };
 
-extern ClsnFile daObjBC_Switch_c_ClsnFile;
-extern ModelFile daObjBC_Switch_c_ModelFile;
-extern CLPS_Block gBcSwitchClps;
+extern ClsnFile da_obj_bc_switch_c_clsn_file;
+extern ModelFile da_obj_bc_switch_c_model_file;
+extern CLPSBlock g_bc_switch_clps;
 
-extern u8 IsAreaShowing(s32 idx);
+extern u8 is_area_showing(s32 idx);
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daObjBC_Switch_c *daObjBC_Switch_c_classInit(void) {
+daObjBC_Switch_c *da_obj_bc_switch_c_class_init(void) {
     return new daObjBC_Switch_c();
 }
 
-extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_BC_SWITCH = {
-    daObjBC_Switch_c_classInit,
+extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_bc_switch = {
+    da_obj_bc_switch_c_class_init,
     0x000a,
     0x014b,
     0x00000002,
@@ -57,42 +57,42 @@ extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_BC_SWITCH = {
 };
 
 void daObjBC_Switch_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
-    ((daObjBC_Switch_c *)self)->OnStoodOn(other);
+    ((daObjBC_Switch_c *)self)->on_stood_on(other);
 }
 
-void daObjBC_Switch_c::OnStoodOn(dActor_c *other) {
-    if (!IsPlayerActor(other))
+void daObjBC_Switch_c::on_stood_on(dActor_c *other) {
+    if (!is_player_actor(other))
         return;
-    if (((daPly_c *)other)->IsGroundPounding() != 0)
-        mPressed = 1;
+    if (((daPly_c *)other)->is_ground_pounding() != 0)
+        m_pressed = 1;
 }
 
-int daObjBC_Switch_c::InitResources() {
+int daObjBC_Switch_c::init_resources() {
     void *bmd;
     void *kcl;
 
-    bmd = dExtSimpleModel_c::LoadFile(daObjBC_Switch_c_ModelFile);
-    mModel.SetFile((BMD_File *)bmd, 1, -1);
+    bmd = dExtSimpleModel_c::load_file(da_obj_bc_switch_c_model_file);
+    m_model.set_file((BMDFile *)bmd, 1, -1);
 
-    mEventBit = param1 & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    m_event_bit = param1 & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    kcl = dBgW_Kc::LoadFile(daObjBC_Switch_c_ClsnFile);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, OBJ_BC_SWITCH_CLSN_SCALE, mAngle.y, gBcSwitchClps);
+    kcl = dBgW_Kc::load_file(da_obj_bc_switch_c_clsn_file);
+    m_mesh_collider.set_file((KCLFile *)kcl, m_clsn_mat, OBJ_BC_SWITCH_CLSN_SCALE, m_angle.y, g_bc_switch_clps);
 
-    mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
 
-    mPressed = 0;
+    m_pressed = 0;
 
-    mStopPosY = mPos.y - FX32_CONST(100);
-    mCoinTimerSeed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT) & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
-    mHomeAreaId = mAreaId;
+    m_stop_pos_y = m_pos.y - FX32_CONST(100);
+    m_coin_timer_seed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT) & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
+    m_home_area_id = m_area_id;
 
-    if (mCoinTimerSeed == OBJ_BC_SWITCH_SEED_UNSET || mCoinTimerSeed == 0) {
-        mCoinTimerSeed = OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES;
+    if (m_coin_timer_seed == OBJ_BC_SWITCH_SEED_UNSET || m_coin_timer_seed == 0) {
+        m_coin_timer_seed = OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES;
     } else {
-        mCoinTimerSeed *= OBJ_BC_SWITCH_SEED_UNIT_FRAMES;
+        m_coin_timer_seed *= OBJ_BC_SWITCH_SEED_UNIT_FRAMES;
     }
     return 1;
 }
@@ -100,62 +100,62 @@ int daObjBC_Switch_c::InitResources() {
 s32 daObjBC_Switch_c::Behavior() {
     u16 t;
 
-    if (mPressed == 1) {
-        mAreaId = -1;
-        if (IsAreaShowing(mHomeAreaId) == 0)
-            Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(63));
+    if (m_pressed == 1) {
+        m_area_id = -1;
+        if (is_area_showing(m_home_area_id) == 0)
+            Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(63));
     }
-    if (mPressed == 1) {
-        if (mPos.y > mStopPosY) {
-            mPos.y = mPos.y - FX32_CONST(20);
-            if (mPos.y <= mStopPosY) {
-                mPos.y = mStopPosY;
-                Event::SetBit(mEventBit);
-                mCoinTimer = mCoinTimerSeed;
-                mMeshCollider.Disable();
-                PoofDust();
+    if (m_pressed == 1) {
+        if (m_pos.y > m_stop_pos_y) {
+            m_pos.y = m_pos.y - FX32_CONST(20);
+            if (m_pos.y <= m_stop_pos_y) {
+                m_pos.y = m_stop_pos_y;
+                Event::set_bit(m_event_bit);
+                m_coin_timer = m_coin_timer_seed;
+                m_mesh_collider.disable();
+                poof_dust();
             }
         }
-        if (mCoinTimer != 0) {
-            if (DecIfAbove0_Short(&mCoinTimer) == 0) {
-                mCoinTimer = 1;
-                if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, OBJ_BC_SWITCH_MUSIC_FADE_RESTORE) != 0)
-                    KillAndTrackInDeathTable();
+        if (m_coin_timer != 0) {
+            if (dec_if_above0_short(&m_coin_timer) == 0) {
+                m_coin_timer = 1;
+                if (Sound::change_music_volume(SOUND_VOLUME_MAX, OBJ_BC_SWITCH_MUSIC_FADE_RESTORE) != 0)
+                    kill_and_track_in_death_table();
             } else {
-                t = mCoinTimer;
+                t = m_coin_timer;
                 if (t == OBJ_BC_SWITCH_FAST_TICK_FRAMES)
-                    mTickSound = 0;
+                    m_tick_sound = 0;
                 else if (t < OBJ_BC_SWITCH_FAST_TICK_FRAMES)
-                    mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_FAST, 0);
+                    m_tick_sound = play_bank2_if_not_active(m_tick_sound, NCS_SE_SYS_TIMER_FAST, 0);
                 else
-                    mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_SLOW, 0);
-                Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, OBJ_BC_SWITCH_MUSIC_FADE_DUCK);
-                if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
-                    mCoinTimer = 1;
+                    m_tick_sound = play_bank2_if_not_active(m_tick_sound, NCS_SE_SYS_TIMER_SLOW, 0);
+                Sound::change_music_volume(SOUND_VOLUME_HALF, OBJ_BC_SWITCH_MUSIC_FADE_DUCK);
+                if (dActor_c::find_with_actor_id(ACTOR_BLUE_COIN, 0) == 0)
+                    m_coin_timer = 1;
             }
         }
     }
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(FX32_CONST(500), 0) != 0)
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(FX32_CONST(500), 0) != 0)
+        update_clsn_pos_and_rot();
     return 1;
 }
 
 int daObjBC_Switch_c::Render() {
-    if (mPos.y > mStopPosY)
-        mModel.Render(0);
+    if (m_pos.y > m_stop_pos_y)
+        m_model.Render(0);
     return 1;
 }
 
-int daObjBC_Switch_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    daObjBC_Switch_c_ModelFile.Release();
-    daObjBC_Switch_c_ClsnFile.Release();
+int daObjBC_Switch_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    da_obj_bc_switch_c_model_file.Release();
+    da_obj_bc_switch_c_clsn_file.Release();
     return 1;
 }
 
-ModelFile daObjBC_Switch_c_ModelFile(ASSET_B_COIN_SWITCH_BMD);
-ClsnFile daObjBC_Switch_c_ClsnFile(ASSET_B_COIN_SWITCH_KCL);
+ModelFile da_obj_bc_switch_c_model_file(ASSET_B_COIN_SWITCH_BMD);
+ClsnFile da_obj_bc_switch_c_clsn_file(ASSET_B_COIN_SWITCH_KCL);
 
-int gWaterfallSoundsDisabled[4];
+int g_waterfall_sounds_disabled[4];

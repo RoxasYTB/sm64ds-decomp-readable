@@ -9,94 +9,94 @@
 #include "engine/path/path_cursor.h"
 
 struct daMky_c : dActor_c {
-    typedef int (daMky_c::*StateFunction)();
+    typedef int (daMky_c::*state_function)();
     struct StateFunctions {
-        StateFunction enter;
-        StateFunction update;
+        state_function enter;
+        state_function update;
     };
 
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
 
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    dCcAc_c mdCcAc_c;
+    dCcAc_c md_cc_ac_c;
 
-    dBgCh_Actr mWithMeshClsn;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 mCapMtx;
-    Vector3 mPerchPos;
+    Matrix4x3 m_cap_mtx;
+    Vector3 m_perch_pos;
 
-    Vector3 mSpawnPos;
+    Vector3 m_spawn_pos;
 
-    PathPtr mPathPtr;
-    s32 mPathNode;
-    StateFunctions *mStateDesc;
-    daPly_c *mPlayer;
+    PathPtr m_path_ptr;
+    s32 m_path_node;
+    StateFunctions *m_state_desc;
+    daPly_c *m_player;
 
-    s32 mCapUniqueID;
-    u32 mCapPlayerNo;
-    s32 mState;
-    s32 mPrevState;
-    s32 mCagePushProgress;
+    s32 m_cap_unique_id;
+    u32 m_cap_player_no;
+    s32 m_state;
+    s32 m_prev_state;
+    s32 m_cage_push_progress;
     u8  pad_3c0[6];
-    u8  mActionTimer;
-    u8 mSubState;
-    u8  mHasSpawnedCap;
-    u8 mPlayerWasOwnCharacter;
-    u8  mAnimIdx;
-    u8 mResetTimer;
+    u8  m_action_timer;
+    u8 m_sub_state;
+    u8  m_has_spawned_cap;
+    u8 m_player_was_own_character;
+    u8  m_anim_idx;
+    u8 m_reset_timer;
 
-    s32  EnterState0();
-    s32  EnterState1();
-    s32  EnterState2();
-    s32  EnterState3();
-    s32  EnterState4();
-    s32  EnterState5();
-    s32  EnterState6();
-    s32  EnterState7();
-    s32  EnterState8();
-    s32  EnterState9();
-    s32  EnterState10();
+    s32  enter_state0();
+    s32  enter_state1();
+    s32  enter_state2();
+    s32  enter_state3();
+    s32  enter_state4();
+    s32  enter_state5();
+    s32  enter_state6();
+    s32  enter_state7();
+    s32  enter_state8();
+    s32  enter_state9();
+    s32  enter_state10();
 
-    void ReturnToPerch();
-    void PlayRunFootstepSound();
-    void PlayIdleSounds();
-    int CycleIdleAnimation();
-    int FollowPath();
-    int HandleContact();
-    int UpdateSafePos();
-    int RevertOffLedge();
-    void UpdateFloorAndWalls(dBgCh_Actr *w);
-    void UpdateModelAndCap();
+    void return_to_perch();
+    void play_run_footstep_sound();
+    void play_idle_sounds();
+    int cycle_idle_animation();
+    int follow_path();
+    int handle_contact();
+    int update_safe_pos();
+    int revert_off_ledge();
+    void update_floor_and_walls(dBgCh_Actr *w);
+    void update_model_and_cap();
 
-    int St_Flee_Main();
-    int St_Wait_Main();
-    int St_PushCage_Main();
-    int St_LeaveMouth_Main();
-    int St_StarEaten_Main();
-    int St_ThiefEaten_Main();
-    int St_StarGrabbed_Main();
-    int St_ThiefGrabbed_Main();
-    int St_Jump_Main();
-    int St_KeepAway_Main();
-    int St_Follow_Main();
-    void CallStateUpdate();
-    void CallStateEnter();
-    void ChangeState(int idx);
+    int st_flee_main();
+    int st_wait_main();
+    int st_push_cage_main();
+    int st_leave_mouth_main();
+    int st_star_eaten_main();
+    int st_thief_eaten_main();
+    int st_star_grabbed_main();
+    int st_thief_grabbed_main();
+    int st_jump_main();
+    int st_keep_away_main();
+    int st_follow_main();
+    void call_state_update();
+    void call_state_enter();
+    void change_state(int idx);
 
     virtual ~daMky_c();
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual void OnPendingDestroy();
-    virtual s32  OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
+    virtual void on_pending_destroy();
+    virtual s32  on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
 };
 
 typedef char
-    daMky_c_StateFunctions_size_must_be_0x10[sizeof(daMky_c::StateFunctions) == 0x10 ? 1 : -1];
-typedef char daMky_c_size_must_be_0x3cc[sizeof(daMky_c) == 0x3cc ? 1 : -1];
+    DaMkyCStateFunctionsSizeMustBe0x10[sizeof(daMky_c::StateFunctions) == 0x10 ? 1 : -1];
+typedef char DaMkyCSizeMustBe0x3cc[sizeof(daMky_c) == 0x3cc ? 1 : -1];
 
 #endif

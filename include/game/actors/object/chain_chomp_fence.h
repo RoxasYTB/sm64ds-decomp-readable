@@ -6,12 +6,12 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjWanwanShutter_c : dBgActor_c {
-    u8 mDisabled;
+    u8 m_disabled;
 
     virtual ~daObjWanwanShutter_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
@@ -19,6 +19,6 @@ struct daObjWanwanShutter_c : dBgActor_c {
 };
 
 typedef char
-    daObjWanwanShutter_c_size_must_be_0x320[sizeof(daObjWanwanShutter_c) == 0x320 ? 1 : -1];
+    DaObjWanwanShutterCSizeMustBe0x320[sizeof(daObjWanwanShutter_c) == 0x320 ? 1 : -1];
 
 #endif

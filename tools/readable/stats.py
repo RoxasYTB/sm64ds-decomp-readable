@@ -40,8 +40,8 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                too (data_literals_in_function_bodies), by where they stand and
                never by a comment, so both trees are judged alike: in a local
                table (T t[] = { ... }); the whole value assigned to a named
-               variable or member (mClsnRadius = 0x4a;); a whole argument of a
-               call to a named function or macro (IsWallAhead(0x3c, 0x78)). A
+               variable or member (m_clsn_radius = 0x4a;); a whole argument of a
+               call to a named function or macro (is_wall_ahead(0x3c, 0x78)). A
                placeholder name (unk_, param_N, func_0200...) names nothing, so
                upstream's `unk_10 = 5;` or `func_02012345(5)` stays magic. Named
                constants are numeric #defines, enumerators and file-scope

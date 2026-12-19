@@ -8,20 +8,20 @@
 #ifdef __cplusplus
 
 struct ModelComponents;
-struct BMD_File;
+struct BMDFile;
 struct dExtAnmTexSRT_c : dExtFrameCtrl_c {
-    BTA_File *file;
+    BTAFile *file;
 
     virtual ~dExtAnmTexSRT_c();
 
     dExtAnmTexSRT_c();
 
-    static void Prepare(BMD_File &model, BTA_File &animFile);
+    static void prepare(BMDFile &model, BTAFile &anim_file);
     void Update(ModelComponents &model);
-    void SetFile(BTA_File &animFile, int flags, fx32 speed, u16 startFrame);
+    void set_file(BTAFile &anim_file, int flags, fx32 speed, u16 start_frame);
 };
 
-typedef char dExtAnmTexSRT_c_size_must_be_0x14[sizeof(dExtAnmTexSRT_c) == 0x14 ? 1 : -1];
+typedef char DExtAnmTexSRTCSizeMustBe0x14[sizeof(dExtAnmTexSRT_c) == 0x14 ? 1 : -1];
 
 #endif
 

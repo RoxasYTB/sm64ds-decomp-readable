@@ -1,13 +1,13 @@
 #include "engine/heap/heap_core.h"
 
-extern "C" int Link_IsNotHost(void);
-extern void *Sound_AllocFreeHeap(int *size);
-extern mHeap::Heap_t *gSoundMemoryHeap;
+extern "C" int link_is_not_host(void);
+extern void *sound_alloc_free_heap(int *size);
+extern mHeap::Heap_t *g_sound_memory_heap;
 
-void *CreateHeapInSoundMemory(void) {
+void *create_heap_in_sound_memory(void) {
     int size;
-    if (Link_IsNotHost()) {
-        gSoundMemoryHeap = mHeap::Heap_t::CreateRootHeap(Sound_AllocFreeHeap(&size), size);
+    if (link_is_not_host()) {
+        g_sound_memory_heap = mHeap::Heap_t::create_root_heap(sound_alloc_free_heap(&size), size);
     }
-    return gSoundMemoryHeap;
+    return g_sound_memory_heap;
 }

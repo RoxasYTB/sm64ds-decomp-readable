@@ -13,32 +13,32 @@
 #define SHORT_OPENING_YOSHI_NAME_TICK 122
 #define SHORT_OPENING_FADE_TICK 60
 
-void Title_UpdateShortOpening(void) {
-    Ov007Work *work = gMenuWork;
-    int ticks = work->states[STATES_STEP]->stateTicks;
+void title_update_short_opening(void) {
+    Ov007Work *work = g_menu_work;
+    int ticks = work->states[STATES_STEP]->state_ticks;
     if (ticks == 0) {
         work->callback(MENU_CMD_PLAY_TITLE_MUSIC);
     }
-    switch (gMenuWork->figureIndex) {
+    switch (g_menu_work->figure_index) {
     case 0:
         if (ticks == SHORT_OPENING_FIRST_VOICE_TICK)
-            MenuSound_Play(MENU_SOUND_ITSME);
+            menu_sound_play(MENU_SOUND_ITSME);
         else if (ticks == SHORT_OPENING_MARIO_NAME_TICK)
-            MenuSound_Play(MENU_SOUND_MARIO);
+            menu_sound_play(MENU_SOUND_MARIO);
         break;
     case 1:
         if (ticks == SHORT_OPENING_FIRST_VOICE_TICK)
-            MenuSound_Play(MENU_SOUND_ITSME_Y);
+            menu_sound_play(MENU_SOUND_ITSME_Y);
         else if (ticks == SHORT_OPENING_YOSHI_NAME_TICK)
-            MenuSound_Play(MENU_SOUND_YOSSY);
+            menu_sound_play(MENU_SOUND_YOSSY);
         break;
     }
     if (ticks == SHORT_OPENING_FADE_TICK) {
-        RequestScreenFade(SCREEN_FADE_CLEAR, SCREEN_FADE_MODEL | SCREEN_FADE_FORWARD, Title_OnFadedIn);
-        Camera_ApplyPreset(CAMERA_PRESET_FIGURE);
+        request_screen_fade(SCREEN_FADE_CLEAR, SCREEN_FADE_MODEL | SCREEN_FADE_FORWARD, title_on_faded_in);
+        camera_apply_preset(CAMERA_PRESET_FIGURE);
         return;
     }
     if (ticks == SHORT_OPENING_FADE_TICK + 1) {
-        FigureScene_SetScreenBlend(FX32_CONST(1.0));
+        figure_scene_set_screen_blend(FX32_CONST(1.0));
     }
 }

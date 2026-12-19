@@ -9,38 +9,38 @@
 
 struct daObjBk_Botaosi_c : dBgActor_c {
     u8 pad_31e[0x2];
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMat;
+    Matrix4x3 m_shadow_mat;
 
-    Vector3 mFrontPos;
-    s32 mFrontFloorY;
-    s32 mOriginalPosY;
-    s32 mJumpSpeed;
-    s16 mWobbleAng;
-    s16 mFallAngVel;
-    s16 mWobbleTimer;
-    s8 mKnockDir;
-    u8 mState;
+    Vector3 m_front_pos;
+    s32 m_front_floor_y;
+    s32 m_original_pos_y;
+    s32 m_jump_speed;
+    s16 m_wobble_ang;
+    s16 m_fall_ang_vel;
+    s16 m_wobble_timer;
+    s8 m_knock_dir;
+    u8 m_state;
 
     u8 pad_398[0x4];
 
     virtual ~daObjBk_Botaosi_c();
 
-    int InitResources();
-    int CleanupResources();
+    int init_resources();
+    int cleanup_resources();
     int Behavior();
     int Render();
 
-    void HandleHit(dActor_c *other);
-    void UpdateShadow();
-    void UpdateModelMatrix();
+    void handle_hit(dActor_c *other);
+    void update_shadow();
+    void update_model_matrix();
 
-    virtual void OnAttacked2(dActor_c &other);
-    virtual void OnKicked(dActor_c &other);
-    virtual void OnHitByMegaChar(daPly_c &player);
+    virtual void on_attacked2(dActor_c &other);
+    virtual void on_kicked(dActor_c &other);
+    virtual void on_hit_by_mega_char(daPly_c &player);
 };
 
-typedef char daObjBk_Botaosi_c_size_must_be_0x39c[sizeof(daObjBk_Botaosi_c) == 0x39c ? 1 : -1];
+typedef char DaObjBkBotaosiCSizeMustBe0x39c[sizeof(daObjBk_Botaosi_c) == 0x39c ? 1 : -1];
 
 #endif

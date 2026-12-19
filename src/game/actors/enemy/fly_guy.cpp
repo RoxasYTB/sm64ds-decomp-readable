@@ -1,4 +1,4 @@
-enum d_a_propeller_heyho_AssetId {
+enum DAPropellerHeyhoAssetId {
     ASSET_PROPELLER_HEYHO_BMD = 0x0411,
     ASSET_PROPELLER_HEYHO_ATTACK01_BCA = 0x0412,
     ASSET_PROPELLER_HEYHO_ATTACK02_BCA = 0x0413,
@@ -38,9 +38,9 @@ enum d_a_propeller_heyho_AssetId {
 
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-daPropeller_Heyho_c *daPropeller_Heyho_c_classInit(void);
+daPropeller_Heyho_c *da_propeller_heyho_c_class_init(void);
 
-SpawnInfo<daPropeller_Heyho_c> g_profile_PROPELLER_HEYHO = {daPropeller_Heyho_c_classInit,
+SpawnInfo<daPropeller_Heyho_c> g_profile_propeller_heyho = {da_propeller_heyho_c_class_init,
                                                             0x00e8,
                                                             0x0057,
                                                             0x10000003,
@@ -49,251 +49,251 @@ SpawnInfo<daPropeller_Heyho_c> g_profile_PROPELLER_HEYHO = {daPropeller_Heyho_c_
                                                             0x01000000,
                                                             0x01000000};
 
-struct V3w {
+struct V3W {
     int w[3];
 };
 
 enum {
-    kLevel0x16 = 0x16, 
+    LEVEL0_X16 = 0x16, 
 
     kPlayerActorId = 191,
 
-    kHomeLiftEscape =
+    HOME_LIFT_ESCAPE =
         0xc8000,
-    kHomeLiftRecover =
+    HOME_LIFT_RECOVER =
         0x12c000,
-    kAimAbovePlayer = 0xc8000,
-    kAttackCooldown = 0x5a,
+    AIM_ABOVE_PLAYER = 0xc8000,
+    ATTACK_COOLDOWN = 0x5a,
 
-    kWanderTurnBackDist = 0x1f4000,
-    kHomeLeashDist = 0x5dc000,
-    kChaseTriggerDist = 0x3e8000,
-    kArriveDist = 0x258000,
-    kArriveDistLevel0x16 = 0x384000,
+    WANDER_TURN_BACK_DIST = 0x1f4000,
+    HOME_LEASH_DIST = 0x5dc000,
+    CHASE_TRIGGER_DIST = 0x3e8000,
+    ARRIVE_DIST = 0x258000,
+    ARRIVE_DIST_LEVEL0_X16 = 0x384000,
 
-    kFireFrame = 0xd,
-    kSndFireSpit = 0x105,
+    FIRE_FRAME = 0xd,
+    SND_FIRE_SPIT = 0x105,
     kSndMegaKill = 0x1d,
 
-    kHitMegaChar = 0x10,
-    kHitSpinPound = 0x20,
+    HIT_MEGA_CHAR = 0x10,
+    HIT_SPIN_POUND = 0x20,
     kHitFire = 0x40000,
-    kHitAttackMask = 0x67c0 
+    HIT_ATTACK_MASK = 0x67c0 
 };
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == kPlayerActorId;
 }
 
-daPropeller_Heyho_c *daPropeller_Heyho_c_classInit(void) {
+daPropeller_Heyho_c *da_propeller_heyho_c_class_init(void) {
     return new daPropeller_Heyho_c();
 }
 
-s32 daPropeller_Heyho_c::OnYoshiTryEat() {
+s32 daPropeller_Heyho_c::on_yoshi_try_eat() {
     return YOSHI_EAT_FIRE;
 }
 
 #include "game/player/player_actor.h"
 
-void daPropeller_Heyho_c::OnTurnIntoEgg(daPly_c &player) {
-    GivePlayerCoins(player, (u8)(mExtraCoinCount + 1), 0);
-    KillAndTrackInDeathTable();
+void daPropeller_Heyho_c::on_turn_into_egg(daPly_c &player) {
+    give_player_coins(player, (u8)(m_extra_coin_count + 1), 0);
+    kill_and_track_in_death_table();
 }
 
-s32 daPropeller_Heyho_c::OnAimedAtWithEgg() {
+s32 daPropeller_Heyho_c::on_aimed_at_with_egg() {
     return 0x2b000;
 }
 
 #include "engine/file/shared_file_ref.h"
 #include "game/actor/enemy_defeat_ids.h"
 
-extern ModelFile gPropellerHeyhoModelFile;
-extern AnimFile gPropellerHeyhoWaitAnimationFile;
-extern AnimFile gPropellerHeyhoAttack01AnimationFile;
-extern AnimFile gPropellerHeyhoAttack02AnimationFile;
-extern AnimFile gPropellerHeyhoAttack03AnimationFile;
-extern AnimFile gPropellerHeyhoAttack04AnimationFile;
-extern AnimFile gPropellerHeyhoFireAttackAnimationFile;
+extern ModelFile g_propeller_heyho_model_file;
+extern AnimFile g_propeller_heyho_wait_animation_file;
+extern AnimFile g_propeller_heyho_attack01_animation_file;
+extern AnimFile g_propeller_heyho_attack02_animation_file;
+extern AnimFile g_propeller_heyho_attack03_animation_file;
+extern AnimFile g_propeller_heyho_attack04_animation_file;
+extern AnimFile g_propeller_heyho_fire_attack_animation_file;
 
-extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
+extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 
-extern int (daPropeller_Heyho_c::*sWanderInitPmf)();
-extern void (daPropeller_Heyho_c::*sWanderMainPmf)();
-extern int (daPropeller_Heyho_c::*sChaseInitPmf)();
-extern void (daPropeller_Heyho_c::*sChaseMainPmf)();
-extern int (daPropeller_Heyho_c::*sDiveInitPmf)();
-extern void (daPropeller_Heyho_c::*sDiveMainPmf)();
-extern int (daPropeller_Heyho_c::*sSettleInitPmf)();
-extern void (daPropeller_Heyho_c::*sSettleMainPmf)();
-extern int (daPropeller_Heyho_c::*sFireInitPmf)();
-extern void (daPropeller_Heyho_c::*sFireMainPmf)();
-extern int (daPropeller_Heyho_c::*sKnockedInitPmf)();
-extern void (daPropeller_Heyho_c::*sKnockedMainPmf)();
+extern int (daPropeller_Heyho_c::*s_wander_init_pmf)();
+extern void (daPropeller_Heyho_c::*s_wander_main_pmf)();
+extern int (daPropeller_Heyho_c::*s_chase_init_pmf)();
+extern void (daPropeller_Heyho_c::*s_chase_main_pmf)();
+extern int (daPropeller_Heyho_c::*s_dive_init_pmf)();
+extern void (daPropeller_Heyho_c::*s_dive_main_pmf)();
+extern int (daPropeller_Heyho_c::*s_settle_init_pmf)();
+extern void (daPropeller_Heyho_c::*s_settle_main_pmf)();
+extern int (daPropeller_Heyho_c::*s_fire_init_pmf)();
+extern void (daPropeller_Heyho_c::*s_fire_main_pmf)();
+extern int (daPropeller_Heyho_c::*s_knocked_init_pmf)();
+extern void (daPropeller_Heyho_c::*s_knocked_main_pmf)();
 
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
-int daPropeller_Heyho_c::InitResources()
+int daPropeller_Heyho_c::init_resources()
 {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gPropellerHeyhoModelFile), 1, -1);
-    mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoWaitAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack01AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack02AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack03AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack04AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
-    mCanSpitFire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
-    if (mCanSpitFire == PROPELLER_HEYHO_NO_FIRE_PARAM) mCanSpitFire = 0;
-    mTerminalVelocity = -FX32_CONST(30);
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
-    mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
-    mCoinType = ENEMY_COIN_PLAIN;
-    mExtraCoinCount = 1;
-    mHomePosX = mPos.x;
-    mHomePosY = mPos.y;
-    mHomePosZ = mPos.z;
-    FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_propeller_heyho_model_file), 1, -1);
+    m_shadow_model.init_cylinder();
+    dExtFrameCtrl_c::load_file(g_propeller_heyho_wait_animation_file);
+    dExtFrameCtrl_c::load_file(g_propeller_heyho_attack01_animation_file);
+    dExtFrameCtrl_c::load_file(g_propeller_heyho_attack02_animation_file);
+    dExtFrameCtrl_c::load_file(g_propeller_heyho_attack03_animation_file);
+    dExtFrameCtrl_c::load_file(g_propeller_heyho_attack04_animation_file);
+    dExtFrameCtrl_c::load_file(g_propeller_heyho_fire_attack_animation_file);
+    m_can_spit_fire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
+    if (m_can_spit_fire == PROPELLER_HEYHO_NO_FIRE_PARAM) m_can_spit_fire = 0;
+    m_terminal_velocity = -FX32_CONST(30);
+    md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
+    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
+    m_coin_type = ENEMY_COIN_PLAIN;
+    m_extra_coin_count = 1;
+    m_home_pos_x = m_pos.x;
+    m_home_pos_y = m_pos.y;
+    m_home_pos_z = m_pos.z;
+    fly_guy_change_state(this, &s_propeller_heyho_wander_state);
     return 1;
 }
 
-extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
-extern daPropeller_Heyho_c::State sKnockedState;
+extern daPropeller_Heyho_c::State s_propeller_heyho_dive_state;
+extern daPropeller_Heyho_c::State s_knocked_state;
 
 int daPropeller_Heyho_c::Behavior()
 {
-    if (UpdateYoshiEat(mWithMeshClsn) != 0) {
-        mdCcAc_c.Clear();
-        if (mEatenByYoshi != 0) {
-            if (mSpitOutTimer == 0) {
-                mdCcAc_c.Update();
+    if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
+        md_cc_ac_c.clear();
+        if (m_eaten_by_yoshi != 0) {
+            if (m_spit_out_timer == 0) {
+                md_cc_ac_c.Update();
             }
         }
-        UpdateModelAndShadow();
+        update_model_and_shadow();
         return 1;
     }
 
-    if (mDeathState != ENEMY_DEATH_NONE) {
-        UpdateDeath(mWithMeshClsn);
-        UpdateModelAndShadow();
+    if (m_death_state != ENEMY_DEATH_NONE) {
+        update_death(m_with_mesh_clsn);
+        update_model_and_shadow();
         return 1;
     }
 
-    if (mCurrentState != &sPropellerHeyhoDiveState) {
-        DecIfAbove0_Short(&mStateTimer);
+    if (m_current_state != &s_propeller_heyho_dive_state) {
+        dec_if_above0_short(&m_state_timer);
     }
-    DecIfAbove0_Short(&mCooldown);
+    dec_if_above0_short(&m_cooldown);
 
     {
-        State *q = mCurrentState;
-        if (q->mMain != 0) {
-            (this->*(q->mMain))();
+        State *q = m_current_state;
+        if (q->m_main != 0) {
+            (this->*(q->m_main))();
         }
     }
 
     {
-        int v = mSpeed.y + mVertAccel;
-        int hi = mTerminalVelocity;
+        int v = m_speed.y + m_vert_accel;
+        int hi = m_terminal_velocity;
         if (v >= hi) {
             hi = v;
         }
-        int speedZ = mSpeed.z;
-        mSpeed.y = hi;
-        mSpeed.z = speedZ;
+        int speed_z = m_speed.z;
+        m_speed.y = hi;
+        m_speed.z = speed_z;
     }
 
-    UpdatePosWithOnlySpeed(&mdCcAc_c);
-    UpdateWMClsn(mWithMeshClsn, 0);
+    update_pos_with_only_speed(&md_cc_ac_c);
+    update_wm_clsn(m_with_mesh_clsn, 0);
 
-    if (mCurrentState != &sKnockedState) {
-        mAngle.y = mPrevAngle.y;
-        mAngle.z = mPrevAngle.z;
+    if (m_current_state != &s_knocked_state) {
+        m_angle.y = m_prev_angle.y;
+        m_angle.z = m_prev_angle.z;
     }
 
-    UpdateModelAndShadow();
+    update_model_and_shadow();
 
-    if (mCurrentState != &sKnockedState) {
-        this->HandleContact();
+    if (m_current_state != &s_knocked_state) {
+        this->handle_contact();
     }
 
-    mdCcAc_c.Clear();
+    md_cc_ac_c.clear();
     {
-        daPly_c *p = ClosestPlayer();
-        if (p != 0 && p->mIsVanish == 0) {
-            mdCcAc_c.Update();
+        daPly_c *p = closest_player();
+        if (p != 0 && p->m_is_vanish == 0) {
+            md_cc_ac_c.Update();
         }
     }
 
-    mAnmModel.speed = FX32_ONE;
-    mAnmModel.Advance();
+    m_anm_model.speed = FX32_ONE;
+    m_anm_model.Advance();
     return 1;
 }
 
 int daPropeller_Heyho_c::Render()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-void daPropeller_Heyho_c::OnPendingDestroy()
+void daPropeller_Heyho_c::on_pending_destroy()
 {
 }
 
-int daPropeller_Heyho_c::CleanupResources()
+int daPropeller_Heyho_c::cleanup_resources()
 {
-    gPropellerHeyhoModelFile.Release();
-    gPropellerHeyhoWaitAnimationFile.Release();
-    gPropellerHeyhoAttack01AnimationFile.Release();
-    gPropellerHeyhoAttack02AnimationFile.Release();
-    gPropellerHeyhoAttack03AnimationFile.Release();
-    gPropellerHeyhoAttack04AnimationFile.Release();
-    gPropellerHeyhoFireAttackAnimationFile.Release();
+    g_propeller_heyho_model_file.Release();
+    g_propeller_heyho_wait_animation_file.Release();
+    g_propeller_heyho_attack01_animation_file.Release();
+    g_propeller_heyho_attack02_animation_file.Release();
+    g_propeller_heyho_attack03_animation_file.Release();
+    g_propeller_heyho_attack04_animation_file.Release();
+    g_propeller_heyho_fire_attack_animation_file.Release();
     return 1;
 }
 
 #include "game/game_common.h"
 #include "engine/math/matrix_stack.h"
 
-void daPropeller_Heyho_c::UpdateModelAndShadow() {
+void daPropeller_Heyho_c::update_model_and_shadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mAnmModel.mat4x3 = gScratchMtx;
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(10)) >> 3, mPos.z >> 3);
-    mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(118), FX32_CONST(800), PROPELLER_HEYHO_SHADOW_ALPHA);
+    vec3_asr(&v, &m_pos, PROPELLER_HEYHO_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_anm_model.mat4x3 = g_scratch_mtx;
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(10)) >> 3, m_pos.z >> 3);
+    m_shadow_matrix = g_scratch_mtx;
+    drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, FX32_CONST(118), FX32_CONST(800), PROPELLER_HEYHO_SHADOW_ALPHA);
 }
 
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
-    c->mCurrentState = p;
-    daPropeller_Heyho_c::State *q = c->mCurrentState;
-    if (q->mInit == 0)
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
+    c->m_current_state = p;
+    daPropeller_Heyho_c::State *q = c->m_current_state;
+    if (q->m_init == 0)
         return 1;
-    return (c->*(q->mInit))();
+    return (c->*(q->m_init))();
 }
 
-int daPropeller_Heyho_c::St_Wander_Init() {
-    this->mTargetAngY =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & PROPELLER_HEYHO_WANDER_DIRECTION_MASK) << 0xc);
-    this->mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK) + PROPELLER_HEYHO_WANDER_TIMER_MIN);
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daPropeller_Heyho_c::st_wander_init() {
+    this->m_target_ang_y =
+        (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & PROPELLER_HEYHO_WANDER_DIRECTION_MASK) << 0xc);
+    this->m_state_timer =
+        (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK) + PROPELLER_HEYHO_WANDER_TIMER_MIN);
+    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
 typedef short s16;
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
-extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
-extern daPropeller_Heyho_c::State sPropellerHeyhoChaseState;
+extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
+extern daPropeller_Heyho_c::State s_propeller_heyho_chase_state;
 
-int daPropeller_Heyho_c::St_Wander_Main() {
+int daPropeller_Heyho_c::st_wander_main() {
     Vector3 in;
     Vector3 out;
     Vector3 t;
@@ -306,85 +306,85 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     out.y = 0;
     out.z = 0;
 
-    if (Vec3_Dist(&this->mPos, &this->mHomePos) > kWanderTurnBackDist ||
-        this->mWithMeshClsn.IsOnWall()) {
-        this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &this->mHomePos);
-        if (this->mStateTimer < PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT)
-            this->mStateTimer = PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES;
+    if (vec3_dist(&this->m_pos, &this->m_home_pos) > WANDER_TURN_BACK_DIST ||
+        this->m_with_mesh_clsn.is_on_wall()) {
+        this->m_target_ang_y = vec3_horz_angle(&this->m_pos, &this->m_home_pos);
+        if (this->m_state_timer < PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT)
+            this->m_state_timer = PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES;
     }
-    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
+    approach_angle(&this->m_prev_angle.y, this->m_target_ang_y, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
-    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), DEG(1.40625));
+    approach_linear(this->m_prev_angle.x, vec3_vert_angle(&this->m_pos, &this->m_home_pos), DEG(1.40625));
 
-    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
+    approach_angle(&this->m_prev_angle.z, (this->m_prev_angle.y - this->m_target_ang_y) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
                   DEG(0.44));
 
     in.z = FX32_CONST(10);
-    Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
-    MTX_MultVec43(&in, &gScratchMtx, &out);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_prev_angle.x);
+    MTX_MultVec43(&in, &g_scratch_mtx, &out);
 
-    ApproachLinear(this->mSpeed.x, out.x, FX32_ONE);
-    ApproachLinear(this->mSpeed.y, out.y, FX32_CONST(0.5));
-    ApproachLinear(this->mSpeed.z, out.z, FX32_ONE);
+    approach_linear(this->m_speed.x, out.x, FX32_ONE);
+    approach_linear(this->m_speed.y, out.y, FX32_CONST(0.5));
+    approach_linear(this->m_speed.z, out.z, FX32_ONE);
 
-    if (this->mStateTimer == 0) {
-        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
+    if (this->m_state_timer == 0) {
+        fly_guy_change_state(this, &s_propeller_heyho_wander_state);
         return 1;
     }
-    if (this->mCooldown != 0)
+    if (this->m_cooldown != 0)
         return 1;
-    if (Vec3_Dist(&this->mPos, &this->mHomePos) < kHomeLeashDist) {
-        p = this->ClosestNonVanishPlayer();
+    if (vec3_dist(&this->m_pos, &this->m_home_pos) < HOME_LEASH_DIST) {
+        p = this->closest_non_vanish_player();
         if (p) {
             int *pos =
-                &p->mPos
+                &p->m_pos
                      .x;
             t.x = pos[0];
             t.y = pos[1];
             t.z = pos[2];
-            if (Vec3_Dist(&this->mPos, &t) < kChaseTriggerDist)
-                FlyGuy_ChangeState(this, &sPropellerHeyhoChaseState);
+            if (vec3_dist(&this->m_pos, &t) < CHASE_TRIGGER_DIST)
+                fly_guy_change_state(this, &s_propeller_heyho_chase_state);
         }
     }
     return 1;
 }
 
-int daPropeller_Heyho_c::St_Chase_Init() {
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daPropeller_Heyho_c::st_chase_init() {
+    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
-extern signed char gCurrentSublevel;
-extern daPropeller_Heyho_c::State sSettleState;
-extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
-extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
-extern daPropeller_Heyho_c::State sFireState;
+extern signed char g_current_sublevel;
+extern daPropeller_Heyho_c::State s_settle_state;
+extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
+extern daPropeller_Heyho_c::State s_propeller_heyho_dive_state;
+extern daPropeller_Heyho_c::State s_fire_state;
 
-int daPropeller_Heyho_c::St_Chase_Main() {
+int daPropeller_Heyho_c::st_chase_main() {
     daPly_c *player;
     Vector3 vin;
     Vector3 vb;
     Vector3 vc;
     Vector3 vd;
 
-    player = this->ClosestNonVanishPlayer();
+    player = this->closest_non_vanish_player();
     if (player == 0) {
-        if (gCurrentSublevel != kLevel0x16) {
-            this->mHomePosX = this->mPos.x;
-            this->mHomePosY = this->mPos.y;
-            this->mHomePosZ = this->mPos.z;
-            this->mHomePosY += kHomeLiftEscape;
+        if (g_current_sublevel != LEVEL0_X16) {
+            this->m_home_pos_x = this->m_pos.x;
+            this->m_home_pos_y = this->m_pos.y;
+            this->m_home_pos_z = this->m_pos.z;
+            this->m_home_pos_y += HOME_LIFT_ESCAPE;
         }
-        this->mPos.x = this->mPrevPos.x;
-        this->mPos.y = this->mPrevPos.y;
-        this->mPos.z = this->mPrevPos.z;
-        this->mPrevAngle.x = 0;
-        this->mStateTimer = 0;
-        this->mSpeed.y = 0;
-        FlyGuy_ChangeState(this, &sSettleState);
+        this->m_pos.x = this->m_prev_pos.x;
+        this->m_pos.y = this->m_prev_pos.y;
+        this->m_pos.z = this->m_prev_pos.z;
+        this->m_prev_angle.x = 0;
+        this->m_state_timer = 0;
+        this->m_speed.y = 0;
+        fly_guy_change_state(this, &s_settle_state);
         return 1;
     }
 
@@ -394,52 +394,52 @@ int daPropeller_Heyho_c::St_Chase_Main() {
 
     {
         int *q =
-            &player->mPos
+            &player->m_pos
                  .x;
         vb.x = q[0];
         vb.y = q[1];
         vb.z = q[2];
     }
-    vb.y += kAimAbovePlayer;
+    vb.y += AIM_ABOVE_PLAYER;
     vc.x = vb.x;
     vc.y = vb.y;
     vc.z = vb.z;
 
-    this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &vc);
-    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 1, DEG(7.03125), DEG(7.03125));
+    this->m_target_ang_y = vec3_horz_angle(&this->m_pos, &vc);
+    approach_angle(&this->m_prev_angle.y, this->m_target_ang_y, 1, DEG(7.03125), DEG(7.03125));
 
     vd.x = vb.x;
     vd.y = vb.y;
     vd.z = vb.z;
-    ApproachAngle(&this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &vd), 1, DEG(7.03125), DEG(7.03125));
+    approach_angle(&this->m_prev_angle.x, vec3_vert_angle(&this->m_pos, &vd), 1, DEG(7.03125), DEG(7.03125));
 
-    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
+    approach_angle(&this->m_prev_angle.z, (this->m_prev_angle.y - this->m_target_ang_y) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
                   DEG(0.44));
 
     vin.z = FX32_CONST(15);
-    Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
-    MTX_MultVec43(&vin, &gScratchMtx, &this->mSpeed);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_prev_angle.x);
+    MTX_MultVec43(&vin, &g_scratch_mtx, &this->m_speed);
 
-    if (Vec3_Dist(&this->mPos, &this->mHomePos) > kHomeLeashDist) {
-        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
+    if (vec3_dist(&this->m_pos, &this->m_home_pos) > HOME_LEASH_DIST) {
+        fly_guy_change_state(this, &s_propeller_heyho_wander_state);
         return 1;
     }
 
     {
-        int dist = Vec3_Dist(&this->mPos, &vb);
-        int thresh = kArriveDist;
-        if (gCurrentSublevel == kLevel0x16)
-            thresh = kArriveDistLevel0x16;
+        int dist = vec3_dist(&this->m_pos, &vb);
+        int thresh = ARRIVE_DIST;
+        if (g_current_sublevel == LEVEL0_X16)
+            thresh = ARRIVE_DIST_LEVEL0_X16;
         if (dist < thresh) {
-            this->mSpeed.x = 0;
-            this->mSpeed.y = 0;
-            this->mSpeed.z = 0;
-            if (this->mCanSpitFire == 0 ||
-                (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 1) == 0) {
-                FlyGuy_ChangeState(this, &sPropellerHeyhoDiveState);
+            this->m_speed.x = 0;
+            this->m_speed.y = 0;
+            this->m_speed.z = 0;
+            if (this->m_can_spit_fire == 0 ||
+                (((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 1) == 0) {
+                fly_guy_change_state(this, &s_propeller_heyho_dive_state);
             } else {
-                FlyGuy_ChangeState(this, &sFireState);
+                fly_guy_change_state(this, &s_fire_state);
             }
         }
     }
@@ -447,12 +447,12 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     return 1;
 }
 
-int daPropeller_Heyho_c::St_Dive_Init() {
-    this->mHitDuringAttack = 0;
-    this->mStateTimer = PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES;
-    this->mStateStep = 0;
-    this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+int daPropeller_Heyho_c::st_dive_init() {
+    this->m_hit_during_attack = 0;
+    this->m_state_timer = PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES;
+    this->m_state_step = 0;
+    this->m_target_ang_y = this->horz_angle_to_c_player_or_ang();
+    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack01_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -463,222 +463,222 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern s8 gCurrentSublevel;
-extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
-extern daPropeller_Heyho_c::State sSettleState;
-extern s32 gWaterHeight;
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+extern s8 g_current_sublevel;
+extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
+extern daPropeller_Heyho_c::State s_settle_state;
+extern s32 g_water_height;
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
-int daPropeller_Heyho_c::St_Dive_Main() {
+int daPropeller_Heyho_c::st_dive_main() {
     daPly_c *player;
-    Vector3 abovePlayer;
+    Vector3 above_player;
     Vector3 v;
     Vector3 aim;
-    s16 vAngle;
+    s16 v_angle;
     s16 half;
     s32 z;
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, DEG(1.40625), DEG(22.5), DEG(22.5));
-    ApproachAngle(&mPrevAngle.z, 0, DEG(1.40625), DEG(22.5), DEG(22.5));
+    approach_angle(&m_prev_angle.y, m_target_ang_y, DEG(1.40625), DEG(22.5), DEG(22.5));
+    approach_angle(&m_prev_angle.z, 0, DEG(1.40625), DEG(22.5), DEG(22.5));
 
-    if (mAnmModel.dExtFrameCtrl_c::Finished()) {
-        if (mStateStep == 0) {
-            mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack02AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-            mStateStep = 1;
+    if (m_anm_model.dExtFrameCtrl_c::Finished()) {
+        if (m_state_step == 0) {
+            m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack02_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+            m_state_step = 1;
         }
-        if (mHitDuringAttack == 1) {
-            if (gCurrentSublevel != kLevel0x16)
-                mHomePosY += kHomeLiftRecover;
-            mStateStep = 0;
-            mCooldown = kAttackCooldown;
-            FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
+        if (m_hit_during_attack == 1) {
+            if (g_current_sublevel != LEVEL0_X16)
+                m_home_pos_y += HOME_LIFT_RECOVER;
+            m_state_step = 0;
+            m_cooldown = ATTACK_COOLDOWN;
+            fly_guy_change_state(this, &s_propeller_heyho_wander_state);
             return 1;
         }
     }
 
-    if (mStateTimer == 0 || mWithMeshClsn.IsOnWall()) {
-        if (gCurrentSublevel != kLevel0x16) {
-            mHomePosX = mPos.x;
-            mHomePosY = mPos.y;
-            mHomePosZ = mPos.z;
+    if (m_state_timer == 0 || m_with_mesh_clsn.is_on_wall()) {
+        if (g_current_sublevel != LEVEL0_X16) {
+            m_home_pos_x = m_pos.x;
+            m_home_pos_y = m_pos.y;
+            m_home_pos_z = m_pos.z;
         }
-        mPrevAngle.x = 0;
-        FlyGuy_ChangeState(this, &sSettleState);
+        m_prev_angle.x = 0;
+        fly_guy_change_state(this, &s_settle_state);
         return 1;
     }
 
-    player = ClosestNonVanishPlayer();
+    player = closest_non_vanish_player();
     if (player == 0) {
-        if (gCurrentSublevel != kLevel0x16) {
-            mHomePosX = mPos.x;
-            mHomePosY = mPos.y;
-            mHomePosZ = mPos.z;
+        if (g_current_sublevel != LEVEL0_X16) {
+            m_home_pos_x = m_pos.x;
+            m_home_pos_y = m_pos.y;
+            m_home_pos_z = m_pos.z;
         }
-        mPrevAngle.x = 0;
-        FlyGuy_ChangeState(this, &sSettleState);
+        m_prev_angle.x = 0;
+        fly_guy_change_state(this, &s_settle_state);
         return 1;
     }
 
-    if (player->mIsUnderwater != 0 && gWaterHeight > mPos.y) {
-        if (gCurrentSublevel != kLevel0x16) {
-            mHomePosX = mPos.x;
-            mHomePosY = mPos.y;
-            mHomePosZ = mPos.z;
-            mHomePosY += kHomeLiftEscape;
+    if (player->m_is_underwater != 0 && g_water_height > m_pos.y) {
+        if (g_current_sublevel != LEVEL0_X16) {
+            m_home_pos_x = m_pos.x;
+            m_home_pos_y = m_pos.y;
+            m_home_pos_z = m_pos.z;
+            m_home_pos_y += HOME_LIFT_ESCAPE;
         }
-        mPos.x = mPrevPos.x;
-        mPos.y = mPrevPos.y;
-        mPos.z = mPrevPos.z;
-        mPrevAngle.x = 0;
-        mStateTimer = 0;
-        mSpeed.y = 0;
-        FlyGuy_ChangeState(this, &sSettleState);
+        m_pos.x = m_prev_pos.x;
+        m_pos.y = m_prev_pos.y;
+        m_pos.z = m_prev_pos.z;
+        m_prev_angle.x = 0;
+        m_state_timer = 0;
+        m_speed.y = 0;
+        fly_guy_change_state(this, &s_settle_state);
         return 1;
     }
 
-    *(V3w *)&abovePlayer =
-        *(V3w *)&player->mPos.x;
+    *(V3W *)&above_player =
+        *(V3W *)&player->m_pos.x;
     z = 0;
     v.x = z;
     v.y = z;
     v.z = z;
-    abovePlayer.y = player->mGroundY;
-    if (gCurrentSublevel == kLevel0x16)
-        abovePlayer.y += FX32_CONST(50);
+    above_player.y = player->m_ground_y;
+    if (g_current_sublevel == LEVEL0_X16)
+        above_player.y += FX32_CONST(50);
     else
-        abovePlayer.y += FX32_CONST(71);
+        above_player.y += FX32_CONST(71);
     {
-        int tx = abovePlayer.x;
-        int ty = abovePlayer.y;
-        int tz = abovePlayer.z;
+        int tx = above_player.x;
+        int ty = above_player.y;
+        int tz = above_player.z;
         aim.x = tx;
         aim.y = ty;
         aim.z = tz;
     }
-    vAngle = Vec3_VertAngle(&mPos, &aim);
-    ApproachAngle(&mPrevAngle.x, vAngle, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
+    v_angle = vec3_vert_angle(&m_pos, &aim);
+    approach_angle(&m_prev_angle.x, v_angle, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
     v.z = FX32_CONST(17);
-    if (mPos.y <= abovePlayer.y + FX32_CONST(5) || mPos.y <= player->mPos.y + FX32_CONST(5) ||
-        Vec3_Dist(&mPos, &mHomePos) > kHomeLeashDist) {
-        DecIfAbove0_Short(&mStateTimer);
+    if (m_pos.y <= above_player.y + FX32_CONST(5) || m_pos.y <= player->m_pos.y + FX32_CONST(5) ||
+        vec3_dist(&m_pos, &m_home_pos) > HOME_LEASH_DIST) {
+        dec_if_above0_short(&m_state_timer);
         v.z = FX32_CONST(9);
     }
 
-    half = (mPrevAngle.y - mTargetAngY) / 2;
-    ApproachAngle(&mPrevAngle.z, half, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625), DEG(0.44));
+    half = (m_prev_angle.y - m_target_ang_y) / 2;
+    approach_angle(&m_prev_angle.z, half, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625), DEG(0.44));
 
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
-    MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_prev_angle.x);
+    MTX_MultVec43(&v, &g_scratch_mtx, &m_speed);
 
     return 1;
 }
 
-int daPropeller_Heyho_c::St_Settle_Init() {
-    this->mStateStep = 0;
-    if (this->mHitDuringAttack == 0) {
-        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+int daPropeller_Heyho_c::st_settle_init() {
+    this->m_state_step = 0;
+    if (this->m_hit_during_attack == 0) {
+        this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack04_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     return 1;
 }
 
-extern signed char gCurrentSublevel;
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
-extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
+extern signed char g_current_sublevel;
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 
-int daPropeller_Heyho_c::St_Settle_Main() {
-    if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
-        if (gCurrentSublevel != kLevel0x16)
-            mHomePosY += kHomeLiftRecover;
-        mStateStep = 0;
-        mCooldown = kAttackCooldown;
-        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
+int daPropeller_Heyho_c::st_settle_main() {
+    if (m_anm_model.dExtFrameCtrl_c::Finished() != 0) {
+        if (g_current_sublevel != LEVEL0_X16)
+            m_home_pos_y += HOME_LIFT_RECOVER;
+        m_state_step = 0;
+        m_cooldown = ATTACK_COOLDOWN;
+        fly_guy_change_state(this, &s_propeller_heyho_wander_state);
     }
     return 1;
 }
 
-struct BCA_File;
+struct BCAFile;
 
-int daPropeller_Heyho_c::St_Fire_Init() {
+int daPropeller_Heyho_c::st_fire_init() {
     unsigned int flags = 0;
-    BCA_File *file = (BCA_File *)gPropellerHeyhoFireAttackAnimationFile.filePtr;
-    this->mAnmModel.SetAnim(file, ANIM_PLAY_ONCE, FX32_ONE, flags);
+    BCAFile *file = (BCAFile *)g_propeller_heyho_fire_attack_animation_file.file_ptr;
+    this->m_anm_model.set_anim(file, ANIM_PLAY_ONCE, FX32_ONE, flags);
     return 1;
 }
 
-void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
-int FlyGuy_ChangeState(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
-extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
+void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+int fly_guy_change_state(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
+extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 
-int daPropeller_Heyho_c::St_Fire_Main() {
+int daPropeller_Heyho_c::st_fire_main() {
     daPly_c *pl;
     struct Vector3 posbuf;
     struct Vector3 fp;
     struct Vector3 target;
 
-    pl = ClosestPlayer();
-    if ((unsigned)(mAnmModel.currFrame << 4) >> 0x10 < kFireFrame) {
+    pl = closest_player();
+    if ((unsigned)(m_anm_model.curr_frame << 4) >> 0x10 < FIRE_FRAME) {
         if (pl != 0) {
-            *(V3w *)&posbuf = *(V3w *)&pl->mPos.x;
+            *(V3W *)&posbuf = *(V3W *)&pl->m_pos.x;
             target.x = posbuf.x;
             target.y = posbuf.y;
             target.z = posbuf.z;
-            mTargetAngY = Vec3_HorzAngle(&mPos, &target);
+            m_target_ang_y = vec3_horz_angle(&m_pos, &target);
         }
-        ApproachAngle(&mPrevAngle.y, mTargetAngY, PROPELLER_HEYHO_TURN_DIVISOR, DEG(5.625), DEG(2.8125));
+        approach_angle(&m_prev_angle.y, m_target_ang_y, PROPELLER_HEYHO_TURN_DIVISOR, DEG(5.625), DEG(2.8125));
     }
 
-    if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(kFireFrame) != 0) {
-        Vector3_16 vel = mAngle;
+    if (m_anm_model.dExtFrameCtrl_c::will_hit_frame(FIRE_FRAME) != 0) {
+        Vector316 vel = m_angle;
         if (pl != 0) {
-            Vector3 *base = &pl->mPos;
+            Vector3 *base = &pl->m_pos;
             fp.x = base->x;
             fp.y = base->y;
             fp.z = base->z;
-            vel.x = Vec3_VertAngle(&mPos, &fp);
+            vel.x = vec3_vert_angle(&m_pos, &fp);
         }
-        SpawnFireball(mPos, &vel, FX32_CONST(30), FX32_CONST(10), 1);
-        PlayBank3SoundAtPosition(kSndFireSpit, &mCamSpacePos);
+        spawn_fireball(m_pos, &vel, FX32_CONST(30), FX32_CONST(10), 1);
+        play_bank3_sound_at_position(SND_FIRE_SPIT, &m_cam_space_pos);
     }
-    if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
-        mAnmModel.currFrame = 0;
-        mCooldown = kAttackCooldown;
-        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
+    if (m_anm_model.dExtFrameCtrl_c::Finished() != 0) {
+        m_anm_model.curr_frame = 0;
+        m_cooldown = ATTACK_COOLDOWN;
+        fly_guy_change_state(this, &s_propeller_heyho_wander_state);
     }
     return 1;
 }
 
-short daPropeller_Heyho_c::St_Knocked_Init() {
-    this->mSpeed.x = 0;
-    this->mSpeed.y = 0;
-    this->mSpeed.z = 0;
-    this->mSpeed.y = FX32_CONST(50);
-    this->mVertAccel = -FX32_CONST(5);
-    this->mStateTimer = PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES;
-    this->mFlags = 0;
+short daPropeller_Heyho_c::st_knocked_init() {
+    this->m_speed.x = 0;
+    this->m_speed.y = 0;
+    this->m_speed.z = 0;
+    this->m_speed.y = FX32_CONST(50);
+    this->m_vert_accel = -FX32_CONST(5);
+    this->m_state_timer = PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES;
+    this->m_flags = 0;
     return 1;
 }
 
-int daPropeller_Heyho_c::St_Knocked_Main() {
-    if (this->mStateStep != 0) {
+int daPropeller_Heyho_c::st_knocked_main() {
+    if (this->m_state_step != 0) {
         Vector3 v;
         int x, y, z;
-        x = this->mPos.x;
-        z = this->mPos.z;
-        y = this->mPos.y + FX32_CONST(80);
+        x = this->m_pos.x;
+        z = this->m_pos.z;
+        y = this->m_pos.y + FX32_CONST(80);
         v.x = x;
         v.y = y;
         v.z = z;
-        this->mParticle0 =
-            Particle::System::New(this->mParticle0, kPtclDeathA, v.x, v.y, v.z, 0, 0);
-        this->mParticle1 =
-            Particle::System::NewCleanParticle(this->mParticle1, kPtclDeathB, v.x, v.y, v.z, 0);
+        this->m_particle0 =
+            Particle::System::New(this->m_particle0, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+        this->m_particle1 =
+            Particle::System::new_clean_particle(this->m_particle1, PTCL_DEATH_B, v.x, v.y, v.z, 0);
     }
-    ApproachAngle(&this->mAngle.x, -DEG(90), PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
-    ApproachLinear(this->mAngle.x, -DEG(90), DEG(2.8125));
-    if (this->mStateTimer == 0)
-        this->DefeatIntoCoins();
+    approach_angle(&this->m_angle.x, -DEG(90), PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
+    approach_linear(this->m_angle.x, -DEG(90), DEG(2.8125));
+    if (this->m_state_timer == 0)
+        this->defeat_into_coins();
     return 1;
 }
 
@@ -688,105 +688,105 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct BCA_File;
+struct BCAFile;
 
-extern daPropeller_Heyho_c::State sKnockedState;
-extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
+extern daPropeller_Heyho_c::State s_knocked_state;
+extern daPropeller_Heyho_c::State s_propeller_heyho_dive_state;
 
-int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
-extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
+int fly_guy_change_state(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
 
-void daPropeller_Heyho_c::HandleContact() {
+void daPropeller_Heyho_c::handle_contact() {
     daPly_c *hitPlayer;
-    s32 hitFlags;
+    s32 hit_flags;
 
-    if (this->mdCcAc_c.otherOwner == 0)
+    if (this->md_cc_ac_c.other_owner == 0)
         return;
-    hitPlayer = (daPly_c *)dActor_c::FindWithID(this->mdCcAc_c.otherOwner);
+    hitPlayer = (daPly_c *)dActor_c::find_with_id(this->md_cc_ac_c.other_owner);
     if (!hitPlayer)
         return;
 
-    hitFlags = this->mdCcAc_c.hitFlags;
-    if (hitFlags & kHitFire) {
-        this->mStateStep = 1;
-        FlyGuy_ChangeState(this, &sKnockedState);
+    hit_flags = this->md_cc_ac_c.hit_flags;
+    if (hit_flags & kHitFire) {
+        this->m_state_step = 1;
+        fly_guy_change_state(this, &s_knocked_state);
         return;
     }
-    if (hitFlags & kHitSpinPound) {
-        this->mDeathState = ENEMY_DEATH_STOMP;
-        this->KillByAttack(hitPlayer, 0);
+    if (hit_flags & HIT_SPIN_POUND) {
+        this->m_death_state = ENEMY_DEATH_STOMP;
+        this->kill_by_attack(hitPlayer, 0);
         return;
     }
-    if (hitFlags & kHitAttackMask) {
-        this->mStateStep = 0;
-        FlyGuy_ChangeState(this, &sKnockedState);
-        return;
-    }
-
-    if (!IsPlayerActor(hitPlayer))
-        return;
-    if (hitPlayer->mIsVanish != 0)
-        return;
-
-    if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer)) {
-        hitPlayer->SpinBounce(FX32_CONST(40));
-        this->mDeathState = ENEMY_DEATH_STOMP;
-        this->KillByAttack(hitPlayer, 0);
+    if (hit_flags & HIT_ATTACK_MASK) {
+        this->m_state_step = 0;
+        fly_guy_change_state(this, &s_knocked_state);
         return;
     }
 
-    if (hitFlags & kHitMegaChar) {
-        this->SpawnMegaCharParticles(*hitPlayer, (char *)0);
-        hitPlayer->IncMegaKillCount();
-        PlayBank3SoundAtPosition(kSndMegaKill, &this->mCamSpacePos);
-        FlyGuy_ChangeState(this, &sKnockedState);
+    if (!is_player_actor(hitPlayer))
+        return;
+    if (hitPlayer->m_is_vanish != 0)
+        return;
+
+    if (this->jumped_on_by_player(this->md_cc_ac_c, *hitPlayer)) {
+        hitPlayer->spin_bounce(FX32_CONST(40));
+        this->m_death_state = ENEMY_DEATH_STOMP;
+        this->kill_by_attack(hitPlayer, 0);
         return;
     }
 
-    if (hitPlayer->mIsMetal == 1 || hitPlayer->IsOnShell() == 1) {
-        this->mStateStep = 0;
-        FlyGuy_ChangeState(this, &sKnockedState);
+    if (hit_flags & HIT_MEGA_CHAR) {
+        this->spawn_mega_char_particles(*hitPlayer, (char *)0);
+        hitPlayer->inc_mega_kill_count();
+        play_bank3_sound_at_position(kSndMegaKill, &this->m_cam_space_pos);
+        fly_guy_change_state(this, &s_knocked_state);
+        return;
+    }
+
+    if (hitPlayer->m_is_metal == 1 || hitPlayer->is_on_shell() == 1) {
+        this->m_state_step = 0;
+        fly_guy_change_state(this, &s_knocked_state);
         return;
     }
 
     {
         Vector3 v;
-        v.x = this->mPos.x;
-        v.y = this->mPos.y;
-        v.z = this->mPos.z;
+        v.x = this->m_pos.x;
+        v.y = this->m_pos.y;
+        v.z = this->m_pos.z;
         hitPlayer->Hurt(v, PROPELLER_HEYHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
-    if (this->mHitDuringAttack != 0)
+    if (this->m_hit_during_attack != 0)
         return;
-    if (this->mCurrentState != &sPropellerHeyhoDiveState)
+    if (this->m_current_state != &s_propeller_heyho_dive_state)
         return;
 
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    this->mStateStep = 1;
-    this->mHitDuringAttack = 1;
+    this->m_anm_model.set_anim((BCAFile *)g_propeller_heyho_attack03_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    this->m_state_step = 1;
+    this->m_hit_during_attack = 1;
 }
 
-void daPropeller_Heyho_c::DefeatIntoCoins() {
-    this->SmallPoofDust();
+void daPropeller_Heyho_c::defeat_into_coins() {
+    this->small_poof_dust();
     Vector3 pos;
-    pos.x = this->mPos.x;
-    pos.y = this->mPos.y;
-    pos.z = this->mPos.z;
-    unsigned int coins = this->mExtraCoinCount + 1;
-    this->SpawnCoins(pos, coins, FX32_CONST(10), 0);
-    this->KillAndTrackInDeathTable();
+    pos.x = this->m_pos.x;
+    pos.y = this->m_pos.y;
+    pos.z = this->m_pos.z;
+    unsigned int coins = this->m_extra_coin_count + 1;
+    this->spawn_coins(pos, coins, FX32_CONST(10), 0);
+    this->kill_and_track_in_death_table();
 }
 
-ModelFile gPropellerHeyhoModelFile(ASSET_PROPELLER_HEYHO_BMD);
-AnimFile gPropellerHeyhoWaitAnimationFile(ASSET_PROPELLER_HEYHO_WAIT_BCA);
-AnimFile gPropellerHeyhoAttack01AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK01_BCA);
-AnimFile gPropellerHeyhoAttack02AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK02_BCA);
-AnimFile gPropellerHeyhoAttack03AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK03_BCA);
-AnimFile gPropellerHeyhoAttack04AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK04_BCA);
-AnimFile gPropellerHeyhoFireAttackAnimationFile(ASSET_PROPELLER_HEYHO_FIRE_ATTACK_BCA);
-daPropeller_Heyho_c::State sPropellerHeyhoWanderState = {sWanderInitPmf, sWanderMainPmf};
-daPropeller_Heyho_c::State sPropellerHeyhoChaseState = {sChaseInitPmf, sChaseMainPmf};
-daPropeller_Heyho_c::State sPropellerHeyhoDiveState = {sDiveInitPmf, sDiveMainPmf};
-daPropeller_Heyho_c::State sSettleState = {sSettleInitPmf, sSettleMainPmf};
-daPropeller_Heyho_c::State sFireState = {sFireInitPmf, sFireMainPmf};
-daPropeller_Heyho_c::State sKnockedState = {sKnockedInitPmf, sKnockedMainPmf};
+ModelFile g_propeller_heyho_model_file(ASSET_PROPELLER_HEYHO_BMD);
+AnimFile g_propeller_heyho_wait_animation_file(ASSET_PROPELLER_HEYHO_WAIT_BCA);
+AnimFile g_propeller_heyho_attack01_animation_file(ASSET_PROPELLER_HEYHO_ATTACK01_BCA);
+AnimFile g_propeller_heyho_attack02_animation_file(ASSET_PROPELLER_HEYHO_ATTACK02_BCA);
+AnimFile g_propeller_heyho_attack03_animation_file(ASSET_PROPELLER_HEYHO_ATTACK03_BCA);
+AnimFile g_propeller_heyho_attack04_animation_file(ASSET_PROPELLER_HEYHO_ATTACK04_BCA);
+AnimFile g_propeller_heyho_fire_attack_animation_file(ASSET_PROPELLER_HEYHO_FIRE_ATTACK_BCA);
+daPropeller_Heyho_c::State s_propeller_heyho_wander_state = {s_wander_init_pmf, s_wander_main_pmf};
+daPropeller_Heyho_c::State s_propeller_heyho_chase_state = {s_chase_init_pmf, s_chase_main_pmf};
+daPropeller_Heyho_c::State s_propeller_heyho_dive_state = {s_dive_init_pmf, s_dive_main_pmf};
+daPropeller_Heyho_c::State s_settle_state = {s_settle_init_pmf, s_settle_main_pmf};
+daPropeller_Heyho_c::State s_fire_state = {s_fire_init_pmf, s_fire_main_pmf};
+daPropeller_Heyho_c::State s_knocked_state = {s_knocked_init_pmf, s_knocked_main_pmf};

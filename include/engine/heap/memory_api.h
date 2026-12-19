@@ -6,18 +6,18 @@ namespace mHeap { struct Heap_t; }
 typedef mHeap::Heap_t Heap;
 
 namespace Memory {
-extern Heap *defaultHeapPtr;
-extern Heap *rootHeapPtr;
+extern Heap *default_heap_ptr;
+extern Heap *root_heap_ptr;
 
-extern Heap *tmpHeapPtr;
+extern Heap *tmp_heap_ptr;
 
-extern u8 heapDamaged;
+extern u8 heap_damaged;
 
-void *Allocate(u32, int, Heap *);
-void *Allocate(u32, int);
-void *Allocate(u32);
-void Deallocate(void *, Heap *);
-void Deallocate(void *);
+void *allocate(u32, int, Heap *);
+void *allocate(u32, int);
+void *allocate(u32);
+void deallocate(void *, Heap *);
+void deallocate(void *);
 }
 
 #endif

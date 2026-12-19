@@ -10,19 +10,19 @@
 
 struct daObjEmmYuka_c : dBgActor_c {
     u8 pad_31e[2];
-    PathPtr mPath;
-    s32 mNodeIndex;
-    s32 mPathDir;
+    PathPtr m_path;
+    s32 m_node_index;
+    s32 m_path_dir;
 
     virtual ~daObjEmmYuka_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 };
 
-typedef char daObjEmmYuka_c_size_must_be_0x330[sizeof(daObjEmmYuka_c) == 0x330 ? 1 : -1];
+typedef char DaObjEmmYukaCSizeMustBe0x330[sizeof(daObjEmmYuka_c) == 0x330 ? 1 : -1];
 
 #endif
 

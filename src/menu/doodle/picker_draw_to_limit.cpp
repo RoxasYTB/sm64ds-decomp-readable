@@ -1,19 +1,19 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-static inline int GetLimitGroup(const Ov007Picker *picker) {
-    return picker->limitGroup;
+static inline int get_limit_group(const Ov007Picker *picker) {
+    return picker->limit_group;
 }
 
-void Picker_DrawToLimit(Ov007Picker *self, int halfWidth, int color, int alpha) {
+void picker_draw_to_limit(Ov007Picker *self, int half_width, int color, int alpha) {
     int i;
 
-    Stroke_SetPolygonStyle(color, alpha);
-    for (i = 0; i < GetLimitGroup(self); i++) {
-        Stroke_DrawRibbon(self->groups[i]->pointCount, self->groupPoints[i], halfWidth, FX32_ONE);
+    stroke_set_polygon_style(color, alpha);
+    for (i = 0; i < get_limit_group(self); i++) {
+        stroke_draw_ribbon(self->groups[i]->point_count, self->group_points[i], half_width, FX32_ONE);
     }
-    if (self->limitGroup < self->groupCount) {
-        Stroke_DrawRibbon(self->limitIndex, self->groupPoints[self->limitGroup], halfWidth,
-                            self->limitFraction);
+    if (self->limit_group < self->group_count) {
+        stroke_draw_ribbon(self->limit_index, self->group_points[self->limit_group], half_width,
+                            self->limit_fraction);
     }
 }

@@ -2,54 +2,54 @@
 #include "menu/util/menu_math.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_TieGroupEnds(Ov007Picker *picker) {
+void picker_tie_group_ends(Ov007Picker *picker) {
     int i;
     Ov007StrokePath *stroke;
     int j;
-    int headPoint;
-    int tailPoint;
+    int head_point;
+    int tail_point;
     Ov007StrokePath *other;
-    int headGroup;
-    int tailGroup;
-    int headDistance;
-    int tailDistance;
+    int head_group;
+    int tail_group;
+    int head_distance;
+    int tail_distance;
     int nearest;
 
-    for (i = 0; i < picker->groupCount; i++) {
+    for (i = 0; i < picker->group_count; i++) {
         stroke = picker->groups[i];
-        headPoint = -1;
-        headDistance = -1;
-        tailDistance = -1;
-        tailPoint = -1;
-        for (j = 0; j < picker->groupCount; j++) {
+        head_point = -1;
+        head_distance = -1;
+        tail_distance = -1;
+        tail_point = -1;
+        for (j = 0; j < picker->group_count; j++) {
             other = picker->groups[j];
             if (i != j) {
-                nearest = Math_FindNearestPointXY(other->xCoords, other->yCoords, other->pointCount,
-                                          stroke->xCoords[0], stroke->yCoords[0], headDistance, &headDistance);
+                nearest = math_find_nearest_point_xy(other->x_coords, other->y_coords, other->point_count,
+                                          stroke->x_coords[0], stroke->y_coords[0], head_distance, &head_distance);
                 if (nearest != -1) {
-                    headPoint = nearest;
-                    headGroup = j;
+                    head_point = nearest;
+                    head_group = j;
                 }
-                nearest = Math_FindNearestPointXY(other->xCoords, other->yCoords, other->pointCount,
-                                          stroke->xCoords[stroke->pointCount - 1],
-                                          stroke->yCoords[stroke->pointCount - 1], tailDistance, &tailDistance);
+                nearest = math_find_nearest_point_xy(other->x_coords, other->y_coords, other->point_count,
+                                          stroke->x_coords[stroke->point_count - 1],
+                                          stroke->y_coords[stroke->point_count - 1], tail_distance, &tail_distance);
                 if (nearest != -1) {
-                    tailPoint = nearest;
-                    tailGroup = j;
+                    tail_point = nearest;
+                    tail_group = j;
                 }
             }
         }
-        if (headPoint != -1) {
-            picker->headLinkGroups[i] = headGroup;
-            picker->headLinkPoints[i] = headPoint;
-            Link_Connect(picker->headLinks[i], picker->pointLists[i]->items[0],
-                                picker->pointLists[headGroup]->items[headPoint]);
+        if (head_point != -1) {
+            picker->head_link_groups[i] = head_group;
+            picker->head_link_points[i] = head_point;
+            link_connect(picker->head_links[i], picker->point_lists[i]->items[0],
+                                picker->point_lists[head_group]->items[head_point]);
         }
-        if (tailPoint != -1) {
-            picker->tailLinkGroups[i] = tailGroup;
-            picker->tailLinkPoints[i] = tailPoint;
-            Link_Connect(picker->tailLinks[i], picker->pointLists[i]->items[stroke->pointCount - 1],
-                                picker->pointLists[tailGroup]->items[tailPoint]);
+        if (tail_point != -1) {
+            picker->tail_link_groups[i] = tail_group;
+            picker->tail_link_points[i] = tail_point;
+            link_connect(picker->tail_links[i], picker->point_lists[i]->items[stroke->point_count - 1],
+                                picker->point_lists[tail_group]->items[tail_point]);
         }
     }
 }

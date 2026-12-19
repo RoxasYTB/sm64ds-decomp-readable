@@ -5,37 +5,37 @@
 
 struct daUdlift_c : dBgActor_c {
     u8 pad_31e[0x2];
-    daPly_c *mRider;
-    daPly_c *mClosestPlayer;
-    s32 mVariant;
-    s32 mState;
-    s32 mPlayerPosY;
-    s32 mTopY;
-    s32 mBottomY;
-    s32 mMiddleY;
-    u32 mSoundHandle;
-    u16 mStateTimer;
-    u8 mIsAtBottom;
-    u8 mIsArmed;
-    u8 mIsRidden;
-    u8 mMode;
+    daPly_c *m_rider;
+    daPly_c *m_closest_player;
+    s32 m_variant;
+    s32 m_state;
+    s32 m_player_pos_y;
+    s32 m_top_y;
+    s32 m_bottom_y;
+    s32 m_middle_y;
+    u32 m_sound_handle;
+    u16 m_state_timer;
+    u8 m_is_at_bottom;
+    u8 m_is_armed;
+    u8 m_is_ridden;
+    u8 m_mode;
 
     virtual ~daUdlift_c() {}
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void StateWait();
-    void StateMoveUp();
-    void StateMoveDown();
-    void StateStop();
-    void StateStopAtBottom();
+    void state_wait();
+    void state_move_up();
+    void state_move_down();
+    void state_stop();
+    void state_stop_at_bottom();
 
-    static void OnMeshClsnTouch(void *, daUdlift_c *, daPly_c *);
-    void LatchRider(daPly_c *);
+    static void on_mesh_clsn_touch(void *, daUdlift_c *, daPly_c *);
+    void latch_rider(daPly_c *);
 };
 
-typedef char daUdlift_c_size_must_be_0x34c[sizeof(struct daUdlift_c) == 0x34c ? 1 : -1];
+typedef char DaUdliftCSizeMustBe0x34c[sizeof(struct daUdlift_c) == 0x34c ? 1 : -1];
 
 #endif

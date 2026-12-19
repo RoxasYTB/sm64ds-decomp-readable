@@ -51,89 +51,89 @@ typedef struct Ov007Fade {
     Ov007Transition *transition;
     Ov007Model *model;
     int flags;
-    void (*onEnd)(void);
+    void (*on_end)(void);
 
     int request;
 } Ov007Fade;
 
-typedef char Ov007Fade_size_must_be_0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
+typedef char Ov007FadeSizeMustBe0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
 
-Ov007Fade *sScreenFade;
+Ov007Fade *s_screen_fade;
 
-void ScreenFade_Create(void) {
-    BMD_File *file;
+void screen_fade_create(void) {
+    BMDFile *file;
 
-    sScreenFade = (Ov007Fade *)MenuMem_Alloc(0, sizeof(Ov007Fade));
-    sScreenFade->transition = Ov007Transition::Create();
-    InitialiseVramGlobals();
-    file = (BMD_File *)FileCache_Get(FILE_CACHE_WIPE_STAR_BMD);
-    sScreenFade->model = Model_Create(file, 0);
-    sScreenFade->model->visible = 0;
-    sScreenFade->request = 0;
-    sScreenFade->flags = 0;
-    sScreenFade->onEnd = 0;
+    s_screen_fade = (Ov007Fade *)menu_mem_alloc(0, sizeof(Ov007Fade));
+    s_screen_fade->transition = Ov007Transition::create();
+    initialise_vram_globals();
+    file = (BMDFile *)file_cache_get(FILE_CACHE_WIPE_STAR_BMD);
+    s_screen_fade->model = model_create(file, 0);
+    s_screen_fade->model->visible = 0;
+    s_screen_fade->request = 0;
+    s_screen_fade->flags = 0;
+    s_screen_fade->on_end = 0;
 }
 
-void ScreenFade_Destroy(void) {
-    FileCache_Release(FILE_CACHE_WIPE_STAR_BMD);
+void screen_fade_destroy(void) {
+    file_cache_release(FILE_CACHE_WIPE_STAR_BMD);
 
-    if (sScreenFade->transition != 0) {
-        Transition_Destroy(sScreenFade->transition);
-        sScreenFade->transition = 0;
+    if (s_screen_fade->transition != 0) {
+        transition_destroy(s_screen_fade->transition);
+        s_screen_fade->transition = 0;
     }
 
-    if (sScreenFade->model != 0) {
-        Model_Destroy(sScreenFade->model);
-        sScreenFade->model = 0;
+    if (s_screen_fade->model != 0) {
+        model_destroy(s_screen_fade->model);
+        s_screen_fade->model = 0;
     }
 
-    if (sScreenFade == 0)
+    if (s_screen_fade == 0)
         return;
 
-    MenuMem_Free(sScreenFade);
-    sScreenFade = 0;
+    menu_mem_free(s_screen_fade);
+    s_screen_fade = 0;
 }
 
-void Ov007Camera::PlaceScreenFadeModel() {
-    Ov007Model *model = sScreenFade->model;
+void Ov007Camera::place_screen_fade_model() {
+    Ov007Model *model = s_screen_fade->model;
     Vector3 vec;
     Matrix4x3 mat;
 
-    Model_Init(model);
-    model->rotX = FX_DivS32(0x5a0000, 360);
+    model_init(model);
+    model->rot_x = FX_DivS32(0x5a0000, 360);
     model->visible = 0;
 
     vec.y = 0;
     vec.x = 0;
     vec.z = -SCREEN_FADE_MODEL_DISTANCE;
-    MTX_Inverse43(&this->viewMatrix, &mat);
+    MTX_Inverse43(&this->view_matrix, &mat);
     MTX_MultVec43(&vec, &mat, &model->pos);
 }
 
-void ScreenFade_Draw(Ov007Camera *cam) {
-    Ov007Model *model = sScreenFade->model;
+void screen_fade_draw(Ov007Camera *cam) {
+    Ov007Model *model = s_screen_fade->model;
     if (model->visible == 0)
         return;
-    int fovyIdx = cam->fovy >> 4;
-    fx32 sinDist = FX_MUL(FX_SinIdx(fovyIdx), SCREEN_FADE_MODEL_DISTANCE);
+    int fovy_idx = cam->fovy >> 4;
+    fx32 sinDist = FX_MUL(FX_SinIdx(fovy_idx), SCREEN_FADE_MODEL_DISTANCE);
     fx32 size = model->scale.x * SCREEN_FADE_SIZE_GROWTH + SCREEN_FADE_SIZE_BASE;
     fx32 scaled = FX_MUL(size, sinDist);
-    int cosScaled = FX_CosIdx(fovyIdx) * SCREEN_FADE_COS_FACTOR;
+    int cosScaled = FX_CosIdx(fovy_idx) * SCREEN_FADE_COS_FACTOR;
     fx32 extent = FX_Div(scaled, cosScaled);
     model->scale.z = FX_Div(extent, FX32_CONST(5));
     model->scale.x = model->scale.z;
-    Model_Update(model, &cam->viewMatrix);
-    Model_Render(model);
+    model_update(model, &cam->view_matrix);
+    model_render(model);
 }
 
-void RequestScreenFade(int kind, int flags, void (*onEnd)(void)) {
-    sScreenFade->request = kind;
-    sScreenFade->flags = flags;
-    sScreenFade->onEnd = onEnd;
+void request_screen_fade(int kind, int flags, void (*on_end)(void)) {
+    s_screen_fade->request = kind;
+    s_screen_fade->flags = flags;
+    s_screen_fade->on_end = on_end;
 }
 
-void ScreenFade_Start(void) {
-    Ov007Fade *fade = sScreenFade;
+void screen_fade_start(void) {
+    Ov007Fade *fade = s_screen_fade;
     Ov007Transition *tr = fade->transition;
     int flags = fade->flags;
     int kind = fade->request;
@@ -144,7 +144,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_FROM_WHITE:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_ALL;
         tr->step = SCREEN_FADE_STEP_LONG;
@@ -153,7 +153,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_FROM_BLACK:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_ALL;
         tr->step = SCREEN_FADE_STEP_LONG;
@@ -162,7 +162,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_FROM_BLACK_NO_OBJ:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_STOP;
+        tr->end_action = TRANSITION_END_STOP;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_NO_OBJ;
         tr->step = SCREEN_FADE_STEP_LONG;
@@ -171,7 +171,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_FROM_BLACK_SLOW:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_STOP;
+        tr->end_action = TRANSITION_END_STOP;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_ALL;
         tr->step = SCREEN_FADE_STEP_SHORT;
@@ -180,7 +180,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_CLEAR:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_ALL;
         tr->step = SCREEN_FADE_STEP_LONG;
@@ -189,7 +189,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_BLACK:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_ALL;
         tr->step = SCREEN_FADE_STEP_INSTANT;
@@ -198,7 +198,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_BLACK_NO_OBJ:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_NO_OBJ;
         tr->step = SCREEN_FADE_STEP_INSTANT;
@@ -207,7 +207,7 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_DIM:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = TRANSITION_PLANES_NO_BG1;
         tr->step = SCREEN_FADE_STEP_SHORT;
@@ -216,34 +216,34 @@ void ScreenFade_Start(void) {
         break;
     case SCREEN_FADE_CROSSFADE:
         tr->effect = TRANSITION_EFFECT_CROSSFADE;
-        tr->endAction = TRANSITION_END_HOLD;
+        tr->end_action = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
         tr->step = SCREEN_FADE_STEP_CROSSFADE;
         tr->planes = 1;
         tr->fx.alpha.planes2 = SCREEN_FADE_CROSSFADE_TARGETS;
-        tr->fx.alpha.evaFrom = TRANSITION_ALPHA_FULL;
-        tr->fx.alpha.evaTo = 0;
-        tr->fx.alpha.evbFrom = 0;
-        tr->fx.alpha.evbTo = 0;
+        tr->fx.alpha.eva_from = TRANSITION_ALPHA_FULL;
+        tr->fx.alpha.eva_to = 0;
+        tr->fx.alpha.evb_from = 0;
+        tr->fx.alpha.evb_to = 0;
         break;
     }
 
     if (flags & SCREEN_FADE_MODEL) {
         int color;
-        ModelComponents *parts = sScreenFade->model->model;
+        ModelComponents *parts = s_screen_fade->model->model;
         if (kind == SCREEN_FADE_FROM_WHITE) {
             color = GX_RGB(31, 31, 31);
         } else {
             color = 0;
         }
         color = color | (color << 16);
-        parts->materials->diffuseAmbient = color;
-        parts->materials->specularEmission = color;
-        sScreenFade->model->visible = 1;
+        parts->materials->diffuse_ambient = color;
+        parts->materials->specular_emission = color;
+        s_screen_fade->model->visible = 1;
         if (flags & SCREEN_FADE_FORWARD) {
-            MenuSound_Play(MENU_SOUND_TITLE_WIPE_IN);
+            menu_sound_play(MENU_SOUND_TITLE_WIPE_IN);
         } else {
-            MenuSound_Play(MENU_SOUND_TITLE_WIPE_OUT);
+            menu_sound_play(MENU_SOUND_TITLE_WIPE_OUT);
         }
     } else {
         if (flags & SCREEN_FADE_MAIN_ONLY) {
@@ -251,7 +251,7 @@ void ScreenFade_Start(void) {
         } else if (!(flags & SCREEN_FADE_SUB_ONLY)) {
             screens |= TRANSITION_SCREEN_MAIN;
         }
-        sScreenFade->model->visible = 0;
+        s_screen_fade->model->visible = 0;
     }
 
     if (flags & SCREEN_FADE_CLEAR_FIRST) {
@@ -259,22 +259,22 @@ void ScreenFade_Start(void) {
     }
 
     if (flags & SCREEN_FADE_FORWARD) {
-        tr->StartForward(screens);
+        tr->start_forward(screens);
     } else {
-        tr->StartBackward(screens);
+        tr->start_backward(screens);
     }
 
-    sScreenFade->transition->onEnd = sScreenFade->onEnd;
+    s_screen_fade->transition->on_end = s_screen_fade->on_end;
 }
 
-void ScreenFade_Update(void) {
-    Ov007Fade *fade = sScreenFade;
+void screen_fade_update(void) {
+    Ov007Fade *fade = s_screen_fade;
     Ov007Transition *tr = fade->transition;
     int flags = fade->flags;
     int started = 0;
     if (fade->request != 0) {
-        ScreenFade_Start();
-        sScreenFade->request = 0;
+        screen_fade_start();
+        s_screen_fade->request = 0;
         started = 1;
     }
     tr->Update();
@@ -286,14 +286,14 @@ void ScreenFade_Update(void) {
     }
     if (tr->reversed != 0)
         progress = FX32_CONST(1.0) - progress;
-    sScreenFade->model->scale.z = progress;
-    sScreenFade->model->scale.x = sScreenFade->model->scale.z;
+    s_screen_fade->model->scale.z = progress;
+    s_screen_fade->model->scale.x = s_screen_fade->model->scale.z;
     if (tr->state != TRANSITION_HELD)
         return;
-    sScreenFade->model->visible = 0;
+    s_screen_fade->model->visible = 0;
     {
-        const Ov007Fade *cur = sScreenFade;
-        sScreenFade->flags = cur->flags & ~SCREEN_FADE_MODEL;
+        const Ov007Fade *cur = s_screen_fade;
+        s_screen_fade->flags = cur->flags & ~SCREEN_FADE_MODEL;
     }
     if (tr->reversed == 0)
         return;

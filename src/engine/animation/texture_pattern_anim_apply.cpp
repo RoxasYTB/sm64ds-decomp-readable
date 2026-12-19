@@ -10,34 +10,34 @@
 
 struct MaterialState {
     char pad_00[0x1c];
-    u32 texImageParam;
-    u32 texPlttBase;
+    u32 tex_image_param;
+    u32 tex_pltt_base;
     char pad_24[0xc];
 };
-typedef char MaterialState_size_must_be_0x30[sizeof(struct MaterialState) == 0x30 ? 1 : -1];
+typedef char MaterialStateSizeMustBe0x30[sizeof(struct MaterialState) == 0x30 ? 1 : -1];
 
-void BTP_ApplyFrame(struct ModelComponents *model, struct BTP_File *file, unsigned int frame) {
+void btp_apply_frame(struct ModelComponents *model, struct BTPFile *file, unsigned int frame) {
     int i;
-    if (frame >= file->numFrames) {
+    if (frame >= file->num_frames) {
         OS_Terminate();
     }
-    for (i = 0; i < file->numSeqRecords; i++) {
+    for (i = 0; i < file->num_seq_records; i++) {
         int j;
         u16 *p;
         struct BTPSeqRecord *e;
         struct MaterialState *mat;
         int k;
-        int texKey;
+        int tex_key;
         u16 idx0;
-        struct BMD_Texture *tex;
+        struct BMDTexture *tex;
         int flags;
-        e = &file->seqRecords[i];
-        if (e->materialId == BTP_NO_MATERIAL) {
+        e = &file->seq_records[i];
+        if (e->material_id == BTP_NO_MATERIAL) {
             OS_Terminate();
         }
-        mat = &((struct MaterialState *)model->materials)[e->materialId];
-        j = e->numKeys - 1;
-        p = ((&file->keyFrames[e->firstKey]) + e->numKeys) - 1;
+        mat = &((struct MaterialState *)model->materials)[e->material_id];
+        j = e->num_keys - 1;
+        p = ((&file->key_frames[e->first_key]) + e->num_keys) - 1;
         for (;;) {
             if ((*p) <= frame) {
                 break;
@@ -49,23 +49,23 @@ void BTP_ApplyFrame(struct ModelComponents *model, struct BTP_File *file, unsign
             }
         }
 
-        k = j + e->firstKey;
-        idx0 = file->keyTexIndices[k];
-        texKey = idx0;
-        idx0 = file->texRecords[texKey].resourceId;
-        tex = &model->modelFile->textures[idx0];
-        mat->texImageParam = model->modelFile->materials[e->materialId].texImageParam;
-        mat->texImageParam |= tex->flags;
+        k = j + e->first_key;
+        idx0 = file->key_tex_indices[k];
+        tex_key = idx0;
+        idx0 = file->tex_records[tex_key].resource_id;
+        tex = &model->model_file->textures[idx0];
+        mat->tex_image_param = model->model_file->materials[e->material_id].tex_image_param;
+        mat->tex_image_param |= tex->flags;
         flags = (tex->flags >> BTP_TEXFMT_SHIFT) & BTP_TEXFMT_MASK;
-        if (file->numPalRecords != 0) {
-            u16 t = file->keyPalIndices[k];
-            int c = file->palRecords[t].resourceId;
+        if (file->num_pal_records != 0) {
+            u16 t = file->key_pal_indices[k];
+            int c = file->pal_records[t].resource_id;
             if (c != (-1)) {
-                struct BMD_Palette *pal = &model->modelFile->palettes[c];
+                struct BMDPalette *pal = &model->model_file->palettes[c];
                 if (flags == BTP_TEXFMT_PLTT4) {
-                    mat->texPlttBase = pal->vramOffset >> 3;
+                    mat->tex_pltt_base = pal->vram_offset >> 3;
                 } else {
-                    mat->texPlttBase = pal->vramOffset >> 4;
+                    mat->tex_pltt_base = pal->vram_offset >> 4;
                 }
             }
         }

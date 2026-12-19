@@ -48,283 +48,283 @@
 #define MAIN_LOOP_STEP_TOUCH         0x16
 #define MAIN_LOOP_STEP_PAD           0x17
 
-extern int gMainLoopStep;
-extern unsigned char gHeldKeysHistoryIndex;
-extern PadData gPadData[];
-extern unsigned short gHeldKeysHistory[];
-extern int gLastHeldKeys;
-extern int gGlobalTimer;
-extern unsigned char gWaitingForFrame;
-extern char gDebugSettings[];
-extern int gVBlanksThisFrame;
-extern unsigned char gSoundInitialized;
-extern unsigned char gLinkStarted;
-extern unsigned char gSoftResetDisabled;
-extern int gSessionState;
-extern int gFrameStep;
-unsigned char gLidSoundsEnabled = 1;
-extern unsigned char gLidState;
-extern unsigned char gSoundMuted;
-extern short gLidTimer;
-extern unsigned char gSoundAsleepForLid;
-extern u8 gGameMode;
-extern u8 gIsSleeping;
-extern unsigned char gBacklightsOffForLid[];
-extern PMBackLightSwitch gSavedTopBacklight;
-extern PMBackLightSwitch gSavedBottomBacklight;
+extern int g_main_loop_step;
+extern unsigned char g_held_keys_history_index;
+extern PadData g_pad_data[];
+extern unsigned short g_held_keys_history[];
+extern int g_last_held_keys;
+extern int g_global_timer;
+extern unsigned char g_waiting_for_frame;
+extern char g_debug_settings[];
+extern int g_v_blanks_this_frame;
+extern unsigned char g_sound_initialized;
+extern unsigned char g_link_started;
+extern unsigned char g_soft_reset_disabled;
+extern int g_session_state;
+extern int g_frame_step;
+unsigned char g_lid_sounds_enabled = 1;
+extern unsigned char g_lid_state;
+extern unsigned char g_sound_muted;
+extern short g_lid_timer;
+extern unsigned char g_sound_asleep_for_lid;
+extern u8 g_game_mode;
+extern u8 g_is_sleeping;
+extern unsigned char g_backlights_off_for_lid[];
+extern PMBackLightSwitch g_saved_top_backlight;
+extern PMBackLightSwitch g_saved_bottom_backlight;
 
 void BeginFrame(void);
-void UpdateSoftReset(void);
-void RunGraphCallback1(void);
+void update_soft_reset(void);
+void run_graph_callback1(void);
 extern "C" {
-void UpdateLidState(void);
-void UpdateTouchInfo(void);
-void UpdatePadData(void);
-void SwapBuffers3d(void);
-void Link_RunFrame(void);
-int Session_Update(void);
-void Sound_Update(void);
-int Link_GetMode(void);
+void update_lid_state(void);
+void update_touch_info(void);
+void update_pad_data(void);
+void swap_buffers3_d(void);
+void link_run_frame(void);
+int session_update(void);
+void sound_update(void);
+int link_get_mode(void);
 }
-extern "C" void TurnBacklightsOffForLid(void);
-extern "C" int Link_IsNotHost(void);
-extern "C" unsigned int Sound_PlayBank2_2D(unsigned int n);
-extern "C" void RestoreBacklights(void);
-extern "C" void Sound_EnterSleep(void);
-extern "C" void SleepUntilLidOpens(void);
-extern "C" void Sound_LeaveSleep(void);
-extern "C" void WaitForVBlank(void);
-extern "C" void Session_DrawStub(void);
-extern "C" void WaitForNextFrame(void);
-extern "C" int OnCardPulledOut(void);
+extern "C" void turn_backlights_off_for_lid(void);
+extern "C" int link_is_not_host(void);
+extern "C" unsigned int sound_play_bank2_2_d(unsigned int n);
+extern "C" void restore_backlights(void);
+extern "C" void sound_enter_sleep(void);
+extern "C" void sleep_until_lid_opens(void);
+extern "C" void sound_leave_sleep(void);
+extern "C" void wait_for_v_blank(void);
+extern "C" void session_draw_stub(void);
+extern "C" void wait_for_next_frame(void);
+extern "C" int on_card_pulled_out(void);
 
 extern "C" {
-void SleepUntilLidOpens(void) {
-    gIsSleeping = 1;
+void sleep_until_lid_opens(void) {
+    g_is_sleeping = 1;
     PM_GoSleepMode(PM_TRIGGER_COVER_OPEN | PM_TRIGGER_CARD, 0, 0);
-    gIsSleeping = 0;
+    g_is_sleeping = 0;
 }
 
-void RegisterCardPulledOutCallback(void) {
-    CARD_SetPulledOutCallback(OnCardPulledOut);
+void register_card_pulled_out_callback(void) {
+    CARD_SetPulledOutCallback(on_card_pulled_out);
 }
 
-void TurnBacklightsOffForLid(void) {
-    if (gBacklightsOffForLid[0])
+void turn_backlights_off_for_lid(void) {
+    if (g_backlights_off_for_lid[0])
         return;
-    PM_GetBackLight(&gSavedTopBacklight, &gSavedBottomBacklight);
+    PM_GetBackLight(&g_saved_top_backlight, &g_saved_bottom_backlight);
     PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF);
-    gBacklightsOffForLid[0] = 1;
+    g_backlights_off_for_lid[0] = 1;
 }
 
-void RestoreBacklights(void) {
-    if (gBacklightsOffForLid[0] == 0)
+void restore_backlights(void) {
+    if (g_backlights_off_for_lid[0] == 0)
         return;
-    PM_SetBackLight(PM_LCD_TOP, gSavedTopBacklight);
-    PM_SetBackLight(PM_LCD_BOTTOM, gSavedBottomBacklight);
-    gBacklightsOffForLid[0] = 0;
+    PM_SetBackLight(PM_LCD_TOP, g_saved_top_backlight);
+    PM_SetBackLight(PM_LCD_BOTTOM, g_saved_bottom_backlight);
+    g_backlights_off_for_lid[0] = 0;
 }
 
-static inline int IsSkipRequested(void) {
-    return (Link_GetMode() != LINK_MODE_LOCAL || gSoftResetDisabled != 0) ? 1 : 0;
+static inline int is_skip_requested(void) {
+    return (link_get_mode() != LINK_MODE_LOCAL || g_soft_reset_disabled != 0) ? 1 : 0;
 }
 
-void UpdateLidState(void) {
+void update_lid_state(void) {
     int skip;
     int delta;
     int closed;
     unsigned int t;
 
-    skip = IsSkipRequested();
+    skip = is_skip_requested();
     closed = PAD_DetectFold();
-    t = gSessionState;
-    delta = gFrameStep;
+    t = g_session_state;
+    delta = g_frame_step;
     t = t == SESSION_CONNECTION_ERROR;
     if (t != false)
-        gLidSoundsEnabled = 0;
-    if (gLidState == LID_OPEN) {
+        g_lid_sounds_enabled = 0;
+    if (g_lid_state == LID_OPEN) {
         if (closed != 0) {
-            if (gSoundInitialized != 0) {
-                gSoundMuted = 1;
-                TurnBacklightsOffForLid();
-                gLidState = LID_CLOSING;
+            if (g_sound_initialized != 0) {
+                g_sound_muted = 1;
+                turn_backlights_off_for_lid();
+                g_lid_state = LID_CLOSING;
             }
         }
     }
-    if (gLidState == LID_CLOSING) {
-        short tv = gLidTimer;
+    if (g_lid_state == LID_CLOSING) {
+        short tv = g_lid_timer;
         if (tv <= 0) {
-            if (gLidSoundsEnabled != 0) {
+            if (g_lid_sounds_enabled != 0) {
                 int arg;
-                if (Link_IsNotHost() != 0) {
-                    gLidTimer = LID_SOUND_FRAMES_CHILD;
+                if (link_is_not_host() != 0) {
+                    g_lid_timer = LID_SOUND_FRAMES_CHILD;
                     arg = NCS_SE_SYS_SLEEP_IN_CHILD;
                 } else {
-                    gLidTimer = LID_SLEEP_SOUND_FRAMES;
+                    g_lid_timer = LID_SLEEP_SOUND_FRAMES;
                     arg = NCS_SE_SYS_SLEEP_IN;
                 }
-                Sound_PlayBank2_2D(arg);
+                sound_play_bank2_2_d(arg);
             } else {
-                gLidTimer = 0;
+                g_lid_timer = 0;
             }
-            gLidState = LID_CLOSED;
+            g_lid_state = LID_CLOSED;
         } else {
-            gLidTimer = tv - delta;
+            g_lid_timer = tv - delta;
         }
     }
-    if (gLidState == LID_CLOSED) {
+    if (g_lid_state == LID_CLOSED) {
         if (closed == 0) {
-            RestoreBacklights();
-            gLidState = LID_SETTLING;
+            restore_backlights();
+            g_lid_state = LID_SETTLING;
         } else {
-            short tv = gLidTimer;
+            short tv = g_lid_timer;
             if (tv <= 0) {
-                if (gSoundAsleepForLid == 0) {
-                    Sound_EnterSleep();
-                    gSoundAsleepForLid = 1;
+                if (g_sound_asleep_for_lid == 0) {
+                    sound_enter_sleep();
+                    g_sound_asleep_for_lid = 1;
                 }
                 if (skip != 0)
                     PM_SetLCDPower(PM_LCD_POWER_OFF);
-                gLidState = LID_ASLEEP;
+                g_lid_state = LID_ASLEEP;
             } else {
-                gLidTimer = tv - delta;
+                g_lid_timer = tv - delta;
             }
         }
     }
-    if (gLidState == LID_ASLEEP) {
+    if (g_lid_state == LID_ASLEEP) {
         if (skip == 0) {
-            SleepUntilLidOpens();
-            gLidState = LID_WAKING;
+            sleep_until_lid_opens();
+            g_lid_state = LID_WAKING;
         } else {
             if (closed == 0)
-                gLidState = LID_WAKING;
+                g_lid_state = LID_WAKING;
         }
     }
-    if (gLidState == LID_WAKING) {
+    if (g_lid_state == LID_WAKING) {
         if (PM_GetLCDPower() == PM_LCD_POWER_ON || PM_SetLCDPower(PM_LCD_POWER_ON) == true) {
-            if (gSoundAsleepForLid != 0) {
-                Sound_LeaveSleep();
-                gSoundAsleepForLid = 0;
+            if (g_sound_asleep_for_lid != 0) {
+                sound_leave_sleep();
+                g_sound_asleep_for_lid = 0;
             }
-            RestoreBacklights();
-            gLidState = LID_OPENED;
-            gLidTimer = 1;
+            restore_backlights();
+            g_lid_state = LID_OPENED;
+            g_lid_timer = 1;
         }
     }
-    if (gLidState == LID_OPENED) {
-        short tv = gLidTimer;
+    if (g_lid_state == LID_OPENED) {
+        short tv = g_lid_timer;
         if (tv <= 0) {
-            if (gLidSoundsEnabled != 0) {
+            if (g_lid_sounds_enabled != 0) {
                 int arg;
-                if (Link_IsNotHost() != 0) {
-                    gLidTimer = LID_SOUND_FRAMES_CHILD;
+                if (link_is_not_host() != 0) {
+                    g_lid_timer = LID_SOUND_FRAMES_CHILD;
                     arg = NCS_SE_SYS_SLEEP_OUT_CHILD;
                 } else {
-                    gLidTimer = LID_WAKE_SOUND_FRAMES;
+                    g_lid_timer = LID_WAKE_SOUND_FRAMES;
                     arg = NCS_SE_SYS_SLEEP_OUT;
                 }
-                Sound_PlayBank2_2D(arg);
+                sound_play_bank2_2_d(arg);
             } else {
-                gLidTimer = 0;
+                g_lid_timer = 0;
             }
-            gLidState = LID_SETTLING;
+            g_lid_state = LID_SETTLING;
         } else {
-            gLidTimer = tv - delta;
+            g_lid_timer = tv - delta;
         }
     }
-    if (gLidState == LID_SETTLING) {
-        short tv = gLidTimer;
+    if (g_lid_state == LID_SETTLING) {
+        short tv = g_lid_timer;
         if (tv <= 0) {
-            gLidState = LID_OPEN;
-            gSoundMuted = 0;
+            g_lid_state = LID_OPEN;
+            g_sound_muted = 0;
         } else {
-            gLidTimer = tv - delta;
+            g_lid_timer = tv - delta;
         }
     }
 }
 
-void TurnScreensBackOn(void) {
+void turn_screens_back_on(void) {
     while (PM_GetLCDPower() != PM_LCD_POWER_ON && PM_SetLCDPower(PM_LCD_POWER_ON) != true) {
-        WaitForVBlank();
+        wait_for_v_blank();
     }
 
-    if (gSoundAsleepForLid != 0) {
-        Sound_LeaveSleep();
-        gSoundAsleepForLid = 0;
-        WaitForVBlank();
+    if (g_sound_asleep_for_lid != 0) {
+        sound_leave_sleep();
+        g_sound_asleep_for_lid = 0;
+        wait_for_v_blank();
     }
-    gLidState = LID_SCREENS_FORCED_ON;
+    g_lid_state = LID_SCREENS_FORCED_ON;
 }
 
-void RunLinkErrorLoop(void) {
+void run_link_error_loop(void) {
     int sl = LINK_ERROR_LOOP_DELAY;
-    if (gLidState == LID_SCREENS_FORCED_ON)
-        gLidState = LID_OPEN;
-    Watchdog_Suspend(&gWatchdog);
+    if (g_lid_state == LID_SCREENS_FORCED_ON)
+        g_lid_state = LID_OPEN;
+    watchdog_suspend(&g_watchdog);
     for (;;) {
-        int b = !(gGameMode == 1);
+        int b = !(g_game_mode == 1);
         if (b == 0)
-            Session_DrawStub();
+            session_draw_stub();
         {
-            int dt = gFrameStep;
+            int dt = g_frame_step;
             if (sl > 0)
                 sl -= dt;
             else
-                UpdateLidState();
+                update_lid_state();
         }
-        gWaitingForFrame = 1;
-        WaitForNextFrame();
-        gWaitingForFrame = 0;
-        gVBlanksThisFrame = 0;
-        if (gSoundInitialized != 0)
-            Sound_Update();
+        g_waiting_for_frame = 1;
+        wait_for_next_frame();
+        g_waiting_for_frame = 0;
+        g_v_blanks_this_frame = 0;
+        if (g_sound_initialized != 0)
+            sound_update();
     }
 }
 }
 
-void RunMainLoop(void) {
+void run_main_loop(void) {
     G2_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
     G2S_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
     do {
         unsigned short v;
-        gMainLoopStep = MAIN_LOOP_STEP_LID;
-        UpdateLidState();
-        gMainLoopStep = MAIN_LOOP_STEP_BEGIN_FRAME;
+        g_main_loop_step = MAIN_LOOP_STEP_LID;
+        update_lid_state();
+        g_main_loop_step = MAIN_LOOP_STEP_BEGIN_FRAME;
         BeginFrame();
-        gMainLoopStep = MAIN_LOOP_STEP_TOUCH;
-        UpdateTouchInfo();
-        gMainLoopStep = MAIN_LOOP_STEP_PAD;
-        UpdatePadData();
-        v = gPadData[gActivePlayerSlot].held;
-        gHeldKeysHistory[gHeldKeysHistoryIndex] = v;
-        gLastHeldKeys = v;
-        gHeldKeysHistoryIndex = (gHeldKeysHistoryIndex + 1) & (HELD_KEYS_HISTORY_COUNT - 1);
-        UpdateSoftReset();
-        gMainLoopStep = MAIN_LOOP_STEP_SPAWN_SCENE;
-        dScene_c::SpawnIfNecessary();
-        gMainLoopStep = MAIN_LOOP_STEP_MANAGERS;
-        fManager_c::mainLoop();
-        gMainLoopStep = MAIN_LOOP_STEP_GRAPH;
-        RunGraphCallback1();
-        gMainLoopStep = MAIN_LOOP_STEP_SWAP;
-        gGlobalTimer = gGlobalTimer + 1;
+        g_main_loop_step = MAIN_LOOP_STEP_TOUCH;
+        update_touch_info();
+        g_main_loop_step = MAIN_LOOP_STEP_PAD;
+        update_pad_data();
+        v = g_pad_data[g_active_player_slot].held;
+        g_held_keys_history[g_held_keys_history_index] = v;
+        g_last_held_keys = v;
+        g_held_keys_history_index = (g_held_keys_history_index + 1) & (HELD_KEYS_HISTORY_COUNT - 1);
+        update_soft_reset();
+        g_main_loop_step = MAIN_LOOP_STEP_SPAWN_SCENE;
+        dScene_c::spawn_if_necessary();
+        g_main_loop_step = MAIN_LOOP_STEP_MANAGERS;
+        FManagerC::main_loop();
+        g_main_loop_step = MAIN_LOOP_STEP_GRAPH;
+        run_graph_callback1();
+        g_main_loop_step = MAIN_LOOP_STEP_SWAP;
+        g_global_timer = g_global_timer + 1;
         OS_DisableIrqMask(OS_IE_V_BLANK);
-        SwapBuffers3d();
-        gWaitingForFrame = 1;
+        swap_buffers3_d();
+        g_waiting_for_frame = 1;
         OS_EnableIrqMask(OS_IE_V_BLANK);
-        gMainLoopStep = MAIN_LOOP_STEP_WAIT_FRAME;
-        WaitForNextFrame();
-        gWaitingForFrame = 0;
-        gMainLoopStep = MAIN_LOOP_STEP_LINK;
-        Link_RunFrame();
-        if ((*(int *)(gDebugSettings + DEBUG_SETTINGS_FLAGS_OFFSET) & DEBUG_KEEP_VBLANK_COUNT) == 0)
-            gVBlanksThisFrame = 0;
-        gMainLoopStep = MAIN_LOOP_STEP_SOUND;
-        if (gSoundInitialized != 0)
-            Sound_Update();
-        if (gLinkStarted != 0 || GetLinkStatus(LINK_STATUS_ERRORS) != 0)
-            Session_Update();
+        g_main_loop_step = MAIN_LOOP_STEP_WAIT_FRAME;
+        wait_for_next_frame();
+        g_waiting_for_frame = 0;
+        g_main_loop_step = MAIN_LOOP_STEP_LINK;
+        link_run_frame();
+        if ((*(int *)(g_debug_settings + DEBUG_SETTINGS_FLAGS_OFFSET) & DEBUG_KEEP_VBLANK_COUNT) == 0)
+            g_v_blanks_this_frame = 0;
+        g_main_loop_step = MAIN_LOOP_STEP_SOUND;
+        if (g_sound_initialized != 0)
+            sound_update();
+        if (g_link_started != 0 || get_link_status(LINK_STATUS_ERRORS) != 0)
+            session_update();
     } while (1);
 }
 
-unsigned char gBacklightsOffForLid[0x54];
+unsigned char g_backlights_off_for_lid[0x54];

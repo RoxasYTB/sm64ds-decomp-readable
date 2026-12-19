@@ -4,14 +4,14 @@
 #include "nitro/os/os_startup.h"
 
 extern "C" {
-extern void PutStartupNewlines(void);
-extern void RegisterCardPulledOutCallback(void);
+extern void put_startup_newlines(void);
+extern void register_card_pulled_out_callback(void);
 
 void NitroStartUp(void) {
     OS_Init();
-    PutStartupNewlines();
-    RegisterCardPulledOutCallback();
-    mHeap::Heap_t::InitializeRootHeap();
-    Memory::rootHeapPtr->SetNodeID(1);
+    put_startup_newlines();
+    register_card_pulled_out_callback();
+    mHeap::Heap_t::initialize_root_heap();
+    Memory::root_heap_ptr->set_node_id(1);
 }
 }

@@ -4,23 +4,23 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_Destroy(Ov007Picker *picker) {
-    Picker_Clear(picker, 1);
-    MenuMem_Free(picker->groupPoints);
-    MenuMem_Free(picker->groupPointCopies);
-    MenuMem_Free(picker->groups);
-    MenuMem_Free(picker->pointLists);
-    MenuMem_Free(picker->headLinkGroups);
-    MenuMem_Free(picker->tailLinkGroups);
-    MenuMem_Free(picker->headLinkPoints);
-    MenuMem_Free(picker->tailLinkPoints);
-    MenuMem_Free(picker->groupLinks);
-    MenuMem_Free(picker->headLinks);
-    MenuMem_Free(picker->tailLinks);
-    Follower_Free(picker->posPoint);
-    Follower_Free(picker->anchorPoint);
-    Link_Free(picker->link);
-    StrokePath_Destroy(picker->path);
-    MenuMem_Free(picker->pathPoints);
-    MenuMem_Free(picker);
+void picker_destroy(Ov007Picker *picker) {
+    picker_clear(picker, 1);
+    menu_mem_free(picker->group_points);
+    menu_mem_free(picker->group_point_copies);
+    menu_mem_free(picker->groups);
+    menu_mem_free(picker->point_lists);
+    menu_mem_free(picker->head_link_groups);
+    menu_mem_free(picker->tail_link_groups);
+    menu_mem_free(picker->head_link_points);
+    menu_mem_free(picker->tail_link_points);
+    menu_mem_free(picker->group_links);
+    menu_mem_free(picker->head_links);
+    menu_mem_free(picker->tail_links);
+    follower_free(picker->pos_point);
+    follower_free(picker->anchor_point);
+    link_free(picker->link);
+    stroke_path_destroy(picker->path);
+    menu_mem_free(picker->path_points);
+    menu_mem_free(picker);
 }

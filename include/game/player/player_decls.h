@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-extern int DrawAimMarker(char*);
+extern int draw_aim_marker(char*);
 
 #ifdef __cplusplus
 }

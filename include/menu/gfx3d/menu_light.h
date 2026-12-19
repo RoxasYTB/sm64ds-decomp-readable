@@ -11,13 +11,13 @@ typedef struct Ov007Light {
     VecFx32 target;
     VecFx32 source;
 
-    s16 dirX;
-    s16 dirY;
-    s16 dirZ;
+    s16 dir_x;
+    s16 dir_y;
+    s16 dir_z;
     u16 color;
     int enabled;
 } Ov007Light;
 
-typedef char Ov007Light_size_must_be_0x28[sizeof(Ov007Light) == 0x28 ? 1 : -1];
+typedef char Ov007LightSizeMustBe0x28[sizeof(Ov007Light) == 0x28 ? 1 : -1];
 
 #endif

@@ -1,4 +1,4 @@
-enum d_a_obj_km3_kurumajiku_AssetId {
+enum DAObjKm3KurumajikuAssetId {
     ASSET_KM3_KURUMAJIKU_BMD = 0x0681,
     ASSET_KM3_KURUMAJIKU_KCL = 0x0682
 };
@@ -7,25 +7,25 @@ enum d_a_obj_km3_kurumajiku_AssetId {
 #include "engine/collision/surface_params.h"
 #include "game/actors/platform/rickshaw_axle.h"
 
-extern ModelFile gKm3KurumajikuModelFile;
-extern ClsnFile gKm3KurumajikuCollisionFile;
-extern CLPS_Block gKm3KurumajikuClps;
+extern ModelFile g_km3_kurumajiku_model_file;
+extern ClsnFile g_km3_kurumajiku_collision_file;
+extern CLPSBlock g_km3_kurumajiku_clps;
 
-daObjKurumajiku_c::Resources gKm3KurumajikuResources = {
-    &gKm3KurumajikuModelFile, &gKm3KurumajikuCollisionFile,
-    &gKm3KurumajikuClps};
+daObjKurumajiku_c::Resources g_km3_kurumajiku_resources = {
+    &g_km3_kurumajiku_model_file, &g_km3_kurumajiku_collision_file,
+    &g_km3_kurumajiku_clps};
 
 #include "game/actors/platform/sky_rickshaw_axle.h"
 #include "game/actor/spawn_params.h"
 
-enum { kCartActorId = 0x97 };
+enum { CART_ACTOR_ID = 0x97 };
 
-daObjKm3_Kurumajiku_c *daObjKm3_Kurumajiku_c_classInit() {
+daObjKm3_Kurumajiku_c *da_obj_km3_kurumajiku_c_class_init() {
     return new daObjKm3_Kurumajiku_c();
 }
 
-extern "C" SpawnInfo<daObjKm3_Kurumajiku_c> g_profile_KM3_KURUMAJIKU = {
-    daObjKm3_Kurumajiku_c_classInit,
+extern "C" SpawnInfo<daObjKm3_Kurumajiku_c> g_profile_km3_kurumajiku = {
+    da_obj_km3_kurumajiku_c_class_init,
     0x0098,
     0x00df,
     2,
@@ -34,13 +34,13 @@ extern "C" SpawnInfo<daObjKm3_Kurumajiku_c> g_profile_KM3_KURUMAJIKU = {
     0x01000000,
     0};
 
-s32 daObjKm3_Kurumajiku_c::InitResources() {
-    return InitResourcesFrom(&gKm3KurumajikuResources, kCartActorId);
+s32 daObjKm3_Kurumajiku_c::init_resources() {
+    return init_resources_from(&g_km3_kurumajiku_resources, CART_ACTOR_ID);
 }
 
-s32 daObjKm3_Kurumajiku_c::CleanupResources() {
-    return CleanupResourcesFrom(&gKm3KurumajikuResources);
+s32 daObjKm3_Kurumajiku_c::cleanup_resources() {
+    return cleanup_resources_from(&g_km3_kurumajiku_resources);
 }
 
-ModelFile gKm3KurumajikuModelFile(ASSET_KM3_KURUMAJIKU_BMD);
-ClsnFile gKm3KurumajikuCollisionFile(ASSET_KM3_KURUMAJIKU_KCL);
+ModelFile g_km3_kurumajiku_model_file(ASSET_KM3_KURUMAJIKU_BMD);
+ClsnFile g_km3_kurumajiku_collision_file(ASSET_KM3_KURUMAJIKU_KCL);

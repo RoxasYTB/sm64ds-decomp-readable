@@ -1,4 +1,4 @@
-enum d_a_obj_hs_billboard_AssetId {
+enum DAObjHsBillboardAssetId {
     ASSET_HS_B_STAR_BMD = 0x061c,
     ASSET_HS_MOON_BMD = 0x061d,
     ASSET_HS_STAR_BMD = 0x061e,
@@ -10,7 +10,7 @@ enum d_a_obj_hs_billboard_AssetId {
 #include "engine/model/model_file.h"
 #include "engine/math/matrix_stack.h"
 
-enum d_a_obj_hs_billboard_ActorId {
+enum DAObjHsBillboardActorId {
     ACTOR_HS_MOON = 302,
     ACTOR_HS_STAR = 303,
     ACTOR_HS_Y_STAR = 304,
@@ -22,71 +22,71 @@ enum d_a_obj_hs_billboard_ActorId {
 #define HS_BILLBOARD_Y_STAR 2
 #define HS_BILLBOARD_B_STAR 3
 
-extern SharedFilePtr *const sHsBillboardModelFiles[4];
+extern SharedFilePtr *const s_hs_billboard_model_files[4];
 
-daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_MOON() {
+daObjHsBillboard_c *da_obj_hs_billboard_c_class_init_hs_moon() {
     return new daObjHsBillboard_c();
 }
 
-daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_STAR() {
+daObjHsBillboard_c *da_obj_hs_billboard_c_class_init_hs_star() {
     return new daObjHsBillboard_c();
 }
 
-daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_Y_STAR() {
+daObjHsBillboard_c *da_obj_hs_billboard_c_class_init_hs_y_star() {
     return new daObjHsBillboard_c();
 }
 
-daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_B_STAR() {
+daObjHsBillboard_c *da_obj_hs_billboard_c_class_init_hs_b_star() {
     return new daObjHsBillboard_c();
 }
 
-int daObjHsBillboard_c::InitResources() {
+int daObjHsBillboard_c::init_resources() {
     switch (actorID) {
     case ACTOR_HS_MOON:
-        mVariant = HS_BILLBOARD_MOON;
+        m_variant = HS_BILLBOARD_MOON;
         break;
     case ACTOR_HS_STAR:
-        mVariant = HS_BILLBOARD_STAR;
+        m_variant = HS_BILLBOARD_STAR;
         break;
     case ACTOR_HS_Y_STAR:
-        mVariant = HS_BILLBOARD_Y_STAR;
+        m_variant = HS_BILLBOARD_Y_STAR;
         break;
     case ACTOR_HS_B_STAR:
-        mVariant = HS_BILLBOARD_B_STAR;
+        m_variant = HS_BILLBOARD_B_STAR;
         break;
     }
 
-    BMD_File *file = dExtSimpleModel_c::LoadFile(*sHsBillboardModelFiles[mVariant]);
-    mModel.SetFile(file, 1, -1);
-    UpdateModelTransform();
+    BMDFile *file = dExtSimpleModel_c::load_file(*s_hs_billboard_model_files[m_variant]);
+    m_model.set_file(file, 1, -1);
+    update_model_transform();
     return 1;
 }
 
 int daObjHsBillboard_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjHsBillboard_c::CleanupResources() {
-    sHsBillboardModelFiles[mVariant]->Release();
+int daObjHsBillboard_c::cleanup_resources() {
+    s_hs_billboard_model_files[m_variant]->Release();
     return 1;
 }
 
-void daObjHsBillboard_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjHsBillboard_c::update_model_transform() {
+    matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile gHsMoonModelFile(ASSET_HS_MOON_BMD);
-ModelFile gHsStarModelFile(ASSET_HS_STAR_BMD);
-ModelFile gHsYStarModelFile(ASSET_HS_Y_STAR_BMD);
-ModelFile gHsBStarModelFile(ASSET_HS_B_STAR_BMD);
+ModelFile g_hs_moon_model_file(ASSET_HS_MOON_BMD);
+ModelFile g_hs_star_model_file(ASSET_HS_STAR_BMD);
+ModelFile g_hs_y_star_model_file(ASSET_HS_Y_STAR_BMD);
+ModelFile g_hs_b_star_model_file(ASSET_HS_B_STAR_BMD);
 
-extern SharedFilePtr *const sHsBillboardModelFiles[4] = {
-    &gHsMoonModelFile,
-    &gHsStarModelFile,
-    &gHsYStarModelFile,
-    &gHsBStarModelFile,
+extern SharedFilePtr *const s_hs_billboard_model_files[4] = {
+    &g_hs_moon_model_file,
+    &g_hs_star_model_file,
+    &g_hs_y_star_model_file,
+    &g_hs_b_star_model_file,
 };

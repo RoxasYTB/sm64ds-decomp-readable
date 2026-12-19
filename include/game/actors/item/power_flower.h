@@ -9,50 +9,50 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daObjPowerUpItem_c : dActor_c {
-    dExtSimpleModel_c mCloseModel;
+    dExtSimpleModel_c m_close_model;
 
-    dExtSimpleModel_c mOpenModel;
+    dExtSimpleModel_c m_open_model;
 
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMat;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_mat;
 
-    dCcAc_c mdCcAc_c;
+    dCcAc_c md_cc_ac_c;
 
-    dBgCh_Actr mWithMeshClsn;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    s32 mGroundY;
+    s32 m_ground_y;
 
-    s32 mState;
+    s32 m_state;
 
-    u32 mEffectHandle;
+    u32 m_effect_handle;
 
-    u16 mWobbleAngle;
+    u16 m_wobble_angle;
 
-    u8  mLifeTimer;
-    u8  mWobbleTimer;
+    u8  m_life_timer;
+    u8  m_wobble_timer;
 
     virtual ~daObjPowerUpItem_c();
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual s32  OnYoshiTryEat();
+    virtual s32  on_yoshi_try_eat();
 
-    void BeginLaunched();
-    void StateLaunched();
-    void BeginOpening();
-    void StateOpening();
-    void BeginResting();
-    void StateResting();
-    void SetState(int i);
-    void UpdateState();
+    void begin_launched();
+    void state_launched();
+    void begin_opening();
+    void state_opening();
+    void begin_resting();
+    void state_resting();
+    void set_state(int i);
+    void update_state();
 
-    void CheckPickup();
-    void DropShadow();
-    void UpdateMatrices();
+    void check_pickup();
+    void drop_shadow();
+    void update_matrices();
 };
 
-typedef char daObjPowerUpItem_c_size_must_be_0x3cc[sizeof(daObjPowerUpItem_c) == 0x3cc ? 1 : -1];
+typedef char DaObjPowerUpItemCSizeMustBe0x3cc[sizeof(daObjPowerUpItem_c) == 0x3cc ? 1 : -1];
 
 #endif

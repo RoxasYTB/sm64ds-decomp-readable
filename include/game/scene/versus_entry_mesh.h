@@ -5,79 +5,79 @@
 #include "nitro/fx/fx_types.h"
 #include "engine/math/matrix_types.h"
 
-struct BMD_File;
+struct BMDFile;
 
 typedef struct EntryMeshVertex {
     VecFx32 pos;
     s32 dist;
 
     u32 normal;
-    u32 texCoord;
+    u32 tex_coord;
 } EntryMeshVertex;
 
 typedef struct EntryMeshMaterial {
     u32 texAddr;
     u32 pltAddr;
-    u32 difAmb;
-    u32 speEmi;
+    u32 dif_amb;
+    u32 spe_emi;
     u32 param;
 } EntryMeshMaterial;
 
 struct EntryMesh;
-typedef void (EntryMesh::*EntryMeshHandler)();
+typedef void (EntryMesh::*entry_mesh_handler)();
 
 struct EntryMesh {
-    VecFx32 mPos;
-    s16 mAngleX;
-    s16 mAngleY;
-    s16 mAngleZ;
+    VecFx32 m_pos;
+    s16 m_angle_x;
+    s16 m_angle_y;
+    s16 m_angle_z;
     u8 pad_12[2];
 
-    Matrix4x3 mMtx;
+    Matrix4x3 m_mtx;
 
-    Matrix4x3 mInvMtx;
+    Matrix4x3 m_inv_mtx;
 
-    VecFx32 mRippleCenter;
-    EntryMeshVertex *mVertices;
+    VecFx32 m_ripple_center;
+    EntryMeshVertex *m_vertices;
 
-    EntryMeshHandler *mState;
-    EntryMeshMaterial mMaterial;
+    entry_mesh_handler *m_state;
+    EntryMeshMaterial m_material;
     u8 pad_9c[4];
 
-    s16 mRipplePhase;
+    s16 m_ripple_phase;
 
-    u16 mRippleTimer;
-    u16 mNumVertices;
+    u16 m_ripple_timer;
+    u16 m_num_vertices;
 
-    u8 mGridDim[2];
+    u8 m_grid_dim[2];
 
-    void SendMaterial();
-    void CalcMatrix();
-    int LoadTexture(BMD_File *);
-    void TouchAt(Vector3 *);
-    void CalcNormals();
-    void PinBorder();
-    int RippleHeight(int);
-    int RippleAmplitude(int);
-    short RipplePhase(int);
-    void CalcDistances();
-    void StartRipple(int, int);
-    void DrawGrid();
-    void UpdateRipple();
-    void InitGrid();
-    int Destroy();
+    void send_material();
+    void calc_matrix();
+    int load_texture(BMDFile *);
+    void touch_at(Vector3 *);
+    void calc_normals();
+    void pin_border();
+    int ripple_height(int);
+    int ripple_amplitude(int);
+    short ripple_phase(int);
+    void calc_distances();
+    void start_ripple(int, int);
+    void draw_grid();
+    void update_ripple();
+    void init_grid();
+    int destroy();
     int Render();
     int Behavior();
     int Init(const Vector3 *, int);
 };
 
-typedef char EntryMeshVertex_size_must_be_0x18[sizeof(EntryMeshVertex) == 0x18 ? 1 : -1];
-typedef char EntryMeshMaterial_size_must_be_0x14[sizeof(EntryMeshMaterial) == 0x14 ? 1 : -1];
-typedef char EntryMesh_size_must_be_0xa8[sizeof(EntryMesh) == 0xa8 ? 1 : -1];
-typedef char EntryMesh_mMtx_must_be_at_0x14[(int)&((EntryMesh *)0)->mMtx == 0x14 ? 1 : -1];
+typedef char EntryMeshVertexSizeMustBe0x18[sizeof(EntryMeshVertex) == 0x18 ? 1 : -1];
+typedef char EntryMeshMaterialSizeMustBe0x14[sizeof(EntryMeshMaterial) == 0x14 ? 1 : -1];
+typedef char EntryMeshSizeMustBe0xa8[sizeof(EntryMesh) == 0xa8 ? 1 : -1];
+typedef char EntryMeshMMtxMustBeAt0x14[(int)&((EntryMesh *)0)->m_mtx == 0x14 ? 1 : -1];
 typedef char
-    EntryMesh_mVertices_must_be_at_0x80[(int)&((EntryMesh *)0)->mVertices == 0x80 ? 1 : -1];
+    EntryMeshMVerticesMustBeAt0x80[(int)&((EntryMesh *)0)->m_vertices == 0x80 ? 1 : -1];
 typedef char
-    EntryMesh_mRippleTimer_must_be_at_0xa2[(int)&((EntryMesh *)0)->mRippleTimer == 0xa2 ? 1 : -1];
+    EntryMeshMRippleTimerMustBeAt0xa2[(int)&((EntryMesh *)0)->m_ripple_timer == 0xa2 ? 1 : -1];
 
 #endif

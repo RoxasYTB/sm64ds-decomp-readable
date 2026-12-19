@@ -1,4 +1,4 @@
-enum dScMgPachinko2_c_AssetId {
+enum DScMgPachinko2CAssetId {
     ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN = 0x0005,
     ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN = 0x005c,
     ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN = 0x005d,
@@ -222,7 +222,7 @@ enum dScMgPachinko2_c_AssetId {
 #define BALL_SCORED    7
 
 namespace Sound {
-void PlayBank2_2D(unsigned int id);
+void play_bank2_2_d(unsigned int id);
 }
 
 typedef void (dScMgPachinko2_c::*PMF)(int);
@@ -231,33 +231,33 @@ struct Entry {
     PMF pmf;
 };
 
-#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define PACHINKO_RAND(n) (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 extern "C" {
-extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
-extern int Mg_RenderSpriteBothScaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
-extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
-extern int Mg_GetSubmittedScore(void);
-extern int Mg_IsNewRecord(void);
-extern int Mg_GetTopRecord(void);
-extern void Mg_DrawTopLeftCounter(int score);
-extern void Mg_DrawTopRightCounter(int, int);
-extern void Mg_DrawTopCenterCounter(int a0);
-extern void Mg_SubmitScore(int self);
-extern void Mg_SetTopScreenYOffset(int);
-extern void Mg_SetSharedState(int);
-extern void FreeGfxSlotsById(int n);
-extern void PlayBank2AtScreenX(int, int);
-extern void *LoadFile(int handle);
-extern void Deallocate(void *);
-extern void DecompressLZ16(void *src, void *dst);
+extern void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern int mg_render_sprite_both_scaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
+extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
+extern int mg_get_submitted_score(void);
+extern int mg_is_new_record(void);
+extern int mg_get_top_record(void);
+extern void mg_draw_top_left_counter(int score);
+extern void mg_draw_top_right_counter(int, int);
+extern void mg_draw_top_center_counter(int a0);
+extern void mg_submit_score(int self);
+extern void mg_set_top_screen_y_offset(int);
+extern void mg_set_shared_state(int);
+extern void free_gfx_slots_by_id(int n);
+extern void play_bank2_at_screen_x(int, int);
+extern void *load_file(int handle);
+extern void deallocate(void *);
+extern void decompress_lz16(void *src, void *dst);
 
 extern void GX_LoadBG3Scr(void *, u32, u32);
 
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
-extern OamAttr *sPachinkoPipeSprites[];
-OamAttr sPachinko2SparkSprite0[11] = {
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
+extern OamAttr *s_pachinko_pipe_sprites[];
+OamAttr s_pachinko2_spark_sprite0[11] = {
     {0x00f0, 0x41e9, 0x501a, 0x0000}, {0x00f4, 0x41f4, 0x501c, 0x0000},
     {0x80f4, 0x0004, 0x501e, 0x0000}, {0x4004, 0x01f4, 0x505c, 0x0000},
     {0x0004, 0x0004, 0x505e, 0x0000}, {0x00e9, 0x41fc, 0x5018, 0x0000},
@@ -265,173 +265,173 @@ OamAttr sPachinko2SparkSprite0[11] = {
     {0x40ff, 0x0001, 0x505c, 0x0000}, {0x00ff, 0x0011, 0x505e, 0x0000},
     {0x00ed, 0x41f2, 0x501a, 0xffff},
 };
-OamAttr sPachinko2SparkSprite1[9] = {
+OamAttr s_pachinko2_spark_sprite1[9] = {
     {0x00f3, 0x41f8, 0x501a, 0x0000}, {0x00ea, 0x41e8, 0x5018, 0x0000},
     {0x00e9, 0x0001, 0x5058, 0x0000}, {0x00ed, 0x4007, 0x501a, 0x0000},
     {0x00e4, 0x61f3, 0x5018, 0x0000}, {0x00e7, 0x41f1, 0x501c, 0x0000},
     {0x80e7, 0x0001, 0x501e, 0x0000}, {0x40f7, 0x01f1, 0x505c, 0x0000},
     {0x00f7, 0x0001, 0x505e, 0xffff},
 };
-OamAttr sPachinko2SparkSprite2[5] = {
+OamAttr s_pachinko2_spark_sprite2[5] = {
     {0x00ee, 0x41f9, 0x5018, 0x0000}, {0x00e6, 0x01ea, 0x5058, 0x0000},
     {0x00e1, 0x0002, 0x5078, 0x0000}, {0x00e5, 0x4009, 0x5018, 0x0000},
     {0x00e0, 0x31f6, 0x5078, 0xffff},
 };
-OamAttr sPachinko2SparkSprite3[5] = {
+OamAttr s_pachinko2_spark_sprite3[5] = {
     {0x00f1, 0x01fe, 0x5058, 0x0000}, {0x00e5, 0x01eb, 0x5078, 0x0000},
     {0x00e1, 0x0004, 0x5059, 0x0000}, {0x00ea, 0x000c, 0x5078, 0x0000},
     {0x00df, 0x01f6, 0x5059, 0xffff},
 };
-OamAttr *sPachinko2SparkSprites[] = {sPachinko2SparkSprite0, sPachinko2SparkSprite1, sPachinko2SparkSprite2,
-                                     sPachinko2SparkSprite3};
-OamAttr sPachinko2PaddleOam[4] = {
+OamAttr *s_pachinko2_spark_sprites[] = {s_pachinko2_spark_sprite0, s_pachinko2_spark_sprite1, s_pachinko2_spark_sprite2,
+                                     s_pachinko2_spark_sprite3};
+OamAttr s_pachinko2_paddle_oam[4] = {
     {0x0000, 0x8008, 0x1090, 0x0000},
     {0x4001, 0x91d8, 0x1090, 0x0000},
     {0x4011, 0x81d8, 0x10d0, 0x0000},
     {0x40ee, 0xc1e0, 0x3098, 0xffff},
 };
-OamAttr *sPachinko2PaddleSprite = sPachinko2PaddleOam;
-OamAttr sPachinko2BallOam = {0x00f0, 0x81f0, 0x7158, 0xffff};
-OamAttr *sPachinko2BallSprite = &sPachinko2BallOam;
-OamAttr sPachinko2BallCountSprite0[3] = {
+OamAttr *s_pachinko2_paddle_sprite = s_pachinko2_paddle_oam;
+OamAttr s_pachinko2_ball_oam = {0x00f0, 0x81f0, 0x7158, 0xffff};
+OamAttr *s_pachinko2_ball_sprite = &s_pachinko2_ball_oam;
+OamAttr s_pachinko2_ball_count_sprite0[3] = {
     {0x40f0, 0x81f0, 0x716c, 0x0000},
     {0x4000, 0x41f0, 0x71ac, 0x0000},
     {0x4000, 0x81f0, 0x61cc, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite1[3] = {
+OamAttr s_pachinko2_ball_count_sprite1[3] = {
     {0x40f1, 0x81f0, 0x7174, 0x0000},
     {0x4001, 0x41f0, 0x71b4, 0x0000},
     {0x4000, 0x81f0, 0x61d0, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite2[3] = {
+OamAttr s_pachinko2_ball_count_sprite2[3] = {
     {0x40f0, 0x81f0, 0x7170, 0x0000},
     {0x4000, 0x41f0, 0x71b0, 0x0000},
     {0x40fe, 0x81f0, 0x61d4, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite3[3] = {
+OamAttr s_pachinko2_ball_count_sprite3[3] = {
     {0x40f2, 0x81f0, 0x7174, 0x0000},
     {0x4002, 0x41f0, 0x71b4, 0x0000},
     {0x4000, 0x81f0, 0x61d8, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite4[3] = {
+OamAttr s_pachinko2_ball_count_sprite4[3] = {
     {0x40f0, 0x91f0, 0x716c, 0x0000},
     {0x4000, 0x51f0, 0x71ac, 0x0000},
     {0x4000, 0x91f0, 0x61cc, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite5[3] = {
+OamAttr s_pachinko2_ball_count_sprite5[3] = {
     {0x40f1, 0x91f0, 0x7174, 0x0000},
     {0x4001, 0x51f0, 0x71b4, 0x0000},
     {0x4000, 0x91f0, 0x61d0, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite6[3] = {
+OamAttr s_pachinko2_ball_count_sprite6[3] = {
     {0x40f0, 0x91f0, 0x7170, 0x0000},
     {0x4000, 0x51f0, 0x71b0, 0x0000},
     {0x40fe, 0x91f0, 0x61d4, 0xffff},
 };
-OamAttr sPachinko2BallCountSprite7[3] = {
+OamAttr s_pachinko2_ball_count_sprite7[3] = {
     {0x40f2, 0x91f0, 0x7174, 0x0000},
     {0x4002, 0x51f0, 0x71b4, 0x0000},
     {0x4000, 0x91f0, 0x61d8, 0xffff},
 };
-OamAttr *sPachinko2BallCountSprites[] = {
-    sPachinko2BallCountSprite0, sPachinko2BallCountSprite1, sPachinko2BallCountSprite2, sPachinko2BallCountSprite3,
-    sPachinko2BallCountSprite4, sPachinko2BallCountSprite5, sPachinko2BallCountSprite6, sPachinko2BallCountSprite7,
+OamAttr *s_pachinko2_ball_count_sprites[] = {
+    s_pachinko2_ball_count_sprite0, s_pachinko2_ball_count_sprite1, s_pachinko2_ball_count_sprite2, s_pachinko2_ball_count_sprite3,
+    s_pachinko2_ball_count_sprite4, s_pachinko2_ball_count_sprite5, s_pachinko2_ball_count_sprite6, s_pachinko2_ball_count_sprite7,
 };
-extern const u8 sPachinko2CupHopRightStartFrames[4] = {6, 5, 4, 0};
-extern const u8 sPachinko2CupHopLeftStartFrames[4] = {4, 5, 6, 0};
-extern const unsigned char sPachinko2BallWalkOffSprites[4] = {1, 2, 3, 4};
-extern const unsigned char sPachinko2PaddleCountPerLanes[8] = {2, 2, 2, 2, 2, 2, 0, 0};
-extern const u8 sPachinko2CupHopLeftFrames[8] = {0, 1, 2, 3, 2, 1, 0, 0};
-extern const u8 sPachinko2CupHopRightFrames[8] = {7, 8, 9, 10, 9, 8, 0, 0};
-extern const unsigned char sPachinko2CupWaitFrames[8] = {11, 12, 13, 14, 15, 14, 13, 12};
-extern const unsigned char sPachinko2CupWaitTimes[8] = {4, 2, 3, 2, 4, 2, 3, 2};
-extern const int sPachinko2CupX[2] = {0x40, 0xc0};
-extern const int sPachinko2CrossRowY[2] = {0xffffff98, 0xffffff68};
-extern const int sPachinko2PaddleFlyAwayVX[3] = {0x400, 0xfffffc00, 0x0};
+extern const u8 s_pachinko2_cup_hop_right_start_frames[4] = {6, 5, 4, 0};
+extern const u8 s_pachinko2_cup_hop_left_start_frames[4] = {4, 5, 6, 0};
+extern const unsigned char s_pachinko2_ball_walk_off_sprites[4] = {1, 2, 3, 4};
+extern const unsigned char s_pachinko2_paddle_count_per_lanes[8] = {2, 2, 2, 2, 2, 2, 0, 0};
+extern const u8 s_pachinko2_cup_hop_left_frames[8] = {0, 1, 2, 3, 2, 1, 0, 0};
+extern const u8 s_pachinko2_cup_hop_right_frames[8] = {7, 8, 9, 10, 9, 8, 0, 0};
+extern const unsigned char s_pachinko2_cup_wait_frames[8] = {11, 12, 13, 14, 15, 14, 13, 12};
+extern const unsigned char s_pachinko2_cup_wait_times[8] = {4, 2, 3, 2, 4, 2, 3, 2};
+extern const int s_pachinko2_cup_x[2] = {0x40, 0xc0};
+extern const int s_pachinko2_cross_row_y[2] = {0xffffff98, 0xffffff68};
+extern const int s_pachinko2_paddle_fly_away_vx[3] = {0x400, 0xfffffc00, 0x0};
 
-extern const unsigned short sPachinko2CupWaitFramesCup0[8] = {16, 19, 20, 19, 20, 19, 16, 0};
-extern const unsigned short sPachinko2CupWaitFramesCup1[8] = {16, 17, 18, 17, 18, 17, 16, 0};
-extern const unsigned short sPachinko2CupWaitTimesAlt[8] = {5, 5, 80, 8, 80, 5, 75, 0};
-extern const s32 sPachinko2CupRightStops[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
-extern const s32 sPachinko2CupLeftStops[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
+extern const unsigned short s_pachinko2_cup_wait_frames_cup0[8] = {16, 19, 20, 19, 20, 19, 16, 0};
+extern const unsigned short s_pachinko2_cup_wait_frames_cup1[8] = {16, 17, 18, 17, 18, 17, 16, 0};
+extern const unsigned short s_pachinko2_cup_wait_times_alt[8] = {5, 5, 80, 8, 80, 5, 75, 0};
+extern const s32 s_pachinko2_cup_right_stops[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
+extern const s32 s_pachinko2_cup_left_stops[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 
-extern const int sPachinko2PaddleDescendLimitsLaneConfig5[2] = {0xffffff98, 0xffffff68};
-extern const int sPachinko2PaddleSweepLimitsLaneConfig5[2] = {0x00000c00, 0x00000c00};
-extern const int sPachinko2PaddleSweepLimitsLaneConfig2[2] = {0x00002000, 0x00000800};
-extern const int sPachinko2PaddleGatherTargetsLaneConfig3[2] = {0xffffffb0, 0xffffff70};
-extern const int sPachinko2PaddleDescendLimitsLaneConfig4[2] = {0xffffff98, 0xffffff68};
-extern const int sPachinko2PaddleGatherTargetsLaneConfig4[2] = {0xffffffb0, 0xffffff70};
-extern const int sPachinko2PaddleGatherTargetsLaneConfig2[2] = {0xffffffb0, 0xffffff70};
-extern const int sPachinko2PaddleGatherTargetsLaneConfig1[2] = {0xffffffb0, 0xffffff70};
-extern const int sPachinko2PaddleGatherTargetsLaneConfig0[2] = {0xffffffb0, 0xffffff70};
-extern const int sPachinko2PaddleGatherTargetsLaneConfig5[2] = {0xffffffb0, 0xffffff70};
-extern const int sPachinko2PaddleSweepLimitsLaneConfig4[2] = {0x00000c00, 0x00000c00};
-extern const int sPachinko2PaddleSweepLimitsLaneConfig3[2] = {0x00000c00, 0x00000c00};
-extern const int sPachinko2PaddleSweepLimitsLaneConfig1[2] = {0x00000c00, 0x00000c00};
-extern const int sPachinko2PaddleSweepLimitsLaneConfig0[2] = {0x00000c00, 0x00000c00};
-extern const int sPachinko2PaddleDescendLimitsLaneConfig3[2] = {0xffffff80, 0xffffff80};
-extern const int sPachinko2PaddleDescendLimitsLaneConfig2[2] = {0xffffffb8, 0xffffff58};
-extern const int sPachinko2PaddleDescendLimitsLaneConfig1[2] = {0xffffff80, 0xffffff80};
-extern const int sPachinko2PaddleDescendLimitsLaneConfig0[2] = {0xffffffb8, 0xffffff58};
-const int *sPachinko2PaddleDescendLimits[6] = {
-    sPachinko2PaddleDescendLimitsLaneConfig0, sPachinko2PaddleDescendLimitsLaneConfig1, sPachinko2PaddleDescendLimitsLaneConfig2,
-    sPachinko2PaddleDescendLimitsLaneConfig3, sPachinko2PaddleDescendLimitsLaneConfig4, sPachinko2PaddleDescendLimitsLaneConfig5,
+extern const int s_pachinko2_paddle_descend_limits_lane_config5[2] = {0xffffff98, 0xffffff68};
+extern const int s_pachinko2_paddle_sweep_limits_lane_config5[2] = {0x00000c00, 0x00000c00};
+extern const int s_pachinko2_paddle_sweep_limits_lane_config2[2] = {0x00002000, 0x00000800};
+extern const int s_pachinko2_paddle_gather_targets_lane_config3[2] = {0xffffffb0, 0xffffff70};
+extern const int s_pachinko2_paddle_descend_limits_lane_config4[2] = {0xffffff98, 0xffffff68};
+extern const int s_pachinko2_paddle_gather_targets_lane_config4[2] = {0xffffffb0, 0xffffff70};
+extern const int s_pachinko2_paddle_gather_targets_lane_config2[2] = {0xffffffb0, 0xffffff70};
+extern const int s_pachinko2_paddle_gather_targets_lane_config1[2] = {0xffffffb0, 0xffffff70};
+extern const int s_pachinko2_paddle_gather_targets_lane_config0[2] = {0xffffffb0, 0xffffff70};
+extern const int s_pachinko2_paddle_gather_targets_lane_config5[2] = {0xffffffb0, 0xffffff70};
+extern const int s_pachinko2_paddle_sweep_limits_lane_config4[2] = {0x00000c00, 0x00000c00};
+extern const int s_pachinko2_paddle_sweep_limits_lane_config3[2] = {0x00000c00, 0x00000c00};
+extern const int s_pachinko2_paddle_sweep_limits_lane_config1[2] = {0x00000c00, 0x00000c00};
+extern const int s_pachinko2_paddle_sweep_limits_lane_config0[2] = {0x00000c00, 0x00000c00};
+extern const int s_pachinko2_paddle_descend_limits_lane_config3[2] = {0xffffff80, 0xffffff80};
+extern const int s_pachinko2_paddle_descend_limits_lane_config2[2] = {0xffffffb8, 0xffffff58};
+extern const int s_pachinko2_paddle_descend_limits_lane_config1[2] = {0xffffff80, 0xffffff80};
+extern const int s_pachinko2_paddle_descend_limits_lane_config0[2] = {0xffffffb8, 0xffffff58};
+const int *s_pachinko2_paddle_descend_limits[6] = {
+    s_pachinko2_paddle_descend_limits_lane_config0, s_pachinko2_paddle_descend_limits_lane_config1, s_pachinko2_paddle_descend_limits_lane_config2,
+    s_pachinko2_paddle_descend_limits_lane_config3, s_pachinko2_paddle_descend_limits_lane_config4, s_pachinko2_paddle_descend_limits_lane_config5,
 };
-const int *sPachinko2PaddleSweepLimits[6] = {
-    sPachinko2PaddleSweepLimitsLaneConfig0, sPachinko2PaddleSweepLimitsLaneConfig1, sPachinko2PaddleSweepLimitsLaneConfig2,
-    sPachinko2PaddleSweepLimitsLaneConfig3, sPachinko2PaddleSweepLimitsLaneConfig4, sPachinko2PaddleSweepLimitsLaneConfig5,
+const int *s_pachinko2_paddle_sweep_limits[6] = {
+    s_pachinko2_paddle_sweep_limits_lane_config0, s_pachinko2_paddle_sweep_limits_lane_config1, s_pachinko2_paddle_sweep_limits_lane_config2,
+    s_pachinko2_paddle_sweep_limits_lane_config3, s_pachinko2_paddle_sweep_limits_lane_config4, s_pachinko2_paddle_sweep_limits_lane_config5,
 };
-const unsigned short *sPachinko2CupWaitFramesPerCup[2] = {
-    sPachinko2CupWaitFramesCup0,
-    sPachinko2CupWaitFramesCup1,
+const unsigned short *s_pachinko2_cup_wait_frames_per_cup[2] = {
+    s_pachinko2_cup_wait_frames_cup0,
+    s_pachinko2_cup_wait_frames_cup1,
 };
-const int *sPachinko2PaddleGatherTargets[6] = {
-    sPachinko2PaddleGatherTargetsLaneConfig0, sPachinko2PaddleGatherTargetsLaneConfig1, sPachinko2PaddleGatherTargetsLaneConfig2,
-    sPachinko2PaddleGatherTargetsLaneConfig3, sPachinko2PaddleGatherTargetsLaneConfig4, sPachinko2PaddleGatherTargetsLaneConfig5,
+const int *s_pachinko2_paddle_gather_targets[6] = {
+    s_pachinko2_paddle_gather_targets_lane_config0, s_pachinko2_paddle_gather_targets_lane_config1, s_pachinko2_paddle_gather_targets_lane_config2,
+    s_pachinko2_paddle_gather_targets_lane_config3, s_pachinko2_paddle_gather_targets_lane_config4, s_pachinko2_paddle_gather_targets_lane_config5,
 };
 
-extern Entry sPachinko2CupStateTable[];
-extern Entry sPachinko2BallStateTable[];
-extern PMF sPachinko2PaddleStateTable[];
+extern Entry s_pachinko2_cup_state_table[];
+extern Entry s_pachinko2_ball_state_table[];
+extern PMF s_pachinko2_paddle_state_table[];
 }
-extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
-extern int ScreenXToPan(int a);
-extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_play_if_not_active(int a, int b, int c, short d);
+extern int screen_x_to_pan(int a);
+extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
 dScMgPachinko2_c::~dScMgPachinko2_c() {}
 
-void dScMgPachinko2_c::CupSlot_DrawAll() {
+void dScMgPachinko2_c::cup_slot_draw_all() {
     int i;
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
-        if (mCups[i].visible) {
-            Mg_RenderSpriteBoth(sPachinkoPipeSprites[mCups[i].frame], mCups[i].x >> 12,
-                                mCups[i].y >> 12, -1, 2);
+        if (m_cups[i].visible) {
+            mg_render_sprite_both(s_pachinko_pipe_sprites[m_cups[i].frame], m_cups[i].x >> 12,
+                                m_cups[i].y >> 12, -1, 2);
         }
     }
 }
 
-void dScMgPachinko2_c::CupSlot_ResetAll() {
+void dScMgPachinko2_c::cup_slot_reset_all() {
     int i;
 
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
-        mCups[i].armed = 1;
-        mCups[i].lastMove = CUP_NO_LAST_MOVE;
-        mCups[i].hops = 0;
-        mCups[i].repeats = 0;
+        m_cups[i].armed = 1;
+        m_cups[i].last_move = CUP_NO_LAST_MOVE;
+        m_cups[i].hops = 0;
+        m_cups[i].repeats = 0;
     }
 }
 
-void dScMgPachinko2_c::Cup_PickTarget(int k) {
+void dScMgPachinko2_c::cup_pick_target(int k) {
     int found = 0;
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
         int dx, dy;
-        if (mBalls[i].active == 0)
+        if (m_balls[i].active == 0)
             continue;
-        if (mBalls[i].state < BALL_TUMBLE)
+        if (m_balls[i].state < BALL_TUMBLE)
             continue;
-        dx = (mBalls[i].x - mCups[k].x) >> 12;
-        dy = (mBalls[i].y - mCups[k].y) >> 12;
+        dx = (m_balls[i].x - m_cups[k].x) >> 12;
+        dy = (m_balls[i].y - m_cups[k].y) >> 12;
         if (dx < -CUP_SENSE_HALF_WIDTH)
             continue;
         if (dx > CUP_SENSE_HALF_WIDTH)
@@ -446,435 +446,435 @@ void dScMgPachinko2_c::Cup_PickTarget(int k) {
     if (found == 0)
         return;
     if (PACHINKO_COIN_FLIP()) {
-        mCups[k].state = CUP_HOP_RIGHT;
-        mCups[k].phase = 0;
-        mCups[k].vx = CUP_HOP_START_VX;
-        mCups[k].frame = CUP_IDLE_FRAME;
-        mCups[k].animStep = 0;
-        mCups[k].timer = 0;
-        mCups[k].dir = 1;
+        m_cups[k].state = CUP_HOP_RIGHT;
+        m_cups[k].phase = 0;
+        m_cups[k].vx = CUP_HOP_START_VX;
+        m_cups[k].frame = CUP_IDLE_FRAME;
+        m_cups[k].anim_step = 0;
+        m_cups[k].timer = 0;
+        m_cups[k].dir = 1;
     } else {
-        mCups[k].state = CUP_HOP_LEFT;
-        mCups[k].phase = 0;
-        mCups[k].vx = -CUP_HOP_START_VX;
-        mCups[k].frame = CUP_IDLE_FRAME;
-        mCups[k].animStep = 0;
-        mCups[k].timer = 0;
-        mCups[k].dir = 0;
+        m_cups[k].state = CUP_HOP_LEFT;
+        m_cups[k].phase = 0;
+        m_cups[k].vx = -CUP_HOP_START_VX;
+        m_cups[k].frame = CUP_IDLE_FRAME;
+        m_cups[k].anim_step = 0;
+        m_cups[k].timer = 0;
+        m_cups[k].dir = 0;
     }
 }
 
-void dScMgPachinko2_c::Cup_StateDecide(int n) {
-    int moveSideways;
-    moveSideways = 0;
+void dScMgPachinko2_c::cup_state_decide(int n) {
+    int move_sideways;
+    move_sideways = 0;
     if (PACHINKO_COIN_FLIP()) {
-        moveSideways = 1;
+        move_sideways = 1;
         if (PACHINKO_RAND(CUP_LEFT_ONE_IN)) {
-            mCups[n].state = CUP_HOP_RIGHT;
-            mCups[n].vx = CUP_HOP_START_VX;
+            m_cups[n].state = CUP_HOP_RIGHT;
+            m_cups[n].vx = CUP_HOP_START_VX;
         } else {
-            mCups[n].state = CUP_HOP_LEFT;
-            mCups[n].vx = -CUP_HOP_START_VX;
+            m_cups[n].state = CUP_HOP_LEFT;
+            m_cups[n].vx = -CUP_HOP_START_VX;
         }
-        mCups[n].hops = PACHINKO_RAND(CUP_MAX_HOPS) + 1;
+        m_cups[n].hops = PACHINKO_RAND(CUP_MAX_HOPS) + 1;
     } else {
-        mCups[n].state = CUP_WAIT;
-        mCups[n].hops = PACHINKO_COIN_FLIP();
+        m_cups[n].state = CUP_WAIT;
+        m_cups[n].hops = PACHINKO_COIN_FLIP();
     }
 
     {
-        unsigned int lastMove = mCups[n].lastMove;
-        if (lastMove != CUP_NO_LAST_MOVE) {
-            if (moveSideways == lastMove) {
-                mCups[n].repeats += 1;
-                if (mCups[n].repeats >= CUP_MAX_REPEATS) {
-                    if (moveSideways != 0) {
-                        mCups[n].state = CUP_WAIT;
-                        mCups[n].hops = PACHINKO_COIN_FLIP();
-                        moveSideways = 0;
+        unsigned int last_move = m_cups[n].last_move;
+        if (last_move != CUP_NO_LAST_MOVE) {
+            if (move_sideways == last_move) {
+                m_cups[n].repeats += 1;
+                if (m_cups[n].repeats >= CUP_MAX_REPEATS) {
+                    if (move_sideways != 0) {
+                        m_cups[n].state = CUP_WAIT;
+                        m_cups[n].hops = PACHINKO_COIN_FLIP();
+                        move_sideways = 0;
                     } else {
                         if (PACHINKO_COIN_FLIP()) {
-                            mCups[n].state = CUP_HOP_RIGHT;
-                            mCups[n].vx = CUP_HOP_START_VX;
+                            m_cups[n].state = CUP_HOP_RIGHT;
+                            m_cups[n].vx = CUP_HOP_START_VX;
                         } else {
-                            mCups[n].state = CUP_HOP_LEFT;
-                            mCups[n].vx = -CUP_HOP_START_VX;
+                            m_cups[n].state = CUP_HOP_LEFT;
+                            m_cups[n].vx = -CUP_HOP_START_VX;
                         }
-                        mCups[n].hops = PACHINKO_RAND(CUP_MAX_HOPS) + 1;
-                        moveSideways = 1;
+                        m_cups[n].hops = PACHINKO_RAND(CUP_MAX_HOPS) + 1;
+                        move_sideways = 1;
                     }
                 }
             } else {
-                mCups[n].repeats = 0;
+                m_cups[n].repeats = 0;
             }
         }
     }
 
-    mCups[n].lastMove = moveSideways;
-    mCups[n].phase = 0;
-    mCups[n].frame = CUP_IDLE_FRAME;
-    mCups[n].animStep = 0;
-    mCups[n].timer = 0;
-    mCups[n].dir = 1;
+    m_cups[n].last_move = move_sideways;
+    m_cups[n].phase = 0;
+    m_cups[n].frame = CUP_IDLE_FRAME;
+    m_cups[n].anim_step = 0;
+    m_cups[n].timer = 0;
+    m_cups[n].dir = 1;
 }
 
-void dScMgPachinko2_c::Cup_StateHopRight(int i) {
-    int screenX;
+void dScMgPachinko2_c::cup_state_hop_right(int i) {
+    int screen_x;
 
-    if (mCups[i].phase == 1) {
-        mCups[i].timer++;
-        if (mCups[i].timer < CUP_ANIM_TICKS)
+    if (m_cups[i].phase == 1) {
+        m_cups[i].timer++;
+        if (m_cups[i].timer < CUP_ANIM_TICKS)
             return;
-        mCups[i].timer = 0;
-        mCups[i].animStep++;
-        if (mCups[i].animStep >= CUP_LAND_STEPS) {
-            mCups[i].animStep = 0;
-            mCups[i].state = CUP_HOP_LEFT;
-            if (mCups[i].armed != 0) {
-                if (mCups[i].hops != 0) {
-                    mCups[i].phase = 0;
-                    mCups[i].hops--;
+        m_cups[i].timer = 0;
+        m_cups[i].anim_step++;
+        if (m_cups[i].anim_step >= CUP_LAND_STEPS) {
+            m_cups[i].anim_step = 0;
+            m_cups[i].state = CUP_HOP_LEFT;
+            if (m_cups[i].armed != 0) {
+                if (m_cups[i].hops != 0) {
+                    m_cups[i].phase = 0;
+                    m_cups[i].hops--;
                     return;
                 }
             }
-            mCups[i].phase = CUP_PHASE_SETTLE;
+            m_cups[i].phase = CUP_PHASE_SETTLE;
             return;
         }
-        mCups[i].frame = sPachinko2CupHopRightStartFrames[mCups[i].animStep];
+        m_cups[i].frame = s_pachinko2_cup_hop_right_start_frames[m_cups[i].anim_step];
         return;
     }
 
-    mCups[i].timer++;
-    if (mCups[i].timer >= CUP_ANIM_TICKS) {
-        mCups[i].timer = 0;
-        mCups[i].animStep++;
-        if (mCups[i].animStep >= CUP_HOP_ANIM_STEPS)
-            mCups[i].animStep = 0;
-        mCups[i].frame = sPachinko2CupHopRightFrames[mCups[i].animStep];
+    m_cups[i].timer++;
+    if (m_cups[i].timer >= CUP_ANIM_TICKS) {
+        m_cups[i].timer = 0;
+        m_cups[i].anim_step++;
+        if (m_cups[i].anim_step >= CUP_HOP_ANIM_STEPS)
+            m_cups[i].anim_step = 0;
+        m_cups[i].frame = s_pachinko2_cup_hop_right_frames[m_cups[i].anim_step];
     }
 
-    mCups[i].x = mCups[i].x + mCups[i].vx;
-    screenX = mCups[i].x >> 0xc;
+    m_cups[i].x = m_cups[i].x + m_cups[i].vx;
+    screen_x = m_cups[i].x >> 0xc;
 
-    if (mCups[i].phase == CUP_PHASE_SETTLE) {
-        if (screenX >= sPachinko2CupRightStops[i + CUP_STOPS_REST]) {
-            mCups[i].x = sPachinko2CupRightStops[i + CUP_STOPS_REST] << 0xc;
-            mCups[i].vx = 0;
-            mCups[i].phase = 0;
-            mCups[i].state = CUP_INIT;
+    if (m_cups[i].phase == CUP_PHASE_SETTLE) {
+        if (screen_x >= s_pachinko2_cup_right_stops[i + CUP_STOPS_REST]) {
+            m_cups[i].x = s_pachinko2_cup_right_stops[i + CUP_STOPS_REST] << 0xc;
+            m_cups[i].vx = 0;
+            m_cups[i].phase = 0;
+            m_cups[i].state = CUP_INIT;
             return;
         }
     }
 
-    if (screenX >= sPachinko2CupRightStops[i + CUP_STOPS_SLOW]) {
-        if (mCups[i].vx >= CUP_HOP_MIN_VX) {
-            mCups[i].vx = mCups[i].vx - CUP_HOP_ACCEL;
+    if (screen_x >= s_pachinko2_cup_right_stops[i + CUP_STOPS_SLOW]) {
+        if (m_cups[i].vx >= CUP_HOP_MIN_VX) {
+            m_cups[i].vx = m_cups[i].vx - CUP_HOP_ACCEL;
         }
     } else {
-        mCups[i].vx = mCups[i].vx + CUP_HOP_ACCEL;
+        m_cups[i].vx = m_cups[i].vx + CUP_HOP_ACCEL;
     }
 
-    if (screenX < sPachinko2CupRightStops[i])
+    if (screen_x < s_pachinko2_cup_right_stops[i])
         return;
 
-    mCups[i].x = sPachinko2CupRightStops[i] << 0xc;
-    mCups[i].vx = -CUP_BOUNCE_VX;
-    mCups[i].phase++;
-    mCups[i].timer = 0;
-    mCups[i].animStep = 0;
-    mCups[i].frame = sPachinko2CupHopRightStartFrames[0];
+    m_cups[i].x = s_pachinko2_cup_right_stops[i] << 0xc;
+    m_cups[i].vx = -CUP_BOUNCE_VX;
+    m_cups[i].phase++;
+    m_cups[i].timer = 0;
+    m_cups[i].anim_step = 0;
+    m_cups[i].frame = s_pachinko2_cup_hop_right_start_frames[0];
 }
 
-void dScMgPachinko2_c::Cup_StateHopLeft(int i) {
-    int screenX;
+void dScMgPachinko2_c::cup_state_hop_left(int i) {
+    int screen_x;
 
-    if (mCups[i].phase == 1) {
-        mCups[i].timer++;
-        if (mCups[i].timer < CUP_ANIM_TICKS)
+    if (m_cups[i].phase == 1) {
+        m_cups[i].timer++;
+        if (m_cups[i].timer < CUP_ANIM_TICKS)
             return;
-        mCups[i].timer = 0;
-        mCups[i].animStep++;
-        if (mCups[i].animStep >= CUP_LAND_STEPS) {
-            mCups[i].animStep = 0;
-            mCups[i].state = CUP_HOP_RIGHT;
-            if (mCups[i].armed != 0) {
-                if (mCups[i].hops != 0) {
-                    mCups[i].phase = 0;
-                    mCups[i].hops--;
+        m_cups[i].timer = 0;
+        m_cups[i].anim_step++;
+        if (m_cups[i].anim_step >= CUP_LAND_STEPS) {
+            m_cups[i].anim_step = 0;
+            m_cups[i].state = CUP_HOP_RIGHT;
+            if (m_cups[i].armed != 0) {
+                if (m_cups[i].hops != 0) {
+                    m_cups[i].phase = 0;
+                    m_cups[i].hops--;
                     return;
                 }
             }
-            mCups[i].phase = CUP_PHASE_SETTLE;
+            m_cups[i].phase = CUP_PHASE_SETTLE;
             return;
         }
-        mCups[i].frame = sPachinko2CupHopLeftStartFrames[mCups[i].animStep];
+        m_cups[i].frame = s_pachinko2_cup_hop_left_start_frames[m_cups[i].anim_step];
         return;
     }
 
-    mCups[i].timer++;
-    if (mCups[i].timer >= CUP_ANIM_TICKS) {
-        mCups[i].timer = 0;
-        mCups[i].animStep++;
-        if (mCups[i].animStep >= CUP_HOP_ANIM_STEPS)
-            mCups[i].animStep = 0;
-        mCups[i].frame = sPachinko2CupHopLeftFrames[mCups[i].animStep];
+    m_cups[i].timer++;
+    if (m_cups[i].timer >= CUP_ANIM_TICKS) {
+        m_cups[i].timer = 0;
+        m_cups[i].anim_step++;
+        if (m_cups[i].anim_step >= CUP_HOP_ANIM_STEPS)
+            m_cups[i].anim_step = 0;
+        m_cups[i].frame = s_pachinko2_cup_hop_left_frames[m_cups[i].anim_step];
     }
 
-    mCups[i].x = mCups[i].x + mCups[i].vx;
-    screenX = mCups[i].x >> 0xc;
+    m_cups[i].x = m_cups[i].x + m_cups[i].vx;
+    screen_x = m_cups[i].x >> 0xc;
 
-    if (mCups[i].phase == CUP_PHASE_SETTLE) {
-        if (screenX <= sPachinko2CupLeftStops[i + CUP_STOPS_REST]) {
-            mCups[i].x = sPachinko2CupLeftStops[i + CUP_STOPS_REST] << 0xc;
-            mCups[i].vx = 0;
-            mCups[i].phase = 0;
-            mCups[i].state = CUP_INIT;
+    if (m_cups[i].phase == CUP_PHASE_SETTLE) {
+        if (screen_x <= s_pachinko2_cup_left_stops[i + CUP_STOPS_REST]) {
+            m_cups[i].x = s_pachinko2_cup_left_stops[i + CUP_STOPS_REST] << 0xc;
+            m_cups[i].vx = 0;
+            m_cups[i].phase = 0;
+            m_cups[i].state = CUP_INIT;
             return;
         }
     }
 
-    if (screenX <= sPachinko2CupLeftStops[i + CUP_STOPS_SLOW]) {
-        if (mCups[i].vx <= -CUP_HOP_MIN_VX) {
-            mCups[i].vx = mCups[i].vx + CUP_HOP_ACCEL;
+    if (screen_x <= s_pachinko2_cup_left_stops[i + CUP_STOPS_SLOW]) {
+        if (m_cups[i].vx <= -CUP_HOP_MIN_VX) {
+            m_cups[i].vx = m_cups[i].vx + CUP_HOP_ACCEL;
         }
     } else {
-        mCups[i].vx = mCups[i].vx - CUP_HOP_ACCEL;
+        m_cups[i].vx = m_cups[i].vx - CUP_HOP_ACCEL;
     }
 
-    if (screenX > sPachinko2CupLeftStops[i])
+    if (screen_x > s_pachinko2_cup_left_stops[i])
         return;
 
-    mCups[i].x = sPachinko2CupLeftStops[i] << 0xc;
-    mCups[i].vx = CUP_BOUNCE_VX;
-    mCups[i].phase++;
-    mCups[i].timer = 0;
-    mCups[i].animStep = 0;
-    mCups[i].frame = sPachinko2CupHopLeftStartFrames[0];
+    m_cups[i].x = s_pachinko2_cup_left_stops[i] << 0xc;
+    m_cups[i].vx = CUP_BOUNCE_VX;
+    m_cups[i].phase++;
+    m_cups[i].timer = 0;
+    m_cups[i].anim_step = 0;
+    m_cups[i].frame = s_pachinko2_cup_hop_left_start_frames[0];
 }
 
-void dScMgPachinko2_c::Cup_StateWait(int k) {
-    if (mCups[k].armed != 0) {
-        mCups[k].timer++;
-        if (mCups[k].timer >= sPachinko2CupWaitTimes[mCups[k].animStep]) {
-            mCups[k].timer = 0;
-            mCups[k].animStep++;
-            if (mCups[k].animStep >= CUP_WAIT_STEPS) {
-                mCups[k].animStep = 0;
-                if (mCups[k].hops == 0) {
-                    mCups[k].state = CUP_DECIDE;
-                    mCups[k].frame = CUP_IDLE_FRAME;
+void dScMgPachinko2_c::cup_state_wait(int k) {
+    if (m_cups[k].armed != 0) {
+        m_cups[k].timer++;
+        if (m_cups[k].timer >= s_pachinko2_cup_wait_times[m_cups[k].anim_step]) {
+            m_cups[k].timer = 0;
+            m_cups[k].anim_step++;
+            if (m_cups[k].anim_step >= CUP_WAIT_STEPS) {
+                m_cups[k].anim_step = 0;
+                if (m_cups[k].hops == 0) {
+                    m_cups[k].state = CUP_DECIDE;
+                    m_cups[k].frame = CUP_IDLE_FRAME;
                     return;
                 }
-                mCups[k].hops--;
+                m_cups[k].hops--;
             }
         }
-        mCups[k].frame = sPachinko2CupWaitFrames[mCups[k].animStep];
+        m_cups[k].frame = s_pachinko2_cup_wait_frames[m_cups[k].anim_step];
     } else {
-        mCups[k].timer++;
-        if (mCups[k].timer >= sPachinko2CupWaitTimesAlt[mCups[k].animStep]) {
-            mCups[k].timer = 0;
-            mCups[k].animStep++;
-            if (mCups[k].animStep >= CUP_WAIT_ALT_STEPS) {
-                mCups[k].animStep = 0;
+        m_cups[k].timer++;
+        if (m_cups[k].timer >= s_pachinko2_cup_wait_times_alt[m_cups[k].anim_step]) {
+            m_cups[k].timer = 0;
+            m_cups[k].anim_step++;
+            if (m_cups[k].anim_step >= CUP_WAIT_ALT_STEPS) {
+                m_cups[k].anim_step = 0;
             }
-            mCups[k].frame = sPachinko2CupWaitFramesPerCup[k][mCups[k].animStep];
+            m_cups[k].frame = s_pachinko2_cup_wait_frames_per_cup[k][m_cups[k].anim_step];
         }
-        Cup_PickTarget(k);
+        cup_pick_target(k);
     }
 }
 
-void dScMgPachinko2_c::Cup_StateInit(int i) {
-    mCups[i].frame = CUP_IDLE_FRAME;
-    mCups[i].animStep = 0;
-    mCups[i].timer = 0;
-    mCups[i].visible = 1;
-    mCups[i].state = CUP_WAIT;
+void dScMgPachinko2_c::cup_state_init(int i) {
+    m_cups[i].frame = CUP_IDLE_FRAME;
+    m_cups[i].anim_step = 0;
+    m_cups[i].timer = 0;
+    m_cups[i].visible = 1;
+    m_cups[i].state = CUP_WAIT;
 }
 
-void dScMgPachinko2_c::Cup_DrawAll() {
+void dScMgPachinko2_c::cup_draw_all() {
     for (int i = 0; i < PACHINKO2_NUM_CUPS; i++) {
-        if (mCups[i].active != 0)
-            (this->*sPachinko2CupStateTable[mCups[i].state].pmf)(i);
+        if (m_cups[i].active != 0)
+            (this->*s_pachinko2_cup_state_table[m_cups[i].state].pmf)(i);
     }
 }
 
-void dScMgPachinko2_c::Cup_ShowAll() {
+void dScMgPachinko2_c::cup_show_all() {
     int i;
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
-        mCups[i].active = 1;
-        mCups[i].visible = 0;
-        mCups[i].state = CUP_INIT;
-        mCups[i].phase = 0;
-        mCups[i].frame = 0;
-        mCups[i].animStep = 0;
-        mCups[i].dir = 0;
-        mCups[i].x = sPachinko2CupX[i] << 12;
-        mCups[i].y = FX32_CONST(104);
+        m_cups[i].active = 1;
+        m_cups[i].visible = 0;
+        m_cups[i].state = CUP_INIT;
+        m_cups[i].phase = 0;
+        m_cups[i].frame = 0;
+        m_cups[i].anim_step = 0;
+        m_cups[i].dir = 0;
+        m_cups[i].x = s_pachinko2_cup_x[i] << 12;
+        m_cups[i].y = FX32_CONST(104);
     }
 }
 
-void dScMgPachinko2_c::Cup_HideAll() {
+void dScMgPachinko2_c::cup_hide_all() {
     for (int i = 0; i < PACHINKO2_NUM_CUPS; i++) {
-        mCups[i].active = 0;
-        mCups[i].visible = 0;
-        mCups[i].armed = 0;
+        m_cups[i].active = 0;
+        m_cups[i].visible = 0;
+        m_cups[i].armed = 0;
     }
 }
 
-void dScMgPachinko2_c::ChooseLaneConfig() {
-    s32 nextConfig;
-    unsigned int configOffset;
-    if (mLevel != 0) {
-        nextConfig = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS);
-        if (mLaneConfig == nextConfig) {
-            configOffset = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS - 1) + 1;
-            nextConfig = nextConfig + configOffset;
-            if (nextConfig >= PACHINKO2_NUM_LANE_CONFIGS)
-                nextConfig -= PACHINKO2_NUM_LANE_CONFIGS;
+void dScMgPachinko2_c::choose_lane_config() {
+    s32 next_config;
+    unsigned int config_offset;
+    if (m_level != 0) {
+        next_config = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS);
+        if (m_lane_config == next_config) {
+            config_offset = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS - 1) + 1;
+            next_config = next_config + config_offset;
+            if (next_config >= PACHINKO2_NUM_LANE_CONFIGS)
+                next_config -= PACHINKO2_NUM_LANE_CONFIGS;
         }
-        mLaneConfig = nextConfig;
+        m_lane_config = next_config;
         return;
     }
-    mLaneConfig = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS);
+    m_lane_config = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS);
 }
 
-void dScMgPachinko2_c::Popup_DrawAll() {
+void dScMgPachinko2_c::popup_draw_all() {
     for (int i = 0; i < PACHINKO2_NUM_POPUPS; i++) {
-        if (mScorePops[i].visible != 0) {
-            Mg_DrawBigNumber(mScorePops[i].x >> 12, mScorePops[i].y >> 12, mScorePops[i].score, -1,
+        if (m_score_pops[i].visible != 0) {
+            mg_draw_big_number(m_score_pops[i].x >> 12, m_score_pops[i].y >> 12, m_score_pops[i].score, -1,
                              -1, 0, 0);
         }
     }
 }
 
-void dScMgPachinko2_c::Popup_UpdateAll() {
+void dScMgPachinko2_c::popup_update_all() {
     for (int i = 0; i < PACHINKO2_NUM_POPUPS; i++) {
-        if (mScorePops[i].active != 0) {
-            if (mScorePops[i].settled == 0) {
-                mScorePops[i].y += mScorePops[i].vy;
-                mScorePops[i].vy -= POPUP_GRAVITY;
-                if (mScorePops[i].life == POPUP_SETTLE_LIFE)
-                    mScorePops[i].settled += 1;
+        if (m_score_pops[i].active != 0) {
+            if (m_score_pops[i].settled == 0) {
+                m_score_pops[i].y += m_score_pops[i].vy;
+                m_score_pops[i].vy -= POPUP_GRAVITY;
+                if (m_score_pops[i].life == POPUP_SETTLE_LIFE)
+                    m_score_pops[i].settled += 1;
             }
-            if (mScorePops[i].life != 0) {
-                mScorePops[i].life -= 1;
+            if (m_score_pops[i].life != 0) {
+                m_score_pops[i].life -= 1;
             } else {
-                mScorePops[i].visible = 0;
-                mScorePops[i].active = 0;
-                mScorePops[i].life = 0;
+                m_score_pops[i].visible = 0;
+                m_score_pops[i].active = 0;
+                m_score_pops[i].life = 0;
             }
         }
     }
 }
 
-void dScMgPachinko2_c::Popup_Spawn(int ballX, int ballY, int value) {
+void dScMgPachinko2_c::popup_spawn(int ball_x, int ball_y, int value) {
     for (int i = 0; i < PACHINKO2_NUM_POPUPS; i++) {
-        if (mScorePops[i].active == 0) {
-            mScorePops[i].active = 1;
-            mScorePops[i].visible = 1;
-            if (ballX >= FX32_CONST(PACHINKO2_CENTER_X))
-                mScorePops[i].x = FX32_CONST(164);
+        if (m_score_pops[i].active == 0) {
+            m_score_pops[i].active = 1;
+            m_score_pops[i].visible = 1;
+            if (ball_x >= FX32_CONST(PACHINKO2_CENTER_X))
+                m_score_pops[i].x = FX32_CONST(164);
             else
-                mScorePops[i].x = FX32_CONST(92);
-            mScorePops[i].y = ballY + FX32_CONST(POPUP_Y_OFFSET);
-            mScorePops[i].unusedWord = 0;
-            mScorePops[i].vy = 0;
-            mScorePops[i].score = value;
-            mScorePops[i].settled = 0;
-            mScorePops[i].life = POPUP_LIFE_FRAMES;
+                m_score_pops[i].x = FX32_CONST(92);
+            m_score_pops[i].y = ball_y + FX32_CONST(POPUP_Y_OFFSET);
+            m_score_pops[i].unused_word = 0;
+            m_score_pops[i].vy = 0;
+            m_score_pops[i].score = value;
+            m_score_pops[i].settled = 0;
+            m_score_pops[i].life = POPUP_LIFE_FRAMES;
             return;
         }
     }
 }
 
-void dScMgPachinko2_c::Spark_DrawAll() {
+void dScMgPachinko2_c::spark_draw_all() {
     for (int i = 0; i < PACHINKO2_NUM_SPARKS; i++) {
-        if (mHitFx[i].visible != 0) {
-            Mg_RenderSpriteBoth(sPachinko2SparkSprites[mHitFx[i].frame], mHitFx[i].x >> 12,
-                                mHitFx[i].y >> 12, -1, -1);
+        if (m_hit_fx[i].visible != 0) {
+            mg_render_sprite_both(s_pachinko2_spark_sprites[m_hit_fx[i].frame], m_hit_fx[i].x >> 12,
+                                m_hit_fx[i].y >> 12, -1, -1);
         }
     }
 }
 
-void dScMgPachinko2_c::Spark_UpdateAll() {
+void dScMgPachinko2_c::spark_update_all() {
     for (int i = 0; i < PACHINKO2_NUM_SPARKS; i++) {
-        if (mHitFx[i].active == 0)
+        if (m_hit_fx[i].active == 0)
             continue;
-        mHitFx[i].timer++;
-        if (mHitFx[i].timer < SPARK_HOLD_TICKS)
+        m_hit_fx[i].timer++;
+        if (m_hit_fx[i].timer < SPARK_HOLD_TICKS)
             continue;
-        mHitFx[i].frame++;
-        if (mHitFx[i].frame >= SPARK_NUM_FRAMES) {
-            mHitFx[i].active = 0;
-            mHitFx[i].frame = 0;
-            mHitFx[i].visible = 0;
+        m_hit_fx[i].frame++;
+        if (m_hit_fx[i].frame >= SPARK_NUM_FRAMES) {
+            m_hit_fx[i].active = 0;
+            m_hit_fx[i].frame = 0;
+            m_hit_fx[i].visible = 0;
         }
     }
 }
 
-void dScMgPachinko2_c::Spark_Spawn(int x, int y) {
+void dScMgPachinko2_c::spark_spawn(int x, int y) {
     int i = 0;
     do {
-        if (mHitFx[i].active == 0) {
-            mHitFx[i].x = x;
-            mHitFx[i].y = y;
-            mHitFx[i].active = 1;
-            mHitFx[i].timer = 0;
-            mHitFx[i].vx = 0;
-            mHitFx[i].vy = 0;
-            mHitFx[i].visible = 1;
-            mHitFx[i].frame = 0;
+        if (m_hit_fx[i].active == 0) {
+            m_hit_fx[i].x = x;
+            m_hit_fx[i].y = y;
+            m_hit_fx[i].active = 1;
+            m_hit_fx[i].timer = 0;
+            m_hit_fx[i].vx = 0;
+            m_hit_fx[i].vy = 0;
+            m_hit_fx[i].visible = 1;
+            m_hit_fx[i].frame = 0;
             return;
         }
         i++;
     } while (i < PACHINKO2_NUM_SPARKS);
 }
 
-void dScMgPachinko2_c::DrawScore() {
-    if (mPhase < PACHINKO2_TIME_UP)
+void dScMgPachinko2_c::draw_score() {
+    if (m_phase < PACHINKO2_TIME_UP)
         return;
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6 );
+    mg_draw_top_right_counter(mg_get_submitted_score(), 6 );
 }
 
-void dScMgPachinko2_c::DrawTopRecord() {
-    if (mPhase < PACHINKO2_TIME_UP)
+void dScMgPachinko2_c::draw_top_record() {
+    if (m_phase < PACHINKO2_TIME_UP)
         return;
-    Mg_DrawTopLeftCounter(Mg_GetTopRecord());
+    mg_draw_top_left_counter(mg_get_top_record());
 }
 
-void dScMgPachinko2_c::StartRoundEnd(int a) {
+void dScMgPachinko2_c::start_round_end(int a) {
     char *dst;
 
     volatile unsigned short v;
-    mPhase = PACHINKO2_RESULTS;
-    mEndTimer = PACHINKO2_END_DELAY;
+    m_phase = PACHINKO2_RESULTS;
+    m_end_timer = PACHINKO2_END_DELAY;
     dst = (char *)G2S_GetBG2CharPtr();
     v = 0;
     MI_CpuFill16(dst, v, PACHINKO2_BG2_BYTES);
-    mResult = a;
-    Ball_ClearAll();
+    m_result = a;
+    ball_clear_all();
 }
 
-void dScMgPachinko2_c::CheckRoundOver() {
+void dScMgPachinko2_c::check_round_over() {
     int count;
     int i;
 
-    if (mPaddles[0].ballsHeld && mPaddles[0].active)
+    if (m_paddles[0].balls_held && m_paddles[0].active)
         return;
-    if (mPaddles[1].ballsHeld && mPaddles[1].active)
+    if (m_paddles[1].balls_held && m_paddles[1].active)
         return;
-    if (mPaddles[2].ballsHeld && mPaddles[2].active)
+    if (m_paddles[2].balls_held && m_paddles[2].active)
         return;
-    if (mPaddles[0].state != PADDLE_DROP_BALLS && mPaddles[0].active)
+    if (m_paddles[0].state != PADDLE_DROP_BALLS && m_paddles[0].active)
         return;
-    if (mPaddles[1].state != PADDLE_DROP_BALLS && mPaddles[1].active)
+    if (m_paddles[1].state != PADDLE_DROP_BALLS && m_paddles[1].active)
         return;
-    if (mPaddles[2].state != PADDLE_DROP_BALLS && mPaddles[2].active)
+    if (m_paddles[2].state != PADDLE_DROP_BALLS && m_paddles[2].active)
         return;
 
     count = 0;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        if (mBalls[i].active) {
+        if (m_balls[i].active) {
             count++;
             break;
         }
@@ -882,75 +882,75 @@ void dScMgPachinko2_c::CheckRoundOver() {
     if (count)
         return;
 
-    if (Mg_IsNewRecord())
-        StartRoundEnd(1);
+    if (mg_is_new_record())
+        start_round_end(1);
     else
-        StartRoundEnd(0);
-    Paddle_HideAll();
+        start_round_end(0);
+    paddle_hide_all();
 }
 
-void dScMgPachinko2_c::Paddle_DrawAll() {
+void dScMgPachinko2_c::paddle_draw_all() {
     int i;
     for (i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
-        if (mPaddles[i].visible) {
-            Mg_RenderSpriteBoth(sPachinko2PaddleSprite, mPaddles[i].x >> 12, mPaddles[i].y >> 12,
+        if (m_paddles[i].visible) {
+            mg_render_sprite_both(s_pachinko2_paddle_sprite, m_paddles[i].x >> 12, m_paddles[i].y >> 12,
                                 -1, -1);
         }
     }
 }
 
-void dScMgPachinko2_c::Paddle_HideAll() {
+void dScMgPachinko2_c::paddle_hide_all() {
     for (int i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
-        if (mPaddles[i].active != 0) {
-            mPaddles[i].state = PADDLE_FLY_AWAY;
-            mPaddles[i].timer = PADDLE_FLY_AWAY_DELAY;
+        if (m_paddles[i].active != 0) {
+            m_paddles[i].state = PADDLE_FLY_AWAY;
+            m_paddles[i].timer = PADDLE_FLY_AWAY_DELAY;
         }
     }
 }
 
-void dScMgPachinko2_c::Paddle_Stop(int idx) {
-    if (mPaddles[idx].active == 0)
+void dScMgPachinko2_c::paddle_stop(int idx) {
+    if (m_paddles[idx].active == 0)
         return;
-    mPaddles[idx].angle = 0;
-    mPaddles[idx].speed = 0;
-    mPaddles[idx].timer = PADDLE_GATHER_DELAY;
-    mPaddles[idx].state = PADDLE_GATHER;
+    m_paddles[idx].angle = 0;
+    m_paddles[idx].speed = 0;
+    m_paddles[idx].timer = PADDLE_GATHER_DELAY;
+    m_paddles[idx].state = PADDLE_GATHER;
 }
 
-void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
-    if (mPaddles[idx].state == PADDLE_SPAWN)
+void dScMgPachinko2_c::paddle_check_ball_hits(int idx) {
+    if (m_paddles[idx].state == PADDLE_SPAWN)
         return;
-    if (mPaddles[idx].state >= PADDLE_GATHER)
+    if (m_paddles[idx].state >= PADDLE_GATHER)
         return;
 
     for (int i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        if (mBalls[i].active != 0) {
-            if (mBalls[i].state >= BALL_FLYING) {
-                if (mBalls[i].vy > FX32_CONST(2)) {
-                    int dx = (mPaddles[idx].x - mBalls[i].x) >> 12;
-                    int dy = (mPaddles[idx].y - mBalls[i].y) >> 12;
+        if (m_balls[i].active != 0) {
+            if (m_balls[i].state >= BALL_FLYING) {
+                if (m_balls[i].vy > FX32_CONST(2)) {
+                    int dx = (m_paddles[idx].x - m_balls[i].x) >> 12;
+                    int dy = (m_paddles[idx].y - m_balls[i].y) >> 12;
                     if (dx >= -PADDLE_HIT_HALF_WIDTH && dx <= PADDLE_HIT_HALF_WIDTH && dy >= 0 && dy <= PADDLE_HIT_DEPTH) {
                         if (dx >= -PADDLE_CATCH_HALF_WIDTH && dx <= PADDLE_CATCH_HALF_WIDTH) {
-                            mPaddles[idx].ballsHeld++;
-                            mBalls[i].visible = 0;
-                            mBalls[i].active = 0;
-                            Spark_Spawn(mBalls[i].x, mBalls[i].y);
-                            PlayBank2AtScreenX(NCS_SE_MGM_BALL_IN, mBalls[i].x);
-                            Paddle_Hit(idx);
+                            m_paddles[idx].balls_held++;
+                            m_balls[i].visible = 0;
+                            m_balls[i].active = 0;
+                            spark_spawn(m_balls[i].x, m_balls[i].y);
+                            play_bank2_at_screen_x(NCS_SE_MGM_BALL_IN, m_balls[i].x);
+                            paddle_hit(idx);
                         } else if (dx >= -PADDLE_BOUNCE_HALF_WIDTH && dx <= PADDLE_BOUNCE_HALF_WIDTH) {
                             if (dx < 0)
-                                mBalls[i].vx = mPaddles[idx].vx - PADDLE_BOUNCE_VX;
+                                m_balls[i].vx = m_paddles[idx].vx - PADDLE_BOUNCE_VX;
                             else
-                                mBalls[i].vx = mPaddles[idx].vx + PADDLE_BOUNCE_VX;
-                            mBalls[i].vy = -FX32_CONST(2);
-                            Sound::PlayBank2_2D(NCS_SE_MGM_BALL_FLICK);
+                                m_balls[i].vx = m_paddles[idx].vx + PADDLE_BOUNCE_VX;
+                            m_balls[i].vy = -FX32_CONST(2);
+                            Sound::play_bank2_2_d(NCS_SE_MGM_BALL_FLICK);
                         } else {
                             if (dx < 0)
-                                mBalls[i].vx = PADDLE_BOUNCE_VX;
+                                m_balls[i].vx = PADDLE_BOUNCE_VX;
                             else
-                                mBalls[i].vx = -PADDLE_BOUNCE_VX;
-                            mBalls[i].vy = -FX32_CONST(2.5);
-                            Sound::PlayBank2_2D(NCS_SE_MGM_BALL_FLICK);
+                                m_balls[i].vx = -PADDLE_BOUNCE_VX;
+                            m_balls[i].vy = -FX32_CONST(2.5);
+                            Sound::play_bank2_2_d(NCS_SE_MGM_BALL_FLICK);
                         }
                     }
                 }
@@ -959,89 +959,89 @@ void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
     }
 }
 
-void dScMgPachinko2_c::Paddle_StateFlyAway(int i) {
-    int screenY;
+void dScMgPachinko2_c::paddle_state_fly_away(int i) {
+    int screen_y;
     u8 dir;
 
-    if (mPaddles[i].timer != 0) {
-        mPaddles[i].timer--;
-        if ((short)mPaddles[i].timer > 0)
+    if (m_paddles[i].timer != 0) {
+        m_paddles[i].timer--;
+        if ((short)m_paddles[i].timer > 0)
             return;
-        mPaddles[i].vy = 0;
-        mPaddles[i].vx = sPachinko2PaddleFlyAwayVX[i];
-        mPaddles[i].dir = i;
+        m_paddles[i].vy = 0;
+        m_paddles[i].vx = s_pachinko2_paddle_fly_away_vx[i];
+        m_paddles[i].dir = i;
         return;
     }
 
-    mPaddles[i].x += mPaddles[i].vx;
-    mPaddles[i].y += mPaddles[i].vy;
-    mPaddles[i].vy -= PADDLE_FLY_GRAVITY;
-    dir = mPaddles[i].dir;
+    m_paddles[i].x += m_paddles[i].vx;
+    m_paddles[i].y += m_paddles[i].vy;
+    m_paddles[i].vy -= PADDLE_FLY_GRAVITY;
+    dir = m_paddles[i].dir;
     if (dir == 0) {
-        if (mPaddles[i].vx <= PADDLE_SPEED_CAP)
-            mPaddles[i].vx += PADDLE_FLY_ACCEL;
+        if (m_paddles[i].vx <= PADDLE_SPEED_CAP)
+            m_paddles[i].vx += PADDLE_FLY_ACCEL;
     } else if (dir == 1) {
-        if (mPaddles[i].vx >= -PADDLE_SPEED_CAP)
-            mPaddles[i].vx -= PADDLE_FLY_ACCEL;
+        if (m_paddles[i].vx >= -PADDLE_SPEED_CAP)
+            m_paddles[i].vx -= PADDLE_FLY_ACCEL;
     }
 
-    screenY = mPaddles[i].y >> 12;
-    if (screenY <= -PADDLE_OFFSCREEN_Y) {
-        mPaddles[i].active = 0;
-        mPaddles[i].visible = 0;
+    screen_y = m_paddles[i].y >> 12;
+    if (screen_y <= -PADDLE_OFFSCREEN_Y) {
+        m_paddles[i].active = 0;
+        m_paddles[i].visible = 0;
     }
 }
 
-void dScMgPachinko2_c::Paddle_StateDropBalls(int idx) {
-    if (mPaddles[idx].timer != 0) {
-        mPaddles[idx].timer -= 1;
-        if ((short)mPaddles[idx].timer < 0) {
-            mPaddles[idx].timer = 0;
+void dScMgPachinko2_c::paddle_state_drop_balls(int idx) {
+    if (m_paddles[idx].timer != 0) {
+        m_paddles[idx].timer -= 1;
+        if ((short)m_paddles[idx].timer < 0) {
+            m_paddles[idx].timer = 0;
         }
         return;
     }
-    if (mPaddles[idx].ballsHeld != 0) {
+    if (m_paddles[idx].balls_held != 0) {
         int x;
         int z;
 
-        mPaddles[idx].ballsHeld -= 1;
-        mPaddles[idx].timer = PADDLE_DROP_INTERVAL;
-        x = mPaddles[idx].x >> 12;
-        z = mPaddles[idx].y >> 12;
-        Ball_HitAt(x, z, mPaddles[idx].ballsHeld & 1);
+        m_paddles[idx].balls_held -= 1;
+        m_paddles[idx].timer = PADDLE_DROP_INTERVAL;
+        x = m_paddles[idx].x >> 12;
+        z = m_paddles[idx].y >> 12;
+        ball_hit_at(x, z, m_paddles[idx].balls_held & 1);
     }
 }
 
-void dScMgPachinko2_c::Paddle_StateGather(int i) {
-    if (mPaddles[i].timer != 0) {
-        mPaddles[i].timer--;
-        if ((s16)mPaddles[i].timer < 0)
-            mPaddles[i].timer = 0;
+void dScMgPachinko2_c::paddle_state_gather(int i) {
+    if (m_paddles[i].timer != 0) {
+        m_paddles[i].timer--;
+        if ((s16)m_paddles[i].timer < 0)
+            m_paddles[i].timer = 0;
         return;
     }
 
     {
-        int targetY = sPachinko2PaddleGatherTargets[mLaneConfig][i];
-        int deltaX = PACHINKO2_CENTER_X - (mPaddles[i].x >> 12);
-        int currentY = mPaddles[i].y;
+        int target_y = s_pachinko2_paddle_gather_targets[m_lane_config][i];
+        int delta_x = PACHINKO2_CENTER_X - (m_paddles[i].x >> 12);
+        int current_y = m_paddles[i].y;
 
-        currentY = deltaX ? currentY : currentY;
-        mPaddles[i].angle = cstd::atan2(targetY - (currentY >> 12), deltaX);
+        current_y = delta_x ? current_y : current_y;
+        m_paddles[i].angle = cstd::atan2(target_y - (current_y >> 12), delta_x);
 
         {
-            fx16 c = FX_CosIdx(mPaddles[i].angle >> 4);
-            mPaddles[i].x += FX_MUL(c, mPaddles[i].speed);
+            fx16 c = FX_CosIdx(m_paddles[i].angle >> 4);
+            m_paddles[i].x += FX_MUL(c, m_paddles[i].speed);
         }
         {
-            fx16 s = FX_SinIdx(mPaddles[i].angle >> 4);
-            mPaddles[i].y += FX_MUL(s, mPaddles[i].speed);
+            fx16 s = FX_SinIdx(m_paddles[i].angle >> 4);
+            m_paddles[i].y += FX_MUL(s, m_paddles[i].speed);
         }
 
-        mPaddles[i].speed += FX32_CONST(0.0625);
+        m_paddles[i].speed += FX32_CONST(0.0625);
 
         {
-            int dx = (mPaddles[i].x >> 12) - PACHINKO2_CENTER_X;
-            int dy = (mPaddles[i].y >> 12) - targetY;
+            int dx = (m_paddles[i].x >> 12) - PACHINKO2_CENTER_X;
+            int dy = (m_paddles[i].y >> 12) - target_y;
             if (dx < -PADDLE_GATHER_TOLERANCE)
                 return;
             if (dx > PADDLE_GATHER_TOLERANCE)
@@ -1052,656 +1052,656 @@ void dScMgPachinko2_c::Paddle_StateGather(int i) {
                 return;
         }
 
-        mPaddles[i].x = FX32_CONST(128);
-        mPaddles[i].y = targetY << 12;
-        mPaddles[i].state = PADDLE_DROP_BALLS;
-        CupSlot_ResetAll();
-        mPaddles[i].timer = PADDLE_FIRST_DROP_DELAY;
+        m_paddles[i].x = FX32_CONST(128);
+        m_paddles[i].y = target_y << 12;
+        m_paddles[i].state = PADDLE_DROP_BALLS;
+        cup_slot_reset_all();
+        m_paddles[i].timer = PADDLE_FIRST_DROP_DELAY;
         if (i & 1) {
-            mPaddles[i].timer += PADDLE_ODD_DROP_EXTRA;
+            m_paddles[i].timer += PADDLE_ODD_DROP_EXTRA;
         }
     }
 }
 
-void dScMgPachinko2_c::Paddle_StateRiseHome(int idx) {
-    if (mPaddles[idx].timer != 0) {
-        mPaddles[idx].timer -= 1;
+void dScMgPachinko2_c::paddle_state_rise_home(int idx) {
+    if (m_paddles[idx].timer != 0) {
+        m_paddles[idx].timer -= 1;
         return;
     }
-    mPaddles[idx].y += mPaddles[idx].vy;
-    mPaddles[idx].vy -= PADDLE_RISE_DECEL;
-    int homeY = mPaddles[idx].homeY;
-    int y = mPaddles[idx].y;
-    if (homeY < y)
+    m_paddles[idx].y += m_paddles[idx].vy;
+    m_paddles[idx].vy -= PADDLE_RISE_DECEL;
+    int home_y = m_paddles[idx].home_y;
+    int y = m_paddles[idx].y;
+    if (home_y < y)
         return;
-    mPaddles[idx].y = homeY;
-    mPaddles[idx].state = mPaddles[idx].savedState;
-    mPaddles[idx].vx = mPaddles[idx].savedVx;
-    mPaddles[idx].vy = mPaddles[idx].savedVy;
+    m_paddles[idx].y = home_y;
+    m_paddles[idx].state = m_paddles[idx].savedState;
+    m_paddles[idx].vx = m_paddles[idx].saved_vx;
+    m_paddles[idx].vy = m_paddles[idx].saved_vy;
 }
 
-void dScMgPachinko2_c::Paddle_StateSwing(int idx) {
-    mPaddles[idx].x += mPaddles[idx].vx;
+void dScMgPachinko2_c::paddle_state_swing(int idx) {
+    m_paddles[idx].x += m_paddles[idx].vx;
 
-    if (mPaddles[idx].swing == 0) {
-        mPaddles[idx].vx += PADDLE_SWING_ACCEL;
-        if (mPaddles[idx].vx >= PADDLE_SWING_VX_LIMIT) {
-            mPaddles[idx].swing = 1;
+    if (m_paddles[idx].swing == 0) {
+        m_paddles[idx].vx += PADDLE_SWING_ACCEL;
+        if (m_paddles[idx].vx >= PADDLE_SWING_VX_LIMIT) {
+            m_paddles[idx].swing = 1;
         }
-    } else if (mPaddles[idx].swing == 1) {
-        mPaddles[idx].vx -= PADDLE_SWING_ACCEL;
-        if (mPaddles[idx].vx <= -PADDLE_SWING_VX_LIMIT) {
-            mPaddles[idx].swing = 0;
+    } else if (m_paddles[idx].swing == 1) {
+        m_paddles[idx].vx -= PADDLE_SWING_ACCEL;
+        if (m_paddles[idx].vx <= -PADDLE_SWING_VX_LIMIT) {
+            m_paddles[idx].swing = 0;
         }
     }
 
-    if (mPaddles[idx].timer != 0) {
-        mPaddles[idx].timer--;
+    if (m_paddles[idx].timer != 0) {
+        m_paddles[idx].timer--;
         return;
     }
 
-    if ((mPaddles[idx].x - mPaddles[idx].homeX) >> 12 < -PADDLE_HOME_TOLERANCE) {
+    if ((m_paddles[idx].x - m_paddles[idx].home_x) >> 12 < -PADDLE_HOME_TOLERANCE) {
         return;
     }
-    if ((mPaddles[idx].x - mPaddles[idx].homeX) >> 12 > PADDLE_HOME_TOLERANCE) {
+    if ((m_paddles[idx].x - m_paddles[idx].home_x) >> 12 > PADDLE_HOME_TOLERANCE) {
         return;
     }
 
-    mPaddles[idx].timer = PADDLE_RISE_DELAY;
-    mPaddles[idx].vy = 0;
-    mPaddles[idx].state = PADDLE_RISE_HOME;
-    mPaddles[idx].x = mPaddles[idx].homeX;
-    mPaddles[idx].vx = 0;
+    m_paddles[idx].timer = PADDLE_RISE_DELAY;
+    m_paddles[idx].vy = 0;
+    m_paddles[idx].state = PADDLE_RISE_HOME;
+    m_paddles[idx].x = m_paddles[idx].home_x;
+    m_paddles[idx].vx = 0;
 }
 
-void dScMgPachinko2_c::Paddle_StateFallToGround(int i) {
-    int screenY;
-    mPaddles[i].y += mPaddles[i].vy;
-    screenY = mPaddles[i].y >> 12;
-    if (mPaddles[i].vy <= FX32_CONST(4))
-        mPaddles[i].vy += PADDLE_FALL_GRAVITY;
-    if (screenY < PADDLE_GROUND_Y)
+void dScMgPachinko2_c::paddle_state_fall_to_ground(int i) {
+    int screen_y;
+    m_paddles[i].y += m_paddles[i].vy;
+    screen_y = m_paddles[i].y >> 12;
+    if (m_paddles[i].vy <= FX32_CONST(4))
+        m_paddles[i].vy += PADDLE_FALL_GRAVITY;
+    if (screen_y < PADDLE_GROUND_Y)
         return;
-    mPaddles[i].y = FX32_CONST(160);
-    mPaddles[i].state = PADDLE_SWING;
-    mPaddles[i].vy = 0;
-    mPaddles[i].timer = PADDLE_SWING_DELAY;
+    m_paddles[i].y = FX32_CONST(160);
+    m_paddles[i].state = PADDLE_SWING;
+    m_paddles[i].vy = 0;
+    m_paddles[i].timer = PADDLE_SWING_DELAY;
     if (PACHINKO_COIN_FLIP()) {
-        mPaddles[i].vx = PADDLE_SWING_START_VX;
-        mPaddles[i].swing = 0;
+        m_paddles[i].vx = PADDLE_SWING_START_VX;
+        m_paddles[i].swing = 0;
     } else {
-        mPaddles[i].vx = -PADDLE_SWING_START_VX;
-        mPaddles[i].swing = 1;
+        m_paddles[i].vx = -PADDLE_SWING_START_VX;
+        m_paddles[i].swing = 1;
     }
 }
 
-void dScMgPachinko2_c::Paddle_StateKnockedDown(int i) {
-    int distanceBelowHome;
-    mPaddles[i].y += mPaddles[i].vy;
-    distanceBelowHome = (mPaddles[i].y - mPaddles[i].homeY) >> 12;
-    if (distanceBelowHome >= PADDLE_KNOCK_SLOW_DEPTH) {
-        if (mPaddles[i].vy >= PADDLE_KNOCK_SLOW_VY)
-            mPaddles[i].vy -= PADDLE_RISE_DECEL;
-    } else if (mPaddles[i].vy <= FX32_CONST(4)) {
-        mPaddles[i].vy += PADDLE_FALL_GRAVITY;
+void dScMgPachinko2_c::paddle_state_knocked_down(int i) {
+    int distance_below_home;
+    m_paddles[i].y += m_paddles[i].vy;
+    distance_below_home = (m_paddles[i].y - m_paddles[i].home_y) >> 12;
+    if (distance_below_home >= PADDLE_KNOCK_SLOW_DEPTH) {
+        if (m_paddles[i].vy >= PADDLE_KNOCK_SLOW_VY)
+            m_paddles[i].vy -= PADDLE_RISE_DECEL;
+    } else if (m_paddles[i].vy <= FX32_CONST(4)) {
+        m_paddles[i].vy += PADDLE_FALL_GRAVITY;
     }
-    if (distanceBelowHome < PADDLE_KNOCK_DEPTH)
+    if (distance_below_home < PADDLE_KNOCK_DEPTH)
         return;
-    mPaddles[i].timer = PADDLE_RISE_DELAY;
-    mPaddles[i].vy = 0;
-    mPaddles[i].state = PADDLE_RISE_HOME;
+    m_paddles[i].timer = PADDLE_RISE_DELAY;
+    m_paddles[i].vy = 0;
+    m_paddles[i].state = PADDLE_RISE_HOME;
 }
 
-void dScMgPachinko2_c::Paddle_Hit(int i) {
-    if ((int)mPaddles[i].state >= PADDLE_KNOCKED_DOWN)
+void dScMgPachinko2_c::paddle_hit(int i) {
+    if ((int)m_paddles[i].state >= PADDLE_KNOCKED_DOWN)
         return;
 
-    mPaddles[i].hits += 1;
+    m_paddles[i].hits += 1;
 
-    if (mPaddles[i].hits < PADDLE_HITS_TO_KNOCK_DOWN)
+    if (m_paddles[i].hits < PADDLE_HITS_TO_KNOCK_DOWN)
         return;
 
-    mPaddles[i].homeX = mPaddles[i].x;
-    mPaddles[i].homeY = mPaddles[i].y;
-    mPaddles[i].savedState = mPaddles[i].state;
-    mPaddles[i].savedVx = mPaddles[i].vx;
-    mPaddles[i].savedVy = mPaddles[i].vy;
-    mPaddles[i].vx = 0;
-    mPaddles[i].vx = 0;
-    mPaddles[i].vy = FX32_CONST(2);
+    m_paddles[i].home_x = m_paddles[i].x;
+    m_paddles[i].home_y = m_paddles[i].y;
+    m_paddles[i].savedState = m_paddles[i].state;
+    m_paddles[i].saved_vx = m_paddles[i].vx;
+    m_paddles[i].saved_vy = m_paddles[i].vy;
+    m_paddles[i].vx = 0;
+    m_paddles[i].vx = 0;
+    m_paddles[i].vy = FX32_CONST(2);
 
-    if (mPaddles[i].flip != 0)
-        mPaddles[i].state = PADDLE_FALL_TO_GROUND;
+    if (m_paddles[i].flip != 0)
+        m_paddles[i].state = PADDLE_FALL_TO_GROUND;
     else
-        mPaddles[i].state = PADDLE_KNOCKED_DOWN;
+        m_paddles[i].state = PADDLE_KNOCKED_DOWN;
 
-    mPaddles[i].hits = 0;
+    m_paddles[i].hits = 0;
 
-    mPaddles[i].flip ^= 1;
+    m_paddles[i].flip ^= 1;
 }
 
-void dScMgPachinko2_c::Paddle_StatePause(int i) {
-    mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+void dScMgPachinko2_c::paddle_state_pause(int i) {
+    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 
-    if (mPaddles[i].timer != 0) {
-        mPaddles[i].timer -= 1;
-        if ((short)mPaddles[i].timer < 0)
-            mPaddles[i].timer = 0;
+    if (m_paddles[i].timer != 0) {
+        m_paddles[i].timer -= 1;
+        if ((short)m_paddles[i].timer < 0)
+            m_paddles[i].timer = 0;
         return;
     }
 
-    if (mLaneConfig == PACHINKO2_LANES_BOX)
-        mPaddles[i].state = PADDLE_BOX_LOOP;
+    if (m_lane_config == PACHINKO2_LANES_BOX)
+        m_paddles[i].state = PADDLE_BOX_LOOP;
     else
-        mPaddles[i].state = PADDLE_SWEEP;
+        m_paddles[i].state = PADDLE_SWEEP;
 }
 
-void dScMgPachinko2_c::Paddle_StateCross(int i) {
-    int screenX;
-    int screenY;
+void dScMgPachinko2_c::paddle_state_cross(int i) {
+    int screen_x;
+    int screen_y;
     u8 step;
 
-    if (mPaddles[i].timer != 0) {
-        mPaddles[i].timer--;
+    if (m_paddles[i].timer != 0) {
+        m_paddles[i].timer--;
         return;
     }
 
-    mPaddles[i].x += mPaddles[i].vx;
-    mPaddles[i].y += mPaddles[i].vy;
-    screenX = mPaddles[i].x >> 12;
-    step = mPaddles[i].step;
-    screenY = mPaddles[i].y >> 12;
+    m_paddles[i].x += m_paddles[i].vx;
+    m_paddles[i].y += m_paddles[i].vy;
+    screen_x = m_paddles[i].x >> 12;
+    step = m_paddles[i].step;
+    screen_y = m_paddles[i].y >> 12;
 
     if (step == 0) {
-        if (screenX >= PADDLE_RIGHT_TURN_X) {
-            mPaddles[i].timer = PADDLE_TURN_DELAY;
-            mPaddles[i].step++;
-            mPaddles[i].vx = 0;
-            mPaddles[i].vy = 0;
+        if (screen_x >= PADDLE_RIGHT_TURN_X) {
+            m_paddles[i].timer = PADDLE_TURN_DELAY;
+            m_paddles[i].step++;
+            m_paddles[i].vx = 0;
+            m_paddles[i].vy = 0;
             return;
         }
-        if (screenX >= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx >= PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx -= PADDLE_BRAKE;
+        if (screen_x >= PACHINKO2_CENTER_X) {
+            if (m_paddles[i].vx >= PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx -= PADDLE_BRAKE;
             if (i == 0) {
-                if (mPaddles[i].vy <= PADDLE_SPEED_CAP)
-                    mPaddles[i].vy += PADDLE_CROSS_VACCEL;
+                if (m_paddles[i].vy <= PADDLE_SPEED_CAP)
+                    m_paddles[i].vy += PADDLE_CROSS_VACCEL;
             } else {
-                if (mPaddles[i].vy >= -PADDLE_SPEED_CAP)
-                    mPaddles[i].vy -= PADDLE_CROSS_VACCEL;
+                if (m_paddles[i].vy >= -PADDLE_SPEED_CAP)
+                    m_paddles[i].vy -= PADDLE_CROSS_VACCEL;
             }
         } else {
-            if (mPaddles[i].vx <= PADDLE_SPEED_CAP)
-                mPaddles[i].vx += PADDLE_CROSS_HACCEL;
+            if (m_paddles[i].vx <= PADDLE_SPEED_CAP)
+                m_paddles[i].vx += PADDLE_CROSS_HACCEL;
             if (i == 0) {
-                if (screenY != sPachinko2CrossRowY[i]) {
-                    if (mPaddles[i].vy >= -PADDLE_SPEED_CAP)
-                        mPaddles[i].vy -= PADDLE_CROSS_VRETURN;
+                if (screen_y != s_pachinko2_cross_row_y[i]) {
+                    if (m_paddles[i].vy >= -PADDLE_SPEED_CAP)
+                        m_paddles[i].vy -= PADDLE_CROSS_VRETURN;
                 } else {
-                    mPaddles[i].vy = 0;
+                    m_paddles[i].vy = 0;
                 }
             } else {
-                if (screenY != sPachinko2CrossRowY[i]) {
-                    if (mPaddles[i].vy <= PADDLE_SPEED_CAP)
-                        mPaddles[i].vy += PADDLE_CROSS_VRETURN;
+                if (screen_y != s_pachinko2_cross_row_y[i]) {
+                    if (m_paddles[i].vy <= PADDLE_SPEED_CAP)
+                        m_paddles[i].vy += PADDLE_CROSS_VRETURN;
                 } else {
-                    mPaddles[i].vy = 0;
+                    m_paddles[i].vy = 0;
                 }
             }
         }
     } else if (step == 1) {
-        if (screenX <= PADDLE_LEFT_TURN_X) {
-            mPaddles[i].timer = PADDLE_TURN_DELAY;
-            mPaddles[i].step = 0;
-            mPaddles[i].vx = 0;
-            mPaddles[i].vy = 0;
+        if (screen_x <= PADDLE_LEFT_TURN_X) {
+            m_paddles[i].timer = PADDLE_TURN_DELAY;
+            m_paddles[i].step = 0;
+            m_paddles[i].vx = 0;
+            m_paddles[i].vy = 0;
             return;
         }
-        if (screenX <= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx <= -PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx += PADDLE_BRAKE;
+        if (screen_x <= PACHINKO2_CENTER_X) {
+            if (m_paddles[i].vx <= -PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx += PADDLE_BRAKE;
             if (i == 0) {
-                if (mPaddles[i].vy <= PADDLE_SPEED_CAP)
-                    mPaddles[i].vy += PADDLE_CROSS_VACCEL;
+                if (m_paddles[i].vy <= PADDLE_SPEED_CAP)
+                    m_paddles[i].vy += PADDLE_CROSS_VACCEL;
             } else {
-                if (mPaddles[i].vy >= -PADDLE_SPEED_CAP)
-                    mPaddles[i].vy -= PADDLE_CROSS_VACCEL;
+                if (m_paddles[i].vy >= -PADDLE_SPEED_CAP)
+                    m_paddles[i].vy -= PADDLE_CROSS_VACCEL;
             }
         } else {
-            if (mPaddles[i].vx >= -PADDLE_SPEED_CAP)
-                mPaddles[i].vx -= PADDLE_CROSS_HACCEL;
+            if (m_paddles[i].vx >= -PADDLE_SPEED_CAP)
+                m_paddles[i].vx -= PADDLE_CROSS_HACCEL;
             if (i == 0) {
-                if (screenY != sPachinko2CrossRowY[i]) {
-                    if (mPaddles[i].vy >= -PADDLE_SPEED_CAP)
-                        mPaddles[i].vy -= PADDLE_CROSS_VRETURN;
+                if (screen_y != s_pachinko2_cross_row_y[i]) {
+                    if (m_paddles[i].vy >= -PADDLE_SPEED_CAP)
+                        m_paddles[i].vy -= PADDLE_CROSS_VRETURN;
                 } else {
-                    mPaddles[i].vy = 0;
+                    m_paddles[i].vy = 0;
                 }
             } else {
-                if (screenY != sPachinko2CrossRowY[i]) {
-                    if (mPaddles[i].vy <= PADDLE_SPEED_CAP)
-                        mPaddles[i].vy += PADDLE_CROSS_VRETURN;
+                if (screen_y != s_pachinko2_cross_row_y[i]) {
+                    if (m_paddles[i].vy <= PADDLE_SPEED_CAP)
+                        m_paddles[i].vy += PADDLE_CROSS_VRETURN;
                 } else {
-                    mPaddles[i].vy = 0;
+                    m_paddles[i].vy = 0;
                 }
             }
         }
     }
 
-    mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::Paddle_StateWeave(int i) {
-    int screenX;
+void dScMgPachinko2_c::paddle_state_weave(int i) {
+    int screen_x;
     u8 dir;
 
-    if (mPaddles[i].timer != 0) {
-        mPaddles[i].timer -= 1;
+    if (m_paddles[i].timer != 0) {
+        m_paddles[i].timer -= 1;
         return;
     }
 
-    mPaddles[i].x += mPaddles[i].vx;
-    mPaddles[i].y += mPaddles[i].vy;
-    dir = mPaddles[i].dir;
-    screenX = mPaddles[i].x >> 12;
+    m_paddles[i].x += m_paddles[i].vx;
+    m_paddles[i].y += m_paddles[i].vy;
+    dir = m_paddles[i].dir;
+    screen_x = m_paddles[i].x >> 12;
 
     if (dir != 0) {
-        if (screenX >= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx >= PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx -= PADDLE_BRAKE;
+        if (screen_x >= PACHINKO2_CENTER_X) {
+            if (m_paddles[i].vx >= PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx -= PADDLE_BRAKE;
         } else {
-            if (mPaddles[i].vx <= PADDLE_LOOP_SPEED_CAP)
-                mPaddles[i].vx += PADDLE_LOOP_ACCEL;
-            if (mPaddles[i].step == 0) {
-                if (mPaddles[i].vy <= PADDLE_LOOP_SPEED_CAP)
-                    mPaddles[i].vy += PADDLE_WEAVE_VACCEL;
+            if (m_paddles[i].vx <= PADDLE_LOOP_SPEED_CAP)
+                m_paddles[i].vx += PADDLE_LOOP_ACCEL;
+            if (m_paddles[i].step == 0) {
+                if (m_paddles[i].vy <= PADDLE_LOOP_SPEED_CAP)
+                    m_paddles[i].vy += PADDLE_WEAVE_VACCEL;
             } else {
-                if (mPaddles[i].vy >= -PADDLE_LOOP_SPEED_CAP)
-                    mPaddles[i].vy -= PADDLE_WEAVE_VACCEL;
+                if (m_paddles[i].vy >= -PADDLE_LOOP_SPEED_CAP)
+                    m_paddles[i].vy -= PADDLE_WEAVE_VACCEL;
             }
         }
-        if (screenX >= PADDLE_RIGHT_TURN_X) {
-            mPaddles[i].x = FX32_CONST(224);
-            mPaddles[i].vx = 0;
-            mPaddles[i].vy = 0;
-            mPaddles[i].dir ^= 1;
-            mPaddles[i].step ^= 1;
-            mPaddles[i].timer = PADDLE_TURN_DELAY;
+        if (screen_x >= PADDLE_RIGHT_TURN_X) {
+            m_paddles[i].x = FX32_CONST(224);
+            m_paddles[i].vx = 0;
+            m_paddles[i].vy = 0;
+            m_paddles[i].dir ^= 1;
+            m_paddles[i].step ^= 1;
+            m_paddles[i].timer = PADDLE_TURN_DELAY;
         }
     } else {
-        if (screenX <= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx <= -PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx += PADDLE_BRAKE;
+        if (screen_x <= PACHINKO2_CENTER_X) {
+            if (m_paddles[i].vx <= -PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx += PADDLE_BRAKE;
         } else {
-            if (mPaddles[i].vx >= -PADDLE_LOOP_SPEED_CAP)
-                mPaddles[i].vx -= PADDLE_LOOP_ACCEL;
-            if (mPaddles[i].step == 0) {
-                if (mPaddles[i].vy <= PADDLE_LOOP_SPEED_CAP)
-                    mPaddles[i].vy += PADDLE_WEAVE_VACCEL;
+            if (m_paddles[i].vx >= -PADDLE_LOOP_SPEED_CAP)
+                m_paddles[i].vx -= PADDLE_LOOP_ACCEL;
+            if (m_paddles[i].step == 0) {
+                if (m_paddles[i].vy <= PADDLE_LOOP_SPEED_CAP)
+                    m_paddles[i].vy += PADDLE_WEAVE_VACCEL;
             } else {
-                if (mPaddles[i].vy >= -PADDLE_LOOP_SPEED_CAP)
-                    mPaddles[i].vy -= PADDLE_WEAVE_VACCEL;
+                if (m_paddles[i].vy >= -PADDLE_LOOP_SPEED_CAP)
+                    m_paddles[i].vy -= PADDLE_WEAVE_VACCEL;
             }
         }
-        if (screenX <= PADDLE_LEFT_TURN_X) {
-            mPaddles[i].x = FX32_CONST(32);
-            mPaddles[i].vx = 0;
-            mPaddles[i].vy = 0;
-            mPaddles[i].dir ^= 1;
-            mPaddles[i].step ^= 1;
-            mPaddles[i].timer = PADDLE_TURN_DELAY;
+        if (screen_x <= PADDLE_LEFT_TURN_X) {
+            m_paddles[i].x = FX32_CONST(32);
+            m_paddles[i].vx = 0;
+            m_paddles[i].vy = 0;
+            m_paddles[i].dir ^= 1;
+            m_paddles[i].step ^= 1;
+            m_paddles[i].timer = PADDLE_TURN_DELAY;
         }
     }
 
-    mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::Paddle_StateOrbit(int i) {
-    mPaddles[i].x = FX_MUL(FX_CosIdx(mPaddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) + FX32_CONST(128.0);
-    mPaddles[i].y = FX_MUL(FX_SinIdx(mPaddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) - FX32_CONST(128.0);
+void dScMgPachinko2_c::paddle_state_orbit(int i) {
+    m_paddles[i].x = FX_MUL(FX_CosIdx(m_paddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) + FX32_CONST(128.0);
+    m_paddles[i].y = FX_MUL(FX_SinIdx(m_paddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) - FX32_CONST(128.0);
 
-    if (mPaddles[i].step != 0) {
-        mPaddles[i].angle -= DEG(0.3515625);
+    if (m_paddles[i].step != 0) {
+        m_paddles[i].angle -= DEG(0.3515625);
     } else {
-        mPaddles[i].angle += DEG(0.3515625);
+        m_paddles[i].angle += DEG(0.3515625);
     }
 
-    mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::Paddle_StateBoxLoop(int i) {
+void dScMgPachinko2_c::paddle_state_box_loop(int i) {
     int pos;
     u8 step;
 
-    if (mPaddles[i].timer != 0) {
-        mPaddles[i].timer--;
+    if (m_paddles[i].timer != 0) {
+        m_paddles[i].timer--;
         return;
     }
 
-    step = mPaddles[i].step;
+    step = m_paddles[i].step;
 
     if (step == 0) {
-        mPaddles[i].y += mPaddles[i].vy;
-        pos = mPaddles[i].y >> 12;
+        m_paddles[i].y += m_paddles[i].vy;
+        pos = m_paddles[i].y >> 12;
         if (pos >= -PADDLE_BOX_BOTTOM_BRAKE_Y) {
-            if (mPaddles[i].vy >= PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vy -= PADDLE_BRAKE;
+            if (m_paddles[i].vy >= PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vy -= PADDLE_BRAKE;
         } else {
-            if (mPaddles[i].vy <= PADDLE_LOOP_SPEED_CAP)
-                mPaddles[i].vy += PADDLE_LOOP_ACCEL;
+            if (m_paddles[i].vy <= PADDLE_LOOP_SPEED_CAP)
+                m_paddles[i].vy += PADDLE_LOOP_ACCEL;
         }
         if (pos >= -PADDLE_BOX_BOTTOM_Y) {
-            mPaddles[i].y = -FX32_CONST(64);
-            mPaddles[i].vy = 0;
-            mPaddles[i].vx = 0;
-            mPaddles[i].timer = 0;
-            mPaddles[i].step++;
+            m_paddles[i].y = -FX32_CONST(64);
+            m_paddles[i].vy = 0;
+            m_paddles[i].vx = 0;
+            m_paddles[i].timer = 0;
+            m_paddles[i].step++;
             return;
         }
     } else if (step == 1) {
-        mPaddles[i].x += mPaddles[i].vx;
-        pos = mPaddles[i].x >> 12;
+        m_paddles[i].x += m_paddles[i].vx;
+        pos = m_paddles[i].x >> 12;
         if (pos >= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx >= PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx -= PADDLE_BRAKE;
+            if (m_paddles[i].vx >= PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx -= PADDLE_BRAKE;
         } else {
-            if (mPaddles[i].vx <= PADDLE_LOOP_SPEED_CAP)
-                mPaddles[i].vx += PADDLE_LOOP_ACCEL;
+            if (m_paddles[i].vx <= PADDLE_LOOP_SPEED_CAP)
+                m_paddles[i].vx += PADDLE_LOOP_ACCEL;
         }
         if (pos >= PADDLE_RIGHT_TURN_X) {
-            mPaddles[i].x = FX32_CONST(224);
-            mPaddles[i].vy = 0;
-            mPaddles[i].vx = 0;
-            mPaddles[i].timer = 0;
-            mPaddles[i].step++;
+            m_paddles[i].x = FX32_CONST(224);
+            m_paddles[i].vy = 0;
+            m_paddles[i].vx = 0;
+            m_paddles[i].timer = 0;
+            m_paddles[i].step++;
             return;
         }
     } else if (step == PADDLE_BOX_STEP_UP) {
-        mPaddles[i].y += mPaddles[i].vy;
-        pos = mPaddles[i].y >> 12;
+        m_paddles[i].y += m_paddles[i].vy;
+        pos = m_paddles[i].y >> 12;
         if (pos <= -PADDLE_BOX_TOP_BRAKE_Y) {
-            if (mPaddles[i].vy <= -PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vy += PADDLE_BRAKE;
+            if (m_paddles[i].vy <= -PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vy += PADDLE_BRAKE;
         } else {
-            if (mPaddles[i].vy >= -PADDLE_LOOP_SPEED_CAP)
-                mPaddles[i].vy -= PADDLE_LOOP_ACCEL;
+            if (m_paddles[i].vy >= -PADDLE_LOOP_SPEED_CAP)
+                m_paddles[i].vy -= PADDLE_LOOP_ACCEL;
         }
         if (pos <= -PADDLE_BOX_TOP_Y) {
-            mPaddles[i].y = -FX32_CONST(192);
-            mPaddles[i].vx = 0;
-            mPaddles[i].vy = 0;
-            mPaddles[i].timer = 0;
-            mPaddles[i].step++;
+            m_paddles[i].y = -FX32_CONST(192);
+            m_paddles[i].vx = 0;
+            m_paddles[i].vy = 0;
+            m_paddles[i].timer = 0;
+            m_paddles[i].step++;
         }
     } else {
-        mPaddles[i].x += mPaddles[i].vx;
-        pos = mPaddles[i].x >> 12;
+        m_paddles[i].x += m_paddles[i].vx;
+        pos = m_paddles[i].x >> 12;
         if (pos <= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx <= -PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx += PADDLE_BRAKE;
+            if (m_paddles[i].vx <= -PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx += PADDLE_BRAKE;
         } else {
-            if (mPaddles[i].vx >= -PADDLE_LOOP_SPEED_CAP)
-                mPaddles[i].vx -= PADDLE_LOOP_ACCEL;
+            if (m_paddles[i].vx >= -PADDLE_LOOP_SPEED_CAP)
+                m_paddles[i].vx -= PADDLE_LOOP_ACCEL;
         }
         if (pos <= PADDLE_LEFT_TURN_X) {
-            mPaddles[i].x = FX32_CONST(32);
-            mPaddles[i].vx = 0;
-            mPaddles[i].vy = 0;
-            mPaddles[i].timer = 0;
-            mPaddles[i].step = 0;
+            m_paddles[i].x = FX32_CONST(32);
+            m_paddles[i].vx = 0;
+            m_paddles[i].vy = 0;
+            m_paddles[i].timer = 0;
+            m_paddles[i].step = 0;
         }
     }
 
-    mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::Paddle_StateSweep(int i) {
-    int screenX;
+void dScMgPachinko2_c::paddle_state_sweep(int i) {
+    int screen_x;
     u8 dir;
 
-    mPaddles[i].x += mPaddles[i].vx;
-    dir = mPaddles[i].dir;
-    screenX = mPaddles[i].x >> 12;
+    m_paddles[i].x += m_paddles[i].vx;
+    dir = m_paddles[i].dir;
+    screen_x = m_paddles[i].x >> 12;
 
     if (dir != 0) {
-        if (screenX >= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx >= PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx -= PADDLE_BRAKE;
+        if (screen_x >= PACHINKO2_CENTER_X) {
+            if (m_paddles[i].vx >= PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx -= PADDLE_BRAKE;
         } else {
-            int idx = mLaneConfig;
-            if (mPaddles[i].vx <= sPachinko2PaddleSweepLimits[idx][i])
-                mPaddles[i].vx += PADDLE_SWEEP_ACCEL;
+            int idx = m_lane_config;
+            if (m_paddles[i].vx <= s_pachinko2_paddle_sweep_limits[idx][i])
+                m_paddles[i].vx += PADDLE_SWEEP_ACCEL;
         }
-        if (screenX >= PADDLE_RIGHT_TURN_X) {
-            mPaddles[i].x = FX32_CONST(224);
-            mPaddles[i].vx = 0;
-            mPaddles[i].dir ^= 1;
-            mPaddles[i].timer = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
-            mPaddles[i].state = PADDLE_PAUSE;
+        if (screen_x >= PADDLE_RIGHT_TURN_X) {
+            m_paddles[i].x = FX32_CONST(224);
+            m_paddles[i].vx = 0;
+            m_paddles[i].dir ^= 1;
+            m_paddles[i].timer = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
+            m_paddles[i].state = PADDLE_PAUSE;
         }
     } else {
-        if (screenX <= PACHINKO2_CENTER_X) {
-            if (mPaddles[i].vx <= -PADDLE_BRAKE_FLOOR)
-                mPaddles[i].vx += PADDLE_BRAKE;
+        if (screen_x <= PACHINKO2_CENTER_X) {
+            if (m_paddles[i].vx <= -PADDLE_BRAKE_FLOOR)
+                m_paddles[i].vx += PADDLE_BRAKE;
         } else {
-            int idx = mLaneConfig;
-            if (mPaddles[i].vx >= -sPachinko2PaddleSweepLimits[idx][i])
-                mPaddles[i].vx -= PADDLE_SWEEP_ACCEL;
+            int idx = m_lane_config;
+            if (m_paddles[i].vx >= -s_pachinko2_paddle_sweep_limits[idx][i])
+                m_paddles[i].vx -= PADDLE_SWEEP_ACCEL;
         }
-        if (screenX <= PADDLE_LEFT_TURN_X) {
-            mPaddles[i].x = FX32_CONST(32);
-            mPaddles[i].vx = 0;
-            mPaddles[i].dir ^= 1;
-            mPaddles[i].timer = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
-            mPaddles[i].state = PADDLE_PAUSE;
+        if (screen_x <= PADDLE_LEFT_TURN_X) {
+            m_paddles[i].x = FX32_CONST(32);
+            m_paddles[i].vx = 0;
+            m_paddles[i].dir ^= 1;
+            m_paddles[i].timer = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
+            m_paddles[i].state = PADDLE_PAUSE;
         }
     }
 
-    mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::Paddle_StateDescend(int i) {
+void dScMgPachinko2_c::paddle_state_descend(int i) {
     int limit;
 
-    mPaddles[i].y += mPaddles[i].vy;
-    limit = sPachinko2PaddleDescendLimits[mLaneConfig][i];
+    m_paddles[i].y += m_paddles[i].vy;
+    limit = s_pachinko2_paddle_descend_limits[m_lane_config][i];
 
-    if ((mPaddles[i].y >> 12) >= limit) {
-        mPaddles[i].y = limit << 12;
-        mPaddles[i].vy = 0;
+    if ((m_paddles[i].y >> 12) >= limit) {
+        m_paddles[i].y = limit << 12;
+        m_paddles[i].vy = 0;
 
         if (i & PADDLE_THIRD_BIT) {
-            if (mPaddles[i].vx > 0)
-                mPaddles[i].vx = PADDLE_DESCEND_END_VX;
+            if (m_paddles[i].vx > 0)
+                m_paddles[i].vx = PADDLE_DESCEND_END_VX;
             else
-                mPaddles[i].vx = -PADDLE_DESCEND_END_VX;
+                m_paddles[i].vx = -PADDLE_DESCEND_END_VX;
         }
 
-        if (mLaneConfig == 1) {
-            mPaddles[i].state = PADDLE_ORBIT;
-            if (mPaddles[i].vx > 0)
-                mPaddles[i].angle = DEG(180);
+        if (m_lane_config == 1) {
+            m_paddles[i].state = PADDLE_ORBIT;
+            if (m_paddles[i].vx > 0)
+                m_paddles[i].angle = DEG(180);
             else
-                mPaddles[i].angle = 0;
+                m_paddles[i].angle = 0;
         }
 
-        if (mLaneConfig == PACHINKO2_LANES_BOX) {
-            mPaddles[i].state = PADDLE_BOX_LOOP;
-            mPaddles[i].vx = 0;
-            if (mPaddles[i].dir != 0) {
-                mPaddles[i].vy = PADDLE_SPEED_CAP;
-                mPaddles[i].step = 0;
+        if (m_lane_config == PACHINKO2_LANES_BOX) {
+            m_paddles[i].state = PADDLE_BOX_LOOP;
+            m_paddles[i].vx = 0;
+            if (m_paddles[i].dir != 0) {
+                m_paddles[i].vy = PADDLE_SPEED_CAP;
+                m_paddles[i].step = 0;
             } else {
-                mPaddles[i].vy = -PADDLE_SPEED_CAP;
-                mPaddles[i].step = PADDLE_BOX_STEP_UP;
+                m_paddles[i].vy = -PADDLE_SPEED_CAP;
+                m_paddles[i].step = PADDLE_BOX_STEP_UP;
             }
             return;
         }
 
-        if (mLaneConfig == PACHINKO2_LANES_WEAVE) {
-            mPaddles[i].state = PADDLE_WEAVE;
+        if (m_lane_config == PACHINKO2_LANES_WEAVE) {
+            m_paddles[i].state = PADDLE_WEAVE;
             if (i == 0)
-                mPaddles[i].step = 0;
+                m_paddles[i].step = 0;
             else
-                mPaddles[i].step = 1;
+                m_paddles[i].step = 1;
         }
 
-        if (mLaneConfig == PACHINKO2_LANES_CROSS) {
-            mPaddles[i].state = PADDLE_CROSS;
-            if (mPaddles[i].dir != 0)
-                mPaddles[i].step = 0;
+        if (m_lane_config == PACHINKO2_LANES_CROSS) {
+            m_paddles[i].state = PADDLE_CROSS;
+            if (m_paddles[i].dir != 0)
+                m_paddles[i].step = 0;
             else
-                mPaddles[i].step = 1;
+                m_paddles[i].step = 1;
             return;
         }
     } else {
-        mPaddles[i].vy -= PADDLE_DESCEND_BRAKE;
+        m_paddles[i].vy -= PADDLE_DESCEND_BRAKE;
     }
 
-    Paddle_StateSweep(i);
+    paddle_state_sweep(i);
 }
 
-void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
+void dScMgPachinko2_c::paddle_state_spawn(int idx) {
     int bit;
 
-    if (mPaddles[idx].timer != 0) {
-        mPaddles[idx].timer--;
+    if (m_paddles[idx].timer != 0) {
+        m_paddles[idx].timer--;
 
-        if ((short)mPaddles[idx].timer < 0)
-            mPaddles[idx].timer = 0;
+        if ((short)m_paddles[idx].timer < 0)
+            m_paddles[idx].timer = 0;
 
         return;
     }
 
-    mPaddles[idx].state = PADDLE_DESCEND;
+    m_paddles[idx].state = PADDLE_DESCEND;
 
     bit = PACHINKO_COIN_FLIP();
 
     if (idx & 1)
-        bit = mPaddles[0].dir ^ 1;
+        bit = m_paddles[0].dir ^ 1;
 
-    mPaddles[idx].dir = bit;
+    m_paddles[idx].dir = bit;
 
     if (bit != 0) {
-        mPaddles[idx].visible = 1;
-        mPaddles[idx].x = -FX32_CONST(16);
-        mPaddles[idx].vx = PADDLE_ENTER_VX;
+        m_paddles[idx].visible = 1;
+        m_paddles[idx].x = -FX32_CONST(16);
+        m_paddles[idx].vx = PADDLE_ENTER_VX;
 
-        if (mLaneConfig == 1) {
-            mPaddles[idx].vx = PADDLE_ORBIT_ENTER_VX;
+        if (m_lane_config == 1) {
+            m_paddles[idx].vx = PADDLE_ORBIT_ENTER_VX;
 
             if (idx) {
-                mPaddles[idx].step = mPaddles[0].step;
+                m_paddles[idx].step = m_paddles[0].step;
             } else {
-                mPaddles[idx].step = PACHINKO_COIN_FLIP();
+                m_paddles[idx].step = PACHINKO_COIN_FLIP();
             }
         }
     } else {
-        mPaddles[idx].visible = 1;
-        mPaddles[idx].x = FX32_CONST(272);
-        mPaddles[idx].vx = -PADDLE_ENTER_VX;
+        m_paddles[idx].visible = 1;
+        m_paddles[idx].x = FX32_CONST(272);
+        m_paddles[idx].vx = -PADDLE_ENTER_VX;
 
-        if (mLaneConfig == 1) {
-            mPaddles[idx].vx = -PADDLE_ORBIT_ENTER_VX;
+        if (m_lane_config == 1) {
+            m_paddles[idx].vx = -PADDLE_ORBIT_ENTER_VX;
 
             if (idx) {
-                mPaddles[idx].step = mPaddles[0].step;
+                m_paddles[idx].step = m_paddles[0].step;
             } else {
-                mPaddles[idx].step = PACHINKO_COIN_FLIP();
+                m_paddles[idx].step = PACHINKO_COIN_FLIP();
             }
         }
     }
 
-    mPaddles[idx].y = -FX32_CONST(248);
-    mPaddles[idx].ballsHeld = 0;
-    mPaddles[idx].vy = FX32_CONST(2);
+    m_paddles[idx].y = -FX32_CONST(248);
+    m_paddles[idx].balls_held = 0;
+    m_paddles[idx].vy = FX32_CONST(2);
 
-    mPaddles[idx].sound =
-        Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4 , 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
+    m_paddles[idx].sound =
+        sound_keep_looping_with_track_params(m_paddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4 , 0, 0, screen_x_to_pan(m_paddles[idx].x), 0);
 }
 
-void dScMgPachinko2_c::Paddle_UpdateAll() {
+void dScMgPachinko2_c::paddle_update_all() {
     for (int i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
-        if (mPaddles[i].active) {
-            (this->*sPachinko2PaddleStateTable[mPaddles[i].state])(i);
-            Paddle_CheckBallHits(i);
+        if (m_paddles[i].active) {
+            (this->*s_pachinko2_paddle_state_table[m_paddles[i].state])(i);
+            paddle_check_ball_hits(i);
         }
     }
 }
 
-void dScMgPachinko2_c::Paddle_SpawnForLanes() {
-    int n = sPachinko2PaddleCountPerLanes[mLaneConfig];
+void dScMgPachinko2_c::paddle_spawn_for_lanes() {
+    int n = s_pachinko2_paddle_count_per_lanes[m_lane_config];
     for (int i = 0; i < n; i++) {
-        mPaddles[i].active = 1;
-        mPaddles[i].state = PADDLE_SPAWN;
-        mPaddles[i].step = 0;
-        mPaddles[i].timer = PADDLE_SPAWN_DELAY;
-        mPaddles[i].sound = 0;
-        mPaddles[i].spawnClear[0] = 0;
-        mPaddles[i].spawnClear[1] = 0;
-        mPaddles[i].hits = 0;
-        mPaddles[i].flip = 0;
+        m_paddles[i].active = 1;
+        m_paddles[i].state = PADDLE_SPAWN;
+        m_paddles[i].step = 0;
+        m_paddles[i].timer = PADDLE_SPAWN_DELAY;
+        m_paddles[i].sound = 0;
+        m_paddles[i].spawn_clear[0] = 0;
+        m_paddles[i].spawn_clear[1] = 0;
+        m_paddles[i].hits = 0;
+        m_paddles[i].flip = 0;
     }
 }
 
-void dScMgPachinko2_c::Paddle_ClearAll() {
+void dScMgPachinko2_c::paddle_clear_all() {
     for (int i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
-        mPaddles[i].active = 0;
-        mPaddles[i].visible = 0;
+        m_paddles[i].active = 0;
+        m_paddles[i].visible = 0;
     }
 }
 
-void dScMgPachinko2_c::CheckCountdownEnd() {
+void dScMgPachinko2_c::check_countdown_end() {
     volatile unsigned short v;
     char *dst;
-    if (mCountdown != 0)
+    if (m_countdown != 0)
         return;
-    Paddle_Stop(0);
-    Paddle_Stop(1);
-    Paddle_Stop(PACHINKO2_NUM_PADDLES - 1);
-    mPhase = PACHINKO2_TIME_UP;
-    mEndTimer = PACHINKO2_END_DELAY;
+    paddle_stop(0);
+    paddle_stop(1);
+    paddle_stop(PACHINKO2_NUM_PADDLES - 1);
+    m_phase = PACHINKO2_TIME_UP;
+    m_end_timer = PACHINKO2_END_DELAY;
     dst = (char *)G2S_GetBG2CharPtr();
     v = 0;
     MI_CpuFill16(dst, v, PACHINKO2_BG2_BYTES);
-    mResult = 0;
-    Ball_ClearAll();
+    m_result = 0;
+    ball_clear_all();
 }
 
-void dScMgPachinko2_c::DrawCountdown() {
-    if (mCountdownShown == 0)
+void dScMgPachinko2_c::draw_countdown() {
+    if (m_countdown_shown == 0)
         return;
-    Mg_DrawTopCenterCounter(mCountdown);
+    mg_draw_top_center_counter(m_countdown);
 }
 
-void dScMgPachinko2_c::UpdateCountdown() {
-    if (mCountdown == 0)
+void dScMgPachinko2_c::update_countdown() {
+    if (m_countdown == 0)
         return;
-    mCountdownTick++;
-    if (mCountdownTick < PACHINKO2_FRAMES_PER_SECOND)
+    m_countdown_tick++;
+    if (m_countdown_tick < PACHINKO2_FRAMES_PER_SECOND)
         return;
-    mCountdownTick = 0;
-    mCountdown--;
-    if (mCountdown > PACHINKO2_COUNT_SOUND_2_ABOVE)
-        Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_2);
-    else if (mCountdown > PACHINKO2_COUNT_SOUND_1_ABOVE)
-        Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
+    m_countdown_tick = 0;
+    m_countdown--;
+    if (m_countdown > PACHINKO2_COUNT_SOUND_2_ABOVE)
+        Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_2);
+    else if (m_countdown > PACHINKO2_COUNT_SOUND_1_ABOVE)
+        Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_1);
     else
-        Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
-    if (mCountdown == 0)
-        mCountdownShown = 0;
+        Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_0);
+    if (m_countdown == 0)
+        m_countdown_shown = 0;
 }
 
-void dScMgPachinko2_c::ClearAimLine() {
+void dScMgPachinko2_c::clear_aim_line() {
     volatile unsigned short fill;
-    int n = mHeldBall;
+    int n = m_held_ball;
     int dx, dy;
 
     if (n == 0)
         return;
 
-    dx = PACHINKO2_LAUNCH_X - (mBalls[n - 1].x >> 12);
-    dy = PACHINKO2_LAUNCH_Y - (mBalls[n - 1].y >> 12);
+    dx = PACHINKO2_LAUNCH_X - (m_balls[n - 1].x >> 12);
+    dy = PACHINKO2_LAUNCH_Y - (m_balls[n - 1].y >> 12);
 
     if (dx < -PACHINKO2_LAUNCH_RADIUS)
         return;
@@ -1711,10 +1711,10 @@ void dScMgPachinko2_c::ClearAimLine() {
         return;
     if (dy > PACHINKO2_LAUNCH_RADIUS)
         return;
-    if (mBalls[n - 1].state != BALL_FLYING)
+    if (m_balls[n - 1].state != BALL_FLYING)
         return;
 
-    mHeldBall = 0;
+    m_held_ball = 0;
     {
         char *dst = (char *)G2S_GetBG2CharPtr();
         fill = 0;
@@ -1725,7 +1725,7 @@ void dScMgPachinko2_c::ClearAimLine() {
 #pragma push
 
 #pragma opt_loop_invariants off
-void dScMgPachinko2_c::PlotSubBg2Pixels(int a1, int a2, int a3) {
+void dScMgPachinko2_c::plot_sub_bg2_pixels(int a1, int a2, int a3) {
     int i, j, x, lo, hi, col, row, yb, s;
     u32 *bp;
     s = a1;
@@ -1746,7 +1746,7 @@ void dScMgPachinko2_c::PlotSubBg2Pixels(int a1, int a2, int a3) {
 }
 #pragma pop
 
-void dScMgPachinko2_c::DrawAimLine() {
+void dScMgPachinko2_c::draw_aim_line() {
     int k;
     int tx;
     int ty;
@@ -1759,10 +1759,10 @@ void dScMgPachinko2_c::DrawAimLine() {
     int adx;
     int ady;
 
-    if (mHeldBall == 0)
+    if (m_held_ball == 0)
         return;
-    idx = mHeldBall - 1;
-    if (mBalls[idx].x != mBalls[idx].prevX || mBalls[idx].y != mBalls[idx].prevY) {
+    idx = m_held_ball - 1;
+    if (m_balls[idx].x != m_balls[idx].prev_x || m_balls[idx].y != m_balls[idx].prev_y) {
         char *dst = (char *)G2S_GetBG2CharPtr();
         fill = 0;
         MI_CpuFill16(dst, fill, PACHINKO2_BG2_BYTES);
@@ -1770,9 +1770,9 @@ void dScMgPachinko2_c::DrawAimLine() {
         for (k = 0; k < AIM_NUM_SEGMENTS; k++) {
             if (k == 0) {
                 cx = AIM_LEFT_PIVOT_X;
-                tx = mBalls[idx].x >> 12;
+                tx = m_balls[idx].x >> 12;
                 cy = AIM_PIVOT_Y;
-                ty = mBalls[idx].y >> 12;
+                ty = m_balls[idx].y >> 12;
                 if (ty >= AIM_PIVOT_Y)
                     ty += AIM_LINE_OFFSET;
                 else
@@ -1780,9 +1780,9 @@ void dScMgPachinko2_c::DrawAimLine() {
                 tx -= AIM_LINE_OFFSET;
             } else {
                 cx = AIM_RIGHT_PIVOT_X;
-                tx = mBalls[idx].x >> 12;
+                tx = m_balls[idx].x >> 12;
                 cy = AIM_PIVOT_Y;
-                ty = mBalls[idx].y >> 12;
+                ty = m_balls[idx].y >> 12;
                 if (ty >= AIM_PIVOT_Y)
                     ty += AIM_LINE_OFFSET;
                 else
@@ -1799,69 +1799,69 @@ void dScMgPachinko2_c::DrawAimLine() {
                 ady = -dy;
 
             if (adx >= ady) {
-                mGuideStep = adx / 2;
+                m_guide_step = adx / 2;
                 for (;;) {
                     if (dx == 0) {
-                        PlotSubBg2Pixels(cx, cy, AIM_LINE_COLOR);
+                        plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         break;
                     } else if (dx > 0) {
                         cx++;
-                        mGuideStep += ady;
-                        if (mGuideStep > adx) {
+                        m_guide_step += ady;
+                        if (m_guide_step > adx) {
                             if (dy >= 0)
                                 cy++;
                             else
                                 cy--;
-                            mGuideStep -= adx;
+                            m_guide_step -= adx;
                         }
-                        PlotSubBg2Pixels(cx, cy, AIM_LINE_COLOR);
+                        plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         if (cx == tx)
                             break;
                     } else {
                         cx--;
-                        mGuideStep += ady;
-                        if (mGuideStep > adx) {
+                        m_guide_step += ady;
+                        if (m_guide_step > adx) {
                             if (dy >= 0)
                                 cy++;
                             else
                                 cy--;
-                            mGuideStep -= adx;
+                            m_guide_step -= adx;
                         }
-                        PlotSubBg2Pixels(cx, cy, AIM_LINE_COLOR);
+                        plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         if (cx == tx)
                             break;
                     }
                 }
             } else {
-                mGuideStep = ady / 2;
+                m_guide_step = ady / 2;
                 for (;;) {
                     if (dy == 0) {
-                        PlotSubBg2Pixels(cx, cy, AIM_LINE_COLOR);
+                        plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         break;
                     } else if (dy > 0) {
                         cy++;
-                        mGuideStep += adx;
-                        if (mGuideStep > ady) {
+                        m_guide_step += adx;
+                        if (m_guide_step > ady) {
                             if (dx >= 0)
                                 cx++;
                             else
                                 cx--;
-                            mGuideStep -= ady;
+                            m_guide_step -= ady;
                         }
-                        PlotSubBg2Pixels(cx, cy, AIM_LINE_COLOR);
+                        plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         if (cy == ty)
                             break;
                     } else {
                         cy--;
-                        mGuideStep += adx;
-                        if (mGuideStep > ady) {
+                        m_guide_step += adx;
+                        if (m_guide_step > ady) {
                             if (dx >= 0)
                                 cx++;
                             else
                                 cx--;
-                            mGuideStep -= ady;
+                            m_guide_step -= ady;
                         }
-                        PlotSubBg2Pixels(cx, cy, AIM_LINE_COLOR);
+                        plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         if (cy != ty)
                             continue;
                         break;
@@ -1870,113 +1870,113 @@ void dScMgPachinko2_c::DrawAimLine() {
             }
         }
     }
-    mBalls[idx].prevX = mBalls[idx].x;
-    mBalls[idx].prevY = mBalls[idx].y;
+    m_balls[idx].prev_x = m_balls[idx].x;
+    m_balls[idx].prev_y = m_balls[idx].y;
 }
 
-void dScMgPachinko2_c::Ball_HitAt(int x, int z, int d) {
+void dScMgPachinko2_c::ball_hit_at(int x, int z, int d) {
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        if (mBalls[i].active == 0) {
-            mBalls[i].active = 1;
-            mBalls[i].state = BALL_SCORED;
-            mBalls[i].timer = BALL_SCORED_FRAMES;
-            mBalls[i].visible = 1;
-            mBalls[i].sprite = 0;
+        if (m_balls[i].active == 0) {
+            m_balls[i].active = 1;
+            m_balls[i].state = BALL_SCORED;
+            m_balls[i].timer = BALL_SCORED_FRAMES;
+            m_balls[i].visible = 1;
+            m_balls[i].sprite = 0;
             if (d != 0)
-                mBalls[i].angle = DEG(292.5);
+                m_balls[i].angle = DEG(292.5);
             else
-                mBalls[i].angle = DEG(247.5);
-            mBalls[i].x = x << 12;
-            mBalls[i].y = (z - BALL_SCORED_Y_OFFSET) << 12;
-            mBalls[i].vx = FX_MUL(FX_CosIdx(mBalls[i].angle >> 4), BALL_SCORED_SPEED);
-            mBalls[i].vy = FX_MUL(FX_SinIdx(mBalls[i].angle >> 4), BALL_SCORED_SPEED);
-            mBalls[i].gravity = 0;
-            Sound::PlayBank2_2D(NCS_SE_MGM_BALL_COUNT);
+                m_balls[i].angle = DEG(247.5);
+            m_balls[i].x = x << 12;
+            m_balls[i].y = (z - BALL_SCORED_Y_OFFSET) << 12;
+            m_balls[i].vx = FX_MUL(FX_CosIdx(m_balls[i].angle >> 4), BALL_SCORED_SPEED);
+            m_balls[i].vy = FX_MUL(FX_SinIdx(m_balls[i].angle >> 4), BALL_SCORED_SPEED);
+            m_balls[i].gravity = 0;
+            Sound::play_bank2_2_d(NCS_SE_MGM_BALL_COUNT);
             return;
         }
     }
 }
 
-void dScMgPachinko2_c::Ball_Bounce(int i) {
-    mBalls[i].state = BALL_HOP;
-    mBalls[i].vy = -mBalls[i].vy >> 2;
-    mBalls[i].vx = 0;
-    mBalls[i].timer = 0;
-    mBalls[i].animStep = 0;
-    mBalls[i].y = FX32_CONST(168);
-    PlayBank2AtScreenX(NCS_SE_MGM_BALL_GRND, mBalls[i].x);
+void dScMgPachinko2_c::ball_bounce(int i) {
+    m_balls[i].state = BALL_HOP;
+    m_balls[i].vy = -m_balls[i].vy >> 2;
+    m_balls[i].vx = 0;
+    m_balls[i].timer = 0;
+    m_balls[i].anim_step = 0;
+    m_balls[i].y = FX32_CONST(168);
+    play_bank2_at_screen_x(NCS_SE_MGM_BALL_GRND, m_balls[i].x);
 }
 
-void dScMgPachinko2_c::Ball_ClearAll() {
+void dScMgPachinko2_c::ball_clear_all() {
     for (int i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        mBalls[i].visible = 0;
-        mBalls[i].active = 0;
+        m_balls[i].visible = 0;
+        m_balls[i].active = 0;
     }
 }
 
-void dScMgPachinko2_c::Ball_DrawAll() {
+void dScMgPachinko2_c::ball_draw_all() {
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        if (mBalls[i].visible != 0) {
-            int x = mBalls[i].x >> 12;
-            unsigned char t = mBalls[i].sprite;
-            int y = mBalls[i].y >> 12;
+        if (m_balls[i].visible != 0) {
+            int x = m_balls[i].x >> 12;
+            unsigned char t = m_balls[i].sprite;
+            int y = m_balls[i].y >> 12;
             if (t != 0) {
-                Mg_RenderSpriteBoth(sPachinko2BallCountSprites[t - 1], x, y, -1, -1);
+                mg_render_sprite_both(s_pachinko2_ball_count_sprites[t - 1], x, y, -1, -1);
             } else {
-                Mg_RenderSpriteBothScaled(sPachinko2BallSprite, x, y, -1, -1, FX32_CONST(1.0),
-                                          mBalls[i].rotation);
+                mg_render_sprite_both_scaled(s_pachinko2_ball_sprite, x, y, -1, -1, FX32_CONST(1.0),
+                                          m_balls[i].rotation);
             }
         }
     }
 }
 
-void dScMgPachinko2_c::Ball_UpdateAll() {
+void dScMgPachinko2_c::ball_update_all() {
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        if (mBalls[i].active != 0) {
-            unsigned char k = mBalls[i].state;
-            (this->*sPachinko2BallStateTable[k].pmf)(i);
+        if (m_balls[i].active != 0) {
+            unsigned char k = m_balls[i].state;
+            (this->*s_pachinko2_ball_state_table[k].pmf)(i);
         }
     }
 }
 
-void dScMgPachinko2_c::StartCountdown() {
-    if (mCountdownArmed != 0)
+void dScMgPachinko2_c::start_countdown() {
+    if (m_countdown_armed != 0)
         return;
-    mCountdown = PACHINKO2_ROUND_SECONDS;
-    mCountdownTick = 0;
-    mCountdownShown = 1;
-    mCountdownArmed++;
+    m_countdown = PACHINKO2_ROUND_SECONDS;
+    m_countdown_tick = 0;
+    m_countdown_shown = 1;
+    m_countdown_armed++;
 }
 
-void dScMgPachinko2_c::Ball_StateWaitGrab(int i) {
+void dScMgPachinko2_c::ball_state_wait_grab(int i) {
     u8 slot;
     int touched;
     int dx, dy;
 
     touched = 0;
-    slot = gActivePlayerSlot;
-    if (gTouchInfo[slot].held) {
-        if (gTouchInfo[slot].edge)
+    slot = g_active_player_slot;
+    if (g_touch_info[slot].held) {
+        if (g_touch_info[slot].edge)
             touched = 1;
     }
     if (touched != 0) {
-        dx = (mBalls[i].x >> 12) - gTouchInfo[slot].x;
-        dy = (mBalls[i].y >> 12) - gTouchInfo[slot].y;
-        mBalls[i].state = BALL_AIM;
-        mBalls[i].px = dx << 12;
-        mBalls[i].py = dy << 12;
-        mBalls[i].spawnClear = 0;
+        dx = (m_balls[i].x >> 12) - g_touch_info[slot].x;
+        dy = (m_balls[i].y >> 12) - g_touch_info[slot].y;
+        m_balls[i].state = BALL_AIM;
+        m_balls[i].px = dx << 12;
+        m_balls[i].py = dy << 12;
+        m_balls[i].spawn_clear = 0;
     }
-    DrawAimLine();
+    draw_aim_line();
 }
 
-void dScMgPachinko2_c::Ball_StateAim(int i) {
-    int idx = gActivePlayerSlot;
+void dScMgPachinko2_c::ball_state_aim(int i) {
+    int idx = g_active_player_slot;
 
-    if (gTouchInfo[idx].held != 0) {
+    if (g_touch_info[idx].held != 0) {
         int sx;
         int sy;
         int dx;
@@ -1985,44 +1985,44 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
         int sq;
         int prev;
 
-        int tx = ((volatile u8 *)&gTouchInfo->x)[idx * 4];
-        int ty = gTouchInfo[idx].y;
+        int tx = ((volatile u8 *)&g_touch_info->x)[idx * 4];
+        int ty = g_touch_info[idx].y;
 
-        this->mBalls[i].x = this->mBalls[i].px + (tx << 12);
-        this->mBalls[i].y = this->mBalls[i].py + (ty << 12);
-        sx = this->mBalls[i].x >> 12;
-        sy = this->mBalls[i].y >> 12;
+        this->m_balls[i].x = this->m_balls[i].px + (tx << 12);
+        this->m_balls[i].y = this->m_balls[i].py + (ty << 12);
+        sx = this->m_balls[i].x >> 12;
+        sy = this->m_balls[i].y >> 12;
         if (sx >= BALL_DRAG_MAX_X) {
-            this->mBalls[i].x = FX32_CONST(248);
+            this->m_balls[i].x = FX32_CONST(248);
         }
         if (sx <= BALL_DRAG_MIN_X) {
-            this->mBalls[i].x = FX32_CONST(8);
+            this->m_balls[i].x = FX32_CONST(8);
         }
         if (sy >= BALL_DRAG_MAX_Y) {
-            this->mBalls[i].y = FX32_CONST(184);
+            this->m_balls[i].y = FX32_CONST(184);
         }
         if (sy <= BALL_DRAG_MIN_Y) {
-            this->mBalls[i].y = FX32_CONST(8);
+            this->m_balls[i].y = FX32_CONST(8);
         }
         {
             int nx =
-                (this->mBalls[i].x >> 12) - ((volatile u8 *)&gTouchInfo->x)[gActivePlayerSlot * 4];
-            int ny = (this->mBalls[i].y >> 12) - gTouchInfo[idx].y;
-            this->mBalls[i].px = nx << 12;
-            this->mBalls[i].py = ny << 12;
+                (this->m_balls[i].x >> 12) - ((volatile u8 *)&g_touch_info->x)[g_active_player_slot * 4];
+            int ny = (this->m_balls[i].y >> 12) - g_touch_info[idx].y;
+            this->m_balls[i].px = nx << 12;
+            this->m_balls[i].py = ny << 12;
         }
 
-        dy = PACHINKO2_LAUNCH_X - (this->mBalls[i].x >> 12);
-        dx = PACHINKO2_LAUNCH_Y - (this->mBalls[i].y >> 12);
+        dy = PACHINKO2_LAUNCH_X - (this->m_balls[i].x >> 12);
+        dx = PACHINKO2_LAUNCH_Y - (this->m_balls[i].y >> 12);
         dist = dy * dy + dx * dx;
         sq = cstd::sqrt(dist);
-        prev = this->mBalls[i].prevDist;
-        this->mBalls[i].prevDist = sq;
+        prev = this->m_balls[i].prev_dist;
+        this->m_balls[i].prev_dist = sq;
         if (sq > prev) {
             if (sq > prev + BALL_PULL_FAST_DELTA) {
-                this->mBalls[i].sound = Sound_PlayIfNotActive(this->mBalls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_HIKU, 0);
+                this->m_balls[i].sound = sound_play_if_not_active(this->m_balls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_HIKU, 0);
             } else {
-                this->mBalls[i].sound = Sound_PlayIfNotActive(this->mBalls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_TAME, 0);
+                this->m_balls[i].sound = sound_play_if_not_active(this->m_balls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_TAME, 0);
             }
         }
     } else {
@@ -2031,84 +2031,84 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
         int dist;
         int sq;
 
-        this->mBalls[i].state = BALL_FLYING;
-        dy = PACHINKO2_LAUNCH_X - (this->mBalls[i].x >> 12);
-        dx = PACHINKO2_LAUNCH_Y - (this->mBalls[i].y >> 12);
+        this->m_balls[i].state = BALL_FLYING;
+        dy = PACHINKO2_LAUNCH_X - (this->m_balls[i].x >> 12);
+        dx = PACHINKO2_LAUNCH_Y - (this->m_balls[i].y >> 12);
         dist = dy * dy + dx * dx;
         sq = cstd::sqrt(dist);
         if (sq >= BALL_MIN_PULL) {
-            this->mBalls[i].angle = cstd::atan2(dx, dy);
-            this->mBalls[i].speed = cstd::sqrt(dist) << 8;
-            this->mBalls[i].speed += this->mBalls[i].speed >> 3;
-            this->mBalls[i].speed += FX32_CONST(1.5);
-            if (this->mBalls[i].speed >= FX32_CONST(9.25)) {
-                this->mBalls[i].speed = FX32_CONST(9.25);
+            this->m_balls[i].angle = cstd::atan2(dx, dy);
+            this->m_balls[i].speed = cstd::sqrt(dist) << 8;
+            this->m_balls[i].speed += this->m_balls[i].speed >> 3;
+            this->m_balls[i].speed += FX32_CONST(1.5);
+            if (this->m_balls[i].speed >= FX32_CONST(9.25)) {
+                this->m_balls[i].speed = FX32_CONST(9.25);
             }
-            this->mNextBallDelay = this->mBalls[i].speed >> 11;
-            this->mNextBallDelay += this->mNextBallDelay >> 1;
-            if (this->mNextBallDelay == 0) {
-                this->mNextBallDelay = 1;
-            }
-            {
-                fx16 c = FX_CosIdx(this->mBalls[i].angle >> 4);
-                this->mBalls[i].vx = FX_MUL(c, this->mBalls[i].speed);
+            this->m_next_ball_delay = this->m_balls[i].speed >> 11;
+            this->m_next_ball_delay += this->m_next_ball_delay >> 1;
+            if (this->m_next_ball_delay == 0) {
+                this->m_next_ball_delay = 1;
             }
             {
-                fx16 s = FX_SinIdx(this->mBalls[i].angle >> 4);
-                this->mBalls[i].vy = FX_MUL(s, this->mBalls[i].speed);
+                fx16 c = FX_CosIdx(this->m_balls[i].angle >> 4);
+                this->m_balls[i].vx = FX_MUL(c, this->m_balls[i].speed);
             }
-            this->mBalls[i].timer = 0;
-            this->mBalls[i].spin = this->mBalls[i].vx >> 2;
+            {
+                fx16 s = FX_SinIdx(this->m_balls[i].angle >> 4);
+                this->m_balls[i].vy = FX_MUL(s, this->m_balls[i].speed);
+            }
+            this->m_balls[i].timer = 0;
+            this->m_balls[i].spin = this->m_balls[i].vx >> 2;
             if (sq >= BALL_STRONG_PULL) {
-                Sound::PlayBank2_2D(NCS_SE_MGM_PCH_BALL2);
+                Sound::play_bank2_2_d(NCS_SE_MGM_PCH_BALL2);
             } else {
-                Sound::PlayBank2_2D(NCS_SE_MGM_PCH_BALL1);
+                Sound::play_bank2_2_d(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
-            this->mBalls[i].x = FX32_CONST(128);
-            this->mBalls[i].y = FX32_CONST(40);
-            this->mBalls[i].state = 0;
+            this->m_balls[i].x = FX32_CONST(128);
+            this->m_balls[i].y = FX32_CONST(40);
+            this->m_balls[i].state = 0;
         }
     }
-    DrawAimLine();
+    draw_aim_line();
 }
 
-void dScMgPachinko2_c::Ball_StateFlying(int i) {
-    int screenX, screenY;
+void dScMgPachinko2_c::ball_state_flying(int i) {
+    int screen_x, screen_y;
 
-    if (FX_SinIdx((u16)mBalls[i].angle >> 4) <= 0) {
+    if (FX_SinIdx((u16)m_balls[i].angle >> 4) <= 0) {
         {
-            fx16 c = FX_CosIdx((u16)mBalls[i].angle >> 4);
-            mBalls[i].x += FX_MUL(c, mBalls[i].speed);
+            fx16 c = FX_CosIdx((u16)m_balls[i].angle >> 4);
+            m_balls[i].x += FX_MUL(c, m_balls[i].speed);
         }
         {
-            fx16 s = FX_SinIdx(mBalls[i].angle >> 4);
-            mBalls[i].y += FX_MUL(s, mBalls[i].speed);
+            fx16 s = FX_SinIdx(m_balls[i].angle >> 4);
+            m_balls[i].y += FX_MUL(s, m_balls[i].speed);
         }
 
-        mBalls[i].gravity += BALL_GRAVITY_STEP;
+        m_balls[i].gravity += BALL_GRAVITY_STEP;
 
-        mBalls[i].speed -= mBalls[i].gravity;
+        m_balls[i].speed -= m_balls[i].gravity;
 
-        if (mBalls[i].gravity >= FX32_CONST(0.375)) {
-            mBalls[i].gravity = FX32_CONST(0.375);
+        if (m_balls[i].gravity >= FX32_CONST(0.375)) {
+            m_balls[i].gravity = FX32_CONST(0.375);
         }
 
-        if (mBalls[i].speed < 0) {
-            mBalls[i].state = BALL_TUMBLE;
-            mBalls[i].speed = 0;
-            mBalls[i].gravity = 0;
-            mBalls[i].vy = 0;
-            mBalls[i].vx = 0;
+        if (m_balls[i].speed < 0) {
+            m_balls[i].state = BALL_TUMBLE;
+            m_balls[i].speed = 0;
+            m_balls[i].gravity = 0;
+            m_balls[i].vy = 0;
+            m_balls[i].vx = 0;
         }
     } else {
-        mBalls[i].x += mBalls[i].vx;
-        mBalls[i].y += mBalls[i].vy;
-        mBalls[i].gravity += BALL_GRAVITY_STEP;
-        mBalls[i].vy += mBalls[i].gravity;
+        m_balls[i].x += m_balls[i].vx;
+        m_balls[i].y += m_balls[i].vy;
+        m_balls[i].gravity += BALL_GRAVITY_STEP;
+        m_balls[i].vy += m_balls[i].gravity;
 
         {
-            int v = mBalls[i].vx;
+            int v = m_balls[i].vx;
             int nv;
             if (v > 0) {
                 nv = v - BALL_FRICTION_VX;
@@ -2119,284 +2119,284 @@ void dScMgPachinko2_c::Ball_StateFlying(int i) {
                 if (nv >= 0)
                     nv = 0;
             } else {
-                mBalls[i].state = BALL_TUMBLE;
-                mBalls[i].speed = 0;
-                mBalls[i].gravity = 0;
-                mBalls[i].vx = 0;
+                m_balls[i].state = BALL_TUMBLE;
+                m_balls[i].speed = 0;
+                m_balls[i].gravity = 0;
+                m_balls[i].vx = 0;
                 return;
             }
-            mBalls[i].vx = nv;
+            m_balls[i].vx = nv;
         }
     }
 
-    screenX = mBalls[i].x >> 12;
-    screenY = mBalls[i].y >> 12;
-    mBalls[i].rotation += (u16)mBalls[i].spin;
+    screen_x = m_balls[i].x >> 12;
+    screen_y = m_balls[i].y >> 12;
+    m_balls[i].rotation += (u16)m_balls[i].spin;
 
-    if (screenY <= -BALL_OFFSCREEN_TOP_Y || screenY >= BALL_OFFSCREEN_BOTTOM_Y) {
-        mBalls[i].state = BALL_REMOVE;
+    if (screen_y <= -BALL_OFFSCREEN_TOP_Y || screen_y >= BALL_OFFSCREEN_BOTTOM_Y) {
+        m_balls[i].state = BALL_REMOVE;
     }
-    if (screenX >= BALL_OFFSCREEN_RIGHT_X || screenX <= -BALL_OFFSCREEN_LEFT_X) {
-        mBalls[i].state = BALL_REMOVE;
+    if (screen_x >= BALL_OFFSCREEN_RIGHT_X || screen_x <= -BALL_OFFSCREEN_LEFT_X) {
+        m_balls[i].state = BALL_REMOVE;
     }
 
-    ClearAimLine();
-    if (mHeldBall != 0) {
-        DrawAimLine();
+    clear_aim_line();
+    if (m_held_ball != 0) {
+        draw_aim_line();
     }
 }
 
-void dScMgPachinko2_c::Ball_StateTumble(int i) {
-    int screenX, screenY;
-    mBalls[i].x += mBalls[i].vx;
-    mBalls[i].y += mBalls[i].vy;
-    mBalls[i].gravity += BALL_TUMBLE_GRAVITY_STEP;
-    mBalls[i].vy += mBalls[i].gravity;
-    mBalls[i].rotation += (u16)mBalls[i].spin;
-    if (mBalls[i].vy >= FX32_CONST(8))
-        mBalls[i].vy = FX32_CONST(8);
-    screenX = mBalls[i].x >> 12;
-    screenY = mBalls[i].y >> 12;
-    if (screenY <= -BALL_OFFSCREEN_TOP_Y)
-        mBalls[i].state = BALL_REMOVE;
-    if (screenX >= BALL_OFFSCREEN_RIGHT_X || screenX <= -BALL_OFFSCREEN_LEFT_X)
-        mBalls[i].state = BALL_REMOVE;
-    if (screenY >= BALL_GROUND_Y)
-        Ball_Bounce(i);
+void dScMgPachinko2_c::ball_state_tumble(int i) {
+    int screen_x, screen_y;
+    m_balls[i].x += m_balls[i].vx;
+    m_balls[i].y += m_balls[i].vy;
+    m_balls[i].gravity += BALL_TUMBLE_GRAVITY_STEP;
+    m_balls[i].vy += m_balls[i].gravity;
+    m_balls[i].rotation += (u16)m_balls[i].spin;
+    if (m_balls[i].vy >= FX32_CONST(8))
+        m_balls[i].vy = FX32_CONST(8);
+    screen_x = m_balls[i].x >> 12;
+    screen_y = m_balls[i].y >> 12;
+    if (screen_y <= -BALL_OFFSCREEN_TOP_Y)
+        m_balls[i].state = BALL_REMOVE;
+    if (screen_x >= BALL_OFFSCREEN_RIGHT_X || screen_x <= -BALL_OFFSCREEN_LEFT_X)
+        m_balls[i].state = BALL_REMOVE;
+    if (screen_y >= BALL_GROUND_Y)
+        ball_bounce(i);
 }
 
-void dScMgPachinko2_c::Ball_StateHop(int i) {
-    int prevVy;
-    int screenX;
-    int screenY;
+void dScMgPachinko2_c::ball_state_hop(int i) {
+    int prev_vy;
+    int screen_x;
+    int screen_y;
 
-    mBalls[i].y += mBalls[i].vy;
-    prevVy = mBalls[i].vy;
-    mBalls[i].vy += BALL_HOP_GRAVITY;
+    m_balls[i].y += m_balls[i].vy;
+    prev_vy = m_balls[i].vy;
+    m_balls[i].vy += BALL_HOP_GRAVITY;
 
-    if (prevVy < 0 && mBalls[i].vy >= 0) {
-        mBalls[i].rotation = 0;
-        screenX = mBalls[i].x >> 12;
-        if (screenX > PACHINKO2_CENTER_X) {
-            mBalls[i].facingRight = 1;
-            mBalls[i].sprite = BALL_SPRITE_WALK_RIGHT;
-            mBalls[i].vx = BALL_WALK_VX;
-        } else if (screenX < PACHINKO2_CENTER_X) {
-            mBalls[i].facingRight = 0;
-            mBalls[i].sprite = 1;
-            mBalls[i].vx = -BALL_WALK_VX;
+    if (prev_vy < 0 && m_balls[i].vy >= 0) {
+        m_balls[i].rotation = 0;
+        screen_x = m_balls[i].x >> 12;
+        if (screen_x > PACHINKO2_CENTER_X) {
+            m_balls[i].facing_right = 1;
+            m_balls[i].sprite = BALL_SPRITE_WALK_RIGHT;
+            m_balls[i].vx = BALL_WALK_VX;
+        } else if (screen_x < PACHINKO2_CENTER_X) {
+            m_balls[i].facing_right = 0;
+            m_balls[i].sprite = 1;
+            m_balls[i].vx = -BALL_WALK_VX;
         } else {
             if (PACHINKO_COIN_FLIP() != 0) {
-                mBalls[i].facingRight = 1;
-                mBalls[i].sprite = BALL_SPRITE_WALK_RIGHT;
-                mBalls[i].vx = BALL_WALK_VX;
+                m_balls[i].facing_right = 1;
+                m_balls[i].sprite = BALL_SPRITE_WALK_RIGHT;
+                m_balls[i].vx = BALL_WALK_VX;
             } else {
-                mBalls[i].facingRight = 0;
-                mBalls[i].sprite = 1;
-                mBalls[i].vx = -BALL_WALK_VX;
+                m_balls[i].facing_right = 0;
+                m_balls[i].sprite = 1;
+                m_balls[i].vx = -BALL_WALK_VX;
             }
         }
     }
 
-    screenY = mBalls[i].y >> 12;
-    if (screenY >= BALL_GROUND_Y) {
-        mBalls[i].y = FX32_CONST(168);
-        mBalls[i].state = BALL_WALK_OFF;
+    screen_y = m_balls[i].y >> 12;
+    if (screen_y >= BALL_GROUND_Y) {
+        m_balls[i].y = FX32_CONST(168);
+        m_balls[i].state = BALL_WALK_OFF;
     }
 }
 
-void dScMgPachinko2_c::Ball_StateWalkOff(int i) {
-    mBalls[i].timer++;
-    if (mBalls[i].timer >= BALL_WALK_TICKS) {
-        mBalls[i].timer = 0;
-        mBalls[i].animStep++;
-        if (mBalls[i].animStep >= BALL_WALK_FRAMES)
-            mBalls[i].animStep = 0;
+void dScMgPachinko2_c::ball_state_walk_off(int i) {
+    m_balls[i].timer++;
+    if (m_balls[i].timer >= BALL_WALK_TICKS) {
+        m_balls[i].timer = 0;
+        m_balls[i].anim_step++;
+        if (m_balls[i].anim_step >= BALL_WALK_FRAMES)
+            m_balls[i].anim_step = 0;
     }
 
-    mBalls[i].sprite = sPachinko2BallWalkOffSprites[mBalls[i].animStep];
-    if (mBalls[i].facingRight != 0)
-        mBalls[i].sprite += BALL_SPRITE_RIGHT_OFFSET;
+    m_balls[i].sprite = s_pachinko2_ball_walk_off_sprites[m_balls[i].anim_step];
+    if (m_balls[i].facing_right != 0)
+        m_balls[i].sprite += BALL_SPRITE_RIGHT_OFFSET;
 
-    mBalls[i].x += mBalls[i].vx;
+    m_balls[i].x += m_balls[i].vx;
 
-    int x = mBalls[i].x >> 12;
+    int x = m_balls[i].x >> 12;
     if (x >= BALL_WALKOFF_MAX_X || x <= -BALL_WALKOFF_MIN_X)
-        mBalls[i].state = BALL_REMOVE;
+        m_balls[i].state = BALL_REMOVE;
 }
 
-void dScMgPachinko2_c::Ball_StateRemove(int idx) {
-    mBalls[idx].active = 0;
-    mBalls[idx].visible = 0;
+void dScMgPachinko2_c::ball_state_remove(int idx) {
+    m_balls[idx].active = 0;
+    m_balls[idx].visible = 0;
 }
 
-void dScMgPachinko2_c::Ball_StateScored(int i) {
-    mBalls[i].x += mBalls[i].vx;
-    mBalls[i].y += mBalls[i].vy;
-    mBalls[i].gravity += BALL_GRAVITY_STEP;
-    mBalls[i].vy += mBalls[i].gravity;
+void dScMgPachinko2_c::ball_state_scored(int i) {
+    m_balls[i].x += m_balls[i].vx;
+    m_balls[i].y += m_balls[i].vy;
+    m_balls[i].gravity += BALL_GRAVITY_STEP;
+    m_balls[i].vy += m_balls[i].gravity;
 
-    if (mBalls[i].vy >= FX32_CONST(8))
-        mBalls[i].vy = FX32_CONST(8);
+    if (m_balls[i].vy >= FX32_CONST(8))
+        m_balls[i].vy = FX32_CONST(8);
 
-    if (mBalls[i].timer != 0) {
-        mBalls[i].timer--;
-        if (mBalls[i].timer == BALL_SCORED_POPUP_AT) {
-            Popup_Spawn(mBalls[i].x, mBalls[i].y, Mg_GetSubmittedScore() + 1);
-            Mg_SubmitScore(Mg_GetSubmittedScore() + 1);
+    if (m_balls[i].timer != 0) {
+        m_balls[i].timer--;
+        if (m_balls[i].timer == BALL_SCORED_POPUP_AT) {
+            popup_spawn(m_balls[i].x, m_balls[i].y, mg_get_submitted_score() + 1);
+            mg_submit_score(mg_get_submitted_score() + 1);
         }
     }
 
-    if ((mBalls[i].y >> 12) < BALL_GROUND_Y)
+    if ((m_balls[i].y >> 12) < BALL_GROUND_Y)
         return;
 
-    Ball_Bounce(i);
+    ball_bounce(i);
 }
 
-void dScMgPachinko2_c::UpdateNextBall() {
+void dScMgPachinko2_c::update_next_ball() {
     int i;
-    if (mNextBallDelay == 0)
+    if (m_next_ball_delay == 0)
         return;
-    mNextBallDelay--;
-    if ((short)mNextBallDelay > 0)
+    m_next_ball_delay--;
+    if ((short)m_next_ball_delay > 0)
         return;
-    mNextBallDelay = 0;
+    m_next_ball_delay = 0;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        if (mBalls[i].active == 0) {
-            mBalls[i].active = 1;
-            mBalls[i].visible = 1;
-            mBalls[i].state = BALL_WAIT_GRAB;
-            mBalls[i].gravity = 0;
-            mBalls[i].x = FX32_CONST(128);
-            mBalls[i].y = FX32_CONST(40);
-            mBalls[i].px = 0;
-            mBalls[i].py = 0;
-            mBalls[i].spawnClear = 0;
-            mBalls[i].vx = 0;
-            mBalls[i].vy = 0;
-            mBalls[i].timer = 0;
-            mBalls[i].rotation = 0;
-            mBalls[i].spin = 0;
-            mBalls[i].sprite = 0;
-            mBalls[i].animStep = 0;
-            mBalls[i].facingRight = 0;
-            mBalls[i].sound = 0;
-            mBalls[i].prevDist = BALL_INITIAL_PREV_DIST;
-            mHeldBall = i + 1;
-            if (mBallDealt != 0) {
-                Sound::PlayBank2_2D(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
+        if (m_balls[i].active == 0) {
+            m_balls[i].active = 1;
+            m_balls[i].visible = 1;
+            m_balls[i].state = BALL_WAIT_GRAB;
+            m_balls[i].gravity = 0;
+            m_balls[i].x = FX32_CONST(128);
+            m_balls[i].y = FX32_CONST(40);
+            m_balls[i].px = 0;
+            m_balls[i].py = 0;
+            m_balls[i].spawn_clear = 0;
+            m_balls[i].vx = 0;
+            m_balls[i].vy = 0;
+            m_balls[i].timer = 0;
+            m_balls[i].rotation = 0;
+            m_balls[i].spin = 0;
+            m_balls[i].sprite = 0;
+            m_balls[i].anim_step = 0;
+            m_balls[i].facing_right = 0;
+            m_balls[i].sound = 0;
+            m_balls[i].prev_dist = BALL_INITIAL_PREV_DIST;
+            m_held_ball = i + 1;
+            if (m_ball_dealt != 0) {
+                Sound::play_bank2_2_d(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
                 return;
             }
-            mBallDealt += 1;
+            m_ball_dealt += 1;
             return;
         }
     }
 }
 
-void dScMgPachinko2_c::ResetRound() {
+void dScMgPachinko2_c::reset_round() {
     int i;
     int j;
-    mPhase = PACHINKO2_SETUP;
+    m_phase = PACHINKO2_SETUP;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        mBalls[i].x = 0;
-        mBalls[i].y = 0;
-        mBalls[i].prevX = 0;
-        mBalls[i].prevY = 0;
-        mBalls[i].speed = 0;
-        mBalls[i].gravity = 0;
-        mBalls[i].angle = 0;
-        mBalls[i].timer = 0;
-        mBalls[i].active = 0;
-        mBalls[i].state = BALL_WAIT_GRAB;
-        mBalls[i].visible = 0;
+        m_balls[i].x = 0;
+        m_balls[i].y = 0;
+        m_balls[i].prev_x = 0;
+        m_balls[i].prev_y = 0;
+        m_balls[i].speed = 0;
+        m_balls[i].gravity = 0;
+        m_balls[i].angle = 0;
+        m_balls[i].timer = 0;
+        m_balls[i].active = 0;
+        m_balls[i].state = BALL_WAIT_GRAB;
+        m_balls[i].visible = 0;
     }
     for (j = 0; j < PACHINKO2_NUM_SPARKS; j++) {
-        mHitFx[j].active = 0;
-        mHitFx[j].visible = 0;
+        m_hit_fx[j].active = 0;
+        m_hit_fx[j].visible = 0;
     }
-    mEndTimer = 0;
-    mUnusedTimer = 0;
-    mResult = 0;
-    mCountdownArmed = 0;
-    mCountdownTick = 0;
-    mCountdownShown = 0;
-    mBallDealt = 0;
-    Mg_SubmitScore(0);
-    Paddle_ClearAll();
-    Cup_HideAll();
+    m_end_timer = 0;
+    m_unused_timer = 0;
+    m_result = 0;
+    m_countdown_armed = 0;
+    m_countdown_tick = 0;
+    m_countdown_shown = 0;
+    m_ball_dealt = 0;
+    mg_submit_score(0);
+    paddle_clear_all();
+    cup_hide_all();
 }
 
-void dScMgPachinko2_c::StartRound(int n) {
+void dScMgPachinko2_c::start_round(int n) {
     const dScMgPachinko2_c *ro = this;
 
-    mPhase = PACHINKO2_SETUP;
+    m_phase = PACHINKO2_SETUP;
     if (n == MG_STATE_RESULTS) {
-        mLevel = ro->mLevel + 1;
-        if (mLevel > PACHINKO2_MAX_LEVEL)
-            mLevel = PACHINKO2_MAX_LEVEL;
+        m_level = ro->m_level + 1;
+        if (m_level > PACHINKO2_MAX_LEVEL)
+            m_level = PACHINKO2_MAX_LEVEL;
     } else {
-        mLevel = 0;
-        if (mLevel > PACHINKO2_MAX_LEVEL)
-            mLevel = PACHINKO2_MAX_LEVEL;
+        m_level = 0;
+        if (m_level > PACHINKO2_MAX_LEVEL)
+            m_level = PACHINKO2_MAX_LEVEL;
     }
-    FreeGfxSlotsById(MG_BANNER_NONE);
-    ResetRound();
+    free_gfx_slots_by_id(MG_BANNER_NONE);
+    reset_round();
 }
 
 s32 dScMgPachinko2_c::Render() {
-    DrawTopRecord();
-    DrawScore();
-    DrawCountdown();
-    Spark_DrawAll();
-    Popup_DrawAll();
-    Ball_DrawAll();
-    Paddle_DrawAll();
-    CupSlot_DrawAll();
+    draw_top_record();
+    draw_score();
+    draw_countdown();
+    spark_draw_all();
+    popup_draw_all();
+    ball_draw_all();
+    paddle_draw_all();
+    cup_slot_draw_all();
     return 1;
 }
 
 s32 dScMgPachinko2_c::Behavior() {
-    switch (mPhase) {
+    switch (m_phase) {
     case PACHINKO2_SETUP:
-        ChooseLaneConfig();
-        Paddle_SpawnForLanes();
-        Cup_ShowAll();
-        mNextBallDelay = PACHINKO2_FIRST_BALL_DELAY;
-        mPhase = PACHINKO2_PLAY;
+        choose_lane_config();
+        paddle_spawn_for_lanes();
+        cup_show_all();
+        m_next_ball_delay = PACHINKO2_FIRST_BALL_DELAY;
+        m_phase = PACHINKO2_PLAY;
         break;
     case PACHINKO2_PLAY:
-        if (mPromptBlinkCount == 0) {
-            mPromptEnabled = 1;
-            mPromptBlinkCount = 1;
-            mPromptBlinkTimer = 0;
+        if (m_prompt_blink_count == 0) {
+            m_prompt_enabled = 1;
+            m_prompt_blink_count = 1;
+            m_prompt_blink_timer = 0;
         }
-        UpdateCountdown();
-        StartCountdown();
-        UpdateNextBall();
-        Ball_UpdateAll();
-        Paddle_UpdateAll();
-        Cup_DrawAll();
-        Spark_UpdateAll();
-        CheckCountdownEnd();
+        update_countdown();
+        start_countdown();
+        update_next_ball();
+        ball_update_all();
+        paddle_update_all();
+        cup_draw_all();
+        spark_update_all();
+        check_countdown_end();
         break;
     case PACHINKO2_TIME_UP:
-        Ball_UpdateAll();
-        Paddle_UpdateAll();
-        Cup_DrawAll();
-        Spark_UpdateAll();
-        CheckRoundOver();
-        Popup_UpdateAll();
+        ball_update_all();
+        paddle_update_all();
+        cup_draw_all();
+        spark_update_all();
+        check_round_over();
+        popup_update_all();
         break;
     case PACHINKO2_RESULTS:
-        Ball_UpdateAll();
-        Paddle_UpdateAll();
-        Cup_DrawAll();
-        Popup_UpdateAll();
-        if (mEndTimer != 0) {
-            mEndTimer--;
-            if ((s16)mEndTimer <= 0) {
-                Mg_SetSharedState(MG_STATE_RESULTS);
-                mPromptEnabled = 0;
+        ball_update_all();
+        paddle_update_all();
+        cup_draw_all();
+        popup_update_all();
+        if (m_end_timer != 0) {
+            m_end_timer--;
+            if ((s16)m_end_timer <= 0) {
+                mg_set_shared_state(MG_STATE_RESULTS);
+                m_prompt_enabled = 0;
             }
         }
         break;
@@ -2404,43 +2404,43 @@ s32 dScMgPachinko2_c::Behavior() {
     return 1;
 }
 
-s32 dScMgPachinko2_c::InitResources() {
+s32 dScMgPachinko2_c::init_resources() {
     char *b;
     char *dst;
     volatile u16 fill;
     volatile u16 tile;
-    void *objChar;
-    void *objPltt;
+    void *obj_char;
+    void *obj_pltt;
     void *f;
     int n;
     int y;
     int x;
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG3;
+    g_main_screen_layers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(1);
     G2_BG3Mosaic(0);
     G2_SetBG3Offset(0, 0);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
-    DecompressLZ16(f, G2_GetBG3CharPtr());
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
+    decompress_lz16(f, G2_GetBG3CharPtr());
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_UP_NCL_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_PACHINKO_UP_NCL_BIN);
     GX_LoadBGPltt(f, PACHINKO2_BG_PLTT_OFFSET, PACHINKO2_BG_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_UP_NSC_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_PACHINKO_UP_NSC_BIN);
     GX_LoadBG3Scr(f, 0, PACHINKO2_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    objChar = LoadFile(ASSET_D_2D_MG_PACHINKO_NCG_BIN);
-    objPltt = LoadFile(ASSET_D_2D_MG_PACHINKO_NCL_BIN);
-    DecompressLZ16(objChar, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(objPltt, 0, PACHINKO2_OBJ_PLTT_BYTES);
+    obj_char = load_file(ASSET_D_2D_MG_PACHINKO_NCG_BIN);
+    obj_pltt = load_file(ASSET_D_2D_MG_PACHINKO_NCL_BIN);
+    decompress_lz16(obj_char, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(obj_pltt, 0, PACHINKO2_OBJ_PLTT_BYTES);
 
-    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
+    g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0);
@@ -2461,7 +2461,7 @@ s32 dScMgPachinko2_c::InitResources() {
         }
     }
 
-    InitBrush(0, MG_BRUSH_BG2, 0);
+    init_brush(0, MG_BRUSH_BG2, 0);
 
     G2S_SetBG3Priority(2) ;
     G2S_BG3Mosaic(0);
@@ -2469,17 +2469,17 @@ s32 dScMgPachinko2_c::InitResources() {
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x08000);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN);
-    DecompressLZ16(f, G2S_GetBG3CharPtr());
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN);
+    decompress_lz16(f, G2S_GetBG3CharPtr());
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN);
     GXS_LoadBGPltt(f, PACHINKO2_BG_PLTT_OFFSET, PACHINKO2_BG_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN);
     GXS_LoadBG3Scr(f, 0, PACHINKO2_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
     G2S_SetBG0Priority(1);
     G2S_BG0Mosaic(0);
@@ -2487,53 +2487,53 @@ s32 dScMgPachinko2_c::InitResources() {
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
 
-    f = LoadFile(ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN);
+    f = load_file(ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN);
     GXS_LoadBG0Scr(f, 0, PACHINKO2_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    DecompressLZ16(objChar, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(objPltt, 0, PACHINKO2_OBJ_PLTT_BYTES);
-    Deallocate(objChar);
-    Deallocate(objPltt);
+    decompress_lz16(obj_char, G2S_GetOBJCharPtr());
+    GXS_LoadOBJPltt(obj_pltt, 0, PACHINKO2_OBJ_PLTT_BYTES);
+    deallocate(obj_char);
+    deallocate(obj_pltt);
 
-    ResetRound();
-    ChooseLaneConfig();
-    Paddle_SpawnForLanes();
-    Cup_ShowAll();
-    Mg_SetTopScreenYOffset(0x20);
+    reset_round();
+    choose_lane_config();
+    paddle_spawn_for_lanes();
+    cup_show_all();
+    mg_set_top_screen_y_offset(0x20);
 
-    mRunDuringFade = 1;
-    mNextBallDelay = PACHINKO2_FIRST_BALL_DELAY;
-    mPhase = PACHINKO2_PLAY;
+    m_run_during_fade = 1;
+    m_next_ball_delay = PACHINKO2_FIRST_BALL_DELAY;
+    m_phase = PACHINKO2_PLAY;
     return 1;
 }
 
-dScMgPachinko2_c *dScMgPachinko2_c_classInit(void) {
+dScMgPachinko2_c *d_sc_mg_pachinko2_c_class_init(void) {
     return new dScMgPachinko2_c;
 }
 
-BaseSpawnInfo<dScMgPachinko2_c> g_profile_MG_TAMAIRE = {dScMgPachinko2_c_classInit, 0x171, 0x171};
+BaseSpawnInfo<dScMgPachinko2_c> g_profile_mg_tamaire = {d_sc_mg_pachinko2_c_class_init, 0x171, 0x171};
 
-Entry sPachinko2BallStateTable[8] = {
-    {&dScMgPachinko2_c::Ball_StateWaitGrab}, {&dScMgPachinko2_c::Ball_StateAim},
-    {&dScMgPachinko2_c::Ball_StateFlying},   {&dScMgPachinko2_c::Ball_StateTumble},
-    {&dScMgPachinko2_c::Ball_StateHop},      {&dScMgPachinko2_c::Ball_StateWalkOff},
-    {&dScMgPachinko2_c::Ball_StateRemove},   {&dScMgPachinko2_c::Ball_StateScored},
+Entry s_pachinko2_ball_state_table[8] = {
+    {&dScMgPachinko2_c::ball_state_wait_grab}, {&dScMgPachinko2_c::ball_state_aim},
+    {&dScMgPachinko2_c::ball_state_flying},   {&dScMgPachinko2_c::ball_state_tumble},
+    {&dScMgPachinko2_c::ball_state_hop},      {&dScMgPachinko2_c::ball_state_walk_off},
+    {&dScMgPachinko2_c::ball_state_remove},   {&dScMgPachinko2_c::ball_state_scored},
 };
-PMF sPachinko2PaddleStateTable[15] = {
-    &dScMgPachinko2_c::Paddle_StateSpawn,       &dScMgPachinko2_c::Paddle_StateDescend,
-    &dScMgPachinko2_c::Paddle_StateSweep,       &dScMgPachinko2_c::Paddle_StateBoxLoop,
-    &dScMgPachinko2_c::Paddle_StateOrbit,       &dScMgPachinko2_c::Paddle_StateWeave,
-    &dScMgPachinko2_c::Paddle_StateCross,       &dScMgPachinko2_c::Paddle_StatePause,
-    &dScMgPachinko2_c::Paddle_StateKnockedDown, &dScMgPachinko2_c::Paddle_StateFallToGround,
-    &dScMgPachinko2_c::Paddle_StateSwing,       &dScMgPachinko2_c::Paddle_StateRiseHome,
-    &dScMgPachinko2_c::Paddle_StateGather,      &dScMgPachinko2_c::Paddle_StateDropBalls,
-    &dScMgPachinko2_c::Paddle_StateFlyAway,
+PMF s_pachinko2_paddle_state_table[15] = {
+    &dScMgPachinko2_c::paddle_state_spawn,       &dScMgPachinko2_c::paddle_state_descend,
+    &dScMgPachinko2_c::paddle_state_sweep,       &dScMgPachinko2_c::paddle_state_box_loop,
+    &dScMgPachinko2_c::paddle_state_orbit,       &dScMgPachinko2_c::paddle_state_weave,
+    &dScMgPachinko2_c::paddle_state_cross,       &dScMgPachinko2_c::paddle_state_pause,
+    &dScMgPachinko2_c::paddle_state_knocked_down, &dScMgPachinko2_c::paddle_state_fall_to_ground,
+    &dScMgPachinko2_c::paddle_state_swing,       &dScMgPachinko2_c::paddle_state_rise_home,
+    &dScMgPachinko2_c::paddle_state_gather,      &dScMgPachinko2_c::paddle_state_drop_balls,
+    &dScMgPachinko2_c::paddle_state_fly_away,
 };
-Entry sPachinko2CupStateTable[5] = {
-    {&dScMgPachinko2_c::Cup_StateInit},    {&dScMgPachinko2_c::Cup_StateWait},
-    {&dScMgPachinko2_c::Cup_StateHopLeft}, {&dScMgPachinko2_c::Cup_StateHopRight},
-    {&dScMgPachinko2_c::Cup_StateDecide},
+Entry s_pachinko2_cup_state_table[5] = {
+    {&dScMgPachinko2_c::cup_state_init},    {&dScMgPachinko2_c::cup_state_wait},
+    {&dScMgPachinko2_c::cup_state_hop_left}, {&dScMgPachinko2_c::cup_state_hop_right},
+    {&dScMgPachinko2_c::cup_state_decide},
 };
 
-int sPanelPuzzle3[4];
+int s_panel_puzzle3[4];

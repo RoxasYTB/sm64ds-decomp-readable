@@ -17,37 +17,37 @@
 #include "engine/model/model_simple.h"
 
 struct Vector3;
-struct Vector3_16;
+struct Vector316;
 
 struct dCapEnemy_c : dEnemyBase_c {
-    u8  mCapBank;
+    u8  m_cap_bank;
 
-    u8  mIsDormant;
+    u8  m_is_dormant;
 
-    u8  mHadBank1Cap;
+    u8  m_had_bank1_cap;
 
-    u8  mCapId;
-    dExtSimpleModel_c mModel;
-    dCapIcon_c mCapIcon;
+    u8  m_cap_id;
+    dExtSimpleModel_c m_model;
+    dCapIcon_c m_cap_icon;
 
     dCapEnemy_c();
     virtual ~dCapEnemy_c();
 
-    int AddCap(unsigned int param);
-    int DestroyIfCapNotNeeded();
-    int GetCapEatenOffIt(const Vector3 & v_);
-    int GetCapState();
-    struct dActor_c * ReleaseCap(const Vector3 & v_);
-    struct dActor_c * RespawnIfHasCap();
-    void RenderCapModel(const Vector3 * v);
-    void UnloadCapModel();
-    void RefreshCapOwnership();
-    void UpdateCapPos(const Vector3 & pos, const Vector3_16 & rot);
+    int add_cap(unsigned int param);
+    int destroy_if_cap_not_needed();
+    int get_cap_eaten_off_it(const Vector3 & v_);
+    int get_cap_state();
+    struct dActor_c * release_cap(const Vector3 & v_);
+    struct dActor_c * respawn_if_has_cap();
+    void render_cap_model(const Vector3 * v);
+    void unload_cap_model();
+    void refresh_cap_ownership();
+    void update_cap_pos(const Vector3 & pos, const Vector316 & rot);
 
-    int IsCapCharacterInPlay();
-    void UnlinkCapIcon();
+    int is_cap_character_in_play();
+    void unlink_cap_icon();
 };
 
-typedef char dCapEnemy_c_size_must_be_0x180[sizeof(dCapEnemy_c) == 0x180 ? 1 : -1];
+typedef char DCapEnemyCSizeMustBe0x180[sizeof(dCapEnemy_c) == 0x180 ? 1 : -1];
 
 #endif

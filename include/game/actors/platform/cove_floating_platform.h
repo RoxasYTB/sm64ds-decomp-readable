@@ -8,12 +8,12 @@
 #include "game/actors/platform/floating_board.h"
 
 struct daObjKi_Ita_c : daObjFloatBoard_c {
-    int InitResources();
+    int init_resources();
 
     virtual ~daObjKi_Ita_c() {}
 };
 
-typedef char daObjKi_Ita_c_size_must_be_0x348[sizeof(daObjKi_Ita_c) == 0x348 ? 1 : -1];
+typedef char DaObjKiItaCSizeMustBe0x348[sizeof(daObjKi_Ita_c) == 0x348 ? 1 : -1];
 
 #endif
 

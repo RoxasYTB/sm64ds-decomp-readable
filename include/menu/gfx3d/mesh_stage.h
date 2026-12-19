@@ -11,23 +11,23 @@
 extern "C" {
 #endif
 
-extern Ov007MeshMaterial gMeshMaterialTemplates[2];
-extern Ov007MeshParams gMeshTemplate;
-extern Ov007MeshWaveParams gMeshWaveTemplate;
-extern Ov007SwingParams gMeshSwingTemplate;
-extern VecFx32 gMeshDrawOrigin;
-extern u8 gMeshMaterialTextureIds[];
+extern Ov007MeshMaterial g_mesh_material_templates[2];
+extern Ov007MeshParams g_mesh_template;
+extern Ov007MeshWaveParams g_mesh_wave_template;
+extern Ov007SwingParams g_mesh_swing_template;
+extern VecFx32 g_mesh_draw_origin;
+extern u8 g_mesh_material_texture_ids[];
 
-void MeshScene_Create(void);
-void MeshScene_Destroy(void);
-void MeshScene_Update(void);
+void mesh_scene_create(void);
+void mesh_scene_destroy(void);
+void mesh_scene_update(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void MeshScene_BindSwing(Ov007Camera *camera, int idx);
-void MeshScene_Draw(void);
-void MeshScene_Poke(int x, int y, int strength);
+void mesh_scene_bind_swing(Ov007Camera *camera, int idx);
+void mesh_scene_draw(void);
+void mesh_scene_poke(int x, int y, int strength);
 
 #endif

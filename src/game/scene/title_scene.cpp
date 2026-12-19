@@ -43,23 +43,23 @@ struct OamTmp {
 };
 
 extern "C" {
-extern u32 gTitleCursor;
-extern dFdBrightness_c *gSceneFader;
-extern PadData gPadData[];
-extern u8 gGameMode;
+extern u32 g_title_cursor;
+extern dFdBrightness_c *g_scene_fader;
+extern PadData g_pad_data[];
+extern u8 g_game_mode;
 
-extern dFdColor_c gSceneColorFader;
-extern char gBuildTimeString[];
-extern u8 gMainScreenLayers;
-extern int gFrameStep;
-extern void Enable3dEngines(void);
+extern dFdColor_c g_scene_color_fader;
+extern char g_build_time_string[];
+extern u8 g_main_screen_layers;
+extern int g_frame_step;
+extern void enable3_d_engines(void);
 
 struct TitleLevelEntry {
     const char *name;
-    s8 levelID;
-    u8 entranceID;
+    s8 level_id;
+    u8 entrance_id;
 };
-typedef char TitleLevelEntry_size_must_be_0x08[sizeof(TitleLevelEntry) == 0x08 ? 1 : -1];
+typedef char TitleLevelEntrySizeMustBe0x08[sizeof(TitleLevelEntry) == 0x08 ? 1 : -1];
 
 #define TITLE_ENTRY_MINIGAME (-1)
 #define TITLE_ENTRY_VS       (-2)
@@ -73,7 +73,7 @@ typedef char TitleLevelEntry_size_must_be_0x08[sizeof(TitleLevelEntry) == 0x08 ?
 #define TITLE_CURSOR_ROWS_ABOVE 10
 #define TITLE_CURSOR_ROWS_TO_END 11
 
-extern const TitleLevelEntry sTitleLevelEntries[] = {
+extern const TitleLevelEntry s_title_level_entries[] = {
     {"Test Map", SUBLEVEL_TEST_MAP, 0},
     {"Main Castle Map", SUBLEVEL_MAIN_CASTLE, 0},
     {"Castle 1F", SUBLEVEL_CASTLE_1F, 0},
@@ -131,15 +131,15 @@ extern const TitleLevelEntry sTitleLevelEntries[] = {
 };
 }
 
-static inline int IsTouchStarted() {
+static inline int is_touch_started() {
     int started = 0;
-    u8 slot = gActivePlayerSlot;
-    if (gTouchInfo[slot].held != 0)
-        started = gTouchInfo[slot].edge != 0;
+    u8 slot = g_active_player_slot;
+    if (g_touch_info[slot].held != 0)
+        started = g_touch_info[slot].edge != 0;
     return started;
 }
 
-void TitlePrintLevelRow(int level, int row, int col) {
+void title_print_level_row(int level, int row, int col) {
     volatile u16 t0, t1, t2, t3, t4;
     int tens = level / TITLE_DECIMAL_BASE;
     int ones = level % TITLE_DECIMAL_BASE;
@@ -154,7 +154,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
     d += TITLE_NUMBER_COLUMNS;
     MI_CpuFill16(d2, t2, sizeof(u16));
     int cnt = TITLE_ROW_END_COL - col;
-    const signed char *s = reinterpret_cast<const signed char *>(sTitleLevelEntries[level].name);
+    const signed char *s = reinterpret_cast<const signed char *>(s_title_level_entries[level].name);
     while (*s != 0) {
         t3 = *s++;
         MI_CpuFill16(d, t3, sizeof(u16));
@@ -168,7 +168,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
     }
 }
 
-void TitlePrintString(signed char *s, int row, int col) {
+void title_print_string(signed char *s, int row, int col) {
     short *p = (short *)G2_GetBG0ScrPtr() + (col + (row << 5));
     if (*s == 0)
         return;
@@ -177,26 +177,26 @@ void TitlePrintString(signed char *s, int row, int col) {
     } while (*s != 0);
 }
 
-dScTitle_c *dScTitle_c_classInit(void) {
+dScTitle_c *d_sc_title_c_class_init(void) {
     return new dScTitle_c();
 }
 
-s32 dScTitle_c::InitResources() {
-    UnloadArchives();
-    Enable3dEngines();
-    GX::DisableAllBanks();
+s32 dScTitle_c::init_resources() {
+    unload_archives();
+    enable3_d_engines();
+    GX::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_D);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_A);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GXS_DispOn();
-    ClearDebugFontLoaded();
+    clear_debug_font_loaded();
     G2_SetBG0Priority(0);
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     G2_BG0Mosaic(0);
-    GX_LoadBG0Char(gDebugFontChars, 0, TITLE_FONT_CHAR_BYTES);
-    GX_LoadBGPltt(gFont2DNcl, 0, TITLE_FONT_PLTT_BYTES);
+    GX_LoadBG0Char(g_debug_font_chars, 0, TITLE_FONT_CHAR_BYTES);
+    GX_LoadBGPltt(g_font2_d_ncl, 0, TITLE_FONT_PLTT_BYTES);
     {
         u16 *scr = (u16 *)G2_GetBG0ScrPtr();
         int i = 0;
@@ -205,97 +205,97 @@ s32 dScTitle_c::InitResources() {
             i++;
         } while (i < TITLE_BG0_MAP_ENTRIES);
     }
-    GX_LoadOBJ(gDebugLevelSelectArrowNcg, 0, TITLE_FONT_CHAR_BYTES);
-    GX_LoadOBJPltt(gFont2DNcl, 0, TITLE_FONT_PLTT_BYTES);
-    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+    GX_LoadOBJ(g_debug_level_select_arrow_ncg, 0, TITLE_FONT_CHAR_BYTES);
+    GX_LoadOBJPltt(g_font2_d_ncl, 0, TITLE_FONT_PLTT_BYTES);
+    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
-    gFrameStep = TITLE_FRAME_STEP;
-    this->TitleScrollLevelList();
+    g_frame_step = TITLE_FRAME_STEP;
+    this->title_scroll_level_list();
     G2_SetBG0Offset(0, 0);
-    gDebugSettings[DEBUG_SETTING_TITLE_CLEARED_A] = 0;
-    gDebugSettings[DEBUG_SETTING_TITLE_CLEARED_B] = 0;
-    Sound::LoadInitialGroup(TITLE_SOUND_GROUP);
-    Sound::LoadAndSetMusic_Layer1(NCS_BGM_SELECT);
+    g_debug_settings[DEBUG_SETTING_TITLE_CLEARED_A] = 0;
+    g_debug_settings[DEBUG_SETTING_TITLE_CLEARED_B] = 0;
+    Sound::load_initial_group(TITLE_SOUND_GROUP);
+    Sound::load_and_set_music_layer1(NCS_BGM_SELECT);
     return 1;
 }
 
-s32 dScTitle_c::CleanupResources() {
-    Sound::UnsetPlayerVoiceGroup();
+s32 dScTitle_c::cleanup_resources() {
+    Sound::unset_player_voice_group();
     return 1;
 }
 
 s32 dScTitle_c::Behavior() {
-    if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | IsTouchStarted()) != 0) {
+    if (g_scene_fader->is_at_start() && ((g_pad_data[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | is_touch_started()) != 0) {
         u32 i;
         s8 t;
-        Sound_PlayBank2_2D(NCS_SE_SYS_ENTER);
-        i = gTitleCursor;
-        t = sTitleLevelEntries[i].levelID;
-        if (t == TITLE_ENTRY_MINIGAME || IsTouchStarted()) {
-            dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
-            Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+        sound_play_bank2_2_d(NCS_SE_SYS_ENTER);
+        i = g_title_cursor;
+        t = s_title_level_entries[i].level_id;
+        if (t == TITLE_ENTRY_MINIGAME || is_touch_started()) {
+            dScene_c::start_scene_fade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
+            Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         } else if (t == TITLE_ENTRY_VS) {
-            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
-            Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+            dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
+            Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         } else {
-            gGameMode = GAME_MODE_ADVENTURE;
-            LoadLevelNoReturn(t, sTitleLevelEntries[i].entranceID, 1, 0);
-            SetPlayerGlobals();
-            SetNumPlayers(1);
-            dScene_c::StartSceneFade(PROFILE_STAR_SELECT, 0, FADE_COLOR_BLACK);
-            gSceneColorFader.color = FADE_COLOR_WHITE;
+            g_game_mode = GAME_MODE_ADVENTURE;
+            load_level_no_return(t, s_title_level_entries[i].entrance_id, 1, 0);
+            set_player_globals();
+            set_num_players(1);
+            dScene_c::start_scene_fade(PROFILE_STAR_SELECT, 0, FADE_COLOR_BLACK);
+            g_scene_color_fader.color = FADE_COLOR_WHITE;
         }
     } else {
-        u16 v = gPadData[0].held;
+        u16 v = g_pad_data[0].held;
         if (v & PAD_KEY_UP) {
-            int h = gPadData[0].pressed & PAD_KEY_UP;
-            if (h != 0 || mRepeatDelay == 0) {
-                mRepeatDelay = h ? TITLE_REPEAT_FIRST_FRAMES : TITLE_REPEAT_FRAMES;
-                gTitleCursor += TITLE_LEVEL_COUNT - 1;
-                Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
+            int h = g_pad_data[0].pressed & PAD_KEY_UP;
+            if (h != 0 || m_repeat_delay == 0) {
+                m_repeat_delay = h ? TITLE_REPEAT_FIRST_FRAMES : TITLE_REPEAT_FRAMES;
+                g_title_cursor += TITLE_LEVEL_COUNT - 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
             }
         } else if (v & PAD_KEY_DOWN) {
-            int h = gPadData[0].pressed & PAD_KEY_DOWN;
-            if (h != 0 || mRepeatDelay == 0) {
-                mRepeatDelay = h ? TITLE_REPEAT_FIRST_FRAMES : TITLE_REPEAT_FRAMES;
-                gTitleCursor += 1;
-                Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
+            int h = g_pad_data[0].pressed & PAD_KEY_DOWN;
+            if (h != 0 || m_repeat_delay == 0) {
+                m_repeat_delay = h ? TITLE_REPEAT_FIRST_FRAMES : TITLE_REPEAT_FRAMES;
+                g_title_cursor += 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
             }
         }
     }
 
-    gTitleCursor = gTitleCursor % TITLE_LEVEL_COUNT;
-    DecIfAbove0_Short(&mRepeatDelay);
-    this->TitleScrollLevelList();
+    g_title_cursor = g_title_cursor % TITLE_LEVEL_COUNT;
+    dec_if_above0_short(&m_repeat_delay);
+    this->title_scroll_level_list();
     return 1;
 }
 
 s32 dScTitle_c::Render() {
     OamTmp tmp;
-    OAM::EnableSubOAM(&tmp);
+    OAM::enable_sub_oam(&tmp);
     {
-        int idx = OAM::objCountMain;
-        unsigned int v = ((gTitleCursor - gTitleListTop + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff;
-        GXOamAttr *p = &OAM::bufferMain[idx];
+        int idx = OAM::obj_count_main;
+        unsigned int v = ((g_title_cursor - g_title_list_top + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff;
+        GXOamAttr *p = &OAM::buffer_main[idx];
         p->attr01 = v | (TITLE_CURSOR_X << 16);
         p->attr2 = 0;
     }
     return 1;
 }
 
-void dScTitle_c::OnPendingDestroy() {}
+void dScTitle_c::on_pending_destroy() {}
 
-void dScTitle_c::TitleScrollLevelList() {
-    int v = gTitleCursor;
+void dScTitle_c::title_scroll_level_list() {
+    int v = g_title_cursor;
     int nv = v - TITLE_CURSOR_ROWS_ABOVE;
-    gTitleListTop = nv;
+    g_title_list_top = nv;
     unsigned int t = (v + TITLE_CURSOR_ROWS_TO_END);
     if (t > TITLE_LEVEL_COUNT) {
-        gTitleListTop = nv - (t - TITLE_LEVEL_COUNT);
+        g_title_list_top = nv - (t - TITLE_LEVEL_COUNT);
     }
-    if (gTitleListTop < 0)
-        gTitleListTop = 0;
-    int s = gTitleListTop;
+    if (g_title_list_top < 0)
+        g_title_list_top = 0;
+    int s = g_title_list_top;
     int cnt = TITLE_LEVEL_COUNT - s;
     int end = cnt + TITLE_LIST_FIRST_ROW;
     if (end > TITLE_LIST_END_ROW)
@@ -303,10 +303,10 @@ void dScTitle_c::TitleScrollLevelList() {
     int i;
     int j = s;
     for (i = TITLE_LIST_FIRST_ROW; i < end; i++) {
-        TitlePrintLevelRow(j, i, TITLE_LIST_COL);
+        title_print_level_row(j, i, TITLE_LIST_COL);
         j++;
     }
-    TitlePrintString((signed char *)gBuildTimeString, 0, 0);
+    title_print_string((signed char *)g_build_time_string, 0, 0);
 }
 
-extern "C" BaseSpawnInfo<dScTitle_c> g_profile_TITLE = {dScTitle_c_classInit, 2, 4};
+extern "C" BaseSpawnInfo<dScTitle_c> g_profile_title = {d_sc_title_c_class_init, 2, 4};

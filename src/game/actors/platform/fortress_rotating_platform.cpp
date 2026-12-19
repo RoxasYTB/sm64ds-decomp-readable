@@ -1,4 +1,4 @@
-enum d_a_obj_bk_ukisima_AssetId { ASSET_BK_UKISIMA_BMD = 0x05a1, ASSET_BK_UKISIMA_KCL = 0x05a2 };
+enum DAObjBkUkisimaAssetId { ASSET_BK_UKISIMA_BMD = 0x05a1, ASSET_BK_UKISIMA_KCL = 0x05a2 };
 
 #include "game/actor/spawn_params.h"
 #include "game/actors/platform/fortress_rotating_platform.h"
@@ -6,32 +6,32 @@ enum d_a_obj_bk_ukisima_AssetId { ASSET_BK_UKISIMA_BMD = 0x05a1, ASSET_BK_UKISIM
 
 #include "engine/file/resource_spec.h"
 
-s16 sBkUkisimaSpinStep = 0x80;
-extern ResourceDescriptor sBkUkisimaResources;
-extern struct CLPS_Block sObjBkUkisimaClps;
+s16 s_bk_ukisima_spin_step = 0x80;
+extern ResourceDescriptor s_bk_ukisima_resources;
+extern struct CLPSBlock s_obj_bk_ukisima_clps;
 
-daObjBk_Ukisima_c *daObjBk_Ukisima_c_classInit() {
+daObjBk_Ukisima_c *da_obj_bk_ukisima_c_class_init() {
     return new daObjBk_Ukisima_c();
 }
 
-s32 daObjBk_Ukisima_c::InitResources() {
-    return InitResourcesFrom(&sBkUkisimaResources, sBkUkisimaSpinStep);
+s32 daObjBk_Ukisima_c::init_resources() {
+    return init_resources_from(&s_bk_ukisima_resources, s_bk_ukisima_spin_step);
 }
 
-s32 daObjBk_Ukisima_c::CleanupResources() {
-    return CleanupResourcesFrom(&sBkUkisimaResources);
+s32 daObjBk_Ukisima_c::cleanup_resources() {
+    return cleanup_resources_from(&s_bk_ukisima_resources);
 }
 
-ModelFile gBkUkisimaModelFile(ASSET_BK_UKISIMA_BMD);
-ClsnFile gBkUkisimaCollisionFile(ASSET_BK_UKISIMA_KCL);
+ModelFile g_bk_ukisima_model_file(ASSET_BK_UKISIMA_BMD);
+ClsnFile g_bk_ukisima_collision_file(ASSET_BK_UKISIMA_KCL);
 
-ResourceDescriptor sBkUkisimaResources = {
-    &gBkUkisimaModelFile,
-    &gBkUkisimaCollisionFile,
-    &sObjBkUkisimaClps,
+ResourceDescriptor s_bk_ukisima_resources = {
+    &g_bk_ukisima_model_file,
+    &g_bk_ukisima_collision_file,
+    &s_obj_bk_ukisima_clps,
 };
 
-extern "C" SpawnInfo<daObjBk_Ukisima_c> g_profile_BK_UKISIMA = {daObjBk_Ukisima_c_classInit,
+extern "C" SpawnInfo<daObjBk_Ukisima_c> g_profile_bk_ukisima = {da_obj_bk_ukisima_c_class_init,
                                                                 50,
                                                                 203,
                                                                 0x00000002,

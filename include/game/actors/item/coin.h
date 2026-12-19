@@ -12,65 +12,65 @@
 struct daStarBase_c;
 
 struct daCoin_c : dActor_c {
-    s32 mPuzzleManagerID;
+    s32 m_puzzle_manager_id;
 
-    dExtCommonModel_c mCommonModel1;
+    dExtCommonModel_c m_common_model1;
 
-    dExtCommonModel_c mCommonModel2;
+    dExtCommonModel_c m_common_model2;
 
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    dCcAc_c mdCc_c;
+    dCcAc_c md_cc_c;
 
-    dBgCh_Actr mWithMeshClsn;
-    Matrix4x3 mShadowMat;
-    s32 mFloorPosY;
+    dBgCh_Actr m_with_mesh_clsn;
+    Matrix4x3 m_shadow_mat;
+    s32 m_floor_pos_y;
 
-    dActor_c *mFollowTarget;
-    s32 mCoinType;
-    s32 mBehaviorType;
-    u16 mDisappearTimer;
-    u8  mNoClsnTimer;
+    dActor_c *m_follow_target;
+    s32 m_coin_type;
+    s32 m_behavior_type;
+    u16 m_disappear_timer;
+    u8  m_no_clsn_timer;
 
-    u8  mSpawnFilter;
-    s8  mTrackStarID;
+    u8  m_spawn_filter;
+    s8  m_track_star_id;
     u8  pad_3ad[0x1];
 
-    u8  mCoinFlags;
+    u8  m_coin_flags;
 
-    u8  mBlockScanned;
-    u8  mInBrickBlock;
+    u8  m_block_scanned;
+    u8  m_in_brick_block;
 
     virtual ~daCoin_c();
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual s32  OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
+    virtual s32  on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
 
-    void LinkToBlock();
-    int KillIfCollected();
+    void link_to_block();
+    int kill_if_collected();
     void ProbeFloor();
-    int CheckInYoshiMouth();
-    daStarBase_c *FindStarMarker();
-    void BounceOffWall();
+    int check_in_yoshi_mouth();
+    daStarBase_c *find_star_marker();
+    void bounce_off_wall();
     void Step();
-    void UpdateModelMatrix();
-    void CollectBlueCoin(daPly_c *player);
-    void CollectRedCoin(daPly_c *player);
-    void CollectYellowCoin(daPly_c *player);
-    int CheckPlayerHit();
-    void StateFollowTarget();
-    void StateLaunchNearPlayer();
-    void StateSlideAwayFromMario();
-    void StateBounce();
-    void StateRest();
+    void update_model_matrix();
+    void collect_blue_coin(daPly_c *player);
+    void collect_red_coin(daPly_c *player);
+    void collect_yellow_coin(daPly_c *player);
+    int check_player_hit();
+    void state_follow_target();
+    void state_launch_near_player();
+    void state_slide_away_from_mario();
+    void state_bounce();
+    void state_rest();
     void StateIdle();
-    void StateDrop();
+    void state_drop();
 };
 
-typedef char daCoin_c_size_must_be_0x3b4[sizeof(daCoin_c) == 0x3b4 ? 1 : -1];
+typedef char DaCoinCSizeMustBe0x3b4[sizeof(daCoin_c) == 0x3b4 ? 1 : -1];
 
 #endif

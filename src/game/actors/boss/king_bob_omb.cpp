@@ -83,8 +83,8 @@ namespace cstd {
 s16 atan2(s32, s32);
 }
 
-struct BCA_File;
-typedef daBombking_c::StateFunction PMF;
+struct BCAFile;
+typedef daBombking_c::state_function PMF;
 
 enum BombkingAssetId {
     ASSET_BOMBKING_DAMAGE_BCA = 0x02bb,
@@ -102,414 +102,414 @@ enum BombkingAssetId {
     ASSET_BOMB_KING_BMD = 0x02c7
 };
 
-ModelFile gBombkingModelFile(ASSET_BOMB_KING_BMD);
-AnimFile gBombkingGetupAnimationFile(ASSET_BOMBKING_GETUP_BCA);
-AnimFile gBombkingDamageAnimationFile(ASSET_BOMBKING_DAMAGE_BCA);
-AnimFile gBombkingJumpAnimationFile(ASSET_BOMBKING_JUMP_BCA);
-AnimFile gBombkingJumpedAnimationFile(ASSET_BOMBKING_JUMPED_BCA);
-AnimFile gBombkingLiftAnimationFile(ASSET_BOMBKING_LIFT_BCA);
-AnimFile gBombkingStruggleAnimationFile(ASSET_BOMBKING_STRUGGLE_BCA);
-AnimFile gBombkingThrowAnimationFile(ASSET_BOMBKING_THROW_BCA);
-AnimFile gBombkingWait1AnimationFile(ASSET_BOMBKING_WAIT1_BCA);
-AnimFile gBombkingWait2AnimationFile(ASSET_BOMBKING_WAIT2_BCA);
-AnimFile gBombkingWalk1AnimationFile(ASSET_BOMBKING_WALK1_BCA);
-AnimFile gBombkingWalk2AnimationFile(ASSET_BOMBKING_WALK2_BCA);
-AnimFile gBombkingStartAnimationFile(ASSET_BOMBKING_START_BCA);
+ModelFile g_bombking_model_file(ASSET_BOMB_KING_BMD);
+AnimFile g_bombking_getup_animation_file(ASSET_BOMBKING_GETUP_BCA);
+AnimFile g_bombking_damage_animation_file(ASSET_BOMBKING_DAMAGE_BCA);
+AnimFile g_bombking_jump_animation_file(ASSET_BOMBKING_JUMP_BCA);
+AnimFile g_bombking_jumped_animation_file(ASSET_BOMBKING_JUMPED_BCA);
+AnimFile g_bombking_lift_animation_file(ASSET_BOMBKING_LIFT_BCA);
+AnimFile g_bombking_struggle_animation_file(ASSET_BOMBKING_STRUGGLE_BCA);
+AnimFile g_bombking_throw_animation_file(ASSET_BOMBKING_THROW_BCA);
+AnimFile g_bombking_wait1_animation_file(ASSET_BOMBKING_WAIT1_BCA);
+AnimFile g_bombking_wait2_animation_file(ASSET_BOMBKING_WAIT2_BCA);
+AnimFile g_bombking_walk1_animation_file(ASSET_BOMBKING_WALK1_BCA);
+AnimFile g_bombking_walk2_animation_file(ASSET_BOMBKING_WALK2_BCA);
+AnimFile g_bombking_start_animation_file(ASSET_BOMBKING_START_BCA);
 
-Vector3 sHeldPlayerCarryOffsets[2] = {
+Vector3 s_held_player_carry_offsets[2] = {
     Vector3(0x2c000, -0x19000, 0x34000),
     Vector3(0x44000, -0x19000, 0x34000),
 };
 
-VecFx32 sCollisionSphereOffset = {0, 0x3c000, 0};
+VecFx32 s_collision_sphere_offset = {0, 0x3c000, 0};
 
-PMF sInactiveState[2] = {&daBombking_c::EnterInactive, &daBombking_c::TickInactive};
-PMF sIntroTalkState[2] = {&daBombking_c::EnterIntroTalk, &daBombking_c::TickIntroTalk};
-PMF sActivateState[2] = {&daBombking_c::EnterActivate, &daBombking_c::TickActivate};
-PMF sBombkingChaseState[2] = {&daBombking_c::EnterChase, &daBombking_c::TickChase};
-PMF sThrowBombState[2] = {&daBombking_c::EnterThrowBomb, &daBombking_c::TickThrowBomb};
-PMF sHeldByPlayerState[2] = {&daBombking_c::EnterHeldByPlayer, &daBombking_c::TickHeldByPlayer};
-PMF sThrownState[2] = {&daBombking_c::EnterThrown, &daBombking_c::TickThrown};
-PMF sBounceOffHillState[2] = {&daBombking_c::EnterBounceOffHill, &daBombking_c::TickBounceOffHill};
-PMF sReturnHomeState[2] = {&daBombking_c::EnterReturnHome, &daBombking_c::TickReturnHome};
-PMF sHomeTalkState[2] = {&daBombking_c::EnterHomeTalk, &daBombking_c::TickHomeTalk};
-PMF sDamagedState[2] = {&daBombking_c::EnterDamaged, &daBombking_c::TickDamaged};
-PMF sKnockbackState[2] = {&daBombking_c::EnterKnockback, &daBombking_c::TickKnockback};
-PMF sGetUpState[2] = {&daBombking_c::EnterGetUp, &daBombking_c::TickGetUp};
-PMF sGrabPlayerState[2] = {&daBombking_c::EnterGrabPlayer, &daBombking_c::TickGrabPlayer};
-PMF sCarryPlayerState[2] = {&daBombking_c::EnterCarryPlayer, &daBombking_c::TickCarryPlayer};
-PMF sThrowPlayerState[2] = {&daBombking_c::EnterThrowPlayer, &daBombking_c::TickThrowPlayer};
-PMF sWalkHomeState[2] = {&daBombking_c::EnterWalkHome, &daBombking_c::TickWalkHome};
-PMF sDefeatedState[2] = {&daBombking_c::EnterDefeated, &daBombking_c::TickDefeated};
+PMF s_inactive_state[2] = {&daBombking_c::enter_inactive, &daBombking_c::tick_inactive};
+PMF s_intro_talk_state[2] = {&daBombking_c::enter_intro_talk, &daBombking_c::tick_intro_talk};
+PMF s_activate_state[2] = {&daBombking_c::enter_activate, &daBombking_c::tick_activate};
+PMF s_bombking_chase_state[2] = {&daBombking_c::enter_chase, &daBombking_c::tick_chase};
+PMF s_throw_bomb_state[2] = {&daBombking_c::enter_throw_bomb, &daBombking_c::tick_throw_bomb};
+PMF s_held_by_player_state[2] = {&daBombking_c::enter_held_by_player, &daBombking_c::tick_held_by_player};
+PMF s_thrown_state[2] = {&daBombking_c::enter_thrown, &daBombking_c::tick_thrown};
+PMF s_bounce_off_hill_state[2] = {&daBombking_c::enter_bounce_off_hill, &daBombking_c::tick_bounce_off_hill};
+PMF s_return_home_state[2] = {&daBombking_c::enter_return_home, &daBombking_c::tick_return_home};
+PMF s_home_talk_state[2] = {&daBombking_c::enter_home_talk, &daBombking_c::tick_home_talk};
+PMF s_damaged_state[2] = {&daBombking_c::enter_damaged, &daBombking_c::tick_damaged};
+PMF s_knockback_state[2] = {&daBombking_c::enter_knockback, &daBombking_c::tick_knockback};
+PMF s_get_up_state[2] = {&daBombking_c::enter_get_up, &daBombking_c::tick_get_up};
+PMF s_grab_player_state[2] = {&daBombking_c::enter_grab_player, &daBombking_c::tick_grab_player};
+PMF s_carry_player_state[2] = {&daBombking_c::enter_carry_player, &daBombking_c::tick_carry_player};
+PMF s_throw_player_state[2] = {&daBombking_c::enter_throw_player, &daBombking_c::tick_throw_player};
+PMF s_walk_home_state[2] = {&daBombking_c::enter_walk_home, &daBombking_c::tick_walk_home};
+PMF s_defeated_state[2] = {&daBombking_c::enter_defeated, &daBombking_c::tick_defeated};
 
 extern "C" {
-extern unsigned char gCurrentStarId;
+extern unsigned char g_current_star_id;
 
-extern dCamera_c *gCamera;
+extern dCamera_c *g_camera;
 
-extern int gLevelMinY;
+extern int g_level_min_y;
 }
 
-extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
-extern "C" void Sound_SetRange0(void);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+extern "C" void sound_set_range0(void);
 
 #pragma defer_codegen off
 
 daBombking_c::~daBombking_c() {}
 
-int daBombking_c::CheckKnockbackHit() {
-    unsigned int v = this->mdCcAcPos_c2.otherOwner;
+int daBombking_c::check_knockback_hit() {
+    unsigned int v = this->md_cc_ac_pos_c2.other_owner;
     if (v == 0) return 0;
-    if (dActor_c::FindWithID(v) == 0) return 0;
-    if ((this->mdCcAcPos_c2.hitFlags & DCC_EXPLOSION) == 0) return 0;
-    KingBobOmb_SetState(sKnockbackState);
+    if (dActor_c::find_with_id(v) == 0) return 0;
+    if ((this->md_cc_ac_pos_c2.hit_flags & DCC_EXPLOSION) == 0) return 0;
+    king_bob_omb_set_state(s_knockback_state);
     return 1;
 }
 
-void daBombking_c::DetonateSpawnedBombs() {
+void daBombking_c::detonate_spawned_bombs() {
     int i = 0;
     do {
-        daBmb_c *bmb = (daBmb_c *)dActor_c::FindWithID(this->mSpawnedId[i]);
+        daBmb_c *bmb = (daBmb_c *)dActor_c::find_with_id(this->m_spawned_id[i]);
         if (bmb) {
-            bmb->mHurtDamage = 0;
-            bmb->mDetonate = 1;
+            bmb->m_hurt_damage = 0;
+            bmb->m_detonate = 1;
         }
         i++;
     } while (i < BK_NUM_BOMB_SLOTS);
 }
 
-int daBombking_c::TickDefeated() {
-    dCamera_c *cam = gCamera;
+int daBombking_c::tick_defeated() {
+    dCamera_c *cam = g_camera;
     Vector3 v;
     Vector3 t;
     Vector3 u;
 
-    if (this->mTalkingPlayer->GetTalkState() != PLAYER_TALK_NONE) {
-        cam->SetFlag_3();
+    if (this->m_talking_player->get_talk_state() != PLAYER_TALK_NONE) {
+        cam->set_flag_3();
         return 1;
     }
 
-    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+    cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     v.x = 0;
     v.y = 0;
     v.z = 0;
-    gScratchMtx = this->mBlendAnmModel.mat4x3;
-    MTX_Concat43(&this->mBlendAnmModel.data.transforms[1], &gScratchMtx, &gScratchMtx);
+    g_scratch_mtx = this->m_blend_anm_model.mat4x3;
+    MTX_Concat43(&this->m_blend_anm_model.data.transforms[1], &g_scratch_mtx, &g_scratch_mtx);
 
-    v.x = gScratchMtx.t.x;
-    v.y = gScratchMtx.t.y;
-    v.z = gScratchMtx.t.z;
-    Vec3_Lsl(&t, &v, BK_POS_SHIFT);
+    v.x = g_scratch_mtx.t.x;
+    v.y = g_scratch_mtx.t.y;
+    v.z = g_scratch_mtx.t.z;
+    vec3_lsl(&t, &v, BK_POS_SHIFT);
     v.x = t.x;
     v.y = t.y;
     v.z = t.z;
-    PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_DOWN, &this->mCamSpacePos);
+    play_bank3_sound_at_position(NCS_SE_SCT_BMK_DOWN, &this->m_cam_space_pos);
 
-    this->UntrackAndSpawnStar(this->mStarTracked, this->mStarID, v, BK_STAR_SPAWN_HOW);
-    Particle::System::NewSimple(kPtclKingBobOmbDefeat, v.x, v.y, v.z);
+    this->untrack_and_spawn_star(this->m_star_tracked, this->mStarID, v, BK_STAR_SPAWN_HOW);
+    Particle::System::new_simple(PTCL_KING_BOB_OMB_DEFEAT, v.x, v.y, v.z);
     u.x = v.x;
     u.y = v.y;
     u.z = v.z;
-    this->TriplePoofDustAt(u);
+    this->triple_poof_dust_at(u);
 
-    if (this->mMusicLayer3 == 1) {
-        this->mMusicLayer3 = 0;
-        Sound::StopLoadedMusic_Layer3();
-        Sound_SetRange0();
-        Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
+    if (this->m_music_layer3 == 1) {
+        this->m_music_layer3 = 0;
+        Sound::stop_loaded_music_layer3();
+        sound_set_range0();
+        Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
     }
-    this->fBase_c::MarkForDestruction();
+    this->fBase_c::mark_for_destruction();
     return 1;
 }
 
-int daBombking_c::EnterDefeated() {
-    this->mAnimSpeed = BK_FAST_ANIM_SPEED;
-    this->mHorzSpeed = 0;
-    this->mStateTimer = BK_DEFEATED_FRAMES;
-    DetonateSpawnedBombs();
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
+int daBombking_c::enter_defeated() {
+    this->m_anim_speed = BK_FAST_ANIM_SPEED;
+    this->m_horz_speed = 0;
+    this->m_state_timer = BK_DEFEATED_FRAMES;
+    detonate_spawned_bombs();
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_damage_animation_file.file_ptr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
     return 1;
 }
 
-int daBombking_c::TickWalkHome() {
-    short ang = Vec3_HorzAngle(&this->mPos, &this->mHomePos);
-    if (CheckKnockbackHit() == 1)
+int daBombking_c::tick_walk_home() {
+    short ang = vec3_horz_angle(&this->m_pos, &this->m_home_pos);
+    if (check_knockback_hit() == 1)
         return 1;
-    daPly_c *p = this->ClosestPlayer();
+    daPly_c *p = this->closest_player();
     if (p != 0) {
-        VecFx32 v = p->mPos;
-        if (Vec3_Dist(&this->mArenaPos, &v) < FX32_CONST(1600)) {
-            if (this->mArenaPos.y - FX32_CONST(100) < v.y) {
-                KingBobOmb_SetState(sBombkingChaseState);
+        VecFx32 v = p->m_pos;
+        if (vec3_dist(&this->m_arena_pos, &v) < FX32_CONST(1600)) {
+            if (this->m_arena_pos.y - FX32_CONST(100) < v.y) {
+                king_bob_omb_set_state(s_bombking_chase_state);
                 return 1;
             }
         }
     }
-    if (this->mSoundCooldown == 0) {
-        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_WALK, &this->mCamSpacePos);
-        this->mSoundCooldown = BK_WALK_STEP_SOUND_FRAMES;
+    if (this->m_sound_cooldown == 0) {
+        play_bank3_sound_at_position(NCS_SE_SCT_BMK_WALK, &this->m_cam_space_pos);
+        this->m_sound_cooldown = BK_WALK_STEP_SOUND_FRAMES;
     }
-    ApproachAngle(&this->mPrevAngle.y, ang, BK_TURN_DIV, DEG(22.5), DEG(1.40625));
-    this->mAngle.y = this->mPrevAngle.y;
-    if (Vec3_Dist(&this->mPos, &this->mHomePos) < FX32_CONST(50)) {
-        KingBobOmb_SetState(sInactiveState);
+    approach_angle(&this->m_prev_angle.y, ang, BK_TURN_DIV, DEG(22.5), DEG(1.40625));
+    this->m_angle.y = this->m_prev_angle.y;
+    if (vec3_dist(&this->m_pos, &this->m_home_pos) < FX32_CONST(50)) {
+        king_bob_omb_set_state(s_inactive_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterWalkHome() {
-    this->mVertAccel = -FX32_CONST(2);
-    this->mAnimSpeed = BK_FAST_ANIM_SPEED;
-    this->mHorzSpeed = FX32_CONST(10);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingWalk1AnimationFile.filePtr, BK_BLEND_FRAMES_SHORT, ANIM_LOOP, FX32_ONE, 0);
+int daBombking_c::enter_walk_home() {
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_anim_speed = BK_FAST_ANIM_SPEED;
+    this->m_horz_speed = FX32_CONST(10);
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_walk1_animation_file.file_ptr, BK_BLEND_FRAMES_SHORT, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daBombking_c::TickThrowPlayer() {
-    if (CheckKnockbackHit() == 1) {
-        DetonateSpawnedBombs();
-        if (this->mHeldActor != 0) {
-            (this->mHeldActor)->BeThrown(0, FX32_CONST(80), this->mAngle.y);
-            this->mTalkingPlayer = this->mHeldActor;
-            this->mHeldActor = 0;
+int daBombking_c::tick_throw_player() {
+    if (check_knockback_hit() == 1) {
+        detonate_spawned_bombs();
+        if (this->m_held_actor != 0) {
+            (this->m_held_actor)->be_thrown(0, FX32_CONST(80), this->m_angle.y);
+            this->m_talking_player = this->m_held_actor;
+            this->m_held_actor = 0;
         }
         return 1;
     }
-    if ((&this->mBlendAnmModel)->WillHitFrame(BK_THROW_RELEASE_FRAME)) {
-        if (this->mHeldActor != 0) {
-            (this->mHeldActor)->BeThrown(FX32_CONST(40), FX32_CONST(80), this->mAngle.y);
-            this->mTalkingPlayer = this->mHeldActor;
-            this->mHeldActor = 0;
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_THROW, &this->mCamSpacePos);
+    if ((&this->m_blend_anm_model)->will_hit_frame(BK_THROW_RELEASE_FRAME)) {
+        if (this->m_held_actor != 0) {
+            (this->m_held_actor)->be_thrown(FX32_CONST(40), FX32_CONST(80), this->m_angle.y);
+            this->m_talking_player = this->m_held_actor;
+            this->m_held_actor = 0;
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_THROW, &this->m_cam_space_pos);
         }
     }
-    if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(sWalkHomeState);
+    if ((&this->m_blend_anm_model)->Finished()) {
+        king_bob_omb_set_state(s_walk_home_state);
     }
     return 1;
 }
 
-struct BCA_File;
+struct BCAFile;
 
-int daBombking_c::EnterThrowPlayer() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
+int daBombking_c::enter_throw_player() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_throw_animation_file.file_ptr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
-    this->mHorzSpeed = 0;
+    this->m_horz_speed = 0;
     return 1;
 }
 
-int daBombking_c::TickCarryPlayer() {
-    if (CheckKnockbackHit() == 1) {
-        DetonateSpawnedBombs();
-        if (this->mHeldActor != 0) {
-            (this->mHeldActor)->BeThrown(0, FX32_CONST(80), this->mAngle.y);
-            this->mTalkingPlayer = this->mHeldActor;
-            this->mHeldActor = 0;
+int daBombking_c::tick_carry_player() {
+    if (check_knockback_hit() == 1) {
+        detonate_spawned_bombs();
+        if (this->m_held_actor != 0) {
+            (this->m_held_actor)->be_thrown(0, FX32_CONST(80), this->m_angle.y);
+            this->m_talking_player = this->m_held_actor;
+            this->m_held_actor = 0;
         }
         return 1;
     }
 
     Vector3 v;
-    v.x = this->mArenaPos.x;
-    v.y = this->mArenaPos.y;
-    v.z = this->mArenaPos.z;
+    v.x = this->m_arena_pos.x;
+    v.y = this->m_arena_pos.y;
+    v.z = this->m_arena_pos.z;
 
-    if (gCurrentStarId != 1) {
-        v.x = this->mPos.x;
-        v.y = this->mPos.y;
-        v.z = this->mPos.z;
-        this->mPrevAngle.y += DEG(22.5);
-        this->mHorzSpeed = 0;
+    if (g_current_star_id != 1) {
+        v.x = this->m_pos.x;
+        v.y = this->m_pos.y;
+        v.z = this->m_pos.z;
+        this->m_prev_angle.y += DEG(22.5);
+        this->m_horz_speed = 0;
     } else {
-        s16 a = Vec3_HorzAngle(&this->mPos, &v);
-        ApproachAngle(&this->mPrevAngle.y, a, BK_TURN_DIV, DEG(22.5), DEG(1.40625));
+        s16 a = vec3_horz_angle(&this->m_pos, &v);
+        approach_angle(&this->m_prev_angle.y, a, BK_TURN_DIV, DEG(22.5), DEG(1.40625));
     }
 
-    this->mAngle.y = this->mPrevAngle.y;
+    this->m_angle.y = this->m_prev_angle.y;
 
-    if (Vec3_Dist(&this->mPos, &v) > FX32_CONST(30)) {
-        if (this->mSoundCooldown == 0) {
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_WALK, &this->mCamSpacePos);
-            this->mSoundCooldown = BK_WALK_SOUND_FRAMES;
+    if (vec3_dist(&this->m_pos, &v) > FX32_CONST(30)) {
+        if (this->m_sound_cooldown == 0) {
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_WALK, &this->m_cam_space_pos);
+            this->m_sound_cooldown = BK_WALK_SOUND_FRAMES;
         }
     } else {
-        if (this->mSoundCooldown == 0) {
-            this->mSoundCooldown = BK_SWING_SOUND_FRAMES;
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_SWING, &this->mCamSpacePos);
+        if (this->m_sound_cooldown == 0) {
+            this->m_sound_cooldown = BK_SWING_SOUND_FRAMES;
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_SWING, &this->m_cam_space_pos);
         }
     }
 
-    if (this->mStateTimer == 0)
-        KingBobOmb_SetState(&sThrowPlayerState);
+    if (this->m_state_timer == 0)
+        king_bob_omb_set_state(&s_throw_player_state);
     return 1;
 }
 
-int daBombking_c::EnterCarryPlayer() {
-    mVertAccel = -FX32_CONST(2);
-    mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingWalk2AnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE, 0);
-    mStateTimer = BK_CARRY_FRAMES;
-    mHorzSpeed = FX32_CONST(10);
+int daBombking_c::enter_carry_player() {
+    m_vert_accel = -FX32_CONST(2);
+    m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_walk2_animation_file.file_ptr, 0, ANIM_LOOP, FX32_ONE, 0);
+    m_state_timer = BK_CARRY_FRAMES;
+    m_horz_speed = FX32_CONST(10);
     return 1;
 }
 
-int daBombking_c::TickGrabPlayer() {
-    if (CheckKnockbackHit() == 1 || (this->mHeldActor != 0 && this->mHeldActor->GetHealth() == 0)) {
-        DetonateSpawnedBombs();
-        if (this->mHeldActor != 0) {
-            (this->mHeldActor)->BeThrown(0, FX32_CONST(80), this->mAngle.y);
-            this->mTalkingPlayer = this->mHeldActor;
-            this->mHeldActor = 0;
+int daBombking_c::tick_grab_player() {
+    if (check_knockback_hit() == 1 || (this->m_held_actor != 0 && this->m_held_actor->get_health() == 0)) {
+        detonate_spawned_bombs();
+        if (this->m_held_actor != 0) {
+            (this->m_held_actor)->be_thrown(0, FX32_CONST(80), this->m_angle.y);
+            this->m_talking_player = this->m_held_actor;
+            this->m_held_actor = 0;
         }
         return 1;
     }
-    if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(sCarryPlayerState);
+    if ((&this->m_blend_anm_model)->Finished()) {
+        king_bob_omb_set_state(s_carry_player_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterGrabPlayer() {
-    this->mVertAccel = -FX32_CONST(2);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingLiftAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
+int daBombking_c::enter_grab_player() {
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_lift_animation_file.file_ptr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
     return 1;
 }
 
-int daBombking_c::TickGetUp() {
-    s16 ang = this->HorzAngleToCPlayer();
-    ApproachAngle(&this->mPrevAngle.y, ang, 1, DEG(7.03125), DEG(7.03125));
-    this->mAngle.y = this->mPrevAngle.y;
-    if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(sBombkingChaseState);
+int daBombking_c::tick_get_up() {
+    s16 ang = this->horz_angle_to_c_player();
+    approach_angle(&this->m_prev_angle.y, ang, 1, DEG(7.03125), DEG(7.03125));
+    this->m_angle.y = this->m_prev_angle.y;
+    if ((&this->m_blend_anm_model)->Finished()) {
+        king_bob_omb_set_state(s_bombking_chase_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterGetUp() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingGetupAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
+int daBombking_c::enter_get_up() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_getup_animation_file.file_ptr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
     return 1;
 }
 
-static inline int IsFlagSet(dActor_c *actor, u32 bit) {
-    return (actor->mFlags & bit) != 0;
+static inline int is_flag_set(dActor_c *actor, u32 bit) {
+    return (actor->m_flags & bit) != 0;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daBombking_c::TickKnockback() {
+int daBombking_c::tick_knockback() {
     short msg;
 
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        if (mHealth <= 0) {
-            if (mHorzSpeed != 0) {
-                mHorzSpeed = 0;
-                ShakeScreen(FX32_CONST(2000));
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        if (m_health <= 0) {
+            if (m_horz_speed != 0) {
+                m_horz_speed = 0;
+                shake_screen(FX32_CONST(2000));
             }
-            if ((unsigned short)(mTalkingPlayer->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE) != 0)
+            if ((unsigned short)(m_talking_player->m_state_flags & PLAYER_SF_HELD_BY_MESSAGE) != 0)
                 return 1;
 
-            ApproachAngle(&mPrevAngle.y, HorzAngleToCPlayer(), BK_TURN_DIV, DEG(22.5), DEG(2.8125));
-            mAngle.y = mPrevAngle.y;
-            if (AngleDiff(HorzAngleToCPlayer(), mAngle.y) < DEG(22.5)) {
-                daPly_c *pl = mTalkingPlayer;
-                if (pl->StartTalk(*this, 1) != 0) {
+            approach_angle(&m_prev_angle.y, horz_angle_to_c_player(), BK_TURN_DIV, DEG(22.5), DEG(2.8125));
+            m_angle.y = m_prev_angle.y;
+            if (AngleDiff(horz_angle_to_c_player(), m_angle.y) < DEG(22.5)) {
+                daPly_c *pl = m_talking_player;
+                if (pl->start_talk(*this, 1) != 0) {
                     msg = 0;
-                    if (gCurrentStarId == 1) {
+                    if (g_current_star_id == 1) {
                         msg += (short)(pl->param1 + BK_MSG_HIT_BASE);
                     } else {
                         msg = BK_MSG_HIT;
                     }
-                    Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
-                    if (pl->ShowMessage(*this, msg, &mPos, 0, 0) != 0) {
-                        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_MESSAGE, &mCamSpacePos);
-                        KingBobOmb_SetState(&sDefeatedState);
+                    Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+                    if (pl->show_message(*this, msg, &m_pos, 0, 0) != 0) {
+                        play_bank3_sound_at_position(NCS_SE_SCT_BMK_MESSAGE, &m_cam_space_pos);
+                        king_bob_omb_set_state(&s_defeated_state);
                     }
                 }
             }
             return 1;
         }
 
-        if (mActionStep == KNOCKBACK_STEP_FALL) {
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &mCamSpacePos);
-            ShakeScreen(FX32_CONST(2000));
-            HugeLandingDust(1);
-            mActionStep = KNOCKBACK_STEP_LANDED;
+        if (m_action_step == KNOCKBACK_STEP_FALL) {
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_FALL, &m_cam_space_pos);
+            shake_screen(FX32_CONST(2000));
+            huge_landing_dust(1);
+            m_action_step = KNOCKBACK_STEP_LANDED;
         }
-        if (mStateTimer == 0) {
-            mSpawnSlot = 0;
-            KingBobOmb_SetState(&sGetUpState);
+        if (m_state_timer == 0) {
+            m_spawn_slot = 0;
+            king_bob_omb_set_state(&s_get_up_state);
             return 1;
         }
-        if (Vec3_Dist(&mArenaPos, &mPos) < FX32_CONST(600)) {
-            short d = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 12;
+        if (vec3_dist(&m_arena_pos, &m_pos) < FX32_CONST(600)) {
+            short d = (((unsigned)random_int_internal(&g_actor_rng.value) >> 8) & 0xf) << 12;
             if (d < -DEG(90))
                 d = -DEG(90);
             else if (d > DEG(90))
                 d = DEG(90);
-            mTargetAngY += d;
+            m_target_ang_y += d;
         } else {
-            mTargetAngY = Vec3_HorzAngle(&mPos, &mArenaPos);
+            m_target_ang_y = vec3_horz_angle(&m_pos, &m_arena_pos);
         }
-        mActionStep = KNOCKBACK_STEP_FALL;
-        mSpeed.y = FX32_CONST(30);
-        mHorzSpeed = FX32_CONST(10);
+        m_action_step = KNOCKBACK_STEP_FALL;
+        m_speed.y = FX32_CONST(30);
+        m_horz_speed = FX32_CONST(10);
     } else {
-        if (mSpeed.y < 0) {
-            unsigned int id = mdCcAcPos_c.otherOwner;
+        if (m_speed.y < 0) {
+            unsigned int id = md_cc_ac_pos_c.other_owner;
             if (id != 0) {
-                daPly_c *a = static_cast<daPly_c *>(dActor_c::FindWithID(id));
+                daPly_c *a = static_cast<daPly_c *>(dActor_c::find_with_id(id));
                 if (a != 0) {
-                    if (IsPlayerActor(a)) {
-                        VecFx32 v = a->mPos;
-                        if (mPos.y > v.y)
-                            a->CrushFromAbove(1);
+                    if (is_player_actor(a)) {
+                        VecFx32 v = a->m_pos;
+                        if (m_pos.y > v.y)
+                            a->crush_from_above(1);
                     }
                 }
             }
         }
     }
 
-    mAngle.y = mPrevAngle.y;
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, BK_TURN_DIV, DEG(22.5), DEG(2.8125));
+    m_angle.y = m_prev_angle.y;
+    approach_angle(&m_prev_angle.y, m_target_ang_y, BK_TURN_DIV, DEG(22.5), DEG(2.8125));
     return 1;
 }
 
-int daBombking_c::EnterKnockback() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
+int daBombking_c::enter_knockback() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_damage_animation_file.file_ptr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
-    this->mStateTimer = BK_KNOCKBACK_FRAMES;
-    this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &this->mArenaPos);
-    this->mHealth -= 1;
-    this->mActionStep = KNOCKBACK_STEP_FALL;
-    this->mSpeed.y = FX32_CONST(40);
-    this->mHorzSpeed = FX32_CONST(5);
-    if (this->mHealth <= 0)
-        this->mFlags = BK_FLAGS_BASE;
-    this->mVertAccel = -FX32_CONST(2);
+    this->m_state_timer = BK_KNOCKBACK_FRAMES;
+    this->m_target_ang_y = vec3_horz_angle(&this->m_pos, &this->m_arena_pos);
+    this->m_health -= 1;
+    this->m_action_step = KNOCKBACK_STEP_FALL;
+    this->m_speed.y = FX32_CONST(40);
+    this->m_horz_speed = FX32_CONST(5);
+    if (this->m_health <= 0)
+        this->m_flags = BK_FLAGS_BASE;
+    this->m_vert_accel = -FX32_CONST(2);
     return 1;
 }
 
-int daBombking_c::TickDamaged() {
-    s16 ang = this->HorzAngleToCPlayer();
-    ApproachAngle(&this->mPrevAngle.y, ang, 1, DEG(7.03125), DEG(7.03125));
-    this->mAngle.y = this->mPrevAngle.y;
-    if (this->mStateTimer == 0)
-        KingBobOmb_SetState(&sGetUpState);
+int daBombking_c::tick_damaged() {
+    s16 ang = this->horz_angle_to_c_player();
+    approach_angle(&this->m_prev_angle.y, ang, 1, DEG(7.03125), DEG(7.03125));
+    this->m_angle.y = this->m_prev_angle.y;
+    if (this->m_state_timer == 0)
+        king_bob_omb_set_state(&s_get_up_state);
     return 1;
 }
 
-int daBombking_c::EnterDamaged() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
+int daBombking_c::enter_damaged() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_damage_animation_file.file_ptr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
-    this->mStateTimer = BK_DAMAGED_FRAMES;
+    this->m_state_timer = BK_DAMAGED_FRAMES;
     return 1;
 }
 
-int daBombking_c::TickHomeTalk() {
+int daBombking_c::tick_home_talk() {
     Vector3 a;
     Vector3 look;
     Vector3 pos;
@@ -523,30 +523,30 @@ int daBombking_c::TickHomeTalk() {
     int *pp;
     s16 ang;
 
-    cam = gCamera;
-    if ((&this->mBlendAnmModel)->WillHitFrame(BK_STOMP_FRAME)) {
-        ShakeScreen(FX32_CONST(2000));
-        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_STOMP, &this->mCamSpacePos);
+    cam = g_camera;
+    if ((&this->m_blend_anm_model)->will_hit_frame(BK_STOMP_FRAME)) {
+        shake_screen(FX32_CONST(2000));
+        play_bank3_sound_at_position(NCS_SE_SCT_BMK_STOMP, &this->m_cam_space_pos);
         a.x = 0;
         a.y = 0;
         a.z = 0;
-        gScratchMtx = this->mBlendAnmModel.mat4x3;
-        MTX_Concat43(&this->mBlendAnmModel.data.transforms[BK_BONE_STOMP], &gScratchMtx, &gScratchMtx);
-        a.x = gScratchMtx.t.x;
-        a.y = gScratchMtx.t.y;
-        a.z = gScratchMtx.t.z;
-        Vec3_Lsl(&scaled, &a, BK_POS_SHIFT);
+        g_scratch_mtx = this->m_blend_anm_model.mat4x3;
+        MTX_Concat43(&this->m_blend_anm_model.data.transforms[BK_BONE_STOMP], &g_scratch_mtx, &g_scratch_mtx);
+        a.x = g_scratch_mtx.t.x;
+        a.y = g_scratch_mtx.t.y;
+        a.z = g_scratch_mtx.t.z;
+        vec3_lsl(&scaled, &a, BK_POS_SHIFT);
         a.x = scaled.x;
         dust.x = scaled.x;
         a.y = scaled.y;
         dust.y = scaled.y;
         a.z = scaled.z;
         dust.z = scaled.z;
-        this->HugeLandingDustAt(dust, 1);
+        this->huge_landing_dust_at(dust, 1);
     }
-    player = this->mTalkingPlayer;
-    if (player->GetTalkState() != PLAYER_TALK_NONE) {
-        pp = &player->mPos.x;
+    player = this->m_talking_player;
+    if (player->get_talk_state() != PLAYER_TALK_NONE) {
+        pp = &player->m_pos.x;
         in.x = 0;
         in.y = 0;
         in.z = 0;
@@ -556,125 +556,125 @@ int daBombking_c::TickHomeTalk() {
         ppos.x = pp[0];
         ppos.y = pp[1];
         ppos.z = pp[2];
-        ang = Vec3_HorzAngle(&this->mPos, &ppos);
-        look.x = this->mPos.x;
-        look.y = this->mPos.y;
-        look.z = this->mPos.z;
-        pos.x = this->mPos.x;
-        pos.y = this->mPos.y;
-        pos.z = this->mPos.z;
+        ang = vec3_horz_angle(&this->m_pos, &ppos);
+        look.x = this->m_pos.x;
+        look.y = this->m_pos.y;
+        look.z = this->m_pos.z;
+        pos.x = this->m_pos.x;
+        pos.y = this->m_pos.y;
+        pos.z = this->m_pos.z;
         look.y += FX32_CONST(256);
         in.z = FX32_CONST(2048);
-        Matrix4x3_FromRotationY(&gScratchMtx, ang);
-        MTX_MultVec43(&in, &gScratchMtx, &out);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, ang);
+        MTX_MultVec43(&in, &g_scratch_mtx, &out);
         pos.y += FX32_CONST(256);
         pos.x += out.x;
         pos.z += out.z;
-        cam->SetLookAt(look);
-        cam->SetPos(pos);
-        ApproachLinear(this->mAngle.y, ang, DEG(11.25));
-        this->mPrevAngle.y = this->mAngle.y;
+        cam->set_look_at(look);
+        cam->set_pos(pos);
+        approach_linear(this->m_angle.y, ang, DEG(11.25));
+        this->m_prev_angle.y = this->m_angle.y;
         return 1;
     }
-    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-    if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(&sBombkingChaseState);
+    cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+    if ((&this->m_blend_anm_model)->Finished()) {
+        king_bob_omb_set_state(&s_bombking_chase_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterHomeTalk() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, BK_BLEND_FRAMES, ANIM_PLAY_ONCE,
+int daBombking_c::enter_home_talk() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_start_animation_file.file_ptr, BK_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
     return 1;
 }
 
-int daBombking_c::TickReturnHome() {
+int daBombking_c::tick_return_home() {
     short horz;
     short vert;
-    Vector3 vA;
-    Vector3 vB;
+    Vector3 v_a;
+    Vector3 v_b;
     Vector3 vC;
 
-    if (this->mActionStep != RETURN_STEP_LANDED) {
-        horz = Vec3_HorzAngle(&this->mPos, &this->mArenaPos);
-        vert = Vec3_VertAngle(&this->mPos, &this->mArenaPos);
-        Vec3_Dist(&this->mPos, &this->mArenaPos);
-        vA.x = 0;
-        vA.y = 0;
-        vA.z = 0;
-        ApproachAngle(&this->mPrevAngle.x, vert, BK_TURN_DIV, DEG(22.5), DEG(4.21875));
-        ApproachAngle(&this->mPrevAngle.y, horz, BK_TURN_DIV, DEG(22.5), DEG(4.21875));
-        this->mAngle.y = this->mPrevAngle.y;
-        if ((&this->mBlendAnmModel)->Finished() == 0)
+    if (this->m_action_step != RETURN_STEP_LANDED) {
+        horz = vec3_horz_angle(&this->m_pos, &this->m_arena_pos);
+        vert = vec3_vert_angle(&this->m_pos, &this->m_arena_pos);
+        vec3_dist(&this->m_pos, &this->m_arena_pos);
+        v_a.x = 0;
+        v_a.y = 0;
+        v_a.z = 0;
+        approach_angle(&this->m_prev_angle.x, vert, BK_TURN_DIV, DEG(22.5), DEG(4.21875));
+        approach_angle(&this->m_prev_angle.y, horz, BK_TURN_DIV, DEG(22.5), DEG(4.21875));
+        this->m_angle.y = this->m_prev_angle.y;
+        if ((&this->m_blend_anm_model)->Finished() == 0)
             return 1;
-        vB.x = 0;
-        vB.y = FX32_CONST(60);
-        vB.z = FX32_CONST(40);
+        v_b.x = 0;
+        v_b.y = FX32_CONST(60);
+        v_b.z = FX32_CONST(40);
         vC.x = 0;
         vC.y = 0;
         vC.z = 0;
-        Matrix4x3_FromRotationY(&gScratchMtx, this->mPrevAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
-        MTX_MultVec43(&vB, &gScratchMtx, &vC);
-        this->mSpeed.x = vC.x;
-        if (this->mActionStep == RETURN_STEP_LAUNCH) {
-            this->mSpeed.y = vC.y;
-            if (this->mSpeed.y > FX32_CONST(60))
-                this->mSpeed.y = FX32_CONST(60);
-            else if (this->mSpeed.y < FX32_CONST(30))
-                this->mSpeed.y = FX32_CONST(30);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_prev_angle.y);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_prev_angle.x);
+        MTX_MultVec43(&v_b, &g_scratch_mtx, &vC);
+        this->m_speed.x = vC.x;
+        if (this->m_action_step == RETURN_STEP_LAUNCH) {
+            this->m_speed.y = vC.y;
+            if (this->m_speed.y > FX32_CONST(60))
+                this->m_speed.y = FX32_CONST(60);
+            else if (this->m_speed.y < FX32_CONST(30))
+                this->m_speed.y = FX32_CONST(30);
         }
-        this->mSpeed.z = vC.z;
-        this->mSpeed.y += this->mVertAccel;
-        vA.x = this->mPos.x;
-        vA.y = this->mPos.y;
-        vA.z = this->mPos.z;
-        vA.y = this->mArenaPos.y;
-        if (Vec3_Dist(&vA, &this->mArenaPos) > FX32_CONST(1600))
+        this->m_speed.z = vC.z;
+        this->m_speed.y += this->m_vert_accel;
+        v_a.x = this->m_pos.x;
+        v_a.y = this->m_pos.y;
+        v_a.z = this->m_pos.z;
+        v_a.y = this->m_arena_pos.y;
+        if (vec3_dist(&v_a, &this->m_arena_pos) > FX32_CONST(1600))
             return 1;
-        this->mActionStep = RETURN_STEP_FLY;
+        this->m_action_step = RETURN_STEP_FLY;
     }
 
-    if (this->mWithMeshClsn.IsOnGround() != 0) {
-        daPly_c *pl = this->ClosestPlayer();
+    if (this->m_with_mesh_clsn.is_on_ground() != 0) {
+        daPly_c *pl = this->closest_player();
         if (pl != 0) {
-            VecFx32 D = pl->mPos;
-            if (Vec3_Dist(&this->mArenaPos, &D) > FX32_CONST(1600) || this->mArenaPos.y - FX32_CONST(100) > D.y) {
-                this->mSpeed.x = 0;
-                this->mSpeed.y = 0;
-                this->mSpeed.z = 0;
-                KingBobOmb_SetState(&sWalkHomeState);
+            VecFx32 D = pl->m_pos;
+            if (vec3_dist(&this->m_arena_pos, &D) > FX32_CONST(1600) || this->m_arena_pos.y - FX32_CONST(100) > D.y) {
+                this->m_speed.x = 0;
+                this->m_speed.y = 0;
+                this->m_speed.z = 0;
+                king_bob_omb_set_state(&s_walk_home_state);
                 return 1;
             }
         }
 
-        if (this->mActionStep == RETURN_STEP_FLY) {
-            this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpedAnimationFile.filePtr, 0,
+        if (this->m_action_step == RETURN_STEP_FLY) {
+            this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_jumped_animation_file.file_ptr, 0,
                                          ANIM_PLAY_ONCE, FX32_ONE, 0);
-            this->mVertAccel = -FX32_CONST(2);
-            this->mFlags = BK_FLAGS_BASE | BK_FLAG_CLIP_RENDER;
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_STOMP, &this->mCamSpacePos);
-            ShakeScreen(FX32_CONST(4000));
-            SpawnBossLandingDustHere(1);
-            this->mActionStep = RETURN_STEP_LANDED;
-            this->mSpeed.x = 0;
-            this->mSpeed.y = 0;
-            this->mSpeed.z = 0;
+            this->m_vert_accel = -FX32_CONST(2);
+            this->m_flags = BK_FLAGS_BASE | BK_FLAG_CLIP_RENDER;
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_STOMP, &this->m_cam_space_pos);
+            shake_screen(FX32_CONST(4000));
+            spawn_boss_landing_dust_here(1);
+            this->m_action_step = RETURN_STEP_LANDED;
+            this->m_speed.x = 0;
+            this->m_speed.y = 0;
+            this->m_speed.z = 0;
             return 1;
         }
 
-        if ((&this->mBlendAnmModel)->Finished() != 0) {
-            daPly_c *pl2 = this->mTalkingPlayer;
-            Vector3 E = this->mPos;
+        if ((&this->m_blend_anm_model)->Finished() != 0) {
+            daPly_c *pl2 = this->m_talking_player;
+            Vector3 E = this->m_pos;
             unsigned short m;
             E.y += FX32_CONST(200);
-            m = pl2->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE;
+            m = pl2->m_state_flags & PLAYER_SF_HELD_BY_MESSAGE;
             if (m == 0) {
-                if (pl2->ShowMessage(*this, BK_MSG_RETURN_HOME, &E, 0, 0) != 0) {
-                    gCamera->SetFlag_3();
-                    PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_MESSAGE, &this->mCamSpacePos);
-                    KingBobOmb_SetState(&sHomeTalkState);
+                if (pl2->show_message(*this, BK_MSG_RETURN_HOME, &E, 0, 0) != 0) {
+                    g_camera->set_flag_3();
+                    play_bank3_sound_at_position(NCS_SE_SCT_BMK_MESSAGE, &this->m_cam_space_pos);
+                    king_bob_omb_set_state(&s_home_talk_state);
                 }
             }
         }
@@ -683,88 +683,88 @@ int daBombking_c::TickReturnHome() {
     return 1;
 }
 
-int daBombking_c::EnterReturnHome() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
+int daBombking_c::enter_return_home() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_jump_animation_file.file_ptr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
-    PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_JUMP, &this->mCamSpacePos);
-    this->mWithMeshClsn.ClearGroundFlag();
-    this->mPrevAngle.x = 0;
-    this->mHorzSpeed = 0;
-    this->mSpeed.x = 0;
-    this->mSpeed.y = 0;
-    this->mSpeed.z = 0;
-    this->mActionStep = RETURN_STEP_LAUNCH;
-    this->mVertAccel = -FX32_CONST(6);
+    play_bank3_sound_at_position(NCS_SE_SCT_BMK_JUMP, &this->m_cam_space_pos);
+    this->m_with_mesh_clsn.clear_ground_flag();
+    this->m_prev_angle.x = 0;
+    this->m_horz_speed = 0;
+    this->m_speed.x = 0;
+    this->m_speed.y = 0;
+    this->m_speed.z = 0;
+    this->m_action_step = RETURN_STEP_LAUNCH;
+    this->m_vert_accel = -FX32_CONST(6);
     return 1;
 }
 
-int daBombking_c::TickBounceOffHill() {
-    if (this->mStateTimer != 0)
+int daBombking_c::tick_bounce_off_hill() {
+    if (this->m_state_timer != 0)
         return 1;
-    if (*&gLevelMinY > this->mPos.y) {
-        KingBobOmb_SetState(sReturnHomeState);
+    if (*&g_level_min_y > this->m_pos.y) {
+        king_bob_omb_set_state(s_return_home_state);
         return 1;
     }
-    if (this->mWithMeshClsn.IsOnGround() != 0) {
-        if (this->mActionStep == BOUNCE_STEP_FALL) {
-            ShakeScreen(FX32_CONST(2000));
-            SpawnBossLandingDustHere(1);
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &this->mCamSpacePos);
-            this->mStateTimer = BK_BOUNCE_FRAMES;
-            this->mSpeed.y = FX32_CONST(20);
-            this->mHorzSpeed = FX32_CONST(10);
-            this->mActionStep = BOUNCE_STEP_BOUNCED;
+    if (this->m_with_mesh_clsn.is_on_ground() != 0) {
+        if (this->m_action_step == BOUNCE_STEP_FALL) {
+            shake_screen(FX32_CONST(2000));
+            spawn_boss_landing_dust_here(1);
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_FALL, &this->m_cam_space_pos);
+            this->m_state_timer = BK_BOUNCE_FRAMES;
+            this->m_speed.y = FX32_CONST(20);
+            this->m_horz_speed = FX32_CONST(10);
+            this->m_action_step = BOUNCE_STEP_BOUNCED;
         } else {
-            KingBobOmb_SetState(sReturnHomeState);
+            king_bob_omb_set_state(s_return_home_state);
         }
     }
     return 1;
 }
 
-int daBombking_c::EnterBounceOffHill() {
-    this->mVertAccel = -FX32_CONST(2);
-    this->mSpeed.y = FX32_CONST(30);
-    this->mHorzSpeed = FX32_CONST(20);
-    this->mActionStep = BOUNCE_STEP_FALL;
-    this->mStateTimer = BK_BOUNCE_FRAMES;
-    this->mFlags = BK_FLAGS_BASE;
-    ShakeScreen(FX32_CONST(4000));
-    SpawnBossLandingDustHere(1);
+int daBombking_c::enter_bounce_off_hill() {
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_speed.y = FX32_CONST(30);
+    this->m_horz_speed = FX32_CONST(20);
+    this->m_action_step = BOUNCE_STEP_FALL;
+    this->m_state_timer = BK_BOUNCE_FRAMES;
+    this->m_flags = BK_FLAGS_BASE;
+    shake_screen(FX32_CONST(4000));
+    spawn_boss_landing_dust_here(1);
     return 1;
 }
 
-int daBombking_c::TickThrown() {
-    if (this->mWithMeshClsn.IsOnGround() != 0) {
-        this->mHorzSpeed = 0;
-        if ((this->mArenaPos.y - FX32_CONST(40)) > this->mPos.y) {
-            PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &this->mCamSpacePos);
-            KingBobOmb_SetState(&sBounceOffHillState);
+int daBombking_c::tick_thrown() {
+    if (this->m_with_mesh_clsn.is_on_ground() != 0) {
+        this->m_horz_speed = 0;
+        if ((this->m_arena_pos.y - FX32_CONST(40)) > this->m_pos.y) {
+            play_bank3_sound_at_position(NCS_SE_SCT_BMK_FALL, &this->m_cam_space_pos);
+            king_bob_omb_set_state(&s_bounce_off_hill_state);
         } else {
-            if (this->mActionStep == THROWN_STEP_FLY) {
-                PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &this->mCamSpacePos);
-                PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_DAMAGE, &this->mCamSpacePos);
-                ShakeScreen(FX32_CONST(2000));
-                SpawnBossLandingDustHere(1);
-                this->mActionStep = THROWN_STEP_LANDED;
-                this->mHealth -= 1;
+            if (this->m_action_step == THROWN_STEP_FLY) {
+                play_bank3_sound_at_position(NCS_SE_SCT_BMK_FALL, &this->m_cam_space_pos);
+                play_bank3_sound_at_position(NCS_SE_SCT_BMK_DAMAGE, &this->m_cam_space_pos);
+                shake_screen(FX32_CONST(2000));
+                spawn_boss_landing_dust_here(1);
+                this->m_action_step = THROWN_STEP_LANDED;
+                this->m_health -= 1;
             }
-            if (this->mHealth > 0) {
-                KingBobOmb_SetState(&sDamagedState);
+            if (this->m_health > 0) {
+                king_bob_omb_set_state(&s_damaged_state);
             } else {
-                daPly_c *other = this->mTalkingPlayer;
-                if (other != 0 && (unsigned short)(other->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE) == 0 &&
-                    other->StartTalk(*this, 1) != 0) {
+                daPly_c *other = this->m_talking_player;
+                if (other != 0 && (unsigned short)(other->m_state_flags & PLAYER_SF_HELD_BY_MESSAGE) == 0 &&
+                    other->start_talk(*this, 1) != 0) {
                     short msg = 0;
-                    Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
-                    if (gCurrentStarId == 1) {
+                    Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+                    if (g_current_star_id == 1) {
                         msg += (short)(other->param1 + BK_MSG_HIT_BASE);
                     } else {
                         msg = BK_MSG_HIT;
                     }
 
-                    if (other->ShowMessage(*this, msg, &this->mPos, 0, 0) != 0) {
-                        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_MESSAGE, &this->mCamSpacePos);
-                        KingBobOmb_SetState(&sDefeatedState);
+                    if (other->show_message(*this, msg, &this->m_pos, 0, 0) != 0) {
+                        play_bank3_sound_at_position(NCS_SE_SCT_BMK_MESSAGE, &this->m_cam_space_pos);
+                        king_bob_omb_set_state(&s_defeated_state);
                     }
                 }
             }
@@ -773,164 +773,164 @@ int daBombking_c::TickThrown() {
     return 1;
 }
 
-int daBombking_c::EnterThrown() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
+int daBombking_c::enter_thrown() {
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_damage_animation_file.file_ptr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
-    if (this->mHealth <= 0)
-        this->mFlags = BK_FLAGS_BASE;
-    this->mWithMeshClsn.ClearGroundFlag();
-    this->mActionStep = THROWN_STEP_FLY;
-    this->mVertAccel = -FX32_CONST(2);
-    this->mSpeed.y = FX32_CONST(40);
-    this->mHorzSpeed = FX32_CONST(20);
-    this->mTerminalVelocity = -FX32_CONST(60);
+    if (this->m_health <= 0)
+        this->m_flags = BK_FLAGS_BASE;
+    this->m_with_mesh_clsn.clear_ground_flag();
+    this->m_action_step = THROWN_STEP_FLY;
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_speed.y = FX32_CONST(40);
+    this->m_horz_speed = FX32_CONST(20);
+    this->m_terminal_velocity = -FX32_CONST(60);
     return 1;
 }
 
-int daBombking_c::TickHeldByPlayer() {
-    if (this->mActionStep == HELD_STEP_HELD && IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
-        this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStruggleAnimationFile.filePtr, 0, ANIM_LOOP,
+int daBombking_c::tick_held_by_player() {
+    if (this->m_action_step == HELD_STEP_HELD && is_flag_set(this, ACTOR_FLAG_CARRIED)) {
+        this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_struggle_animation_file.file_ptr, 0, ANIM_LOOP,
                                      FX32_ONE, 0);
-        this->mActionStep = HELD_STEP_STRUGGLE;
+        this->m_action_step = HELD_STEP_STRUGGLE;
     }
 
-    daPly_c *obj = this->mHeldActor;
+    daPly_c *obj = this->m_held_actor;
     if (obj == 0) {
-        KingBobOmb_SetState(&sThrownState);
+        king_bob_omb_set_state(&s_thrown_state);
         return 1;
     }
-    VecFx32 copy = obj->mPos;
-    if (Vec3_Dist(&this->mArenaPos, &copy) > FX32_CONST(1600) || this->mArenaPos.y - FX32_CONST(10) > copy.y) {
-        this->mHeldActor->DropActor();
-        this->mHeldActor = 0;
-        KingBobOmb_SetState(&sThrownState);
+    VecFx32 copy = obj->m_pos;
+    if (vec3_dist(&this->m_arena_pos, &copy) > FX32_CONST(1600) || this->m_arena_pos.y - FX32_CONST(10) > copy.y) {
+        this->m_held_actor->drop_actor();
+        this->m_held_actor = 0;
+        king_bob_omb_set_state(&s_thrown_state);
         return 1;
     }
 
-    if (IsFlagSet(this, ACTOR_FLAG_THROWN) || IsFlagSet(this, ACTOR_FLAG_DROPPED) || !IsFlagSet(this, ACTOR_FLAG_HELD)) {
-        if (IsFlagSet(this, ACTOR_FLAG_THROWN))
-            this->mPrevAngle.y = this->mHeldActor->mAngle.y;
-        this->mAngle.y = this->mPrevAngle.y;
-        this->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
-        KingBobOmb_SetState(&sThrownState);
-        daPly_c *p = this->mHeldActor;
+    if (is_flag_set(this, ACTOR_FLAG_THROWN) || is_flag_set(this, ACTOR_FLAG_DROPPED) || !is_flag_set(this, ACTOR_FLAG_HELD)) {
+        if (is_flag_set(this, ACTOR_FLAG_THROWN))
+            this->m_prev_angle.y = this->m_held_actor->m_angle.y;
+        this->m_angle.y = this->m_prev_angle.y;
+        this->md_cc_ac_pos_c.flags &= ~DCC_CHAR_MOVEMENT;
+        king_bob_omb_set_state(&s_thrown_state);
+        daPly_c *p = this->m_held_actor;
         if (p != 0 && p->param1 == PLAYER_CHAR_WARIO) {
-            this->mSpeed.y = FX32_CONST(50);
-            this->mHorzSpeed = FX32_CONST(30);
+            this->m_speed.y = FX32_CONST(50);
+            this->m_horz_speed = FX32_CONST(30);
         }
-        this->mHeldActor = 0;
+        this->m_held_actor = 0;
     }
     return 1;
 }
 
-int daBombking_c::EnterHeldByPlayer() {
-    this->mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
-    this->mVertAccel = 0;
-    this->mHorzSpeed = 0;
-    this->mActionStep = HELD_STEP_HELD;
+int daBombking_c::enter_held_by_player() {
+    this->md_cc_ac_pos_c.flags |= DCC_CHAR_MOVEMENT;
+    this->m_vert_accel = 0;
+    this->m_horz_speed = 0;
+    this->m_action_step = HELD_STEP_HELD;
     return 1;
 }
 
-int daBombking_c::TickThrowBomb() {
+int daBombking_c::tick_throw_bomb() {
     struct Vector3 in, out, v[2];
     daBmb_c *target;
     daPly_c *player;
 
-    if (CheckKnockbackHit() == 1) {
-        DetonateSpawnedBombs();
+    if (check_knockback_hit() == 1) {
+        detonate_spawned_bombs();
         return 1;
     }
 
-    if (this->mSpawnedThrown[this->mSpawnSlot] == 0) {
-        target = (daBmb_c *)dActor_c::FindWithID(this->mSpawnedId[this->mSpawnSlot]);
+    if (this->m_spawned_thrown[this->m_spawn_slot] == 0) {
+        target = (daBmb_c *)dActor_c::find_with_id(this->m_spawned_id[this->m_spawn_slot]);
         if (target != 0) {
-            target->mPos.x = this->mThrowPos.x;
-            target->mPos.y = this->mThrowPos.y;
-            target->mPos.z = this->mThrowPos.z;
-            target->mPrevAngle.x = this->mPrevAngle.x;
-            target->mPrevAngle.y = this->mPrevAngle.y;
-            target->mPrevAngle.z = this->mPrevAngle.z;
-            target->mAngle.x = this->mAngle.x;
-            target->mAngle.y = this->mAngle.y;
-            target->mAngle.z = this->mAngle.z;
-            target->LightFuse(BK_BOMB_FUSE_FRAMES);
-            if ((&this->mBlendAnmModel)->WillHitFrame(BK_BOMB_RELEASE_FRAME) != 0 || CheckKnockbackHit() == 1) {
+            target->m_pos.x = this->m_throw_pos.x;
+            target->m_pos.y = this->m_throw_pos.y;
+            target->m_pos.z = this->m_throw_pos.z;
+            target->m_prev_angle.x = this->m_prev_angle.x;
+            target->m_prev_angle.y = this->m_prev_angle.y;
+            target->m_prev_angle.z = this->m_prev_angle.z;
+            target->m_angle.x = this->m_angle.x;
+            target->m_angle.y = this->m_angle.y;
+            target->m_angle.z = this->m_angle.z;
+            target->light_fuse(BK_BOMB_FUSE_FRAMES);
+            if ((&this->m_blend_anm_model)->will_hit_frame(BK_BOMB_RELEASE_FRAME) != 0 || check_knockback_hit() == 1) {
                 in.x = 0; in.y = 0; in.z = FX32_CONST(40);
                 out.x = 0; out.y = 0; out.z = 0;
                 v[0].x = 0; v[0].y = 0; v[0].z = 0;
-                player = this->ClosestPlayer();
+                player = this->closest_player();
                 if (player != 0) {
-                    int *q = &player->mPos.x;
+                    int *q = &player->m_pos.x;
                     v[1].x = q[0];
                     v[1].y = q[1];
                     v[1].z = q[2];
-                    v[0].x = v[1].x - this->mThrowPos.x;
-                    v[0].y = v[1].y - this->mThrowPos.y;
-                    v[0].z = v[1].z - this->mThrowPos.z;
-                    Matrix4x3_FromRotationY(&gScratchMtx, cstd::atan2(v[0].x, v[0].z));
-                    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx,
-                                                      (-cstd::atan2(v[0].y, Vec3_HorzLen(&v[0]))));
+                    v[0].x = v[1].x - this->m_throw_pos.x;
+                    v[0].y = v[1].y - this->m_throw_pos.y;
+                    v[0].z = v[1].z - this->m_throw_pos.z;
+                    matrix4_x3_from_rotation_y(&g_scratch_mtx, cstd::atan2(v[0].x, v[0].z));
+                    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx,
+                                                      (-cstd::atan2(v[0].y, vec3_horz_len(&v[0]))));
                     out.y += FX32_CONST(20);
-                    target->ChaseClosestPlayer();
-                    target->mSpeed.x = out.x;
-                    target->mSpeed.y = out.y;
-                    target->mSpeed.z = out.z;
-                    target->mHorzSpeed = FX32_CONST(20);
-                    target->mVertAccel = -FX32_CONST(2);
-                    MTX_MultVec43(&in, &gScratchMtx, &out);
+                    target->chase_closest_player();
+                    target->m_speed.x = out.x;
+                    target->m_speed.y = out.y;
+                    target->m_speed.z = out.z;
+                    target->m_horz_speed = FX32_CONST(20);
+                    target->m_vert_accel = -FX32_CONST(2);
+                    MTX_MultVec43(&in, &g_scratch_mtx, &out);
                 }
-                this->mSpawnedThrown[this->mSpawnSlot] = 1;
-                target->mCarryMatrix = 0;
+                this->m_spawned_thrown[this->m_spawn_slot] = 1;
+                target->m_carry_matrix = 0;
             }
         }
     } else {
-        if (CheckKnockbackHit() == 1) {
+        if (check_knockback_hit() == 1) {
             return 1;
         }
     }
 
-    if ((&this->mBlendAnmModel)->Finished() != 0) {
-        player = this->ClosestPlayer();
+    if ((&this->m_blend_anm_model)->Finished() != 0) {
+        player = this->closest_player();
         if (player != 0) {
             if (player->param1 != PLAYER_CHAR_YOSHI) {
-                this->mThrowCooldown = BK_THROW_COOLDOWN_FRAMES;
+                this->m_throw_cooldown = BK_THROW_COOLDOWN_FRAMES;
             }
         }
-        KingBobOmb_SetState(&sBombkingChaseState);
+        king_bob_omb_set_state(&s_bombking_chase_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterThrowBomb() {
+int daBombking_c::enter_throw_bomb() {
     int i;
     int r;
 
-    this->mAnimSpeed = 1;
-    this->mVertAccel = -FX32_CONST(2);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
+    this->m_anim_speed = 1;
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_throw_animation_file.file_ptr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
 
-    this->mHorzSpeed = 0;
+    this->m_horz_speed = 0;
 
-    for (i = 0; i < this->mPhase; i++) {
-        if (this->mSpawnedId[i] == 0) {
-            r = (int)dActor_c::Spawn(ACTOR_BOMBHEI, BK_BOMBHEI_PARAM, this->mThrowPos, 0, this->mAreaId, -1);
+    for (i = 0; i < this->m_phase; i++) {
+        if (this->m_spawned_id[i] == 0) {
+            r = (int)dActor_c::spawn(ACTOR_BOMBHEI, BK_BOMBHEI_PARAM, this->m_throw_pos, 0, this->m_area_id, -1);
             if (r != 0) {
-                this->mSpawnedId[i] = ((dActor_c *)r)->uniqueID;
-                this->mSpawnSlot = i;
+                this->m_spawned_id[i] = ((dActor_c *)r)->unique_id;
+                this->m_spawn_slot = i;
                 return 1;
             }
         }
     }
 
-    this->mActionStep = 0;
+    this->m_action_step = 0;
     return 1;
 }
 
-int daBombking_c::TickChase() {
+int daBombking_c::tick_chase() {
     daPly_c *p;
     dActor_c *a;
-    int isType;
+    int is_type;
     int index;
     int empty;
     int z;
@@ -938,82 +938,82 @@ int daBombking_c::TickChase() {
     int v4a0;
     int slot;
 
-    if (this->mSoundCooldown == 0) {
-        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_WALK, &this->mCamSpacePos);
-        this->mSoundCooldown = BK_WALK_SOUND_FRAMES;
+    if (this->m_sound_cooldown == 0) {
+        play_bank3_sound_at_position(NCS_SE_SCT_BMK_WALK, &this->m_cam_space_pos);
+        this->m_sound_cooldown = BK_WALK_SOUND_FRAMES;
     }
-    if (CheckKnockbackHit() == 1) {
-        DetonateSpawnedBombs();
+    if (check_knockback_hit() == 1) {
+        detonate_spawned_bombs();
         return 1;
     }
 
-    p = this->ClosestPlayer();
+    p = this->closest_player();
     if (p != 0) {
-        VecFx32 v = p->mPos;
-        if (Vec3_Dist(&this->mArenaPos, &v) > FX32_CONST(1600) || (this->mArenaPos.y - FX32_CONST(10)) > v.y) {
-            this->mHorzSpeed = 0;
-            KingBobOmb_SetState(sWalkHomeState);
+        VecFx32 v = p->m_pos;
+        if (vec3_dist(&this->m_arena_pos, &v) > FX32_CONST(1600) || (this->m_arena_pos.y - FX32_CONST(10)) > v.y) {
+            this->m_horz_speed = 0;
+            king_bob_omb_set_state(s_walk_home_state);
             return 1;
         }
 
-        ApproachAngle(&this->mPrevAngle.y, this->HorzAngleToCPlayer(), BK_BOMB_TURN_DIV, DEG(2.8125), DEG(1.40625));
+        approach_angle(&this->m_prev_angle.y, this->horz_angle_to_c_player(), BK_BOMB_TURN_DIV, DEG(2.8125), DEG(1.40625));
         {
-            s16 ang = this->mPrevAngle.y;
-            this->mAngle.y = ang;
-            this->mFlags &= ~ACTOR_FLAG_GRABBABLE;
+            s16 ang = this->m_prev_angle.y;
+            this->m_angle.y = ang;
+            this->m_flags &= ~ACTOR_FLAG_GRABBABLE;
         }
 
-        id = this->mdCcAcPos_c2.otherOwner;
+        id = this->md_cc_ac_pos_c2.other_owner;
         if (id != 0) {
-            a = dActor_c::FindWithID(id);
+            a = dActor_c::find_with_id(id);
             if (a != 0) {
-                isType = (a->actorID == ACTOR_PLAYER);
-                if (isType != 0) {
+                is_type = (a->actorID == ACTOR_PLAYER);
+                if (is_type != 0) {
                     daPly_c *player = static_cast<daPly_c *>(a);
-                    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > DEG(56.25)) {
-                        if ((this->mdCcAcPos_c2.hitFlags & DCC_GRAB) != 0) {
-                            this->mFlags |= ACTOR_FLAG_GRABBABLE;
-                            if (player->TryGrab(*this) != 0) {
-                                this->mHeldActor = player;
-                                this->mHorzSpeed = 0;
-                                KingBobOmb_SetState(sHeldByPlayerState);
+                    if (AngleDiff(this->horz_angle_to_c_player(), this->m_angle.y) > DEG(56.25)) {
+                        if ((this->md_cc_ac_pos_c2.hit_flags & DCC_GRAB) != 0) {
+                            this->m_flags |= ACTOR_FLAG_GRABBABLE;
+                            if (player->try_grab(*this) != 0) {
+                                this->m_held_actor = player;
+                                this->m_horz_speed = 0;
+                                king_bob_omb_set_state(s_held_by_player_state);
                             }
                         }
-                    } else if ((player)->GrabbedBy(this) != 0) {
-                        this->mHeldActor = player;
-                        this->mHorzSpeed = 0;
-                        KingBobOmb_SetState(sGrabPlayerState);
+                    } else if ((player)->grabbed_by(this) != 0) {
+                        this->m_held_actor = player;
+                        this->m_horz_speed = 0;
+                        king_bob_omb_set_state(s_grab_player_state);
                     }
                 }
             }
             return 1;
         }
 
-        if (this->mThrowCooldown == 0) {
-            if (gCurrentStarId == 1) {
-                if (this->DistToCPlayer() < FX32_CONST(1000)) {
-                    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < DEG(56.25)) {
+        if (this->m_throw_cooldown == 0) {
+            if (g_current_star_id == 1) {
+                if (this->dist_to_c_player() < FX32_CONST(1000)) {
+                    if (AngleDiff(this->horz_angle_to_c_player(), this->m_angle.y) < DEG(56.25)) {
                         index = 0;
                         empty = index;
                         z = index;
                         for (; index < BK_NUM_BOMB_SLOTS; index++) {
-                            slot = this->mSpawnedId[index];
+                            slot = this->m_spawned_id[index];
                             if (slot != 0) {
-                                if (dActor_c::FindWithID(slot) == 0) {
-                                    this->mSpawnedId[index] = z;
-                                    this->mSpawnedThrown[index] = z;
+                                if (dActor_c::find_with_id(slot) == 0) {
+                                    this->m_spawned_id[index] = z;
+                                    this->m_spawned_thrown[index] = z;
                                 }
                             }
-                            if (this->mSpawnedId[index] == 0) {
+                            if (this->m_spawned_id[index] == 0) {
                                 empty++;
                                 if (empty == BK_NUM_BOMB_SLOTS)
-                                    this->mPhase ^= 3;
+                                    this->m_phase ^= 3;
                             }
                         }
-                        v4a0 = this->mPhase;
-                        if ((v4a0 == 2  && this->mSpawnedId[1] == 0)
+                        v4a0 = this->m_phase;
+                        if ((v4a0 == 2  && this->m_spawned_id[1] == 0)
                             || (v4a0 == 1 && empty == BK_NUM_BOMB_SLOTS)) {
-                            KingBobOmb_SetState(sThrowBombState);
+                            king_bob_omb_set_state(s_throw_bomb_state);
                             return 1;
                         }
                     }
@@ -1024,134 +1024,134 @@ int daBombking_c::TickChase() {
     return 1;
 }
 
-int daBombking_c::EnterChase() {
-    this->mAnimSpeed = 1;
-    this->mHorzSpeed = FX32_CONST(5);
-    this->mVertAccel = -FX32_CONST(2);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingWalk1AnimationFile.filePtr, BK_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+int daBombking_c::enter_chase() {
+    this->m_anim_speed = 1;
+    this->m_horz_speed = FX32_CONST(5);
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_walk1_animation_file.file_ptr, BK_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daBombking_c::TickActivate() {
+int daBombking_c::tick_activate() {
     Vector3 s;
     Vector3 d;
     Vector3 v;
-    if (CheckKnockbackHit() == 1)
+    if (check_knockback_hit() == 1)
         return 1;
-    ApproachAngle(&this->mPrevAngle.y, this->HorzAngleToCPlayer(), 1, DEG(7.03125), DEG(7.03125));
-    this->mAngle.y = this->mPrevAngle.y;
-    if ((&this->mBlendAnmModel)->WillHitFrame(BK_STOMP_FRAME)) {
-        ShakeScreen(FX32_CONST(2000));
-        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_STOMP, &this->mCamSpacePos);
+    approach_angle(&this->m_prev_angle.y, this->horz_angle_to_c_player(), 1, DEG(7.03125), DEG(7.03125));
+    this->m_angle.y = this->m_prev_angle.y;
+    if ((&this->m_blend_anm_model)->will_hit_frame(BK_STOMP_FRAME)) {
+        shake_screen(FX32_CONST(2000));
+        play_bank3_sound_at_position(NCS_SE_SCT_BMK_STOMP, &this->m_cam_space_pos);
         s.x = 0;
         s.y = 0;
         s.z = 0;
-        gScratchMtx = this->mBlendAnmModel.mat4x3;
-        MTX_Concat43(&this->mBlendAnmModel.data.transforms[BK_BONE_STOMP], &gScratchMtx, &gScratchMtx);
-        s.x = gScratchMtx.t.x;
-        s.y = gScratchMtx.t.y;
-        s.z = gScratchMtx.t.z;
-        Vec3_Lsl(&d, &s, BK_POS_SHIFT);
+        g_scratch_mtx = this->m_blend_anm_model.mat4x3;
+        MTX_Concat43(&this->m_blend_anm_model.data.transforms[BK_BONE_STOMP], &g_scratch_mtx, &g_scratch_mtx);
+        s.x = g_scratch_mtx.t.x;
+        s.y = g_scratch_mtx.t.y;
+        s.z = g_scratch_mtx.t.z;
+        vec3_lsl(&d, &s, BK_POS_SHIFT);
         s.x = d.x;
         v.x = d.x;
         s.y = d.y;
         v.y = d.y;
         s.z = d.z;
         v.z = d.z;
-        this->HugeLandingDustAt(v, 1);
+        this->huge_landing_dust_at(v, 1);
     }
-    if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(&sBombkingChaseState);
+    if ((&this->m_blend_anm_model)->Finished()) {
+        king_bob_omb_set_state(&s_bombking_chase_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterActivate() {
-    this->mVertAccel = -FX32_CONST(2);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, BK_BLEND_FRAMES, ANIM_PLAY_ONCE,
+int daBombking_c::enter_activate() {
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_start_animation_file.file_ptr, BK_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
-    if (this->mMusicLayer3 == 0) {
-        this->mMusicLayer3 = 1;
-        this->mFlags = BK_FLAGS_BASE | BK_FLAG_CLIP_RENDER;
+    if (this->m_music_layer3 == 0) {
+        this->m_music_layer3 = 1;
+        this->m_flags = BK_FLAGS_BASE | BK_FLAG_CLIP_RENDER;
     }
     return 1;
 }
 
-int daBombking_c::TickIntroTalk() {
-    daPly_c *target = this->mTalkingPlayer;
-    int *src = &target->mPos.x;
+int daBombking_c::tick_intro_talk() {
+    daPly_c *target = this->m_talking_player;
+    int *src = &target->m_pos.x;
     Vector3 v;
     int t = src[0];
     v.x = t;
     v.y = src[1];
     v.z = src[2];
-    short ang = Vec3_HorzAngle(&this->mPos, &v);
-    ApproachLinear(this->mAngle.y, ang, DEG(11.25));
-    this->mPrevAngle.y = this->mAngle.y;
-    if (target->GetTalkState() == PLAYER_TALK_NONE) {
-        Message::EndTalk();
-        Sound_SetRange2();
-        Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
-        KingBobOmb_SetState(&sActivateState);
+    short ang = vec3_horz_angle(&this->m_pos, &v);
+    approach_linear(this->m_angle.y, ang, DEG(11.25));
+    this->m_prev_angle.y = this->m_angle.y;
+    if (target->get_talk_state() == PLAYER_TALK_NONE) {
+        Message::end_talk();
+        sound_set_range2();
+        Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+        king_bob_omb_set_state(&s_activate_state);
     }
     return 1;
 }
 
-int daBombking_c::EnterIntroTalk() {
+int daBombking_c::enter_intro_talk() {
     return 1;
 }
 
-int daBombking_c::TickInactive() {
+int daBombking_c::tick_inactive() {
     int dist;
     daPly_c *player;
     unsigned int b;
 
-    if (this->mMusicLayer3 == 1) {
-        this->mMusicLayer3Timer++;
-        if (this->mMusicLayer3Timer > BK_INACTIVE_MUSIC_FRAMES) {
-            this->mFlags = BK_FLAGS_BASE | BK_FLAG_CLIP_RENDER | BK_FLAG_CLIP_BEHAVIOR;
-            this->mMusicLayer3 = 0;
-            this->mMusicLayer3Timer = 0;
-            this->mHealth = BK_MAX_HEALTH;
-            Sound::StopLoadedMusic_Layer3();
-            Sound_SetRange0();
-            this->mIntroTalked = 0;
+    if (this->m_music_layer3 == 1) {
+        this->m_music_layer3_timer++;
+        if (this->m_music_layer3_timer > BK_INACTIVE_MUSIC_FRAMES) {
+            this->m_flags = BK_FLAGS_BASE | BK_FLAG_CLIP_RENDER | BK_FLAG_CLIP_BEHAVIOR;
+            this->m_music_layer3 = 0;
+            this->m_music_layer3_timer = 0;
+            this->m_health = BK_MAX_HEALTH;
+            Sound::stop_loaded_music_layer3();
+            sound_set_range0();
+            this->m_intro_talked = 0;
         }
     }
 
-    ApproachLinear(this->mAngle.y, this->mInitAngleY, DEG(11.25));
-    this->mPrevAngle.y = this->mAngle.y;
+    approach_linear(this->m_angle.y, this->m_init_angle_y, DEG(11.25));
+    this->m_prev_angle.y = this->m_angle.y;
 
-    if (CheckKnockbackHit() == 1) {
+    if (check_knockback_hit() == 1) {
         return 1;
     }
 
-    player = this->ClosestPlayer();
+    player = this->closest_player();
     if (player != 0) {
-        VecFx32 ppos = player->mPos;
+        VecFx32 ppos = player->m_pos;
 
-        if (this->mIntroTalked == 0) {
-            dist = Vec3_Dist(&this->mPos, &ppos);
+        if (this->m_intro_talked == 0) {
+            dist = vec3_dist(&this->m_pos, &ppos);
             if (dist < FX32_CONST(300)) {
-                this->mTalkingPlayer = player;
-                Vector3 v = this->mPos;
+                this->m_talking_player = player;
+                Vector3 v = this->m_pos;
                 v.y = v.y + FX32_CONST(200);
 
-                if (this->mTalkingPlayer->StartTalk(*this, 1)) {
-                    Message::PrepareTalk();
-                    b = (gCurrentStarId != 1) ? BK_MSG_INTRO : (short)(player->param1 + BK_MSG_INTRO_BASE);
-                    if (player->ShowMessage(*this, b, &v, 0, 0)) {
-                        PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_MESSAGE, &this->mCamSpacePos);
-                        this->mIntroTalked = 1;
-                        KingBobOmb_SetState(&sIntroTalkState);
+                if (this->m_talking_player->start_talk(*this, 1)) {
+                    Message::prepare_talk();
+                    b = (g_current_star_id != 1) ? BK_MSG_INTRO : (short)(player->param1 + BK_MSG_INTRO_BASE);
+                    if (player->show_message(*this, b, &v, 0, 0)) {
+                        play_bank3_sound_at_position(NCS_SE_SCT_BMK_MESSAGE, &this->m_cam_space_pos);
+                        this->m_intro_talked = 1;
+                        king_bob_omb_set_state(&s_intro_talk_state);
                     }
                 }
             }
         } else {
-            dist = Vec3_Dist(&this->mPos, &ppos);
+            dist = vec3_dist(&this->m_pos, &ppos);
             if (dist < FX32_CONST(600)) {
-                if (this->mArenaPos.y - FX32_CONST(10) < ppos.y) {
-                    KingBobOmb_SetState(&sActivateState);
+                if (this->m_arena_pos.y - FX32_CONST(10) < ppos.y) {
+                    king_bob_omb_set_state(&s_activate_state);
                 }
             }
         }
@@ -1160,275 +1160,275 @@ int daBombking_c::TickInactive() {
     return 1;
 }
 
-int daBombking_c::EnterInactive() {
-    this->mHorzSpeed = 0;
-    this->mAnimSpeed = 1;
-    this->mVertAccel = -FX32_CONST(2);
-    this->mMusicLayer3Timer = 0;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingWait2AnimationFile.filePtr, BK_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+int daBombking_c::enter_inactive() {
+    this->m_horz_speed = 0;
+    this->m_anim_speed = 1;
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_music_layer3_timer = 0;
+    this->m_blend_anm_model.set_anim(*(BCAFile *)g_bombking_wait2_animation_file.file_ptr, BK_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-void daBombking_c::ShakeScreen(int strength) {
-    gCamera->ShakeFromPoint(&mPos, strength);
+void daBombking_c::shake_screen(int strength) {
+    g_camera->shake_from_point(&m_pos, strength);
 }
 
-int daBombking_c::KingBobOmb_SetState(void *pv) {
-    mState = (PMF *)pv;
-    PMF *q = mState;
+int daBombking_c::king_bob_omb_set_state(void *pv) {
+    m_state = (PMF *)pv;
+    PMF *q = m_state;
     if (*q == 0) return 1;
     return (this->**q)();
 }
 
-void daBombking_c::UpdateShadow() {
-    int h = mPos.y;
-    if (this->mWithMeshClsn.IsOnGround() == 0) {
+void daBombking_c::update_shadow() {
+    int h = m_pos.y;
+    if (this->m_with_mesh_clsn.is_on_ground() == 0) {
         dBgCh_Gnd rg;
-        rg.SetObjAndPos(this->mPos, 0);
-        if (rg.DetectClsn() != 0)
-            h = rg.clsnY;
+        rg.set_obj_and_pos(this->m_pos, 0);
+        if (rg.detect_clsn() != 0)
+            h = rg.clsn_y;
     }
-    int b = (this->mFlags & ACTOR_FLAG_CARRIED) != 0;
+    int b = (this->m_flags & ACTOR_FLAG_CARRIED) != 0;
     if (b) {
-        daPly_c *p = this->mHeldActor;
+        daPly_c *p = this->m_held_actor;
         if (p != 0)
-            h = p->mPos.y;
+            h = p->m_pos.y;
     }
-    int ip = this->mPos.y - h;
+    int ip = this->m_pos.y - h;
     if (ip <= FX32_ONE)
         ip = FX32_ONE;
     int scale = FX32_CONST(350) - FX_MUL(ip, BK_SHADOW_SHRINK);
     if (scale < FX32_CONST(10.0))
         scale = FX32_CONST(10.0);
-    this->mShadowMtx = IDENTITY_MATRIX4X3;
-    this->mShadowMtx.t.x = this->mPos.x >> 3;
-    this->mShadowMtx.t.y = this->mPos.y >> 3;
-    this->mShadowMtx.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, scale, ip + FX32_CONST(40), BK_SHADOW_ALPHA);
+    this->m_shadow_mtx = IDENTITY_MATRIX4X3;
+    this->m_shadow_mtx.t.x = this->m_pos.x >> 3;
+    this->m_shadow_mtx.t.y = this->m_pos.y >> 3;
+    this->m_shadow_mtx.t.z = this->m_pos.z >> 3;
+    drop_shadow_rad_height(this->m_shadow_model, this->m_shadow_mtx, scale, ip + FX32_CONST(40), BK_SHADOW_ALPHA);
 }
 
-void daBombking_c::UpdateHandMatrix() {
+void daBombking_c::update_hand_matrix() {
     struct Vector3 lv;
     int i;
 
-    Matrix4x3_FromRotationY(&this->mBlendAnmModel.mat4x3, this->mAngle.y);
-    this->mBlendAnmModel.mat4x3.t.x = this->mPos.x >> 3;
-    this->mBlendAnmModel.mat4x3.t.y = this->mPos.y >> 3;
-    this->mBlendAnmModel.mat4x3.t.z = this->mPos.z >> 3;
-    MTX_Concat43(&this->mBlendAnmModel.data.transforms[BK_BONE_HAND], &this->mBlendAnmModel.mat4x3,
-                 &this->mHoldMtx);
+    matrix4_x3_from_rotation_y(&this->m_blend_anm_model.mat4x3, this->m_angle.y);
+    this->m_blend_anm_model.mat4x3.t.x = this->m_pos.x >> 3;
+    this->m_blend_anm_model.mat4x3.t.y = this->m_pos.y >> 3;
+    this->m_blend_anm_model.mat4x3.t.z = this->m_pos.z >> 3;
+    MTX_Concat43(&this->m_blend_anm_model.data.transforms[BK_BONE_HAND], &this->m_blend_anm_model.mat4x3,
+                 &this->m_hold_mtx);
 
-    this->mCarryMatrix = &this->mHoldMtx;
-    this->mThrowPos.x = 0;
-    this->mThrowPos.y = 0;
-    this->mThrowPos.z = 0;
-    this->mThrowPos.x = this->mHoldMtx.t.x;
-    this->mThrowPos.y = this->mHoldMtx.t.y;
-    this->mThrowPos.z = this->mHoldMtx.t.z;
-    Vec3_Lsl(&lv, &this->mThrowPos, BK_POS_SHIFT);
-    this->mThrowPos.x = lv.x;
-    this->mThrowPos.y = lv.y;
-    this->mThrowPos.z = lv.z;
+    this->m_carry_matrix = &this->m_hold_mtx;
+    this->m_throw_pos.x = 0;
+    this->m_throw_pos.y = 0;
+    this->m_throw_pos.z = 0;
+    this->m_throw_pos.x = this->m_hold_mtx.t.x;
+    this->m_throw_pos.y = this->m_hold_mtx.t.y;
+    this->m_throw_pos.z = this->m_hold_mtx.t.z;
+    vec3_lsl(&lv, &this->m_throw_pos, BK_POS_SHIFT);
+    this->m_throw_pos.x = lv.x;
+    this->m_throw_pos.y = lv.y;
+    this->m_throw_pos.z = lv.z;
 
     for (i = 0; i < BK_NUM_BOMB_SLOTS; i++) {
         unsigned int id;
         void *actor;
 
-        if (this->mSpawnedThrown[i] != 0)
+        if (this->m_spawned_thrown[i] != 0)
             continue;
-        id = this->mSpawnedId[i];
+        id = this->m_spawned_id[i];
         if (id == 0)
             continue;
-        actor = dActor_c::FindWithID(id);
+        actor = dActor_c::find_with_id(id);
         if (actor == 0)
             continue;
 
-        gScratchMtx = this->mHoldMtx;
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(11), -FX32_CONST(7), -FX32_CONST(6));
-        Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, DEG(90), -DEG(22.5), FX32_CONST(2));
-        this->mHoldMtx = gScratchMtx;
-        ((dActor_c *)actor)->mCarryMatrix = &this->mHoldMtx;
+        g_scratch_mtx = this->m_hold_mtx;
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, FX32_CONST(11), -FX32_CONST(7), -FX32_CONST(6));
+        matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, DEG(90), -DEG(22.5), FX32_CONST(2));
+        this->m_hold_mtx = g_scratch_mtx;
+        ((dActor_c *)actor)->m_carry_matrix = &this->m_hold_mtx;
     }
 }
 
-void daBombking_c::AttachHeldPlayer() {
-    daPly_c *player = mHeldActor;
+void daBombking_c::attach_held_player() {
+    daPly_c *player = m_held_actor;
     int idx = 0;
     if (player == 0) return;
     if (player->param1 == PLAYER_CHAR_WARIO) idx = 1;
-    Matrix4x3 *res = this->UpdateCarry(*player, sHeldPlayerCarryOffsets[idx]);
-    this->mBlendAnmModel.mat4x3 = *res;
+    Matrix4x3 *res = this->update_carry(*player, s_held_player_carry_offsets[idx]);
+    this->m_blend_anm_model.mat4x3 = *res;
 }
 
-int daBombking_c::CleanupResources()
+int daBombking_c::cleanup_resources()
 {
-    gBombkingModelFile.Release();
-    gBombkingGetupAnimationFile.Release();
-    gBombkingDamageAnimationFile.Release();
-    gBombkingJumpAnimationFile.Release();
-    gBombkingJumpedAnimationFile.Release();
-    gBombkingLiftAnimationFile.Release();
-    gBombkingStruggleAnimationFile.Release();
-    gBombkingThrowAnimationFile.Release();
-    gBombkingWait1AnimationFile.Release();
-    gBombkingWait2AnimationFile.Release();
-    gBombkingWalk1AnimationFile.Release();
-    gBombkingWalk2AnimationFile.Release();
-    gBombkingStartAnimationFile.Release();
+    g_bombking_model_file.Release();
+    g_bombking_getup_animation_file.Release();
+    g_bombking_damage_animation_file.Release();
+    g_bombking_jump_animation_file.Release();
+    g_bombking_jumped_animation_file.Release();
+    g_bombking_lift_animation_file.Release();
+    g_bombking_struggle_animation_file.Release();
+    g_bombking_throw_animation_file.Release();
+    g_bombking_wait1_animation_file.Release();
+    g_bombking_wait2_animation_file.Release();
+    g_bombking_walk1_animation_file.Release();
+    g_bombking_walk2_animation_file.Release();
+    g_bombking_start_animation_file.Release();
     return 1;
 }
 
-void daBombking_c::OnPendingDestroy()
+void daBombking_c::on_pending_destroy()
 {
 }
 
 int daBombking_c::Render()
 {
-    void *held = mHeldActor;
+    void *held = m_held_actor;
     if (held != 0) {
-        if (IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
-            if (((dActor_c *)held)->mCarryMatrix != 0) {
-                AttachHeldPlayer();
+        if (is_flag_set(this, ACTOR_FLAG_CARRIED)) {
+            if (((dActor_c *)held)->m_carry_matrix != 0) {
+                attach_held_player();
             }
         }
     }
-    mBlendAnmModel.dExtSimpleModel_c::Render(0);
+    m_blend_anm_model.dExtSimpleModel_c::Render(0);
     return 1;
 }
 
 int daBombking_c::Behavior()
 {
-    if (DistToCPlayer() < FX32_CONST(6000)) {
-        gCamera->mFramedActor = this;
+    if (dist_to_c_player() < FX32_CONST(6000)) {
+        g_camera->m_framed_actor = this;
     }
 
-    if (mState[1] != 0) {
-        PMF *p = mState + 1;
+    if (m_state[1] != 0) {
+        PMF *p = m_state + 1;
         (this->**p)();
     }
 
-    mBlendAnmModel.speed = mAnimSpeed << 0xc;
-    mBlendAnmModel.UpdateVerts();
-    mBlendAnmModel.Advance();
+    m_blend_anm_model.speed = m_anim_speed << 0xc;
+    m_blend_anm_model.update_verts();
+    m_blend_anm_model.Advance();
 
-    if (mState == sHeldByPlayerState) {
-        daPly_c *held = mHeldActor;
-        if (held == 0 || !IsFlagSet(this, ACTOR_FLAG_CARRIED) || held->mCarryMatrix == 0)
-            UpdateHandMatrix();
-        UpdateShadow();
+    if (m_state == s_held_by_player_state) {
+        daPly_c *held = m_held_actor;
+        if (held == 0 || !is_flag_set(this, ACTOR_FLAG_CARRIED) || held->m_carry_matrix == 0)
+            update_hand_matrix();
+        update_shadow();
         return 1;
     }
 
-    DecIfAbove0_Short(&mStateTimer);
-    DecIfAbove0_Byte(&mSoundCooldown);
-    DecIfAbove0_Byte(&mThrowCooldown);
+    dec_if_above0_short(&m_state_timer);
+    dec_if_above0_byte(&m_sound_cooldown);
+    dec_if_above0_byte(&m_throw_cooldown);
 
-    if (mState != sReturnHomeState) {
-        UpdatePos(&mdCcAcPos_c);
+    if (m_state != s_return_home_state) {
+        update_pos(&md_cc_ac_pos_c);
     } else {
-        UpdatePosWithOnlySpeed(&mdCcAcPos_c);
+        update_pos_with_only_speed(&md_cc_ac_pos_c);
     }
 
-    if (mState != sReturnHomeState || mActionStep == RETURN_STEP_FLY) {
-        UpdateWMClsn(mWithMeshClsn, 0);
+    if (m_state != s_return_home_state || m_action_step == RETURN_STEP_FLY) {
+        update_wm_clsn(m_with_mesh_clsn, 0);
     }
 
-    if (mState == sBombkingChaseState || mState == sWalkHomeState) {
-        if (mWithMeshClsn.IsOnWall() != 0 || mWithMeshClsn.IsOnGround() == 0 ||
-            (mArenaPos.y - FX32_CONST(40)) > mPos.y) {
-            KingBobOmb_SetState(sReturnHomeState);
+    if (m_state == s_bombking_chase_state || m_state == s_walk_home_state) {
+        if (m_with_mesh_clsn.is_on_wall() != 0 || m_with_mesh_clsn.is_on_ground() == 0 ||
+            (m_arena_pos.y - FX32_CONST(40)) > m_pos.y) {
+            king_bob_omb_set_state(s_return_home_state);
         }
     }
 
     {
         Vector3 v;
-        v.x = sCollisionSphereOffset.x;
-        v.y = sCollisionSphereOffset.y;
-        v.z = sCollisionSphereOffset.z;
-        mdCcAcPos_c.SetPosRelativeToActor(v);
+        v.x = s_collision_sphere_offset.x;
+        v.y = s_collision_sphere_offset.y;
+        v.z = s_collision_sphere_offset.z;
+        md_cc_ac_pos_c.set_pos_relative_to_actor(v);
     }
     {
         Vector3 v;
-        v.x = sCollisionSphereOffset.x;
-        v.y = sCollisionSphereOffset.y;
-        v.z = sCollisionSphereOffset.z;
-        mdCcAcPos_c2.SetPosRelativeToActor(v);
+        v.x = s_collision_sphere_offset.x;
+        v.y = s_collision_sphere_offset.y;
+        v.z = s_collision_sphere_offset.z;
+        md_cc_ac_pos_c2.set_pos_relative_to_actor(v);
     }
-    mdCcAcPos_c.Clear();
-    mdCcAcPos_c.Update();
-    mdCcAcPos_c2.Clear();
-    mdCcAcPos_c2.Update();
+    md_cc_ac_pos_c.clear();
+    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c2.clear();
+    md_cc_ac_pos_c2.Update();
 
-    UpdateHandMatrix();
-    UpdateShadow();
+    update_hand_matrix();
+    update_shadow();
     return 1;
 }
 
-int daBombking_c::InitResources()
+int daBombking_c::init_resources()
 {
-    BMD_File *f;
+    BMDFile *f;
     Vector3 v0;
     Vector3 v1;
     int i;
-    f = dExtSimpleModel_c::LoadFile(gBombkingModelFile);
-    mBlendAnmModel.SetFile(f, 1, 1);
-    mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(gBombkingGetupAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingDamageAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingJumpAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingJumpedAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingLiftAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingStruggleAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingThrowAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingWait1AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingWait2AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingWalk1AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingWalk2AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gBombkingStartAnimationFile);
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    v0.x = sCollisionSphereOffset.x;
-    v0.y = sCollisionSphereOffset.y;
-    v0.z = sCollisionSphereOffset.z;
-    mdCcAcPos_c.Init(this, v0, FX32_CONST(120), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_EGG | DCC_EXPLOSION | DCC_ENEMY);
-    v1.x = sCollisionSphereOffset.x;
-    v1.y = sCollisionSphereOffset.y;
-    v1.z = sCollisionSphereOffset.z;
-    mdCcAcPos_c2.Init(this, v1, FX32_CONST(200), FX32_CONST(200), DCC_ENEMY, DCC_GRAB | DCC_EGG | DCC_EXPLOSION | DCC_ENEMY);
-    mUnusedAlpha = BK_OPACITY_FULL;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mArenaPos.x = FX32_CONST(2845);
-    mArenaPos.y = FX32_CONST(4192);
-    mArenaPos.z = -FX32_CONST(4587);
-    mWithMeshClsn.Init(this, FX32_CONST(400), FX32_CONST(400), 0, 0);
-    mWithMeshClsn.SetWaterTrackFlag();
-    mAnimSpeed = 1;
-    mHealth = BK_MAX_HEALTH;
+    f = dExtSimpleModel_c::load_file(g_bombking_model_file);
+    m_blend_anm_model.set_file(f, 1, 1);
+    m_shadow_model.init_cylinder();
+    dExtFrameCtrl_c::load_file(g_bombking_getup_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_damage_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_jump_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_jumped_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_lift_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_struggle_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_throw_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_wait1_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_wait2_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_walk1_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_walk2_animation_file);
+    dExtFrameCtrl_c::load_file(g_bombking_start_animation_file);
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    v0.x = s_collision_sphere_offset.x;
+    v0.y = s_collision_sphere_offset.y;
+    v0.z = s_collision_sphere_offset.z;
+    md_cc_ac_pos_c.Init(this, v0, FX32_CONST(120), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_EGG | DCC_EXPLOSION | DCC_ENEMY);
+    v1.x = s_collision_sphere_offset.x;
+    v1.y = s_collision_sphere_offset.y;
+    v1.z = s_collision_sphere_offset.z;
+    md_cc_ac_pos_c2.Init(this, v1, FX32_CONST(200), FX32_CONST(200), DCC_ENEMY, DCC_GRAB | DCC_EGG | DCC_EXPLOSION | DCC_ENEMY);
+    m_unused_alpha = BK_OPACITY_FULL;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_arena_pos.x = FX32_CONST(2845);
+    m_arena_pos.y = FX32_CONST(4192);
+    m_arena_pos.z = -FX32_CONST(4587);
+    m_with_mesh_clsn.Init(this, FX32_CONST(400), FX32_CONST(400), 0, 0);
+    m_with_mesh_clsn.set_water_track_flag();
+    m_anim_speed = 1;
+    m_health = BK_MAX_HEALTH;
     mStarID = param1 & BK_STAR_ID_MASK;
-    mStarTracked = TrackStar(mStarID, BK_STAR_MARKER_TYPE);
+    m_star_tracked = track_star(mStarID, BK_STAR_MARKER_TYPE);
     for (i = 0; i < BK_NUM_BOMB_SLOTS; i++) {
-        mSpawnedId[i] = 0;
-        mSpawnedThrown[i] = 0;
+        m_spawned_id[i] = 0;
+        m_spawned_thrown[i] = 0;
     }
-    mPhase = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1e) & 1;
-    mPhase = mPhase + 1;
-    mInitAngleY = mAngle.y;
-    KingBobOmb_SetState(&sInactiveState);
+    m_phase = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 0x1e) & 1;
+    m_phase = m_phase + 1;
+    m_init_angle_y = m_angle.y;
+    king_bob_omb_set_state(&s_inactive_state);
     return 1;
 }
 
-s32 daBombking_c::OnAimedAtWithEgg() {
+s32 daBombking_c::on_aimed_at_with_egg() {
     return FX32_CONST(250);
 }
 
-daBombking_c *daBombking_c_classInit(void) {
+daBombking_c *da_bombking_c_class_init(void) {
     return new daBombking_c();
 }
 
-SpawnInfo<daBombking_c> g_profile_BOMBKING = {
-    daBombking_c_classInit,
+SpawnInfo<daBombking_c> g_profile_bombking = {
+    da_bombking_c_class_init,
     0x00bd,
     0x002c,
     0x10000003,

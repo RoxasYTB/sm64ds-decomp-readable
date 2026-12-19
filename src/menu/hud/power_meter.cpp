@@ -1,4 +1,4 @@
-enum dMeter_c_AssetId {
+enum DMeterCAssetId {
     ASSET_D_2D_BTM_ICON_NCG_BIN = 0x0229,
     ASSET_D_2D_BTM_ICON_NCL_BIN = 0x022a,
     ASSET_D_2D_CMN_ICON_E_NCG_BIN = 0x0269,
@@ -133,69 +133,69 @@ struct OamAttr;
 struct Matrix2x2;
 
 extern "C" {
-extern unsigned char gShowRaceTimer;
-extern Timer gRaceTimer;
-extern unsigned char gLocalPlayerId;
-extern unsigned char gMeterCounterSlideState;
-extern signed char gNumLives;
+extern unsigned char g_show_race_timer;
+extern Timer g_race_timer;
+extern unsigned char g_local_player_id;
+extern unsigned char g_meter_counter_slide_state;
+extern signed char g_num_lives;
 struct OamAttr;
-extern daPly_c *gPlayers[];
-extern u8 gZoomButtonActiveTimer;
-extern dCamera_c *gCamera;
-extern ControllerInput gControllerInputs[];
-extern int gFrameStep;
-extern u32 gNextActorUpdateMask;
-extern u8 gMsgBoxOpen;
-extern signed char gNumStageStars[];
-extern unsigned char gGameMode;
-extern unsigned char gPrevReturnState;
-extern unsigned char gNewStarCollected;
-extern unsigned char gLevelClearStep;
-extern int gGlobalTimer;
-extern signed char gNumRedCoins[];
-extern signed char gCurrentSublevel;
-extern int SublevelToLevel(int i);
-extern unsigned char gGamePaused;
-extern unsigned char gLevelClearScreenActive;
-extern unsigned char gVsExitScreenActive;
-extern unsigned char gGameOverScreenActive;
-extern int GetOwnerLanguage(void);
+extern daPly_c *g_players[];
+extern u8 g_zoom_button_active_timer;
+extern dCamera_c *g_camera;
+extern ControllerInput g_controller_inputs[];
+extern int g_frame_step;
+extern u32 g_next_actor_update_mask;
+extern u8 g_msg_box_open;
+extern signed char g_num_stage_stars[];
+extern unsigned char g_game_mode;
+extern unsigned char g_prev_return_state;
+extern unsigned char g_new_star_collected;
+extern unsigned char g_level_clear_step;
+extern int g_global_timer;
+extern signed char g_num_red_coins[];
+extern signed char g_current_sublevel;
+extern int sublevel_to_level(int i);
+extern unsigned char g_game_paused;
+extern unsigned char g_level_clear_screen_active;
+extern unsigned char g_vs_exit_screen_active;
+extern unsigned char g_game_over_screen_active;
+extern int get_owner_language(void);
 
-extern unsigned char gVsCountdownNumber;
-extern unsigned short gVsTimerTickTimer;
-extern unsigned char gSubScreenLayers;
-extern unsigned char gMeterShownHealth;
-extern unsigned char gShowTouchScreenArrows;
-extern dFdBrightness_c *gSceneFader;
-void *LoadFile(int handle);
-void DecompressLZ16(void *src, void *dst);
-void Deallocate(void *handle);
+extern unsigned char g_vs_countdown_number;
+extern unsigned short g_vs_timer_tick_timer;
+extern unsigned char g_sub_screen_layers;
+extern unsigned char g_meter_shown_health;
+extern unsigned char g_show_touch_screen_arrows;
+extern dFdBrightness_c *g_scene_fader;
+void *load_file(int handle);
+void decompress_lz16(void *src, void *dst);
+void deallocate(void *handle);
 }
 extern unsigned char NumStars(void);
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return g_game_mode == 1;
 }
 
-static inline int StarCountVisible(void) {
-    if (gNewStarCollected != 0) {
-        if (gLevelClearStep == METER_LEVEL_CLEAR_STEP_MENU && (gGlobalTimer & 0x18) == 0)
+static inline int star_count_visible(void) {
+    if (g_new_star_collected != 0) {
+        if (g_level_clear_step == METER_LEVEL_CLEAR_STEP_MENU && (g_global_timer & 0x18) == 0)
             return 0;
         return 1;
     }
     return 1;
 }
 
-dMeter_c *dMeter_c_classInit() {
+dMeter_c *d_meter_c_class_init() {
     return new dMeter_c();
 }
 
-extern "C" BaseSpawnInfo<dMeter_c> g_profile_METER = {
-    dMeter_c_classInit, 0x014e,
+extern "C" BaseSpawnInfo<dMeter_c> g_profile_meter = {
+    d_meter_c_class_init, 0x014e,
     0x014e,
 };
 
-extern "C" volatile unsigned short gMeterDecimalDivisors[4] = {100, 10, 1, 0};
+extern "C" volatile unsigned short g_meter_decimal_divisors[4] = {100, 10, 1, 0};
 
 OamAttr *OAM::HEALTH_METERS[9] = {
     &OAM::HEALTH_METER_0, &OAM::HEALTH_METER_1, &OAM::HEALTH_METER_2,
@@ -204,43 +204,43 @@ OamAttr *OAM::HEALTH_METERS[9] = {
 };
 
 extern "C" {
-extern OamAttr gHealthMeterEs0;
-extern OamAttr gHealthMeterEs1;
-extern OamAttr gHealthMeterEs2;
-extern OamAttr gHealthMeterEs3;
-extern OamAttr gHealthMeterEs4;
-extern OamAttr gHealthMeterEs5;
-extern OamAttr gHealthMeterEs6;
-extern OamAttr gHealthMeterEs7;
-extern OamAttr gHealthMeterEs8;
-extern OamAttr gHealthMeterFrIt0;
-extern OamAttr gHealthMeterFrIt1;
-extern OamAttr gHealthMeterFrIt2;
-extern OamAttr gHealthMeterFrIt3;
-extern OamAttr gHealthMeterFrIt4;
-extern OamAttr gHealthMeterFrIt5;
-extern OamAttr gHealthMeterFrIt6;
-extern OamAttr gHealthMeterFrIt7;
-extern OamAttr gHealthMeterFrIt8;
+extern OamAttr g_health_meter_es0;
+extern OamAttr g_health_meter_es1;
+extern OamAttr g_health_meter_es2;
+extern OamAttr g_health_meter_es3;
+extern OamAttr g_health_meter_es4;
+extern OamAttr g_health_meter_es5;
+extern OamAttr g_health_meter_es6;
+extern OamAttr g_health_meter_es7;
+extern OamAttr g_health_meter_es8;
+extern OamAttr g_health_meter_fr_it0;
+extern OamAttr g_health_meter_fr_it1;
+extern OamAttr g_health_meter_fr_it2;
+extern OamAttr g_health_meter_fr_it3;
+extern OamAttr g_health_meter_fr_it4;
+extern OamAttr g_health_meter_fr_it5;
+extern OamAttr g_health_meter_fr_it6;
+extern OamAttr g_health_meter_fr_it7;
+extern OamAttr g_health_meter_fr_it8;
 }
 
 OamAttr *OAM::HEALTH_METERS_ES[9] = {
-    &gHealthMeterEs0, &gHealthMeterEs1, &gHealthMeterEs2,
-    &gHealthMeterEs3, &gHealthMeterEs4, &gHealthMeterEs5,
-    &gHealthMeterEs6, &gHealthMeterEs7, &gHealthMeterEs8,
+    &g_health_meter_es0, &g_health_meter_es1, &g_health_meter_es2,
+    &g_health_meter_es3, &g_health_meter_es4, &g_health_meter_es5,
+    &g_health_meter_es6, &g_health_meter_es7, &g_health_meter_es8,
 };
 
 OamAttr *OAM::HEALTH_METERS_FR_IT[9] = {
-    &gHealthMeterFrIt0, &gHealthMeterFrIt1, &gHealthMeterFrIt2,
-    &gHealthMeterFrIt3, &gHealthMeterFrIt4, &gHealthMeterFrIt5,
-    &gHealthMeterFrIt6, &gHealthMeterFrIt7, &gHealthMeterFrIt8,
+    &g_health_meter_fr_it0, &g_health_meter_fr_it1, &g_health_meter_fr_it2,
+    &g_health_meter_fr_it3, &g_health_meter_fr_it4, &g_health_meter_fr_it5,
+    &g_health_meter_fr_it6, &g_health_meter_fr_it7, &g_health_meter_fr_it8,
 };
 
-extern "C" int gHealthMeterPaletteOffsets[9] = {
+extern "C" int g_health_meter_palette_offsets[9] = {
     0x30, 0x30, 0x30, 0x20, 0x20, 0x10, 0x10, 0, 0,
 };
 
-extern "C" short gHealthMeterPalettes[64] = {
+extern "C" short g_health_meter_palettes[64] = {
     0x2ebf, 0x29f1, 0x2884, 0x3cc3, 0x60c1, 0x6ce1, 0x5942, 0x7d01, 0x6d61, 0x7d61, 0x79a1,
     0x7e01, 0x7e61, 0x7ec1, 0x7fe5, 0x7fec, 0x2ebf, 0x29aa, 0x04e1, 0x0501, 0x0541, 0x09a2,
     0x0e23, 0x0681, 0x0aa4, 0x06e1, 0x0b22, 0x0761, 0x07a1, 0x07c1, 0x07e1, 0x1b87, 0x2ebf,
@@ -249,196 +249,196 @@ extern "C" short gHealthMeterPalettes[64] = {
     0x082a, 0x042d, 0x084d, 0x0432, 0x1095, 0x043b, 0x149b, 0x14bf, 0x18df,
 };
 
-int dMeter_c::InitResources() {
+int dMeter_c::init_resources() {
     if (IsVsMode()) {
         void *h;
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN);
-            DecompressLZ16(h, G2_GetOBJCharPtr());
-            DecompressLZ16(h, G2S_GetOBJCharPtr());
-            Deallocate(h);
-            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN);
-            DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-            Deallocate(h);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN);
-            DecompressLZ16(h, G2_GetOBJCharPtr());
-            DecompressLZ16(h, G2S_GetOBJCharPtr());
-            Deallocate(h);
-            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN);
-            DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-            Deallocate(h);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN);
-            DecompressLZ16(h, G2_GetOBJCharPtr());
-            DecompressLZ16(h, G2S_GetOBJCharPtr());
-            Deallocate(h);
-            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN);
-            DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-            Deallocate(h);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN);
-            DecompressLZ16(h, G2_GetOBJCharPtr());
-            DecompressLZ16(h, G2S_GetOBJCharPtr());
-            Deallocate(h);
-            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN);
-            DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-            Deallocate(h);
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
+            h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN);
+            decompress_lz16(h, G2_GetOBJCharPtr());
+            decompress_lz16(h, G2S_GetOBJCharPtr());
+            deallocate(h);
+            h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN);
+            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            deallocate(h);
+        } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
+            h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN);
+            decompress_lz16(h, G2_GetOBJCharPtr());
+            decompress_lz16(h, G2S_GetOBJCharPtr());
+            deallocate(h);
+            h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN);
+            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            deallocate(h);
+        } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
+            h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN);
+            decompress_lz16(h, G2_GetOBJCharPtr());
+            decompress_lz16(h, G2S_GetOBJCharPtr());
+            deallocate(h);
+            h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN);
+            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            deallocate(h);
+        } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+            h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN);
+            decompress_lz16(h, G2_GetOBJCharPtr());
+            decompress_lz16(h, G2S_GetOBJCharPtr());
+            deallocate(h);
+            h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN);
+            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            deallocate(h);
         } else {
-            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN);
-            DecompressLZ16(h, G2_GetOBJCharPtr());
-            DecompressLZ16(h, G2S_GetOBJCharPtr());
-            Deallocate(h);
-            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN);
-            DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-            Deallocate(h);
+            h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN);
+            decompress_lz16(h, G2_GetOBJCharPtr());
+            decompress_lz16(h, G2S_GetOBJCharPtr());
+            deallocate(h);
+            h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN);
+            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            deallocate(h);
         }
-        h = LoadFile(ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN);
-        DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-        Deallocate(h);
-        h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN);
+        h = load_file(ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN);
+        decompress_lz16(h, (u8 *)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+        deallocate(h);
+        h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, 0, METER_CMN_PLTT_SIZE);
         GXS_LoadOBJPltt(h, 0, METER_CMN_PLTT_SIZE);
-        Deallocate(h);
-        h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_NCL_BIN);
+        deallocate(h);
+        h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, METER_CMN_PLTT_SIZE, METER_SCREEN_PLTT_SIZE);
-        Deallocate(h);
-        h = LoadFile(ASSET_D_2D_BATTLE_BTM_ICON_NCL_BIN);
+        deallocate(h);
+        h = load_file(ASSET_D_2D_BATTLE_BTM_ICON_NCL_BIN);
         GXS_LoadOBJPltt(h, METER_CMN_PLTT_SIZE, METER_SCREEN_PLTT_SIZE);
-        Deallocate(h);
+        deallocate(h);
     } else {
         void *h;
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_S_NCG_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_I_NCG_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_G_NCG_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_F_NCG_BIN);
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH)
+            h = load_file(ASSET_D_2D_CMN_ICON_S_NCG_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN)
+            h = load_file(ASSET_D_2D_CMN_ICON_I_NCG_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_GERMAN)
+            h = load_file(ASSET_D_2D_CMN_ICON_G_NCG_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_FRENCH)
+            h = load_file(ASSET_D_2D_CMN_ICON_F_NCG_BIN);
         else
-            h = LoadFile(ASSET_D_2D_CMN_ICON_E_NCG_BIN);
-        DecompressLZ16(h, G2_GetOBJCharPtr());
-        DecompressLZ16(h, G2S_GetOBJCharPtr());
-        Deallocate(h);
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(ASSET_D_2D_UPR_ICON_S_NCG_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(ASSET_D_2D_UPR_ICON_I_NCG_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(ASSET_D_2D_UPR_ICON_G_NCG_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(ASSET_D_2D_UPR_ICON_F_NCG_BIN);
+            h = load_file(ASSET_D_2D_CMN_ICON_E_NCG_BIN);
+        decompress_lz16(h, G2_GetOBJCharPtr());
+        decompress_lz16(h, G2S_GetOBJCharPtr());
+        deallocate(h);
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH)
+            h = load_file(ASSET_D_2D_UPR_ICON_S_NCG_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN)
+            h = load_file(ASSET_D_2D_UPR_ICON_I_NCG_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_GERMAN)
+            h = load_file(ASSET_D_2D_UPR_ICON_G_NCG_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_FRENCH)
+            h = load_file(ASSET_D_2D_UPR_ICON_F_NCG_BIN);
         else
-            h = LoadFile(ASSET_D_2D_UPR_ICON_E_NCG_BIN);
-        DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-        Deallocate(h);
-        h = LoadFile(ASSET_D_2D_BTM_ICON_NCG_BIN);
-        DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
-        Deallocate(h);
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_S_NCL_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_I_NCL_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_G_NCL_BIN);
-        else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(ASSET_D_2D_CMN_ICON_F_NCL_BIN);
+            h = load_file(ASSET_D_2D_UPR_ICON_E_NCG_BIN);
+        decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+        deallocate(h);
+        h = load_file(ASSET_D_2D_BTM_ICON_NCG_BIN);
+        decompress_lz16(h, (u8 *)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+        deallocate(h);
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH)
+            h = load_file(ASSET_D_2D_CMN_ICON_S_NCL_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN)
+            h = load_file(ASSET_D_2D_CMN_ICON_I_NCL_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_GERMAN)
+            h = load_file(ASSET_D_2D_CMN_ICON_G_NCL_BIN);
+        else if (get_owner_language() == OWNER_LANGUAGE_FRENCH)
+            h = load_file(ASSET_D_2D_CMN_ICON_F_NCL_BIN);
         else
-            h = LoadFile(ASSET_D_2D_CMN_ICON_E_NCL_BIN);
+            h = load_file(ASSET_D_2D_CMN_ICON_E_NCL_BIN);
         GX_LoadOBJPltt(h, 0, METER_CMN_PLTT_SIZE);
         GXS_LoadOBJPltt(h, 0, METER_CMN_PLTT_SIZE);
-        Deallocate(h);
-        h = LoadFile(ASSET_D_2D_UPR_ICON_P_NCL_BIN);
+        deallocate(h);
+        h = load_file(ASSET_D_2D_UPR_ICON_P_NCL_BIN);
         GX_LoadOBJPltt(h, METER_CMN_PLTT_SIZE, METER_SCREEN_PLTT_SIZE);
-        Deallocate(h);
-        h = LoadFile(ASSET_D_2D_BTM_ICON_NCL_BIN);
+        deallocate(h);
+        h = load_file(ASSET_D_2D_BTM_ICON_NCL_BIN);
         GXS_LoadOBJPltt(h, METER_CMN_PLTT_SIZE, METER_SCREEN_PLTT_SIZE);
-        Deallocate(h);
+        deallocate(h);
     }
 
-    mUnusedVsCount = 0;
-    mUnusedVsTickTimer = METER_VS_TICK_FRAMES;
-    mVsTimerY = METER_VS_TIMER_Y_START;
+    m_unused_vs_count = 0;
+    m_unused_vs_tick_timer = METER_VS_TICK_FRAMES;
+    m_vs_timer_y = METER_VS_TIMER_Y_START;
     if (IsVsMode()) {
-        if (gCurrentSublevel == SUBLEVEL_VS_MAIN)
-            mVsTimer = METER_VS_TIMER_START;
-        else if (gCurrentSublevel == SUBLEVEL_VS_ISLAND)
+        if (g_current_sublevel == SUBLEVEL_VS_MAIN)
+            m_vs_timer = METER_VS_TIMER_START;
+        else if (g_current_sublevel == SUBLEVEL_VS_ISLAND)
 
-            *(u16 *)&mVsTimer = METER_VS_TIMER_START;
+            *(u16 *)&m_vs_timer = METER_VS_TIMER_START;
         else
-            mVsTimer = METER_VS_TIMER_START;
+            m_vs_timer = METER_VS_TIMER_START;
     } else {
-        mVsTimer = METER_VS_TIMER_START;
+        m_vs_timer = METER_VS_TIMER_START;
     }
 
-    gVsTimerTickTimer = METER_VS_TICK_FRAMES;
-    gShowRaceTimer = 0;
-    gMeterShownHealth = gPlayers[gLocalPlayerId]->GetHealth();
-    if (gMeterShownHealth == METER_FULL_HEALTH) {
-        mHealthMeterY = METER_HEALTH_Y_HIDDEN;
-        mUnusedHealthFlag = 0;
-        mHealthMeterState = HEALTH_METER_IDLE;
+    g_vs_timer_tick_timer = METER_VS_TICK_FRAMES;
+    g_show_race_timer = 0;
+    g_meter_shown_health = g_players[g_local_player_id]->get_health();
+    if (g_meter_shown_health == METER_FULL_HEALTH) {
+        m_health_meter_y = METER_HEALTH_Y_HIDDEN;
+        m_unused_health_flag = 0;
+        m_health_meter_state = HEALTH_METER_IDLE;
     } else {
-        mHealthMeterY = 0x18;
-        mHealthMeterState = HEALTH_METER_SHOW;
+        m_health_meter_y = 0x18;
+        m_health_meter_state = HEALTH_METER_SHOW;
     }
 
-    int starDigitsWidth = 0;
+    int star_digits_width = 0;
     if (!IsVsMode()) {
         int n = NumStars();
         if (n > METER_TWO_DIGITS_MAX)
-            starDigitsWidth = METER_DIGIT_WIDTH * METER_NUM_DIGITS;
+            star_digits_width = METER_DIGIT_WIDTH * METER_NUM_DIGITS;
         else if (n > METER_ONE_DIGIT_MAX)
-            starDigitsWidth = METER_DIGIT_WIDTH * 2;
+            star_digits_width = METER_DIGIT_WIDTH * 2;
         else
-            starDigitsWidth = METER_DIGIT_WIDTH;
+            star_digits_width = METER_DIGIT_WIDTH;
     }
 
     if (IsVsMode()) {
-        gMeterCounterSlideState = COUNTER_SLIDE_IDLE;
-        mLifeCountX = METER_LIFE_X;
-        mStarCountX = METER_STAR_X;
-        mStarCountSlideIn = 0;
-    } else if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
-        gMeterCounterSlideState = COUNTER_SLIDE_RETURN;
-        mLifeCountX = METER_LIFE_HIDDEN_X;
-        mStarCountX = (s16)(starDigitsWidth + METER_STAR_OFFSCREEN_X);
-        mStarCountSlideIn = 1;
-    } else if (gPrevReturnState == LEVEL_RETURN_DEATH) {
-        gMeterCounterSlideState = COUNTER_SLIDE_HIDDEN;
-        mLifeCountX = METER_LIFE_HIDDEN_X;
-        mStarCountX = METER_STAR_X;
-        mStarCountSlideIn = 0;
-    } else if (gPrevReturnState == LEVEL_RETURN_EXIT) {
-        gMeterCounterSlideState = COUNTER_SLIDE_START_IN;
-        mLifeCountX = METER_LIFE_HIDDEN_X;
-        mStarCountX = (s16)(starDigitsWidth + METER_STAR_OFFSCREEN_X);
-        mStarCountSlideIn = 0;
+        g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
+        m_life_count_x = METER_LIFE_X;
+        m_star_count_x = METER_STAR_X;
+        m_star_count_slide_in = 0;
+    } else if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+        g_meter_counter_slide_state = COUNTER_SLIDE_RETURN;
+        m_life_count_x = METER_LIFE_HIDDEN_X;
+        m_star_count_x = (s16)(star_digits_width + METER_STAR_OFFSCREEN_X);
+        m_star_count_slide_in = 1;
+    } else if (g_prev_return_state == LEVEL_RETURN_DEATH) {
+        g_meter_counter_slide_state = COUNTER_SLIDE_HIDDEN;
+        m_life_count_x = METER_LIFE_HIDDEN_X;
+        m_star_count_x = METER_STAR_X;
+        m_star_count_slide_in = 0;
+    } else if (g_prev_return_state == LEVEL_RETURN_EXIT) {
+        g_meter_counter_slide_state = COUNTER_SLIDE_START_IN;
+        m_life_count_x = METER_LIFE_HIDDEN_X;
+        m_star_count_x = (s16)(star_digits_width + METER_STAR_OFFSCREEN_X);
+        m_star_count_slide_in = 0;
     } else {
-        gMeterCounterSlideState = COUNTER_SLIDE_IDLE;
-        mLifeCountX = METER_LIFE_X;
-        mStarCountX = METER_STAR_X;
-        mStarCountSlideIn = 0;
+        g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
+        m_life_count_x = METER_LIFE_X;
+        m_star_count_x = METER_STAR_X;
+        m_star_count_slide_in = 0;
     }
 
-    ClearLinkErrors();
+    clear_link_errors();
     return 1;
 }
 
 int dMeter_c::Behavior() {
     int vs;
 
-    if (gSceneFader->IsAtStart() == 0 ||
-        ((vs = IsVsMode()) == 0 && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0))
+    if (g_scene_fader->is_at_start() == 0 ||
+        ((vs = IsVsMode()) == 0 && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0))
         return 1;
     if (vs != 0) {
-        UpdateVsTimer();
+        update_vs_timer();
     } else {
         int flags;
         int n;
 
-        UpdateHealthMeter();
+        update_health_meter();
         n = NumStars();
         flags = 0;
         if (n > METER_TWO_DIGITS_MAX)
@@ -448,40 +448,40 @@ int dMeter_c::Behavior() {
         else
             n = METER_DIGIT_WIDTH;
 
-        switch (gMeterCounterSlideState) {
+        switch (g_meter_counter_slide_state) {
         case COUNTER_SLIDE_START_IN:
-            gMeterCounterSlideState = COUNTER_SLIDE_IN;
+            g_meter_counter_slide_state = COUNTER_SLIDE_IN;
             break;
         case COUNTER_SLIDE_IN:
-            if (mLifeCountX >= METER_LIFE_X) {
-                mLifeCountX = METER_LIFE_X;
+            if (m_life_count_x >= METER_LIFE_X) {
+                m_life_count_x = METER_LIFE_X;
                 flags = METER_COUNTER_FLAG_LIFE;
             } else {
-                mLifeCountX += METER_SLIDE_STEP;
+                m_life_count_x += METER_SLIDE_STEP;
             }
-            if (gPrevReturnState == LEVEL_RETURN_EXIT) {
-                if (mStarCountX <= METER_STAR_X) {
-                    mStarCountX = METER_STAR_X;
+            if (g_prev_return_state == LEVEL_RETURN_EXIT) {
+                if (m_star_count_x <= METER_STAR_X) {
+                    m_star_count_x = METER_STAR_X;
                     flags |= METER_COUNTER_FLAG_STAR;
                 } else {
-                    mStarCountX -= METER_SLIDE_STEP;
+                    m_star_count_x -= METER_SLIDE_STEP;
                 }
             } else {
                 flags |= METER_COUNTER_FLAG_STAR;
             }
             if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR))
-                gMeterCounterSlideState = COUNTER_SLIDE_SHOWN;
+                g_meter_counter_slide_state = COUNTER_SLIDE_SHOWN;
             break;
         case COUNTER_SLIDE_OUT:
-            if (mHealthMeterHoldTimer == 0) {
-                if (mLifeCountX < METER_LIFE_OUT_X) {
+            if (m_health_meter_hold_timer == 0) {
+                if (m_life_count_x < METER_LIFE_OUT_X) {
                     flags = METER_COUNTER_FLAG_LIFE;
                 } else {
-                    mLifeCountX -= METER_SLIDE_STEP;
+                    m_life_count_x -= METER_SLIDE_STEP;
                 }
-                if (gPrevReturnState == LEVEL_RETURN_EXIT) {
-                    if (mStarCountX <= n + METER_STAR_OFFSCREEN_X) {
-                        mStarCountX += METER_SLIDE_STEP;
+                if (g_prev_return_state == LEVEL_RETURN_EXIT) {
+                    if (m_star_count_x <= n + METER_STAR_OFFSCREEN_X) {
+                        m_star_count_x += METER_SLIDE_STEP;
                     } else {
                         flags |= METER_COUNTER_FLAG_STAR;
                     }
@@ -489,29 +489,29 @@ int dMeter_c::Behavior() {
                     flags |= METER_COUNTER_FLAG_STAR;
                 }
                 if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR))
-                    gMeterCounterSlideState = COUNTER_SLIDE_RETURN;
+                    g_meter_counter_slide_state = COUNTER_SLIDE_RETURN;
             }
             break;
         case COUNTER_SLIDE_RETURN:
-            if (mLifeCountX >= METER_LIFE_X) {
-                mLifeCountX = METER_LIFE_X;
+            if (m_life_count_x >= METER_LIFE_X) {
+                m_life_count_x = METER_LIFE_X;
                 flags = METER_COUNTER_FLAG_LIFE;
             } else {
-                mLifeCountX += METER_SLIDE_STEP;
+                m_life_count_x += METER_SLIDE_STEP;
             }
-            if (gPrevReturnState == LEVEL_RETURN_EXIT || mStarCountSlideIn != 0) {
-                if (mStarCountX <= METER_STAR_X) {
-                    mStarCountX = METER_STAR_X;
+            if (g_prev_return_state == LEVEL_RETURN_EXIT || m_star_count_slide_in != 0) {
+                if (m_star_count_x <= METER_STAR_X) {
+                    m_star_count_x = METER_STAR_X;
                     flags |= METER_COUNTER_FLAG_STAR;
                 } else {
-                    mStarCountX -= METER_SLIDE_STEP;
+                    m_star_count_x -= METER_SLIDE_STEP;
                 }
             } else {
                 flags |= METER_COUNTER_FLAG_STAR;
             }
             if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR)) {
-                gMeterCounterSlideState = COUNTER_SLIDE_IDLE;
-                mStarCountSlideIn = 0;
+                g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
+                m_star_count_slide_in = 0;
             }
             break;
         }
@@ -521,286 +521,286 @@ int dMeter_c::Behavior() {
 
 int dMeter_c::Render() {
     if (IsVsMode()) {
-        if (gVsMsgBoxOpen == 0) {
-            if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) == 0) {
-                RenderVsTimer();
-                RenderStarCount();
-                RenderCoinCount();
-                RenderCameraButtons();
+        if (g_vs_msg_box_open == 0) {
+            if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) == 0) {
+                render_vs_timer();
+                render_star_count();
+                render_coin_count();
+                render_camera_buttons();
             } else {
-                if (gGameOverScreenActive != 0) {
-                    RenderVsTimer();
+                if (g_game_over_screen_active != 0) {
+                    render_vs_timer();
                 }
             }
         }
-    } else if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) != 0) {
-        unsigned char v = gLevelClearScreenActive;
-        if ((unsigned char)(gGamePaused | v | gVsExitScreenActive) == 0) {
-            RenderHealthMeter();
-            if (Event::GetBit(EVENT_COLLECTING_STAR) == 0) {
-                RenderCoinCount();
-                RenderRedCoins();
-                RenderSilverStars();
-                RenderTimeTimer();
+    } else if ((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) != 0) {
+        unsigned char v = g_level_clear_screen_active;
+        if ((unsigned char)(g_game_paused | v | g_vs_exit_screen_active) == 0) {
+            render_health_meter();
+            if (Event::get_bit(EVENT_COLLECTING_STAR) == 0) {
+                render_coin_count();
+                render_red_coins();
+                render_silver_stars();
+                render_time_timer();
             }
-            if (gShowTouchScreenArrows != 0) {
-                dScStage_c::RenderBouncingArrows();
+            if (g_show_touch_screen_arrows != 0) {
+                dScStage_c::render_bouncing_arrows();
             }
         } else {
             if (v != 0) {
-                RenderLifeCount();
-                RenderStarCount();
+                render_life_count();
+                render_star_count();
             }
         }
-        unsigned char v2 = gLevelClearScreenActive;
-        if ((unsigned char)(gGamePaused | v2 | gVsExitScreenActive) == 0 ||
-            (v2 != 0 && gLevelClearStep < METER_LEVEL_CLEAR_STEP_MENU)) {
-            RenderStarCount();
-            RenderCameraButtons();
-            RenderLifeCount();
+        unsigned char v2 = g_level_clear_screen_active;
+        if ((unsigned char)(g_game_paused | v2 | g_vs_exit_screen_active) == 0 ||
+            (v2 != 0 && g_level_clear_step < METER_LEVEL_CLEAR_STEP_MENU)) {
+            render_star_count();
+            render_camera_buttons();
+            render_life_count();
         }
     }
     return 1;
 }
 
-void dMeter_c::OnPendingDestroy() {}
+void dMeter_c::on_pending_destroy() {}
 
-s32 dMeter_c::CleanupResources() {
+s32 dMeter_c::cleanup_resources() {
     return 1;
 }
 
-void dMeter_c::UpdateHealthMeter() {
-    int chr = gLocalPlayerId;
-    daPly_c *player = gPlayers[chr];
-    unsigned int health = (u8)(gPlayerHealth[chr] >> 8);
-    if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) != 0)
+void dMeter_c::update_health_meter() {
+    int chr = g_local_player_id;
+    daPly_c *player = g_players[chr];
+    unsigned int health = (u8)(g_player_health[chr] >> 8);
+    if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) != 0)
         return;
-    if (mHealthMeterHoldTimer != 0)
-        mHealthMeterHoldTimer -= gFrameStep;
-    if (mHealthTickTimer != 0)
-        mHealthTickTimer -= gFrameStep;
-    if (Event::GetBit(EVENT_COLLECTING_STAR)) {
-        unsigned char s = mHealthMeterState;
+    if (m_health_meter_hold_timer != 0)
+        m_health_meter_hold_timer -= g_frame_step;
+    if (m_health_tick_timer != 0)
+        m_health_tick_timer -= g_frame_step;
+    if (Event::get_bit(EVENT_COLLECTING_STAR)) {
+        unsigned char s = m_health_meter_state;
         if (s != 0) {
             if (s < HEALTH_METER_HIDE_FOR_STAR)
-                mHealthMeterState = HEALTH_METER_HIDE_FOR_STAR;
+                m_health_meter_state = HEALTH_METER_HIDE_FOR_STAR;
         }
     }
-    switch (mHealthMeterState) {
+    switch (m_health_meter_state) {
     case HEALTH_METER_IDLE:
-        if (player->mIsUnderwater != 0) {
-            mHealthMeterY = METER_HEALTH_Y_HIT;
-            mHealthMeterState = HEALTH_METER_SHOW;
+        if (player->m_is_underwater != 0) {
+            m_health_meter_y = METER_HEALTH_Y_HIT;
+            m_health_meter_state = HEALTH_METER_SHOW;
             return;
         }
-        if (gMeterShownHealth <= health)
+        if (g_meter_shown_health <= health)
             return;
-        mHealthMeterY = METER_HEALTH_Y_HIT;
-        gMeterShownHealth--;
-        mHealthTickTimer = METER_HEALTH_TICK_FRAMES;
-        mHealthMeterHoldTimer = METER_HEALTH_HIT_HOLD_FRAMES;
-        mHealthMeterState = HEALTH_METER_SHOW;
+        m_health_meter_y = METER_HEALTH_Y_HIT;
+        g_meter_shown_health--;
+        m_health_tick_timer = METER_HEALTH_TICK_FRAMES;
+        m_health_meter_hold_timer = METER_HEALTH_HIT_HOLD_FRAMES;
+        m_health_meter_state = HEALTH_METER_SHOW;
         return;
     case HEALTH_METER_SHOW:
-        if (mHealthMeterHoldTimer == 0) {
-            if (mHealthMeterY != METER_HEALTH_Y_RESTING) {
-                mHealthMeterY -= METER_SLIDE_STEP;
-                if (mHealthMeterY <= METER_HEALTH_Y_RESTING)
-                    mHealthMeterY = METER_HEALTH_Y_RESTING;
+        if (m_health_meter_hold_timer == 0) {
+            if (m_health_meter_y != METER_HEALTH_Y_RESTING) {
+                m_health_meter_y -= METER_SLIDE_STEP;
+                if (m_health_meter_y <= METER_HEALTH_Y_RESTING)
+                    m_health_meter_y = METER_HEALTH_Y_RESTING;
             }
         }
-        if (mHealthTickTimer != 0)
+        if (m_health_tick_timer != 0)
             return;
         {
-            unsigned char cur = gMeterShownHealth;
+            unsigned char cur = g_meter_shown_health;
             if (cur < health) {
                 if ((int)(health - cur) > 1) {
-                    gMeterShownHealth = cur + 1;
-                    Sound_PlayBank2_2D(NCS_SE_SYS_RECOVER);
-                    mHealthTickTimer = METER_HEALTH_RECOVER_TICK_FRAMES;
+                    g_meter_shown_health = cur + 1;
+                    sound_play_bank2_2_d(NCS_SE_SYS_RECOVER);
+                    m_health_tick_timer = METER_HEALTH_RECOVER_TICK_FRAMES;
                     return;
                 }
-                gMeterShownHealth = health;
-                Sound_PlayBank2_2D(NCS_SE_SYS_RECOVER);
-                if (player->mIsUnderwater != 0)
+                g_meter_shown_health = health;
+                sound_play_bank2_2_d(NCS_SE_SYS_RECOVER);
+                if (player->m_is_underwater != 0)
                     return;
                 if (health != METER_FULL_HEALTH)
                     return;
-                if (gMeterCounterSlideState == COUNTER_SLIDE_HIDDEN) {
-                    gMeterCounterSlideState = COUNTER_SLIDE_IN;
-                    mHealthMeterState = HEALTH_METER_WAIT_COUNTERS;
+                if (g_meter_counter_slide_state == COUNTER_SLIDE_HIDDEN) {
+                    g_meter_counter_slide_state = COUNTER_SLIDE_IN;
+                    m_health_meter_state = HEALTH_METER_WAIT_COUNTERS;
                 } else {
-                    mHealthMeterHoldTimer = METER_HEALTH_HOLD_FRAMES;
-                    mHealthMeterState = HEALTH_METER_HIDE;
+                    m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
+                    m_health_meter_state = HEALTH_METER_HIDE;
                 }
                 return;
             }
             if (cur > health) {
-                gMeterShownHealth = cur - 1;
-                mHealthTickTimer = METER_HEALTH_TICK_FRAMES;
+                g_meter_shown_health = cur - 1;
+                m_health_tick_timer = METER_HEALTH_TICK_FRAMES;
                 return;
             }
             if (cur != METER_FULL_HEALTH)
                 return;
-            if (player->mIsUnderwater != 0)
+            if (player->m_is_underwater != 0)
                 return;
-            if (player->IsInAir())
+            if (player->is_in_air())
                 return;
-            if (gMeterCounterSlideState == COUNTER_SLIDE_HIDDEN) {
-                gMeterCounterSlideState = COUNTER_SLIDE_IN;
-                mHealthMeterState = HEALTH_METER_WAIT_COUNTERS;
+            if (g_meter_counter_slide_state == COUNTER_SLIDE_HIDDEN) {
+                g_meter_counter_slide_state = COUNTER_SLIDE_IN;
+                m_health_meter_state = HEALTH_METER_WAIT_COUNTERS;
             } else {
-                mHealthMeterHoldTimer = METER_HEALTH_HOLD_FRAMES;
-                mHealthMeterState = HEALTH_METER_HIDE;
+                m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
+                m_health_meter_state = HEALTH_METER_HIDE;
             }
         }
         return;
     case HEALTH_METER_WAIT_COUNTERS:
-        if (gMeterCounterSlideState == COUNTER_SLIDE_SHOWN) {
-            mHealthMeterHoldTimer = METER_HEALTH_HOLD_FRAMES;
-            mHealthMeterState = HEALTH_METER_SPEND_LIFE;
+        if (g_meter_counter_slide_state == COUNTER_SLIDE_SHOWN) {
+            m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
+            m_health_meter_state = HEALTH_METER_SPEND_LIFE;
         }
         return;
     case HEALTH_METER_SPEND_LIFE:
-        if (mHealthMeterHoldTimer != 0)
+        if (m_health_meter_hold_timer != 0)
             return;
-        GiveLives(-1);
-        Sound_PlayBank2_2D(NCS_SE_SYS_REST_DECLIMENT);
-        gMeterCounterSlideState = COUNTER_SLIDE_OUT;
-        mHealthMeterHoldTimer = METER_HEALTH_HOLD_FRAMES;
-        mHealthMeterState = HEALTH_METER_HIDE;
+        give_lives(-1);
+        sound_play_bank2_2_d(NCS_SE_SYS_REST_DECLIMENT);
+        g_meter_counter_slide_state = COUNTER_SLIDE_OUT;
+        m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
+        m_health_meter_state = HEALTH_METER_HIDE;
         return;
     case HEALTH_METER_HIDE:
     case HEALTH_METER_HIDE_FOR_STAR:
-        if (mHealthMeterHoldTimer != 0)
+        if (m_health_meter_hold_timer != 0)
             return;
-        mHealthMeterY -= METER_SLIDE_STEP;
-        if (mHealthMeterY >= METER_HEALTH_Y_HIDDEN)
+        m_health_meter_y -= METER_SLIDE_STEP;
+        if (m_health_meter_y >= METER_HEALTH_Y_HIDDEN)
             return;
-        mHealthMeterY = METER_HEALTH_Y_HIDDEN;
-        if (mHealthMeterState == HEALTH_METER_HIDE)
-            mHealthMeterState = HEALTH_METER_IDLE;
+        m_health_meter_y = METER_HEALTH_Y_HIDDEN;
+        if (m_health_meter_state == HEALTH_METER_HIDE)
+            m_health_meter_state = HEALTH_METER_IDLE;
         else
-            mHealthMeterState = HEALTH_METER_STAR_HIDDEN;
+            m_health_meter_state = HEALTH_METER_STAR_HIDDEN;
         return;
     case HEALTH_METER_STAR_HIDDEN:
-        if (Event::GetBit(EVENT_COLLECTING_STAR) == 0)
-            mHealthMeterState = HEALTH_METER_SHOW;
+        if (Event::get_bit(EVENT_COLLECTING_STAR) == 0)
+            m_health_meter_state = HEALTH_METER_SHOW;
         return;
     }
 }
 
-void dMeter_c::RenderHealthMeter() {
-    if (gPlayers[gLocalPlayerId]->IsInsideOfCannon())
+void dMeter_c::render_health_meter() {
+    if (g_players[g_local_player_id]->is_inside_of_cannon())
         return;
 
-    if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-        OAM::Render(0, OAM::HEALTH_METERS_ES[gMeterShownHealth], METER_HEALTH_X, mHealthMeterY, -1, 1, FX32_ONE,
+    if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
+        OAM::Render(0, OAM::HEALTH_METERS_ES[g_meter_shown_health], METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE,
                     FX32_ONE, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG_ES, METER_HEALTH_X, mHealthMeterY, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
-    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-        OAM::Render(0, OAM::HEALTH_METERS_FR_IT[gMeterShownHealth], METER_HEALTH_X, mHealthMeterY, -1, 1,
+        OAM::Render(0, &OAM::HEALTH_METER_BG_ES, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
+    } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+        OAM::Render(0, OAM::HEALTH_METERS_FR_IT[g_meter_shown_health], METER_HEALTH_X, m_health_meter_y, -1, 1,
                     FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG_FR_IT, METER_HEALTH_X, mHealthMeterY, -1, 1, FX32_ONE, FX32_ONE, 0,
+        OAM::Render(0, &OAM::HEALTH_METER_BG_FR_IT, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0,
                     -1);
     } else {
-        OAM::Render(0, OAM::HEALTH_METERS[gMeterShownHealth], METER_HEALTH_X, mHealthMeterY, -1, 1, FX32_ONE,
+        OAM::Render(0, OAM::HEALTH_METERS[g_meter_shown_health], METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE,
                     FX32_ONE, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG, METER_HEALTH_X, mHealthMeterY, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::HEALTH_METER_BG, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
     }
 
-    GX_LoadOBJPltt(&gHealthMeterPalettes[gHealthMeterPaletteOffsets[gMeterShownHealth]], 0x60, 0x20);
+    GX_LoadOBJPltt(&g_health_meter_palettes[g_health_meter_palette_offsets[g_meter_shown_health]], 0x60, 0x20);
 }
 
-void dMeter_c::UpdateVsTimer() {
+void dMeter_c::update_vs_timer() {
     unsigned int v;
 
-    if (gVsCountdownNumber != 0)
+    if (g_vs_countdown_number != 0)
         return;
-    if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) != 0)
-        return;
-
-    if (gVsTimerTickTimer != 0)
-        gVsTimerTickTimer = gVsTimerTickTimer - gFrameStep;
-
-    if (gGameOverScreenActive != 0)
+    if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) != 0)
         return;
 
-    if (gVsTimerTickTimer == 0) {
-        gVsTimerTickTimer = METER_VS_TICK_FRAMES;
-        mVsTimer -= 1;
-        v = mVsTimer;
+    if (g_vs_timer_tick_timer != 0)
+        g_vs_timer_tick_timer = g_vs_timer_tick_timer - g_frame_step;
+
+    if (g_game_over_screen_active != 0)
+        return;
+
+    if (g_vs_timer_tick_timer == 0) {
+        g_vs_timer_tick_timer = METER_VS_TICK_FRAMES;
+        m_vs_timer -= 1;
+        v = m_vs_timer;
         if (v <= METER_VS_LAST_UNITS && v != 0)
-            Sound_PlayBank2_2D(NCS_SE_SYS_TIMER_T);
-        if (mVsTimer == 0) {
-            gGameOverScreenActive = 1;
-            gVsTimerTickTimer = METER_VS_TIME_UP_FRAMES;
-            Sound_PlayBank2_2D(NCS_SE_SYS_FINISH);
-            gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
+            sound_play_bank2_2_d(NCS_SE_SYS_TIMER_T);
+        if (m_vs_timer == 0) {
+            g_game_over_screen_active = 1;
+            g_vs_timer_tick_timer = METER_VS_TIME_UP_FRAMES;
+            sound_play_bank2_2_d(NCS_SE_SYS_FINISH);
+            g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
         }
     }
 
-    if (mVsTimer > METER_VS_LAST_UNITS)
+    if (m_vs_timer > METER_VS_LAST_UNITS)
         return;
-    if (mVsTimerY < METER_VS_TIMER_Y_SLIDE_END) {
-        mVsTimerY += METER_SLIDE_STEP;
+    if (m_vs_timer_y < METER_VS_TIMER_Y_SLIDE_END) {
+        m_vs_timer_y += METER_SLIDE_STEP;
     } else {
-        mVsTimerY = METER_VS_TIMER_Y_FINAL;
+        m_vs_timer_y = METER_VS_TIMER_Y_FINAL;
     }
 }
 
-void dMeter_c::RenderVsTimer() {
-    int t = mVsTimer;
+void dMeter_c::render_vs_timer() {
+    int t = m_vs_timer;
 
-    if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) == 0) {
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
+    if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) == 0) {
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
             OAM::Render(0, &OAM::VS_TIME_ES, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
+        } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
             OAM::Render(0, &OAM::VS_TIME_IT, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
+        } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
             OAM::Render(0, &OAM::VS_TIME_DE, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
+        } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::VS_TIME_FR, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             OAM::Render(0, &OAM::VS_TIME, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 
-    if (gGameOverScreenActive == 0) {
-        int pal = (mVsTimer <= METER_VS_WARNING_UNITS) ? METER_VS_WARNING_PALETTE : -1;
+    if (g_game_over_screen_active == 0) {
+        int pal = (m_vs_timer <= METER_VS_WARNING_UNITS) ? METER_VS_WARNING_PALETTE : -1;
         unsigned short tens = t / 10;
         if (tens != 0) {
-            OAM::Render(false, OAM::VS_YELLOW_NUMBERS[tens], METER_VS_TENS_X, mVsTimerY, pal, -1, 0);
-            OAM::Render(false, OAM::VS_YELLOW_NUMBERS[t % 10], METER_VS_ONES_X, mVsTimerY, pal, -1, 0);
+            OAM::Render(false, OAM::VS_YELLOW_NUMBERS[tens], METER_VS_TENS_X, m_vs_timer_y, pal, -1, 0);
+            OAM::Render(false, OAM::VS_YELLOW_NUMBERS[t % 10], METER_VS_ONES_X, m_vs_timer_y, pal, -1, 0);
         } else {
             int ones = t % 10;
             if (ones > METER_VS_LAST_UNITS) {
-                OAM::Render(0, OAM::VS_YELLOW_NUMBERS[ones], METER_VS_SINGLE_DIGIT_X, mVsTimerY, -1, -1, FX32_ONE, 0);
+                OAM::Render(0, OAM::VS_YELLOW_NUMBERS[ones], METER_VS_SINGLE_DIGIT_X, m_vs_timer_y, -1, -1, FX32_ONE, 0);
             } else {
-                OAM::Render(false, OAM::VS_RED_NUMBERS[METER_VS_LAST_UNITS - ones], METER_VS_ONES_X, mVsTimerY, -1, -1, 0);
+                OAM::Render(false, OAM::VS_RED_NUMBERS[METER_VS_LAST_UNITS - ones], METER_VS_ONES_X, m_vs_timer_y, -1, -1, 0);
             }
         }
     } else {
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-            OAM::Render(0, &OAM::VS_TIME_UP_ES, METER_VS_TIME_UP_X, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-            OAM::Render(0, &OAM::VS_TIME_UP_IT, METER_VS_TIME_UP_X, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-            OAM::Render(0, &OAM::VS_TIME_UP_DE, METER_VS_TIME_UP_X, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::VS_TIME_UP_FR, METER_VS_TIME_UP_X, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
+            OAM::Render(0, &OAM::VS_TIME_UP_ES, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
+            OAM::Render(0, &OAM::VS_TIME_UP_IT, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
+            OAM::Render(0, &OAM::VS_TIME_UP_DE, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+            OAM::Render(0, &OAM::VS_TIME_UP_FR, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
-            OAM::Render(0, &OAM::VS_TIME_UP, METER_VS_TIME_UP_X, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_UP, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 }
 
-void dMeter_c::RenderCoinCount() {
+void dMeter_c::render_coin_count() {
     if (IsVsMode()) {
         int sb = METER_STAR_X;
-        CalculateDigits(gNumCoins[gLocalPlayerId]);
+        calculate_digits(g_num_coins[g_local_player_id]);
         for (int i = METER_NUM_DIGITS - 1; i >= 0; i--) {
-            signed char d = mDigits[i];
+            signed char d = m_digits[i];
             if (d >= 0) {
                 OAM::Render(true, OAM::NUMBERS[d], sb, METER_DIGIT_Y, -1, 1, 0);
                 sb -= METER_DIGIT_WIDTH;
@@ -809,13 +809,13 @@ void dMeter_c::RenderCoinCount() {
         OAM::Render(true, &OAM::TIMES, sb, METER_ICON_Y, -1, 1, 0);
         OAM::Render(true, &OAM::COIN, sb - METER_ICON_WIDTH, METER_DIGIT_Y, -1, 1, 0);
     } else {
-        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
+        if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE)
             return;
         int i;
         int sb = METER_STAR_X;
-        CalculateDigits(gNumCoins[gLocalPlayerId]);
+        calculate_digits(g_num_coins[g_local_player_id]);
         for (i = METER_NUM_DIGITS - 1; i >= 0; i--) {
-            signed char d = mDigits[i];
+            signed char d = m_digits[i];
             if (d >= 0) {
                 OAM::Render(false, OAM::NUMBERS[d], sb, METER_DIGIT_Y, -1, 1, 0);
                 sb -= METER_DIGIT_WIDTH;
@@ -826,25 +826,25 @@ void dMeter_c::RenderCoinCount() {
     }
 }
 
-void dMeter_c::RenderRedCoins() {
-    int idx = gLocalPlayerId;
-    int flag = gNumStageStars[idx];
-    int count = (unsigned char)gNumRedCoins[idx];
+void dMeter_c::render_red_coins() {
+    int idx = g_local_player_id;
+    int flag = g_num_stage_stars[idx];
+    int count = (unsigned char)g_num_red_coins[idx];
     int sl = flag ? METER_RED_COIN_Y_LOWERED : METER_ICON_Y;
     for (int i = 0; i < count; i++) {
         OAM::Render(false, &OAM::RED_COIN, METER_ICON_ROW_X + i * METER_RED_COIN_STEP, sl, -1, 1, 0);
     }
 }
 
-void dMeter_c::RenderStarCount() {
-    int x = mStarCountX;
+void dMeter_c::render_star_count() {
+    int x = m_star_count_x;
     int i;
 
     if (IsVsMode()) {
-        CalculateDigits(gNumStageStars[gLocalPlayerId]);
+        calculate_digits(g_num_stage_stars[g_local_player_id]);
         for (i = METER_NUM_DIGITS - 1; i >= 0; i--) {
-            if (mDigits[i] >= 0) {
-                OAM::Render(false, OAM::NUMBERS[mDigits[i]], x, METER_DIGIT_Y, -1, 1, 0);
+            if (m_digits[i] >= 0) {
+                OAM::Render(false, OAM::NUMBERS[m_digits[i]], x, METER_DIGIT_Y, -1, 1, 0);
                 x -= METER_DIGIT_WIDTH;
             }
         }
@@ -853,19 +853,19 @@ void dMeter_c::RenderStarCount() {
         return;
     }
 
-    CalculateDigits(NumStars());
+    calculate_digits(NumStars());
 
     {
-        unsigned char mode = gPrevReturnState;
-        if ((mode != LEVEL_RETURN_DEATH && gMeterCounterSlideState == COUNTER_SLIDE_SHOWN) ||
-            (mode == LEVEL_RETURN_EXIT && gMeterCounterSlideState >= COUNTER_SLIDE_IN &&
-             gMeterCounterSlideState < COUNTER_SLIDE_RETURN)) {
-            if (!StarCountVisible()) {
+        unsigned char mode = g_prev_return_state;
+        if ((mode != LEVEL_RETURN_DEATH && g_meter_counter_slide_state == COUNTER_SLIDE_SHOWN) ||
+            (mode == LEVEL_RETURN_EXIT && g_meter_counter_slide_state >= COUNTER_SLIDE_IN &&
+             g_meter_counter_slide_state < COUNTER_SLIDE_RETURN)) {
+            if (!star_count_visible()) {
                 return;
             }
             for (i = METER_NUM_DIGITS - 1; i >= 0; i--) {
-                if (mDigits[i] >= 0) {
-                    OAM::Render(false, OAM::NUMBERS[mDigits[i]], x, METER_DIGIT_Y, -1, 1, 0);
+                if (m_digits[i] >= 0) {
+                    OAM::Render(false, OAM::NUMBERS[m_digits[i]], x, METER_DIGIT_Y, -1, 1, 0);
                     x -= METER_DIGIT_WIDTH;
                 }
             }
@@ -876,8 +876,8 @@ void dMeter_c::RenderStarCount() {
     }
 
     for (i = METER_NUM_DIGITS - 1; i >= 0; i--) {
-        if (mDigits[i] >= 0) {
-            OAM::Render(true, OAM::NUMBERS[mDigits[i]], x, METER_DIGIT_Y, -1, 1, 0);
+        if (m_digits[i] >= 0) {
+            OAM::Render(true, OAM::NUMBERS[m_digits[i]], x, METER_DIGIT_Y, -1, 1, 0);
             x -= METER_DIGIT_WIDTH;
         }
     }
@@ -885,9 +885,9 @@ void dMeter_c::RenderStarCount() {
     OAM::Render(true, &OAM::POWER_STAR, x - METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
 }
 
-void dMeter_c::RenderSilverStars() {
+void dMeter_c::render_silver_stars() {
     int sl = 0;
-    unsigned short n = (short)gNumStageStars[gLocalPlayerId];
+    unsigned short n = (short)g_num_stage_stars[g_local_player_id];
     int sb;
     if (sl < n) {
         sb = METER_ICON_ROW_X;
@@ -899,95 +899,95 @@ void dMeter_c::RenderSilverStars() {
     }
 }
 
-void dMeter_c::RenderCameraButtons() {
-    int idx = gActivePlayerSlot;
-    u8 mode = gControllerInputs[idx].mode;
-    dCamera_c *cam = gCamera;
-    u8 t = gZoomButtonActiveTimer;
+void dMeter_c::render_camera_buttons() {
+    int idx = g_active_player_slot;
+    u8 mode = g_controller_inputs[idx].mode;
+    dCamera_c *cam = g_camera;
+    u8 t = g_zoom_button_active_timer;
 
     if (t != 0)
-        gZoomButtonActiveTimer = t - gFrameStep;
+        g_zoom_button_active_timer = t - g_frame_step;
 
-    if (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING)
+    if (g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAGE_ENDING)
         return;
 
-    if (cam->mFlags & CAMERA_FLAG_USER_TURN) {
+    if (cam->m_flags & CAMERA_FLAG_USER_TURN) {
         if (mode == 0) {
-            if (gControllerInputs[idx].held & PAD_BUTTON_L) {
-                OAM::RenderSub(&OAM::CAM_BUTTON_L_PRESSED, METER_CAM_L_LEFT_X, METER_CAM_ROW_Y, -1, 1);
-                OAM::RenderSub(&OAM::CAM_BUTTON_L_PRESSED, METER_CAM_L_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
+            if (g_controller_inputs[idx].held & PAD_BUTTON_L) {
+                OAM::render_sub(&OAM::CAM_BUTTON_L_PRESSED, METER_CAM_L_LEFT_X, METER_CAM_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::CAM_BUTTON_L_PRESSED, METER_CAM_L_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
             } else {
-                OAM::RenderSub(&OAM::CAM_BUTTON_L, METER_CAM_L_LEFT_X, METER_CAM_ROW_Y, -1, 1);
-                OAM::RenderSub(&OAM::CAM_BUTTON_L, METER_CAM_L_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::CAM_BUTTON_L, METER_CAM_L_LEFT_X, METER_CAM_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::CAM_BUTTON_L, METER_CAM_L_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
             }
-            if (gControllerInputs[gActivePlayerSlot].held & PAD_BUTTON_R) {
-                OAM::RenderSub(&OAM::CAM_BUTTON_R_PRESSED, METER_CAM_R_LEFT_X, METER_CAM_ROW_Y, -1, 1);
-                OAM::RenderSub(&OAM::CAM_BUTTON_R_PRESSED, METER_CAM_R_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
+            if (g_controller_inputs[g_active_player_slot].held & PAD_BUTTON_R) {
+                OAM::render_sub(&OAM::CAM_BUTTON_R_PRESSED, METER_CAM_R_LEFT_X, METER_CAM_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::CAM_BUTTON_R_PRESSED, METER_CAM_R_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
             } else {
-                OAM::RenderSub(&OAM::CAM_BUTTON_R, METER_CAM_R_LEFT_X, METER_CAM_ROW_Y, -1, 1);
-                OAM::RenderSub(&OAM::CAM_BUTTON_R, METER_CAM_R_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::CAM_BUTTON_R, METER_CAM_R_LEFT_X, METER_CAM_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::CAM_BUTTON_R, METER_CAM_R_RIGHT_X, METER_CAM_ROW_Y, -1, 1);
             }
         } else if (mode == CONTROLLER_MODE_DUAL_HAND) {
-            if (gControllerInputs[idx].held & PAD_BUTTON_L) {
-                OAM::RenderSub(&OAM::S_CAM_BUTTON_L_PRESSED, METER_CAM_L_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
+            if (g_controller_inputs[idx].held & PAD_BUTTON_L) {
+                OAM::render_sub(&OAM::S_CAM_BUTTON_L_PRESSED, METER_CAM_L_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
             } else {
-                OAM::RenderSub(&OAM::S_CAM_BUTTON_L, METER_CAM_L_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::S_CAM_BUTTON_L, METER_CAM_L_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
             }
-            if (gControllerInputs[gActivePlayerSlot].held & PAD_BUTTON_R) {
-                OAM::RenderSub(&OAM::S_CAM_BUTTON_R_PRESSED, METER_CAM_R_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
+            if (g_controller_inputs[g_active_player_slot].held & PAD_BUTTON_R) {
+                OAM::render_sub(&OAM::S_CAM_BUTTON_R_PRESSED, METER_CAM_R_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
             } else {
-                OAM::RenderSub(&OAM::S_CAM_BUTTON_R, METER_CAM_R_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
+                OAM::render_sub(&OAM::S_CAM_BUTTON_R, METER_CAM_R_RIGHT_X, METER_CAM_S_ROW_Y, -1, 1);
             }
         }
     }
 
     if (mode == 0)
         return;
-    if (gMsgBoxOpen != 0)
+    if (g_msg_box_open != 0)
         return;
 
     int y = (mode == CONTROLLER_MODE_TOUCH) ? METER_CAM_ROW_Y : METER_CAM_ZOOM_ROW_Y_DUAL;
     if (mode == 1) {
-        if (gZoomButtonActiveTimer != 0) {
-            OAM::RenderSub(&OAM::CAM_ZOOM_BUTTON_PRESSED, METER_CAM_R_RIGHT_X, y, -1, 1);
+        if (g_zoom_button_active_timer != 0) {
+            OAM::render_sub(&OAM::CAM_ZOOM_BUTTON_PRESSED, METER_CAM_R_RIGHT_X, y, -1, 1);
             return;
         }
-        OAM::RenderSub(&OAM::CAM_ZOOM_BUTTON, METER_CAM_R_RIGHT_X, y, -1, 1);
+        OAM::render_sub(&OAM::CAM_ZOOM_BUTTON, METER_CAM_R_RIGHT_X, y, -1, 1);
         return;
     }
-    if (gZoomButtonActiveTimer != 0) {
-        OAM::RenderSub(&OAM::S_CAM_ZOOM_BUTTON_PRESSED, METER_CAM_R_RIGHT_X, y, -1, 1);
+    if (g_zoom_button_active_timer != 0) {
+        OAM::render_sub(&OAM::S_CAM_ZOOM_BUTTON_PRESSED, METER_CAM_R_RIGHT_X, y, -1, 1);
         return;
     }
-    OAM::RenderSub(&OAM::S_CAM_ZOOM_BUTTON, METER_CAM_R_RIGHT_X, y, -1, 1);
+    OAM::render_sub(&OAM::S_CAM_ZOOM_BUTTON, METER_CAM_R_RIGHT_X, y, -1, 1);
 }
 
-void dMeter_c::RenderLifeCount() {
-    unsigned char idx = gLocalPlayerId;
-    daPly_c *player = gPlayers[idx];
-    unsigned char state = gMeterCounterSlideState;
+void dMeter_c::render_life_count() {
+    unsigned char idx = g_local_player_id;
+    daPly_c *player = g_players[idx];
+    unsigned char state = g_meter_counter_slide_state;
 
     if (state >= COUNTER_SLIDE_IN && state < COUNTER_SLIDE_RETURN) {
-        OAM::Render(0, OAM::LIFE_ICONS[player->mCharacter], mLifeCountX, METER_ICON_Y, -1, 1, FX32_ONE, FX32_ONE,
+        OAM::Render(0, OAM::LIFE_ICONS[player->m_character], m_life_count_x, METER_ICON_Y, -1, 1, FX32_ONE, FX32_ONE,
                     0, -1);
-        OAM::Render(false, &OAM::TIMES, mLifeCountX + METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
-        CalculateDigits(gNumLives);
-        int x = mLifeCountX + METER_LIFE_DIGITS_X;
+        OAM::Render(false, &OAM::TIMES, m_life_count_x + METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
+        calculate_digits(g_num_lives);
+        int x = m_life_count_x + METER_LIFE_DIGITS_X;
         for (int i = 0; i < METER_NUM_DIGITS; i++) {
-            signed char d = mDigits[i];
+            signed char d = m_digits[i];
             if (d >= 0) {
                 OAM::Render(false, OAM::NUMBERS[d], x, METER_DIGIT_Y, -1, 1, 0);
                 x += METER_DIGIT_WIDTH;
             }
         }
     } else {
-        OAM::RenderSub(OAM::LIFE_ICONS[player->mCharacter], mLifeCountX, METER_ICON_Y, -1, 1);
-        OAM::Render(true, &OAM::TIMES, mLifeCountX + METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
-        CalculateDigits(gNumLives);
+        OAM::render_sub(OAM::LIFE_ICONS[player->m_character], m_life_count_x, METER_ICON_Y, -1, 1);
+        OAM::Render(true, &OAM::TIMES, m_life_count_x + METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
+        calculate_digits(g_num_lives);
         int i;
-        int x = mLifeCountX + METER_LIFE_DIGITS_X;
+        int x = m_life_count_x + METER_LIFE_DIGITS_X;
         for (i = 0; i < METER_NUM_DIGITS; i++) {
-            signed char d = mDigits[i];
+            signed char d = m_digits[i];
             if (d >= 0) {
                 OAM::Render(true, OAM::NUMBERS[d], x, METER_DIGIT_Y, -1, 1, 0);
                 x += METER_DIGIT_WIDTH;
@@ -996,31 +996,31 @@ void dMeter_c::RenderLifeCount() {
     }
 }
 
-void dMeter_c::CalculateDigits(unsigned short value) {
+void dMeter_c::calculate_digits(unsigned short value) {
     int flag = 0;
     int i;
     for (i = 0; i < METER_NUM_DIGITS; i++) {
-        int digit = value / gMeterDecimalDivisors[i];
+        int digit = value / g_meter_decimal_divisors[i];
         if (digit == 0 && flag == 0 && i != METER_NUM_DIGITS - 1) {
-            mDigits[i] = -1;
+            m_digits[i] = -1;
         } else {
-            mDigits[i] = digit;
+            m_digits[i] = digit;
             flag = 1;
         }
-        value = value % gMeterDecimalDivisors[i];
+        value = value % g_meter_decimal_divisors[i];
     }
 }
 
-void dMeter_c::RenderTimeTimer() {
+void dMeter_c::render_time_timer() {
     unsigned long long t;
     unsigned long long min;
     unsigned long long sec;
     unsigned long long centi;
 
-    if (gShowRaceTimer == 0)
+    if (g_show_race_timer == 0)
         return;
 
-    t = gRaceTimer.GetTime() << 6;
+    t = g_race_timer.get_time() << 6;
     sec = t / METER_CLOCK_TICKS_PER_SECOND;
     centi = t / METER_CLOCK_TICKS_PER_MS % 1000 / 10;
     min = sec / 60;
@@ -1033,14 +1033,14 @@ void dMeter_c::RenderTimeTimer() {
     }
 
     if (min / 10 != 0) {
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             OAM::Render(0, &OAM::TIME, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         }
         OAM::Render(false, OAM::NUMBERS[min / 10], 0xb8, 0x16, -1, 1, 0);
     } else {
-        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xac, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             OAM::Render(0, &OAM::TIME, 0xac, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);

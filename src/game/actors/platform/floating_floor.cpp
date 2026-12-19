@@ -8,57 +8,57 @@
 
 #define OBJ_UKIYUKA_BEHAVIOR_REST_TIMER_FRAMES 60
 
-void daObjUkiyuka_c_EmitDeletingDestructor(daObjUkiyuka_c *p) {
+void da_obj_ukiyuka_c_emit_deleting_destructor(daObjUkiyuka_c *p) {
     delete p;
 }
 
-void daObjUkiyuka_c_EmitDestructor(daObjUkiyuka_c *p) {
+void da_obj_ukiyuka_c_emit_destructor(daObjUkiyuka_c *p) {
     p->~daObjUkiyuka_c();
 }
 
-int daObjUkiyuka_c::CleanupResourcesFrom(Resources *resources) {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjUkiyuka_c::cleanup_resources_from(Resources *resources) {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     resources->model->Release();
     resources->collision->Release();
     return 1;
 }
 
 s32 daObjUkiyuka_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 s32 daObjUkiyuka_c::Behavior() {
-    if (DecIfAbove0_Short(&mRestTimer) != 0) {
-        IsClsnInRange(0, 0);
+    if (dec_if_above0_short(&m_rest_timer) != 0) {
+        is_clsn_in_range(0, 0);
         return 1;
     }
-    mBobPhase += DEG(1.40625);
+    m_bob_phase += DEG(1.40625);
     {
-        s16 phase = mBobPhase;
-        mPos.y -= FX_MUL(mBobAmplitude, FX_SinIdx((u16)phase >> 4));
+        s16 phase = m_bob_phase;
+        m_pos.y -= FX_MUL(m_bob_amplitude, FX_SinIdx((u16)phase >> 4));
     }
     {
-        int d = mPos.y - mRestY;
+        int d = m_pos.y - m_rest_y;
         if (d < 0)
             d = -d;
         if (d == 0)
-            mRestTimer = OBJ_UKIYUKA_BEHAVIOR_REST_TIMER_FRAMES;
+            m_rest_timer = OBJ_UKIYUKA_BEHAVIOR_REST_TIMER_FRAMES;
     }
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0) != 0)
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0) != 0)
+        update_clsn_pos_and_rot();
     return 1;
 }
 
-int daObjUkiyuka_c::InitResourcesFrom(Resources *resources, int bobAmplitude) {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*resources->model), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*resources->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
+int daObjUkiyuka_c::init_resources_from(Resources *resources, int bob_amplitude) {
+    m_model.set_file(dExtSimpleModel_c::load_file(*resources->model), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*resources->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
                           *resources->clps);
-    mRestY = mPos.y;
-    mBobAmplitude = bobAmplitude;
+    m_rest_y = m_pos.y;
+    m_bob_amplitude = bob_amplitude;
     return 1;
 }

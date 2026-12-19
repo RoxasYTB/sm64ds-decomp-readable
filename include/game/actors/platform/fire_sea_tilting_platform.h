@@ -6,11 +6,11 @@
 
 struct daObjKm2_Gura_c : daObjGuragura_c {
     virtual ~daObjKm2_Gura_c() {}
-    s32 CleanupResources();
-    s32 InitResources();
+    s32 cleanup_resources();
+    s32 init_resources();
 };
 
-typedef char daObjKm2_Gura_c_size_must_be_0x350[
+typedef char DaObjKm2GuraCSizeMustBe0x350[
     sizeof(daObjKm2_Gura_c) == 0x350 ? 1 : -1];
 
 #endif

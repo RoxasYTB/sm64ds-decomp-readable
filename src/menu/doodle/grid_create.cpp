@@ -2,23 +2,23 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMass) {
+Ov007Grid *grid_create(int spring_mode, int columns, int rows, int point_mass) {
     int i;
     int j;
     Ov007Grid *grid;
-    grid = (Ov007Grid *)MenuMem_Alloc(0, sizeof(Ov007Grid));
-    Grid_Clear(grid);
-    grid->rowLists = (Ov007PointList **)MenuMem_Alloc(0, rows * 4);
-    grid->columnLists = (Ov007PointList **)MenuMem_Alloc(0, columns * 4);
+    grid = (Ov007Grid *)menu_mem_alloc(0, sizeof(Ov007Grid));
+    grid_clear(grid);
+    grid->row_lists = (Ov007PointList **)menu_mem_alloc(0, rows * 4);
+    grid->column_lists = (Ov007PointList **)menu_mem_alloc(0, columns * 4);
     grid->columns = columns;
     grid->rows = rows;
     for (j = 0; j < rows; j++) {
-        grid->rowLists[j] = PointList_Create(springMode, columns, pointMass, POINTLIST_OWNS_POINTS);
+        grid->row_lists[j] = point_list_create(spring_mode, columns, point_mass, POINTLIST_OWNS_POINTS);
     }
     for (i = 0; i < columns; i++) {
-        grid->columnLists[i] = PointList_Create(springMode, rows, pointMass, 0);
+        grid->column_lists[i] = point_list_create(spring_mode, rows, point_mass, 0);
         for (j = 0; j < rows; j++) {
-            grid->columnLists[i]->items[j] = grid->rowLists[j]->items[i];
+            grid->column_lists[i]->items[j] = grid->row_lists[j]->items[i];
         }
     }
     return grid;

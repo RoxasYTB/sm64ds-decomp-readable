@@ -8,25 +8,25 @@ struct Ov007Model;
 typedef struct Ov007Figure Ov007Figure;
 struct Ov007Figure {
     u8 index;
-    u8 figureIndex;
+    u8 figure_index;
 
-    u8 particleIndex;
+    u8 particle_index;
     char pad_03;
     struct Ov007Model *model;
 
     int yaw;
-    Vector3 prevPos;
+    Vector3 prev_pos;
 
     void (*update)(Ov007Figure *);
 #ifdef __cplusplus
-    void AimParticles();
-    void DestroyFigure();
-    void PoseFigure(struct Ov007Model *owner, void *viewMatrix);
-    void StartAnim(int anim, int a2);
-    int HoldAnim();
+    void aim_particles();
+    void destroy_figure();
+    void pose_figure(struct Ov007Model *owner, void *view_matrix);
+    void start_anim(int anim, int a2);
+    int hold_anim();
 #endif
 };
 
-typedef char Ov007Figure_size_must_be_0x1c[sizeof(Ov007Figure) == 0x1c ? 1 : -1];
+typedef char Ov007FigureSizeMustBe0x1c[sizeof(Ov007Figure) == 0x1c ? 1 : -1];
 
 #endif

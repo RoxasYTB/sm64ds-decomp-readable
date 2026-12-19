@@ -7,14 +7,14 @@
 extern "C" {
 #endif
 
-int Menu_Draw(void);
+int menu_draw(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-int Menu_Shutdown(void);
-int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys);
-int Menu_UpdateDisplay(void);
+int menu_shutdown(void);
+int menu_update(u16 x, u16 y, u16 touch, u16 validity, int keys);
+int menu_update_display(void);
 
 #endif

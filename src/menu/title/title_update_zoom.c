@@ -25,36 +25,36 @@
 #define TITLE_ZOOM_FADE_PALETTE             2
 #define TITLE_ZOOM_FADE_FRAMES              15
 
-void Title_UpdateZoom(void) {
-    Ov007Model *model = gMenuWork->model;
-    int paletteFadeFrame;
+void title_update_zoom(void) {
+    Ov007Model *model = g_menu_work->model;
+    int palette_fade_frame;
     int ticks;
     int done = 0;
-    int blendFrames;
+    int blend_frames;
     int mode;
 
-    ticks = gMenuWork->states[STATES_STEP]->stateTicks;
+    ticks = g_menu_work->states[STATES_STEP]->state_ticks;
 
     if (ticks == 0)
-        gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_TITLE_LEAVE;
+        g_menu_work->states[STATES_BUTTONS]->requested_state = BUTTONS_TITLE_LEAVE;
 
-    if (ticks == 0 && gMenuWork->figureIndex == 0)
-        MenuSound_Play(MENU_SOUND_FACE_MARIO);
-    else if (ticks == 0 && gMenuWork->figureIndex == 1)
-        MenuSound_Play(MENU_SOUND_FACE_YOSSY);
+    if (ticks == 0 && g_menu_work->figure_index == 0)
+        menu_sound_play(MENU_SOUND_FACE_MARIO);
+    else if (ticks == 0 && g_menu_work->figure_index == 1)
+        menu_sound_play(MENU_SOUND_FACE_YOSSY);
 
-    mode = gMenuWork->transitionMode;
+    mode = g_menu_work->transition_mode;
     switch (mode) {
     case 1: {
-        Ov007AnimPlayer *boneAnim = model->boneAnim;
+        Ov007AnimPlayer *bone_anim = model->bone_anim;
         int progress, curve, bounce;
-        Ov007AnimPlayer *tapAnim;
+        Ov007AnimPlayer *tap_anim;
 
-        blendFrames = TITLE_ZOOM_TAP_BLEND_FRAMES;
-        paletteFadeFrame = boneAnim->frame - (boneAnim->frameCount - TITLE_ZOOM_PALETTE_LEAD_FRAMES);
+        blend_frames = TITLE_ZOOM_TAP_BLEND_FRAMES;
+        palette_fade_frame = bone_anim->frame - (bone_anim->frameCount - TITLE_ZOOM_PALETTE_LEAD_FRAMES);
 
         if (ticks < TITLE_ZOOM_BOUNCE_FRAMES) {
-            progress = ProgressRatio(ticks, TITLE_ZOOM_BOUNCE_FRAMES);
+            progress = progress_ratio(ticks, TITLE_ZOOM_BOUNCE_FRAMES);
             curve = progress << 2;
 
             if (curve <= FX32_CONST(1.0))
@@ -64,63 +64,63 @@ void Title_UpdateZoom(void) {
             else
                 bounce = (int)((((s64)1 - (curve - FX32_CONST(3.0))) * FX32_CONST(0.5)) >> 12) + FX32_CONST(0.5);
 
-            gMenuWork->modelGrowth = FX32_CONST(1.0) - (bounce >> 2);
+            g_menu_work->model_growth = FX32_CONST(1.0) - (bounce >> 2);
         } else {
-            gMenuWork->modelGrowth = FX32_CONST(1.0);
+            g_menu_work->model_growth = FX32_CONST(1.0);
         }
 
-        tapAnim = model->boneAnim;
-        if (tapAnim->anim != -1) {
-            if (tapAnim->frame == tapAnim->frameCount - TITLE_ZOOM_TAP_END_MARGIN) {
-                if (tapAnim->state == 0)
-                    tapAnim->state = 1;
+        tap_anim = model->bone_anim;
+        if (tap_anim->anim != -1) {
+            if (tap_anim->frame == tap_anim->frameCount - TITLE_ZOOM_TAP_END_MARGIN) {
+                if (tap_anim->state == 0)
+                    tap_anim->state = 1;
                 done = 1;
             }
         }
         break;
     }
     case 0: {
-        Ov007Camera *camera = gMenuWork->cameras[0];
-        int progress, ease, glideSquared, curve, glide;
+        Ov007Camera *camera = g_menu_work->cameras[0];
+        int progress, ease, glide_squared, curve, glide;
 
         if (ticks == 0) {
-            Ov007VecTween *targetTween;
-            Ov007Tween *distanceTween;
-            Title_HoldAnims();
-            targetTween = camera->targetTween;
-            targetTween->to = camera->target;
-            targetTween = camera->targetTween;
-            targetTween->from = targetTween->to;
-            camera->distanceTween->to = camera->distance;
-            distanceTween = camera->distanceTween;
-            distanceTween->from = distanceTween->to;
-            Title_GetZoomTarget(&camera->targetTween->to, &camera->distanceTween->to);
+            Ov007VecTween *target_tween;
+            Ov007Tween *distance_tween;
+            title_hold_anims();
+            target_tween = camera->target_tween;
+            target_tween->to = camera->target;
+            target_tween = camera->target_tween;
+            target_tween->from = target_tween->to;
+            camera->distance_tween->to = camera->distance;
+            distance_tween = camera->distance_tween;
+            distance_tween->from = distance_tween->to;
+            title_get_zoom_target(&camera->target_tween->to, &camera->distance_tween->to);
         }
 
-        progress = ProgressRatio(ticks, TITLE_ZOOM_GLIDE_EASE_FRAMES);
+        progress = progress_ratio(ticks, TITLE_ZOOM_GLIDE_EASE_FRAMES);
         ease = (int)(((s64)progress * (FX32_CONST(2.0) - progress)) >> 12);
         glide = (int)(((s64)ease * (FX32_CONST(2.0) - ease)) >> 12);
-        glideSquared = (int)(((s64)glide * glide) >> 12);
-        if (glideSquared >= FX32_CONST(0.5))
-            curve = FX32_CONST(1.0) - ((glideSquared - FX32_CONST(0.5)) << 1);
+        glide_squared = (int)(((s64)glide * glide) >> 12);
+        if (glide_squared >= FX32_CONST(0.5))
+            curve = FX32_CONST(1.0) - ((glide_squared - FX32_CONST(0.5)) << 1);
         else
-            curve = glideSquared << 1;
+            curve = glide_squared << 1;
 
-        paletteFadeFrame = ticks - TITLE_ZOOM_PALETTE_FADE_START_TICK;
-        blendFrames = TITLE_ZOOM_GLIDE_FRAMES;
+        palette_fade_frame = ticks - TITLE_ZOOM_PALETTE_FADE_START_TICK;
+        blend_frames = TITLE_ZOOM_GLIDE_FRAMES;
         {
             int eased = (unsigned int)glide;
-            camera->target.x = (int)(((s64)(FX32_CONST(1.0) - glide) * camera->targetTween->from.x +
-                                 (s64)eased * camera->targetTween->to.x) >>
+            camera->target.x = (int)(((s64)(FX32_CONST(1.0) - glide) * camera->target_tween->from.x +
+                                 (s64)eased * camera->target_tween->to.x) >>
                                 FX32_SHIFT);
             {
-                Ov007VecTween *tween = camera->targetTween;
+                Ov007VecTween *tween = camera->target_tween;
                 curve = glide - (int)(((s64)curve * (FX32_CONST(2.0) - curve)) >> 12);
                 camera->target.y = (int)(((s64)(FX32_CONST(1.0) - curve) * tween->from.y + (s64)curve * tween->to.y) >> 12);
             }
             progress = (int)(((s64)glide * (FX32_CONST(2.0) - glide)) >> 12);
-            camera->distance = (int)(((s64)(FX32_CONST(1.0) - progress) * camera->distanceTween->from +
-                                 (s64)progress * camera->distanceTween->to) >>
+            camera->distance = (int)(((s64)(FX32_CONST(1.0) - progress) * camera->distance_tween->from +
+                                 (s64)progress * camera->distance_tween->to) >>
                                 FX32_SHIFT);
         }
         if (ticks >= TITLE_ZOOM_GLIDE_FRAMES)
@@ -130,22 +130,22 @@ void Title_UpdateZoom(void) {
     }
 
     if (done != 0) {
-        gMenuWork->pendingBgMode = 2;
-        gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_ENTRY;
+        g_menu_work->pending_bg_mode = 2;
+        g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_ENTRY;
     }
 
-    if (ticks >= TITLE_ZOOM_PALETTE_FADE_START_TICK && paletteFadeFrame >= 0) {
-        int paletteTicks;
-        int fadeProgress;
-        Menu_FadeToonPalette(TITLE_ZOOM_FADE_PALETTE, TITLE_ZOOM_FADE_FRAMES);
-        paletteTicks = gMenuWork->paletteState->stateTicks;
-        fadeProgress = ProgressRatio(paletteTicks, TITLE_ZOOM_FADE_FRAMES);
-        gMenuWork->lights[1]->color = Color_Blend(fadeProgress, gMenuWork->lights[1]->color, 0);
+    if (ticks >= TITLE_ZOOM_PALETTE_FADE_START_TICK && palette_fade_frame >= 0) {
+        int palette_ticks;
+        int fade_progress;
+        menu_fade_toon_palette(TITLE_ZOOM_FADE_PALETTE, TITLE_ZOOM_FADE_FRAMES);
+        palette_ticks = g_menu_work->palette_state->state_ticks;
+        fade_progress = progress_ratio(palette_ticks, TITLE_ZOOM_FADE_FRAMES);
+        g_menu_work->lights[1]->color = color_blend(fade_progress, g_menu_work->lights[1]->color, 0);
     }
 
     {
-        int blendProgress;
-        blendProgress = ProgressRatio(ticks, blendFrames);
-        FigureScene_SetScreenBlend(FX32_CONST(1.0) - blendProgress);
+        int blend_progress;
+        blend_progress = progress_ratio(ticks, blend_frames);
+        figure_scene_set_screen_blend(FX32_CONST(1.0) - blend_progress);
     }
 }

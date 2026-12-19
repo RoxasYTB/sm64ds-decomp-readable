@@ -1,4 +1,4 @@
-enum daPicGate_c_AssetId {
+enum DaPicGateCAssetId {
     ASSET_FOR_BH_BMD = 0x04ab,
     ASSET_FOR_BK_BMD = 0x04ac,
     ASSET_FOR_CT_BMD = 0x04ad,
@@ -33,114 +33,114 @@ enum daPicGate_c_AssetId {
 #include "engine/math/calc.h"
 
 enum {
-    kCell = 0x64000,
-    kSlide = 0x802000,
-    kSlideStep = 0x13e72,
-    kOpened = 0x40000,
-    kFlatNormal = GX_VECFX10(0, 0, 0xfff),
-    kTexSpan = 0x80000,
-    kRangePad = 0xc8000,
-    kFar = 0x1964000,
-    kPicSlide = 7,
-    kPicUnclipped = 4,
-    kGateLevel = 0x12,
-    kGateStar = 1,
-    kClipEnable = 3
+    CELL = 0x64000,
+    SLIDE = 0x802000,
+    SLIDE_STEP = 0x13e72,
+    OPENED = 0x40000,
+    FLAT_NORMAL = GX_VECFX10(0, 0, 0xfff),
+    TEX_SPAN = 0x80000,
+    RANGE_PAD = 0xc8000,
+    FAR = 0x1964000,
+    PIC_SLIDE = 7,
+    PIC_UNCLIPPED = 4,
+    GATE_LEVEL = 0x12,
+    GATE_STAR = 1,
+    CLIP_ENABLE = 3
 };
 
 extern "C" {
-extern Matrix4x3 gViewMtx;
-extern const u8 sGridRows[8] = {13, 14, 16, 20, 20, 25, 30, 0};
+extern Matrix4x3 g_view_mtx;
+extern const u8 s_grid_rows[8] = {13, 14, 16, 20, 20, 25, 30, 0};
 extern void G3_LoadMtx43(void *mtx);
-extern const daPicGate_c::WaveParams sDefaultWave = {0x3a000, 0x1111, 0x16c000, 0x384000, 0x64};
+extern const daPicGate_c::WaveParams s_default_wave = {0x3a000, 0x1111, 0x16c000, 0x384000, 0x64};
 }
-extern int IsStarCollectedInLevel(signed char levelID, int starID);
+extern int is_star_collected_in_level(signed char level_id, int star_id);
 
-#define LoadMtx43 G3_LoadMtx43
+#define load_mtx43 G3_LoadMtx43
 
-extern daPicGate_c::State sStates[];
+extern daPicGate_c::State s_states[];
 
-void daPicGate_c::UpdateContinuousRipple() {
-    if ((u8)((this->param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicSlide && !(gSaveBlock.file.flags2 & kOpened) &&
-        IsStarCollectedInLevel(kGateLevel, kGateStar)) {
-        if (ApproachLinear(this->mPos.x, this->mClosedPosX + kSlide, kSlideStep))
-            gSaveBlock.file.flags2 |= kOpened;
-        this->BuildGateMatrix();
+void daPicGate_c::update_continuous_ripple() {
+    if ((u8)((this->param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_SLIDE && !(g_save_block.file.flags2 & OPENED) &&
+        is_star_collected_in_level(GATE_LEVEL, GATE_STAR)) {
+        if (approach_linear(this->m_pos.x, this->m_closed_pos_x + SLIDE, SLIDE_STEP))
+            g_save_block.file.flags2 |= OPENED;
+        this->build_gate_matrix();
     }
-    this->HitTest();
+    this->hit_test();
     int i;
-    for (i = 0; i < this->mNumCells; i++) {
-        daPicGate_c::Vertex *v = &this->mCells[i];
-        v->pos.z = this->RippleHeight(v->dist);
+    for (i = 0; i < this->m_num_cells; i++) {
+        daPicGate_c::Vertex *v = &this->m_cells[i];
+        v->pos.z = this->ripple_height(v->dist);
     }
-    this->BuildNormals();
-    this->FlattenFrame();
-    this->mWavePhase = this->mWavePhase + this->mWaveParams->phaseStep;
+    this->build_normals();
+    this->flatten_frame();
+    this->m_wave_phase = this->m_wave_phase + this->m_wave_params->phase_step;
 }
 
-void daPicGate_c::InitContinuousRipple() {
+void daPicGate_c::init_continuous_ripple() {
     int x = 0;
     int y = 0;
     int row;
     int col;
-    for (row = 0; row < this->mRows; row++) {
-        for (col = 0; col < this->mCols; col++) {
-            daPicGate_c::Vertex *v = &this->mCells[row * this->mRows + col];
+    for (row = 0; row < this->m_rows; row++) {
+        for (col = 0; col < this->m_cols; col++) {
+            daPicGate_c::Vertex *v = &this->m_cells[row * this->m_rows + col];
             v->pos.x = x;
             v->pos.y = y;
             v->pos.z = 0;
-            v->normal = kFlatNormal;
-            if (col == this->mCols - 2)
-                x = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
+            v->normal = FLAT_NORMAL;
+            if (col == this->m_cols - 2)
+                x = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
             else
-                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell / (this->mCols - 1);
+                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL / (this->m_cols - 1);
         }
         x = 0;
-        if (row == this->mRows - 2)
-            y = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
+        if (row == this->m_rows - 2)
+            y = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * CELL;
         else
-            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell / (this->mRows - 1);
+            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * CELL / (this->m_rows - 1);
     }
-    this->PlaceCorners();
+    this->place_corners();
     {
-        int width = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
-        int height = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
-        this->BeginWave(width / 2, height / 2, 0);
+        int width = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
+        int height = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * CELL;
+        this->begin_wave(width / 2, height / 2, 0);
     }
 }
 
-void daPicGate_c::DrawRippleImage() {
-    Matrix4x3 modelView;
+void daPicGate_c::draw_ripple_image() {
+    Matrix4x3 model_view;
     int i, j;
 
-    if (this->mWaveTimer == 0) {
-        this->DrawFlat();
+    if (this->m_wave_timer == 0) {
+        this->draw_flat();
         return;
     }
 
     G3_PushMtx();
-    MTX_Concat43(&this->mMtx, &gViewMtx, &modelView);
+    MTX_Concat43(&this->m_mtx, &g_view_mtx, &model_view);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
-    LoadMtx43(&modelView);
+    load_mtx43(&model_view);
     G3_MtxMode(GX_MTXMODE_POSITION);
-    LoadMtx43(&modelView);
+    load_mtx43(&model_view);
 
     G3_LightVector(GX_LIGHTID_3, 0, 0, -FX16_CONST(1.0));
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
-    this->LoadMaterial();
+    this->load_material();
 
     G3_Scale(FX32_CONST(32), FX32_CONST(32), FX32_CONST(32));
 
-    for (i = 0; i < this->mCols - 1; i++) {
+    for (i = 0; i < this->m_cols - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
-        for (j = 0; j < this->mRows; j++) {
-            daPicGate_c::Vertex *v1 = &this->mCells[i + j * this->mRows];
-            daPicGate_c::Vertex *v2 = &this->mCells[(i + 1) + j * this->mRows];
+        for (j = 0; j < this->m_rows; j++) {
+            daPicGate_c::Vertex *v1 = &this->m_cells[i + j * this->m_rows];
+            daPicGate_c::Vertex *v2 = &this->m_cells[(i + 1) + j * this->m_rows];
 
-            REG_TEXCOORD = v1->texCoord;
+            REG_TEXCOORD = v1->tex_coord;
             REG_NORMAL = v1->normal;
             G3_Vtx(v1->pos.x >> 8, v1->pos.y >> 8, v1->pos.z >> 8);
-            REG_TEXCOORD = v2->texCoord;
+            REG_TEXCOORD = v2->tex_coord;
             REG_NORMAL = v2->normal;
             G3_Vtx(v2->pos.x >> 8, v2->pos.y >> 8, v2->pos.z >> 8);
         }
@@ -149,80 +149,80 @@ void daPicGate_c::DrawRippleImage() {
     G3_PopMtx(1);
 }
 
-void daPicGate_c::UpdateProximityRipple() {
+void daPicGate_c::update_proximity_ripple() {
     int i;
     daPicGate_c::Vertex *v;
 
-    this->HitTest();
-    if (DecIfAbove0_Short(&this->mWaveTimer) == 0) return;
+    this->hit_test();
+    if (dec_if_above0_short(&this->m_wave_timer) == 0) return;
 
-    for (i = 0; i < this->mNumCells; i++) {
-        v = &this->mCells[i];
-        v->pos.z = this->RippleHeight(v->dist);
+    for (i = 0; i < this->m_num_cells; i++) {
+        v = &this->m_cells[i];
+        v->pos.z = this->ripple_height(v->dist);
     }
 
-    this->BuildNormals();
-    this->FlattenFrame();
+    this->build_normals();
+    this->flatten_frame();
 
-    this->mWavePhase = this->mWavePhase + this->mWaveParams->phaseStep;
+    this->m_wave_phase = this->m_wave_phase + this->m_wave_params->phase_step;
 }
 
-void daPicGate_c::InitProximityRipple() {
+void daPicGate_c::init_proximity_ripple() {
     int x = 0;
     int y = 0;
     int row;
     int col;
-    for (row = 0; row < this->mRows; row++) {
-        for (col = 0; col < this->mCols; col++) {
-            daPicGate_c::Vertex *v = &this->mCells[row * this->mRows + col];
+    for (row = 0; row < this->m_rows; row++) {
+        for (col = 0; col < this->m_cols; col++) {
+            daPicGate_c::Vertex *v = &this->m_cells[row * this->m_rows + col];
             v->pos.x = x;
             v->pos.y = y;
             v->pos.z = 0;
-            v->normal = kFlatNormal;
-            int du = kTexSpan / (this->mCols - 1);
-            int dv = kTexSpan / (this->mRows - 1);
+            v->normal = FLAT_NORMAL;
+            int du = TEX_SPAN / (this->m_cols - 1);
+            int dv = TEX_SPAN / (this->m_rows - 1);
             int s = du * col;
-            int t = kTexSpan - dv * row;
-            v->texCoord = GX_ST(s, t);
-            if (col == this->mCols - 2)
-                x = (u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell;
+            int t = TEX_SPAN - dv * row;
+            v->tex_coord = GX_ST(s, t);
+            if (col == this->m_cols - 2)
+                x = (u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * CELL + CELL;
             else
-                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell) / (this->mCols - 1);
+                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * CELL + CELL) / (this->m_cols - 1);
         }
         x = 0;
-        if (row == this->mRows - 2)
-            y = (u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell;
+        if (row == this->m_rows - 2)
+            y = (u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * CELL + CELL;
         else
-            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell) / (this->mRows - 1);
+            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * CELL + CELL) / (this->m_rows - 1);
     }
-    this->PlaceCorners();
+    this->place_corners();
 }
 
-s32 daPicGate_c::CleanupResources() {
-    ::operator delete[](mCells);
+s32 daPicGate_c::cleanup_resources() {
+    ::operator delete[](m_cells);
     return 1;
 }
 
-void daPicGate_c::OnPendingDestroy() {
+void daPicGate_c::on_pending_destroy() {
 }
 
 s32 daPicGate_c::Render() {
-    (this->*mState->render)();
+    (this->*m_state->render)();
     return 1;
 }
 
 s32 daPicGate_c::Behavior() {
-    (this->*mState->behavior)();
+    (this->*m_state->behavior)();
     return 1;
 }
 
-s32 daPicGate_c::InitResources() {
+s32 daPicGate_c::init_resources() {
     unsigned int state = (unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK);
 
     if (state >= PIC_GATE_STATE_FIRST_FLAT) {
-        mRows = PIC_GATE_FLAT_GRID_DIM;
-        mCols = mRows;
-        mNumCells = (u16)(mCols * mRows);
+        m_rows = PIC_GATE_FLAT_GRID_DIM;
+        m_cols = m_rows;
+        m_num_cells = (u16)(m_cols * m_rows);
     } else {
         unsigned int size = (unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1;
         switch (size) {
@@ -231,28 +231,28 @@ s32 daPicGate_c::InitResources() {
         case 2:
             break;
         case 3:
-            mRows = sGridRows[0];
-            mCols = mRows;
+            m_rows = s_grid_rows[0];
+            m_cols = m_rows;
             break;
         case 4:
-            mRows = sGridRows[1];
-            mCols = mRows;
+            m_rows = s_grid_rows[1];
+            m_cols = m_rows;
             break;
         case 5:
-            mRows = sGridRows[2];
-            mCols = mRows;
+            m_rows = s_grid_rows[2];
+            m_cols = m_rows;
             break;
         case 6:
-            mRows = sGridRows[3];
-            mCols = mRows;
+            m_rows = s_grid_rows[3];
+            m_cols = m_rows;
             break;
         case 7:
-            mRows = sGridRows[4];
-            mCols = mRows;
+            m_rows = s_grid_rows[4];
+            m_cols = m_rows;
             break;
         case 8:
-            mRows = sGridRows[5];
-            mCols = mRows;
+            m_rows = s_grid_rows[5];
+            m_cols = m_rows;
             break;
         case 9:
         case 10:
@@ -263,97 +263,97 @@ s32 daPicGate_c::InitResources() {
         case 15:
             break;
         case 16:
-            mRows = sGridRows[6];
-            mCols = mRows;
+            m_rows = s_grid_rows[6];
+            m_cols = m_rows;
             break;
         }
-        mNumCells = (u16)(mCols * mRows);
+        m_num_cells = (u16)(m_cols * m_rows);
     }
 
-    mCells = (Vertex *)::operator new[]((unsigned)mNumCells * sizeof(Vertex));
-    mTexRecord = (s32)this->LoadTexture((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK));
-    mWaveParams = &sDefaultWave;
-    mState = &sStates[(unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)];
-    (this->*mState->init)();
+    m_cells = (Vertex *)::operator new[]((unsigned)m_num_cells * sizeof(Vertex));
+    m_tex_record = (s32)this->load_texture((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK));
+    m_wave_params = &s_default_wave;
+    m_state = &s_states[(unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)];
+    (this->*m_state->init)();
 
     {
-        int width = ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
-        int height = ((unsigned char)((param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
-        SetRanges(height / 2, width / 2 + kRangePad, kFar, kFar);
+        int width = ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
+        int height = ((unsigned char)((param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * CELL;
+        set_ranges(height / 2, width / 2 + RANGE_PAD, FAR, FAR);
     }
-    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicUnclipped) {
+    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_UNCLIPPED) {
         if ((unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1)
-            mFlags &= ~kClipEnable;
+            m_flags &= ~CLIP_ENABLE;
     }
-    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicSlide) {
+    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_SLIDE) {
         if ((unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1) {
-            mClosedPosX = mPos.x;
-            if (gSaveBlock.file.flags2 & kOpened)
-                mPos.x += kSlide;
+            m_closed_pos_x = m_pos.x;
+            if (g_save_block.file.flags2 & OPENED)
+                m_pos.x += SLIDE;
         }
     }
-    this->BuildGateMatrix();
+    this->build_gate_matrix();
     return 1;
 }
 
-daPicGate_c *daPicGate_c_classInit() {
+daPicGate_c *da_pic_gate_c_class_init() {
     return new daPicGate_c;
 }
 
-ModelFileB gForBhModelFile(ASSET_FOR_BH_BMD);
-ModelFileB gForBkModelFile(ASSET_FOR_BK_BMD);
-ModelFileB gForKiModelFile(ASSET_FOR_KI_BMD);
-ModelFileB gForSmModelFile(ASSET_FOR_SM_BMD);
-ModelFileB gForCvEx5ModelFile(ASSET_FOR_CV_EX5_BMD);
-ModelFileB gForFlModelFile(ASSET_FOR_FL_BMD);
-ModelFileB gForDlModelFile(ASSET_FOR_DL_BMD);
-ModelFileB gForWlModelFile(ASSET_FOR_WL_BMD);
-ModelFileB gForSlModelFile(ASSET_FOR_SL_BMD);
-ModelFileB gForWcModelFile(ASSET_FOR_WC_BMD);
-ModelFileB gForHmModelFile(ASSET_FOR_HM_BMD);
-ModelFileB gForHsModelFile(ASSET_FOR_HS_BMD);
-ModelFileB gForTdTtModelFile(ASSET_FOR_TD_TT_BMD);
-ModelFileB gForCtModelFile(ASSET_FOR_CT_BMD);
-ModelFileB gForExMarioModelFile(ASSET_FOR_EX_MARIO_BMD);
-ModelFileB gForExLuigiModelFile(ASSET_FOR_EX_LUIGI_BMD);
-ModelFileB gForExWarioModelFile(ASSET_FOR_EX_WARIO_BMD);
-ModelFileB gForVsCrossModelFile(ASSET_FOR_VS_CROSS_BMD);
-ModelFileB gForVsIslandModelFile(ASSET_FOR_VS_ISLAND_BMD);
+ModelFileB g_for_bh_model_file(ASSET_FOR_BH_BMD);
+ModelFileB g_for_bk_model_file(ASSET_FOR_BK_BMD);
+ModelFileB g_for_ki_model_file(ASSET_FOR_KI_BMD);
+ModelFileB g_for_sm_model_file(ASSET_FOR_SM_BMD);
+ModelFileB g_for_cv_ex5_model_file(ASSET_FOR_CV_EX5_BMD);
+ModelFileB g_for_fl_model_file(ASSET_FOR_FL_BMD);
+ModelFileB g_for_dl_model_file(ASSET_FOR_DL_BMD);
+ModelFileB g_for_wl_model_file(ASSET_FOR_WL_BMD);
+ModelFileB g_for_sl_model_file(ASSET_FOR_SL_BMD);
+ModelFileB g_for_wc_model_file(ASSET_FOR_WC_BMD);
+ModelFileB g_for_hm_model_file(ASSET_FOR_HM_BMD);
+ModelFileB g_for_hs_model_file(ASSET_FOR_HS_BMD);
+ModelFileB g_for_td_tt_model_file(ASSET_FOR_TD_TT_BMD);
+ModelFileB g_for_ct_model_file(ASSET_FOR_CT_BMD);
+ModelFileB g_for_ex_mario_model_file(ASSET_FOR_EX_MARIO_BMD);
+ModelFileB g_for_ex_luigi_model_file(ASSET_FOR_EX_LUIGI_BMD);
+ModelFileB g_for_ex_wario_model_file(ASSET_FOR_EX_WARIO_BMD);
+ModelFileB g_for_vs_cross_model_file(ASSET_FOR_VS_CROSS_BMD);
+ModelFileB g_for_vs_island_model_file(ASSET_FOR_VS_ISLAND_BMD);
 
-extern SharedFilePtr *const sPictureModelFiles[19] = {
-    &gForBhModelFile,      &gForBkModelFile,      &gForKiModelFile,       &gForSmModelFile,
-    &gForCvEx5ModelFile,   &gForFlModelFile,      &gForDlModelFile,       &gForWlModelFile,
-    &gForSlModelFile,      &gForWcModelFile,      &gForHmModelFile,       &gForHsModelFile,
-    &gForTdTtModelFile,    &gForCtModelFile,      &gForExMarioModelFile,  &gForExLuigiModelFile,
-    &gForExWarioModelFile, &gForVsCrossModelFile, &gForVsIslandModelFile,
+extern SharedFilePtr *const s_picture_model_files[19] = {
+    &g_for_bh_model_file,      &g_for_bk_model_file,      &g_for_ki_model_file,       &g_for_sm_model_file,
+    &g_for_cv_ex5_model_file,   &g_for_fl_model_file,      &g_for_dl_model_file,       &g_for_wl_model_file,
+    &g_for_sl_model_file,      &g_for_wc_model_file,      &g_for_hm_model_file,       &g_for_hs_model_file,
+    &g_for_td_tt_model_file,    &g_for_ct_model_file,      &g_for_ex_mario_model_file,  &g_for_ex_luigi_model_file,
+    &g_for_ex_wario_model_file, &g_for_vs_cross_model_file, &g_for_vs_island_model_file,
 };
 
-extern const int sGateTexCoordMatrix[16] = {
+extern const int s_gate_tex_coord_matrix[16] = {
     0x00040000, 0, 0, 0, 0, 0xfffc0000, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0x1000,
 };
 
-extern const daPicGate_c::WaveParams sWaveParamsByShape[7] = {
+extern const daPicGate_c::WaveParams s_wave_params_by_shape[7] = {
     {0x3a000, 0x3333, 0x16c000, 0x1f4000, 60},  {0x3a000, 0x3333, 0x16c000, 0x384000, 60},
     {0x3a000, 0x3333, 0x16c000, 0x384000, 60},  {0x3a000, 0x3333, 0x16c000, 0x384000, 60},
     {0x3a000, 0x3333, 0x16c000, 0x384000, 60},  {0x3a000, 0x3333, 0x16c000, 0x5dc000, 60},
     {0x3a000, 0x1111, 0x16c000, 0x1f4000, 100},
 };
 
-extern const daPicGate_c::WaveParams sWaveParamsByShapeRest[6] = {
+extern const daPicGate_c::WaveParams s_wave_params_by_shape_rest[6] = {
     {0x3a000, 0x1111, 0x16c000, 0x384000, 100}, {0x3a000, 0x1111, 0x16c000, 0x384000, 100},
     {0x3a000, 0x1111, 0x16c000, 0x384000, 100}, {0x3a000, 0x1111, 0x16c000, 0x5dc000, 100},
     {0x10000, 0xe38, 0x12c000, 0x384000, 100},  {0x20000, 0xd79, 0x12c000, 0x384000, 100},
 };
 
-unsigned char sPictureTextureRecords[0x14];
-unsigned char sPictureTextureLoaded[0x1bc];
-u32 sPicGateBssTail[2];
+unsigned char s_picture_texture_records[0x14];
+unsigned char s_picture_texture_loaded[0x1bc];
+u32 s_pic_gate_bss_tail[2];
 
-daPicGate_c::State sStates[4] = {
-    {&daPicGate_c::InitProximityRipple, &daPicGate_c::UpdateProximityRipple,
-     &daPicGate_c::DrawRippleImage},
-    {&daPicGate_c::InitContinuousRipple, &daPicGate_c::UpdateContinuousRipple,
-     &daPicGate_c::DrawRippleEnvMapped},
-    {&daPicGate_c::PlaceCorners, &daPicGate_c::UpdateFlat, &daPicGate_c::DrawFlat},
-    {&daPicGate_c::PlaceCornersMirrored, &daPicGate_c::UpdateFlat, &daPicGate_c::DrawFlat},
+daPicGate_c::State s_states[4] = {
+    {&daPicGate_c::init_proximity_ripple, &daPicGate_c::update_proximity_ripple,
+     &daPicGate_c::draw_ripple_image},
+    {&daPicGate_c::init_continuous_ripple, &daPicGate_c::update_continuous_ripple,
+     &daPicGate_c::draw_ripple_env_mapped},
+    {&daPicGate_c::place_corners, &daPicGate_c::update_flat, &daPicGate_c::draw_flat},
+    {&daPicGate_c::place_corners_mirrored, &daPicGate_c::update_flat, &daPicGate_c::draw_flat},
 };

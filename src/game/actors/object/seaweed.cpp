@@ -1,19 +1,19 @@
-enum d_a_obj_wakame_AssetId { ASSET_OBJ_WAKAME_BMD = 0x0495, ASSET_OBJ_WAKAME_WAIT_BCA = 0x0496 };
+enum DAObjWakameAssetId { ASSET_OBJ_WAKAME_BMD = 0x0495, ASSET_OBJ_WAKAME_WAIT_BCA = 0x0496 };
 
 #include "game/actors/object/seaweed.h"
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 #include "engine/math/matrix_stack.h"
 
-extern ModelFile gObjWakameModelFile;
-extern AnimFile gObjWakameWaitAnimationFile;
+extern ModelFile g_obj_wakame_model_file;
+extern AnimFile g_obj_wakame_wait_animation_file;
 
-daObjWakame_c *daObjWakame_c_classInit(void) {
+daObjWakame_c *da_obj_wakame_c_class_init(void) {
     return new daObjWakame_c();
 }
 
-extern "C" SpawnInfo<daObjWakame_c> g_profile_WAKAME = {
-    daObjWakame_c_classInit,
+extern "C" SpawnInfo<daObjWakame_c> g_profile_wakame = {
+    da_obj_wakame_c_class_init,
     0x0128,
     0x00a9,
     0x00000003,
@@ -23,37 +23,37 @@ extern "C" SpawnInfo<daObjWakame_c> g_profile_WAKAME = {
     0,
 };
 
-s32 daObjWakame_c::InitResources() {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(gObjWakameModelFile);
-    mAnmModel.SetFile(m, 1, -1);
-    BCA_File *a = dExtFrameCtrl_c::LoadFile(gObjWakameWaitAnimationFile);
-    mAnmModel.SetAnim(a, ANIM_LOOP, FX32_ONE, 0);
-    UpdateModelTransform();
+s32 daObjWakame_c::init_resources() {
+    BMDFile *m = dExtSimpleModel_c::load_file(g_obj_wakame_model_file);
+    m_anm_model.set_file(m, 1, -1);
+    BCAFile *a = dExtFrameCtrl_c::load_file(g_obj_wakame_wait_animation_file);
+    m_anm_model.set_anim(a, ANIM_LOOP, FX32_ONE, 0);
+    update_model_transform();
     return 1;
 }
 
 s32 daObjWakame_c::Behavior() {
-    mAnmModel.Advance();
+    m_anm_model.Advance();
     return 1;
 }
 
 s32 daObjWakame_c::Render() {
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-s32 daObjWakame_c::CleanupResources() {
-    gObjWakameModelFile.Release();
-    gObjWakameWaitAnimationFile.Release();
+s32 daObjWakame_c::cleanup_resources() {
+    g_obj_wakame_model_file.Release();
+    g_obj_wakame_wait_animation_file.Release();
     return 1;
 }
 
-void daObjWakame_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+void daObjWakame_c::update_model_transform() {
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile gObjWakameModelFile(ASSET_OBJ_WAKAME_BMD);
-AnimFile gObjWakameWaitAnimationFile(ASSET_OBJ_WAKAME_WAIT_BCA);
+ModelFile g_obj_wakame_model_file(ASSET_OBJ_WAKAME_BMD);
+AnimFile g_obj_wakame_wait_animation_file(ASSET_OBJ_WAKAME_WAIT_BCA);

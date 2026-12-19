@@ -5,14 +5,14 @@
 #include "nitro/fx/fx_matrix33.h"
 #include "nitro/gx/gx_3d_immediate.h"
 
-void Ov007Sprite::LoadTransform() {
+void Ov007Sprite::load_transform() {
     int vec[3];
     Matrix3x3 mtx;
-    vec[0] = pos.x + posOffset.x;
-    vec[1] = pos.y + posOffset.y;
-    vec[2] = pos.z + posOffset.z;
+    vec[0] = pos.x + pos_offset.x;
+    vec[1] = pos.y + pos_offset.y;
+    vec[2] = pos.z + pos_offset.z;
     MTX_Identity33_(&mtx);
-    Math_RotateXYZ33(&mtx, rotX, rotY, rotZ);
+    math_rotate_xyz33(&mtx, rot_x, rot_y, rot_z);
     G3_MultTransMtx33((int *)&mtx, vec);
-    G3_Scale(scaleX, scaleY, FX32_ONE);
+    G3_Scale(scale_x, scale_y, FX32_ONE);
 }

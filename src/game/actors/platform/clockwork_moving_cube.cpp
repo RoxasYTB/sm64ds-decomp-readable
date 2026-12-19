@@ -1,4 +1,4 @@
-enum daObjCtMecha08_c_AssetId {
+enum DaObjCtMecha08CAssetId {
     ASSET_CT_MECHA_OBJ08A_BMD = 0x05c8,
     ASSET_CT_MECHA_OBJ08A_KCL = 0x05c9,
     ASSET_CT_MECHA_OBJ08B_BMD = 0x05ca,
@@ -16,10 +16,10 @@ enum daObjCtMecha08_c_AssetId {
 #define OBJ_CT_MECHA08_TIMER_STEP_FRAMES 20
 #define OBJ_CT_MECHA08_TIMER_MIN_FRAMES 10
 
-struct CLPS_Block;
+struct CLPSBlock;
 
-extern ModelFile gCtMechaObj08aModelFile;
-extern ClsnFile gCtMechaObj08aCollisionFile;
+extern ModelFile g_ct_mecha_obj08_a_model_file;
+extern ClsnFile g_ct_mecha_obj08_a_collision_file;
 
 enum {
     CLOCK_SETTING_RANDOM = 2,
@@ -27,20 +27,20 @@ enum {
     LIFT_TRAVEL = 0x14a000
 };
 
-extern CLPS_Block sObjCtMecha08Clps;
+extern CLPSBlock s_obj_ct_mecha08_clps;
 struct LiftMotion {
-    s32 vertSpeed;
-    u16 moveTimer;
+    s32 vert_speed;
+    u16 move_timer;
 };
-extern const LiftMotion sCtMecha08LiftMotions[4][2] = {
+extern const LiftMotion s_ct_mecha08_lift_motions[4][2] = {
     {{0xb000, 0x14}, {-0x9000, 0x1e}},
     {{0x12000, 0xf}, {-0xb000, 0xf}},
     {{0xb000, 0x14}, {-0x9000, 0x0}},
     {{0x0, 0x0}, {0x0, 0x0}},
 };
-extern u8 gLevelEntryBand;
+extern u8 g_level_entry_band;
 
-static inline int IsInRange(s32 v, s32 lo, s32 hi) {
+static inline int is_in_range(s32 v, s32 lo, s32 hi) {
     return v >= lo && v <= hi;
 }
 
@@ -48,84 +48,84 @@ static inline s32 Clamp(s32 v, s32 lo, s32 hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
 
-daObjCtMecha08_c *daObjCtMecha08_c_classInit_CT_MECHA08A() {
+daObjCtMecha08_c *da_obj_ct_mecha08_c_class_init_ct_mecha08_a() {
     return new daObjCtMecha08_c();
 }
 
-daObjCtMecha08_c *daObjCtMecha08_c_classInit_CT_MECHA08B() {
+daObjCtMecha08_c *da_obj_ct_mecha08_c_class_init_ct_mecha08_b() {
     return new daObjCtMecha08_c();
 }
 
-int daObjCtMecha08_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj08aModelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj08aCollisionFile), mClsnMat, OBJ_CT_MECHA08_CLSN_SCALE, mAngle.y,
-                          sObjCtMecha08Clps);
+int daObjCtMecha08_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_ct_mecha_obj08_a_model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(g_ct_mecha_obj08_a_collision_file), m_clsn_mat, OBJ_CT_MECHA08_CLSN_SCALE, m_angle.y,
+                          s_obj_ct_mecha08_clps);
 
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mMoveDir = 0;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_move_dir = 0;
 
-    u8 setting = gLevelEntryBand;
-    mMoveTimer = sCtMecha08LiftMotions[setting][mMoveDir].moveTimer;
-    mSpeed.y = sCtMecha08LiftMotions[setting][mMoveDir].vertSpeed;
-    mTerminalVelocity = -FX32_CONST(60);
+    u8 setting = g_level_entry_band;
+    m_move_timer = s_ct_mecha08_lift_motions[setting][m_move_dir].move_timer;
+    m_speed.y = s_ct_mecha08_lift_motions[setting][m_move_dir].vert_speed;
+    m_terminal_velocity = -FX32_CONST(60);
     return 1;
 }
 
 int daObjCtMecha08_c::Behavior() {
-    if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
-        mPos.y = mHomePos.y + LIFT_TRAVEL;
-        UpdateModelPosAndRotY();
-        if (IsClsnInRange(0, 0) != 0)
-            UpdateClsnPosAndRot();
+    if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
+        m_pos.y = m_home_pos.y + LIFT_TRAVEL;
+        update_model_pos_and_rot_y();
+        if (is_clsn_in_range(0, 0) != 0)
+            update_clsn_pos_and_rot();
     } else {
-        if (DecIfAbove0_Short(&mMoveTimer) == 0) {
+        if (dec_if_above0_short(&m_move_timer) == 0) {
             s32 lower, upper;
 
-            UpdatePos(0);
-            lower = mHomePos.y;
+            update_pos(0);
+            lower = m_home_pos.y;
             upper = lower + LIFT_TRAVEL;
-            if (!IsInRange(mPos.y, lower, upper)) {
-                mPos.y = Clamp(mPos.y, lower, upper);
+            if (!is_in_range(m_pos.y, lower, upper)) {
+                m_pos.y = Clamp(m_pos.y, lower, upper);
 
-                mMoveDir ^= 1;
+                m_move_dir ^= 1;
 
-                int setting = gLevelEntryBand;
-                u8 d = mMoveDir;
-                mMoveTimer = sCtMecha08LiftMotions[setting][d].moveTimer;
-                d = mMoveDir;
-                mSpeed.y = sCtMecha08LiftMotions[setting][d].vertSpeed;
-                if (gLevelEntryBand == CLOCK_SETTING_RANDOM) {
-                    u32 rnd = RandomIntInternal(&gActorRng.value);
-                    mMoveTimer = (u16)((rnd % OBJ_CT_MECHA08_TIMER_STEPS) * OBJ_CT_MECHA08_TIMER_STEP_FRAMES + OBJ_CT_MECHA08_TIMER_MIN_FRAMES);
+                int setting = g_level_entry_band;
+                u8 d = m_move_dir;
+                m_move_timer = s_ct_mecha08_lift_motions[setting][d].move_timer;
+                d = m_move_dir;
+                m_speed.y = s_ct_mecha08_lift_motions[setting][d].vert_speed;
+                if (g_level_entry_band == CLOCK_SETTING_RANDOM) {
+                    u32 rnd = random_int_internal(&g_actor_rng.value);
+                    m_move_timer = (u16)((rnd % OBJ_CT_MECHA08_TIMER_STEPS) * OBJ_CT_MECHA08_TIMER_STEP_FRAMES + OBJ_CT_MECHA08_TIMER_MIN_FRAMES);
                 }
             }
         }
 
-        UpdateModelPosAndRotY();
-        if (IsClsnInRange(0, 0) != 0)
-            UpdateClsnPosAndRot();
+        update_model_pos_and_rot_y();
+        if (is_clsn_in_range(0, 0) != 0)
+            update_clsn_pos_and_rot();
     }
     return 1;
 }
 
 int daObjCtMecha08_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha08_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    gCtMechaObj08aModelFile.Release();
-    gCtMechaObj08aCollisionFile.Release();
+int daObjCtMecha08_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    g_ct_mecha_obj08_a_model_file.Release();
+    g_ct_mecha_obj08_a_collision_file.Release();
     return 1;
 }
 
-ModelFile gCtMechaObj08aModelFile(ASSET_CT_MECHA_OBJ08A_BMD);
-ModelFile gCtMechaObj08bModelFile(ASSET_CT_MECHA_OBJ08B_BMD);
-ClsnFile gCtMechaObj08aCollisionFile(ASSET_CT_MECHA_OBJ08A_KCL);
-ClsnFile gCtMechaObj08bCollisionFile(ASSET_CT_MECHA_OBJ08B_KCL);
+ModelFile g_ct_mecha_obj08_a_model_file(ASSET_CT_MECHA_OBJ08A_BMD);
+ModelFile g_ct_mecha_obj08_b_model_file(ASSET_CT_MECHA_OBJ08B_BMD);
+ClsnFile g_ct_mecha_obj08_a_collision_file(ASSET_CT_MECHA_OBJ08A_KCL);
+ClsnFile g_ct_mecha_obj08_b_collision_file(ASSET_CT_MECHA_OBJ08B_KCL);

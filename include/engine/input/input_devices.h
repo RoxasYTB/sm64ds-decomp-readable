@@ -23,22 +23,22 @@ typedef struct TouchPointSlots {
 extern "C" {
 #endif
 
-extern PadData gPadData[PAD_PLAYERS];
-extern u16 gPreviousKeys[PAD_PLAYERS];
-extern u16 gReleasedKeys[PAD_PLAYERS];
-extern u8 gSoftResetComboPressed;
+extern PadData g_pad_data[PAD_PLAYERS];
+extern u16 g_previous_keys[PAD_PLAYERS];
+extern u16 g_released_keys[PAD_PLAYERS];
+extern u8 g_soft_reset_combo_pressed;
 
-extern TPCalibrateParam gTouchCalibration;
-extern volatile TouchSampleRing gTouchSampleRing;
-extern TouchPointSlots gTouchPoint;
+extern TPCalibrateParam g_touch_calibration;
+extern volatile TouchSampleRing g_touch_sample_ring;
+extern TouchPointSlots g_touch_point;
 
-void ClearPadData(void);
-void UpdatePadData(void);
+void clear_pad_data(void);
+void update_pad_data(void);
 
-void InitTouchPanel(void);
-void ReadTouchPanel(TPData *);
-void ClearTouchInfo(void);
-void UpdateTouchInfo(void);
+void init_touch_panel(void);
+void read_touch_panel(TPData *);
+void clear_touch_info(void);
+void update_touch_info(void);
 
 #ifdef __cplusplus
 }

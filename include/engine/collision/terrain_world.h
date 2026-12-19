@@ -18,7 +18,7 @@ struct SurfaceInfo;
 
 #ifndef VECTOR3_16_DEFINED
 #define VECTOR3_16_DEFINED
-struct Vector3_16 { s16 x, y, z; };
+struct Vector316 { s16 x, y, z; };
 #endif
 
 #include "engine/heap/memory_api.h"
@@ -26,74 +26,74 @@ struct Vector3_16 { s16 x, y, z; };
 struct dBgW;
 
 typedef void (*BeforeClsnCallback)(dBgW &self, dActor_c *actor, dBgPi &res, Vector3 &pos,
-                                   Vector3_16 *motionAng, Vector3_16 *ang);
+                                   Vector316 *motion_ang, Vector316 *ang);
 
 typedef void (*StoodOnCallback)(dBgW *, dActor_c *, dActor_c *);
 
 struct dBgW {
     dActor_c *owner;
-    s32 ownerUniqueID;
+    s32 owner_unique_id;
 
-    fx32 clipRadius;
-    fx32 clipOffsetY;
-    u8 slotIdx;
+    fx32 clip_radius;
+    fx32 clip_offset_y;
+    u8 slot_idx;
     u8 pad_15[3];
-    BeforeClsnCallback beforeClsnCallback;
+    BeforeClsnCallback before_clsn_callback;
 
-    StoodOnCallback stoodOnCallback;
+    StoodOnCallback stood_on_callback;
 
     virtual ~dBgW();
-    virtual void Virtual08();
-    virtual void GetSurfaceInfo(s16 triID, SurfaceInfo &res) = 0;
-    virtual void GetNormal(s16 triID, Vector3 &res) = 0;
-    virtual void GetTriangleOrigin(s16 triID, Vector3 &res) = 0;
-    virtual int DetectClsn(dBgCh_Gnd &ray);
-    virtual int DetectClsn(dBgCh_Lin &ray);
-    virtual int DetectClsn(dBgCh_SphCrr &sphere);
-    virtual void BeforeClsn(dBgPi &res, dActor_c *actor, Vector3 &pos,
-                            Vector3_16 *motionAng, Vector3_16 *ang);
-    virtual int TransformPos(const Vector3 &pos, Vector3 &res);
-    virtual s16 GetAngularVelY();
-    virtual void GetVelocity(Vector3 &res);
+    virtual void virtual08();
+    virtual void get_surface_info(s16 tri_id, SurfaceInfo &res) = 0;
+    virtual void get_normal(s16 tri_id, Vector3 &res) = 0;
+    virtual void get_triangle_origin(s16 tri_id, Vector3 &res) = 0;
+    virtual int detect_clsn(dBgCh_Gnd &ray);
+    virtual int detect_clsn(dBgCh_Lin &ray);
+    virtual int detect_clsn(dBgCh_SphCrr &sphere);
+    virtual void before_clsn(dBgPi &res, dActor_c *actor, Vector3 &pos,
+                            Vector316 *motion_ang, Vector316 *ang);
+    virtual int transform_pos(const Vector3 &pos, Vector3 &res);
+    virtual s16 get_angular_vel_y();
+    virtual void get_velocity(Vector3 &res);
 
     dBgW();
 
     int Enable(dActor_c *actor);
-    int Disable();
-    int IsEnabled();
+    int disable();
+    int is_enabled();
 
     void Reset();
-    void SetActor(dActor_c *);
-    dActor_c *GetActor() const;
-    s32 GetActorUniqueID() const;
-    int GetSlotIndex() const;
-    void SetSlotIndex(int);
-    void ClearSlotIndex();
-    void SetClipRadius(fx32);
-    fx32 GetClipRadius() const;
-    void SetClipOffsetY(fx32);
-    fx32 GetClipOffsetY() const;
-    void SetBeforeClsnCallback(BeforeClsnCallback);
-    BeforeClsnCallback GetBeforeClsnCallback() const;
-    void SetStoodOnCallback(StoodOnCallback);
-    StoodOnCallback GetStoodOnCallback() const;
+    void set_actor(dActor_c *);
+    dActor_c *get_actor() const;
+    s32 get_actor_unique_id() const;
+    int get_slot_index() const;
+    void set_slot_index(int);
+    void clear_slot_index();
+    void set_clip_radius(fx32);
+    fx32 get_clip_radius() const;
+    void set_clip_offset_y(fx32);
+    fx32 get_clip_offset_y() const;
+    void set_before_clsn_callback(BeforeClsnCallback);
+    BeforeClsnCallback get_before_clsn_callback() const;
+    void set_stood_on_callback(StoodOnCallback);
+    StoodOnCallback get_stood_on_callback() const;
 
-    static void UpdatePosAndAngs(dBgW &clsn, dActor_c *clsnActor,
+    static void update_pos_and_angs(dBgW &clsn, dActor_c *clsn_actor,
                                  dBgPi &res, Vector3 &pos,
-                                 Vector3_16 *motionAng, Vector3_16 *ang);
-    static void UpdatePosWithVelocity(dBgW &clsn, dActor_c *clsnActor,
+                                 Vector316 *motion_ang, Vector316 *ang);
+    static void update_pos_with_velocity(dBgW &clsn, dActor_c *clsn_actor,
                                       dBgPi &res, Vector3 &pos,
-                                      Vector3_16 *motionAng, Vector3_16 *ang);
-    static void UpdatePosWithTransform(dBgW &clsn, dActor_c *clsnActor,
+                                      Vector316 *motion_ang, Vector316 *ang);
+    static void update_pos_with_transform(dBgW &clsn, dActor_c *clsn_actor,
                                        dBgPi &res, Vector3 &pos,
-                                       Vector3_16 *motionAng, Vector3_16 *ang);
-    static void UpdateAngsWithAngularVelY(dBgW &clsn, dActor_c *clsnActor,
+                                       Vector316 *motion_ang, Vector316 *ang);
+    static void update_angs_with_angular_vel_y(dBgW &clsn, dActor_c *clsn_actor,
                                           dBgPi &res, Vector3 &pos,
-                                          Vector3_16 *motionAng, Vector3_16 *ang);
+                                          Vector316 *motion_ang, Vector316 *ang);
 };
 
-extern "C" dBgW *gActiveMeshColliders[];
+extern "C" dBgW *g_active_mesh_colliders[];
 
-typedef char dBgW_size_must_be_0x20[sizeof(dBgW) == 0x20 ? 1 : -1];
+typedef char DBgWSizeMustBe0x20[sizeof(dBgW) == 0x20 ? 1 : -1];
 
 #endif

@@ -17,126 +17,126 @@ static inline int PlaneDistance(const VecFx32 &n, long long x, long long y, long
     return FX_MUL(z, n.z) + (FX_MUL(x, n.x) + FX_MUL(y, n.y));
 }
 
-int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
-    if (cachedPlane != 0) {
-        unsigned int firstPlane;
+int dClipper::clip_sphere(Vector3 &view_pos, fx32 radius, u8 *cached_plane) {
+    if (cached_plane != 0) {
+        unsigned int first_plane;
         long long y;
         long long x;
         long long z;
-        long long wideMargin;
+        long long wide_margin;
         int depth;
         int one;
         int zero;
-        long long firstPlaneDistance;
+        long long first_plane_distance;
         int outside;
-        unsigned int planeIndex;
-        int insidePlane;
+        unsigned int plane_index;
+        int inside_plane;
         long long planeDistance;
 
-        depth = -viewPos.z;
-        if (depth >= this->mNearZ - radius && depth <= this->mFarZ + radius) {
-            firstPlane = *cachedPlane & DCLIPPER_SIDE_PLANE_MASK;
-            x = viewPos.x;
-            wideMargin = radius;
-            firstPlaneDistance =
-                ((long long)viewPos.x * this->mPlaneNormals[firstPlane].x +
-                 (long long)viewPos.y * this->mPlaneNormals[firstPlane].y +
-                 (long long)viewPos.z * this->mPlaneNormals[firstPlane].z + FX32_CONST(0.5)) >>
+        depth = -view_pos.z;
+        if (depth >= this->m_near_z - radius && depth <= this->m_far_z + radius) {
+            first_plane = *cached_plane & DCLIPPER_SIDE_PLANE_MASK;
+            x = view_pos.x;
+            wide_margin = radius;
+            first_plane_distance =
+                ((long long)view_pos.x * this->m_plane_normals[first_plane].x +
+                 (long long)view_pos.y * this->m_plane_normals[first_plane].y +
+                 (long long)view_pos.z * this->m_plane_normals[first_plane].z + FX32_CONST(0.5)) >>
                 12;
 
-            outside = wideMargin < firstPlaneDistance;
+            outside = wide_margin < first_plane_distance;
             if (outside == 0) {
-                planeIndex = (firstPlane + 1) & DCLIPPER_SIDE_PLANE_MASK;
+                plane_index = (first_plane + 1) & DCLIPPER_SIDE_PLANE_MASK;
 
-                y = (int)*(unsigned int *)&viewPos.y;
-                z = (int)*(unsigned int *)&viewPos.z;
+                y = (int)*(unsigned int *)&view_pos.y;
+                z = (int)*(unsigned int *)&view_pos.z;
                 zero = 0;
                 one = 1;
                 for (;;) {
-                    planeDistance = (z * this->mPlaneNormals[planeIndex].z +
-                                     (x * this->mPlaneNormals[planeIndex].x +
-                                      y * this->mPlaneNormals[planeIndex].y) +
+                    planeDistance = (z * this->m_plane_normals[plane_index].z +
+                                     (x * this->m_plane_normals[plane_index].x +
+                                      y * this->m_plane_normals[plane_index].y) +
                                      FX32_CONST(0.5)) >>
                                     FX32_SHIFT;
-                    insidePlane = planeDistance <= wideMargin ? one : zero;
-                    if (insidePlane == 0)
+                    inside_plane = planeDistance <= wide_margin ? one : zero;
+                    if (inside_plane == 0)
                         break;
-                    planeIndex = (planeIndex + 1) & DCLIPPER_SIDE_PLANE_MASK;
-                    if (planeIndex == firstPlane)
+                    plane_index = (plane_index + 1) & DCLIPPER_SIDE_PLANE_MASK;
+                    if (plane_index == first_plane)
                         return depth;
                 }
-                *cachedPlane = planeIndex;
+                *cached_plane = plane_index;
             }
         }
         return DCLIPPER_NOT_VISIBLE;
     } else {
         int depth;
 
-        depth = -viewPos.z;
-        if (depth >= this->mNearZ - radius && depth <= this->mFarZ + radius &&
-            FX_MUL(viewPos.z, this->mPlaneNormals[0].z) +
-                    (FX_MUL(viewPos.x, this->mPlaneNormals[0].x) +
-                     FX_MUL(viewPos.y, this->mPlaneNormals[0].y)) <=
+        depth = -view_pos.z;
+        if (depth >= this->m_near_z - radius && depth <= this->m_far_z + radius &&
+            FX_MUL(view_pos.z, this->m_plane_normals[0].z) +
+                    (FX_MUL(view_pos.x, this->m_plane_normals[0].x) +
+                     FX_MUL(view_pos.y, this->m_plane_normals[0].y)) <=
                 radius) {
-            long long x = viewPos.x, y = viewPos.y, z = viewPos.z;
-            if (PlaneDistance(this->mPlaneNormals[1], x, y, z) <= radius &&
-                PlaneDistance(this->mPlaneNormals[2], x, y, z) <= radius &&
-                PlaneDistance(this->mPlaneNormals[3], x, y, z) <= radius)
+            long long x = view_pos.x, y = view_pos.y, z = view_pos.z;
+            if (PlaneDistance(this->m_plane_normals[1], x, y, z) <= radius &&
+                PlaneDistance(this->m_plane_normals[2], x, y, z) <= radius &&
+                PlaneDistance(this->m_plane_normals[3], x, y, z) <= radius)
                 return depth;
         }
         return DCLIPPER_NOT_VISIBLE;
     }
 }
 
-int dClipper::TransformAndClip(Matrix4x3 &worldToView, Vector3 &worldPos, fx32 radius,
-                               Vector3 &viewPos) {
-    MTX_MultVec43(&worldPos, &worldToView, &viewPos);
-    return ClipSphere(viewPos, radius, 0);
+int dClipper::transform_and_clip(Matrix4x3 &world_to_view, Vector3 &world_pos, fx32 radius,
+                               Vector3 &view_pos) {
+    MTX_MultVec43(&world_pos, &world_to_view, &view_pos);
+    return clip_sphere(view_pos, radius, 0);
 }
 
-void dClipper::UpdateFrustumPlanes() {
-    int tanHalfFov = FX_Div(FX_SinIdx(mFovAngle >> 4), FX_CosIdx(mFovAngle >> 4));
-    fx32 halfHeight = FX_MUL(mNearZ, tanHalfFov);
-    fx32 halfWidth = FX_MUL(mAspectRatio, halfHeight);
+void dClipper::update_frustum_planes() {
+    int tanHalfFov = FX_Div(FX_SinIdx(m_fov_angle >> 4), FX_CosIdx(m_fov_angle >> 4));
+    fx32 half_height = FX_MUL(m_near_z, tanHalfFov);
+    fx32 half_width = FX_MUL(m_aspect_ratio, half_height);
     VecFx32 corner0, corner1, corner2, corner3;
-    corner0.x = -halfWidth;
-    corner0.y = -halfHeight;
-    corner0.z = -mNearZ;
-    corner1.x = -halfWidth;
-    corner1.y = halfHeight;
-    corner1.z = -mNearZ;
-    corner2.x = halfWidth;
-    corner2.y = halfHeight;
-    corner2.z = -mNearZ;
-    corner3.x = halfWidth;
-    corner3.y = -halfHeight;
-    corner3.z = -mNearZ;
-    VEC_CrossProduct(&corner1, &corner0, &mPlaneNormals[0]);
-    VEC_CrossProduct(&corner2, &corner1, &mPlaneNormals[1]);
-    VEC_CrossProduct(&corner3, &corner2, &mPlaneNormals[2]);
-    VEC_CrossProduct(&corner0, &corner3, &mPlaneNormals[3]);
-    VEC_Normalize(&mPlaneNormals[0], &mPlaneNormals[0]);
-    VEC_Normalize(&mPlaneNormals[1], &mPlaneNormals[1]);
-    VEC_Normalize(&mPlaneNormals[2], &mPlaneNormals[2]);
-    VEC_Normalize(&mPlaneNormals[3], &mPlaneNormals[3]);
+    corner0.x = -half_width;
+    corner0.y = -half_height;
+    corner0.z = -m_near_z;
+    corner1.x = -half_width;
+    corner1.y = half_height;
+    corner1.z = -m_near_z;
+    corner2.x = half_width;
+    corner2.y = half_height;
+    corner2.z = -m_near_z;
+    corner3.x = half_width;
+    corner3.y = -half_height;
+    corner3.z = -m_near_z;
+    VEC_CrossProduct(&corner1, &corner0, &m_plane_normals[0]);
+    VEC_CrossProduct(&corner2, &corner1, &m_plane_normals[1]);
+    VEC_CrossProduct(&corner3, &corner2, &m_plane_normals[2]);
+    VEC_CrossProduct(&corner0, &corner3, &m_plane_normals[3]);
+    VEC_Normalize(&m_plane_normals[0], &m_plane_normals[0]);
+    VEC_Normalize(&m_plane_normals[1], &m_plane_normals[1]);
+    VEC_Normalize(&m_plane_normals[2], &m_plane_normals[2]);
+    VEC_Normalize(&m_plane_normals[3], &m_plane_normals[3]);
 }
 
-void dClipper::SetProjection(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 farZ) {
-    mAspectRatio = aspectRatio;
-    mFovAngle = fovAngle;
-    mNearZ = nearZ;
-    mFarZ = farZ;
-    UpdateFrustumPlanes();
+void dClipper::set_projection(fx32 aspectRatio, s16 fov_angle, fx32 near_z, fx32 far_z) {
+    m_aspect_ratio = aspectRatio;
+    m_fov_angle = fov_angle;
+    m_near_z = near_z;
+    m_far_z = far_z;
+    update_frustum_planes();
 }
 
-void dClipper_EmitDeletingDestructor(dClipper *p) {
+void d_clipper_emit_deleting_destructor(dClipper *p) {
     delete p;
 }
 
-void dClipper_EmitDestructor(dClipper *p) {
+void d_clipper_emit_destructor(dClipper *p) {
     p->~dClipper();
 }
 
 dClipper::dClipper() {
-    SetProjection(DCLIPPER_ASPECT_4_3, DEG(19.995), FX32_ONE, FX32_CONST(5000));
+    set_projection(DCLIPPER_ASPECT_4_3, DEG(19.995), FX32_ONE, FX32_CONST(5000));
 }

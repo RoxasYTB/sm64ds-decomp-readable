@@ -4,15 +4,15 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_dokan_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_dokan_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_dokan_c() {}
 
-    int  CheckBall(int *pos);
+    int  check_ball(int *pos);
 };
 
-typedef char cMgSmartball_dokan_c_size_must_be_0x34[sizeof(cMgSmartball_dokan_c) == 0x34 ? 1 : -1];
+typedef char CMgSmartballDokanCSizeMustBe0x34[sizeof(cMgSmartball_dokan_c) == 0x34 ? 1 : -1];
 
 #endif

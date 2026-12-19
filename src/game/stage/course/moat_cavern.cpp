@@ -10,100 +10,100 @@ enum {
     ASSET_HORISOKO_ICL_BIN = 0x075e,
 };
 
-extern s16 sHorisokoMinimapScales[1];
-extern u16 sHorisokoMinimapTiles[1];
-extern u32 sHorisokoStarCamera[1];
-extern struct PathDef sHorisokoPaths[1];
-extern ObjTable sHorisokoArea0ObjTable;
-extern ObjTable sHorisokoObjTable;
-extern Area sHorisokoAreas[1];
-extern ExitEntry sHorisokoExits[1];
-extern ObjSubTable sHorisokoArea0ObjSubTables[2];
-extern PathNode sHorisokoPathNodes[4];
-extern LevelRec sHorisokoLevelInfo;
-extern CLPS_Block sHsUpdownLiftClpsBlock;
-extern ViewEntry sHorisokoViews[3];
-extern StandardEntry sHorisokoEntrances[4];
-extern ObjSubTable sHorisokoObjSubTables[8];
-extern CLPS_Block96 sHorisokoClps;
-extern SimpleEntry sHorisokoArea0SimpleObjects[46];
-extern StandardEntry sHorisokoArea0Objects[35];
+extern s16 s_horisoko_minimap_scales[1];
+extern u16 s_horisoko_minimap_tiles[1];
+extern u32 s_horisoko_star_camera[1];
+extern struct PathDef s_horisoko_paths[1];
+extern ObjTable s_horisoko_area0_obj_table;
+extern ObjTable s_horisoko_obj_table;
+extern Area s_horisoko_areas[1];
+extern ExitEntry s_horisoko_exits[1];
+extern ObjSubTable s_horisoko_area0_obj_sub_tables[2];
+extern PathNode s_horisoko_path_nodes[4];
+extern LevelRec s_horisoko_level_info;
+extern CLPSBlock s_hs_updown_lift_clps_block;
+extern ViewEntry s_horisoko_views[3];
+extern StandardEntry s_horisoko_entrances[4];
+extern ObjSubTable s_horisoko_obj_sub_tables[8];
+extern CLPSBlock96 s_horisoko_clps;
+extern SimpleEntry s_horisoko_area0_simple_objects[46];
+extern StandardEntry s_horisoko_area0_objects[35];
 
-s16 sHorisokoMinimapScales[1] = {0x0c1c};
+s16 s_horisoko_minimap_scales[1] = {0x0c1c};
 
-u16 sHorisokoMinimapTiles[1] = {0x075b};
+u16 s_horisoko_minimap_tiles[1] = {0x075b};
 
-u32 sHorisokoStarCamera[1] = {0x00000004};
+u32 s_horisoko_star_camera[1] = {0x00000004};
 
-struct PathDef sHorisokoPaths[1] = {{0x0000, 0x04, 0xff, 0x32, 0x48}};
+struct PathDef s_horisoko_paths[1] = {{0x0000, 0x04, 0xff, 0x32, 0x48}};
 
-ObjTable sHorisokoObjTable = {0x0008, {0x00, 0x00}, &sHorisokoObjSubTables[0]};
+ObjTable s_horisoko_obj_table = {0x0008, {0x00, 0x00}, &s_horisoko_obj_sub_tables[0]};
 
-ObjTable sHorisokoArea0ObjTable = {0x0002, {0x00, 0x00}, &sHorisokoArea0ObjSubTables[0]};
+ObjTable s_horisoko_area0_obj_table = {0x0002, {0x00, 0x00}, &s_horisoko_area0_obj_sub_tables[0]};
 
-Area sHorisokoAreas[1] = {
-    {(struct ObjTable *)&sHorisokoArea0ObjTable, 0, 0x00, {0x00, 0xe0, 0x1a}}};
+Area s_horisoko_areas[1] = {
+    {(struct ObjTable *)&s_horisoko_area0_obj_table, 0, 0x00, {0x00, 0xe0, 0x1a}}};
 
-ExitEntry sHorisokoExits[1] = {
+ExitEntry s_horisoko_exits[1] = {
     {(s16)0xfce0, (s16)0xe890, 0x1900, (s16)0xc000, 0x0000,
      {SUBLEVEL_MAIN_CASTLE, 0x06, 0xff, 0x00}}};
 
-ObjSubTable sHorisokoArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 35, {0, 0}, &sHorisokoArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 46, {0, 0}, &sHorisokoArea0SimpleObjects[0]},
+ObjSubTable s_horisoko_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 35, {0, 0}, &s_horisoko_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 46, {0, 0}, &s_horisoko_area0_simple_objects[0]},
 };
 
-PathNode sHorisokoPathNodes[4] = {
+PathNode s_horisoko_path_nodes[4] = {
     {(s16)0xee6c, (s16)0xf5d8, 0x0c80},
     {(s16)0xee6c, (s16)0xf5d8, 0x1644},
     {(s16)0xee6c, 0x0af0, 0x1644},
     {(s16)0xee6c, 0x0af0, 0x0c80},
 };
 
-LevelRec sHorisokoLevelInfo = {(struct CLPS_Block *)&sHorisokoClps,
-                                (struct ObjTable *)&sHorisokoObjTable,
+LevelRec s_horisoko_level_info = {(struct CLPSBlock *)&s_horisoko_clps,
+                                (struct ObjTable *)&s_horisoko_obj_table,
                                 ASSET_HORISOKO_ALL_BMD,
                                 ASSET_HORISOKO_KCL,
                                 ASSET_HORISOKO_ICG_BIN,
                                 ASSET_HORISOKO_ICL_BIN,
-                                (struct Area *)&sHorisokoAreas[0],
+                                (struct Area *)&s_horisoko_areas[0],
                                 0x01,
                                 0x01,
                                 0x0578,
                                 0x0000000f};
 
-CLPS_Block sHsUpdownLiftClpsBlock = {
+CLPSBlock s_hs_updown_lift_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-ViewEntry sHorisokoViews[3] = {
+ViewEntry s_horisoko_views[3] = {
     {0x02, 0xff, (s16)0xe822, 0x17c8, (s16)0xece0, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x02, 0xff, (s16)0xef34, 0x0438, 0x0a8c, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x06, 0x00, (s16)0xeb4c, (s16)0xf5d8, 0x07d0, {0x00, 0x00}, (s16)0xc000, 0x0000},
 };
 
-StandardEntry sHorisokoEntrances[4] = {
+StandardEntry s_horisoko_entrances[4] = {
     {0x0000, (s16)0xe890, 0x1770, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},
     {0x0000, (s16)0xe958, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},
     {0x0000, (s16)0xea84, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},
     {0x0000, (s16)0xebb0, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},
 };
 
-ObjSubTable sHorisokoObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &sHorisokoPathNodes[0]},
-    {LVL_OBJ_PATH, 1, {0, 0}, &sHorisokoPaths[0]},
-    {LVL_OBJ_VIEW, 3, {0, 0}, &sHorisokoViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sHorisokoMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sHorisokoEntrances[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sHorisokoMinimapScales[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sHorisokoStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sHorisokoExits[0]},
+ObjSubTable s_horisoko_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &s_horisoko_path_nodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, &s_horisoko_paths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &s_horisoko_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_horisoko_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_horisoko_entrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_horisoko_minimap_scales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_horisoko_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_horisoko_exits[0]},
 };
 
-CLPS_Block96 sHorisokoClps = {
+CLPSBlock96 s_horisoko_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0008,
@@ -120,7 +120,7 @@ CLPS_Block96 sHorisokoClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-SimpleEntry sHorisokoArea0SimpleObjects[46] = {
+SimpleEntry s_horisoko_area0_simple_objects[46] = {
     {0x2226, (s16)0xe958, 0x1173, (s16)0xee2d},
     {0x2226, (s16)0xee08, 0x0da9, (s16)0xf0ee},
     {0x2226, (s16)0xee08, (s16)0xff22, (s16)0xfb80},
@@ -169,7 +169,7 @@ SimpleEntry sHorisokoArea0SimpleObjects[46] = {
     {0xe225, (s16)0xe7c8, 0x06a4, 0x0dde},
 };
 
-StandardEntry sHorisokoArea0Objects[35] = {
+StandardEntry s_horisoko_area0_objects[35] = {
     {0x000c, (s16)0xf830, (s16)0xf31c, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000c, 0x0096, (s16)0xf8b2, (s16)0xe822, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x0008, (s16)0xfb9b, (s16)0xf60a, (s16)0xe822, 0x0000, (s16)0xc000, 0x0000, 0x0002},

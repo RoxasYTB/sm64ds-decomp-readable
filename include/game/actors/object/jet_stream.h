@@ -9,44 +9,44 @@
 
 struct daWater_Hakidasi_c : dEnemyBase_c {
     struct State {
-        int (daWater_Hakidasi_c::*mInit)();
-        int (daWater_Hakidasi_c::*mMain)();
+        int (daWater_Hakidasi_c::*m_init)();
+        int (daWater_Hakidasi_c::*m_main)();
     };
 
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    State *mState;
-    s32 mParticle;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    State *m_state;
+    s32 m_particle;
     u8 pad_308[0x4];
-    s32 mRingsPassed;
-    s32 mRewardTimer;
+    s32 m_rings_passed;
+    s32 m_reward_timer;
 
     s32 mStarID;
 
-    s32 mNoRings;
+    s32 m_no_rings;
 
     virtual ~daWater_Hakidasi_c();
 
     virtual s32 Behavior();
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
-    virtual void OnPendingDestroy();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
+    virtual void on_pending_destroy();
     virtual s32 Render();
 
     int State0();
-    int InitState0();
-    int SetState(State *);
-    void EmptyHakidasiStep();
+    int init_state0();
+    int set_state(State *);
+    void empty_hakidasi_step();
 
     dActor_c *
-        mPassedRing;
+        m_passed_ring;
     static const int SPAWNED_RING_NUM = 20;
-    u32 mSpawnedIDs
+    u32 m_spawned_i_ds
         [SPAWNED_RING_NUM];
-    s32 mSpawnedHead;
-    s32 mMatchedSlot;
+    s32 m_spawned_head;
+    s32 m_matched_slot;
 };
 
-typedef char daWater_Hakidasi_c_size_must_be_0x378[sizeof(daWater_Hakidasi_c) == 0x378 ? 1 : -1];
+typedef char DaWaterHakidasiCSizeMustBe0x378[sizeof(daWater_Hakidasi_c) == 0x378 ? 1 : -1];
 
 #endif

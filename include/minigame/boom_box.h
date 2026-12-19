@@ -3,7 +3,7 @@
 #include "minigame/single_screen_3d_base.h"
 #include "minigame/minigame_presenter.h"
 
-struct dMgSoundSprite_c {
+struct DMgSoundSpriteC {
     s32 x;
     s32 y;
     u16 timer;
@@ -14,7 +14,7 @@ struct dMgSoundSprite_c {
     u8  pad_0f;
 };
 
-struct dMgSoundNote_c {
+struct DMgSoundNoteC {
     s32 x;
     s32 y;
     u16 timer;
@@ -28,139 +28,139 @@ struct dMgSoundNote_c {
     u8  pad_12[2];
 };
 
-struct dMgSoundPop_c {
+struct DMgSoundPopC {
     s32 x;
     s32 y;
-    s32 velX;
-    s32 velY;
-    s32 startY;
+    s32 vel_x;
+    s32 vel_y;
+    s32 start_y;
     s32 scale;
     u16 timer;
     u16 pad_1a;
     u8  active;
     u8  visible;
     u8  sprite;
-    u8  unusedFlag;
+    u8  unused_flag;
     u8  state;
     u8  phase;
     u8  kind;
     u8  dir;
 };
 
-typedef char dMgSoundSprite_c_size_must_be_0x10[sizeof(dMgSoundSprite_c) == 0x10 ? 1 : -1];
-typedef char dMgSoundNote_c_size_must_be_0x14[sizeof(dMgSoundNote_c) == 0x14 ? 1 : -1];
-typedef char dMgSoundPop_c_size_must_be_0x24[sizeof(dMgSoundPop_c) == 0x24 ? 1 : -1];
+typedef char DMgSoundSpriteCSizeMustBe0x10[sizeof(DMgSoundSpriteC) == 0x10 ? 1 : -1];
+typedef char DMgSoundNoteCSizeMustBe0x14[sizeof(DMgSoundNoteC) == 0x14 ? 1 : -1];
+typedef char DMgSoundPopCSizeMustBe0x24[sizeof(DMgSoundPopC) == 0x24 ? 1 : -1];
 
 struct dScMgSound_c : dScMgSingle3DBase_c {
     virtual ~dScMgSound_c() {}
 
     dScMgSound_c();
-    virtual void StartRound(int arg);
-    virtual void OnNewRecord();
+    virtual void start_round(int arg);
+    virtual void on_new_record();
 
-    Presenter mTable;
+    Presenter m_table;
     u8  pad_50e4[4];
-    dMgSoundNote_c mNotes[10];
+    DMgSoundNoteC m_notes[10];
     static const int POP_NUM = 30;
-    dMgSoundPop_c mPops[POP_NUM];
-    dMgSoundSprite_c mSpriteA;
-    dMgSoundSprite_c mSpriteB;
-    s32 mState;
-    u32 mBank;
-    u16 mQueue[2];
-    u16 mQueueTimer;
-    u16 mResultTimer;
-    u16 mIntroTimer;
-    u8  mPairUses[5];
-    u8  mPairNotes[5];               
+    DMgSoundPopC m_pops[POP_NUM];
+    DMgSoundSpriteC m_sprite_a;
+    DMgSoundSpriteC m_sprite_b;
+    s32 m_state;
+    u32 m_bank;
+    u16 m_queue[2];
+    u16 m_queue_timer;
+    u16 m_result_timer;
+    u16 m_intro_timer;
+    u8  m_pair_uses[5];
+    u8  m_pair_notes[5];               
 
-    u8  mTouchCount;
-    u8  mQueueLen;
-    u8  mTries;
-    u8  mPattern;
-    u8  mPrevPattern;
+    u8  m_touch_count;
+    u8  m_queue_len;
+    u8  m_tries;
+    u8  m_pattern;
+    u8  m_prev_pattern;
     u8  pad_5629[3];
 
-    s32 InitResources();
+    s32 init_resources();
     s32 Behavior();
     s32 Render();
 
-    void DrawWinSpriteB();
-    void UpdateWinSpriteB();
-    void StartWinSpriteB();
-    void DrawWinSpriteA();
-    void UpdateWinSpriteA();
-    void StartWinSpriteA();
-    void DrawTries();
-    void DrawNotes();
-    void DrawPops();
-    void Pop12_Finish(int slot);
-    void Pop12_Fly(int slot);
-    void Pop12_Start(int slot);
-    void Pop12_Update(int slot);
-    void Pop11_Finish(int slot);
-    void Pop11_Fly(int slot);
-    void Pop11_Start(int slot);
-    void Pop11_Update(int slot);
-    void Pop10_Finish(int slot);
-    void Pop10_Fly(int slot);
-    void Pop10_Start(int slot);
-    void Pop10_Update(int slot);
-    void Pop09_Finish(int slot);
-    void Pop09_Fly(int slot);
-    void Pop09_Start(int slot);
-    void Pop09_Update(int slot);
-    void Pop08_Finish(int slot);
-    void Pop08_Fly(int slot);
-    void Pop08_Start(int slot);
-    void Pop08_Update(int slot);
-    void Pop07_Finish(int slot);
-    void Pop07_Fly(int slot);
-    void Pop07_Start(int slot);
-    void Pop07_Update(int slot);
-    void Pop06_Finish(int slot);
-    void Pop06_Fly(int slot);
-    void Pop06_Start(int slot);
-    void Pop06_Update(int slot);
-    void Pop05_Finish(int slot);
-    void Pop05_Fly(int slot);
-    void Pop05_Start(int slot);
-    void Pop05_Update(int slot);
-    void Pop04_Finish(int slot);
-    void Pop04_Fly(int slot);
-    void Pop04_Start(int slot);
-    void Pop04_Update(int slot);
-    void Pop03_Finish(int slot);
-    void Pop03_Fly(int slot);
-    void Pop03_Start(int slot);
-    void Pop03_Update(int slot);
-    void Pop02_Finish(int slot);
-    void Pop02_Fly(int slot);
-    void Pop02_Start(int slot);
-    void Pop02_Update(int slot);
-    void Pop01_Finish(int slot);
-    void Pop01_Fly(int slot);
-    void Pop01_Start(int slot);
-    void Pop01_Update(int slot);
-    void Pop00_Finish(int slot);
-    void Pop00_Fly(int slot);
-    void Pop00_Start(int slot);
-    void Pop00_Update(int slot);
-    void UpdatePops();
-    void SpawnPops(int n);
-    void CheckRoundOver();
-    void CheckPair();
-    void UpdateNotes();
-    void RevealUnmatched();
-    void Note_StateScroll(int slot);
-    void Note_StateClosing(int slot);
-    void Note_StateOpen(int slot);
-    void Note_StateOpening(int idx);
-    void Note_StateWait(int slot);
-    void DealNotes();
-    void ResetRound();
+    void draw_win_sprite_b();
+    void update_win_sprite_b();
+    void start_win_sprite_b();
+    void draw_win_sprite_a();
+    void update_win_sprite_a();
+    void start_win_sprite_a();
+    void draw_tries();
+    void draw_notes();
+    void draw_pops();
+    void pop12_finish(int slot);
+    void pop12_fly(int slot);
+    void pop12_start(int slot);
+    void pop12_update(int slot);
+    void pop11_finish(int slot);
+    void pop11_fly(int slot);
+    void pop11_start(int slot);
+    void pop11_update(int slot);
+    void pop10_finish(int slot);
+    void pop10_fly(int slot);
+    void pop10_start(int slot);
+    void pop10_update(int slot);
+    void pop09_finish(int slot);
+    void pop09_fly(int slot);
+    void pop09_start(int slot);
+    void pop09_update(int slot);
+    void pop08_finish(int slot);
+    void pop08_fly(int slot);
+    void pop08_start(int slot);
+    void pop08_update(int slot);
+    void pop07_finish(int slot);
+    void pop07_fly(int slot);
+    void pop07_start(int slot);
+    void pop07_update(int slot);
+    void pop06_finish(int slot);
+    void pop06_fly(int slot);
+    void pop06_start(int slot);
+    void pop06_update(int slot);
+    void pop05_finish(int slot);
+    void pop05_fly(int slot);
+    void pop05_start(int slot);
+    void pop05_update(int slot);
+    void pop04_finish(int slot);
+    void pop04_fly(int slot);
+    void pop04_start(int slot);
+    void pop04_update(int slot);
+    void pop03_finish(int slot);
+    void pop03_fly(int slot);
+    void pop03_start(int slot);
+    void pop03_update(int slot);
+    void pop02_finish(int slot);
+    void pop02_fly(int slot);
+    void pop02_start(int slot);
+    void pop02_update(int slot);
+    void pop01_finish(int slot);
+    void pop01_fly(int slot);
+    void pop01_start(int slot);
+    void pop01_update(int slot);
+    void pop00_finish(int slot);
+    void pop00_fly(int slot);
+    void pop00_start(int slot);
+    void pop00_update(int slot);
+    void update_pops();
+    void spawn_pops(int n);
+    void check_round_over();
+    void check_pair();
+    void update_notes();
+    void reveal_unmatched();
+    void note_state_scroll(int slot);
+    void note_state_closing(int slot);
+    void note_state_open(int slot);
+    void note_state_opening(int idx);
+    void note_state_wait(int slot);
+    void deal_notes();
+    void reset_round();
 };
 
-typedef char dScMgSound_c_size_must_be_0x562c[sizeof(dScMgSound_c) == 0x562c ? 1 : -1];
+typedef char DScMgSoundCSizeMustBe0x562c[sizeof(dScMgSound_c) == 0x562c ? 1 : -1];
 
 #endif

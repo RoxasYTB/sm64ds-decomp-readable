@@ -51,78 +51,78 @@ struct Ov007Camera;
 #define MOVE_ANIM_SCATTER        6
 
 typedef struct Ov007PickerParams {
-    int pointMass;
+    int point_mass;
     int damping;
-    int minLen;
-    int maxLen;
-    int minTurn;
+    int min_len;
+    int max_len;
+    int min_turn;
     int word14;
 
-    int mergeAngle;
+    int merge_angle;
 
-    int closeFactor;
+    int close_factor;
 } Ov007PickerParams;
 
-typedef char Ov007PickerParams_size_must_be_0x20[sizeof(Ov007PickerParams) == 0x20 ? 1 : -1];
+typedef char Ov007PickerParamsSizeMustBe0x20[sizeof(Ov007PickerParams) == 0x20 ? 1 : -1];
 
 typedef struct Ov007Picker {
     int word00;
     int mode;
 
-    int groupCount;
-    int maxGroups;
-    int maxPoints;
+    int group_count;
+    int max_groups;
+    int max_points;
 
-    int totalPoints;
+    int total_points;
 
-    const int *springConstants;
+    const int *spring_constants;
     const Ov007PickerParams *params;
     Ov007StrokePath *path;
 
-    VecFx32 *pathPoints;
+    VecFx32 *path_points;
 
-    VecFx32 **groupPoints;
-    VecFx32 **groupPointCopies;
+    VecFx32 **group_points;
+    VecFx32 **group_point_copies;
     int word30;
-    Ov007Link ***groupLinks;
+    Ov007Link ***group_links;
     Ov007StrokePath **groups;
-    Ov007PointList **pointLists;
+    Ov007PointList **point_lists;
 
-    Ov007Link **headLinks;
-    Ov007Link **tailLinks;
-    u16 *headLinkGroups;
-    u16 *tailLinkGroups;
-    u16 *headLinkPoints;
-    u16 *tailLinkPoints;
-    int hitGroup;
-    int hitIndex;
-    VecFx32 hitOffset;
-    Ov007Follower *posPoint;
+    Ov007Link **head_links;
+    Ov007Link **tail_links;
+    u16 *head_link_groups;
+    u16 *tail_link_groups;
+    u16 *head_link_points;
+    u16 *tail_link_points;
+    int hit_group;
+    int hit_index;
+    VecFx32 hit_offset;
+    Ov007Follower *pos_point;
     VecFx32 pos;
 
-    VecFx32 restPos;
+    VecFx32 rest_pos;
 
-    VecFx32 posOffset;
-    Ov007Follower *anchorPoint;
+    VecFx32 pos_offset;
+    Ov007Follower *anchor_point;
 
-    VecFx32 anchorPos;
+    VecFx32 anchor_pos;
     Ov007Link *link;
     struct Ov007Camera *camera;
 
-    int limitGroup;
-    int limitIndex;
-    s16 limitFraction;
+    int limit_group;
+    int limit_index;
+    s16 limit_fraction;
 
-    VecFx32 boundsMin;
-    VecFx32 boundsMax;
+    VecFx32 bounds_min;
+    VecFx32 bounds_max;
 #ifdef __cplusplus
-    int AdvanceDrawLimit(int x);
-    void UpdateClampBounds();
+    int advance_draw_limit(int x);
+    void update_clamp_bounds();
 #endif
 } Ov007Picker;
 
-typedef char Ov007Picker_size_must_be_0xd0[sizeof(Ov007Picker) == 0xd0 ? 1 : -1];
-typedef char Ov007Picker_camera_must_be_at_0xa8[(int)&((Ov007Picker *)0)->camera == 0xa8 ? 1 : -1];
+typedef char Ov007PickerSizeMustBe0xd0[sizeof(Ov007Picker) == 0xd0 ? 1 : -1];
+typedef char Ov007PickerCameraMustBeAt0xa8[(int)&((Ov007Picker *)0)->camera == 0xa8 ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
@@ -130,26 +130,26 @@ extern "C" {
 
 struct Ov007Camera;
 
-void Picker_DrawToLimit(Ov007Picker *picker, int half, int a2, int a3);
-int Picker_PullToward(Ov007Picker *picker, VecFx32 *target, int pull, int snapRadius, int reach,
+void picker_draw_to_limit(Ov007Picker *picker, int half, int a2, int a3);
+int picker_pull_toward(Ov007Picker *picker, VecFx32 *target, int pull, int snap_radius, int reach,
                         int scale);
-void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src);
-void Picker_MeasureBlendedLinks(Ov007Picker *picker, int idx, int t);
-void Picker_MeasureGroupLinks(Ov007Picker *picker, int idx, int flag);
-void Picker_MeasureAllLinks(Ov007Picker *picker, int flag);
-void Picker_MeasureRestLinks(Ov007Picker *picker, int idx, int flag);
-void Picker_MeasureAllRestLinks(Ov007Picker *picker, int flag);
-int Picker_CommitStroke(Ov007Picker *picker);
-int Picker_AppendPoint(Ov007Picker *picker, int x, int y, int progress);
-void Picker_Destroy(Ov007Picker *picker);
-void Picker_Clear(Ov007Picker *picker, int flag);
-void Picker_CommitStrokeAt(Ov007Picker *picker, int idx);
-void Picker_FreeGroup(Ov007Picker *picker, int idx);
-void Picker_BuildGroup(Ov007Picker *picker, int idx);
-void Picker_LoadDrawing(Ov007Picker *picker, int count, const int *pointCounts,
-                         const void *xCoords, const void *yCoords,
-                         const int *const *progressThresholds, int mode);
-Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity, struct Ov007Camera *camera, const Ov007PickerParams *params, const int *springConstants);
+void picker_move_grab(Ov007Picker *picker, VecFx32 *src);
+void picker_measure_blended_links(Ov007Picker *picker, int idx, int t);
+void picker_measure_group_links(Ov007Picker *picker, int idx, int flag);
+void picker_measure_all_links(Ov007Picker *picker, int flag);
+void picker_measure_rest_links(Ov007Picker *picker, int idx, int flag);
+void picker_measure_all_rest_links(Ov007Picker *picker, int flag);
+int picker_commit_stroke(Ov007Picker *picker);
+int picker_append_point(Ov007Picker *picker, int x, int y, int progress);
+void picker_destroy(Ov007Picker *picker);
+void picker_clear(Ov007Picker *picker, int flag);
+void picker_commit_stroke_at(Ov007Picker *picker, int idx);
+void picker_free_group(Ov007Picker *picker, int idx);
+void picker_build_group(Ov007Picker *picker, int idx);
+void picker_load_drawing(Ov007Picker *picker, int count, const int *point_counts,
+                         const void *x_coords, const void *y_coords,
+                         const int *const *progress_thresholds, int mode);
+Ov007Picker *picker_create(int max_groups, int max_points, int path_capacity, struct Ov007Camera *camera, const Ov007PickerParams *params, const int *spring_constants);
 
 #ifdef __cplusplus
 }

@@ -1,4 +1,4 @@
-enum d_a_obj_ice_board_AssetId {
+enum DAObjIceBoardAssetId {
     ASSET_OBJ_ICE_BOARD_BMD = 0x0472,
     ASSET_OBJ_ICE_BOARD_KCL = 0x0473
 };
@@ -13,66 +13,66 @@ enum d_a_obj_ice_board_AssetId {
 
 #define OBJ_ICE_BOARD_CLSN_SCALE 0x199
 
-extern ModelFile daObjIceBoard_c_ModelFile;
-extern ClsnFile daObjIceBoard_c_ClsnFile;
+extern ModelFile da_obj_ice_board_c_model_file;
+extern ClsnFile da_obj_ice_board_c_clsn_file;
 
-extern CLPS_Block gIceBoardClps;
+extern CLPSBlock g_ice_board_clps;
 
-daObjIceBoard_c *daObjIceBoard_c_classInit() {
+daObjIceBoard_c *da_obj_ice_board_c_class_init() {
     return new daObjIceBoard_c();
 }
 
-int daObjIceBoard_c::InitResources() {
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(daObjIceBoard_c_ModelFile);
-    mModel.SetFile(modelFile, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+int daObjIceBoard_c::init_resources() {
+    BMDFile *model_file = dExtSimpleModel_c::load_file(da_obj_ice_board_c_model_file);
+    m_model.set_file(model_file, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *clsnFile = dBgW_Kc::LoadFile(daObjIceBoard_c_ClsnFile);
-    mMeshCollider.SetFile(clsnFile, mClsnMat, OBJ_ICE_BOARD_CLSN_SCALE, mAngle.y, gIceBoardClps);
+    KCLFile *clsn_file = dBgW_Kc::load_file(da_obj_ice_board_c_clsn_file);
+    m_mesh_collider.set_file(clsn_file, m_clsn_mat, OBJ_ICE_BOARD_CLSN_SCALE, m_angle.y, g_ice_board_clps);
     return 1;
 }
 
 int daObjIceBoard_c::Behavior() {
-    if (!mMeshCollider.IsEnabled())
-        mMeshCollider.Enable(this);
+    if (!m_mesh_collider.is_enabled())
+        m_mesh_collider.Enable(this);
     return 1;
 }
 
 int daObjIceBoard_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjIceBoard_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjIceBoard_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    daObjIceBoard_c_ModelFile.Release();
-    daObjIceBoard_c_ClsnFile.Release();
+    da_obj_ice_board_c_model_file.Release();
+    da_obj_ice_board_c_clsn_file.Release();
     return 1;
 }
 
-void daObjIceBoard_c::OnGroundPounded(dActor_c &other) {
+void daObjIceBoard_c::on_ground_pounded(dActor_c &other) {
     if (&other == 0)
         return;
     if (other.param1 != PLAYER_CHAR_WARIO)
         return;
-    Kill();
+    kill();
 }
 
-void daObjIceBoard_c::Kill() {
-    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    Particle::System::NewSimple(kPtclIceBreakA, mPos.x, mPos.y, mPos.z);
-    Particle::System::NewSimple(kPtclIceBreakB, mPos.x, mPos.y, mPos.z);
-    Particle::System::NewSimple(kPtclIceBreakC, mPos.x, mPos.y, mPos.z);
-    MarkForDestruction();
+void daObjIceBoard_c::kill() {
+    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Particle::System::new_simple(PTCL_ICE_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
+    Particle::System::new_simple(PTCL_ICE_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
+    Particle::System::new_simple(PTCL_ICE_BREAK_C, m_pos.x, m_pos.y, m_pos.z);
+    mark_for_destruction();
 }
 
-void daObjIceBoard_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    Kill();
+void daObjIceBoard_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    kill();
 }
 
-ModelFile daObjIceBoard_c_ModelFile(ASSET_OBJ_ICE_BOARD_BMD);
-ClsnFile daObjIceBoard_c_ClsnFile(ASSET_OBJ_ICE_BOARD_KCL);
+ModelFile da_obj_ice_board_c_model_file(ASSET_OBJ_ICE_BOARD_BMD);
+ClsnFile da_obj_ice_board_c_clsn_file(ASSET_OBJ_ICE_BOARD_KCL);

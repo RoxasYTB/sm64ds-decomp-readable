@@ -8,9 +8,9 @@ struct Short2 {
     Short2(short x_, short y_) : x(x_), y(y_) {}
     ~Short2() {}
 
-    void SetDiff(const short *a, const short *b);
+    void set_diff(const short *a, const short *b);
 };
 
-typedef char Short2_size_must_be_0x4[sizeof(Short2) == 4 ? 1 : -1];
+typedef char Short2SizeMustBe0x4[sizeof(Short2) == 4 ? 1 : -1];
 
 #endif

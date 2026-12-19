@@ -6,37 +6,37 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daObjTbox_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dCcAc_c mCylinder;
-    s32 mState;
-    u16 mStateTimer;
-    u8 mOrder;
-    u8 mIsLastChest;
+    dExtAnmModel_c m_anm_model;
+    dCcAc_c m_cylinder;
+    s32 m_state;
+    u16 m_state_timer;
+    u8 m_order;
+    u8 m_is_last_chest;
     u8 mStarID;
-    s8 mTrackedStarID;
-    u8 mPad176[0x2];
+    s8 m_tracked_star_id;
+    u8 m_pad176[0x2];
 
     typedef void (daObjTbox_c::*StateFunc)();
 
     virtual ~daObjTbox_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void InitState0();
+    void init_state0();
     void State0();
-    void InitState1();
+    void init_state1();
     void State1();
-    void InitState2();
+    void init_state2();
     void State2();
 
-    void UpdateModelTransform();
-    void SetState(s32 state);
-    void CallStateBehavior();
+    void update_model_transform();
+    void set_state(s32 state);
+    void call_state_behavior();
 };
 
-typedef char daObjTbox_c_size_must_be_0x178[sizeof(daObjTbox_c) == 0x178 ? 1 : -1];
+typedef char DaObjTboxCSizeMustBe0x178[sizeof(daObjTbox_c) == 0x178 ? 1 : -1];
 
 #endif

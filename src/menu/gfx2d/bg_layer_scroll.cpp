@@ -2,7 +2,7 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgLayer::Scroll(int x, int y, u16 tile) {
+void Ov007BgLayer::scroll(int x, int y, u16 tile) {
     int ty;
     char *dst;
     char *src;
@@ -41,8 +41,8 @@ void Ov007BgLayer::Scroll(int x, int y, u16 tile) {
     }
     v = tile;
     MI_CpuFill16(dst, v, width * height * 2);
-    fineScrollX = -rx << 12;
-    fineScrollY = -ry << 12;
+    fine_scroll_x = -rx << 12;
+    fine_scroll_y = -ry << 12;
     if (sw > 0 && sh > 0) {
         for (rx = ty + sh; ty < rx; ty++, sy++) {
             MI_CpuCopy16(src + sy * width * 2 + sx * 2, dst + ty * width * 2 + tx * 2,

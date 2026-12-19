@@ -1,4 +1,4 @@
-enum d_a_obj_km3_dorifu_AssetId {
+enum DAObjKm3DorifuAssetId {
     ASSET_KM3_DAN0_BMD = 0x066f,
     ASSET_KM3_DAN0_KCL = 0x0670,
     ASSET_KM3_DAN1_BMD = 0x0671,
@@ -14,38 +14,38 @@ enum d_a_obj_km3_dorifu_AssetId {
 #include "game/actors/platform/sky_stairs.h"
 #include "engine/file/shared_file_ref.h"
 
-extern CLPS_Block sObjKm3DorifuClps1;
-extern CLPS_Block sObjKm3DorifuClps2;
-extern CLPS_Block sObjKm3DorifuClps0;
+extern CLPSBlock s_obj_km3_dorifu_clps1;
+extern CLPSBlock s_obj_km3_dorifu_clps2;
+extern CLPSBlock s_obj_km3_dorifu_clps0;
 
-extern SharedFilePtr *sKm3DorifuResources[10];
+extern SharedFilePtr *s_km3_dorifu_resources[10];
 
-daObjKm3_Dorifu_c *daObjKm3_Dorifu_c_classInit() {
+daObjKm3_Dorifu_c *da_obj_km3_dorifu_c_class_init() {
     return new daObjKm3_Dorifu_c();
 }
 
-s32 daObjKm3_Dorifu_c::InitResources() {
-    return daObjDorifu_c::InitResources((daObjDorifuResources *)sKm3DorifuResources);
+s32 daObjKm3_Dorifu_c::init_resources() {
+    return daObjDorifu_c::init_resources((DaObjDorifuResources *)s_km3_dorifu_resources);
 }
 
-s32 daObjKm3_Dorifu_c::CleanupResources() {
-    return daObjDorifu_c::CleanupResources((daObjDorifuResources *)sKm3DorifuResources);
+s32 daObjKm3_Dorifu_c::cleanup_resources() {
+    return daObjDorifu_c::cleanup_resources((DaObjDorifuResources *)s_km3_dorifu_resources);
 }
 
-ModelFile gKm3Dan0ModelFile(ASSET_KM3_DAN0_BMD);
-ModelFile gKm3Dan1ModelFile(ASSET_KM3_DAN1_BMD);
-ModelFile gKm3Dan2ModelFile(ASSET_KM3_DAN2_BMD);
-ModelFile gKm3Dan3ModelFile(ASSET_KM3_DAN3_BMD);
-ModelFile gKm3Dan4ModelFile(ASSET_KM3_DAN4_BMD);
-ClsnFile gKm3Dan0CollisionFile(ASSET_KM3_DAN0_KCL);
-ClsnFile gKm3Dan1CollisionFile(ASSET_KM3_DAN1_KCL);
-ClsnFile gKm3Dan2CollisionFile(ASSET_KM3_DAN2_KCL);
-ClsnFile gKm3Dan3CollisionFile(ASSET_KM3_DAN3_KCL);
-ClsnFile gKm3Dan4CollisionFile(ASSET_KM3_DAN4_KCL);
+ModelFile g_km3_dan0_model_file(ASSET_KM3_DAN0_BMD);
+ModelFile g_km3_dan1_model_file(ASSET_KM3_DAN1_BMD);
+ModelFile g_km3_dan2_model_file(ASSET_KM3_DAN2_BMD);
+ModelFile g_km3_dan3_model_file(ASSET_KM3_DAN3_BMD);
+ModelFile g_km3_dan4_model_file(ASSET_KM3_DAN4_BMD);
+ClsnFile g_km3_dan0_collision_file(ASSET_KM3_DAN0_KCL);
+ClsnFile g_km3_dan1_collision_file(ASSET_KM3_DAN1_KCL);
+ClsnFile g_km3_dan2_collision_file(ASSET_KM3_DAN2_KCL);
+ClsnFile g_km3_dan3_collision_file(ASSET_KM3_DAN3_KCL);
+ClsnFile g_km3_dan4_collision_file(ASSET_KM3_DAN4_KCL);
 
-SharedFilePtr *sKm3DorifuResources[10] = {
-    &gKm3Dan0ModelFile, &gKm3Dan0CollisionFile, (SharedFilePtr *)&sObjKm3DorifuClps0,
-    &gKm3Dan1ModelFile, &gKm3Dan1CollisionFile, (SharedFilePtr *)&sObjKm3DorifuClps1,
-    &gKm3Dan2ModelFile, &gKm3Dan2CollisionFile, (SharedFilePtr *)&sObjKm3DorifuClps2,
-    &gKm3Dan3ModelFile,
+SharedFilePtr *s_km3_dorifu_resources[10] = {
+    &g_km3_dan0_model_file, &g_km3_dan0_collision_file, (SharedFilePtr *)&s_obj_km3_dorifu_clps0,
+    &g_km3_dan1_model_file, &g_km3_dan1_collision_file, (SharedFilePtr *)&s_obj_km3_dorifu_clps1,
+    &g_km3_dan2_model_file, &g_km3_dan2_collision_file, (SharedFilePtr *)&s_obj_km3_dorifu_clps2,
+    &g_km3_dan3_model_file,
 };

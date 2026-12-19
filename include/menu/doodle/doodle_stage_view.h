@@ -11,27 +11,27 @@ typedef struct Ov007PickerScene {
 
     Ov007MenuState *states[4];
 
-    int totalPoints;
+    int total_points;
 
-    int totalStrokeTime;
+    int total_stroke_time;
 
-    int springSet;
+    int spring_set;
 
-    int introVariant;
-    int restartCount;
+    int intro_variant;
+    int restart_count;
 
-    int idleFrames;
+    int idle_frames;
     int strokeCount;
 
-    int awaitingTap;
+    int awaiting_tap;
 
     int strokeTime;
 
-    int replayFrames;
-    s32 tweenOut[2];
+    int replay_frames;
+    s32 tween_out[2];
     Ov007Tween *tweens[2];
 } Ov007PickerScene;
 
-typedef char Ov007PickerScene_size_must_be_0x4c[sizeof(Ov007PickerScene) == 0x4c ? 1 : -1];
+typedef char Ov007PickerSceneSizeMustBe0x4c[sizeof(Ov007PickerScene) == 0x4c ? 1 : -1];
 
 #endif

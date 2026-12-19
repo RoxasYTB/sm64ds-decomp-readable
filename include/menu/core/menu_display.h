@@ -29,11 +29,11 @@
 
 typedef struct Ov007Palette {
     const u16 *colors;
-    u16 colorCount;
+    u16 color_count;
     u8 reserved;
 #ifdef __cplusplus
-    static Ov007Palette *Create(const u16 *colors, int colorCount);
-    static Ov007Palette *CreateFromFile(int x);
+    static Ov007Palette *create(const u16 *colors, int color_count);
+    static Ov007Palette *create_from_file(int x);
     void Load(int target, unsigned int row, int skip);
 #endif
 } Ov007Palette;
@@ -45,46 +45,46 @@ typedef struct Ov007CharRecord {
     u8 height;
     u8 reserved;
 #ifdef __cplusplus
-    static Ov007CharRecord *Create(const void *tiles, int width, int height, int is8bpp);
-    static Ov007CharRecord *CreateFromFile(int charFile);
+    static Ov007CharRecord *create(const void *tiles, int width, int height, int is8bpp);
+    static Ov007CharRecord *create_from_file(int char_file);
     void Load(int target, unsigned int offset);
 #endif
 } Ov007CharRecord;
 
 typedef struct Ov007Display {
-    Ov007OamList *oamListMain;
-    Ov007OamList *oamListSub;
+    Ov007OamList *oam_list_main;
+    Ov007OamList *oam_list_sub;
 
-    Ov007BgList *bgListMain;
-    Ov007BgList *bgListSub;
+    Ov007BgList *bg_list_main;
+    Ov007BgList *bg_list_sub;
 
-    void *oamMain;
-    void *oamSub;
-    int transitionCount;
+    void *oam_main;
+    void *oam_sub;
+    int transition_count;
     Ov007Transition **transitions;
-    int characterCount;
+    int character_count;
     Ov007CharRecord **characters;
-    int paletteCount;
+    int palette_count;
     Ov007Palette **palettes;
-    int bgLayerCount;
-    Ov007BgLayer **bgLayers;
-    int spriteBankCount;
-    Ov007SpriteBank **spriteBanks;
-    int oamNodeCount;
-    Ov007OamNode **oamNodes;
+    int bg_layer_count;
+    Ov007BgLayer **bg_layers;
+    int sprite_bank_count;
+    Ov007SpriteBank **sprite_banks;
+    int oam_node_count;
+    Ov007OamNode **oam_nodes;
 #ifdef __cplusplus
-    void AllocBgLayers(int n);
-    void AllocCharsAndPalettes(int charCount, int paletteCount);
-    void AllocSpriteBanks(int n);
-    void ApplyBgLists();
-    void CopyOamBuffers();
-    static Ov007Display *Create(int maskMain, int maskSub);
-    void Destroy();
+    void alloc_bg_layers(int n);
+    void alloc_chars_and_palettes(int charCount, int palette_count);
+    void alloc_sprite_banks(int n);
+    void apply_bg_lists();
+    void copy_oam_buffers();
+    static Ov007Display *create(int mask_main, int mask_sub);
+    void destroy();
 #endif
 } Ov007Display;
 
-typedef char Ov007Palette_size_must_be_0x8[sizeof(Ov007Palette) == 0x8 ? 1 : -1];
-typedef char Ov007CharRecord_size_must_be_0xc[sizeof(Ov007CharRecord) == 0xc ? 1 : -1];
-typedef char Ov007Display_size_must_be_0x48[sizeof(Ov007Display) == 0x48 ? 1 : -1];
+typedef char Ov007PaletteSizeMustBe0x8[sizeof(Ov007Palette) == 0x8 ? 1 : -1];
+typedef char Ov007CharRecordSizeMustBe0xc[sizeof(Ov007CharRecord) == 0xc ? 1 : -1];
+typedef char Ov007DisplaySizeMustBe0x48[sizeof(Ov007Display) == 0x48 ? 1 : -1];
 
 #endif

@@ -8,21 +8,21 @@
 #ifdef __cplusplus
 
 struct daObjClock_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    u8 mHandIndex;
+    dExtSimpleModel_c m_model;
+    u8 m_hand_index;
     u8 pad_125[0x3];
 
     virtual ~daObjClock_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjClock_c_size_must_be_0x128[sizeof(daObjClock_c) == 0x128 ? 1 : -1];
+typedef char DaObjClockCSizeMustBe0x128[sizeof(daObjClock_c) == 0x128 ? 1 : -1];
 
 #endif
 

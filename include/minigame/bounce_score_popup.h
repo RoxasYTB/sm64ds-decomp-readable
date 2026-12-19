@@ -7,7 +7,7 @@ struct Jump2PopupLink {
     Jump2PopupLink *next;
 
     void Link();
-    void Unlink();
+    void unlink();
 };
 
 struct Jump2Popup : Jump2PopupLink {
@@ -15,7 +15,7 @@ struct Jump2Popup : Jump2PopupLink {
     ~Jump2Popup();
 
     int x, y;
-    int targetX, targetY;
+    int target_x, target_y;
     Vector2 speed;
     short life;
     short number;
@@ -23,12 +23,12 @@ struct Jump2Popup : Jump2PopupLink {
 
     short _22;
 
-    void Spawn(int, int, int);
+    void spawn(int, int, int);
     void Tick();
-    void DrawNumber();
+    void draw_number();
 };
 
-typedef char Jump2PopupLink_size_must_be_0x4[sizeof(Jump2PopupLink) == 0x4 ? 1 : -1];
-typedef char Jump2Popup_size_must_be_0x24[sizeof(Jump2Popup) == 0x24 ? 1 : -1];
+typedef char Jump2PopupLinkSizeMustBe0x4[sizeof(Jump2PopupLink) == 0x4 ? 1 : -1];
+typedef char Jump2PopupSizeMustBe0x24[sizeof(Jump2Popup) == 0x24 ? 1 : -1];
 
 #endif

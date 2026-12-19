@@ -10,28 +10,28 @@
 #include "game/actor/terrain_actor.h"
 
 struct daDgr_c : dBgActor_c {
-    s32 mBasePosY;
-    s16 mAngleXSpeed;
-    u16 mPhaseTimer;
-    s8 mRollStage;
-    u8 mRollDir;
+    s32 m_base_pos_y;
+    s16 m_angle_x_speed;
+    u16 m_phase_timer;
+    s8 m_roll_stage;
+    u8 m_roll_dir;
     u8 pad_32a[0x2];
-    u32 mDustParticle1;
-    u32 mDustParticle2;
+    u32 m_dust_particle1;
+    u32 m_dust_particle2;
 
     virtual ~daDgr_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    int EnableClsnNearEgg();
-    void UpdateClsnMatrix();
-    void UpdateModelMatrix();
+    int enable_clsn_near_egg();
+    void update_clsn_matrix();
+    void update_model_matrix();
 };
 
-typedef char daDgr_c_size_must_be_0x334[sizeof(daDgr_c) == 0x334 ? 1 : -1];
+typedef char DaDgrCSizeMustBe0x334[sizeof(daDgr_c) == 0x334 ? 1 : -1];
 
 #endif
 

@@ -10,24 +10,24 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daTBasket_c : dEnemyBase_c {
-    dCcAc_c           mdCcAc_c;
-    dBgCh_Actr                 mWithMeshClsn;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c                  mShadowModel;
+    dCcAc_c           md_cc_ac_c;
+    dBgCh_Actr                 m_with_mesh_clsn;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c                  m_shadow_model;
     s32                          mParticleID;
-    u16 mSoundTimer;
-    u8                           mMuteSecretSound;
+    u16 m_sound_timer;
+    u8                           m_mute_secret_sound;
     u8  pad_37f[0x1];
 
     virtual ~daTBasket_c();
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateBasketShadow();
+    void update_basket_shadow();
 };
 
-typedef char daTBasket_c_size_must_be_0x380[sizeof(daTBasket_c) == 0x380 ? 1 : -1];
+typedef char DaTBasketCSizeMustBe0x380[sizeof(daTBasket_c) == 0x380 ? 1 : -1];
 
 #endif

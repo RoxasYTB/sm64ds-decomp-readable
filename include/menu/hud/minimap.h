@@ -5,76 +5,76 @@
 #include "game/framework/process_base.h"
 
 struct dMap_c : dBase_c {
-    s32 mBgMatrixA;
-    s32 mBgMatrixB;
-    s32 mBgMatrixC;
-    s32 mBgMatrixD;
-    s32 mMapCenterX;
-    s32 mMapCenterY;
+    s32 m_bg_matrix_a;
+    s32 m_bg_matrix_b;
+    s32 m_bg_matrix_c;
+    s32 m_bg_matrix_d;
+    s32 m_map_center_x;
+    s32 m_map_center_y;
     u8  pad_068[0x8];
-    s32 mPlayerIconX[4];
-    s32 mPlayerIconY[4];
+    s32 m_player_icon_x[4];
+    s32 m_player_icon_y[4];
 
-    s32 mUnusedWord0;
-    s32 mUnusedWord1;
-    s32 mUnusedWord2;
-    s32 mUnusedWord3;
-    s32 mStarIconX[12];
-    s32 mStarIconY[12];
-    s32 mCapIconX[9];
-    s32 mCapIconY[9];
+    s32 m_unused_word0;
+    s32 m_unused_word1;
+    s32 m_unused_word2;
+    s32 m_unused_word3;
+    s32 m_star_icon_x[12];
+    s32 m_star_icon_y[12];
+    s32 m_cap_icon_x[9];
+    s32 m_cap_icon_y[9];
     u8  pad_148[0x30];
-    s32 mStarKeyIconX;
-    s32 mStarKeyIconY;
-    s32 mSpikeBombIconX[8];
-    s32 mSpikeBombIconY[8];
+    s32 m_star_key_icon_x;
+    s32 m_star_key_icon_y;
+    s32 m_spike_bomb_icon_x[8];
+    s32 m_spike_bomb_icon_y[8];
     u8  pad_1c0[0x14];
-    s32 mScale;
-    s32 mMapWidth;
-    s32 mMapCenterOffset;
+    s32 m_scale;
+    s32 m_map_width;
+    s32 m_map_center_offset;
 
-    Vector3 mMapOrigin;
-    s32 mUnusedMapWord;
-    s32 mCurrentScale;
+    Vector3 m_map_origin;
+    s32 m_unused_map_word;
+    s32 m_current_scale;
 
-    Vector3 mMapCenterWorld;
+    Vector3 m_map_center_world;
 
-    s32 mArrowMatrixA;
-    s32 mArrowMatrixB;
-    s32 mArrowMatrixC;
-    s32 mArrowMatrixD;
-    s32 mArrowScale;
-    s32 mTargetInvScale;
-    s32 mInvScale;
-    s16 mAngle;
-    s8 mPlayerMapIDs[4];
-    s8 mStarMapIDs[12];
+    s32 m_arrow_matrix_a;
+    s32 m_arrow_matrix_b;
+    s32 m_arrow_matrix_c;
+    s32 m_arrow_matrix_d;
+    s32 m_arrow_scale;
+    s32 m_target_inv_scale;
+    s32 m_inv_scale;
+    s16 m_angle;
+    s8 m_player_map_i_ds[4];
+    s8 m_star_map_i_ds[12];
 
-    u8 mStarIconAnimFrame[12];
-    s8 mCapMapIDs[9];
+    u8 m_star_icon_anim_frame[12];
+    s8 m_cap_map_i_ds[9];
     u8  pad_243[0x5];
-    s8 mStarKeyMapID;
-    s8 mSpikeBombMapIDs[8];
-    u8 mArrowType;
+    s8 m_star_key_map_id;
+    s8 m_spike_bomb_map_i_ds[8];
+    u8 m_arrow_type;
     u8  pad_252[0x2];
-    u8 mTouchCircleTimer;
-    u8 mInIntroCutscene;
+    u8 m_touch_circle_timer;
+    u8 m_in_intro_cutscene;
 
-    u8 mStarKeyBlinkTimer;
+    u8 m_star_key_blink_timer;
 
     virtual ~dMap_c();
 
     int Behavior();
-    static void FixTHIPaintingRoomPos(Vector3 & v_);
-    static void UpdateLevelSpecific();
-    static void GetPosOnMinimap(Vector3 *, Vector3 *, fx32, short, Vector3 *);
-    static void GetPosFromMinimapPos(Vector3 &, Vector3 &, fx32, short, Vector3 &);
-    int InitResources();
+    static void fix_thi_painting_room_pos(Vector3 & v_);
+    static void update_level_specific();
+    static void get_pos_on_minimap(Vector3 *, Vector3 *, fx32, short, Vector3 *);
+    static void get_pos_from_minimap_pos(Vector3 &, Vector3 &, fx32, short, Vector3 &);
+    int init_resources();
     int Render();
-    s32 CleanupResources();
-    void OnPendingDestroy();
+    s32 cleanup_resources();
+    void on_pending_destroy();
 };
 
-typedef char Minimap_size_must_be_0x258[sizeof(dMap_c) == 0x258 ? 1 : -1];
+typedef char MinimapSizeMustBe0x258[sizeof(dMap_c) == 0x258 ? 1 : -1];
 
 #endif

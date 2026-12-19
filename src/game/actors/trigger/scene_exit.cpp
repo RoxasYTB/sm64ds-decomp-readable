@@ -14,26 +14,26 @@
 #define ACTOR_DOKAN 298
 
 extern "C" {
-void StartExitFaderWipe(int);
+void start_exit_fader_wipe(int);
 }
-void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
-int IsStarCollectedInLevel(signed char levelID, int starID);
+void load_level(int level_id, u32 entrance_id, int star_id, u32 arg3, s8 return_state);
+int is_star_collected_in_level(signed char level_id, int star_id);
 
-extern u8 gLevelEntryBand;
-extern unsigned char gLocalPlayerId;
-extern daPly_c *gPlayers[];
-extern signed char gNextSublevel;
-extern signed char gCurrentSublevel;
-extern unsigned char gCurrentStarId;
-extern dCamera_c *gCamera;
-extern dFdColor_c gSceneColorFader;
+extern u8 g_level_entry_band;
+extern unsigned char g_local_player_id;
+extern daPly_c *g_players[];
+extern signed char g_next_sublevel;
+extern signed char g_current_sublevel;
+extern unsigned char g_current_star_id;
+extern dCamera_c *g_camera;
+extern dFdColor_c g_scene_color_fader;
 
-daChScene_c *daChScene_c_classInit() {
+daChScene_c *da_ch_scene_c_class_init() {
     return new daChScene_c();
 }
 
-extern "C" SpawnInfo<daChScene_c> g_profile_CH_SCENE = {
-    daChScene_c_classInit,
+extern "C" SpawnInfo<daChScene_c> g_profile_ch_scene = {
+    da_ch_scene_c_class_init,
     0x015d,
     0x015d,
     0,
@@ -43,125 +43,125 @@ extern "C" SpawnInfo<daChScene_c> g_profile_CH_SCENE = {
     0,
 };
 
-s32 daChScene_c::InitResources() {
-    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && gCurrentStarId != 1) {
-        if (IsStarCollectedInLevel(SUBLEVEL_KAIZOKU_IRIE, 1) != 0)
+s32 daChScene_c::init_resources() {
+    if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE && g_current_star_id != 1) {
+        if (is_star_collected_in_level(SUBLEVEL_KAIZOKU_IRIE, 1) != 0)
             return 0;
     }
 
     if ((unsigned char)(param1 >> 24) == SUBLEVEL_WATER_LAND) {
-        if (IsStarCollectedInLevel(SUBLEVEL_WATER_LAND, 1) != 0) {
-            mPos.x += FX32_CONST(2050);
+        if (is_star_collected_in_level(SUBLEVEL_WATER_LAND, 1) != 0) {
+            m_pos.x += FX32_CONST(2050);
         }
     }
 
-    if (gCurrentSublevel == SUBLEVEL_HORISOKO) {
-        mScale.x = FX32_CONST(11200);
-        mScale.y = FX32_CONST(12800);
-    } else if (gCurrentSublevel == SUBLEVEL_RAINBOW_MARIO) {
-        mScale.x = FX32_CONST(16000);
-        mScale.y = FX32_CONST(16000);
+    if (g_current_sublevel == SUBLEVEL_HORISOKO) {
+        m_scale.x = FX32_CONST(11200);
+        m_scale.y = FX32_CONST(12800);
+    } else if (g_current_sublevel == SUBLEVEL_RAINBOW_MARIO) {
+        m_scale.x = FX32_CONST(16000);
+        m_scale.y = FX32_CONST(16000);
     } else {
-        mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
-        mScale.y = (((param1 >> 4) & 15) + 1) * FX32_CONST(100);
+        m_scale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
+        m_scale.y = (((param1 >> 4) & 15) + 1) * FX32_CONST(100);
     }
 
-    if (mAngle.x == 0) {
-        mScale.x += FX32_CONST(100);
-        mScale.y += FX32_CONST(100);
-        mPos.y -= FX32_CONST(50);
+    if (m_angle.x == 0) {
+        m_scale.x += FX32_CONST(100);
+        m_scale.y += FX32_CONST(100);
+        m_pos.y -= FX32_CONST(50);
     }
 
-    Matrix4x3_FromTranslation(&mInvMat, mPos.x, mPos.y, mPos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&mInvMat, -mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&mInvMat, -mAngle.x);
-    MTX_Inverse43(&mInvMat, &mInvMat);
+    matrix4_x3_from_translation(&m_inv_mat, m_pos.x, m_pos.y, m_pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&m_inv_mat, -m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&m_inv_mat, -m_angle.x);
+    MTX_Inverse43(&m_inv_mat, &m_inv_mat);
 
-    mPos.y += mScale.y >> 1;
+    m_pos.y += m_scale.y >> 1;
     return 1;
 }
 
 s32 daChScene_c::Behavior() {
     Vector3 out1;
     Vector3 out2;
-    daPly_c *player = gPlayers[gLocalPlayerId];
-    if (mHorzSpeed != 0) {
-        MTX_MultVec43(&player->mPos, &mInvMat, &out1);
-        if (out1.z > mHorzSpeed || out1.z < -FX32_CONST(768)) {
-            out1.z = mHorzSpeed;
-            gScratchMtx = mInvMat;
-            MTX_Inverse43(&gScratchMtx, &gScratchMtx);
-            MTX_MultVec43(&out1, &gScratchMtx, &player->mPos);
+    daPly_c *player = g_players[g_local_player_id];
+    if (m_horz_speed != 0) {
+        MTX_MultVec43(&player->m_pos, &m_inv_mat, &out1);
+        if (out1.z > m_horz_speed || out1.z < -FX32_CONST(768)) {
+            out1.z = m_horz_speed;
+            g_scratch_mtx = m_inv_mat;
+            MTX_Inverse43(&g_scratch_mtx, &g_scratch_mtx);
+            MTX_MultVec43(&out1, &g_scratch_mtx, &player->m_pos);
         }
-        mHorzSpeed -= FX32_CONST(32);
-        if (mHorzSpeed < -FX32_CONST(768)) {
-            mHorzSpeed = -FX32_CONST(768);
-            if (gNextSublevel < 0) {
-                LoadDestinationLevel();
-                dScene_c::SetAndStopColorFader();
-                gSceneColorFader.color = GX_RGB(31, 31, 31);
+        m_horz_speed -= FX32_CONST(32);
+        if (m_horz_speed < -FX32_CONST(768)) {
+            m_horz_speed = -FX32_CONST(768);
+            if (g_next_sublevel < 0) {
+                load_destination_level();
+                dScene_c::set_and_stop_color_fader();
+                g_scene_color_fader.color = GX_RGB(31, 31, 31);
             }
         }
     } else {
-        if (gNextSublevel < 0) {
-            if (player->IsStateEnteringLevel() == 0) {
-                MTX_MultVec43(&player->mPos, &mInvMat, &out2);
+        if (g_next_sublevel < 0) {
+            if (player->is_state_entering_level() == 0) {
+                MTX_MultVec43(&player->m_pos, &m_inv_mat, &out2);
                 {
                     int a = out2.x;
                     if (a < 0)
                         a = -a;
-                    if (a <= mScale.x) {
-                        if (out2.y >= 0 && out2.y <= mScale.y) {
-                            if ((out2.z ^ mScale.z) < 0) {
+                    if (a <= m_scale.x) {
+                        if (out2.y >= 0 && out2.y <= m_scale.y) {
+                            if ((out2.z ^ m_scale.z) < 0) {
                                 dCamera_c *cam;
-                                mAngle.z = 0;
+                                m_angle.z = 0;
                                 if (out2.y > FX32_CONST(256)) {
-                                    mAngle.z = 2;
+                                    m_angle.z = 2;
                                 } else if (out2.y > FX32_CONST(96)) {
-                                    mAngle.z = 1;
+                                    m_angle.z = 1;
                                 }
-                                cam = gCamera;
-                                if (player->IsInNoControlKind(PLAYER_NOCTRL_ENTER_DOOR)) {
-                                    LoadDestinationLevel();
-                                    StartExitFaderWipe(6);
-                                    cam->SetFlag_3();
+                                cam = g_camera;
+                                if (player->is_in_no_control_kind(PLAYER_NOCTRL_ENTER_DOOR)) {
+                                    load_destination_level();
+                                    start_exit_fader_wipe(6);
+                                    cam->set_flag_3();
                                 } else {
-                                    player->SetNoControlState(PLAYER_NOCTRL_WARP, -1, 0);
-                                    if (mAngle.x != 0) {
+                                    player->set_no_control_state(PLAYER_NOCTRL_WARP, -1, 0);
+                                    if (m_angle.x != 0) {
                                         dActor_c *o;
-                                        LoadDestinationLevel();
-                                        StartExitFaderWipe(5);
-                                        cam->SetFlag_3();
-                                        o = dActor_c::FindWithActorID(ACTOR_DOKAN, 0);
+                                        load_destination_level();
+                                        start_exit_fader_wipe(5);
+                                        cam->set_flag_3();
+                                        o = dActor_c::find_with_actor_id(ACTOR_DOKAN, 0);
                                         while (o != 0) {
-                                            if (Vec3_Dist(&o->mPos, &mPos) < FX32_CONST(300))
+                                            if (vec3_dist(&o->m_pos, &m_pos) < FX32_CONST(300))
                                                 break;
-                                            o = dActor_c::FindWithActorID(ACTOR_DOKAN, o);
+                                            o = dActor_c::find_with_actor_id(ACTOR_DOKAN, o);
                                         }
                                         if (o != 0) {
-                                            Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
-                                        } else if (gNextSublevel == SUBLEVEL_CAVE) {
-                                            Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
+                                            sound_play_bank2_2_d(NCS_SE_SYS_DOKAN_IN);
+                                        } else if (g_next_sublevel == SUBLEVEL_CAVE) {
+                                            sound_play_bank2_2_d(NCS_SE_SYS_DECIDE);
                                         } else {
-                                            Sound_PlayBank2_2D(NCS_SE_SYS_PIPEWARP);
+                                            sound_play_bank2_2_d(NCS_SE_SYS_PIPEWARP);
                                         }
                                     } else {
                                         int t = (signed char)(int)((param1 >> 24));
                                         if (t == SUBLEVEL_CLOCK_TOWER || t == SUBLEVEL_WATER_LAND) {
-                                            LoadDestinationLevel();
-                                            dScene_c::SetAndStopColorFader();
-                                            gSceneColorFader.color = GX_RGB(31, 31, 31);
+                                            load_destination_level();
+                                            dScene_c::set_and_stop_color_fader();
+                                            g_scene_color_fader.color = GX_RGB(31, 31, 31);
                                         }
-                                        mHorzSpeed = out2.z;
-                                        cam->LookAtExit(*this);
-                                        Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
+                                        m_horz_speed = out2.z;
+                                        cam->look_at_exit(*this);
+                                        sound_play_bank2_2_d(NCS_SE_SYS_DECIDE);
                                     }
                                 }
                             }
                         }
                     }
                 }
-                mScale.z = out2.z;
+                m_scale.z = out2.z;
             }
         }
     }
@@ -172,20 +172,20 @@ s32 daChScene_c::Render() {
     return 1;
 }
 
-void daChScene_c::OnPendingDestroy() {}
+void daChScene_c::on_pending_destroy() {}
 
-s32 daChScene_c::CleanupResources() {
+s32 daChScene_c::cleanup_resources() {
     return 1;
 }
 
-void daChScene_c::LoadDestinationLevel() {
-    gLevelEntryBand = (u8)mAngle.z;
+void daChScene_c::load_destination_level() {
+    g_level_entry_band = (u8)m_angle.z;
     {
         u32 v = param1;
         u32 hi = v >> 24;
         u32 mid = (v >> 8) & 0xff;
         if (mid == 0xff )
             mid = -1;
-        LoadLevel((s8)hi, (u8)(v >> 16), -1, 0, (s8)mid);
+        load_level((s8)hi, (u8)(v >> 16), -1, 0, (s8)mid);
     }
 }

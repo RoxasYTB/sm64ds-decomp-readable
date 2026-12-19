@@ -10,11 +10,11 @@ extern "C" {
 
 typedef void (*AsyncJobCallback)(int argument);
 
-int AsyncJob_Start(AsyncJobCallback callback, int argument, int priority, void *stackBase,
+int async_job_start(AsyncJobCallback callback, int argument, int priority, void *stack_base,
                   int stackSize);
 
-void RunBootJob(int unused);
-void LoadMultiBootResources(int unused);
+void run_boot_job(int unused);
+void load_multi_boot_resources(int unused);
 
 #ifdef __cplusplus
 }

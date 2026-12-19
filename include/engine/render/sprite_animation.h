@@ -11,11 +11,11 @@ typedef struct OamAnimFrame {
 struct OamAnimation {
     const OamAnimFrame *frames;
     s32 tile;
-    s32 scaleX;
-    s32 scaleY;
+    s32 scale_x;
+    s32 scale_y;
     s32 frameCount;
     s32 frame;
-    s32 frameDuration;
+    s32 frame_duration;
     s32 elapsed;
     s16 rotation;
     s8  palette;
@@ -35,16 +35,16 @@ struct OamAnimation {
 #endif
 };
 
-typedef char OamAnimFrame_size_must_be_8[sizeof(OamAnimFrame) == 8 ? 1 : -1];
-typedef char OamAnimation_size_must_be_0x2c[sizeof(struct OamAnimation) == 0x2c ? 1 : -1];
+typedef char OamAnimFrameSizeMustBe8[sizeof(OamAnimFrame) == 8 ? 1 : -1];
+typedef char OamAnimationSizeMustBe0x2c[sizeof(struct OamAnimation) == 0x2c ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-int OamAnimation_SetFrame(struct OamAnimation *, int);
-int OamAnimation_Restart(struct OamAnimation *);
-void OamAnimation_Update(struct OamAnimation *);
+int oam_animation_set_frame(struct OamAnimation *, int);
+int oam_animation_restart(struct OamAnimation *);
+void oam_animation_update(struct OamAnimation *);
 
 #ifdef __cplusplus
 }

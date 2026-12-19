@@ -5,29 +5,29 @@
 
 struct fBase_c;
 
-struct fLiNdBa_c {
-    fLiNdBa_c *prev;
-    fLiNdBa_c *next;
+struct FLiNdBaC {
+    FLiNdBaC *prev;
+    FLiNdBaC *next;
     fBase_c *owner;
 
-    fLiNdBa_c(fBase_c *owner_) : prev(0), next(0), owner(owner_) {}
-    ~fLiNdBa_c();
+    FLiNdBaC(fBase_c *owner_) : prev(0), next(0), owner(owner_) {}
+    ~FLiNdBaC();
 };
 
-typedef char fLiNdBa_c_size_must_be_0x0c[
-    sizeof(fLiNdBa_c) == 0x0c ? 1 : -1];
+typedef char FLiNdBaCSizeMustBe0x0c[
+    sizeof(FLiNdBaC) == 0x0c ? 1 : -1];
 
-struct fLiNdBaPr_c {
-    fLiNdBaPr_c *prev;
-    fLiNdBaPr_c *next;
+struct FLiNdBaPrC {
+    FLiNdBaPrC *prev;
+    FLiNdBaPrC *next;
     fBase_c *owner;
-    u16 currentPriority;
-    u16 nextPriority;
+    u16 current_priority;
+    u16 next_priority;
 
-    ~fLiNdBaPr_c();
+    ~FLiNdBaPrC();
 };
 
-typedef char fLiNdBaPr_c_size_must_be_0x10[
-    sizeof(fLiNdBaPr_c) == 0x10 ? 1 : -1];
+typedef char FLiNdBaPrCSizeMustBe0x10[
+    sizeof(FLiNdBaPrC) == 0x10 ? 1 : -1];
 
 #endif

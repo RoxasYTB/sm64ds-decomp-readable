@@ -3,9 +3,9 @@
 #include "base_types.h"
 
 namespace Event {
-s32 ClearBit(u32 bit);
-void SetBit(u32 bit);
-s32 GetBit(u32 bit);
+s32 clear_bit(u32 bit);
+void set_bit(u32 bit);
+s32 get_bit(u32 bit);
 }
 
 enum EventBit {

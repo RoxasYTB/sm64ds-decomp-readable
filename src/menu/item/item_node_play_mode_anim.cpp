@@ -7,14 +7,14 @@
 #include "menu/item/menu_item.h"
 
 typedef char
-    Ov007Work_selectedSlot_must_be_at_0x58[(int)&((Ov007Work *)0)->selectedSlot == 0x58 ? 1 : -1];
+    Ov007WorkSelectedSlotMustBeAt0x58[(int)&((Ov007Work *)0)->selected_slot == 0x58 ? 1 : -1];
 
-void Ov007ItemNode::PlayModeAnim() {
+void Ov007ItemNode::play_mode_anim() {
     Ov007Item *item = this->item;
     u16 id = item->id;
-    int ticks = item->state->stateTicks;
-    Ov007Work *work = gMenuWork;
-    short mode = work->states[STATES_BUTTONS]->currentState;
+    int ticks = item->state->state_ticks;
+    Ov007Work *work = g_menu_work;
+    short mode = work->states[STATES_BUTTONS]->current_state;
 
     if (id != ITEM_NODE_BANNER)
         return;
@@ -23,40 +23,40 @@ void Ov007ItemNode::PlayModeAnim() {
 
     switch (mode) {
     case BUTTONS_TITLE:
-        Sprite_SetAnimation(node, BANNER_ANIM_TITLE, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_TITLE, 0, 0, 0);
         break;
     case BUTTONS_SETTINGS:
-        Sprite_SetAnimation(node, BANNER_ANIM_SETTINGS, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_SETTINGS, 0, 0, 0);
         break;
     case BUTTONS_PICKER_DRAW:
-        Sprite_SetAnimation(node, BANNER_ANIM_PICKER_DRAW, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_PICKER_DRAW, 0, 0, 0);
         break;
     case BUTTONS_PICKER_SHOW:
-        Sprite_SetAnimation(node, BANNER_ANIM_PICKER_SHOW, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_PICKER_SHOW, 0, 0, 0);
         break;
     case BUTTONS_PICKER_ENTRY:
-        if (work->transitionMode == 1)
-            Sprite_SetAnimation(node, BANNER_ANIM_PICKER_SHOW, 0, 0, 0);
+        if (work->transition_mode == 1)
+            sprite_set_animation(node, BANNER_ANIM_PICKER_SHOW, 0, 0, 0);
         else
-            Sprite_SetAnimation(node, BANNER_ANIM_PICKER_DRAW, 0, 0, 0);
+            sprite_set_animation(node, BANNER_ANIM_PICKER_DRAW, 0, 0, 0);
         break;
     case BUTTONS_FILE_ACTIONS:
-        Sprite_SetAnimation(node, BANNER_ANIM_FILE_ACTIONS, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_FILE_ACTIONS, 0, 0, 0);
         break;
     case BUTTONS_FILE_SLOTS:
-        Sprite_SetAnimation(node, BANNER_ANIM_FILE_SLOTS, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_FILE_SLOTS, 0, 0, 0);
         break;
     case BUTTONS_RECORDS_PICK:
-        Sprite_SetAnimation(node, BANNER_ANIM_RECORDS_PICK, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_RECORDS_PICK, 0, 0, 0);
         break;
     case BUTTONS_COPY:
-        if (work->selectedSlot == -1)
-            Sprite_SetAnimation(node, BANNER_ANIM_COPY_SOURCE, 0, 0, 0);
+        if (work->selected_slot == -1)
+            sprite_set_animation(node, BANNER_ANIM_COPY_SOURCE, 0, 0, 0);
         else
-            Sprite_SetAnimation(node, BANNER_ANIM_COPY_TARGET, 0, 0, 0);
+            sprite_set_animation(node, BANNER_ANIM_COPY_TARGET, 0, 0, 0);
         break;
     case BUTTONS_ERASE:
-        Sprite_SetAnimation(node, BANNER_ANIM_ERASE, 0, 0, 0);
+        sprite_set_animation(node, BANNER_ANIM_ERASE, 0, 0, 0);
         break;
     }
 }

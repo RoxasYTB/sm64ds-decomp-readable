@@ -15,75 +15,75 @@
 #define DISPCNT_BG0_3D 8
 #define OAM_HIDDEN_ENTRY 0xc0
 
-extern "C" void Sound_SetOutputEffect(int mode);
-extern "C" void DisplayPowerOnStub(void);
-extern "C" void FrameStartHookStub(void);
-extern "C" void DisplayInitHookStub(void);
-extern void ResetMatrixStacks(void);
-extern void Initialise3dGraphicsAndView(void);
-extern void AdvanceTransitionFader(void);
-extern void AdvanceActiveSceneFader(void);
-extern void AdvanceSoftResetFader(void);
-extern "C" int Are3dEnginesPowered(void);
+extern "C" void sound_set_output_effect(int mode);
+extern "C" void display_power_on_stub(void);
+extern "C" void frame_start_hook_stub(void);
+extern "C" void display_init_hook_stub(void);
+extern void reset_matrix_stacks(void);
+extern void initialise3_d_graphics_and_view(void);
+extern void advance_transition_fader(void);
+extern void advance_active_scene_fader(void);
+extern void advance_soft_reset_fader(void);
+extern "C" int are3_d_engines_powered(void);
 
 class dFdBrightness_c;
 
-u8 g3dEnginesPowered = 1;
+u8 g3_d_engines_powered = 1;
 
-u8 gSubScreenLayers;
-u8 gSubScreenWindows;
-u8 gMainScreenLayers;
-u8 gMainScreenWindows;
-u8 g3dSwapPending;
-short gBg0HOffset;
-short gBg0VOffset;
-short gSubBg2VOffset;
-short gSubBg3HOffset;
-short gBg2VOffset;
-short gSubBg2HOffset;
-short gSubBg1VOffset;
-short gSubBg1HOffset;
-short gSubBg3VOffset;
-short gBg3HOffset;
-short gBg3VOffset;
-short gSubBg0HOffset;
-short gSubBg0VOffset;
-short gBg2HOffset;
-short gBg1VOffset;
-short gBg1HOffset;
-dGraph_c::callback_c *gGraphCallback;
-dFdBrightness_c *gActiveSceneFader;
-dFdBrightness_c *gTransitionFader;
+u8 g_sub_screen_layers;
+u8 g_sub_screen_windows;
+u8 g_main_screen_layers;
+u8 g_main_screen_windows;
+u8 g3_d_swap_pending;
+short g_bg0_h_offset;
+short g_bg0_v_offset;
+short g_sub_bg2_v_offset;
+short g_sub_bg3_h_offset;
+short g_bg2_v_offset;
+short g_sub_bg2_h_offset;
+short g_sub_bg1_v_offset;
+short g_sub_bg1_h_offset;
+short g_sub_bg3_v_offset;
+short g_bg3_h_offset;
+short g_bg3_v_offset;
+short g_sub_bg0_h_offset;
+short g_sub_bg0_v_offset;
+short g_bg2_h_offset;
+short g_bg1_v_offset;
+short g_bg1_h_offset;
+dGraph_c::callback_c *g_graph_callback;
+dFdBrightness_c *g_active_scene_fader;
+dFdBrightness_c *g_transition_fader;
 union SoundModeStorage {
     u8 byte;
     u32 word;
 };
-union SoundModeStorage gSoundMode;
+union SoundModeStorage g_sound_mode;
 
-extern "C" int GetSoundMode(void) {
-    return gSoundMode.byte;
+extern "C" int get_sound_mode(void) {
+    return g_sound_mode.byte;
 }
 
-extern "C" void SetSoundMode(int mode) {
-    gSoundMode.byte = mode;
+extern "C" void set_sound_mode(int mode) {
+    g_sound_mode.byte = mode;
     switch (mode) {
     case 0:
-        Sound_SetOutputEffect(1);
+        sound_set_output_effect(1);
         break;
     case 1:
-        Sound_SetOutputEffect(2);
+        sound_set_output_effect(2);
         break;
     default:
-        Sound_SetOutputEffect(0);
+        sound_set_output_effect(0);
         break;
     }
 }
 
-void InitDisplayEngines(void) {
+void init_display_engines(void) {
     volatile int b;
     volatile int a;
     volatile int c;
-    DisplayPowerOnStub();
+    display_power_on_stub();
     GX_SetPower(GX_POWER_ALL);
     GX_VBlankIntr(1);
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
@@ -94,132 +94,132 @@ void InitDisplayEngines(void) {
     MI_CpuFillFast((void *)HW_OAM, b, HW_OAM_SIZE);
     c = 0;
     MI_CpuFillFast((void *)HW_PLTT, c, HW_PLTT_SIZE);
-    gGraphCallback = 0;
-    gActiveSceneFader = 0;
-    gTransitionFader = 0;
-    Initialise3dGraphicsAndView();
-    DisplayInitHookStub();
+    g_graph_callback = 0;
+    g_active_scene_fader = 0;
+    g_transition_fader = 0;
+    initialise3_d_graphics_and_view();
+    display_init_hook_stub();
 }
 
-void RunGraphCallback1(void) {
-    dGraph_c::callback_c *callback = gGraphCallback;
+void run_graph_callback1(void) {
+    dGraph_c::callback_c *callback = g_graph_callback;
     if (!callback)
         return;
-    callback->GraphCallback1();
+    callback->graph_callback1();
 }
 
 void BeginFrame(void) {
-    dGraph_c::callback_c *callback = gGraphCallback;
+    dGraph_c::callback_c *callback = g_graph_callback;
     if (callback != 0) {
-        if (callback->GraphCallback0() == 0) {
-            AdvanceSoftResetFader();
-            AdvanceActiveSceneFader();
+        if (callback->graph_callback0() == 0) {
+            advance_soft_reset_fader();
+            advance_active_scene_fader();
             return;
         }
     }
     OAM::Reset();
-    if (Are3dEnginesPowered() != 0) {
-        ResetMatrixStacks();
+    if (are3_d_engines_powered() != 0) {
+        reset_matrix_stacks();
     }
-    FrameStartHookStub();
-    AdvanceSoftResetFader();
-    AdvanceActiveSceneFader();
-    AdvanceTransitionFader();
+    frame_start_hook_stub();
+    advance_soft_reset_fader();
+    advance_active_scene_fader();
+    advance_transition_fader();
 }
 
-void CommitDisplayState(void) {
-    dGraph_c::callback_c *callback = gGraphCallback;
+void commit_display_state(void) {
+    dGraph_c::callback_c *callback = g_graph_callback;
     if (callback != 0) {
-        if (callback->GraphCallback2() == 0)
+        if (callback->graph_callback2() == 0)
             return;
     }
     OAM::Flush();
     OAM::Load();
-    GX_SetVisiblePlane(gMainScreenLayers);
-    GXS_SetVisiblePlane(gSubScreenLayers);
+    GX_SetVisiblePlane(g_main_screen_layers);
+    GXS_SetVisiblePlane(g_sub_screen_layers);
     if (!(REG_DISPCNT & DISPCNT_BG0_3D)) {
-        G2_SetBG0Offset(gBg0HOffset, gBg0VOffset);
+        G2_SetBG0Offset(g_bg0_h_offset, g_bg0_v_offset);
     } else {
-        G3X_SetHOffset(gBg0HOffset);
+        G3X_SetHOffset(g_bg0_h_offset);
     }
-    G2_SetBG1Offset(gBg1HOffset, gBg1VOffset);
-    G2_SetBG2Offset(gBg2HOffset, gBg2VOffset);
-    G2_SetBG3Offset(gBg3HOffset, gBg3VOffset);
+    G2_SetBG1Offset(g_bg1_h_offset, g_bg1_v_offset);
+    G2_SetBG2Offset(g_bg2_h_offset, g_bg2_v_offset);
+    G2_SetBG3Offset(g_bg3_h_offset, g_bg3_v_offset);
     REG_DISPCNT_SUB;
-    G2S_SetBG0Offset(gSubBg0HOffset, gSubBg0VOffset);
-    G2S_SetBG1Offset(gSubBg1HOffset, gSubBg1VOffset);
-    G2S_SetBG2Offset(gSubBg2HOffset, gSubBg2VOffset);
-    G2S_SetBG3Offset(gSubBg3HOffset, gSubBg3VOffset);
+    G2S_SetBG0Offset(g_sub_bg0_h_offset, g_sub_bg0_v_offset);
+    G2S_SetBG1Offset(g_sub_bg1_h_offset, g_sub_bg1_v_offset);
+    G2S_SetBG2Offset(g_sub_bg2_h_offset, g_sub_bg2_v_offset);
+    G2S_SetBG3Offset(g_sub_bg3_h_offset, g_sub_bg3_v_offset);
 }
 
-extern "C" void RunGraphCallback3(void) {
-    dGraph_c::callback_c *o = gGraphCallback;
+extern "C" void run_graph_callback3(void) {
+    dGraph_c::callback_c *o = g_graph_callback;
     if (o)
-        o->GraphCallback3();
-    g3dSwapPending = 0;
+        o->graph_callback3();
+    g3_d_swap_pending = 0;
 }
 
-extern "C" void SwapBuffers3d(void) {
-    if (Are3dEnginesPowered() == 0)
+extern "C" void swap_buffers3_d(void) {
+    if (are3_d_engines_powered() == 0)
         return;
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_W);
-    g3dSwapPending = 1;
+    g3_d_swap_pending = 1;
 }
 
-extern "C" void Enable3dEngines(void) {
-    SwapBuffers3d();
+extern "C" void enable3_d_engines(void) {
+    swap_buffers3_d();
     REG_POWCNT1 |= 8;
     REG_POWCNT1 |= 4;
-    g3dEnginesPowered = 1;
+    g3_d_engines_powered = 1;
 }
 
-extern "C" void Disable3dEngines(void) {
-    SwapBuffers3d();
+extern "C" void disable3_d_engines(void) {
+    swap_buffers3_d();
     REG_POWCNT1 &= ~8;
     REG_POWCNT1 &= ~4;
-    g3dEnginesPowered = 0;
+    g3_d_engines_powered = 0;
 }
 
-extern "C" int Are3dEnginesPowered(void) {
-    return g3dEnginesPowered;
+extern "C" int are3_d_engines_powered(void) {
+    return g3_d_engines_powered;
 }
 
-extern "C" void SetBg0Offset(int a, int b) {
-    gBg0HOffset = a;
-    gBg0VOffset = b;
+extern "C" void set_bg0_offset(int a, int b) {
+    g_bg0_h_offset = a;
+    g_bg0_v_offset = b;
 }
 
-extern "C" void SetBg1Offset(int a, int b) {
-    gBg1HOffset = a;
-    gBg1VOffset = b;
+extern "C" void set_bg1_offset(int a, int b) {
+    g_bg1_h_offset = a;
+    g_bg1_v_offset = b;
 }
 
-extern "C" void SetBg2Offset(int a, int b) {
-    gBg2HOffset = a;
-    gBg2VOffset = b;
+extern "C" void set_bg2_offset(int a, int b) {
+    g_bg2_h_offset = a;
+    g_bg2_v_offset = b;
 }
 
-extern "C" void SetBg3Offset(int a, int b) {
-    gBg3HOffset = a;
-    gBg3VOffset = b;
+extern "C" void set_bg3_offset(int a, int b) {
+    g_bg3_h_offset = a;
+    g_bg3_v_offset = b;
 }
 
-extern "C" void SetSubBg0Offset(int a, int b) {
-    gSubBg0HOffset = a;
-    gSubBg0VOffset = b;
+extern "C" void set_sub_bg0_offset(int a, int b) {
+    g_sub_bg0_h_offset = a;
+    g_sub_bg0_v_offset = b;
 }
 
-extern "C" void SetSubBg1Offset(int a, int b) {
-    gSubBg1HOffset = a;
-    gSubBg1VOffset = b;
+extern "C" void set_sub_bg1_offset(int a, int b) {
+    g_sub_bg1_h_offset = a;
+    g_sub_bg1_v_offset = b;
 }
 
-extern "C" void SetSubBg2Offset(int a, int b) {
-    gSubBg2HOffset = a;
-    gSubBg2VOffset = b;
+extern "C" void set_sub_bg2_offset(int a, int b) {
+    g_sub_bg2_h_offset = a;
+    g_sub_bg2_v_offset = b;
 }
 
-extern "C" void SetSubBg3Offset(int a, int b) {
-    gSubBg3HOffset = a;
-    gSubBg3VOffset = b;
+extern "C" void set_sub_bg3_offset(int a, int b) {
+    g_sub_bg3_h_offset = a;
+    g_sub_bg3_v_offset = b;
 }

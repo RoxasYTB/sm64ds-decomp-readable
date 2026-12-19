@@ -9,35 +9,35 @@
 #include "engine/model/model_simple.h"
 
 struct daObjC1_Trap_c : dBgActor_c {
-    dExtSimpleModel_c mDoorModel;
-    Matrix4x3 mDoorMat;
-    s32 mState;
-    s32 mPlayerDist;
-    s16 mOpenSpeed;
-    u8 mTrapActive;
-    u8 mIsSpawner;
-    s32 mSpawnerID;
+    dExtSimpleModel_c m_door_model;
+    Matrix4x3 m_door_mat;
+    s32 m_state;
+    s32 m_player_dist;
+    s16 m_open_speed;
+    u8 m_trap_active;
+    u8 m_is_spawner;
+    s32 m_spawner_id;
 
     virtual ~daObjC1_Trap_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void StateClosed();
-    void StateOpening();
-    void StateOpen();
-    void StateClosing();
-    void StateHeldOpen();
-    daObjC1_Trap_c *GetSpawner();
-    void UpdateCollisionTransform();
-    void UpdateModelTransform();
-    void OnCollision(dActor_c &other);
+    void state_closed();
+    void state_opening();
+    void state_open();
+    void state_closing();
+    void state_held_open();
+    daObjC1_Trap_c *get_spawner();
+    void update_collision_transform();
+    void update_model_transform();
+    void on_collision(dActor_c &other);
     static void StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other);
 };
 
-typedef char Trap_size_must_be_0x3b0[sizeof(daObjC1_Trap_c) == 0x3b0 ? 1 : -1];
+typedef char TrapSizeMustBe0x3b0[sizeof(daObjC1_Trap_c) == 0x3b0 ? 1 : -1];
 
 #endif
 

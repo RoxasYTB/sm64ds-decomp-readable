@@ -8,39 +8,39 @@
 #include "engine/model/model_shadow.h"
 
 struct daObj_Mip_Key_c;
-typedef int (daObj_Mip_Key_c::*MipKeyPMF)();
+typedef int (daObj_Mip_Key_c::*mip_key_pmf)();
 struct MipKeyState {
-    MipKeyPMF enter;
-    MipKeyPMF execute;
+    mip_key_pmf enter;
+    mip_key_pmf execute;
 };
 
 struct daObj_Mip_Key_c : dEnemyBase_c {
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    MipKeyState *mState;
-    daPly_c *mPlayer;
-    s32 mMipUniqueId;
-    s32 mTalkState;
-    s32 mWaitForTalk;
-    s32 mKeyKind;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    MipKeyState *m_state;
+    daPly_c *m_player;
+    s32 m_mip_unique_id;
+    s32 m_talk_state;
+    s32 m_wait_for_talk;
+    s32 m_key_kind;
 
     virtual ~daObj_Mip_Key_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void FinishConversation();
-    int StateCarried();
-    int StateCarriedEnter();
-    int StateLoose();
-    int StateLooseEnter();
-    int ChangeState(MipKeyState *);
-    void UpdateModelAndShadow();
+    void finish_conversation();
+    int state_carried();
+    int state_carried_enter();
+    int state_loose();
+    int state_loose_enter();
+    int change_state(MipKeyState *);
+    void update_model_and_shadow();
 };
 
-typedef char daObj_Mip_Key_c_size_must_be_0x1a0[sizeof(daObj_Mip_Key_c) == 0x1a0 ? 1 : -1];
+typedef char DaObjMipKeyCSizeMustBe0x1a0[sizeof(daObj_Mip_Key_c) == 0x1a0 ? 1 : -1];
 
 #endif

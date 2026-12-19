@@ -5,25 +5,25 @@
 #include "engine/model/model_shadow.h"
 
 struct daObjCtMecha11_c : dBgActor_c {
-    s8 mRandDirection;
+    s8 m_rand_direction;
     u8 pad_31f;
-    u16 mRandTimer;
-    u16 mRandFrames;
-    s32 mFloorPosY;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMat;
+    u16 m_rand_timer;
+    u16 m_rand_frames;
+    s32 m_floor_pos_y;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_mat;
 
     virtual ~daObjCtMecha11_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateShadow();
-    void UpdateModel();
+    void update_shadow();
+    void update_model();
 };
 
-typedef char daObjCtMecha11_c_size_must_be_0x380[sizeof(daObjCtMecha11_c) == 0x380 ? 1 : -1];
+typedef char DaObjCtMecha11CSizeMustBe0x380[sizeof(daObjCtMecha11_c) == 0x380 ? 1 : -1];
 
 #endif

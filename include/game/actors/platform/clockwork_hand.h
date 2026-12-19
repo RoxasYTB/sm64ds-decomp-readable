@@ -7,22 +7,22 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjCtMecha10_c : dBgActor_c {
-    u16 mStepTimer;
-    u16 mDirTimer;
-    s16 mTargetAngleY;
-    s16 mAngleYStep;
-    s16 mUnusedAngleYStep;
+    u16 m_step_timer;
+    u16 m_dir_timer;
+    s16 m_target_angle_y;
+    s16 m_angle_y_step;
+    s16 m_unused_angle_y_step;
     u8 pad_328[0x4];
-    s32 mRotationState;
+    s32 m_rotation_state;
 
     virtual ~daObjCtMecha10_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 };
 
-typedef char daObjCtMecha10_c_size_must_be_0x330[sizeof(daObjCtMecha10_c) == 0x330 ? 1 : -1];
+typedef char DaObjCtMecha10CSizeMustBe0x330[sizeof(daObjCtMecha10_c) == 0x330 ? 1 : -1];
 
 #endif

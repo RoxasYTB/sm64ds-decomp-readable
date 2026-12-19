@@ -10,114 +10,114 @@ enum {
     ASSET_KOOPA2_BOSS_ICL_BIN = 0x0779,
 };
 
-extern const u16 sKoopa2BossArea0TexAnimRotations[2];
-extern const fx32 sKoopa2BossArea0TexAnimScales[1];
-extern const BTAMaterialRecord sKoopa2BossArea0TexAnimMaterials[1];
-extern const fx32 sKoopa2BossArea0TexAnimTranslations[201];
-extern u16 sKoopa2BossMinimapTiles[1];
-extern char sKoopa2BossArea0TexAnimMaterialName[6];
-extern u8 sKoopa2BossFog[8];
-extern ObjTable sKoopa2BossObjTable;
-extern ObjTable sKoopa2BossArea0ObjTable;
-extern ObjSubTable sKoopa2BossArea0ObjSubTables[1];
-extern Area sKoopa2BossAreas[1];
-extern ViewEntry sKoopa2BossViews[1];
-extern BTA_File sKoopa2BossArea0TexAnim;
-extern LevelRec sKoopa2BossLevelInfo;
-extern CLPS_Block sKoopa2BossClps;
-extern ObjSubTable sKoopa2BossObjSubTables[4];
-extern CLPS_Block sKpa2BgClps;
-extern StandardEntry sKoopa2BossEntrances[4];
-extern StandardEntry sKoopa2BossArea0Objects[11];
+extern const u16 s_koopa2_boss_area0_tex_anim_rotations[2];
+extern const fx32 s_koopa2_boss_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_koopa2_boss_area0_tex_anim_materials[1];
+extern const fx32 s_koopa2_boss_area0_tex_anim_translations[201];
+extern u16 s_koopa2_boss_minimap_tiles[1];
+extern char s_koopa2_boss_area0_tex_anim_material_name[6];
+extern u8 s_koopa2_boss_fog[8];
+extern ObjTable s_koopa2_boss_obj_table;
+extern ObjTable s_koopa2_boss_area0_obj_table;
+extern ObjSubTable s_koopa2_boss_area0_obj_sub_tables[1];
+extern Area s_koopa2_boss_areas[1];
+extern ViewEntry s_koopa2_boss_views[1];
+extern BTAFile s_koopa2_boss_area0_tex_anim;
+extern LevelRec s_koopa2_boss_level_info;
+extern CLPSBlock s_koopa2_boss_clps;
+extern ObjSubTable s_koopa2_boss_obj_sub_tables[4];
+extern CLPSBlock s_kpa2_bg_clps;
+extern StandardEntry s_koopa2_boss_entrances[4];
+extern StandardEntry s_koopa2_boss_area0_objects[11];
 
-u16 sKoopa2BossMinimapTiles[1] = {0x0776};
+u16 s_koopa2_boss_minimap_tiles[1] = {0x0776};
 
-const u16 sKoopa2BossArea0TexAnimRotations[2] = {
+const u16 s_koopa2_boss_area0_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-const fx32 sKoopa2BossArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_koopa2_boss_area0_tex_anim_scales[1] = {0x00001000};
 
-char sKoopa2BossArea0TexAnimMaterialName[] = "yogan";
+char s_koopa2_boss_area0_tex_anim_material_name[] = "yogan";
 
-ObjTable sKoopa2BossObjTable = {0x0004, {0x00, 0x00}, &sKoopa2BossObjSubTables[0]};
+ObjTable s_koopa2_boss_obj_table = {0x0004, {0x00, 0x00}, &s_koopa2_boss_obj_sub_tables[0]};
 
-ObjSubTable sKoopa2BossArea0ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 11, {0, 0}, &sKoopa2BossArea0Objects[0]},
+ObjSubTable s_koopa2_boss_area0_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 11, {0, 0}, &s_koopa2_boss_area0_objects[0]},
 };
 
-ObjTable sKoopa2BossArea0ObjTable = {0x0001, {0x00, 0x00}, &sKoopa2BossArea0ObjSubTables[0]};
+ObjTable s_koopa2_boss_area0_obj_table = {0x0001, {0x00, 0x00}, &s_koopa2_boss_area0_obj_sub_tables[0]};
 
-u8 sKoopa2BossFog[8] = {
+u8 s_koopa2_boss_fog[8] = {
     0x01, 0xff, 0x00, 0x00, 0x4c, 0x1d, 0x40, 0x9c,
 };
 
-Area sKoopa2BossAreas[1] = {
-    {(struct ObjTable *)&sKoopa2BossArea0ObjTable, &sKoopa2BossArea0TexAnim, 0x00, {0x00, 0xdc, 0x05}}};
+Area s_koopa2_boss_areas[1] = {
+    {(struct ObjTable *)&s_koopa2_boss_area0_obj_table, &s_koopa2_boss_area0_tex_anim, 0x00, {0x00, 0xdc, 0x05}}};
 
-ViewEntry sKoopa2BossViews[1] = {
+ViewEntry s_koopa2_boss_views[1] = {
     {0x07, 0xff, 0x0000, (s16)0xff06, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-BTA_File sKoopa2BossArea0TexAnim = {0x00c8,
+BTAFile s_koopa2_boss_area0_tex_anim = {0x00c8,
                                 0,
-                                (fx32 *)&sKoopa2BossArea0TexAnimScales[0],
-                                (u16 *)&sKoopa2BossArea0TexAnimRotations[0],
-                                (fx32 *)&sKoopa2BossArea0TexAnimTranslations[0],
+                                (fx32 *)&s_koopa2_boss_area0_tex_anim_scales[0],
+                                (u16 *)&s_koopa2_boss_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_koopa2_boss_area0_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sKoopa2BossArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_koopa2_boss_area0_tex_anim_materials[0]};
 
-LevelRec sKoopa2BossLevelInfo = {(struct CLPS_Block *)&sKoopa2BossClps,
-                                (struct ObjTable *)&sKoopa2BossObjTable,
+LevelRec s_koopa2_boss_level_info = {(struct CLPSBlock *)&s_koopa2_boss_clps,
+                                (struct ObjTable *)&s_koopa2_boss_obj_table,
                                 ASSET_KOOPA2_BOSS_ALL_BMD,
                                 ASSET_KOOPA2_BOSS_KCL,
                                 ASSET_KOOPA2_BOSS_ICG_BIN,
                                 ASSET_KOOPA2_BOSS_ICL_BIN,
-                                (struct Area *)&sKoopa2BossAreas[0],
+                                (struct Area *)&s_koopa2_boss_areas[0],
                                 0x01,
                                 0x00,
                                 0x0578,
                                 0x0000007f};
 
-const BTAMaterialRecord sKoopa2BossArea0TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_koopa2_boss_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sKoopa2BossArea0TexAnimMaterialName[0],
+                                                   (char *)&s_koopa2_boss_area0_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x00c8, 0x0001}}};
 
-CLPS_Block sKoopa2BossClps = {
+CLPSBlock s_koopa2_boss_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0003,
     {{CLPS_W0(1, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
-ObjSubTable sKoopa2BossObjSubTables[4] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sKoopa2BossViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKoopa2BossMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKoopa2BossEntrances[0]},
-    {LVL_OBJ_FOG, 1, {0, 0}, &sKoopa2BossFog[0]},
+ObjSubTable s_koopa2_boss_obj_sub_tables[4] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_koopa2_boss_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_koopa2_boss_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_koopa2_boss_entrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &s_koopa2_boss_fog[0]},
 };
 
-CLPS_Block sKpa2BgClps = {
+CLPSBlock s_kpa2_bg_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sKoopa2BossEntrances[4] = {
+StandardEntry s_koopa2_boss_entrances[4] = {
     {0x0000, 0x0000, 0x07d0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, 0x0000, 0x04b0, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, (s16)0xfe0c, 0x04b0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x04b0, (s16)0xfe0c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
 };
 
-StandardEntry sKoopa2BossArea0Objects[11] = {
+StandardEntry s_koopa2_boss_area0_objects[11] = {
     {0x0028, (s16)0xfffd, 0x04b0, (s16)0xf967, 0x0000, 0x0000, 0x0000, 0x0001},
     {0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ec, 0x0000, 0x04b0, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -131,7 +131,7 @@ StandardEntry sKoopa2BossArea0Objects[11] = {
     {0x00ec, 0x09ab, 0x04b0, (s16)0xf655, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 sKoopa2BossArea0TexAnimTranslations[201] = {
+const fx32 s_koopa2_boss_area0_tex_anim_translations[201] = {
     0x00000000, 0x00000000, 0x00000015, 0x00000029, 0x0000003e, 0x00000052, 0x00000067, 0x0000007b,
     0x00000090, 0x000000a5, 0x000000b9, 0x000000ce, 0x000000e2, 0x000000f7, 0x0000010c, 0x00000120,
     0x00000135, 0x00000149, 0x0000015e, 0x00000172, 0x00000187, 0x0000019c, 0x000001b0, 0x000001c5,

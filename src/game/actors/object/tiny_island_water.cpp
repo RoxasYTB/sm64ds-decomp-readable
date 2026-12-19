@@ -1,6 +1,6 @@
 #define OBJ_TT_WATER_POLYGON_ID 0x14
 #define OBJ_TT_WATER_DRAIN_EVENT_BIT 0xe
-enum daObjTtWater_c_AssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATER_KCL = 0x06c8 };
+enum DaObjTtWaterCAssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATER_KCL = 0x06c8 };
 
 #include "game/actors/object/tiny_island_water.h"
 #include "engine/file/shared_file_ref.h"
@@ -9,69 +9,69 @@ enum daObjTtWater_c_AssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATE
 #include "game/stage/stage_events.h"
 #include "audio/sound_ids.h"
 
-extern ModelFile gTtObjWaterModelFile;
-extern ClsnFile gTtObjWaterCollisionFile;
+extern ModelFile g_tt_obj_water_model_file;
+extern ClsnFile g_tt_obj_water_collision_file;
 
-extern BTA_File sObjTtWaterTexAnim;
-extern CLPS_Block sObjTtWaterClps;
+extern BTAFile s_obj_tt_water_tex_anim;
+extern CLPSBlock s_obj_tt_water_clps;
 
 #pragma defer_codegen off
 
 daObjTtWater_c::~daObjTtWater_c() {}
 
-int daObjTtWater_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+int daObjTtWater_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gTtObjWaterModelFile.Release();
-    gTtObjWaterCollisionFile.Release();
+    g_tt_obj_water_model_file.Release();
+    g_tt_obj_water_collision_file.Release();
     return 1;
 }
 
 int daObjTtWater_c::Render() {
-    mTextureTransformer.Update(mModel.data);
-    mModel.Render(0);
+    m_texture_transformer.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
 int daObjTtWater_c::Behavior() {
-    if (Event::GetBit(OBJ_TT_WATER_DRAIN_EVENT_BIT)) {
-        if (mPos.y <= mMinPosY) {
-            if (Sound::PlaySecretSound(this, &mSoundTimer))
-                MarkForDestruction();
+    if (Event::get_bit(OBJ_TT_WATER_DRAIN_EVENT_BIT)) {
+        if (m_pos.y <= m_min_pos_y) {
+            if (Sound::play_secret_sound(this, &m_sound_timer))
+                mark_for_destruction();
         } else {
-            mPos.y -= FX32_ONE;
-            mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
-            if (mPos.y <= mMinPosY) {
-                mPos.y = mMinPosY;
-                dMap_c::UpdateLevelSpecific();
+            m_pos.y -= FX32_ONE;
+            m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0);
+            if (m_pos.y <= m_min_pos_y) {
+                m_pos.y = m_min_pos_y;
+                dMap_c::update_level_specific();
             }
         }
     }
-    mTextureTransformer.speed = FX32_ONE;
-    mTextureTransformer.Advance();
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    m_texture_transformer.speed = FX32_ONE;
+    m_texture_transformer.Advance();
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     return 1;
 }
 
-int daObjTtWater_c::InitResources() {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(gTtObjWaterModelFile);
-    mModel.SetFile(m, 1, OBJ_TT_WATER_POLYGON_ID);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTtObjWaterModelFile.filePtr, sObjTtWaterTexAnim);
-    mTextureTransformer.SetFile(sObjTtWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    KCL_File *mc = dBgW_Kc::LoadFile(gTtObjWaterCollisionFile);
-    mMeshCollider.SetFile(mc, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjTtWaterClps);
-    mMeshCollider.Enable(this);
-    mMinPosY = mPos.y - FX32_CONST(60);
-    return Event::GetBit(OBJ_TT_WATER_DRAIN_EVENT_BIT) == 0;
+int daObjTtWater_c::init_resources() {
+    BMDFile *m = dExtSimpleModel_c::load_file(g_tt_obj_water_model_file);
+    m_model.set_file(m, 1, OBJ_TT_WATER_POLYGON_ID);
+    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_tt_obj_water_model_file.file_ptr, s_obj_tt_water_tex_anim);
+    m_texture_transformer.set_file(s_obj_tt_water_tex_anim, ANIM_LOOP, FX32_ONE, 0);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    KCLFile *mc = dBgW_Kc::load_file(g_tt_obj_water_collision_file);
+    m_mesh_collider.set_file(mc, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_tt_water_clps);
+    m_mesh_collider.Enable(this);
+    m_min_pos_y = m_pos.y - FX32_CONST(60);
+    return Event::get_bit(OBJ_TT_WATER_DRAIN_EVENT_BIT) == 0;
 }
 
-daObjTtWater_c *daObjTtWater_c_classInit() {
+daObjTtWater_c *da_obj_tt_water_c_class_init() {
     return new daObjTtWater_c();
 }
 
-ModelFile gTtObjWaterModelFile(ASSET_TT_OBJ_WATER_BMD);
-ClsnFile gTtObjWaterCollisionFile(ASSET_TT_OBJ_WATER_KCL);
+ModelFile g_tt_obj_water_model_file(ASSET_TT_OBJ_WATER_BMD);
+ClsnFile g_tt_obj_water_collision_file(ASSET_TT_OBJ_WATER_KCL);

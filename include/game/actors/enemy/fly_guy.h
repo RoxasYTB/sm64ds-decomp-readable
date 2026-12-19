@@ -14,72 +14,72 @@
 
 struct daPropeller_Heyho_c : dEnemyBase_c {
     struct State {
-        int  (daPropeller_Heyho_c::*mInit)();
-        void (daPropeller_Heyho_c::*mMain)();
+        int  (daPropeller_Heyho_c::*m_init)();
+        void (daPropeller_Heyho_c::*m_main)();
     };
 
-    dCcAc_c           mdCcAc_c;
-    dBgCh_Actr                 mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c                  mShadowModel;
+    dCcAc_c           md_cc_ac_c;
+    dBgCh_Actr                 m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c                  m_shadow_model;
 
-    Matrix4x3 mShadowMatrix;
-    State                       *mCurrentState;
+    Matrix4x3 m_shadow_matrix;
+    State                       *m_current_state;
 
     union {
         struct {
-            s32 mHomePosX, mHomePosY, mHomePosZ;
+            s32 m_home_pos_x, m_home_pos_y, m_home_pos_z;
         };
-        Vector3 mHomePos;
+        Vector3 m_home_pos;
     };
 
-    u16                          mCooldown;
+    u16                          m_cooldown;
     u8  pad_3ce[0x2];
 
-    u32                          mParticle0;
-    u32                          mParticle1;
+    u32                          m_particle0;
+    u32                          m_particle1;
 
-    s32                          mStateStep;
+    s32                          m_state_step;
 
-    s32                          mHitDuringAttack;
+    s32                          m_hit_during_attack;
 
-    s32                          mCanSpitFire;
+    s32                          m_can_spit_fire;
     u8  pad_3e4[0x2];
 
-    s16                          mTargetAngY;
+    s16                          m_target_ang_y;
 
     virtual ~daPropeller_Heyho_c() {}
 
-    virtual s32   OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual s32   OnAimedAtWithEgg();
+    virtual s32   on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    int St_Fire_Main();
-    int St_Settle_Main();
-    int St_Dive_Main();
-    void UpdateModelAndShadow();
-    int St_Wander_Init();
-    int St_Wander_Main();
-    int St_Chase_Init();
-    int St_Chase_Main();
-    int St_Dive_Init();
-    int St_Settle_Init();
-    int St_Fire_Init();
-    short St_Knocked_Init();
-    int St_Knocked_Main();
-    void HandleContact();
-    void DefeatIntoCoins();
+    int st_fire_main();
+    int st_settle_main();
+    int st_dive_main();
+    void update_model_and_shadow();
+    int st_wander_init();
+    int st_wander_main();
+    int st_chase_init();
+    int st_chase_main();
+    int st_dive_init();
+    int st_settle_init();
+    int st_fire_init();
+    short st_knocked_init();
+    int st_knocked_main();
+    void handle_contact();
+    void defeat_into_coins();
 };
 
-typedef char daPropeller_Heyho_c_State_size_must_be_0x10[
+typedef char DaPropellerHeyhoCStateSizeMustBe0x10[
     sizeof(daPropeller_Heyho_c::State) == 0x10 ? 1 : -1];
-typedef char daPropeller_Heyho_c_size_must_be_0x3e8[
+typedef char DaPropellerHeyhoCSizeMustBe0x3e8[
     sizeof(daPropeller_Heyho_c) == 0x3e8 ? 1 : -1];
 
 #endif

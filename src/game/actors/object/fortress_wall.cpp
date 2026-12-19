@@ -1,4 +1,4 @@
-enum daObjBk_Kabe_c_AssetId {
+enum DaObjBkKabeCAssetId {
     ASSET_BK_KABE00_BMD = 0x0593,
     ASSET_BK_KABE00_KCL = 0x0594,
     ASSET_BK_KABE01_BMD = 0x0595,
@@ -13,120 +13,120 @@ enum daObjBk_Kabe_c_AssetId {
 struct KabeFiles {
     SharedFilePtr *model;
     SharedFilePtr *kcl;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
 
-extern ModelFile gBkKabe00ModelFile;
-extern ClsnFile gBkKabe00CollisionFile;
-extern ModelFile gBkKabe01ModelFile;
-extern ClsnFile gBkKabe01CollisionFile;
-extern char sBkKabe00ClpsBlock;
-extern char sBkKabe01ClpsBlock;
-KabeFiles sBkKabeFiles[2] = {
-    {&gBkKabe00ModelFile, &gBkKabe00CollisionFile, (CLPS_Block *)&sBkKabe00ClpsBlock},
-    {&gBkKabe01ModelFile, &gBkKabe01CollisionFile, (CLPS_Block *)&sBkKabe01ClpsBlock},
+extern ModelFile g_bk_kabe00_model_file;
+extern ClsnFile g_bk_kabe00_collision_file;
+extern ModelFile g_bk_kabe01_model_file;
+extern ClsnFile g_bk_kabe01_collision_file;
+extern char s_bk_kabe00_clps_block;
+extern char s_bk_kabe01_clps_block;
+KabeFiles s_bk_kabe_files[2] = {
+    {&g_bk_kabe00_model_file, &g_bk_kabe00_collision_file, (CLPSBlock *)&s_bk_kabe00_clps_block},
+    {&g_bk_kabe01_model_file, &g_bk_kabe01_collision_file, (CLPSBlock *)&s_bk_kabe01_clps_block},
 };
 
 enum {
-    kBreakableActor = 0x30,
-    kStarActor = 0xb2,
-    kStarSpawnFlags = 0x40,
-    kStarPopY = 0xc8000,
-    kBreakParticle = 0x121,
-    kBreakSound = 0xf,
-    kClsnRange = 0x240000,
-    kMeshScale = 0x199
+    BREAKABLE_ACTOR = 0x30,
+    STAR_ACTOR = 0xb2,
+    STAR_SPAWN_FLAGS = 0x40,
+    STAR_POP_Y = 0xc8000,
+    BREAK_PARTICLE = 0x121,
+    BREAK_SOUND = 0xf,
+    CLSN_RANGE = 0x240000,
+    MESH_SCALE = 0x199
 };
 
 #pragma defer_codegen off
 
 daObjBk_Kabe_c::~daObjBk_Kabe_c() {}
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void daObjBk_Kabe_c::Kill() {
-    Sound::PlayBank3(kBreakSound, mCamSpacePos);
-    Particle::System::NewSimple(kBreakParticle, mPos.x, mPos.y, mPos.z);
-    if (IsActorID(this, kBreakableActor)) {
-        mBroken = 1;
+void daObjBk_Kabe_c::kill() {
+    Sound::play_bank3(BREAK_SOUND, m_cam_space_pos);
+    Particle::System::new_simple(BREAK_PARTICLE, m_pos.x, m_pos.y, m_pos.z);
+    if (is_actor_id(this, BREAKABLE_ACTOR)) {
+        m_broken = 1;
         return;
     }
-    MarkForDestruction();
+    mark_for_destruction();
 }
 
-void daObjBk_Kabe_c::OnHitByCannonBlastedChar(dActor_c &other) {
-    Kill();
+void daObjBk_Kabe_c::on_hit_by_cannon_blasted_char(dActor_c &other) {
+    kill();
 }
 
-int daObjBk_Kabe_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sBkKabeFiles[mVariant].model->Release();
-    sBkKabeFiles[mVariant].kcl->Release();
+int daObjBk_Kabe_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_bk_kabe_files[m_variant].model->Release();
+    s_bk_kabe_files[m_variant].kcl->Release();
     return 1;
 }
 
 int daObjBk_Kabe_c::Render() {
-    if (mBroken)
+    if (m_broken)
         return 1;
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daObjBk_Kabe_c::Behavior() {
-    if (IsActorID(this, kBreakableActor) && mBroken) {
-        if (mMeshCollider.IsEnabled())
-            mMeshCollider.Disable();
-        if (Sound::PlaySecretSound(this, &mBreakSoundState)) {
+    if (is_actor_id(this, BREAKABLE_ACTOR) && m_broken) {
+        if (m_mesh_collider.is_enabled())
+            m_mesh_collider.disable();
+        if (Sound::play_secret_sound(this, &m_break_sound_state)) {
             Vector3 pos;
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
-            pos.y += kStarPopY;
-            dActor_c::Spawn(kStarActor, mStarId | kStarSpawnFlags, pos, 0, mAreaId, -1);
-            MarkForDestruction();
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
+            pos.y += STAR_POP_Y;
+            dActor_c::spawn(STAR_ACTOR, mStarId | STAR_SPAWN_FLAGS, pos, 0, m_area_id, -1);
+            mark_for_destruction();
         }
         return 1;
     }
-    mMeshCollider.SetClipRadius(kClsnRange);
-    IsClsnInRange(kClsnRange, 0);
+    m_mesh_collider.set_clip_radius(CLSN_RANGE);
+    is_clsn_in_range(CLSN_RANGE, 0);
     return 1;
 }
 
-int daObjBk_Kabe_c::InitResources() {
-    int isBreakable = actorID == kBreakableActor;
-    if (isBreakable) {
-        mVariant = 0;
+int daObjBk_Kabe_c::init_resources() {
+    int is_breakable = actorID == BREAKABLE_ACTOR;
+    if (is_breakable) {
+        m_variant = 0;
         mStarId = param1;
         if (mStarId == STAR_ID_NONE)
             mStarId = 0;
     } else {
-        mVariant = 1;
+        m_variant = 1;
     }
-    int idx = mVariant;
-    BMD_File *mdl = dExtSimpleModel_c::LoadFile(*sBkKabeFiles[idx].model);
-    mModel.SetFile(mdl, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    int idx2 = mVariant;
-    KCL_File *kcl = dBgW_Kc::LoadFile(*sBkKabeFiles[idx2].kcl);
-    mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, *(sBkKabeFiles[idx2].clps));
+    int idx = m_variant;
+    BMDFile *mdl = dExtSimpleModel_c::load_file(*s_bk_kabe_files[idx].model);
+    m_model.set_file(mdl, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    int idx2 = m_variant;
+    KCLFile *kcl = dBgW_Kc::load_file(*s_bk_kabe_files[idx2].kcl);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, MESH_SCALE, m_angle.y, *(s_bk_kabe_files[idx2].clps));
     return 1;
 }
 
-daObjBk_Kabe_c *daObjBk_Kabe_c_classInit_BK_KABE01() {
+daObjBk_Kabe_c *da_obj_bk_kabe_c_class_init_bk_kabe01() {
     return new daObjBk_Kabe_c();
 }
 
-daObjBk_Kabe_c *daObjBk_Kabe_c_classInit_BK_KABE00() {
+daObjBk_Kabe_c *da_obj_bk_kabe_c_class_init_bk_kabe00() {
     return new daObjBk_Kabe_c();
 }
 
-ModelFile gBkKabe00ModelFile(ASSET_BK_KABE00_BMD);
-ClsnFile gBkKabe00CollisionFile(ASSET_BK_KABE00_KCL);
-ModelFile gBkKabe01ModelFile(ASSET_BK_KABE01_BMD);
-ClsnFile gBkKabe01CollisionFile(ASSET_BK_KABE01_KCL);
+ModelFile g_bk_kabe00_model_file(ASSET_BK_KABE00_BMD);
+ClsnFile g_bk_kabe00_collision_file(ASSET_BK_KABE00_KCL);
+ModelFile g_bk_kabe01_model_file(ASSET_BK_KABE01_BMD);
+ClsnFile g_bk_kabe01_collision_file(ASSET_BK_KABE01_KCL);
 
-u8 sBkKabeBssTail[0x10];
+u8 s_bk_kabe_bss_tail[0x10];

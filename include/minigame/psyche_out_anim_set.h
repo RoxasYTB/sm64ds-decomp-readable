@@ -4,30 +4,30 @@
 #include "engine/model/model_material_anim.h"
 #include "engine/model/model_animated.h"
 
-struct dMg3DEspAnimSet_c {
-    dMg3DEspAnimSet_c();
-    ~dMg3DEspAnimSet_c();
+struct DMg3DEspAnimSetC {
+    DMg3DEspAnimSetC();
+    ~DMg3DEspAnimSetC();
 
     void Reset();
     void Behavior();
     void Render();
-    void InitResources();
+    void init_resources();
 
-    void SetRepeats(s16 repeats);
-    void SetPeriod(s16 period);
-    void SetSpeed(s32 speed);
+    void set_repeats(s16 repeats);
+    void set_period(s16 period);
+    void set_speed(s32 speed);
 
-    dExtAnmModel_c mModels[3];
-    dExtAnmMaterial_c mMaterialChangers[3];
-    s32 mActive[3];
-    s32 mSpeed;
-    s16 mRepeats;
-    s16 mPhase;
-    s16 mPeriod;
+    dExtAnmModel_c m_models[3];
+    dExtAnmMaterial_c m_material_changers[3];
+    s32 m_active[3];
+    s32 m_speed;
+    s16 m_repeats;
+    s16 m_phase;
+    s16 m_period;
     u8 pad_17e[0x02];
 };
 
-typedef char dMg3DEspAnimSet_c_size_must_be_0x180[
-    sizeof(dMg3DEspAnimSet_c) == 0x180 ? 1 : -1];
+typedef char DMg3DEspAnimSetCSizeMustBe0x180[
+    sizeof(DMg3DEspAnimSetC) == 0x180 ? 1 : -1];
 
 #endif

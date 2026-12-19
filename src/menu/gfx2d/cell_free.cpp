@@ -3,5 +3,5 @@
 #include "menu/gfx2d/gfx2d.h"
 
 void Ov007Cell::Free() {
-    MenuMem_Free(oam);
+    menu_mem_free(oam);
 }

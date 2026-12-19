@@ -6,18 +6,18 @@
 #include "engine/model/model_simple.h"
 
 struct daObjKumo_c : dActor_c {
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
     virtual ~daObjKumo_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daObjKumo_c_size_must_be_0x124[sizeof(daObjKumo_c) == 0x124 ? 1 : -1];
+typedef char DaObjKumoCSizeMustBe0x124[sizeof(daObjKumo_c) == 0x124 ? 1 : -1];
 
 #endif

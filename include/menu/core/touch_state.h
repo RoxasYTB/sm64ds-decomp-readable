@@ -8,22 +8,22 @@ typedef struct Ov007Touch {
     TPData raw;
     TPData cur;
     TPData prev;
-    TPData lastDown;
-    u32 heldFrames;
-    u32 releasedFrames;
+    TPData last_down;
+    u32 held_frames;
+    u32 released_frames;
     s32 countdown;
     u32 flags;
-    u16 pressX;
-    u16 pressY;
-    u16 releaseX;
-    u16 releaseY;
-    s16 dragX;
-    s16 dragY;
-    s16 deltaX;
-    s16 deltaY;
+    u16 press_x;
+    u16 press_y;
+    u16 release_x;
+    u16 release_y;
+    s16 drag_x;
+    s16 drag_y;
+    s16 delta_x;
+    s16 delta_y;
     s32 pad_40;
 } Ov007Touch;
 
-typedef char Ov007Touch_size_must_be_0x44[sizeof(Ov007Touch) == 0x44 ? 1 : -1];
+typedef char Ov007TouchSizeMustBe0x44[sizeof(Ov007Touch) == 0x44 ? 1 : -1];
 
 #endif

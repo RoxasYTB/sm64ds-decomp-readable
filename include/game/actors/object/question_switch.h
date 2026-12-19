@@ -8,36 +8,36 @@
 struct daPly_c;
 
 struct daObjHatenaSwitch_c : dBgActor_c {
-    dBgW_KcMbg *mActiveMeshCollider;
-    dBgW_KcMbg mStaticMeshCollider;
-    dBgW_KcMbg mMovingMeshCollider;
-    dExtAnmModel_c mAnmModel;
-    u8 mPressTimer;
+    dBgW_KcMbg *m_active_mesh_collider;
+    dBgW_KcMbg m_static_mesh_collider;
+    dBgW_KcMbg m_moving_mesh_collider;
+    dExtAnmModel_c m_anm_model;
+    u8 m_press_timer;
     u8 pad_719[0x1];
-    u8 mPressedThisFrame;
-    u8 mTalking;
-    u16 mSoundDelay;
-    daPly_c *mTalkingPlayer;
+    u8 m_pressed_this_frame;
+    u8 m_talking;
+    u16 m_sound_delay;
+    daPly_c *m_talking_player;
 
     virtual ~daObjHatenaSwitch_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnGroundPounded(dActor_c &other);
+    virtual void on_ground_pounded(dActor_c &other);
 
 private:
 
-    s32 UpdateClsnState();
-    void UpdateClsnTransform();
-    void UpdateModelTransform();
-    void HandleClsn(dActor_c &other);
-    static void AfterClsnCallback(
+    s32 update_clsn_state();
+    void update_clsn_transform();
+    void update_model_transform();
+    void handle_clsn(dActor_c &other);
+    static void after_clsn_callback(
         dBgW *collider, dActor_c *owner, dActor_c *other);
 };
 
-typedef char daObjHatenaSwitch_c_size_must_be_0x724[
+typedef char DaObjHatenaSwitchCSizeMustBe0x724[
     sizeof(daObjHatenaSwitch_c) == 0x724 ? 1 : -1];
 
 #endif

@@ -4,24 +4,24 @@
 #include "engine/math/calc.h"
 
 extern "C" {
-void ChangeArea(int);
+void change_area(int);
 }
 
-extern u8 gLocalPlayerId;
-extern daPly_c *gPlayers[];
-extern Vector3 gZeroVector3;
+extern u8 g_local_player_id;
+extern daPly_c *g_players[];
+extern Vector3 g_zero_vector3;
 
-daChRoom_c *daChRoom_c_classInit() {
+daChRoom_c *da_ch_room_c_class_init() {
     return new daChRoom_c();
 }
 
-extern "C" SpawnInfo<daChRoom_c> g_profile_CH_ROOM = {
-    daChRoom_c_classInit, 0x015c, 0x015c, 0, 0, 0, 0, 0};
+extern "C" SpawnInfo<daChRoom_c> g_profile_ch_room = {
+    da_ch_room_c_class_init, 0x015c, 0x015c, 0, 0, 0, 0, 0};
 
-int daChRoom_c::InitResources() {
-    mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
-    mScale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100));
-    mAngle.y = -mAngle.y;
+int daChRoom_c::init_resources() {
+    m_scale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
+    m_scale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100));
+    m_angle.y = -m_angle.y;
     return 1;
 }
 
@@ -29,24 +29,24 @@ int daChRoom_c::Behavior() {
     dActor_c *player;
     Vector3 delta;
     Vector3 local;
-    int distX;
+    int dist_x;
 
-    player = gPlayers[gLocalPlayerId];
-    Vec3_Sub(&delta, &player->mPos, &mPos);
-    Vec3_RotateYAndTranslate(&local, &gZeroVector3, mAngle.y, &delta);
+    player = g_players[g_local_player_id];
+    vec3_sub(&delta, &player->m_pos, &m_pos);
+    vec3_rotate_y_and_translate(&local, &g_zero_vector3, m_angle.y, &delta);
 
-    distX = local.x;
-    if (distX < 0)
-        distX = -distX;
-    if (distX < mScale.x) {
+    dist_x = local.x;
+    if (dist_x < 0)
+        dist_x = -dist_x;
+    if (dist_x < m_scale.x) {
         if (local.y > -FX32_CONST(150)) {
-            if (local.y < mScale.y) {
+            if (local.y < m_scale.y) {
                 int z = local.z;
-                int distZ = (z < 0) ? -z : z;
-                if (distZ > FX32_CONST(100) && distZ < FX32_CONST(400)) {
-                    s8 area = (z < 0) ? mAngle.x : mAngle.z;
-                    player->mAreaId = area;
-                    ChangeArea(area);
+                int dist_z = (z < 0) ? -z : z;
+                if (dist_z > FX32_CONST(100) && dist_z < FX32_CONST(400)) {
+                    s8 area = (z < 0) ? m_angle.x : m_angle.z;
+                    player->m_area_id = area;
+                    change_area(area);
                 }
             }
         }
@@ -58,8 +58,8 @@ int daChRoom_c::Render() {
     return 1;
 }
 
-void daChRoom_c::OnPendingDestroy() {}
+void daChRoom_c::on_pending_destroy() {}
 
-int daChRoom_c::CleanupResources() {
+int daChRoom_c::cleanup_resources() {
     return 1;
 }

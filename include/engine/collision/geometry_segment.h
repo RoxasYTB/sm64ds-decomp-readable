@@ -8,14 +8,14 @@ struct dM3dGLin {
 
 #ifdef __cplusplus
     ~dM3dGLin();
-    Vector3 GetStart() const;
-    Vector3 GetEnd() const;
+    Vector3 get_start() const;
+    Vector3 get_end() const;
     void Set(const Vector3 &start, const Vector3 &end);
 #endif
 };
 
 typedef struct dM3dGLin dM3dGLin;
 
-typedef char dM3dGLin_size_must_be_0x18[sizeof(dM3dGLin) == 0x18 ? 1 : -1];
+typedef char DM3DGLinSizeMustBe0x18[sizeof(dM3dGLin) == 0x18 ? 1 : -1];
 
 #endif

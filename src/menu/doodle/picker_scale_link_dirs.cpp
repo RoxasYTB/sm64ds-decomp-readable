@@ -3,41 +3,41 @@
 #include "menu/util/fixed_point.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_ScaleLinkDirs(struct Ov007Picker *self, int scaleX, int scaleY) {
+void picker_scale_link_dirs(struct Ov007Picker *self, int scale_x, int scale_y) {
     int i;
     int j;
-    int restX, restY;
+    int rest_x, rest_y;
     int x, y;
     int dx, dy;
     struct Ov007Link *link;
     int *dir;
-    long long scaleX64, scaleY64;
+    long long scale_x64, scale_y64;
 
     i = 0;
-    if (self->groupCount <= 0)
+    if (self->group_count <= 0)
         return;
 
-    scaleX64 = scaleX;
-    scaleY64 = scaleY;
+    scale_x64 = scale_x;
+    scale_y64 = scale_y;
 
     do {
         j = 0;
-        if (self->pointLists[i]->count > 0) {
+        if (self->point_lists[i]->count > 0) {
             do {
-                link = self->groupLinks[i][j];
+                link = self->group_links[i][j];
                 dir = &link->dir.x;
-                restX = self->restPos.x;
-                restY = self->restPos.y;
-                x = self->groupPointCopies[i][j].x;
-                y = self->groupPointCopies[i][j].y;
-                dx = restX - x;
-                dy = restY - y;
+                rest_x = self->rest_pos.x;
+                rest_y = self->rest_pos.y;
+                x = self->group_point_copies[i][j].x;
+                y = self->group_point_copies[i][j].y;
+                dx = rest_x - x;
+                dy = rest_y - y;
 
-                dir[0] = ((scaleX64 * dx + FX_ROUND_HALF) >> 12);
-                dir[1] = ((scaleY64 * dy + FX_ROUND_HALF) >> 12);
+                dir[0] = ((scale_x64 * dx + FX_ROUND_HALF) >> 12);
+                dir[1] = ((scale_y64 * dy + FX_ROUND_HALF) >> 12);
                 j++;
-            } while (j < self->pointLists[i]->count);
+            } while (j < self->point_lists[i]->count);
         }
         i++;
-    } while (i < self->groupCount);
+    } while (i < self->group_count);
 }

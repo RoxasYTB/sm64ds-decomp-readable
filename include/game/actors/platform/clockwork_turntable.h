@@ -7,24 +7,24 @@
 #include "engine/model/model_shadow.h"
 
 struct daObjCtKaitendai_c : dBgActor_c {
-    u8 mVariant;
+    u8 m_variant;
     u8 pad_31f[0x1];
-    s32 mGroundY;
-    dExtShadowModel_c mShadowModel;
+    s32 m_ground_y;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMat;
+    Matrix4x3 m_shadow_mat;
 
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Behavior();
     int Render();
 
-    void UpdateShadow();
+    void update_shadow();
 
     virtual ~daObjCtKaitendai_c() {}
 };
 
-typedef char daObjCtKaitendai_c_size_must_be_0x37c[sizeof(daObjCtKaitendai_c) == 0x37c ? 1 : -1];
+typedef char DaObjCtKaitendaiCSizeMustBe0x37c[sizeof(daObjCtKaitendai_c) == 0x37c ? 1 : -1];
 
 #endif
 

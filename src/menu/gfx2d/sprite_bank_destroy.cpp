@@ -2,16 +2,16 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007SpriteBank::Destroy() {
+void Ov007SpriteBank::destroy() {
     int i;
     int j;
-    for (i = 0; i < cellCount; i++) {
+    for (i = 0; i < cell_count; i++) {
         cells[i].Free();
     }
-    MenuMem_Free(cells);
-    for (j = 0; j < animCount; j++) {
+    menu_mem_free(cells);
+    for (j = 0; j < anim_count; j++) {
         anims[j].Free();
     }
-    MenuMem_Free(anims);
-    MenuMem_Free(this);
+    menu_mem_free(anims);
+    menu_mem_free(this);
 }

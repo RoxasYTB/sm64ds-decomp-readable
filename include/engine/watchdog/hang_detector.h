@@ -21,24 +21,24 @@ typedef struct WatchdogAlarm {
 extern "C" {
 #endif
 
-extern WatchdogAlarm gWatchdog;
+extern WatchdogAlarm g_watchdog;
 
-void Watchdog_AlarmHandler(void *);
-u8 Watchdog_SetSuspended(WatchdogAlarm *, int);
-u8 Watchdog_Suspend(WatchdogAlarm *);
-void Watchdog_ResetBase(WatchdogAlarm *);
+void watchdog_alarm_handler(void *);
+u8 watchdog_set_suspended(WatchdogAlarm *, int);
+u8 watchdog_suspend(WatchdogAlarm *);
+void watchdog_reset_base(WatchdogAlarm *);
 
-void SetAlarmIfAvailable(OSAlarm *, long long, OSAlarmHandler, void *);
-void Alarm_Cancel(OSAlarm *);
-OSAlarm *Alarm_Destruct(OSAlarm *);
-void Alarm_Create(OSAlarm *);
-OSAlarm *Alarm_Construct(OSAlarm *);
+void set_alarm_if_available(OSAlarm *, long long, OSAlarmHandler, void *);
+void alarm_cancel(OSAlarm *);
+OSAlarm *alarm_destruct(OSAlarm *);
+void alarm_create(OSAlarm *);
+OSAlarm *alarm_construct(OSAlarm *);
 
 #ifdef __cplusplus
 }
 #endif
 
-WatchdogAlarm *Watchdog_Construct(WatchdogAlarm *);
-WatchdogAlarm *Watchdog_Destruct(WatchdogAlarm *);
+WatchdogAlarm *watchdog_construct(WatchdogAlarm *);
+WatchdogAlarm *watchdog_destruct(WatchdogAlarm *);
 
 #endif

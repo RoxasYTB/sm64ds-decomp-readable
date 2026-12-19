@@ -1,19 +1,19 @@
 # Ambiguous relocations (module:overlays(...)) settled by hand, from what the code does.
 # tools/modbuild/attribute_relocs.py applies them before its table rules.
 # MODULE FROM OVERLAY EVIDENCE
-arm9  0x020064d8 2  dCapEnemy_c loads its cap from gCapModelFiles, the player's cap models in ov002 (level code); ov007 is the title menu
-arm9  0x02006518 2  the same gCapModelFiles read (dCapEnemy_c::LoadCapModel)
-arm9  0x0200655c 2  dCapEnemy_c's constructor calls its base, dEnemyBase_c::dEnemyBase_c in ov002; ov007 has Menu_UpdateScreens there
-arm9  0x02008c18 2  dCamera_c (the level camera) calls EvaluateCubicSpline in ov002; ov006 has a minigame's dScMgLuigi_c::IrisGrow there
-arm9  0x02029428 2  dScStage_c::CanPause forwards to daPly_c::CanPause (ov002); ov004 is the minigame scene
-ov002 0x020e3f80 55 Player_RenderMirrorReflection runs only in sublevel 0x2f (SUBLEVEL_EX_LUIGI, ov055) and reads its gMirrorLuigiFade
-ov002 0x020e3f84 55 the same test reads gMirrorLuigiFadeDither (ov055, daLuigi_c)
-ov063 0x02118434 55 daTrs_c calls daLuigi_c::RequestAppearFade (ov055), then waits on gMirrorLuigiFade
-ov089 0x02131b0c 55 daObjKey_c resets the mirror Luigi on landing: gMirrorLuigiRequest = 1 (ov055, daLuigi_c's request word)
-ov002 0x020ec718 79 daYegg_c::HandleWallHit calls ((daBtn_c *)actor)->OnHitByEgg, daBtn_c::OnHitByEgg in ov079
-ov002 0x020f8800 9  daDemo_c loads gBirdModelFile, the bird handle d_a_s_bird.cpp builds in ov009 (the castle grounds)
-ov002 0x0210b604 9  daDemo_c's bird animation gBirdFlyAnimationFile (ov009, d_a_s_bird.cpp)
-ov002 0x020fee10 65 daPropeller_Heyho_Fire_c's fireball is gYureiMuchoBallModelFile, the yurei_mucho_ball.bmd handle d_a_yurei_mucho.cpp builds in ov065; ov075 is the VS entry overlay
-ov002 0x020fefc0 65 the same handle, released in CleanupResources
-ov060 0x021191ec 48 daFRing_c's material animation sFRingMatAnim, whose BMA records decode in ov048 (SUBLEVEL_KOOPA3_BOSS, loaded with ov060)
-ov060 0x021191f0 48 daFRing_c's texture animation sFRingTexAnim, BTA records in ov048 (SUBLEVEL_KOOPA3_BOSS)
+arm9  0x020064d8 2  dCapEnemy_c loads its cap from g_cap_model_files, the player's cap models in ov002 (level code); ov007 is the title menu
+arm9  0x02006518 2  the same g_cap_model_files read (dCapEnemy_c::LoadCapModel)
+arm9  0x0200655c 2  dCapEnemy_c's constructor calls its base, dEnemyBase_c::dEnemyBase_c in ov002; ov007 has menu_update_screens there
+arm9  0x02008c18 2  dCamera_c (the level camera) calls evaluate_cubic_spline in ov002; ov006 has a minigame's dScMgLuigi_c::iris_grow there
+arm9  0x02029428 2  dScStage_c::can_pause forwards to daPly_c::can_pause (ov002); ov004 is the minigame scene
+ov002 0x020e3f80 55 player_render_mirror_reflection runs only in sublevel 0x2f (SUBLEVEL_EX_LUIGI, ov055) and reads its g_mirror_luigi_fade
+ov002 0x020e3f84 55 the same test reads g_mirror_luigi_fade_dither (ov055, daLuigi_c)
+ov063 0x02118434 55 daTrs_c calls daLuigi_c::request_appear_fade (ov055), then waits on g_mirror_luigi_fade
+ov089 0x02131b0c 55 daObjKey_c resets the mirror Luigi on landing: g_mirror_luigi_request = 1 (ov055, daLuigi_c's request word)
+ov002 0x020ec718 79 daYegg_c::handle_wall_hit calls ((daBtn_c *)actor)->on_hit_by_egg, daBtn_c::on_hit_by_egg in ov079
+ov002 0x020f8800 9  daDemo_c loads g_bird_model_file, the bird handle d_a_s_bird.cpp builds in ov009 (the castle grounds)
+ov002 0x0210b604 9  daDemo_c's bird animation g_bird_fly_animation_file (ov009, d_a_s_bird.cpp)
+ov002 0x020fee10 65 daPropeller_Heyho_Fire_c's fireball is g_yurei_mucho_ball_model_file, the yurei_mucho_ball.bmd handle d_a_yurei_mucho.cpp builds in ov065; ov075 is the VS entry overlay
+ov002 0x020fefc0 65 the same handle, released in cleanup_resources
+ov060 0x021191ec 48 daFRing_c's material animation s_f_ring_mat_anim, whose BMA records decode in ov048 (SUBLEVEL_KOOPA3_BOSS, loaded with ov060)
+ov060 0x021191f0 48 daFRing_c's texture animation s_f_ring_tex_anim, BTA records in ov048 (SUBLEVEL_KOOPA3_BOSS)

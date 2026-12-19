@@ -1,18 +1,18 @@
 #include "menu/gfx3d/menu_mesh.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Mesh_Push(Ov007Mesh *mesh, int i, int j, int strength) {
+void mesh_push(Ov007Mesh *mesh, int i, int j, int strength) {
     Ov007Follower *lr;
     int lo, hi;
     int push;
 
-    lr = mesh->grid->rowLists[j]->items[i];
+    lr = mesh->grid->row_lists[j]->items[i];
 
     if (lr->flags & 1)
         return;
 
-    hi = mesh->params.pushMax;
-    lo = mesh->params.pushMin;
+    hi = mesh->params.push_max;
+    lo = mesh->params.push_min;
 
     if (strength >= FX32_CONST(1.0)) {
         push = hi;

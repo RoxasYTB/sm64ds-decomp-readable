@@ -2,6 +2,6 @@
 #include "menu/core/menu_work.h"
 #include "menu/title/title_screen.h"
 
-void TitleRestart_Enter(void) {
-    gMenuWork->pendingChoice = MENU_CHOICE_NONE;
+void title_restart_enter(void) {
+    g_menu_work->pending_choice = MENU_CHOICE_NONE;
 }

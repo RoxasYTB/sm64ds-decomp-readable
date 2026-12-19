@@ -1,4 +1,4 @@
-enum daObjShell_c_AssetId {
+enum DaObjShellCAssetId {
     ASSET_OBJ_SHELL_BMD = 0x048c,
     ASSET_OBJ_SHELL_CLOSE_BCA = 0x048d,
     ASSET_OBJ_SHELL_OPEN_BCA = 0x048e
@@ -26,104 +26,104 @@ enum { ACTOR_PLAYER = 191 };
 
 enum { STATE_SHUT = 0, STATE_LUNGE = 1 };
 
-extern AnimFile gObjShellCloseAnimationFile;
-extern ModelFile gObjShellModelFile;
-extern AnimFile gObjShellOpenAnimationFile;
+extern AnimFile g_obj_shell_close_animation_file;
+extern ModelFile g_obj_shell_model_file;
+extern AnimFile g_obj_shell_open_animation_file;
 
-daObjShell_c *daObjShell_c_classInit() {
+daObjShell_c *da_obj_shell_c_class_init() {
     return new daObjShell_c();
 }
 
-int daObjShell_c::InitResources() {
-    dExtFrameCtrl_c::LoadFile(gObjShellOpenAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gObjShellCloseAnimationFile);
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gObjShellModelFile);
-    mAnmModel.SetFile(modelFile, 1, -1);
-    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    UpdateModelTransform();
-    mState = STATE_SHUT;
+int daObjShell_c::init_resources() {
+    dExtFrameCtrl_c::load_file(g_obj_shell_open_animation_file);
+    dExtFrameCtrl_c::load_file(g_obj_shell_close_animation_file);
+    BMDFile *model_file = dExtSimpleModel_c::load_file(g_obj_shell_model_file);
+    m_anm_model.set_file(model_file, 1, -1);
+    m_anm_model.set_anim((BCAFile *)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    update_model_transform();
+    m_state = STATE_SHUT;
     return 1;
 }
 
 int daObjShell_c::Behavior() {
-    switch (mState) {
+    switch (m_state) {
     case STATE_SHUT:
-        if (mAnmModel.WillHitFrame(OBJ_SHELL_CLOSE_SNAP_FRAME)) {
-            PlayBank3SoundAt(NCS_SE_SCT_SHELL_CLOSE, &mCamSpacePos);
-            Vector3 shutPuff = mPos;
-            shutPuff.y += FX32_CONST(50);
-            Particle::System::NewSimple(kPtclClamShut, shutPuff.x, shutPuff.y, shutPuff.z);
-            mShutTimer = OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES;
-            mStateTimer = 0;
-            mdCcAc_c.flags &= ~DCC_DISABLED;
+        if (m_anm_model.will_hit_frame(OBJ_SHELL_CLOSE_SNAP_FRAME)) {
+            play_bank3_sound_at(NCS_SE_SCT_SHELL_CLOSE, &m_cam_space_pos);
+            Vector3 shut_puff = m_pos;
+            shut_puff.y += FX32_CONST(50);
+            Particle::System::new_simple(PTCL_CLAM_SHUT, shut_puff.x, shut_puff.y, shut_puff.z);
+            m_shut_timer = OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES;
+            m_state_timer = 0;
+            md_cc_ac_c.flags &= ~DCC_DISABLED;
         } else {
-            if (mStateTimer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT && DistToCPlayer() < FX32_CONST(500)) {
-                PlayBank3SoundAt(NCS_SE_SCT_SHELL_OPEN, &mCamSpacePos);
-                Vector3 lungePuff = mPos;
-                lungePuff.y += FX32_CONST(50);
-                Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);
-                mStateTimer = 0;
-                mState = STATE_LUNGE;
-                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT && dist_to_c_player() < FX32_CONST(500)) {
+                play_bank3_sound_at(NCS_SE_SCT_SHELL_OPEN, &m_cam_space_pos);
+                Vector3 lunge_puff = m_pos;
+                lunge_puff.y += FX32_CONST(50);
+                Particle::System::new_simple(PTCL_CLAM_LUNGE, lunge_puff.x, lunge_puff.y, lunge_puff.z);
+                m_state_timer = 0;
+                m_state = STATE_LUNGE;
+                m_anm_model.set_anim((BCAFile *)g_obj_shell_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             } else {
-                if (mShutTimer != 0)
-                    mShutTimer--;
+                if (m_shut_timer != 0)
+                    m_shut_timer--;
             }
         }
         break;
     case STATE_LUNGE:
-        if (mStateTimer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
-            mState = STATE_SHUT;
-            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-            mStateTimer = 0;
+        if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
+            m_state = STATE_SHUT;
+            m_anm_model.set_anim((BCAFile *)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_state_timer = 0;
         } else {
-            if (!mAnmModel.WillHitFrame(OBJ_SHELL_OPEN_FRAME_SKIP)) {
-                if (mAnmModel.WillHitFrame(OBJ_SHELL_OPEN_FRAME_CLSN_OFF))
-                    mdCcAc_c.flags |= DCC_DISABLED;
+            if (!m_anm_model.will_hit_frame(OBJ_SHELL_OPEN_FRAME_SKIP)) {
+                if (m_anm_model.will_hit_frame(OBJ_SHELL_OPEN_FRAME_CLSN_OFF))
+                    md_cc_ac_c.flags |= DCC_DISABLED;
             }
         }
         break;
     }
 
-    mStateTimer++;
+    m_state_timer++;
 
-    if (mdCcAc_c.otherOwner != 0) {
-        daPly_c *touched = static_cast<daPly_c *>(dActor_c::FindWithID(mdCcAc_c.otherOwner));
+    if (md_cc_ac_c.other_owner != 0) {
+        daPly_c *touched = static_cast<daPly_c *>(dActor_c::find_with_id(md_cc_ac_c.other_owner));
         if (touched != 0) {
             int isPlayer = touched->actorID == ACTOR_PLAYER;
             if (isPlayer != 0) {
-                Vector3 hurtFrom = mPos;
-                touched->Hurt(hurtFrom, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                Vector3 hurt_from = m_pos;
+                touched->Hurt(hurt_from, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
 
-    mAnmModel.Advance();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    m_anm_model.Advance();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
 int daObjShell_c::Render() {
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-int daObjShell_c::CleanupResources() {
-    gObjShellModelFile.Release();
-    gObjShellOpenAnimationFile.Release();
-    gObjShellCloseAnimationFile.Release();
+int daObjShell_c::cleanup_resources() {
+    g_obj_shell_model_file.Release();
+    g_obj_shell_open_animation_file.Release();
+    g_obj_shell_close_animation_file.Release();
     return 1;
 }
 
-void daObjShell_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+void daObjShell_c::update_model_transform() {
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile gObjShellModelFile(ASSET_OBJ_SHELL_BMD);
-AnimFile gObjShellOpenAnimationFile(ASSET_OBJ_SHELL_OPEN_BCA);
-AnimFile gObjShellCloseAnimationFile(ASSET_OBJ_SHELL_CLOSE_BCA);
+ModelFile g_obj_shell_model_file(ASSET_OBJ_SHELL_BMD);
+AnimFile g_obj_shell_open_animation_file(ASSET_OBJ_SHELL_OPEN_BCA);
+AnimFile g_obj_shell_close_animation_file(ASSET_OBJ_SHELL_CLOSE_BCA);

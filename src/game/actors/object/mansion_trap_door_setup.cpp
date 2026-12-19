@@ -3,28 +3,28 @@
 
 #define ACTOR_PLAYER 191
 
-daTrsTrap_c *daTrsTrap_c_classInit_KAIDAN(void) {
+daTrsTrap_c *da_trs_trap_c_class_init_kaidan(void) {
     return new daTrsTrap_c();
 }
 
-daTrsTrap_c *daTrsTrap_c_classInit_BOOKSHELF(void) {
+daTrsTrap_c *da_trs_trap_c_class_init_bookshelf(void) {
     return new daTrsTrap_c();
 }
 
-daTrsTrap_c *daTrsTrap_c_classInit_MERRYGOROUND(void) {
+daTrsTrap_c *da_trs_trap_c_class_init_merrygoround(void) {
     return new daTrsTrap_c();
 }
 
-daTrsTrap_c *daTrsTrap_c_classInit_TERESAPIT(void) {
+daTrsTrap_c *da_trs_trap_c_class_init_teresapit(void) {
     return new daTrsTrap_c();
 }
 
-void daTrsTrap_c::OnMeshClsnTouch(dBgW *clsn, dActor_c *self, dActor_c *actor) {
-    static_cast<daTrsTrap_c *>(self)->LatchStandingActor(actor);
+void daTrsTrap_c::on_mesh_clsn_touch(dBgW *clsn, dActor_c *self, dActor_c *actor) {
+    static_cast<daTrsTrap_c *>(self)->latch_standing_actor(actor);
 }
 
-void daTrsTrap_c::LatchStandingActor(dActor_c *actor) {
+void daTrsTrap_c::latch_standing_actor(dActor_c *actor) {
     int isPlayer = actor->actorID == ACTOR_PLAYER;
     if (isPlayer)
-        mStandingActor = actor;
+        m_standing_actor = actor;
 }

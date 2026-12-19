@@ -15,41 +15,41 @@ struct daWater_Ring_c : dEnemyBase_c {
         int (daWater_Ring_c::*execute)();
     };
 
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtSimpleModel_c mModel;
-    dExtAnmTexSRT_c mTextureTransformer;
-    const State *mState;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtSimpleModel_c m_model;
+    dExtAnmTexSRT_c m_texture_transformer;
+    const State *m_state;
 
-    s32 mWobblePhase;
-    s32 mSpinPhase;
-    s32 mRingType;
-    u8 mOpacity;
+    s32 m_wobble_phase;
+    s32 m_spin_phase;
+    s32 m_ring_type;
+    u8 m_opacity;
     u8 pad_381[0x3];
-    s32 mScaleBase;
+    s32 m_scale_base;
 
-    s16 mPrevPlayerAngle;
+    s16 m_prev_player_angle;
     u8 pad_38a[0x2];
 
-    dActor_c *mSpawner;
+    dActor_c *m_spawner;
 
     virtual ~daWater_Ring_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void CheckPlayerPass();
-    int StatePassed();
-    int InitStatePassed();
-    int StateActive();
-    s32 InitStateActive();
-    int SetState(const State *state);
-    void UpdateModel();
+    void check_player_pass();
+    int state_passed();
+    int init_state_passed();
+    int state_active();
+    s32 init_state_active();
+    int set_state(const State *state);
+    void update_model();
 };
 
-typedef char daWater_Ring_c_size_must_be_0x390[sizeof(daWater_Ring_c) == 0x390 ? 1 : -1];
+typedef char DaWaterRingCSizeMustBe0x390[sizeof(daWater_Ring_c) == 0x390 ? 1 : -1];
 
 #endif

@@ -1,4 +1,4 @@
-enum d_a_obj_rc_kaitendai_AssetId { ASSET_RC_KAITEN_BMD = 0x06a7, ASSET_RC_KAITEN_KCL = 0x06a8 };
+enum DAObjRcKaitendaiAssetId { ASSET_RC_KAITEN_BMD = 0x06a7, ASSET_RC_KAITEN_KCL = 0x06a8 };
 
 #include "game/actors/platform/rainbow_rotating_platform.h"
 #include "engine/file/shared_file_ref.h"
@@ -6,33 +6,33 @@ enum d_a_obj_rc_kaitendai_AssetId { ASSET_RC_KAITEN_BMD = 0x06a7, ASSET_RC_KAITE
 #include "engine/file/resource_spec.h"
 
 #define OBJ_RC_KAITENDAI_VARIANT_MASK 0xff
-extern CLPS_Block sObjRcKaitendaiClps;
+extern CLPSBlock s_obj_rc_kaitendai_clps;
 
-s16 sRcKaitendaiSpinStep[2] = {0x138};
-s16 sRcKaitendaiReverseSpinStep[2] = {-0x270};
+s16 s_rc_kaitendai_spin_step[2] = {0x138};
+s16 s_rc_kaitendai_reverse_spin_step[2] = {-0x270};
 
-extern ResourceDescriptor sRcKaitendaiResources;
+extern ResourceDescriptor s_rc_kaitendai_resources;
 
-daObjRc_Kaitendai_c *daObjRc_Kaitendai_c_classInit() {
+daObjRc_Kaitendai_c *da_obj_rc_kaitendai_c_class_init() {
     return new daObjRc_Kaitendai_c();
 }
 
-s32 daObjRc_Kaitendai_c::InitResources() {
-    s16 angle = sRcKaitendaiSpinStep[0];
+s32 daObjRc_Kaitendai_c::init_resources() {
+    s16 angle = s_rc_kaitendai_spin_step[0];
     if ((param1 & OBJ_RC_KAITENDAI_VARIANT_MASK) == 1)
-        angle = sRcKaitendaiReverseSpinStep[0];
-    return InitResourcesFrom(&sRcKaitendaiResources, angle);
+        angle = s_rc_kaitendai_reverse_spin_step[0];
+    return init_resources_from(&s_rc_kaitendai_resources, angle);
 }
 
-s32 daObjRc_Kaitendai_c::CleanupResources() {
-    return CleanupResourcesFrom(&sRcKaitendaiResources);
+s32 daObjRc_Kaitendai_c::cleanup_resources() {
+    return cleanup_resources_from(&s_rc_kaitendai_resources);
 }
 
-ModelFile gRcKaitenModelFile(ASSET_RC_KAITEN_BMD);
-ClsnFile gRcKaitenCollisionFile(ASSET_RC_KAITEN_KCL);
+ModelFile g_rc_kaiten_model_file(ASSET_RC_KAITEN_BMD);
+ClsnFile g_rc_kaiten_collision_file(ASSET_RC_KAITEN_KCL);
 
-ResourceDescriptor sRcKaitendaiResources = {
-    &gRcKaitenModelFile,
-    &gRcKaitenCollisionFile,
-    &sObjRcKaitendaiClps,
+ResourceDescriptor s_rc_kaitendai_resources = {
+    &g_rc_kaiten_model_file,
+    &g_rc_kaiten_collision_file,
+    &s_obj_rc_kaitendai_clps,
 };

@@ -14,38 +14,38 @@
 
 struct daSnowball_c;
 
-typedef int (daSnowball_c::*daSnowball_StateFn)();
-struct daSnowball_StateRec {
-    daSnowball_StateFn enter;
-    daSnowball_StateFn update;
+typedef int (daSnowball_c::*da_snowball_state_fn)();
+struct DaSnowballStateRec {
+    da_snowball_state_fn enter;
+    da_snowball_state_fn update;
 };
 
 struct daSnowball_c : dEnemyBase_c {
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    daSnowball_StateRec *mStateRec;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    DaSnowballStateRec *m_state_rec;
 
-    Vector3 mSpawnPos;
+    Vector3 m_spawn_pos;
 
-    s32 mReachedSpawnY;
+    s32 m_reached_spawn_y;
 
     virtual ~daSnowball_c();
 
     int Behavior();
-    int InitResources();
+    int init_resources();
     int Render();
-    int CleanupResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    void on_pending_destroy();
 
-    void HandleContact();
+    void handle_contact();
     int State0();
-    int InitState0();
-    int SetState(daSnowball_StateRec *);
-    void UpdateModelMatrix();
+    int init_state0();
+    int set_state(DaSnowballStateRec *);
+    void update_model_matrix();
 };
 
-typedef char daSnowball_c_size_must_be_0x38c[sizeof(daSnowball_c) == 0x38c ? 1 : -1];
+typedef char DaSnowballCSizeMustBe0x38c[sizeof(daSnowball_c) == 0x38c ? 1 : -1];
 
 #endif

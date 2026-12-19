@@ -7,23 +7,23 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daBgSnwmn_c : dActor_c {
-    dExtSimpleModel_c mModel1;
-    dExtSimpleModel_c mModel2;
-    dExtAnmTexPat_c mTexSeq;
-    dExtShadowModel_c mShadow;
-    dCcAcPos_c mCylClsn;
+    dExtSimpleModel_c m_model1;
+    dExtSimpleModel_c m_model2;
+    dExtAnmTexPat_c m_tex_seq;
+    dExtShadowModel_c m_shadow;
+    dCcAcPos_c m_cyl_clsn;
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 
     virtual ~daBgSnwmn_c() {}
 };
 
-typedef char daBgSnwmn_c_size_must_be_0x1f0[sizeof(daBgSnwmn_c) == 0x1f0 ? 1 : -1];
+typedef char DaBgSnwmnCSizeMustBe0x1f0[sizeof(daBgSnwmn_c) == 0x1f0 ? 1 : -1];
 
 #endif

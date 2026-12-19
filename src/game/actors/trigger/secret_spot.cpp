@@ -28,139 +28,139 @@
 #define ACTOR_PUSHBLOCK 192
 #define ACTOR_SECRET_COIN 329
 
-extern ModelFile gNumberModelFile;
+extern ModelFile g_number_model_file;
 
-static inline int HasActorID(dActor_c *actor, unsigned int id) {
+static inline int has_actor_id(dActor_c *actor, unsigned int id) {
     return actor->actorID == id;
 }
 
-daSCoin_c *daSCoin_c_classInit() {
+daSCoin_c *da_s_coin_c_class_init() {
     return new daSCoin_c();
 }
 
-extern "C" SpawnInfo<daSCoin_c> g_profile_SECRET_COIN = {
-    daSCoin_c_classInit, 0x0149,     0x014a,     0x00000000,
+extern "C" SpawnInfo<daSCoin_c> g_profile_secret_coin = {
+    da_s_coin_c_class_init, 0x0149,     0x014a,     0x00000000,
     0x00000000,          0x00320000, 0x01f40000, 0x00050000};
 
-s32 daSCoin_c::InitResources()
+s32 daSCoin_c::init_resources()
 {
-    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mStarID = param1 & S_COIN_STAR_ID_PARAM_MASK;
-    mGroupId = (param1 >> S_COIN_GROUP_ID_PARAM_SHIFT) & S_COIN_GROUP_ID_PARAM_MASK;
-    mGroupRole = 0;
-    mLeaderUniqueID = 0;
-    mCollectedCount = 0;
-    mDeathTimer = 0;
-    dExtSimpleModel_c::LoadFile(gNumberModelFile);
+    m_group_id = (param1 >> S_COIN_GROUP_ID_PARAM_SHIFT) & S_COIN_GROUP_ID_PARAM_MASK;
+    m_group_role = 0;
+    m_leader_unique_id = 0;
+    m_collected_count = 0;
+    m_death_timer = 0;
+    dExtSimpleModel_c::load_file(g_number_model_file);
     return 1;
 }
 
 s32 daSCoin_c::Behavior()
 {
-    if (mDeathTimer) {
-        if (DecIfAbove0_Byte(&mDeathTimer) == 0) {
-            SpawnStar();
-            MarkForDestruction();
+    if (m_death_timer) {
+        if (dec_if_above0_byte(&m_death_timer) == 0) {
+            spawn_star();
+            mark_for_destruction();
         }
         return 1;
     }
-    if (mGroupRole == 0) {
-        u8 group = mGroupId;
+    if (m_group_role == 0) {
+        u8 group = m_group_id;
         if (group == 0 || group == S_COIN_GROUP_ANY_ORDER) {
-            mGroupRole = S_COIN_ROLE_LEADER;
-            mLeaderUniqueID = uniqueID;
+            m_group_role = S_COIN_ROLE_LEADER;
+            m_leader_unique_id = unique_id;
             daSCoin_c *other = 0;
             for (;;) {
-                other = (daSCoin_c *)dActor_c::FindWithActorID(ACTOR_SECRET_COIN, other);
+                other = (daSCoin_c *)dActor_c::find_with_actor_id(ACTOR_SECRET_COIN, other);
                 if (other == 0) break;
                 if (other != this) {
-                    other->mGroupRole = S_COIN_ROLE_FOLLOWER;
-                    other->mLeaderUniqueID = uniqueID;
+                    other->m_group_role = S_COIN_ROLE_FOLLOWER;
+                    other->m_leader_unique_id = unique_id;
                 }
             }
         }
     }
-    if (mGroupRole == S_COIN_ROLE_LEADER && mCollectedCount == S_COIN_SET_SIZE) {
-        MarkForDestruction();
+    if (m_group_role == S_COIN_ROLE_LEADER && m_collected_count == S_COIN_SET_SIZE) {
+        mark_for_destruction();
         return 1;
     }
-    LinkToBlock();
-    if (mdCcAc_c.otherOwner) {
-        Collect();
+    link_to_block();
+    if (md_cc_ac_c.other_owner) {
+        collect();
     }
-    mdCcAc_c.Clear();
-    if (mClsnDisabled == 0) {
-        mdCcAc_c.Update();
+    md_cc_ac_c.clear();
+    if (m_clsn_disabled == 0) {
+        md_cc_ac_c.Update();
     }
     return 1;
 }
 
-s32 daSCoin_c::CleanupResources()
+s32 daSCoin_c::cleanup_resources()
 {
-    gNumberModelFile.Release();
+    g_number_model_file.Release();
     return 1;
 }
 
-void daSCoin_c::SpawnStar()
+void daSCoin_c::spawn_star()
 {
     daStarBase_c *marker = 0;
     for (;;) {
-        marker = (daStarBase_c *)dActor_c::FindWithActorID(ACTOR_STARBASE, marker);
+        marker = (daStarBase_c *)dActor_c::find_with_actor_id(ACTOR_STARBASE, marker);
         if (marker == 0) return;
         if (mStarID == marker->mStarID) {
-            int *base = &marker->mPos.x;
+            int *base = &marker->m_pos.x;
             Vector3 pos;
             pos.x = base[0];
             pos.y = base[1];
             pos.z = base[2];
             pos.y += FX32_CONST(300);
-            daStar_c *star = (daStar_c *)dActor_c::Spawn(
-                ACTOR_STAR, mStarID | S_COIN_STAR_NO_MARKER, pos, 0, mAreaId, -1);
+            daStar_c *star = (daStar_c *)dActor_c::spawn(
+                ACTOR_STAR, mStarID | S_COIN_STAR_NO_MARKER, pos, 0, m_area_id, -1);
             if (star != 0) {
-                star->AddStarMarker();
+                star->add_star_marker();
             }
             return;
         }
     }
 }
 
-void daSCoin_c::LinkToBlock()
+void daSCoin_c::link_to_block()
 {
-    if (mBlockScanDone != 0) return;
+    if (m_block_scan_done != 0) return;
     for (dActor_c *other = dActor_c::Next(0); other != 0; other = dActor_c::Next(other)) {
-        if (HasActorID(other, ACTOR_HATENA_BLOCK) || HasActorID(other, ACTOR_ITEM_BLOCK)) {
-            if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(200)) {
-                mClsnDisabled = 1;
-                ((daObjHatenaBlock_c *)other)->mHeldActor = this;
+        if (has_actor_id(other, ACTOR_HATENA_BLOCK) || has_actor_id(other, ACTOR_ITEM_BLOCK)) {
+            if (vec3_dist(&m_pos, &other->m_pos) < FX32_CONST(200)) {
+                m_clsn_disabled = 1;
+                ((daObjHatenaBlock_c *)other)->m_held_actor = this;
                 break;
             }
-        } else if (HasActorID(other, ACTOR_PUSHBLOCK)) {
-            if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(200)) {
-                mClsnDisabled = 1;
-                ((daObjPushblock_c *)other)->mLinkedActor = this;
+        } else if (has_actor_id(other, ACTOR_PUSHBLOCK)) {
+            if (vec3_dist(&m_pos, &other->m_pos) < FX32_CONST(200)) {
+                m_clsn_disabled = 1;
+                ((daObjPushblock_c *)other)->m_linked_actor = this;
                 break;
             }
         }
     }
-    mBlockScanDone = 1;
+    m_block_scan_done = 1;
 }
 
-void daSCoin_c::Collect()
+void daSCoin_c::collect()
 {
-    daSCoin_c *leader = (daSCoin_c *)dActor_c::FindWithID(mLeaderUniqueID);
+    daSCoin_c *leader = (daSCoin_c *)dActor_c::find_with_id(m_leader_unique_id);
     if (!leader) return;
-    if (mGroupId != S_COIN_GROUP_ANY_ORDER && mGroupId != leader->mCollectedCount) return;
-    Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
-    leader->mCollectedCount++;
+    if (m_group_id != S_COIN_GROUP_ANY_ORDER && m_group_id != leader->m_collected_count) return;
+    sound_play_bank2_2_d(NCS_SE_SYS_SECRETPOINT);
+    leader->m_collected_count++;
     {
-        Vector3 v = mPos;
-        SpawnNumber(v, leader->mCollectedCount, false, 0, 0);
+        Vector3 v = m_pos;
+        spawn_number(v, leader->m_collected_count, false, 0, 0);
     }
-    mdCcAc_c.flags |= DCC_DISABLED;
-    if (leader->mCollectedCount == S_COIN_SET_SIZE) {
-        mDeathTimer = S_COIN_COLLECT_DEATH_TIMER_FRAMES;
+    md_cc_ac_c.flags |= DCC_DISABLED;
+    if (leader->m_collected_count == S_COIN_SET_SIZE) {
+        m_death_timer = S_COIN_COLLECT_DEATH_TIMER_FRAMES;
         return;
     }
-    if (mGroupRole != S_COIN_ROLE_FOLLOWER) return;
-    MarkForDestruction();
+    if (m_group_role != S_COIN_ROLE_FOLLOWER) return;
+    mark_for_destruction();
 }

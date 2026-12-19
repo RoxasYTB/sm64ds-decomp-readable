@@ -5,23 +5,23 @@
 #include "engine/model/model_animated.h"
 
 struct dExtBlendAnmModel_c : dExtAnmModel_c {
-    fx32 blendWeight;
-    fx32 blendStep;
-    void *mBlendBuffer;
+    fx32 blend_weight;
+    fx32 blend_step;
+    void *m_blend_buffer;
 
     virtual ~dExtBlendAnmModel_c();
-    virtual int DoSetFile(char *file, int a, int b);
-    virtual void UpdateVerts();
-    virtual void Virtual10(Matrix4x3 &mat);
+    virtual int do_set_file(char *file, int a, int b);
+    virtual void update_verts();
+    virtual void virtual10(Matrix4x3 &mat);
     virtual void Render(const VecFx32 *scale);
-    virtual void Virtual18(u32 mat, const Vector3 *scale);
+    virtual void virtual18(u32 mat, const Vector3 *scale);
 
     dExtBlendAnmModel_c();
     void Advance();
-    void SetAnim(BCA_File &animFile, int numBlendFrames, int flags, fx32 speed, u16 startFrame);
-    int InitBlendBuffer(char *);
+    void set_anim(BCAFile &anim_file, int num_blend_frames, int flags, fx32 speed, u16 start_frame);
+    int init_blend_buffer(char *);
 };
 
-typedef char dExtBlendAnmModel_c_size_must_be_0x70[sizeof(dExtBlendAnmModel_c) == 0x70 ? 1 : -1];
+typedef char DExtBlendAnmModelCSizeMustBe0x70[sizeof(dExtBlendAnmModel_c) == 0x70 ? 1 : -1];
 
 #endif

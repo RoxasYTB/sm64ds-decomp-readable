@@ -5,32 +5,32 @@
 #include "nitro/fx/fx_types.h"
 
 struct dMgJump3DMario_c;
-typedef void (dMgJump3DMario_c::*Jump3DState)();
+typedef void (dMgJump3DMario_c::*jump3_d_state)();
 
 struct dMg3DHeyhoObjAdapter_c {
     dMg3DHeyhoObjAdapter_c();
     ~dMg3DHeyhoObjAdapter_c() {}
 
-    virtual void *GetPos() = 0;
-    virtual void *GetVelocity() = 0;
-    virtual int IsLaunched() = 0;
+    virtual void *get_pos() = 0;
+    virtual void *get_velocity() = 0;
+    virtual int is_launched() = 0;
 
-    Vector3 mAnchor;
-    u16 mCommand;
+    Vector3 m_anchor;
+    u16 m_command;
     u8 pad_012[2];
-    Vector3 mPos;
-    Vector3 mVel;
+    Vector3 m_pos;
+    Vector3 m_vel;
     u8 pad_02c[2];
-    s16 mAngleY;
+    s16 m_angle_y;
     u8 pad_030[2];
-    s16 mTimer;
+    s16 m_timer;
     u8 pad_034;
-    u8 mVisible;
-    s16 mScreenX;
-    s16 mScreenY;
+    u8 m_visible;
+    s16 m_screen_x;
+    s16 m_screen_y;
     u8 pad_03a[2];
-    Jump3DState mState;
-    int mAnimIdx;
+    jump3_d_state m_state;
+    int m_anim_idx;
     u8 pad_048[4];
 };
 
@@ -38,41 +38,41 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     dMgJump3DMario_c();
     ~dMgJump3DMario_c();
 
-    virtual void *GetPos();
-    virtual void *GetVelocity();
-    virtual int IsLaunched();
+    virtual void *get_pos();
+    virtual void *get_velocity();
+    virtual int is_launched();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
     void Draw();
     void Update();
-    void StateDamp();
-    void EnterDamp();
-    void StateHold();
-    void EnterHold();
-    void StateMove();
-    void EnterMove();
-    void StateFallOut();
-    void StartFallOut();
-    void StateRiseOut();
-    void StartRiseOut();
-    void EnterHit();
-    void StateBounce();
-    void EnterBounce();
-    void StateWindUp();
-    void StartWindUp(int timer);
+    void state_damp();
+    void enter_damp();
+    void state_hold();
+    void enter_hold();
+    void state_move();
+    void enter_move();
+    void state_fall_out();
+    void start_fall_out();
+    void state_rise_out();
+    void start_rise_out();
+    void enter_hit();
+    void state_bounce();
+    void enter_bounce();
+    void state_wind_up();
+    void start_wind_up(int timer);
     void StateIdle();
-    void HideAndIdle();
-    void StateRespawn();
-    void EnterRespawn();
-    int LoadResources();
+    void hide_and_idle();
+    void state_respawn();
+    void enter_respawn();
+    int load_resources();
 
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
     u8 pad_0b0[0x08];
 };
 
-typedef char dMg3DHeyhoObjAdapter_c_size_must_be_0x4c[
+typedef char DMg3DHeyhoObjAdapterCSizeMustBe0x4c[
     sizeof(dMg3DHeyhoObjAdapter_c) == 0x4c ? 1 : -1];
-typedef char dMgJump3DMario_c_size_must_be_0xb8[
+typedef char DMgJump3DMarioCSizeMustBe0xb8[
     sizeof(dMgJump3DMario_c) == 0xb8 ? 1 : -1];
 
 #endif

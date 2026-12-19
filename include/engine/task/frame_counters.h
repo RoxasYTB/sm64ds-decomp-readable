@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-extern int gFrameStep;
-extern int gGlobalTimer;
-extern int gUnusedGlobalTimer;
+extern int g_frame_step;
+extern int g_global_timer;
+extern int g_unused_global_timer;
 
-void ResetGlobalTimers(void);
+void reset_global_timers(void);
 
 #ifdef __cplusplus
 }

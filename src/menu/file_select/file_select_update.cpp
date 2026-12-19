@@ -3,39 +3,39 @@
 #include "menu/file_select/file_select.h"
 #include "menu/gfx3d/mesh_stage.h"
 
-void FileSelect_Update(void)
+void file_select_update(void)
 {
-    Ov007Work *work = gMenuWork;
-    short step = work->states[STATES_STEP]->currentState;
+    Ov007Work *work = g_menu_work;
+    short step = work->states[STATES_STEP]->current_state;
 
     switch (step) {
     case FILE_ACTION_BUTTONS:
-        FileSelect_ShowActionButtons();
+        file_select_show_action_buttons();
         break;
     case FILE_SLOTS:
-        FileSelect_ShowFileSlots();
+        file_select_show_file_slots();
         break;
     case FILE_RECORDS_WAIT:
     case FILE_RECORDS_PICK:
     case FILE_RECORDS_SHOW:
     case FILE_RECORDS_SWITCH:
     case FILE_RECORDS_HIDE:
-        FileSelect_UpdateRecordBoard();
+        file_select_update_record_board();
         break;
     case FILE_COPY_PICK:
     case FILE_COPY_RUN:
-        FileSelect_UpdateCopy();
+        file_select_update_copy();
         break;
     case FILE_ERASE_PICK:
     case FILE_ERASE_RUN:
-        FileSelect_UpdateErase();
+        file_select_update_erase();
         break;
     case FILE_LEAVE:
-        FileSelect_UpdateLeave();
+        file_select_update_leave();
         break;
     case FILE_CHOICE_READY:
-        work->choiceReady = 1;
+        work->choice_ready = 1;
         break;
     }
-    MeshScene_Update();
+    mesh_scene_update();
 }

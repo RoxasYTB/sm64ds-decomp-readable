@@ -1,4 +1,4 @@
-enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_BCA = 0x0471 };
+enum DaObjHeartCAssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_BCA = 0x0471 };
 
 #pragma defer_codegen off
 
@@ -20,93 +20,93 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #define OBJ_HEART_FAST_SPEED 8
 #define OBJ_HEART_SPEED_PER_STEP 4
 
-enum daObjHeart_c_ActorId {
+enum DaObjHeartCActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile gObjHeartModelFile;
-extern AnimFile gObjHeartWaitAnimationFile;
+extern ModelFile g_obj_heart_model_file;
+extern AnimFile g_obj_heart_wait_animation_file;
 
-extern "C" int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step);
+extern "C" int approach_asymptotic_min_step(int *ptr, int target, int rate, int limit, int step);
 
 daObjHeart_c::~daObjHeart_c() {}
 
-void daObjHeart_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+void daObjHeart_c::update_model_matrix() {
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-s32 daObjHeart_c::CleanupResources() {
-    gObjHeartModelFile.Release();
-    gObjHeartWaitAnimationFile.Release();
+s32 daObjHeart_c::cleanup_resources() {
+    g_obj_heart_model_file.Release();
+    g_obj_heart_wait_animation_file.Release();
     return 1;
 }
 
 s32 daObjHeart_c::Render() {
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
 s32 daObjHeart_c::Behavior() {
     s32 spin = OBJ_HEART_SPIN_NORMAL;
-    DecIfAbove0_Byte(&mHealTimer);
+    dec_if_above0_byte(&m_heal_timer);
 
-    if (mdCcAc_c.otherOwner != 0) {
-        if (mWasTouched == 0) {
-            mWasTouched = 1;
-            mHealTimer = 0;
+    if (md_cc_ac_c.other_owner != 0) {
+        if (m_was_touched == 0) {
+            m_was_touched = 1;
+            m_heal_timer = 0;
         }
-        if (mHealTimer == 0) {
-            dActor_c *other = dActor_c::FindWithID(mdCcAc_c.otherOwner);
+        if (m_heal_timer == 0) {
+            dActor_c *other = dActor_c::find_with_id(md_cc_ac_c.other_owner);
             if (other != 0) {
-                if (IsPlayerActor(other)) {
-                    s32 scaled = other->mHorzSpeed / 0x1000;
+                if (is_player_actor(other)) {
+                    s32 scaled = other->m_horz_speed / 0x1000;
                     s32 amount = OBJ_HEART_HEAL_BASE;
                     if (scaled >= OBJ_HEART_FAST_SPEED) {
                         scaled -= OBJ_HEART_FAST_SPEED;
                         amount = (scaled / OBJ_HEART_SPEED_PER_STEP + 1) << 8;
                     }
-                    ((daPly_c *)other)->Heal(amount);
-                    Sound::PlayBank3(NCS_SE_SCT_HEART_TOUCH, mCamSpacePos);
+                    ((daPly_c *)other)->heal(amount);
+                    Sound::play_bank3(NCS_SE_SCT_HEART_TOUCH, m_cam_space_pos);
                 }
             }
-            mHealTimer = OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES;
+            m_heal_timer = OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES;
         }
     } else {
-        mWasTouched = 0;
+        m_was_touched = 0;
     }
 
-    if (mHealTimer > OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT)
+    if (m_heal_timer > OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT)
         spin = OBJ_HEART_SPIN_FAST;
-    ApproachAsymptoticMinStep(&mAnimSpeed, spin, FX32_CONST(0.25), FX32_CONST(2), FX32_CONST(0.03125));
-    mAnmModel.speed = mAnimSpeed;
-    mAnmModel.Advance();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    approach_asymptotic_min_step(&m_anim_speed, spin, FX32_CONST(0.25), FX32_CONST(2), FX32_CONST(0.03125));
+    m_anm_model.speed = m_anim_speed;
+    m_anm_model.Advance();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
-s32 daObjHeart_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
-    mAnimSpeed = FX32_CONST(1.0);
-    UpdateModelMatrix();
+s32 daObjHeart_c::init_resources() {
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_obj_heart_model_file), 1, -1);
+    m_anm_model.set_anim(dExtFrameCtrl_c::load_file(g_obj_heart_wait_animation_file), ANIM_LOOP, FX32_ONE, 0);
+    md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
+    m_anim_speed = FX32_CONST(1.0);
+    update_model_matrix();
     return 1;
 }
 
-daObjHeart_c *daObjHeart_c_classInit(void) {
+daObjHeart_c *da_obj_heart_c_class_init(void) {
     return new daObjHeart_c();
 }
 
-extern "C" SpawnInfo<daObjHeart_c> g_profile_HEART = {
-    daObjHeart_c_classInit,
+extern "C" SpawnInfo<daObjHeart_c> g_profile_heart = {
+    da_obj_heart_c_class_init,
     0x0129,
     0x00aa,
     0x00000003,
@@ -116,5 +116,5 @@ extern "C" SpawnInfo<daObjHeart_c> g_profile_HEART = {
     0x01000000,
 };
 
-ModelFile gObjHeartModelFile(ASSET_OBJ_HEART_BMD);
-AnimFile gObjHeartWaitAnimationFile(ASSET_OBJ_HEART_WAIT_BCA);
+ModelFile g_obj_heart_model_file(ASSET_OBJ_HEART_BMD);
+AnimFile g_obj_heart_wait_animation_file(ASSET_OBJ_HEART_WAIT_BCA);

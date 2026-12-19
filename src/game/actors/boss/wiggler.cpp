@@ -1,4 +1,4 @@
-enum daHanachan_c_AssetId {
+enum DaHanachanCAssetId {
     ASSET_HANACHAN_BODY01_BMD = 0x0302,
     ASSET_HANACHAN_BODY01_BTP = 0x0303,
     ASSET_HANACHAN_BODY01_DAMAGE_BCA = 0x0304,
@@ -95,41 +95,41 @@ enum daHanachan_c_AssetId {
 #define HANA_FIRST_WALK_PHASE 0xc
 #define HANA_CYL_HIT_MASK 0x26FE0
 
-extern daHanachan_c::State sHanachanStates[];
+extern daHanachan_c::State s_hanachan_states[];
 
 extern "C" {
-extern AnimFile *const sSegmentWalkStartAnims[];
-extern AnimFile *const sSegmentWalkEndAnims[];
-extern AnimFile *const sSegmentWaitAnims[];
-extern const int sSegmentSpacing[];
-extern const short sTalkMessageIds[];
-extern AnimFile *const sSegmentDamageAnims[];
-extern int sWalkSpeedByIndex[];
-extern ModelFile *const sSegmentModelFiles[];
-extern TexSeqFile *const sSegmentTexSeqFiles[];
-extern AnimFile *const sSegmentWalkAnims[];
-extern unsigned char sDemoWaitTimeByHealth[];
-extern const s32 sSegmentClipRadius[];
-extern int Camera_EaseOutToward(void *arg0, void *out, void *target);
-extern const u32 sSegmentParticleIds[];
-extern dCamera_c *gCamera;
+extern AnimFile *const s_segment_walk_start_anims[];
+extern AnimFile *const s_segment_walk_end_anims[];
+extern AnimFile *const s_segment_wait_anims[];
+extern const int s_segment_spacing[];
+extern const short s_talk_message_ids[];
+extern AnimFile *const s_segment_damage_anims[];
+extern int s_walk_speed_by_index[];
+extern ModelFile *const s_segment_model_files[];
+extern TexSeqFile *const s_segment_tex_seq_files[];
+extern AnimFile *const s_segment_walk_anims[];
+extern unsigned char s_demo_wait_time_by_health[];
+extern const s32 s_segment_clip_radius[];
+extern int camera_ease_out_toward(void *arg0, void *out, void *target);
+extern const u32 s_segment_particle_ids[];
+extern dCamera_c *g_camera;
 }
 
 daHanachan_c::~daHanachan_c() {}
 
-void daHanachan_c::StateDamageStartMain() {
+void daHanachan_c::state_damage_start_main() {
     int i;
 
     for (i = HANA_FIRST_STAGGERED_SEGMENT; i < HANA_NUM_SEGMENTS; i++) {
-        if (mStateTimer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+        if (m_state_timer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
+            m_anm_models[i].set_anim((BCAFile *)s_segment_walk_start_anims[i]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
     {
         int idx;
         for (idx = 0; idx < HANA_NUM_SEGMENTS; idx++) {
-            if (mAnmModels[idx].Finished())
-                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, ANIM_LOOP, FX32_ONE,
+            if (m_anm_models[idx].Finished())
+                m_anm_models[idx].set_anim((BCAFile *)s_segment_walk_anims[idx]->file_ptr, ANIM_LOOP, FX32_ONE,
                                         0);
         }
     }
@@ -138,48 +138,48 @@ void daHanachan_c::StateDamageStartMain() {
         int i;
         flag = 1;
         for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-            if (mAnmModels[i].file != sSegmentWalkAnims[i]->filePtr)
+            if (m_anm_models[i].file != s_segment_walk_anims[i]->file_ptr)
                 flag = 0;
         }
         if (flag == 1)
-            SetState(STATE_MOVE);
+            set_state(STATE_MOVE);
     }
-    mStateTimer++;
-    if (mStateTimer > HANA_STAGGER_TIMER_CAP - 1)
-        mStateTimer = HANA_STAGGER_TIMER_CAP;
+    m_state_timer++;
+    if (m_state_timer > HANA_STAGGER_TIMER_CAP - 1)
+        m_state_timer = HANA_STAGGER_TIMER_CAP;
 }
 
-void daHanachan_c::StateDamageStartInit() {
-    mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+void daHanachan_c::state_damage_start_init() {
+    m_state_timer = 0;
+    m_anm_models[0].set_anim((BCAFile *)s_segment_walk_start_anims[0]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_models[1].set_anim((BCAFile *)s_segment_walk_start_anims[1]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
-void daHanachan_c::StateDamageWaitMain() {
-    if (DecIfAbove0_Byte(&mStateTimer))
+void daHanachan_c::state_damage_wait_main() {
+    if (dec_if_above0_byte(&m_state_timer))
         return;
-    SetState(STATE_DAMAGE_START);
+    set_state(STATE_DAMAGE_START);
 }
 
-void daHanachan_c::StateDamageWaitInit() {
-    mStateTimer = HANA_DAMAGE_WAIT_FRAMES;
+void daHanachan_c::state_damage_wait_init() {
+    m_state_timer = HANA_DAMAGE_WAIT_FRAMES;
 }
 
-void daHanachan_c::StateDamageStopMain() {
+void daHanachan_c::state_damage_stop_main() {
     int i;
 
-    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
+    approach_linear(m_horz_speed, 0, FX32_ONE);
 
     for (i = HANA_FIRST_STAGGERED_SEGMENT; i < HANA_NUM_SEGMENTS; i++) {
-        if (mStateTimer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+        if (m_state_timer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
+            m_anm_models[i].set_anim((BCAFile *)s_segment_walk_end_anims[i]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
 
-    if (mAnmModels[HANA_NUM_SEGMENTS - 1].Finished()) {
+    if (m_anm_models[HANA_NUM_SEGMENTS - 1].Finished()) {
         int i;
         for (i = 0; i < HANA_NUM_SEGMENTS; i++)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, ANIM_LOOP, FX32_ONE, 0);
+            m_anm_models[i].set_anim((BCAFile *)s_segment_wait_anims[i]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     {
@@ -187,52 +187,52 @@ void daHanachan_c::StateDamageStopMain() {
         int i;
         flag = 1;
         for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-            if (mAnmModels[i].file != sSegmentWaitAnims[i]->filePtr)
+            if (m_anm_models[i].file != s_segment_wait_anims[i]->file_ptr)
                 flag = 0;
         }
         if (flag == 1)
-            SetState(STATE_DAMAGE_WAIT);
+            set_state(STATE_DAMAGE_WAIT);
     }
 
-    mStateTimer++;
-    if (mStateTimer > HANA_STAGGER_TIMER_CAP - 1)
-        mStateTimer = HANA_STAGGER_TIMER_CAP;
+    m_state_timer++;
+    if (m_state_timer > HANA_STAGGER_TIMER_CAP - 1)
+        m_state_timer = HANA_STAGGER_TIMER_CAP;
 }
 
-void daHanachan_c::StateDamageStopInit() {
-    mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+void daHanachan_c::state_damage_stop_init() {
+    m_state_timer = 0;
+    m_anm_models[0].set_anim((BCAFile *)s_segment_walk_end_anims[0]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_models[1].set_anim((BCAFile *)s_segment_walk_end_anims[1]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
-void daHanachan_c::StateDeadMain() {
-    Vector3 starPos;
+void daHanachan_c::state_dead_main() {
+    Vector3 star_pos;
     Vector3 v;
     int a, b;
     int i;
 
-    if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        unsigned int idx = mDeathSegment;
+    if (dec_if_above0_byte(&m_state_timer) == 0) {
+        unsigned int idx = m_death_segment;
         if (idx < HANA_NUM_SEGMENTS) {
-            Vector3 *vp = &mSegmentPos[idx];
+            Vector3 *vp = &m_segment_pos[idx];
             v.x = vp->x;
             v.y = vp->y;
             v.z = vp->z;
-            PoofDustAt(v);
-            mDeathSegment++;
-            mStateTimer = HANA_DEATH_STEP_FRAMES;
+            poof_dust_at(v);
+            m_death_segment++;
+            m_state_timer = HANA_DEATH_STEP_FRAMES;
         }
     }
 
     for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-        if (i > mDeathSegment)
+        if (i > m_death_segment)
             break;
-        mSegmentScale[i].z = mSegmentScale[i].x;
-        mSegmentScale[i].y = mSegmentScale[i].z;
-        a = ApproachAsymptoticMinStep(&mSegmentSpacing[i], sSegmentSpacing[i] >> 1, FX32_CONST(0.5), FX32_CONST(32),
+        m_segment_scale[i].z = m_segment_scale[i].x;
+        m_segment_scale[i].y = m_segment_scale[i].z;
+        a = approach_asymptotic_min_step(&m_segment_spacing[i], s_segment_spacing[i] >> 1, FX32_CONST(0.5), FX32_CONST(32),
                                    FX32_CONST(0.125)) &
             0xff ;
-        b = ApproachAsymptoticMinStep(&mSegmentScale[i].x, FX32_CONST(0.5), FX32_CONST(0.5), FX32_CONST(2), FX32_CONST(0.125)) & 0xff;
+        b = approach_asymptotic_min_step(&m_segment_scale[i].x, FX32_CONST(0.5), FX32_CONST(0.5), FX32_CONST(2), FX32_CONST(0.125)) & 0xff;
     }
 
     if (a != 0)
@@ -240,414 +240,414 @@ void daHanachan_c::StateDeadMain() {
     if (b != 0)
         return;
 
-    if (mDeathDelay < HANA_DEATH_STEP_FRAMES) {
-        mDeathDelay++;
+    if (m_death_delay < HANA_DEATH_STEP_FRAMES) {
+        m_death_delay++;
         return;
     }
 
     {
-        int px = mPos.x;
-        int pz = mPos.z;
-        int py = mPos.y + FX32_CONST(100);
-        starPos.x = px;
-        starPos.y = py;
-        starPos.z = pz;
+        int px = m_pos.x;
+        int pz = m_pos.z;
+        int py = m_pos.y + FX32_CONST(100);
+        star_pos.x = px;
+        star_pos.y = py;
+        star_pos.z = pz;
     }
-    UntrackAndSpawnStar((s8 &)mStarTrackID, mStarID, mPos, HANA_STAR_SPAWN_HOW);
-    Sound::StopLoadedMusic_Layer3();
-    SetState(STATE_MOVE_START);
+    untrack_and_spawn_star((s8 &)m_star_track_id, mStarID, m_pos, HANA_STAR_SPAWN_HOW);
+    Sound::stop_loaded_music_layer3();
+    set_state(STATE_MOVE_START);
 }
 
-void daHanachan_c::StateDeadInit() {
-    mDeathDelay = 0;
-    mDeathSegment = 0;
-    mDefeated = 1;
-    mStateTimer = HANA_DEATH_STEP_FRAMES;
-    PlayBank3SoundAt(NCS_SE_SCT_HNA_SMALL, &mCamSpacePos);
+void daHanachan_c::state_dead_init() {
+    m_death_delay = 0;
+    m_death_segment = 0;
+    m_defeated = 1;
+    m_state_timer = HANA_DEATH_STEP_FRAMES;
+    play_bank3_sound_at(NCS_SE_SCT_HNA_SMALL, &m_cam_space_pos);
 }
 
-void daHanachan_c::StateDamageTalkMain() {
-    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
-    if (mPlayer->GetTalkState() != PLAYER_TALK_HELD)
+void daHanachan_c::state_damage_talk_main() {
+    approach_linear(m_horz_speed, 0, FX32_ONE);
+    if (m_player->get_talk_state() != PLAYER_TALK_HELD)
         return;
-    if (mHealth > 1) {
-        SetState(STATE_MOVE_START);
+    if (m_health > 1) {
+        set_state(STATE_MOVE_START);
         return;
     }
-    SetState(STATE_DEAD);
+    set_state(STATE_DEAD);
 }
 
-void daHanachan_c::StateDamageTalkInit() {
+void daHanachan_c::state_damage_talk_init() {
     int i;
     for (i = 0; i < HANA_NUM_SEGMENTS; i++)
-        mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_models[i].set_anim((BCAFile *)s_segment_wait_anims[i]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
-void daHanachan_c::StateDamageMain() {
+void daHanachan_c::state_damage_main() {
     Vector3 st;
     daPly_c *talk;
 
-    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
-    mTargetAngleY = HorzAngleToCPlayer();
+    approach_linear(m_horz_speed, 0, FX32_ONE);
+    m_target_angle_y = horz_angle_to_c_player();
 
-    talk = mPlayer;
-    st.x = mSegmentPos[0].x;
-    st.y = mSegmentPos[0].y;
-    st.z = mSegmentPos[0].z;
+    talk = m_player;
+    st.x = m_segment_pos[0].x;
+    st.y = m_segment_pos[0].y;
+    st.z = m_segment_pos[0].z;
     st.y = st.y + FX32_CONST(140);
-    if (!talk->StartTalk(*this, true))
+    if (!talk->start_talk(*this, true))
         return;
 
-    gCamera->SetFlag_3();
-    mDriveCamera = 1;
+    g_camera->set_flag_3();
+    m_drive_camera = 1;
 
-    ApproachLinear(mPlayer->mAngle.y, Vec3_HorzAngle(&mSegmentPos[0], &mPlayer->mPos), DEG(1.406));
+    approach_linear(m_player->m_angle.y, vec3_horz_angle(&m_segment_pos[0], &m_player->m_pos), DEG(1.406));
 
-    (talk)->SetTalkLookTarget(&st);
+    (talk)->set_talk_look_target(&st);
 
-    if (!mAnmModels[0].Finished())
+    if (!m_anm_models[0].Finished())
         return;
 
     {
-        unsigned int idx = (HANA_MAX_HEALTH - mHealth) & 0xff;
+        unsigned int idx = (HANA_MAX_HEALTH - m_health) & 0xff;
         if (idx >= HANA_MAX_HEALTH)
             idx = 0;
-        if (!talk->ShowMessage(*this, sTalkMessageIds[idx], &st, 1, 0))
+        if (!talk->show_message(*this, s_talk_message_ids[idx], &st, 1, 0))
             return;
     }
 
-    PlayBank3SoundAt(NCS_SE_SCT_HNA_MESSAGE, &mCamSpacePos);
-    SetState(STATE_DAMAGETALK);
+    play_bank3_sound_at(NCS_SE_SCT_HNA_MESSAGE, &m_cam_space_pos);
+    set_state(STATE_DAMAGETALK);
 }
 
-void daHanachan_c::StateDamageInit() {
-    mParticle = 0;
+void daHanachan_c::state_damage_init() {
+    m_particle = 0;
     for (int i = 0; i < HANA_NUM_SEGMENTS; i++) {
-        mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mdCc_cs1[i].flags |= DCC_CHAR_PROJECTILE;
+        m_anm_models[i].set_anim((BCAFile *)s_segment_damage_anims[i]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        md_cc_cs1[i].flags |= DCC_CHAR_PROJECTILE;
     }
-    if (mHealth > 1)
-        mHealth--;
+    if (m_health > 1)
+        m_health--;
 }
 
-static inline int LevelRandom() {
-    return RandomIntInternal(&gActorRng.value);
+static inline int level_random() {
+    return random_int_internal(&g_actor_rng.value);
 }
 
-void daHanachan_c::StateMoveMain() {
+void daHanachan_c::state_move_main() {
     int len;
     int rnd;
     Vector3 v;
 
-    Vec3_Sub(&v, &mPos, &mHomePos);
+    vec3_sub(&v, &m_pos, &m_home_pos);
     len = VEC_Mag(&v);
 
-    if (mDefeated != 0 && mFalling == 0) {
-        daPly_c *cp = ClosestPlayer();
-        if (Vec3_HorzDist(&mPos, &cp->mPos) < FX32_CONST(200)) {
-            mFalling = 1;
-            mVertAccel = -FX32_CONST(1.0);
-            mTerminalVelocity = -FX32_CONST(60);
-            mSpeed.y = 0;
+    if (m_defeated != 0 && m_falling == 0) {
+        daPly_c *cp = closest_player();
+        if (vec3_horz_dist(&m_pos, &cp->m_pos) < FX32_CONST(200)) {
+            m_falling = 1;
+            m_vert_accel = -FX32_CONST(1.0);
+            m_terminal_velocity = -FX32_CONST(60);
+            m_speed.y = 0;
         }
     }
 
-    if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        rnd = LevelRandom();
+    if (dec_if_above0_byte(&m_state_timer) == 0) {
+        rnd = level_random();
         {
-            unsigned char health = mHealth;
+            unsigned char health = m_health;
             unsigned int bits;
             if (health <= HANA_MAX_HEALTH - 1 || (((bits = (unsigned int)rnd >> 0x1b)) & 1) == 0) {
-                mTargetAngleY = HorzAngleToCPlayer();
+                m_target_angle_y = horz_angle_to_c_player();
             } else {
-                mTargetAngleY = ((bits & 0xf) << 0xc);
+                m_target_angle_y = ((bits & 0xf) << 0xc);
             }
         }
-        mStateTimer = ((unsigned int)(rnd + 0x1e) >> 0x1b);
-        mStateTimer = (mStateTimer - (HANA_MAX_HEALTH - mHealth) * HANA_TURN_FRAMES_PER_HIT);
-        if (mStateTimer >= HANA_TURN_TIMER_LIMIT)
-            mStateTimer = 0;
+        m_state_timer = ((unsigned int)(rnd + 0x1e) >> 0x1b);
+        m_state_timer = (m_state_timer - (HANA_MAX_HEALTH - m_health) * HANA_TURN_FRAMES_PER_HIT);
+        if (m_state_timer >= HANA_TURN_TIMER_LIMIT)
+            m_state_timer = 0;
     }
 
-    if (mWithMeshClsn.IsOnWall() != 0 || len > FX32_CONST(1500)) {
-        rnd = LevelRandom();
-        mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        mStateTimer = ((unsigned int)(rnd + 0x1e) >> 0x1b);
-        mStateTimer = (mStateTimer - (HANA_MAX_HEALTH - mHealth) * HANA_TURN_FRAMES_PER_HIT);
-        if (mStateTimer >= HANA_TURN_TIMER_LIMIT)
-            mStateTimer = 0;
+    if (m_with_mesh_clsn.is_on_wall() != 0 || len > FX32_CONST(1500)) {
+        rnd = level_random();
+        m_target_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
+        m_state_timer = ((unsigned int)(rnd + 0x1e) >> 0x1b);
+        m_state_timer = (m_state_timer - (HANA_MAX_HEALTH - m_health) * HANA_TURN_FRAMES_PER_HIT);
+        if (m_state_timer >= HANA_TURN_TIMER_LIMIT)
+            m_state_timer = 0;
     }
 
     {
-        unsigned int idx = ((HANA_MAX_HEALTH - mHealth) & 0xff);
+        unsigned int idx = ((HANA_MAX_HEALTH - m_health) & 0xff);
         if (idx >= HANA_MAX_HEALTH)
             idx = 0;
-        ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[idx], FX32_ONE);
+        approach_linear(m_horz_speed, s_walk_speed_by_index[idx], FX32_ONE);
     }
 
-    if (mDefeated != 0)
+    if (m_defeated != 0)
         return;
-    HandlePlayerHits();
+    handle_player_hits();
 }
 
-void daHanachan_c::StateMoveInit() {
-    mPlayer = 0;
-    if (mDefeated != 0)
-        mStateTimer = HANA_DEFEATED_MOVE_FRAMES;
+void daHanachan_c::state_move_init() {
+    m_player = 0;
+    if (m_defeated != 0)
+        m_state_timer = HANA_DEFEATED_MOVE_FRAMES;
 }
 
-void daHanachan_c::StateMoveStartMain() {
+void daHanachan_c::state_move_start_main() {
     int i;
     unsigned health;
     daPly_c *player;
 
     for (i = HANA_FIRST_STAGGERED_SEGMENT; i < HANA_NUM_SEGMENTS; i++) {
-        if (mStateTimer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+        if (m_state_timer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
+            m_anm_models[i].set_anim((BCAFile *)s_segment_walk_start_anims[i]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
 
     {
         int idx;
         for (idx = 0; idx < HANA_NUM_SEGMENTS; idx++) {
-            if (mAnmModels[idx].Finished())
-                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, ANIM_LOOP, FX32_ONE,
+            if (m_anm_models[idx].Finished())
+                m_anm_models[idx].set_anim((BCAFile *)s_segment_walk_anims[idx]->file_ptr, ANIM_LOOP, FX32_ONE,
                                         0);
         }
     }
 
-    player = mPlayer;
+    player = m_player;
     {
         int flag;
         int i;
         flag = 1;
         for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-            if (mAnmModels[i].file != sSegmentWalkAnims[i]->filePtr)
+            if (m_anm_models[i].file != s_segment_walk_anims[i]->file_ptr)
                 flag = 0;
         }
         if (flag == 1) {
-            if (player->HasFinishedTalking()) {
-                health = mHealth;
+            if (player->has_finished_talking()) {
+                health = m_health;
                 if (health < HANA_MAX_HEALTH) {
                     if (health > 1) {
-                        mSpeed.y = FX32_CONST(65) - (((health - 2) * 10) << 12);
-                        mVertAccel = -FX32_CONST(4);
+                        m_speed.y = FX32_CONST(65) - (((health - 2) * 10) << 12);
+                        m_vert_accel = -FX32_CONST(4);
                     }
                 }
-                gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-                mDriveCamera = 0;
-                SetState(STATE_MOVE);
+                g_camera->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+                m_drive_camera = 0;
+                set_state(STATE_MOVE);
             }
         }
     }
 
-    mStateTimer++;
-    if (mStateTimer > HANA_STAGGER_TIMER_CAP - 1)
-        mStateTimer = HANA_STAGGER_TIMER_CAP;
+    m_state_timer++;
+    if (m_state_timer > HANA_STAGGER_TIMER_CAP - 1)
+        m_state_timer = HANA_STAGGER_TIMER_CAP;
 }
 
-void daHanachan_c::StateMoveStartInit() {
+void daHanachan_c::state_move_start_init() {
     int i;
     for (i = 0; i < HANA_NUM_SEGMENTS; i++)
-        mdCc_cs1[i].flags &= ~DCC_CHAR_PROJECTILE;
-    mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        md_cc_cs1[i].flags &= ~DCC_CHAR_PROJECTILE;
+    m_state_timer = 0;
+    m_anm_models[0].set_anim((BCAFile *)s_segment_walk_start_anims[0]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_models[1].set_anim((BCAFile *)s_segment_walk_start_anims[1]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
-void daHanachan_c::StateMoveStopMain() {
+void daHanachan_c::state_move_stop_main() {
     int i;
     daPly_c *player;
 
-    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
+    approach_linear(m_horz_speed, 0, FX32_ONE);
 
-    if (mStateTimer == 0) {
-        mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    if (m_state_timer == 0) {
+        m_anm_models[0].set_anim((BCAFile *)s_segment_walk_end_anims[0]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_models[1].set_anim((BCAFile *)s_segment_walk_end_anims[1]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 
     for (i = HANA_FIRST_STAGGERED_SEGMENT; i < HANA_NUM_SEGMENTS; i++) {
-        if (mStateTimer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+        if (m_state_timer == (i - 1) * HANA_SEGMENT_STAGGER_FRAMES)
+            m_anm_models[i].set_anim((BCAFile *)s_segment_walk_end_anims[i]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
 
-    if (mAnmModels[HANA_NUM_SEGMENTS - 1].Finished()) {
+    if (m_anm_models[HANA_NUM_SEGMENTS - 1].Finished()) {
         int i;
         for (i = 0; i < HANA_NUM_SEGMENTS; i++)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, ANIM_LOOP, FX32_ONE, 0);
+            m_anm_models[i].set_anim((BCAFile *)s_segment_wait_anims[i]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
 
-    player = mPlayer;
+    player = m_player;
 
     {
         int flag;
         int i;
         flag = 1;
         for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-            if (mAnmModels[i].file != sSegmentWaitAnims[i]->filePtr)
+            if (m_anm_models[i].file != s_segment_wait_anims[i]->file_ptr)
                 flag = 0;
         }
         if (flag == 1) {
-            if (player->GetTalkState() == PLAYER_TALK_HELD) {
-                Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
-                Message::EndTalk();
-                SetState(STATE_MOVE_START);
+            if (player->get_talk_state() == PLAYER_TALK_HELD) {
+                Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+                Message::end_talk();
+                set_state(STATE_MOVE_START);
             }
         }
     }
 
-    mStateTimer++;
-    if (mStateTimer > HANA_STAGGER_TIMER_CAP - 1)
-        mStateTimer = HANA_STAGGER_TIMER_CAP;
+    m_state_timer++;
+    if (m_state_timer > HANA_STAGGER_TIMER_CAP - 1)
+        m_state_timer = HANA_STAGGER_TIMER_CAP;
 }
 
-void daHanachan_c::StateMoveStopInit() {
-    mStateTimer = 0;
-    mIntroDone = 1;
+void daHanachan_c::state_move_stop_init() {
+    m_state_timer = 0;
+    m_intro_done = 1;
 }
 
-void daHanachan_c::StateDemoCallMain() {
+void daHanachan_c::state_demo_call_main() {
     Vector3 v;
-    daPly_c *player = mPlayer;
-    v.x = mSegmentPos[0].x;
-    v.y = mSegmentPos[0].y;
-    v.z = mSegmentPos[0].z;
+    daPly_c *player = m_player;
+    v.x = m_segment_pos[0].x;
+    v.y = m_segment_pos[0].y;
+    v.z = m_segment_pos[0].z;
     v.y = v.y + FX32_CONST(40);
-    if (player->ShowMessage(*this, sTalkMessageIds[0], &v, 1, 0) == 0)
+    if (player->show_message(*this, s_talk_message_ids[0], &v, 1, 0) == 0)
         return;
-    Message::PrepareTalk();
-    gCamera->SetFlag_3();
-    mDriveCamera = 1;
-    PlayBank3SoundAt(NCS_SE_SCT_HNA_MESSAGE, &mCamSpacePos);
-    SetState(STATE_MOVE_STOP);
+    Message::prepare_talk();
+    g_camera->set_flag_3();
+    m_drive_camera = 1;
+    play_bank3_sound_at(NCS_SE_SCT_HNA_MESSAGE, &m_cam_space_pos);
+    set_state(STATE_MOVE_STOP);
 }
 
-void daHanachan_c::StateDemoCallInit() {
-    mPlayer = ClosestPlayer();
+void daHanachan_c::state_demo_call_init() {
+    m_player = closest_player();
 }
 
-void daHanachan_c::StateDemoWaitMain() {
+void daHanachan_c::state_demo_wait_main() {
     Vector3 v;
     int len;
     daPly_c *player;
 
-    Vec3_Sub(&v, &mPos, &mHomePos);
+    vec3_sub(&v, &m_pos, &m_home_pos);
     len = VEC_Mag(&v);
-    player = ClosestPlayer();
-    if (player->mPos.y > mPos.y + FX32_CONST(300)) {
-        SetState(STATE_DEMOCALL);
+    player = closest_player();
+    if (player->m_pos.y > m_pos.y + FX32_CONST(300)) {
+        set_state(STATE_DEMOCALL);
         return;
     }
 
-    if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        int r = (unsigned)LevelRandom() >> 0x1b;
+    if (dec_if_above0_byte(&m_state_timer) == 0) {
+        int r = (unsigned)level_random() >> 0x1b;
         if (r & 1) {
-            mTargetAngleY = ((r & 0xf) << 0xc);
+            m_target_angle_y = ((r & 0xf) << 0xc);
         } else {
-            mTargetAngleY = HorzAngleToCPlayer();
+            m_target_angle_y = horz_angle_to_c_player();
         }
-        mStateTimer = sDemoWaitTimeByHealth[mHealth];
+        m_state_timer = s_demo_wait_time_by_health[m_health];
     }
 
-    if (mWithMeshClsn.IsOnWall() || len > FX32_CONST(1500)) {
-        mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        mStateTimer = sDemoWaitTimeByHealth[mHealth];
+    if (m_with_mesh_clsn.is_on_wall() || len > FX32_CONST(1500)) {
+        m_target_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
+        m_state_timer = s_demo_wait_time_by_health[m_health];
     }
-    ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[0], FX32_ONE);
+    approach_linear(m_horz_speed, s_walk_speed_by_index[0], FX32_ONE);
 }
 
-void daHanachan_c::StateDemoWaitInit() {
+void daHanachan_c::state_demo_wait_init() {
     int seg;
     Vector3 in;
     Vector3 out;
     Vector3 sum;
 
-    mPlayer = 0;
-    mHorzSpeed = sWalkSpeedByIndex[0];
+    m_player = 0;
+    m_horz_speed = s_walk_speed_by_index[0];
     for (seg = 0; seg < HANA_NUM_SEGMENTS; seg++) {
         if (seg == 0) {
-            mSegmentPos[seg].x = mPos.x;
-            mSegmentPos[seg].y = mPos.y;
-            mSegmentPos[seg].z = mPos.z;
-            mSegmentRot[seg].y = HorzAngleToCPlayer();
-            mPrevAngle.y = mSegmentRot[seg].y;
+            m_segment_pos[seg].x = m_pos.x;
+            m_segment_pos[seg].y = m_pos.y;
+            m_segment_pos[seg].z = m_pos.z;
+            m_segment_rot[seg].y = horz_angle_to_c_player();
+            m_prev_angle.y = m_segment_rot[seg].y;
         } else {
-            in.z = -mSegmentSpacing[seg];
+            in.z = -m_segment_spacing[seg];
             in.x = 0;
             in.y = 0;
             out.x = 0;
             out.y = 0;
             out.z = 0;
-            Matrix4x3_FromRotationY(&gScratchMtx, (short)(mSegmentRot[0].y + DEG(2.812)));
-            MTX_MultVec43(&in, &gScratchMtx, &out);
-            Vec3_Add(&sum, &mSegmentPos[seg - 1], &out);
-            mSegmentPos[seg].x = sum.x;
-            mSegmentPos[seg].y = sum.y;
-            mSegmentPos[seg].z = sum.z;
-            mSegmentRot[seg].y = mSegmentRot[seg - 1].y;
+            matrix4_x3_from_rotation_y(&g_scratch_mtx, (short)(m_segment_rot[0].y + DEG(2.812)));
+            MTX_MultVec43(&in, &g_scratch_mtx, &out);
+            vec3_add(&sum, &m_segment_pos[seg - 1], &out);
+            m_segment_pos[seg].x = sum.x;
+            m_segment_pos[seg].y = sum.y;
+            m_segment_pos[seg].z = sum.z;
+            m_segment_rot[seg].y = m_segment_rot[seg - 1].y;
         }
     }
 }
 
-void daHanachan_c::SetState(int state) {
-    mState = state;
-    (this->*sHanachanStates[mState].mInit)();
+void daHanachan_c::set_state(int state) {
+    m_state = state;
+    (this->*s_hanachan_states[m_state].m_init)();
 }
 
-void daHanachan_c::ExecState() {
-    (this->*sHanachanStates[mState].mMain)();
+void daHanachan_c::exec_state() {
+    (this->*s_hanachan_states[m_state].m_main)();
 }
 
-int daHanachan_c::IsStompedBy(dCcAcPos_c *cyl, dActor_c *actor) {
+int daHanachan_c::is_stomped_by(dCcAcPos_c *cyl, dActor_c *actor) {
     Vector3 push = cyl->pushback;
-    if (actor->mSpeed.y < 0 && push.y < 0 && push.y > actor->mSpeed.y)
+    if (actor->m_speed.y < 0 && push.y < 0 && push.y > actor->m_speed.y)
         return 1;
     return 0;
 }
 
-void daHanachan_c::HandlePlayerHits() {
+void daHanachan_c::handle_player_hits() {
     int i;
     dActor_c *a;
     dCcAcPos_c *cyl;
-    Vector3 playerPos;
+    Vector3 player_pos;
     Vector3 v;
     Vector3 hv;
 
-    cyl = &mdCc_cs1[0];
+    cyl = &md_cc_cs1[0];
     for (i = 0; i < HANA_NUM_SEGMENTS; i++, cyl++) {
         unsigned int id;
         int isPlayer;
         u16 type;
         Vector3 *src;
-        id = mdCc_cs1[i].otherOwner;
+        id = md_cc_cs1[i].other_owner;
         if (id == 0)
             continue;
-        a = dActor_c::FindWithID(id);
+        a = dActor_c::find_with_id(id);
         if (a == 0)
             continue;
         type = a->actorID;
         isPlayer = type == HANA_ACTOR_PLAYER;
         if (isPlayer == 0)
             continue;
-        src = &a->mPos;
-        playerPos = *src;
-        if (IsStompedBy(cyl, a) != 0) {
+        src = &a->m_pos;
+        player_pos = *src;
+        if (is_stomped_by(cyl, a) != 0) {
             ((daPly_c *)a)->Bounce(FX32_CONST(40));
-            PlayBank3SoundAt(NCS_SE_SCT_HNA_DAMAGE, &mCamSpacePos);
+            play_bank3_sound_at(NCS_SE_SCT_HNA_DAMAGE, &m_cam_space_pos);
             if ((unsigned int)i > 1) {
-                mSegmentBounceTimer[i] = HANA_BOUNCE_FRAMES;
+                m_segment_bounce_timer[i] = HANA_BOUNCE_FRAMES;
                 return;
             }
-            mSegmentBounceTimer[0] = HANA_BOUNCE_FRAMES;
-            mPlayer = (daPly_c *)a;
-            SetState(STATE_DAMAGE);
+            m_segment_bounce_timer[0] = HANA_BOUNCE_FRAMES;
+            m_player = (daPly_c *)a;
+            set_state(STATE_DAMAGE);
             return;
         }
         if (i == 0) {
-            v = mPos;
+            v = m_pos;
             ((daPly_c *)a)->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
-            SetState(STATE_DAMAGE_STOP);
+            set_state(STATE_DAMAGE_STOP);
         }
     }
     {
@@ -656,139 +656,139 @@ void daHanachan_c::HandlePlayerHits() {
             unsigned int id;
             int isPlayer;
             u16 type;
-            id = mdCc_cs2[j].otherOwner;
+            id = md_cc_cs2[j].other_owner;
             if (id == 0)
                 continue;
-            a = dActor_c::FindWithID(id);
+            a = dActor_c::find_with_id(id);
             if (a == 0)
                 continue;
             type = a->actorID;
             isPlayer = type == HANA_ACTOR_PLAYER;
             if (isPlayer == 0)
                 continue;
-            hv = mPos;
+            hv = m_pos;
             ((daPly_c *)a)->Hurt(hv, 0, FX32_CONST(5), 1, 0, 1);
         }
     }
 }
 
-void daHanachan_c::UpdateSegments() {
+void daHanachan_c::update_segments() {
     Vector3 diff;
-    Vector3 castPos;
+    Vector3 cast_pos;
     Vector3 sum;
 
     for (int seg = 1; seg < HANA_NUM_SEGMENTS; seg++) {
-        Vector3 *cur = &mSegmentPos[seg];
-        Vec3_Sub(&diff, cur, &mSegmentPos[seg - 1]);
-        if (NormalizeVec3IfNonZero(&diff) != 0) {
-            Vec3_MulScalarInPlace(&diff, mSegmentSpacing[seg]);
+        Vector3 *cur = &m_segment_pos[seg];
+        vec3_sub(&diff, cur, &m_segment_pos[seg - 1]);
+        if (normalize_vec3_if_non_zero(&diff) != 0) {
+            vec3_mul_scalar_in_place(&diff, m_segment_spacing[seg]);
         }
-        Vector3 *prev = &mSegmentPos[seg - 1];
-        mSegmentRot[seg].y = Vec3_HorzAngle(cur, prev);
-        Vec3_Add(&sum, prev, &diff);
+        Vector3 *prev = &m_segment_pos[seg - 1];
+        m_segment_rot[seg].y = vec3_horz_angle(cur, prev);
+        vec3_add(&sum, prev, &diff);
 
-        mSegmentPos[seg] = sum;
-        mdCc_cs1[seg].pos = mSegmentPos[seg];
-        mdCc_cs2[seg].pos = mSegmentPos[seg];
+        m_segment_pos[seg] = sum;
+        md_cc_cs1[seg].pos = m_segment_pos[seg];
+        md_cc_cs2[seg].pos = m_segment_pos[seg];
 
-        if (mFalling == 0) {
+        if (m_falling == 0) {
             dBgCh_Gnd ray;
-            castPos = mSegmentPos[seg];
-            castPos.y += FX32_CONST(60);
-            ray.SetObjAndPos(castPos, 0);
-            if (ray.DetectClsn() != 0) {
-                if (mSegmentPos[seg].y <= ray.clsnY)
-                    mSegmentPos[seg].y = ray.clsnY;
+            cast_pos = m_segment_pos[seg];
+            cast_pos.y += FX32_CONST(60);
+            ray.set_obj_and_pos(cast_pos, 0);
+            if (ray.detect_clsn() != 0) {
+                if (m_segment_pos[seg].y <= ray.clsn_y)
+                    m_segment_pos[seg].y = ray.clsn_y;
             }
         }
     }
 }
 
-void daHanachan_c::UpdateSegmentModels() {
+void daHanachan_c::update_segment_models() {
     int i;
     for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-        dExtAnmModel_c *model = &mAnmModels[i];
-        Matrix4x3_FromRotationY(&model->mat4x3, mSegmentRot[i].y);
-        mAnmModels[i].mat4x3.t.x = mSegmentPos[i].x >> 3;
-        mAnmModels[i].mat4x3.t.y = mSegmentPos[i].y >> 3;
-        mAnmModels[i].mat4x3.t.z = mSegmentPos[i].z >> 3;
+        dExtAnmModel_c *model = &m_anm_models[i];
+        matrix4_x3_from_rotation_y(&model->mat4x3, m_segment_rot[i].y);
+        m_anm_models[i].mat4x3.t.x = m_segment_pos[i].x >> 3;
+        m_anm_models[i].mat4x3.t.y = m_segment_pos[i].y >> 3;
+        m_anm_models[i].mat4x3.t.z = m_segment_pos[i].z >> 3;
     }
 }
 
-int daHanachan_c::CleanupResources() {
+int daHanachan_c::cleanup_resources() {
     int i;
     for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-        sSegmentModelFiles[i]->Release();
-        sSegmentTexSeqFiles[i]->Release();
-        sSegmentWaitAnims[i]->Release();
-        sSegmentWalkAnims[i]->Release();
-        sSegmentWalkStartAnims[i]->Release();
-        sSegmentWalkEndAnims[i]->Release();
-        sSegmentDamageAnims[i]->Release();
+        s_segment_model_files[i]->Release();
+        s_segment_tex_seq_files[i]->Release();
+        s_segment_wait_anims[i]->Release();
+        s_segment_walk_anims[i]->Release();
+        s_segment_walk_start_anims[i]->Release();
+        s_segment_walk_end_anims[i]->Release();
+        s_segment_damage_anims[i]->Release();
     }
     return 1;
 }
 
 int daHanachan_c::Render() {
     for (int i = 0; i < HANA_NUM_SEGMENTS; i++) {
-        dExtAnmModel_c &model = mAnmModels[i];
-        mTextureSequences[i].Update(model.data);
-        model.Render(&mSegmentScale[i]);
+        dExtAnmModel_c &model = m_anm_models[i];
+        m_texture_sequences[i].Update(model.data);
+        model.Render(&m_segment_scale[i]);
     }
     return 1;
 }
 
 int daHanachan_c::Behavior() {
-    AnimFile *animFile;
+    AnimFile *anim_file;
     s32 i;
     Vector3 head;
     Vector3 part;
-    Vector3 camA;
-    Vector3 camB;
+    Vector3 cam_a;
+    Vector3 cam_b;
     Vector3 scratch;
     Vector3 t0;
     Vector3 t1;
 
-    if (mFalling != 0) {
-        if (mHomePos.y + mPos.y < -FX32_CONST(500))
-            MarkForDestruction();
+    if (m_falling != 0) {
+        if (m_home_pos.y + m_pos.y < -FX32_CONST(500))
+            mark_for_destruction();
     }
 
-    ExecState();
+    exec_state();
 
-    if (mSpeed.y <= 0) {
-        ApproachLinear(mSegmentRot[0].y, mTargetAngleY, ((mHorzSpeed / 0x1000) * HANA_TURN_RATE_PER_SPEED));
+    if (m_speed.y <= 0) {
+        approach_linear(m_segment_rot[0].y, m_target_angle_y, ((m_horz_speed / 0x1000) * HANA_TURN_RATE_PER_SPEED));
     }
 
-    if (mWithMeshClsn.JustHitGround() != 0) {
-        mVertAccel = -FX32_CONST(1.0);
-        LandingDust(true);
+    if (m_with_mesh_clsn.just_hit_ground() != 0) {
+        m_vert_accel = -FX32_CONST(1.0);
+        landing_dust(true);
     }
 
-    if (mAnmModels[0].file == sSegmentWalkStartAnims[0]->filePtr ||
-        mAnmModels[0].file == sSegmentWalkAnims[0]->filePtr ||
-        mAnmModels[0].file == sSegmentWalkEndAnims[0]->filePtr) {
-        if (mWithMeshClsn.IsOnGround() != 0) {
-            if ((((u32)mAnmModels[0].currFrame << 4) >> 16) == HANA_WALK_STEP_FRAME) {
-                if (mHealth == HANA_RUNNING_HEALTH)
-                    PlayBank3SoundAt(NCS_SE_SCT_HNA_WALK, &mCamSpacePos);
+    if (m_anm_models[0].file == s_segment_walk_start_anims[0]->file_ptr ||
+        m_anm_models[0].file == s_segment_walk_anims[0]->file_ptr ||
+        m_anm_models[0].file == s_segment_walk_end_anims[0]->file_ptr) {
+        if (m_with_mesh_clsn.is_on_ground() != 0) {
+            if ((((u32)m_anm_models[0].curr_frame << 4) >> 16) == HANA_WALK_STEP_FRAME) {
+                if (m_health == HANA_RUNNING_HEALTH)
+                    play_bank3_sound_at(NCS_SE_SCT_HNA_WALK, &m_cam_space_pos);
                 else
-                    PlayBank3SoundAt(NCS_SE_SCT_HNA_SLOWWALK, &mCamSpacePos);
+                    play_bank3_sound_at(NCS_SE_SCT_HNA_SLOWWALK, &m_cam_space_pos);
             }
-            if (mHealth == HANA_RUNNING_HEALTH) {
-                Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
+            if (m_health == HANA_RUNNING_HEALTH) {
+                Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
             }
         }
     }
 
-    animFile = sSegmentDamageAnims[0];
-    if (mAnmModels[0].file == animFile->filePtr &&
-        (((u32)mAnmModels[0].currFrame << 4) >> 16) == HANA_DOWN_SOUND_FRAME) {
-        PlayBank3SoundAt(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
+    anim_file = s_segment_damage_anims[0];
+    if (m_anm_models[0].file == anim_file->file_ptr &&
+        (((u32)m_anm_models[0].curr_frame << 4) >> 16) == HANA_DOWN_SOUND_FRAME) {
+        play_bank3_sound_at(NCS_SE_SCT_HNA_DOWN, &m_cam_space_pos);
     }
 
     for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
-        u16 n = HANA_MAX_HEALTH - mHealth;
+        u16 n = HANA_MAX_HEALTH - m_health;
         bool ok;
         if (n >= HANA_FINAL_STAGE_HITS)
             n = 0;
@@ -796,128 +796,128 @@ int daHanachan_c::Behavior() {
         if (n <= HANA_FINAL_STAGE_HITS - 1)
             ok = true;
         if (ok)
-            mTextureSequences[i].currFrame = n << 12;
+            m_texture_sequences[i].curr_frame = n << 12;
 
-        if (mFalling == 0)
-            mAnmModels[i].Advance();
+        if (m_falling == 0)
+            m_anm_models[i].Advance();
 
-        if (mDefeated == 0) {
-            if (DecIfAbove0_Byte(&mSegmentBounceTimer[i]) != 0) {
-                mSegmentBouncePhase[i] += DEG(25.312);
-                mSegmentScale[i].y =
-                    (FX_MUL(FX_CosIdx((u16)mSegmentBouncePhase[i] >> 4), FX32_CONST(3)) + FX32_CONST(12.0)) / 10;
+        if (m_defeated == 0) {
+            if (dec_if_above0_byte(&m_segment_bounce_timer[i]) != 0) {
+                m_segment_bounce_phase[i] += DEG(25.312);
+                m_segment_scale[i].y =
+                    (FX_MUL(FX_CosIdx((u16)m_segment_bounce_phase[i] >> 4), FX32_CONST(3)) + FX32_CONST(12.0)) / 10;
             } else {
-                ApproachLinear(mSegmentScale[i].y, FX32_ONE, FX32_CONST(0.0999));
+                approach_linear(m_segment_scale[i].y, FX32_ONE, FX32_CONST(0.0999));
             }
         }
     }
 
-    if (mHealth == HANA_MAX_HEALTH) {
-        if (mIntroDone != 0)
-            mTextureSequences[0].currFrame = FX32_ONE;
+    if (m_health == HANA_MAX_HEALTH) {
+        if (m_intro_done != 0)
+            m_texture_sequences[0].curr_frame = FX32_ONE;
         else
-            mTextureSequences[0].currFrame = 0;
+            m_texture_sequences[0].curr_frame = 0;
     }
 
-    mPrevAngle.y = mSegmentRot[0].y;
-    UpdatePos(0);
+    m_prev_angle.y = m_segment_rot[0].y;
+    update_pos(0);
 
-    if (mFalling == 0)
-        UpdateWMClsn(mWithMeshClsn, 0);
+    if (m_falling == 0)
+        update_wm_clsn(m_with_mesh_clsn, 0);
 
-    mSegmentPos[0].x = mPos.x;
-    mSegmentPos[0].y = mPos.y;
-    mSegmentPos[0].z = mPos.z;
-    UpdateSegments();
+    m_segment_pos[0].x = m_pos.x;
+    m_segment_pos[0].y = m_pos.y;
+    m_segment_pos[0].z = m_pos.z;
+    update_segments();
 
-    mSegmentPos[0].y = mSegmentPos[1].y + FX32_ONE;
-    head = mSegmentPos[0];
-    head.x += FX_MUL(FX_SinIdx((u16)mSegmentRot[0].y >> 4), FX32_CONST(100));
-    head.z += FX_MUL(FX_CosIdx((u16)mSegmentRot[0].y >> 4), FX32_CONST(100));
-    mdCc_cs1[0].pos = head;
-    mdCc_cs2[0].pos = head;
+    m_segment_pos[0].y = m_segment_pos[1].y + FX32_ONE;
+    head = m_segment_pos[0];
+    head.x += FX_MUL(FX_SinIdx((u16)m_segment_rot[0].y >> 4), FX32_CONST(100));
+    head.z += FX_MUL(FX_CosIdx((u16)m_segment_rot[0].y >> 4), FX32_CONST(100));
+    md_cc_cs1[0].pos = head;
+    md_cc_cs2[0].pos = head;
 
-    if (mAnmModels[0].file != animFile->filePtr) {
-        u32 n = (u8)(HANA_MAX_HEALTH - mHealth);
+    if (m_anm_models[0].file != anim_file->file_ptr) {
+        u32 n = (u8)(HANA_MAX_HEALTH - m_health);
         if (n < HANA_FINAL_STAGE_HITS) {
-            part = mSegmentPos[0];
-            part.x += FX_MUL(FX_SinIdx((u16)mSegmentRot[0].y >> 4), FX32_CONST(35));
-            part.z += FX_MUL(FX_CosIdx((u16)mSegmentRot[0].y >> 4), FX32_CONST(35));
+            part = m_segment_pos[0];
+            part.x += FX_MUL(FX_SinIdx((u16)m_segment_rot[0].y >> 4), FX32_CONST(35));
+            part.z += FX_MUL(FX_CosIdx((u16)m_segment_rot[0].y >> 4), FX32_CONST(35));
             if (n == 0)
                 part.y += FX32_CONST(137);
             else
                 part.y += FX32_CONST(185);
-            if (mIntroDone != 0) {
-                mParticle = (void *)Particle::System::New((u32)mParticle, sSegmentParticleIds[n],
+            if (m_intro_done != 0) {
+                m_particle = (void *)Particle::System::New((u32)m_particle, s_segment_particle_ids[n],
                                                           part.x, part.y, part.z, 0, 0);
             }
         }
     }
 
-    UpdateSegmentModels();
+    update_segment_models();
 
     {
         int j;
         for (j = 0; j < HANA_NUM_SEGMENTS; j++) {
-            mdCc_cs1[j].Clear();
-            mdCc_cs1[j].Update();
-            mdCc_cs2[j].Clear();
-            mdCc_cs2[j].Update();
+            md_cc_cs1[j].clear();
+            md_cc_cs1[j].Update();
+            md_cc_cs2[j].clear();
+            md_cc_cs2[j].Update();
         }
     }
 
-    if (mDriveCamera != 0) {
-        dCamera_c *cam = gCamera;
-        camA.x = 0;
-        camA.y = FX32_CONST(128);
-        camA.z = 0;
-        camB.x = 0;
-        camB.y = FX32_CONST(128);
-        camB.z = FX32_CONST(500);
+    if (m_drive_camera != 0) {
+        dCamera_c *cam = g_camera;
+        cam_a.x = 0;
+        cam_a.y = FX32_CONST(128);
+        cam_a.z = 0;
+        cam_b.x = 0;
+        cam_b.y = FX32_CONST(128);
+        cam_b.z = FX32_CONST(500);
         scratch.x = 0;
         scratch.y = 0;
         scratch.z = 0;
-        Matrix4x3_FromRotationY(&gScratchMtx, mSegmentRot[0].y);
-        MTX_MultVec43(&camA, &gScratchMtx, &scratch);
-        Vec3_Add(&t0, &mPos, &scratch);
-        camA = t0;
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_segment_rot[0].y);
+        MTX_MultVec43(&cam_a, &g_scratch_mtx, &scratch);
+        vec3_add(&t0, &m_pos, &scratch);
+        cam_a = t0;
         scratch.x = 0;
         scratch.y = 0;
         scratch.z = 0;
-        MTX_MultVec43(&camB, &gScratchMtx, &scratch);
-        Vec3_Add(&t1, &mPos, &scratch);
-        camB = t1;
-        Camera_EaseOutToward(cam, &cam->lookAt, &camA);
-        Camera_EaseOutToward(cam, &cam->pos, &camB);
+        MTX_MultVec43(&cam_b, &g_scratch_mtx, &scratch);
+        vec3_add(&t1, &m_pos, &scratch);
+        cam_b = t1;
+        camera_ease_out_toward(cam, &cam->lookAt, &cam_a);
+        camera_ease_out_toward(cam, &cam->pos, &cam_b);
     }
 
     return 1;
 }
 
-int daHanachan_c::InitResources() {
+int daHanachan_c::init_resources() {
     char *c = (char *)this;
     s32 i;
-    dExtAnmModel_c *animRow;
-    dExtAnmTexPat_c *texSeq;
-    char *posRow;
-    char *rotRow;
-    Vector3 *segPos;
-    char *texRow;
+    dExtAnmModel_c *anim_row;
+    dExtAnmTexPat_c *tex_seq;
+    char *pos_row;
+    char *rot_row;
+    Vector3 *seg_pos;
+    char *tex_row;
     dCcAcPos_c *cyl1;
     dCcAcPos_c *cyl2;
-    ModelFile *modelFile;
-    AnimFile *animFile;
-    TexSeqFile *texFile;
+    ModelFile *model_file;
+    AnimFile *anim_file;
+    TexSeqFile *tex_file;
     s32 prev;
     s32 radius;
     s32 one;
-    s32 minusOne;
-    s32 zeroA;
-    s32 zeroB;
-    s32 zeroC;
-    s32 cyl1Height;
-    s32 cyl1Flags;
-    s32 cyl2Height;
+    s32 minus_one;
+    s32 zero_a;
+    s32 zero_b;
+    s32 zero_c;
+    s32 cyl1_height;
+    s32 cyl1_flags;
+    s32 cyl2_height;
     Vector3 va;
     Vector3 vb;
     Vector3 out;
@@ -927,108 +927,108 @@ int daHanachan_c::InitResources() {
     if (mStarID == STAR_ID_NONE) {
         mStarID = 0;
     }
-    mStarTrackID = TrackStar(mStarID, HANA_STAR_MARKER_TYPE);
+    m_star_track_id = track_star(mStarID, HANA_STAR_MARKER_TYPE);
 
     i = 0;
-    cyl1 = &mdCc_cs1[0];
-    cyl2 = &mdCc_cs2[0];
-    cyl1Height = FX32_CONST(120);
-    cyl1Flags = DCC_ENEMY;
-    cyl2Height = FX32_CONST(50);
+    cyl1 = &md_cc_cs1[0];
+    cyl2 = &md_cc_cs2[0];
+    cyl1_height = FX32_CONST(120);
+    cyl1_flags = DCC_ENEMY;
+    cyl2_height = FX32_CONST(50);
     one = 1;
 
-    texRow = c;
-    posRow = c;
-    rotRow = c;
-    animRow = &mAnmModels[0];
-    texSeq = &mTextureSequences[0];
-    segPos = &mSegmentPos[0];
-    minusOne = -1;
-    zeroA = 0;
-    zeroB = 0;
-    zeroC = 0;
+    tex_row = c;
+    pos_row = c;
+    rot_row = c;
+    anim_row = &m_anm_models[0];
+    tex_seq = &m_texture_sequences[0];
+    seg_pos = &m_segment_pos[0];
+    minus_one = -1;
+    zero_a = 0;
+    zero_b = 0;
+    zero_c = 0;
     do {
-        mSegmentSpacing[i] = sSegmentSpacing[i];
-        modelFile = sSegmentModelFiles[i];
-        dExtSimpleModel_c::LoadFile(*modelFile);
-        texFile = sSegmentTexSeqFiles[i];
-        dExtAnmTexPat_c::LoadFile(*texFile);
-        animFile = sSegmentWaitAnims[i];
-        dExtFrameCtrl_c::LoadFile(*animFile);
-        dExtFrameCtrl_c::LoadFile(*sSegmentWalkAnims[i]);
-        dExtFrameCtrl_c::LoadFile(*sSegmentWalkStartAnims[i]);
-        dExtFrameCtrl_c::LoadFile(*sSegmentWalkEndAnims[i]);
-        dExtFrameCtrl_c::LoadFile(*sSegmentDamageAnims[i]);
-        animRow->SetFile((BMD_File *)modelFile->filePtr, one, minusOne);
-        (animRow)->SetAnim((BCA_File *)animFile->filePtr, zeroA, FX32_ONE, zeroA);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)modelFile->filePtr, *(BTP_File *)texFile->filePtr);
-        texSeq->SetFile(*(BTP_File *)texFile->filePtr, zeroB, FX32_ONE, zeroB);
-        ((daHanachan_c *)texRow)->mTextureSequences[0].speed = zeroC;
+        m_segment_spacing[i] = s_segment_spacing[i];
+        model_file = s_segment_model_files[i];
+        dExtSimpleModel_c::load_file(*model_file);
+        tex_file = s_segment_tex_seq_files[i];
+        dExtAnmTexPat_c::load_file(*tex_file);
+        anim_file = s_segment_wait_anims[i];
+        dExtFrameCtrl_c::load_file(*anim_file);
+        dExtFrameCtrl_c::load_file(*s_segment_walk_anims[i]);
+        dExtFrameCtrl_c::load_file(*s_segment_walk_start_anims[i]);
+        dExtFrameCtrl_c::load_file(*s_segment_walk_end_anims[i]);
+        dExtFrameCtrl_c::load_file(*s_segment_damage_anims[i]);
+        anim_row->set_file((BMDFile *)model_file->file_ptr, one, minus_one);
+        (anim_row)->set_anim((BCAFile *)anim_file->file_ptr, zero_a, FX32_ONE, zero_a);
+        dExtAnmTexPat_c::prepare(*(BMDFile *)model_file->file_ptr, *(BTPFile *)tex_file->file_ptr);
+        tex_seq->set_file(*(BTPFile *)tex_file->file_ptr, zero_b, FX32_ONE, zero_b);
+        ((daHanachan_c *)tex_row)->m_texture_sequences[0].speed = zero_c;
         if (i == 0) {
-            ((daHanachan_c *)posRow)->mSegmentPos[0].x = mPos.x;
-            ((daHanachan_c *)posRow)->mSegmentPos[0].y = mPos.y;
-            ((daHanachan_c *)posRow)->mSegmentPos[0].z = mPos.z;
-            ((daHanachan_c *)rotRow)->mSegmentRot[0].x = mAngle.x;
-            ((daHanachan_c *)rotRow)->mSegmentRot[0].y = mAngle.y;
-            ((daHanachan_c *)rotRow)->mSegmentRot[0].z = mAngle.z;
-            mPrevAngle.y = ((daHanachan_c *)rotRow)->mSegmentRot[0].y;
+            ((daHanachan_c *)pos_row)->m_segment_pos[0].x = m_pos.x;
+            ((daHanachan_c *)pos_row)->m_segment_pos[0].y = m_pos.y;
+            ((daHanachan_c *)pos_row)->m_segment_pos[0].z = m_pos.z;
+            ((daHanachan_c *)rot_row)->m_segment_rot[0].x = m_angle.x;
+            ((daHanachan_c *)rot_row)->m_segment_rot[0].y = m_angle.y;
+            ((daHanachan_c *)rot_row)->m_segment_rot[0].z = m_angle.z;
+            m_prev_angle.y = ((daHanachan_c *)rot_row)->m_segment_rot[0].y;
         } else {
-            va.z = 0 - mSegmentSpacing[i];
-            va.x = zeroC;
-            va.y = zeroC;
-            vb.x = zeroC;
-            vb.y = zeroC;
-            vb.z = zeroC;
-            Matrix4x3_FromRotationY(&gScratchMtx, mSegmentRot[0].y);
-            MTX_MultVec43(&va, &gScratchMtx, &vb);
+            va.z = 0 - m_segment_spacing[i];
+            va.x = zero_c;
+            va.y = zero_c;
+            vb.x = zero_c;
+            vb.y = zero_c;
+            vb.z = zero_c;
+            matrix4_x3_from_rotation_y(&g_scratch_mtx, m_segment_rot[0].y);
+            MTX_MultVec43(&va, &g_scratch_mtx, &vb);
             prev = i - 1;
-            Vec3_Add(&out, &mSegmentPos[prev], &vb);
-            ((daHanachan_c *)posRow)->mSegmentPos[0].x = out.x;
-            ((daHanachan_c *)posRow)->mSegmentPos[0].y = out.y;
-            ((daHanachan_c *)posRow)->mSegmentPos[0].z = out.z;
-            ((daHanachan_c *)rotRow)->mSegmentRot[0].y =
-                ((daHanachan_c *)(c + prev * 6))->mSegmentRot[0].y;
+            vec3_add(&out, &m_segment_pos[prev], &vb);
+            ((daHanachan_c *)pos_row)->m_segment_pos[0].x = out.x;
+            ((daHanachan_c *)pos_row)->m_segment_pos[0].y = out.y;
+            ((daHanachan_c *)pos_row)->m_segment_pos[0].z = out.z;
+            ((daHanachan_c *)rot_row)->m_segment_rot[0].y =
+                ((daHanachan_c *)(c + prev * 6))->m_segment_rot[0].y;
         }
-        ((daHanachan_c *)posRow)->mSegmentScale[0].x = FX32_ONE;
-        ((daHanachan_c *)posRow)->mSegmentScale[0].y = FX32_ONE;
-        ((daHanachan_c *)posRow)->mSegmentScale[0].z = FX32_ONE;
-        radius = sSegmentClipRadius[i];
-        cyl1->Init(this, *segPos, radius + FX32_CONST(10), cyl1Height, cyl1Flags, HANA_CYL_HIT_MASK);
-        cyl2->Init(this, *segPos, radius, cyl2Height, DCC_CHAR_PROJECTILE | DCC_ENEMY, HANA_CYL_HIT_MASK);
-        texRow += 0x14;
-        animRow++;
+        ((daHanachan_c *)pos_row)->m_segment_scale[0].x = FX32_ONE;
+        ((daHanachan_c *)pos_row)->m_segment_scale[0].y = FX32_ONE;
+        ((daHanachan_c *)pos_row)->m_segment_scale[0].z = FX32_ONE;
+        radius = s_segment_clip_radius[i];
+        cyl1->Init(this, *seg_pos, radius + FX32_CONST(10), cyl1_height, cyl1_flags, HANA_CYL_HIT_MASK);
+        cyl2->Init(this, *seg_pos, radius, cyl2_height, DCC_CHAR_PROJECTILE | DCC_ENEMY, HANA_CYL_HIT_MASK);
+        tex_row += 0x14;
+        anim_row++;
         cyl1++;
-        texSeq++;
-        posRow += 0xc;
-        rotRow += 6;
-        segPos++;
+        tex_seq++;
+        pos_row += 0xc;
+        rot_row += 6;
+        seg_pos++;
         cyl2++;
         i += 1;
     } while (i < HANA_NUM_SEGMENTS);
 
-    mVertAccel = -FX32_CONST(1.0);
-    mTerminalVelocity = -FX32_CONST(100);
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkAnims[0]->filePtr, ANIM_LOOP, FX32_ONE, HANA_FIRST_WALK_PHASE);
+    m_vert_accel = -FX32_CONST(1.0);
+    m_terminal_velocity = -FX32_CONST(100);
+    m_anm_models[0].set_anim((BCAFile *)s_segment_walk_anims[0]->file_ptr, ANIM_LOOP, FX32_ONE, HANA_FIRST_WALK_PHASE);
     for (j = 1; j < HANA_NUM_SEGMENTS; j++) {
-        mAnmModels[j].SetAnim((BCA_File *)sSegmentWalkAnims[j]->filePtr, ANIM_LOOP, FX32_ONE,
+        m_anm_models[j].set_anim((BCAFile *)s_segment_walk_anims[j]->file_ptr, ANIM_LOOP, FX32_ONE,
                               (s16)((HANA_NUM_SEGMENTS - j) * HANA_SEGMENT_STAGGER_FRAMES));
     }
 
-    SetState(STATE_DEMOWAIT);
-    mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
-    mHealth = HANA_MAX_HEALTH;
-    UpdateSegmentModels();
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
+    set_state(STATE_DEMOWAIT);
+    m_with_mesh_clsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
+    m_health = HANA_MAX_HEALTH;
+    update_segment_models();
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
     return 1;
 }
 
-daHanachan_c *daHanachan_c_classInit() {
+daHanachan_c *da_hanachan_c_class_init() {
     return new daHanachan_c;
 }
 
-SpawnInfo<daHanachan_c> g_profile_HANACHAN = {daHanachan_c_classInit,
+SpawnInfo<daHanachan_c> g_profile_hanachan = {da_hanachan_c_class_init,
                                               0x00f8,
                                               0x006a,
                                               0x00000006,
@@ -1037,99 +1037,99 @@ SpawnInfo<daHanachan_c> g_profile_HANACHAN = {daHanachan_c_classInit,
                                               0x01000000,
                                               0x01000000};
 
-ModelFile gHanachanHeadModelFile(ASSET_HANACHAN_HEAD_BMD);
-ModelFile gHanachanBody01ModelFile(ASSET_HANACHAN_BODY01_BMD);
-ModelFile gHanachanBody02ModelFile(ASSET_HANACHAN_BODY02_BMD);
-ModelFile gHanachanBody03ModelFile(ASSET_HANACHAN_BODY03_BMD);
-ModelFile gHanachanBody04ModelFile(ASSET_HANACHAN_BODY04_BMD);
-AnimFile gHanachanHeadWalkAnimationFile(ASSET_HANACHAN_HEAD_WALK_BCA);
-AnimFile gHanachanBody01WalkAnimationFile(ASSET_HANACHAN_BODY01_WALK_BCA);
-AnimFile gHanachanBody02WalkAnimationFile(ASSET_HANACHAN_BODY02_WALK_BCA);
-AnimFile gHanachanBody03WalkAnimationFile(ASSET_HANACHAN_BODY03_WALK_BCA);
-AnimFile gHanachanBody04WalkAnimationFile(ASSET_HANACHAN_BODY04_WALK_BCA);
-AnimFile gHanachanHeadWalkStartAnimationFile(ASSET_HANACHAN_HEAD_WALK_START_BCA);
-AnimFile gHanachanBody01WalkStartAnimationFile(ASSET_HANACHAN_BODY01_WALK_START_BCA);
-AnimFile gHanachanBody02WalkStartAnimationFile(ASSET_HANACHAN_BODY02_WALK_START_BCA);
-AnimFile gHanachanBody03WalkStartAnimationFile(ASSET_HANACHAN_BODY03_WALK_START_BCA);
-AnimFile gHanachanBody04WalkStartAnimationFile(ASSET_HANACHAN_BODY04_WALK_START_BCA);
-AnimFile gHanachanHeadWalkEndAnimationFile(ASSET_HANACHAN_HEAD_WALK_END_BCA);
-AnimFile gHanachanBody01WalkEndAnimationFile(ASSET_HANACHAN_BODY01_WALK_END_BCA);
-AnimFile gHanachanBody02WalkEndAnimationFile(ASSET_HANACHAN_BODY02_WALK_END_BCA);
-AnimFile gHanachanBody03WalkEndAnimationFile(ASSET_HANACHAN_BODY03_WALK_END_BCA);
-AnimFile gHanachanBody04WalkEndAnimationFile(ASSET_HANACHAN_BODY04_WALK_END_BCA);
-AnimFile gHanachanHeadWaitAnimationFile(ASSET_HANACHAN_HEAD_WAIT_BCA);
-AnimFile gHanachanBody01WaitAnimationFile(ASSET_HANACHAN_BODY01_WAIT_BCA);
-AnimFile gHanachanBody02WaitAnimationFile(ASSET_HANACHAN_BODY02_WAIT_BCA);
-AnimFile gHanachanBody03WaitAnimationFile(ASSET_HANACHAN_BODY03_WAIT_BCA);
-AnimFile gHanachanBody04WaitAnimationFile(ASSET_HANACHAN_BODY04_WAIT_BCA);
-AnimFile gHanachanHeadDamageAnimationFile(ASSET_HANACHAN_HEAD_DAMAGE_BCA);
-AnimFile gHanachanBody01DamageAnimationFile(ASSET_HANACHAN_BODY01_DAMAGE_BCA);
-AnimFile gHanachanBody02DamageAnimationFile(ASSET_HANACHAN_BODY02_DAMAGE_BCA);
-AnimFile gHanachanBody03DamageAnimationFile(ASSET_HANACHAN_BODY03_DAMAGE_BCA);
-AnimFile gHanachanBody04DamageAnimationFile(ASSET_HANACHAN_BODY04_DAMAGE_BCA);
-TexSeqFile gHanachanHeadTextureSequenceFile(ASSET_HANACHAN_HEAD_BTP);
-TexSeqFile gHanachanBody01TextureSequenceFile(ASSET_HANACHAN_BODY01_BTP);
-TexSeqFile gHanachanBody02TextureSequenceFile(ASSET_HANACHAN_BODY02_BTP);
-TexSeqFile gHanachanBody03TextureSequenceFile(ASSET_HANACHAN_BODY03_BTP);
-TexSeqFile gHanachanBody04TextureSequenceFile(ASSET_HANACHAN_BODY04_BTP);
+ModelFile g_hanachan_head_model_file(ASSET_HANACHAN_HEAD_BMD);
+ModelFile g_hanachan_body01_model_file(ASSET_HANACHAN_BODY01_BMD);
+ModelFile g_hanachan_body02_model_file(ASSET_HANACHAN_BODY02_BMD);
+ModelFile g_hanachan_body03_model_file(ASSET_HANACHAN_BODY03_BMD);
+ModelFile g_hanachan_body04_model_file(ASSET_HANACHAN_BODY04_BMD);
+AnimFile g_hanachan_head_walk_animation_file(ASSET_HANACHAN_HEAD_WALK_BCA);
+AnimFile g_hanachan_body01_walk_animation_file(ASSET_HANACHAN_BODY01_WALK_BCA);
+AnimFile g_hanachan_body02_walk_animation_file(ASSET_HANACHAN_BODY02_WALK_BCA);
+AnimFile g_hanachan_body03_walk_animation_file(ASSET_HANACHAN_BODY03_WALK_BCA);
+AnimFile g_hanachan_body04_walk_animation_file(ASSET_HANACHAN_BODY04_WALK_BCA);
+AnimFile g_hanachan_head_walk_start_animation_file(ASSET_HANACHAN_HEAD_WALK_START_BCA);
+AnimFile g_hanachan_body01_walk_start_animation_file(ASSET_HANACHAN_BODY01_WALK_START_BCA);
+AnimFile g_hanachan_body02_walk_start_animation_file(ASSET_HANACHAN_BODY02_WALK_START_BCA);
+AnimFile g_hanachan_body03_walk_start_animation_file(ASSET_HANACHAN_BODY03_WALK_START_BCA);
+AnimFile g_hanachan_body04_walk_start_animation_file(ASSET_HANACHAN_BODY04_WALK_START_BCA);
+AnimFile g_hanachan_head_walk_end_animation_file(ASSET_HANACHAN_HEAD_WALK_END_BCA);
+AnimFile g_hanachan_body01_walk_end_animation_file(ASSET_HANACHAN_BODY01_WALK_END_BCA);
+AnimFile g_hanachan_body02_walk_end_animation_file(ASSET_HANACHAN_BODY02_WALK_END_BCA);
+AnimFile g_hanachan_body03_walk_end_animation_file(ASSET_HANACHAN_BODY03_WALK_END_BCA);
+AnimFile g_hanachan_body04_walk_end_animation_file(ASSET_HANACHAN_BODY04_WALK_END_BCA);
+AnimFile g_hanachan_head_wait_animation_file(ASSET_HANACHAN_HEAD_WAIT_BCA);
+AnimFile g_hanachan_body01_wait_animation_file(ASSET_HANACHAN_BODY01_WAIT_BCA);
+AnimFile g_hanachan_body02_wait_animation_file(ASSET_HANACHAN_BODY02_WAIT_BCA);
+AnimFile g_hanachan_body03_wait_animation_file(ASSET_HANACHAN_BODY03_WAIT_BCA);
+AnimFile g_hanachan_body04_wait_animation_file(ASSET_HANACHAN_BODY04_WAIT_BCA);
+AnimFile g_hanachan_head_damage_animation_file(ASSET_HANACHAN_HEAD_DAMAGE_BCA);
+AnimFile g_hanachan_body01_damage_animation_file(ASSET_HANACHAN_BODY01_DAMAGE_BCA);
+AnimFile g_hanachan_body02_damage_animation_file(ASSET_HANACHAN_BODY02_DAMAGE_BCA);
+AnimFile g_hanachan_body03_damage_animation_file(ASSET_HANACHAN_BODY03_DAMAGE_BCA);
+AnimFile g_hanachan_body04_damage_animation_file(ASSET_HANACHAN_BODY04_DAMAGE_BCA);
+TexSeqFile g_hanachan_head_texture_sequence_file(ASSET_HANACHAN_HEAD_BTP);
+TexSeqFile g_hanachan_body01_texture_sequence_file(ASSET_HANACHAN_BODY01_BTP);
+TexSeqFile g_hanachan_body02_texture_sequence_file(ASSET_HANACHAN_BODY02_BTP);
+TexSeqFile g_hanachan_body03_texture_sequence_file(ASSET_HANACHAN_BODY03_BTP);
+TexSeqFile g_hanachan_body04_texture_sequence_file(ASSET_HANACHAN_BODY04_BTP);
 
-const short sTalkMessageIds[4] = {0x00c6, 0x00c7, 0x00c8, 0x00c9};
-const u32 sSegmentParticleIds[4] = {0x6a, 0x6b, 0x6c, 0};
-ModelFile *const sSegmentModelFiles[5] = {
-    &gHanachanHeadModelFile,   &gHanachanBody01ModelFile, &gHanachanBody02ModelFile,
-    &gHanachanBody03ModelFile, &gHanachanBody04ModelFile,
+const short s_talk_message_ids[4] = {0x00c6, 0x00c7, 0x00c8, 0x00c9};
+const u32 s_segment_particle_ids[4] = {0x6a, 0x6b, 0x6c, 0};
+ModelFile *const s_segment_model_files[5] = {
+    &g_hanachan_head_model_file,   &g_hanachan_body01_model_file, &g_hanachan_body02_model_file,
+    &g_hanachan_body03_model_file, &g_hanachan_body04_model_file,
 };
-TexSeqFile *const sSegmentTexSeqFiles[5] = {
-    &gHanachanHeadTextureSequenceFile,   &gHanachanBody01TextureSequenceFile,
-    &gHanachanBody02TextureSequenceFile, &gHanachanBody03TextureSequenceFile,
-    &gHanachanBody04TextureSequenceFile,
+TexSeqFile *const s_segment_tex_seq_files[5] = {
+    &g_hanachan_head_texture_sequence_file,   &g_hanachan_body01_texture_sequence_file,
+    &g_hanachan_body02_texture_sequence_file, &g_hanachan_body03_texture_sequence_file,
+    &g_hanachan_body04_texture_sequence_file,
 };
-AnimFile *const sSegmentWaitAnims[5] = {
-    &gHanachanHeadWaitAnimationFile,   &gHanachanBody01WaitAnimationFile,
-    &gHanachanBody02WaitAnimationFile, &gHanachanBody03WaitAnimationFile,
-    &gHanachanBody04WaitAnimationFile,
+AnimFile *const s_segment_wait_anims[5] = {
+    &g_hanachan_head_wait_animation_file,   &g_hanachan_body01_wait_animation_file,
+    &g_hanachan_body02_wait_animation_file, &g_hanachan_body03_wait_animation_file,
+    &g_hanachan_body04_wait_animation_file,
 };
-AnimFile *const sSegmentWalkAnims[5] = {
-    &gHanachanHeadWalkAnimationFile,   &gHanachanBody01WalkAnimationFile,
-    &gHanachanBody02WalkAnimationFile, &gHanachanBody03WalkAnimationFile,
-    &gHanachanBody04WalkAnimationFile,
+AnimFile *const s_segment_walk_anims[5] = {
+    &g_hanachan_head_walk_animation_file,   &g_hanachan_body01_walk_animation_file,
+    &g_hanachan_body02_walk_animation_file, &g_hanachan_body03_walk_animation_file,
+    &g_hanachan_body04_walk_animation_file,
 };
-AnimFile *const sSegmentWalkStartAnims[5] = {
-    &gHanachanHeadWalkStartAnimationFile,   &gHanachanBody01WalkStartAnimationFile,
-    &gHanachanBody02WalkStartAnimationFile, &gHanachanBody03WalkStartAnimationFile,
-    &gHanachanBody04WalkStartAnimationFile,
+AnimFile *const s_segment_walk_start_anims[5] = {
+    &g_hanachan_head_walk_start_animation_file,   &g_hanachan_body01_walk_start_animation_file,
+    &g_hanachan_body02_walk_start_animation_file, &g_hanachan_body03_walk_start_animation_file,
+    &g_hanachan_body04_walk_start_animation_file,
 };
-AnimFile *const sSegmentWalkEndAnims[5] = {
-    &gHanachanHeadWalkEndAnimationFile,   &gHanachanBody01WalkEndAnimationFile,
-    &gHanachanBody02WalkEndAnimationFile, &gHanachanBody03WalkEndAnimationFile,
-    &gHanachanBody04WalkEndAnimationFile,
+AnimFile *const s_segment_walk_end_anims[5] = {
+    &g_hanachan_head_walk_end_animation_file,   &g_hanachan_body01_walk_end_animation_file,
+    &g_hanachan_body02_walk_end_animation_file, &g_hanachan_body03_walk_end_animation_file,
+    &g_hanachan_body04_walk_end_animation_file,
 };
-AnimFile *const sSegmentDamageAnims[5] = {
-    &gHanachanHeadDamageAnimationFile,   &gHanachanBody01DamageAnimationFile,
-    &gHanachanBody02DamageAnimationFile, &gHanachanBody03DamageAnimationFile,
-    &gHanachanBody04DamageAnimationFile,
+AnimFile *const s_segment_damage_anims[5] = {
+    &g_hanachan_head_damage_animation_file,   &g_hanachan_body01_damage_animation_file,
+    &g_hanachan_body02_damage_animation_file, &g_hanachan_body03_damage_animation_file,
+    &g_hanachan_body04_damage_animation_file,
 };
-const int sSegmentSpacing[5] = {0, 0x00057b2b, 0x000858c9, 0x0007afaf, 0x00081a98};
-const s32 sSegmentClipRadius[5] = {0x0004399a, 0x0003e666, 0x0004b666, 0x0003e666, 0x0004b666};
+const int s_segment_spacing[5] = {0, 0x00057b2b, 0x000858c9, 0x0007afaf, 0x00081a98};
+const s32 s_segment_clip_radius[5] = {0x0004399a, 0x0003e666, 0x0004b666, 0x0003e666, 0x0004b666};
 
-unsigned char sDemoWaitTimeByHealth[4] = {0x5e, 0x40, 0x22, 0x5e};
+unsigned char s_demo_wait_time_by_health[4] = {0x5e, 0x40, 0x22, 0x5e};
 
-int sWalkSpeedByIndex[4] = {0x10000, 0x14000, 0x18000, 0x4000};
+int s_walk_speed_by_index[4] = {0x10000, 0x14000, 0x18000, 0x4000};
 
-daHanachan_c::State sHanachanStates[11] = {
-    {&daHanachan_c::StateDemoWaitInit, &daHanachan_c::StateDemoWaitMain, "DEMOWAIT"},
-    {&daHanachan_c::StateDemoCallInit, &daHanachan_c::StateDemoCallMain, "DEMOCALL"},
-    {&daHanachan_c::StateMoveStopInit, &daHanachan_c::StateMoveStopMain, "MOVE_STOP"},
-    {&daHanachan_c::StateMoveStartInit, &daHanachan_c::StateMoveStartMain, "MOVE_START"},
-    {&daHanachan_c::StateMoveInit, &daHanachan_c::StateMoveMain, "MOVE"},
-    {&daHanachan_c::StateDamageInit, &daHanachan_c::StateDamageMain, "DAMAGE"},
-    {&daHanachan_c::StateDamageTalkInit, &daHanachan_c::StateDamageTalkMain, "DAMAGETALK"},
-    {&daHanachan_c::StateDeadInit, &daHanachan_c::StateDeadMain, "DEAD"},
-    {&daHanachan_c::StateDamageStopInit, &daHanachan_c::StateDamageStopMain, "DAMAGE_STOP"},
-    {&daHanachan_c::StateDamageWaitInit, &daHanachan_c::StateDamageWaitMain, "DAMAGE_WAIT"},
-    {&daHanachan_c::StateDamageStartInit, &daHanachan_c::StateDamageStartMain, "DAMAGE_START"},
+daHanachan_c::State s_hanachan_states[11] = {
+    {&daHanachan_c::state_demo_wait_init, &daHanachan_c::state_demo_wait_main, "DEMOWAIT"},
+    {&daHanachan_c::state_demo_call_init, &daHanachan_c::state_demo_call_main, "DEMOCALL"},
+    {&daHanachan_c::state_move_stop_init, &daHanachan_c::state_move_stop_main, "MOVE_STOP"},
+    {&daHanachan_c::state_move_start_init, &daHanachan_c::state_move_start_main, "MOVE_START"},
+    {&daHanachan_c::state_move_init, &daHanachan_c::state_move_main, "MOVE"},
+    {&daHanachan_c::state_damage_init, &daHanachan_c::state_damage_main, "DAMAGE"},
+    {&daHanachan_c::state_damage_talk_init, &daHanachan_c::state_damage_talk_main, "DAMAGETALK"},
+    {&daHanachan_c::state_dead_init, &daHanachan_c::state_dead_main, "DEAD"},
+    {&daHanachan_c::state_damage_stop_init, &daHanachan_c::state_damage_stop_main, "DAMAGE_STOP"},
+    {&daHanachan_c::state_damage_wait_init, &daHanachan_c::state_damage_wait_main, "DAMAGE_WAIT"},
+    {&daHanachan_c::state_damage_start_init, &daHanachan_c::state_damage_start_main, "DAMAGE_START"},
 };
 
 extern "C" {
-u32 sHanachanBssTail[1];
+u32 s_hanachan_bss_tail[1];
 }

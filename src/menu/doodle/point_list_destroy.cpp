@@ -2,22 +2,22 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void PointList_Destroy(Ov007PointList *pointList) {
+void point_list_destroy(Ov007PointList *point_list) {
     int i;
-    if (pointList->flags & POINTLIST_OWNS_POINTS) {
-        for (i = 0; i < pointList->count; i++)
-            Follower_Free(pointList->items[i]);
+    if (point_list->flags & POINTLIST_OWNS_POINTS) {
+        for (i = 0; i < point_list->count; i++)
+            follower_free(point_list->items[i]);
     }
-    MenuMem_Free(pointList->items);
-    if (pointList->count > 1) {
-        int linkCount;
-        if (pointList->count <= 1)
-            linkCount = 0;
+    menu_mem_free(point_list->items);
+    if (point_list->count > 1) {
+        int link_count;
+        if (point_list->count <= 1)
+            link_count = 0;
         else
-            linkCount = pointList->count - ((pointList->flags & POINTLIST_CLOSED) ? 0 : 1);
-        for (i = 0; i < linkCount; i++)
-            Link_Free(pointList->links[i]);
-        MenuMem_Free(pointList->links);
+            link_count = point_list->count - ((point_list->flags & POINTLIST_CLOSED) ? 0 : 1);
+        for (i = 0; i < link_count; i++)
+            link_free(point_list->links[i]);
+        menu_mem_free(point_list->links);
     }
-    MenuMem_Free(pointList);
+    menu_mem_free(point_list);
 }

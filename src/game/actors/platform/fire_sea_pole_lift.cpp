@@ -1,4 +1,4 @@
-enum d_a_obj_km2_ami_bou_AssetId { ASSET_KM2_AMI_BOU_BMD = 0x065d, ASSET_KM2_AMI_BOU_KCL = 0x065e };
+enum DAObjKm2AmiBouAssetId { ASSET_KM2_AMI_BOU_BMD = 0x065d, ASSET_KM2_AMI_BOU_KCL = 0x065e };
 
 #include "game/actors/platform/fire_sea_pole_lift.h"
 #include "game/actor/spawn_params.h"
@@ -7,28 +7,28 @@ enum d_a_obj_km2_ami_bou_AssetId { ASSET_KM2_AMI_BOU_BMD = 0x065d, ASSET_KM2_AMI
 #include "nitro/fx/fx_trigonometry.h"
 
 enum {
-    kUnsetParam = 0xffff,
-    kLoweredY = 0x12c000,
-    kRiseAmp = 0x7000,
-    kFallAmp = 0x3000,
-    kPhaseStep = 0x100,
-    kMeshScale = 0x199,
-    kCylinderRadius = 0x35555,
-    kCylinderHeight = 0x258000,
-    kClsnFlags = 0x0280000c,
-    kOnScreenRange = 0x400000
+    UNSET_PARAM = 0xffff,
+    LOWERED_Y = 0x12c000,
+    RISE_AMP = 0x7000,
+    FALL_AMP = 0x3000,
+    PHASE_STEP = 0x100,
+    MESH_SCALE = 0x199,
+    CYLINDER_RADIUS = 0x35555,
+    CYLINDER_HEIGHT = 0x258000,
+    CLSN_FLAGS = 0x0280000c,
+    ON_SCREEN_RANGE = 0x400000
 };
 
-extern ClsnFile gKm2AmiBouCollisionFile;
-extern ModelFile gKm2AmiBouModelFile;
-extern CLPS_Block sObjKm2AmiBouClps;
+extern ClsnFile g_km2_ami_bou_collision_file;
+extern ModelFile g_km2_ami_bou_model_file;
+extern CLPSBlock s_obj_km2_ami_bou_clps;
 
-daObjKm2_Ami_Bou_c *daObjKm2_Ami_Bou_c_classInit() {
+daObjKm2_Ami_Bou_c *da_obj_km2_ami_bou_c_class_init() {
     return new daObjKm2_Ami_Bou_c();
 }
 
-extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_KM2_AMI_BOU = {
-    daObjKm2_Ami_Bou_c_classInit,
+extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_km2_ami_bou = {
+    da_obj_km2_ami_bou_c_class_init,
     0x008e,
     0x00d5,
     2,
@@ -37,44 +37,44 @@ extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_KM2_AMI_BOU = {
     0x01000000,
     0};
 
-s32 daObjKm2_Ami_Bou_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm2AmiBouModelFile), 1, -1);
-    if (param1 != kUnsetParam)
-        mPos.y -= kLoweredY;
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjKm2_Ami_Bou_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_km2_ami_bou_model_file), 1, -1);
+    if (param1 != UNSET_PARAM)
+        m_pos.y -= LOWERED_Y;
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gKm2AmiBouCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, sObjKm2AmiBouClps);
-    mdCcAc_c.Init(this, kCylinderRadius, kCylinderHeight, kClsnFlags, 0);
+    KCLFile *kcl = dBgW_Kc::load_file(g_km2_ami_bou_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, MESH_SCALE, m_angle.y, s_obj_km2_ami_bou_clps);
+    md_cc_ac_c.Init(this, CYLINDER_RADIUS, CYLINDER_HEIGHT, CLSN_FLAGS, 0);
     return 1;
 }
 
 s32 daObjKm2_Ami_Bou_c::Behavior() {
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    if (param1 != kUnsetParam)
-        mPos.y += FX_MUL(FX_SinIdx((u16)mHeightAng >> 4), kRiseAmp);
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    if (param1 != UNSET_PARAM)
+        m_pos.y += FX_MUL(FX_SinIdx((u16)m_height_ang >> 4), RISE_AMP);
     else
-        mPos.y -= FX_MUL(FX_SinIdx((u16)mHeightAng >> 4), kFallAmp);
-    mHeightAng += kPhaseStep;
-    UpdateModelPosAndRotY();
-    if (IsClsnInRangeOnScreen(kOnScreenRange, 0))
-        UpdateClsnPosAndRot();
+        m_pos.y -= FX_MUL(FX_SinIdx((u16)m_height_ang >> 4), FALL_AMP);
+    m_height_ang += PHASE_STEP;
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range_on_screen(ON_SCREEN_RANGE, 0))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
 s32 daObjKm2_Ami_Bou_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjKm2_Ami_Bou_c::CleanupResources() {
-    mMeshCollider.Disable();
-    gKm2AmiBouModelFile.Release();
-    gKm2AmiBouCollisionFile.Release();
+s32 daObjKm2_Ami_Bou_c::cleanup_resources() {
+    m_mesh_collider.disable();
+    g_km2_ami_bou_model_file.Release();
+    g_km2_ami_bou_collision_file.Release();
     return 1;
 }
 
-ModelFile gKm2AmiBouModelFile(ASSET_KM2_AMI_BOU_BMD);
-ClsnFile gKm2AmiBouCollisionFile(ASSET_KM2_AMI_BOU_KCL);
+ModelFile g_km2_ami_bou_model_file(ASSET_KM2_AMI_BOU_BMD);
+ClsnFile g_km2_ami_bou_collision_file(ASSET_KM2_AMI_BOU_KCL);

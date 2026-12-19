@@ -10,25 +10,25 @@ struct daObjKurumajiku_c : dBgActor_c {
     struct Resources {
         SharedFilePtr *model;
         SharedFilePtr *collision;
-        CLPS_Block *clps;
+        CLPSBlock *clps;
     };
 
-    u32 mMountedActorIds[4];
+    u32 m_mounted_actor_ids[4];
 
     virtual ~daObjKurumajiku_c() {}
 
     s32 Behavior();
     s32 Render();
 
-    virtual s32 InitResources() = 0;
-    virtual s32 CleanupResources() = 0;
+    virtual s32 init_resources() = 0;
+    virtual s32 cleanup_resources() = 0;
 
-    int UpdateModelTransform();
-    int CleanupResourcesFrom(Resources *);
-    int InitResourcesFrom(Resources *, unsigned int);
+    int update_model_transform();
+    int cleanup_resources_from(Resources *);
+    int init_resources_from(Resources *, unsigned int);
 };
 
-typedef char daObjKurumajiku_c_size_must_be_0x330[sizeof(daObjKurumajiku_c) == 0x330 ? 1 : -1];
+typedef char DaObjKurumajikuCSizeMustBe0x330[sizeof(daObjKurumajiku_c) == 0x330 ? 1 : -1];
 
 #endif
 

@@ -26,7 +26,7 @@ typedef struct Ov007Tween {
     s32 to;
 } Ov007Tween;
 
-typedef char Ov007Tween_size_must_be_0x1c[sizeof(Ov007Tween) == 0x1c ? 1 : -1];
+typedef char Ov007TweenSizeMustBe0x1c[sizeof(Ov007Tween) == 0x1c ? 1 : -1];
 
 typedef struct Ov007VecTween {
     s32 state;
@@ -38,6 +38,6 @@ typedef struct Ov007VecTween {
     VecFx32 to;
 } Ov007VecTween;
 
-typedef char Ov007VecTween_size_must_be_0x2c[sizeof(Ov007VecTween) == 0x2c ? 1 : -1];
+typedef char Ov007VecTweenSizeMustBe0x2c[sizeof(Ov007VecTween) == 0x2c ? 1 : -1];
 
 #endif

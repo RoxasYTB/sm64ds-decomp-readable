@@ -8,17 +8,17 @@ struct dCcAcPos_c : dCcAc_c {
     Vector3 pos;
 
     virtual ~dCcAcPos_c();
-    virtual Vector3 &GetPos();
-    virtual u32 GetOwnerID();
+    virtual Vector3 &get_pos();
+    virtual u32 get_owner_id();
 
     dCcAcPos_c();
 
     void Init(dActor_c *actor, const Vector3 &offset, fx32 radius, fx32 height, u32 flags,
-              u32 vulnFlags);
-    void SetPosRelativeToActor(const Vector3 &offset);
+              u32 vuln_flags);
+    void set_pos_relative_to_actor(const Vector3 &offset);
 };
 
-typedef char dCcAcPos_c_size_must_be_0x40[
+typedef char DCcAcPosCSizeMustBe0x40[
     sizeof(dCcAcPos_c) == 0x40 ? 1 : -1];
 
 #endif

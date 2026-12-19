@@ -27,38 +27,38 @@
 #define WATER_HAKIDASI_KIND_MASK 0xf
 #define WATER_HAKIDASI_PUSH_DIVISOR 30
 
-extern daWater_Hakidasi_c::State sHakidasiState;
+extern daWater_Hakidasi_c::State s_hakidasi_state;
 
 extern "C" {
-extern int SublevelToLevel(int);
+extern int sublevel_to_level(int);
 }
-extern int IsStarCollected(int r0, int r1);
+extern int is_star_collected(int r0, int r1);
 
-extern ModelFile gWRingModelFile;
-extern ModelFile gNumberModelFile;
-extern signed char gCurrentSublevel;
-extern unsigned char gCurrentStarId;
+extern ModelFile g_w_ring_model_file;
+extern ModelFile g_number_model_file;
+extern signed char g_current_sublevel;
+extern unsigned char g_current_star_id;
 
 daWater_Hakidasi_c::~daWater_Hakidasi_c() {}
 
 int daWater_Hakidasi_c::State0() {
     Vector3 vec;
     Vector3 delta;
-    Vector3 rewardPos;
-    Vector3 hitPos1;
-    Vector3 hitPos2;
+    Vector3 reward_pos;
+    Vector3 hit_pos1;
+    Vector3 hit_pos2;
     daPly_c *player;
     int dist;
     daWater_Ring_c *ring;
     int i;
     dActor_c *hit;
     int uid;
-    Vector3 *playerPos;
+    Vector3 *player_pos;
     Vector3 *posp;
 
-    player = ClosestPlayer();
-    if (player != 0 && player->mIsMetal == 0) {
-        dist = DistToCPlayer();
+    player = closest_player();
+    if (player != 0 && player->m_is_metal == 0) {
+        dist = dist_to_c_player();
         if (dist < FX32_CONST(1000)) {
             dist = (FX32_CONST(1000) - dist) / WATER_HAKIDASI_PUSH_DIVISOR;
             vec.x = 0;
@@ -67,185 +67,185 @@ int daWater_Hakidasi_c::State0() {
             delta.x = 0;
             delta.y = 0;
             delta.z = 0;
-            Matrix4x3_FromRotationY(&gScratchMtx, (s16)(HorzAngleToCPlayer() + DEG(180)));
-            Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -DEG(90));
-            MTX_MultVec43(&vec, &gScratchMtx, &delta);
-            playerPos = &player->mPos;
-            vec.x = playerPos->x;
-            vec.y = playerPos->y;
-            vec.z = playerPos->z;
+            matrix4_x3_from_rotation_y(&g_scratch_mtx, (s16)(horz_angle_to_c_player() + DEG(180)));
+            matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, -DEG(90));
+            MTX_MultVec43(&vec, &g_scratch_mtx, &delta);
+            player_pos = &player->m_pos;
+            vec.x = player_pos->x;
+            vec.y = player_pos->y;
+            vec.z = player_pos->z;
             vec.x += delta.x;
             vec.y += delta.y;
             vec.z += delta.z;
-            player->mPos.x = vec.x;
-            player->mPos.y = vec.y;
-            player->mPos.z = vec.z;
+            player->m_pos.x = vec.x;
+            player->m_pos.y = vec.y;
+            player->m_pos.z = vec.z;
         }
-        mdCcAc_c.Clear();
-        mdCcAc_c.dCc_c::Update();
-        if (dist > FX32_CONST(2000) && mRingsPassed < WATER_HAKIDASI_RINGS_NEEDED) {
-            mRingsPassed = 0;
+        md_cc_ac_c.clear();
+        md_cc_ac_c.dCc_c::Update();
+        if (dist > FX32_CONST(2000) && m_rings_passed < WATER_HAKIDASI_RINGS_NEEDED) {
+            m_rings_passed = 0;
         }
     }
 
-    if (mNoRings == 0) {
-        mParticle =
-            Particle::System::New(mParticle, kPtclWaterSpoutRings, mPos.x, mPos.y, mPos.z, 0, 0);
-        if (mRingsPassed < WATER_HAKIDASI_RINGS_NEEDED) {
-            if (mStateTimer == 0) {
-                Vector3_16 rot = mAngle;
+    if (m_no_rings == 0) {
+        m_particle =
+            Particle::System::New(m_particle, PTCL_WATER_SPOUT_RINGS, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+        if (m_rings_passed < WATER_HAKIDASI_RINGS_NEEDED) {
+            if (m_state_timer == 0) {
+                Vector316 rot = m_angle;
                 rot.x += WATER_HAKIDASI_RING_TILT;
                 ring = static_cast<daWater_Ring_c *>(
-                    dActor_c::Spawn(ACTOR_WATER_RING, WATER_HAKIDASI_RING_PARAM, mPos, &rot, mAreaId, -1));
+                    dActor_c::spawn(ACTOR_WATER_RING, WATER_HAKIDASI_RING_PARAM, m_pos, &rot, m_area_id, -1));
                 if (ring != 0) {
-                    mSpawnedIDs[mSpawnedHead] = ring->uniqueID;
-                    mSpawnedHead++;
-                    if (mSpawnedHead >= SPAWNED_RING_NUM) {
-                        mSpawnedHead = 0;
+                    m_spawned_i_ds[m_spawned_head] = ring->unique_id;
+                    m_spawned_head++;
+                    if (m_spawned_head >= SPAWNED_RING_NUM) {
+                        m_spawned_head = 0;
                     }
-                    ring->mSpawner = this;
-                    ring->mSpeed.x = 0;
-                    ring->mSpeed.y = FX32_CONST(5);
-                    ring->mSpeed.z = 0;
+                    ring->m_spawner = this;
+                    ring->m_speed.x = 0;
+                    ring->m_speed.y = FX32_CONST(5);
+                    ring->m_speed.z = 0;
                 }
-                mStateTimer = WATER_HAKIDASI_RING_SPAWN_INTERVAL;
+                m_state_timer = WATER_HAKIDASI_RING_SPAWN_INTERVAL;
             }
-            hit = mPassedRing;
+            hit = m_passed_ring;
             if (hit != 0) {
-                if (mRingsPassed == 0) {
-                    uid = hit->uniqueID;
+                if (m_rings_passed == 0) {
+                    uid = hit->unique_id;
                     for (i = 0; i < SPAWNED_RING_NUM; i++) {
-                        u32 slot = mSpawnedIDs[i];
+                        u32 slot = m_spawned_i_ds[i];
                         if (slot == uid) {
-                            mMatchedSlot = i;
-                            mRingsPassed++;
-                            Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
-                            hit = mPassedRing;
-                            posp = &hit->mPos;
-                            hitPos1.x = posp->x;
-                            hitPos1.y = posp->y;
-                            hitPos1.z = posp->z;
-                            SpawnNumber(hitPos1, mRingsPassed, 0, 0, 0);
-                            mPassedRing = 0;
+                            m_matched_slot = i;
+                            m_rings_passed++;
+                            sound_play_bank2_2_d(NCS_SE_SYS_SECRETPOINT);
+                            hit = m_passed_ring;
+                            posp = &hit->m_pos;
+                            hit_pos1.x = posp->x;
+                            hit_pos1.y = posp->y;
+                            hit_pos1.z = posp->z;
+                            spawn_number(hit_pos1, m_rings_passed, 0, 0, 0);
+                            m_passed_ring = 0;
                             return 1;
                         }
                     }
                 } else {
-                    mMatchedSlot++;
-                    if (mMatchedSlot >= SPAWNED_RING_NUM) {
-                        mMatchedSlot = 0;
+                    m_matched_slot++;
+                    if (m_matched_slot >= SPAWNED_RING_NUM) {
+                        m_matched_slot = 0;
                     }
                     {
-                        uid = mPassedRing->uniqueID;
-                        i = mMatchedSlot;
+                        uid = m_passed_ring->unique_id;
+                        i = m_matched_slot;
                         while (1) {
-                            u32 slot = mSpawnedIDs[i];
+                            u32 slot = m_spawned_i_ds[i];
                             if (slot == uid) {
-                                mRingsPassed++;
-                                Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
-                                hit = mPassedRing;
-                                posp = &hit->mPos;
-                                hitPos2.x = posp->x;
-                                hitPos2.y = posp->y;
-                                hitPos2.z = posp->z;
-                                SpawnNumber(hitPos2, mRingsPassed, 0, 0, 0);
-                                mPassedRing = 0;
+                                m_rings_passed++;
+                                sound_play_bank2_2_d(NCS_SE_SYS_SECRETPOINT);
+                                hit = m_passed_ring;
+                                posp = &hit->m_pos;
+                                hit_pos2.x = posp->x;
+                                hit_pos2.y = posp->y;
+                                hit_pos2.z = posp->z;
+                                spawn_number(hit_pos2, m_rings_passed, 0, 0, 0);
+                                m_passed_ring = 0;
                                 return 1;
                             }
                             break;
                         }
                     }
                 }
-                mRingsPassed = 0;
-                mMatchedSlot = 0;
-                mPassedRing = 0;
+                m_rings_passed = 0;
+                m_matched_slot = 0;
+                m_passed_ring = 0;
             }
         }
     } else {
-        mParticle = Particle::System::New(mParticle, kPtclWaterSpout, mPos.x, mPos.y, mPos.z, 0, 0);
+        m_particle = Particle::System::New(m_particle, PTCL_WATER_SPOUT, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     }
 
-    if (mRingsPassed == WATER_HAKIDASI_RINGS_NEEDED) {
-        rewardPos.x = mPos.x;
-        rewardPos.y = mPos.y;
-        rewardPos.z = mPos.z;
-        rewardPos.y = rewardPos.y - FX32_CONST(100);
-        mRewardTimer++;
-        if (mRewardTimer > WATER_HAKIDASI_REWARD_DELAY) {
-            dActor_c::Spawn(ACTOR_STAR, mStarID | WATER_HAKIDASI_STAR_NO_MARKER, rewardPos, &mAngle, mAreaId, -1);
-            mRingsPassed = WATER_HAKIDASI_RINGS_DONE;
+    if (m_rings_passed == WATER_HAKIDASI_RINGS_NEEDED) {
+        reward_pos.x = m_pos.x;
+        reward_pos.y = m_pos.y;
+        reward_pos.z = m_pos.z;
+        reward_pos.y = reward_pos.y - FX32_CONST(100);
+        m_reward_timer++;
+        if (m_reward_timer > WATER_HAKIDASI_REWARD_DELAY) {
+            dActor_c::spawn(ACTOR_STAR, mStarID | WATER_HAKIDASI_STAR_NO_MARKER, reward_pos, &m_angle, m_area_id, -1);
+            m_rings_passed = WATER_HAKIDASI_RINGS_DONE;
         }
     }
     return 1;
 }
 
-int daWater_Hakidasi_c::InitState0() {
+int daWater_Hakidasi_c::init_state0() {
     int i = 0;
-    mPassedRing = 0;
-    mSpawnedHead = i;
-    mMatchedSlot = i;
+    m_passed_ring = 0;
+    m_spawned_head = i;
+    m_matched_slot = i;
     for (int v = i; i < SPAWNED_RING_NUM; i++) {
-        mSpawnedIDs[i] = v;
+        m_spawned_i_ds[i] = v;
     }
     return 1;
 }
 
-int daWater_Hakidasi_c::SetState(State *state) {
-    mState = state;
-    State *s = mState;
-    if (s->mInit == 0)
+int daWater_Hakidasi_c::set_state(State *state) {
+    m_state = state;
+    State *s = m_state;
+    if (s->m_init == 0)
         return 1;
-    return (this->*(s->mInit))();
+    return (this->*(s->m_init))();
 }
 
-void daWater_Hakidasi_c::EmptyHakidasiStep() {}
+void daWater_Hakidasi_c::empty_hakidasi_step() {}
 
-s32 daWater_Hakidasi_c::CleanupResources() {
-    gWRingModelFile.Release();
-    gNumberModelFile.Release();
+s32 daWater_Hakidasi_c::cleanup_resources() {
+    g_w_ring_model_file.Release();
+    g_number_model_file.Release();
     return 1;
 }
 
-void daWater_Hakidasi_c::OnPendingDestroy() {}
+void daWater_Hakidasi_c::on_pending_destroy() {}
 
 s32 daWater_Hakidasi_c::Render() {
     return 1;
 }
 
 s32 daWater_Hakidasi_c::Behavior() {
-    DecIfAbove0_Short(&mStateTimer);
-    State *h = mState;
-    if (h->mMain != 0) {
-        (this->*(h->mMain))();
+    dec_if_above0_short(&m_state_timer);
+    State *h = m_state;
+    if (h->m_main != 0) {
+        (this->*(h->m_main))();
     }
-    mAngle.x = mPrevAngle.x;
-    mAngle.y = mPrevAngle.y;
-    mAngle.z = mPrevAngle.z;
-    EmptyHakidasiStep();
+    m_angle.x = m_prev_angle.x;
+    m_angle.y = m_prev_angle.y;
+    m_angle.z = m_prev_angle.z;
+    empty_hakidasi_step();
     return 1;
 }
 
-s32 daWater_Hakidasi_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(gWRingModelFile);
-    dExtSimpleModel_c::LoadFile(gNumberModelFile);
+s32 daWater_Hakidasi_c::init_resources() {
+    dExtSimpleModel_c::load_file(g_w_ring_model_file);
+    dExtSimpleModel_c::load_file(g_number_model_file);
     mStarID = (param1 >> 0xc) & WATER_HAKIDASI_STAR_ID_MASK;
-    mNoRings = param1 & 1;
+    m_no_rings = param1 & 1;
     if ((param1 & WATER_HAKIDASI_KIND_MASK) > 1)
-        mNoRings = 0;
-    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE &&
-        (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0)) {
+        m_no_rings = 0;
+    if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE &&
+        (g_current_star_id == 1 || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), 1) == 0)) {
         return 0;
     }
-    mdCcAc_c.Init(this, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    SetState((State *)&sHakidasiState);
+    md_cc_ac_c.Init(this, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    set_state((State *)&s_hakidasi_state);
     return 1;
 }
 
-daWater_Hakidasi_c *daWater_Hakidasi_c_classInit() {
+daWater_Hakidasi_c *da_water_hakidasi_c_class_init() {
     return new daWater_Hakidasi_c();
 }
 
-daWater_Hakidasi_c::State sHakidasiState = {
-    &daWater_Hakidasi_c::InitState0,
+daWater_Hakidasi_c::State s_hakidasi_state = {
+    &daWater_Hakidasi_c::init_state0,
     &daWater_Hakidasi_c::State0,
 };

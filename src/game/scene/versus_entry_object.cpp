@@ -69,72 +69,72 @@ enum EntObjFileId {
     FILE_E3_START_MAP_R00_BMD = 0x9c05,
 };
 
-struct BTP_File;
+struct BTPFile;
 
 namespace Particle {
-void RenderAll();
+void render_all();
 }
-void CopyToViewMat(const Matrix4x3 *m);
+void copy_to_view_mat(const Matrix4x3 *m);
 
 extern "C" {
-int ApproachAsymptoticMinStep(int *p, int target, int a, int b, int c);
+int approach_asymptotic_min_step(int *p, int target, int a, int b, int c);
 
-extern dClipper gClipper;
-extern Matrix4x3 gViewMtx;
-extern u8 gSessionSlotPresent[];
-extern signed char gSessionSlotRank[];
+extern dClipper g_clipper;
+extern Matrix4x3 g_view_mtx;
+extern u8 g_session_slot_present[];
+extern signed char g_session_slot_rank[];
 
-extern AnimFile sEntObjYWaitAnim;
-extern AnimFile sEntObjYVsLoseCAnim;
-extern AnimFile sEntObjYVsWait1PAnim;
-extern AnimFile sEntObjYVsWait3PAnim;
-extern AnimFile sEntObjYVsHandUpAnim;
-extern AnimFile sEntObjYVsWinWaitAnim;
-extern AnimFile sEntObjYVsLoseAAnim;
-extern ModelFile sArrowModel;
-extern ModelFile sEntObjYoshiHeadModel;
-extern AnimFile sEntObjYVsWait2PAnim;
-extern AnimFile sEntObjYVsWait4PAnim;
-extern TexSeqFile sEntObjYTxSleepWaitTexSeq;
-extern AnimFile sArrowAnim;
-extern AnimFile sEntObjYVsHandupWaitAnim;
-extern AnimFile sEntObjYVsLoseBAnim;
-extern ModelFile sE3StartMapR00Model;
-extern ModelFile sEntObjYoshiModel;
-extern TexSeqFile sEntObjYTxWaitTexSeq;
-extern AnimFile sEntObjYHeadEatAnim;
-extern AnimFile sEntObjJumpAnim;
-extern AnimFile sEntObjYWalkAnim;
-extern AnimFile sEntObjYRunAnim;
+extern AnimFile s_ent_obj_y_wait_anim;
+extern AnimFile s_ent_obj_y_vs_lose_c_anim;
+extern AnimFile s_ent_obj_y_vs_wait1_p_anim;
+extern AnimFile s_ent_obj_y_vs_wait3_p_anim;
+extern AnimFile s_ent_obj_y_vs_hand_up_anim;
+extern AnimFile s_ent_obj_y_vs_win_wait_anim;
+extern AnimFile s_ent_obj_y_vs_lose_a_anim;
+extern ModelFile s_arrow_model;
+extern ModelFile s_ent_obj_yoshi_head_model;
+extern AnimFile s_ent_obj_y_vs_wait2_p_anim;
+extern AnimFile s_ent_obj_y_vs_wait4_p_anim;
+extern TexSeqFile s_ent_obj_y_tx_sleep_wait_tex_seq;
+extern AnimFile s_arrow_anim;
+extern AnimFile s_ent_obj_y_vs_handup_wait_anim;
+extern AnimFile s_ent_obj_y_vs_lose_b_anim;
+extern ModelFile s_e3_start_map_r00_model;
+extern ModelFile s_ent_obj_yoshi_model;
+extern TexSeqFile s_ent_obj_y_tx_wait_tex_seq;
+extern AnimFile s_ent_obj_y_head_eat_anim;
+extern AnimFile s_ent_obj_jump_anim;
+extern AnimFile s_ent_obj_y_walk_anim;
+extern AnimFile s_ent_obj_y_run_anim;
 struct EntAnimSlot {
     u16 fileID;
-    u8 numRefs;
-    BCA_File *file;
+    u8 num_refs;
+    BCAFile *file;
 };
-extern EntAnimSlot *sWaitAnimsByPlayer[];
-extern EntAnimSlot *sLosePoseAnims[];
+extern EntAnimSlot *s_wait_anims_by_player[];
+extern EntAnimSlot *s_lose_pose_anims[];
 
-extern const unsigned char sPosePatterns[];
+extern const unsigned char s_pose_patterns[];
 
-extern const int sVsPlayerTakeoffZ[4] = {-2662400, -2703360, -2867200, -2785280};
-extern const int sVsPlayerMaxSpeeds[4] = {81920, 61440, 49152, 73728};
+extern const int s_vs_player_takeoff_z[4] = {-2662400, -2703360, -2867200, -2785280};
+extern const int s_vs_player_max_speeds[4] = {81920, 61440, 49152, 73728};
 
-extern const int sVsPlayerStandingX[4][4] = {{0, 1843200, 1843200, 1843200},
+extern const int s_vs_player_standing_x[4][4] = {{0, 1843200, 1843200, 1843200},
                                              {-409600, 409600, 1843200, 1843200},
                                              {-737280, 0, 737280, 1843200},
                                              {-983040, -327680, 327680, 983040}};
-extern const int sVsPlayerExitX[16] = {0,       1843200, 1843200, 1843200, -204800, 204800,
+extern const int s_vs_player_exit_x[16] = {0,       1843200, 1843200, 1843200, -204800, 204800,
                                        1843200, 1843200, -368640, 0,       368640,  1843200,
                                        -491520, -163840, 163840,  491520};
 }
-unsigned int PlayCharVoice2D(unsigned int a, unsigned int b);
+unsigned int play_char_voice2_d(unsigned int a, unsigned int b);
 
-typedef void (UnknownVsPlayer::*UnknownVsPlayerState)();
+typedef void (UnknownVsPlayer::*unknown_vs_player_state)();
 struct UnknownVsPlayerStateRow {
-    UnknownVsPlayerState state;
+    unknown_vs_player_state state;
 };
-extern "C" UnknownVsPlayerStateRow sVsPlayerMoveStates[];
-extern "C" UnknownVsPlayerStateRow sVsPlayerAnimStates[];
+extern "C" UnknownVsPlayerStateRow s_vs_player_move_states[];
+extern "C" UnknownVsPlayerStateRow s_vs_player_anim_states[];
 
 #pragma defer_codegen off
 
@@ -142,755 +142,755 @@ dEntObj_c::~dEntObj_c() {}
 
 UnknownVsPlayer::~UnknownVsPlayer() {}
 
-void UnknownVsPlayer::AnimFastGait() {
-    if (mSpeed < mMaxSpeed / 2) {
-        mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-        mAnimState = ANIM_SLOW_GAIT;
+void UnknownVsPlayer::anim_fast_gait() {
+    if (m_speed < m_max_speed / 2) {
+        m_model.set_anim(*(BCAFile *)s_ent_obj_y_walk_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+        m_anim_state = ANIM_SLOW_GAIT;
     }
-    mModel.speed = FX_Div(mSpeed, mMaxSpeed) + FX32_ONE;
-    if (!mModel.WillHitFrame(ENT_STEP_FRAME_1)) {
-        if (mModel.WillHitFrame(ENT_STEP_FRAME_2) == 0)
+    m_model.speed = FX_Div(m_speed, m_max_speed) + FX32_ONE;
+    if (!m_model.will_hit_frame(ENT_STEP_FRAME_1)) {
+        if (m_model.will_hit_frame(ENT_STEP_FRAME_2) == 0)
             return;
     }
-    Vector3 screenPos;
-    gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
+    Vector3 screen_pos;
+    g_clipper.transform_and_clip(g_view_mtx, m_position, 0, screen_pos);
+    sound_play_at_with_pitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screen_pos, m_speed);
 }
 
-void UnknownVsPlayer::AnimSlowGait() {
-    if (mSpeed >= mMaxSpeed / 2) {
-        mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-        mAnimState = ANIM_FAST_GAIT;
+void UnknownVsPlayer::anim_slow_gait() {
+    if (m_speed >= m_max_speed / 2) {
+        m_model.set_anim(*(BCAFile *)s_ent_obj_y_run_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+        m_anim_state = ANIM_FAST_GAIT;
     }
-    mModel.speed = FX_Div(mSpeed, mMaxSpeed) + FX32_ONE;
-    if (!mModel.WillHitFrame(ENT_STEP_FRAME_1)) {
-        if (mModel.WillHitFrame(ENT_STEP_FRAME_2) == 0)
+    m_model.speed = FX_Div(m_speed, m_max_speed) + FX32_ONE;
+    if (!m_model.will_hit_frame(ENT_STEP_FRAME_1)) {
+        if (m_model.will_hit_frame(ENT_STEP_FRAME_2) == 0)
             return;
     }
-    Vector3 screenPos;
-    gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
+    Vector3 screen_pos;
+    g_clipper.transform_and_clip(g_view_mtx, m_position, 0, screen_pos);
+    sound_play_at_with_pitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screen_pos, m_speed);
 }
 
-void UnknownVsPlayer::AnimWaitForIdle() {
-    if (!mModel.Finished())
+void UnknownVsPlayer::anim_wait_for_idle() {
+    if (!m_model.Finished())
         return;
-    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandupWaitAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mAnimState = ANIM_NONE;
+    m_model.set_anim(*(BCAFile *)s_ent_obj_y_vs_handup_wait_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_anim_state = ANIM_NONE;
 }
 
-void UnknownVsPlayer::AnimWaitForNext() {
-    if (!mModel.Finished())
+void UnknownVsPlayer::anim_wait_for_next() {
+    if (!m_model.Finished())
         return;
-    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnimState = ANIM_WAIT_FOR_IDLE;
+    m_model.set_anim(*(BCAFile *)s_ent_obj_y_vs_hand_up_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anim_state = ANIM_WAIT_FOR_IDLE;
 }
 
-void UnknownVsPlayer::AnimWalkSounds() {
-    Vector3 screenPos;
-    if (!mModel.WillHitFrame(ENT_STEP_FRAME_1)) {
-        if (mModel.WillHitFrame(ENT_STEP_FRAME_2) == 0)
+void UnknownVsPlayer::anim_walk_sounds() {
+    Vector3 screen_pos;
+    if (!m_model.will_hit_frame(ENT_STEP_FRAME_1)) {
+        if (m_model.will_hit_frame(ENT_STEP_FRAME_2) == 0)
             return;
     }
-    gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
+    g_clipper.transform_and_clip(g_view_mtx, m_position, 0, screen_pos);
+    sound_play_at_with_pitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screen_pos, m_speed);
 }
 
-void UnknownVsPlayer::AnimNone() {}
+void UnknownVsPlayer::anim_none() {}
 
-void UnknownVsPlayer::MovePoseParticles() {
-    if (mPosition.x >= FX32_CONST(450))
+void UnknownVsPlayer::move_pose_particles() {
+    if (m_position.x >= FX32_CONST(450))
         return;
     Vector3 pos;
-    Matrix4x3 *bone = &mModel.data.transforms[ENT_POSE_PARTICLE_BONE];
-    MTX_MultVec43(&bone->t, &mModel.mat4x3, &pos);
-    Vec3_MulScalarInPlace(&pos, FX32_CONST(8));
+    Matrix4x3 *bone = &m_model.data.transforms[ENT_POSE_PARTICLE_BONE];
+    MTX_MultVec43(&bone->t, &m_model.mat4x3, &pos);
+    vec3_mul_scalar_in_place(&pos, FX32_CONST(8));
     pos.y += FX32_CONST(40);
-    mParticleHandle =
-        Particle::System::New(mParticleHandle, ENT_PARTICLE_POSE, pos.x, pos.y, pos.z, (const Vector3_16f *)0,
+    m_particle_handle =
+        Particle::System::New(m_particle_handle, ENT_PARTICLE_POSE, pos.x, pos.y, pos.z, (const Vector316f *)0,
                               (dPa_c::level_c::callback_c *)0);
 }
 
-void UnknownVsPlayer::MoveWaitForPoseSound() {
-    if (!mModel.WillHitFrame(ENT_POSE_SOUND_FRAME))
+void UnknownVsPlayer::move_wait_for_pose_sound() {
+    if (!m_model.will_hit_frame(ENT_POSE_SOUND_FRAME))
         return;
-    if (mInAir == 0) {
-        mInAir = 1;
+    if (m_in_air == 0) {
+        m_in_air = 1;
         return;
     }
-    PlayCharVoice2D(mPlayerNo, NCS_SE_VO_JOY);
-    mMoveState = MOVE_IDLE;
+    play_char_voice2_d(m_player_no, NCS_SE_VO_JOY);
+    m_move_state = MOVE_IDLE;
 }
 
-void UnknownVsPlayer::MoveChoosePose() {
-    BTP_File *textureFile;
-    if (sPosePattern < 0) {
-        sPosePattern =
-            sPosePatterns[((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % ENT_NUM_POSE_PATTERNS];
+void UnknownVsPlayer::move_choose_pose() {
+    BTPFile *texture_file;
+    if (s_pose_pattern < 0) {
+        s_pose_pattern =
+            s_pose_patterns[((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) % ENT_NUM_POSE_PATTERNS];
     }
-    if (gVsRoundWinners[mPlayerNo] != 0) {
-        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, ANIM_LOOP, FX32_ONE, 0);
-        textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
-        mMoveState = MOVE_WAIT_FOR_POSE_SOUND;
+    if (g_vs_round_winners[m_player_no] != 0) {
+        m_model.set_anim(*(BCAFile *)s_ent_obj_y_vs_win_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_ONE, 0);
+        texture_file = (BTPFile *)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
+        m_move_state = MOVE_WAIT_FOR_POSE_SOUND;
     } else {
-        mModel.SetAnim(*sLosePoseAnims[sPosePattern & ENT_POSE_INDEX_MASK]->file, 0, ANIM_LOOP, FX32_ONE, 0);
-        textureFile = (BTP_File *)sEntObjYTxSleepWaitTexSeq.filePtr;
-        mMoveState = MOVE_POSE_PARTICLES;
-        sPosePattern >>= 2;
+        m_model.set_anim(*s_lose_pose_anims[s_pose_pattern & ENT_POSE_INDEX_MASK]->file, 0, ANIM_LOOP, FX32_ONE, 0);
+        texture_file = (BTPFile *)s_ent_obj_y_tx_sleep_wait_tex_seq.file_ptr;
+        m_move_state = MOVE_POSE_PARTICLES;
+        s_pose_pattern >>= 2;
     }
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
-    mTextureSequence.SetFile(*textureFile, ANIM_LOOP, FX32_ONE, 0);
+    dExtAnmTexPat_c::prepare(*(BMDFile *)s_ent_obj_yoshi_head_model.file_ptr, *texture_file);
+    m_texture_sequence.set_file(*texture_file, ANIM_LOOP, FX32_ONE, 0);
     {
-        unsigned int randomValue = RandomIntInternal(&gActorRng.value);
-        int frameCount = mModel.GetFrameCount();
-        mTextureSequence.currFrame = (u16)((randomValue >> 16) % frameCount) << 12;
+        unsigned int randomValue = random_int_internal(&g_actor_rng.value);
+        int frameCount = m_model.get_frame_count();
+        m_texture_sequence.curr_frame = (u16)((randomValue >> 16) % frameCount) << 12;
     }
 }
 
-void UnknownVsPlayer::MoveRunOffStage() {
-    if (mPosition.z < sVsPlayerTakeoffZ[mPlayerNo] && mInAir == 0) {
-        mVertSpeed = FX32_CONST(42);
-        mInAir = 1;
-        mModel.SetAnim(*(BCA_File *)sEntObjJumpAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mAnimState = ANIM_NONE;
+void UnknownVsPlayer::move_run_off_stage() {
+    if (m_position.z < s_vs_player_takeoff_z[m_player_no] && m_in_air == 0) {
+        m_vert_speed = FX32_CONST(42);
+        m_in_air = 1;
+        m_model.set_anim(*(BCAFile *)s_ent_obj_jump_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anim_state = ANIM_NONE;
     }
 
-    mPosition.x += FX_MUL(mSpeed, FX_SinIdx((unsigned short)mAngleY >> 4));
-    mPosition.y += mVertSpeed;
-    mPosition.z += FX_MUL(mSpeed, FX_CosIdx((unsigned short)mAngleY >> 4));
+    m_position.x += FX_MUL(m_speed, FX_SinIdx((unsigned short)m_angle_y >> 4));
+    m_position.y += m_vert_speed;
+    m_position.z += FX_MUL(m_speed, FX_CosIdx((unsigned short)m_angle_y >> 4));
 
-    if (mPosition.y < 0) {
-        mPosition.y = 0;
-        mVertSpeed = 0;
-        mInAir = 0;
+    if (m_position.y < 0) {
+        m_position.y = 0;
+        m_vert_speed = 0;
+        m_in_air = 0;
     }
 
-    if (mInAir == 0) {
-        mSpeed += FX32_CONST(2);
-        if (mSpeed > mMaxSpeed)
-            mSpeed = mMaxSpeed;
+    if (m_in_air == 0) {
+        m_speed += FX32_CONST(2);
+        if (m_speed > m_max_speed)
+            m_speed = m_max_speed;
     }
 
-    mVertSpeed -= FX32_CONST(4);
-    if (mVertSpeed < -FX32_CONST(30))
-        mVertSpeed = -FX32_CONST(30);
+    m_vert_speed -= FX32_CONST(4);
+    if (m_vert_speed < -FX32_CONST(30))
+        m_vert_speed = -FX32_CONST(30);
 
-    if (mPosition.z < -FX32_CONST(780)) {
-        if (mFellOff == 0) {
-            mFellOff = 1;
-            mFellOffThisFrame = 1;
-            Sound_PlayBank2_2D(NCS_SE_BTL_COURSE_IN);
+    if (m_position.z < -FX32_CONST(780)) {
+        if (m_fell_off == 0) {
+            m_fell_off = 1;
+            m_fell_off_this_frame = 1;
+            sound_play_bank2_2_d(NCS_SE_BTL_COURSE_IN);
         }
     }
 
-    if (mPosition.z < -FX32_CONST(1000)) {
-        mMoveState = MOVE_FINISHED;
-        mAnimState = ANIM_NONE;
+    if (m_position.z < -FX32_CONST(1000)) {
+        m_move_state = MOVE_FINISHED;
+        m_anim_state = ANIM_NONE;
     }
 }
 
-void UnknownVsPlayer::MoveTurnToExit() {
-    s16 angle = Vec3_HorzAngle(&mPosition, &mExitPos);
-    unsigned char playerNo = mPlayerNo;
-    short step = sTurnRateByPlayer[playerNo];
-    if (ApproachLinear(mAngleY, angle, step)) {
-        mMoveState = MOVE_AT_EXIT;
-        mAnimState = ANIM_NONE;
+void UnknownVsPlayer::move_turn_to_exit() {
+    s16 angle = vec3_horz_angle(&m_position, &m_exit_pos);
+    unsigned char playerNo = m_player_no;
+    short step = s_turn_rate_by_player[playerNo];
+    if (approach_linear(m_angle_y, angle, step)) {
+        m_move_state = MOVE_AT_EXIT;
+        m_anim_state = ANIM_NONE;
     }
 }
 
-void UnknownVsPlayer::MoveWaitForExit() {
-    int waiting = DecIfAbove0_Byte(&mWaitTimer);
+void UnknownVsPlayer::move_wait_for_exit() {
+    int waiting = dec_if_above0_byte(&m_wait_timer);
     if (waiting)
         return;
-    mAngleY = 0;
-    mMoveState = MOVE_TURN_TO_EXIT;
-    mAnimState = ANIM_SLOW_GAIT;
+    m_angle_y = 0;
+    m_move_state = MOVE_TURN_TO_EXIT;
+    m_anim_state = ANIM_SLOW_GAIT;
 }
 
-void UnknownVsPlayer::MoveToSlot() {
-    if (mPosition.x != mTargetPos.x) {
-        short angle = Vec3_HorzAngle(&mPosition, &mTargetPos);
-        if (ApproachLinear(mAngleY, angle, ENT_TURN_STEP) == 0)
+void UnknownVsPlayer::move_to_slot() {
+    if (m_position.x != m_target_pos.x) {
+        short angle = vec3_horz_angle(&m_position, &m_target_pos);
+        if (approach_linear(m_angle_y, angle, ENT_TURN_STEP) == 0)
             return;
-        mPosition.x += mSpeed;
-        if (mSpeed >= 0) {
-            if (mPosition.x > mTargetPos.x)
-                mPosition.x = mTargetPos.x;
+        m_position.x += m_speed;
+        if (m_speed >= 0) {
+            if (m_position.x > m_target_pos.x)
+                m_position.x = m_target_pos.x;
             return;
         }
-        if (mPosition.x < mTargetPos.x)
-            mPosition.x = mTargetPos.x;
+        if (m_position.x < m_target_pos.x)
+            m_position.x = m_target_pos.x;
         return;
     }
-    if (ApproachLinear(mAngleY, 0, ENT_TURN_STEP) == 0)
+    if (approach_linear(m_angle_y, 0, ENT_TURN_STEP) == 0)
         return;
-    StartIdle();
+    start_idle();
 }
 
-void UnknownVsPlayer::MoveNone() {}
+void UnknownVsPlayer::move_none() {}
 
-void UnknownVsPlayer::StartRunOffStage() {
-    mSpeed = 0;
-    mVertSpeed = 0;
-    mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mMoveState = MOVE_RUN_OFF_STAGE;
-    mAnimState = ANIM_SLOW_GAIT;
-    mInAir = 0;
+void UnknownVsPlayer::start_run_off_stage() {
+    m_speed = 0;
+    m_vert_speed = 0;
+    m_model.set_anim(*(BCAFile *)s_ent_obj_y_walk_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_move_state = MOVE_RUN_OFF_STAGE;
+    m_anim_state = ANIM_SLOW_GAIT;
+    m_in_air = 0;
 }
 
-int UnknownVsPlayer::IsAtExit() {
-    return mMoveState == MOVE_AT_EXIT;
+int UnknownVsPlayer::is_at_exit() {
+    return m_move_state == MOVE_AT_EXIT;
 }
 
-void UnknownVsPlayer::GoToExit(int exitX) {
-    mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + ENT_EXIT_WAIT_BASE) & ENT_EXIT_WAIT_MASK;
-    mExitPos.x = exitX;
-    mExitPos.y = 0;
-    mExitPos.z = -FX32_CONST(1000);
-    mMoveState = MOVE_WAIT_FOR_EXIT;
-    mAnimState = ANIM_NONE;
+void UnknownVsPlayer::go_to_exit(int exitX) {
+    m_model.set_anim(*(BCAFile *)s_ent_obj_y_wait_anim.file_ptr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_wait_timer = (((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) + ENT_EXIT_WAIT_BASE) & ENT_EXIT_WAIT_MASK;
+    m_exit_pos.x = exitX;
+    m_exit_pos.y = 0;
+    m_exit_pos.z = -FX32_CONST(1000);
+    m_move_state = MOVE_WAIT_FOR_EXIT;
+    m_anim_state = ANIM_NONE;
 }
 
-int UnknownVsPlayer::PlaySelectAnim() {
-    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnimState = ANIM_WAIT_FOR_IDLE;
+int UnknownVsPlayer::play_select_anim() {
+    m_model.set_anim(*(BCAFile *)s_ent_obj_y_vs_hand_up_anim.file_ptr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anim_state = ANIM_WAIT_FOR_IDLE;
     return ANIM_WAIT_FOR_IDLE;
 }
 
-void UnknownVsPlayer::WalkToSlot(int targetX) {
-    if (mTargetPos.x == targetX)
+void UnknownVsPlayer::walk_to_slot(int target_x) {
+    if (m_target_pos.x == target_x)
         return;
-    mTargetPos.x = targetX;
-    if (targetX >= mPosition.x)
-        mSpeed = FX32_CONST(8);
+    m_target_pos.x = target_x;
+    if (target_x >= m_position.x)
+        m_speed = FX32_CONST(8);
     else
-        mSpeed = -FX32_CONST(8);
-    mMoveState = MOVE_TO_SLOT;
-    mAnimState = ANIM_WALK_SOUNDS;
-    mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mModel.speed = FX32_ONE;
+        m_speed = -FX32_CONST(8);
+    m_move_state = MOVE_TO_SLOT;
+    m_anim_state = ANIM_WALK_SOUNDS;
+    m_model.set_anim(*(BCAFile *)s_ent_obj_y_run_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_model.speed = FX32_ONE;
 }
 
-int UnknownVsPlayer::IsIdle() {
-    return mMoveState == MOVE_IDLE;
+int UnknownVsPlayer::is_idle() {
+    return m_move_state == MOVE_IDLE;
 }
 
-int UnknownVsPlayer::StartIdle() {
-    unsigned char playerNo = mPlayerNo;
-    mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mModel.speed = FX32_ONE;
-    mMoveState = MOVE_IDLE;
-    mAnimState = ANIM_NONE;
+int UnknownVsPlayer::start_idle() {
+    unsigned char playerNo = m_player_no;
+    m_model.set_anim(*s_wait_anims_by_player[playerNo]->file, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_model.speed = FX32_ONE;
+    m_move_state = MOVE_IDLE;
+    m_anim_state = ANIM_NONE;
     return 0;
 }
 
-int UnknownVsPlayer::UpdateCamera(Vector3 *at, Vector3 *pos) {
-    int state = mMoveState;
+int UnknownVsPlayer::update_camera(Vector3 *at, Vector3 *pos) {
+    int state = m_move_state;
     if (state == MOVE_RUN_OFF_STAGE) {
-        int back = FX_Div(mPosition.z, FX32_CONST(25));
+        int back = FX_Div(m_position.z, FX32_CONST(25));
         pos->z = back + ENT_CAMERA_RUN_OFF_Z;
         return 1;
     }
     if (state != MOVE_FINISHED)
         return 0;
-    ApproachAsymptotic(&pos->y, ENT_CAMERA_FINISH_Y, ENT_CAMERA_FINISH_Y_RATE, ENT_CAMERA_FINISH_Y_MIN_STEP);
-    ApproachAsymptoticMinStep(&pos->z, at->z, 1, ENT_CAMERA_FINISH_Z_STEP, ENT_CAMERA_FINISH_Z_MIN_STEP);
+    approach_asymptotic(&pos->y, ENT_CAMERA_FINISH_Y, ENT_CAMERA_FINISH_Y_RATE, ENT_CAMERA_FINISH_Y_MIN_STEP);
+    approach_asymptotic_min_step(&pos->z, at->z, 1, ENT_CAMERA_FINISH_Z_STEP, ENT_CAMERA_FINISH_Z_MIN_STEP);
     at->y = pos->y;
     return 1;
 }
 
-void UnknownVsPlayer::RestoreBoneTranslations() {
-    ModelComponents *components = &mModel.data;
+void UnknownVsPlayer::restore_bone_translations() {
+    ModelComponents *components = &m_model.data;
     ModelBone *destination;
-    BMD_File *file = components->modelFile;
+    BMDFile *file = components->model_file;
     ModelBone *bones = components->bones;
-    BMD_Bone *sourceBones = file->bones;
-    BMD_Bone *source;
-    s16 boneIndex;
-    bones->transX = sourceBones->transX;
-    bones->transY = sourceBones->transY;
-    bones->transZ = sourceBones->transZ;
+    BMDBone *source_bones = file->bones;
+    BMDBone *source;
+    s16 bone_index;
+    bones->trans_x = source_bones->trans_x;
+    bones->trans_y = source_bones->trans_y;
+    bones->trans_z = source_bones->trans_z;
     destination = bones + ENT_FIRST_COPIED_BONE;
-    source = sourceBones + ENT_FIRST_COPIED_BONE;
-    for (boneIndex = ENT_FIRST_COPIED_BONE; boneIndex < file->numBones; boneIndex++) {
-        destination->transX = source->transX;
-        destination->transY = source->transY;
-        destination->transZ = source->transZ;
+    source = source_bones + ENT_FIRST_COPIED_BONE;
+    for (bone_index = ENT_FIRST_COPIED_BONE; bone_index < file->num_bones; bone_index++) {
+        destination->trans_x = source->trans_x;
+        destination->trans_y = source->trans_y;
+        destination->trans_z = source->trans_z;
         destination++;
         source++;
     }
 }
 
 void UnknownVsPlayer::Render() {
-    BMD_File *file;
-    BMD_Material *mat;
+    BMDFile *file;
+    BMDMaterial *mat;
 
-    mModel.UpdateBonesOnly();
-    RestoreBoneTranslations();
-    mModel.data.BlendBones(mModel.blendWeight);
-
-    {
-        ModelComponents *components = &mModel.data;
-        unsigned int materialIndex;
-        file = components->modelFile;
-        mat = components->materials;
-        for (materialIndex = 0; materialIndex < file->numMaterials; materialIndex++) {
-            mat->texImageParam = mMaterialColor;
-            mat++;
-        }
-        mModel.dExtSimpleModel_c::Render(0);
-        dExtAnmModel_c *animation = &mAnimation;
-        animation->Virtual10(components->transforms[ENT_POSE_PARTICLE_BONE]);
-    }
-
-    mAnimation.mat4x3 = mModel.mat4x3;
+    m_model.update_bones_only();
+    restore_bone_translations();
+    m_model.data.blend_bones(m_model.blend_weight);
 
     {
-        ModelComponents *components = &mAnimation.data;
-        unsigned int materialIndex;
-        file = components->modelFile;
+        ModelComponents *components = &m_model.data;
+        unsigned int material_index;
+        file = components->model_file;
         mat = components->materials;
-        for (materialIndex = 0; materialIndex < file->numMaterials; materialIndex++) {
-            mat->texImageParam = mMaterialColor;
+        for (material_index = 0; material_index < file->num_materials; material_index++) {
+            mat->tex_image_param = m_material_color;
+            mat++;
+        }
+        m_model.dExtSimpleModel_c::Render(0);
+        dExtAnmModel_c *animation = &m_animation;
+        animation->virtual10(components->transforms[ENT_POSE_PARTICLE_BONE]);
+    }
+
+    m_animation.mat4x3 = m_model.mat4x3;
+
+    {
+        ModelComponents *components = &m_animation.data;
+        unsigned int material_index;
+        file = components->model_file;
+        mat = components->materials;
+        for (material_index = 0; material_index < file->num_materials; material_index++) {
+            mat->tex_image_param = m_material_color;
             mat++;
         }
     }
 
-    mAnimation.dExtSimpleModel_c::Render(0);
-    mTextureSequence.Update(mAnimation.data);
+    m_animation.dExtSimpleModel_c::Render(0);
+    m_texture_sequence.Update(m_animation.data);
 }
 
 void UnknownVsPlayer::Behavior() {
-    mFellOffThisFrame = 0;
-    (this->*sVsPlayerMoveStates[mMoveState].state)();
-    Matrix4x3_FromTranslation(&gScratchMtx, mPosition.x >> 3, mPosition.y >> 3, mPosition.z >> 3);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
-    mModel.mat4x3 = gScratchMtx;
-    (this->*sVsPlayerAnimStates[mAnimState].state)();
-    mModel.Advance();
-    mTextureSequence.Advance();
-    mShadow.InitModel(&mModel.mat4x3, FX32_CONST(80), FX32_CONST(500), FX32_CONST(80), ENT_POSE_PARTICLE_BONE);
+    m_fell_off_this_frame = 0;
+    (this->*s_vs_player_move_states[m_move_state].state)();
+    matrix4_x3_from_translation(&g_scratch_mtx, m_position.x >> 3, m_position.y >> 3, m_position.z >> 3);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle_y);
+    m_model.mat4x3 = g_scratch_mtx;
+    (this->*s_vs_player_anim_states[m_anim_state].state)();
+    m_model.Advance();
+    m_texture_sequence.Advance();
+    m_shadow.init_model(&m_model.mat4x3, FX32_CONST(80), FX32_CONST(500), FX32_CONST(80), ENT_POSE_PARTICLE_BONE);
 }
 
 int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
-    BTP_File *textureFile;
+    BTPFile *texture_file;
 
-    mModel.SetFile((BMD_File *)sEntObjYoshiModel.filePtr, 1, 1);
-    mMaterialColor = mModel.data.materials->texImageParam + (playerNo << 1);
-    mAnimation.SetFile((BMD_File *)sEntObjYoshiHeadModel.filePtr, 1, 1);
-    mAnimation.SetAnim((BCA_File *)sEntObjYHeadEatAnim.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    m_model.set_file((BMDFile *)s_ent_obj_yoshi_model.file_ptr, 1, 1);
+    m_material_color = m_model.data.materials->tex_image_param + (playerNo << 1);
+    m_animation.set_file((BMDFile *)s_ent_obj_yoshi_head_model.file_ptr, 1, 1);
+    m_animation.set_anim((BCAFile *)s_ent_obj_y_head_eat_anim.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
     if (kind == ENT_OBJ_PLAYER_SELECT || kind == ENT_OBJ_COURSE_SELECT) {
-        mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 0, ANIM_LOOP, FX32_ONE, 0);
-        textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
-        mMoveState = MOVE_IDLE;
+        m_model.set_anim(*s_wait_anims_by_player[playerNo]->file, 0, ANIM_LOOP, FX32_ONE, 0);
+        texture_file = (BTPFile *)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
+        m_move_state = MOVE_IDLE;
     } else {
-        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, ANIM_LOOP, FX32_ONE, 0);
-        textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
-        mMoveState = MOVE_CHOOSE_POSE;
+        m_model.set_anim(*(BCAFile *)s_ent_obj_y_vs_win_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_ONE, 0);
+        texture_file = (BTPFile *)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
+        m_move_state = MOVE_CHOOSE_POSE;
     }
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
-    mTextureSequence.SetFile(*textureFile, ANIM_LOOP, FX32_ONE, 0);
+    dExtAnmTexPat_c::prepare(*(BMDFile *)s_ent_obj_yoshi_head_model.file_ptr, *texture_file);
+    m_texture_sequence.set_file(*texture_file, ANIM_LOOP, FX32_ONE, 0);
 
     {
-        unsigned randomValue = RandomIntInternal(&gActorRng.value);
-        int frameCount = mModel.GetFrameCount();
-        mTextureSequence.currFrame = (((randomValue >> 16) % (unsigned)frameCount) << 16) >> 4;
+        unsigned randomValue = random_int_internal(&g_actor_rng.value);
+        int frameCount = m_model.get_frame_count();
+        m_texture_sequence.curr_frame = (((randomValue >> 16) % (unsigned)frameCount) << 16) >> 4;
     }
 
-    if (mShadow.InitCylinder() == 0)
+    if (m_shadow.init_cylinder() == 0)
         return 0;
 
-    mPosition.x = x;
-    mPosition.y = 0;
-    mPosition.z = 0;
-    mTargetPos.x = mPosition.x;
-    mTargetPos.y = mPosition.y;
-    mTargetPos.z = mPosition.z;
-    mMaxSpeed = sVsPlayerMaxSpeeds[playerNo];
-    mAnimState = ANIM_NONE;
-    mPlayerNo = playerNo;
+    m_position.x = x;
+    m_position.y = 0;
+    m_position.z = 0;
+    m_target_pos.x = m_position.x;
+    m_target_pos.y = m_position.y;
+    m_target_pos.z = m_position.z;
+    m_max_speed = s_vs_player_max_speeds[playerNo];
+    m_anim_state = ANIM_NONE;
+    m_player_no = playerNo;
     return 1;
 }
 
-void dEntObj_c::SendPlayersToExits() {
+void dEntObj_c::send_players_to_exits() {
     int i;
-    unsigned char *present = gSessionSlotPresent;
-    UnknownVsPlayer *player = mPlayers;
+    unsigned char *present = g_session_slot_present;
+    UnknownVsPlayer *player = m_players;
     for (i = 0; i < ENT_NUM_FIGURES; i++) {
         if (*present != 0) {
-            int x = GetExitX(i);
-            player->GoToExit(x);
+            int x = get_exit_x(i);
+            player->go_to_exit(x);
         }
         present++;
         player++;
     }
 
-    if (gSessionSlotPresent[2] != 0)
-        mFocusedPlayer = 2;
-    else if (gSessionSlotPresent[1] != 0)
-        mFocusedPlayer = 1;
-    else if (gSessionSlotPresent[3] != 0)
-        mFocusedPlayer = 3;
+    if (g_session_slot_present[2] != 0)
+        m_focused_player = 2;
+    else if (g_session_slot_present[1] != 0)
+        m_focused_player = 1;
+    else if (g_session_slot_present[3] != 0)
+        m_focused_player = 3;
     else
-        mFocusedPlayer = 0;
-    mAnimActive = 0;
-    mState = STATE_WAIT_FOR_EXIT;
+        m_focused_player = 0;
+    m_anim_active = 0;
+    m_state = STATE_WAIT_FOR_EXIT;
 }
 
-void dEntObj_c::StopSelectAnim() {
-    int localPlayer;
-    if (mAnimActive == 0)
+void dEntObj_c::stop_select_anim() {
+    int local_player;
+    if (m_anim_active == 0)
         return;
-    localPlayer = GetLocalPlayerId();
-    mPlayers[localPlayer].StartIdle();
-    mAnimActive = 0;
+    local_player = get_local_player_id();
+    m_players[local_player].start_idle();
+    m_anim_active = 0;
 }
 
-int dEntObj_c::PlaySelectAnimWhenIdle(int playerNo) {
-    if (mAnimActive != 0)
+int dEntObj_c::play_select_anim_when_idle(int playerNo) {
+    if (m_anim_active != 0)
         return 1;
     int i;
-    UnknownVsPlayer *player = mPlayers;
+    UnknownVsPlayer *player = m_players;
     for (i = 0; i < ENT_NUM_FIGURES; i++) {
-        if (player->IsIdle() == 0)
+        if (player->is_idle() == 0)
             return 0;
         player++;
     }
-    int localPlayer = GetLocalPlayerId();
-    if (playerNo == localPlayer) {
-        mPlayers[playerNo].PlaySelectAnim();
-        SetMarkerPosition(playerNo);
-        mAnimActive = 1;
+    int local_player = get_local_player_id();
+    if (playerNo == local_player) {
+        m_players[playerNo].play_select_anim();
+        set_marker_position(playerNo);
+        m_anim_active = 1;
     }
     return 1;
 }
 
-void dEntObj_c::WalkPlayersToSlots() {
+void dEntObj_c::walk_players_to_slots() {
     s32 i;
-    UnknownVsPlayer *player = mPlayers;
-    u8 playerCount, previousCount;
+    UnknownVsPlayer *player = m_players;
+    u8 player_count, previous_count;
     for (i = 0; i < ENT_NUM_FIGURES; i++) {
-        player->WalkToSlot(GetStandingX(i));
+        player->walk_to_slot(get_standing_x(i));
         player++;
     }
-    playerCount = gSessionPlayerCount;
-    previousCount = mPlayerCount;
-    if (previousCount > playerCount)
-        Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
-    else if (previousCount < playerCount)
-        Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_APPENDED);
-    mPlayerCount = playerCount;
+    player_count = g_session_player_count;
+    previous_count = m_player_count;
+    if (previous_count > player_count)
+        sound_play_bank2_2_d(NCS_SE_BTL_ENTRY_REMOVED);
+    else if (previous_count < player_count)
+        sound_play_bank2_2_d(NCS_SE_BTL_ENTRY_APPENDED);
+    m_player_count = player_count;
 }
 
-void dEntObj_c::SetMarkerPosition(int playerNo) {
-    UnknownVsPlayer *player = mPlayers + playerNo;
-    Vector3 *position = &player->mPosition;
-    Vector3 markerPosition, renderPosition;
+void dEntObj_c::set_marker_position(int playerNo) {
+    UnknownVsPlayer *player = m_players + playerNo;
+    Vector3 *position = &player->m_position;
+    Vector3 marker_position, render_position;
 
-    markerPosition.x = position->x;
-    markerPosition.y = position->y;
-    markerPosition.z = position->z;
-    markerPosition.y += FX32_CONST(50);
-    Vec3_Asr(&renderPosition, &markerPosition, ENT_MARKER_SCALE_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, renderPosition.x, renderPosition.y, renderPosition.z);
-    mAnmModel.mat4x3 = gScratchMtx;
+    marker_position.x = position->x;
+    marker_position.y = position->y;
+    marker_position.z = position->z;
+    marker_position.y += FX32_CONST(50);
+    vec3_asr(&render_position, &marker_position, ENT_MARKER_SCALE_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, render_position.x, render_position.y, render_position.z);
+    m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-int dEntObj_c::GetExitX(int playerNo) {
-    unsigned int count = gSessionPlayerCount;
+int dEntObj_c::get_exit_x(int playerNo) {
+    unsigned int count = g_session_player_count;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = (unsigned char)gSessionSlotRank[playerNo];
+        playerNo = (unsigned char)g_session_slot_rank[playerNo];
         if (playerNo < 0)
             playerNo = ENT_UNRANKED_COLUMN;
     }
-    const int *exitRow = sVsPlayerExitX + row * ENT_NUM_FIGURES;
+    const int *exitRow = s_vs_player_exit_x + row * ENT_NUM_FIGURES;
     return exitRow[playerNo];
 }
 
-int dEntObj_c::GetStandingX(int playerNo) {
-    u32 count = gSessionPlayerCount;
+int dEntObj_c::get_standing_x(int playerNo) {
+    u32 count = g_session_player_count;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = gSessionSlotRank[playerNo];
+        playerNo = g_session_slot_rank[playerNo];
         if (playerNo < 0)
             playerNo = ENT_UNRANKED_COLUMN;
     }
-    return sVsPlayerStandingX[row][playerNo];
+    return s_vs_player_standing_x[row][playerNo];
 }
 
-void dEntObj_c::SetCamera() {
+void dEntObj_c::set_camera() {
     Matrix4x3 view;
     G3i_PerspectiveW_(FX_SinCosTable_[ENT_FOV_IDX * 2], FX_SinCosTable_[ENT_FOV_IDX * 2 + 1], FX32_CONST(4.0 / 3.0), FX32_ONE, FX32_CONST(5000), FX32_ONE, true,
                       0);
-    G3i_LookAt_(&mCamPos, &sEntObjCameraUp, &mCamTarget, true, &view);
-    CopyToViewMat(&view);
-    gClipper.SetProjection(FX32_CONST(4.0 / 3.0), DEG(23), FX32_ONE, FX32_CONST(5000));
+    G3i_LookAt_(&m_cam_pos, &s_ent_obj_camera_up, &m_cam_target, true, &view);
+    copy_to_view_mat(&view);
+    g_clipper.set_projection(FX32_CONST(4.0 / 3.0), DEG(23), FX32_ONE, FX32_CONST(5000));
 }
 
-int dEntObj_c::CleanupResources() {
-    CleanCommonModelDataArr();
-    sEntObjYoshiModel.Release();
-    sEntObjYoshiHeadModel.Release();
-    sEntObjYHeadEatAnim.Release();
+int dEntObj_c::cleanup_resources() {
+    clean_common_model_data_arr();
+    s_ent_obj_yoshi_model.Release();
+    s_ent_obj_yoshi_head_model.Release();
+    s_ent_obj_y_head_eat_anim.Release();
     if (param1 != ENT_OBJ_RESULTS) {
-        sEntObjYVsWait1PAnim.Release();
-        sEntObjYVsWait2PAnim.Release();
-        sEntObjYVsWait3PAnim.Release();
-        sEntObjYVsWait4PAnim.Release();
-        sEntObjYVsHandUpAnim.Release();
-        sEntObjYVsHandupWaitAnim.Release();
-        sEntObjYWaitAnim.Release();
-        sEntObjYWalkAnim.Release();
-        sEntObjYRunAnim.Release();
-        sEntObjJumpAnim.Release();
+        s_ent_obj_y_vs_wait1_p_anim.Release();
+        s_ent_obj_y_vs_wait2_p_anim.Release();
+        s_ent_obj_y_vs_wait3_p_anim.Release();
+        s_ent_obj_y_vs_wait4_p_anim.Release();
+        s_ent_obj_y_vs_hand_up_anim.Release();
+        s_ent_obj_y_vs_handup_wait_anim.Release();
+        s_ent_obj_y_wait_anim.Release();
+        s_ent_obj_y_walk_anim.Release();
+        s_ent_obj_y_run_anim.Release();
+        s_ent_obj_jump_anim.Release();
     } else {
-        sEntObjYVsWinWaitAnim.Release();
-        sEntObjYVsLoseAAnim.Release();
-        sEntObjYVsLoseBAnim.Release();
-        sEntObjYVsLoseCAnim.Release();
-        sEntObjYTxSleepWaitTexSeq.Release();
+        s_ent_obj_y_vs_win_wait_anim.Release();
+        s_ent_obj_y_vs_lose_a_anim.Release();
+        s_ent_obj_y_vs_lose_b_anim.Release();
+        s_ent_obj_y_vs_lose_c_anim.Release();
+        s_ent_obj_y_tx_sleep_wait_tex_seq.Release();
     }
-    sEntObjYTxWaitTexSeq.Release();
-    sE3StartMapR00Model.Release();
+    s_ent_obj_y_tx_wait_tex_seq.Release();
+    s_e3_start_map_r00_model.Release();
     if (param1 != ENT_OBJ_RESULTS) {
-        sArrowModel.Release();
-        sArrowAnim.Release();
+        s_arrow_model.Release();
+        s_arrow_anim.Release();
     }
-    mMesh.Destroy();
+    m_mesh.destroy();
     return 1;
 }
 
 int dEntObj_c::Render() {
-    mModel.Render(0);
-    dExtShadowModel_c::RenderAll();
-    mParticle.Update();
+    m_model.Render(0);
+    dExtShadowModel_c::render_all();
+    m_particle.Update();
     int i = 0;
-    UnknownVsPlayer *player = mPlayers;
+    UnknownVsPlayer *player = m_players;
     do {
         player->Render();
         i++;
         player++;
     } while (i < ENT_NUM_FIGURES);
-    if (mAnimActive) {
-        mAnmModel.Render(0);
+    if (m_anim_active) {
+        m_anm_model.Render(0);
     }
-    mMesh.Render();
-    Particle::RenderAll();
+    m_mesh.Render();
+    Particle::render_all();
     return 1;
 }
 
 int dEntObj_c::Behavior() {
-    if (mSuspended == 0) {
+    if (m_suspended == 0) {
         int i;
         UnknownVsPlayer *player;
-        int allAtExit;
-        player = mPlayers;
-        allAtExit = 1;
+        int all_at_exit;
+        player = m_players;
+        all_at_exit = 1;
         for (i = 0; i < ENT_NUM_FIGURES; player++, i++) {
             player->Behavior();
-            if (mPlayers[i].mFellOffThisFrame) {
-                Vector3 *playerPosition = &player->mPosition;
+            if (m_players[i].m_fell_off_this_frame) {
+                Vector3 *player_position = &player->m_position;
                 Vector3 position;
-                position.x = playerPosition->x;
-                position.y = playerPosition->y;
-                position.z = playerPosition->z;
-                mMesh.TouchAt(&position);
+                position.x = player_position->x;
+                position.y = player_position->y;
+                position.z = player_position->z;
+                m_mesh.touch_at(&position);
             }
-            if (gSessionSlotPresent[i]) {
-                if (player->IsAtExit() == 0)
-                    allAtExit = 0;
+            if (g_session_slot_present[i]) {
+                if (player->is_at_exit() == 0)
+                    all_at_exit = 0;
             }
         }
 
-        if (mState == STATE_WAIT_FOR_EXIT && allAtExit != 0) {
+        if (m_state == STATE_WAIT_FOR_EXIT && all_at_exit != 0) {
             for (int j = 0; j < ENT_NUM_FIGURES; j++) {
-                if (gSessionSlotPresent[j])
-                    mPlayers[j].StartRunOffStage();
+                if (g_session_slot_present[j])
+                    m_players[j].start_run_off_stage();
             }
-            mState = STATE_RUN_OFF_STAGE;
+            m_state = STATE_RUN_OFF_STAGE;
         }
-        if (mState != STATE_IDLE) {
-            if (mPlayers[mFocusedPlayer].UpdateCamera(&mCamTarget, &mCamPos) != 0)
-                SetCamera();
+        if (m_state != STATE_IDLE) {
+            if (m_players[m_focused_player].update_camera(&m_cam_target, &m_cam_pos) != 0)
+                set_camera();
         }
-        if (mAnimActive) {
-            int localPlayer = GetLocalPlayerId();
-            SetMarkerPosition(localPlayer);
-            mAnmModel.Advance();
+        if (m_anim_active) {
+            int local_player = get_local_player_id();
+            set_marker_position(local_player);
+            m_anm_model.Advance();
         }
-        mMesh.Behavior();
+        m_mesh.Behavior();
     }
     return 1;
 }
 
-int dEntObj_c::InitResources() {
+int dEntObj_c::init_resources() {
     int i;
     int kind;
     UnknownVsPlayer *player;
 
-    InitialiseVramGlobals();
-    dExtSimpleModel_c::LoadFile(sE3StartMapR00Model);
+    initialise_vram_globals();
+    dExtSimpleModel_c::load_file(s_e3_start_map_r00_model);
     if (param1 != ENT_OBJ_RESULTS) {
-        dExtSimpleModel_c::LoadFile(sArrowModel);
-        dExtFrameCtrl_c::LoadFile(sArrowAnim);
+        dExtSimpleModel_c::load_file(s_arrow_model);
+        dExtFrameCtrl_c::load_file(s_arrow_anim);
     }
-    dExtSimpleModel_c::LoadFile(sEntObjYoshiModel);
-    dExtSimpleModel_c::LoadFile(sEntObjYoshiHeadModel);
-    dExtFrameCtrl_c::LoadFile(sEntObjYHeadEatAnim);
+    dExtSimpleModel_c::load_file(s_ent_obj_yoshi_model);
+    dExtSimpleModel_c::load_file(s_ent_obj_yoshi_head_model);
+    dExtFrameCtrl_c::load_file(s_ent_obj_y_head_eat_anim);
 
     if (param1 != ENT_OBJ_RESULTS) {
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait1PAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait2PAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait3PAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait4PAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsHandUpAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsHandupWaitAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYWaitAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYWalkAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYRunAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjJumpAnim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait1_p_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait2_p_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait3_p_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait4_p_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_hand_up_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_handup_wait_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_wait_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_walk_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_run_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_jump_anim);
     } else {
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsWinWaitAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsLoseAAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsLoseBAnim);
-        dExtFrameCtrl_c::LoadFile(sEntObjYVsLoseCAnim);
-        dExtAnmTexPat_c::LoadFile(sEntObjYTxSleepWaitTexSeq);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_win_wait_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_lose_a_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_lose_b_anim);
+        dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_lose_c_anim);
+        dExtAnmTexPat_c::load_file(s_ent_obj_y_tx_sleep_wait_tex_seq);
     }
 
-    dExtAnmTexPat_c::LoadFile(sEntObjYTxWaitTexSeq);
+    dExtAnmTexPat_c::load_file(s_ent_obj_y_tx_wait_tex_seq);
 
     G3X_SetFog(false, 0, ENT_FOG_SHIFT, FX32_ONE);
-    dExtShadowModel_c::CleanAll();
+    dExtShadowModel_c::clean_all();
 
-    mModel.SetFile((BMD_File *)sE3StartMapR00Model.filePtr, 1, -1);
+    m_model.set_file((BMDFile *)s_e3_start_map_r00_model.file_ptr, 1, -1);
 
-    MTX_Scale43_Veneer(&gScratchMtx, FX32_CONST(125.0), FX32_CONST(125.0), FX32_CONST(125.0));
+    MTX_Scale43_Veneer(&g_scratch_mtx, FX32_CONST(125.0), FX32_CONST(125.0), FX32_CONST(125.0));
 
-    mModel.mat4x3 = gScratchMtx;
+    m_model.mat4x3 = g_scratch_mtx;
 
     if (param1 != ENT_OBJ_RESULTS) {
-        mAnmModel.SetFile((BMD_File *)sArrowModel.filePtr, 1, -1);
-        mAnmModel.SetAnim((BCA_File *)sArrowAnim.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_file((BMDFile *)s_arrow_model.file_ptr, 1, -1);
+        m_anm_model.set_anim((BCAFile *)s_arrow_anim.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
 
-    mMesh.Init(&sEntryMeshPos, 0);
-    mParticle.Initialise();
+    m_mesh.Init(&s_entry_mesh_pos, 0);
+    m_particle.initialise();
 
-    player = mPlayers;
+    player = m_players;
     i = 0;
     do {
         kind = param1;
-        int slotX = GetStandingX(i);
-        if (!player->Init(kind, i, slotX))
+        int slot_x = get_standing_x(i);
+        if (!player->Init(kind, i, slot_x))
             return 0;
         i++;
         player++;
     } while (i < ENT_NUM_FIGURES);
 
-    sPosePattern = -1;
-    mAnimActive = 0;
+    s_pose_pattern = -1;
+    m_anim_active = 0;
 
     if (param1 == ENT_OBJ_COURSE_SELECT) {
-        int localPlayer = GetLocalPlayerId();
-        PlaySelectAnimWhenIdle(localPlayer);
+        int local_player = get_local_player_id();
+        play_select_anim_when_idle(local_player);
     }
 
-    mCamTarget.x = 0;
-    mCamPos.x = mCamTarget.x;
-    mCamTarget.y = FX32_CONST(20);
-    mCamPos.y = mCamTarget.y;
-    mCamPos.z = FX32_CONST(80);
-    mCamTarget.z = -FX32_CONST(8);
+    m_cam_target.x = 0;
+    m_cam_pos.x = m_cam_target.x;
+    m_cam_target.y = FX32_CONST(20);
+    m_cam_pos.y = m_cam_target.y;
+    m_cam_pos.z = FX32_CONST(80);
+    m_cam_target.z = -FX32_CONST(8);
 
-    SetCamera();
+    set_camera();
 
-    mSuspended = 0;
-    mState = STATE_IDLE;
-    mFocusedPlayer = 0;
-    mPlayerCount = gSessionPlayerCount;
-    if (mPlayerCount < 1)
-        mPlayerCount = 1;
+    m_suspended = 0;
+    m_state = STATE_IDLE;
+    m_focused_player = 0;
+    m_player_count = g_session_player_count;
+    if (m_player_count < 1)
+        m_player_count = 1;
 
     return 1;
 }
 
-dEntObj_c *dEntObj_c_classInit(void) {
+dEntObj_c *d_ent_obj_c_class_init(void) {
     return new dEntObj_c;
 }
 
 UnknownVsPlayer::UnknownVsPlayer() {}
 
-ModelFile sE3StartMapR00Model(FILE_E3_START_MAP_R00_BMD);
-ModelFile sArrowModel(FILE_ARROW_BMD);
-AnimFile sArrowAnim(FILE_ARROW_BCA);
-ModelFile sEntObjYoshiModel(FILE_YOSHI_MODEL_BMD);
-ModelFile sEntObjYoshiHeadModel(FILE_YOSHI_HEAD_BMD);
-AnimFile sEntObjYHeadEatAnim(FILE_Y_HEAD_EAT_BCA);
-AnimFile sEntObjYVsWait1PAnim(FILE_Y_VS_WAIT_1P_BCA);
-AnimFile sEntObjYVsWait2PAnim(FILE_Y_VS_WAIT_2P_BCA);
-AnimFile sEntObjYVsWait3PAnim(FILE_Y_VS_WAIT_3P_BCA);
-AnimFile sEntObjYVsWait4PAnim(FILE_Y_VS_WAIT_4P_BCA);
-AnimFile sEntObjYVsHandUpAnim(FILE_Y_VS_HAND_UP_BCA);
-AnimFile sEntObjYVsHandupWaitAnim(FILE_Y_VS_HANDUP_WAIT_BCA);
-AnimFile sEntObjYVsWinWaitAnim(FILE_Y_VS_WIN_WAIT_BCA);
-AnimFile sEntObjYVsLoseAAnim(FILE_Y_VS_LOSE_A_BCA);
-AnimFile sEntObjYVsLoseBAnim(FILE_Y_VS_LOSE_B_BCA);
-AnimFile sEntObjYVsLoseCAnim(FILE_Y_VS_LOSE_C_BCA);
-AnimFile sEntObjYWaitAnim(FILE_Y_WAIT_BCA);
-AnimFile sEntObjYWalkAnim(FILE_Y_WALK_BCA);
-AnimFile sEntObjYRunAnim(FILE_Y_RUN_BCA);
-AnimFile sEntObjJumpAnim(FILE_JUMP_BCA);
-TexSeqFile sEntObjYTxWaitTexSeq(FILE_Y_TX_WAIT_BTP);
-TexSeqFile sEntObjYTxSleepWaitTexSeq(FILE_Y_TX_SLEEP_WAIT_BTP);
+ModelFile s_e3_start_map_r00_model(FILE_E3_START_MAP_R00_BMD);
+ModelFile s_arrow_model(FILE_ARROW_BMD);
+AnimFile s_arrow_anim(FILE_ARROW_BCA);
+ModelFile s_ent_obj_yoshi_model(FILE_YOSHI_MODEL_BMD);
+ModelFile s_ent_obj_yoshi_head_model(FILE_YOSHI_HEAD_BMD);
+AnimFile s_ent_obj_y_head_eat_anim(FILE_Y_HEAD_EAT_BCA);
+AnimFile s_ent_obj_y_vs_wait1_p_anim(FILE_Y_VS_WAIT_1P_BCA);
+AnimFile s_ent_obj_y_vs_wait2_p_anim(FILE_Y_VS_WAIT_2P_BCA);
+AnimFile s_ent_obj_y_vs_wait3_p_anim(FILE_Y_VS_WAIT_3P_BCA);
+AnimFile s_ent_obj_y_vs_wait4_p_anim(FILE_Y_VS_WAIT_4P_BCA);
+AnimFile s_ent_obj_y_vs_hand_up_anim(FILE_Y_VS_HAND_UP_BCA);
+AnimFile s_ent_obj_y_vs_handup_wait_anim(FILE_Y_VS_HANDUP_WAIT_BCA);
+AnimFile s_ent_obj_y_vs_win_wait_anim(FILE_Y_VS_WIN_WAIT_BCA);
+AnimFile s_ent_obj_y_vs_lose_a_anim(FILE_Y_VS_LOSE_A_BCA);
+AnimFile s_ent_obj_y_vs_lose_b_anim(FILE_Y_VS_LOSE_B_BCA);
+AnimFile s_ent_obj_y_vs_lose_c_anim(FILE_Y_VS_LOSE_C_BCA);
+AnimFile s_ent_obj_y_wait_anim(FILE_Y_WAIT_BCA);
+AnimFile s_ent_obj_y_walk_anim(FILE_Y_WALK_BCA);
+AnimFile s_ent_obj_y_run_anim(FILE_Y_RUN_BCA);
+AnimFile s_ent_obj_jump_anim(FILE_JUMP_BCA);
+TexSeqFile s_ent_obj_y_tx_wait_tex_seq(FILE_Y_TX_WAIT_BTP);
+TexSeqFile s_ent_obj_y_tx_sleep_wait_tex_seq(FILE_Y_TX_SLEEP_WAIT_BTP);
 
-extern "C" BaseSpawnInfo<dEntObj_c> g_profile_ENTRY_OBJECT = {
-    dEntObj_c_classInit,
+extern "C" BaseSpawnInfo<dEntObj_c> g_profile_entry_object = {
+    d_ent_obj_c_class_init,
     0x015a,
     0x015a,
 };
 
-extern "C" UnknownVsPlayerStateRow sVsPlayerMoveStates[10] = {
-    {&UnknownVsPlayer::MoveNone},
-    {&UnknownVsPlayer::MoveToSlot},
-    {&UnknownVsPlayer::MoveWaitForExit},
-    {&UnknownVsPlayer::MoveTurnToExit},
-    {&UnknownVsPlayer::MoveNone},
-    {&UnknownVsPlayer::MoveRunOffStage},
-    {&UnknownVsPlayer::MoveNone},
-    {&UnknownVsPlayer::MoveChoosePose},
-    {&UnknownVsPlayer::MoveWaitForPoseSound},
-    {&UnknownVsPlayer::MovePoseParticles},
+extern "C" UnknownVsPlayerStateRow s_vs_player_move_states[10] = {
+    {&UnknownVsPlayer::move_none},
+    {&UnknownVsPlayer::move_to_slot},
+    {&UnknownVsPlayer::move_wait_for_exit},
+    {&UnknownVsPlayer::move_turn_to_exit},
+    {&UnknownVsPlayer::move_none},
+    {&UnknownVsPlayer::move_run_off_stage},
+    {&UnknownVsPlayer::move_none},
+    {&UnknownVsPlayer::move_choose_pose},
+    {&UnknownVsPlayer::move_wait_for_pose_sound},
+    {&UnknownVsPlayer::move_pose_particles},
 };
-extern "C" UnknownVsPlayerStateRow sVsPlayerAnimStates[6] = {
-    {&UnknownVsPlayer::AnimNone},        {&UnknownVsPlayer::AnimWalkSounds},
-    {&UnknownVsPlayer::AnimWaitForNext}, {&UnknownVsPlayer::AnimWaitForIdle},
-    {&UnknownVsPlayer::AnimSlowGait},    {&UnknownVsPlayer::AnimFastGait},
+extern "C" UnknownVsPlayerStateRow s_vs_player_anim_states[6] = {
+    {&UnknownVsPlayer::anim_none},        {&UnknownVsPlayer::anim_walk_sounds},
+    {&UnknownVsPlayer::anim_wait_for_next}, {&UnknownVsPlayer::anim_wait_for_idle},
+    {&UnknownVsPlayer::anim_slow_gait},    {&UnknownVsPlayer::anim_fast_gait},
 };
 
-const unsigned char sPosePatterns[8] = {70, 137, 18, 152, 33, 100, 0, 0};
-short sTurnRateByPlayer[4] = {0x1000, 0x0c00, 0x0a00, 0x0e00};
-EntAnimSlot *sWaitAnimsByPlayer[4] = {
-    (EntAnimSlot *)&sEntObjYVsWait1PAnim,
-    (EntAnimSlot *)&sEntObjYVsWait2PAnim,
-    (EntAnimSlot *)&sEntObjYVsWait3PAnim,
-    (EntAnimSlot *)&sEntObjYVsWait4PAnim,
+const unsigned char s_pose_patterns[8] = {70, 137, 18, 152, 33, 100, 0, 0};
+short s_turn_rate_by_player[4] = {0x1000, 0x0c00, 0x0a00, 0x0e00};
+EntAnimSlot *s_wait_anims_by_player[4] = {
+    (EntAnimSlot *)&s_ent_obj_y_vs_wait1_p_anim,
+    (EntAnimSlot *)&s_ent_obj_y_vs_wait2_p_anim,
+    (EntAnimSlot *)&s_ent_obj_y_vs_wait3_p_anim,
+    (EntAnimSlot *)&s_ent_obj_y_vs_wait4_p_anim,
 };
-EntAnimSlot *sLosePoseAnims[4] = {
-    (EntAnimSlot *)&sEntObjYVsLoseAAnim,
-    (EntAnimSlot *)&sEntObjYVsLoseBAnim,
-    (EntAnimSlot *)&sEntObjYVsLoseCAnim,
+EntAnimSlot *s_lose_pose_anims[4] = {
+    (EntAnimSlot *)&s_ent_obj_y_vs_lose_a_anim,
+    (EntAnimSlot *)&s_ent_obj_y_vs_lose_b_anim,
+    (EntAnimSlot *)&s_ent_obj_y_vs_lose_c_anim,
     0,
 };
 
-int sPosePattern;
+int s_pose_pattern;

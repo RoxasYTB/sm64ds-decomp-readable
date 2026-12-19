@@ -10,31 +10,31 @@
 extern "C" {
 #endif
 
-extern short gCursorModeShadowOffsets[12];
-extern unsigned char gCursorModeShadowPolygonIds[8];
-extern unsigned char gCursorModeSizes[12];
-extern unsigned char gCursorModeTexCoords[12];
-extern unsigned char gCursorModeTextures[8];
-extern short gCursorModeShadowOffsetsY[];
-extern unsigned char gCursorModeSizesHeight[];
-extern unsigned char gCursorModeTexCoordsT[];
+extern short g_cursor_mode_shadow_offsets[12];
+extern unsigned char g_cursor_mode_shadow_polygon_ids[8];
+extern unsigned char g_cursor_mode_sizes[12];
+extern unsigned char g_cursor_mode_tex_coords[12];
+extern unsigned char g_cursor_mode_textures[8];
+extern short g_cursor_mode_shadow_offsets_y[];
+extern unsigned char g_cursor_mode_sizes_height[];
+extern unsigned char g_cursor_mode_tex_coords_t[];
 
-Ov007MenuState *Cursor_GetState(void);
+Ov007MenuState *cursor_get_state(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-int Cursor_NextState(void);
-void Cursor_Create(void);
-void Cursor_Destroy(void);
-void Cursor_Draw(void);
-void Cursor_GetModeOffset(int mode, s16 *dx, s16 *dy);
-void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx);
-void Cursor_TouchItem(TPData *sample);
-void Cursor_Update(TPData *sample);
-void Cursor_UpdateMode(void);
-void Cursor_UpdateParked(void);
-void Cursor_UpdateState(void);
+int cursor_next_state(void);
+void cursor_create(void);
+void cursor_destroy(void);
+void cursor_draw(void);
+void cursor_get_mode_offset(int mode, s16 *dx, s16 *dy);
+void cursor_set_sprite_mode(Ov007Sprite *sprite, int idx);
+void cursor_touch_item(TPData *sample);
+void cursor_update(TPData *sample);
+void cursor_update_mode(void);
+void cursor_update_parked(void);
+void cursor_update_state(void);
 
 #endif

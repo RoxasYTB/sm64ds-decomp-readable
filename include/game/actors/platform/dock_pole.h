@@ -11,27 +11,27 @@ struct daObjWlPolelift_c : dActor_c {
     dCcAcPos_c clsn;
     PathPtr path;
     s32  numNodes;
-    s32  curNodeIdx;
+    s32  cur_node_idx;
     u8   pad_174[0xc];
-    s32  moveSpeed;
-    u16 bounceTimer;
+    s32  move_speed;
+    u16 bounce_timer;
     u8   pad_186[0x2];
     dExtShadowModel_c shadow;
-    union Matrix4x3 dropShadowMtx;
-    s32  groundY;
+    union Matrix4x3 drop_shadow_mtx;
+    s32  ground_y;
 
     virtual ~daObjWlPolelift_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateShadow();
-    void UpdateModelTransform();
+    void update_shadow();
+    void update_model_transform();
 };
 
-typedef char daObjWlPolelift_c_size_must_be_0x1e4[
+typedef char DaObjWlPoleliftCSizeMustBe0x1e4[
     sizeof(daObjWlPolelift_c) == 0x1e4 ? 1 : -1];
 
 #endif

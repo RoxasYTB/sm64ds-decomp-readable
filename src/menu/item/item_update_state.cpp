@@ -7,25 +7,25 @@
 #define ITEM_SLIDE_FRAMES 15
 #define ITEM_FADE_FRAMES  20
 
-void Ov007Item::UpdateState() {
-    Ov007MenuState *menuState = state;
+void Ov007Item::update_state() {
+    Ov007MenuState *menu_state = state;
     int current;
     int ticks;
     int st;
     int flag;
 
-    current = menuState->currentState;
-    if ((current == ITEM_SHOWN && menuState->requestedState == ITEM_SLIDE_IN) || (current == ITEM_HIDDEN && menuState->requestedState == ITEM_SLIDE_OUT)) {
-        menuState->requestedState = -1;
-    } else if (current == ITEM_HIDDEN && menuState->requestedState == ITEM_SLIDE_OUT_AND_BACK) {
-        menuState->requestedState = ITEM_SLIDE_IN;
+    current = menu_state->current_state;
+    if ((current == ITEM_SHOWN && menu_state->requested_state == ITEM_SLIDE_IN) || (current == ITEM_HIDDEN && menu_state->requested_state == ITEM_SLIDE_OUT)) {
+        menu_state->requested_state = -1;
+    } else if (current == ITEM_HIDDEN && menu_state->requested_state == ITEM_SLIDE_OUT_AND_BACK) {
+        menu_state->requested_state = ITEM_SLIDE_IN;
     }
 
-    MenuState_Update(menuState);
-    ticks = menuState->stateTicks;
-    st = menuState->currentState;
+    menu_state_update(menu_state);
+    ticks = menu_state->state_ticks;
+    st = menu_state->current_state;
     if (ticks == 0)
-        wiggleTimer = 0;
+        wiggle_timer = 0;
 
     switch (st) {
     case 0:
@@ -35,9 +35,9 @@ void Ov007Item::UpdateState() {
     case 1:
         if (ticks == 0) {
             fade = FX32_CONST(1.0);
-            slideOut = 0;
+            slide_out = 0;
             visible = 0;
-            ResetPosition();
+            reset_position();
         }
         break;
     case ITEM_PRESSED:
@@ -48,20 +48,20 @@ void Ov007Item::UpdateState() {
         flag = st == ITEM_SLIDE_IN;
         if (ticks == 0)
             visible = 1;
-        slideOut = GetStateProgress(flag, 0, ITEM_SLIDE_FRAMES);
+        slide_out = get_state_progress(flag, 0, ITEM_SLIDE_FRAMES);
         {
-            int t = slideOut;
-            SetSlidePosition((int)(((long long)t * t) >> 12));
+            int t = slide_out;
+            set_slide_position((int)(((long long)t * t) >> 12));
         }
-        if (flag && slideOut == 0) {
-            state->requestedState = 0;
+        if (flag && slide_out == 0) {
+            state->requested_state = 0;
             break;
         }
-        if (!flag && slideOut == FX32_CONST(1.0)) {
+        if (!flag && slide_out == FX32_CONST(1.0)) {
             if (st == ITEM_SLIDE_OUT_AND_BACK)
-                state->requestedState = ITEM_SLIDE_IN;
+                state->requested_state = ITEM_SLIDE_IN;
             else
-                state->requestedState = 1;
+                state->requested_state = 1;
         }
         break;
     case ITEM_FADE_IN:
@@ -70,15 +70,15 @@ void Ov007Item::UpdateState() {
         if (ticks == 0)
             visible = 1;
         if (fade == 0)
-            wiggleTimer = 0;
+            wiggle_timer = 0;
         if ((flag && fade == FX32_CONST(1.0)) || (!flag && fade == 0)) {
-            state->requestedState = 0;
+            state->requested_state = 0;
             break;
         }
-        fade = GetStateProgress(flag == 0, 0, ITEM_FADE_FRAMES);
+        fade = get_state_progress(flag == 0, 0, ITEM_FADE_FRAMES);
         break;
     }
 
-    if (wiggleTimer > 0)
-        wiggleTimer -= 1;
+    if (wiggle_timer > 0)
+        wiggle_timer -= 1;
 }

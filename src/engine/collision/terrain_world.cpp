@@ -7,18 +7,18 @@
 #include "game/game_decls.h"
 
 extern "C" {
-u8 gDefaultClps[0x68];
+u8 g_default_clps[0x68];
 }
-extern int SurfaceInfo_TestFlag0x20(int *clpsWords);
+extern int surface_info_test_flag0_x20(int *clps_words);
 
-void dBgW_Kc::SetDepthDirMinDot(fx32 value) {
-    depthDirMinDot = value;
+void dBgW_Kc::set_depth_dir_min_dot(fx32 value) {
+    depth_dir_min_dot = value;
 }
 
-void dBgW_Kc::SetEdgeToleranceShift(int value) {
+void dBgW_Kc::set_edge_tolerance_shift(int value) {
     if (value < 0)
         value = 0;
-    edgeToleranceShift = value;
+    edge_tolerance_shift = value;
 }
 
 dBgW::dBgW() {
@@ -29,218 +29,218 @@ dBgW::~dBgW() {}
 
 void dBgW::Reset() {
     owner = 0;
-    ownerUniqueID = -1;
-    slotIdx = NUM_MESH_COLLIDERS;
-    beforeClsnCallback = 0;
-    stoodOnCallback = 0;
-    clipRadius = -FX32_ONE;
-    clipOffsetY = 0;
+    owner_unique_id = -1;
+    slot_idx = NUM_MESH_COLLIDERS;
+    before_clsn_callback = 0;
+    stood_on_callback = 0;
+    clip_radius = -FX32_ONE;
+    clip_offset_y = 0;
 }
 
-void dBgW::Virtual08() {}
+void dBgW::virtual08() {}
 
-void dBgW::SetActor(dActor_c *actor) {
+void dBgW::set_actor(dActor_c *actor) {
     if (actor == 0) {
         owner = 0;
-        ownerUniqueID = -1;
+        owner_unique_id = -1;
     } else {
         owner = actor;
-        ownerUniqueID = actor->uniqueID;
+        owner_unique_id = actor->unique_id;
     }
 }
 
-bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, const dBgCh &query,
-                                  bool checkType14) {
-    int *clpsWords = (int *)&surfaceProperties;
-    bool ruleApplies = false;
+bool dBgCh::should_pass_through_impl(void *unused, const CLPS &surface_properties, const dBgCh &query,
+                                  bool check_type14) {
+    int *clps_words = (int *)&surface_properties;
+    bool rule_applies = false;
 
-    if (SurfaceInfo_TestFlag0x20(clpsWords)) {
-        ruleApplies = true;
-        if (query.IsDetectingWater() == 0)
+    if (surface_info_test_flag0_x20(clps_words)) {
+        rule_applies = true;
+        if (query.is_detecting_water() == 0)
             return true;
     }
-    if (CLPS_IsToxic(clpsWords)) {
-        ruleApplies = true;
-        if (query.IsDetectingToxic() == 0)
+    if (clps_is_toxic(clps_words)) {
+        rule_applies = true;
+        if (query.is_detecting_toxic() == 0)
             return true;
     }
-    if (surfaceProperties.IsCameraPassThrough()) {
-        ruleApplies = true;
-        if (query.IsCameraMode() != 0)
+    if (surface_properties.is_camera_pass_through()) {
+        rule_applies = true;
+        if (query.is_camera_mode() != 0)
             return true;
     }
-    if (surfaceProperties.IsCameraOnly()) {
-        ruleApplies = true;
-        if (query.IsCameraMode() == 0)
+    if (surface_properties.is_camera_only()) {
+        rule_applies = true;
+        if (query.is_camera_mode() == 0)
             return true;
     }
-    if (surfaceProperties.GetSurfaceType() == SURFACE_TYPE_VANISH_WALL) {
-        ruleApplies = true;
-        if (query.IsIgnoringVanishSurfaces())
+    if (surface_properties.get_surface_type() == SURFACE_TYPE_VANISH_WALL) {
+        rule_applies = true;
+        if (query.is_ignoring_vanish_surfaces())
             return true;
     }
-    if (checkType14 && surfaceProperties.GetSurfaceType() == 0x14) {
-        ruleApplies = true;
-        if (query.IsIgnoringType14Walls())
+    if (check_type14 && surface_properties.get_surface_type() == 0x14) {
+        rule_applies = true;
+        if (query.is_ignoring_type14_walls())
             return true;
     }
-    if (!ruleApplies && query.IsDetectingOrdinary() == 0)
+    if (!rule_applies && query.is_detecting_ordinary() == 0)
         return true;
     return false;
 }
 
-int dBgW::DetectClsn(dBgCh_Gnd &ray) {
+int dBgW::detect_clsn(dBgCh_Gnd &ray) {
     return 0;
 }
 
-int dBgW::DetectClsn(dBgCh_Lin &ray) {
+int dBgW::detect_clsn(dBgCh_Lin &ray) {
     return 0;
 }
 
-int dBgW::DetectClsn(dBgCh_SphCrr &sphere) {
+int dBgW::detect_clsn(dBgCh_SphCrr &sphere) {
     return 0;
 }
 
-void dBgW::BeforeClsn(dBgPi &res, dActor_c *actor, Vector3 &pos, Vector3_16 *motionAng,
-                      Vector3_16 *ang) {
-    beforeClsnCallback(*this, actor, res, pos, motionAng, ang);
+void dBgW::before_clsn(dBgPi &res, dActor_c *actor, Vector3 &pos, Vector316 *motion_ang,
+                      Vector316 *ang) {
+    before_clsn_callback(*this, actor, res, pos, motion_ang, ang);
 }
 
-int dBgW::TransformPos(const Vector3 &pos, Vector3 &res) {
+int dBgW::transform_pos(const Vector3 &pos, Vector3 &res) {
     return 0;
 }
 
-s16 dBgW::GetAngularVelY() {
+s16 dBgW::get_angular_vel_y() {
     return 0;
 }
 
-void dBgW::GetVelocity(Vector3 &res) {
+void dBgW::get_velocity(Vector3 &res) {
     res.z = 0;
     res.y = res.z;
     res.x = res.y;
 }
 
-int dBgW::GetSlotIndex() const {
-    return slotIdx;
+int dBgW::get_slot_index() const {
+    return slot_idx;
 }
 
-void dBgW::SetSlotIndex(int slot) {
-    slotIdx = slot;
+void dBgW::set_slot_index(int slot) {
+    slot_idx = slot;
 }
 
-void dBgW::ClearSlotIndex() {
-    slotIdx = NUM_MESH_COLLIDERS;
+void dBgW::clear_slot_index() {
+    slot_idx = NUM_MESH_COLLIDERS;
 }
 
-int dBgW::IsEnabled() {
-    return slotIdx != NUM_MESH_COLLIDERS;
+int dBgW::is_enabled() {
+    return slot_idx != NUM_MESH_COLLIDERS;
 }
 
-void dBgW::SetBeforeClsnCallback(BeforeClsnCallback callback) {
-    beforeClsnCallback = callback;
+void dBgW::set_before_clsn_callback(BeforeClsnCallback callback) {
+    before_clsn_callback = callback;
 }
 
-BeforeClsnCallback dBgW::GetBeforeClsnCallback() const {
-    return beforeClsnCallback;
+BeforeClsnCallback dBgW::get_before_clsn_callback() const {
+    return before_clsn_callback;
 }
 
-void dBgW::SetStoodOnCallback(StoodOnCallback callback) {
-    stoodOnCallback = callback;
+void dBgW::set_stood_on_callback(StoodOnCallback callback) {
+    stood_on_callback = callback;
 }
 
-StoodOnCallback dBgW::GetStoodOnCallback() const {
-    return stoodOnCallback;
+StoodOnCallback dBgW::get_stood_on_callback() const {
+    return stood_on_callback;
 }
 
-dActor_c *dBgW::GetActor() const {
+dActor_c *dBgW::get_actor() const {
     return owner;
 }
 
-s32 dBgW::GetActorUniqueID() const {
-    return ownerUniqueID;
+s32 dBgW::get_actor_unique_id() const {
+    return owner_unique_id;
 }
 
-void dBgW::SetClipRadius(fx32 radius) {
-    clipRadius = radius;
+void dBgW::set_clip_radius(fx32 radius) {
+    clip_radius = radius;
 }
 
-fx32 dBgW::GetClipRadius() const {
-    return clipRadius;
+fx32 dBgW::get_clip_radius() const {
+    return clip_radius;
 }
 
-void dBgW::SetClipOffsetY(fx32 offsetY) {
-    clipOffsetY = offsetY;
+void dBgW::set_clip_offset_y(fx32 offset_y) {
+    clip_offset_y = offset_y;
 }
 
-fx32 dBgW::GetClipOffsetY() const {
-    return clipOffsetY;
+fx32 dBgW::get_clip_offset_y() const {
+    return clip_offset_y;
 }
 
-void dBgW::UpdatePosWithTransform(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Vector3 &pos,
-                                  Vector3_16 *motionAng, Vector3_16 *ang) {
-    Vector3 prevPos;
-    prevPos.x = pos.x;
-    prevPos.y = pos.y;
-    prevPos.z = pos.z;
-    if (!clsn.TransformPos(prevPos, pos))
+void dBgW::update_pos_with_transform(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
+                                  Vector316 *motion_ang, Vector316 *ang) {
+    Vector3 prev_pos;
+    prev_pos.x = pos.x;
+    prev_pos.y = pos.y;
+    prev_pos.z = pos.z;
+    if (!clsn.transform_pos(prev_pos, pos))
         return;
 }
 
-void dBgW::UpdateAngsWithAngularVelY(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Vector3 &pos,
-                                     Vector3_16 *motionAng, Vector3_16 *ang) {
-    int angularVelocityY = clsn.GetAngularVelY();
+void dBgW::update_angs_with_angular_vel_y(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
+                                     Vector316 *motion_ang, Vector316 *ang) {
+    int angular_velocity_y = clsn.get_angular_vel_y();
     if (ang)
-        ang->y += angularVelocityY;
-    if (motionAng)
-        motionAng->y += angularVelocityY;
+        ang->y += angular_velocity_y;
+    if (motion_ang)
+        motion_ang->y += angular_velocity_y;
 }
 
-void dBgW::UpdatePosAndAngs(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Vector3 &pos,
-                            Vector3_16 *motionAng, Vector3_16 *ang) {
-    UpdatePosWithTransform(clsn, clsnActor, res, pos, motionAng, ang);
-    UpdateAngsWithAngularVelY(clsn, clsnActor, res, pos, motionAng, ang);
+void dBgW::update_pos_and_angs(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
+                            Vector316 *motion_ang, Vector316 *ang) {
+    update_pos_with_transform(clsn, clsn_actor, res, pos, motion_ang, ang);
+    update_angs_with_angular_vel_y(clsn, clsn_actor, res, pos, motion_ang, ang);
 }
 
-void dBgW::UpdatePosWithVelocity(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Vector3 &pos,
-                                 Vector3_16 *motionAng, Vector3_16 *ang) {
+void dBgW::update_pos_with_velocity(dBgW &clsn, dActor_c *clsn_actor, dBgPi &res, Vector3 &pos,
+                                 Vector316 *motion_ang, Vector316 *ang) {
     Vector3 velocity;
-    clsn.GetVelocity(velocity);
+    clsn.get_velocity(velocity);
     pos.x += velocity.x;
     pos.y += velocity.y;
     pos.z += velocity.z;
 }
 
-void ClearActiveMeshColliders(void) {
+void clear_active_mesh_colliders(void) {
     int slot;
     for (slot = 0; slot < NUM_MESH_COLLIDERS; slot++)
-        gActiveMeshColliders[slot] = 0;
+        g_active_mesh_colliders[slot] = 0;
 }
 
-void dScStage_c::ResetMeshColliders() {
+void dScStage_c::reset_mesh_colliders() {
     int slot;
     for (slot = 0; slot < NUM_MESH_COLLIDERS; slot++)
-        gActiveMeshColliders[slot] = 0;
+        g_active_mesh_colliders[slot] = 0;
 }
 
-void StageRenderHookStub(void) {}
+void stage_render_hook_stub(void) {}
 
 int dBgW::Enable(dActor_c *actor) {
     for (s32 slot = 0; slot < NUM_MESH_COLLIDERS; slot++) {
-        if (gActiveMeshColliders[slot] == 0) {
-            SetActor(actor);
-            SetSlotIndex(slot);
-            gActiveMeshColliders[slot] = this;
+        if (g_active_mesh_colliders[slot] == 0) {
+            set_actor(actor);
+            set_slot_index(slot);
+            g_active_mesh_colliders[slot] = this;
             return 1;
         }
     }
     return 0;
 }
 
-int dBgW::Disable() {
-    int slot = GetSlotIndex();
+int dBgW::disable() {
+    int slot = get_slot_index();
     if (slot != NUM_MESH_COLLIDERS) {
-        ClearSlotIndex();
-        gActiveMeshColliders[slot] = 0;
+        clear_slot_index();
+        g_active_mesh_colliders[slot] = 0;
     }
     return 1;
 }

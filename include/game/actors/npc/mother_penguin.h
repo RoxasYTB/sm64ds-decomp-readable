@@ -16,51 +16,51 @@ struct daPgMthr_c : dActor_c {
         StateFunc update;
     };
 
-    dExtAnmModel_c mAnmModel;
-    dExtAnmTexPat_c mTextureSequence;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    Vector3 mHomePos;
+    dExtAnmModel_c m_anm_model;
+    dExtAnmTexPat_c m_texture_sequence;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    Vector3 m_home_pos;
 
-    State *mState;
+    State *m_state;
 
-    daPly_c *mPlayer;
-    dActor_c *mLastPlayer;
-    s32 mCurrentStateId;
-    s16 mLookAngX;
-    s16 mLookAngY;
+    daPly_c *m_player;
+    dActor_c *m_last_player;
+    s32 m_current_state_id;
+    s16 m_look_ang_x;
+    s16 m_look_ang_y;
     s16 mMessageId;
-    u8 mGaveStar;
-    u8 mHoldingBaby;
-    u8 mTalkStep;
-    u8 mTalkTimer;
+    u8 m_gave_star;
+    u8 m_holding_baby;
+    u8 m_talk_step;
+    u8 m_talk_timer;
     u8  pad_38a[2];
 
     virtual ~daPgMthr_c() {}
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    daPly_c *FindNewToucher();
-    void BeginTalk(daPly_c *who, dActor_c *held);
-    void TurnHeadToward(char *b);
-    void CheckFollow();
-    void UpdateFloorAndWalls(dBgCh_Actr *);
-    void UpdateModelAndShadow();
-    int StateFollowUpdate();
-    int StateFollowEnter();
-    int StateTalkUpdate();
-    int StateTalkEnter();
-    int StateStandUpdate();
-    int StateStandEnter();
-    void CallStateUpdate();
-    void CallStateEnter();
-    void ChangeState(int i);
+    daPly_c *find_new_toucher();
+    void begin_talk(daPly_c *who, dActor_c *held);
+    void turn_head_toward(char *b);
+    void check_follow();
+    void update_floor_and_walls(dBgCh_Actr *);
+    void update_model_and_shadow();
+    int state_follow_update();
+    int state_follow_enter();
+    int state_talk_update();
+    int state_talk_enter();
+    int state_stand_update();
+    int state_stand_enter();
+    void call_state_update();
+    void call_state_enter();
+    void change_state(int i);
 };
 
-typedef char MotherPenguin_size_must_be_0x38c[sizeof(daPgMthr_c) == 0x38c ? 1 : -1];
+typedef char MotherPenguinSizeMustBe0x38c[sizeof(daPgMthr_c) == 0x38c ? 1 : -1];
 
 #endif

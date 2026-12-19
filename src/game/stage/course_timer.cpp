@@ -3,43 +3,43 @@
 
 #pragma defer_codegen off
 
-extern "C" void RandomState_Seed(int *p, int v);
+extern "C" void random_state_seed(int *p, int v);
 #include "engine/math/course_random.h"
 
 inline LevelRng::LevelRng() {
-    RandomState_Seed(&value, 1);
+    random_state_seed(&value, 1);
 }
 
-LevelRng gMinigameRng;
-Timer gRaceTimer;
+LevelRng g_minigame_rng;
+Timer g_race_timer;
 
-s64 Timer::GetTime()
+s64 Timer::get_time()
 {
-    if (!mIsRunning)
-        return mTime;
-    return OS_GetTick() - mTime;
+    if (!m_is_running)
+        return m_time;
+    return OS_GetTick() - m_time;
 }
 
-void Timer::StopTimer()
+void Timer::stop_timer()
 {
-    if (!mIsRunning)
+    if (!m_is_running)
         return;
-    mIsRunning = 0;
-    mTime = OS_GetTick() - mTime;
+    m_is_running = 0;
+    m_time = OS_GetTick() - m_time;
 }
 
-void Timer::StartTimer()
+void Timer::start_timer()
 {
-    mIsRunning = 1;
-    mTime = OS_GetTick() - mTime;
+    m_is_running = 1;
+    m_time = OS_GetTick() - m_time;
 }
 
-void Timer::ResetTimer()
+void Timer::reset_timer()
 {
-    mIsRunning = 0;
-    mTime = 0;
+    m_is_running = 0;
+    m_time = 0;
 }
 
 Timer::Timer() {
-    ResetTimer();
+    reset_timer();
 }

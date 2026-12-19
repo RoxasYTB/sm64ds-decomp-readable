@@ -1,11 +1,11 @@
 #include "engine/watchdog/hang_detector.h"
 
 extern "C" {
-unsigned char gLinkStarted;
+unsigned char g_link_started;
 }
-extern unsigned char gLinkedPlayerCount;
+extern unsigned char g_linked_player_count;
 
-extern const u8 sLinkParentParam[584] = {
+extern const u8 s_link_parent_param[584] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x01, 0x00, 0x03, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0xc8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -45,17 +45,17 @@ extern const u8 sLinkParentParam[584] = {
     0x74, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-char sDownloadPlayTitle[36] = {
+char s_download_play_title[36] = {
     'S', 0, 'u', 0, 'p', 0, 'e', 0, 'r', 0, ' ', 0, 'M', 0, 'a', 0, 'r', 0,
     'i', 0, 'o', 0, ' ', 0, '6', 0, '4', 0, ' ', 0, 'D', 0, 'S', 0, 0,   0,
 };
-char sDownloadIconCharPath[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncg.bin";
-char sDownloadIconPalettePath[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncl.bin";
-extern const char sDownloadPlayTextIT[];
-extern const char sDownloadPlayTextES[];
-extern const char sDownloadPlayTextDE[];
-extern const char sDownloadPlayTextFR[];
-extern const char sDownloadPlayTextEN[];
+char s_download_icon_char_path[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncg.bin";
+char s_download_icon_palette_path[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncl.bin";
+extern const char s_download_play_text_it[];
+extern const char s_download_play_text_es[];
+extern const char s_download_play_text_de[];
+extern const char s_download_play_text_fr[];
+extern const char s_download_play_text_en[];
 
 typedef struct OwnerInfo {
     u32 head;
@@ -67,24 +67,24 @@ typedef struct OwnerInfo {
     u32 count;
 } OwnerInfo;
 
-extern const char sDownloadPlayRegistryES[28];
-extern const char sDownloadPlayRegistryEN[28];
-extern const char sDownloadPlayRegistryFR[28];
-extern const char sDownloadPlayRegistryDE[28];
+extern const char s_download_play_registry_es[28];
+extern const char s_download_play_registry_en[28];
+extern const char s_download_play_registry_fr[28];
+extern const char s_download_play_registry_de[28];
 
-extern const OwnerInfo sDownloadPlayRegistries[5] = {
-    {0, sDownloadPlayTitle, sDownloadPlayTextIT, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, sDownloadPlayTitle, sDownloadPlayTextES, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, sDownloadPlayTitle, sDownloadPlayTextEN, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, sDownloadPlayTitle, sDownloadPlayTextFR, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, sDownloadPlayTitle, sDownloadPlayTextDE, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
+extern const OwnerInfo s_download_play_registries[5] = {
+    {0, s_download_play_title, s_download_play_text_it, s_download_icon_char_path, s_download_icon_palette_path, 0x00800000, 4},
+    {0, s_download_play_title, s_download_play_text_es, s_download_icon_char_path, s_download_icon_palette_path, 0x00800000, 4},
+    {0, s_download_play_title, s_download_play_text_en, s_download_icon_char_path, s_download_icon_palette_path, 0x00800000, 4},
+    {0, s_download_play_title, s_download_play_text_fr, s_download_icon_char_path, s_download_icon_palette_path, 0x00800000, 4},
+    {0, s_download_play_title, s_download_play_text_de, s_download_icon_char_path, s_download_icon_palette_path, 0x00800000, 4},
 };
 extern "C" {
 extern void OS_GetOwnerInfo(unsigned char *dst);
 }
 
-extern "C" void Link_Init(void *a, const void *b);
-extern "C" int Link_GetPresentPlayerCount(void);
+extern "C" void link_init(void *a, const void *b);
+extern "C" int link_get_present_player_count(void);
 
 #define OWNER_INFO_SIZE    0x50
 #define OWNER_LANG_FRENCH  2
@@ -92,41 +92,41 @@ extern "C" int Link_GetPresentPlayerCount(void);
 #define OWNER_LANG_ITALIAN 4
 #define OWNER_LANG_SPANISH 5
 
-void StartLink(void)
+void start_link(void)
 {
     unsigned char buf[OWNER_INFO_SIZE];
     unsigned char saved;
-    if (gLinkStarted != 0) return;
-    saved = Watchdog_Suspend(&gWatchdog);
+    if (g_link_started != 0) return;
+    saved = watchdog_suspend(&g_watchdog);
     OS_GetOwnerInfo(buf);
     switch (buf[0]) {
     case OWNER_LANG_FRENCH:
-        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryFR);
+        link_init((void *)s_link_parent_param, s_download_play_registry_fr);
         break;
     case OWNER_LANG_GERMAN:
-        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryDE);
+        link_init((void *)s_link_parent_param, s_download_play_registry_de);
         break;
     case OWNER_LANG_ITALIAN:
-        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistries);
+        link_init((void *)s_link_parent_param, s_download_play_registries);
         break;
     case OWNER_LANG_SPANISH:
-        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryES);
+        link_init((void *)s_link_parent_param, s_download_play_registry_es);
         break;
     default:
-        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryEN);
+        link_init((void *)s_link_parent_param, s_download_play_registry_en);
         break;
     }
-    gLinkedPlayerCount = Link_GetPresentPlayerCount();
-    Watchdog_ResetBase(&gWatchdog);
-    Watchdog_SetSuspended(&gWatchdog, saved);
-    gLinkStarted = 1;
+    g_linked_player_count = link_get_present_player_count();
+    watchdog_reset_base(&g_watchdog);
+    watchdog_set_suspended(&g_watchdog, saved);
+    g_link_started = 1;
 }
 
-extern "C" void RandomState_Seed(int *p, int v);
+extern "C" void random_state_seed(int *p, int v);
 #include "engine/math/course_random.h"
 
 inline LevelRng::LevelRng() {
-    RandomState_Seed(&value, 1);
+    random_state_seed(&value, 1);
 }
 
-LevelRng gActorRng;
+LevelRng g_actor_rng;

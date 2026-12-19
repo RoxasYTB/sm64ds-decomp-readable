@@ -6,24 +6,24 @@
 #include "engine/collision/terrain_mesh_moving_scaled.h"
 
 struct daObjKm2_Nobiru_c : dActor_c {
-    u8 mGrowing;
-    u8 mPad0d5[0x3];
-    dExtSimpleModel_c mModel;
-    Matrix4x3 mColliderTransform;
-    dBgW_KcMbgSclY mCollider;
+    u8 m_growing;
+    u8 m_pad0_d5[0x3];
+    dExtSimpleModel_c m_model;
+    Matrix4x3 m_collider_transform;
+    dBgW_KcMbgSclY m_collider;
 
     virtual ~daObjKm2_Nobiru_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void UpdateColliderTransform();
-    void UpdateModelTransform();
+    void update_collider_transform();
+    void update_model_transform();
 };
 
-typedef char daObjKm2_Nobiru_c_size_must_be_0x328[sizeof(daObjKm2_Nobiru_c) == 0x328 ? 1 : -1];
+typedef char DaObjKm2NobiruCSizeMustBe0x328[sizeof(daObjKm2_Nobiru_c) == 0x328 ? 1 : -1];
 
 #endif

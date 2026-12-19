@@ -9,26 +9,26 @@ struct dActor_c;
 struct daPly_c;
 
 struct daObjPushblock_c : dBgActor_c {
-    dBgCh_Actr mWithMeshClsn;
-    Vector3 mHomePos;
-    s32 mGroundY;
-    u32 mSlideSound;
-    dActor_c *mLinkedActor;
+    dBgCh_Actr m_with_mesh_clsn;
+    Vector3 m_home_pos;
+    s32 m_ground_y;
+    u32 m_slide_sound;
+    dActor_c *m_linked_actor;
 
     virtual ~daObjPushblock_c() {}
 
-    int InitResources();
-    int CleanupResources();
+    int init_resources();
+    int cleanup_resources();
     int Behavior();
     int Render();
 
-    void OnPushed(dActor_c &other);
+    void on_pushed(dActor_c &other);
 
-    void OnHitByMegaChar(daPly_c &player);
+    void on_hit_by_mega_char(daPly_c &player);
 
-    void Kill();
+    void kill();
 };
 
-typedef char PushBlock_size_must_be_0x4f4[sizeof(daObjPushblock_c) == 0x4f4 ? 1 : -1];
+typedef char PushBlockSizeMustBe0x4f4[sizeof(daObjPushblock_c) == 0x4f4 ? 1 : -1];
 
 #endif

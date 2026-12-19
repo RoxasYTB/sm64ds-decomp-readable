@@ -4,7 +4,7 @@
 #include "menu/doodle/doodle.h"
 #include "menu/core/menu_screen_fade.h"
 
-void PickerExit_Enter(void) {
-    InputLock_Set(0);
-    RequestScreenFade(SCREEN_FADE_FROM_BLACK, SCREEN_FADE_MODEL, Menu_ReturnToTitle);
+void picker_exit_enter(void) {
+    input_lock_set(0);
+    request_screen_fade(SCREEN_FADE_FROM_BLACK, SCREEN_FADE_MODEL, menu_return_to_title);
 }

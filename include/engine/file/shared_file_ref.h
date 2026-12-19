@@ -7,24 +7,24 @@ struct dExtModel_c;
 
 struct SharedFilePtr {
     u16 fileID;
-    u8 numRefs;
-    void *filePtr;
+    u8 num_refs;
+    void *file_ptr;
 
     SharedFilePtr(unsigned int fileID);
     ~SharedFilePtr();
 
-    void ReallocateModelFile();
+    void reallocate_model_file();
     void Release();
-    void *LoadFile();
+    void *load_file();
 
     void *Load();
-    void InitHandle(unsigned int);
-    void FreeFile();
-    int SetModelFileOf(dExtModel_c *, int);
-    void *LoadBmdRebased();
+    void init_handle(unsigned int);
+    void free_file();
+    int set_model_file_of(dExtModel_c *, int);
+    void *load_bmd_rebased();
 };
 
-typedef char SharedFilePtr_size_must_be_0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -1];
+typedef char SharedFilePtrSizeMustBe0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -1];
 
 struct ClsnFile : SharedFilePtr {
     ClsnFile(unsigned int);
@@ -56,11 +56,11 @@ struct ModelFileB : ModelFile {
     ~ModelFileB();
 };
 
-typedef char ClsnFile_size_must_be_0x8[sizeof(ClsnFile) == 0x8 ? 1 : -1];
-typedef char ModelFile_size_must_be_0x8[sizeof(ModelFile) == 0x8 ? 1 : -1];
-typedef char ModelFileA_size_must_be_0x8[sizeof(ModelFileA) == 0x8 ? 1 : -1];
-typedef char AnimFile_size_must_be_0x8[sizeof(AnimFile) == 0x8 ? 1 : -1];
-typedef char TexSeqFile_size_must_be_0x8[sizeof(TexSeqFile) == 0x8 ? 1 : -1];
-typedef char ModelFileB_size_must_be_0x8[sizeof(ModelFileB) == 0x8 ? 1 : -1];
+typedef char ClsnFileSizeMustBe0x8[sizeof(ClsnFile) == 0x8 ? 1 : -1];
+typedef char ModelFileSizeMustBe0x8[sizeof(ModelFile) == 0x8 ? 1 : -1];
+typedef char ModelFileASizeMustBe0x8[sizeof(ModelFileA) == 0x8 ? 1 : -1];
+typedef char AnimFileSizeMustBe0x8[sizeof(AnimFile) == 0x8 ? 1 : -1];
+typedef char TexSeqFileSizeMustBe0x8[sizeof(TexSeqFile) == 0x8 ? 1 : -1];
+typedef char ModelFileBSizeMustBe0x8[sizeof(ModelFileB) == 0x8 ? 1 : -1];
 
 #endif

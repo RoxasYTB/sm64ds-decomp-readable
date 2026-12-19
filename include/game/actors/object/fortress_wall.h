@@ -8,27 +8,27 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjBk_Kabe_c : dBgActor_c {
-    u8 mVariant;
+    u8 m_variant;
 
     u8 mStarId;
     u8 pad_320[0x1];
 
-    u8 mBroken;
+    u8 m_broken;
 
-    u16 mBreakSoundState;
+    u16 m_break_sound_state;
 
     virtual ~daObjBk_Kabe_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnHitByCannonBlastedChar(dActor_c &other);
+    virtual void on_hit_by_cannon_blasted_char(dActor_c &other);
 
-    virtual void Kill();
+    virtual void kill();
 };
 
-typedef char daObjBk_Kabe_c_size_must_be_0x324[sizeof(daObjBk_Kabe_c) == 0x324 ? 1 : -1];
+typedef char DaObjBkKabeCSizeMustBe0x324[sizeof(daObjBk_Kabe_c) == 0x324 ? 1 : -1];
 
 #endif
 

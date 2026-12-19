@@ -9,25 +9,25 @@
 #include "game/actor/game_actor.h"
 
 struct daFRing_c : dActor_c {
-    dExtAnmModel_c mAnmModel1;
-    dExtAnmTexPat_c mTextureSequence1;
-    dExtAnmMaterial_c mMaterialChanger1;
-    dExtAnmTexSRT_c mTextureTransformer1;
-    dExtAnmModel_c mAnmModel2;
-    dExtAnmTexPat_c mTextureSequence2;
-    dExtAnmMaterial_c mMaterialChanger2;
-    dExtAnmTexSRT_c mTextureTransformer2;
+    dExtAnmModel_c m_anm_model1;
+    dExtAnmTexPat_c m_texture_sequence1;
+    dExtAnmMaterial_c m_material_changer1;
+    dExtAnmTexSRT_c m_texture_transformer1;
+    dExtAnmModel_c m_anm_model2;
+    dExtAnmTexPat_c m_texture_sequence2;
+    dExtAnmMaterial_c m_material_changer2;
+    dExtAnmTexSRT_c m_texture_transformer2;
     u16 mFrame;
     u8 pad_216[0x2];
 
     virtual ~daFRing_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 };
 
-typedef char daFRing_c_size_must_be_0x218[sizeof(daFRing_c) == 0x218 ? 1 : -1];
+typedef char DaFRingCSizeMustBe0x218[sizeof(daFRing_c) == 0x218 ? 1 : -1];
 
 #endif

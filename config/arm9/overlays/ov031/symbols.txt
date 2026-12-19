@@ -1,31 +1,31 @@
 _ZN18daObjHsBillboard_cD1Ev kind:function(arm,size=0x30) addr:0x021111a0
 _ZN18daObjHsBillboard_cD0Ev kind:function(arm,size=0x44) addr:0x021111d0
-_ZN18daObjHsBillboard_c20UpdateModelTransformEv kind:function(arm,size=0x40) addr:0x02111214
-_ZN18daObjHsBillboard_c16CleanupResourcesEv kind:function(arm,size=0x2c) addr:0x02111254
+_ZN18daObjHsBillboard_c22update_model_transformEv kind:function(arm,size=0x40) addr:0x02111214
+_ZN18daObjHsBillboard_c17cleanup_resourcesEv kind:function(arm,size=0x2c) addr:0x02111254
 _ZN18daObjHsBillboard_c6RenderEv kind:function(arm,size=0x28) addr:0x02111280
-_ZN18daObjHsBillboard_c13InitResourcesEv kind:function(arm,size=0x9c) addr:0x021112a8
-_Z38daObjHsBillboard_c_classInit_HS_B_STARv kind:function(arm,size=0x38) addr:0x02111344
-_Z38daObjHsBillboard_c_classInit_HS_Y_STARv kind:function(arm,size=0x38) addr:0x0211137c
-_Z36daObjHsBillboard_c_classInit_HS_STARv kind:function(arm,size=0x38) addr:0x021113b4
-_Z36daObjHsBillboard_c_classInit_HS_MOONv kind:function(arm,size=0x38) addr:0x021113ec
-sHsBillboardModelFiles kind:data(any) addr:0x02111424
+_ZN18daObjHsBillboard_c14init_resourcesEv kind:function(arm,size=0x9c) addr:0x021112a8
+_Z42da_obj_hs_billboard_c_class_init_hs_b_starv kind:function(arm,size=0x38) addr:0x02111344
+_Z42da_obj_hs_billboard_c_class_init_hs_y_starv kind:function(arm,size=0x38) addr:0x0211137c
+_Z40da_obj_hs_billboard_c_class_init_hs_starv kind:function(arm,size=0x38) addr:0x021113b4
+_Z40da_obj_hs_billboard_c_class_init_hs_moonv kind:function(arm,size=0x38) addr:0x021113ec
+s_hs_billboard_model_files kind:data(any) addr:0x02111424
 __sinit_slide_decoration.cpp kind:function(arm,size=0xb8) addr:0x02111434
 .p__sinit_slide_decoration.cpp kind:data(word) addr:0x021114ec
-sHighSliderMinimapTiles kind:data(any) addr:0x02111500
-sHighSliderStarCamera kind:data(any) addr:0x02111504
-sHighSliderArea0ObjTable kind:data(any) addr:0x02111508
-sHighSliderObjTable kind:data(any) addr:0x02111510
-sHighSliderFog kind:data(any) addr:0x02111518
-sHighSliderAreas kind:data(any) addr:0x02111520
-sHighSliderViews kind:data(any) addr:0x0211152c
-sHighSliderExits kind:data(any) addr:0x0211153c
-sHighSliderArea0ObjSubTables kind:data(any) addr:0x0211154c
-sHighSliderLevelInfo kind:data(any) addr:0x0211155c ambiguous
-sHighSliderObjSubTables kind:data(any) addr:0x02111578
-sHighSliderEntrances kind:data(any) addr:0x021115a8
-sHighSliderClps kind:data(any) addr:0x021115e8
-sHighSliderArea0Objects kind:data(any) addr:0x02111668
-sHighSliderArea0SimpleObjects kind:data(any) addr:0x02111758
+s_high_slider_minimap_tiles kind:data(any) addr:0x02111500
+s_high_slider_star_camera kind:data(any) addr:0x02111504
+s_high_slider_area0_obj_table kind:data(any) addr:0x02111508
+s_high_slider_obj_table kind:data(any) addr:0x02111510
+s_high_slider_fog kind:data(any) addr:0x02111518
+s_high_slider_areas kind:data(any) addr:0x02111520
+s_high_slider_views kind:data(any) addr:0x0211152c
+s_high_slider_exits kind:data(any) addr:0x0211153c
+s_high_slider_area0_obj_sub_tables kind:data(any) addr:0x0211154c
+s_high_slider_level_info kind:data(any) addr:0x0211155c ambiguous
+s_high_slider_obj_sub_tables kind:data(any) addr:0x02111578
+s_high_slider_entrances kind:data(any) addr:0x021115a8
+s_high_slider_clps kind:data(any) addr:0x021115e8
+s_high_slider_area0_objects kind:data(any) addr:0x02111668
+s_high_slider_area0_simple_objects kind:data(any) addr:0x02111758
 _ZTI18daObjHsBillboard_c kind:data(any) addr:0x021118e8
 _ZTS18daObjHsBillboard_c kind:data(any) addr:0x021118f4
 g_profile_HS_MOON kind:data(any) addr:0x0211190c ambiguous
@@ -35,10 +35,10 @@ g_profile_HS_Y_STAR kind:data(any) addr:0x02111944 ambiguous
 g_profile_HS_B_STAR kind:data(any) addr:0x02111960 ambiguous
 _ZTV18daObjHsBillboard_c kind:data(any) addr:0x02111984
 daObjHsBillboard_c_vtblSlot4 kind:data(any) addr:0x02111994 ambiguous
-gHsStarModelFile kind:bss addr:0x02111a00
-gHsMoonModelFile kind:bss addr:0x02111a08
-gHsYStarModelFile kind:bss addr:0x02111a10
-gHsBStarModelFile kind:bss addr:0x02111a18
+g_hs_star_model_file kind:bss addr:0x02111a00
+g_hs_moon_model_file kind:bss addr:0x02111a08
+g_hs_y_star_model_file kind:bss addr:0x02111a10
+g_hs_b_star_model_file kind:bss addr:0x02111a18
 @278 kind:bss addr:0x02111a20
 @277 kind:bss addr:0x02111a2c
 @275 kind:bss addr:0x02111a38

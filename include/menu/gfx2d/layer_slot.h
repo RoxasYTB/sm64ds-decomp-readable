@@ -22,12 +22,12 @@ typedef struct Ov007LayerSlot {
     struct Ov007BgLayer *layer;
     u8 kind;
 #ifdef __cplusplus
-    static Ov007LayerSlot *Create(int type, Ov007BgLayer *layer);
-    void Destroy();
+    static Ov007LayerSlot *create(int type, Ov007BgLayer *layer);
+    void destroy();
     void Update();
 #endif
 } Ov007LayerSlot;
 
-typedef char Ov007LayerSlot_size_must_be_0xc[sizeof(Ov007LayerSlot) == 0xc ? 1 : -1];
+typedef char Ov007LayerSlotSizeMustBe0xc[sizeof(Ov007LayerSlot) == 0xc ? 1 : -1];
 
 #endif

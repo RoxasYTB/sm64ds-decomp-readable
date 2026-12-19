@@ -5,29 +5,29 @@
 #include "game/actor/terrain_actor.h"
 
 struct daKpa3Bg_c : dBgActor_c {
-    s32 mKoopaUniqueId;
-    u16 mTimer;
-    u16 mPhase;
-    u8  mState;
-    u8  mVariant;
-    u8  mActive;
-    u8  mTouchedKoopa;
+    s32 m_koopa_unique_id;
+    u16 m_timer;
+    u16 m_phase;
+    u8  m_state;
+    u8  m_variant;
+    u8  m_active;
+    u8  m_touched_koopa;
 
     virtual ~daKpa3Bg_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void StateStart();
-    void StateCheck();
-    void StateFall();
+    void state_start();
+    void state_check();
+    void state_fall();
 
-    void OnStoodOn(dActor_c *);
+    void on_stood_on(dActor_c *);
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
 };
 
-typedef char daKpa3Bg_c_size_must_be_0x32c[sizeof(daKpa3Bg_c) == 0x32c ? 1 : -1];
+typedef char DaKpa3BgCSizeMustBe0x32c[sizeof(daKpa3Bg_c) == 0x32c ? 1 : -1];
 
 #endif

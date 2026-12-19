@@ -21,7 +21,7 @@
 #define WBM_SHADOW_RADIUS 0xa0
 #define WBM_SHADOW_ALPHA 6
 
-enum daWbm_c_AssetId {
+enum DaWbmCAssetId {
     ASSET_WATER_BOMB_BMD = 0x042c
 };
 
@@ -45,7 +45,7 @@ typedef void (daWbm_c::*State)();
 
 enum { ACTOR_PLAYER = 191, ACTOR_BOMBHEI = 206, ACTOR_WATERBOMB = 208 };
 
-extern const WbmCarryOffset sWbmCarryOffsets[4] = {
+extern const WbmCarryOffset s_wbm_carry_offsets[4] = {
     {0x00028000, 0x00000000, 0x0002d000},
     {0x00028000, 0x00000000, 0x00046000},
     {0x00030000, 0x00010000, 0x00000000},
@@ -53,85 +53,85 @@ extern const WbmCarryOffset sWbmCarryOffsets[4] = {
 };
 
 extern "C" {
-extern ModelFile gAbukuModelFile;
-extern const u16 sBurstFragmentAngles[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000};
+extern ModelFile g_abuku_model_file;
+extern const u16 s_burst_fragment_angles[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000};
 }
 
-ModelFile gWaterBombModelFile(ASSET_WATER_BOMB_BMD);
+ModelFile g_water_bomb_model_file(ASSET_WATER_BOMB_BMD);
 
-extern State sWbmStateDropPmf;
-extern State sWbmStateFallPmf;
-extern State sWbmStateBouncePmf;
+extern State s_wbm_state_drop_pmf;
+extern State s_wbm_state_fall_pmf;
+extern State s_wbm_state_bounce_pmf;
 
-State sWbmStates[3] = {
-    sWbmStateDropPmf,
-    sWbmStateFallPmf,
-    sWbmStateBouncePmf,
+State s_wbm_states[3] = {
+    s_wbm_state_drop_pmf,
+    s_wbm_state_fall_pmf,
+    s_wbm_state_bounce_pmf,
 };
 
-int *daWbm_c_classInit(void) {
+int *da_wbm_c_class_init(void) {
     return (int *)new daWbm_c;
 }
 
-int daWbm_c::InitResources()
+int daWbm_c::init_resources()
 {
-    BMD_File *bmd;
+    BMDFile *bmd;
 
-    mVariant = param1 & WBM_VARIANT_MASK;
+    m_variant = param1 & WBM_VARIANT_MASK;
 
-    if (mVariant == WBM_VARIANT_FRAGMENT)
+    if (m_variant == WBM_VARIANT_FRAGMENT)
     {
-        bmd = dExtSimpleModel_c::LoadFile(gAbukuModelFile);
-        if (mModel.SetFile(bmd, 1, WBM_POLYGON_ID) == 0)
+        bmd = dExtSimpleModel_c::load_file(g_abuku_model_file);
+        if (m_model.set_file(bmd, 1, WBM_POLYGON_ID) == 0)
             return 0;
     }
     else
     {
-        dExtSimpleModel_c::LoadFile(gAbukuModelFile);
-        bmd = dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
-        if (mModel.SetFile(bmd, 1, WBM_POLYGON_ID) == 0)
+        dExtSimpleModel_c::load_file(g_abuku_model_file);
+        bmd = dExtSimpleModel_c::load_file(g_water_bomb_model_file);
+        if (m_model.set_file(bmd, 1, WBM_POLYGON_ID) == 0)
             return 0;
     }
 
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    if (mVariant == WBM_VARIANT_DROPPER)
-        mState = WBM_STATE_DROP;
+    if (m_variant == WBM_VARIANT_DROPPER)
+        m_state = WBM_STATE_DROP;
     else
-        mState = WBM_STATE_FALL;
+        m_state = WBM_STATE_FALL;
 
-    if (mVariant != WBM_VARIANT_DROPPER)
+    if (m_variant != WBM_VARIANT_DROPPER)
     {
-        if (mVariant == WBM_VARIANT_FRAGMENT)
+        if (m_variant == WBM_VARIANT_FRAGMENT)
         {
-            mScale.x = FX32_CONST(0.5);
-            mScale.y = FX32_CONST(0.5);
-            mScale.z = FX32_CONST(0.5);
-            mdCcAc_c.Init(this, FX32_CONST(20), FX32_CONST(40), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-            mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
+            m_scale.x = FX32_CONST(0.5);
+            m_scale.y = FX32_CONST(0.5);
+            m_scale.z = FX32_CONST(0.5);
+            md_cc_ac_c.Init(this, FX32_CONST(20), FX32_CONST(40), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+            m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
         }
         else
         {
-            mScale.x = FX32_ONE;
-            mScale.y = FX32_ONE;
-            mScale.z = FX32_ONE;
-            mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
-            mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+            m_scale.x = FX32_ONE;
+            m_scale.y = FX32_ONE;
+            m_scale.z = FX32_ONE;
+            md_cc_ac_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
+            m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
         }
     }
 
-    mStateTimer = 0;
-    mBounceCount = 0;
-    mUnusedValue = 0;
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
+    m_state_timer = 0;
+    m_bounce_count = 0;
+    m_unused_value = 0;
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
 
-    if ((unsigned int)(mVariant - WBM_VARIANT_BOMB) <= 1)
+    if ((unsigned int)(m_variant - WBM_VARIANT_BOMB) <= 1)
     {
-        mVertAccel = -FX32_CONST(3);
-        mTerminalVelocity = -FX32_CONST(80);
+        m_vert_accel = -FX32_CONST(3);
+        m_terminal_velocity = -FX32_CONST(80);
     }
 
     return 1;
@@ -139,198 +139,198 @@ int daWbm_c::InitResources()
 
 int daWbm_c::Behavior()
 {
-    if (CheckBurstHit()) {
-        UpdateModelAndShadow();
-        mdCcAc_c.Clear();
+    if (check_burst_hit()) {
+        update_model_and_shadow();
+        md_cc_ac_c.clear();
         return 1;
     }
 
-    (this->*sWbmStates[mState])();
+    (this->*s_wbm_states[m_state])();
 
-    if (mVariant != WBM_VARIANT_DROPPER) {
-        UpdatePos(&mdCcAc_c);
-        UpdateWMClsn(mWithMeshClsn, 0);
-        if (mWithMeshClsn.IsOnWall()) {
-            if (mVariant == WBM_VARIANT_BOMB)
-                Burst();
+    if (m_variant != WBM_VARIANT_DROPPER) {
+        update_pos(&md_cc_ac_c);
+        update_wm_clsn(m_with_mesh_clsn, 0);
+        if (m_with_mesh_clsn.is_on_wall()) {
+            if (m_variant == WBM_VARIANT_BOMB)
+                burst();
             else
-                MarkForDestruction();
+                mark_for_destruction();
             return 0;
         }
-        UpdateModelAndShadow();
-        mdCcAc_c.Clear();
-        mdCcAc_c.Update();
+        update_model_and_shadow();
+        md_cc_ac_c.clear();
+        md_cc_ac_c.Update();
     } else {
-        DecIfAbove0_Short(&mStateTimer);
+        dec_if_above0_short(&m_state_timer);
     }
     return 1;
 }
 
 int daWbm_c::Render()
 {
-    if (mVariant != WBM_VARIANT_DROPPER) {
-        mModel.Render(&mScale);
+    if (m_variant != WBM_VARIANT_DROPPER) {
+        m_model.Render(&m_scale);
     }
     return 1;
 }
 
-int daWbm_c::CleanupResources()
+int daWbm_c::cleanup_resources()
 {
-    if (mVariant == WBM_VARIANT_FRAGMENT) {
-        gAbukuModelFile.Release();
+    if (m_variant == WBM_VARIANT_FRAGMENT) {
+        g_abuku_model_file.Release();
     } else {
-        gAbukuModelFile.Release();
-        gWaterBombModelFile.Release();
+        g_abuku_model_file.Release();
+        g_water_bomb_model_file.Release();
     }
     return 1;
 }
 
-void daWbm_c::StateFall()
+void daWbm_c::state_fall()
 {
-    if (mVariant != WBM_VARIANT_RISING) {
-        if (mWithMeshClsn.IsOnGround() == 0)
+    if (m_variant != WBM_VARIANT_RISING) {
+        if (m_with_mesh_clsn.is_on_ground() == 0)
             return;
-        if (mVariant == WBM_VARIANT_BOMB) {
-            mState = WBM_STATE_BOUNCE;
+        if (m_variant == WBM_VARIANT_BOMB) {
+            m_state = WBM_STATE_BOUNCE;
             Land();
-            StateBounce();
+            state_bounce();
             return;
         }
-        MarkForDestruction();
+        mark_for_destruction();
         return;
     }
-    if (mPos.y < FX32_CONST(6144))
+    if (m_pos.y < FX32_CONST(6144))
         return;
-    MarkForDestruction();
+    mark_for_destruction();
 }
 
-void daWbm_c::StateDrop()
+void daWbm_c::state_drop()
 {
-    Vector3 spawnPos;
+    Vector3 spawn_pos;
     daPly_c *player;
     s32 angle;
     s32 speed;
     u32 uangle;
     int lead;
-    int angleIdx;
+    int angle_idx;
     s16 sine, cosine;
     int x, y, z;
-    int playerY, bombY;
+    int player_y, bomb_y;
 
-    if (mStateTimer != 0)
+    if (m_state_timer != 0)
         return;
-    player = ClosestPlayer();
+    player = closest_player();
     if (player == 0)
         return;
     {
-        const Vector3 &pos = player->mPos;
-        spawnPos.x = pos.x;
-        spawnPos.y = pos.y;
-        spawnPos.z = pos.z;
+        const Vector3 &pos = player->m_pos;
+        spawn_pos.x = pos.x;
+        spawn_pos.y = pos.y;
+        spawn_pos.z = pos.z;
     }
-    if (Vec3_HorzDist(&spawnPos, &mPos) > FX32_CONST(1500))
+    if (vec3_horz_dist(&spawn_pos, &m_pos) > FX32_CONST(1500))
         return;
-    playerY = spawnPos.y;
-    bombY = mPos.y;
-    if (playerY > bombY)
+    player_y = spawn_pos.y;
+    bomb_y = m_pos.y;
+    if (player_y > bomb_y)
         return;
 
-    angle = player->mPrevAngle.y;
-    speed = player->mHorzSpeed;
-    y = playerY + WBM_DROP_HEIGHT;
+    angle = player->m_prev_angle.y;
+    speed = player->m_horz_speed;
+    y = player_y + WBM_DROP_HEIGHT;
     uangle = (u32)(angle << 16) >> 16;
-    angleIdx = (int)uangle >> 4;
+    angle_idx = (int)uangle >> 4;
     lead = speed >> 12;
     lead = lead * WBM_LEAD_UNITS_PER_SPEED;
-    sine = FX_SinIdx(angleIdx);
-    cosine = FX_CosIdx(angleIdx);
+    sine = FX_SinIdx(angle_idx);
+    cosine = FX_CosIdx(angle_idx);
     lead = lead + WBM_LEAD_BASE;
-    x = lead * sine + spawnPos.x;
-    spawnPos.y = y;
-    spawnPos.x = x;
-    z = lead * cosine + spawnPos.z;
-    spawnPos.z = z;
-    dActor_c::Spawn(ACTOR_WATERBOMB, WBM_VARIANT_BOMB, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
-    mStateTimer = WBM_DROP_COOLDOWN_FRAMES;
-    PlayBank3SoundAt(NCS_SE_SCT_WAT_FALL, &mCamSpacePos);
+    x = lead * sine + spawn_pos.x;
+    spawn_pos.y = y;
+    spawn_pos.x = x;
+    z = lead * cosine + spawn_pos.z;
+    spawn_pos.z = z;
+    dActor_c::spawn(ACTOR_WATERBOMB, WBM_VARIANT_BOMB, spawn_pos, 0, m_area_id, -1)->m_horz_speed = 0;
+    m_state_timer = WBM_DROP_COOLDOWN_FRAMES;
+    play_bank3_sound_at(NCS_SE_SCT_WAT_FALL, &m_cam_space_pos);
 }
 
-void daWbm_c::StateBounce()
+void daWbm_c::state_bounce()
 {
-    int state = mBouncePhase;
+    int state = m_bounce_phase;
     if (state == 0) {
-        if (mBounceCount >= WBM_NUM_BOUNCES) {
-            if (ApproachLinear(mSquashScale, WBM_SQUASH_BURST, mSquashSpeed) != 0) {
-                Burst();
+        if (m_bounce_count >= WBM_NUM_BOUNCES) {
+            if (approach_linear(m_squash_scale, WBM_SQUASH_BURST, m_squash_speed) != 0) {
+                burst();
                 return;
             }
         } else {
-            if (ApproachLinear(mSquashScale, WBM_SQUASH_BOUNCE, mSquashSpeed) != 0)
-                mBouncePhase++;
+            if (approach_linear(m_squash_scale, WBM_SQUASH_BOUNCE, m_squash_speed) != 0)
+                m_bounce_phase++;
         }
-        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, WBM_SQUASH_DAMPING), FX32_ONE);
-        mScale.y = mSquashScale;
-        mScale.z = FX32_CONST(2) - mScale.y;
-        mScale.x = mScale.z;
+        m_squash_speed = FX_Div(FX_MUL(m_squash_speed, WBM_SQUASH_DAMPING), FX32_ONE);
+        m_scale.y = m_squash_scale;
+        m_scale.z = FX32_CONST(2) - m_scale.y;
+        m_scale.x = m_scale.z;
     } else if (state == 1) {
-        int approach = ApproachLinear(mSquashScale, FX32_ONE, mSquashSpeed);
+        int approach = approach_linear(m_squash_scale, FX32_ONE, m_squash_speed);
         if (approach != 0) {
             daPly_c *player;
-            mBouncePhase++;
-            mSpeed.y = (mBounceCount << 13) + WBM_BOUNCE_BASE_SPEED;
-            mHorzSpeed = FX32_CONST(6);
-            player = ClosestPlayer();
+            m_bounce_phase++;
+            m_speed.y = (m_bounce_count << 13) + WBM_BOUNCE_BASE_SPEED;
+            m_horz_speed = FX32_CONST(6);
+            player = closest_player();
             if (player != 0) {
-                mPrevAngle.y = Vec3_HorzAngle(&mPos, &player->mPos);
+                m_prev_angle.y = vec3_horz_angle(&m_pos, &player->m_pos);
             } else {
-                Burst();
+                burst();
                 return;
             }
         }
-        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, WBM_STRETCH_GROWTH), FX32_ONE);
-        mScale.y = mSquashScale;
-        mScale.z = FX32_CONST(2) - mScale.y;
-        mScale.x = mScale.z;
+        m_squash_speed = FX_Div(FX_MUL(m_squash_speed, WBM_STRETCH_GROWTH), FX32_ONE);
+        m_scale.y = m_squash_scale;
+        m_scale.z = FX32_CONST(2) - m_scale.y;
+        m_scale.x = m_scale.z;
     } else {
-        if (mSpeed.y >= 0) {
-            mScale.x = FX32_CONST(0.9375);
-            mScale.y = FX32_CONST(1.125);
-            mScale.z = FX32_CONST(0.9375);
+        if (m_speed.y >= 0) {
+            m_scale.x = FX32_CONST(0.9375);
+            m_scale.y = FX32_CONST(1.125);
+            m_scale.z = FX32_CONST(0.9375);
         } else {
-            mState = WBM_STATE_FALL;
-            mScale.x = FX32_ONE;
-            mScale.y = FX32_ONE;
-            mScale.z = FX32_ONE;
+            m_state = WBM_STATE_FALL;
+            m_scale.x = FX32_ONE;
+            m_scale.y = FX32_ONE;
+            m_scale.z = FX32_ONE;
         }
     }
 }
 
-int daWbm_c::CheckBurstHit()
+int daWbm_c::check_burst_hit()
 {
     Vector3 pos;
-    u32 otherID = mdCcAc_c.otherOwner;
+    u32 otherID = md_cc_ac_c.other_owner;
     if (otherID != 0) {
-        daPly_c *other = static_cast<daPly_c *>(dActor_c::FindWithID(otherID));
+        daPly_c *other = static_cast<daPly_c *>(dActor_c::find_with_id(otherID));
         if (other != 0) {
             u16 actorID = other->actorID;
 
             int cmp = actorID == ACTOR_PLAYER;
             if (cmp) {
-                pos.x = mPos.x;
-                pos.y = mPos.y;
-                pos.z = mPos.z;
+                pos.x = m_pos.x;
+                pos.y = m_pos.y;
+                pos.z = m_pos.z;
                 other->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
-                if (mVariant == WBM_VARIANT_BOMB) {
-                    Particle::System::NewSimple(kPtclWaterBombBurstA, mPos.x, mPos.y, mPos.z);
-                    Particle::System::NewSimple(kPtclWaterBombBurstB, mPos.x, mPos.y, mPos.z);
-                    Burst();
+                if (m_variant == WBM_VARIANT_BOMB) {
+                    Particle::System::new_simple(PTCL_WATER_BOMB_BURST_A, m_pos.x, m_pos.y, m_pos.z);
+                    Particle::System::new_simple(PTCL_WATER_BOMB_BURST_B, m_pos.x, m_pos.y, m_pos.z);
+                    burst();
                     return 1;
                 }
             } else {
                 cmp = actorID == ACTOR_BOMBHEI;
                 if (cmp) {
-                    if (mVariant == WBM_VARIANT_BOMB) {
-                        Burst();
+                    if (m_variant == WBM_VARIANT_BOMB) {
+                        burst();
                         return 1;
                     }
                 }
@@ -340,44 +340,44 @@ int daWbm_c::CheckBurstHit()
     return 0;
 }
 
-void daWbm_c::Burst()
+void daWbm_c::burst()
 {
     int i;
     for (i = 0; i < WBM_NUM_FRAGMENTS; i++) {
         dActor_c *frag =
-            dActor_c::Spawn(ACTOR_WATERBOMB, WBM_VARIANT_FRAGMENT, mPos, (const Vector3_16 *)0, mAreaId, -1);
-        frag->mSpeed.x = 0;
-        frag->mSpeed.y = FX32_CONST(20);
-        frag->mSpeed.z = 0;
-        frag->mHorzSpeed = FX32_CONST(20);
-        frag->mPrevAngle.x = 0;
-        frag->mPrevAngle.y = sBurstFragmentAngles[i];
-        frag->mPrevAngle.z = 0;
+            dActor_c::spawn(ACTOR_WATERBOMB, WBM_VARIANT_FRAGMENT, m_pos, (const Vector316 *)0, m_area_id, -1);
+        frag->m_speed.x = 0;
+        frag->m_speed.y = FX32_CONST(20);
+        frag->m_speed.z = 0;
+        frag->m_horz_speed = FX32_CONST(20);
+        frag->m_prev_angle.x = 0;
+        frag->m_prev_angle.y = s_burst_fragment_angles[i];
+        frag->m_prev_angle.z = 0;
     }
-    PlayBank3SoundAt(NCS_SE_SCT_WAT_SPLASH, &mCamSpacePos);
-    MarkForDestruction();
+    play_bank3_sound_at(NCS_SE_SCT_WAT_SPLASH, &m_cam_space_pos);
+    mark_for_destruction();
 }
 
-void daWbm_c::UpdateModelAndShadow() {
-    Vector3 shadowPos;
-    Vec3_Asr(&shadowPos, &mPos, 3);
-    Matrix4x3_FromTranslation(&gScratchMtx, shadowPos.x, shadowPos.y, shadowPos.z);
-    mShadowMat = gScratchMtx;
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    mModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * WBM_SHADOW_RADIUS, FX32_CONST(1000), WBM_SHADOW_ALPHA);
+void daWbm_c::update_model_and_shadow() {
+    Vector3 shadow_pos;
+    vec3_asr(&shadow_pos, &m_pos, 3);
+    matrix4_x3_from_translation(&g_scratch_mtx, shadow_pos.x, shadow_pos.y, shadow_pos.z);
+    m_shadow_mat = g_scratch_mtx;
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    m_model.mat4x3 = g_scratch_mtx;
+    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, m_scale.x * WBM_SHADOW_RADIUS, FX32_CONST(1000), WBM_SHADOW_ALPHA);
 }
 
 void daWbm_c::Land()
 {
-    mSquashSpeed = FX32_CONST(0.375);
-    mSquashScale = mScale.y;
-    mBounceCount++;
-    mUnusedValue = 0;
-    mSpeed.y = 0;
-    mHorzSpeed = 0;
-    mBouncePhase = 0;
-    PlayBank3SoundAt(NCS_SE_SCT_WAT_BOUND, &mCamSpacePos);
+    m_squash_speed = FX32_CONST(0.375);
+    m_squash_scale = m_scale.y;
+    m_bounce_count++;
+    m_unused_value = 0;
+    m_speed.y = 0;
+    m_horz_speed = 0;
+    m_bounce_phase = 0;
+    play_bank3_sound_at(NCS_SE_SCT_WAT_BOUND, &m_cam_space_pos);
 }
 
-u8 sWbmBssTail[0x18];
+u8 s_wbm_bss_tail[0x18];

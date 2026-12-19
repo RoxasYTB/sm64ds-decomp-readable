@@ -1,4 +1,4 @@
-enum d_a_fish_AssetId {
+enum DAFishAssetId {
     ASSET_FISH_BMD = 0x0447,
     ASSET_FISH_A_BMD = 0x0448,
     ASSET_FISH_AB_SWIM_BCA = 0x0449,
@@ -40,113 +40,113 @@ enum d_a_fish_AssetId {
 #define FISH_FLEE_SPEED_FRAME 20
 #define FISH_WANDER_MIN_FRAMES 60
 
-struct daFishState {
+struct DaFishState {
     void (daFish_c::*func)();
 };
 
-extern AnimFile gFishWaitAnimationFile;
-extern ModelFile gFishModelFile;
-extern ModelFile gFishAModelFile;
-extern ModelFile gFishBModelFile;
-extern AnimFile gFishSwimAnimationFile;
-extern AnimFile gFishAbSwimAnimationFile;
-extern SharedFilePtr *const sFishModelFiles[3] = {
-    &gFishModelFile,
-    &gFishAModelFile,
-    &gFishBModelFile,
+extern AnimFile g_fish_wait_animation_file;
+extern ModelFile g_fish_model_file;
+extern ModelFile g_fish_a_model_file;
+extern ModelFile g_fish_b_model_file;
+extern AnimFile g_fish_swim_animation_file;
+extern AnimFile g_fish_ab_swim_animation_file;
+extern SharedFilePtr *const s_fish_model_files[3] = {
+    &g_fish_model_file,
+    &g_fish_a_model_file,
+    &g_fish_b_model_file,
 };
-extern SharedFilePtr *const sFishSwimAnimationFiles[3] = {
-    &gFishSwimAnimationFile,
-    &gFishAbSwimAnimationFile,
-    &gFishAbSwimAnimationFile,
+extern SharedFilePtr *const s_fish_swim_animation_files[3] = {
+    &g_fish_swim_animation_file,
+    &g_fish_ab_swim_animation_file,
+    &g_fish_ab_swim_animation_file,
 };
-extern daFishState sFishStates[];
-extern int gWaterHeight;
+extern DaFishState s_fish_states[];
+extern int g_water_height;
 
 extern "C" {
-void RandomState_Seed(s32 *value, s32 initial);
+void random_state_seed(s32 *value, s32 initial);
 }
 
 enum {
-    kFishActorID = 0x158,
-    kFleeSound = 0xc2,
+    FISH_ACTOR_ID = 0x158,
+    FLEE_SOUND = 0xc2,
 };
 
-static inline BCA_File *LoadedBCA(SharedFilePtr *ptr) {
-    return (BCA_File *)ptr->filePtr;
+static inline BCAFile *loaded_bca(SharedFilePtr *ptr) {
+    return (BCAFile *)ptr->file_ptr;
 }
 
 inline daFish_c::daFish_c() {
-    RandomState_Seed(&mSeed, 1);
+    random_state_seed(&m_seed, 1);
 }
 
-daFish_c *daFish_c_classInit() {
+daFish_c *da_fish_c_class_init() {
     return new daFish_c();
 }
 
-s32 daFish_c::InitResources() {
-    u8 modelIndex;
-    dExtFrameCtrl_c::LoadFile(gFishWaitAnimationFile);
-    mModelIndex = (param1 >> 4) & FISH_MODEL_MASK;
-    modelIndex = mModelIndex;
-    if (modelIndex > FISH_VARIANT_BIAS) {
-        if (modelIndex < FISH_NUM_MODEL_VALUES)
-            mVariant = modelIndex - FISH_VARIANT_BIAS;
-        mModelIndex = 0;
+s32 daFish_c::init_resources() {
+    u8 model_index;
+    dExtFrameCtrl_c::load_file(g_fish_wait_animation_file);
+    m_model_index = (param1 >> 4) & FISH_MODEL_MASK;
+    model_index = m_model_index;
+    if (model_index > FISH_VARIANT_BIAS) {
+        if (model_index < FISH_NUM_MODEL_VALUES)
+            m_variant = model_index - FISH_VARIANT_BIAS;
+        m_model_index = 0;
     }
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(*sFishModelFiles[mModelIndex]), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(*sFishSwimAnimationFiles[mModelIndex]), ANIM_LOOP, FX32_ONE, 0);
-    mIsSpawner = 1;
-    mSpawnerID = uniqueID;
-    mState = STATE_WAIT_FOR_PLAYER;
-    mSurfaceY = mPos.y + FX32_CONST(200);
-    mStateTimer = 0;
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(*s_fish_model_files[m_model_index]), 1, -1);
+    m_anm_model.set_anim(dExtFrameCtrl_c::load_file(*s_fish_swim_animation_files[m_model_index]), ANIM_LOOP, FX32_ONE, 0);
+    m_is_spawner = 1;
+    m_spawner_id = unique_id;
+    m_state = STATE_WAIT_FOR_PLAYER;
+    m_surface_y = m_pos.y + FX32_CONST(200);
+    m_state_timer = 0;
     return 1;
 }
 
 s32 daFish_c::Behavior() {
-    Vector3 shiftedPos;
+    Vector3 shifted_pos;
     daFish_c *spawner;
-    if (mIsSpawner != 0) {
-        (this->*sFishStates[mState].func)();
+    if (m_is_spawner != 0) {
+        (this->*s_fish_states[m_state].func)();
     } else {
-        spawner = (daFish_c *)dActor_c::FindWithID(mSpawnerID);
-        if (spawner == 0 || spawner->IsSpawnerIdle() != 0) {
-            MarkForDestruction();
+        spawner = (daFish_c *)dActor_c::find_with_id(m_spawner_id);
+        if (spawner == 0 || spawner->is_spawner_idle() != 0) {
+            mark_for_destruction();
         } else {
-            (this->*sFishStates[mState].func)();
-            UpdatePos(0);
-            mStateTimer++;
+            (this->*s_fish_states[m_state].func)();
+            update_pos(0);
+            m_state_timer++;
         }
-        Vec3_Asr(&shiftedPos, &mPos, FISH_POS_SHIFT);
-        Matrix4x3_FromTranslation(&gScratchMtx, shiftedPos.x, shiftedPos.y, shiftedPos.z);
-        mAngle.y = mPrevAngle.y;
-        Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-        mAnmModel.mat4x3 = gScratchMtx;
-        mAnmModel.Advance();
+        vec3_asr(&shifted_pos, &m_pos, FISH_POS_SHIFT);
+        matrix4_x3_from_translation(&g_scratch_mtx, shifted_pos.x, shifted_pos.y, shifted_pos.z);
+        m_angle.y = m_prev_angle.y;
+        matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+        m_anm_model.mat4x3 = g_scratch_mtx;
+        m_anm_model.Advance();
     }
     return 1;
 }
 
 s32 daFish_c::Render() {
-    if (mIsSpawner == 0)
-        mAnmModel.Render(0);
+    if (m_is_spawner == 0)
+        m_anm_model.Render(0);
     return 1;
 }
 
-void daFish_c::OnPendingDestroy() {}
+void daFish_c::on_pending_destroy() {}
 
-s32 daFish_c::CleanupResources() {
+s32 daFish_c::cleanup_resources() {
     daFish_c *spawner;
-    gFishWaitAnimationFile.Release();
-    sFishModelFiles[mModelIndex]->Release();
-    sFishSwimAnimationFiles[mModelIndex]->Release();
-    if (mIsSpawner == 0 && (spawner = (daFish_c *)dActor_c::FindWithID(mSpawnerID)) != 0)
-        spawner->OnFishGone();
+    g_fish_wait_animation_file.Release();
+    s_fish_model_files[m_model_index]->Release();
+    s_fish_swim_animation_files[m_model_index]->Release();
+    if (m_is_spawner == 0 && (spawner = (daFish_c *)dActor_c::find_with_id(m_spawner_id)) != 0)
+        spawner->on_fish_gone();
     return 1;
 }
 
-void daFish_c::StateWaitForPlayer() {
+void daFish_c::state_wait_for_player() {
     Vector3 diff;
     Vector3 pos;
     int n;
@@ -154,218 +154,218 @@ void daFish_c::StateWaitForPlayer() {
     unsigned int kind;
     daPly_c *player;
 
-    player = this->ClosestPlayer();
+    player = this->closest_player();
     if (player == 0)
         return;
 
-    Vec3_Sub(&diff, &this->mPos, &player->mPos);
-    if (Vec3_HorzLen(&diff) >= FX32_CONST(5000))
+    vec3_sub(&diff, &this->m_pos, &player->m_pos);
+    if (vec3_horz_len(&diff) >= FX32_CONST(5000))
         return;
 
-    if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
-        int lim = gWaterHeight - FX32_CONST(100);
-        if (this->mSurfaceY > lim) {
-            this->mSurfaceY = lim;
+    if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+        int lim = g_water_height - FX32_CONST(100);
+        if (this->m_surface_y > lim) {
+            this->m_surface_y = lim;
         }
     }
 
     n = this->param1 & FISH_SCHOOL_SIZE_MASK;
-    Vector3_16 rot = this->mPrevAngle;
-    this->mNumFish = 0;
+    Vector316 rot = this->m_prev_angle;
+    this->m_num_fish = 0;
     if (n < 1)
         n = 1;
-    if (this->mVariant != 0) {
-        kind = (this->mVariant + FISH_VARIANT_BIAS) << 4;
+    if (this->m_variant != 0) {
+        kind = (this->m_variant + FISH_VARIANT_BIAS) << 4;
     } else {
-        kind = this->mModelIndex;
+        kind = this->m_model_index;
     }
 
     for (i = 0; i < n; i++) {
         u32 r;
-        if (this->mVariant != 0) {
-            r = RandomIntInternal(&gActorRng.value);
-            pos.x = this->mPos.x + ((r % FISH_SPREAD_SMALL) - FISH_SPREAD_SMALL / 2) * FX32_ONE;
-            r = RandomIntInternal(&gActorRng.value);
-            pos.z = this->mPos.z + ((r % FISH_SPREAD_SMALL) - FISH_SPREAD_SMALL / 2) * FX32_ONE;
+        if (this->m_variant != 0) {
+            r = random_int_internal(&g_actor_rng.value);
+            pos.x = this->m_pos.x + ((r % FISH_SPREAD_SMALL) - FISH_SPREAD_SMALL / 2) * FX32_ONE;
+            r = random_int_internal(&g_actor_rng.value);
+            pos.z = this->m_pos.z + ((r % FISH_SPREAD_SMALL) - FISH_SPREAD_SMALL / 2) * FX32_ONE;
         } else {
-            r = RandomIntInternal(&gActorRng.value);
-            pos.x = this->mPos.x + ((r % FISH_SPREAD_LARGE) - FISH_SPREAD_LARGE / 2) * FX32_ONE;
-            r = RandomIntInternal(&gActorRng.value);
-            pos.z = this->mPos.z + ((r % FISH_SPREAD_LARGE) - FISH_SPREAD_LARGE / 2) * FX32_ONE;
+            r = random_int_internal(&g_actor_rng.value);
+            pos.x = this->m_pos.x + ((r % FISH_SPREAD_LARGE) - FISH_SPREAD_LARGE / 2) * FX32_ONE;
+            r = random_int_internal(&g_actor_rng.value);
+            pos.z = this->m_pos.z + ((r % FISH_SPREAD_LARGE) - FISH_SPREAD_LARGE / 2) * FX32_ONE;
         }
 
-        r = RandomIntInternal(&gActorRng.value);
-        pos.y = (this->mSurfaceY - FX32_CONST(100)) - ((r >> 11 & 0xfff) * FISH_DEPTH_STEP);
+        r = random_int_internal(&g_actor_rng.value);
+        pos.y = (this->m_surface_y - FX32_CONST(100)) - ((r >> 11 & 0xfff) * FISH_DEPTH_STEP);
 
-        r = RandomIntInternal(&gActorRng.value);
+        r = random_int_internal(&g_actor_rng.value);
         rot.y = rot.y + (s16)(r >> 16);
 
         {
-            dActor_c *fish = dActor_c::Spawn(kFishActorID, kind, pos, &rot, this->mAreaId, -1);
+            dActor_c *fish = dActor_c::spawn(FISH_ACTOR_ID, kind, pos, &rot, this->m_area_id, -1);
             if (fish != 0) {
-                ((daFish_c *)fish)->InitFromSpawner(this->uniqueID);
-                this->mNumFish++;
+                ((daFish_c *)fish)->init_from_spawner(this->unique_id);
+                this->m_num_fish++;
             }
         }
     }
 
-    this->mState = STATE_WAIT_PLAYER_AWAY;
+    this->m_state = STATE_WAIT_PLAYER_AWAY;
 }
 
-int daFish_c::StateWaitPlayerAway() {
-    if (this->ClosestPlayer()) {
-        int d = this->DistToCPlayer();
+int daFish_c::state_wait_player_away() {
+    if (this->closest_player()) {
+        int d = this->dist_to_c_player();
         if (d < FX32_CONST(6000))
             return d;
     }
-    this->mState = STATE_WAIT_SCHOOL_GONE;
+    this->m_state = STATE_WAIT_SCHOOL_GONE;
     return 2;
 }
 
-void daFish_c::StateWaitSchoolGone() {
-    if (this->mNumFish == 0)
-        this->mState = STATE_WAIT_FOR_PLAYER;
+void daFish_c::state_wait_school_gone() {
+    if (this->m_num_fish == 0)
+        this->m_state = STATE_WAIT_FOR_PLAYER;
 }
 
 void daFish_c::StateIdle() {
     Vector3 d;
-    int st = this->mStateTimer;
+    int st = this->m_state_timer;
     if (st == 0) {
-        unsigned r = RandomIntInternal(&gActorRng.value);
-        this->mHorzSpeed = ((r >> 15) & 0x1fff) + FX32_CONST(3);
-        r = RandomIntInternal(&gActorRng.value);
-        this->mTriggerDist = ((r % 500) + 150) << 0xc;
-        this->mAnmModel.speed = FX32_CONST(2);
+        unsigned r = random_int_internal(&g_actor_rng.value);
+        this->m_horz_speed = ((r >> 15) & 0x1fff) + FX32_CONST(3);
+        r = random_int_internal(&g_actor_rng.value);
+        this->m_trigger_dist = ((r % 500) + 150) << 0xc;
+        this->m_anm_model.speed = FX32_CONST(2);
     } else if (st == FISH_SPEED_RESET_FRAME) {
-        this->mAnmModel.speed = FX32_ONE;
+        this->m_anm_model.speed = FX32_ONE;
     }
 
-    daPly_c *p = this->ClosestPlayer();
+    daPly_c *p = this->closest_player();
     if (p) {
-        s16 ang = Vec3_HorzAngle(&this->mPos, &p->mPos);
-        if (ApproachLinear(this->mPrevAngle.y, ang, DEG(5.625)) != 0) {
-            if (this->mModelIndex == 0) {
-                this->mAnmModel.SetAnim((LoadedBCA(&gFishWaitAnimationFile)), ANIM_LOOP, FX32_ONE, 0);
+        s16 ang = vec3_horz_angle(&this->m_pos, &p->m_pos);
+        if (approach_linear(this->m_prev_angle.y, ang, DEG(5.625)) != 0) {
+            if (this->m_model_index == 0) {
+                this->m_anm_model.set_anim((loaded_bca(&g_fish_wait_animation_file)), ANIM_LOOP, FX32_ONE, 0);
             }
         }
-        Vec3_Sub(&d, &this->mPos, &p->mPos);
-        if (Vec3_HorzLen(&d) >= this->mTriggerDist)
+        vec3_sub(&d, &this->m_pos, &p->m_pos);
+        if (vec3_horz_len(&d) >= this->m_trigger_dist)
             return;
-        this->mStateTimer = -1;
-        this->mState = STATE_FLEE;
-        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), ANIM_LOOP, FX32_ONE, 0);
+        this->m_state_timer = -1;
+        this->m_state = STATE_FLEE;
+        this->m_anm_model.set_anim((loaded_bca(s_fish_swim_animation_files[this->m_model_index])), ANIM_LOOP, FX32_ONE, 0);
     } else {
-        this->mStateTimer = -1;
-        this->mState = STATE_FLEE;
-        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), ANIM_LOOP, FX32_ONE, 0);
+        this->m_state_timer = -1;
+        this->m_state = STATE_FLEE;
+        this->m_anm_model.set_anim((loaded_bca(s_fish_swim_animation_files[this->m_model_index])), ANIM_LOOP, FX32_ONE, 0);
     }
 }
 
-void daFish_c::StateFlee() {
+void daFish_c::state_flee() {
     daPly_c *pl;
     Vector3 v;
-    if (this->mStateTimer == 0) {
-        this->mMaxSpeed = (RandomIntInternal(&gActorRng.value) & 0x3fff) + FX32_CONST(13);
-        this->mTriggerDist =
-            (((unsigned int)RandomIntInternal(&gActorRng.value) % 300) + 500) << 12;
-        this->mTurnSpeed = (RandomIntInternal(&gActorRng.value) & 0x3ff) + DEG(5.625);
-        this->mAnmModel.speed = FX32_CONST(4);
-    } else if (this->mStateTimer == FISH_FLEE_SPEED_FRAME) {
-        this->mAnmModel.speed = FX32_ONE;
+    if (this->m_state_timer == 0) {
+        this->m_max_speed = (random_int_internal(&g_actor_rng.value) & 0x3fff) + FX32_CONST(13);
+        this->m_trigger_dist =
+            (((unsigned int)random_int_internal(&g_actor_rng.value) % 300) + 500) << 12;
+        this->m_turn_speed = (random_int_internal(&g_actor_rng.value) & 0x3ff) + DEG(5.625);
+        this->m_anm_model.speed = FX32_CONST(4);
+    } else if (this->m_state_timer == FISH_FLEE_SPEED_FRAME) {
+        this->m_anm_model.speed = FX32_ONE;
     }
-    if (this->mHorzSpeed < this->mMaxSpeed) {
-        this->mHorzSpeed += FX32_CONST(0.5);
+    if (this->m_horz_speed < this->m_max_speed) {
+        this->m_horz_speed += FX32_CONST(0.5);
     }
-    pl = this->ClosestPlayer();
+    pl = this->closest_player();
     if (pl == 0)
         return;
-    ApproachLinear(this->mPrevAngle.y, Vec3_HorzAngle(&pl->mPos, &this->mPos), this->mTurnSpeed);
-    Vec3_Sub(&v, &this->mPos, &pl->mPos);
-    if (Vec3_HorzLen(&v) <= this->mTriggerDist)
+    approach_linear(this->m_prev_angle.y, vec3_horz_angle(&pl->m_pos, &this->m_pos), this->m_turn_speed);
+    vec3_sub(&v, &this->m_pos, &pl->m_pos);
+    if (vec3_horz_len(&v) <= this->m_trigger_dist)
         return;
-    this->mStateTimer = -1;
-    this->mState = STATE_IDLE;
-    PlayBank3SoundAt(kFleeSound, &this->mCamSpacePos);
+    this->m_state_timer = -1;
+    this->m_state = STATE_IDLE;
+    play_bank3_sound_at(FLEE_SOUND, &this->m_cam_space_pos);
 }
 
-void daFish_c::StateWander() {
+void daFish_c::state_wander() {
     Vector3 v;
-    dActor_c *spawner = dActor_c::FindWithID(this->mSpawnerID);
-    Vec3_Sub(&v, &this->mPos, &spawner->mPos);
-    if (DecIfAbove0_Byte(&this->mWanderTimer) != 0) {
-        if (Vec3_HorzLen(&v) < FX32_CONST(250))
+    dActor_c *spawner = dActor_c::find_with_id(this->m_spawner_id);
+    vec3_sub(&v, &this->m_pos, &spawner->m_pos);
+    if (dec_if_above0_byte(&this->m_wander_timer) != 0) {
+        if (vec3_horz_len(&v) < FX32_CONST(250))
             return;
     }
-    this->mTurnSpeed = DEG(11.25);
-    this->mTargetAngle = this->mPrevAngle.y + DEG(180);
-    this->mAnmModel.speed = FX32_CONST(2);
-    this->mState = STATE_TURN_ABOUT;
+    this->m_turn_speed = DEG(11.25);
+    this->m_target_angle = this->m_prev_angle.y + DEG(180);
+    this->m_anm_model.speed = FX32_CONST(2);
+    this->m_state = STATE_TURN_ABOUT;
 }
 
-void daFish_c::StateTurnAbout() {
+void daFish_c::state_turn_about() {
     Vector3 v;
-    if (!ApproachLinear(this->mPrevAngle.y, this->mTargetAngle, this->mTurnSpeed))
+    if (!approach_linear(this->m_prev_angle.y, this->m_target_angle, this->m_turn_speed))
         return;
     {
-        dActor_c *spawner = dActor_c::FindWithID(this->mSpawnerID);
-        Vec3_Sub(&v, &this->mPos, &spawner->mPos);
+        dActor_c *spawner = dActor_c::find_with_id(this->m_spawner_id);
+        vec3_sub(&v, &this->m_pos, &spawner->m_pos);
     }
-    if (Vec3_HorzLen(&v) >= FX32_CONST(250))
+    if (vec3_horz_len(&v) >= FX32_CONST(250))
         return;
-    this->mHorzSpeed =
-        (((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x1fff) + FX32_CONST(2);
-    this->mAnmModel.speed = FX32_ONE;
-    this->mWanderTimer = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x7f) + FISH_WANDER_MIN_FRAMES);
-    this->mState = STATE_WANDER;
+    this->m_horz_speed =
+        (((unsigned)random_int_internal(&g_actor_rng.value) >> 15) & 0x1fff) + FX32_CONST(2);
+    this->m_anm_model.speed = FX32_ONE;
+    this->m_wander_timer = ((((unsigned)random_int_internal(&g_actor_rng.value) >> 15) & 0x7f) + FISH_WANDER_MIN_FRAMES);
+    this->m_state = STATE_WANDER;
 }
 
-int daFish_c::IsSpawnerIdle() {
-    return this->mState == STATE_WAIT_SCHOOL_GONE;
+int daFish_c::is_spawner_idle() {
+    return this->m_state == STATE_WAIT_SCHOOL_GONE;
 }
 
-void daFish_c::InitFromSpawner(u32 spawnerID) {
-    this->mVertAccel = 0;
-    this->mTerminalVelocity = -FX32_CONST(30);
-    unsigned int r = RandomIntInternal(&gActorRng.value);
-    int fc = this->mAnmModel.GetFrameCount();
-    this->mAnmModel.currFrame = (unsigned short)(r % fc) << 12;
-    this->mIsSpawner = 0;
-    this->mSpawnerID = spawnerID;
-    if (this->mVariant != 0) {
-        this->mPrevAngle.y &= 0x8000;
-        unsigned char v = this->mVariant;
+void daFish_c::init_from_spawner(u32 spawner_id) {
+    this->m_vert_accel = 0;
+    this->m_terminal_velocity = -FX32_CONST(30);
+    unsigned int r = random_int_internal(&g_actor_rng.value);
+    int fc = this->m_anm_model.get_frame_count();
+    this->m_anm_model.curr_frame = (unsigned short)(r % fc) << 12;
+    this->m_is_spawner = 0;
+    this->m_spawner_id = spawner_id;
+    if (this->m_variant != 0) {
+        this->m_prev_angle.y &= 0x8000;
+        unsigned char v = this->m_variant;
         if (v == FISH_VARIANT_THIRD) {
-            this->mPrevAngle.y += DEG(45);
+            this->m_prev_angle.y += DEG(45);
         } else if (v == FISH_VARIANT_SECOND) {
-            this->mPrevAngle.y += DEG(135);
+            this->m_prev_angle.y += DEG(135);
         } else {
-            this->mPrevAngle.y |= DEG(90);
+            this->m_prev_angle.y |= DEG(90);
         }
-        this->mHorzSpeed =
-            (((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x1fff) + FX32_CONST(2);
-        this->mWanderTimer =
-            ((((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x7f) + FISH_WANDER_MIN_FRAMES);
-        this->mState = STATE_WANDER;
+        this->m_horz_speed =
+            (((unsigned)random_int_internal(&g_actor_rng.value) >> 15) & 0x1fff) + FX32_CONST(2);
+        this->m_wander_timer =
+            ((((unsigned)random_int_internal(&g_actor_rng.value) >> 15) & 0x7f) + FISH_WANDER_MIN_FRAMES);
+        this->m_state = STATE_WANDER;
     } else {
-        this->mState = STATE_IDLE;
+        this->m_state = STATE_IDLE;
     }
 }
 
-void daFish_c::OnFishGone() {
-    if (this->mNumFish != 0) {
-        this->mNumFish--;
+void daFish_c::on_fish_gone() {
+    if (this->m_num_fish != 0) {
+        this->m_num_fish--;
     }
 }
 
-ModelFile gFishModelFile(ASSET_FISH_BMD);
-ModelFile gFishAModelFile(ASSET_FISH_A_BMD);
-ModelFile gFishBModelFile(ASSET_FISH_B_BMD);
-AnimFile gFishSwimAnimationFile(ASSET_FISH_SWIM_BCA);
-AnimFile gFishWaitAnimationFile(ASSET_FISH_WAIT_BCA);
-AnimFile gFishAbSwimAnimationFile(ASSET_FISH_AB_SWIM_BCA);
-daFishState sFishStates[7] = {
-    {&daFish_c::StateWaitForPlayer},  {(void(daFish_c::*)()) & daFish_c::StateWaitPlayerAway},
-    {&daFish_c::StateWaitSchoolGone}, {&daFish_c::StateIdle},
-    {&daFish_c::StateFlee},           {&daFish_c::StateWander},
-    {&daFish_c::StateTurnAbout},
+ModelFile g_fish_model_file(ASSET_FISH_BMD);
+ModelFile g_fish_a_model_file(ASSET_FISH_A_BMD);
+ModelFile g_fish_b_model_file(ASSET_FISH_B_BMD);
+AnimFile g_fish_swim_animation_file(ASSET_FISH_SWIM_BCA);
+AnimFile g_fish_wait_animation_file(ASSET_FISH_WAIT_BCA);
+AnimFile g_fish_ab_swim_animation_file(ASSET_FISH_AB_SWIM_BCA);
+DaFishState s_fish_states[7] = {
+    {&daFish_c::state_wait_for_player},  {(void(daFish_c::*)()) & daFish_c::state_wait_player_away},
+    {&daFish_c::state_wait_school_gone}, {&daFish_c::StateIdle},
+    {&daFish_c::state_flee},           {&daFish_c::state_wander},
+    {&daFish_c::state_turn_about},
 };

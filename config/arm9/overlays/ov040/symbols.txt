@@ -1,18 +1,18 @@
-sHorisokoMinimapScales kind:data(any) addr:0x021111c0
-sHorisokoMinimapTiles kind:data(any) addr:0x021111c4
-sHorisokoStarCamera kind:data(any) addr:0x021111c8
-sHorisokoPaths kind:data(any) addr:0x021111cc
-sHorisokoArea0ObjTable kind:data(any) addr:0x021111d4
-sHorisokoObjTable kind:data(any) addr:0x021111dc
-sHorisokoAreas kind:data(any) addr:0x021111e4
-sHorisokoExits kind:data(any) addr:0x021111f0
-sHorisokoArea0ObjSubTables kind:data(any) addr:0x02111200
-sHorisokoPathNodes kind:data(any) addr:0x02111210
-sHorisokoLevelInfo kind:data(any) addr:0x02111228 ambiguous
-sHsUpdownLiftClpsBlock kind:data(any) addr:0x02111244 ambiguous
-sHorisokoViews kind:data(any) addr:0x02111264
-sHorisokoEntrances kind:data(any) addr:0x02111290
-sHorisokoObjSubTables kind:data(any) addr:0x021112d0
-sHorisokoClps kind:data(any) addr:0x02111310
-sHorisokoArea0SimpleObjects kind:data(any) addr:0x02111370
-sHorisokoArea0Objects kind:data(any) addr:0x021114e0
+s_horisoko_minimap_scales kind:data(any) addr:0x021111c0
+s_horisoko_minimap_tiles kind:data(any) addr:0x021111c4
+s_horisoko_star_camera kind:data(any) addr:0x021111c8
+s_horisoko_paths kind:data(any) addr:0x021111cc
+s_horisoko_area0_obj_table kind:data(any) addr:0x021111d4
+s_horisoko_obj_table kind:data(any) addr:0x021111dc
+s_horisoko_areas kind:data(any) addr:0x021111e4
+s_horisoko_exits kind:data(any) addr:0x021111f0
+s_horisoko_area0_obj_sub_tables kind:data(any) addr:0x02111200
+s_horisoko_path_nodes kind:data(any) addr:0x02111210
+s_horisoko_level_info kind:data(any) addr:0x02111228 ambiguous
+s_hs_updown_lift_clps_block kind:data(any) addr:0x02111244 ambiguous
+s_horisoko_views kind:data(any) addr:0x02111264
+s_horisoko_entrances kind:data(any) addr:0x02111290
+s_horisoko_obj_sub_tables kind:data(any) addr:0x021112d0
+s_horisoko_clps kind:data(any) addr:0x02111310
+s_horisoko_area0_simple_objects kind:data(any) addr:0x02111370
+s_horisoko_area0_objects kind:data(any) addr:0x021114e0

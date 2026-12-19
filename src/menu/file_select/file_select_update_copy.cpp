@@ -26,92 +26,92 @@ enum CopyRunPhase {
     COPY_RUN_WAIT_CLOSE = 4
 };
 
-void FileSelect_UpdateCopy(void)
+void file_select_update_copy(void)
 {
-    Ov007Work *work = gMenuWork;
+    Ov007Work *work = g_menu_work;
     Ov007MenuState *step = work->states[STATES_STEP];
-    int stepId = step->currentState;
-    int ticks = step->stateTicks;
-    unsigned char *fileUsed = work->settings->bootArgs->fileUsed;
+    int step_id = step->current_state;
+    int ticks = step->state_ticks;
+    unsigned char *file_used = work->settings->boot_args->file_used;
 
-    switch (stepId) {
+    switch (step_id) {
     case FILE_COPY_PICK:
         if (ticks == 0) {
-            InputLock_Clear(0);
-            FileSelect_ResetSlotChoice();
-            gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_COPY;
+            input_lock_clear(0);
+            file_select_reset_slot_choice();
+            g_menu_work->states[STATES_BUTTONS]->requested_state = BUTTONS_COPY;
         }
-        switch (step->stateWork) {
+        switch (step->state_work) {
         case COPY_PICK_SOURCE: {
-            int source = gMenuWork->selectedSlot;
+            int source = g_menu_work->selected_slot;
             if (source == -1)
                 return;
-            if (fileUsed[source] != 0) {
-                step->stateWork = COPY_PICK_TARGET;
+            if (file_used[source] != 0) {
+                step->state_work = COPY_PICK_TARGET;
                 return;
             }
-            MessageWindow_Open(MSGWIN_EMPTY_FILE);
-            gMenuWork->selectedSlot = -1;
-            step->stateWork = COPY_EMPTY_NOTICE;
+            message_window_open(MSGWIN_EMPTY_FILE);
+            g_menu_work->selected_slot = -1;
+            step->state_work = COPY_EMPTY_NOTICE;
             return;
         }
         case COPY_PICK_TARGET: {
-            int source = gMenuWork->selectedSlot;
+            int source = g_menu_work->selected_slot;
             if (source == -1) {
-                step->stateWork = COPY_PICK_SOURCE;
-                InputLock_Clear(0);
+                step->state_work = COPY_PICK_SOURCE;
+                input_lock_clear(0);
                 return;
             }
             {
-                int target = gMenuWork->targetSlot;
+                int target = g_menu_work->target_slot;
                 if (target == -1)
                     return;
-                if (fileUsed[target] == 0) {
-                    step->requestedState = FILE_COPY_RUN;
+                if (file_used[target] == 0) {
+                    step->requested_state = FILE_COPY_RUN;
                     return;
                 }
-                Choice_Open(MSGWIN_COPY_CONFIRM);
-                step->stateWork = COPY_CONFIRM_OVERWRITE;
+                choice_open(MSGWIN_COPY_CONFIRM);
+                step->state_work = COPY_CONFIRM_OVERWRITE;
                 return;
             }
         }
         case COPY_EMPTY_NOTICE:
-            if (MessageWindow_IsOpen() == 0)
-                step->stateWork = COPY_PICK_SOURCE;
+            if (message_window_is_open() == 0)
+                step->state_work = COPY_PICK_SOURCE;
             return;
         case COPY_CONFIRM_OVERWRITE:
-            if (Choice_GetResult() == CHOICE_YES) {
-                step->requestedState = FILE_COPY_RUN;
-                InputLock_Set(0);
+            if (choice_get_result() == CHOICE_YES) {
+                step->requested_state = FILE_COPY_RUN;
+                input_lock_set(0);
                 return;
             }
-            if (Choice_GetResult() != CHOICE_NO)
+            if (choice_get_result() != CHOICE_NO)
                 return;
-            gMenuWork->targetSlot = -1;
-            step->stateWork = COPY_PICK_SOURCE;
+            g_menu_work->target_slot = -1;
+            step->state_work = COPY_PICK_SOURCE;
             return;
         }
         break;
 
     case FILE_COPY_RUN:
         if (ticks == 0) {
-            InputLock_Set(0);
-            MessageWindow_Open(MSGWIN_COPYING);
+            input_lock_set(0);
+            message_window_open(MSGWIN_COPYING);
         }
-        switch (step->stateWork) {
+        switch (step->state_work) {
         case COPY_RUN_START: {
             int result;
-            if (MessageWindow_IsShown() == 0)
+            if (message_window_is_shown() == 0)
                 return;
-            result = gMenuWork->callback(
-                ((int(*)[3])sCopyTargetItemIds)[gMenuWork->selectedSlot][gMenuWork->targetSlot]);
-            FileSelect_CountStars();
+            result = g_menu_work->callback(
+                ((int(*)[3])s_copy_target_item_ids)[g_menu_work->selected_slot][g_menu_work->target_slot]);
+            file_select_count_stars();
             switch (result) {
             case SAVE_OK:
-                step->stateWork = COPY_RUN_DONE;
+                step->state_work = COPY_RUN_DONE;
                 return;
             case SAVE_FAILED:
-                step->stateWork = COPY_RUN_FAILED;
+                step->state_work = COPY_RUN_FAILED;
                 return;
             case SAVE_CARD_ERROR:
                 OS_Terminate();
@@ -122,39 +122,39 @@ void FileSelect_UpdateCopy(void)
         case COPY_RUN_DONE:
         case COPY_RUN_FAILED: {
             int copied;
-            if (MessageWindow_IsOpen() != 0)
+            if (message_window_is_open() != 0)
                 return;
-            copied = (step->stateWork == COPY_RUN_DONE);
-            MessageWindow_Open(copied ? MSGWIN_COPY_DONE : gMenuWork->targetSlot + MSGWIN_COPY_FAILED_FILE_A);
-            gMenuWork->targetSlot = -1;
-            gMenuWork->selectedSlot = gMenuWork->targetSlot;
-            step->stateWork = copied ? COPY_RUN_WAIT_CLOSE : COPY_RUN_WAIT_PRESS;
+            copied = (step->state_work == COPY_RUN_DONE);
+            message_window_open(copied ? MSGWIN_COPY_DONE : g_menu_work->target_slot + MSGWIN_COPY_FAILED_FILE_A);
+            g_menu_work->target_slot = -1;
+            g_menu_work->selected_slot = g_menu_work->target_slot;
+            step->state_work = copied ? COPY_RUN_WAIT_CLOSE : COPY_RUN_WAIT_PRESS;
             return;
         }
         case COPY_RUN_WAIT_PRESS:
-            if (MessageWindow_IsShown() == 0)
+            if (message_window_is_shown() == 0)
                 return;
             {
-                Ov007Pad *pad = gMenuWork->pad;
-                unsigned short prevKeys = pad->prevKeys;
+                Ov007Pad *pad = g_menu_work->pad;
+                unsigned short prev_keys = pad->prev_keys;
                 unsigned short keys = pad->keys;
-                if ((keys & ~prevKeys) == 0) {
-                    Ov007Touch *touch = gMenuWork->touch;
+                if ((keys & ~prev_keys) == 0) {
+                    Ov007Touch *touch = g_menu_work->touch;
                     if (touch->cur.touch == 0)
                         return;
                     if (touch->prev.touch != 0)
                         return;
-                    if (touch->releasedFrames < 1)
+                    if (touch->released_frames < 1)
                         return;
                 }
-                MenuSound_Play(MENU_SOUND_COPY_CANCEL);
-                MessageWindow_Close();
-                step->stateWork = COPY_RUN_WAIT_CLOSE;
+                menu_sound_play(MENU_SOUND_COPY_CANCEL);
+                message_window_close();
+                step->state_work = COPY_RUN_WAIT_CLOSE;
                 return;
             }
         case COPY_RUN_WAIT_CLOSE:
-            if (MessageWindow_IsOpen() == 0)
-                step->requestedState = FILE_COPY_PICK;
+            if (message_window_is_open() == 0)
+                step->requested_state = FILE_COPY_PICK;
             return;
         }
         break;

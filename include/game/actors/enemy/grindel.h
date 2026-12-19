@@ -10,16 +10,16 @@
 struct daDkk_c : daDsnBase_c {
     virtual ~daDkk_c() {}
 
-    int InitResources();
+    int init_resources();
     int Behavior();
-    int OnAimedAtWithEgg();
+    int on_aimed_at_with_egg();
 
-    int StateTurn();
-    void StateLandPause();
-    void StateFall();
+    int state_turn();
+    void state_land_pause();
+    void state_fall();
 };
 
-typedef char daDkk_c_size_must_be_0x3a0[sizeof(daDkk_c) == 0x3a0 ? 1 : -1];
+typedef char DaDkkCSizeMustBe0x3a0[sizeof(daDkk_c) == 0x3a0 ? 1 : -1];
 
 #endif
 

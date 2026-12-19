@@ -1,4 +1,4 @@
-enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
+enum DSMgBscAssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 
 #include "minigame/lucky_stars.h"
 
@@ -38,247 +38,247 @@ enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 #include "minigame/minigame_limits.h"
 #include "minigame/minigame_banner_ids.h"
 
-int sBscBigSmallNcgByLanguage[5] = {178, 180, 175, 176, 177};
+int s_bsc_big_small_ncg_by_language[5] = {178, 180, 175, 176, 177};
 
-int sBscLaneX[2] = {0x58000, 0xa8000};
+int s_bsc_lane_x[2] = {0x58000, 0xa8000};
 
-OamAttr sBscCardSprite0[2] = {{0x00e8, 0x81f0, 0x0000, 0x0000},
+OamAttr s_bsc_card_sprite0[2] = {{0x00e8, 0x81f0, 0x0000, 0x0000},
                                   {0x4008, 0x81f0, 0x0080, 0xffff}};
-OamAttr sBscCardSprite2[2] = {{0x80e8, 0x41fc, 0x101e, 0x0000},
+OamAttr s_bsc_card_sprite2[2] = {{0x80e8, 0x41fc, 0x101e, 0x0000},
                                   {0x8008, 0x01fc, 0x109e, 0xffff}};
-OamAttr sBscCardSprite3[2] = {{0x80e8, 0x81f8, 0x100a, 0x0000},
+OamAttr s_bsc_card_sprite3[2] = {{0x80e8, 0x81f8, 0x100a, 0x0000},
                                   {0x0008, 0x41f8, 0x108a, 0xffff}};
-OamAttr sBscCardSprite4[2] = {{0x00e8, 0x81f0, 0x1006, 0x0000},
+OamAttr s_bsc_card_sprite4[2] = {{0x00e8, 0x81f0, 0x1006, 0x0000},
                                   {0x4008, 0x81f0, 0x1086, 0xffff}};
-OamAttr sBscCardSprite6[2] = {{0x00e8, 0x81f0, 0x100c, 0x0000},
+OamAttr s_bsc_card_sprite6[2] = {{0x00e8, 0x81f0, 0x100c, 0x0000},
                                   {0x4008, 0x81f0, 0x108c, 0xffff}};
-OamAttr sBscCardSprite7[2] = {{0x80e8, 0x81f8, 0x1016, 0x0000},
+OamAttr s_bsc_card_sprite7[2] = {{0x80e8, 0x81f8, 0x1016, 0x0000},
                                   {0x0008, 0x41f8, 0x1096, 0xffff}};
-OamAttr sBscCardSprite8[2] = {{0x00e8, 0x81f0, 0x1012, 0x0000},
+OamAttr s_bsc_card_sprite8[2] = {{0x00e8, 0x81f0, 0x1012, 0x0000},
                                   {0x4008, 0x81f0, 0x1092, 0xffff}};
-OamAttr sBscCardSprite9[2] = {{0x80e8, 0x81f8, 0x101c, 0x0000},
+OamAttr s_bsc_card_sprite9[2] = {{0x80e8, 0x81f8, 0x101c, 0x0000},
                                   {0x0008, 0x41f8, 0x109c, 0xffff}};
-OamAttr sBscCardSprite10[2] = {{0x00e8, 0x81f0, 0x1018, 0x0000},
+OamAttr s_bsc_card_sprite10[2] = {{0x00e8, 0x81f0, 0x1018, 0x0000},
                                   {0x4008, 0x81f0, 0x1098, 0xffff}};
-OamAttr sBscCardSprite11[2] = {{0x80e8, 0x81f8, 0x10c4, 0x0000},
+OamAttr s_bsc_card_sprite11[2] = {{0x80e8, 0x81f8, 0x10c4, 0x0000},
                                   {0x0008, 0x41f8, 0x1144, 0xffff}};
-OamAttr sBscCardSprite5[2] = {{0x80e8, 0x81f8, 0x1010, 0x0000},
+OamAttr s_bsc_card_sprite5[2] = {{0x80e8, 0x81f8, 0x1010, 0x0000},
                                   {0x0008, 0x41f8, 0x1090, 0xffff}};
-OamAttr sBscCardSprite12[2] = {{0x00e8, 0x81f0, 0x10c0, 0x0000},
+OamAttr s_bsc_card_sprite12[2] = {{0x00e8, 0x81f0, 0x10c0, 0x0000},
                                   {0x4008, 0x81f0, 0x1140, 0xffff}};
-OamAttr sBscCardSprite1[2] = {{0x80e8, 0x81f8, 0x0004, 0x0000},
+OamAttr s_bsc_card_sprite1[2] = {{0x80e8, 0x81f8, 0x0004, 0x0000},
                                   {0x0008, 0x41f8, 0x0084, 0xffff}};
 
-OamAttr *sBscCardSprites[13] = {
-    sBscCardSprite0, sBscCardSprite1, sBscCardSprite2, sBscCardSprite3,
-    sBscCardSprite4, sBscCardSprite5, sBscCardSprite6, sBscCardSprite7,
-    sBscCardSprite8, sBscCardSprite9, sBscCardSprite10, sBscCardSprite11,
-    sBscCardSprite12,
+OamAttr *s_bsc_card_sprites[13] = {
+    s_bsc_card_sprite0, s_bsc_card_sprite1, s_bsc_card_sprite2, s_bsc_card_sprite3,
+    s_bsc_card_sprite4, s_bsc_card_sprite5, s_bsc_card_sprite6, s_bsc_card_sprite7,
+    s_bsc_card_sprite8, s_bsc_card_sprite9, s_bsc_card_sprite10, s_bsc_card_sprite11,
+    s_bsc_card_sprite12,
 };
 
-typedef void (dScMgBSC_c::*StateHandler)();
-extern StateHandler sBSCStateTable[];
+typedef void (dScMgBSC_c::*state_handler)();
+extern state_handler s_bsc_state_table[];
 
 extern "C" {
-extern short gMgCoinsStatus;
-extern int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step);
-extern void Mg_ResumeSharedState(void);
-extern int gMgCoinsInPlay;
-extern void Mg_SubmitScore(int self);
-extern void Mg_SetSharedState(int v);
-extern void Mg_SaveRecordPair(int a, int b);
-extern int sMgCoinsBetPlaced;
-extern void FreeGfxSlotsById(int arg);
-void Hud_RenderSprite(OamAttr *sprite, int x, int y, int a3, int a4);
-extern unsigned char gMainScreenLayers;
-extern int gFrameStep;
-extern s32 GetGameLanguage(void);
-extern u32 LoadCompressedFileAt(int fileID, void *target);
-extern void *LoadFile(int handle);
+extern short g_mg_coins_status;
+extern int approach_asymptotic_min_step(int *ptr, int target, int rate, int limit, int step);
+extern void mg_resume_shared_state(void);
+extern int g_mg_coins_in_play;
+extern void mg_submit_score(int self);
+extern void mg_set_shared_state(int v);
+extern void mg_save_record_pair(int a, int b);
+extern int s_mg_coins_bet_placed;
+extern void free_gfx_slots_by_id(int arg);
+void hud_render_sprite(OamAttr *sprite, int x, int y, int a3, int a4);
+extern unsigned char g_main_screen_layers;
+extern int g_frame_step;
+extern s32 get_game_language(void);
+extern u32 load_compressed_file_at(int fileID, void *target);
+extern void *load_file(int handle);
 }
-extern void MgCoins_StartPayout(int x);
-extern void MgCoins_StartLose(void);
-extern void MgCoins_Reset(void);
-void MgCoins_Update(void);
-extern void LoadCard2SubBg3(void *);
+extern void mg_coins_start_payout(int x);
+extern void mg_coins_start_lose(void);
+extern void mg_coins_reset(void);
+void mg_coins_update(void);
+extern void load_card2_sub_bg3(void *);
 
 namespace Sound {
-void PlayBank2_2D(u32 id);
+void play_bank2_2_d(u32 id);
 }
 
-void *dScMgBSC_c_classInit() {
+void *d_sc_mg_bsc_c_class_init() {
     return new dScMgBSC_c;
 }
 
-BaseSpawnInfo<void> g_profile_MG_BS_CARD = {dScMgBSC_c_classInit, 0x184, 0x184};
+BaseSpawnInfo<void> g_profile_mg_bs_card = {d_sc_mg_bsc_c_class_init, 0x184, 0x184};
 
-s32 dScMgBSC_c::InitResources() {
-    void *paletteData;
-    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    LoadCard2SubBg3(this);
-    LoadCompressedFileAt(sBscBigSmallNcgByLanguage[GetGameLanguage()], G2S_GetOBJCharPtr());
-    paletteData = LoadFile(ASSET_D_2D_MG_BIG_SMALL_NCL_BIN);
-    GXS_LoadOBJPltt(paletteData, 0, BSC_OBJ_PLTT_BYTES);
-    Deallocate(paletteData);
-    Camera_InitDealerView(&mCamera);
-    if (mDealer.Load() == 0)
+s32 dScMgBSC_c::init_resources() {
+    void *palette_data;
+    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+    load_card2_sub_bg3(this);
+    load_compressed_file_at(s_bsc_big_small_ncg_by_language[get_game_language()], G2S_GetOBJCharPtr());
+    palette_data = load_file(ASSET_D_2D_MG_BIG_SMALL_NCL_BIN);
+    GXS_LoadOBJPltt(palette_data, 0, BSC_OBJ_PLTT_BYTES);
+    deallocate(palette_data);
+    camera_init_dealer_view(&m_camera);
+    if (m_dealer.Load() == 0)
         return 0;
-    Mg_SetTopScreenYOffset(BSC_TOP_SCREEN_Y_OFFSET);
-    Mg_PlaceBannersOnTopScreen();
-    gFrameStep = 1;
-    mCredits = Mg_GetSavedRecord0();
-    mCreditsShown = mCredits;
-    this->StartRound(MG_STATE_RETRY_PROMPT);
+    mg_set_top_screen_y_offset(BSC_TOP_SCREEN_Y_OFFSET);
+    mg_place_banners_on_top_screen();
+    g_frame_step = 1;
+    m_credits = mg_get_saved_record0();
+    m_credits_shown = m_credits;
+    this->start_round(MG_STATE_RETRY_PROMPT);
     return 1;
 }
 
 s32 dScMgBSC_c::Behavior() {
-    (this->*sBSCStateTable[mState])();
-    MgCoins_Update();
-    mDealer.Update();
+    (this->*s_bsc_state_table[m_state])();
+    mg_coins_update();
+    m_dealer.Update();
     return 1;
 }
 
 s32 dScMgBSC_c::Render() {
-    int cardIndex;
+    int card_index;
 
-    Camera_InitDealerView(&mCamera);
-    if (mState >= STATE_WAIT_DEAL) {
-        for (cardIndex = 0; cardIndex < BSC_NUM_CARDS; cardIndex++) {
-            if (mCardFrame[cardIndex] < BSC_FLIP_FRAMES) {
-                Hud_RenderSprite(sBscCardSprites[mCardFrame[cardIndex]],
-                                 mCardPos[cardIndex].x >> 12, mCardPos[cardIndex].y >> 12, -1, -1);
+    camera_init_dealer_view(&m_camera);
+    if (m_state >= STATE_WAIT_DEAL) {
+        for (card_index = 0; card_index < BSC_NUM_CARDS; card_index++) {
+            if (m_card_frame[card_index] < BSC_FLIP_FRAMES) {
+                hud_render_sprite(s_bsc_card_sprites[m_card_frame[card_index]],
+                                 m_card_pos[card_index].x >> 12, m_card_pos[card_index].y >> 12, -1, -1);
             } else {
-                Hud_RenderSprite(sBscCardSprites[mCardFrame[cardIndex] + mCardValue[cardIndex] * 2],
-                                 mCardPos[cardIndex].x >> 12, mCardPos[cardIndex].y >> 12, -1, -1);
+                hud_render_sprite(s_bsc_card_sprites[m_card_frame[card_index] + m_card_value[card_index] * 2],
+                                 m_card_pos[card_index].x >> 12, m_card_pos[card_index].y >> 12, -1, -1);
             }
         }
     }
-    MgCoins_Draw();
-    DrawCredits(BSC_CREDITS_X, BSC_CREDITS_Y, 0);
-    DrawScoreTally(BSC_TALLY_X, BSC_TALLY_Y, 1);
-    mDealer.Draw();
+    mg_coins_draw();
+    draw_credits(BSC_CREDITS_X, BSC_CREDITS_Y, 0);
+    draw_score_tally(BSC_TALLY_X, BSC_TALLY_Y, 1);
+    m_dealer.Draw();
     return 1;
 }
 
-void dScMgBSC_c::StartRound(int mode) {
+void dScMgBSC_c::start_round(int mode) {
     if (mode != MG_STATE_WIN && mode != MG_STATE_LOSE && mode == MG_STATE_RETRY_PROMPT) {
-        mHudScore = Mg_GetSavedRecord1();
-        Mg_SubmitScore(mHudScore);
+        m_hud_score = mg_get_saved_record1();
+        mg_submit_score(m_hud_score);
     }
-    MgCoins_Reset();
-    gMgCoinsShowDelta = 1;
-    mState = STATE_DEAL_CARDS;
+    mg_coins_reset();
+    g_mg_coins_show_delta = 1;
+    m_state = STATE_DEAL_CARDS;
 }
 
-s32 dScMgBSC_c::CanEndState(int mode) {
+s32 dScMgBSC_c::can_end_state(int mode) {
     int state;
-    if (mState == STATE_WAIT_RESULT) {
-        if (mDealer.IsIdle() != 0) {
+    if (m_state == STATE_WAIT_RESULT) {
+        if (m_dealer.is_idle() != 0) {
             if (mode == MG_STATE_WIN) {
-                FreeGfxSlotsById(MG_BANNER_NONE);
-                mState = STATE_WAIT_WIN;
+                free_gfx_slots_by_id(MG_BANNER_NONE);
+                m_state = STATE_WAIT_WIN;
             } else if (mode == MG_STATE_LOSE) {
-                FreeGfxSlotsById(MG_BANNER_NONE);
-                mState = STATE_WAIT_LOSE;
+                free_gfx_slots_by_id(MG_BANNER_NONE);
+                m_state = STATE_WAIT_LOSE;
             }
         } else {
             return 0;
         }
     }
-    state = mState;
-    if (state < STATE_WAIT_COINS || gMgCoinsStatus != 1)
+    state = m_state;
+    if (state < STATE_WAIT_COINS || g_mg_coins_status != 1)
         return 0;
-    if (state == STATE_WAIT_COINS && gMgCoinsStatus == 1)
-        Mg_SaveRecordPair(mCredits, mHudScore);
+    if (state == STATE_WAIT_COINS && g_mg_coins_status == 1)
+        mg_save_record_pair(m_credits, m_hud_score);
     return 1;
 }
 
-void dScMgBSC_c::OnDealDone() {
-    int score = mHudScore;
+void dScMgBSC_c::on_deal_done() {
+    int score = m_hud_score;
     u32 tier = score / BSC_SCORE_PER_TIER;
     if (tier > BSC_MAX_TIER) {
         tier = BSC_MAX_TIER;
     }
-    MgCoins_RaiseBet(tier + 1);
+    mg_coins_raise_bet(tier + 1);
 }
 
-void dScMgBSC_c::StateDealCards() {
-    unsigned char valueUsed[BSC_NUM_VALUES];
-    int valueIndex;
-    int cardIndex;
-    unsigned char cardValue;
+void dScMgBSC_c::state_deal_cards() {
+    unsigned char value_used[BSC_NUM_VALUES];
+    int value_index;
+    int card_index;
+    unsigned char card_value;
 
-    for (valueIndex = 0; valueIndex < BSC_NUM_VALUES; valueIndex++)
-        valueUsed[valueIndex] = 0;
+    for (value_index = 0; value_index < BSC_NUM_VALUES; value_index++)
+        value_used[value_index] = 0;
 
-    for (cardIndex = 0; cardIndex < BSC_NUM_CARDS; cardIndex++) {
-        mCardPos[cardIndex].x = FX32_CONST(128);
-        mCardPos[cardIndex].y = -FX32_CONST(64);
-        cardValue = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % BSC_NUM_VALUES;
+    for (card_index = 0; card_index < BSC_NUM_CARDS; card_index++) {
+        m_card_pos[card_index].x = FX32_CONST(128);
+        m_card_pos[card_index].y = -FX32_CONST(64);
+        card_value = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) % BSC_NUM_VALUES;
         for (;;) {
-            if (valueUsed[cardValue] == 0) {
-                mCardValue[cardIndex] = cardValue;
-                valueUsed[cardValue] = 1;
+            if (value_used[card_value] == 0) {
+                m_card_value[card_index] = card_value;
+                value_used[card_value] = 1;
                 break;
             }
-            cardValue++;
-            cardValue %= BSC_NUM_VALUES;
+            card_value++;
+            card_value %= BSC_NUM_VALUES;
         }
-        mCardFrame[cardIndex] = 0;
+        m_card_frame[card_index] = 0;
     }
 
-    mOtherCard = 0;
-    mChosenCard = 1;
-    mCardsDealt = 0;
-    mDealer.StartShuffle(3 , BSC_NUM_CARDS , &mCardsDealt);
+    m_other_card = 0;
+    m_chosen_card = 1;
+    m_cards_dealt = 0;
+    m_dealer.start_shuffle(3 , BSC_NUM_CARDS , &m_cards_dealt);
 
-    if (mPromptBlinkCount == 0) {
-        mPromptEnabled = 1;
-        mPromptBlinkCount = 1;
-        mPromptBlinkTimer = 0;
+    if (m_prompt_blink_count == 0) {
+        m_prompt_enabled = 1;
+        m_prompt_blink_count = 1;
+        m_prompt_blink_timer = 0;
     }
 
-    mState += 1;
+    m_state += 1;
 }
 
-void dScMgBSC_c::StateWaitDeal() {
-    int cardIndex;
-    int cardsArrived;
-    int xReached;
+void dScMgBSC_c::state_wait_deal() {
+    int card_index;
+    int cards_arrived;
+    int x_reached;
 
-    cardsArrived = 0;
-    for (cardIndex = 0; cardIndex < mCardsDealt; cardIndex++) {
-        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], BSC_APPROACH_RATE, FX32_CONST(16),
+    cards_arrived = 0;
+    for (card_index = 0; card_index < m_cards_dealt; card_index++) {
+        if (approach_asymptotic_min_step(&m_card_pos[card_index].x, s_bsc_lane_x[card_index], BSC_APPROACH_RATE, FX32_CONST(16),
                                    BSC_APPROACH_MIN_STEP) == 0)
-            xReached = 1;
+            x_reached = 1;
         else
-            xReached = 0;
+            x_reached = 0;
 
-        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].y, BSC_CARD_Y, BSC_APPROACH_RATE, FX32_CONST(16), BSC_APPROACH_MIN_STEP) == 0) {
-            if (xReached != 0)
-                cardsArrived++;
+        if (approach_asymptotic_min_step(&m_card_pos[card_index].y, BSC_CARD_Y, BSC_APPROACH_RATE, FX32_CONST(16), BSC_APPROACH_MIN_STEP) == 0) {
+            if (x_reached != 0)
+                cards_arrived++;
         }
     }
 
-    if (cardsArrived < BSC_NUM_CARDS)
+    if (cards_arrived < BSC_NUM_CARDS)
         return;
-    mState++;
+    m_state++;
 }
 
-void dScMgBSC_c::StateChooseCard() {
-    unsigned int playerSlot = gActivePlayerSlot;
-    int touchPressed = 0;
+void dScMgBSC_c::state_choose_card() {
+    unsigned int player_slot = g_active_player_slot;
+    int touch_pressed = 0;
     int lane;
-    if (gTouchInfo[playerSlot].held != 0) {
-        if (gTouchInfo[playerSlot].edge != 0)
-            touchPressed = 1;
+    if (g_touch_info[player_slot].held != 0) {
+        if (g_touch_info[player_slot].edge != 0)
+            touch_pressed = 1;
     }
-    if (touchPressed == 0)
+    if (touch_pressed == 0)
         return;
     for (lane = 0; lane < BSC_NUM_CARDS; lane++) {
-        int dx = gTouchInfo[gActivePlayerSlot].x - (sBscLaneX[lane] >> 12);
-        int dy = gTouchInfo[gActivePlayerSlot].y - (BSC_CARD_Y >> 12);
+        int dx = g_touch_info[g_active_player_slot].x - (s_bsc_lane_x[lane] >> 12);
+        int dy = g_touch_info[g_active_player_slot].y - (BSC_CARD_Y >> 12);
         if (dx < -BSC_TOUCH_HALF_W)
             continue;
         if (dx > BSC_TOUCH_HALF_W)
@@ -287,150 +287,150 @@ void dScMgBSC_c::StateChooseCard() {
             continue;
         if (dy > BSC_TOUCH_HALF_H)
             continue;
-        mChosenCard = lane;
-        mOtherCard = lane ^ 1;
-        mRevealTick = 0;
-        mState += 1;
-        sMgCoinsBetPlaced = 1;
-        Sound::PlayBank2_2D(NCS_SE_MGM_C_TOUCH);
+        m_chosen_card = lane;
+        m_other_card = lane ^ 1;
+        m_reveal_tick = 0;
+        m_state += 1;
+        s_mg_coins_bet_placed = 1;
+        Sound::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
     }
 }
 
-void dScMgBSC_c::StateMoveCards() {
-    int chosenArrived = ApproachLinear(mCardPos[mChosenCard].y, FX32_CONST(144), FX32_CONST(4)) & 1;
-    int otherArrived = ApproachLinear(mCardPos[mOtherCard].y, FX32_CONST(48), FX32_CONST(4)) & 1;
+void dScMgBSC_c::state_move_cards() {
+    int chosen_arrived = approach_linear(m_card_pos[m_chosen_card].y, FX32_CONST(144), FX32_CONST(4)) & 1;
+    int other_arrived = approach_linear(m_card_pos[m_other_card].y, FX32_CONST(48), FX32_CONST(4)) & 1;
 
-    if (chosenArrived == 0)
+    if (chosen_arrived == 0)
         return;
-    if (otherArrived == 0)
+    if (other_arrived == 0)
         return;
 
-    mStateTimer = BSC_HALF_SECOND_FRAMES;
-    mState += 1;
+    m_state_timer = BSC_HALF_SECOND_FRAMES;
+    m_state += 1;
 }
 
-void dScMgBSC_c::StateWaitMove() {
-    mStateTimer = mStateTimer - 1;
-    if (mStateTimer > 0)
+void dScMgBSC_c::state_wait_move() {
+    m_state_timer = m_state_timer - 1;
+    if (m_state_timer > 0)
         return;
-    Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_LS);
-    mState = mState + 1;
+    Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_LS);
+    m_state = m_state + 1;
 }
 
-void dScMgBSC_c::StateRevealCards() {
-    int cardIndex;
-    mRevealTick += 1;
-    if (mRevealTick < BSC_REVEAL_TICKS)
+void dScMgBSC_c::state_reveal_cards() {
+    int card_index;
+    m_reveal_tick += 1;
+    if (m_reveal_tick < BSC_REVEAL_TICKS)
         return;
-    mRevealTick = 0;
-    for (cardIndex = 0; cardIndex < BSC_NUM_CARDS; cardIndex++)
-        mCardFrame[cardIndex] += 1;
-    if (mCardFrame[mOtherCard] < BSC_REVEAL_FRAMES)
+    m_reveal_tick = 0;
+    for (card_index = 0; card_index < BSC_NUM_CARDS; card_index++)
+        m_card_frame[card_index] += 1;
+    if (m_card_frame[m_other_card] < BSC_REVEAL_FRAMES)
         return;
-    mStateTimer = BSC_HALF_SECOND_FRAMES;
-    mState += 1;
-    mPromptEnabled = 0;
+    m_state_timer = BSC_HALF_SECOND_FRAMES;
+    m_state += 1;
+    m_prompt_enabled = 0;
     {
-        u8 chosenValue = mCardValue[mChosenCard];
-        u8 otherValue = mCardValue[mOtherCard];
-        int credits = mCredits;
-        int score = mHudScore;
-        if (chosenValue > otherValue) {
-            credits += gMgCoinsInPlay * 2;
+        u8 chosen_value = m_card_value[m_chosen_card];
+        u8 other_value = m_card_value[m_other_card];
+        int credits = m_credits;
+        int score = m_hud_score;
+        if (chosen_value > other_value) {
+            credits += g_mg_coins_in_play * 2;
             score = score + 1;
         } else {
             score = score - 1;
         }
-        Mg_SaveRecordPair(credits, score);
+        mg_save_record_pair(credits, score);
     }
 }
 
-void dScMgBSC_c::StateJudgeCards() {
+void dScMgBSC_c::state_judge_cards() {
     int *score;
 
-    mStateTimer = mStateTimer - 1;
-    if (mStateTimer > 0)
+    m_state_timer = m_state_timer - 1;
+    if (m_state_timer > 0)
         return;
 
-    if (mCardValue[mChosenCard] > mCardValue[mOtherCard]) {
-        if (mHudScore < MG_COUNTER_MAX) {
-            score = &mHudScore;
+    if (m_card_value[m_chosen_card] > m_card_value[m_other_card]) {
+        if (m_hud_score < MG_COUNTER_MAX) {
+            score = &m_hud_score;
             *score = *score + 1;
         }
-        if (mHudScore > mBestHudScore)
-            mBestHudScore = mHudScore;
-        Mg_SubmitScore(mHudScore);
-        Mg_SetSharedState(MG_STATE_WIN);
-        mDealer.PlayWin();
-        mState = STATE_WAIT_RESULT;
+        if (m_hud_score > m_best_hud_score)
+            m_best_hud_score = m_hud_score;
+        mg_submit_score(m_hud_score);
+        mg_set_shared_state(MG_STATE_WIN);
+        m_dealer.play_win();
+        m_state = STATE_WAIT_RESULT;
     } else {
-        if (mHudScore > 0) {
-            score = &mHudScore;
+        if (m_hud_score > 0) {
+            score = &m_hud_score;
             *score = *score - 1;
         }
-        Mg_SetSharedState(MG_STATE_LOSE);
-        mDealer.PlayLose();
-        mState = STATE_WAIT_RESULT;
+        mg_set_shared_state(MG_STATE_LOSE);
+        m_dealer.play_lose();
+        m_state = STATE_WAIT_RESULT;
     }
 }
 
-void dScMgBSC_c::StateTableReaction() {
-    if (mState == STATE_WIN_REACTION) {
-        mDealer.PlayWin();
-        mState = STATE_WAIT_WIN;
+void dScMgBSC_c::state_table_reaction() {
+    if (m_state == STATE_WIN_REACTION) {
+        m_dealer.play_win();
+        m_state = STATE_WAIT_WIN;
     } else {
-        mDealer.PlayLose();
-        mState = STATE_WAIT_LOSE;
+        m_dealer.play_lose();
+        m_state = STATE_WAIT_LOSE;
     }
 }
 
-void dScMgBSC_c::StateWaitTable() {
-    if (mDealer.IsIdle() == 0)
+void dScMgBSC_c::state_wait_table() {
+    if (m_dealer.is_idle() == 0)
         return;
-    if (mState == STATE_WAIT_WIN) {
-        MgCoins_StartPayout(gMgCoinsInPlay << 1);
-        mState = STATE_WAIT_COINS;
+    if (m_state == STATE_WAIT_WIN) {
+        mg_coins_start_payout(g_mg_coins_in_play << 1);
+        m_state = STATE_WAIT_COINS;
     } else {
-        MgCoins_StartLose();
-        mState = STATE_RETURN_CARDS;
+        mg_coins_start_lose();
+        m_state = STATE_RETURN_CARDS;
     }
 }
 
-void dScMgBSC_c::StateReturnCards() {
-    int cardsReturned;
-    int cardIndex;
-    Vector2 *cardPos;
+void dScMgBSC_c::state_return_cards() {
+    int cards_returned;
+    int card_index;
+    Vector2 *card_pos;
 
-    if (gMgCoinsStatus != 1) {
+    if (g_mg_coins_status != 1) {
         return;
     }
-    if (mCredits <= 0) {
-        cardsReturned = 0;
-        cardIndex = 0;
-        if (mCardsDealt > 0) {
-            cardPos = &mCardPos[0];
+    if (m_credits <= 0) {
+        cards_returned = 0;
+        card_index = 0;
+        if (m_cards_dealt > 0) {
+            card_pos = &m_card_pos[0];
             do {
-                if (ApproachAsymptoticMinStep((int *)cardPos, -BSC_CARD_OFF_X, BSC_APPROACH_RATE, FX32_CONST(12), BSC_APPROACH_MIN_STEP) == 0) {
-                    cardsReturned++;
+                if (approach_asymptotic_min_step((int *)card_pos, -BSC_CARD_OFF_X, BSC_APPROACH_RATE, FX32_CONST(12), BSC_APPROACH_MIN_STEP) == 0) {
+                    cards_returned++;
                 }
-                cardIndex++;
-                cardPos++;
-            } while (cardIndex < mCardsDealt);
+                card_index++;
+                card_pos++;
+            } while (card_index < m_cards_dealt);
         }
-        if (cardsReturned < BSC_NUM_CARDS) {
+        if (cards_returned < BSC_NUM_CARDS) {
             return;
         }
     }
-    Mg_ResumeSharedState();
-    mState = STATE_WAIT_COINS;
+    mg_resume_shared_state();
+    m_state = STATE_WAIT_COINS;
 }
 
-void dScMgBSC_c::StateDone() {}
+void dScMgBSC_c::state_done() {}
 
-StateHandler sBSCStateTable[14] = {
-    &dScMgBSC_c::StateDealCards,  &dScMgBSC_c::StateWaitDeal,      &dScMgBSC_c::StateChooseCard,
-    &dScMgBSC_c::StateMoveCards,  &dScMgBSC_c::StateWaitMove,      &dScMgBSC_c::StateRevealCards,
-    &dScMgBSC_c::StateJudgeCards, &dScMgBSC_c::StateTableReaction, &dScMgBSC_c::StateTableReaction,
-    &dScMgBSC_c::StateWaitTable,  &dScMgBSC_c::StateWaitTable,     &dScMgBSC_c::StateReturnCards,
-    &dScMgBSC_c::StateDone,       &dScMgBSC_c::StateDone,
+state_handler s_bsc_state_table[14] = {
+    &dScMgBSC_c::state_deal_cards,  &dScMgBSC_c::state_wait_deal,      &dScMgBSC_c::state_choose_card,
+    &dScMgBSC_c::state_move_cards,  &dScMgBSC_c::state_wait_move,      &dScMgBSC_c::state_reveal_cards,
+    &dScMgBSC_c::state_judge_cards, &dScMgBSC_c::state_table_reaction, &dScMgBSC_c::state_table_reaction,
+    &dScMgBSC_c::state_wait_table,  &dScMgBSC_c::state_wait_table,     &dScMgBSC_c::state_return_cards,
+    &dScMgBSC_c::state_done,       &dScMgBSC_c::state_done,
 };

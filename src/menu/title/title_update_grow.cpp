@@ -10,27 +10,27 @@
 #define TITLE_GROW_END_FRAME 30
 #define TITLE_GROW_OVERSHOOT 0x7d0
 
-void Title_UpdateGrow(void)
+void title_update_grow(void)
 {
-    int ticks = gMenuWork->states[STATES_STEP]->stateTicks;
+    int ticks = g_menu_work->states[STATES_STEP]->state_ticks;
     if (ticks == 0)
-        Title_StartModelAnim(0, 0, -1);
+        title_start_model_anim(0, 0, -1);
 
     if (ticks == TITLE_GROW_RISE_FRAMES)
-        gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_TITLE;
+        g_menu_work->states[STATES_BUTTONS]->requested_state = BUTTONS_TITLE;
 
     if (ticks >= 0 && ticks <= TITLE_GROW_RISE_FRAMES) {
-        int rise = ProgressRatio(ticks, TITLE_GROW_RISE_FRAMES);
-        int riseSquared = (fx32)(((fx64)rise * rise) >> FX32_SHIFT);
-        gMenuWork->modelGrowth = FX_MUL(riseSquared, FX32_ONE + TITLE_GROW_OVERSHOOT);
+        int rise = progress_ratio(ticks, TITLE_GROW_RISE_FRAMES);
+        int rise_squared = (fx32)(((fx64)rise * rise) >> FX32_SHIFT);
+        g_menu_work->model_growth = FX_MUL(rise_squared, FX32_ONE + TITLE_GROW_OVERSHOOT);
     } else if (ticks <= TITLE_GROW_END_FRAME) {
-        int fall = FX32_CONST(1.0) - RangeRatio(ticks, TITLE_GROW_RISE_FRAMES, TITLE_GROW_END_FRAME);
-        int fallSquared = (fx32)(((fx64)fall * fall) >> FX32_SHIFT);
-        gMenuWork->modelGrowth = FX_MUL(fallSquared, TITLE_GROW_OVERSHOOT) + FX32_ONE;
+        int fall = FX32_CONST(1.0) - range_ratio(ticks, TITLE_GROW_RISE_FRAMES, TITLE_GROW_END_FRAME);
+        int fall_squared = (fx32)(((fx64)fall * fall) >> FX32_SHIFT);
+        g_menu_work->model_growth = FX_MUL(fall_squared, TITLE_GROW_OVERSHOOT) + FX32_ONE;
     } else {
-        gMenuWork->states[STATES_STEP]->requestedState = TITLE_IDLE;
+        g_menu_work->states[STATES_STEP]->requested_state = TITLE_IDLE;
     }
 
-    if (gMenuWork->figureIndex == 1)
-        gMenuWork->modelGrowth = FX32_ONE;
+    if (g_menu_work->figure_index == 1)
+        g_menu_work->model_growth = FX32_ONE;
 }

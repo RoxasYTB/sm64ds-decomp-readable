@@ -7,16 +7,16 @@
 extern "C" {
 #endif
 
-extern const char *gFailedFileCallName;
+extern const char *g_failed_file_call_name;
 
-int AllocAssetHandleTable(int);
-void SetAssetHandleFileID(unsigned int, int);
-int ConvertPathToFileID(const char *);
-void InitializeAssetHandleTable(void);
+int alloc_asset_handle_table(int);
+void set_asset_handle_file_id(unsigned int, int);
+int convert_path_to_file_id(const char *);
+void initialize_asset_handle_table(void);
 
-void LoadOverlay(int);
-void UnloadOverlay(int);
-void ResetOverlaySlots(void);
+void load_overlay(int);
+void unload_overlay(int);
+void reset_overlay_slots(void);
 
 #ifdef __cplusplus
 }

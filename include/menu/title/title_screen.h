@@ -9,38 +9,38 @@
 extern "C" {
 #endif
 
-extern int gOpeningTouchTick;
-extern int gOpeningRiseTick;
+extern int g_opening_touch_tick;
+extern int g_opening_rise_tick;
 
-void TitleRestart_Enter(void);
-void TitleRestart_Update(void);
-void Title_DrawScreenSprites(void);
-int Title_GetGrowthEase(int frame, int *out);
-void Title_GetZoomTarget(VecFx32 *out, fx32 *distance);
-void Title_HoldAnims(void);
-void Title_OnFadedIn(void);
-void Title_OnLeaveFaded(void);
-void Title_OpeningFigureHook(Ov007Figure *figure);
-void Title_ResetPanels(void);
-void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
-void Title_Update(void);
-void Title_UpdateDialog(void);
-void Title_UpdateGrow(void);
-int Title_UpdateGrowthEase(void);
-void Title_UpdateIdle(void);
-void Title_UpdateLeave(void);
-void Title_UpdateOpening(void);
-void Title_UpdateReturn(void);
-void Title_UpdateSettings(void);
-void Title_UpdateShortOpening(void);
-void Title_UpdateWait(void);
-void Title_UpdateZoom(void);
+void title_restart_enter(void);
+void title_restart_update(void);
+void title_draw_screen_sprites(void);
+int title_get_growth_ease(int frame, int *out);
+void title_get_zoom_target(VecFx32 *out, fx32 *distance);
+void title_hold_anims(void);
+void title_on_faded_in(void);
+void title_on_leave_faded(void);
+void title_opening_figure_hook(Ov007Figure *figure);
+void title_reset_panels(void);
+void title_start_model_anim(int anim, int start_frame, int fade_frames);
+void title_update(void);
+void title_update_dialog(void);
+void title_update_grow(void);
+int title_update_growth_ease(void);
+void title_update_idle(void);
+void title_update_leave(void);
+void title_update_opening(void);
+void title_update_return(void);
+void title_update_settings(void);
+void title_update_short_opening(void);
+void title_update_wait(void);
+void title_update_zoom(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void Title_DrawModels(void);
-void Title_Enter(void);
+void title_draw_models(void);
+void title_enter(void);
 
 #endif

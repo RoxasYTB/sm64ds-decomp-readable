@@ -15,45 +15,45 @@ struct daBasabasa_c : dEnemyBase_c {
         int (daBasabasa_c::*execute)();
     };
 
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel1;
-    dExtAnmModel_c mAnmModel2;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMatrix;
-    State *mCurrentState;
-    Vector3 mHomePos;
-    s32 mPerchTimer;
-    s16 mTargetAngleY;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model1;
+    dExtAnmModel_c m_anm_model2;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_matrix;
+    State *m_current_state;
+    Vector3 m_home_pos;
+    s32 m_perch_timer;
+    s16 m_target_angle_y;
     u8 pad_436[0x6];
-    u8 mIsFlying;
+    u8 m_is_flying;
 
     virtual ~daBasabasa_c();
 
-    virtual s32 OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual s32 OnAimedAtWithEgg();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void CheckTouch();
-    void UpdateModelTransform();
+    void check_touch();
+    void update_model_transform();
 
-    int SetState(State *state);
-    int EnterReturn();
-    int ExecuteReturn();
-    int EnterChase();
-    int ExecuteChase();
-    int EnterDrop();
-    int ExecuteDrop();
-    int EnterPerch();
-    int ExecutePerch();
+    int set_state(State *state);
+    int enter_return();
+    int execute_return();
+    int enter_chase();
+    int execute_chase();
+    int enter_drop();
+    int execute_drop();
+    int enter_perch();
+    int execute_perch();
 };
 
-typedef char daBasabasa_c_size_must_be_0x440[sizeof(daBasabasa_c) == 0x440 ? 1 : -1];
+typedef char DaBasabasaCSizeMustBe0x440[sizeof(daBasabasa_c) == 0x440 ? 1 : -1];
 
 #endif

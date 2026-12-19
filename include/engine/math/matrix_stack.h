@@ -10,19 +10,19 @@
 extern "C" {
 #endif
 
-void Matrix4x3_FromRotationX(Matrix4x3 *, int);
-void Matrix4x3_FromRotationY(Matrix4x3 *m, int angle);
-void Matrix4x3_FromRotationZ(Matrix4x3 *, int);
-void Matrix4x3_FromTranslation(Matrix4x3 *m, int x, int y, int z);
-void Matrix4x3_ApplyInPlaceToRotationX(Matrix4x3 *, short);
-void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *m, short angle);
-void Matrix4x3_ApplyInPlaceToRotationZ(Matrix4x3 *, short);
-void Matrix4x3_ApplyInPlaceToTranslation(Matrix4x3 *m, int x, int y, int z);
-void Matrix4x3_ApplyInPlaceToScale(Matrix4x3 *, int, int, int);
-void Matrix4x3_ApplyInPlaceToRotationXYZExt(Matrix4x3 *m, int x, int y, int z);
-void Matrix4x3_ApplyInPlaceToRotationZXYExt(Matrix4x3 *, int, int, int);
-void Matrix4x3_FromRotationXYZExt(Matrix4x3 *, int, int, int);
-void Matrix4x3_FromRotationZXYExt(Matrix4x3 *, int, int, int);
+void matrix4_x3_from_rotation_x(Matrix4x3 *, int);
+void matrix4_x3_from_rotation_y(Matrix4x3 *m, int angle);
+void matrix4_x3_from_rotation_z(Matrix4x3 *, int);
+void matrix4_x3_from_translation(Matrix4x3 *m, int x, int y, int z);
+void matrix4_x3_apply_in_place_to_rotation_x(Matrix4x3 *, short);
+void matrix4_x3_apply_in_place_to_rotation_y(Matrix4x3 *m, short angle);
+void matrix4_x3_apply_in_place_to_rotation_z(Matrix4x3 *, short);
+void matrix4_x3_apply_in_place_to_translation(Matrix4x3 *m, int x, int y, int z);
+void matrix4_x3_apply_in_place_to_scale(Matrix4x3 *, int, int, int);
+void matrix4_x3_apply_in_place_to_rotation_xyz_ext(Matrix4x3 *m, int x, int y, int z);
+void matrix4_x3_apply_in_place_to_rotation_zxy_ext(Matrix4x3 *, int, int, int);
+void matrix4_x3_from_rotation_xyz_ext(Matrix4x3 *, int, int, int);
+void matrix4_x3_from_rotation_zxy_ext(Matrix4x3 *, int, int, int);
 void MTX_Concat43(const Matrix4x3 *a, const Matrix4x3 *b, Matrix4x3 *out);
 void MTX_Identity43_(Matrix4x3 *);
 void MTX_RotX43_(Matrix4x3 *, int, int);
@@ -31,40 +31,40 @@ void MTX_RotZ43_(Matrix4x3 *, int, int);
 void MTX_Scale43_(Matrix4x3 *, int, int, int);
 void MTX_Scale43_Veneer(Matrix4x3 *, int, int, int);
 
-void Matrix4x3_FromScaleRotationTranslation(Matrix4x3 *, int, int, int, unsigned short, unsigned short, unsigned short, int, int, int);
-void Matrix4x3_AddScaledProduct(const Matrix4x3 *, const Matrix4x3 *, Matrix4x3 *, fx32);
-extern Matrix4x3 gScratchMtx;
+void matrix4_x3_from_scale_rotation_translation(Matrix4x3 *, int, int, int, unsigned short, unsigned short, unsigned short, int, int, int);
+void matrix4_x3_add_scaled_product(const Matrix4x3 *, const Matrix4x3 *, Matrix4x3 *, fx32);
+extern Matrix4x3 g_scratch_mtx;
 
 #ifdef __cplusplus
 }
 
 struct MtxStack {
     static Matrix4x3 &get() {
-        return gScratchMtx;
+        return g_scratch_mtx;
     }
     static void copy(const Matrix4x3 &m) {
-        gScratchMtx = m;
+        g_scratch_mtx = m;
     }
     static void concat(const Matrix4x3 &m) {
-        MTX_Concat43(&m, &gScratchMtx, &gScratchMtx);
+        MTX_Concat43(&m, &g_scratch_mtx, &g_scratch_mtx);
     }
-    static void transS(int x, int y, int z) {
-        Matrix4x3_FromTranslation(&gScratchMtx, x, y, z);
+    static void trans_s(int x, int y, int z) {
+        matrix4_x3_from_translation(&g_scratch_mtx, x, y, z);
     }
-    static void transM(int x, int y, int z) {
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, x, y, z);
+    static void trans_m(int x, int y, int z) {
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, x, y, z);
     }
-    static void transM(const Vector3 &t) {
-        transM(t.x, t.y, t.z);
+    static void trans_m(const Vector3 &t) {
+        trans_m(t.x, t.y, t.z);
     }
-    static void YrotM(short y) {
-        Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, y);
+    static void yrot_m(short y) {
+        matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, y);
     }
-    static void XYZrotM(int x, int y, int z) {
-        Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, x, y, z);
+    static void xy_zrot_m(int x, int y, int z) {
+        matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, x, y, z);
     }
-    static void XYZrotM(const Vector3_16 &r) {
-        XYZrotM(r.x, r.y, r.z);
+    static void xy_zrot_m(const Vector316 &r) {
+        xy_zrot_m(r.x, r.y, r.z);
     }
 };
 

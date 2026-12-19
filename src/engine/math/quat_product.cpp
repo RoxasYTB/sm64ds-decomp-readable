@@ -2,7 +2,7 @@
 
 #define QUAT_FX_MUL(a, b) ((s32)(((a) * (b) + 0x800) >> 12))
 
-void Quaternion_Multiply(Quaternion *q1, Quaternion *q2, Quaternion *out) {
+void quaternion_multiply(Quaternion *q1, Quaternion *q2, Quaternion *out) {
     s64 x2 = q2->x, x1 = q1->x;
     s64 w2 = q2->w, w1 = q1->w;
     s64 y2 = q2->y, y1 = q1->y;

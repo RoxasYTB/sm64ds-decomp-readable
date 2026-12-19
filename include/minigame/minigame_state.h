@@ -26,68 +26,68 @@ enum MgSharedState {
     MG_STATE_FINISHED = 19
 };
 
-struct dMgState_c {
-    typedef void (dMgState_c::*Callback)();
+struct DMgStateC {
+    typedef void (DMgStateC::*Callback)();
 
-    Callback mEnter;
-    Callback mBehavior;
-    Callback mRender;
-    s32 mState;
-    s32 mTimer;
-    s32 mUnusedValue;
-    s32 mSuspended; 
+    Callback m_enter;
+    Callback m_behavior;
+    Callback m_render;
+    s32 m_state;
+    s32 m_timer;
+    s32 m_unused_value;
+    s32 m_suspended; 
 
-    dMgState_c();
+    DMgStateC();
     void Render();
     void Behavior();
-    void SetState(s32 state);
+    void set_state(s32 state);
 
-    void DrawRecordTable();
-    void DrawScoreDigits();
-    void DrawScore();
-    void Finished_Update();
-    void Finished_Enter();
-    void GameOver_Update();
-    void GameOver_Enter();
-    void ResultsNewRecord_Update();
-    void ResultsNewRecord_Enter();
-    void Results_Update();
-    void Results_Enter();
-    void BannerEThenRound_Enter();
-    void UpdateFadeThenResume();
-    void DigitsThenRound_Enter();
-    void UpdateRetryPrompt();
-    void RetryPromptWideB_Enter();
-    void RetryPromptWide_Enter();
-    void ScoreThenRound_Update();
-    void ScoreThenRound_Enter();
-    void RetryPromptB_Update();
-    void RetryPromptB_Enter();
-    void RoundClearTop_Update();
-    void RoundClearTop_Enter();
-    void UpdateWaitThenResume();
-    void Tie_Enter();
-    void Draw_Enter();
-    void UpdateAfterHidden();
-    void LoseResume_Update();
-    void LoseResume_Enter();
-    void UpdateGameOverToMenu();
-    void Lose_Update();
-    void Lose_Enter();
-    void Win_Update();
-    void Win_Enter();
-    void UpdateRetryFadeOut();
-    void RetryPrompt_Update();
-    void RetryPrompt_Enter();
-    void RoundBanner5_Update();
-    void RoundBanner5_Enter();
-    void NextRound_Update();
-    void NextRound_Enter();
-    void RoundClear_Update();
-    void RoundClear_Enter();
+    void draw_record_table();
+    void draw_score_digits();
+    void draw_score();
+    void finished_update();
+    void finished_enter();
+    void game_over_update();
+    void game_over_enter();
+    void results_new_record_update();
+    void results_new_record_enter();
+    void results_update();
+    void results_enter();
+    void banner_e_then_round_enter();
+    void update_fade_then_resume();
+    void digits_then_round_enter();
+    void update_retry_prompt();
+    void retry_prompt_wide_b_enter();
+    void retry_prompt_wide_enter();
+    void score_then_round_update();
+    void score_then_round_enter();
+    void retry_prompt_b_update();
+    void retry_prompt_b_enter();
+    void round_clear_top_update();
+    void round_clear_top_enter();
+    void update_wait_then_resume();
+    void tie_enter();
+    void draw_enter();
+    void update_after_hidden();
+    void lose_resume_update();
+    void lose_resume_enter();
+    void update_game_over_to_menu();
+    void lose_update();
+    void lose_enter();
+    void win_update();
+    void win_enter();
+    void update_retry_fade_out();
+    void retry_prompt_update();
+    void retry_prompt_enter();
+    void round_banner5_update();
+    void round_banner5_enter();
+    void next_round_update();
+    void next_round_enter();
+    void round_clear_update();
+    void round_clear_enter();
 };
 
-typedef char dMgState_c_size_must_be_0x28[
-    sizeof(dMgState_c) == 0x28 ? 1 : -1];
+typedef char DMgStateCSizeMustBe0x28[
+    sizeof(DMgStateC) == 0x28 ? 1 : -1];
 
 #endif

@@ -11,88 +11,88 @@ enum {
     ASSET_EX_W_MAP_ICL_BIN = 0x073f,
 };
 
-extern const fx32 sExWMapArea0TexAnimScales[1];
-extern const BTAMaterialRecord sExWMapArea0TexAnimMaterials[3];
-extern const u16 sExWMapArea0TexAnimRotations[542];
-extern const fx32 sExWMapArea0TexAnimTranslations[1082];
-extern u16 sExWMapMinimapTiles[1];
-extern u32 sExWMapStarCamera[1];
-extern ObjTable sExWMapObjTable;
-extern ObjTable sExWMapArea0ObjTable;
-extern FogEntry sExWMapFog[1];
-extern char sExWMapArea0TexAnimMaterialName0[12];
-extern char sExWMapArea0TexAnimMaterialName1[12];
-extern Area sExWMapAreas[1];
-extern ExitEntry sExWMapExits[1];
-extern ObjSubTable sExWMapArea0ObjSubTables[2];
-extern char sExWMapArea0TexAnimMaterialName2[16];
-extern BTA_File sExWMapArea0TexAnim;
-extern LevelRec sExWMapLevelInfo;
-extern StandardEntry sExWMapEntrances[2];
-extern ViewEntry sExWMapViews[3];
-extern ObjSubTable sExWMapObjSubTables[8];
-extern struct PathDef sExWMapPaths[13];
-extern CLPS_Block128 sExWMapClps;
-extern PathNode sExWMapPathNodes[32];
-extern SimpleEntry sExWMapArea0SimpleObjects[58];
-extern StandardEntry sExWMapArea0Objects[44];
+extern const fx32 s_ex_w_map_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_ex_w_map_area0_tex_anim_materials[3];
+extern const u16 s_ex_w_map_area0_tex_anim_rotations[542];
+extern const fx32 s_ex_w_map_area0_tex_anim_translations[1082];
+extern u16 s_ex_w_map_minimap_tiles[1];
+extern u32 s_ex_w_map_star_camera[1];
+extern ObjTable s_ex_w_map_obj_table;
+extern ObjTable s_ex_w_map_area0_obj_table;
+extern FogEntry s_ex_w_map_fog[1];
+extern char s_ex_w_map_area0_tex_anim_material_name0[12];
+extern char s_ex_w_map_area0_tex_anim_material_name1[12];
+extern Area s_ex_w_map_areas[1];
+extern ExitEntry s_ex_w_map_exits[1];
+extern ObjSubTable s_ex_w_map_area0_obj_sub_tables[2];
+extern char s_ex_w_map_area0_tex_anim_material_name2[16];
+extern BTAFile s_ex_w_map_area0_tex_anim;
+extern LevelRec s_ex_w_map_level_info;
+extern StandardEntry s_ex_w_map_entrances[2];
+extern ViewEntry s_ex_w_map_views[3];
+extern ObjSubTable s_ex_w_map_obj_sub_tables[8];
+extern struct PathDef s_ex_w_map_paths[13];
+extern CLPSBlock128 s_ex_w_map_clps;
+extern PathNode s_ex_w_map_path_nodes[32];
+extern SimpleEntry s_ex_w_map_area0_simple_objects[58];
+extern StandardEntry s_ex_w_map_area0_objects[44];
 
-u32 sExWMapStarCamera[1] = {0x00000004};
-const fx32 sExWMapArea0TexAnimScales[1] = {0x00001000};
-u16 sExWMapMinimapTiles[1] = {0x073c};
-ObjTable sExWMapObjTable = {0x0008, {0x00, 0x00}, &sExWMapObjSubTables[0]};
-ObjTable sExWMapArea0ObjTable = {0x0002, {0x00, 0x00}, &sExWMapArea0ObjSubTables[0]};
-FogEntry sExWMapFog[1] = {{0x01, {0xd9, 0xff, 0xff}, 0x2710, 0xd6d8}};
-Area sExWMapAreas[1] = {
-    {(struct ObjTable *)&sExWMapArea0ObjTable, &sExWMapArea0TexAnim, 0x00, {0x00, 0x10, 0x27}}};
-char sExWMapArea0TexAnimMaterialName1[12] = "mat_nagare";
-char sExWMapArea0TexAnimMaterialName0[12] = "mat_water";
-char sExWMapArea0TexAnimMaterialName2[16] = "mat_nagare_kiwa";
-ObjSubTable sExWMapArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 44, {0, 0}, &sExWMapArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 58, {0, 0}, &sExWMapArea0SimpleObjects[0]},
+u32 s_ex_w_map_star_camera[1] = {0x00000004};
+const fx32 s_ex_w_map_area0_tex_anim_scales[1] = {0x00001000};
+u16 s_ex_w_map_minimap_tiles[1] = {0x073c};
+ObjTable s_ex_w_map_obj_table = {0x0008, {0x00, 0x00}, &s_ex_w_map_obj_sub_tables[0]};
+ObjTable s_ex_w_map_area0_obj_table = {0x0002, {0x00, 0x00}, &s_ex_w_map_area0_obj_sub_tables[0]};
+FogEntry s_ex_w_map_fog[1] = {{0x01, {0xd9, 0xff, 0xff}, 0x2710, 0xd6d8}};
+Area s_ex_w_map_areas[1] = {
+    {(struct ObjTable *)&s_ex_w_map_area0_obj_table, &s_ex_w_map_area0_tex_anim, 0x00, {0x00, 0x10, 0x27}}};
+char s_ex_w_map_area0_tex_anim_material_name1[12] = "mat_nagare";
+char s_ex_w_map_area0_tex_anim_material_name0[12] = "mat_water";
+char s_ex_w_map_area0_tex_anim_material_name2[16] = "mat_nagare_kiwa";
+ObjSubTable s_ex_w_map_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 44, {0, 0}, &s_ex_w_map_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 58, {0, 0}, &s_ex_w_map_area0_simple_objects[0]},
 };
-ExitEntry sExWMapExits[1] = {
+ExitEntry s_ex_w_map_exits[1] = {
     {(s16)0xd8fa, (s16)0xf56b, 0x1a96, (s16)0xc000, 0x0000, {SUBLEVEL_EX_WARIO, 0x00, 0x01, 0xff}}};
-BTA_File sExWMapArea0TexAnim = {0x021d,
+BTAFile s_ex_w_map_area0_tex_anim = {0x021d,
                                 0,
-                                (fx32 *)&sExWMapArea0TexAnimScales[0],
-                                (u16 *)&sExWMapArea0TexAnimRotations[0],
-                                (fx32 *)&sExWMapArea0TexAnimTranslations[0],
+                                (fx32 *)&s_ex_w_map_area0_tex_anim_scales[0],
+                                (u16 *)&s_ex_w_map_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_ex_w_map_area0_tex_anim_translations[0],
                                 0x0003,
                                 0,
-                                (BTAMaterialRecord *)&sExWMapArea0TexAnimMaterials[0]};
-LevelRec sExWMapLevelInfo = {(struct CLPS_Block *)&sExWMapClps,
-                                (struct ObjTable *)&sExWMapObjTable,
+                                (BTAMaterialRecord *)&s_ex_w_map_area0_tex_anim_materials[0]};
+LevelRec s_ex_w_map_level_info = {(struct CLPSBlock *)&s_ex_w_map_clps,
+                                (struct ObjTable *)&s_ex_w_map_obj_table,
                                 ASSET_EX_W_MAP_ALL_BMD,
                                 ASSET_EX_W_MAP_KCL,
                                 ASSET_EX_W_MAP_ICG_BIN,
                                 ASSET_EX_W_MAP_ICL_BIN,
-                                (struct Area *)&sExWMapAreas[0],
+                                (struct Area *)&s_ex_w_map_areas[0],
                                 0x01,
                                 0x00,
                                 0x0a28,
                                 0x0000004f};
-StandardEntry sExWMapEntrances[2] = {
+StandardEntry s_ex_w_map_entrances[2] = {
     {0x0000, (s16)0xfd31, 0x0960, (s16)0xd594, 0x0000, 0x0000, 0x0000, 0x0500},
     {0x0000, (s16)0xd9d7, (s16)0xf704, 0x1710, 0x0000, 0x51c7, 0x0000, 0x0410},
 };
-ViewEntry sExWMapViews[3] = {
+ViewEntry s_ex_w_map_views[3] = {
     {0x02, 0xff, (s16)0xfe4a, 0x0471, (s16)0xd24c, {0x00, 0x00}, (s16)0xf556, 0x0000},
     {0x07, 0xff, 0x0000, (s16)0xe0c0, 0x3908, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xdf14, (s16)0xf96b, 0x1674, {0x00, 0x00}, (s16)0xaaab, 0x0000},
 };
-ObjSubTable sExWMapObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 32, {0, 0}, &sExWMapPathNodes[0]},
-    {LVL_OBJ_PATH, 13, {0, 0}, &sExWMapPaths[0]},
-    {LVL_OBJ_VIEW, 3, {0, 0}, &sExWMapViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExWMapMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 2, {0, 0}, &sExWMapEntrances[0]},
-    {LVL_OBJ_FOG, 1, {0, 0}, &sExWMapFog[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sExWMapStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sExWMapExits[0]},
+ObjSubTable s_ex_w_map_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 32, {0, 0}, &s_ex_w_map_path_nodes[0]},
+    {LVL_OBJ_PATH, 13, {0, 0}, &s_ex_w_map_paths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &s_ex_w_map_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_ex_w_map_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 2, {0, 0}, &s_ex_w_map_entrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &s_ex_w_map_fog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_ex_w_map_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_ex_w_map_exits[0]},
 };
-struct PathDef sExWMapPaths[13] = {
+struct PathDef s_ex_w_map_paths[13] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f}, {0x0002, 0x02, 0xff, 0x01, 0x7f},
     {0x0004, 0x02, 0xff, 0x02, 0x7f}, {0x0006, 0x02, 0xff, 0x03, 0x7f},
     {0x0008, 0x02, 0xff, 0xff, 0x7f}, {0x000a, 0x02, 0xff, 0xff, 0x7f},
@@ -101,10 +101,10 @@ struct PathDef sExWMapPaths[13] = {
     {0x0016, 0x04, 0xff, 0xff, 0x7f}, {0x001a, 0x03, 0xff, 0xff, 0x7f},
     {0x001d, 0x03, 0xff, 0xff, 0x7f},
 };
-const BTAMaterialRecord sExWMapArea0TexAnimMaterials[3] = {
+const BTAMaterialRecord s_ex_w_map_area0_tex_anim_materials[3] = {
     {0xffff,
      0x0000,
-     (char *)&sExWMapArea0TexAnimMaterialName0[0],
+     (char *)&s_ex_w_map_area0_tex_anim_material_name0[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -112,7 +112,7 @@ const BTAMaterialRecord sExWMapArea0TexAnimMaterials[3] = {
      {0x021d, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&sExWMapArea0TexAnimMaterialName1[0],
+     (char *)&s_ex_w_map_area0_tex_anim_material_name1[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x021d, 0x0001},
@@ -120,14 +120,14 @@ const BTAMaterialRecord sExWMapArea0TexAnimMaterials[3] = {
      {0x0001, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&sExWMapArea0TexAnimMaterialName2[0],
+     (char *)&s_ex_w_map_area0_tex_anim_material_name2[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x021d, 0x021d},
      {0x0001, 0x0000}},
 };
-CLPS_Block128 sExWMapClps = {
+CLPSBlock128 s_ex_w_map_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x000e,
@@ -147,7 +147,7 @@ CLPS_Block128 sExWMapClps = {
      {CLPS_W0(0, 4, 7, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
      CLPS_UNUSED_ENTRY},
 };
-PathNode sExWMapPathNodes[32] = {
+PathNode s_ex_w_map_path_nodes[32] = {
     {0x1482, (s16)0xf5a6, 0x06d6},      {0x1482, (s16)0xf5a6, 0x0abe},
     {0x1a2b, (s16)0xf63c, 0x0dc2},      {0x1a2b, (s16)0xf63c, 0x1167},
     {0x1c60, (s16)0xf63c, 0x0cae},      {0x1c60, (s16)0xf63c, 0x12d6},
@@ -165,7 +165,7 @@ PathNode sExWMapPathNodes[32] = {
     {(s16)0xeb4c, (s16)0xed40, 0x1518}, {(s16)0xe82c, (s16)0xed40, 0x0ed8},
     {(s16)0xe82c, (s16)0xed40, 0x0bb8}, {(s16)0xe82c, (s16)0xed40, 0x0898},
 };
-SimpleEntry sExWMapArea0SimpleObjects[58] = {
+SimpleEntry s_ex_w_map_area0_simple_objects[58] = {
     {0xe225, 0x0c9f, (s16)0xf861, 0x0f43},
     {0xe225, 0x0c9f, (s16)0xf931, 0x0f44},
     {0xe225, 0x0c9f, (s16)0xfac9, 0x0f4b},
@@ -225,7 +225,7 @@ SimpleEntry sExWMapArea0SimpleObjects[58] = {
     {0xe225, (s16)0xfd30, 0x02bc, (s16)0xd89b},
     {0x443f, 0x2a30, (s16)0xf66e, 0x0fa0},
 };
-StandardEntry sExWMapArea0Objects[44] = {
+StandardEntry s_ex_w_map_area0_objects[44] = {
     {0x0084, 0x08fc, (s16)0xf510, 0x00c8, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0084, 0x0b54, (s16)0xf510, 0x0320, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0084, 0x1004, (s16)0xf510, 0x0320, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -271,7 +271,7 @@ StandardEntry sExWMapArea0Objects[44] = {
     {0x0039, (s16)0xdd4b, (s16)0xf830, 0x1708, 0x0000, 0x6000, 0x0000, 0x01ff},
     {0x0039, (s16)0xd67e, (s16)0xf1f0, 0x0acb, 0x0000, 0x6000, 0x0000, 0x01ff},
 };
-const u16 sExWMapArea0TexAnimRotations[542] = {
+const u16 s_ex_w_map_area0_tex_anim_rotations[542] = {
     0x0000, 0x0000, 0x0008, 0x000f, 0x0017, 0x001e, 0x0026, 0x002e, 0x0035, 0x003d, 0x0044, 0x004c,
     0x0053, 0x005b, 0x0063, 0x006a, 0x0072, 0x0079, 0x0081, 0x0089, 0x0090, 0x0098, 0x009f, 0x00a7,
     0x00ae, 0x00b6, 0x00be, 0x00c5, 0x00cd, 0x00d4, 0x00dc, 0x00e4, 0x00eb, 0x00f3, 0x00fa, 0x0102,
@@ -319,7 +319,7 @@ const u16 sExWMapArea0TexAnimRotations[542] = {
     0xff9d, 0xffa5, 0xffad, 0xffb4, 0xffbc, 0xffc3, 0xffcb, 0xffd2, 0xffda, 0xffe2, 0xffe9, 0xfff1,
     0xfff8, 0x0000,
 };
-const fx32 sExWMapArea0TexAnimTranslations[1082] = {
+const fx32 s_ex_w_map_area0_tex_anim_translations[1082] = {
     0x00000000, 0x0000001e, 0x0000003d, 0x0000005b, 0x00000079, 0x00000098, 0x000000b6, 0x000000d4,
     0x000000f3, 0x00000111, 0x0000012f, 0x0000014e, 0x0000016c, 0x0000018a, 0x000001a9, 0x000001c7,
     0x000001e5, 0x00000204, 0x00000222, 0x00000240, 0x0000025f, 0x0000027d, 0x0000029b, 0x000002ba,

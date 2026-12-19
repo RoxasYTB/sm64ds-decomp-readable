@@ -9,37 +9,37 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct PukuStateC;
-typedef int (PukuStateC::*PukuStatePMF)();
+typedef int (PukuStateC::*puku_state_pmf)();
 
 struct daPukupuku_c : dEnemyBase_c {
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
 
-    PukuStatePMF *mState;
-    Vector3 mHomePos;
+    puku_state_pmf *m_state;
+    Vector3 m_home_pos;
 
     virtual ~daPukupuku_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
-    void CheckPlayerHit();
-    int StatePause();
-    int InitStatePause();
-    int StateSwim();
-    int InitStateSwim();
-    int SetState(PukuStatePMF *p);
-    void UpdateModelMatrix();
+    void check_player_hit();
+    int state_pause();
+    int init_state_pause();
+    int state_swim();
+    int init_state_swim();
+    int set_state(puku_state_pmf *p);
+    void update_model_matrix();
 
     u8 pad_380[0x4];
 
-    s16 mTargetAngleY;
+    s16 m_target_angle_y;
     u8 pad_386[0x2];
 };
 
-typedef char daPukupuku_c_size_must_be_0x388[sizeof(daPukupuku_c) == 0x388 ? 1 : -1];
+typedef char DaPukupukuCSizeMustBe0x388[sizeof(daPukupuku_c) == 0x388 ? 1 : -1];
 
 #endif

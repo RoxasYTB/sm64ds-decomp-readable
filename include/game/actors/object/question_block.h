@@ -11,63 +11,63 @@
 
 struct daObjHatenaBlock_c : dBgActor_c {
     u8  pad_31e[0x2];
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMat;
+    Matrix4x3 m_shadow_mat;
 
-    s32 mBounceYOffs;
-    s32 mHomePosY;
-    s32 mFloorY;
-    s32 mState;
+    s32 m_bounce_y_offs;
+    s32 m_home_pos_y;
+    s32 m_floor_y;
+    s32 m_state;
 
-    s16 mBounceAng;
+    s16 m_bounce_ang;
 
-    u16 mBounceTimer;
-    s8 mStarTracked;
+    u16 m_bounce_timer;
+    s8 m_star_tracked;
     u8 mStarId;
 
-    u8 mHitterParam;
-    u8 mContentType;
+    u8 m_hitter_param;
+    u8 m_content_type;
 
-    dActor_c *mHeldActor;
+    dActor_c *m_held_actor;
 
     virtual ~daObjHatenaBlock_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void OnGroundPounded(dActor_c &other);
-    void OnAttacked1(dActor_c &other);
-    void OnKicked(dActor_c &other);
-    void OnHitByMegaChar(daPly_c &player);
-    void OnHitFromUnderneath(dActor_c &other);
+    void on_ground_pounded(dActor_c &other);
+    void on_attacked1(dActor_c &other);
+    void on_kicked(dActor_c &other);
+    void on_hit_by_mega_char(daPly_c &player);
+    void on_hit_from_underneath(dActor_c &other);
 
-    int IsHitBlocked();
-    void SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed, short baseAngle);
-    void SpawnPrizeBobOmb();
-    void SpawnPrizePowerUpItem();
-    void SpawnPrizeFeather();
-    void SpawnPrizeShell();
-    void SpawnPrizeScaleUpKinoko();
-    void SpawnPrize1Up();
-    void SpawnPrizeStar();
-    void SpawnPrizeCoins();
-    void SpawnPrizeMarioCap(int p1, int p2);
-    int GetFloorY();
-    void UpdatePopped();
-    void EnterPopped();
-    void UpdateBouncing();
-    void EnterBouncing();
-    void UpdateIdle();
-    void EnterIdle();
-    void ChangeState(int i);
-    void CallStateUpdate();
-    void UpdateMeshCollider();
-    void UpdateDropShadow();
-    void UpdateModelMatrix();
+    int is_hit_blocked();
+    void spawn_coin_spray(Vector3 *pos, int n, unsigned int speed, short base_angle);
+    void spawn_prize_bob_omb();
+    void spawn_prize_power_up_item();
+    void spawn_prize_feather();
+    void spawn_prize_shell();
+    void spawn_prize_scale_up_kinoko();
+    void spawn_prize1_up();
+    void spawn_prize_star();
+    void spawn_prize_coins();
+    void spawn_prize_mario_cap(int p1, int p2);
+    int get_floor_y();
+    void update_popped();
+    void enter_popped();
+    void update_bouncing();
+    void enter_bouncing();
+    void update_idle();
+    void enter_idle();
+    void change_state(int i);
+    void call_state_update();
+    void update_mesh_collider();
+    void update_drop_shadow();
+    void update_model_matrix();
 
     enum State {
         STATE_IDLE = 0,
@@ -87,7 +87,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     };
 };
 
-typedef char daObjHatenaBlock_c_size_must_be_0x3f8[sizeof(daObjHatenaBlock_c) == 0x3f8 ? 1 : -1];
+typedef char DaObjHatenaBlockCSizeMustBe0x3f8[sizeof(daObjHatenaBlock_c) == 0x3f8 ? 1 : -1];
 
 #endif
 

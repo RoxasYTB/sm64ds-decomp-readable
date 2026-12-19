@@ -4,17 +4,17 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjIceBoard_c : dBgActor_c {
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnGroundPounded(dActor_c &other);
-    virtual void OnHitByMegaChar(daPly_c &player);
-    virtual void Kill();
+    virtual void on_ground_pounded(dActor_c &other);
+    virtual void on_hit_by_mega_char(daPly_c &player);
+    virtual void kill();
 
     virtual ~daObjIceBoard_c() {}
 };
 
-typedef char daObjIceBoard_c_size_must_be_0x320[sizeof(daObjIceBoard_c) == 0x320 ? 1 : -1];
+typedef char DaObjIceBoardCSizeMustBe0x320[sizeof(daObjIceBoard_c) == 0x320 ? 1 : -1];
 
 #endif

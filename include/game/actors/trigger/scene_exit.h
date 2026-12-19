@@ -8,20 +8,20 @@
 #include "game/actor/game_actor.h"
 
 struct daChScene_c : dActor_c {
-    Matrix4x3 mInvMat;
+    Matrix4x3 m_inv_mat;
 
     virtual ~daChScene_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void LoadDestinationLevel();
+    void load_destination_level();
 };
 
-typedef char daChScene_c_size_must_be_0x104[sizeof(daChScene_c) == 0x104 ? 1 : -1];
+typedef char DaChSceneCSizeMustBe0x104[sizeof(daChScene_c) == 0x104 ? 1 : -1];
 
 #endif
 

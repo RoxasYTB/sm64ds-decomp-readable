@@ -10,39 +10,39 @@ enum {
     ASSET_HABATAKE_ICL_BIN = 0x074f,
 };
 
-extern u16 sHabatakeMinimapTiles[1];
-extern s16 sHabatakeMinimapScales[1];
-extern u32 sHabatakeStarCamera[1];
-extern ObjTable sHabatakeObjTable;
-extern ObjTable sHabatakeArea0ObjTable;
-extern Area sHabatakeAreas[1];
-extern ObjSubTable sHabatakeArea0ObjSubTables[2];
-extern LevelRec sHabatakeLevelInfo;
-extern ViewEntry sHabatakeViews[2];
-extern ObjSubTable sHabatakeObjSubTables[5];
-extern StandardEntry sHabatakeEntrances[4];
-extern CLPS_Block64 sHabatakeClps;
-extern StandardEntry sHabatakeArea0Objects[20];
-extern SimpleEntry sHabatakeArea0SimpleObjects[56];
+extern u16 s_habatake_minimap_tiles[1];
+extern s16 s_habatake_minimap_scales[1];
+extern u32 s_habatake_star_camera[1];
+extern ObjTable s_habatake_obj_table;
+extern ObjTable s_habatake_area0_obj_table;
+extern Area s_habatake_areas[1];
+extern ObjSubTable s_habatake_area0_obj_sub_tables[2];
+extern LevelRec s_habatake_level_info;
+extern ViewEntry s_habatake_views[2];
+extern ObjSubTable s_habatake_obj_sub_tables[5];
+extern StandardEntry s_habatake_entrances[4];
+extern CLPSBlock64 s_habatake_clps;
+extern StandardEntry s_habatake_area0_objects[20];
+extern SimpleEntry s_habatake_area0_simple_objects[56];
 
-s16 sHabatakeMinimapScales[1] = {0x0ed8};
+s16 s_habatake_minimap_scales[1] = {0x0ed8};
 
-u16 sHabatakeMinimapTiles[1] = {0x074c};
+u16 s_habatake_minimap_tiles[1] = {0x074c};
 
-u32 sHabatakeStarCamera[1] = {0x00000014};
+u32 s_habatake_star_camera[1] = {0x00000014};
 
-ObjTable sHabatakeObjTable = {0x0005, {0x0, 0x0}, (void *)&sHabatakeObjSubTables[0]};
+ObjTable s_habatake_obj_table = {0x0005, {0x0, 0x0}, (void *)&s_habatake_obj_sub_tables[0]};
 
-ObjTable sHabatakeArea0ObjTable = {0x0002, {0x0, 0x0}, (void *)&sHabatakeArea0ObjSubTables[0]};
+ObjTable s_habatake_area0_obj_table = {0x0002, {0x0, 0x0}, (void *)&s_habatake_area0_obj_sub_tables[0]};
 
-StandardEntry sHabatakeEntrances[4] = {
+StandardEntry s_habatake_entrances[4] = {
     {0x0000, (s16)0xf060, 0x0b32, 0x0000, 0x0000, 0x4000, 0x0000, 0x0100},
     {0x0000, 0x0226, (s16)0xf830, 0x00c8, 0x0000, (s16)0xc000, 0x0000, 0x0078},
     {0x0000, 0x0226, (s16)0xf830, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0x0078},
     {0x0000, 0x0226, (s16)0xf830, (s16)0xfda8, 0x0000, (s16)0xc000, 0x0000, 0x0078},
 };
 
-CLPS_Block64 sHabatakeClps = {
+CLPSBlock64 s_habatake_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0004,
@@ -55,41 +55,41 @@ CLPS_Block64 sHabatakeClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-Area sHabatakeAreas[1] = {
-    {(struct ObjTable *)&sHabatakeArea0ObjTable, 0, 0x00, {0x00, 0x58, 0x1b}},
+Area s_habatake_areas[1] = {
+    {(struct ObjTable *)&s_habatake_area0_obj_table, 0, 0x00, {0x00, 0x58, 0x1b}},
 };
 
-ObjSubTable sHabatakeArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 20, {0, 0}, (void *)&sHabatakeArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 56, {0, 0}, (void *)&sHabatakeArea0SimpleObjects[0]},
+ObjSubTable s_habatake_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 20, {0, 0}, (void *)&s_habatake_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 56, {0, 0}, (void *)&s_habatake_area0_simple_objects[0]},
 };
 
-LevelRec sHabatakeLevelInfo = {(struct CLPS_Block *)&sHabatakeClps,
-                                (struct ObjTable *)&sHabatakeObjTable,
+LevelRec s_habatake_level_info = {(struct CLPSBlock *)&s_habatake_clps,
+                                (struct ObjTable *)&s_habatake_obj_table,
                                 ASSET_HABATAKE_ALL_BMD,
                                 ASSET_HABATAKE_KCL,
                                 ASSET_HABATAKE_ICG_BIN,
                                 ASSET_HABATAKE_ICL_BIN,
-                                (struct Area *)&sHabatakeAreas[0],
+                                (struct Area *)&s_habatake_areas[0],
                                 0x01,
                                 0x00,
                                 0x03e8,
                                 0x0000002f};
 
-ViewEntry sHabatakeViews[2] = {
+ViewEntry s_habatake_views[2] = {
     {0x02, 0xff, (s16)0xec78, 0x0bb8, 0x0000, {0x00, 0x00}, 0x4000, 0x0000},
     {0x07, 0xff, 0x0000, (s16)0xff38, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-ObjSubTable sHabatakeObjSubTables[5] = {
-    {LVL_OBJ_VIEW, 2, {0, 0}, (void *)&sHabatakeViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHabatakeMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sHabatakeEntrances[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, (void *)&sHabatakeMinimapScales},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHabatakeStarCamera[0]},
+ObjSubTable s_habatake_obj_sub_tables[5] = {
+    {LVL_OBJ_VIEW, 2, {0, 0}, (void *)&s_habatake_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_habatake_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&s_habatake_entrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, (void *)&s_habatake_minimap_scales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_habatake_star_camera[0]},
 };
 
-StandardEntry sHabatakeArea0Objects[20] = {
+StandardEntry s_habatake_area0_objects[20] = {
     {0x001e, 0x0000, (s16)0xf92a, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0xff05},
     {0x001b, 0x0000, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0106, (s16)0xea84, (s16)0xf8c6, 0x1770, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -112,7 +112,7 @@ StandardEntry sHabatakeArea0Objects[20] = {
     {0x0014, (s16)0xfb50, (s16)0xf830, (s16)0xfe3e, 0x0003, 0x2aaa, 0x0000, 0xffff},
 };
 
-SimpleEntry sHabatakeArea0SimpleObjects[56] = {
+SimpleEntry s_habatake_area0_simple_objects[56] = {
     {0x023f, 0x0320, (s16)0xf862, 0x0000},      {0xe225, 0x0e74, 0x0834, 0x0000},
     {0xe225, 0x0dac, 0x07d0, 0x0000},           {0xe225, 0x0d48, 0x0708, 0x0000},
     {0xe225, 0x0dac, 0x0640, 0x0000},           {0xe225, 0x0e74, 0x05dc, 0x0000},

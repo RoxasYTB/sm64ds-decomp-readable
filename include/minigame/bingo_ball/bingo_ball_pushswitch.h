@@ -4,19 +4,19 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_pushswitch_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_pushswitch_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_pushswitch_c() {}
 
-    int  BallsClear();
-    int  CheckBall(int *pos);
+    int  balls_clear();
+    int  check_ball(int *pos);
 
-    u8 mTriggered;     
-    s32 mReleaseDelay; 
+    u8 m_triggered;     
+    s32 m_release_delay; 
 };
 
-typedef char cMgSmartball_pushswitch_c_size_must_be_0x38[sizeof(cMgSmartball_pushswitch_c) == 0x38 ? 1 : -1];
+typedef char CMgSmartballPushswitchCSizeMustBe0x38[sizeof(cMgSmartball_pushswitch_c) == 0x38 ? 1 : -1];
 
 #endif

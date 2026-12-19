@@ -4,9 +4,9 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu_input_lock.h"
 
-void LayerSlot_UncoverSubScreen(void) {
-    Ov007LayerSlot *slot = gMenuWork->layerSlots[LAYER_SLOT_FILE_BACKDROP];
-    BgScreen_Fill(slot->layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE);
+void layer_slot_uncover_sub_screen(void) {
+    Ov007LayerSlot *slot = g_menu_work->layer_slots[LAYER_SLOT_FILE_BACKDROP];
+    bg_screen_fill(slot->layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE);
     slot->layer->dirty = 1;
-    InputLock_Clear(0);
+    input_lock_clear(0);
 }

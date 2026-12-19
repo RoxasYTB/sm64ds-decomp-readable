@@ -11,53 +11,53 @@
 
 struct daYurei_Mucho_c : dEnemyBase_c {
     struct State {
-        int (daYurei_Mucho_c::*mEnter)();
-        int (daYurei_Mucho_c::*mMain)();
+        int (daYurei_Mucho_c::*m_enter)();
+        int (daYurei_Mucho_c::*m_main)();
     };
 
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMat;
-    State *mCurrentState;
+    Matrix4x3 m_shadow_mat;
+    State *m_current_state;
 
-    Vector3 mShotPos;
+    Vector3 m_shot_pos;
 
-    Vector3 mHomePos;
+    Vector3 m_home_pos;
 
-    s32 mBobAngle;
-    s32 mShotCount;
-    s16 mTargetAngle;
+    s32 m_bob_angle;
+    s32 m_shot_count;
+    s16 m_target_angle;
     u8  pad_3e2[2];
 
     virtual ~daYurei_Mucho_c() {}
 
-    virtual s32   OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual s32   OnAimedAtWithEgg();
+    virtual s32   on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void UpdateModelTransform();
-    int ChangeState(State *s);
-    int EnterIdle();
-    int UpdateIdle();
-    int EnterChase();
-    int UpdateChase();
-    short EnterShoot();
-    int UpdateShoot();
-    int EnterBumped();
-    int UpdateBumped();
-    void HandleCollision();
-    void KillWithCoins();
+    void update_model_transform();
+    int change_state(State *s);
+    int enter_idle();
+    int update_idle();
+    int enter_chase();
+    int update_chase();
+    short enter_shoot();
+    int update_shoot();
+    int enter_bumped();
+    int update_bumped();
+    void handle_collision();
+    void kill_with_coins();
 };
 
-typedef char daYurei_Mucho_c_size_must_be_0x3e4[sizeof(daYurei_Mucho_c) == 0x3e4 ? 1 : -1];
+typedef char DaYureiMuchoCSizeMustBe0x3e4[sizeof(daYurei_Mucho_c) == 0x3e4 ? 1 : -1];
 
 #endif

@@ -11,52 +11,52 @@ enum {
     ASSET_FIRE_LAND_ICL_BIN = 0x0744,
 };
 
-extern const u16 sFireLandArea0TexAnimRotations[1];
-extern const fx32 sFireLandArea0TexAnimScales[1];
-extern const BTAMaterialRecord sFireLandArea0TexAnimMaterials[1];
-extern const fx32 sFireLandArea0TexAnimTranslations[201];
-extern u16 sFireLandMinimapTiles[1];
-extern u32 sFireLandStarCamera[1];
-extern ObjTable sFireLandObjTable;
-extern SimpleEntry sFireLandArea0Star5SimpleObjects[1];
-extern SimpleEntry sFireLandArea0Star6SimpleObjects[1];
-extern ObjTable sFireLandArea0ObjTable;
-extern char sFireLandArea0TexAnimMaterialName[8];
-extern struct PathDef sFireLandPaths[2];
-extern Area sFireLandAreas[1];
-extern ExitEntry sFireLandExits[1];
-extern TeleportDest sFireLandTeleportDests[2];
-extern StandardEntry sFireLandArea0Star3Objects[1];
-extern StandardEntry sFireLandArea0Star5Objects[1];
-extern StandardEntry sFireLandArea0Star6Objects[1];
-extern StandardEntry sFireLandArea0Star7Objects[1];
-extern TeleportSourceEntry sFireLandTeleportSources[2];
-extern BTA_File sFireLandArea0TexAnim;
-extern PathNode sFireLandPathNodes[4];
-extern LevelRec sFireLandLevelInfo;
-extern ViewEntry sFireLandViews[2];
-extern SimpleEntry sFireLandArea0Star7SimpleObjects[7];
-extern CLPS_Block64 sFireLandClps;
-extern StandardEntry sFireLandEntrances[4];
-extern ObjSubTable sFireLandArea0ObjSubTables[9];
-extern ObjSubTable sFireLandObjSubTables[9];
-extern SimpleEntry sFireLandArea0SimpleObjects[106];
-extern StandardEntry sFireLandArea0Objects[93];
+extern const u16 s_fire_land_area0_tex_anim_rotations[1];
+extern const fx32 s_fire_land_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_fire_land_area0_tex_anim_materials[1];
+extern const fx32 s_fire_land_area0_tex_anim_translations[201];
+extern u16 s_fire_land_minimap_tiles[1];
+extern u32 s_fire_land_star_camera[1];
+extern ObjTable s_fire_land_obj_table;
+extern SimpleEntry s_fire_land_area0_star5_simple_objects[1];
+extern SimpleEntry s_fire_land_area0_star6_simple_objects[1];
+extern ObjTable s_fire_land_area0_obj_table;
+extern char s_fire_land_area0_tex_anim_material_name[8];
+extern struct PathDef s_fire_land_paths[2];
+extern Area s_fire_land_areas[1];
+extern ExitEntry s_fire_land_exits[1];
+extern TeleportDest s_fire_land_teleport_dests[2];
+extern StandardEntry s_fire_land_area0_star3_objects[1];
+extern StandardEntry s_fire_land_area0_star5_objects[1];
+extern StandardEntry s_fire_land_area0_star6_objects[1];
+extern StandardEntry s_fire_land_area0_star7_objects[1];
+extern TeleportSourceEntry s_fire_land_teleport_sources[2];
+extern BTAFile s_fire_land_area0_tex_anim;
+extern PathNode s_fire_land_path_nodes[4];
+extern LevelRec s_fire_land_level_info;
+extern ViewEntry s_fire_land_views[2];
+extern SimpleEntry s_fire_land_area0_star7_simple_objects[7];
+extern CLPSBlock64 s_fire_land_clps;
+extern StandardEntry s_fire_land_entrances[4];
+extern ObjSubTable s_fire_land_area0_obj_sub_tables[9];
+extern ObjSubTable s_fire_land_obj_sub_tables[9];
+extern SimpleEntry s_fire_land_area0_simple_objects[106];
+extern StandardEntry s_fire_land_area0_objects[93];
 
-const fx32 sFireLandArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_fire_land_area0_tex_anim_scales[1] = {0x00001000};
 
-const u16 sFireLandArea0TexAnimRotations[1] = {0x0000};
+const u16 s_fire_land_area0_tex_anim_rotations[1] = {0x0000};
 
-const BTAMaterialRecord sFireLandArea0TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_fire_land_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   &sFireLandArea0TexAnimMaterialName[0],
+                                                   &s_fire_land_area0_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x00c8, 0x0001}}};
 
-const fx32 sFireLandArea0TexAnimTranslations[201] = {
+const fx32 s_fire_land_area0_tex_anim_translations[201] = {
     0x00000000, 0x00000000, 0xffffffeb, 0xffffffd7, 0xffffffc2, 0xffffffae, 0xffffff99, 0xffffff85,
     0xffffff70, 0xffffff5b, 0xffffff47, 0xffffff32, 0xffffff1e, 0xffffff09, 0xfffffef4, 0xfffffee0,
     0xfffffecb, 0xfffffeb7, 0xfffffea2, 0xfffffe8e, 0xfffffe79, 0xfffffe64, 0xfffffe50, 0xfffffe3b,
@@ -84,84 +84,84 @@ const fx32 sFireLandArea0TexAnimTranslations[201] = {
     0xfffff0a5, 0xfffff090, 0xfffff07b, 0xfffff067, 0xfffff052, 0xfffff03e, 0xfffff029, 0xfffff015,
     0xfffff000};
 
-u32 sFireLandStarCamera[1] = {0x03030304};
+u32 s_fire_land_star_camera[1] = {0x03030304};
 
-u16 sFireLandMinimapTiles[1] = {0x0741};
+u16 s_fire_land_minimap_tiles[1] = {0x0741};
 
-SimpleEntry sFireLandArea0Star5SimpleObjects[1] = {{0xea3d, 0x0000, 0x0000, 0x0000}};
+SimpleEntry s_fire_land_area0_star5_simple_objects[1] = {{0xea3d, 0x0000, 0x0000, 0x0000}};
 
-ObjTable sFireLandArea0ObjTable = {0x0009, {0x00, 0x00}, &sFireLandArea0ObjSubTables[0]};
+ObjTable s_fire_land_area0_obj_table = {0x0009, {0x00, 0x00}, &s_fire_land_area0_obj_sub_tables[0]};
 
-char sFireLandArea0TexAnimMaterialName[8] = "yogan00";
+char s_fire_land_area0_tex_anim_material_name[8] = "yogan00";
 
-ObjTable sFireLandObjTable = {0x0009, {0x00, 0x00}, &sFireLandObjSubTables[0]};
+ObjTable s_fire_land_obj_table = {0x0009, {0x00, 0x00}, &s_fire_land_obj_sub_tables[0]};
 
-SimpleEntry sFireLandArea0Star6SimpleObjects[1] = {{0xec3d, 0x0000, 0x0000, 0x0000}};
+SimpleEntry s_fire_land_area0_star6_simple_objects[1] = {{0xec3d, 0x0000, 0x0000, 0x0000}};
 
-struct PathDef sFireLandPaths[2] = {{0x0000, 0x0002, 0x00ff, 0x00ff, 0x007f},
+struct PathDef s_fire_land_paths[2] = {{0x0000, 0x0002, 0x00ff, 0x00ff, 0x007f},
                                          {0x0002, 0x0002, 0x00ff, 0x00ff, 0x007f}};
 
-Area sFireLandAreas[1] = {
-    {&sFireLandArea0ObjTable, &sFireLandArea0TexAnim, 0x0000, {0x0000, 0x00e2, 0x0004}}};
+Area s_fire_land_areas[1] = {
+    {&s_fire_land_area0_obj_table, &s_fire_land_area0_tex_anim, 0x0000, {0x0000, 0x00e2, 0x0004}}};
 
-StandardEntry sFireLandArea0Star6Objects[1] = {
+StandardEntry s_fire_land_area0_star6_objects[1] = {
     {0x001f, 0x0352, 0x0190, 0x173e, 0x0000, 0x0000, 0x0000, 0xff03}};
 
-StandardEntry sFireLandArea0Star7Objects[1] = {
+StandardEntry s_fire_land_area0_star7_objects[1] = {
     {0x001f, 0x0352, 0x0190, 0x173e, 0x0000, 0x0000, 0x0000, 0xff03}};
 
-TeleportSourceEntry sFireLandTeleportSources[2] = {{(s16)0xf3cb, 0x0032, 0x0d2f, 0x1000},
+TeleportSourceEntry s_fire_land_teleport_sources[2] = {{(s16)0xf3cb, 0x0032, 0x0d2f, 0x1000},
                                               {(s16)0xe98a, 0x0096, 0x1964, 0x0000}};
 
-ExitEntry sFireLandExits[1] = {
+ExitEntry s_fire_land_exits[1] = {
     {0x0000, 0x00c8, 0x00fa, (s16)0xc000, 0x0000, {SUBLEVEL_FIRE_MT, 0x0000, 0x00ff, 0x0044}}};
 
-StandardEntry sFireLandArea0Star5Objects[1] = {
+StandardEntry s_fire_land_area0_star5_objects[1] = {
     {0x001f, 0x0352, 0x0190, 0x173e, 0x0000, 0x0000, 0x0000, 0xff03}};
 
-TeleportDest sFireLandTeleportDests[2] = {{(s16)0xf3cb, 0x0032, 0x0d2f, 0x00c0},
+TeleportDest s_fire_land_teleport_dests[2] = {{(s16)0xf3cb, 0x0032, 0x0d2f, 0x00c0},
                                        {(s16)0xe98a, 0x0096, 0x1964, 0x0040}};
 
-StandardEntry sFireLandArea0Star3Objects[1] = {
+StandardEntry s_fire_land_area0_star3_objects[1] = {
     {0x0014, (s16)0xf6a0, 0x0096, 0x173e, 0x0003, (s16)0xe000, 0x0000, 0xffff}};
 
-BTA_File sFireLandArea0TexAnim = {0x00c8,
+BTAFile s_fire_land_area0_tex_anim = {0x00c8,
                                 0,
-                                (fx32 *)&sFireLandArea0TexAnimScales[0],
-                                (u16 *)&sFireLandArea0TexAnimRotations[0],
-                                (fx32 *)&sFireLandArea0TexAnimTranslations[0],
+                                (fx32 *)&s_fire_land_area0_tex_anim_scales[0],
+                                (u16 *)&s_fire_land_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_fire_land_area0_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sFireLandArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_fire_land_area0_tex_anim_materials[0]};
 
-PathNode sFireLandPathNodes[4] = {{0x044c, 0x0000, (s16)0xee6c},
+PathNode s_fire_land_path_nodes[4] = {{0x044c, 0x0000, (s16)0xee6c},
                                    {0x0bea, 0x0000, (s16)0xee6c},
                                    {0x1b58, 0x0000, 0x0947},
                                    {0x1b58, 0x0000, 0x1996}};
 
-LevelRec sFireLandLevelInfo = {(struct CLPS_Block *)&sFireLandClps,
-                                (struct ObjTable *)&sFireLandObjTable,
+LevelRec s_fire_land_level_info = {(struct CLPSBlock *)&s_fire_land_clps,
+                                (struct ObjTable *)&s_fire_land_obj_table,
                                 ASSET_FIRE_LAND_ALL_BMD,
                                 ASSET_FIRE_LAND_KCL,
                                 ASSET_FIRE_LAND_ICG_BIN,
                                 ASSET_FIRE_LAND_ICL_BIN,
-                                (struct Area *)&sFireLandAreas[0],
+                                (struct Area *)&s_fire_land_areas[0],
                                 0x0001,
                                 0x0000,
                                 0x0640,
                                 0x0000007f};
 
-ViewEntry sFireLandViews[2] = {
+ViewEntry s_fire_land_views[2] = {
     {0x0002, 0x00ff, (s16)0xefca, 0x02bc, 0x1a90, {0x0000, 0x0000}, 0x6000, 0x0000},
     {0x0007, 0x00ff, 0x0000, 0x0000, (s16)0xdecc, {0x0000, 0x0000}, 0x0000, 0x0000}};
 
-SimpleEntry sFireLandArea0Star7SimpleObjects[7] = {
+SimpleEntry s_fire_land_area0_star7_simple_objects[7] = {
     {0xce3d, (s16)0xe98a, 0x0190, 0x1a5e}, {0x0e3e, (s16)0xe6ce, 0x00fa, (s16)0xe69c},
     {0x0e3e, 0x17d4, 0x02ee, (s16)0xe732}, {0x0e3e, (s16)0xf4ac, 0x00fa, (s16)0xf830},
     {0x0e3e, (s16)0xe69c, 0x00fa, 0x1162}, {0x0e3e, 0x1964, 0x00af, (s16)0xf66e},
     {0xee3c, (s16)0xe82c, 0x01c2, 0x1d4c}};
 
-CLPS_Block64 sFireLandClps = {
+CLPSBlock64 s_fire_land_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0007,
@@ -174,37 +174,37 @@ CLPS_Block64 sFireLandClps = {
      {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 9, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
-StandardEntry sFireLandEntrances[4] = {
+StandardEntry s_fire_land_entrances[4] = {
     {0x0000, (s16)0xf15a, 0x073a, 0x1806, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, (s16)0xf1f0, 0x0096, 0x1770, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xf1f0, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xf0c4, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000}};
 
-ObjSubTable sFireLandObjSubTables[9] = {
-    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &sFireLandPathNodes[0]},
-    {LVL_OBJ_PATH, 2, {0, 0}, &sFireLandPaths[0]},
-    {LVL_OBJ_VIEW, 2, {0, 0}, &sFireLandViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sFireLandMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sFireLandEntrances[0]},
-    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sFireLandTeleportSources[0]},
-    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sFireLandTeleportDests[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sFireLandStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sFireLandExits[0]},
+ObjSubTable s_fire_land_obj_sub_tables[9] = {
+    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &s_fire_land_path_nodes[0]},
+    {LVL_OBJ_PATH, 2, {0, 0}, &s_fire_land_paths[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &s_fire_land_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_fire_land_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_fire_land_entrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &s_fire_land_teleport_sources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &s_fire_land_teleport_dests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_fire_land_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_fire_land_exits[0]},
 };
 
-ObjSubTable sFireLandArea0ObjSubTables[9] = {
-    {LVL_OBJ_STANDARD, 93, {0, 0}, &sFireLandArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 106, {0, 0}, &sFireLandArea0SimpleObjects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star3Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star5Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sFireLandArea0Star5SimpleObjects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star6Objects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sFireLandArea0Star6SimpleObjects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star7Objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 7, {0, 0}, &sFireLandArea0Star7SimpleObjects[0]},
+ObjSubTable s_fire_land_area0_obj_sub_tables[9] = {
+    {LVL_OBJ_STANDARD, 93, {0, 0}, &s_fire_land_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 106, {0, 0}, &s_fire_land_area0_simple_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_fire_land_area0_star3_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_fire_land_area0_star5_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, &s_fire_land_area0_star5_simple_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_fire_land_area0_star6_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 1, {0, 0}, &s_fire_land_area0_star6_simple_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_fire_land_area0_star7_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 7, {0, 0}, &s_fire_land_area0_star7_simple_objects[0]},
 };
 
-SimpleEntry sFireLandArea0SimpleObjects[106] = {
+SimpleEntry s_fire_land_area0_simple_objects[106] = {
     {0xe225, (s16)0xe570, 0x0024, 0x0ed8},      {0xe225, (s16)0xe606, 0x00ba, 0x11c6},
     {0xe225, (s16)0xe958, 0x0025, 0x12c0},      {0xe225, (s16)0xea07, 0x0096, 0x0a5a},
     {0xe225, (s16)0xea07, 0x0096, 0x0b09},      {0xe225, (s16)0xea07, 0x0096, 0x0bb8},
@@ -259,7 +259,7 @@ SimpleEntry sFireLandArea0SimpleObjects[106] = {
     {0x0227, (s16)0xf862, 0x0000, 0x0802},      {0x0227, (s16)0xf79a, 0x01f4, 0x0514},
     {0x0227, (s16)0xff38, 0x0000, 0x1a90},      {0x0227, 0x01f4, 0x0000, 0x19fa}};
 
-StandardEntry sFireLandArea0Objects[93] = {
+StandardEntry s_fire_land_area0_objects[93] = {
     {0x0082, 0x1770, 0x012c, 0x16f3, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x0083, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00f6, 0x04e2, 0x0000, (s16)0xee6c, 0x0000, 0x0000, 0x0000, 0x0100},

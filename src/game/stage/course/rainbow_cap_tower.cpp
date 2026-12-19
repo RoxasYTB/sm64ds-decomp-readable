@@ -9,75 +9,75 @@ enum {
     ASSET_RAINBOW_MARIO_ICL_BIN = 0x07b2,
 };
 
-extern s16 sRainbowMarioMinimapScales[1];
-extern u16 sRainbowMarioMinimapTiles[1];
-extern u32 sRainbowMarioStarCamera[1];
-extern ObjTable sRainbowMarioArea0ObjTable;
-extern ObjTable sRainbowMarioObjTable;
-extern Area sRainbowMarioAreas[1];
-extern ViewEntry sRainbowMarioViews[1];
-extern ExitEntry sRainbowMarioExits[1];
-extern ObjSubTable sRainbowMarioArea0ObjSubTables[2];
-extern LevelRec sRainbowMarioLevelInfo;
-extern ObjSubTable sRainbowMarioObjSubTables[6];
-extern CLPS_Block64 sRainbowMarioClps;
-extern StandardEntry sRainbowMarioEntrances[4];
-extern SimpleEntry sRainbowMarioArea0SimpleObjects[36];
-extern StandardEntry sRainbowMarioArea0Objects[28];
+extern s16 s_rainbow_mario_minimap_scales[1];
+extern u16 s_rainbow_mario_minimap_tiles[1];
+extern u32 s_rainbow_mario_star_camera[1];
+extern ObjTable s_rainbow_mario_area0_obj_table;
+extern ObjTable s_rainbow_mario_obj_table;
+extern Area s_rainbow_mario_areas[1];
+extern ViewEntry s_rainbow_mario_views[1];
+extern ExitEntry s_rainbow_mario_exits[1];
+extern ObjSubTable s_rainbow_mario_area0_obj_sub_tables[2];
+extern LevelRec s_rainbow_mario_level_info;
+extern ObjSubTable s_rainbow_mario_obj_sub_tables[6];
+extern CLPSBlock64 s_rainbow_mario_clps;
+extern StandardEntry s_rainbow_mario_entrances[4];
+extern SimpleEntry s_rainbow_mario_area0_simple_objects[36];
+extern StandardEntry s_rainbow_mario_area0_objects[28];
 
-u16 sRainbowMarioMinimapTiles[1] = {0x07af};
+u16 s_rainbow_mario_minimap_tiles[1] = {0x07af};
 
-s16 sRainbowMarioMinimapScales[1] = {0x0a28};
+s16 s_rainbow_mario_minimap_scales[1] = {0x0a28};
 
-u32 sRainbowMarioStarCamera[1] = {0x00000114};
+u32 s_rainbow_mario_star_camera[1] = {0x00000114};
 
-ObjTable sRainbowMarioArea0ObjTable = {0x0002, {0x00, 0x00}, &sRainbowMarioArea0ObjSubTables[0]};
+ObjTable s_rainbow_mario_area0_obj_table = {0x0002, {0x00, 0x00}, &s_rainbow_mario_area0_obj_sub_tables[0]};
 
-ObjTable sRainbowMarioObjTable = {0x0006, {0x00, 0x00}, &sRainbowMarioObjSubTables[0]};
+ObjTable s_rainbow_mario_obj_table = {0x0006, {0x00, 0x00}, &s_rainbow_mario_obj_sub_tables[0]};
 
-Area sRainbowMarioAreas[1] = {
-    {(struct ObjTable *)&sRainbowMarioArea0ObjTable, 0, 0x00, {0x00, 0x4e, 0x11}}};
+Area s_rainbow_mario_areas[1] = {
+    {(struct ObjTable *)&s_rainbow_mario_area0_obj_table, 0, 0x00, {0x00, 0x4e, 0x11}}};
 
-ViewEntry sRainbowMarioViews[1] = {
+ViewEntry s_rainbow_mario_views[1] = {
     {0x07, 0xff, 0x0000, 0x0000, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-ExitEntry sRainbowMarioExits[1] = {
+ExitEntry s_rainbow_mario_exits[1] = {
     {0x0000, (s16)0xe2b4, 0x1f40, (s16)0xc000, 0x0000, {SUBLEVEL_MAIN_CASTLE, 0x0a, 0xff, 0x00}}};
 
-ObjSubTable sRainbowMarioArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 28, {0, 0}, &sRainbowMarioArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 36, {0, 0}, &sRainbowMarioArea0SimpleObjects[0]},
+ObjSubTable s_rainbow_mario_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 28, {0, 0}, &s_rainbow_mario_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 36, {0, 0}, &s_rainbow_mario_area0_simple_objects[0]},
 };
 
-LevelRec sRainbowMarioLevelInfo = {(struct CLPS_Block *)&sRainbowMarioClps,
-                                (struct ObjTable *)&sRainbowMarioObjTable,
+LevelRec s_rainbow_mario_level_info = {(struct CLPSBlock *)&s_rainbow_mario_clps,
+                                (struct ObjTable *)&s_rainbow_mario_obj_table,
                                 ASSET_RAINBOW_MARIO_ALL_BMD,
                                 ASSET_RAINBOW_MARIO_KCL,
                                 ASSET_RAINBOW_MARIO_ICG_BIN,
                                 ASSET_RAINBOW_MARIO_ICL_BIN,
-                                (struct Area *)&sRainbowMarioAreas[0],
+                                (struct Area *)&s_rainbow_mario_areas[0],
                                 0x01,
                                 0x00,
                                 0x0514,
                                 0x0000002f};
 
-ObjSubTable sRainbowMarioObjSubTables[6] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sRainbowMarioViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sRainbowMarioMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sRainbowMarioEntrances[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sRainbowMarioMinimapScales[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sRainbowMarioStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sRainbowMarioExits[0]},
+ObjSubTable s_rainbow_mario_obj_sub_tables[6] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_rainbow_mario_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_rainbow_mario_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_rainbow_mario_entrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_rainbow_mario_minimap_scales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_rainbow_mario_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_rainbow_mario_exits[0]},
 };
 
-StandardEntry sRainbowMarioEntrances[4] = {
+StandardEntry s_rainbow_mario_entrances[4] = {
     {0x0000, 0x0000, 0x0abe, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, 0x0064, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, 0x0190, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, (s16)0xff38, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
 };
 
-CLPS_Block64 sRainbowMarioClps = {
+CLPSBlock64 s_rainbow_mario_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0006,
@@ -90,7 +90,7 @@ CLPS_Block64 sRainbowMarioClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-SimpleEntry sRainbowMarioArea0SimpleObjects[36] = {
+SimpleEntry s_rainbow_mario_area0_simple_objects[36] = {
     {0x2226, 0x0226, 0x06d6, 0x0020},           {0x2226, 0x1032, 0x00f0, (s16)0xfffd},
     {0x2226, (s16)0xf354, 0x1180, (s16)0xf012}, {0x2226, (s16)0xf66a, 0x1194, (s16)0xefb4},
     {0x2226, (s16)0xf4a2, 0x0f3c, (s16)0xefcc}, {0x2226, (s16)0xf4b0, 0x07e3, (s16)0xf012},
@@ -111,7 +111,7 @@ SimpleEntry sRainbowMarioArea0SimpleObjects[36] = {
     {0x443f, (s16)0xfd30, (s16)0xfae2, 0x1057}, {0xfe29, (s16)0xff72, (s16)0xfa9a, 0x10a5},
 };
 
-StandardEntry sRainbowMarioArea0Objects[28] = {
+StandardEntry s_rainbow_mario_area0_objects[28] = {
     {0x001e, (s16)0xfe70, 0x0758, 0x00c8, 0x0000, 0x0000, 0x0000, 0xff05},
     {0x001e, (s16)0xfc7c, (s16)0xfb94, 0x1194, 0x0000, 0x0000, 0x0000, 0xff05},
     {0x001e, (s16)0xf445, 0x08ab, (s16)0xf103, 0x0000, 0x0000, 0x0000, 0xff05},

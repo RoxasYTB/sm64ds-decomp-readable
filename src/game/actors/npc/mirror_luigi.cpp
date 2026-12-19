@@ -12,83 +12,83 @@
 
 #define LUIGI_POS_SHIFT 3
 
-#define CurrentPlayer() gPlayers[gLocalPlayerId]
+#define current_player() g_players[g_local_player_id]
 
-#define kMatClear 0x80
-#define kMatSet 0x40
-#define kFxOne 0x1000
-#define kFadeFull 0x1ffff
-#define kFadeStep 0x400
-#define kHideBit 0x20000
-#define kReqReset 1
-#define kReqFade 2
-#define kSysHold 0x10
+#define MAT_CLEAR 0x80
+#define MAT_SET 0x40
+#define FX_ONE 0x1000
+#define FADE_FULL 0x1ffff
+#define FADE_STEP 0x400
+#define HIDE_BIT 0x20000
+#define REQ_RESET 1
+#define REQ_FADE 2
+#define SYS_HOLD 0x10
 #define kShadowOpacity 15
-#define kAppearSound 0x179
-#define kMirrorSx (-0x1000)
+#define APPEAR_SOUND 0x179
+#define MIRROR_SX (-0x1000)
 
-int gMirrorLuigiUnusedFade = kFadeFull;
-extern int gMirrorLuigiUnusedWord;
-extern int gMirrorLuigiFadeDither;
-extern int gMirrorLuigiRequest;
-extern int gMirrorLuigiFade;
-extern daLuigiState sMirrorState;
+int g_mirror_luigi_unused_fade = FADE_FULL;
+extern int g_mirror_luigi_unused_word;
+extern int g_mirror_luigi_fade_dither;
+extern int g_mirror_luigi_request;
+extern int g_mirror_luigi_fade;
+extern DaLuigiState s_mirror_state;
 
-extern ModelFile gLuigiModelFile;
-extern ModelFile gLuigiHeadCapModelFile;
-extern AnimFile gLWaitAnimationFile;
-extern TexSeqFile gLTxBodytransTexSeqFile;
-extern TexSeqFile gLTxHeadtransTexSeqFile;
+extern ModelFile g_luigi_model_file;
+extern ModelFile g_luigi_head_cap_model_file;
+extern AnimFile g_l_wait_animation_file;
+extern TexSeqFile g_l_tx_bodytrans_tex_seq_file;
+extern TexSeqFile g_l_tx_headtrans_tex_seq_file;
 
-extern unsigned char gLocalPlayerId;
-extern daPly_c *gPlayers[];
-extern dCamera_c *gCamera;
+extern unsigned char g_local_player_id;
+extern daPly_c *g_players[];
+extern dCamera_c *g_camera;
 
 extern "C" {
-unsigned int Sound_PlayBank3_2D(unsigned int soundID);
+unsigned int sound_play_bank3_2_d(unsigned int soundID);
 
 void MTX_Scale43_Veneer(Matrix4x3 *m, int sx, int sy, int sz);
 void MTX_Concat33(const int *a, const int *b, int *dst);
 }
 
-daLuigi_c *daLuigi_c_classInit() {
+daLuigi_c *da_luigi_c_class_init() {
     return new daLuigi_c();
 }
 
-int daLuigi_c::InitResources() {
+int daLuigi_c::init_resources() {
     Vector3 t;
 
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gLuigiModelFile), 1, -1);
-    mAnmModel.ClearMaterialFlags(kMatClear);
-    mAnmModel.SetMaterialFlags(kMatSet);
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_luigi_model_file), 1, -1);
+    m_anm_model.clear_material_flags(MAT_CLEAR);
+    m_anm_model.set_material_flags(MAT_SET);
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gLuigiHeadCapModelFile), 1, -1);
-    mModel.ClearMaterialFlags(kMatClear);
-    mModel.SetMaterialFlags(kMatSet);
+    m_model.set_file(dExtSimpleModel_c::load_file(g_luigi_head_cap_model_file), 1, -1);
+    m_model.clear_material_flags(MAT_CLEAR);
+    m_model.set_material_flags(MAT_SET);
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelFile.filePtr,
-                             *(BTP_File *)gLTxBodytransTexSeqFile.filePtr);
-    mTextureSequences[0].SetFile(*(BTP_File *)gLTxBodytransTexSeqFile.filePtr, ANIM_LOOP, kFxOne, 0);
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
-                             *(BTP_File *)gLTxHeadtransTexSeqFile.filePtr);
-    mTextureSequences[1].SetFile(*(BTP_File *)gLTxHeadtransTexSeqFile.filePtr, ANIM_LOOP, kFxOne, 0);
+    dExtAnmTexPat_c::prepare(*(BMDFile *)g_luigi_model_file.file_ptr,
+                             *(BTPFile *)g_l_tx_bodytrans_tex_seq_file.file_ptr);
+    m_texture_sequences[0].set_file(*(BTPFile *)g_l_tx_bodytrans_tex_seq_file.file_ptr, ANIM_LOOP, FX_ONE, 0);
+    dExtAnmTexPat_c::prepare(*(BMDFile *)g_luigi_head_cap_model_file.file_ptr,
+                             *(BTPFile *)g_l_tx_headtrans_tex_seq_file.file_ptr);
+    m_texture_sequences[1].set_file(*(BTPFile *)g_l_tx_headtrans_tex_seq_file.file_ptr, ANIM_LOOP, FX_ONE, 0);
 
-    mShadowModel.InitCylinder();
+    m_shadow_model.init_cylinder();
 
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gLWaitAnimationFile), ANIM_LOOP, kFxOne, 0);
+    m_anm_model.set_anim(dExtFrameCtrl_c::load_file(g_l_wait_animation_file), ANIM_LOOP, FX_ONE, 0);
 
-    Vec3_Asr(&t, &mPos, LUIGI_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
+    vec3_asr(&t, &m_pos, LUIGI_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
 
-    mAnmModel.mat4x3 = gScratchMtx;
-    mModel.mat4x3 = gScratchMtx;
+    m_anm_model.mat4x3 = g_scratch_mtx;
+    m_model.mat4x3 = g_scratch_mtx;
 
-    SetState(&sMirrorState, CurrentPlayer());
+    set_state(&s_mirror_state, current_player());
 
-    gMirrorLuigiRequest = 0;
-    gMirrorLuigiUnusedFade = kFadeFull;
-    gMirrorLuigiFade = 0;
+    g_mirror_luigi_request = 0;
+    g_mirror_luigi_unused_fade = FADE_FULL;
+    g_mirror_luigi_fade = 0;
     return 1;
 }
 
@@ -96,21 +96,21 @@ int daLuigi_c::Behavior() {
     int depth, radius;
     daPly_c *player;
 
-    if (gMirrorLuigiRequest & kReqReset) {
-        gMirrorLuigiFade = 0;
-        gMirrorLuigiUnusedFade = kFadeFull;
-        gMirrorLuigiUnusedWord = 0;
-    } else if ((gMirrorLuigiRequest & kReqFade) && !(gSaveBlock.file.flags1 & kSysHold)) {
-        ApproachLinear(gMirrorLuigiFade, kFadeFull, kFadeStep);
-        gMirrorLuigiFadeDither = (gMirrorLuigiFadeDither & ~kHideBit) + (kFadeFull - gMirrorLuigiFade);
+    if (g_mirror_luigi_request & REQ_RESET) {
+        g_mirror_luigi_fade = 0;
+        g_mirror_luigi_unused_fade = FADE_FULL;
+        g_mirror_luigi_unused_word = 0;
+    } else if ((g_mirror_luigi_request & REQ_FADE) && !(g_save_block.file.flags1 & SYS_HOLD)) {
+        approach_linear(g_mirror_luigi_fade, FADE_FULL, FADE_STEP);
+        g_mirror_luigi_fade_dither = (g_mirror_luigi_fade_dither & ~HIDE_BIT) + (FADE_FULL - g_mirror_luigi_fade);
     }
-    player = CurrentPlayer();
-    if (mState->execute)
-        (this->*mState->execute)(player);
-    Matrix4x3_FromTranslation(&mShadowMatrix, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
-    player->GetShadowSize(&depth, &radius);
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, radius, depth, kShadowOpacity);
-    gCamera->mFramedActor = this;
+    player = current_player();
+    if (m_state->execute)
+        (this->*m_state->execute)(player);
+    matrix4_x3_from_translation(&m_shadow_matrix, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
+    player->get_shadow_size(&depth, &radius);
+    drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, radius, depth, kShadowOpacity);
+    g_camera->m_framed_actor = this;
     return 1;
 }
 
@@ -118,87 +118,87 @@ int daLuigi_c::Render() {
     daPly_c *player;
     dExtSimpleModel_c *body;
     ModelComponents *comps;
-    BMD_File *file;
+    BMDFile *file;
     Matrix4x3 *mat;
     unsigned int bone;
     Mtx43 *dst;
     Mtx43 *src;
 
-    if (gMirrorLuigiFade == 0)
+    if (g_mirror_luigi_fade == 0)
         return 1;
 
-    player = CurrentPlayer();
-    body = (dExtSimpleModel_c *)player->GetBodyModel();
+    player = current_player();
+    body = (dExtSimpleModel_c *)player->get_body_model();
 
-    comps = &mAnmModel.data;
-    file = comps->modelFile;
+    comps = &m_anm_model.data;
+    file = comps->model_file;
     dst = (Mtx43 *)comps->transforms;
     src = (Mtx43 *)body->data.transforms;
-    for (bone = 0; bone < file->numBones; bone++) {
+    for (bone = 0; bone < file->num_bones; bone++) {
         *(Mtx43 *)((long long)(int)dst) = *src;
         src++;
         dst++;
     }
 
-    mat = &mAnmModel.mat4x3;
+    mat = &m_anm_model.mat4x3;
     *mat = body->mat4x3;
     mat->t.x = -mat->t.x;
-    MTX_Scale43_Veneer(&gScratchMtx, kMirrorSx, kFxOne, kFxOne);
-    MTX_Concat33((const int *)mat, (const int *)&gScratchMtx, (int *)mat);
-    mModel.mat4x3 = *mat;
+    MTX_Scale43_Veneer(&g_scratch_mtx, MIRROR_SX, FX_ONE, FX_ONE);
+    MTX_Concat33((const int *)mat, (const int *)&g_scratch_mtx, (int *)mat);
+    m_model.mat4x3 = *mat;
 
-    if (gMirrorLuigiFadeDither & kHideBit)
+    if (g_mirror_luigi_fade_dither & HIDE_BIT)
         return 1;
 
-    mAnmModel.dExtSimpleModel_c::Render(0);
-    mModel.data.transforms[0] = mAnmModel.data.transforms[15];
-    mTextureSequences[0].Update(mAnmModel.data);
-    mTextureSequences[0].currFrame = player->mIsVanish << 12;
-    mTextureSequences[1].Update(mModel.data);
-    mTextureSequences[1].currFrame = player->mIsVanish << 12;
-    mModel.Render(0);
+    m_anm_model.dExtSimpleModel_c::Render(0);
+    m_model.data.transforms[0] = m_anm_model.data.transforms[15];
+    m_texture_sequences[0].Update(m_anm_model.data);
+    m_texture_sequences[0].curr_frame = player->m_is_vanish << 12;
+    m_texture_sequences[1].Update(m_model.data);
+    m_texture_sequences[1].curr_frame = player->m_is_vanish << 12;
+    m_model.Render(0);
     return 1;
 }
 
-void daLuigi_c::OnPendingDestroy() {}
+void daLuigi_c::on_pending_destroy() {}
 
-int daLuigi_c::CleanupResources() {
-    gLuigiModelFile.Release();
-    gLuigiHeadCapModelFile.Release();
-    gLWaitAnimationFile.Release();
+int daLuigi_c::cleanup_resources() {
+    g_luigi_model_file.Release();
+    g_luigi_head_cap_model_file.Release();
+    g_l_wait_animation_file.Release();
     return 1;
 }
 
-int daLuigi_c::SetState(daLuigiState *state, daPly_c *player) {
-    mState = state;
-    if (mState->enter == 0)
+int daLuigi_c::set_state(DaLuigiState *state, daPly_c *player) {
+    m_state = state;
+    if (m_state->enter == 0)
         return 1;
-    return (this->*mState->enter)(player);
+    return (this->*m_state->enter)(player);
 }
 
-int daLuigi_c::EnterMirror(daPly_c *player) {
+int daLuigi_c::enter_mirror(daPly_c *player) {
     return 1;
 }
 
-int daLuigi_c::ExecuteMirror(daPly_c *player) {
-    int *pos = &player->mPos.x;
+int daLuigi_c::execute_mirror(daPly_c *player) {
+    int *pos = &player->m_pos.x;
     int x = pos[0];
     int z = pos[2];
     int y = pos[1];
 
-    mPos.x = -x;
-    mPos.y = y;
-    mPos.z = z;
-    mAngle.y = -player->mAngle.y;
+    m_pos.x = -x;
+    m_pos.y = y;
+    m_pos.z = z;
+    m_angle.y = -player->m_angle.y;
     return 1;
 }
 
-void daLuigi_c::RequestAppearFade() {
-    gMirrorLuigiRequest = kReqFade;
-    Sound_PlayBank3_2D(kAppearSound);
+void daLuigi_c::request_appear_fade() {
+    g_mirror_luigi_request = REQ_FADE;
+    sound_play_bank3_2_d(APPEAR_SOUND);
 }
 
-daLuigiState sMirrorState = {
-    &daLuigi_c::EnterMirror,
-    &daLuigi_c::ExecuteMirror,
+DaLuigiState s_mirror_state = {
+    &daLuigi_c::enter_mirror,
+    &daLuigi_c::execute_mirror,
 };

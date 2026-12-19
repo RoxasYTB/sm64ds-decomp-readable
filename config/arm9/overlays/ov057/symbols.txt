@@ -1,23 +1,23 @@
-sExWarioArea0TexAnimTranslations kind:data(any) addr:0x021111a0
-sExWarioArea0TexAnimScales kind:data(any) addr:0x021111a4
-sExWarioArea0TexAnimMaterials kind:data(any) addr:0x021111a8
-sExWarioArea0TexAnimRotations kind:data(any) addr:0x021111c4
-sExWarioMinimapTiles kind:data(any) addr:0x021114a0
-sExWarioMinimapScales kind:data(any) addr:0x021114a4
-sExWarioStarCamera kind:data(any) addr:0x021114a8
-sExWarioArea0ObjTable kind:data(any) addr:0x021114ac
-sExWarioObjTable kind:data(any) addr:0x021114b4
-sExWarioFog kind:data(any) addr:0x021114bc
-sExWarioArea0ObjSubTables kind:data(any) addr:0x021114c4
-sExWarioAreas kind:data(any) addr:0x021114cc
-sExWarioViews kind:data(any) addr:0x021114d8
-sExWarioArea0TexAnimMaterialName kind:data(any) addr:0x021114e8
-sExWarioEntrances kind:data(any) addr:0x021114f8
-sExWarioArea0TexAnim kind:data(any) addr:0x02111508
-sExWarioLevelInfo kind:data(any) addr:0x02111520 ambiguous
-sEwbIceAClpsBlock kind:data(any) addr:0x0211153c ambiguous
-sEwbIceBClpsBlock kind:data(any) addr:0x0211155c ambiguous
-sExWarioClps kind:data(any) addr:0x0211157c
-sEwbIceCClpsBlock kind:data(any) addr:0x0211159c ambiguous
-sExWarioObjSubTables kind:data(any) addr:0x021115bc
-sExWarioArea0Objects kind:data(any) addr:0x021115ec
+s_ex_wario_area0_tex_anim_translations kind:data(any) addr:0x021111a0
+s_ex_wario_area0_tex_anim_scales kind:data(any) addr:0x021111a4
+s_ex_wario_area0_tex_anim_materials kind:data(any) addr:0x021111a8
+s_ex_wario_area0_tex_anim_rotations kind:data(any) addr:0x021111c4
+s_ex_wario_minimap_tiles kind:data(any) addr:0x021114a0
+s_ex_wario_minimap_scales kind:data(any) addr:0x021114a4
+s_ex_wario_star_camera kind:data(any) addr:0x021114a8
+s_ex_wario_area0_obj_table kind:data(any) addr:0x021114ac
+s_ex_wario_obj_table kind:data(any) addr:0x021114b4
+s_ex_wario_fog kind:data(any) addr:0x021114bc
+s_ex_wario_area0_obj_sub_tables kind:data(any) addr:0x021114c4
+s_ex_wario_areas kind:data(any) addr:0x021114cc
+s_ex_wario_views kind:data(any) addr:0x021114d8
+s_ex_wario_area0_tex_anim_material_name kind:data(any) addr:0x021114e8
+s_ex_wario_entrances kind:data(any) addr:0x021114f8
+s_ex_wario_area0_tex_anim kind:data(any) addr:0x02111508
+s_ex_wario_level_info kind:data(any) addr:0x02111520 ambiguous
+s_ewb_ice_a_clps_block kind:data(any) addr:0x0211153c ambiguous
+s_ewb_ice_b_clps_block kind:data(any) addr:0x0211155c ambiguous
+s_ex_wario_clps kind:data(any) addr:0x0211157c
+s_ewb_ice_c_clps_block kind:data(any) addr:0x0211159c ambiguous
+s_ex_wario_obj_sub_tables kind:data(any) addr:0x021115bc
+s_ex_wario_area0_objects kind:data(any) addr:0x021115ec

@@ -13,30 +13,30 @@ typedef struct SoundSlot {
 extern "C" {
 #endif
 
-void Sound2_Init(void *);
+void sound2_init(void *);
 
-void SetSoundRange1(void);
-void SetSoundRange2(void);
-void SetSoundRange3(void);
-void SetSoundRange4(void);
-void SetSoundRange6(void);
+void set_sound_range1(void);
+void set_sound_range2(void);
+void set_sound_range3(void);
+void set_sound_range4(void);
+void set_sound_range6(void);
 
-void SetPlayerLimitsForSurround(void);
-void SetPlayerLimitsForEcho(void);
-void SetPlayerLimitsForNoEffect(void);
+void set_player_limits_for_surround(void);
+void set_player_limits_for_echo(void);
+void set_player_limits_for_no_effect(void);
 
-void Sound_SetVolumePanFromPos(NNSSndHandle *, const Vector3 *);
-void Sound_SetVolumePanFromPosScaled(NNSSndHandle *, const Vector3 *, int);
-void Sound_SetVolumePanPitchFromPos(NNSSndHandle *, const Vector3 *, int);
-void SoundSlot_SetVolumePanFromPos(SoundSlot *, const Vector3 *);
-void Sound_SetVolumePanLongRange(NNSSndHandle *, const Vector3 *);
-void Sound_SetVolumePanShortRange(NNSSndHandle *, const Vector3 *);
+void sound_set_volume_pan_from_pos(NNSSndHandle *, const Vector3 *);
+void sound_set_volume_pan_from_pos_scaled(NNSSndHandle *, const Vector3 *, int);
+void sound_set_volume_pan_pitch_from_pos(NNSSndHandle *, const Vector3 *, int);
+void sound_slot_set_volume_pan_from_pos(SoundSlot *, const Vector3 *);
+void sound_set_volume_pan_long_range(NNSSndHandle *, const Vector3 *);
+void sound_set_volume_pan_short_range(NNSSndHandle *, const Vector3 *);
 
-int Sound_IsInRange(const Vector3 *, int, int);
+int sound_is_in_range(const Vector3 *, int, int);
 
-int Sound_SelectIdForPitch(int, int);
+int sound_select_id_for_pitch(int, int);
 
-SoundSlot *Sound_PickVoiceSlot(const Vector3 *, int, int);
+SoundSlot *sound_pick_voice_slot(const Vector3 *, int, int);
 
 #ifdef __cplusplus
 }

@@ -13,36 +13,36 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daFPknBall_c : dEnemyBase_c {
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMat;
-    struct daPly_c *mTargetPlayer;
-    s32 mTargetSpeed;
-    s32 mDistanceFlown;
-    s32 mMaxDistance;
-    s16 mTargetAngleY;
-    u16 mUnusedAngle;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_mat;
+    struct daPly_c *m_target_player;
+    s32 m_target_speed;
+    s32 m_distance_flown;
+    s32 m_max_distance;
+    s16 m_target_angle_y;
+    u16 m_unused_angle;
     u8 pad_36c[0x1];
-    u8 mVariant;
-    u8 mMirrored;
+    u8 m_variant;
+    u8 m_mirrored;
     u8 pad_36f[0x1];
-    u32 mTrailEffect;
-    void *mSparkEffect;
+    u32 m_trail_effect;
+    void *m_spark_effect;
 
     virtual ~daFPknBall_c();
 
-    virtual s32 OnYoshiTryEat();
+    virtual s32 on_yoshi_try_eat();
 
     int Behavior();
-    int InitResources();
+    int init_resources();
     int Render();
 
-    void TryDropCoin();
-    void TryDropItem();
-    void UpdateVisuals();
+    void try_drop_coin();
+    void try_drop_item();
+    void update_visuals();
 };
 
-typedef char daFPknBall_c_size_must_be_0x378[sizeof(daFPknBall_c) == 0x378 ? 1 : -1];
+typedef char DaFPknBallCSizeMustBe0x378[sizeof(daFPknBall_c) == 0x378 ? 1 : -1];
 
 #endif

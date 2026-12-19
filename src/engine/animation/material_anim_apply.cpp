@@ -22,51 +22,51 @@
 #define BMA_DIFF_AMB_SET_VERTEX_COLOR 0x8000
 #define BMA_POLY_ALPHA_CLEAR 0xffe0ffffU
 
-#define BMA_KEY(rec, comp) (file->keyValues[(rec)->keys[comp].firstKey + sel[(rec)->keys[comp].perFrame]])
+#define BMA_KEY(rec, comp) (file->key_values[(rec)->keys[comp].first_key + sel[(rec)->keys[comp].per_frame]])
 
-void BMA_ApplyFrame(ModelComponents *model, BMA_File *file, unsigned short frame) {
+void bma_apply_frame(ModelComponents *model, BMAFile *file, unsigned short frame) {
     u16 sel[2];
     int i;
     BMAMaterialRecord *e;
-    BMD_Material *mat;
+    BMDMaterial *mat;
     u32 c;
     u32 cb;
 
     sel[0] = 0;
     sel[1] = frame;
-    for (i = 0; i < file->numMaterialRecords; i++) {
-        e = &file->materialRecords[i];
-        if (e->materialId == BMA_MAT_NONE)
+    for (i = 0; i < file->num_material_records; i++) {
+        e = &file->material_records[i];
+        if (e->material_id == BMA_MAT_NONE)
             OS_Terminate();
-        mat = &model->materials[e->materialId];
+        mat = &model->materials[e->material_id];
 
-        mat->diffuseAmbient = BMA_DIFF_AMB_SET_VERTEX_COLOR;
+        mat->diffuse_ambient = BMA_DIFF_AMB_SET_VERTEX_COLOR;
         c = BMA_KEY(e, BMA_COMP_DIFFUSE_R);
-        mat->diffuseAmbient |= c;
+        mat->diffuse_ambient |= c;
         c = BMA_KEY(e, BMA_COMP_DIFFUSE_G);
-        mat->diffuseAmbient |= c << 5;
+        mat->diffuse_ambient |= c << 5;
         c = BMA_KEY(e, BMA_COMP_DIFFUSE_B);
-        mat->diffuseAmbient |= c << 10;
+        mat->diffuse_ambient |= c << 10;
         c = BMA_KEY(e, BMA_COMP_AMBIENT_R);
-        mat->diffuseAmbient |= c << 16;
+        mat->diffuse_ambient |= c << 16;
         c = BMA_KEY(e, BMA_COMP_AMBIENT_G);
-        mat->diffuseAmbient |= c << 21;
+        mat->diffuse_ambient |= c << 21;
         c = BMA_KEY(e, BMA_COMP_AMBIENT_B);
-        mat->diffuseAmbient |= c << 26;
+        mat->diffuse_ambient |= c << 26;
 
-        mat->specularEmission = 0;
+        mat->specular_emission = 0;
         c = BMA_KEY(e, BMA_COMP_SPECULAR_R);
-        mat->specularEmission |= c;
+        mat->specular_emission |= c;
         c = BMA_KEY(e, BMA_COMP_SPECULAR_G);
-        mat->specularEmission |= c << 5;
+        mat->specular_emission |= c << 5;
         c = BMA_KEY(e, BMA_COMP_SPECULAR_B);
-        mat->specularEmission |= c << 10;
+        mat->specular_emission |= c << 10;
         c = BMA_KEY(e, BMA_COMP_EMISSION_R);
-        mat->specularEmission |= c << 16;
+        mat->specular_emission |= c << 16;
         c = BMA_KEY(e, BMA_COMP_EMISSION_G);
-        mat->specularEmission |= c << 21;
+        mat->specular_emission |= c << 21;
         cb = BMA_KEY(e, BMA_COMP_EMISSION_B);
-        mat->specularEmission |= cb << 26;
+        mat->specular_emission |= cb << 26;
 
         mat->flags &= BMA_POLY_ALPHA_CLEAR;
         c = BMA_KEY(e, BMA_COMP_ALPHA);

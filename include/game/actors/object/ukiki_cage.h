@@ -8,19 +8,19 @@
 struct dActor_c;
 
 struct daObjHmBskt_c : dBgActor_c {
-    dBgCh_Actr mWithMeshClsn;
-    dActor_c *mStarActor;
+    dBgCh_Actr m_with_mesh_clsn;
+    dActor_c *m_star_actor;
 
     virtual ~daObjHmBskt_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void CheckLanding(dBgCh_Actr *);
+    void check_landing(dBgCh_Actr *);
 };
 
-typedef char daObjHmBskt_c_size_must_be_0x4e0[sizeof(daObjHmBskt_c) == 0x4e0 ? 1 : -1];
+typedef char DaObjHmBsktCSizeMustBe0x4e0[sizeof(daObjHmBskt_c) == 0x4e0 ? 1 : -1];
 
 #endif

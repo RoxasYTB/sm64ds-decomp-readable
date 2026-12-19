@@ -45,176 +45,176 @@ enum {
     MANTA_STAR_FLAG = 0x40
 };
 
-extern ModelFile gMantaModelFile;
-extern ModelFile gWRingModelFile;
-extern ModelFile gNumberModelFile;
-extern AnimFile gMantaSwimAnimationFile;
-extern unsigned char gGameMode;
+extern ModelFile g_manta_model_file;
+extern ModelFile g_w_ring_model_file;
+extern ModelFile g_number_model_file;
+extern AnimFile g_manta_swim_animation_file;
+extern unsigned char g_game_mode;
 
-extern MantaState sSwimState;
+extern MantaState s_swim_state;
 
 struct MantaCylinderOffset {
     fx32 x, y, z;
 };
-extern MantaCylinderOffset sMantaHurtOffset;
+extern MantaCylinderOffset s_manta_hurt_offset;
 
 daManta_c::~daManta_c() {}
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == MANTA_PLAYER;
 }
 
-void daManta_c::HurtTouchingPlayer() {
+void daManta_c::hurt_touching_player() {
     Vector3 offset;
-    offset.x = sMantaHurtOffset.x;
-    offset.y = sMantaHurtOffset.y;
-    offset.z = sMantaHurtOffset.z;
-    mdCcAcPos_c.SetPosRelativeToActor(offset);
-    unsigned int id = mdCcAcPos_c.otherOwner;
+    offset.x = s_manta_hurt_offset.x;
+    offset.y = s_manta_hurt_offset.y;
+    offset.z = s_manta_hurt_offset.z;
+    md_cc_ac_pos_c.set_pos_relative_to_actor(offset);
+    unsigned int id = md_cc_ac_pos_c.other_owner;
     if (id == 0)
         return;
-    dActor_c *actor = dActor_c::FindWithID(id);
-    if (!IsPlayerActor(actor))
+    dActor_c *actor = dActor_c::find_with_id(id);
+    if (!is_player_actor(actor))
         return;
     {
         Vector3 hit;
-        hit.x = mPos.x;
-        hit.y = mPos.y;
-        hit.z = mPos.z;
+        hit.x = m_pos.x;
+        hit.y = m_pos.y;
+        hit.z = m_pos.z;
         ((daPly_c *)actor)->Hurt(hit, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-int daManta_c::ExecuteSwim() {
+int daManta_c::execute_swim() {
     dActor_c *spawned;
     Vector3 num1;
     Vector3 num2;
 
-    mAnmModel.Advance();
-    HurtTouchingPlayer();
+    m_anm_model.Advance();
+    hurt_touching_player();
 
-    if (mRingCount < MANTA_RING_GOAL) {
-        if (mStateTimer == 0) {
-            spawned = dActor_c::Spawn(MANTA_WATER_RING, 1, mRingPos, &mAngle, mAreaId, -1);
+    if (m_ring_count < MANTA_RING_GOAL) {
+        if (m_state_timer == 0) {
+            spawned = dActor_c::spawn(MANTA_WATER_RING, 1, m_ring_pos, &m_angle, m_area_id, -1);
             if (spawned != 0) {
-                mRingIDs[mRingWrite] = spawned->uniqueID;
-                mRingWrite += 1;
-                if (mRingWrite >= MANTA_RING_SLOTS)
-                    mRingWrite = 0;
-                ((daWater_Ring_c *)spawned)->mSpawner = this;
+                m_ring_i_ds[m_ring_write] = spawned->unique_id;
+                m_ring_write += 1;
+                if (m_ring_write >= MANTA_RING_SLOTS)
+                    m_ring_write = 0;
+                ((daWater_Ring_c *)spawned)->m_spawner = this;
             }
-            mStateTimer = MANTA_RING_INTERVAL;
+            m_state_timer = MANTA_RING_INTERVAL;
         }
 
-        if (mHitRing != 0) {
-            if (mRingCount == 0) {
+        if (m_hit_ring != 0) {
+            if (m_ring_count == 0) {
                 int i;
-                int key = mHitRing->uniqueID;
+                int key = m_hit_ring->unique_id;
                 for (i = 0; i < MANTA_RING_SLOTS; i++) {
-                    int slot = mRingIDs[i];
+                    int slot = m_ring_i_ds[i];
                     if (slot == key) {
-                        mRingRead = i;
-                        mRingCount += 1;
-                        Sound_PlayBank2_2D(MANTA_COLLECT_JINGLE);
-                        num1 = mHitRing->mPos;
-                        SpawnNumber(num1, mRingCount, 0, 0, 0);
-                        mHitRing = 0;
+                        m_ring_read = i;
+                        m_ring_count += 1;
+                        sound_play_bank2_2_d(MANTA_COLLECT_JINGLE);
+                        num1 = m_hit_ring->m_pos;
+                        spawn_number(num1, m_ring_count, 0, 0, 0);
+                        m_hit_ring = 0;
                         return 1;
                     }
                 }
             } else {
-                mRingRead += 1;
-                if (mRingRead >= MANTA_RING_SLOTS)
-                    mRingRead = 0;
+                m_ring_read += 1;
+                if (m_ring_read >= MANTA_RING_SLOTS)
+                    m_ring_read = 0;
 
-                int slot = mRingRead;
-                int ringId = (int)mHitRing;
-                s32 *ids = mRingIDs;
-                ringId = ((dActor_c *)ringId)->uniqueID;
+                int slot = m_ring_read;
+                int ring_id = (int)m_hit_ring;
+                s32 *ids = m_ring_i_ds;
+                ring_id = ((dActor_c *)ring_id)->unique_id;
                 slot = ids[slot];
-                if (slot == ringId) {
-                    mRingCount += 1;
-                    Sound_PlayBank2_2D(MANTA_COLLECT_JINGLE);
-                    num2 = mHitRing->mPos;
-                    SpawnNumber(num2, mRingCount, 0, 0, 0);
-                    mHitRing = 0;
+                if (slot == ring_id) {
+                    m_ring_count += 1;
+                    sound_play_bank2_2_d(MANTA_COLLECT_JINGLE);
+                    num2 = m_hit_ring->m_pos;
+                    spawn_number(num2, m_ring_count, 0, 0, 0);
+                    m_hit_ring = 0;
                     return 1;
                 }
             }
-            mRingCount = 0;
-            mRingRead = 0;
-            mHitRing = 0;
+            m_ring_count = 0;
+            m_ring_read = 0;
+            m_hit_ring = 0;
         }
     }
 
-    if (mRingCount == MANTA_RING_GOAL) {
-        mStarDelay += 1;
-        if (mStarDelay > MANTA_STAR_WAIT) {
-            dActor_c::Spawn(MANTA_STAR, mStarID | MANTA_STAR_FLAG, mPos, &mAngle, mAreaId, -1);
-            mRingCount = MANTA_STAR_SPAWNED;
+    if (m_ring_count == MANTA_RING_GOAL) {
+        m_star_delay += 1;
+        if (m_star_delay > MANTA_STAR_WAIT) {
+            dActor_c::spawn(MANTA_STAR, mStarID | MANTA_STAR_FLAG, m_pos, &m_angle, m_area_id, -1);
+            m_ring_count = MANTA_STAR_SPAWNED;
         }
     }
     return 1;
 }
 
-int daManta_c::EnterSwim() {
-    mAnmModel.SetAnim((BCA_File *)gMantaSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mHitRing = 0;
-    mRingWrite = 0;
-    mRingRead = 0;
-    mAnmModel.speed = FX32_ONE;
+int daManta_c::enter_swim() {
+    m_anm_model.set_anim((BCAFile *)g_manta_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_hit_ring = 0;
+    m_ring_write = 0;
+    m_ring_read = 0;
+    m_anm_model.speed = FX32_ONE;
     int i;
     for (i = 0; i < MANTA_RING_SLOTS; i++)
-        mRingIDs[i] = 0;
+        m_ring_i_ds[i] = 0;
     return 1;
 }
 
-int daManta_c::ChangeState(MantaState *state) {
-    mState = state;
-    MantaState *current = mState;
+int daManta_c::change_state(MantaState *state) {
+    m_state = state;
+    MantaState *current = m_state;
     if (current->init == 0)
         return 1;
     return (this->*(current->init))();
 }
 
-void daManta_c::UpdateModelAndRingPos() {
+void daManta_c::update_model_and_ring_pos() {
     Vector3 scaled;
-    Vec3_Asr(&scaled, &mPos, MANTA_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, scaled.x, scaled.y, scaled.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mAnmModel.mat4x3 = gScratchMtx;
-    mRingPos.x = 0;
-    mRingPos.y = 0;
-    mRingPos.z = 0;
-    gScratchMtx = mAnmModel.mat4x3;
-    MTX_Concat43(&mAnmModel.data.transforms[3], &gScratchMtx, &gScratchMtx);
-    mRingPos.x = gScratchMtx.t.x;
-    mRingPos.y = gScratchMtx.t.y;
-    mRingPos.z = gScratchMtx.t.z;
-    mRingPos.x <<= 3;
-    mRingPos.y <<= 3;
-    mRingPos.z <<= 3;
+    vec3_asr(&scaled, &m_pos, MANTA_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, scaled.x, scaled.y, scaled.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_anm_model.mat4x3 = g_scratch_mtx;
+    m_ring_pos.x = 0;
+    m_ring_pos.y = 0;
+    m_ring_pos.z = 0;
+    g_scratch_mtx = m_anm_model.mat4x3;
+    MTX_Concat43(&m_anm_model.data.transforms[3], &g_scratch_mtx, &g_scratch_mtx);
+    m_ring_pos.x = g_scratch_mtx.t.x;
+    m_ring_pos.y = g_scratch_mtx.t.y;
+    m_ring_pos.z = g_scratch_mtx.t.z;
+    m_ring_pos.x <<= 3;
+    m_ring_pos.y <<= 3;
+    m_ring_pos.z <<= 3;
 }
 
-int daManta_c::CleanupResources() {
-    gMantaModelFile.Release();
-    gWRingModelFile.Release();
-    gNumberModelFile.Release();
-    gMantaSwimAnimationFile.Release();
+int daManta_c::cleanup_resources() {
+    g_manta_model_file.Release();
+    g_w_ring_model_file.Release();
+    g_number_model_file.Release();
+    g_manta_swim_animation_file.Release();
     return 1;
 }
 
-void daManta_c::OnPendingDestroy() {}
+void daManta_c::on_pending_destroy() {}
 
 int daManta_c::Render() {
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
 int daManta_c::Behavior() {
-    DecIfAbove0_Short(&mStateTimer);
+    dec_if_above0_short(&m_state_timer);
     {
-        MantaState *state = mState;
+        MantaState *state = m_state;
         if (state->execute != 0)
             (this->*(state->execute))();
     }
@@ -225,51 +225,51 @@ int daManta_c::Behavior() {
         Vector3 forward;
         int len;
 
-        path.FromID(mPathID);
-        path.GetNode(node, mPathNode);
-        Vec3_Sub(&diff, &mPos, &node);
+        path.from_id(mPathID);
+        path.get_node(node, m_path_node);
+        vec3_sub(&diff, &m_pos, &node);
         len = VEC_Mag(&diff);
         if (len == 0 || len <= MANTA_NODE_REACH) {
-            mPathNode++;
-            if (mPathNode >= mNumNodes)
-                mPathNode = 0;
+            m_path_node++;
+            if (m_path_node >= m_num_nodes)
+                m_path_node = 0;
         }
-        ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), MANTA_YAW_STEP);
-        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &node), MANTA_PITCH_STEP);
-        mAngle.x = mPrevAngle.x;
-        mAngle.y = mPrevAngle.y;
-        mAngle.z = mPrevAngle.z;
+        approach_linear(m_prev_angle.y, vec3_horz_angle(&m_pos, &node), MANTA_YAW_STEP);
+        approach_linear(m_prev_angle.x, vec3_vert_angle(&m_pos, &node), MANTA_PITCH_STEP);
+        m_angle.x = m_prev_angle.x;
+        m_angle.y = m_prev_angle.y;
+        m_angle.z = m_prev_angle.z;
         forward.y = forward.x = forward.z = 0;
         forward.z = MANTA_FORWARD;
-        Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
-        MTX_MultVec43(&forward, &gScratchMtx, &mSpeed);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_prev_angle.x);
+        MTX_MultVec43(&forward, &g_scratch_mtx, &m_speed);
     }
     {
-        int speed = mSpeed.y + mVertAccel;
-        int clamped = mTerminalVelocity;
-        int keep0ac = mSpeed.z;
+        int speed = m_speed.y + m_vert_accel;
+        int clamped = m_terminal_velocity;
+        int keep0ac = m_speed.z;
         if (speed >= clamped)
             clamped = speed;
-        mSpeed.y = clamped;
-        mSpeed.z = keep0ac;
+        m_speed.y = clamped;
+        m_speed.z = keep0ac;
     }
-    UpdatePosWithOnlySpeed(&mdCcAcPos_c);
-    UpdateModelAndRingPos();
-    mdCcAcPos_c.Clear();
-    mdCcAcPos_c.Update();
+    update_pos_with_only_speed(&md_cc_ac_pos_c);
+    update_model_and_ring_pos();
+    md_cc_ac_pos_c.clear();
+    md_cc_ac_pos_c.Update();
     return 1;
 }
 
-static inline int IsGameMode(int mode) {
-    return gGameMode == mode;
+static inline int is_game_mode(int mode) {
+    return g_game_mode == mode;
 }
 
-int daManta_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMantaModelFile), 1, -1);
-    dExtSimpleModel_c::LoadFile(gWRingModelFile);
-    dExtSimpleModel_c::LoadFile(gNumberModelFile);
-    dExtFrameCtrl_c::LoadFile(gMantaSwimAnimationFile);
+int daManta_c::init_resources() {
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_manta_model_file), 1, -1);
+    dExtSimpleModel_c::load_file(g_w_ring_model_file);
+    dExtSimpleModel_c::load_file(g_number_model_file);
+    dExtFrameCtrl_c::load_file(g_manta_swim_animation_file);
 
     mPathID = param1 & MANTA_PATH_ID_PARAM_MASK;
     mStarID = (param1 >> MANTA_STAR_ID_PARAM_SHIFT) & MANTA_STAR_ID_PARAM_MASK;
@@ -278,53 +278,53 @@ int daManta_c::InitResources() {
 
     {
         PathPtr path;
-        path.FromID(mPathID);
-        mNumNodes = path.NumNodes();
+        path.from_id(mPathID);
+        m_num_nodes = path.NumNodes();
     }
 
-    mTerminalVelocity = -FX32_CONST(60);
+    m_terminal_velocity = -FX32_CONST(60);
 
     {
         Vector3 offset;
-        offset.x = sMantaHurtOffset.x;
-        offset.y = sMantaHurtOffset.y;
-        offset.z = sMantaHurtOffset.z;
-        mdCcAcPos_c.Init(this, offset, FX32_CONST(336), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+        offset.x = s_manta_hurt_offset.x;
+        offset.y = s_manta_hurt_offset.y;
+        offset.z = s_manta_hurt_offset.z;
+        md_cc_ac_pos_c.Init(this, offset, FX32_CONST(336), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     }
 
     {
         PathPtr path;
-        path.FromID(mPathID);
-        mPathNode = 1;
-        path.GetNode(mPos, mPathNode);
+        path.from_id(mPathID);
+        m_path_node = 1;
+        path.get_node(m_pos, m_path_node);
     }
 
     {
-        if (IsGameMode(GAME_MODE_CASTLE_FALL)) {
-            mPathNode = MANTA_FALL_NODE;
-            mPrevAngle.x = MANTA_FALL_PITCH;
-            mPrevAngle.y = MANTA_FALL_YAW;
-            mPrevAngle.z = 0;
-            mPos.x = -FX32_CONST(8264);
-            mPos.y = -FX32_CONST(1800);
-            mPos.z = FX32_CONST(666);
-            mFlags = 0;
+        if (is_game_mode(GAME_MODE_CASTLE_FALL)) {
+            m_path_node = MANTA_FALL_NODE;
+            m_prev_angle.x = MANTA_FALL_PITCH;
+            m_prev_angle.y = MANTA_FALL_YAW;
+            m_prev_angle.z = 0;
+            m_pos.x = -FX32_CONST(8264);
+            m_pos.y = -FX32_CONST(1800);
+            m_pos.z = FX32_CONST(666);
+            m_flags = 0;
         }
     }
 
-    ChangeState(&sSwimState);
+    change_state(&s_swim_state);
     return 1;
 }
 
-daManta_c *daManta_c_classInit() {
+daManta_c *da_manta_c_class_init() {
     return new daManta_c();
 }
 
-ModelFile gMantaModelFile(MANTA_MODEL_FILE);
-AnimFile gMantaSwimAnimationFile(MANTA_SWIM_ANIMATION_FILE);
-MantaState sSwimState = {
-    &daManta_c::EnterSwim,
-    &daManta_c::ExecuteSwim,
+ModelFile g_manta_model_file(MANTA_MODEL_FILE);
+AnimFile g_manta_swim_animation_file(MANTA_SWIM_ANIMATION_FILE);
+MantaState s_swim_state = {
+    &daManta_c::enter_swim,
+    &daManta_c::execute_swim,
 };
 
-MantaCylinderOffset sMantaHurtOffset = {0, -0x3c000, 0x50000};
+MantaCylinderOffset s_manta_hurt_offset = {0, -0x3c000, 0x50000};

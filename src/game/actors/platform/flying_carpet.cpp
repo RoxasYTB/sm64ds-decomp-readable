@@ -1,4 +1,4 @@
-enum d_a_obj_rc_carpet_AssetId {
+enum DAObjRcCarpetAssetId {
     ASSET_RC_CARPET_BMD = 0x0697,
     ASSET_RC_CARPET_KCL = 0x0698,
     ASSET_RC_CARPET_WAIT_BCA = 0x0699
@@ -19,30 +19,30 @@ enum d_a_obj_rc_carpet_AssetId {
 struct FlyingCarpetResources {
     SharedFilePtr *model;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
 
 typedef char
-    FlyingCarpetResources_size_must_be_0x0c[sizeof(FlyingCarpetResources) == 0x0c ? 1 : -1];
+    FlyingCarpetResourcesSizeMustBe0x0c[sizeof(FlyingCarpetResources) == 0x0c ? 1 : -1];
 
-extern ModelFile gKokutenModelFile;
-extern ModelFile gRcCarpetModelFile;
-extern AnimFile gRcCarpetWaitAnimationFile;
-extern ClsnFile gRcCarpetCollisionFile;
+extern ModelFile g_kokuten_model_file;
+extern ModelFile g_rc_carpet_model_file;
+extern AnimFile g_rc_carpet_wait_animation_file;
+extern ClsnFile g_rc_carpet_collision_file;
 
-extern CLPS_Block sObjRcCarpetClps0;
+extern CLPSBlock s_obj_rc_carpet_clps0;
 
-extern CLPS_Block sObjRcCarpetClps1;
+extern CLPSBlock s_obj_rc_carpet_clps1;
 
-FlyingCarpetResources sRcCarpetResources = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
-                                             &sObjRcCarpetClps0};
+FlyingCarpetResources s_rc_carpet_resources = {&g_rc_carpet_model_file, &g_rc_carpet_collision_file,
+                                             &s_obj_rc_carpet_clps0};
 
-daObjRcCarpet_c *daObjRcCarpet_c_classInit() {
+daObjRcCarpet_c *da_obj_rc_carpet_c_class_init() {
     return new daObjRcCarpet_c();
 }
 
-extern "C" SpawnInfo<daObjRcCarpet_c> g_profile_RC_CARPET = {
-    daObjRcCarpet_c_classInit,
+extern "C" SpawnInfo<daObjRcCarpet_c> g_profile_rc_carpet = {
+    da_obj_rc_carpet_c_class_init,
     0x0082,
     0x0104,
     0x00000002,
@@ -52,74 +52,74 @@ extern "C" SpawnInfo<daObjRcCarpet_c> g_profile_RC_CARPET = {
     0x00000000,
 };
 
-int daObjRcCarpet_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(gKokutenModelFile);
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*sRcCarpetResources.model);
-    mAnmModel.SetFile(modelFile, 1, -1);
-    dExtFrameCtrl_c::LoadFile(gRcCarpetWaitAnimationFile);
-    mAnmModel.SetAnim((BCA_File *)gRcCarpetWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    UpdateModelTransform();
-    UpdateClsnPosAndRot();
-    KCL_File *collisionFile = dBgW_Kc::LoadFile(*sRcCarpetResources.collision);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, OBJ_RC_CARPET_CLSN_SCALE, mAngle.y, *sRcCarpetResources.clps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mPathSpeed = FX32_CONST(10);
-    mHorzSpeed = mPathSpeed;
-    BaseInitResources();
-    mPathDirection = 1;
-    mRespawnAfterFall = 1;
+int daObjRcCarpet_c::init_resources() {
+    dExtSimpleModel_c::load_file(g_kokuten_model_file);
+    BMDFile *model_file = dExtSimpleModel_c::load_file(*s_rc_carpet_resources.model);
+    m_anm_model.set_file(model_file, 1, -1);
+    dExtFrameCtrl_c::load_file(g_rc_carpet_wait_animation_file);
+    m_anm_model.set_anim((BCAFile *)g_rc_carpet_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    update_model_transform();
+    update_clsn_pos_and_rot();
+    KCLFile *collision_file = dBgW_Kc::load_file(*s_rc_carpet_resources.collision);
+    m_mesh_collider.set_file(collision_file, m_clsn_mat, OBJ_RC_CARPET_CLSN_SCALE, m_angle.y, *s_rc_carpet_resources.clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
+    m_path_speed = FX32_CONST(10);
+    m_horz_speed = m_path_speed;
+    base_init_resources();
+    m_path_direction = 1;
+    m_respawn_after_fall = 1;
     return 1;
 }
 
 int daObjRcCarpet_c::Behavior() {
-    if (mAfterClsnRan)
-        ApproachLinear(mRideDipY, -FX32_CONST(20), FX32_CONST(5));
+    if (m_after_clsn_ran)
+        approach_linear(m_ride_dip_y, -FX32_CONST(20), FX32_CONST(5));
     else
-        ApproachLinear(mRideDipY, 0, FX32_CONST(5));
-    BaseBehavior();
-    mAnmModel.Advance();
-    UpdateModelTransform();
-    UpdateClsnTransform();
-    IsClsnInRange(0, 0);
+        approach_linear(m_ride_dip_y, 0, FX32_CONST(5));
+    base_behavior();
+    m_anm_model.Advance();
+    update_model_transform();
+    update_clsn_transform();
+    is_clsn_in_range(0, 0);
     return 1;
 }
 
 int daObjRcCarpet_c::Render() {
-    if (mWaitTimer < OBJ_RC_CARPET_RENDER_WAIT_TIMER_FRAMES_LIMIT && (mWaitTimer & 1))
+    if (m_wait_timer < OBJ_RC_CARPET_RENDER_WAIT_TIMER_FRAMES_LIMIT && (m_wait_timer & 1))
         return 1;
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-int daObjRcCarpet_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    gKokutenModelFile.Release();
-    sRcCarpetResources.model->Release();
-    sRcCarpetResources.collision->Release();
-    gRcCarpetWaitAnimationFile.Release();
+int daObjRcCarpet_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    g_kokuten_model_file.Release();
+    s_rc_carpet_resources.model->Release();
+    s_rc_carpet_resources.collision->Release();
+    g_rc_carpet_wait_animation_file.Release();
     return 1;
 }
 
-void daObjRcCarpet_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationXYZExt(&mAnmModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = (mPos.y + mRideDipY) >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+void daObjRcCarpet_c::update_model_transform() {
+    matrix4_x3_from_rotation_xyz_ext(&m_anm_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = (m_pos.y + m_ride_dip_y) >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjRcCarpet_c::UpdateClsnTransform() {
-    mClsnMat = mAnmModel.mat4x3;
-    mClsnMat.t.x = mPos.x;
-    mClsnMat.t.y = mPos.y + mRideDipY;
-    mClsnMat.t.z = mPos.z;
-    mMeshCollider.Transform(mClsnMat, mAngle.y);
+void daObjRcCarpet_c::update_clsn_transform() {
+    m_clsn_mat = m_anm_model.mat4x3;
+    m_clsn_mat.t.x = m_pos.x;
+    m_clsn_mat.t.y = m_pos.y + m_ride_dip_y;
+    m_clsn_mat.t.z = m_pos.z;
+    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-ModelFile gRcCarpetModelFile(ASSET_RC_CARPET_BMD);
-AnimFile gRcCarpetWaitAnimationFile(ASSET_RC_CARPET_WAIT_BCA);
-ClsnFile gRcCarpetCollisionFile(ASSET_RC_CARPET_KCL);
+ModelFile g_rc_carpet_model_file(ASSET_RC_CARPET_BMD);
+AnimFile g_rc_carpet_wait_animation_file(ASSET_RC_CARPET_WAIT_BCA);
+ClsnFile g_rc_carpet_collision_file(ASSET_RC_CARPET_KCL);
 
 extern "C" {
-u32 sRcCarpetBssTail[2];
+u32 s_rc_carpet_bss_tail[2];
 }

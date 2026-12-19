@@ -2,7 +2,7 @@
 #define FATALSPIN_H
 
 struct FatalSpin {
-    static void SpinOnCrashScreen();
+    static void spin_on_crash_screen();
 };
 
 #endif

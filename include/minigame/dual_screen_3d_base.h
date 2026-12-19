@@ -7,39 +7,39 @@
 struct dScMgD3DBase_c : dScMgBase_c {
     virtual ~dScMgD3DBase_c() {}
 
-    dScMgD3DBase_c() : mDrawSubScreen(0) {}
+    dScMgD3DBase_c() : m_draw_sub_screen(0) {}
 
     void operator delete(void *ptr) {
-        Memory::Deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 
-    virtual bool BeforeInitResources();
-    virtual void AfterInitResources(u32 vfSuccess);
-    virtual void AfterCleanupResources(u32 vfSuccess);
-    virtual int  BeforeBehavior();
-    virtual int  BeforeRender();
-    virtual void AfterRender(u32 vfSuccess);
-    virtual int  OnGraphCallback2();
-    virtual int  OnGraphCallback3();
-    virtual int  GetDisplayMode();
-    virtual void OpenMenu();
-    virtual void CloseMenu();
-    virtual void SaveScreenForMenu();
-    virtual void RestoreScreenFromMenu();
-    virtual void InitSubScreenBg();
-    virtual void InitEngines();
+    virtual bool before_init_resources();
+    virtual void after_init_resources(u32 vf_success);
+    virtual void after_cleanup_resources(u32 vf_success);
+    virtual int  before_behavior();
+    virtual int  before_render();
+    virtual void after_render(u32 vf_success);
+    virtual int  on_graph_callback2();
+    virtual int  on_graph_callback3();
+    virtual int  get_display_mode();
+    virtual void open_menu();
+    virtual void close_menu();
+    virtual void save_screen_for_menu();
+    virtual void restore_screen_from_menu();
+    virtual void init_sub_screen_bg();
+    virtual void init_engines();
 
-    s32 mSavedSubObjBank;
-    u16 mDrawSubScreen;   
+    s32 m_saved_sub_obj_bank;
+    u16 m_draw_sub_screen;   
 
     u8 pad_4666[0x6];
 
-    MgCamera mCameras[2];
-    dPa_c mParticle;                  
+    MgCamera m_cameras[2];
+    dPa_c m_particle;                  
 
-    s32  mUnusedTailWord;                    
+    s32  m_unused_tail_word;                    
 };
 
-typedef char dScMgD3DBase_c_size_must_be_0x5004[sizeof(dScMgD3DBase_c) == 0x5004 ? 1 : -1];
+typedef char DScMgD3DBaseCSizeMustBe0x5004[sizeof(dScMgD3DBase_c) == 0x5004 ? 1 : -1];
 
 #endif

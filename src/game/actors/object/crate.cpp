@@ -1,4 +1,4 @@
-enum daObjBlockS_c_AssetId {
+enum DaObjBlockSCAssetId {
     ASSET_BROKEN_BLOCK_S_BMD = 0x0458,
     ASSET_BROKEN_BLOCK_S_KCL = 0x0459
 };
@@ -68,13 +68,13 @@ enum {
     CC_HIT_FIRE       = 0x40000
 };
 
-extern u32 gNextActorUpdateMask;
-extern CLPS_Block gBlockSClps;
-extern ResourceDescriptor sBlockSResources;
+extern u32 g_next_actor_update_mask;
+extern CLPSBlock g_block_s_clps;
+extern ResourceDescriptor s_block_s_resources;
 namespace Particle {
-void RunningSlidingDustAt(s32, s32, s32);
+void running_sliding_dust_at(s32, s32, s32);
 }
-int SurfaceInfo_TestFlag0x20(int *p);
+int surface_info_test_flag0_x20(int *p);
 #include "engine/collision/terrain_event.h"
 #include "audio/sound_ids.h"
 
@@ -82,23 +82,23 @@ int SurfaceInfo_TestFlag0x20(int *p);
 
 #define OBJ_BLOCK_S_SHADOW_ALPHA 15
 
-int Slope_GetSlideLossFactor(int x);
+int slope_get_slide_loss_factor(int x);
 
-extern "C" int ApproachAsymptoticMinStep(int *dst, int a, int b, int c, int d);
+extern "C" int approach_asymptotic_min_step(int *dst, int a, int b, int c, int d);
 
-typedef void (daObjBlockS_c::*BlockSStateFn)();
+typedef void (daObjBlockS_c::*block_s_state_fn)();
 struct BlockSStateEntry {
-    BlockSStateFn enter;
-    BlockSStateFn update;
+    block_s_state_fn enter;
+    block_s_state_fn update;
 };
-extern BlockSStateEntry sBlockSStates[];
+extern BlockSStateEntry s_block_s_states[];
 
-extern ModelFile gBrokenBlockSModelFile;
-extern ClsnFile gBrokenBlockSCollisionFile;
+extern ModelFile g_broken_block_s_model_file;
+extern ClsnFile g_broken_block_s_collision_file;
 
 struct BlockSW4 { u32 w[4]; };
-BlockSW4 sBlockSThrowHorzSpeeds = {{0x28000, 0x28000, 0x50000, 0x1e000}};
-BlockSW4 sBlockSThrowVertSpeeds = {{0x14000, 0x14000, 0x14000, 0xf000}};
+BlockSW4 s_block_s_throw_horz_speeds = {{0x28000, 0x28000, 0x50000, 0x1e000}};
+BlockSW4 s_block_s_throw_vert_speeds = {{0x14000, 0x14000, 0x14000, 0xf000}};
 
 #pragma defer_codegen off
 
@@ -106,38 +106,38 @@ daObjBlockS_c::~daObjBlockS_c()
 {
 }
 
-void daObjBlockS_c::UpdateBroken() {
-    ResetToHome();
-    unsigned b = ((mFlags & ACTOR_FLAG_OFF_SCREEN) != 0);
-    if (b != 0 && DistToCPlayer() > FX32_CONST(2000)) {
-        SetState(STATE_IDLE);
+void daObjBlockS_c::update_broken() {
+    reset_to_home();
+    unsigned b = ((m_flags & ACTOR_FLAG_OFF_SCREEN) != 0);
+    if (b != 0 && dist_to_c_player() > FX32_CONST(2000)) {
+        set_state(STATE_IDLE);
         return;
     }
-    mdCcAcPos_c1.Clear();
-    mdCcAcPos_c2.Clear();
-    UpdateModelMatrix();
-    UpdateMeshCollider();
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+    md_cc_ac_pos_c1.clear();
+    md_cc_ac_pos_c2.clear();
+    update_model_matrix();
+    update_mesh_collider();
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 }
 
-void daObjBlockS_c::EnterBroken() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    ResetToHome();
-    UpdateModelMatrix();
-    UpdateMeshCollider();
-    mFlags &= ~(ACTOR_FLAG_YOSHI_MOUTH_A | ACTOR_FLAG_YOSHI_MOUTH_B | ACTOR_FLAG_SPAT_OUT);
+void daObjBlockS_c::enter_broken() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    reset_to_home();
+    update_model_matrix();
+    update_mesh_collider();
+    m_flags &= ~(ACTOR_FLAG_YOSHI_MOUTH_A | ACTOR_FLAG_YOSHI_MOUTH_B | ACTOR_FLAG_SPAT_OUT);
 }
 
-void daObjBlockS_c::UpdateInMouth() {
-    unsigned int flags = mFlags;
+void daObjBlockS_c::update_in_mouth() {
+    unsigned int flags = m_flags;
     int t1;
     t1 = flags & ACTOR_FLAG_SPAT_OUT;
     t1 = t1 != 0;
 
     if (t1 != 0) {
-        SetState(STATE_SPIT_OUT);
+        set_state(STATE_SPIT_OUT);
     } else {
         int t2;
         t2 = flags & ACTOR_FLAG_YOSHI_MOUTH_A;
@@ -147,328 +147,328 @@ void daObjBlockS_c::UpdateInMouth() {
             t3 = flags & ACTOR_FLAG_YOSHI_MOUTH_B;
             t3 = t3 != 0;
             if (t3 == 0) {
-                SetState(STATE_BOUNCING);
+                set_state(STATE_BOUNCING);
             }
         }
     }
 
     {
-        unsigned int flags2 = mFlags;
+        unsigned int flags2 = m_flags;
         int t4;
         t4 = flags2 & ACTOR_FLAG_YOSHI_MOUTH_A;
         t4 = t4 != 0;
         if (t4 == 0) {
-            if (mEatingPlayer != 0) {
-                mPos = mEatingPlayer->mPos;
+            if (m_eating_player != 0) {
+                m_pos = m_eating_player->m_pos;
             }
         }
     }
 
-    mdCcAcPos_c1.Clear();
-    UpdateModelMatrix();
-    if (!mMeshCollider.IsEnabled())
+    md_cc_ac_pos_c1.clear();
+    update_model_matrix();
+    if (!m_mesh_collider.is_enabled())
         return;
-    mMeshCollider.Disable();
+    m_mesh_collider.disable();
 }
 
-void daObjBlockS_c::EnterInMouth() {
-    mClsnYOffsetTarget = 0;
-    mClsnYOffset = 0;
-    mHorzSpeed = 0;
-    mdCcAcPos_c1.flags &= ~DCC_EGG;
+void daObjBlockS_c::enter_in_mouth() {
+    m_clsn_y_offset_target = 0;
+    m_clsn_y_offset = 0;
+    m_horz_speed = 0;
+    md_cc_ac_pos_c1.flags &= ~DCC_EGG;
 }
 
-void daObjBlockS_c::UpdateBouncing() {
-    UpdatePos(&mdCcAcPos_c1);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    ApproachLinear(mHorzSpeed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
-        DecIfAbove0_Byte(&mBounceCount);
-        mSpeed.y = mBounceCount * FX32_CONST(10);
-        mHorzSpeed = mBounceCount * FX32_CONST(5);
+void daObjBlockS_c::update_bouncing() {
+    update_pos(&md_cc_ac_pos_c1);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    approach_linear(m_horz_speed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        Sound::play_bank3(NCS_SE_SCT_BOX_BOUND, m_cam_space_pos);
+        dec_if_above0_byte(&m_bounce_count);
+        m_speed.y = m_bounce_count * FX32_CONST(10);
+        m_horz_speed = m_bounce_count * FX32_CONST(5);
     }
-    if (mHorzSpeed == 0 && mBounceCount == 0) {
-        SetState(STATE_IDLE);
+    if (m_horz_speed == 0 && m_bounce_count == 0) {
+        set_state(STATE_IDLE);
     }
-    UpdateFloorContact();
-    HandleHits();
-    HandleWallHit();
-    if (IsOnWaterFloor() != 0) {
-        Kill();
+    update_floor_contact();
+    handle_hits();
+    handle_wall_hit();
+    if (is_on_water_floor() != 0) {
+        kill();
     }
-    mdCcAcPos_c1.Clear();
-    mdCcAcPos_c1.Update();
-    UpdateModelMatrix();
-    if (mWithMeshClsn.IsOnGround() == 0) {
-        UpdateDropShadow();
+    md_cc_ac_pos_c1.clear();
+    md_cc_ac_pos_c1.Update();
+    update_model_matrix();
+    if (m_with_mesh_clsn.is_on_ground() == 0) {
+        update_drop_shadow();
     }
-    if (IsClsnInRangeOnScreen(0, 0) != 0) {
-        UpdateMeshCollider();
+    if (is_clsn_in_range_on_screen(0, 0) != 0) {
+        update_mesh_collider();
     }
 }
 
-void daObjBlockS_c::EnterBouncing() {
-    mClsnYOffsetTarget = 0;
-    mClsnYOffset = 0;
-    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
-    mBounceCount = OBJ_BLOCK_S_NUM_BOUNCES;
-    mSpeed.y = mBounceCount * FX32_CONST(10);
-    mHorzSpeed = mBounceCount * FX32_CONST(5);
-    mEatingPlayer = 0;
-    mHoldingPlayer = 0;
-    mdCcAcPos_c1.flags &= ~DCC_EGG;
+void daObjBlockS_c::enter_bouncing() {
+    m_clsn_y_offset_target = 0;
+    m_clsn_y_offset = 0;
+    m_flags &= ~ACTOR_FLAG_SPAT_OUT;
+    m_bounce_count = OBJ_BLOCK_S_NUM_BOUNCES;
+    m_speed.y = m_bounce_count * FX32_CONST(10);
+    m_horz_speed = m_bounce_count * FX32_CONST(5);
+    m_eating_player = 0;
+    m_holding_player = 0;
+    md_cc_ac_pos_c1.flags &= ~DCC_EGG;
 }
 
-void daObjBlockS_c::UpdateSpitOut() {
-    UpdatePos(&mdCcAcPos_c1);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    if (UpdateFloorContact()) {
-        SetState(STATE_IDLE);
+void daObjBlockS_c::update_spit_out() {
+    update_pos(&md_cc_ac_pos_c1);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    if (update_floor_contact()) {
+        set_state(STATE_IDLE);
         return;
     }
-    ApproachLinear(mHorzSpeed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
-    HandleHits();
-    HandleWallHit();
-    if (IsOnWaterFloor()) {
-        Kill();
+    approach_linear(m_horz_speed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
+    handle_hits();
+    handle_wall_hit();
+    if (is_on_water_floor()) {
+        kill();
     }
-    mdCcAcPos_c1.Clear();
-    mdCcAcPos_c1.Update();
-    UpdateModelMatrix();
-    if (!mWithMeshClsn.IsOnGround()) {
-        UpdateDropShadow();
+    md_cc_ac_pos_c1.clear();
+    md_cc_ac_pos_c1.Update();
+    update_model_matrix();
+    if (!m_with_mesh_clsn.is_on_ground()) {
+        update_drop_shadow();
     }
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
 }
 
-void daObjBlockS_c::EnterSpitOut() {
+void daObjBlockS_c::enter_spit_out() {
     daPly_c *obj;
     short angle;
     int xw, zw;
 
-    mClsnYOffsetTarget = 0;
-    mClsnYOffset = 0;
+    m_clsn_y_offset_target = 0;
+    m_clsn_y_offset = 0;
 
-    obj = mEatingPlayer;
-    angle = obj->mAngle.y;
-    mAngle.y = angle;
-    mPrevAngle.y = mAngle.y;
+    obj = m_eating_player;
+    angle = obj->m_angle.y;
+    m_angle.y = angle;
+    m_prev_angle.y = m_angle.y;
 
-    mPos = mEatingPlayer->mPos;
+    m_pos = m_eating_player->m_pos;
 
-    xw = FX_SinIdx((unsigned short)mAngle.y >> 4);
-    mPos.x += FX_MUL(xw, FX32_CONST(80));
+    xw = FX_SinIdx((unsigned short)m_angle.y >> 4);
+    m_pos.x += FX_MUL(xw, FX32_CONST(80));
 
-    mPos.y += FX32_CONST(80);
+    m_pos.y += FX32_CONST(80);
 
-    zw = FX_CosIdx((unsigned short)mAngle.y >> 4);
-    mPos.z += FX_MUL(zw, FX32_CONST(80));
+    zw = FX_CosIdx((unsigned short)m_angle.y >> 4);
+    m_pos.z += FX_MUL(zw, FX32_CONST(80));
 
-    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
+    m_flags &= ~ACTOR_FLAG_SPAT_OUT;
 
-    mHorzSpeed = FX32_CONST(30);
-    mSpeed.y = FX32_CONST(15);
-    mPrevHolder = mEatingPlayer;
-    mEatingPlayer = 0;
-    mdCcAcPos_c1.flags |= DCC_EGG;
+    m_horz_speed = FX32_CONST(30);
+    m_speed.y = FX32_CONST(15);
+    m_prev_holder = m_eating_player;
+    m_eating_player = 0;
+    md_cc_ac_pos_c1.flags |= DCC_EGG;
 }
 
-void daObjBlockS_c::UpdateThrown() {
-    UpdatePos(&mdCcAcPos_c1);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    if (UpdateFloorContact()) {
-        SetState(STATE_IDLE);
+void daObjBlockS_c::update_thrown() {
+    update_pos(&md_cc_ac_pos_c1);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    if (update_floor_contact()) {
+        set_state(STATE_IDLE);
         return;
     }
-    ApproachLinear(mHorzSpeed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
-    HandleHits();
-    HandleWallHit();
-    if (IsOnWaterFloor()) {
-        Kill();
+    approach_linear(m_horz_speed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
+    handle_hits();
+    handle_wall_hit();
+    if (is_on_water_floor()) {
+        kill();
     }
-    mdCcAcPos_c1.Clear();
-    mdCcAcPos_c1.Update();
-    UpdateModelMatrix();
-    if (!mWithMeshClsn.IsOnGround()) {
-        UpdateDropShadow();
+    md_cc_ac_pos_c1.clear();
+    md_cc_ac_pos_c1.Update();
+    update_model_matrix();
+    if (!m_with_mesh_clsn.is_on_ground()) {
+        update_drop_shadow();
     }
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
 }
 
-void daObjBlockS_c::EnterThrown() {
+void daObjBlockS_c::enter_thrown() {
     BlockSW4 arr1;
     BlockSW4 arr2;
     daPly_c *p;
     u32 idx;
 
-    mClsnYOffsetTarget = 0;
-    mClsnYOffset = 0;
+    m_clsn_y_offset_target = 0;
+    m_clsn_y_offset = 0;
 
-    arr1 = sBlockSThrowHorzSpeeds;
-    arr2 = sBlockSThrowVertSpeeds;
+    arr1 = s_block_s_throw_horz_speeds;
+    arr2 = s_block_s_throw_vert_speeds;
 
-    p = mHoldingPlayer;
+    p = m_holding_player;
     idx = 0;
     if (p != 0) {
         idx = p->param1;
         if (idx > OBJ_BLOCK_S_THROW_TABLE_LAST) idx = OBJ_BLOCK_S_THROW_TABLE_LAST;
     }
 
-    mHorzSpeed = arr1.w[idx];
-    mSpeed.y = arr2.w[idx];
+    m_horz_speed = arr1.w[idx];
+    m_speed.y = arr2.w[idx];
 
-    mPrevHolder = mHoldingPlayer;
-    mHoldingPlayer = 0;
+    m_prev_holder = m_holding_player;
+    m_holding_player = 0;
 
-    mdCcAcPos_c1.flags |= DCC_EGG;
+    md_cc_ac_pos_c1.flags |= DCC_EGG;
 }
 
-void daObjBlockS_c::UpdateCarried() {
+void daObjBlockS_c::update_carried() {
     int flags;
     bool t;
 
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface) != 0) {
-            daPly_c *p = mHoldingPlayer;
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        if (surface_info_test_flag0_x20((int *)&m_with_mesh_clsn.get_floor_result()->surface) != 0) {
+            daPly_c *p = m_holding_player;
             if (p != 0) {
-                p->DropActor();
-                Kill();
+                p->drop_actor();
+                kill();
                 return;
             }
         }
     }
 
-    flags = mFlags;
+    flags = m_flags;
     t = flags & ACTOR_FLAG_THROWN;
     if (t != false) {
-        SetState(STATE_THROWN);
+        set_state(STATE_THROWN);
     } else {
         t = flags & ACTOR_FLAG_DROPPED;
         if (t != false) {
-            SetState(STATE_BOUNCING);
+            set_state(STATE_BOUNCING);
         } else {
             t = flags & ACTOR_FLAG_HELD;
             if (t == false) {
-                SetState(STATE_IDLE);
+                set_state(STATE_IDLE);
             }
         }
     }
 
-    mdCcAcPos_c1.Clear();
-    UpdateModelMatrix();
-    UpdateDropShadow();
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+    md_cc_ac_pos_c1.clear();
+    update_model_matrix();
+    update_drop_shadow();
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
 }
 
-void daObjBlockS_c::EnterCarried() {
-    mHorzSpeed = 0;
-    mdCcAcPos_c1.flags &= ~DCC_EGG;
-    mClsnYOffsetTarget = 0;
-    mClsnYOffset = 0;
+void daObjBlockS_c::enter_carried() {
+    m_horz_speed = 0;
+    md_cc_ac_pos_c1.flags &= ~DCC_EGG;
+    m_clsn_y_offset_target = 0;
+    m_clsn_y_offset = 0;
 }
 
-void daObjBlockS_c::UpdateIdle() {
-    int flag = (mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
+void daObjBlockS_c::update_idle() {
+    int flag = (m_flags & ACTOR_FLAG_OFF_SCREEN) != 0;
     if (flag) {
-        if (mHorzSpeed == 0) {
-            if (mSpeed.y == 0) {
+        if (m_horz_speed == 0) {
+            if (m_speed.y == 0) {
                 return;
             }
         }
     }
-    UpdatePos(&mdCcAcPos_c1);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    UpdateFloorContact();
-    HandleHits();
-    HandleWallHit();
-    if (IsOnWaterFloor() || IsTouchingCrusher()) {
-        Kill();
+    update_pos(&md_cc_ac_pos_c1);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    update_floor_contact();
+    handle_hits();
+    handle_wall_hit();
+    if (is_on_water_floor() || is_touching_crusher()) {
+        kill();
     }
-    mdCcAcPos_c1.Clear();
-    mdCcAcPos_c1.Update();
-    mdCcAcPos_c2.Clear();
-    mdCcAcPos_c2.Update();
-    UpdateModelMatrix();
-    if (!mWithMeshClsn.IsOnGround()) {
-        UpdateDropShadow();
+    md_cc_ac_pos_c1.clear();
+    md_cc_ac_pos_c1.Update();
+    md_cc_ac_pos_c2.clear();
+    md_cc_ac_pos_c2.Update();
+    update_model_matrix();
+    if (!m_with_mesh_clsn.is_on_ground()) {
+        update_drop_shadow();
     }
-    if (!IsClsnInRangeOnScreen(FX32_CONST(1536), 0)) {
+    if (!is_clsn_in_range_on_screen(FX32_CONST(1536), 0)) {
         return;
     }
-    UpdateMeshCollider();
+    update_mesh_collider();
 }
 
-void daObjBlockS_c::EnterIdle() {
-    mHoldingPlayer = 0;
-    mEatingPlayer = 0;
+void daObjBlockS_c::enter_idle() {
+    m_holding_player = 0;
+    m_eating_player = 0;
 }
 
-void daObjBlockS_c::SetState(int state) {
-    mState = state;
-    int j = mState;
-    (this->*sBlockSStates[j].enter)();
+void daObjBlockS_c::set_state(int state) {
+    m_state = state;
+    int j = m_state;
+    (this->*s_block_s_states[j].enter)();
 }
 
-void daObjBlockS_c::CallStateUpdate() {
-    int j = mState;
-    (this->*sBlockSStates[j].update)();
+void daObjBlockS_c::call_state_update() {
+    int j = m_state;
+    (this->*s_block_s_states[j].update)();
 }
 
-int daObjBlockS_c::IsOnWaterFloor() {
-    if (mWithMeshClsn.IsOnGround()) {
-        if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface))
+int daObjBlockS_c::is_on_water_floor() {
+    if (m_with_mesh_clsn.is_on_ground()) {
+        if (surface_info_test_flag0_x20((int *)&m_with_mesh_clsn.get_floor_result()->surface))
             return 1;
     }
     return 0;
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-int daObjBlockS_c::IsTouchingCrusher()
+int daObjBlockS_c::is_touching_crusher()
 {
     dBgPi *r;
     dActor_c *a;
-    if (!dBgCh_Actr_IsOnCeiling(&mWithMeshClsn))
+    if (!d_bg_ch_actr_is_on_ceiling(&m_with_mesh_clsn))
         return 0;
-    r = mWithMeshClsn.GetSphereResult();
-    if (r->GetClsnID() == -1)
+    r = m_with_mesh_clsn.get_sphere_result();
+    if (r->get_clsn_id() == -1)
         return 0;
-    a = dActor_c::FindWithID(r->GetClsnID());
+    a = dActor_c::find_with_id(r->get_clsn_id());
     if (!a) return 0;
-    if (!(IsActorID(a, ACTOR_ONIMASU) || IsActorID(a, ACTOR_DONKAKU) ||
-          IsActorID(a, ACTOR_DONGURU) || IsActorID(a, ACTOR_DOSUN) || IsActorID(a, ACTOR_BATAN)))
+    if (!(is_actor_id(a, ACTOR_ONIMASU) || is_actor_id(a, ACTOR_DONKAKU) ||
+          is_actor_id(a, ACTOR_DONGURU) || is_actor_id(a, ACTOR_DOSUN) || is_actor_id(a, ACTOR_BATAN)))
         return 0;
     return 1;
 }
 
-void daObjBlockS_c::ResetToHome() {
+void daObjBlockS_c::reset_to_home() {
     struct Vector3 zero, a1, a2;
 
-    mClsnYOffsetTarget = 0;
-    mClsnYOffset = 0;
-    mParticleHandle1 = 0;
-    mParticleHandle2 = 0;
-    mBreakTimer = 0;
-    mPos.x = mHomePos.x;
-    mPos.y = mHomePos.y;
-    mPos.z = mHomePos.z;
-    mAngle.x = mHomeAngleX;
-    mAngle.y = mHomeAngleY;
-    mAngle.z = mHomeAngleZ;
-    mHorzSpeed = 0;
-    mSpeed.x = 0;
-    mSpeed.y = 0;
-    mSpeed.z = 0;
+    m_clsn_y_offset_target = 0;
+    m_clsn_y_offset = 0;
+    m_particle_handle1 = 0;
+    m_particle_handle2 = 0;
+    m_break_timer = 0;
+    m_pos.x = m_home_pos.x;
+    m_pos.y = m_home_pos.y;
+    m_pos.z = m_home_pos.z;
+    m_angle.x = m_home_angle_x;
+    m_angle.y = m_home_angle_y;
+    m_angle.z = m_home_angle_z;
+    m_horz_speed = 0;
+    m_speed.x = 0;
+    m_speed.y = 0;
+    m_speed.z = 0;
 
     ((struct Vector3 *)(((long long)(int)&zero)))->x = 0;
     ((struct Vector3 *)(((long long)(int)&zero)))->y = 0;
@@ -477,348 +477,348 @@ void daObjBlockS_c::ResetToHome() {
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    mdCcAcPos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, OBJ_BLOCK_S_VULN_FLAGS);
+    md_cc_ac_pos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, OBJ_BLOCK_S_VULN_FLAGS);
 
     a2.x = zero.x;
     a2.y = zero.y;
     a2.z = zero.z;
-    mdCcAcPos_c2.Init(this, a2, FX32_CONST(60), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_pos_c2.Init(this, a2, FX32_CONST(60), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 }
 
-void daObjBlockS_c::SpawnBreakCoins() {
+void daObjBlockS_c::spawn_break_coins() {
     Vector3 v;
-    if (mCoinsPaid == 1) return;
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
-    SpawnCoins(v, OBJ_BLOCK_S_NUM_COINS, FX32_CONST(15), 0);
-    mCoinsPaid = 1;
+    if (m_coins_paid == 1) return;
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
+    spawn_coins(v, OBJ_BLOCK_S_NUM_COINS, FX32_CONST(15), 0);
+    m_coins_paid = 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_A) != 0;
+static inline int is_being_eaten(dActor_c *actor) {
+    return (actor->m_flags & ACTOR_FLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & ACTOR_FLAG_YOSHI_MOUTH_B) != 0;
 }
 
-void daObjBlockS_c::HandleHits() {
+void daObjBlockS_c::handle_hits() {
     daPly_c *a;
     u32 fl;
     int b;
 
-    if (mBreakTimer != 0) return;
+    if (m_break_timer != 0) return;
 
-    if (IsBeingEaten(this)) {
-        SetState(STATE_IN_MOUTH);
-    } else if (IsInYoshiMouth(this)) {
-        SetState(STATE_IN_MOUTH);
+    if (is_being_eaten(this)) {
+        set_state(STATE_IN_MOUTH);
+    } else if (is_in_yoshi_mouth(this)) {
+        set_state(STATE_IN_MOUTH);
     }
 
-    if (mdCcAcPos_c1.otherOwner == 0) return;
+    if (md_cc_ac_pos_c1.other_owner == 0) return;
 
-    if ((mdCcAcPos_c1.hitFlags & CC_HIT_FIRE) != 0) {
-        u32 *pp = &mdCcAcPos_c1.flags;
-        mBreakTimer = OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES;
+    if ((md_cc_ac_pos_c1.hit_flags & CC_HIT_FIRE) != 0) {
+        u32 *pp = &md_cc_ac_pos_c1.flags;
+        m_break_timer = OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES;
         *pp = *pp & ~DCC_YOSHI_TONGUE;
     }
-    if ((mdCcAcPos_c1.hitFlags & CC_HIT_EXPLOSION) != 0) {
-        Kill();
+    if ((md_cc_ac_pos_c1.hit_flags & CC_HIT_EXPLOSION) != 0) {
+        kill();
     }
 
-    a = static_cast<daPly_c *>(dActor_c::FindWithID(mdCcAcPos_c1.otherOwner));
+    a = static_cast<daPly_c *>(dActor_c::find_with_id(md_cc_ac_pos_c1.other_owner));
     if (a == 0) return;
     {
-        if (!IsPlayerActor(a))
+        if (!is_player_actor(a))
             return;
     }
 
-    fl = mdCcAcPos_c1.hitFlags;
+    fl = md_cc_ac_pos_c1.hit_flags;
     if ((fl & CC_HIT_KICKS) != 0) {
-        Kill();
+        kill();
         return;
     }
     if ((fl & CC_HIT_MEGA_CHAR) != 0) {
-        Kill();
+        kill();
         return;
     }
     if ((fl & CC_HIT_GRAB) != 0) {
-        if (a->TryGrab(*this) == 0)
+        if (a->try_grab(*this) == 0)
             return;
-        mHoldingPlayer = a;
-        SetState(STATE_CARRIED);
+        m_holding_player = a;
+        set_state(STATE_CARRIED);
         return;
     }
 
-    if (mState != daObjBlockS_c::STATE_THROWN) return;
+    if (m_state != daObjBlockS_c::STATE_THROWN) return;
     b = 1;
-    if (mPrevHolder == a) b = 0;
+    if (m_prev_holder == a) b = 0;
     if (b == 0) return;
 
     {
         struct Vector3 v;
-        v.x = mPos.x;
-        v.y = mPos.y;
-        v.z = mPos.z;
+        v.x = m_pos.x;
+        v.y = m_pos.y;
+        v.z = m_pos.z;
         a->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-void daObjBlockS_c::Kill()
+void daObjBlockS_c::kill()
 {
     Vector3 vec;
     Vector3 vec2;
     int x, y, z;
-    SpawnBreakCoins();
-    x = mPos.x;
-    y = mPos.y + FX32_CONST(40);
-    z = mPos.z;
+    spawn_break_coins();
+    x = m_pos.x;
+    y = m_pos.y + FX32_CONST(40);
+    z = m_pos.z;
     vec.x = x;
     vec.y = y;
     vec.z = z;
-    Particle::System::NewSimple(OBJ_BLOCK_S_BREAK_PTCL, vec.x, vec.y, vec.z);
+    Particle::System::new_simple(OBJ_BLOCK_S_BREAK_PTCL, vec.x, vec.y, vec.z);
     vec2.x = vec.x;
     vec2.y = vec.y;
     vec2.z = vec.z;
-    DisappearPoofDustAt(vec2);
-    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    SetState(STATE_BROKEN);
+    disappear_poof_dust_at(vec2);
+    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    set_state(STATE_BROKEN);
 }
 
-void daObjBlockS_c::HandleWallHit() {
-    if (DecIfAbove0_Byte(&mWallCooldown) != 0)
+void daObjBlockS_c::handle_wall_hit() {
+    if (dec_if_above0_byte(&m_wall_cooldown) != 0)
         return;
-    if (mWithMeshClsn.IsOnWall() != 0) {
-        dBgPi *wr = mWithMeshClsn.GetWallResult();
-        if (wr->GetClsnID() != -1) {
-            dActor_c *a = dActor_c::FindWithID(wr->GetClsnID());
+    if (m_with_mesh_clsn.is_on_wall() != 0) {
+        dBgPi *wr = m_with_mesh_clsn.get_wall_result();
+        if (wr->get_clsn_id() != -1) {
+            dActor_c *a = dActor_c::find_with_id(wr->get_clsn_id());
             if (a != 0) {
-                if (!IsActorID(a, ACTOR_BLOCK_L)) {
-                    Kill();
+                if (!is_actor_id(a, ACTOR_BLOCK_L)) {
+                    kill();
                     return;
                 }
             }
         }
     }
-    if (((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this) != 0) {
-        mWallCooldown = OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES;
+    if (((BgChEvt *)&m_with_mesh_clsn)->notify_wall_attacked1(this) != 0) {
+        m_wall_cooldown = OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES;
         return;
     }
-    if (mWithMeshClsn.IsOnWall() == 0)
+    if (m_with_mesh_clsn.is_on_wall() == 0)
         return;
-    if (mHorzSpeed > FX32_CONST(20)) {
-        Kill();
+    if (m_horz_speed > FX32_CONST(20)) {
+        kill();
         return;
     }
     Vector3 v;
-    mWithMeshClsn.GetWallResult()->surface.CopyNormalTo(v);
-    mPrevAngle.y = ReflectAngle(v.x, v.z, mPrevAngle.y);
+    m_with_mesh_clsn.get_wall_result()->surface.copy_normal_to(v);
+    m_prev_angle.y = reflect_angle(v.x, v.z, m_prev_angle.y);
 }
 
-int daObjBlockS_c::UpdateFloorContact() {
+int daObjBlockS_c::update_floor_contact() {
     dBgPi *fr;
     int n;
     int ang;
-    int newAng;
+    int new_ang;
     int hl;
     int i94, iang;
     Vector3 a1;
     Vector3 a2;
     Vector3 sum;
 
-    if (mWithMeshClsn.IsOnGround() == 0)
+    if (m_with_mesh_clsn.is_on_ground() == 0)
         return 0;
 
-    fr = mWithMeshClsn.GetFloorResult();
-    switch (fr->surface.clps.GetSurfaceType()) {
+    fr = m_with_mesh_clsn.get_floor_result();
+    switch (fr->surface.clps.get_surface_type()) {
     case SURFACE_TYPE_QUICKSAND_SHALLOW:
-        mClsnYOffsetTarget = FX32_CONST(30);
+        m_clsn_y_offset_target = FX32_CONST(30);
         break;
     case SURFACE_TYPE_QUICKSAND_MEDIUM:
-        mClsnYOffsetTarget = FX32_CONST(45);
+        m_clsn_y_offset_target = FX32_CONST(45);
         break;
     case SURFACE_TYPE_QUICKSAND_DEEP:
-        mClsnYOffsetTarget = FX32_CONST(60);
+        m_clsn_y_offset_target = FX32_CONST(60);
         break;
     case SURFACE_TYPE_QUICKSAND_SINK:
-        mClsnYOffsetTarget = FX32_CONST(100);
-        if (mClsnYOffsetTarget == mClsnYOffset) {
-            SetState(STATE_BROKEN);
+        m_clsn_y_offset_target = FX32_CONST(100);
+        if (m_clsn_y_offset_target == m_clsn_y_offset) {
+            set_state(STATE_BROKEN);
             return 0;
         }
         break;
     }
 
-    ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, FX32_CONST(0.5));
+    approach_linear(m_clsn_y_offset, m_clsn_y_offset_target, FX32_CONST(0.5));
 
-    if ((mFloorNormal.y | mHorzSpeed) == 0) {
-        mdCcAcPos_c1.flags &= ~DCC_EGG;
+    if ((m_floor_normal.y | m_horz_speed) == 0) {
+        md_cc_ac_pos_c1.flags &= ~DCC_EGG;
         return 0;
     }
 
-    if (mSpeed.y < -FX32_CONST(11)) {
-        Kill();
+    if (m_speed.y < -FX32_CONST(11)) {
+        kill();
     }
 
-    fr->surface.CopyNormalTo(mFloorNormal);
-    n = fr->surface.clps.GetFloorClass();
-    ang = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
-    hl = Slope_GetSlideAccel(n);
-    Slope_GetSlideLossFactor(n);
+    fr->surface.copy_normal_to(m_floor_normal);
+    n = fr->surface.clps.get_floor_class();
+    ang = cstd::atan2(m_floor_normal.x, m_floor_normal.z);
+    hl = slope_get_slide_accel(n);
+    slope_get_slide_loss_factor(n);
 
     {
-        int sPrev = (u16)mPrevAngle.y >> 4;
-        s32 speed = mHorzSpeed;
-        a1.x = FX_MUL(speed, FX_SinIdx(sPrev));
+        int s_prev = (u16)m_prev_angle.y >> 4;
+        s32 speed = m_horz_speed;
+        a1.x = FX_MUL(speed, FX_SinIdx(s_prev));
         a1.y = 0;
-        a1.z = FX_MUL(speed, FX_CosIdx(sPrev));
+        a1.z = FX_MUL(speed, FX_CosIdx(s_prev));
         a2.x = FX_MUL(hl, FX_SinIdx((u16)ang >> 4));
         a2.y = 0;
         a2.z = FX_MUL(hl, FX_CosIdx((u16)ang >> 4));
     }
-    Vec3_MulScalarInPlace(&a2, Vec3_HorzLen(&mFloorNormal));
-    Vec3_Add(&sum, &a1, &a2);
-    newAng = cstd::atan2(sum.x, sum.z);
-    mHorzSpeed = Vec3_HorzLen(&sum);
-    if (mHorzSpeed > FX32_CONST(100))
-        mHorzSpeed = FX32_CONST(100);
-    mPrevAngle.y = newAng;
-    AngleDiff(mPrevAngle.y, mAngle.y);
+    vec3_mul_scalar_in_place(&a2, vec3_horz_len(&m_floor_normal));
+    vec3_add(&sum, &a1, &a2);
+    new_ang = cstd::atan2(sum.x, sum.z);
+    m_horz_speed = vec3_horz_len(&sum);
+    if (m_horz_speed > FX32_CONST(100))
+        m_horz_speed = FX32_CONST(100);
+    m_prev_angle.y = new_ang;
+    AngleDiff(m_prev_angle.y, m_angle.y);
 
     {
-        s32 m0 = FX_MUL(mFloorNormal.x, mSpeed.x);
-        s32 m1 = FX_MUL(mFloorNormal.z, mSpeed.z);
-        mSpeed.y = -(FX_Div(m0 + m1, mFloorNormal.y) + FX32_CONST(8));
+        s32 m0 = FX_MUL(m_floor_normal.x, m_speed.x);
+        s32 m1 = FX_MUL(m_floor_normal.z, m_speed.z);
+        m_speed.y = -(FX_Div(m0 + m1, m_floor_normal.y) + FX32_CONST(8));
     }
 
-    if (Slope_IsSteep(n, mFloorNormal.y) != 0 && mHorzSpeed > FX32_CONST(5)) {
-        int q0 = mAngle.x;
+    if (slope_is_steep(n, m_floor_normal.y) != 0 && m_horz_speed > FX32_CONST(5)) {
+        int q0 = m_angle.x;
         int q1;
         int sd;
         if (q0 < 0) q0 = ((-q0) << 16) >> 16;
         if (q0 < OBJ_BLOCK_S_LEVEL_ANGLE) {
-            q1 = mAngle.z;
+            q1 = m_angle.z;
             if (q1 < 0) q1 = ((-q1) << 16) >> 16;
             if (q1 < OBJ_BLOCK_S_LEVEL_ANGLE) {
-                sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa);
+                sd = FX_Div(FX_MUL(m_horz_speed, 8), 0xa);
                 if (sd < 0) sd = -sd;
-                if (mSpeed.y > FX32_CONST(10))
-                    Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
-                if (mSpeed.y > sd)
-                    mSpeed.y = sd;
+                if (m_speed.y > FX32_CONST(10))
+                    Sound::play_bank3(NCS_SE_SCT_BOX_BOUND, m_cam_space_pos);
+                if (m_speed.y > sd)
+                    m_speed.y = sd;
             }
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 &&
-        mHorzSpeed > FX32_CONST(10)) {
-        Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-        mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
+    if (approach_linear(m_horz_speed, 0, FX32_CONST(0.5)) == 0 && m_clsn_y_offset_target != 0xa0 &&
+        m_horz_speed > FX32_CONST(10)) {
+        Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+        m_slide_sound_handle = Sound::play_long(m_slide_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, m_cam_space_pos, 0);
     }
 
     {
-        s16 r5 = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
-        s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - DEG(90)));
-        UpdateAngle(mAngle.x, r5, OBJ_BLOCK_S_ROLL_TURN_DIV, DEG(22.5));
-        UpdateAngle(mAngle.z, r4, OBJ_BLOCK_S_ROLL_TURN_DIV, DEG(22.5));
+        s16 r5 = get_pitch_along_heading(&m_floor_normal, m_angle.y);
+        s16 r4 = get_pitch_along_heading(&m_floor_normal, (s16)(m_angle.y - DEG(90)));
+        update_angle(m_angle.x, r5, OBJ_BLOCK_S_ROLL_TURN_DIV, DEG(22.5));
+        update_angle(m_angle.z, r4, OBJ_BLOCK_S_ROLL_TURN_DIV, DEG(22.5));
     }
     return 1;
 }
 
-void daObjBlockS_c::UpdateDropShadow() {
+void daObjBlockS_c::update_drop_shadow() {
     struct Vector3 v;
     int r5;
     int r4;
 
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
     v.y -= FX32_CONST(10);
     dBgCh_Gnd rg;
-    rg.SetObjAndPos(v, 0);
-    mGroundY = v.y;
-    if (rg.DetectClsn()) {
-        mGroundY = rg.clsnY;
+    rg.set_obj_and_pos(v, 0);
+    m_ground_y = v.y;
+    if (rg.detect_clsn()) {
+        m_ground_y = rg.clsn_y;
     }
-    r5 = mPos.y - mGroundY;
+    r5 = m_pos.y - m_ground_y;
     if (r5 <= FX32_CONST(1)) r5 = FX32_CONST(1);
     r4 = FX32_CONST(100) - FX_MUL(r5, FX32_CONST(0.09375));
     if (r4 < FX32_CONST(10)) r4 = FX32_CONST(10);
-    Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
-    mShadowMtx.t.x = mPos.x >> 3;
-    mShadowMtx.t.y = (mPos.y - FX32_CONST(20)) >> 3;
-    mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), r4, OBJ_BLOCK_S_SHADOW_ALPHA);
+    matrix4_x3_from_rotation_y(&m_shadow_mtx, m_angle.y);
+    m_shadow_mtx.t.x = m_pos.x >> 3;
+    m_shadow_mtx.t.y = (m_pos.y - FX32_CONST(20)) >> 3;
+    m_shadow_mtx.t.z = m_pos.z >> 3;
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), r4, OBJ_BLOCK_S_SHADOW_ALPHA);
 }
 
-void daObjBlockS_c::UpdateMeshCollider() {
-    Vector3 pos = mPos;
-    pos.y -= mClsnYOffset;
-    mClsnMat = mModel.mat4x3;
-    mClsnMat.t.x = pos.x;
-    mClsnMat.t.y = pos.y;
-    mClsnMat.t.z = pos.z;
-    mMeshCollider.Transform(mClsnMat, mAngle.y);
+void daObjBlockS_c::update_mesh_collider() {
+    Vector3 pos = m_pos;
+    pos.y -= m_clsn_y_offset;
+    m_clsn_mat = m_model.mat4x3;
+    m_clsn_mat.t.x = pos.x;
+    m_clsn_mat.t.y = pos.y;
+    m_clsn_mat.t.z = pos.z;
+    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-void daObjBlockS_c::UpdateModelMatrix() {
-    daPly_c *obj = mHoldingPlayer;
+void daObjBlockS_c::update_model_matrix() {
+    daPly_c *obj = m_holding_player;
     int b;
 
     if (obj != 0) {
-        b = ((mFlags & ACTOR_FLAG_CARRIED) != 0);
-        if (b != 0 && obj->mCarryMatrix != 0) {
-            dExtAnmModel_c *body = (dExtAnmModel_c *)obj->GetBodyModel();
+        b = ((m_flags & ACTOR_FLAG_CARRIED) != 0);
+        if (b != 0 && obj->m_carry_matrix != 0) {
+            dExtAnmModel_c *body = (dExtAnmModel_c *)obj->get_body_model();
             int r5 = 0;
-            if (mHoldingPlayer->IsFrontSliding() != 0)
+            if (m_holding_player->is_front_sliding() != 0)
                 r5 = 1;
-            if (mHoldingPlayer->LostGrabbedObject() != 0) {
-                if ((unsigned int)(body->currFrame << 4) >> 0x10 < OBJ_BLOCK_S_CARRY_FRAME)
+            if (m_holding_player->lost_grabbed_object() != 0) {
+                if ((unsigned int)(body->curr_frame << 4) >> 0x10 < OBJ_BLOCK_S_CARRY_FRAME)
                     r5 = 1;
             }
-            if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
+            if (m_holding_player->param1 == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + OBJ_BLOCK_S_CARRY_WARIO_ROWS) & OBJ_BLOCK_S_CARRY_INDEX_MASK;
             }
-            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
-            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
-            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
+            approach_asymptotic_min_step(&m_carry_offset.x, s_wbm_carry_offsets[r5].x, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
+            approach_asymptotic_min_step(&m_carry_offset.y, s_wbm_carry_offsets[r5].y, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
+            approach_asymptotic_min_step(&m_carry_offset.z, s_wbm_carry_offsets[r5].z, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
             {
-                Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
-                mModel.mat4x3 = *carry;
+                Matrix4x3 *carry = update_carry(*m_holding_player, m_carry_offset);
+                m_model.mat4x3 = *carry;
             }
-            mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
+            m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
             return;
         }
     }
     {
-        Vector3 pos = mPos;
-        pos.y -= mClsnYOffset;
-        Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-        mModel.mat4x3.t.x = pos.x >> 3;
-        mModel.mat4x3.t.y = pos.y >> 3;
-        mModel.mat4x3.t.z = pos.z >> 3;
-        mCarryOffset.x = 0;
-        mCarryOffset.y = 0;
-        mCarryOffset.z = 0;
-        if (mWithMeshClsn.IsOnGround() != 0) {
-            mFlags &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
+        Vector3 pos = m_pos;
+        pos.y -= m_clsn_y_offset;
+        matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+        m_model.mat4x3.t.x = pos.x >> 3;
+        m_model.mat4x3.t.y = pos.y >> 3;
+        m_model.mat4x3.t.z = pos.z >> 3;
+        m_carry_offset.x = 0;
+        m_carry_offset.y = 0;
+        m_carry_offset.z = 0;
+        if (m_with_mesh_clsn.is_on_ground() != 0) {
+            m_flags &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         }
     }
 }
 
-int daObjBlockS_c::CleanupResources()
+int daObjBlockS_c::cleanup_resources()
 {
     ResourceDescriptor *res;
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     res = 0;
     if (actorID == ACTOR_BLOCK_S)
-        res = &sBlockSResources;
+        res = &s_block_s_resources;
     if (res) {
         res->model->Release();
         res->collision->Release();
@@ -828,13 +828,13 @@ int daObjBlockS_c::CleanupResources()
 
 int daObjBlockS_c::Render()
 {
-    if (mState == STATE_BROKEN)
+    if (m_state == STATE_BROKEN)
         return 1;
     {
-        if (IsInYoshiMouth(this))
+        if (is_in_yoshi_mouth(this))
             return 1;
     }
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
@@ -847,151 +847,151 @@ int daObjBlockS_c::Behavior()
     int b1, b2;
     int x, y, z;
 
-    b1 = ((mFlags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
-    if (b1 != 0 && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer) {
-        mHoldingPlayer->DropActor();
+    b1 = ((m_flags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
+    if (b1 != 0 && (g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && m_holding_player) {
+        m_holding_player->drop_actor();
     }
 
-    b2 = ((mFlags & ACTOR_FLAG_OFF_SCREEN) != 0);
-    if (b2 != 0 && Vec3_HorzDist(&mPos, &mHomePos) && DistToCPlayer() > FX32_CONST(2000)) {
-        SetState(STATE_BROKEN);
+    b2 = ((m_flags & ACTOR_FLAG_OFF_SCREEN) != 0);
+    if (b2 != 0 && vec3_horz_dist(&m_pos, &m_home_pos) && dist_to_c_player() > FX32_CONST(2000)) {
+        set_state(STATE_BROKEN);
         return 1;
     }
 
-    if (mBreakTimer != 0) {
-        x = mPos.x;
-        z = mPos.z;
-        y = mPos.y + FX32_CONST(80);
+    if (m_break_timer != 0) {
+        x = m_pos.x;
+        z = m_pos.z;
+        y = m_pos.y + FX32_CONST(80);
         v.x = x;
         v.y = y;
         v.z = z;
-        if (DecIfAbove0_Byte(&mBreakTimer)) {
-            mParticleHandle1 =
-                Particle::System::New(mParticleHandle1, kPtclDeathA, v.x, v.y, v.z, 0, 0);
-            mParticleHandle2 =
-                Particle::System::NewCleanParticle(mParticleHandle2, kPtclDeathB, v.x, v.y, v.z, 0);
+        if (dec_if_above0_byte(&m_break_timer)) {
+            m_particle_handle1 =
+                Particle::System::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+            m_particle_handle2 =
+                Particle::System::new_clean_particle(m_particle_handle2, PTCL_DEATH_B, v.x, v.y, v.z, 0);
         } else {
-            SpawnBreakCoins();
-            x = mPos.x;
-            z = mPos.z;
-            y = mPos.y + FX32_CONST(40);
+            spawn_break_coins();
+            x = m_pos.x;
+            z = m_pos.z;
+            y = m_pos.y + FX32_CONST(40);
             vec.x = x;
             vec.y = y;
             vec.z = z;
             vec2.x = vec.x;
             vec2.y = vec.y;
             vec2.z = vec.z;
-            DisappearPoofDustAt(vec2);
-            SetState(STATE_BROKEN);
+            disappear_poof_dust_at(vec2);
+            set_state(STATE_BROKEN);
             return 1;
         }
     }
 
-    t.x = mPos.x;
-    t.y = mPos.y;
-    t.z = mPos.z;
-    t.y = t.y - mClsnYOffset;
-    mdCcAcPos_c1.pos.x = t.x;
-    mdCcAcPos_c1.pos.y = t.y;
-    mdCcAcPos_c1.pos.z = t.z;
-    mdCcAcPos_c2.pos.x = t.x;
-    mdCcAcPos_c2.pos.y = t.y;
-    mdCcAcPos_c2.pos.z = t.z;
-    CallStateUpdate();
+    t.x = m_pos.x;
+    t.y = m_pos.y;
+    t.z = m_pos.z;
+    t.y = t.y - m_clsn_y_offset;
+    md_cc_ac_pos_c1.pos.x = t.x;
+    md_cc_ac_pos_c1.pos.y = t.y;
+    md_cc_ac_pos_c1.pos.z = t.z;
+    md_cc_ac_pos_c2.pos.x = t.x;
+    md_cc_ac_pos_c2.pos.y = t.y;
+    md_cc_ac_pos_c2.pos.z = t.z;
+    call_state_update();
     return 1;
 }
 
-int daObjBlockS_c::InitResources()
+int daObjBlockS_c::init_resources()
 {
     ResourceDescriptor *res = 0;
     if (actorID == ACTOR_BLOCK_S)
-        res = &sBlockSResources;
+        res = &s_block_s_resources;
     if (res == 0)
         return 0;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mHomeAngleX = mAngle.x;
-    mHomeAngleY = mAngle.y;
-    mHomeAngleZ = mAngle.z;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*res->model), 1, -1);
-    mShadowModel.InitCuboid();
-    mMeshCollider.SetFile((KCL_File *)dBgW_Kc::LoadFile(*res->collision), mClsnMat, OBJ_BLOCK_S_CLSN_SCALE, mAngle.y,
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_home_angle_x = m_angle.x;
+    m_home_angle_y = m_angle.y;
+    m_home_angle_z = m_angle.z;
+    m_model.set_file(dExtSimpleModel_c::load_file(*res->model), 1, -1);
+    m_shadow_model.init_cuboid();
+    m_mesh_collider.set_file((KCLFile *)dBgW_Kc::load_file(*res->collision), m_clsn_mat, OBJ_BLOCK_S_CLSN_SCALE, m_angle.y,
                           *res->clps);
-    mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
-    mWithMeshClsn.StartDetectingWater();
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    SetState(STATE_IDLE);
-    mEatingPlayer = 0;
-    ResetToHome();
+    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+    m_with_mesh_clsn.start_detecting_water();
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    set_state(STATE_IDLE);
+    m_eating_player = 0;
+    reset_to_home();
     return 1;
 }
 
-void daObjBlockS_c::OnGroundPounded(dActor_c &other)
+void daObjBlockS_c::on_ground_pounded(dActor_c &other)
 {
-    Kill();
+    kill();
 }
 
-int daObjBlockS_c::OnYoshiTryEat()
+int daObjBlockS_c::on_yoshi_try_eat()
 {
-    unsigned char v = mBreakTimer;
+    unsigned char v = m_break_timer;
     if (v != 0)
         return YOSHI_EAT_NONE;
     return YOSHI_EAT_HOLD;
 }
 
-void daObjBlockS_c::OnTurnIntoEgg(daPly_c &player) {
-    if (player.IsCollectingCap()) {
-        if (mCoinsPaid != 1) {
-            GivePlayerCoins(player, OBJ_BLOCK_S_NUM_COINS, 0);
-            mCoinsPaid = 1;
+void daObjBlockS_c::on_turn_into_egg(daPly_c &player) {
+    if (player.is_collecting_cap()) {
+        if (m_coins_paid != 1) {
+            give_player_coins(player, OBJ_BLOCK_S_NUM_COINS, 0);
+            m_coins_paid = 1;
         }
     } else {
         unsigned int count = 0;
-        if (mCoinsPaid != 1) {
-            mCoinsPaid = 1;
+        if (m_coins_paid != 1) {
+            m_coins_paid = 1;
             count = OBJ_BLOCK_S_NUM_COINS;
         }
-        player.RegisterEggCoinCount(count, 0, 0);
+        player.register_egg_coin_count(count, 0, 0);
     }
-    SetState(STATE_BROKEN);
+    set_state(STATE_BROKEN);
 }
 
-daObjBlockS_c *daObjBlockS_c_classInit() {
+daObjBlockS_c *da_obj_block_s_c_class_init() {
     return new daObjBlockS_c();
 }
 
-ModelFile gBrokenBlockSModelFile(ASSET_BROKEN_BLOCK_S_BMD);
-ClsnFile gBrokenBlockSCollisionFile(ASSET_BROKEN_BLOCK_S_KCL);
+ModelFile g_broken_block_s_model_file(ASSET_BROKEN_BLOCK_S_BMD);
+ClsnFile g_broken_block_s_collision_file(ASSET_BROKEN_BLOCK_S_KCL);
 
-ResourceDescriptor sBlockSResources = {
-    &gBrokenBlockSModelFile,
-    &gBrokenBlockSCollisionFile,
-    &gBlockSClps,
+ResourceDescriptor s_block_s_resources = {
+    &g_broken_block_s_model_file,
+    &g_broken_block_s_collision_file,
+    &g_block_s_clps,
 };
 
-extern BlockSStateFn sBlockSEnterIdlePmf;
-extern BlockSStateFn sBlockSUpdateIdlePmf;
-extern BlockSStateFn sBlockSEnterCarriedPmf;
-extern BlockSStateFn sBlockSUpdateCarriedPmf;
-extern BlockSStateFn sBlockSEnterThrownPmf;
-extern BlockSStateFn sBlockSUpdateThrownPmf;
-extern BlockSStateFn sBlockSEnterSpitOutPmf;
-extern BlockSStateFn sBlockSUpdateSpitOutPmf;
-extern BlockSStateFn sBlockSEnterBouncingPmf;
-extern BlockSStateFn sBlockSUpdateBouncingPmf;
-extern BlockSStateFn sBlockSEnterInMouthPmf;
-extern BlockSStateFn sBlockSUpdateInMouthPmf;
-extern BlockSStateFn sBlockSEnterBrokenPmf;
-extern BlockSStateFn sBlockSUpdateBrokenPmf;
+extern block_s_state_fn s_block_s_enter_idle_pmf;
+extern block_s_state_fn s_block_s_update_idle_pmf;
+extern block_s_state_fn s_block_s_enter_carried_pmf;
+extern block_s_state_fn s_block_s_update_carried_pmf;
+extern block_s_state_fn s_block_s_enter_thrown_pmf;
+extern block_s_state_fn s_block_s_update_thrown_pmf;
+extern block_s_state_fn s_block_s_enter_spit_out_pmf;
+extern block_s_state_fn s_block_s_update_spit_out_pmf;
+extern block_s_state_fn s_block_s_enter_bouncing_pmf;
+extern block_s_state_fn s_block_s_update_bouncing_pmf;
+extern block_s_state_fn s_block_s_enter_in_mouth_pmf;
+extern block_s_state_fn s_block_s_update_in_mouth_pmf;
+extern block_s_state_fn s_block_s_enter_broken_pmf;
+extern block_s_state_fn s_block_s_update_broken_pmf;
 
-BlockSStateEntry sBlockSStates[7] = {
-    { sBlockSEnterIdlePmf, sBlockSUpdateIdlePmf },
-    { sBlockSEnterCarriedPmf, sBlockSUpdateCarriedPmf },
-    { sBlockSEnterThrownPmf, sBlockSUpdateThrownPmf },
-    { sBlockSEnterSpitOutPmf, sBlockSUpdateSpitOutPmf },
-    { sBlockSEnterBouncingPmf, sBlockSUpdateBouncingPmf },
-    { sBlockSEnterInMouthPmf, sBlockSUpdateInMouthPmf },
-    { sBlockSEnterBrokenPmf, sBlockSUpdateBrokenPmf },
+BlockSStateEntry s_block_s_states[7] = {
+    { s_block_s_enter_idle_pmf, s_block_s_update_idle_pmf },
+    { s_block_s_enter_carried_pmf, s_block_s_update_carried_pmf },
+    { s_block_s_enter_thrown_pmf, s_block_s_update_thrown_pmf },
+    { s_block_s_enter_spit_out_pmf, s_block_s_update_spit_out_pmf },
+    { s_block_s_enter_bouncing_pmf, s_block_s_update_bouncing_pmf },
+    { s_block_s_enter_in_mouth_pmf, s_block_s_update_in_mouth_pmf },
+    { s_block_s_enter_broken_pmf, s_block_s_update_broken_pmf },
 };

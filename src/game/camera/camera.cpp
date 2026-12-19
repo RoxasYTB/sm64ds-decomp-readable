@@ -114,101 +114,101 @@
 #define DEMO_ACTOR_CAMERA_TARGET 0x13
 #define CAM_ACTOR_ID_PLAYER      0xbf
 
-extern dCamera_c::State sCameraDefaultState;
-extern dCamera_c::State sCameraWaterSurfaceState;
-extern dCamera_c::State sCameraUnderwaterState;
-extern dCamera_c::State sCameraFlyState;
-extern dCamera_c::State sCameraCarriedState;
-extern dCamera_c::State sCameraSpinState;
-extern dCamera_c::State sCameraFloatState;
-extern dCamera_c::State sCameraClimbState;
-extern dCamera_c::State sCameraSlideState;
-extern dCamera_c::State sCameraCameraZoomState;
-extern dCamera_c::State sCameraNoControlState;
-extern dCamera_c::State sCameraEnterCannonState;
-extern dCamera_c::State sCameraInsideCannonState;
-extern dCamera_c::State sCameraLookTargetState;
-extern dCamera_c::State sCameraBehindPlayerState;
-extern dCamera_c::State sCameraLookAtExitState;
-extern dCamera_c::State sCameraTalkState;
-extern dCamera_c::State sCameraFocusPlayerState;
-extern dCamera_c::State sCameraGrabBowserTailState;
-extern Matrix4x3 gInvViewMtx;
-extern unsigned int gNextActorUpdateMask;
+extern dCamera_c::State s_camera_default_state;
+extern dCamera_c::State s_camera_water_surface_state;
+extern dCamera_c::State s_camera_underwater_state;
+extern dCamera_c::State s_camera_fly_state;
+extern dCamera_c::State s_camera_carried_state;
+extern dCamera_c::State s_camera_spin_state;
+extern dCamera_c::State s_camera_float_state;
+extern dCamera_c::State s_camera_climb_state;
+extern dCamera_c::State s_camera_slide_state;
+extern dCamera_c::State s_camera_camera_zoom_state;
+extern dCamera_c::State s_camera_no_control_state;
+extern dCamera_c::State s_camera_enter_cannon_state;
+extern dCamera_c::State s_camera_inside_cannon_state;
+extern dCamera_c::State s_camera_look_target_state;
+extern dCamera_c::State s_camera_behind_player_state;
+extern dCamera_c::State s_camera_look_at_exit_state;
+extern dCamera_c::State s_camera_talk_state;
+extern dCamera_c::State s_camera_focus_player_state;
+extern dCamera_c::State s_camera_grab_bowser_tail_state;
+extern Matrix4x3 g_inv_view_mtx;
+extern unsigned int g_next_actor_update_mask;
 
-extern void *sCameraUpVector;
-extern void *sCameraUpVectorOverhead;
-extern Vector3 sSnapPosOffset;
-extern Vector3 sPlaceBehindPosOffset;
-extern Vector3 sLookAtOffset;
+extern void *s_camera_up_vector;
+extern void *s_camera_up_vector_overhead;
+extern Vector3 s_snap_pos_offset;
+extern Vector3 s_place_behind_pos_offset;
+extern Vector3 s_look_at_offset;
 struct CamMode;
-extern struct CamMode sCameraModeWaterSurface;
-extern struct CamMode sCameraModeClimbLow;
-extern struct CamMode sCameraModeFloat;
-extern struct CamMode sCameraModeDefault;
-extern int sCameraModeForArea6;
-extern int sCameraModeForAreaA;
-extern int sCameraModeForAreaB;
-extern int sCameraModeFrameTarget;
-extern int sCameraModeForArea2;
-extern struct CamMode sCameraModeHold;
-extern struct CamMode sCameraModeRadial;
-extern struct CamMode sCameraModeRadialFar;
-extern struct CamMode sCameraModeSpiralStairs;
-extern struct CamMode sCameraMode8Directions;
-extern struct CamMode sCameraModeFixed;
-extern struct CamMode sCameraModeParallelTracking;
-extern u8 sCameraModeInsideCannon;
-extern s8 gNextSublevel;
-extern s32 gDebugSettings[];
-extern u8 gNumViewObjs;
-extern u8 gLevelClearScreenActive;
-extern u8 gLocalPlayerId;
-extern u8 gVsExitScreenActive;
-extern u8 gGamePaused;
-extern s8 gCurrentSublevel;
-extern s32 gWaterHeight;
-extern daPly_c *gPlayers[];
-extern dClipper gClipper;
-extern s32 gRunningKuppaScript;
-extern Matrix4x3 gScratchMtx;
-extern struct OamAttr sCannonReticleSprite;
-extern OamAttr *gCameraTurnArrows[2];
+extern struct CamMode s_camera_mode_water_surface;
+extern struct CamMode s_camera_mode_climb_low;
+extern struct CamMode s_camera_mode_float;
+extern struct CamMode s_camera_mode_default;
+extern int s_camera_mode_for_area6;
+extern int s_camera_mode_for_area_a;
+extern int s_camera_mode_for_area_b;
+extern int s_camera_mode_frame_target;
+extern int s_camera_mode_for_area2;
+extern struct CamMode s_camera_mode_hold;
+extern struct CamMode s_camera_mode_radial;
+extern struct CamMode s_camera_mode_radial_far;
+extern struct CamMode s_camera_mode_spiral_stairs;
+extern struct CamMode s_camera_mode8_directions;
+extern struct CamMode s_camera_mode_fixed;
+extern struct CamMode s_camera_mode_parallel_tracking;
+extern u8 s_camera_mode_inside_cannon;
+extern s8 g_next_sublevel;
+extern s32 g_debug_settings[];
+extern u8 g_num_view_objs;
+extern u8 g_level_clear_screen_active;
+extern u8 g_local_player_id;
+extern u8 g_vs_exit_screen_active;
+extern u8 g_game_paused;
+extern s8 g_current_sublevel;
+extern s32 g_water_height;
+extern daPly_c *g_players[];
+extern dClipper g_clipper;
+extern s32 g_running_kuppa_script;
+extern Matrix4x3 g_scratch_mtx;
+extern struct OamAttr s_cannon_reticle_sprite;
+extern OamAttr *g_camera_turn_arrows[2];
 
 extern "C" {
-extern int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target);
-extern s32 ApproachAsymptoticMinStep(s32 *p, s32 tgt, s32 rate, s32 lim, s32 step);
+extern int camera_ease_out_toward(void *cam, Vector3 *out, const Vector3 *target);
+extern s32 approach_asymptotic_min_step(s32 *p, s32 tgt, s32 rate, s32 lim, s32 step);
 }
 
-extern int StartWithFarCamera();
+extern int start_with_far_camera();
 extern "C" {
-extern dCamera_c *dCamera_c_classInit();
+extern dCamera_c *d_camera_c_class_init();
 }
 
-extern struct ViewObj *GetViewObj(int idx);
+extern struct ViewObj *get_view_obj(int idx);
 
-extern "C" s16 Vec3_HorzAngle(const Vector3 *v0, const Vector3 *v1);
-extern s16 Vec3_VertAngle(const Vector3 *v1, const Vector3 *v0);
-extern "C" int Vec3_HorzDist(const Vector3 *a, const Vector3 *b);
-extern "C" int Vec3_HorzLen(const Vector3 *v);
+extern "C" s16 vec3_horz_angle(const Vector3 *v0, const Vector3 *v1);
+extern s16 vec3_vert_angle(const Vector3 *v1, const Vector3 *v0);
+extern "C" int vec3_horz_dist(const Vector3 *a, const Vector3 *b);
+extern "C" int vec3_horz_len(const Vector3 *v);
 extern "C" {
 int AngleDiff(int, int);
-void ApproachAsymptotic(int *, int, int, int);
-void Vec3_Cross(Vector3 *, Vector3 *, Vector3 *);
-extern void Vec3_Add(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
-extern void Vec3_Sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
-extern void Vec3_MulScalar(Vector3 *out, const Vector3 *in, int scale);
-extern void Vec3_MulScalarInPlace(void *v, int s);
-extern int *Vec3_LslInPlace(Vector3 *v, int sh);
-extern int *Vec3_AsrInPlace(Vector3 *, int);
-extern void Vec3_RotateYAndTranslate(Vector3 *out, const Vector3 *in, short angle,
+void approach_asymptotic(int *, int, int, int);
+void vec3_cross(Vector3 *, Vector3 *, Vector3 *);
+extern void vec3_add(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+extern void vec3_sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
+extern void vec3_mul_scalar(Vector3 *out, const Vector3 *in, int scale);
+extern void vec3_mul_scalar_in_place(void *v, int s);
+extern int *vec3_lsl_in_place(Vector3 *v, int sh);
+extern int *vec3_asr_in_place(Vector3 *, int);
+extern void vec3_rotate_y_and_translate(Vector3 *out, const Vector3 *in, short angle,
                                      const Vector3 *src);
 extern void MTX_MultVec43(void *dst, const Matrix4x3 *src, void *out);
 }
 
-extern "C" s32 Vec3_Dist(const VecFx32 *a, const VecFx32 *b);
+extern "C" s32 vec3_dist(const VecFx32 *a, const VecFx32 *b);
 extern "C" {
-extern void Matrix4x3_FromRotationZ(void *m, int angle);
+extern void matrix4_x3_from_rotation_z(void *m, int angle);
 extern void MTX_Concat43(const Matrix4x3 *a, const Matrix4x3 *b, Matrix4x3 *out);
 extern void MTX_Identity43_(Matrix4x3 *matrix);
 }
@@ -216,31 +216,31 @@ extern void MTX_Identity43_(Matrix4x3 *matrix);
 typedef struct Entry3 {
     int a, b, c;
 } Entry3;
-extern Entry3 sFixedCameraLimits[];
+extern Entry3 s_fixed_camera_limits[];
 
 #define CAM_DIST_UNLIMITED 0x07ffffff
 #define CAM_DIST_NONE ((s32)0xf8000000)
 
 typedef struct CamMode {
-    s32 nearDist;
-    s32 farDist;
+    s32 near_dist;
+    s32 far_dist;
 
-    s32 minRiseSlope;
-    s32 maxRiseSlope;
+    s32 min_rise_slope;
+    s32 max_rise_slope;
 
-    s32 lookAtHeight;
+    s32 look_at_height;
 
-    s32 lookAtDist;
+    s32 look_at_dist;
 
-    s32 followRise;
-    s32 minDist;
+    s32 follow_rise;
+    s32 min_dist;
 
-    s32 posDist;
-    s16 fovAngle;
+    s32 pos_dist;
+    s16 fov_angle;
 
     u16 flags;
 } CamMode;
-CamMode sCameraModes[32] = {
+CamMode s_camera_modes[32] = {
     {0x00000000, CAM_DIST_UNLIMITED, 0xfffff0f7, 0x00000f09, 0x00060000, 0x00000000, CAM_DIST_UNLIMITED, 0x000dfe60,
      0x00131d00, 0x105b, 0x00a2},
     {0x00000000, CAM_DIST_UNLIMITED, 0x00000fc2, 0x00000400, 0x00094780, 0x0001b4e0, CAM_DIST_UNLIMITED, 0x000dfe60,
@@ -312,25 +312,25 @@ typedef struct CamViewObj {
     u8 p1;
     s16 x, y, z;
     u8 pad_8[2];
-    s16 angleY;
+    s16 angle_y;
 } CamViewObj;
 
 struct CamPmfHost;
-typedef int (CamPmfHost::*CamPmf)();
+typedef int (CamPmfHost::*cam_pmf)();
 struct CamState {
-    CamPmf enter;
-    CamPmf exec;
+    cam_pmf enter;
+    cam_pmf exec;
 };
 struct CamPmfHost {
     char pad138[0x138];
-    CamPmf *pp;
+    cam_pmf *pp;
     char pad13c[0x154 - 0x13c];
     unsigned int flags;
 };
 
 struct dCamera_c::State {
-    CamPmf enter;
-    CamPmf exec;
+    cam_pmf enter;
+    cam_pmf exec;
 };
 
 enum Bool { FALSE, TRUE };
@@ -375,161 +375,161 @@ enum {
                          CAM_FLAG_SLOPE_HIGH | CAM_FLAG_WALL_HIT
 };
 
-dCamera_c *dCamera_c_classInit() {
+dCamera_c *d_camera_c_class_init() {
     return new dCamera_c;
 }
 
-int dCamera_c::InitResources()
+int dCamera_c::init_resources()
 {
     u32 i;
-    for (i = 0; i < gNumViewObjs; i = (u8)(i + 1)) {
-        CamViewObj *v = (CamViewObj *)GetViewObj(i);
+    for (i = 0; i < g_num_view_objs; i = (u8)(i + 1)) {
+        CamViewObj *v = (CamViewObj *)get_view_obj(i);
         if (v->type == VIEW_TYPE_FIXED_POS) {
             s32 *p;
             s16 x, y, z;
-            this->mFixedViewPos = ::operator new(sizeof(Vector3));
+            this->m_fixed_view_pos = ::operator new(sizeof(Vector3));
             x = v->x; z = v->z; y = v->y;
-            p = (s32 *)this->mFixedViewPos;
+            p = (s32 *)this->m_fixed_view_pos;
             p[0] = x << 0xc;
             p[1] = y << 0xc;
             p[2] = z << 0xc;
         }
     }
-    this->mFovBlend = 0;
-    this->mTargetPlayer = gPlayers[gLocalPlayerId];
-    ChangeArea(this->mTargetPlayer->mAreaId);
-    this->mFramedActor = 0;
-    this->mFocusActor = 0;
-    ChangeState(&sCameraDefaultState);
-    ResetCamera();
-    if (StartWithFarCamera() != 0)
-        ZoomOut(gLocalPlayerId);
+    this->m_fov_blend = 0;
+    this->m_target_player = g_players[g_local_player_id];
+    change_area(this->m_target_player->m_area_id);
+    this->m_framed_actor = 0;
+    this->m_focus_actor = 0;
+    change_state(&s_camera_default_state);
+    reset_camera();
+    if (start_with_far_camera() != 0)
+        zoom_out(g_local_player_id);
     return this->Render();
 }
 
-static inline int IsKuppaScriptRunning() {
-    return gRunningKuppaScript != 0;
+static inline int is_kuppa_script_running() {
+    return g_running_kuppa_script != 0;
 }
 
 static inline int IsPlayer(dActor_c *actor) {
     return actor->actorID == CAM_ACTOR_ID_PLAYER;
 }
 
-static inline int IsSnowWeatherLevel() {
-    return gCurrentSublevel == SUBLEVEL_SNOW_MT || gCurrentSublevel == SUBLEVEL_SNOW_LAND;
+static inline int is_snow_weather_level() {
+    return g_current_sublevel == SUBLEVEL_SNOW_MT || g_current_sublevel == SUBLEVEL_SNOW_LAND;
 }
 
-static inline int IsRainWeatherLevel() {
-    return gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE || gCurrentSublevel == SUBLEVEL_WATER_LAND || gCurrentSublevel == SUBLEVEL_WATER_CITY ||
-           gCurrentSublevel == SUBLEVEL_SUISOU;
+static inline int is_rain_weather_level() {
+    return g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE || g_current_sublevel == SUBLEVEL_WATER_LAND || g_current_sublevel == SUBLEVEL_WATER_CITY ||
+           g_current_sublevel == SUBLEVEL_SUISOU;
 }
 
 int dCamera_c::Behavior()
 {
-    Vector3 weatherPos;
+    Vector3 weather_pos;
     s32 flags;
     s32 weather;
 
-    mPrevLookAt = lookAt;
-    mPrevPos = pos;
-    mFlags &= ~CAM_FLAG_USER_TURN;
-    if (mAreaMode != &sCameraMode8Directions) {
-        mFlags &= ~CAM_FLAG_TURNING;
+    m_prev_look_at = lookAt;
+    m_prev_pos = pos;
+    m_flags &= ~CAM_FLAG_USER_TURN;
+    if (m_area_mode != &s_camera_mode8_directions) {
+        m_flags &= ~CAM_FLAG_TURNING;
     }
-    flags = mFlags;
-    if ((flags & CAM_FLAG_SCRIPT_HOLD) || IsKuppaScriptRunning()) {
+    flags = m_flags;
+    if ((flags & CAM_FLAG_SCRIPT_HOLD) || is_kuppa_script_running()) {
         if (flags & (CAM_FLAG_TALK_SAVED | CAM_FLAG_TALK_RESTORE)) {
-            mFlags &= ~(CAM_FLAG_TALK_SAVED | CAM_FLAG_TALK_RESTORE);
-            ChangeState(&sCameraDefaultState);
+            m_flags &= ~(CAM_FLAG_TALK_SAVED | CAM_FLAG_TALK_RESTORE);
+            change_state(&s_camera_default_state);
         }
-        mAngleY = Vec3_HorzAngle(&lookAt, &pos);
-        mAngleX = Vec3_VertAngle(&lookAt, &pos);
-        UpdateTargetPos();
+        m_angle_y = vec3_horz_angle(&lookAt, &pos);
+        m_angle_x = vec3_vert_angle(&lookAt, &pos);
+        update_target_pos();
     }
 
-    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
-        !(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING)) {
-        if (!IsKuppaScriptRunning()) {
-            if (mFlags & CAM_FLAG_FOV_BLEND)
-                ApproachAsymptotic(&mFovBlend, FX32_CONST(1), CAM_FOV_BLEND_RATE, CAM_NO_STEP_LIMIT);
+    if ((u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0 &&
+        !(g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAGE_ENDING)) {
+        if (!is_kuppa_script_running()) {
+            if (m_flags & CAM_FLAG_FOV_BLEND)
+                approach_asymptotic(&m_fov_blend, FX32_CONST(1), CAM_FOV_BLEND_RATE, CAM_NO_STEP_LIMIT);
             else
-                ApproachAsymptotic(&mFovBlend, 0, CAM_FOV_BLEND_RATE, CAM_NO_STEP_LIMIT);
-            UpdateState();
-            if (mShakeY != 0) {
-                ApproachLinear(mShakeY, 0, FX32_CONST(1));
-                mShakeY = -mShakeY;
+                approach_asymptotic(&m_fov_blend, 0, CAM_FOV_BLEND_RATE, CAM_NO_STEP_LIMIT);
+            update_state();
+            if (m_shake_y != 0) {
+                approach_linear(m_shake_y, 0, FX32_CONST(1));
+                m_shake_y = -m_shake_y;
             }
-            if (mRollShake != 0) {
-                if (ApproachLinear2(mRollShake, 0, CAM_ROLL_SHAKE_DECAY) != 0) {
-                    mRollShakePhase = 0;
+            if (m_roll_shake != 0) {
+                if (approach_linear2(m_roll_shake, 0, CAM_ROLL_SHAKE_DECAY) != 0) {
+                    m_roll_shake_phase = 0;
                 } else {
-                    mRollShakePhase += DEG(67.5);
+                    m_roll_shake_phase += DEG(67.5);
                 }
             }
         }
-        if (mFovShake != 0) {
-            mFovShakePhase += mFovShakePhaseStep;
-            ApproachLinear2(mFovShake, 0, mFovShakeDecay);
+        if (m_fov_shake != 0) {
+            m_fov_shake_phase += m_fov_shake_phase_step;
+            approach_linear2(m_fov_shake, 0, m_fov_shake_decay);
         }
-        if (IsSnowWeatherLevel())
+        if (is_snow_weather_level())
             weather = WEATHER_PTCL_SNOW;
-        else if (IsRainWeatherLevel())
+        else if (is_rain_weather_level())
             weather = WEATHER_PTCL_RAIN;
-        else if (gCurrentSublevel == SUBLEVEL_EX_WARIO)
+        else if (g_current_sublevel == SUBLEVEL_EX_WARIO)
             weather = WEATHER_PTCL_EX_WARIO_A;
         else
             weather = -1;
         if (weather >= 0) {
-            MTX_MultVec43(&CAM_SPACE_CAM_POS_ASR_3, &gInvViewMtx, &weatherPos);
-            Vec3_LslInPlace(&weatherPos, CAM_VIEW_SCALE_SHIFT);
+            MTX_MultVec43(&CAM_SPACE_CAM_POS_ASR_3, &g_inv_view_mtx, &weather_pos);
+            vec3_lsl_in_place(&weather_pos, CAM_VIEW_SCALE_SHIFT);
             int flag;
             if (weather != WEATHER_PTCL_RAIN)
                 flag = 1;
             else
-                flag = IsUnderwater();
-            mWeather = Particle::System::NewWeather(mWeather, weather, weatherPos.x, weatherPos.y,
-                                                    weatherPos.z, 0, flag);
+                flag = is_underwater();
+            m_weather = Particle::System::new_weather(m_weather, weather, weather_pos.x, weather_pos.y,
+                                                    weather_pos.z, 0, flag);
             if (weather == WEATHER_PTCL_EX_WARIO_A) {
-                mWeather2 = Particle::System::NewWeather(mWeather2, WEATHER_PTCL_EX_WARIO_B, weatherPos.x,
-                                                         weatherPos.y, weatherPos.z, 0, 1);
+                m_weather2 = Particle::System::new_weather(m_weather2, WEATHER_PTCL_EX_WARIO_B, weather_pos.x,
+                                                         weather_pos.y, weather_pos.z, 0, 1);
             }
         }
     }
 
     {
-        if (IsPlayer(mTargetPlayer)) {
-            daPly_c *player = (daPly_c *)mTargetPlayer;
-            s32 waterLine = gWaterHeight - FX_SinIdx((u16)mAngleX >> 4) * 0x10;
-            if (!(mFlags & CAM_FLAG_UNDERWATER)) {
-                if (player->mIsUnderwater != 0 || player->mIsInShallowWater != 0) {
-                    if (pos.y <= waterLine) {
-                        mFlags |= CAM_FLAG_UNDERWATER;
+        if (IsPlayer(m_target_player)) {
+            daPly_c *player = (daPly_c *)m_target_player;
+            s32 water_line = g_water_height - FX_SinIdx((u16)m_angle_x >> 4) * 0x10;
+            if (!(m_flags & CAM_FLAG_UNDERWATER)) {
+                if (player->m_is_underwater != 0 || player->m_is_in_shallow_water != 0) {
+                    if (pos.y <= water_line) {
+                        m_flags |= CAM_FLAG_UNDERWATER;
                     }
                 }
-            } else if (pos.y > waterLine) {
-                mFlags &= ~CAM_FLAG_UNDERWATER;
+            } else if (pos.y > water_line) {
+                m_flags &= ~CAM_FLAG_UNDERWATER;
             }
         }
     }
-    mFlags &= ~CAM_FLAG_PER_FRAME;
-    if (mFocusActor != 0) {
-        mFocusActor = 0;
-        mFlags |= CAM_FLAG_SNAP_POS;
+    m_flags &= ~CAM_FLAG_PER_FRAME;
+    if (m_focus_actor != 0) {
+        m_focus_actor = 0;
+        m_flags |= CAM_FLAG_SNAP_POS;
     }
-    mFramedActor = 0;
-    Link_SetLocalInputYaw((short)(mAngleY + mInputYawLag));
-    ApproachLinear2(mInputYawLag, 0, DEG(5.625));
+    m_framed_actor = 0;
+    link_set_local_input_yaw((short)(m_angle_y + m_input_yaw_lag));
+    approach_linear2(m_input_yaw_lag, 0, DEG(5.625));
     return 1;
 }
 
-static inline void SetVec(Vector3 &v, s32 x, s32 y, s32 z) {
+static inline void set_vec(Vector3 &v, s32 x, s32 y, s32 z) {
     v.x = x;
     v.y = y;
     v.z = z;
 }
 
-static inline void ToCameraUnits(Vector3 &v) {
-    SetVec(v, (v.x + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT, (v.y + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT, (v.z + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT);
+static inline void to_camera_units(Vector3 &v) {
+    set_vec(v, (v.x + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT, (v.y + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT, (v.z + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT);
 }
 
 int dCamera_c::Render()
@@ -541,96 +541,96 @@ int dCamera_c::Render()
 
     target = lookAt;
     eye = pos;
-    fov = mFovAngle;
-    roll = mAngleZ;
+    fov = m_fov_angle;
+    roll = m_angle_z;
 
-    if (Vec3_Dist(&target, &mPrevLookAt) < FX32_CONST(1.0) && Vec3_Dist(&eye, &mPrevPos) < FX32_CONST(1.0)) {
-        target = mPrevLookAt;
-        eye = mPrevPos;
+    if (vec3_dist(&target, &m_prev_look_at) < FX32_CONST(1.0) && vec3_dist(&eye, &m_prev_pos) < FX32_CONST(1.0)) {
+        target = m_prev_look_at;
+        eye = m_prev_pos;
     }
 
-    if (!IsKuppaScriptRunning()) {
-        s32 flags = mFlags;
+    if (!is_kuppa_script_running()) {
+        s32 flags = m_flags;
         if (!(flags & CAM_FLAG_SCRIPT_HOLD)) {
-            if ((u8 *)mMode == &sCameraModeInsideCannon) {
-                OAM::Render(0, &sCannonReticleSprite, CAM_SCREEN_CENTER_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            if ((u8 *)m_mode == &s_camera_mode_inside_cannon) {
+                OAM::Render(0, &s_cannon_reticle_sprite, CAM_SCREEN_CENTER_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 G2_SetBlendAlpha(GX_WND_PLANEMASK_OBJ, CAM_RETICLE_BLEND_BACK, CAM_RETICLE_EV_OBJ, CAM_RETICLE_EV_BACK);
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {
-                    OAM::Render(0, gCameraTurnArrows[0], CAM_TURN_ARROW_LEFT_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
+                    OAM::Render(0, g_camera_turn_arrows[0], CAM_TURN_ARROW_LEFT_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                                 -1);
                 }
-                if (mFlags & CAM_FLAG_TURN_RIGHT) {
-                    OAM::Render(0, gCameraTurnArrows[1], CAM_TURN_ARROW_RIGHT_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
+                if (m_flags & CAM_FLAG_TURN_RIGHT) {
+                    OAM::Render(0, g_camera_turn_arrows[1], CAM_TURN_ARROW_RIGHT_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                                 -1);
                 }
             }
-            s32 blend = mFovBlend;
+            s32 blend = m_fov_blend;
             if (blend != FX32_ONE) {
                 fov += (s16)FX_MUL(0xaaa  - fov, blend);
             }
-            if (gLevelClearScreenActive == 0 && gVsExitScreenActive == 0 &&
-                (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) != 0) {
-                CalcPauseView(&target, &eye, &fov);
+            if (g_level_clear_screen_active == 0 && g_vs_exit_screen_active == 0 &&
+                (u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) != 0) {
+                calc_pause_view(&target, &eye, &fov);
             }
         }
     }
 
-    target.y += mShakeY;
-    eye.y += mShakeY;
+    target.y += m_shake_y;
+    eye.y += m_shake_y;
 
-    s16 rollShake = mRollShake;
-    if (rollShake != 0) {
-        s16 sin = FX_SinIdx((u16)mRollShakePhase >> 4);
-        roll += (s16)FX_MUL(rollShake, sin);
+    s16 roll_shake = m_roll_shake;
+    if (roll_shake != 0) {
+        s16 sin = FX_SinIdx((u16)m_roll_shake_phase >> 4);
+        roll += (s16)FX_MUL(roll_shake, sin);
     }
 
-    s16 fovShake = mFovShake;
-    if (fovShake != 0) {
-        s16 cos = FX_CosIdx((u16)mFovShakePhase >> 4);
+    s16 fov_shake = m_fov_shake;
+    if (fov_shake != 0) {
+        s16 cos = FX_CosIdx((u16)m_fov_shake_phase >> 4);
         s32 scaled = FX_MUL(cos, CAM_FOV_SHAKE_AMPLITUDE);
-        fov += (fovShake * scaled) << 4 >> 16;
+        fov += (fov_shake * scaled) << 4 >> 16;
     }
 
-    SetFovAngle(fov);
+    set_fov_angle(fov);
 
-    G3_ViewPort(mViewport[0], mViewport[1], mViewport[2], mViewport[3]);
+    G3_ViewPort(m_viewport[0], m_viewport[1], m_viewport[2], m_viewport[3]);
 
     s32 scaleW;
-    if (gCurrentSublevel == SUBLEVEL_KOOPA3_BOSS) {
+    if (g_current_sublevel == SUBLEVEL_KOOPA3_BOSS) {
         scaleW = CAM_SCALE_W_BOSS;
     } else {
-        scaleW = gDebugSettings[0x44 / 4];
+        scaleW = g_debug_settings[0x44 / 4];
     }
 
-    G3i_PerspectiveW_(FX_SinIdx((u16)fov >> 4), FX_CosIdx((u16)fov >> 4), mAspect, mNear, mFar,
+    G3i_PerspectiveW_(FX_SinIdx((u16)fov >> 4), FX_CosIdx((u16)fov >> 4), m_aspect, m_near, m_far,
                       scaleW, 1, 0);
 
-    ToCameraUnits(target);
-    ToCameraUnits(eye);
+    to_camera_units(target);
+    to_camera_units(eye);
 
-    void *up = &sCameraUpVector;
-    if (Vec3_HorzDist(&target, &eye) == 0) {
-        up = &sCameraUpVectorOverhead;
+    void *up = &s_camera_up_vector;
+    if (vec3_horz_dist(&target, &eye) == 0) {
+        up = &s_camera_up_vector_overhead;
     }
-    G3i_LookAt_(&eye, (Vector3 *)up, &target, 1, &viewMat);
+    G3i_LookAt_(&eye, (Vector3 *)up, &target, 1, &view_mat);
 
     if (roll != 0) {
-        Matrix4x3_FromRotationZ(&gScratchMtx, roll);
-        MTX_Concat43(&viewMat, &gScratchMtx, &viewMat);
+        matrix4_x3_from_rotation_z(&g_scratch_mtx, roll);
+        MTX_Concat43(&view_mat, &g_scratch_mtx, &view_mat);
     }
 
     dView_c::Render();
     return 1;
 }
 
-void dCamera_c::OnPendingDestroy()
+void dCamera_c::on_pending_destroy()
 {
 }
 
-int dCamera_c::CleanupResources()
+int dCamera_c::cleanup_resources()
 {
-    void *owned = mFixedViewPos;
+    void *owned = m_fixed_view_pos;
     if (owned) {
         if (owned)
             ::operator delete(owned);
@@ -638,352 +638,352 @@ int dCamera_c::CleanupResources()
     return 1;
 }
 
-void dCamera_c::SetFovAngle(short arg) {
+void dCamera_c::set_fov_angle(short arg) {
     int idx = (u16)arg >> 4;
-    mInvSinFov = FX_Inv(FX_SinIdx(idx));
-    mInvCosFov = FX_Inv(FX_CosIdx(idx));
-    gClipper.SetProjection(mAspect, arg, mNear, mFar);
+    m_inv_sin_fov = FX_Inv(FX_SinIdx(idx));
+    m_inv_cos_fov = FX_Inv(FX_CosIdx(idx));
+    g_clipper.set_projection(m_aspect, arg, m_near, m_far);
 }
 
-void dCamera_c::ShakeFromPoint(const Vector3 *point, int strength) {
+void dCamera_c::shake_from_point(const Vector3 *point, int strength) {
     fx32 dist;
     fx32 offset;
 
-    dist = Vec3_Dist(&pos, point);
+    dist = vec3_dist(&pos, point);
     if (strength <= dist)
         return;
 
     offset = FX_MUL(FX_Div(strength, dist), FX32_CONST(9));
 
-    if (offset <= mShakeY)
+    if (offset <= m_shake_y)
         return;
 
     if (offset > FX32_CONST(12))
         offset = FX32_CONST(12);
 
-    mShakeY = offset;
+    m_shake_y = offset;
 }
 
-void dCamera_c::SetFovShake(int amplitude, int decay, int shakeSpeed) {
+void dCamera_c::set_fov_shake(int amplitude, int decay, int shake_speed) {
     short current;
 
-    current = mFovShake;
+    current = m_fov_shake;
     if (amplitude > current) {
-        mFovShake = amplitude;
-        mFovShakeDecay = decay;
-        mFovShakePhaseStep = shakeSpeed;
+        m_fov_shake = amplitude;
+        m_fov_shake_decay = decay;
+        m_fov_shake_phase_step = shake_speed;
     }
 }
 
-void dCamera_c::StartRollShake() {
-    mRollShake = DEG(2.109375);
+void dCamera_c::start_roll_shake() {
+    m_roll_shake = DEG(2.109375);
 }
 
-int dCamera_c::IsUnderwater() const
+int dCamera_c::is_underwater() const
 {
-    return mFlags & CAM_FLAG_UNDERWATER;
+    return m_flags & CAM_FLAG_UNDERWATER;
 }
 
-void dCamera_c::Warp(const Vector3 *offset) {
+void dCamera_c::warp(const Vector3 *offset) {
     VEC_Add(&lookAt, offset, &lookAt);
     VEC_Add(&pos, offset, &pos);
 }
 
-void dCamera_c::SetDefaultState(int playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_default_state(int player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraDefaultState);
+    change_state(&s_camera_default_state);
 }
 
-void dCamera_c::SetCameraZoomState(int playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_camera_zoom_state(int player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraCameraZoomState);
+    change_state(&s_camera_camera_zoom_state);
 }
 
-void dCamera_c::SetTalkState(u8 playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_talk_state(u8 player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraTalkState);
+    change_state(&s_camera_talk_state);
 }
 
-void dCamera_c::SetWaterSurfaceState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_water_surface_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraWaterSurfaceState);
+    change_state(&s_camera_water_surface_state);
 }
 
-void dCamera_c::SetUnderwaterState(unsigned char playerID) {
-    if (playerID == gLocalPlayerId)
-        ChangeState(&sCameraUnderwaterState);
+void dCamera_c::set_underwater_state(unsigned char player_id) {
+    if (player_id == g_local_player_id)
+        change_state(&s_camera_underwater_state);
 }
 
-void dCamera_c::SetFlyState(unsigned char playerID) {
-    if (playerID == gLocalPlayerId) {
-        ChangeState(&sCameraFlyState);
+void dCamera_c::set_fly_state(unsigned char player_id) {
+    if (player_id == g_local_player_id) {
+        change_state(&s_camera_fly_state);
     }
 }
 
-void dCamera_c::SetCarriedState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_carried_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraCarriedState);
+    change_state(&s_camera_carried_state);
 }
 
-void dCamera_c::SetSpinState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_spin_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraSpinState);
+    change_state(&s_camera_spin_state);
 }
 
-void dCamera_c::SetFloatState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_float_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraFloatState);
+    change_state(&s_camera_float_state);
 }
 
-void dCamera_c::SetClimbLowState(int playerID) {
-    if (playerID == gLocalPlayerId) {
-        ChangeState(&sCameraClimbState);
-        SetMode(CAM_MODE_CLIMB_LOW);
+void dCamera_c::set_climb_low_state(int player_id) {
+    if (player_id == g_local_player_id) {
+        change_state(&s_camera_climb_state);
+        set_mode(CAM_MODE_CLIMB_LOW);
     }
 }
 
-void dCamera_c::SetClimbState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_climb_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraClimbState);
+    change_state(&s_camera_climb_state);
 }
 
-void dCamera_c::SetHeadstandState(int playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_headstand_state(int player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraClimbState);
-    SetMode(CAM_MODE_HEADSTAND);
+    change_state(&s_camera_climb_state);
+    set_mode(CAM_MODE_HEADSTAND);
 }
 
-void dCamera_c::SetSlideState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_slide_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraSlideState);
+    change_state(&s_camera_slide_state);
 }
 
-void dCamera_c::SetNoControlState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_no_control_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraNoControlState);
+    change_state(&s_camera_no_control_state);
 }
 
-void dCamera_c::StartDanceCutscene(unsigned int playerID, int setting) {
-    unsigned char localID = gLocalPlayerId;
-    if (playerID == localID) {
+void dCamera_c::start_dance_cutscene(unsigned int player_id, int setting) {
+    unsigned char local_id = g_local_player_id;
+    if (player_id == local_id) {
         struct dActor_c *player;
-        mOrbitTargetYaw = mAngleY;
-        player = mTargetPlayer;
-        player->mFlags |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
-        KuppaScript::StartDanceCutscene(setting);
+        m_orbit_target_yaw = m_angle_y;
+        player = m_target_player;
+        player->m_flags |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
+        KuppaScript::start_dance_cutscene(setting);
     }
 }
 
-void dCamera_c::SetEnterCannonState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_enter_cannon_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraEnterCannonState);
+    change_state(&s_camera_enter_cannon_state);
 }
 
-void dCamera_c::SetInsideCannonState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_inside_cannon_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraInsideCannonState);
+    change_state(&s_camera_inside_cannon_state);
 }
 
-void dCamera_c::SetLookTargetState(unsigned char playerID, Vector3 *target) {
-    unsigned char localID = gLocalPlayerId;
-    if (playerID != localID)
+void dCamera_c::set_look_target_state(unsigned char player_id, Vector3 *target) {
+    unsigned char local_id = g_local_player_id;
+    if (player_id != local_id)
         return;
-    mLookTarget = target;
-    ChangeState(&sCameraLookTargetState);
+    m_look_target = target;
+    change_state(&s_camera_look_target_state);
 }
 
-void dCamera_c::GoBehindPlayer(unsigned int j)
+void dCamera_c::go_behind_player(unsigned int j)
 {
     int slot4, slot8, slotc;
 
-    if (j != gLocalPlayerId)
+    if (j != g_local_player_id)
         return;
-    if (gNextSublevel >= 0)
+    if (g_next_sublevel >= 0)
         return;
 
-    mFlags &= ~(CAM_FLAG_SCRIPT_HOLD | CAM_FLAG_HOLD_MODE | CAM_FLAG_KEEP_AREA);
-    SetMode(CAM_MODE_BEHIND_PLAYER);
-    mFlags |= CAM_FLAG_SNAP_POS;
+    m_flags &= ~(CAM_FLAG_SCRIPT_HOLD | CAM_FLAG_HOLD_MODE | CAM_FLAG_KEEP_AREA);
+    set_mode(CAM_MODE_BEHIND_PLAYER);
+    m_flags |= CAM_FLAG_SNAP_POS;
 
-    slot4 = (int)mMode;
+    slot4 = (int)m_mode;
     slotc = 0;
-    ChooseAreaMode(&mTargetPlayer->mPos, &slot8, &slot4, &slotc);
-    if (slot4 == (int)&sCameraModeFixed)
+    choose_area_mode(&m_target_player->m_pos, &slot8, &slot4, &slotc);
+    if (slot4 == (int)&s_camera_mode_fixed)
         return;
-    if (slot4 == (int)&sCameraModeParallelTracking)
+    if (slot4 == (int)&s_camera_mode_parallel_tracking)
         return;
-    ChangeState(&sCameraBehindPlayerState);
+    change_state(&s_camera_behind_player_state);
 }
 
-void dCamera_c::SnapToPlayer() {
-    unsigned int lookAtDist;
-    Vector3 lookAtOffset;
-    unsigned int lookAtHeight;
-    unsigned int posDist;
-    Vector3 posOffset;
+void dCamera_c::snap_to_player() {
+    unsigned int look_at_dist;
+    Vector3 look_at_offset;
+    unsigned int look_at_height;
+    unsigned int pos_dist;
+    Vector3 pos_offset;
 
-    mTargetPos = mTargetPlayer->mPos;
+    m_target_pos = m_target_player->m_pos;
 
-    lookAtDist = ScaleDistByFov(mMode->lookAtDist);
+    look_at_dist = scale_dist_by_fov(m_mode->look_at_dist);
 
-    lookAtOffset.x = sLookAtOffset.x;
-    lookAtOffset.y = sLookAtOffset.y;
-    lookAtOffset.z = lookAtDist;
-    sLookAtOffset.z = lookAtDist;
+    look_at_offset.x = s_look_at_offset.x;
+    look_at_offset.y = s_look_at_offset.y;
+    look_at_offset.z = look_at_dist;
+    s_look_at_offset.z = look_at_dist;
 
-    Vec3_RotateYAndTranslate(&lookAt, &mTargetPos, mTargetPlayer->mAngle.y, &lookAtOffset);
+    vec3_rotate_y_and_translate(&lookAt, &m_target_pos, m_target_player->m_angle.y, &look_at_offset);
 
-    lookAtHeight = ScaleHeightByFov(mMode->lookAtHeight);
-    lookAt.y += lookAtHeight;
+    look_at_height = scale_height_by_fov(m_mode->look_at_height);
+    lookAt.y += look_at_height;
 
-    posDist = ScaleDistByFov(mMode->posDist);
+    pos_dist = scale_dist_by_fov(m_mode->pos_dist);
 
-    sSnapPosOffset.z = posDist;
-    posOffset.x = sSnapPosOffset.x;
-    posOffset.y = sSnapPosOffset.y;
-    posOffset.z = posDist;
+    s_snap_pos_offset.z = pos_dist;
+    pos_offset.x = s_snap_pos_offset.x;
+    pos_offset.y = s_snap_pos_offset.y;
+    pos_offset.z = pos_dist;
 
-    Vec3_RotateYAndTranslate(&pos, &lookAt, mTargetPlayer->mAngle.y, &posOffset);
+    vec3_rotate_y_and_translate(&pos, &lookAt, m_target_player->m_angle.y, &pos_offset);
 
-    pos.y += (lookAtHeight - FX32_CONST(139));
+    pos.y += (look_at_height - FX32_CONST(139));
 
-    SetVec(mLookAtOffset, 0, 0xc3f9d, 0);
+    set_vec(m_look_at_offset, 0, 0xc3f9d, 0);
 
-    ChangeArea(mTargetPlayer->mAreaId);
+    change_area(m_target_player->m_area_id);
 }
 
-void dCamera_c::LookAtExit(dActor_c &actor)
+void dCamera_c::look_at_exit(dActor_c &actor)
 {
-    mLookTarget = &actor.mPos;
-    mLookTargetPos = *mLookTarget;
-    mTargetAngleY = -actor.mAngle.y;
-    ChangeState(&sCameraLookAtExitState);
-    mFlags |= CAM_FLAG_STATE_LOCKED;
+    m_look_target = &actor.m_pos;
+    m_look_target_pos = *m_look_target;
+    m_target_angle_y = -actor.m_angle.y;
+    change_state(&s_camera_look_at_exit_state);
+    m_flags |= CAM_FLAG_STATE_LOCKED;
 }
 
-void dCamera_c::SetFocusPlayerState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_focus_player_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraFocusPlayerState);
+    change_state(&s_camera_focus_player_state);
 }
 
-void dCamera_c::SetGrabBowserTailState(unsigned char playerID) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_grab_bowser_tail_state(unsigned char player_id) {
+    if (player_id != g_local_player_id)
         return;
-    ChangeState(&sCameraGrabBowserTailState);
+    change_state(&s_camera_grab_bowser_tail_state);
 }
 
-int dCamera_c::ZoomOut(unsigned int playerID) {
-    if (playerID == gLocalPlayerId) {
-        unsigned short areaFlags = mAreaMode->flags;
-        if (areaFlags & 1) {
+int dCamera_c::zoom_out(unsigned int player_id) {
+    if (player_id == g_local_player_id) {
+        unsigned short area_flags = m_area_mode->flags;
+        if (area_flags & 1) {
             return 0;
         }
-        mFlags |= CAM_FLAG_ZOOMED_OUT;
-        Sound_PlayBank2_2D(NCS_SE_SYS_ZOOM_OUT);
+        m_flags |= CAM_FLAG_ZOOMED_OUT;
+        sound_play_bank2_2_d(NCS_SE_SYS_ZOOM_OUT);
     }
     return 1;
 }
 
-void dCamera_c::ZoomIn(unsigned char playerID) {
-    if (playerID == gLocalPlayerId) {
-        mFlags &= ~CAM_FLAG_ZOOMED_OUT;
-        Sound_PlayBank2_2D(NCS_SE_SYS_ZOOM_IN);
+void dCamera_c::zoom_in(unsigned char player_id) {
+    if (player_id == g_local_player_id) {
+        m_flags &= ~CAM_FLAG_ZOOMED_OUT;
+        sound_play_bank2_2_d(NCS_SE_SYS_ZOOM_IN);
     }
 }
 
-void dCamera_c::SetFlag_3()
+void dCamera_c::set_flag_3()
 {
-    u32 *p = &mFlags;
+    u32 *p = &m_flags;
     u32 v = *p | CAM_FLAG_SCRIPT_HOLD;
     *p = v;
-    ((void (*)(u32))EndCannonViewWipe)(v);
+    ((void (*)(u32))end_cannon_view_wipe)(v);
 }
 
-void dCamera_c::ResetCamera() {
-    mViewport[0] = 0;
-    mViewport[1] = 0;
-    mViewport[2] = CAM_SCREEN_MAX_X;
-    mViewport[3] = CAM_SCREEN_MAX_Y;
-    mAspect = 0x1555 ;
-    mNear = FX32_CONST(1);
-    mFar = FX32_CONST(5000);
-    mAreaMode = &sCameraModeDefault;
-    mViewObj = 0;
+void dCamera_c::reset_camera() {
+    m_viewport[0] = 0;
+    m_viewport[1] = 0;
+    m_viewport[2] = CAM_SCREEN_MAX_X;
+    m_viewport[3] = CAM_SCREEN_MAX_Y;
+    m_aspect = 0x1555 ;
+    m_near = FX32_CONST(1);
+    m_far = FX32_CONST(5000);
+    m_area_mode = &s_camera_mode_default;
+    m_view_obj = 0;
     if (param1 != ENTRANCE_VIEW_NONE) {
         CamViewObj *view;
-        SetMode(CAM_MODE_BEHIND_PLAYER);
-        mFovAngle = mMode->fovAngle;
-        SetFovAngle(mFovAngle);
-        PlaceBehindTargetPlayer();
-        view = (CamViewObj *)GetViewObj(param1 & CAM_BYTE_MASK);
-        SetVec(pos, view->x << 12, view->y << 12, view->z << 12);
-        mBaseAngleY = view->angleY + DEG(180);
+        set_mode(CAM_MODE_BEHIND_PLAYER);
+        m_fov_angle = m_mode->fov_angle;
+        set_fov_angle(m_fov_angle);
+        place_behind_target_player();
+        view = (CamViewObj *)get_view_obj(param1 & CAM_BYTE_MASK);
+        set_vec(pos, view->x << 12, view->y << 12, view->z << 12);
+        m_base_angle_y = view->angle_y + DEG(180);
         return;
     }
-    SetMode(CAM_MODE_START);
-    mFovAngle = mMode->fovAngle;
-    SetFovAngle(mFovAngle);
-    PlaceBehindTargetPlayer();
+    set_mode(CAM_MODE_START);
+    m_fov_angle = m_mode->fov_angle;
+    set_fov_angle(m_fov_angle);
+    place_behind_target_player();
 }
 
-void dCamera_c::PlaceBehindTargetPlayer() {
+void dCamera_c::place_behind_target_player() {
     Vector3 above;
-    Vector3 lookAtOffset;
-    Vector3 posOffset;
-    u32 lookAtHeight;
+    Vector3 look_at_offset;
+    Vector3 pos_offset;
+    u32 look_at_height;
 
-    if (mTargetPlayer != 0) {
-        mTargetPos = mTargetPlayer->mPos;
-
-        {
-            u32 lookAtDist = ScaleDistByFov(mMode->lookAtDist);
-            lookAtOffset.z = lookAtDist;
-            lookAtOffset.x = sLookAtOffset.x;
-            lookAtOffset.y = sLookAtOffset.y;
-            sLookAtOffset.z = lookAtDist;
-        }
-        Vec3_RotateYAndTranslate(&lookAt, &mTargetPos, mTargetPlayer->mAngle.y, &lookAtOffset);
-
-        lookAtHeight = ScaleHeightByFov(mMode->lookAtHeight);
-        lookAt.y += lookAtHeight;
+    if (m_target_player != 0) {
+        m_target_pos = m_target_player->m_pos;
 
         {
-            u32 posDist = ScaleDistByFov(-mMode->posDist);
-            posOffset.z = posDist;
-            sPlaceBehindPosOffset.z = posDist;
-            posOffset.x = sPlaceBehindPosOffset.x;
-            posOffset.y = sPlaceBehindPosOffset.y;
+            u32 look_at_dist = scale_dist_by_fov(m_mode->look_at_dist);
+            look_at_offset.z = look_at_dist;
+            look_at_offset.x = s_look_at_offset.x;
+            look_at_offset.y = s_look_at_offset.y;
+            s_look_at_offset.z = look_at_dist;
         }
-        Vec3_RotateYAndTranslate(&pos, &lookAt, mTargetPlayer->mAngle.y, &posOffset);
+        vec3_rotate_y_and_translate(&lookAt, &m_target_pos, m_target_player->m_angle.y, &look_at_offset);
+
+        look_at_height = scale_height_by_fov(m_mode->look_at_height);
+        lookAt.y += look_at_height;
+
+        {
+            u32 pos_dist = scale_dist_by_fov(-m_mode->pos_dist);
+            pos_offset.z = pos_dist;
+            s_place_behind_pos_offset.z = pos_dist;
+            pos_offset.x = s_place_behind_pos_offset.x;
+            pos_offset.y = s_place_behind_pos_offset.y;
+        }
+        vec3_rotate_y_and_translate(&pos, &lookAt, m_target_player->m_angle.y, &pos_offset);
 
         dBgCh_Lin line;
-        PrepareBgCh(line);
-        SetVec(above, pos.x, pos.y + CAM_PROBE_RISE, pos.z);
-        line.SetObjAndLine(pos, above, 0);
-        if (line.DetectClsn() != 0) {
-            above = line.GetClsnPos();
+        prepare_bg_ch(line);
+        set_vec(above, pos.x, pos.y + CAM_PROBE_RISE, pos.z);
+        line.set_obj_and_line(pos, above, 0);
+        if (line.detect_clsn() != 0) {
+            above = line.get_clsn_pos();
         }
         dBgCh_Gnd ground;
-        PrepareBgCh(ground);
-        ground.SetObjAndPos(above, 0);
-        if (ground.DetectClsn() != 0) {
-            pos.y = lookAtHeight + ground.clsnY;
+        prepare_bg_ch(ground);
+        ground.set_obj_and_pos(above, 0);
+        if (ground.detect_clsn() != 0) {
+            pos.y = look_at_height + ground.clsn_y;
         }
-        pos.y += ScaleHeightByFov(0x3c286);
+        pos.y += scale_height_by_fov(0x3c286);
         {
             int diff;
             int base;
@@ -997,327 +997,327 @@ void dCamera_c::PlaceBehindTargetPlayer() {
                 pos.y = base + diff;
             }
         }
-        SetVec(mLookAtOffset, 0, ScaleHeightByFov(mMode->lookAtHeight), 0);
-        UpdateAngles();
-        ChangeArea(mTargetPlayer->mAreaId);
+        set_vec(m_look_at_offset, 0, scale_height_by_fov(m_mode->look_at_height), 0);
+        update_angles();
+        change_area(m_target_player->m_area_id);
     }
-    mFlags |= CAM_FLAG_SNAP_POS;
+    m_flags |= CAM_FLAG_SNAP_POS;
 }
 
-void dCamera_c::SetLookAt(const Vector3 & lookAt_)
+void dCamera_c::set_look_at(const Vector3 & look_at_)
 {
-    lookAt = lookAt_;
+    lookAt = look_at_;
 }
 
-void dCamera_c::SetPos(const Vector3 & pos_)
+void dCamera_c::set_pos(const Vector3 & pos_)
 {
     pos = pos_;
 }
 
-void dCamera_c::SaveCameraStateBeforeTalk()
+void dCamera_c::save_camera_state_before_talk()
 {
-    if (mFlags & CAM_FLAG_TALK_SAVED)
+    if (m_flags & CAM_FLAG_TALK_SAVED)
         return;
-    savedLookAt = lookAt;
-    savedPos = pos;
-    mFlags |= CAM_FLAG_TALK_SAVED;
+    saved_look_at = lookAt;
+    saved_pos = pos;
+    m_flags |= CAM_FLAG_TALK_SAVED;
 }
 
-void dCamera_c::RestoreCameraStateAfterTalk() {
-    int lookDone = Camera_EaseOutToward(this, &lookAt, &savedLookAt);
-    int posDone = Camera_EaseOutToward(this, &pos, &savedPos);
+void dCamera_c::restore_camera_state_after_talk() {
+    int look_done = camera_ease_out_toward(this, &lookAt, &saved_look_at);
+    int pos_done = camera_ease_out_toward(this, &pos, &saved_pos);
 
-    if (posDone != 0 && lookDone != 0) {
-        mFlags &= ~CAM_FLAG_TALK_RESTORE;
+    if (pos_done != 0 && look_done != 0) {
+        m_flags &= ~CAM_FLAG_TALK_RESTORE;
     }
 
-    mAngleY = Vec3_HorzAngle(&lookAt, &pos);
-    mAngleX = Vec3_VertAngle(&lookAt, &pos);
+    m_angle_y = vec3_horz_angle(&lookAt, &pos);
+    m_angle_x = vec3_vert_angle(&lookAt, &pos);
 }
 
-int dCamera_c::ChangeState(State * state)
+int dCamera_c::change_state(State * state)
 {
-    if ((mFlags & CAM_FLAG_STATE_LOCKED) != 0)
+    if ((m_flags & CAM_FLAG_STATE_LOCKED) != 0)
         return 0;
-    if (state != mState) {
-        if (mState == &sCameraInsideCannonState) {
-            EndCannonViewWipe();
-            UpdateTargetPos();
+    if (state != m_state) {
+        if (m_state == &s_camera_inside_cannon_state) {
+            end_cannon_view_wipe();
+            update_target_pos();
         }
-        mState = state;
-        mTurningToTarget = 0;
+        m_state = state;
+        m_turning_to_target = 0;
     }
-    return EnterState();
+    return enter_state();
 }
 
-void dCamera_c::SetMode(int index) {
-    mMode = (CamMode *)(index * sizeof(CamMode) + (int)&sCameraModes);
+void dCamera_c::set_mode(int index) {
+    m_mode = (CamMode *)(index * sizeof(CamMode) + (int)&s_camera_modes);
 }
 
-int dCamera_c::EnterState() {
+int dCamera_c::enter_state() {
     CamPmfHost *host = (CamPmfHost *)this;
     if (host->flags & CAM_FLAG_TALK_SAVED) {
         unsigned int &flags = host->flags;
         flags &= ~CAM_FLAG_TALK_SAVED;
         flags |= CAM_FLAG_TALK_RESTORE;
     }
-    CamPmf *enterPmf = host->pp;
-    if (*enterPmf == 0)
+    cam_pmf *enter_pmf = host->pp;
+    if (*enter_pmf == 0)
         return 1;
-    return (host->**enterPmf)();
+    return (host->**enter_pmf)();
 }
 
-int dCamera_c::UpdateState() {
+int dCamera_c::update_state() {
     CamPmfHost *host = (CamPmfHost *)this;
     int flags;
     int result;
     {
-        CamMode *mode = mMode;
-        ApproachLinear2(mFovAngle, mode->fovAngle, DEG(0.703125));
+        CamMode *mode = m_mode;
+        approach_linear2(m_fov_angle, mode->fov_angle, DEG(0.703125));
     }
     result = 1;
-    flags = mFlags;
+    flags = m_flags;
     if (flags & CAM_FLAG_SCRIPT_HOLD) {
         ;
     } else if (flags & CAM_FLAG_TALK_RESTORE) {
-        RestoreCameraStateAfterTalk();
+        restore_camera_state_after_talk();
     } else {
-        State *state = mState;
+        State *state = m_state;
         if (state->exec != 0)
             result = (host->*state->exec)();
     }
     return result;
 }
 
-void dCamera_c::SetRiseSlopeFlag(unsigned char playerID, int clpsBehavior) {
-    if (playerID != gLocalPlayerId)
+void dCamera_c::set_rise_slope_flag(unsigned char player_id, int clps_behavior) {
+    if (player_id != g_local_player_id)
         return;
 
-    if (clpsBehavior == 0)
-        mFlags |= CAM_FLAG_SLOPE_HIGH;
+    if (clps_behavior == 0)
+        m_flags |= CAM_FLAG_SLOPE_HIGH;
     else
-        mFlags |= CAM_FLAG_SLOPE_LOW;
+        m_flags |= CAM_FLAG_SLOPE_LOW;
 }
 
-void dCamera_c::ApplyRiseSlopeFlags(s32 *minRise, s32 *maxRise) {
-    unsigned int v = mFlags;
+void dCamera_c::apply_rise_slope_flags(s32 *min_rise, s32 *max_rise) {
+    unsigned int v = m_flags;
     if (v & CAM_FLAG_SLOPE_LOW) {
-        *minRise = -FX32_CONST(0.1736);
-        *maxRise = -FX32_CONST(0.1736);
+        *min_rise = -FX32_CONST(0.1736);
+        *max_rise = -FX32_CONST(0.1736);
         return;
     }
     if (v & CAM_FLAG_SLOPE_HIGH) {
-        *minRise = FX32_CONST(0.819);
-        *maxRise = FX32_CONST(0.819);
+        *min_rise = FX32_CONST(0.819);
+        *max_rise = FX32_CONST(0.819);
     }
 }
 
-int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *outFramed) {
-    void **outView = (void **)viewArg;
-    void **outMode = (void **)modeArg;
+int dCamera_c::choose_area_mode(Vector3 *pos, int *view_arg, int *mode_arg, int *out_framed) {
+    void **out_view = (void **)view_arg;
+    void **out_mode = (void **)mode_arg;
     Vector3 above;
     int floorY;
-    int areaType;
+    int area_type;
     int viewId;
     daPly_c *target;
     daPly_c *player;
-    int groundY;
+    int ground_y;
 
-    target = (daPly_c *)mTargetPlayer;
+    target = (daPly_c *)m_target_player;
     player = 0;
     if (IsPlayer(target)) {
-        groundY = target->mGroundY;
-        if (groundY == CAM_HEIGHT_NONE)
-            groundY = target->mPos.y;
+        ground_y = target->m_ground_y;
+        if (ground_y == CAM_HEIGHT_NONE)
+            ground_y = target->m_pos.y;
         player = target;
     }
 
-    if (player != 0 && gCurrentSublevel != SUBLEVEL_RAINBOW_CRUISE) {
-        areaType = player->mFloorCameraBehavior & CAM_BYTE_MASK;
-        viewId = player->mFloorViewID & CAM_BYTE_MASK;
-        floorY = groundY;
+    if (player != 0 && g_current_sublevel != SUBLEVEL_RAINBOW_CRUISE) {
+        area_type = player->m_floor_camera_behavior & CAM_BYTE_MASK;
+        viewId = player->m_floor_view_id & CAM_BYTE_MASK;
+        floorY = ground_y;
     } else {
         dBgCh_Lin line;
-        PrepareBgCh(line);
-        SetVec(above, pos->x, pos->y + CAM_PROBE_RISE, pos->z);
-        line.SetObjAndLine(*pos, above, 0);
-        if (line.DetectClsn() != 0) {
-            above = line.GetClsnPos();
+        prepare_bg_ch(line);
+        set_vec(above, pos->x, pos->y + CAM_PROBE_RISE, pos->z);
+        line.set_obj_and_line(*pos, above, 0);
+        if (line.detect_clsn() != 0) {
+            above = line.get_clsn_pos();
         }
         dBgCh_Gnd ground;
-        PrepareBgCh(ground);
-        ground.SetObjAndPos(above, 0);
-        if (ground.DetectClsn() == 0) {
+        prepare_bg_ch(ground);
+        ground.set_obj_and_pos(above, 0);
+        if (ground.detect_clsn() == 0) {
             floorY = pos->y;
-            areaType = 0;
+            area_type = 0;
             viewId = VIEW_ID_NONE;
         } else {
-            floorY = ground.clsnY;
-            areaType = ground.surface.clps.GetCameraBehavior() & CAM_BYTE_MASK;
-            viewId = ground.surface.clps.GetViewID() & CAM_BYTE_MASK;
+            floorY = ground.clsn_y;
+            area_type = ground.surface.clps.get_camera_behavior() & CAM_BYTE_MASK;
+            viewId = ground.surface.clps.get_view_id() & CAM_BYTE_MASK;
         }
     }
 
-    if (areaType == 0 || (mFlags & CAM_FLAG_KEEP_AREA) != 0) {
-        if (mMode->flags & CAMMODE_FLAG_USE_AREA) {
-            if (mAreaMode)
-                *outMode = mAreaMode;
-            if (mViewObj)
-                *outView = mViewObj;
+    if (area_type == 0 || (m_flags & CAM_FLAG_KEEP_AREA) != 0) {
+        if (m_mode->flags & CAMMODE_FLAG_USE_AREA) {
+            if (m_area_mode)
+                *out_mode = m_area_mode;
+            if (m_view_obj)
+                *out_view = m_view_obj;
         }
     } else {
         if (viewId != VIEW_ID_NONE)
-            *outView = GetViewObj(viewId);
-        if (ChooseModeForAreaType(areaType, *outView, pos, outMode, outFramed) == 0) {
-            if ((u32)mMode <= (u32)&sCameraModeWaterSurface || *outMode == &sCameraModeFrameTarget) {
-                if (*outView != 0 && ((CamViewObj *)*outView)->type == VIEW_TYPE_PARALLEL_TRACKING)
-                    *outMode = &sCameraModeParallelTracking;
+            *out_view = get_view_obj(viewId);
+        if (choose_mode_for_area_type(area_type, *out_view, pos, out_mode, out_framed) == 0) {
+            if ((u32)m_mode <= (u32)&s_camera_mode_water_surface || *out_mode == &s_camera_mode_frame_target) {
+                if (*out_view != 0 && ((CamViewObj *)*out_view)->type == VIEW_TYPE_PARALLEL_TRACKING)
+                    *out_mode = &s_camera_mode_parallel_tracking;
             }
         } else if (viewId != VIEW_ID_NONE) {
-            int type = ((CamViewObj *)*outView)->type;
+            int type = ((CamViewObj *)*out_view)->type;
             if (type == VIEW_TYPE_FIXED) {
-                *outMode = &sCameraModeFixed;
-                if (((CamViewObj *)*outView)->p1 == 2) {
-                    if (mAreaMode != *outMode)
-                        mFlags |= CAM_FLAG_SNAP_POS;
+                *out_mode = &s_camera_mode_fixed;
+                if (((CamViewObj *)*out_view)->p1 == 2) {
+                    if (m_area_mode != *out_mode)
+                        m_flags |= CAM_FLAG_SNAP_POS;
                 }
-                groundY = floorY;
+                ground_y = floorY;
             } else if (type == VIEW_TYPE_PARALLEL_TRACKING) {
-                *outMode = &sCameraModeParallelTracking;
-            } else if ((mMode->flags & CAMMODE_FLAG_KEEP_CHOSEN) == 0) {
+                *out_mode = &s_camera_mode_parallel_tracking;
+            } else if ((m_mode->flags & CAMMODE_FLAG_KEEP_CHOSEN) == 0) {
                 if (type == VIEW_TYPE_RADIAL) {
-                    if (*outMode == &sCameraModeFrameTarget && gCurrentSublevel == SUBLEVEL_EX_MARIO) {
-                        mLookTargetPos = mTargetPos;
+                    if (*out_mode == &s_camera_mode_frame_target && g_current_sublevel == SUBLEVEL_EX_MARIO) {
+                        m_look_target_pos = m_target_pos;
                     }
-                    *outMode = &sCameraModeRadial;
+                    *out_mode = &s_camera_mode_radial;
                 } else if (type == VIEW_TYPE_RADIAL_FAR) {
-                    *outMode = &sCameraModeRadialFar;
+                    *out_mode = &s_camera_mode_radial_far;
                 } else if (type == VIEW_TYPE_SPIRAL_STAIRS) {
-                    *outMode = &sCameraModeSpiralStairs;
+                    *out_mode = &s_camera_mode_spiral_stairs;
                 }
             }
-            mFlags &= ~CAM_FLAG_HOLD_MODE;
+            m_flags &= ~CAM_FLAG_HOLD_MODE;
         }
-        if (*outMode != &sCameraModeClimbLow)
-            mAreaMode = (CamMode *)*outMode;
-        if (*outMode != &sCameraMode8Directions) {
-            if (*outView != 0 && ((CamViewObj *)*outView)->type != VIEW_TYPE_8_DIRECTIONS)
-                mViewObj = *outView;
+        if (*out_mode != &s_camera_mode_climb_low)
+            m_area_mode = (CamMode *)*out_mode;
+        if (*out_mode != &s_camera_mode8_directions) {
+            if (*out_view != 0 && ((CamViewObj *)*out_view)->type != VIEW_TYPE_8_DIRECTIONS)
+                m_view_obj = *out_view;
         }
     }
 
-    return groundY;
+    return ground_y;
 }
 
-int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, void **outMode,
-                                     int *outFramed) {
-    CamViewObj *view = (CamViewObj *)viewArg;
-    CamMode *mode = mMode;
-    Vector3 toFocus;
+int dCamera_c::choose_mode_for_area_type(int area_type, void *view_arg, Vector3 *pos, void **out_mode,
+                                     int *out_framed) {
+    CamViewObj *view = (CamViewObj *)view_arg;
+    CamMode *mode = m_mode;
+    Vector3 to_focus;
     Vector3 focus;
-    int modeFlags = mode->flags;
+    int mode_flags = mode->flags;
     int locked;
 
-    if ((modeFlags & CAMMODE_FLAG_NO_FRAMING) || (locked = mFlags & CAM_FLAG_HOLD_MODE) != 0)
+    if ((mode_flags & CAMMODE_FLAG_NO_FRAMING) || (locked = m_flags & CAM_FLAG_HOLD_MODE) != 0)
         return 0;
 
-    if (areaType == CAM_AREA_FRAME && (mFramedActor != 0 || (view != 0 && view->type == VIEW_TYPE_FRAME_POINT))) {
-        *outFramed = 1;
-        if (mFramedActor != 0) {
-            mLookTargetPos = mFramedActor->mPos;
+    if (area_type == CAM_AREA_FRAME && (m_framed_actor != 0 || (view != 0 && view->type == VIEW_TYPE_FRAME_POINT))) {
+        *out_framed = 1;
+        if (m_framed_actor != 0) {
+            m_look_target_pos = m_framed_actor->m_pos;
         } else {
-            SetVec(mLookTargetPos, view->x << 12, view->y << 12, view->z << 12);
+            set_vec(m_look_target_pos, view->x << 12, view->y << 12, view->z << 12);
         }
-        Vec3_Sub(&toFocus, &mLookTargetPos, pos);
-        mFocusDist = VEC_Mag(&toFocus) >> 1;
-        signed char level = gCurrentSublevel;
-        int inLevel2d = level == SUBLEVEL_EX_MARIO;
-        if (inLevel2d) {
-            if (mFocusDist < FX32_CONST(256))
-                mFocusDist = FX32_CONST(256);
-            else if (mFocusDist > FX32_CONST(384))
-                mFocusDist = FX32_CONST(384);
-        } else if (mFocusDist < FX32_CONST(384)) {
-            mFocusDist = FX32_CONST(384);
+        vec3_sub(&to_focus, &m_look_target_pos, pos);
+        m_focus_dist = VEC_Mag(&to_focus) >> 1;
+        signed char level = g_current_sublevel;
+        int in_level2_d = level == SUBLEVEL_EX_MARIO;
+        if (in_level2_d) {
+            if (m_focus_dist < FX32_CONST(256))
+                m_focus_dist = FX32_CONST(256);
+            else if (m_focus_dist > FX32_CONST(384))
+                m_focus_dist = FX32_CONST(384);
+        } else if (m_focus_dist < FX32_CONST(384)) {
+            m_focus_dist = FX32_CONST(384);
         }
-        if (mFlags & CAM_FLAG_ZOOMED_OUT) {
-            mFocusDist = FX_MUL(mFocusDist, CAM_FAR_SCALE);
+        if (m_flags & CAM_FLAG_ZOOMED_OUT) {
+            m_focus_dist = FX_MUL(m_focus_dist, CAM_FAR_SCALE);
         }
-        if (level == SUBLEVEL_EX_LUIGI && mFocusDist > FX32_CONST(192)) {
-            Vec3_MulScalarInPlace(&toFocus, FX_Div(FX32_CONST(192), mFocusDist << 1));
-            Vec3_Add(&focus, pos, &toFocus);
-            mLookTargetPos = focus;
-            mFocusDist = FX32_CONST(192);
+        if (level == SUBLEVEL_EX_LUIGI && m_focus_dist > FX32_CONST(192)) {
+            vec3_mul_scalar_in_place(&to_focus, FX_Div(FX32_CONST(192), m_focus_dist << 1));
+            vec3_add(&focus, pos, &to_focus);
+            m_look_target_pos = focus;
+            m_focus_dist = FX32_CONST(192);
         } else {
-            VEC_Add(&mLookTargetPos, pos, &mLookTargetPos);
-            Vec3_AsrInPlace(&mLookTargetPos, 1);
+            VEC_Add(&m_look_target_pos, pos, &m_look_target_pos);
+            vec3_asr_in_place(&m_look_target_pos, 1);
         }
-        *outMode = &sCameraModeFrameTarget;
-        return inLevel2d;
+        *out_mode = &s_camera_mode_frame_target;
+        return in_level2_d;
     }
 
-    if (modeFlags & CAMMODE_FLAG_KEEP_CHOSEN)
-        return mode != &sCameraModeFloat;
-    if (mode == &sCameraModeDefault) {
+    if (mode_flags & CAMMODE_FLAG_KEEP_CHOSEN)
+        return mode != &s_camera_mode_float;
+    if (mode == &s_camera_mode_default) {
         if (locked)
-            *outMode = &sCameraModeHold;
-        else if (areaType == CAM_AREA_DEFAULT)
-            *outMode = &sCameraModeDefault;
-        else if (areaType == 6)
-            *outMode = &sCameraModeForArea6;
-        else if (areaType == 0xa)
-            *outMode = &sCameraModeForAreaA;
-        else if (areaType == 0xb)
-            *outMode = &sCameraModeForAreaB;
-        else if (areaType == CAM_AREA_8_DIRECTIONS)
-            *outMode = &sCameraMode8Directions;
-        else if (areaType == 2)
-            *outMode = &sCameraModeForArea2;
+            *out_mode = &s_camera_mode_hold;
+        else if (area_type == CAM_AREA_DEFAULT)
+            *out_mode = &s_camera_mode_default;
+        else if (area_type == 6)
+            *out_mode = &s_camera_mode_for_area6;
+        else if (area_type == 0xa)
+            *out_mode = &s_camera_mode_for_area_a;
+        else if (area_type == 0xb)
+            *out_mode = &s_camera_mode_for_area_b;
+        else if (area_type == CAM_AREA_8_DIRECTIONS)
+            *out_mode = &s_camera_mode8_directions;
+        else if (area_type == 2)
+            *out_mode = &s_camera_mode_for_area2;
     }
     return 1;
 }
 
-int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int speed) {
+int dCamera_c::update_follow_look_at(Vector3 *target, int base_y, char *mode_arg, int speed) {
     Vector3 goal;
     Vector3 to;
     Vector3 from;
     Vector3 above;
     Vector3 delta;
     Vector3 offset;
-    int groundY;
+    int ground_y;
     int height;
-    int horzDist;
-    CamMode *mode = (CamMode *)modeArg;
+    int horz_dist;
+    CamMode *mode = (CamMode *)mode_arg;
 
-    offset.z = ScaleDistByFov(mode->lookAtDist);
-    sLookAtOffset.z = offset.z;
-    offset.x = sLookAtOffset.x;
-    offset.y = sLookAtOffset.y;
-    Vec3_RotateYAndTranslate(&goal, target, mTargetPlayer->mAngle.y, &offset);
+    offset.z = scale_dist_by_fov(mode->look_at_dist);
+    s_look_at_offset.z = offset.z;
+    offset.x = s_look_at_offset.x;
+    offset.y = s_look_at_offset.y;
+    vec3_rotate_y_and_translate(&goal, target, m_target_player->m_angle.y, &offset);
     dBgCh_Lin line;
-    SetVec(to, goal.x, goal.y + FX32_CONST(50), goal.z);
-    SetVec(from, target->x, target->y + FX32_CONST(50), target->z);
-    PrepareBgCh(line);
-    line.SetObjAndLine(from, to, 0);
-    if (line.DetectClsn() != 0) {
-        Vector3 hit = line.GetClsnPos();
+    set_vec(to, goal.x, goal.y + FX32_CONST(50), goal.z);
+    set_vec(from, target->x, target->y + FX32_CONST(50), target->z);
+    prepare_bg_ch(line);
+    line.set_obj_and_line(from, to, 0);
+    if (line.detect_clsn() != 0) {
+        Vector3 hit = line.get_clsn_pos();
         goal = hit;
     }
-    SetVec(above, goal.x, goal.y + CAM_PROBE_RISE, goal.z);
-    PrepareBgCh(line);
-    line.SetObjAndLine(goal, above, 0);
-    if (line.DetectClsn() != 0) {
-        Vector3 hit = line.GetClsnPos();
+    set_vec(above, goal.x, goal.y + CAM_PROBE_RISE, goal.z);
+    prepare_bg_ch(line);
+    line.set_obj_and_line(goal, above, 0);
+    if (line.detect_clsn() != 0) {
+        Vector3 hit = line.get_clsn_pos();
         above = hit;
     }
     dBgCh_Gnd ground;
-    PrepareBgCh(ground);
-    ground.SetObjAndPos(above, 0);
-    groundY = goal.y;
-    if (ground.DetectClsn() != 0) {
+    prepare_bg_ch(ground);
+    ground.set_obj_and_pos(above, 0);
+    ground_y = goal.y;
+    if (ground.detect_clsn() != 0) {
         int rise;
-        groundY = ground.clsnY;
-        rise = groundY - goal.y;
+        ground_y = ground.clsn_y;
+        rise = ground_y - goal.y;
         if (rise > 0) {
             if (rise > FX32_CONST(48))
                 rise = FX32_CONST(48);
@@ -1325,187 +1325,187 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
         }
     }
     VEC_Subtract(&goal, target, &goal);
-    height = mode->lookAtHeight;
-    if (mFlags & CAM_FLAG_SLOPE_HIGH) {
+    height = mode->look_at_height;
+    if (m_flags & CAM_FLAG_SLOPE_HIGH) {
         height = FX_MUL(height, FX32_CONST(3));
     }
-    goal.y += ScaleHeightByFov(height);
-    horzDist = Vec3_HorzLen(&goal);
+    goal.y += scale_height_by_fov(height);
+    horz_dist = vec3_horz_len(&goal);
     Vector3 focus;
-    Vec3_MulScalar(&focus, &mLookTargetPos, mFocusBlend);
+    vec3_mul_scalar(&focus, &m_look_target_pos, m_focus_blend);
     VEC_Add(&goal, &focus, &goal);
-    if (mFlags & CAM_FLAG_SNAP_POS) {
-        mLookAtOffset = goal;
+    if (m_flags & CAM_FLAG_SNAP_POS) {
+        m_look_at_offset = goal;
     } else {
-        int shrink = Vec3_HorzLen(&mLookAtOffset) - horzDist;
+        int shrink = vec3_horz_len(&m_look_at_offset) - horz_dist;
         if (mode->flags & CAMMODE_FLAG_FIXED_RATE) {
             speed = FX32_CONST(16);
         } else if (shrink > 0) {
             speed += FX_MUL(shrink, FX32_CONST(0.25));
         }
-        Vec3_Sub(&delta, &goal, &mLookAtOffset);
-        horzDist = Vec3_HorzLen(&delta);
+        vec3_sub(&delta, &goal, &m_look_at_offset);
+        horz_dist = vec3_horz_len(&delta);
         {
-            int left = horzDist;
+            int left = horz_dist;
             int frac;
-            if (horzDist != 0) {
-                ApproachAsymptoticMinStep(&left, 0, 0x100, FX_MUL(speed, FX32_CONST(0.375)), FX32_CONST(1));
-                frac = FX_Div(left, horzDist);
-                mLookAtOffset.x = goal.x - FX_MUL(delta.x, frac);
-                mLookAtOffset.z = goal.z - FX_MUL(delta.z, frac);
+            if (horz_dist != 0) {
+                approach_asymptotic_min_step(&left, 0, 0x100, FX_MUL(speed, FX32_CONST(0.375)), FX32_CONST(1));
+                frac = FX_Div(left, horz_dist);
+                m_look_at_offset.x = goal.x - FX_MUL(delta.x, frac);
+                m_look_at_offset.z = goal.z - FX_MUL(delta.z, frac);
             }
         }
-        mLookAtOffset.y = goal.y - FX_MUL(goal.y - mLookAtOffset.y, FX32_CONST(0.96875));
-        if (mFlags & CAM_FLAG_KEEP_AREA) {
-            return groundY;
+        m_look_at_offset.y = goal.y - FX_MUL(goal.y - m_look_at_offset.y, FX32_CONST(0.96875));
+        if (m_flags & CAM_FLAG_KEEP_AREA) {
+            return ground_y;
         }
     }
-    lookAt.x = target->x + mLookAtOffset.x;
-    lookAt.z = target->z + mLookAtOffset.z;
+    lookAt.x = target->x + m_look_at_offset.x;
+    lookAt.z = target->z + m_look_at_offset.z;
     {
-        int goalY = target->y + mLookAtOffset.y;
-        int climb = goalY - lookAt.y;
-        if (climb < (int)ScaleHeightByFov(mode->followRise)) {
-            ApproachLinear(lookAt.y, goalY, FX32_CONST(100));
+        int goal_y = target->y + m_look_at_offset.y;
+        int climb = goal_y - lookAt.y;
+        if (climb < (int)scale_height_by_fov(mode->follow_rise)) {
+            approach_linear(lookAt.y, goal_y, FX32_CONST(100));
         } else {
-            int drop = baseY - target->y;
+            int drop = base_y - target->y;
             if (drop >= 0) {
                 drop = 0;
             } else {
-                int lim = ScaleHeightByFov(-FX32_CONST(240.625));
+                int lim = scale_height_by_fov(-FX32_CONST(240.625));
                 if (drop < lim)
                     drop = lim;
             }
             if (drop + climb > 0) {
-                lookAt.y = goalY - (climb - FX_MUL(drop + climb, FX32_CONST(0.375)));
+                lookAt.y = goal_y - (climb - FX_MUL(drop + climb, FX32_CONST(0.375)));
             }
         }
     }
-    return groundY;
+    return ground_y;
 }
 
-dActor_c *KuppaScript::FindScriptPlayer(u32 character);
-dActor_c *KuppaScript::FindDemoActor(u32 param1);
+dActor_c *KuppaScript::find_script_player(u32 character);
+dActor_c *KuppaScript::find_demo_actor(u32 param1);
 
-extern "C" s32 ApproachAngle(s16 *cur, s32 target, s32 div, s32 band, s32 step);
+extern "C" s32 approach_angle(s16 *cur, s32 target, s32 div, s32 band, s32 step);
 extern "C" {
-extern unsigned short DecIfAbove0_Short(unsigned short *p);
-extern void Matrix4x3_FromTranslation(Matrix4x3 *m, int x, int y, int z);
-extern void Matrix4x3_ApplyInPlaceToRotationX(Matrix4x3 *m, short angle);
-extern void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *m, short angle);
+extern unsigned short dec_if_above0_short(unsigned short *p);
+extern void matrix4_x3_from_translation(Matrix4x3 *m, int x, int y, int z);
+extern void matrix4_x3_apply_in_place_to_rotation_x(Matrix4x3 *m, short angle);
+extern void matrix4_x3_apply_in_place_to_rotation_y(Matrix4x3 *m, short angle);
 
-extern int NormalizeVec3IfNonZero(Vector3 *v);
-extern long long Vec3_DistanceSquared(int *a, int *b);
+extern int normalize_vec3_if_non_zero(Vector3 *v);
+extern long long vec3_distance_squared(int *a, int *b);
 }
 
-extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2,
+extern void evaluate_cubic_spline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2,
                                 Vector3 *p3);
 
-extern void StartCannonViewWipe(void);
-extern int Sound_PlayIfNotActive(int handle, int bank, int id, short arg);
-extern void Camera_ApproachOrbitAroundTarget(dCamera_c *cam, int distTarget, int distStep, short vertTarget,
-                          short vertDiv, short horzTarget, short horzDiv);
-extern void StarDanceBoundYaw(dCamera_c *cam, short ang, int threshold);
+extern void start_cannon_view_wipe(void);
+extern int sound_play_if_not_active(int handle, int bank, int id, short arg);
+extern void camera_approach_orbit_around_target(dCamera_c *cam, int dist_target, int dist_step, short vert_target,
+                          short vert_div, short horz_target, short horz_div);
+extern void star_dance_bound_yaw(dCamera_c *cam, short ang, int threshold);
 
 extern dActor_c *STAR_MARKERS[12];
-extern Matrix4x3 gScratchMtx;
-extern u8 gLastCollectedStarId;
+extern Matrix4x3 g_scratch_mtx;
+extern u8 g_last_collected_star_id;
 
-extern ControllerInput gControllerInputs[];
-extern u8 gGameMode;
-extern int sCamRiseHeightAndSlope[2];
-extern int sCamZoomedOutRiseHeightAndSlope[2];
-extern Vector3 sSpiralStairsOffset;
-extern Vector3 sZoomTurnOffset;
-extern Vector3 sTalkTurnOffset;
-extern Vector3 sLookAtExitOffset;
-extern Vector3 sFocusPlayerPosOffset;
-extern Vector3 sGrandStarStartLookAtOffset;
-extern Vector3 sGrandStarFlyLookAtGoal;
-extern int sPauseViewBoundsBombHei[4];
-extern int sPauseViewBoundsWaterCity[4];
-extern struct CamMode sCameraModeClimb;
-extern struct CamMode sCameraModeHeadstand;
-extern struct CamMode sCameraModeSlide;
-extern struct CamMode sCameraModeZoom;
-extern struct CamMode sCameraModeGrabBowserTailTurn;
-extern "C" void Vec3fSetDistAndAngle(Vector3 *res, const Vector3 *trans, int mag, short ang,
-                                     short angY);
-extern "C" void Vec3fGetDistAndAngle(const Vector3 *v0, const Vector3 *v1, int *outDist,
-                                     short *outVertAng, short *outHorzAng);
-void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int stepX, int stepY, int stepZ);
+extern ControllerInput g_controller_inputs[];
+extern u8 g_game_mode;
+extern int s_cam_rise_height_and_slope[2];
+extern int s_cam_zoomed_out_rise_height_and_slope[2];
+extern Vector3 s_spiral_stairs_offset;
+extern Vector3 s_zoom_turn_offset;
+extern Vector3 s_talk_turn_offset;
+extern Vector3 s_look_at_exit_offset;
+extern Vector3 s_focus_player_pos_offset;
+extern Vector3 s_grand_star_start_look_at_offset;
+extern Vector3 s_grand_star_fly_look_at_goal;
+extern int s_pause_view_bounds_bomb_hei[4];
+extern int s_pause_view_bounds_water_city[4];
+extern struct CamMode s_camera_mode_climb;
+extern struct CamMode s_camera_mode_headstand;
+extern struct CamMode s_camera_mode_slide;
+extern struct CamMode s_camera_mode_zoom;
+extern struct CamMode s_camera_mode_grab_bowser_tail_turn;
+extern "C" void vec3_f_set_dist_and_angle(Vector3 *res, const Vector3 *trans, int mag, short ang,
+                                     short ang_y);
+extern "C" void vec3_f_get_dist_and_angle(const Vector3 *v0, const Vector3 *v1, int *out_dist,
+                                     short *out_vert_ang, short *out_horz_ang);
+void approach_vec3_f_asymptotic(Vector3 *self, const Vector3 *src, int step_x, int step_y, int step_z);
 
-void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
-    s32 behindHeld;
-    s32 riseSlope;
+void dCamera_c::mode8_directions_camera(CamViewObj *view) {
+    s32 behind_held;
+    s32 rise_slope;
     struct Vector3 vsrc;
     struct Vector3 vin;
     struct Vector3 vout;
     s32 *tbl;
     s32 height;
 
-    mFlags |= CAM_FLAG_USER_TURN;
+    m_flags |= CAM_FLAG_USER_TURN;
 
-    behindHeld = gControllerInputs[gActivePlayerSlot].held & CAM_BUTTON_BEHIND;
+    behind_held = g_controller_inputs[g_active_player_slot].held & CAM_BUTTON_BEHIND;
 
-    if (behindHeld != 0 || mRecentering != 0) {
-        if (gControllerInputs[gActivePlayerSlot].pressed & CAM_BUTTON_BEHIND) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_CAMERA_CHANGE);
+    if (behind_held != 0 || m_recentering != 0) {
+        if (g_controller_inputs[g_active_player_slot].pressed & CAM_BUTTON_BEHIND) {
+            sound_play_bank2_2_d(NCS_SE_SYS_CAMERA_CHANGE);
         }
-        if (behindHeld != 0) {
-            mBehindAngleY = (mTargetPlayer->mAngle.y + DEG(180));
+        if (behind_held != 0) {
+            m_behind_angle_y = (m_target_player->m_angle.y + DEG(180));
         }
-        mRecentering = (ApproachAngle(&mEasedAngleY, mBehindAngleY, 4, DEG(5.625), DEG(1.40625)) != 0);
-        mBaseAngleOffset = (mEasedAngleY - mBaseAngleY);
-        mBaseAngleOffset = ((mBaseAngleOffset + DEG(22.5)) & -DEG(45));
-        mFlags |= CAM_FLAG_TURNING;
+        m_recentering = (approach_angle(&m_eased_angle_y, m_behind_angle_y, 4, DEG(5.625), DEG(1.40625)) != 0);
+        m_base_angle_offset = (m_eased_angle_y - m_base_angle_y);
+        m_base_angle_offset = ((m_base_angle_offset + DEG(22.5)) & -DEG(45));
+        m_flags |= CAM_FLAG_TURNING;
     } else {
         if (view != 0) {
-            if (view->type == VIEW_TYPE_8_DIRECTIONS && view != mViewObj) {
-                mBaseAngleY = (view->angleY + DEG(180));
+            if (view->type == VIEW_TYPE_8_DIRECTIONS && view != m_view_obj) {
+                m_base_angle_y = (view->angle_y + DEG(180));
                 if (view->p1 == 0) {
-                    mEasedAngleY = mBaseAngleY;
-                    mFlags |= CAM_FLAG_SNAP_POS;
+                    m_eased_angle_y = m_base_angle_y;
+                    m_flags |= CAM_FLAG_SNAP_POS;
                 }
-                mBaseAngleOffset = 0;
-                mViewObj = view;
+                m_base_angle_offset = 0;
+                m_view_obj = view;
             }
         } else {
-            mViewObj = 0;
+            m_view_obj = 0;
         }
-        if (!(mFlags & CAM_FLAG_TURNING)) {
+        if (!(m_flags & CAM_FLAG_TURNING)) {
             s32 held;
 
-            DecIfAbove0_Short(&mStateTimer);
-            held = gControllerInputs[gActivePlayerSlot].held & CAM_BUTTON_TURN;
+            dec_if_above0_short(&m_state_timer);
+            held = g_controller_inputs[g_active_player_slot].held & CAM_BUTTON_TURN;
             if (held != 0) {
-                s32 pressed = gControllerInputs[gActivePlayerSlot].pressed & CAM_BUTTON_TURN;
+                s32 pressed = g_controller_inputs[g_active_player_slot].pressed & CAM_BUTTON_TURN;
                 if (pressed != 0) {
-                    mTurnButtons = pressed;
-                } else if (!(mTurnButtons & held)) {
+                    m_turn_buttons = pressed;
+                } else if (!(m_turn_buttons & held)) {
                     pressed = held;
-                    mTurnButtons = held;
+                    m_turn_buttons = held;
                 }
-                if (pressed != 0 || mStateTimer == 0) {
-                    u32 dir = mTurnButtons;
+                if (pressed != 0 || m_state_timer == 0) {
+                    u32 dir = m_turn_buttons;
                     if (dir & CAM_BUTTON_TURN_LEFT) {
-                        mBaseAngleOffset -= DEG(45);
-                        mFlags |= CAM_FLAG_TURN_LEFT;
+                        m_base_angle_offset -= DEG(45);
+                        m_flags |= CAM_FLAG_TURN_LEFT;
                     } else if (dir & CAM_BUTTON_TURN_RIGHT) {
-                        mBaseAngleOffset += DEG(45);
-                        mFlags |= CAM_FLAG_TURN_RIGHT;
+                        m_base_angle_offset += DEG(45);
+                        m_flags |= CAM_FLAG_TURN_RIGHT;
                     }
-                    mStateTimer = 20;
+                    m_state_timer = 20;
                 }
             }
         }
-        ApproachLinear(mEasedAngleY, (mBaseAngleY + mBaseAngleOffset), DEG(11.25));
+        approach_linear(m_eased_angle_y, (m_base_angle_y + m_base_angle_offset), DEG(11.25));
     }
 
-    tbl = (mFlags & CAM_FLAG_ZOOMED_OUT) ? sCamZoomedOutRiseHeightAndSlope : sCamRiseHeightAndSlope;
-    riseSlope = tbl[1];
-    ApplyRiseSlopeFlags(&riseSlope, &riseSlope);
-    height = FX_MUL(tbl[0], riseSlope);
+    tbl = (m_flags & CAM_FLAG_ZOOMED_OUT) ? s_cam_zoomed_out_rise_height_and_slope : s_cam_rise_height_and_slope;
+    rise_slope = tbl[1];
+    apply_rise_slope_flags(&rise_slope, &rise_slope);
+    height = FX_MUL(tbl[0], rise_slope);
     vsrc.x = 0;
     vsrc.z = 0;
     vsrc.y = height;
@@ -1513,47 +1513,47 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
         s32 radius = tbl[0];
         vsrc.z = cstd::sqrt((s64)radius * radius - (s64)height * height);
     }
-    SetVec(vin, mTargetPos.x, lookAt.y, mTargetPos.z);
-    Vec3_RotateYAndTranslate(&vout, &vin, mEasedAngleY, &vsrc);
-    if (mFlags & CAM_FLAG_SNAP_POS) {
+    set_vec(vin, m_target_pos.x, lookAt.y, m_target_pos.z);
+    vec3_rotate_y_and_translate(&vout, &vin, m_eased_angle_y, &vsrc);
+    if (m_flags & CAM_FLAG_SNAP_POS) {
         pos = vout;
     }
-    ApproachAsymptoticMinStep(&pos.y, vout.y, 0x300, FX32_CONST(24), 0x100);
+    approach_asymptotic_min_step(&pos.y, vout.y, 0x300, FX32_CONST(24), 0x100);
     vout.y = pos.y;
-    if (ApproachLinear(pos, vout, behindHeld != 0 ? FX32_CONST(192) : FX32_CONST(64)) != 0 && behindHeld == 0) {
-        mFlags &= ~CAM_FLAG_TURNING;
+    if (approach_linear(pos, vout, behind_held != 0 ? FX32_CONST(192) : FX32_CONST(64)) != 0 && behind_held == 0) {
+        m_flags &= ~CAM_FLAG_TURNING;
     }
-    mAngleY = mEasedAngleY;
+    m_angle_y = m_eased_angle_y;
 }
 
-void dCamera_c::UpdateRadialCamera(CamViewObj *obj, int speed) {
+void dCamera_c::update_radial_camera(CamViewObj *obj, int speed) {
     Vector3 v;
     s16 angle;
     u8 b0, b1;
     int step;
     int rate;
 
-    SetVec(v, obj->x << 12, obj->y << 12, obj->z << 12);
-    angle = Vec3_HorzAngle(&v, &lookAt);
+    set_vec(v, obj->x << 12, obj->y << 12, obj->z << 12);
+    angle = vec3_horz_angle(&v, &lookAt);
 
     rate = 8;
     b0 = obj->type;
     if (b0 == 0) {
         b1 = obj->p1;
         if (b1 == CAM_VIEW_PARAM_NONE) {
-            signed char zone = gCurrentSublevel;
+            signed char zone = g_current_sublevel;
             if (zone != SUBLEVEL_HIGH_MT && zone != SUBLEVEL_SNOW_MT && zone != SUBLEVEL_DESERT_LAND) {
                 dBgCh_Lin rc;
-                Vector3 lineB;
-                PrepareBgCh(rc);
-                lineB.y = lookAt.y;
-                lineB.x = v.x;
-                lineB.z = v.z;
-                rc.SetObjAndLine(lookAt, lineB, 0);
-                if (rc.DetectClsn() != 0) {
+                Vector3 line_b;
+                prepare_bg_ch(rc);
+                line_b.y = lookAt.y;
+                line_b.x = v.x;
+                line_b.z = v.z;
+                rc.set_obj_and_line(lookAt, line_b, 0);
+                if (rc.detect_clsn() != 0) {
                     Vector3 normal;
                     s16 a2;
-                    rc.surface.CopyNormalTo(normal);
+                    rc.surface.copy_normal_to(normal);
                     a2 = cstd::atan2(normal.x, normal.z);
                     if (AngleDiff(a2, angle) < DEG(33.75))
                         angle = a2;
@@ -1562,15 +1562,15 @@ void dCamera_c::UpdateRadialCamera(CamViewObj *obj, int speed) {
             step = DEG(45);
         } else {
             step = 0;
-            rate = (gCurrentSublevel == SUBLEVEL_EX_MARIO) ? 0x12 : 0xf;
+            rate = (g_current_sublevel == SUBLEVEL_EX_MARIO) ? 0x12 : 0xf;
         }
     } else {
         step = DEG(146.25);
     }
 
     {
-        dActor_c *ptr = mTargetPlayer;
-        s16 target = ptr->mAngle.y;
+        dActor_c *ptr = m_target_player;
+        s16 target = ptr->m_angle.y;
         s16 diff = (angle - target);
         if (diff < 0) {
             angle -= step;
@@ -1581,12 +1581,12 @@ void dCamera_c::UpdateRadialCamera(CamViewObj *obj, int speed) {
 
     {
         int fixmul = FX_MUL(speed, rate);
-        ApproachLinear(mAngleY, angle, fixmul);
+        approach_linear(m_angle_y, angle, fixmul);
     }
 }
 
-void dCamera_c::UpdateFixedCamera(CamViewObj *obj, int floorY) {
-    Vector3 viewPos;
+void dCamera_c::update_fixed_camera(CamViewObj *obj, int floorY) {
+    Vector3 view_pos;
     Vector3 v1;
     Vector3 v2;
     Vector3 v3;
@@ -1603,278 +1603,278 @@ void dCamera_c::UpdateFixedCamera(CamViewObj *obj, int floorY) {
     if (idx == CAM_VIEW_PARAM_NONE)
         idx = 0;
 
-    e = &sFixedCameraLimits[idx];
-    SetVec(viewPos, obj->x << 12, obj->y << 12, obj->z << 12);
+    e = &s_fixed_camera_limits[idx];
+    set_vec(view_pos, obj->x << 12, obj->y << 12, obj->z << 12);
 
     dBgCh_Gnd ray;
-    ray.SetObjAndPos(viewPos, 0);
-    if (ray.DetectClsn() != 0) {
-        viewPos.y -= ray.clsnY;
+    ray.set_obj_and_pos(view_pos, 0);
+    if (ray.detect_clsn() != 0) {
+        view_pos.y -= ray.clsn_y;
     }
 
-    sum = floorY + viewPos.y;
+    sum = floorY + view_pos.y;
     {
-        int sz = mTargetPos.z;
-        int sx = mTargetPos.x;
-        int dz = sz - viewPos.z;
-        int dx = sx - viewPos.x;
-        int dy = sum - viewPos.y;
+        int sz = m_target_pos.z;
+        int sx = m_target_pos.x;
+        int dz = sz - view_pos.z;
+        int dx = sx - view_pos.x;
+        int dy = sum - view_pos.y;
         v1.x = dx;
         v1.y = dy;
         v1.z = dz;
     }
     c = e->c;
     v2.y = sum;
-    v2.x = viewPos.x + FX_MUL(v1.x, c);
-    v2.z = viewPos.z + FX_MUL(v1.z, c);
+    v2.x = view_pos.x + FX_MUL(v1.x, c);
+    v2.z = view_pos.z + FX_MUL(v1.z, c);
 
     len = VEC_Mag(&v1);
     if (len < FX32_CONST(544)) {
         v2.y += FX32_CONST(544) - len;
     }
 
-    Vec3_Sub(&v3, &v2, &lookAt);
+    vec3_sub(&v3, &v2, &lookAt);
     v1 = v3;
     len = VEC_Mag(&v1);
 
     limit = e->a;
-    if (mFlags & CAM_FLAG_FIXED_LIMIT_BITS)
+    if (m_flags & CAM_FLAG_FIXED_LIMIT_BITS)
         limit = e->b;
 
     if (len > limit) {
         scale = FX_Div(limit, len);
-        Vec3_MulScalarInPlace(&v1, scale);
-        Vec3_Add(&v4, &lookAt, &v1);
+        vec3_mul_scalar_in_place(&v1, scale);
+        vec3_add(&v4, &lookAt, &v1);
         v2 = v4;
     }
 
-    if (mFlags & CAM_FLAG_SNAP_POS) {
+    if (m_flags & CAM_FLAG_SNAP_POS) {
         pos = v2;
     } else {
-        Camera_EaseOutToward(this, &pos, &v2);
+        camera_ease_out_toward(this, &pos, &v2);
     }
 
-    mAngleY = Vec3_HorzAngle(&lookAt, &pos);
+    m_angle_y = vec3_horz_angle(&lookAt, &pos);
 }
 
-void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
+void dCamera_c::update_spiral_stairs_camera(CamViewObj *obj, int floorY) {
     Vector3 v0;
     Vector3 rotated;
     short angle1;
     short angle2;
     int diff;
-    short newAngle;
+    short new_angle;
     Vector3 pos;
     Vector3 base;
     int dx, dz;
-    int hitY;
+    int hit_y;
     int dist;
     int rem;
-    int selfZ;
-    int selfX;
+    int self_z;
+    int self_x;
 
-    SetVec(v0, obj->x << 12, obj->y << 12, obj->z << 12);
+    set_vec(v0, obj->x << 12, obj->y << 12, obj->z << 12);
 
-    angle1 = Vec3_HorzAngle(&mTargetPos, &v0);
-    angle2 = Vec3_HorzAngle(&this->pos, &v0);
+    angle1 = vec3_horz_angle(&m_target_pos, &v0);
+    angle2 = vec3_horz_angle(&this->pos, &v0);
     diff = (short)(angle2 - angle1);
     if (diff < -DEG(90))
         diff = -DEG(90);
     else if (diff > DEG(90))
         diff = DEG(90);
-    newAngle = (angle1 + diff);
+    new_angle = (angle1 + diff);
 
-    base = sSpiralStairsOffset;
-    Vec3_RotateYAndTranslate(&rotated, &v0, newAngle, &base);
+    base = s_spiral_stairs_offset;
+    vec3_rotate_y_and_translate(&rotated, &v0, new_angle, &base);
     rotated.y = floorY;
 
-    selfZ = lookAt.z;
-    dz = rotated.z - selfZ;
-    selfX = lookAt.x;
-    dx = rotated.x - selfX;
+    self_z = lookAt.z;
+    dz = rotated.z - self_z;
+    self_x = lookAt.x;
+    dx = rotated.x - self_x;
     pos.y = floorY + FX32_CONST(256);
 
-    pos.x = selfX + FX_MUL(dx, FX32_CONST(0.7));
-    pos.z = selfZ + FX_MUL(dz, FX32_CONST(0.7));
+    pos.x = self_x + FX_MUL(dx, FX32_CONST(0.7));
+    pos.z = self_z + FX_MUL(dz, FX32_CONST(0.7));
 
     dBgCh_Gnd rg;
-    PrepareBgCh(rg);
-    rg.SetObjAndPos(pos, 0);
-    if (rg.DetectClsn()) {
-        hitY = rg.clsnY;
-        rotated.y = hitY;
-        if (hitY < floorY)
+    prepare_bg_ch(rg);
+    rg.set_obj_and_pos(pos, 0);
+    if (rg.detect_clsn()) {
+        hit_y = rg.clsn_y;
+        rotated.y = hit_y;
+        if (hit_y < floorY)
             rotated.y = floorY;
     }
     rotated.y = rotated.y + FX32_CONST(125);
-    dist = Vec3_HorzDist(&this->pos, &mTargetPos);
+    dist = vec3_horz_dist(&this->pos, &m_target_pos);
     rem = FX32_CONST(256) - dist;
     if (rem > 0)
         rotated.y += rem;
-    if (mFlags & CAM_FLAG_SNAP_POS) {
+    if (m_flags & CAM_FLAG_SNAP_POS) {
         this->pos = rotated;
     } else {
-        Camera_EaseOutToward(this, &this->pos, &rotated);
+        camera_ease_out_toward(this, &this->pos, &rotated);
     }
 
-    mAngleY = Vec3_HorzAngle(&lookAt, &this->pos);
+    m_angle_y = vec3_horz_angle(&lookAt, &this->pos);
 }
 
-void dCamera_c::UpdateParallelTrackingCamera(CamViewObj *obj, int floorY) {
+void dCamera_c::update_parallel_tracking_camera(CamViewObj *obj, int floorY) {
     PathPtr path;
     struct Vector3 node0;
     struct Vector3 node1;
     struct Vector3 dir;
-    struct Vector3 toPos;
-    struct Vector3 toTarget;
+    struct Vector3 to_pos;
+    struct Vector3 to_target;
     struct Vector3 cross1;
     struct Vector3 side;
     int idx;
-    int projSide;
-    int projDir;
+    int proj_side;
+    int proj_dir;
     int diff;
-    int maxDelta;
-    int negMax;
+    int max_delta;
+    int neg_max;
     int clamped;
-    int segLen;
+    int seg_len;
     struct Vector3 node2;
-    struct Vector3 nextStep;
-    struct Vector3 diffBack;
-    int lenFwd;
-    int lenBack;
-    struct Vector3 diffFwd2;
-    struct Vector3 prevNode;
-    struct Vector3 diffPrev;
-    int lenA;
-    int lenB;
-    struct Vector3 targetPos;
-    struct Vector3 farPoint;
-    struct Vector3 diffFar;
+    struct Vector3 next_step;
+    struct Vector3 diff_back;
+    int len_fwd;
+    int len_back;
+    struct Vector3 diff_fwd2;
+    struct Vector3 prev_node;
+    struct Vector3 diff_prev;
+    int len_a;
+    int len_b;
+    struct Vector3 target_pos;
+    struct Vector3 far_point;
+    struct Vector3 diff_far;
     struct Vector3 back;
-    struct Vector3 farBack;
-    struct Vector3 vecFwd2;
-    struct Vector3 farFwd2;
-    struct Vector3 farPrev;
-    struct Vector3 diffFarPrev;
+    struct Vector3 far_back;
+    struct Vector3 vec_fwd2;
+    struct Vector3 far_fwd2;
+    struct Vector3 far_prev;
+    struct Vector3 diff_far_prev;
     struct Vector3 offset;
-    int pullFactor;
-    int sideScale;
+    int pull_factor;
+    int side_scale;
 
-    path.FromID(obj->p1);
+    path.from_id(obj->p1);
 
-    if (mFlags & CAM_FLAG_SNAP_POS) {
-        mPathNode = 0;
+    if (m_flags & CAM_FLAG_SNAP_POS) {
+        m_path_node = 0;
     }
-    idx = mPathNode + 1;
+    idx = m_path_node + 1;
 
-    path.GetNode(node0, mPathNode);
-    path.GetNode(node1, idx);
-    Vec3_Sub(&dir, &node1, &node0);
-    segLen = VEC_Mag(&dir);
-    NormalizeVec3IfNonZero(&dir);
+    path.get_node(node0, m_path_node);
+    path.get_node(node1, idx);
+    vec3_sub(&dir, &node1, &node0);
+    seg_len = VEC_Mag(&dir);
+    normalize_vec3_if_non_zero(&dir);
 
-    Vec3_Sub(&toPos, &lookAt, &node0);
-    Vec3_Sub(&toTarget, &pos, &node0);
-    Vec3_Cross(&cross1, &toPos, &dir);
-    Vec3_Cross(&side, &dir, &cross1);
-    NormalizeVec3IfNonZero(&side);
+    vec3_sub(&to_pos, &lookAt, &node0);
+    vec3_sub(&to_target, &pos, &node0);
+    vec3_cross(&cross1, &to_pos, &dir);
+    vec3_cross(&side, &dir, &cross1);
+    normalize_vec3_if_non_zero(&side);
 
-    projSide = VEC_DotProduct(&toPos, &side);
-    projDir = VEC_DotProduct(&toPos, &dir);
-    diff = projDir - VEC_DotProduct(&toTarget, &dir);
+    proj_side = VEC_DotProduct(&to_pos, &side);
+    proj_dir = VEC_DotProduct(&to_pos, &dir);
+    diff = proj_dir - VEC_DotProduct(&to_target, &dir);
 
-    if (path.GetUnk004() == CAM_VIEW_PARAM_NONE) {
-        maxDelta = 0;
+    if (path.get_unk004() == CAM_VIEW_PARAM_NONE) {
+        max_delta = 0;
     } else {
-        maxDelta = path.GetUnk004() << 12;
+        max_delta = path.get_unk004() << 12;
     }
-    negMax = -maxDelta;
-    if (diff < negMax) {
-        clamped = negMax;
+    neg_max = -max_delta;
+    if (diff < neg_max) {
+        clamped = neg_max;
     } else {
-        if (diff <= maxDelta)
-            maxDelta = diff;
-        clamped = maxDelta;
+        if (diff <= max_delta)
+            max_delta = diff;
+        clamped = max_delta;
     }
-    projDir -= clamped;
+    proj_dir -= clamped;
 
     if (idx + 1 < (int)path.NumNodes()) {
-        path.GetNode(node2, idx + 1);
-        Vec3_Sub(&nextStep, &node2, &node1);
-        Vec3_MulScalarInPlace(&nextStep, FX_Div(FX32_CONST(400), VEC_Mag(&nextStep)));
-        Vec3_Add(&farPoint, &node1, &nextStep);
-        Vec3_Sub(&diffFar, &farPoint, &lookAt);
-        nextStep = diffFar;
+        path.get_node(node2, idx + 1);
+        vec3_sub(&next_step, &node2, &node1);
+        vec3_mul_scalar_in_place(&next_step, FX_Div(FX32_CONST(400), VEC_Mag(&next_step)));
+        vec3_add(&far_point, &node1, &next_step);
+        vec3_sub(&diff_far, &far_point, &lookAt);
+        next_step = diff_far;
 
-        Vec3_MulScalar(&back, &dir, -FX32_CONST(400));
-        Vec3_Add(&farBack, &node1, &back);
-        Vec3_Sub(&diffBack, &farBack, &lookAt);
+        vec3_mul_scalar(&back, &dir, -FX32_CONST(400));
+        vec3_add(&far_back, &node1, &back);
+        vec3_sub(&diff_back, &far_back, &lookAt);
 
-        lenBack = VEC_Mag(&diffBack);
-        lenFwd = VEC_Mag(&nextStep);
-        if (lenFwd < lenBack) {
-            mPathNode++;
+        len_back = VEC_Mag(&diff_back);
+        len_fwd = VEC_Mag(&next_step);
+        if (len_fwd < len_back) {
+            m_path_node++;
         }
     } else if (path.Loops() != 0) {
-        if (projDir > segLen)
-            projDir = segLen;
+        if (proj_dir > seg_len)
+            proj_dir = seg_len;
     }
 
-    if (mPathNode != 0 && mPathNode != idx) {
-        Vec3_MulScalar(&vecFwd2, &dir, FX32_CONST(700));
-        Vec3_Add(&farFwd2, &node0, &vecFwd2);
-        Vec3_Sub(&diffFwd2, &farFwd2, &lookAt);
+    if (m_path_node != 0 && m_path_node != idx) {
+        vec3_mul_scalar(&vec_fwd2, &dir, FX32_CONST(700));
+        vec3_add(&far_fwd2, &node0, &vec_fwd2);
+        vec3_sub(&diff_fwd2, &far_fwd2, &lookAt);
 
-        path.GetNode(prevNode, mPathNode - 1);
-        Vec3_Sub(&diffPrev, &prevNode, &node0);
-        Vec3_MulScalarInPlace(&diffPrev, FX_Div(FX32_CONST(400), VEC_Mag(&diffPrev)));
-        Vec3_Add(&farPrev, &node0, &diffPrev);
-        Vec3_Sub(&diffFarPrev, &farPrev, &lookAt);
-        diffPrev = diffFarPrev;
+        path.get_node(prev_node, m_path_node - 1);
+        vec3_sub(&diff_prev, &prev_node, &node0);
+        vec3_mul_scalar_in_place(&diff_prev, FX_Div(FX32_CONST(400), VEC_Mag(&diff_prev)));
+        vec3_add(&far_prev, &node0, &diff_prev);
+        vec3_sub(&diff_far_prev, &far_prev, &lookAt);
+        diff_prev = diff_far_prev;
 
-        lenA = VEC_Mag(&diffFwd2);
-        lenB = VEC_Mag(&diffPrev);
-        if (lenB < lenA) {
-            mPathNode--;
+        len_a = VEC_Mag(&diff_fwd2);
+        len_b = VEC_Mag(&diff_prev);
+        if (len_b < len_a) {
+            m_path_node--;
         }
     } else if (path.Loops() != 0) {
-        if (projDir < 0)
-            projDir = 0;
+        if (proj_dir < 0)
+            proj_dir = 0;
     }
 
-    Vec3_MulScalar(&offset, &dir, projDir);
-    Vec3_Add(&targetPos, &node0, &offset);
+    vec3_mul_scalar(&offset, &dir, proj_dir);
+    vec3_add(&target_pos, &node0, &offset);
 
-    if (path.GetPullFactor() == CAM_VIEW_PARAM_NONE) {
-        pullFactor = 0;
+    if (path.get_pull_factor() == CAM_VIEW_PARAM_NONE) {
+        pull_factor = 0;
     } else {
-        pullFactor = path.GetPullFactor() << 4;
+        pull_factor = path.get_pull_factor() << 4;
     }
 
-    if (gCurrentSublevel == SUBLEVEL_EX_LUIGI) {
-        projSide = projSide - FX_MUL(mFocusDist, FX32_CONST(5));
-        if (projSide < 0) {
-            targetPos.y -= FX_MUL(projSide, FX32_CONST(0.25));
-            projSide = 0;
+    if (g_current_sublevel == SUBLEVEL_EX_LUIGI) {
+        proj_side = proj_side - FX_MUL(m_focus_dist, FX32_CONST(5));
+        if (proj_side < 0) {
+            target_pos.y -= FX_MUL(proj_side, FX32_CONST(0.25));
+            proj_side = 0;
         }
     } else {
-        projSide = FX_MUL(projSide, pullFactor);
+        proj_side = FX_MUL(proj_side, pull_factor);
     }
 
-    Vec3_MulScalarInPlace(&side, projSide);
-    VEC_Add(&targetPos, &side, &targetPos);
+    vec3_mul_scalar_in_place(&side, proj_side);
+    VEC_Add(&target_pos, &side, &target_pos);
 
-    if (mFlags & CAM_FLAG_SNAP_POS) {
-        pos = targetPos;
+    if (m_flags & CAM_FLAG_SNAP_POS) {
+        pos = target_pos;
     } else {
-        Camera_EaseOutToward(this, &pos, &targetPos);
+        camera_ease_out_toward(this, &pos, &target_pos);
     }
 
-    mAngleY = Vec3_HorzAngle(&lookAt, &pos);
+    m_angle_y = vec3_horz_angle(&lookAt, &pos);
 }
 
-void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
-    Vector3 *f = (Vector3 *)mFixedViewPos;
+void dCamera_c::calc_pause_view(Vector3 *v1, Vector3 *v2, short *out) {
+    Vector3 *f = (Vector3 *)m_fixed_view_pos;
     int *b;
     unsigned short ang;
     int y;
@@ -1885,27 +1885,27 @@ void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
 
     b = 0;
     {
-        signed char g = gCurrentSublevel;
+        signed char g = g_current_sublevel;
         if (g == SUBLEVEL_BOMBHEI_MAP) {
-            b = sPauseViewBoundsBombHei;
+            b = s_pause_view_bounds_bomb_hei;
         } else if (g == SUBLEVEL_WATER_CITY) {
-            if (mTargetPos.y < 0)
+            if (m_target_pos.y < 0)
                 return;
-            b = sPauseViewBoundsWaterCity;
+            b = s_pause_view_bounds_water_city;
         }
     }
 
     z = f->z;
     y = f->y;
-    y = y + mTargetPos.y;
+    y = y + m_target_pos.y;
     v1->x = f->x;
     v1->y = y >> 1;
     v1->z = z;
-    ang = Vec3_HorzAngle(v1, &mTargetPos);
+    ang = vec3_horz_angle(v1, &m_target_pos);
 
-    v2->y = mTargetPos.y + 0x8f7690;
-    v2->x = mTargetPos.x + FX_MUL(FX_SinIdx(ang >> 4), 0x15a6f80);
-    v2->z = mTargetPos.z + FX_MUL(FX_CosIdx(ang >> 4), 0x15a6f80);
+    v2->y = m_target_pos.y + 0x8f7690;
+    v2->x = m_target_pos.x + FX_MUL(FX_SinIdx(ang >> 4), 0x15a6f80);
+    v2->z = m_target_pos.z + FX_MUL(FX_CosIdx(ang >> 4), 0x15a6f80);
 
     if (b != 0) {
         {
@@ -1933,68 +1933,68 @@ void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
     }
 
     *out = 0xe38 ;
-    gClipper.SetProjection(mAspect, *out, mNear, mFar);
-    mFlags &= ~CAM_FLAG_UNDERWATER;
+    g_clipper.set_projection(m_aspect, *out, m_near, m_far);
+    m_flags &= ~CAM_FLAG_UNDERWATER;
 }
 
-int dCamera_c::DefaultState_Init() {
-    mMode = &sCameraModeDefault;
+int dCamera_c::default_state_init() {
+    m_mode = &s_camera_mode_default;
     return 1;
 }
 
-static inline int CheckMode(void) {
-    return gGameMode == 1;
+static inline int check_mode(void) {
+    return g_game_mode == 1;
 }
 
-static inline s32 CollisionCeiling(dBgCh_Lin &line, s32 floorHeight) {
-    Vector3 pos = line.GetClsnPos();
+static inline s32 collision_ceiling(dBgCh_Lin &line, s32 floorHeight) {
+    Vector3 pos = line.get_clsn_pos();
     s32 height = pos.y - FX32_CONST(128);
     if (height < floorHeight)
         height = floorHeight;
     return height;
 }
 
-static inline void SetCollisionPosition(dCamera_c *cam, dBgCh_Lin &line) {
-    cam->mWallPos = line.GetClsnPos();
+static inline void set_collision_position(dCamera_c *cam, dBgCh_Lin &line) {
+    cam->m_wall_pos = line.get_clsn_pos();
 }
 
-static inline void MoveCameraPosition(dCamera_c *cam, const Vector3 &offset) {
+static inline void move_camera_position(dCamera_c *cam, const Vector3 &offset) {
     Vector3 pos;
-    Vec3_Add(&pos, &cam->lookAt, &offset);
+    vec3_add(&pos, &cam->lookAt, &offset);
     cam->pos = pos;
 }
 
-static inline s32 LimitCameraCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 ceiling) {
-    Vector3 pos = line.GetClsnPos();
+static inline s32 limit_camera_ceiling(dBgCh_Lin &line, Vector3 &endpoint, s32 ceiling) {
+    Vector3 pos = line.get_clsn_pos();
     endpoint.y = pos.y;
     if (ceiling > pos.y - FX32_CONST(128))
         ceiling = pos.y - FX32_CONST(128);
     return ceiling;
 }
 
-static inline s32 LimitMidpointCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 ceiling) {
-    Vector3 pos = line.GetClsnPos();
+static inline s32 limit_midpoint_ceiling(dBgCh_Lin &line, Vector3 &endpoint, s32 ceiling) {
+    Vector3 pos = line.get_clsn_pos();
     endpoint.y = pos.y - FX32_CONST(128);
     if (ceiling > endpoint.y)
         ceiling = endpoint.y;
     return ceiling;
 }
 
-s32 dCamera_c::UpdateDefaultCamera() {
-    static s32 sPrevTurnInput;
-    s32 lookAtGroundY;
-    s32 nearDist;
-    s32 farDist;
+s32 dCamera_c::update_default_camera() {
+    static s32 s_prev_turn_input;
+    s32 look_at_ground_y;
+    s32 near_dist;
+    s32 far_dist;
     s32 minY;
-    s32 prevDist;
+    s32 prev_dist;
     u16 pitch;
     struct CamMode *mode;
     CamViewObj *view;
     s32 framing;
     s32 dist;
-    s32 minRise;
-    s32 maxRise;
-    struct Vector3 targetMove;
+    s32 min_rise;
+    s32 max_rise;
+    struct Vector3 target_move;
     struct Vector3 offset;
     s32 r7;
     s32 r6;
@@ -2003,311 +2003,311 @@ s32 dCamera_c::UpdateDefaultCamera() {
     s16 sba;
     s32 r5;
     s32 fp;
-    u32 goalY;
+    u32 goal_y;
     struct CamMode *m;
     s32 t0;
-    s32 turnInput;
+    s32 turn_input;
     s16 diff;
     s32 ceil;
 
-    if (mTargetPlayer == 0) {
-        mAngleY = Vec3_HorzAngle(&lookAt, &pos);
+    if (m_target_player == 0) {
+        m_angle_y = vec3_horz_angle(&lookAt, &pos);
     } else {
-        mode = (mFlags & CAM_FLAG_HOLD_MODE) ? &sCameraModeHold : mMode;
-        Vec3_Sub(&targetMove, &mTargetPlayer->mPos, &mTargetPos);
-        mTargetPos = mTargetPlayer->mPos;
-        r7 = Vec3_HorzLen(&targetMove);
+        mode = (m_flags & CAM_FLAG_HOLD_MODE) ? &s_camera_mode_hold : m_mode;
+        vec3_sub(&target_move, &m_target_player->m_pos, &m_target_pos);
+        m_target_pos = m_target_player->m_pos;
+        r7 = vec3_horz_len(&target_move);
         view = 0;
         framing = 0;
-        if (mFocusActor != 0) {
+        if (m_focus_actor != 0) {
             framing = 1;
-            mFramedActor = 0;
-            mLookTargetPos = mFocusActor->mPos;
-            mFocusDist = CAM_FRAMING_DIST;
+            m_framed_actor = 0;
+            m_look_target_pos = m_focus_actor->m_pos;
+            m_focus_dist = CAM_FRAMING_DIST;
         }
-        r6 = ChooseAreaMode(&mTargetPos, (int *)&view, (int *)&mode, &framing);
+        r6 = choose_area_mode(&m_target_pos, (int *)&view, (int *)&mode, &framing);
         r4 = 0;
         if (framing != 0) {
             r4 = FX32_ONE;
-            VEC_Subtract(&mLookTargetPos, &mTargetPos, &mLookTargetPos);
+            VEC_Subtract(&m_look_target_pos, &m_target_pos, &m_look_target_pos);
         }
-        ApproachAsymptoticMinStep(&mFocusBlend, r4, 0x100, 0x80, 0x10);
+        approach_asymptotic_min_step(&m_focus_blend, r4, 0x100, 0x80, 0x10);
 
         fp = mode->flags;
-        r4 = mode->minDist;
-        r5 = mode->posDist;
-        if ((fp & 1) == 0 && (mFlags & CAM_FLAG_ZOOMED_OUT) != 0) {
+        r4 = mode->min_dist;
+        r5 = mode->pos_dist;
+        if ((fp & 1) == 0 && (m_flags & CAM_FLAG_ZOOMED_OUT) != 0) {
             r4 = FX_MUL(r4, CAM_FAR_SCALE);
             r5 = FX_MUL(r5, CAM_FAR_SCALE);
         }
-        if (CheckMode() && (fp & CAMMODE_FLAG_STAR_ZOOM) != 0 && IsTargetNearStarMarker() != 0) {
+        if (check_mode() && (fp & CAMMODE_FLAG_STAR_ZOOM) != 0 && is_target_near_star_marker() != 0) {
             r4 = FX_MUL(r4, CAM_STAR_ZOOM_SCALE);
             r5 = FX_MUL(r5, CAM_STAR_ZOOM_SCALE);
         }
-        if (mFlags & CAMERA_FLAG_MEGA) {
+        if (m_flags & CAMERA_FLAG_MEGA) {
             r4 = FX_MUL(r4, CAM_FAR_SCALE);
             r5 = FX_MUL(r5, CAM_FAR_SCALE);
         }
 
-        t0 = mFocusDist - r4;
-        fp = ScaleDistByFov(r4 + FX_MUL(t0, mFocusBlend));
+        t0 = m_focus_dist - r4;
+        fp = scale_dist_by_fov(r4 + FX_MUL(t0, m_focus_blend));
         if (framing != 0) {
             r4 = fp;
         } else {
             if (r5 < 0)
                 r5 = -r5;
-            r4 = ScaleDistByFov(r5);
+            r4 = scale_dist_by_fov(r5);
         }
-        lookAtGroundY = UpdateFollowLookAt(&mTargetPos, r6, (char *)mode, r7);
-        turnInput =
-            gControllerInputs[gActivePlayerSlot].pressed & (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
-        if (mFocusActor != 0) {
-            mAngleY = Vec3_HorzAngle(&lookAt, &pos);
-        } else if (mode == &sCameraMode8Directions) {
-            Mode8DirectionsCamera(view);
-            turnInput = 0;
-        } else if (mode == &sCameraModeFixed) {
-            UpdateFixedCamera(view, r6);
-        } else if ((mFlags & CAM_FLAG_KEEP_AREA) == 0) {
-            if (mode == &sCameraModeSpiralStairs) {
-                UpdateSpiralStairsCamera(view, r6);
-            } else if (mode == &sCameraModeParallelTracking) {
-                UpdateParallelTrackingCamera(view, r6);
+        look_at_ground_y = update_follow_look_at(&m_target_pos, r6, (char *)mode, r7);
+        turn_input =
+            g_controller_inputs[g_active_player_slot].pressed & (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
+        if (m_focus_actor != 0) {
+            m_angle_y = vec3_horz_angle(&lookAt, &pos);
+        } else if (mode == &s_camera_mode8_directions) {
+            mode8_directions_camera(view);
+            turn_input = 0;
+        } else if (mode == &s_camera_mode_fixed) {
+            update_fixed_camera(view, r6);
+        } else if ((m_flags & CAM_FLAG_KEEP_AREA) == 0) {
+            if (mode == &s_camera_mode_spiral_stairs) {
+                update_spiral_stairs_camera(view, r6);
+            } else if (mode == &s_camera_mode_parallel_tracking) {
+                update_parallel_tracking_camera(view, r6);
             } else {
-                mFlags |= CAM_FLAG_USER_TURN;
-                nearDist = ScaleDistByFov(mode->nearDist);
-                farDist = ScaleDistByFov(mode->farDist);
+                m_flags |= CAM_FLAG_USER_TURN;
+                near_dist = scale_dist_by_fov(mode->near_dist);
+                far_dist = scale_dist_by_fov(mode->far_dist);
                 if (view != 0 && view->type == VIEW_TYPE_8_DIRECTIONS) {
                     if (view->p1 == 0) {
-                        SetVec(pos, view->x << 12, view->y << 12, view->z << 12);
+                        set_vec(pos, view->x << 12, view->y << 12, view->z << 12);
                     } else {
-                        s16 a = (view->angleY + DEG(180));
-                        if (mTargetAngleY != a) {
-                            mTargetAngleY = a;
-                            mTurningToTarget = 1;
+                        s16 a = (view->angle_y + DEG(180));
+                        if (m_target_angle_y != a) {
+                            m_target_angle_y = a;
+                            m_turning_to_target = 1;
                         }
                     }
                 } else {
-                    if (mTurningToTarget == 0) {
-                        mTargetAngleY += DEG(180);
+                    if (m_turning_to_target == 0) {
+                        m_target_angle_y += DEG(180);
                     }
                 }
-                Vec3_Sub(&offset, &pos, &lookAt);
+                vec3_sub(&offset, &pos, &lookAt);
                 dist = VEC_Mag(&offset);
                 {
                     minY = CAM_HEIGHT_NONE;
-                    Vector3 probe(mTargetPos.x, mTargetPos.y + FX32_CONST(1000), mTargetPos.z);
-                    Vector3 wallFrom;
-                    Vector3 wallNormal;
+                    Vector3 probe(m_target_pos.x, m_target_pos.y + FX32_CONST(1000), m_target_pos.z);
+                    Vector3 wall_from;
+                    Vector3 wall_normal;
                     ceil = CAM_CEIL_NONE;
-                    sb = mTargetPos.y + CAM_TARGET_HEAD;
+                    sb = m_target_pos.y + CAM_TARGET_HEAD;
                     {
                         dBgCh_Lin line;
-                        PrepareBgCh(line);
-                        line.SetObjAndLine(mTargetPos, probe, 0);
-                        if (line.DetectClsn() != 0) {
-                            ceil = CollisionCeiling(line, sb);
+                        prepare_bg_ch(line);
+                        line.set_obj_and_line(m_target_pos, probe, 0);
+                        if (line.detect_clsn() != 0) {
+                            ceil = collision_ceiling(line, sb);
                         }
-                        if ((mFlags & CAM_FLAG_HOLD_MODE) == 0 && (mode->flags & CAMMODE_FLAG_WALL_CHECK) != 0) {
-                            SetVec(wallFrom, mTargetPos.x, sb, mTargetPos.z);
+                        if ((m_flags & CAM_FLAG_HOLD_MODE) == 0 && (mode->flags & CAMMODE_FLAG_WALL_CHECK) != 0) {
+                            set_vec(wall_from, m_target_pos.x, sb, m_target_pos.z);
                             if (sb <= ceil) {
-                                line.SetObjAndLine(wallFrom, pos, 0);
-                                if (line.DetectClsn() != 0) {
-                                    line.surface.CopyNormalTo(wallNormal);
-                                    SetCollisionPosition(this, line);
-                                    mWallNormal = wallNormal;
-                                    t0 = wallNormal.y;
+                                line.set_obj_and_line(wall_from, pos, 0);
+                                if (line.detect_clsn() != 0) {
+                                    line.surface.copy_normal_to(wall_normal);
+                                    set_collision_position(this, line);
+                                    m_wall_normal = wall_normal;
+                                    t0 = wall_normal.y;
                                     if (t0 < 0)
                                         t0 = -t0;
                                     if (t0 > CAM_WALL_MAX_NORMAL_Y) {
-                                        mFlags |= (CAM_FLAG_WALL_REVERSE | CAM_FLAG_WALL_STEEP);
+                                        m_flags |= (CAM_FLAG_WALL_REVERSE | CAM_FLAG_WALL_STEEP);
                                     } else {
-                                        Vector3 wallHit = line.GetClsnPos();
-                                        sba = cstd::atan2(wallNormal.x, wallNormal.z) + DEG(180);
-                                        diff = sba - mAngleY;
+                                        Vector3 wall_hit = line.get_clsn_pos();
+                                        sba = cstd::atan2(wall_normal.x, wall_normal.z) + DEG(180);
+                                        diff = sba - m_angle_y;
                                         sba += (diff < 0) ? DEG(90) : -DEG(90);
-                                        if (mTurningToTarget != 0) {
-                                            if (AngleDiff(sba, mTargetAngleY) >= DEG(90))
-                                                sba = mTargetAngleY;
+                                        if (m_turning_to_target != 0) {
+                                            if (AngleDiff(sba, m_target_angle_y) >= DEG(90))
+                                                sba = m_target_angle_y;
                                         }
-                                        mTargetAngleY = sba;
-                                        mTurningToTarget = 1;
-                                        t0 = (s16)(mAngleY - mTargetAngleY);
-                                        if (turnInput & CAM_BUTTON_TURN_LEFT)
+                                        m_target_angle_y = sba;
+                                        m_turning_to_target = 1;
+                                        t0 = (s16)(m_angle_y - m_target_angle_y);
+                                        if (turn_input & CAM_BUTTON_TURN_LEFT)
                                             t0 = (s16)(-t0);
                                         if (t0 > 0)
-                                            turnInput = 0;
-                                        mFlags |= CAM_FLAG_WALL_HIT;
+                                            turn_input = 0;
+                                        m_flags |= CAM_FLAG_WALL_HIT;
                                     }
                                 }
                             }
                         }
                         Vector3 mid;
-                        Vector3 midAbove;
-                        if (turnInput != 0) {
-                            if (turnInput & CAM_BUTTON_BEHIND)
-                                Sound_PlayBank2_2D(NCS_SE_SYS_CAMERA_CHANGE);
-                            mTurningToTarget = 0;
+                        Vector3 mid_above;
+                        if (turn_input != 0) {
+                            if (turn_input & CAM_BUTTON_BEHIND)
+                                sound_play_bank2_2_d(NCS_SE_SYS_CAMERA_CHANGE);
+                            m_turning_to_target = 0;
                         } else {
-                            if (mTurningToTarget == 0) {
-                                turnInput = gControllerInputs[gActivePlayerSlot].held &
+                            if (m_turning_to_target == 0) {
+                                turn_input = g_controller_inputs[g_active_player_slot].held &
                                             (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
                             }
                         }
-                        if (mFlags & CAM_FLAG_HOLD_MODE) {
-                            if (dist > (s32)ScaleDistByFov(CAM_FRAMING_DIST))
-                                mFlags &= ~CAM_FLAG_HOLD_MODE;
+                        if (m_flags & CAM_FLAG_HOLD_MODE) {
+                            if (dist > (s32)scale_dist_by_fov(CAM_FRAMING_DIST))
+                                m_flags &= ~CAM_FLAG_HOLD_MODE;
                         }
 
-                        if (turnInput != 0 || mRecentering != 0 || mTurningToTarget != 0 ||
-                            r7 <= nearDist || (sb = dist) < fp || sb <= farDist) {
-                            sb = mAngleY;
-                            mAngleY = Vec3_HorzAngle(&lookAt, &pos);
-                            if (turnInput != 0 || mRecentering != 0) {
-                                if ((turnInput & CAM_BUTTON_BEHIND) || mRecentering != 0) {
-                                    if (turnInput != 0) {
-                                        mBehindAngleY = mTargetPlayer->mAngle.y + DEG(180);
+                        if (turn_input != 0 || m_recentering != 0 || m_turning_to_target != 0 ||
+                            r7 <= near_dist || (sb = dist) < fp || sb <= far_dist) {
+                            sb = m_angle_y;
+                            m_angle_y = vec3_horz_angle(&lookAt, &pos);
+                            if (turn_input != 0 || m_recentering != 0) {
+                                if ((turn_input & CAM_BUTTON_BEHIND) || m_recentering != 0) {
+                                    if (turn_input != 0) {
+                                        m_behind_angle_y = m_target_player->m_angle.y + DEG(180);
                                     }
-                                    mRecentering = ApproachAngle(&mAngleY, mBehindAngleY, 4, DEG(11.25),
+                                    m_recentering = approach_angle(&m_angle_y, m_behind_angle_y, 4, DEG(11.25),
                                                                  DEG(5.625)) != 0;
-                                    if (mRecentering != 0)
-                                        mFlags |= CAM_FLAG_TURNING;
+                                    if (m_recentering != 0)
+                                        m_flags |= CAM_FLAG_TURNING;
                                 } else {
-                                    if (turnInput & CAM_BUTTON_TURN_LEFT) {
-                                        mAngleY -= DEG(5.625);
-                                        mFlags |= CAM_FLAG_TURN_LEFT;
+                                    if (turn_input & CAM_BUTTON_TURN_LEFT) {
+                                        m_angle_y -= DEG(5.625);
+                                        m_flags |= CAM_FLAG_TURN_LEFT;
                                     } else {
-                                        mAngleY += DEG(5.625);
-                                        mFlags |= CAM_FLAG_TURN_RIGHT;
+                                        m_angle_y += DEG(5.625);
+                                        m_flags |= CAM_FLAG_TURN_RIGHT;
                                     }
                                 }
-                                turnInput = 0;
-                            } else if (mTurningToTarget != 0) {
-                                if (ApproachAngle(&mAngleY, mTargetAngleY, 0x10, DEG(2.8125), DEG(1.40625)) == 0)
-                                    mTurningToTarget = 0;
+                                turn_input = 0;
+                            } else if (m_turning_to_target != 0) {
+                                if (approach_angle(&m_angle_y, m_target_angle_y, 0x10, DEG(2.8125), DEG(1.40625)) == 0)
+                                    m_turning_to_target = 0;
                             } else {
                                 m = mode;
-                                if (m == &sCameraModeRadial || m == &sCameraModeRadialFar) {
-                                    UpdateRadialCamera(view, r7);
+                                if (m == &s_camera_mode_radial || m == &s_camera_mode_radial_far) {
+                                    update_radial_camera(view, r7);
                                 } else if (framing == 0) {
-                                    if (m == &sCameraModeSlide)
-                                        t0 = mTargetPlayer->mPrevAngle.y;
+                                    if (m == &s_camera_mode_slide)
+                                        t0 = m_target_player->m_prev_angle.y;
                                     else
-                                        t0 = mTargetPlayer->mAngle.y;
+                                        t0 = m_target_player->m_angle.y;
                                     t0 = (s16)(t0 + DEG(180));
-                                    if (m == &sCameraModeGrabBowserTailTurn) {
-                                        mAngleY = t0 + mBaseAngleOffset;
-                                    } else if (dist <= farDist) {
-                                        ApproachAngle(&mAngleY, t0, 0x14, DEG(8.4375), 0x28);
+                                    if (m == &s_camera_mode_grab_bowser_tail_turn) {
+                                        m_angle_y = t0 + m_base_angle_offset;
+                                    } else if (dist <= far_dist) {
+                                        approach_angle(&m_angle_y, t0, 0x14, DEG(8.4375), 0x28);
                                     } else if (m->flags & CAMMODE_FLAG_KEEP_YAW) {
-                                        mAngleY = sb;
-                                    } else if (r7 <= nearDist) {
-                                        ApproachAngle(&mAngleY, t0, 0x14, DEG(0.55), 0x28);
+                                        m_angle_y = sb;
+                                    } else if (r7 <= near_dist) {
+                                        approach_angle(&m_angle_y, t0, 0x14, DEG(0.55), 0x28);
                                     }
                                 }
                             }
 
-                            prevDist = dist;
+                            prev_dist = dist;
                             if (dist > r4) {
-                                if (r7 != 0 && mode == sCameraModes) {
-                                    sb = cstd::atan2(targetMove.y, Vec3_HorzLen(&targetMove));
+                                if (r7 != 0 && mode == s_camera_modes) {
+                                    sb = cstd::atan2(target_move.y, vec3_horz_len(&target_move));
                                     if (sb < -CAM_PITCH_LIMIT)
                                         sb = -CAM_PITCH_LIMIT;
                                     else if (sb > CAM_PITCH_LIMIT)
                                         sb = CAM_PITCH_LIMIT;
-                                    fp = Vec3_HorzLen(&offset);
+                                    fp = vec3_horz_len(&offset);
                                     pitch = cstd::atan2(-offset.y, fp);
-                                    ApproachAngle((s16 *)&pitch, sb, 0x20, DEG(11.25), 0);
+                                    approach_angle((s16 *)&pitch, sb, 0x20, DEG(11.25), 0);
                                     offset.y = FX_MUL(dist, -FX_SinIdx(pitch >> 4));
                                     t0 = FX_Div(FX_MUL(dist, FX_CosIdx(pitch >> 4)), fp);
                                     offset.x = FX_MUL(offset.x, t0);
                                     offset.z = FX_MUL(offset.z, t0);
                                 }
-                                ApproachAsymptoticMinStep(&dist, r4, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP);
-                                Vec3_MulScalarInPlace(&offset, FX_Div(dist, prevDist));
+                                approach_asymptotic_min_step(&dist, r4, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP);
+                                vec3_mul_scalar_in_place(&offset, FX_Div(dist, prev_dist));
                             } else if (dist < fp) {
-                                ApproachAsymptoticMinStep(&dist, fp, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP);
+                                approach_asymptotic_min_step(&dist, fp, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP);
                                 {
-                                    s64 distanceSq = dist;
-                                    distanceSq *= dist;
-                                    distanceSq -= (s64)offset.y * offset.y;
-                                    r7 = cstd::sqrt(distanceSq);
+                                    s64 distance_sq = dist;
+                                    distance_sq *= dist;
+                                    distance_sq -= (s64)offset.y * offset.y;
+                                    r7 = cstd::sqrt(distance_sq);
                                 }
-                                t0 = FX_Div(r7, Vec3_HorzLen(&offset));
+                                t0 = FX_Div(r7, vec3_horz_len(&offset));
                                 offset.x = FX_MUL(offset.x, t0);
                                 offset.z = FX_MUL(offset.z, t0);
-                                mInputYawLag -= mAngleY - sb;
+                                m_input_yaw_lag -= m_angle_y - sb;
                             }
-                            t0 = Vec3_HorzLen(&offset);
+                            t0 = vec3_horz_len(&offset);
                             if (t0 < FX32_CONST(1))
                                 t0 = FX32_CONST(1);
                             offset.z = t0;
                             offset.x = 0;
-                            Vec3_RotateYAndTranslate(&pos, &lookAt, mAngleY, &offset);
+                            vec3_rotate_y_and_translate(&pos, &lookAt, m_angle_y, &offset);
                         } else {
                             if (sb > r4) {
-                                ApproachAsymptoticMinStep(&dist, r4, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP);
-                                Vec3_MulScalarInPlace(&offset, FX_Div(dist, sb));
-                                MoveCameraPosition(this, offset);
+                                approach_asymptotic_min_step(&dist, r4, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP);
+                                vec3_mul_scalar_in_place(&offset, FX_Div(dist, sb));
+                                move_camera_position(this, offset);
                             }
                         }
-                        if (KeepPosOutOfWalls() != 0) {
-                            if (mFlags & CAM_FLAG_TURNING) {
-                                turnInput = 1;
-                                mFlags &= ~CAM_FLAG_TURNING;
+                        if (keep_pos_out_of_walls() != 0) {
+                            if (m_flags & CAM_FLAG_TURNING) {
+                                turn_input = 1;
+                                m_flags &= ~CAM_FLAG_TURNING;
                             }
                         }
-                        SetVec(probe, pos.x, pos.y + CAM_PROBE_RISE, pos.z);
-                        line.SetObjAndLine(pos, probe, 0);
-                        if (line.DetectClsn() != 0) {
-                            ceil = LimitCameraCeiling(line, probe, ceil);
+                        set_vec(probe, pos.x, pos.y + CAM_PROBE_RISE, pos.z);
+                        line.set_obj_and_line(pos, probe, 0);
+                        if (line.detect_clsn() != 0) {
+                            ceil = limit_camera_ceiling(line, probe, ceil);
                         }
-                        Vec3_Add(&mid, &pos, &lookAt);
-                        Vec3_AsrInPlace(&mid, 1);
-                        SetVec(midAbove, mid.x, mid.y + CAM_PROBE_RISE, mid.z);
-                        line.SetObjAndLine(mid, midAbove, 0);
-                        if (line.DetectClsn() != 0) {
-                            ceil = LimitMidpointCeiling(line, midAbove, ceil);
+                        vec3_add(&mid, &pos, &lookAt);
+                        vec3_asr_in_place(&mid, 1);
+                        set_vec(mid_above, mid.x, mid.y + CAM_PROBE_RISE, mid.z);
+                        line.set_obj_and_line(mid, mid_above, 0);
+                        if (line.detect_clsn() != 0) {
+                            ceil = limit_midpoint_ceiling(line, mid_above, ceil);
                         }
-                        s32 y = mTargetPos.y;
+                        s32 y = m_target_pos.y;
                         dBgCh_Gnd ground;
-                        ground.mProbeHeight = FX32_CONST(1500);
-                        PrepareBgCh(ground);
-                        ground.SetObjAndPos(probe, 0);
-                        if (mode > sCameraModes)
-                            ground.StartDetectingWater();
-                        sb = (ground.DetectClsn() != 0) ? ground.clsnY : y;
-                        if (mode == &sCameraModeWaterSurface) {
-                            if (sb < gWaterHeight)
-                                sb = gWaterHeight;
-                            goalY = sb + FX32_CONST(100);
+                        ground.m_probe_height = FX32_CONST(1500);
+                        prepare_bg_ch(ground);
+                        ground.set_obj_and_pos(probe, 0);
+                        if (mode > s_camera_modes)
+                            ground.start_detecting_water();
+                        sb = (ground.detect_clsn() != 0) ? ground.clsn_y : y;
+                        if (mode == &s_camera_mode_water_surface) {
+                            if (sb < g_water_height)
+                                sb = g_water_height;
+                            goal_y = sb + FX32_CONST(100);
                         } else {
-                            goalY = sb;
+                            goal_y = sb;
                             if (sb < r6)
-                                goalY = r6;
-                            goalY =
-                                goalY + ScaleHeightByFov(
-                                            (r6 - lookAtGroundY) +
-                                            ((mFlags & CAM_FLAG_ZOOMED_OUT) ? FX32_CONST(488) : FX32_CONST(312)));
+                                goal_y = r6;
+                            goal_y =
+                                goal_y + scale_height_by_fov(
+                                            (r6 - look_at_ground_y) +
+                                            ((m_flags & CAM_FLAG_ZOOMED_OUT) ? FX32_CONST(488) : FX32_CONST(312)));
                             if (mode->flags & CAMMODE_FLAG_KEEP_HEIGHT) {
-                                if (pos.y > (s32)goalY)
-                                    goalY = pos.y;
+                                if (pos.y > (s32)goal_y)
+                                    goal_y = pos.y;
                             }
-                            minRise = mode->minRiseSlope;
-                            maxRise = mode->maxRiseSlope;
-                            ApplyRiseSlopeFlags(&minRise, &maxRise);
-                            offset.y = goalY - lookAt.y;
-                            if (mode == &sCameraModeFloat && targetMove.y < 0)
+                            min_rise = mode->min_rise_slope;
+                            max_rise = mode->max_rise_slope;
+                            apply_rise_slope_flags(&min_rise, &max_rise);
+                            offset.y = goal_y - lookAt.y;
+                            if (mode == &s_camera_mode_float && target_move.y < 0)
                                 t0 = 0xa49;
                             else
-                                t0 = minRise;
+                                t0 = min_rise;
                             r6 = FX_MUL(dist, t0);
-                            t0 = FX_MUL(dist, maxRise);
+                            t0 = FX_MUL(dist, max_rise);
                             if (offset.y < r6)
-                                goalY = lookAt.y + r6;
+                                goal_y = lookAt.y + r6;
                             else if (offset.y > t0)
-                                goalY = lookAt.y + t0;
-                            if (gCurrentSublevel == SUBLEVEL_KOOPA2_BOSS) {
+                                goal_y = lookAt.y + t0;
+                            if (g_current_sublevel == SUBLEVEL_KOOPA2_BOSS) {
                                 if (pos.y < sb + CAM_MIN_ABOVE_TARGET)
                                     pos.y = sb + CAM_MIN_ABOVE_TARGET;
                             }
@@ -2316,374 +2316,374 @@ s32 dCamera_c::UpdateDefaultCamera() {
                             if (sb + CAM_MIN_ABOVE_TARGET > (s32)CAM_HEIGHT_NONE)
                                 minY = sb + CAM_MIN_ABOVE_TARGET;
                         }
-                        if (mode != &sCameraModeClimbLow && mode != &sCameraModeClimb &&
-                            mode != &sCameraModeHeadstand) {
-                            if ((s32)goalY < minY)
-                                goalY = minY;
-                            else if ((s32)goalY > ceil)
-                                goalY = ceil;
+                        if (mode != &s_camera_mode_climb_low && mode != &s_camera_mode_climb &&
+                            mode != &s_camera_mode_headstand) {
+                            if ((s32)goal_y < minY)
+                                goal_y = minY;
+                            else if ((s32)goal_y > ceil)
+                                goal_y = ceil;
                         }
-                        ApproachAsymptoticMinStep(&pos.y, goalY, 0x300, FX32_CONST(20), 0x100);
-                        mAngleY = Vec3_HorzAngle(&lookAt, &pos);
+                        approach_asymptotic_min_step(&pos.y, goal_y, 0x300, FX32_CONST(20), 0x100);
+                        m_angle_y = vec3_horz_angle(&lookAt, &pos);
                     }
                 }
             }
         }
-        if (turnInput != 0) {
-            if (sPrevTurnInput == 0)
-                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
-            sPrevTurnInput = turnInput;
+        if (turn_input != 0) {
+            if (s_prev_turn_input == 0)
+                sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
+            s_prev_turn_input = turn_input;
         } else {
-            sPrevTurnInput = 0;
-            if (mFlags & CAM_FLAG_TURNING) {
-                mTurnSound = Sound_PlayIfNotActive(mTurnSound, NCS_SEQARC_SYSTEM, NCS_SE_SYS_CAMERA_LV, 0);
+            s_prev_turn_input = 0;
+            if (m_flags & CAM_FLAG_TURNING) {
+                m_turn_sound = sound_play_if_not_active(m_turn_sound, NCS_SEQARC_SYSTEM, NCS_SE_SYS_CAMERA_LV, 0);
             }
         }
     }
-    mAngleX = Vec3_VertAngle(&lookAt, &pos);
+    m_angle_x = vec3_vert_angle(&lookAt, &pos);
     return 1;
 }
 
-int dCamera_c::WaterSurfaceState_Init() {
-    SetMode(CAM_MODE_WATER_SURFACE);
+int dCamera_c::water_surface_state_init() {
+    set_mode(CAM_MODE_WATER_SURFACE);
     return 1;
 }
 
-int dCamera_c::UnderwaterState_Init() {
-    this->SetMode(CAM_MODE_UNDERWATER);
+int dCamera_c::underwater_state_init() {
+    this->set_mode(CAM_MODE_UNDERWATER);
     return 1;
 }
 
-int dCamera_c::FlyState_Init() {
-    this->SetMode(CAM_MODE_FLY);
+int dCamera_c::fly_state_init() {
+    this->set_mode(CAM_MODE_FLY);
     return 1;
 }
 
-int dCamera_c::CarriedState_Init() {
-    this->SetMode(CAM_MODE_CARRIED);
+int dCamera_c::carried_state_init() {
+    this->set_mode(CAM_MODE_CARRIED);
     return 1;
 }
 
-int dCamera_c::SpinState_Init() {
-    this->SetMode(CAM_MODE_SPIN);
+int dCamera_c::spin_state_init() {
+    this->set_mode(CAM_MODE_SPIN);
     return 1;
 }
 
-int dCamera_c::FloatState_Init() {
-    this->SetMode(CAM_MODE_FLOAT);
+int dCamera_c::float_state_init() {
+    this->set_mode(CAM_MODE_FLOAT);
     return 1;
 }
 
-int dCamera_c::ClimbState_Init() {
-    this->SetMode(CAM_MODE_CLIMB);
+int dCamera_c::climb_state_init() {
+    this->set_mode(CAM_MODE_CLIMB);
     return 1;
 }
 
-int dCamera_c::SlideState_Init() {
-    this->SetMode(CAM_MODE_SLIDE);
+int dCamera_c::slide_state_init() {
+    this->set_mode(CAM_MODE_SLIDE);
     return 1;
 }
 
-int dCamera_c::CameraZoomState_Init() {
-    mMode = &sCameraModeZoom;
-    mTurningToTarget = 1;
-    mTargetAngleY = mTargetPlayer->mAngle.y + DEG(180);
-    mFlags &= ~CAM_FLAG_HOLD_MODE;
+int dCamera_c::camera_zoom_state_init() {
+    m_mode = &s_camera_mode_zoom;
+    m_turning_to_target = 1;
+    m_target_angle_y = m_target_player->m_angle.y + DEG(180);
+    m_flags &= ~CAM_FLAG_HOLD_MODE;
     return 1;
 }
 
-int dCamera_c::CameraZoomState_Main() {
-    Vector3 lookAtGoal;
+int dCamera_c::camera_zoom_state_main() {
+    Vector3 look_at_goal;
     Vector3 delta;
     Vector3 src;
 
-    src = sZoomTurnOffset;
+    src = s_zoom_turn_offset;
 
-    Vec3_RotateYAndTranslate(&lookAtGoal, &this->mTargetPlayer->mPos, this->mTargetPlayer->mAngle.y,
+    vec3_rotate_y_and_translate(&look_at_goal, &this->m_target_player->m_pos, this->m_target_player->m_angle.y,
                              &src);
 
-    if (this->mTurningToTarget != 0) {
+    if (this->m_turning_to_target != 0) {
         int arrived;
 
-        Vec3_Sub(&delta, &this->mTargetPlayer->mPos, &this->mTargetPos);
+        vec3_sub(&delta, &this->m_target_player->m_pos, &this->m_target_pos);
         VEC_Add(&this->lookAt, &delta, &this->lookAt);
         VEC_Add(&this->pos, &delta, &this->pos);
 
-        this->mTargetPos = this->mTargetPlayer->mPos;
+        this->m_target_pos = this->m_target_player->m_pos;
 
-        arrived = this->ApproachLookAtAndAngles(&lookAtGoal, this->mTargetAngleY, 0);
+        arrived = this->approach_look_at_and_angles(&look_at_goal, this->m_target_angle_y, 0);
         if (arrived != 0)
-            this->mTurningToTarget = 0;
+            this->m_turning_to_target = 0;
 
-        this->mLookAtOffset.x = 0;
-        this->mLookAtOffset.z = 0;
+        this->m_look_at_offset.x = 0;
+        this->m_look_at_offset.z = 0;
     } else {
-        s16 newAngle;
-        s16 yawInput, pitchInput;
+        s16 new_angle;
+        s16 yaw_input, pitch_input;
         s16 excess;
-        int yawDelta;
+        int yaw_delta;
         int clamped;
         s16 pitch;
 
-        newAngle = this->mTargetPlayer->mAngle.y + DEG(180);
-        this->mAngleY += newAngle - this->mTargetAngleY;
-        this->mTargetAngleY = newAngle;
+        new_angle = this->m_target_player->m_angle.y + DEG(180);
+        this->m_angle_y += new_angle - this->m_target_angle_y;
+        this->m_target_angle_y = new_angle;
 
-        this->lookAt = lookAtGoal;
+        this->lookAt = look_at_goal;
 
-        yawInput = gControllerInputs[gActivePlayerSlot].nx;
-        this->mAngleY -= FX_MUL(yawInput, CAM_STICK_TURN_SCALE);
+        yaw_input = g_controller_inputs[g_active_player_slot].nx;
+        this->m_angle_y -= FX_MUL(yaw_input, CAM_STICK_TURN_SCALE);
 
-        yawDelta = (s16)(this->mAngleY - newAngle);
-        if (yawDelta < -DEG(45)) {
+        yaw_delta = (s16)(this->m_angle_y - new_angle);
+        if (yaw_delta < -DEG(45)) {
             clamped = -DEG(45);
         } else {
-            if (yawDelta > DEG(45)) {
+            if (yaw_delta > DEG(45)) {
                 clamped = DEG(45);
             } else {
-                clamped = yawDelta;
+                clamped = yaw_delta;
             }
         }
-        excess = yawDelta - clamped;
+        excess = yaw_delta - clamped;
 
-        this->mTargetPlayer->mAngle.y += excess;
-        this->mTargetAngleY += excess;
+        this->m_target_player->m_angle.y += excess;
+        this->m_target_angle_y += excess;
 
-        pitchInput = gControllerInputs[gActivePlayerSlot].ny;
-        this->mAngleX += FX_MUL(pitchInput, CAM_STICK_TURN_SCALE);
+        pitch_input = g_controller_inputs[g_active_player_slot].ny;
+        this->m_angle_x += FX_MUL(pitch_input, CAM_STICK_TURN_SCALE);
 
-        pitch = this->mAngleX;
+        pitch = this->m_angle_x;
         if (pitch < -CAM_LOOK_PITCH_MAX) {
             pitch = -CAM_LOOK_PITCH_MAX;
         } else if (pitch > CAM_LOOK_PITCH_MAX) {
             pitch = CAM_LOOK_PITCH_MAX;
         }
-        this->mAngleX = pitch;
+        this->m_angle_x = pitch;
     }
 
-    this->ApproachDist(this->ScaleDistByFov(FX32_CONST(72)));
-    this->mFlags |= CAM_FLAG_WALL_REVERSE;
-    this->ClampPosAboveTarget();
+    this->approach_dist(this->scale_dist_by_fov(FX32_CONST(72)));
+    this->m_flags |= CAM_FLAG_WALL_REVERSE;
+    this->clamp_pos_above_target();
 
     return 1;
 }
 
-int dCamera_c::TalkState_Init() {
-    SaveCameraStateBeforeTalk();
-    return CameraZoomState_Init();
+int dCamera_c::talk_state_init() {
+    save_camera_state_before_talk();
+    return camera_zoom_state_init();
 }
 
-int dCamera_c::TalkState_Main() {
-    if (mTurningToTarget != 0) {
+int dCamera_c::talk_state_main() {
+    if (m_turning_to_target != 0) {
         Vector3 goal;
-        Vector3 offset = sTalkTurnOffset;
+        Vector3 offset = s_talk_turn_offset;
 
-        Vec3_RotateYAndTranslate(&goal, &mTargetPlayer->mPos, mTargetPlayer->mAngle.y, &offset);
+        vec3_rotate_y_and_translate(&goal, &m_target_player->m_pos, m_target_player->m_angle.y, &offset);
 
-        if (ApproachLookAtAndAngles(&goal, mTargetAngleY, 0) != 0) {
-            mTurningToTarget = 0;
+        if (approach_look_at_and_angles(&goal, m_target_angle_y, 0) != 0) {
+            m_turning_to_target = 0;
         }
     } else {
-        s16 t1 = gControllerInputs[gActivePlayerSlot].nx;
+        s16 t1 = g_controller_inputs[g_active_player_slot].nx;
         int scaled1 = FX_MUL(t1, CAM_STICK_TURN_SCALE);
 
-        mAngleY -= scaled1;
+        m_angle_y -= scaled1;
 
         {
-            s16 targetYaw = mTargetAngleY;
-            s16 diff = (mAngleY - targetYaw);
+            s16 target_yaw = m_target_angle_y;
+            s16 diff = (m_angle_y - target_yaw);
             if (diff < -DEG(112.5))
                 diff = -DEG(112.5);
             else if (diff > DEG(112.5))
                 diff = DEG(112.5);
-            mAngleY = (targetYaw + diff);
+            m_angle_y = (target_yaw + diff);
         }
 
         {
-            s16 t2 = gControllerInputs[gActivePlayerSlot].ny;
+            s16 t2 = g_controller_inputs[g_active_player_slot].ny;
             int scaled2 = FX_MUL(t2, CAM_STICK_TURN_SCALE);
-            mAngleX += scaled2;
+            m_angle_x += scaled2;
         }
 
         {
-            s16 clamped = mAngleX;
+            s16 clamped = m_angle_x;
             if (clamped < -CAM_LOOK_PITCH_MAX)
                 clamped = -CAM_LOOK_PITCH_MAX;
             else if (clamped > CAM_LOOK_PITCH_MAX)
                 clamped = CAM_LOOK_PITCH_MAX;
-            mAngleX = clamped;
+            m_angle_x = clamped;
         }
     }
 
     {
-        unsigned int dist = ScaleDistByFov(FX32_CONST(72));
-        ApproachDist(dist);
+        unsigned int dist = scale_dist_by_fov(FX32_CONST(72));
+        approach_dist(dist);
     }
-    ClampPosAboveTarget();
+    clamp_pos_above_target();
     return 1;
 }
 
-int dCamera_c::NoControlState_Init() {
-    this->SetMode(CAM_MODE_NO_CONTROL);
-    this->mStateTimer = 28;
+int dCamera_c::no_control_state_init() {
+    this->set_mode(CAM_MODE_NO_CONTROL);
+    this->m_state_timer = 28;
     return 1;
 }
 
-void dCamera_c::NoControlState_Main() {
-    if (DecIfAbove0_Short(&this->mStateTimer) == 0) {
-        this->SetMode(CAM_MODE_NO_CONTROL_END);
+void dCamera_c::no_control_state_main() {
+    if (dec_if_above0_short(&this->m_state_timer) == 0) {
+        this->set_mode(CAM_MODE_NO_CONTROL_END);
     }
-    this->UpdateDefaultCamera();
+    this->update_default_camera();
 }
 
-int dCamera_c::EnterCannonState_Init() {
-    this->SetMode(CAM_MODE_ENTER_CANNON);
+int dCamera_c::enter_cannon_state_init() {
+    this->set_mode(CAM_MODE_ENTER_CANNON);
     return 1;
 }
 
-int dCamera_c::InsideCannonState_Init() {
-    this->SetMode(CAM_MODE_INSIDE_CANNON);
-    this->pos = this->mTargetPlayer->mPos;
-    this->mBehindAngleY = this->mTargetPlayer->mAngle.y + DEG(180);
-    this->mAngleY = this->mBehindAngleY;
-    this->mTargetAngleY = 0;
-    this->mAngleX = this->mTargetPlayer->mAngle.x;
-    this->mInputScale = 0;
+int dCamera_c::inside_cannon_state_init() {
+    this->set_mode(CAM_MODE_INSIDE_CANNON);
+    this->pos = this->m_target_player->m_pos;
+    this->m_behind_angle_y = this->m_target_player->m_angle.y + DEG(180);
+    this->m_angle_y = this->m_behind_angle_y;
+    this->m_target_angle_y = 0;
+    this->m_angle_x = this->m_target_player->m_angle.x;
+    this->m_input_scale = 0;
     return 1;
 }
 
-int dCamera_c::InsideCannonState_Main() {
+int dCamera_c::inside_cannon_state_main() {
     Vector3 v;
     int step;
-    short prevTargetYaw, prevPitch;
+    short prev_target_yaw, prev_pitch;
 
-    StartCannonViewWipe();
-    this->UpdateInputScale();
+    start_cannon_view_wipe();
+    this->update_input_scale();
 
-    if (gControllerInputs[gActivePlayerSlot].mag != 0) {
-        step = (gControllerInputs[gActivePlayerSlot].mode == 2) ? CAM_STICK_STEP_MODE2 : CAM_STICK_TURN_SCALE;
-        prevTargetYaw = this->mTargetAngleY;
+    if (g_controller_inputs[g_active_player_slot].mag != 0) {
+        step = (g_controller_inputs[g_active_player_slot].mode == 2) ? CAM_STICK_STEP_MODE2 : CAM_STICK_TURN_SCALE;
+        prev_target_yaw = this->m_target_angle_y;
         {
-            int a = this->GetScaledInputX();
-            this->mTargetAngleY -= FX_MUL(step, a);
+            int a = this->get_scaled_input_x();
+            this->m_target_angle_y -= FX_MUL(step, a);
         }
         {
-            int angle = this->mTargetAngleY;
+            int angle = this->m_target_angle_y;
             if (angle < -DEG(90))
                 angle = -DEG(90);
             else if (angle > DEG(90))
                 angle = DEG(90);
-            this->mTargetAngleY = angle;
+            this->m_target_angle_y = angle;
         }
-        this->mAngleY = this->mBehindAngleY + this->mTargetAngleY;
-        prevPitch = this->mAngleX;
-        this->mAngleX += FX_MUL(step, this->GetScaledInputY());
+        this->m_angle_y = this->m_behind_angle_y + this->m_target_angle_y;
+        prev_pitch = this->m_angle_x;
+        this->m_angle_x += FX_MUL(step, this->get_scaled_input_y());
         {
-            int angle = this->mAngleX;
+            int angle = this->m_angle_x;
             if (angle < 0)
                 angle = 0;
             else if (angle > DEG(79.997))
                 angle = DEG(79.997);
-            this->mAngleX = angle;
+            this->m_angle_x = angle;
         }
-        if (this->mTargetAngleY != prevTargetYaw || this->mAngleX != prevPitch) {
-            this->mTurnSound = Sound_PlayIfNotActive(this->mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_THO_AIM, 0);
+        if (this->m_target_angle_y != prev_target_yaw || this->m_angle_x != prev_pitch) {
+            this->m_turn_sound = sound_play_if_not_active(this->m_turn_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_THO_AIM, 0);
         }
     }
 
-    SetVec(v, 0, 0, -FX32_CONST(640));
-    Matrix4x3_FromTranslation(&gScratchMtx, this->pos.x, this->pos.y, this->pos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngleY);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngleX);
-    MTX_MultVec43(&v, &gScratchMtx, &this->lookAt);
-    this->mTargetPlayer->mAngle.y = this->mAngleY - DEG(180);
+    set_vec(v, 0, 0, -FX32_CONST(640));
+    matrix4_x3_from_translation(&g_scratch_mtx, this->pos.x, this->pos.y, this->pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, this->m_angle_y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_angle_x);
+    MTX_MultVec43(&v, &g_scratch_mtx, &this->lookAt);
+    this->m_target_player->m_angle.y = this->m_angle_y - DEG(180);
     return 1;
 }
 
-int dCamera_c::LookAtExitState_Init() {
-    this->SetMode(CAM_MODE_LOOK_AT_EXIT);
+int dCamera_c::look_at_exit_state_init() {
+    this->set_mode(CAM_MODE_LOOK_AT_EXIT);
     return 1;
 }
 
-int dCamera_c::LookAtExitState_Main() {
-    this->ApproachLookAtAndAngles(&this->mLookTargetPos, this->mTargetAngleY, 0);
+int dCamera_c::look_at_exit_state_main() {
+    this->approach_look_at_and_angles(&this->m_look_target_pos, this->m_target_angle_y, 0);
 
     Vector3 goal;
-    Vector3 offset = sLookAtExitOffset;
+    Vector3 offset = s_look_at_exit_offset;
 
-    Vec3_RotateYAndTranslate(&goal, this->mLookTarget, this->mTargetAngleY, &offset);
+    vec3_rotate_y_and_translate(&goal, this->m_look_target, this->m_target_angle_y, &offset);
 
-    ApproachLinear(this->mLookTargetPos, goal, FX32_CONST(8));
+    approach_linear(this->m_look_target_pos, goal, FX32_CONST(8));
 
-    this->ApproachDist(FX32_CONST(768.0));
+    this->approach_dist(FX32_CONST(768.0));
 
     return 1;
 }
 
-int dCamera_c::FocusPlayerState_Init() {
-    this->SetMode(CAM_MODE_FOCUS_PLAYER);
-    Vector3 offset = sFocusPlayerPosOffset;
-    Vec3_RotateYAndTranslate(&this->pos, &this->mTargetPos, this->mTargetPlayer->mAngle.y, &offset);
+int dCamera_c::focus_player_state_init() {
+    this->set_mode(CAM_MODE_FOCUS_PLAYER);
+    Vector3 offset = s_focus_player_pos_offset;
+    vec3_rotate_y_and_translate(&this->pos, &this->m_target_pos, this->m_target_player->m_angle.y, &offset);
     return 1;
 }
 
-void dCamera_c::FocusPlayerState_Main() {
-    this->mFocusActor = this->mTargetPlayer;
-    this->mFlags |= CAM_FLAG_SNAP_POS;
-    this->UpdateDefaultCamera();
+void dCamera_c::focus_player_state_main() {
+    this->m_focus_actor = this->m_target_player;
+    this->m_flags |= CAM_FLAG_SNAP_POS;
+    this->update_default_camera();
 }
 
-int dCamera_c::ResetPathProgress() {
-    this->mPathIndex = 0;
-    this->mPathProgress = 0;
+int dCamera_c::reset_path_progress() {
+    this->m_path_index = 0;
+    this->m_path_progress = 0;
     return 1;
 }
 
-int dCamera_c::MoveAlongPaths() {
+int dCamera_c::move_along_paths() {
     int ok = 1;
-    CutsceneSpline *posPath = this->mPosPath;
+    CutsceneSpline *pos_path = this->m_pos_path;
 
-    if (posPath != 0) {
-        ok = MovePointAlongSpline(&this->pos, &this->mPathIndex, &this->mPathProgress, posPath);
+    if (pos_path != 0) {
+        ok = move_point_along_spline(&this->pos, &this->m_path_index, &this->m_path_progress, pos_path);
     }
 
-    CutsceneSpline *lookAtPath = this->mLookAtPath;
-    if (lookAtPath != 0) {
-        if (MovePointAlongSpline(&this->lookAt, &this->mPathIndex, &this->mPathProgress,
-                                 lookAtPath) == 0) {
+    CutsceneSpline *look_at_path = this->m_look_at_path;
+    if (look_at_path != 0) {
+        if (move_point_along_spline(&this->lookAt, &this->m_path_index, &this->m_path_progress,
+                                 look_at_path) == 0) {
             ok = 0;
         }
     }
 
-    this->mAngleY = Vec3_HorzAngle(&this->lookAt, &this->pos);
-    this->mAngleX = Vec3_VertAngle(&this->lookAt, &this->pos);
+    this->m_angle_y = vec3_horz_angle(&this->lookAt, &this->pos);
+    this->m_angle_x = vec3_vert_angle(&this->lookAt, &this->pos);
 
-    this->UpdateTargetPos();
+    this->update_target_pos();
     return ok;
 }
 
-unsigned int dCamera_c::ScaleDistByFov(int x) {
-    long long prod = x * (long long)mInvSinFov;
+unsigned int dCamera_c::scale_dist_by_fov(int x) {
+    long long prod = x * (long long)m_inv_sin_fov;
     long long sum = prod + CAM_FX_ROUND;
     unsigned int lo = sum;
     unsigned int hi = (sum >> 32);
     return (lo >> 12) | (hi << 20);
 }
 
-unsigned int dCamera_c::ScaleHeightByFov(int a) {
-    unsigned long long prod = a * (unsigned long long)mInvCosFov;
+unsigned int dCamera_c::scale_height_by_fov(int a) {
+    unsigned long long prod = a * (unsigned long long)m_inv_cos_fov;
     unsigned long long sum = prod + CAM_FX_ROUND;
     unsigned int lo = sum;
     unsigned int hi = (sum >> 32);
     return (lo >> 12) | (hi << 20);
 }
 
-int dCamera_c::IsTargetNearStarMarker() {
+int dCamera_c::is_target_near_star_marker() {
     int i;
     for (i = 0; i < CAM_NUM_STAR_MARKERS; i++) {
         dActor_c *marker = STAR_MARKERS[i];
         if (marker != 0) {
-            if (Vec3_DistanceSquared(&mTargetPos.x, &marker->mPos.x) < CAM_STAR_MARKER_RANGE_SQ) {
+            if (vec3_distance_squared(&m_target_pos.x, &marker->m_pos.x) < CAM_STAR_MARKER_RANGE_SQ) {
                 return 1;
             }
         }
@@ -2691,59 +2691,59 @@ int dCamera_c::IsTargetNearStarMarker() {
     return 0;
 }
 
-int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target) {
+int camera_ease_out_toward(void *cam, Vector3 *out, const Vector3 *target) {
     struct Vector3 offset;
     int len;
     int arrived;
     int remaining;
-    Vec3_Sub(&offset, out, target);
+    vec3_sub(&offset, out, target);
     len = VEC_Mag(&offset);
     if (len == 0)
         return 1;
     remaining = len;
-    arrived = ApproachAsymptoticMinStep(&remaining, 0, 0x200, FX32_CONST(64), FX32_CONST(8));
-    Vec3_MulScalarInPlace(&offset, FX_Div(remaining, len));
+    arrived = approach_asymptotic_min_step(&remaining, 0, 0x200, FX32_CONST(64), FX32_CONST(8));
+    vec3_mul_scalar_in_place(&offset, FX_Div(remaining, len));
     {
         struct Vector3 res;
-        Vec3_Add(&res, target, &offset);
+        vec3_add(&res, target, &offset);
         *out = res;
     }
     return arrived == 0;
 }
 
-void dCamera_c::UpdateAngles() {
-    mAngleY = Vec3_HorzAngle(&lookAt, &pos);
-    mAngleX = Vec3_VertAngle(&lookAt, &pos);
+void dCamera_c::update_angles() {
+    m_angle_y = vec3_horz_angle(&lookAt, &pos);
+    m_angle_x = vec3_vert_angle(&lookAt, &pos);
 }
 
-int dCamera_c::ApproachLookAtAndAngles(Vector3 *target, int angleY, int angleX) {
+int dCamera_c::approach_look_at_and_angles(Vector3 *target, int angle_y, int angle_x) {
     int moving;
-    int angleMoving;
-    moving = (Camera_EaseOutToward(this, &lookAt, target) != 1);
-    UpdateAngles();
-    angleMoving = ApproachAngle(&mAngleY, angleY, 8, DEG(90), DEG(0.703125));
-    if (angleMoving != 0)
+    int angle_moving;
+    moving = (camera_ease_out_toward(this, &lookAt, target) != 1);
+    update_angles();
+    angle_moving = approach_angle(&m_angle_y, angle_y, 8, DEG(90), DEG(0.703125));
+    if (angle_moving != 0)
         moving = 1;
-    angleMoving = ApproachAngle(&mAngleX, angleX, 8, DEG(90), DEG(0.703125));
-    return (moving | angleMoving) == 0;
+    angle_moving = approach_angle(&m_angle_x, angle_x, 8, DEG(90), DEG(0.703125));
+    return (moving | angle_moving) == 0;
 }
 
-int dCamera_c::ApproachDist(int dist) {
+int dCamera_c::approach_dist(int dist) {
     struct Vector3 v;
     int len;
     int r;
-    Vec3_Sub(&v, &pos, &lookAt);
+    vec3_sub(&v, &pos, &lookAt);
     len = VEC_Mag(&v);
-    r = ApproachAsymptoticMinStep(&len, dist, 0x300, FX32_CONST(96), 0x200);
-    SetVec(v, 0, 0, len);
-    Matrix4x3_FromTranslation(&gScratchMtx, lookAt.x, lookAt.y, lookAt.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngleX);
-    MTX_MultVec43(&v, &gScratchMtx, &pos);
+    r = approach_asymptotic_min_step(&len, dist, 0x300, FX32_CONST(96), 0x200);
+    set_vec(v, 0, 0, len);
+    matrix4_x3_from_translation(&g_scratch_mtx, lookAt.x, lookAt.y, lookAt.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle_y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle_x);
+    MTX_MultVec43(&v, &g_scratch_mtx, &pos);
     return r == 0;
 }
 
-int dCamera_c::KeepPosOutOfWalls() {
+int dCamera_c::keep_pos_out_of_walls() {
     Vector3 v0;
     Vector3 dir1;
     Vector3 end1;
@@ -2760,45 +2760,45 @@ int dCamera_c::KeepPosOutOfWalls() {
     int d;
 
     {
-        dActor_c *p = mTargetPlayer;
+        dActor_c *p = m_target_player;
         int b = p->actorID;
         b = b == CAM_ACTOR_ID_PLAYER;
         if (b != false) {
-            if (((daPly_c *)p)->IsFallingOutOfLevel() != 0)
+            if (((daPly_c *)p)->is_falling_out_of_level() != 0)
                 return 0;
         }
     }
 
     scale = FX32_CONST(0.125);
-    if (mFlags & (CAM_FLAG_WALL_HIT | CAM_FLAG_WALL_STEEP)) {
-        SetVec(v0, mTargetPos.x, mTargetPos.y + CAM_TARGET_HEAD, mTargetPos.z);
-        Vec3_Sub(&dir1, &pos, &v0);
+    if (m_flags & (CAM_FLAG_WALL_HIT | CAM_FLAG_WALL_STEEP)) {
+        set_vec(v0, m_target_pos.x, m_target_pos.y + CAM_TARGET_HEAD, m_target_pos.z);
+        vec3_sub(&dir1, &pos, &v0);
         len = VEC_Mag(&dir1);
         if (len != 0) {
-            Vec3_MulScalarInPlace(&dir1, FX_Div(FX32_CONST(256), len));
-            Vec3_Add(&end1, &pos, &dir1);
+            vec3_mul_scalar_in_place(&dir1, FX_Div(FX32_CONST(256), len));
+            vec3_add(&end1, &pos, &dir1);
             dBgCh_Lin rc1;
-            PrepareBgCh(rc1);
-            rc1.SetObjAndLine(end1, v0, 0);
-            if (rc1.DetectClsn() != 0) {
-                rc1.surface.CopyNormalTo(n1);
-                if (VEC_DotProduct(&mWallNormal, &n1) > 0) {
-                    mFlags &= ~CAM_FLAG_WALL_REVERSE;
+            prepare_bg_ch(rc1);
+            rc1.set_obj_and_line(end1, v0, 0);
+            if (rc1.detect_clsn() != 0) {
+                rc1.surface.copy_normal_to(n1);
+                if (VEC_DotProduct(&m_wall_normal, &n1) > 0) {
+                    m_flags &= ~CAM_FLAG_WALL_REVERSE;
                     return 0;
                 }
-                Vector3 cp1 = rc1.GetClsnPos();
-                if (Vec3_Dist(&mWallPos, &cp1) < FX32_CONST(128)) {
-                    mFlags &= ~CAM_FLAG_WALL_REVERSE;
+                Vector3 cp1 = rc1.get_clsn_pos();
+                if (vec3_dist(&m_wall_pos, &cp1) < FX32_CONST(128)) {
+                    m_flags &= ~CAM_FLAG_WALL_REVERSE;
                     return 0;
                 }
                 {
-                    u32 f = mFlags;
-                    if ((f & CAM_FLAG_WALL_HIT) && mTurningToTarget != 0 &&
+                    u32 f = m_flags;
+                    if ((f & CAM_FLAG_WALL_HIT) && m_turning_to_target != 0 &&
                         !(f & (CAM_FLAG_WALL_REVERSE | CAM_FLAG_HOLD_MODE))) {
                         int a = cstd::atan2(n1.x, n1.z);
-                        if (AngleDiff(a, cstd::atan2(mWallNormal.x, mWallNormal.z)) > DEG(135)) {
-                            mTargetAngleY += DEG(180);
-                            mFlags |= CAM_FLAG_WALL_REVERSE;
+                        if (AngleDiff(a, cstd::atan2(m_wall_normal.x, m_wall_normal.z)) > DEG(135)) {
+                            m_target_angle_y += DEG(180);
+                            m_flags |= CAM_FLAG_WALL_REVERSE;
                         }
                     }
                 }
@@ -2808,34 +2808,34 @@ int dCamera_c::KeepPosOutOfWalls() {
     }
 
     {
-        u32 f = mFlags;
+        u32 f = m_flags;
         if (f & (CAM_FLAG_WALL_REVERSE | CAM_FLAG_HOLD_MODE)) {
-            SetVec(v0, mTargetPos.x,
-                   (f & CAM_FLAG_HOLD_MODE) ? pos.y : CAM_TARGET_HEAD + mTargetPos.y, mTargetPos.z);
+            set_vec(v0, m_target_pos.x,
+                   (f & CAM_FLAG_HOLD_MODE) ? pos.y : CAM_TARGET_HEAD + m_target_pos.y, m_target_pos.z);
         } else {
             scale = FX32_CONST(1.0);
-            v0 = mPrevPos;
+            v0 = m_prev_pos;
         }
     }
 
-    Vec3_Sub(&dir2, &pos, &v0);
+    vec3_sub(&dir2, &pos, &v0);
     len = VEC_Mag(&dir2);
     if (len == 0) {
-        mFlags &= ~CAM_FLAG_WALL_REVERSE;
+        m_flags &= ~CAM_FLAG_WALL_REVERSE;
         return 0;
     }
-    Vec3_MulScalarInPlace(&dir2, FX_Div(FX32_CONST(96), len));
-    Vec3_Add(&end2, &pos, &dir2);
+    vec3_mul_scalar_in_place(&dir2, FX_Div(FX32_CONST(96), len));
+    vec3_add(&end2, &pos, &dir2);
     dBgCh_Lin rc2;
-    PrepareBgCh(rc2);
-    rc2.SetObjAndLine(v0, end2, 0);
-    if (rc2.DetectClsn() == 0) {
-        mFlags &= ~CAM_FLAG_WALL_REVERSE;
+    prepare_bg_ch(rc2);
+    rc2.set_obj_and_line(v0, end2, 0);
+    if (rc2.detect_clsn() == 0) {
+        m_flags &= ~CAM_FLAG_WALL_REVERSE;
         return 0;
     }
-    if (!(mFlags & (CAM_FLAG_WALL_REVERSE | CAM_FLAG_HOLD_MODE))) {
+    if (!(m_flags & (CAM_FLAG_WALL_REVERSE | CAM_FLAG_HOLD_MODE))) {
         int t;
-        rc2.surface.CopyNormalTo(n2);
+        rc2.surface.copy_normal_to(n2);
         t = n2.y;
         if (t < 0)
             t = -t;
@@ -2843,30 +2843,30 @@ int dCamera_c::KeepPosOutOfWalls() {
             return 0;
         }
     }
-    d = Vec3_Dist(&pos, &lookAt);
-    Vec3_MulScalarInPlace(&dir2, scale);
-    Vector3 cp2 = rc2.GetClsnPos();
+    d = vec3_dist(&pos, &lookAt);
+    vec3_mul_scalar_in_place(&dir2, scale);
+    Vector3 cp2 = rc2.get_clsn_pos();
     Vector3 np;
-    Vec3_Sub(&np, &cp2, &dir2);
+    vec3_sub(&np, &cp2, &dir2);
     pos = np;
-    Vec3_Sub(&diff, &pos, &lookAt);
+    vec3_sub(&diff, &pos, &lookAt);
     if (VEC_Mag(&diff) >= d) {
-        Vec3_MulScalarInPlace(&diff, FX_Div(d, VEC_Mag(&diff)));
+        vec3_mul_scalar_in_place(&diff, FX_Div(d, VEC_Mag(&diff)));
         Vector3 cl;
-        Vec3_Add(&cl, &lookAt, &diff);
+        vec3_add(&cl, &lookAt, &diff);
         pos = cl;
     }
-    if (mTurningToTarget != 0 || mRecentering != 0) {
-        mTurningToTarget = 0;
-        mRecentering = 0;
+    if (m_turning_to_target != 0 || m_recentering != 0) {
+        m_turning_to_target = 0;
+        m_recentering = 0;
     }
-    mFlags &= ~CAM_FLAG_WALL_REVERSE;
+    m_flags &= ~CAM_FLAG_WALL_REVERSE;
     return 1;
 }
 
-int MovePointAlongSpline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpline *spline) {
+int move_point_along_spline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpline *spline) {
     short *seg = segment;
-    int *progPtr = progress;
+    int *prog_ptr = progress;
     int idx;
     CutsceneSplinePoint *elem;
     CutsceneSpline *path = spline;
@@ -2876,7 +2876,7 @@ int MovePointAlongSpline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpli
     int prog;
 
     idx = *seg;
-    if (idx + CAM_SPLINE_WINDOW - 1 >= path->numPoints) {
+    if (idx + CAM_SPLINE_WINDOW - 1 >= path->num_points) {
         return 1;
     }
 
@@ -2887,10 +2887,10 @@ int MovePointAlongSpline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpli
     }
 
     for (i = 0; i < CAM_SPLINE_WINDOW; i++) {
-        SetVec(v[i], elem[i].x << 12, elem[i].y << 12, elem[i].z << 12);
+        set_vec(v[i], elem[i].x << 12, elem[i].y << 12, elem[i].z << 12);
     }
 
-    EvaluateCubicSpline(pos, *progPtr, &v[0], &v[1], &v[2], &v[3]);
+    evaluate_cubic_spline(pos, *prog_ptr, &v[0], &v[1], &v[2], &v[3]);
 
     lo = 0;
     hi = 0;
@@ -2902,545 +2902,545 @@ int MovePointAlongSpline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpli
     }
 
     {
-        int speedGap = hi - lo;
-        prog = *progPtr;
-        *progPtr = lo + FX_MUL(speedGap, prog) + prog;
+        int speed_gap = hi - lo;
+        prog = *prog_ptr;
+        *prog_ptr = lo + FX_MUL(speed_gap, prog) + prog;
     }
 
-    if (*progPtr >= FX32_ONE) {
+    if (*prog_ptr >= FX32_ONE) {
         *seg = *seg + 1;
-        *progPtr -= FX32_ONE;
+        *prog_ptr -= FX32_ONE;
     }
 
     return 0;
 }
 
-int dCamera_c::UpdateInputScale() {
-    s16 dest = gControllerInputs[gActivePlayerSlot].mag;
-    return ApproachLinear2(this->mInputScale, dest, dest != 0 ? CAM_INPUT_SCALE_SLOW : FX32_CONST(0.25));
+int dCamera_c::update_input_scale() {
+    s16 dest = g_controller_inputs[g_active_player_slot].mag;
+    return approach_linear2(this->m_input_scale, dest, dest != 0 ? CAM_INPUT_SCALE_SLOW : FX32_CONST(0.25));
 }
 
-short dCamera_c::GetScaledInputX() {
-    short axis = gControllerInputs[gActivePlayerSlot].nx;
-    short scale = this->mInputScale;
+short dCamera_c::get_scaled_input_x() {
+    short axis = g_controller_inputs[g_active_player_slot].nx;
+    short scale = this->m_input_scale;
     return FX_MUL(axis, scale);
 }
 
-short dCamera_c::GetScaledInputY() {
-    short axis = gControllerInputs[gActivePlayerSlot].ny;
-    short scale = this->mInputScale;
+short dCamera_c::get_scaled_input_y() {
+    short axis = g_controller_inputs[g_active_player_slot].ny;
+    short scale = this->m_input_scale;
     return FX_MUL(axis, scale);
 }
 
-void dCamera_c::UpdateTargetPos() {
+void dCamera_c::update_target_pos() {
     dActor_c *player;
     Vector3 offset;
 
-    player = mTargetPlayer;
+    player = m_target_player;
     if (player == 0) {
         return;
     }
-    const Vector3 &playerPos = player->mPos;
-    mTargetPos = playerPos;
-    Vec3_Sub(&offset, &lookAt, &mTargetPos);
-    mLookAtOffset = offset;
-    mFocusBlend = 0;
+    const Vector3 &player_pos = player->m_pos;
+    m_target_pos = player_pos;
+    vec3_sub(&offset, &lookAt, &m_target_pos);
+    m_look_at_offset = offset;
+    m_focus_blend = 0;
 }
 
-void dCamera_c::ClampPosAboveTarget() {
-    int limit = mTargetPos.y + CAM_MIN_ABOVE_TARGET;
+void dCamera_c::clamp_pos_above_target() {
+    int limit = m_target_pos.y + CAM_MIN_ABOVE_TARGET;
     if (pos.y < limit) {
         pos.y = limit;
     }
 }
 
-void dCamera_c::PrepareBgCh(dBgCh &bgCh) {
+void dCamera_c::prepare_bg_ch(dBgCh &bg_ch) {
     daPly_c *owner;
-    enum Bool isType;
-    bgCh.StopIgnoringVanishSurfaces();
-    owner = (daPly_c *)mTargetPlayer;
-    isType = (enum Bool)(owner->actorID == CAM_ACTOR_ID_PLAYER);
-    if (isType && owner->mIsVanish != 0) {
-        bgCh.StartIgnoringVanishSurfaces();
+    enum Bool is_type;
+    bg_ch.stop_ignoring_vanish_surfaces();
+    owner = (daPly_c *)m_target_player;
+    is_type = (enum Bool)(owner->actorID == CAM_ACTOR_ID_PLAYER);
+    if (is_type && owner->m_is_vanish != 0) {
+        bg_ch.start_ignoring_vanish_surfaces();
     }
-    bgCh.EnableCameraMode();
+    bg_ch.enable_camera_mode();
 }
 
-typedef int (CamPmfHost::*CamScriptOp)(unsigned char *, int, int);
+typedef int (CamPmfHost::*cam_script_op)(unsigned char *, int, int);
 
-extern CamScriptOp sCamOp_SetLookAtFromRecord, sCamOp_SetPosFromRecord, sCamOp_SetLookAtAndPosFromRecord, sCamOp_SetFovFromRecord, sCamOp_ApproachFov,
-    sCamOp_ExpandViewport, sCamOp_FollowPaths, sCamOp_ClampLookAtAboveScriptPlayer, sCamOp_SetLookAtBehindScriptPlayer, sCamOp_ApproachHeightsAboveDemoActor, sCamOp_SetLookAtAboveDemoActor,
-    sCamOp_AddDemoActorHeightToPos, sCamOp_FollowPathsAboveDemoActor, sCamOp_SetScriptParam, sCamOp_ApproachScriptParam, sCamOp_ApproachLookAt, sCamOp_ApproachPos,
-    sCamOp_CutsceneDanceFlyAwayStart, sCamOp_ApproachLookAtFromPlayer, sCamOp_FocusInFrontOfMario, sCamOp_ApproachOrbit, sCamOp_CutscenePanCvar9, sCamOp_RotateAndMoveVec3f,
-    sCamOp_ApproachFovAngle, sCamOp_CutsceneDanceShakeFov, sCamOp_CutsceneDanceCloseupStart, sCamOp_CutsceneDanceCloseupFlyAbove, sCamOp_CutsceneKeyDanceJumpCvar, sCamOp_CutsceneGrandStarStart,
-    sCamOp_CutsceneGrandStarFrontOfMario, sCamOp_CutsceneGrandStarFocusMario, sCamOp_CutsceneGrandStarMarioJump, sCamOp_CutsceneGrandStarAccelCvar2, sCamOp_CutsceneGrandStarApproachMario, sCamOp_CutsceneGrandStarMoveCvar2,
-    sCamOp_CutsceneGrandStarFlyStart, sCamOp_CutsceneGrandStarFlyMoveToMario, sCamOp_CutsceneGrandStarFlyMarioOffscreen, sCamOp_CutsceneGrandStarFlyAppCvars;
+extern cam_script_op s_cam_op_set_look_at_from_record, s_cam_op_set_pos_from_record, s_cam_op_set_look_at_and_pos_from_record, s_cam_op_set_fov_from_record, s_cam_op_approach_fov,
+    s_cam_op_expand_viewport, s_cam_op_follow_paths, s_cam_op_clamp_look_at_above_script_player, s_cam_op_set_look_at_behind_script_player, s_cam_op_approach_heights_above_demo_actor, s_cam_op_set_look_at_above_demo_actor,
+    s_cam_op_add_demo_actor_height_to_pos, s_cam_op_follow_paths_above_demo_actor, s_cam_op_set_script_param, s_cam_op_approach_script_param, s_cam_op_approach_look_at, s_cam_op_approach_pos,
+    s_cam_op_cutscene_dance_fly_away_start, s_cam_op_approach_look_at_from_player, s_cam_op_focus_in_front_of_mario, s_cam_op_approach_orbit, s_cam_op_cutscene_pan_cvar9, s_cam_op_rotate_and_move_vec3_f,
+    s_cam_op_approach_fov_angle, s_cam_op_cutscene_dance_shake_fov, s_cam_op_cutscene_dance_closeup_start, s_cam_op_cutscene_dance_closeup_fly_above, s_cam_op_cutscene_key_dance_jump_cvar, s_cam_op_cutscene_grand_star_start,
+    s_cam_op_cutscene_grand_star_front_of_mario, s_cam_op_cutscene_grand_star_focus_mario, s_cam_op_cutscene_grand_star_mario_jump, s_cam_op_cutscene_grand_star_accel_cvar2, s_cam_op_cutscene_grand_star_approach_mario, s_cam_op_cutscene_grand_star_move_cvar2,
+    s_cam_op_cutscene_grand_star_fly_start, s_cam_op_cutscene_grand_star_fly_move_to_mario, s_cam_op_cutscene_grand_star_fly_mario_offscreen, s_cam_op_cutscene_grand_star_fly_app_cvars;
 
-int RunCameraCommand(dCamera_c *cam, u8 *command, int first, int last) {
-    static CamScriptOp sScriptOps[CAM_NUM_SCRIPT_OPS] = {
-        sCamOp_SetLookAtFromRecord, sCamOp_SetPosFromRecord, sCamOp_SetLookAtAndPosFromRecord, sCamOp_SetFovFromRecord, sCamOp_ApproachFov, sCamOp_ExpandViewport,
-        sCamOp_FollowPaths, sCamOp_ClampLookAtAboveScriptPlayer, sCamOp_SetLookAtBehindScriptPlayer, sCamOp_ApproachHeightsAboveDemoActor, sCamOp_SetLookAtAboveDemoActor, sCamOp_AddDemoActorHeightToPos,
-        sCamOp_FollowPathsAboveDemoActor, sCamOp_SetScriptParam, sCamOp_ApproachScriptParam, sCamOp_ApproachLookAt, sCamOp_ApproachPos, sCamOp_CutsceneDanceFlyAwayStart,
-        sCamOp_ApproachLookAtFromPlayer, sCamOp_FocusInFrontOfMario, sCamOp_ApproachOrbit, sCamOp_CutscenePanCvar9, sCamOp_RotateAndMoveVec3f, sCamOp_ApproachFovAngle,
-        sCamOp_CutsceneDanceShakeFov, sCamOp_CutsceneDanceCloseupStart, sCamOp_CutsceneDanceCloseupFlyAbove, sCamOp_CutsceneKeyDanceJumpCvar, sCamOp_CutsceneGrandStarStart, sCamOp_CutsceneGrandStarFrontOfMario,
-        sCamOp_CutsceneGrandStarFocusMario, sCamOp_CutsceneGrandStarMarioJump, sCamOp_CutsceneGrandStarAccelCvar2, sCamOp_CutsceneGrandStarApproachMario, sCamOp_CutsceneGrandStarMoveCvar2, sCamOp_CutsceneGrandStarFlyStart,
-        sCamOp_CutsceneGrandStarFlyMoveToMario, sCamOp_CutsceneGrandStarFlyMarioOffscreen, sCamOp_CutsceneGrandStarFlyAppCvars};
-    return (((CamPmfHost *)cam)->*sScriptOps[command[CAM_SCRIPT_OP_BYTE]])(command + CAM_SCRIPT_OP_BYTE + 1, first, last);
+int run_camera_command(dCamera_c *cam, u8 *command, int first, int last) {
+    static cam_script_op s_script_ops[CAM_NUM_SCRIPT_OPS] = {
+        s_cam_op_set_look_at_from_record, s_cam_op_set_pos_from_record, s_cam_op_set_look_at_and_pos_from_record, s_cam_op_set_fov_from_record, s_cam_op_approach_fov, s_cam_op_expand_viewport,
+        s_cam_op_follow_paths, s_cam_op_clamp_look_at_above_script_player, s_cam_op_set_look_at_behind_script_player, s_cam_op_approach_heights_above_demo_actor, s_cam_op_set_look_at_above_demo_actor, s_cam_op_add_demo_actor_height_to_pos,
+        s_cam_op_follow_paths_above_demo_actor, s_cam_op_set_script_param, s_cam_op_approach_script_param, s_cam_op_approach_look_at, s_cam_op_approach_pos, s_cam_op_cutscene_dance_fly_away_start,
+        s_cam_op_approach_look_at_from_player, s_cam_op_focus_in_front_of_mario, s_cam_op_approach_orbit, s_cam_op_cutscene_pan_cvar9, s_cam_op_rotate_and_move_vec3_f, s_cam_op_approach_fov_angle,
+        s_cam_op_cutscene_dance_shake_fov, s_cam_op_cutscene_dance_closeup_start, s_cam_op_cutscene_dance_closeup_fly_above, s_cam_op_cutscene_key_dance_jump_cvar, s_cam_op_cutscene_grand_star_start, s_cam_op_cutscene_grand_star_front_of_mario,
+        s_cam_op_cutscene_grand_star_focus_mario, s_cam_op_cutscene_grand_star_mario_jump, s_cam_op_cutscene_grand_star_accel_cvar2, s_cam_op_cutscene_grand_star_approach_mario, s_cam_op_cutscene_grand_star_move_cvar2, s_cam_op_cutscene_grand_star_fly_start,
+        s_cam_op_cutscene_grand_star_fly_move_to_mario, s_cam_op_cutscene_grand_star_fly_mario_offscreen, s_cam_op_cutscene_grand_star_fly_app_cvars};
+    return (((CamPmfHost *)cam)->*s_script_ops[command[CAM_SCRIPT_OP_BYTE]])(command + CAM_SCRIPT_OP_BYTE + 1, first, last);
 }
 
-int dCamera_c::SetLookAtFromRecord(u8 *data) {
-    SetVec(this->lookAt, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
-           ReadUnalignedShort(data + 4) << 12);
+int dCamera_c::set_look_at_from_record(u8 *data) {
+    set_vec(this->lookAt, read_unaligned_short(data) << 12, read_unaligned_short(data + 2) << 12,
+           read_unaligned_short(data + 4) << 12);
     return 1;
 }
 
-s32 dCamera_c::SetPosFromRecord(u8 *data, int a, int b) {
-    SetVec(this->pos, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
-           ReadUnalignedShort(data + 4) << 12);
+s32 dCamera_c::set_pos_from_record(u8 *data, int a, int b) {
+    set_vec(this->pos, read_unaligned_short(data) << 12, read_unaligned_short(data + 2) << 12,
+           read_unaligned_short(data + 4) << 12);
     return 1;
 }
 
-int dCamera_c::SetLookAtAndPosFromRecord(u8 *data, int a, int b) {
-    this->SetLookAtFromRecord(data);
-    return this->SetPosFromRecord(data + 6, a, b);
+int dCamera_c::set_look_at_and_pos_from_record(u8 *data, int a, int b) {
+    this->set_look_at_from_record(data);
+    return this->set_pos_from_record(data + 6, a, b);
 }
 
-int dCamera_c::SetFovFromRecord(u8 *data) {
-    this->mFovAngle = ReadUnalignedUshort(data);
+int dCamera_c::set_fov_from_record(u8 *data) {
+    this->m_fov_angle = read_unaligned_ushort(data);
     return 1;
 }
 
-int dCamera_c::ApproachFov(u8 *data) {
-    short v1 = ReadUnalignedShort(data);
-    short v2 = ReadUnalignedShort(data + 2);
-    ApproachLinear2(this->mFovAngle, v1, v2);
+int dCamera_c::approach_fov(u8 *data) {
+    short v1 = read_unaligned_short(data);
+    short v2 = read_unaligned_short(data + 2);
+    approach_linear2(this->m_fov_angle, v1, v2);
     return 1;
 }
 
-int dCamera_c::ExpandViewport(u8 *src, int lo, int hi) {
-    fx32 slope = FX_Div((gKuppaScriptFrame - lo) << 12, (hi - lo) << 12);
-    this->mViewport[0] = (FX_MUL((src[0] << 12), slope) >> 12);
-    this->mViewport[1] = (FX_MUL((src[1] << 12), slope) >> 12);
-    this->mViewport[2] = ((FX_MUL(((src[2] - 0xff) << 12), slope) >> 12) + 0xff);
-    this->mViewport[3] = ((FX_MUL(((src[3] - 0xbf) << 12), slope) >> 12) + 0xbf);
-    this->mAspect = FX_Div(((this->mViewport[2] - this->mViewport[0]) + 1) << 12,
-                           ((this->mViewport[3] - this->mViewport[1]) + 1) << 12);
+int dCamera_c::expand_viewport(u8 *src, int lo, int hi) {
+    fx32 slope = FX_Div((g_kuppa_script_frame - lo) << 12, (hi - lo) << 12);
+    this->m_viewport[0] = (FX_MUL((src[0] << 12), slope) >> 12);
+    this->m_viewport[1] = (FX_MUL((src[1] << 12), slope) >> 12);
+    this->m_viewport[2] = ((FX_MUL(((src[2] - 0xff) << 12), slope) >> 12) + 0xff);
+    this->m_viewport[3] = ((FX_MUL(((src[3] - 0xbf) << 12), slope) >> 12) + 0xbf);
+    this->m_aspect = FX_Div(((this->m_viewport[2] - this->m_viewport[0]) + 1) << 12,
+                           ((this->m_viewport[3] - this->m_viewport[1]) + 1) << 12);
     return 1;
 }
 
-int dCamera_c::FollowPaths(u8 *src, int id) {
-    if (id == gKuppaScriptFrame) {
-        this->ResetPathProgress();
-        this->mLookAtPath = (CutsceneSpline *)ReadUnalignedInt(src);
-        this->mPosPath = (CutsceneSpline *)ReadUnalignedInt(src + 4);
+int dCamera_c::follow_paths(u8 *src, int id) {
+    if (id == g_kuppa_script_frame) {
+        this->reset_path_progress();
+        this->m_look_at_path = (CutsceneSpline *)read_unaligned_int(src);
+        this->m_pos_path = (CutsceneSpline *)read_unaligned_int(src + 4);
     }
-    this->MoveAlongPaths();
+    this->move_along_paths();
     return 1;
 }
 
-int dCamera_c::ClampLookAtAboveScriptPlayer(u8 *data, int first) {
+int dCamera_c::clamp_look_at_above_script_player(u8 *data, int first) {
     daPly_c *a;
     int diff, val, target;
-    if (first == gKuppaScriptFrame)
-        this->savedLookAt.y = FX32_CONST(400);
-    a = (daPly_c *)KuppaScript::FindScriptPlayer(0);
-    diff = a->mPos.y - a->mGroundY;
+    if (first == g_kuppa_script_frame)
+        this->saved_look_at.y = FX32_CONST(400);
+    a = (daPly_c *)KuppaScript::find_script_player(0);
+    diff = a->m_pos.y - a->m_ground_y;
     val = FX_MUL(diff, 0x1199);
-    target = a->mGroundY + FX32_CONST(80) + val;
-    ApproachAsymptotic(&this->savedLookAt.y, target, 0xa3, CAM_NO_STEP_LIMIT);
-    if (this->lookAt.y < this->savedLookAt.y)
-        this->lookAt.y = this->savedLookAt.y;
+    target = a->m_ground_y + FX32_CONST(80) + val;
+    approach_asymptotic(&this->saved_look_at.y, target, 0xa3, CAM_NO_STEP_LIMIT);
+    if (this->lookAt.y < this->saved_look_at.y)
+        this->lookAt.y = this->saved_look_at.y;
     return 1;
 }
 
-int dCamera_c::SetLookAtBehindScriptPlayer() {
+int dCamera_c::set_look_at_behind_script_player() {
     dActor_c *a;
     int diff, absdiff, val;
     Vector3 v;
 
-    a = KuppaScript::FindScriptPlayer(0);
-    diff = a->mPos.y - this->pos.y;
-    SetVec(v, 0, FX32_CONST(80), diff);
+    a = KuppaScript::find_script_player(0);
+    diff = a->m_pos.y - this->pos.y;
+    set_vec(v, 0, FX32_CONST(80), diff);
     absdiff = diff < 0 ? -diff : diff;
     val = FX_MUL(absdiff, -0x199);
     v.z = val;
     if (val > -FX32_CONST(100))
         v.z = -FX32_CONST(100);
     if (diff > -FX32_CONST(768))
-        Vec3_RotateYAndTranslate(&this->lookAt, &a->mPos, a->mAngle.y, &v);
+        vec3_rotate_y_and_translate(&this->lookAt, &a->m_pos, a->m_angle.y, &v);
     return 1;
 }
 
-int dCamera_c::ApproachHeightsAboveDemoActor() {
-    dActor_c *actor = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
-    Vector3 *pos = &actor->mPos;
+int dCamera_c::approach_heights_above_demo_actor() {
+    dActor_c *actor = KuppaScript::find_demo_actor(DEMO_ACTOR_CAMERA_TARGET);
+    Vector3 *pos = &actor->m_pos;
     int v1 = pos->y;
-    ApproachAsymptotic(&this->pos.y, v1 + FX32_CONST(35), 0x51, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&this->pos.y, v1 + FX32_CONST(35), 0x51, CAM_NO_STEP_LIMIT);
     int v2 = pos->y;
-    ApproachAsymptotic(&this->lookAt.y, v2 + FX32_CONST(125), 0x266, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&this->lookAt.y, v2 + FX32_CONST(125), 0x266, CAM_NO_STEP_LIMIT);
     return 1;
 }
 
-int dCamera_c::SetLookAtAboveDemoActor() {
-    dActor_c *obj = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
-    Vector3 *base = &obj->mPos;
+int dCamera_c::set_look_at_above_demo_actor() {
+    dActor_c *obj = KuppaScript::find_demo_actor(DEMO_ACTOR_CAMERA_TARGET);
+    Vector3 *base = &obj->m_pos;
 
-    SetVec(this->lookAt, base->x, base->y + this->mScriptParam, base->z);
+    set_vec(this->lookAt, base->x, base->y + this->m_script_param, base->z);
     return 1;
 }
 
-int dCamera_c::AddDemoActorHeightToPos() {
+int dCamera_c::add_demo_actor_height_to_pos() {
     dActor_c *a;
     int *dst;
 
-    a = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
+    a = KuppaScript::find_demo_actor(DEMO_ACTOR_CAMERA_TARGET);
     dst = &this->pos.y;
-    *dst = *dst + a->mPos.y;
+    *dst = *dst + a->m_pos.y;
     return 1;
 }
 
-int dCamera_c::FollowPathsAboveDemoActor() {
+int dCamera_c::follow_paths_above_demo_actor() {
     fx32 y;
     dActor_c *obj;
 
     y = this->pos.y;
-    this->MoveAlongPaths();
-    obj = KuppaScript::FindDemoActor(DEMO_ACTOR_CAMERA_TARGET);
-    ApproachAsymptotic(&y, this->pos.y + obj->mPos.y, 0x11e, CAM_NO_STEP_LIMIT);
+    this->move_along_paths();
+    obj = KuppaScript::find_demo_actor(DEMO_ACTOR_CAMERA_TARGET);
+    approach_asymptotic(&y, this->pos.y + obj->m_pos.y, 0x11e, CAM_NO_STEP_LIMIT);
     this->pos.y = y;
     return 1;
 }
 
-int dCamera_c::SetScriptParam(u8 *data) {
-    this->mScriptParam = ReadUnalignedSignedInt(data);
+int dCamera_c::set_script_param(u8 *data) {
+    this->m_script_param = read_unaligned_signed_int(data);
     return 1;
 }
 
-int dCamera_c::ApproachScriptParam(u8 *data) {
-    int v1 = ReadUnalignedSignedInt(data);
-    int v2 = ReadUnalignedSignedInt(data + 4);
-    ApproachLinear(this->mScriptParam, v1, v2);
+int dCamera_c::approach_script_param(u8 *data) {
+    int v1 = read_unaligned_signed_int(data);
+    int v2 = read_unaligned_signed_int(data + 4);
+    approach_linear(this->m_script_param, v1, v2);
     return 1;
 }
 
-static inline void ApproachVecAsymptotic(Vector3 &cur, const Vector3 &goal, const Vector3 &rate) {
-    ApproachAsymptotic(&cur.x, goal.x, rate.x, CAM_NO_STEP_LIMIT);
-    ApproachAsymptotic(&cur.y, goal.y, rate.y, CAM_NO_STEP_LIMIT);
-    ApproachAsymptotic(&cur.z, goal.z, rate.z, CAM_NO_STEP_LIMIT);
+static inline void approach_vec_asymptotic(Vector3 &cur, const Vector3 &goal, const Vector3 &rate) {
+    approach_asymptotic(&cur.x, goal.x, rate.x, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&cur.y, goal.y, rate.y, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&cur.z, goal.z, rate.z, CAM_NO_STEP_LIMIT);
 }
 
-int dCamera_c::ApproachLookAt(u8 *data) {
+int dCamera_c::approach_look_at(u8 *data) {
     Vector3 goal;
     Vector3 rate;
-    SetVec(goal, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
-           ReadUnalignedShort(data + 4) << 12);
-    SetVec(rate, ReadUnalignedShort(data + 6), ReadUnalignedShort(data + 8),
-           ReadUnalignedShort(data + 0xa));
-    ApproachVecAsymptotic(this->lookAt, goal, rate);
+    set_vec(goal, read_unaligned_short(data) << 12, read_unaligned_short(data + 2) << 12,
+           read_unaligned_short(data + 4) << 12);
+    set_vec(rate, read_unaligned_short(data + 6), read_unaligned_short(data + 8),
+           read_unaligned_short(data + 0xa));
+    approach_vec_asymptotic(this->lookAt, goal, rate);
     return 1;
 }
 
-int dCamera_c::ApproachPos(u8 *data) {
+int dCamera_c::approach_pos(u8 *data) {
     Vector3 goal;
     Vector3 rate;
-    SetVec(goal, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
-           ReadUnalignedShort(data + 4) << 12);
-    SetVec(rate, ReadUnalignedShort(data + 6), ReadUnalignedShort(data + 8),
-           ReadUnalignedShort(data + 0xa));
-    ApproachVecAsymptotic(this->pos, goal, rate);
+    set_vec(goal, read_unaligned_short(data) << 12, read_unaligned_short(data + 2) << 12,
+           read_unaligned_short(data + 4) << 12);
+    set_vec(rate, read_unaligned_short(data + 6), read_unaligned_short(data + 8),
+           read_unaligned_short(data + 0xa));
+    approach_vec_asymptotic(this->pos, goal, rate);
     return 1;
 }
 
-int CutsceneDanceFlyAwayStart(dCamera_c *cam) {
+int cutscene_dance_fly_away_start(dCamera_c *cam) {
     int lvl;
     void *p;
-    cam->mOrbitTargetYaw = 0;
-    cam->mPitchOffset = 0;
-    cam->mYawOffset = 0;
-    p = cam->mFixedViewPos;
+    cam->m_orbit_target_yaw = 0;
+    cam->m_pitch_offset = 0;
+    cam->m_yaw_offset = 0;
+    p = cam->m_fixed_view_pos;
     if (p != 0) {
-        cam->mOrbitTargetYaw = Vec3_HorzAngle((const Vector3 *)p, &cam->pos);
+        cam->m_orbit_target_yaw = vec3_horz_angle((const Vector3 *)p, &cam->pos);
     }
-    lvl = SublevelToLevel(gCurrentSublevel);
-    if (lvl == COURSE_SNOW_MT && gLastCollectedStarId == 4) {
-        StarDanceBoundYaw(cam, DEG(120.9375), DEG(11.25));
-    } else if (lvl == COURSE_HIGH_MT && gLastCollectedStarId == 2) {
-        StarDanceBoundYaw(cam, 0, DEG(11.25));
-    } else if (lvl == COURSE_SNOW_LAND && gLastCollectedStarId == 1) {
-        StarDanceBoundYaw(cam, DEG(45), DEG(11.25));
-    } else if (lvl == COURSE_RAINBOW_CRUISE && gLastCollectedStarId == 3) {
-        StarDanceBoundYaw(cam, 0, DEG(11.25));
+    lvl = sublevel_to_level(g_current_sublevel);
+    if (lvl == COURSE_SNOW_MT && g_last_collected_star_id == 4) {
+        star_dance_bound_yaw(cam, DEG(120.9375), DEG(11.25));
+    } else if (lvl == COURSE_HIGH_MT && g_last_collected_star_id == 2) {
+        star_dance_bound_yaw(cam, 0, DEG(11.25));
+    } else if (lvl == COURSE_SNOW_LAND && g_last_collected_star_id == 1) {
+        star_dance_bound_yaw(cam, DEG(45), DEG(11.25));
+    } else if (lvl == COURSE_RAINBOW_CRUISE && g_last_collected_star_id == 3) {
+        star_dance_bound_yaw(cam, 0, DEG(11.25));
     }
     return 1;
 }
 
-void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int stepX, int stepY, int stepZ) {
-    ApproachAsymptotic(&self->x, src->x, stepX, CAM_NO_STEP_LIMIT);
-    ApproachAsymptotic(&self->y, src->y, stepY, CAM_NO_STEP_LIMIT);
-    ApproachAsymptotic(&self->z, src->z, stepZ, CAM_NO_STEP_LIMIT);
+void approach_vec3_f_asymptotic(Vector3 *self, const Vector3 *src, int step_x, int step_y, int step_z) {
+    approach_asymptotic(&self->x, src->x, step_x, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&self->y, src->y, step_y, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&self->z, src->z, step_z, CAM_NO_STEP_LIMIT);
 }
 
-extern "C" void ApproachVec3fAsymptoticUniform(void *dest, const Vector3 *src, int step) {
-    ApproachVec3fAsymptotic((Vector3 *)dest, src, step, step, step);
+extern "C" void approach_vec3_f_asymptotic_uniform(void *dest, const Vector3 *src, int step) {
+    approach_vec3_f_asymptotic((Vector3 *)dest, src, step, step, step);
 }
 
-extern "C" void Vec3fGetDistAndAngle(const Vector3 *v0, const Vector3 *v1, int *outDist,
-                                     short *outVertAng, short *outHorzAng) {
-    *outDist = Vec3_Dist(v0, v1);
-    *outVertAng = Vec3_VertAngle(v1, v0);
-    *outHorzAng = Vec3_HorzAngle(v0, v1);
+extern "C" void vec3_f_get_dist_and_angle(const Vector3 *v0, const Vector3 *v1, int *out_dist,
+                                     short *out_vert_ang, short *out_horz_ang) {
+    *out_dist = vec3_dist(v0, v1);
+    *out_vert_ang = vec3_vert_angle(v1, v0);
+    *out_horz_ang = vec3_horz_angle(v0, v1);
 }
 
-extern "C" void Vec3fSetDistAndAngle(Vector3 *res, const Vector3 *trans, fx32 mag, short ang,
-                                     short angY) {
+extern "C" void vec3_f_set_dist_and_angle(Vector3 *res, const Vector3 *trans, fx32 mag, short ang,
+                                     short ang_y) {
     Vector3 v;
     unsigned idx = (unsigned short)ang >> 4;
 
     v.x = 0;
     v.y = FX_MUL(mag, FX_SinIdx(idx));
     v.z = FX_MUL(mag, FX_CosIdx(idx));
-    Vec3_RotateYAndTranslate(res, trans, angY, &v);
+    vec3_rotate_y_and_translate(res, trans, ang_y, &v);
 }
 
-int dCamera_c::ApproachLookAtFromPlayer(u8 *data) {
+int dCamera_c::approach_look_at_from_player(u8 *data) {
     struct Vector3 v;
     int b;
-    SetVec(v, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
-           ReadUnalignedShort(data + 4) << 12);
+    set_vec(v, read_unaligned_short(data) << 12, read_unaligned_short(data + 2) << 12,
+           read_unaligned_short(data + 4) << 12);
     b = data[6] << 4;
-    VEC_Add(&v, &this->mTargetPlayer->mPos, &v);
-    ApproachVec3fAsymptoticUniform(&this->lookAt, &v, b);
+    VEC_Add(&v, &this->m_target_player->m_pos, &v);
+    approach_vec3_f_asymptotic_uniform(&this->lookAt, &v, b);
     return 1;
 }
 
-int FocusInFrontOfMario(dCamera_c *cam, u8 *rec) {
+int focus_in_front_of_mario(dCamera_c *cam, u8 *rec) {
     Vector3 v;
     Vector3 res;
     dActor_c *owner;
     int step;
-    SetVec(v, ReadUnalignedShort(rec) << 12, ReadUnalignedShort(rec + 2) << 12,
-           ReadUnalignedShort(rec + 4) << 12);
+    set_vec(v, read_unaligned_short(rec) << 12, read_unaligned_short(rec + 2) << 12,
+           read_unaligned_short(rec + 4) << 12);
     step = rec[6] << 4;
-    owner = cam->mTargetPlayer;
-    Vec3_RotateYAndTranslate(&res, &owner->mPos, owner->mAngle.y + DEG(180), &v);
-    ApproachVec3fAsymptoticUniform(&cam->lookAt, &res, step);
+    owner = cam->m_target_player;
+    vec3_rotate_y_and_translate(&res, &owner->m_pos, owner->m_angle.y + DEG(180), &v);
+    approach_vec3_f_asymptotic_uniform(&cam->lookAt, &res, step);
     return 1;
 }
 
-int dCamera_c::ApproachOrbit(u8 *data) {
-    fx32 distTarget = ReadUnalignedShort(data) << 12;
-    int distStep = data[2] << 4;
-    short vertTarget = ReadUnalignedShort(data + 3);
-    short vertDiv = data[5];
-    short horzTarget = ReadUnalignedShort(data + 6);
-    if (horzTarget == -1)
-        horzTarget = this->mOrbitTargetYaw;
-    Camera_ApproachOrbitAroundTarget(this, distTarget, distStep, vertTarget, vertDiv, horzTarget, data[8]);
+int dCamera_c::approach_orbit(u8 *data) {
+    fx32 dist_target = read_unaligned_short(data) << 12;
+    int dist_step = data[2] << 4;
+    short vert_target = read_unaligned_short(data + 3);
+    short vert_div = data[5];
+    short horz_target = read_unaligned_short(data + 6);
+    if (horz_target == -1)
+        horz_target = this->m_orbit_target_yaw;
+    camera_approach_orbit_around_target(this, dist_target, dist_step, vert_target, vert_div, horz_target, data[8]);
     return 1;
 }
 
-int CutscenePanCvar9(dCamera_c *cam, u8 *data, int frame) {
+int cutscene_pan_cvar9(dCamera_c *cam, u8 *data, int frame) {
     int dist;
     short vert, horz;
-    if (frame == gKuppaScriptFrame) {
-        cam->savedLookAt = cam->lookAt;
+    if (frame == g_kuppa_script_frame) {
+        cam->saved_look_at = cam->lookAt;
     }
-    cam->mPitchOffset -= ReadUnalignedShort(data);
-    cam->mYawOffset += ReadUnalignedShort(data + 2);
-    Vec3fGetDistAndAngle(&cam->pos, &cam->savedLookAt, &dist, &vert, &horz);
-    vert = (vert + cam->mPitchOffset);
-    horz = (horz + cam->mYawOffset);
-    Vec3fSetDistAndAngle(&cam->lookAt, &cam->pos, dist, vert, horz);
+    cam->m_pitch_offset -= read_unaligned_short(data);
+    cam->m_yaw_offset += read_unaligned_short(data + 2);
+    vec3_f_get_dist_and_angle(&cam->pos, &cam->saved_look_at, &dist, &vert, &horz);
+    vert = (vert + cam->m_pitch_offset);
+    horz = (horz + cam->m_yaw_offset);
+    vec3_f_set_dist_and_angle(&cam->lookAt, &cam->pos, dist, vert, horz);
     return 1;
 }
 
-int RotateAndMoveVec3f(dCamera_c *cam, u8 *p) {
-    Vector3 *v = &cam->mTargetPlayer->mPos;
+int rotate_and_move_vec3_f(dCamera_c *cam, u8 *p) {
+    Vector3 *v = &cam->m_target_player->m_pos;
     int dist;
     short vert;
     short horz;
 
-    Vec3fGetDistAndAngle(v, &cam->pos, &dist, &vert, &horz);
-    dist = ReadUnalignedSignedInt(p) + dist;
-    vert = (ReadUnalignedShort(p + 4) + vert);
-    horz = (ReadUnalignedShort(p + 6) + horz);
-    Vec3fSetDistAndAngle(&cam->pos, v, dist, vert, horz);
+    vec3_f_get_dist_and_angle(v, &cam->pos, &dist, &vert, &horz);
+    dist = read_unaligned_signed_int(p) + dist;
+    vert = (read_unaligned_short(p + 4) + vert);
+    horz = (read_unaligned_short(p + 6) + horz);
+    vec3_f_set_dist_and_angle(&cam->pos, v, dist, vert, horz);
     return 1;
 }
 
-int dCamera_c::ApproachFovAngle(u8 *data) {
-    short v = ReadUnalignedShort(data);
+int dCamera_c::approach_fov_angle(u8 *data) {
+    short v = read_unaligned_short(data);
     unsigned char b = data[2];
-    ApproachAngle(&this->mFovAngle, v, b, DEG(90), 0);
+    approach_angle(&this->m_fov_angle, v, b, DEG(90), 0);
     return 1;
 }
 
-int CutsceneDanceShakeFov(dCamera_c *cam, u8 *data) {
-    int v1 = ReadUnalignedShort(data);
-    int v2 = ReadUnalignedShort(data + 2);
-    int v3 = ReadUnalignedShort(data + 4);
-    cam->SetFovShake(v1, v2, v3);
+int cutscene_dance_shake_fov(dCamera_c *cam, u8 *data) {
+    int v1 = read_unaligned_short(data);
+    int v2 = read_unaligned_short(data + 2);
+    int v3 = read_unaligned_short(data + 4);
+    cam->set_fov_shake(v1, v2, v3);
     return 1;
 }
 
-int CutsceneDanceCloseupStart(dCamera_c *cam) {
+int cutscene_dance_closeup_start(dCamera_c *cam) {
     dCamera_c *camera = cam;
-    int lvl = SublevelToLevel(gCurrentSublevel);
+    int lvl = sublevel_to_level(g_current_sublevel);
 
-    if (lvl == COURSE_KAIZOKU && gLastCollectedStarId == 5) {
-        StarDanceBoundYaw(camera, 0, DEG(90));
-    } else if (lvl == COURSE_WATER_LAND && gLastCollectedStarId == 1) {
-        StarDanceBoundYaw(camera, DEG(180), DEG(112.5));
+    if (lvl == COURSE_KAIZOKU && g_last_collected_star_id == 5) {
+        star_dance_bound_yaw(camera, 0, DEG(90));
+    } else if (lvl == COURSE_WATER_LAND && g_last_collected_star_id == 1) {
+        star_dance_bound_yaw(camera, DEG(180), DEG(112.5));
     }
 
     return 1;
 }
 
-int CutsceneDanceCloseupFlyAbove(dCamera_c *cam) {
+int cutscene_dance_closeup_fly_above(dCamera_c *cam) {
     short amt = DEG(33.75);
-    int level = SublevelToLevel(gCurrentSublevel);
-    if ((level == COURSE_SNOW_LAND && gLastCollectedStarId == 6) || (level == COURSE_CLOCK_TOWER && gLastCollectedStarId == 4))
+    int level = sublevel_to_level(g_current_sublevel);
+    if ((level == COURSE_SNOW_LAND && g_last_collected_star_id == 6) || (level == COURSE_CLOCK_TOWER && g_last_collected_star_id == 4))
         amt = DEG(11.25);
-    Camera_ApproachOrbitAroundTarget(cam, FX32_CONST(800), 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
+    camera_approach_orbit_around_target(cam, FX32_CONST(800), 0xcc, amt, 0x10, cam->m_orbit_target_yaw, 8);
     return 1;
 }
 
-int CutsceneKeyDanceJumpCvar(dCamera_c *cam, u8 *rec) {
+int cutscene_key_dance_jump_cvar(dCamera_c *cam, u8 *rec) {
     Vector3 v;
     Vector3 w;
     dActor_c *owner;
     short angle;
     Vector3 *pos;
 
-    SetVec(v, ReadUnalignedShort(rec) << 12, ReadUnalignedShort(rec + 2) << 12,
-           ReadUnalignedShort(rec + 4) << 12);
-    SetVec(w, ReadUnalignedShort(rec + 6) << 12, ReadUnalignedShort(rec + 8) << 12,
-           ReadUnalignedShort(rec + 0xa) << 12);
+    set_vec(v, read_unaligned_short(rec) << 12, read_unaligned_short(rec + 2) << 12,
+           read_unaligned_short(rec + 4) << 12);
+    set_vec(w, read_unaligned_short(rec + 6) << 12, read_unaligned_short(rec + 8) << 12,
+           read_unaligned_short(rec + 0xa) << 12);
 
-    owner = cam->mTargetPlayer;
-    pos = &owner->mPos;
-    angle = owner->mAngle.y + DEG(180);
-    Vec3_RotateYAndTranslate(&cam->lookAt, pos, angle, &v);
-    Vec3_RotateYAndTranslate(&cam->pos, pos, angle, &w);
+    owner = cam->m_target_player;
+    pos = &owner->m_pos;
+    angle = owner->m_angle.y + DEG(180);
+    vec3_rotate_y_and_translate(&cam->lookAt, pos, angle, &v);
+    vec3_rotate_y_and_translate(&cam->pos, pos, angle, &w);
     return 1;
 }
 
-int CutsceneGrandStarStart(dCamera_c *cam) {
-    Vector3 offset = sGrandStarStartLookAtOffset;
+int cutscene_grand_star_start(dCamera_c *cam) {
+    Vector3 offset = s_grand_star_start_look_at_offset;
 
-    short angle = cam->mTargetPlayer->mAngle.y;
+    short angle = cam->m_target_player->m_angle.y;
     angle = (angle + DEG(180));
 
-    Vec3_RotateYAndTranslate(&cam->savedLookAt, &cam->mTargetPlayer->mPos, angle, &offset);
+    vec3_rotate_y_and_translate(&cam->saved_look_at, &cam->m_target_player->m_pos, angle, &offset);
 
-    cam->savedLookAt.y = FX32_CONST(457);
+    cam->saved_look_at.y = FX32_CONST(457);
     return 1;
 }
 
-int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
+int cutscene_grand_star_front_of_mario(dCamera_c *cam) {
     int dist;
-    short vertAng;
-    short horzAng;
+    short vert_ang;
+    short horz_ang;
 
-    Vec3fGetDistAndAngle(&cam->mTargetPlayer->mPos, &cam->savedLookAt, &dist, &vertAng, &horzAng);
-    Camera_ApproachOrbitAroundTarget(cam, dist, 0x199, vertAng, 0x20, (horzAng + DEG(25.3125)), 0x14);
+    vec3_f_get_dist_and_angle(&cam->m_target_player->m_pos, &cam->saved_look_at, &dist, &vert_ang, &horz_ang);
+    camera_approach_orbit_around_target(cam, dist, 0x199, vert_ang, 0x20, (horz_ang + DEG(25.3125)), 0x14);
     return 1;
 }
 
-int CutsceneGrandStarFocusMario(dCamera_c *cam) {
-    Vector3 *base = &cam->mTargetPlayer->mPos;
+int cutscene_grand_star_focus_mario(dCamera_c *cam) {
+    Vector3 *base = &cam->m_target_player->m_pos;
     Vector3 src;
-    SetVec(src, base->x, FX32_CONST(407) + ((base->y - FX32_CONST(307)) >> 1), base->z);
-    ApproachVec3fAsymptotic(&cam->lookAt, &src, FX32_CONST(0.5), 0xccc, FX32_CONST(0.5));
+    set_vec(src, base->x, FX32_CONST(407) + ((base->y - FX32_CONST(307)) >> 1), base->z);
+    approach_vec3_f_asymptotic(&cam->lookAt, &src, FX32_CONST(0.5), 0xccc, FX32_CONST(0.5));
     return 1;
 }
 
-int CutsceneGrandStarMarioJump(dCamera_c *cam) {
-    int yaw = cam->mTargetPlayer->mAngle.y;
+int cutscene_grand_star_mario_jump(dCamera_c *cam) {
+    int yaw = cam->m_target_player->m_angle.y;
     yaw += DEG(180);
-    cam->mTargetAngleY = yaw;
-    SetVec(cam->savedLookAt, 0, 0, 0);
+    cam->m_target_angle_y = yaw;
+    set_vec(cam->saved_look_at, 0, 0, 0);
     return 1;
 }
 
-int CutsceneGrandStarAccelCvar2(dCamera_c *cam) {
-    ApproachLinear(cam->savedLookAt.z, -FX32_CONST(40), FX32_CONST(2));
-    cam->savedLookAt.x = -FX32_CONST(5);
+int cutscene_grand_star_accel_cvar2(dCamera_c *cam) {
+    approach_linear(cam->saved_look_at.z, -FX32_CONST(40), FX32_CONST(2));
+    cam->saved_look_at.x = -FX32_CONST(5);
     return 1;
 }
 
-int CutsceneGrandStarApproachMario(dCamera_c *cam) {
-    ApproachLinear(cam->savedLookAt.z, 0, FX32_CONST(2));
+int cutscene_grand_star_approach_mario(dCamera_c *cam) {
+    approach_linear(cam->saved_look_at.z, 0, FX32_CONST(2));
 
-    cam->savedLookAt.x = 0;
+    cam->saved_look_at.x = 0;
 
-    Vector3 *target = &cam->mTargetPlayer->mPos;
+    Vector3 *target = &cam->m_target_player->m_pos;
 
-    ApproachAsymptotic(&cam->pos.x, target->x, CAM_GRAND_STAR_FOLLOW_RATE, CAM_NO_STEP_LIMIT);
-    ApproachAsymptotic(&cam->pos.z, target->z, CAM_GRAND_STAR_FOLLOW_RATE, CAM_NO_STEP_LIMIT);
-
-    return 1;
-}
-
-int CutsceneGrandStarMoveCvar2(dCamera_c *cam) {
-    short angle = cam->mTargetAngleY;
-    Vec3_RotateYAndTranslate(&cam->pos, &cam->pos, angle, &cam->savedLookAt);
-    return 1;
-}
-
-int CutsceneGrandStarFlyStart(dCamera_c *cam) {
-    SetVec(cam->savedLookAt, 0, 0, 0);
-    SetVec(cam->savedPos, 0, cam->lookAt.y - cam->mTargetPlayer->mPos.y, 0);
-    cam->mScriptParam = 0;
-    cam->mRampSpeed = 0;
+    approach_asymptotic(&cam->pos.x, target->x, CAM_GRAND_STAR_FOLLOW_RATE, CAM_NO_STEP_LIMIT);
+    approach_asymptotic(&cam->pos.z, target->z, CAM_GRAND_STAR_FOLLOW_RATE, CAM_NO_STEP_LIMIT);
 
     return 1;
 }
 
-int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
-    Vector3 offset = sGrandStarFlyLookAtGoal;
-
-    ApproachVec3fAsymptoticUniform(&cam->savedLookAt, &offset, 0xcc);
-    ApproachLinear(cam->savedPos.y, 0, FX32_CONST(2));
-    ApproachLinear(cam->savedPos.z, -FX32_CONST(200), 0x6aaa);
+int cutscene_grand_star_move_cvar2(dCamera_c *cam) {
+    short angle = cam->m_target_angle_y;
+    vec3_rotate_y_and_translate(&cam->pos, &cam->pos, angle, &cam->saved_look_at);
     return 1;
 }
 
-int CutsceneGrandStarFlyMarioOffscreen(dCamera_c *cam) {
-    ApproachLinear(cam->mRampSpeed, FX32_CONST(15), 0x199);
-    ApproachLinear(cam->savedLookAt.x, FX32_CONST(2000), cam->mRampSpeed);
-    ApproachLinear(cam->savedLookAt.y, FX32_CONST(1200), cam->mRampSpeed / 10);
-    ApproachLinear(cam->savedLookAt.z, FX32_CONST(1000), cam->mRampSpeed / 10);
-    ApproachLinear(cam->savedPos.x, 0, cam->mRampSpeed);
-    ApproachLinear(cam->savedPos.y, FX32_CONST(1200), cam->mRampSpeed >> 1);
-    ApproachLinear(cam->savedPos.z, FX32_CONST(1000), cam->mRampSpeed * 10 / 15);
+int cutscene_grand_star_fly_start(dCamera_c *cam) {
+    set_vec(cam->saved_look_at, 0, 0, 0);
+    set_vec(cam->saved_pos, 0, cam->lookAt.y - cam->m_target_player->m_pos.y, 0);
+    cam->m_script_param = 0;
+    cam->m_ramp_speed = 0;
+
     return 1;
 }
 
-extern CamPmf sCameraDefaultStateInit, sCameraDefaultStateMain, sCameraWaterSurfaceStateInit, sCameraWaterSurfaceStateMain, sCameraUnderwaterStateInit,
-    sCameraUnderwaterStateMain, sCameraFlyStateInit, sCameraFlyStateMain, sCameraCarriedStateInit, sCameraCarriedStateMain, sCameraSpinStateInit,
-    sCameraSpinStateMain, sCameraFloatStateInit, sCameraFloatStateMain, sCameraClimbStateInit, sCameraClimbStateMain, sCameraSlideStateInit,
-    sCameraSlideStateMain, sCameraCameraZoomStateInit, sCameraCameraZoomStateMain, sCameraNoControlStateInit, sCameraNoControlStateMain, sCameraEnterCannonStateInit,
-    sCameraEnterCannonStateMain, sCameraInsideCannonStateInit, sCameraInsideCannonStateMain, sCameraLookTargetStateInit, sCameraLookTargetStateMain, sCameraBehindPlayerStateInit,
-    sCameraBehindPlayerStateMain, sCameraLookAtExitStateInit, sCameraLookAtExitStateMain, sCameraTalkStateInit, sCameraTalkStateMain, sCameraFocusPlayerStateInit,
-    sCameraFocusPlayerStateMain, sCameraGrabBowserTailStateInit, sCameraGrabBowserTailStateMain;
+int cutscene_grand_star_fly_move_to_mario(dCamera_c *cam) {
+    Vector3 offset = s_grand_star_fly_look_at_goal;
 
-dCamera_c::State sCameraDefaultState = {sCameraDefaultStateInit, sCameraDefaultStateMain};
-dCamera_c::State sCameraWaterSurfaceState = {sCameraWaterSurfaceStateInit, sCameraWaterSurfaceStateMain};
-dCamera_c::State sCameraUnderwaterState = {sCameraUnderwaterStateInit, sCameraUnderwaterStateMain};
-dCamera_c::State sCameraFlyState = {sCameraFlyStateInit, sCameraFlyStateMain};
-dCamera_c::State sCameraCarriedState = {sCameraCarriedStateInit, sCameraCarriedStateMain};
-dCamera_c::State sCameraSpinState = {sCameraSpinStateInit, sCameraSpinStateMain};
-dCamera_c::State sCameraFloatState = {sCameraFloatStateInit, sCameraFloatStateMain};
-dCamera_c::State sCameraClimbState = {sCameraClimbStateInit, sCameraClimbStateMain};
-dCamera_c::State sCameraSlideState = {sCameraSlideStateInit, sCameraSlideStateMain};
-dCamera_c::State sCameraCameraZoomState = {sCameraCameraZoomStateInit, sCameraCameraZoomStateMain};
-dCamera_c::State sCameraNoControlState = {sCameraNoControlStateInit, sCameraNoControlStateMain};
-dCamera_c::State sCameraEnterCannonState = {sCameraEnterCannonStateInit, sCameraEnterCannonStateMain};
-dCamera_c::State sCameraInsideCannonState = {sCameraInsideCannonStateInit, sCameraInsideCannonStateMain};
-dCamera_c::State sCameraLookTargetState = {sCameraLookTargetStateInit, sCameraLookTargetStateMain};
-dCamera_c::State sCameraBehindPlayerState = {sCameraBehindPlayerStateInit, sCameraBehindPlayerStateMain};
-dCamera_c::State sCameraLookAtExitState = {sCameraLookAtExitStateInit, sCameraLookAtExitStateMain};
-dCamera_c::State sCameraTalkState = {sCameraTalkStateInit, sCameraTalkStateMain};
-dCamera_c::State sCameraFocusPlayerState = {sCameraFocusPlayerStateInit, sCameraFocusPlayerStateMain};
-dCamera_c::State sCameraGrabBowserTailState = {sCameraGrabBowserTailStateInit, sCameraGrabBowserTailStateMain};
+    approach_vec3_f_asymptotic_uniform(&cam->saved_look_at, &offset, 0xcc);
+    approach_linear(cam->saved_pos.y, 0, FX32_CONST(2));
+    approach_linear(cam->saved_pos.z, -FX32_CONST(200), 0x6aaa);
+    return 1;
+}
+
+int cutscene_grand_star_fly_mario_offscreen(dCamera_c *cam) {
+    approach_linear(cam->m_ramp_speed, FX32_CONST(15), 0x199);
+    approach_linear(cam->saved_look_at.x, FX32_CONST(2000), cam->m_ramp_speed);
+    approach_linear(cam->saved_look_at.y, FX32_CONST(1200), cam->m_ramp_speed / 10);
+    approach_linear(cam->saved_look_at.z, FX32_CONST(1000), cam->m_ramp_speed / 10);
+    approach_linear(cam->saved_pos.x, 0, cam->m_ramp_speed);
+    approach_linear(cam->saved_pos.y, FX32_CONST(1200), cam->m_ramp_speed >> 1);
+    approach_linear(cam->saved_pos.z, FX32_CONST(1000), cam->m_ramp_speed * 10 / 15);
+    return 1;
+}
+
+extern cam_pmf s_camera_default_state_init, s_camera_default_state_main, s_camera_water_surface_state_init, s_camera_water_surface_state_main, s_camera_underwater_state_init,
+    s_camera_underwater_state_main, s_camera_fly_state_init, s_camera_fly_state_main, s_camera_carried_state_init, s_camera_carried_state_main, s_camera_spin_state_init,
+    s_camera_spin_state_main, s_camera_float_state_init, s_camera_float_state_main, s_camera_climb_state_init, s_camera_climb_state_main, s_camera_slide_state_init,
+    s_camera_slide_state_main, s_camera_camera_zoom_state_init, s_camera_camera_zoom_state_main, s_camera_no_control_state_init, s_camera_no_control_state_main, s_camera_enter_cannon_state_init,
+    s_camera_enter_cannon_state_main, s_camera_inside_cannon_state_init, s_camera_inside_cannon_state_main, s_camera_look_target_state_init, s_camera_look_target_state_main, s_camera_behind_player_state_init,
+    s_camera_behind_player_state_main, s_camera_look_at_exit_state_init, s_camera_look_at_exit_state_main, s_camera_talk_state_init, s_camera_talk_state_main, s_camera_focus_player_state_init,
+    s_camera_focus_player_state_main, s_camera_grab_bowser_tail_state_init, s_camera_grab_bowser_tail_state_main;
+
+dCamera_c::State s_camera_default_state = {s_camera_default_state_init, s_camera_default_state_main};
+dCamera_c::State s_camera_water_surface_state = {s_camera_water_surface_state_init, s_camera_water_surface_state_main};
+dCamera_c::State s_camera_underwater_state = {s_camera_underwater_state_init, s_camera_underwater_state_main};
+dCamera_c::State s_camera_fly_state = {s_camera_fly_state_init, s_camera_fly_state_main};
+dCamera_c::State s_camera_carried_state = {s_camera_carried_state_init, s_camera_carried_state_main};
+dCamera_c::State s_camera_spin_state = {s_camera_spin_state_init, s_camera_spin_state_main};
+dCamera_c::State s_camera_float_state = {s_camera_float_state_init, s_camera_float_state_main};
+dCamera_c::State s_camera_climb_state = {s_camera_climb_state_init, s_camera_climb_state_main};
+dCamera_c::State s_camera_slide_state = {s_camera_slide_state_init, s_camera_slide_state_main};
+dCamera_c::State s_camera_camera_zoom_state = {s_camera_camera_zoom_state_init, s_camera_camera_zoom_state_main};
+dCamera_c::State s_camera_no_control_state = {s_camera_no_control_state_init, s_camera_no_control_state_main};
+dCamera_c::State s_camera_enter_cannon_state = {s_camera_enter_cannon_state_init, s_camera_enter_cannon_state_main};
+dCamera_c::State s_camera_inside_cannon_state = {s_camera_inside_cannon_state_init, s_camera_inside_cannon_state_main};
+dCamera_c::State s_camera_look_target_state = {s_camera_look_target_state_init, s_camera_look_target_state_main};
+dCamera_c::State s_camera_behind_player_state = {s_camera_behind_player_state_init, s_camera_behind_player_state_main};
+dCamera_c::State s_camera_look_at_exit_state = {s_camera_look_at_exit_state_init, s_camera_look_at_exit_state_main};
+dCamera_c::State s_camera_talk_state = {s_camera_talk_state_init, s_camera_talk_state_main};
+dCamera_c::State s_camera_focus_player_state = {s_camera_focus_player_state_init, s_camera_focus_player_state_main};
+dCamera_c::State s_camera_grab_bowser_tail_state = {s_camera_grab_bowser_tail_state_init, s_camera_grab_bowser_tail_state_main};

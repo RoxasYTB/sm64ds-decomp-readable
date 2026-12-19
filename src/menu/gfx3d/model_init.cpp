@@ -6,32 +6,32 @@
 
 #define MATERIAL_TEX_PARAM_OFFSET 0x1c
 
-void Model_Init(Ov007Model *self) {
+void model_init(Ov007Model *self) {
     ModelComponents *components = self->model;
 
     if ((self->flags & 8) == 0) {
-        dExtSimpleModel_c::LoadTexAndPal(*components->modelFile);
+        dExtSimpleModel_c::load_tex_and_pal(*components->model_file);
     }
-    ((RuntimeModel *)components)->BuildFromBmd((Desc *)components->modelFile, (ElemA *)self->transforms);
+    ((RuntimeModel *)components)->build_from_bmd((Desc *)components->model_file, (ElemA *)self->transforms);
     if ((self->flags & 4) != 0) {
-        Model_SetBlendBuffer((int *)components, (int)self->blendBuffer);
+        model_set_blend_buffer((int *)components, (int)self->blend_buffer);
     }
-    Model_ResetPlacement(self);
+    model_reset_placement(self);
 
     {
-        int materialCount = self->model->modelFile->numMaterials;
+        int material_count = self->model->model_file->num_materials;
         int i = 0;
-        if (materialCount > 0) {
+        if (material_count > 0) {
             do {
-                self->materialTexParams[i] =
-                    *(int *)((unsigned char *)self->model->materials + i * (int)sizeof(struct BMD_Material) + MATERIAL_TEX_PARAM_OFFSET);
+                self->material_tex_params[i] =
+                    *(int *)((unsigned char *)self->model->materials + i * (int)sizeof(struct BMDMaterial) + MATERIAL_TEX_PARAM_OFFSET);
                 i++;
-            } while (i < materialCount);
+            } while (i < material_count);
         }
     }
 
     self->visible = 1;
-    self->animTick = 1;
-    self->blendFrameCount = 0;
-    self->blendFrames = self->blendFrameCount;
+    self->anim_tick = 1;
+    self->blend_frame_count = 0;
+    self->blend_frames = self->blend_frame_count;
 }

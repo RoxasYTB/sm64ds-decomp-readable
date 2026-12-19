@@ -57,245 +57,245 @@ enum KuppaScriptCommand {
 #define KS_SOUND_GROUP_CASTLE_FALL 0x26
 
 extern "C" {
-void LoadLevelNoReturn(int levelID, u32 entrance, u32 arg2, u32 arg3);
-int GetSoundMode();
-void SetSoundMode(int mode);
+void load_level_no_return(int level_id, u32 entrance, u32 arg2, u32 arg3);
+int get_sound_mode();
+void set_sound_mode(int mode);
 }
-int RunCameraCommand(dCamera_c *camera, u8 *command, int first, int last);
+int run_camera_command(dCamera_c *camera, u8 *command, int first, int last);
 #include "menu/message/message_screen.h"
 #include "game/game_mode.h"
 #include "game/stage/area_ids.h"
 
 #define KS_CMD_BYTE_8      8
 #define KS_CASTLE_FALL_FLAGS1_CLEAR 0x204
-void RestoreSoundPlayerLimits();
-void CollectStarInLevel(s8 levelID, s32 starID);
-void DisableSoundPlayersForCredits();
-u8 GetStarCameraSetting(s32 star);
+void restore_sound_player_limits();
+void collect_star_in_level(s8 level_id, s32 star_id);
+void disable_sound_players_for_credits();
+u8 get_star_camera_setting(s32 star);
 
-extern u8 *gRunningKuppaScript;
-extern u8 *gSavedKuppaScript;
-u16 gKuppaScriptFrame;
-u8 gKuppaScriptNumPlayers;
-u32 gKuppaScriptPlayerIDs[KS_NUM_SCRIPT_PLAYERS];
-u32 gDemoActorIDs[KS_NUM_DEMO_ACTORS];
+extern u8 *g_running_kuppa_script;
+extern u8 *g_saved_kuppa_script;
+u16 g_kuppa_script_frame;
+u8 g_kuppa_script_num_players;
+u32 g_kuppa_script_player_i_ds[KS_NUM_SCRIPT_PLAYERS];
+u32 g_demo_actor_i_ds[KS_NUM_DEMO_ACTORS];
 
-extern u8 gNumPlayers;
-extern s8 gLastCollectedStarId;
-extern u8 gLocalPlayerId;
-extern u8 gGameMode;
-extern daPly_c *gPlayers[];
-extern u32 gNextActorUpdateMask;
-extern dFdBrightness_c *gTransitionFader;
-extern dFdBrightness_c *gSceneFader;
-extern u8 gMainScreenLayers;
-extern u8 gMsgScriptCloseRequest;
-extern s8 gNextSublevel;
-extern PadData gPadData[];
-extern dCamera_c *gCamera;
-extern int gWaterfallSoundsDisabled[];
+extern u8 g_num_players;
+extern s8 g_last_collected_star_id;
+extern u8 g_local_player_id;
+extern u8 g_game_mode;
+extern daPly_c *g_players[];
+extern u32 g_next_actor_update_mask;
+extern dFdBrightness_c *g_transition_fader;
+extern dFdBrightness_c *g_scene_fader;
+extern u8 g_main_screen_layers;
+extern u8 g_msg_script_close_request;
+extern s8 g_next_sublevel;
+extern PadData g_pad_data[];
+extern dCamera_c *g_camera;
+extern int g_waterfall_sounds_disabled[];
 
 #define KS_S16(v) ((v) & 0xff), (((v) >> 8) & 0xff)
 #define KS_PTR(p) (u32) & (p) & 0xff, ((u32) & (p) >> 8) & 0xff, ((u32) & (p) >> 16) & 0xff, ((u32) & (p) >> 24) & 0xff
 
-u8 sCutsceneIntroEnd[] = {6,    KS_SCENE_FADE, KS_S16(0),  KS_S16(29), 7,
+u8 s_cutscene_intro_end[] = {6,    KS_SCENE_FADE, KS_S16(0),  KS_S16(29), 7,
                           0x03, KS_S16(30),    KS_S16(30), 0x02,       0};
 
-u8 sCutsceneDanceDefault[] = {
+u8 s_cutscene_dance_default[] = {
     14,   KS_CAMERA, KS_S16(0), KS_S16(20), 0x12,       0x00,       0x00,      0x64,
     0x00, 0x9c,      0xff,      0x33,       16,         KS_CAMERA,  KS_S16(0), KS_S16(9999),
     0x14, 0x58,      0x02,      0x4c,       0x00,       0x10,       0x10,      0x00,
     0x00, 0x00,      13,        KS_CAMERA,  KS_S16(30), KS_S16(30), 0x18,      0x00,
     0x02, 0x28,      0x00,      0x00,       0x80,       0};
-CutsceneSplinePoint sEndingMarioToPeachFocusPoints[] = {
+CutsceneSplinePoint s_ending_mario_to_peach_focus_points[] = {
     {0, 50, -37, 1020, 668}, {1, 20, -36, 1012, 670}, {2, 20, -24, 1006, 785},
     {3, 20, 28, 1002, 776},  {4, 24, 45, 1013, 738},  {-1, 0, 56, 1071, 754},
 };
-CutsceneSpline sEndingMarioToPeachFocus = {6, sEndingMarioToPeachFocusPoints};
-CutsceneSplinePoint sTHIWigglerCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ending_mario_to_peach_focus = {6, s_ending_mario_to_peach_focus_points};
+CutsceneSplinePoint s_thi_wiggler_credits_spline_focus_points[] = {
     {1, 50, -1053, 2512, -928}, {2, 50, -1234, 2377, -114}, {0, 50, -758, 2147, 1054},
     {0, 0, -758, 2147, 1054},   {0, 0, -758, 2147, 1054},   {-1, 0, -758, 2147, 1054},
 };
-CutsceneSpline sTHIWigglerCreditsSplineFocus = {6, sTHIWigglerCreditsSplineFocusPoints};
-CutsceneSplinePoint sEndingMarioToPeachPosPoints[] = {
+CutsceneSpline s_thi_wiggler_credits_spline_focus = {6, s_thi_wiggler_credits_spline_focus_points};
+CutsceneSplinePoint s_ending_mario_to_peach_pos_points[] = {
     {0, 0, -130, 1111, 185}, {1, 0, -131, 1052, 180}, {2, 0, -271, 1008, 349},
     {3, 0, -439, 1043, 602}, {4, 0, -433, 1040, 880}, {-1, 0, -465, 1062, 811},
 };
-CutsceneSpline sEndingMarioToPeachPos = {6, sEndingMarioToPeachPosPoints};
-CutsceneSplinePoint sTHIWigglerCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ending_mario_to_peach_pos = {6, s_ending_mario_to_peach_pos_points};
+CutsceneSplinePoint s_thi_wiggler_credits_spline_positions_points[] = {
     {1, 0, -1411, 2474, -1276}, {2, 0, -1606, 2479, -434}, {0, 0, -1170, 2122, 1337},
     {0, 0, -1170, 2122, 1337},  {0, 0, -1170, 2122, 1337}, {-1, 0, -1170, 2122, 1337},
 };
-CutsceneSpline sTHIWigglerCreditsSplinePositions = {6, sTHIWigglerCreditsSplinePositionsPoints};
-CutsceneSplinePoint sCCMOutsideCreditsSplineFocusPoints[] = {
+CutsceneSpline s_thi_wiggler_credits_spline_positions = {6, s_thi_wiggler_credits_spline_positions_points};
+CutsceneSplinePoint s_ccm_outside_credits_spline_focus_points[] = {
     {1, 50, 1003, -1480, 5170},  {2, 50, -2050, -1600, 4248}, {3, 50, -3957, -1401, 3426},
     {0, 50, -4730, -1215, 1795}, {0, 0, -4730, -1215, 1795},  {0, 0, -4730, -1215, 1795},
     {-1, 0, -4730, -1215, 1795},
 };
-CutsceneSpline sCCMOutsideCreditsSplineFocus = {7, sCCMOutsideCreditsSplineFocusPoints};
-CutsceneSplinePoint sBBHCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ccm_outside_credits_spline_focus = {7, s_ccm_outside_credits_spline_focus_points};
+CutsceneSplinePoint s_bbh_credits_spline_positions_points[] = {
     {1, 0, 1088, 341, 2447},   {2, 0, 1338, 610, 2808},  {3, 0, 2267, 1612, 2966},
     {0, 0, 2296, 1913, 2990},  {0, 0, 2296, 1913, 2990}, {0, 0, 2296, 1913, 2990},
     {-1, 0, 2296, 1913, 2990},
 };
-CutsceneSpline sBBHCreditsSplinePositions = {7, sBBHCreditsSplinePositionsPoints};
-CutsceneSplinePoint sCCMOutsideCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_bbh_credits_spline_positions = {7, s_bbh_credits_spline_positions_points};
+CutsceneSplinePoint s_ccm_outside_credits_spline_positions_points[] = {
     {1, 0, 1452, -1390, 5307},   {2, 0, -1588, -1537, 4406}, {3, 0, -3852, -1448, 3913},
     {0, 0, -5199, -1366, 1886},  {0, 0, -5199, -1366, 1886}, {0, 0, -5199, -1366, 1886},
     {-1, 0, -5199, -1366, 1886},
 };
-CutsceneSpline sCCMOutsideCreditsSplinePositions = {7, sCCMOutsideCreditsSplinePositionsPoints};
-CutsceneSplinePoint sSLCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ccm_outside_credits_spline_positions = {7, s_ccm_outside_credits_spline_positions_points};
+CutsceneSplinePoint s_sl_credits_spline_focus_points[] = {
     {0, 50, 875, 6411, 5763}, {0, 50, 1659, 4951, 3313}, {0, 50, 2630, 3565, 1215},
     {0, 50, 2417, 4056, 639}, {0, 0, 2417, 4056, 639},   {0, 0, 2417, 4056, 639},
     {-1, 0, 2417, 4056, 639},
 };
-CutsceneSpline sSLCreditsSplineFocus = {7, sSLCreditsSplineFocusPoints};
-CutsceneSplinePoint sSLCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_sl_credits_spline_focus = {7, s_sl_credits_spline_focus_points};
+CutsceneSplinePoint s_sl_credits_spline_positions_points[] = {
     {0, 0, 939, 6654, 6196},  {0, 0, 1873, 5160, 3714}, {0, 0, 3120, 3564, 1314},
     {0, 0, 2881, 4231, 573},  {0, 0, 2881, 4231, 573},  {0, 0, 2881, 4231, 573},
     {-1, 0, 2881, 4231, 573},
 };
-CutsceneSpline sSLCreditsSplinePositions = {7, sSLCreditsSplinePositionsPoints};
-CutsceneSplinePoint sWDWCreditsSplineFocusPoints[] = {
+CutsceneSpline s_sl_credits_spline_positions = {7, s_sl_credits_spline_positions_points};
+CutsceneSplinePoint s_wdw_credits_spline_focus_points[] = {
     {0, 50, 3637, 2460, 3294},  {0, 50, 1984, 2067, 918},  {0, 50, 1941, 2255, -261},
     {0, 50, 1779, 2587, -1158}, {0, 0, 1779, 2587, -1158}, {0, 0, 1779, 2587, -1158},
     {-1, 0, 1779, 2587, -1158},
 };
-CutsceneSpline sWDWCreditsSplineFocus = {7, sWDWCreditsSplineFocusPoints};
-CutsceneSplinePoint sWDWCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_wdw_credits_spline_focus = {7, s_wdw_credits_spline_focus_points};
+CutsceneSplinePoint s_wdw_credits_spline_positions_points[] = {
     {0, 0, 3927, 2573, 3685},  {0, 0, 2389, 2054, 1210}, {0, 0, 2309, 2069, 22},
     {0, 0, 2122, 2271, -979},  {0, 0, 2122, 2271, -979}, {0, 0, 2122, 2271, -979},
     {-1, 0, 2122, 2271, -979},
 };
-CutsceneSpline sWDWCreditsSplinePositions = {7, sWDWCreditsSplinePositionsPoints};
-CutsceneSplinePoint sTTCCreditsSplineFocusPoints[] = {
+CutsceneSpline s_wdw_credits_spline_positions = {7, s_wdw_credits_spline_positions_points};
+CutsceneSplinePoint s_ttc_credits_spline_focus_points[] = {
     {1, 50, -1554, 742, -1063}, {2, 50, -1245, 571, -1102}, {3, 50, -1220, 603, -1151},
     {0, 50, -1412, 520, -1053}, {0, 0, -1412, 520, -1053},  {0, 0, -1412, 520, -1053},
     {-1, 0, -1412, 520, -1053},
 };
-CutsceneSpline sTTCCreditsSplineFocus = {7, sTTCCreditsSplineFocusPoints};
-CutsceneSplinePoint sTTCCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ttc_credits_spline_focus = {7, s_ttc_credits_spline_focus_points};
+CutsceneSplinePoint s_ttc_credits_spline_positions_points[] = {
     {1, 0, -1724, 277, -994},   {2, 0, -1720, 456, -995},  {3, 0, -1655, 810, -1014},
     {0, 0, -1753, 883, -1009},  {0, 0, -1753, 883, -1009}, {0, 0, -1753, 883, -1009},
     {-1, 0, -1753, 883, -1009},
 };
-CutsceneSpline sTTCCreditsSplinePositions = {7, sTTCCreditsSplinePositionsPoints};
-CutsceneSplinePoint sRRCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ttc_credits_spline_positions = {7, s_ttc_credits_spline_positions_points};
+CutsceneSplinePoint s_rr_credits_spline_focus_points[] = {
     {0, 50, -1376, 3885, -81},  {0, 50, -146, 3343, -734}, {0, 50, 1570, 3446, -1415},
     {0, 50, 2794, 3627, -3218}, {0, 0, 2794, 3627, -3218}, {0, 0, 2794, 3627, -3218},
     {-1, 0, 2794, 3627, -3218},
 };
-CutsceneSpline sRRCreditsSplineFocus = {7, sRRCreditsSplineFocusPoints};
-CutsceneSplinePoint sRRCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_rr_credits_spline_focus = {7, s_rr_credits_spline_focus_points};
+CutsceneSplinePoint s_rr_credits_spline_positions_points[] = {
     {0, 0, -1818, 4036, 97},    {0, 0, -575, 3460, -505},  {0, 0, 1191, 3611, -1134},
     {0, 0, 2701, 3777, -3686},  {0, 0, 2701, 3777, -3686}, {0, 0, 2701, 3777, -3686},
     {-1, 0, 2701, 3777, -3686},
 };
-CutsceneSpline sRRCreditsSplinePositions = {7, sRRCreditsSplinePositionsPoints};
-CutsceneSplinePoint sEndingLookAtSkyFocusPoints[] = {
+CutsceneSpline s_rr_credits_spline_positions = {7, s_rr_credits_spline_positions_points};
+CutsceneSplinePoint s_ending_look_at_sky_focus_points[] = {
     {0, 50, 484, 1468, 1112}, {0, 73, 479, 1472, 1108}, {0, 50, 351, 1817, 1082},
     {0, 51, 351, 1922, 1402}, {0, 0, 636, 2027, 1585},  {0, 0, 636, 2027, 1585},
     {-1, 0, 636, 2027, 1585},
 };
-CutsceneSpline sEndingLookAtSkyFocus = {7, sEndingLookAtSkyFocusPoints};
-CutsceneSplinePoint sBBHCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ending_look_at_sky_focus = {7, s_ending_look_at_sky_focus_points};
+CutsceneSplinePoint s_bbh_credits_spline_focus_points[] = {
     {1, 50, 1160, 263, 1958},  {2, 50, 1034, 472, 2436}, {3, 50, 1915, 1833, 2688},
     {0, 50, 2134, 2316, 2742}, {0, 0, 2134, 2316, 2742}, {0, 0, 2134, 2316, 2742},
     {-1, 0, 2134, 2316, 2742},
 };
-CutsceneSpline sBBHCreditsSplineFocus = {7, sBBHCreditsSplineFocusPoints};
-CutsceneSplinePoint sDDDSubCreditsSplineFocusPoints[] = {
+CutsceneSpline s_bbh_credits_spline_focus = {7, s_bbh_credits_spline_focus_points};
+CutsceneSplinePoint s_ddd_sub_credits_spline_focus_points[] = {
     {0, 50, 8350, 3429, 4798}, {0, 50, 8165, 2084, 4557}, {0, 50, 8612, 1995, 3068},
     {0, 50, 9117, 1906, 1012}, {0, 50, 8032, 2131, 174},  {0, 0, 8032, 2131, 174},
     {0, 0, 8032, 2131, 174},   {-1, 0, 8032, 2131, 174},
 };
-CutsceneSpline sDDDSubCreditsSplineFocus = {8, sDDDSubCreditsSplineFocusPoints};
-CutsceneSplinePoint sJRBCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ddd_sub_credits_spline_focus = {8, s_ddd_sub_credits_spline_focus_points};
+CutsceneSplinePoint s_jrb_credits_spline_positions_points[] = {
     {0, 0, 5538, -4272, 2376}, {0, 0, 5997, -3303, 2261},  {0, 0, 6345, -3255, 2179},
     {0, 0, 6345, -3255, 2179}, {0, 0, 6143, -3259, 2198},  {0, 0, 6143, -3259, 2198},
     {0, 0, 6143, -3259, 2198}, {-1, 0, 6143, -3259, 2198},
 };
-CutsceneSpline sJRBCreditsSplinePositions = {8, sJRBCreditsSplinePositionsPoints};
-CutsceneSplinePoint sCCMSlideCreditsSplineFocusPoints[] = {
+CutsceneSpline s_jrb_credits_spline_positions = {8, s_jrb_credits_spline_positions_points};
+CutsceneSplinePoint s_ccm_slide_credits_spline_focus_points[] = {
     {0, 50, -5911, 6758, -5908}, {1, 50, -5911, 6758, -5908}, {2, 50, -5652, 6814, -5968},
     {3, 50, -5277, 6801, -6043}, {0, 50, -5179, 6804, -6060}, {0, 0, -5179, 6804, -6060},
     {0, 0, -5179, 6804, -6060},  {-1, 0, -5179, 6804, -6060},
 };
-CutsceneSpline sCCMSlideCreditsSplineFocus = {8, sCCMSlideCreditsSplineFocusPoints};
-CutsceneSplinePoint sDDDSubCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ccm_slide_credits_spline_focus = {8, s_ccm_slide_credits_spline_focus_points};
+CutsceneSplinePoint s_ddd_sub_credits_spline_positions_points[] = {
     {0, 0, 8494, 3417, 5277}, {0, 0, 8386, 2428, 4845}, {0, 0, 8845, 2059, 3506},
     {0, 0, 9519, 1894, 1309}, {0, 0, 8482, 2020, 362},  {0, 0, 8482, 2020, 362},
     {0, 0, 8482, 2020, 362},  {-1, 0, 8482, 2020, 362},
 };
-CutsceneSpline sDDDSubCreditsSplinePositions = {8, sDDDSubCreditsSplinePositionsPoints};
-CutsceneSplinePoint sCCMSlideCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ddd_sub_credits_spline_positions = {8, s_ddd_sub_credits_spline_positions_points};
+CutsceneSplinePoint s_ccm_slide_credits_spline_positions_points[] = {
     {0, 0, -6324, 6745, -5626}, {1, 0, -6324, 6745, -5626},  {2, 0, -6108, 6762, -5770},
     {3, 0, -5771, 6787, -5962}, {0, 0, -5672, 6790, -5979},  {0, 0, -5672, 6790, -5979},
     {0, 0, -5672, 6790, -5979}, {-1, 0, -5672, 6790, -5979},
 };
-CutsceneSpline sCCMSlideCreditsSplinePositions = {8, sCCMSlideCreditsSplinePositionsPoints};
-CutsceneSplinePoint sJRBCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ccm_slide_credits_spline_positions = {8, s_ccm_slide_credits_spline_positions_points};
+CutsceneSplinePoint s_jrb_credits_spline_focus_points[] = {
     {0, 50, 5261, -4683, 2443}, {0, 50, 5726, -3675, 2456}, {0, 50, 6268, -2817, 2409},
     {0, 50, 6596, -2866, 2369}, {0, 50, 7176, -3053, 2043}, {0, 0, 7176, -3053, 2043},
     {0, 0, 7176, -3053, 2043},  {-1, 0, 7176, -3053, 2043},
 };
-CutsceneSpline sJRBCreditsSplineFocus = {8, sJRBCreditsSplineFocusPoints};
-CutsceneSplinePoint sBoBCreditsSplineFocusPoints[] = {
+CutsceneSpline s_jrb_credits_spline_focus = {8, s_jrb_credits_spline_focus_points};
+CutsceneSplinePoint s_bo_b_credits_spline_focus_points[] = {
     {0, 30, 5817, 3306, 4507}, {0, 40, 4025, 3378, 1593},  {0, 50, 1088, 2652, -2205},
     {0, 60, 205, 3959, -3517}, {0, 60, 1231, 4400, -5649}, {0, 0, 1231, 4400, -5649},
     {0, 0, 1231, 4400, -5649}, {-1, 0, 1231, 4400, -5649},
 };
-CutsceneSpline sBoBCreditsSplineFocus = {8, sBoBCreditsSplineFocusPoints};
-CutsceneSplinePoint sSACreditsSplineFocusPoints[] = {
+CutsceneSpline s_bo_b_credits_spline_focus = {8, s_bo_b_credits_spline_focus_points};
+CutsceneSplinePoint s_sa_credits_spline_focus_points[] = {
     {0, 50, -175, -594, -142}, {1, 50, -175, -594, -142}, {2, 50, -195, -956, -92},
     {3, 50, -572, -956, -150}, {0, 50, -307, -956, -537}, {0, 0, -307, -956, -537},
     {0, 0, -307, -956, -537},  {-1, 0, -307, -956, -537},
 };
-CutsceneSpline sSACreditsSplineFocus = {8, sSACreditsSplineFocusPoints};
-CutsceneSplinePoint sSACreditsSplinePositionsPoints[] = {
+CutsceneSpline s_sa_credits_spline_focus = {8, s_sa_credits_spline_focus_points};
+CutsceneSplinePoint s_sa_credits_spline_positions_points[] = {
     {0, 0, -295, -396, -585}, {1, 0, -295, -396, -585}, {2, 0, -292, -856, -573},
     {3, 0, -312, -856, -541}, {0, 0, 175, -856, -654},  {0, 0, 175, -856, -654},
     {0, 0, 175, -856, -654},  {-1, 0, 175, -856, -654},
 };
-CutsceneSpline sSACreditsSplinePositions = {8, sSACreditsSplinePositionsPoints};
-CutsceneSplinePoint sCotMCCreditsSplineFocusPoints[] = {
+CutsceneSpline s_sa_credits_spline_positions = {8, s_sa_credits_spline_positions_points};
+CutsceneSplinePoint s_cot_mc_credits_spline_focus_points[] = {
     {0, 50, -176, 483, 2092},  {0, 50, -122, 392, 1019}, {0, 50, -268, 450, -792},
     {0, 50, -172, 399, -2046}, {0, 50, -51, 355, -3420}, {0, 0, -51, 355, -3420},
     {0, 0, -51, 355, -3420},   {-1, 0, -51, 355, -3420},
 };
-CutsceneSpline sCotMCCreditsSplineFocus = {8, sCotMCCreditsSplineFocusPoints};
-CutsceneSplinePoint sBoBCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_cot_mc_credits_spline_focus = {8, s_cot_mc_credits_spline_focus_points};
+CutsceneSplinePoint s_bo_b_credits_spline_positions_points[] = {
     {1, 0, 5984, 3255, 4975},  {2, 0, 4423, 3315, 1888},  {3, 0, 776, 2740, -1825},
     {4, 0, -146, 3894, -3167}, {0, 0, 741, 4387, -5474},  {0, 0, 741, 4387, -5474},
     {0, 0, 741, 4387, -5474},  {-1, 0, 741, 4387, -5474},
 };
-CutsceneSpline sBoBCreditsSplinePositions = {8, sBoBCreditsSplinePositionsPoints};
-CutsceneSplinePoint sEndingLookUpAtCastlePoints[] = {
+CutsceneSpline s_bo_b_credits_spline_positions = {8, s_bo_b_credits_spline_positions_points};
+CutsceneSplinePoint s_ending_look_up_at_castle_points[] = {
     {0, 10, 49, 1050, 623},   {1, 10, 49, 1050, 623},   {2, 10, 49, 1050, 623},
     {3, 50, 49, 1050, 623},   {4, 50, -35, 1253, 677},  {5, 50, -112, 1345, 655},
     {6, 50, -183, 1394, 659}, {-1, 0, -183, 1394, 659},
 };
-CutsceneSpline sEndingLookUpAtCastle = {8, sEndingLookUpAtCastlePoints};
-CutsceneSplinePoint sWFCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ending_look_up_at_castle = {8, s_ending_look_up_at_castle_points};
+CutsceneSplinePoint s_wf_credits_spline_focus_points[] = {
     {1, 30, -249, 1484, 2153},  {2, 40, -200, 2470, 4082},  {3, 40, 4200, 3916, 370},
     {4, 40, 1523, 4976, -1072}, {0, 40, 1523, 4976, -1072}, {0, 0, 1523, 4976, -1072},
     {0, 0, 1523, 4976, -1072},  {-1, 0, 1523, 4976, -1072},
 };
-CutsceneSpline sWFCreditsSplineFocus = {8, sWFCreditsSplineFocusPoints};
-CutsceneSplinePoint sCotMCCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_wf_credits_spline_focus = {8, s_wf_credits_spline_focus_points};
+CutsceneSplinePoint s_cot_mc_credits_spline_positions_points[] = {
     {0, 0, -296, 495, 1607},  {0, 0, -430, 541, 654},   {0, 0, -466, 601, -359},
     {0, 0, -217, 433, -1549}, {0, 0, -95, 366, -2922},  {0, 0, -95, 366, -2922},
     {0, 0, -95, 366, -2922},  {-1, 0, -95, 366, -2922},
 };
-CutsceneSpline sCotMCCreditsSplinePositions = {8, sCotMCCreditsSplinePositionsPoints};
-CutsceneSplinePoint sWFCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_cot_mc_credits_spline_positions = {8, s_cot_mc_credits_spline_positions_points};
+CutsceneSplinePoint s_wf_credits_spline_positions_points[] = {
     {0, 0, -301, 1399, 2643},  {0, 0, -182, 2374, 4572},   {0, 0, 4696, 3864, 413},
     {0, 0, 1738, 4891, -1516}, {0, 0, 1783, 4891, -1516},  {0, 0, 1783, 4891, -1516},
     {0, 0, 1783, 4891, -1516}, {-1, 0, 1783, 4891, -1516},
 };
-CutsceneSpline sWFCreditsSplinePositions = {8, sWFCreditsSplinePositionsPoints};
-u8 sCutsceneDanceCloseup[] = {
+CutsceneSpline s_wf_credits_spline_positions = {8, s_wf_credits_spline_positions_points};
+u8 s_cutscene_dance_closeup[] = {
     7,         KS_CAMERA,    KS_S16(0), KS_S16(0),  0x19,         14,         KS_CAMERA,
     KS_S16(0), KS_S16(9999), 0x12,      0x00,       0x00,         0x7d,       0x00,
     0x00,      0x00,         0x33,      7,          KS_CAMERA,    KS_S16(0),  KS_S16(22),
@@ -305,111 +305,111 @@ u8 sCutsceneDanceCloseup[] = {
     0x1c,      0x3e,         0x01,      13,         KS_CAMERA,    KS_S16(30), KS_S16(30),
     0x18,      0x00,         0x03,      0x30,       0x00,         0x00,       0x80,
     0};
-CutsceneSplinePoint sVolcanoCreditsSplineFocusPoints[] = {
+CutsceneSplinePoint s_volcano_credits_spline_focus_points[] = {
     {0, 50, -1500, 757, 1251}, {0, 50, -1401, 439, 431},  {0, 50, -749, 270, -532},
     {0, 50, -396, 270, -1363}, {0, 50, -321, 143, -2151}, {0, 50, 1002, 460, -694},
     {0, 0, 1002, 460, -694},   {0, 0, 1002, 460, -694},   {-1, 0, 1002, 460, -694},
 };
-CutsceneSpline sVolcanoCreditsSplineFocus = {9, sVolcanoCreditsSplineFocusPoints};
-CutsceneSplinePoint sVolcanoCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_volcano_credits_spline_focus = {9, s_volcano_credits_spline_focus_points};
+CutsceneSplinePoint s_volcano_credits_spline_positions_points[] = {
     {0, 0, -1445, 1094, 1617}, {0, 0, -1509, 649, 871},  {0, 0, -1133, 420, -248},
     {0, 0, -778, 359, -1052},  {0, 0, -565, 260, -1730}, {0, 0, 1274, 473, -275},
     {0, 0, 1274, 473, -275},   {0, 0, 1274, 473, -275},  {-1, 0, 1274, 473, -275},
 };
-CutsceneSpline sVolcanoCreditsSplinePositions = {9, sVolcanoCreditsSplinePositionsPoints};
-CutsceneSplinePoint sSSLCreditsSplineFocusPoints[] = {
+CutsceneSpline s_volcano_credits_spline_positions = {9, s_volcano_credits_spline_positions_points};
+CutsceneSplinePoint s_ssl_credits_spline_focus_points[] = {
     {0, 50, -4083, 4277, -4745}, {0, 50, -2975, 2574, -4759}, {0, 50, -2343, 736, -6088},
     {0, 50, -535, 572, -6755},   {0, 50, 1311, 597, -6427},   {0, 50, 2448, 612, -5884},
     {0, 0, 2448, 612, -5884},    {0, 0, 2448, 612, -5884},    {-1, 0, 2448, 612, -5884},
 };
-CutsceneSpline sSSLCreditsSplineFocus = {9, sSSLCreditsSplineFocusPoints};
-CutsceneSplinePoint sSSLCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ssl_credits_spline_focus = {9, s_ssl_credits_spline_focus_points};
+CutsceneSplinePoint s_ssl_credits_spline_positions_points[] = {
     {0, 0, -4262, 4658, -5015}, {0, 0, -3274, 2963, -4661}, {0, 0, -2568, 812, -6528},
     {0, 0, -414, 660, -7232},   {0, 0, 1466, 660, -6898},   {0, 0, 2724, 660, -6298},
     {0, 0, 2724, 660, -6298},   {0, 0, 2724, 660, -6298},   {-1, 0, 2724, 660, -6298},
 };
-CutsceneSpline sSSLCreditsSplinePositions = {9, sSSLCreditsSplinePositionsPoints};
-CutsceneSplinePoint sTTMCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ssl_credits_spline_positions = {9, s_ssl_credits_spline_positions_points};
+CutsceneSplinePoint s_ttm_credits_spline_focus_points[] = {
     {1, 50, 751, 2434, 318},    {2, 50, 768, 2382, 603},    {3, 60, 3115, 2086, 1969},
     {4, 30, 6370, -3108, 4727}, {5, 50, 4172, -3385, 4001}, {0, 50, 4172, -3385, 4001},
     {0, 0, 4172, -3385, 4001},  {0, 0, 4172, -3385, 4001},  {-1, 0, 4172, -3385, 4001},
 };
-CutsceneSpline sTTMCreditsSplineFocus = {9, sTTMCreditsSplineFocusPoints};
-CutsceneSplinePoint sTTMCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ttm_credits_spline_focus = {9, s_ttm_credits_spline_focus_points};
+CutsceneSplinePoint s_ttm_credits_spline_positions_points[] = {
     {0, 0, 386, 2535, 644},    {0, 0, 1105, 2576, 918},   {0, 0, 3565, 2261, 2098},
     {0, 0, 6715, -2791, 4554}, {0, 0, 3917, -3130, 3656}, {0, 0, 3917, -3130, 3656},
     {0, 0, 3917, -3130, 3656}, {0, 0, 3917, -3130, 3656}, {-1, 0, 3917, -3130, 3656},
 };
-CutsceneSpline sTTMCreditsSplinePositions = {9, sTTMCreditsSplinePositionsPoints};
-CutsceneSplinePoint gEndWavingFocusPoints[] = {
+CutsceneSpline s_ttm_credits_spline_positions = {9, s_ttm_credits_spline_positions_points};
+CutsceneSplinePoint g_end_waving_focus_points[] = {
     {0, 50, 18, 1013, 585},    {0, 101, 17, 1037, 588},   {0, 100, 16, 1061, 592},
     {0, 101, -54, 1053, 2243}, {0, 100, -84, 1575, 4740}, {0, 50, -156, 1718, 7086},
     {0, 0, -156, 1718, 7086},  {0, 0, -156, 1718, 7086},  {0, 0, -156, 1718, 7086},
 };
-CutsceneSpline gEndWavingFocus = {9, gEndWavingFocusPoints};
-CutsceneSplinePoint gEndWavingPosPoints[] = {
+CutsceneSpline g_end_waving_focus = {9, g_end_waving_focus_points};
+CutsceneSplinePoint g_end_waving_pos_points[] = {
     {0, 0, -5, 975, 1083},    {0, 0, -5, 975, 1083},    {0, 0, -5, 975, 1083},
     {0, 0, -76, 1067, 2742},  {0, 0, -105, 1576, 5240}, {0, 0, -177, 1709, 7586},
     {0, 0, -177, 1709, 7586}, {0, 0, -177, 1709, 7586}, {0, 0, -177, 1709, 7586},
 };
-CutsceneSpline gEndWavingPos = {9, gEndWavingPosPoints};
-CutsceneSplinePoint sHMCCreditsSplineFocusPoints[] = {
+CutsceneSpline g_end_waving_pos = {9, g_end_waving_pos_points};
+CutsceneSplinePoint s_hmc_credits_spline_focus_points[] = {
     {1, 80, -5952, 1884, -6376}, {1, 70, -5952, 1884, -6376}, {1, 70, -5952, 1884, -6376},
     {2, 58, -5891, 1711, -5283}, {3, 30, -5835, 1804, -1279}, {4, 31, -5546, 794, -777},
     {0, 31, -5548, -85, -572},   {0, 0, -5548, -85, -572},    {0, 0, -5548, -85, -572},
     {-1, 0, -5548, -85, -572},
 };
-CutsceneSpline sHMCCreditsSplineFocus = {10, sHMCCreditsSplineFocusPoints};
-CutsceneSplinePoint sHMCCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_hmc_credits_spline_focus = {10, s_hmc_credits_spline_focus_points};
+CutsceneSplinePoint s_hmc_credits_spline_positions_points[] = {
     {1, 0, -5952, 1807, -5882}, {1, 0, -5952, 1807, -5882}, {1, 0, -5952, 1807, -5882},
     {2, 0, -5623, 1749, -4863}, {3, 0, -5719, 1681, -1671}, {4, 0, -5546, 1267, -936},
     {0, 0, -5547, 391, -721},   {0, 0, -5547, 391, -721},   {0, 0, -5547, 391, -721},
     {-1, 0, -5547, 391, -721},
 };
-CutsceneSpline sHMCCreditsSplinePositions = {10, sHMCCreditsSplinePositionsPoints};
-CutsceneSplinePoint sDDDCreditsSplineFocusPoints[] = {
+CutsceneSpline s_hmc_credits_spline_positions = {10, s_hmc_credits_spline_positions_points};
+CutsceneSplinePoint s_ddd_credits_spline_focus_points[] = {
     {0, 50, -5438, -3437, 871},  {0, 50, -6020, -3161, 1346}, {0, 50, -6486, -3086, 1567},
     {0, 50, -7300, -2802, 1683}, {0, 50, -8515, -1198, 782},  {0, 50, -8969, 77, -187},
     {0, 50, -8827, 582, -758},   {0, 0, -8827, 582, -758},    {0, 0, -8827, 582, -758},
     {-1, 0, -8827, 582, -758},
 };
-CutsceneSpline sDDDCreditsSplineFocus = {10, sDDDCreditsSplineFocusPoints};
-CutsceneSplinePoint sDDDCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_ddd_credits_spline_focus = {10, s_ddd_credits_spline_focus_points};
+CutsceneSplinePoint s_ddd_credits_spline_positions_points[] = {
     {0, 0, -5036, -3687, 615},  {0, 0, -5625, -3536, 1212}, {0, 0, -6055, -3438, 1552},
     {0, 0, -6980, -3257, 1832}, {0, 0, -8257, -1678, 979},  {0, 0, -8899, -348, 186},
     {0, 0, -8843, 162, -374},   {0, 0, -8843, 162, -374},   {0, 0, -8843, 162, -374},
     {-1, 0, -8843, 162, -374},
 };
-CutsceneSpline sDDDCreditsSplinePositions = {10, sDDDCreditsSplinePositionsPoints};
-CutsceneSplinePoint sTHIHugeCreditsSplineFocusPoints[] = {
+CutsceneSpline s_ddd_credits_spline_positions = {10, s_ddd_credits_spline_positions_points};
+CutsceneSplinePoint s_thi_huge_credits_spline_focus_points[] = {
     {1, 70, 7022, -965, -5356}, {2, 40, 7799, -915, 2405},  {3, 60, 1878, -1137, 10568},
     {4, 50, -1931, -308, 2394}, {5, 50, -2066, -386, 2521}, {6, 50, -2875, 182, 3045},
     {0, 50, -2875, 182, 3045},  {0, 0, -2875, 182, 3045},   {0, 0, -2875, 182, 3045},
     {-1, 0, -2875, 182, 3045},
 };
-CutsceneSpline sTHIHugeCreditsSplineFocus = {10, sTHIHugeCreditsSplineFocusPoints};
-CutsceneSplinePoint sTHIHugeCreditsSplinePositionsPoints[] = {
+CutsceneSpline s_thi_huge_credits_spline_focus = {10, s_thi_huge_credits_spline_focus_points};
+CutsceneSplinePoint s_thi_huge_credits_spline_positions_points[] = {
     {0, 0, 6990, -1000, -4858}, {0, 0, 7886, -1055, 2878}, {0, 0, 1952, -1481, 10920},
     {0, 0, -1684, -219, 2819},  {0, 0, -2427, -131, 2755}, {0, 0, -3246, 416, 3286},
     {0, 0, -3246, 416, 3286},   {0, 0, -3246, 416, 3286},  {0, 0, -3246, 416, 3286},
     {-1, 0, -3246, 416, 3286},
 };
-CutsceneSpline sTHIHugeCreditsSplinePositions = {10, sTHIHugeCreditsSplinePositionsPoints};
-CutsceneSplinePoint sEndingFlyToWindowFocusPoints[] = {
+CutsceneSpline s_thi_huge_credits_spline_positions = {10, s_thi_huge_credits_spline_positions_points};
+CutsceneSplinePoint s_ending_fly_to_window_focus_points[] = {
     {0, 50, -33, 889, 1993},  {1, 35, -33, 889, 1993},  {2, 31, -17, 1070, 1807},
     {3, 25, -65, 1182, 1728}, {4, 20, -64, 1559, 1458}, {5, 25, -68, 2029, 1323},
     {6, 25, -9, 2204, 1327},  {7, 25, -8, 2529, 1228},  {8, 0, -8, 2529, 1228},
     {9, 0, -8, 2529, 1228},   {-1, 0, -8, 2529, 1228},
 };
-CutsceneSpline sEndingFlyToWindowFocus = {11, sEndingFlyToWindowFocusPoints};
-CutsceneSplinePoint sEndingFlyToWindowPosPoints[] = {
+CutsceneSpline s_ending_fly_to_window_focus = {11, s_ending_fly_to_window_focus_points};
+CutsceneSplinePoint s_ending_fly_to_window_pos_points[] = {
     {0, 0, -89, 876, 2640},  {1, 0, -86, 876, 2610},   {2, 0, -66, 945, 2393},
     {3, 0, -80, 976, 2272},  {4, 0, -66, 1306, 1964},  {5, 0, -70, 1869, 1851},
     {6, 0, -10, 2093, 1854}, {7, 0, -10, 2530, 1752},  {8, 0, -10, 2530, 1737},
     {9, 0, -10, 2530, 1727}, {-1, 0, -10, 2530, 1727},
 };
-CutsceneSpline sEndingFlyToWindowPos = {11, sEndingFlyToWindowPosPoints};
-u8 sCutsceneDanceFlyAway[] = {
+CutsceneSpline s_ending_fly_to_window_pos = {11, s_ending_fly_to_window_pos_points};
+u8 s_cutscene_dance_fly_away[] = {
     7,          KS_CAMERA,    KS_S16(0),    KS_S16(0),  0x11,         14,
     KS_CAMERA,  KS_S16(0),    KS_S16(9999), 0x12,       0x00,         0x00,
     0x7d,       0x00,         0x00,         0x00,       0x33,         16,
@@ -423,7 +423,7 @@ u8 sCutsceneDanceFlyAway[] = {
     0x00,       0x00,         0x00,         0x00,       0x80,         0x00,
     13,         KS_CAMERA,    KS_S16(30),   KS_S16(30), 0x18,         0x00,
     0x04,       0x30,         0x00,         0x00,       0x80,         0};
-u8 sCutsceneDanceRotate[] = {
+u8 s_cutscene_dance_rotate[] = {
     14,         KS_CAMERA,  KS_S16(0),  KS_S16(20),   0x13,       0x00,        0x00,
     0x64,       0x00,       0x9c,       0xff,         0x33,       16,          KS_CAMERA,
     KS_S16(0),  KS_S16(39), 0x14,       0x58,         0x02,       0x4c,        0x00,
@@ -437,7 +437,7 @@ u8 sCutsceneDanceRotate[] = {
     0xff,       0x00,       0x00,       0x00,         0x00,       15,          KS_CAMERA,
     KS_S16(70), KS_S16(90), 0x16,       0x00,         0xa0,       0x00,        0x00,
     0x00,       0x00,       0x00,       0x00,         0};
-u8 sCutsceneKeyDance[] = {
+u8 s_cutscene_key_dance[] = {
     16,         KS_CAMERA,    KS_S16(0),  KS_S16(10), 0x14,      0x58,       0x02,       0x4c,
     0x00,       0x10,         0x10,       0x00,       0x00,      0x00,       14,         KS_CAMERA,
     KS_S16(0),  KS_S16(10),   0x12,       0x00,       0x00,      0x64,       0x00,       0x00,
@@ -455,9 +455,9 @@ u8 sCutsceneKeyDance[] = {
     KS_CAMERA,  KS_S16(30),   KS_S16(30), 0x18,       0x80,      0x01,       0x30,       0x00,
     0x00,       0x80,         0};
 
-u8 *sDanceCutsceneTable[6] = {sCutsceneDanceCloseup, sCutsceneDanceFlyAway, sCutsceneDanceDefault,
-                              sCutsceneDanceRotate,  sCutsceneDanceDefault, sCutsceneKeyDance};
-CutsceneSplinePoint sEndingPeachDescentCamPosPoints[] = {
+u8 *s_dance_cutscene_table[6] = {s_cutscene_dance_closeup, s_cutscene_dance_fly_away, s_cutscene_dance_default,
+                              s_cutscene_dance_rotate,  s_cutscene_dance_default, s_cutscene_key_dance};
+CutsceneSplinePoint s_ending_peach_descent_cam_pos_points[] = {
     {0, 50, 1, 120, 850},    {1, 50, 1, 120, 850},    {2, 40, 118, 121, 801},
     {3, 40, 147, 74, 694},   {4, 40, 162, 95, 584},   {5, 40, 25, 111, 445},
     {6, 40, -188, 154, 561}, {7, 40, -203, 181, 758}, {8, 40, 7, 191, 943},
@@ -466,8 +466,8 @@ CutsceneSplinePoint sEndingPeachDescentCamPosPoints[] = {
     {5, 26, -4, 106, 2200},  {6, 26, -6, 72, 2574},   {7, 0, -6, 72, 2574},
     {8, 0, -6, 72, 2574},    {-1, 0, -6, 72, 2574},
 };
-CutsceneSpline sEndingPeachDescentCamPos = {20, sEndingPeachDescentCamPosPoints};
-CutsceneSplinePoint sIntroStartToPipeFocusPoints[] = {
+CutsceneSpline s_ending_peach_descent_cam_pos = {20, s_ending_peach_descent_cam_pos_points};
+CutsceneSplinePoint s_intro_start_to_pipe_focus_points[] = {
     {0, 50, -3081, 30060, -2335}, {0, 50, -3081, 30060, -2335}, {1, 50, -3081, 8840, -2335},
     {1, 100, -3081, 8840, -2335}, {2, 50, -1848, 5660, -2010},  {3, 50, -1450, 4697, -1211},
     {4, 50, -1644, 3593, 126},    {5, 36, 198, 2449, 1216},     {6, 50, 189, 712, 4933},
@@ -477,8 +477,8 @@ CutsceneSplinePoint sIntroStartToPipeFocusPoints[] = {
     {6, 20, -2578, 457, 6215},    {7, 50, -1576, 451, 6437},    {7, 0, -1376, 451, 6437},
     {7, 0, -1376, 451, 6437},     {-1, 0, -1376, 451, 6437},
 };
-CutsceneSpline sIntroStartToPipeFocus = {23, sIntroStartToPipeFocusPoints};
-CutsceneSplinePoint sIntroStartToPipePositionPoints[] = {
+CutsceneSpline s_intro_start_to_pipe_focus = {23, s_intro_start_to_pipe_focus_points};
+CutsceneSplinePoint s_intro_start_to_pipe_position_points[] = {
     {0, 0, -3450, 9022, -2450}, {0, 0, -3450, 9022, -2450}, {1, 0, -3450, 8176, -2450},
     {1, 0, -3450, 8176, -2450}, {2, 0, -2285, 5426, -1949}, {3, 0, -1917, 4598, -1063},
     {4, 0, -2018, 3626, 397},   {5, 0, 272, 2411, 1709},    {6, 0, 229, 492, 5381},
@@ -488,9 +488,9 @@ CutsceneSplinePoint sIntroStartToPipePositionPoints[] = {
     {6, 0, -2564, 396, 5719},   {0, 0, -1776, 396, 6100},   {0, 0, -1776, 396, 6100},
     {0, 0, -1776, 396, 6100},   {-1, 0, -1776, 396, 6100},
 };
-CutsceneSpline sIntroStartToPipePosition = {23, sIntroStartToPipePositionPoints};
+CutsceneSpline s_intro_start_to_pipe_position = {23, s_intro_start_to_pipe_position_points};
 
-CutsceneSplinePoint sIntroPipeToRoofFocusPoints[] = {
+CutsceneSplinePoint s_intro_pipe_to_roof_focus_points[] = {
     {0, 20, -1248, 450, 6596}, {1, 60, -1258, 485, 6606}, {2, 60, -1379, 344, 6769},
     {3, 10, -1337, 364, 6814}, {3, 10, -1337, 364, 6814}, {3, 10, -1337, 364, 6814},
     {3, 10, -1337, 364, 6814}, {4, 8, -1321, 366, 6510},  {4, 20, -1321, 366, 6510},
@@ -504,8 +504,8 @@ CutsceneSplinePoint sIntroPipeToRoofFocusPoints[] = {
     {0, 50, -1322, 571, 6172}, {0, 0, -1322, 571, 6172},  {0, 0, -1322, 571, 6172},
     {0, 0, -1322, 571, 6172},  {-1, 0, -1322, 571, 6172},
 };
-CutsceneSpline sIntroPipeToRoofFocus = {35, sIntroPipeToRoofFocusPoints};
-CutsceneSplinePoint sIntroPipeToRoofPositionPoints[] = {
+CutsceneSpline s_intro_pipe_to_roof_focus = {35, s_intro_pipe_to_roof_focus_points};
+CutsceneSplinePoint s_intro_pipe_to_roof_position_points[] = {
     {0, 0, -785, 625, 6527},   {1, 0, -785, 625, 6527},    {2, 0, -1286, 644, 6376},
     {3, 0, -1286, 623, 6387},  {3, 0, -1286, 623, 6387},   {3, 0, -1286, 623, 6387},
     {3, 0, -1286, 623, 6387},  {4, 0, -1303, 376, 6193},   {4, 0, -1303, 376, 6192},
@@ -519,9 +519,9 @@ CutsceneSplinePoint sIntroPipeToRoofPositionPoints[] = {
     {8, 0, -846, 3572, -1596}, {9, 0, -846, 3572, -1596},  {0, 0, -846, 3572, -1596},
     {0, 0, -846, 3572, -1596}, {-1, 0, -846, 3572, -1596},
 };
-CutsceneSpline sIntroPipeToRoofPosition = {35, sIntroPipeToRoofPositionPoints};
+CutsceneSpline s_intro_pipe_to_roof_position = {35, s_intro_pipe_to_roof_position_points};
 
-CutsceneSplinePoint gIntroLakituStartToPipeOffsetFromCameraPoints[] = {
+CutsceneSplinePoint g_intro_lakitu_start_to_pipe_offset_from_camera_points[] = {
     {0, 0, -46, 87, -15},  {1, 0, -38, 91, -11},   {2, 0, -31, 93, -13},  {3, 0, -50, 84, -16},
     {4, 0, -52, 83, -17},  {5, 0, -10, 99, 3},     {6, 0, -54, 83, -10},  {7, 0, -31, 85, -40},
     {8, 0, -34, 91, 19},   {9, 0, -9, 95, 28},     {10, 0, 17, 72, 66},   {11, 0, 88, -7, 45},
@@ -532,9 +532,9 @@ CutsceneSplinePoint gIntroLakituStartToPipeOffsetFromCameraPoints[] = {
     {28, 0, -97, -11, 19}, {29, 0, -91, -11, 38},  {30, 0, -76, -11, 63}, {31, 0, -13, 33, 93},
     {32, 0, 51, -11, 84},  {33, 0, 51, -11, 84},   {-1, 0, 51, -11, 84},
 };
-CutsceneSpline gIntroLakituStartToPipeOffsetFromCamera = {
-    35, gIntroLakituStartToPipeOffsetFromCameraPoints};
-CutsceneSplinePoint gIntroLakituStartToPipeFocusPoints[] = {
+CutsceneSpline g_intro_lakitu_start_to_pipe_offset_from_camera = {
+    35, g_intro_lakitu_start_to_pipe_offset_from_camera_points};
+CutsceneSplinePoint g_intro_lakitu_start_to_pipe_focus_points[] = {
     {0, 32, 58, -250, 346},    {1, 50, -159, -382, 224},  {2, 37, 0, -277, 237},
     {3, 15, 1, -44, 245},      {4, 35, 0, -89, 228},      {5, 15, 28, 3, 259},
     {6, 25, -38, -201, 371},   {7, 20, -642, 118, 652},   {8, 25, 103, -90, 861},
@@ -548,15 +548,15 @@ CutsceneSplinePoint gIntroLakituStartToPipeFocusPoints[] = {
     {30, 7, 0, 96, 1400},      {31, 8, -59, 269, 1450},   {32, 15, 57, 1705, 1500},
     {0, 15, -227, 511, 1550},  {-1, 15, -227, 511, 1550},
 };
-CutsceneSpline gIntroLakituStartToPipeFocus = {35, gIntroLakituStartToPipeFocusPoints};
+CutsceneSpline g_intro_lakitu_start_to_pipe_focus = {35, g_intro_lakitu_start_to_pipe_focus_points};
 
-u8 sCutsceneIntroPeachMarioAppears[] = {15,
+u8 s_cutscene_intro_peach_mario_appears[] = {15,
                                         KS_CAMERA,
                                         KS_S16(0),
                                         KS_S16(-1),
                                         0x06,
-                                        KS_PTR(sIntroPipeToRoofFocus),
-                                        KS_PTR(sIntroPipeToRoofPosition),
+                                        KS_PTR(s_intro_pipe_to_roof_focus),
+                                        KS_PTR(s_intro_pipe_to_roof_position),
                                         7,
                                         0x00,
                                         KS_S16(120),
@@ -1135,10 +1135,10 @@ u8 sCutsceneIntroPeachMarioAppears[] = {15,
                                         0x01,
                                         0x00,
                                         0x01,
-                                        KS_PTR(sCutsceneIntroEnd),
+                                        KS_PTR(s_cutscene_intro_end),
                                         0};
 
-u8 sCutsceneIntroPeachFlyToPipe[] = {8,
+u8 s_cutscene_intro_peach_fly_to_pipe[] = {8,
                                      0x2f,
                                      KS_S16(0),
                                      KS_S16(0),
@@ -1157,15 +1157,15 @@ u8 sCutsceneIntroPeachFlyToPipe[] = {8,
                                      KS_S16(0),
                                      KS_S16(-1),
                                      0x06,
-                                     KS_PTR(sIntroStartToPipeFocus),
-                                     KS_PTR(sIntroStartToPipePosition),
+                                     KS_PTR(s_intro_start_to_pipe_focus),
+                                     KS_PTR(s_intro_start_to_pipe_position),
                                      15,
                                      0x12,
                                      KS_S16(0),
                                      KS_S16(720),
                                      0x00,
-                                     KS_PTR(gIntroLakituStartToPipeOffsetFromCamera),
-                                     KS_PTR(gIntroLakituStartToPipeFocus),
+                                     KS_PTR(g_intro_lakitu_start_to_pipe_offset_from_camera),
+                                     KS_PTR(g_intro_lakitu_start_to_pipe_focus),
                                      7,
                                      0x12,
                                      KS_S16(721),
@@ -1222,10 +1222,10 @@ u8 sCutsceneIntroPeachFlyToPipe[] = {8,
                                      KS_JUMP,
                                      KS_S16(820),
                                      KS_S16(820),
-                                     KS_PTR(sCutsceneIntroPeachMarioAppears),
+                                     KS_PTR(s_cutscene_intro_peach_mario_appears),
                                      0};
 
-u8 sCutsceneIntroPeachLetter[] = {7,
+u8 s_cutscene_intro_peach_letter[] = {7,
                                   0x2f,
                                   KS_S16(0),
                                   KS_S16(0),
@@ -1305,8 +1305,8 @@ u8 sCutsceneIntroPeachLetter[] = {7,
                                   KS_S16(0),
                                   KS_S16(0),
                                   0x06,
-                                  KS_PTR(sIntroStartToPipeFocus),
-                                  KS_PTR(sIntroStartToPipePosition),
+                                  KS_PTR(s_intro_start_to_pipe_focus),
+                                  KS_PTR(s_intro_start_to_pipe_position),
                                   7,
                                   0x19,
                                   KS_S16(0),
@@ -1331,8 +1331,8 @@ u8 sCutsceneIntroPeachLetter[] = {7,
                                   KS_S16(0),
                                   KS_S16(0),
                                   0x00,
-                                  KS_PTR(gIntroLakituStartToPipeOffsetFromCamera),
-                                  KS_PTR(gIntroLakituStartToPipeFocus),
+                                  KS_PTR(g_intro_lakitu_start_to_pipe_offset_from_camera),
+                                  KS_PTR(g_intro_lakitu_start_to_pipe_focus),
                                   15,
                                   0x14,
                                   KS_S16(0),
@@ -1424,10 +1424,10 @@ u8 sCutsceneIntroPeachLetter[] = {7,
                                   KS_JUMP,
                                   KS_S16(400),
                                   KS_S16(400),
-                                  KS_PTR(sCutsceneIntroPeachFlyToPipe),
+                                  KS_PTR(s_cutscene_intro_peach_fly_to_pipe),
                                   0};
 
-u8 sCutsceneEndWaving[] = {8,
+u8 s_cutscene_end_waving[] = {8,
                            0x2e,
                            KS_S16(0),
                            KS_S16(0),
@@ -1444,8 +1444,8 @@ u8 sCutsceneEndWaving[] = {8,
                            KS_S16(0),
                            KS_S16(-1),
                            0x06,
-                           KS_PTR(gEndWavingFocus),
-                           KS_PTR(gEndWavingPos),
+                           KS_PTR(g_end_waving_focus),
+                           KS_PTR(g_end_waving_pos),
                            15,
                            0x00,
                            KS_S16(0),
@@ -1604,7 +1604,7 @@ u8 sCutsceneEndWaving[] = {8,
                            KS_S16(-1),
                            0};
 
-u8 sCutsceneCreditsCCMOutside[] = {8,
+u8 s_cutscene_credits_ccm_outside[] = {8,
                                    0x2e,
                                    KS_S16(0),
                                    KS_S16(0),
@@ -1628,8 +1628,8 @@ u8 sCutsceneCreditsCCMOutside[] = {8,
                                    KS_S16(0),
                                    KS_S16(-1),
                                    0x06,
-                                   KS_PTR(sCCMOutsideCreditsSplineFocus),
-                                   KS_PTR(sCCMOutsideCreditsSplinePositions),
+                                   KS_PTR(s_ccm_outside_credits_spline_focus),
+                                   KS_PTR(s_ccm_outside_credits_spline_positions),
                                    13,
                                    KS_LOAD_LEVEL,
                                    KS_S16(204),
@@ -1637,9 +1637,9 @@ u8 sCutsceneCreditsCCMOutside[] = {8,
                                    0x01,
                                    0x00,
                                    0x00,
-                                   KS_PTR(sCutsceneEndWaving),
+                                   KS_PTR(s_cutscene_end_waving),
                                    0};
-u8 sCutsceneCreditsDDDSub[] = {8,
+u8 s_cutscene_credits_ddd_sub[] = {8,
                                0x2e,
                                KS_S16(0),
                                KS_S16(0),
@@ -1663,8 +1663,8 @@ u8 sCutsceneCreditsDDDSub[] = {8,
                                KS_S16(0),
                                KS_S16(-1),
                                0x06,
-                               KS_PTR(sDDDSubCreditsSplineFocus),
-                               KS_PTR(sDDDSubCreditsSplinePositions),
+                               KS_PTR(s_ddd_sub_credits_spline_focus),
+                               KS_PTR(s_ddd_sub_credits_spline_positions),
                                13,
                                KS_LOAD_LEVEL,
                                KS_S16(204),
@@ -1672,9 +1672,9 @@ u8 sCutsceneCreditsDDDSub[] = {8,
                                0x0a,
                                0x00,
                                0x01,
-                               KS_PTR(sCutsceneCreditsCCMOutside),
+                               KS_PTR(s_cutscene_credits_ccm_outside),
                                0};
-u8 sCutsceneCreditsCotMC[] = {8,
+u8 s_cutscene_credits_cot_mc[] = {8,
                               0x2e,
                               KS_S16(0),
                               KS_S16(0),
@@ -1698,8 +1698,8 @@ u8 sCutsceneCreditsCotMC[] = {8,
                               KS_S16(0),
                               KS_S16(-1),
                               0x06,
-                              KS_PTR(sCotMCCreditsSplineFocus),
-                              KS_PTR(sCotMCCreditsSplinePositions),
+                              KS_PTR(s_cot_mc_credits_spline_focus),
+                              KS_PTR(s_cot_mc_credits_spline_positions),
                               13,
                               KS_LOAD_LEVEL,
                               KS_S16(204),
@@ -1707,9 +1707,9 @@ u8 sCutsceneCreditsCotMC[] = {8,
                               0x12,
                               0x04,
                               0x01,
-                              KS_PTR(sCutsceneCreditsDDDSub),
+                              KS_PTR(s_cutscene_credits_ddd_sub),
                               0};
-u8 sCutsceneCreditsSA[] = {8,
+u8 s_cutscene_credits_sa[] = {8,
                            0x2e,
                            KS_S16(0),
                            KS_S16(0),
@@ -1733,8 +1733,8 @@ u8 sCutsceneCreditsSA[] = {8,
                            KS_S16(0),
                            KS_S16(-1),
                            0x06,
-                           KS_PTR(sSACreditsSplineFocus),
-                           KS_PTR(sSACreditsSplinePositions),
+                           KS_PTR(s_sa_credits_spline_focus),
+                           KS_PTR(s_sa_credits_spline_positions),
                            13,
                            KS_LOAD_LEVEL,
                            KS_S16(204),
@@ -1742,9 +1742,9 @@ u8 sCutsceneCreditsSA[] = {8,
                            0x21,
                            0x00,
                            0x01,
-                           KS_PTR(sCutsceneCreditsCotMC),
+                           KS_PTR(s_cutscene_credits_cot_mc),
                            0};
-u8 sCutsceneCreditsRR[] = {8,
+u8 s_cutscene_credits_rr[] = {8,
                            0x2e,
                            KS_S16(0),
                            KS_S16(0),
@@ -1768,8 +1768,8 @@ u8 sCutsceneCreditsRR[] = {8,
                            KS_S16(0),
                            KS_S16(-1),
                            0x06,
-                           KS_PTR(sRRCreditsSplineFocus),
-                           KS_PTR(sRRCreditsSplinePositions),
+                           KS_PTR(s_rr_credits_spline_focus),
+                           KS_PTR(s_rr_credits_spline_positions),
                            13,
                            KS_LOAD_LEVEL,
                            KS_S16(204),
@@ -1777,9 +1777,9 @@ u8 sCutsceneCreditsRR[] = {8,
                            0x1e,
                            0x00,
                            0x01,
-                           KS_PTR(sCutsceneCreditsSA),
+                           KS_PTR(s_cutscene_credits_sa),
                            0};
-u8 sCutsceneCreditsTTC[] = {8,
+u8 s_cutscene_credits_ttc[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -1803,8 +1803,8 @@ u8 sCutsceneCreditsTTC[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sTTCCreditsSplineFocus),
-                            KS_PTR(sTTCCreditsSplinePositions),
+                            KS_PTR(s_ttc_credits_spline_focus),
+                            KS_PTR(s_ttc_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -1812,9 +1812,9 @@ u8 sCutsceneCreditsTTC[] = {8,
                             0x1c,
                             0x00,
                             0x01,
-                            KS_PTR(sCutsceneCreditsRR),
+                            KS_PTR(s_cutscene_credits_rr),
                             0};
-u8 sCutsceneCreditsTHIHuge[] = {8,
+u8 s_cutscene_credits_thi_huge[] = {8,
                                 0x2e,
                                 KS_S16(0),
                                 KS_S16(0),
@@ -1838,8 +1838,8 @@ u8 sCutsceneCreditsTHIHuge[] = {8,
                                 KS_S16(0),
                                 KS_S16(-1),
                                 0x06,
-                                KS_PTR(sTHIHugeCreditsSplineFocus),
-                                KS_PTR(sTHIHugeCreditsSplinePositions),
+                                KS_PTR(s_thi_huge_credits_spline_focus),
+                                KS_PTR(s_thi_huge_credits_spline_positions),
                                 13,
                                 KS_LOAD_LEVEL,
                                 KS_S16(204),
@@ -1847,9 +1847,9 @@ u8 sCutsceneCreditsTHIHuge[] = {8,
                                 0x1b,
                                 0x00,
                                 0x01,
-                                KS_PTR(sCutsceneCreditsTTC),
+                                KS_PTR(s_cutscene_credits_ttc),
                                 0};
-u8 sCutsceneCreditsTTM[] = {8,
+u8 s_cutscene_credits_ttm[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -1873,8 +1873,8 @@ u8 sCutsceneCreditsTTM[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sTTMCreditsSplineFocus),
-                            KS_PTR(sTTMCreditsSplinePositions),
+                            KS_PTR(s_ttm_credits_spline_focus),
+                            KS_PTR(s_ttm_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -1882,9 +1882,9 @@ u8 sCutsceneCreditsTTM[] = {8,
                             0x18,
                             0x00,
                             0x03,
-                            KS_PTR(sCutsceneCreditsTHIHuge),
+                            KS_PTR(s_cutscene_credits_thi_huge),
                             0};
-u8 sCutsceneCreditsWDW[] = {8,
+u8 s_cutscene_credits_wdw[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -1908,8 +1908,8 @@ u8 sCutsceneCreditsWDW[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sWDWCreditsSplineFocus),
-                            KS_PTR(sWDWCreditsSplinePositions),
+                            KS_PTR(s_wdw_credits_spline_focus),
+                            KS_PTR(s_wdw_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -1917,9 +1917,9 @@ u8 sCutsceneCreditsWDW[] = {8,
                             0x16,
                             0x00,
                             0x02,
-                            KS_PTR(sCutsceneCreditsTTM),
+                            KS_PTR(s_cutscene_credits_ttm),
                             0};
-u8 sCutsceneCreditsSL[] = {8,
+u8 s_cutscene_credits_sl[] = {8,
                            0x2e,
                            KS_S16(0),
                            KS_S16(0),
@@ -1943,8 +1943,8 @@ u8 sCutsceneCreditsSL[] = {8,
                            KS_S16(0),
                            KS_S16(-1),
                            0x06,
-                           KS_PTR(sSLCreditsSplineFocus),
-                           KS_PTR(sSLCreditsSplinePositions),
+                           KS_PTR(s_sl_credits_spline_focus),
+                           KS_PTR(s_sl_credits_spline_positions),
                            13,
                            KS_LOAD_LEVEL,
                            KS_S16(204),
@@ -1952,9 +1952,9 @@ u8 sCutsceneCreditsSL[] = {8,
                            0x15,
                            0x00,
                            0x01,
-                           KS_PTR(sCutsceneCreditsWDW),
+                           KS_PTR(s_cutscene_credits_wdw),
                            0};
-u8 sCutsceneCreditsDDD[] = {8,
+u8 s_cutscene_credits_ddd[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -1978,8 +1978,8 @@ u8 sCutsceneCreditsDDD[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sDDDCreditsSplineFocus),
-                            KS_PTR(sDDDCreditsSplinePositions),
+                            KS_PTR(s_ddd_credits_spline_focus),
+                            KS_PTR(s_ddd_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -1987,9 +1987,9 @@ u8 sCutsceneCreditsDDD[] = {8,
                             0x13,
                             0x00,
                             0x01,
-                            KS_PTR(sCutsceneCreditsSL),
+                            KS_PTR(s_cutscene_credits_sl),
                             0};
-u8 sCutsceneCreditsSSL[] = {8,
+u8 s_cutscene_credits_ssl[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -2013,8 +2013,8 @@ u8 sCutsceneCreditsSSL[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sSSLCreditsSplineFocus),
-                            KS_PTR(sSSLCreditsSplinePositions),
+                            KS_PTR(s_ssl_credits_spline_focus),
+                            KS_PTR(s_ssl_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -2022,9 +2022,9 @@ u8 sCutsceneCreditsSSL[] = {8,
                             0x12,
                             0x00,
                             0x04,
-                            KS_PTR(sCutsceneCreditsDDD),
+                            KS_PTR(s_cutscene_credits_ddd),
                             0};
-u8 sCutsceneCreditsVolcano[] = {8,
+u8 s_cutscene_credits_volcano[] = {8,
                                 0x2e,
                                 KS_S16(0),
                                 KS_S16(0),
@@ -2048,8 +2048,8 @@ u8 sCutsceneCreditsVolcano[] = {8,
                                 KS_S16(0),
                                 KS_S16(-1),
                                 0x06,
-                                KS_PTR(sVolcanoCreditsSplineFocus),
-                                KS_PTR(sVolcanoCreditsSplinePositions),
+                                KS_PTR(s_volcano_credits_spline_focus),
+                                KS_PTR(s_volcano_credits_spline_positions),
                                 13,
                                 KS_LOAD_LEVEL,
                                 KS_S16(204),
@@ -2057,9 +2057,9 @@ u8 sCutsceneCreditsVolcano[] = {8,
                                 0x10,
                                 0x00,
                                 0x01,
-                                KS_PTR(sCutsceneCreditsSSL),
+                                KS_PTR(s_cutscene_credits_ssl),
                                 0};
-u8 sCutsceneCreditsTHIWiggler[] = {8,
+u8 s_cutscene_credits_thi_wiggler[] = {8,
                                    0x2e,
                                    KS_S16(0),
                                    KS_S16(0),
@@ -2083,8 +2083,8 @@ u8 sCutsceneCreditsTHIWiggler[] = {8,
                                    KS_S16(0),
                                    KS_S16(-1),
                                    0x06,
-                                   KS_PTR(sTHIWigglerCreditsSplineFocus),
-                                   KS_PTR(sTHIWigglerCreditsSplinePositions),
+                                   KS_PTR(s_thi_wiggler_credits_spline_focus),
+                                   KS_PTR(s_thi_wiggler_credits_spline_positions),
                                    13,
                                    KS_LOAD_LEVEL,
                                    KS_S16(204),
@@ -2092,9 +2092,9 @@ u8 sCutsceneCreditsTHIWiggler[] = {8,
                                    0x0f,
                                    0x00,
                                    0x01,
-                                   KS_PTR(sCutsceneCreditsVolcano),
+                                   KS_PTR(s_cutscene_credits_volcano),
                                    0};
-u8 sCutsceneCreditsHMC[] = {8,
+u8 s_cutscene_credits_hmc[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -2118,8 +2118,8 @@ u8 sCutsceneCreditsHMC[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sHMCCreditsSplineFocus),
-                            KS_PTR(sHMCCreditsSplinePositions),
+                            KS_PTR(s_hmc_credits_spline_focus),
+                            KS_PTR(s_hmc_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -2127,9 +2127,9 @@ u8 sCutsceneCreditsHMC[] = {8,
                             0x1a,
                             0x00,
                             0x01,
-                            KS_PTR(sCutsceneCreditsTHIWiggler),
+                            KS_PTR(s_cutscene_credits_thi_wiggler),
                             0};
-u8 sCutsceneCreditsBBH[] = {8,
+u8 s_cutscene_credits_bbh[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -2153,8 +2153,8 @@ u8 sCutsceneCreditsBBH[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sBBHCreditsSplineFocus),
-                            KS_PTR(sBBHCreditsSplinePositions),
+                            KS_PTR(s_bbh_credits_spline_focus),
+                            KS_PTR(s_bbh_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -2162,9 +2162,9 @@ u8 sCutsceneCreditsBBH[] = {8,
                             0x0d,
                             0x04,
                             0x01,
-                            KS_PTR(sCutsceneCreditsHMC),
+                            KS_PTR(s_cutscene_credits_hmc),
                             0};
-u8 sCutsceneCreditsCCMSlide[] = {8,
+u8 s_cutscene_credits_ccm_slide[] = {8,
                                  0x2e,
                                  KS_S16(0),
                                  KS_S16(0),
@@ -2188,8 +2188,8 @@ u8 sCutsceneCreditsCCMSlide[] = {8,
                                  KS_S16(0),
                                  KS_S16(-1),
                                  0x06,
-                                 KS_PTR(sCCMSlideCreditsSplineFocus),
-                                 KS_PTR(sCCMSlideCreditsSplinePositions),
+                                 KS_PTR(s_ccm_slide_credits_spline_focus),
+                                 KS_PTR(s_ccm_slide_credits_spline_positions),
                                  13,
                                  KS_LOAD_LEVEL,
                                  KS_S16(204),
@@ -2197,9 +2197,9 @@ u8 sCutsceneCreditsCCMSlide[] = {8,
                                  0x0c,
                                  0x00,
                                  0x01,
-                                 KS_PTR(sCutsceneCreditsBBH),
+                                 KS_PTR(s_cutscene_credits_bbh),
                                  0};
-u8 sCutsceneCreditsJRB[] = {8,
+u8 s_cutscene_credits_jrb[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -2223,8 +2223,8 @@ u8 sCutsceneCreditsJRB[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sJRBCreditsSplineFocus),
-                            KS_PTR(sJRBCreditsSplinePositions),
+                            KS_PTR(s_jrb_credits_spline_focus),
+                            KS_PTR(s_jrb_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -2232,9 +2232,9 @@ u8 sCutsceneCreditsJRB[] = {8,
                             0x0b,
                             0x00,
                             0x02,
-                            KS_PTR(sCutsceneCreditsCCMSlide),
+                            KS_PTR(s_cutscene_credits_ccm_slide),
                             0};
-u8 sCutsceneCreditsWF[] = {8,
+u8 s_cutscene_credits_wf[] = {8,
                            0x2e,
                            KS_S16(0),
                            KS_S16(0),
@@ -2258,8 +2258,8 @@ u8 sCutsceneCreditsWF[] = {8,
                            KS_S16(0),
                            KS_S16(-1),
                            0x06,
-                           KS_PTR(sWFCreditsSplineFocus),
-                           KS_PTR(sWFCreditsSplinePositions),
+                           KS_PTR(s_wf_credits_spline_focus),
+                           KS_PTR(s_wf_credits_spline_positions),
                            13,
                            KS_LOAD_LEVEL,
                            KS_S16(204),
@@ -2267,9 +2267,9 @@ u8 sCutsceneCreditsWF[] = {8,
                            0x08,
                            0x00,
                            0x02,
-                           KS_PTR(sCutsceneCreditsJRB),
+                           KS_PTR(s_cutscene_credits_jrb),
                            0};
-u8 sCutsceneCreditsBoB[] = {8,
+u8 s_cutscene_credits_bo_b[] = {8,
                             0x2e,
                             KS_S16(0),
                             KS_S16(0),
@@ -2293,8 +2293,8 @@ u8 sCutsceneCreditsBoB[] = {8,
                             KS_S16(0),
                             KS_S16(-1),
                             0x06,
-                            KS_PTR(sBoBCreditsSplineFocus),
-                            KS_PTR(sBoBCreditsSplinePositions),
+                            KS_PTR(s_bo_b_credits_spline_focus),
+                            KS_PTR(s_bo_b_credits_spline_positions),
                             13,
                             KS_LOAD_LEVEL,
                             KS_S16(204),
@@ -2302,10 +2302,10 @@ u8 sCutsceneCreditsBoB[] = {8,
                             0x07,
                             0x00,
                             0x02,
-                            KS_PTR(sCutsceneCreditsWF),
+                            KS_PTR(s_cutscene_credits_wf),
                             0};
 
-u8 sCutsceneEndingCakeForMario[0x314] = {9,
+u8 s_cutscene_ending_cake_for_mario[0x314] = {9,
                                          KS_CAMERA,
                                          KS_S16(0),
                                          KS_S16(-1),
@@ -2331,7 +2331,7 @@ u8 sCutsceneEndingCakeForMario[0x314] = {9,
                                          KS_S16(0),
                                          KS_S16(0),
                                          0x06,
-                                         KS_PTR(sEndingLookAtSkyFocus),
+                                         KS_PTR(s_ending_look_at_sky_focus),
                                          0x00,
                                          0x00,
                                          0x00,
@@ -2352,7 +2352,7 @@ u8 sCutsceneEndingCakeForMario[0x314] = {9,
                                          KS_S16(500),
                                          KS_S16(-1),
                                          0x06,
-                                         KS_PTR(sEndingLookAtSkyFocus),
+                                         KS_PTR(s_ending_look_at_sky_focus),
                                          0x00,
                                          0x00,
                                          0x00,
@@ -2938,10 +2938,10 @@ u8 sCutsceneEndingCakeForMario[0x314] = {9,
                                          0x06,
                                          0x00,
                                          0x01,
-                                         KS_PTR(sCutsceneCreditsBoB),
+                                         KS_PTR(s_cutscene_credits_bo_b),
                                          0};
 
-u8 sCutsceneEndingKiss[] = {19,
+u8 s_cutscene_ending_kiss[] = {19,
                             KS_CAMERA,
                             KS_S16(0),
                             KS_S16(130),
@@ -3104,10 +3104,10 @@ u8 sCutsceneEndingKiss[] = {19,
                             KS_JUMP,
                             KS_S16(245),
                             KS_S16(245),
-                            KS_PTR(sCutsceneEndingCakeForMario),
+                            KS_PTR(s_cutscene_ending_cake_for_mario),
                             0};
 
-u8 sCutsceneEndingDialog[] = {19,
+u8 s_cutscene_ending_dialog[] = {19,
                               KS_CAMERA,
                               KS_S16(0),
                               KS_S16(-1),
@@ -3200,15 +3200,15 @@ u8 sCutsceneEndingDialog[] = {19,
                               KS_JUMP,
                               KS_S16(390),
                               KS_S16(390),
-                              KS_PTR(sCutsceneEndingKiss),
+                              KS_PTR(s_cutscene_ending_kiss),
                               0};
 
-u8 sCutsceneEndingPeachWakeup[] = {15,
+u8 s_cutscene_ending_peach_wakeup[] = {15,
                                    KS_CAMERA,
                                    KS_S16(542),
                                    KS_S16(-1),
                                    0x06,
-                                   KS_PTR(sEndingLookUpAtCastle),
+                                   KS_PTR(s_ending_look_up_at_castle),
                                    0x00,
                                    0x00,
                                    0x00,
@@ -3765,16 +3765,16 @@ u8 sCutsceneEndingPeachWakeup[] = {15,
                                    KS_JUMP,
                                    KS_S16(750),
                                    KS_S16(750),
-                                   KS_PTR(sCutsceneEndingDialog),
+                                   KS_PTR(s_cutscene_ending_dialog),
                                    0};
 
-u8 sCutsceneEndingMarioToPeach[] = {15,
+u8 s_cutscene_ending_mario_to_peach[] = {15,
                                     KS_CAMERA,
                                     KS_S16(0),
                                     KS_S16(-1),
                                     0x06,
-                                    KS_PTR(sEndingMarioToPeachFocus),
-                                    KS_PTR(sEndingMarioToPeachPos),
+                                    KS_PTR(s_ending_mario_to_peach_focus),
+                                    KS_PTR(s_ending_mario_to_peach_pos),
                                     15,
                                     0x03,
                                     KS_S16(0),
@@ -3871,10 +3871,10 @@ u8 sCutsceneEndingMarioToPeach[] = {15,
                                     KS_JUMP,
                                     KS_S16(145),
                                     KS_S16(145),
-                                    KS_PTR(sCutsceneEndingPeachWakeup),
+                                    KS_PTR(s_cutscene_ending_peach_wakeup),
                                     0};
 
-u8 sCutsceneEndingPeachDescends[] = {8,
+u8 s_cutscene_ending_peach_descends[] = {8,
                                      0x2e,
                                      KS_S16(68),
                                      KS_S16(68),
@@ -3918,7 +3918,7 @@ u8 sCutsceneEndingPeachDescends[] = {8,
                                      0x00,
                                      0x00,
                                      0x00,
-                                     KS_PTR(sEndingPeachDescentCamPos),
+                                     KS_PTR(s_ending_peach_descent_cam_pos),
                                      7,
                                      KS_CAMERA,
                                      KS_S16(0),
@@ -3948,7 +3948,7 @@ u8 sCutsceneEndingPeachDescends[] = {8,
                                      0x00,
                                      0x00,
                                      0x00,
-                                     KS_PTR(sEndingPeachDescentCamPos),
+                                     KS_PTR(s_ending_peach_descent_cam_pos),
                                      7,
                                      0x13,
                                      KS_S16(139),
@@ -4004,10 +4004,10 @@ u8 sCutsceneEndingPeachDescends[] = {8,
                                      KS_JUMP,
                                      KS_S16(729),
                                      KS_S16(729),
-                                     KS_PTR(sCutsceneEndingMarioToPeach),
+                                     KS_PTR(s_cutscene_ending_mario_to_peach),
                                      0};
 
-u8 sCutsceneEndingStarsFreePeach[] = {8,
+u8 s_cutscene_ending_stars_free_peach[] = {8,
                                       0x2e,
                                       KS_S16(244),
                                       KS_S16(244),
@@ -4018,8 +4018,8 @@ u8 sCutsceneEndingStarsFreePeach[] = {8,
                                       KS_S16(0),
                                       KS_S16(-1),
                                       0x06,
-                                      KS_PTR(sEndingFlyToWindowFocus),
-                                      KS_PTR(sEndingFlyToWindowPos),
+                                      KS_PTR(s_ending_fly_to_window_focus),
+                                      KS_PTR(s_ending_fly_to_window_pos),
                                       7,
                                       0x18,
                                       KS_S16(0),
@@ -4071,10 +4071,10 @@ u8 sCutsceneEndingStarsFreePeach[] = {8,
                                       KS_JUMP,
                                       KS_S16(431),
                                       KS_S16(431),
-                                      KS_PTR(sCutsceneEndingPeachDescends),
+                                      KS_PTR(s_cutscene_ending_peach_descends),
                                       0};
 
-u8 sCutsceneEndingStartMusic[] = {8,
+u8 s_cutscene_ending_start_music[] = {8,
                                   0x2e,
                                   KS_S16(0),
                                   KS_S16(0),
@@ -4092,10 +4092,10 @@ u8 sCutsceneEndingStartMusic[] = {8,
                                   KS_JUMP,
                                   KS_S16(75),
                                   KS_S16(75),
-                                  KS_PTR(sCutsceneEndingStarsFreePeach),
+                                  KS_PTR(s_cutscene_ending_stars_free_peach),
                                   0};
 
-u8 sCutsceneEndingMarioLandCloseup[] = {19,
+u8 s_cutscene_ending_mario_land_closeup[] = {19,
                                         KS_CAMERA,
                                         KS_S16(30),
                                         KS_S16(-1),
@@ -4140,10 +4140,10 @@ u8 sCutsceneEndingMarioLandCloseup[] = {19,
                                         KS_JUMP,
                                         KS_S16(120),
                                         KS_S16(120),
-                                        KS_PTR(sCutsceneEndingStartMusic),
+                                        KS_PTR(s_cutscene_ending_start_music),
                                         0};
 
-u8 sCutsceneEndingMarioLandHold[] = {8,
+u8 s_cutscene_ending_mario_land_hold[] = {8,
                                      0x00,
                                      KS_S16(0),
                                      KS_S16(0),
@@ -4165,10 +4165,10 @@ u8 sCutsceneEndingMarioLandHold[] = {8,
                                      KS_JUMP,
                                      KS_S16(70),
                                      KS_S16(70),
-                                     KS_PTR(sCutsceneEndingMarioLandCloseup),
+                                     KS_PTR(s_cutscene_ending_mario_land_closeup),
                                      0};
 
-u8 sCutsceneEndingMarioLand[] = {19,         KS_CAMERA,  KS_S16(0),
+u8 s_cutscene_ending_mario_land[] = {19,         KS_CAMERA,  KS_S16(0),
                                  KS_S16(-1), 0x02,       0xdf,
                                  0xff,       0xc9,       0x03,
                                  0xc9,       0x07,       0xa7,
@@ -4184,10 +4184,10 @@ u8 sCutsceneEndingMarioLand[] = {19,         KS_CAMERA,  KS_S16(0),
                                  0x05,       8,          0x01,
                                  KS_S16(0),  KS_S16(0),  0x0a,
                                  0x05,       10,         KS_JUMP,
-                                 KS_S16(70), KS_S16(70), KS_PTR(sCutsceneEndingMarioLandHold),
+                                 KS_S16(70), KS_S16(70), KS_PTR(s_cutscene_ending_mario_land_hold),
                                  0};
 
-u8 sCutsceneEndingMarioFall[] = {
+u8 s_cutscene_ending_mario_fall[] = {
     11,        KS_CAMERA,  KS_S16(0),   KS_S16(30),  0x05,
     0x00,      0x20,       0xff,        0xaf,        8,
     0x2e,      KS_S16(0),  KS_S16(0),   0x14,        0x00,
@@ -4288,10 +4288,10 @@ u8 sCutsceneEndingMarioFall[] = {
     0x00,      0x00,       0x47,        0x07,        0xa5,
     0x00,      0x75,       0x12,        0x14,        0x09,
     7,         KS_CAMERA,  KS_S16(0),   KS_S16(-1),  0x08,
-    10,        KS_JUMP,    KS_S16(170), KS_S16(170), KS_PTR(sCutsceneEndingMarioLand),
+    10,        KS_JUMP,    KS_S16(170), KS_S16(170), KS_PTR(s_cutscene_ending_mario_land),
     0};
 
-u8 sCutsceneGrandStarFly[] = {7,
+u8 s_cutscene_grand_star_fly[] = {7,
                               KS_CAMERA,
                               KS_S16(0),
                               KS_S16(0),
@@ -4318,10 +4318,10 @@ u8 sCutsceneGrandStarFly[] = {7,
                               0x01,
                               0x00,
                               0x00,
-                              KS_PTR(sCutsceneEndingMarioFall),
+                              KS_PTR(s_cutscene_ending_mario_fall),
                               0};
 
-u8 sCutsceneGrandStar[] = {7,
+u8 s_cutscene_grand_star[] = {7,
                            0x00,
                            KS_S16(0),
                            KS_S16(0),
@@ -4373,151 +4373,151 @@ u8 sCutsceneGrandStar[] = {7,
                            KS_JUMP,
                            KS_S16(360),
                            KS_S16(360),
-                           KS_PTR(sCutsceneGrandStarFly),
+                           KS_PTR(s_cutscene_grand_star_fly),
                            0};
 
-dFdColor_c gKuppaScriptFader;
+dFdColor_c g_kuppa_script_fader;
 
-static inline int IsCastleFallCutsceneRunning() {
-    return gGameMode == GAME_MODE_CASTLE_FALL;
+static inline int is_castle_fall_cutscene_running() {
+    return g_game_mode == GAME_MODE_CASTLE_FALL;
 }
 
-static inline int IsTouchJustBegun(u32 slot) {
-    return gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0;
+static inline int is_touch_just_begun(u32 slot) {
+    return g_touch_info[slot].held != 0 && g_touch_info[slot].edge != 0;
 }
 
-int KuppaScript::RunDemoCommand(u8 *command, int first, int last) {
-    dActor_c *demo = FindDemoActor(command[KS_CMD_TYPE]);
+int KuppaScript::run_demo_command(u8 *command, int first, int last) {
+    dActor_c *demo = find_demo_actor(command[KS_CMD_TYPE]);
     if (demo == 0) {
-        demo = SpawnDemoActor(command[KS_CMD_TYPE]);
+        demo = spawn_demo_actor(command[KS_CMD_TYPE]);
         if (demo == 0)
             return 0;
     }
-    ((daDemo_c *)demo)->RunCommand(command, first, last);
+    ((daDemo_c *)demo)->run_command(command, first, last);
 }
 
-dActor_c *KuppaScript::SpawnDemoActor(u32 param1) {
-    u32 *slot = gDemoActorIDs;
+dActor_c *KuppaScript::spawn_demo_actor(u32 param1) {
+    u32 *slot = g_demo_actor_i_ds;
     int i;
     for (i = 0; i < KS_NUM_DEMO_ACTORS; i++, slot++) {
         if (*slot == 0) {
-            dActor_c *demo = dActor_c::Spawn(KS_ACTOR_ID_DEMO, param1, *(const Vector3 *)0, 0, -1, -1);
+            dActor_c *demo = dActor_c::spawn(KS_ACTOR_ID_DEMO, param1, *(const Vector3 *)0, 0, -1, -1);
             if (demo)
-                *slot = demo->uniqueID;
+                *slot = demo->unique_id;
             return demo;
         }
     }
     return 0;
 }
 
-dActor_c *KuppaScript::FindDemoActor(u32 param1) {
-    u32 *id = gDemoActorIDs;
+dActor_c *KuppaScript::find_demo_actor(u32 param1) {
+    u32 *id = g_demo_actor_i_ds;
     int i;
     for (i = 0; i < KS_NUM_DEMO_ACTORS; i++, id++) {
-        dActor_c *demo = dActor_c::FindWithID(*id);
+        dActor_c *demo = dActor_c::find_with_id(*id);
         if (demo && param1 == demo->param1)
             return demo;
     }
     return 0;
 }
 
-int KuppaScript::RunPlayerCommand(u8 *command, int first, int last) {
-    dActor_c *player = FindScriptPlayer(command[KS_CMD_TYPE]);
+int KuppaScript::run_player_command(u8 *command, int first, int last) {
+    dActor_c *player = find_script_player(command[KS_CMD_TYPE]);
     if (player == 0) {
-        player = SpawnScriptPlayer(command[KS_CMD_TYPE]);
+        player = spawn_script_player(command[KS_CMD_TYPE]);
         if (player == 0)
             return 0;
     }
-    return ((daPly_c *)player)->RunCommand(command, first, last);
+    return ((daPly_c *)player)->run_command(command, first, last);
 }
 
-dActor_c *KuppaScript::SpawnScriptPlayer(u32 character) {
+dActor_c *KuppaScript::spawn_script_player(u32 character) {
     int flags;
     dActor_c *player;
-    if (gKuppaScriptPlayerIDs[character] != 0)
+    if (g_kuppa_script_player_i_ds[character] != 0)
         return 0;
     flags = 0x11;
-    if (IsCastleFallCutsceneRunning()) {
-        if (SaveData::IsCharacterUnlocked(character) == 0)
+    if (is_castle_fall_cutscene_running()) {
+        if (SaveData::is_character_unlocked(character) == 0)
             return 0;
         flags = 0;
     }
-    player = dActor_c::Spawn(
-        KS_ACTOR_ID_PLAYER, character | (character << 3) | (gKuppaScriptNumPlayers << 6) | (flags << 8),
+    player = dActor_c::spawn(
+        KS_ACTOR_ID_PLAYER, character | (character << 3) | (g_kuppa_script_num_players << 6) | (flags << 8),
         *(const Vector3 *)0, 0, -1, -1);
     if (player != 0) {
-        gKuppaScriptPlayerIDs[character] = player->uniqueID;
-        gKuppaScriptNumPlayers++;
+        g_kuppa_script_player_i_ds[character] = player->unique_id;
+        g_kuppa_script_num_players++;
     }
     return player;
 }
 
-dActor_c *KuppaScript::FindScriptPlayer(u32 character) {
-    dActor_c *player = gPlayers[gLocalPlayerId];
+dActor_c *KuppaScript::find_script_player(u32 character) {
+    dActor_c *player = g_players[g_local_player_id];
     if (character == player->param1)
         return player;
-    return dActor_c::FindWithID(gKuppaScriptPlayerIDs[character]);
+    return dActor_c::find_with_id(g_kuppa_script_player_i_ds[character]);
 }
 
-s32 ReadUnalignedSignedInt(u8 *p) {
+s32 read_unaligned_signed_int(u8 *p) {
     return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
 }
 
-u32 ReadUnalignedInt(u8 *p) {
+u32 read_unaligned_int(u8 *p) {
     return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
 }
 
-s16 ReadUnalignedShort(u8 *p) {
+s16 read_unaligned_short(u8 *p) {
     return (p[0] | (p[1] << 8));
 }
 
-u16 ReadUnalignedUshort(u8 *p) {
+u16 read_unaligned_ushort(u8 *p) {
     return (p[0] | (p[1] << 8));
 }
 
 void KuppaScript::End() {
     u32 *id;
     int i;
-    u8 *script = gRunningKuppaScript;
+    u8 *script = g_running_kuppa_script;
     if (script == 0)
         return;
-    if (script == sCutsceneIntroPeachLetter) {
-        Sound::UnsetPlayerVoiceGroup();
-    } else if (script == sCutsceneEndWaving) {
-        RestoreSoundPlayerLimits();
-        SetSoundMode(GetSoundMode());
+    if (script == s_cutscene_intro_peach_letter) {
+        Sound::unset_player_voice_group();
+    } else if (script == s_cutscene_end_waving) {
+        restore_sound_player_limits();
+        set_sound_mode(get_sound_mode());
     }
 
-    id = gKuppaScriptPlayerIDs;
+    id = g_kuppa_script_player_i_ds;
     for (i = 0; i < KS_NUM_SCRIPT_PLAYERS; i++) {
-        dActor_c *player = dActor_c::FindWithID(*id);
+        dActor_c *player = dActor_c::find_with_id(*id);
         if (player != 0) {
-            player->MarkForDestruction();
+            player->mark_for_destruction();
             *id = 0;
         }
         id++;
     }
 
-    gKuppaScriptNumPlayers = gNumPlayers;
+    g_kuppa_script_num_players = g_num_players;
 
-    id = gDemoActorIDs;
+    id = g_demo_actor_i_ds;
     for (i = 0; i < KS_NUM_DEMO_ACTORS; i++) {
-        dActor_c *demo = dActor_c::FindWithID(*id);
+        dActor_c *demo = dActor_c::find_with_id(*id);
         if (demo != 0) {
-            demo->MarkForDestruction();
+            demo->mark_for_destruction();
             *id = 0;
         }
         id++;
     }
 
-    gRunningKuppaScript = 0;
-    gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
-    if (IsCastleFallCutsceneRunning() && gSavedKuppaScript == 0)
-        gGameMode = GAME_MODE_ADVENTURE;
+    g_running_kuppa_script = 0;
+    g_next_actor_update_mask &= ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
+    if (is_castle_fall_cutscene_running() && g_saved_kuppa_script == 0)
+        g_game_mode = GAME_MODE_ADVENTURE;
 }
 
-void KuppaScript::Process() {
-    u8 *s = gRunningKuppaScript;
+void KuppaScript::process() {
+    u8 *s = g_running_kuppa_script;
     u8 *next;
     int finished;
     if (s == 0)
@@ -4525,86 +4525,86 @@ void KuppaScript::Process() {
     next = 0;
     finished = 1;
     while (*s != 0) {
-        int first = ReadUnalignedShort(s + KS_CMD_FIRST);
-        int last = ReadUnalignedShort(s + KS_CMD_LAST);
-        u16 frame = gKuppaScriptFrame;
+        int first = read_unaligned_short(s + KS_CMD_FIRST);
+        int last = read_unaligned_short(s + KS_CMD_LAST);
+        u16 frame = g_kuppa_script_frame;
         if (first > frame) {
             finished = 0;
         } else if (last < 0 || last >= frame) {
             u8 command = s[KS_CMD_TYPE];
             if (command == KS_SKIP_ON_INPUT) {
-                if (gSceneFader->IsBetweenStartAndEnd() == 0) {
-                    u32 i = gActivePlayerSlot;
-                    if (gPadData[i].pressed != 0 || IsTouchJustBegun(i)) {
-                        dScene_c::StartSceneFade(1, 0, 0);
-                        Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+                if (g_scene_fader->is_between_start_and_end() == 0) {
+                    u32 i = g_active_player_slot;
+                    if (g_pad_data[i].pressed != 0 || is_touch_just_begun(i)) {
+                        dScene_c::start_scene_fade(1, 0, 0);
+                        Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                     }
                 }
                 finished = 0;
             } else if (command == KS_JUMP) {
-                next = (u8 *)ReadUnalignedInt(s + KS_CMD_ARG);
+                next = (u8 *)read_unaligned_int(s + KS_CMD_ARG);
             } else if (command == KS_MUSIC) {
-                Sound::LoadAndSetMusic_Layer1(ReadUnalignedInt(s + KS_CMD_ARG));
+                Sound::load_and_set_music_layer1(read_unaligned_int(s + KS_CMD_ARG));
             } else if (command == KS_SOUND) {
-                Sound::Play2D(NCS_SEQARC_VOICE, ReadUnalignedInt(s + KS_CMD_ARG));
+                Sound::play2_d(NCS_SEQARC_VOICE, read_unaligned_int(s + KS_CMD_ARG));
             } else if (command == KS_SOUND_2) {
-                Sound_PlayBank2_2D(ReadUnalignedInt(s + KS_CMD_ARG));
+                sound_play_bank2_2_d(read_unaligned_int(s + KS_CMD_ARG));
             } else if (command == KS_MESSAGE) {
                 if (first == frame) {
-                    first = ReadUnalignedShort(s + KS_CMD_ARG);
-                    if (first == KS_MSG_WITH_FRIENDS && SaveData::IsCharacterUnlocked(KS_CHAR_LUIGI) == 0 &&
-                        SaveData::IsCharacterUnlocked(KS_CHAR_WARIO) == 0)
+                    first = read_unaligned_short(s + KS_CMD_ARG);
+                    if (first == KS_MSG_WITH_FRIENDS && SaveData::is_character_unlocked(KS_CHAR_LUIGI) == 0 &&
+                        SaveData::is_character_unlocked(KS_CHAR_WARIO) == 0)
                         first = KS_MSG_NO_FRIENDS;
-                    Message::OpenMessage(first);
+                    Message::open_message(first);
                 } else if (last == frame) {
-                    gMsgScriptCloseRequest = 1;
+                    g_msg_script_close_request = 1;
                 }
             } else if (command == KS_LOAD_LEVEL) {
-                LoadLevelNoReturn((s8)s[KS_CMD_ARG], s[KS_CMD_ENTRANCE], (s8)s[KS_CMD_BYTE_8], 0);
-                gSavedKuppaScript = (u8 *)ReadUnalignedInt(s + KS_CMD_NEXT_SCRIPT);
-                if (!IsCastleFallCutsceneRunning())
-                    Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
-                dScene_c::SetAndStopColorFader();
-                gTransitionFader = 0;
+                load_level_no_return((s8)s[KS_CMD_ARG], s[KS_CMD_ENTRANCE], (s8)s[KS_CMD_BYTE_8], 0);
+                g_saved_kuppa_script = (u8 *)read_unaligned_int(s + KS_CMD_NEXT_SCRIPT);
+                if (!is_castle_fall_cutscene_running())
+                    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                dScene_c::set_and_stop_color_fader();
+                g_transition_fader = 0;
             } else if (command == KS_WHITE_FADE_FORWARD) {
-                dFdColor_c *f = &gKuppaScriptFader;
-                f->SetToStart();
+                dFdColor_c *f = &g_kuppa_script_fader;
+                f->set_to_start();
                 f->color = FADE_COLOR_WHITE;
-                f->SetForwardTime(KS_WHITE_FADE_FRAMES, 0);
-                gTransitionFader = f;
+                f->set_forward_time(KS_WHITE_FADE_FRAMES, 0);
+                g_transition_fader = f;
             } else if (command == KS_WHITE_FADE_BACKWARD) {
-                dFdColor_c *f = &gKuppaScriptFader;
-                f->SetToEnd();
+                dFdColor_c *f = &g_kuppa_script_fader;
+                f->set_to_end();
                 f->color = FADE_COLOR_WHITE;
-                f->SetBackwardTime(KS_FADE_BACKWARD_FRAMES, 0);
-                gTransitionFader = f;
+                f->set_backward_time(KS_FADE_BACKWARD_FRAMES, 0);
+                g_transition_fader = f;
             } else if (command == KS_BLACK_FADE_FORWARD) {
-                dFdColor_c *f = &gKuppaScriptFader;
-                f->SetToStart();
+                dFdColor_c *f = &g_kuppa_script_fader;
+                f->set_to_start();
                 f->color = 0;
-                f->SetForwardTime(KS_BLACK_FADE_FRAMES, 0);
-                gTransitionFader = f;
+                f->set_forward_time(KS_BLACK_FADE_FRAMES, 0);
+                g_transition_fader = f;
             } else if (command == KS_BLACK_FADE_BACKWARD) {
-                dFdColor_c *f = &gKuppaScriptFader;
-                gMainScreenLayers = DISPLAY_LAYER_OBJ;
-                f->SetToEnd();
+                dFdColor_c *f = &g_kuppa_script_fader;
+                g_main_screen_layers = DISPLAY_LAYER_OBJ;
+                f->set_to_end();
                 f->color = 0;
-                f->SetBackwardTime(KS_FADE_BACKWARD_FRAMES, 0);
-                gTransitionFader = f;
+                f->set_backward_time(KS_FADE_BACKWARD_FRAMES, 0);
+                g_transition_fader = f;
             } else if (command == KS_SCENE_FADE) {
-                dFdColor_c *f = &gKuppaScriptFader;
-                f->SetToEnd();
+                dFdColor_c *f = &g_kuppa_script_fader;
+                f->set_to_end();
                 f->color = 0;
-                f->SetForwardTime(KS_BLACK_FADE_FRAMES, 0);
-                dScene_c::SetFaders(f);
+                f->set_forward_time(KS_BLACK_FADE_FRAMES, 0);
+                dScene_c::set_faders(f);
             } else if (command == KS_WATERFALL_SOUNDS) {
-                gWaterfallSoundsDisabled[0] = 0;
+                g_waterfall_sounds_disabled[0] = 0;
             } else if (command == KS_CAMERA) {
-                RunCameraCommand(gCamera, s, first, last);
+                run_camera_command(g_camera, s, first, last);
             } else if (command <= KS_PLAYER_LAST) {
-                KuppaScript::RunPlayerCommand(s, first, last);
+                KuppaScript::run_player_command(s, first, last);
             } else if (command >= KS_DEMO_FIRST) {
-                KuppaScript::RunDemoCommand(s, first, last);
+                KuppaScript::run_demo_command(s, first, last);
             }
             if (last >= 0)
                 finished = 0;
@@ -4612,66 +4612,66 @@ void KuppaScript::Process() {
         s += *s;
     }
     if (next != 0) {
-        gRunningKuppaScript = next;
-        gKuppaScriptFrame = 0;
+        g_running_kuppa_script = next;
+        g_kuppa_script_frame = 0;
         return;
     }
-    if (finished != 0 && gNextSublevel < 0) {
+    if (finished != 0 && g_next_sublevel < 0) {
         KuppaScript::End();
         return;
     }
-    gKuppaScriptFrame++;
-    if (gKuppaScriptFrame == 0)
-        gKuppaScriptFrame--;
+    g_kuppa_script_frame++;
+    if (g_kuppa_script_frame == 0)
+        g_kuppa_script_frame--;
 }
 
-int KuppaScript::IsDanceRotateCutsceneRunning() {
-    return gRunningKuppaScript == sCutsceneDanceRotate;
+int KuppaScript::is_dance_rotate_cutscene_running() {
+    return g_running_kuppa_script == s_cutscene_dance_rotate;
 }
 
-void KuppaScript::StartDanceCutscene(s32 setting) {
+void KuppaScript::start_dance_cutscene(s32 setting) {
     if (setting < 0)
-        setting = GetStarCameraSetting(gLastCollectedStarId);
-    KuppaScript::Run(sDanceCutsceneTable[setting]);
+        setting = get_star_camera_setting(g_last_collected_star_id);
+    KuppaScript::Run(s_dance_cutscene_table[setting]);
 }
 
-void KuppaScript::StartEndingCutscene() {
-    KuppaScript::Run(sCutsceneGrandStar);
+void KuppaScript::start_ending_cutscene() {
+    KuppaScript::Run(s_cutscene_grand_star);
 }
 
-void KuppaScript::StartIntroCutscene() {
-    Sound::LoadInitialGroup(KS_SOUND_GROUP_INTRO);
-    KuppaScript::Run(sCutsceneIntroPeachLetter);
+void KuppaScript::start_intro_cutscene() {
+    Sound::load_initial_group(KS_SOUND_GROUP_INTRO);
+    KuppaScript::Run(s_cutscene_intro_peach_letter);
 }
 
 int KuppaScript::Run(u8 *script) {
-    if (gRunningKuppaScript != 0)
+    if (g_running_kuppa_script != 0)
         return 0;
 
-    gKuppaScriptFrame = 0;
-    gRunningKuppaScript = script;
-    if (!IsCastleFallCutsceneRunning())
-        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
-    KuppaScript::Process();
+    g_kuppa_script_frame = 0;
+    g_running_kuppa_script = script;
+    if (!is_castle_fall_cutscene_running())
+        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
+    KuppaScript::process();
     return 1;
 }
 
-int KuppaScript::ContinueIfNecessary() {
-    u8 *saved = gSavedKuppaScript;
+int KuppaScript::continue_if_necessary() {
+    u8 *saved = g_saved_kuppa_script;
     if (saved == 0)
         return 0;
-    if (saved == sCutsceneEndingMarioFall) {
-        gGameMode = GAME_MODE_CASTLE_FALL;
-        Sound::LoadInitialGroup(KS_SOUND_GROUP_CASTLE_FALL);
-        gSaveBlock.file.flags1 &= ~KS_CASTLE_FALL_FLAGS1_CLEAR;
-        CollectStarInLevel(SUBLEVEL_BATTAN_KING_MAP, 1);
-        CollectStarInLevel(SUBLEVEL_KAIZOKU_IRIE, 1);
-    } else if (saved == sCutsceneCreditsBoB) {
-        DisableSoundPlayersForCredits();
+    if (saved == s_cutscene_ending_mario_fall) {
+        g_game_mode = GAME_MODE_CASTLE_FALL;
+        Sound::load_initial_group(KS_SOUND_GROUP_CASTLE_FALL);
+        g_save_block.file.flags1 &= ~KS_CASTLE_FALL_FLAGS1_CLEAR;
+        collect_star_in_level(SUBLEVEL_BATTAN_KING_MAP, 1);
+        collect_star_in_level(SUBLEVEL_KAIZOKU_IRIE, 1);
+    } else if (saved == s_cutscene_credits_bo_b) {
+        disable_sound_players_for_credits();
     }
-    gRunningKuppaScript = 0;
-    KuppaScript::Run(gSavedKuppaScript);
-    gSavedKuppaScript = 0;
+    g_running_kuppa_script = 0;
+    KuppaScript::Run(g_saved_kuppa_script);
+    g_saved_kuppa_script = 0;
     return 1;
 }
 
@@ -4679,9 +4679,9 @@ void KuppaScript::Reset() {
     int i;
 
     for (i = 0; i < KS_NUM_SCRIPT_PLAYERS; i++)
-        gKuppaScriptPlayerIDs[i] = 0;
-    gKuppaScriptNumPlayers = gNumPlayers;
+        g_kuppa_script_player_i_ds[i] = 0;
+    g_kuppa_script_num_players = g_num_players;
     for (i = 0; i < KS_NUM_DEMO_ACTORS; i++)
-        gDemoActorIDs[i] = 0;
-    gRunningKuppaScript = gSavedKuppaScript;
+        g_demo_actor_i_ds[i] = 0;
+    g_running_kuppa_script = g_saved_kuppa_script;
 }

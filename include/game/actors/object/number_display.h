@@ -7,28 +7,28 @@
 #include "engine/model/model_texture_pattern.h"
 
 struct daObjNumber_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dExtAnmTexPat_c mTextureSequence;
+    dExtSimpleModel_c m_model;
+    dExtAnmTexPat_c m_texture_sequence;
 
-    s32 mOwnerUniqueID;
-    Vector3 mStartPos;
-    s32 mFollowOffsetY;
+    s32 m_owner_unique_id;
+    Vector3 m_start_pos;
+    s32 m_follow_offset_y;
 
-    u16 mDelay;
+    u16 m_delay;
 
-    u8  mState;
+    u8  m_state;
 
     virtual ~daObjNumber_c() {}
 
-    daObjNumber_c *SetOwner(dActor_c *owner);
+    daObjNumber_c *set_owner(dActor_c *owner);
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 };
 
-typedef char daObjNumber_c_size_must_be_0x150[
+typedef char DaObjNumberCSizeMustBe0x150[
     sizeof(daObjNumber_c) == 0x150 ? 1 : -1];
 
 #endif

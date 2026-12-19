@@ -3,7 +3,7 @@
 #include "nitro/fx/fx_trigonometry.h"
 #include "menu/util/menu_math.h"
 
-void Math_RotateZYX(union Matrix4x3 *mat, int rx, int ry, int rz) {
+void math_rotate_zyx(union Matrix4x3 *mat, int rx, int ry, int rz) {
     union Matrix4x3 t;
     int ix = (rx >> 4) * 2;
     int iy = (ry >> 4) * 2;

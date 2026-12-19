@@ -57,7 +57,7 @@ inline Vector3::Vector3(fx32 x_, fx32 y_, fx32 z_) { x = x_; y = y_; z = z_; }
 
 #ifdef __cplusplus
 
-typedef char Vector3_size_must_be_0xc[sizeof(Vector3) == 0xc ? 1 : -1];
+typedef char Vector3SizeMustBe0xc[sizeof(Vector3) == 0xc ? 1 : -1];
 #endif
 
 typedef struct Vector3s {
@@ -71,7 +71,7 @@ typedef struct Vector3s {
 } Vector3s;
 
 #ifdef __cplusplus
-typedef char Vector3s_size_must_be_0x6[sizeof(Vector3s) == 6 ? 1 : -1];
+typedef char Vector3SSizeMustBe0x6[sizeof(Vector3s) == 6 ? 1 : -1];
 #endif
 
 typedef float  f32;

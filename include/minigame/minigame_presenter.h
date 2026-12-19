@@ -8,65 +8,65 @@
 #include "engine/model/model_texture_srt.h"
 
 struct Presenter {
-    typedef void (Presenter::*StateFn)();
+    typedef void (Presenter::*state_fn)();
 
     Presenter();
     ~Presenter();
 
     int Load();
-    void TrackStylus();
+    void track_stylus();
     void Update();
     void Draw();
-    int IsIdle();
-    int IsAnimDone();
-    void ResetPose();
-    void PlayIdle();
+    int is_idle();
+    int is_anim_done();
+    void reset_pose();
+    void play_idle();
     void StateIdle();
-    void PlayMatch();
-    void StateWin();
-    void PlayMiss();
-    void StateMistake();
-    void PlayCheer();
-    void StateSurprisedThenSmile();
-    void PlayLose();
-    void StateLoseStart();
-    void PlayCheerLoop();
-    void StateSurprisedThenIdle();
-    void UpdateMatrix();
+    void play_match();
+    void state_win();
+    void play_miss();
+    void state_mistake();
+    void play_cheer();
+    void state_surprised_then_smile();
+    void play_lose();
+    void state_lose_start();
+    void play_cheer_loop();
+    void state_surprised_then_idle();
+    void update_matrix();
 
-    void (Presenter::*mState)();
+    void (Presenter::*m_state)();
 
-    dExtBlendAnmModel_c mFace;
-    dExtSimpleModel_c mBack;
-    dExtAnmTexPat_c mTexSeq;
-    dExtAnmTexSRT_c mTexAnim;
-    ModelFile mFaceModel;
-    ModelFile mBackModel;
-    AnimFile mWaitAnim;
-    AnimFile mMistakeAnim;
-    AnimFile mWinAnim;
-    AnimFile mLoseAnim;
-    AnimFile mLoseStartAnim;
-    AnimFile mLoseEndAnim;
-    AnimFile mSmileAnim;
-    AnimFile mSurprisedAnim;
-    TexSeqFile mWaitTexSeq;
-    TexSeqFile mMistakeTexSeq;
-    TexSeqFile mWinTexSeq;
-    TexSeqFile mLoseTexSeq;
-    TexSeqFile mLoseStartTexSeq;
-    TexSeqFile mLoseEndTexSeq;
-    TexSeqFile mSmileTexSeq;
-    TexSeqFile mSurprisedTexSeq;
-    Vector3 mPos;
-    s32 mSway[4];
+    dExtBlendAnmModel_c m_face;
+    dExtSimpleModel_c m_back;
+    dExtAnmTexPat_c m_tex_seq;
+    dExtAnmTexSRT_c m_tex_anim;
+    ModelFile m_face_model;
+    ModelFile m_back_model;
+    AnimFile m_wait_anim;
+    AnimFile m_mistake_anim;
+    AnimFile m_win_anim;
+    AnimFile m_lose_anim;
+    AnimFile m_lose_start_anim;
+    AnimFile m_lose_end_anim;
+    AnimFile m_smile_anim;
+    AnimFile m_surprised_anim;
+    TexSeqFile m_wait_tex_seq;
+    TexSeqFile m_mistake_tex_seq;
+    TexSeqFile m_win_tex_seq;
+    TexSeqFile m_lose_tex_seq;
+    TexSeqFile m_lose_start_tex_seq;
+    TexSeqFile m_lose_end_tex_seq;
+    TexSeqFile m_smile_tex_seq;
+    TexSeqFile m_surprised_tex_seq;
+    Vector3 m_pos;
+    s32 m_sway[4];
 
-    s32 mTouchX;
-    s32 mTouchY;
-    s32 mTouchLocked;
-    s32 mQuiet;
+    s32 m_touch_x;
+    s32 m_touch_y;
+    s32 m_touch_locked;
+    s32 m_quiet;
 };
 
-typedef char Presenter_size_must_be_0x1ac[sizeof(Presenter) == 0x1ac ? 1 : -1];
+typedef char PresenterSizeMustBe0x1ac[sizeof(Presenter) == 0x1ac ? 1 : -1];
 
 #endif

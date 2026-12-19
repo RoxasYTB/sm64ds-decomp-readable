@@ -1,4 +1,4 @@
-enum daSanbo_c_AssetId {
+enum DaSanboCAssetId {
     ASSET_SANBO_BODY_BMD = 0x041a,
     ASSET_SANBO_HEAD_BMD = 0x041b
 };
@@ -65,267 +65,267 @@ enum { SANBO_HEAD = 0xf0, SANBO_BODY = 0xf1 };
 extern "C" {
 }
 
-extern ModelFile gSanboHeadModelFile;
-extern ModelFile gSanboBodyModelFile;
-extern daSanbo_c::StateFunc sSanboStates[];
+extern ModelFile g_sanbo_head_model_file;
+extern ModelFile g_sanbo_body_model_file;
+extern daSanbo_c::StateFunc s_sanbo_states[];
 
-daSanbo_c *daSanbo_c_classInit_SANBO(void) {
+daSanbo_c *da_sanbo_c_class_init_sanbo(void) {
     return new daSanbo_c();
 }
 
-daSanbo_c *daSanbo_c_classInit_SANBO_BODY(void) {
+daSanbo_c *da_sanbo_c_class_init_sanbo_body(void) {
     return new daSanbo_c();
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void daSanbo_c::OnTurnIntoEgg(daPly_c &player) {
-    if (IsActorID(this, SANBO_HEAD))
-        GivePlayerCoins(player, 1, SANBO_COIN_KIND_BLUE);
-    MarkForDestruction();
+void daSanbo_c::on_turn_into_egg(daPly_c &player) {
+    if (is_actor_id(this, SANBO_HEAD))
+        give_player_coins(player, 1, SANBO_COIN_KIND_BLUE);
+    mark_for_destruction();
 }
 
-int daSanbo_c::InitResources()
+int daSanbo_c::init_resources()
 {
     int t;
 
     t = (actorID == SANBO_HEAD);
     if (t != false) {
-        BMD_File *m = dExtSimpleModel_c::LoadFile(gSanboHeadModelFile);
-        mModel.SetFile(m, 1, 1);
-        dExtSimpleModel_c::LoadFile(gSanboBodyModelFile);
-        LoadBlueCoinModel();
-        mInstantSprout = 1;
+        BMDFile *m = dExtSimpleModel_c::load_file(g_sanbo_head_model_file);
+        m_model.set_file(m, 1, 1);
+        dExtSimpleModel_c::load_file(g_sanbo_body_model_file);
+        load_blue_coin_model();
+        m_instant_sprout = 1;
     } else {
         t = (actorID == SANBO_BODY);
         if (t != false) {
-            BMD_File *m = dExtSimpleModel_c::LoadFile(gSanboBodyModelFile);
-            if (mModel.SetFile(m, 1, 1) == 0)
+            BMDFile *m = dExtSimpleModel_c::load_file(g_sanbo_body_model_file);
+            if (m_model.set_file(m, 1, 1) == 0)
                 return 0;
         }
     }
 
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, SANBO_VULN_FLAGS);
-    mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
+    md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, SANBO_VULN_FLAGS);
+    m_with_mesh_clsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
 
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mHorzSpeed = FX32_CONST(3);
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_horz_speed = FX32_CONST(3);
 
     t = (actorID == SANBO_HEAD);
     if (t != false) {
-        mRootPos = mPos;
-        mScale.x = FX32_ONE;
-        mScale.y = FX32_ONE;
-        mScale.z = FX32_ONE;
-        mPrevSegment = 0;
-        mNextSegment = 0;
+        m_root_pos = m_pos;
+        m_scale.x = FX32_ONE;
+        m_scale.y = FX32_ONE;
+        m_scale.z = FX32_ONE;
+        m_prev_segment = 0;
+        m_next_segment = 0;
     } else {
         t = (actorID == SANBO_BODY);
         if (t != false) {
-            mScale.x = 0;
-            mScale.y = 0;
-            mScale.z = 0;
-            mPrevSegment = (daSanbo_c *)dActor_c::FindWithID(param1);
-            mNextSegment = 0;
-            mRootPos = mPrevSegment->mRootPos;
+            m_scale.x = 0;
+            m_scale.y = 0;
+            m_scale.z = 0;
+            m_prev_segment = (daSanbo_c *)dActor_c::find_with_id(param1);
+            m_next_segment = 0;
+            m_root_pos = m_prev_segment->m_root_pos;
         }
     }
 
-    ChangeState(STATE_LEADER);
-    mMatrix = IDENTITY_MATRIX4X3;
-    UpdateModelAndShadow();
+    change_state(STATE_LEADER);
+    m_matrix = IDENTITY_MATRIX4X3;
+    update_model_and_shadow();
     return 1;
 }
 
 int daSanbo_c::Behavior()
 {
-    int s = mState;
+    int s = m_state;
     if (s != STATE_KNOCKBACK && s != STATE_MEGA_KILL) {
-        if (IsTooFarAwayFromPlayer(FX32_CONST(1500)))
+        if (is_too_far_away_from_player(FX32_CONST(1500)))
             return 1;
     }
-    CallStateUpdate();
-    MakeVanishLuigiWork(mdCcAc_c);
-    UpdateModelAndShadow();
+    call_state_update();
+    make_vanish_luigi_work(md_cc_ac_c);
+    update_model_and_shadow();
     return 1;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daSanbo_c::Render()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
-    mModel.Render(&mScale);
+    m_model.Render(&m_scale);
     return 1;
 }
 
-void daSanbo_c::OnPendingDestroy()
+void daSanbo_c::on_pending_destroy()
 {
-    int isBody = actorID;
-    isBody = (isBody == SANBO_BODY);
-    if (isBody) return;
-    daSanbo_c *p = mNextSegment;
+    int is_body = actorID;
+    is_body = (is_body == SANBO_BODY);
+    if (is_body) return;
+    daSanbo_c *p = m_next_segment;
     if (!p) return;
     do {
-        p->PoofAndDestroy();
-        p = p->mNextSegment;
+        p->poof_and_destroy();
+        p = p->m_next_segment;
     } while (p);
 }
 
-int daSanbo_c::CleanupResources() {
-    if (IsActorID(this, SANBO_HEAD)) {
-        UnloadBlueCoinModel();
-        gSanboHeadModelFile.Release();
-        gSanboBodyModelFile.Release();
+int daSanbo_c::cleanup_resources() {
+    if (is_actor_id(this, SANBO_HEAD)) {
+        unload_blue_coin_model();
+        g_sanbo_head_model_file.Release();
+        g_sanbo_body_model_file.Release();
     } else {
-        if (IsActorID(this, SANBO_BODY)) {
-            gSanboBodyModelFile.Release();
+        if (is_actor_id(this, SANBO_BODY)) {
+            g_sanbo_body_model_file.Release();
         }
     }
     return 1;
 }
 
-void daSanbo_c::ChangeState(int a) {
-    mStateFunctions = sSanboStates + (a << 1);
-    CallStateEnter();
+void daSanbo_c::change_state(int a) {
+    m_state_functions = s_sanbo_states + (a << 1);
+    call_state_enter();
 }
 
-void daSanbo_c::CallStateEnter() {
-    daSanbo_c::StateFunc *p = mStateFunctions;
+void daSanbo_c::call_state_enter() {
+    daSanbo_c::StateFunc *p = m_state_functions;
     (this->**p)();
 }
 
-void daSanbo_c::CallStateUpdate() {
-    daSanbo_c::StateFunc *p = mStateFunctions + 1;
+void daSanbo_c::call_state_update() {
+    daSanbo_c::StateFunc *p = m_state_functions + 1;
     (this->**p)();
 }
 
-int daSanbo_c::EnterStacked() {
-    mState = STATE_STACKED;
+int daSanbo_c::enter_stacked() {
+    m_state = STATE_STACKED;
     return 1;
 }
 
-namespace Sound { void PlayBank0(unsigned int id, const Vector3 &pos); }
+namespace Sound { void play_bank0(unsigned int id, const Vector3 &pos); }
 
 extern "C" {
 }
 
-int daSanbo_c::UpdateStackedBody() {
-    daSanbo_c *next = mNextSegment;
+int daSanbo_c::update_stacked_body() {
+    daSanbo_c *next = m_next_segment;
 
     if (!next) {
-        ChangeState(STATE_LEADER);
+        change_state(STATE_LEADER);
     } else {
         int vy;
         int clamped;
 
-        mPos.x = next->mPos.x;
-        mPos.z = mNextSegment->mPos.z;
+        m_pos.x = next->m_pos.x;
+        m_pos.z = m_next_segment->m_pos.z;
 
-        vy = mSpeed.y - FX32_CONST(2);
-        clamped = mTerminalVelocity;
+        vy = m_speed.y - FX32_CONST(2);
+        clamped = m_terminal_velocity;
         if (vy >= clamped)
             clamped = vy;
-        mSpeed.y = clamped;
-        mPos.y += mSpeed.y;
+        m_speed.y = clamped;
+        m_pos.y += m_speed.y;
 
-        if (mPos.y < mNextSegment->mPos.y + FX32_CONST(110)) {
-            mPos.y = mNextSegment->mPos.y + FX32_CONST(110);
-            mSpeed.y = 0;
+        if (m_pos.y < m_next_segment->m_pos.y + FX32_CONST(110)) {
+            m_pos.y = m_next_segment->m_pos.y + FX32_CONST(110);
+            m_speed.y = 0;
         }
 
-        mAngle.y = mNextSegment->mAngle.y;
-        mSegAngY = mNextSegment->mSegAngY + SANBO_SEGMENT_PHASE;
-        mOffset.x = FX_MUL(FX_SinIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
-        mOffset.y = 0;
-        mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
+        m_angle.y = m_next_segment->m_angle.y;
+        m_seg_ang_y = m_next_segment->m_seg_ang_y + SANBO_SEGMENT_PHASE;
+        m_offset.x = FX_MUL(FX_SinIdx((u16)m_seg_ang_y >> 4), SANBO_SEGMENT_RADIUS);
+        m_offset.y = 0;
+        m_offset.z = FX_MUL(FX_CosIdx((u16)m_seg_ang_y >> 4), SANBO_SEGMENT_RADIUS);
     }
-    HandleAttacks();
-    mdCcAc_c.Clear();
-    mdCcAc_c.dCc_c::Update();
+    handle_attacks();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.dCc_c::Update();
     return 1;
 }
 
-int daSanbo_c::EnterLeader() {
-    daSanbo_c *head = GetHead();
-    u8 timer = head->mInstantSprout;
+int daSanbo_c::enter_leader() {
+    daSanbo_c *head = get_head();
+    u8 timer = head->m_instant_sprout;
 
     if (timer != 0)
         timer = 0;
     else
         timer = SANBO_SPROUT_DELAY_FRAMES;
-    mTimer = timer;
-    timer = mTimer;
+    m_timer = timer;
+    timer = m_timer;
     if (timer == 0) {
-        mScale.x = FX32_ONE;
-        mScale.y = FX32_ONE;
-        mScale.z = FX32_ONE;
+        m_scale.x = FX32_ONE;
+        m_scale.y = FX32_ONE;
+        m_scale.z = FX32_ONE;
     }
-    mState = STATE_LEADER;
+    m_state = STATE_LEADER;
     return 1;
 }
 
-int daSanbo_c::UpdateLeader() {
-    int scale = mScale.x;
+int daSanbo_c::update_leader() {
+    int scale = m_scale.x;
     int copied;
 
-    ApproachLinear(scale, FX32_ONE, SANBO_GROW_STEP);
+    approach_linear(scale, FX32_ONE, SANBO_GROW_STEP);
     copied = scale;
-    mScale.x = copied;
-    mScale.y = copied;
-    mScale.z = copied;
-    mSegAngY = (mSegAngY + SANBO_SWAY_STEP);
-    mOffset.x = 0;
-    mOffset.y = 0;
-    mOffset.z = 0;
-    UpdateWanderYaw();
-    if (GetSegmentIndex() < SANBO_SPROUT_BELOW_INDEX) {
-        if (DecIfAbove0_Byte(&mTimer) == 0) {
-            dActor_c *spawned = dActor_c::Spawn(SANBO_BODY, uniqueID, mPos, &mAngle, mAreaId, -1);
+    m_scale.x = copied;
+    m_scale.y = copied;
+    m_scale.z = copied;
+    m_seg_ang_y = (m_seg_ang_y + SANBO_SWAY_STEP);
+    m_offset.x = 0;
+    m_offset.y = 0;
+    m_offset.z = 0;
+    update_wander_yaw();
+    if (get_segment_index() < SANBO_SPROUT_BELOW_INDEX) {
+        if (dec_if_above0_byte(&m_timer) == 0) {
+            dActor_c *spawned = dActor_c::spawn(SANBO_BODY, unique_id, m_pos, &m_angle, m_area_id, -1);
             if (spawned != 0) {
-                mNextSegment = (daSanbo_c *)spawned;
-                ChangeState(STATE_STACKED_GROWING);
-                if (GetSegmentIndex() >= SANBO_LAST_INSTANT_INDEX)
-                    GetHead()->mInstantSprout = 0;
+                m_next_segment = (daSanbo_c *)spawned;
+                change_state(STATE_STACKED_GROWING);
+                if (get_segment_index() >= SANBO_LAST_INSTANT_INDEX)
+                    get_head()->m_instant_sprout = 0;
             }
         }
     }
-    UpdatePos(&mdCcAc_c);
-    UpdateFloorAndWalls(&mWithMeshClsn);
-    HandleAttacks();
-    mdCcAc_c.Clear();
-    mdCcAc_c.dCc_c::Update();
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
+    update_pos(&md_cc_ac_c);
+    update_floor_and_walls(&m_with_mesh_clsn);
+    handle_attacks();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.dCc_c::Update();
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
     }
     return 1;
 }
 
-int daSanbo_c::EnterKnockback() {
-    if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, (Vector3_16 *)0, mAreaId, -1);
+int daSanbo_c::enter_knockback() {
+    if (is_actor_id(this, SANBO_HEAD)) {
+        dActor_c::spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, m_pos, (Vector316 *)0, m_area_id, -1);
     }
-    UnlinkSegment();
-    mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
-    mSpeed.y = FX32_CONST(20);
-    if (mHitActor->param1 == PLAYER_CHAR_WARIO)
-        mHorzSpeed = FX32_CONST(40);
+    unlink_segment();
+    m_prev_angle.y = vec3_horz_angle(&m_hit_actor->m_pos, &m_pos);
+    m_speed.y = FX32_CONST(20);
+    if (m_hit_actor->param1 == PLAYER_CHAR_WARIO)
+        m_horz_speed = FX32_CONST(40);
     else
-        mHorzSpeed = FX32_CONST(20);
-    mState = STATE_KNOCKBACK;
+        m_horz_speed = FX32_CONST(20);
+    m_state = STATE_KNOCKBACK;
     return 1;
 }
 
-int daSanbo_c::UpdateKnockback() {
+int daSanbo_c::update_knockback() {
     struct Vector3 pos;
     Particle::System *p0;
     Particle::System *p1;
@@ -333,177 +333,177 @@ int daSanbo_c::UpdateKnockback() {
     int y;
     int z;
 
-    UpdatePos(&mdCcAc_c);
-    if (mParticle0 != 0 && mParticle1 != 0) {
-        x = mPos.x;
-        z = mPos.z;
-        y = mPos.y + FX32_CONST(60);
+    update_pos(&md_cc_ac_c);
+    if (m_particle0 != 0 && m_particle1 != 0) {
+        x = m_pos.x;
+        z = m_pos.z;
+        y = m_pos.y + FX32_CONST(60);
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        mParticle0 = Particle::System::New(mParticle0, kPtclDeathA, pos.x, pos.y, pos.z, 0, 0);
-        mParticle1 =
-            Particle::System::NewCleanParticle(mParticle1, kPtclDeathB, pos.x, pos.y, pos.z, 0);
-        p0 = Particle::System::FromUniqueID(mParticle0);
-        p1 = Particle::System::FromUniqueID(mParticle1);
+        m_particle0 = Particle::System::New(m_particle0, PTCL_DEATH_A, pos.x, pos.y, pos.z, 0, 0);
+        m_particle1 =
+            Particle::System::new_clean_particle(m_particle1, PTCL_DEATH_B, pos.x, pos.y, pos.z, 0);
+        p0 = Particle::System::from_unique_id(m_particle0);
+        p1 = Particle::System::from_unique_id(m_particle1);
         if (p0)
             p0->callbackScale = SANBO_PARTICLE_SCALE_FULL;
         if (p1)
             p1->callbackScale = SANBO_PARTICLE_SCALE_FULL;
     }
-    mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
-    if (mWithMeshClsn.JustHitGround() != 0)
-        PoofAndDestroy();
+    m_with_mesh_clsn.update_discrete_no_lava2_veneer();
+    if (m_with_mesh_clsn.just_hit_ground() != 0)
+        poof_and_destroy();
     return 1;
 }
 
-int daSanbo_c::EnterInMouth() {
-    UnlinkSegment();
-    mHorzSpeed = 0;
-    mState = STATE_IN_MOUTH;
+int daSanbo_c::enter_in_mouth() {
+    unlink_segment();
+    m_horz_speed = 0;
+    m_state = STATE_IN_MOUTH;
     return 1;
 }
 
-static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
+static inline int is_being_eaten(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-int daSanbo_c::UpdateInMouth() {
-    if (!IsBeingEaten(this) && !IsInYoshiMouth(this))
-        PoofAndDestroy();
+int daSanbo_c::update_in_mouth() {
+    if (!is_being_eaten(this) && !is_in_yoshi_mouth(this))
+        poof_and_destroy();
     return 1;
 }
 
-int daSanbo_c::EnterStackedGrowing() {
-    mState = STATE_STACKED_GROWING;
+int daSanbo_c::enter_stacked_growing() {
+    m_state = STATE_STACKED_GROWING;
     return 1;
 }
 
-int daSanbo_c::UpdateStackedOnGrowingBody() {
-    daSanbo_c *next = mNextSegment;
+int daSanbo_c::update_stacked_on_growing_body() {
+    daSanbo_c *next = m_next_segment;
 
     if (!next) {
-        ChangeState(STATE_LEADER);
+        change_state(STATE_LEADER);
     } else {
-        int fullHeight = FX32_CONST(110);
-        int scale = next->mScale.x;
-        int raised = FX_MUL(scale, fullHeight);
+        int full_height = FX32_CONST(110);
+        int scale = next->m_scale.x;
+        int raised = FX_MUL(scale, full_height);
 
-        mPos.x = next->mPos.x;
-        mPos.y = raised + mNextSegment->mPos.y;
-        mPos.z = mNextSegment->mPos.z;
-        mAngle.y = mNextSegment->mAngle.y;
-        mSegAngY = mNextSegment->mSegAngY + SANBO_SEGMENT_PHASE;
-        mOffset.x = FX_MUL(FX_SinIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
-        mOffset.y = 0;
-        mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
-        if (raised == fullHeight)
-            ChangeState(STATE_STACKED);
+        m_pos.x = next->m_pos.x;
+        m_pos.y = raised + m_next_segment->m_pos.y;
+        m_pos.z = m_next_segment->m_pos.z;
+        m_angle.y = m_next_segment->m_angle.y;
+        m_seg_ang_y = m_next_segment->m_seg_ang_y + SANBO_SEGMENT_PHASE;
+        m_offset.x = FX_MUL(FX_SinIdx((u16)m_seg_ang_y >> 4), SANBO_SEGMENT_RADIUS);
+        m_offset.y = 0;
+        m_offset.z = FX_MUL(FX_CosIdx((u16)m_seg_ang_y >> 4), SANBO_SEGMENT_RADIUS);
+        if (raised == full_height)
+            change_state(STATE_STACKED);
     }
-    HandleAttacks();
-    mdCcAc_c.Clear();
-    mdCcAc_c.dCc_c::Update();
+    handle_attacks();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.dCc_c::Update();
     return 1;
 }
 
-int daSanbo_c::EnterMegaKill() {
+int daSanbo_c::enter_mega_kill() {
     int rnd;
 
-    if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, 0, mAreaId, -1);
+    if (is_actor_id(this, SANBO_HEAD)) {
+        dActor_c::spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, m_pos, 0, m_area_id, -1);
     }
-    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    UnlinkSegment();
-    mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
-    rnd = RandomIntInternal(&gActorRng.value);
-    mPrevAngle.y = (mPrevAngle.y + ((rnd & SANBO_WANDER_RANDOM_MASK) - DEG(90)));
-    mAngle.y = (mPrevAngle.y + DEG(180));
-    mSpeed.y = FX32_CONST(40);
-    mHorzSpeed = FX32_CONST(10);
-    mTimer = SANBO_ENTER_MEGA_KILL_TIMER_FRAMES;
-    Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
-    Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
-    mState = STATE_MEGA_KILL;
+    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    unlink_segment();
+    m_prev_angle.y = vec3_horz_angle(&m_hit_actor->m_pos, &m_pos);
+    rnd = random_int_internal(&g_actor_rng.value);
+    m_prev_angle.y = (m_prev_angle.y + ((rnd & SANBO_WANDER_RANDOM_MASK) - DEG(90)));
+    m_angle.y = (m_prev_angle.y + DEG(180));
+    m_speed.y = FX32_CONST(40);
+    m_horz_speed = FX32_CONST(10);
+    m_timer = SANBO_ENTER_MEGA_KILL_TIMER_FRAMES;
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + on_aimed_at_with_egg(), m_pos.z);
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + on_aimed_at_with_egg(), m_pos.z);
+    m_state = STATE_MEGA_KILL;
     return 1;
 }
 
-int daSanbo_c::UpdateMegaKill() {
-    if (IsActorID(this, SANBO_HEAD))
-        mAngle.x = (mAngle.x - DEG(22.5));
-    UpdatePos(&mdCcAc_c);
-    mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
-    if (mWithMeshClsn.JustHitGround() || !DecIfAbove0_Byte(&mTimer))
-        PoofAndDestroy();
+int daSanbo_c::update_mega_kill() {
+    if (is_actor_id(this, SANBO_HEAD))
+        m_angle.x = (m_angle.x - DEG(22.5));
+    update_pos(&md_cc_ac_c);
+    m_with_mesh_clsn.update_discrete_no_lava2_veneer();
+    if (m_with_mesh_clsn.just_hit_ground() || !dec_if_above0_byte(&m_timer))
+        poof_and_destroy();
     return 1;
 }
 
-void daSanbo_c::UpdateModelAndShadow() {
+void daSanbo_c::update_model_and_shadow() {
     struct Vector3 cam;
     int head;
 
-    if (mState == STATE_MEGA_KILL) {
+    if (m_state == STATE_MEGA_KILL) {
         head = (actorID == SANBO_HEAD);
         if (head) {
             int y;
 
-            Vec3_Asr(&cam, &mPos, SANBO_POS_SHIFT);
-            Matrix4x3_FromTranslation(&gScratchMtx, cam.x, cam.y, cam.z);
+            vec3_asr(&cam, &m_pos, SANBO_POS_SHIFT);
+            matrix4_x3_from_translation(&g_scratch_mtx, cam.x, cam.y, cam.z);
 
-            y = OnAimedAtWithEgg() >> 3;
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, y, 0);
-            Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
+            y = on_aimed_at_with_egg() >> 3;
+            matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, y, 0);
+            matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
 
-            y = (-OnAimedAtWithEgg()) >> 3;
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, y, 0);
-            mModel.mat4x3 = gScratchMtx;
+            y = (-on_aimed_at_with_egg()) >> 3;
+            matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, y, 0);
+            m_model.mat4x3 = g_scratch_mtx;
 
-            mMatrix.t.x = mPos.x >> 3;
-            mMatrix.t.y = mPos.y >> 3;
-            mMatrix.t.z = mPos.z >> 3;
+            m_matrix.t.x = m_pos.x >> 3;
+            m_matrix.t.y = m_pos.y >> 3;
+            m_matrix.t.z = m_pos.z >> 3;
 
-            DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(160), FX32_CONST(700), SANBO_SHADOW_ALPHA);
+            drop_shadow_rad_height(m_shadow_model, m_matrix, FX32_CONST(160), FX32_CONST(700), SANBO_SHADOW_ALPHA);
             return;
         }
     }
 
-    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-    mModel.mat4x3.t.x = (mPos.x + mOffset.x) >> 3;
-    mModel.mat4x3.t.y = (mPos.y + FX32_CONST(60)) >> 3;
-    mModel.mat4x3.t.z = (mPos.z + mOffset.z) >> 3;
+    matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+    m_model.mat4x3.t.x = (m_pos.x + m_offset.x) >> 3;
+    m_model.mat4x3.t.y = (m_pos.y + FX32_CONST(60)) >> 3;
+    m_model.mat4x3.t.z = (m_pos.z + m_offset.z) >> 3;
 
-    if (mNextSegment == 0 || mState == STATE_KNOCKBACK || mState == STATE_MEGA_KILL) {
-        DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(130), FX32_CONST(700), SANBO_SHADOW_ALPHA);
+    if (m_next_segment == 0 || m_state == STATE_KNOCKBACK || m_state == STATE_MEGA_KILL) {
+        drop_shadow_rad_height(m_shadow_model, m_model.mat4x3, FX32_CONST(130), FX32_CONST(700), SANBO_SHADOW_ALPHA);
     }
 }
 
-void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
+void daSanbo_c::update_floor_and_walls(dBgCh_Actr *clsn) {
     Vector3 n0;
     Vector3 n1;
 
-    clsn->UpdateDiscreteNoLava2Veneer();
-    if (clsn->IsOnGround()) {
-        clsn->GetFloorResult()->surface.CopyNormalTo(n0);
+    clsn->update_discrete_no_lava2_veneer();
+    if (clsn->is_on_ground()) {
+        clsn->get_floor_result()->surface.copy_normal_to(n0);
         if (n0.y != 0) {
-            int x = FX_MUL(n0.x, mSpeed.x);
-            int z = FX_MUL(n0.z, mSpeed.z);
+            int x = FX_MUL(n0.x, m_speed.x);
+            int z = FX_MUL(n0.z, m_speed.z);
             int dot = x + z;
             int slope = FX_Div(dot, n0.y);
-            mSpeed.y = -(slope + FX32_CONST(8));
+            m_speed.y = -(slope + FX32_CONST(8));
         }
     }
-    if (clsn->IsOnWall()) {
-        clsn->GetWallResult()->surface.CopyNormalTo(n1);
+    if (clsn->is_on_wall()) {
+        clsn->get_wall_result()->surface.copy_normal_to(n1);
     }
 }
 
 #include "game/actor/actor_decls.h"
 #include "game/player/player_decls.h"
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daSanbo_c::HandleAttacks() {
-    unsigned int hitId;
+void daSanbo_c::handle_attacks() {
+    unsigned int hit_id;
     dActor_c *other;
     int radius;
     int angle;
@@ -525,144 +525,144 @@ void daSanbo_c::HandleAttacks() {
     int y;
     int z;
 
-    if (FindEgg(mdCcAc_c) != 0 ||
-        FindExplosionActor(mdCcAc_c) != 0) {
-        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-        UnlinkSegment();
+    if (find_egg(md_cc_ac_c) != 0 ||
+        find_explosion_actor(md_cc_ac_c) != 0) {
+        Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+        unlink_segment();
         {
-            if (IsActorID(this, SANBO_HEAD))
-                dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, 0, mAreaId, -1);
+            if (is_actor_id(this, SANBO_HEAD))
+                dActor_c::spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, m_pos, 0, m_area_id, -1);
         }
-        PoofAndDestroy();
+        poof_and_destroy();
         return;
     }
 
-    hitId = mdCcAc_c.otherOwner;
-    if (hitId == 0)
+    hit_id = md_cc_ac_c.other_owner;
+    if (hit_id == 0)
         return;
 
-    other = dActor_c::FindWithID(hitId);
+    other = dActor_c::find_with_id(hit_id);
     if (other == 0)
         return;
 
-    if (mState == STATE_LEADER) {
-        if (IsActorID(other, ACTOR_ONIMASU)) {
-            radius = mdCcAc_c.radius;
-            if (Vec3_HorzDist(&mPos, &other->mPos) < radius + FX32_CONST(425)) {
-                angle = Vec3_HorzAngle(&other->mPos, &mPos);
+    if (m_state == STATE_LEADER) {
+        if (is_actor_id(other, ACTOR_ONIMASU)) {
+            radius = md_cc_ac_c.radius;
+            if (vec3_horz_dist(&m_pos, &other->m_pos) < radius + FX32_CONST(425)) {
+                angle = vec3_horz_angle(&other->m_pos, &m_pos);
                 index = (unsigned short)angle >> 4;
                 sine = FX_SinIdx(index);
-                dist = mdCcAc_c.radius + FX32_CONST(425);
-                mPos.x = other->mPos.x + FX_MUL(dist, sine);
+                dist = md_cc_ac_c.radius + FX32_CONST(425);
+                m_pos.x = other->m_pos.x + FX_MUL(dist, sine);
                 cosine = FX_CosIdx(index);
-                dist2 = mdCcAc_c.radius + FX32_CONST(425);
-                mPos.z = other->mPos.z + FX_MUL(dist2, cosine);
+                dist2 = md_cc_ac_c.radius + FX32_CONST(425);
+                m_pos.z = other->m_pos.z + FX_MUL(dist2, cosine);
             }
         }
     }
 
     {
-        if (!IsPlayerActor(other))
+        if (!is_player_actor(other))
             return;
     }
 
-    flags = mdCcAc_c.hitFlags;
+    flags = md_cc_ac_c.hit_flags;
     if (!(flags & DCC_YOSHI_TONGUE)) {
         daPly_c *player = (daPly_c *)other;
 
         if (flags & DCC_FIRE) {
-            x = mPos.x;
-            z = mPos.z;
-            y = mPos.y + FX32_CONST(60);
+            x = m_pos.x;
+            z = m_pos.z;
+            y = m_pos.y + FX32_CONST(60);
             pos.x = x;
             pos.y = y;
             pos.z = z;
-            mParticle0 = Particle::System::New(mParticle0, kPtclDeathA, pos.x, pos.y, pos.z, 0, 0);
-            mParticle1 =
-                Particle::System::NewCleanParticle(mParticle1, kPtclDeathB, pos.x, pos.y, pos.z, 0);
-            Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-            mHitActor = player;
-            ChangeState(STATE_KNOCKBACK);
-        } else if ((flags & SANBO_HIT_MASK) || player->IsOnShell() != 0 ||
-                   player->mIsMetal != 0) {
-            Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-            mHitActor = player;
-            ChangeState(STATE_KNOCKBACK);
-        } else if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
-            mHitActor = player;
-            player->IncMegaKillCount();
-            ChangeState(STATE_MEGA_KILL);
+            m_particle0 = Particle::System::New(m_particle0, PTCL_DEATH_A, pos.x, pos.y, pos.z, 0, 0);
+            m_particle1 =
+                Particle::System::new_clean_particle(m_particle1, PTCL_DEATH_B, pos.x, pos.y, pos.z, 0);
+            Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+            m_hit_actor = player;
+            change_state(STATE_KNOCKBACK);
+        } else if ((flags & SANBO_HIT_MASK) || player->is_on_shell() != 0 ||
+                   player->m_is_metal != 0) {
+            Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+            m_hit_actor = player;
+            change_state(STATE_KNOCKBACK);
+        } else if (md_cc_ac_c.hit_flags & DCC_MEGA_CHARACTER) {
+            m_hit_actor = player;
+            player->inc_mega_kill_count();
+            change_state(STATE_MEGA_KILL);
         } else {
-            state = mState;
+            state = m_state;
             if (state == 0) {
-                prev = mPrevSegment;
+                prev = m_prev_segment;
                 if (prev == 0) {
-                    if (mSpeed.y == 0) {
-                        vv1.x = mPos.x;
-                        vv1.y = mPos.y;
-                        vv1.z = mPos.z;
+                    if (m_speed.y == 0) {
+                        vv1.x = m_pos.x;
+                        vv1.y = m_pos.y;
+                        vv1.z = m_pos.z;
                         player->Hurt(vv1, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
-                } else if (mSpeed.y == 0 && prev->mSpeed.y == 0) {
-                    vv2.x = mPos.x;
-                    vv2.y = mPos.y;
-                    vv2.z = mPos.z;
+                } else if (m_speed.y == 0 && prev->m_speed.y == 0) {
+                    vv2.x = m_pos.x;
+                    vv2.y = m_pos.y;
+                    vv2.z = m_pos.z;
                     player->Hurt(vv2, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else if (state == 1) {
-                if (mPrevSegment == 0) {
-                    if (mWithMeshClsn.IsOnGround() != 0) {
-                        vv3.x = mPos.x;
-                        vv3.y = mPos.y;
-                        vv3.z = mPos.z;
+                if (m_prev_segment == 0) {
+                    if (m_with_mesh_clsn.is_on_ground() != 0) {
+                        vv3.x = m_pos.x;
+                        vv3.y = m_pos.y;
+                        vv3.z = m_pos.z;
                         player->Hurt(vv3, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
-                } else if (mWithMeshClsn.IsOnGround() != 0 && mPrevSegment->mSpeed.y == 0) {
-                    vv4.x = mPos.x;
-                    vv4.y = mPos.y;
-                    vv4.z = mPos.z;
+                } else if (m_with_mesh_clsn.is_on_ground() != 0 && m_prev_segment->m_speed.y == 0) {
+                    vv4.x = m_pos.x;
+                    vv4.y = m_pos.y;
+                    vv4.z = m_pos.z;
                     player->Hurt(vv4, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else {
-                vv5.x = mPos.x;
-                vv5.y = mPos.y;
-                vv5.z = mPos.z;
+                vv5.x = m_pos.x;
+                vv5.y = m_pos.y;
+                vv5.z = m_pos.z;
                 player->Hurt(vv5, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
 
     {
-        int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
-        if (inMouth)
-            ChangeState(STATE_IN_MOUTH);
+        int in_mouth = (m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
+        if (in_mouth)
+            change_state(STATE_IN_MOUTH);
     }
 }
 
-void daSanbo_c::UpdateWanderYaw() {
-    daPly_c *player = ClosestNonVanishPlayer();
+void daSanbo_c::update_wander_yaw() {
+    daPly_c *player = closest_non_vanish_player();
     const Vector3 *target;
     int dist;
     short ang;
     int turn;
 
     if (player) {
-        dist = Vec3_HorzDist(&mRootPos, &player->mPos);
+        dist = vec3_horz_dist(&m_root_pos, &player->m_pos);
         if (dist < FX32_CONST(1000))
-            target = &player->mPos;
+            target = &player->m_pos;
         else
-            target = &mRootPos;
+            target = &m_root_pos;
     } else {
-        target = &mRootPos;
+        target = &m_root_pos;
     }
-    dist = Vec3_HorzDist(&mPos, target);
-    ang = Vec3_HorzAngle(&mPos, target);
-    ApproachLinear(mAngle.y, ang, SANBO_TURN_RATE);
-    turn = CalcShyAwayAngle(dist);
-    mPrevAngle.y = (mAngle.y + turn);
+    dist = vec3_horz_dist(&m_pos, target);
+    ang = vec3_horz_angle(&m_pos, target);
+    approach_linear(m_angle.y, ang, SANBO_TURN_RATE);
+    turn = calc_shy_away_angle(dist);
+    m_prev_angle.y = (m_angle.y + turn);
 }
 
-int daSanbo_c::CalcShyAwayAngle(int x) {
+int daSanbo_c::calc_shy_away_angle(int x) {
     if (x > FX32_CONST(400))
         return 0;
     int rate = FX_Div(FX32_CONST(4), FX32_CONST(200));
@@ -671,76 +671,76 @@ int daSanbo_c::CalcShyAwayAngle(int x) {
     return r;
 }
 
-void daSanbo_c::PoofAndDestroy() {
-    PoofDust();
-    MarkForDestruction();
+void daSanbo_c::poof_and_destroy() {
+    poof_dust();
+    mark_for_destruction();
 }
 
-int daSanbo_c::GetSegmentIndex() {
-    daSanbo_c *seg = mPrevSegment;
+int daSanbo_c::get_segment_index() {
+    daSanbo_c *seg = m_prev_segment;
     int count = 0;
 
     if (seg == 0)
         return count;
     do {
-        seg = seg->mPrevSegment;
+        seg = seg->m_prev_segment;
         count = count + 1;
     } while (seg != 0);
     return count;
 }
 
-void daSanbo_c::UnlinkSegment() {
+void daSanbo_c::unlink_segment() {
     daSanbo_c *next;
     daSanbo_c *prev;
 
-    if (IsActorID(this, SANBO_HEAD))
+    if (is_actor_id(this, SANBO_HEAD))
         return;
-    next = mNextSegment;
-    prev = mPrevSegment;
-    prev->mNextSegment = next;
-    next = mNextSegment;
+    next = m_next_segment;
+    prev = m_prev_segment;
+    prev->m_next_segment = next;
+    next = m_next_segment;
     if (next)
-        next->mPrevSegment = mPrevSegment;
+        next->m_prev_segment = m_prev_segment;
 }
 
-daSanbo_c *daSanbo_c::GetHead() {
-    daSanbo_c *prev = mPrevSegment;
+daSanbo_c *daSanbo_c::get_head() {
+    daSanbo_c *prev = m_prev_segment;
 
     if (prev == 0)
         return this;
     while (prev) {
-        unsigned int notHead = (prev->actorID != SANBO_HEAD) ? 1u : 0u;
-        if (!notHead)
+        unsigned int not_head = (prev->actorID != SANBO_HEAD) ? 1u : 0u;
+        if (!not_head)
             return prev;
-        prev = prev->mPrevSegment;
+        prev = prev->m_prev_segment;
     }
     return 0;
 }
 
-int daSanbo_c::OnAimedAtWithEgg()
+int daSanbo_c::on_aimed_at_with_egg()
 {
     return FX32_CONST(60);
 }
 
-int daSanbo_c::OnYoshiTryEat()
+int daSanbo_c::on_yoshi_try_eat()
 {
     return YOSHI_EAT_SWALLOW;
 }
 
-ModelFile gSanboHeadModelFile(ASSET_SANBO_HEAD_BMD);
-ModelFile gSanboBodyModelFile(ASSET_SANBO_BODY_BMD);
+ModelFile g_sanbo_head_model_file(ASSET_SANBO_HEAD_BMD);
+ModelFile g_sanbo_body_model_file(ASSET_SANBO_BODY_BMD);
 
-daSanbo_c::StateFunc sSanboStates[12] = {
-    &daSanbo_c::EnterStacked,        &daSanbo_c::UpdateStackedBody,
-    &daSanbo_c::EnterLeader,         &daSanbo_c::UpdateLeader,
-    &daSanbo_c::EnterKnockback,      &daSanbo_c::UpdateKnockback,
-    &daSanbo_c::EnterInMouth,        &daSanbo_c::UpdateInMouth,
-    &daSanbo_c::EnterStackedGrowing, &daSanbo_c::UpdateStackedOnGrowingBody,
-    &daSanbo_c::EnterMegaKill,       &daSanbo_c::UpdateMegaKill,
+daSanbo_c::StateFunc s_sanbo_states[12] = {
+    &daSanbo_c::enter_stacked,        &daSanbo_c::update_stacked_body,
+    &daSanbo_c::enter_leader,         &daSanbo_c::update_leader,
+    &daSanbo_c::enter_knockback,      &daSanbo_c::update_knockback,
+    &daSanbo_c::enter_in_mouth,        &daSanbo_c::update_in_mouth,
+    &daSanbo_c::enter_stacked_growing, &daSanbo_c::update_stacked_on_growing_body,
+    &daSanbo_c::enter_mega_kill,       &daSanbo_c::update_mega_kill,
 };
-SpawnInfo<daSanbo_c> g_profile_SANBO = {
-    daSanbo_c_classInit_SANBO, 0xf0, 0x5f, 0x10000002, 0x1f4000, 0x1f4000, 0x1000000, 0x1000000};
-SpawnInfo<daSanbo_c> g_profile_SANBO_BODY = {daSanbo_c_classInit_SANBO_BODY,
+SpawnInfo<daSanbo_c> g_profile_sanbo = {
+    da_sanbo_c_class_init_sanbo, 0xf0, 0x5f, 0x10000002, 0x1f4000, 0x1f4000, 0x1000000, 0x1000000};
+SpawnInfo<daSanbo_c> g_profile_sanbo_body = {da_sanbo_c_class_init_sanbo_body,
                                              0xf1,
                                              0x60,
                                              0x10000002,

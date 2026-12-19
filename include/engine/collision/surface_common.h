@@ -10,6 +10,6 @@ struct dBgPc {
     ~dBgPc();
 };
 
-typedef char dBgPc_size_must_be_0x14[sizeof(struct dBgPc) == 0x14 ? 1 : -1];
+typedef char DBgPcSizeMustBe0x14[sizeof(struct dBgPc) == 0x14 ? 1 : -1];
 
 #endif

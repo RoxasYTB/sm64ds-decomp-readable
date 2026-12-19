@@ -1,4 +1,4 @@
-enum daBDonketu_c_AssetId {
+enum DaBDonketuCAssetId {
     ASSET_BOSS_DONKETU_BMD = 0x02de,
     ASSET_DONKETU_DEAD_BCA = 0x02e0,
     ASSET_DONKETU_HIT_BCA = 0x02e1,
@@ -32,42 +32,42 @@ enum daBDonketu_c_AssetId {
 #define BDONKETU_TURN_STEP 0x700
 #define BDONKETU_RUN_FRAMES 0x23
 
-extern BullyResourceConfig sBDonketuFileTable;
+extern BullyResourceConfig s_b_donketu_file_table;
 
-daBDonketu_c *daBDonketu_c_classInit() {
+daBDonketu_c *da_b_donketu_c_class_init() {
     return new daBDonketu_c();
 }
 
-int daBDonketu_c::InitResources() {
+int daBDonketu_c::init_resources() {
     int result;
 
-    mFileTable = &sBDonketuFileTable;
-    result = InitResourcesCommon();
+    m_file_table = &s_b_donketu_file_table;
+    result = init_resources_common();
     mStarID = param1 & BDONKETU_PARAM_MASK;
-    mTrackStarID = (s8)TrackStar(mStarID, BDONKETU_STAR_MARKER);
-    mSecretSoundCounter = 0;
+    m_track_star_id = (s8)track_star(mStarID, BDONKETU_STAR_MARKER);
+    m_secret_sound_counter = 0;
 
     if ((param1 & BDONKETU_PARAM_BYTE1) == BDONKETU_PARAM_WITH_BULLIES) {
-        mNumBulliesKilled = 0;
+        m_num_bullies_killed = 0;
 
         dBgCh_Gnd ground;
-        Vector3 spawnPos;
+        Vector3 spawn_pos;
         Vector3 probe;
         int i;
         int ang;
 
         {
-            int tz = mPos.z;
-            int ty = mPos.y + FX32_CONST(50);
-            int tx = mPos.x;
+            int tz = m_pos.z;
+            int ty = m_pos.y + FX32_CONST(50);
+            int tx = m_pos.x;
             probe.x = tx;
             probe.y = ty;
             probe.z = tz;
         }
-        ground.SetObjAndPos(probe, this);
+        ground.set_obj_and_pos(probe, this);
 
-        if (ground.DetectClsn() != 0) {
-            spawnPos.y = ground.clsnY;
+        if (ground.detect_clsn() != 0) {
+            spawn_pos.y = ground.clsn_y;
         }
 
         i = 0;
@@ -76,12 +76,12 @@ int daBDonketu_c::InitResources() {
             int idx = (u16)(s16)ang >> 4;
             dActor_c *spawned;
 
-            spawnPos.x = mPos.x + FX_SinIdx(idx) * BDONKETU_RING_RADIUS - FX32_CONST(100);
-            spawnPos.z = mPos.z - FX_CosIdx(idx) * BDONKETU_RING_RADIUS;
+            spawn_pos.x = m_pos.x + FX_SinIdx(idx) * BDONKETU_RING_RADIUS - FX32_CONST(100);
+            spawn_pos.z = m_pos.z - FX_CosIdx(idx) * BDONKETU_RING_RADIUS;
 
-            spawned = dActor_c::Spawn(ACTOR_DONKETU, -1, spawnPos, (Vector3_16 *)0, mAreaId, -1);
+            spawned = dActor_c::spawn(ACTOR_DONKETU, -1, spawn_pos, (Vector316 *)0, m_area_id, -1);
             if (spawned != 0) {
-                ((daDonketu_c *)spawned)->mBigBullyID = uniqueID;
+                ((daDonketu_c *)spawned)->m_big_bully_id = unique_id;
             } else {
                 return 0;
             }
@@ -90,76 +90,76 @@ int daBDonketu_c::InitResources() {
             ang += DEG(120);
         } while (i < BDONKETU_NUM_BULLIES);
     } else {
-        mNumBulliesKilled = BDONKETU_ALL_BULLIES_DONE;
+        m_num_bullies_killed = BDONKETU_ALL_BULLIES_DONE;
     }
     return result;
 }
 
 int daBDonketu_c::Behavior() {
-    u8 killed = mNumBulliesKilled;
+    u8 killed = m_num_bullies_killed;
     if (killed >= BDONKETU_BOSS_PHASE) {
-        if (mSecretSoundCounter != 0) {
-            if (Sound::PlaySecretSound(this, &mSecretSoundCounter) != 0)
-                mSecretSoundCounter = 0;
+        if (m_secret_sound_counter != 0) {
+            if (Sound::play_secret_sound(this, &m_secret_sound_counter) != 0)
+                m_secret_sound_counter = 0;
         }
-        return BehaviorCommon();
+        return behavior_common();
     }
     if (killed == BDONKETU_NUM_BULLIES) {
         int speed;
         int limit;
-        if (Sound::PlaySecretSound(this, &mSecretSoundCounter) != 0)
-            mSecretSoundCounter = 0;
-        speed = mSpeed.y + mVertAccel;
-        limit = mTerminalVelocity;
+        if (Sound::play_secret_sound(this, &m_secret_sound_counter) != 0)
+            m_secret_sound_counter = 0;
+        speed = m_speed.y + m_vert_accel;
+        limit = m_terminal_velocity;
         if (speed >= limit)
             limit = speed;
-        mSpeed.y = limit;
-        mPos.y = mPos.y + mSpeed.y;
-        UpdateWMClsn(mWithMeshClsn, 0);
-        if (mWithMeshClsn.IsOnGround() != 0) {
-            SpawnBossLandingDustHere(0);
-            mNumBulliesKilled++;
+        m_speed.y = limit;
+        m_pos.y = m_pos.y + m_speed.y;
+        update_wm_clsn(m_with_mesh_clsn, 0);
+        if (m_with_mesh_clsn.is_on_ground() != 0) {
+            spawn_boss_landing_dust_here(0);
+            m_num_bullies_killed++;
         }
-        UpdateModelAndShadow();
+        update_model_and_shadow();
     }
     return 1;
 }
 
 int daBDonketu_c::Render() {
-    if (mNumBulliesKilled >= BDONKETU_NUM_BULLIES)
-        mAnmModel.Render(0);
+    if (m_num_bullies_killed >= BDONKETU_NUM_BULLIES)
+        m_anm_model.Render(0);
     return 1;
 }
 
-void daBDonketu_c::UpdateDeathState() {
-    int result = UpdateDeathSink();
+void daBDonketu_c::update_death_state() {
+    int result = update_death_sink();
     if (result == 0)
         return;
-    TriplePoofDust();
+    triple_poof_dust();
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.y += FX32_CONST(100);
-    UntrackAndSpawnStar(mTrackStarID, (mStarID | BDONKETU_STAR_PARAM_FLAG) & BDONKETU_BYTE_MASK, pos, BDONKETU_STAR_SPAWN_KIND);
+    untrack_and_spawn_star(m_track_star_id, (mStarID | BDONKETU_STAR_PARAM_FLAG) & BDONKETU_BYTE_MASK, pos, BDONKETU_STAR_SPAWN_KIND);
 }
 
-void daBDonketu_c::UpdateRunState() {
-    if (mStateTimer < BDONKETU_TURN_FRAMES) {
-        mHorzSpeed = 0;
-        if (TurnTowardPlayer(BDONKETU_TURN_STEP))
+void daBDonketu_c::update_run_state() {
+    if (m_state_timer < BDONKETU_TURN_FRAMES) {
+        m_horz_speed = 0;
+        if (turn_toward_player(BDONKETU_TURN_STEP))
             return;
-        if (mStateTimer == BDONKETU_TURN_FRAMES - 1)
-            mStateTimer = 0;
+        if (m_state_timer == BDONKETU_TURN_FRAMES - 1)
+            m_state_timer = 0;
     } else {
-        mHorzSpeed = FX32_CONST(20);
-        if (mStateTimer > BDONKETU_RUN_FRAMES)
-            mStateTimer = 0;
+        m_horz_speed = FX32_CONST(20);
+        if (m_state_timer > BDONKETU_RUN_FRAMES)
+            m_state_timer = 0;
     }
 }
 
-ModelFile gBossDonketuModelFile(ASSET_BOSS_DONKETU_BMD);
-AnimFile gdaBDonketuDonketuDeadAnimationFile(ASSET_DONKETU_DEAD_BCA);
-AnimFile gdaBDonketuDonketuHitAnimationFile(ASSET_DONKETU_HIT_BCA);
-AnimFile gdaBDonketuDonketuTurnAnimationFile(ASSET_DONKETU_TURN_BCA);
-AnimFile gdaBDonketuDonketuWalkAnimationFile(ASSET_DONKETU_WALK_BCA);
+ModelFile g_boss_donketu_model_file(ASSET_BOSS_DONKETU_BMD);
+AnimFile gda_b_donketu_donketu_dead_animation_file(ASSET_DONKETU_DEAD_BCA);
+AnimFile gda_b_donketu_donketu_hit_animation_file(ASSET_DONKETU_HIT_BCA);
+AnimFile gda_b_donketu_donketu_turn_animation_file(ASSET_DONKETU_TURN_BCA);
+AnimFile gda_b_donketu_donketu_walk_animation_file(ASSET_DONKETU_WALK_BCA);

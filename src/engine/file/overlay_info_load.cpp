@@ -6,18 +6,18 @@
 
 #define OVERLAY_HEADER_SIZE 0x20
 
-int myFS_LoadOverlayInfoFromCard(FSOverlayInfo *info, int flag, int index, FSArchive *archive, u32 ovt9Offset,
-                  u32 ovt9Size, u32 ovt7Offset, u32 ovt7Size) {
+int my_fs_load_overlay_info_from_card(FSOverlayInfo *info, int flag, int index, FSArchive *archive, u32 ovt9_offset,
+                  u32 ovt9_size, u32 ovt7_offset, u32 ovt7_size) {
     FSFile file;
     u32 off;
     u32 base;
     u32 size;
     if (flag == 0) {
-        size = ovt9Size;
-        base = ovt9Offset;
+        size = ovt9_size;
+        base = ovt9_offset;
     } else {
-        size = ovt7Size;
-        base = ovt7Offset;
+        size = ovt7_size;
+        base = ovt7_offset;
     }
     off = index << 5;
     if (off >= size)
@@ -44,7 +44,7 @@ int myFS_LoadOverlayInfo(FSOverlayInfo *info, int flag, int index) {
     {
         const CARDRomRegion *const p_ovt9 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM9);
         const CARDRomRegion *const p_ovt7 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM7);
-        return myFS_LoadOverlayInfoFromCard(info, flag, index, &fsi_arc_rom, p_ovt9->offset, p_ovt9->length,
+        return my_fs_load_overlay_info_from_card(info, flag, index, &fsi_arc_rom, p_ovt9->offset, p_ovt9->length,
                              p_ovt7->offset, p_ovt7->length);
     }
 }

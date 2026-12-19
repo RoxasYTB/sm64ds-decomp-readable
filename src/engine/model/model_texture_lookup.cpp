@@ -4,17 +4,17 @@
 #include "nitro/os/os_cpu_mode.h"
 
 extern "C" {
-int BMD_FindTexture(const BMD_File *tbl, const char *name) {
-    u32 count = tbl->numTextures;
+int bmd_find_texture(const BMDFile *tbl, const char *name) {
+    u32 count = tbl->num_textures;
     u32 i = 0;
     if (i < count) {
-        BMD_Texture *entry = tbl->textures;
+        BMDTexture *entry = tbl->textures;
         do {
             if (strcmp(entry->name, name) == 0)
                 return i;
             i++;
             entry++;
-        } while (i < tbl->numTextures);
+        } while (i < tbl->num_textures);
     }
     OS_Terminate();
     return -1;

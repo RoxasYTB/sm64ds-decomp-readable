@@ -15,94 +15,94 @@
 
 #define MFLAG_OFF_SCREEN 0x8
 
-extern Quaternion gIdentityQuaternion;
+extern Quaternion g_identity_quaternion;
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-void daObjGuragura_c_EmitDeletingDestructor(daObjGuragura_c *p) {
+void da_obj_guragura_c_emit_deleting_destructor(daObjGuragura_c *p) {
     delete p;
 }
 
-void daObjGuragura_c_EmitDestructor(daObjGuragura_c *p) {
+void da_obj_guragura_c_emit_destructor(daObjGuragura_c *p) {
     p->~daObjGuragura_c();
 }
 
-void daObjGuragura_c::UpdateModelMatrix() {
+void daObjGuragura_c::update_model_matrix() {
     Matrix4x3 q;
     Vector3 v;
-    Matrix4x3_FromQuaternion(reinterpret_cast<const Quaternion *>(mTilt), &q);
-    Vec3_Asr(&v, &mPos, OBJ_GURAGURA_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    MTX_Concat43(&q, &gScratchMtx, &gScratchMtx);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    mModel.mat4x3 = gScratchMtx;
+    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion *>(m_tilt), &q);
+    vec3_asr(&v, &m_pos, OBJ_GURAGURA_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    MTX_Concat43(&q, &g_scratch_mtx, &g_scratch_mtx);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-s32 daObjGuragura_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjGuragura_c::cleanup_resources_from(ResourceDescriptor *descriptor) {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     descriptor->model->Release();
     descriptor->collision->Release();
     return 1;
 }
 
 s32 daObjGuragura_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 s32 daObjGuragura_c::Behavior() {
-    if (IsOffScreen(this)) {
-        if (mMeshCollider.IsEnabled()) {
-            mMeshCollider.Disable();
+    if (is_off_screen(this)) {
+        if (m_mesh_collider.is_enabled()) {
+            m_mesh_collider.disable();
         }
         return 1;
     }
-    if (DecIfAbove0_Byte(&mSettleDelay) == 0) {
-        mTiltTarget[0] = gIdentityQuaternion.x;
-        mTiltTarget[1] = gIdentityQuaternion.y;
-        mTiltTarget[2] = gIdentityQuaternion.z;
-        mTiltTarget[3] = gIdentityQuaternion.w;
+    if (dec_if_above0_byte(&m_settle_delay) == 0) {
+        m_tilt_target[0] = g_identity_quaternion.x;
+        m_tilt_target[1] = g_identity_quaternion.y;
+        m_tilt_target[2] = g_identity_quaternion.z;
+        m_tilt_target[3] = g_identity_quaternion.w;
     }
-    Quaternion_SLerp(mTilt, mTiltTarget, OBJ_GURAGURA_TILT_SLERP, mTilt);
-    UpdateModelMatrix();
-    if (IsClsnInRange(0, 0)) {
-        UpdateClsnPosAndRot();
+    quaternion_s_lerp(m_tilt, m_tilt_target, OBJ_GURAGURA_TILT_SLERP, m_tilt);
+    update_model_matrix();
+    if (is_clsn_in_range(0, 0)) {
+        update_clsn_pos_and_rot();
     }
-    mBumped = 0;
+    m_bumped = 0;
     return 1;
 }
 
-s32 daObjGuragura_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*descriptor->model), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
+s32 daObjGuragura_c::init_resources_from(ResourceDescriptor *descriptor) {
+    m_model.set_file(dExtSimpleModel_c::load_file(*descriptor->model), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*descriptor->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
                           *descriptor->clps);
-    mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
     return 1;
 }
 
-void daObjGuragura_c::TiltToward(unsigned char *rider) {
+void daObjGuragura_c::tilt_toward(unsigned char *rider) {
     Vector3 v;
     Vector3 axis;
-    mBumped = 1;
-    gScratchMtx = mClsnMat;
-    MTX_Inverse43(&gScratchMtx, &gScratchMtx);
-    MTX_MultVec43(&((dActor_c *)rider)->mPos, &gScratchMtx, &v);
+    m_bumped = 1;
+    g_scratch_mtx = m_clsn_mat;
+    MTX_Inverse43(&g_scratch_mtx, &g_scratch_mtx);
+    MTX_MultVec43(&((dActor_c *)rider)->m_pos, &g_scratch_mtx, &v);
     v.y = v.y << 1;
     axis.x = 0;
     axis.z = 0;
     axis.y = FX32_ONE;
-    Quaternion_FromVector3(mTiltTarget, &axis, &v);
-    Quaternion_Normalize(mTiltTarget);
-    mSettleDelay = OBJ_GURAGURA_TILT_TOWARD_SETTLE_DELAY_FRAMES;
+    quaternion_from_vector3(m_tilt_target, &axis, &v);
+    quaternion_normalize(m_tilt_target);
+    m_settle_delay = OBJ_GURAGURA_TILT_TOWARD_SETTLE_DELAY_FRAMES;
 }
 
 #pragma long_calls on
 void daObjGuragura_c::StoodOnCallback(void *collider, daObjGuragura_c *self, unsigned char *rider) {
-    self->TiltToward(rider);
+    self->tilt_toward(rider);
 }
 #pragma long_calls off

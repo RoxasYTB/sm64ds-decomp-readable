@@ -14,7 +14,7 @@ struct Element {
     u16 age;
 };
 
-typedef char Element_size_must_be_0x30[
+typedef char ElementSizeMustBe0x30[
     sizeof(Element) == 0x30 ? 1 : -1];
 }
 

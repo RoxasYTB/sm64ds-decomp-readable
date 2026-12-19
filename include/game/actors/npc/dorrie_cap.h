@@ -9,27 +9,27 @@
 struct daDossy_c;
 
 struct daDossyCap_c : dActor_c {
-    dCapIcon_c         mCapIcon;
-    dExtSimpleModel_c mModel;
-    dCcAc_c mdCcAc_c;
+    dCapIcon_c         m_cap_icon;
+    dExtSimpleModel_c m_model;
+    dCcAc_c md_cc_ac_c;
 
-    daDossy_c *mCarrier;
+    daDossy_c *m_carrier;
     u8                 pad_178[0xc];
 
     virtual ~daDossyCap_c() {}
 
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual int OnYoshiTryEat();
+    virtual int on_yoshi_try_eat();
 
-    int ReleaseCapIfTouched();
-    void UpdateModelMatrix();
+    int release_cap_if_touched();
+    void update_model_matrix();
 
-    int IsRealCap();
+    int is_real_cap();
 };
 
-typedef char daDossyCap_c_size_must_be_0x184[
+typedef char DaDossyCapCSizeMustBe0x184[
     sizeof(daDossyCap_c) == 0x184 ? 1 : -1];
 
 #endif

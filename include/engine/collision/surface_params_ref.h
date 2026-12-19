@@ -1,17 +1,17 @@
 #ifndef CLPS_BLOCK_REF_H
 #define CLPS_BLOCK_REF_H
 
-struct CLPS_Block;
+struct CLPSBlock;
 
-struct CLPS_BlockRef {
-    CLPS_Block *ptr;
+struct CLPSBlockRef {
+    CLPSBlock *ptr;
 
-    CLPS_BlockRef();
-    ~CLPS_BlockRef();
-    CLPS_BlockRef &operator=(CLPS_Block &block);
+    CLPSBlockRef();
+    ~CLPSBlockRef();
+    CLPSBlockRef &operator=(CLPSBlock &block);
 };
 
-typedef char CLPS_BlockRef_size_must_be_0x4[
-    sizeof(CLPS_BlockRef) == 0x4 ? 1 : -1];
+typedef char CLPSBlockRefSizeMustBe0x4[
+    sizeof(CLPSBlockRef) == 0x4 ? 1 : -1];
 
 #endif

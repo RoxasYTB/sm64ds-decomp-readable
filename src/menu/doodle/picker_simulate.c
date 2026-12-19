@@ -8,56 +8,56 @@
 #define POS_LINK_STIFFNESS 3000
 #define PICKER_POS_LINK_DAMPING 2000
 
-void Picker_Simulate(Ov007Picker *self, int shift) {
-    int substepShift;
+void picker_simulate(Ov007Picker *self, int shift) {
+    int substep_shift;
     int substep;
     int count;
     int damping;
-    int groupIndex;
-    int pointIndex;
-    int firstGroup;
-    int firstPoint;
-    int noForce;
-    int posLinkDamping;
-    int noDamping;
+    int group_index;
+    int point_index;
+    int first_group;
+    int first_point;
+    int no_force;
+    int pos_link_damping;
+    int no_damping;
     VecFx32 backup;
     VecFx32 *min;
     VecFx32 *max;
 
-    substepShift = shift;
+    substep_shift = shift;
     damping = self->params->damping;
-    count = 1 << substepShift;
+    count = 1 << substep_shift;
     backup = self->pos;
-    min = &self->boundsMin;
-    max = &self->boundsMax;
-    VEC_Add(&self->posOffset, &self->pos, &self->pos);
+    min = &self->bounds_min;
+    max = &self->bounds_max;
+    VEC_Add(&self->pos_offset, &self->pos, &self->pos);
 
     substep = 0;
     if (count > 0) {
-        firstGroup = 0;
-        firstPoint = 0;
-        noForce = 0;
-        posLinkDamping = PICKER_POS_LINK_DAMPING;
-        noDamping = 0;
+        first_group = 0;
+        first_point = 0;
+        no_force = 0;
+        pos_link_damping = PICKER_POS_LINK_DAMPING;
+        no_damping = 0;
         do {
-            groupIndex = firstGroup;
-            if (self->groupCount > 0) {
+            group_index = first_group;
+            if (self->group_count > 0) {
                 do {
-                    Ov007PointList *pointList = self->pointLists[groupIndex];
-                    PointList_StepSprings(pointList, self->springConstants[PICKER_SPRING_LIST_STIFFNESS], self->springConstants[PICKER_SPRING_LIST_DAMPING]);
-                    if (groupIndex >= 1) {
-                        Link_SpringXY(self->headLinks[groupIndex], self->springConstants[PICKER_SPRING_ENDLINK_STIFFNESS],
-                                            self->springConstants[PICKER_SPRING_ENDLINK_DAMPING]);
-                        Link_SpringXY(self->tailLinks[groupIndex], self->springConstants[PICKER_SPRING_ENDLINK_STIFFNESS],
-                                            self->springConstants[PICKER_SPRING_ENDLINK_DAMPING]);
+                    Ov007PointList *point_list = self->point_lists[group_index];
+                    point_list_step_springs(point_list, self->spring_constants[PICKER_SPRING_LIST_STIFFNESS], self->spring_constants[PICKER_SPRING_LIST_DAMPING]);
+                    if (group_index >= 1) {
+                        link_spring_xy(self->head_links[group_index], self->spring_constants[PICKER_SPRING_ENDLINK_STIFFNESS],
+                                            self->spring_constants[PICKER_SPRING_ENDLINK_DAMPING]);
+                        link_spring_xy(self->tail_links[group_index], self->spring_constants[PICKER_SPRING_ENDLINK_STIFFNESS],
+                                            self->spring_constants[PICKER_SPRING_ENDLINK_DAMPING]);
                     }
-                    pointIndex = firstPoint;
-                    if (pointList->count > 0) {
+                    point_index = first_point;
+                    if (point_list->count > 0) {
                         do {
-                            Ov007Follower *node = pointList->items[pointIndex];
-                            Link_SpringXY(self->groupLinks[groupIndex][pointIndex], self->springConstants[PICKER_SPRING_POINT_STIFFNESS],
-                                                self->springConstants[PICKER_SPRING_POINT_DAMPING]);
-                            Follower_IntegrateXY(node, damping, substepShift);
+                            Ov007Follower *node = point_list->items[point_index];
+                            link_spring_xy(self->group_links[group_index][point_index], self->spring_constants[PICKER_SPRING_POINT_STIFFNESS],
+                                                self->spring_constants[PICKER_SPRING_POINT_DAMPING]);
+                            follower_integrate_xy(node, damping, substep_shift);
                             {
                                 VecFx32 *pt = node->target;
                                 if (min->x > pt->x) {
@@ -78,18 +78,18 @@ void Picker_Simulate(Ov007Picker *self, int shift) {
                                     node->velocity.y = BOUNCE_BACK(node->velocity.y);
                                 }
                             }
-                            pointIndex++;
-                        } while (pointIndex < pointList->count);
+                            point_index++;
+                        } while (point_index < point_list->count);
                     }
-                    groupIndex++;
-                } while (groupIndex < self->groupCount);
+                    group_index++;
+                } while (group_index < self->group_count);
             }
             if (self->mode == PICKER_MODE_LINK) {
-                self->posPoint->force.z = noForce;
-                self->posPoint->force.y = self->posPoint->force.z;
-                self->posPoint->force.x = self->posPoint->force.y;
-                Link_SpringXY(self->link, POS_LINK_STIFFNESS, posLinkDamping);
-                Follower_IntegrateXYZ(self->posPoint, noDamping, substepShift);
+                self->pos_point->force.z = no_force;
+                self->pos_point->force.y = self->pos_point->force.z;
+                self->pos_point->force.x = self->pos_point->force.y;
+                link_spring_xy(self->link, POS_LINK_STIFFNESS, pos_link_damping);
+                follower_integrate_xyz(self->pos_point, no_damping, substep_shift);
             }
             substep++;
         } while (substep < count);

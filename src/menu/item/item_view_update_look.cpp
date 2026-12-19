@@ -19,20 +19,20 @@
 #define ITEM_LIT_COLOR 0x7fff
 #define ITEM_FULL_ALPHA (31 << FX32_SHIFT)
 
-void Ov007ItemView::UpdateLook() {
+void Ov007ItemView::update_look() {
     Ov007Item *item = this->item;
     int dims = 0;
     int fades = 0;
     int slides = 0;
 
     if (item->layout->kind == 0) {
-        if (item->wiggleTimer > 0) {
-            int timer = item->wiggleTimer;
-            int elapsed = item->wiggleFrames - timer;
+        if (item->wiggle_timer > 0) {
+            int timer = item->wiggle_timer;
+            int elapsed = item->wiggle_frames - timer;
             int progress;
-            progress = ProgressRatio(elapsed, item->wiggleFrames);
+            progress = progress_ratio(elapsed, item->wiggle_frames);
             {
-                int degrees = (progress * (item->wiggleFrames * TITLE_WIGGLE_DEGREES_PER_FRAME)) >> 0xc;
+                int degrees = (progress * (item->wiggle_frames * TITLE_WIGGLE_DEGREES_PER_FRAME)) >> 0xc;
                 int angle = FX_DivS32(degrees << 0x10, DEGREES_PER_TURN);
                 fx16 sine;
                 int decay;
@@ -47,10 +47,10 @@ void Ov007ItemView::UpdateLook() {
                 wave = FX_MUL(sine, decay);
                 amplitude = (id == BUTTON_FILE_SELECT) ? WIGGLE_TILT_FILE_SELECT : WIGGLE_TILT_OTHER;
                 tilt = (wave * amplitude) >> 0xc;
-                this->sprite->rotZ = FX_DivS32(tilt << 0x10, DEGREES_PER_TURN);
+                this->sprite->rot_z = FX_DivS32(tilt << 0x10, DEGREES_PER_TURN);
             }
         } else {
-            this->sprite->rotZ = 0;
+            this->sprite->rot_z = 0;
         }
     }
 
@@ -65,8 +65,8 @@ void Ov007ItemView::UpdateLook() {
             fades = 1;
             break;
         case ITEM_VIEW_KIND_FILE_PAGE: {
-            s16 itemState = this->item->state->currentState;
-            if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
+            s16 item_state = this->item->state->current_state;
+            if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
                 slides = 1;
             } else {
                 fades = 1;
@@ -78,26 +78,26 @@ void Ov007ItemView::UpdateLook() {
             break;
         case ITEM_VIEW_KIND_SETTINGS: {
             u16 id = item->id;
-            Ov007BootArgs *bootArgs = gMenuWork->settings->bootArgs;
-            s16 itemState = item->state->currentState;
+            Ov007BootArgs *boot_args = g_menu_work->settings->boot_args;
+            s16 item_state = item->state->current_state;
 
-            if ((itemState == ITEM_PRESSED &&
-                 (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
-                  (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn == 0))) ||
-                (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn == 0) ||
-                (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn != 0)) {
+            if ((item_state == ITEM_PRESSED &&
+                 (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on != 0) ||
+                  (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0))) ||
+                (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on == 0) ||
+                (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on != 0)) {
                 Ov007Sprite *sprite = this->sprite;
-                sprite->texS = sprite->width;
-            } else if (itemState != ITEM_PRESSED &&
-                       (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
-                        (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn == 0))) {
-                this->sprite->texS = 0;
+                sprite->tex_s = sprite->width;
+            } else if (item_state != ITEM_PRESSED &&
+                       (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on != 0) ||
+                        (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0))) {
+                this->sprite->tex_s = 0;
             }
             break;
         }
         case ITEM_VIEW_KIND_FILE_ACTION: {
-            s16 itemState = this->item->state->currentState;
-            if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
+            s16 item_state = this->item->state->current_state;
+            if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
                 slides = 1;
             } else {
                 dims = 1;
@@ -108,7 +108,7 @@ void Ov007ItemView::UpdateLook() {
             break;
         }
 
-        level = (slides != 0) ? (FX32_ONE - item->slideOut) : item->fade;
+        level = (slides != 0) ? (FX32_ONE - item->slide_out) : item->fade;
 
         if (fades != 0 || slides != 0) {
             if (level >= FX32_ONE) {
@@ -126,13 +126,13 @@ void Ov007ItemView::UpdateLook() {
             } else if (level <= 0) {
                 this->sprite->color = ITEM_DIM_COLOR;
             } else {
-                this->sprite->color = Color_Blend(level, ITEM_DIM_COLOR, ITEM_LIT_COLOR);
+                this->sprite->color = color_blend(level, ITEM_DIM_COLOR, ITEM_LIT_COLOR);
             }
         }
     }
 
     if ((u32)(u16)(item->id + 0xfff2) <= MENU_NUM_FILES - 1u) {
-        UpdateFileSlot();
+        update_file_slot();
     }
-    Tween_Update(slideTween);
+    tween_update(slide_tween);
 }

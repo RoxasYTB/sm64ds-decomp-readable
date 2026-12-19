@@ -2,7 +2,7 @@
 #define DSCMGPANEL_C_H
 #include "minigame/minigame_scene_base.h"
 
-struct dScMgPanel_Banner {
+struct DScMgPanelBanner {
     s32 x;
     s32 y;
     u16 timer;
@@ -13,15 +13,15 @@ struct dScMgPanel_Banner {
     u8 pad_0f;
 };
 
-struct dScMgPanel_Shake {
-    s32 unusedWord;
+struct DScMgPanelShake {
+    s32 unused_word;
     s32 offset;
     u16 timer;
     u8 active;
     u8 state;
 };
 
-struct dScMgPanel_Scroll {
+struct DScMgPanelScroll {
     s32 x;
     s32 y;
     s32 z;
@@ -30,10 +30,10 @@ struct dScMgPanel_Scroll {
     u8 phase;
     u8 timer;
 
-    u8 spawnDelay;
+    u8 spawn_delay;
 };
 
-struct dScMgPanel_Particle {
+struct DScMgPanelParticle {
     s32 x;
     s32 y;
     s32 vx;
@@ -48,147 +48,147 @@ struct dScMgPanel_Particle {
     u8 pad_17;
 };
 
-typedef char dScMgPanel_Banner_size_must_be_0x10[sizeof(dScMgPanel_Banner) == 0x10 ? 1 : -1];
-typedef char dScMgPanel_Shake_size_must_be_0xc[sizeof(dScMgPanel_Shake) == 0xc ? 1 : -1];
-typedef char dScMgPanel_Scroll_size_must_be_0x14[sizeof(dScMgPanel_Scroll) == 0x14 ? 1 : -1];
-typedef char dScMgPanel_Particle_size_must_be_0x18[sizeof(dScMgPanel_Particle) == 0x18 ? 1 : -1];
+typedef char DScMgPanelBannerSizeMustBe0x10[sizeof(DScMgPanelBanner) == 0x10 ? 1 : -1];
+typedef char DScMgPanelShakeSizeMustBe0xc[sizeof(DScMgPanelShake) == 0xc ? 1 : -1];
+typedef char DScMgPanelScrollSizeMustBe0x14[sizeof(DScMgPanelScroll) == 0x14 ? 1 : -1];
+typedef char DScMgPanelParticleSizeMustBe0x18[sizeof(DScMgPanelParticle) == 0x18 ? 1 : -1];
 
 struct dScMgPanel_c : dScMgBase_c {
     virtual ~dScMgPanel_c();
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void StartRound(int arg);
+    virtual void start_round(int arg);
 
-    s32 mSlide;
-    s32 mSlideY;
-    s32 mSlideVel;
-    s32 mUnusedSlideWord;
-    u16 mHold;
+    s32 m_slide;
+    s32 m_slide_y;
+    s32 m_slide_vel;
+    s32 m_unused_slide_word;
+    u16 m_hold;
     u8 pad_4672[0x2];
-    u8 mSlideOn;
-    u8 mSlideStep;
-    u8 mSlideFlag;
-    u8 mSlideLeft;
-    dScMgPanel_Banner mBanner;
-    dScMgPanel_Shake mShake[1];
-    dScMgPanel_Scroll mScroll;
-    dScMgPanel_Particle mParticles[0x40];
-    s32 mState;
-    s32 mIntro;
-    s32 mDealt;
-    s32 mFaceSet;
-    s32 mCount;
-    s32 mWidth;
-    s32 mFlips;
-    s32 mX[0x24];
-    s32 mY[0x24];
+    u8 m_slide_on;
+    u8 m_slide_step;
+    u8 m_slide_flag;
+    u8 m_slide_left;
+    DScMgPanelBanner m_banner;
+    DScMgPanelShake m_shake[1];
+    DScMgPanelScroll m_scroll;
+    DScMgPanelParticle m_particles[0x40];
+    s32 m_state;
+    s32 m_intro;
+    s32 m_dealt;
+    s32 m_face_set;
+    s32 m_count;
+    s32 m_width;
+    s32 m_flips;
+    s32 m_x[0x24];
+    s32 m_y[0x24];
 
-    s32 mLastPuzzle;
+    s32 m_last_puzzle;
 
-    u16 mFlipFrame[0x24];
-    u16 mAnimTimer[0x24];
-    u16 mFlipDelay[0x24];
-    u16 mResultTimer;     
+    u16 m_flip_frame[0x24];
+    u16 m_anim_timer[0x24];
+    u16 m_flip_delay[0x24];
+    u16 m_result_timer;     
 
-    s16 mUnusedDelay;
-    u16 mDelay;
-    u16 mScrollFrames;     
+    s16 m_unused_delay;
+    u16 m_delay;
+    u16 m_scroll_frames;     
 
-    u8 mPastFlips[5][0xa]; 
+    u8 m_past_flips[5][0xa]; 
 
-    u8 mKind[0x24];
-    u8 mFace[0x24];
-    u8 mGoal[0x24];    
-    u8 mVisible[0x24]; 
-    u8 mFastFlip[0x24]; 
+    u8 m_kind[0x24];
+    u8 m_face[0x24];
+    u8 m_goal[0x24];    
+    u8 m_visible[0x24]; 
+    u8 m_fast_flip[0x24]; 
 
-    u8 mFlipAt[0x20];   
-    u8 mTouchLog[0x10]; 
+    u8 m_flip_at[0x20];   
+    u8 m_touch_log[0x10]; 
 
-    u8 mFlipCount;
-    u8 mClear;
-    u8 mInputState;
-    u8 mMovesUsed;
-    u8 mCredits;
-    u8 mCreditsOn;    
-    u8 mTouchCount;
-    u8 mReplayStep;
-    u8 mSolved;       
+    u8 m_flip_count;
+    u8 m_clear;
+    u8 m_input_state;
+    u8 m_moves_used;
+    u8 m_credits;
+    u8 m_credits_on;    
+    u8 m_touch_count;
+    u8 m_replay_step;
+    u8 m_solved;       
 
-    u8 mGoalTimer;
-    u8 mGoalFrame;    
-    u8 mBusy;
-    u8 mUnusedFlag;
-    u8 mCheckDelay;   
+    u8 m_goal_timer;
+    u8 m_goal_frame;    
+    u8 m_busy;
+    u8 m_unused_flag;
+    u8 m_check_delay;   
 
-    void Particle_DrawAll();
-    void Particle_UpdateAll();
-    void Particle_Spawn(int x, int y, int mode);
-    void Particle_ClearAll();
-    void Scroll_Update();
+    void particle_draw_all();
+    void particle_update_all();
+    void particle_spawn(int x, int y, int mode);
+    void particle_clear_all();
+    void scroll_update();
     void Scroll_Start();
-    void Scroll_Stop();
-    void EnableOverlayLayer();
-    void Shake_StateLoseTry(int index);
-    void Shake_StateShake(int index);
-    void Shake_StateIdle(int index);
-    void Shake_Update();
-    void Shake_Start();
-    void Shake_Stop();
-    void Banner_Draw();
-    void Banner_StateIdle();
-    void Banner_StateSettle();
-    void Banner_StatePopUp();
-    void Banner_Update();
-    void Banner_Show(int i);
-    void DrawCursor();
-    void DrawHud();
-    void ReloadSlideDelay();
-    void TickSlideDelay();
-    void ClearSlideFlag();
-    void SetSlideFlag();
-    void IntroCard_StateDone();
-    void IntroCard_StateSlideOut();
-    void IntroCard_StateHold();
-    void IntroCard_StateSlideIn();
-    void IntroCard_StateStart();
-    void IntroCard_Update();
-    void IntroCard_Start();
-    void StartSolveCheck();
-    void Answer_StateFlipSolution();
-    void Answer_StateFindSolution();
-    void Answer_StateResetBoard();
-    void Answer_StateWaitButton();
-    void Answer_Update();
-    void UpdateMoves();
-    void DrawPanels();
-    void CountMatches();
-    void CountFlipping();
-    void CheckSolved();
-    void UpdateTouch();
-    void ShowAllPanels();
-    void FlipAt(int index);
-    void DealPuzzle();
-    void ScramblePanels();
-    int HasDuplicateRows();
-    void ClearGrid();
-    void ResetRound();
-    void Panel_StartAll();
-    void Panel_StateFall(int index);
-    void Panel_StateBlink(int idx);
-    void Panel_StateFlip(int index);
-    void Panel_StateIdle(int index);
-    void Scene_StateGameOver();
-    void Scene_StateResult();
-    void Scene_StateShowAnswer();
-    void Scene_StateRewind();
-    void Scene_StateShowMisses();
-    void Scene_StatePlay();
-    void Scene_StateIntro();
-    void Scene_StateInit();
+    void scroll_stop();
+    void enable_overlay_layer();
+    void shake_state_lose_try(int index);
+    void shake_state_shake(int index);
+    void shake_state_idle(int index);
+    void shake_update();
+    void shake_start();
+    void shake_stop();
+    void banner_draw();
+    void banner_state_idle();
+    void banner_state_settle();
+    void banner_state_pop_up();
+    void banner_update();
+    void banner_show(int i);
+    void draw_cursor();
+    void draw_hud();
+    void reload_slide_delay();
+    void tick_slide_delay();
+    void clear_slide_flag();
+    void set_slide_flag();
+    void intro_card_state_done();
+    void intro_card_state_slide_out();
+    void intro_card_state_hold();
+    void intro_card_state_slide_in();
+    void intro_card_state_start();
+    void intro_card_update();
+    void intro_card_start();
+    void start_solve_check();
+    void answer_state_flip_solution();
+    void answer_state_find_solution();
+    void answer_state_reset_board();
+    void answer_state_wait_button();
+    void answer_update();
+    void update_moves();
+    void draw_panels();
+    void count_matches();
+    void count_flipping();
+    void check_solved();
+    void update_touch();
+    void show_all_panels();
+    void flip_at(int index);
+    void deal_puzzle();
+    void scramble_panels();
+    int has_duplicate_rows();
+    void clear_grid();
+    void reset_round();
+    void panel_start_all();
+    void panel_state_fall(int index);
+    void panel_state_blink(int idx);
+    void panel_state_flip(int index);
+    void panel_state_idle(int index);
+    void scene_state_game_over();
+    void scene_state_result();
+    void scene_state_show_answer();
+    void scene_state_rewind();
+    void scene_state_show_misses();
+    void scene_state_play();
+    void scene_state_intro();
+    void scene_state_init();
 };
 
-typedef char dScMgPanel_c_size_must_be_0x4fec[sizeof(dScMgPanel_c) == 0x4fec ? 1 : -1];
+typedef char DScMgPanelCSizeMustBe0x4fec[sizeof(dScMgPanel_c) == 0x4fec ? 1 : -1];
 
 #endif

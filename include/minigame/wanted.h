@@ -2,10 +2,10 @@
 #define DSCMGLUIGI_C_H
 #include "minigame/minigame_scene_base.h"
 
-struct dScMgLuigi_Penalty {
+struct DScMgLuigiPenalty {
     fx32 x;
     fx32 y;
-    fx32 velY;
+    fx32 vel_y;
     u16 timer;
     u8 pad_e[2];
     u8 active;
@@ -13,12 +13,12 @@ struct dScMgLuigi_Penalty {
     u8 phase;
     u8 pad_13;
 };
-typedef char dScMgLuigi_Penalty_size_must_be_0x14[sizeof(dScMgLuigi_Penalty) == 0x14 ? 1 : -1];
+typedef char DScMgLuigiPenaltySizeMustBe0x14[sizeof(DScMgLuigiPenalty) == 0x14 ? 1 : -1];
 
-struct dScMgLuigi_Curtain {
+struct DScMgLuigiCurtain {
     fx32 x;
     fx32 y;
-    fx32 velX;
+    fx32 vel_x;
     s32 sound;
     u16 delay;
     u16 count;
@@ -27,12 +27,12 @@ struct dScMgLuigi_Curtain {
     u8 state;
     u8 phase;
 };
-typedef char dScMgLuigi_Curtain_size_must_be_0x18[sizeof(dScMgLuigi_Curtain) == 0x18 ? 1 : -1];
+typedef char DScMgLuigiCurtainSizeMustBe0x18[sizeof(DScMgLuigiCurtain) == 0x18 ? 1 : -1];
 
-struct dScMgLuigi_Reward {
+struct DScMgLuigiReward {
     fx32 x;
     fx32 y;
-    fx32 velY;
+    fx32 vel_y;
     u8 pad_c[3];
     u8 timer;
     u8 active;
@@ -40,9 +40,9 @@ struct dScMgLuigi_Reward {
     u8 sparks;
     u8 shown;
 };
-typedef char dScMgLuigi_Reward_size_must_be_0x14[sizeof(dScMgLuigi_Reward) == 0x14 ? 1 : -1];
+typedef char DScMgLuigiRewardSizeMustBe0x14[sizeof(DScMgLuigiReward) == 0x14 ? 1 : -1];
 
-struct dScMgLuigi_Iris {
+struct DScMgLuigiIris {
     fx32 x;
     fx32 y;
     fx32 radius;
@@ -51,15 +51,15 @@ struct dScMgLuigi_Iris {
     u8 state;
     u8 pad[2];
 };
-typedef char dScMgLuigi_Iris_size_must_be_0x14[sizeof(dScMgLuigi_Iris) == 0x14 ? 1 : -1];
+typedef char DScMgLuigiIrisSizeMustBe0x14[sizeof(DScMgLuigiIris) == 0x14 ? 1 : -1];
 
 struct dScMgLuigi_c : dScMgBase_c {
     virtual ~dScMgLuigi_c();
-    virtual s32 InitResources();
-    virtual void AfterCleanupResources(u32 vfSuccess);
+    virtual s32 init_resources();
+    virtual void after_cleanup_resources(u32 vf_success);
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void StartRound(int arg);
+    virtual void start_round(int arg);
 
     enum SceneState { STATE_SETUP = 0, STATE_PLACE, STATE_PLAY, STATE_CATCH };
 
@@ -82,99 +82,99 @@ struct dScMgLuigi_c : dScMgBase_c {
 
     enum IrisState { IRIS_HOLD = 0, IRIS_GROW, IRIS_STOP };
 
-    void BuildIrisTable(int i);
-    void IrisStop(int idx);
-    void IrisGrow(int idx);
-    void IrisHold(int idx);
-    void UpdateIris();
-    void StartIris();
-    void DrawReward();
-    void UpdateReward();
-    void StartReward(int i);
-    void DrawCurtains();
-    void CurtainStateSlow(int i);
-    void CurtainStateFast(int i);
-    void CurtainStateHold(int i);
-    void CurtainStateBounce(int i);
-    void CurtainUpdate(int i);
-    void CurtainStart(int i);
-    int CurtainsDone();
-    void ResetCurtains();
-    void DrawTimer();
-    void TickTimer();
-    void DrawPictures();
-    void DrawPenalties();
-    void UpdatePenalties();
-    void AddPenalty(int idx);
-    void DrawWantedIcon();
-    void TickPictureFlash(int idx);
-    void MovePictureBounce(int i);
-    void MovePictureSway(int idx);
-    void MovePictureDriftRandom(int idx);
-    void MovePictureDriftByRow(int idx);
-    void MovePictureDriftByColumn(int idx);
-    void MovePictureDriftByLevel(int idx);
-    void MovePictureDriftFixed(int idx);
-    void WrapPicture(int i);
-    void StopPicture(int idx);
-    void RestartPicture(int idx);
-    void UpdatePictures();
-    void BeginCatch(int found);
-    void CheckTouch();
-    void PlaceBoardLayout();
-    void PlaceNextPicture();
-    void ChooseTarget();
-    void ChooseBoard();
-    void ResetBoard();
-    void StateCatch();
+    void build_iris_table(int i);
+    void iris_stop(int idx);
+    void iris_grow(int idx);
+    void iris_hold(int idx);
+    void update_iris();
+    void start_iris();
+    void draw_reward();
+    void update_reward();
+    void start_reward(int i);
+    void draw_curtains();
+    void curtain_state_slow(int i);
+    void curtain_state_fast(int i);
+    void curtain_state_hold(int i);
+    void curtain_state_bounce(int i);
+    void curtain_update(int i);
+    void curtain_start(int i);
+    int curtains_done();
+    void reset_curtains();
+    void draw_timer();
+    void tick_timer();
+    void draw_pictures();
+    void draw_penalties();
+    void update_penalties();
+    void add_penalty(int idx);
+    void draw_wanted_icon();
+    void tick_picture_flash(int idx);
+    void move_picture_bounce(int i);
+    void move_picture_sway(int idx);
+    void move_picture_drift_random(int idx);
+    void move_picture_drift_by_row(int idx);
+    void move_picture_drift_by_column(int idx);
+    void move_picture_drift_by_level(int idx);
+    void move_picture_drift_fixed(int idx);
+    void wrap_picture(int i);
+    void stop_picture(int idx);
+    void restart_picture(int idx);
+    void update_pictures();
+    void begin_catch(int found);
+    void check_touch();
+    void place_board_layout();
+    void place_next_picture();
+    void choose_target();
+    void choose_board();
+    void reset_board();
+    void state_catch();
     void StatePlay();
-    void StatePlace();
-    void StateSetup();
+    void state_place();
+    void state_setup();
 
     static const int PENALTY_NUM = 16;
-    dScMgLuigi_Penalty mPenalty[PENALTY_NUM];
-    dScMgLuigi_Curtain mCurtain[2];
-    dScMgLuigi_Reward mReward;
-    dScMgLuigi_Iris mIris[1];
+    DScMgLuigiPenalty m_penalty[PENALTY_NUM];
+    DScMgLuigiCurtain m_curtain[2];
+    DScMgLuigiReward m_reward;
+    DScMgLuigiIris m_iris[1];
 
     static const int PICTURE_NUM = 120;
-    fx32 mPosX[PICTURE_NUM];
-    fx32 mPosY[PICTURE_NUM];
-    fx32 mVelX[PICTURE_NUM];
-    fx32 mVelY[PICTURE_NUM];
-    s32 mState;
-    u16 mMovePhase[PICTURE_NUM]; 
-    u16 mBlink[PICTURE_NUM];
-    u16 mLevelPhase[4];
-    u16 mIconOn;
-    u16 mIconX;
-    u16 mIconY;
-    u16 mCatchWait;
-    s16 mUnusedTimer;
-    s16 mUnusedCount;
+    fx32 m_pos_x[PICTURE_NUM];
+    fx32 m_pos_y[PICTURE_NUM];
+    fx32 m_vel_x[PICTURE_NUM];
+    fx32 m_vel_y[PICTURE_NUM];
+    s32 m_state;
+    u16 m_move_phase[PICTURE_NUM]; 
+    u16 m_blink[PICTURE_NUM];
+    u16 m_level_phase[4];
+    u16 m_icon_on;
+    u16 m_icon_x;
+    u16 m_icon_y;
+    u16 m_catch_wait;
+    s16 m_unused_timer;
+    s16 m_unused_count;
     u8 pad_5170[2];
-    u16 mTime;       
+    u16 m_time;       
 
-    u16 mBoard;
-    u16 mPrevBoard;
-    u8 mGrid[13][9];
-    u8 mColDir[8];
-    u8 mRowDir[6];
-    u8 mTimeTick;
+    u16 m_board;
+    u16 m_prev_board;
+    u8 m_grid[13][9];
+    u8 m_col_dir[8];
+    u8 m_row_dir[6];
+    u8 m_time_tick;
     u8 pad_51fc;
-    u8 mKind[PICTURE_NUM];
-    u8 mStarted[PICTURE_NUM];
-    u8 mActive[PICTURE_NUM];
-    u8 mCharacter[PICTURE_NUM];
-    u8 mShown[PICTURE_NUM];
-    u8 mFilled;
-    u8 mTarget;         
-    u8 mClears;
-    u8 mBoardPending;
-    u8 mFound;
-    u8 mWanted;
+    u8 m_kind[PICTURE_NUM];
+    u8 m_started[PICTURE_NUM];
+    u8 m_active[PICTURE_NUM];
+    u8 m_character[PICTURE_NUM];
+    u8 m_shown[PICTURE_NUM];
+    u8 m_filled;
+    u8 m_target;         
+    u8 m_clears;
+    u8 m_board_pending;
+    u8 m_found;
+    u8 m_wanted;
 };
 
-typedef char dScMgLuigi_c_size_must_be_0x545c[sizeof(dScMgLuigi_c) == 0x545c ? 1 : -1];
+typedef char DScMgLuigiCSizeMustBe0x545c[sizeof(dScMgLuigi_c) == 0x545c ? 1 : -1];
 
 #endif

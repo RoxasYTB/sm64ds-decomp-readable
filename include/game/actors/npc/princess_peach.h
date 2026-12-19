@@ -10,10 +10,10 @@
 struct daPly_c;
 
 struct daPeach_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mCylinder;
-    dBgCh_Actr mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c m_cylinder;
+    dBgCh_Actr m_with_mesh_clsn;
 
     typedef int (daPeach_c::*StateFunc)();
 
@@ -21,46 +21,46 @@ struct daPeach_c : dActor_c {
         StateFunc init;
         StateFunc behavior;
     };
-    StateEntry *mState;
-    s32 mStateValue;
-    u32 mFireVariant;
-    daPly_c *mTalkPlayer;
-    s16 mLookVertAngle;
-    s16 mLookHorzAngle;
-    s16 mTargetLookVertAngle;
-    s16 mTargetLookHorzAngle;
-    u8 mTalkState;
-    u8 mPad369[0x3];
+    StateEntry *m_state;
+    s32 m_state_value;
+    u32 m_fire_variant;
+    daPly_c *m_talk_player;
+    s16 m_look_vert_angle;
+    s16 m_look_horz_angle;
+    s16 m_target_look_vert_angle;
+    s16 m_target_look_horz_angle;
+    u8 m_talk_state;
+    u8 m_pad369[0x3];
 
     virtual ~daPeach_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    int InitState0();
+    int init_state0();
     int State0();
-    int InitState1();
+    int init_state1();
     int State1();
-    int InitState2();
+    int init_state2();
     int State2();
-    int InitState3();
+    int init_state3();
     int State3();
-    int InitState4();
+    int init_state4();
     int State4();
 
-    void UpdateLookAt();
-    void UpdateGroundCollision(dBgCh_Actr *collision);
-    int IsTouchingPlayer();
-    void UpdateModel();
-    void CallStateBehavior();
-    void CallStateInit();
-    void SetState(int state);
+    void update_look_at();
+    void update_ground_collision(dBgCh_Actr *collision);
+    int is_touching_player();
+    void update_model();
+    void call_state_behavior();
+    void call_state_init();
+    void set_state(int state);
 };
 
-typedef char daPeach_c_size_must_be_0x36c[
+typedef char DaPeachCSizeMustBe0x36c[
     sizeof(daPeach_c) == 0x36c ? 1 : -1];
 
 #endif

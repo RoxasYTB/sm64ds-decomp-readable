@@ -10,69 +10,69 @@ enum {
     ASSET_KOOPA1_BOSS_ICL_BIN = 0x076d,
 };
 
-extern u16 sKoopa1BossMinimapTiles[1];
-extern ObjSubTable sKoopa1BossArea0ObjSubTables[1];
-extern ObjTable sKoopa1BossArea0ObjTable;
-extern ObjTable sKoopa1BossObjTable;
-extern Area sKoopa1BossAreas[1];
-extern ViewEntry sKoopa1BossViews[1];
-extern ObjSubTable sKoopa1BossObjSubTables[3];
-extern LevelRec sKoopa1BossLevelInfo;
-extern CLPS_Block sKoopa1BossClps;
-extern StandardEntry sKoopa1BossEntrances[4];
-extern StandardEntry sKoopa1BossArea0Objects[25];
+extern u16 s_koopa1_boss_minimap_tiles[1];
+extern ObjSubTable s_koopa1_boss_area0_obj_sub_tables[1];
+extern ObjTable s_koopa1_boss_area0_obj_table;
+extern ObjTable s_koopa1_boss_obj_table;
+extern Area s_koopa1_boss_areas[1];
+extern ViewEntry s_koopa1_boss_views[1];
+extern ObjSubTable s_koopa1_boss_obj_sub_tables[3];
+extern LevelRec s_koopa1_boss_level_info;
+extern CLPSBlock s_koopa1_boss_clps;
+extern StandardEntry s_koopa1_boss_entrances[4];
+extern StandardEntry s_koopa1_boss_area0_objects[25];
 
-ObjTable sKoopa1BossArea0ObjTable = {0x0001, {0x0, 0x0}, (void *)&sKoopa1BossArea0ObjSubTables[0]};
+ObjTable s_koopa1_boss_area0_obj_table = {0x0001, {0x0, 0x0}, (void *)&s_koopa1_boss_area0_obj_sub_tables[0]};
 
-ObjSubTable sKoopa1BossArea0ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 25, {0, 0}, (void *)&sKoopa1BossArea0Objects[0]},
+ObjSubTable s_koopa1_boss_area0_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 25, {0, 0}, (void *)&s_koopa1_boss_area0_objects[0]},
 };
 
-ObjTable sKoopa1BossObjTable = {0x0003, {0x0, 0x0}, (void *)&sKoopa1BossObjSubTables[0]};
+ObjTable s_koopa1_boss_obj_table = {0x0003, {0x0, 0x0}, (void *)&s_koopa1_boss_obj_sub_tables[0]};
 
-u16 sKoopa1BossMinimapTiles[1] = {0x076a};
+u16 s_koopa1_boss_minimap_tiles[1] = {0x076a};
 
-Area sKoopa1BossAreas[1] = {
-    {(struct ObjTable *)&sKoopa1BossArea0ObjTable, 0, 0x00, {0x00, 0x3e, 0x03}},
+Area s_koopa1_boss_areas[1] = {
+    {(struct ObjTable *)&s_koopa1_boss_area0_obj_table, 0, 0x00, {0x00, 0x3e, 0x03}},
 };
 
-ViewEntry sKoopa1BossViews[1] = {
+ViewEntry s_koopa1_boss_views[1] = {
     {0x07, 0xff, 0x0000, 0x012c, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-ObjSubTable sKoopa1BossObjSubTables[3] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sKoopa1BossViews},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sKoopa1BossMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sKoopa1BossEntrances[0]},
+ObjSubTable s_koopa1_boss_obj_sub_tables[3] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&s_koopa1_boss_views},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_koopa1_boss_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&s_koopa1_boss_entrances[0]},
 };
 
-LevelRec sKoopa1BossLevelInfo = {(struct CLPS_Block *)&sKoopa1BossClps,
-                                (struct ObjTable *)&sKoopa1BossObjTable,
+LevelRec s_koopa1_boss_level_info = {(struct CLPSBlock *)&s_koopa1_boss_clps,
+                                (struct ObjTable *)&s_koopa1_boss_obj_table,
                                 ASSET_KOOPA1_BOSS_ALL_BMD,
                                 ASSET_KOOPA1_BOSS_KCL,
                                 ASSET_KOOPA1_BOSS_ICG_BIN,
                                 ASSET_KOOPA1_BOSS_ICL_BIN,
-                                (struct Area *)&sKoopa1BossAreas[0],
+                                (struct Area *)&s_koopa1_boss_areas[0],
                                 0x01,
                                 0x00,
                                 0x0320,
                                 0x000000af};
 
-CLPS_Block sKoopa1BossClps = {
+CLPSBlock s_koopa1_boss_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0003,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
-StandardEntry sKoopa1BossEntrances[4] = {
+StandardEntry s_koopa1_boss_entrances[4] = {
     {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, (s16)0xfe70, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x012c, 0x0190, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0190, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
 };
 
-StandardEntry sKoopa1BossArea0Objects[25] = {
+StandardEntry s_koopa1_boss_area0_objects[25] = {
     {0x0028, (s16)0xfff2, 0x012c, (s16)0xfa23, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x00ec, 0x0000, 0x0271, (s16)0xf3f8, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ec, 0x0c08, 0x0271, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},

@@ -11,58 +11,58 @@ struct SharedFilePtr;
 struct dExtSimpleModel_c : dExtModel_c {
     ModelComponents data;
     Matrix4x3 mat4x3;
-    void *transformsBuf;
+    void *transforms_buf;
 
     dExtSimpleModel_c();
 
     virtual ~dExtSimpleModel_c();
-    virtual int DoSetFile(char *file, int a, int b);
-    virtual void UpdateVerts();
-    virtual void Virtual10(Matrix4x3 &mat);
+    virtual int do_set_file(char *file, int a, int b);
+    virtual void update_verts();
+    virtual void virtual10(Matrix4x3 &mat);
     virtual void Render(const VecFx32 *scale);
 
-    void HideMaterial(int boneID, int listIdx);
-    void ShowMaterial(int boneID, int listIdx);
-    void SetPolygonID(int id);
+    void hide_material(int bone_id, int list_idx);
+    void show_material(int bone_id, int list_idx);
+    void set_polygon_id(int id);
 
-    void ClearMaterialFlags(u32);
-    void SetMaterialFlags(u32);
-    void SetPolygonMode(int mode);
-    void LoadAndSetFile(u16 ov0ID, int a, int b);
-    void SetMaterialPolygonIdAt(int, int);
-    void SetDiffuseColor(int);
-    void SetAmbientColor(int);
-    void SetEmissionColor(int);
-    void SetMaterialEmissionColor(int, unsigned int);
+    void clear_material_flags(u32);
+    void set_material_flags(u32);
+    void set_polygon_mode(int mode);
+    void load_and_set_file(u16 ov0_id, int a, int b);
+    void set_material_polygon_id_at(int, int);
+    void set_diffuse_color(int);
+    void set_ambient_color(int);
+    void set_emission_color(int);
+    void set_material_emission_color(int, unsigned int);
 
-    static BMD_File *LoadFile(SharedFilePtr &ptr);
-    static void *AddToCommonModelDataArr(BMD_File &file);
-    static void LoadTexAndPal(BMD_File &file);
-    static void UpdateFileOffsets(BMD_File &file);
-    static u32 GetVramOffset(u32 size);
-    static u32 LoadTextureToVram(char *texData, u32 size);
-    static u32 LoadCompressedTextureToVram(char *src, u32 size, char *dst);
+    static BMDFile *load_file(SharedFilePtr &ptr);
+    static void *add_to_common_model_data_arr(BMDFile &file);
+    static void load_tex_and_pal(BMDFile &file);
+    static void update_file_offsets(BMDFile &file);
+    static u32 get_vram_offset(u32 size);
+    static u32 load_texture_to_vram(char *tex_data, u32 size);
+    static u32 load_compressed_texture_to_vram(char *src, u32 size, char *dst);
 };
 
-typedef char dExtSimpleModel_c_size_must_be_0x50[sizeof(dExtSimpleModel_c) == 0x50 ? 1 : -1];
+typedef char DExtSimpleModelCSizeMustBe0x50[sizeof(dExtSimpleModel_c) == 0x50 ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-int BMD_GetBlendBufferSize(void *p);
-int BMD_GetTransformBufferSize(void *p);
-void InitialiseVramGlobals(void);
-int Vram_GetPaletteStart(void);
-int Vram_GetPaletteEnd(void);
-int Vram_GetTex4x4TexelDataStart(void);
+int bmd_get_blend_buffer_size(void *p);
+int bmd_get_transform_buffer_size(void *p);
+void initialise_vram_globals(void);
+int vram_get_palette_start(void);
+int vram_get_palette_end(void);
+int vram_get_tex4_x4_texel_data_start(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void InitialiseRenderState(void);
-void Model_SetBlendBuffer(int *p, int v);
-int Vram_GetTexEnd(void);
+void initialise_render_state(void);
+void model_set_blend_buffer(int *p, int v);
+int vram_get_tex_end(void);
 
 #endif

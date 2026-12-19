@@ -1,7 +1,7 @@
 #include "base_types.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void BgScreen_FillTileSequence(u16 *screen, int rows, int palette) {
+void bg_screen_fill_tile_sequence(u16 *screen, int rows, int palette) {
     u32 i = 0;
     u32 hi;
     u32 n;

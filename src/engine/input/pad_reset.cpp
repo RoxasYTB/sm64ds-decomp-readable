@@ -1,8 +1,8 @@
 #include "engine/input/input_devices.h"
 
-void ClearPadData(void)
+void clear_pad_data(void)
 {
-    PadData *p = gPadData;
+    PadData *p = g_pad_data;
     int i;
     for (i = 0; i < PAD_PLAYERS; i++) {
         p->held = 0;

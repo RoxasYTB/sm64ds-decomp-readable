@@ -79,124 +79,124 @@ struct dScEntry_c : dScene_c {
         Step render;
     };
 
-    dEntObj_c *mEntObj;
-    Step mEnterStep;
-    Step mBehaviorStep;
-    Step mRenderStep;
-    const StepSet *mPendingSteps;
-    icon_c mIcons[9];
-    OamAnimation mOamAnimations[4];
+    dEntObj_c *m_ent_obj;
+    Step m_enter_step;
+    Step m_behavior_step;
+    Step m_render_step;
+    const StepSet *m_pending_steps;
+    icon_c m_icons[9];
+    OamAnimation m_oam_animations[4];
     struct WaitingWork {
-        s32 playerWaitTicks;
+        s32 player_wait_ticks;
         s32 wavePhase;
-        s32 waveDelay;
-        s32 syncTicks;
+        s32 wave_delay;
+        s32 sync_ticks;
     };
-    s32 mStepDelay;
+    s32 m_step_delay;
     union {
-        s32 mStepWork[4];
-        WaitingWork mWaiting;
-        s32 mSawLoadSignal;
-        s32 mPlayerSelectReady;
+        s32 m_step_work[4];
+        WaitingWork m_waiting;
+        s32 m_saw_load_signal;
+        s32 m_player_select_ready;
     };
-    s32 mSoundHandle;
-    u8 mResultLeaderFlags[4];
-    u8 mIconCount;
-    u8 mSelectedIcon;
-    u8 mStepPhase;
-    u8 mFadeBrightness;
-    u8 mFadeTick;
-    u8 mIsFading;
+    s32 m_sound_handle;
+    u8 m_result_leader_flags[4];
+    u8 m_icon_count;
+    u8 m_selected_icon;
+    u8 m_step_phase;
+    u8 m_fade_brightness;
+    u8 m_fade_tick;
+    u8 m_is_fading;
     u8 pad_286;
-    u8 mDisconnectHideMask;
+    u8 m_disconnect_hide_mask;
 
-    void TallyRoundWinners();
-    s32 InitResultResources();
-    s32 InitEntryResources();
-    void LeaveSettings();
-    int ArePlayersReadyForRematch();
-    void ResetMatchRecords();
-    void UpdateSettingsSync();
-    void EnterSettingsSync();
-    void RenderSoundSettings();
-    void UpdateSoundSettings();
-    void EnterSoundSettings();
-    void RenderControlSettings();
-    void UpdateControlSettings();
-    void EnterControlSettings();
-    void EnterQuitMessage();
-    void UpdateQuit();
-    void EnterQuit();
-    void UpdateQuitConfirm();
-    void EnterQuitConfirm();
-    void UpdateRematchSync();
-    void EnterRematchSync();
-    void RenderWinCounts();
-    void UpdateRematchPrompt();
-    void EnterRematchPrompt();
-    void RenderResults();
-    void UpdateResults();
-    void EnterResults();
-    void ArmLinkHandshake();
-    void SetSteps(const StepSet *steps);
-    void ChangeStepsAfterDelay(const StepSet *steps, s32 delay);
-    void ChangeStepsWithFade(const StepSet *steps);
-    void UpdateStepDelay();
-    void EnterStepFadeOut();
-    void UpdateStepFadeOut();
-    void HandlePlayerDisconnect(const StepSet *resumeSteps);
+    void tally_round_winners();
+    s32 init_result_resources();
+    s32 init_entry_resources();
+    void leave_settings();
+    int are_players_ready_for_rematch();
+    void reset_match_records();
+    void update_settings_sync();
+    void enter_settings_sync();
+    void render_sound_settings();
+    void update_sound_settings();
+    void enter_sound_settings();
+    void render_control_settings();
+    void update_control_settings();
+    void enter_control_settings();
+    void enter_quit_message();
+    void update_quit();
+    void enter_quit();
+    void update_quit_confirm();
+    void enter_quit_confirm();
+    void update_rematch_sync();
+    void enter_rematch_sync();
+    void render_win_counts();
+    void update_rematch_prompt();
+    void enter_rematch_prompt();
+    void render_results();
+    void update_results();
+    void enter_results();
+    void arm_link_handshake();
+    void set_steps(const StepSet *steps);
+    void change_steps_after_delay(const StepSet *steps, s32 delay);
+    void change_steps_with_fade(const StepSet *steps);
+    void update_step_delay();
+    void enter_step_fade_out();
+    void update_step_fade_out();
+    void handle_player_disconnect(const StepSet *resume_steps);
     enum MatchLoadPhase {
         MATCH_LOAD_RESOURCES,
         MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR,
         MATCH_LOAD_READY
     };
-    void EnterMatchLoading();
-    void UpdateMatchLoading();
-    static void LoadCourseResources(int course);
-    void StartMatch();
-    int CheckMenuConfirm(int player);
-    int ArePlayersReady();
-    void EnterCourseSelect();
-    void UpdateCourseSelect();
-    void RenderCourseSelectTitle();
-    void EnterPlayerSync();
-    void UpdatePlayerSync();
-    void RenderWaitingText();
-    void EnterPlayerSelectIntro();
-    void UpdatePlayerSelectIntro();
-    void UpdateSessionStart();
-    void EnterSessionStart();
-    void UpdateSoloStart();
-    void EnterSoloStart();
-    void UpdateSoloConfirm();
-    void EnterSoloConfirm();
-    void RenderRecruitText();
-    void UpdateRecruit();
-    void EnterRecruit();
-    void RenderIcons();
-    void SetSlotBorderPalette(int, int);
-    void RenderPlayerScores();
+    void enter_match_loading();
+    void update_match_loading();
+    static void load_course_resources(int course);
+    void start_match();
+    int check_menu_confirm(int player);
+    int are_players_ready();
+    void enter_course_select();
+    void update_course_select();
+    void render_course_select_title();
+    void enter_player_sync();
+    void update_player_sync();
+    void render_waiting_text();
+    void enter_player_select_intro();
+    void update_player_select_intro();
+    void update_session_start();
+    void enter_session_start();
+    void update_solo_start();
+    void enter_solo_start();
+    void update_solo_confirm();
+    void enter_solo_confirm();
+    void render_recruit_text();
+    void update_recruit();
+    void enter_recruit();
+    void render_icons();
+    void set_slot_border_palette(int, int);
+    void render_player_scores();
 
     dScEntry_c();
 
     virtual ~dScEntry_c();
 
-    virtual s32 InitResources();
-    virtual bool BeforeInitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual bool before_init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 };
 
-inline dScEntry_c::dScEntry_c() : mEnterStep(0), mBehaviorStep(0), mRenderStep(0) {}
+inline dScEntry_c::dScEntry_c() : m_enter_step(0), m_behavior_step(0), m_render_step(0) {}
 
-extern dScEntry_c::StepSet EntryPlayerSelectIntroSteps;
-extern dScEntry_c::StepSet EntryCourseSelectSteps;
-extern dScEntry_c::StepSet EntryMatchLoadingSteps;
-extern dScEntry_c::StepSet EntryDelaySteps;
-extern dScEntry_c::StepSet EntryFadeOutSteps;
-extern dScEntry_c::StepSet sEntryQuitMessageSteps;
+extern dScEntry_c::StepSet entry_player_select_intro_steps;
+extern dScEntry_c::StepSet entry_course_select_steps;
+extern dScEntry_c::StepSet entry_match_loading_steps;
+extern dScEntry_c::StepSet entry_delay_steps;
+extern dScEntry_c::StepSet entry_fade_out_steps;
+extern dScEntry_c::StepSet s_entry_quit_message_steps;
 
 struct EntryPair {
     short w;
@@ -204,32 +204,32 @@ struct EntryPair {
     EntryPair(int pw, int ph) : w((short)pw), h((short)ph) {}
     ~EntryPair();
 };
-extern "C" EntryPair sIconHalfExtents[];
-extern "C" EntryPair sSoundCaptionHalfExtentsByLanguage[];
-extern "C" EntryPair sBacklightCaptionHalfExtentsByLanguage[];
-extern "C" EntryPair sCenterButtonHalfExtentsByLanguage[];
+extern "C" EntryPair s_icon_half_extents[];
+extern "C" EntryPair s_sound_caption_half_extents_by_language[];
+extern "C" EntryPair s_backlight_caption_half_extents_by_language[];
+extern "C" EntryPair s_center_button_half_extents_by_language[];
 
 struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
-    void *compressedBg2Screen;
-    dScEntry_c *entryScene;
-    s32 bg2ScreenBase;
+    void *compressed_bg2_screen;
+    dScEntry_c *entry_scene;
+    s32 bg2_screen_base;
 
     graphCallback_c();
-    virtual int GraphCallback2();
+    virtual int graph_callback2();
 
     void Init(dScEntry_c *, int);
-    void SetBg2ScreenBase(int);
-    void QueueBg2Screen(void *);
+    void set_bg2_screen_base(int);
+    void queue_bg2_screen(void *);
 };
 
-extern dScEntry_c::graphCallback_c sEntryGraphCallback;
+extern dScEntry_c::graphCallback_c s_entry_graph_callback;
 
-typedef char dScEntry_c_size_must_be_0x288[sizeof(dScEntry_c) == 0x288 ? 1 : -1];
-typedef char dScEntry_c_Step_size_must_be_0x8[sizeof(dScEntry_c::Step) == 0x8 ? 1 : -1];
-typedef char dScEntry_c_StepSet_size_must_be_0x18[sizeof(dScEntry_c::StepSet) == 0x18 ? 1 : -1];
+typedef char DScEntryCSizeMustBe0x288[sizeof(dScEntry_c) == 0x288 ? 1 : -1];
+typedef char DScEntryCStepSizeMustBe0x8[sizeof(dScEntry_c::Step) == 0x8 ? 1 : -1];
+typedef char DScEntryCStepSetSizeMustBe0x18[sizeof(dScEntry_c::StepSet) == 0x18 ? 1 : -1];
 typedef char icon_c_size_must_be_0x24[sizeof(dScEntry_c::icon_c) == 0x24 ? 1 : -1];
-typedef char dScEntry_oam_animation_size_must_be_0x2c[sizeof(OamAnimation) == 0x2c ? 1 : -1];
-typedef char dScEntry_graphCallback_c_size_must_be_0x10[sizeof(dScEntry_c::graphCallback_c) == 0x10
+typedef char DScEntryOamAnimationSizeMustBe0x2c[sizeof(OamAnimation) == 0x2c ? 1 : -1];
+typedef char DScEntryGraphCallbackCSizeMustBe0x10[sizeof(dScEntry_c::graphCallback_c) == 0x10
                                                             ? 1
                                                             : -1];
 

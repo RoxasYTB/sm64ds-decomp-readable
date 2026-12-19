@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-extern char sStartupNewlines[];
+extern char s_startup_newlines[];
 
-void PutStartupNewlines(void);
+void put_startup_newlines(void);
 
 #ifdef __cplusplus
 }

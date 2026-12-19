@@ -11,89 +11,89 @@
 #include "audio/sound_player.h"
 
 extern "C" {
-extern u8 gSubScreenLayers;
-extern u8 gMainScreenLayers;
-extern u8 gMsgBoxWinTop;
-extern u8 gMsgBoxLeft;
-extern u8 gMsgBoxWinLeft;
-extern u8 gMsgLineIndent;
-extern u8 gMsgBoxOpen;
-extern u8 gMsgDialogueActive;
-extern u8 gMsgDrawOnSubBg0;
-extern u8 gMsgScriptCloseRequest;
-extern u8 gMsgClosing;
-extern u8 gMsgBg2NextTile;
-extern u8 gMsgPenXInTile;
-extern u8 gMsgOpenAnimStep;
-extern u8 gMsgChoiceResult;
+extern u8 g_sub_screen_layers;
+extern u8 g_main_screen_layers;
+extern u8 g_msg_box_win_top;
+extern u8 g_msg_box_left;
+extern u8 g_msg_box_win_left;
+extern u8 g_msg_line_indent;
+extern u8 g_msg_box_open;
+extern u8 g_msg_dialogue_active;
+extern u8 g_msg_draw_on_sub_bg0;
+extern u8 g_msg_script_close_request;
+extern u8 g_msg_closing;
+extern u8 g_msg_bg2_next_tile;
+extern u8 g_msg_pen_x_in_tile;
+extern u8 g_msg_open_anim_step;
+extern u8 g_msg_choice_result;
 
-extern u8 gMsgChoiceLine;
+extern u8 g_msg_choice_line;
 
-extern u8 gMsgChoiceIndex;
-extern u8 gMsgDrawingCredits;
-extern u8 gMsgChoiceMode;
-extern u8 gLoadedFontKind;
-extern u8 gMsgPageScrolls;
-extern u8 gMsgScrollStep;
-extern u8 gMsgCharCount;
-extern u8 gMsgLineTiles;
-extern u8 gMsgStateAfterOpen;
-extern u8 gMsgLineWidth;
-extern u8 gMsgLineIndex;
-extern u8 gMsgAppendToLine;
-extern u8 gMsgState;
-extern u8 gMsgDrawnLines;
-extern u8 gMsgBoxStyle;
-extern u8 gMsgBoxCenterY;
-extern u8 gMsgBoxTop;
-extern u8 gMsgBoxCenterX;
-extern s16 gMsgChoiceTouchAnchorY;
-extern s16 gMsgChoiceTouchDragY;
-extern u16 gMsgCreditLineTile;
+extern u8 g_msg_choice_index;
+extern u8 g_msg_drawing_credits;
+extern u8 g_msg_choice_mode;
+extern u8 g_loaded_font_kind;
+extern u8 g_msg_page_scrolls;
+extern u8 g_msg_scroll_step;
+extern u8 g_msg_char_count;
+extern u8 g_msg_line_tiles;
+extern u8 g_msg_state_after_open;
+extern u8 g_msg_line_width;
+extern u8 g_msg_line_index;
+extern u8 g_msg_append_to_line;
+extern u8 g_msg_state;
+extern u8 g_msg_drawn_lines;
+extern u8 g_msg_box_style;
+extern u8 g_msg_box_center_y;
+extern u8 g_msg_box_top;
+extern u8 g_msg_box_center_x;
+extern s16 g_msg_choice_touch_anchor_y;
+extern s16 g_msg_choice_touch_drag_y;
+extern u16 g_msg_credit_line_tile;
 
-extern u8 gMsgChoicePositions[];
-extern u8 *gCurrentMsgEntry;
-extern u8 *gMsgTextCursor;
-extern void *gMsgFontWorkBuffer;
-extern int gMsgTextCodeIndex;
-extern int gMsgGlyphCount;
-extern u8 gMsgCharWidths[];
-extern int gMsgGlyphBuffer[];
-extern s32 gFrameStep;
-u16 sDecimalPlaceValues[4] = {100, 10, 1, 0};
-u8 sStarGlyphPairs[8] = {242, 244, 246, 248, 250, 252, 254, 0};
+extern u8 g_msg_choice_positions[];
+extern u8 *g_current_msg_entry;
+extern u8 *g_msg_text_cursor;
+extern void *g_msg_font_work_buffer;
+extern int g_msg_text_code_index;
+extern int g_msg_glyph_count;
+extern u8 g_msg_char_widths[];
+extern int g_msg_glyph_buffer[];
+extern s32 g_frame_step;
+u16 s_decimal_place_values[4] = {100, 10, 1, 0};
+u8 s_star_glyph_pairs[8] = {242, 244, 246, 248, 250, 252, 254, 0};
 
 void (*MSG_GEN_TEXT_FUNCS[3])(void) = {
-    (void (*)(void))&Message::AddNumber,
-    (void (*)(void))&Message::AddChoice,
-    (void (*)(void))&Message::AddCharPair,
+    (void (*)(void))&Message::add_number,
+    (void (*)(void))&Message::add_choice,
+    (void (*)(void))&Message::add_char_pair,
 };
-u8 sDigitGlyphs[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+u8 s_digit_glyphs[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
 
-int sGlyphRowLowMasks[8] = {
+int s_glyph_row_low_masks[8] = {
     0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
 };
-int sGlyphRowHighMasks[8] = {
+int s_glyph_row_high_masks[8] = {
     0xffffffff, 0xfffffff0, 0xffffff00, 0xfffff000, 0xffff0000, 0xfff00000, 0xff000000, 0xf0000000,
 };
-int sTextColorMasks[8] = {
+int s_text_color_masks[8] = {
     0xffffffff, 0xdddddddd, 0xbbbbbbbb, 0x99999999, 0x77777777, 0x55555555, 0x33333333, 0x11111111,
 };
-extern u8 sSmallFontGlyphWidths[];
-extern u8 sLargeFontGlyphWidths[];
-extern u32 gNextActorUpdateMask;
-extern u8 gGameMode;
-extern ControllerInput gControllerInputs[];
-extern u16 gPadDataPressed[];
-extern s32 gGlobalTimer;
-extern struct OamAttr gMessageWaitMarkerTinted;
-extern struct OamAttr gMessageWaitMarker;
-extern struct OamAttr gMessageChoiceCursor;
-extern struct OamAttr gMessageChoiceCursorBlink;
-extern int IsButtonInputValid(void);
+extern u8 s_small_font_glyph_widths[];
+extern u8 s_large_font_glyph_widths[];
+extern u32 g_next_actor_update_mask;
+extern u8 g_game_mode;
+extern ControllerInput g_controller_inputs[];
+extern u16 g_pad_data_pressed[];
+extern s32 g_global_timer;
+extern struct OamAttr g_message_wait_marker_tinted;
+extern struct OamAttr g_message_wait_marker;
+extern struct OamAttr g_message_choice_cursor;
+extern struct OamAttr g_message_choice_cursor_blink;
+extern int is_button_input_valid(void);
 }
 extern u8 NumStars(void);
-extern int NumRabbitsCaught(void);
+extern int num_rabbits_caught(void);
 
 struct OamAttr;
 #include "engine/render/sprite_oam.h"
@@ -103,68 +103,68 @@ struct OamAttr;
 #include "nitro/gx/gx_display.h"
 #include "audio/sound_ids.h"
 
-static inline int IsCastleFallCutsceneRunning(void) {
-    return gGameMode == GAME_MODE_CASTLE_FALL;
+static inline int is_castle_fall_cutscene_running(void) {
+    return g_game_mode == GAME_MODE_CASTLE_FALL;
 }
 
-void Message::EndTalk() {
-    Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
-    gMsgDialogueActive = 0;
+void Message::end_talk() {
+    Sound::change_music_volume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
+    g_msg_dialogue_active = 0;
 }
 
-void Message::PrepareTalk() {
-    Sound::ChangeMusicVolume(MSG_TALK_MUSIC_VOLUME, MSG_MUSIC_DUCK_RATE);
-    gMsgDialogueActive = 1;
+void Message::prepare_talk() {
+    Sound::change_music_volume(MSG_TALK_MUSIC_VOLUME, MSG_MUSIC_DUCK_RATE);
+    g_msg_dialogue_active = 1;
 }
 
-void Message::AddChoice() {
+void Message::add_choice() {
     struct S {
         u8 b[8];
     };
-    struct S *p = (struct S *)gMsgTextCursor;
+    struct S *p = (struct S *)g_msg_text_cursor;
     u16 v = p->b[4] | (p->b[3] << 8);
     u8 idx;
     switch (v) {
     case 0:
-        gMsgChoiceLine = gMsgLineIndex;
+        g_msg_choice_line = g_msg_line_index;
         break;
     case 1:
-        idx = gMsgChoiceIndex;
-        gMsgChoiceIndex = idx + 1;
-        gMsgChoicePositions[idx] = gMsgLineWidth;
-        AddChar(MSG_CHAR_SPACER);
-        gMsgChoiceMode = MSG_CHOICE_MODE_ROW;
+        idx = g_msg_choice_index;
+        g_msg_choice_index = idx + 1;
+        g_msg_choice_positions[idx] = g_msg_line_width;
+        add_char(MSG_CHAR_SPACER);
+        g_msg_choice_mode = MSG_CHOICE_MODE_ROW;
         break;
     case MSG_CHOICE_MODE_3:
-        idx = gMsgChoiceIndex;
-        gMsgChoiceIndex = idx + 1;
-        gMsgChoicePositions[idx] = gMsgLineIndex;
-        AddChar(MSG_CHAR_SPACER);
-        gMsgChoiceMode = MSG_CHOICE_MODE_3;
+        idx = g_msg_choice_index;
+        g_msg_choice_index = idx + 1;
+        g_msg_choice_positions[idx] = g_msg_line_index;
+        add_char(MSG_CHAR_SPACER);
+        g_msg_choice_mode = MSG_CHOICE_MODE_3;
         break;
     case MSG_CHOICE_MODE_COLUMN:
-        idx = gMsgChoiceIndex;
-        gMsgChoiceIndex = idx + 1;
-        gMsgChoicePositions[idx] = gMsgLineIndex;
-        AddChar(MSG_CHAR_SPACER);
-        gMsgChoiceMode = MSG_CHOICE_MODE_COLUMN;
+        idx = g_msg_choice_index;
+        g_msg_choice_index = idx + 1;
+        g_msg_choice_positions[idx] = g_msg_line_index;
+        add_char(MSG_CHAR_SPACER);
+        g_msg_choice_mode = MSG_CHOICE_MODE_COLUMN;
         break;
     }
 }
 
-void Message::AddNumber(void) {
+void Message::add_number(void) {
     struct MsgTextChar {
         u8 escape;
         u8 length;
         u8 command;
-        u8 indexHi;
-        u8 indexLo;
+        u8 index_hi;
+        u8 index_lo;
         u8 mode;
         u8 base;
     };
 
-    struct MsgTextChar *state = (struct MsgTextChar *)gMsgTextCursor;
-    u16 idx = state->indexLo | (state->indexHi << 8);
+    struct MsgTextChar *state = (struct MsgTextChar *)g_msg_text_cursor;
+    u16 idx = state->index_lo | (state->index_hi << 8);
     switch (idx) {
     case 0: {
         u8 mode = state->mode;
@@ -177,19 +177,19 @@ void Message::AddNumber(void) {
             num = base - NumStars();
             break;
         case MSG_NUMBER_RABBITS_CAUGHT:
-            num = NumRabbitsCaught();
+            num = num_rabbits_caught();
             break;
         case MSG_NUMBER_GLOWING_RABBITS_LEFT:
-            num = base - SaveData::NumGlowingRabbitsFound();
+            num = base - SaveData::num_glowing_rabbits_found();
             break;
         }
         for (i = 0; i < MSG_NUMBER_DIGITS; i++) {
-            int q = num / sDecimalPlaceValues[i];
+            int q = num / s_decimal_place_values[i];
             if (q != 0 || leading != 0 || i == MSG_NUMBER_DIGITS - 1) {
-                Message::AddChar(sDigitGlyphs[q]);
+                Message::add_char(s_digit_glyphs[q]);
                 leading = 1;
             }
-            num = num % sDecimalPlaceValues[i];
+            num = num % s_decimal_place_values[i];
         }
         break;
     }
@@ -198,82 +198,82 @@ void Message::AddNumber(void) {
     }
 }
 
-void Message::AddCharPair() {
+void Message::add_char_pair() {
     struct MsgTextChar {
         u8 escape;
         u8 length;
         u8 command;
-        u8 indexHi;
-        u8 indexLo;
+        u8 index_hi;
+        u8 index_lo;
     };
-    struct MsgTextChar *state = (struct MsgTextChar *)gMsgTextCursor;
-    u16 idx = state->indexLo | (state->indexHi << 8);
-    AddChar(sStarGlyphPairs[idx]);
-    AddChar((u8)(sStarGlyphPairs[idx] + 1));
+    struct MsgTextChar *state = (struct MsgTextChar *)g_msg_text_cursor;
+    u16 idx = state->index_lo | (state->index_hi << 8);
+    add_char(s_star_glyph_pairs[idx]);
+    add_char((u8)(s_star_glyph_pairs[idx] + 1));
 }
 
-void Message::ScrollText(void) {
+void Message::scroll_text(void) {
     int n;
     int i;
     int j;
     u32 *p;
 
-    if (gLoadedFontKind != MSG_FONT_KIND_MAIN_BG3) {
+    if (g_loaded_font_kind != MSG_FONT_KIND_MAIN_BG3) {
         p = (u32 *)((u32)G2S_GetBG1CharPtr() + MSG_GLYPH_CHAR_OFFSET);
     } else {
         p = (u32 *)((int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET);
     }
 
-    for (i = 0; i < ((MessageEntry *)gCurrentMsgEntry)->lineCount * 2; i++) {
-        for (j = 0; j < gMsgLineTiles; j++) {
+    for (i = 0; i < ((MessageEntry *)g_current_msg_entry)->line_count * 2; i++) {
+        for (j = 0; j < g_msg_line_tiles; j++) {
             MI_CpuCopy32(p + MSG_SCROLL_ROWS, p, MSG_SCROLL_ROWS * sizeof(u32));
-            if (i == ((MessageEntry *)gCurrentMsgEntry)->lineCount * 2 - 1) {
+            if (i == ((MessageEntry *)g_current_msg_entry)->line_count * 2 - 1) {
                 p[MSG_SCROLL_ROWS + 0] = 0;
                 p[MSG_SCROLL_ROWS + 1] = 0;
                 p[MSG_SCROLL_ROWS + 2] = 0;
                 p[MSG_SCROLL_ROWS + 3] = 0;
             } else {
-                MI_CpuCopy32(p + gMsgLineTiles * MSG_TILE_WORDS, p + MSG_SCROLL_ROWS, MSG_SCROLL_ROWS * sizeof(u32));
+                MI_CpuCopy32(p + g_msg_line_tiles * MSG_TILE_WORDS, p + MSG_SCROLL_ROWS, MSG_SCROLL_ROWS * sizeof(u32));
             }
             p += MSG_TILE_WORDS;
         }
     }
 
-    n = ((MessageEntry *)gCurrentMsgEntry)->lineCount * 2;
-    if (gLoadedFontKind != MSG_FONT_KIND_MAIN_BG3) {
-        p = (u32 *)((u32)G2S_GetBG1CharPtr() + ((gMsgLineTiles * (n - 1) + MSG_GLYPH_FIRST_TILE) << 5) + MSG_SCROLL_ROWS * sizeof(u32));
+    n = ((MessageEntry *)g_current_msg_entry)->line_count * 2;
+    if (g_loaded_font_kind != MSG_FONT_KIND_MAIN_BG3) {
+        p = (u32 *)((u32)G2S_GetBG1CharPtr() + ((g_msg_line_tiles * (n - 1) + MSG_GLYPH_FIRST_TILE) << 5) + MSG_SCROLL_ROWS * sizeof(u32));
     } else {
-        p = (u32 *)((int)G2_GetBG3CharPtr() + ((gMsgLineTiles * (n - 1) + MSG_GLYPH_FIRST_TILE) << 5) + MSG_SCROLL_ROWS * sizeof(u32));
+        p = (u32 *)((int)G2_GetBG3CharPtr() + ((g_msg_line_tiles * (n - 1) + MSG_GLYPH_FIRST_TILE) << 5) + MSG_SCROLL_ROWS * sizeof(u32));
     }
 
     {
-        int cnt = gMsgCharCount;
+        int cnt = g_msg_char_count;
         int k;
-        u8 pos = gMsgLineIndent;
+        u8 pos = g_msg_line_indent;
 
         k = 0;
         if (cnt > 0) {
-            int base = gMsgScrollStep;
-            u8 *widths = gMsgCharWidths;
+            int base = g_msg_scroll_step;
+            u8 *widths = g_msg_char_widths;
 
             do {
                 u8 bit = pos & MSG_TILE_PX_MASK;
                 int word = (u32)pos >> 3;
                 u32 *q = &p[word << 3];
-                int *mask = &sGlyphRowHighMasks[bit];
+                int *mask = &s_glyph_row_high_masks[bit];
 
-                p[word << 3] |= *mask & ((u32 *)gMsgGlyphBuffer)[base];
-                q[1] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 1];
-                q[2] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 2];
-                q[3] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 3];
+                p[word << 3] |= *mask & ((u32 *)g_msg_glyph_buffer)[base];
+                q[1] |= *mask & ((u32 *)g_msg_glyph_buffer)[base + 1];
+                q[2] |= *mask & ((u32 *)g_msg_glyph_buffer)[base + 2];
+                q[3] |= *mask & ((u32 *)g_msg_glyph_buffer)[base + 3];
 
                 if (bit != 0) {
-                    int *omask = &sGlyphRowLowMasks[bit];
+                    int *omask = &s_glyph_row_low_masks[bit];
 
-                    q[8] = ((u32 *)gMsgGlyphBuffer)[base] & *omask;
-                    q[9] = ((u32 *)gMsgGlyphBuffer)[base + 1] & *omask;
-                    q[10] = ((u32 *)gMsgGlyphBuffer)[base + 2] & *omask;
-                    q[11] = ((u32 *)gMsgGlyphBuffer)[base + 3] & *omask;
+                    q[8] = ((u32 *)g_msg_glyph_buffer)[base] & *omask;
+                    q[9] = ((u32 *)g_msg_glyph_buffer)[base + 1] & *omask;
+                    q[10] = ((u32 *)g_msg_glyph_buffer)[base + 2] & *omask;
+                    q[11] = ((u32 *)g_msg_glyph_buffer)[base + 3] & *omask;
                 }
 
                 pos = (u8)(pos + *widths);
@@ -284,44 +284,44 @@ void Message::ScrollText(void) {
         }
     }
 
-    gMsgScrollStep += MSG_SCROLL_ROWS - 1;
+    g_msg_scroll_step += MSG_SCROLL_ROWS - 1;
 }
 
-void Message::DrawGlyphRun(int mode) {
+void Message::draw_glyph_run(int mode) {
     int base;
     int opcode;
     unsigned int acc;
     int size;
-    int startRow;
+    int start_row;
     int r4addr;
     unsigned char *cursor;
-    acc = gMsgLineIndent;
+    acc = g_msg_line_indent;
     base = (int)G2_GetBG3CharPtr() + MSG_LARGE_FONT_CHAR_OFFSET;
-    startRow = 0;
+    start_row = 0;
     size = MSG_TILE_PAIR_BYTES;
     for (;;) {
-        cursor = gMsgTextCursor;
+        cursor = g_msg_text_cursor;
         opcode = *cursor;
         switch (opcode) {
         case MSG_CODE_LINE_END:
             return;
         case MSG_CODE_ESCAPE:
-            gMsgTextCursor = cursor + cursor[1];
+            g_msg_text_cursor = cursor + cursor[1];
             continue;
         case MSG_CODE_END:
             return;
         }
         if (mode != 0) {
-            r4addr = (int)G2_GetBG2CharPtr() + (((gMsgBg2NextTile + MSG_GLYPH_SECOND_BLOCK_TILE) + (acc >> 3)) << 5);
+            r4addr = (int)G2_GetBG2CharPtr() + (((g_msg_bg2_next_tile + MSG_GLYPH_SECOND_BLOCK_TILE) + (acc >> 3)) << 5);
         } else {
-            r4addr = (u32)G2S_GetBG0CharPtr() + (((gMsgLineTiles + MSG_GLYPH_FIRST_TILE) + (acc >> 3)) << 5);
+            r4addr = (u32)G2S_GetBG0CharPtr() + (((g_msg_line_tiles + MSG_GLYPH_FIRST_TILE) + (acc >> 3)) << 5);
         }
         if ((acc & MSG_LARGE_FONT_COL_MASK) == 0) {
             int lo2 = opcode & MSG_LARGE_FONT_COL_MASK;
             int hi2 = opcode & MSG_LARGE_FONT_ROW_MASK;
             int w;
             MI_CpuCopy32((void *)(base + (((lo2 << 1) + (hi2 << 2)) << 5)), (void *)r4addr, size);
-            w = MSG_PX_TO_TILES(gMsgLineWidth);
+            w = MSG_PX_TO_TILES(g_msg_line_width);
             MI_CpuCopy32((void *)(base + ((lo2 + ((hi2 << 1) + MSG_FONT_SHEET_COLUMNS / 2)) << 6)),
                          (void *)(r4addr + (w << 5)), size);
         } else {
@@ -342,9 +342,9 @@ void Message::DrawGlyphRun(int mode) {
             hi = opcode & MSG_LARGE_FONT_ROW_MASK;
             r8addr = base + (((lo << 1) + (hi << 2)) << 5);
             sh = acc & MSG_TILE_PX_MASK;
-            val = (short)(int)sLargeFontGlyphWidths[opcode];
-            row = startRow;
-            w8 = (MSG_PX_TO_TILES(gMsgLineWidth)) << 3;
+            val = (short)(int)s_large_font_glyph_widths[opcode];
+            row = start_row;
+            w8 = (MSG_PX_TO_TILES(g_msg_line_width)) << 3;
             r7addr = r8addr + MSG_TILE_BYTES;
             lshift = sh << 2;
             inv = MSG_TILE_PX - sh;
@@ -369,15 +369,15 @@ void Message::DrawGlyphRun(int mode) {
                 }
             }
         }
-        acc = (u8)(acc + sLargeFontGlyphWidths[opcode]);
-        gMsgTextCursor = gMsgTextCursor + 1;
+        acc = (u8)(acc + s_large_font_glyph_widths[opcode]);
+        g_msg_text_cursor = g_msg_text_cursor + 1;
     }
 }
 
 #pragma push
 
 #pragma opt_common_subs off
-void Message::DrawLine(int a0) {
+void Message::draw_line(int a0) {
     int start;
     int *sl;
     int j;
@@ -387,23 +387,23 @@ void Message::DrawLine(int a0) {
     u8 n;
     int step;
 
-    if (gMsgDrawOnSubBg0 != 0) {
-        sl = (int *)((u32)G2S_GetBG0CharPtr() + ((gMsgDrawnLines * gMsgLineTiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
-    } else if (gMsgDrawingCredits != 0) {
-        sl = (int *)((u32)G2S_GetBG0CharPtr() + (gMsgCreditLineTile << 5));
-    } else if (gLoadedFontKind == MSG_FONT_KIND_MAIN_BG1) {
+    if (g_msg_draw_on_sub_bg0 != 0) {
+        sl = (int *)((u32)G2S_GetBG0CharPtr() + ((g_msg_drawn_lines * g_msg_line_tiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
+    } else if (g_msg_drawing_credits != 0) {
+        sl = (int *)((u32)G2S_GetBG0CharPtr() + (g_msg_credit_line_tile << 5));
+    } else if (g_loaded_font_kind == MSG_FONT_KIND_MAIN_BG1) {
         sl = (int *)(((char *)G2_GetBG1CharPtr()) +
-                     ((gMsgDrawnLines * gMsgLineTiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
-    } else if (gLoadedFontKind == MSG_FONT_KIND_SUB_BG1) {
+                     ((g_msg_drawn_lines * g_msg_line_tiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
+    } else if (g_loaded_font_kind == MSG_FONT_KIND_SUB_BG1) {
         sl = (int *)(((char *)G2S_GetBG1CharPtr()) +
-                     ((gMsgDrawnLines * gMsgLineTiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
+                     ((g_msg_drawn_lines * g_msg_line_tiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
     } else {
         sl = (int *)(((char *)G2_GetBG3CharPtr()) +
-                     ((gMsgDrawnLines * gMsgLineTiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
+                     ((g_msg_drawn_lines * g_msg_line_tiles * 2 + MSG_GLYPH_FIRST_TILE) << 5));
     }
 
-    start = gMsgLineIndent;
-    n = gMsgCharCount;
+    start = g_msg_line_indent;
+    n = g_msg_char_count;
     step = (a0 - 1) << 5;
 
     sb = (u32)(((long long)(int)start));
@@ -412,11 +412,11 @@ void Message::DrawLine(int a0) {
             int blk = sb >> 3;
             u8 col = sb & MSG_TILE_PX_MASK;
             int row = blk * 8;
-            sl[row] = sl[row] | (sGlyphRowHighMasks[col] & gMsgGlyphBuffer[j + i * MSG_GLYPH_HEIGHT]);
+            sl[row] = sl[row] | (s_glyph_row_high_masks[col] & g_msg_glyph_buffer[j + i * MSG_GLYPH_HEIGHT]);
             if (col != 0) {
-                (sl + row)[MSG_TILE_WORDS] = sGlyphRowLowMasks[col] & gMsgGlyphBuffer[j + i * MSG_GLYPH_HEIGHT];
+                (sl + row)[MSG_TILE_WORDS] = s_glyph_row_low_masks[col] & g_msg_glyph_buffer[j + i * MSG_GLYPH_HEIGHT];
             }
-            sb = (u8)(sb + gMsgCharWidths[i]);
+            sb = (u8)(sb + g_msg_char_widths[i]);
         }
         sl++;
         if (j == MSG_TILE_PX_MASK) {
@@ -425,11 +425,11 @@ void Message::DrawLine(int a0) {
         sb = start;
     }
 
-    gMsgDrawnLines = gMsgDrawnLines + 1;
+    g_msg_drawn_lines = g_msg_drawn_lines + 1;
 }
 #pragma pop
 
-void Message::AddChar(u8 c) {
+void Message::add_char(u8 c) {
     int i;
     int *ip;
     unsigned int word;
@@ -437,132 +437,132 @@ void Message::AddChar(u8 c) {
     int mask;
     int sh;
 
-    if (gLoadedFontKind == MSG_FONT_KIND_MAIN_BG1)
-        ip = (int *)((char *)gMsgFontWorkBuffer + (((c & MSG_FONT_COL_MASK) + ((c & MSG_FONT_ROW_MASK) << 1)) << 5));
-    else if (gLoadedFontKind == MSG_FONT_KIND_SUB_BG1)
+    if (g_loaded_font_kind == MSG_FONT_KIND_MAIN_BG1)
+        ip = (int *)((char *)g_msg_font_work_buffer + (((c & MSG_FONT_COL_MASK) + ((c & MSG_FONT_ROW_MASK) << 1)) << 5));
+    else if (g_loaded_font_kind == MSG_FONT_KIND_SUB_BG1)
         ip = (int *)((char *)G2S_GetBG1CharPtr() + (((c & MSG_FONT_COL_MASK) + ((c & MSG_FONT_ROW_MASK) << 1)) << 5));
     else
         ip = (int *)((char *)G2_GetBG3CharPtr() + (((c & MSG_FONT_COL_MASK) + ((c & MSG_FONT_ROW_MASK) << 1)) << 5));
 
-    mask = sTextColorMasks[gMsgBoxStyle];
-    sh = gMsgPenXInTile;
+    mask = s_text_color_masks[g_msg_box_style];
+    sh = g_msg_pen_x_in_tile;
     for (i = 0; i < MSG_GLYPH_HEIGHT; i++) {
         word = *ip++;
         masked = word & mask;
         if (sh != 0) {
             masked = (masked >> ((MSG_TILE_PX - sh) << 2)) | (masked << (sh << 2));
-            gMsgGlyphBuffer[gMsgGlyphCount] = masked;
+            g_msg_glyph_buffer[g_msg_glyph_count] = masked;
         } else {
-            gMsgGlyphBuffer[gMsgGlyphCount] = masked;
+            g_msg_glyph_buffer[g_msg_glyph_count] = masked;
         }
         if (i == MSG_TILE_PX_MASK)
             ip += MSG_FONT_SHEET_COLUMNS * MSG_TILE_WORDS - MSG_TILE_WORDS;
-        gMsgGlyphCount = gMsgGlyphCount + 1;
+        g_msg_glyph_count = g_msg_glyph_count + 1;
     }
 
     {
-        unsigned char width = sSmallFontGlyphWidths[c];
-        int b = gMsgLineWidth;
-        int d = gMsgPenXInTile;
-        gMsgPenXInTile = (d + width) & MSG_TILE_PX_MASK;
-        gMsgCharWidths[gMsgCharCount] = width;
-        gMsgLineWidth = b + width;
-        gMsgCharCount = gMsgCharCount + 1;
+        unsigned char width = s_small_font_glyph_widths[c];
+        int b = g_msg_line_width;
+        int d = g_msg_pen_x_in_tile;
+        g_msg_pen_x_in_tile = (d + width) & MSG_TILE_PX_MASK;
+        g_msg_char_widths[g_msg_char_count] = width;
+        g_msg_line_width = b + width;
+        g_msg_char_count = g_msg_char_count + 1;
     }
 }
 
-void Message::MeasureLine(int mode) {
+void Message::measure_line(int mode) {
     int i;
-    u8 *p = gMsgTextCursor;
-    gMsgCharCount = 0;
-    gMsgLineWidth = 0;
+    u8 *p = g_msg_text_cursor;
+    g_msg_char_count = 0;
+    g_msg_line_width = 0;
     i = 0;
     for (;;) {
         u8 v = p[i];
         i++;
         switch (v) {
         case MSG_CODE_END:
-            gMsgState = MSG_STATE_WAIT_CLOSE;
+            g_msg_state = MSG_STATE_WAIT_CLOSE;
             return;
         case MSG_CODE_LINE_END:
-            gMsgState = MSG_STATE_DRAW_LINE;
+            g_msg_state = MSG_STATE_DRAW_LINE;
             return;
         case MSG_CODE_ESCAPE:
             break;
         default:
             if (mode == 0)
-                gMsgLineWidth = gMsgLineWidth + sSmallFontGlyphWidths[v];
+                g_msg_line_width = g_msg_line_width + s_small_font_glyph_widths[v];
             else
-                gMsgLineWidth = gMsgLineWidth + sLargeFontGlyphWidths[v];
-            gMsgCharCount = gMsgCharCount + 1;
+                g_msg_line_width = g_msg_line_width + s_large_font_glyph_widths[v];
+            g_msg_char_count = g_msg_char_count + 1;
             break;
         }
     }
 }
 
-void Message::LayoutLine() {
+void Message::layout_line() {
     int added = 0;
 
-    gMsgPenXInTile = gMsgLineIndent & MSG_TILE_PX_MASK;
-    if (gMsgAppendToLine == 0) {
+    g_msg_pen_x_in_tile = g_msg_line_indent & MSG_TILE_PX_MASK;
+    if (g_msg_append_to_line == 0) {
         volatile int fill = 0;
-        gMsgGlyphCount = 0;
-        gMsgCharCount = 0;
-        gMsgLineWidth = 0;
-        MI_CpuFill32(gMsgGlyphBuffer, fill, MSG_GLYPH_BUFFER_BYTES);
+        g_msg_glyph_count = 0;
+        g_msg_char_count = 0;
+        g_msg_line_width = 0;
+        MI_CpuFill32(g_msg_glyph_buffer, fill, MSG_GLYPH_BUFFER_BYTES);
     }
 
     while (1) {
         u8 *cur;
         u8 c;
-        cur = gMsgTextCursor;
+        cur = g_msg_text_cursor;
         c = *cur;
         switch (c) {
         case MSG_CODE_END:
             if (added != 0) {
-                if (gMsgPageScrolls == 0) {
-                    gMsgState = MSG_STATE_DRAW_LINE;
+                if (g_msg_page_scrolls == 0) {
+                    g_msg_state = MSG_STATE_DRAW_LINE;
                 } else {
-                    gMsgState = MSG_STATE_SCROLL;
-                    gMsgScrollStep = 0;
+                    g_msg_state = MSG_STATE_SCROLL;
+                    g_msg_scroll_step = 0;
                 }
-                gMsgLineIndex = gMsgLineIndex + 1;
+                g_msg_line_index = g_msg_line_index + 1;
             } else {
-                if (gMsgPageScrolls != 0) {
-                    u8 *p = gCurrentMsgEntry;
-                    u8 v = gMsgLineIndex;
-                    if (v < ((MessageEntry *)p)->lineCount) {
-                        gMsgLineIndex = v + 1;
-                        gMsgScrollStep = 0;
-                        gMsgState = MSG_STATE_SCROLL;
+                if (g_msg_page_scrolls != 0) {
+                    u8 *p = g_current_msg_entry;
+                    u8 v = g_msg_line_index;
+                    if (v < ((MessageEntry *)p)->line_count) {
+                        g_msg_line_index = v + 1;
+                        g_msg_scroll_step = 0;
+                        g_msg_state = MSG_STATE_SCROLL;
                     } else {
-                        u8 m = gMsgChoiceMode;
+                        u8 m = g_msg_choice_mode;
                         if (m == MSG_CHOICE_MODE_ROW) {
-                            gMsgState = MSG_STATE_CHOICE_ROW;
-                            gMsgChoiceIndex = 0;
+                            g_msg_state = MSG_STATE_CHOICE_ROW;
+                            g_msg_choice_index = 0;
                         } else if (m == MSG_CHOICE_MODE_3) {
-                            gMsgState = MSG_STATE_CHOICE_3;
-                            gMsgChoiceIndex = 0;
+                            g_msg_state = MSG_STATE_CHOICE_3;
+                            g_msg_choice_index = 0;
                         } else if (m == MSG_CHOICE_MODE_COLUMN) {
-                            gMsgState = MSG_STATE_CHOICE_COLUMN;
-                            gMsgChoiceIndex = 0;
+                            g_msg_state = MSG_STATE_CHOICE_COLUMN;
+                            g_msg_choice_index = 0;
                         } else {
-                            gMsgState = MSG_STATE_WAIT_CLOSE;
+                            g_msg_state = MSG_STATE_WAIT_CLOSE;
                         }
                     }
                 } else {
-                    u8 m = gMsgChoiceMode;
+                    u8 m = g_msg_choice_mode;
                     if (m == MSG_CHOICE_MODE_ROW) {
-                        gMsgState = MSG_STATE_CHOICE_ROW;
-                        gMsgChoiceIndex = 0;
+                        g_msg_state = MSG_STATE_CHOICE_ROW;
+                        g_msg_choice_index = 0;
                     } else if (m == MSG_CHOICE_MODE_3) {
-                        gMsgState = MSG_STATE_CHOICE_3;
-                        gMsgChoiceIndex = 0;
+                        g_msg_state = MSG_STATE_CHOICE_3;
+                        g_msg_choice_index = 0;
                     } else if (m == MSG_CHOICE_MODE_COLUMN) {
-                        gMsgState = MSG_STATE_CHOICE_COLUMN;
-                        gMsgChoiceIndex = 0;
+                        g_msg_state = MSG_STATE_CHOICE_COLUMN;
+                        g_msg_choice_index = 0;
                     } else {
-                        gMsgState = MSG_STATE_WAIT_CLOSE;
+                        g_msg_state = MSG_STATE_WAIT_CLOSE;
                     }
                 }
             }
@@ -570,137 +570,137 @@ void Message::LayoutLine() {
 
         case MSG_CODE_ESCAPE: {
             u8 idx = cur[2];
-            gMsgTextCodeIndex = idx;
+            g_msg_text_code_index = idx;
             (MSG_GEN_TEXT_FUNCS + idx)[-1]();
-            gMsgTextCursor = gMsgTextCursor + gMsgTextCursor[1];
+            g_msg_text_cursor = g_msg_text_cursor + g_msg_text_cursor[1];
             continue;
         }
 
         case MSG_CODE_LINE_END:
-            if (gMsgPageScrolls != 0) {
-                u8 *p = gCurrentMsgEntry;
-                u8 v = gMsgLineIndex;
-                if (v != ((MessageEntry *)p)->lineCount) {
-                    gMsgLineIndex = v + 1;
-                    gMsgState = MSG_STATE_SCROLL;
-                    gMsgScrollStep = 0;
-                    if (gMsgLineIndex != ((MessageEntry *)p)->lineCount) {
-                        gMsgTextCursor = cur + 1;
+            if (g_msg_page_scrolls != 0) {
+                u8 *p = g_current_msg_entry;
+                u8 v = g_msg_line_index;
+                if (v != ((MessageEntry *)p)->line_count) {
+                    g_msg_line_index = v + 1;
+                    g_msg_state = MSG_STATE_SCROLL;
+                    g_msg_scroll_step = 0;
+                    if (g_msg_line_index != ((MessageEntry *)p)->line_count) {
+                        g_msg_text_cursor = cur + 1;
                     }
                     return;
                 }
-                gMsgState = MSG_STATE_WAIT_PAGE;
+                g_msg_state = MSG_STATE_WAIT_PAGE;
                 return;
             } else {
-                u8 *p = gCurrentMsgEntry;
-                u8 v = gMsgLineIndex;
-                if (v != ((MessageEntry *)p)->lineCount) {
-                    gMsgLineIndex = v + 1;
-                    if (gMsgLineIndex != ((MessageEntry *)p)->lineCount) {
-                        gMsgTextCursor = cur + 1;
+                u8 *p = g_current_msg_entry;
+                u8 v = g_msg_line_index;
+                if (v != ((MessageEntry *)p)->line_count) {
+                    g_msg_line_index = v + 1;
+                    if (g_msg_line_index != ((MessageEntry *)p)->line_count) {
+                        g_msg_text_cursor = cur + 1;
                     }
-                    gMsgState = MSG_STATE_DRAW_LINE;
+                    g_msg_state = MSG_STATE_DRAW_LINE;
                     return;
                 }
-                gMsgState = MSG_STATE_WAIT_PAGE;
+                g_msg_state = MSG_STATE_WAIT_PAGE;
                 return;
             }
 
         default:
-            AddChar(c);
+            add_char(c);
             added = 1;
-            gMsgTextCursor = gMsgTextCursor + 1;
+            g_msg_text_cursor = g_msg_text_cursor + 1;
         }
     }
 }
 
-int Message::UpdateWindow() {
-    if (gMsgClosing == 0) {
-        if (gMsgBoxWinLeft > gMsgBoxLeft || gMsgBoxWinTop > gMsgBoxTop) {
+int Message::update_window() {
+    if (g_msg_closing == 0) {
+        if (g_msg_box_win_left > g_msg_box_left || g_msg_box_win_top > g_msg_box_top) {
             int t;
             s16 v;
             int mask;
 
-            gMsgOpenAnimStep++;
-            t = gMsgOpenAnimStep * (gMsgBoxCenterX - gMsgBoxLeft + 1);
-            t = gMsgBoxCenterX - t / 8;
+            g_msg_open_anim_step++;
+            t = g_msg_open_anim_step * (g_msg_box_center_x - g_msg_box_left + 1);
+            t = g_msg_box_center_x - t / 8;
             v = t;
             if (v < 0)
-                gMsgBoxWinLeft = 0;
+                g_msg_box_win_left = 0;
             else
-                gMsgBoxWinLeft = t;
-            t = gMsgOpenAnimStep * (gMsgBoxCenterY - gMsgBoxTop + 1);
-            gMsgBoxWinTop = gMsgBoxCenterY - t / 8;
+                g_msg_box_win_left = t;
+            t = g_msg_open_anim_step * (g_msg_box_center_y - g_msg_box_top + 1);
+            g_msg_box_win_top = g_msg_box_center_y - t / 8;
             mask = 0;
-            if (gMsgBoxWinLeft <= gMsgBoxLeft) {
-                gMsgBoxWinLeft = gMsgBoxLeft;
+            if (g_msg_box_win_left <= g_msg_box_left) {
+                g_msg_box_win_left = g_msg_box_left;
                 mask = MSG_OPEN_LEFT_ARRIVED;
             }
-            if (gMsgBoxWinTop <= gMsgBoxTop) {
+            if (g_msg_box_win_top <= g_msg_box_top) {
                 mask |= MSG_OPEN_TOP_ARRIVED;
-                gMsgBoxWinTop = gMsgBoxTop;
+                g_msg_box_win_top = g_msg_box_top;
             }
             if (mask == (MSG_OPEN_LEFT_ARRIVED | MSG_OPEN_TOP_ARRIVED))
-                gMsgState = gMsgStateAfterOpen;
+                g_msg_state = g_msg_state_after_open;
 
-            if (gLoadedFontKind != MSG_FONT_KIND_MAIN_BG3) {
-                G2S_SetWnd0Position(gMsgBoxWinLeft, gMsgBoxWinTop,
-                                    gMsgBoxCenterX * 2 - gMsgBoxWinLeft + 1,
-                                    gMsgBoxCenterY * 2 - gMsgBoxWinTop + 1);
+            if (g_loaded_font_kind != MSG_FONT_KIND_MAIN_BG3) {
+                G2S_SetWnd0Position(g_msg_box_win_left, g_msg_box_win_top,
+                                    g_msg_box_center_x * 2 - g_msg_box_win_left + 1,
+                                    g_msg_box_center_y * 2 - g_msg_box_win_top + 1);
             } else {
-                G2_SetWnd0Position(gMsgBoxWinLeft, gMsgBoxWinTop,
-                                   gMsgBoxCenterX * 2 - gMsgBoxWinLeft + 1,
-                                   gMsgBoxCenterY * 2 - gMsgBoxWinTop + 1);
+                G2_SetWnd0Position(g_msg_box_win_left, g_msg_box_win_top,
+                                   g_msg_box_center_x * 2 - g_msg_box_win_left + 1,
+                                   g_msg_box_center_y * 2 - g_msg_box_win_top + 1);
             }
             return 0;
         }
         return 1;
     }
 
-    if (gMsgBoxWinLeft < gMsgBoxCenterX && gMsgBoxWinTop < gMsgBoxCenterY) {
+    if (g_msg_box_win_left < g_msg_box_center_x && g_msg_box_win_top < g_msg_box_center_y) {
         int t;
         int t2;
 
-        gMsgOpenAnimStep--;
-        t = gMsgOpenAnimStep * (gMsgBoxCenterX - gMsgBoxLeft + 1);
-        t2 = gMsgOpenAnimStep * (gMsgBoxCenterY - gMsgBoxTop + 1);
-        gMsgBoxWinLeft = gMsgBoxCenterX - t / 8;
-        gMsgBoxWinTop = gMsgBoxCenterY - t2 / 8;
-        gMsgBoxWinLeft += MSG_BOX_CLOSE_STEP_X;
-        gMsgBoxWinTop += MSG_BOX_CLOSE_STEP_Y;
-        if (gMsgBoxWinLeft >= gMsgBoxCenterX)
-            gMsgBoxWinLeft = gMsgBoxCenterX;
-        if (gMsgBoxWinTop >= gMsgBoxCenterY)
-            gMsgBoxWinTop = gMsgBoxCenterY;
+        g_msg_open_anim_step--;
+        t = g_msg_open_anim_step * (g_msg_box_center_x - g_msg_box_left + 1);
+        t2 = g_msg_open_anim_step * (g_msg_box_center_y - g_msg_box_top + 1);
+        g_msg_box_win_left = g_msg_box_center_x - t / 8;
+        g_msg_box_win_top = g_msg_box_center_y - t2 / 8;
+        g_msg_box_win_left += MSG_BOX_CLOSE_STEP_X;
+        g_msg_box_win_top += MSG_BOX_CLOSE_STEP_Y;
+        if (g_msg_box_win_left >= g_msg_box_center_x)
+            g_msg_box_win_left = g_msg_box_center_x;
+        if (g_msg_box_win_top >= g_msg_box_center_y)
+            g_msg_box_win_top = g_msg_box_center_y;
 
-        if (gLoadedFontKind != MSG_FONT_KIND_MAIN_BG3) {
-            G2S_SetWnd0Position(gMsgBoxWinLeft, gMsgBoxWinTop,
-                                gMsgBoxCenterX * 2 - gMsgBoxWinLeft + 1,
-                                gMsgBoxCenterY * 2 - gMsgBoxWinTop + 1);
+        if (g_loaded_font_kind != MSG_FONT_KIND_MAIN_BG3) {
+            G2S_SetWnd0Position(g_msg_box_win_left, g_msg_box_win_top,
+                                g_msg_box_center_x * 2 - g_msg_box_win_left + 1,
+                                g_msg_box_center_y * 2 - g_msg_box_win_top + 1);
         } else {
-            G2_SetWnd0Position(gMsgBoxWinLeft, gMsgBoxWinTop,
-                               gMsgBoxCenterX * 2 - gMsgBoxWinLeft + 1,
-                               gMsgBoxCenterY * 2 - gMsgBoxWinTop + 1);
+            G2_SetWnd0Position(g_msg_box_win_left, g_msg_box_win_top,
+                               g_msg_box_center_x * 2 - g_msg_box_win_left + 1,
+                               g_msg_box_center_y * 2 - g_msg_box_win_top + 1);
         }
         return 0;
     }
 
-    gNextActorUpdateMask &= ~0x80000000u;
-    if (ShouldLowerMusic() != 0) {
-        Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
+    g_next_actor_update_mask &= ~0x80000000u;
+    if (should_lower_music() != 0) {
+        Sound::change_music_volume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
     }
-    gMsgBoxOpen = 0;
-    gMsgClosing = 0;
-    if (gLoadedFontKind != MSG_FONT_KIND_MAIN_BG3) {
-        gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
-        GXS_SetVisiblePlane(gSubScreenLayers);
+    g_msg_box_open = 0;
+    g_msg_closing = 0;
+    if (g_loaded_font_kind != MSG_FONT_KIND_MAIN_BG3) {
+        g_sub_screen_layers &= ~DISPLAY_LAYER_BG1;
+        GXS_SetVisiblePlane(g_sub_screen_layers);
         G2S_BlendNone();
         G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_NONE, 0);
         G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, 0);
         GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     } else {
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-        GX_SetVisiblePlane(gMainScreenLayers);
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
+        GX_SetVisiblePlane(g_main_screen_layers);
         G2_BlendNone();
         G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_NONE, 0);
         G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, 0);
@@ -710,223 +710,223 @@ int Message::UpdateWindow() {
 }
 
 void Message::Update() {
-    switch (gMsgState) {
+    switch (g_msg_state) {
     case MSG_STATE_LAYOUT: {
-        if (!IsCastleFallCutsceneRunning()) {
-            gMsgLineIndent = 0;
+        if (!is_castle_fall_cutscene_running()) {
+            g_msg_line_indent = 0;
         } else {
-            MeasureLine(0);
-            gMsgLineIndent = (u8)((((MessageEntry *)gCurrentMsgEntry)->width - gMsgLineWidth) >> 1);
+            measure_line(0);
+            g_msg_line_indent = (u8)((((MessageEntry *)g_current_msg_entry)->width - g_msg_line_width) >> 1);
         }
-        LayoutLine();
+        layout_line();
         return;
     }
     case MSG_STATE_DRAW_LINE: {
-        DrawLine(gMsgLineTiles);
-        gMsgState = MSG_STATE_LAYOUT;
+        draw_line(g_msg_line_tiles);
+        g_msg_state = MSG_STATE_LAYOUT;
         return;
     }
     case MSG_STATE_SCROLL: {
-        gMsgLineIndent = 0;
-        ScrollText();
-        gMsgScrollStep += 1;
-        if (gMsgScrollStep != MSG_GLYPH_HEIGHT) {
+        g_msg_line_indent = 0;
+        scroll_text();
+        g_msg_scroll_step += 1;
+        if (g_msg_scroll_step != MSG_GLYPH_HEIGHT) {
             return;
         }
-        gMsgState = MSG_STATE_LAYOUT;
-        gMsgLineIndent = 0;
-        LayoutLine();
+        g_msg_state = MSG_STATE_LAYOUT;
+        g_msg_line_indent = 0;
+        layout_line();
         return;
     }
     case MSG_STATE_CHOICE_ROW: {
         s16 t;
-        if (IsButtonInputValid() != 0) {
-            gMsgChoiceResult = gMsgChoiceIndex + 1;
-            gMsgClosing = 1;
+        if (is_button_input_valid() != 0) {
+            g_msg_choice_result = g_msg_choice_index + 1;
+            g_msg_closing = 1;
             return;
         }
-        t = gControllerInputs[gActivePlayerSlot].nx;
+        t = g_controller_inputs[g_active_player_slot].nx;
         if (t > MSG_STICK_THRESHOLD) {
-            if (gMsgChoiceIndex == 0) {
-                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+            if (g_msg_choice_index == 0) {
+                sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
             }
-            gMsgChoiceIndex = 1;
+            g_msg_choice_index = 1;
         } else if (t < -MSG_STICK_THRESHOLD) {
-            if (gMsgChoiceIndex != 0) {
-                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+            if (g_msg_choice_index != 0) {
+                sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
             }
-            gMsgChoiceIndex = 0;
-        } else if (gSaveBlock.file.controllerMode == 0 &&
-                   (*(u16 *)((u8 *)gPadDataPressed + gActivePlayerSlot * 4) & (PAD_KEY_RIGHT | PAD_KEY_LEFT))) {
-            gMsgChoiceIndex ^= 1;
-            Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+            g_msg_choice_index = 0;
+        } else if (g_save_block.file.controller_mode == 0 &&
+                   (*(u16 *)((u8 *)g_pad_data_pressed + g_active_player_slot * 4) & (PAD_KEY_RIGHT | PAD_KEY_LEFT))) {
+            g_msg_choice_index ^= 1;
+            sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
         }
         {
-            int r5 = gMsgChoicePositions[gMsgChoiceIndex] + gMsgBoxLeft + MSG_CURSOR_OFFSET_X;
-            int r4 = gMsgBoxTop + (gMsgChoiceLine * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
-            if (gGlobalTimer & (MSG_CURSOR_BLINK_FRAMES / gFrameStep)) {
-                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            int r5 = g_msg_choice_positions[g_msg_choice_index] + g_msg_box_left + MSG_CURSOR_OFFSET_X;
+            int r4 = g_msg_box_top + (g_msg_choice_line * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
+            if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
+                OAM::Render(0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
     }
     case MSG_STATE_CHOICE_COLUMN: {
         s16 t;
-        if (IsButtonInputValid() != 0) {
-            gMsgChoiceResult = gMsgChoiceIndex + 1;
-            gMsgClosing = 1;
+        if (is_button_input_valid() != 0) {
+            g_msg_choice_result = g_msg_choice_index + 1;
+            g_msg_closing = 1;
             return;
         }
-        t = gControllerInputs[gActivePlayerSlot].ny;
+        t = g_controller_inputs[g_active_player_slot].ny;
         if (t > MSG_STICK_THRESHOLD) {
-            if (gMsgChoiceIndex == 0) {
-                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+            if (g_msg_choice_index == 0) {
+                sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
             }
-            gMsgChoiceIndex = 1;
+            g_msg_choice_index = 1;
         } else if (t < -MSG_STICK_THRESHOLD) {
-            if (gMsgChoiceIndex != 0) {
-                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+            if (g_msg_choice_index != 0) {
+                sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
             }
-            gMsgChoiceIndex = 0;
-        } else if (gSaveBlock.file.controllerMode == 0 &&
-                   (*(u16 *)((u8 *)gPadDataPressed + gActivePlayerSlot * 4) & (PAD_KEY_UP | PAD_KEY_DOWN))) {
-            gMsgChoiceIndex ^= 1;
-            Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+            g_msg_choice_index = 0;
+        } else if (g_save_block.file.controller_mode == 0 &&
+                   (*(u16 *)((u8 *)g_pad_data_pressed + g_active_player_slot * 4) & (PAD_KEY_UP | PAD_KEY_DOWN))) {
+            g_msg_choice_index ^= 1;
+            sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
         }
         {
-            int r5 = gMsgBoxLeft + MSG_CURSOR_OFFSET_X;
-            int r4 = gMsgBoxTop + (gMsgChoicePositions[gMsgChoiceIndex] * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
-            if (gGlobalTimer & (MSG_CURSOR_BLINK_FRAMES / gFrameStep)) {
-                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            int r5 = g_msg_box_left + MSG_CURSOR_OFFSET_X;
+            int r4 = g_msg_box_top + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
+            if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
+                OAM::Render(0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
     }
     case MSG_STATE_CHOICE_3: {
-        int touchBegan;
+        int touch_began;
         int idx;
         u8 f0;
-        if (IsButtonInputValid() != 0) {
-            gMsgChoiceResult = gMsgChoiceIndex + 1;
-            gMsgClosing = 1;
+        if (is_button_input_valid() != 0) {
+            g_msg_choice_result = g_msg_choice_index + 1;
+            g_msg_closing = 1;
             return;
         }
-        idx = gActivePlayerSlot;
+        idx = g_active_player_slot;
 
-        touchBegan = 0;
-        f0 = gTouchInfo[idx].held;
-        if (f0 != 0 && gTouchInfo[idx].edge != 0)
-            touchBegan = 1;
-        if (touchBegan != 0) {
-            gMsgChoiceTouchAnchorY = gTouchInfo[idx].y;
-            gMsgChoiceTouchAnchorY -= (s16)(gMsgChoiceIndex * MSG_TOUCH_STEP_PX);
+        touch_began = 0;
+        f0 = g_touch_info[idx].held;
+        if (f0 != 0 && g_touch_info[idx].edge != 0)
+            touch_began = 1;
+        if (touch_began != 0) {
+            g_msg_choice_touch_anchor_y = g_touch_info[idx].y;
+            g_msg_choice_touch_anchor_y -= (s16)(g_msg_choice_index * MSG_TOUCH_STEP_PX);
         } else if (f0 != 0) {
-            s16 debval = gTouchInfo[idx].y;
-            gMsgChoiceTouchDragY = debval - gMsgChoiceTouchAnchorY;
-            if (gMsgChoiceTouchDragY > MSG_TOUCH_DRAG_MAX) {
-                gMsgChoiceTouchDragY = MSG_TOUCH_DRAG_MAX;
-                gMsgChoiceTouchAnchorY = debval - MSG_TOUCH_DRAG_MAX;
-            } else if (gMsgChoiceTouchDragY < 0) {
-                gMsgChoiceTouchDragY = 0;
-                gMsgChoiceTouchAnchorY = debval;
+            s16 debval = g_touch_info[idx].y;
+            g_msg_choice_touch_drag_y = debval - g_msg_choice_touch_anchor_y;
+            if (g_msg_choice_touch_drag_y > MSG_TOUCH_DRAG_MAX) {
+                g_msg_choice_touch_drag_y = MSG_TOUCH_DRAG_MAX;
+                g_msg_choice_touch_anchor_y = debval - MSG_TOUCH_DRAG_MAX;
+            } else if (g_msg_choice_touch_drag_y < 0) {
+                g_msg_choice_touch_drag_y = 0;
+                g_msg_choice_touch_anchor_y = debval;
             }
-            switch (gMsgChoiceIndex) {
+            switch (g_msg_choice_index) {
             case 0:
-                if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY >= MSG_TOUCH_STEP_PX) {
-                    gMsgChoiceIndex += 1;
-                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+                if (g_msg_choice_touch_drag_y > 0 && g_msg_choice_touch_drag_y >= MSG_TOUCH_STEP_PX) {
+                    g_msg_choice_index += 1;
+                    sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
                 }
                 break;
             case 1:
-                if (gMsgChoiceTouchDragY > 0) {
-                    if (gMsgChoiceTouchDragY >= MSG_TOUCH_DRAG_MAX) {
-                        gMsgChoiceIndex += 1;
-                        Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
-                    } else if (gMsgChoiceTouchDragY <= 6) {
-                        gMsgChoiceIndex -= 1;
-                        Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+                if (g_msg_choice_touch_drag_y > 0) {
+                    if (g_msg_choice_touch_drag_y >= MSG_TOUCH_DRAG_MAX) {
+                        g_msg_choice_index += 1;
+                        sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
+                    } else if (g_msg_choice_touch_drag_y <= 6) {
+                        g_msg_choice_index -= 1;
+                        sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
                     }
                 }
                 break;
             case 2:
-                if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY <= 14) {
-                    gMsgChoiceIndex -= 1;
-                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+                if (g_msg_choice_touch_drag_y > 0 && g_msg_choice_touch_drag_y <= 14) {
+                    g_msg_choice_index -= 1;
+                    sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
                 }
                 break;
             }
-        } else if (gSaveBlock.file.controllerMode == 0) {
-            u16 mask = gPadDataPressed[idx * 2];
+        } else if (g_save_block.file.controller_mode == 0) {
+            u16 mask = g_pad_data_pressed[idx * 2];
             if (mask & (PAD_KEY_UP | PAD_KEY_DOWN)) {
                 u8 target = (mask & PAD_KEY_UP) ? 0 : 2;
-                if (gMsgChoiceIndex != target) {
+                if (g_msg_choice_index != target) {
                     if (target != 0) {
-                        gMsgChoiceIndex += 1;
+                        g_msg_choice_index += 1;
                     } else {
-                        gMsgChoiceIndex -= 1;
+                        g_msg_choice_index -= 1;
                     }
-                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
+                    sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
                 }
             }
         }
         {
-            int r5 = gMsgBoxLeft + MSG_CURSOR_OFFSET_X;
-            int r4 = gMsgBoxTop + (gMsgChoicePositions[gMsgChoiceIndex] * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
-            if (gGlobalTimer & (MSG_CURSOR_BLINK_FRAMES / gFrameStep)) {
-                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            int r5 = g_msg_box_left + MSG_CURSOR_OFFSET_X;
+            int r4 = g_msg_box_top + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
+            if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
+                OAM::Render(0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
     }
     case MSG_STATE_WAIT_PAGE: {
-        if (((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning() &&
-             IsButtonInputValid() != 0) ||
-            gMsgScriptCloseRequest != 0) {
-            gMsgTextCursor += 1;
-            gMsgPageScrolls = 1;
-            gMsgLineIndex = 0;
-            gMsgScriptCloseRequest = 0;
-            gMsgState = MSG_STATE_LAYOUT;
-            Sound_PlayBank2_2D(NCS_SE_SYS_MESSAGEPASS);
+        if (((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !is_castle_fall_cutscene_running() &&
+             is_button_input_valid() != 0) ||
+            g_msg_script_close_request != 0) {
+            g_msg_text_cursor += 1;
+            g_msg_page_scrolls = 1;
+            g_msg_line_index = 0;
+            g_msg_script_close_request = 0;
+            g_msg_state = MSG_STATE_LAYOUT;
+            sound_play_bank2_2_d(NCS_SE_SYS_MESSAGEPASS);
         }
-        if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+        if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
             return;
         }
         {
-            int r5 = ((gMsgBoxCenterX * 2) - MSG_WAIT_MARKER_INSET_X) - gMsgBoxLeft;
-            int r4 = ((gMsgBoxCenterY * 2) + MSG_WAIT_MARKER_OFFSET_Y) - gMsgBoxTop;
-            if (!(gGlobalTimer & (MSG_CURSOR_BLINK_FRAMES / gFrameStep))) {
+            int r5 = ((g_msg_box_center_x * 2) - MSG_WAIT_MARKER_INSET_X) - g_msg_box_left;
+            int r4 = ((g_msg_box_center_y * 2) + MSG_WAIT_MARKER_OFFSET_Y) - g_msg_box_top;
+            if (!(g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step))) {
                 return;
             }
-            if (gMsgBoxStyle != 0) {
-                OAM::Render(0, &gMessageWaitMarkerTinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            if (g_msg_box_style != 0) {
+                OAM::Render(0, &g_message_wait_marker_tinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             } else {
-                OAM::Render(0, &gMessageWaitMarker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             }
             return;
         }
     }
     case MSG_STATE_WAIT_CLOSE: {
-        if (((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning() &&
-             IsButtonInputValid() != 0) ||
-            gMsgScriptCloseRequest != 0) {
-            gMsgClosing = 1;
-            gMsgScriptCloseRequest = 0;
-            gMsgState = MSG_STATE_CLOSED;
-            if (IsCastleFallCutsceneRunning()) {
+        if (((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !is_castle_fall_cutscene_running() &&
+             is_button_input_valid() != 0) ||
+            g_msg_script_close_request != 0) {
+            g_msg_closing = 1;
+            g_msg_script_close_request = 0;
+            g_msg_state = MSG_STATE_CLOSED;
+            if (is_castle_fall_cutscene_running()) {
                 return;
             }
-            if (gMsgBoxStyle != 0) {
-                Sound_PlayBank2_2D(NCS_SE_SYS_KANBAN_CLOSE);
+            if (g_msg_box_style != 0) {
+                sound_play_bank2_2_d(NCS_SE_SYS_KANBAN_CLOSE);
                 return;
             }
-            Sound_PlayBank2_2D(NCS_SE_SYS_WIN_CLOSE);
+            sound_play_bank2_2_d(NCS_SE_SYS_WIN_CLOSE);
         }
         return;
     }

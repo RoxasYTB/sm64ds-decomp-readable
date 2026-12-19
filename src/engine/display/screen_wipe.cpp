@@ -24,17 +24,17 @@
 #define WIPE_SCREEN_LINES 192
 #define BLDCNT_EFFECT_BRIGHTNESS 0x80
 
-void Wipe_HBlankHandler(void);
+void wipe_h_blank_handler(void);
 
 extern "C" {
-u8 sStarWipeCloseColor[4] = {0xff, 0x7f, 0x00, 0x00};
-u8 sStarWipeOpenColor[4] = {0xff, 0x7f, 0x00, 0x00};
-u8 gWipeMainScreenOnly[0x18];
+u8 s_star_wipe_close_color[4] = {0xff, 0x7f, 0x00, 0x00};
+u8 s_star_wipe_open_color[4] = {0xff, 0x7f, 0x00, 0x00};
+u8 g_wipe_main_screen_only[0x18];
 }
-extern volatile u8  gWipeLineReady;
-extern volatile u32 gWipeIrqTableIndex;
-extern volatile u32 gWipeFillTableIndex;
-int gWipeScanlineTables[2][WIPE_SCREEN_LINES];
+extern volatile u8  g_wipe_line_ready;
+extern volatile u32 g_wipe_irq_table_index;
+extern volatile u32 g_wipe_fill_table_index;
+int g_wipe_scanline_tables[2][WIPE_SCREEN_LINES];
 
 static inline int OS_DisableIrq(void) {
     u16 prep = REG_IME;
@@ -55,11 +55,11 @@ dWipe_c::dWipe_c() : dFdColor_c(0)
 
 dWipe_c::~dWipe_c()
 {
-    if (needsCleanup == 1)
-        DisableWindows();
+    if (needs_cleanup == 1)
+        disable_windows();
 }
 
-void dWipe_c::DisableWindows() {
+void dWipe_c::disable_windows() {
     int enabled = OS_DisableIrq();
     OS_DisableIrqMask(OS_IE_H_BLANK);
     GX_HBlankIntr(0);
@@ -68,40 +68,40 @@ void dWipe_c::DisableWindows() {
         OS_EnableIrq();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    if (typePending == 1) {
-        type = pendingType;
-        typePending = 0;
+    if (type_pending == 1) {
+        type = pending_type;
+        type_pending = 0;
     }
 }
 
-int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
+int dWipe_c::set_backward_time(u32 frames, u32 extra) {
     if (type == WIPE_TYPE_FADE)
-        return dFdBrightness_c::SetBackwardTime(frames, extra);
+        return dFdBrightness_c::set_backward_time(frames, extra);
 
     if (state == WIPE_STATE_IDLE || state == WIPE_STATE_CLOSED) {
         int t;
 
         if (frames == 0) {
-            wipeSpeed = FX32_CONST(512);
-            wipeAccel = 0;
+            wipe_speed = FX32_CONST(512);
+            wipe_accel = 0;
         } else {
             t = (type == WIPE_TYPE_STAR) ? WIPE_STAR_FRAMES : WIPE_FRAMES;
-            wipeSpeed = WIPE_INTERP_END / t;
-            wipeAccel = (wipeSpeed << 1) / t;
-            wipeSpeed = 0;
+            wipe_speed = WIPE_INTERP_END / t;
+            wipe_accel = (wipe_speed << 1) / t;
+            wipe_speed = 0;
         }
 
         if (type == WIPE_TYPE_CIRCLE) {
-            DC_FlushRange(sCircleWipeOpenColor, sizeof(u16));
-            GX_LoadBGPltt(sCircleWipeOpenColor, 0, sizeof(u16));
-            GXS_LoadBGPltt(sCircleWipeOpenColor, 0, sizeof(u16));
+            DC_FlushRange(s_circle_wipe_open_color, sizeof(u16));
+            GX_LoadBGPltt(s_circle_wipe_open_color, 0, sizeof(u16));
+            GXS_LoadBGPltt(s_circle_wipe_open_color, 0, sizeof(u16));
         } else {
-            DC_FlushRange(sStarWipeOpenColor, sizeof(u16));
-            GX_LoadBGPltt(sStarWipeOpenColor, 0, sizeof(u16));
-            GXS_LoadBGPltt(sStarWipeOpenColor, 0, sizeof(u16));
+            DC_FlushRange(s_star_wipe_open_color, sizeof(u16));
+            GX_LoadBGPltt(s_star_wipe_open_color, 0, sizeof(u16));
+            GXS_LoadBGPltt(s_star_wipe_open_color, 0, sizeof(u16));
         }
 
-        wipeInterp = 0;
+        wipe_interp = 0;
 
         G2_SetWnd0Position(WIPE_HALF_WIDTH - 1, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
         G2S_SetWnd0Position(WIPE_HALF_WIDTH - 1, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
@@ -109,18 +109,18 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         G2S_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_HALF_WIDTH, WIPE_SCREEN_LINES);
 
         state = WIPE_STATE_OPENING;
-        EnableWindows();
+        enable_windows();
 
         {
             int enabled = OS_DisableIrq();
-            OS_SetIrqFunction(OS_IE_H_BLANK, Wipe_HBlankHandler);
+            OS_SetIrqFunction(OS_IE_H_BLANK, wipe_h_blank_handler);
             OS_EnableIrqMask(OS_IE_H_BLANK);
             GX_HBlankIntr(1);
             if (enabled)
                 OS_EnableIrq();
         }
 
-        needsCleanup = 1;
+        needs_cleanup = 1;
         return 0;
     }
 
@@ -130,51 +130,51 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
     return 0;
 }
 
-int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
+int dWipe_c::set_forward_time(u32 frames, u32 extra) {
     if (state == WIPE_STATE_IDLE || state == WIPE_STATE_OPEN) {
         int t;
         int enabled;
 
         if (type == WIPE_TYPE_FADE)
-            return dFdBrightness_c::SetForwardTime(frames, extra);
+            return dFdBrightness_c::set_forward_time(frames, extra);
 
         if (frames == 0) {
-            wipeSpeed = -FX32_CONST(512);
-            wipeAccel = 0;
+            wipe_speed = -FX32_CONST(512);
+            wipe_accel = 0;
         } else {
             t = (type == WIPE_TYPE_STAR) ? WIPE_STAR_FRAMES : WIPE_FRAMES;
-            wipeSpeed = -WIPE_INTERP_END / t;
-            wipeAccel = (-wipeSpeed << 1) / t;
-            wipeSpeed = wipeSpeed << 1;
+            wipe_speed = -WIPE_INTERP_END / t;
+            wipe_accel = (-wipe_speed << 1) / t;
+            wipe_speed = wipe_speed << 1;
         }
 
         if (type == WIPE_TYPE_CIRCLE) {
-            DC_FlushRange(sCircleWipeCloseColor, sizeof(u16));
-            GX_LoadBGPltt(sCircleWipeCloseColor, 0, sizeof(u16));
-            GXS_LoadBGPltt(sCircleWipeCloseColor, 0, sizeof(u16));
+            DC_FlushRange(s_circle_wipe_close_color, sizeof(u16));
+            GX_LoadBGPltt(s_circle_wipe_close_color, 0, sizeof(u16));
+            GXS_LoadBGPltt(s_circle_wipe_close_color, 0, sizeof(u16));
         } else {
-            DC_FlushRange(sStarWipeCloseColor, sizeof(u16));
-            GX_LoadBGPltt(sStarWipeCloseColor, 0, sizeof(u16));
-            GXS_LoadBGPltt(sStarWipeCloseColor, 0, sizeof(u16));
+            DC_FlushRange(s_star_wipe_close_color, sizeof(u16));
+            GX_LoadBGPltt(s_star_wipe_close_color, 0, sizeof(u16));
+            GXS_LoadBGPltt(s_star_wipe_close_color, 0, sizeof(u16));
         }
 
-        wipeInterp = WIPE_INTERP_END;
+        wipe_interp = WIPE_INTERP_END;
         G2_SetWnd0Position(0, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
         G2S_SetWnd0Position(0, 0, WIPE_HALF_WIDTH - 1, WIPE_SCREEN_LINES);
         G2_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_SCREEN_WIDTH - 1, WIPE_SCREEN_LINES);
         G2S_SetWnd1Position(WIPE_HALF_WIDTH, 0, WIPE_SCREEN_WIDTH - 1, WIPE_SCREEN_LINES);
 
         state = WIPE_STATE_CLOSING;
-        EnableWindows();
+        enable_windows();
 
         enabled = OS_DisableIrq();
-        OS_SetIrqFunction(OS_IE_H_BLANK, Wipe_HBlankHandler);
+        OS_SetIrqFunction(OS_IE_H_BLANK, wipe_h_blank_handler);
         OS_EnableIrqMask(OS_IE_H_BLANK);
         GX_HBlankIntr(1);
         if (enabled)
             OS_EnableIrq();
 
-        needsCleanup = 1;
+        needs_cleanup = 1;
         return 0;
     }
 
@@ -184,8 +184,8 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
     return 0;
 }
 
-void dWipe_c::EnableWindows() {
-    unusedFlag = 1;
+void dWipe_c::enable_windows() {
+    unused_flag = 1;
 
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
                               GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ,
@@ -205,20 +205,20 @@ void dWipe_c::EnableWindows() {
 
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
 
-    if (gWipeMainScreenOnly[0] != 0) {
+    if (g_wipe_main_screen_only[0] != 0) {
         GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     } else {
         GXS_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     }
 
-    gWipeIrqTableIndex = 0;
-    gWipeFillTableIndex = 0;
-    BuildTable();
+    g_wipe_irq_table_index = 0;
+    g_wipe_fill_table_index = 0;
+    build_table();
 
-    gWipeIrqTableIndex = 1;
-    gWipeFillTableIndex = 1;
-    gWipeLineReady = 0;
-    BuildTable();
+    g_wipe_irq_table_index = 1;
+    g_wipe_fill_table_index = 1;
+    g_wipe_line_ready = 0;
+    build_table();
 
     if ((REG_BLDCNT & BLDCNT_EFFECT_BRIGHTNESS) == BLDCNT_EFFECT_BRIGHTNESS)
         G2_BlendNone();
@@ -226,38 +226,38 @@ void dWipe_c::EnableWindows() {
         G2S_BlendNone();
 }
 
-void dWipe_c::AdvanceFade()
+void dWipe_c::advance_fade()
 {
     if (type == WIPE_TYPE_FADE) {
-        dFdColor_c::AdvanceFade();
+        dFdColor_c::advance_fade();
         return;
     }
     switch (state) {
     case WIPE_STATE_IDLE:
         return;
     case WIPE_STATE_OPENING:
-        wipeInterp += wipeSpeed;
-        wipeSpeed += wipeAccel;
-        if (wipeInterp >= WIPE_INTERP_END) {
-            wipeInterp = WIPE_INTERP_END;
-            needsCleanup = 0;
-            DisableWindows();
+        wipe_interp += wipe_speed;
+        wipe_speed += wipe_accel;
+        if (wipe_interp >= WIPE_INTERP_END) {
+            wipe_interp = WIPE_INTERP_END;
+            needs_cleanup = 0;
+            disable_windows();
             state = WIPE_STATE_OPEN;
         }
         break;
     case WIPE_STATE_OPEN:
         return;
     case WIPE_STATE_CLOSING:
-        wipeInterp += wipeSpeed;
-        wipeSpeed += wipeAccel;
-        if (wipeInterp <= 0) {
+        wipe_interp += wipe_speed;
+        wipe_speed += wipe_accel;
+        if (wipe_interp <= 0) {
             int b;
-            wipeInterp = 0;
-            needsCleanup = 0;
+            wipe_interp = 0;
+            needs_cleanup = 0;
             b = (type == WIPE_TYPE_STAR) ? WIPE_FADE_BRIGHTNESS : -WIPE_FADE_BRIGHTNESS;
             G2_SetBlendBrightness(WIPE_BLEND_ALL_PLANES, b);
             G2S_SetBlendBrightness(WIPE_BLEND_ALL_PLANES, b);
-            DisableWindows();
+            disable_windows();
             state = WIPE_STATE_CLOSED;
         }
         break;
@@ -265,17 +265,17 @@ void dWipe_c::AdvanceFade()
     default:
         return;
     }
-    BuildTable();
+    build_table();
 }
 
-void Wipe_LatchTable(void) {
-    gWipeIrqTableIndex = gWipeFillTableIndex;
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_WIN0H_ADDR, sizeof(u32));
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_DB_WIN0H_ADDR, sizeof(u32));
-    gWipeLineReady = 1;
+void wipe_latch_table(void) {
+    g_wipe_irq_table_index = g_wipe_fill_table_index;
+    MI_CpuCopy32(&g_wipe_scanline_tables[g_wipe_irq_table_index][0], (int *)REG_WIN0H_ADDR, sizeof(u32));
+    MI_CpuCopy32(&g_wipe_scanline_tables[g_wipe_irq_table_index][0], (int *)REG_DB_WIN0H_ADDR, sizeof(u32));
+    g_wipe_line_ready = 1;
 }
 
-void Wipe_HBlankHandler(void) {
+void wipe_h_blank_handler(void) {
     int line;
 
     OS_SetIrqCheckFlag(OS_IE_H_BLANK);
@@ -283,48 +283,48 @@ void Wipe_HBlankHandler(void) {
     line = REG_VCOUNT + 1;
 
     if (line >= WIPE_SCREEN_LINES) {
-        if (gWipeLineReady != 1)
-            Wipe_LatchTable();
+        if (g_wipe_line_ready != 1)
+            wipe_latch_table();
         return;
     }
 
     if ((REG_DISPSTAT & DISPSTAT_HBLANK) == 0)
         return;
 
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_WIN0H_ADDR, sizeof(u32));
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_DB_WIN0H_ADDR, sizeof(u32));
+    MI_CpuCopy32(&g_wipe_scanline_tables[g_wipe_irq_table_index][line], (int *)REG_WIN0H_ADDR, sizeof(u32));
+    MI_CpuCopy32(&g_wipe_scanline_tables[g_wipe_irq_table_index][line], (int *)REG_DB_WIN0H_ADDR, sizeof(u32));
 
-    gWipeLineReady = 0;
+    g_wipe_line_ready = 0;
 }
 
-void dWipe_c::BuildTable() {
+void dWipe_c::build_table() {
     if (type == WIPE_TYPE_CIRCLE)
-        BuildCircleTable();
+        build_circle_table();
     else
-        BuildStarTable();
+        build_star_table();
 }
 
-void dWipe_c::BuildStarTable() {
+void dWipe_c::build_star_table() {
     volatile int fill;
     int idx;
     int i;
     int pos;
     int step;
     struct WindowEdges {
-        u8 win0Right, win0Left, win1Right, win1Left;
+        u8 win0_right, win0_left, win1_right, win1_left;
     } *buf;
     int dur;
     int v, w;
     int a, b;
     s64 d64;
 
-    idx = gWipeIrqTableIndex == 0;
-    buf = (struct WindowEdges *)&gWipeScanlineTables[idx];
+    idx = g_wipe_irq_table_index == 0;
+    buf = (struct WindowEdges *)&g_wipe_scanline_tables[idx];
     fill = WIPE_WINDOWS_AT_CENTRE;
     i = 0;
-    MI_CpuFill32(buf, fill, sizeof(gWipeScanlineTables[0]));
+    MI_CpuFill32(buf, fill, sizeof(g_wipe_scanline_tables[0]));
 
-    dur = wipeInterp;
+    dur = wipe_interp;
     if (dur > 0) {
         pos = (int)(-0x6000000000LL / dur) + FX32_CONST(256);
         d64 = dur;
@@ -344,13 +344,13 @@ void dWipe_c::BuildStarTable() {
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
-            buf[i].win1Left = a;
-            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
+            buf[i].win1_left = a;
+            buf[i].win0_right = WIPE_SCREEN_WIDTH - buf[i].win1_left;
             pos += step;
             i++;
         }
 
-        v = (int)((s64)wipeInterp * 0x0F37292CLL / 0x100000000LL);
+        v = (int)((s64)wipe_interp * 0x0F37292CLL / 0x100000000LL);
         while (pos < FX32_CONST(286.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
@@ -358,8 +358,8 @@ void dWipe_c::BuildStarTable() {
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
-            buf[i].win1Left = a;
-            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
+            buf[i].win1_left = a;
+            buf[i].win0_right = WIPE_SCREEN_WIDTH - buf[i].win1_left;
             pos += step;
             i++;
         }
@@ -371,8 +371,8 @@ void dWipe_c::BuildStarTable() {
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
-            buf[i].win1Left = a;
-            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
+            buf[i].win1_left = a;
+            buf[i].win0_right = WIPE_SCREEN_WIDTH - buf[i].win1_left;
             pos += step;
             i++;
         }
@@ -389,38 +389,38 @@ void dWipe_c::BuildStarTable() {
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
             if (b < a) b = a;
             if (b > WIPE_HALF_WIDTH - 1) b = WIPE_HALF_WIDTH - 1;
-            buf[i].win1Left = a;
-            buf[i].win1Right = b;
-            buf[i].win0Left = WIPE_SCREEN_WIDTH - buf[i].win1Right;
-            buf[i].win0Right = WIPE_SCREEN_WIDTH - buf[i].win1Left;
+            buf[i].win1_left = a;
+            buf[i].win1_right = b;
+            buf[i].win0_left = WIPE_SCREEN_WIDTH - buf[i].win1_right;
+            buf[i].win0_right = WIPE_SCREEN_WIDTH - buf[i].win1_left;
             pos += step;
             i++;
         }
     }
 
-    DC_FlushRange(gWipeScanlineTables, sizeof(gWipeScanlineTables));
-    gWipeFillTableIndex = idx;
+    DC_FlushRange(g_wipe_scanline_tables, sizeof(g_wipe_scanline_tables));
+    g_wipe_fill_table_index = idx;
 }
 
-void dWipe_c::BuildCircleTable() {
+void dWipe_c::build_circle_table() {
     int idx;
     int radius;
     int i;
     int start, diameter;
     struct WindowEdges {
-        u8 win0Right, win0Left, win1Right, win1Left;
+        u8 win0_right, win0_left, win1_right, win1_left;
     } *buf;
     int src;
     int j;
     volatile int fill;
 
-    idx = gWipeIrqTableIndex == 0;
+    idx = g_wipe_irq_table_index == 0;
     fill = WIPE_WINDOWS_AT_CENTRE;
-    buf = (struct WindowEdges *)&gWipeScanlineTables[idx];
+    buf = (struct WindowEdges *)&g_wipe_scanline_tables[idx];
 
-    MI_CpuFill32(buf, fill, sizeof(gWipeScanlineTables[0]));
+    MI_CpuFill32(buf, fill, sizeof(g_wipe_scanline_tables[0]));
 
-    radius = wipeInterp >> 0xc;
+    radius = wipe_interp >> 0xc;
     start = WIPE_SCREEN_LINES / 2 - radius;
     diameter = radius << 1;
     for (i = 0; i < WIPE_SCREEN_LINES / 2; i++) {
@@ -433,89 +433,89 @@ void dWipe_c::BuildCircleTable() {
                 lo = 0;
             if (hi > WIPE_SCREEN_WIDTH - 1)
                 hi = 0;
-            buf[i].win1Left = (u8)lo;
-            buf[i].win0Right = (u8)hi;
+            buf[i].win1_left = (u8)lo;
+            buf[i].win0_right = (u8)hi;
         }
     }
 
     src = WIPE_SCREEN_LINES / 2 - 1;
     for (j = 0; j < WIPE_SCREEN_LINES / 2; j++) {
-        buf[j + WIPE_SCREEN_LINES / 2].win0Right = buf[src].win0Right;
-        buf[j + WIPE_SCREEN_LINES / 2].win1Left = buf[src].win1Left;
+        buf[j + WIPE_SCREEN_LINES / 2].win0_right = buf[src].win0_right;
+        buf[j + WIPE_SCREEN_LINES / 2].win1_left = buf[src].win1_left;
         src--;
     }
 
-    DC_FlushRange(gWipeScanlineTables, sizeof(gWipeScanlineTables));
-    gWipeFillTableIndex = idx;
+    DC_FlushRange(g_wipe_scanline_tables, sizeof(g_wipe_scanline_tables));
+    g_wipe_fill_table_index = idx;
 }
 
-int dWipe_c::IsAtStart()
+int dWipe_c::is_at_start()
 {
     if (type == WIPE_TYPE_FADE)
-        return dFdBrightness_c::IsAtStart();
-    return state == WIPE_STATE_IDLE || wipeInterp >= WIPE_INTERP_END;
+        return dFdBrightness_c::is_at_start();
+    return state == WIPE_STATE_IDLE || wipe_interp >= WIPE_INTERP_END;
 }
 
-int dWipe_c::IsAtEnd()
+int dWipe_c::is_at_end()
 {
     if (type == WIPE_TYPE_FADE)
-        return dFdBrightness_c::IsAtEnd();
-    return state == WIPE_STATE_IDLE || wipeInterp <= 0;
+        return dFdBrightness_c::is_at_end();
+    return state == WIPE_STATE_IDLE || wipe_interp <= 0;
 }
 
-int dWipe_c::IsBetweenStartAndEnd()
+int dWipe_c::is_between_start_and_end()
 {
     if (type == WIPE_TYPE_FADE)
-        return dFdBrightness_c::IsBetweenStartAndEnd();
+        return dFdBrightness_c::is_between_start_and_end();
 
-    if (!IsAtStart()) {
-        if (IsAtEnd() == 0)
+    if (!is_at_start()) {
+        if (is_at_end() == 0)
             return 1;
     }
     return 0;
 }
 
-dWipe_c gSceneWipe;
+dWipe_c g_scene_wipe;
 
-void Wipe_Reset(void) {
-    if (gSceneWipe.needsCleanup == 1)
-        gSceneWipe.DisableWindows();
-    gSceneWipe.Reset();
+void wipe_reset(void) {
+    if (g_scene_wipe.needs_cleanup == 1)
+        g_scene_wipe.disable_windows();
+    g_scene_wipe.Reset();
 }
 
 void dWipe_c::Reset() {
-    needsCleanup = 0;
-    unusedFlag = 1;
+    needs_cleanup = 0;
+    unused_flag = 1;
     state = WIPE_STATE_IDLE;
-    wipeInterp = 0;
-    wipeSpeed = 0;
-    wipeAccel = 0;
+    wipe_interp = 0;
+    wipe_speed = 0;
+    wipe_accel = 0;
     type = WIPE_TYPE_STAR;
-    pendingType = type;
-    typePending = 0;
+    pending_type = type;
+    type_pending = 0;
 }
 
-void dWipe_c::SetToEnd()
+void dWipe_c::set_to_end()
 {
-    dFdBrightness_c::SetToEnd();
+    dFdBrightness_c::set_to_end();
 }
 
-void dWipe_c::SetToStart()
+void dWipe_c::set_to_start()
 {
-    dFdBrightness_c::SetToStart();
+    dFdBrightness_c::set_to_start();
 }
 
-int dWipe_c::SetType(int arg) {
+int dWipe_c::set_type(int arg) {
     if (arg == type) {
-        typePending = 0;
+        type_pending = 0;
         return 0;
     }
-    if (IsBetweenStartAndEnd()) {
-        pendingType = arg;
-        typePending = 1;
+    if (is_between_start_and_end()) {
+        pending_type = arg;
+        type_pending = 1;
         return 1;
     }
     type = arg;
-    typePending = 0;
+    type_pending = 0;
     return 0;
 }

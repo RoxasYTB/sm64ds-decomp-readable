@@ -3,90 +3,90 @@
 
 #pragma defer_codegen off
 
-extern void *gExecutingProcessNode;
+extern void *g_executing_process_node;
 
-char sLoopProcNameDraw[8] = "DRAW";
-char sLoopProcNameNull[8] = "NULL";
-char sLoopProcNameDelete[8] = "DELETE";
-char sLoopProcNameCreate[8] = "CREATE";
-extern char sLoopProcNameExecute[8], sLoopProcNameConnect[8];
+char s_loop_proc_name_draw[8] = "DRAW";
+char s_loop_proc_name_null[8] = "NULL";
+char s_loop_proc_name_delete[8] = "DELETE";
+char s_loop_proc_name_create[8] = "CREATE";
+extern char s_loop_proc_name_execute[8], s_loop_proc_name_connect[8];
 
-extern const char *const sLoopProcNames[6] = {
-    sLoopProcNameNull, sLoopProcNameConnect, sLoopProcNameCreate, sLoopProcNameExecute, sLoopProcNameDelete, sLoopProcNameDraw,
+extern const char *const s_loop_proc_names[6] = {
+    s_loop_proc_name_null, s_loop_proc_name_connect, s_loop_proc_name_create, s_loop_proc_name_execute, s_loop_proc_name_delete, s_loop_proc_name_draw,
 };
 
-namespace Absorb02043fdc {
+namespace Absorb02043Fdc {
 struct ProcessListDescriptor {
-    void *RunEachNode();
+    void *run_each_node();
 };
 }
 
-fLiNdBaPr_c::~fLiNdBaPr_c() {
-    if (gExecutingProcessNode == this)
-        gExecutingProcessNode = 0;
+FLiNdBaPrC::~FLiNdBaPrC() {
+    if (g_executing_process_node == this)
+        g_executing_process_node = 0;
 }
 
-fLiNdBa_c::~fLiNdBa_c() {
-    if (gExecutingProcessNode == this)
-        gExecutingProcessNode = 0;
+FLiNdBaC::~FLiNdBaC() {
+    if (g_executing_process_node == this)
+        g_executing_process_node = 0;
 }
 
 namespace ProcessTree {
 struct Thing {
     fBase_c::SceneNode *head;
-    fBase_c::ProcessFunction callback;
+    fBase_c::process_function callback;
 
-    Thing(fBase_c::ProcessFunction &p) {
+    Thing(fBase_c::process_function &p) {
         callback = p;
         head = 0;
     }
-    int RunCallbacks();
+    int run_callbacks();
 };
 }
 
-extern fBase_c::ProcessFunction gConnectProcessFunction;
-extern fBase_c::ProcessFunction gCreateProcessFunction, gExecuteProcessFunction, gDrawProcessFunction, gDeleteProcessFunction;
+extern fBase_c::process_function g_connect_process_function;
+extern fBase_c::process_function g_create_process_function, g_execute_process_function, g_draw_process_function, g_delete_process_function;
 
 #include "game/framework/process_manager.h"
 
 #define LIFECYCLE_CONTINUE 2
 
-ProcessTree::Thing fManager_c::m_connectManage(gConnectProcessFunction);
-ProcessList fManager_c::m_createManage(gCreateProcessFunction);
-ProcessList fManager_c::m_executeManage(gExecuteProcessFunction);
-ProcessList fManager_c::m_drawManage(gDrawProcessFunction);
-ProcessList fManager_c::m_deleteManage(gDeleteProcessFunction);
+ProcessTree::Thing FManagerC::m_connect_manage(g_connect_process_function);
+ProcessList FManagerC::m_create_manage(g_create_process_function);
+ProcessList FManagerC::m_execute_manage(g_execute_process_function);
+ProcessList FManagerC::m_draw_manage(g_draw_process_function);
+ProcessList FManagerC::m_delete_manage(g_delete_process_function);
 
-void fManager_c::mainLoop() {
-    m_nowLoopProc = DELETE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_deleteManage)->RunEachNode();
-    m_nowLoopProc = CREATE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_createManage)->RunEachNode();
-    m_nowLoopProc = EXECUTE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_executeManage)->RunEachNode();
-    m_nowLoopProc = DRAW;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_drawManage)->RunEachNode();
-    m_nowLoopProc = CONNECT;
-    m_connectManage.RunCallbacks();
-    m_nowLoopProc = NONE;
+void FManagerC::main_loop() {
+    m_now_loop_proc = DELETE;
+    ((Absorb02043Fdc::ProcessListDescriptor *)&m_delete_manage)->run_each_node();
+    m_now_loop_proc = CREATE;
+    ((Absorb02043Fdc::ProcessListDescriptor *)&m_create_manage)->run_each_node();
+    m_now_loop_proc = EXECUTE;
+    ((Absorb02043Fdc::ProcessListDescriptor *)&m_execute_manage)->run_each_node();
+    m_now_loop_proc = DRAW;
+    ((Absorb02043Fdc::ProcessListDescriptor *)&m_draw_manage)->run_each_node();
+    m_now_loop_proc = CONNECT;
+    m_connect_manage.run_callbacks();
+    m_now_loop_proc = NONE;
 }
 
-const char *ProcessList::GetLoopProcName(int i) {
-    return sLoopProcNames[i];
+const char *ProcessList::get_loop_proc_name(int i) {
+    return s_loop_proc_names[i];
 }
 
 struct TreeNd {
-    fBase_c::SceneNode *GetTreeNext();
+    fBase_c::SceneNode *get_tree_next();
 };
 
 namespace ProcessTree {
-int Thing::RunCallbacks() {
+int Thing::run_callbacks() {
     fBase_c::SceneNode *node;
     if (callback == 0)
         return 1;
     node = head;
     while (node) {
-        fBase_c::SceneNode *next = ((TreeNd *)node)->GetTreeNext();
+        fBase_c::SceneNode *next = ((TreeNd *)node)->get_tree_next();
         (node->owner->*callback)();
         node = next;
     }
@@ -107,20 +107,20 @@ struct LifecycleSequence {
     s16 f10;
     s16 f12;
 
-    int RunEntries(int flag);
-    int StepPending();
-    void UndoStarted();
+    int run_entries(int flag);
+    int step_pending();
+    void undo_started();
 };
 
-int LifecycleSequence::StepPending() {
+int LifecycleSequence::step_pending() {
     if (state == 1)
-        state = RunEntries(0);
+        state = run_entries(0);
     if (state == 1)
         return 0;
     return 1;
 }
 
-int LifecycleSequence::RunEntries(int flag) {
+int LifecycleSequence::run_entries(int flag) {
     void **arr = this->arr;
     s16 i;
 
@@ -142,7 +142,7 @@ int LifecycleSequence::RunEntries(int flag) {
     return this->state;
 }
 
-void LifecycleSequence::UndoStarted() {
+void LifecycleSequence::undo_started() {
     if (arr == 0)
         return;
     if (state == 0)

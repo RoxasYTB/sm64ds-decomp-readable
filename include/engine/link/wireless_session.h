@@ -45,19 +45,19 @@ struct TPData;
 extern "C" {
 #endif
 
-u16 GetLinkStatus(u16);
-void ClearLinkErrors(void);
+u16 get_link_status(u16);
+void clear_link_errors(void);
 
-void Link_Step(void);
-int Link_GetMode(void);
-int Link_GetPresentPlayerCount(void);
-unsigned short Link_GetPlayerKeys(int);
-struct TPData *Link_GetPlayerTouch(int);
-void Link_SetLocalInputYaw(int);
-int Link_IsLoadSignalRaised(void);
-void Link_DropLoadRequest(void);
-int Link_CheckFileResult(int);
-int Link_HasFileReadFailed(void);
+void link_step(void);
+int link_get_mode(void);
+int link_get_present_player_count(void);
+unsigned short link_get_player_keys(int);
+struct TPData *link_get_player_touch(int);
+void link_set_local_input_yaw(int);
+int link_is_load_signal_raised(void);
+void link_drop_load_request(void);
+int link_check_file_result(int);
+int link_has_file_read_failed(void);
 #ifdef __cplusplus
 }
 #endif

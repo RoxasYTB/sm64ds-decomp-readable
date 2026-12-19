@@ -9,9 +9,9 @@
 
 #define THEME_PALETTE_ROW_BYTES 0x20
 
-void LayerSlot_LoadThemePalette(void) {
-    Ov007Work *work = gMenuWork;
-    short st = work->paletteState->currentState;
+void layer_slot_load_theme_palette(void) {
+    Ov007Work *work = g_menu_work;
+    short st = work->palette_state->current_state;
     Ov007Display *display = work->display;
     int n = THEME_A_OBJ_ROW;
     switch (st) {
@@ -34,5 +34,5 @@ void LayerSlot_LoadThemePalette(void) {
     const u16 *dst = display->palettes[1]->colors + n * 16;
     DC_FlushRange(dst, THEME_PALETTE_ROW_BYTES);
     GXS_LoadOBJPltt(dst, THEME_A_OBJ_ROW * THEME_PALETTE_ROW_BYTES, THEME_PALETTE_ROW_BYTES);
-    RequestScreenFade(SCREEN_FADE_CROSSFADE, SCREEN_FADE_FORWARD, LayerSlot_UncoverSubScreen);
+    request_screen_fade(SCREEN_FADE_CROSSFADE, SCREEN_FADE_FORWARD, layer_slot_uncover_sub_screen);
 }

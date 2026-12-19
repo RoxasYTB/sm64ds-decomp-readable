@@ -10,77 +10,77 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daGmch_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 mMatrix;
+    Matrix4x3 m_matrix;
 
-    Vector3 mSpawnPos;
+    Vector3 m_spawn_pos;
 
-    void *mStatePmfPair;
+    void *m_state_pmf_pair;
 
-    s32 mStateIndex;
+    s32 m_state_index;
 
-    s32 mNextState;
+    s32 m_next_state;
     u8  pad_3e8[0x4];
 
-    s16 mSpinAngleY;
+    s16 m_spin_angle_y;
 
-    s16 mTargetAngleY;
+    s16 m_target_angle_y;
 
-    u8  mState;
+    u8  m_state;
 
-    u8  mPhase;
+    u8  m_phase;
 
-    u8  mTimer;
+    u8  m_timer;
     u8  pad_3f3[0x1];
 
     virtual ~daGmch_c();
 
-    virtual int   OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual int   OnAimedAtWithEgg();
+    virtual int   on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual int   on_aimed_at_with_egg();
 
-    int  EnterState0();
-    int  UpdateState0();
-    void EnterState1();
-    int  UpdateState1();
-    int  EnterState2();
-    int  UpdateState2();
-    int  EnterState3();
-    int  UpdateState3();
-    int  EnterState4();
-    int  UpdateState4();
-    int  EnterState5();
-    int  UpdateState5();
-    int  EnterState6();
-    int  UpdateState6();
-    int  EnterState7();
-    int  UpdateState7();
-    int  EnterState8();
-    int  UpdateState8();
+    int  enter_state0();
+    int  update_state0();
+    void enter_state1();
+    int  update_state1();
+    int  enter_state2();
+    int  update_state2();
+    int  enter_state3();
+    int  update_state3();
+    int  enter_state4();
+    int  update_state4();
+    int  enter_state5();
+    int  update_state5();
+    int  enter_state6();
+    int  update_state6();
+    int  enter_state7();
+    int  update_state7();
+    int  enter_state8();
+    int  update_state8();
 
-    void SetState(int n);
-    void CallStateEnter();
-    void CallStateUpdate();
+    void set_state(int n);
+    void call_state_enter();
+    void call_state_update();
 
-    void ChooseNextState();
-    void SpawnCoinsAndDie();
-    void CheckPlayerContact();
+    void choose_next_state();
+    void spawn_coins_and_die();
+    void check_player_contact();
 
-    void ApplySlopeToVertSpeed(dBgCh_Actr *clsn);
-    void UpdateDrawMatrices();
+    void apply_slope_to_vert_speed(dBgCh_Actr *clsn);
+    void update_draw_matrices();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 };
 
-typedef char daGmch_c_size_must_be_0x3f4[sizeof(daGmch_c) == 0x3f4 ? 1 : -1];
+typedef char DaGmchCSizeMustBe0x3f4[sizeof(daGmch_c) == 0x3f4 ? 1 : -1];
 
 #endif

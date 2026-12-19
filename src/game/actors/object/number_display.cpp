@@ -11,27 +11,27 @@
 #define OBJ_NUMBER_DIGIT_PARAM_MASK 15
 #define OBJ_NUMBER_DIGIT_COUNT 10
 #define OBJ_NUMBER_STAR_CAM_SEQ_DONE 0x64
-enum daObjNumber_c_ActorId {
+enum DaObjNumberCActorId {
     ACTOR_STAR = 178,
 };
 
-inline void *Particle::System::NewSimple(u32 id, const Vector3 &pos) {
-    return NewSimple(id, pos.x, pos.y, pos.z);
+inline void *Particle::System::new_simple(u32 id, const Vector3 &pos) {
+    return new_simple(id, pos.x, pos.y, pos.z);
 }
 
-extern TexSeqFile gSNumberTextureSequenceFile;
-extern ModelFile gSilverNumberModelFile;
-extern TexSeqFile gNumberTextureSequenceFile;
-extern ModelFile gNumberModelFile;
+extern TexSeqFile g_s_number_texture_sequence_file;
+extern ModelFile g_silver_number_model_file;
+extern TexSeqFile g_number_texture_sequence_file;
+extern ModelFile g_number_model_file;
 
-extern u32 gNextActorUpdateMask;
+extern u32 g_next_actor_update_mask;
 
-daObjNumber_c *daObjNumber_c_classInit(void) {
+daObjNumber_c *da_obj_number_c_class_init(void) {
     return new daObjNumber_c();
 }
 
-extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
-    daObjNumber_c_classInit,
+extern "C" SpawnInfo<daObjNumber_c> g_profile_obj_number = {
+    da_obj_number_c_class_init,
     0x014a,
     0x014c,
     ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK,
@@ -41,121 +41,121 @@ extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
     0,
 };
 
-s32 daObjNumber_c::InitResources() {
+s32 daObjNumber_c::init_resources() {
     if (param1 & OBJ_NUMBER_SILVER_PARAM) {
-        dExtAnmTexPat_c::LoadFile(gSNumberTextureSequenceFile);
-        BMD_File *m = dExtSimpleModel_c::LoadFile(gSilverNumberModelFile);
-        if (mModel.SetFile(m, 1, 1) == 0)
+        dExtAnmTexPat_c::load_file(g_s_number_texture_sequence_file);
+        BMDFile *m = dExtSimpleModel_c::load_file(g_silver_number_model_file);
+        if (m_model.set_file(m, 1, 1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)gSilverNumberModelFile.filePtr,
-                                 *(BTP_File *)gSNumberTextureSequenceFile.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)gSNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0,
+        dExtAnmTexPat_c::prepare(*(BMDFile *)g_silver_number_model_file.file_ptr,
+                                 *(BTPFile *)g_s_number_texture_sequence_file.file_ptr);
+        m_texture_sequence.set_file(*(BTPFile *)g_s_number_texture_sequence_file.file_ptr, ANIM_PLAY_ONCE, 0,
                                  0);
-        mTextureSequence.currFrame = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
+        m_texture_sequence.curr_frame = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
     } else {
-        dExtAnmTexPat_c::LoadFile(gNumberTextureSequenceFile);
-        BMD_File *m = dExtSimpleModel_c::LoadFile(gNumberModelFile);
-        if (mModel.SetFile(m, 1, 1) == 0)
+        dExtAnmTexPat_c::load_file(g_number_texture_sequence_file);
+        BMDFile *m = dExtSimpleModel_c::load_file(g_number_model_file);
+        if (m_model.set_file(m, 1, 1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)gNumberModelFile.filePtr,
-                                 *(BTP_File *)gNumberTextureSequenceFile.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0, 0);
-        mTextureSequence.currFrame = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
+        dExtAnmTexPat_c::prepare(*(BMDFile *)g_number_model_file.file_ptr,
+                                 *(BTPFile *)g_number_texture_sequence_file.file_ptr);
+        m_texture_sequence.set_file(*(BTPFile *)g_number_texture_sequence_file.file_ptr, ANIM_PLAY_ONCE, 0, 0);
+        m_texture_sequence.curr_frame = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
     }
 
-    mState = 0;
-    mStartPos.x = mPos.x;
-    mStartPos.y = mPos.y;
-    mStartPos.z = mPos.z;
-    mSpeed.y = FX32_CONST(20);
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(50);
-    mDelay = 0;
-    mOwnerUniqueID = 0;
-    mFollowOffsetY = 0;
+    m_state = 0;
+    m_start_pos.x = m_pos.x;
+    m_start_pos.y = m_pos.y;
+    m_start_pos.z = m_pos.z;
+    m_speed.y = FX32_CONST(20);
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(50);
+    m_delay = 0;
+    m_owner_unique_id = 0;
+    m_follow_offset_y = 0;
     return 1;
 }
 
 s32 daObjNumber_c::Behavior() {
     Vector3 pos;
 
-    if (mDelay != 0)
+    if (m_delay != 0)
         return 1;
 
-    mSpeed.y += mVertAccel;
-    if (mSpeed.y < mTerminalVelocity)
-        mSpeed.y = mTerminalVelocity;
-    mPos.y += mSpeed.y;
+    m_speed.y += m_vert_accel;
+    if (m_speed.y < m_terminal_velocity)
+        m_speed.y = m_terminal_velocity;
+    m_pos.y += m_speed.y;
 
-    switch (mState) {
+    switch (m_state) {
     case 0:
-        if (mPos.y < mStartPos.y) {
-            mPos.y = mStartPos.y;
-            mSpeed.y = FX32_CONST(15);
-            mState++;
+        if (m_pos.y < m_start_pos.y) {
+            m_pos.y = m_start_pos.y;
+            m_speed.y = FX32_CONST(15);
+            m_state++;
         }
         break;
     case 1:
-        if (mPos.y < mStartPos.y) {
-            Particle::System::NewSimple(kPtclItemVanish, mPos);
-            MarkForDestruction();
+        if (m_pos.y < m_start_pos.y) {
+            Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos);
+            mark_for_destruction();
         }
         break;
     }
 
-    pos = mPos;
-    if (mOwnerUniqueID != 0) {
-        dActor_c *other = FindWithID(mOwnerUniqueID);
+    pos = m_pos;
+    if (m_owner_unique_id != 0) {
+        dActor_c *other = find_with_id(m_owner_unique_id);
         if (other != 0) {
             {
-                const Vector3 &op = other->mPos;
+                const Vector3 &op = other->m_pos;
                 pos = op;
             }
-            pos.y += mFollowOffsetY + (mPos.y - mStartPos.y);
+            pos.y += m_follow_offset_y + (m_pos.y - m_start_pos.y);
         }
     }
-    Matrix4x3_FromTranslation(&mModel.mat4x3, pos.x >> 3, pos.y >> 3, pos.z >> 3);
+    matrix4_x3_from_translation(&m_model.mat4x3, pos.x >> 3, pos.y >> 3, pos.z >> 3);
     return 1;
 }
 
 s32 daObjNumber_c::Render() {
-    if (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) {
+    if (g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) {
         daStar_c *a = 0;
         for (;;) {
-            if ((a = (daStar_c *)FindWithActorID(ACTOR_STAR, a)) == 0)
+            if ((a = (daStar_c *)find_with_actor_id(ACTOR_STAR, a)) == 0)
                 break;
-            if (a->mKind == daStar_c::KIND_6 && a->mCamSeq == OBJ_NUMBER_STAR_CAM_SEQ_DONE) {
-                MarkForDestruction();
+            if (a->m_kind == daStar_c::KIND_6 && a->m_cam_seq == OBJ_NUMBER_STAR_CAM_SEQ_DONE) {
+                mark_for_destruction();
                 return 1;
             }
         }
     }
 
-    if (mDelay != 0) {
-        mDelay--;
+    if (m_delay != 0) {
+        m_delay--;
         return 1;
     }
 
-    mTextureSequence.Update(mModel.data);
-    mModel.Render(0);
+    m_texture_sequence.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjNumber_c::CleanupResources() {
+s32 daObjNumber_c::cleanup_resources() {
     if (param1 & OBJ_NUMBER_SILVER_PARAM) {
-        gSilverNumberModelFile.Release();
-        gSNumberTextureSequenceFile.Release();
+        g_silver_number_model_file.Release();
+        g_s_number_texture_sequence_file.Release();
     } else {
-        gNumberModelFile.Release();
-        gNumberTextureSequenceFile.Release();
+        g_number_model_file.Release();
+        g_number_texture_sequence_file.Release();
     }
     return 1;
 }
 
-daObjNumber_c *daObjNumber_c::SetOwner(dActor_c *owner) {
+daObjNumber_c *daObjNumber_c::set_owner(dActor_c *owner) {
     if (!owner)
         return this;
-    mOwnerUniqueID = owner->uniqueID;
-    mFollowOffsetY = mPos.y - owner->mPos.y;
+    m_owner_unique_id = owner->unique_id;
+    m_follow_offset_y = m_pos.y - owner->m_pos.y;
     return this;
 }

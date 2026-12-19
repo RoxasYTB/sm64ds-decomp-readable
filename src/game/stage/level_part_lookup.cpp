@@ -1,13 +1,13 @@
-extern const signed char sLevelPartTable[52] = {
+extern const signed char s_level_part_table[52] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1,
     2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0,
 };
 
-signed char GetLevelPart(int idx) {
-    return sLevelPartTable[idx];
+signed char get_level_part(int idx) {
+    return s_level_part_table[idx];
 }
 
 struct LevelPartInit {
     LevelPartInit() {}
 };
-static LevelPartInit sLevelPartInit;
+static LevelPartInit s_level_part_init;

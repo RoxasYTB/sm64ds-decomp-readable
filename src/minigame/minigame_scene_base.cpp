@@ -213,136 +213,136 @@
 #define MG_CREDITS_NUMBER_DX    12
 
 struct MgFx {
-    Vector2 mPos;
-    Vector2 mVecA;
-    Vector2 mVecB;
+    Vector2 m_pos;
+    Vector2 m_vec_a;
+    Vector2 m_vec_b;
     u8 pad_18[2];
-    s16 mTimer;
-    s16 mDuration;
-    s16 mState;
+    s16 m_timer;
+    s16 m_duration;
+    s16 m_state;
     MgFx() {}
     ~MgFx() {}
-    void DrawFlyTo();
-    void DrawSparkle();
-    void UpdateFlyTo();
-    void UpdateDrift();
+    void draw_fly_to();
+    void draw_sparkle();
+    void update_fly_to();
+    void update_drift();
 };
 
-typedef void (MgFx::*EntPMF)();
+typedef void (MgFx::*ent_pmf)();
 
 extern "C" {
-void *sMgWorkBuffer;
-int sMgPaintWord;
-dScMgBase_c *gMgScene;
-int sMgTopScreenYOffset;
-int sMgSparkleSpritesGuard;
-dScMgBase_c::graphCallback_c sMgGraphCallback;
-MgFx sMgFxPool[MG_NUM_FX];
-EntPMF sMgFxUpdateTable[2] = {&MgFx::UpdateDrift, &MgFx::UpdateFlyTo};
-EntPMF sMgFxDrawTable[2] = {&MgFx::DrawSparkle, &MgFx::DrawFlyTo};
-OamAttr *sMgSparkleSprites[16];
-unsigned char sMgBannerGfxSlotUsed[4];
+void *s_mg_work_buffer;
+int s_mg_paint_word;
+dScMgBase_c *g_mg_scene;
+int s_mg_top_screen_y_offset;
+int s_mg_sparkle_sprites_guard;
+dScMgBase_c::graphCallback_c s_mg_graph_callback;
+MgFx s_mg_fx_pool[MG_NUM_FX];
+ent_pmf s_mg_fx_update_table[2] = {&MgFx::update_drift, &MgFx::update_fly_to};
+ent_pmf s_mg_fx_draw_table[2] = {&MgFx::draw_sparkle, &MgFx::draw_fly_to};
+OamAttr *s_mg_sparkle_sprites[16];
+unsigned char s_mg_banner_gfx_slot_used[4];
 }
 
 extern "C" {
-extern void *sMgWorkBuffer;
-extern dGraph_c::callback_c *gGraphCallback;
-void Mg_UpdateFx(MgFx *c);
-extern dFdBrightness_c *gSceneFader;
-extern unsigned short gPadDataPressed[];
-extern int gFrameStep;
-extern void Mg_CommitRecords(void);
-extern void FreeGfxSlotsById(int arg);
-void Mg_InitMusic();
-extern void Enable3dEngines(void);
-extern MgEntry gMgMenuRow;
-extern unsigned char gMainScreenWindows;
-extern unsigned char gSubScreenWindows;
+extern void *s_mg_work_buffer;
+extern dGraph_c::callback_c *g_graph_callback;
+void mg_update_fx(MgFx *c);
+extern dFdBrightness_c *g_scene_fader;
+extern unsigned short g_pad_data_pressed[];
+extern int g_frame_step;
+extern void mg_commit_records(void);
+extern void free_gfx_slots_by_id(int arg);
+void mg_init_music();
+extern void enable3_d_engines(void);
+extern MgEntry g_mg_menu_row;
+extern unsigned char g_main_screen_windows;
+extern unsigned char g_sub_screen_windows;
 
-extern OamAttr *sMgTextSpritesEnglish[];
-extern OamAttr *sMgTextSpritesSpanish[];
-extern OamAttr *sMgTextSpritesFrench[];
-extern OamAttr *sMgTextSpritesGerman[];
-extern OamAttr *sMgTextSpritesItalian[];
-OamAttr **sMgSpriteTables[] = {
-    sMgTextSpritesEnglish, sMgTextSpritesSpanish, sMgTextSpritesFrench,
-    sMgTextSpritesGerman,  sMgTextSpritesItalian,
+extern OamAttr *s_mg_text_sprites_english[];
+extern OamAttr *s_mg_text_sprites_spanish[];
+extern OamAttr *s_mg_text_sprites_french[];
+extern OamAttr *s_mg_text_sprites_german[];
+extern OamAttr *s_mg_text_sprites_italian[];
+OamAttr **s_mg_sprite_tables[] = {
+    s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
+    s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
-extern unsigned char gMgSaveDirty;
-extern void Mg_RankSessionBest(dScMgBase_c *scene);
-extern int Mg_GetTopRecord(void);
-extern int Mg_GetSessionBest(void);
-extern void Mg_SetSessionBest(int);
-extern void *LoadFile(int handle);
-extern void *LoadFileByPath(const char *path);
-extern int sMgSparkleSpritesGuard;
+extern unsigned char g_mg_save_dirty;
+extern void mg_rank_session_best(dScMgBase_c *scene);
+extern int mg_get_top_record(void);
+extern int mg_get_session_best(void);
+extern void mg_set_session_best(int);
+extern void *load_file(int handle);
+extern void *load_file_by_path(const char *path);
+extern int s_mg_sparkle_sprites_guard;
 
-int sMgBannerButtonsArmed = 1;
+int s_mg_banner_buttons_armed = 1;
 
-OamAttr sMgSparkleSourceSprite4[] = {
+OamAttr s_mg_sparkle_source_sprite4[] = {
     {0x00f8, 0x41f8, 0xe293, 0xffff},
 };
-OamAttr sMgSparkleSourceSprite3[] = {
+OamAttr s_mg_sparkle_source_sprite3[] = {
     {0x00f8, 0x41f8, 0xe291, 0xffff},
 };
-OamAttr sMgSparkleSourceSprite2[] = {
+OamAttr s_mg_sparkle_source_sprite2[] = {
     {0x00fc, 0x01fc, 0xe295, 0xffff},
 };
-OamAttr sMgSparkleSourceSprite1[] = {
+OamAttr s_mg_sparkle_source_sprite1[] = {
     {0x00fc, 0x01fc, 0xe290, 0xffff},
 };
-OamAttr sMgSparkleSourceSprite0[] = {
+OamAttr s_mg_sparkle_source_sprite0[] = {
     {0x00fc, 0x01fc, 0xe2b0, 0xffff},
 };
-OamAttr *sMgSparkleSourceSprites[] = {
-    sMgSparkleSourceSprite0, sMgSparkleSourceSprite1, sMgSparkleSourceSprite2,
-    sMgSparkleSourceSprite3, sMgSparkleSourceSprite4,
+OamAttr *s_mg_sparkle_source_sprites[] = {
+    s_mg_sparkle_source_sprite0, s_mg_sparkle_source_sprite1, s_mg_sparkle_source_sprite2,
+    s_mg_sparkle_source_sprite3, s_mg_sparkle_source_sprite4,
 };
-extern int Mg_GetMusicMode(void);
-extern int Mg_GetMusicTrack(void);
-extern int sMgPaintWord;
-extern int sMgTopScreenYOffset;
-extern int sMgMenuItem0SpritesEnglish[];
-extern int sMgMenuItem0SpritesSpanish[];
-extern int sMgMenuItem0SpritesFrench[];
-extern int sMgMenuItem0SpritesGerman[];
-extern int sMgMenuItem0SpritesItalian[];
-int *sMgMenuItem0SpritesByLanguage[] = {
-    sMgMenuItem0SpritesEnglish, sMgMenuItem0SpritesSpanish, sMgMenuItem0SpritesFrench,
-    sMgMenuItem0SpritesGerman, sMgMenuItem0SpritesItalian,
+extern int mg_get_music_mode(void);
+extern int mg_get_music_track(void);
+extern int s_mg_paint_word;
+extern int s_mg_top_screen_y_offset;
+extern int s_mg_menu_item0_sprites_english[];
+extern int s_mg_menu_item0_sprites_spanish[];
+extern int s_mg_menu_item0_sprites_french[];
+extern int s_mg_menu_item0_sprites_german[];
+extern int s_mg_menu_item0_sprites_italian[];
+int *s_mg_menu_item0_sprites_by_language[] = {
+    s_mg_menu_item0_sprites_english, s_mg_menu_item0_sprites_spanish, s_mg_menu_item0_sprites_french,
+    s_mg_menu_item0_sprites_german, s_mg_menu_item0_sprites_italian,
 };
-extern int sMgMenuItem1SpritesEnglish[];
-extern int sMgMenuItem1SpritesSpanish[];
-extern int sMgMenuItem1SpritesFrench[];
-extern int sMgMenuItem1SpritesGerman[];
-extern int sMgMenuItem1SpritesItalian[];
-int *sMgMenuItem1SpritesByLanguage[] = {
-    sMgMenuItem1SpritesEnglish, sMgMenuItem1SpritesSpanish, sMgMenuItem1SpritesFrench,
-    sMgMenuItem1SpritesGerman, sMgMenuItem1SpritesItalian,
+extern int s_mg_menu_item1_sprites_english[];
+extern int s_mg_menu_item1_sprites_spanish[];
+extern int s_mg_menu_item1_sprites_french[];
+extern int s_mg_menu_item1_sprites_german[];
+extern int s_mg_menu_item1_sprites_italian[];
+int *s_mg_menu_item1_sprites_by_language[] = {
+    s_mg_menu_item1_sprites_english, s_mg_menu_item1_sprites_spanish, s_mg_menu_item1_sprites_french,
+    s_mg_menu_item1_sprites_german, s_mg_menu_item1_sprites_italian,
 };
-extern int sMgMenuItem2SpritesEnglish[];
-extern int sMgMenuItem2SpritesSpanish[];
-extern int sMgMenuItem2SpritesFrench[];
-extern int sMgMenuItem2SpritesGerman[];
-extern int sMgMenuItem2SpritesItalian[];
-int *sMgMenuItem2SpritesByLanguage[] = {
-    sMgMenuItem2SpritesEnglish, sMgMenuItem2SpritesSpanish, sMgMenuItem2SpritesFrench,
-    sMgMenuItem2SpritesGerman, sMgMenuItem2SpritesItalian,
+extern int s_mg_menu_item2_sprites_english[];
+extern int s_mg_menu_item2_sprites_spanish[];
+extern int s_mg_menu_item2_sprites_french[];
+extern int s_mg_menu_item2_sprites_german[];
+extern int s_mg_menu_item2_sprites_italian[];
+int *s_mg_menu_item2_sprites_by_language[] = {
+    s_mg_menu_item2_sprites_english, s_mg_menu_item2_sprites_spanish, s_mg_menu_item2_sprites_french,
+    s_mg_menu_item2_sprites_german, s_mg_menu_item2_sprites_italian,
 };
-extern OamAttr *sMgButtonFrameSprites;
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
-extern const char sMgBrushPalette[0x20] = {
+extern OamAttr *s_mg_button_frame_sprites;
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
+extern const char s_mg_brush_palette[0x20] = {
     0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-extern int sMgBannerButtonsArmed;
-extern void Banner_Init(struct MgBanner *e, int c, int a1, int a2, int a3, int s1, short s2);
-extern unsigned char sMgBannerGfxSlotUsed[];
-extern void Mg_DrawRecordRow(dScMgBase_c *scene, int x, int y, int val);
-extern const int sMgCounterMaxByDigits[] = {0, 9, 99, 999, 9999, 99999, 999999};
+extern int s_mg_banner_buttons_armed;
+extern void banner_init(struct MgBanner *e, int c, int a1, int a2, int a3, int s1, short s2);
+extern unsigned char s_mg_banner_gfx_slot_used[];
+extern void mg_draw_record_row(dScMgBase_c *scene, int x, int y, int val);
+extern const int s_mg_counter_max_by_digits[] = {0, 9, 99, 999, 9999, 99999, 999999};
 
-char sMgMenuScreenEnglish[] = {
+char s_mg_menu_screen_english[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
     0x21, 0x33, 0x00, 0x11, 0x32, 0x33, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0xa0,
     0x50, 0x03, 0x11, 0x00, 0x1d, 0x22, 0x12, 0x01, 0x00, 0x33, 0x00, 0x43, 0x11, 0x00, 0x33, 0x33,
@@ -439,7 +439,7 @@ char sMgMenuScreenEnglish[] = {
     0xf0, 0x01, 0xa0, 0x01,
 };
 
-char sMgMenuScreenFrench[] = {
+char s_mg_menu_screen_french[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
     0x21, 0x33, 0x00, 0x11, 0x32, 0x33, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0xa0,
     0x50, 0x03, 0x11, 0x00, 0x1d, 0x22, 0x12, 0x01, 0x00, 0x33, 0x00, 0x43, 0x11, 0x00, 0x33, 0x33,
@@ -541,7 +541,7 @@ char sMgMenuScreenFrench[] = {
     0x01, 0x00, 0x00, 0x00,
 };
 
-char sMgMenuScreenItalian[] = {
+char s_mg_menu_screen_italian[] = {
     0x10, 0x00, 0x20, 0x00, 0x20, 0x00, 0x00, 0x20, 0x01, 0x11, 0x00, 0x11, 0x11, 0x21, 0x00, 0x00,
     0x21, 0x33, 0x33, 0x00, 0x31, 0x44, 0x44, 0xa8, 0x00, 0x03, 0x54, 0x40, 0x03, 0x44, 0x20, 0x1c,
     0x11, 0x11, 0x00, 0x00, 0x22, 0x22, 0x12, 0x00, 0x33, 0x33, 0x14, 0x00, 0x1b, 0x44, 0x44, 0x15,
@@ -644,7 +644,7 @@ char sMgMenuScreenItalian[] = {
     0xf0, 0x01, 0xa0, 0x01,
 };
 
-char sMgMenuScreenSpanish[] = {
+char s_mg_menu_screen_spanish[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
     0x21, 0x33, 0x00, 0x11, 0x32, 0x43, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0x00,
     0x10, 0x43, 0x44, 0x44, 0x10, 0x11, 0x43, 0x44, 0x40, 0x11, 0x00, 0x1d, 0x22, 0x12, 0x01, 0x00,
@@ -751,7 +751,7 @@ char sMgMenuScreenSpanish[] = {
     0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x00, 0x01,
 };
 
-char sMgMenuScreenGerman[] = {
+char s_mg_menu_screen_german[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x10, 0x11, 0x11, 0x11, 0x10, 0x22, 0x22, 0x22, 0x02, 0x10, 0x32,
     0x33, 0x33, 0x10, 0x33, 0x00, 0x03, 0x43, 0x10, 0x15, 0x11, 0x11, 0x00, 0x03, 0x31, 0x44, 0x15,
     0x31, 0x00, 0x31, 0x44, 0x44, 0x44, 0x11, 0x00, 0x00, 0x00, 0x04, 0x12, 0x01, 0x00, 0x00, 0x43,
@@ -860,13 +860,13 @@ char sMgMenuScreenGerman[] = {
     0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf8, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x20, 0x01,
 };
 
-void *sMgMenuScreenByLanguage[] = {
-    sMgMenuScreenEnglish, sMgMenuScreenSpanish, sMgMenuScreenFrench,
-    sMgMenuScreenGerman, sMgMenuScreenItalian,
+void *s_mg_menu_screen_by_language[] = {
+    s_mg_menu_screen_english, s_mg_menu_screen_spanish, s_mg_menu_screen_french,
+    s_mg_menu_screen_german, s_mg_menu_screen_italian,
 };
-int sMgPauseBgNcgByLanguage[] = {101, 104, 98, 99, 100};
-int sMgOptionNcgByLanguage[] = {222, 223, 219, 220, 221};
-char sMgMenuBgPltt[] = {
+int s_mg_pause_bg_ncg_by_language[] = {101, 104, 98, 99, 100};
+int s_mg_option_ncg_by_language[] = {222, 223, 219, 220, 221};
+char s_mg_menu_bg_pltt[] = {
     0x94, 0x7d, 0x00, 0x00, 0xff, 0x7f, 0x3e, 0x77, 0x7d, 0x6e, 0x9c, 0x65, 0xdb, 0x5c, 0x1a, 0x54,
     0x1a, 0x40, 0x1a, 0x2c, 0x1a, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0xf8, 0x67, 0x00, 0x00, 0xff, 0x7f, 0x9f, 0x73, 0x1f, 0x63, 0x9f, 0x52, 0x1f, 0x42, 0x9f, 0x31,
@@ -878,7 +878,7 @@ char sMgMenuBgPltt[] = {
     0xe8, 0x0f, 0x00, 0x00, 0xff, 0x7f, 0xde, 0x63, 0x9d, 0x43, 0x5c, 0x23, 0x1a, 0x03, 0xb9, 0x02,
     0x37, 0x02, 0xd6, 0x01, 0x54, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-char sMgMenuSubBgPltt[] = {
+char s_mg_menu_sub_bg_pltt[] = {
     0xdc, 0x7e, 0x00, 0x00, 0xff, 0x7f, 0xde, 0x43, 0xff, 0x1b, 0x9c, 0x0f, 0x3a, 0x03, 0xd9, 0x02,
     0xa0, 0x40, 0x00, 0x00, 0xff, 0x7f, 0xb8, 0x7f, 0x70, 0x7f, 0x28, 0x7f, 0xe0, 0x7e, 0xff, 0x73,
     0x5f, 0x7e, 0x00, 0x00, 0xff, 0x7f, 0xb8, 0x7f, 0x70, 0x7f, 0x28, 0x7f, 0xe0, 0x7e, 0xad, 0x35,
@@ -888,36 +888,36 @@ char sMgMenuSubBgPltt[] = {
     0xf2, 0x76, 0x00, 0x00, 0x94, 0x52, 0x73, 0x2a, 0x31, 0x02, 0xb1, 0x01, 0x4d, 0x01, 0xa7, 0x00,
     0xff, 0x7f, 0x00, 0x00, 0xff, 0x7f, 0xb8, 0x7f, 0x70, 0x7f, 0x28, 0x7f, 0xe0, 0x7e, 0x08, 0x21,
 };
-extern void Mg_SubCredits(void *c, int val);
-extern void Mg_AddCredits(void *c, s32 delta);
-extern void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3);
-extern void DecompressLZ16(void *src, void *dst);
-extern void RenderOamBothScreens(void *attr, int x, int y, int palette, int priority,
+extern void mg_sub_credits(void *c, int val);
+extern void mg_add_credits(void *c, s32 delta);
+extern void mg_draw_credits_icon(int r0, int r1, int r2, int r3);
+extern void decompress_lz16(void *src, void *dst);
+extern void render_oam_both_screens(void *attr, int x, int y, int palette, int priority,
                                  Matrix2x2 *mtx);
-extern void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int priority,
+extern void mg_render_main_sprite_pal_mtx(void *attr, int x, int y, int palette, int priority,
                                       Matrix2x2 *mtx);
 }
-void Banner_Update(MgBanner *e);
-extern void RestoreMusicVolume(void);
-int GetMinigameRecord(int table, int index);
-void SetMinigameRecord(int table, int index, int value);
+void banner_update(MgBanner *e);
+extern void restore_music_volume(void);
+int get_minigame_record(int table, int index);
+void set_minigame_record(int table, int index, int value);
 #include "menu/message/message_screen.h"
 #include "audio/sound_ids.h"
 #include "nitro/hw/memory_map.h"
-extern void Banner_Free(MgBanner *e);
-extern void Banner_Press(MgBanner *e);
-extern int Banner_IsPressFinished(MgBanner *e);
+extern void banner_free(MgBanner *e);
+extern void banner_press(MgBanner *e);
+extern int banner_is_press_finished(MgBanner *e);
 
-int dScMgBase_c::IsAltVariant()
+int dScMgBase_c::is_alt_variant()
 {
     return (param1 & MG_PARAM_BYTE_MASK) != 0;
 }
 
 namespace GetGameLanguageExterns {
 extern "C" {
-s32 GetGameLanguage(void)
+s32 get_game_language(void)
 {
-    switch (GetOwnerLanguage())
+    switch (get_owner_language())
     {
     case OWNER_LANGUAGE_SPANISH:
         return MG_GAME_LANG_SPANISH;
@@ -934,70 +934,70 @@ s32 GetGameLanguage(void)
 }
 }
 
-int dScMgBase_c::GetLastRecordRank(int) {
-    return mLastRecordRank;
+int dScMgBase_c::get_last_record_rank(int) {
+    return m_last_record_rank;
 }
 
-int dScMgBase_c::FindRecordRank(int value) {
+int dScMgBase_c::find_record_rank(int value) {
     int i;
-    if (gMgMenuRow.scoringMode == MG_SCORING_LOWER_BETTER) {
+    if (g_mg_menu_row.scoring_mode == MG_SCORING_LOWER_BETTER) {
         if (value <= 0) return -1;
         for (i = 0; i < MG_NUM_RECORDS; i++) {
-            if (GetMinigameRecord(GetSaveTable(), i) > (unsigned)value)
+            if (get_minigame_record(get_save_table(), i) > (unsigned)value)
                 return i;
         }
     } else {
         for (i = 0; i < MG_NUM_RECORDS; i++) {
-            if (GetMinigameRecord(GetSaveTable(), i) < (unsigned)value)
+            if (get_minigame_record(get_save_table(), i) < (unsigned)value)
                 return i;
         }
     }
     return -1;
 }
 
-namespace Mg_SaveRecordPairExterns {
+namespace MgSaveRecordPairExterns {
 extern "C" {
-void Mg_SaveRecordPair(int first, int second) {
+void mg_save_record_pair(int first, int second) {
     int v0 = first, v1 = second;
-    if (gMgScene == 0) return;
+    if (g_mg_scene == 0) return;
     if (v0 <= 0) {
-        v0 = gMgMenuRow.recordDefaults.v[0];
-        v1 = gMgMenuRow.recordDefaults.v[1];
+        v0 = g_mg_menu_row.record_defaults.v[0];
+        v1 = g_mg_menu_row.record_defaults.v[1];
     } else {
         if (v0 > MG_COUNTER_MAX) v0 = MG_COUNTER_MAX;
     }
     if (v1 <= 0) {
-        v1 = gMgMenuRow.recordDefaults.v[1];
+        v1 = g_mg_menu_row.record_defaults.v[1];
     } else {
         if (v1 > MG_COUNTER_MAX) v1 = MG_COUNTER_MAX;
     }
-    if (v0 == Mg_GetSavedRecord0()) {
-        if (v1 == Mg_GetSavedRecord1()) return;
+    if (v0 == mg_get_saved_record0()) {
+        if (v1 == mg_get_saved_record1()) return;
     }
-    SetMinigameRecord(gMgScene->GetSaveTable(), 0, v0);
-    SetMinigameRecord(gMgScene->GetSaveTable(), 1, v1);
-    gMgSaveDirty = 1;
+    set_minigame_record(g_mg_scene->get_save_table(), 0, v0);
+    set_minigame_record(g_mg_scene->get_save_table(), 1, v1);
+    g_mg_save_dirty = 1;
 }
 }
 }
 
-namespace Mg_GetSavedRecord1Externs {
+namespace MgGetSavedRecord1Externs {
 extern "C" {
-int Mg_GetSavedRecord1(void) {
-    dScMgBase_c *scene = gMgScene;
+int mg_get_saved_record1(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0) return 0;
-    return GetMinigameRecord(scene->GetSaveTable(), 1);
+    return get_minigame_record(scene->get_save_table(), 1);
 }
 }
 }
 
-namespace Mg_GetSavedRecord0Externs {
+namespace MgGetSavedRecord0Externs {
 extern "C" {
-int Mg_GetSavedRecord0(void) {
-    if (gMgScene != 0) {
-        int r = GetMinigameRecord(gMgScene->GetSaveTable(), 0);
+int mg_get_saved_record0(void) {
+    if (g_mg_scene != 0) {
+        int r = get_minigame_record(g_mg_scene->get_save_table(), 0);
         if (r == 0)
-            return gMgMenuRow.recordDefaults.v[0];
+            return g_mg_menu_row.record_defaults.v[0];
         return r;
     }
     return 0;
@@ -1005,226 +1005,226 @@ int Mg_GetSavedRecord0(void) {
 }
 }
 
-namespace Mg_CommitRecordsExterns {
+namespace MgCommitRecordsExterns {
 extern "C" {
-void Mg_CommitRecords(void) {
-    dScMgBase_c *scene = gMgScene;
+void mg_commit_records(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0) return;
-    scene->RankSessionBest();
+    scene->rank_session_best();
 }
 }
 }
 
 namespace RankSessionBestExterns {
 extern "C" {
-void Mg_ClearNewRecordFlag(void);
-int Mg_GetSubmittedScore(void);
+void mg_clear_new_record_flag(void);
+int mg_get_submitted_score(void);
 }
 }
 
-void dScMgBase_c::RankSessionBest() {
+void dScMgBase_c::rank_session_best() {
     using namespace RankSessionBestExterns;
-    int n = FindRecordRank(Mg_GetSessionBest());
-    mLastRecordRank = n;
-    if (mLastRecordRank < 0) {
-        Mg_ClearNewRecordFlag();
-        mRankedScore = Mg_GetSessionBest();
-        Mg_SetSessionBest(0);
+    int n = find_record_rank(mg_get_session_best());
+    m_last_record_rank = n;
+    if (m_last_record_rank < 0) {
+        mg_clear_new_record_flag();
+        m_ranked_score = mg_get_session_best();
+        mg_set_session_best(0);
         return;
     }
     int i;
-    for (i = MG_NUM_RECORDS - 1; i > mLastRecordRank; i--) {
-        int a = GetSaveTable();
-        int b = GetSaveTable();
-        int v = GetMinigameRecord(b, i-1);
-        SetMinigameRecord(a, i, v);
+    for (i = MG_NUM_RECORDS - 1; i > m_last_record_rank; i--) {
+        int a = get_save_table();
+        int b = get_save_table();
+        int v = get_minigame_record(b, i-1);
+        set_minigame_record(a, i, v);
     }
-    int a = GetSaveTable();
-    int v = Mg_GetSubmittedScore();
-    SetMinigameRecord(a, mLastRecordRank, v);
-    gMgSaveDirty = 1;
-    Mg_ClearNewRecordFlag();
-    mRankedScore = Mg_GetSessionBest();
-    Mg_SetSessionBest(0);
+    int a = get_save_table();
+    int v = mg_get_submitted_score();
+    set_minigame_record(a, m_last_record_rank, v);
+    g_mg_save_dirty = 1;
+    mg_clear_new_record_flag();
+    m_ranked_score = mg_get_session_best();
+    mg_set_session_best(0);
 }
 
-namespace Mg_ClearNewRecordFlagExterns {
+namespace MgClearNewRecordFlagExterns {
 extern "C" {
-void Mg_ClearNewRecordFlag(void) {
-    dScMgBase_c *scene = gMgScene;
+void mg_clear_new_record_flag(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene != 0) {
-        scene->mNewRecord = 0;
+        scene->m_new_record = 0;
     }
 }
 }
 }
 
-namespace Mg_SetSessionBestExterns {
+namespace MgSetSessionBestExterns {
 extern "C" {
-void Mg_SetSessionBest(int score)
+void mg_set_session_best(int score)
 {
-    dScMgBase_c *scene = gMgScene;
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0) return;
-    scene->mSessionBest = score;
-    if (gMgMenuRow.scoringMode == MG_SCORING_LOWER_BETTER) {
+    scene->m_session_best = score;
+    if (g_mg_menu_row.scoring_mode == MG_SCORING_LOWER_BETTER) {
         if (score == 0) return;
-        if (Mg_GetTopRecord() != 0) {
-            if ((unsigned)score >= (unsigned)Mg_GetTopRecord()) return;
+        if (mg_get_top_record() != 0) {
+            if ((unsigned)score >= (unsigned)mg_get_top_record()) return;
         }
-        Mg_SetTopRecord(score);
-        gMgScene->mNewRecord = 1;
+        mg_set_top_record(score);
+        g_mg_scene->m_new_record = 1;
         return;
     }
-    if ((unsigned)score <= (unsigned)Mg_GetTopRecord()) return;
-    Mg_SetTopRecord(score);
-    gMgScene->mNewRecord = 1;
+    if ((unsigned)score <= (unsigned)mg_get_top_record()) return;
+    mg_set_top_record(score);
+    g_mg_scene->m_new_record = 1;
 }
 }
 }
 
-namespace Mg_GetSessionBestExterns {
+namespace MgGetSessionBestExterns {
 extern "C" {
-int Mg_GetSessionBest(void) {
-    dScMgBase_c *scene = gMgScene;
+int mg_get_session_best(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene != 0) {
-        return scene->mSessionBest;
+        return scene->m_session_best;
     }
     return 0;
 }
 }
 }
 
-namespace Mg_SubmitScoreExterns {
+namespace MgSubmitScoreExterns {
 extern "C" {
-void Mg_SubmitScore(int score) {
-    dScMgBase_c *scene = gMgScene;
+void mg_submit_score(int score) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0) return;
-    if (gMgMenuRow.scoringMode == MG_SCORING_LOWER_BETTER) {
-        scene->mSubmittedScore = score;
-        if (Mg_GetSessionBest() != 0) {
-            if ((unsigned)score >= (unsigned)Mg_GetSessionBest()) return;
+    if (g_mg_menu_row.scoring_mode == MG_SCORING_LOWER_BETTER) {
+        scene->m_submitted_score = score;
+        if (mg_get_session_best() != 0) {
+            if ((unsigned)score >= (unsigned)mg_get_session_best()) return;
         }
-        Mg_SetSessionBest(score);
+        mg_set_session_best(score);
     } else {
-        int cap = gMgMenuRow.scoreCap;
+        int cap = g_mg_menu_row.score_cap;
         if (cap != 0) {
             if ((unsigned)score > (unsigned)cap) score = cap;
         }
-        scene->mSubmittedScore = score;
-        if ((unsigned)score <= (unsigned)Mg_GetSessionBest()) return;
-        Mg_SetSessionBest(score);
+        scene->m_submitted_score = score;
+        if ((unsigned)score <= (unsigned)mg_get_session_best()) return;
+        mg_set_session_best(score);
     }
 }
 }
 }
 
-namespace Mg_GetSubmittedScoreExterns {
+namespace MgGetSubmittedScoreExterns {
 extern "C" {
-int Mg_GetSubmittedScore(void) {
-    dScMgBase_c *scene = gMgScene;
+int mg_get_submitted_score(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene != 0) {
-        return scene->mSubmittedScore;
+        return scene->m_submitted_score;
     }
     return 0;
 }
 }
 }
 
-namespace Mg_IsNewRecordExterns {
+namespace MgIsNewRecordExterns {
 extern "C" {
-int Mg_IsNewRecord(void) {
-    dScMgBase_c *scene = gMgScene;
+int mg_is_new_record(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene != 0) {
-        return scene->mNewRecord;
+        return scene->m_new_record;
     }
     return 0;
 }
 }
 }
 
-namespace Mg_SetTopRecordExterns {
+namespace MgSetTopRecordExterns {
 extern "C" {
-void Mg_SetTopRecord(int v) {
-    dScMgBase_c *scene = gMgScene;
+void mg_set_top_record(int v) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene != 0) {
-        scene->mTopRecord = v;
+        scene->m_top_record = v;
     }
 }
 }
 }
 
-namespace Mg_GetTopRecordExterns {
+namespace MgGetTopRecordExterns {
 extern "C" {
-int Mg_GetTopRecord(void) {
-    dScMgBase_c *scene = gMgScene;
+int mg_get_top_record(void) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene != 0) {
-        return scene->mTopRecord;
+        return scene->m_top_record;
     }
     return 0;
 }
 }
 }
 
-int dScMgBase_c::GetSaveTable() {
+int dScMgBase_c::get_save_table() {
     return (param1 & MG_PARAM_SAVE_MASK) >> 8;
 }
 
-namespace Mg_GetWorkBufferExterns {
+namespace MgGetWorkBufferExterns {
 extern "C" {
-extern void *sMgWorkBuffer;
-void *Mg_GetWorkBuffer(void) {
-    return sMgWorkBuffer;
+extern void *s_mg_work_buffer;
+void *mg_get_work_buffer(void) {
+    return s_mg_work_buffer;
 }
 }
 }
 
-namespace Ov004_DeallocateExterns {
+namespace Ov004DeallocateExterns {
 extern "C" {
-void Ov004_Deallocate(void *ptr) {
-    Deallocate(ptr);
+void ov004_deallocate(void *ptr) {
+    deallocate(ptr);
 }
 }
 }
 
-namespace Ov004_LoadFileExterns {
+namespace Ov004LoadFileExterns {
 extern "C" {
-void *Ov004_LoadFile(int id) {
-    return LoadFile(id);
+void *ov004_load_file(int id) {
+    return load_file(id);
 }
 }
 }
 
-namespace Ov004_LoadFileByPathExterns {
+namespace Ov004LoadFileByPathExterns {
 extern "C" {
-void *Ov004_LoadFileByPath(const char *path) {
-    return LoadFileByPath(path);
+void *ov004_load_file_by_path(const char *path) {
+    return load_file_by_path(path);
 }
 }
 }
 
 namespace DrawFlyToExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern void Mg_RenderSpriteOnNoMtx(OamAttr *, int, int, int, int);
+extern int get_game_language(void);
+extern void mg_render_sprite_on_no_mtx(OamAttr *, int, int, int, int);
 }
 }
 
-void MgFx::DrawFlyTo() {
-    int idx = DrawFlyToExterns::GetGameLanguage();
-    OamAttr **t = sMgSpriteTables[idx];
-    DrawFlyToExterns::Mg_RenderSpriteOnNoMtx(t[MG_SPR_CREDITS_ICON], mPos.x >> 0xc, mPos.y >> 0xc, -1, -1);
+void MgFx::draw_fly_to() {
+    int idx = DrawFlyToExterns::get_game_language();
+    OamAttr **t = s_mg_sprite_tables[idx];
+    DrawFlyToExterns::mg_render_sprite_on_no_mtx(t[MG_SPR_CREDITS_ICON], m_pos.x >> 0xc, m_pos.y >> 0xc, -1, -1);
 }
 
 namespace DrawSparkleExterns {
 extern "C" {
-extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern void mg_render_sprite_on_no_mtx(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
 
-void MgFx::DrawSparkle() {
-    if ((sMgSparkleSpritesGuard & 1) == 0) {
-        OamAttr **s = sMgSparkleSourceSprites;
-        OamAttr **d = sMgSparkleSprites;
+void MgFx::draw_sparkle() {
+    if ((s_mg_sparkle_sprites_guard & 1) == 0) {
+        OamAttr **s = s_mg_sparkle_source_sprites;
+        OamAttr **d = s_mg_sparkle_sprites;
         d[0] = s[0];
         d[1] = s[0];
         d[2] = s[0];
@@ -1241,104 +1241,104 @@ void MgFx::DrawSparkle() {
         d[13] = s[4];
         d[14] = s[4];
         d[15] = s[0];
-        sMgSparkleSpritesGuard |= 1;
+        s_mg_sparkle_sprites_guard |= 1;
     }
     {
-        int idx = mTimer & (MG_SPARKLE_FRAMES - 1);
-        int x = mPos.x >> 0xc;
-        int y = mPos.y >> 0xc;
-        DrawSparkleExterns::Mg_RenderSpriteOnNoMtx(sMgSparkleSprites[idx], x, y, -1, -1);
+        int idx = m_timer & (MG_SPARKLE_FRAMES - 1);
+        int x = m_pos.x >> 0xc;
+        int y = m_pos.y >> 0xc;
+        DrawSparkleExterns::mg_render_sprite_on_no_mtx(s_mg_sparkle_sprites[idx], x, y, -1, -1);
     }
 }
 
-namespace Mg_DrawFxExterns {
+namespace MgDrawFxExterns {
 extern "C" {
-extern "C" void Mg_DrawFx(MgFx *c) {
-    (c->*sMgFxDrawTable[c->mState])();
+extern "C" void mg_draw_fx(MgFx *c) {
+    (c->*s_mg_fx_draw_table[c->m_state])();
 }
 }
 }
 
 namespace UpdateFlyToExterns {
 extern "C" {
-void Mg_GainCredits(int c);
+void mg_gain_credits(int c);
 inline long long inline_fn(int value) {
     return value;
 }
 }
 }
 
-void MgFx::UpdateFlyTo() {
+void MgFx::update_fly_to() {
     using namespace UpdateFlyToExterns;
     {
-        if (ApproachLinear2(mTimer, 0, 1)) {
-            Mg_GainCredits(1);
+        if (approach_linear2(m_timer, 0, 1)) {
+            mg_gain_credits(1);
         }
-        int a = mTimer;
-        int b = mDuration;
+        int a = m_timer;
+        int b = m_duration;
         int s = FX_Div(a << 0xc, b << 0xc);
-        int c3 = mDuration;
-        int c2 = mTimer;
+        int c3 = m_duration;
+        int c2 = m_timer;
         int t = FX_Div((c3 - c2) << 0xc, c3 << 0xc);
-        int v8 = mVecA.x;
-        int v10 = mVecB.x;
+        int v8 = m_vec_a.x;
+        int v10 = m_vec_b.x;
         long long m1 = inline_fn(v8) * inline_fn(s);
         long long m2 = inline_fn(v10) * inline_fn(t);
         long long m3 = inline_fn(s) * inline_fn(s);
-        long long m4 = inline_fn((int)((m3 + MG_FX_ROUND) >> 0xc)) * inline_fn(mVecA.y - mVecB.y);
-        mPos.x = ((int)((m1 + MG_FX_ROUND) >> 0xc)) + ((int)((m2 + MG_FX_ROUND) >> 0xc));
-        mPos.y = mVecB.y + ((int)((m4 + MG_FX_ROUND) >> 0xc));
+        long long m4 = inline_fn((int)((m3 + MG_FX_ROUND) >> 0xc)) * inline_fn(m_vec_a.y - m_vec_b.y);
+        m_pos.x = ((int)((m1 + MG_FX_ROUND) >> 0xc)) + ((int)((m2 + MG_FX_ROUND) >> 0xc));
+        m_pos.y = m_vec_b.y + ((int)((m4 + MG_FX_ROUND) >> 0xc));
     }
 }
 
-void MgFx::UpdateDrift() {
-    ApproachLinear2(mTimer, 0, 1);
-    mVecA.Scale(FX32_CONST(0.998));
-    mVecA.x += mVecB.x;
-    mVecA.y += mVecB.y;
-    mPos.x += mVecA.x;
-    mPos.y += mVecA.y;
+void MgFx::update_drift() {
+    approach_linear2(m_timer, 0, 1);
+    m_vec_a.Scale(FX32_CONST(0.998));
+    m_vec_a.x += m_vec_b.x;
+    m_vec_a.y += m_vec_b.y;
+    m_pos.x += m_vec_a.x;
+    m_pos.y += m_vec_a.y;
 }
 
-namespace Mg_UpdateFxExterns {
+namespace MgUpdateFxExterns {
 extern "C" {
-extern "C" void Mg_UpdateFx(MgFx *c) {
-    (c->*sMgFxUpdateTable[c->mState])();
+extern "C" void mg_update_fx(MgFx *c) {
+    (c->*s_mg_fx_update_table[c->m_state])();
 }
 }
 }
 
-namespace Mg_InitFxExterns {
+namespace MgInitFxExterns {
 extern "C" {
-void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
-    e->mState = state;
-    e->mTimer = timer;
-    e->mDuration = e->mTimer;
-    e->mPos.x = pos->x;
-    e->mPos.y = pos->y;
+void mg_init_fx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
+    e->m_state = state;
+    e->m_timer = timer;
+    e->m_duration = e->m_timer;
+    e->m_pos.x = pos->x;
+    e->m_pos.y = pos->y;
     if (vecA) {
-        e->mVecA.x = vecA->x;
-        e->mVecA.y = vecA->y;
+        e->m_vec_a.x = vecA->x;
+        e->m_vec_a.y = vecA->y;
     }
     if (vecB) {
-        e->mVecB.x = vecB->x;
-        e->mVecB.y = vecB->y;
+        e->m_vec_b.x = vecB->x;
+        e->m_vec_b.y = vecB->y;
     }
 }
 }
 }
 
-namespace Mg_SpawnFxExterns {
+namespace MgSpawnFxExterns {
 extern "C" {
-void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB);
+void mg_init_fx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB);
 
-void Mg_SpawnFx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
+void mg_spawn_fx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
     if (pos == 0)
         return;
     int i;
     for (i = 0; i < MG_NUM_FX; i++) {
-        if (sMgFxPool[i].mTimer == 0) {
-            Mg_InitFx(&sMgFxPool[i], state, timer, pos, vecA, vecB);
+        if (s_mg_fx_pool[i].m_timer == 0) {
+            mg_init_fx(&s_mg_fx_pool[i], state, timer, pos, vecA, vecB);
             return;
         }
     }
@@ -1346,169 +1346,169 @@ void Mg_SpawnFx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *
 }
 }
 
-int dScMgBase_c::graphCallback_c::GraphCallback3()
+int dScMgBase_c::graphCallback_c::graph_callback3()
 {
-    dScMgBase_c *p = mScene;
+    dScMgBase_c *p = m_scene;
 
     if (p != 0) {
-        p->OnGraphCallback3();
+        p->on_graph_callback3();
     }
 
     return 1;
 }
 
-int dScMgBase_c::graphCallback_c::GraphCallback2()
+int dScMgBase_c::graphCallback_c::graph_callback2()
 {
-    dScMgBase_c *p = mScene;
+    dScMgBase_c *p = m_scene;
 
     if (p == 0) {
         return 1;
     }
 
-    return p->OnGraphCallback2();
+    return p->on_graph_callback2();
 }
 
-int dScMgBase_c::graphCallback_c::GraphCallback1()
+int dScMgBase_c::graphCallback_c::graph_callback1()
 {
-    dScMgBase_c *p = mScene;
+    dScMgBase_c *p = m_scene;
 
     if (p != 0) {
-        p->OnGraphCallback1();
+        p->on_graph_callback1();
     }
 
     return 1;
 }
 
-int dScMgBase_c::graphCallback_c::GraphCallback0()
+int dScMgBase_c::graphCallback_c::graph_callback0()
 {
-    dScMgBase_c *p = mScene;
+    dScMgBase_c *p = m_scene;
 
     if (p != 0) {
-        p->OnGraphCallback0();
+        p->on_graph_callback0();
     }
 
     return 1;
 }
 
-dScMgBase_c::graphCallback_c::graphCallback_c() : mScene(0) {}
+dScMgBase_c::graphCallback_c::graphCallback_c() : m_scene(0) {}
 
-int dScMgBase_c::OnGraphCallback3()
+int dScMgBase_c::on_graph_callback3()
 {
-    return mMenuOpen == 0;
+    return m_menu_open == 0;
 }
 
-int dScMgBase_c::OnGraphCallback2()
+int dScMgBase_c::on_graph_callback2()
 {
-    int v2 = mMenuOpen;
-    int v1 = mMenuScreenSaved;
+    int v2 = m_menu_open;
+    int v1 = m_menu_screen_saved;
     if (v1 != v2) {
         if (v2 == 0) {
-            RestoreScreenFromMenu();
+            restore_screen_from_menu();
         } else {
-            SaveScreenForMenu();
+            save_screen_for_menu();
         }
-        mMenuScreenSaved = mMenuOpen;
+        m_menu_screen_saved = m_menu_open;
     }
     return 1;
 }
 
-int dScMgBase_c::OnGraphCallback1()
+int dScMgBase_c::on_graph_callback1()
 {
     return 1;
 }
 
-int dScMgBase_c::OnGraphCallback0()
+int dScMgBase_c::on_graph_callback0()
 {
     return 1;
 }
 
-namespace Mg_GetScoringModeExterns {
+namespace MgGetScoringModeExterns {
 extern "C" {
-int Mg_GetScoringMode(void) {
-    if (gMgScene != 0) {
-        return gMgMenuRow.scoringMode;
+int mg_get_scoring_mode(void) {
+    if (g_mg_scene != 0) {
+        return g_mg_menu_row.scoring_mode;
     }
     return -1;
 }
 }
 }
 
-namespace Mg_GetMusicModeExterns {
+namespace MgGetMusicModeExterns {
 extern "C" {
-int Mg_GetMusicMode(void) {
-    if (gMgScene != 0) {
-        return gMgMenuRow.musicMode;
+int mg_get_music_mode(void) {
+    if (g_mg_scene != 0) {
+        return g_mg_menu_row.music_mode;
     }
     return MG_MUSIC_MODE_OFF;
 }
 }
 }
 
-namespace Mg_GetMusicTrackExterns {
+namespace MgGetMusicTrackExterns {
 extern "C" {
-int Mg_GetMusicTrack(void) {
-    dScMgBase_c *scene = gMgScene;
-    if (scene != 0) return scene->mMusicTrack;
+int mg_get_music_track(void) {
+    dScMgBase_c *scene = g_mg_scene;
+    if (scene != 0) return scene->m_music_track;
     return NCS_BGM_PLAYROOM;
 }
 }
 }
 
-namespace Mg_RestoreMusicExterns {
+namespace MgRestoreMusicExterns {
 extern "C" {
-void Mg_RestoreMusic(void)
+void mg_restore_music(void)
 {
-    Sound::PlaySub(0, MG_MUSIC_VOLUME_FULL, 0, FX32_CONST(127), 1);
-    if (gMgScene == 0) return;
-    if (Mg_GetMusicMode() != MG_MUSIC_MODE_TRACK) return;
-    Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
+    Sound::play_sub(0, MG_MUSIC_VOLUME_FULL, 0, FX32_CONST(127), 1);
+    if (g_mg_scene == 0) return;
+    if (mg_get_music_mode() != MG_MUSIC_MODE_TRACK) return;
+    Sound::load_and_set_music_layer1(mg_get_music_track());
 }
 }
 }
 
-namespace Mg_PlayJingleExterns {
+namespace MgPlayJingleExterns {
 extern "C" {
-void Mg_PlayJingle(void* id) {
-    if (gMgScene == 0) return;
-    Mg_GetMusicMode();
-    Sound::PlaySub((unsigned int)id, MG_MUSIC_VOLUME_DUCKED, MG_MUSIC_VOLUME_FULL, FX32_CONST(127), 1);
+void mg_play_jingle(void* id) {
+    if (g_mg_scene == 0) return;
+    mg_get_music_mode();
+    Sound::play_sub((unsigned int)id, MG_MUSIC_VOLUME_DUCKED, MG_MUSIC_VOLUME_FULL, FX32_CONST(127), 1);
 }
 }
 }
 
-namespace Mg_StartMusicExterns {
+namespace MgStartMusicExterns {
 extern "C" {
-void Mg_StartMusic(void) {
-    if (gMgScene == 0) return;
-    int r = Mg_GetMusicMode();
+void mg_start_music(void) {
+    if (g_mg_scene == 0) return;
+    int r = mg_get_music_mode();
     if (r == MG_MUSIC_MODE_OFF) {
-        Sound::StopLoadedMusic_Layer1(1);
+        Sound::stop_loaded_music_layer1(1);
         return;
     }
     if (r != MG_MUSIC_MODE_TRACK) return;
-    Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
+    Sound::load_and_set_music_layer1(mg_get_music_track());
 }
 }
 }
 
-namespace Mg_InitMusicExterns {
+namespace MgInitMusicExterns {
 extern "C" {
-void Mg_InitMusic(void) {
-    if (gMgScene == 0)
+void mg_init_music(void) {
+    if (g_mg_scene == 0)
         return;
-    if (Mg_GetMusicMode() == MG_MUSIC_MODE_OFF) {
-        Sound::StopLoadedMusic_Layer1(1);
-        if (gMgMenuRow.id != MG_PROFILE_SOUND)
+    if (mg_get_music_mode() == MG_MUSIC_MODE_OFF) {
+        Sound::stop_loaded_music_layer1(1);
+        if (g_mg_menu_row.id != MG_PROFILE_SOUND)
             return;
-        Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
+        Sound::load_and_set_music_layer1(mg_get_music_track());
         return;
     }
-    Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
+    Sound::load_and_set_music_layer1(mg_get_music_track());
 }
 }
 }
 
-void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
+void dScMgBase_c::paint_square(int cx, int cy, int colour, int size) {
     int oi;
     int x0;
     int ci0;
@@ -1543,12 +1543,12 @@ void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
                     continue;
                 if (xx >= MG_SCREEN_W)
                     continue;
-                if (yrow < -MG_SCREEN_H - sMgTopScreenYOffset)
+                if (yrow < -MG_SCREEN_H - s_mg_top_screen_y_offset)
                     continue;
-                if (yrow < -sMgTopScreenYOffset) {
-                    if (mBrushOnMain == 0)
+                if (yrow < -s_mg_top_screen_y_offset) {
+                    if (m_brush_on_main == 0)
                         continue;
-                    switch (mBrushLayer) {
+                    switch (m_brush_layer) {
                     case MG_BRUSH_BG0:
                         base = (int *)G2_GetBG0CharPtr();
                         break;
@@ -1563,13 +1563,13 @@ void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
                         break;
                     default: return;
                     }
-                    yy += sMgTopScreenYOffset + MG_SCREEN_H;
+                    yy += s_mg_top_screen_y_offset + MG_SCREEN_H;
                 } else {
                     if (yrow < 0)
                         continue;
                     if (yrow >= MG_SCREEN_H)
                         continue;
-                    switch (mBrushLayer) {
+                    switch (m_brush_layer) {
                     case MG_BRUSH_BG0:
                         base = (int *)G2S_GetBG0CharPtr();
                         break;
@@ -1586,10 +1586,10 @@ void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
                     }
                 }
                 cell = (int*)((char*)base + ((xx / 8 + (yy / 8) * MG_BG_TILES_PER_ROW) * MG_TILE_BYTES) + ((yy & MG_TILE_MASK) * MG_TILE_ROW_BYTES));
-                MI_CpuCopy32(cell, &sMgPaintWord, four);
+                MI_CpuCopy32(cell, &s_mg_paint_word, four);
                 sh = (xx & MG_TILE_MASK) << 2;
-                sMgPaintWord = (sMgPaintWord & (-1 ^ (m << sh))) | (colour << sh);
-                MI_CpuCopy32(&sMgPaintWord, cell, four);
+                s_mg_paint_word = (s_mg_paint_word & (-1 ^ (m << sh))) | (colour << sh);
+                MI_CpuCopy32(&s_mg_paint_word, cell, four);
             inc:;
             } while (++ci < size);
         }
@@ -1598,15 +1598,15 @@ void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
     } while (oi < size);
 }
 
-void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int size) {
+void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int size) {
     int dx, dy, adx, ady, err;
     int yy1;
     if (x0 == x1 && y0 == y1) {
-        PaintSquare(x0, y0, colour, size);
+        paint_square(x0, y0, colour, size);
         return;
     }
     yy1 = y1;
-    PaintSquare(x0, y0, colour, size);
+    paint_square(x0, y0, colour, size);
     dy = y1 - y0;
     dx = x1 - x0;
     adx = dx;
@@ -1617,7 +1617,7 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
         err = adx / 2;
         for (;;) {
             if (dx == 0) {
-                PaintSquare(x0, y0, colour, size);
+                paint_square(x0, y0, colour, size);
                 return;
             }
             if (dx > 0) {
@@ -1627,7 +1627,7 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
                     if (dy >= 0) y0++; else y0--;
                     err -= adx;
                 }
-                PaintSquare(x0, y0, colour, size);
+                paint_square(x0, y0, colour, size);
                 if (x0 == x1) return;
             } else {
                 err += ady;
@@ -1636,7 +1636,7 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
                     if (dy >= 0) y0++; else y0--;
                     err -= adx;
                 }
-                PaintSquare(x0, y0, colour, size);
+                paint_square(x0, y0, colour, size);
                 if (x0 == x1) return;
             }
         }
@@ -1644,7 +1644,7 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
         err = ady / 2;
         for (;;) {
             if (dy == 0) {
-                PaintSquare(x0, y0, colour, size);
+                paint_square(x0, y0, colour, size);
                 return;
             }
             if (dy > 0) {
@@ -1654,7 +1654,7 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
                     if (dx >= 0) x0++; else x0--;
                     err -= ady;
                 }
-                PaintSquare(x0, y0, colour, size);
+                paint_square(x0, y0, colour, size);
                 if (y0 == yy1) return;
             } else {
                 err += adx;
@@ -1663,7 +1663,7 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
                     if (dx >= 0) x0++; else x0--;
                     err -= ady;
                 }
-                PaintSquare(x0, y0, colour, size);
+                paint_square(x0, y0, colour, size);
                 if (y0 == yy1) return;
             }
         }
@@ -1672,32 +1672,32 @@ void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int si
 
 namespace DrawMenuExterns {
 extern "C" {
-int GetGameLanguage(void);
-void Mg_DrawSpriteList(OamAttr *list, int x, int y, Matrix2x2 *mtx);
+int get_game_language(void);
+void mg_draw_sprite_list(OamAttr *list, int x, int y, Matrix2x2 *mtx);
 }
 }
 
-void dScMgBase_c::DrawMenu() {
+void dScMgBase_c::draw_menu() {
     using namespace DrawMenuExterns;
     int extra[3];
     s16 *tbl[3];
     Matrix2x2 mtx;
     int i;
 
-    if (mTouchOptions.Draw() != 0)
+    if (m_touch_options.Draw() != 0)
         return;
 
-    extra[0] = *sMgMenuItem0SpritesByLanguage[GetGameLanguage()];
-    extra[1] = *sMgMenuItem1SpritesByLanguage[GetGameLanguage()];
-    extra[2] = *sMgMenuItem2SpritesByLanguage[GetGameLanguage()];
+    extra[0] = *s_mg_menu_item0_sprites_by_language[get_game_language()];
+    extra[1] = *s_mg_menu_item1_sprites_by_language[get_game_language()];
+    extra[2] = *s_mg_menu_item2_sprites_by_language[get_game_language()];
 
-    tbl[0] = &mMenuItem0X;
-    tbl[1] = &mMenuItem1X;
-    tbl[2] = &mMenuItem2X;
+    tbl[0] = &m_menu_item0_x;
+    tbl[1] = &m_menu_item1_x;
+    tbl[2] = &m_menu_item2_x;
 
     for (i = 0; i < MG_MENU_NUM_ITEMS; i++) {
-        if (i == mMenuCursor) {
-            int idx = (int)(((u32)mMenuCursorPhase << 0xf) >> 0x10) >> 4;
+        if (i == m_menu_cursor) {
+            int idx = (int)(((u32)m_menu_cursor_phase << 0xf) >> 0x10) >> 4;
             OamAttr *cursor = (OamAttr *)extra[i];
             s16 *pos;
             u16 v;
@@ -1716,26 +1716,26 @@ void dScMgBase_c::DrawMenu() {
 
             pos = tbl[i];
             do {
-                Mg_DrawSpriteListEntry(cursor, pos[0], pos[1], &mtx);
+                mg_draw_sprite_list_entry(cursor, pos[0], pos[1], &mtx);
                 v = cursor->attr3;
                 cursor++;
             } while (v != MG_OAM_LIST_END);
 
-            Mg_DrawSpriteList(sMgButtonFrameSprites, tbl[i][0], tbl[i][1], 0);
+            mg_draw_sprite_list(s_mg_button_frame_sprites, tbl[i][0], tbl[i][1], 0);
         } else {
             s16 *pos = tbl[i];
-            Mg_DrawSpriteList((OamAttr *)extra[i], pos[0], pos[1], 0);
-            Mg_DrawSpriteList(sMgButtonFrameSprites, pos[0], pos[1], 0);
+            mg_draw_sprite_list((OamAttr *)extra[i], pos[0], pos[1], 0);
+            mg_draw_sprite_list(s_mg_button_frame_sprites, pos[0], pos[1], 0);
         }
     }
 }
 
-namespace Mg_DrawSpriteListExterns {
+namespace MgDrawSpriteListExterns {
 extern "C" {
-extern "C" void Mg_DrawSpriteList(OamAttr *list, int x, int y, Matrix2x2 *mtx) {
+extern "C" void mg_draw_sprite_list(OamAttr *list, int x, int y, Matrix2x2 *mtx) {
     u16 attr3;
     do {
-        Mg_DrawSpriteListEntry(list, x, y, mtx);
+        mg_draw_sprite_list_entry(list, x, y, mtx);
         attr3 = list->attr3;
         list++;
     } while (attr3 != 0xffff);
@@ -1743,21 +1743,21 @@ extern "C" void Mg_DrawSpriteList(OamAttr *list, int x, int y, Matrix2x2 *mtx) {
 }
 }
 
-namespace Mg_DrawSpriteListEntryExterns {
+namespace MgDrawSpriteListEntryExterns {
 extern "C" {
-extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+extern void mg_render_sprite_on_mtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
 
-extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2 *mtx) {
+extern "C" void mg_draw_sprite_list_entry(GXOamAttr *entry, int x, int y, Matrix2x2 *mtx) {
     GXOamAttr attr = *entry;
-    if (gMgScene->GetDisplayMode() == MG_DISPLAY_D3D) {
+    if (g_mg_scene->get_display_mode() == MG_DISPLAY_D3D) {
         attr.charNo = (entry->charNo - 0x200) & 0x3ff;
     }
-    Mg_RenderSpriteOnMtx(&attr, x, y, 0, -1, mtx);
+    mg_render_sprite_on_mtx(&attr, x, y, 0, -1, mtx);
 }
 }
 }
 
-extern void StopMinigameMusicAndSounds(void *a);
+extern void stop_minigame_music_and_sounds(void *a);
 
 static inline short Abs(short v) {
     if (v < 0)
@@ -1765,156 +1765,156 @@ static inline short Abs(short v) {
     return v;
 }
 
-void dScMgBase_c::UpdateMenu() {
-    unsigned char idx = gActivePlayerSlot;
-    unsigned short flags = gPadDataPressed[idx * 2];
+void dScMgBase_c::update_menu() {
+    unsigned char idx = g_active_player_slot;
+    unsigned short flags = g_pad_data_pressed[idx * 2];
     int unlocked;
-    short touchPos[2];
+    short touch_pos[2];
     Short2 d0;
     Short2 d1;
     Short2 d2;
 
     if ((flags & PAD_KEY_UP) || (flags & PAD_KEY_DOWN) || (flags & PAD_KEY_LEFT) || (flags & PAD_KEY_RIGHT)) {
-        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
+        sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
     }
-    if (mTouchOptions.Update() != 0)
+    if (m_touch_options.Update() != 0)
         return;
 
-    ApproachLinear2(mMenuItem0X, MG_MENU_ITEM_REST_X, MG_MENU_ITEM_SLIDE);
-    ApproachLinear2(mMenuItem1X, MG_MENU_ITEM_REST_X, MG_MENU_ITEM_SLIDE);
-    ApproachLinear2(mMenuItem2Y, MG_MENU_ITEM2_REST_Y, MG_MENU_ITEM2_SLIDE);
+    approach_linear2(m_menu_item0_x, MG_MENU_ITEM_REST_X, MG_MENU_ITEM_SLIDE);
+    approach_linear2(m_menu_item1_x, MG_MENU_ITEM_REST_X, MG_MENU_ITEM_SLIDE);
+    approach_linear2(m_menu_item2_y, MG_MENU_ITEM2_REST_Y, MG_MENU_ITEM2_SLIDE);
 
-    idx = gActivePlayerSlot;
+    idx = g_active_player_slot;
     unlocked = 0;
-    if (gTouchInfo[idx].held != 0) {
-        unlocked = (gTouchInfo[idx].edge != 0);
+    if (g_touch_info[idx].held != 0) {
+        unlocked = (g_touch_info[idx].edge != 0);
     }
-    if (unlocked != 0 && mMenuCursor < 0) {
-        touchPos[0] = gTouchInfo[idx].x;
-        touchPos[1] = gTouchInfo[idx].y;
-        d0.SetDiff(touchPos, &mMenuItem0X);
-        d1.SetDiff(touchPos, &mMenuItem1X);
-        d2.SetDiff(touchPos, &mMenuItem2X);
+    if (unlocked != 0 && m_menu_cursor < 0) {
+        touch_pos[0] = g_touch_info[idx].x;
+        touch_pos[1] = g_touch_info[idx].y;
+        d0.set_diff(touch_pos, &m_menu_item0_x);
+        d1.set_diff(touch_pos, &m_menu_item1_x);
+        d2.set_diff(touch_pos, &m_menu_item2_x);
         if (Abs(d0.x) < MG_MENU_ITEM0_HALF_W && Abs(d0.y) < MG_MENU_ITEM0_HALF_H) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
-            mMenuCursor = MG_MENU_RESUME;
-            mMenuPickDelay = MG_MENU_PICK_DELAY;
+            sound_play_bank2_2_d(NCS_SE_SYS_TITLE_BUTTON);
+            m_menu_cursor = MG_MENU_RESUME;
+            m_menu_pick_delay = MG_MENU_PICK_DELAY;
         } else if (Abs(d1.x) < MG_BUTTON_HALF_W && Abs(d1.y) < MG_BUTTON_HALF_H) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
-            mMenuCursor = MG_MENU_QUIT;
-            mMenuPickDelay = 0;
+            sound_play_bank2_2_d(NCS_SE_SYS_TITLE_RETBUTTON);
+            m_menu_cursor = MG_MENU_QUIT;
+            m_menu_pick_delay = 0;
         } else if (Abs(d2.x) < MG_BUTTON_HALF_W && Abs(d2.y) < MG_BUTTON_HALF_H) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
-            mMenuCursor = MG_MENU_OPTIONS;
-            mMenuPickDelay = 0;
+            sound_play_bank2_2_d(NCS_SE_SYS_TITLE_BUTTON);
+            m_menu_cursor = MG_MENU_OPTIONS;
+            m_menu_pick_delay = 0;
         }
     }
 
-    if (mMenuCursor < 0)
+    if (m_menu_cursor < 0)
         return;
-    if (ApproachLinear(mMenuCursorPhase, MG_MENU_PHASE_MAX, MG_MENU_PHASE_STEP) == 0)
+    if (approach_linear(m_menu_cursor_phase, MG_MENU_PHASE_MAX, MG_MENU_PHASE_STEP) == 0)
         return;
-    if (ApproachLinear2(mMenuPickDelay, 0, 1) == 0)
+    if (approach_linear2(m_menu_pick_delay, 0, 1) == 0)
         return;
 
-    switch (mMenuCursor) {
+    switch (m_menu_cursor) {
     case MG_MENU_RESUME:
-        CloseMenu();
+        close_menu();
         return;
     case MG_MENU_QUIT:
-        dScene_c::SetFaders(&gSceneWipe);
-        gSceneWipe.SetType(1);
-        dScene_c::StartSceneFade(MG_QUIT_FADE_TYPE, 0, 0);
-        if (mQuitFadeStarted != 0)
+        dScene_c::set_faders(&g_scene_wipe);
+        g_scene_wipe.set_type(1);
+        dScene_c::start_scene_fade(MG_QUIT_FADE_TYPE, 0, 0);
+        if (m_quit_fade_started != 0)
             return;
-        StopMinigameMusicAndSounds((void *)MG_QUIT_SOUND_ARG);
-        mQuitFadeStarted = 1;
+        stop_minigame_music_and_sounds((void *)MG_QUIT_SOUND_ARG);
+        m_quit_fade_started = 1;
         return;
     case MG_MENU_OPTIONS:
-        mTouchOptions.Open();
-        mMenuCursor = -1;
-        mMenuCursorPhase = 0;
+        m_touch_options.open();
+        m_menu_cursor = -1;
+        m_menu_cursor_phase = 0;
         return;
     default:
-        CloseMenu();
+        close_menu();
         return;
     }
 }
 
-void dScMgBase_c::RestoreScreenFromMenu() {
-    gMainScreenLayers = 0;
-    gSubScreenLayers = 0;
+void dScMgBase_c::restore_screen_from_menu() {
+    g_main_screen_layers = 0;
+    g_sub_screen_layers = 0;
 
     REG_DISPCNT &= ~MG_DISPCNT_PLANES_MASK;
     REG_DISPCNT_SUB &= ~MG_DISPCNT_PLANES_MASK;
-    REG_POWCNT1 = (mSavedScreenSwap << 15) | (REG_POWCNT1 & ~MG_POWCNT1_SWAP_MASK);
-    GX_SetVisibleWnd(gMainScreenWindows);
-    GXS_SetVisibleWnd(gSubScreenWindows);
+    REG_POWCNT1 = (m_saved_screen_swap << 15) | (REG_POWCNT1 & ~MG_POWCNT1_SWAP_MASK);
+    GX_SetVisibleWnd(g_main_screen_windows);
+    GXS_SetVisibleWnd(g_sub_screen_windows);
 
-    GX_LoadBGPltt(mSavedBgPltt, MG_MENU_PLTT_OFFSET, MG_MENU_PLTT_SIZE);
+    GX_LoadBGPltt(m_saved_bg_pltt, MG_MENU_PLTT_OFFSET, MG_MENU_PLTT_SIZE);
 
-    GXS_LoadBGPltt((u16 *)mSavedBgPltt + MG_BG_PLTT_SIZE / 2, 0, MG_MENU_SUB_PLTT_SIZE);
+    GXS_LoadBGPltt((u16 *)m_saved_bg_pltt + MG_BG_PLTT_SIZE / 2, 0, MG_MENU_SUB_PLTT_SIZE);
 
-    if (GetDisplayMode() != MG_DISPLAY_D3D) {
-        MI_CpuCopy32(mSavedSubObjChars, (u8 *)G2S_GetOBJCharPtr() + MG_SUB_OBJ_MENU_OFFSET, MG_SUB_OBJ_MENU_SIZE);
+    if (get_display_mode() != MG_DISPLAY_D3D) {
+        MI_CpuCopy32(m_saved_sub_obj_chars, (u8 *)G2S_GetOBJCharPtr() + MG_SUB_OBJ_MENU_OFFSET, MG_SUB_OBJ_MENU_SIZE);
     }
 
-    gMainScreenLayers = mSavedMainBgBits;
-    gSubScreenLayers = mSavedSubBgBits;
+    g_main_screen_layers = m_saved_main_bg_bits;
+    g_sub_screen_layers = m_saved_sub_bg_bits;
 
-    if (GetDisplayMode() == MG_DISPLAY_D3D)
+    if (get_display_mode() == MG_DISPLAY_D3D)
         return;
 
-    GX_SetVisiblePlane(gMainScreenLayers);
-    GXS_SetVisiblePlane(gSubScreenLayers);
+    GX_SetVisiblePlane(g_main_screen_layers);
+    GXS_SetVisiblePlane(g_sub_screen_layers);
 }
 
 namespace CloseMenuExterns {
 extern "C" {
-extern void Enable3dEngines();
+extern void enable3_d_engines();
 }
 }
 
-void dScMgBase_c::CloseMenu() {
-    using CloseMenuExterns::Enable3dEngines;
-    RestoreMusicVolume();
-    mMenuOpen = 0;
-    mTouchOptions.Close();
-    int r = GetDisplayMode();
-    if (r != MG_DISPLAY_2D) Enable3dEngines();
+void dScMgBase_c::close_menu() {
+    using CloseMenuExterns::enable3_d_engines;
+    restore_music_volume();
+    m_menu_open = 0;
+    m_touch_options.Close();
+    int r = get_display_mode();
+    if (r != MG_DISPLAY_2D) enable3_d_engines();
 }
 
 namespace SaveScreenForMenuExterns {
 extern "C" {
-extern int GetGameLanguage(void);
+extern int get_game_language(void);
 }
 }
 
-void dScMgBase_c::SaveScreenForMenu() {
-    using SaveScreenForMenuExterns::GetGameLanguage;
-    if (GetDisplayMode() != MG_DISPLAY_2D)
-        Disable3dEngines();
+void dScMgBase_c::save_screen_for_menu() {
+    using SaveScreenForMenuExterns::get_game_language;
+    if (get_display_mode() != MG_DISPLAY_2D)
+        disable3_d_engines();
 
-    mSavedScreenSwap = GX_GetDispSelect();
+    m_saved_screen_swap = GX_GetDispSelect();
 
-    mSavedMainBgBits = gMainScreenLayers;
-    mSavedSubBgBits = gSubScreenLayers;
+    m_saved_main_bg_bits = g_main_screen_layers;
+    m_saved_sub_bg_bits = g_sub_screen_layers;
 
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    gMainScreenLayers = 0;
-    gSubScreenLayers = 0;
+    g_main_screen_layers = 0;
+    g_sub_screen_layers = 0;
 
     REG_DISPCNT &= ~MG_DISPCNT_PLANES_MASK;
     REG_DISPCNT_SUB &= ~MG_DISPCNT_PLANES_MASK;
     REG_DISPCNT &= ~MG_DISPCNT_WINDOWS_MASK;
     REG_DISPCNT_SUB &= ~MG_DISPCNT_WINDOWS_MASK;
 
-    MI_CpuCopy32((int *)(HW_BG_PLTT + MG_MENU_PLTT_OFFSET), mSavedBgPltt, MG_MENU_PLTT_SIZE);
-    MI_CpuCopy32((int *)HW_DB_BG_PLTT, (u16 *)mSavedBgPltt + MG_BG_PLTT_SIZE / 2, MG_MENU_SUB_PLTT_SIZE);
-    DC_FlushRange(mSavedBgPltt, MG_SAVED_PLTT_SIZE);
+    MI_CpuCopy32((int *)(HW_BG_PLTT + MG_MENU_PLTT_OFFSET), m_saved_bg_pltt, MG_MENU_PLTT_SIZE);
+    MI_CpuCopy32((int *)HW_DB_BG_PLTT, (u16 *)m_saved_bg_pltt + MG_BG_PLTT_SIZE / 2, MG_MENU_SUB_PLTT_SIZE);
+    DC_FlushRange(m_saved_bg_pltt, MG_SAVED_PLTT_SIZE);
 
-    GX_LoadBGPltt((const void *)sMgMenuBgPltt, MG_MENU_PLTT_OFFSET, MG_MENU_MAIN_PLTT_SIZE);
-    GXS_LoadBGPltt((const void *)sMgMenuSubBgPltt, 0, MG_MENU_SUB_PLTT_SIZE);
+    GX_LoadBGPltt((const void *)s_mg_menu_bg_pltt, MG_MENU_PLTT_OFFSET, MG_MENU_MAIN_PLTT_SIZE);
+    GXS_LoadBGPltt((const void *)s_mg_menu_sub_bg_pltt, 0, MG_MENU_SUB_PLTT_SIZE);
 
     {
         volatile unsigned short fill = 0;
@@ -1925,37 +1925,37 @@ void dScMgBase_c::SaveScreenForMenu() {
         MI_CpuFill16((char *)HW_DB_BG_PLTT, fill, MG_COLOR_BYTES);
     }
 
-    Message::OpenMessage(mSceneKind);
+    Message::open_message(m_scene_kind);
 
-    gMainScreenLayers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
+    g_sub_screen_layers = DISPLAY_LAYER_OBJ;
 
-    if (GetDisplayMode() != MG_DISPLAY_D3D) {
+    if (get_display_mode() != MG_DISPLAY_D3D) {
         int *vram = (int *)((u8 *)G2S_GetOBJCharPtr() + MG_SUB_OBJ_MENU_OFFSET);
-        MI_CpuCopy32(vram, mSavedSubObjChars, MG_SUB_OBJ_MENU_SIZE);
-        int idx = GetGameLanguage();
-        DecompressLZ16(sMgMenuScreenByLanguage[idx], vram);
-        DC_FlushRange(mSavedSubObjChars, MG_SUB_OBJ_MENU_SIZE);
+        MI_CpuCopy32(vram, m_saved_sub_obj_chars, MG_SUB_OBJ_MENU_SIZE);
+        int idx = get_game_language();
+        decompress_lz16(s_mg_menu_screen_by_language[idx], vram);
+        DC_FlushRange(m_saved_sub_obj_chars, MG_SUB_OBJ_MENU_SIZE);
     }
 }
 
-void dScMgBase_c::OpenMenu()
+void dScMgBase_c::open_menu()
 {
-    if (mMenuDisabled != 0) return;
-    DuckMusicVolume();
-    mMenuItem0X = MG_MENU_ITEM0_START_X;
-    mMenuItem0Y = MG_MENU_ITEM0_START_Y;
-    mMenuItem1X = MG_MENU_ITEM1_START_X;
-    mMenuItem1Y = MG_MENU_ITEM1_START_Y;
-    mMenuItem2X = MG_MENU_ITEM2_START_X;
-    mMenuItem2Y = MG_MENU_ITEM2_START_Y;
-    mPromptEnabled = 0;
-    mMenuOpen = 1;
-    mMenuCursor = -1;
-    mMenuCursorPhase = 0;
+    if (m_menu_disabled != 0) return;
+    duck_music_volume();
+    m_menu_item0_x = MG_MENU_ITEM0_START_X;
+    m_menu_item0_y = MG_MENU_ITEM0_START_Y;
+    m_menu_item1_x = MG_MENU_ITEM1_START_X;
+    m_menu_item1_y = MG_MENU_ITEM1_START_Y;
+    m_menu_item2_x = MG_MENU_ITEM2_START_X;
+    m_menu_item2_y = MG_MENU_ITEM2_START_Y;
+    m_prompt_enabled = 0;
+    m_menu_open = 1;
+    m_menu_cursor = -1;
+    m_menu_cursor_phase = 0;
 }
 
-void dScMgBase_c::InitBrush(char en, int mode, int base) {
+void dScMgBase_c::init_brush(char en, int mode, int base) {
     volatile unsigned short v0, v1, v2, v3, v4, v5, v6, v7;
     volatile unsigned short w0, w1, w2, w3, w4, w5, w6, w7;
     int val;
@@ -1963,17 +1963,17 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
     int off;
     void *t;
 
-    mBrushOnMain = en;
+    m_brush_on_main = en;
     i = 0;
     off = i;
-    mBrushLayer = mode;
+    m_brush_layer = mode;
     val = i;
     val += base << 12;
 
     for (; i < MG_BRUSH_ENTRIES; i++, val++, off += MG_BRUSH_ENTRY_BYTES) {
-        switch (mBrushLayer) {
+        switch (m_brush_layer) {
         case MG_BRUSH_BG0:
-            if (mBrushOnMain) {
+            if (m_brush_on_main) {
                 t = (char *)G2_GetBG0ScrPtr() + off;
                 MI_CpuFill16(t, v0 = val, MG_BRUSH_ENTRY_BYTES);
             }
@@ -1981,7 +1981,7 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
             MI_CpuFill16(t, v1 = val, MG_BRUSH_ENTRY_BYTES);
             break;
         case MG_BRUSH_BG1:
-            if (mBrushOnMain) {
+            if (m_brush_on_main) {
                 t = (char *)G2_GetBG1ScrPtr() + off;
                 MI_CpuFill16(t, v2 = val, MG_BRUSH_ENTRY_BYTES);
             }
@@ -1989,7 +1989,7 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
             MI_CpuFill16(t, v3 = val, MG_BRUSH_ENTRY_BYTES);
             break;
         case MG_BRUSH_BG2:
-            if (mBrushOnMain) {
+            if (m_brush_on_main) {
                 t = (char *)G2_GetBG2ScrPtr() + off;
                 MI_CpuFill16(t, v4 = val, MG_BRUSH_ENTRY_BYTES);
             }
@@ -1997,7 +1997,7 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
             MI_CpuFill16(t, v5 = val, MG_BRUSH_ENTRY_BYTES);
             break;
         case MG_BRUSH_BG3:
-            if (mBrushOnMain) {
+            if (m_brush_on_main) {
                 t = (char *)G2_GetBG3ScrPtr() + off;
                 MI_CpuFill16(t, v6 = val, MG_BRUSH_ENTRY_BYTES);
             }
@@ -2009,9 +2009,9 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
         }
     }
 
-    switch (mBrushLayer) {
+    switch (m_brush_layer) {
     case MG_BRUSH_BG0:
-        if (mBrushOnMain) {
+        if (m_brush_on_main) {
             t = G2_GetBG0CharPtr();
             w0 = 0;
             MI_CpuFill16(t, w0, MG_BRUSH_CHAR_BYTES);
@@ -2021,7 +2021,7 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
         MI_CpuFill16(t, w1, MG_BRUSH_CHAR_BYTES);
         break;
     case MG_BRUSH_BG1:
-        if (mBrushOnMain) {
+        if (m_brush_on_main) {
             t = G2_GetBG1CharPtr();
             w2 = 0;
             MI_CpuFill16(t, w2, MG_BRUSH_CHAR_BYTES);
@@ -2031,7 +2031,7 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
         MI_CpuFill16(t, w3, MG_BRUSH_CHAR_BYTES);
         break;
     case MG_BRUSH_BG2:
-        if (mBrushOnMain) {
+        if (m_brush_on_main) {
             t = G2_GetBG2CharPtr();
             w4 = 0;
             MI_CpuFill16(t, w4, MG_BRUSH_CHAR_BYTES);
@@ -2041,7 +2041,7 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
         MI_CpuFill16(t, w5, MG_BRUSH_CHAR_BYTES);
         break;
     case MG_BRUSH_BG3:
-        if (mBrushOnMain) {
+        if (m_brush_on_main) {
             t = (void *)G2_GetBG3CharPtr();
             w6 = 0;
             MI_CpuFill16(t, w6, MG_BRUSH_CHAR_BYTES);
@@ -2054,11 +2054,11 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
         return;
     }
 
-    GX_LoadBGPltt(&sMgBrushPalette, base << 5, MG_PALETTE_BYTES);
-    GXS_LoadBGPltt(&sMgBrushPalette, base << 5, MG_PALETTE_BYTES);
+    GX_LoadBGPltt(&s_mg_brush_palette, base << 5, MG_PALETTE_BYTES);
+    GXS_LoadBGPltt(&s_mg_brush_palette, base << 5, MG_PALETTE_BYTES);
 }
 
-namespace Mg_CopySpriteListExterns {
+namespace MgCopySpriteListExterns {
 extern "C" {
 typedef struct Item {
     u32 attr01;
@@ -2068,7 +2068,7 @@ typedef struct Item {
     u32 attr3 : 16;
 } Item;
 
-int Mg_CopySpriteList(Item *src, Item *dst, int add) {
+int mg_copy_sprite_list(Item *src, Item *dst, int add) {
     int n = 1;
     int i;
     for (i = 0; i < MG_OAM_LIST_MAX; i++) {
@@ -2093,44 +2093,44 @@ namespace OAM {
 void Render(bool draw, OamAttr *obj, int px, int py, int pal, int prio, Matrix2x2 *mtx);
 void Render(bool, OamAttr *, int, int, int, int, int, int, int, int);
 int Render(bool, OamAttr *, int, int, int, int, int, int);
-void RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority);
+void render_sub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority);
 }
 
-namespace Hud_RenderSpriteExterns {
+namespace HudRenderSpriteExterns {
 extern "C" {
 extern "C" {
-void Hud_RenderSprite(OamAttr *attr, int x, int y, int palette, int priority) {
-    dScMgBase_c *scene = gMgScene;
+void hud_render_sprite(OamAttr *attr, int x, int y, int palette, int priority) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
             OAM::Render(0, attr, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
-    OAM::RenderSub(attr, x, y, palette, priority);
+    OAM::render_sub(attr, x, y, palette, priority);
 }
 }
 }
 }
 
-namespace Mg_RenderSubSpriteScaledExterns {
+namespace MgRenderSubSpriteScaledExterns {
 extern "C" {
 extern "C" {
 struct OamAttr;
 }
 
-extern "C" int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4, int a5,
+extern "C" int mg_render_sub_sprite_scaled(void *a0, int a1, int a2, int a3, int a4, int a5,
                                         unsigned short a6) {
-    dScMgBase_c *scene = gMgScene;
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return 0;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 0)
                 return 0;
             return OAM::Render(0, (::OamAttr *)a0, a1, a2, a3, a4, a5, a6);
         }
@@ -2140,15 +2140,15 @@ extern "C" int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4
 }
 }
 
-namespace Mg_RenderSubSpritePalMtxExterns {
+namespace MgRenderSubSpritePalMtxExterns {
 extern "C" {
-void Mg_RenderSubSpritePalMtx(void *attr, int x, int y, int palette, int priority, Matrix2x2 *mtx) {
-    dScMgBase_c *scene = gMgScene;
+void mg_render_sub_sprite_pal_mtx(void *attr, int x, int y, int palette, int priority, Matrix2x2 *mtx) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
             OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
             return;
@@ -2159,15 +2159,15 @@ void Mg_RenderSubSpritePalMtx(void *attr, int x, int y, int palette, int priorit
 }
 }
 
-namespace Mg_RenderSubSpriteMtxExterns {
+namespace MgRenderSubSpriteMtxExterns {
 extern "C" {
-void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *m) {
-    dScMgBase_c *scene = gMgScene;
+void mg_render_sub_sprite_mtx(OamAttr *a, int b, int c, Matrix2x2 *m) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
             OAM::Render(false, a, b, c, -1, -1, m);
             return;
@@ -2181,13 +2181,13 @@ void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *m) {
 namespace RenderOamMainScreenExterns {
 extern "C" {
 extern "C" {
-extern "C" void RenderOamMainScreen(OamAttr *oam, int x, int y, int palette, int priority) {
-    dScMgBase_c *scene = gMgScene;
+extern "C" void render_oam_main_screen(OamAttr *oam, int x, int y, int palette, int priority) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 1)
                 return;
             OAM::Render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
             return;
@@ -2199,16 +2199,16 @@ extern "C" void RenderOamMainScreen(OamAttr *oam, int x, int y, int palette, int
 }
 }
 
-namespace Mg_RenderMainSpriteScaledExterns {
+namespace MgRenderMainSpriteScaledExterns {
 extern "C" {
-extern "C" int Mg_RenderMainSpriteScaled(OamAttr *a0, int a1, int a2, int a3, int a4, int a5,
+extern "C" int mg_render_main_sprite_scaled(OamAttr *a0, int a1, int a2, int a3, int a4, int a5,
                                          unsigned short a6) {
-    dScMgBase_c *scene = gMgScene;
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return 0;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 1)
                 return 0;
             return OAM::Render(0, a0, a1, a2, a3, a4, a5, a6);
         }
@@ -2218,16 +2218,16 @@ extern "C" int Mg_RenderMainSpriteScaled(OamAttr *a0, int a1, int a2, int a3, in
 }
 }
 
-namespace Mg_RenderMainSpritePalMtxExterns {
+namespace MgRenderMainSpritePalMtxExterns {
 extern "C" {
-void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int priority,
+void mg_render_main_sprite_pal_mtx(void *attr, int x, int y, int palette, int priority,
                                Matrix2x2 *mtx) {
-    dScMgBase_c *scene = gMgScene;
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 1)
                 return;
             OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
             return;
@@ -2240,12 +2240,12 @@ void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int priori
 
 namespace DrawOamSpriteExterns {
 extern "C" {
-extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx) {
-    dScMgBase_c *scene = gMgScene;
+extern "C" void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-        if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+    if (scene->m_menu_open == 0 && scene->get_display_mode() == MG_DISPLAY_D3D) {
+        if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen != 1)
             return;
         OAM::Render(false, attr, x, y, -1, -1, mtx);
         return;
@@ -2255,17 +2255,17 @@ extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx) {
 }
 }
 
-namespace Mg_RenderSpriteBothExterns {
+namespace MgRenderSpriteBothExterns {
 extern "C" {
 extern "C" {
-void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4) {
-    dScMgBase_c *scene = gMgScene;
+void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
-                OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + sMgTopScreenYOffset, a3, a4, FX32_ONE, FX32_ONE, 0,
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen == 1) {
+                OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, a4, FX32_ONE, FX32_ONE, 0,
                             -1);
                 return;
             }
@@ -2273,27 +2273,27 @@ void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4) {
             return;
         }
     }
-    OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + sMgTopScreenYOffset, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
-    OAM::RenderSub(a0, a1, a2, a3, a4);
+    OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::render_sub(a0, a1, a2, a3, a4);
 }
 }
 }
 }
 
-namespace Mg_RenderSpriteBothScaledExterns {
+namespace MgRenderSpriteBothScaledExterns {
 extern "C" {
 extern "C" {
-extern int sMgTopScreenYOffset;
+extern int s_mg_top_screen_y_offset;
 }
 
-extern "C" int Mg_RenderSpriteBothScaled(OamAttr *a0, int a1, int a2, int a3, int a4, fx32 a5,
+extern "C" int mg_render_sprite_both_scaled(OamAttr *a0, int a1, int a2, int a3, int a4, fx32 a5,
                                          int a6) {
-    dScMgBase_c *scene = gMgScene;
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return 0;
-    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-        if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
-            int hp = sMgTopScreenYOffset;
+    if (scene->m_menu_open == 0 && scene->get_display_mode() == MG_DISPLAY_D3D) {
+        if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen == 1) {
+            int hp = s_mg_top_screen_y_offset;
             if (a2 >= -0x100 - hp && a2 < -hp) {
                 return OAM::Render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
             }
@@ -2302,7 +2302,7 @@ extern "C" int Mg_RenderSpriteBothScaled(OamAttr *a0, int a1, int a2, int a3, in
             }
         }
     } else {
-        int hp = sMgTopScreenYOffset;
+        int hp = s_mg_top_screen_y_offset;
         if (a2 >= -0x100 - hp && a2 < -hp) {
             return OAM::Render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
         }
@@ -2317,14 +2317,14 @@ extern "C" int Mg_RenderSpriteBothScaled(OamAttr *a0, int a1, int a2, int a3, in
 
 namespace RenderOamBothScreensExterns {
 extern "C" {
-void RenderOamBothScreens(void *attr, int x, int y, int palette, int priority, Matrix2x2 *mtx) {
-    dScMgBase_c *scene = gMgScene;
+void render_oam_both_screens(void *attr, int x, int y, int palette, int priority, Matrix2x2 *mtx) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
-                OAM::Render(false, (OamAttr *)attr, x, y  + MG_SCREEN_H + sMgTopScreenYOffset, palette,
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen == 1) {
+                OAM::Render(false, (OamAttr *)attr, x, y  + MG_SCREEN_H + s_mg_top_screen_y_offset, palette,
                             priority, mtx);
                 return;
             }
@@ -2332,78 +2332,78 @@ void RenderOamBothScreens(void *attr, int x, int y, int palette, int priority, M
             return;
         }
     }
-    OAM::Render(false, (OamAttr *)attr, x, y  + MG_SCREEN_H + sMgTopScreenYOffset, palette, priority, mtx);
+    OAM::Render(false, (OamAttr *)attr, x, y  + MG_SCREEN_H + s_mg_top_screen_y_offset, palette, priority, mtx);
     OAM::Render(true, (OamAttr *)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
-namespace Mg_RenderSpriteBothPalMtxExterns {
+namespace MgRenderSpriteBothPalMtxExterns {
 extern "C" {
-void Mg_RenderSpriteBothPalMtx(OamAttr *a0, int a1, int a2, int a3, Matrix2x2 *a4) {
-    dScMgBase_c *scene = gMgScene;
+void mg_render_sprite_both_pal_mtx(OamAttr *a0, int a1, int a2, int a3, Matrix2x2 *a4) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
-                OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + sMgTopScreenYOffset, a3, -1, a4);
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen == 1) {
+                OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, -1, a4);
                 return;
             }
             OAM::Render(0, a0, a1, a2, a3, -1, a4);
             return;
         }
     }
-    OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + sMgTopScreenYOffset, a3, -1, a4);
+    OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, -1, a4);
     OAM::Render(1, a0, a1, a2, a3, -1, a4);
 }
 }
 }
 
-namespace Mg_RenderSpriteBothMtxExterns {
+namespace MgRenderSpriteBothMtxExterns {
 extern "C" {
-void Mg_RenderSpriteBothMtx(OamAttr *a0, int a1, int a2, Matrix2x2 *a3) {
-    dScMgBase_c *scene = gMgScene;
+void mg_render_sprite_both_mtx(OamAttr *a0, int a1, int a2, Matrix2x2 *a3) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
-            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
-                OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + sMgTopScreenYOffset, -1, -1, a3);
+    if (scene->m_menu_open == 0) {
+        if (scene->get_display_mode() == MG_DISPLAY_D3D) {
+            if (((dScMgD3DBase_c *)g_mg_scene)->m_draw_sub_screen == 1) {
+                OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + s_mg_top_screen_y_offset, -1, -1, a3);
                 return;
             }
             OAM::Render(0, a0, a1, a2, -1, -1, a3);
             return;
         }
     }
-    OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + sMgTopScreenYOffset, -1, -1, a3);
+    OAM::Render(0, a0, a1, a2  + MG_SCREEN_H + s_mg_top_screen_y_offset, -1, -1, a3);
     OAM::Render(1, a0, a1, a2, -1, -1, a3);
 }
 }
 }
 
-namespace Mg_GetTopScreenYOffsetExterns {
+namespace MgGetTopScreenYOffsetExterns {
 extern "C" {
-int Mg_GetTopScreenYOffset(void) {
-    return sMgTopScreenYOffset;
+int mg_get_top_screen_y_offset(void) {
+    return s_mg_top_screen_y_offset;
 }
 }
 }
 
-namespace Mg_SetTopScreenYOffsetExterns {
+namespace MgSetTopScreenYOffsetExterns {
 extern "C" {
-void Mg_SetTopScreenYOffset(int v) {
-    sMgTopScreenYOffset = v;
+void mg_set_top_screen_y_offset(int v) {
+    s_mg_top_screen_y_offset = v;
 }
 }
 }
 
-int dScMgBase_c::GetDisplayMode()
+int dScMgBase_c::get_display_mode()
 {
     return MG_DISPLAY_2D;
 }
 
-void dScMgBase_c::OnPendingDestroy()
+void dScMgBase_c::on_pending_destroy()
 {
 }
 
@@ -2412,7 +2412,7 @@ s32 dScMgBase_c::Render()
     return 1;
 }
 
-int dScMgBase_c::BeforeRender()
+int dScMgBase_c::before_render()
 {
     int i;
     MgBanner *p;
@@ -2421,41 +2421,41 @@ int dScMgBase_c::BeforeRender()
     int j;
     MgFx *fx;
 
-    if (dScene_c::BeforeRender() == 0)
+    if (dScene_c::before_render() == 0)
         return 0;
 
-    if (mMenuOpen != 0) {
-        DrawMenu();
+    if (m_menu_open != 0) {
+        draw_menu();
         return 0;
     }
 
-    if (mStateController.mSuspended == 0) {
-        p = gMgBanners;
+    if (m_state_controller.m_suspended == 0) {
+        p = g_mg_banners;
         for (i = 0; i < MG_NUM_BANNERS; i++, p++) {
-            if (p->mFileIndex == MG_BANNER_NONE)
+            if (p->m_file_index == MG_BANNER_NONE)
                 continue;
-            if (p->mGfxSlot != 0)
+            if (p->m_gfx_slot != 0)
                 continue;
-            Banner_Draw(p);
+            banner_draw(p);
         }
-        p2 = gMgBanners;
+        p2 = g_mg_banners;
         for (i2 = 0; i2 < MG_NUM_BANNERS; i2++, p2++) {
-            if (p2->mFileIndex == MG_BANNER_NONE)
+            if (p2->m_file_index == MG_BANNER_NONE)
                 continue;
-            if (p2->mGfxSlot == 0)
+            if (p2->m_gfx_slot == 0)
                 continue;
-            Banner_Draw(p2);
+            banner_draw(p2);
         }
-        mStateController.Render();
+        m_state_controller.Render();
     }
 
-    fx = sMgFxPool;
+    fx = s_mg_fx_pool;
     for (j = 0; j < MG_NUM_FX; j++, fx++) {
-        if (sMgFxPool[j].mTimer != 0)
-            Mg_DrawFx(fx);
+        if (s_mg_fx_pool[j].m_timer != 0)
+            mg_draw_fx(fx);
     }
 
-    DrawPrompt();
+    draw_prompt();
     return 1;
 }
 
@@ -2464,181 +2464,181 @@ s32 dScMgBase_c::Behavior()
     return 1;
 }
 
-int dScMgBase_c::BeforeBehavior()
+int dScMgBase_c::before_behavior()
 {
     int mode;
     unsigned short flags;
 
-    if (dScene_c::BeforeBehavior() == 0)
+    if (dScene_c::before_behavior() == 0)
         return 0;
 
-    if (gSceneFader->IsAtStart()) {
-        mode = gActivePlayerSlot;
-        flags = gPadDataPressed[mode * 2];
+    if (g_scene_fader->is_at_start()) {
+        mode = g_active_player_slot;
+        flags = g_pad_data_pressed[mode * 2];
         if ((flags & PAD_BUTTON_START) || (flags & PAD_BUTTON_SELECT) || (flags & PAD_BUTTON_A) || (flags & PAD_BUTTON_B)) {
-            if (mMenuOpen != 0) {
-                if (mMenuCursor < 0) {
-                    if (mTouchOptions.IsIdle())
-                        CloseMenu();
+            if (m_menu_open != 0) {
+                if (m_menu_cursor < 0) {
+                    if (m_touch_options.is_idle())
+                        close_menu();
                 }
             } else {
-                if (gTouchInfo[mode].held == 0)
-                    OpenMenu();
+                if (g_touch_info[mode].held == 0)
+                    open_menu();
             }
         }
     }
 
-    if (mMenuOpen != 0) {
-        UpdateMenu();
+    if (m_menu_open != 0) {
+        update_menu();
         return 0;
     }
-    if (mMenuScreenSaved != 0)
+    if (m_menu_screen_saved != 0)
         return 0;
 
-    if (mStateController.mSuspended == 0) {
+    if (m_state_controller.m_suspended == 0) {
         int i;
         MgBanner *g;
-        mStateController.Behavior();
-        g = gMgBanners;
+        m_state_controller.Behavior();
+        g = g_mg_banners;
         for (i = 0; i < MG_NUM_BANNERS; i++) {
-            if (g->mFileIndex != MG_BANNER_NONE)
-                Banner_Update(g);
+            if (g->m_file_index != MG_BANNER_NONE)
+                banner_update(g);
             g++;
         }
     }
 
     {
         int j;
-        MgFx *p = sMgFxPool;
-        MgFx *base = sMgFxPool;
+        MgFx *p = s_mg_fx_pool;
+        MgFx *base = s_mg_fx_pool;
         for (j = 0; j < MG_NUM_FX; j++) {
-            if (base[j].mTimer != 0)
-                Mg_UpdateFx(p);
+            if (base[j].m_timer != 0)
+                mg_update_fx(p);
             p++;
         }
     }
 
-    if (mRunDuringFade == 0) {
-        if (gSceneFader->IsAtStart() == 0)
+    if (m_run_during_fade == 0) {
+        if (g_scene_fader->is_at_start() == 0)
             return 0;
     }
 
-    ApproachLinear(mCreditsShown, mCredits, gFrameStep);
+    approach_linear(m_credits_shown, m_credits, g_frame_step);
 
-    mFrameCounter++;
-    if (mFrameCounter >= MG_FRAME_CYCLE)
-        mFrameCounter = 0;
+    m_frame_counter++;
+    if (m_frame_counter >= MG_FRAME_CYCLE)
+        m_frame_counter = 0;
 
     return 1;
 }
 
-void dScMgBase_c::AfterCleanupResources(u32 vfSuccess)
+void dScMgBase_c::after_cleanup_resources(u32 vf_success)
 {
-    if (vfSuccess == FBASE_PROCESS_SUCCESS) {
-        if (gMgMenuRow.ownRecords == 0)
-            Mg_CommitRecords();
-        gGraphCallback = 0;
-        sMgGraphCallback.mScene = 0;
-        FreeGfxSlotsById(MG_BANNER_NONE);
-        if (sMgWorkBuffer != 0) {
-            ::operator delete[](sMgWorkBuffer);
-            sMgWorkBuffer = 0;
+    if (vf_success == FBASE_PROCESS_SUCCESS) {
+        if (g_mg_menu_row.own_records == 0)
+            mg_commit_records();
+        g_graph_callback = 0;
+        s_mg_graph_callback.m_scene = 0;
+        free_gfx_slots_by_id(MG_BANNER_NONE);
+        if (s_mg_work_buffer != 0) {
+            ::operator delete[](s_mg_work_buffer);
+            s_mg_work_buffer = 0;
         }
-        if (mMenuOpen != 0) {
-            RestoreMusicVolume();
-            Sound::StopLoadedMusic_Layer1(1);
+        if (m_menu_open != 0) {
+            restore_music_volume();
+            Sound::stop_loaded_music_layer1(1);
         }
-        Mg_FreeBannerFiles();
+        mg_free_banner_files();
     }
-    dScene_c::AfterCleanupResources(vfSuccess);
+    dScene_c::after_cleanup_resources(vf_success);
 }
 
-void dScMgBase_c::AfterInitResources(u32 vfSuccess)
+void dScMgBase_c::after_init_resources(u32 vf_success)
 {
-    InitMainScreenBg();
-    LoadFont(MG_FONT_ID);
-    Mg_InitMusic();
-    dScene_c::AfterInitResources(vfSuccess);
+    init_main_screen_bg();
+    load_font(MG_FONT_ID);
+    mg_init_music();
+    dScene_c::after_init_resources(vf_success);
 }
 
-void Mg_ResetBannerLayout(void);
+void mg_reset_banner_layout(void);
 
-bool dScMgBase_c::BeforeInitResources()
+bool dScMgBase_c::before_init_resources()
 {
-    if (dScene_c::BeforeInitResources() == 0) return 0;
-    if (GetDisplayMode() == MG_DISPLAY_2D)
-        Disable3dEngines();
+    if (dScene_c::before_init_resources() == 0) return 0;
+    if (get_display_mode() == MG_DISPLAY_2D)
+        disable3_d_engines();
     else
-        Enable3dEngines();
-    mMusicTrack = gMgMenuRow.musicTrack;
-    if (sMgWorkBuffer == 0)
-        sMgWorkBuffer = ::operator new[](MG_WORK_BUFFER_SIZE);
-    if (gMgScene != 0)
-        gMgScene->mUnusedHudWord = 0;
-    mHudScore = 0;
-    mBestHudScore = 0;
-    mNewRecord = 0;
-    Mg_ResetBannerLayout();
-    InitEngines();
-    Mg_LoadBannerFiles();
-    dScene_c::SetFaders(&gSceneWipe);
-    gSceneWipe.SetType(0);
-    gMainScreenWindows = 0;
-    gSubScreenWindows = 0;
-    InitSubScreenBg();
+        enable3_d_engines();
+    m_music_track = g_mg_menu_row.music_track;
+    if (s_mg_work_buffer == 0)
+        s_mg_work_buffer = ::operator new[](MG_WORK_BUFFER_SIZE);
+    if (g_mg_scene != 0)
+        g_mg_scene->m_unused_hud_word = 0;
+    m_hud_score = 0;
+    m_best_hud_score = 0;
+    m_new_record = 0;
+    mg_reset_banner_layout();
+    init_engines();
+    mg_load_banner_files();
+    dScene_c::set_faders(&g_scene_wipe);
+    g_scene_wipe.set_type(0);
+    g_main_screen_windows = 0;
+    g_sub_screen_windows = 0;
+    init_sub_screen_bg();
     return 1;
 }
 
-namespace Mg_ResumeSharedStateExterns {
+namespace MgResumeSharedStateExterns {
 extern "C" {
-void Mg_ResumeSharedState(void)
+void mg_resume_shared_state(void)
 {
-    dScMgBase_c *scene = gMgScene;
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0) return;
-    scene->mStateController.mSuspended = 0;
+    scene->m_state_controller.m_suspended = 0;
 }
 }
 }
 
-namespace Mg_SetSharedStateExterns {
+namespace MgSetSharedStateExterns {
 extern "C" {
-extern "C" void Mg_SetSharedState(s32 state) {
-    dScMgBase_c *scene = gMgScene;
+extern "C" void mg_set_shared_state(s32 state) {
+    dScMgBase_c *scene = g_mg_scene;
     if (!scene)
         return;
-    scene->mStateController.SetState(state);
-    gMgScene->mRecordRevealTimer = 0;
+    scene->m_state_controller.set_state(state);
+    g_mg_scene->m_record_reveal_timer = 0;
 }
 }
 }
 
 namespace FreeGfxSlotsByIdExterns {
 extern "C" {
-extern MgBanner gMgBanners[];
+extern MgBanner g_mg_banners[];
 
-void FreeGfxSlotsById(int arg)
+void free_gfx_slots_by_id(int arg)
 {
   int i;
   MgBanner *p;
   i = arg;
   if (i == MG_BANNER_NONE)
   {
-    p = gMgBanners;
+    p = g_mg_banners;
     for (i = 0; i < MG_NUM_BANNERS; i++)
     {
-        if (p->mFileIndex != MG_BANNER_NONE) {
-            Banner_Free(p);
+        if (p->m_file_index != MG_BANNER_NONE) {
+            banner_free(p);
         }
       p++;
     }
   }
   else
   {
-    p = gMgBanners;
+    p = g_mg_banners;
     for (i = 0; i < MG_NUM_BANNERS; i++)
     {
-        if (arg == p->mFileIndex) {
-            Banner_Free(p);
+        if (arg == p->m_file_index) {
+            banner_free(p);
         }
       p++;
     }
@@ -2647,44 +2647,44 @@ void FreeGfxSlotsById(int arg)
 }
 }
 
-namespace Mg_CheckBannerButtonExterns {
+namespace MgCheckBannerButtonExterns {
 extern "C" {
 struct Vec2 {
     short x;
     short y;
 };
 
-extern MgBanner gMgBanners[3];
+extern MgBanner g_mg_banners[3];
 
-int Mg_CheckBannerButton(int arg) {
-    int idx = gActivePlayerSlot;
+int mg_check_banner_button(int arg) {
+    int idx = g_active_player_slot;
     int flag = 0;
     int i;
 
-    if (gTouchInfo[idx].held != 0) {
-        if (gTouchInfo[idx].edge != 0)
+    if (g_touch_info[idx].held != 0) {
+        if (g_touch_info[idx].edge != 0)
             flag = 1;
     }
 
     if (flag) {
-        MgBanner *o = gMgBanners;
-        int cx = gTouchInfo[idx].x;
-        int cy = gTouchInfo[idx].y;
+        MgBanner *o = g_mg_banners;
+        int cx = g_touch_info[idx].x;
+        int cy = g_touch_info[idx].y;
         for (i = 0; i < MG_NUM_BANNERS; i++, o++) {
-            if (arg == o->mFileIndex && o->mArrived != 0) {
+            if (arg == o->m_file_index && o->m_arrived != 0) {
                 volatile struct Vec2 pos;
                 int dx, dy;
                 short ty;
-                pos.x = o->mX;
-                ty = o->mY;
+                pos.x = o->m_x;
+                ty = o->m_y;
                 dx = pos.x - cx;
                 pos.y = ty;
                 dy = pos.y - cy;
                 if (dx <= MG_BUTTON_HALF_W && dx >= -MG_BUTTON_HALF_W && dy <= MG_BUTTON_HALF_H && dy >= -MG_BUTTON_HALF_H) {
-                    if (sMgBannerButtonsArmed != 0) {
-                        Banner_Press(o);
+                    if (s_mg_banner_buttons_armed != 0) {
+                        banner_press(o);
                         if ((unsigned int)(arg - 1) <= 1) {
-                            gMgScene->mMenuDisabled = 1;
+                            g_mg_scene->m_menu_disabled = 1;
                         }
                     }
                 }
@@ -2692,14 +2692,14 @@ int Mg_CheckBannerButton(int arg) {
         }
     } else {
         int j;
-        MgBanner *o = gMgBanners;
+        MgBanner *o = g_mg_banners;
         for (j = 0; j < MG_NUM_BANNERS; j++, o++) {
-            if (arg == o->mFileIndex) {
-                if (Banner_IsPressFinished(o) != 0) {
+            if (arg == o->m_file_index) {
+                if (banner_is_press_finished(o) != 0) {
                     if (arg == MG_BANNER_GIVE_UP) {
                     } else if (arg == MG_BANNER_QUIT) {
                     } else {
-                        sMgBannerButtonsArmed = 1;
+                        s_mg_banner_buttons_armed = 1;
                     }
                     return 1;
                 }
@@ -2711,15 +2711,15 @@ int Mg_CheckBannerButton(int arg) {
 }
 }
 
-namespace Mg_ShowBannerExterns {
+namespace MgShowBannerExterns {
 extern "C" {
-extern struct MgBanner gMgBanners[];
+extern struct MgBanner g_mg_banners[];
 
-void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6) {
+void mg_show_banner(int c, int a1, int a2, int a3, int arg5, short arg6) {
     int i;
     for (i = 0; i < MG_NUM_BANNERS; i++) {
-        if (gMgBanners[i].mFileIndex == MG_BANNER_NONE) {
-            Banner_Init(&gMgBanners[i], c, a1, a2, a3, arg5, arg6);
+        if (g_mg_banners[i].m_file_index == MG_BANNER_NONE) {
+            banner_init(&g_mg_banners[i], c, a1, a2, a3, arg5, arg6);
             return;
         }
     }
@@ -2727,17 +2727,17 @@ void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6) {
 }
 }
 
-namespace Mg_ResetOverlaysExterns {
+namespace MgResetOverlaysExterns {
 extern "C" {
-void Mg_ResetOverlays(void) {
-    FreeGfxSlotsById(MG_BANNER_NONE);
+void mg_reset_overlays(void) {
+    free_gfx_slots_by_id(MG_BANNER_NONE);
     int i = 0;
     do {
-        sMgFxPool[i].mTimer = 0;
+        s_mg_fx_pool[i].m_timer = 0;
         i++;
     } while (i < MG_NUM_FX);
     int j = 0;
-    unsigned char *p = sMgBannerGfxSlotUsed;
+    unsigned char *p = s_mg_banner_gfx_slot_used;
     do {
         j++;
         *p++ = 0;
@@ -2748,50 +2748,50 @@ void Mg_ResetOverlays(void) {
 
 namespace DrawBlinkSpriteExterns {
 extern "C" {
-extern s32 GetGameLanguage(void);
-extern void Hud_RenderSprite(OamAttr *fn, s32 a, s32 b, s32 r3arg, s32 stack_arg);
+extern s32 get_game_language(void);
+extern void hud_render_sprite(OamAttr *fn, s32 a, s32 b, s32 r3arg, s32 stack_arg);
 }
 }
 
-void dScMgBase_c::DrawBlinkSprite(s32 x, s32 y) {
+void dScMgBase_c::draw_blink_sprite(s32 x, s32 y) {
     using namespace DrawBlinkSpriteExterns;
-    s32 frame = mFrameCounter;
+    s32 frame = m_frame_counter;
     s32 word = (frame < MG_FRAME_CYCLE / 2) ? MG_SPR_BLINK_A : MG_SPR_BLINK_B;
-    s32 language = GetGameLanguage();
-    OamAttr **table = sMgSpriteTables[language];
-    Hud_RenderSprite(table[word], x, y, -1, -1);
+    s32 language = get_game_language();
+    OamAttr **table = s_mg_sprite_tables[language];
+    hud_render_sprite(table[word], x, y, -1, -1);
 }
 
 namespace DrawPromptExterns {
 extern "C" {
-s32 GetGameLanguage(void);
-void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
+s32 get_game_language(void);
+void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
 
-void dScMgBase_c::DrawPrompt() {
+void dScMgBase_c::draw_prompt() {
     using namespace DrawPromptExterns;
-    if (mPromptEnabled == 0)
+    if (m_prompt_enabled == 0)
         return;
-    if ((unsigned int)mPromptBlinkCount < MG_PROMPT_BLINKS) {
-        mPromptBlinkTimer++;
-        if ((unsigned int)mPromptBlinkTimer >= MG_PROMPT_PERIOD) {
-            mPromptBlinkTimer = 0U;
-            mPromptBlinkCount++;
+    if ((unsigned int)m_prompt_blink_count < MG_PROMPT_BLINKS) {
+        m_prompt_blink_timer++;
+        if ((unsigned int)m_prompt_blink_timer >= MG_PROMPT_PERIOD) {
+            m_prompt_blink_timer = 0U;
+            m_prompt_blink_count++;
         }
-        if ((unsigned int)mPromptBlinkTimer >= MG_PROMPT_ON_FRAMES)
+        if ((unsigned int)m_prompt_blink_timer >= MG_PROMPT_ON_FRAMES)
             return;
     }
     {
-        int i = GetGameLanguage();
-        RenderOamMainScreen(sMgSpriteTables[i][MG_SPR_PROMPT], MG_PROMPT_X, MG_PROMPT_Y, -1, -1);
+        int i = get_game_language();
+        render_oam_main_screen(s_mg_sprite_tables[i][MG_SPR_PROMPT], MG_PROMPT_X, MG_PROMPT_Y, -1, -1);
     }
 }
 
 namespace DrawTallyExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern int get_game_language(void);
+extern void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
 
 static inline int sdiv4(int d) {
     int t = d + (int)((unsigned)(d >> 1) >> 0x1e);
@@ -2804,7 +2804,7 @@ static inline int sdiv2(int e) {
 }
 }
 
-void dScMgBase_c::DrawTally(int sb) {
+void dScMgBase_c::draw_tally(int sb) {
     using namespace DrawTallyExterns;
     OamAttr **r8;
     int r7;
@@ -2812,24 +2812,24 @@ void dScMgBase_c::DrawTally(int sb) {
     int pin;
 
     {
-        int t = mTallyShown;
+        int t = m_tally_shown;
         if (t < sb) {
-            mTallyAnimTimer = 1;
-            mTallyShown = sb;
-            Sound_PlayBank2_2D(NCS_SE_MGS_STAR2);
+            m_tally_anim_timer = 1;
+            m_tally_shown = sb;
+            sound_play_bank2_2_d(NCS_SE_MGS_STAR2);
         } else if (t > sb) {
-            mTallyAnimTimer = 0;
-            mTallyShown = sb;
-        } else if (mTallyAnimTimer > 0) {
-            if (GetDisplayMode() == MG_DISPLAY_D3D) {
-                mTallyAnimTimer += MG_TALLY_STEP_D3D;
+            m_tally_anim_timer = 0;
+            m_tally_shown = sb;
+        } else if (m_tally_anim_timer > 0) {
+            if (get_display_mode() == MG_DISPLAY_D3D) {
+                m_tally_anim_timer += MG_TALLY_STEP_D3D;
             } else {
-                mTallyAnimTimer += 1;
+                m_tally_anim_timer += 1;
             }
         }
     }
 
-    r8 = sMgSpriteTables[GetGameLanguage()];
+    r8 = s_mg_sprite_tables[get_game_language()];
     r7 = MG_TALLY_Y;
 
     if (sb < MG_TALLY_GROUP) {
@@ -2837,60 +2837,60 @@ void dScMgBase_c::DrawTally(int sb) {
         i = 0;
         if (sb > 0) {
             do {
-                if (i == sb - 1 && mTallyAnimTimer > 0 && mTallyAnimTimer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
+                if (i == sb - 1 && m_tally_anim_timer > 0 && m_tally_anim_timer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
                     break;
                 }
-                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+                render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 i += 1;
                 r7 -= MG_TALLY_PITCH;
             } while (i < sb);
         }
-        if (mTallyAnimTimer >= mTimeLimit) {
-            mTallyAnimTimer = 0;
+        if (m_tally_anim_timer >= m_time_limit) {
+            m_tally_anim_timer = 0;
         }
         return;
     }
 
     if (sb == MG_TALLY_GROUP) {
-        int u = mTallyAnimTimer;
+        int u = m_tally_anim_timer;
         if (u == 0) {
-            Mg_DrawNumber(MG_TALLY_X, r7, MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
-            RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
-        } else if (u < mTimeLimit) {
+            mg_draw_number(MG_TALLY_X, r7, MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
+            render_oam_main_screen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+        } else if (u < m_time_limit) {
             r7 -= MG_TALLY_HALF_PITCH;
             i = 0;
             do {
-                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+                render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 i += 1;
                 r7 -= MG_TALLY_PITCH;
             } while (i < MG_TALLY_GROUP - 1);
-            if (mTallyAnimTimer % MG_TALLY_BLINK_PERIOD < MG_TALLY_BLINK_HALF) {
-                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+            if (m_tally_anim_timer % MG_TALLY_BLINK_PERIOD < MG_TALLY_BLINK_HALF) {
+                render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
             }
         } else {
-            int d = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
+            int d = (m_time_limit + MG_TALLY_CLOSE_FRAMES) - m_tally_anim_timer;
             r7 -= sdiv4(d);
             i = 0;
             do {
-                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+                render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 {
-                    unsigned e = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
+                    unsigned e = (m_time_limit + MG_TALLY_CLOSE_FRAMES) - m_tally_anim_timer;
                     r7 -= sdiv2(e);
                 }
                 i += 1;
             } while (i < MG_TALLY_GROUP);
         }
-        if (GetDisplayMode() == MG_DISPLAY_D3D) {
-            int b = mTimeLimit;
-            int c = mTallyAnimTimer;
+        if (get_display_mode() == MG_DISPLAY_D3D) {
+            int b = m_time_limit;
+            int c = m_tally_anim_timer;
             if (c == b || c == b + 1) {
-                Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
+                sound_play_bank2_2_d(NCS_SE_MGS_STAR1);
             }
-        } else if (mTallyAnimTimer == mTimeLimit) {
-            Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
+        } else if (m_tally_anim_timer == m_time_limit) {
+            sound_play_bank2_2_d(NCS_SE_MGS_STAR1);
         }
-        if (mTallyAnimTimer >= mTimeLimit + MG_TALLY_CLOSE_FRAMES) {
-            mTallyAnimTimer = 0;
+        if (m_tally_anim_timer >= m_time_limit + MG_TALLY_CLOSE_FRAMES) {
+            m_tally_anim_timer = 0;
         }
         return;
     }
@@ -2898,104 +2898,104 @@ void dScMgBase_c::DrawTally(int sb) {
     {
         int rem = sb % MG_TALLY_GROUP;
         if (rem == 0) {
-            int u = mTallyAnimTimer;
+            int u = m_tally_anim_timer;
             if (u == 0) {
-                Mg_DrawNumber(MG_TALLY_X, r7, sb, 1, 0, 0, MG_DIGIT_SET_B);
-                RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
-            } else if (u < mTimeLimit) {
-                Mg_DrawNumber(MG_TALLY_X, r7, sb - MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
-                RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+                mg_draw_number(MG_TALLY_X, r7, sb, 1, 0, 0, MG_DIGIT_SET_B);
+                render_oam_main_screen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+            } else if (u < m_time_limit) {
+                mg_draw_number(MG_TALLY_X, r7, sb - MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
+                render_oam_main_screen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
                 r7 -= MG_TALLY_NUMBER_GAP;
                 i = 0;
                 do {
-                    if (i == MG_TALLY_GROUP - 1 && mTallyAnimTimer > 0 && mTallyAnimTimer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
+                    if (i == MG_TALLY_GROUP - 1 && m_tally_anim_timer > 0 && m_tally_anim_timer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
                         break;
                     }
-                    RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+                    render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                     i += 1;
                     r7 -= MG_TALLY_PITCH;
                 } while (i < MG_TALLY_GROUP);
             } else {
                 int d;
-                Mg_DrawNumber(MG_TALLY_X, r7, sb - MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
-                RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
-                d = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
+                mg_draw_number(MG_TALLY_X, r7, sb - MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
+                render_oam_main_screen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+                d = (m_time_limit + MG_TALLY_CLOSE_FRAMES) - m_tally_anim_timer;
                 r7 -= sdiv4(d);
                 i = 0;
                 do {
-                    unsigned e = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
+                    unsigned e = (m_time_limit + MG_TALLY_CLOSE_FRAMES) - m_tally_anim_timer;
                     r7 -= sdiv2(e);
-                    RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+                    render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                     i += 1;
                 } while (i < MG_TALLY_GROUP);
             }
-            if (GetDisplayMode() == MG_DISPLAY_D3D) {
-                int b = mTimeLimit;
-                int c = mTallyAnimTimer;
+            if (get_display_mode() == MG_DISPLAY_D3D) {
+                int b = m_time_limit;
+                int c = m_tally_anim_timer;
                 if (c == b || c == b + 1) {
-                    Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
+                    sound_play_bank2_2_d(NCS_SE_MGS_STAR1);
                 }
-            } else if (mTallyAnimTimer == mTimeLimit) {
-                Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
+            } else if (m_tally_anim_timer == m_time_limit) {
+                sound_play_bank2_2_d(NCS_SE_MGS_STAR1);
             }
-            if (mTallyAnimTimer >= mTimeLimit + MG_TALLY_CLOSE_FRAMES) {
-                mTallyAnimTimer = 0;
+            if (m_tally_anim_timer >= m_time_limit + MG_TALLY_CLOSE_FRAMES) {
+                m_tally_anim_timer = 0;
             }
             return;
         }
 
         {
             int base5 = (sb / MG_TALLY_GROUP) * MG_TALLY_GROUP;
-            Mg_DrawNumber(MG_TALLY_X, r7, base5, 1, 0, 0, MG_DIGIT_SET_B);
+            mg_draw_number(MG_TALLY_X, r7, base5, 1, 0, 0, MG_DIGIT_SET_B);
         }
-        RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+        render_oam_main_screen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
         r7 -= MG_TALLY_NUMBER_GAP;
         sb = 0;
         if (rem > 0) {
             pin = rem - 1;
             do {
-                if (sb == pin && mTallyAnimTimer > 0 && mTallyAnimTimer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
+                if (sb == pin && m_tally_anim_timer > 0 && m_tally_anim_timer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
                     break;
                 }
-                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
+                render_oam_main_screen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 sb += 1;
                 r7 -= MG_TALLY_PITCH;
             } while (sb < rem);
         }
-        if (mTallyAnimTimer >= mTimeLimit) {
-            mTallyAnimTimer = 0;
+        if (m_tally_anim_timer >= m_time_limit) {
+            m_tally_anim_timer = 0;
         }
     }
 }
 
-void dScMgBase_c::DrawRecordTable() {
+void dScMgBase_c::draw_record_table() {
     int a2 = MG_RECORD_Y;
     int n;
     int i;
     int j;
     int k;
 
-    mRecordRevealTimer += 1;
-    if (mRecordRevealTimer >= MG_RECORD_LOOP_END)
-        mRecordRevealTimer = MG_RECORD_LOOP_START;
+    m_record_reveal_timer += 1;
+    if (m_record_reveal_timer >= MG_RECORD_LOOP_END)
+        m_record_reveal_timer = MG_RECORD_LOOP_START;
 
-    n = GetLastRecordRank(mRankedScore);
+    n = get_last_record_rank(m_ranked_score);
     if (n >= 0) {
         i = 0;
         if (n > 0) {
             do {
-                if (mRecordRevealTimer >= i * MG_RECORD_REVEAL_STEP)
-                    DrawRecordRow(MG_RECORD_X, a2, GetMinigameRecord(GetSaveTable(), i));
+                if (m_record_reveal_timer >= i * MG_RECORD_REVEAL_STEP)
+                    draw_record_row(MG_RECORD_X, a2, get_minigame_record(get_save_table(), i));
                 a2 += MG_RECORD_PITCH;
                 i++;
             } while (i < n);
         }
 
-        if (mRecordRevealTimer >= n * MG_RECORD_REVEAL_STEP) {
-            if (mRecordRevealTimer < MG_RECORD_LOOP_START || mRecordRevealTimer - MG_RECORD_LOOP_START < MG_RECORD_REVEAL_STEP)
-                DrawRecordRow(MG_RECORD_X, a2, mRankedScore);
+        if (m_record_reveal_timer >= n * MG_RECORD_REVEAL_STEP) {
+            if (m_record_reveal_timer < MG_RECORD_LOOP_START || m_record_reveal_timer - MG_RECORD_LOOP_START < MG_RECORD_REVEAL_STEP)
+                draw_record_row(MG_RECORD_X, a2, m_ranked_score);
             else
-                DrawRecordRow(MG_RECORD_X, a2, -1);
+                draw_record_row(MG_RECORD_X, a2, -1);
         }
 
         a2 += MG_RECORD_PITCH;
@@ -3004,8 +3004,8 @@ void dScMgBase_c::DrawRecordTable() {
             return;
         do
         {
-            if (mRecordRevealTimer >= j * MG_RECORD_REVEAL_STEP)
-                DrawRecordRow(MG_RECORD_X, a2, GetMinigameRecord(GetSaveTable(), j));
+            if (m_record_reveal_timer >= j * MG_RECORD_REVEAL_STEP)
+                draw_record_row(MG_RECORD_X, a2, get_minigame_record(get_save_table(), j));
             a2 += MG_RECORD_PITCH;
             j++;
         } while (j < MG_NUM_RECORDS);
@@ -3015,33 +3015,33 @@ void dScMgBase_c::DrawRecordTable() {
     k = 0;
     do
     {
-        if (mRecordRevealTimer >= k * MG_RECORD_REVEAL_STEP)
-            DrawRecordRow(MG_RECORD_X, a2, GetMinigameRecord(GetSaveTable(), k));
+        if (m_record_reveal_timer >= k * MG_RECORD_REVEAL_STEP)
+            draw_record_row(MG_RECORD_X, a2, get_minigame_record(get_save_table(), k));
         a2 += MG_RECORD_PITCH;
         k++;
     } while (k < MG_NUM_RECORDS);
 
-    if (mRecordRevealTimer < MG_RECORD_LOOP_START)
+    if (m_record_reveal_timer < MG_RECORD_LOOP_START)
         return;
 
-    if (mRecordRevealTimer - MG_RECORD_LOOP_START < MG_RECORD_REVEAL_STEP)
-        DrawRecordRow(MG_RECORD_X, a2 + MG_RECORD_BELOW_DY, mRankedScore);
+    if (m_record_reveal_timer - MG_RECORD_LOOP_START < MG_RECORD_REVEAL_STEP)
+        draw_record_row(MG_RECORD_X, a2 + MG_RECORD_BELOW_DY, m_ranked_score);
     else
-        DrawRecordRow(MG_RECORD_X, a2 + MG_RECORD_BELOW_DY, -1);
+        draw_record_row(MG_RECORD_X, a2 + MG_RECORD_BELOW_DY, -1);
 }
 
 namespace DrawRecordRowExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern int get_game_language(void);
+extern void hud_render_sprite(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
 
-void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
+void dScMgBase_c::draw_record_row(int x, int y, int val) {
     using namespace DrawRecordRowExterns;
-    int idx = GetGameLanguage();
-    int mode = gMgMenuRow.scoringMode;
-    OamAttr **tbl = sMgSpriteTables[idx];
+    int idx = get_game_language();
+    int mode = g_mg_menu_row.scoring_mode;
+    OamAttr **tbl = s_mg_sprite_tables[idx];
     int flag = 0;
 
     if (mode == MG_SCORING_LOWER_BETTER) {
@@ -3051,16 +3051,16 @@ void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
         if (val < 0)
             return;
         major = val / MG_FRAMES_PER_SEC;
-        Mg_DrawNumber(x - MG_RECORD_TIME_SECS_DX, y, major, flag, -1, 1, MG_DIGIT_SET_A);
-        Hud_RenderSprite(tbl[MG_SPR_MINUTES_MARK], x - MG_RECORD_TIME_MARK_DX, y, -1, -1);
+        mg_draw_number(x - MG_RECORD_TIME_SECS_DX, y, major, flag, -1, 1, MG_DIGIT_SET_A);
+        hud_render_sprite(tbl[MG_SPR_MINUTES_MARK], x - MG_RECORD_TIME_MARK_DX, y, -1, -1);
 
         rem = val % MG_FRAMES_PER_SEC;
         pct = rem * MG_CENTISECS;
-        Mg_DrawNumber(x - MG_RECORD_TIME_TENS_DX, y, pct / (MG_FRAMES_PER_SEC * MG_RADIX), 0, -1, 1, MG_DIGIT_SET_A);
+        mg_draw_number(x - MG_RECORD_TIME_TENS_DX, y, pct / (MG_FRAMES_PER_SEC * MG_RADIX), 0, -1, 1, MG_DIGIT_SET_A);
 
         rem = val % MG_FRAMES_PER_SEC;
         pct = rem * MG_CENTISECS / MG_FRAMES_PER_SEC;
-        Mg_DrawNumber(x, y, pct % MG_RADIX, 0, -1, 1, MG_DIGIT_SET_A);
+        mg_draw_number(x, y, pct % MG_RADIX, 0, -1, 1, MG_DIGIT_SET_A);
         return;
     }
 
@@ -3068,19 +3068,19 @@ void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
         flag = 1;
     switch (mode) {
     case MG_SCORING_TALLY:
-        Hud_RenderSprite(tbl[MG_SPR_TALLY_ICON], MG_RECORD_LABEL_A_X, y, -1, -1);
-        Hud_RenderSprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
+        hud_render_sprite(tbl[MG_SPR_TALLY_ICON], MG_RECORD_LABEL_A_X, y, -1, -1);
+        hud_render_sprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
         break;
     case MG_SCORING_CREDITS:
-        Hud_RenderSprite(tbl[MG_SPR_CREDITS_ICON], MG_RECORD_LABEL_A_X, y, -1, -1);
-        Hud_RenderSprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
+        hud_render_sprite(tbl[MG_SPR_CREDITS_ICON], MG_RECORD_LABEL_A_X, y, -1, -1);
+        hud_render_sprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
         break;
     case MG_SCORING_PLAIN:
         flag = 1;
         break;
     case MG_SCORING_LABEL_4:
-        Hud_RenderSprite(tbl[MG_SPR_RECORD_LABEL_4], MG_RECORD_LABEL_A_X, y, -1, -1);
-        Hud_RenderSprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
+        hud_render_sprite(tbl[MG_SPR_RECORD_LABEL_4], MG_RECORD_LABEL_A_X, y, -1, -1);
+        hud_render_sprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
         break;
     default:
         break;
@@ -3091,193 +3091,193 @@ void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
     if (val < 0)
         return;
     if (flag == 1)
-        Mg_DrawNumber(x, y, val, 0, -1, 1, MG_DIGIT_SET_A);
+        mg_draw_number(x, y, val, 0, -1, 1, MG_DIGIT_SET_A);
     else
-        Mg_DrawBigNumber(x, y, val, 0, -1, 1, 0);
+        mg_draw_big_number(x, y, val, 0, -1, 1, 0);
 }
 
-namespace Mg_DrawTopLeftCounterExterns {
+namespace MgDrawTopLeftCounterExterns {
 extern "C" {
-s32 GetGameLanguage(void);
-void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
+s32 get_game_language(void);
+void render_oam_main_screen(OamAttr *a, int b, int c, int d, int e);
 
-void Mg_DrawTopLeftCounter(int value) {
-    int i = GetGameLanguage();
-    RenderOamMainScreen(sMgSpriteTables[i][MG_SPR_TOP_LEFT_LABEL], MG_TOP_LEFT_X, MG_HUD_Y, -1, -1);
-    Mg_DrawNumber(MG_TOP_LEFT_NUMBER_X, MG_HUD_Y, value, 1, -1, MG_ALIGN_START, MG_DIGIT_SET_A);
+void mg_draw_top_left_counter(int value) {
+    int i = get_game_language();
+    render_oam_main_screen(s_mg_sprite_tables[i][MG_SPR_TOP_LEFT_LABEL], MG_TOP_LEFT_X, MG_HUD_Y, -1, -1);
+    mg_draw_number(MG_TOP_LEFT_NUMBER_X, MG_HUD_Y, value, 1, -1, MG_ALIGN_START, MG_DIGIT_SET_A);
 }
 }
 }
 
-namespace Mg_DrawTopRightCounterExterns {
+namespace MgDrawTopRightCounterExterns {
 extern "C" {
-s32 GetGameLanguage(void);
-void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
+s32 get_game_language(void);
+void render_oam_main_screen(OamAttr *a, int b, int c, int d, int e);
 
-void Mg_DrawTopRightCounter(int a0, int a1){
-    int lim = sMgCounterMaxByDigits[a1];
+void mg_draw_top_right_counter(int a0, int a1){
+    int lim = s_mg_counter_max_by_digits[a1];
     int c = a0;
     int r4 = MG_TOP_RIGHT_X;
     int i;
     if (c >= lim)
         c = lim;
-    Mg_DrawNumber(MG_TOP_RIGHT_NUMBER_X, MG_HUD_Y, c, 1, -1, 1, MG_DIGIT_SET_A);
+    mg_draw_number(MG_TOP_RIGHT_NUMBER_X, MG_HUD_Y, c, 1, -1, 1, MG_DIGIT_SET_A);
     r4 = r4 - (MG_TOP_RIGHT_LABEL_DX - (MG_COUNTER_DIGITS_MAX - a1) * MG_DIGIT_PITCH);
-    i = GetGameLanguage();
-    RenderOamMainScreen(sMgSpriteTables[i][MG_SPR_TOP_RIGHT_LABEL], r4, MG_HUD_Y, -1, -1);
+    i = get_game_language();
+    render_oam_main_screen(s_mg_sprite_tables[i][MG_SPR_TOP_RIGHT_LABEL], r4, MG_HUD_Y, -1, -1);
 }
 }
 }
 
-namespace Mg_GetLevelExterns {
+namespace MgGetLevelExterns {
 extern "C" {
-int Mg_GetLevel(void) {
-    dScMgBase_c *scene = gMgScene;
-    if (scene != 0) return scene->mLevel;
+int mg_get_level(void) {
+    dScMgBase_c *scene = g_mg_scene;
+    if (scene != 0) return scene->m_level;
     return 0;
 }
 }
 }
 
-namespace Mg_LoseCreditsExterns {
+namespace MgLoseCreditsExterns {
 extern "C" {
-void Mg_LoseCredits(int amount) {
-    dScMgBase_c *scene = gMgScene;
+void mg_lose_credits(int amount) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    scene->SubCredits(amount);
+    scene->sub_credits(amount);
 }
 }
 }
 
-namespace Mg_GainCreditsExterns {
+namespace MgGainCreditsExterns {
 extern "C" {
-void Mg_GainCredits(int amount) {
-    dScMgBase_c *scene = gMgScene;
+void mg_gain_credits(int amount) {
+    dScMgBase_c *scene = g_mg_scene;
     if (scene == 0)
         return;
-    scene->AddCredits(amount);
+    scene->add_credits(amount);
 }
 }
 }
 
-void dScMgBase_c::SubCredits(int val) {
-    int credits = mCredits;
+void dScMgBase_c::sub_credits(int val) {
+    int credits = m_credits;
     credits -= val;
     if (credits < 0)
         credits = 0;
     else if (credits > MG_COUNTER_MAX)
         credits = MG_COUNTER_MAX;
-    mCredits = credits;
+    m_credits = credits;
 }
 
-void dScMgBase_c::AddCredits(s32 delta) {
-    s32 credits = mCredits + delta;
+void dScMgBase_c::add_credits(s32 delta) {
+    s32 credits = m_credits + delta;
     if (credits < 0)
         credits = 0;
     else if (credits > MG_COUNTER_MAX)
         credits = MG_COUNTER_MAX;
-    mCredits = credits;
+    m_credits = credits;
 }
 
-void dScMgBase_c::DrawCredits(int x, int y, int screen) {
-    Mg_DrawCreditsIcon(x, y, screen, -1);
-    int shown = mCreditsShown;
+void dScMgBase_c::draw_credits(int x, int y, int screen) {
+    mg_draw_credits_icon(x, y, screen, -1);
+    int shown = m_credits_shown;
     if (shown < MG_CREDITS_BIG_LIMIT) {
-        Mg_DrawBigNumber(x + MG_CREDITS_BIG_DX, y, shown, screen, -1, MG_ALIGN_START, 0);
+        mg_draw_big_number(x + MG_CREDITS_BIG_DX, y, shown, screen, -1, MG_ALIGN_START, 0);
     } else {
-        Mg_DrawNumber(x + MG_CREDITS_NUMBER_DX, y, shown, screen, -1, MG_ALIGN_START, MG_DIGIT_SET_C);
+        mg_draw_number(x + MG_CREDITS_NUMBER_DX, y, shown, screen, -1, MG_ALIGN_START, MG_DIGIT_SET_C);
     }
 }
 
-namespace Mg_RenderSpriteOnMtxExterns {
+namespace MgRenderSpriteOnMtxExterns {
 extern "C" {
-void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5) {
+void mg_render_sprite_on_mtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5) {
     if (a3 == -1) {
-        RenderOamBothScreens(a0, a1, a2, -1, a4, a5);
+        render_oam_both_screens(a0, a1, a2, -1, a4, a5);
         return;
     }
     if (a3 == 0) {
-        Mg_RenderSubSpritePalMtx(a0, a1, a2, -1, a4, a5);
+        mg_render_sub_sprite_pal_mtx(a0, a1, a2, -1, a4, a5);
         return;
     }
-    Mg_RenderMainSpritePalMtx(a0, a1, a2, -1, a4, a5);
+    mg_render_main_sprite_pal_mtx(a0, a1, a2, -1, a4, a5);
 }
 }
 }
 
-namespace Mg_RenderSpriteOnExterns {
+namespace MgRenderSpriteOnExterns {
 extern "C" {
-void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
-void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);
-void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
+void mg_render_sprite_both(OamAttr *a, int b, int c, int d, int e);
+void hud_render_sprite(OamAttr *a, int b, int c, int d, int e);
+void render_oam_main_screen(OamAttr *a, int b, int c, int d, int e);
 
-void Mg_RenderSpriteOn(OamAttr *a, int b, int c, int sel, int e) {
+void mg_render_sprite_on(OamAttr *a, int b, int c, int sel, int e) {
     if (sel == -1) {
-        Mg_RenderSpriteBoth(a, b, c, -1, e);
+        mg_render_sprite_both(a, b, c, -1, e);
         return;
     }
     if (sel == 0) {
-        Hud_RenderSprite(a, b, c, -1, e);
+        hud_render_sprite(a, b, c, -1, e);
         return;
     }
-    RenderOamMainScreen(a, b, c, -1, e);
+    render_oam_main_screen(a, b, c, -1, e);
 }
 }
 }
 
-namespace Mg_RenderSpriteOnNoMtxExterns {
+namespace MgRenderSpriteOnNoMtxExterns {
 extern "C" {
-void Mg_RenderSpriteOnNoMtx(OamAttr *list, int x, int y, int screen, int priority) {
+void mg_render_sprite_on_no_mtx(OamAttr *list, int x, int y, int screen, int priority) {
     if (screen == -1) {
-        RenderOamBothScreens(list, x, y, -1, priority, 0);
+        render_oam_both_screens(list, x, y, -1, priority, 0);
         return;
     }
     if (screen == 0) {
-        Mg_RenderSubSpritePalMtx(list, x, y, -1, priority, 0);
+        mg_render_sub_sprite_pal_mtx(list, x, y, -1, priority, 0);
         return;
     }
-    Mg_RenderMainSpritePalMtx(list, x, y, -1, priority, 0);
+    mg_render_main_sprite_pal_mtx(list, x, y, -1, priority, 0);
 }
 }
 }
 
-namespace Mg_DrawCreditsIconExterns {
+namespace MgDrawCreditsIconExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern void Mg_RenderSpriteOnNoMtx(OamAttr *, int, int, int, int);
+extern int get_game_language(void);
+extern void mg_render_sprite_on_no_mtx(OamAttr *, int, int, int, int);
 
-void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3) {
-    int idx = GetGameLanguage();
-    OamAttr **t = sMgSpriteTables[idx];
-    Mg_RenderSpriteOnNoMtx(t[2], r0, r1, r2, r3);
+void mg_draw_credits_icon(int r0, int r1, int r2, int r3) {
+    int idx = get_game_language();
+    OamAttr **t = s_mg_sprite_tables[idx];
+    mg_render_sprite_on_no_mtx(t[2], r0, r1, r2, r3);
 }
 }
-}
-
-void dScMgBase_c::DrawScoreTally(int, int, int) {
-    DrawTally(mHudScore);
 }
 
-namespace Mg_DrawTopCenterCounterExterns {
+void dScMgBase_c::draw_score_tally(int, int, int) {
+    draw_tally(m_hud_score);
+}
+
+namespace MgDrawTopCenterCounterExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-void Mg_DrawTopCenterCounter(int arg) {
+extern int get_game_language(void);
+extern void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+void mg_draw_top_center_counter(int arg) {
     int r;
-    Mg_DrawBigNumber(MG_TOP_CENTER_X, MG_HUD_Y, arg, 1, -1, 0, 0);
-    r = GetGameLanguage();
-    DrawOamSprite(sMgSpriteTables[r][MG_SPR_TOP_CENTER_LABEL], MG_TOP_CENTER_LABEL_X, MG_HUD_Y, 0);
+    mg_draw_big_number(MG_TOP_CENTER_X, MG_HUD_Y, arg, 1, -1, 0, 0);
+    r = get_game_language();
+    draw_oam_sprite(s_mg_sprite_tables[r][MG_SPR_TOP_CENTER_LABEL], MG_TOP_CENTER_LABEL_X, MG_HUD_Y, 0);
 }
 }
 }
 
-namespace Mg_DrawNumberExterns {
+namespace MgDrawNumberExterns {
 extern "C" {
-extern OamAttr *sMgDigitSprites[];
-extern void Mg_RenderSpriteOnNoMtx(OamAttr *glyph, int x, int a2, int a3, int a4);
+extern OamAttr *s_mg_digit_sprites[];
+extern void mg_render_sprite_on_no_mtx(OamAttr *glyph, int x, int a2, int a3, int a4);
 
-void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
+void mg_draw_number(int x, int a1, int val, int a3, int a4, int mode, int fb) {
     int d[MG_NUMBER_DIGITS];
     int i;
     if (val >= MG_NUMBER_MAX) val = MG_NUMBER_MAX;
@@ -3302,7 +3302,7 @@ void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
             x -= MG_DIGIT_PITCH * MG_PLACE_E5;
         r5 = MG_PLACE_E5;
         for (k = 0; k < MG_PLACE_E5; k++) {
-            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
+            mg_render_sprite_on_no_mtx(s_mg_digit_sprites[fb + d[r5]], x, a1, a3, a4);
             x += MG_DIGIT_PITCH;
             r5--;
         }
@@ -3315,7 +3315,7 @@ void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
             x -= MG_DIGIT_PITCH * MG_PLACE_E4;
         r5 = MG_PLACE_E4;
         for (k = 0; k < MG_PLACE_E4; k++) {
-            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
+            mg_render_sprite_on_no_mtx(s_mg_digit_sprites[fb + d[r5]], x, a1, a3, a4);
             x += MG_DIGIT_PITCH;
             r5--;
         }
@@ -3328,7 +3328,7 @@ void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
             x -= MG_DIGIT_PITCH * MG_PLACE_E3;
         r5 = MG_PLACE_E3;
         for (k = 0; k < MG_PLACE_E3; k++) {
-            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
+            mg_render_sprite_on_no_mtx(s_mg_digit_sprites[fb + d[r5]], x, a1, a3, a4);
             x += MG_DIGIT_PITCH;
             r5--;
         }
@@ -3340,27 +3340,27 @@ void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
             x -= MG_DIGIT_PITCH * MG_PLACE_E2;
         r5 = MG_PLACE_E2;
         for (k = 0; k < MG_PLACE_E2; k++) {
-            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
+            mg_render_sprite_on_no_mtx(s_mg_digit_sprites[fb + d[r5]], x, a1, a3, a4);
             x += MG_DIGIT_PITCH;
             r5--;
         }
     } else if (d[MG_PLACE_E1] != 0) {
         if (mode == 0) x -= MG_DIGIT_PITCH * MG_PLACE_E1 / 2;
         else if (mode == 1) x -= MG_DIGIT_PITCH * MG_PLACE_E1;
-        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[MG_PLACE_E1]], x, a1, a3, a4);
+        mg_render_sprite_on_no_mtx(s_mg_digit_sprites[fb + d[MG_PLACE_E1]], x, a1, a3, a4);
         x += MG_DIGIT_PITCH;
     }
-    Mg_RenderSpriteOnNoMtx(sMgDigitSprites[d[0] + fb], x, a1, a3, a4);
+    mg_render_sprite_on_no_mtx(s_mg_digit_sprites[d[0] + fb], x, a1, a3, a4);
 }
 }
 }
 
 #pragma push
 #pragma opt_propagation off
-namespace Mg_DrawNumberRotatedExterns {
+namespace MgDrawNumberRotatedExterns {
 extern "C" {
-extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
-extern OamAttr *sMgDigitSprites[];
+extern void mg_render_sprite_on_mtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+extern OamAttr *s_mg_digit_sprites[];
 
 static inline int FX_Mul(int v1, int v2)
 {
@@ -3375,7 +3375,7 @@ static inline void MTX_Rot22(Matrix2x2 *p, int sinVal, int cosVal) {
     p->m11 = cosVal;
 }
 
-void Mg_DrawNumberRotated(int x, int y, int value, int a3, int a4, int scale, u16 angle)
+void mg_draw_number_rotated(int x, int y, int value, int a3, int a4, int scale, u16 angle)
 {
     Matrix2x2 m;
     int idx;
@@ -3391,30 +3391,30 @@ void Mg_DrawNumberRotated(int x, int y, int value, int a3, int a4, int scale, u1
     MTX_Rot22(&m, FX_Mul(FX_SinIdx(idx), scale), FX_Mul(FX_CosIdx(idx), scale));
 
     if (th != 0) {
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[th], x - (MG_ROT_PITCH + MG_ROT_PITCH / 2), y, a3, a4, &m);
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - MG_ROT_PITCH / 2, y, a3, a4, &m);
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x + MG_ROT_PITCH / 2, y, a3, a4, &m);
+        mg_render_sprite_on_mtx(s_mg_digit_sprites[th], x - (MG_ROT_PITCH + MG_ROT_PITCH / 2), y, a3, a4, &m);
+        mg_render_sprite_on_mtx(s_mg_digit_sprites[hu], x - MG_ROT_PITCH / 2, y, a3, a4, &m);
+        mg_render_sprite_on_mtx(s_mg_digit_sprites[te], x + MG_ROT_PITCH / 2, y, a3, a4, &m);
         x += MG_ROT_PITCH + MG_ROT_PITCH / 2;
     } else if (hu != 0) {
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - MG_ROT_PITCH, y, a3, a4, &m);
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x, y, a3, a4, &m);
+        mg_render_sprite_on_mtx(s_mg_digit_sprites[hu], x - MG_ROT_PITCH, y, a3, a4, &m);
+        mg_render_sprite_on_mtx(s_mg_digit_sprites[te], x, y, a3, a4, &m);
         x += MG_ROT_PITCH;
     } else if (te != 0) {
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x - MG_ROT_PITCH / 2, y, a3, a4, &m);
+        mg_render_sprite_on_mtx(s_mg_digit_sprites[te], x - MG_ROT_PITCH / 2, y, a3, a4, &m);
         x += MG_ROT_PITCH / 2;
     }
-    Mg_RenderSpriteOnMtx(sMgDigitSprites[value], x, y, a3, a4, &m);
+    mg_render_sprite_on_mtx(s_mg_digit_sprites[value], x, y, a3, a4, &m);
 }
 }
 }
 #pragma pop
 
-namespace Mg_DrawBigNumberExterns {
+namespace MgDrawBigNumberExterns {
 extern "C" {
-extern OamAttr *sMgDigitSprites[];
-extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern OamAttr *s_mg_digit_sprites[];
+extern void mg_render_sprite_on_no_mtx(OamAttr *a0, int a1, int a2, int a3, int a4);
 
-void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
+void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx)
 {
     unsigned t = num;
     int digits = 0;
@@ -3437,13 +3437,13 @@ void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
         break;
     }
     if (num == 0) {
-        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[idx], a1, a2, a4, a5);
+        mg_render_sprite_on_no_mtx(s_mg_digit_sprites[idx], a1, a2, a4, a5);
         return;
     }
     if (num <= 0)
         return;
     do {
-        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[num % MG_RADIX + idx], a1 + off, a2, a4, a5);
+        mg_render_sprite_on_no_mtx(s_mg_digit_sprites[num % MG_RADIX + idx], a1 + off, a2, a4, a5);
         num /= MG_RADIX;
         off -= MG_BIG_DIGIT_PITCH;
     } while (num > 0);
@@ -3451,23 +3451,23 @@ void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
 }
 }
 
-namespace Mg_DrawStockCounterExterns {
+namespace MgDrawStockCounterExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+extern int get_game_language(void);
+extern void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 
-void Mg_DrawStockCounter(int count, int asIcons) {
-    OamAttr **table = sMgSpriteTables[GetGameLanguage()];
+void mg_draw_stock_counter(int count, int as_icons) {
+    OamAttr **table = s_mg_sprite_tables[get_game_language()];
     OamAttr *sb = table[0];
     int b = MG_STOCK_ICON_X;
-    if (asIcons != 1) {
-        DrawOamSprite(sb, b, b, 0);
-        DrawOamSprite(sMgSpriteTables[GetGameLanguage()][MG_SPR_STOCK_X], MG_STOCK_LABEL_X, b, 0);
-        Mg_DrawBigNumber(MG_STOCK_COUNT_X, b, count, 1, -1, MG_ALIGN_START, 0);
+    if (as_icons != 1) {
+        draw_oam_sprite(sb, b, b, 0);
+        draw_oam_sprite(s_mg_sprite_tables[get_game_language()][MG_SPR_STOCK_X], MG_STOCK_LABEL_X, b, 0);
+        mg_draw_big_number(MG_STOCK_COUNT_X, b, count, 1, -1, MG_ALIGN_START, 0);
     } else {
         int i;
         for (i = 0; i < count; i++) {
-            Mg_RenderSubSpriteMtx(sb, b, MG_HUD_Y, 0);
+            mg_render_sub_sprite_mtx(sb, b, MG_HUD_Y, 0);
             b += MG_STOCK_PITCH;
         }
     }
@@ -3477,172 +3477,172 @@ void Mg_DrawStockCounter(int count, int asIcons) {
 
 namespace InitEnginesExterns {
 extern "C" {
-extern void Mg_DisableAllBanks(void);
-extern void Mg_ResetBgOffsets(void);
-extern s32 GetGameLanguage(void);
-extern void *Ov004_LoadFile(int id);
-extern void DecompressLZ16(void *src, void *dst);
-extern void Ov004_Deallocate(void *p);
-extern void Mg_ResetOverlays(void);
-extern void FreeGfxSlotsById(int arg);
-extern int sMgTopScreenYOffset;
-extern u8 gMainScreenLayers;
-int sMgStockCounterFiles[] = {194, 196, 191, 192, 193};
-extern u8 gSubScreenLayers;
-extern dGraph_c::callback_c *gGraphCallback;
-extern int gFrameStep;
+extern void mg_disable_all_banks(void);
+extern void mg_reset_bg_offsets(void);
+extern s32 get_game_language(void);
+extern void *ov004_load_file(int id);
+extern void decompress_lz16(void *src, void *dst);
+extern void ov004_deallocate(void *p);
+extern void mg_reset_overlays(void);
+extern void free_gfx_slots_by_id(int arg);
+extern int s_mg_top_screen_y_offset;
+extern u8 g_main_screen_layers;
+int s_mg_stock_counter_files[] = {194, 196, 191, 192, 193};
+extern u8 g_sub_screen_layers;
+extern dGraph_c::callback_c *g_graph_callback;
+extern int g_frame_step;
 }
 }
 
-void dScMgBase_c::InitEngines() {
-    using InitEnginesExterns::DecompressLZ16;
-    using InitEnginesExterns::FreeGfxSlotsById;
-    using InitEnginesExterns::GetGameLanguage;
-    using InitEnginesExterns::Ov004_Deallocate;
-    using InitEnginesExterns::gFrameStep;
-    using InitEnginesExterns::gSubScreenLayers;
-    using InitEnginesExterns::gMainScreenLayers;
-    using InitEnginesExterns::gGraphCallback;
-    using InitEnginesExterns::sMgStockCounterFiles;
-    using InitEnginesExterns::sMgTopScreenYOffset;
-    using InitEnginesExterns::Ov004_LoadFile;
-    using InitEnginesExterns::Mg_ResetOverlays;
-    using InitEnginesExterns::Mg_ResetBgOffsets;
-    using InitEnginesExterns::Mg_DisableAllBanks;
+void dScMgBase_c::init_engines() {
+    using InitEnginesExterns::decompress_lz16;
+    using InitEnginesExterns::free_gfx_slots_by_id;
+    using InitEnginesExterns::get_game_language;
+    using InitEnginesExterns::ov004_deallocate;
+    using InitEnginesExterns::g_frame_step;
+    using InitEnginesExterns::g_sub_screen_layers;
+    using InitEnginesExterns::g_main_screen_layers;
+    using InitEnginesExterns::g_graph_callback;
+    using InitEnginesExterns::s_mg_stock_counter_files;
+    using InitEnginesExterns::s_mg_top_screen_y_offset;
+    using InitEnginesExterns::ov004_load_file;
+    using InitEnginesExterns::mg_reset_overlays;
+    using InitEnginesExterns::mg_reset_bg_offsets;
+    using InitEnginesExterns::mg_disable_all_banks;
     void *p;
 
-    sMgTopScreenYOffset = 0;
-    mBrushOnMain = 0;
-    mBrushLayer = -1;
+    s_mg_top_screen_y_offset = 0;
+    m_brush_on_main = 0;
+    m_brush_layer = -1;
     GXS_DispOn();
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GXS_SetGraphicsMode(GX_BGMODE_0);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    Mg_DisableAllBanks();
-    Mg_ResetBgOffsets();
+    mg_disable_all_banks();
+    mg_reset_bg_offsets();
     REG_DISPCNT &= ~REG_GX_DISPCNT_BGCHAROFFSET_MASK;
     REG_DISPCNT &= ~REG_GX_DISPCNT_BGSCREENOFFSET_MASK;
     GX_SetBankForBG(GX_VRAM_BG_256_AB);
     GX_SetBankForOBJ(GX_VRAM_OBJ_64_E);
-    gMainScreenLayers = DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_OBJ;
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
-    p = Ov004_LoadFile(sMgStockCounterFiles[GetGameLanguage()]);
-    DecompressLZ16(p, (u8 *)G2_GetOBJCharPtr() + MG_OBJ_CHAR_OFFSET);
-    DecompressLZ16(p, (u8 *)G2S_GetOBJCharPtr() + MG_OBJ_CHAR_OFFSET);
-    Ov004_Deallocate(p);
-    p = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
+    p = ov004_load_file(s_mg_stock_counter_files[get_game_language()]);
+    decompress_lz16(p, (u8 *)G2_GetOBJCharPtr() + MG_OBJ_CHAR_OFFSET);
+    decompress_lz16(p, (u8 *)G2S_GetOBJCharPtr() + MG_OBJ_CHAR_OFFSET);
+    ov004_deallocate(p);
+    p = ov004_load_file(ASSET_D_2D_MG_COMMON_NCL_BIN);
     DC_FlushRange(p, MG_COMMON_PLTT_SIZE);
     GX_LoadOBJPltt(p, MG_COMMON_PLTT_SIZE, MG_COMMON_PLTT_SIZE);
     GXS_LoadOBJPltt(p, MG_COMMON_PLTT_SIZE, MG_COMMON_PLTT_SIZE);
-    Ov004_Deallocate(p);
-    gSubScreenLayers = DISPLAY_LAYER_OBJ;
-    sMgGraphCallback.mScene = this;
-    gGraphCallback = &sMgGraphCallback;
-    Mg_ResetOverlays();
-    FreeGfxSlotsById(MG_BANNER_NONE);
-    gFrameStep = 1;
+    ov004_deallocate(p);
+    g_sub_screen_layers = DISPLAY_LAYER_OBJ;
+    s_mg_graph_callback.m_scene = this;
+    g_graph_callback = &s_mg_graph_callback;
+    mg_reset_overlays();
+    free_gfx_slots_by_id(MG_BANNER_NONE);
+    g_frame_step = 1;
 }
 
 namespace InitMainScreenBgExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern unsigned int LoadCompressedFileAt(int fileID, void *target);
-extern unsigned char gMainScreenLayers;
+extern int get_game_language(void);
+extern unsigned int load_compressed_file_at(int fileID, void *target);
+extern unsigned char g_main_screen_layers;
 }
 }
 
-void dScMgBase_c::InitMainScreenBg() {
-    using InitMainScreenBgExterns::GetGameLanguage;
-    using InitMainScreenBgExterns::LoadCompressedFileAt;
-    using InitMainScreenBgExterns::gMainScreenLayers;
+void dScMgBase_c::init_main_screen_bg() {
+    using InitMainScreenBgExterns::get_game_language;
+    using InitMainScreenBgExterns::load_compressed_file_at;
+    using InitMainScreenBgExterns::g_main_screen_layers;
     int f;
     G2_SetBG1Priority(0);
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     G2_BG1Mosaic(false);
-    SetBg1Offset(0, 0);
-    gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
-    f = GetGameLanguage();
-    LoadCompressedFileAt(sMgPauseBgNcgByLanguage[f], (void *)G2_GetBG1CharPtr());
-    LoadCompressedFileAt(ASSET_D_2D_MG_BG_PAUSE_NSC_BIN, G2_GetBG1ScrPtr());
+    set_bg1_offset(0, 0);
+    g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
+    f = get_game_language();
+    load_compressed_file_at(s_mg_pause_bg_ncg_by_language[f], (void *)G2_GetBG1CharPtr());
+    load_compressed_file_at(ASSET_D_2D_MG_BG_PAUSE_NSC_BIN, G2_GetBG1ScrPtr());
 }
 
 namespace InitSubScreenBgExterns {
 extern "C" {
-extern int GetGameLanguage(void);
-extern unsigned int LoadCompressedFileAt(int fileID, void *target);
-extern unsigned char gSubScreenLayers;
+extern int get_game_language(void);
+extern unsigned int load_compressed_file_at(int fileID, void *target);
+extern unsigned char g_sub_screen_layers;
 }
 }
 
-void dScMgBase_c::InitSubScreenBg() {
-    using InitSubScreenBgExterns::GetGameLanguage;
-    using InitSubScreenBgExterns::LoadCompressedFileAt;
-    using InitSubScreenBgExterns::gSubScreenLayers;
+void dScMgBase_c::init_sub_screen_bg() {
+    using InitSubScreenBgExterns::get_game_language;
+    using InitSubScreenBgExterns::load_compressed_file_at;
+    using InitSubScreenBgExterns::g_sub_screen_layers;
     int f;
     G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
                       GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
     G2S_BG1Mosaic(false);
     G2S_SetBG1Priority(0);
-    SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
-    f = GetGameLanguage();
-    LoadCompressedFileAt(sMgOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
-    LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
+    set_sub_bg1_offset(0, 0);
+    g_sub_screen_layers &= ~DISPLAY_LAYER_BG1;
+    f = get_game_language();
+    load_compressed_file_at(s_mg_option_ncg_by_language[f], (void *)G2S_GetBG1CharPtr());
+    load_compressed_file_at(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
 }
 
-namespace Mg_ResetBgOffsetsExterns {
+namespace MgResetBgOffsetsExterns {
 extern "C" {
-void Mg_ResetBgOffsets(void) {
-    SetBg0Offset(0, 0);
-    SetBg1Offset(0, 0);
-    SetBg2Offset(0, 0);
-    SetBg3Offset(0, 0);
-    SetSubBg0Offset(0, 0);
-    SetSubBg1Offset(0, 0);
-    SetSubBg2Offset(0, 0);
-    SetSubBg3Offset(0, 0);
+void mg_reset_bg_offsets(void) {
+    set_bg0_offset(0, 0);
+    set_bg1_offset(0, 0);
+    set_bg2_offset(0, 0);
+    set_bg3_offset(0, 0);
+    set_sub_bg0_offset(0, 0);
+    set_sub_bg1_offset(0, 0);
+    set_sub_bg2_offset(0, 0);
+    set_sub_bg3_offset(0, 0);
 }
 }
 }
 
-namespace Mg_DisableAllBanksExterns {
+namespace MgDisableAllBanksExterns {
 extern "C" {
-void Mg_DisableAllBanks(void) {
-    GX::DisableAllBanks();
+void mg_disable_all_banks(void) {
+    GX::disable_all_banks();
 }
 }
 }
 
-void dScMgBase_c::OnDealDone()
+void dScMgBase_c::on_deal_done()
 {
 }
 
-void dScMgBase_c::OnNewRecord()
+void dScMgBase_c::on_new_record()
 {
 }
 
-int dScMgBase_c::CanEndState(int )
+int dScMgBase_c::can_end_state(int )
 {
     return 1;
 }
 
-void dScMgBase_c::StartRound(int arg)
+void dScMgBase_c::start_round(int arg)
 {
 }
 
-void dScMgBase_c::CallStartRound(int state) {
-    StartRound(state);
+void dScMgBase_c::call_start_round(int state) {
+    start_round(state);
 }
 
 #pragma push
 #pragma defer_codegen on
 
-namespace dScMgBase_cExterns {
+namespace DScMgBaseCExterns {
 extern "C" {
-short sMgSceneKindByGame[] = {
+short s_mg_scene_kind_by_game[] = {
     0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022a, 0x022b, 0x022c, 0x022d, 0x022e, 0x022f,
     0x0230, 0x0231, 0x0232, 0x0233, 0x0234, 0x0235, 0x0236, 0x0237, 0x0238, 0x0239, 0x023a, 0x023b,
     0x024c, 0x023d, 0x024a, 0x023f, 0x0240, 0x0241, 0x0249, 0x024d, 0x0244, 0x024b, 0x0246, 0x0247,
@@ -3650,44 +3650,44 @@ short sMgSceneKindByGame[] = {
 }
 }
 
-inline u32 dScMgBase_c::GetParam1() const {
+inline u32 dScMgBase_c::get_param1() const {
     return param1;
 }
 
-dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
-    using dScMgBase_cExterns::sMgSceneKindByGame;
-    mMenuOpen = 0;
-    mMenuScreenSaved = 0;
-    mMenuDisabled = 0;
-    mQuitFadeStarted = 0;
+dScMgBase_c::dScMgBase_c() : m_run_during_fade(0), m_unused_prompt_flag(1) {
+    using DScMgBaseCExterns::s_mg_scene_kind_by_game;
+    m_menu_open = 0;
+    m_menu_screen_saved = 0;
+    m_menu_disabled = 0;
+    m_quit_fade_started = 0;
 
-    gMgScene = this;
-    mLevel = gMgMenuRow.level;
+    g_mg_scene = this;
+    m_level = g_mg_menu_row.level;
 
-    mSceneKind = sMgSceneKindByGame[(param1 >> 16) & MG_PARAM_BYTE_MASK];
-    param1 = GetParam1() & MG_PARAM_LOW_MASK;
-    mTallyShown = 0;
-    mTallyAnimTimer = 0;
+    m_scene_kind = s_mg_scene_kind_by_game[(param1 >> 16) & MG_PARAM_BYTE_MASK];
+    param1 = get_param1() & MG_PARAM_LOW_MASK;
+    m_tally_shown = 0;
+    m_tally_anim_timer = 0;
 
     if (actorID == MG_PROFILE_LUIGI || actorID == MG_PROFILE_3DESP ||
         actorID == MG_PROFILE_SLOT3 || actorID == MG_PROFILE_HANACHAN)
-        mTimeLimit = MG_TALLY_TIME_SHORT;
+        m_time_limit = MG_TALLY_TIME_SHORT;
     else
-        mTimeLimit = MG_TALLY_TIME_LONG;
+        m_time_limit = MG_TALLY_TIME_LONG;
 
-    mRecordRevealTimer = 0;
-    mFrameCounter = 0;
-    mSubmittedScore = 0;
-    mSessionBest = 0;
-    mRankedScore = 0;
-    mLastRecordRank = -1;
+    m_record_reveal_timer = 0;
+    m_frame_counter = 0;
+    m_submitted_score = 0;
+    m_session_best = 0;
+    m_ranked_score = 0;
+    m_last_record_rank = -1;
 
-    Mg_SetTopRecord(GetMinigameRecord(GetSaveTable(), 0));
+    mg_set_top_record(get_minigame_record(get_save_table(), 0));
 }
 
 dScMgBase_c::~dScMgBase_c()
 {
-    gMgScene = 0;
+    g_mg_scene = 0;
 }
 
 #pragma pop

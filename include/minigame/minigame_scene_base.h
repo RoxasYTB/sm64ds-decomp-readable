@@ -12,7 +12,7 @@
 #define MG_BRUSH_BG3            3
 
 struct dScMgBase_c;
-extern "C" dScMgBase_c *gMgScene;
+extern "C" dScMgBase_c *g_mg_scene;
 
 struct dScMgBase_c : dScene_c {
     class graphCallback_c;
@@ -21,146 +21,146 @@ struct dScMgBase_c : dScene_c {
     virtual ~dScMgBase_c();
 
     void operator delete(void *ptr) {
-        Memory::Deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 
-    u32 GetParam1() const;
+    u32 get_param1() const;
 
-    u32 GetLevel() const;
+    u32 get_level() const;
 
-    virtual bool BeforeInitResources();
-    virtual void AfterInitResources(u32 vfSuccess);
-    virtual void AfterCleanupResources(u32 vfSuccess);
+    virtual bool before_init_resources();
+    virtual void after_init_resources(u32 vf_success);
+    virtual void after_cleanup_resources(u32 vf_success);
     virtual s32  Behavior();
-    virtual int  BeforeBehavior();
+    virtual int  before_behavior();
     virtual s32  Render();
-    virtual int  BeforeRender();
-    virtual void OnPendingDestroy();
+    virtual int  before_render();
+    virtual void on_pending_destroy();
 
-    virtual void StartRound(int arg);
+    virtual void start_round(int arg);
 
-    virtual int  CanEndState(int mode);
+    virtual int  can_end_state(int mode);
 
-    virtual void OnNewRecord();
+    virtual void on_new_record();
 
-    virtual void OnDealDone();
+    virtual void on_deal_done();
 
-    virtual int  OnGraphCallback1();
+    virtual int  on_graph_callback1();
 
-    virtual int  OnGraphCallback0();
+    virtual int  on_graph_callback0();
 
-    virtual int  OnGraphCallback2();
+    virtual int  on_graph_callback2();
 
-    virtual int  OnGraphCallback3();
+    virtual int  on_graph_callback3();
 
-    virtual int  GetDisplayMode();
+    virtual int  get_display_mode();
 
-    virtual void OpenMenu();
+    virtual void open_menu();
 
-    virtual void CloseMenu();
+    virtual void close_menu();
 
-    virtual void SaveScreenForMenu();
-    virtual void RestoreScreenFromMenu();
-    virtual void InitSubScreenBg();
-    virtual void InitMainScreenBg();
-    virtual void InitEngines();
+    virtual void save_screen_for_menu();
+    virtual void restore_screen_from_menu();
+    virtual void init_sub_screen_bg();
+    virtual void init_main_screen_bg();
+    virtual void init_engines();
 
-    virtual void PaintSquare(int cx, int cy, int colour, int size);
+    virtual void paint_square(int cx, int cy, int colour, int size);
 
-    virtual int  IsAltVariant();
+    virtual int  is_alt_variant();
 
-    void Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int size);
-    void DrawMenu();
-    void UpdateMenu();
-    void DrawPrompt();
+    void mg_draw_line(int x0, int y0, int x1, int y1, int colour, int size);
+    void draw_menu();
+    void update_menu();
+    void draw_prompt();
 
-    void SubCredits(int);
-    void AddCredits(s32);
-    void DrawCredits(int, int, int);
-    void InitBrush(char, int, int);
-    void DrawTally(int);
-    void DrawScoreTally(int, int, int);
-    void DrawBlinkSprite(s32, s32);
+    void sub_credits(int);
+    void add_credits(s32);
+    void draw_credits(int, int, int);
+    void init_brush(char, int, int);
+    void draw_tally(int);
+    void draw_score_tally(int, int, int);
+    void draw_blink_sprite(s32, s32);
 
-    int GetLastRecordRank(int);
-    int FindRecordRank(int);
-    void RankSessionBest();
-    int GetSaveTable();
-    void DrawRecordTable();
-    void DrawRecordRow(int, int, int);
-    void CallStartRound(int);
+    int get_last_record_rank(int);
+    int find_record_rank(int);
+    void rank_session_best();
+    int get_save_table();
+    void draw_record_table();
+    void draw_record_row(int, int, int);
+    void call_start_round(int);
 
-    s32 mTallyShown;
-    s32 mTallyAnimTimer;
-    s32 mTimeLimit;
-    s32 mFrameCounter;
-    s32 mRecordRevealTimer;
-    s32 mLastRecordRank;
+    s32 m_tally_shown;
+    s32 m_tally_anim_timer;
+    s32 m_time_limit;
+    s32 m_frame_counter;
+    s32 m_record_reveal_timer;
+    s32 m_last_record_rank;
 
-    u8 mBrushOnMain;
+    u8 m_brush_on_main;
     u8 pad_069[0x3];
-    s32 mBrushLayer;
+    s32 m_brush_layer;
     u8 pad_070[0x30];
-    s32 mSubBgBank;
-    s32 mRunDuringFade;
-    s32 mCredits;
-    s32 mCreditsShown;
-    s32 mUnusedHudWord;
-    s32 mHudScore;          
+    s32 m_sub_bg_bank;
+    s32 m_run_during_fade;
+    s32 m_credits;
+    s32 m_credits_shown;
+    s32 m_unused_hud_word;
+    s32 m_hud_score;          
 
-    s32 mBestHudScore;
-    u32 mLevel;
-    u16 mPromptBlinkTimer;  
-    u8  mUnusedPromptFlag;
-    u8  mPromptEnabled;
-    u8  mPromptBlinkCount;  
+    s32 m_best_hud_score;
+    u32 m_level;
+    u16 m_prompt_blink_timer;  
+    u8  m_unused_prompt_flag;
+    u8  m_prompt_enabled;
+    u8  m_prompt_blink_count;  
     u8  pad_0c5[0x3];
-    s32 mMusicTrack;
-    dMgState_c mStateController;
-    dMgPsOpt_c mTouchOptions;
-    u32 mSavedMainBgBits;     
-    u32 mSavedSubBgBits;
-    u32 mSavedScreenSwap;   
+    s32 m_music_track;
+    DMgStateC m_state_controller;
+    dMgPsOpt_c m_touch_options;
+    u32 m_saved_main_bg_bits;     
+    u32 m_saved_sub_bg_bits;
+    u32 m_saved_screen_swap;   
     u8 pad_228[0x2000];
-    u8 mSavedSubObjChars[0x2000]; 
+    u8 m_saved_sub_obj_chars[0x2000]; 
 
-    u8 mSavedBgPltt[0x400];       
-    s32 mMenuOpen;          
+    u8 m_saved_bg_pltt[0x400];       
+    s32 m_menu_open;          
 
-    s32 mMenuScreenSaved;
-    s32 mMenuDisabled;
-    s16 mMenuItem0X;
-    s16 mMenuItem0Y;
-    s16 mMenuItem1X;
-    s16 mMenuItem1Y;
-    s16 mMenuItem2X;
-    s16 mMenuItem2Y;
-    s32 mMenuCursorPhase;
-    s16 mMenuPickDelay;     
+    s32 m_menu_screen_saved;
+    s32 m_menu_disabled;
+    s16 m_menu_item0_x;
+    s16 m_menu_item0_y;
+    s16 m_menu_item1_x;
+    s16 m_menu_item1_y;
+    s16 m_menu_item2_x;
+    s16 m_menu_item2_y;
+    s32 m_menu_cursor_phase;
+    s16 m_menu_pick_delay;     
 
-    s16 mMenuCursor;
-    s32 mQuitFadeStarted;
-    s32 mSubmittedScore;
-    s32 mTopRecord;
-    s32 mSessionBest;
-    s32 mRankedScore;
-    u8  mNewRecord;
+    s16 m_menu_cursor;
+    s32 m_quit_fade_started;
+    s32 m_submitted_score;
+    s32 m_top_record;
+    s32 m_session_best;
+    s32 m_ranked_score;
+    u8  m_new_record;
     u8  pad_465d[0x1];
-    s16 mSceneKind;
+    s16 m_scene_kind;
 };
 
 class dScMgBase_c::graphCallback_c : public dGraph_c::callback_c {
 public:
-    dScMgBase_c *mScene;
+    dScMgBase_c *m_scene;
 
     graphCallback_c();
 
-    virtual int GraphCallback0();
-    virtual int GraphCallback1();
-    virtual int GraphCallback2();
-    virtual int GraphCallback3();
+    virtual int graph_callback0();
+    virtual int graph_callback1();
+    virtual int graph_callback2();
+    virtual int graph_callback3();
 };
 
-typedef char dScMgBase_c_size_must_be_0x4660[sizeof(dScMgBase_c) == 0x4660 ? 1 : -1];
+typedef char DScMgBaseCSizeMustBe0x4660[sizeof(dScMgBase_c) == 0x4660 ? 1 : -1];
 
 #endif

@@ -7,23 +7,23 @@
 struct daObjRc_Hane_c : dActor_c {
     virtual ~daObjRc_Hane_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 
-    dExtCommonModel_c mModel;
-    s16 mBaseAngleX;
-    s16 mBaseAngleY;
-    s16 mBaseAngleZ;
+    dExtCommonModel_c m_model;
+    s16 m_base_angle_x;
+    s16 m_base_angle_y;
+    s16 m_base_angle_z;
     u16 mFrame;
-    u8 mReverseMotion;
-    u8 mPlaySound;
+    u8 m_reverse_motion;
+    u8 m_play_sound;
     u8 pad_11a[0x2];
 };
 
-typedef char daObjRc_Hane_c_size_must_be_0x11c[sizeof(daObjRc_Hane_c) == 0x11c ? 1 : -1];
+typedef char DaObjRcHaneCSizeMustBe0x11c[sizeof(daObjRc_Hane_c) == 0x11c ? 1 : -1];
 
 #endif

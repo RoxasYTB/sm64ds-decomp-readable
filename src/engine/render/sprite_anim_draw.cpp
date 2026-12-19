@@ -11,23 +11,23 @@
 #define OAM_ATTR1_FLIP_H     0x10000000
 #define OAM_ATTR1_FLIP_V     0x20000000
 
-void OamAnimation_Draw(OamAnimation *anim, int x, int y) {
+void oam_animation_draw(OamAnimation *anim, int x, int y) {
     if (anim->affine == 0)
         return;
     if (anim->tile == 0)
         return;
 
-    int scaleX = anim->scaleX;
-    if (scaleX == FX32_CONST(1.0) && anim->scaleY == FX32_CONST(1.0) && (u16)anim->rotation == 0) {
+    int scale_x = anim->scale_x;
+    if (scale_x == FX32_CONST(1.0) && anim->scale_y == FX32_CONST(1.0) && (u16)anim->rotation == 0) {
         int mode = anim->screen;
         if (mode == OAMANIM_SCREEN_BOTH) {
             OAM::Render(0, (OamAttr *)anim->tile, x, y + OAMANIM_SUB_ROW_OFFSET, anim->palette, anim->priority, FX32_ONE,
                         FX32_ONE, 0, -1);
-            OAM::RenderSub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
+            OAM::render_sub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
             return;
         }
         if (mode == OAMANIM_SCREEN_SUB) {
-            OAM::RenderSub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
+            OAM::render_sub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
             return;
         }
         OAM::Render(0, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, FX32_ONE, FX32_ONE,
@@ -36,15 +36,15 @@ void OamAnimation_Draw(OamAnimation *anim, int x, int y) {
     }
 
     int idx = ((u16)anim->rotation) >> 4;
-    int scaleY = anim->scaleY;
+    int scale_y = anim->scale_y;
     short cosVal = FX_CosIdx(idx);
     short sinVal = FX_SinIdx(idx);
 
     Matrix2x2 m;
-    m.m00 = (cosVal * scaleX + OAMANIM_ROUND) >> 12;
-    m.m01 = (sinVal * scaleX + OAMANIM_ROUND) >> 12;
-    m.m10 = -((sinVal * scaleY + OAMANIM_ROUND) >> 12);
-    m.m11 = (cosVal * scaleY + OAMANIM_ROUND) >> 12;
+    m.m00 = (cosVal * scale_x + OAMANIM_ROUND) >> 12;
+    m.m01 = (sinVal * scale_x + OAMANIM_ROUND) >> 12;
+    m.m10 = -((sinVal * scale_y + OAMANIM_ROUND) >> 12);
+    m.m11 = (cosVal * scale_y + OAMANIM_ROUND) >> 12;
 
     if (((GXOamAttr *)anim->tile)->attr01 & OAM_ATTR1_FLIP_H) {
         m.m00 = -m.m00;

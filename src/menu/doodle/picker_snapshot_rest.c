@@ -2,10 +2,10 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_SnapshotRest(Ov007Picker *picker) {
+void picker_snapshot_rest(Ov007Picker *picker) {
     int i;
-    for (i = 0; i < picker->groupCount; i++) {
-        MI_CpuCopy32(picker->groupPoints[i], picker->groupPointCopies[i], picker->groups[i]->pointCount * sizeof(VecFx32));
+    for (i = 0; i < picker->group_count; i++) {
+        MI_CpuCopy32(picker->group_points[i], picker->group_point_copies[i], picker->groups[i]->point_count * sizeof(VecFx32));
     }
-    picker->restPos = picker->pos;
+    picker->rest_pos = picker->pos;
 }

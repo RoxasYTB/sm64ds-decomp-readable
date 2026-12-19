@@ -1,4 +1,4 @@
-enum d_a_obj_cannon_shutter_AssetId {
+enum DAObjCannonShutterAssetId {
     ASSET_CANNON_SHUTTER_BMD = 0x045f,
     ASSET_CANNON_SHUTTER_KCL = 0x0460
 };
@@ -15,24 +15,24 @@ enum d_a_obj_cannon_shutter_AssetId {
 
 #define OBJ_CANNON_SHUTTER_CLSN_SCALE 0x199
 
-enum d_a_obj_cannon_shutter_ActorId {
+enum DAObjCannonShutterActorId {
     ACTOR_CANNON_SHUTTER = 14,
 };
 
-extern signed char gCurrentSublevel;
-extern unsigned char gCurrentStarId;
+extern signed char g_current_sublevel;
+extern unsigned char g_current_star_id;
 
-extern CLPS_Block gCannonShutterClps;
+extern CLPSBlock g_cannon_shutter_clps;
 
-extern ModelFile gCannonShutterModelFile;
-extern ClsnFile gCannonShutterCollisionFile;
+extern ModelFile g_cannon_shutter_model_file;
+extern ClsnFile g_cannon_shutter_collision_file;
 
-daObjCannonShutter_c *daObjCannonShutter_c_classInit() {
+daObjCannonShutter_c *da_obj_cannon_shutter_c_class_init() {
     return new daObjCannonShutter_c();
 }
 
-extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
-    daObjCannonShutter_c_classInit,
+extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_cannon_shutter = {
+    da_obj_cannon_shutter_c_class_init,
     0x000e,
     0x009e,
     0x00800002,
@@ -41,41 +41,41 @@ extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     0x01000000,
     0x00000000};
 
-int daObjCannonShutter_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gCannonShutterModelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+int daObjCannonShutter_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_cannon_shutter_model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(gCannonShutterCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_CANNON_SHUTTER_CLSN_SCALE, mAngle.y, gCannonShutterClps);
+        KCLFile *kcl = dBgW_Kc::load_file(g_cannon_shutter_collision_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_CANNON_SHUTTER_CLSN_SCALE, m_angle.y, g_cannon_shutter_clps);
     }
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    if (IsCannonOpenInCurLevel() != 0) {
-        mCannonOpen = 1;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    if (is_cannon_open_in_cur_level() != 0) {
+        m_cannon_open = 1;
     }
     return 1;
 }
 
 int daObjCannonShutter_c::Behavior() {
-    if (mCannonOpen != 0) {
-        if (ClosestPlayer()->mIsMega != 0) {
-            mPos.x = mHomePos.x;
-            mPos.y = mHomePos.y;
-            mPos.z = mHomePos.z;
-            if (IsClsnInRangeOnScreen(0, 0)) {
-                UpdateModelPosAndRotY();
-                UpdateClsnPosAndRot();
+    if (m_cannon_open != 0) {
+        if (closest_player()->m_is_mega != 0) {
+            m_pos.x = m_home_pos.x;
+            m_pos.y = m_home_pos.y;
+            m_pos.z = m_home_pos.z;
+            if (is_clsn_in_range_on_screen(0, 0)) {
+                update_model_pos_and_rot_y();
+                update_clsn_pos_and_rot();
             }
         } else {
-            if (mMeshCollider.IsEnabled()) {
-                mMeshCollider.Disable();
+            if (m_mesh_collider.is_enabled()) {
+                m_mesh_collider.disable();
             }
         }
         return 1;
     }
-    if (mOpening != 0) {
+    if (m_opening != 0) {
         Vector3 slide;
         Vector3 rotated;
         slide.x = 0;
@@ -84,55 +84,55 @@ int daObjCannonShutter_c::Behavior() {
         rotated.x = 0;
         rotated.y = 0;
         rotated.z = 0;
-        if (mOpenPhase != 0) {
-            if (mOpenPhase == 1)
+        if (m_open_phase != 0) {
+            if (m_open_phase == 1)
                 slide.z = FX32_CONST(2);
         } else {
             slide.y = -FX32_ONE;
         }
-        Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        MTX_MultVec43(&slide, &gScratchMtx, &rotated);
-        VEC_Add(&mPos, &rotated, &mPos);
-        if (Vec3_Dist(&mHomePos, &mPos) > FX32_CONST(10)) {
-            mOpenPhase = 1;
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+        MTX_MultVec43(&slide, &g_scratch_mtx, &rotated);
+        VEC_Add(&m_pos, &rotated, &m_pos);
+        if (vec3_dist(&m_home_pos, &m_pos) > FX32_CONST(10)) {
+            m_open_phase = 1;
         }
-        if (Vec3_HorzDist(&mHomePos, &mPos) > FX32_CONST(200)) {
-            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, 0);
+        if (vec3_horz_dist(&m_home_pos, &m_pos) > FX32_CONST(200)) {
+            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::find_with_actor_id(ACTOR_CANNON_SHUTTER, 0);
             while (other != 0) {
-                other->mCannonOpen = 1;
-                other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, other);
+                other->m_cannon_open = 1;
+                other = (daObjCannonShutter_c *)dActor_c::find_with_actor_id(ACTOR_CANNON_SHUTTER, other);
             }
         }
-        UpdateModelPosAndRotY();
+        update_model_pos_and_rot_y();
     }
-    if (IsClsnInRangeOnScreen(0, 0)) {
-        UpdateClsnPosAndRot();
+    if (is_clsn_in_range_on_screen(0, 0)) {
+        update_clsn_pos_and_rot();
     }
     return 1;
 }
 
 int daObjCannonShutter_c::Render() {
-    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 1 && (param1 & 0xff) == 1)
+    if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP && g_current_star_id == 1 && (param1 & 0xff) == 1)
         return 1;
-    if (mCannonOpen != 0)
+    if (m_cannon_open != 0)
         return 1;
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjCannonShutter_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+int daObjCannonShutter_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gCannonShutterModelFile.Release();
-    gCannonShutterCollisionFile.Release();
+    g_cannon_shutter_model_file.Release();
+    g_cannon_shutter_collision_file.Release();
     return 1;
 }
 
-void daObjCannonShutter_c::StartOpening() {
-    Sound_PlayBank3_2D(NCS_SE_SCT_TAIHOUCAP_OPEN);
-    mOpening = 1;
+void daObjCannonShutter_c::start_opening() {
+    sound_play_bank3_2_d(NCS_SE_SCT_TAIHOUCAP_OPEN);
+    m_opening = 1;
 }
 
-ModelFile gCannonShutterModelFile(ASSET_CANNON_SHUTTER_BMD);
-ClsnFile gCannonShutterCollisionFile(ASSET_CANNON_SHUTTER_KCL);
+ModelFile g_cannon_shutter_model_file(ASSET_CANNON_SHUTTER_BMD);
+ClsnFile g_cannon_shutter_collision_file(ASSET_CANNON_SHUTTER_KCL);

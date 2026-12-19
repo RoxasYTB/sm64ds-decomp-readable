@@ -58,7 +58,7 @@
 #include "nitro/gx/gx_3d_engine.h"
 #include "nitro/fx/fx_coprocessor.h"
 
-enum d_s_mg_trampoline_AssetId {
+enum DSMgTrampolineAssetId {
     ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN = 0x00a5,
     ASSET_D_2D_MG_BG_TRAMPOLINE_NCL_BIN = 0x00a6,
     ASSET_D_2D_MG_BG_TRAMPOLINE_NSC_BIN = 0x00a7,
@@ -84,220 +84,220 @@ enum d_s_mg_trampoline_AssetId {
 #include "nitro/mi/mi_memory_ops.h"
 #include "audio/sound_ids.h"
 extern const s16 FX_SinCosTable_[];
-extern "C" void Mg_RenderSpriteBoth(OamAttr *a0, int, int, int, int);
-extern "C" void DrawOamSprite(OamAttr *attr, int, int, Matrix2x2 *mtx);
-extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
-extern "C" void Mg_CommitRecords(void);
-extern "C" s32 GetGameLanguage(void);
+extern "C" void mg_render_sprite_both(OamAttr *a0, int, int, int, int);
+extern "C" void draw_oam_sprite(OamAttr *attr, int, int, Matrix2x2 *mtx);
+extern "C" void render_oam_main_screen(OamAttr *oam, int, int, int, int);
+extern "C" void mg_commit_records(void);
+extern "C" s32 get_game_language(void);
 
-extern const int sTrmpRowScreenY[2] = {-48, 120};
+extern const int s_trmp_row_screen_y[2] = {-48, 120};
 
-OamAttr sTrmpRowMarkerOam[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
-OamAttr *sTrmpRowMarkerSprite = sTrmpRowMarkerOam;
-void TrmpFx_Link(TrmpScorePopup *entry);
+OamAttr s_trmp_row_marker_oam[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
+OamAttr *s_trmp_row_marker_sprite = s_trmp_row_marker_oam;
+void trmp_fx_link(TrmpScorePopup *entry);
 
-extern TrmpScorePopup *sTrmpFxList;
+extern TrmpScorePopup *s_trmp_fx_list;
 
-extern int sTrmpFxCount;
+extern int s_trmp_fx_count;
 
-extern TrmpScorePopup *sTrmpFxPool;
+extern TrmpScorePopup *s_trmp_fx_pool;
 
-extern int sTrmpBrushWord[];
+extern int s_trmp_brush_word[];
 
-extern const unsigned char sTrmpBrushPltt[32] = {
+extern const unsigned char s_trmp_brush_pltt[32] = {
     0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-extern dFdBrightness_c *gSceneFader;
+extern dFdBrightness_c *g_scene_fader;
 
-int sTrmpTouchBlocked = 1;
+int s_trmp_touch_blocked = 1;
 extern "C" {
-void SetBg2Offset(int a, int b);
+void set_bg2_offset(int a, int b);
 }
 
-extern unsigned char gMainScreenLayers;
+extern unsigned char g_main_screen_layers;
 struct OamAttr;
 
 struct Matrix2x2;
-extern int ScreenXToPan(int a);
+extern int screen_x_to_pan(int a);
 
-extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
-extern short sTrmpGoalRow[];
+extern short s_trmp_goal_row[];
 
-extern int sTrmpComboCount;
+extern int s_trmp_combo_count;
 
-extern int sTrmp3DLives;
+extern int s_trmp3_d_lives;
 
-extern int sTrmpMariosInPlay;
+extern int s_trmp_marios_in_play;
 
-extern int sTrmpAnyOnLedge[];
-void TrmpLine_UpdateAll(void);
-void TrmpLine_CreateStartLineT1(void);
+extern int s_trmp_any_on_ledge[];
+void trmp_line_update_all(void);
+void trmp_line_create_start_line_t1(void);
 
-extern s16 sTrmpIntroFromX;
+extern s16 s_trmp_intro_from_x;
 
-extern s16 sTrmpStartTouchX;
+extern s16 s_trmp_start_touch_x;
 
-extern s16 sTrmpStartTouchY;
+extern s16 s_trmp_start_touch_y;
 extern "C" {
-extern void *LoadFile(int handle);
+extern void *load_file(int handle);
 
-extern void DecompressLZ16(void *src, void *dst);
+extern void decompress_lz16(void *src, void *dst);
 }
 
-extern "C" void Deallocate(void *ptr);
+extern "C" void deallocate(void *ptr);
 
-extern int sTrmpNcgByLanguage[];
+extern int s_trmp_ncg_by_language[];
 
-extern "C" void InitialiseVramGlobals(void);
+extern "C" void initialise_vram_globals(void);
 
-extern "C" int Trmp3DMario_InitPool(unsigned char *a0, int a1);
-void TrmpFx_InitPool(TrmpScorePopup *records, int count);
-void TrmpLine_LoadTextures(void);
-extern "C" void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight);
-void TrmpFx_ClearAll(void);
+extern "C" int trmp3_d_mario_init_pool(unsigned char *a0, int a1);
+void trmp_fx_init_pool(TrmpScorePopup *records, int count);
+void trmp_line_load_textures(void);
+extern "C" void trmp3_d_mario_reset_all(unsigned int n, int spawn_height);
+void trmp_fx_clear_all(void);
 
-extern "C" void PlayBank2AtScreenX(int, int);
-void TrmpFx_UpdateAll(void);
-void TrmpFx_DrawAll(void);
-OamAttr sTrmpDoorSignSprite0[1] = {{0x40fc, 0x01f8, 0x1078, 0xffff}};
-OamAttr sTrmpDoorSignSprite1[1] = {{0x40fc, 0x01f8, 0x107a, 0xffff}};
-OamAttr *sTrmpDoorSignSprites[] = {sTrmpDoorSignSprite0, sTrmpDoorSignSprite1};
+extern "C" void play_bank2_at_screen_x(int, int);
+void trmp_fx_update_all(void);
+void trmp_fx_draw_all(void);
+OamAttr s_trmp_door_sign_sprite0[1] = {{0x40fc, 0x01f8, 0x1078, 0xffff}};
+OamAttr s_trmp_door_sign_sprite1[1] = {{0x40fc, 0x01f8, 0x107a, 0xffff}};
+OamAttr *s_trmp_door_sign_sprites[] = {s_trmp_door_sign_sprite0, s_trmp_door_sign_sprite1};
 
-OamAttr sTrmpArrowOam[3] = {
+OamAttr s_trmp_arrow_oam[3] = {
     {0x00e0, 0x81f0, 0x1014, 0x0000},
     {0x4000, 0x81f0, 0x1018, 0x0000},
     {0x4010, 0x41f0, 0x1058, 0xffff},
 };
-OamAttr *sTrmpArrowSprite = sTrmpArrowOam;
-extern "C" void Trmp3DMario_DrawAll(void);
-void TrmpLine_DrawAll(void);
-dScMgTrampoline_c *dScMgTrampoline_c_classInit(void);
+OamAttr *s_trmp_arrow_sprite = s_trmp_arrow_oam;
+extern "C" void trmp3_d_mario_draw_all(void);
+void trmp_line_draw_all(void);
+dScMgTrampoline_c *d_sc_mg_trampoline_c_class_init(void);
 
-OamAttr sTrmpPuffGermanSprite1[3] = {
+OamAttr s_trmp_puff_german_sprite1[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr sTrmpPuffGermanSprite2[3] = {
+OamAttr s_trmp_puff_german_sprite2[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0044, 0xffff},
 };
-OamAttr sTrmpPuffItalianSprite1[3] = {
+OamAttr s_trmp_puff_italian_sprite1[3] = {
     {0x40f8, 0x81d8, 0x0082, 0x0000},
     {0x40f8, 0x81f8, 0x0086, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr sTrmpPuffFrenchSprite1[3] = {
+OamAttr s_trmp_puff_french_sprite1[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr sTrmpPuffEnglishSprite0[3] = {
+OamAttr s_trmp_puff_english_sprite0[3] = {
     {0x00f8, 0x4018, 0x0000, 0x0000},
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0xffff},
 };
-OamAttr sTrmpPuffFrenchSprite0[3] = {
+OamAttr s_trmp_puff_french_sprite0[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0000, 0xffff},
 };
-OamAttr sTrmpPuffFrenchSprite2[3] = {
+OamAttr s_trmp_puff_french_sprite2[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0044, 0xffff},
 };
-OamAttr sTrmpPuffSpanishSprite2[3] = {
+OamAttr s_trmp_puff_spanish_sprite2[3] = {
     {0x40f8, 0x81e8, 0x0082, 0x0000},
     {0x40f8, 0x8008, 0x0086, 0x0000},
     {0x00f8, 0x41d8, 0x0044, 0xffff},
 };
-OamAttr sTrmpPuffSpanishSprite1[3] = {
+OamAttr s_trmp_puff_spanish_sprite1[3] = {
     {0x40f8, 0x81e8, 0x0082, 0x0000},
     {0x40f8, 0x8008, 0x0086, 0x0000},
     {0x00f8, 0x41d8, 0x0040, 0xffff},
 };
-OamAttr sTrmpPuffEnglishSprite2[3] = {
+OamAttr s_trmp_puff_english_sprite2[3] = {
     {0x00f8, 0x4018, 0x0044, 0x0000},
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0xffff},
 };
-OamAttr sTrmpPuffSpanishSprite0[3] = {
+OamAttr s_trmp_puff_spanish_sprite0[3] = {
     {0x40f8, 0x81e8, 0x0002, 0x0000},
     {0x40f8, 0x8008, 0x0006, 0x0000},
     {0x00f8, 0x41d8, 0x0000, 0xffff},
 };
-OamAttr sTrmpPuffGermanSprite0[3] = {
+OamAttr s_trmp_puff_german_sprite0[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0000, 0xffff},
 };
-OamAttr sTrmpPuffEnglishSprite1[3] = {
+OamAttr s_trmp_puff_english_sprite1[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr sTrmpPuffItalianSprite0[3] = {
+OamAttr s_trmp_puff_italian_sprite0[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0000, 0xffff},
 };
-OamAttr sTrmpPuffItalianSprite2[3] = {
+OamAttr s_trmp_puff_italian_sprite2[3] = {
     {0x40f8, 0x81d8, 0x0082, 0x0000},
     {0x40f8, 0x81f8, 0x0086, 0x0000},
     {0x00f8, 0x4018, 0x0044, 0xffff},
 };
 
-OamAttr *sTrmpPuffItalian[3] = {sTrmpPuffItalianSprite0, sTrmpPuffItalianSprite1, sTrmpPuffItalianSprite2};
-OamAttr *sTrmpPuffGerman[3] = {sTrmpPuffGermanSprite0, sTrmpPuffGermanSprite1, sTrmpPuffGermanSprite2};
-OamAttr *sTrmpPuffEnglish[3] = {sTrmpPuffEnglishSprite0, sTrmpPuffEnglishSprite1, sTrmpPuffEnglishSprite2};
-OamAttr *sTrmpPuffSpanish[3] = {sTrmpPuffSpanishSprite0, sTrmpPuffSpanishSprite1, sTrmpPuffSpanishSprite2};
-OamAttr *sTrmpPuffFrench[3] = {sTrmpPuffFrenchSprite0, sTrmpPuffFrenchSprite1, sTrmpPuffFrenchSprite2};
+OamAttr *s_trmp_puff_italian[3] = {s_trmp_puff_italian_sprite0, s_trmp_puff_italian_sprite1, s_trmp_puff_italian_sprite2};
+OamAttr *s_trmp_puff_german[3] = {s_trmp_puff_german_sprite0, s_trmp_puff_german_sprite1, s_trmp_puff_german_sprite2};
+OamAttr *s_trmp_puff_english[3] = {s_trmp_puff_english_sprite0, s_trmp_puff_english_sprite1, s_trmp_puff_english_sprite2};
+OamAttr *s_trmp_puff_spanish[3] = {s_trmp_puff_spanish_sprite0, s_trmp_puff_spanish_sprite1, s_trmp_puff_spanish_sprite2};
+OamAttr *s_trmp_puff_french[3] = {s_trmp_puff_french_sprite0, s_trmp_puff_french_sprite1, s_trmp_puff_french_sprite2};
 
-extern OamAttr *sMgTextSpritesEnglish[];
+extern OamAttr *s_mg_text_sprites_english[];
 
-extern OamAttr *sMgTextSpritesSpanish[];
+extern OamAttr *s_mg_text_sprites_spanish[];
 
-extern OamAttr *sMgTextSpritesFrench[];
+extern OamAttr *s_mg_text_sprites_french[];
 
-extern OamAttr *sMgTextSpritesGerman[];
+extern OamAttr *s_mg_text_sprites_german[];
 
-extern OamAttr *sMgTextSpritesItalian[];
+extern OamAttr *s_mg_text_sprites_italian[];
 
-BaseSpawnInfo<dScMgTrampoline_c> g_profile_MG_TRAMPOLINE = {
-    dScMgTrampoline_c_classInit,
+BaseSpawnInfo<dScMgTrampoline_c> g_profile_mg_trampoline = {
+    d_sc_mg_trampoline_c_class_init,
     0x180,
     0x180,
 };
 
-int sTrmpNcgByLanguage[] = {0x107, 0x109, 0x104, 0x105, 0x106};
+int s_trmp_ncg_by_language[] = {0x107, 0x109, 0x104, 0x105, 0x106};
 
-OamAttr **sTrmpTextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSpritesSpanish,
-                                          sMgTextSpritesFrench, sMgTextSpritesGerman,
-                                          sMgTextSpritesItalian};
+OamAttr **s_trmp_text_sprites_by_language[] = {s_mg_text_sprites_english, s_mg_text_sprites_spanish,
+                                          s_mg_text_sprites_french, s_mg_text_sprites_german,
+                                          s_mg_text_sprites_italian};
 
-OamAttr **sTrmpPuffXByLanguage[] = {sTrmpPuffEnglish, sTrmpPuffSpanish, sTrmpPuffFrench,
-                                    sTrmpPuffGerman, sTrmpPuffItalian};
+OamAttr **s_trmp_puff_x_by_language[] = {s_trmp_puff_english, s_trmp_puff_spanish, s_trmp_puff_french,
+                                    s_trmp_puff_german, s_trmp_puff_italian};
 
 TrmpScorePopup::TrmpScorePopup() {}
 
-dScMgTrampoline_c *dScMgTrampoline_c_classInit(void) {
+dScMgTrampoline_c *d_sc_mg_trampoline_c_class_init(void) {
     return new dScMgTrampoline_c;
 }
 
-void dScMgTrampoline_c::InitDisplay() {
-    void *bgChar, *bgScr, *bgPltt, *objChar, *objPltt;
+void dScMgTrampoline_c::init_display() {
+    void *bg_char, *bg_scr, *bg_pltt, *obj_char, *obj_pltt;
     volatile u16 fill;
 
-    bgChar = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN);
-    bgScr = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NSC_BIN);
-    bgPltt = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NCL_BIN);
-    objChar = LoadFile(sTrmpNcgByLanguage[GetGameLanguage()]);
-    objPltt = LoadFile(ASSET_D_2D_MG_TRAMPOLINE_NCL_BIN);
+    bg_char = load_file(ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN);
+    bg_scr = load_file(ASSET_D_2D_MG_BG_TRAMPOLINE_NSC_BIN);
+    bg_pltt = load_file(ASSET_D_2D_MG_BG_TRAMPOLINE_NCL_BIN);
+    obj_char = load_file(s_trmp_ncg_by_language[get_game_language()]);
+    obj_pltt = load_file(ASSET_D_2D_MG_TRAMPOLINE_NCL_BIN);
 
     G2_SetBG2Priority(2);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
@@ -309,103 +309,103 @@ void dScMgTrampoline_c::InitDisplay() {
         fill = 0;
         MIi_CpuClear16(fill, dst, TRMP_BG2_CHAR_CLEAR_BYTES);
     }
-    DecompressLZ16(bgChar, ((char *)G2_GetBG2CharPtr() + TRMP_BG2_CHAR_CLEAR_BYTES));
-    DecompressLZ16(bgScr, (void *)G2_GetBG2ScrPtr());
-    GX_LoadBGPltt(bgPltt, TRMP_BG_PLTT_OFFSET, TRMP_PLTT_BYTES);
+    decompress_lz16(bg_char, ((char *)G2_GetBG2CharPtr() + TRMP_BG2_CHAR_CLEAR_BYTES));
+    decompress_lz16(bg_scr, (void *)G2_GetBG2ScrPtr());
+    GX_LoadBGPltt(bg_pltt, TRMP_BG_PLTT_OFFSET, TRMP_PLTT_BYTES);
 
     G2_SetBG3Priority(1);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                          GX_BG_CHARBASE_0x18000);
     G2_BG3Mosaic(0);
 
-    DecompressLZ16(objChar, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(objPltt, 0, TRMP_PLTT_BYTES);
+    decompress_lz16(obj_char, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(obj_pltt, 0, TRMP_PLTT_BYTES);
 
-    Deallocate(bgChar);
-    Deallocate(bgScr);
-    Deallocate(bgPltt);
-    Deallocate(objChar);
-    Deallocate(objPltt);
+    deallocate(bg_char);
+    deallocate(bg_scr);
+    deallocate(bg_pltt);
+    deallocate(obj_char);
+    deallocate(obj_pltt);
 
-    InitBrush(TRMP_BRUSH_LAYER);
+    init_brush(TRMP_BRUSH_LAYER);
 }
 
-s32 dScMgTrampoline_c::InitResources() {
+s32 dScMgTrampoline_c::init_resources() {
     s32 fov;
 
-    this->mScrollY = TRMP_START_SCROLL_Y;
-    this->mScrollTargetY = this->mScrollY;
-    InitDisplay();
-    gMainScreenLayers =
+    this->m_scroll_y = TRMP_START_SCROLL_Y;
+    this->m_scroll_target_y = this->m_scroll_y;
+    init_display();
+    g_main_screen_layers =
         DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, 2, 0x1000);
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
-    InitialiseVramGlobals();
+    initialise_vram_globals();
     G2_SetBG0Priority(1);
     fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]);
-    this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
-    this->mCameras[0].mLookAt.z = 0;
-    this->mCameras[0].mPos.x = 0;
-    this->mCameras[0].mPos.y = 0;
-    this->mCameras[0].mPos.z = fov;
-    this->mCameras[0].mFovAngle = DEG(5.625);
-    Camera_UpdateMatrices(&mCameras[0]);
-    this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = FX32_CONST(130);
-    this->mCameras[1].mLookAt.z = 0;
-    this->mCameras[1].mPos.x = 0;
-    this->mCameras[1].mPos.y = 0;
-    this->mCameras[1].mPos.z = fov;
-    this->mCameras[1].mFovAngle = DEG(5.625);
-    Camera_UpdateMatrices(&mCameras[1]);
-    if (Trmp3DMario_InitPool((unsigned char *)mMarios, TRMP_NUM_MARIOS) == 0)
+    this->m_cameras[0].m_look_at.x = 0;
+    this->m_cameras[0].m_look_at.y = -FX32_CONST(100);
+    this->m_cameras[0].m_look_at.z = 0;
+    this->m_cameras[0].m_pos.x = 0;
+    this->m_cameras[0].m_pos.y = 0;
+    this->m_cameras[0].m_pos.z = fov;
+    this->m_cameras[0].m_fov_angle = DEG(5.625);
+    camera_update_matrices(&m_cameras[0]);
+    this->m_cameras[1].m_look_at.x = 0;
+    this->m_cameras[1].m_look_at.y = FX32_CONST(130);
+    this->m_cameras[1].m_look_at.z = 0;
+    this->m_cameras[1].m_pos.x = 0;
+    this->m_cameras[1].m_pos.y = 0;
+    this->m_cameras[1].m_pos.z = fov;
+    this->m_cameras[1].m_fov_angle = DEG(5.625);
+    camera_update_matrices(&m_cameras[1]);
+    if (trmp3_d_mario_init_pool((unsigned char *)m_marios, TRMP_NUM_MARIOS) == 0)
         return 0;
-    mScorePopups->TrmpFx_InitPool(TRMP_NUM_SCORE_POPUPS);
-    TrmpLine::LoadTextures();
-    Mg_SetTopScreenYOffset(TRMP_TOP_SCREEN_Y_OFFSET);
-    StartRound(-1);
+    m_score_popups->trmp_fx_init_pool(TRMP_NUM_SCORE_POPUPS);
+    TrmpLine::load_textures();
+    mg_set_top_screen_y_offset(TRMP_TOP_SCREEN_Y_OFFSET);
+    start_round(-1);
     return 1;
 }
-void TrmpLine_ClearAll(u32);
+void trmp_line_clear_all(u32);
 
-extern Vec2s gShort2Zero;
+extern Vec2S g_short2_zero;
 
-void dScMgTrampoline_c::StartRound(int ) {
+void dScMgTrampoline_c::start_round(int ) {
     volatile unsigned short fill;
-    int heightMix;
+    int height_mix;
 
     G2_SetBlendAlpha(1, 0x3e , TRMP_BLEND_EV, TRMP_BLEND_EV);
 
-    mTouchStart = gShort2Zero;
-    mTouch = gShort2Zero;
+    m_touch_start = g_short2_zero;
+    m_touch = g_short2_zero;
 
-    sTrmpAnyOnLedge[0] = 0;
-    mLevel = 0;
-    if (mLevel > FX32_CONST(2.4409179688))
-        mLevel = FX32_CONST(2.4409179688);
+    s_trmp_any_on_ledge[0] = 0;
+    m_level = 0;
+    if (m_level > FX32_CONST(2.4409179688))
+        m_level = FX32_CONST(2.4409179688);
 
-    heightMix = (((s32)mLevel % TRMP_LEVELS_PER_HEIGHT_CYCLE) << 12) / (TRMP_LEVELS_PER_HEIGHT_CYCLE - 1);
-    mScrollY = FX_MUL(FX32_ONE - heightMix, TRMP_START_SCROLL_Y) + FX_MUL(heightMix, TRMP_MAX_SCROLL_Y);
-    mScrollTargetY = mScrollY;
-    mScrollHoldTimer = 0;
-    Trmp3DMario_ResetAll(mLevel, mScrollY);
+    height_mix = (((s32)m_level % TRMP_LEVELS_PER_HEIGHT_CYCLE) << 12) / (TRMP_LEVELS_PER_HEIGHT_CYCLE - 1);
+    m_scroll_y = FX_MUL(FX32_ONE - height_mix, TRMP_START_SCROLL_Y) + FX_MUL(height_mix, TRMP_MAX_SCROLL_Y);
+    m_scroll_target_y = m_scroll_y;
+    m_scroll_hold_timer = 0;
+    trmp3_d_mario_reset_all(m_level, m_scroll_y);
 
-    TrmpLine::ClearAll(mLevel);
-    TrmpFx_ClearAll();
-    Puff_ClearAll(0, sTrmpPuffXByLanguage[GetGameLanguage()]);
+    TrmpLine::clear_all(m_level);
+    trmp_fx_clear_all();
+    puff_clear_all(0, s_trmp_puff_x_by_language[get_game_language()]);
 
-    mDoorMark.Hide();
+    m_door_mark.hide();
 
-    mInputEnabled = 0;
-    mRoundOver = 0;
-    mDoorSwitchTimer = RAND_FX_SCALE(TRMP_DOOR_SWITCH_FRAMES) + TRMP_DOOR_SWITCH_FRAMES;
-    mDoorBlinkTimer = 0;
-    mDoorBlinkPhase = 1;
-    mArrow1X = 0;
-    mArrow2X = 0;
+    m_input_enabled = 0;
+    m_round_over = 0;
+    m_door_switch_timer = RAND_FX_SCALE(TRMP_DOOR_SWITCH_FRAMES) + TRMP_DOOR_SWITCH_FRAMES;
+    m_door_blink_timer = 0;
+    m_door_blink_phase = 1;
+    m_arrow1_x = 0;
+    m_arrow2_x = 0;
 
-    SetDoorSide(0);
+    set_door_side(0);
 
     {
         char *dst = (char *)G2_GetBG3CharPtr();
@@ -413,41 +413,41 @@ void dScMgTrampoline_c::StartRound(int ) {
         MIi_CpuClear16(fill, dst, TRMP_BG3_CHAR_CLEAR_BYTES);
     }
 
-    BeginIntro();
+    begin_intro();
 }
 
-int dScMgTrampoline_c::CanEndState(int ) {
-    Puff_ClearAll(0, sTrmpPuffXByLanguage[GetGameLanguage()]);
+int dScMgTrampoline_c::can_end_state(int ) {
+    puff_clear_all(0, s_trmp_puff_x_by_language[get_game_language()]);
     return 1;
 }
 
-void dScMgTrampoline_c::BeginIntro() {
-    short startX;
-    short startY;
+void dScMgTrampoline_c::begin_intro() {
+    short start_x;
+    short start_y;
 
-    mTimer = TRMP_PHASE_FRAMES;
-    startX = sTrmpStartTouchX;
-    mTouchStart.x = startX;
-    startY = sTrmpStartTouchY;
-    mTouchStart.y = startY;
-    mTouch.x = startX;
-    mTouch.y = startY;
-    mDragSoundHandle = 0;
-    mState = &dScMgTrampoline_c::StateIntro;
+    m_timer = TRMP_PHASE_FRAMES;
+    start_x = s_trmp_start_touch_x;
+    m_touch_start.x = start_x;
+    start_y = s_trmp_start_touch_y;
+    m_touch_start.y = start_y;
+    m_touch.x = start_x;
+    m_touch.y = start_y;
+    m_drag_sound_handle = 0;
+    m_state = &dScMgTrampoline_c::StateIntro;
 }
 
 void dScMgTrampoline_c::StateIntro() {
     int counter;
 
-    TrmpLine::UpdateAll();
-    mTimer -= 1;
-    counter = mTimer;
+    TrmpLine::update_all();
+    m_timer -= 1;
+    counter = m_timer;
 
     if (counter == 0) {
-        if (mPromptBlinkCount == 0) {
-            mPromptEnabled = 1;
-            mPromptBlinkCount = 1;
-            mPromptBlinkTimer = 0;
+        if (m_prompt_blink_count == 0) {
+            m_prompt_enabled = 1;
+            m_prompt_blink_count = 1;
+            m_prompt_blink_timer = 0;
         }
 
         {
@@ -456,168 +456,168 @@ void dScMgTrampoline_c::StateIntro() {
             MIi_CpuClear16(fill, (char *)dst, TRMP_BG3_CHAR_CLEAR_BYTES);
         }
 
-        TrmpLine::CreateStartLineT1();
-        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, FX32_CONST(8) );
-        BeginPlay();
+        TrmpLine::create_start_line_t1();
+        play_bank2_at_screen_x(NCS_SE_MGS_TRPOL2, FX32_CONST(8) );
+        begin_play();
         return;
     }
 
     {
         int t = FX_Div(counter << 12, FX32_CONST(90));
 
-        volatile s16 prevX = mTouch.x;
-        volatile s16 prevY = mTouch.y;
-        int penX = sTrmpStartTouchX * t + sTrmpIntroFromX * (FX32_CONST(1.0) - t);
+        volatile s16 prev_x = m_touch.x;
+        volatile s16 prev_y = m_touch.y;
+        int pen_x = s_trmp_start_touch_x * t + s_trmp_intro_from_x * (FX32_CONST(1.0) - t);
 
-        mTouch.x = (s16)(penX >> 12);
-        mTouch.y = sTrmpStartTouchY;
+        m_touch.x = (s16)(pen_x >> 12);
+        m_touch.y = s_trmp_start_touch_y;
 
-        mTouch.y += ((RAND_FX() - FX32_CONST(0.5)) << 2) >> 12;
+        m_touch.y += ((RAND_FX() - FX32_CONST(0.5)) << 2) >> 12;
 
-        Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, TRMP_STROKE_COLOUR, TRMP_STROKE_WIDTH);
+        mg_draw_line(prev_x, prev_y, m_touch.x, m_touch.y, TRMP_STROKE_COLOUR, TRMP_STROKE_WIDTH);
 
-        mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP_DRAG_SOUND_TRACK, 0, ScreenXToPan(penX), 0, 0);
+        m_drag_sound_handle =
+            sound_keep_looping_with_track_params(m_drag_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP_DRAG_SOUND_TRACK, 0, screen_x_to_pan(pen_x), 0, 0);
     }
 }
 
-void dScMgTrampoline_c::BeginPlay() {
-    mTimer = TRMP_PLAY_START_FRAMES;
-    mInputEnabled = 1;
-    mDoorMark.Show(mDoorSide);
-    mDragSoundHandle = 0;
-    Sound::PlayBank2_2D(NCS_SE_MGS_GOLDOR);
-    mState = &dScMgTrampoline_c::StatePlay;
+void dScMgTrampoline_c::begin_play() {
+    m_timer = TRMP_PLAY_START_FRAMES;
+    m_input_enabled = 1;
+    m_door_mark.Show(m_door_side);
+    m_drag_sound_handle = 0;
+    Sound::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
+    m_state = &dScMgTrampoline_c::StatePlay;
 }
 
-void dScMgTrampoline_c::UpdateScroll() {
-    int level = sTrmpComboCount / TRMP_COMBO_PER_LEVEL;
-    int oldLevel = mLevel;
-    Trmp3DMario_SetSpawnHeight(mScrollY);
-    Trmp3DMario_SetTuning((level << 8) + FX32_CONST(1));
-    if (oldLevel != level) {
-        mLevel = level;
-        if (mLevel > FX32_CONST(2.4409179688))
-            mLevel = FX32_CONST(2.4409179688);
-        if (mScrollTargetY < DEG(0.44)) {
-            mScrollHoldTimer = TRMP_SCROLL_HOLD_FRAMES;
-            Sound::PlayBank2_2D(NCS_SE_MGS_TGRNDUP);
+void dScMgTrampoline_c::update_scroll() {
+    int level = s_trmp_combo_count / TRMP_COMBO_PER_LEVEL;
+    int old_level = m_level;
+    trmp3_d_mario_set_spawn_height(m_scroll_y);
+    trmp3_d_mario_set_tuning((level << 8) + FX32_CONST(1));
+    if (old_level != level) {
+        m_level = level;
+        if (m_level > FX32_CONST(2.4409179688))
+            m_level = FX32_CONST(2.4409179688);
+        if (m_scroll_target_y < DEG(0.44)) {
+            m_scroll_hold_timer = TRMP_SCROLL_HOLD_FRAMES;
+            Sound::play_bank2_2_d(NCS_SE_MGS_TGRNDUP);
         }
     }
-    if (ApproachLinear(mScrollHoldTimer, 0, 1) != 0) {
-        if (mScrollY == mScrollTargetY) {
+    if (approach_linear(m_scroll_hold_timer, 0, 1) != 0) {
+        if (m_scroll_y == m_scroll_target_y) {
             int target;
-            mScrollTargetY = (level << 3) + FX32_CONST(0.0078125);
-            target = mScrollTargetY;
+            m_scroll_target_y = (level << 3) + FX32_CONST(0.0078125);
+            target = m_scroll_target_y;
             if (target > TRMP_MAX_SCROLL_Y)
                 target = TRMP_MAX_SCROLL_Y;
-            mScrollTargetY = target;
+            m_scroll_target_y = target;
         }
-        ApproachLinear(mScrollY, mScrollTargetY, TRMP_SCROLL_SPEED);
-        mScrollOffsetY = 0;
+        approach_linear(m_scroll_y, m_scroll_target_y, TRMP_SCROLL_SPEED);
+        m_scroll_offset_y = 0;
     } else {
-        mScrollOffsetY = (mScrollHoldTimer & 2) >> 1;
+        m_scroll_offset_y = (m_scroll_hold_timer & 2) >> 1;
     }
 }
 
 void dScMgTrampoline_c::StatePlay() {
-    int oldCombo = sTrmpComboCount;
-    TrmpLine::UpdateAll();
-    Trmp3DMario_UpdateAll();
-    if (sTrmpComboCount > oldCombo) {
-        if (sTrmpComboCount == TRMP_PROMPT_COMBO)
-            mPromptEnabled = 0;
+    int old_combo = s_trmp_combo_count;
+    TrmpLine::update_all();
+    trmp3_d_mario_update_all();
+    if (s_trmp_combo_count > old_combo) {
+        if (s_trmp_combo_count == TRMP_PROMPT_COMBO)
+            m_prompt_enabled = 0;
     }
-    UpdateScroll();
+    update_scroll();
 
-    if (sTrmp3DLives == 0) {
-        mInputEnabled = 0;
-        BeginResults();
+    if (s_trmp3_d_lives == 0) {
+        m_input_enabled = 0;
+        begin_results();
     } else {
-        if (ApproachLinear(mTimer, 0, 1)) {
-            if (sTrmpComboCount >= TRMP_FULL_COMBO || sTrmpMariosInPlay < TRMP_MIN_MARIOS) {
+        if (approach_linear(m_timer, 0, 1)) {
+            if (s_trmp_combo_count >= TRMP_FULL_COMBO || s_trmp_marios_in_play < TRMP_MIN_MARIOS) {
                 int i;
                 for (i = 0; i < TRMP_NUM_MARIOS; i++) {
-                    if (Trmp3DMario_IsOffstage(&mMarios[i])) {
-                        mMarios[i].Trmp3DMario_EnterWalkIn();
+                    if (trmp3_d_mario_is_offstage(&m_marios[i])) {
+                        m_marios[i].trmp3_d_mario_enter_walk_in();
                         break;
                     }
                 }
             }
-            mTimer = TRMP_MARIO_INTERVAL_FRAMES;
+            m_timer = TRMP_MARIO_INTERVAL_FRAMES;
             {
-                int speedUp = sTrmpComboCount * 2;
-                if (speedUp > TRMP_MARIO_INTERVAL_SPEEDUP)
-                    speedUp = TRMP_MARIO_INTERVAL_SPEEDUP;
-                mTimer -= speedUp;
+                int speed_up = s_trmp_combo_count * 2;
+                if (speed_up > TRMP_MARIO_INTERVAL_SPEEDUP)
+                    speed_up = TRMP_MARIO_INTERVAL_SPEEDUP;
+                m_timer -= speed_up;
             }
         }
     }
 
-    if (sTrmpAnyOnLedge[0] == 0) {
-        if (ApproachLinear2(mDoorSwitchTimer, 0, 1)) {
-            if (GetDoorSide()) {
-                SetDoorSide(0);
-                mDoorMark.Show(mDoorSide);
+    if (s_trmp_any_on_ledge[0] == 0) {
+        if (approach_linear2(m_door_switch_timer, 0, 1)) {
+            if (get_door_side()) {
+                set_door_side(0);
+                m_door_mark.Show(m_door_side);
             } else {
-                SetDoorSide(1);
-                mDoorMark.Show(mDoorSide);
+                set_door_side(1);
+                m_door_mark.Show(m_door_side);
             }
-            Sound::PlayBank2_2D(NCS_SE_MGS_GOLDOR);
+            Sound::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
             {
-                unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
+                unsigned int rnd = random_int_internal(&g_actor_rng.value) & 0x7fffffff;
                 int scaled = (rnd >> 19) * TRMP_DOOR_SWITCH_FRAMES;
-                mDoorSwitchTimer = (s16)((scaled >> 12) + TRMP_DOOR_SWITCH_FRAMES);
-                mDoorBlinkTimer = 0;
-                mDoorBlinkPhase = 1;
+                m_door_switch_timer = (s16)((scaled >> 12) + TRMP_DOOR_SWITCH_FRAMES);
+                m_door_blink_timer = 0;
+                m_door_blink_phase = 1;
             }
         }
     }
 
-    if (mDoorSwitchTimer <= TRMP_DOOR_BLINK_START) {
-        if (ApproachLinear2(mDoorBlinkTimer, 0, 1)) {
-            mDoorBlinkTimer = TRMP_DOOR_BLINK_FRAMES;
-            if (mDoorBlinkPhase != 0)
-                mDoorBlinkPhase = 0;
+    if (m_door_switch_timer <= TRMP_DOOR_BLINK_START) {
+        if (approach_linear2(m_door_blink_timer, 0, 1)) {
+            m_door_blink_timer = TRMP_DOOR_BLINK_FRAMES;
+            if (m_door_blink_phase != 0)
+                m_door_blink_phase = 0;
             else
-                mDoorBlinkPhase = 1;
+                m_door_blink_phase = 1;
         }
     }
 
-    if (mDoorSide != 0) {
-        ApproachLinear(mArrow1X, 0, 1);
-        ApproachLinear(mArrow2X, TRMP_ARROW_REST_X, 1);
+    if (m_door_side != 0) {
+        approach_linear(m_arrow1_x, 0, 1);
+        approach_linear(m_arrow2_x, TRMP_ARROW_REST_X, 1);
     } else {
-        ApproachLinear(mArrow1X, TRMP_ARROW_REST_X, 1);
-        ApproachLinear(mArrow2X, 0, 1);
+        approach_linear(m_arrow1_x, TRMP_ARROW_REST_X, 1);
+        approach_linear(m_arrow2_x, 0, 1);
     }
 }
 
-void dScMgTrampoline_c::BeginResults() {
-    Trmp3DMario_StartAll();
-    mTimer = TRMP_PHASE_FRAMES;
-    mState = &dScMgTrampoline_c::StateResults;
+void dScMgTrampoline_c::begin_results() {
+    trmp3_d_mario_start_all();
+    m_timer = TRMP_PHASE_FRAMES;
+    m_state = &dScMgTrampoline_c::state_results;
 }
 
-void dScMgTrampoline_c::StateResults() {
-    Trmp3DMario_UpdateAll();
-    if (ApproachLinear(mTimer, 0, 1) == 0)
+void dScMgTrampoline_c::state_results() {
+    trmp3_d_mario_update_all();
+    if (approach_linear(m_timer, 0, 1) == 0)
         return;
-    if (Trmp3DMario_CountFinished() == 0)
+    if (trmp3_d_mario_count_finished() == 0)
         return;
-    Mg_SetSharedState(MG_STATE_GAME_OVER);
-    mPromptEnabled = 0;
-    mTimer = TRMP_EXIT_WAIT_FRAMES;
-    mState = &dScMgTrampoline_c::StateWaitExit;
+    mg_set_shared_state(MG_STATE_GAME_OVER);
+    m_prompt_enabled = 0;
+    m_timer = TRMP_EXIT_WAIT_FRAMES;
+    m_state = &dScMgTrampoline_c::state_wait_exit;
 }
 
-void dScMgTrampoline_c::StateWaitExit() {
+void dScMgTrampoline_c::state_wait_exit() {
     int slot, tapped;
-    mTimer -= 1;
-    if (mTimer != 0) {
-        slot = gActivePlayerSlot;
+    m_timer -= 1;
+    if (m_timer != 0) {
+        slot = g_active_player_slot;
         tapped = 0;
-        if (gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0)
+        if (g_touch_info[slot].held != 0 && g_touch_info[slot].edge != 0)
             tapped = 1;
         if (tapped == 0)
             return;
@@ -629,222 +629,222 @@ void dScMgTrampoline_c::StateWaitExit() {
         fill = 0;
         MIi_CpuClear16(fill, (char *)dst, TRMP_BG3_CHAR_CLEAR_BYTES);
     }
-    mRoundOver = 1;
-    mState = &dScMgTrampoline_c::StateDone;
+    m_round_over = 1;
+    m_state = &dScMgTrampoline_c::state_done;
 }
 
-void dScMgTrampoline_c::StateDone() {}
+void dScMgTrampoline_c::state_done() {}
 
-s16 dScMgTrampoline_c::GetDoorSide() {
-    return mDoorSide;
+s16 dScMgTrampoline_c::get_door_side() {
+    return m_door_side;
 }
 
-void dScMgTrampoline_c::SetDoorSide(short value) {
-    sTrmpGoalRow[0] = value;
-    mDoorSide = value;
+void dScMgTrampoline_c::set_door_side(short value) {
+    s_trmp_goal_row[0] = value;
+    m_door_side = value;
 }
 
-void dScMgTrampoline_c::UpdateTouchInput() {
+void dScMgTrampoline_c::update_touch_input() {
     int slot;
     int edge;
 
-    if (mInputEnabled == 0) {
-        mTouching = 0;
+    if (m_input_enabled == 0) {
+        m_touching = 0;
         return;
     }
 
-    slot = gActivePlayerSlot;
-    edge = (gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0);
+    slot = g_active_player_slot;
+    edge = (g_touch_info[slot].held != 0 && g_touch_info[slot].edge != 0);
     if (edge) {
-        mTouch.x = gTouchInfo[slot].x;
-        mTouchStart.x = mTouch.x;
-        mTouch.y = gTouchInfo[slot].y;
-        mTouchStart.y = mTouch.y;
-        mTouching = 1;
-        mDragSoundHandle = 0;
+        m_touch.x = g_touch_info[slot].x;
+        m_touch_start.x = m_touch.x;
+        m_touch.y = g_touch_info[slot].y;
+        m_touch_start.y = m_touch.y;
+        m_touching = 1;
+        m_drag_sound_handle = 0;
     }
 
-    if (mTouching != 1)
+    if (m_touching != 1)
         return;
 
-    slot = gActivePlayerSlot;
-    if (gTouchInfo[slot].held != 0) {
-        Mg_DrawLine(mTouch.x, mTouch.y, gTouchInfo[slot].x, gTouchInfo[slot].y, TRMP_STROKE_COLOUR, TRMP_STROKE_WIDTH_FINE);
-        slot = gActivePlayerSlot;
-        mTouch.x = gTouchInfo[slot].x;
-        mTouch.y = gTouchInfo[slot].y;
-        mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP_DRAG_SOUND_TRACK, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
+    slot = g_active_player_slot;
+    if (g_touch_info[slot].held != 0) {
+        mg_draw_line(m_touch.x, m_touch.y, g_touch_info[slot].x, g_touch_info[slot].y, TRMP_STROKE_COLOUR, TRMP_STROKE_WIDTH_FINE);
+        slot = g_active_player_slot;
+        m_touch.x = g_touch_info[slot].x;
+        m_touch.y = g_touch_info[slot].y;
+        m_drag_sound_handle =
+            sound_keep_looping_with_track_params(m_drag_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP_DRAG_SOUND_TRACK, 0, screen_x_to_pan(m_touch.x << 12), 0, 0);
     } else {
-        edge = (gTouchInfo[slot].held == 0 && gTouchInfo[slot].edge != 0);
+        edge = (g_touch_info[slot].held == 0 && g_touch_info[slot].edge != 0);
         if (edge != 0) {
-            mTouchReleased = 1;
+            m_touch_released = 1;
         }
     }
 }
 
 s32 dScMgTrampoline_c::Behavior() {
-    int saved = sTrmpComboCount;
-    TrmpFx_UpdateAll();
-    (this->*mState)();
-    UpdateTouchInput();
-    mDoorMark.Update();
-    if (saved != sTrmpComboCount)
-        Mg_SubmitScore(sTrmpComboCount);
+    int saved = s_trmp_combo_count;
+    trmp_fx_update_all();
+    (this->*m_state)();
+    update_touch_input();
+    m_door_mark.Update();
+    if (saved != s_trmp_combo_count)
+        mg_submit_score(s_trmp_combo_count);
     return 1;
 }
 
 s32 dScMgTrampoline_c::Render() {
     int lives;
-    int iconX;
+    int icon_x;
     int i;
     int side;
-    int door0Frame, door1Frame;
-    int rowY;
+    int door0_frame, door1_frame;
+    int row_y;
 
-    mDoorMark.Render(mScrollY);
-    TrmpFx_DrawAll();
+    m_door_mark.Render(m_scroll_y);
+    trmp_fx_draw_all();
 
-    if (mDrawSubScreen == 1) {
-        lives = sTrmp3DLives;
-        iconX = TRMP_LIFE_ICON_X;
+    if (m_draw_sub_screen == 1) {
+        lives = s_trmp3_d_lives;
+        icon_x = TRMP_LIFE_ICON_X;
         for (i = 0; i < TRMP_MAX_LIVES; i++) {
             if (i >= lives) {
-                int language = GetGameLanguage();
-                DrawOamSprite(sTrmpTextSpritesByLanguage[language][1], iconX, TRMP_LIFE_ICON_Y, 0);
+                int language = get_game_language();
+                draw_oam_sprite(s_trmp_text_sprites_by_language[language][1], icon_x, TRMP_LIFE_ICON_Y, 0);
             } else {
-                RenderOamMainScreen(sTrmpLifeIconSprite, iconX, TRMP_LIFE_ICON_Y, -1, -1);
+                render_oam_main_screen(s_trmp_life_icon_sprite, icon_x, TRMP_LIFE_ICON_Y, -1, -1);
             }
-            iconX += TRMP_LIFE_ICON_STEP;
+            icon_x += TRMP_LIFE_ICON_STEP;
         }
     }
 
-    Mg_DrawTopRightCounter(sTrmpComboCount, 4 );
+    mg_draw_top_right_counter(s_trmp_combo_count, 4 );
 
-    side = mDoorSide;
-    door0Frame = 1;
-    door1Frame = 1;
+    side = m_door_side;
+    door0_frame = 1;
+    door1_frame = 1;
     if (side == 0) {
-        if (mDoorBlinkPhase != 0)
-            door0Frame = 0;
+        if (m_door_blink_phase != 0)
+            door0_frame = 0;
     }
     if (side != 0) {
-        if (mDoorBlinkPhase != 0)
-            door1Frame = 0;
+        if (m_door_blink_phase != 0)
+            door1_frame = 0;
     }
 
-    rowY = sTrmpRowScreenY[0] - (mScrollY + mScrollOffsetY);
-    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow1X + TRMP_SIGN_X, rowY, -1, TRMP_SIGN_PRIORITY);
-    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door0Frame], TRMP_SIGN_X, rowY - TRMP_SIGN_ABOVE_ARROW, -1, TRMP_SIGN_PRIORITY);
+    row_y = s_trmp_row_screen_y[0] - (m_scroll_y + m_scroll_offset_y);
+    mg_render_sprite_both(s_trmp_arrow_sprite, m_arrow1_x + TRMP_SIGN_X, row_y, -1, TRMP_SIGN_PRIORITY);
+    mg_render_sprite_both(s_trmp_door_sign_sprites[door0_frame], TRMP_SIGN_X, row_y - TRMP_SIGN_ABOVE_ARROW, -1, TRMP_SIGN_PRIORITY);
 
-    rowY = sTrmpRowScreenY[1] - (mScrollY + mScrollOffsetY);
-    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow2X + TRMP_SIGN_X, rowY, -1, TRMP_SIGN_PRIORITY);
-    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door1Frame], TRMP_SIGN_X, rowY - TRMP_SIGN_ABOVE_ARROW, -1, TRMP_SIGN_PRIORITY);
+    row_y = s_trmp_row_screen_y[1] - (m_scroll_y + m_scroll_offset_y);
+    mg_render_sprite_both(s_trmp_arrow_sprite, m_arrow2_x + TRMP_SIGN_X, row_y, -1, TRMP_SIGN_PRIORITY);
+    mg_render_sprite_both(s_trmp_door_sign_sprites[door1_frame], TRMP_SIGN_X, row_y - TRMP_SIGN_ABOVE_ARROW, -1, TRMP_SIGN_PRIORITY);
 
-    if (mRoundOver == 0) {
-        Trmp3DMario_DrawAll();
-        TrmpLine::DrawAll();
+    if (m_round_over == 0) {
+        trmp3_d_mario_draw_all();
+        TrmpLine::draw_all();
     }
     return 1;
 }
 
-s32 dScMgTrampoline_c::CleanupResources() {
-    Mg_CommitRecords();
+s32 dScMgTrampoline_c::cleanup_resources() {
+    mg_commit_records();
     return 1;
 }
 
-int dScMgTrampoline_c::OnGraphCallback2() {
-    if (!dScMgD3DBase_c::OnGraphCallback2())
+int dScMgTrampoline_c::on_graph_callback2() {
+    if (!dScMgD3DBase_c::on_graph_callback2())
         return 0;
-    if (mMenuOpen == 0) {
-        if (mDrawSubScreen == 0) {
-            gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-            SetBg2Offset(0, mScrollY + mScrollOffsetY);
-            G2_SetBG2Offset(0, mScrollY + mScrollOffsetY);
+    if (m_menu_open == 0) {
+        if (m_draw_sub_screen == 0) {
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
+            set_bg2_offset(0, m_scroll_y + m_scroll_offset_y);
+            G2_SetBG2Offset(0, m_scroll_y + m_scroll_offset_y);
         } else {
-            gMainScreenLayers |= DISPLAY_LAYER_BG3;
-            SetBg2Offset(0, mScrollY + DEG(1.0546875) + mScrollOffsetY + Mg_GetTopScreenYOffset());
-            G2_SetBG2Offset(0, mScrollY + TRMP_BG2_BASE_Y + mScrollOffsetY + Mg_GetTopScreenYOffset());
+            g_main_screen_layers |= DISPLAY_LAYER_BG3;
+            set_bg2_offset(0, m_scroll_y + DEG(1.0546875) + m_scroll_offset_y + mg_get_top_screen_y_offset());
+            G2_SetBG2Offset(0, m_scroll_y + TRMP_BG2_BASE_Y + m_scroll_offset_y + mg_get_top_screen_y_offset());
         }
     }
     return 1;
 }
 
-int dScMgTrampoline_c::OnGraphCallback3() {
-    return dScMgD3DBase_c::OnGraphCallback3() != 0;
+int dScMgTrampoline_c::on_graph_callback3() {
+    return dScMgD3DBase_c::on_graph_callback3() != 0;
 }
 
-int dScMgTrampoline_c::OnGraphCallback0() {
+int dScMgTrampoline_c::on_graph_callback0() {
     volatile u16 fill;
-    Vec2s from;
-    Vec2s to;
-    s16 startX;
+    Vec2S from;
+    Vec2S to;
+    s16 start_x;
     int dst;
 
-    if (!dScMgBase_c::OnGraphCallback0())
+    if (!dScMgBase_c::on_graph_callback0())
         return 0;
 
-    if (gSceneFader->IsAtStart()) {
-        sTrmpTouchBlocked = 0;
-    } else if (gSceneFader->IsBetweenStartAndEnd()) {
-        sTrmpTouchBlocked = 1;
+    if (g_scene_fader->is_at_start()) {
+        s_trmp_touch_blocked = 0;
+    } else if (g_scene_fader->is_between_start_and_end()) {
+        s_trmp_touch_blocked = 1;
     }
 
-    if (sTrmpTouchBlocked != 0)
+    if (s_trmp_touch_blocked != 0)
         return 0;
 
-    if (mMenuOpen != 0)
+    if (m_menu_open != 0)
         return 0;
 
-    if (mTouchReleased != 0) {
-        startX = mTouchStart.x;
-        if ((startX < TRMP_EDGE_LEFT && mTouch.x < TRMP_EDGE_LEFT) || (startX > TRMP_EDGE_RIGHT && mTouch.x > TRMP_EDGE_RIGHT)) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
+    if (m_touch_released != 0) {
+        start_x = m_touch_start.x;
+        if ((start_x < TRMP_EDGE_LEFT && m_touch.x < TRMP_EDGE_LEFT) || (start_x > TRMP_EDGE_RIGHT && m_touch.x > TRMP_EDGE_RIGHT)) {
+            sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
         } else {
-            from = mTouchStart;
-            to = mTouch;
-            if (TrmpLine::Create(&from.x, &to.x)) {
-                PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, (mTouchStart.x + mTouch.x) << 11);
+            from = m_touch_start;
+            to = m_touch;
+            if (TrmpLine::create(&from.x, &to.x)) {
+                play_bank2_at_screen_x(NCS_SE_MGS_TRPOL2, (m_touch_start.x + m_touch.x) << 11);
             } else {
-                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
+                sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
             }
         }
         dst = (int)G2_GetBG3CharPtr();
         fill = 0;
         MIi_CpuClear16(fill, (char *)dst, TRMP_BG3_CHAR_CLEAR_BYTES);
-        mTouching = 0;
-        mTouchReleased = 0;
+        m_touching = 0;
+        m_touch_released = 0;
     }
     return 1;
 }
 
-void dScMgTrampoline_c::InitBrush(int layer) {
+void dScMgTrampoline_c::init_brush(int layer) {
     volatile unsigned short t0;
     volatile unsigned short t1;
     int tile = 0x7000;
-    char *scrPtr;
-    char *charPtr;
+    char *scr_ptr;
+    char *char_ptr;
     int i;
 
-    mBrushOnMain = 1;
-    mBrushLayer = layer;
+    m_brush_on_main = 1;
+    m_brush_layer = layer;
 
-    switch (mBrushLayer) {
+    switch (m_brush_layer) {
     case MG_BRUSH_BG0:
-        scrPtr = (char *)G2_GetBG0ScrPtr();
-        charPtr = (char *)G2_GetBG0CharPtr();
+        scr_ptr = (char *)G2_GetBG0ScrPtr();
+        char_ptr = (char *)G2_GetBG0CharPtr();
         break;
     case MG_BRUSH_BG1:
-        scrPtr = (char *)G2_GetBG1ScrPtr();
-        charPtr = (char *)G2_GetBG1CharPtr();
+        scr_ptr = (char *)G2_GetBG1ScrPtr();
+        char_ptr = (char *)G2_GetBG1CharPtr();
         break;
     case MG_BRUSH_BG2:
-        scrPtr = (char *)G2_GetBG2ScrPtr();
-        charPtr = (char *)G2_GetBG2CharPtr();
+        scr_ptr = (char *)G2_GetBG2ScrPtr();
+        char_ptr = (char *)G2_GetBG2CharPtr();
         break;
     case MG_BRUSH_BG3:
-        scrPtr = (char *)G2_GetBG3ScrPtr();
-        charPtr = (char *)G2_GetBG3CharPtr();
+        scr_ptr = (char *)G2_GetBG3ScrPtr();
+        char_ptr = (char *)G2_GetBG3CharPtr();
         break;
     default:
         return;
@@ -852,19 +852,19 @@ void dScMgTrampoline_c::InitBrush(int layer) {
 
     for (i = 0; i < TRMP_BRUSH_SCREEN_TILES; i++) {
         t0 = tile;
-        MIi_CpuClear16(t0, scrPtr, sizeof(u16));
+        MIi_CpuClear16(t0, scr_ptr, sizeof(u16));
         tile = (unsigned short)(tile + 1);
-        scrPtr += sizeof(u16);
+        scr_ptr += sizeof(u16);
     }
 
     t1 = 0;
-    MIi_CpuClear16(t1, charPtr, TRMP_BG3_CHAR_CLEAR_BYTES);
-    GX_LoadBGPltt(sTrmpBrushPltt, TRMP_BRUSH_PLTT_OFFSET, TRMP_BRUSH_PLTT_BYTES);
+    MIi_CpuClear16(t1, char_ptr, TRMP_BG3_CHAR_CLEAR_BYTES);
+    GX_LoadBGPltt(s_trmp_brush_pltt, TRMP_BRUSH_PLTT_OFFSET, TRMP_BRUSH_PLTT_BYTES);
 }
 
 #pragma opt_loop_invariants off
 
-void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
+void dScMgTrampoline_c::paint_square(int cx, int cy, int colour, int size) {
     int half;
     int left;
     int j;
@@ -884,7 +884,7 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
                 if (x >= 0 && x < TRMP_SCREEN_W) {
                     if (y >= 0 && y < TRMP_SCREEN_H) {
                         void *charBase;
-                        switch (mBrushLayer) {
+                        switch (m_brush_layer) {
                         case MG_BRUSH_BG0:
                             charBase = G2_GetBG0CharPtr();
                             break;
@@ -904,10 +904,10 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
                         addr =
                             (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & TRMP_TILE_COORD_MASK) * 4 );
 
-                        MIi_CpuCopy32(addr, sTrmpBrushWord, TRMP_BRUSH_ROW_BYTES);
-                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & TRMP_TILE_COORD_MASK) * 4)))) |
+                        MIi_CpuCopy32(addr, s_trmp_brush_word, TRMP_BRUSH_ROW_BYTES);
+                        s_trmp_brush_word[0] = (s_trmp_brush_word[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & TRMP_TILE_COORD_MASK) * 4)))) |
                                             (colour << ((x & TRMP_TILE_COORD_MASK) * 4));
-                        MIi_CpuCopy32(sTrmpBrushWord, addr, TRMP_BRUSH_ROW_BYTES);
+                        MIi_CpuCopy32(s_trmp_brush_word, addr, TRMP_BRUSH_ROW_BYTES);
                     }
                 }
             }
@@ -917,38 +917,38 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
     }
 }
 
-void TrmpScorePopup::TrmpFx_InitPool(int count) {
-    sTrmpFxPool = this;
-    sTrmpFxCount = count;
+void TrmpScorePopup::trmp_fx_init_pool(int count) {
+    s_trmp_fx_pool = this;
+    s_trmp_fx_count = count;
 }
 
-void TrmpFx_Spawn(int x, int y) {
+void trmp_fx_spawn(int x, int y) {
     int i;
-    for (i = sTrmpFxCount - 1; i >= 0; i--) {
-        if (sTrmpFxPool[i].active == 0) {
-            sTrmpFxPool[i].Spawn(x, y);
+    for (i = s_trmp_fx_count - 1; i >= 0; i--) {
+        if (s_trmp_fx_pool[i].active == 0) {
+            s_trmp_fx_pool[i].spawn(x, y);
             return;
         }
     }
 }
 
-void TrmpFx_ClearAll(void) {
+void trmp_fx_clear_all(void) {
     int i;
-    for (i = 0; i < sTrmpFxCount; i++) {
-        sTrmpFxPool[i].active = 0;
+    for (i = 0; i < s_trmp_fx_count; i++) {
+        s_trmp_fx_pool[i].active = 0;
     }
-    sTrmpFxList = 0;
+    s_trmp_fx_list = 0;
 }
 
-void TrmpFx_UpdateAll(void) {
+void trmp_fx_update_all(void) {
     int i;
-    for (i = 0; i < sTrmpFxCount; i++) {
-        sTrmpFxPool[i].Update();
+    for (i = 0; i < s_trmp_fx_count; i++) {
+        s_trmp_fx_pool[i].Update();
     }
 }
 
-void TrmpFx_DrawAll(void) {
-    TrmpScorePopup *node = sTrmpFxList;
+void trmp_fx_draw_all(void) {
+    TrmpScorePopup *node = s_trmp_fx_list;
     if (node == 0)
         return;
     do {
@@ -957,23 +957,23 @@ void TrmpFx_DrawAll(void) {
     } while (node != 0);
 }
 
-void TrmpScorePopup::TrmpFx_Link() {
+void TrmpScorePopup::trmp_fx_link() {
     TrmpScorePopup *node;
-    next = sTrmpFxList;
-    sTrmpFxList = this;
+    next = s_trmp_fx_list;
+    s_trmp_fx_list = this;
     node = next;
-    int targetY = y - FX32_CONST(16);
+    int target_y = y - FX32_CONST(16);
     while (node) {
-        node->targetY = targetY;
+        node->target_y = target_y;
         node = node->next;
-        targetY -= FX32_CONST(16);
+        target_y -= FX32_CONST(16);
     }
 }
 
-void TrmpScorePopup::TrmpFx_Unlink() {
-    TrmpScorePopup *prev = sTrmpFxList;
+void TrmpScorePopup::trmp_fx_unlink() {
+    TrmpScorePopup *prev = s_trmp_fx_list;
     if (prev == this) {
-        sTrmpFxList = next;
+        s_trmp_fx_list = next;
         return;
     }
     TrmpScorePopup *cur = prev->next;
@@ -987,60 +987,60 @@ void TrmpScorePopup::TrmpFx_Unlink() {
     }
 }
 
-void TrmpScorePopup::Spawn(int y, int number) {
+void TrmpScorePopup::spawn(int y, int number) {
     x = FX32_CONST(272);
     this->y = y;
     speed.x = -FX32_CONST(4);
     speed.y = 0;
-    targetX = FX32_CONST(192);
-    targetY = y;
+    target_x = FX32_CONST(192);
+    target_y = y;
     life = TRMP_POPUP_LIFE_FRAMES;
     active = 1;
     this->number = number;
-    this->TrmpFx_Link();
+    this->trmp_fx_link();
 }
 
 void TrmpScorePopup::Update() {
     if (active == 0) {
         return;
     }
-    if (ApproachLinear2(life, 0, 1)) {
-        this->TrmpFx_Unlink();
+    if (approach_linear2(life, 0, 1)) {
+        this->trmp_fx_unlink();
         active = 0;
     }
     x += speed.x;
-    ApproachLinear(y, targetY, FX32_CONST(1.5));
+    approach_linear(y, target_y, FX32_CONST(1.5));
     speed.Scale(FX32_CONST(0.9375));
 }
 
 void TrmpScorePopup::Render() {
     if (active == 0)
         return;
-    Mg_DrawBigNumber(x >> 12, y >> 12, number, -1, -1, 0, 0);
+    mg_draw_big_number(x >> 12, y >> 12, number, -1, -1, 0, 0);
 }
 
-void dScMgTrampoline_DoorMark::Init() {
+void DScMgTrampolineDoorMark::Init() {
     active = 0;
     shown = 0;
 }
 
-void dScMgTrampoline_DoorMark::Hide() {
+void DScMgTrampolineDoorMark::hide() {
     active = 0;
     shown = 0;
 }
 
-void dScMgTrampoline_DoorMark::Show(int side) {
+void DScMgTrampolineDoorMark::Show(int side) {
     row = (s16)side;
     timer = TRMP_DOOR_BLINK_START;
     shown = 1;
     active = 1;
-    Sound::PlayBank2_2D(NCS_SE_MGS_GOLSIG);
+    Sound::play_bank2_2_d(NCS_SE_MGS_GOLSIG);
 }
 
-void dScMgTrampoline_DoorMark::Update() {
+void DScMgTrampolineDoorMark::Update() {
     if (active == 0)
         return;
-    if (ApproachLinear2(timer, 0, 1) != 0) {
+    if (approach_linear2(timer, 0, 1) != 0) {
         active = 0;
     }
     if (((timer / TRMP_DOOR_BLINK_FRAMES) & 1) != 0) {
@@ -1050,12 +1050,12 @@ void dScMgTrampoline_DoorMark::Update() {
     }
 }
 
-void dScMgTrampoline_DoorMark::Render(int scrollY) {
+void DScMgTrampolineDoorMark::Render(int scroll_y) {
     if (active == 0)
         return;
     if (shown == 0)
         return;
-    Mg_RenderSpriteBoth(sTrmpRowMarkerSprite, TRMP_ROW_MARKER_X, sTrmpRowScreenY[row] - scrollY - TRMP_ROW_MARKER_DY, -1, -1);
+    mg_render_sprite_both(s_trmp_row_marker_sprite, TRMP_ROW_MARKER_X, s_trmp_row_screen_y[row] - scroll_y - TRMP_ROW_MARKER_DY, -1, -1);
 }
 
 TrmpScorePopup::~TrmpScorePopup() {}

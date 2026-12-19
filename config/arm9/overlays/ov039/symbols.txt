@@ -1,33 +1,33 @@
 _ZN11daObjKumo_cD1Ev kind:function(arm,size=0x30) addr:0x021111a0
 _ZN11daObjKumo_cD0Ev kind:function(arm,size=0x44) addr:0x021111d0
-_ZN11daObjKumo_c17UpdateModelMatrixEv kind:function(arm,size=0x40) addr:0x02111214
-_ZN11daObjKumo_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x02111254
+_ZN11daObjKumo_c19update_model_matrixEv kind:function(arm,size=0x40) addr:0x02111214
+_ZN11daObjKumo_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x02111254
 _ZN11daObjKumo_c6RenderEv kind:function(arm,size=0x28) addr:0x02111278
 _ZN11daObjKumo_c8BehaviorEv kind:function(arm,size=0x8c) addr:0x021112a0
-_ZN11daObjKumo_c13InitResourcesEv kind:function(arm,size=0x50) addr:0x0211132c
-_Z21daObjKumo_c_classInitv kind:function(arm,size=0x38) addr:0x0211137c
+_ZN11daObjKumo_c14init_resourcesEv kind:function(arm,size=0x50) addr:0x0211132c
+_Z24da_obj_kumo_c_class_initv kind:function(arm,size=0x38) addr:0x0211137c
 __sinit_cloud.cpp kind:function(arm,size=0x40) addr:0x021113b4
 .p__sinit_cloud.cpp kind:data(word) addr:0x021113f4
-sHabatakeMinimapTiles kind:data(any) addr:0x02111400
-sHabatakeMinimapScales kind:data(any) addr:0x02111404
-sHabatakeStarCamera kind:data(any) addr:0x02111408
-sHabatakeObjTable kind:data(any) addr:0x0211140c
-sHabatakeArea0ObjTable kind:data(any) addr:0x02111414
-sHabatakeAreas kind:data(any) addr:0x0211141c
-sHabatakeArea0ObjSubTables kind:data(any) addr:0x02111428
-sHabatakeLevelInfo kind:data(any) addr:0x02111438 ambiguous
-sHabatakeViews kind:data(any) addr:0x02111454
-sHabatakeObjSubTables kind:data(any) addr:0x02111470
-sHabatakeEntrances kind:data(any) addr:0x02111498
-sHabatakeClps kind:data(any) addr:0x021114d8
-sHabatakeArea0Objects kind:data(any) addr:0x02111518
-sHabatakeArea0SimpleObjects kind:data(any) addr:0x02111658
+s_habatake_minimap_tiles kind:data(any) addr:0x02111400
+s_habatake_minimap_scales kind:data(any) addr:0x02111404
+s_habatake_star_camera kind:data(any) addr:0x02111408
+s_habatake_obj_table kind:data(any) addr:0x0211140c
+s_habatake_area0_obj_table kind:data(any) addr:0x02111414
+s_habatake_areas kind:data(any) addr:0x0211141c
+s_habatake_area0_obj_sub_tables kind:data(any) addr:0x02111428
+s_habatake_level_info kind:data(any) addr:0x02111438 ambiguous
+s_habatake_views kind:data(any) addr:0x02111454
+s_habatake_obj_sub_tables kind:data(any) addr:0x02111470
+s_habatake_entrances kind:data(any) addr:0x02111498
+s_habatake_clps kind:data(any) addr:0x021114d8
+s_habatake_area0_objects kind:data(any) addr:0x02111518
+s_habatake_area0_simple_objects kind:data(any) addr:0x02111658
 _ZTI11daObjKumo_c kind:data(any) addr:0x02111818
 _ZTS11daObjKumo_c kind:data(any) addr:0x02111824
 g_profile_OBJ_KUMO kind:data(any) addr:0x02111834 ambiguous
 g_profile_OBJ_KUMO_clipRadiusToFarDistanceAndVtblHeader kind:data(any) addr:0x02111844 ambiguous
 _ZTV11daObjKumo_c kind:data(any) addr:0x02111858
-sKumoLoadCount kind:bss addr:0x021118e0
-gOV039ObjKumoModelFile kind:bss addr:0x021118e4
+s_kumo_load_count kind:bss addr:0x021118e0
+g_ov039_obj_kumo_model_file kind:bss addr:0x021118e4
 @273 kind:bss addr:0x021118ec
-sKumoBssTail kind:bss addr:0x021118f8
+s_kumo_bss_tail kind:bss addr:0x021118f8

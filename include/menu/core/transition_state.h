@@ -7,13 +7,13 @@ typedef struct Ov007Transition {
     s32 effect;
     u32 screens;
     s32 state;
-    s32 endAction;       
+    s32 end_action;       
     s32 curve;
     s32 t;
     s32 step;
     s32 reversed;
     s32 request;
-    void (*onEnd)(void);
+    void (*on_end)(void);
 
     s32 planes;
     union {
@@ -27,22 +27,22 @@ typedef struct Ov007Transition {
         } mosaic;
         struct {
             s32 planes2;
-            u8 evaFrom;
-            u8 evbFrom;
-            u8 evaTo;
-            u8 evbTo;
+            u8 eva_from;
+            u8 evb_from;
+            u8 eva_to;
+            u8 evb_to;
         } alpha;
     } fx;
 #ifdef __cplusplus
-    void ApplyAlpha(int t);
-    void ApplyBrightness(int t);
-    void ApplyMosaic(int t);
+    void apply_alpha(int t);
+    void apply_brightness(int t);
+    void apply_mosaic(int t);
     void Begin();
-    void Clear();
-    static Ov007Transition *Create(void);
-    void Finish();
-    void StartBackward(int v);
-    void StartForward(int v);
+    void clear();
+    static Ov007Transition *create(void);
+    void finish();
+    void start_backward(int v);
+    void start_forward(int v);
     void Stop();
     void Update();
 #endif
@@ -95,6 +95,6 @@ typedef struct Ov007Transition {
 #define SCREEN_FADE_SUB_ONLY          0x08
 #define SCREEN_FADE_CLEAR_FIRST       0x10
 
-typedef char Ov007Transition_size_must_be_0x34[sizeof(Ov007Transition) == 0x34 ? 1 : -1];
+typedef char Ov007TransitionSizeMustBe0x34[sizeof(Ov007Transition) == 0x34 ? 1 : -1];
 
 #endif

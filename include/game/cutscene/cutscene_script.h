@@ -5,29 +5,29 @@
 
 struct dActor_c;
 
-s32 ReadUnalignedSignedInt(u8 *);
-u32 ReadUnalignedInt(u8 *);
-s16 ReadUnalignedShort(u8 *);
-u16 ReadUnalignedUshort(u8 *);
+s32 read_unaligned_signed_int(u8 *);
+u32 read_unaligned_int(u8 *);
+s16 read_unaligned_short(u8 *);
+u16 read_unaligned_ushort(u8 *);
 
 namespace KuppaScript {
 int Run(u8 *);
-void Process();
+void process();
 void End();
 void Reset();
-int ContinueIfNecessary();
+int continue_if_necessary();
 
-void StartDanceCutscene(s32);
-void StartEndingCutscene();
-void StartIntroCutscene();
-int IsDanceRotateCutsceneRunning();
+void start_dance_cutscene(s32);
+void start_ending_cutscene();
+void start_intro_cutscene();
+int is_dance_rotate_cutscene_running();
 
-dActor_c *FindDemoActor(u32);
-dActor_c *FindScriptPlayer(u32);
-dActor_c *SpawnDemoActor(u32);
-dActor_c *SpawnScriptPlayer(u32);
-int RunDemoCommand(u8 *, int, int);
-int RunPlayerCommand(u8 *, int, int);
+dActor_c *find_demo_actor(u32);
+dActor_c *find_script_player(u32);
+dActor_c *spawn_demo_actor(u32);
+dActor_c *spawn_script_player(u32);
+int run_demo_command(u8 *, int, int);
+int run_player_command(u8 *, int, int);
 }
 
 #endif

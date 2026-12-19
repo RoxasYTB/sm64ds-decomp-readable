@@ -1,7 +1,7 @@
 #include "menu/util/fixed_point.h"
 #include "menu/util/menu_math.h"
 
-void Math_FindMinMaxIndices(int *arr, int n, int *pmin, int *pmax) {
+void math_find_min_max_indices(int *arr, int n, int *pmin, int *pmax) {
     int i;
     int maxv = OV007_INT_MIN;
     int minv = OV007_INT_MAX;

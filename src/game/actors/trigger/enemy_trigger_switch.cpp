@@ -10,75 +10,75 @@
 #define ESWITCH_ACTOR_BOMBHEI 0xce
 #define ESWITCH_SPAWN_PARAM 4
 
-extern ModelFile gBombheiModelFile;
+extern ModelFile g_bombhei_model_file;
 
-daESwitch_c *daESwitch_c_classInit() {
+daESwitch_c *da_e_switch_c_class_init() {
     return new daESwitch_c;
 }
 
-daECreate_c *daECreate_c_classInit() {
+daECreate_c *da_e_create_c_class_init() {
     return new daECreate_c;
 }
 
-int daESwitch_c::InitResources() {
-    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12 , ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
+int daESwitch_c::init_resources() {
+    md_cc_ac_c.Init(this, ((m_angle.x + 1) * 100) << 12 , ((m_angle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     mEventID = param1 & ESWITCH_EVENT_MASK;
-    mIsReusable = (param1 >> 5) & 1;
-    if (mAngle.z <= 0)
-        mHoldDuration = ESWITCH_DEFAULT_HOLD;
+    m_is_reusable = (param1 >> 5) & 1;
+    if (m_angle.z <= 0)
+        m_hold_duration = ESWITCH_DEFAULT_HOLD;
     else
-        mHoldDuration = mAngle.z;
-    mHoldTimer = 0;
-    Event::ClearBit(mEventID);
+        m_hold_duration = m_angle.z;
+    m_hold_timer = 0;
+    Event::clear_bit(mEventID);
     return 1;
 }
 
-int daECreate_c::InitResources() {
-    mActorToSpawn = ESWITCH_ACTOR_BOMBHEI;
-    mEventBit = mAngle.z & ESWITCH_EVENT_MASK;
-    mPreviousEventBit = Event::GetBit(mEventBit);
-    dExtSimpleModel_c::LoadFile(gBombheiModelFile);
+int daECreate_c::init_resources() {
+    m_actor_to_spawn = ESWITCH_ACTOR_BOMBHEI;
+    m_event_bit = m_angle.z & ESWITCH_EVENT_MASK;
+    m_previous_event_bit = Event::get_bit(m_event_bit);
+    dExtSimpleModel_c::load_file(g_bombhei_model_file);
     return 1;
 }
 
-int daECreate_c::CleanupResources() {
-    gBombheiModelFile.Release();
+int daECreate_c::cleanup_resources() {
+    g_bombhei_model_file.Release();
     return 1;
 }
 
 int daESwitch_c::Behavior() {
-    if (mHoldTimer != 0) {
-        --mHoldTimer;
-        if (mHoldTimer == 0) {
-            mdCcAc_c.flags &= ~DCC_DISABLED;
-            Event::ClearBit(mEventID);
+    if (m_hold_timer != 0) {
+        --m_hold_timer;
+        if (m_hold_timer == 0) {
+            md_cc_ac_c.flags &= ~DCC_DISABLED;
+            Event::clear_bit(mEventID);
         }
     }
-    if (mdCcAc_c.otherOwner != 0) {
-        mdCcAc_c.flags |= DCC_DISABLED;
-        Event::SetBit(mEventID);
-        if (mIsReusable != 0)
-            mHoldTimer = mHoldDuration;
+    if (md_cc_ac_c.other_owner != 0) {
+        md_cc_ac_c.flags |= DCC_DISABLED;
+        Event::set_bit(mEventID);
+        if (m_is_reusable != 0)
+            m_hold_timer = m_hold_duration;
         else
-            MarkForDestruction();
+            mark_for_destruction();
     }
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
 int daECreate_c::Behavior() {
-    if (Event::GetBit(mEventBit) && mPreviousEventBit == 0) {
+    if (Event::get_bit(m_event_bit) && m_previous_event_bit == 0) {
         daBmb_c *actor =
-            (daBmb_c *)dActor_c::Spawn(mActorToSpawn, ESWITCH_SPAWN_PARAM, mPos, &mPrevAngle, mAreaId, -1);
+            (daBmb_c *)dActor_c::spawn(m_actor_to_spawn, ESWITCH_SPAWN_PARAM, m_pos, &m_prev_angle, m_area_id, -1);
         if (actor != 0)
-            actor->ChaseClosestPlayer();
+            actor->chase_closest_player();
     }
-    mPreviousEventBit = Event::GetBit(mEventBit);
+    m_previous_event_bit = Event::get_bit(m_event_bit);
     return 1;
 }
 
-int daESwitch_c::CleanupResources() {
-    Event::ClearBit(mEventID);
+int daESwitch_c::cleanup_resources() {
+    Event::clear_bit(mEventID);
     return 1;
 }

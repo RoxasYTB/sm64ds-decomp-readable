@@ -9,19 +9,19 @@ struct MgRecordDefaults {
 struct MgEntry {
     u16 id;
     u16 pad;
-    s32 sceneParam;
+    s32 scene_param;
 
-    s32 scoringMode;
+    s32 scoring_mode;
 
-    s32 scoreCap;
+    s32 score_cap;
 
-    s32 ownRecords;
-    MgRecordDefaults recordDefaults;
-    s32 musicTrack;
-    s32 musicMode;
+    s32 own_records;
+    MgRecordDefaults record_defaults;
+    s32 music_track;
+    s32 music_mode;
 
     s32 level;
 };
-typedef char MgEntry_size_must_be_0x34[sizeof(MgEntry) == 0x34 ? 1 : -1];
+typedef char MgEntrySizeMustBe0x34[sizeof(MgEntry) == 0x34 ? 1 : -1];
 
 #endif

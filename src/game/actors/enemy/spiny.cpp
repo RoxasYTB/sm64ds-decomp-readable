@@ -53,145 +53,145 @@
 
 #define ACTOR_PLAYER 191
 
-#define TGZ_BCA (gTgzWalkAnimFile.filePtr)
+#define TGZ_BCA (g_tgz_walk_anim_file.file_ptr)
 
-enum daTgz_c_AssetId { ASSET_TOGEZO_WALK_BCA = 0x042b };
+enum DaTgzCAssetId { ASSET_TOGEZO_WALK_BCA = 0x042b };
 
-AnimFile gTgzWalkAnimFile(ASSET_TOGEZO_WALK_BCA);
+AnimFile g_tgz_walk_anim_file(ASSET_TOGEZO_WALK_BCA);
 
 typedef daTgz_c::StateFunc TgzState;
 typedef daTgz_c::State TgzStateRecord;
 
-TgzStateRecord gTgzStates[6] = {
-    {&daTgz_c::St_Spin_Init, &daTgz_c::St_Spin_Main},
-    {(TgzState)&daTgz_c::St_Walk_Init, &daTgz_c::St_Walk_Main},
-    {&daTgz_c::St_Knockback_Init, &daTgz_c::St_Knockback_Main},
-    {&daTgz_c::St_YoshiMouth_Init, &daTgz_c::St_YoshiMouth_Main},
-    {&daTgz_c::St_Spit_Init, &daTgz_c::St_Spit_Main},
-    {&daTgz_c::St_KnockedAway_Init, &daTgz_c::St_KnockedAway_Main},
+TgzStateRecord g_tgz_states[6] = {
+    {&daTgz_c::st_spin_init, &daTgz_c::st_spin_main},
+    {(TgzState)&daTgz_c::st_walk_init, &daTgz_c::st_walk_main},
+    {&daTgz_c::st_knockback_init, &daTgz_c::st_knockback_main},
+    {&daTgz_c::st_yoshi_mouth_init, &daTgz_c::st_yoshi_mouth_main},
+    {&daTgz_c::st_spit_init, &daTgz_c::st_spit_main},
+    {&daTgz_c::st_knocked_away_init, &daTgz_c::st_knocked_away_main},
 };
 
 extern "C" {
-extern ModelFile gPaipoModelFile;
-extern ModelFile gTogezoModelFile;
+extern ModelFile g_paipo_model_file;
+extern ModelFile g_togezo_model_file;
 
-extern int gWaterHeight;
-extern signed char gCurrentSublevel;
+extern int g_water_height;
+extern signed char g_current_sublevel;
 }
-int SurfaceInfo_TestFlag0x20(int *p);
-void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
+int surface_info_test_flag0_x20(int *p);
+void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
 
 daTgz_c::~daTgz_c()
 {
 }
 
-int daTgz_c::OnYoshiTryEat()
+int daTgz_c::on_yoshi_try_eat()
 {
     return YOSHI_EAT_HOLD;
 }
 
-int daTgz_c::OnAimedAtWithEgg()
+int daTgz_c::on_aimed_at_with_egg()
 {
     return FX32_CONST(30);
 }
 
-int daTgz_c::GetHeightAboveWater() {
-    if (this->mWaterY == 0) {
+int daTgz_c::get_height_above_water() {
+    if (this->m_water_y == 0) {
         dBgCh_Gnd rg;
         Vector3 pos;
         {
-            int y = this->mPos.y;
-            int z = this->mPos.z;
+            int y = this->m_pos.y;
+            int z = this->m_pos.z;
             int y2 = y + FX32_CONST(200);
-            int x = this->mPos.x;
+            int x = this->m_pos.x;
             pos.x = x;
             pos.y = y2;
             pos.z = z;
         }
-        rg.SetObjAndPos(pos, this);
-        rg.StartDetectingWater();
-        if (rg.DetectClsn() != 0 && SurfaceInfo_TestFlag0x20((int *)&rg.surface) != 0)
-            this->mWaterY = rg.clsnY;
+        rg.set_obj_and_pos(pos, this);
+        rg.start_detecting_water();
+        if (rg.detect_clsn() != 0 && surface_info_test_flag0_x20((int *)&rg.surface) != 0)
+            this->m_water_y = rg.clsn_y;
         else
             return 0;
-        rg.StopDetectingWater();
+        rg.stop_detecting_water();
     }
-    return this->mPos.y - this->mWaterY;
+    return this->m_pos.y - this->m_water_y;
 }
 
-int daTgz_c::IsUnderwater() {
-    int waterY = this->mWaterY;
-    if (waterY == 0)
+int daTgz_c::is_underwater() {
+    int water_y = this->m_water_y;
+    if (water_y == 0)
         return 0;
-    return waterY > this->mPos.y;
+    return water_y > this->m_pos.y;
 }
 
-void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
+void daTgz_c::update_ground_collision(dBgCh_Actr *clsn) {
     Vector3 pos;
     Vector3 normal;
     Vector3 wallnormal;
 
-    dBgCh_Actr_UpdateDiscreteNoLava_veneer(clsn);
-    if (clsn->IsOnGround()) {
+    d_bg_ch_actr_update_discrete_no_lava_veneer(clsn);
+    if (clsn->is_on_ground()) {
         dBgCh_Gnd rc;
         {
-            int actorY = this->mPos.y;
-            int pz = this->mPos.z;
-            int py = actorY + TGZ_GROUND_PROBE_HEIGHT;
-            pos.x = this->mPos.x;
+            int actor_y = this->m_pos.y;
+            int pz = this->m_pos.z;
+            int py = actor_y + TGZ_GROUND_PROBE_HEIGHT;
+            pos.x = this->m_pos.x;
             pos.y = py;
             pos.z = pz;
         }
-        rc.StartDetectingToxic();
-        rc.SetObjAndPos(pos, this);
-        if (rc.DetectClsn()) {
-            if (CLPS_IsToxic((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
-                this->PoofDust();
-                PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &this->mCamSpacePos);
-                this->MarkForDestruction();
+        rc.start_detecting_toxic();
+        rc.set_obj_and_pos(pos, this);
+        if (rc.detect_clsn()) {
+            if (clps_is_toxic((int *)&rc.surface) != 0 && this->m_pos.y < rc.clsn_y) {
+                this->poof_dust();
+                play_bank3_sound_at_position(NCS_SE_SCT_ENEMYDOWN, &this->m_cam_space_pos);
+                this->mark_for_destruction();
                 return;
             }
             {
-                dBgPi *fr = clsn->GetFloorResult();
-                fr->surface.CopyNormalTo(normal);
+                dBgPi *fr = clsn->get_floor_result();
+                fr->surface.copy_normal_to(normal);
             }
             if (normal.y != 0) {
-                this->mSpeed.y =
-                    -(FX_Div(FX_MUL(normal.x, this->mSpeed.x) + FX_MUL(normal.z, this->mSpeed.z),
+                this->m_speed.y =
+                    -(FX_Div(FX_MUL(normal.x, this->m_speed.x) + FX_MUL(normal.z, this->m_speed.z),
                              normal.y) +
                       FX32_CONST(8));
             }
-            this->mAngle.x = this->GetPitchAlongHeading(&normal, this->mAngle.y);
-            this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - DEG(90)));
+            this->m_angle.x = this->get_pitch_along_heading(&normal, this->m_angle.y);
+            this->m_angle.z = this->get_pitch_along_heading(&normal, (this->m_angle.y - DEG(90)));
         }
     }
-    if (clsn->IsOnWall()) {
-        dBgPi *wr = clsn->GetWallResult();
-        wr->surface.CopyNormalTo(wallnormal);
+    if (clsn->is_on_wall()) {
+        dBgPi *wr = clsn->get_wall_result();
+        wr->surface.copy_normal_to(wallnormal);
     }
 }
 
-void daTgz_c::HandlePlayerCollision() {
+void daTgz_c::handle_player_collision() {
     daPly_c *player;
     int b;
 
-    if (this->FindEgg(this->mdCcAc_c) != 0) {
+    if (this->find_egg(this->md_cc_ac_c) != 0) {
         Vector3 v;
-        v.x = this->mPos.x;
-        v.y = this->mPos.y;
-        v.z = this->mPos.z;
-        this->SpawnCoins(v, 1, FX32_CONST(2), 0);
-        this->PoofDust();
-        PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &this->mCamSpacePos);
-        this->MarkForDestruction();
+        v.x = this->m_pos.x;
+        v.y = this->m_pos.y;
+        v.z = this->m_pos.z;
+        this->spawn_coins(v, 1, FX32_CONST(2), 0);
+        this->poof_dust();
+        play_bank3_sound_at_position(NCS_SE_SCT_ENEMYDOWN, &this->m_cam_space_pos);
+        this->mark_for_destruction();
         return;
     }
 
     {
-        unsigned int id = this->mdCcAc_c.otherOwner;
+        unsigned int id = this->md_cc_ac_c.other_owner;
         if (id == 0)
             return;
-        player = (daPly_c *)dActor_c::FindWithID(id);
+        player = (daPly_c *)dActor_c::find_with_id(id);
     }
     if (player == 0)
         return;
@@ -200,540 +200,540 @@ void daTgz_c::HandlePlayerCollision() {
     if (b == 0)
         return;
 
-    b = ((this->mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
+    b = ((this->m_flags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
-        this->SetState(STATE_YOSHI_MOUTH);
+        this->set_state(STATE_YOSHI_MOUTH);
         return;
     }
 
-    if ((this->mdCcAc_c.hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_FIRE)) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
-        if (this->mState != STATE_WALK)
+    if ((this->md_cc_ac_c.hit_flags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_FIRE)) || player->is_on_shell() != 0 || player->m_is_metal != 0) {
+        if (this->m_state != STATE_WALK)
             return;
-        Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);
-        this->mChasePlayer = player;
-        this->SetState(STATE_KNOCKBACK);
+        Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, this->m_cam_space_pos);
+        this->m_chase_player = player;
+        this->set_state(STATE_KNOCKBACK);
         return;
     }
 
-    if (this->mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
-        this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-        player->IncMegaKillCount();
-        this->SetState(STATE_KNOCKED_AWAY);
+    if (this->md_cc_ac_c.hit_flags & DCC_MEGA_CHARACTER) {
+        this->m_prev_angle.y = vec3_horz_angle(&player->m_pos, &this->m_pos);
+        player->inc_mega_kill_count();
+        this->set_state(STATE_KNOCKED_AWAY);
         return;
     }
 
-    if (this->mState == STATE_SPIT)
+    if (this->m_state == STATE_SPIT)
         return;
 
     {
         Vector3 v;
-        v.x = this->mPos.x;
-        v.y = this->mPos.y;
-        v.z = this->mPos.z;
+        v.x = this->m_pos.x;
+        v.y = this->m_pos.y;
+        v.z = this->m_pos.z;
         player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
+static inline int is_being_eaten(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-void daTgz_c::HandlePlayerCollisionSpinning() {
-    unsigned int id = this->mdCcAc_c.otherOwner;
+void daTgz_c::handle_player_collision_spinning() {
+    unsigned int id = this->md_cc_ac_c.other_owner;
     if (id == 0)
         return;
-    daPly_c *player = (daPly_c *)dActor_c::FindWithID(id);
+    daPly_c *player = (daPly_c *)dActor_c::find_with_id(id);
     if (player == 0)
         return;
-    if (!IsPlayerActor(player))
+    if (!is_player_actor(player))
         return;
-    if (IsBeingEaten(this)) {
-        this->SetState(STATE_YOSHI_MOUTH);
+    if (is_being_eaten(this)) {
+        this->set_state(STATE_YOSHI_MOUTH);
         return;
     }
-    int flags = this->mdCcAc_c.hitFlags;
+    int flags = this->md_cc_ac_c.hit_flags;
     if ((flags & DCC_MEGA_CHARACTER) != 0) {
-        this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-        this->mAngle.y = this->mPrevAngle.y + DEG(180);
-        player->IncMegaKillCount();
-        this->SetState(STATE_KNOCKED_AWAY);
+        this->m_prev_angle.y = vec3_horz_angle(&player->m_pos, &this->m_pos);
+        this->m_angle.y = this->m_prev_angle.y + DEG(180);
+        player->inc_mega_kill_count();
+        this->set_state(STATE_KNOCKED_AWAY);
         return;
     }
     if ((flags & DCC_FIRE) != 0)
         return;
     Vector3 v;
-    v.x = this->mPos.x;
-    v.y = this->mPos.y;
-    v.z = this->mPos.z;
+    v.x = this->m_pos.x;
+    v.y = this->m_pos.y;
+    v.z = this->m_pos.z;
     player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-void daTgz_c::UpdateTumbleMatrix() {
+void daTgz_c::update_tumble_matrix() {
     int v[3];
-    Vec3_Asr(reinterpret_cast<Vector3 *>(v), &this->mPos, TGZ_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v[0], v[1], v[2]);
-    int aimHeight = this->OnAimedAtWithEgg();
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, aimHeight >> 3, 0);
-    Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,
-                                           this->mAngle.z);
-    int aimHeightAgain = this->OnAimedAtWithEgg();
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, (-aimHeightAgain) >> 3, 0);
-    this->mAnmModel.mat4x3 = gScratchMtx;
+    vec3_asr(reinterpret_cast<Vector3 *>(v), &this->m_pos, TGZ_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v[0], v[1], v[2]);
+    int aim_height = this->on_aimed_at_with_egg();
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, aim_height >> 3, 0);
+    matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, this->m_angle.x, this->m_angle.y,
+                                           this->m_angle.z);
+    int aim_height_again = this->on_aimed_at_with_egg();
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, (-aim_height_again) >> 3, 0);
+    this->m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-void daTgz_c::UpdateModelMatrix() {
-    int v = this->mState;
+void daTgz_c::update_model_matrix() {
+    int v = this->m_state;
     int b = 1;
     Matrix4x3 *m;
     if (v != 0)
         b = (v == STATE_SPIT);
     if (b)
-        m = &this->mModel.mat4x3;
+        m = &this->m_model.mat4x3;
     else
-        m = &this->mAnmModel.mat4x3;
-    Matrix4x3_FromRotationZXYExt(m, this->mAngle.x, this->mAngle.y, this->mAngle.z);
-    m->t.x = this->mPos.x >> 3;
-    m->t.y = this->mPos.y >> 3;
-    m->t.z = this->mPos.z >> 3;
+        m = &this->m_anm_model.mat4x3;
+    matrix4_x3_from_rotation_zxy_ext(m, this->m_angle.x, this->m_angle.y, this->m_angle.z);
+    m->t.x = this->m_pos.x >> 3;
+    m->t.y = this->m_pos.y >> 3;
+    m->t.z = this->m_pos.z >> 3;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-void daTgz_c::UpdateMatrixAndShadow() {
-    if (IsInYoshiMouth(this))
+void daTgz_c::update_matrix_and_shadow() {
+    if (is_in_yoshi_mouth(this))
         return;
-    if (this->mState == STATE_KNOCKED_AWAY)
-        this->UpdateTumbleMatrix();
+    if (this->m_state == STATE_KNOCKED_AWAY)
+        this->update_tumble_matrix();
     else
-        this->UpdateModelMatrix();
-    this->mShadowMatrix.t.x = this->mPos.x >> 3;
-    this->mShadowMatrix.t.y = this->mPos.y >> 3;
-    this->mShadowMatrix.t.z = this->mPos.z >> 3;
-    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), TGZ_SHADOW_ALPHA);
+        this->update_model_matrix();
+    this->m_shadow_matrix.t.x = this->m_pos.x >> 3;
+    this->m_shadow_matrix.t.y = this->m_pos.y >> 3;
+    this->m_shadow_matrix.t.z = this->m_pos.z >> 3;
+    this->drop_shadow_rad_height(this->m_shadow_model, this->m_shadow_matrix, FX32_CONST(80), FX32_CONST(800), TGZ_SHADOW_ALPHA);
 }
 
-int daTgz_c::St_KnockedAway_Main() {
-    mAngle.x = mAngle.x - DEG(22.5);
-    mAnmModel.dExtFrameCtrl_c::Advance();
-    UpdatePos(&mdCcAc_c);
+int daTgz_c::st_knocked_away_main() {
+    m_angle.x = m_angle.x - DEG(22.5);
+    m_anm_model.dExtFrameCtrl_c::Advance();
+    update_pos(&md_cc_ac_c);
 
-    if (mHorzSpeed >= mWithMeshClsn.mRadius || mSpeed.y >= mWithMeshClsn.mRadius)
-        dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    if (m_horz_speed >= m_with_mesh_clsn.m_radius || m_speed.y >= m_with_mesh_clsn.m_radius)
+        d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     else
-        dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
+        d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
 
-    if (mWithMeshClsn.JustHitGround() || DecIfAbove0_Byte(&mActionTimer) == 0) {
+    if (m_with_mesh_clsn.just_hit_ground() || dec_if_above0_byte(&m_action_timer) == 0) {
         Vector3 v;
-        v.x = mPos.x;
-        v.y = mPos.y;
-        v.z = mPos.z;
-        SpawnCoins(v, 1, FX32_CONST(2), 0);
-        PoofDust();
-        PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
-        MarkForDestruction();
+        v.x = m_pos.x;
+        v.y = m_pos.y;
+        v.z = m_pos.z;
+        spawn_coins(v, 1, FX32_CONST(2), 0);
+        poof_dust();
+        play_bank3_sound_at_position(NCS_SE_SCT_ENEMYDOWN, &m_cam_space_pos);
+        mark_for_destruction();
     }
     return 1;
 }
 
-int daTgz_c::St_KnockedAway_Init() {
-    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mHorzSpeed = FX32_CONST(10);
-    mSpeed.y = FX32_CONST(40);
-    mAngle.x = 0;
-    mAngle.z = 0;
-    mActionTimer = TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES;
-    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.speed = FX32_CONST(4);
-    int aimHeight = OnAimedAtWithEgg();
-    Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + aimHeight, mPos.z);
-    int aimHeightAgain = OnAimedAtWithEgg();
-    Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + aimHeightAgain, mPos.z);
-    mState = STATE_KNOCKED_AWAY;
+int daTgz_c::st_knocked_away_init() {
+    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    m_horz_speed = FX32_CONST(10);
+    m_speed.y = FX32_CONST(40);
+    m_angle.x = 0;
+    m_angle.z = 0;
+    m_action_timer = TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES;
+    m_anm_model.set_anim((BCAFile *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.speed = FX32_CONST(4);
+    int aim_height = on_aimed_at_with_egg();
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + aim_height, m_pos.z);
+    int aim_height_again = on_aimed_at_with_egg();
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + aim_height_again, m_pos.z);
+    m_state = STATE_KNOCKED_AWAY;
     return 1;
 }
 
-int daTgz_c::St_Spit_Main() {
+int daTgz_c::st_spit_main() {
     Vector3 vec;
     int x, y, z;
     int d;
 
-    mAngle.x = mAngle.x + TGZ_TUMBLE_SPEED;
+    m_angle.x = m_angle.x + TGZ_TUMBLE_SPEED;
 
-    if (mHorzSpeed >= mWithMeshClsn.mRadius || mSpeed.y >= mWithMeshClsn.mRadius)
-        dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    if (m_horz_speed >= m_with_mesh_clsn.m_radius || m_speed.y >= m_with_mesh_clsn.m_radius)
+        d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     else
-        dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
+        d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
 
-    if (mWithMeshClsn.JustHitGround()) {
-        mSpeed.y = mSpeed.y * -TGZ_DROP_BOUNCE_PERCENT / TGZ_PERCENT;
-        if (mSpeed.y > FX32_CONST(8)) {
-            x = mPos.x;
-            y = mPos.y + FX32_CONST(40);
-            z = mPos.z;
+    if (m_with_mesh_clsn.just_hit_ground()) {
+        m_speed.y = m_speed.y * -TGZ_DROP_BOUNCE_PERCENT / TGZ_PERCENT;
+        if (m_speed.y > FX32_CONST(8)) {
+            x = m_pos.x;
+            y = m_pos.y + FX32_CONST(40);
+            z = m_pos.z;
             vec.x = x;
             vec.y = y;
             vec.z = z;
-            Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            PlayBank3SoundAt(NCS_SE_SCT_TGZ_BOUND, &mCamSpacePos);
+            Particle::System::new_simple(PTCL_LANDING_DUST, vec.x, vec.y, vec.z);
+            play_bank3_sound_at(NCS_SE_SCT_TGZ_BOUND, &m_cam_space_pos);
         } else {
-            mSpeed.y = 0;
-            mAngle.x = 0;
-            mWithMeshClsn.ClearLimMovFlag();
-            this->SetState(STATE_WALK);
+            m_speed.y = 0;
+            m_angle.x = 0;
+            m_with_mesh_clsn.clear_lim_mov_flag();
+            this->set_state(STATE_WALK);
         }
     }
 
-    d = mWaterY ? mPos.y - mWaterY : 0;
+    d = m_water_y ? m_pos.y - m_water_y : 0;
     if (d < -FX32_CONST(200)) {
-        PoofDust();
-        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
-        MarkForDestruction();
+        poof_dust();
+        play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
+        mark_for_destruction();
     }
 
-    UpdatePos(&mdCcAc_c);
-    this->HandlePlayerCollision();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    update_pos(&md_cc_ac_c);
+    this->handle_player_collision();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
-int daTgz_c::St_Spit_Init() {
+int daTgz_c::st_spit_init() {
     dActor_c *carrier;
     s16 sinv;
     s16 cosv;
-    s16 carrierYaw;
+    s16 carrier_yaw;
     Vector3 v;
     int one;
 
-    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
-    mHorzSpeed = FX32_CONST(10);
-    mSpeed.y = 0;
+    m_flags &= ~ACTOR_FLAG_SPAT_OUT;
+    m_horz_speed = FX32_CONST(10);
+    m_speed.y = 0;
 
-    carrier = mEatingPlayer;
-    carrierYaw = carrier->mAngle.y;
-    mAngle.x = 0;
-    mAngle.y = carrierYaw;
-    mAngle.z = 0;
+    carrier = m_eating_player;
+    carrier_yaw = carrier->m_angle.y;
+    m_angle.x = 0;
+    m_angle.y = carrier_yaw;
+    m_angle.z = 0;
 
-    mPrevAngle.y = mAngle.y;
+    m_prev_angle.y = m_angle.y;
 
-    carrier = mEatingPlayer;
+    carrier = m_eating_player;
     one = 1;
-    int *src = &carrier->mPos.x;
-    mPos.x = src[0];
-    mPos.y = src[1];
-    mPos.z = src[2];
+    int *src = &carrier->m_pos.x;
+    m_pos.x = src[0];
+    m_pos.y = src[1];
+    m_pos.z = src[2];
 
-    sinv = FX_SinIdx((u16)mAngle.y >> 4);
-    mPos.x = mPos.x + FX_MUL(sinv, FX32_CONST(60));
-    mPos.y = mPos.y + FX32_CONST(133);
-    cosv = FX_CosIdx((u16)mAngle.y >> 4);
-    mPos.z = mPos.z + FX_MUL(cosv, FX32_CONST(60));
+    sinv = FX_SinIdx((u16)m_angle.y >> 4);
+    m_pos.x = m_pos.x + FX_MUL(sinv, FX32_CONST(60));
+    m_pos.y = m_pos.y + FX32_CONST(133);
+    cosv = FX_CosIdx((u16)m_angle.y >> 4);
+    m_pos.z = m_pos.z + FX_MUL(cosv, FX32_CONST(60));
 
-    carrier = mEatingPlayer;
+    carrier = m_eating_player;
     {
-        int ty = carrier->mPos.y;
-        int tz = carrier->mPos.z;
+        int ty = carrier->m_pos.y;
+        int tz = carrier->m_pos.z;
         int ty2 = ty + FX32_CONST(80);
-        int tx = carrier->mPos.x;
+        int tx = carrier->m_pos.x;
         v.x = tx;
         v.y = ty2;
         v.z = tz;
     }
 
-    DetectRaycastClsn(v, mPos, one);
+    detect_raycast_clsn(v, m_pos, one);
 
-    mEatingPlayer = 0;
-    mWithMeshClsn.SetLimMovFlag();
+    m_eating_player = 0;
+    m_with_mesh_clsn.set_lim_mov_flag();
 
-    mState = STATE_SPIT;
+    m_state = STATE_SPIT;
     return 1;
 }
 
-static inline int IsFlagSet(dActor_c *actor, u32 bit) {
-    return (actor->mFlags & bit) != 0;
+static inline int is_flag_set(dActor_c *actor, u32 bit) {
+    return (actor->m_flags & bit) != 0;
 }
 
-int daTgz_c::St_YoshiMouth_Main() {
-    if (IsInYoshiMouth(this)) {
-        dActor_c *carrier = mEatingPlayer;
+int daTgz_c::st_yoshi_mouth_main() {
+    if (is_in_yoshi_mouth(this)) {
+        dActor_c *carrier = m_eating_player;
 
-        int *src = &carrier->mPos.x;
-        mPos.x = src[0];
-        mPos.y = src[1];
-        mPos.z = src[2];
+        int *src = &carrier->m_pos.x;
+        m_pos.x = src[0];
+        m_pos.y = src[1];
+        m_pos.z = src[2];
     }
-    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT))
-        this->SetState(STATE_SPIT);
-    else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
-        mEatingPlayer = 0;
-        this->SetState(STATE_WALK);
+    if (is_flag_set(this, ACTOR_FLAG_SPAT_OUT))
+        this->set_state(STATE_SPIT);
+    else if (!is_being_eaten(this) && !is_in_yoshi_mouth(this)) {
+        m_eating_player = 0;
+        this->set_state(STATE_WALK);
     }
     return 1;
 }
 
-int daTgz_c::St_YoshiMouth_Init() {
-    mHorzSpeed = 0;
-    mdCcAc_c.Clear();
-    mState = STATE_YOSHI_MOUTH;
+int daTgz_c::st_yoshi_mouth_init() {
+    m_horz_speed = 0;
+    md_cc_ac_c.clear();
+    m_state = STATE_YOSHI_MOUTH;
     return 1;
 }
 
-int daTgz_c::St_Knockback_Main() {
+int daTgz_c::st_knockback_main() {
     int v;
 
-    dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
-    if (mWithMeshClsn.JustHitGround() != 0)
-        mSpeed.y = mSpeed.y * -TGZ_KNOCKBACK_BOUNCE_PERCENT / TGZ_PERCENT;
-    else if (mWithMeshClsn.IsOnGround() != 0) {
-        mSpeed.y = 0;
-        mWithMeshClsn.ClearLimMovFlag();
-        mChasePlayer = 0;
-        mPrevAngle.y = mAngle.y;
-        this->SetState(STATE_WALK);
+    d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
+    if (m_with_mesh_clsn.just_hit_ground() != 0)
+        m_speed.y = m_speed.y * -TGZ_KNOCKBACK_BOUNCE_PERCENT / TGZ_PERCENT;
+    else if (m_with_mesh_clsn.is_on_ground() != 0) {
+        m_speed.y = 0;
+        m_with_mesh_clsn.clear_lim_mov_flag();
+        m_chase_player = 0;
+        m_prev_angle.y = m_angle.y;
+        this->set_state(STATE_WALK);
     }
 
-    if (mWaterY != 0)
-        v = mPos.y - mWaterY;
+    if (m_water_y != 0)
+        v = m_pos.y - m_water_y;
     else
         v = 0;
 
     if (v < -TGZ_DROWN_DEPTH) {
-        PoofDust();
-        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
-        MarkForDestruction();
+        poof_dust();
+        play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
+        mark_for_destruction();
     }
 
-    mAnmModel.dExtFrameCtrl_c::Advance();
-    UpdatePos(&mdCcAc_c);
-    this->HandlePlayerCollision();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    m_anm_model.dExtFrameCtrl_c::Advance();
+    update_pos(&md_cc_ac_c);
+    this->handle_player_collision();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
-int daTgz_c::St_Knockback_Init() {
-    mHorzSpeed = FX32_CONST(5);
-    mSpeed.y = FX32_CONST(13);
-    short ang = Vec3_HorzAngle(&mChasePlayer->mPos, &mPos);
-    mPrevAngle.y = ang;
-    mWithMeshClsn.SetLimMovFlag();
-    mState = STATE_KNOCKBACK;
+int daTgz_c::st_knockback_init() {
+    m_horz_speed = FX32_CONST(5);
+    m_speed.y = FX32_CONST(13);
+    short ang = vec3_horz_angle(&m_chase_player->m_pos, &m_pos);
+    m_prev_angle.y = ang;
+    m_with_mesh_clsn.set_lim_mov_flag();
+    m_state = STATE_KNOCKBACK;
     return 1;
 }
 
-int daTgz_c::St_Walk_Main() {
+int daTgz_c::st_walk_main() {
     int d;
-    ApproachLinear(mAngle.y, mTurnTarget, TGZ_TURN_RATE);
-    mPrevAngle.y = mAngle.y;
-    mAnmModel.dExtFrameCtrl_c::Advance();
-    this->HandlePlayerCollision();
-    if (mWaterY)
-        d = mPos.y - mWaterY;
+    approach_linear(m_angle.y, m_turn_target, TGZ_TURN_RATE);
+    m_prev_angle.y = m_angle.y;
+    m_anm_model.dExtFrameCtrl_c::Advance();
+    this->handle_player_collision();
+    if (m_water_y)
+        d = m_pos.y - m_water_y;
     else
         d = 0;
     if (d < -FX32_CONST(200)) {
-        PoofDust();
-        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
-        MarkForDestruction();
+        poof_dust();
+        play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
+        mark_for_destruction();
     }
-    UpdatePos(&mdCcAc_c);
-    this->UpdateGroundCollision(&mWithMeshClsn);
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    if (DecIfAbove0_Byte(&mActionTimer) == 0)
-        this->SetState(STATE_WALK);
+    update_pos(&md_cc_ac_c);
+    this->update_ground_collision(&m_with_mesh_clsn);
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    if (dec_if_above0_byte(&m_action_timer) == 0)
+        this->set_state(STATE_WALK);
     return 1;
 }
 
-void daTgz_c::St_Walk_Init() {
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.speed = FX32_ONE;
-    mWithMeshClsn.SetHeight(FX32_CONST(40));
-    mHorzSpeed = TGZ_WALK_SPEED;
-    mTurnTarget = RandomIntInternal(&gActorRng.value);
-    mActionTimer = RandomIntInternal(&gActorRng.value);
-    mState = STATE_WALK;
+void daTgz_c::st_walk_init() {
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_anm_model.set_anim((BCAFile *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.speed = FX32_ONE;
+    m_with_mesh_clsn.set_height(FX32_CONST(40));
+    m_horz_speed = TGZ_WALK_SPEED;
+    m_turn_target = random_int_internal(&g_actor_rng.value);
+    m_action_timer = random_int_internal(&g_actor_rng.value);
+    m_state = STATE_WALK;
 }
 
-int daTgz_c::St_Spin_Main() {
+int daTgz_c::st_spin_main() {
     int underwater;
     int d;
     int x, y, z;
     Vector3 vec;
 
-    mAngle.x = mAngle.x + TGZ_TUMBLE_SPEED;
-    UpdatePos(&mdCcAc_c);
-    this->HandlePlayerCollisionSpinning();
-    mWithMeshClsn.SetLimMovFlag();
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    m_angle.x = m_angle.x + TGZ_TUMBLE_SPEED;
+    update_pos(&md_cc_ac_c);
+    this->handle_player_collision_spinning();
+    m_with_mesh_clsn.set_lim_mov_flag();
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 
-    underwater = this->IsUnderwater();
+    underwater = this->is_underwater();
     if (underwater) {
-        if (mInWater == 0) {
-            PlayBank3SoundAtPosition(NCS_SE_SCT_DIVE, &mCamSpacePos);
-            Particle::System::NewBigSplash(mPos.x, gWaterHeight, mPos.z);
-            mRippleId =
-                Particle::System::New(mRippleId, kPtclRipple, mPos.x, gWaterHeight, mPos.z, 0, 0);
+        if (m_in_water == 0) {
+            play_bank3_sound_at_position(NCS_SE_SCT_DIVE, &m_cam_space_pos);
+            Particle::System::new_big_splash(m_pos.x, g_water_height, m_pos.z);
+            m_ripple_id =
+                Particle::System::New(m_ripple_id, PTCL_RIPPLE, m_pos.x, g_water_height, m_pos.z, 0, 0);
         }
-        mVertAccel = -FX32_CONST(0.25);
-        mTerminalVelocity = -FX32_CONST(5);
-        mHorzSpeed = FX32_CONST(2);
+        m_vert_accel = -FX32_CONST(0.25);
+        m_terminal_velocity = -FX32_CONST(5);
+        m_horz_speed = FX32_CONST(2);
     } else {
-        mVertAccel = -FX32_CONST(2);
-        mTerminalVelocity = -FX32_CONST(60);
-        mHorzSpeed = FX32_CONST(4);
+        m_vert_accel = -FX32_CONST(2);
+        m_terminal_velocity = -FX32_CONST(60);
+        m_horz_speed = FX32_CONST(4);
     }
-    mInWater = underwater;
+    m_in_water = underwater;
 
-    if (mWithMeshClsn.JustHitGround()) {
-        mSpeed.y = (mSpeed.y * -TGZ_DROP_BOUNCE_PERCENT) / TGZ_PERCENT;
-        d = mWaterY ? mPos.y - mWaterY : 0;
+    if (m_with_mesh_clsn.just_hit_ground()) {
+        m_speed.y = (m_speed.y * -TGZ_DROP_BOUNCE_PERCENT) / TGZ_PERCENT;
+        d = m_water_y ? m_pos.y - m_water_y : 0;
         if (d < -FX32_CONST(200)) {
-            PoofDust();
-            PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
-            MarkForDestruction();
-        } else if (mSpeed.y < FX32_CONST(10)) {
-            mSpeed.y = 0;
-            mAngle.x = mPrevAngle.x;
-            mAngle.y = mPrevAngle.y;
-            mAngle.z = mPrevAngle.z;
-            mWithMeshClsn.ClearLimMovFlag();
-            mFlags |= TGZ_PROFILE_FLAG_10000000;
-            this->SetState(STATE_WALK);
+            poof_dust();
+            play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
+            mark_for_destruction();
+        } else if (m_speed.y < FX32_CONST(10)) {
+            m_speed.y = 0;
+            m_angle.x = m_prev_angle.x;
+            m_angle.y = m_prev_angle.y;
+            m_angle.z = m_prev_angle.z;
+            m_with_mesh_clsn.clear_lim_mov_flag();
+            m_flags |= TGZ_PROFILE_FLAG_10000000;
+            this->set_state(STATE_WALK);
         } else {
-            x = mPos.x;
-            y = mPos.y + FX32_CONST(40);
-            z = mPos.z;
+            x = m_pos.x;
+            y = m_pos.y + FX32_CONST(40);
+            z = m_pos.z;
             vec.x = x;
             vec.y = y;
             vec.z = z;
-            Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            PlayBank3SoundAt(NCS_SE_SCT_TGZ_BOUND, &mCamSpacePos);
+            Particle::System::new_simple(PTCL_LANDING_DUST, vec.x, vec.y, vec.z);
+            play_bank3_sound_at(NCS_SE_SCT_TGZ_BOUND, &m_cam_space_pos);
         }
     }
 
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
-int daTgz_c::St_Spin_Init() {
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mHorzSpeed = FX32_CONST(4);
-    mSpeed.y = FX32_CONST(25);
-    mWithMeshClsn.SetLimMovFlag();
-    mState = STATE_SPIN;
+int daTgz_c::st_spin_init() {
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_horz_speed = FX32_CONST(4);
+    m_speed.y = FX32_CONST(25);
+    m_with_mesh_clsn.set_lim_mov_flag();
+    m_state = STATE_SPIN;
     return 1;
 }
 
-void daTgz_c::CallStateUpdate() {
-    TgzState *p = &this->mStateDesc->update;
+void daTgz_c::call_state_update() {
+    TgzState *p = &this->m_state_desc->update;
     (this->**p)();
 }
 
-void daTgz_c::CallStateEnter() {
-    TgzState *p = &this->mStateDesc->enter;
+void daTgz_c::call_state_enter() {
+    TgzState *p = &this->m_state_desc->enter;
     (this->**p)();
 }
 
-void daTgz_c::SetState(int i) {
-    this->mStateDesc = &gTgzStates[i];
-    this->CallStateEnter();
+void daTgz_c::set_state(int i) {
+    this->m_state_desc = &g_tgz_states[i];
+    this->call_state_enter();
 }
 
-int daTgz_c::CleanupResources()
+int daTgz_c::cleanup_resources()
 {
-    gPaipoModelFile.Release();
-    gTogezoModelFile.Release();
-    gTgzWalkAnimFile.Release();
+    g_paipo_model_file.Release();
+    g_togezo_model_file.Release();
+    g_tgz_walk_anim_file.Release();
     return 1;
 }
 
-void daTgz_c::OnPendingDestroy()
+void daTgz_c::on_pending_destroy()
 {
 }
 
 int daTgz_c::Render()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
-    int s = mState;
+    int s = m_state;
     if (s == STATE_SPIN || s == STATE_SPIT)
-        mModel.Render(0);
+        m_model.Render(0);
     else
-        mAnmModel.Render(0);
+        m_anm_model.Render(0);
     return 1;
 }
 
 int daTgz_c::Behavior()
 {
-    if ((mState != STATE_WALK || mWithMeshClsn.IsOnGround()) && mState != STATE_SPIT && mState != STATE_KNOCKED_AWAY &&
-        IsTooFarAwayFromPlayer(FX32_CONST(1500))) {
-        if (DecIfAbove0_Byte(&mDespawnTimer) == 0) {
-            MarkForDestruction();
+    if ((m_state != STATE_WALK || m_with_mesh_clsn.is_on_ground()) && m_state != STATE_SPIT && m_state != STATE_KNOCKED_AWAY &&
+        is_too_far_away_from_player(FX32_CONST(1500))) {
+        if (dec_if_above0_byte(&m_despawn_timer) == 0) {
+            mark_for_destruction();
             return 1;
         }
     } else {
-        this->GetHeightAboveWater();
-        this->CallStateUpdate();
-        MakeVanishLuigiWork(mdCcAc_c);
-        this->UpdateMatrixAndShadow();
-        if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE && mPos.y <= -FX32_CONST(5632)) {
-            PoofDust();
-            PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
-            MarkForDestruction();
+        this->get_height_above_water();
+        this->call_state_update();
+        make_vanish_luigi_work(md_cc_ac_c);
+        this->update_matrix_and_shadow();
+        if (g_current_sublevel == SUBLEVEL_RAINBOW_CRUISE && m_pos.y <= -FX32_CONST(5632)) {
+            poof_dust();
+            play_bank3_sound_at_position(NCS_SE_SCT_ENEMYDOWN, &m_cam_space_pos);
+            mark_for_destruction();
         }
     }
     return 1;
 }
 
-int daTgz_c::InitResources()
+int daTgz_c::init_resources()
 {
-    BMD_File *bmd;
-    bmd = dExtSimpleModel_c::LoadFile(gPaipoModelFile);
-    mModel.SetFile(bmd, 1, -1);
-    bmd = dExtSimpleModel_c::LoadFile(gTogezoModelFile);
-    mAnmModel.SetFile(bmd, 1, -1);
-    dExtFrameCtrl_c::LoadFile(gTgzWalkAnimFile);
-    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
-    if (!mShadowModel.InitCylinder())
+    BMDFile *bmd;
+    bmd = dExtSimpleModel_c::load_file(g_paipo_model_file);
+    m_model.set_file(bmd, 1, -1);
+    bmd = dExtSimpleModel_c::load_file(g_togezo_model_file);
+    m_anm_model.set_file(bmd, 1, -1);
+    dExtFrameCtrl_c::load_file(g_tgz_walk_anim_file);
+    m_anm_model.set_anim((BCAFile *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
+    if (!m_shadow_model.init_cylinder())
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, TGZ_VULN_FLAGS);
-    mWithMeshClsn.Init(this, FX32_CONST(45.0), 0, &mPrevAngle, &mAngle);
-    mScale.x = FX32_ONE;
-    mScale.y = FX32_ONE;
-    mScale.z = FX32_ONE;
-    mDespawnTimer = TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES;
-    this->SetState(STATE_SPIN);
-    mShadowMatrix = IDENTITY_MATRIX4X3;
-    this->UpdateMatrixAndShadow();
+    md_cc_ac_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, TGZ_VULN_FLAGS);
+    m_with_mesh_clsn.Init(this, FX32_CONST(45.0), 0, &m_prev_angle, &m_angle);
+    m_scale.x = FX32_ONE;
+    m_scale.y = FX32_ONE;
+    m_scale.z = FX32_ONE;
+    m_despawn_timer = TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES;
+    this->set_state(STATE_SPIN);
+    m_shadow_matrix = IDENTITY_MATRIX4X3;
+    this->update_matrix_and_shadow();
     return 1;
 }
 
-void daTgz_c::OnTurnIntoEgg(daPly_c &player) {
-    if (player.IsCollectingCap())
-        GivePlayerCoins(player, 1, 0);
+void daTgz_c::on_turn_into_egg(daPly_c &player) {
+    if (player.is_collecting_cap())
+        give_player_coins(player, 1, 0);
     else
-        player.RegisterEggCoinCount(1, 0, 0);
-    MarkForDestruction();
+        player.register_egg_coin_count(1, 0, 0);
+    mark_for_destruction();
 }
 
-daTgz_c *daTgz_c_classInit() {
+daTgz_c *da_tgz_c_class_init() {
     return new daTgz_c;
 }
 
-SpawnInfo<daTgz_c> g_profile_TOGEZO = {
-    daTgz_c_classInit,
+SpawnInfo<daTgz_c> g_profile_togezo = {
+    da_tgz_c_class_init,
     0x0104,
     0x0076,
     0x10000002,

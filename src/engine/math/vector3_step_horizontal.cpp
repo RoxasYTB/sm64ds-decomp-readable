@@ -3,49 +3,49 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/vector2_s16.h"
 
-Short2 gShort2Zero(0, 0);
-Short2 gShort2One(1, 1);
+Short2 g_short2_zero(0, 0);
+Short2 g_short2_one(1, 1);
 
-void Short2::SetDiff(const short *a, const short *b) {
+void Short2::set_diff(const short *a, const short *b) {
     int ax = a[0], bx = b[0], ay = a[1], by = b[1];
     x = ax - bx;
     y = ay - by;
 }
 
-int ApproachLinear(Vector3 &dst, const Vector3 &target, int step) {
+int approach_linear(Vector3 &dst, const Vector3 &target, int step) {
     Vector3 diff;
     Vector3 scaled;
     if (step != 0) {
-        Vec3_Sub(&diff, &dst, &target);
+        vec3_sub(&diff, &dst, &target);
         int len = VEC_Mag(&diff);
         if (len == 0 || len <= step) {
             dst = target;
             return 1;
         }
-        Vec3_MulScalar(&scaled, &diff, FX_Div(step, len));
+        vec3_mul_scalar(&scaled, &diff, FX_Div(step, len));
         VEC_Subtract(&dst, &scaled, &dst);
-    } else if (Vec3_Equal(&dst, &target)) {
+    } else if (vec3_equal(&dst, &target)) {
         return 1;
     }
     return 0;
 }
 
-int Vec3_ApproachHorz(Vector3 *out, Vector3 *a, int maxStep) {
+int vec3_approach_horz(Vector3 *out, Vector3 *a, int max_step) {
     Vector3 diff;
     Vector3 scaled;
     int len;
-    Vec3_Sub(&diff, out, a);
+    vec3_sub(&diff, out, a);
     diff.y = 0;
-    len = Vec3_HorzLen(&diff);
-    if (maxStep != 0) {
-        if (len == 0 || len <= maxStep) {
+    len = vec3_horz_len(&diff);
+    if (max_step != 0) {
+        if (len == 0 || len <= max_step) {
             out->x = a->x;
             out->z = a->z;
             return 1;
         }
         {
-            int s = FX_Div(maxStep, len);
-            Vec3_MulScalar(&scaled, &diff, s);
+            int s = FX_Div(max_step, len);
+            vec3_mul_scalar(&scaled, &diff, s);
             VEC_Subtract(out, &scaled, out);
         }
     } else {

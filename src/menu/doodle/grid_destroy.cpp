@@ -2,13 +2,13 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void Grid_Destroy(Ov007Grid *grid) {
+void grid_destroy(Ov007Grid *grid) {
     int i;
     for (i = 0; i < grid->rows; i++)
-        PointList_Destroy(grid->rowLists[i]);
+        point_list_destroy(grid->row_lists[i]);
     for (i = 0; i < grid->columns; i++)
-        PointList_Destroy(grid->columnLists[i]);
-    MenuMem_Free(grid->rowLists);
-    MenuMem_Free(grid->columnLists);
-    MenuMem_Free(grid);
+        point_list_destroy(grid->column_lists[i]);
+    menu_mem_free(grid->row_lists);
+    menu_mem_free(grid->column_lists);
+    menu_mem_free(grid);
 }

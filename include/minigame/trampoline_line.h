@@ -3,65 +3,65 @@
 
 #include "base_types.h"
 
-struct Vec2s {
+struct Vec2S {
     s16 x, y;
 };
-typedef char Vec2s_size_must_be_0x4[sizeof(Vec2s) == 0x4 ? 1 : -1];
+typedef char Vec2SSizeMustBe0x4[sizeof(Vec2S) == 0x4 ? 1 : -1];
 
 struct TrmpLine {
-    typedef void (TrmpLine::*StateFn)();
+    typedef void (TrmpLine::*state_fn)();
 
     TrmpLine();
     ~TrmpLine();
 
-    void PointDistance(Vector3 *referencePoint, const Vector3 *offsetVector);
-    void ComputeNormals();
+    void point_distance(Vector3 *reference_point, const Vector3 *offset_vector);
+    void compute_normals();
     void Draw();
     void Update();
-    void StateFade();
-    void SetStateFade();
-    void StateSettle();
-    void SetStateSettle();
-    void StateFlex();
-    void SetStateFlex();
-    int PushJumper();
-    void Build(short *startPoint, short *endPoint);
+    void state_fade();
+    void set_state_fade();
+    void state_settle();
+    void set_state_settle();
+    void state_flex();
+    void set_state_flex();
+    int push_jumper();
+    void build(short *start_point, short *end_point);
 
-    static int Create(s16 *startPoint, s16 *endPoint);
-    static void DrawAll();
-    static void UpdateAll();
-    static void ClearAll(u32);
-    static void LoadTextures();
-    static void CreateStartLineT2();
-    static void CreateStartLineT1();
+    static int create(s16 *start_point, s16 *end_point);
+    static void draw_all();
+    static void update_all();
+    static void clear_all(u32);
+    static void load_textures();
+    static void create_start_line_t2();
+    static void create_start_line_t1();
 
-    void (TrmpLine::*mState)();
-    Vector3 mCenter;
-    Vector3 mNormal;
-    Vector3 mAxis;
-    Vector3 mScale;
-    Vector3 mContactPoint;
-    Vector3 mContactMotion;
-    s16 mStart[2];
-    s16 mEnd[2];
-    s32 mHalfWidth;
-    VecFx32 mVerts[16];
-    VecFx32 mRestVerts[16];
-    VecFx32 mNormals[16];
-    s32 mFlexAmplitude[16]; 
-    s32 mPackedNormals[16];
-    s16 mLifeTimer;
-    s16 mSlotIndex;         
+    void (TrmpLine::*m_state)();
+    Vector3 m_center;
+    Vector3 m_normal;
+    Vector3 m_axis;
+    Vector3 m_scale;
+    Vector3 m_contact_point;
+    Vector3 m_contact_motion;
+    s16 m_start[2];
+    s16 m_end[2];
+    s32 m_half_width;
+    VecFx32 m_verts[16];
+    VecFx32 m_rest_verts[16];
+    VecFx32 m_normals[16];
+    s32 m_flex_amplitude[16]; 
+    s32 m_packed_normals[16];
+    s16 m_life_timer;
+    s16 m_slot_index;         
 
-    u16 mWobblePhase;
-    u16 mWobbleSpeed;
-    u16 mBouncesLeft;
-    u16 mBounceCount;
-    u8 mStatus;
-    u8 mAlpha;              
+    u16 m_wobble_phase;
+    u16 m_wobble_speed;
+    u16 m_bounces_left;
+    u16 m_bounce_count;
+    u8 m_status;
+    u8 m_alpha;              
     u8 pad_32a[0x2];
 };
 
-typedef char TrmpLine_size_must_be_0x32c[sizeof(TrmpLine) == 0x32c ? 1 : -1];
+typedef char TrmpLineSizeMustBe0x32c[sizeof(TrmpLine) == 0x32c ? 1 : -1];
 
 #endif

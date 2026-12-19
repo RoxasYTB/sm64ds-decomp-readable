@@ -16,54 +16,54 @@ struct daPgBby_c : dActor_c {
         StateFunc update;
     };
 
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mCylClsn;
-    dBgCh_Actr mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c m_cyl_clsn;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 mSpawnPos;
-    State *mState;
-    daPly_c *mCarrier;
+    Vector3 m_spawn_pos;
+    State *m_state;
+    daPly_c *m_carrier;
 
-    dActor_c *mMother;
+    dActor_c *m_mother;
     s32 mStateId;
-    u16 mRespawnTimer;
-    u8  mSubState;
+    u16 m_respawn_timer;
+    u8  m_sub_state;
 
-    void CheckRespawn();
-    void CheckNearMother();
-    void CheckDive();
-    int  CheckCarrierContact();
-    int GuardStepHeight();
-    void UpdateFloorAndWalls(dBgCh_Actr *clsn);
-    void UpdateModelAndShadow();
-    int  StateSpatOutUpdate();
-    int  StateSpatOutEnter();
-    int  StateEatenUpdate();
-    int  StateEatenEnter();
-    int StateWalkToMotherUpdate();
-    int StateWalkToMotherEnter();
-    int StateHeldUpdate();
-    int StateHeldEnter();
-    int StateDiveUpdate();
-    int StateDiveEnter();
-    int StateKeepDistanceUpdate();
-    int StateKeepDistanceEnter();
-    void CallStateUpdate();
-    void CallStateEnter();
-    void ChangeState(int state);
+    void check_respawn();
+    void check_near_mother();
+    void check_dive();
+    int  check_carrier_contact();
+    int guard_step_height();
+    void update_floor_and_walls(dBgCh_Actr *clsn);
+    void update_model_and_shadow();
+    int  state_spat_out_update();
+    int  state_spat_out_enter();
+    int  state_eaten_update();
+    int  state_eaten_enter();
+    int state_walk_to_mother_update();
+    int state_walk_to_mother_enter();
+    int state_held_update();
+    int state_held_enter();
+    int state_dive_update();
+    int state_dive_enter();
+    int state_keep_distance_update();
+    int state_keep_distance_enter();
+    void call_state_update();
+    void call_state_enter();
+    void change_state(int state);
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual void OnPendingDestroy();
-    virtual s32  OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
+    virtual void on_pending_destroy();
+    virtual s32  on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
 
     virtual ~daPgBby_c() {}
 };
 
-typedef char daPgBby_c_size_must_be_0x370[sizeof(daPgBby_c) == 0x370 ? 1 : -1];
+typedef char DaPgBbyCSizeMustBe0x370[sizeof(daPgBby_c) == 0x370 ? 1 : -1];
 
 #endif

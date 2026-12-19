@@ -1,4 +1,4 @@
-enum d_a_obj_wc_obj03_AssetId {
+enum DAObjWcObj03AssetId {
     ASSET_WC_OBJ03_BMD = 0x06d0
 };
 
@@ -10,119 +10,119 @@ enum d_a_obj_wc_obj03_AssetId {
 #include "game/actor/spawn_params.h"
 #include "audio/sound_ids.h"
 
-enum d_a_obj_wc_obj03_ActorId {
+enum DAObjWcObj03ActorId {
     ACTOR_WC_MIZU = 101,
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile gWcObj03ModelFile;
+extern ModelFile g_wc_obj03_model_file;
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
+daObjWc_Obj03_c *da_obj_wc_obj03_c_class_init() {
     return new daObjWc_Obj03_c();
 }
 
-int daObjWc_Obj03_c::InitResources()
+int daObjWc_Obj03_c::init_resources()
 {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
-    mCylinder.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
-    mWaterID = 0;
-    mWaterParam = param1 & 1;
-    mActive = 0;
-    mAngle.y = 0;
+    m_model.set_file(dExtSimpleModel_c::load_file(g_wc_obj03_model_file), 1, -1);
+    m_cylinder.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    m_water_id = 0;
+    m_water_param = param1 & 1;
+    m_active = 0;
+    m_angle.y = 0;
     return 1;
 }
 
 int daObjWc_Obj03_c::Behavior()
 {
-    SetWaterID();
-    if (mWaterID == 0) return 1;
-    CheckClsnWithPlayer();
-    if (mActive != 0) {
-        mAngle.y += DEG(5.625);
-        daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::FindWithID(mWaterID);
+    set_water_id();
+    if (m_water_id == 0) return 1;
+    check_clsn_with_player();
+    if (m_active != 0) {
+        m_angle.y += DEG(5.625);
+        daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::find_with_id(m_water_id);
         if (water != 0) {
-            if (mPos.y == water->mPos.y) {
-                if (mAngle.y == 0)
-                    mActive = 0;
+            if (m_pos.y == water->m_pos.y) {
+                if (m_angle.y == 0)
+                    m_active = 0;
             }
-            if (mPos.y != water->mTargetPosY) {
-                mActive = 0;
-                mAngle.y = 0;
+            if (m_pos.y != water->m_target_pos_y) {
+                m_active = 0;
+                m_angle.y = 0;
             }
         }
     }
-    UpdateModelTransform();
-    mCylinder.Clear();
-    mCylinder.Update();
+    update_model_transform();
+    m_cylinder.clear();
+    m_cylinder.Update();
     return 1;
 }
 
 int daObjWc_Obj03_c::Render()
 {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjWc_Obj03_c::CleanupResources()
+int daObjWc_Obj03_c::cleanup_resources()
 {
-    gWcObj03ModelFile.Release();
+    g_wc_obj03_model_file.Release();
     return 1;
 }
 
-void daObjWc_Obj03_c::UpdateModelTransform()
+void daObjWc_Obj03_c::update_model_transform()
 {
-    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjWc_Obj03_c::SetWaterID()
+void daObjWc_Obj03_c::set_water_id()
 {
   dActor_c *water;
-  if (mWaterID != 0) return;
+  if (m_water_id != 0) return;
   water = 0;
   for (;;) {
-    water = dActor_c::FindWithActorID(ACTOR_WC_MIZU, water);
+    water = dActor_c::find_with_actor_id(ACTOR_WC_MIZU, water);
     if (water == 0)
         break;
-    if (mWaterParam == ((daObjWc_Mizu_c *)water)->mUseSpawnPosY) {
-        mWaterID = water->uniqueID;
+    if (m_water_param == ((daObjWc_Mizu_c *)water)->m_use_spawn_pos_y) {
+        m_water_id = water->unique_id;
         break;
     }
   }
-  if (mWaterID != 0) return;
-  MarkForDestruction();
+  if (m_water_id != 0) return;
+  mark_for_destruction();
 }
 
-void daObjWc_Obj03_c::CheckClsnWithPlayer()
+void daObjWc_Obj03_c::check_clsn_with_player()
 {
-    if (mActive != 0)
+    if (m_active != 0)
         return;
-    u32 id = mCylinder.otherOwner;
+    u32 id = m_cylinder.other_owner;
     if (id == 0)
         return;
-    dActor_c *actor = dActor_c::FindWithID(id);
+    dActor_c *actor = dActor_c::find_with_id(id);
     if (actor == 0)
         return;
-    if (!IsPlayerActor(actor))
+    if (!is_player_actor(actor))
         return;
-    daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::FindWithID(mWaterID);
-    int targetPosY = water->mTargetPosY;
-    if (targetPosY != water->mPos.y)
+    daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::find_with_id(m_water_id);
+    int target_pos_y = water->m_target_pos_y;
+    if (target_pos_y != water->m_pos.y)
         return;
-    if (targetPosY == mPos.y)
+    if (target_pos_y == m_pos.y)
         return;
-    mActive = 1;
-    water->mTargetPosY = mPos.y;
-    Sound::PlayBank3(NCS_SE_SCT_WATERLEVEL_SWITCH, mCamSpacePos);
+    m_active = 1;
+    water->m_target_pos_y = m_pos.y;
+    Sound::play_bank3(NCS_SE_SCT_WATERLEVEL_SWITCH, m_cam_space_pos);
 }
 
-ModelFile gWcObj03ModelFile(ASSET_WC_OBJ03_BMD);
+ModelFile g_wc_obj03_model_file(ASSET_WC_OBJ03_BMD);
 
-extern "C" SpawnInfo<daObjWc_Obj03_c> g_profile_WC_OBJ03 = {
-    daObjWc_Obj03_c_classInit, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000};
+extern "C" SpawnInfo<daObjWc_Obj03_c> g_profile_wc_obj03 = {
+    da_obj_wc_obj03_c_class_init, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000};

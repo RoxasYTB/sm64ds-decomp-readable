@@ -4,15 +4,15 @@
 #include "base_types.h"
 
 typedef struct Ov007MenuState {
-    s16 currentState;
-    s16 requestedState;
-    s32 stateWork;
-    s16 lastTickState;
-    s16 previousState;
-    u32 stateTicks;
+    s16 current_state;
+    s16 requested_state;
+    s32 state_work;
+    s16 last_tick_state;
+    s16 previous_state;
+    u32 state_ticks;
 #ifdef __cplusplus
-    static Ov007MenuState *Create(int initialState);
-    void Init(int initialState);
+    static Ov007MenuState *create(int initial_state);
+    void Init(int initial_state);
 #endif
 } Ov007MenuState;
 
@@ -91,6 +91,6 @@ enum ButtonLayout {
     BUTTONS_SETTINGS = 14
 };
 
-typedef char Ov007MenuState_size_must_be_16[sizeof(Ov007MenuState) == 16 ? 1 : -1];
+typedef char Ov007MenuStateSizeMustBe16[sizeof(Ov007MenuState) == 16 ? 1 : -1];
 
 #endif

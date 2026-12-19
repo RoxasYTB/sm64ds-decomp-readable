@@ -34,29 +34,29 @@ struct dCc_c {
     fx32 height;
     Vector3 pushback;
     u32 flags;
-    u32 vulnFlags;
-    u32 hitFlags;
-    u32 otherOwner;
+    u32 vuln_flags;
+    u32 hit_flags;
+    u32 other_owner;
     dCc_c *prev;
     dCc_c *next;
 
     virtual ~dCc_c();
-    virtual Vector3 &GetPos() = 0;
-    virtual u32 GetOwnerID() = 0;
+    virtual Vector3 &get_pos() = 0;
+    virtual u32 get_owner_id() = 0;
 
     dCc_c();
 
-    void Init(fx32 radius, fx32 height, u32 flags, u32 vulnFlags);
-    void Clear();
+    void Init(fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
+    void clear();
 
-    void Unlink();
+    void unlink();
     void Update();
-    void StartPlayerClimb(u32);
-    static void Process();
+    void start_player_climb(u32);
+    static void process();
 
     static dCc_c *listHead;
 };
 
-typedef char dCc_c_size_must_be_0x30[sizeof(dCc_c) == 0x30 ? 1 : -1];
+typedef char DCcCSizeMustBe0x30[sizeof(dCc_c) == 0x30 ? 1 : -1];
 
 #endif

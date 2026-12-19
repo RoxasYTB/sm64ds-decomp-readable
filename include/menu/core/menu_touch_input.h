@@ -9,12 +9,12 @@
 extern "C" {
 #endif
 
-extern char gTouchHeapName[];
+extern char g_touch_heap_name[];
 
-Ov007Touch *Touch_Create(void);
-void Touch_Destroy(void *p);
-void Touch_Reset(Ov007Touch *t);
-void Touch_Update(Ov007Touch *a, TPData *b);
+Ov007Touch *touch_create(void);
+void touch_destroy(void *p);
+void touch_reset(Ov007Touch *t);
+void touch_update(Ov007Touch *a, TPData *b);
 
 #ifdef __cplusplus
 }

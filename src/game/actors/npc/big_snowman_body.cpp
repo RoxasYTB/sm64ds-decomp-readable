@@ -32,13 +32,13 @@
 #define SNM_BDY_SHADOW_ALPHA 0xf
 
 extern "C" {
-extern dClipper gClipper;
-extern Matrix4x3 gViewMtx;
+extern dClipper g_clipper;
+extern Matrix4x3 g_view_mtx;
 }
 
 enum BgSnmBdyAssetId { ASSET_BIG_SNOWMAN_BODY_BMD = 0x02ad };
 
-ModelFile gBgSnmBdyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);
+ModelFile g_bg_snm_bdy_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
 
 #define SNM_BDY_STATE_WAIT 0
 #define SNM_BDY_STATE_TALK 1
@@ -47,17 +47,17 @@ ModelFile gBgSnmBdyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);
 #define SNM_BDY_STATE_ROLL_OFF 4
 #define SNM_BDY_STATE_RESPAWN 5
 
-daBgSnmBdy_c::StateEntry gBgSnmBdyStates[6] = {
-    {&daBgSnmBdy_c::InitState0, &daBgSnmBdy_c::State0},
-    {&daBgSnmBdy_c::InitState1, &daBgSnmBdy_c::State1},
-    {&daBgSnmBdy_c::InitState2, &daBgSnmBdy_c::State2},
-    {&daBgSnmBdy_c::InitState3, &daBgSnmBdy_c::State3},
-    {&daBgSnmBdy_c::InitState4, &daBgSnmBdy_c::State4},
-    {&daBgSnmBdy_c::InitState5, &daBgSnmBdy_c::State5},
+daBgSnmBdy_c::StateEntry g_bg_snm_bdy_states[6] = {
+    {&daBgSnmBdy_c::init_state0, &daBgSnmBdy_c::State0},
+    {&daBgSnmBdy_c::init_state1, &daBgSnmBdy_c::State1},
+    {&daBgSnmBdy_c::init_state2, &daBgSnmBdy_c::State2},
+    {&daBgSnmBdy_c::init_state3, &daBgSnmBdy_c::State3},
+    {&daBgSnmBdy_c::init_state4, &daBgSnmBdy_c::State4},
+    {&daBgSnmBdy_c::init_state5, &daBgSnmBdy_c::state5},
 };
 
-Vector3 gBgSnmBdyReachPoint(-0xad0000, 0x290000, -0x9d0000);
-Vector3 gBgSnmBdyLandingPoint(-0x1004000, -0x591000, 0x6fe000);
+Vector3 g_bg_snm_bdy_reach_point(-0xad0000, 0x290000, -0x9d0000);
+Vector3 g_bg_snm_bdy_landing_point(-0x1004000, -0x591000, 0x6fe000);
 
 static inline int FX_Mul(int v1, int v2) {
     return (int)(((s64)v1 * v2 + 0x800) >> 12);
@@ -71,26 +71,26 @@ static inline int FX_Mul32x64c(int v32, s64 v64c) {
 
 #define ANGLE_FULL_TURN 0xffff
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline short AbsAngle(short angle) {
+static inline short abs_angle(short angle) {
     if (angle < 0)
         angle = -angle;
     return angle;
 }
 
-daBgSnmBdy_c *daBgSnmBdy_c_classInit() {
+daBgSnmBdy_c *da_bg_snm_bdy_c_class_init() {
     return new daBgSnmBdy_c();
 }
 
-SpawnInfo<daBgSnmBdy_c> g_profile_BIG_SNOWMAN_BODY = {
-    daBgSnmBdy_c_classInit,
+SpawnInfo<daBgSnmBdy_c> g_profile_big_snowman_body = {
+    da_bg_snm_bdy_c_class_init,
     0x0112,
     0x0085,
     2,
@@ -100,233 +100,233 @@ SpawnInfo<daBgSnmBdy_c> g_profile_BIG_SNOWMAN_BODY = {
     0x01000000
 };
 
-int daBgSnmBdy_c::InitResources()
+int daBgSnmBdy_c::init_resources()
 {
     Vector3 pos;
-    BMD_File *file = dExtSimpleModel_c::LoadFile(gBgSnmBdyModelFile);
-    mModel.SetFile(file, 1, 1);
-    if (mShadowModel.InitCylinder() == 0)
+    BMDFile *file = dExtSimpleModel_c::load_file(g_bg_snm_bdy_model_file);
+    m_model.set_file(file, 1, 1);
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    mCylinder.Init(this, FX32_CONST(130), FX32_CONST(260), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    mWithMeshClsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    m_cylinder.Init(this, FX32_CONST(130), FX32_CONST(260), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    m_with_mesh_clsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(pos, 0);
-    if (ground.DetectClsn())
-        mPos.y = ground.clsnY;
+    ground.set_obj_and_pos(pos, 0);
+    if (ground.detect_clsn())
+        m_pos.y = ground.clsn_y;
     else
-        mPos.y = pos.y;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mHomeAngleX = mAngle.x;
-    mHomeAngleY = mAngle.y;
-    mHomeAngleZ = mAngle.z;
-    mUnusedTimer = SNM_BDY_UNUSED_TIMER_START;
-    SetState(SNM_BDY_STATE_WAIT);
-    mTalkPlayer = 0;
-    mShadowMat = IDENTITY_MATRIX4X3;
-    UpdateModel();
-    mPath.FromID(param1 & SNM_BDY_PARAM_MASK);
+        m_pos.y = pos.y;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_home_angle_x = m_angle.x;
+    m_home_angle_y = m_angle.y;
+    m_home_angle_z = m_angle.z;
+    m_unused_timer = SNM_BDY_UNUSED_TIMER_START;
+    set_state(SNM_BDY_STATE_WAIT);
+    m_talk_player = 0;
+    m_shadow_mat = IDENTITY_MATRIX4X3;
+    update_model();
+    m_path.from_id(param1 & SNM_BDY_PARAM_MASK);
     return 1;
 }
 
 int daBgSnmBdy_c::Behavior()
 {
-    CallStateBehavior();
-    mCylinder.Clear();
-    mCylinder.Update();
-    UpdateModel();
+    call_state_behavior();
+    m_cylinder.clear();
+    m_cylinder.Update();
+    update_model();
     return 1;
 }
 
 int daBgSnmBdy_c::Render()
 {
-    mModel.Render(&mScale);
+    m_model.Render(&m_scale);
     return 1;
 }
 
-void daBgSnmBdy_c::OnPendingDestroy()
+void daBgSnmBdy_c::on_pending_destroy()
 {
 }
 
-int daBgSnmBdy_c::CleanupResources()
+int daBgSnmBdy_c::cleanup_resources()
 {
-    gBgSnmBdyModelFile.Release();
+    g_bg_snm_bdy_model_file.Release();
     return 1;
 }
 
-void daBgSnmBdy_c::SetState(int state)
+void daBgSnmBdy_c::set_state(int state)
 {
-    mState = &gBgSnmBdyStates[state];
-    CallStateInit();
+    m_state = &g_bg_snm_bdy_states[state];
+    call_state_init();
 }
 
-void daBgSnmBdy_c::CallStateInit()
+void daBgSnmBdy_c::call_state_init()
 {
-    (this->*mState->init)();
+    (this->*m_state->init)();
 }
 
-void daBgSnmBdy_c::CallStateBehavior()
+void daBgSnmBdy_c::call_state_behavior()
 {
-    (this->*mState->behavior)();
+    (this->*m_state->behavior)();
 }
 
-int daBgSnmBdy_c::InitState0()
+int daBgSnmBdy_c::init_state0()
 {
-    mVertAccel = 0;
-    mTerminalVelocity = 0;
-    mScale.x = FX32_CONST(0.5);
-    mScale.y = FX32_CONST(0.5);
-    mScale.z = FX32_CONST(0.5);
-    mRadius = FX_Mul(mScale.x, FX32_CONST(130));
-    mCylinder.radius = mRadius;
-    mCylinder.height = mRadius << 1;
-    mWithMeshClsn.SetRadius(mRadius);
-    mWithMeshClsn.SetHeight(mRadius);
-    SetRanges(mRadius, mRadius, FX32_CONST(4096), FX32_CONST(4096));
-    mFlags |= MFLAG_CLIP_BEHAVIOR;
-    mStateValue = SNM_BDY_STATE_WAIT;
+    m_vert_accel = 0;
+    m_terminal_velocity = 0;
+    m_scale.x = FX32_CONST(0.5);
+    m_scale.y = FX32_CONST(0.5);
+    m_scale.z = FX32_CONST(0.5);
+    m_radius = FX_Mul(m_scale.x, FX32_CONST(130));
+    m_cylinder.radius = m_radius;
+    m_cylinder.height = m_radius << 1;
+    m_with_mesh_clsn.set_radius(m_radius);
+    m_with_mesh_clsn.set_height(m_radius);
+    set_ranges(m_radius, m_radius, FX32_CONST(4096), FX32_CONST(4096));
+    m_flags |= MFLAG_CLIP_BEHAVIOR;
+    m_state_value = SNM_BDY_STATE_WAIT;
     return 1;
 }
 
 int daBgSnmBdy_c::State0()
 {
-    daPly_c *player = ClosestPlayer();
-    if (Vec3_HorzDist(&mPos, &player->mPos) < FX32_CONST(270)) {
-        if (player->StartTalk(*this, 1)) {
-            mTalkPlayer = player;
-            SetState(SNM_BDY_STATE_TALK);
+    daPly_c *player = closest_player();
+    if (vec3_horz_dist(&m_pos, &player->m_pos) < FX32_CONST(270)) {
+        if (player->start_talk(*this, 1)) {
+            m_talk_player = player;
+            set_state(SNM_BDY_STATE_TALK);
         }
     }
     return 1;
 }
 
-int daBgSnmBdy_c::InitState1()
+int daBgSnmBdy_c::init_state1()
 {
-    mSubstate = 0;
-    mStateTimer = SNM_BDY_TALK_WAIT;
-    mStateValue = SNM_BDY_STATE_TALK;
+    m_substate = 0;
+    m_state_timer = SNM_BDY_TALK_WAIT;
+    m_state_value = SNM_BDY_STATE_TALK;
     return 1;
 }
 
 int daBgSnmBdy_c::State1()
 {
-    Vector3 messagePos;
-    messagePos.x = mPos.x;
-    messagePos.y = mPos.y;
-    messagePos.z = mPos.z;
-    messagePos.y += FX32_CONST(150);
-    switch (mSubstate) {
+    Vector3 message_pos;
+    message_pos.x = m_pos.x;
+    message_pos.y = m_pos.y;
+    message_pos.z = m_pos.z;
+    message_pos.y += FX32_CONST(150);
+    switch (m_substate) {
     case 0:
-        if (mTalkPlayer->ShowMessage(*this, SNM_BDY_MSG_TALK, &messagePos, 0, 0) == 0)
+        if (m_talk_player->show_message(*this, SNM_BDY_MSG_TALK, &message_pos, 0, 0) == 0)
             break;
-        mSubstate++;
+        m_substate++;
         break;
     case 1:
-        if (mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
+        if (m_talk_player->get_talk_state() != PLAYER_TALK_NONE)
             break;
-        mSubstate++;
+        m_substate++;
         break;
     case 2:
-        if (DecIfAbove0_Short(&mStateTimer) == 0)
-            SetState(SNM_BDY_STATE_ROLL);
+        if (dec_if_above0_short(&m_state_timer) == 0)
+            set_state(SNM_BDY_STATE_ROLL);
         break;
     }
     return 1;
 }
 
-int daBgSnmBdy_c::InitState2()
+int daBgSnmBdy_c::init_state2()
 {
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mPathNode = 0;
-    mHorzSpeed = 0;
-    mStateValue = SNM_BDY_STATE_ROLL;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+    m_path_node = 0;
+    m_horz_speed = 0;
+    m_state_value = SNM_BDY_STATE_ROLL;
     return 1;
 }
 
 int daBgSnmBdy_c::State2()
 {
     int growScale;
-    int newScale;
-    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
-    if (DecIfAbove0_Short(&mStateTimer) == 0) {
-        growScale = mScale.x;
-        ApproachLinear(growScale, FX32_CONST(1.5), SNM_BDY_GROW_STEP);
-        newScale = growScale;
-        mScale.x = newScale;
-        mScale.y = newScale;
-        mScale.z = newScale;
-        mRadius = FX_Mul(growScale, FX32_CONST(130));
-        mCylinder.radius = mRadius;
-        mCylinder.height = mRadius << 1;
-        mWithMeshClsn.SetRadius(mRadius);
-        mWithMeshClsn.SetHeight(mRadius);
-        SetRanges(mRadius, mRadius, FX32_CONST(4096), FX32_CONST(4096));
+    int new_scale;
+    approach_linear(m_horz_speed, FX32_CONST(40), FX32_CONST(0.25));
+    if (dec_if_above0_short(&m_state_timer) == 0) {
+        growScale = m_scale.x;
+        approach_linear(growScale, FX32_CONST(1.5), SNM_BDY_GROW_STEP);
+        new_scale = growScale;
+        m_scale.x = new_scale;
+        m_scale.y = new_scale;
+        m_scale.z = new_scale;
+        m_radius = FX_Mul(growScale, FX32_CONST(130));
+        m_cylinder.radius = m_radius;
+        m_cylinder.height = m_radius << 1;
+        m_with_mesh_clsn.set_radius(m_radius);
+        m_with_mesh_clsn.set_height(m_radius);
+        set_ranges(m_radius, m_radius, FX32_CONST(4096), FX32_CONST(4096));
     }
-    if (AdvancePath() != 0) {
-        if (mPlayerReachedPath != 0 && IsPlayerNearCenter() != 0)
-            SetState(SNM_BDY_STATE_JUMP_TO_HEAD);
+    if (advance_path() != 0) {
+        if (m_player_reached_path != 0 && is_player_near_center() != 0)
+            set_state(SNM_BDY_STATE_JUMP_TO_HEAD);
         else
-            SetState(SNM_BDY_STATE_ROLL_OFF);
+            set_state(SNM_BDY_STATE_ROLL_OFF);
     }
-    Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-    mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
-    UpdateRollAngle();
-    UpdatePos(&mCylinder);
-    UpdateGroundCollision(&mWithMeshClsn);
-    HurtPlayer();
-    if (mPlayerReachedPath == 0) {
-        if (Vec3_Dist(&gBgSnmBdyReachPoint, &mTalkPlayer->mPos) < FX32_CONST(768))
-            mPlayerReachedPath = 1;
+    Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+    m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0);
+    update_roll_angle();
+    update_pos(&m_cylinder);
+    update_ground_collision(&m_with_mesh_clsn);
+    hurt_player();
+    if (m_player_reached_path == 0) {
+        if (vec3_dist(&g_bg_snm_bdy_reach_point, &m_talk_player->m_pos) < FX32_CONST(768))
+            m_player_reached_path = 1;
     }
     return 1;
 }
 
-int daBgSnmBdy_c::InitState3()
+int daBgSnmBdy_c::init_state3()
 {
-    mSubstate = 0;
-    mStateValue = SNM_BDY_STATE_JUMP_TO_HEAD;
+    m_substate = 0;
+    m_state_value = SNM_BDY_STATE_JUMP_TO_HEAD;
     return 1;
 }
 
 int daBgSnmBdy_c::State3() {
-    switch (mSubstate) {
+    switch (m_substate) {
     case 0: {
-        int distToLanding = Vec3_HorzDist(&gBgSnmBdyLandingPoint, &mPos);
-        UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), SNM_BDY_TURN_SHIFT, DEG(8.4375));
-        mPrevAngle.y = mAngle.y;
-        Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
-        if (distToLanding < FX32_CONST(380)) {
+        int dist_to_landing = vec3_horz_dist(&g_bg_snm_bdy_landing_point, &m_pos);
+        update_angle(m_angle.y, vec3_horz_angle(&m_pos, &g_bg_snm_bdy_landing_point), SNM_BDY_TURN_SHIFT, DEG(8.4375));
+        m_prev_angle.y = m_angle.y;
+        Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0);
+        if (dist_to_landing < FX32_CONST(380)) {
             daBgSnmHed_c *head =
-                (daBgSnmHed_c *)dActor_c::FindWithActorID(ACTOR_BIG_SNOWMAN_HEAD, 0);
-            head->mBodyArriving = 1;
-            PlayBank3SoundAt(NCS_SE_SCT_GYK_JUMP, &mCamSpacePos);
-            mSpeed.y = FX32_CONST(29);
-            mHorzSpeed = FX32_CONST(14);
-            mSubstate++;
+                (daBgSnmHed_c *)dActor_c::find_with_actor_id(ACTOR_BIG_SNOWMAN_HEAD, 0);
+            head->m_body_arriving = 1;
+            play_bank3_sound_at(NCS_SE_SCT_GYK_JUMP, &m_cam_space_pos);
+            m_speed.y = FX32_CONST(29);
+            m_horz_speed = FX32_CONST(14);
+            m_substate++;
         }
     } break;
     case 1:
-        if (mWithMeshClsn.JustHitGround() != 0) {
-            Vector3 landPos;
-            landPos.x = mPos.x;
-            landPos.y = mPos.y;
-            landPos.z = mPos.z;
-            Earthquake(landPos, FX32_CONST(1500));
-            mPos.x = gBgSnmBdyLandingPoint.x;
-            mPos.y = gBgSnmBdyLandingPoint.y;
-            mPos.z = gBgSnmBdyLandingPoint.z;
-            mAngle.x = 0;
-            mAngle.y = DEG(-90);
-            mHorzSpeed = 0;
-            mSubstate++;
+        if (m_with_mesh_clsn.just_hit_ground() != 0) {
+            Vector3 land_pos;
+            land_pos.x = m_pos.x;
+            land_pos.y = m_pos.y;
+            land_pos.z = m_pos.z;
+            earthquake(land_pos, FX32_CONST(1500));
+            m_pos.x = g_bg_snm_bdy_landing_point.x;
+            m_pos.y = g_bg_snm_bdy_landing_point.y;
+            m_pos.z = g_bg_snm_bdy_landing_point.z;
+            m_angle.x = 0;
+            m_angle.y = DEG(-90);
+            m_horz_speed = 0;
+            m_substate++;
         }
         break;
     case 2:
@@ -334,145 +334,145 @@ int daBgSnmBdy_c::State3() {
         break;
     }
 
-    UpdateRollAngle();
-    UpdatePos(&mCylinder);
-    UpdateGroundCollision(&mWithMeshClsn);
-    HurtPlayer();
+    update_roll_angle();
+    update_pos(&m_cylinder);
+    update_ground_collision(&m_with_mesh_clsn);
+    hurt_player();
     return 1;
 }
 
-int daBgSnmBdy_c::InitState4()
+int daBgSnmBdy_c::init_state4()
 {
-    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mStateValue = SNM_BDY_STATE_ROLL_OFF;
+    m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+    m_state_value = SNM_BDY_STATE_ROLL_OFF;
     return 1;
 }
 
 int daBgSnmBdy_c::State4()
 {
-    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
-    Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-    mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
-    UpdateRollAngle();
-    UpdatePos(&mCylinder);
-    UpdateGroundCollision(&mWithMeshClsn);
-    HurtPlayer();
-    if (mPos.y < -FX32_CONST(7324.21875))
-        SetState(SNM_BDY_STATE_RESPAWN);
+    approach_linear(m_horz_speed, FX32_CONST(40), FX32_CONST(0.25));
+    Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+    m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0);
+    update_roll_angle();
+    update_pos(&m_cylinder);
+    update_ground_collision(&m_with_mesh_clsn);
+    hurt_player();
+    if (m_pos.y < -FX32_CONST(7324.21875))
+        set_state(SNM_BDY_STATE_RESPAWN);
     return 1;
 }
 
-int daBgSnmBdy_c::InitState5()
+int daBgSnmBdy_c::init_state5()
 {
-    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mStateValue = SNM_BDY_STATE_RESPAWN;
+    m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+    m_state_value = SNM_BDY_STATE_RESPAWN;
     return 1;
 }
 
-int daBgSnmBdy_c::State5()
+int daBgSnmBdy_c::state5()
 {
-    if (!IsOffScreen(this))
+    if (!is_off_screen(this))
         return 1;
-    Vector3 clipResult;
-    Vector3 homePos;
-    Vec3_Asr(&homePos, &mHomePos, SNM_BDY_POS_SHIFT);
-    if (gClipper.TransformAndClip(gViewMtx, homePos, FX32_CONST(31.25), clipResult) < FX32_CONST(4500))
+    Vector3 clip_result;
+    Vector3 home_pos;
+    vec3_asr(&home_pos, &m_home_pos, SNM_BDY_POS_SHIFT);
+    if (g_clipper.transform_and_clip(g_view_mtx, home_pos, FX32_CONST(31.25), clip_result) < FX32_CONST(4500))
         return 1;
-    mPos.x = mHomePos.x;
-    mPos.y = mHomePos.y;
-    mPos.z = mHomePos.z;
-    mAngle.x = mHomeAngleX;
-    mAngle.y = mHomeAngleY;
-    mAngle.z = mHomeAngleZ;
-    mPrevAngle.x = mAngle.x;
-    mPrevAngle.y = mAngle.y;
-    mPrevAngle.z = mAngle.z;
-    mTalkPlayer = 0;
-    SetState(SNM_BDY_STATE_WAIT);
+    m_pos.x = m_home_pos.x;
+    m_pos.y = m_home_pos.y;
+    m_pos.z = m_home_pos.z;
+    m_angle.x = m_home_angle_x;
+    m_angle.y = m_home_angle_y;
+    m_angle.z = m_home_angle_z;
+    m_prev_angle.x = m_angle.x;
+    m_prev_angle.y = m_angle.y;
+    m_prev_angle.z = m_angle.z;
+    m_talk_player = 0;
+    set_state(SNM_BDY_STATE_WAIT);
     return 1;
 }
 
-void daBgSnmBdy_c::UpdateModel()
+void daBgSnmBdy_c::update_model()
 {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = (mPos.y + mRadius) >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
-    mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mPos.y + mRadius) >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mRadius << 1, mRadius << 1, SNM_BDY_SHADOW_ALPHA);
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = (m_pos.y + m_radius) >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
+    m_shadow_mat.t.x = m_pos.x >> 3;
+    m_shadow_mat.t.y = (m_pos.y + m_radius) >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
+    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, m_radius << 1, m_radius << 1, SNM_BDY_SHADOW_ALPHA);
 }
 
-void daBgSnmBdy_c::UpdateGroundCollision(dBgCh_Actr *mc)
+void daBgSnmBdy_c::update_ground_collision(dBgCh_Actr *mc)
 {
     Vector3 normal;
     dBgPi *floorResult;
-    dBgCh_Actr_UpdateContinuous_Veneer(mc);
-    if (mc->IsOnGround() == 0) return;
-    floorResult = mc->GetFloorResult();
-    floorResult->surface.CopyNormalTo(normal);
+    d_bg_ch_actr_update_continuous_veneer(mc);
+    if (mc->is_on_ground() == 0) return;
+    floorResult = mc->get_floor_result();
+    floorResult->surface.copy_normal_to(normal);
     if (normal.y == 0) return;
     {
-        int alongX = FX_Mul(normal.x, mSpeed.x);
-        int alongZ = FX_Mul(normal.z, mSpeed.z);
-        mSpeed.y = -(FX_Div(alongX + alongZ, normal.y) + FX32_CONST(8));
+        int along_x = FX_Mul(normal.x, m_speed.x);
+        int along_z = FX_Mul(normal.z, m_speed.z);
+        m_speed.y = -(FX_Div(along_x + along_z, normal.y) + FX32_CONST(8));
     }
 }
 
-int daBgSnmBdy_c::HurtPlayer()
+int daBgSnmBdy_c::hurt_player()
 {
     dActor_c *actor;
     u32 id;
     Vector3 pos;
 
-    id = mCylinder.otherOwner;
+    id = m_cylinder.other_owner;
     if (id == 0) return 0;
-    actor = dActor_c::FindWithID(id);
-    if (actor == 0 || !IsPlayerActor(actor))
+    actor = dActor_c::find_with_id(id);
+    if (actor == 0 || !is_player_actor(actor))
         return 0;
-    if (mHorzSpeed != 0) {
-        pos.x = mPos.x;
-        pos.y = mPos.y;
-        pos.z = mPos.z;
+    if (m_horz_speed != 0) {
+        pos.x = m_pos.x;
+        pos.y = m_pos.y;
+        pos.z = m_pos.z;
         static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
     return 1;
 }
 
-int daBgSnmBdy_c::AdvancePath()
+int daBgSnmBdy_c::advance_path()
 {
     Vector3 node;
     int numNodes;
-    mPath.GetNode(node, mPathNode);
-    int dist = Vec3_HorzDist(&mPos, &node);
-    UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &node), SNM_BDY_TURN_SHIFT, DEG(8.4375));
-    mPrevAngle.y = mAngle.y;
-    if (dist < mRadius) {
-        numNodes = mPath.NumNodes();
-        mPathNode = mPathNode + 1;
-        if (mPathNode >= numNodes - 1)
+    m_path.get_node(node, m_path_node);
+    int dist = vec3_horz_dist(&m_pos, &node);
+    update_angle(m_angle.y, vec3_horz_angle(&m_pos, &node), SNM_BDY_TURN_SHIFT, DEG(8.4375));
+    m_prev_angle.y = m_angle.y;
+    if (dist < m_radius) {
+        numNodes = m_path.NumNodes();
+        m_path_node = m_path_node + 1;
+        if (m_path_node >= numNodes - 1)
             return 1;
     }
     return 0;
 }
 
-void daBgSnmBdy_c::UpdateRollAngle()
+void daBgSnmBdy_c::update_roll_angle()
 {
-    int circumference = FX_Mul32x64c(mRadius << 1, FX64C_PI);
-    fx32 turns = FX_Div(mHorzSpeed, circumference);
-    mAngle.x = (short)(mAngle.x + FX_Mul(turns, ANGLE_FULL_TURN));
+    int circumference = FX_Mul32x64c(m_radius << 1, FX64C_PI);
+    fx32 turns = FX_Div(m_horz_speed, circumference);
+    m_angle.x = (short)(m_angle.x + FX_Mul(turns, ANGLE_FULL_TURN));
 }
 
-int daBgSnmBdy_c::IsPlayerNearCenter()
+int daBgSnmBdy_c::is_player_near_center()
 {
-    int bodyDist = Vec3_Dist(&gBgSnmBdyLandingPoint, &mPos);
-    int playerDist = Vec3_Dist(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos);
-    int bodyAngle = Vec3_HorzAngle(&gBgSnmBdyLandingPoint, &mPos);
-    int playerAngle = Vec3_HorzAngle(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos);
-    int angleDiff = bodyAngle - playerAngle;
-    if ((playerDist < bodyDist && AbsAngle((short)angleDiff) < DEG(9.84375)) ||
-        Vec3_Dist(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos) < FX32_CONST(768))
+    int body_dist = vec3_dist(&g_bg_snm_bdy_landing_point, &m_pos);
+    int player_dist = vec3_dist(&g_bg_snm_bdy_landing_point, &m_talk_player->m_pos);
+    int body_angle = vec3_horz_angle(&g_bg_snm_bdy_landing_point, &m_pos);
+    int player_angle = vec3_horz_angle(&g_bg_snm_bdy_landing_point, &m_talk_player->m_pos);
+    int angleDiff = body_angle - player_angle;
+    if ((player_dist < body_dist && abs_angle((short)angleDiff) < DEG(9.84375)) ||
+        vec3_dist(&g_bg_snm_bdy_landing_point, &m_talk_player->m_pos) < FX32_CONST(768))
         return 1;
     return 0;
 }

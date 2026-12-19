@@ -1,4 +1,4 @@
-enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x06b4 };
+enum DaObjSmLiftCAssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x06b4 };
 
 #include "game/actors/platform/ski_lift.h"
 #include "game/player/player_actor.h"
@@ -23,200 +23,200 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #define OBJ_SM_LIFT_TILT_STEP 0xc0
 #define OBJ_SM_LIFT_NO_PATH 0xff
 
-enum daObjSm_Lift_c_ActorId {
+enum DaObjSmLiftCActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern CLPS_Block sObjSmLiftClps;
+extern CLPSBlock s_obj_sm_lift_clps;
 
 extern "C" {
 int AngleDiff(int, int);
 }
 
-extern ModelFile gSmLiftModelFile;
-extern ClsnFile gSmLiftCollisionFile;
+extern ModelFile g_sm_lift_model_file;
+extern ClsnFile g_sm_lift_collision_file;
 
 #pragma defer_codegen off
 
 daObjSm_Lift_c::~daObjSm_Lift_c() {}
 
-void daObjSm_Lift_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    KillByMegaChar(player);
-    mAngle.y = mPrevAngle.y + DEG(90);
+void daObjSm_Lift_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    kill_by_mega_char(player);
+    m_angle.y = m_prev_angle.y + DEG(90);
 }
 
-void daObjSm_Lift_c::UpdateModelTransform() {
+void daObjSm_Lift_c::update_model_transform() {
     Vector3 t;
-    Vec3_Asr(&t, &mPos, OBJ_SM_LIFT_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, DEG(90));
-    mModel.mat4x3 = gScratchMtx;
+    vec3_asr(&t, &m_pos, OBJ_SM_LIFT_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, DEG(90));
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-s32 daObjSm_Lift_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+s32 daObjSm_Lift_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gSmLiftModelFile.Release();
-    gSmLiftCollisionFile.Release();
+    g_sm_lift_model_file.Release();
+    g_sm_lift_collision_file.Release();
     return 1;
 }
 
 s32 daObjSm_Lift_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daObjSm_Lift_c::Behavior() {
-    Vector3 nodeA, nodeB, diff, scaled;
+    Vector3 node_a, node_b, diff, scaled;
     s16 target;
     dActor_c *other;
 
-    if (UpdateKillByMegaChar(OBJ_SM_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
+    if (update_kill_by_mega_char(OBJ_SM_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
 
-    if (DecIfAbove0_Byte(&mPauseTimer) == 0)
-        mMoving = 1;
+    if (dec_if_above0_byte(&m_pause_timer) == 0)
+        m_moving = 1;
 
-    other = mTouchingPlayer;
+    other = m_touching_player;
     if (other != 0) {
-        Vector3 *otherPos = &other->mPos;
-        int dist = Vec3_HorzDist(&mPos, otherPos);
+        Vector3 *other_pos = &other->m_pos;
+        int dist = vec3_horz_dist(&m_pos, other_pos);
         target =
             (s16)(FX_MUL(dist,
-                         FX_CosIdx((u16)(s16)AngleDiff(Vec3_HorzAngle(&mPos, otherPos), mAngle.y) >> 4)) /
+                         FX_CosIdx((u16)(s16)AngleDiff(vec3_horz_angle(&m_pos, other_pos), m_angle.y) >> 4)) /
                   256);
     } else {
-        if (mNodeStep > 0 && mNodeIndex == 1) {
-            if (Vec3_HorzDist(&mPos, &mBasePos) < FX32_CONST(16)) {
-                mMoving = 0;
-                mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
+        if (m_node_step > 0 && m_node_index == 1) {
+            if (vec3_horz_dist(&m_pos, &m_base_pos) < FX32_CONST(16)) {
+                m_moving = 0;
+                m_pause_timer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
             }
         }
         target = 0;
     }
-    ApproachLinear(mAngle.x, target, OBJ_SM_LIFT_TILT_STEP);
+    approach_linear(m_angle.x, target, OBJ_SM_LIFT_TILT_STEP);
 
-    if (mMoving != 0) {
+    if (m_moving != 0) {
         int idx2;
         int reached;
 
-        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, mCamSpacePos, 0);
+        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, m_cam_space_pos, 0);
 
         PathPtr path;
-        path.FromID(mPathId);
+        path.from_id(mPathId);
 
         {
-            int step = mNodeStep;
-            int curIdx = mNodeIndex;
-            idx2 = curIdx - step;
+            int step = m_node_step;
+            int cur_idx = m_node_index;
+            idx2 = cur_idx - step;
             reached = 0;
             if (step > 0) {
                 if (idx2 < 0)
-                    idx2 = mNodeCount - 1;
+                    idx2 = m_node_count - 1;
             } else {
-                if (idx2 >= mNodeCount)
+                if (idx2 >= m_node_count)
                     idx2 = 0;
             }
-            path.GetNode(nodeA, curIdx);
+            path.get_node(node_a, cur_idx);
         }
-        path.GetNode(nodeB, idx2);
+        path.get_node(node_b, idx2);
 
-        ApproachAsymptoticMinStep(&mHorzSpeed, FX32_CONST(10), FX32_CONST(0.125), FX32_CONST(2), FX32_CONST(0.125));
+        approach_asymptotic_min_step(&m_horz_speed, FX32_CONST(10), FX32_CONST(0.125), FX32_CONST(2), FX32_CONST(0.125));
 
-        Vec3_Sub(&diff, &mPos, &nodeA);
+        vec3_sub(&diff, &m_pos, &node_a);
         {
             int len = VEC_Mag(&diff);
-            if (len == 0 || len <= mHorzSpeed) {
-                mPos.x = nodeA.x;
+            if (len == 0 || len <= m_horz_speed) {
+                m_pos.x = node_a.x;
                 reached = 1;
-                mPos.y = nodeA.y;
-                mPos.z = nodeA.z;
+                m_pos.y = node_a.y;
+                m_pos.z = node_a.z;
             } else {
-                int scale = FX_Div(mHorzSpeed, len);
-                Vec3_MulScalar(&scaled, &diff, scale);
-                VEC_Subtract(&mPos, &scaled, &mPos);
+                int scale = FX_Div(m_horz_speed, len);
+                vec3_mul_scalar(&scaled, &diff, scale);
+                VEC_Subtract(&m_pos, &scaled, &m_pos);
             }
         }
 
         if (reached) {
-            mNodeIndex += mNodeStep;
-            if (mNodeIndex < 0) {
+            m_node_index += m_node_step;
+            if (m_node_index < 0) {
                 if (path.Loops() != 0) {
-                    mNodeIndex = mNodeCount - 1;
+                    m_node_index = m_node_count - 1;
                 } else {
-                    mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
-                    mMoving = 0;
-                    mNodeStep = 1;
-                    mNodeIndex += mNodeStep * 2;
+                    m_pause_timer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
+                    m_moving = 0;
+                    m_node_step = 1;
+                    m_node_index += m_node_step * 2;
                 }
             }
-            if (mNodeIndex >= mNodeCount) {
+            if (m_node_index >= m_node_count) {
                 if (path.Loops() != 0) {
-                    mNodeIndex = 0;
+                    m_node_index = 0;
                 } else {
-                    mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
-                    mMoving = 0;
-                    mNodeStep = -1;
-                    mNodeIndex += mNodeStep * 2;
+                    m_pause_timer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
+                    m_moving = 0;
+                    m_node_step = -1;
+                    m_node_index += m_node_step * 2;
                 }
             }
         }
     } else {
-        mHorzSpeed = 0;
+        m_horz_speed = 0;
     }
 
-    UpdateModelTransform();
+    update_model_transform();
 
-    if (IsClsnInRange(0, 0) != 0) {
-        UpdateClsnPosAndRot();
+    if (is_clsn_in_range(0, 0) != 0) {
+        update_clsn_pos_and_rot();
     }
-    mTouchingPlayer = 0;
+    m_touching_player = 0;
     return 1;
 }
 
-s32 daObjSm_Lift_c::InitResources() {
+s32 daObjSm_Lift_c::init_resources() {
     mPathId = param1 & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
     if (mPathId == OBJ_SM_LIFT_NO_PATH)
         return 0;
-    BMD_File *f = dExtSimpleModel_c::LoadFile(gSmLiftModelFile);
-    mModel.SetFile(f, 1, -1);
-    UpdateModelTransform();
-    UpdateClsnPosAndRot();
-    KCL_File *kf = dBgW_Kc::LoadFile(gSmLiftCollisionFile);
-    mMeshCollider.SetFile(kf, mClsnMat, FX32_CONST(1.0), mAngle.y, *(CLPS_Block *)&sObjSmLiftClps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
-    mPauseTimer = OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
-    mBasePos.x = mPos.x;
-    mBasePos.y = mPos.y;
-    mBasePos.z = mPos.z;
-    mAngle.y -= DEG(90);
+    BMDFile *f = dExtSimpleModel_c::load_file(g_sm_lift_model_file);
+    m_model.set_file(f, 1, -1);
+    update_model_transform();
+    update_clsn_pos_and_rot();
+    KCLFile *kf = dBgW_Kc::load_file(g_sm_lift_collision_file);
+    m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *(CLPSBlock *)&s_obj_sm_lift_clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_pause_timer = OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
+    m_base_pos.x = m_pos.x;
+    m_base_pos.y = m_pos.y;
+    m_base_pos.z = m_pos.z;
+    m_angle.y -= DEG(90);
     PathPtr p;
-    p.FromID(mPathId);
-    mNodeCount = p.NumNodes();
-    mNodeStep = 1;
-    mNodeIndex += mNodeStep;
-    mTouchingPlayer = 0;
+    p.from_id(mPathId);
+    m_node_count = p.NumNodes();
+    m_node_step = 1;
+    m_node_index += m_node_step;
+    m_touching_player = 0;
     return 1;
 }
 
-void daObjSm_Lift_c::HandlePlayerContact(dActor_c *other) {
+void daObjSm_Lift_c::handle_player_contact(dActor_c *other) {
     int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
-        mTouchingPlayer = other;
+        m_touching_player = other;
 }
 
 void daObjSm_Lift_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
-    static_cast<daObjSm_Lift_c *>(self)->HandlePlayerContact(other);
+    static_cast<daObjSm_Lift_c *>(self)->handle_player_contact(other);
 }
 
-daObjSm_Lift_c *daObjSm_Lift_c_classInit(void) {
+daObjSm_Lift_c *da_obj_sm_lift_c_class_init(void) {
     return new daObjSm_Lift_c;
 }
 
-ModelFile gSmLiftModelFile(ASSET_SM_LIFT_BMD);
-ClsnFile gSmLiftCollisionFile(ASSET_SM_LIFT_KCL);
+ModelFile g_sm_lift_model_file(ASSET_SM_LIFT_BMD);
+ClsnFile g_sm_lift_collision_file(ASSET_SM_LIFT_KCL);

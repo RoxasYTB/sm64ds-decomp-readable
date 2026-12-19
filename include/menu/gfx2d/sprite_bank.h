@@ -38,30 +38,30 @@ typedef struct Ov007CellAnim {
     Ov007Cell **frames;
     u16 *durations;
 
-    u16 offsetX;
-    u16 offsetY;
+    u16 offset_x;
+    u16 offset_y;
     u32 frameCount;
 #ifdef __cplusplus
-    void Alloc(int frameCount, u16 offsetX, u16 offsetY);
+    void Alloc(int frameCount, u16 offset_x, u16 offset_y);
     void Free();
 #endif
 } Ov007CellAnim;
 
 typedef struct Ov007SpriteBank {
-    int cellCount;
+    int cell_count;
     Ov007Cell *cells;
-    int animCount;
+    int anim_count;
     Ov007CellAnim *anims;
 #ifdef __cplusplus
-    static Ov007SpriteBank *Create(int cellCount, int animCount);
-    static Ov007SpriteBank *CreateFromFile(int spriteFile);
-    void Destroy();
+    static Ov007SpriteBank *create(int cell_count, int anim_count);
+    static Ov007SpriteBank *create_from_file(int sprite_file);
+    void destroy();
 #endif
 } Ov007SpriteBank;
 
-typedef char Ov007CellEntry_size_must_be_0x6[sizeof(Ov007CellEntry) == 0x6 ? 1 : -1];
-typedef char Ov007Cell_size_must_be_0x8[sizeof(Ov007Cell) == 0x8 ? 1 : -1];
-typedef char Ov007CellAnim_size_must_be_0x10[sizeof(Ov007CellAnim) == 0x10 ? 1 : -1];
-typedef char Ov007SpriteBank_size_must_be_0x10[sizeof(Ov007SpriteBank) == 0x10 ? 1 : -1];
+typedef char Ov007CellEntrySizeMustBe0x6[sizeof(Ov007CellEntry) == 0x6 ? 1 : -1];
+typedef char Ov007CellSizeMustBe0x8[sizeof(Ov007Cell) == 0x8 ? 1 : -1];
+typedef char Ov007CellAnimSizeMustBe0x10[sizeof(Ov007CellAnim) == 0x10 ? 1 : -1];
+typedef char Ov007SpriteBankSizeMustBe0x10[sizeof(Ov007SpriteBank) == 0x10 ? 1 : -1];
 
 #endif

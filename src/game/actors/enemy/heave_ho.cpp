@@ -1,4 +1,4 @@
-enum daPopoi_c_AssetId {
+enum DaPopoiCAssetId {
     ASSET_POPOI_BMD = 0x040d,
     ASSET_POPOI_ATTACK_BCA = 0x040e,
     ASSET_POPOI_MOVE1_BCA = 0x040f,
@@ -39,350 +39,350 @@ enum daPopoi_c_AssetId {
 #define POPOI_ENTER_PAUSE_STATE_TIMER_FRAMES 70
 #define POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES 30
 
-typedef int (daPopoi_c::*PopoiPMF)();
+typedef int (daPopoi_c::*popoi_pmf)();
 
-struct daPopoi_StateRecord {
+struct DaPopoiStateRecord {
     int (daPopoi_c::*enter)();
     int (daPopoi_c::*update)();
 };
 
 struct PopoiTurnAwayRec {
-    daPopoi_StateRecord state;
-    u8 tailFill[0x18];
+    DaPopoiStateRecord state;
+    u8 tail_fill[0x18];
 
     PopoiTurnAwayRec()
     {
-        state.enter = &daPopoi_c::EnterTurnAwayState;
-        state.update = &daPopoi_c::UpdateTurnAwayState;
+        state.enter = &daPopoi_c::enter_turn_away_state;
+        state.update = &daPopoi_c::update_turn_away_state;
     }
 };
 
-extern ModelFile gPopoiModelFile;
-extern AnimFile gPopoiAttackAnimationFile;
-extern AnimFile gPopoiMove1AnimationFile;
-extern AnimFile gPopoiMove2AnimationFile;
-extern daPopoi_StateRecord sPopoiWanderState;
-extern daPopoi_StateRecord sPopoiPauseState;
-extern daPopoi_StateRecord sPopoiChaseState;
-extern PopoiTurnAwayRec sPopoiTurnAwayState;
-extern daPopoi_StateRecord sGrabState;
+extern ModelFile g_popoi_model_file;
+extern AnimFile g_popoi_attack_animation_file;
+extern AnimFile g_popoi_move1_animation_file;
+extern AnimFile g_popoi_move2_animation_file;
+extern DaPopoiStateRecord s_popoi_wander_state;
+extern DaPopoiStateRecord s_popoi_pause_state;
+extern DaPopoiStateRecord s_popoi_chase_state;
+extern PopoiTurnAwayRec s_popoi_turn_away_state;
+extern DaPopoiStateRecord s_grab_state;
 
 extern "C" {
-extern int gWaterHeight;
-extern signed char gCurrentSublevel;
-extern Vector3 sPopoiSensorOffset;
+extern int g_water_height;
+extern signed char g_current_sublevel;
+extern Vector3 s_popoi_sensor_offset;
 }
-void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
 
-static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == daPopoi_ACTOR_PLAYER;
-}
-
-static inline int IsNoControl(daPly_c *player) {
-    return player->mIsNoControl != 0;
+static inline int is_player_actor(dActor_c *actor) {
+    return actor->actorID == da_popoi_actor_player;
 }
 
-int *daPopoi_c_classInit(void) {
+static inline int is_no_control(daPly_c *player) {
+    return player->m_is_no_control != 0;
+}
+
+int *da_popoi_c_class_init(void) {
     return (int *)new daPopoi_c;
 }
 
-int daPopoi_c::InitResources()
+int daPopoi_c::init_resources()
 {
     Vector3 v;
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gPopoiModelFile), 1, -1);
-    dExtFrameCtrl_c::LoadFile(gPopoiAttackAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPopoiMove1AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
-    mVertAccel = -FX32_CONST(1.0);
-    mTerminalVelocity = -FX32_CONST(30);
-    mdCcAc_c.Init(this, FX32_CONST(82), FX32_CONST(82), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    v.x = sPopoiSensorOffset.x;
-    v.y = sPopoiSensorOffset.y;
-    v.z = sPopoiSensorOffset.z;
-    mdCcAcPos_c.Init(this, v, FX32_CONST(84), FX32_CONST(50), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
-    mCaughtPlayer = 0;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mAnmModel.speed = FX32_ONE;
-    mSavedPos.x = mPos.x;
-    mSavedPos.y = mPos.y;
-    mSavedPos.z = mPos.z;
-    ChangeState(&sPopoiWanderState);
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_popoi_model_file), 1, -1);
+    dExtFrameCtrl_c::load_file(g_popoi_attack_animation_file);
+    dExtFrameCtrl_c::load_file(g_popoi_move1_animation_file);
+    dExtFrameCtrl_c::load_file(g_popoi_move2_animation_file);
+    m_vert_accel = -FX32_CONST(1.0);
+    m_terminal_velocity = -FX32_CONST(30);
+    md_cc_ac_c.Init(this, FX32_CONST(82), FX32_CONST(82), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    v.x = s_popoi_sensor_offset.x;
+    v.y = s_popoi_sensor_offset.y;
+    v.z = s_popoi_sensor_offset.z;
+    md_cc_ac_pos_c.Init(this, v, FX32_CONST(84), FX32_CONST(50), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_angle.y = m_prev_angle.y;
+    m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+    m_caught_player = 0;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_anm_model.speed = FX32_ONE;
+    m_saved_pos.x = m_pos.x;
+    m_saved_pos.y = m_pos.y;
+    m_saved_pos.z = m_pos.z;
+    change_state(&s_popoi_wander_state);
     return 1;
 }
 
 int daPopoi_c::Behavior()
 {
-    int goingOffCliff;
+    int going_off_cliff;
     Vector3 floorNormal;
     int slope;
-    daPopoi_StateRecord *state;
+    DaPopoiStateRecord *state;
 
-    if (mPos.y < gWaterHeight) {
-        mPos.x = mHomePos.x;
-        mPos.y = mHomePos.y;
-        mPos.z = mHomePos.z;
+    if (m_pos.y < g_water_height) {
+        m_pos.x = m_home_pos.x;
+        m_pos.y = m_home_pos.y;
+        m_pos.z = m_home_pos.z;
         return 1;
     }
 
-    DecIfAbove0_Short(&mStateTimer);
-    DecIfAbove0_Short(&mCooldown);
+    dec_if_above0_short(&m_state_timer);
+    dec_if_above0_short(&m_cooldown);
 
-    state = mState;
+    state = m_state;
     if (state->update != 0)
         (this->*state->update)();
 
-    UpdatePos(&mdCcAcPos_c);
+    update_pos(&md_cc_ac_pos_c);
 
     slope = 0;
-    if (mWithMeshClsn.IsOnGround()) {
-        dBgPi *floorResult = mWithMeshClsn.GetFloorResult();
-        floorResult->surface.CopyNormalTo(floorNormal);
-        slope = GetPitchAlongHeading(&floorNormal, mAngle.y);
+    if (m_with_mesh_clsn.is_on_ground()) {
+        dBgPi *floorResult = m_with_mesh_clsn.get_floor_result();
+        floorResult->surface.copy_normal_to(floorNormal);
+        slope = get_pitch_along_heading(&floorNormal, m_angle.y);
     }
 
-    goingOffCliff = IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), POPOI_CLIFF_MAX_SLOPE, 0, 1, FX32_CONST(50));
-    if (goingOffCliff != 0 || (slope < 0 ? (s16)-slope : slope) > POPOI_MAX_FLOOR_PITCH) {
-        mPos.x = mSavedPos.x;
-        mPos.y = mSavedPos.y;
-        mPos.z = mSavedPos.z;
+    going_off_cliff = is_going_off_cliff(m_with_mesh_clsn, FX32_CONST(60), POPOI_CLIFF_MAX_SLOPE, 0, 1, FX32_CONST(50));
+    if (going_off_cliff != 0 || (slope < 0 ? (s16)-slope : slope) > POPOI_MAX_FLOOR_PITCH) {
+        m_pos.x = m_saved_pos.x;
+        m_pos.y = m_saved_pos.y;
+        m_pos.z = m_saved_pos.z;
     }
-    mSavedPos.x = mPos.x;
-    mSavedPos.y = mPos.y;
-    mSavedPos.z = mPos.z;
-    UpdateWMClsn(mWithMeshClsn, POPOI_WALL_CLSN_MODE);
+    m_saved_pos.x = m_pos.x;
+    m_saved_pos.y = m_pos.y;
+    m_saved_pos.z = m_pos.z;
+    update_wm_clsn(m_with_mesh_clsn, POPOI_WALL_CLSN_MODE);
 
-    mAngle.y = mPrevAngle.y;
-    UpdateModelTransform();
+    m_angle.y = m_prev_angle.y;
+    update_model_transform();
 
-    if (mWithMeshClsn.IsOnGround() && mState != &sGrabState) {
-        TryGrabPlayer();
+    if (m_with_mesh_clsn.is_on_ground() && m_state != &s_grab_state) {
+        try_grab_player();
     }
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    mdCcAcPos_c.Clear();
-    mdCcAcPos_c.Update();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    md_cc_ac_pos_c.clear();
+    md_cc_ac_pos_c.Update();
 
-    mAnmModel.Advance();
+    m_anm_model.Advance();
     return 1;
 }
 
 int daPopoi_c::Render()
 {
-    if (mPos.y < gWaterHeight)
+    if (m_pos.y < g_water_height)
         return 1;
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-void daPopoi_c::OnPendingDestroy()
+void daPopoi_c::on_pending_destroy()
 {
 }
 
-int daPopoi_c::CleanupResources()
+int daPopoi_c::cleanup_resources()
 {
-    gPopoiModelFile.Release();
-    gPopoiAttackAnimationFile.Release();
-    gPopoiMove1AnimationFile.Release();
-    gPopoiMove2AnimationFile.Release();
+    g_popoi_model_file.Release();
+    g_popoi_attack_animation_file.Release();
+    g_popoi_move1_animation_file.Release();
+    g_popoi_move2_animation_file.Release();
     return 1;
 }
 
-void daPopoi_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+void daPopoi_c::update_model_transform() {
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daPopoi_c::ChangeState(daPopoi_StateRecord *next) {
-    mState = next;
+int daPopoi_c::change_state(DaPopoiStateRecord *next) {
+    m_state = next;
 
-    if (mState->enter == 0) return 1;
-    return (this->*mState->enter)();
+    if (m_state->enter == 0) return 1;
+    return (this->*m_state->enter)();
 }
 
-int daPopoi_c::EnterWanderState() {
-    mTargetAngleY = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & POPOI_HEADING_MASK) << 0xc);
-    mStateTimer = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & POPOI_DURATION_RANDOM_MASK) + POPOI_DURATION_BASE_FRAMES);
-    mAnmModel.speed = FX32_ONE;
-    mHorzSpeed = FX32_CONST(8);
-    mUnusedWord = 0;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daPopoi_c::enter_wander_state() {
+    m_target_angle_y = ((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & POPOI_HEADING_MASK) << 0xc);
+    m_state_timer = ((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & POPOI_DURATION_RANDOM_MASK) + POPOI_DURATION_BASE_FRAMES);
+    m_anm_model.speed = FX32_ONE;
+    m_horz_speed = FX32_CONST(8);
+    m_unused_word = 0;
+    m_anm_model.set_anim((BCAFile *)g_popoi_move1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daPopoi_c::UpdateWanderState() {
+int daPopoi_c::update_wander_state() {
     int dist;
     daPly_c *player;
     struct Vector3 pp;
 
-    dist = Vec3_Dist(&mPos, &mHomePos);
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
+    dist = vec3_dist(&m_pos, &m_home_pos);
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, da_popoi_snd_move_loop, m_cam_space_pos, 0);
 
-    if (IsBlockedAhead() != 0) {
-        ChangeState(&sPopoiTurnAwayState.state);
+    if (is_blocked_ahead() != 0) {
+        change_state(&s_popoi_turn_away_state.state);
         return 1;
     }
 
-    if (mWithMeshClsn.IsOnWall() != 0) {
-        mPos.x = mSavedPos.x;
-        mPos.y = mSavedPos.y;
-        mPos.z = mSavedPos.z;
+    if (m_with_mesh_clsn.is_on_wall() != 0) {
+        m_pos.x = m_saved_pos.x;
+        m_pos.y = m_saved_pos.y;
+        m_pos.z = m_saved_pos.z;
     }
 
     if (dist > FX32_CONST(500)) {
-        mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        if (mStateTimer < POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES)
-            mStateTimer = POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES;
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(5.625));
+        m_target_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
+        if (m_state_timer < POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES)
+            m_state_timer = POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES;
+        approach_linear(m_prev_angle.y, m_target_angle_y, DEG(5.625));
     }
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(1.40625));
+    approach_linear(m_prev_angle.y, m_target_angle_y, DEG(1.40625));
 
-    if (mStateTimer < POPOI_RETURN_TIMER_FRAMES)
-        mAnmModel.speed = FX32_ONE / (POPOI_RETURN_TIMER_FRAMES - mStateTimer);
+    if (m_state_timer < POPOI_RETURN_TIMER_FRAMES)
+        m_anm_model.speed = FX32_ONE / (POPOI_RETURN_TIMER_FRAMES - m_state_timer);
 
-    if (mStateTimer == 0) {
-        ChangeState(&sPopoiPauseState);
+    if (m_state_timer == 0) {
+        change_state(&s_popoi_pause_state);
         return 1;
     }
 
-    if (mCooldown != 0)
+    if (m_cooldown != 0)
         return 1;
 
-    player = ClosestPlayer();
+    player = closest_player();
     if (player != 0) {
-        struct Vector3 *src = &player->mPos;
+        struct Vector3 *src = &player->m_pos;
         pp.x = src->x;
         pp.y = src->y;
         pp.z = src->z;
-        if (Vec3_Dist(&mHomePos, &pp) < FX32_CONST(1000) && player->mIsMetal == 0 && player->mIsMega == 0 &&
-            player->GetHurtState() < 0) {
-            ChangeState(&sPopoiChaseState);
+        if (vec3_dist(&m_home_pos, &pp) < FX32_CONST(1000) && player->m_is_metal == 0 && player->m_is_mega == 0 &&
+            player->get_hurt_state() < 0) {
+            change_state(&s_popoi_chase_state);
             return 1;
         }
     }
     return 1;
 }
 
-int daPopoi_c::EnterPauseState() {
-    mHorzSpeed = 0;
-    mStateTimer = POPOI_ENTER_PAUSE_STATE_TIMER_FRAMES;
-    mAnmModel.speed = FX32_ONE;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daPopoi_c::enter_pause_state() {
+    m_horz_speed = 0;
+    m_state_timer = POPOI_ENTER_PAUSE_STATE_TIMER_FRAMES;
+    m_anm_model.speed = FX32_ONE;
+    m_anm_model.set_anim((BCAFile *)g_popoi_move2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daPopoi_c::UpdatePauseState() {
-    unsigned short timer = mStateTimer;
+int daPopoi_c::update_pause_state() {
+    unsigned short timer = m_state_timer;
     if (timer == 0) {
-        ChangeState(&sPopoiWanderState);
+        change_state(&s_popoi_wander_state);
     }
     return 1;
 }
 
-int daPopoi_c::EnterTurnAwayState() {
-    mTargetAngleY = mAngle.y + DEG(90);
-    mAnmModel.speed = FX32_ONE;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daPopoi_c::enter_turn_away_state() {
+    m_target_angle_y = m_angle.y + DEG(90);
+    m_anm_model.speed = FX32_ONE;
+    m_anm_model.set_anim((BCAFile *)g_popoi_move1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daPopoi_c::UpdateTurnAwayState() {
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, POPOI_TURN_AWAY_RATE);
-    int diff = AngleDiff(mPrevAngle.y, mTargetAngleY);
+int daPopoi_c::update_turn_away_state() {
+    approach_linear(m_prev_angle.y, m_target_angle_y, POPOI_TURN_AWAY_RATE);
+    int diff = AngleDiff(m_prev_angle.y, m_target_angle_y);
     if (diff < POPOI_TURN_AWAY_DONE_ANGLE) {
-        mCooldown = POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES;
-        ChangeState(&sPopoiWanderState);
+        m_cooldown = POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES;
+        change_state(&s_popoi_wander_state);
     }
     return 1;
 }
 
-int daPopoi_c::EnterChaseState() {
-    mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8 & POPOI_DURATION_RANDOM_MASK) + POPOI_DURATION_BASE_FRAMES);
-    mHorzSpeed = FX32_CONST(6);
-    mTurnRate = 0;
-    mUnusedWord = 0;
-    mAnmModel.speed = FX32_CONST(2);
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daPopoi_c::enter_chase_state() {
+    m_state_timer = (((unsigned int)random_int_internal(&g_actor_rng.value) >> 8 & POPOI_DURATION_RANDOM_MASK) + POPOI_DURATION_BASE_FRAMES);
+    m_horz_speed = FX32_CONST(6);
+    m_turn_rate = 0;
+    m_unused_word = 0;
+    m_anm_model.speed = FX32_CONST(2);
+    m_anm_model.set_anim((BCAFile *)g_popoi_move1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daPopoi_c::UpdateChaseState() {
+int daPopoi_c::update_chase_state() {
     struct Vector3 pv;
     struct Vector3 *pp;
     int dist;
     daPly_c *p;
     unsigned short spd;
 
-    dist = Vec3_Dist(&mPos, &mHomePos);
+    dist = vec3_dist(&m_pos, &m_home_pos);
 
-    if (IsBlockedAhead() != 0) {
-        ChangeState(&sPopoiTurnAwayState.state);
+    if (is_blocked_ahead() != 0) {
+        change_state(&s_popoi_turn_away_state.state);
         return 1;
     }
 
-    if (mWithMeshClsn.IsOnWall() != 0) {
-        mPos.x = mSavedPos.x;
-        mPos.y = mSavedPos.y;
-        mPos.z = mSavedPos.z;
+    if (m_with_mesh_clsn.is_on_wall() != 0) {
+        m_pos.x = m_saved_pos.x;
+        m_pos.y = m_saved_pos.y;
+        m_pos.z = m_saved_pos.z;
     }
 
-    p = ClosestPlayer();
+    p = closest_player();
     if (p != 0) {
-        pp = &p->mPos;
+        pp = &p->m_pos;
         pv.x = pp->x;
         pv.y = pp->y;
         pv.z = pp->z;
-        mTargetAngleY = Vec3_HorzAngle(&mPos, &pv);
+        m_target_angle_y = vec3_horz_angle(&m_pos, &pv);
     }
 
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, mTurnRate);
-    ApproachLinear(mTurnRate, DEG(8.4375), DEG(1.40625));
+    approach_linear(m_prev_angle.y, m_target_angle_y, m_turn_rate);
+    approach_linear(m_turn_rate, DEG(8.4375), DEG(1.40625));
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, da_popoi_snd_move_loop, m_cam_space_pos, 0);
 
-    spd = mStateTimer;
+    spd = m_state_timer;
     if (spd < POPOI_RETURN_TIMER_FRAMES) {
-        mAnmModel.speed = FX32_CONST(1) / (POPOI_CHASE_SLOWDOWN_BASE - spd / POPOI_CHASE_SLOWDOWN_STEP);
+        m_anm_model.speed = FX32_CONST(1) / (POPOI_CHASE_SLOWDOWN_BASE - spd / POPOI_CHASE_SLOWDOWN_STEP);
     }
 
-    if (dist > FX32_CONST(1500) || mStateTimer == 0 || IsBlockedAhead() != 0)
-        ChangeState(&sPopoiPauseState);
+    if (dist > FX32_CONST(1500) || m_state_timer == 0 || is_blocked_ahead() != 0)
+        change_state(&s_popoi_pause_state);
 
     return 1;
 }
 
-int daPopoi_c::EnterGrabState() {
-    mHorzSpeed = 0;
-    mAnmModel.speed = FX32_ONE;
-    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+int daPopoi_c::enter_grab_state() {
+    m_horz_speed = 0;
+    m_anm_model.speed = FX32_ONE;
+    m_anm_model.set_anim((BCAFile *)g_popoi_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
-int daPopoi_c::UpdateGrabState() {
+int daPopoi_c::update_grab_state() {
     Vector3 v;
     daPly_c *a;
-    if (mCaughtPlayer != 0) {
-        v.x = sPopoiSensorOffset.x;
-        v.y = sPopoiSensorOffset.y;
-        v.z = sPopoiSensorOffset.z;
-        mdCcAcPos_c.SetPosRelativeToActor(v);
-        if (mdCcAcPos_c.otherOwner != 0) {
-            a = (daPly_c *)dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
+    if (m_caught_player != 0) {
+        v.x = s_popoi_sensor_offset.x;
+        v.y = s_popoi_sensor_offset.y;
+        v.z = s_popoi_sensor_offset.z;
+        md_cc_ac_pos_c.set_pos_relative_to_actor(v);
+        if (md_cc_ac_pos_c.other_owner != 0) {
+            a = (daPly_c *)dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
             if (a != 0) {
-                if (a == mCaughtPlayer) {
-                    if (a->mIsMetal == 0) {
-                        if (a->mIsMega == 0) {
-                            if (!IsNoControl(a)) {
-                                if (a->GetHurtState() < 0) {
-                                    if ((a)->KnockBack(POPOI_THROW_HORZ_SPEED, POPOI_THROW_VERT_SPEED,
-                                                       (short)(mAngle.y + DEG(180))) != 0) {
-                                        mCaughtPlayer = 0;
-                                        PlayBank3SoundAtPosition(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
+                if (a == m_caught_player) {
+                    if (a->m_is_metal == 0) {
+                        if (a->m_is_mega == 0) {
+                            if (!is_no_control(a)) {
+                                if (a->get_hurt_state() < 0) {
+                                    if ((a)->knock_back(POPOI_THROW_HORZ_SPEED, POPOI_THROW_VERT_SPEED,
+                                                       (short)(m_angle.y + DEG(180))) != 0) {
+                                        m_caught_player = 0;
+                                        play_bank3_sound_at_position(da_popoi_snd_throw_player, &m_cam_space_pos);
                                     }
                                 }
                             }
@@ -392,40 +392,40 @@ int daPopoi_c::UpdateGrabState() {
             }
         }
     }
-    if (mAnmModel.Finished() != 0) {
-        ChangeState(&sPopoiPauseState);
+    if (m_anm_model.Finished() != 0) {
+        change_state(&s_popoi_pause_state);
     }
     return 1;
 }
 
-void daPopoi_c::TryGrabPlayer() {
+void daPopoi_c::try_grab_player() {
     Vector3 v;
     daPly_c *a;
-    v.x = sPopoiSensorOffset.x;
-    v.y = sPopoiSensorOffset.y;
-    v.z = sPopoiSensorOffset.z;
-    mdCcAcPos_c.SetPosRelativeToActor(v);
-    if (mdCcAcPos_c.otherOwner == 0) return;
-    a = (daPly_c *)dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
+    v.x = s_popoi_sensor_offset.x;
+    v.y = s_popoi_sensor_offset.y;
+    v.z = s_popoi_sensor_offset.z;
+    md_cc_ac_pos_c.set_pos_relative_to_actor(v);
+    if (md_cc_ac_pos_c.other_owner == 0) return;
+    a = (daPly_c *)dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
     if (a == 0) return;
-    if (!IsPlayerActor(a))
+    if (!is_player_actor(a))
         return;
-    if (a->mIsMetal == 1)
+    if (a->m_is_metal == 1)
         return;
-    if (a->mIsMega == 1)
+    if (a->m_is_mega == 1)
         return;
-    if (IsNoControl(a) == 1)
+    if (is_no_control(a) == 1)
         return;
-    if (a->GetHurtState() >= 0) return;
-    if (a->IsCollectingCap() != 0) return;
-    mCaughtPlayer = a;
-    ChangeState(&sGrabState);
+    if (a->get_hurt_state() >= 0) return;
+    if (a->is_collecting_cap() != 0) return;
+    m_caught_player = a;
+    change_state(&s_grab_state);
 }
 
-int daPopoi_c::IsBlockedAhead() {
+int daPopoi_c::is_blocked_ahead() {
     int y;
 
-    if (gCurrentSublevel == SUBLEVEL_VS_CROSS) {
+    if (g_current_sublevel == SUBLEVEL_VS_CROSS) {
         dBgCh_Lin ray1;
         dBgCh_Lin ray2;
         Vector3 start;
@@ -446,14 +446,14 @@ int daPopoi_c::IsBlockedAhead() {
         out.y = 0;
         out.z = 0;
 
-        start.x = mPos.x;
-        y = mPos.y;
+        start.x = m_pos.x;
+        y = m_pos.y;
         start.y = y;
-        start.z = mPos.z;
+        start.z = m_pos.z;
         start.y = y + FX32_CONST(40);
         dir.z = FX32_CONST(200);
-        Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        MTX_MultVec43(&dir, &gScratchMtx, &out);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+        MTX_MultVec43(&dir, &g_scratch_mtx, &out);
         {
             int sx = start.x;
             int ox = out.x;
@@ -470,19 +470,19 @@ int daPopoi_c::IsBlockedAhead() {
             end.z = sz;
             end.z = sz + oz;
         }
-        ray1.SetObjAndLine(start, end, this);
+        ray1.set_obj_and_line(start, end, this);
 
-        start.x = mPos.x;
-        y = mPos.y;
+        start.x = m_pos.x;
+        y = m_pos.y;
         start.y = y;
-        start.z = mPos.z;
+        start.z = m_pos.z;
         start.y = y + FX32_CONST(40);
         dir.x = 0;
         dir.y = 0;
         dir.z = FX32_CONST(44);
-        Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, DEG(67.5));
-        MTX_MultVec43(&dir, &gScratchMtx, &out);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, DEG(67.5));
+        MTX_MultVec43(&dir, &g_scratch_mtx, &out);
         {
             int sx = start.x;
             int ox = out.x;
@@ -499,42 +499,42 @@ int daPopoi_c::IsBlockedAhead() {
             end.z = sz;
             end.z = sz + oz;
         }
-        ray2.SetObjAndLine(start, end, this);
+        ray2.set_obj_and_line(start, end, this);
 
-        if (ray1.DetectClsn() != 0 || ray2.DetectClsn() == 0) {
-            mPos.x = mSavedPos.x;
-            mPos.y = mSavedPos.y;
-            mPos.z = mSavedPos.z;
-            mHorzSpeed = 0;
+        if (ray1.detect_clsn() != 0 || ray2.detect_clsn() == 0) {
+            m_pos.x = m_saved_pos.x;
+            m_pos.y = m_saved_pos.y;
+            m_pos.z = m_saved_pos.z;
+            m_horz_speed = 0;
             return 1;
         }
     }
     return 0;
 }
 
-ModelFile gPopoiModelFile(ASSET_POPOI_BMD);
-AnimFile gPopoiAttackAnimationFile(ASSET_POPOI_ATTACK_BCA);
-AnimFile gPopoiMove1AnimationFile(ASSET_POPOI_MOVE1_BCA);
-AnimFile gPopoiMove2AnimationFile(ASSET_POPOI_MOVE2_BCA);
+ModelFile g_popoi_model_file(ASSET_POPOI_BMD);
+AnimFile g_popoi_attack_animation_file(ASSET_POPOI_ATTACK_BCA);
+AnimFile g_popoi_move1_animation_file(ASSET_POPOI_MOVE1_BCA);
+AnimFile g_popoi_move2_animation_file(ASSET_POPOI_MOVE2_BCA);
 
-daPopoi_StateRecord sPopoiWanderState = {
-    &daPopoi_c::EnterWanderState,
-    &daPopoi_c::UpdateWanderState,
+DaPopoiStateRecord s_popoi_wander_state = {
+    &daPopoi_c::enter_wander_state,
+    &daPopoi_c::update_wander_state,
 };
 
-daPopoi_StateRecord sPopoiPauseState = {
-    &daPopoi_c::EnterPauseState,
-    &daPopoi_c::UpdatePauseState,
+DaPopoiStateRecord s_popoi_pause_state = {
+    &daPopoi_c::enter_pause_state,
+    &daPopoi_c::update_pause_state,
 };
 
-daPopoi_StateRecord sPopoiChaseState = {
-    &daPopoi_c::EnterChaseState,
-    &daPopoi_c::UpdateChaseState,
+DaPopoiStateRecord s_popoi_chase_state = {
+    &daPopoi_c::enter_chase_state,
+    &daPopoi_c::update_chase_state,
 };
 
-PopoiTurnAwayRec sPopoiTurnAwayState;
+PopoiTurnAwayRec s_popoi_turn_away_state;
 
-daPopoi_StateRecord sGrabState = {
-    &daPopoi_c::EnterGrabState,
-    &daPopoi_c::UpdateGrabState,
+DaPopoiStateRecord s_grab_state = {
+    &daPopoi_c::enter_grab_state,
+    &daPopoi_c::update_grab_state,
 };

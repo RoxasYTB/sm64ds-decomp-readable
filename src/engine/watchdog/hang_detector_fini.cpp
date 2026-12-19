@@ -1,6 +1,6 @@
 #include "engine/watchdog/hang_detector.h"
 
-WatchdogAlarm *Watchdog_Destruct(WatchdogAlarm *w) {
-    Alarm_Destruct(&w->alarm);
+WatchdogAlarm *watchdog_destruct(WatchdogAlarm *w) {
+    alarm_destruct(&w->alarm);
     return w;
 }

@@ -6,25 +6,25 @@
 union Matrix4x3;
 
 struct dClipper {
-    VecFx32 mPlaneNormals[4];
+    VecFx32 m_plane_normals[4];
     u8  pad_034[0x18];
 
-    s32 mAspectRatio;
-    s32 mNearZ;
-    s32 mFarZ;
-    u16 mFovAngle;
+    s32 m_aspect_ratio;
+    s32 m_near_z;
+    s32 m_far_z;
+    u16 m_fov_angle;
 
     virtual ~dClipper() {}
 
     dClipper();
 
-    void UpdateFrustumPlanes();
+    void update_frustum_planes();
 
-    void SetProjection(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 farZ);
+    void set_projection(fx32 aspectRatio, s16 fov_angle, fx32 near_z, fx32 far_z);
 
-    int ClipSphere(Vector3 &v, fx32 radius, u8 *hint);
+    int clip_sphere(Vector3 &v, fx32 radius, u8 *hint);
 
-    int TransformAndClip(Matrix4x3 &mat, Vector3 &srcVec, fx32 radius, Vector3 &dstVec);
+    int transform_and_clip(Matrix4x3 &mat, Vector3 &src_vec, fx32 radius, Vector3 &dst_vec);
 };
 
 #endif

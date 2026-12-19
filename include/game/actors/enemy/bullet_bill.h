@@ -9,31 +9,31 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daKlr_c : dEnemyBase_c {
-    dCcAcPos_c mCylClsn;
-    dBgCh_Actr mWallClsn;
-    dExtSimpleModel_c mModel;
-    dExtSimpleModel_c mModel2;
-    dExtShadowModel_c mShadow;
-    s32 mState;
-    u32 mSmokeTrailID;
+    dCcAcPos_c m_cyl_clsn;
+    dBgCh_Actr m_wall_clsn;
+    dExtSimpleModel_c m_model;
+    dExtSimpleModel_c m_model2;
+    dExtShadowModel_c m_shadow;
+    s32 m_state;
+    u32 m_smoke_trail_id;
 
-    dActor_c *mLauncher;
+    dActor_c *m_launcher;
 
     virtual ~daKlr_c() {}
 
-    virtual int OnAimedAtWithEgg();
+    virtual int on_aimed_at_with_egg();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void StateFly();
-    void StateShotDown();
+    void state_fly();
+    void state_shot_down();
 
-    void UpdateModelAndShadow();
+    void update_model_and_shadow();
 };
 
-typedef char daKlr_c_size_must_be_0x3e0[sizeof(daKlr_c) == 0x3e0 ? 1 : -1];
+typedef char DaKlrCSizeMustBe0x3e0[sizeof(daKlr_c) == 0x3e0 ? 1 : -1];
 
 #endif

@@ -16,79 +16,79 @@ typedef struct daPly_c daPly_c;
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daObjBlockS_c : dBgActor_c {
-    dBgCh_Actr mWithMeshClsn;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 mFloorNormal;
-    Vector3 mHomePos;
+    Vector3 m_floor_normal;
+    Vector3 m_home_pos;
 
-    Vector3 mCarryOffset;
-    s16 mHomeAngleX;
-    s16 mHomeAngleY;
-    s16 mHomeAngleZ;
+    Vector3 m_carry_offset;
+    s16 m_home_angle_x;
+    s16 m_home_angle_y;
+    s16 m_home_angle_z;
     u8  pad_506[0x2];
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMtx;
-    s32 mState;
-    dCcAcPos_c mdCcAcPos_c1;
-    dCcAcPos_c mdCcAcPos_c2;
+    Matrix4x3 m_shadow_mtx;
+    s32 m_state;
+    dCcAcPos_c md_cc_ac_pos_c1;
+    dCcAcPos_c md_cc_ac_pos_c2;
 
-    daPly_c *mHoldingPlayer;
+    daPly_c *m_holding_player;
 
-    dActor_c *mPrevHolder;
+    dActor_c *m_prev_holder;
 
-    s32 mGroundY;
+    s32 m_ground_y;
 
-    s32 mClsnYOffsetTarget;
-    s32 mClsnYOffset;
+    s32 m_clsn_y_offset_target;
+    s32 m_clsn_y_offset;
 
-    u32 mSlideSoundHandle;
-    u32 mParticleHandle1;
-    u32 mParticleHandle2;
-    u8  mBounceCount;
+    u32 m_slide_sound_handle;
+    u32 m_particle_handle1;
+    u32 m_particle_handle2;
+    u8  m_bounce_count;
 
-    u8 mWallCooldown;
-    u8  mBreakTimer;
-    u8  mCoinsPaid;
+    u8 m_wall_cooldown;
+    u8  m_break_timer;
+    u8  m_coins_paid;
 
     virtual ~daObjBlockS_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    virtual int  OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual void OnGroundPounded(dActor_c &other);
-    virtual void Kill();
+    virtual int  on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual void on_ground_pounded(dActor_c &other);
+    virtual void kill();
 
-    void UpdateBroken();
-    void EnterBroken();
-    void UpdateInMouth();
-    void EnterInMouth();
-    void UpdateBouncing();
-    void EnterBouncing();
-    void UpdateSpitOut();
-    void EnterSpitOut();
-    void UpdateThrown();
-    void EnterThrown();
-    void UpdateCarried();
-    void EnterCarried();
-    void UpdateIdle();
-    void EnterIdle();
-    void SetState(int state);
-    void CallStateUpdate();
-    int IsOnWaterFloor();
-    int IsTouchingCrusher();
-    void ResetToHome();
-    void SpawnBreakCoins();
-    void HandleHits();
-    void HandleWallHit();
-    int UpdateFloorContact();
-    void UpdateDropShadow();
-    void UpdateMeshCollider();
-    void UpdateModelMatrix();
+    void update_broken();
+    void enter_broken();
+    void update_in_mouth();
+    void enter_in_mouth();
+    void update_bouncing();
+    void enter_bouncing();
+    void update_spit_out();
+    void enter_spit_out();
+    void update_thrown();
+    void enter_thrown();
+    void update_carried();
+    void enter_carried();
+    void update_idle();
+    void enter_idle();
+    void set_state(int state);
+    void call_state_update();
+    int is_on_water_floor();
+    int is_touching_crusher();
+    void reset_to_home();
+    void spawn_break_coins();
+    void handle_hits();
+    void handle_wall_hit();
+    int update_floor_contact();
+    void update_drop_shadow();
+    void update_mesh_collider();
+    void update_model_matrix();
 
     enum State {
         STATE_IDLE = 0,
@@ -102,6 +102,6 @@ struct daObjBlockS_c : dBgActor_c {
     };
 };
 
-typedef char daObjBlockS_c_size_must_be_0x608[sizeof(daObjBlockS_c) == 0x608 ? 1 : -1];
+typedef char DaObjBlockSCSizeMustBe0x608[sizeof(daObjBlockS_c) == 0x608 ? 1 : -1];
 
 #endif

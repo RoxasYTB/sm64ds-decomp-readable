@@ -10,211 +10,211 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct BooFlags16 {
-    u16 limitZ:1, carrying:1, followHeading:1, visible:1, canAppear:1,
-        groundSeen:1, hitByParam3Player:1, defeated:1, mirrored:1,
-        soundStarted:1, camHeld:1;
+    u16 limit_z:1, carrying:1, follow_heading:1, visible:1, can_appear:1,
+        ground_seen:1, hit_by_param3_player:1, defeated:1, mirrored:1,
+        sound_started:1, cam_held:1;
 };
-typedef char BooFlags16_size_must_be_0x2[sizeof(BooFlags16) == 0x2 ? 1 : -1];
+typedef char BooFlags16SizeMustBe0x2[sizeof(BooFlags16) == 0x2 ? 1 : -1];
 
 struct daTrs_c : dCapEnemy_c {
-    s32 mBooDefeatCount;
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr               mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
+    s32 m_boo_defeat_count;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr               m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
 
-    dExtSimpleModel_c mCarriedModel;
-    dExtShadowModel_c                mShadowModel1;
-    dExtShadowModel_c                mShadowModel2;
+    dExtSimpleModel_c m_carried_model;
+    dExtShadowModel_c                m_shadow_model1;
+    dExtShadowModel_c                m_shadow_model2;
 
-    daPly_c *mClosestPlayer;
-    daPly_c *mTalkPlayer;
-    dActor_c *mFoundActor;
+    daPly_c *m_closest_player;
+    daPly_c *m_talk_player;
+    dActor_c *m_found_actor;
 
-    u32 mBigBooID;
+    u32 m_big_boo_id;
 
-    u32 mSpawnerID;
+    u32 m_spawner_id;
 
-    u32 mCachedActorID;
+    u32 m_cached_actor_id;
 
-    u32 mSpawnedActorID;
+    u32 m_spawned_actor_id;
 
-    u16 mCarriedID;
+    u16 m_carried_id;
     u8  pad_4a2[0x2];
 
-    Matrix4x3 mShadowMtx;
-    Matrix4x3 mShadowMtx2;
+    Matrix4x3 m_shadow_mtx;
+    Matrix4x3 m_shadow_mtx2;
 
-    Vector3 mCarriedPos;
+    Vector3 m_carried_pos;
 
-    Vector3 mCarriedScale;
+    Vector3 m_carried_scale;
 
-    Vector3 mHomePos;
+    Vector3 m_home_pos;
 
-    Vector3 mLastGroundPos;
+    Vector3 m_last_ground_pos;
 
-    Vector3 mClsnOff;
+    Vector3 m_clsn_off;
 
-    Vector3 mClsnBase;
+    Vector3 m_clsn_base;
 
-    Vector3 mTalkCamPos;
-    Vector3 mTalkCamLook;
+    Vector3 m_talk_cam_pos;
+    Vector3 m_talk_cam_look;
 
-    Vector3 mCapPos;
-    s16 mHomeAngleX;
-    s16 mHomeAngleY;
-    s16 mHomeAngleZ;
+    Vector3 m_cap_pos;
+    s16 m_home_angle_x;
+    s16 m_home_angle_y;
+    s16 m_home_angle_z;
     u8  pad_576[0x6];
 
-    s32 mSavedMusicVolume;
-    s32 mDistToPlayer;
+    s32 m_saved_music_volume;
+    s32 m_dist_to_player;
 
-    s32 mClsnScale;
+    s32 m_clsn_scale;
 
-    s32 mSpeedJitter;
-    s32 mTurnJitter;
-    s32 mClsnRadius;
-    s32 mClsnHeight;
+    s32 m_speed_jitter;
+    s32 m_turn_jitter;
+    s32 m_clsn_radius;
+    s32 m_clsn_height;
 
-    s32 mClsnZBias;
-    s32 mLeashDist;
+    s32 m_clsn_z_bias;
+    s32 m_leash_dist;
 
-    s32 mChildDeaths;
+    s32 m_child_deaths;
 
-    s32 mDeathMode;
-    s32 mUnusedDeathWord;
-    u32 mHurtDamage;
-    s16 mAngleToPlayer;
-    s16 mYawSnapshot;
+    s32 m_death_mode;
+    s32 m_unused_death_word;
+    u32 m_hurt_damage;
+    s16 m_angle_to_player;
+    s16 m_yaw_snapshot;
 
-    s16 mPreKnockbackAngleY;
-    s16 mKnockbackAngleY;
+    s16 m_pre_knockback_angle_y;
+    s16 m_knockback_angle_y;
 
-    u16 mWobblePhase;
+    u16 m_wobble_phase;
 
-    s16 mCarriedAngleY;
-    s16 mTargetAngleY;
+    s16 m_carried_angle_y;
+    s16 m_target_angle_y;
 
-    u16 mAttackTimer;
+    u16 m_attack_timer;
 
-    u16 mChaseDelay;
+    u16 m_chase_delay;
 
-    u16 mRelocateTimer;
+    u16 m_relocate_timer;
 
-    u16 mNextRelocateTimer;
-    u16 mSoundCount;
+    u16 m_next_relocate_timer;
+    u16 m_sound_count;
 
-    u8  mOpacity;
-    u8  mTargetOpacity;
+    u8  m_opacity;
+    u8  m_target_opacity;
 
-    u8  mHitPoints;
-    u8  mSpawnCount;
-    u8  mState;
-    u8  mPrevState;
-    u8  mSubState;
+    u8  m_hit_points;
+    u8  m_spawn_count;
+    u8  m_state;
+    u8  m_prev_state;
+    u8  m_sub_state;
 
-    u8  mVariant;
-    s8  mAreaIdx;
-    u8  mTalkStep;
+    u8  m_variant;
+    s8  m_area_idx;
+    u8  m_talk_step;
 
-    u8  mAttackRepeats;
-    u8  mUnusedFlag;
+    u8  m_attack_repeats;
+    u8  m_unused_flag;
 
     union {
-        BooFlags16 mBooFlags;
-        u16 mTrsFlags;
+        BooFlags16 m_boo_flags;
+        u16 m_trs_flags;
     };
     u8  pad_5d6[0x2];
-    u32 mParticle0;
-    u32 mParticle1;
+    u32 m_particle0;
+    u32 m_particle1;
 
     virtual ~daTrs_c();
 
-    virtual int  OnYoshiTryEat();
-    virtual int  OnAimedAtWithEgg();
+    virtual int  on_yoshi_try_eat();
+    virtual int  on_aimed_at_with_egg();
 
-    u32 GetParam1() const;
+    u32 get_param1() const;
 
     int  Behavior();
-    int  CleanupResources();
-    int  InitResources();
-    void OnPendingDestroy();
+    int  cleanup_resources();
+    int  init_resources();
+    void on_pending_destroy();
     int  Render();
 
-    void UpdateClsnOffset();
-    int IsPlayerBeyondLimit();
-    void SpawnStarMarker();
-    void BeginDefeat();
-    unsigned char IsTrapOccupied();
-    void UpdatePose();
-    void UpdateModelAndShadow();
-    void UpdateStarGatedPathBoo();
-    void SetSecondaryCameraFocus();
-    void UpdateChildSpawner();
-    void UpdateCageBoo();
-    void UpdateCageNonlethalHit();
-    void UpdateCageDying();
-    void UpdateCageBouncedOn();
-    void UpdateCageChase();
-    int UpdateCageInactive();
-    void UpdateScriptedPathBoo();
-    void UpdateKeyBigBoo();
-    void UpdateKeyBooRelocate();
-    void RelocateAwayFromPlayer();
-    void UpdateKeyBooDefeated();
-    void UpdateKeyBooHit();
-    void UpdateKeyBooTalk();
-    void UpdateKeyBooIntro();
-    void UpdateKeyBooAttack();
-    void UpdateKeyBooChase();
-    void UpdateKeyBooInit();
-    void UpdateBigBoo();
-    void UpdateBigBooApproach();
-    void UpdateBigBooDefeated();
-    void UpdateBigBooHit();
-    void SpawnKey();
-    void AwardStarAndArmTrap();
-    void AwardStarVeneer();
-    void AwardStar();
-    void UpdateBigBooBouncedOn();
-    void UpdateBigBooChase();
-    void UpdateBigBooInactive();
-    void UpdateLeashedBoo();
-    void UpdateBoo();
-    void UpdateDefeated();
-    void UpdateDying();
-    void UpdateBouncedOn();
-    void UpdateLeashedChase();
-    void UpdateChase();
-    void UpdateNonlethalHit();
-    void UpdateEmerge();
-    void UpdateCarriedItemPos();
-    void HandleAttackStatus();
-    void UpdateLeashedInactive();
-    void UpdateInactive();
-    void FindTrap(unsigned int id);
-    void FindParentBigBoo();
-    void ChaseMarioOnLeash(int unused, s16 a2, int a3);
-    void ChaseMario(int a1, short a2, int a3);
-    void SetVelFromPlayerVel(int a, int b);
-    int DeadbandStep(int a1, int a2, int a3, int a4);
-    int GetAttackStatus();
-    int UpdateDuringDeath();
-    int UpdateDuringNonlethalHit(int speed);
-    int UpdateAfterBouncedOn(int arg);
-    void ResetAfterHit();
-    void ShakeAfterHit();
-    void MoveDuringHit(int cond, int val);
-    void SetMoveYawForDuringHit(int cond);
-    int VanishOrAppear();
-    void          EmptyOscillateStep();
-    void Oscillate(int force);
-    void ApproachTargetOpacityAndUpdateScale();
-    void SpawnCourtyardBooTriplet();
-    int ShouldBeActive();
-    int ShouldBeStopped();
+    void update_clsn_offset();
+    int is_player_beyond_limit();
+    void spawn_star_marker();
+    void begin_defeat();
+    unsigned char is_trap_occupied();
+    void update_pose();
+    void update_model_and_shadow();
+    void update_star_gated_path_boo();
+    void set_secondary_camera_focus();
+    void update_child_spawner();
+    void update_cage_boo();
+    void update_cage_nonlethal_hit();
+    void update_cage_dying();
+    void update_cage_bounced_on();
+    void update_cage_chase();
+    int update_cage_inactive();
+    void update_scripted_path_boo();
+    void update_key_big_boo();
+    void update_key_boo_relocate();
+    void relocate_away_from_player();
+    void update_key_boo_defeated();
+    void update_key_boo_hit();
+    void update_key_boo_talk();
+    void update_key_boo_intro();
+    void update_key_boo_attack();
+    void update_key_boo_chase();
+    void update_key_boo_init();
+    void update_big_boo();
+    void update_big_boo_approach();
+    void update_big_boo_defeated();
+    void update_big_boo_hit();
+    void spawn_key();
+    void award_star_and_arm_trap();
+    void award_star_veneer();
+    void award_star();
+    void update_big_boo_bounced_on();
+    void update_big_boo_chase();
+    void update_big_boo_inactive();
+    void update_leashed_boo();
+    void update_boo();
+    void update_defeated();
+    void update_dying();
+    void update_bounced_on();
+    void update_leashed_chase();
+    void update_chase();
+    void update_nonlethal_hit();
+    void update_emerge();
+    void update_carried_item_pos();
+    void handle_attack_status();
+    void update_leashed_inactive();
+    void update_inactive();
+    void find_trap(unsigned int id);
+    void find_parent_big_boo();
+    void chase_mario_on_leash(int unused, s16 a2, int a3);
+    void chase_mario(int a1, short a2, int a3);
+    void set_vel_from_player_vel(int a, int b);
+    int deadband_step(int a1, int a2, int a3, int a4);
+    int get_attack_status();
+    int update_during_death();
+    int update_during_nonlethal_hit(int speed);
+    int update_after_bounced_on(int arg);
+    void reset_after_hit();
+    void shake_after_hit();
+    void move_during_hit(int cond, int val);
+    void set_move_yaw_for_during_hit(int cond);
+    int vanish_or_appear();
+    void          empty_oscillate_step();
+    void oscillate(int force);
+    void approach_target_opacity_and_update_scale();
+    void spawn_courtyard_boo_triplet();
+    int should_be_active();
+    int should_be_stopped();
     void Stop();
 };
 
-typedef char daTrs_c_size_must_be_0x5e0[sizeof(daTrs_c) == 0x5e0 ? 1 : -1];
+typedef char DaTrsCSizeMustBe0x5e0[sizeof(daTrs_c) == 0x5e0 ? 1 : -1];
 
 #endif

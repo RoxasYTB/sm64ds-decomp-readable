@@ -1,5 +1,5 @@
 #include "engine/display/display_control.h"
 
-void DisplayPowerOnStub(void)
+void display_power_on_stub(void)
 {
 }

@@ -54,16 +54,16 @@ typedef struct Vec3Words {
     fx32 w[3];
 } Vec3Words;
 
-typedef struct Vec3sWords {
+typedef struct Vec3SWords {
     s16 w[3];
-} Vec3sWords;
+} Vec3SWords;
 
 typedef struct TrackingRecord TrackingRecord;
 struct TrackingRecord {
-    short screenX;
-    short screenY;
+    short screen_x;
+    short screen_y;
 
-    short lifeScale;
+    short life_scale;
 
     unsigned char priority : 2;
     unsigned char flags : 6;
@@ -71,7 +71,7 @@ struct TrackingRecord {
     void *particle;
 };
 
-typedef char TrackingRecord_size_must_be_0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
+typedef char TrackingRecordSizeMustBe0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
 typedef struct GXOamAffine {
     unsigned short _0[3];
@@ -84,7 +84,7 @@ typedef struct GXOamAffine {
     short PD;
 } GXOamAffine;
 
-typedef char GXOamAffine_size_must_be_0x20[sizeof(GXOamAffine) == 0x20 ? 1 : -1];
+typedef char GXOamAffineSizeMustBe0x20[sizeof(GXOamAffine) == 0x20 ? 1 : -1];
 
 typedef struct Ov007ParticleSprites {
     Ov007SpriteGroup *group;
@@ -94,11 +94,11 @@ typedef struct Ov007ParticleSprites {
 } Ov007ParticleSprites;
 
 typedef char
-    Ov007ParticleSprites_size_must_be_0x108[sizeof(Ov007ParticleSprites) == 0x108 ? 1 : -1];
+    Ov007ParticleSpritesSizeMustBe0x108[sizeof(Ov007ParticleSprites) == 0x108 ? 1 : -1];
 
-Ov007ParticleSprites *sParticleSprites;
+Ov007ParticleSprites *s_particle_sprites;
 
-void Ov007Figure::AimParticles() {
+void Ov007Figure::aim_particles() {
     struct ModelComponents *comps = this->model->model;
     Matrix4x3 *bone0 = comps->transforms;
     int *row = bone0->r.m[2];
@@ -110,17 +110,17 @@ void Ov007Figure::AimParticles() {
     int speed;
     VecFx32 *pos = &bone0->t;
     yaw = FX_Atan2(row[0], row[2]);
-    motion.x = (pos->x - this->prevPos.x);
-    motion.y = (pos->y - this->prevPos.y);
-    motion.z = (pos->z - this->prevPos.z);
-    if (this->model->animTick != 0) {
+    motion.x = (pos->x - this->prev_pos.x);
+    motion.y = (pos->y - this->prev_pos.y);
+    motion.z = (pos->z - this->prev_pos.z);
+    if (this->model->anim_tick != 0) {
         this->yaw = yaw;
-        *(Vec3Words *)&this->prevPos = *(Vec3Words *)pos;
+        *(Vec3Words *)&this->prev_pos = *(Vec3Words *)pos;
     }
-    sys = (Particle::System *)MenuEffect_GetSystem(this->particleIndex);
+    sys = (Particle::System *)menu_effect_get_system(this->particle_index);
     {
         Ov007Model *m = this->model;
-        if (m->visible != 0 && (unsigned)m->boneAnim->state <= 1) {
+        if (m->visible != 0 && (unsigned)m->bone_anim->state <= 1) {
             vel = 0;
             frames = FX32_CONST(1.0);
             if (motion.x != 0 || motion.y != 0 || motion.z != 0) {
@@ -140,7 +140,7 @@ void Ov007Figure::AimParticles() {
                     t = FX_Div(mag - FIGURE_MOTION_SLOW, FIGURE_MOTION_SPAWN_MAX - FIGURE_MOTION_SLOW);
                 frames -= t;
                 VEC_Fx16Normalize(&motion, &motion);
-                *(Vec3sWords *)&sys->direction = *(Vec3sWords *)&motion;
+                *(Vec3SWords *)&sys->direction = *(Vec3SWords *)&motion;
                 vel = (short)FX_MUL(speed, FIGURE_PARTICLE_MAX_VEL);
             }
             sys->emitInterval = (((frames << 2) >> 12) + 1);
@@ -153,48 +153,48 @@ void Ov007Figure::AimParticles() {
     }
 }
 
-Ov007Figure *Figure_Create(int index, int figureIndex) {
+Ov007Figure *figure_create(int index, int figure_index) {
     Ov007Figure *fig;
-    BMD_File *file;
+    BMDFile *file;
     int flags;
 
-    fig = (Ov007Figure *)MenuMem_Alloc(0, sizeof(Ov007Figure));
+    fig = (Ov007Figure *)menu_mem_alloc(0, sizeof(Ov007Figure));
     fig->index = index;
-    fig->figureIndex = figureIndex;
+    fig->figure_index = figure_index;
 
-    fig->particleIndex = (int)((index == 0) ? (char *)0 : (char *)1);
+    fig->particle_index = (int)((index == 0) ? (char *)0 : (char *)1);
 
-    file = (BMD_File *)FileCache_Get(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
-    gFigureStarAnimFiles[index][0] = (BCA_File *)FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
-    gFigureStarAnimFiles[index][1] = (BCA_File *)FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? FILE_CACHE_OPENING_STAR_BCA : FILE_CACHE_OPENING_STAR_SHORT_BCA);
+    file = (BMDFile *)file_cache_get(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
+    g_figure_star_anim_files[index][0] = (BCAFile *)file_cache_get(g_figure_star_anim_slots[figure_index][index]);
+    g_figure_star_anim_files[index][1] = (BCAFile *)file_cache_get(menu_is_first_boot_with_no_save() != 0 ? FILE_CACHE_OPENING_STAR_BCA : FILE_CACHE_OPENING_STAR_SHORT_BCA);
 
     flags = OV007_MODEL_HALF_RATE_FILL;
     if (index == 1)
         flags |= OV007_MODEL_SKIP_TEXPAL;
-    fig->model = Model_Create(file, flags);
-    Model_BindBoneAnims(fig->model, gFigureStarAnimFiles[index], FIGURE_NUM_ANIM_FILES);
+    fig->model = model_create(file, flags);
+    model_bind_bone_anims(fig->model, g_figure_star_anim_files[index], FIGURE_NUM_ANIM_FILES);
 
     fig->yaw = 0;
-    fig->prevPos.z = 0;
-    fig->prevPos.y = fig->prevPos.z;
-    fig->prevPos.x = fig->prevPos.y;
+    fig->prev_pos.z = 0;
+    fig->prev_pos.y = fig->prev_pos.z;
+    fig->prev_pos.x = fig->prev_pos.y;
     fig->update = 0;
     return fig;
 }
 
-void Ov007Figure::DestroyFigure() {
-    FileCache_Release(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
-    FileCache_Release(gFigureStarAnimSlots[this->figureIndex][this->index]);
-    FileCache_Release(FILE_CACHE_OPENING_STAR_BCA);
+void Ov007Figure::destroy_figure() {
+    file_cache_release(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
+    file_cache_release(g_figure_star_anim_slots[this->figure_index][this->index]);
+    file_cache_release(FILE_CACHE_OPENING_STAR_BCA);
     if (this->model != 0) {
-        Model_Destroy(this->model);
+        model_destroy(this->model);
         this->model = 0;
     }
-    MenuMem_Free(this);
+    menu_mem_free(this);
 }
 
-void Ov007Figure::PoseFigure(Ov007Model *owner, void *viewMatrix) {
-    switch (owner->boneAnim->anim) {
+void Ov007Figure::pose_figure(Ov007Model *owner, void *view_matrix) {
+    switch (owner->bone_anim->anim) {
     case 0:
         break;
     case MENU_MODEL_ANIM_TAP:
@@ -208,24 +208,24 @@ void Ov007Figure::PoseFigure(Ov007Model *owner, void *viewMatrix) {
 
     {
         Ov007Model *m = this->model;
-        if (m->visible != 0 && this->index == 1 && this->figureIndex == 0)
+        if (m->visible != 0 && this->index == 1 && this->figure_index == 0)
             m->visible = 0;
     }
 
-    Model_Update(this->model, viewMatrix);
+    model_update(this->model, view_matrix);
     if (this->update != 0)
         this->update(this);
-    AimParticles();
+    aim_particles();
 }
 
-void Ov007Figure::StartAnim(int anim, int a2) {
-    Model_StartBoneAnim(this->model, anim, a2);
+void Ov007Figure::start_anim(int anim, int a2) {
+    model_start_bone_anim(this->model, anim, a2);
     this->model->visible = 1;
-    this->model->animTick = 1;
+    this->model->anim_tick = 1;
 }
 
-int Ov007Figure::HoldAnim() {
-    s32 *state = &this->model->boneAnim->state;
+int Ov007Figure::hold_anim() {
+    s32 *state = &this->model->bone_anim->state;
     if (*state == 0) {
         *state = 1;
         return 1;
@@ -233,16 +233,16 @@ int Ov007Figure::HoldAnim() {
     return *state;
 }
 
-static inline int BlendFx(int from, int to, int t) {
+static inline int blend_fx(int from, int to, int t) {
     return (int)(((s64)(FX32_CONST(1.0) - t) * from + (s64)t * to) >> 12);
 }
 
-void ParticleSprites_InitAffine(void) {
+void particle_sprites_init_affine(void) {
     int i;
     for (i = 0; i < PARTICLE_AFFINE_COUNT; i++) {
-        int *m = sParticleSprites->affine[i];
+        int *m = s_particle_sprites->affine[i];
         int t = FX_DivS32(i * FX32_CONST(1.0), PARTICLE_AFFINE_UNSCALED);
-        int scale = FX_Inv(BlendFx(PARTICLE_AFFINE_MIN_Q12, FX32_CONST(1.0), t));
+        int scale = FX_Inv(blend_fx(PARTICLE_AFFINE_MIN_Q12, FX32_CONST(1.0), t));
         m[0] = scale;
         m[1] = 0;
         m[2] = 0;
@@ -250,43 +250,43 @@ void ParticleSprites_InitAffine(void) {
     }
 }
 
-Ov007Figure *Figure_GetShown(void) {
-    Ov007Work *work = gMenuWork;
+Ov007Figure *figure_get_shown(void) {
+    Ov007Work *work = g_menu_work;
     Ov007AnimPlayer *r2;
     Ov007Figure *res = 0;
-    if (work->modelReady == 0)
+    if (work->model_ready == 0)
         return res;
-    r2 = work->model->boneAnim;
+    r2 = work->model->bone_anim;
     if (r2->anim == 0) {
         if (r2->frame >= FIGURE_ALT_FIGURE_FRAME) {
-            if (work->figureIndex == 1)
-                return work->altFigure;
+            if (work->figure_index == 1)
+                return work->alt_figure;
         }
         return work->figure;
     }
-    if (work->states[1]->currentState == TITLE_OPENING)
+    if (work->states[1]->current_state == TITLE_OPENING)
         res = work->figure;
     return res;
 }
 
-void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned short *outY, int *outScale) {
+void particle_sprites_project_particle(void *pos, unsigned short *out_x, unsigned short *out_y, int *out_scale) {
     int x;
     int y;
 
-    Camera_Project(gMenuWork->cameras[0], pos, &x, &y);
+    camera_project(g_menu_work->cameras[0], pos, &x, &y);
 
-    if (gMenuWork->cameraPreset == CAMERA_PRESET_OPENING) {
+    if (g_menu_work->camera_preset == CAMERA_PRESET_OPENING) {
         y = y + FIGURE_SPRITE_Y_OPENING;
     } else {
-        y = y + gFigureSubScreenYOffsets[gMenuWork->figureIndex];
+        y = y + g_figure_sub_screen_y_offsets[g_menu_work->figure_index];
     }
 
-    *outX = x;
-    *outY = y;
-    *outScale = PARTICLE_LIFE_SCALE_FULL;
+    *out_x = x;
+    *out_y = y;
+    *out_scale = PARTICLE_LIFE_SCALE_FULL;
 }
 
-void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
+void particle_sprites_track_particles(void *system, Ov007SpriteGroup *grp) {
     int i;
     int priority;
     Ov007OamNode *extra;
@@ -298,77 +298,77 @@ void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
         priority = extra->priority;
     else
         priority = PARTICLE_TRACK_MASK_NONE_EXTRA;
-    Particle_UpdateTracking(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
-                  (void *)&ParticleSprites_ProjectParticle);
+    Particle_UpdateTracking(system, s_particle_sprites->tracking, *grp->layout, (u8)priority,
+                  (void *)&particle_sprites_project_particle);
 
     for (i = 0; i < *grp->layout; i++) {
         item = grp->items[i];
-        rec = &sParticleSprites->tracking[i];
+        rec = &s_particle_sprites->tracking[i];
         item->node->visible = rec->particle != 0;
-        item->node->x = rec->screenX << 12;
-        item->node->y = rec->screenY << 12;
+        item->node->x = rec->screen_x << 12;
+        item->node->y = rec->screen_y << 12;
         item->node->priority = rec->priority;
-        item->node->affineIndex = (rec->lifeScale << 4) >> 12;
+        item->node->affine_index = (rec->life_scale << 4) >> 12;
         if (rec->particle != 0)
-            item->CullOffscreen();
+            item->cull_offscreen();
     }
 }
 
-void ParticleSprites_Create(void) {
+void particle_sprites_create(void) {
     Ov007SpriteBank **banks;
     Ov007SpriteItem *item;
     int i;
 
-    banks = gMenuWork->display->spriteBanks;
+    banks = g_menu_work->display->sprite_banks;
 
-    sParticleSprites = (Ov007ParticleSprites *)MenuMem_Alloc(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = Ov007SpriteGroup::Create(&gParticleSpriteLayout, PARTICLE_EXTRA_ANIMS);
+    s_particle_sprites = (Ov007ParticleSprites *)menu_mem_alloc(0, sizeof(Ov007ParticleSprites));
+    s_particle_sprites->group = Ov007SpriteGroup::create(&g_particle_sprite_layout, PARTICLE_EXTRA_ANIMS);
 
-    sParticleSprites->tracking = (TrackingRecord *)MenuMem_Alloc(
-        gParticleSpritesHeapName, gParticleSpriteLayout * sizeof(TrackingRecord));
+    s_particle_sprites->tracking = (TrackingRecord *)menu_mem_alloc(
+        g_particle_sprites_heap_name, g_particle_sprite_layout * sizeof(TrackingRecord));
 
-    sParticleSprites->group->AddToList(gMenuWork->display->oamListSub);
+    s_particle_sprites->group->add_to_list(g_menu_work->display->oam_list_sub);
 
-    for (i = 0; i < sParticleSprites->group->layout[0]; i++) {
-        item = sParticleSprites->group->items[i];
+    for (i = 0; i < s_particle_sprites->group->layout[0]; i++) {
+        item = s_particle_sprites->group->items[i];
         item->node->anims[0] = &banks[PARTICLE_SPRITE_BANK]->anims[PARTICLE_ANIM_ITEM];
         item->margin = PARTICLE_ITEM_MARGIN;
-        Sprite_SetAnimation(item->node, 0, 1, 0, 0);
-        ParticleTrack_Clear((char *)&sParticleSprites->tracking[i]);
+        sprite_set_animation(item->node, 0, 1, 0, 0);
+        ParticleTrack_Clear((char *)&s_particle_sprites->tracking[i]);
     }
 
-    item = sParticleSprites->group->extra;
+    item = s_particle_sprites->group->extra;
     item->node->anims[0] = &banks[PARTICLE_SPRITE_BANK]->anims[PARTICLE_ANIM_EXTRA_FIRST];
     item->node->anims[1] = &banks[PARTICLE_SPRITE_BANK]->anims[PARTICLE_ANIM_EXTRA_SECOND];
     item->margin = PARTICLE_EXTRA_MARGIN;
 
-    ParticleSprites_InitAffine();
+    particle_sprites_init_affine();
 }
 
-void ParticleSprites_Destroy(void) {
-    if (sParticleSprites == 0)
+void particle_sprites_destroy(void) {
+    if (s_particle_sprites == 0)
         return;
-    if (sParticleSprites->tracking != 0) {
-        MenuMem_Free(sParticleSprites->tracking);
-        sParticleSprites->tracking = 0;
+    if (s_particle_sprites->tracking != 0) {
+        menu_mem_free(s_particle_sprites->tracking);
+        s_particle_sprites->tracking = 0;
     }
-    if (sParticleSprites->group != 0) {
-        sParticleSprites->group->Destroy();
-        sParticleSprites->group = 0;
+    if (s_particle_sprites->group != 0) {
+        s_particle_sprites->group->destroy();
+        s_particle_sprites->group = 0;
     }
-    MenuMem_Free(sParticleSprites);
-    sParticleSprites = 0;
+    menu_mem_free(s_particle_sprites);
+    s_particle_sprites = 0;
 }
 
-void ParticleSprites_CopyAffine(void) {
-    GXOamAttr *oam = (GXOamAttr *)gMenuWork->display->oamSub;
+void particle_sprites_copy_affine(void) {
+    GXOamAttr *oam = (GXOamAttr *)g_menu_work->display->oam_sub;
     int i;
-    if (MenuEffect_GetSystem(0) == 0)
+    if (menu_effect_get_system(0) == 0)
         return;
-    if (MenuEffect_GetSystem(1) == 0)
+    if (menu_effect_get_system(1) == 0)
         return;
     for (i = 0; i < PARTICLE_AFFINE_COUNT; i++) {
-        int *s = sParticleSprites->affine[i];
+        int *s = s_particle_sprites->affine[i];
         GXOamAffine *d = (GXOamAffine *)(oam + i * 4);
         d->PA = (s[0] >> 4);
         d->PB = (s[1] >> 4);
@@ -381,52 +381,52 @@ static inline Matrix4x3 *Bone0(Ov007Figure *fig) {
     return fig->model->model->transforms;
 }
 
-int ParticleSprites_Update(void) {
-    int modelVisible = 0;
+int particle_sprites_update(void) {
+    int model_visible = 0;
     int shown;
     Ov007OamNode *node;
     void *system = 0;
     Ov007Figure *fig;
-    int particleIndex;
-    int screenX, screenY;
+    int particle_index;
+    int screen_x, screen_y;
 
-    node = sParticleSprites->group->extra->node;
-    fig = Figure_GetShown();
+    node = s_particle_sprites->group->extra->node;
+    fig = figure_get_shown();
 
     if (fig == 0) {
-        particleIndex = gLastParticleIndex;
+        particle_index = g_last_particle_index;
     } else {
-        u8 kind = fig->figureIndex;
+        u8 kind = fig->figure_index;
         VecFx32 *pos;
 
         switch (kind) {
         case 0:
-            if (node->animIndex != 0)
-                Sprite_SetAnimation(node, 0, 1, 0, 0);
+            if (node->anim_index != 0)
+                sprite_set_animation(node, 0, 1, 0, 0);
             break;
         case 1: {
-            int frame = fig->model->boneAnim->frame;
+            int frame = fig->model->bone_anim->frame;
             if (frame >= FIGURE_STAR_SPRITE_FRAME) {
-                if (node->animIndex != 1)
-                    Sprite_SetAnimation(node, 1, 1, 0, 0);
+                if (node->anim_index != 1)
+                    sprite_set_animation(node, 1, 1, 0, 0);
             } else {
-                if (node->animIndex != 0)
-                    Sprite_SetAnimation(node, 0, 1, 0, 0);
+                if (node->anim_index != 0)
+                    sprite_set_animation(node, 0, 1, 0, 0);
             }
         } break;
         }
 
         pos = &Bone0(fig)->t;
-        Camera_Project(gMenuWork->cameras[0], pos, &screenX, &screenY);
+        camera_project(g_menu_work->cameras[0], pos, &screen_x, &screen_y);
 
-        if (gMenuWork->cameraPreset == CAMERA_PRESET_OPENING)
-            screenY += FIGURE_SPRITE_Y_OPENING;
+        if (g_menu_work->camera_preset == CAMERA_PRESET_OPENING)
+            screen_y += FIGURE_SPRITE_Y_OPENING;
         else
-            screenY += gFigureSubScreenYOffsets[gMenuWork->figureIndex];
+            screen_y += g_figure_sub_screen_y_offsets[g_menu_work->figure_index];
 
         {
-            int x = (short)screenX << 12;
-            int y = (short)screenY << 12;
+            int x = (short)screen_x << 12;
+            int y = (short)screen_y << 12;
             node->x = x;
             node->y = y;
         }
@@ -438,43 +438,43 @@ int ParticleSprites_Update(void) {
             unsigned int scale = ((turn * FIGURE_YAW_SPRITE_FRAMES) >> 12) & 0xff;
             if (scale >= FIGURE_YAW_SPRITE_FRAMES)
                 scale = FIGURE_YAW_SPRITE_FRAMES - 1;
-            if (node->animIndex == 0)
-                Sprite_SetAnimation(node, 0, 0, 0, scale);
+            if (node->anim_index == 0)
+                sprite_set_animation(node, 0, 0, 0, scale);
         }
 
-        if (node->animIndex == 0)
-            node->affineIndex = PARTICLE_AFFINE_UNSCALED;
+        if (node->anim_index == 0)
+            node->affine_index = PARTICLE_AFFINE_UNSCALED;
         else
-            node->affineIndex = -1;
+            node->affine_index = -1;
 
         if (pos->z > 0)
             node->priority = PARTICLE_PRIORITY_Z_POS;
         else
             node->priority = PARTICLE_PRIORITY_Z_NEG;
 
-        modelVisible = fig->model->visible;
-        particleIndex = fig->particleIndex;
+        model_visible = fig->model->visible;
+        particle_index = fig->particle_index;
     }
 
-    gLastParticleIndex = particleIndex;
-    if (particleIndex != -1)
-        system = MenuEffect_GetSystem(particleIndex);
+    g_last_particle_index = particle_index;
+    if (particle_index != -1)
+        system = menu_effect_get_system(particle_index);
 
     if (system != 0) {
-        Ov007OamNode *q = sParticleSprites->group->root;
+        Ov007OamNode *q = s_particle_sprites->group->root;
         if (q->visible == 0)
             q->visible = 1;
-        ParticleSprites_TrackParticles(system, sParticleSprites->group);
+        particle_sprites_track_particles(system, s_particle_sprites->group);
     } else {
-        Ov007OamNode *q = sParticleSprites->group->root;
+        Ov007OamNode *q = s_particle_sprites->group->root;
         if (q->visible != 0)
             q->visible = 0;
     }
 
-    sParticleSprites->group->extra->CullOffscreen();
+    s_particle_sprites->group->extra->cull_offscreen();
 
     shown = node->visible;
-    if (shown != 0 && modelVisible != 0)
+    if (shown != 0 && model_visible != 0)
         shown = 1;
     else
         shown = 0;
@@ -482,12 +482,12 @@ int ParticleSprites_Update(void) {
     return shown;
 }
 
-extern const u16 gFigureSubScreenYOffsets[2] = {0x136, 0xf2};
-extern const int gFigureStarAnimSlots[2][2] = {
+extern const u16 g_figure_sub_screen_y_offsets[2] = {0x136, 0xf2};
+extern const int g_figure_star_anim_slots[2][2] = {
     11,
     0,
     12,
     13,
 };
-int gLastParticleIndex = 0xffffffff;
-char gParticleSpritesHeapName[] = {'2', 'D', 'E', 'f', 'f', 'e', 'c', 't', 0, 0, 0, 0};
+int g_last_particle_index = 0xffffffff;
+char g_particle_sprites_heap_name[] = {'2', 'D', 'E', 'f', 'f', 'e', 'c', 't', 0, 0, 0, 0};

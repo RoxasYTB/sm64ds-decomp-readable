@@ -2,44 +2,44 @@
 
 #define REBASE(type, p) ((type *)((char *)(p) + base))
 
-void dExtAnmTexPat_c::UpdateFileOffsets(BTP_File &file) {
+void dExtAnmTexPat_c::update_file_offsets(BTPFile &file) {
     int base = (int)&file;
     int i = 0;
-    if (file.texRecords)
-        file.texRecords = REBASE(BTPNameRecord, file.texRecords);
+    if (file.tex_records)
+        file.tex_records = REBASE(BTPNameRecord, file.tex_records);
     {
-        BTPNameRecord *p = file.texRecords;
-        while (i < file.numTexRecords) {
+        BTPNameRecord *p = file.tex_records;
+        while (i < file.num_tex_records) {
             if (p->name)
                 p->name = REBASE(char, p->name);
             i++;
             p++;
         }
     }
-    if (file.palRecords)
-        file.palRecords = REBASE(BTPNameRecord, file.palRecords);
+    if (file.pal_records)
+        file.pal_records = REBASE(BTPNameRecord, file.pal_records);
     {
-        BTPNameRecord *q = file.palRecords;
+        BTPNameRecord *q = file.pal_records;
         int j = 0;
-        while (j < file.numPalRecords) {
+        while (j < file.num_pal_records) {
             if (q->name)
                 q->name = REBASE(char, q->name);
             j++;
             q++;
         }
     }
-    if (file.keyFrames)
-        file.keyFrames = REBASE(u16, file.keyFrames);
-    if (file.keyTexIndices)
-        file.keyTexIndices = REBASE(u16, file.keyTexIndices);
-    if (file.keyPalIndices)
-        file.keyPalIndices = REBASE(u16, file.keyPalIndices);
-    if (file.seqRecords)
-        file.seqRecords = REBASE(BTPSeqRecord, file.seqRecords);
+    if (file.key_frames)
+        file.key_frames = REBASE(u16, file.key_frames);
+    if (file.key_tex_indices)
+        file.key_tex_indices = REBASE(u16, file.key_tex_indices);
+    if (file.key_pal_indices)
+        file.key_pal_indices = REBASE(u16, file.key_pal_indices);
+    if (file.seq_records)
+        file.seq_records = REBASE(BTPSeqRecord, file.seq_records);
     {
-        BTPSeqRecord *r = file.seqRecords;
+        BTPSeqRecord *r = file.seq_records;
         int k = 0;
-        while (k < file.numSeqRecords) {
+        while (k < file.num_seq_records) {
             if (r->name)
                 r->name = REBASE(char, r->name);
             k++;

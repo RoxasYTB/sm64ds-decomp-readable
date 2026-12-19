@@ -5,19 +5,19 @@
 #include "menu/item/menu_item.h"
 #include "menu/core/menu.h"
 
-Ov007Item *Ov007Item::Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
-    Ov007Item *item = (Ov007Item *)MenuMem_Alloc(0, sizeof(Ov007Item));
-    item->state = Ov007MenuState::Create(1);
+Ov007Item *Ov007Item::create(int id, Ov007ItemLayout *layout, Ov007HitBox *hit_box) {
+    Ov007Item *item = (Ov007Item *)menu_mem_alloc(0, sizeof(Ov007Item));
+    item->state = Ov007MenuState::create(1);
     item->id = id;
     item->half02 = 0;
     item->layout = layout;
-    item->hitBox = hitBox;
+    item->hit_box = hit_box;
     item->posY = 0;
     item->posX = item->posY;
     item->visible = 1;
     item->fade = FX32_CONST(1.0);
-    item->slideOut = FX32_CONST(1.0);
-    item->wiggleTimer = 0;
-    item->ResetPosition();
+    item->slide_out = FX32_CONST(1.0);
+    item->wiggle_timer = 0;
+    item->reset_position();
     return item;
 }

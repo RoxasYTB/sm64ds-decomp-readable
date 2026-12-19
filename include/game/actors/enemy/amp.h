@@ -11,54 +11,54 @@
 #include "game/actor/game_actor.h"
 
 struct daBrq_c : dActor_c {
-    typedef s32 (daBrq_c::*StateFn)();
+    typedef s32 (daBrq_c::*state_fn)();
     struct State {
-        StateFn enter;
-        StateFn update;
+        state_fn enter;
+        state_fn update;
     };
 
-    dExtAnmModel_c mAnmModel;
-    dExtSimpleModel_c mModel;
-    dExtAnmTexPat_c mTextureSequence;
-    dExtAnmTexSRT_c mTextureTransformer;
-    dExtShadowModel_c mShadowModel;
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dExtSimpleModel_c m_model;
+    dExtAnmTexPat_c m_texture_sequence;
+    dExtAnmTexSRT_c m_texture_transformer;
+    dExtShadowModel_c m_shadow_model;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 mMat4x3;
-    Vector3 mOrbitCenter;
-    Vector3 mCylinderOffset;
-    State *mStateHandlers;
-    s32 mState;
-    s32 mTurnSpeed;
-    u32 mSoundHandle;
-    s16 mOrbitAngle;
-    s16 mSpinAngle;
-    u8 mStateTimer;
+    Matrix4x3 m_mat4_x3;
+    Vector3 m_orbit_center;
+    Vector3 m_cylinder_offset;
+    State *m_state_handlers;
+    s32 m_state;
+    s32 m_turn_speed;
+    u32 m_sound_handle;
+    s16 m_orbit_angle;
+    s16 m_spin_angle;
+    u8 m_state_timer;
     u8 pad_431[0x3];
 
     virtual ~daBrq_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void EnterState();
-    void UpdateState();
-    void SetState(s32 state);
-    s32 EnterCooldownState();
-    s32 UpdateCooldownState();
-    s32 EnterActiveState();
-    s32 UpdateActiveState();
-    s32 EnterDefeatedState();
-    s32 UpdateDefeatedState();
-    s32 HandlePlayerCollision();
-    void UpdateModelTransform();
+    void enter_state();
+    void update_state();
+    void set_state(s32 state);
+    s32 enter_cooldown_state();
+    s32 update_cooldown_state();
+    s32 enter_active_state();
+    s32 update_active_state();
+    s32 enter_defeated_state();
+    s32 update_defeated_state();
+    s32 handle_player_collision();
+    void update_model_transform();
 };
 
-typedef char daBrq_c_State_size_must_be_0x10[sizeof(daBrq_c::State) == 0x10 ? 1 : -1];
-typedef char daBrq_c_size_must_be_0x434[sizeof(daBrq_c) == 0x434 ? 1 : -1];
+typedef char DaBrqCStateSizeMustBe0x10[sizeof(daBrq_c::State) == 0x10 ? 1 : -1];
+typedef char DaBrqCSizeMustBe0x434[sizeof(daBrq_c) == 0x434 ? 1 : -1];
 
 #endif

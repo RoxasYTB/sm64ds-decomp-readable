@@ -8,25 +8,25 @@
 #ifdef __cplusplus
 
 struct ModelComponents;
-struct BMD_File;
+struct BMDFile;
 struct SharedFilePtr;
 
 struct dExtAnmTexPat_c : dExtFrameCtrl_c {
-    BTP_File *file;
+    BTPFile *file;
 
     virtual ~dExtAnmTexPat_c();
 
     dExtAnmTexPat_c();
 
     void Update(ModelComponents &model);
-    void SetFile(BTP_File &animFile, int flags, fx32 speed, u16 startFrame);
+    void set_file(BTPFile &anim_file, int flags, fx32 speed, u16 start_frame);
 
-    static void Prepare(BMD_File &model, BTP_File &animFile);
-    static BTP_File *LoadFile(SharedFilePtr &ptr);
-    static void UpdateFileOffsets(BTP_File &file);
+    static void prepare(BMDFile &model, BTPFile &anim_file);
+    static BTPFile *load_file(SharedFilePtr &ptr);
+    static void update_file_offsets(BTPFile &file);
 };
 
-typedef char dExtAnmTexPat_c_size_must_be_0x14[sizeof(dExtAnmTexPat_c) == 0x14 ? 1 : -1];
+typedef char DExtAnmTexPatCSizeMustBe0x14[sizeof(dExtAnmTexPat_c) == 0x14 ? 1 : -1];
 
 #endif
 

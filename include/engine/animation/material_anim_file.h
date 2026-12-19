@@ -5,37 +5,37 @@
 
 typedef struct BMAKey {
     u8 pad_00;
-    u8 perFrame;
-    u16 firstKey;
+    u8 per_frame;
+    u16 first_key;
 } BMAKey;
 
 typedef struct BMAMaterialRecord {
-    u16 materialId;
+    u16 material_id;
     u16 pad_02;
     char *name;
     BMAKey keys[13];
 } BMAMaterialRecord;
 
-typedef struct BMA_File {
-    u16 numFrames;
+typedef struct BMAFile {
+    u16 num_frames;
     u16 pad_02;
-    u8 *keyValues;
-    u16 numMaterialRecords;
+    u8 *key_values;
+    u16 num_material_records;
     u16 pad_0a;
-    BMAMaterialRecord *materialRecords;
-} BMA_File;
+    BMAMaterialRecord *material_records;
+} BMAFile;
 
-typedef char BMAMaterialRecord_size_must_be_0x3c[sizeof(BMAMaterialRecord) == 0x3c ? 1 : -1];
+typedef char BMAMaterialRecordSizeMustBe0x3c[sizeof(BMAMaterialRecord) == 0x3c ? 1 : -1];
 
 struct ModelComponents;
-struct BMD_File;
+struct BMDFile;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void BMA_ApplyFrame(struct ModelComponents *model, BMA_File *file, unsigned short frame);
-void BMA_BindToModel(struct BMD_File *model, BMA_File *file);
+void bma_apply_frame(struct ModelComponents *model, BMAFile *file, unsigned short frame);
+void bma_bind_to_model(struct BMDFile *model, BMAFile *file);
 
 #ifdef __cplusplus
 }

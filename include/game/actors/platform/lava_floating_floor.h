@@ -8,14 +8,14 @@
 #include "game/actors/platform/floating_floor.h"
 
 struct daObjFl_Ukiyuka_c : daObjUkiyuka_c {
-    u8 mVariant;
+    u8 m_variant;
     virtual ~daObjFl_Ukiyuka_c();
 
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
 };
 
-typedef char daObjFl_Ukiyuka_c_size_must_be_0x330[sizeof(daObjFl_Ukiyuka_c) == 0x330 ? 1 : -1];
+typedef char DaObjFlUkiyukaCSizeMustBe0x330[sizeof(daObjFl_Ukiyuka_c) == 0x330 ? 1 : -1];
 
 #endif
 

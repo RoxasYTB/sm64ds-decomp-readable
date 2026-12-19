@@ -17,14 +17,14 @@
 #define SCENE_HOOK_STOP          3
 #define SCENE_HOOK_CONTINUE      2
 
-int IsMinigameActorID(unsigned int id) {
+int is_minigame_actor_id(unsigned int id) {
     if (id >= MG_PROFILE_FIRST && id <= MG_PROFILE_LAST)
         return 1;
     return 0;
 }
 
-int GetSceneOverlayID(int id) {
-    if (IsMinigameActorID(id))
+int get_scene_overlay_id(int id) {
+    if (is_minigame_actor_id(id))
         return (int)&OVERLAY_6_ID;
 
     switch (id) {
@@ -46,46 +46,46 @@ int GetSceneOverlayID(int id) {
     return -1;
 }
 
-void LoadOverlayGroup(int id) {
+void load_overlay_group(int id) {
     if (id == -1)
         return;
     if (id == (int)&OVERLAY_6_ID)
-        LoadOverlay((int)&OVERLAY_4_ID);
-    LoadOverlay(id);
+        load_overlay((int)&OVERLAY_4_ID);
+    load_overlay(id);
 }
 
-void UnloadOverlayGroup(int id) {
+void unload_overlay_group(int id) {
     if (id == -1)
         return;
-    UnloadOverlay(id);
+    unload_overlay(id);
     if (id != (int)&OVERLAY_6_ID)
         return;
-    UnloadOverlay((int)&OVERLAY_4_ID);
+    unload_overlay((int)&OVERLAY_4_ID);
 }
 
-int LoadSceneOverlayBeforeCreate(int id) {
+int load_scene_overlay_before_create(int id) {
     int ov;
     int old;
 
-    if ((id == SCENE_PROFILE_ENTRY) && (gOverlay75Loaded == 0)) {
-        LoadOverlayGroup((int)&OVERLAY_75_ID);
-        if (Link_HasFileReadFailed()) {
+    if ((id == SCENE_PROFILE_ENTRY) && (g_overlay75_loaded == 0)) {
+        load_overlay_group((int)&OVERLAY_75_ID);
+        if (link_has_file_read_failed()) {
             return SCENE_HOOK_STOP;
         }
-        gOverlay75Loaded = 1;
+        g_overlay75_loaded = 1;
     }
-    ov = GetSceneOverlayID(id);
+    ov = get_scene_overlay_id(id);
     if (ov != (-1)) {
-        old = gKeptSceneOverlay;
+        old = g_kept_scene_overlay;
         if (ov == old) {
-            gKeptSceneOverlay = -1;
+            g_kept_scene_overlay = -1;
         } else {
             if (old != (-1)) {
-                UnloadOverlayGroup(old);
-                gKeptSceneOverlay = -1;
+                unload_overlay_group(old);
+                g_kept_scene_overlay = -1;
             }
-            LoadOverlayGroup(ov);
-            if (Link_HasFileReadFailed()) {
+            load_overlay_group(ov);
+            if (link_has_file_read_failed()) {
                 return SCENE_HOOK_STOP;
             }
         }
@@ -93,27 +93,27 @@ int LoadSceneOverlayBeforeCreate(int id) {
     return SCENE_HOOK_CONTINUE;
 }
 
-void KeepSceneOverlayAfterDelete(int id) {
-    if (id == SCENE_PROFILE_DSMT && gOverlay75Loaded != 0) {
-        UnloadOverlayGroup((int)&OVERLAY_75_ID);
-        gOverlay75Loaded = 0;
+void keep_scene_overlay_after_delete(int id) {
+    if (id == SCENE_PROFILE_DSMT && g_overlay75_loaded != 0) {
+        unload_overlay_group((int)&OVERLAY_75_ID);
+        g_overlay75_loaded = 0;
     }
-    id = GetSceneOverlayID(id);
+    id = get_scene_overlay_id(id);
     if (id == -1) {
         return;
     }
-    if (gKeptSceneOverlay != -1) {
-        UnloadOverlayGroup(gKeptSceneOverlay);
+    if (g_kept_scene_overlay != -1) {
+        unload_overlay_group(g_kept_scene_overlay);
     }
-    gKeptSceneOverlay = id;
+    g_kept_scene_overlay = id;
 }
 
-void RunSceneOverlayHooks(int actorID) {
-    LoadSceneOverlayBeforeCreate(actorID);
-    KeepSceneOverlayAfterDelete(actorID);
+void run_scene_overlay_hooks(int actorID) {
+    load_scene_overlay_before_create(actorID);
+    keep_scene_overlay_after_delete(actorID);
 }
 
-void InstallSceneOverlayHooks(void) {
-    gBeforeCreateHook = LoadSceneOverlayBeforeCreate;
-    gAfterDeleteHook = KeepSceneOverlayAfterDelete;
+void install_scene_overlay_hooks(void) {
+    g_before_create_hook = load_scene_overlay_before_create;
+    g_after_delete_hook = keep_scene_overlay_after_delete;
 }

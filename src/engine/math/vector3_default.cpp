@@ -1,3 +1,3 @@
 #include "engine/math/vector3.h"
 
-void Vector3_EmptyConstructor(void) {}
+void vector3_empty_constructor(void) {}

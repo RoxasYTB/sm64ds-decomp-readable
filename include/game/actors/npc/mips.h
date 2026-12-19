@@ -10,84 +10,84 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daMip_c : dEnemyBase_c {
-    dCcAc_c           mdCcAc_c;
-    dBgCh_Actr                 mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
+    dCcAc_c           md_cc_ac_c;
+    dBgCh_Actr                 m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
 
-    s32                          mState;
-    dExtShadowModel_c                  mShadowModel1;
-    Matrix4x3 mShadowMtx;
-    dExtShadowModel_c                  mShadowModel2;
-    Matrix4x3 mMirrorMtx;
+    s32                          m_state;
+    dExtShadowModel_c                  m_shadow_model1;
+    Matrix4x3 m_shadow_mtx;
+    dExtShadowModel_c                  m_shadow_model2;
+    Matrix4x3 m_mirror_mtx;
     u8 pad_418[4];
 
-    s32                          mActionStep;
-    s32                          mColorVariant;
-    s16                          mTargetAngY;
+    s32                          m_action_step;
+    s32                          m_color_variant;
+    s16                          m_target_ang_y;
 
-    u8 mCatchState;
+    u8 m_catch_state;
 
-    u8                           mTalkState;
+    u8                           m_talk_state;
 
-    u8                           mIsDisabled;
+    u8                           m_is_disabled;
 
-    u8                           mIsGlowing;
+    u8                           m_is_glowing;
 
-    u8                           mEatenTimer;
+    u8                           m_eaten_timer;
     u8  pad_42b[0x1];
-    Vector3 mIdlePos;
+    Vector3 m_idle_pos;
     s32                          mPathId;
-    s32                          mRabbitId;
-    s32                          mCharacterId;
-    s32                          mNumPathNodes;
-    s32                          mPathNodeIndex;
-    s32                          mPathDir;
+    s32                          m_rabbit_id;
+    s32                          m_character_id;
+    s32                          m_num_path_nodes;
+    s32                          m_path_node_index;
+    s32                          m_path_dir;
     u8  pad_450[0xc];
-    daPly_c *mTalkingPlayer;
-    daPly_c *mSaveTalkPlayer;
-    s32                          mFloorY;
+    daPly_c *m_talking_player;
+    daPly_c *m_save_talk_player;
+    s32                          m_floor_y;
 
-    s32                          mMaterialColor;
-    s32                          mDustParticle;
+    s32                          m_material_color;
+    s32                          m_dust_particle;
 
-    s32                          mGlowParticle;
+    s32                          m_glow_particle;
 
     virtual ~daMip_c();
 
-    virtual s32   OnYoshiTryEat();
+    virtual s32   on_yoshi_try_eat();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    int  TestWaterBelow();
-    void UpdateGrab();
-    int  SetState(void *record);
-    void UpdateMatrixAndShadow();
-    void UpdateCarriedMatrix();
-    void UpdateMirrorShadow();
-    void RenderMirrorImage();
+    int  test_water_below();
+    void update_grab();
+    int  set_state(void *record);
+    void update_matrix_and_shadow();
+    void update_carried_matrix();
+    void update_mirror_shadow();
+    void render_mirror_image();
 
-    int  StateStartleInit();
-    int  StateStartleMain();
-    int  StateFleeInit();
-    int  StateFleeMain();
-    int  StateSaveTalkInit();
-    int  StateSaveTalkMain();
-    int  StateRestInit();
-    int  StateRestMain();
-    int  StateCaughtInit();
-    int  StateCaughtMain();
-    int  StateReleasedInit();
-    int  StateReleasedMain();
-    int  StateIdleInit();
-    int  StateIdleMain();
-    int  StateTalkInit();
-    int  StateTalkMain();
+    int  state_startle_init();
+    int  state_startle_main();
+    int  state_flee_init();
+    int  state_flee_main();
+    int  state_save_talk_init();
+    int  state_save_talk_main();
+    int  state_rest_init();
+    int  state_rest_main();
+    int  state_caught_init();
+    int  state_caught_main();
+    int  state_released_init();
+    int  state_released_main();
+    int  state_idle_init();
+    int  state_idle_main();
+    int  state_talk_init();
+    int  state_talk_main();
 };
 
-typedef char daMip_c_size_must_be_0x474[sizeof(daMip_c) == 0x474 ? 1 : -1];
+typedef char DaMipCSizeMustBe0x474[sizeof(daMip_c) == 0x474 ? 1 : -1];
 
 #endif

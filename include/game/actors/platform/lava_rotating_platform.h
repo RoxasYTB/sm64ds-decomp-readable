@@ -10,11 +10,11 @@
 struct daObjFl_Koma_D_c : daObjKaitendai_c {
     virtual ~daObjFl_Koma_D_c();
 
-    virtual int CleanupResources();
-    virtual int InitResources();
+    virtual int cleanup_resources();
+    virtual int init_resources();
 };
 
-typedef char daObjFl_Koma_D_c_size_must_be_0x320[sizeof(daObjFl_Koma_D_c) == 0x320 ? 1 : -1];
+typedef char DaObjFlKomaDCSizeMustBe0x320[sizeof(daObjFl_Koma_D_c) == 0x320 ? 1 : -1];
 
 #endif
 

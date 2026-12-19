@@ -40,11 +40,11 @@
 #define MB_TIMEOUT_FRAMES        5400
 
 extern "C" {
-u8 sMultibootObjPalette[32] = {
+u8 s_multiboot_obj_palette[32] = {
     0x7f, 0x1a, 0x00, 0x00, 0x9c, 0x7f, 0xb5, 0x7e, 0x31, 0x7e, 0xac, 0x7d, 0x28, 0x7d, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-u8 sMultibootObjTilesLz[356] = {
+u8 s_multiboot_obj_tiles_lz[356] = {
     0x10, 0x40, 0x05, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4f, 0x44, 0x44, 0x44, 0x82, 0x10, 0x07,
     0x5f, 0x55, 0x55, 0x55, 0x5f, 0x00, 0x05, 0x5f, 0x63, 0x4f, 0x00, 0x03, 0x10, 0x07, 0xf5, 0x55,
     0x55, 0x10, 0x17, 0x00, 0x1e, 0x74, 0xf4, 0x10, 0x07, 0x00, 0x1e, 0x00, 0x11, 0x66, 0x20, 0x03,
@@ -69,31 +69,31 @@ u8 sMultibootObjTilesLz[356] = {
     0xd1, 0xf0, 0x01, 0xf0, 0x01, 0xa0, 0xff, 0xf8, 0xf0, 0x7f, 0xa0, 0x7f, 0x73, 0xeb, 0x10, 0x03,
     0xd0, 0x7f, 0x00, 0x00,
 };
-u8 sMultibootObjPalette5[32] = {
+u8 s_multiboot_obj_palette5[32] = {
     0x44, 0x76, 0xff, 0x02, 0x7f, 0x1e, 0x7b, 0x18, 0x7f, 0x39, 0xff, 0x7f, 0x9c, 0x73, 0xd6, 0x5a,
     0xc6, 0x18, 0x00, 0x00, 0x00, 0x00, 0xc7, 0x26, 0x67, 0x06, 0x8c, 0x31, 0x00, 0x00, 0x00, 0x00,
 };
-void DecompressLZ16(void *src, void *dst);
+void decompress_lz16(void *src, void *dst);
 
-void Session_ArmHandshake(void);
+void session_arm_handshake(void);
 
-void RunSceneOverlayHooks(int t);
+void run_scene_overlay_hooks(int t);
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
-extern struct OamAttr *gLanguageObjSprites[];
+extern struct OamAttr *g_language_obj_sprites[];
 
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
 
-extern dGraph_c::callback_c *gGraphCallback;
-extern int gFrameStep;
+extern dGraph_c::callback_c *g_graph_callback;
+extern int g_frame_step;
 }
-void *CreateHeapInSoundMemory(void);
+void *create_heap_in_sound_memory(void);
 
-int sMBJobDone;
+int s_mb_job_done;
 
-dScMB_c::graphCallback_c sMBGraphCallback;
+dScMB_c::graphCallback_c s_mb_graph_callback;
 
 #pragma defer_codegen off
 
@@ -101,34 +101,34 @@ dScMB_c::~dScMB_c() {}
 
 void dScMB_c::graphCallback_c::Init(void *owner) {
     dScMB_c::graphCallback_c *callback = (dScMB_c::graphCallback_c *)this;
-    callback->mOwner = owner;
-    callback->mSpinAngle = 0;
-    callback->mStillTimer = 0;
-    callback->mEnabled = 1;
-    callback->mAdvancing = 1;
-    callback->mUnusedFlag = 0;
+    callback->m_owner = owner;
+    callback->m_spin_angle = 0;
+    callback->m_still_timer = 0;
+    callback->m_enabled = 1;
+    callback->m_advancing = 1;
+    callback->m_unused_flag = 0;
 }
 
-int dScMB_c::graphCallback_c::GraphCallback3() {
-    if (mOwner != 0) {
-        ((dScMB_c *)mOwner)->UpdateFader();
+int dScMB_c::graphCallback_c::graph_callback3() {
+    if (m_owner != 0) {
+        ((dScMB_c *)m_owner)->update_fader();
     }
     OAM::Reset();
 
-    if (mEnabled != 0) {
-        int language = GetLanguageIndex();
-        OamAttr *sprite = gLanguageObjSprites[language];
+    if (m_enabled != 0) {
+        int language = get_language_index();
+        OamAttr *sprite = g_language_obj_sprites[language];
 
-        if (mStillTimer == 0) {
-            int spriteAngle = mSpinAngle;
-            int anyOnArc = 0;
+        if (m_still_timer == 0) {
+            int sprite_angle = m_spin_angle;
+            int any_on_arc = 0;
 
             do {
                 int y;
-                if (spriteAngle >= 0 && spriteAngle < DEG(360)) {
-                    u16 angle = spriteAngle;
+                if (sprite_angle >= 0 && sprite_angle < DEG(360)) {
+                    u16 angle = sprite_angle;
                     y = (FX_SinIdx((u16)(s16)angle >> 4) >> MB_WAVE_SHIFT) + MB_WAVE_CENTER_Y;
-                    anyOnArc = 1;
+                    any_on_arc = 1;
                 } else {
                     y = MB_WAVE_CENTER_Y;
                 }
@@ -139,45 +139,45 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                 if (sprite->attr3 == OAM_ATTR3_LAST)
                     break;
                 sprite++;
-                spriteAngle -= DEG(45);
+                sprite_angle -= DEG(45);
             } while (1);
 
-            if (mAdvancing != 0) {
-                mSpinAngle += (gFrameStep << 10);
-                if (anyOnArc == 0)
-                    mStillTimer = MB_STILL_FRAMES;
+            if (m_advancing != 0) {
+                m_spin_angle += (g_frame_step << 10);
+                if (any_on_arc == 0)
+                    m_still_timer = MB_STILL_FRAMES;
             }
         } else {
             OAM::Render(0, sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            OAM::RenderSub(sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y);
-            mStillTimer -= gFrameStep;
-            mSpinAngle = 0;
+            OAM::render_sub(sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y);
+            m_still_timer -= g_frame_step;
+            m_spin_angle = 0;
         }
     }
 
-    Session_DrawLinkIcon();
+    session_draw_link_icon();
     OAM::Flush();
     OAM::Load();
     return 1;
 }
 
-int dScMB_c::graphCallback_c::GraphCallback2() {
+int dScMB_c::graphCallback_c::graph_callback2() {
     return 0;
 }
 
-int dScMB_c::graphCallback_c::GraphCallback0() {
+int dScMB_c::graphCallback_c::graph_callback0() {
     return 0;
 }
 
-void dScMB_c::UpdateFader() {
-    if (fader.IsAtStart())
+void dScMB_c::update_fader() {
+    if (fader.is_at_start())
         return;
-    fader.AdvanceFade();
+    fader.advance_fade();
 }
 
-s32 dScMB_c::CleanupResources() {
-    gGraphCallback = 0;
-    dScene_c::SetAndStopColorFader();
+s32 dScMB_c::cleanup_resources() {
+    g_graph_callback = 0;
+    dScene_c::set_and_stop_color_fader();
     return 1;
 }
 
@@ -186,89 +186,89 @@ s32 dScMB_c::Render() {
 }
 
 s32 dScMB_c::Behavior() {
-    switch (mStep) {
+    switch (m_step) {
     case MB_STEP_WAIT_LOAD_SIGNAL:
-        if (Link_IsLoadSignalRaised() == 0)
+        if (link_is_load_signal_raised() == 0)
             break;
-        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2_GetOBJCharPtr());
-        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2S_GetOBJCharPtr());
-        gMainScreenLayers = DISPLAY_LAYER_OBJ;
-        gSubScreenLayers = DISPLAY_LAYER_OBJ;
+        decompress_lz16(g_language_obj_graphics[get_language_index()], G2_GetOBJCharPtr());
+        decompress_lz16(g_language_obj_graphics[get_language_index()], G2S_GetOBJCharPtr());
+        g_main_screen_layers = DISPLAY_LAYER_OBJ;
+        g_sub_screen_layers = DISPLAY_LAYER_OBJ;
         GX_SetVisiblePlane(DISPLAY_LAYER_OBJ);
         GXS_SetVisiblePlane(DISPLAY_LAYER_OBJ);
-        mStep++;
+        m_step++;
         break;
 
     case MB_STEP_WAIT_JOB: {
-        int done = AsyncJob_IsDone();
-        sMBJobDone = done;
+        int done = async_job_is_done();
+        s_mb_job_done = done;
         if (done == 0)
             break;
     }
-        mStep++;
+        m_step++;
     case MB_STEP_UNUSED_2:
-        mStep++;
+        m_step++;
     case MB_STEP_UNUSED_3:
-        mStep++;
+        m_step++;
     case MB_STEP_START_LOAD:
-        AsyncJob_Start(LoadMultiBootResources, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
-        mStep++;
+        async_job_start(load_multi_boot_resources, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
+        m_step++;
     case MB_STEP_WAIT_LOAD:
-        if (AsyncJob_IsDone() == 0)
+        if (async_job_is_done() == 0)
             break;
-        mStep++;
+        m_step++;
     case MB_STEP_WAIT_FILES:
-        if (Link_HasFileReadFailed() != 0)
+        if (link_has_file_read_failed() != 0)
             break;
-        MultiplayerScreens_LoadSubGraphics();
-        MultiplayerScreens_LoadMainGraphics();
-        Link_DropLoadRequest();
-        Session_ArmHandshake();
-        mStep++;
+        multiplayer_screens_load_sub_graphics();
+        multiplayer_screens_load_main_graphics();
+        link_drop_load_request();
+        session_arm_handshake();
+        m_step++;
     case MB_STEP_WAIT_HANDSHAKE:
-        if (Session_IsHandshakeDone() == 0)
+        if (session_is_handshake_done() == 0)
             break;
-        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
-        Sound_PlayBank2_2D(NCS_SE_BTL_FINISH_DOWNLOAD);
-        mStep++;
+        dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
+        sound_play_bank2_2_d(NCS_SE_BTL_FINISH_DOWNLOAD);
+        m_step++;
         break;
     }
 
-    if (mStep < MB_STEP_DONE) {
-        mTimeout++;
-        if (mTimeout >= MB_TIMEOUT_FRAMES) {
-            gSessionAbortRequested = 1;
+    if (m_step < MB_STEP_DONE) {
+        m_timeout++;
+        if (m_timeout >= MB_TIMEOUT_FRAMES) {
+            g_session_abort_requested = 1;
         }
     }
 
     return 1;
 }
 
-void LoadMultiBootResources(int unused) {
-    LoadArchive(ARCHIVE_AR0);
-    mHeap::Heap_t *heap = (mHeap::Heap_t *)CreateOverlayGapHeap();
-    static mHeap::Heap_t *sPrevHeap = heap->SetDefault();
-    LoadTextNarcs();
-    LoadArchive(ARCHIVE_EN1);
-    sPrevHeap->SetDefault();
-    RunSceneOverlayHooks(6);
-    LoadOverlay((int)&OVERLAY_100_ID);
-    LoadOverlay((int)&OVERLAY_102_ID);
-    sPrevHeap = ((mHeap::Heap_t *)CreateHeapInSoundMemory())->SetDefault();
-    LoadArchive(ARCHIVE_AR1);
-    sPrevHeap->SetDefault();
+void load_multi_boot_resources(int unused) {
+    load_archive(ARCHIVE_AR0);
+    mHeap::Heap_t *heap = (mHeap::Heap_t *)create_overlay_gap_heap();
+    static mHeap::Heap_t *s_prev_heap = heap->SetDefault();
+    load_text_narcs();
+    load_archive(ARCHIVE_EN1);
+    s_prev_heap->SetDefault();
+    run_scene_overlay_hooks(6);
+    load_overlay((int)&OVERLAY_100_ID);
+    load_overlay((int)&OVERLAY_102_ID);
+    s_prev_heap = ((mHeap::Heap_t *)create_heap_in_sound_memory())->SetDefault();
+    load_archive(ARCHIVE_AR1);
+    s_prev_heap->SetDefault();
 }
 
-s32 dScMB_c::InitResources() {
-    volatile u16 fillMain;
-    volatile u16 fillSub;
+s32 dScMB_c::init_resources() {
+    volatile u16 fill_main;
+    volatile u16 fill_sub;
 
     GX_DispOff();
     GXS_DispOff();
-    Session_Start(2);
+    session_start(2);
 
     GX_SetPower(GX_POWER_ALL);
-    MultiplayerScreens_SetUpDisplay();
+    multiplayer_screens_set_up_display();
 
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3800,
                      GX_BG_CHARBASE_0x04000, GX_BG_EXTPLTT_01);
@@ -277,42 +277,42 @@ s32 dScMB_c::InitResources() {
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
     G2S_BG1Mosaic(0);
 
-    fillMain = MB_BACKDROP_WHITE;
-    MI_CpuFill16((char *)HW_BG_PLTT, fillMain, sizeof(u16));
-    fillSub = MB_BACKDROP_WHITE;
-    MI_CpuFill16((char *)HW_DB_BG_PLTT, fillSub, sizeof(u16));
+    fill_main = MB_BACKDROP_WHITE;
+    MI_CpuFill16((char *)HW_BG_PLTT, fill_main, sizeof(u16));
+    fill_sub = MB_BACKDROP_WHITE;
+    MI_CpuFill16((char *)HW_DB_BG_PLTT, fill_sub, sizeof(u16));
 
-    DecompressLZ16(&sMultibootObjTilesLz, (u8 *)G2_GetOBJCharPtr() + MB_OBJ_FIRST_TILE * MB_TILE_BYTES);
-    GX_LoadOBJPltt(&sMultibootObjPalette, 0, MB_PLTT_BYTES);
-    GX_LoadOBJPltt(&sMultibootObjPalette5, MB_PLTT5_OFFSET, MB_PLTT_BYTES);
-    GXS_LoadOBJPltt(&sMultibootObjPalette, 0, MB_PLTT_BYTES);
+    decompress_lz16(&s_multiboot_obj_tiles_lz, (u8 *)G2_GetOBJCharPtr() + MB_OBJ_FIRST_TILE * MB_TILE_BYTES);
+    GX_LoadOBJPltt(&s_multiboot_obj_palette, 0, MB_PLTT_BYTES);
+    GX_LoadOBJPltt(&s_multiboot_obj_palette5, MB_PLTT5_OFFSET, MB_PLTT_BYTES);
+    GXS_LoadOBJPltt(&s_multiboot_obj_palette, 0, MB_PLTT_BYTES);
 
     G2_SetBG1Priority(0);
     G2S_SetBG1Priority(0);
-    SetBg1Offset(0, 0);
-    SetSubBg1Offset(0, 0);
+    set_bg1_offset(0, 0);
+    set_sub_bg1_offset(0, 0);
 
-    gMainScreenLayers = 0;
-    gSubScreenLayers = 0;
+    g_main_screen_layers = 0;
+    g_sub_screen_layers = 0;
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_DispOn();
 
     GXS_DispOn();
-    sMBGraphCallback.Init(this);
+    s_mb_graph_callback.Init(this);
 
-    gGraphCallback = &sMBGraphCallback;
-    mStep = MB_STEP_WAIT_LOAD_SIGNAL;
-    mTimeout = 0;
-    dScene_c::SetFaders(&fader);
+    g_graph_callback = &s_mb_graph_callback;
+    m_step = MB_STEP_WAIT_LOAD_SIGNAL;
+    m_timeout = 0;
+    dScene_c::set_faders(&fader);
 
     fader.color = FADE_COLOR_WHITE;
-    gFrameStep = 1;
-    sMBJobDone = AsyncJob_Start(RunBootJob, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
+    g_frame_step = 1;
+    s_mb_job_done = async_job_start(run_boot_job, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
 
     return 1;
 }
 
-void *dScMB_c_classInit(void) {
+void *d_sc_mb_c_class_init(void) {
     return new dScMB_c;
 }

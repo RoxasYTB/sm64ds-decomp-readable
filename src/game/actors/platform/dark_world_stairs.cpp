@@ -1,4 +1,4 @@
-enum d_a_obj_km1_dorifu_AssetId {
+enum DAObjKm1DorifuAssetId {
     ASSET_KM1_DORIFU0_BMD = 0x0649,
     ASSET_KM1_DORIFU0_KCL = 0x064a,
     ASSET_KM1_DORIFU1_BMD = 0x064b,
@@ -15,28 +15,28 @@ enum d_a_obj_km1_dorifu_AssetId {
 #include "game/actor/spawn_params.h"
 #include "engine/collision/surface_params.h"
 
-extern ModelFile gKm1Dorifu0ModelFile;
-extern ClsnFile gKm1Dorifu0CollisionFile;
-extern CLPS_Block sKm1Dorifu0Clps;
-extern ModelFile gKm1Dorifu1ModelFile;
-extern ClsnFile gKm1Dorifu1CollisionFile;
-extern CLPS_Block sKm1Dorifu1Clps;
-extern ModelFile gKm1Dorifu2ModelFile;
-extern ClsnFile gKm1Dorifu2CollisionFile;
-extern CLPS_Block sKm1Dorifu2Clps;
-extern ModelFile gKm1Dorifu3ModelFile;
-extern ClsnFile gKm1Dorifu3CollisionFile;
-extern CLPS_Block sKm1Dorifu3Clps;
-extern ModelFile gKm1Dorifu4ModelFile;
-extern ClsnFile gKm1Dorifu4CollisionFile;
-extern CLPS_Block sKm1Dorifu4Clps;
+extern ModelFile g_km1_dorifu0_model_file;
+extern ClsnFile g_km1_dorifu0_collision_file;
+extern CLPSBlock s_km1_dorifu0_clps;
+extern ModelFile g_km1_dorifu1_model_file;
+extern ClsnFile g_km1_dorifu1_collision_file;
+extern CLPSBlock s_km1_dorifu1_clps;
+extern ModelFile g_km1_dorifu2_model_file;
+extern ClsnFile g_km1_dorifu2_collision_file;
+extern CLPSBlock s_km1_dorifu2_clps;
+extern ModelFile g_km1_dorifu3_model_file;
+extern ClsnFile g_km1_dorifu3_collision_file;
+extern CLPSBlock s_km1_dorifu3_clps;
+extern ModelFile g_km1_dorifu4_model_file;
+extern ClsnFile g_km1_dorifu4_collision_file;
+extern CLPSBlock s_km1_dorifu4_clps;
 
-daObjKm1_Dorifu_c *daObjKm1_Dorifu_c_classInit() {
+daObjKm1_Dorifu_c *da_obj_km1_dorifu_c_class_init() {
     return new daObjKm1_Dorifu_c();
 }
 
-extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_KM1_DORIFU = {
-    daObjKm1_Dorifu_c_classInit,
+extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_km1_dorifu = {
+    da_obj_km1_dorifu_c_class_init,
     0x0086,
     0x00af,
     0,
@@ -45,28 +45,28 @@ extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_KM1_DORIFU = {
     0x02000000,
     0};
 
-daObjDorifuResources sKm1DorifuResources[5] = {
-    {&gKm1Dorifu0ModelFile, &gKm1Dorifu0CollisionFile, &sKm1Dorifu0Clps},
-    {&gKm1Dorifu1ModelFile, &gKm1Dorifu1CollisionFile, &sKm1Dorifu1Clps},
-    {&gKm1Dorifu2ModelFile, &gKm1Dorifu2CollisionFile, &sKm1Dorifu2Clps},
-    {&gKm1Dorifu3ModelFile, &gKm1Dorifu3CollisionFile, &sKm1Dorifu3Clps},
-    {&gKm1Dorifu4ModelFile, &gKm1Dorifu4CollisionFile, &sKm1Dorifu4Clps}};
+DaObjDorifuResources s_km1_dorifu_resources[5] = {
+    {&g_km1_dorifu0_model_file, &g_km1_dorifu0_collision_file, &s_km1_dorifu0_clps},
+    {&g_km1_dorifu1_model_file, &g_km1_dorifu1_collision_file, &s_km1_dorifu1_clps},
+    {&g_km1_dorifu2_model_file, &g_km1_dorifu2_collision_file, &s_km1_dorifu2_clps},
+    {&g_km1_dorifu3_model_file, &g_km1_dorifu3_collision_file, &s_km1_dorifu3_clps},
+    {&g_km1_dorifu4_model_file, &g_km1_dorifu4_collision_file, &s_km1_dorifu4_clps}};
 
-s32 daObjKm1_Dorifu_c::InitResources() {
-    return daObjDorifu_c::InitResources(sKm1DorifuResources);
+s32 daObjKm1_Dorifu_c::init_resources() {
+    return daObjDorifu_c::init_resources(s_km1_dorifu_resources);
 }
 
-s32 daObjKm1_Dorifu_c::CleanupResources() {
-    return daObjDorifu_c::CleanupResources(sKm1DorifuResources);
+s32 daObjKm1_Dorifu_c::cleanup_resources() {
+    return daObjDorifu_c::cleanup_resources(s_km1_dorifu_resources);
 }
 
-ModelFile gKm1Dorifu0ModelFile(ASSET_KM1_DORIFU0_BMD);
-ModelFile gKm1Dorifu1ModelFile(ASSET_KM1_DORIFU1_BMD);
-ModelFile gKm1Dorifu2ModelFile(ASSET_KM1_DORIFU2_BMD);
-ModelFile gKm1Dorifu3ModelFile(ASSET_KM1_DORIFU3_BMD);
-ModelFile gKm1Dorifu4ModelFile(ASSET_KM1_DORIFU4_BMD);
-ClsnFile gKm1Dorifu0CollisionFile(ASSET_KM1_DORIFU0_KCL);
-ClsnFile gKm1Dorifu1CollisionFile(ASSET_KM1_DORIFU1_KCL);
-ClsnFile gKm1Dorifu2CollisionFile(ASSET_KM1_DORIFU2_KCL);
-ClsnFile gKm1Dorifu3CollisionFile(ASSET_KM1_DORIFU3_KCL);
-ClsnFile gKm1Dorifu4CollisionFile(ASSET_KM1_DORIFU4_KCL);
+ModelFile g_km1_dorifu0_model_file(ASSET_KM1_DORIFU0_BMD);
+ModelFile g_km1_dorifu1_model_file(ASSET_KM1_DORIFU1_BMD);
+ModelFile g_km1_dorifu2_model_file(ASSET_KM1_DORIFU2_BMD);
+ModelFile g_km1_dorifu3_model_file(ASSET_KM1_DORIFU3_BMD);
+ModelFile g_km1_dorifu4_model_file(ASSET_KM1_DORIFU4_BMD);
+ClsnFile g_km1_dorifu0_collision_file(ASSET_KM1_DORIFU0_KCL);
+ClsnFile g_km1_dorifu1_collision_file(ASSET_KM1_DORIFU1_KCL);
+ClsnFile g_km1_dorifu2_collision_file(ASSET_KM1_DORIFU2_KCL);
+ClsnFile g_km1_dorifu3_collision_file(ASSET_KM1_DORIFU3_KCL);
+ClsnFile g_km1_dorifu4_collision_file(ASSET_KM1_DORIFU4_KCL);

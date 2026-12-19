@@ -11,102 +11,102 @@ enum {
     FILE_VS_MAIN_ICL_BIN = 0x8804,
 };
 
-extern const u16 sVsMainArea0TexAnimRotations[2];
-extern const fx32 sVsMainArea0TexAnimScales[1];
-extern const BTAMaterialRecord sVsMainArea0TexAnimMaterials[2];
-extern const fx32 sVsMainArea0TexAnimTranslations[182];
-extern u16 sVsMainMinimapTiles[1];
-extern s16 sVsMainMinimapScales[1];
-extern int sVsMainStarCamera[1];
-extern ObjTable sVsMainObjTable;
-extern ObjTable sVsMainArea0ObjTable;
-extern char sVsMainArea0TexAnimMaterialName0[10];
-extern Area sVsMainAreas[1];
-extern struct PathDef sVsMainPaths[2];
-extern char sVsMainArea0TexAnimMaterialName1[13];
-extern ViewEntry sVsMainViews[1];
-extern ObjSubTable sVsMainArea0ObjSubTables[2];
-extern BTA_File sVsMainArea0TexAnim;
-extern LevelRec sVsMainLevelInfo;
-extern ObjSubTable sVsMainObjSubTables[7];
-extern StandardEntry sVsMainEntrances[4];
-extern PathNode sVsMainPathNodes[30];
-extern CLPS_Block192 sVsMainClps;
-extern SimpleEntry sVsMainArea0SimpleObjects[25];
-extern StandardEntry sVsMainArea0Objects[15];
+extern const u16 s_vs_main_area0_tex_anim_rotations[2];
+extern const fx32 s_vs_main_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_vs_main_area0_tex_anim_materials[2];
+extern const fx32 s_vs_main_area0_tex_anim_translations[182];
+extern u16 s_vs_main_minimap_tiles[1];
+extern s16 s_vs_main_minimap_scales[1];
+extern int s_vs_main_star_camera[1];
+extern ObjTable s_vs_main_obj_table;
+extern ObjTable s_vs_main_area0_obj_table;
+extern char s_vs_main_area0_tex_anim_material_name0[10];
+extern Area s_vs_main_areas[1];
+extern struct PathDef s_vs_main_paths[2];
+extern char s_vs_main_area0_tex_anim_material_name1[13];
+extern ViewEntry s_vs_main_views[1];
+extern ObjSubTable s_vs_main_area0_obj_sub_tables[2];
+extern BTAFile s_vs_main_area0_tex_anim;
+extern LevelRec s_vs_main_level_info;
+extern ObjSubTable s_vs_main_obj_sub_tables[7];
+extern StandardEntry s_vs_main_entrances[4];
+extern PathNode s_vs_main_path_nodes[30];
+extern CLPSBlock192 s_vs_main_clps;
+extern SimpleEntry s_vs_main_area0_simple_objects[25];
+extern StandardEntry s_vs_main_area0_objects[15];
 
-s16 sVsMainMinimapScales[1] = {0x0bea};
+s16 s_vs_main_minimap_scales[1] = {0x0bea};
 
-u16 sVsMainMinimapTiles[1] = {0x8801};
+u16 s_vs_main_minimap_tiles[1] = {0x8801};
 
-const u16 sVsMainArea0TexAnimRotations[2] = {
+const u16 s_vs_main_area0_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-int sVsMainStarCamera[1] = {0x00000004};
+int s_vs_main_star_camera[1] = {0x00000004};
 
-const fx32 sVsMainArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_vs_main_area0_tex_anim_scales[1] = {0x00001000};
 
-ObjTable sVsMainArea0ObjTable = {0x0002, {0x00, 0x00}, &sVsMainArea0ObjSubTables[0]};
+ObjTable s_vs_main_area0_obj_table = {0x0002, {0x00, 0x00}, &s_vs_main_area0_obj_sub_tables[0]};
 
-ObjTable sVsMainObjTable = {0x0007, {0x00, 0x00}, &sVsMainObjSubTables[0]};
+ObjTable s_vs_main_obj_table = {0x0007, {0x00, 0x00}, &s_vs_main_obj_sub_tables[0]};
 
-char sVsMainArea0TexAnimMaterialName0[] = "water_mat";
+char s_vs_main_area0_tex_anim_material_name0[] = "water_mat";
 
-struct PathDef sVsMainPaths[2] = {
+struct PathDef s_vs_main_paths[2] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f},
     {0x0002, 0x1c, 0xff, 0xff, 0xff},
 };
 
-Area sVsMainAreas[1] = {
-    {(struct ObjTable *)&sVsMainArea0ObjTable, &sVsMainArea0TexAnim, 0x00, {0x00, 0x98, 0x3a}}};
+Area s_vs_main_areas[1] = {
+    {(struct ObjTable *)&s_vs_main_area0_obj_table, &s_vs_main_area0_tex_anim, 0x00, {0x00, 0x98, 0x3a}}};
 
-char sVsMainArea0TexAnimMaterialName1[] = "water_sl_mat";
+char s_vs_main_area0_tex_anim_material_name1[] = "water_sl_mat";
 
-ViewEntry sVsMainViews[1] = {
+ViewEntry s_vs_main_views[1] = {
     {0x02, 0xff, (s16)0xfb50, 0x028a, 0x1d4c, {0x00, 0x00}, (s16)0x8000, 0x0000}};
 
-ObjSubTable sVsMainArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 15, {0, 0}, &sVsMainArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 25, {0, 0}, &sVsMainArea0SimpleObjects[0]},
+ObjSubTable s_vs_main_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 15, {0, 0}, &s_vs_main_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 25, {0, 0}, &s_vs_main_area0_simple_objects[0]},
 };
 
-BTA_File sVsMainArea0TexAnim = {0x005b,
+BTAFile s_vs_main_area0_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sVsMainArea0TexAnimScales[0],
-                                (u16 *)&sVsMainArea0TexAnimRotations[0],
-                                (fx32 *)&sVsMainArea0TexAnimTranslations[0],
+                                (fx32 *)&s_vs_main_area0_tex_anim_scales[0],
+                                (u16 *)&s_vs_main_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_vs_main_area0_tex_anim_translations[0],
                                 0x0002,
                                 0,
-                                (BTAMaterialRecord *)&sVsMainArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_vs_main_area0_tex_anim_materials[0]};
 
-LevelRec sVsMainLevelInfo = {(struct CLPS_Block *)&sVsMainClps,
-                                (struct ObjTable *)&sVsMainObjTable,
+LevelRec s_vs_main_level_info = {(struct CLPSBlock *)&s_vs_main_clps,
+                                (struct ObjTable *)&s_vs_main_obj_table,
                                 FILE_VS_MAIN_ALL_BMD,
                                 FILE_VS_MAIN_KCL,
                                 FILE_VS_MAIN_ICG_BIN,
                                 FILE_VS_MAIN_ICL_BIN,
-                                (struct Area *)&sVsMainAreas[0],
+                                (struct Area *)&s_vs_main_areas[0],
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000001f};
 
-ObjSubTable sVsMainObjSubTables[7] = {
-    {LVL_OBJ_PATH_NODE, 30, {0, 0}, &sVsMainPathNodes[0]},
-    {LVL_OBJ_PATH, 2, {0, 0}, &sVsMainPaths[0]},
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sVsMainViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sVsMainMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sVsMainEntrances[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sVsMainMinimapScales[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sVsMainStarCamera[0]},
+ObjSubTable s_vs_main_obj_sub_tables[7] = {
+    {LVL_OBJ_PATH_NODE, 30, {0, 0}, &s_vs_main_path_nodes[0]},
+    {LVL_OBJ_PATH, 2, {0, 0}, &s_vs_main_paths[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_vs_main_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_vs_main_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_vs_main_entrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_vs_main_minimap_scales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_vs_main_star_camera[0]},
 };
 
-const BTAMaterialRecord sVsMainArea0TexAnimMaterials[2] = {
+const BTAMaterialRecord s_vs_main_area0_tex_anim_materials[2] = {
     {0xffff,
      0x0000,
-     (char *)&sVsMainArea0TexAnimMaterialName0[0],
+     (char *)&s_vs_main_area0_tex_anim_material_name0[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -114,7 +114,7 @@ const BTAMaterialRecord sVsMainArea0TexAnimMaterials[2] = {
      {0x005b, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&sVsMainArea0TexAnimMaterialName1[0],
+     (char *)&s_vs_main_area0_tex_anim_material_name1[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -122,14 +122,14 @@ const BTAMaterialRecord sVsMainArea0TexAnimMaterials[2] = {
      {0x005b, 0x005b}},
 };
 
-StandardEntry sVsMainEntrances[4] = {
+StandardEntry s_vs_main_entrances[4] = {
     {0x0000, (s16)0xfb50, 0x00fe, 0x1a90, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfa95, 0x00fe, 0x1a0b, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfc25, 0x00fe, 0x19a7, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xf9cd, 0x00fe, 0x1943, 0x0000, (s16)0x8000, 0x0000, 0x0000},
 };
 
-PathNode sVsMainPathNodes[30] = {
+PathNode s_vs_main_path_nodes[30] = {
     {0x0ad2, 0x00af, 0x14ac},      {0x0dba, 0x00af, 0x1659},      {(s16)0xebd1, 0x01ce, 0x02c2},
     {(s16)0xed7f, 0x01a8, 0x097a}, {(s16)0xf075, 0x01c0, 0x0b52}, {(s16)0xf413, 0x0211, 0x0bc2},
     {(s16)0xf99a, 0x02b9, 0x08ea}, {0x005e, 0x0378, 0x090c},      {0x06b1, 0x0249, 0x08f3},
@@ -142,7 +142,7 @@ PathNode sVsMainPathNodes[30] = {
     {(s16)0xe6c4, 0x01b1, 0x027d}, {(s16)0xe825, 0x01c7, 0x0111}, {(s16)0xea3e, 0x01cc, 0x0143},
 };
 
-CLPS_Block192 sVsMainClps = {
+CLPSBlock192 s_vs_main_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0016,
@@ -156,7 +156,7 @@ CLPS_Block192 sVsMainClps = {
      {CLPS_W0(0, 3, 1, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-SimpleEntry sVsMainArea0SimpleObjects[25] = {
+SimpleEntry s_vs_main_area0_simple_objects[25] = {
     {0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27},
     {0xfe29, (s16)0xea08, 0x015c, 0x02e5},
     {0xfe29, (s16)0xeec9, 0x0164, 0x087c},
@@ -184,7 +184,7 @@ SimpleEntry sVsMainArea0SimpleObjects[25] = {
     {0x603d, 0x0000, 0x0409, 0x0c1c},
 };
 
-StandardEntry sVsMainArea0Objects[15] = {
+StandardEntry s_vs_main_area0_objects[15] = {
     {0x0009, 0x0ad2, 0x00af, 0x14ac, 0x0000, 0x2aaa, 0x0000, 0x3f00},
     {0x0030, (s16)0xebd1, 0x0552, 0x02c1, 0x0000, 0x09f4, 0x0000, 0x0301},
     {0x00fe, (s16)0xfaed, 0x02d9, 0x0ca4, 0x0000, 0x2000, 0x0000, 0x0204},
@@ -202,7 +202,7 @@ StandardEntry sVsMainArea0Objects[15] = {
     {0x0090, (s16)0xed72, (s16)0xfb82, (s16)0xf0ce, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 sVsMainArea0TexAnimTranslations[182] = {
+const fx32 s_vs_main_area0_tex_anim_translations[182] = {
     0x00000000, 0x00000089, 0x00000111, 0x0000019a, 0x00000222, 0x000002ab, 0x00000333, 0x000003bc,
     0x00000444, 0x000004cd, 0x00000555, 0x000005de, 0x00000666, 0x000006ef, 0x00000777, 0x00000800,
     0x00000889, 0x00000911, 0x0000099a, 0x00000a22, 0x00000aab, 0x00000b33, 0x00000bbc, 0x00000c44,

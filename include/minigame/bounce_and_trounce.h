@@ -8,36 +8,36 @@
 
 struct dScMgJump2_c : dScMgD3DBase_c {
     virtual ~dScMgJump2_c() {}
-    virtual void StartRound(int arg);
-    virtual int CanEndState(int mode);
+    virtual void start_round(int arg);
+    virtual int can_end_state(int mode);
 
-    void (dScMgJump2_c::*mState)();
-    dMgJump3DMario_c mPlayers[3];
-    Heyho mHeyhos[6];
-    Jump2Popup mPopups[0x10];
-    dExtSimpleModel_c mModel;
-    s32 mTextureOffsetT;
-    s32 mTextureScrollRate;
+    void (dScMgJump2_c::*m_state)();
+    dMgJump3DMario_c m_players[3];
+    Heyho m_heyhos[6];
+    Jump2Popup m_popups[0x10];
+    dExtSimpleModel_c m_model;
+    s32 m_texture_offset_t;
+    s32 m_texture_scroll_rate;
     u32 mParticleID;
     u8 pad_5a70[0x4];
-    s16 mStateTimer;
+    s16 m_state_timer;
     u16 pad_5a76;
 
     void State_Idle();
     void State_Result();
-    void State_End();
-    void BeginEnd();
+    void state_end();
+    void begin_end();
     void State_Play();
-    void BeginPlay();
+    void begin_play();
     void State_Intro();
-    void BeginIntro();
+    void begin_intro();
 
-    s32 InitResources();
-    s32 CleanupResources();
+    s32 init_resources();
+    s32 cleanup_resources();
     s32 Behavior();
     s32 Render();
 };
 
-typedef char dScMgJump2_c_size_must_be_0x5a78[sizeof(dScMgJump2_c) == 0x5a78 ? 1 : -1];
+typedef char DScMgJump2CSizeMustBe0x5a78[sizeof(dScMgJump2_c) == 0x5a78 ? 1 : -1];
 
 #endif

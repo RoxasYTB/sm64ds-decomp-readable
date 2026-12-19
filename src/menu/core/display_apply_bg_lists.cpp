@@ -2,7 +2,7 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu.h"
 
-void Ov007Display::ApplyBgLists() {
-    bgListMain->Apply();
-    bgListSub->Apply();
+void Ov007Display::apply_bg_lists() {
+    bg_list_main->apply();
+    bg_list_sub->apply();
 }

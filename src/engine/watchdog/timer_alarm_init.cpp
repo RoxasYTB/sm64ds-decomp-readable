@@ -1,6 +1,6 @@
 #include "engine/watchdog/hang_detector.h"
 
-OSAlarm *Alarm_Construct(OSAlarm *alarm) {
-    Alarm_Create(alarm);
+OSAlarm *alarm_construct(OSAlarm *alarm) {
+    alarm_create(alarm);
     return alarm;
 }

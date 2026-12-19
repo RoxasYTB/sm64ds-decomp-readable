@@ -2,10 +2,10 @@
 #define DSCMGCOIN_C_H
 #include "minigame/minigame_scene_base.h"
 
-struct dScMgCoin_Coin {
+struct DScMgCoinCoin {
     s32 x;
     s32 y;
-    s32 landY;
+    s32 land_y;
     s32 vy;
     u8 state;
 
@@ -13,23 +13,23 @@ struct dScMgCoin_Coin {
     u8 visible;
     u8 value;
 
-    u8 keepEmpty;
+    u8 keep_empty;
     u8 collected; 
     u8 bounces;
     u8 pad17;
 };
-typedef char dScMgCoin_Coin_size_must_be_0x18[sizeof(dScMgCoin_Coin) == 0x18 ? 1 : -1];
+typedef char DScMgCoinCoinSizeMustBe0x18[sizeof(DScMgCoinCoin) == 0x18 ? 1 : -1];
 
-struct dScMgCoin_Score {
+struct DScMgCoinScore {
     u16 total;
     u16 shown;
     u16 tick;
     u8 pad06[5];
     u8 running;
 };
-typedef char dScMgCoin_Score_size_must_be_0x0c[sizeof(dScMgCoin_Score) == 0x0c ? 1 : -1];
+typedef char DScMgCoinScoreSizeMustBe0x0c[sizeof(DScMgCoinScore) == 0x0c ? 1 : -1];
 
-struct dScMgCoin_Sparkle {
+struct DScMgCoinSparkle {
     s32 x;
     s32 y;
     s32 vx;
@@ -41,28 +41,28 @@ struct dScMgCoin_Sparkle {
     u8 sprite;
     u8 pad17;
 };
-typedef char dScMgCoin_Sparkle_size_must_be_0x18[sizeof(dScMgCoin_Sparkle) == 0x18 ? 1 : -1];
+typedef char DScMgCoinSparkleSizeMustBe0x18[sizeof(DScMgCoinSparkle) == 0x18 ? 1 : -1];
 
-struct dScMgCoin_Block {
+struct DScMgCoinBlock {
     s32 x;
     s32 y;
     s32 vx;
     s32 vy;
     u16 delay;
-    u16 animTimer;
+    u16 anim_timer;
     u8 row;
     u8 state;
     u8 visible;
     u8 active;
-    u8 animFrame;
+    u8 anim_frame;
     u8 hops;
     u8 stage;
 
     u8 coin;
 };
-typedef char dScMgCoin_Block_size_must_be_0x1c[sizeof(dScMgCoin_Block) == 0x1c ? 1 : -1];
+typedef char DScMgCoinBlockSizeMustBe0x1c[sizeof(DScMgCoinBlock) == 0x1c ? 1 : -1];
 
-struct dScMgCoin_Popup {
+struct DScMgCoinPopup {
     s32 x;
     s32 y;
     u16 timer;
@@ -71,13 +71,13 @@ struct dScMgCoin_Popup {
     u8 flag;
     u8 pad0e[2];
 };
-typedef char dScMgCoin_Popup_size_must_be_0x10[sizeof(dScMgCoin_Popup) == 0x10 ? 1 : -1];
+typedef char DScMgCoinPopupSizeMustBe0x10[sizeof(DScMgCoinPopup) == 0x10 ? 1 : -1];
 
-struct dScMgCoin_Caption {
+struct DScMgCoinCaption {
     s32 x;
     s32 y;
     u16 delay;
-    u16 frameTime;
+    u16 frame_time;
     u8 active;
     u8 state;
     u8 visible;
@@ -85,9 +85,9 @@ struct dScMgCoin_Caption {
     u8 frame;
     u8 pad11[3];
 };
-typedef char dScMgCoin_Caption_size_must_be_0x14[sizeof(dScMgCoin_Caption) == 0x14 ? 1 : -1];
+typedef char DScMgCoinCaptionSizeMustBe0x14[sizeof(DScMgCoinCaption) == 0x14 ? 1 : -1];
 
-struct dScMgCoin_Bouncer {
+struct DScMgCoinBouncer {
     s32 x;
     s32 y;
     s32 vx;
@@ -98,104 +98,104 @@ struct dScMgCoin_Bouncer {
     u8 shown;
     u8 sprite;
     u8 state;
-    u8 bouncesLeft;
+    u8 bounces_left;
     u8 stage;
     u8 pad1a[2];
 };
-typedef char dScMgCoin_Bouncer_size_must_be_0x1c[sizeof(dScMgCoin_Bouncer) == 0x1c ? 1 : -1];
+typedef char DScMgCoinBouncerSizeMustBe0x1c[sizeof(DScMgCoinBouncer) == 0x1c ? 1 : -1];
 
 struct dScMgCoin_c : dScMgBase_c {
     dScMgCoin_c();
     virtual ~dScMgCoin_c();
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void StartRound(int arg);
+    virtual void start_round(int arg);
 
-    void Bag_Draw();
-    void Bag_StateBounceDown(int i);
-    void Bag_StateParked(int index);
-    void Bag_StateRise(int index);
-    void Bag_Release();
-    void Bag_StateIdle(int);
-    void Bag_Update();
-    void Bag_Show();
-    void Bag_Hide();
-    void Caption_Finish();
-    void Caption_Trigger();
-    void Caption_Draw();
-    void Caption_StateLoop(int index);
-    void Caption_StateHidden(int index);
-    void Caption_StateBlink(int index);
-    void Caption_StateCountIn(int index);
-    void Caption_StateDelay(int index);
-    void Caption_Update();
-    void Caption_Show();
-    void Caption_Reset();
-    void DrawResultPrompt();
-    void DrawResultNumbers();
-    void Popup_UpdateAll();
-    void Popup_Spawn(int index);
-    void Sparkle_DrawAll();
-    void Sparkle_UpdateAll();
-    void Sparkle_Burst(int coinIndex);
-    void Popup_DrawAll();
-    void DrawScorePlayer();
-    void DrawScoreRival();
-    void Score_Update();
-    void DrawCoinValues();
-    void Coin_StateSettled(int);
-    void Coin_StateHop(int index);
-    void Coin_StateWaitTouch(int idx);
-    void Coin_UpdateAll();
-    void LayOutCoins();
-    void KickBlockUnderCoin(int id);
-    void DrawBlocks();
-    void Block_StateFallIn(int i);
-    void Block_StateResting(int);
-    void Block_StateDropOnCoin(int index);
-    void Block_StateWander(int i);
-    void Block_StateHopDown(int i);
-    void Block_StateWaiting(int i);
-    void Block_ClampToWalls(int idx);
-    void Block_UpdateAll();
-    void Block_Animate(int index);
-    void SpawnBlocks();
-    void ResetRound();
-    void Phase_StateResult();
-    void Phase_StateScoreDelay();
-    void Phase_StateSettle();
-    void Phase_StatePlay();
-    void Phase_StateIntro();
-    void Phase_StateIdle();
+    void bag_draw();
+    void bag_state_bounce_down(int i);
+    void bag_state_parked(int index);
+    void bag_state_rise(int index);
+    void bag_release();
+    void bag_state_idle(int);
+    void bag_update();
+    void bag_show();
+    void bag_hide();
+    void caption_finish();
+    void caption_trigger();
+    void caption_draw();
+    void caption_state_loop(int index);
+    void caption_state_hidden(int index);
+    void caption_state_blink(int index);
+    void caption_state_count_in(int index);
+    void caption_state_delay(int index);
+    void caption_update();
+    void caption_show();
+    void caption_reset();
+    void draw_result_prompt();
+    void draw_result_numbers();
+    void popup_update_all();
+    void popup_spawn(int index);
+    void sparkle_draw_all();
+    void sparkle_update_all();
+    void sparkle_burst(int coin_index);
+    void popup_draw_all();
+    void draw_score_player();
+    void draw_score_rival();
+    void score_update();
+    void draw_coin_values();
+    void coin_state_settled(int);
+    void coin_state_hop(int index);
+    void coin_state_wait_touch(int idx);
+    void coin_update_all();
+    void lay_out_coins();
+    void kick_block_under_coin(int id);
+    void draw_blocks();
+    void block_state_fall_in(int i);
+    void block_state_resting(int);
+    void block_state_drop_on_coin(int index);
+    void block_state_wander(int i);
+    void block_state_hop_down(int i);
+    void block_state_waiting(int i);
+    void block_clamp_to_walls(int idx);
+    void block_update_all();
+    void block_animate(int index);
+    void spawn_blocks();
+    void reset_round();
+    void phase_state_result();
+    void phase_state_score_delay();
+    void phase_state_settle();
+    void phase_state_play();
+    void phase_state_intro();
+    void phase_state_idle();
 
     static const int BLOCK_NUM = 40;
-    dScMgCoin_Block mBlocks[BLOCK_NUM];
+    DScMgCoinBlock m_blocks[BLOCK_NUM];
     static const int COIN_NUM = 24;
-    dScMgCoin_Coin mCoins[COIN_NUM];
+    DScMgCoinCoin m_coins[COIN_NUM];
     u32 pad_4d00;
     u32 pad_4d04;
-    dScMgCoin_Score mScore;
-    dScMgCoin_Sparkle mSparkles[0x20];
+    DScMgCoinScore m_score;
+    DScMgCoinSparkle m_sparkles[0x20];
     static const int POPUP_NUM = 24;
-    dScMgCoin_Popup mPopups[POPUP_NUM];
-    dScMgCoin_Caption mCaption[1];
-    dScMgCoin_Bouncer mBouncer[1];
-    s32 mSeed;
-    s32 mPhase;
-    s32 mCountdown;
+    DScMgCoinPopup m_popups[POPUP_NUM];
+    DScMgCoinCaption m_caption[1];
+    DScMgCoinBouncer m_bouncer[1];
+    s32 m_seed;
+    s32 m_phase;
+    s32 m_countdown;
     u32 pad_51d0;
-    s32 mPlayerScore;
+    s32 m_player_score;
     u8 pad_51d8[0x2];
-    u8 mWins;
-    u8 mWonLast;
-    u8 mUnusedMode;
+    u8 m_wins;
+    u8 m_won_last;
+    u8 m_unused_mode;
     u8 pad_51dd;
-    u8 mCaptionLatch;
+    u8 m_caption_latch;
 
-    u8 mClearedAll;
+    u8 m_cleared_all;
 };
 
-typedef char dScMgCoin_c_size_must_be_0x51e0[sizeof(dScMgCoin_c) == 0x51e0 ? 1 : -1];
+typedef char DScMgCoinCSizeMustBe0x51e0[sizeof(dScMgCoin_c) == 0x51e0 ? 1 : -1];
 
 #endif

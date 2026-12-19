@@ -5,19 +5,19 @@
 #include "menu/item/menu_item.h"
 
 void Ov007ItemNode::Update() {
-    int next = PickNextState();
-    item->state->requestedState = next;
-    item->UpdateState();
-    switch (item->state->currentState) {
+    int next = pick_next_state();
+    item->state->requested_state = next;
+    item->update_state();
+    switch (item->state->current_state) {
     case ITEM_SHOWN:
-        UpdateIdleEffects();
+        update_idle_effects();
         break;
     case ITEM_HIDDEN:
         break;
     case ITEM_PRESSED:
         break;
     case ITEM_SLIDE_IN:
-        PlayModeAnim();
+        play_mode_anim();
         break;
     case ITEM_SLIDE_OUT:
         break;
@@ -28,7 +28,7 @@ void Ov007ItemNode::Update() {
     case ITEM_SLIDE_OUT_AND_BACK:
         break;
     }
-    UpdateWiggle();
+    update_wiggle();
     node->x = item->posX;
     node->y = item->posY;
     node->visible = item->visible;

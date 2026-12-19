@@ -2,9 +2,9 @@
 #include "engine/animation/texture_pattern_anim_file.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Model_StartTexPatternAnim(Ov007Model *model, int i, int startFrame) {
-    struct BTP_File *btp = model->texSeqAnims[i];
+void model_start_tex_pattern_anim(Ov007Model *model, int i, int start_frame) {
+    struct BTPFile *btp = model->tex_seq_anims[i];
     if (btp == 0)
         return;
-    model->texSeqAnim->Start(i, 1, btp->numFrames, startFrame, ANIM_SPEED_NORMAL);
+    model->tex_seq_anim->Start(i, 1, btp->num_frames, start_frame, ANIM_SPEED_NORMAL);
 }

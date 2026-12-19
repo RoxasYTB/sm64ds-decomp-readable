@@ -8,55 +8,55 @@ enum {
     ASSET_TEST_MAP_B_KCL = 0x07da,
 };
 
-extern ObjTable sTestMapBArea0ObjTable;
-extern ObjTable sTestMapBObjTable;
-extern ObjSubTable sTestMapBArea0ObjSubTables[1];
-extern Area sTestMapBAreas[1];
-extern ObjSubTable sTestMapBObjSubTables[3];
-extern LevelRec sTestMapBLevelInfo;
-extern CLPS_Block sTestMapBClps;
-extern struct PathDef sTestMapBPaths[10];
-extern StandardEntry sTestMapBEntrances[4];
-extern StandardEntry sTestMapBArea0Objects[10];
-extern PathNode sTestMapBPathNodes[64];
+extern ObjTable s_test_map_b_area0_obj_table;
+extern ObjTable s_test_map_b_obj_table;
+extern ObjSubTable s_test_map_b_area0_obj_sub_tables[1];
+extern Area s_test_map_b_areas[1];
+extern ObjSubTable s_test_map_b_obj_sub_tables[3];
+extern LevelRec s_test_map_b_level_info;
+extern CLPSBlock s_test_map_b_clps;
+extern struct PathDef s_test_map_b_paths[10];
+extern StandardEntry s_test_map_b_entrances[4];
+extern StandardEntry s_test_map_b_area0_objects[10];
+extern PathNode s_test_map_b_path_nodes[64];
 
-ObjSubTable sTestMapBArea0ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 10, {0, 0}, &sTestMapBArea0Objects[0]},
+ObjSubTable s_test_map_b_area0_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 10, {0, 0}, &s_test_map_b_area0_objects[0]},
 };
 
-ObjTable sTestMapBObjTable = {0x0003, {0x00, 0x00}, &sTestMapBObjSubTables[0]};
+ObjTable s_test_map_b_obj_table = {0x0003, {0x00, 0x00}, &s_test_map_b_obj_sub_tables[0]};
 
-ObjTable sTestMapBArea0ObjTable = {0x0001, {0x00, 0x00}, &sTestMapBArea0ObjSubTables[0]};
+ObjTable s_test_map_b_area0_obj_table = {0x0001, {0x00, 0x00}, &s_test_map_b_area0_obj_sub_tables[0]};
 
-Area sTestMapBAreas[1] = {
-    {(struct ObjTable *)&sTestMapBArea0ObjTable, 0, (s8)0xff, {0x00, 0x00, 0x00}}};
+Area s_test_map_b_areas[1] = {
+    {(struct ObjTable *)&s_test_map_b_area0_obj_table, 0, (s8)0xff, {0x00, 0x00, 0x00}}};
 
-ObjSubTable sTestMapBObjSubTables[3] = {
-    {LVL_OBJ_PATH_NODE, 64, {0, 0}, &sTestMapBPathNodes[0]},
-    {LVL_OBJ_PATH, 10, {0, 0}, &sTestMapBPaths[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sTestMapBEntrances[0]},
+ObjSubTable s_test_map_b_obj_sub_tables[3] = {
+    {LVL_OBJ_PATH_NODE, 64, {0, 0}, &s_test_map_b_path_nodes[0]},
+    {LVL_OBJ_PATH, 10, {0, 0}, &s_test_map_b_paths[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_test_map_b_entrances[0]},
 };
 
-LevelRec sTestMapBLevelInfo = {(struct CLPS_Block *)&sTestMapBClps,
-                                (struct ObjTable *)&sTestMapBObjTable,
+LevelRec s_test_map_b_level_info = {(struct CLPSBlock *)&s_test_map_b_clps,
+                                (struct ObjTable *)&s_test_map_b_obj_table,
                                 ASSET_TEST_MAP_B_ALL_BMD,
                                 ASSET_TEST_MAP_B_KCL,
                                 0x0000,
                                 0x0000,
-                                (struct Area *)&sTestMapBAreas[0],
+                                (struct Area *)&s_test_map_b_areas[0],
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000002f};
 
-CLPS_Block sTestMapBClps = {
+CLPSBlock s_test_map_b_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-struct PathDef sTestMapBPaths[10] = {
+struct PathDef s_test_map_b_paths[10] = {
     {0x0000, 0x06, 0xff, 0xff, 0x7f}, {0x0006, 0x06, 0xff, 0xff, 0x7f},
     {0x000c, 0x06, 0xff, 0xff, 0x7f}, {0x0012, 0x06, 0xff, 0xff, 0x7f},
     {0x0018, 0x06, 0xff, 0xff, 0x7f}, {0x001e, 0x06, 0xff, 0xff, 0x7f},
@@ -64,14 +64,14 @@ struct PathDef sTestMapBPaths[10] = {
     {0x0030, 0x08, 0xff, 0xff, 0x7f}, {0x0038, 0x08, 0xff, 0xff, 0x7f},
 };
 
-StandardEntry sTestMapBEntrances[4] = {
+StandardEntry s_test_map_b_entrances[4] = {
     {0x0000, (s16)0xfd12, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
     {0x0000, (s16)0xff06, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
     {0x0000, 0x00fa, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
     {0x0000, 0x02ee, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
 };
 
-StandardEntry sTestMapBArea0Objects[10] = {
+StandardEntry s_test_map_b_area0_objects[10] = {
     {0x00f2, (s16)0xf92a, 0x0000, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0x0003},
     {0x00f2, (s16)0xfd12, 0x0000, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0x0103},
     {0x00f2, 0x00fa, 0x0000, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0x0803},
@@ -84,7 +84,7 @@ StandardEntry sTestMapBArea0Objects[10] = {
     {0x00f2, 0x08ca, 0x0000, 0x02ee, 0x0000, 0x0000, 0x0000, 0x0703},
 };
 
-PathNode sTestMapBPathNodes[64] = {
+PathNode s_test_map_b_path_nodes[64] = {
     {(s16)0xf92a, 0x0000, (s16)0xfd12}, {(s16)0xf92a, 0x0000, (s16)0xff06},
     {(s16)0xfce0, 0x0000, (s16)0xff06}, {(s16)0xfce0, 0x0000, (s16)0xff06},
     {(s16)0xf92a, 0x0000, (s16)0xff06}, {(s16)0xf92a, 0x0000, (s16)0xfd12},

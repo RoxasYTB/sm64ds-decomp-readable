@@ -1,4 +1,4 @@
-enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
+enum DAObjRcHaneAssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 
 #include "game/actor/spawn_params.h"
 #include "game/game_common.h"
@@ -18,78 +18,78 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 #define OBJ_RC_HANE_PITCH_SWING 0x800
 #define OBJ_RC_HANE_SOUND_FRAMES 64
 
-extern ModelFile gRcHaneModelFile;
+extern ModelFile g_rc_hane_model_file;
 
-daObjRc_Hane_c *daObjRc_Hane_c_classInit() {
+daObjRc_Hane_c *da_obj_rc_hane_c_class_init() {
     return new daObjRc_Hane_c();
 }
 
-s32 daObjRc_Hane_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(gRcHaneModelFile);
-    mModel.SetFile(file, 1, -1);
+s32 daObjRc_Hane_c::init_resources() {
+    BMDFile *file = dExtSimpleModel_c::load_file(g_rc_hane_model_file);
+    m_model.set_file(file, 1, -1);
 
-    mReverseMotion = param1 & 1;
-    mPlaySound = (param1 >> 8) & 1;
-    if (mReverseMotion != 0) {
-        mAngle.x += OBJ_RC_HANE_MIRROR_PITCH;
-        mAngle.y += DEG(180);
-        mAngle.z += DEG(180);
+    m_reverse_motion = param1 & 1;
+    m_play_sound = (param1 >> 8) & 1;
+    if (m_reverse_motion != 0) {
+        m_angle.x += OBJ_RC_HANE_MIRROR_PITCH;
+        m_angle.y += DEG(180);
+        m_angle.z += DEG(180);
     }
 
-    mBaseAngleX = mAngle.x;
-    mBaseAngleY = mAngle.y;
-    mBaseAngleZ = mAngle.z;
+    m_base_angle_x = m_angle.x;
+    m_base_angle_y = m_angle.y;
+    m_base_angle_z = m_angle.z;
     mFrame = 0;
     return 1;
 }
 
 s32 daObjRc_Hane_c::Behavior() {
     s16 a = mFrame << 10;
-    if (mReverseMotion == 0) {
-        mAngle.y = mBaseAngleY + FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
-        mAngle.x = mBaseAngleX + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
+    if (m_reverse_motion == 0) {
+        m_angle.y = m_base_angle_y + FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
+        m_angle.x = m_base_angle_x + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
     } else {
-        mAngle.y = mBaseAngleY - FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
-        mAngle.x = mBaseAngleX + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
+        m_angle.y = m_base_angle_y - FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
+        m_angle.x = m_base_angle_x + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
     }
 
     mFrame++;
 
-    if (mPlaySound != 0) {
+    if (m_play_sound != 0) {
         if (mFrame == OBJ_RC_HANE_SOUND_FRAMES) {
-            Sound::PlayBank3(NCS_SE_SCT_SHIP_ROW, mCamSpacePos);
+            Sound::play_bank3(NCS_SE_SCT_SHIP_ROW, m_cam_space_pos);
             mFrame = 0;
         }
     }
 
-    UpdateModelTransform();
+    update_model_transform();
     return 1;
 }
 
 s32 daObjRc_Hane_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-void daObjRc_Hane_c::UpdateModelTransform() {
+void daObjRc_Hane_c::update_model_transform() {
     Vector3 v;
 
-    Vec3_Asr(&v, &mPos, OBJ_RC_HANE_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
+    vec3_asr(&v, &m_pos, OBJ_RC_HANE_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
 
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
-    Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
+    matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
 
-    mModel.mat4x3 = gScratchMtx;
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-s32 daObjRc_Hane_c::CleanupResources() {
-    gRcHaneModelFile.Release();
+s32 daObjRc_Hane_c::cleanup_resources() {
+    g_rc_hane_model_file.Release();
     return 1;
 }
 
-ModelFile gRcHaneModelFile(ASSET_RC_HANE_BMD);
+ModelFile g_rc_hane_model_file(ASSET_RC_HANE_BMD);
 
-extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_RC_HANE = {
-    daObjRc_Hane_c_classInit, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000};
+extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_rc_hane = {
+    da_obj_rc_hane_c_class_init, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000};

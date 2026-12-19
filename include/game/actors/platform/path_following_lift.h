@@ -8,25 +8,25 @@
 #include "engine/model/model_shadow.h"
 
 struct daObjPathLift_c : dPathLiftActor_c {
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMat;
-    u32 mSoundHandle;
-    s32 mGroundY;
-    u8 mTimer;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_mat;
+    u32 m_sound_handle;
+    s32 m_ground_y;
+    u8 m_timer;
 
     virtual ~daObjPathLift_c() {}
 
-    int InitResources();
-    int CleanupResources();
+    int init_resources();
+    int cleanup_resources();
     int Behavior();
     int Render();
 
-    int UpdateModelMatrix();
+    int update_model_matrix();
 
-    void UpdateShadow();
+    void update_shadow();
 };
 
-typedef char daObjPathLift_c_size_must_be_0x4b4[sizeof(daObjPathLift_c) == 0x4b4 ? 1 : -1];
+typedef char DaObjPathLiftCSizeMustBe0x4b4[sizeof(daObjPathLift_c) == 0x4b4 ? 1 : -1];
 
 #endif
 

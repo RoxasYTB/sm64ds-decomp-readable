@@ -11,53 +11,53 @@ enum {
     ASSET_KAIZOKU_IRIE_ICL_BIN = 0x0763,
 };
 
-extern const fx32 sKaizokuIrieArea0TexAnimScales[1];
-extern const u16 sKaizokuIrieArea0TexAnimRotations[1];
-extern const BTAMaterialRecord sKaizokuIrieArea0TexAnimMaterials[1];
-extern const fx32 sKaizokuIrieArea0TexAnimTranslations[91];
-extern u16 sKaizokuIrieMinimapTiles[1];
-extern u32 sKaizokuIrieStarCamera[1];
-extern ObjTable sKaizokuIrieObjTable;
-extern char sKaizokuIrieArea0TexAnimMaterialName[8];
-extern ObjTable sKaizokuIrieArea0ObjTable;
-extern Area sKaizokuIrieAreas[1];
-extern struct PathDef sKaizokuIriePaths[2];
-extern ExitEntry sKaizokuIrieExits[1];
-extern StandardEntry sKaizokuIrieArea0Star7Objects[1];
-extern FogEntry sKaizokuIrieFog[2];
-extern StandardEntry sKaizokuIrieArea0Star6Objects[1];
-extern StandardEntry sKaizokuIrieArea0Star4Objects[1];
-extern ViewEntry sKaizokuIrieViews[1];
-extern BTA_File sKaizokuIrieArea0TexAnim;
-extern LevelRec sKaizokuIrieLevelInfo;
-extern CLPS_Block sObjKiFuneClps0;
-extern CLPS_Block sObjKiHasiraClps;
-extern CLPS_Block sKiHasiraDaiClpsBlock;
-extern CLPS_Block sSlideBoxClps;
-extern StandardEntry sKaizokuIrieArea0Star1Objects[2];
-extern CLPS_Block sObjKiItaClps;
-extern StandardEntry sKaizokuIrieArea0Star3Objects[2];
-extern StandardEntry sKaizokuIrieArea0Star5Objects[2];
-extern CLPS_Block sObjKiFuneClps1;
-extern StandardEntry sKaizokuIrieArea0Star2Objects[2];
-extern CLPS_Block sKiIwaClpsBlock;
-extern StandardEntry sKaizokuIrieEntrances[4];
-extern ObjSubTable sKaizokuIrieObjSubTables[8];
-extern ObjSubTable sKaizokuIrieArea0ObjSubTables[9];
-extern CLPS_Block128 sKaizokuIrieClps;
-extern PathNode sKaizokuIriePathNodes[22];
-extern SimpleEntry sKaizokuIrieArea0SimpleObjects[92];
-extern StandardEntry sKaizokuIrieArea0Objects[108];
+extern const fx32 s_kaizoku_irie_area0_tex_anim_scales[1];
+extern const u16 s_kaizoku_irie_area0_tex_anim_rotations[1];
+extern const BTAMaterialRecord s_kaizoku_irie_area0_tex_anim_materials[1];
+extern const fx32 s_kaizoku_irie_area0_tex_anim_translations[91];
+extern u16 s_kaizoku_irie_minimap_tiles[1];
+extern u32 s_kaizoku_irie_star_camera[1];
+extern ObjTable s_kaizoku_irie_obj_table;
+extern char s_kaizoku_irie_area0_tex_anim_material_name[8];
+extern ObjTable s_kaizoku_irie_area0_obj_table;
+extern Area s_kaizoku_irie_areas[1];
+extern struct PathDef s_kaizoku_irie_paths[2];
+extern ExitEntry s_kaizoku_irie_exits[1];
+extern StandardEntry s_kaizoku_irie_area0_star7_objects[1];
+extern FogEntry s_kaizoku_irie_fog[2];
+extern StandardEntry s_kaizoku_irie_area0_star6_objects[1];
+extern StandardEntry s_kaizoku_irie_area0_star4_objects[1];
+extern ViewEntry s_kaizoku_irie_views[1];
+extern BTAFile s_kaizoku_irie_area0_tex_anim;
+extern LevelRec s_kaizoku_irie_level_info;
+extern CLPSBlock s_obj_ki_fune_clps0;
+extern CLPSBlock s_obj_ki_hasira_clps;
+extern CLPSBlock s_ki_hasira_dai_clps_block;
+extern CLPSBlock s_slide_box_clps;
+extern StandardEntry s_kaizoku_irie_area0_star1_objects[2];
+extern CLPSBlock s_obj_ki_ita_clps;
+extern StandardEntry s_kaizoku_irie_area0_star3_objects[2];
+extern StandardEntry s_kaizoku_irie_area0_star5_objects[2];
+extern CLPSBlock s_obj_ki_fune_clps1;
+extern StandardEntry s_kaizoku_irie_area0_star2_objects[2];
+extern CLPSBlock s_ki_iwa_clps_block;
+extern StandardEntry s_kaizoku_irie_entrances[4];
+extern ObjSubTable s_kaizoku_irie_obj_sub_tables[8];
+extern ObjSubTable s_kaizoku_irie_area0_obj_sub_tables[9];
+extern CLPSBlock128 s_kaizoku_irie_clps;
+extern PathNode s_kaizoku_irie_path_nodes[22];
+extern SimpleEntry s_kaizoku_irie_area0_simple_objects[92];
+extern StandardEntry s_kaizoku_irie_area0_objects[108];
 
-const fx32 sKaizokuIrieArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_kaizoku_irie_area0_tex_anim_scales[1] = {0x00001000};
 
-const u16 sKaizokuIrieArea0TexAnimRotations[1] = {0x0000};
+const u16 s_kaizoku_irie_area0_tex_anim_rotations[1] = {0x0000};
 
-const BTAMaterialRecord sKaizokuIrieArea0TexAnimMaterials[1] = {
-    {0xffff, 0x0000, (char *)&sKaizokuIrieArea0TexAnimMaterialName, {1, 0}, {1, 0}, {1, 0}, {91, 0}, {91, 0}},
+const BTAMaterialRecord s_kaizoku_irie_area0_tex_anim_materials[1] = {
+    {0xffff, 0x0000, (char *)&s_kaizoku_irie_area0_tex_anim_material_name, {1, 0}, {1, 0}, {1, 0}, {91, 0}, {91, 0}},
 };
 
-const fx32 sKaizokuIrieArea0TexAnimTranslations[91] = {
+const fx32 s_kaizoku_irie_area0_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -71,175 +71,175 @@ const fx32 sKaizokuIrieArea0TexAnimTranslations[91] = {
     0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
     0x00000fa5, 0x00000fd2, 0x00001000};
 
-u16 sKaizokuIrieMinimapTiles[1] = {0x0760};
+u16 s_kaizoku_irie_minimap_tiles[1] = {0x0760};
 
-u32 sKaizokuIrieStarCamera[1] = {0x00000004};
+u32 s_kaizoku_irie_star_camera[1] = {0x00000004};
 
-ObjTable sKaizokuIrieObjTable = {0x0008, {0x00, 0x00}, (void *)&sKaizokuIrieObjSubTables};
+ObjTable s_kaizoku_irie_obj_table = {0x0008, {0x00, 0x00}, (void *)&s_kaizoku_irie_obj_sub_tables};
 
-char sKaizokuIrieArea0TexAnimMaterialName[8] = "ki_mizu";
+char s_kaizoku_irie_area0_tex_anim_material_name[8] = "ki_mizu";
 
-ObjTable sKaizokuIrieArea0ObjTable = {0x0009, {0x00, 0x00}, (void *)&sKaizokuIrieArea0ObjSubTables};
+ObjTable s_kaizoku_irie_area0_obj_table = {0x0009, {0x00, 0x00}, (void *)&s_kaizoku_irie_area0_obj_sub_tables};
 
-Area sKaizokuIrieAreas[1] = {
-    {(struct ObjTable *)&sKaizokuIrieArea0ObjTable,
-     (void *)&sKaizokuIrieArea0TexAnim,
+Area s_kaizoku_irie_areas[1] = {
+    {(struct ObjTable *)&s_kaizoku_irie_area0_obj_table,
+     (void *)&s_kaizoku_irie_area0_tex_anim,
      0x00,
      {0x00, 0xa0, 0x0f}},
 };
 
-struct PathDef sKaizokuIriePaths[2] = {
+struct PathDef s_kaizoku_irie_paths[2] = {
     {0x0000, 0x09, 0xff, 0xff, 0xff},
     {0x0009, 0x0d, 0xff, 0xff, 0xff},
 };
 
-ExitEntry sKaizokuIrieExits[1] = {
+ExitEntry s_kaizoku_irie_exits[1] = {
     {0x15ae, (s16)0xed0e, 0x0753, (s16)0xe71d, (s16)0xf8e4,
      {SUBLEVEL_KAIZOKU_SHIP, 0x00, 0xff, 0x33}},
 };
 
-StandardEntry sKaizokuIrieArea0Star7Objects[1] = {
+StandardEntry s_kaizoku_irie_area0_star7_objects[1] = {
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x1004},
 };
 
-FogEntry sKaizokuIrieFog[2] = {
+FogEntry s_kaizoku_irie_fog[2] = {
     {0x01, {0x57, 0x87, 0xba}, 0x2af8, 0xb3b0},
     {0x01, {0x00, 0x70, 0xc0}, 0x0000, 0x9470},
 };
 
-StandardEntry sKaizokuIrieArea0Star6Objects[1] = {
+StandardEntry s_kaizoku_irie_area0_star6_objects[1] = {
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x1004},
 };
 
-StandardEntry sKaizokuIrieArea0Star4Objects[1] = {
+StandardEntry s_kaizoku_irie_area0_star4_objects[1] = {
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x1004},
 };
 
-ViewEntry sKaizokuIrieViews[1] = {
+ViewEntry s_kaizoku_irie_views[1] = {
     {0x02, 0xff, (s16)0xe638, 0x04b0, (s16)0xfd44, {0x00, 0x00}, 0x2000, 0x0000},
 };
 
-BTA_File sKaizokuIrieArea0TexAnim = {0x005b,
+BTAFile s_kaizoku_irie_area0_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sKaizokuIrieArea0TexAnimScales,
-                                (u16 *)&sKaizokuIrieArea0TexAnimRotations,
-                                (fx32 *)&sKaizokuIrieArea0TexAnimTranslations,
+                                (fx32 *)&s_kaizoku_irie_area0_tex_anim_scales,
+                                (u16 *)&s_kaizoku_irie_area0_tex_anim_rotations,
+                                (fx32 *)&s_kaizoku_irie_area0_tex_anim_translations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sKaizokuIrieArea0TexAnimMaterials};
+                                (BTAMaterialRecord *)&s_kaizoku_irie_area0_tex_anim_materials};
 
-LevelRec sKaizokuIrieLevelInfo = {(struct CLPS_Block *)&sKaizokuIrieClps,
-                                (struct ObjTable *)&sKaizokuIrieObjTable,
+LevelRec s_kaizoku_irie_level_info = {(struct CLPSBlock *)&s_kaizoku_irie_clps,
+                                (struct ObjTable *)&s_kaizoku_irie_obj_table,
                                 ASSET_KAIZOKU_IRIE_ALL_BMD,
                                 ASSET_KAIZOKU_IRIE_KCL,
                                 ASSET_KAIZOKU_IRIE_ICG_BIN,
                                 ASSET_KAIZOKU_IRIE_ICL_BIN,
-                                (struct Area *)&sKaizokuIrieAreas,
+                                (struct Area *)&s_kaizoku_irie_areas,
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000003f};
 
-CLPS_Block sObjKiFuneClps0 = {
+CLPSBlock s_obj_ki_fune_clps0 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjKiHasiraClps = {
+CLPSBlock s_obj_ki_hasira_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKiHasiraDaiClpsBlock = {
+CLPSBlock s_ki_hasira_dai_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sSlideBoxClps = {
+CLPSBlock s_slide_box_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sKaizokuIrieArea0Star1Objects[2] = {
+StandardEntry s_kaizoku_irie_area0_star1_objects[2] = {
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x2004},
     {0x0014, (s16)0xec14, 0x044c, (s16)0xff06, 0x00ff, (s16)0xd556, 0x0000, 0x0b26},
 };
 
-CLPS_Block sObjKiItaClps = {
+CLPSBlock s_obj_ki_ita_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sKaizokuIrieArea0Star3Objects[2] = {
+StandardEntry s_kaizoku_irie_area0_star3_objects[2] = {
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x2004},
     {0x0014, (s16)0xec14, 0x044c, (s16)0xff06, 0x00ff, (s16)0xd556, 0x0000, 0x0b26},
 };
 
-StandardEntry sKaizokuIrieArea0Star5Objects[2] = {
+StandardEntry s_kaizoku_irie_area0_star5_objects[2] = {
     {0x0014, 0x12ff, 0x05dc, 0x17f5, 0x0003, (s16)0xaaab, 0x0000, 0xffff},
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x1004},
 };
 
-CLPS_Block sObjKiFuneClps1 = {
+CLPSBlock s_obj_ki_fune_clps1 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sKaizokuIrieArea0Star2Objects[2] = {
+StandardEntry s_kaizoku_irie_area0_star2_objects[2] = {
     {0x00fe, 0x0ed8, (s16)0xec78, 0x0672, 0x0000, 0x1555, 0x0000, 0x2004},
     {0x0014, (s16)0xec14, 0x044c, (s16)0xff06, 0x00ff, (s16)0xd556, 0x0000, 0x0b26},
 };
 
-CLPS_Block sKiIwaClpsBlock = {
+CLPSBlock s_ki_iwa_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sKaizokuIrieEntrances[4] = {
+StandardEntry s_kaizoku_irie_entrances[4] = {
     {0x0000, (s16)0xe85e, 0x0af0, (s16)0xff06, 0x0000, 0x2aaa, 0x0000, 0x0500},
     {0x0000, (s16)0xe796, 0x044c, (s16)0xfe0c, 0x0000, 0x1c71, 0x0000, 0x0000},
     {0x0000, (s16)0xe700, 0x044c, (s16)0xfea2, 0x0000, 0x1c71, 0x0000, 0x0000},
     {0x0000, (s16)0xe66a, 0x044c, (s16)0xff38, 0x0000, 0x1c71, 0x0000, 0x0000},
 };
 
-ObjSubTable sKaizokuIrieObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 22, {0, 0}, (void *)&sKaizokuIriePathNodes},
-    {LVL_OBJ_PATH, 2, {0, 0}, (void *)&sKaizokuIriePaths},
-    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sKaizokuIrieViews},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sKaizokuIrieMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sKaizokuIrieEntrances},
-    {LVL_OBJ_FOG, 2, {0, 0}, (void *)&sKaizokuIrieFog},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sKaizokuIrieStarCamera},
-    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sKaizokuIrieExits},
+ObjSubTable s_kaizoku_irie_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 22, {0, 0}, (void *)&s_kaizoku_irie_path_nodes},
+    {LVL_OBJ_PATH, 2, {0, 0}, (void *)&s_kaizoku_irie_paths},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&s_kaizoku_irie_views},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_kaizoku_irie_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&s_kaizoku_irie_entrances},
+    {LVL_OBJ_FOG, 2, {0, 0}, (void *)&s_kaizoku_irie_fog},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_kaizoku_irie_star_camera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&s_kaizoku_irie_exits},
 };
 
-ObjSubTable sKaizokuIrieArea0ObjSubTables[9] = {
-    {LVL_OBJ_STANDARD, 108, {0, 0}, (void *)&sKaizokuIrieArea0Objects},
-    {LVL_OBJ_SIMPLE, 92, {0, 0}, (void *)&sKaizokuIrieArea0SimpleObjects},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star1Objects},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star2Objects},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star3Objects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sKaizokuIrieArea0Star4Objects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star5Objects},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sKaizokuIrieArea0Star6Objects},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sKaizokuIrieArea0Star7Objects},
+ObjSubTable s_kaizoku_irie_area0_obj_sub_tables[9] = {
+    {LVL_OBJ_STANDARD, 108, {0, 0}, (void *)&s_kaizoku_irie_area0_objects},
+    {LVL_OBJ_SIMPLE, 92, {0, 0}, (void *)&s_kaizoku_irie_area0_simple_objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_kaizoku_irie_area0_star1_objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_kaizoku_irie_area0_star2_objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_kaizoku_irie_area0_star3_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_kaizoku_irie_area0_star4_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_kaizoku_irie_area0_star5_objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_kaizoku_irie_area0_star6_objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_kaizoku_irie_area0_star7_objects},
 };
 
-CLPS_Block128 sKaizokuIrieClps = {
+CLPSBlock128 s_kaizoku_irie_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x000d,
@@ -260,7 +260,7 @@ CLPS_Block128 sKaizokuIrieClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-PathNode sKaizokuIriePathNodes[22] = {
+PathNode s_kaizoku_irie_path_nodes[22] = {
     {0x0c32, (s16)0xf31c, 0x0a59}, {0x0c9e, (s16)0xf31c, 0x0eba}, {0x0ff4, (s16)0xf31c, 0x11f3},
     {0x1518, (s16)0xf31c, 0x1162}, {0x1806, (s16)0xf31c, 0x0b54}, {0x17c5, (s16)0xf31c, 0x0690},
     {0x1518, (s16)0xf31c, 0x03e7}, {0x10fe, (s16)0xf31c, 0x03b6}, {0x0e10, (s16)0xf31c, 0x05fc},
@@ -271,7 +271,7 @@ PathNode sKaizokuIriePathNodes[22] = {
     {0x1a1d, (s16)0xf404, 0x08f4},
 };
 
-SimpleEntry sKaizokuIrieArea0SimpleObjects[92] = {
+SimpleEntry s_kaizoku_irie_area0_simple_objects[92] = {
     {0xe225, (s16)0xf95c, (s16)0xfd51, 0x0f0a},
     {0xe225, (s16)0xf95c, (s16)0xfd51, 0x1162},
     {0xe225, (s16)0xf830, (s16)0xfd51, 0x1036},
@@ -366,7 +366,7 @@ SimpleEntry sKaizokuIrieArea0SimpleObjects[92] = {
     {0x443f, 0x1a2c, (s16)0xf18c, 0x087f},
 };
 
-StandardEntry sKaizokuIrieArea0Objects[108] = {
+StandardEntry s_kaizoku_irie_area0_objects[108] = {
     {0x002b, 0x089a, 0x05dc, 0x19fd, 0x0000, 0x2000, 0x0000, 0x3c02},
     {0x0054, (s16)0xf9c0, (s16)0xfc2c, 0x128e, 0x0000, 0x0000, 0x0000, 0x0010},
     {0x0031, 0x0283, 0x0b86, 0x0ca2, 0x0000, 0x0000, 0x0000, 0x00f3},

@@ -4,47 +4,47 @@
 #include "base_types.h"
 
 typedef struct BTPNameRecord {
-    u16 resourceId;
+    u16 resource_id;
     u16 pad_02;
     char *name;
 } BTPNameRecord;
 
 typedef struct BTPSeqRecord {
-    u16 materialId;
+    u16 material_id;
     u16 pad_02;
     char *name;
-    u16 numKeys;
-    u16 firstKey;
+    u16 num_keys;
+    u16 first_key;
 } BTPSeqRecord;
 
-typedef struct BTP_File {
-    u16 numFrames;
-    u16 numTexRecords;
-    BTPNameRecord *texRecords;
-    u16 numPalRecords;
+typedef struct BTPFile {
+    u16 num_frames;
+    u16 num_tex_records;
+    BTPNameRecord *tex_records;
+    u16 num_pal_records;
     u16 pad_0a;
-    BTPNameRecord *palRecords;
-    u16 *keyFrames;
-    u16 *keyTexIndices;
-    u16 *keyPalIndices;
-    u16 numSeqRecords;
+    BTPNameRecord *pal_records;
+    u16 *key_frames;
+    u16 *key_tex_indices;
+    u16 *key_pal_indices;
+    u16 num_seq_records;
     u16 pad_1e;
-    BTPSeqRecord *seqRecords;
-} BTP_File;
+    BTPSeqRecord *seq_records;
+} BTPFile;
 
-typedef char BTPNameRecord_size_must_be_8[sizeof(BTPNameRecord) == 8 ? 1 : -1];
-typedef char BTPSeqRecord_size_must_be_0xc[sizeof(BTPSeqRecord) == 0xc ? 1 : -1];
-typedef char BTP_File_size_must_be_0x24[sizeof(BTP_File) == 0x24 ? 1 : -1];
+typedef char BTPNameRecordSizeMustBe8[sizeof(BTPNameRecord) == 8 ? 1 : -1];
+typedef char BTPSeqRecordSizeMustBe0xc[sizeof(BTPSeqRecord) == 0xc ? 1 : -1];
+typedef char BTPFileSizeMustBe0x24[sizeof(BTPFile) == 0x24 ? 1 : -1];
 
 struct ModelComponents;
-struct BMD_File;
+struct BMDFile;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void BTP_ApplyFrame(struct ModelComponents *model, struct BTP_File *file, unsigned int frame);
-void BTP_BindToModel(struct BMD_File *model, BTP_File *file);
+void btp_apply_frame(struct ModelComponents *model, struct BTPFile *file, unsigned int frame);
+void btp_bind_to_model(struct BMDFile *model, BTPFile *file);
 
 #ifdef __cplusplus
 }

@@ -26,16 +26,16 @@
 #define FEATHER_SHADOW_ALPHA 0xf
 #define FEATHER_SHADOW_SHRINK 0x180
 
-extern ModelFile gFeatherModelFile;
-extern unsigned char gGameMode;
-extern dCamera_c *gCamera;
+extern ModelFile g_feather_model_file;
+extern unsigned char g_game_mode;
+extern dCamera_c *g_camera;
 
-daFeather_c *daFeather_c_classInit(void) {
+daFeather_c *da_feather_c_class_init(void) {
     return new daFeather_c();
 }
 
-extern "C" SpawnInfo<daFeather_c> g_profile_FEATHER = {
-    daFeather_c_classInit,
+extern "C" SpawnInfo<daFeather_c> g_profile_feather = {
+    da_feather_c_class_init,
     0x0159,
     0x0159,
     0x00000002,
@@ -45,132 +45,132 @@ extern "C" SpawnInfo<daFeather_c> g_profile_FEATHER = {
     0x01000000,
 };
 
-int daFeather_c::InitResources() {
-    BMD_File *bmd;
+int daFeather_c::init_resources() {
+    BMDFile *bmd;
     int b;
 
-    bmd = dExtSimpleModel_c::LoadFile(gFeatherModelFile);
-    if (!mModel.SetFile(bmd, 1, 1))
+    bmd = dExtSimpleModel_c::load_file(g_feather_model_file);
+    if (!m_model.set_file(bmd, 1, 1))
         return 0;
-    if (!mShadowModel.InitCylinder())
+    if (!m_shadow_model.init_cylinder())
         return 0;
 
-    mVertAccel = -FEATHER_FALL_ACCEL;
-    mTerminalVelocity = -FX32_CONST(40);
-    mdCcAc_c.Init(this, FX32_CONST(110), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
-    UpdateModelAndShadow();
-    mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(10), 0, 0);
+    m_vert_accel = -FEATHER_FALL_ACCEL;
+    m_terminal_velocity = -FX32_CONST(40);
+    md_cc_ac_c.Init(this, FX32_CONST(110), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    update_model_and_shadow();
+    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(10), 0, 0);
 
-    mAngle.x = DEG(90);
-    mAngle.z = -DEG(90);
-    b = (gGameMode == GAME_MODE_VS);
+    m_angle.x = DEG(90);
+    m_angle.z = -DEG(90);
+    b = (g_game_mode == GAME_MODE_VS);
     if (!b) {
-        mAngle.y = gCamera->mAngleY + DEG(90);
+        m_angle.y = g_camera->m_angle_y + DEG(90);
     }
-    mLifeTimer = FEATHER_LIFE_FRAMES;
-    mSpeed.y = FX32_CONST(3);
+    m_life_timer = FEATHER_LIFE_FRAMES;
+    m_speed.y = FX32_CONST(3);
     return 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == GAME_MODE_VS;
+    return g_game_mode == GAME_MODE_VS;
 }
 
 int daFeather_c::Behavior() {
     {
         if (!IsVsMode()) {
-            daPly_c *p = ClosestPlayer();
-            if (p->param1 != PLAYER_CHAR_MARIO || p->IsCollectingCap() != 0) {
-                SmallPoofDust();
-                MarkForDestruction();
+            daPly_c *p = closest_player();
+            if (p->param1 != PLAYER_CHAR_MARIO || p->is_collecting_cap() != 0) {
+                small_poof_dust();
+                mark_for_destruction();
                 return 1;
             }
         }
     }
 
-    mParticle = Particle::System::New(mParticle, kPtclFeather, mPos.x, mPos.y, mPos.z, 0, 0);
+    m_particle = Particle::System::New(m_particle, PTCL_FEATHER, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 
-    UpdatePos(0);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    update_pos(0);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        ApproachLinear2(mSwayAngle, 0, FEATHER_SWAY_STEP);
-        ApproachLinear(mHorzSpeed, 0, FEATHER_GROUND_BRAKE);
-        if (DecIfAbove0_Byte(&mLifeTimer) == 0) {
-            Particle::System::NewSimple(kPtclItemVanish, mPos.x, mPos.y, mPos.z);
-            MarkForDestruction();
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        approach_linear2(m_sway_angle, 0, FEATHER_SWAY_STEP);
+        approach_linear(m_horz_speed, 0, FEATHER_GROUND_BRAKE);
+        if (dec_if_above0_byte(&m_life_timer) == 0) {
+            Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
+            mark_for_destruction();
         }
     } else {
-        mSwayAngle += DEG(5.625);
-        mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
+        m_sway_angle += DEG(5.625);
+        m_horz_speed = FX_MUL(m_drift_speed, FX_CosIdx((u16)m_sway_angle >> 4));
     }
 
-    ApproachLinear(mDriftSpeed, FX32_CONST(16), FEATHER_DRIFT_STEP);
+    approach_linear(m_drift_speed, FX32_CONST(16), FEATHER_DRIFT_STEP);
 
-    mAngle.x = FX_SinIdx((u16)mSwayAngle >> 4) + DEG(90);
-    mAngle.z = FX_CosIdx((u16)mSwayAngle >> 4) * 2 - DEG(135);
+    m_angle.x = FX_SinIdx((u16)m_sway_angle >> 4) + DEG(90);
+    m_angle.z = FX_CosIdx((u16)m_sway_angle >> 4) * 2 - DEG(135);
 
     {
         if (!IsVsMode()) {
-            mAngle.y = gCamera->mAngleY + DEG(90);
+            m_angle.y = g_camera->m_angle_y + DEG(90);
         }
     }
 
-    u32 id = mdCcAc_c.otherOwner;
+    u32 id = md_cc_ac_c.other_owner;
     if (id != 0) {
-        dActor_c *a = dActor_c::FindWithID(id);
+        dActor_c *a = dActor_c::find_with_id(id);
         if (a != 0) {
-            if (IsPlayerActor(a)) {
-                ((daPly_c *)a)->InitWingFeathers(true);
-                Particle::System::NewSimple(kPtclItemVanish, mPos.x, mPos.y, mPos.z);
-                MarkForDestruction();
+            if (is_player_actor(a)) {
+                ((daPly_c *)a)->init_wing_feathers(true);
+                Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
+                mark_for_destruction();
                 return 1;
             }
         }
     }
 
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    UpdateModelAndShadow();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    update_model_and_shadow();
     return 1;
 }
 
 int daFeather_c::Render() {
-    u8 b = mLifeTimer;
+    u8 b = m_life_timer;
     if (b < FEATHER_BLINK_FRAMES && (b & 1) != 0)
         return 1;
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daFeather_c::CleanupResources() {
-    gFeatherModelFile.Release();
+int daFeather_c::cleanup_resources() {
+    g_feather_model_file.Release();
     return 1;
 }
 
-void daFeather_c::UpdateModelAndShadow() {
+void daFeather_c::update_model_and_shadow() {
     Vector3 pos;
     Vector3 v;
     int b;
 
-    Vec3_Asr(&v, &mPos, FEATHER_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
-    mModel.mat4x3 = gScratchMtx;
+    vec3_asr(&v, &m_pos, FEATHER_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
+    m_model.mat4x3 = g_scratch_mtx;
 
-    b = (gGameMode == GAME_MODE_VS);
+    b = (g_game_mode == GAME_MODE_VS);
     if (b) {
-        Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
-        mShadowMtx.t.x = mPos.x >> 3;
-        mShadowMtx.t.y = mPos.y >> 3;
-        mShadowMtx.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(150), FX32_CONST(800), FEATHER_SHADOW_ALPHA);
+        matrix4_x3_from_rotation_y(&m_shadow_mtx, m_angle.y);
+        m_shadow_mtx.t.x = m_pos.x >> 3;
+        m_shadow_mtx.t.y = m_pos.y >> 3;
+        m_shadow_mtx.t.z = m_pos.z >> 3;
+        drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(150), FX32_CONST(800), FEATHER_SHADOW_ALPHA);
         return;
     }
 
@@ -179,24 +179,24 @@ void daFeather_c::UpdateModelAndShadow() {
         int r4;
 
         dBgCh_Gnd rg;
-        pos.x = mPos.x;
-        pos.y = mPos.y;
-        pos.z = mPos.z;
+        pos.x = m_pos.x;
+        pos.y = m_pos.y;
+        pos.z = m_pos.z;
         pos.y = pos.y + FX32_CONST(20);
-        rg.SetObjAndPos(pos, this);
-        rg.DetectClsn();
+        rg.set_obj_and_pos(pos, this);
+        rg.detect_clsn();
 
-        r5 = mPos.y - rg.clsnY;
+        r5 = m_pos.y - rg.clsn_y;
         if (r5 <= FX32_ONE)
             r5 = FX32_ONE;
         r4 = FX32_CONST(150) - FX_MUL(r5, FEATHER_SHADOW_SHRINK);
         if (r4 < FX32_CONST(10))
             r4 = FX32_CONST(10);
 
-        Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
-        mShadowMtx.t.x = mPos.x >> 3;
-        mShadowMtx.t.y = mPos.y >> 3;
-        mShadowMtx.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), FEATHER_SHADOW_ALPHA);
+        matrix4_x3_from_rotation_y(&m_shadow_mtx, m_angle.y);
+        m_shadow_mtx.t.x = m_pos.x >> 3;
+        m_shadow_mtx.t.y = m_pos.y >> 3;
+        m_shadow_mtx.t.z = m_pos.z >> 3;
+        drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), FEATHER_SHADOW_ALPHA);
     }
 }

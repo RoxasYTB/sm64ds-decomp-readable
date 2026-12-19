@@ -13,27 +13,27 @@ struct daPly_c;
 
 struct daObjYajirusi_c : dBgActor_c {
     u8  pad_31e[0x2];
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMat;
+    Matrix4x3 m_shadow_mat;
     u8 pad_378[0x4];
-    u8  mVariant;
+    u8  m_variant;
 
     virtual ~daObjYajirusi_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    virtual void OnAttacked1(dActor_c &other);
-    virtual void OnHitByMegaChar(daPly_c &player);
+    virtual void on_attacked1(dActor_c &other);
+    virtual void on_hit_by_mega_char(daPly_c &player);
 
-    virtual void Kill();
+    virtual void kill();
 
-    void UpdateShadowMatrix();
+    void update_shadow_matrix();
 };
 
-typedef char daObjYajirusi_c_size_must_be_0x380[sizeof(daObjYajirusi_c) == 0x380 ? 1 : -1];
+typedef char DaObjYajirusiCSizeMustBe0x380[sizeof(daObjYajirusi_c) == 0x380 ? 1 : -1];
 
 #endif

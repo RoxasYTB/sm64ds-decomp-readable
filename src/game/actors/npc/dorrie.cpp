@@ -1,4 +1,4 @@
-enum daDossy_c_AssetId {
+enum DaDossyCAssetId {
     ASSET_DOSSY_BMD = 0x02e9,
     ASSET_DOSSY_ARM_L_KCL = 0x02ea,
     ASSET_DOSSY_ARM_R_KCL = 0x02eb,
@@ -67,518 +67,518 @@ s16 atan2(s32, s32);
 
 typedef enum { FALSE = 0, TRUE = 1 } BOOL;
 
-extern ModelFile gDossyModelFile;
-extern AnimFile gDossyHeadDownAnimationFile;
-extern AnimFile gDossyHeadUpAnimationFile;
-extern AnimFile gDossySwimAnimationFile;
-extern ClsnFile gDossyArmLCollisionFile;
-extern ClsnFile gDossyArmRCollisionFile;
-extern ClsnFile gDossyLegLCollisionFile;
-extern ClsnFile gDossyLegRCollisionFile;
-extern ClsnFile gDossyNeckCollisionFile;
-extern ClsnFile gDossyBodyCollisionFile;
-extern ClsnFile gDossyHeadCollisionFile;
+extern ModelFile g_dossy_model_file;
+extern AnimFile g_dossy_head_down_animation_file;
+extern AnimFile g_dossy_head_up_animation_file;
+extern AnimFile g_dossy_swim_animation_file;
+extern ClsnFile g_dossy_arm_l_collision_file;
+extern ClsnFile g_dossy_arm_r_collision_file;
+extern ClsnFile g_dossy_leg_l_collision_file;
+extern ClsnFile g_dossy_leg_r_collision_file;
+extern ClsnFile g_dossy_neck_collision_file;
+extern ClsnFile g_dossy_body_collision_file;
+extern ClsnFile g_dossy_head_collision_file;
 
 extern "C" {
-extern const u8 sPlatformBones[8] = {
+extern const u8 s_platform_bones[8] = {
     0, 3, 4, 1, 2, 6, 7, 0,
 };
-extern SharedFilePtr *const sDossyAnimFiles[3] = {
-    &gDossyHeadDownAnimationFile,
-    &gDossyHeadUpAnimationFile,
-    &gDossySwimAnimationFile,
+extern SharedFilePtr *const s_dossy_anim_files[3] = {
+    &g_dossy_head_down_animation_file,
+    &g_dossy_head_up_animation_file,
+    &g_dossy_swim_animation_file,
 };
-extern SharedFilePtr *const sDossyCollisionFiles[7] = {
-    &gDossyBodyCollisionFile, &gDossyNeckCollisionFile, &gDossyHeadCollisionFile,
-    &gDossyArmLCollisionFile, &gDossyArmRCollisionFile, &gDossyLegLCollisionFile,
-    &gDossyLegRCollisionFile,
+extern SharedFilePtr *const s_dossy_collision_files[7] = {
+    &g_dossy_body_collision_file, &g_dossy_neck_collision_file, &g_dossy_head_collision_file,
+    &g_dossy_arm_l_collision_file, &g_dossy_arm_r_collision_file, &g_dossy_leg_l_collision_file,
+    &g_dossy_leg_r_collision_file,
 };
-extern CLPS_Block *sDorriePlatformClps[7];
-extern ModelFile gWarioCapModelFile;
+extern CLPSBlock *s_dorrie_platform_clps[7];
+extern ModelFile g_wario_cap_model_file;
 
-int *Vec3_LslInPlace(Vector3 *v, s32 sh);
+int *vec3_lsl_in_place(Vector3 *v, s32 sh);
 extern int AngleDiff(int a, int b);
 }
 
 typedef void (daDossy_c::*StateFunc)();
-extern "C" StateFunc sDossyStates[];
+extern "C" StateFunc s_dossy_states[];
 
 DorriePlatform::DorriePlatform() {}
 
-daDossy_c *daDossy_c_classInit(void) {
+daDossy_c *da_dossy_c_class_init(void) {
     return new daDossy_c();
 }
 
-daDossyCap_c *daDossyCap_c_classInit(void) {
+daDossyCap_c *da_dossy_cap_c_class_init(void) {
     return new daDossyCap_c();
 }
 
-int daDossyCap_c::OnYoshiTryEat() {
+int daDossyCap_c::on_yoshi_try_eat() {
     return YOSHI_EAT_SWALLOW;
 }
 
 #pragma long_calls on
-void daDossy_c::BodyStoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daDossy_c *>(owner)->OnBodyStoodOn(other);
+void daDossy_c::body_stood_on_callback(dBgW *collider, dActor_c *owner, dActor_c *other) {
+    static_cast<daDossy_c *>(owner)->on_body_stood_on(other);
 }
 #pragma long_calls off
 
 #pragma long_calls on
-void daDossy_c::HeadStoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daDossy_c *>(owner)->OnHeadStoodOn(other);
+void daDossy_c::head_stood_on_callback(dBgW *collider, dActor_c *owner, dActor_c *other) {
+    static_cast<daDossy_c *>(owner)->on_head_stood_on(other);
 }
 #pragma long_calls off
 
-void daDossy_c::OnBodyStoodOn(dActor_c *other) {
+void daDossy_c::on_body_stood_on(dActor_c *other) {
     BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
-        mClsnState = CLSN_STATE_BODY;
-        mClsnPlayer = other;
+        m_clsn_state = CLSN_STATE_BODY;
+        m_clsn_player = other;
     }
 }
 
-void daDossy_c::OnHeadStoodOn(dActor_c *other) {
+void daDossy_c::on_head_stood_on(dActor_c *other) {
     BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
-        mClsnState = CLSN_STATE_HEAD;
-        mClsnPlayer = other;
+        m_clsn_state = CLSN_STATE_HEAD;
+        m_clsn_player = other;
     }
 }
 
-int daDossyCap_c::InitResources() {
-    mModel.SetFile((BMD_File *)gWarioCapModelFile.filePtr, 1, -1);
-    mCapIcon.Link(this, 2, 2, 0);
-    mdCcAc_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
-    mCarrier = 0;
+int daDossyCap_c::init_resources() {
+    m_model.set_file((BMDFile *)g_wario_cap_model_file.file_ptr, 1, -1);
+    m_cap_icon.Link(this, 2, 2, 0);
+    md_cc_ac_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
+    m_carrier = 0;
     return 1;
 }
 
-int daDossy_c::InitResources() {
+int daDossy_c::init_resources() {
     int i;
     int j;
-    BMD_File *f = dExtSimpleModel_c::LoadFile(gDossyModelFile);
-    mAnmModel.SetFile(f, 1, -1);
-    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
+    BMDFile *f = dExtSimpleModel_c::load_file(g_dossy_model_file);
+    m_anm_model.set_file(f, 1, -1);
+    dExtSimpleModel_c::load_file(g_wario_cap_model_file);
     for (i = 0; i < DOSSY_NUM_ANIMS; i++)
-        dExtFrameCtrl_c::LoadFile(*sDossyAnimFiles[i]);
-    mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    UpdateModelMatrix();
-    UpdatePlatformMatrices();
+        dExtFrameCtrl_c::load_file(*s_dossy_anim_files[i]);
+    m_anm_model.set_anim((BCAFile *)g_dossy_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    update_model_matrix();
+    update_platform_matrices();
 
     for (j = 0; j < DOSSY_NUM_PLATFORMS; j++) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*sDossyCollisionFiles[j]);
-        mPlatforms[j].mClsn.dBgW_KcMbg::SetFile(kcl, mPlatforms[j].mClsnNextMat, FX32_CONST(1.0), mAngle.y,
-                                                *sDorriePlatformClps[j]);
+        KCLFile *kcl = dBgW_Kc::load_file(*s_dossy_collision_files[j]);
+        m_platforms[j].m_clsn.dBgW_KcMbg::set_file(kcl, m_platforms[j].m_clsn_next_mat, FX32_CONST(1.0), m_angle.y,
+                                                *s_dorrie_platform_clps[j]);
         if ((unsigned)j <= DOSSY_HEAD_PLATFORM) {
-            mPlatforms[j].mClsn.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
+            m_platforms[j].m_clsn.set_before_clsn_callback(&dBgW::update_pos_and_angs);
             if (j == DOSSY_HEAD_PLATFORM)
-                mPlatforms[j].mClsn.SetStoodOnCallback(daDossy_c::HeadStoodOnCallback);
+                m_platforms[j].m_clsn.set_stood_on_callback(daDossy_c::head_stood_on_callback);
             else
-                mPlatforms[j].mClsn.SetStoodOnCallback(daDossy_c::BodyStoodOnCallback);
+                m_platforms[j].m_clsn.set_stood_on_callback(daDossy_c::body_stood_on_callback);
         }
-        mPlatforms[j].mClsn.Enable(this);
+        m_platforms[j].m_clsn.Enable(this);
     }
 
-    mSpawnPos = mPos;
-    mPos.x += FX32_CONST(2000);
-    mWithMeshClsn.Init(this, FX32_CONST(480), FX32_CONST(160), 0, 0);
-    mCylClsn1.Init(this, FX32_CONST(220), FX32_CONST(250), DCC_CHAR_MOVEMENT, DCC_GROUND_POUND);
+    m_spawn_pos = m_pos;
+    m_pos.x += FX32_CONST(2000);
+    m_with_mesh_clsn.Init(this, FX32_CONST(480), FX32_CONST(160), 0, 0);
+    m_cyl_clsn1.Init(this, FX32_CONST(220), FX32_CONST(250), DCC_CHAR_MOVEMENT, DCC_GROUND_POUND);
     Vector3 offset;
     offset.x = 0;
     offset.y = FX32_CONST(80);
     offset.z = FX32_CONST(336);
-    mCylClsn2.Init(this, offset, FX32_CONST(96), FX32_CONST(432), DCC_CHAR_MOVEMENT, DCC_PLAYER);
-    mHomePos = mPos;
-    mStateTimer = 0;
-    mClsnState = CLSN_STATE_NONE;
-    mClsnPlayer = 0;
-    mRider = 0;
-    mPushDownHeight = mSinkHeight = 0;
+    m_cyl_clsn2.Init(this, offset, FX32_CONST(96), FX32_CONST(432), DCC_CHAR_MOVEMENT, DCC_PLAYER);
+    m_home_pos = m_pos;
+    m_state_timer = 0;
+    m_clsn_state = CLSN_STATE_NONE;
+    m_clsn_player = 0;
+    m_rider = 0;
+    m_push_down_height = m_sink_height = 0;
     if ((param1 & 0xff) == 1)
-        mHasCap = 1;
+        m_has_cap = 1;
     else
-        mHasCap = 0;
-    mCap = 0;
-    if (mHasCap != 0) {
-        mCapPos.x = 0;
-        mCapPos.y = 0;
-        mCapPos.z = 0;
-        UpdatePlatformMatrices();
-        daDossyCap_c *cap = (daDossyCap_c *)dActor_c::Spawn(ACTOR_DOSSY_CAP, 0, mPos, &mAngle, mAreaId, -1);
+        m_has_cap = 0;
+    m_cap = 0;
+    if (m_has_cap != 0) {
+        m_cap_pos.x = 0;
+        m_cap_pos.y = 0;
+        m_cap_pos.z = 0;
+        update_platform_matrices();
+        daDossyCap_c *cap = (daDossyCap_c *)dActor_c::spawn(ACTOR_DOSSY_CAP, 0, m_pos, &m_angle, m_area_id, -1);
         if (cap != 0) {
-            mCap = cap;
-            cap->mCarrier = this;
+            m_cap = cap;
+            cap->m_carrier = this;
         } else {
-            mHasCap = 0;
+            m_has_cap = 0;
         }
     }
     return 1;
 }
 
-int daDossyCap_c::IsRealCap() {
-    u32 flags = this->mCapIcon.mFlags << 30;
+int daDossyCap_c::is_real_cap() {
+    u32 flags = this->m_cap_icon.m_flags << 30;
     return (flags >> 31) != 0;
 }
 
 int daDossyCap_c::Behavior() {
-    daDossy_c *carrier = mCarrier;
+    daDossy_c *carrier = m_carrier;
     if (carrier == 0)
         return 1;
-    int eaten = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
+    int eaten = (m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
     if (eaten != 0) {
-        dActor_c *spit = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, mPos, &mAngle, mAreaId, -1);
+        dActor_c *spit = dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, m_pos, &m_angle, m_area_id, -1);
         if (spit != 0) {
-            spit->mEatingPlayer = mEatingPlayer;
-            mEatingPlayer->mObjInMouth = spit;
-            spit->mFlags |= MFLAG_YOSHI_MOUTH_A;
-            mFlags &= ~MFLAG_YOSHI_MOUTH_A;
-            mEatingPlayer = 0;
-            mCapIcon.Unlink();
-            mCapIcon.Link(this, 2, 0, 0);
+            spit->m_eating_player = m_eating_player;
+            m_eating_player->m_obj_in_mouth = spit;
+            spit->m_flags |= MFLAG_YOSHI_MOUTH_A;
+            m_flags &= ~MFLAG_YOSHI_MOUTH_A;
+            m_eating_player = 0;
+            m_cap_icon.unlink();
+            m_cap_icon.Link(this, 2, 0, 0);
         }
         return 1;
     }
-    Vector3 *capPos = &carrier->mCapPos;
-    mPos = *capPos;
-    mAngle.x = mCarrier->mHeadRotX;
-    mAngle.y = mCarrier->mAngle.y;
-    unsigned int flags = mCapIcon.mFlags;
+    Vector3 *cap_pos = &carrier->m_cap_pos;
+    m_pos = *cap_pos;
+    m_angle.x = m_carrier->m_head_rot_x;
+    m_angle.y = m_carrier->m_angle.y;
+    unsigned int flags = m_cap_icon.m_flags;
     if ((flags << 30) >> 31) {
-        this->UpdateModelMatrix();
-        if (this->ReleaseCapIfTouched() != 0) {
-            mdCcAc_c.Clear();
+        this->update_model_matrix();
+        if (this->release_cap_if_touched() != 0) {
+            md_cc_ac_c.clear();
             return 1;
         }
-        mdCcAc_c.Clear();
-        mdCcAc_c.Update();
+        md_cc_ac_c.clear();
+        md_cc_ac_c.Update();
     }
     return 1;
 }
 
 int daDossy_c::Behavior() {
-    s16 offCenter;
+    s16 off_center;
     int outer;
     int inner;
     int neck;
-    int neckReach;
+    int neck_reach;
 
-    if (mClsnState != CLSN_STATE_NONE)
-        ApproachLinear(mSinkHeight, FX32_CONST(10), FX32_ONE);
+    if (m_clsn_state != CLSN_STATE_NONE)
+        approach_linear(m_sink_height, FX32_CONST(10), FX32_ONE);
     else
-        ApproachLinear(mSinkHeight, 0, FX32_ONE);
+        approach_linear(m_sink_height, 0, FX32_ONE);
 
-    (this->*sDossyStates[mState])();
+    (this->*s_dossy_states[m_state])();
 
-    mDistToCenter = Vec3_HorzDist(&mPos, &mSpawnPos);
-    mAngToCenter = Vec3_HorzAngle(&mPos, &mSpawnPos);
+    m_dist_to_center = vec3_horz_dist(&m_pos, &m_spawn_pos);
+    m_ang_to_center = vec3_horz_angle(&m_pos, &m_spawn_pos);
 
-    offCenter = AngleDiff(mAngToCenter, mAngle.y);
+    off_center = AngleDiff(m_ang_to_center, m_angle.y);
 
-    neck = FX_CosIdx((u16)offCenter >> 4) * DOSSY_NECK_REACH;
-    neckReach = FX_MUL(neck, FX_SinIdx((u16)mPlatforms[1].mRot.x >> 4));
-    if (offCenter < DEG(90)) {
-        inner = neckReach + FX32_CONST(1528);
+    neck = FX_CosIdx((u16)off_center >> 4) * DOSSY_NECK_REACH;
+    neck_reach = FX_MUL(neck, FX_SinIdx((u16)m_platforms[1].m_rot.x >> 4));
+    if (off_center < DEG(90)) {
+        inner = neck_reach + FX32_CONST(1528);
         outer = FX32_CONST(2428);
     } else {
         inner = FX32_CONST(1528);
-        outer = neckReach + FX32_CONST(2428);
+        outer = neck_reach + FX32_CONST(2428);
     }
 
-    if (mDistToCenter >= outer) {
-        mPos.x = mSpawnPos.x - FX_MUL(outer, FX_SinIdx((u16)mAngToCenter >> 4));
-        mPos.z = mSpawnPos.z - FX_MUL(outer, FX_CosIdx((u16)mAngToCenter >> 4));
-    } else if (mDistToCenter <= inner) {
-        mPos.x = mSpawnPos.x - FX_MUL(inner, FX_SinIdx((u16)mAngToCenter >> 4));
-        mPos.z = mSpawnPos.z - FX_MUL(inner, FX_CosIdx((u16)mAngToCenter >> 4));
+    if (m_dist_to_center >= outer) {
+        m_pos.x = m_spawn_pos.x - FX_MUL(outer, FX_SinIdx((u16)m_ang_to_center >> 4));
+        m_pos.z = m_spawn_pos.z - FX_MUL(outer, FX_CosIdx((u16)m_ang_to_center >> 4));
+    } else if (m_dist_to_center <= inner) {
+        m_pos.x = m_spawn_pos.x - FX_MUL(inner, FX_SinIdx((u16)m_ang_to_center >> 4));
+        m_pos.z = m_spawn_pos.z - FX_MUL(inner, FX_CosIdx((u16)m_ang_to_center >> 4));
     }
 
-    UpdatePos(0);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    mPos.y = mSpawnPos.y - mSinkHeight - mPushDownHeight;
-    mAnmModel.Advance();
-    UpdateModelMatrix();
-    UpdatePlatformMatrices();
-    UpdatePlatformClsn();
-    mClsnState = CLSN_STATE_NONE;
-    mClsnPlayer = 0;
+    update_pos(0);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+    m_pos.y = m_spawn_pos.y - m_sink_height - m_push_down_height;
+    m_anm_model.Advance();
+    update_model_matrix();
+    update_platform_matrices();
+    update_platform_clsn();
+    m_clsn_state = CLSN_STATE_NONE;
+    m_clsn_player = 0;
     return 1;
 }
 
 int daDossyCap_c::Render() {
-    unsigned int flags = mCapIcon.mFlags;
+    unsigned int flags = m_cap_icon.m_flags;
     if ((flags << 30) >> 31) {
         Vector3 scale;
         scale.x = FX32_CONST(2.75);
         scale.y = FX32_CONST(2.75);
         scale.z = FX32_CONST(2.75);
-        mModel.Render(&scale);
+        m_model.Render(&scale);
     }
     return 1;
 }
 
 int daDossy_c::Render() {
-    mAnmModel.Render(0);
+    m_anm_model.Render(0);
     return 1;
 }
 
-int daDossy_c::CleanupResources() {
+int daDossy_c::cleanup_resources() {
     int i;
-    gWarioCapModelFile.Release();
+    g_wario_cap_model_file.Release();
     for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
-        mPlatforms[i].mClsn.Disable();
-        sDossyCollisionFiles[i]->Release();
+        m_platforms[i].m_clsn.disable();
+        s_dossy_collision_files[i]->Release();
     }
     for (i = 0; i < DOSSY_NUM_ANIMS; i++)
-        sDossyAnimFiles[i]->Release();
-    gDossyModelFile.Release();
+        s_dossy_anim_files[i]->Release();
+    g_dossy_model_file.Release();
     return 1;
 }
 
-void daDossy_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+void daDossy_c::update_model_matrix() {
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daDossyCap_c::UpdateModelMatrix() {
+void daDossyCap_c::update_model_matrix() {
     Vector3 pos;
-    Vec3_Asr(&pos, &this->mPos, DOSSY_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngle.x);
-    this->mModel.mat4x3 = gScratchMtx;
+    vec3_asr(&pos, &this->m_pos, DOSSY_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, this->m_angle.y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_angle.x);
+    this->m_model.mat4x3 = g_scratch_mtx;
 }
 
-void daDossy_c::UpdatePlatformMatrices() {
+void daDossy_c::update_platform_matrices() {
     Vector3s rot;
     Vector3 v;
     Matrix4x3 base;
     s32 i;
 
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    base = gScratchMtx;
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    base = g_scratch_mtx;
     for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
-        ModelBone *bone = &mAnmModel.data.bones[sPlatformBones[i]];
+        ModelBone *bone = &m_anm_model.data.bones[s_platform_bones[i]];
         {
-            u16 tz = bone->rotZ;
-            u16 ty = bone->rotY;
-            u16 tx = bone->rotX;
+            u16 tz = bone->rot_z;
+            u16 ty = bone->rot_y;
+            u16 tx = bone->rot_x;
             rot.x = tx;
             rot.y = ty;
             rot.z = tz;
         }
-        mPlatforms[i].mRot = rot;
+        m_platforms[i].m_rot = rot;
         if (i == DOSSY_HEAD_PLATFORM) {
-            mPlatforms[i].mRot.x += mPlatforms[1].mRot.x;
-            mPlatforms[i].mRot.y += mPlatforms[1].mRot.y;
-            mPlatforms[i].mRot.z += mPlatforms[1].mRot.z;
+            m_platforms[i].m_rot.x += m_platforms[1].m_rot.x;
+            m_platforms[i].m_rot.y += m_platforms[1].m_rot.y;
+            m_platforms[i].m_rot.z += m_platforms[1].m_rot.z;
         }
         v.x = 0;
         v.y = 0;
         v.z = 0;
-        gScratchMtx = base;
-        MTX_Concat43(&mAnmModel.data.transforms[sPlatformBones[i]], &gScratchMtx,
-                     &gScratchMtx);
-        v.x = gScratchMtx.t.x;
-        v.y = gScratchMtx.t.y;
-        v.z = gScratchMtx.t.z;
-        VEC_Subtract(&v, &mPos, &v);
-        Vec3_LslInPlace(&v, DOSSY_POS_SHIFT);
-        VEC_Add(&v, &mPos, &v);
+        g_scratch_mtx = base;
+        MTX_Concat43(&m_anm_model.data.transforms[s_platform_bones[i]], &g_scratch_mtx,
+                     &g_scratch_mtx);
+        v.x = g_scratch_mtx.t.x;
+        v.y = g_scratch_mtx.t.y;
+        v.z = g_scratch_mtx.t.z;
+        VEC_Subtract(&v, &m_pos, &v);
+        vec3_lsl_in_place(&v, DOSSY_POS_SHIFT);
+        VEC_Add(&v, &m_pos, &v);
         if (i == DOSSY_HEAD_PLATFORM) {
             s32 scaled;
-            mHeadRotX = mPlatforms[2].mRot.x;
-            mHomePos = v;
-            scaled = FX_SinIdx((u16)mHeadRotX >> 4) * DOSSY_CAP_FORWARD_REACH;
-            mCapPos = mHomePos;
-            mCapPos.x += FX_MUL(scaled, FX_SinIdx((u16)mAngle.y >> 4));
-            mCapPos.y += FX32_CONST(140) - FX_SinIdx((u16)mHeadRotX >> 4) * DOSSY_CAP_LIFT;
-            mCapPos.z += FX_MUL(scaled, FX_CosIdx((u16)mAngle.y >> 4));
-            mHomePos.x += FX_SinIdx((u16)mAngle.y >> 4) * DOSSY_HOME_FORWARD_REACH;
-            mHomePos.y += FX32_CONST(80);
-            mHomePos.z += FX_CosIdx((u16)mAngle.y >> 4) * DOSSY_HOME_FORWARD_REACH;
+            m_head_rot_x = m_platforms[2].m_rot.x;
+            m_home_pos = v;
+            scaled = FX_SinIdx((u16)m_head_rot_x >> 4) * DOSSY_CAP_FORWARD_REACH;
+            m_cap_pos = m_home_pos;
+            m_cap_pos.x += FX_MUL(scaled, FX_SinIdx((u16)m_angle.y >> 4));
+            m_cap_pos.y += FX32_CONST(140) - FX_SinIdx((u16)m_head_rot_x >> 4) * DOSSY_CAP_LIFT;
+            m_cap_pos.z += FX_MUL(scaled, FX_CosIdx((u16)m_angle.y >> 4));
+            m_home_pos.x += FX_SinIdx((u16)m_angle.y >> 4) * DOSSY_HOME_FORWARD_REACH;
+            m_home_pos.y += FX32_CONST(80);
+            m_home_pos.z += FX_CosIdx((u16)m_angle.y >> 4) * DOSSY_HOME_FORWARD_REACH;
         }
-        Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-        Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y + mPlatforms[i].mRot.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPlatforms[i].mRot.x);
-        Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mPlatforms[i].mRot.z);
-        mPlatforms[i].mClsnNextMat = gScratchMtx;
-        mPlatforms[i].mClsn.Transform(mPlatforms[i].mClsnNextMat, mAngle.y);
+        matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+        matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y + m_platforms[i].m_rot.y);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_platforms[i].m_rot.x);
+        matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_platforms[i].m_rot.z);
+        m_platforms[i].m_clsn_next_mat = g_scratch_mtx;
+        m_platforms[i].m_clsn.Transform(m_platforms[i].m_clsn_next_mat, m_angle.y);
     }
 }
 
-void daDossy_c::UpdateSwim() {
+void daDossy_c::update_swim() {
     int landed = 0;
 
-    if (mCylClsn2.otherOwner != 0) {
-        daPly_c *player = (daPly_c *)dActor_c::FindWithID(mCylClsn2.otherOwner);
-        if (player != 0 && player->mIsAirborne == 0)
+    if (m_cyl_clsn2.other_owner != 0) {
+        daPly_c *player = (daPly_c *)dActor_c::find_with_id(m_cyl_clsn2.other_owner);
+        if (player != 0 && player->m_is_airborne == 0)
             landed = 1;
     }
 
-    if (mCylClsn1.otherOwner != 0 || landed != 0) {
-        mState++;
-        mHorzSpeed = 0;
-        mAngVelY = 0;
-        mAnmModel.SetAnim((BCA_File *)gDossyHeadDownAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mCylClsn1.Clear();
-        mCylClsn2.Clear();
-        mStateTimer = 0;
-        mPushDownHeight = mStateState = 0;
-        PlayBank3SoundAt(NCS_SE_SCT_DSY_VOICE, &mCamSpacePos);
+    if (m_cyl_clsn1.other_owner != 0 || landed != 0) {
+        m_state++;
+        m_horz_speed = 0;
+        m_ang_vel_y = 0;
+        m_anm_model.set_anim((BCAFile *)g_dossy_head_down_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_cyl_clsn1.clear();
+        m_cyl_clsn2.clear();
+        m_state_timer = 0;
+        m_push_down_height = m_state_state = 0;
+        play_bank3_sound_at(NCS_SE_SCT_DSY_VOICE, &m_cam_space_pos);
     } else {
         s16 target;
         int speed;
-        dActor_c *player = mClsnPlayer;
+        dActor_c *player = m_clsn_player;
         if (player != 0) {
-            target = player->mAngle.y;
+            target = player->m_angle.y;
             speed = FX32_CONST(7);
         } else {
-            s16 a = cstd::atan2(FX32_CONST(2000), mDistToCenter - FX32_CONST(2000.0));
-            if ((s16)(mAngle.y - mAngToCenter) < 0)
+            s16 a = cstd::atan2(FX32_CONST(2000), m_dist_to_center - FX32_CONST(2000.0));
+            if ((s16)(m_angle.y - m_ang_to_center) < 0)
                 a = -a;
-            target = mAngToCenter + a;
+            target = m_ang_to_center + a;
             speed = FX32_CONST(3.5);
         }
-        ApproachLinear(mHorzSpeed, speed, FX32_CONST(0.25));
+        approach_linear(m_horz_speed, speed, FX32_CONST(0.25));
 
-        ApproachLinear(mAngVelY, (s16)(target - mAngle.y) / DOSSY_TURN_DIVISOR, DOSSY_TURN_STEP);
+        approach_linear(m_ang_vel_y, (s16)(target - m_angle.y) / DOSSY_TURN_DIVISOR, DOSSY_TURN_STEP);
 
-        mAngle.y += mAngVelY;
-        mPrevAngle.y = mAngle.y;
+        m_angle.y += m_ang_vel_y;
+        m_prev_angle.y = m_angle.y;
 
-        mCylClsn1.Clear();
-        mCylClsn2.Clear();
-        mCylClsn1.Update();
+        m_cyl_clsn1.clear();
+        m_cyl_clsn2.clear();
+        m_cyl_clsn1.Update();
         Vector3 offset;
         offset.x = 0;
         offset.y = FX32_CONST(80);
         offset.z = FX32_CONST(336);
-        mCylClsn2.SetPosRelativeToActor(offset);
-        mCylClsn2.Update();
+        m_cyl_clsn2.set_pos_relative_to_actor(offset);
+        m_cyl_clsn2.Update();
     }
 }
 
-void daDossy_c::UpdateHeadDown() {
-    Vector3 playerPos;
+void daDossy_c::update_head_down() {
+    Vector3 player_pos;
 
-    if (mStateState == HEAD_DOWN_STEP_PUSH_DOWN) {
-        mPushDownHeight += FX32_CONST(10);
-        if (mPushDownHeight >= FX32_CONST(100)) {
-            mPushDownHeight = FX32_CONST(100);
-            mStateState++;
+    if (m_state_state == HEAD_DOWN_STEP_PUSH_DOWN) {
+        m_push_down_height += FX32_CONST(10);
+        if (m_push_down_height >= FX32_CONST(100)) {
+            m_push_down_height = FX32_CONST(100);
+            m_state_state++;
         }
-    } else if (mStateState == HEAD_DOWN_STEP_SPRING_BACK) {
-        mPushDownHeight -= FX32_CONST(5);
-        if (mPushDownHeight <= 0) {
-            mPushDownHeight = 0;
-            mStateState++;
+    } else if (m_state_state == HEAD_DOWN_STEP_SPRING_BACK) {
+        m_push_down_height -= FX32_CONST(5);
+        if (m_push_down_height <= 0) {
+            m_push_down_height = 0;
+            m_state_state++;
         }
     }
 
-    if (mAnmModel.Finished() == 0)
+    if (m_anm_model.Finished() == 0)
         return;
 
-    mStateTimer++;
-    DecIfAbove0_Short(&mRideCooldown);
+    m_state_timer++;
+    dec_if_above0_short(&m_ride_cooldown);
 
-    if (mClsnPlayer != 0) {
-        if (mClsnState == CLSN_STATE_HEAD && mRideCooldown == 0) {
-            if (mCap == 0 || mCap->IsRealCap() == 0) {
-                playerPos = mClsnPlayer->mPos;
-                if (playerPos.y >= mHomePos.y && Vec3_HorzDist(&playerPos, &mHomePos) < FX32_CONST(136) &&
-                    ((daPly_c *)mClsnPlayer)->SetNoControlState(PLAYER_NOCTRL_WATCH_EVENT, -1, 0) != 0) {
-                    mState++;
-                    mStateState = HEAD_UP_STEP_RAISE;
-                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+    if (m_clsn_player != 0) {
+        if (m_clsn_state == CLSN_STATE_HEAD && m_ride_cooldown == 0) {
+            if (m_cap == 0 || m_cap->is_real_cap() == 0) {
+                player_pos = m_clsn_player->m_pos;
+                if (player_pos.y >= m_home_pos.y && vec3_horz_dist(&player_pos, &m_home_pos) < FX32_CONST(136) &&
+                    ((daPly_c *)m_clsn_player)->set_no_control_state(PLAYER_NOCTRL_WATCH_EVENT, -1, 0) != 0) {
+                    m_state++;
+                    m_state_state = HEAD_UP_STEP_RAISE;
+                    m_anm_model.set_anim((BCAFile *)g_dossy_head_up_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
                                       0);
-                    mRider = mClsnPlayer;
+                    m_rider = m_clsn_player;
                 }
             }
         }
-        if (Vec3_HorzDist(&mPos, &mClsnPlayer->mPos) < FX32_CONST(500))
-            mStateTimer = 0;
+        if (vec3_horz_dist(&m_pos, &m_clsn_player->m_pos) < FX32_CONST(500))
+            m_state_timer = 0;
     } else {
-        if (mStateTimer > DOSSY_WAIT_FRAMES) {
-            mState++;
-            mStateState = HEAD_UP_STEP_RAISE;
-            mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        if (m_state_timer > DOSSY_WAIT_FRAMES) {
+            m_state++;
+            m_state_state = HEAD_UP_STEP_RAISE;
+            m_anm_model.set_anim((BCAFile *)g_dossy_head_up_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         }
-        mStateTimer++;
+        m_state_timer++;
     }
 }
 
-void daDossy_c::UpdateHeadUp() {
-    switch (mStateState) {
+void daDossy_c::update_head_up() {
+    switch (m_state_state) {
     case HEAD_UP_STEP_RAISE:
-        if (mAnmModel.Finished() == 0)
+        if (m_anm_model.Finished() == 0)
             return;
-        mStateState = HEAD_UP_STEP_WAIT_RIDER;
-        mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        if (mRider == 0)
+        m_state_state = HEAD_UP_STEP_WAIT_RIDER;
+        m_anm_model.set_anim((BCAFile *)g_dossy_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        if (m_rider == 0)
             return;
-        ((daPly_c *)mRider)->EndWatchEvent(5 );
+        ((daPly_c *)m_rider)->end_watch_event(5 );
         return;
     case HEAD_UP_STEP_WAIT_RIDER:
-        if (mRider != 0) {
-            if (((daPly_c *)mRider)->IsInNoControlKind(PLAYER_NOCTRL_WATCH_EVENT) != 0)
+        if (m_rider != 0) {
+            if (((daPly_c *)m_rider)->is_in_no_control_kind(PLAYER_NOCTRL_WATCH_EVENT) != 0)
                 return;
         }
-        mState = STATE_SWIM;
-        mStateState = 0;
-        mRider = 0;
+        m_state = STATE_SWIM;
+        m_state_state = 0;
+        m_rider = 0;
         return;
     }
 }
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-int daDossy_c::UpdatePlatformClsn() {
+int daDossy_c::update_platform_clsn() {
     int i;
 
-    if (IsOffScreen(this)) {
+    if (is_off_screen(this)) {
         for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
-            if (mPlatforms[i].mClsn.IsEnabled())
-                mPlatforms[i].mClsn.Disable();
+            if (m_platforms[i].m_clsn.is_enabled())
+                m_platforms[i].m_clsn.disable();
         }
         return 1;
     }
     for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
-        if (!mPlatforms[i].mClsn.IsEnabled())
-            mPlatforms[i].mClsn.Enable(this);
+        if (!m_platforms[i].m_clsn.is_enabled())
+            m_platforms[i].m_clsn.Enable(this);
     }
     return 0;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daDossyCap_c::ReleaseCapIfTouched() {
+int daDossyCap_c::release_cap_if_touched() {
     daPly_c *player;
     u32 id;
 
-    id = this->mdCcAc_c.otherOwner;
-    if (id != 0 && (this->mdCcAc_c.hitFlags & DCC_PLAYER)) {
-        player = (daPly_c *)dActor_c::FindWithID(id);
+    id = this->md_cc_ac_c.other_owner;
+    if (id != 0 && (this->md_cc_ac_c.hit_flags & DCC_PLAYER)) {
+        player = (daPly_c *)dActor_c::find_with_id(id);
         if (player != 0) {
-            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(PLAYER_NOCTRL_WATCH_EVENT) == 0) {
-                Vector3 *playerPos = &player->mPos;
-                Vector3 pos = *playerPos;
-                int idx = (u16)player->mAngle.y >> 4;
-                int speed = player->mHorzSpeed;
+            if (is_player_actor(player) && player->m_is_airborne == 0 && player->is_in_no_control_kind(PLAYER_NOCTRL_WATCH_EVENT) == 0) {
+                Vector3 *player_pos = &player->m_pos;
+                Vector3 pos = *player_pos;
+                int idx = (u16)player->m_angle.y >> 4;
+                int speed = player->m_horz_speed;
 
                 pos.y += FX32_CONST(80);
                 pos.x += FX_MUL(speed, FX_SinIdx(idx));
                 pos.z += FX_MUL(speed, FX_CosIdx(idx));
-                if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, pos, &this->mAngle, this->mAreaId, -1) != 0) {
-                    this->mCapIcon.Unlink();
-                    this->mCapIcon.Link(this, 2, 0, 0);
-                    this->mCarrier->mRideCooldown = DOSSY_RIDE_COOLDOWN;
+                if (dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, pos, &this->m_angle, this->m_area_id, -1) != 0) {
+                    this->m_cap_icon.unlink();
+                    this->m_cap_icon.Link(this, 2, 0, 0);
+                    this->m_carrier->m_ride_cooldown = DOSSY_RIDE_COOLDOWN;
                 }
                 return 1;
             }
@@ -589,25 +589,25 @@ int daDossyCap_c::ReleaseCapIfTouched() {
 
 DorriePlatform::~DorriePlatform() {}
 
-ModelFile gDossyModelFile(ASSET_DOSSY_BMD);
-AnimFile gDossyHeadDownAnimationFile(ASSET_DOSSY_HEAD_DOWN_BCA);
-AnimFile gDossyHeadUpAnimationFile(ASSET_DOSSY_HEAD_UP_BCA);
-AnimFile gDossySwimAnimationFile(ASSET_DOSSY_SWIM_BCA);
-ClsnFile gDossyArmLCollisionFile(ASSET_DOSSY_ARM_L_KCL);
-ClsnFile gDossyArmRCollisionFile(ASSET_DOSSY_ARM_R_KCL);
-ClsnFile gDossyLegLCollisionFile(ASSET_DOSSY_LEG_L_KCL);
-ClsnFile gDossyLegRCollisionFile(ASSET_DOSSY_LEG_R_KCL);
-ClsnFile gDossyNeckCollisionFile(ASSET_DOSSY_NECK_KCL);
-ClsnFile gDossyBodyCollisionFile(ASSET_DOSSY_BODY_KCL);
-ClsnFile gDossyHeadCollisionFile(ASSET_DOSSY_HEAD_KCL);
+ModelFile g_dossy_model_file(ASSET_DOSSY_BMD);
+AnimFile g_dossy_head_down_animation_file(ASSET_DOSSY_HEAD_DOWN_BCA);
+AnimFile g_dossy_head_up_animation_file(ASSET_DOSSY_HEAD_UP_BCA);
+AnimFile g_dossy_swim_animation_file(ASSET_DOSSY_SWIM_BCA);
+ClsnFile g_dossy_arm_l_collision_file(ASSET_DOSSY_ARM_L_KCL);
+ClsnFile g_dossy_arm_r_collision_file(ASSET_DOSSY_ARM_R_KCL);
+ClsnFile g_dossy_leg_l_collision_file(ASSET_DOSSY_LEG_L_KCL);
+ClsnFile g_dossy_leg_r_collision_file(ASSET_DOSSY_LEG_R_KCL);
+ClsnFile g_dossy_neck_collision_file(ASSET_DOSSY_NECK_KCL);
+ClsnFile g_dossy_body_collision_file(ASSET_DOSSY_BODY_KCL);
+ClsnFile g_dossy_head_collision_file(ASSET_DOSSY_HEAD_KCL);
 
-extern "C" StateFunc sDossyStates[3] = {
-    &daDossy_c::UpdateSwim,
-    &daDossy_c::UpdateHeadDown,
-    &daDossy_c::UpdateHeadUp,
+extern "C" StateFunc s_dossy_states[3] = {
+    &daDossy_c::update_swim,
+    &daDossy_c::update_head_down,
+    &daDossy_c::update_head_up,
 };
 
-CLPS_Block sDorriePlatformClpsBlocks[7] = {
+CLPSBlock s_dorrie_platform_clps_blocks[7] = {
     {
         CLPS_TAG,
         CLPS_ENTRY_STRIDE,
@@ -649,8 +649,8 @@ CLPS_Block sDorriePlatformClpsBlocks[7] = {
      0x0001,
      {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY}}};
 
-CLPS_Block *sDorriePlatformClps[7] = {
-    &sDorriePlatformClpsBlocks[5], &sDorriePlatformClpsBlocks[4], &sDorriePlatformClpsBlocks[3],
-    &sDorriePlatformClpsBlocks[2], &sDorriePlatformClpsBlocks[1], &sDorriePlatformClpsBlocks[0],
-    &sDorriePlatformClpsBlocks[6],
+CLPSBlock *s_dorrie_platform_clps[7] = {
+    &s_dorrie_platform_clps_blocks[5], &s_dorrie_platform_clps_blocks[4], &s_dorrie_platform_clps_blocks[3],
+    &s_dorrie_platform_clps_blocks[2], &s_dorrie_platform_clps_blocks[1], &s_dorrie_platform_clps_blocks[0],
+    &s_dorrie_platform_clps_blocks[6],
 };

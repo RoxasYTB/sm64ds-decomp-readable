@@ -14,37 +14,37 @@ typedef struct Ov007CornerPair {
 extern "C" {
 #endif
 
-extern const BTA_File *gFaceDemoBtaSets[3][3];
-extern const BTA_File gFaceDemoBlendMarioBta;
-extern const BTA_File gFaceDemoBlendMarioFBta;
-extern const BTA_File gFaceDemoBlendYoshiBta;
-extern const BTA_File gFaceDemoMarioBta;
-extern const BTA_File gFaceDemoWaitMarioBta;
-extern const BTA_File gFaceDemoWaitYoshiBta;
-extern const BTA_File gFaceDemoYoshiBta;
-extern const Ov007CornerPair gScreenBlendColorsFrom[3];
-extern const Ov007CornerPair gScreenBlendColorsTo[3];
-extern const int gFaceDemoAnimSlots[5][3];
-extern const int gFaceDemoModelSlots[2];
-extern char gFaceDemoEyeLMaterialName[];
-extern char gFaceDemoEyeRMaterialName[];
-extern char gFaceDemoMarioEyeLMaterialName[];
-extern char gFaceDemoMarioEyeRMaterialName[];
-extern char gFaceDemoNoseMaterialName[];
-extern u16 gFaceDemoBlendYoshiBtaRotations[];
-extern u16 gFaceDemoMarioBtaRotations[];
-extern u16 gFaceDemoWaitMarioBtaRotations[];
-extern u16 gFaceDemoWaitYoshiBtaRotations[];
-extern u16 gFaceDemoYoshiBtaRotations[];
+extern const BTAFile *g_face_demo_bta_sets[3][3];
+extern const BTAFile g_face_demo_blend_mario_bta;
+extern const BTAFile g_face_demo_blend_mario_f_bta;
+extern const BTAFile g_face_demo_blend_yoshi_bta;
+extern const BTAFile g_face_demo_mario_bta;
+extern const BTAFile g_face_demo_wait_mario_bta;
+extern const BTAFile g_face_demo_wait_yoshi_bta;
+extern const BTAFile g_face_demo_yoshi_bta;
+extern const Ov007CornerPair g_screen_blend_colors_from[3];
+extern const Ov007CornerPair g_screen_blend_colors_to[3];
+extern const int g_face_demo_anim_slots[5][3];
+extern const int g_face_demo_model_slots[2];
+extern char g_face_demo_eye_l_material_name[];
+extern char g_face_demo_eye_r_material_name[];
+extern char g_face_demo_mario_eye_l_material_name[];
+extern char g_face_demo_mario_eye_r_material_name[];
+extern char g_face_demo_nose_material_name[];
+extern u16 g_face_demo_blend_yoshi_bta_rotations[];
+extern u16 g_face_demo_mario_bta_rotations[];
+extern u16 g_face_demo_wait_mario_bta_rotations[];
+extern u16 g_face_demo_wait_yoshi_bta_rotations[];
+extern u16 g_face_demo_yoshi_bta_rotations[];
 
-void FigureScene_Create(void);
-void FigureScene_Destroy(void);
-void FigureScene_SetScreenBlend(int t);
+void figure_scene_create(void);
+void figure_scene_destroy(void);
+void figure_scene_set_screen_blend(int t);
 
 #ifdef __cplusplus
 }
 #endif
 
-Ov007Model *FigureScene_LoadModel(int figureIndex, int stage);
+Ov007Model *figure_scene_load_model(int figure_index, int stage);
 
 #endif

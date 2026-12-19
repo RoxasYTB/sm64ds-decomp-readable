@@ -54,74 +54,74 @@ typedef struct Ov007MeshScene {
     Ov007Swing *swings[MESH_NUM_SWINGS];
 } Ov007MeshScene;
 
-typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
+typedef char Ov007MeshSceneSizeMustBe0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
-Ov007MeshScene *sMeshScene;
+Ov007MeshScene *s_mesh_scene;
 
-int Ov007Mesh::PickVertex(Ov007Camera *camera, int x, int y, int maxDist) {
+int Ov007Mesh::pick_vertex(Ov007Camera *camera, int x, int y, int max_dist) {
     VecFx32 local;
-    Camera_Unproject(camera, x << 0xc, y << 0xc, -camera->distance, &local);
+    camera_unproject(camera, x << 0xc, y << 0xc, -camera->distance, &local);
     {
         Ov007Grid *grid = this->grid;
-        return Math_FindNearestPoint(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
+        return math_find_nearest_point(this->verts, grid->columns * grid->rows, &local, max_dist, 0);
     }
 }
 
-void MeshScene_BindSwing(Ov007Camera *camera, int idx) {
-    Ov007Sprite *e = gMenuWork->itemViews[idx + MESH_FIRST_SWING_VIEW]->sprite;
-    Ov007Swing *swing = sMeshScene->swings[idx];
+void mesh_scene_bind_swing(Ov007Camera *camera, int idx) {
+    Ov007Sprite *e = g_menu_work->item_views[idx + MESH_FIRST_SWING_VIEW]->sprite;
+    Ov007Swing *swing = s_mesh_scene->swings[idx];
 
     Ov007Sprite buf = *e;
     buf.depth = -camera->distance;
-    buf.SizeForCamera(camera);
-    buf.PlaceInWorld(camera);
-    swing->PlaceSwing(&buf.pos, buf.worldWidth, buf.worldHeight);
-    swing->BindToMesh(sMeshScene->mesh);
+    buf.size_for_camera(camera);
+    buf.place_in_world(camera);
+    swing->place_swing(&buf.pos, buf.world_width, buf.world_height);
+    swing->bind_to_mesh(s_mesh_scene->mesh);
 }
 
-void MeshScene_Create(void) {
+void mesh_scene_create(void) {
     int i;
     Ov007MeshMaterial *w;
     u8 *bp;
     Ov007MeshMaterial *ret;
 
-    if (sMeshScene != 0)
+    if (s_mesh_scene != 0)
         return;
 
-    sMeshScene = (Ov007MeshScene *)MenuMem_Alloc(0, sizeof(Ov007MeshScene));
-    sMeshScene->mesh = Mesh_Create(MESH_COLUMNS, MESH_ROWS, MESH_WIDTH, &gMeshTemplate);
+    s_mesh_scene = (Ov007MeshScene *)menu_mem_alloc(0, sizeof(Ov007MeshScene));
+    s_mesh_scene->mesh = mesh_create(MESH_COLUMNS, MESH_ROWS, MESH_WIDTH, &g_mesh_template);
 
-    w = gMeshMaterialTemplates;
-    bp = gMeshMaterialTextureIds;
+    w = g_mesh_material_templates;
+    bp = g_mesh_material_texture_ids;
     for (i = 0; i < MESH_NUM_MATERIALS; i++) {
-        ret = MeshMaterial_Create(w);
+        ret = mesh_material_create(w);
         w++;
-        sMeshScene->materials[i] = ret;
-        sMeshScene->materials[i]->texture = (struct Ov007Texture *)gMenuWork->textures[*bp];
+        s_mesh_scene->materials[i] = ret;
+        s_mesh_scene->materials[i]->texture = (struct Ov007Texture *)g_menu_work->textures[*bp];
         bp++;
     }
 
-    sMeshScene->wave = Ov007MeshWave::Create(&gMeshWaveTemplate);
+    s_mesh_scene->wave = Ov007MeshWave::create(&g_mesh_wave_template);
 
     for (i = 0; i < MESH_NUM_SWINGS; i++) {
-        sMeshScene->swings[i] = gMeshSwingTemplate.CreateSwing();
-        MeshScene_BindSwing(gMenuWork->cameras[0], i);
+        s_mesh_scene->swings[i] = g_mesh_swing_template.create_swing();
+        mesh_scene_bind_swing(g_menu_work->cameras[0], i);
     }
 
     for (i = 0; i <= 2; i++) {
-        gMenuWork->numberSprites[i] = NumberSprite_Create(i);
+        g_menu_work->number_sprites[i] = number_sprite_create(i);
     }
 
     for (i = 0; i < MESH_SETTLE_FRAMES; i++) {
-        MeshScene_Update();
+        mesh_scene_update();
     }
 }
 
-void MeshScene_Destroy(void) {
+void mesh_scene_destroy(void) {
     int i;
     Ov007MeshScene *g;
 
-    g = sMeshScene;
+    g = s_mesh_scene;
     if (g == 0) {
         return;
     }
@@ -129,108 +129,108 @@ void MeshScene_Destroy(void) {
     {
         Ov007Mesh *mesh = g->mesh;
         if (mesh != 0) {
-            Mesh_Destroy(mesh);
-            sMeshScene->mesh = 0;
+            mesh_destroy(mesh);
+            s_mesh_scene->mesh = 0;
         }
     }
 
     {
-        Ov007MeshWave *wave = sMeshScene->wave;
+        Ov007MeshWave *wave = s_mesh_scene->wave;
         if (wave != 0) {
-            wave->Destroy();
-            sMeshScene->wave = 0;
+            wave->destroy();
+            s_mesh_scene->wave = 0;
         }
     }
 
     for (i = 0; i < MESH_NUM_MATERIALS; i++) {
-        if (sMeshScene->materials[i] != 0) {
-            MenuMem_Free(sMeshScene->materials[i]);
-            sMeshScene->materials[i] = 0;
+        if (s_mesh_scene->materials[i] != 0) {
+            menu_mem_free(s_mesh_scene->materials[i]);
+            s_mesh_scene->materials[i] = 0;
         }
     }
 
     for (i = 0; i < MESH_NUM_SWINGS; i++) {
-        sMeshScene->swings[i]->FreeSwing();
+        s_mesh_scene->swings[i]->free_swing();
     }
 
     for (i = 0; i <= 2; i++) {
-        if (gMenuWork->numberSprites[i] != 0) {
-            gMenuWork->numberSprites[i]->Destroy();
-            gMenuWork->numberSprites[i] = 0;
+        if (g_menu_work->number_sprites[i] != 0) {
+            g_menu_work->number_sprites[i]->destroy();
+            g_menu_work->number_sprites[i] = 0;
         }
     }
 
-    MenuMem_Free(sMeshScene);
-    sMeshScene = 0;
+    menu_mem_free(s_mesh_scene);
+    s_mesh_scene = 0;
 }
 
-void MeshScene_Update(void) {
+void mesh_scene_update(void) {
     s16 palette;
-    int diffuseTarget;
-    int ambientTarget;
+    int diffuse_target;
+    int ambient_target;
     Ov007Mesh *mesh;
 
-    mesh = sMeshScene->mesh;
+    mesh = s_mesh_scene->mesh;
 
-    if (gMenuWork->touch->cur.touch != 0) {
+    if (g_menu_work->touch->cur.touch != 0) {
         int strength;
-        if (InputLock_IsSet(0) == 0)
+        if (input_lock_is_set(0) == 0)
             strength = MESH_POKE_TOUCH;
         else
             strength = MESH_POKE_TOUCH_LOCKED;
-        if (gMenuWork->touch->heldFrames != 0) {
-            int dy = gMenuWork->touch->deltaY;
-            int dx = gMenuWork->touch->deltaX;
+        if (g_menu_work->touch->held_frames != 0) {
+            int dy = g_menu_work->touch->delta_y;
+            int dx = g_menu_work->touch->delta_x;
             int speed = FX_DivS32(FX_Sqrt((dx * dx + dy * dy) << 12), MESH_STROKE_SPEED_DIV);
             int t = FX_MUL(strength, speed);
             if (t >= FX32_CONST(1.0))
                 t = FX32_CONST(1.0);
             strength = (((s64)t * t) >> 12);
         }
-        MeshScene_Poke(gMenuWork->touch->cur.x, gMenuWork->touch->cur.y, strength);
+        mesh_scene_poke(g_menu_work->touch->cur.x, g_menu_work->touch->cur.y, strength);
     } else {
-        Ov007MenuState *cursor = Cursor_GetState();
+        Ov007MenuState *cursor = cursor_get_state();
         int state;
-        if (cursor->stateTicks == 0) {
-            state = cursor->currentState;
+        if (cursor->state_ticks == 0) {
+            state = cursor->current_state;
             if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
-                state = cursor->previousState;
+                state = cursor->previous_state;
                 if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
-                    Ov007ItemView *view = gMenuWork->itemViews[state];
+                    Ov007ItemView *view = g_menu_work->item_views[state];
                     Ov007Item *item = view->item;
-                    MeshScene_Poke(item->posX >> 0xc, item->posY >> 0xc, MESH_POKE_CURSOR);
+                    mesh_scene_poke(item->posX >> 0xc, item->posY >> 0xc, MESH_POKE_CURSOR);
                 }
             }
         }
     }
 
-    sMeshScene->wave->Update(mesh);
-    Mesh_StepSprings(mesh, MESH_SPRING_SHIFT);
+    s_mesh_scene->wave->Update(mesh);
+    mesh_step_springs(mesh, MESH_SPRING_SHIFT);
 
     for (int i = 0; i < MESH_NUM_SWINGS; i++) {
-        Ov007Swing *swing = sMeshScene->swings[i];
-        Ov007ItemView *view = gMenuWork->itemViews[i + MESH_FIRST_SWING_VIEW];
-        if (view->item->state->stateWork == MESH_ITEM_SLID_IN)
-            MeshScene_BindSwing(gMenuWork->cameras[0], i);
+        Ov007Swing *swing = s_mesh_scene->swings[i];
+        Ov007ItemView *view = g_menu_work->item_views[i + MESH_FIRST_SWING_VIEW];
+        if (view->item->state->state_work == MESH_ITEM_SLID_IN)
+            mesh_scene_bind_swing(g_menu_work->cameras[0], i);
         if (view->item->visible != 0) {
-            swing->StepSwing(MESH_SPRING_SHIFT);
-            swing->GetSpriteOffset(&view->sprite->posOffset, &view->sprite->rotX,
-                                       &view->sprite->rotY);
-            view->sprite->posOffset.x = FX_MUL(view->sprite->posOffset.x, MESH_SWING_OFFSET_SCALE);
-            view->sprite->posOffset.y = FX_MUL(view->sprite->posOffset.y, MESH_SWING_OFFSET_SCALE);
+            swing->step_swing(MESH_SPRING_SHIFT);
+            swing->get_sprite_offset(&view->sprite->pos_offset, &view->sprite->rot_x,
+                                       &view->sprite->rot_y);
+            view->sprite->pos_offset.x = FX_MUL(view->sprite->pos_offset.x, MESH_SWING_OFFSET_SCALE);
+            view->sprite->pos_offset.y = FX_MUL(view->sprite->pos_offset.y, MESH_SWING_OFFSET_SCALE);
         }
     }
 
-    int fadeFrames;
-    switch (gMenuWork->states[STATES_STEP]->currentState) {
+    int fade_frames;
+    switch (g_menu_work->states[STATES_STEP]->current_state) {
     case FILE_ACTION_BUTTONS:
     case FILE_SLOTS:
     case FILE_LEAVE:
     case FILE_CHOICE_READY:
         palette = MESH_PALETTE_BLUE;
-        fadeFrames = MESH_FADE_QUICK_FRAMES;
-        diffuseTarget = GX_RGB(31, 31, 31);
-        ambientTarget = GX_RGB(0, 0, 18);
+        fade_frames = MESH_FADE_QUICK_FRAMES;
+        diffuse_target = GX_RGB(31, 31, 31);
+        ambient_target = GX_RGB(0, 0, 18);
         break;
     case FILE_RECORDS_WAIT:
     case FILE_RECORDS_PICK:
@@ -238,76 +238,76 @@ void MeshScene_Update(void) {
     case FILE_RECORDS_SWITCH:
     case FILE_RECORDS_HIDE:
         palette = MESH_PALETTE_ORANGE;
-        fadeFrames = MESH_FADE_SLOW_FRAMES;
-        diffuseTarget = GX_RGB(28, 26, 21);
-        ambientTarget = GX_RGB(24, 11, 0);
+        fade_frames = MESH_FADE_SLOW_FRAMES;
+        diffuse_target = GX_RGB(28, 26, 21);
+        ambient_target = GX_RGB(24, 11, 0);
         break;
     case FILE_COPY_PICK:
     case FILE_COPY_RUN:
         palette = MESH_PALETTE_LILAC;
-        fadeFrames = MESH_FADE_SLOW_FRAMES;
-        diffuseTarget = GX_RGB(26, 24, 24);
-        ambientTarget = GX_RGB(31, 29, 31);
+        fade_frames = MESH_FADE_SLOW_FRAMES;
+        diffuse_target = GX_RGB(26, 24, 24);
+        ambient_target = GX_RGB(31, 29, 31);
         break;
     case FILE_ERASE_PICK:
     case FILE_ERASE_RUN:
-        fadeFrames = MESH_FADE_SLOW_FRAMES;
-        diffuseTarget = GX_RGB(31, 31, 31);
-        ambientTarget = GX_RGB(0, 15, 18);
+        fade_frames = MESH_FADE_SLOW_FRAMES;
+        diffuse_target = GX_RGB(31, 31, 31);
+        ambient_target = GX_RGB(0, 15, 18);
         palette = MESH_PALETTE_TEAL;
         break;
     default:
         break;
     }
 
-    Menu_FadeToonPalette(palette, fadeFrames);
+    menu_fade_toon_palette(palette, fade_frames);
 
     {
-        Ov007MeshMaterial *mat = sMeshScene->materials[1];
-        int ticks = gMenuWork->paletteState->stateTicks;
+        Ov007MeshMaterial *mat = s_mesh_scene->materials[1];
+        int ticks = g_menu_work->palette_state->state_ticks;
         u16 *diffuse = &mat->diffuse;
         u16 *ambient = &mat->ambient;
-        int ratio = ProgressRatio(ticks, fadeFrames);
-        *diffuse = Color_Blend(ratio, *diffuse, diffuseTarget);
-        *ambient = Color_Blend(ratio, *ambient, ambientTarget);
+        int ratio = progress_ratio(ticks, fade_frames);
+        *diffuse = color_blend(ratio, *diffuse, diffuse_target);
+        *ambient = color_blend(ratio, *ambient, ambient_target);
     }
 
     {
         int ratio;
-        Ov007MenuState *fileState = gMenuWork->states[STATES_BUTTONS];
+        Ov007MenuState *file_state = g_menu_work->states[STATES_BUTTONS];
         int color = GX_RGB(31, 31, 31);
         ratio = FX32_CONST(1.0);
-        int state = fileState->currentState;
+        int state = file_state->current_state;
         if (state == BUTTONS_RECORDS) {
             color = GX_RGB(15, 15, 15);
-            ratio = ProgressRatio(fileState->stateTicks, MESH_LIGHT_FADE_FRAMES);
+            ratio = progress_ratio(file_state->state_ticks, MESH_LIGHT_FADE_FRAMES);
         } else if (state == BUTTONS_RECORDS_PICK) {
-            ratio = ProgressRatio(fileState->stateTicks, MESH_LIGHT_FADE_FRAMES);
+            ratio = progress_ratio(file_state->state_ticks, MESH_LIGHT_FADE_FRAMES);
         }
-        gMenuWork->lights[0]->color =
-            Color_Blend(ratio, gMenuWork->lights[0]->color, color);
+        g_menu_work->lights[0]->color =
+            color_blend(ratio, g_menu_work->lights[0]->color, color);
     }
 }
 
-void MeshScene_Draw(void) {
-    VecFx32 v = gMeshDrawOrigin;
+void mesh_scene_draw(void) {
+    VecFx32 v = g_mesh_draw_origin;
     v.z += FX32_CONST(0.125);
-    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[0], &v, MESH_DRAW_SCALE_Z, 1);
-    Mesh_UpdateNormals(sMeshScene->mesh);
+    mesh_draw(s_mesh_scene->mesh, s_mesh_scene->materials[0], &v, MESH_DRAW_SCALE_Z, 1);
+    mesh_update_normals(s_mesh_scene->mesh);
     v.z += FX32_CONST(0.125);
-    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[1], &v, MESH_DRAW_SCALE_Z, 1);
+    mesh_draw(s_mesh_scene->mesh, s_mesh_scene->materials[1], &v, MESH_DRAW_SCALE_Z, 1);
 }
 
-void MeshScene_Poke(int x, int y, int strength) {
-    Ov007Mesh *mesh = sMeshScene->mesh;
-    Ov007Camera *camera = gMenuWork->cameras[0];
-    int res = mesh->PickVertex(camera, x, y, -1);
+void mesh_scene_poke(int x, int y, int strength) {
+    Ov007Mesh *mesh = s_mesh_scene->mesh;
+    Ov007Camera *camera = g_menu_work->cameras[0];
+    int res = mesh->pick_vertex(camera, x, y, -1);
     if (res == -1)
         return;
     {
         int m = FX_ModS32(res, mesh->grid->columns);
         int d = FX_DivS32(res, mesh->grid->columns);
-        Mesh_Push(mesh, m, d, strength);
+        mesh_push(mesh, m, d, strength);
     }
-    sMeshScene->wave->delay = MESH_WAVE_HOLD_TICKS;
+    s_mesh_scene->wave->delay = MESH_WAVE_HOLD_TICKS;
 }

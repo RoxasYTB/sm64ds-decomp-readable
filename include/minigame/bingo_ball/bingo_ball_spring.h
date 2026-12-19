@@ -4,24 +4,24 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_spring_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_spring_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_spring_c() {}
 
-    u8 mTriggered;
-    s32 mGrabXSaved; 
+    u8 m_triggered;
+    s32 m_grab_x_saved; 
 
-    s32 mDriveBase;  
+    s32 m_drive_base;  
 
-    s32 mGrabX;      
+    s32 m_grab_x;      
 
-    s32 mDriveNow;   
+    s32 m_drive_now;   
 
-    s32 mSoundHandle;
+    s32 m_sound_handle;
 };
 
-typedef char cMgSmartball_spring_c_size_must_be_0x48[sizeof(cMgSmartball_spring_c) == 0x48 ? 1 : -1];
+typedef char CMgSmartballSpringCSizeMustBe0x48[sizeof(cMgSmartball_spring_c) == 0x48 ? 1 : -1];
 
 #endif

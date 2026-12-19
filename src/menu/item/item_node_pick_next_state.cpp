@@ -6,21 +6,21 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/item/menu_item.h"
 
-int Ov007ItemNode::PickNextState() {
-    Ov007Work *work = gMenuWork;
+int Ov007ItemNode::pick_next_state() {
+    Ov007Work *work = g_menu_work;
     Ov007MenuState *mode = work->states[STATES_BUTTONS];
-    int modeTicks = mode->stateTicks;
+    int mode_ticks = mode->state_ticks;
     Ov007Item *item = this->item;
-    int modeState = mode->currentState;
+    int mode_state = mode->current_state;
     Ov007ItemLayout *layout = item->layout;
-    int entering = (modeTicks == 0);
-    Ov007MenuState *itemState = item->state;
+    int entering = (mode_ticks == 0);
+    Ov007MenuState *item_state = item->state;
     int kind = layout->kind;
     int id = item->id;
-    int itemCurrent = itemState->currentState;
-    int ret = itemState->requestedState;
+    int item_current = item_state->current_state;
+    int ret = item_state->requested_state;
 
-    switch (modeState) {
+    switch (mode_state) {
     case BUTTONS_HIDDEN:
         if (entering)
             ret = ITEM_HIDDEN;
@@ -28,7 +28,7 @@ int Ov007ItemNode::PickNextState() {
     case BUTTONS_INITIAL:
         if (entering) {
             if (id == ITEM_NODE_BANNER)
-                Sprite_SetAnimation(node, 0, 0, 0, 0);
+                sprite_set_animation(node, 0, 0, 0, 0);
         }
         break;
     case BUTTONS_TITLE:
@@ -73,23 +73,23 @@ int Ov007ItemNode::PickNextState() {
         break;
     case BUTTONS_FILE_ACTIONS:
         if (entering) {
-            short previous = mode->previousState;
-            int fromTitle = 1;
+            short previous = mode->previous_state;
+            int from_title = 1;
             if (previous != BUTTONS_INITIAL && previous != BUTTONS_TITLE)
-                fromTitle = 0;
+                from_title = 0;
             if (kind == ITEM_NODE_KIND_SLIDES) {
-                if (fromTitle) {
+                if (from_title) {
                     if (id != ITEM_NODE_UNLISTED) {
                         ret = ITEM_SHOWN;
                         if (id == ITEM_NODE_BANNER)
-                            Sprite_SetAnimation(node, BANNER_ANIM_FILE_ACTIONS, 0, 0, 0);
+                            sprite_set_animation(node, BANNER_ANIM_FILE_ACTIONS, 0, 0, 0);
                     } else
                         ret = ITEM_HIDDEN;
                 } else
                     ret = ITEM_SLIDE_OUT_AND_BACK;
             } else if (kind == ITEM_NODE_KIND_SHOWN) {
                 ret = ITEM_SHOWN;
-                Sprite_SetAnimation(node, 0, 1, 0, 0);
+                sprite_set_animation(node, 0, 1, 0, 0);
             } else
                 ret = ITEM_HIDDEN;
         }
@@ -113,16 +113,16 @@ int Ov007ItemNode::PickNextState() {
             if (entering)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
             else {
-                Ov007Work *work2 = gMenuWork;
-                short menuState = work2->states[STATES_STEP]->currentState;
-                u8 nodeAnim = work2->itemNodes[ITEM_NODE_BANNER]->node->animIndex;
+                Ov007Work *work2 = g_menu_work;
+                short menu_state = work2->states[STATES_STEP]->current_state;
+                u8 node_anim = work2->item_nodes[ITEM_NODE_BANNER]->node->anim_index;
                 int selected;
-                if (menuState != FILE_COPY_PICK)
+                if (menu_state != FILE_COPY_PICK)
                     break;
-                if (itemCurrent != ITEM_SHOWN)
+                if (item_current != ITEM_SHOWN)
                     break;
-                selected = work->selectedSlot;
-                if ((selected != -1 && nodeAnim == BANNER_ANIM_COPY_SOURCE) || (selected == -1 && nodeAnim == BANNER_ANIM_COPY_TARGET))
+                selected = work->selected_slot;
+                if ((selected != -1 && node_anim == BANNER_ANIM_COPY_SOURCE) || (selected == -1 && node_anim == BANNER_ANIM_COPY_TARGET))
                     ret = ITEM_SLIDE_OUT_AND_BACK;
             }
         }

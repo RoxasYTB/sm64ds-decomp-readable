@@ -8,44 +8,44 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daPiano_c : dBgActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel1;
-    dExtShadowModel_c mShadowModel2;
-    dExtShadowModel_c mShadowModel3;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model1;
+    dExtShadowModel_c m_shadow_model2;
+    dExtShadowModel_c m_shadow_model3;
 
-    Matrix4x3 mShadowMats[3];
+    Matrix4x3 m_shadow_mats[3];
 
-    dCcAcPos_c mCylinderClsn[2];
-    dBgCh_Actr mWithMeshClsn;
+    dCcAcPos_c m_cylinder_clsn[2];
+    dBgCh_Actr m_with_mesh_clsn;
 
-    s32 mStateIdx;
-    s32 mMinPosY;
+    s32 m_state_idx;
+    s32 m_min_pos_y;
 
-    dActor_c *mTarget;
-    Vector3 mHomePos;
+    dActor_c *m_target;
+    Vector3 m_home_pos;
 
-    u8 mAttackTimer;
+    u8 m_attack_timer;
     u8 pad_6e1[3];
 
     virtual ~daPiano_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void StateAttack();
-    void InitStateAttack();
-    void StateSearch();
-    void InitStateSearch();
-    int IsTargetMoving(dActor_c *);
-    void SetState(int);
-    void CallStateBehavior();
-    void UpdateModelMatrix();
-    void UpdateClsnMatrix();
-    void UpdateShadows();
+    void state_attack();
+    void init_state_attack();
+    void state_search();
+    void init_state_search();
+    int is_target_moving(dActor_c *);
+    void set_state(int);
+    void call_state_behavior();
+    void update_model_matrix();
+    void update_clsn_matrix();
+    void update_shadows();
 };
 
-typedef char daPiano_c_size_must_be_0x6e4[sizeof(struct daPiano_c) == 0x6e4 ? 1 : -1];
+typedef char DaPianoCSizeMustBe0x6e4[sizeof(struct daPiano_c) == 0x6e4 ? 1 : -1];
 
 #endif

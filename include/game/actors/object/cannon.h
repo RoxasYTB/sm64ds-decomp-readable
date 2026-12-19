@@ -9,40 +9,40 @@
 struct daPly_c;
 
 struct daCnn_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dCcAc_c mdCcAc_c;
-    daPly_c *mPlayer;
-    Vector3 mSpawnPos;
-    Vector3 mMuzzlePos;
-    s32 mTimer;
-    s16 mTargetPitch;
-    s16 mTargetAngleY;
-    s16 mHomeAngleY;
+    dExtSimpleModel_c m_model;
+    dCcAc_c md_cc_ac_c;
+    daPly_c *m_player;
+    Vector3 m_spawn_pos;
+    Vector3 m_muzzle_pos;
+    s32 m_timer;
+    s16 m_target_pitch;
+    s16 m_target_angle_y;
+    s16 m_home_angle_y;
     u8 pad_17e[0x2];
-    s32 mState;
-    u8 mVariant;
-    u8 mLoadStep;
+    s32 m_state;
+    u8 m_variant;
+    u8 m_load_step;
     u8 pad_186[0x2];
-    s32 mRecoil;
-    s32 mRecoilSpeed;
+    s32 m_recoil;
+    s32 m_recoil_speed;
     u8 pad_190[0x4];
-    s32 mBarrelRestY;
+    s32 m_barrel_rest_y;
 
     virtual ~daCnn_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModel();
-    void StateLoad();
-    void StateWaitForRider();
-    void StateFire();
-    void StateAim();
-    void PickNextAim();
+    void update_model();
+    void state_load();
+    void state_wait_for_rider();
+    void state_fire();
+    void state_aim();
+    void pick_next_aim();
 };
 
-typedef char daCnn_c_size_must_be_0x198[sizeof(daCnn_c) == 0x198 ? 1 : -1];
+typedef char DaCnnCSizeMustBe0x198[sizeof(daCnn_c) == 0x198 ? 1 : -1];
 
 #endif

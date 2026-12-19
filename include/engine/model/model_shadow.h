@@ -20,18 +20,18 @@ struct dExtShadowModel_c : dExtModel_c {
     dExtShadowModel_c();
 
     virtual ~dExtShadowModel_c();
-    virtual int DoSetFile(char *file, int a, int b);
+    virtual int do_set_file(char *file, int a, int b);
 
-    void InitModel(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz, u8 opacity);
+    void init_model(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz, u8 opacity);
 
-    int InitCylinder();
+    int init_cylinder();
 
-    int InitCuboid();
+    int init_cuboid();
 
-    static void RenderAll();
-    static void CleanAll();
+    static void render_all();
+    static void clean_all();
 };
 
-typedef char dExtShadowModel_c_size_must_be_0x28[sizeof(dExtShadowModel_c) == 0x28 ? 1 : -1];
+typedef char DExtShadowModelCSizeMustBe0x28[sizeof(dExtShadowModel_c) == 0x28 ? 1 : -1];
 
 #endif

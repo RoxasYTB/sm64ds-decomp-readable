@@ -10,69 +10,69 @@
 
 #define PICKER_ENTRY_BUTTONS_FRAME 40
 
-typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->transitionMode == 0x20
+typedef char Ov007WorkTransitionModeMustBeAt0x20[(int)&((Ov007Work *)0)->transition_mode == 0x20
                                                           ? 1
                                                           : -1];
 
-void PickerEntry_Update(void)
+void picker_entry_update(void)
 {
-    Ov007Work *work = gMenuWork;
-    Ov007MenuState *menuState = work->states[STATES_STEP];
-    int state = menuState->currentState;
-    int ticks = menuState->stateTicks;
+    Ov007Work *work = g_menu_work;
+    Ov007MenuState *menu_state = work->states[STATES_STEP];
+    int state = menu_state->current_state;
+    int ticks = menu_state->state_ticks;
 
     switch (state) {
     case PICKER_ENTRY_CAPTURE:
         if (ticks == 0) {
-            work->pendingCapture = 1;
-            InputLock_Set(0);
+            work->pending_capture = 1;
+            input_lock_set(0);
             return;
         }
         if (ticks != 1)
             return;
-        work->pendingBgMode = MENU_BGMODE_PICKER_CAPTURE;
-        Menu_ShowBgLayerSet(MENU_BGSET_HIDE_LAYER_1);
-        gMenuWork->states[STATES_STEP]->requestedState = PICKER_ENTRY_LOAD;
+        work->pending_bg_mode = MENU_BGMODE_PICKER_CAPTURE;
+        menu_show_bg_layer_set(MENU_BGSET_HIDE_LAYER_1);
+        g_menu_work->states[STATES_STEP]->requested_state = PICKER_ENTRY_LOAD;
         return;
     case PICKER_ENTRY_LOAD:
         if (ticks == 0) {
-            Menu_LoadScreenSet(MENU_SET_PICKER);
+            menu_load_screen_set(MENU_SET_PICKER);
             return;
         }
         if (ticks != 1)
             return;
-        work->pendingBgMode = MENU_BGMODE_PICKER_BG0_TOP;
-        Menu_ShowBgLayerSet(MENU_BGSET_SHOW_LAYER_0);
-        gMenuWork->states[STATES_STEP]->requestedState = PICKER_ENTRY_RUN;
+        work->pending_bg_mode = MENU_BGMODE_PICKER_BG0_TOP;
+        menu_show_bg_layer_set(MENU_BGSET_SHOW_LAYER_0);
+        g_menu_work->states[STATES_STEP]->requested_state = PICKER_ENTRY_RUN;
         return;
     case PICKER_ENTRY_RUN: {
         int leaving = 0;
-        int transitionMode;
+        int transition_mode;
         if (ticks == 0) {
-            FigureScene_Destroy();
-            MenuEffect_RemoveAll();
-            Menu_SetupScene3D(SCENE3D_PICKER);
+            figure_scene_destroy();
+            menu_effect_remove_all();
+            menu_setup_scene3_d(SCENE3D_PICKER);
         }
         if (ticks == PICKER_ENTRY_BUTTONS_FRAME) {
-            gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_PICKER_ENTRY;
+            g_menu_work->states[STATES_BUTTONS]->requested_state = BUTTONS_PICKER_ENTRY;
         }
-        transitionMode = gMenuWork->transitionMode;
-        switch (transitionMode) {
+        transition_mode = g_menu_work->transition_mode;
+        switch (transition_mode) {
         case 1:
-            if (PickerScene_GetDisplayState()->currentState == PICKER_DISPLAY_IDLE) {
-                gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_SHOW;
+            if (picker_scene_get_display_state()->current_state == PICKER_DISPLAY_IDLE) {
+                g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_SHOW;
                 leaving = 1;
             }
             break;
         case 0:
-            if (PickerScene_GetDisplayState()->currentState == PICKER_DISPLAY_SHOW) {
-                gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_DRAW;
+            if (picker_scene_get_display_state()->current_state == PICKER_DISPLAY_SHOW) {
+                g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_DRAW;
                 leaving = 1;
             }
             break;
         }
         if (leaving) {
-            gMenuWork->pendingBgMode = MENU_BGMODE_PICKER_LEAVE;
+            g_menu_work->pending_bg_mode = MENU_BGMODE_PICKER_LEAVE;
         }
         return;
     }

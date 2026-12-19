@@ -2,7 +2,7 @@
 #define ACTORBASE__SCENENODE_H
 #include "base_types.h"
 
-struct ActorBase__SceneNode {
+struct ActorBaseSceneNode {
     s32 parent;
     s32 child;
     s32 prev;

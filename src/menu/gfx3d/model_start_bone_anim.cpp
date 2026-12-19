@@ -4,11 +4,11 @@
 
 enum Ov007LoopMode { LOOP_ONCE, LOOP_WRAP };
 
-void Model_StartBoneAnim(Ov007Model *model, int i, int startFrame) {
-    struct BCA_File *bca = model->boneAnims[i];
+void model_start_bone_anim(Ov007Model *model, int i, int start_frame) {
+    struct BCAFile *bca = model->bone_anims[i];
     enum Ov007LoopMode loopMode;
     if (bca == 0)
         return;
     loopMode = (bca->looping == 0) ? LOOP_ONCE : LOOP_WRAP;
-    model->boneAnim->Start(i, loopMode, bca->numFrames, startFrame, ANIM_SPEED_NORMAL);
+    model->bone_anim->Start(i, loopMode, bca->num_frames, start_frame, ANIM_SPEED_NORMAL);
 }

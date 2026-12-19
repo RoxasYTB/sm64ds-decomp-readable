@@ -8,34 +8,34 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daWater_Suikomi_c : dEnemyBase_c {
-    typedef int (daWater_Suikomi_c::*StateFn)();
+    typedef int (daWater_Suikomi_c::*state_fn)();
 
     struct State {
-        StateFn mInit;
-        StateFn mMain;
+        state_fn m_init;
+        state_fn m_main;
     };
 
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    State *mState;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    State *m_state;
     u8 pad_310[0x4];
-    s32 mUnusedParam;
+    s32 m_unused_param;
 
     virtual ~daWater_Suikomi_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void CheckContact();
+    void check_contact();
     int State0();
-    int InitState0();
-    int SetState(State *);
-    void EmptySuikomiStep();
+    int init_state0();
+    int set_state(State *);
+    void empty_suikomi_step();
 };
 
-typedef char daWater_Suikomi_c_size_must_be_0x318[sizeof(daWater_Suikomi_c) == 0x318 ? 1 : -1];
+typedef char DaWaterSuikomiCSizeMustBe0x318[sizeof(daWater_Suikomi_c) == 0x318 ? 1 : -1];
 
 #endif

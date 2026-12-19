@@ -4,20 +4,20 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_pakkun_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_pakkun_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_pakkun_c() {}
 
-    int  CheckBall(int *pos);
+    int  check_ball(int *pos);
 
-    u8 mTriggered;    
-    s32 mIdleTimer;   
+    u8 m_triggered;    
+    s32 m_idle_timer;   
 
-    s32 mActionTimer; 
+    s32 m_action_timer; 
 };
 
-typedef char cMgSmartball_pakkun_c_size_must_be_0x3c[sizeof(cMgSmartball_pakkun_c) == 0x3c ? 1 : -1];
+typedef char CMgSmartballPakkunCSizeMustBe0x3c[sizeof(cMgSmartball_pakkun_c) == 0x3c ? 1 : -1];
 
 #endif

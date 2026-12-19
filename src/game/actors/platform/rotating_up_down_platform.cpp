@@ -1,4 +1,4 @@
-enum daObjRotateUpdownLift_c_AssetId {
+enum DaObjRotateUpdownLiftCAssetId {
     ASSET_OBJ_UPDNLIFT_BMD = 0x0493,
     ASSET_OBJ_UPDNLIFT_KCL = 0x0494,
     ASSET_HS_UPDOWN_LIFT_BMD = 0x061f,
@@ -44,7 +44,7 @@ enum daObjRotateUpdownLift_c_AssetId {
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_OFF_SCREEN 0x8
 
-enum daObjRotateUpdownLift_c_ActorId {
+enum DaObjRotateUpdownLiftCActorId {
     ACTOR_UPDOWN_LIFT = 29,
     ACTOR_HS_UPDOWN_LIFT = 30,
 };
@@ -60,45 +60,45 @@ struct UpdownFileSlot {
 };
 
 struct UpdownClpsSlot {
-    CLPS_Block *clps;
+    CLPSBlock *clps;
     u32 pad4;
     u32 pad8;
 };
 
-extern UpdownPath sUpdownPaths[3];
-extern const s32 sRotateUpdownLiftStepLengths[3] = {
+extern UpdownPath s_updown_paths[3];
+extern const s32 s_rotate_updown_lift_step_lengths[3] = {
     0x5000,
     0x5000,
     0x5000,
 };
 
-VariantWords sRotateUpdownLiftClipHeights = {{0x200000, 0x200000, 0x500000}};
-VariantWords sRotateUpdownLiftShadowBaseY = {{0x3c000, 0x3c000, 0x78000}};
-VariantWords sRotateUpdownLiftShadowSizeZ = {{0x32000, 0x32000, 0x78000}};
-extern VariantWords sRotateUpdownLiftShadowSizeX;
-extern UpdownFileSlot sRotateUpdownLiftCollisionColumn[];
-extern UpdownClpsSlot sRotateUpdownLiftClpsColumn[];
+VariantWords s_rotate_updown_lift_clip_heights = {{0x200000, 0x200000, 0x500000}};
+VariantWords s_rotate_updown_lift_shadow_base_y = {{0x3c000, 0x3c000, 0x78000}};
+VariantWords s_rotate_updown_lift_shadow_size_z = {{0x32000, 0x32000, 0x78000}};
+extern VariantWords s_rotate_updown_lift_shadow_size_x;
+extern UpdownFileSlot s_rotate_updown_lift_collision_column[];
+extern UpdownClpsSlot s_rotate_updown_lift_clps_column[];
 
 struct UpdownFileRow {
     SharedFilePtr *file;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
 
-extern ModelFile gObjUpdnliftModelFile;
-extern ClsnFile gObjUpdnliftCollisionFile;
-extern ModelFile gHsUpdownLiftModelFile;
-extern ClsnFile gHsUpdownLiftCollisionFile;
-extern CLPS_Block gRotateUpdownLiftClps;
-extern CLPS_Block sHsUpdownLiftClpsBlock;
+extern ModelFile g_obj_updnlift_model_file;
+extern ClsnFile g_obj_updnlift_collision_file;
+extern ModelFile g_hs_updown_lift_model_file;
+extern ClsnFile g_hs_updown_lift_collision_file;
+extern CLPSBlock g_rotate_updown_lift_clps;
+extern CLPSBlock s_hs_updown_lift_clps_block;
 
-UpdownFileRow sRotateUpdownLiftFiles[3] = {
-    {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
-    {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
-    {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &sHsUpdownLiftClpsBlock},
+UpdownFileRow s_rotate_updown_lift_files[3] = {
+    {&g_obj_updnlift_model_file, &g_obj_updnlift_collision_file, &g_rotate_updown_lift_clps},
+    {&g_obj_updnlift_model_file, &g_obj_updnlift_collision_file, &g_rotate_updown_lift_clps},
+    {&g_hs_updown_lift_model_file, &g_hs_updown_lift_collision_file, &s_hs_updown_lift_clps_block},
 };
 
-UpdownPath sUpdownPaths[3] = {
+UpdownPath s_updown_paths[3] = {
     {{
         {0x0, 0x5a000, 0x0},
         {0x0, 0x86000, -0x6a000},
@@ -136,136 +136,136 @@ UpdownPath sUpdownPaths[3] = {
         {0x0, 0x58000, 0xd4000},
     }},
 };
-extern s8 gCurrentSublevel;
+extern s8 g_current_sublevel;
 
 extern "C" {
-extern void hold_d_a_obj_rotate_updown_lift(dBgW_KcMbg *self, KCL_File *file, const Matrix4x3 *mat,
-                                            int scale, s16 angY, CLPS_Block *clps);
+extern void hold_d_a_obj_rotate_updown_lift(dBgW_KcMbg *self, KCLFile *file, const Matrix4x3 *mat,
+                                            int scale, s16 ang_y, CLPSBlock *clps);
 }
-void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
 
 daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 {
 }
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-void daObjRotateUpdownLift_c::ResetToHome() {
+void daObjRotateUpdownLift_c::reset_to_home() {
     Vector3 offset;
     Vector3 pos;
 
-    mIsDead = 0;
-    mAngle.x = mSpawnAngleX;
-    mAngle.y = mSpawnAngleY;
-    mAngle.z = mSpawnAngleZ;
-    mPos.x = mBasePos.x;
-    mPos.y = mBasePos.y;
-    mPos.z = mBasePos.z;
-    mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &offset);
-    Vec3_Add(&pos, &mBasePos, &offset);
-    mPos.x = pos.x;
-    mPos.y = pos.y;
-    mPos.z = pos.z;
+    m_is_dead = 0;
+    m_angle.x = m_spawn_angle_x;
+    m_angle.y = m_spawn_angle_y;
+    m_angle.z = m_spawn_angle_z;
+    m_pos.x = m_base_pos.x;
+    m_pos.y = m_base_pos.y;
+    m_pos.z = m_base_pos.z;
+    m_waypoint_index = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&s_updown_paths[m_variant].node[m_waypoint_index], &g_scratch_mtx, &offset);
+    vec3_add(&pos, &m_base_pos, &offset);
+    m_pos.x = pos.x;
+    m_pos.y = pos.y;
+    m_pos.z = pos.z;
 }
 
-void daObjRotateUpdownLift_c::Kill()
+void daObjRotateUpdownLift_c::kill()
 {
-    Particle::System::NewSimple(kPtclUpdownLiftBreak, mPos.x, mPos.y, mPos.z);
+    Particle::System::new_simple(PTCL_UPDOWN_LIFT_BREAK, m_pos.x, m_pos.y, m_pos.z);
     Vector3 v;
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
-    PoofDustAt(v);
-    Sound::PlayBank3(NCS_SE_SCT_WALLCRASH, mCamSpacePos);
-    mIsDead = 1;
-    mMegaKnockback = 0;
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
+    poof_dust_at(v);
+    Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
+    m_is_dead = 1;
+    m_mega_knockback = 0;
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
-    if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
+void daObjRotateUpdownLift_c::on_hit_by_mega_char(daPly_c &player) {
+    if (is_actor_id(this, ACTOR_HS_UPDOWN_LIFT))
         return;
-    player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
-    KillByMegaChar(player);
-    mAngle.y = mPrevAngle.y;
+    player.inc_mega_kill_count();
+    play_bank3_sound_at_position(NCS_SE_SCT_HIT_LARGE, &m_cam_space_pos);
+    kill_by_mega_char(player);
+    m_angle.y = m_prev_angle.y;
 }
 
-void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
-    VariantWords shadowBaseY = sRotateUpdownLiftShadowBaseY;
-    VariantWords shadowSizeX = sRotateUpdownLiftShadowSizeX;
-    VariantWords shadowSizeZ = sRotateUpdownLiftShadowSizeZ;
-    VariantWords clipCap = sRotateUpdownLiftClipHeights;
+void daObjRotateUpdownLift_c::update_shadow_and_clip() {
+    VariantWords shadow_base_y = s_rotate_updown_lift_shadow_base_y;
+    VariantWords shadow_size_x = s_rotate_updown_lift_shadow_size_x;
+    VariantWords shadow_size_z = s_rotate_updown_lift_shadow_size_z;
+    VariantWords clip_cap = s_rotate_updown_lift_clip_heights;
 
-    Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
-    mShadowMat.t.x = mPos.x >> 3;
+    matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
+    m_shadow_mat.t.x = m_pos.x >> 3;
 
-    int sine = FX_SinIdx((u16)mAngle.x >> 4);
+    int sine = FX_SinIdx((u16)m_angle.x >> 4);
     int sineAbs = sine < 0 ? -sine : sine;
     int scaled = FX_MUL(sineAbs, FX32_CONST(160));
-    int variantA = mVariant;
-    int base = shadowBaseY.v[variantA];
+    int variant_a = m_variant;
+    int base = shadow_base_y.v[variant_a];
     int sum = base + scaled;
-    int py = mPos.y;
-    mShadowMat.t.y = (py - sum) >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
+    int py = m_pos.y;
+    m_shadow_mat.t.y = (py - sum) >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
 
-    int variantB = mVariant;
-    int h = mPos.y - mGroundY;
+    int variant_b = m_variant;
+    int h = m_pos.y - m_ground_y;
     if (h <= FX32_CONST(1))
         h = FX32_CONST(1);
-    int cap = clipCap.v[variantB];
+    int cap = clip_cap.v[variant_b];
     if (h + FX32_CONST(256) >= cap)
         cap = h + FX32_CONST(256);
-    mClipOffsetY = -((int)(h + ((unsigned)h >> 31)) >> 1);
-    mClipRadius = (int)(cap + ((unsigned)cap >> 31)) >> 4;
+    m_clip_offset_y = -((int)(h + ((unsigned)h >> 31)) >> 1);
+    m_clip_radius = (int)(cap + ((unsigned)cap >> 31)) >> 4;
 
     int shr = FX_MUL(h, OBJ_ROTATE_UPDOWN_LIFT_SHADOW_SHRINK);
-    int variantC = mVariant;
-    int sx = shadowSizeX.v[variantC] - shr;
-    int cosine = FX_CosIdx((u16)mAngle.x >> 4);
+    int variant_c = m_variant;
+    int sx = shadow_size_x.v[variant_c] - shr;
+    int cosine = FX_CosIdx((u16)m_angle.x >> 4);
     int fac = OBJ_ROTATE_UPDOWN_LIFT_SHADOW_Z_BASE - shr;
     if (cosine < 0)
         cosine = -cosine;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, sx, h,
-                       shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, sx, h,
+                       shadow_size_z.v[variant_c] + FX_MUL(fac, cosine), OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA);
 }
 
-void daObjRotateUpdownLift_c::WriteModelMatrix()
+void daObjRotateUpdownLift_c::write_model_matrix()
 {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjRotateUpdownLift_c::CleanupResources()
+int daObjRotateUpdownLift_c::cleanup_resources()
 {
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sRotateUpdownLiftFiles[mVariant].file->Release();
-    sRotateUpdownLiftCollisionColumn[mVariant].file->Release();
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_rotate_updown_lift_files[m_variant].file->Release();
+    s_rotate_updown_lift_collision_column[m_variant].file->Release();
     return 1;
 }
 
 int daObjRotateUpdownLift_c::Render()
 {
-    if (mIsDead)
+    if (m_is_dead)
         return 1;
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
@@ -278,144 +278,144 @@ int daObjRotateUpdownLift_c::Behavior()
     Vector3 target;
     Vector3 edge;
     Vector3 snapped;
-    Vector3 stepVec;
-    int keepSound;
+    Vector3 step_vec;
+    int keep_sound;
     int arrived;
-    int prevIndex;
-    int stepLen;
+    int prev_index;
+    int step_len;
     int dist;
     int span;
     int along;
 
-    if (mIsDead != 0)
+    if (m_is_dead != 0)
         return 1;
 
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         int isParent;
-        keepSound = 1;
+        keep_sound = 1;
         isParent = actorID;
         isParent = (isParent == ACTOR_UPDOWN_LIFT);
         if (isParent != 0) {
             daObjRotateUpdownLift_c *platform0;
             daObjRotateUpdownLift_c *platform1;
-            if (mPlatform0 == 0 || mPlatform1 == 0) {
+            if (m_platform0 == 0 || m_platform1 == 0) {
                 daObjRotateUpdownLift_c *nearby;
-                nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, 0);
+                nearby = (daObjRotateUpdownLift_c *)find_with_actor_id(ACTOR_UPDOWN_LIFT, 0);
                 if (nearby != 0) {
                     do {
-                        if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < FX32_CONST(160)) {
-                            if (mPlatform0 == 0)
-                                mPlatform0 = nearby;
-                            else if (mPlatform1 == 0)
-                                mPlatform1 = nearby;
+                        if (nearby != this && vec3_horz_dist(&m_pos, &nearby->m_pos) < FX32_CONST(160)) {
+                            if (m_platform0 == 0)
+                                m_platform0 = nearby;
+                            else if (m_platform1 == 0)
+                                m_platform1 = nearby;
                         }
-                        nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, nearby);
+                        nearby = (daObjRotateUpdownLift_c *)find_with_actor_id(ACTOR_UPDOWN_LIFT, nearby);
                     } while (nearby != 0);
                 }
             }
-            platform0 = mPlatform0;
+            platform0 = m_platform0;
             if (platform0 != 0) {
-                platform1 = mPlatform1;
+                platform1 = m_platform1;
                 if (platform1 != 0) {
-                    if (platform0->mIsDead != 0 && platform1->mIsDead != 0)
-                        keepSound = 0;
-                    if (IsOffScreen(this)) {
-                        if (DistToCPlayer() > FX32_CONST(2000)) {
-                            platform0 = mPlatform0;
-                            if (platform0->mIsDead != 0)
-                                platform0->ResetToHome();
-                            platform1 = mPlatform1;
-                            if (platform1->mIsDead != 0)
-                                platform1->ResetToHome();
+                    if (platform0->m_is_dead != 0 && platform1->m_is_dead != 0)
+                        keep_sound = 0;
+                    if (is_off_screen(this)) {
+                        if (dist_to_c_player() > FX32_CONST(2000)) {
+                            platform0 = m_platform0;
+                            if (platform0->m_is_dead != 0)
+                                platform0->reset_to_home();
+                            platform1 = m_platform1;
+                            if (platform1->m_is_dead != 0)
+                                platform1->reset_to_home();
                         }
                     }
                 }
             }
         }
-        if (keepSound != 0) {
-            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
+        if (keep_sound != 0) {
+            m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0);
         }
         return 1;
     }
 
-    if (UpdateKillByMegaChar(OBJ_ROTATE_UPDOWN_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
+    if (update_kill_by_mega_char(OBJ_ROTATE_UPDOWN_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
 
     {
         int py;
-        pos.x = mPos.x;
-        py = mPos.y;
+        pos.x = m_pos.x;
+        py = m_pos.y;
         pos.y = py;
-        pos.z = mPos.z;
+        pos.z = m_pos.z;
         pos.y = py - FX32_CONST(20);
     }
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(pos, 0);
-    mGroundY = pos.y;
-    if (ground.DetectClsn() != 0)
-        mGroundY = ground.clsnY;
+    ground.set_obj_and_pos(pos, 0);
+    m_ground_y = pos.y;
+    if (ground.detect_clsn() != 0)
+        m_ground_y = ground.clsn_y;
 
     arrived = 0;
-    stepLen = sRotateUpdownLiftStepLengths[mVariant];
-    prevIndex = mWaypointIndex - 1;
-    if (prevIndex < 0)
-        prevIndex = OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS - 1;
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &cur);
-    MTX_MultVec43(&sUpdownPaths[mVariant].node[prevIndex], &gScratchMtx, &prev);
-    Vec3_Add(&target, &mBasePos, &cur);
-    Vec3_Sub(&remain, &mPos, &target);
-    Vec3_Sub(&edge, &cur, &prev);
+    step_len = s_rotate_updown_lift_step_lengths[m_variant];
+    prev_index = m_waypoint_index - 1;
+    if (prev_index < 0)
+        prev_index = OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS - 1;
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&s_updown_paths[m_variant].node[m_waypoint_index], &g_scratch_mtx, &cur);
+    MTX_MultVec43(&s_updown_paths[m_variant].node[prev_index], &g_scratch_mtx, &prev);
+    vec3_add(&target, &m_base_pos, &cur);
+    vec3_sub(&remain, &m_pos, &target);
+    vec3_sub(&edge, &cur, &prev);
     span = VEC_Mag(&edge);
     dist = VEC_Mag(&remain);
     along = FX_Div(span - dist, span);
-    mAngle.x = (mPitchBase + (s16)FX_MUL(mPitchStep, along));
+    m_angle.x = (m_pitch_base + (s16)FX_MUL(m_pitch_step, along));
 
-    if (dist == 0 || dist <= stepLen) {
-        Vec3_Add(&snapped, &mBasePos, &cur);
-        mPos.x = snapped.x;
-        mPos.y = snapped.y;
-        mPos.z = snapped.z;
+    if (dist == 0 || dist <= step_len) {
+        vec3_add(&snapped, &m_base_pos, &cur);
+        m_pos.x = snapped.x;
+        m_pos.y = snapped.y;
+        m_pos.z = snapped.z;
         arrived = 1;
-        mPitchBase += mPitchStep;
+        m_pitch_base += m_pitch_step;
     } else {
-        Vec3_MulScalar(&stepVec, &remain, FX_Div(stepLen, dist));
-        VEC_Subtract(&mPos, &stepVec, &mPos);
+        vec3_mul_scalar(&step_vec, &remain, FX_Div(step_len, dist));
+        VEC_Subtract(&m_pos, &step_vec, &m_pos);
     }
 
     if (arrived != 0) {
-        mWaypointIndex++;
-        if (mWaypointIndex >= OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS)
-            mWaypointIndex = 0;
-        if (mWaypointIndex > OBJ_ROTATE_UPDOWN_LIFT_PITCH_AFTER && mWaypointIndex < OBJ_ROTATE_UPDOWN_LIFT_PITCH_BEFORE)
-            mPitchStep = DEG(45);
+        m_waypoint_index++;
+        if (m_waypoint_index >= OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS)
+            m_waypoint_index = 0;
+        if (m_waypoint_index > OBJ_ROTATE_UPDOWN_LIFT_PITCH_AFTER && m_waypoint_index < OBJ_ROTATE_UPDOWN_LIFT_PITCH_BEFORE)
+            m_pitch_step = DEG(45);
         else
-            mPitchStep = 0;
+            m_pitch_step = 0;
     }
 
-    WriteModelMatrix();
+    write_model_matrix();
 
     {
-        int isHs = actorID;
-        isHs = (isHs == ACTOR_HS_UPDOWN_LIFT);
-        if (isHs == 0) {
-            UpdateShadowAndClip();
-            mMeshCollider.SetClipRadius(FX32_CONST(336));
-            mMeshCollider.SetClipOffsetY(FX32_ONE);
-            if (IsClsnInRange(FX32_CONST(336), FX32_ONE) != 0)
-                UpdateClsnPosAndRot();
+        int is_hs = actorID;
+        is_hs = (is_hs == ACTOR_HS_UPDOWN_LIFT);
+        if (is_hs == 0) {
+            update_shadow_and_clip();
+            m_mesh_collider.set_clip_radius(FX32_CONST(336));
+            m_mesh_collider.set_clip_offset_y(FX32_ONE);
+            if (is_clsn_in_range(FX32_CONST(336), FX32_ONE) != 0)
+                update_clsn_pos_and_rot();
         } else {
-            if (IsClsnInRange(0, 0) != 0)
-                UpdateClsnPosAndRot();
+            if (is_clsn_in_range(0, 0) != 0)
+                update_clsn_pos_and_rot();
         }
     }
 
     return 1;
 }
 
-int daObjRotateUpdownLift_c::InitResources()
+int daObjRotateUpdownLift_c::init_resources()
 {
-    Vector3 spawnAt;
+    Vector3 spawn_at;
     Vector3 rotated;
     Vector3 probe;
     Vector3 placed;
@@ -424,81 +424,81 @@ int daObjRotateUpdownLift_c::InitResources()
     void *kcl;
 
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
-        mFlags &= ~MFLAG_CLIP_RENDER;
-        SetRanges(0, FX32_ONE, 0, 0);
+        m_flags &= ~MFLAG_CLIP_RENDER;
+        set_ranges(0, FX32_ONE, 0, 0);
         return 1;
     }
 
-    mBasePos.x = mPos.x;
-    mBasePos.y = mPos.y;
-    mBasePos.z = mPos.z;
-    mShadowModel.InitCuboid();
+    m_base_pos.x = m_pos.x;
+    m_base_pos.y = m_pos.y;
+    m_base_pos.z = m_pos.z;
+    m_shadow_model.init_cuboid();
 
-    mVariant = 0;
+    m_variant = 0;
     {
-        if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
-            mVariant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_HS;
-        else if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP)
-            mVariant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN;
+        if (is_actor_id(this, ACTOR_HS_UPDOWN_LIFT))
+            m_variant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_HS;
+        else if (g_current_sublevel == SUBLEVEL_BATTAN_KING_MAP)
+            m_variant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN;
     }
 
-    mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
+    m_waypoint_index = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
 
-    if (mWaypointIndex == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT) {
-        Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);
-        spawnAt.y += sUpdownPaths[mVariant].node[OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_NODE].y;
-        Spawn(ACTOR_UPDOWN_LIFT, OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM, spawnAt, 0, mAreaId, -1);
+    if (m_waypoint_index == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT) {
+        vec3_add(&spawn_at, &m_base_pos, &s_updown_paths[m_variant].node[0]);
+        spawn_at.y += s_updown_paths[m_variant].node[OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_NODE].y;
+        spawn(ACTOR_UPDOWN_LIFT, OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM, spawn_at, 0, m_area_id, -1);
     }
 
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &rotated);
-    Vec3_Add(&placed, &mBasePos, &rotated);
-    mPos.x = placed.x;
-    mPos.y = placed.y;
-    mPos.z = placed.z;
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&s_updown_paths[m_variant].node[m_waypoint_index], &g_scratch_mtx, &rotated);
+    vec3_add(&placed, &m_base_pos, &rotated);
+    m_pos.x = placed.x;
+    m_pos.y = placed.y;
+    m_pos.z = placed.z;
 
-    variant = mVariant;
-    bmd = dExtSimpleModel_c::LoadFile(*sRotateUpdownLiftFiles[variant].file);
-    mModel.SetFile((BMD_File *)bmd, 1, -1);
+    variant = m_variant;
+    bmd = dExtSimpleModel_c::load_file(*s_rotate_updown_lift_files[variant].file);
+    m_model.set_file((BMDFile *)bmd, 1, -1);
 
-    WriteModelMatrix();
-    UpdateClsnPosAndRot();
+    write_model_matrix();
+    update_clsn_pos_and_rot();
 
-    variant = mVariant;
-    kcl = dBgW_Kc::LoadFile(*sRotateUpdownLiftCollisionColumn[variant].file);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE, mAngle.y,
-                          *(sRotateUpdownLiftClpsColumn[variant].clps));
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
+    variant = m_variant;
+    kcl = dBgW_Kc::load_file(*s_rotate_updown_lift_collision_column[variant].file);
+    m_mesh_collider.set_file((KCLFile *)kcl, m_clsn_mat, OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE, m_angle.y,
+                          *(s_rotate_updown_lift_clps_column[variant].clps));
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
     {
         int py;
-        probe.x = mPos.x;
-        py = mPos.y;
+        probe.x = m_pos.x;
+        py = m_pos.y;
         probe.y = py;
-        probe.z = mPos.z;
+        probe.z = m_pos.z;
         probe.y = py - FX32_CONST(20);
     }
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(probe, 0);
-    mGroundY = probe.y;
-    if (ground.DetectClsn())
-        mGroundY = ground.clsnY;
+    ground.set_obj_and_pos(probe, 0);
+    m_ground_y = probe.y;
+    if (ground.detect_clsn())
+        m_ground_y = ground.clsn_y;
 
-    mSpawnAngleX = mAngle.x;
-    mSpawnAngleY = mAngle.y;
-    mSpawnAngleZ = mAngle.z;
+    m_spawn_angle_x = m_angle.x;
+    m_spawn_angle_y = m_angle.y;
+    m_spawn_angle_z = m_angle.z;
     return 1;
 }
 
-daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_HS_UPDOWN_LIFT() {
+daObjRotateUpdownLift_c *da_obj_rotate_updown_lift_c_class_init_hs_updown_lift() {
     return new daObjRotateUpdownLift_c();
 }
 
-daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_UPDOWN_LIFT() {
+daObjRotateUpdownLift_c *da_obj_rotate_updown_lift_c_class_init_updown_lift() {
     return new daObjRotateUpdownLift_c();
 }
 
-ModelFile gObjUpdnliftModelFile(ASSET_OBJ_UPDNLIFT_BMD);
-ClsnFile gObjUpdnliftCollisionFile(ASSET_OBJ_UPDNLIFT_KCL);
-ModelFile gHsUpdownLiftModelFile(ASSET_HS_UPDOWN_LIFT_BMD);
-ClsnFile gHsUpdownLiftCollisionFile(ASSET_HS_UPDOWN_LIFT_KCL);
+ModelFile g_obj_updnlift_model_file(ASSET_OBJ_UPDNLIFT_BMD);
+ClsnFile g_obj_updnlift_collision_file(ASSET_OBJ_UPDNLIFT_KCL);
+ModelFile g_hs_updown_lift_model_file(ASSET_HS_UPDOWN_LIFT_BMD);
+ClsnFile g_hs_updown_lift_collision_file(ASSET_HS_UPDOWN_LIFT_KCL);

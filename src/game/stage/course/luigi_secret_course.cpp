@@ -10,147 +10,147 @@ enum {
     ASSET_EX_L_MAP_ICL_BIN = 0x072b,
 };
 
-extern ObjTable sExLMapArea0ObjTable;
-extern ObjTable sExLMapArea2ObjTable;
-extern ObjTable sExLMapObjTable;
-extern ObjTable sExLMapArea1ObjTable;
-extern ObjTable sExLMapArea4ObjTable;
-extern ObjTable sExLMapArea3ObjTable;
-extern u16 sExLMapMinimapTiles[5];
-extern s16 sExLMapMinimapScales[5];
-extern ObjSubTable sExLMapArea2ObjSubTables[2];
-extern ObjSubTable sExLMapArea4ObjSubTables[2];
-extern ObjSubTable sExLMapArea1ObjSubTables[2];
-extern SimpleEntry sExLMapArea0SimpleObjects[2];
-extern ObjSubTable sExLMapArea3ObjSubTables[2];
-extern ObjSubTable sExLMapArea0ObjSubTables[2];
-extern SimpleEntry sExLMapArea4SimpleObjects[3];
-extern SimpleEntry sExLMapArea1SimpleObjects[3];
-extern SimpleEntry sExLMapArea3SimpleObjects[3];
-extern LevelRec sExLMapLevelInfo;
-extern struct PathDef sExLMapPaths[7];
-extern Area sExLMapAreas[5];
-extern ObjSubTable sExLMapObjSubTables[8];
-extern StandardEntry sExLMapEntrances[4];
-extern StandardEntry sExLMapArea0Objects[5];
-extern PathNode sExLMapPathNodes[14];
-extern SimpleEntry sExLMapArea2SimpleObjects[11];
-extern StandardEntry sExLMapArea2Objects[6];
-extern ViewEntry sExLMapViews[8];
-extern DoorEntry sExLMapDoors[13];
-extern StandardEntry sExLMapArea3Objects[11];
-extern CLPS_Block192 sExLMapClps;
-extern ExitEntry sExLMapExits[26];
-extern StandardEntry sExLMapArea1Objects[31];
-extern StandardEntry sExLMapArea4Objects[39];
+extern ObjTable s_ex_l_map_area0_obj_table;
+extern ObjTable s_ex_l_map_area2_obj_table;
+extern ObjTable s_ex_l_map_obj_table;
+extern ObjTable s_ex_l_map_area1_obj_table;
+extern ObjTable s_ex_l_map_area4_obj_table;
+extern ObjTable s_ex_l_map_area3_obj_table;
+extern u16 s_ex_l_map_minimap_tiles[5];
+extern s16 s_ex_l_map_minimap_scales[5];
+extern ObjSubTable s_ex_l_map_area2_obj_sub_tables[2];
+extern ObjSubTable s_ex_l_map_area4_obj_sub_tables[2];
+extern ObjSubTable s_ex_l_map_area1_obj_sub_tables[2];
+extern SimpleEntry s_ex_l_map_area0_simple_objects[2];
+extern ObjSubTable s_ex_l_map_area3_obj_sub_tables[2];
+extern ObjSubTable s_ex_l_map_area0_obj_sub_tables[2];
+extern SimpleEntry s_ex_l_map_area4_simple_objects[3];
+extern SimpleEntry s_ex_l_map_area1_simple_objects[3];
+extern SimpleEntry s_ex_l_map_area3_simple_objects[3];
+extern LevelRec s_ex_l_map_level_info;
+extern struct PathDef s_ex_l_map_paths[7];
+extern Area s_ex_l_map_areas[5];
+extern ObjSubTable s_ex_l_map_obj_sub_tables[8];
+extern StandardEntry s_ex_l_map_entrances[4];
+extern StandardEntry s_ex_l_map_area0_objects[5];
+extern PathNode s_ex_l_map_path_nodes[14];
+extern SimpleEntry s_ex_l_map_area2_simple_objects[11];
+extern StandardEntry s_ex_l_map_area2_objects[6];
+extern ViewEntry s_ex_l_map_views[8];
+extern DoorEntry s_ex_l_map_doors[13];
+extern StandardEntry s_ex_l_map_area3_objects[11];
+extern CLPSBlock192 s_ex_l_map_clps;
+extern ExitEntry s_ex_l_map_exits[26];
+extern StandardEntry s_ex_l_map_area1_objects[31];
+extern StandardEntry s_ex_l_map_area4_objects[39];
 
-ObjTable sExLMapArea2ObjTable = {0x0002, {0x00, 0x00}, &sExLMapArea2ObjSubTables[0]};
+ObjTable s_ex_l_map_area2_obj_table = {0x0002, {0x00, 0x00}, &s_ex_l_map_area2_obj_sub_tables[0]};
 
-ObjTable sExLMapArea0ObjTable = {0x0002, {0x00, 0x00}, &sExLMapArea0ObjSubTables[0]};
+ObjTable s_ex_l_map_area0_obj_table = {0x0002, {0x00, 0x00}, &s_ex_l_map_area0_obj_sub_tables[0]};
 
-ObjTable sExLMapArea4ObjTable = {0x0002, {0x00, 0x00}, &sExLMapArea4ObjSubTables[0]};
+ObjTable s_ex_l_map_area4_obj_table = {0x0002, {0x00, 0x00}, &s_ex_l_map_area4_obj_sub_tables[0]};
 
-ObjTable sExLMapObjTable = {0x0008, {0x00, 0x00}, &sExLMapObjSubTables[0]};
+ObjTable s_ex_l_map_obj_table = {0x0008, {0x00, 0x00}, &s_ex_l_map_obj_sub_tables[0]};
 
-ObjTable sExLMapArea1ObjTable = {0x0002, {0x00, 0x00}, &sExLMapArea1ObjSubTables[0]};
+ObjTable s_ex_l_map_area1_obj_table = {0x0002, {0x00, 0x00}, &s_ex_l_map_area1_obj_sub_tables[0]};
 
-ObjTable sExLMapArea3ObjTable = {0x0002, {0x00, 0x00}, &sExLMapArea3ObjSubTables[0]};
+ObjTable s_ex_l_map_area3_obj_table = {0x0002, {0x00, 0x00}, &s_ex_l_map_area3_obj_sub_tables[0]};
 
-u16 sExLMapMinimapTiles[5] = {
+u16 s_ex_l_map_minimap_tiles[5] = {
     0x0724, 0x0725, 0x0726, 0x0727, 0x0728,
 };
 
-s16 sExLMapMinimapScales[5] = {
+s16 s_ex_l_map_minimap_scales[5] = {
     0x05dc, 0x0640, 0x0640, 0x0640, 0x0514,
 };
 
-ObjSubTable sExLMapArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 5, {0, 0}, &sExLMapArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 2, {0, 0}, &sExLMapArea0SimpleObjects[0]},
+ObjSubTable s_ex_l_map_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, &s_ex_l_map_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, &s_ex_l_map_area0_simple_objects[0]},
 };
 
-ObjSubTable sExLMapArea4ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 39, {0, 0}, &sExLMapArea4Objects[0]},
-    {LVL_OBJ_SIMPLE, 3, {0, 0}, &sExLMapArea4SimpleObjects[0]},
+ObjSubTable s_ex_l_map_area4_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 39, {0, 0}, &s_ex_l_map_area4_objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, &s_ex_l_map_area4_simple_objects[0]},
 };
 
-ObjSubTable sExLMapArea1ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 31, {0, 0}, &sExLMapArea1Objects[0]},
-    {LVL_OBJ_SIMPLE, 3, {0, 0}, &sExLMapArea1SimpleObjects[0]},
+ObjSubTable s_ex_l_map_area1_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 31, {0, 0}, &s_ex_l_map_area1_objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, &s_ex_l_map_area1_simple_objects[0]},
 };
 
-SimpleEntry sExLMapArea0SimpleObjects[2] = {
+SimpleEntry s_ex_l_map_area0_simple_objects[2] = {
     {0x2226, 0x0000, 0x0000, (s16)0xfa24},
     {0xe143, 0x076c, 0x0000, 0x0000},
 };
 
-ObjSubTable sExLMapArea2ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 6, {0, 0}, &sExLMapArea2Objects[0]},
-    {LVL_OBJ_SIMPLE, 11, {0, 0}, &sExLMapArea2SimpleObjects[0]},
+ObjSubTable s_ex_l_map_area2_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 6, {0, 0}, &s_ex_l_map_area2_objects[0]},
+    {LVL_OBJ_SIMPLE, 11, {0, 0}, &s_ex_l_map_area2_simple_objects[0]},
 };
 
-ObjSubTable sExLMapArea3ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 11, {0, 0}, &sExLMapArea3Objects[0]},
-    {LVL_OBJ_SIMPLE, 3, {0, 0}, &sExLMapArea3SimpleObjects[0]},
+ObjSubTable s_ex_l_map_area3_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 11, {0, 0}, &s_ex_l_map_area3_objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, &s_ex_l_map_area3_simple_objects[0]},
 };
 
-SimpleEntry sExLMapArea3SimpleObjects[3] = {
+SimpleEntry s_ex_l_map_area3_simple_objects[3] = {
     {0x2226, 0x1806, 0x005f, (s16)0xf768},
     {0x2226, 0x1eaa, 0x005f, (s16)0xed72},
     {0xe143, 0x1b58, 0x0000, (s16)0xeae8},
 };
 
-SimpleEntry sExLMapArea4SimpleObjects[3] = {
+SimpleEntry s_ex_l_map_area4_simple_objects[3] = {
     {0x043d, 0x1b58, 0x0118, (s16)0xd27e},
     {0x2226, 0x1e46, 0x000a, (s16)0xea23},
     {0x023f, 0x189c, 0x0032, (s16)0xe82c},
 };
 
-SimpleEntry sExLMapArea1SimpleObjects[3] = {
+SimpleEntry s_ex_l_map_area1_simple_objects[3] = {
     {0x2226, 0x0c4e, 0x0000, (s16)0xfe70},
     {0x2226, 0x0dac, 0x0064, 0x0384},
     {0xe143, 0x0dac, 0x0000, (s16)0xf894},
 };
 
-LevelRec sExLMapLevelInfo = {(struct CLPS_Block *)&sExLMapClps,
-                                (struct ObjTable *)&sExLMapObjTable,
+LevelRec s_ex_l_map_level_info = {(struct CLPSBlock *)&s_ex_l_map_clps,
+                                (struct ObjTable *)&s_ex_l_map_obj_table,
                                 ASSET_EX_L_MAP_ALL_BMD,
                                 ASSET_EX_L_MAP_KCL,
                                 ASSET_EX_L_MAP_ICG_BIN,
                                 ASSET_EX_L_MAP_ICL_BIN,
-                                (struct Area *)&sExLMapAreas[0],
+                                (struct Area *)&s_ex_l_map_areas[0],
                                 0x05,
                                 0x00,
                                 0x0992,
                                 0x0000000f};
 
-struct PathDef sExLMapPaths[7] = {
+struct PathDef s_ex_l_map_paths[7] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f}, {0x0002, 0x02, 0xff, 0xff, 0x7f},
     {0x0004, 0x02, 0xff, 0xff, 0x7f}, {0x0006, 0x02, 0xff, 0xff, 0x7f},
     {0x0008, 0x02, 0xff, 0xff, 0x7f}, {0x000a, 0x02, 0xff, 0xff, 0x7f},
     {0x000c, 0x02, 0xff, 0xff, 0x7f},
 };
 
-Area sExLMapAreas[5] = {
-    {(struct ObjTable *)&sExLMapArea0ObjTable, 0, 0x00, {0x01, 0xe8, 0x03}},
-    {(struct ObjTable *)&sExLMapArea1ObjTable, 0, 0x01, {0x01, 0xe8, 0x03}},
-    {(struct ObjTable *)&sExLMapArea2ObjTable, 0, 0x02, {0x01, 0xe8, 0x03}},
-    {(struct ObjTable *)&sExLMapArea3ObjTable, 0, 0x03, {0x01, 0xe8, 0x03}},
-    {(struct ObjTable *)&sExLMapArea4ObjTable, 0, 0x04, {0x03, 0xd0, 0x07}},
+Area s_ex_l_map_areas[5] = {
+    {(struct ObjTable *)&s_ex_l_map_area0_obj_table, 0, 0x00, {0x01, 0xe8, 0x03}},
+    {(struct ObjTable *)&s_ex_l_map_area1_obj_table, 0, 0x01, {0x01, 0xe8, 0x03}},
+    {(struct ObjTable *)&s_ex_l_map_area2_obj_table, 0, 0x02, {0x01, 0xe8, 0x03}},
+    {(struct ObjTable *)&s_ex_l_map_area3_obj_table, 0, 0x03, {0x01, 0xe8, 0x03}},
+    {(struct ObjTable *)&s_ex_l_map_area4_obj_table, 0, 0x04, {0x03, 0xd0, 0x07}},
 };
 
-ObjSubTable sExLMapObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 14, {0, 0}, &sExLMapPathNodes[0]},
-    {LVL_OBJ_PATH, 7, {0, 0}, &sExLMapPaths[0]},
-    {LVL_OBJ_VIEW, 8, {0, 0}, &sExLMapViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &sExLMapMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sExLMapEntrances[0]},
-    {LVL_OBJ_DOOR, 13, {0, 0}, &sExLMapDoors[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, &sExLMapMinimapScales[0]},
-    {LVL_OBJ_EXIT, 26, {0, 0}, &sExLMapExits[0]},
+ObjSubTable s_ex_l_map_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 14, {0, 0}, &s_ex_l_map_path_nodes[0]},
+    {LVL_OBJ_PATH, 7, {0, 0}, &s_ex_l_map_paths[0]},
+    {LVL_OBJ_VIEW, 8, {0, 0}, &s_ex_l_map_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &s_ex_l_map_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_ex_l_map_entrances[0]},
+    {LVL_OBJ_DOOR, 13, {0, 0}, &s_ex_l_map_doors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, &s_ex_l_map_minimap_scales[0]},
+    {LVL_OBJ_EXIT, 26, {0, 0}, &s_ex_l_map_exits[0]},
 };
 
-StandardEntry sExLMapEntrances[4] = {
+StandardEntry s_ex_l_map_entrances[4] = {
     {0x0000, 0x0000, 0x0320, 0x02ee, 0x0000, (s16)0x8000, 0x0000, 0x0578},
     {0x0000, 0x1b58, 0x0483, (s16)0xd08a, 0x0000, 0x0000, 0x0000, 0x0434},
 
@@ -159,7 +159,7 @@ StandardEntry sExLMapEntrances[4] = {
     {0x0000, 0x0000, 0x044c, 0x0258, 0x0000, (s16)0x8000, 0x0000, 0x0238},
 };
 
-StandardEntry sExLMapArea0Objects[5] = {
+StandardEntry s_ex_l_map_area0_objects[5] = {
     {0x0048, 0x0000, (s16)0xffee, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x004c, 0x0000, 0x0000, 0x012c, (s16)0xffff, 0x0000, 0x0000, 0x06d9},
     {0x00fe, (s16)0xfa88, 0x0000, (s16)0xff9c, 0x0000, 0x0000, 0x0000, 0x1004},
@@ -167,7 +167,7 @@ StandardEntry sExLMapArea0Objects[5] = {
     {0x00fe, (s16)0xfa38, 0x0000, (s16)0xff9c, 0x0000, 0x0000, 0x0000, 0x0004},
 };
 
-PathNode sExLMapPathNodes[14] = {
+PathNode s_ex_l_map_path_nodes[14] = {
     {0x1b58, (s16)0xffec, (s16)0xef34}, {0x157c, (s16)0xffec, (s16)0xef34},
     {0x1838, (s16)0xffec, (s16)0xf254}, {0x1838, (s16)0xffec, (s16)0xf7cc},
     {0x1b58, (s16)0xffec, (s16)0xf574}, {0x2134, (s16)0xffec, (s16)0xf574},
@@ -177,7 +177,7 @@ PathNode sExLMapPathNodes[14] = {
     {0x1d6a, 0x02a8, (s16)0xd634},      {0x1d6a, 0x0492, (s16)0xd634},
 };
 
-SimpleEntry sExLMapArea2SimpleObjects[11] = {
+SimpleEntry s_ex_l_map_area2_simple_objects[11] = {
     {0x2226, 0x125c, 0x0000, (s16)0xf31c}, {0x2226, 0x1324, 0x02bc, (s16)0xecdc},
     {0xe225, 0x0ed8, 0x02ee, (s16)0xf128}, {0xe225, 0x0fa0, 0x02ee, (s16)0xf254},
     {0xe225, 0x0ed8, 0x02ee, (s16)0xf380}, {0xe225, 0x0dac, 0x02ee, (s16)0xf448},
@@ -186,7 +186,7 @@ SimpleEntry sExLMapArea2SimpleObjects[11] = {
     {0xe225, 0x0dac, 0x02ee, (s16)0xf060},
 };
 
-StandardEntry sExLMapArea2Objects[6] = {
+StandardEntry s_ex_l_map_area2_objects[6] = {
     {0x0049, 0x0dac, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0043, 0x08fc, 0x0050, (s16)0xf128, 0x0000, 0x4000, 0x0000, 0xff09},
     {0x0043, 0x1324, 0x0050, (s16)0xf2b8, 0x0000, 0x0000, 0x0000, 0xff09},
@@ -195,7 +195,7 @@ StandardEntry sExLMapArea2Objects[6] = {
     {0x00fe, 0x0c94, 0x0000, (s16)0xec78, 0x0000, 0x0000, 0x0000, 0x0104},
 };
 
-ViewEntry sExLMapViews[8] = {
+ViewEntry s_ex_l_map_views[8] = {
     {0x02, 0xff, 0x00fa, 0x0190, 0x04e2, {0x00, 0x00}, (s16)0xeaab, 0x0000},
     {0x02, 0xff, 0x073a, 0x0258, (s16)0xfffc, {0x00, 0x00}, 0x4000, 0x0000},
     {0x02, 0xff, 0x1b56, 0x0258, (s16)0xeb0c, {0x00, 0x00}, (s16)0x8000, 0x0000},
@@ -206,7 +206,7 @@ ViewEntry sExLMapViews[8] = {
     {0x02, 0xff, 0x0000, 0x01f4, 0x03e8, {0x00, 0x00}, (s16)0x8000, 0x0000},
 };
 
-DoorEntry sExLMapDoors[13] = {
+DoorEntry s_ex_l_map_doors[13] = {
     {0x1b0d, 0x0000, (s16)0xeb79, 0x0000, 0x3400, 0x0012},
     {0x147d, 0x0000, (s16)0xf209, (s16)0xc000, 0x2300, 0x0012},
     {0x0d61, 0x0000, (s16)0xf925, 0x0000, 0x1200, 0x0012},
@@ -222,7 +222,7 @@ DoorEntry sExLMapDoors[13] = {
     {0x1ba3, 0x0000, (s16)0xf92f, (s16)0x8000, 0x3300, 0x0012},
 };
 
-StandardEntry sExLMapArea3Objects[11] = {
+StandardEntry s_ex_l_map_area3_objects[11] = {
     {0x0009, 0x1838, (s16)0xffec, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x3d01},
     {0x0009, 0x1b58, (s16)0xffec, (s16)0xf574, 0x0000, 0x4000, 0x0000, 0x3d02},
     {0x0009, 0x1e78, (s16)0xffec, (s16)0xf254, 0x0000, (s16)0x8000, 0x0000, 0x3d03},
@@ -236,7 +236,7 @@ StandardEntry sExLMapArea3Objects[11] = {
     {0x00fe, 0x2148, 0x0000, (s16)0xf0c4, 0x0000, 0x0000, 0x0000, 0x0204},
 };
 
-CLPS_Block192 sExLMapClps = {
+CLPSBlock192 s_ex_l_map_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0014,
@@ -250,7 +250,7 @@ CLPS_Block192 sExLMapClps = {
      CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-ExitEntry sExLMapExits[26] = {
+ExitEntry s_ex_l_map_exits[26] = {
     {0x1b58, 0x03e8, (s16)0xd0ee, (s16)0xc000, 0x0000, {SUBLEVEL_EX_LUIGI, 0x00, 0x01, 0x11}},
     {0x0000, 0x0000, (s16)0xf902, 0x0000, 0x0000, {SUBLEVEL_EX_L_MAP, 0x02, 0xff, 0x10}},
     {(s16)0xf902, 0x0000, 0x0000, 0x0000, 0x4000, {SUBLEVEL_EX_L_MAP, 0x02, 0xff, 0x10}},
@@ -279,7 +279,7 @@ ExitEntry sExLMapExits[26] = {
     {0x1d4c, (s16)0xf6a0, (s16)0xe0c0, (s16)0xc000, 0x0000, {SUBLEVEL_EX_L_MAP, 0x03, 0xff, 0xe9}},
 };
 
-StandardEntry sExLMapArea1Objects[31] = {
+StandardEntry s_ex_l_map_area1_objects[31] = {
     {0x0031, 0x12c0, 0x0000, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0x00f3},
     {0x00d2, 0x0dac, 0x0000, (s16)0xfb82, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00d2, 0x0dac, 0x0000, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -313,7 +313,7 @@ StandardEntry sExLMapArea1Objects[31] = {
     {0x0043, 0x0e74, 0x0050, 0x05dc, 0x0000, (s16)0x8000, 0x0000, 0xff09},
 };
 
-StandardEntry sExLMapArea4Objects[39] = {
+StandardEntry s_ex_l_map_area4_objects[39] = {
     {0x00d2, 0x1b58, 0x0000, (s16)0xe6ce, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00d2, 0x1b58, 0x0000, (s16)0xe66a, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00d2, 0x1b58, 0x0000, (s16)0xe606, 0x0000, 0x0000, 0x0000, 0xffff},

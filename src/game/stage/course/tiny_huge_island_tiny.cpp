@@ -11,74 +11,74 @@ enum {
     ASSET_TIBI_DEKA_T_ICL_BIN = 0x07ec,
 };
 
-extern const u16 sObjTtWaterTexAnimRotations[2];
-extern const u16 sTibiDekaTArea0TexAnimRotations[2];
-extern const fx32 sObjTtWaterTexAnimScales[1];
-extern const fx32 sTibiDekaTArea0TexAnimScales[1];
-extern const BTAMaterialRecord sObjTtWaterTexAnimMaterials[1];
-extern const BTAMaterialRecord sTibiDekaTArea0TexAnimMaterials[1];
-extern const fx32 sTibiDekaTArea0TexAnimTranslations[91];
-extern const fx32 sObjTtWaterTexAnimTranslations[91];
-extern u16 sTibiDekaTMinimapTiles[1];
-extern u16 sTibiDekaTMinimapScales[1];
-extern u32 sTibiDekaTStarCamera[1];
-extern ObjTable sTibiDekaTObjTable;
-extern TeleportSourceEntry sTibiDekaTTeleportSources[1];
-extern ObjTable sTibiDekaTArea0ObjTable;
-extern TeleportDest sTibiDekaTTeleportDests[1];
-extern SimpleEntry sTibiDekaTArea0Star4SimpleObjects[1];
-extern char sObjTtWaterTexAnimMaterialName[12];
-extern Area sTibiDekaTAreas;
-extern StandardEntry sTibiDekaTArea0Star2Objects[1];
-extern StandardEntry sTibiDekaTArea0Star4Objects[1];
-extern StandardEntry sTibiDekaTArea0Star3Objects[1];
-extern StandardEntry sTibiDekaTArea0Star5Objects[1];
-extern StandardEntry sTibiDekaTArea0Star6Objects[1];
-extern StandardEntry sTibiDekaTArea0Star7Objects[1];
-extern StandardEntry sTibiDekaTArea0Star1Objects[1];
-extern struct PathDef sTibiDekaTPaths[3];
-extern BTA_File sTibiDekaTArea0TexAnim;
-extern BTA_File sObjTtWaterTexAnim;
-extern LevelRec sTibiDekaTLevelInfo;
-extern CLPS_Block sObjTtFutaClps;
-extern CLPS_Block sObjTtWaterClps;
-extern ExitEntry sTibiDekaTExits[3];
-extern ObjSubTable sTibiDekaTArea0ObjSubTables[10];
-extern ObjSubTable sTibiDekaTObjSubTables[10];
-extern ViewEntry sTibiDekaTViews[7];
-extern PathNode sTibiDekaTPathNodes[17];
-extern StandardEntry sTibiDekaTEntrances[7];
-extern CLPS_Block160 sTibiDekaTClps;
-extern SimpleEntry sTibiDekaTArea0SimpleObjects[23];
-extern StandardEntry sTibiDekaTArea0Objects[58];
+extern const u16 s_obj_tt_water_tex_anim_rotations[2];
+extern const u16 s_tibi_deka_t_area0_tex_anim_rotations[2];
+extern const fx32 s_obj_tt_water_tex_anim_scales[1];
+extern const fx32 s_tibi_deka_t_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_obj_tt_water_tex_anim_materials[1];
+extern const BTAMaterialRecord s_tibi_deka_t_area0_tex_anim_materials[1];
+extern const fx32 s_tibi_deka_t_area0_tex_anim_translations[91];
+extern const fx32 s_obj_tt_water_tex_anim_translations[91];
+extern u16 s_tibi_deka_t_minimap_tiles[1];
+extern u16 s_tibi_deka_t_minimap_scales[1];
+extern u32 s_tibi_deka_t_star_camera[1];
+extern ObjTable s_tibi_deka_t_obj_table;
+extern TeleportSourceEntry s_tibi_deka_t_teleport_sources[1];
+extern ObjTable s_tibi_deka_t_area0_obj_table;
+extern TeleportDest s_tibi_deka_t_teleport_dests[1];
+extern SimpleEntry s_tibi_deka_t_area0_star4_simple_objects[1];
+extern char s_obj_tt_water_tex_anim_material_name[12];
+extern Area s_tibi_deka_t_areas;
+extern StandardEntry s_tibi_deka_t_area0_star2_objects[1];
+extern StandardEntry s_tibi_deka_t_area0_star4_objects[1];
+extern StandardEntry s_tibi_deka_t_area0_star3_objects[1];
+extern StandardEntry s_tibi_deka_t_area0_star5_objects[1];
+extern StandardEntry s_tibi_deka_t_area0_star6_objects[1];
+extern StandardEntry s_tibi_deka_t_area0_star7_objects[1];
+extern StandardEntry s_tibi_deka_t_area0_star1_objects[1];
+extern struct PathDef s_tibi_deka_t_paths[3];
+extern BTAFile s_tibi_deka_t_area0_tex_anim;
+extern BTAFile s_obj_tt_water_tex_anim;
+extern LevelRec s_tibi_deka_t_level_info;
+extern CLPSBlock s_obj_tt_futa_clps;
+extern CLPSBlock s_obj_tt_water_clps;
+extern ExitEntry s_tibi_deka_t_exits[3];
+extern ObjSubTable s_tibi_deka_t_area0_obj_sub_tables[10];
+extern ObjSubTable s_tibi_deka_t_obj_sub_tables[10];
+extern ViewEntry s_tibi_deka_t_views[7];
+extern PathNode s_tibi_deka_t_path_nodes[17];
+extern StandardEntry s_tibi_deka_t_entrances[7];
+extern CLPSBlock160 s_tibi_deka_t_clps;
+extern SimpleEntry s_tibi_deka_t_area0_simple_objects[23];
+extern StandardEntry s_tibi_deka_t_area0_objects[58];
 
-const fx32 sObjTtWaterTexAnimScales[1] = {0x00001000};
+const fx32 s_obj_tt_water_tex_anim_scales[1] = {0x00001000};
 
-const u16 sObjTtWaterTexAnimRotations[2] = {0x0000, 0x0000};
+const u16 s_obj_tt_water_tex_anim_rotations[2] = {0x0000, 0x0000};
 
-const u16 sTibiDekaTArea0TexAnimRotations[2] = {0x0000, 0x0000};
+const u16 s_tibi_deka_t_area0_tex_anim_rotations[2] = {0x0000, 0x0000};
 
-const fx32 sTibiDekaTArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_tibi_deka_t_area0_tex_anim_scales[1] = {0x00001000};
 
-const BTAMaterialRecord sObjTtWaterTexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_obj_tt_water_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sObjTtWaterTexAnimMaterialName,
+                                                   (char *)&s_obj_tt_water_tex_anim_material_name,
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-const BTAMaterialRecord sTibiDekaTArea0TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_tibi_deka_t_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sObjTtWaterTexAnimMaterialName,
+                                                   (char *)&s_obj_tt_water_tex_anim_material_name,
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-const fx32 sTibiDekaTArea0TexAnimTranslations[91] = {
+const fx32 s_tibi_deka_t_area0_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -92,7 +92,7 @@ const fx32 sTibiDekaTArea0TexAnimTranslations[91] = {
     0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
     0x00000fa5, 0x00000fd2, 0x00001000};
 
-const fx32 sObjTtWaterTexAnimTranslations[91] = {
+const fx32 s_obj_tt_water_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -106,116 +106,116 @@ const fx32 sObjTtWaterTexAnimTranslations[91] = {
     0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
     0x00000fa5, 0x00000fd2, 0x00001000};
 
-u16 sTibiDekaTMinimapScales[1] = {
+u16 s_tibi_deka_t_minimap_scales[1] = {
     0x0960,
 };
 
-u16 sTibiDekaTMinimapTiles[1] = {
+u16 s_tibi_deka_t_minimap_tiles[1] = {
     0x07e9,
 };
 
-u32 sTibiDekaTStarCamera[1] = {0x03033334};
+u32 s_tibi_deka_t_star_camera[1] = {0x03033334};
 
-TeleportDest sTibiDekaTTeleportDests[1] = {
+TeleportDest s_tibi_deka_t_teleport_dests[1] = {
     {0xf9c0, (s16)0xfda8, (s16)0xf830, 0x0000},
 };
 
-ObjTable sTibiDekaTObjTable = {0x000a, {0x00, 0x00}, &sTibiDekaTObjSubTables};
+ObjTable s_tibi_deka_t_obj_table = {0x000a, {0x00, 0x00}, &s_tibi_deka_t_obj_sub_tables};
 
-SimpleEntry sTibiDekaTArea0Star4SimpleObjects[1] = {
+SimpleEntry s_tibi_deka_t_area0_star4_simple_objects[1] = {
     {0x483f, 0x0000, (s16)0xfd44, (s16)0xeed0},
 };
 
-TeleportSourceEntry sTibiDekaTTeleportSources[1] = {
+TeleportSourceEntry s_tibi_deka_t_teleport_sources[1] = {
     {0x012c, (s16)0xfd12, (s16)0xeffc, 0x0000},
 };
 
-ObjTable sTibiDekaTArea0ObjTable = {0x000a, {0x00, 0x00}, &sTibiDekaTArea0ObjSubTables};
+ObjTable s_tibi_deka_t_area0_obj_table = {0x000a, {0x00, 0x00}, &s_tibi_deka_t_area0_obj_sub_tables};
 
-char sObjTtWaterTexAnimMaterialName[12] = "water_mat";
+char s_obj_tt_water_tex_anim_material_name[12] = "water_mat";
 
-Area sTibiDekaTAreas = {
-    (struct ObjTable *)&sTibiDekaTArea0ObjTable, &sTibiDekaTArea0TexAnim, 0x00, {0x00, 0xb0, 0x04}};
+Area s_tibi_deka_t_areas = {
+    (struct ObjTable *)&s_tibi_deka_t_area0_obj_table, &s_tibi_deka_t_area0_tex_anim, 0x00, {0x00, 0xb0, 0x04}};
 
-StandardEntry sTibiDekaTArea0Star2Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star2_objects[1] = {
     {0x00fc, 0x012c, (s16)0xfe70, 0x076c, 0x0000, 0x0000, 0x0000, 0xf002},
 };
 
-StandardEntry sTibiDekaTArea0Star7Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star7_objects[1] = {
     {0x00fc, 0x012c, (s16)0xfe70, 0x076c, 0x0000, 0x0000, 0x0000, 0xf002},
 };
 
-StandardEntry sTibiDekaTArea0Star4Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star4_objects[1] = {
     {0x00fc, (s16)0xfc73, 0x0384, (s16)0xff7d, 0x0000, 0x0000, 0x0000, 0x4101},
 };
 
-StandardEntry sTibiDekaTArea0Star5Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star5_objects[1] = {
     {0x00fc, 0x012c, (s16)0xfe70, 0x076c, 0x0000, 0x0000, 0x0000, 0xf002},
 };
 
-StandardEntry sTibiDekaTArea0Star3Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star3_objects[1] = {
     {0x00fc, 0x012c, (s16)0xfe70, 0x076c, 0x0000, 0x0000, 0x0000, 0xf002},
 };
 
-StandardEntry sTibiDekaTArea0Star6Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star6_objects[1] = {
     {0x00fc, 0x012c, (s16)0xfe70, 0x076c, 0x0000, 0x0000, 0x0000, 0xf002},
 };
 
-StandardEntry sTibiDekaTArea0Star1Objects[1] = {
+StandardEntry s_tibi_deka_t_area0_star1_objects[1] = {
     {0x00fc, 0x012c, (s16)0xfe70, 0x076c, 0x0000, 0x0000, 0x0000, 0xf002},
 };
 
-struct PathDef sTibiDekaTPaths[3] = {
+struct PathDef s_tibi_deka_t_paths[3] = {
     {0x0000, 0x09, 0xff, 0xff, 0x7f},
     {0x0009, 0x04, 0xff, 0xff, 0xff},
     {0x000d, 0x04, 0xff, 0xff, 0xff},
 };
 
-BTA_File sTibiDekaTArea0TexAnim = {0x005b,
+BTAFile s_tibi_deka_t_area0_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sTibiDekaTArea0TexAnimScales,
-                                (u16 *)&sTibiDekaTArea0TexAnimRotations,
-                                (fx32 *)&sTibiDekaTArea0TexAnimTranslations,
+                                (fx32 *)&s_tibi_deka_t_area0_tex_anim_scales,
+                                (u16 *)&s_tibi_deka_t_area0_tex_anim_rotations,
+                                (fx32 *)&s_tibi_deka_t_area0_tex_anim_translations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sTibiDekaTArea0TexAnimMaterials};
+                                (BTAMaterialRecord *)&s_tibi_deka_t_area0_tex_anim_materials};
 
-BTA_File sObjTtWaterTexAnim = {0x005b,
+BTAFile s_obj_tt_water_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sObjTtWaterTexAnimScales,
-                                (u16 *)&sObjTtWaterTexAnimRotations,
-                                (fx32 *)&sObjTtWaterTexAnimTranslations,
+                                (fx32 *)&s_obj_tt_water_tex_anim_scales,
+                                (u16 *)&s_obj_tt_water_tex_anim_rotations,
+                                (fx32 *)&s_obj_tt_water_tex_anim_translations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sObjTtWaterTexAnimMaterials};
+                                (BTAMaterialRecord *)&s_obj_tt_water_tex_anim_materials};
 
-LevelRec sTibiDekaTLevelInfo = {(struct CLPS_Block *)&sTibiDekaTClps,
-                                (struct ObjTable *)&sTibiDekaTObjTable,
+LevelRec s_tibi_deka_t_level_info = {(struct CLPSBlock *)&s_tibi_deka_t_clps,
+                                (struct ObjTable *)&s_tibi_deka_t_obj_table,
                                 ASSET_TIBI_DEKA_T_ALL_BMD,
                                 ASSET_TIBI_DEKA_T_KCL,
                                 ASSET_TIBI_DEKA_T_ICG_BIN,
                                 ASSET_TIBI_DEKA_T_ICL_BIN,
-                                (struct Area *)&sTibiDekaTAreas,
+                                (struct Area *)&s_tibi_deka_t_areas,
                                 0x01,
                                 0x00,
                                 0x03e8,
                                 0x0000001f};
 
-CLPS_Block sObjTtFutaClps = {
+CLPSBlock s_obj_tt_futa_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjTtWaterClps = {
+CLPSBlock s_obj_tt_water_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-ExitEntry sTibiDekaTExits[3] = {
+ExitEntry s_tibi_deka_t_exits[3] = {
     {(s16)0xf934, (s16)0xfdda, (s16)0xf93e, (s16)0xc000, 0x0000,
      {SUBLEVEL_TIBI_DEKA_D, 0x05, 0xff, 0x00}},
     {(s16)0xfc20, 0x00be, (s16)0xfba5, (s16)0xc000, 0x0000,
@@ -224,33 +224,33 @@ ExitEntry sTibiDekaTExits[3] = {
      {SUBLEVEL_TIBI_DEKA_D, 0x07, 0xff, 0x00}},
 };
 
-ObjSubTable sTibiDekaTObjSubTables[10] = {
-    {LVL_OBJ_PATH_NODE, 17, {0, 0}, &sTibiDekaTPathNodes},
-    {LVL_OBJ_PATH, 3, {0, 0}, &sTibiDekaTPaths},
-    {LVL_OBJ_VIEW, 7, {0, 0}, &sTibiDekaTViews},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sTibiDekaTMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 7, {0, 0}, &sTibiDekaTEntrances},
-    {LVL_OBJ_TELEPORT_SOURCE, 1, {0, 0}, &sTibiDekaTTeleportSources},
-    {LVL_OBJ_TELEPORT_DEST, 1, {0, 0}, &sTibiDekaTTeleportDests},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sTibiDekaTMinimapScales},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sTibiDekaTStarCamera},
-    {LVL_OBJ_EXIT, 3, {0, 0}, &sTibiDekaTExits},
+ObjSubTable s_tibi_deka_t_obj_sub_tables[10] = {
+    {LVL_OBJ_PATH_NODE, 17, {0, 0}, &s_tibi_deka_t_path_nodes},
+    {LVL_OBJ_PATH, 3, {0, 0}, &s_tibi_deka_t_paths},
+    {LVL_OBJ_VIEW, 7, {0, 0}, &s_tibi_deka_t_views},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_tibi_deka_t_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 7, {0, 0}, &s_tibi_deka_t_entrances},
+    {LVL_OBJ_TELEPORT_SOURCE, 1, {0, 0}, &s_tibi_deka_t_teleport_sources},
+    {LVL_OBJ_TELEPORT_DEST, 1, {0, 0}, &s_tibi_deka_t_teleport_dests},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_tibi_deka_t_minimap_scales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_tibi_deka_t_star_camera},
+    {LVL_OBJ_EXIT, 3, {0, 0}, &s_tibi_deka_t_exits},
 };
 
-ObjSubTable sTibiDekaTArea0ObjSubTables[10] = {
-    {LVL_OBJ_STANDARD, 58, {0, 0}, &sTibiDekaTArea0Objects},
-    {LVL_OBJ_SIMPLE, 23, {0, 0}, &sTibiDekaTArea0SimpleObjects},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star1Objects},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star2Objects},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star3Objects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star4Objects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sTibiDekaTArea0Star4SimpleObjects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star5Objects},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star6Objects},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star7Objects},
+ObjSubTable s_tibi_deka_t_area0_obj_sub_tables[10] = {
+    {LVL_OBJ_STANDARD, 58, {0, 0}, &s_tibi_deka_t_area0_objects},
+    {LVL_OBJ_SIMPLE, 23, {0, 0}, &s_tibi_deka_t_area0_simple_objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star1_objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star2_objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star3_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star4_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 1, {0, 0}, &s_tibi_deka_t_area0_star4_simple_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star5_objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star6_objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_t_area0_star7_objects},
 };
 
-ViewEntry sTibiDekaTViews[7] = {
+ViewEntry s_tibi_deka_t_views[7] = {
     {0x00, 0xff, 0x0000, 0x0514, (s16)0xffce, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xf510, (s16)0xfdd9, 0x0898, {0x00, 0x00}, 0x4000, 0x0000},
     {0x07, 0xff, 0x0000, (s16)0xfbe6, (s16)0xffce, {0x00, 0x00}, 0x0000, 0x0000},
@@ -260,7 +260,7 @@ ViewEntry sTibiDekaTViews[7] = {
     {0x02, 0xff, (s16)0xfc18, (s16)0xfed4, (s16)0xf63c, {0x00, 0x00}, (s16)0xeaab, 0x0000},
 };
 
-PathNode sTibiDekaTPathNodes[17] = {
+PathNode s_tibi_deka_t_path_nodes[17] = {
     {(s16)0xfab5, 0x0050, (s16)0xfd87},
     {(s16)0xfa79, 0x001c, (s16)0xfd52},
     {(s16)0xf9c0, 0x0034, (s16)0xfa88},
@@ -280,7 +280,7 @@ PathNode sTibiDekaTPathNodes[17] = {
     {0x0190, 0x00c8, 0x02bc},
 };
 
-StandardEntry sTibiDekaTEntrances[7] = {
+StandardEntry s_tibi_deka_t_entrances[7] = {
     {0x0000, (s16)0xf7cc, 0x033e, 0x076c, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xf8f8, 0x033e, 0x076c, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xf7cc, 0x033e, 0x0898, 0x0000, 0x5c71, 0x0000, 0x0508},
@@ -290,7 +290,7 @@ StandardEntry sTibiDekaTEntrances[7] = {
     {0x0000, 0x076c, (s16)0xfe0c, (s16)0xf95c, 0x0000, 0x238e, 0x0000, 0x06a0},
 };
 
-CLPS_Block160 sTibiDekaTClps = {
+CLPSBlock160 s_tibi_deka_t_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0010,
@@ -315,7 +315,7 @@ CLPS_Block160 sTibiDekaTClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-SimpleEntry sTibiDekaTArea0SimpleObjects[23] = {
+SimpleEntry s_tibi_deka_t_area0_simple_objects[23] = {
     {0xe225, (s16)0xfe88, (s16)0xfe1b, 0x017c},
     {0xe225, (s16)0xffc0, (s16)0xfe1d, 0x017c},
     {0xe225, (s16)0xfa79, (s16)0xff6a, (s16)0xffb4},
@@ -341,7 +341,7 @@ SimpleEntry sTibiDekaTArea0SimpleObjects[23] = {
     {0xe225, (s16)0xf84e, (s16)0xff06, 0x0118},
 };
 
-StandardEntry sTibiDekaTArea0Objects[58] = {
+StandardEntry s_tibi_deka_t_area0_objects[58] = {
     {0x001f, 0x06e0, (s16)0xfea2, (s16)0xff07, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ba, (s16)0xf934, (s16)0xfda8, (s16)0xf90c, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ba, (s16)0xfc20, 0x007d, (s16)0xfb73, 0x0000, 0x1000, 0x0000, 0xffff},

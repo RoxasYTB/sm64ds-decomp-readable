@@ -9,52 +9,52 @@
 #include "game/actor/game_actor.h"
 
 struct daBtfly_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
 
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
-    dExtShadowModel_c mShadowModel1;
+    dExtShadowModel_c m_shadow_model1;
 
-    dExtShadowModel_c mShadowModel2;
+    dExtShadowModel_c m_shadow_model2;
 
-    dBgCh_Actr mWithMeshClsn;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    dCcAcPos_c mdCcAcPos_c;
+    dCcAcPos_c md_cc_ac_pos_c;
 
-    Vector3 mHomePos;
-    s32 mScale;             
+    Vector3 m_home_pos;
+    s32 m_scale;             
 
-    s32 mState;             
+    s32 m_state;             
 
-    s32 mStateTimer;        
+    s32 m_state_timer;        
 
-    s16 mWanderAngle;       
+    s16 m_wander_angle;       
 
-    u16 mFlutterPhase;      
+    u16 m_flutter_phase;      
 
-    u8  mKind;              
+    u8  m_kind;              
 
-    u8 mUseAnimModel;       
+    u8 m_use_anim_model;       
 
 #ifdef __cplusplus
     virtual ~daBtfly_c();
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
     void State0();
     void State1();
     void State2();
     void State3();
     void State4();
-    void State5();
-    void State6();
-    void State7();
+    void state5();
+    void state6();
+    void state7();
 #endif
 };
 
-typedef char Butterfly_size_must_be_0x3f4[sizeof(struct daBtfly_c) == 0x3f4 ? 1 : -1];
+typedef char ButterflySizeMustBe0x3f4[sizeof(struct daBtfly_c) == 0x3f4 ? 1 : -1];
 
 #endif

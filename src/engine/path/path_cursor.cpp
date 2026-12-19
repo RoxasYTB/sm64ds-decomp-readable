@@ -6,25 +6,25 @@
 #define BUILD_TIME_LEN 31
 
 extern "C" {
-void ReadFileByPath(const char *path, void *dst, int size);
-char sBuildTimePath[12] = "/BUILDTIME";
+void read_file_by_path(const char *path, void *dst, int size);
+char s_build_time_path[12] = "/BUILDTIME";
 
 PathDef *PATH_DEFS;
-Vector3_16 *PATH_NODES;
+Vector316 *PATH_NODES;
 int NUM_PATHS;
-char gBuildTimeString[0x20];
-int gGlobalTimer;
-int gUnusedGlobalTimer;
+char g_build_time_string[0x20];
+int g_global_timer;
+int g_unused_global_timer;
 }
 
-void LoadBuildTimeString(void) {
-    ReadFileByPath(sBuildTimePath, gBuildTimeString, BUILD_TIME_LEN);
-    gBuildTimeString[BUILD_TIME_LEN] = 0;
+void load_build_time_string(void) {
+    read_file_by_path(s_build_time_path, g_build_time_string, BUILD_TIME_LEN);
+    g_build_time_string[BUILD_TIME_LEN] = 0;
 }
 
-PathPtr::PathPtr() : def(0), unusedWord(0) {}
+PathPtr::PathPtr() : def(0), unused_word(0) {}
 
-void PathPtr::SetDef(PathDef *d)
+void PathPtr::set_def(PathDef *d)
 {
     def = d;
 }
@@ -34,12 +34,12 @@ unsigned int PathPtr::NumNodes() const
     return def->numNodes;
 }
 
-unsigned int PathPtr::GetUnk004() const
+unsigned int PathPtr::get_unk004() const
 {
     return def->param;
 }
 
-unsigned int PathPtr::GetPullFactor() const
+unsigned int PathPtr::get_pull_factor() const
 {
     return def->flags & PATH_FLAGS_PULL_MASK;
 }
@@ -49,30 +49,30 @@ unsigned int PathPtr::Loops() const
     return def->flags & PATH_FLAGS_LOOP;
 }
 
-void PathPtr::GetNode(Vector3 &node, unsigned int idx) const
+void PathPtr::get_node(Vector3 &node, unsigned int idx) const
 {
-    Vector3_16 *path = GetNodeTable() + def->firstNode;
+    Vector316 *path = get_node_table() + def->first_node;
     node.x = path[idx].x << 12;
     node.y = path[idx].y << 12;
     node.z = path[idx].z << 12;
 }
 
-void PathPtr::SetNodeTable(void *nodes)
+void PathPtr::set_node_table(void *nodes)
 {
-    PATH_NODES = (Vector3_16 *)nodes;
+    PATH_NODES = (Vector316 *)nodes;
 }
 
-Vector3_16 *PathPtr::GetNodeTable() {
+Vector316 *PathPtr::get_node_table() {
     return PATH_NODES;
 }
 
-void PathPtr::SetPathTable(PathDef *defs, int numPaths)
+void PathPtr::set_path_table(PathDef *defs, int num_paths)
 {
     PATH_DEFS = defs;
-    NUM_PATHS = numPaths;
+    NUM_PATHS = num_paths;
 }
 
-void PathPtr::FromID(unsigned int id)
+void PathPtr::from_id(unsigned int id)
 {
-    SetDef(PATH_DEFS + id);
+    set_def(PATH_DEFS + id);
 }

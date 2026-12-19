@@ -8,14 +8,14 @@ struct CLPS {
     u32 w1;
 
 #ifdef __cplusplus
-    int GetPathID() const;
-    int GetSoundType() const;
-    int GetViewID() const;
-    int GetFloorClass() const;
-    int GetCameraBehavior() const;
-    int GetSurfaceType() const;
-    int IsCameraPassThrough() const;
-    int IsCameraOnly() const;
+    int get_path_id() const;
+    int get_sound_type() const;
+    int get_view_id() const;
+    int get_floor_class() const;
+    int get_camera_behavior() const;
+    int get_surface_type() const;
+    int is_camera_pass_through() const;
+    int is_camera_only() const;
 
     void SetDefault();
 #endif
@@ -60,118 +60,118 @@ struct CLPS {
 #define CLPS_NO_VIEW 0x3f
 #define CLPS_NO_PATH 0xff
 
-#define CLPS_W0(surfaceType, floorClass, soundType, viewID, cameraBehavior, flags)               \
-    ((u32)(soundType) | ((u32)(viewID) << 6) | ((u32)(floorClass) << 12) |                      \
-     ((u32)(cameraBehavior) << 15) | ((u32)(surfaceType) << 19) | (u32)(flags))
+#define CLPS_W0(surface_type, floorClass, sound_type, viewID, camera_behavior, flags)               \
+    ((u32)(sound_type) | ((u32)(viewID) << 6) | ((u32)(floorClass) << 12) |                      \
+     ((u32)(camera_behavior) << 15) | ((u32)(surface_type) << 19) | (u32)(flags))
 #define CLPS_UNUSED_ENTRY {0xffffffff, 0xffffffff}
 #define CLPS_DEFAULT_W0 0xfc0
 #define CLPS_DEFAULT_W1 CLPS_NO_PATH
 
-typedef char CLPS_size_must_be_0x8[sizeof(struct CLPS) == 0x8 ? 1 : -1];
+typedef char CLPSSizeMustBe0x8[sizeof(struct CLPS) == 0x8 ? 1 : -1];
 
-typedef struct CLPS_Block {
+typedef struct CLPSBlock {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[3];
-} CLPS_Block;
+} CLPSBlock;
 
-typedef struct CLPS_Block64 {
+typedef struct CLPSBlock64 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[7];
-} CLPS_Block64;
+} CLPSBlock64;
 
-typedef struct CLPS_Block96 {
+typedef struct CLPSBlock96 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[11];
-} CLPS_Block96;
+} CLPSBlock96;
 
-typedef struct CLPS_Block128 {
+typedef struct CLPSBlock128 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[15];
-} CLPS_Block128;
+} CLPSBlock128;
 
-typedef struct CLPS_Block160 {
+typedef struct CLPSBlock160 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[19];
-} CLPS_Block160;
+} CLPSBlock160;
 
-typedef struct CLPS_Block192 {
+typedef struct CLPSBlock192 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[23];
-} CLPS_Block192;
+} CLPSBlock192;
 
-typedef struct CLPS_Block224 {
+typedef struct CLPSBlock224 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[27];
-} CLPS_Block224;
+} CLPSBlock224;
 
-typedef struct CLPS_Block256 {
+typedef struct CLPSBlock256 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[31];
-} CLPS_Block256;
+} CLPSBlock256;
 
-typedef struct CLPS_Block288 {
+typedef struct CLPSBlock288 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[35];
-} CLPS_Block288;
+} CLPSBlock288;
 
-typedef struct CLPS_Block320 {
+typedef struct CLPSBlock320 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[39];
-} CLPS_Block320;
+} CLPSBlock320;
 
-typedef struct CLPS_Block448 {
+typedef struct CLPSBlock448 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[55];
-} CLPS_Block448;
+} CLPSBlock448;
 
-typedef struct CLPS_Block800 {
+typedef struct CLPSBlock800 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[99];
-} CLPS_Block800;
+} CLPSBlock800;
 
-typedef struct CLPS_Block1376 {
+typedef struct CLPSBlock1376 {
     u32 tag;
     u16 stride;
     u16 count;
     struct CLPS entries[171];
-} CLPS_Block1376;
+} CLPSBlock1376;
 
-typedef char CLPS_Block_size_must_be_0x20[sizeof(CLPS_Block) == 0x20 ? 1 : -1];
-typedef char CLPS_Block64_size_must_be_0x40[sizeof(CLPS_Block64) == 0x40 ? 1 : -1];
-typedef char CLPS_Block96_size_must_be_0x60[sizeof(CLPS_Block96) == 0x60 ? 1 : -1];
-typedef char CLPS_Block128_size_must_be_0x80[sizeof(CLPS_Block128) == 0x80 ? 1 : -1];
-typedef char CLPS_Block160_size_must_be_0xa0[sizeof(CLPS_Block160) == 0xa0 ? 1 : -1];
-typedef char CLPS_Block192_size_must_be_0xc0[sizeof(CLPS_Block192) == 0xc0 ? 1 : -1];
-typedef char CLPS_Block224_size_must_be_0xe0[sizeof(CLPS_Block224) == 0xe0 ? 1 : -1];
-typedef char CLPS_Block256_size_must_be_0x100[sizeof(CLPS_Block256) == 0x100 ? 1 : -1];
-typedef char CLPS_Block288_size_must_be_0x120[sizeof(CLPS_Block288) == 0x120 ? 1 : -1];
-typedef char CLPS_Block320_size_must_be_0x140[sizeof(CLPS_Block320) == 0x140 ? 1 : -1];
-typedef char CLPS_Block448_size_must_be_0x1c0[sizeof(CLPS_Block448) == 0x1c0 ? 1 : -1];
-typedef char CLPS_Block800_size_must_be_0x320[sizeof(CLPS_Block800) == 0x320 ? 1 : -1];
-typedef char CLPS_Block1376_size_must_be_0x560[sizeof(CLPS_Block1376) == 0x560 ? 1 : -1];
+typedef char CLPSBlockSizeMustBe0x20[sizeof(CLPSBlock) == 0x20 ? 1 : -1];
+typedef char CLPSBlock64SizeMustBe0x40[sizeof(CLPSBlock64) == 0x40 ? 1 : -1];
+typedef char CLPSBlock96SizeMustBe0x60[sizeof(CLPSBlock96) == 0x60 ? 1 : -1];
+typedef char CLPSBlock128SizeMustBe0x80[sizeof(CLPSBlock128) == 0x80 ? 1 : -1];
+typedef char CLPSBlock160SizeMustBe0xa0[sizeof(CLPSBlock160) == 0xa0 ? 1 : -1];
+typedef char CLPSBlock192SizeMustBe0xc0[sizeof(CLPSBlock192) == 0xc0 ? 1 : -1];
+typedef char CLPSBlock224SizeMustBe0xe0[sizeof(CLPSBlock224) == 0xe0 ? 1 : -1];
+typedef char CLPSBlock256SizeMustBe0x100[sizeof(CLPSBlock256) == 0x100 ? 1 : -1];
+typedef char CLPSBlock288SizeMustBe0x120[sizeof(CLPSBlock288) == 0x120 ? 1 : -1];
+typedef char CLPSBlock320SizeMustBe0x140[sizeof(CLPSBlock320) == 0x140 ? 1 : -1];
+typedef char CLPSBlock448SizeMustBe0x1c0[sizeof(CLPSBlock448) == 0x1c0 ? 1 : -1];
+typedef char CLPSBlock800SizeMustBe0x320[sizeof(CLPSBlock800) == 0x320 ? 1 : -1];
+typedef char CLPSBlock1376SizeMustBe0x560[sizeof(CLPSBlock1376) == 0x560 ? 1 : -1];
 
 #endif

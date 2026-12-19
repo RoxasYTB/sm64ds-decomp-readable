@@ -23,12 +23,12 @@
 #define CAPDISP_COMMIT_SEEN 0x80
 
 extern "C" {
-extern u8 gCapIconFlashTimer;
-extern u8 gCapIconDispatchLocked;
-extern u8 gCapIconRequestFlags[3];
-extern u8 gCapIconDispatchFlags[3];
-extern u8 gCapIconCounts[4];
-extern dCapIcon_c *gCapIconListHeads[3];
+extern u8 g_cap_icon_flash_timer;
+extern u8 g_cap_icon_dispatch_locked;
+extern u8 g_cap_icon_request_flags[3];
+extern u8 g_cap_icon_dispatch_flags[3];
+extern u8 g_cap_icon_counts[4];
+extern dCapIcon_c *g_cap_icon_list_heads[3];
 }
 
 #endif

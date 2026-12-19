@@ -1,13 +1,13 @@
 extern const signed char SUBLEVEL_LEVEL_TABLE[];
 
-extern "C" int SublevelToLevel(int i) {
+extern "C" int sublevel_to_level(int i) {
     return SUBLEVEL_LEVEL_TABLE[i];
 }
 
 struct SublevelInit {
     SublevelInit() {}
 };
-static SublevelInit sSublevelInit;
+static SublevelInit s_sublevel_init;
 
 extern const signed char SUBLEVEL_LEVEL_TABLE[52] = {
     -1, 29, 29, 29, 29, 29, 0,  1,  2,  2,  3,  3,  4,  5,  6,  6,  7,  7,

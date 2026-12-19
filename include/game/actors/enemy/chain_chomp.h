@@ -9,68 +9,68 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daWanwan_c : dEnemyBase_c {
-    dCcAcPos_c mdCcAcPos_c;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dExtSimpleModel_c mLinkModels[7];
-    dExtShadowModel_c mLinkShadows[7];
+    dCcAcPos_c md_cc_ac_pos_c;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dExtSimpleModel_c m_link_models[7];
+    dExtShadowModel_c m_link_shadows[7];
 
-    Vector3 mLinkPos[7];
+    Vector3 m_link_pos[7];
 
-    Vector3 mLinkDelta[7];
+    Vector3 m_link_delta[7];
     u8  pad_5cc[4];
-    s32 mLinkFloorY[6];
+    s32 m_link_floor_y[6];
     u8  pad_5e8[4];
 
-    Vector3 mSpawnPos;
-    s32 mChainExtension;
-    u16 mActionTimer;
-    u16 mSecretSound;
-    s16 mUnusedAngle;
-    s16 mTargetAngY;
-    u8 mReleaseStep;
-    u8 mChainBroken;
+    Vector3 m_spawn_pos;
+    s32 m_chain_extension;
+    u16 m_action_timer;
+    u16 m_secret_sound;
+    s16 m_unused_angle;
+    s16 m_target_ang_y;
+    u8 m_release_step;
+    u8 m_chain_broken;
     u8  pad_606[2];
-    s32 mStumpUniqueID;
-    s32 mFenceUniqueID;
-    s32 mState;
+    s32 m_stump_unique_id;
+    s32 m_fence_unique_id;
+    s32 m_state;
     u8  pad_614[4];
-    s32 mReleaseSpeed;
-    u8 mIsOnGround;
-    u8  mWasOnGround;
+    s32 m_release_speed;
+    u8 m_is_on_ground;
+    u8  m_was_on_ground;
 
     virtual ~daWanwan_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void StateWaitInit();
-    void StateWaitMain();
-    void StateWalkInit();
-    void StateWalkMain();
-    void StateAttackInit();
-    void StateAttackMain();
-    void StateEscapeDemoInit();
-    void StateEscapeDemoMain();
-    void StateBombDamageInit();
-    void StateBombDamageMain();
-    void StateGiantDamageInit();
-    void StateGiantDamageMain();
-    void SetState(int i);
-    void UpdateState();
+    void state_wait_init();
+    void state_wait_main();
+    void state_walk_init();
+    void state_walk_main();
+    void state_attack_init();
+    void state_attack_main();
+    void state_escape_demo_init();
+    void state_escape_demo_main();
+    void state_bomb_damage_init();
+    void state_bomb_damage_main();
+    void state_giant_damage_init();
+    void state_giant_damage_main();
+    void set_state(int i);
+    void update_state();
 
-    int TryStartReleaseCutscene();
-    void PlayLandingEffects();
-    void RestrictToChain();
-    void HandleCylinderHit();
-    void UpdateChainSegments();
-    void CapChainToPivot();
-    void PinChainToHead();
-    void UpdateModelTransform();
+    int try_start_release_cutscene();
+    void play_landing_effects();
+    void restrict_to_chain();
+    void handle_cylinder_hit();
+    void update_chain_segments();
+    void cap_chain_to_pivot();
+    void pin_chain_to_head();
+    void update_model_transform();
 };
 
-typedef char daWanwan_c_size_must_be_0x620[sizeof(daWanwan_c) == 0x620 ? 1 : -1];
+typedef char DaWanwanCSizeMustBe0x620[sizeof(daWanwan_c) == 0x620 ? 1 : -1];
 
 #endif

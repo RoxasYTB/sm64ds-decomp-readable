@@ -16,87 +16,87 @@
 
 struct SharedFilePtr;
 
-struct KCL_Tri {
+struct KCLTri {
     s32 length;
-    u16 posIdx;
-    u16 normalIdx;
+    u16 pos_idx;
+    u16 normal_idx;
 
-    u16 edgeNormal1Idx;
-    u16 edgeNormal2Idx;
-    u16 edgeNormal3Idx;
+    u16 edge_normal1_idx;
+    u16 edge_normal2_idx;
+    u16 edge_normal3_idx;
     u16 attribute;
 };
 
-struct KCL_File {
+struct KCLFile {
     s32 (*positions)[3];
     s16 (*normals)[3];
-    KCL_Tri *tris;
+    KCLTri *tris;
     char *octree;
 
-    s32 prismThickness;
+    s32 prism_thickness;
     Vector3 origin;     
 
-    u32 xMask;
-    u32 yMask;
-    u32 zMask;
+    u32 x_mask;
+    u32 y_mask;
+    u32 z_mask;
 
-    u32 coordShift;
-    u32 yShift;
-    u32 zShift;
+    u32 coord_shift;
+    u32 y_shift;
+    u32 z_shift;
 };
 
 struct dBgW_Kc : dBgW {
-    KCL_File *kclFile;
-    CLPS_BlockRef clps;
+    KCLFile *kcl_file;
+    CLPSBlockRef clps;
 
-    Vector3 upAxis;
+    Vector3 up_axis;
 
-    bool shallowOnly;
-    bool depthByDir;
+    bool shallow_only;
+    bool depth_by_dir;
     u8 pad_36[2];
 
-    VecFx32 depthDir;
-    fx32 depthDirMinDot;
+    VecFx32 depth_dir;
+    fx32 depth_dir_min_dot;
 
-    s32 edgeToleranceShift;
-    bool edgeContacts;
-    bool tolerantWallEdges;
+    s32 edge_tolerance_shift;
+    bool edge_contacts;
+    bool tolerant_wall_edges;
     u8 pad_4e[2];
 
     virtual ~dBgW_Kc();
-    virtual void Virtual08();
-    virtual void GetSurfaceInfo(s16 triID, SurfaceInfo &res);
-    virtual void GetNormal(s16 triID, Vector3 &res);
-    virtual void GetTriangleOrigin(s16 triID, Vector3 &res);
-    virtual int DetectClsn(dBgCh_Gnd &ray);
-    virtual int DetectClsn(dBgCh_Lin &ray);
-    virtual int DetectClsn(dBgCh_SphCrr &sphere);
+    virtual void virtual08();
+    virtual void get_surface_info(s16 tri_id, SurfaceInfo &res);
+    virtual void get_normal(s16 tri_id, Vector3 &res);
+    virtual void get_triangle_origin(s16 tri_id, Vector3 &res);
+    virtual int detect_clsn(dBgCh_Gnd &ray);
+    virtual int detect_clsn(dBgCh_Lin &ray);
+    virtual int detect_clsn(dBgCh_SphCrr &sphere);
 
     dBgW_Kc();
-    void SetEdgeToleranceShift(int);
-    void SetDepthDirMinDot(fx32);
+    void set_edge_tolerance_shift(int);
+    void set_depth_dir_min_dot(fx32);
 
-    void SetFile(KCL_File *file, CLPS_Block &clps);
+    void set_file(KCLFile *file, CLPSBlock &clps);
 
-    fx32 GetOctreeOriginY() const;
-    fx32 GetUnkOctreeY() const;
+    fx32 get_octree_origin_y() const;
+    fx32 get_unk_octree_y() const;
 
-    KCL_File *GetFile() const;
-    void SetShallowOnly();
-    void ClearShallowOnly();
-    void SetDepthByDir();
-    void ClearDepthByDir();
-    void SetDepthDir(const Vector3 *);
+    KCLFile *get_file() const;
+    void set_shallow_only();
+    void clear_shallow_only();
+    void set_depth_by_dir();
+    void clear_depth_by_dir();
+    void set_depth_dir(const Vector3 *);
 
-    static KCL_File *LoadFile(SharedFilePtr &ptr);
-    static void UpdateFileOffsets(KCL_File &file);
-    static bool IsNearZeroDivisor(int);
-    static bool IsWallNormal(fx32);
+    static KCLFile *load_file(SharedFilePtr &ptr);
+    static void update_file_offsets(KCLFile &file);
+    static bool is_near_zero_divisor(int);
+    static bool is_wall_normal(fx32);
 
-    static int ClassifyNormalY(int);
+    static int classify_normal_y(int);
 };
 
-typedef char dBgW_Kc_size_must_be_0x50[sizeof(dBgW_Kc) == 0x50 ? 1 : -1];
+typedef char DBgWKcSizeMustBe0x50[sizeof(dBgW_Kc) == 0x50 ? 1 : -1];
 
 #endif
 

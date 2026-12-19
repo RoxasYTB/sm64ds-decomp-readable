@@ -3,46 +3,46 @@
 #include "menu/core/menu.h"
 #include "menu/title/title_screen.h"
 
-void Title_Update(void) {
-    Ov007Work *work = gMenuWork;
-    switch (work->states[STATES_STEP]->currentState) {
+void title_update(void) {
+    Ov007Work *work = g_menu_work;
+    switch (work->states[STATES_STEP]->current_state) {
     case TITLE_IDLE:
-        Title_UpdateIdle();
-        Settings_UpdateCursor();
+        title_update_idle();
+        settings_update_cursor();
         break;
     case TITLE_GROW:
-        Title_UpdateGrow();
+        title_update_grow();
         break;
     case TITLE_WAIT:
-        Title_UpdateWait();
+        title_update_wait();
         break;
     case TITLE_GROWTH_EASE:
-        Title_UpdateGrowthEase();
+        title_update_growth_ease();
         break;
     case TITLE_ZOOM:
-        Title_UpdateZoom();
+        title_update_zoom();
         break;
     case TITLE_RETURN:
-        Title_UpdateReturn();
+        title_update_return();
         break;
     case TITLE_LEAVE:
-        Title_UpdateLeave();
+        title_update_leave();
         break;
     case TITLE_CHOICE_READY:
-        work->choiceReady = 1;
+        work->choice_ready = 1;
         break;
     case TITLE_SETTINGS:
-        Title_UpdateSettings();
-        Settings_UpdateCursor();
+        title_update_settings();
+        settings_update_cursor();
         break;
     case TITLE_SHORT_OPENING:
-        Title_UpdateShortOpening();
+        title_update_short_opening();
         break;
     case TITLE_OPENING:
-        Title_UpdateOpening();
+        title_update_opening();
         break;
     case TITLE_DIALOG:
-        Title_UpdateDialog();
+        title_update_dialog();
         break;
     default:
         break;

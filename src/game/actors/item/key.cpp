@@ -1,4 +1,4 @@
-enum daObjKey_c_AssetId {
+enum DaObjKeyCAssetId {
     ASSET_KOOPA_KEY_BMD = 0x044d,
     ASSET_KOOPA_KEY_GET_BCA = 0x044e,
     ASSET_KOOPA_KEY_GET_DEMO_BCA = 0x044f,
@@ -56,10 +56,10 @@ enum daObjKey_c_AssetId {
 #define DROP_STEP_FALL 1
 #define DROP_STEP_WAIT_TOUCH 2
 
-namespace Event { void SetBit(unsigned int bit); int ClearBit(unsigned int bit); }
+namespace Event { void set_bit(unsigned int bit); int clear_bit(unsigned int bit); }
 
 namespace Sound {
-void LoadAndSetMusic_Layer3(unsigned int musicId);
+void load_and_set_music_layer3(unsigned int music_id);
 }
 
 enum {
@@ -121,53 +121,53 @@ typedef void (daObjKey_c::*StateFunc)();
 struct ObjKeyStateTable {
     StateFunc slots[8];
 
-    u8 tailFill[0x14];
+    u8 tail_fill[0x14];
 
     ObjKeyStateTable()
     {
-        slots[0] = &daObjKey_c::StateDrop;
-        slots[1] = &daObjKey_c::StateDrop;
-        slots[2] = &daObjKey_c::StateDrop;
-        slots[3] = &daObjKey_c::StateStarJump;
-        slots[4] = &daObjKey_c::StateDrop;
-        slots[5] = &daObjKey_c::StateDrop;
-        slots[6] = &daObjKey_c::StateDrop;
-        slots[7] = &daObjKey_c::StateFlyToCenter;
+        slots[0] = &daObjKey_c::state_drop;
+        slots[1] = &daObjKey_c::state_drop;
+        slots[2] = &daObjKey_c::state_drop;
+        slots[3] = &daObjKey_c::state_star_jump;
+        slots[4] = &daObjKey_c::state_drop;
+        slots[5] = &daObjKey_c::state_drop;
+        slots[6] = &daObjKey_c::state_drop;
+        slots[7] = &daObjKey_c::state_fly_to_center;
     }
 };
 
-extern ObjKeyStateTable sKeyStates;
+extern ObjKeyStateTable s_key_states;
 
 extern "C" {
-extern dCamera_c *gCamera;
-extern u32 gNextActorUpdateMask;
-extern ModelFile *const sKeyModelFiles[];
-extern AnimFile gPowerStarWaitAnimationFile;
-extern AnimFile gKoopaKeyGetAnimationFile;
-extern AnimFile gKoopaKeyGetDemoAnimationFile;
-extern AnimFile gKoopaKeyOpenAnimationFile;
-extern AnimFile gKoopaKeyWGetAnimationFile;
-extern ModelFile gKoopaKeyModelFile;
-extern ModelFile gLuigiKeyModelFile;
-extern ModelFile gMarioKeyModelFile;
-extern ModelFile gWarioKeyModelFile;
-extern Vector3 sKeyStarColliderOffset;
-extern VecFx32 sKeyColliderOffset;
-extern ModelFile gPowerStarModelFile;
-extern int gStageResourcesReady;
-extern AnimFile *const sKeyAnimationFiles[];
+extern dCamera_c *g_camera;
+extern u32 g_next_actor_update_mask;
+extern ModelFile *const s_key_model_files[];
+extern AnimFile g_power_star_wait_animation_file;
+extern AnimFile g_koopa_key_get_animation_file;
+extern AnimFile g_koopa_key_get_demo_animation_file;
+extern AnimFile g_koopa_key_open_animation_file;
+extern AnimFile g_koopa_key_w_get_animation_file;
+extern ModelFile g_koopa_key_model_file;
+extern ModelFile g_luigi_key_model_file;
+extern ModelFile g_mario_key_model_file;
+extern ModelFile g_wario_key_model_file;
+extern Vector3 s_key_star_collider_offset;
+extern VecFx32 s_key_collider_offset;
+extern ModelFile g_power_star_model_file;
+extern int g_stage_resources_ready;
+extern AnimFile *const s_key_animation_files[];
 
-extern int gMirrorLuigiRequest;
+extern int g_mirror_luigi_request;
 }
-extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
-extern void LoadKeyModels(int idx);
+extern void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+extern void load_key_models(int idx);
 
 daObjKey_c::~daObjKey_c()
 {
 }
 
-void daObjKey_c::AimArcTo(Vector3 *target, int height) {
-    int dy = target->y - mPos.y;
+void daObjKey_c::aim_arc_to(Vector3 *target, int height) {
+    int dy = target->y - m_pos.y;
     if (dy < 0)
         dy = -dy;
     {
@@ -180,142 +180,142 @@ void daObjKey_c::AimArcTo(Vector3 *target, int height) {
         int left = -(height << 1);
         int den = dy * dy;
         height = JUMP_FRAMES - dy;
-        mVertAccel = left / den;
+        m_vert_accel = left / den;
     }
-    if (target->y >= mPos.y) {
-        int a = mVertAccel;
+    if (target->y >= m_pos.y) {
+        int a = m_vert_accel;
         if (a < 0)
             a = -a;
-        mSpeed.y = height * a;
+        m_speed.y = height * a;
     } else {
-        int a = mVertAccel;
+        int a = m_vert_accel;
         if (a < 0)
             a = -a;
-        mSpeed.y = (dy + 1) * a;
+        m_speed.y = (dy + 1) * a;
     }
-    mTerminalVelocity = TERMINAL_VY;
-    mHorzSpeed = Vec3_HorzDist(&mPos, target) / JUMP_FRAMES;
-    mPrevAngle.y = Vec3_HorzAngle(&mPos, target);
+    m_terminal_velocity = TERMINAL_VY;
+    m_horz_speed = vec3_horz_dist(&m_pos, target) / JUMP_FRAMES;
+    m_prev_angle.y = vec3_horz_angle(&m_pos, target);
 }
 
-void UnloadKeyModels(int kind) {
+void unload_key_models(int kind) {
     if (kind >= OBJ_KEY_NUM_KINDS)
         return;
-    gKeyModelFiles[kind]->Release();
-    if (sKeyModelFiles[kind] == 0)
+    g_key_model_files[kind]->Release();
+    if (s_key_model_files[kind] == 0)
         return;
-    sKeyModelFiles[kind]->Release();
+    s_key_model_files[kind]->Release();
 }
 
-void LoadKeyModels(int kind) {
+void load_key_models(int kind) {
     ModelFile *extra;
     if (kind >= OBJ_KEY_NUM_KINDS)
         return;
-    dExtSimpleModel_c::LoadFile(*gKeyModelFiles[kind]);
-    extra = sKeyModelFiles[kind];
+    dExtSimpleModel_c::load_file(*g_key_model_files[kind]);
+    extra = s_key_model_files[kind];
     if (extra == 0)
         return;
-    dExtSimpleModel_c::LoadFile(*extra);
+    dExtSimpleModel_c::load_file(*extra);
 }
 
-void daObjKey_c::SetCollectAnim(int anim)
+void daObjKey_c::set_collect_anim(int anim)
 {
     if (anim == 0 || anim >= OBJ_KEY_NUM_COLLECT_ANIMS + 1) {
-        mAnimID = 0;
+        m_anim_id = 0;
         return;
     }
-    mAnimID = anim;
-    mAnmModel.SetAnim((BCA_File *)(sKeyAnimationFiles[anim]->filePtr), ANIM_FLAGS, ANIM_SPEED, 0);
+    m_anim_id = anim;
+    m_anm_model.set_anim((BCAFile *)(s_key_animation_files[anim]->file_ptr), ANIM_FLAGS, ANIM_SPEED, 0);
 }
 
-void daObjKey_c::StateFlyToCenter()
+void daObjKey_c::state_fly_to_center()
 {
     Vector3 v;
     Vector3 center1;
     Vector3 center2;
-    dCamera_c *cam = gCamera;
+    dCamera_c *cam = g_camera;
 
-    switch (mStep) {
+    switch (m_step) {
     case FLY_STEP_TAKE_CAMERA:
         {
             Vector3 *lookAt;
             Vector3 *pos;
-            Vector3 *camLookAt;
-            mFlags |= FLAG_CAM_TAKEOVER;
-            gNextActorUpdateMask |= FLAG_CAM_TAKEOVER;
+            Vector3 *cam_look_at;
+            m_flags |= FLAG_CAM_TAKEOVER;
+            g_next_actor_update_mask |= FLAG_CAM_TAKEOVER;
             lookAt = &cam->lookAt;
-            camLookAt = &mCamLookAt;
-            mCamLookAt.x = lookAt->x;
-            mCamLookAt.y = lookAt->y;
-            mCamLookAt.z = lookAt->z;
+            cam_look_at = &m_cam_look_at;
+            m_cam_look_at.x = lookAt->x;
+            m_cam_look_at.y = lookAt->y;
+            m_cam_look_at.z = lookAt->z;
             pos = &cam->pos;
-            mSavedCamLookAt.x = camLookAt->x;
-            mSavedCamLookAt.y = camLookAt->y;
-            mSavedCamLookAt.z = camLookAt->z;
-            mSavedCamPos.x = pos->x;
-            mSavedCamPos.y = pos->y;
-            mSavedCamPos.z = pos->z;
-            cam->SetFlag_3();
-            mStep++;
-            Sound::ChangeMusicVolume(0, gMusicVolume / OBJ_KEY_BGM_DUCK_DIVISOR);
+            m_saved_cam_look_at.x = cam_look_at->x;
+            m_saved_cam_look_at.y = cam_look_at->y;
+            m_saved_cam_look_at.z = cam_look_at->z;
+            m_saved_cam_pos.x = pos->x;
+            m_saved_cam_pos.y = pos->y;
+            m_saved_cam_pos.z = pos->z;
+            cam->set_flag_3();
+            m_step++;
+            Sound::change_music_volume(0, g_music_volume / OBJ_KEY_BGM_DUCK_DIVISOR);
             break;
         }
 
     case FLY_STEP_FLY:
         {
-        mStateTimer++;
-        if (mStateTimer < OBJ_KEY_STATE_FLY_TO_CENTER_STATE_TIMER_FRAMES_LIMIT)
+        m_state_timer++;
+        if (m_state_timer < OBJ_KEY_STATE_FLY_TO_CENTER_STATE_TIMER_FRAMES_LIMIT)
             break;
-        mStep++;
-        mStateTimer = 0;
-        Sound::PlayBank3(SND_FLY, mCamSpacePos);
+        m_step++;
+        m_state_timer = 0;
+        Sound::play_bank3(SND_FLY, m_cam_space_pos);
         center1.x = 0;
         center1.y = 0;
         center1.z = 0;
-        mSpeed.y = FLY_VY;
-        mHorzSpeed = Vec3_HorzDist(&mPos, &center1) / OBJ_KEY_FLY_FRAMES;
-        mPrevAngle.y = Vec3_HorzAngle(&mPos, &center1);
-        mBounceCount = 0;
-        mVertAccel = GRAVITY;
-        Message::EndTalk();
+        m_speed.y = FLY_VY;
+        m_horz_speed = vec3_horz_dist(&m_pos, &center1) / OBJ_KEY_FLY_FRAMES;
+        m_prev_angle.y = vec3_horz_angle(&m_pos, &center1);
+        m_bounce_count = 0;
+        m_vert_accel = GRAVITY;
+        Message::end_talk();
         break;
         }
 
     case FLY_STEP_BOUNCE:
-        v.x = mPos.x;
-        v.y = mPos.y;
-        v.z = mPos.z;
+        v.x = m_pos.x;
+        v.y = m_pos.y;
+        v.z = m_pos.z;
         v.y = v.y + Y_LOOK;
-        ApproachLinear(mCamLookAt, v, CAM_STEP);
-        cam->SetLookAt(mCamLookAt);
+        approach_linear(m_cam_look_at, v, CAM_STEP);
+        cam->set_look_at(m_cam_look_at);
         center2.x = 0;
         center2.y = 0;
         center2.z = 0;
-        Vec3_ApproachHorz(&mPos, &center2, mHorzSpeed);
-        if (mBounceCount == 0) {
-            if (mSpeed.y < 0) {
-                int floor = mHomePos.y;
-                if (mPos.y < floor) {
-                    mPos.y = floor;
-                    mSpeed.y = BOUNCE_VY;
-                    mHorzSpeed = 0;
-                    mBounceCount++;
-                    Sound::PlayBank3(SND_BOUNCE, mCamSpacePos);
+        vec3_approach_horz(&m_pos, &center2, m_horz_speed);
+        if (m_bounce_count == 0) {
+            if (m_speed.y < 0) {
+                int floor = m_home_pos.y;
+                if (m_pos.y < floor) {
+                    m_pos.y = floor;
+                    m_speed.y = BOUNCE_VY;
+                    m_horz_speed = 0;
+                    m_bounce_count++;
+                    Sound::play_bank3(SND_BOUNCE, m_cam_space_pos);
                 }
             }
         } else {
-            if (mSpeed.y < 0) {
-                int hover = mHomePos.y + HOVER_Y;
-                if (mPos.y < hover) {
-                    mPos.y = hover;
-                    mSpeed.y = 0;
-                    mVertAccel = 0;
-                    mStep++;
-                    mStateTimer = 0;
-                    mdCcAcPos_c.flags &= ~CC_DISABLED;
-                    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-                    mFlags &= ~FLAG_CAM_TAKEOVER;
-                    gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
+            if (m_speed.y < 0) {
+                int hover = m_home_pos.y + HOVER_Y;
+                if (m_pos.y < hover) {
+                    m_pos.y = hover;
+                    m_speed.y = 0;
+                    m_vert_accel = 0;
+                    m_step++;
+                    m_state_timer = 0;
+                    md_cc_ac_pos_c.flags &= ~CC_DISABLED;
+                    cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+                    m_flags &= ~FLAG_CAM_TAKEOVER;
+                    g_next_actor_update_mask &= ~FLAG_CAM_TAKEOVER;
                 }
             }
         }
@@ -323,356 +323,356 @@ void daObjKey_c::StateFlyToCenter()
 
     case FLY_STEP_WAIT_TOUCH:
         {
-            u32 id = mdCcAcPos_c.otherOwner;
+            u32 id = md_cc_ac_pos_c.other_owner;
             dActor_c *found;
             if (id == 0)
                 break;
-            found = dActor_c::FindWithID(id);
+            found = dActor_c::find_with_id(id);
             if (found == 0)
                 break;
-            if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
+            if ((md_cc_ac_pos_c.hit_flags & HIT_PLAYER) == 0)
                 break;
-            CollectLastKey((daPly_c &)*found);
+            collect_last_key((daPly_c &)*found);
             return;
         }
     }
 
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mPrevAngle.y);
-    MTX_Concat43(mAnmModel.data.transforms, &gScratchMtx, &gScratchMtx);
-    v.x = gScratchMtx.t.x;
-    v.y = gScratchMtx.t.y;
-    v.z = gScratchMtx.t.z;
-    VEC_Subtract(&v, &mPos, &v);
-    Vec3_LslInPlace(&v, OBJ_KEY_TRAIL_OFFSET_SHIFT);
-    VEC_Add(&v, &mPos, &v);
-    v.y = mScale.x * OBJ_KEY_TRAIL_LIFT + v.y;
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+    MTX_Concat43(m_anm_model.data.transforms, &g_scratch_mtx, &g_scratch_mtx);
+    v.x = g_scratch_mtx.t.x;
+    v.y = g_scratch_mtx.t.y;
+    v.z = g_scratch_mtx.t.z;
+    VEC_Subtract(&v, &m_pos, &v);
+    vec3_lsl_in_place(&v, OBJ_KEY_TRAIL_OFFSET_SHIFT);
+    VEC_Add(&v, &m_pos, &v);
+    v.y = m_scale.x * OBJ_KEY_TRAIL_LIFT + v.y;
     mParticleID[0] = Particle::System::New(mParticleID[0], FX_TRAIL_A, v.x, v.y, v.z, 0, 0);
     mParticleID[1] = Particle::System::New(mParticleID[1], FX_TRAIL_B, v.x, v.y, v.z, 0, 0);
     mParticleID[2] = Particle::System::New(mParticleID[2], FX_TRAIL_C, v.x, v.y, v.z, 0, 0);
 }
 
-void daObjKey_c::StateStarJump()
+void daObjKey_c::state_star_jump()
 {
     Vector3 v;
     Vector3 target;
-    dCamera_c *cam = gCamera;
+    dCamera_c *cam = g_camera;
 
-    if (mStep < JUMP_STEP_RETURN_CAMERA) {
-        v.x = mPos.x;
-        v.y = mPos.y;
-        v.z = mPos.z;
+    if (m_step < JUMP_STEP_RETURN_CAMERA) {
+        v.x = m_pos.x;
+        v.y = m_pos.y;
+        v.z = m_pos.z;
         v.y = v.y + Y_SPARK;
         mParticleID[0] = Particle::System::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
     }
-    if (mStep >= JUMP_STEP_LAND)
-        dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    if (m_step >= JUMP_STEP_LAND)
+        d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 
-    switch (mStep) {
+    switch (m_step) {
     case JUMP_STEP_TAKE_CAMERA:
         {
             Vector3 *lookAt;
             Vector3 *pos;
             daPly_c *player;
-            s32 *playerPos;
-            mFlags |= FLAG_CAM_TAKEOVER;
-            gNextActorUpdateMask |= FLAG_CAM_TAKEOVER;
+            s32 *player_pos;
+            m_flags |= FLAG_CAM_TAKEOVER;
+            g_next_actor_update_mask |= FLAG_CAM_TAKEOVER;
             lookAt = &cam->lookAt;
-            mSavedCamLookAt.x = lookAt->x;
+            m_saved_cam_look_at.x = lookAt->x;
             pos = &cam->pos;
-            mSavedCamLookAt.y = lookAt->y;
-            mSavedCamLookAt.z = lookAt->z;
-            mSavedCamPos.x = pos->x;
-            mSavedCamPos.y = pos->y;
-            mSavedCamPos.z = pos->z;
-            cam->SetFlag_3();
-            v.x = mPos.x;
-            v.y = mPos.y;
-            v.z = mPos.z;
+            m_saved_cam_look_at.y = lookAt->y;
+            m_saved_cam_look_at.z = lookAt->z;
+            m_saved_cam_pos.x = pos->x;
+            m_saved_cam_pos.y = pos->y;
+            m_saved_cam_pos.z = pos->z;
+            cam->set_flag_3();
+            v.x = m_pos.x;
+            v.y = m_pos.y;
+            v.z = m_pos.z;
             v.y = v.y + Y_LOOK;
-            cam->SetLookAt(v);
-            player = ClosestPlayer();
-            playerPos = &player->mPos.x;
-            v.x = playerPos[0];
-            v.y = playerPos[1];
-            v.z = playerPos[2];
+            cam->set_look_at(v);
+            player = closest_player();
+            player_pos = &player->m_pos.x;
+            v.x = player_pos[0];
+            v.y = player_pos[1];
+            v.z = player_pos[2];
             v.y = v.y + CAM_Y;
-            cam->SetPos(v);
-            mJumpTarget.x = v.x;
-            mJumpTarget.z = -v.z;
-            mJumpTarget.y = JUMP_TARGET_Y;
+            cam->set_pos(v);
+            m_jump_target.x = v.x;
+            m_jump_target.z = -v.z;
+            m_jump_target.y = JUMP_TARGET_Y;
             if (v.x >= -FX32_CONST(500))
-                mJumpTarget.x = v.x - FX32_CONST(300);
+                m_jump_target.x = v.x - FX32_CONST(300);
             else
-                mJumpTarget.x = v.x;
+                m_jump_target.x = v.x;
             {
                 int az = v.z < 0 ? -v.z : v.z;
                 if (az < FX32_CONST(200)) {
-                    mJumpTarget.z = -v.z;
+                    m_jump_target.z = -v.z;
                     if (v.z >= 0)
-                        mJumpTarget.z -= FX32_CONST(200);
+                        m_jump_target.z -= FX32_CONST(200);
                     else
-                        mJumpTarget.z += FX32_CONST(200);
+                        m_jump_target.z += FX32_CONST(200);
                 } else {
-                    mJumpTarget.z = -v.z;
+                    m_jump_target.z = -v.z;
                 }
             }
-            target.x = mJumpTarget.x;
-            target.y = mJumpTarget.y;
-            target.z = mJumpTarget.z;
-            AimArcTo(&target, JUMP_HEIGHT);
-            mStep++;
+            target.x = m_jump_target.x;
+            target.y = m_jump_target.y;
+            target.z = m_jump_target.z;
+            aim_arc_to(&target, JUMP_HEIGHT);
+            m_step++;
             return;
         }
 
     case JUMP_STEP_JUMP:
-        cam->SetLookAt(v);
-        if (Vec3_HorzDist(&mPos, &mJumpTarget) >= mHorzSpeed)
+        cam->set_look_at(v);
+        if (vec3_horz_dist(&m_pos, &m_jump_target) >= m_horz_speed)
             return;
-        mPos.x = mJumpTarget.x;
-        mPos.y = mJumpTarget.y;
-        mPos.z = mJumpTarget.z;
-        mPos.y += LAND_Y;
-        mSpeed.y = POP_VY;
-        mVertAccel = GRAVITY;
-        mHorzSpeed = 0;
-        mStep++;
+        m_pos.x = m_jump_target.x;
+        m_pos.y = m_jump_target.y;
+        m_pos.z = m_jump_target.z;
+        m_pos.y += LAND_Y;
+        m_speed.y = POP_VY;
+        m_vert_accel = GRAVITY;
+        m_horz_speed = 0;
+        m_step++;
         return;
 
     case JUMP_STEP_LAND:
-        cam->SetLookAt(v);
-        if (mWithMeshClsn.JustHitGround()) {
-            mSpeed.y = -mSpeed.y >> 1;
-            PlayBank3SoundAtPosition(SND_LAND, &mCamSpacePos);
+        cam->set_look_at(v);
+        if (m_with_mesh_clsn.just_hit_ground()) {
+            m_speed.y = -m_speed.y >> 1;
+            play_bank3_sound_at_position(SND_LAND, &m_cam_space_pos);
             return;
         }
-        if (mWithMeshClsn.IsOnGround() == 0)
+        if (m_with_mesh_clsn.is_on_ground() == 0)
             return;
-        mStep++;
-        mdCcAcPos_c.flags &= ~CC_DISABLED;
+        m_step++;
+        md_cc_ac_pos_c.flags &= ~CC_DISABLED;
         mParticleID[0] = 0;
-        mStateTimer = 0;
-        gMirrorLuigiRequest = 1;
+        m_state_timer = 0;
+        g_mirror_luigi_request = 1;
         return;
 
     case JUMP_STEP_RETURN_CAMERA:
         {
-        mStateTimer++;
-        if (mStateTimer < OBJ_KEY_STATE_STAR_JUMP_STATE_TIMER_FRAMES_LIMIT)
+        m_state_timer++;
+        if (m_state_timer < OBJ_KEY_STATE_STAR_JUMP_STATE_TIMER_FRAMES_LIMIT)
             return;
-        cam->SetLookAt(mSavedCamLookAt);
-        cam->SetPos(mSavedCamPos);
-        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-        mFlags &= ~FLAG_CAM_TAKEOVER;
-        gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
-        mStep++;
+        cam->set_look_at(m_saved_cam_look_at);
+        cam->set_pos(m_saved_cam_pos);
+        cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+        m_flags &= ~FLAG_CAM_TAKEOVER;
+        g_next_actor_update_mask &= ~FLAG_CAM_TAKEOVER;
+        m_step++;
         return;
         }
 
     case JUMP_STEP_WAIT_TOUCH:
         {
-            u32 id = mdCcAcPos_c.otherOwner;
+            u32 id = md_cc_ac_pos_c.other_owner;
             dActor_c *found;
             if (id == 0)
                 return;
-            found = dActor_c::FindWithID(id);
+            found = dActor_c::find_with_id(id);
             if (found == 0)
                 return;
-            if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
+            if ((md_cc_ac_pos_c.hit_flags & HIT_PLAYER) == 0)
                 return;
-            StartCollect((daPly_c &)*found);
-            mStep++;
+            start_collect((daPly_c &)*found);
+            m_step++;
             return;
         }
 
     case JUMP_STEP_COLLECTED:
         {
-        s32 *pos = &mPlayer->mPos.x;
-        mPos.x = pos[0];
-        mPos.y = pos[1];
-        mPos.z = pos[2];
-        mAngle.y = mPlayer->mAngle.y;
-        mAnmModel.Advance();
-        if (mAnmModel.Finished())
-            mStep++;
+        s32 *pos = &m_player->m_pos.x;
+        m_pos.x = pos[0];
+        m_pos.y = pos[1];
+        m_pos.z = pos[2];
+        m_angle.y = m_player->m_angle.y;
+        m_anm_model.Advance();
+        if (m_anm_model.Finished())
+            m_step++;
         return;
         }
     }
 }
 
-void daObjKey_c::StateDrop()
+void daObjKey_c::state_drop()
 {
-    dCamera_c *cam = gCamera;
+    dCamera_c *cam = g_camera;
     Vector3 v;
 
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 
-    switch (mStep) {
+    switch (m_step) {
     case DROP_STEP_TAKE_CAMERA:
         {
             Vector3 *lookAt = &cam->lookAt;
             Vector3 *pos = &cam->pos;
-            mFlags |= FLAG_CAM_TAKEOVER;
-            gNextActorUpdateMask |= FLAG_CAM_TAKEOVER;
-            mSavedCamLookAt.x = lookAt->x;
-            mSavedCamLookAt.y = lookAt->y;
-            mSavedCamLookAt.z = lookAt->z;
-            mSavedCamPos.x = pos->x;
-            mSavedCamPos.y = pos->y;
-            mSavedCamPos.z = pos->z;
-            cam->SetFlag_3();
-            v.x = mPos.x;
-            v.y = mPos.y;
-            v.z = mPos.z;
+            m_flags |= FLAG_CAM_TAKEOVER;
+            g_next_actor_update_mask |= FLAG_CAM_TAKEOVER;
+            m_saved_cam_look_at.x = lookAt->x;
+            m_saved_cam_look_at.y = lookAt->y;
+            m_saved_cam_look_at.z = lookAt->z;
+            m_saved_cam_pos.x = pos->x;
+            m_saved_cam_pos.y = pos->y;
+            m_saved_cam_pos.z = pos->z;
+            cam->set_flag_3();
+            v.x = m_pos.x;
+            v.y = m_pos.y;
+            v.z = m_pos.z;
             v.y = v.y + Y_LOOK;
-            cam->SetLookAt(v);
-            mStep++;
+            cam->set_look_at(v);
+            m_step++;
             return;
         }
 
     case DROP_STEP_FALL:
-        v.x = mPos.x;
-        v.y = mPos.y;
-        v.z = mPos.z;
+        v.x = m_pos.x;
+        v.y = m_pos.y;
+        v.z = m_pos.z;
         v.y = v.y + Y_LOOK;
-        cam->SetLookAt(v);
-        v.x = mPos.x;
-        v.y = mPos.y;
-        v.z = mPos.z;
+        cam->set_look_at(v);
+        v.x = m_pos.x;
+        v.y = m_pos.y;
+        v.z = m_pos.z;
         v.y = v.y + Y_SPARK;
         mParticleID[0] = Particle::System::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
-        if (mWithMeshClsn.JustHitGround()) {
-            mSpeed.y = -mSpeed.y >> 1;
-            PlayBank3SoundAtPosition(SND_LAND, &mCamSpacePos);
+        if (m_with_mesh_clsn.just_hit_ground()) {
+            m_speed.y = -m_speed.y >> 1;
+            play_bank3_sound_at_position(SND_LAND, &m_cam_space_pos);
             return;
         }
-        if (mWithMeshClsn.IsOnGround() == 0)
+        if (m_with_mesh_clsn.is_on_ground() == 0)
             return;
-        cam->SetLookAt(mSavedCamLookAt);
-        cam->SetPos(mSavedCamPos);
-        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-        mFlags &= ~FLAG_CAM_TAKEOVER;
-        gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
-        mStep++;
-        mdCcAcPos_c.flags &= ~CC_DISABLED;
+        cam->set_look_at(m_saved_cam_look_at);
+        cam->set_pos(m_saved_cam_pos);
+        cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+        m_flags &= ~FLAG_CAM_TAKEOVER;
+        g_next_actor_update_mask &= ~FLAG_CAM_TAKEOVER;
+        m_step++;
+        md_cc_ac_pos_c.flags &= ~CC_DISABLED;
         mParticleID[0] = 0;
         return;
 
     case DROP_STEP_WAIT_TOUCH:
         {
-            u32 id = mdCcAcPos_c.otherOwner;
+            u32 id = md_cc_ac_pos_c.other_owner;
             dActor_c *found;
             if (id == 0)
                 return;
-            found = dActor_c::FindWithID(id);
+            found = dActor_c::find_with_id(id);
             if (found == 0)
                 return;
-            if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
+            if ((md_cc_ac_pos_c.hit_flags & HIT_PLAYER) == 0)
                 return;
-            StartCollect((daPly_c &)*found);
-            mStep++;
+            start_collect((daPly_c &)*found);
+            m_step++;
             return;
         }
     }
 }
 
-void daObjKey_c::CollectLastKey(daPly_c &player) {
-    (&player)->StartEndingFly();
-    Event::SetBit(EVENT_KEY);
-    MarkForDestruction();
+void daObjKey_c::collect_last_key(daPly_c &player) {
+    (&player)->start_ending_fly();
+    Event::set_bit(EVENT_KEY);
+    mark_for_destruction();
 }
 
-void daObjKey_c::StartCollect(daPly_c &p) {
+void daObjKey_c::start_collect(daPly_c &p) {
     daPly_c *player = &p;
 
-    if (gSaveBlock.file.flags1 & (OBJ_KEY_SAVE_FLAG_BIT_BASE << mState))
-        gNewStarCollected = 0;
+    if (g_save_block.file.flags1 & (OBJ_KEY_SAVE_FLAG_BIT_BASE << m_state))
+        g_new_star_collected = 0;
     else
-        gNewStarCollected = 1;
-    gSaveBlock.file.flags1 |= (OBJ_KEY_SAVE_FLAG_BIT_BASE << mState);
+        g_new_star_collected = 1;
+    g_save_block.file.flags1 |= (OBJ_KEY_SAVE_FLAG_BIT_BASE << m_state);
 
-    if (mState <= 1) {
-        player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
-        Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
-    } else if (mState != KEY_KIND_STAR) {
-        player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
-        Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
+    if (m_state <= 1) {
+        player->set_no_control_state(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
+        Sound::load_and_set_music_layer3(MUSIC_KEY);
+    } else if (m_state != KEY_KIND_STAR) {
+        player->set_no_control_state(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
+        Sound::load_and_set_music_layer3(MUSIC_KEY);
     }
 
-    SetCollectAnim(ANIM_CARRY);
-    mPlayer = player;
+    set_collect_anim(ANIM_CARRY);
+    m_player = player;
     {
-        s32 *pos = &mPlayer->mPos.x;
-        mPos.x = pos[0];
-        mPos.y = pos[1];
-        mPos.z = pos[2];
-        mAngle.y = mPlayer->mAngle.y;
-        mFlags &= ~FLAG_HIDE;
-        Event::SetBit(EVENT_KEY);
+        s32 *pos = &m_player->m_pos.x;
+        m_pos.x = pos[0];
+        m_pos.y = pos[1];
+        m_pos.z = pos[2];
+        m_angle.y = m_player->m_angle.y;
+        m_flags &= ~FLAG_HIDE;
+        Event::set_bit(EVENT_KEY);
     }
 }
 
-void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
-    unsigned isKey = (actorID == ACTOR_OBJ_KEY);
-    if (isKey)
-        return StartCollect(player);
-    return CollectLastKey(player);
+void daObjKey_c::on_turn_into_egg(daPly_c &player) {
+    unsigned is_key = (actorID == ACTOR_OBJ_KEY);
+    if (is_key)
+        return start_collect(player);
+    return collect_last_key(player);
 }
 
-s32 daObjKey_c::OnYoshiTryEat() {
+s32 daObjKey_c::on_yoshi_try_eat() {
     return YOSHI_EAT_SWALLOW;
 }
 
-void daObjKey_c::UpdateModelTransform()
+void daObjKey_c::update_model_transform()
 {
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    if (sKeyModelFiles[mState] != 0 && mAnimID == 0) {
-        Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-        mModel.mat4x3.t.x = mPos.x >> 3;
-        mModel.mat4x3.t.y = (mPos.y + Y_LOOK) >> 3;
-        mModel.mat4x3.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
+    if (s_key_model_files[m_state] != 0 && m_anim_id == 0) {
+        matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+        m_model.mat4x3.t.x = m_pos.x >> 3;
+        m_model.mat4x3.t.y = (m_pos.y + Y_LOOK) >> 3;
+        m_model.mat4x3.t.z = m_pos.z >> 3;
     }
-    mShadowMatrix = IDENTITY_MATRIX4X3;
-    mShadowMatrix.t.x = mPos.x >> 3;
-    mShadowMatrix.t.y = mPos.y >> 3;
-    mShadowMatrix.t.z = mPos.z >> 3;
-    if (mAnmModel.file == gPowerStarWaitAnimationFile.filePtr)
-        DropShadowRadHeight(mShadowModel, mShadowMatrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
+    m_shadow_matrix = IDENTITY_MATRIX4X3;
+    m_shadow_matrix.t.x = m_pos.x >> 3;
+    m_shadow_matrix.t.y = m_pos.y >> 3;
+    m_shadow_matrix.t.z = m_pos.z >> 3;
+    if (m_anm_model.file == g_power_star_wait_animation_file.file_ptr)
+        drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
 }
 
-int daObjKey_c::CleanupResources()
+int daObjKey_c::cleanup_resources()
 {
-    UnloadKeyModels(mState);
-    (&gPowerStarWaitAnimationFile)->Release();
-    if (mState != KEY_KIND_STAR) {
-        (&gKoopaKeyGetAnimationFile)->Release();
-        (&gKoopaKeyGetDemoAnimationFile)->Release();
-        (&gKoopaKeyOpenAnimationFile)->Release();
-        (&gKoopaKeyWGetAnimationFile)->Release();
+    unload_key_models(m_state);
+    (&g_power_star_wait_animation_file)->Release();
+    if (m_state != KEY_KIND_STAR) {
+        (&g_koopa_key_get_animation_file)->Release();
+        (&g_koopa_key_get_demo_animation_file)->Release();
+        (&g_koopa_key_open_animation_file)->Release();
+        (&g_koopa_key_w_get_animation_file)->Release();
     }
-    Event::ClearBit(EVENT_KEY);
+    Event::clear_bit(EVENT_KEY);
     return 1;
 }
 
 int daObjKey_c::Render()
 {
-    int hidden = (mFlags & FLAG_HIDE) != 0;
+    int hidden = (m_flags & FLAG_HIDE) != 0;
     if (hidden)
         return 1;
-    if (mAnimID != 0) {
-        mAnmModel.Render(0);
+    if (m_anim_id != 0) {
+        m_anm_model.Render(0);
     } else {
-        mAnmModel.Render(&mScale);
-        if (sKeyModelFiles[mState] != 0 && mAnimID == 0)
-            mModel.Render(0);
+        m_anm_model.Render(&m_scale);
+        if (s_key_model_files[m_state] != 0 && m_anim_id == 0)
+            m_model.Render(0);
     }
     return 1;
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
@@ -681,29 +681,29 @@ int daObjKey_c::Behavior()
     Vector3 vec;
     Vector3 offset7;
     Vector3 offset;
-    int animID = mAnimID;
+    int animID = m_anim_id;
 
     if (animID != 0) {
         if (animID == ANIM_CARRY) {
-            daPly_c *player = mPlayer;
+            daPly_c *player = m_player;
             if (player != 0) {
-                s32 *pos = &player->mPos.x;
-                mPos.x = pos[0];
-                mPos.y = pos[1];
-                mPos.z = pos[2];
-                mAngle.y = mPlayer->mAngle.y;
+                s32 *pos = &player->m_pos.x;
+                m_pos.x = pos[0];
+                m_pos.y = pos[1];
+                m_pos.z = pos[2];
+                m_angle.y = m_player->m_angle.y;
             }
-            if (mAnmModel.Finished() == 0) {
-                Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
-                Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-                MTX_Concat43(mAnmModel.data.transforms, &gScratchMtx, &gScratchMtx);
-                vec.x = gScratchMtx.t.x;
-                vec.y = gScratchMtx.t.y;
-                vec.z = gScratchMtx.t.z;
-                VEC_Subtract(&vec, &mPos, &vec);
-                Vec3_LslInPlace(&vec, OBJ_KEY_TRAIL_OFFSET_SHIFT);
-                VEC_Add(&vec, &mPos, &vec);
-                vec.y = mAnmModel.data.bones->scaleX * BONE_Y_MUL + vec.y;
+            if (m_anm_model.Finished() == 0) {
+                matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
+                matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+                MTX_Concat43(m_anm_model.data.transforms, &g_scratch_mtx, &g_scratch_mtx);
+                vec.x = g_scratch_mtx.t.x;
+                vec.y = g_scratch_mtx.t.y;
+                vec.z = g_scratch_mtx.t.z;
+                VEC_Subtract(&vec, &m_pos, &vec);
+                vec3_lsl_in_place(&vec, OBJ_KEY_TRAIL_OFFSET_SHIFT);
+                VEC_Add(&vec, &m_pos, &vec);
+                vec.y = m_anm_model.data.bones->scale_x * BONE_Y_MUL + vec.y;
                 vec.y = vec.y - Y_BONE;
                 mParticleID[0] =
                     Particle::System::New(mParticleID[0], FX_BURST_A, vec.x, vec.y, vec.z, 0, 0);
@@ -712,153 +712,153 @@ int daObjKey_c::Behavior()
             }
         }
 
-        mAnmModel.Advance();
-        UpdateModelTransform();
-        if (mAnmModel.Finished()) {
-            if (IsActorID(this, ACTOR_OBJ_KEY)) {
-                if (mAnmModel.file != gKoopaKeyGetDemoAnimationFile.filePtr)
-                    MarkForDestruction();
+        m_anm_model.Advance();
+        update_model_transform();
+        if (m_anm_model.Finished()) {
+            if (is_actor_id(this, ACTOR_OBJ_KEY)) {
+                if (m_anm_model.file != g_koopa_key_get_demo_animation_file.file_ptr)
+                    mark_for_destruction();
             }
         }
         return 1;
     }
 
-    if (UpdateYoshiEat(mWithMeshClsn)) {
-        UpdateModelTransform();
-        mdCcAcPos_c.Clear();
+    if (update_yoshi_eat(m_with_mesh_clsn)) {
+        update_model_transform();
+        md_cc_ac_pos_c.clear();
         return 1;
     }
-    mEatingPlayer = 0;
-    if (mSpinSpeed > SPIN_FAST)
-        mSpinSpeed -= SPIN_STEP;
-    else if (mSpinSpeed == 0)
-        mSpinSpeed = SPIN_FAST;
-    mAngle.y += mSpinSpeed;
-    UpdatePos(0);
-    (this->*sKeyStates.slots[mState])();
-    UpdateModelTransform();
-    mdCcAcPos_c.Clear();
-    if (mState == KEY_KIND_STAR) {
-        offset7.x = sKeyStarColliderOffset.x;
-        offset7.y = sKeyStarColliderOffset.y;
-        offset7.z = sKeyStarColliderOffset.z;
-        mdCcAcPos_c.SetPosRelativeToActor(offset7);
+    m_eating_player = 0;
+    if (m_spin_speed > SPIN_FAST)
+        m_spin_speed -= SPIN_STEP;
+    else if (m_spin_speed == 0)
+        m_spin_speed = SPIN_FAST;
+    m_angle.y += m_spin_speed;
+    update_pos(0);
+    (this->*s_key_states.slots[m_state])();
+    update_model_transform();
+    md_cc_ac_pos_c.clear();
+    if (m_state == KEY_KIND_STAR) {
+        offset7.x = s_key_star_collider_offset.x;
+        offset7.y = s_key_star_collider_offset.y;
+        offset7.z = s_key_star_collider_offset.z;
+        md_cc_ac_pos_c.set_pos_relative_to_actor(offset7);
     } else {
-        offset.x = sKeyColliderOffset.x;
-        offset.y = sKeyColliderOffset.y;
-        offset.z = sKeyColliderOffset.z;
-        mdCcAcPos_c.SetPosRelativeToActor(offset);
+        offset.x = s_key_collider_offset.x;
+        offset.y = s_key_collider_offset.y;
+        offset.z = s_key_collider_offset.z;
+        md_cc_ac_pos_c.set_pos_relative_to_actor(offset);
     }
-    mdCcAcPos_c.Update();
+    md_cc_ac_pos_c.Update();
     return 1;
 }
 
-int daObjKey_c::InitResources()
+int daObjKey_c::init_resources()
 {
     Vector3 offset7;
     Vector3 offset;
     int kind = param1 & OBJ_KEY_KIND_PARAM_MASK;
-    mState = kind;
-    LoadKeyModels(mState);
-    dExtFrameCtrl_c::LoadFile(*&gPowerStarWaitAnimationFile);
+    m_state = kind;
+    load_key_models(m_state);
+    dExtFrameCtrl_c::load_file(*&g_power_star_wait_animation_file);
 
-    if (mState == KEY_KIND_STAR) {
-        if (mAnmModel.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0)
+    if (m_state == KEY_KIND_STAR) {
+        if (m_anm_model.set_file((BMDFile *)g_power_star_model_file.file_ptr, 1, 1) == 0)
             return 0;
-        mAnmModel.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
-        mScale.x = SCALE_STAR;
-        mScale.y = SCALE_STAR;
-        mScale.z = SCALE_STAR;
-        offset7.x = sKeyStarColliderOffset.x;
-        offset7.y = sKeyStarColliderOffset.y;
-        offset7.z = sKeyStarColliderOffset.z;
-        mdCcAcPos_c.Init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
-        mWithMeshClsn.Init(this, STAR_CLSN_R, 0, 0, 0);
-        mSpinSpeed = SPIN_FAST;
-        mVertAccel = 0;
-        Sound::PlayBank3(SND_APPEAR, mCamSpacePos);
+        m_anm_model.set_anim((BCAFile *)g_power_star_wait_animation_file.file_ptr, ANIM_FLAGS, ANIM_SPEED, 0);
+        m_scale.x = SCALE_STAR;
+        m_scale.y = SCALE_STAR;
+        m_scale.z = SCALE_STAR;
+        offset7.x = s_key_star_collider_offset.x;
+        offset7.y = s_key_star_collider_offset.y;
+        offset7.z = s_key_star_collider_offset.z;
+        md_cc_ac_pos_c.Init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
+        m_with_mesh_clsn.Init(this, STAR_CLSN_R, 0, 0, 0);
+        m_spin_speed = SPIN_FAST;
+        m_vert_accel = 0;
+        Sound::play_bank3(SND_APPEAR, m_cam_space_pos);
     } else {
-        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyGetAnimationFile);
-        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyGetDemoAnimationFile);
-        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyOpenAnimationFile);
-        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyWGetAnimationFile);
-        if (mAnmModel.SetFile((BMD_File *)gKeyModelFiles[mState]->filePtr, 1, 1) == 0)
+        dExtFrameCtrl_c::load_file(*&g_koopa_key_get_animation_file);
+        dExtFrameCtrl_c::load_file(*&g_koopa_key_get_demo_animation_file);
+        dExtFrameCtrl_c::load_file(*&g_koopa_key_open_animation_file);
+        dExtFrameCtrl_c::load_file(*&g_koopa_key_w_get_animation_file);
+        if (m_anm_model.set_file((BMDFile *)g_key_model_files[m_state]->file_ptr, 1, 1) == 0)
             return 0;
         {
-            ModelFile *extra = sKeyModelFiles[mState];
+            ModelFile *extra = s_key_model_files[m_state];
             if (extra != 0) {
-                if (mModel.SetFile((BMD_File *)extra->filePtr, 1, -1) == 0)
+                if (m_model.set_file((BMDFile *)extra->file_ptr, 1, -1) == 0)
                     return 0;
             }
         }
-        mAnmModel.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
-        mScale.x = SCALE_KEY;
-        mScale.y = SCALE_KEY;
-        mScale.z = SCALE_KEY;
-        mSpeed.y = POP_VY;
-        offset.x = sKeyColliderOffset.x;
-        offset.y = sKeyColliderOffset.y;
-        offset.z = sKeyColliderOffset.z;
-        mdCcAcPos_c.Init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
-        mWithMeshClsn.Init(this, KEY_CLSN_R, 0, 0, 0);
-        mVertAccel = GRAVITY;
-        mSpinSpeed = 0;
+        m_anm_model.set_anim((BCAFile *)g_power_star_wait_animation_file.file_ptr, ANIM_FLAGS, ANIM_SPEED, 0);
+        m_scale.x = SCALE_KEY;
+        m_scale.y = SCALE_KEY;
+        m_scale.z = SCALE_KEY;
+        m_speed.y = POP_VY;
+        offset.x = s_key_collider_offset.x;
+        offset.y = s_key_collider_offset.y;
+        offset.z = s_key_collider_offset.z;
+        md_cc_ac_pos_c.Init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
+        m_with_mesh_clsn.Init(this, KEY_CLSN_R, 0, 0, 0);
+        m_vert_accel = GRAVITY;
+        m_spin_speed = 0;
     }
 
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    mWithMeshClsn.SetLimMovFlag();
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mStateTimer = 0;
-    mStep = 0;
-    mBounceCount = 0;
-    mTerminalVelocity = TERMINAL_VY;
-    mAnimID = 0;
-    mPlayer = 0;
+    m_with_mesh_clsn.set_lim_mov_flag();
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_state_timer = 0;
+    m_step = 0;
+    m_bounce_count = 0;
+    m_terminal_velocity = TERMINAL_VY;
+    m_anim_id = 0;
+    m_player = 0;
     mParticleID[0] = mParticleID[1] = mParticleID[2] = 0;
-    if (gStageResourcesReady == 0)
-        Event::ClearBit(EVENT_KEY);
+    if (g_stage_resources_ready == 0)
+        Event::clear_bit(EVENT_KEY);
     return 1;
 }
 
-daObjKey_c *daObjKey_c_classInit_LAST_STAR() {
+daObjKey_c *da_obj_key_c_class_init_last_star() {
     return new daObjKey_c();
 }
 
-daObjKey_c *daObjKey_c_classInit_OBJ_KEY() {
+daObjKey_c *da_obj_key_c_class_init_obj_key() {
     return new daObjKey_c();
 }
 
-ModelFile gKoopaKeyModelFile(ASSET_KOOPA_KEY_BMD);
-ModelFile gLuigiKeyModelFile(ASSET_LUIGI_KEY_BMD);
-ModelFile gMarioKeyModelFile(ASSET_MARIO_KEY_BMD);
-ModelFile gWarioKeyModelFile(ASSET_WARIO_KEY_BMD);
-AnimFile gKoopaKeyGetAnimationFile(ASSET_KOOPA_KEY_GET_BCA);
-AnimFile gKoopaKeyGetDemoAnimationFile(ASSET_KOOPA_KEY_GET_DEMO_BCA);
-AnimFile gKoopaKeyOpenAnimationFile(ASSET_KOOPA_KEY_OPEN_BCA);
-AnimFile gKoopaKeyWGetAnimationFile(ASSET_KOOPA_KEY_W_GET_BCA);
+ModelFile g_koopa_key_model_file(ASSET_KOOPA_KEY_BMD);
+ModelFile g_luigi_key_model_file(ASSET_LUIGI_KEY_BMD);
+ModelFile g_mario_key_model_file(ASSET_MARIO_KEY_BMD);
+ModelFile g_wario_key_model_file(ASSET_WARIO_KEY_BMD);
+AnimFile g_koopa_key_get_animation_file(ASSET_KOOPA_KEY_GET_BCA);
+AnimFile g_koopa_key_get_demo_animation_file(ASSET_KOOPA_KEY_GET_DEMO_BCA);
+AnimFile g_koopa_key_open_animation_file(ASSET_KOOPA_KEY_OPEN_BCA);
+AnimFile g_koopa_key_w_get_animation_file(ASSET_KOOPA_KEY_W_GET_BCA);
 
-VecFx32 sKeyColliderOffset;
+VecFx32 s_key_collider_offset;
 
-ObjKeyStateTable sKeyStates;
+ObjKeyStateTable s_key_states;
 
-extern "C" ModelFile gMarioCapModelFile;
-extern "C" ModelFile gLuigiCapModelFile;
-extern "C" ModelFile gWarioCapModelFile;
-extern "C" ModelFile gMipKeyModelFile;
-extern AnimFile *const sKeyAnimationFiles[5] = {
+extern "C" ModelFile g_mario_cap_model_file;
+extern "C" ModelFile g_luigi_cap_model_file;
+extern "C" ModelFile g_wario_cap_model_file;
+extern "C" ModelFile g_mip_key_model_file;
+extern AnimFile *const s_key_animation_files[5] = {
     0,
-    &gKoopaKeyGetAnimationFile,
-    &gKoopaKeyOpenAnimationFile,
-    &gKoopaKeyGetDemoAnimationFile,
-    &gKoopaKeyWGetAnimationFile,
+    &g_koopa_key_get_animation_file,
+    &g_koopa_key_open_animation_file,
+    &g_koopa_key_get_demo_animation_file,
+    &g_koopa_key_w_get_animation_file,
 };
-ModelFile *gKeyModelFiles[8] = {
-    &gKoopaKeyModelFile, &gKoopaKeyModelFile,  &gMarioKeyModelFile,  &gLuigiKeyModelFile,
-    &gWarioKeyModelFile, &gMipKeyModelFile, &gMipKeyModelFile, &gPowerStarModelFile,
+ModelFile *g_key_model_files[8] = {
+    &g_koopa_key_model_file, &g_koopa_key_model_file,  &g_mario_key_model_file,  &g_luigi_key_model_file,
+    &g_wario_key_model_file, &g_mip_key_model_file, &g_mip_key_model_file, &g_power_star_model_file,
 };
-extern ModelFile *const sKeyModelFiles[8] = {
-    0, 0, &gMarioCapModelFile, &gLuigiCapModelFile, &gWarioCapModelFile, 0, 0, 0,
+extern ModelFile *const s_key_model_files[8] = {
+    0, 0, &g_mario_cap_model_file, &g_luigi_cap_model_file, &g_wario_cap_model_file, 0, 0, 0,
 };

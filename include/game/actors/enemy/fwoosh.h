@@ -12,44 +12,44 @@
 
 struct daHyuhyu_c;
 
-struct daHyuhyu_c_State {
+struct DaHyuhyuCState {
     int (daHyuhyu_c::*enter)();
     int (daHyuhyu_c::*execute)();
 };
 
 struct daHyuhyu_c : dEnemyBase_c {
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    daHyuhyu_c_State *mState;
-    u32 mGustParticle;
-    u32 mGustParticle2;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    DaHyuhyuCState *m_state;
+    u32 m_gust_particle;
+    u32 m_gust_particle2;
     u8 pad_370[0x4];
-    s32 mVariant;
+    s32 m_variant;
 
     virtual ~daHyuhyu_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
-    virtual int OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual int OnAimedAtWithEgg();
+    virtual void on_pending_destroy();
+    virtual int on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual int on_aimed_at_with_egg();
 
-    void HandleCylinderHit();
-    int StateGustFlyMain();
-    int StateGustFlyInit();
-    int StateBlowMain();
-    int StateBlowInit();
-    int StateWaitMain();
-    int StateWaitInit();
-    int SetState(daHyuhyu_c_State *state);
-    void UpdateModelTransform();
+    void handle_cylinder_hit();
+    int state_gust_fly_main();
+    int state_gust_fly_init();
+    int state_blow_main();
+    int state_blow_init();
+    int state_wait_main();
+    int state_wait_init();
+    int set_state(DaHyuhyuCState *state);
+    void update_model_transform();
 };
 
-typedef char daHyuhyu_c_size_must_be_0x378[sizeof(daHyuhyu_c) == 0x378 ? 1 : -1];
+typedef char DaHyuhyuCSizeMustBe0x378[sizeof(daHyuhyu_c) == 0x378 ? 1 : -1];
 
 #endif
 

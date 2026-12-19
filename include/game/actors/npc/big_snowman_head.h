@@ -8,10 +8,10 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBgSnmHed_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dExtAnmTexPat_c mTextureSequence;
-    dCcAc_c mCylinder;
-    dBgCh_Actr mWithMeshClsn;
+    dExtSimpleModel_c m_model;
+    dExtAnmTexPat_c m_texture_sequence;
+    dCcAc_c m_cylinder;
+    dBgCh_Actr m_with_mesh_clsn;
 
     typedef int (daBgSnmHed_c::*StateFunc)();
 
@@ -19,37 +19,37 @@ struct daBgSnmHed_c : dActor_c {
         StateFunc init;
         StateFunc behavior;
     };
-    StateEntry *mState;
-    daPly_c *mTalkPlayer;
-    s32 mStateValue;
-    u8 mSubstate;
-    u8 mStateTimer;
+    StateEntry *m_state;
+    daPly_c *m_talk_player;
+    s32 m_state_value;
+    u8 m_substate;
+    u8 m_state_timer;
 
-    u8 mBodyArriving;
-    u8 mPad337;
+    u8 m_body_arriving;
+    u8 m_pad337;
 
     virtual ~daBgSnmHed_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void UpdateModel();
-    int InitState0();
+    void update_model();
+    int init_state0();
     int State0();
-    int InitState1();
+    int init_state1();
     int State1();
-    int InitState2();
+    int init_state2();
     int State2();
-    int InitState3();
+    int init_state3();
     int State3();
-    void CallStateBehavior();
-    void CallStateInit();
-    void SetState(int state);
+    void call_state_behavior();
+    void call_state_init();
+    void set_state(int state);
 };
 
-typedef char SnowmanHead_size_must_be_0x338[sizeof(daBgSnmHed_c) == 0x338 ? 1 : -1];
+typedef char SnowmanHeadSizeMustBe0x338[sizeof(daBgSnmHed_c) == 0x338 ? 1 : -1];
 
 #endif

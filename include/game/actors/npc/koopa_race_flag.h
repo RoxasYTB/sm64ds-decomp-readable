@@ -5,22 +5,22 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daRFlag_c : dActor_c {
-    dCcAc_c mdCcAc_c;
-    dExtAnmModel_c mAnmModel;
-    u16 mVictoryTimer;
+    dCcAc_c md_cc_ac_c;
+    dExtAnmModel_c m_anm_model;
+    u16 m_victory_timer;
 
-    u8 mHasTouchedFlag;
+    u8 m_has_touched_flag;
     u8 pad_16f[0x5];
     virtual ~daRFlag_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daRFlag_c_size_must_be_0x174[sizeof(struct daRFlag_c) == 0x174 ? 1 : -1];
+typedef char DaRFlagCSizeMustBe0x174[sizeof(struct daRFlag_c) == 0x174 ? 1 : -1];
 
 #endif

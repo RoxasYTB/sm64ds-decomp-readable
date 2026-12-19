@@ -5,99 +5,99 @@
 #include "engine/model/model_file.h"
 #include "engine/math/matrix_types.h"
 
-struct BCA_File;
+struct BCAFile;
 
 struct ModelBone {
     u8 pad_00[0xc];
-    s32 scaleX;
-    s32 scaleY;
-    s32 scaleZ;
+    s32 scale_x;
+    s32 scale_y;
+    s32 scale_z;
 
     u16 scaled;
-    u16 rotX;
-    u16 rotY;
-    u16 rotZ;
-    s32 transX;
-    s32 transY;
-    s32 transZ;
+    u16 rot_x;
+    u16 rot_y;
+    u16 rot_z;
+    s32 trans_x;
+    s32 trans_y;
+    s32 trans_z;
 
-    struct BCA_File *anim;
-    u16 animFrame;
+    struct BCAFile *anim;
+    u16 anim_frame;
     u8 pad_32[0x2];
 };
 
-typedef char ModelBone_size_must_be_0x34[sizeof(struct ModelBone) == 0x34 ? 1 : -1];
+typedef char ModelBoneSizeMustBe0x34[sizeof(struct ModelBone) == 0x34 ? 1 : -1];
 
 #ifdef __cplusplus
 
 struct ModelComponents {
-    BMD_File *modelFile;
-    BMD_Material *materials;
+    BMDFile *model_file;
+    BMDMaterial *materials;
     ModelBone *bones;
     Matrix4x3 *transforms;
-    Matrix4x3 *blendTransforms;
+    Matrix4x3 *blend_transforms;
 
-    void UpdateVertsUsingBones();
-    void UpdateBones(BCA_File *file, int frame);
+    void update_verts_using_bones();
+    void update_bones(BCAFile *file, int frame);
     void Render(Matrix4x3 *mat, const VecFx32 *scale);
 
-    void DrawBillboardDisplayList(int, Matrix4x3 *, const VecFx32 *);
-    void DrawDisplayList(int, const VecFx32 *);
-    void BindMaterial(int);
-    void ComposeBoneTree(BMD_Bone *);
-    void SampleBoneTree(BMD_Bone *, BCA_File *, int);
+    void draw_billboard_display_list(int, Matrix4x3 *, const VecFx32 *);
+    void draw_display_list(int, const VecFx32 *);
+    void bind_material(int);
+    void compose_bone_tree(BMDBone *);
+    void sample_bone_tree(BMDBone *, BCAFile *, int);
 
-    void SetMaterialPolygonMode(int, int);
-    void SetPolygonMode(int);
-    void SetAlpha(unsigned int);
-    void SetShadowMask(int);
-    void SetShadowDraw(int, int);
-    void SetMaterialPolygonID(int, int);
-    void SetPolygonID(int);
-    void SetMaterialDiffuse(unsigned int, int);
-    void SetDiffuse(unsigned int);
-    void SetMaterialAmbient(unsigned int, int);
-    void SetAmbient(unsigned int);
-    void SetMaterialEmission(unsigned int, int);
-    void SetEmission(unsigned int);
-    void SetMaterialAlpha(unsigned int, int);
-    void SetMaterialTexCoordGen(unsigned int, int);
-    void BlendBones(int);
+    void set_material_polygon_mode(int, int);
+    void set_polygon_mode(int);
+    void set_alpha(unsigned int);
+    void set_shadow_mask(int);
+    void set_shadow_draw(int, int);
+    void set_material_polygon_id(int, int);
+    void set_polygon_id(int);
+    void set_material_diffuse(unsigned int, int);
+    void set_diffuse(unsigned int);
+    void set_material_ambient(unsigned int, int);
+    void set_ambient(unsigned int);
+    void set_material_emission(unsigned int, int);
+    void set_emission(unsigned int);
+    void set_material_alpha(unsigned int, int);
+    void set_material_tex_coord_gen(unsigned int, int);
+    void blend_bones(int);
 };
 
 struct dExtModel_c {
-    BMD_File *modelFile;
+    BMDFile *model_file;
 
     dExtModel_c();
 
     virtual ~dExtModel_c();
-    virtual int DoSetFile(char *file, int a, int b) = 0;
+    virtual int do_set_file(char *file, int a, int b) = 0;
 
-    int SetFile(BMD_File *file, int a, int b);
+    int set_file(BMDFile *file, int a, int b);
 
-    int SetLoadedFile(BMD_File *, int, int);
+    int set_loaded_file(BMDFile *, int, int);
 
-    void ApplyOpacity(u32 opacity, u32);
+    void apply_opacity(u32 opacity, u32);
 };
 
-typedef char ModelComponents_size_must_be_0x14[sizeof(ModelComponents) == 0x14 ? 1 : -1];
-typedef char dExtModel_c_size_must_be_0x8[sizeof(dExtModel_c) == 0x8 ? 1 : -1];
+typedef char ModelComponentsSizeMustBe0x14[sizeof(ModelComponents) == 0x14 ? 1 : -1];
+typedef char DExtModelCSizeMustBe0x8[sizeof(dExtModel_c) == 0x8 ? 1 : -1];
 
-void ModelComponents_UpdateWeightedMatrices(ModelComponents *self);
+void model_components_update_weighted_matrices(ModelComponents *self);
 
 #else
 
 struct ModelComponents {
-    struct BMD_File *modelFile;
-    struct BMD_Material *materials;
+    struct BMDFile *model_file;
+    struct BMDMaterial *materials;
     struct ModelBone *bones;
     union Matrix4x3 *transforms;
-    union Matrix4x3 *blendTransforms;
+    union Matrix4x3 *blend_transforms;
 };
 
 struct dExtModel_c {
     void **vtable;
-    struct BMD_File *modelFile;
+    struct BMDFile *model_file;
 };
 
 #endif
