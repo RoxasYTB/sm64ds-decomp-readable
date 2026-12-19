@@ -148,6 +148,49 @@ extern daC_Jugem_c::StateFn sStateIntroMainPmf;
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+#define JUGEM_POS_SHIFT 3
+#define JUGEM_SHADOW_ALPHA 0xf
+#define JUGEM_VARIANT_NONE 0xff /* param1 byte meaning "not set": variant 0 */
+#define JUGEM_NO_STEP_LIMIT 0x10000000 /* ApproachLinear step too large to ever limit it */
+#define JUGEM_INTRO_FRAMES 100
+#define JUGEM_APPROACH_MIN_FRAMES 25
+#define JUGEM_AUX_STEP 5 /* mAuxCounter's step while it approaches */
+#define JUGEM_AUX_MAX 0x800
+#define JUGEM_BOB_START_PHASE 0xa0
+#define JUGEM_BOB_PHASE_STEP 0x500 /* mAuxCounter's step per frame while it bobs */
+#define JUGEM_BOB_WAKE_FRAME 50
+#define JUGEM_BOB_SPEED_LOW 0x4000
+#define JUGEM_BOB_SPEED_HIGH 0x8000
+#define JUGEM_BOB_SPEED_UP_FRAME 75
+#define JUGEM_BOB_FRAMES 120
+#define JUGEM_TURN_WAKE_FRAME 90
+#define JUGEM_TURN_NOD_FIRST 0x57 /* mAngle.x is 0x2000 on frames 0x58 to 0x5a, 0x1000 otherwise */
+#define JUGEM_TURN_NOD_END 0x5b
+#define JUGEM_TURN_FRAMES 120
+#define JUGEM_ARRIVE_START_TIMER 121
+#define JUGEM_LEAVE_FRAMES 70
+#define JUGEM_FLY_FRAMES 40
+#define JUGEM_MSG_WAKE_UP 2 /* Message::OpenMessage ids of the scripted talks */
+#define JUGEM_MSG_GREETING 3
+#define JUGEM_MSG_ARRIVE 1
+#define JUGEM_MSG_TALK 0x182 /* the message he shows the player */
+/* StateGuideMain's timeline, in mTimer frames. */
+#define JUGEM_GUIDE_OPEN_FIRST_MSG 1
+#define JUGEM_GUIDE_WAKE_PLAYER 20
+#define JUGEM_GUIDE_CLOSE_FIRST_MSG 40
+#define JUGEM_GUIDE_OPEN_SECOND_MSG 140
+#define JUGEM_GUIDE_CLOSE_SECOND_MSG 238
+#define JUGEM_GUIDE_END 240
+/* StateArriveMain's timeline. */
+#define JUGEM_ARRIVE_OPEN_MSG 120
+#define JUGEM_ARRIVE_UNMUTE 130
+#define JUGEM_ARRIVE_CLOSE_MSG 180
+#define JUGEM_ARRIVE_END 210
+/* StateTalkMain's mTalkStep values. */
+#define JUGEM_TALK_WAIT_PAGE 2
+#define JUGEM_TALK_WAIT_CLOSE 3
+#define JUGEM_TALK_WAIT_HELD 4
+
 #pragma defer_codegen off
 
 /* Empty body: one vptr store and the member destructors in reverse
@@ -170,13 +213,13 @@ int daC_Jugem_c::StateIntroMain() {
     pos.x = -FX32_CONST(1200);
     pos.y = FX32_CONST(592);
     pos.z = FX32_CONST(7500);
-    ApproachLinear(mCamLook, look, 0x70000);
+    ApproachLinear(mCamLook, look, FX32_CONST(112));
     cam->SetLookAt(mCamLook);
     cam->SetPos(mCamPos);
     ::Vec3_Dist(&mCamLook, &look);
     mTimer++;
-    if (mTimer > 100) {
-        if (Sound::PlaySub(NCS_BGM_WAKEUP, 0x7f, 0, 0x7222, false) != 0) {
+    if (mTimer > JUGEM_INTRO_FRAMES) {
+        if (Sound::PlaySub(NCS_BGM_WAKEUP, SOUND_VOLUME_MAX, 0, FX32_CONST(7.1333), false) != 0) {
             cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             mHorzSpeed = 0;
             mTimer = 0;
@@ -221,17 +264,17 @@ int daC_Jugem_c::StateApproachMain()
     cam = gCamera;
     cam->SetFlag_3();
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
-    ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
-    ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
+    ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), DEG(2.812));
+    ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), DEG(2.812));
     ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(2));
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget),
                    (s16)mAuxCounter);
     mAngle.y = mPrevAngle.y;
-    mAuxCounter += 5;
-    if (mAuxCounter > 0x800)
-        mAuxCounter = 0x800;
+    mAuxCounter += JUGEM_AUX_STEP;
+    if (mAuxCounter > JUGEM_AUX_MAX)
+        mAuxCounter = JUGEM_AUX_MAX;
     mTimer += 1;
-    if (mTimer < 25)
+    if (mTimer < JUGEM_APPROACH_MIN_FRAMES)
         return 1;
     v[1].x = -FX32_CONST(1292);
     v[1].y = FX32_CONST(277);
@@ -243,7 +286,7 @@ int daC_Jugem_c::StateApproachMain()
     cam->SetPos(mCamPos);
     Vec3_Sub(&v[2], &mPos, (const Vector3 *)&sJugemApproachTarget);
     len = VEC_Mag(&v[2]);
-    if (len == 0 || len < 0x7d0000)
+    if (len == 0 || len < FX32_CONST(2000))
         SetState(sIntroState);
     return 1;
 }
@@ -266,7 +309,7 @@ int daC_Jugem_c::StateApproachInit()
     mCamPos.z = FX32_CONST(6140);
     cam->SetLookAt(mCamLook);
     cam->SetPos(mCamPos);
-    mAuxCounter = 0xa0;
+    mAuxCounter = JUGEM_BOB_START_PHASE;
     mPos.x = sJugemHomePos.x;
     mPos.y = sJugemHomePos.y;
     mPos.z = sJugemHomePos.z;
@@ -281,27 +324,27 @@ int daC_Jugem_c::StateBobMain()
     if (pl == 0) return 1;
 
     mTimer += 1;
-    mAuxCounter += 0x500;
+    mAuxCounter += JUGEM_BOB_PHASE_STEP;
 
-    ApproachLinear(mPos.y, FX_MUL(FX_SinIdx((u16)(s16)mAuxCounter >> 4), 0x1a000) + mTarget.y,
-                   0x10000000);
+    ApproachLinear(mPos.y, FX_MUL(FX_SinIdx((u16)(s16)mAuxCounter >> 4), FX32_CONST(26)) + mTarget.y,
+                   JUGEM_NO_STEP_LIMIT);
 
-    if (mTimer == 50) {
+    if (mTimer == JUGEM_BOB_WAKE_FRAME) {
         pl->StartOpeningWait();
     }
-    mAngle.y = 0x6000;
+    mAngle.y = DEG(135);
     mPrevAngle.y = mAngle.y;
     {
-        int a1 = 0x4000;
-        if (mTimer >= 75)
-            a1 = 0x8000;
+        int a1 = JUGEM_BOB_SPEED_LOW;
+        if (mTimer >= JUGEM_BOB_SPEED_UP_FRAME)
+            a1 = JUGEM_BOB_SPEED_HIGH;
         ApproachLinear(mHorzSpeed, a1, FX32_ONE);
     }
 
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
 
-    if (mTimer > 120) {
-        mAngle.y = 0x4000;
+    if (mTimer > JUGEM_BOB_FRAMES) {
+        mAngle.y = DEG(90);
         mPrevAngle.y = mAngle.y;
         SetState(sApproachState);
     }
@@ -343,22 +386,22 @@ int daC_Jugem_c::StateGuideMain()
         return 1;
     mTimer += 1;
     switch (mTimer) {
-    case 1:
-        Message::OpenMessage(2);
+    case JUGEM_GUIDE_OPEN_FIRST_MSG:
+        Message::OpenMessage(JUGEM_MSG_WAKE_UP);
         break;
-    case 20:
+    case JUGEM_GUIDE_WAKE_PLAYER:
         (p)->StartOpeningWakeUp();
         break;
-    case 40:
+    case JUGEM_GUIDE_CLOSE_FIRST_MSG:
         gMsgScriptCloseRequest = 1;
         break;
-    case 140:
-        Message::OpenMessage(3);
+    case JUGEM_GUIDE_OPEN_SECOND_MSG:
+        Message::OpenMessage(JUGEM_MSG_GREETING);
         break;
-    case 238:
+    case JUGEM_GUIDE_CLOSE_SECOND_MSG:
         gMsgScriptCloseRequest = 1;
         break;
-    case 240: {
+    case JUGEM_GUIDE_END: {
         s16 a = mSavedAngleY;
         s16 b;
         p->mAngle.x = 0;
@@ -389,22 +432,22 @@ int daC_Jugem_c::StateTurnMain()
     if (!p) return 1;
     {
         short v = mAngle.y;
-        short w = v + 0x8000;
+        short w = v + DEG(180);
         p->mAngle.x = 0;
         p->mAngle.y = w;
         p->mAngle.z = 0;
         mTimer += 1;
     }
-    if (mTimer == 90)
+    if (mTimer == JUGEM_TURN_WAKE_FRAME)
         Player_WakeUpForOpening(p);
     {
         int s = mTimer;
-        if (s > 0x57 && s < 0x5b)
-            ApproachLinear(mAngle.x, 0x2000, 0x400);
+        if (s > JUGEM_TURN_NOD_FIRST && s < JUGEM_TURN_NOD_END)
+            ApproachLinear(mAngle.x, DEG(45), DEG(5.625));
         else
-            ApproachLinear(mAngle.x, 0x1000, 0x400);
+            ApproachLinear(mAngle.x, DEG(22.5), DEG(5.625));
     }
-    if (mTimer > 120)
+    if (mTimer > JUGEM_TURN_FRAMES)
         SetState(sGuideState);
     return 1;
 }
@@ -418,10 +461,10 @@ int daC_Jugem_c::StateTurnInit()
     mAngle.z = 0;
     cam = gCamera;
     cam->SetFlag_3();
-    look.x = 0xffadd000;
+    look.x = -FX32_CONST(1363);
     look.y = FX32_CONST(382);
     look.z = FX32_CONST(6697);
-    pos.x = 0xffa54000;
+    pos.x = -FX32_CONST(1452);
     pos.y = FX32_CONST(500);
     pos.z = FX32_CONST(7375);
     cam->SetLookAt(look);
@@ -437,31 +480,31 @@ int daC_Jugem_c::StateArriveMain()
     if (p == 0)
         return 1;
     {
-        short t = mAngle.y + 0x8000;
+        short t = mAngle.y + DEG(180);
         p->mAngle.x = 0;
         p->mAngle.y = t;
         p->mAngle.z = 0;
     }
     mAngle.y = HorzAngleToCPlayer();
     mHidden = 0;
-    mAngle.x = 0x1000;
-    mAngle.z = 0x800;
+    mAngle.x = DEG(22.5);
+    mAngle.z = DEG(11.25);
     mTimer += 1;
-    Sound::PlaySub(NCS_BGM_WAKEUP, 0x14, 0x7f, FX32_CONST(21.4), false);
+    Sound::PlaySub(NCS_BGM_WAKEUP, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), false);
     switch (mTimer) {
     case 1:
         p->mMuteSleepVoice = 1;
         break;
-    case 120:
-        Message::OpenMessage(1);
+    case JUGEM_ARRIVE_OPEN_MSG:
+        Message::OpenMessage(JUGEM_MSG_ARRIVE);
         break;
-    case 130:
+    case JUGEM_ARRIVE_UNMUTE:
         p->mMuteSleepVoice = 0;
         break;
-    case 180:
+    case JUGEM_ARRIVE_CLOSE_MSG:
         gMsgScriptCloseRequest = 1;
         break;
-    case 210:
+    case JUGEM_ARRIVE_END:
         SetState(sTurnState);
         break;
     }
@@ -483,15 +526,15 @@ int daC_Jugem_c::StateArriveInit()
     }
     cam = gCamera;
     cam->SetFlag_3();
-    look.x = 0xff883000;
+    look.x = -FX32_CONST(1912);
     look.y = FX32_CONST(751);
     look.z = FX32_CONST(6710);
-    pos.x = 0xffb18000;
+    pos.x = -FX32_CONST(1256);
     pos.y = FX32_CONST(396);
     pos.z = FX32_CONST(6793);
     cam->SetLookAt(look);
     cam->SetPos(pos);
-    mStateTimer = 121;
+    mStateTimer = JUGEM_ARRIVE_START_TIMER;
     mPos.x = mTarget.x;
     mPos.y = mTarget.y;
     mPos.z = mTarget.z;
@@ -502,15 +545,15 @@ int daC_Jugem_c::StateArriveInit()
 /* Fly to the target point; when the countdown ends and the talk is over,
    mark for destruction. */
 int daC_Jugem_c::StateLeaveMain() {
-    ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget), 0x800);
-    ApproachLinear(mAngle.y, mPrevAngle.y, 0x800);
+    ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget), DEG(11.25));
+    ApproachLinear(mAngle.y, mPrevAngle.y, DEG(11.25));
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     if (AngleDiff(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget)) < DEG(45)) {
-        Vec3_ApproachHorz(&mPos, &mTarget, 0x1e000);
+        Vec3_ApproachHorz(&mPos, &mTarget, FX32_CONST(30));
         ApproachLinear(mPos.y, mTarget.y, FX32_CONST(30));
     }
     if (mStateTimer == 0) {
-        if (Sound::PlaySub(NCS_BGM_JUGEMU, 0x7f, 0, 0x7222, 0) != 0) {
+        if (Sound::PlaySub(NCS_BGM_JUGEMU, SOUND_VOLUME_MAX, 0, FX32_CONST(7.1333), 0) != 0) {
             if (mTalkPlayer->HasFinishedTalking() == 1) {
                 MarkForDestruction();
                 gShowTouchScreenArrows = 0;
@@ -524,7 +567,7 @@ int daC_Jugem_c::StateLeaveInit()
 {
     short r3 = mAngle.y;
     mPrevAngle.y = r3;
-    mStateTimer = 70;
+    mStateTimer = JUGEM_LEAVE_FRAMES;
     return 1;
 }
 
@@ -532,28 +575,28 @@ int daC_Jugem_c::StateLeaveInit()
    StateLeave. */
 int daC_Jugem_c::StateTalkMain()
 {
-    ApproachLinear(mAngle.y, HorzAngleToCPlayer(), 0x800);
+    ApproachLinear(mAngle.y, HorzAngleToCPlayer(), DEG(11.25));
     switch (mTalkStep) {
     case 0:
         mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
-        if (mTalkPlayer->ShowMessage(*this, 0x182, &mPos, 1, 0) == 1) {
+        if (mTalkPlayer->ShowMessage(*this, JUGEM_MSG_TALK, &mPos, 1, 0) == 1) {
             mTalkStep += 1;
         }
         break;
     case 1:
         if (gMsgState == MSG_STATE_WAIT_PAGE) { mTalkStep += 1; }
         break;
-    case 2:
+    case JUGEM_TALK_WAIT_PAGE:
         if (gMsgState == MSG_STATE_WAIT_PAGE)
             break;
         Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;
-    case 3:
+    case JUGEM_TALK_WAIT_CLOSE:
         if (gMsgState == MSG_STATE_CLOSED) { mTalkStep += 1; }
         break;
-    case 4:
+    case JUGEM_TALK_WAIT_HELD:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD)
             SetState(sLeaveState);
         break;
@@ -585,7 +628,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
     p->mStateTarget = mPos;
 
     if (mStateTimer == 0) {
-        Sound::PlaySub(NCS_BGM_JUGEMU, 0x14, 0x7f, FX32_CONST(21.4), 0);
+        Sound::PlaySub(NCS_BGM_JUGEMU, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
     }
 
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
@@ -604,7 +647,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
     out.z += p->mPos.z;
 
     ApproachLinear(mPos, out, FX32_CONST(20));
-    ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &out), 0x800);
+    ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &out), DEG(11.25));
     mAngle.y = mPrevAngle.y;
 
     if (::Vec3_Dist(&mPos, &out) < FX32_CONST(20)) {
@@ -619,7 +662,7 @@ int daC_Jugem_c::StateFlyToPlayerInit()
 {
     mPos.z = FX32_CONST(600);
     mTimer = 0;
-    mStateTimer = 40;
+    mStateTimer = JUGEM_FLY_FRAMES;
     return 1;
 }
 
@@ -636,7 +679,7 @@ int daC_Jugem_c::StateHiddenMain()
             p->mStateTarget = mPos;
             *(VecFx32 *)&mPos = v;
             mPos.x -= FX32_CONST(1000);
-            mPos.y = p->mGroundY + 0x3e8000;
+            mPos.y = p->mGroundY + FX32_CONST(1000);
             mTarget.x = mPos.x;
             mTarget.y = mPos.y;
             mTarget.z = mPos.z;
@@ -715,13 +758,13 @@ int daC_Jugem_c::SetState(StateFn *record)
 void daC_Jugem_c::UpdateShadow()
 {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, JUGEM_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel1.mat4x3 = gScratchMtx;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(56)) >> 3, mPos.z >> 3);
     mShadowMat1 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMat1, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel1, mShadowMat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA);
 }
 
 /* The ambient variant's two shadows: one at Lakitu's own position, one
@@ -738,7 +781,7 @@ void daC_Jugem_c::UpdateShadowPlayer()
     signed char lvl;
     Vector3 *ps;
 
-    Vec3_Asr(&t, &mPos, 3);
+    Vec3_Asr(&t, &mPos, JUGEM_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel1.mat4x3 = gScratchMtx;
@@ -746,7 +789,7 @@ void daC_Jugem_c::UpdateShadowPlayer()
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(56)) >> 3, mPos.z >> 3);
     mShadowMat1 = gScratchMtx;
 
-    DropShadowRadHeight(mShadowModel1, mShadowMat1, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel1, mShadowMat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA);
 
     pl = ClosestPlayer();
     if (pl == 0) return;
@@ -765,7 +808,7 @@ void daC_Jugem_c::UpdateShadowPlayer()
     pp.x = ps->x;
     pp.y = ps->y;
     pp.z = ps->z;
-    if (lvl == 0x2f) {
+    if (lvl == SUBLEVEL_EX_LUIGI) {
         p.x = 0;
     } else {
         p.x = FX32_CONST(4230);
@@ -788,7 +831,7 @@ void daC_Jugem_c::UpdateShadowPlayer()
     pl->GetShadowSize(&p1, &p2);
 
     mShadowMat2 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel2, mShadowMat2, p2, p1, 0xf);
+    DropShadowRadHeight(mShadowModel2, mShadowMat2, p2, p1, JUGEM_SHADOW_ALPHA);
 }
 
 int daC_Jugem_c::CleanupResources()
@@ -849,8 +892,8 @@ int daC_Jugem_c::InitResources()
     mAnmModel1.SetAnim((BCA_File *)gCJugemWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTextureSequence.SetFile(*(BTP_File *)gCJugemWaitCTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel1.speed = FX32_ONE;
-    mVariant = param1 & 0xff;
-    if (mVariant == 0xff)
+    mVariant = param1 & JUGEM_VARIANT_NONE;
+    if (mVariant == JUGEM_VARIANT_NONE)
         mVariant = 0;
     switch (mVariant) {
     case 0:
@@ -858,10 +901,10 @@ int daC_Jugem_c::InitResources()
         break;
     case 1: {
         int v = gSaveBlock.file.flags2;
-        if (v & 0x20000)
+        if (v & FILE_FLAGS2_LAKITU_TALK_DONE)
             return 0;
-        if (v & 0x10000)
-            gSaveBlock.file.flags2 = v & ~0x10000;
+        if (v & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN)
+            gSaveBlock.file.flags2 = v & ~FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
         mHidden = 1;
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE))
             SetState(sArriveState);

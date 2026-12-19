@@ -16,6 +16,9 @@
 #define ACTOR_PLAYER 191
 #define ACTOR_BUBBLE 214
 
+#define BBL_FOUNTAIN_WAIT 180
+#define BBL_JUMP_TIME 135
+
 /* The two .bss state tables. __sinit copies the .data member-pointer
  * constants into them. */
 extern daBbl_c::State sFountainState;
@@ -164,7 +167,7 @@ int daBbl_c::SetState(State *state) {
 /* Enter hook of the fountain's waiting state: stop dead and wait 180 frames. */
 int daBbl_c::EnterFountain() {
     mHorzSpeed = 0;
-    mStateTimer = 180;
+    mStateTimer = BBL_FOUNTAIN_WAIT;
     return 1;
 }
 
@@ -173,7 +176,7 @@ int daBbl_c::EnterFountain() {
  * the wait over. This is what makes the fixed flame a flame fountain. */
 int daBbl_c::ExecuteFountain() {
     if (mStateTimer == 0) {
-        mStateTimer = 180;
+        mStateTimer = BBL_FOUNTAIN_WAIT;
         Vector3 spawnPos(mPos.x, mPos.y + FX32_CONST(120), mPos.z);
         dActor_c::Spawn(ACTOR_BUBBLE, 0, spawnPos, &mPrevAngle, mAreaId, -1);
     }
@@ -185,7 +188,7 @@ int daBbl_c::ExecuteFountain() {
 int daBbl_c::EnterJump() {
     mHorzSpeed = 0;
     mSpeed.y = FX32_CONST(20);
-    mStateTimer = 135;
+    mStateTimer = BBL_JUMP_TIME;
     return 1;
 }
 
@@ -202,7 +205,7 @@ int daBbl_c::ExecuteJump() {
             mSpeed.y = FX32_CONST(50);
         } else {
             ApproachLinear(mHorzSpeed, FX32_CONST(8), FX32_CONST(3));
-            mSpeed.y = mSpeed.y * -7 / 10;
+            mSpeed.y = mSpeed.y * -7 / 10 /* keeps 70 percent, reversed */;
         }
     }
     mFireParticle = Particle::System::New(mFireParticle, kPtclLavaBubbleFlame, mPos.x,

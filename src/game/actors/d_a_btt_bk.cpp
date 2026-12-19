@@ -41,6 +41,12 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
+#define BTTBK_COIN_COUNT 5
+#define BTTBK_POS_SHIFT 3
+#define BTTBK_SHADOW_ALPHA 15
+#define BTTBK_SHADOW_STRETCH 0x28000 /* 40.0 as an fx32, in FX_MUL */
+#define BTTBK_BOUNCE_PERCENT 60 /* the fall speed that is kept, reversed */
+
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
 extern ModelFile gBattaBlockModelFile;
@@ -95,7 +101,7 @@ void daBttBk_c::HandleCollision() {
     int y0 = mPos.y;
     int z = mPos.z;
     int x = mPos.x;
-    int y = y0 + 0x32000;
+    int y = y0 + FX32_CONST(50);
     v.x = x;
     v.y = y;
     v.z = z;
@@ -109,7 +115,7 @@ void daBttBk_c::HandleCollision() {
     v.y = t;
     v3.y = t;
     v3.z = v.z;
-    SpawnCoins(v3, 5, FX32_CONST(15), 0);
+    SpawnCoins(v3, BTTBK_COIN_COUNT, FX32_CONST(15), 0);
     Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
@@ -141,7 +147,7 @@ void daBttBk_c::UpdateModelTransform() {
                 mPos.x = gScratchMtx.t.x;
                 mPos.y = gScratchMtx.t.y;
                 mPos.z = gScratchMtx.t.z;
-                Vec3_LslInPlace(&mPos, 3);
+                Vec3_LslInPlace(&mPos, BTTBK_POS_SHIFT);
             }
         }
     }
@@ -168,8 +174,8 @@ void daBttBk_c::UpdateModelTransform() {
         int sv = FX_SinIdx((unsigned short)(short)(a << 1) >> 4);
         if (sv < 0)
             sv = -sv;
-        int result = FX_MUL(sv, 0x28000);
-        DropShadowScaleXYZ(mShadowModel, mShadowMtx, FX32_CONST(150), FX32_CONST(50), result + 0x96000, 15);
+        int result = FX_MUL(sv, BTTBK_SHADOW_STRETCH);
+        DropShadowScaleXYZ(mShadowModel, mShadowMtx, FX32_CONST(150), FX32_CONST(50), result + FX32_CONST(150), BTTBK_SHADOW_ALPHA);
     }
 }
 
@@ -206,7 +212,7 @@ int daBttBk_c::StateCarriedMain() {
     mAngle.y = mCarrier->mAngle.y;
     mPrevAngle.x = mAngle.x;
     mPrevAngle.y = mAngle.y;
-    if (!IsFlagSet(this, 0x100) || IsFlagSet(this, 0x2000)) {
+    if (!IsFlagSet(this, ACTOR_FLAG_HELD) || IsFlagSet(this, ACTOR_FLAG_DROPPED)) {
         Vector3 vec;
         Vector3 vec2;
         int x = mPos.x;
@@ -224,14 +230,14 @@ int daBttBk_c::StateCarriedMain() {
         {
             int ybase = mPos.y;
             int xx = vec.x;
-            int y2 = ybase + 0x64000;
+            int y2 = ybase + FX32_CONST(100);
             int zz = vec.z;
             Vector3 v3;
             v3.x = xx;
             v3.z = zz;
             vec.y = y2;
             v3.y = y2;
-            SpawnCoins(v3, 5, FX32_CONST(15), 0);
+            SpawnCoins(v3, BTTBK_COIN_COUNT, FX32_CONST(15), 0);
         }
 
         Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
@@ -252,8 +258,8 @@ int daBttBk_c::StateCarriedInit() {
 int daBttBk_c::StateFallMain() {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
     if (mWithMeshClsn.JustHitGround()) {
-        int v = mSpeed.y * -60;
-        mSpeed.y = v / 100;
+        int v = mSpeed.y * -BTTBK_BOUNCE_PERCENT;
+        mSpeed.y = v / 100 /* percent */;
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = FX32_CONST(12);
     }
@@ -326,7 +332,7 @@ int daBttBk_c::InitResources() {
         spawnY = mPos.y;
         pos.y = spawnY;
         pos.z = mPos.z;
-        pos.y = spawnY + 0xc8000;
+        pos.y = spawnY + FX32_CONST(200);
     }
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
@@ -346,7 +352,7 @@ int daBttBk_c::InitResources() {
 
 void daBttBk_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap()) {
-        GivePlayerCoins(player, 5, 0);
+        GivePlayerCoins(player, BTTBK_COIN_COUNT, 0);
     }
     Vector3 vec;
     Vector3 vec2;

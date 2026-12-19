@@ -36,6 +36,11 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #include "ParticleIds.h"
 #include "sound_data.h"
 
+#define DKK_LAND_WAIT 60
+#define DKK_LANDS_BEFORE_TURN 4
+#define DKK_TURN_STEP 0x400
+#define DKK_TURN_WAIT 40
+
 /* daDsnBase_c::mState values, named after the function each one runs. */
 #define STATE_RISE 0
 #define STATE_HOVER 1
@@ -142,7 +147,7 @@ void daDkk_c::StateFall() {
     v[1].y = mPos.y;
     v[1].z = mPos.z;
     Earthquake(v[1], FX32_CONST(2000));
-    mTimer = 60;
+    mTimer = DKK_LAND_WAIT;
     mLandCount++;
     mState = STATE_LAND_PAUSE;
     v[0].x = mPos.x;
@@ -160,33 +165,33 @@ void daDkk_c::StateLandPause() {
     mTimer--;
     if (mTimer != 0)
         return;
-    if (mLandCount != 4) {
+    if (mLandCount != DKK_LANDS_BEFORE_TURN) {
         mState = STATE_FALL;
         mSpeed.y = FX32_CONST(60);
         PlayBank3SoundAt(NCS_SE_SCT_ENEMY_JUMP, &mCamSpacePos);
         return;
     }
     mState = STATE_TURN;
-    mTurnTargetAngle = (mAngle.y + 0x8000);
+    mTurnTargetAngle = (mAngle.y + DEG(180));
 }
 
 /* mState 7, the turn. Steps mAngle.y toward mTurnTargetAngle; once
  * ApproachLinear reports it has arrived, copies it into mPrevAngle.y, clears the
  * landing counter and goes back to state 6. */
 int daDkk_c::StateTurn() {
-    int arrived = ApproachLinear(mAngle.y, mTurnTargetAngle, 0x400);
+    int arrived = ApproachLinear(mAngle.y, mTurnTargetAngle, DKK_TURN_STEP);
     if (arrived == 0)
         return arrived;
     mPrevAngle.y = mAngle.y;
     mState = STATE_LAND_PAUSE;
     mLandCount = 0;
-    mTimer = 40;
-    return 0x28;
+    mTimer = DKK_TURN_WAIT;
+    return 0x28; /* the 40 just stored in mTimer */
 }
 
 /* Egg-aim height, 206 units. The return is added to the egg's Y. */
 int daDkk_c::OnAimedAtWithEgg() {
-    return 0xce000;
+    return FX32_CONST(206);
 }
 
 /* D1 and D0 come from the inline destructor in daDkk_c.h. */

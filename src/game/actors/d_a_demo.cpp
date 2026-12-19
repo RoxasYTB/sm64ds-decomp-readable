@@ -245,6 +245,153 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define SCROLL_STATE_SCROLL_OUT 5
 #define SCROLL_STATE_DONE 6
 
+/* Sub-screen scroll block (param1 0x2f). */
+#define DEMO_PLANE_BACKDROP 0x20 /* the backdrop bit of a blend target mask */
+#define SCROLL_BLEND_TARGET (GX_PLANEMASK_BG3 | DEMO_PLANE_BACKDROP)
+#define SCROLL_STATE_BYTES 0x36
+#define SCROLL_FADE_STEP_FRAMES 24 /* frames per fadeLevel step */
+#define SCROLL_FADE_LEVELS 0x10
+#define SCROLL_FINAL_ALPHA_SELF 12
+#define SCROLL_FINAL_ALPHA_OTHER 4
+#define SCROLL_NUM_SPRITES 3 /* sprite slots the loops use (the arrays have four) */
+#define SCROLL_SPRITE_RIGHT_X 0x140
+#define SCROLL_SPRITE_LEFT_X (-0x40)
+#define SCROLL_SPRITE_PRIORITY 2
+#define SCROLL_SPRITE_BAND_HEIGHT 48 /* each slot's sprites respawn in its own 48-pixel band */
+#define SCROLL_SPRITE_DELAY_STEP 0x40
+#define SCROLL_CENTER_SPRITE_X 0x80
+#define SCROLL_CENTER_SLIDE_START_Y (-8) /* centerSpriteY[0] starts here ... */
+#define SCROLL_CENTER_SLIDE_END_Y 8      /* ... and stops here */
+#define SCROLL_CENTER_SLIDE_BOTTOM_Y 0xc8 /* centerSpriteY[1] starts here */
+#define SCROLL_CUE_ZOOM 3       /* mCue the zoom state waits for */
+#define SCROLL_CUE_SCROLL_OUT 4 /* mCue the scroll-out state waits for */
+#define SCROLL_BG_FADE_Y 0x80   /* bg1Y at which the fade begins */
+#define SCROLL_BG_END_Y 0xe0    /* bg1Y at which the layers are hidden */
+#define SCROLL_BG0_START_X 0x30
+#define SCROLL_BG0_START_Y 0x20
+
+/* Staff roll: sparkles, burst, credit text. */
+#define STAFF_NUM_SPARKLES 64 /* tracking records of the kira callback */
+#define SPARKLE_ANG_SECOND_SPRITE 0x80 /* e->ang bit that picks the second sparkle sprite */
+#define SPARKLE_MAX_STEP 7
+#define KIRA_DEF_PARAM_MAX 0x1000
+#define KIRA_SYS_PARAM_MAX 0x800
+#define KIRA_PARAM_START 0x199
+#define KIRA_PARAM_STEP 0x199
+#define KIRA_PERIOD_FRAMES 30
+#define KIRA_SYS_FIRST_PERIOD 5
+#define KIRA_SYS_STEP_MASK 3
+#define KIRA_SYS_PARAM_FLIGHT 0x200
+#define KIRA_DEF_PARAM_DIM 0xccc
+#define KIRA_SYS_PARAM_DIM 0x155
+#define BURST_TIMES_MASK 3 /* sStarBurstTimes has four entries */
+#define BURST_NUM_PERIODS 10
+#define STAFF_BURST_X 0x80
+#define STAFF_BURST_Y 0x60
+#define THE_END_SPRITE_FRENCH_SPANISH 2 /* indices into sTheEndSpritesByLanguage */
+#define THE_END_SPRITE_ITALIAN 3
+#define CREDIT_HOLD_FRAMES 57
+#define CREDIT_BLEND_STEP_FRAMES 2
+#define CREDIT_BLEND_TARGET (GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ | DEMO_PLANE_BACKDROP)
+#define CREDIT_BLEND_LEVELS 0x10
+#define CREDIT_FADE_FRAMES 30
+#define CREDIT_START_FRAMES 30
+#define CREDIT_NO_TEXT 0x15 /* StartCredit shows nothing for this index */
+
+/* Staff roll: dolls and the open window. */
+#define STAFF_NUM_DOLLS 5
+#define DOLL_LAYOUT_MIN_CHARACTERS 2 /* sDollLayoutByCharacterCount starts at two characters */
+#define DOLL_SLOT_WARIO 2 /* the slot placed only when character 2 is unlocked */
+#define STAFF_CHAR_LUIGI 1 /* SaveData character indices (PLAYER_CHAR_LUIGI, PLAYER_CHAR_WARIO) */
+#define STAFF_CHAR_WARIO 2
+#define DOLL_ORIGIN_X 0xe0
+#define DOLL_ORIGIN_Y 0x66
+#define DOLL_LAYOUT_STRIDE 4 /* ints per doll: x, y, priority, frame */
+#define DOLL_LAYOUT_PRIORITY 2
+#define DOLL_LAYOUT_FRAME 3
+#define WINDOW_KIND_WIDEN 2 /* index into sWindowSteps */
+#define WINDOW_WIDEN_DELAY_FRAMES 0x10
+#define WINDOW_STEP FX32_CONST(1.5) /* growth or shrink per frame, each edge */
+#define WINDOW_CENTER_X FX32_CONST(224)
+#define WINDOW_CENTER_Y FX32_CONST(102)
+#define WINDOW_OPEN_LEFT FX32_CONST(128)
+#define WINDOW_OPEN_MAX_TOP FX32_CONST(86)
+#define WINDOW_OPEN_RIGHT FX32_CONST(252)
+#define WINDOW_OPEN_BOTTOM FX32_CONST(188)
+#define WINDOW_BG_START_X FX32_CONST(96)
+#define WINDOW_BG_START_Y FX32_CONST(56)
+#define STAFF_BG_PRIORITY_BACK 2
+#define STAFF_BG_EXTPLTT_SLOT2 0x4000
+#define STAFF_BG_EXTPLTT_SLOT3 0x6000
+#define PALETTE_BYTES 0x200
+#define SCREEN_DATA_BYTES 0x800
+
+/* Staff roll: the four stars, one per character. */
+#define STAFF_NUM_STARS 4
+#define STAFF_THREE_UNLOCKED 3 /* with three characters unlocked star 2 flies its own path */
+#define STAR_SLOT_THIRD 2
+#define STAR_SLOT_FOURTH 3
+#define STAR_STATE_ORBIT 2
+#define STAR_FRAME_TICKS 4
+#define STAR_FRAME_HOLD 0x10
+#define STAR_NUM_FRAMES 0x20
+#define STAR_CHARS_BYTES 0x4000
+#define STAR_CHAR_ROWS 4
+#define STAR_CHAR_ROW_STRIDE 0x800
+#define STAR_TILE_COLUMN_MASK 7
+#define STAR_TILE_SECOND_BANK 8
+#define STAR_CHAR_BANK_BYTES 0x2000
+#define STAR_OBJ_CHAR_OFFSET 0x2000
+#define STAR_OBJ_SLOT_BYTES 0x100
+#define STAR_OBJ_ROW_BYTES 0x400
+#define STAR_TILE_COPY_BYTES 0x100
+#define STAR_SWOOP_RADIUS_STEP 0x10
+#define STAR_SWOOP_ACCEL FX32_CONST(0.0117)
+#define STAR_SWOOP_TARGET_X 0xe0
+#define STAR_SWOOP_TARGET_Y 0x46
+#define STAR_APPROACH_DECEL FX32_CONST(0.0703)
+#define STAR_ARRIVE_DIST 2 /* whole units from the target that count as arrived */
+#define STAR_FULL_TURN DEG(360)
+#define STAR_THREE_STAR_ARC DEG(270)
+#define STAR_ORBIT_SPEED_MAX DEG(2.8125)
+#define STAR_RETURN_ORBIT_SPEED DEG(1.40625)
+#define STAR_ORBIT_ACCEL_FAST 8
+#define STAR_ORBIT_ACCEL_SLOW 6
+#define STAR_LEAVE_FRAMES_LONG 112
+#define STAR_LEAVE_FRAMES_SHORT 96
+#define STAR_RETURN_DELAY_STEP 0x40
+#define STAR_FLYIN_FIRST_DELAY 0x78
+#define STAR_FLYIN_DELAY 0x20
+
+/* Script handlers. */
+#define DEMO_NUM_COMMANDS 24
+#define DEMO_CMD_INDEX 6 /* byte of a command record that picks the handler */
+#define DEMO_CMD_ARGS 7  /* offset of the handler's arguments */
+#define DEMO_NUM_CLOUDS 3u
+#define DEMO_PEACH_TEXSEQ_COUNT 0x16
+#define DEMO_PEACH_ENDING_ANIMS 0xD
+#define DEMO_REC_POS_Y 2 /* record halfword offsets: whole-unit x at 0, y, z */
+#define DEMO_REC_POS_Z 4
+#define DEMO_REC_AFTER_POS 6 /* first halfword after the position */
+#define DEMO_REC_ANGLE_X 6
+#define DEMO_REC_ANGLE_Y 8
+#define DEMO_REC_ANGLE_Z 0xa
+#define DEMO_REC_MAGNITUDE 0xc
+#define DEMO_SPLINE_REC_SECOND 4 /* offset of the second spline table word */
+#define RAND_FX12_MASK 0xfff /* twelve random bits: a fraction of one in 20.12 */
+#define DEMO_OPACITY_FULL 0x1f
+#define DEMO_STEER_SLOW 0x20 /* SteerTowardPoint amt: 1/32 of the remaining turn per call */
+#define DEMO_STEER_FAST 8
+#define DEMO_POS_SHIFT 3
+#define DEMO_BLEND_LEVELS 0x10
+#define ASYMPTOTIC_NO_MAX 0x7fffffff /* ApproachAsymptotic max: no step cap */
+#define DEMO_FLYOUT_TURN_FRAME 0x3c
+#define DEMO_FLYOUT_STAGE2_FRAME 0x6a
+#define DEMO_FLYOUT_TILT_END_FRAME 0xa9
+#define DEMO_FLYOUT_TILT_DIV 0x1e
+#define DEMO_ORBIT_TURN_DIV 4
+#define DEMO_ORBIT_PHASE_DIV 0x14
+
 extern "C" {
 
 extern struct OamAttr *gStaffRollDollSprites[];
@@ -370,20 +517,20 @@ void daDemo_c::StepFade() {
     if (mScroll->fadeLevel == 0)
         return;
     mScroll->fadeTimer++;
-    if (mScroll->fadeTimer != 24)
+    if (mScroll->fadeTimer != SCROLL_FADE_STEP_FRAMES)
         return;
     mScroll->fadeTimer = 0;
     mScroll->fadeLevel--;
     v = mScroll->fadeLevel;
     if (v != 0) {
-        G2S_SetBlendAlpha(4, 0x28, v, 0x10 - v);
+        G2S_SetBlendAlpha(GX_PLANEMASK_BG2, SCROLL_BLEND_TARGET, v, SCROLL_FADE_LEVELS - v);
         return;
     }
     gSubScreenLayers &= ~GX_PLANEMASK_BG2;
     GXS_SetVisiblePlane(gSubScreenLayers);
-    G2S_SetBlendAlpha(0, 0x28, 0xc, 4);
+    G2S_SetBlendAlpha(0, SCROLL_BLEND_TARGET, SCROLL_FINAL_ALPHA_SELF, SCROLL_FINAL_ALPHA_OTHER);
     mScroll->state++;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < SCROLL_NUM_SPRITES; i++) {
         mScroll->spriteDelay[i] = (i + 1) << 4;
     }
 }
@@ -395,22 +542,22 @@ void daDemo_c::StepFade() {
 extern "C" struct OamAttr *gScrollSprites[];
 
 void daDemo_c::StepSprites() {
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < SCROLL_NUM_SPRITES; i++) {
         if (mScroll->spriteActive[i] != 0) {
             if ((gGlobalTimer & 1) == 0) {
                 mScroll->spriteX[i] += mScroll->spriteVelX[i];
                 RandomIntInternal(&gActorRng.value);
                 if (mScroll->spriteVelX[i] >= 0) {
-                    if (mScroll->spriteX[i] >= 0x140) {
+                    if (mScroll->spriteX[i] >= SCROLL_SPRITE_RIGHT_X) {
                         mScroll->spriteActive[i] = 0;
                         mScroll->spriteDelay[i] = (i + 1) << 5;
                     }
-                } else if (mScroll->spriteX[i] <= -0x40) {
+                } else if (mScroll->spriteX[i] <= SCROLL_SPRITE_LEFT_X) {
                     mScroll->spriteActive[i] = 0;
                     mScroll->spriteDelay[i] = (i + 1) << 5;
                 }
             }
-            OAM::RenderSub(gScrollSprites[i], mScroll->spriteX[i], mScroll->spriteY[i], -1, 2);
+            OAM::RenderSub(gScrollSprites[i], mScroll->spriteX[i], mScroll->spriteY[i], -1, SCROLL_SPRITE_PRIORITY);
         }
     }
 }
@@ -429,33 +576,33 @@ void daDemo_c::RespawnSprites() {
     if (state >= SCROLL_STATE_FADE && state > SCROLL_STATE_SCROLL_OUT) return;
     i = 0;
     base = 0;
-    for (; i < 3; i++) {
+    for (; i < SCROLL_NUM_SPRITES; i++) {
         if (mScroll->spriteDelay[i] != 0) {
             mScroll->spriteDelay[i] -= 1;
             if (mScroll->spriteDelay[i] == 0) {
                 if (mScroll->spriteActive[i] == 0) {
                     unsigned int r = RandomIntInternal(&gActorRng.value);
                     if (r & 1) {
-                        mScroll->spriteX[i] = -0x40;
+                        mScroll->spriteX[i] = SCROLL_SPRITE_LEFT_X;
                         mScroll->spriteVelX[i] = 1;
                     } else {
-                        mScroll->spriteX[i] = 0x140;
+                        mScroll->spriteX[i] = SCROLL_SPRITE_RIGHT_X;
                         mScroll->spriteVelX[i] = -1;
                     }
-                    mScroll->spriteY[i] = (u16)((r >> 16) % 48 + base);
+                    mScroll->spriteY[i] = (u16)((r >> 16) % SCROLL_SPRITE_BAND_HEIGHT + base);
                     mScroll->spriteActive[i] = 1;
                 }
             }
         }
-        base += 0x30;
+        base += SCROLL_SPRITE_BAND_HEIGHT;
     }
 }
 
 /* Draw the two centre sprites at x 0x80. */
 
 void daDemo_c::DrawCenterSprites() {
-    OAM::RenderSub(&gScrollCenterSprite, 0x80, mScroll->centerSpriteY[0]);
-    OAM::RenderSub(&gScrollCenterSprite, 0x80, mScroll->centerSpriteY[1]);
+    OAM::RenderSub(&gScrollCenterSprite, SCROLL_CENTER_SPRITE_X, mScroll->centerSpriteY[0]);
+    OAM::RenderSub(&gScrollCenterSprite, SCROLL_CENTER_SPRITE_X, mScroll->centerSpriteY[1]);
 }
 
 /* Scroll the two sub-screen BG layers in opposite directions (bg1 x down
@@ -499,13 +646,13 @@ int daDemo_c::UpdateScroll() {
         if (gSceneFader->IsAtStart() != 0) {
             mScroll->centerSpriteY[0]++;
             mScroll->centerSpriteY[1]--;
-            if (mScroll->centerSpriteY[0] == 8) {
+            if (mScroll->centerSpriteY[0] == SCROLL_CENTER_SLIDE_END_Y) {
                 mScroll->state++;
             }
         }
         break;
     case SCROLL_STATE_WAIT_ZOOM:
-        if (this->mCue == 3) {
+        if (this->mCue == SCROLL_CUE_ZOOM) {
             gMapIntroZooming = 1;
             mScroll->state++;
         }
@@ -514,15 +661,15 @@ int daDemo_c::UpdateScroll() {
         if ((gGlobalTimer & 1) == 0) {
             mScroll->bg1Y++;
             mScroll->bg0Y--;
-            if (mScroll->bg1Y >= 0x80) {
+            if (mScroll->bg1Y >= SCROLL_BG_FADE_Y) {
                 int i;
                 int v;
                 mScroll->state++;
                 i = 0;
                 v = 1;
-                for (; i < 3; i++) {
+                for (; i < SCROLL_NUM_SPRITES; i++) {
                     mScroll->spriteDelay[i] = v;
-                    v += 0x40;
+                    v += SCROLL_SPRITE_DELAY_STEP;
                 }
             }
         }
@@ -534,7 +681,7 @@ int daDemo_c::UpdateScroll() {
         ScrollBackgrounds();
         break;
     case SCROLL_STATE_WAIT_CUE:
-        if (this->mCue == 4) {
+        if (this->mCue == SCROLL_CUE_SCROLL_OUT) {
             mScroll->state++;
         }
         ScrollBackgrounds();
@@ -543,7 +690,7 @@ int daDemo_c::UpdateScroll() {
         if ((gGlobalTimer & 1) == 0) {
             mScroll->bg1Y++;
             mScroll->bg0Y--;
-            if (mScroll->bg1Y >= 0xe0) {
+            if (mScroll->bg1Y >= SCROLL_BG_END_Y) {
                 mScroll->state++;
                 gSubScreenLayers = gSubScreenLayers & ~(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
                 GXS_SetVisiblePlane(gSubScreenLayers);
@@ -562,14 +709,14 @@ int daDemo_c::UpdateScroll() {
 }
 
 int daDemo_c::CreateScroll() {
-    this->mScroll = (daDemo_c::ScrollState *)::operator new(0x36);
-    this->mScroll->bg0X = 0x30;
-    this->mScroll->bg0Y = 0x20;
+    this->mScroll = (daDemo_c::ScrollState *)::operator new(SCROLL_STATE_BYTES);
+    this->mScroll->bg0X = SCROLL_BG0_START_X;
+    this->mScroll->bg0Y = SCROLL_BG0_START_Y;
     this->mScroll->bg1X = 0;
     this->mScroll->bg1Y = 0;
-    this->mScroll->centerSpriteY[0] = 0xfff8;
-    this->mScroll->centerSpriteY[1] = 0xc8;
-    this->mScroll->fadeLevel = 0x10;
+    this->mScroll->centerSpriteY[0] = (u16)SCROLL_CENTER_SLIDE_START_Y;
+    this->mScroll->centerSpriteY[1] = SCROLL_CENTER_SLIDE_BOTTOM_Y;
+    this->mScroll->fadeLevel = SCROLL_FADE_LEVELS;
     SetSubBg0Offset(this->mScroll->bg0X, this->mScroll->bg0Y);
     SetSubBg1Offset(this->mScroll->bg1X, this->mScroll->bg1Y);
     return 1;
@@ -594,20 +741,20 @@ void StaffRoll::DrawSparkles() {
        words, so OamEnt views each one as the sparkle sprite it draws. */
     struct OamEnt *e = (struct OamEnt *)this->kira.trackingRecords;
     int i;
-    for (i = 0; i < 64; i++, e++) {
+    for (i = 0; i < STAFF_NUM_SPARKLES; i++, e++) {
         int idx;
         int s;
         if (e->enabled == 0)
             continue;
         idx = 0;
-        if (e->ang & 0x80)
+        if (e->ang & SPARKLE_ANG_SECOND_SPRITE)
             idx = 1;
         s = e->ang / 512;
-        if (s >= 7)
-            s = 7;
+        if (s >= SPARKLE_MAX_STEP)
+            s = SPARKLE_MAX_STEP;
         if (s == 0)
             continue;
-        OAM::Render(1, sSparkleSprites[idx], e->x, e->y, -1, 1, ((7 - s) << 10) + 0x1000, 0);
+        OAM::Render(1, sSparkleSprites[idx], e->x, e->y, -1, 1, ((SPARKLE_MAX_STEP - s) << 10) + FX32_ONE, 0);
     }
 }
 
@@ -624,40 +771,40 @@ int StaffRoll::UpdateBurst() {
 
     burstTimer += 1;
 
-    if (burstDefParam != 0x1000) {
-        if (burstTimer == sStarBurstTimes[burstPeriods & 3]) {
-            burstDefParam += 0x199;
-            if (burstDefParam >= 0x1000)
-                burstDefParam = 0x1000;
+    if (burstDefParam != KIRA_DEF_PARAM_MAX) {
+        if (burstTimer == sStarBurstTimes[burstPeriods & BURST_TIMES_MASK]) {
+            burstDefParam += KIRA_PARAM_STEP;
+            if (burstDefParam >= KIRA_DEF_PARAM_MAX)
+                burstDefParam = KIRA_DEF_PARAM_MAX;
         }
     }
 
-    if (burstSysParam != 0x800) {
-        if (burstPeriods >= 5) {
-            if ((burstTimer & 3) == 3) {
-                burstSysParam += 0x199;
-                if (burstSysParam >= 0x800)
-                    burstSysParam = 0x800;
+    if (burstSysParam != KIRA_SYS_PARAM_MAX) {
+        if (burstPeriods >= KIRA_SYS_FIRST_PERIOD) {
+            if ((burstTimer & KIRA_SYS_STEP_MASK) == KIRA_SYS_STEP_MASK) {
+                burstSysParam += KIRA_PARAM_STEP;
+                if (burstSysParam >= KIRA_SYS_PARAM_MAX)
+                    burstSysParam = KIRA_SYS_PARAM_MAX;
             }
         }
     }
 
-    SpawnSparkle(0x80, 0x60, burstDefParam, burstSysParam);
-    SpawnSparkle(0x80, 0x60, burstDefParam, burstSysParam);
+    SpawnSparkle(STAFF_BURST_X, STAFF_BURST_Y, burstDefParam, burstSysParam);
+    SpawnSparkle(STAFF_BURST_X, STAFF_BURST_Y, burstDefParam, burstSysParam);
 
-    if (burstTimer >= 30) {
+    if (burstTimer >= KIRA_PERIOD_FRAMES) {
         burstTimer = 0;
         burstPeriods += 1;
     }
-    if (burstPeriods < 0xa)
+    if (burstPeriods < BURST_NUM_PERIODS)
         return burstPeriods;
     return StopBurst();
 }
 
 void StaffRoll::StartBurst() {
     burstActive = 1;
-    burstDefParam = 0x199;
-    burstSysParam = 0x199;
+    burstDefParam = KIRA_PARAM_START;
+    burstSysParam = KIRA_PARAM_START;
     burstTimer = 0;
     burstPeriods = 0;
 }
@@ -678,8 +825,8 @@ void StaffRoll::DrawTheEnd() {
     y = endY >> 0xc;
     idx = 0;
     if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) idx = 1;
-    else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH || GetOwnerLanguage() == OS_LANGUAGE_SPANISH) idx = 2;
-    else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) idx = 3;
+    else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH || GetOwnerLanguage() == OS_LANGUAGE_SPANISH) idx = THE_END_SPRITE_FRENCH_SPANISH;
+    else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) idx = THE_END_SPRITE_ITALIAN;
 
     OAM::Render(0, sTheEndSpritesByLanguage[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
 }
@@ -704,7 +851,7 @@ void StaffRoll::FinishCredit(int i) {
 
 void StaffRoll::WaitCreditBeforeFinish(int i) {
     this->credit[i].timer++;
-    if (this->credit[i].timer < 57)
+    if (this->credit[i].timer < CREDIT_HOLD_FRAMES)
         return;
     this->credit[i].timer = 0;
     this->credit[i].step++;
@@ -718,14 +865,14 @@ void StaffRoll::FadeInCredit(int idx) {
     credit[idx].timer++;
     credit[idx].blendTimer++;
 
-    if (credit[idx].blendTimer >= 2) {
+    if (credit[idx].blendTimer >= CREDIT_BLEND_STEP_FRAMES) {
         credit[idx].blendTimer = 0;
         credit[idx].blend++;
         unsigned char cnt = credit[idx].blend;
-        G2S_SetBlendAlpha(1, 0x36, cnt, 0x10 - cnt);
+        G2S_SetBlendAlpha(1, CREDIT_BLEND_TARGET, cnt, CREDIT_BLEND_LEVELS - cnt);
     }
 
-    if (credit[idx].timer < 30) {
+    if (credit[idx].timer < CREDIT_FADE_FRAMES) {
         return;
     }
     credit[idx].timer = 0;
@@ -738,14 +885,14 @@ void StaffRoll::FadeOutCredit(int idx) {
     credit[idx].timer++;
     credit[idx].blendTimer++;
 
-    if (credit[idx].blendTimer >= 2) {
+    if (credit[idx].blendTimer >= CREDIT_BLEND_STEP_FRAMES) {
         credit[idx].blendTimer = 0;
         credit[idx].blend++;
         unsigned char cnt = credit[idx].blend;
-        G2S_SetBlendAlpha(1, 0x36, 0x10 - cnt, cnt);
+        G2S_SetBlendAlpha(1, CREDIT_BLEND_TARGET, CREDIT_BLEND_LEVELS - cnt, cnt);
     }
 
-    if (credit[idx].timer < 30) {
+    if (credit[idx].timer < CREDIT_FADE_FRAMES) {
         return;
     }
     credit[idx].timer = 0;
@@ -759,7 +906,7 @@ void StaffRoll::FadeOutCredit(int idx) {
 
 void StaffRoll::WaitCreditBeforeFadeOut(int i) {
     this->credit[i].timer++;
-    if (this->credit[i].timer < 57)
+    if (this->credit[i].timer < CREDIT_HOLD_FRAMES)
         return;
     this->credit[i].timer = 0;
     this->credit[i].step++;
@@ -767,7 +914,7 @@ void StaffRoll::WaitCreditBeforeFadeOut(int i) {
 
 void StaffRoll::WaitCreditStart(int i) {
     this->credit[i].timer++;
-    if (this->credit[i].timer < 30)
+    if (this->credit[i].timer < CREDIT_START_FRAMES)
         return;
     this->credit[i].timer = 0;
     this->credit[i].step++;
@@ -784,7 +931,7 @@ void StaffRoll::UpdateCredit() {
  */
 void StaffRoll::StartCredit(int n) {
     if (n == 0) return;
-    if (n == 0x15) return;
+    if (n == CREDIT_NO_TEXT) return;
     credit[0].active = 1;
     credit[0].step = 0;
     credit[0].timer = 0;
@@ -793,7 +940,7 @@ void StaffRoll::StartCredit(int n) {
     n = (n - 1) << 1;
     credit[0].message = (unsigned char)n;
     Message::ResetSubBg0ScreenMap();
-    Message::DisplayCreditText(n & 0xff);
+    Message::DisplayCreditText(n & 0xff); /* the message id is a byte */
     gSubScreenLayers |= GX_PLANEMASK_BG0;
 }
 
@@ -803,7 +950,7 @@ void StaffRoll::StopCredit() {
 
 void StaffRoll::DrawDolls() {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         if (dolls[i].visible != 0) {
             OAM::RenderSub(gStaffRollDollSprites[dolls[i].frame], dolls[i].x >> 12, dolls[i].y >> 12,
                            -1, dolls[i].priority);
@@ -819,12 +966,12 @@ void StaffRoll::MoveDolls(int a, int b) {
             dolls[i].y -= b;
         }
         i++;
-    } while (i < 5);
+    } while (i < STAFF_NUM_DOLLS);
 }
 
 void StaffRoll::AdvanceDollFrames() {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         if (dolls[i].active != 0) {
             dolls[i].frame++;
         }
@@ -833,17 +980,17 @@ void StaffRoll::AdvanceDollFrames() {
 
 void StaffRoll::PlaceDolls(int count) {
     int i;
-    int idx = CountUnlockedCharacters() - 2;
+    int idx = CountUnlockedCharacters() - DOLL_LAYOUT_MIN_CHARACTERS;
     if (idx < 0) idx = 0;
     for (i = 0; i < count + 1; i++) {
         int ok = 0;
-        if (i == 0 || i == 1 || i == 4) {
+        if (i == 0 || i == 1 || i == STAFF_NUM_DOLLS - 1) {
             ok++;
-        } else if (i == 2) {
-            if (SaveData::IsCharacterUnlocked(2))
+        } else if (i == DOLL_SLOT_WARIO) {
+            if (SaveData::IsCharacterUnlocked(STAFF_CHAR_WARIO))
                 ok++;
         } else {
-            if (SaveData::IsCharacterUnlocked(1))
+            if (SaveData::IsCharacterUnlocked(STAFF_CHAR_LUIGI))
                 ok++;
         }
         if (ok) {
@@ -851,17 +998,17 @@ void StaffRoll::PlaceDolls(int count) {
             dolls[i].active = 1;
             dolls[i].visible = 1;
             p = sDollLayoutByCharacterCount[idx];
-            dolls[i].x = (p[i * 4 + 0] + 0xe0) << 12;
-            dolls[i].y = (p[i * 4 + 1] + 0x66) << 12;
-            dolls[i].priority = (u8)p[i * 4 + 2];
-            dolls[i].frame = (u8)p[i * 4 + 3];
+            dolls[i].x = (p[i * DOLL_LAYOUT_STRIDE + 0] + DOLL_ORIGIN_X) << 12;
+            dolls[i].y = (p[i * DOLL_LAYOUT_STRIDE + 1] + DOLL_ORIGIN_Y) << 12;
+            dolls[i].priority = (u8)p[i * DOLL_LAYOUT_STRIDE + DOLL_LAYOUT_PRIORITY];
+            dolls[i].frame = (u8)p[i * DOLL_LAYOUT_STRIDE + DOLL_LAYOUT_FRAME];
         }
     }
 }
 
 void StaffRoll::ClearDolls() {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         dolls[i].active = 0;
         dolls[i].visible = 0;
     }
@@ -896,10 +1043,10 @@ void StaffRoll::WidenWindow(int i) {
         this->window[i].left = 0;
     if (this->window[i].top < 0)
         this->window[i].top = 0;
-    if (this->window[i].right >= 0xff000)
-        this->window[i].right = 0xff000;
-    if (this->window[i].bottom >= 0xc0000)
-        this->window[i].bottom = 0xc0000;
+    if (this->window[i].right >= FX32_CONST(255))
+        this->window[i].right = FX32_CONST(255);
+    if (this->window[i].bottom >= FX32_CONST(192))
+        this->window[i].bottom = FX32_CONST(192);
     if (this->window[i].bgX > 0)
         this->window[i].bgX = 0;
     if (this->window[i].bgY > 0)
@@ -918,9 +1065,9 @@ void StaffRoll::WidenWindow(int i) {
 }
 
 void StaffRoll::SetupWidenWindow(int i) {
-    this->window[i].delay = 0x10;
-    this->window[i].stepX = 0x1800;
-    this->window[i].stepY = 0x1800;
+    this->window[i].delay = WINDOW_WIDEN_DELAY_FRAMES;
+    this->window[i].stepX = WINDOW_STEP;
+    this->window[i].stepY = WINDOW_STEP;
     this->window[i].step = 1;
 }
 
@@ -932,9 +1079,9 @@ void StaffRoll::UpdateWidenWindow(int idx) {
 /* Entry 3 of the open-window step table: a byte-identical copy of ShrinkWindowTop.
  * Never selected, because ShrinkWindowTop resets the step to 0 when it finishes. */
 void StaffRoll::ShrinkWindowTopUnused(int i) {
-    this->window[i].top += 0x1800;
-    if (this->window[i].top >= 0x66000) {
-        this->window[i].top = 0x66000;
+    this->window[i].top += WINDOW_STEP;
+    if (this->window[i].top >= WINDOW_CENTER_Y) {
+        this->window[i].top = WINDOW_CENTER_Y;
         this->window[i].active = 0;
         this->window[i].step = 0;
     }
@@ -946,9 +1093,9 @@ void StaffRoll::ShrinkWindowTopUnused(int i) {
 }
 
 void StaffRoll::ShrinkWindowTop(int i) {
-    this->window[i].top += 0x1800;
-    if (this->window[i].top >= 0x66000) {
-        this->window[i].top = 0x66000;
+    this->window[i].top += WINDOW_STEP;
+    if (this->window[i].top >= WINDOW_CENTER_Y) {
+        this->window[i].top = WINDOW_CENTER_Y;
         this->window[i].active = 0;
         this->window[i].step = 0;
     }
@@ -963,19 +1110,19 @@ void StaffRoll::GrowWindow(int idx) {
     int flag;
     int a, b, c, d;
     int bs, cs, ds, as_;
-    this->window[idx].left -= 0x1800;
-    this->window[idx].top -= 0x1800;
-    this->window[idx].right += 0x1800;
-    this->window[idx].bottom += 0x1800;
+    this->window[idx].left -= WINDOW_STEP;
+    this->window[idx].top -= WINDOW_STEP;
+    this->window[idx].right += WINDOW_STEP;
+    this->window[idx].bottom += WINDOW_STEP;
     flag = 0;
-    if (this->window[idx].left <= 0x80000)
-        this->window[idx].left = 0x80000;
-    if (this->window[idx].top <= 0x56000)
-        this->window[idx].top = 0x56000;
-    if (this->window[idx].right >= 0xfc000)
-        this->window[idx].right = 0xfc000;
-    if (this->window[idx].bottom >= 0xbc000) {
-        this->window[idx].bottom = 0xbc000;
+    if (this->window[idx].left <= WINDOW_OPEN_LEFT)
+        this->window[idx].left = WINDOW_OPEN_LEFT;
+    if (this->window[idx].top <= WINDOW_OPEN_MAX_TOP)
+        this->window[idx].top = WINDOW_OPEN_MAX_TOP;
+    if (this->window[idx].right >= WINDOW_OPEN_RIGHT)
+        this->window[idx].right = WINDOW_OPEN_RIGHT;
+    if (this->window[idx].bottom >= WINDOW_OPEN_BOTTOM) {
+        this->window[idx].bottom = WINDOW_OPEN_BOTTOM;
         flag++;
     }
     if (flag != 0)
@@ -992,10 +1139,10 @@ void StaffRoll::GrowWindow(int idx) {
 }
 
 void StaffRoll::BeginOpenWindow(int i) {
-    this->window[i].left = 0xe0000;
-    this->window[i].top = 0x66000;
-    this->window[i].right = 0xe0000;
-    this->window[i].bottom = 0x66000;
+    this->window[i].left = WINDOW_CENTER_X;
+    this->window[i].top = WINDOW_CENTER_Y;
+    this->window[i].right = WINDOW_CENTER_X;
+    this->window[i].bottom = WINDOW_CENTER_Y;
     GXS_SetVisibleWnd(GX_WNDMASK_W1);
     G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
                                GX_WND_PLANEMASK_OBJ,
@@ -1008,8 +1155,8 @@ void StaffRoll::BeginOpenWindow(int i) {
         int b = this->window[i].top >> 12;
         G2S_SetWnd1Position(a, b, d, e);
     }
-    this->window[i].bgX = -0x60000;
-    this->window[i].bgY = -0x38000;
+    this->window[i].bgX = -WINDOW_BG_START_X;
+    this->window[i].bgY = -WINDOW_BG_START_Y;
     SetSubBg1Offset(this->window[i].bgX >> 12, this->window[i].bgY >> 12);
     SetSubBg2Offset(this->window[i].bgX >> 12, this->window[i].bgY >> 12);
     gSubScreenLayers |= (GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
@@ -1035,15 +1182,15 @@ void StaffRoll::UpdateWindow() {
 void StaffRoll::StartWidenWindow() {
     SetupWindow();
     window[0].active = 1;
-    window[0].kind = 2;
+    window[0].kind = WINDOW_KIND_WIDEN;
     window[0].step = 0;
 }
 
 void StaffRoll::SetupWindow() {
-    window[0].left = 0x80000;
-    window[0].top = 0x66000;
-    window[0].right = 0xfc000;
-    window[0].bottom = 0xbc000;
+    window[0].left = WINDOW_OPEN_LEFT;
+    window[0].top = WINDOW_CENTER_Y;
+    window[0].right = WINDOW_OPEN_RIGHT;
+    window[0].bottom = WINDOW_OPEN_BOTTOM;
     GXS_SetVisibleWnd(GX_WNDMASK_W1);
     G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
                                GX_WND_PLANEMASK_OBJ,
@@ -1056,8 +1203,8 @@ void StaffRoll::SetupWindow() {
         int b = window[0].top >> 12;
         G2S_SetWnd1Position(a, b, d, e);
     }
-    window[0].bgX = -0x60000;
-    window[0].bgY = -0x38000;
+    window[0].bgX = -WINDOW_BG_START_X;
+    window[0].bgY = -WINDOW_BG_START_Y;
     SetSubBg1Offset(window[0].bgX >> 12, window[0].bgY >> 12);
     SetSubBg2Offset(window[0].bgX >> 12, window[0].bgY >> 12);
     gSubScreenLayers |= (GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
@@ -1081,7 +1228,7 @@ extern OamAttr *sStarSprites[];
 void StaffRoll::DrawStars() {
     Star *star = stars;
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (star->visible) {
             OAM::Render(true, sStarSprites[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
         }
@@ -1091,24 +1238,24 @@ void StaffRoll::DrawStars() {
 
 void StaffRoll::UpdateStarFrame(int idx) {
     stars[idx].frameTimer++;
-    if (stars[idx].frameTimer < 4)
+    if (stars[idx].frameTimer < STAR_FRAME_TICKS)
         return;
     stars[idx].frameTimer = 0;
     stars[idx].frame++;
     if (stars[idx].holdFrame != 0) {
-        if (stars[idx].frame >= 0x10)
-            stars[idx].frame = 0x10;
-    } else if (stars[idx].frame >= 0x20) {
+        if (stars[idx].frame >= STAR_FRAME_HOLD)
+            stars[idx].frame = STAR_FRAME_HOLD;
+    } else if (stars[idx].frame >= STAR_NUM_FRAMES) {
         stars[idx].frame = 0;
     }
 
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < STAR_CHAR_ROWS; i++) {
         int v = sStarFrameTiles[stars[idx].frame];
-        int src = i * 0x800 + ((v & 7) << 8);
-        if (v & 8)
-            src += 0x2000;
-        MI_CpuCopy16(starChars + src, (u8 *)G2S_GetOBJCharPtr() + 0x2000 + idx * 0x100 + i * 0x400,
-                     0x100);
+        int src = i * STAR_CHAR_ROW_STRIDE + ((v & STAR_TILE_COLUMN_MASK) << 8);
+        if (v & STAR_TILE_SECOND_BANK)
+            src += STAR_CHAR_BANK_BYTES;
+        MI_CpuCopy16(starChars + src, (u8 *)G2S_GetOBJCharPtr() + STAR_OBJ_CHAR_OFFSET + idx * STAR_OBJ_SLOT_BYTES + i * STAR_OBJ_ROW_BYTES,
+                     STAR_TILE_COPY_BYTES);
     }
 }
 
@@ -1123,7 +1270,7 @@ void StaffRoll::OrbitStarAtSwoopEnd(int idx) {
     b = arr[idx].radius;
     arr[idx].y = FX_MUL(a, b) + FX32_CONST(102.0);
     if (arr[idx].radius > FX32_CONST(24)) {
-        arr[idx].radius = arr[idx].radius - 0x10;
+        arr[idx].radius = arr[idx].radius - STAR_SWOOP_RADIUS_STEP;
     }
     arr[idx].heading += DEG(2.8125);
 }
@@ -1147,12 +1294,12 @@ void StaffRoll::FlyStarToTarget(int i) {
         this->stars[i].y += FX_MUL(tv, spd);
     }
 
-    this->stars[i].speed += 0x30;
+    this->stars[i].speed += STAR_SWOOP_ACCEL;
 
-    dx = 0xe0 - (this->stars[i].x >> 12);
-    dy = 0x46 - (this->stars[i].y >> 12);
+    dx = STAR_SWOOP_TARGET_X - (this->stars[i].x >> 12);
+    dy = STAR_SWOOP_TARGET_Y - (this->stars[i].y >> 12);
 
-    if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
+    if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
         this->stars[i].step += 1;
         this->stars[i].delay = 0;
         this->stars[i].heading = DEG(270);
@@ -1230,12 +1377,12 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
         }
 
         if (this->stars[i].speed >= FX32_CONST(2))
-            this->stars[i].speed -= 0x120;
+            this->stars[i].speed -= STAR_APPROACH_DECEL;
 
         dx = (this->stars[i].targetX - this->stars[i].x) >> 12;
         dy = (this->stars[i].targetY - this->stars[i].y) >> 12;
 
-        if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
+        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
             this->stars[i].phase += 1;
             this->stars[i].orbitTravel = 0;
             this->stars[i].heading = DEG(270);
@@ -1275,10 +1422,10 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
 
     if (i != this->CountUnlockedCharacters() - 1)
         return;
-    if ((unsigned int)this->stars[0].orbitTravel < 0x10000)
+    if ((unsigned int)this->stars[0].orbitTravel < STAR_FULL_TURN)
         return;
 
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < STAFF_NUM_STARS; j++) {
         if (this->stars[j].active != 0) {
             this->stars[j].step = 1;
             this->stars[j].loops = 0;
@@ -1286,7 +1433,7 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
             this->stars[j].radius = FX32_CONST(56);
             this->stars[j].heading = sStarStep8ArrivalHeadings[j];
             this->stars[j].orbitTravel = 0;
-            this->stars[j].angSpeed = 0x200;
+            this->stars[j].angSpeed = STAR_ORBIT_SPEED_MAX;
         }
     }
 }
@@ -1317,12 +1464,12 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
         this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
         if (this->stars[0].phase != 0) {
-            this->stars[i].angSpeed += 8;
+            this->stars[i].angSpeed += STAR_ORBIT_ACCEL_FAST;
         } else {
-            if (this->stars[i].angSpeed < 0x200) {
-                this->stars[i].angSpeed += 6;
-                if (this->stars[i].angSpeed > 0x200)
-                    this->stars[i].angSpeed = 0x200;
+            if (this->stars[i].angSpeed < STAR_ORBIT_SPEED_MAX) {
+                this->stars[i].angSpeed += STAR_ORBIT_ACCEL_SLOW;
+                if (this->stars[i].angSpeed > STAR_ORBIT_SPEED_MAX)
+                    this->stars[i].angSpeed = STAR_ORBIT_SPEED_MAX;
             }
         }
 
@@ -1333,11 +1480,11 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
             this->stars[i].speed = FX32_CONST(2);
         }
 
-        if (this->CountUnlockedCharacters() != 3)
+        if (this->CountUnlockedCharacters() != STAFF_THREE_UNLOCKED)
             return;
-        if ((unsigned int)this->stars[i].orbitTravel < 0xc000)
+        if ((unsigned int)this->stars[i].orbitTravel < STAR_THREE_STAR_ARC)
             return;
-        if (i != 2)
+        if (i != STAR_SLOT_THIRD)
             return;
         if (this->holdOrbit != 0)
             return;
@@ -1350,7 +1497,7 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
     this->stars[i].flyTimer += 1;
     this->stars[i].x += this->stars[i].speed;
     this->stars[i].speed += FX32_CONST(0.1875);
-    if (this->stars[0].flyTimer < 112)
+    if (this->stars[0].flyTimer < STAR_LEAVE_FRAMES_LONG)
         return;
     {
         this->stars[i].step += 1;
@@ -1361,7 +1508,7 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
         this->stars[i].delay = sStarStep7ReturnOrder[i] << 6;
         this->stars[i].x = -FX32_CONST(16);
         this->stars[i].y = 0;
-        this->stars[i].angSpeed = 0x100;
+        this->stars[i].angSpeed = STAR_RETURN_ORBIT_SPEED;
         this->stars[i].speed = FX32_CONST(5.5);
         this->stars[i].targetX = FX32_CONST(128);
         this->stars[i].targetY = FX32_CONST(40);
@@ -1404,11 +1551,11 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
             this->stars[idx].y += FX_MUL(tv, spd);
         }
         if (this->stars[idx].speed <= -FX32_CONST(2))
-            this->stars[idx].speed += 0x120;
+            this->stars[idx].speed += STAR_APPROACH_DECEL;
         {
             int dx = (this->stars[idx].targetX - this->stars[idx].x) >> 12;
             int dy = (this->stars[idx].targetY - this->stars[idx].y) >> 12;
-            if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
+            if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
                 this->stars[idx].phase++;
                 this->stars[idx].orbitTravel = 0;
                 this->stars[idx].heading = DEG(270);
@@ -1458,19 +1605,19 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
     }
     if (idx != this->CountUnlockedCharacters() - 1)
         return;
-    if ((unsigned int)this->stars[0].orbitTravel < 0x10000U)
+    if ((unsigned int)this->stars[0].orbitTravel < (unsigned int)STAR_FULL_TURN)
         return;
     {
         int j;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < STAFF_NUM_STARS; j++) {
             if (this->stars[j].active != 0) {
                 this->stars[j].step++;
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
                 this->stars[j].radius = FX32_CONST(56);
                 this->stars[j].heading = sStarStep6ArrivalHeadings[j];
-                if (this->CountUnlockedCharacters() == 3) {
-                    if (j == 2)
+                if (this->CountUnlockedCharacters() == STAFF_THREE_UNLOCKED) {
+                    if (j == STAR_SLOT_THIRD)
                         this->stars[j].heading = 0;
                 }
                 this->stars[j].orbitTravel = 0;
@@ -1501,11 +1648,11 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
         if (this->stars[0].phase != 0) {
-            this->stars[i].angSpeed += 8;
-        } else if (this->stars[i].angSpeed < 0x200) {
-            this->stars[i].angSpeed += 6;
-            if (this->stars[i].angSpeed > 0x200)
-                this->stars[i].angSpeed = 0x200;
+            this->stars[i].angSpeed += STAR_ORBIT_ACCEL_FAST;
+        } else if (this->stars[i].angSpeed < STAR_ORBIT_SPEED_MAX) {
+            this->stars[i].angSpeed += STAR_ORBIT_ACCEL_SLOW;
+            if (this->stars[i].angSpeed > STAR_ORBIT_SPEED_MAX)
+                this->stars[i].angSpeed = STAR_ORBIT_SPEED_MAX;
         }
 
         if ((u32)this->stars[i].orbitTravel < (u32)sStarStep5OrbitArcs[i])
@@ -1516,15 +1663,15 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         this->stars[i].phase++;
         this->stars[i].flyTimer = 0;
 
-        if (i == 0 || i == 3) {
+        if (i == 0 || i == STAR_SLOT_FOURTH) {
             this->stars[i].speed = FX32_CONST(2);
         } else {
             this->stars[i].speed = -FX32_CONST(2);
         }
 
-        if (this->CountUnlockedCharacters() != 3)
+        if (this->CountUnlockedCharacters() != STAFF_THREE_UNLOCKED)
             return;
-        if (i != 2)
+        if (i != STAR_SLOT_THIRD)
             return;
         if (this->holdOrbit == 0)
             this->stars[i].speed = FX32_CONST(2);
@@ -1534,15 +1681,15 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
     this->stars[i].flyTimer++;
     this->stars[i].x += this->stars[i].speed;
 
-    if (this->CountUnlockedCharacters() == 3 && i == 2) {
+    if (this->CountUnlockedCharacters() == STAFF_THREE_UNLOCKED && i == STAR_SLOT_THIRD) {
         this->stars[i].speed += FX32_CONST(0.1875);
-    } else if (i == 0 || i == 3) {
+    } else if (i == 0 || i == STAR_SLOT_FOURTH) {
         this->stars[i].speed += FX32_CONST(0.1875);
     } else {
         this->stars[i].speed -= FX32_CONST(0.1875);
     }
 
-    if (this->stars[0].flyTimer < 96)
+    if (this->stars[0].flyTimer < STAR_LEAVE_FRAMES_SHORT)
         return;
 
     {
@@ -1553,15 +1700,15 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         this->stars[i].heading = DEG(180);
         this->stars[i].delay = (u16)(sStarStep5ReturnOrder[i] << 6);
 
-        if (this->CountUnlockedCharacters() == 3) {
-            if (i == 2)
-                this->stars[i].delay = 0x40;
+        if (this->CountUnlockedCharacters() == STAFF_THREE_UNLOCKED) {
+            if (i == STAR_SLOT_THIRD)
+                this->stars[i].delay = STAR_RETURN_DELAY_STEP;
         }
     }
 
     this->stars[i].x = FX32_CONST(272);
     this->stars[i].y = 0;
-    this->stars[i].angSpeed = 0x100;
+    this->stars[i].angSpeed = STAR_RETURN_ORBIT_SPEED;
     this->stars[i].speed = FX32_CONST(5.5);
     this->stars[i].targetX = FX32_CONST(128);
     this->stars[i].targetY = FX32_CONST(40);
@@ -1595,12 +1742,12 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
         }
 
         if (this->stars[i].speed <= -FX32_CONST(2))
-            this->stars[i].speed += 0x120;
+            this->stars[i].speed += STAR_APPROACH_DECEL;
 
         dx = (this->stars[i].targetX - this->stars[i].x) >> 12;
         dy = (this->stars[i].targetY - this->stars[i].y) >> 12;
 
-        if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
+        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
             this->stars[i].phase++;
             this->stars[i].orbitTravel = 0;
             this->stars[i].heading = DEG(270);
@@ -1650,20 +1797,20 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
 
     if (i != this->CountUnlockedCharacters() - 1)
         return;
-    if ((unsigned int)this->stars[0].orbitTravel < 0x10000)
+    if ((unsigned int)this->stars[0].orbitTravel < STAR_FULL_TURN)
         return;
 
     {
         int j;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < STAFF_NUM_STARS; j++) {
             if (this->stars[j].active != 0) {
                 this->stars[j].step++;
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
                 this->stars[j].radius = FX32_CONST(56);
                 this->stars[j].heading = sStarStep4ArrivalHeadings[j];
-                if (this->CountUnlockedCharacters() == 3) {
-                    if (j == 2)
+                if (this->CountUnlockedCharacters() == STAFF_THREE_UNLOCKED) {
+                    if (j == STAR_SLOT_THIRD)
                         this->stars[j].heading = 0;
                 }
                 this->stars[j].orbitTravel = 0;
@@ -1699,12 +1846,12 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
         this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
         if (this->stars[0].phase != 0) {
-            this->stars[i].angSpeed += 8;
+            this->stars[i].angSpeed += STAR_ORBIT_ACCEL_FAST;
         } else {
-            if (this->stars[i].angSpeed < 0x200) {
-                this->stars[i].angSpeed += 6;
-                if (this->stars[i].angSpeed > 0x200)
-                    this->stars[i].angSpeed = 0x200;
+            if (this->stars[i].angSpeed < STAR_ORBIT_SPEED_MAX) {
+                this->stars[i].angSpeed += STAR_ORBIT_ACCEL_SLOW;
+                if (this->stars[i].angSpeed > STAR_ORBIT_SPEED_MAX)
+                    this->stars[i].angSpeed = STAR_ORBIT_SPEED_MAX;
             }
         }
 
@@ -1724,7 +1871,7 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
     this->stars[i].x += this->stars[i].speed;
     this->stars[i].speed -= FX32_CONST(0.1875);
 
-    if (this->stars[0].flyTimer < 112)
+    if (this->stars[0].flyTimer < STAR_LEAVE_FRAMES_LONG)
         return;
 
     {
@@ -1735,15 +1882,15 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
         this->stars[i].loops = 0;
         this->stars[i].delay = sStarStep3ReturnOrder[i] << 6;
 
-        if (this->CountUnlockedCharacters() == 3) {
-            if (i == 2)
-                this->stars[i].delay = 0x40;
+        if (this->CountUnlockedCharacters() == STAFF_THREE_UNLOCKED) {
+            if (i == STAR_SLOT_THIRD)
+                this->stars[i].delay = STAR_RETURN_DELAY_STEP;
         }
     }
 
     this->stars[i].x = FX32_CONST(272);
     this->stars[i].y = 0;
-    this->stars[i].angSpeed = 0x100;
+    this->stars[i].angSpeed = STAR_RETURN_ORBIT_SPEED;
     this->stars[i].speed = FX32_CONST(5.5);
     this->stars[i].targetX = FX32_CONST(128);
     this->stars[i].targetY = FX32_CONST(40);
@@ -1787,12 +1934,12 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
         }
 
         if (this->stars[i].speed >= FX32_CONST(2))
-            this->stars[i].speed -= 0x120;
+            this->stars[i].speed -= STAR_APPROACH_DECEL;
 
         dx = (this->stars[i].targetX - this->stars[i].x) >> 12;
         dy = (this->stars[i].targetY - this->stars[i].y) >> 12;
 
-        if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
+        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
             this->stars[i].phase++;
             this->stars[i].orbitTravel = 0;
             this->stars[i].heading = DEG(270);
@@ -1842,12 +1989,12 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
 
     if (i != this->CountUnlockedCharacters() - 1)
         return;
-    if ((unsigned int)this->stars[0].orbitTravel < 0x10000)
+    if ((unsigned int)this->stars[0].orbitTravel < STAR_FULL_TURN)
         return;
 
     {
         int j;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < STAFF_NUM_STARS; j++) {
             if (this->stars[j].active != 0) {
                 this->stars[j].step++;
                 this->stars[j].loops = 0;
@@ -1881,11 +2028,11 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
         this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
         if (this->stars[0].phase != 0) {
-            this->stars[i].angSpeed += 8;
-        } else if (this->stars[i].angSpeed < 0x200) {
-            this->stars[i].angSpeed += 6;
-            if (this->stars[i].angSpeed > 0x200)
-                this->stars[i].angSpeed = 0x200;
+            this->stars[i].angSpeed += STAR_ORBIT_ACCEL_FAST;
+        } else if (this->stars[i].angSpeed < STAR_ORBIT_SPEED_MAX) {
+            this->stars[i].angSpeed += STAR_ORBIT_ACCEL_SLOW;
+            if (this->stars[i].angSpeed > STAR_ORBIT_SPEED_MAX)
+                this->stars[i].angSpeed = STAR_ORBIT_SPEED_MAX;
         }
 
         if ((unsigned int)this->stars[i].orbitTravel < (unsigned int)sStarStep1OrbitArcs[i])
@@ -1896,7 +2043,7 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
         this->stars[i].phase += 1;
         this->stars[i].flyTimer = 0;
 
-        if (i == 1 || i == 3) {
+        if (i == 1 || i == STAR_SLOT_FOURTH) {
             this->stars[i].speed = FX32_CONST(2);
         } else {
             this->stars[i].speed = -FX32_CONST(2);
@@ -1906,13 +2053,13 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
 
     this->stars[i].flyTimer += 1;
     this->stars[i].x += this->stars[i].speed;
-    if (i == 1 || i == 3) {
+    if (i == 1 || i == STAR_SLOT_FOURTH) {
         this->stars[i].speed += FX32_CONST(0.1875);
     } else {
         this->stars[i].speed -= FX32_CONST(0.1875);
     }
 
-    if (this->stars[0].flyTimer < 96)
+    if (this->stars[0].flyTimer < STAR_LEAVE_FRAMES_SHORT)
         return;
 
     {
@@ -1924,7 +2071,7 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
         this->stars[i].delay = (unsigned short)(sStarStep1ReturnOrder[i] << 6);
         this->stars[i].x = -FX32_CONST(16);
         this->stars[i].y = 0;
-        this->stars[i].angSpeed = 0x100;
+        this->stars[i].angSpeed = STAR_RETURN_ORBIT_SPEED;
         this->stars[i].speed = FX32_CONST(5.5);
         this->stars[i].targetX = FX32_CONST(128);
         this->stars[i].targetY = FX32_CONST(40);
@@ -1932,7 +2079,7 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
 }
 
 void StaffRoll::RearmStarOrbit(int i) {
-    if (this->stars[i].frame != 0x10)
+    if (this->stars[i].frame != STAR_FRAME_HOLD)
         return;
     this->stars[i].step++;
     this->stars[i].radius = FX32_CONST(56);
@@ -1940,9 +2087,9 @@ void StaffRoll::RearmStarOrbit(int i) {
     this->stars[i].phase = 0;
     this->stars[i].loops = 0;
     this->stars[i].orbitTravel = 0;
-    this->stars[i].angSpeed = 0x200;
-    this->stars[i].kiraDefParam = 0x1000;
-    this->stars[i].kiraSysParam = 0x200;
+    this->stars[i].angSpeed = STAR_ORBIT_SPEED_MAX;
+    this->stars[i].kiraDefParam = KIRA_DEF_PARAM_MAX;
+    this->stars[i].kiraSysParam = KIRA_SYS_PARAM_FLIGHT;
 }
 
 void StaffRoll::UpdateStarOrbit(int idx) {
@@ -1952,8 +2099,8 @@ void StaffRoll::UpdateStarOrbit(int idx) {
 
 void StaffRoll::DimStarSparkle(int i) {
     StaffRoll::Star *e = this->stars + i;
-    e->kiraDefParam = 0xccc;
-    e->kiraSysParam = 0x155;
+    e->kiraDefParam = KIRA_DEF_PARAM_DIM;
+    e->kiraSysParam = KIRA_SYS_PARAM_DIM;
 }
 
 void StaffRoll::MoveStarToTarget(int i) {
@@ -1967,8 +2114,8 @@ void StaffRoll::MoveStarToTarget(int i) {
         return;
     }
 
-    this->stars[i].kiraDefParam = 0x1000;
-    this->stars[i].kiraSysParam = 0x200;
+    this->stars[i].kiraDefParam = KIRA_DEF_PARAM_MAX;
+    this->stars[i].kiraSysParam = KIRA_SYS_PARAM_FLIGHT;
 
     this->stars[i].x = this->stars[i].x + this->stars[i].speed;
     this->stars[i].y = this->stars[i].y + this->stars[i].speedY;
@@ -2015,9 +2162,9 @@ void StaffRoll::StartStarFlyIn(int idx) {
     arr[idx].speed = sStarFlyInVelocities[idx * 2];
     arr[idx].speedY = sStarFlyInVelocities[idx * 2 + 1];
     if (idx == 0)
-        arr[idx].delay = 0x78;
+        arr[idx].delay = STAR_FLYIN_FIRST_DELAY;
     else
-        arr[idx].delay = 0x20;
+        arr[idx].delay = STAR_FLYIN_DELAY;
 }
 
 void StaffRoll::UpdateStarFlyIn(int idx) {
@@ -2028,24 +2175,24 @@ void StaffRoll::UpdateStarFlyIn(int idx) {
 void StaffRoll::EaseStarSparkle(int i) {
     if (i != 0) return;
     this->stars[i].kiraTimer++;
-    if (this->stars[i].kiraDefParam != 0x1000) {
+    if (this->stars[i].kiraDefParam != KIRA_DEF_PARAM_MAX) {
         unsigned short v = this->stars[i].kiraTimer;
-        if (v == 0xf || v == 0x1e) {
-            this->stars[i].kiraDefParam += 0x199;
-            if (this->stars[i].kiraDefParam >= 0x1000)
-                this->stars[i].kiraDefParam = 0x1000;
+        if (v == KIRA_PERIOD_FRAMES / 2 || v == KIRA_PERIOD_FRAMES) {
+            this->stars[i].kiraDefParam += KIRA_PARAM_STEP;
+            if (this->stars[i].kiraDefParam >= KIRA_DEF_PARAM_MAX)
+                this->stars[i].kiraDefParam = KIRA_DEF_PARAM_MAX;
         }
     }
-    if (this->stars[i].kiraSysParam != 0x800) {
-        if (this->stars[i].kiraPeriods >= 5) {
-            if ((this->stars[i].kiraTimer & 3) == 3) {
-                this->stars[i].kiraSysParam += 0x199;
-                if (this->stars[i].kiraSysParam >= 0x800)
-                    this->stars[i].kiraSysParam = 0x800;
+    if (this->stars[i].kiraSysParam != KIRA_SYS_PARAM_MAX) {
+        if (this->stars[i].kiraPeriods >= KIRA_SYS_FIRST_PERIOD) {
+            if ((this->stars[i].kiraTimer & KIRA_SYS_STEP_MASK) == KIRA_SYS_STEP_MASK) {
+                this->stars[i].kiraSysParam += KIRA_PARAM_STEP;
+                if (this->stars[i].kiraSysParam >= KIRA_SYS_PARAM_MAX)
+                    this->stars[i].kiraSysParam = KIRA_SYS_PARAM_MAX;
             }
         }
     }
-    if (this->stars[i].kiraTimer < 0x1e)
+    if (this->stars[i].kiraTimer < KIRA_PERIOD_FRAMES)
         return;
     this->stars[i].kiraTimer = 0;
     this->stars[i].kiraPeriods++;
@@ -2054,8 +2201,8 @@ void StaffRoll::EaseStarSparkle(int i) {
 void StaffRoll::UpdateStars() {
     int i;
     this->kiraStar++;
-    this->kiraStar &= 3;
-    for (i = 0; i < 4; i++) {
+    this->kiraStar &= STAFF_NUM_STARS - 1;
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (this->stars[i].active == 0)
             continue;
         (this->*sStarStates[this->stars[i].state])(i);
@@ -2072,7 +2219,7 @@ void StaffRoll::UpdateStars() {
 void StaffRoll::DeactivateStars() {
     Star *star = stars;
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         star->active = 0;
         star->visible = 0;
         star->holdFrame = 0;
@@ -2083,7 +2230,7 @@ void StaffRoll::DeactivateStars() {
 int StaffRoll::CountUnlockedCharacters() {
     unsigned char count = 0;
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (SaveData::IsCharacterUnlocked(i))
             count = count + 1;
     }
@@ -2127,9 +2274,9 @@ void StaffRoll::SetHoldOrbit() {
 void StaffRoll::OrbitActiveStars() {
     StaffRoll::Star *e = this->stars;
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (e->active != 0) {
-            e->state = 2;
+            e->state = STAR_STATE_ORBIT;
             e->step = 0;
             e->holdFrame = 0;
         }
@@ -2139,7 +2286,7 @@ void StaffRoll::OrbitActiveStars() {
 
 void StaffRoll::HoldStarFrames() {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (this->stars[i].active)
             this->stars[i].holdFrame = 1;
     }
@@ -2152,8 +2299,8 @@ void StaffRoll::CenterStar3() {
     this->stars[3].y = FX32_CONST(96);
     this->stars[3].delay = 0;
     this->stars[3].state = 1;
-    this->stars[3].kiraDefParam = 0xccc;
-    this->stars[3].kiraSysParam = 0x155;
+    this->stars[3].kiraDefParam = KIRA_DEF_PARAM_DIM;
+    this->stars[3].kiraSysParam = KIRA_SYS_PARAM_DIM;
 }
 
 void StaffRoll::CenterStar2() {
@@ -2163,8 +2310,8 @@ void StaffRoll::CenterStar2() {
     this->stars[2].y = FX32_CONST(96);
     this->stars[2].delay = 0;
     this->stars[2].state = 1;
-    this->stars[2].kiraDefParam = 0xccc;
-    this->stars[2].kiraSysParam = 0x155;
+    this->stars[2].kiraDefParam = KIRA_DEF_PARAM_DIM;
+    this->stars[2].kiraSysParam = KIRA_SYS_PARAM_DIM;
 }
 
 void StaffRoll::CenterStar1() {
@@ -2174,8 +2321,8 @@ void StaffRoll::CenterStar1() {
     this->stars[1].y = FX32_CONST(96);
     this->stars[1].delay = 0;
     this->stars[1].state = 1;
-    this->stars[1].kiraDefParam = 0xccc;
-    this->stars[1].kiraSysParam = 0x155;
+    this->stars[1].kiraDefParam = KIRA_DEF_PARAM_DIM;
+    this->stars[1].kiraSysParam = KIRA_SYS_PARAM_DIM;
 }
 
 void StaffRoll::CenterStar0() {
@@ -2187,9 +2334,9 @@ void StaffRoll::CenterStar0() {
     c->y = FX32_CONST(96);
     c->delay = 0;
     c->state = 1;
-    c->kiraDefParam = 0xccc;
-    c->kiraSysParam = 0x155;
-    for (i = 0; i < 4; i++) {
+    c->kiraDefParam = KIRA_DEF_PARAM_DIM;
+    c->kiraSysParam = KIRA_SYS_PARAM_DIM;
+    for (i = 0; i < STAFF_NUM_STARS; i++) {
         c->frame = 0;
         c->frameTimer = 0;
         c++;
@@ -2211,8 +2358,8 @@ void StaffRoll::ActivateStars() {
         this->stars[i].frameTimer = 0;
         this->stars[i].kiraTimer = 0;
         this->stars[i].kiraPeriods = 0;
-        this->stars[i].kiraDefParam = 0x199;
-        this->stars[i].kiraSysParam = 0x199;
+        this->stars[i].kiraDefParam = KIRA_PARAM_START;
+        this->stars[i].kiraSysParam = KIRA_PARAM_START;
         this->stars[i].pad_38 = 0;
         this->stars[i].state = 0;
         this->stars[i].step = 0;
@@ -2228,32 +2375,32 @@ void StaffRoll::SetCue(int idx) {
 
 void StaffRoll::WidenWindowPlaceDolls4() {
     this->StartWidenWindow();
-    this->PlaceDolls(4);
+    this->PlaceDolls(4); /* last doll slot placed */
 }
 
 void StaffRoll::SetupWindowPlaceDolls4() {
     this->SetupWindow();
-    this->PlaceDolls(4);
+    this->PlaceDolls(4); /* last doll slot placed */
 }
 
 void StaffRoll::SetupWindowPlaceDolls3() {
     this->SetupWindow();
-    this->PlaceDolls(3);
+    this->PlaceDolls(3); /* last doll slot placed */
 }
 
 void StaffRoll::SetupWindowPlaceDolls2() {
     this->SetupWindow();
-    this->PlaceDolls(2);
+    this->PlaceDolls(2); /* last doll slot placed */
 }
 
 void StaffRoll::SetupWindowPlaceDolls1() {
     this->SetupWindow();
-    this->PlaceDolls(1);
+    this->PlaceDolls(1); /* last doll slot placed */
 }
 
 void StaffRoll::SetupWindowPlaceDolls0() {
     this->SetupWindow();
-    this->PlaceDolls(0);
+    this->PlaceDolls(0); /* last doll slot placed */
 }
 
 void StaffRoll::SetupWindowCue3() {
@@ -2318,7 +2465,7 @@ void StaffRoll::Init() {
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_END_EUR_NCL_BIN);
-    GX_LoadOBJPltt(f, 0, 0x200);
+    GX_LoadOBJPltt(f, 0, PALETTE_BYTES);
     Deallocate(f);
 
     G2_SetBG3Priority(0);
@@ -2327,7 +2474,7 @@ void StaffRoll::Init() {
     G2S_SetBG0Priority(0);
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
-    G2S_SetBG1Priority(2);
+    G2S_SetBG1Priority(STAFF_BG_PRIORITY_BACK);
     G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
 
@@ -2336,25 +2483,25 @@ void StaffRoll::Init() {
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_4BIT_NCL_BIN);
-    GX_LoadBGPltt(f, 0, 2);
-    GXS_LoadBGPltt(f, 0, 0x200);
+    GX_LoadBGPltt(f, 0, 2); /* 2 bytes: just the backdrop colour of the main screen */;
+    GXS_LoadBGPltt(f, 0, PALETTE_BYTES);
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_DARK1_NSC_BIN);
-    GXS_LoadBG1Scr(f, 0, 0x800);
+    GXS_LoadBG1Scr(f, 0, SCREEN_DATA_BYTES);
     Deallocate(f);
 
-    G2S_SetBG3Priority(2);
+    G2S_SetBG3Priority(STAFF_BG_PRIORITY_BACK);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_256, GX_BG_SCRBASE_0x6000,
                           GX_BG_CHARBASE_0x10000);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_F_NCG_BIN);
     } else {
         r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCG_BIN);
@@ -2364,24 +2511,24 @@ void StaffRoll::Init() {
     Deallocate(r5);
 
     r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCL_BIN);
-    DC_FlushRange(r5, 0x200);
+    DC_FlushRange(r5, PALETTE_BYTES);
     GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
     GXS_BeginLoadBGExtPltt();
-    GXS_LoadBGExtPltt(r5, 0x4000, 0x200);
-    GXS_LoadBGExtPltt(r5, 0x6000, 0x200);
+    GXS_LoadBGExtPltt(r5, STAFF_BG_EXTPLTT_SLOT2, PALETTE_BYTES);
+    GXS_LoadBGExtPltt(r5, STAFF_BG_EXTPLTT_SLOT3, PALETTE_BYTES);
     GXS_EndLoadBGExtPltt();
     Deallocate(r5);
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_BRIGHT_NSC_BIN);
-    GXS_LoadBG3Scr(f, 0, 0x800);
+    GXS_LoadBG3Scr(f, 0, SCREEN_DATA_BYTES);
     Deallocate(f);
 
-    G2S_SetBG2Priority(2);
+    G2S_SetBG2Priority(STAFF_BG_PRIORITY_BACK);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_256, GX_BG_SCRBASE_0x5000,
                           GX_BG_CHARBASE_0x10000);
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_DARK2_NSC_BIN);
-    GXS_LoadBG2Scr(f, 0, 0x800);
+    GXS_LoadBG2Scr(f, 0, SCREEN_DATA_BYTES);
     Deallocate(f);
 
     gSubScreenLayers |= GX_PLANEMASK_OBJ;
@@ -2390,14 +2537,14 @@ void StaffRoll::Init() {
         void *f6 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
         r5 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCL_BIN);
         DecompressLZ16(f6, G2S_GetOBJCharPtr());
-        GXS_LoadOBJPltt(r5, 0, 0x200);
+        GXS_LoadOBJPltt(r5, 0, PALETTE_BYTES);
         Deallocate(f6);
         Deallocate(r5);
     }
 
     starChars = 0;
     if (starChars == 0) {
-        starChars = (u8 *)::operator new[](0x4000);
+        starChars = (u8 *)::operator new[](STAR_CHARS_BYTES);
     }
     f = LoadFile(ASSET_D_2D_ED_STAR_NCG_BIN);
     DecompressLZ16(f, starChars);
@@ -2458,7 +2605,7 @@ void daDemo_c::anmModel_c::SetAnimEntry(const AnimEntry *table, unsigned char en
     int flags;
     mAnimEntry = entry;
     e = &table[mAnimEntry];
-    flags = (e->loop == 0) ? 0x40000000 : 0;
+    flags = (e->loop == 0) ? ANIM_PLAY_ONCE : 0;
     ((dExtAnmModel_c *)this)->SetAnim((BCA_File *)(mAnimFiles[e->anim]->filePtr), flags, FX32_ONE, 0);
     {
         dExtAnmTexPat_c *ts = mTexSeq;
@@ -2610,7 +2757,7 @@ int daDemo_c::PlayBank1Sound(unsigned char *p) {
 
 int daDemo_c::PlayLongSound(unsigned char *p) {
     unsigned int id = ReadUnalignedInt(p);
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, id, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, id, mCamSpacePos, 0);
     return 1;
 }
 
@@ -2628,26 +2775,26 @@ int daDemo_c::PlayBank3Sound(unsigned char *p) {
 int daDemo_c::FaceTargetAndMove(unsigned char *p) {
     Vector3 target;
     int y, z;
-    z = ReadUnalignedShort(p + 4) << 12;
-    y = ReadUnalignedShort(p + 2) << 12;
+    z = ReadUnalignedShort(p + DEMO_REC_POS_Z) << 12;
+    y = ReadUnalignedShort(p + DEMO_REC_POS_Y) << 12;
     target.x = ReadUnalignedShort(p) << 12;
     target.y = y;
     target.z = z;
     this->mAngle.y = Vec3_HorzAngle(&this->mPos, &target);
     this->mPrevAngle.y = this->mAngle.y;
-    this->mHorzSpeed = ReadUnalignedShort(p + 6);
+    this->mHorzSpeed = ReadUnalignedShort(p + DEMO_REC_AFTER_POS);
     return 1;
 }
 
 s32 daDemo_c::SetPoseFromRecord(unsigned char *data) {
     s32 x, y, z;
-    z = ReadUnalignedShort(data + 4) << 12;
-    y = ReadUnalignedShort(data + 2) << 12;
+    z = ReadUnalignedShort(data + DEMO_REC_POS_Z) << 12;
+    y = ReadUnalignedShort(data + DEMO_REC_POS_Y) << 12;
     x = ReadUnalignedShort(data) << 12;
     this->mPos.x = x;
     this->mPos.y = y;
     this->mPos.z = z;
-    this->mAngle.y = ReadUnalignedShort(data + 6);
+    this->mAngle.y = ReadUnalignedShort(data + DEMO_REC_AFTER_POS);
     this->mPrevAngle.y = this->mAngle.y;
     return 1;
 }
@@ -2674,12 +2821,12 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
     Vector3 v;
     if (first == gKuppaScriptFrame) {
         if ((*flag) != 0) {
-            int r = (inline_fn(RandomIntInternal(&gActorRng.value)) >> 20) & 0xfff;
-            int m = FX_MUL(r, 0xa000);
-            this->mMagnitude = m + 0x19000;
+            int r = (inline_fn(RandomIntInternal(&gActorRng.value)) >> 20) & RAND_FX12_MASK;
+            int m = FX_MUL(r, FX32_CONST(10));
+            this->mMagnitude = m + FX32_CONST(25);
         }
         VEC_Add(&this->mPos, &gCamera->pos, &this->mPos);
-        if (first > 0x2bc) {
+        if (first > 700) { /* from this script frame on, the actor sits 150 units lower */
             this->mPos.y -= FX32_CONST(150);
         }
         if (first != sLastCameraFlightSoundFrame) {
@@ -2691,18 +2838,18 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
         this->mOpacity = 0;
         return 1;
     }
-    this->mOpacity = 0x1f;
+    this->mOpacity = DEMO_OPACITY_FULL;
     if ((*flag) == 0) {
         /* First call stores the look-at point and registers ~Vector3(). */
-        static __attribute__((aligned(8))) Vector3 sLookTarget(0xffdd6000, FX32_CONST(3044), FX32_CONST(686));
-        SteerTowardPoint(&sLookTarget, 0x20);
+        static __attribute__((aligned(8))) Vector3 sLookTarget(-FX32_CONST(554), FX32_CONST(3044), FX32_CONST(686)); /* aligned(8) keeps the static in its ROM slot */
+        SteerTowardPoint(&sLookTarget, DEMO_STEER_SLOW);
     } else {
         /* sCameraFlightViewTarget is a statically initialized .data VecFx32 (a
          Vector3, which declares constructors, would be built by __sinit
          instead); MtxStack.h's MTX_MultVec43 takes the SDK's VecFx32. */
         MTX_MultVec43(&sCameraFlightViewTarget, &gInvViewMtx, &v);
-        Vec3_LslInPlace(&v, 3);
-        SteerTowardPoint(&v, 8);
+        Vec3_LslInPlace(&v, DEMO_POS_SHIFT);
+        SteerTowardPoint(&v, DEMO_STEER_FAST);
     }
     this->mPrevAngle.x = this->mAngle.x;
     this->mPrevAngle.y = this->mAngle.y;
@@ -2723,28 +2870,28 @@ int daDemo_c::PlaceFromRecord(unsigned char *p) {
     int a;
     int f;
     int rv;
-    a = ReadUnalignedShort(p + 4) << 12;
-    b = ReadUnalignedShort(p + 2) << 12;
+    a = ReadUnalignedShort(p + DEMO_REC_POS_Z) << 12;
+    b = ReadUnalignedShort(p + DEMO_REC_POS_Y) << 12;
     c0 = ReadUnalignedShort(p) << 12;
     this->mPos.x = c0;
     this->mPos.y = b;
     this->mPos.z = a;
-    d = ReadUnalignedShort(p + 0xa);
-    e = ReadUnalignedShort(p + 8);
-    f = ReadUnalignedShort(p + 6);
+    d = ReadUnalignedShort(p + DEMO_REC_ANGLE_Z);
+    e = ReadUnalignedShort(p + DEMO_REC_ANGLE_Y);
+    f = ReadUnalignedShort(p + DEMO_REC_ANGLE_X);
     this->mAngle.x = (short)f;
     this->mAngle.y = (short)e;
     this->mAngle.z = (short)d;
     this->mPrevAngle.x = this->mAngle.x;
     this->mPrevAngle.y = this->mAngle.y;
     this->mPrevAngle.z = this->mAngle.z;
-    this->mMagnitude = p[0xc] << 12;
+    this->mMagnitude = p[DEMO_REC_MAGNITUDE] << 12;
     this->mScale.x = FX32_CONST(0.7);
     this->mScale.y = FX32_CONST(0.7);
     this->mScale.z = FX32_CONST(0.7);
     rv = mAnmModel->numFramesAndFlags;
     u32 rnd = RandomIntInternal(&gActorRng.value);
-    mAnmModel->currFrame = ((unsigned short)(FX_MUL((int)((rnd >> 20) & 0xfff), rv) >> 12)) << 12;
+    mAnmModel->currFrame = ((unsigned short)(FX_MUL((int)((rnd >> 20) & RAND_FX12_MASK), rv) >> 12)) << 12;
     return 1;
 }
 
@@ -2777,12 +2924,12 @@ int daDemo_c::UpdateDescent(int a, int arg) {
         mParticleID[2] = 0;
     }
     if (this->mPos.y >= FX32_CONST(1300)) {
-        if (mRate < 0x3c000) {
-            mRate += 0x5000;
+        if (mRate < FX32_CONST(60)) {
+            mRate += FX32_CONST(5);
         }
     } else {
-        if (mRate > 0x1a000) {
-            mRate -= 0x2000;
+        if (mRate > FX32_CONST(26)) {
+            mRate -= FX32_CONST(2);
         }
     }
     {
@@ -2791,7 +2938,7 @@ int daDemo_c::UpdateDescent(int a, int arg) {
             obj->SetAnimEntry(gDemoAnimEntries, 1);
         }
     }
-    this->mPos.y -= FX_MUL(mRate, 0x199);
+    this->mPos.y -= FX_MUL(mRate, FX32_CONST(0.0999));
     {
         struct Vector3 pos;
         int z = this->mPos.z;
@@ -2813,7 +2960,7 @@ int daDemo_c::UpdateDescent(int a, int arg) {
 int daDemo_c::UpdateFadeIn(int a, int arg) {
     if (arg == 0) {
         if (arg == gKuppaScriptFrame) {
-            this->mMagnitude = 0x10000;
+            this->mMagnitude = FX32_CONST(16);
         }
         ApproachLinear(this->mMagnitude, FX32_CONST(31), FX32_CONST(0.243));
         this->mOpacity = this->mMagnitude >> 12;
@@ -2840,8 +2987,8 @@ int daDemo_c::UpdateSpin() {
     this->mScale.x = FX32_CONST(3);
     this->mScale.y = FX32_CONST(3);
     this->mScale.z = FX32_CONST(3);
-    this->mAngle.y += 0x400;
-    this->mOpacity = 0x1f;
+    this->mAngle.y += DEG(5.625);
+    this->mOpacity = DEMO_OPACITY_FULL;
 
     mParticleID[0] =
         Particle::System::New(mParticleID[0], kPtclDemoSpinA, mPos.x, mPos.y, mPos.z, 0, 0);
@@ -2857,7 +3004,7 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
         if (val == gKuppaScriptFrame)
             Sound_PlayBank2_2D(NCS_SE_SYS_POWER_UP);
         ApproachLinear(this->mPos.y, FX32_CONST(250), FX32_CONST(10));
-        this->mOpacity = 0x1f;
+        this->mOpacity = DEMO_OPACITY_FULL;
     } else {
         if (val == gKuppaScriptFrame)
             Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
@@ -2884,21 +3031,21 @@ int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
         p->y = FX32_CONST(1.5);
         p->z = -FX32_CONST(22);
         this->mAngle.x = 0;
-        this->mAngle.y = -0x4c40;
+        this->mAngle.y = -DEG(107.227);
         this->mAngle.z = 0;
         Message::OpenDemoMessage();
     }
     MTX_MultVec43(((simpleModel_c *)this->mModel)->mScale, &gInvViewMtx, (&this->mPos));
-    Vec3_LslInPlace(&this->mPos, 3);
+    Vec3_LslInPlace(&this->mPos, DEMO_POS_SHIFT);
     if (ApproachLinear(this->mMagnitude, a, b) != 0 && a == 0 && b != 0)
         Message::CloseDemoMessage();
     this->mOpacity = this->mMagnitude >> 12;
     {
         unsigned char r = *(&this->mOpacity);
         if (r != 0 || a != 0) {
-            t = (r * 0xa00) >> 12;
-            if (t > 0x10) t = 0x10;
-            G2_SetBlendAlpha(8, 1, t, 0x10 - t);
+            t = (r * FX32_CONST(0.625)) >> 12;
+            if (t > DEMO_BLEND_LEVELS) t = DEMO_BLEND_LEVELS;
+            G2_SetBlendAlpha(GX_PLANEMASK_BG3, GX_PLANEMASK_BG0, t, DEMO_BLEND_LEVELS - t);
         }
     }
     return 1;
@@ -2921,16 +3068,16 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     Vector3 delta, diff, scaled, sum;
 
     if (f1 != 0 && first == gKuppaScriptFrame) {
-        this->mAngle.x = 0xd00;
-        this->mAngle.y = -0x7300;
-        this->mAngle.z = 0x2f00;
+        this->mAngle.x = DEG(18.28);
+        this->mAngle.y = -DEG(161.72);
+        this->mAngle.z = DEG(66.094);
         this->mRate = 0;
     }
 
     /* First call stores each view-space endpoint and registers ~Vector3(). */
-    static Vector3 sViewStart(0x2800, 0xfffee900, -FX32_CONST(4.125));
-    static Vector3 sViewEnd(0x3300, 0xfffee900, -FX32_CONST(5.875));
-    static Vector3 sViewIdle(0x4c00, -FX32_CONST(15.125), -FX32_CONST(15.9375));
+    static Vector3 sViewStart(FX32_CONST(2.5), -FX32_CONST(279.4375), -FX32_CONST(4.125));
+    static Vector3 sViewEnd(FX32_CONST(3.1875), -FX32_CONST(279.4375), -FX32_CONST(5.875));
+    static Vector3 sViewIdle(FX32_CONST(4.75), -FX32_CONST(15.125), -FX32_CONST(15.9375));
 
     if (f1 != 0) {
         base = &sViewStart;
@@ -2940,7 +3087,7 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
         scale = 0;
     }
 
-    ApproachAsymptotic(&this->mRate, scale, 0x40, 0x100);
+    ApproachAsymptotic(&this->mRate, scale, FX32_CONST(0.015625), FX32_CONST(0.0625));
     Vec3_Sub(&diff, &sViewEnd, base);
     delta.x = diff.x;
     delta.y = diff.y;
@@ -2955,7 +3102,7 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
         dp->z = sum.z;
     }
     MTX_MultVec43(((anmModel_c *)this->mAnmModel)->mScale, &gInvViewMtx, &this->mPos);
-    Vec3_LslInPlace(&this->mPos, 3);
+    Vec3_LslInPlace(&this->mPos, DEMO_POS_SHIFT);
     ApproachLinear(this->mMagnitude, f1, f2);
     this->mOpacity = this->mMagnitude >> 0xc;
     return 1;
@@ -2967,7 +3114,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
 
     if (mode == gKuppaScriptFrame) {
         if (mode == 0) {
-            gFrameStep = 3;
+            gFrameStep = 3; /* wait three VBlanks per frame: the cutscene's frame rate */
             return 1;
         }
 
@@ -2986,37 +3133,37 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
             }
         }
 
-        this->mPrevAngle.x = 0x1000;
-        this->mPrevAngle.y = -0x7000;
+        this->mPrevAngle.x = DEG(22.5);
+        this->mPrevAngle.y = -DEG(157.5);
         this->mAngle.y = this->mPrevAngle.y;
-        this->mOpacity = 0x1f;
+        this->mOpacity = DEMO_OPACITY_FULL;
     } else {
         short state = *&this->mPhase;
-        if (state <= 0x6a) {
-            if (state > 0x3c) {
-                ApproachAsymptotic(&this->mMagnitude, -0xa000, 0xcc, 0x7fffffff);
-                this->mPrevAngle.y += 0x78;
-                this->mPrevAngle.x += 0x40;
+        if (state <= DEMO_FLYOUT_STAGE2_FRAME) {
+            if (state > DEMO_FLYOUT_TURN_FRAME) {
+                ApproachAsymptotic(&this->mMagnitude, -FX32_CONST(10), FX32_CONST(0.0498), ASYMPTOTIC_NO_MAX);
+                this->mPrevAngle.y += DEG(0.66);
+                this->mPrevAngle.x += DEG(0.35);
 
                 short h = Vec3_HorzAngle((&this->mPos), &cam->pos);
-                ApproachLinear2(this->mAngle.y, h, 0x200);
+                ApproachLinear2(this->mAngle.y, h, DEG(2.812));
             }
 
             state = *&this->mPhase;
-            if (state > 0x69) {
-                this->mPrevAngle.x = 0xe00;
+            if (state > DEMO_FLYOUT_STAGE2_FRAME - 1) {
+                this->mPrevAngle.x = DEG(19.688);
             }
         } else {
-            ApproachAsymptotic(&this->mMagnitude, 0x3c000, 0xcc, 0x7fffffff);
+            ApproachAsymptotic(&this->mMagnitude, FX32_CONST(60), FX32_CONST(0.0498), ASYMPTOTIC_NO_MAX);
 
             short h = Vec3_HorzAngle((&this->mPos), &cam->pos);
-            ApproachLinear2(this->mAngle.y, h, 0x200);
+            ApproachLinear2(this->mAngle.y, h, DEG(2.812));
 
             state = *&this->mPhase;
-            if (state < 0xa9) {
-                UpdateAngle(this->mPrevAngle.y, DEG(33.75), 0x1e, DEG(90));
+            if (state < DEMO_FLYOUT_TILT_END_FRAME) {
+                UpdateAngle(this->mPrevAngle.y, DEG(33.75), DEMO_FLYOUT_TILT_DIV, DEG(90));
             }
-            ApproachLinear(this->mPrevAngle.x, -0x3000, 0x70);
+            ApproachLinear(this->mPrevAngle.x, -DEG(67.5), DEG(0.615));
         }
     }
 
@@ -3045,26 +3192,26 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
 int daDemo_c::UpdateOrbit(void *unused, int mode) {
 
     if (mode == gKuppaScriptFrame) {
-        this->mMagnitude = 0x578000;
-        *&this->mPhase = -0x1000;
-        *&this->mPhaseStep = 0x800;
-        this->mRate = -0xc8000;
-        this->mPrevAngle.y = -0x8000;
-        this->mAngle.y = -0x4000;
-        this->mPrevAngle.x = 0x800;
-        this->mOpacity = 0x1f;
+        this->mMagnitude = FX32_CONST(1400);
+        *&this->mPhase = -DEG(22.5);
+        *&this->mPhaseStep = DEG(11.25);
+        this->mRate = -FX32_CONST(200);
+        this->mPrevAngle.y = -DEG(180);
+        this->mAngle.y = -DEG(90);
+        this->mPrevAngle.x = DEG(11.25);
+        this->mOpacity = DEMO_OPACITY_FULL;
     } else {
         Vector3 v;
         Vector3 w;
         int h;
         int t;
 
-        this->mPrevAngle.y += 0x200;
-        ApproachAsymptotic(&this->mMagnitude, 0x64000, 0x7a, 0x7fffffff);
+        this->mPrevAngle.y += DEG(2.812);
+        ApproachAsymptotic(&this->mMagnitude, FX32_CONST(100), FX32_CONST(0.0298), ASYMPTOTIC_NO_MAX);
 
-        this->mAngle.x = cstd::atan2(this->mPos.y - FX32_CONST(400.0), 0xc8000);
+        this->mAngle.x = cstd::atan2(this->mPos.y - FX32_CONST(400.0), FX32_CONST(200));
 
-        ApproachAngle(&this->mAngle.y, (short)(this->mPrevAngle.y + 0x8000), 4, DEG(90), 0);
+        ApproachAngle(&this->mAngle.y, (short)(this->mPrevAngle.y + DEG(180)), DEMO_ORBIT_TURN_DIV, DEG(90), 0);
 
         sOrbitOffset[2] = this->mMagnitude;
         v.x = sOrbitCenter[0];
@@ -3077,13 +3224,13 @@ int daDemo_c::UpdateOrbit(void *unused, int mode) {
 
         h = (unsigned short)this->mPhase;
         t = FX_SinCosTable_[(h >> 4) * 2 + 1];
-        this->mPos.y += FX_MUL(t, 0x96000);
+        this->mPos.y += FX_MUL(t, FX32_CONST(150));
 
         this->mPhase += this->mPhaseStep;
-        ApproachAngle(&this->mPhaseStep, DEG(2.8125), 0x14, DEG(90), 0);
+        ApproachAngle(&this->mPhaseStep, DEG(2.8125), DEMO_ORBIT_PHASE_DIV, DEG(90), 0);
 
         this->mPos.x += this->mRate;
-        ApproachAsymptotic(&this->mRate, 0, 0xcc, 0x7fffffff);
+        ApproachAsymptotic(&this->mRate, 0, FX32_CONST(0.0498), ASYMPTOTIC_NO_MAX);
     }
     return 1;
 }
@@ -3104,7 +3251,7 @@ int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id) {
     }
 
     tbl1 = ReadUnalignedInt(p);
-    tbl2 = ReadUnalignedInt(p + 4);
+    tbl2 = ReadUnalignedInt(p + DEMO_SPLINE_REC_SECOND);
 
     if (MovePointAlongSpline(&v1, &this->mPhase, &this->mMagnitude, (CutsceneSpline *)tbl1) != 0) {
         return 0;
@@ -3113,7 +3260,7 @@ int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id) {
         return 0;
     }
 
-    this->mOpacity = 0x1f;
+    this->mOpacity = DEMO_OPACITY_FULL;
     cam = gCamera;
 
     VEC_Add(&v0, &cam->pos, &v0);
@@ -3145,7 +3292,7 @@ int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id) {
 void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
     /* Indexed by the command byte command[6]. The handlers take what they read
        from the command, so each is cast to the table's signature. */
-    static PMF3 sCommandTable[24] = {
+    static PMF3 sCommandTable[DEMO_NUM_COMMANDS] = {
         (PMF3)&daDemo_c::MoveAlongSplines,       /* 0 */
         (PMF3)&daDemo_c::UpdateOrbit,            /* 1 */
         (PMF3)&daDemo_c::FlyOutBehindPlayer,    /* 2 */
@@ -3171,7 +3318,7 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
         (PMF3)&daDemo_c::StartScroll,            /* 22 */
         (PMF3)&daDemo_c::SetCue,                 /* 23 */
     };
-    (this->*sCommandTable[command[6]])(command + 7, first, last);
+    (this->*sCommandTable[command[DEMO_CMD_INDEX]])(command + DEMO_CMD_ARGS, first, last);
 }
 
 int daDemo_c::CleanupResources()
@@ -3213,9 +3360,9 @@ int daDemo_c::Render() {
             s.p->t.y = tbl[1];
             s.p->t.z = tbl[2];
             mModel->Render(0);
-            tbl += 3;
+            tbl += 3; /* x, y, z of the next cloud */
             i++;
-        } while ((unsigned)i < 3u);
+        } while ((unsigned)i < DEMO_NUM_CLOUDS);
         return 1;
     }
     unsigned char op = mOpacity;
@@ -3274,7 +3421,7 @@ int daDemo_c::Behavior()
             }
         }
     }
-    Vec3_Asr(&asr, &this->mPos, 3);
+    Vec3_Asr(&asr, &this->mPos, DEMO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     t = this->param1;
     if ((t >= DEMO_BIRD_FIRST) && (t <= DEMO_BIRD_LAST)) {
@@ -3320,12 +3467,12 @@ int daDemo_c::InitResources()
         if (t == 0) {
             if (((anmModel_c *)this->mAnmModel)
                     ->LoadFiles(&gDemoPeachHighModelFile, 1, sDemoPeachOpeningAnimList, 1, 1,
-                                sDemoPeachOpeningTexSeqList, 0x16) == 0)
+                                sDemoPeachOpeningTexSeqList, DEMO_PEACH_TEXSEQ_COUNT) == 0)
                 return 0;
         } else {
             if (((anmModel_c *)this->mAnmModel)
-                    ->LoadFiles(&gDemoPeachLowModelFile, 0xD, sDemoPeachEndingAnimList, 1, 0xD,
-                                sDemoPeachEndingTexSeqList, 0x16) == 0)
+                    ->LoadFiles(&gDemoPeachLowModelFile, DEMO_PEACH_ENDING_ANIMS, sDemoPeachEndingAnimList, 1, DEMO_PEACH_ENDING_ANIMS,
+                                sDemoPeachEndingTexSeqList, DEMO_PEACH_TEXSEQ_COUNT) == 0)
                 return 0;
         }
     } else if (param1 >= DEMO_PIPE_FIRST && param1 <= DEMO_PIPE_LAST) {
@@ -3336,7 +3483,7 @@ int daDemo_c::InitResources()
     } else if (param1 == DEMO_LETTER) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPeachLetterModelFile, 0x19) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPeachLetterModelFile, 0x19) /* LoadModel's index argument */ == 0)
             return 0;
     } else if (param1 == DEMO_POWER_STAR) {
         this->mModel = new simpleModel_c;
@@ -3346,7 +3493,7 @@ int daDemo_c::InitResources()
     } else if (param1 == DEMO_CLOUDS) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoCloudModelFile, 0x13) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoCloudModelFile, 0x13) /* LoadModel's index argument */ == 0)
             return 0;
     } else if (param1 >= DEMO_BIRD_FIRST && param1 <= DEMO_BIRD_LAST) {
         this->mAnmModel = new anmModel_c;

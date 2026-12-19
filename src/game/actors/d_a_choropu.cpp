@@ -72,6 +72,21 @@ extern ChoropuStateRow sChoropuStates[6];
 
 #define LAUND(p) ((void*)(p))
 
+#define CHOROPU_LEAP_LAST_FRAME 15 /* the frame where the leap ends: flags change and the particles spawn */
+#define CHOROPU_THROW_FRAME 10 /* animation frame that throws the rock */
+#define CHOROPU_ROCK_OFFSET 80 /* the rock starts this far to her side, at her angle minus 90 degrees */
+#define CHOROPU_ROCK_RANGE_DIV 100
+#define CHOROPU_ROCK_LIFT 0x4000
+#define CHOROPU_EMERGE_FIRST_FRAME 6
+#define CHOROPU_EMERGE_END_FRAME 26
+#define CHOROPU_ROCK_ODDS 3
+#define CHOROPU_MAX_PARTNERS 4 /* size of mPartnerIDs */
+#define CHOROPU_HITS_TO_SPAWN_1UP 7 /* hits from her and her partners together */
+#define CHOROPU_HITS_AFTER_1UP 8
+#define CHOROPU_HIT_FLAGS 0x66fe0
+#define CHOROPU_NUM_ANIMS 4 /* size of sChoropuAnimFiles */
+#define CHOROPU_NIBBLE_MASK 15 /* param1's low nibble is the group mode, the next one the group id */
+
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 extern const int sChoropuLeapCylinderHeights[18] = {
@@ -102,7 +117,7 @@ daChoro_Rock_c::~daChoro_Rock_c()
  * not recovered here. */
 s32 daChoropu_c::OnAimedAtWithEgg()
 {
-    return 0x28000;
+    return FX32_CONST(40);
 }
 
 /* State 5 (Leap) update handler (table row 5, data_ov080_02127f90).
@@ -120,10 +135,10 @@ void daChoropu_c::UpdateLeap() {
 
     mAnmModel.Advance();
     idx = (unsigned int)(mAnmModel.currFrame << 4) >> 16; /* whole frame number */
-    if (idx >= 15) {
+    if (idx >= CHOROPU_LEAP_LAST_FRAME) {
         mdCcAc_c.flags |= daChoropu_CC_DISABLED;
         mFlags &= ~daChoropu_FLAG_EMERGED;
-        if (idx == 15) {
+        if (idx == CHOROPU_LEAP_LAST_FRAME) {
             Particle::System::NewSimple(kPtclMontyMoleLeapA, mPos.x, mPos.y, mPos.z);
             Particle::System::NewSimple(kPtclMontyMoleLeapB, mPos.x, mPos.y + FX32_CONST(30), mPos.z);
         }
@@ -188,7 +203,7 @@ void daChoropu_c::UpdateWait() {
  * (Leap), otherwise state 4 (Wait). */
 void daChoropu_c::UpdateThrowRock() {
     mAnmModel.Advance();
-    if (mAnmModel.WillHitFrame(10)) {
+    if (mAnmModel.WillHitFrame(CHOROPU_THROW_FRAME)) {
         Vector3_16 v16;
         Vector3 pos;
         unsigned short ax, ay;
@@ -208,7 +223,7 @@ void daChoropu_c::UpdateThrowRock() {
             short yv = v16.y;
             px = mPos.x;
             pos.x = px;
-            yv = (short)(yv + 0x400);
+            yv = (short)(yv + DEG(5.625));
             py = mPos.y;
             pos.y = py;
             pz = mPos.z;
@@ -217,20 +232,20 @@ void daChoropu_c::UpdateThrowRock() {
             pos.y = py + FX32_CONST(10);
         }
 
-        s = FX_SinIdx((u16)(s16)(mAngle.y - 0x4000) >> 4);
-        pos.x = s * 80 + px;
+        s = FX_SinIdx((u16)(s16)(mAngle.y - DEG(90)) >> 4);
+        pos.x = s * CHOROPU_ROCK_OFFSET + px;
 
-        s = FX_CosIdx((u16)(s16)(mAngle.y - 0x4000) >> 4);
-        pos.z = s * 80 + pz;
+        s = FX_CosIdx((u16)(s16)(mAngle.y - DEG(90)) >> 4);
+        pos.z = s * CHOROPU_ROCK_OFFSET + pz;
 
         a = dActor_c::Spawn(py ? daChoro_Rock_ACTOR_ID : daChoro_Rock_ACTOR_ID, 0, pos, pAng,
                             mAreaId, -1);
         d = DistToCPlayer();
-        if (d >= 0x258000)
-            d = 0x258000;
+        if (d >= FX32_CONST(600))
+            d = FX32_CONST(600);
         a->mHorzSpeed = FX32_CONST(30);
         a->mSpeed.x = 0;
-        a->mSpeed.y = (d << 2) / 100 + 0x4000;
+        a->mSpeed.y = (d << 2) / CHOROPU_ROCK_RANGE_DIV + CHOROPU_ROCK_LIFT;
         a->mSpeed.z = 0;
         PlayBank3SoundAt(NCS_SE_SCT_THROW_S, &mCamSpacePos);
     }
@@ -271,18 +286,18 @@ void daChoropu_c::UpdateEmerge() {
     amt = 0;
     state = (raw << 4) >> 16; /* whole frame number */
 
-    if (state == 6) {
+    if (state == CHOROPU_EMERGE_FIRST_FRAME) {
         u32 *p150 = (u32 *)((int)&mdCcAc_c.flags);
         u32 *pb0 = (u32 *)((int)&mFlags);
         *p150 = *p150 & ~daChoropu_CC_DISABLED;
         *pb0 = *pb0 | daChoropu_FLAG_EMERGED;
     }
 
-    if (state >= 6) {
-        if (state >= 26) {
-            amt = 0x50000;
+    if (state >= CHOROPU_EMERGE_FIRST_FRAME) {
+        if (state >= CHOROPU_EMERGE_END_FRAME) {
+            amt = FX32_CONST(80);
         } else {
-            amt = sChoropuEmergeCylinderHeights[state - 6] << 12;
+            amt = sChoropuEmergeCylinderHeights[state - CHOROPU_EMERGE_FIRST_FRAME] << 12;
             mEmergeSystemID = Particle::System::New(mEmergeSystemID, kPtclMontyMoleEmerge, mPos.x,
                                                     mPos.y, mPos.z, 0, 0);
         }
@@ -297,7 +312,7 @@ void daChoropu_c::UpdateEmerge() {
 
     if (mGroupMode == daChoropu_GROUP_RANDOM) {
         unsigned int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
-        unsigned int rem = (rv % 3) & 0xff;
+        unsigned int rem = (rv % CHOROPU_ROCK_ODDS /* one throw in three */) & 0xff;
         if (rem == 0) {
             mState = daChoropu_ST_THROW_ROCK;
             mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -330,7 +345,7 @@ void daChoropu_c::UpdateEmerge() {
             pos.z = pb->z;
             horz = Vec3_HorzAngle(&mPos, &pos);
             diff = (short)AngleDiff(mAngle.y, horz);
-            if (diff < 0x4000) {
+            if (diff < DEG(90)) {
                 mState = daChoropu_ST_THROW_ROCK;
                 mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             } else {
@@ -399,7 +414,7 @@ void daChoropu_c::UpdateSetup() {
                 if (mGroupId == ((daChoropu_c *)a)->mGroupId) {
                     mPartnerIDs[mNumPartners] = ((daChoropu_c *)a)->uniqueID;
                     (mNumPartners)++;
-                    if (mNumPartners == 4) break;
+                    if (mNumPartners == CHOROPU_MAX_PARTNERS) break;
                 }
             }
         }
@@ -469,8 +484,8 @@ void daChoropu_c::KnockUnderground() {
         }
     }
 
-    if (acc >= 7) {
-        if (acc != 7)
+    if (acc >= CHOROPU_HITS_TO_SPAWN_1UP) {
+        if (acc != CHOROPU_HITS_TO_SPAWN_1UP)
             return;
 
         v3.x = mPos.x;
@@ -478,11 +493,11 @@ void daChoropu_c::KnockUnderground() {
             int y3 = mPos.y;
             v3.y = y3;
             v3.z = mPos.z;
-            v3.y = y3 + 0x64000;
+            v3.y = y3 + FX32_CONST(100);
         }
         dActor_c::Spawn(daChoropu_ACTOR_ONEUPKINOKO, 0, v3, 0, mAreaId, -1);
 
-        mTimesHit = 8;
+        mTimesHit = CHOROPU_HITS_AFTER_1UP;
         return;
     }
 
@@ -518,7 +533,7 @@ void daChoropu_c::HandleCollision() {
     if (p == 0)
         return;
 
-    if ((mdCcAc_c.hitFlags & 0x66fe0) != 0) {
+    if ((mdCcAc_c.hitFlags & CHOROPU_HIT_FLAGS) != 0) {
         KnockUnderground();
         return;
     }
@@ -552,7 +567,7 @@ void daChoropu_c::HandleCollision() {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        p->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+        p->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
     }
 }
 
@@ -612,7 +627,7 @@ s32 daChoropu_c::CleanupResources()
     do {
         sChoropuAnimFiles[i]->Release();
         i++;
-    } while (i < 4);
+    } while (i < CHOROPU_NUM_ANIMS);
     return 1;
 }
 
@@ -737,20 +752,20 @@ s32 daChoro_Rock_c::Behavior()
 s32 daChoropu_c::InitResources()
 {
     int i;
-    for (i = 0; i < 4; i++) dExtFrameCtrl_c::LoadFile(*sChoropuAnimFiles[i]);
+    for (i = 0; i < CHOROPU_NUM_ANIMS; i++) dExtFrameCtrl_c::LoadFile(*sChoropuAnimFiles[i]);
     dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
     dExtSimpleModel_c::LoadFile(gRockModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gChoropuModelFile), 1, -1);
     mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(100), DCC_ENEMY, 0x66fe0);
-    mGroupMode = param1 & 15;
+    mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(100), DCC_ENEMY, CHOROPU_HIT_FLAGS);
+    mGroupMode = param1 & CHOROPU_NIBBLE_MASK;
     mState = daChoropu_ST_SETUP;
     if (mGroupMode == daChoropu_GROUP_SOLO) mHasTurn = 1;
     else mHasTurn = (param1 >> 8) & 1;
-    mGroupId = (param1 >> 4) & 15;
+    mGroupId = (param1 >> 4) & CHOROPU_NIBBLE_MASK;
     mTimesHit = 0;
     mNumPartners = 0;
-    for (i = 0; i < 4; i++) mPartnerIDs[i] = 0;
+    for (i = 0; i < CHOROPU_MAX_PARTNERS; i++) mPartnerIDs[i] = 0;
     mEmergeSystemID = 0;
     return 1;
 }

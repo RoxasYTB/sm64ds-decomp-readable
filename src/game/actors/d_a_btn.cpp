@@ -120,6 +120,64 @@ enum d_a_btn_AssetId {
 #define ACTOR_BATANKING 165
 #define ACTOR_PLAYER 191
 
+/* Animation files: five per kind in sBattanAnimationFiles (six for the king's own list),
+   indexed mIsKing * BATTAN_NUM_ANIMS + slot. */
+#define BATTAN_NUM_ANIMS 5
+#define BATTAN_KING_NUM_ANIMS 6
+#define BATTAN_ANIM_LEAN 0 /* the slot SetAnim plays when it leans in or is knocked over */
+#define BATTAN_ANIM_LIE 1
+#define BATTAN_ANIM_GET_UP 2
+#define BATTAN_ANIM_WALK 3
+#define BATTAN_ANIM_RECOVER 4
+#define BATTAN_KING_HIT_POINTS 3
+#define BATTAN_KING_COINS 4 /* mCoinsLeft at spawn, king */
+#define BATTAN_SMALL_COINS 6 /* mCoinsLeft at spawn, small */
+#define BTN_KING_DEFEAT_COINS 5
+#define BTN_STAR_ID_MASK 0xf /* the star number is param1's low nibble */
+#define BTN_STAR_MARKER_TYPE 2 /* TrackStar's markerType */
+#define BTN_STAR_SPAWN_HOW 4   /* UntrackAndSpawnStar's howToSpawnStar */
+#define BTN_NUM_PLAYERS 4
+#define BTN_POS_SHIFT 3
+#define BTN_MSG_INTRO 0xa4 /* message the king shows when a player comes near */
+#define BTN_MSG_DEFEAT 0xa5 /* message shown at the king's defeat */
+#define BTN_INTRO_TALK_DIST 215 /* units from the king at which the intro message is placed */
+#define BTN_DEFEAT_TALK_DIST 270
+#define BTN_ACTOR_FLAG_TOPPLING 0x2000000 /* dActor_c::mFlags bit set from the lean-in tip-over until it walks again */
+#define BTN_WALK_HALT_FIRST_END 7 /* walk frames on which it stands still: up to 7 ... */
+#define BTN_WALK_HALT_SECOND_START 0x1e /* ... and 0x1e to 0x26 */
+#define BTN_WALK_HALT_SECOND_END 0x26
+#define BTN_CHASE_WARMUP_FRAMES 30
+#define BTN_LANDING_DUST_DIST 170
+#define BTN_LEAN_TIP_FRAME 15 /* lean-in frame at which it falls on its face */
+#define BTN_FALL_HOP_FRAMES 8
+#define BTN_KING_TIP_LIFT_SLOPE 0x15
+#define BTN_SMALL_TIP_LIFT_SLOPE 0xa
+#define BTN_HURT_SHAKE_FRAMES 10
+#define BTN_KING_EXTRA_LIE_FRAMES 20
+#define BTN_LIE_FRAMES 100
+#define BTN_MIN_LIE_FRAMES 30
+#define BTN_HURT_RECOVER_FRAMES 30
+#define BTN_GET_UP_DELAY_FRAMES 12
+#define BTN_TIP_LIFT_FRAMES 48 /* entries of sTipLiftCurve per kind */
+#define BTN_TURN_FRAMES 32
+#define BTN_TURN_WALK_FRAMES 42
+#define BTN_WOBBLE_FRAMES 90
+#define BTN_WOBBLE_STILL_FRAMES 0x50 /* at or below this many frames left the wobble tilt is zero */
+#define BTN_KING_LEAN 400
+#define BTN_SMALL_LEAN 200
+#define BTN_KING_SHADOW_TILT 425
+#define BTN_SMALL_SHADOW_TILT 210
+#define BTN_SHADOW_ALPHA 0xf
+#define BTN_MESH_TILT_DIV_WAITING 32
+#define BTN_MESH_TILT_DIV_KING 48
+#define BTN_MESH_TILT_DIV_SMALL 102
+#define BTN_MESH_SHIFT_SCALE 0x168
+#define BTN_DIST_NONE 0x7fffffff
+#define BTN_PUSH_DIST 5 /* units a player is pushed along the body's heading */
+#define BTN_KING_BODY_TILT 0x11d
+#define BTN_SMALL_BODY_TILT 0x90
+#define BTN_APPROACH_DIST 80
+
 /* local extern: include/Sound.h does not declare the layer-3 pair yet. It
    sits outside the extern "C" block below, where the names would come out
    unmangled. */
@@ -267,7 +325,7 @@ int daBtn_c::InitResources() {
         do {
             dExtFrameCtrl_c::LoadFile(*sBattanKingAnimationFiles[animIdx]);
             animIdx += 1;
-        } while (animIdx < 6);
+        } while (animIdx < BATTAN_KING_NUM_ANIMS);
         dExtAnmTexPat_c::LoadFile(gBattanKingTextureSequenceFile);
     } else {
         mIsKing = 0;
@@ -277,7 +335,7 @@ int daBtn_c::InitResources() {
         do {
             dExtFrameCtrl_c::LoadFile(*sBattanAnimationFiles[animIdx]);
             animIdx += 1;
-        } while (animIdx < 5);
+        } while (animIdx < BATTAN_NUM_ANIMS);
     }
 
     idx = mIsKing;
@@ -288,15 +346,15 @@ int daBtn_c::InitResources() {
     }
 
     if (mIsKing != 0) {
-        mHitPoints = 3;
+        mHitPoints = BATTAN_KING_HIT_POINTS;
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gBattanKingModelFile.filePtr,
                                  *(BTP_File *)gBattanKingTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gBattanKingTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
         mTextureSequence.speed = FX32_ONE;
         mTextureSequence.currFrame = 0;
-        mStarID = (param1 & 0xf);
-        mTrackStarID = TrackStar(mStarID, 2);
+        mStarID = (param1 & BTN_STAR_ID_MASK);
+        mTrackStarID = TrackStar(mStarID, BTN_STAR_MARKER_TYPE);
     } else {
         mHitPoints = 1;
     }
@@ -307,7 +365,7 @@ int daBtn_c::InitResources() {
     idx = mIsKing;
     if (idx == 0) {
         mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)sBtnCollisionFiles[idx]->filePtr,
-                                                mMeshMatrix, 0x199, mAngle.y, sBattanClpsBlock);
+                                                mMeshMatrix, FX32_CONST(0.0999), mAngle.y, sBattanClpsBlock);
     } else {
         mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)sBtnCollisionFiles[idx]->filePtr,
                                                 mMeshMatrix, FX32_CONST(1.0), mAngle.y, sBtnClps);
@@ -334,7 +392,7 @@ int daBtn_c::InitResources() {
     mSubTimer = 0;
 
     idx = mIsKing;
-    anim = sBattanAnimationFiles[idx * 5 + 3]->filePtr;
+    anim = sBattanAnimationFiles[idx * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr;
     mAnmModel.SetAnim((BCA_File *)anim, ANIM_LOOP, FX32_ONE, 0);
 
     mSpawnPos.x = mPos.x;
@@ -355,9 +413,9 @@ int daBtn_c::InitResources() {
     mTouched = 0;
 
     if (mIsKing != 0) {
-        mCoinsLeft = 4;
+        mCoinsLeft = BATTAN_KING_COINS;
     } else {
-        mCoinsLeft = 6;
+        mCoinsLeft = BATTAN_SMALL_COINS;
     }
 
     mTipLift = 0;
@@ -370,7 +428,7 @@ int daBtn_c::InitResources() {
     do {
         mPlayers[i] = 0;
         i += 1;
-    } while (i < 4);
+    } while (i < BTN_NUM_PLAYERS);
 
     {
         s32 cnt = gNumPlayers;
@@ -411,7 +469,7 @@ int daBtn_c::Behavior() {
     UpdatePos(0);
 
     if (mHorzSpeed != 0) {
-        if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), 0x2888, false, false, FX32_CONST(50))) {
+        if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), DEG(56.997), false, false, FX32_CONST(50))) {
             /* The step would leave the ledge: rewind to last frame's position. */
             mPos.x = mSafePos.x;
             mPos.y = mSafePos.y;
@@ -471,12 +529,12 @@ int daBtn_c::CleanupResources() {
     sBtnCollisionFiles[mIsKing]->Release();
     if (mIsKing) {
         gBattanKingModelFile.Release();
-        for (i = 0; i < 6; i++)
+        for (i = 0; i < BATTAN_KING_NUM_ANIMS; i++)
             sBattanKingAnimationFiles[i]->Release();
         gBattanKingTextureSequenceFile.Release();
     } else {
         gBattanModelFile.Release();
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < BATTAN_NUM_ANIMS; i++)
             sBattanAnimationFiles[i]->Release();
     }
     return 1;
@@ -491,7 +549,7 @@ void daBtn_c::UpdateWaiting() {
     Vector3 pos;
 
     if (mAnmModel.Finished() != 0) {
-        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     if (mIsKing != 0) {
@@ -509,10 +567,10 @@ void daBtn_c::UpdateWaiting() {
                     break;
                 }
             }
-            mHitPoints = 3;
+            mHitPoints = BATTAN_KING_HIT_POINTS;
             break;
         case INTRO_STEP_TURN_TO_PLAYER:
-            if (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x800) != 0) {
+            if (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(11.25)) != 0) {
                 mSubState++;
             }
             mAngle.y = mPrevAngle.y;
@@ -530,10 +588,10 @@ void daBtn_c::UpdateWaiting() {
                 }
                 ang = ::Vec3_HorzAngle(&pos, &mPos);
                 y = pos.y + FX32_CONST(150);
-                pos.x = FX_SinIdx(ang >> 4) * 0xd7 + pos.x;
-                pos.z = FX_CosIdx(ang >> 4) * 0xd7 + pos.z;
+                pos.x = FX_SinIdx(ang >> 4) * BTN_INTRO_TALK_DIST + pos.x;
+                pos.z = FX_CosIdx(ang >> 4) * BTN_INTRO_TALK_DIST + pos.z;
                 pos.y = y;
-                if (mPlayers[mNearestPlayer]->ShowMessage(*this, 0xa4, &pos, 0, 0) != 0) {
+                if (mPlayers[mNearestPlayer]->ShowMessage(*this, BTN_MSG_INTRO, &pos, 0, 0) != 0) {
                     mSubState++;
                     Message::PrepareTalk();
                     PlayBank3SoundAt(NCS_SE_SCT_BTK_VOICE, &mCamSpacePos);
@@ -560,7 +618,7 @@ void daBtn_c::UpdateWaiting() {
             break;
         case INTRO_STEP_START_WALKING:
             mState = STATE_KING_WALKING;
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE,
                               0);
             break;
         }
@@ -568,7 +626,7 @@ void daBtn_c::UpdateWaiting() {
     } else {
         if (mNearestDist < FX32_CONST(1000)) {
             mState = STATE_WALKING;
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE,
                               0);
         }
         mAnmModel.Advance();
@@ -592,20 +650,20 @@ void daBtn_c::UpdateWalking() {
 
     idx = mIsKing;
     q = mAnmModel.currFrame;
-    walk = sBattanAnimationFiles[((int)idx * 5) + 3];
+    walk = sBattanAnimationFiles[((int)idx * BATTAN_NUM_ANIMS) + BATTAN_ANIM_WALK];
     cur = mAnmModel.file;
     want = walk->filePtr;
     frame = (unsigned short)(q >> 12);
 
     if (cur != want) {
-        if (frame < 3) {
+        if (frame < 3) { /* stands still for the first three frames of the animation it is playing */
             mHorzSpeed = 0;
         } else {
             king = idx;
             mHorzSpeed = sWalkSpeedByKind[king];
         }
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE,
                               0);
         }
     } else {
@@ -620,24 +678,24 @@ void daBtn_c::UpdateWalking() {
     mAnmModel.speed = FX32_ONE;
     if (::Vec3_HorzDist(&mPos, &mSpawnPos) > lim) {
         mState = STATE_TURNING_BACK;
-        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mFlags &= ~0x2000000;
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mFlags &= ~BTN_ACTOR_FLAG_TOPPLING;
     } else {
         if (mFrontDist < FX32_CONST(1500)) {
             mHorzSpeed = FX32_CONST(9);
             mAnmModel.speed = sWalkSpeedByKind[mIsKing];
         }
-        if (mAnmModel.file == sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
+        if (mAnmModel.file == sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr) {
             if (mFrontDist < FX32_CONST(200)) {
                 mState = STATE_LEANING_IN;
-                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, ANIM_PLAY_ONCE,
+                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS]->filePtr, ANIM_PLAY_ONCE,
                                   FX32_ONE, 0);
             }
         }
     }
 
-    if (mAnmModel.file == sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
-        if (frame <= 7 || (frame >= 0x1e && frame <= 0x26)) {
+    if (mAnmModel.file == sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr) {
+        if (frame <= BTN_WALK_HALT_FIRST_END || (frame >= BTN_WALK_HALT_SECOND_START && frame <= BTN_WALK_HALT_SECOND_END)) {
             mHorzSpeed = 0;
             if (mStepPlayed == 0) {
                 mStepPlayed = 1;
@@ -659,9 +717,9 @@ void daBtn_c::UpdateWalking() {
 void daBtn_c::UpdateKingWalking() {
     daPly_c *r;
 
-    if (mAnmModel.file != sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
+    if (mAnmModel.file != sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr) {
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE,
                               0);
         }
     }
@@ -670,10 +728,10 @@ void daBtn_c::UpdateKingWalking() {
     mAnmModel.speed = FX32_ONE;
     PushNearestPlayer();
 
-    ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
+    ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.812));
     mAngle.y = mPrevAngle.y;
 
-    if (mStateTimer > 30) {
+    if (mStateTimer > BTN_CHASE_WARMUP_FRAMES) {
         if (mFrontDist < FX32_CONST(1500)) {
             mHorzSpeed = FX32_CONST(13.5);
             mAnmModel.speed = FX32_CONST(3);
@@ -681,7 +739,7 @@ void daBtn_c::UpdateKingWalking() {
         r = mPlayers[mFrontPlayer];
         if (r->mIsMega == 0) {
             if (mFrontDist < FX32_CONST(400)) {
-                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, ANIM_PLAY_ONCE,
+                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS]->filePtr, ANIM_PLAY_ONCE,
                                   FX32_ONE, 0);
                 mState = STATE_LEANING_IN;
             }
@@ -709,7 +767,7 @@ void daBtn_c::UpdateKingWalking() {
         mState = STATE_WAITING;
         mPos.x = mSpawnPos.x;
         mPos.y = mSpawnPos.y;
-        five = 5;
+        five = BATTAN_NUM_ANIMS;
         mPos.z = mSpawnPos.z;
         tab = sBattanAnimationFiles;
         t = mSpawnAngleX;
@@ -727,7 +785,7 @@ void daBtn_c::UpdateKingWalking() {
         mPrevAngle.z = t;
         mTextureSequence.currFrame = 0;
         mHorzSpeed = 0;
-        anim = tab[mIsKing * five + 3]->filePtr;
+        anim = tab[mIsKing * five + BATTAN_ANIM_WALK]->filePtr;
         (ma)->SetAnim((BCA_File *)anim, ANIM_LOOP, FX32_ONE, 0);
     }
 }
@@ -750,7 +808,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         void *want;
         i = mIsKing;
         q = mAnmModel.currFrame;
-        e = sBattanAnimationFiles[i * 5 + 3];
+        e = sBattanAnimationFiles[i * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK];
         cur = mAnmModel.file;
         want = e->filePtr;
         frame = (unsigned short)(q >> 12);
@@ -758,7 +816,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
             return;
     }
 
-    if (frame <= 7 || (frame >= 0x1e && frame <= 0x26)) {
+    if (frame <= BTN_WALK_HALT_FIRST_END || (frame >= BTN_WALK_HALT_SECOND_START && frame <= BTN_WALK_HALT_SECOND_END)) {
         mHorzSpeed = 0;
         if (mStepPlayed != 0)
             return;
@@ -779,23 +837,23 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
             px = mPos.x;
             v[0].x = px;
             py = mPos.y;
-            t = (a0 + a1 + 0x4000);
+            t = (a0 + a1 + DEG(90));
             v[0].y = py;
             pz = mPos.z;
             v[0].z = pz;
             v[0].y = py + FX32_CONST(40);
         }
 
-        if (frame <= 7) {
+        if (frame <= BTN_WALK_HALT_FIRST_END) {
             s16 sn = FX_SinIdx((u16)t >> 4);
             s16 cs = FX_CosIdx((u16)t >> 4);
-            v[0].x = px - sn * 0xaa;
-            v[0].z = pz - cs * 0xaa;
+            v[0].x = px - sn * BTN_LANDING_DUST_DIST;
+            v[0].z = pz - cs * BTN_LANDING_DUST_DIST;
         } else {
             s16 sn = FX_SinIdx((u16)t >> 4);
             s16 cs = FX_CosIdx((u16)t >> 4);
-            v[0].x = px + sn * 0xaa;
-            v[0].z = pz + cs * 0xaa;
+            v[0].x = px + sn * BTN_LANDING_DUST_DIST;
+            v[0].z = pz + cs * BTN_LANDING_DUST_DIST;
         }
         Particle::System::NewSimple(kPtclLandingDust, v[0].x, v[0].y, v[0].z);
     } else {
@@ -808,10 +866,10 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
 void daBtn_c::UpdateLeaningIn() {
     mHorzSpeed = 0;
     mAnmModel.Advance();
-    if (!mAnmModel.WillHitFrame(15))
+    if (!mAnmModel.WillHitFrame(BTN_LEAN_TIP_FRAME))
         return;
     mState = STATE_FALLING_ON_FACE;
-    mFlags |= 0x2000000;
+    mFlags |= BTN_ACTOR_FLAG_TOPPLING;
 }
 
 /* State 4, the fall: keep the mesh collider live, hop on the first frame,
@@ -824,26 +882,26 @@ void daBtn_c::UpdateFallingOnFace() {
     mAnmModel.Advance();
     if (mStateTimer == 0)
         mSpeed.y = sFallSpeedByKind[mIsKing];
-    if (mStateTimer < 8)
+    if (mStateTimer < BTN_FALL_HOP_FRAMES)
         return;
     if (mIsKing) {
-        mPitchSpeed += 0x130;
+        mPitchSpeed += DEG(1.67);
     } else {
-        mPitchSpeed += 0x100;
+        mPitchSpeed += DEG(1.406);
     }
     mAngle.x += mPitchSpeed;
-    if (mAngle.x > 0x4000) {
+    if (mAngle.x > DEG(90)) {
         mPitchSpeed = 0;
-        mAngle.x = 0x4000;
+        mAngle.x = DEG(90);
         mState = STATE_SLAMMING_DOWN;
         PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
     }
     if (mIsKing) {
-        mTipLift = mAngle.x * 0x15;
+        mTipLift = mAngle.x * BTN_KING_TIP_LIFT_SLOPE;
         if (mTipLift >= FX32_CONST(83))
             mTipLift = FX32_CONST(83);
     } else {
-        mTipLift = mAngle.x * 0xa;
+        mTipLift = mAngle.x * BTN_SMALL_TIP_LIFT_SLOPE;
         if (mTipLift >= FX32_CONST(37))
             mTipLift = FX32_CONST(37);
     }
@@ -865,7 +923,7 @@ void daBtn_c::UpdateSlammingDown() {
     mMovingMeshCollider.ClearDepthByDir();
     mMovingMeshCollider.SetShallowOnly();
     mSubState++;
-    mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+    mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_LIE]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                       0);
     v.x = mPos.x;
     v.y = mPos.y;
@@ -981,7 +1039,7 @@ void daBtn_c::KingOnGround() {
         unsigned short v;
         mSubTimer++;
         v = mSubTimer;
-        if (v <= 10) {
+        if (v <= BTN_HURT_SHAKE_FRAMES) {
             if (v % 2) {
                 mPos.y += FX32_CONST(16);
             } else {
@@ -1019,7 +1077,7 @@ void daBtn_c::OnGround() {
                 v1.y = y;
                 w1.y = y;
 
-                SpawnCoins(w1, 5, FX32_CONST(8), 0);
+                SpawnCoins(w1, BTN_KING_DEFEAT_COINS, FX32_CONST(8), 0);
                 mState = STATE_DEFEATED;
             } else {
                 mSubState++;
@@ -1054,17 +1112,17 @@ void daBtn_c::UpdateGettingUp() {
             OnGround();
 
         {
-            int lim = mIsKing * 20 + 100;
+            int lim = mIsKing * BTN_KING_EXTRA_LIE_FRAMES + BTN_LIE_FRAMES;
             u16 cur = mStateTimer;
             if (cur <= lim) {
                 if (mPlayerSquashed != 1)
                     return;
-                if (cur <= 0x1e)
+                if (cur <= BTN_MIN_LIE_FRAMES)
                     return;
             }
             mPlayerSquashed = 0;
             mSubState = LIE_STEP_GET_UP;
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, ANIM_PLAY_ONCE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_GET_UP]->filePtr, ANIM_PLAY_ONCE,
                               FX32_ONE, 0);
             mSubTimer = 0;
             return;
@@ -1074,19 +1132,19 @@ void daBtn_c::UpdateGettingUp() {
     if (st == LIE_STEP_HURT_DONE) {
         mAnmModel.Advance();
         mSubTimer++;
-        if (mSubTimer <= 30)
+        if (mSubTimer <= BTN_HURT_RECOVER_FRAMES)
             return;
         mPlayerSquashed = 0;
         mSubState++;
-        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, ANIM_PLAY_ONCE,
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_GET_UP]->filePtr, ANIM_PLAY_ONCE,
                           FX32_ONE, 0);
         mSubTimer = 0;
         return;
     }
 
     if (mAngle.x > 0) {
-        if (mSubTimer >= 12) {
-            mPitchSpeed = -0x290;
+        if (mSubTimer >= BTN_GET_UP_DELAY_FRAMES) {
+            mPitchSpeed = -DEG(3.604);
             mAngle.x += mPitchSpeed;
         }
         mSubTimer++;
@@ -1094,7 +1152,7 @@ void daBtn_c::UpdateGettingUp() {
         mPitchSpeed = 0;
         mAngle.x = 0;
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 4]->filePtr, ANIM_PLAY_ONCE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_RECOVER]->filePtr, ANIM_PLAY_ONCE,
                               FX32_ONE, 0);
 
             if (mIsKing == 0) {
@@ -1124,7 +1182,7 @@ void daBtn_c::UpdateGettingUp() {
         int m;
         v = mIsKing;
         q = mAnmModel.currFrame;
-        m = v * 0x30;
+        m = v * BTN_TIP_LIFT_FRAMES;
         mTipLift = sTipLiftCurve[m + ((unsigned short)(q >> 12))];
     }
 }
@@ -1141,17 +1199,17 @@ void daBtn_c::UpdateTurningBack() {
     if (mSubState == 0) {
         mHorzSpeed = 0;
         mAnmModel.speed = FX32_CONST(2);
-        if (mStateTimer >= 32) {
+        if (mStateTimer >= BTN_TURN_FRAMES) {
             mSubState++;
         } else {
-            mPrevAngle.y += 0x400;
+            mPrevAngle.y += DEG(5.625);
             mAngle.y = mPrevAngle.y;
         }
     } else {
         mHorzSpeed = sWalkSpeedByKind[mIsKing];
-        if (mStateTimer > 42) {
+        if (mStateTimer > BTN_TURN_WALK_FRAMES) {
             mState = STATE_WALKING;
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, ANIM_LOOP, FX32_ONE,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->filePtr, ANIM_LOOP, FX32_ONE,
                               0);
         }
     }
@@ -1184,9 +1242,9 @@ void daBtn_c::UpdateDefeated() {
                 pos = mPlayers[mNearestPlayer]->mPos;
                 unsigned short ang = ::Vec3_HorzAngle(&pos, &mPos);
                 pos.y += FX32_CONST(50);
-                pos.x = FX_SinIdx(ang >> 4) * 0x10e + pos.x;
-                pos.z = FX_CosIdx(ang >> 4) * 0x10e + pos.z;
-                if (mPounder->ShowMessage(*this, 0xa5, &pos, 0, 0) == 0)
+                pos.x = FX_SinIdx(ang >> 4) * BTN_DEFEAT_TALK_DIST + pos.x;
+                pos.z = FX_CosIdx(ang >> 4) * BTN_DEFEAT_TALK_DIST + pos.z;
+                if (mPounder->ShowMessage(*this, BTN_MSG_DEFEAT, &pos, 0, 0) == 0)
                     return;
                 mSubState++;
                 PlayBank3SoundAt(NCS_SE_SCT_BTK_VOICE, &mCamSpacePos);
@@ -1210,7 +1268,7 @@ void daBtn_c::UpdateDefeated() {
             TriplePoofDustAt(dp);
             Particle::System::NewSimple(kPtclWhompKingDefeat, v.x, v.y, v.z);
             mShouldRender = 0;
-            UntrackAndSpawnStar(mTrackStarID, mStarID, starPos, 4);
+            UntrackAndSpawnStar(mTrackStarID, mStarID, starPos, BTN_STAR_SPAWN_HOW);
             if (mMovingMeshCollider.IsEnabled() != 0)
                 mMovingMeshCollider.Disable();
             MarkForDestruction();
@@ -1236,12 +1294,12 @@ void daBtn_c::UpdateKingBeaten() {}
 void daBtn_c::UpdateWobbling() {
     if (mWobbleTimer-- != 0) {
         u32 t = mWobbleTimer;
-        if (t <= 0x50) {
+        if (t <= BTN_WOBBLE_STILL_FRAMES) {
             mAngle.x = 0;
             return;
         }
         {
-            s32 amp = ((t - 0x50) << 6);
+            s32 amp = ((t - BTN_WOBBLE_STILL_FRAMES) << 6);
             u16 ang = (s16)(t << 13);
             mAngle.x = FX_MUL(amp, FX_SinIdx(ang >> 4));
         }
@@ -1260,22 +1318,22 @@ void daBtn_c::UpdateKnockedOver() {
     mAnmModel.Advance();
     if (mAnmModel.Finished()) {
         if (mIsKing)
-            mPitchSpeed += 0xe0;
+            mPitchSpeed += DEG(1.23);
         else
-            mPitchSpeed += 0x140;
+            mPitchSpeed += DEG(1.76);
         mAngle.x += mPitchSpeed;
-        if (mAngle.x > 0x4000) {
+        if (mAngle.x > DEG(90)) {
             mPitchSpeed = 0;
-            mAngle.x = 0x4000;
+            mAngle.x = DEG(90);
             mState = STATE_SLAMMING_DOWN;
             PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
         }
         if (mIsKing) {
-            mTipLift = mAngle.x * 0x15;
+            mTipLift = mAngle.x * BTN_KING_TIP_LIFT_SLOPE;
             if (mTipLift >= FX32_CONST(83))
                 mTipLift = FX32_CONST(83);
         } else {
-            mTipLift = mAngle.x * 0xa;
+            mTipLift = mAngle.x * BTN_SMALL_TIP_LIFT_SLOPE;
             if (mTipLift >= FX32_CONST(37))
                 mTipLift = FX32_CONST(37);
         }
@@ -1358,18 +1416,18 @@ void daBtn_c::UpdateModelAndShadow() {
 
     if (mIsKing != 0) {
         tiltSin = FX_SinIdx((unsigned short)mAngle.x >> 4);
-        lean = tiltSin * 0x190;
-        shadowRad = tiltSin * 0x1a9 + 0xc8000;
+        lean = tiltSin * BTN_KING_LEAN;
+        shadowRad = tiltSin * BTN_KING_SHADOW_TILT + FX32_CONST(200);
     } else {
         tiltSin = FX_SinIdx((unsigned short)mAngle.x >> 4);
-        lean = tiltSin * 0xc8;
-        shadowRad = tiltSin * 0xd2 + 0x64000;
+        lean = tiltSin * BTN_SMALL_LEAN;
+        shadowRad = tiltSin * BTN_SMALL_SHADOW_TILT + FX32_CONST(100);
     }
 
     pos.x += FX_MUL(lean, FX_SinIdx((unsigned short)mAngle.y >> 4));
     pos.z += FX_MUL(lean, FX_CosIdx((unsigned short)mAngle.y >> 4));
 
-    ::Vec3_Asr(&asr, &pos, 3);
+    ::Vec3_Asr(&asr, &pos, BTN_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, (mAngle.y + mBodyYaw));
 
@@ -1379,9 +1437,9 @@ void daBtn_c::UpdateModelAndShadow() {
         return;
 
     if (mIsKing != 0) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(460), FX32_CONST(400), shadowRad, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(460), FX32_CONST(400), shadowRad, BTN_SHADOW_ALPHA);
     } else {
-        DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(240), FX32_CONST(400), shadowRad, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(240), FX32_CONST(400), shadowRad, BTN_SHADOW_ALPHA);
     }
     return;
 }
@@ -1398,19 +1456,19 @@ void daBtn_c::UpdateClsnMatrix() {
 
     if (a < 0)
         a *= -1;
-    s = (s16)(0x4000 - a);
+    s = (s16)(DEG(90) - a);
 
     if (n) {
         if (mState == STATE_WAITING)
-            s = s / 32 + 0x1000;
+            s = s / BTN_MESH_TILT_DIV_WAITING + FX32_ONE;
         else
-            s = s / 48 + 0x1000;
+            s = s / BTN_MESH_TILT_DIV_KING + FX32_ONE;
     } else {
-        s = s / 102;
-        s = s + 0x1000;
+        s = s / BTN_MESH_TILT_DIV_SMALL;
+        s = s + FX32_ONE;
     }
 
-    off = (n + 1) * ((s - 0x1000) * 0x168);
+    off = (n + 1) * ((s - FX32_ONE) * BTN_MESH_SHIFT_SCALE);
     mMeshMatrix = mAnmModel.mat4x3;
 
     Matrix4x3_ApplyInPlaceToRotationY(&mMeshMatrix, mBodyYaw);
@@ -1439,9 +1497,9 @@ void daBtn_c::TrackNearestPlayers() {
 
     mTargetAngle = mPrevAngle.y;
     minAngle = mPrevAngle.y;
-    minDist2 = 0x7fffffff;
-    minDist = 0x7fffffff;
-    for (i = 0; i < 4; i++) {
+    minDist2 = BTN_DIST_NONE;
+    minDist = BTN_DIST_NONE;
+    for (i = 0; i < BTN_NUM_PLAYERS; i++) {
         daPly_c *player = mPlayers[i];
         const Vector3 *p;
         if (player == 0)
@@ -1457,7 +1515,7 @@ void daBtn_c::TrackNearestPlayers() {
             minDist = dist;
             minAngle = angle;
         }
-        if (GetSubtraction(angle, mPrevAngle.y) < 0x2000) {
+        if (GetSubtraction(angle, mPrevAngle.y) < DEG(45)) {
             if (dist < minDist2) {
                 minDist2 = dist;
                 mFrontPlayer = i;
@@ -1505,7 +1563,7 @@ extern "C" void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self) {
         int m;
         int d;
         if (self->mIsKing) {
-            m = FX_SinIdx((unsigned short)self->mAngle.x >> 4) * 0x190;
+            m = FX_SinIdx((unsigned short)self->mAngle.x >> 4) * BTN_KING_LEAN;
         } else {
             m = FX_SinIdx((unsigned short)self->mAngle.x >> 4) * 0xc8;
         }
@@ -1524,7 +1582,7 @@ extern "C" void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self) {
    mTargetAngle), move them 5 units along the body's heading. Returns 1 when
    it did. */
 int daBtn_c::PushNearestPlayer() {
-    int v[6];
+    int v[6]; /* v[0..2]: the player's position as a Vector3; v[3..5] unused */
     int dist, rangle, idx, hc, hs, idx2, nx, nz;
     daPly_c *player;
     s32 *p;
@@ -1548,12 +1606,12 @@ int daBtn_c::PushNearestPlayer() {
     hc = FX_MUL(dist, cosv);
     if (hc < 0)
         hc = -hc;
-    if (hc <= 0x3c000) {
+    if (hc <= FX32_CONST(60)) {
         sinv = FX_SinIdx((u16)(s16)ang >> 4);
         hs = FX_MUL(dist, sinv);
         if (hs < 0)
             hs = -hs;
-        if (hs <= 0xe1000) {
+        if (hs <= FX32_CONST(225)) {
             int vx, vy, vz;
             int i;
             sin2 = FX_SinIdx((u16)rangle >> 4);
@@ -1561,8 +1619,8 @@ int daBtn_c::PushNearestPlayer() {
             vx = v[0];
             vy = v[1];
             vz = v[2];
-            nx = sin2 * 5 + vx;
-            nz = cos2 * 5 + vz;
+            nx = sin2 * BTN_PUSH_DIST + vx;
+            nz = cos2 * BTN_PUSH_DIST + vz;
             i = mNearestPlayer;
             player = mPlayers[i];
             player->mPos.x = nx;
@@ -1578,10 +1636,10 @@ s32 daBtn_c::OnAimedAtWithEgg() {
     int idx;
     if (mIsKing != 0) {
         idx = ((unsigned short)mAngle.x >> 4);
-        return FX_CosIdx(idx) * 0x11d + 0x4b000;
+        return FX_CosIdx(idx) * BTN_KING_BODY_TILT + FX32_CONST(75);
     }
     idx = ((unsigned short)mAngle.x >> 4);
-    return FX_CosIdx(idx) * 0x90 + 0x24000;
+    return FX_CosIdx(idx) * BTN_SMALL_BODY_TILT + FX32_CONST(36);
 }
 
 Vector3 daBtn_c::OnAimedAtWithEggReturnVec() {
@@ -1645,8 +1703,8 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
 
     sinv = FX_SinIdx((u16)other->mPrevAngle.y >> 4);
     cosv = FX_CosIdx(other->mPrevAngle.y >> 4);
-    v.x = v.x - sinv * 0x50;
-    v.z = v.z - cosv * 0x50;
+    v.x = v.x - sinv * BTN_APPROACH_DIST;
+    v.z = v.z - cosv * BTN_APPROACH_DIST;
 
     ang = ::Vec3_HorzAngle(&mPos, &v);
 
@@ -1665,7 +1723,7 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
             mSavedStateTimer = mStateTimer;
             mSavedSubState = mSubState;
         }
-        mWobbleTimer = 90;
+        mWobbleTimer = BTN_WOBBLE_FRAMES;
         mHorzSpeed = 0;
         mState = STATE_WOBBLING;
         mResumePending = 1;
@@ -1699,7 +1757,7 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
             SpawnCoins(pos, 1, 0, 0);
         }
         mHorzSpeed = 0;
-        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * BATTAN_NUM_ANIMS]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                           0);
         mAnmModel.speed = FX32_CONST(4);
         mState = STATE_KNOCKED_OVER;

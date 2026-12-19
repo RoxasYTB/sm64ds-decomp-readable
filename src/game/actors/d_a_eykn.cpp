@@ -98,6 +98,26 @@
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
+#define EYKN_SHADOW_SCALE 0xb4 /* shadow radius per 1.0 of scale */
+#define EYKN_SHADOW_ALPHA 0xf
+#define EYKN_DEATH_SPIN_ACCEL 300
+#define EYKN_DEATH_SPIN_TURN 131070 /* the spin counter wraps at this value, a sound plays on each wrap */
+#define EYKN_DEATH_PTCL_SCALE 0x7fff
+#define EYKN_WOBBLE_DECAY 0x1b
+#define EYKN_SHRINK_TARGET 0xa4
+#define EYKN_SHRINK_STEP 0xa4
+#define EYKN_BODY_RADIUS_SCALE 0x55 /* collision radius per 1.0 of scale */
+#define EYKN_PARAM_MASK 0xf /* param1's low nibble: the star id */
+#define EYKN_STAR_SPAWN_KIND 4 /* howToSpawnStar */
+#define EYKN_STAR_MARKER 2 /* markerType */
+#define EYKN_DEATH_SPIN_SPEED 0x2500
+#define EYKN_WOBBLE_AMP 0x500
+#define EYKN_SHOT_DELAY 83
+#define EYKN_UNUSED_TIMER_START 0xf0
+#define EYKN_LEVEL_OUT_STEP 0x320
+#define EYKN_TURN_SPEED 0xc8
+#define EYKN_NUM_TEXTURE_SEQUENCES 2 /* close and open */
+
 
 ModelFile gEyknModelFile(0x02f7);                 // EYEKUN_BMD
 TexSeqFile gEyknCloseTextureSequenceFile(0x02f8); // EYEKUN_CLOSE_BTP
@@ -323,7 +343,7 @@ void daEykn_c::CheckAttacks()
     hv.x = mPos.x;
     hv.y = mPos.y;
     hv.z = mPos.z;
-    f->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
+    f->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
 }
 
 void daEykn_c::UpdateModelTransform()
@@ -335,7 +355,7 @@ void daEykn_c::UpdateModelTransform()
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mPos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mScale * 0xb4, mShadowHeight, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mScale * EYKN_SHADOW_SCALE, mShadowHeight, EYKN_SHADOW_ALPHA);
 }
 
 /* State 2 exec: spin with a wobble, play the death animation, shrink to scale
@@ -345,13 +365,13 @@ int daEykn_c::St_Die_Main()
 {
     u32 id0;
 
-    ApproachLinear(mHorzSpeed, mDeathSpinSpeed, 300);
+    ApproachLinear(mHorzSpeed, mDeathSpinSpeed, EYKN_DEATH_SPIN_ACCEL);
     mAngle.y = (mAngle.y + mHorzSpeed);
     mDeathSpinAngle += mHorzSpeed;
-    if (mDeathSpinAngle / 131070 != 0) {
+    if (mDeathSpinAngle / EYKN_DEATH_SPIN_TURN != 0) {
         PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
     }
-    mDeathSpinAngle %= 131070;
+    mDeathSpinAngle %= EYKN_DEATH_SPIN_TURN;
 
     id0 = mParticleID0;
     if (id0 != 0 && mParticleID1 != 0) {
@@ -363,10 +383,10 @@ int daEykn_c::St_Die_Main()
         p0 = Particle::System::FromUniqueID(mParticleID0);
         p1 = Particle::System::FromUniqueID(mParticleID1);
         if (p0 != 0) {
-            p0->callbackScale = 0x7fff;
+            p0->callbackScale = EYKN_DEATH_PTCL_SCALE;
         }
         if (p1 != 0) {
-            p1->callbackScale = 0x7fff;
+            p1->callbackScale = EYKN_DEATH_PTCL_SCALE;
         }
     }
 
@@ -374,8 +394,8 @@ int daEykn_c::St_Die_Main()
     case DIE_STEP_WOBBLE: {
         s16 sinv = FX_SinIdx(mWobblePhase >> 4);
         mAngle.x = (FX_MUL(mWobbleAmp, sinv));
-        mWobblePhase = ((s16)mWobblePhase + 0xe000);
-        ApproachLinear(mWobbleAmp, 0, 0x1b);
+        mWobblePhase = ((s16)mWobblePhase + DEG(315));
+        ApproachLinear(mWobbleAmp, 0, EYKN_WOBBLE_DECAY);
         if (DecIfAbove0_Byte(&mSubTimer) == 0) {
             mSubState++;
         }
@@ -389,7 +409,7 @@ int daEykn_c::St_Die_Main()
         break;
     case DIE_STEP_SHRINK: {
         int scale;
-        if (ApproachLinear(mScale, 0xa4, 0xa4) != 0) {
+        if (ApproachLinear(mScale, EYKN_SHRINK_TARGET, EYKN_SHRINK_STEP) != 0) {
             mSubState++;
         }
         scale = mScale;
@@ -397,10 +417,10 @@ int daEykn_c::St_Die_Main()
         dActor_c::mScale.y = scale;
         dActor_c::mScale.z = scale;
         if (IsActorID(this, kSmallMrI)) {
-            mdCcAcPos_c.radius = mScale * 0x55;
+            mdCcAcPos_c.radius = mScale * EYKN_BODY_RADIUS_SCALE;
         } else {
             if (IsActorID(this, kBigMrI)) {
-                mdCcAcPos_c.radius = mScale * 0x55;
+                mdCcAcPos_c.radius = mScale * EYKN_BODY_RADIUS_SCALE;
             }
         }
         break;
@@ -412,19 +432,19 @@ int daEykn_c::St_Die_Main()
             Vector3 pos;
             y = mPos.y;
             z = mPos.z;
-            yadj = 0x78000;
+            yadj = FX32_CONST(120);
             yadj = y + yadj;
             zcopy = z;
             x = mPos.x;
             pos.x = x;
             pos.z = zcopy;
             pos.y = yadj;
-            Spawn(kBlueCoin, 2, pos, 0, mAreaId, -1);
+            Spawn(kBlueCoin, 2, pos, 0, mAreaId, -1); /* spawnParam */
             PoofDust();
         } else {
             if (IsActorID(this, kBigMrI)) {
-                unsigned char star = (param1 & 0xf);
-                UntrackAndSpawnStar(mStarTrackID, star, mPos, 4);
+                unsigned char star = (param1 & EYKN_PARAM_MASK);
+                UntrackAndSpawnStar(mStarTrackID, star, mPos, EYKN_STAR_SPAWN_KIND);
                 Particle::System::NewSimple(kPtclTriplePoofA, mPos.x, mPos.y, mPos.z);
                 Particle::System::NewSimple(kPtclTriplePoofB, mPos.x, mPos.y, mPos.z);
                 Particle::System::NewSimple(kPtclTriplePoofC, mPos.x, mPos.y, mPos.z);
@@ -448,9 +468,9 @@ int daEykn_c::St_Die_Init()
     short diff = mAngle.y - mTurnRefAngleY;
     mHorzSpeed = diff;
     if (mHorzSpeed > 0)
-        mDeathSpinSpeed = 0x2500;
+        mDeathSpinSpeed = EYKN_DEATH_SPIN_SPEED;
     else
-        mDeathSpinSpeed = -0x2500;
+        mDeathSpinSpeed = -EYKN_DEATH_SPIN_SPEED;
     mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mAnmModel.speed = FX32_CONST(2.5);
@@ -461,7 +481,7 @@ int daEykn_c::St_Die_Init()
     PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mStateID = STATE_DIE;
-    mWobbleAmp = 0x500;
+    mWobbleAmp = EYKN_WOBBLE_AMP;
     return 1;
 }
 
@@ -496,14 +516,14 @@ int daEykn_c::St_Attack_Main()
 
     Vec3_HorzAngle(&mPos, &target1);
     ang = Vec3_VertAngle(&mPos, &target1);
-    UpdateAngle(mAngle.x, ang, 2, DEG(4.395));
+    UpdateAngle(mAngle.x, ang, 2, DEG(4.395)); /* third argument of UpdateAngle */
     ang = Vec3_HorzAngle(&mPos, &target1);
-    UpdateAngle(mAngle.y, ang, 2, DEG(12.634));
+    UpdateAngle(mAngle.y, ang, 2, DEG(12.634)); /* third argument of UpdateAngle */
 
     if ((s16)(mAngle.y - mTurnRefAngleY) == 0) {
         if (DecIfAbove0_Byte(&mShotTimer) == 0 && StartEyeAnim() != 0)
-            mShotTimer = 83;
-        mUnusedTimer = 0xf0;
+            mShotTimer = EYKN_SHOT_DELAY;
+        mUnusedTimer = EYKN_UNUSED_TIMER_START;
     }
 
     if (mSubState == BLINK_STEP_DONE) {
@@ -515,7 +535,7 @@ int daEykn_c::St_Attack_Main()
         pl2 = mTarget;
         py2 = pl2->mPos.y;
         pz2 = pl2->mPos.z;
-        yoff2 = py2 + 0x4b000;
+        yoff2 = py2 + FX32_CONST(75);
         target2.x = pl2->mPos.x;
         target2.y = yoff2;
         target2.z = pz2;
@@ -533,7 +553,7 @@ int daEykn_c::St_Attack_Main()
             pos.x = px;
             pos.y = mPos.y;
             pz = mPos.z;
-            round = 0x800;
+            round = 0x800; /* local `round`, the ring size argument below */
             pos.z = pz;
 
             {
@@ -561,8 +581,8 @@ int daEykn_c::St_Attack_Main()
             Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
             PlayBank3SoundAt(NCS_SE_SCT_EYE_SHOT, &mCamSpacePos);
             mCircleTimer = kCircleFrames;
-            mUnusedTimer = 0xf0;
-            mShotTimer = 83;
+            mUnusedTimer = EYKN_UNUSED_TIMER_START;
+            mShotTimer = EYKN_SHOT_DELAY;
             mCircleAngle = 0;
             ResetEyeAnim();
         }
@@ -579,7 +599,7 @@ int daEykn_c::St_Attack_Main()
         p3 = mTarget;
         y3 = p3->mPos.y;
         z3 = p3->mPos.z;
-        yoff3 = y3 + 0x8c000;
+        yoff3 = y3 + FX32_CONST(140);
         target3.x = p3->mPos.x;
         target3.y = yoff3;
         target3.z = z3;
@@ -601,7 +621,7 @@ int daEykn_c::St_Attack_Main()
 
 int daEykn_c::St_Attack_Init()
 {
-    mUnusedTimer = 0xf0;
+    mUnusedTimer = EYKN_UNUSED_TIMER_START;
     mShotTimer = 0;
     mCircleAngle = 0;
     mStateID = STATE_ATTACK;
@@ -612,7 +632,7 @@ int daEykn_c::St_Attack_Init()
 /* State 0 exec: level out, keep turning, and look for a player. */
 int daEykn_c::St_Wait_Main()
 {
-    ApproachLinear(mAngle.x, 0, 0x320);
+    ApproachLinear(mAngle.x, 0, EYKN_LEVEL_OUT_STEP);
     mAngle.y = mAngle.y + mHorzSpeed;
     LookForPlayer();
     CheckAttacks();
@@ -623,8 +643,8 @@ int daEykn_c::St_Wait_Main()
 int daEykn_c::St_Wait_Init()
 {
     short v = mAngle.y - mTurnRefAngleY;
-    if (v >= 0) mHorzSpeed = 0xc8;
-    else mHorzSpeed = -0xc8;
+    if (v >= 0) mHorzSpeed = EYKN_TURN_SPEED;
+    else mHorzSpeed = -EYKN_TURN_SPEED;
     ResetEyeAnim();
     mTarget = 0;
     mStateID = STATE_WAIT;
@@ -652,7 +672,7 @@ s32 daEykn_c::CleanupResources()
     UnloadBlueCoinModel();
     gAbukuModelFile.Release();
     gEyknModelFile.Release();
-    for (s32 i = 0; i < 2; ++i) {
+    for (s32 i = 0; i < EYKN_NUM_TEXTURE_SEQUENCES; ++i) {
         gEyknTextureSequenceFiles[i]->Release();
     }
     gEyknDeathAnimationFilePtr->Release();
@@ -694,7 +714,7 @@ s32 daEykn_c::InitResources()
     (&mAnmModel)->SetFile(bmd, 1, 1);
 
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < EYKN_NUM_TEXTURE_SEQUENCES; i++) {
         SharedFilePtr *seq = gEyknTextureSequenceFiles[i];
         dExtAnmTexPat_c::LoadFile(*seq);
         BMD_File *bmd2 = (BMD_File *)gEyknModelFile.filePtr;
@@ -729,8 +749,8 @@ s32 daEykn_c::InitResources()
             dActor_c::mScale.z = FX32_CONST(2);
             mScale = FX32_CONST(2.0);
             {
-                unsigned char starID = (param1 & 0xf);
-                mStarTrackID = TrackStar(starID, 2);
+                unsigned char starID = (param1 & EYKN_PARAM_MASK);
+                mStarTrackID = TrackStar(starID, EYKN_STAR_MARKER);
             }
         }
     }

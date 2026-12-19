@@ -59,6 +59,20 @@ enum { VARIANT_DROPS_ITEM = 0, VARIANT_KEEPS_HEADING = 3, VARIANT_COIN_DROP = 4 
 /* dCc_c::hitFlags bit, per the table in dCc_c.h. */
 enum { HIT_MEGA_CHARACTER = 0x10 };
 
+#define FPKN_DROP_ROLLS 10 /* a random 0..9 */
+#define FPKN_DROP_THRESHOLD 4 /* rolls of 4 or more drop nothing here */
+#define FPKN_NUM_CAP_CHARS 3 /* every character before SAVE_CHAR_YOSHI, who has no cap */
+#define FPKN_CAP_SPAWN_KIND 0xb /* low byte of the cap's spawnParam, the character is in the byte above */
+#define FPKN_POS_SHIFT 3
+#define FPKN_SHADOW_ALPHA 0xf
+#define FPKN_KILL_MODE 2 /* last argument of UpdateKillByWallOrGround */
+#define FPKN_KILL_RESULT_HIT 2 /* the result value that triggers the dust below */
+#define FPKN_BALL_CLEAR_FLAGS 0x10000001 /* profile bit 0x10000000 and MFLAG bit 0 (clip behavior), consumer unrecovered */
+#define FPKN_DEATH_FRAMES 30
+#define FPKN_ACCEL_STEP 0x999
+#define FPKN_TURN_STEP 0x200
+#define FPKN_VARIANT_MASK 7
+
 /* Per-variant trail height and the two particle ids. mVariant is param1 & 7;
    the retail tables hold the five values the fireball actually indexes. */
 const s32 sTrailParticleByVariant[5] = {0xa0, 0x105, 0x7f, 0xa0, 0xaf};
@@ -78,7 +92,7 @@ daFPknBall_c::~daFPknBall_c() {}
  * its velocity words. Called when a variant-4 ball ends by range or water. */
 void daFPknBall_c::TryDropCoin() {
     dActor_c *coin;
-    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 >= 4)
+    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % FPKN_DROP_ROLLS >= FPKN_DROP_THRESHOLD)
         return;
     coin = dActor_c::Spawn(ACTOR_COIN, 0, mPos, 0, mAreaId, -1);
     if (coin != 0) {
@@ -94,8 +108,8 @@ void daFPknBall_c::TryDropCoin() {
  * random unlocked character 0..2 and sets Bowser's mCapActorAlive. If none
  * of that happens, a roll below 4 spawns a coin as TryDropCoin does. */
 void daFPknBall_c::TryDropItem() {
-    u8 roll = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10);
-    if (roll >= 4) {
+    u8 roll = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % FPKN_DROP_ROLLS);
+    if (roll >= FPKN_DROP_THRESHOLD) {
         if (ClosestWithActorID(ACTOR_FPAKUN_BALL) != 0)
             return;
     }
@@ -108,22 +122,22 @@ void daFPknBall_c::TryDropItem() {
             int c;
             int idx;
             int unlocked = 0;
-            for (c = 0; c < 3; c++) {
+            for (c = 0; c < FPKN_NUM_CAP_CHARS; c++) {
                 if (SaveData::IsCharacterUnlocked(c) != 0) {
-                    unlocked = (unlocked | (1 << c)) & 0xff;
+                    unlocked = (unlocked | (1 << c)) & 0xff; /* keeps the byte */
                 }
             }
             do {
-                idx = ((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 3;
+                idx = ((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % FPKN_NUM_CAP_CHARS;
             } while ((unlocked & (1 << idx)) == 0);
-            if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, (idx << 8) | 0xb, mPos, &mAngle, mAreaId,
+            if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, (idx << 8) | FPKN_CAP_SPAWN_KIND, mPos, &mAngle, mAreaId,
                                 -1) != 0) {
                 koopa->mCapActorAlive = 1;
                 return;
             }
         }
     }
-    if (roll >= 4)
+    if (roll >= FPKN_DROP_THRESHOLD)
         return;
     {
         dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 0, mPos, 0, mAreaId, -1);
@@ -156,10 +170,10 @@ void daFPknBall_c::UpdateVisuals() {
     pos = mPos;
     if (mMirrored != 0)
         pos.x *= -1;
-    Vec3_Asr(&shadowPos, &pos, 3);
+    Vec3_Asr(&shadowPos, &pos, FPKN_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, shadowPos.x, shadowPos.y, shadowPos.z);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(40), FX32_CONST(100), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(40), FX32_CONST(100), FPKN_SHADOW_ALPHA);
 }
 
 int daFPknBall_c::Render() {
@@ -201,9 +215,9 @@ int daFPknBall_c::Behavior() {
             return 1;
     }
 
-    clsnResult = this->UpdateKillByWallOrGround(&mWithMeshClsn, 0, 2);
+    clsnResult = this->UpdateKillByWallOrGround(&mWithMeshClsn, 0, FPKN_KILL_MODE);
     if (clsnResult != 0) {
-        if (clsnResult == 2) {
+        if (clsnResult == FPKN_KILL_RESULT_HIT) {
             dustPos1 = mPos;
             if (mMirrored != 0)
                 dustPos1.x *= -1;
@@ -230,11 +244,11 @@ int daFPknBall_c::Behavior() {
             if (hitActor != 0) {
                 if (mdCcAc_c.hitFlags & HIT_MEGA_CHARACTER) {
                     /* Knocked away from the hitter: a short hop into death state 8. */
-                    mFlags &= ~0x10000001;
+                    mFlags &= ~FPKN_BALL_CLEAR_FLAGS;
                     mPrevAngle.y = Vec3_HorzAngle(&((dActor_c *)hitActor)->mPos, &mPos);
                     mHorzSpeed = FX32_CONST(10);
                     mSpeed.y = FX32_CONST(40);
-                    mDeathTimer = 30;
+                    mDeathTimer = FPKN_DEATH_FRAMES;
                     mSpinRateX = 0;
                     mSpinRateY = 0;
                     mSpinRateZ = 0;
@@ -277,8 +291,8 @@ int daFPknBall_c::Behavior() {
     }
 
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    if (ApproachLinear(mHorzSpeed, mTargetSpeed, 0x999) != 0) {
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x200);
+    if (ApproachLinear(mHorzSpeed, mTargetSpeed, FPKN_ACCEL_STEP) != 0) {
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, FPKN_TURN_STEP);
     }
 
     /* mPrevAngle.y is the heading (ApproachLinear steers it toward
@@ -332,7 +346,7 @@ int daFPknBall_c::InitResources() {
     mUnusedAngle = 0;
     mDistanceFlown = 0;
     mMaxDistance = FX32_CONST(1500);
-    mVariant = param1 & 7;
+    mVariant = param1 & FPKN_VARIANT_MASK;
     mTrailEffect = 0;
     mSparkEffect = 0;
     {
