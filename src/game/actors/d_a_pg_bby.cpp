@@ -20,6 +20,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define PG_BBY_MSG_STATE_EATEN_UPDATE 0xb2
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PG_BBY_POS_SHIFT 3
 
@@ -395,7 +398,7 @@ int daPgBby_c::StateEatenUpdate()
     }
     case 1:
     {
-        if (mCarrier->ShowMessage(*this, 0xb2, 0, 0, 0)) {
+        if (mCarrier->ShowMessage(*this, PG_BBY_MSG_STATE_EATEN_UPDATE, 0, 0, 0)) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
             mSubState++;
         }

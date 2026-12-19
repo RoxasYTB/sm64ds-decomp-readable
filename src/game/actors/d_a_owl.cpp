@@ -41,6 +41,9 @@ enum daOwl_c_AssetId {
 
 #include "decl_common.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OWL_MSG_UPDATE_HOVER 0xa2
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OWL_POS_SHIFT 3
 
@@ -281,7 +284,7 @@ int daOwl_c::UpdateHover() {
                 u16 busy = player->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE;
                 if (busy == 0) {
                     if (player->StartTalk(*this, 1) != 0) {
-                        if (mTalkTarget->ShowMessage(*this, 0xa2, &mPos, 0, 0) == 1) {
+                        if (mTalkTarget->ShowMessage(*this, OWL_MSG_UPDATE_HOVER, &mPos, 0, 0) == 1) {
                             PlayBank3SoundAtPosition(NCS_SE_OWL_VOICE, &mCamSpacePos);
                             mTalkState = TALK_TALKING;
                             ChangeState(OWL_STATE_TALK);

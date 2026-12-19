@@ -23,6 +23,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "player_talk_ids.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define PEACH_MSG_STATE3 0xd0
+
 /* Opacity (0..31) of the drop shadow. */
 #define PEACH_SHADOW_ALPHA 15
 
@@ -244,7 +247,7 @@ int daPeach_c::State3() {
             msgPos.y = mPos.y;
             msgPos.z = mPos.z;
             msgPos.y = msgPos.y + FX32_CONST(160);
-            if (mTalkPlayer->ShowMessage(*this, 0xd0, &msgPos, 0, 0) != 0)
+            if (mTalkPlayer->ShowMessage(*this, PEACH_MSG_STATE3, &msgPos, 0, 0) != 0)
                 mTalkState += 1;
         }
         break;

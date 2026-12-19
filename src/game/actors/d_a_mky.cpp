@@ -28,6 +28,11 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define MKY_MSG_ST_PUSH_CAGE_MAIN 0xbd
+#define MKY_MSG_ST_STAR_EATEN_MAIN 0xc1
+#define MKY_MSG_ST_STAR_GRABBED_MAIN 0xc0
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MKY_POS_SHIFT 3
 
@@ -546,7 +551,7 @@ int daMky_c::St_PushCage_Main() {
     case PUSH_STEP_TALK: {
         Vector3 sp = this->mPos;
         sp.y += FX32_CONST(80);
-        if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
+        if (player->ShowMessage(*this, MKY_MSG_ST_PUSH_CAGE_MAIN, &sp, 1, 0) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait3AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             this->mAnmModel.SetFlags(ANIM_LOOP);
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
@@ -754,7 +759,7 @@ int daMky_c::St_StarEaten_Main() {
     case STAR_EATEN_STEP_ASK:
         if (Vec3_Dist(&this->mPerchPos, &this->mPos) < FX32_CONST(1300) &&
             this->mPos.y > this->mPerchPos.y - FX32_CONST(300)) {
-            if (this->mPlayer->ShowMessage(*this, 0xc1, 0, 0, 0) != 0) {
+            if (this->mPlayer->ShowMessage(*this, MKY_MSG_ST_STAR_EATEN_MAIN, 0, 0, 0) != 0) {
                 PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                 this->mSubState++;
             }
@@ -929,7 +934,7 @@ int daMky_c::St_StarGrabbed_Main() {
                 msgPos.z = MtxStack::get().t.z;
                 msgPos.y = this->mPos.y + FX32_CONST(100);
 
-                if (this->mPlayer->ShowMessage(*this, 0xc0, &msgPos, 0, 2) != 0) {
+                if (this->mPlayer->ShowMessage(*this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msgPos, 0, 2) != 0) {
                     PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                     this->mSubState++;
                 }

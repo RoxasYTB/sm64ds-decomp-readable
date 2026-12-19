@@ -53,6 +53,9 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define MIP_MSG_STATE_SAVE_TALK_MAIN 0x148
+
 /* Music volume (of 127) while the jingle plays on the sub channel. */
 #define MIP_VOLUME_DUCKED_JINGLE 18
 
@@ -251,7 +254,7 @@ int daMip_c::StateSaveTalkMain()
     state = mActionStep;
     switch (state) {
     case 0:
-        if (player->ShowMessage(*this, 0x148, &vec, 0, 0)) {
+        if (player->ShowMessage(*this, MIP_MSG_STATE_SAVE_TALK_MAIN, &vec, 0, 0)) {
             Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
             mActionStep++;
         }

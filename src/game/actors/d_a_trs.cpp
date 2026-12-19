@@ -67,6 +67,11 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define TRS_MSG_UPDATE_DEFEATED 0xb5
+#define TRS_MSG_UPDATE_DEFEATED_2 0xb4
+#define TRS_MSG_BEHAVIOR 0x15a
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define TRS_POS_SHIFT 3
 /* mOpacity of a fully opaque actor. */
@@ -1867,9 +1872,9 @@ void daTrs_c::UpdateDefeated() {
         }
         found = this->mFoundActor;
         if (found != 0 && ((daTrs_c *)found)->mBooDefeatCount == TRS_BOOS_TO_DEFEAT) {
-            ((daPly_c *)r4)->ShowMessage(*this, 0xb5, &this->mPos, 0, 2);
+            ((daPly_c *)r4)->ShowMessage(*this, TRS_MSG_UPDATE_DEFEATED, &this->mPos, 0, 2);
         } else {
-            ((daPly_c *)r4)->ShowMessage(*this, 0xb4, &this->mPos, 0, 2);
+            ((daPly_c *)r4)->ShowMessage(*this, TRS_MSG_UPDATE_DEFEATED_2, &this->mPos, 0, 2);
         }
         this->mFoundActor = 0;
         this->mSubState++;
@@ -2833,7 +2838,7 @@ int daTrs_c::Behavior()
                 daPly_c *pl = mEatingPlayer;
                 switch (st) {
                 case 0:
-                    if (pl->ShowMessage(*this, 0x15a, 0, 0, 2) != 0) {
+                    if (pl->ShowMessage(*this, TRS_MSG_BEHAVIOR, 0, 0, 2) != 0) {
                         bp = &this->mTalkStep;
                         *bp = (*bp) + 1;
                         PlayBank3SoundAt(NCS_SE_SCT_TEL_MESSAGE, &mCamSpacePos);

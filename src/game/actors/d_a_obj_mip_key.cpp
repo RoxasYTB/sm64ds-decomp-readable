@@ -24,6 +24,9 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OBJ_MIP_KEY_MSG_STATE_CARRIED 0x18b
+
 /* Music volume (of 127) while the jingle plays on the sub channel. */
 #define OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE 18
 
@@ -140,7 +143,7 @@ int daObj_Mip_Key_c::StateCarried() {
         break;
     case TALK_STEP_MESSAGE: {
         int shown;
-        shown = mPlayer->ShowMessage(*this, 0x18b, 0, 1, 0);
+        shown = mPlayer->ShowMessage(*this, OBJ_MIP_KEY_MSG_STATE_CARRIED, 0, 1, 0);
         if (shown == 1) {
             mWaitForTalk = 1;
             mTalkState = TALK_STEP_START_JINGLE;

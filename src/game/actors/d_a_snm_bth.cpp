@@ -14,6 +14,9 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define SNM_BTH_MSG_BEHAVIOR 0xbb
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SNM_BTH_POS_SHIFT 3
 #pragma defer_codegen off
@@ -273,7 +276,7 @@ int daSnmBth_c::Behavior()
             pos.y = mPos.y;
             pos.z = mPos.z;
             pos.y = pos.y + FX32_CONST(300);
-            if (mTalkPlayer->ShowMessage(*this, 0xbb, &pos, 0, 0) == 0) {
+            if (mTalkPlayer->ShowMessage(*this, SNM_BTH_MSG_BEHAVIOR, &pos, 0, 0) == 0) {
                 break;
             }
             mTalkState++;

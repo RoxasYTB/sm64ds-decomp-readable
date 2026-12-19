@@ -44,6 +44,9 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 #include "SaveBlock.h"
 #include "player_talk_ids.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OBJ_C1_HIKARI_MSG_BEHAVIOR 0x192
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_c1_hikari_ActorId {
     ACTOR_PLAYER = 191,
@@ -118,7 +121,7 @@ int daObjC1Hikari_c::Behavior() {
         case PLAYER_TALK_STARTING:
             if (ApproachLinear(p->mAngle.y, mAngle.y + DEG(180), DEG(11.25))) {
                 Message::PrepareTalk();
-                p->ShowMessage(*this, 0x192, &vRes, 0, 0);
+                p->ShowMessage(*this, OBJ_C1_HIKARI_MSG_BEHAVIOR, &vRes, 0, 0);
             }
             break;
         case PLAYER_TALK_ACTIVE:

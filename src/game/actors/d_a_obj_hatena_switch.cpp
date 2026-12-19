@@ -43,6 +43,9 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OBJ_HATENA_SWITCH_MSG_BEHAVIOR 0x183
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HATENA_SWITCH_CLSN_SCALE 0x199
 
@@ -168,7 +171,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 mSoundDelay = 75;
                 if (mAnmModel.Finished() != 0) {
                     Message::PrepareTalk();
-                    player->ShowMessage(*this, 0x183, 0, 1, 2);
+                    player->ShowMessage(*this, OBJ_HATENA_SWITCH_MSG_BEHAVIOR, 0, 1, 2);
                 }
                 break;
             case PLAYER_TALK_ACTIVE:
