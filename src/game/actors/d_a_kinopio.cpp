@@ -44,6 +44,24 @@
 
 /* mOpacity of a fully opaque actor. */
 #define KINOPIO_OPACITY_FULL 0xff
+#define KINOPIO_OPACITY_FAR 60 /* mTargetOpacity when the player is too far or not in front */
+#define KINOPIO_OPACITY_STEP 6 /* ApproachLinear2 step of mOpacity */
+#define KINOPIO_HEAD_JOINT 5 /* the head joint of mAnmModel */
+#define KINOPIO_CAP_OFFSET_Z (-FX32_CONST(0.625)) /* the cap's z offset from the head joint */
+#define KINOPIO_HEAD_YAW_STEP 0x250 /* ApproachLinear step of the head yaw, angle units (about 3.3 degrees) */
+#define KINOPIO_ALL_RABBITS_CAUGHT 0x1c /* NumRabbitsCaught result that selects the final message */
+#define KINOPIO_MSG_ALL_RABBITS_CAUGHT 0x134 /* said when NumRabbitsCaught() == KINOPIO_ALL_RABBITS_CAUGHT */
+#define KINOPIO_MSG_RABBITS_MISSING 0x133 /* said for any other non-zero rabbit count */
+#define KINOPIO_MSG_CAP_BASE 0xb0a /* first cap-returning message; the player's param1 is added */
+#define KINOPIO_STAR_PARAM_FLAG 0x20 /* or-ed into the star's spawnParam */
+#define KINOPIO_CAP_TYPE_TAKEN 0x13 /* OBJ_MARIO_CAP type 19: starts in the taken state (follows the player) */
+#define KINOPIO_CAP_TYPE_DORMANT 0xd /* OBJ_MARIO_CAP type 13: does nothing until Toad hands it over */
+#define KINOPIO_CAP_CHARACTER_SHIFT 8 /* the cap's mModelIndex is param bits 8..11 */
+#define KINOPIO_MSG_UNSET 0xffff /* mMessageID value for 'unset', replaced by 0 */
+#define KINOPIO_MSG_STAR_0 0xaf5 /* messages that ask for the first, second and third star requirement */
+#define KINOPIO_MSG_STAR_1 0xaf7
+#define KINOPIO_MSG_STAR_2 0xaf9
+#define KINOPIO_BGM_RATE FX32_CONST(7.1333) /* Sound::PlaySub's fx32 argument for NCS_BGM_KINOPIO */
 
 /* Opacity (0..31) of the drop shadow. */
 #define KINOPIO_SHADOW_ALPHA 15
@@ -129,21 +147,21 @@ int daKinopio_c::GetMessageID() {
     if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
         int state = NumRabbitsCaught();
         switch (state) {
-        case 0x1c:
-            return 0x134;
+        case KINOPIO_ALL_RABBITS_CAUGHT:
+            return KINOPIO_MSG_ALL_RABBITS_CAUGHT;
         case 0: {
             int message = ObjectMessageIDToActualMessageID(messageID);
             int sum = message + player->param1;
             return (u16)sum;
         }
         default:
-            return 0x133;
+            return KINOPIO_MSG_RABBITS_MISSING;
         }
     }
 
     if (mVariant == 1 && IsCapHeldByToad() != 0) {
         int playerParam = player->param1;
-        int message = 0xb0a;
+        int message = KINOPIO_MSG_CAP_BASE;
         message += playerParam;
         return ObjectMessageIDToActualMessageID((u16)message);
     }
@@ -208,7 +226,7 @@ void daKinopio_c::St_Talk_Main()
                 starPos.z = mPos.z;
                 starPos.y += FX32_CONST(200);
                 dActor_c::Spawn(
-                    ACTOR_STAR, mStarID | 0x20, starPos, 0, mAreaId, -1);
+                    ACTOR_STAR, mStarID | KINOPIO_STAR_PARAM_FLAG, starPos, 0, mAreaId, -1);
                 mMessageID++;
             }
         }
@@ -223,15 +241,15 @@ void daKinopio_c::St_Talk_Main()
                 mCapUniqueID = 0;
                 SpawnSoundObj(1);
                 {
-                    u32 param = 0x13;
-                    param |= player->mCharacter << 8;
+                    u32 param = KINOPIO_CAP_TYPE_TAKEN;
+                    param |= player->mCharacter << KINOPIO_CAP_CHARACTER_SHIFT;
                     dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, playerPos, 0, mAreaId, -1);
                 }
             }
         }
     }
 
-    if (Sound::PlaySub(NCS_BGM_KINOPIO, SOUND_VOLUME_MAX, 0, 0x7222, 0) == 0)
+    if (Sound::PlaySub(NCS_BGM_KINOPIO, SOUND_VOLUME_MAX, 0, KINOPIO_BGM_RATE, 0) == 0)
         return;
     Message::EndTalk();
     SetState(STATE_WAIT);
@@ -279,7 +297,7 @@ void daKinopio_c::RunState()
     (this->*sKinopioStates[index].main)();
 }
 
-/* transforms[5] is the head bone. */
+/* transforms[KINOPIO_HEAD_JOINT] is the head bone. */
 void daKinopio_c::UpdateModelPose()
 {
     Matrix4x3 *dst;
@@ -292,10 +310,10 @@ void daKinopio_c::UpdateModelPose()
     mAnmModel.mat4x3.t.y = (mPos.y + FX32_CONST(4)) >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 
-    gScratchMtx = mAnmModel.data.transforms[5];
+    gScratchMtx = mAnmModel.data.transforms[KINOPIO_HEAD_JOINT];
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mHeadYaw);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mHeadPitch);
-    mAnmModel.data.transforms[5] = gScratchMtx;
+    mAnmModel.data.transforms[KINOPIO_HEAD_JOINT] = gScratchMtx;
 
     id = mCapUniqueID;
     if (id != 0) {
@@ -304,11 +322,11 @@ void daKinopio_c::UpdateModelPose()
             capPos.x = 0;
             capPos.y = 0;
             capPos.z = 0;
-            dst = &mAnmModel.data.transforms[5];
+            dst = &mAnmModel.data.transforms[KINOPIO_HEAD_JOINT];
             MTX_Concat43(dst, &mAnmModel.mat4x3, &mCapTransform);
 
             gScratchMtx = mCapTransform;
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(4), -0xa00);
+            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(4), KINOPIO_CAP_OFFSET_Z);
             Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -DEG(22.5), 0, 0);
             mCapTransform = gScratchMtx;
 
@@ -410,7 +428,7 @@ int daKinopio_c::Behavior()
         if (horzDist < FX32_CONST(400))
             mTargetOpacity = KINOPIO_OPACITY_FULL;
         else
-            mTargetOpacity = 60;
+            mTargetOpacity = KINOPIO_OPACITY_FAR;
 
         if (horzDist < threshold && AngleDiff(yawToPlayer, mAngle.y) < DEG(67.5)) {
             mHeadYawTarget = (s16)(yawToPlayer - mAngle.y);
@@ -424,7 +442,7 @@ int daKinopio_c::Behavior()
             mHeadPitchTarget = 0;
         }
     } else {
-        mTargetOpacity = 60;
+        mTargetOpacity = KINOPIO_OPACITY_FAR;
     }
 
     {
@@ -438,10 +456,10 @@ int daKinopio_c::Behavior()
     if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
         mTargetOpacity = KINOPIO_OPACITY_FULL;
 
-    ApproachLinear(mHeadYaw, mHeadYawTarget, 0x250);
+    ApproachLinear(mHeadYaw, mHeadYawTarget, KINOPIO_HEAD_YAW_STEP);
     ApproachLinear(mHeadPitch, mHeadPitchTarget, DEG(1.40625));
 
-    ApproachLinear2(mOpacity, mTargetOpacity, 6);
+    ApproachLinear2(mOpacity, mTargetOpacity, KINOPIO_OPACITY_STEP);
 
     mAnmModel.Advance();
 
@@ -488,7 +506,7 @@ int daKinopio_c::InitResources()
     mMessageID = param1;
     mStarID = (u8)mAngle.x;
     mVariant = (u8)(mAngle.x >> 8);
-    if (mMessageID == 0xffff)
+    if (mMessageID == KINOPIO_MSG_UNSET)
         mMessageID = 0;
     mCapUniqueID = 0;
     if (mVariant == 1) {
@@ -498,8 +516,8 @@ int daKinopio_c::InitResources()
         if (IsCapHeldByToad() != 0) {
             daPly_c *player = ClosestPlayer();
             if (player != 0) {
-                u32 param = 0xd;
-                param |= player->mCharacter << 8;
+                u32 param = KINOPIO_CAP_TYPE_DORMANT;
+                param |= player->mCharacter << KINOPIO_CAP_CHARACTER_SHIFT;
                 dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, mPos, 0, mAreaId, -1);
                 if (spawned != 0)
                     mCapUniqueID = spawned->uniqueID;
@@ -509,9 +527,9 @@ int daKinopio_c::InitResources()
     if (mStarID != STAR_ID_NONE) {
         u16 message = mMessageID;
         switch (message) {
-        case 0xaf5: mStarReqIndex = 0; break;
-        case 0xaf7: mStarReqIndex = 1; break;
-        case 0xaf9: mStarReqIndex = 2; break;
+        case KINOPIO_MSG_STAR_0: mStarReqIndex = 0; break;
+        case KINOPIO_MSG_STAR_1: mStarReqIndex = 1; break;
+        case KINOPIO_MSG_STAR_2: mStarReqIndex = 2; break; /* third entry of sStarRequirements */
         }
         if (IsStarCollectedInCurLevel(mStarID) != 0 ||
             NumStars() < sStarRequirements[mStarReqIndex]) {
