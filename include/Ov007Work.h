@@ -144,9 +144,25 @@ typedef struct Ov007Work {
 
 /* The answers of the yes/no window (Choice_Open, Choice_GetResult). */
 enum ChoiceResult {
+    CHOICE_OPEN = 1, /* the window is open and unanswered */
     CHOICE_YES = 2,
     CHOICE_NO = 3
 };
+
+/* MessageWindow_Open's kinds, by the callers that open them. */
+#define MSGWIN_NONE                0
+#define MSGWIN_FILES_FAILED        1  /* the save-error dialog: a file read failed */
+#define MSGWIN_MINIGAMES_FAILED    2  /* ... or the minigame read failed */
+#define MSGWIN_EMPTY_FILE          3  /* the picked file is empty */
+#define MSGWIN_COPYING             4
+#define MSGWIN_COPY_DONE           5
+#define MSGWIN_COPY_FAILED_FILE_A  6  /* + target slot */
+#define MSGWIN_COPY_FAILED_FILE_B  7
+#define MSGWIN_COPY_FAILED_FILE_C  8
+#define MSGWIN_COPY_CONFIRM        9  /* yes/no: overwrite the target file */
+#define MSGWIN_ERASING             10
+#define MSGWIN_ERASE_DONE          11
+#define MSGWIN_ERASE_CONFIRM       12 /* yes/no: erase the file */
 
 /* A save-command answer (Ov007Work::callback, FileSelect_UpdateCopy and
  * FileSelect_UpdateErase): 2 means the card failed, and the menu halts. */

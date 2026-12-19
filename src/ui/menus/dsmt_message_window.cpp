@@ -59,11 +59,13 @@
 #include "nitro/gx/gx_load.h"
 #include "Ov007Sprite.h"
 #include "Ov007Settings.h"
+#include "Ov007Work.h"
 #include "nitro/mi/memory.h"
 #include "menu_sound_ids.h"
 
 #define MENU_GLYPH_SPACE      0x4d /* the 4-pixel space */
 #define MENU_GLYPH_UNKNOWN    0x47 /* the dash drawn for "no slot" */
+#define MENU_UNKNOWN_DASHES   5    /* how many of them */
 #define MENU_STRING_BREAK     0xfd /* line break inside a message string */
 #define MENU_STRING_END       0xff /* string terminator */
 #define MENU_SPACE_WIDTH      4
@@ -74,6 +76,81 @@
 #define MENU_SLOT_HEADING_MSG 0x1f63
 #define MENU_MSG_RANGE_LAST   0x1f40 /* ids from here on use the last range-table entry */
 #define MENU_SCREEN_BYTES     0x600  /* one 32x24 BG screen map */
+#define MENU_TEXT_SCREEN_ROWS 24     /* rows of that screen map */
+#define MENU_TEXT_PALETTE     0xf    /* BG palette the text tiles use */
+#define MENU_FONT_PLTT_OFFSET 0x1f6  /* byte offset of colours 0xb..0xf of palette 15, the text colours */
+#define MENU_FONT_PLTT_SIZE   10     /* bytes loaded there */
+#define MENU_STRING_MAX       0x100  /* longest line DrawString lays out */
+#define MENU_NUMBER_DIGITS    3
+#define MENU_TILE_ROWS        8      /* pixel rows of a tile */
+#define MENU_TILE_WORDS       8      /* words of a 4bpp tile */
+#define MENU_PLANE_ROWS       0x17   /* tile rows of one text plane */
+#define MENU_PLANE_ROW_WORDS  0x100  /* words of one tile row of a plane */
+#define MENU_PLANE_ROW_BYTES  0x400  /* bytes of one tile row of a plane */
+#define MENU_BOARD_ROWS       0x24   /* tile rows of the record board plane */
+#define MENU_PLANE_BOARD      2      /* the off-screen plane DrawRecordBoard draws into */
+#define MENU_GLYPH_ONE        1      /* digit one: drawn 2 pixels in */
+#define MENU_ONE_KERN         2
+
+/* Text colours (gTextColorMasks index; palette 15). */
+#define MENU_TEXT_COLOR_SELECTED   0xb /* the file-select header's lit option */
+#define MENU_TEXT_COLOR_UNSELECTED 0xc /* its dimmed option */
+#define MENU_TEXT_COLOR_ICON       0xd /* star and coin glyphs */
+#define MENU_TEXT_COLOR_DEFAULT    0xe
+#define MENU_TEXT_COLOR_WINDOW     0xf /* the message window's text */
+
+/* Glyphs the record board draws. */
+#define MENU_GLYPH_COIN  0xee
+#define MENU_GLYPH_TIMES 0xef
+#define MENU_GLYPH_STAR  0xf0
+
+/* DrawString's alignment modes: the column is the start, middle or end of the line. */
+#define MENU_STRING_CENTER 0
+#define MENU_STRING_LEFT   1
+#define MENU_STRING_RIGHT  2
+
+/* Record board layout (MenuText_DrawRecordBoard): lines of the board and the columns, px. */
+#define BOARD_LINES            18
+#define BOARD_LINE_HEADING     0
+#define BOARD_LINE_SUBHEADS    1
+#define BOARD_LINE_LEVEL_1D    0x11
+#define BOARD_FIRST_COURSE_LINE 2
+#define BOARD_COURSES_PER_SLOT 0xf
+#define BOARD_COL_HEADING      0x5d
+#define BOARD_COL_SUBHEAD_LEFT 0x30
+#define BOARD_COL_RIGHT        0xc0 /* the right-hand heading, and the coin record */
+#define BOARD_COL_LEVEL_1D     0xc
+#define BOARD_COL_COURSE       6
+#define BOARD_COL_STARS        0x9c
+#define BOARD_MAX_STARS_SHOWN  7    /* the per-course star count is clamped to this */
+/* Course record bytes in a slot's records: three tables of one byte per slot and course. */
+#define BOARD_OFFSET_STARS      0x11
+#define BOARD_OFFSET_COINS      0x3e
+#define BOARD_OFFSET_FIRST_STAR 0x6b
+/* Message ids the board prints. */
+#define BOARD_MSG_SUBHEAD_LEFT      0x1f57
+#define BOARD_MSG_SUBHEAD_RIGHT     0x1f58
+#define BOARD_MSG_SUBHEAD_RIGHT_ALT 0x1f62
+#define BOARD_MSG_LEVEL_1D          0x13b0
+#define BOARD_MSG_FIRST_COURSE      0x1388
+#define MENU_MSG_BACKLIGHT_ON       0x1f51
+#define MENU_MSG_BACKLIGHT_OFF      0x1f52
+
+/* The sound/backlight header (DrawSoundAndBacklightText): columns and lines. */
+#define HEADER_SOUND_COL     0xac
+#define HEADER_SOUND_LINE    4
+#define HEADER_BACKLIGHT_ON_COL  0x8c
+#define HEADER_BACKLIGHT_OFF_COL 0xcc
+#define HEADER_BACKLIGHT_LINE    0xa
+
+/* Message window frame sizes by kind group, px (the position is in MessageWindow_Open). */
+#define MSGWIN_NOTICE_WIDTH   192
+#define MSGWIN_NOTICE_HEIGHT  88  /* kinds 1, 2, 6, 7, 8 */
+#define MSGWIN_PROGRESS_HEIGHT 64 /* kinds 3, 4, 5, 10, 11 (same width) */
+#define MSGWIN_CHOICE_WIDTH   200
+#define MSGWIN_CHOICE_HEIGHT  104 /* kinds 9 and 12 */
+#define MSGWIN_TEXT_SCALE     0xaf0 /* open amount (Q12) from which the text is drawn, and below which it is wiped */
+#define MSGWIN_HOLD_FRAMES    60
 /* Tile ids in gMessageWindowFrameTiles (0xffff: not drawn). */
 #define FRAME_TILE_NONE          0xffff
 #define FRAME_TILE_TOP_LEFT      0
@@ -208,8 +285,8 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     int shift;
 
     pal = gMenuTextColor;
-    if (glyph == 0xf0 || glyph == 0xee)
-        pal = 0xd;
+    if (glyph == MENU_GLYPH_STAR || glyph == MENU_GLYPH_COIN)
+        pal = MENU_TEXT_COLOR_ICON;
 
     if (glyph == MENU_GLYPH_SPACE) {
         gMenuTextColumn += MENU_SPACE_WIDTH;
@@ -219,8 +296,8 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     w = GlyphWidth(glyph);
 
     adj = 0;
-    if (glyph == 1)
-        adj += 2;
+    if (glyph == MENU_GLYPH_ONE)
+        adj += MENU_ONE_KERN;
     w -= adj;
     pos = gMenuTextColumn + adj;
     gMenuTextColumn = pos;
@@ -248,11 +325,11 @@ void MenuText_DrawGlyph(int plane, int glyph) {
             /* Both halves index the const keep-mask table directly; the
                compiler shares the one load. A `mask` local hoists the
                complement out of the loop instead (0x174). */
-            u32 *d2 = (dst + 8);
+            u32 *d2 = (dst + MENU_TILE_WORDS);
             *d2 = (*d2 & ~gGlyphKeepMasks[rem]) | (s >> (32 - shift));
         }
         dst++;
-        if (i == 7) {
+        if (i == MENU_TILE_ROWS - 1) {
             dst += MENU_TILE_PAIR_WORDS;
             src += MENU_TILE_PAIR_WORDS;
         }
@@ -277,7 +354,7 @@ void MenuText_RepeatGlyph(int plane, int glyph, int n) {
  * starting column; 0xfd ends a line (the next starts two tile rows down) and
  * 0xff ends the string. */
 void MenuText_DrawString(int plane, u8 *s, int mode) {
-    u8 buf[0x100];
+    u8 buf[MENU_STRING_MAX];
     int newline;
     int x0;
     int n;
@@ -316,13 +393,13 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
         }
         if (flush) {
             switch (mode) {
-            case 1:
+            case MENU_STRING_LEFT:
                 gMenuTextColumn = x0;
                 break;
-            case 0:
+            case MENU_STRING_CENTER:
                 gMenuTextColumn = x0 - width / 2;
                 break;
-            case 2:
+            case MENU_STRING_RIGHT:
                 gMenuTextColumn = x0 - width;
                 break;
             }
@@ -332,7 +409,7 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
         }
         if (newline) {
             gMenuTextColumn = x0;
-            gMenuTextLine += 2;
+            gMenuTextLine += 2; /* the next line starts two tile rows down */
         }
         s++;
     } while (cont);
@@ -347,9 +424,9 @@ void MenuText_DrawNumber(int plane, int value) {
     int count;
     char *p;
     saved = gMenuTextColumn;
-    count = Math_SplitDigits(value, 3, buf, 10);
-    p = buf + 2;
-    for (i = 2; i >= 0; i--) {
+    count = Math_SplitDigits(value, MENU_NUMBER_DIGITS, buf, 10); /* decimal */
+    p = buf + MENU_NUMBER_DIGITS - 1;
+    for (i = MENU_NUMBER_DIGITS - 1; i >= 0; i--) {
         if (*p >= 0)
             MenuText_DrawGlyph(plane, gDigitGlyphs[*p]);
         p--;
@@ -370,7 +447,7 @@ void MenuText_DrawSlotHeading(int plane, int slot) {
         gMenuTextColumn = gMenuTextColumn + MENU_SPACE_WIDTH;
         MenuText_DrawGlyph(plane, gSlotHeadingGlyphs[slot]);
     } else {
-        MenuText_RepeatGlyph(plane, MENU_GLYPH_UNKNOWN, 5);
+        MenuText_RepeatGlyph(plane, MENU_GLYPH_UNKNOWN, MENU_UNKNOWN_DASHES);
     }
 }
 
@@ -458,14 +535,14 @@ void MessageWindow_Create(int camera, int texture, int language) {
         gMessageWindowFill = Sprite_Create(1);
         gMessageWindowFill->depth = FRAME_DEPTH;
         gMessageWindowFill->alpha = FILL_ALPHA;
-        gMessageWindowFill->drawFlags |= 1;
+        gMessageWindowFill->drawFlags |= SPRITE_DRAW_PLAIN;
         gMessageWindowFill->polygonId = FILL_POLYGON_ID;
         gMessageWindowFill->polygonAttr = FILL_POLYGON_ATTR;
         gMessageWindowFrame = Sprite_Create(1);
         gMessageWindowFrame->depth = FRAME_DEPTH;
         gMessageWindowFrame->polygonId = FRAME_POLYGON_ID;
         gMessageWindowFrame->texColor0 = 1;
-        gMessageWindowFrame->drawFlags |= 8;
+        gMessageWindowFrame->drawFlags |= SPRITE_DRAW_TILEMAP;
         gMessageWindowFrame->tilemap = gMessageWindowFrameTiles;
         *gMessageWindowFrame->frames = (void *)texture;
     }
@@ -514,7 +591,7 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
     gMenuTextColumn = 0;
     gMenuTextLine = 0;
 
-    gMenuTextColor = 0xe;
+    gMenuTextColor = MENU_TEXT_COLOR_DEFAULT;
 
     gMenuTextPlanes[0] = (u32 *)plane0;
     gMenuTextPlanes[1] = (u32 *)plane1;
@@ -534,7 +611,7 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
         MI_CpuFillFast(gMenuTextPlanes[2], v3, gMenuTextPlaneSizes[2]);
     }
 
-    BgScreen_FillTileSequence(gMenuTextSourceScreen, 0x18, 0xf);
+    BgScreen_FillTileSequence(gMenuTextSourceScreen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
     MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextMainScreen, MENU_SCREEN_BYTES);
     MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextSubScreen, MENU_SCREEN_BYTES);
 
@@ -544,8 +621,8 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
 
 /* Loads the font palette into both engines' BG palettes. */
 void MenuText_LoadFontPalette(void) {
-    GX_LoadBGPltt(gMenuFontPalette, 0x1f6, 0xa);
-    GXS_LoadBGPltt(gMenuFontPalette, 0x1f6, 0xa);
+    GX_LoadBGPltt(gMenuFontPalette, MENU_FONT_PLTT_OFFSET, MENU_FONT_PLTT_SIZE);
+    GXS_LoadBGPltt(gMenuFontPalette, MENU_FONT_PLTT_OFFSET, MENU_FONT_PLTT_SIZE);
 }
 
 extern "C" void *MenuText_GetMainScreen(void) {
@@ -585,71 +662,71 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
 
     zero = 0;
     MI_CpuFillFast(gMenuTextPlanes[2], zero, gMenuTextPlaneSizes[2]);
-    base15 = slot * 0xf;
-    gMenuTextColor = 0xe;
+    base15 = slot * BOARD_COURSES_PER_SLOT;
+    gMenuTextColor = MENU_TEXT_COLOR_DEFAULT;
 
     boardLine = 0;
     cursorLine = 0;
-    for (; boardLine < 18; boardLine++) {
+    for (; boardLine < BOARD_LINES; boardLine++) {
         gMenuTextLine = cursorLine;
         switch (boardLine) {
-        case 0:
-            gMenuTextColumn = 0x5d;
-            MenuText_DrawSlotHeading(2, slot);
-            MenuText_DrawGlyph(2, 0x4d);
-            MenuText_DrawGlyph(2, 0x4d);
-            MenuText_DrawGlyph(2, 0xf0);
-            MenuText_DrawGlyph(2, 0xef);
-            MenuText_DrawNumber(2, ((Ov007Settings *)records)->starCounts[slot]);
+        case BOARD_LINE_HEADING:
+            gMenuTextColumn = BOARD_COL_HEADING;
+            MenuText_DrawSlotHeading(MENU_PLANE_BOARD, slot);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_SPACE);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_SPACE);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+            MenuText_DrawNumber(MENU_PLANE_BOARD, ((Ov007Settings *)records)->starCounts[slot]);
             break;
-        case 1:
-            gMenuTextColumn = 0x30;
-            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f57)),
+        case BOARD_LINE_SUBHEADS:
+            gMenuTextColumn = BOARD_COL_SUBHEAD_LEFT;
+            MenuText_DrawString(MENU_PLANE_BOARD, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(BOARD_MSG_SUBHEAD_LEFT)),
                                 1);
             if (alt != 0) {
-                gMenuTextColumn = 0xc0;
+                gMenuTextColumn = BOARD_COL_RIGHT;
                 MenuText_DrawString(
-                    2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f62)), 1);
+                    MENU_PLANE_BOARD, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(BOARD_MSG_SUBHEAD_RIGHT_ALT)), MENU_STRING_LEFT);
             } else {
-                gMenuTextColumn = 0xc0;
+                gMenuTextColumn = BOARD_COL_RIGHT;
                 MenuText_DrawString(
-                    2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f58)), 1);
+                    MENU_PLANE_BOARD, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(BOARD_MSG_SUBHEAD_RIGHT)), 1);
             }
             break;
-        case 0x11:
-            gMenuTextColumn = 0xc;
-            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x13b0)),
+        case BOARD_LINE_LEVEL_1D:
+            gMenuTextColumn = BOARD_COL_LEVEL_1D;
+            MenuText_DrawString(MENU_PLANE_BOARD, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(BOARD_MSG_LEVEL_1D)),
                                 1);
-            gMenuTextColumn = 0x9c;
-            MenuText_DrawGlyph(2, 0xf0);
-            MenuText_DrawGlyph(2, 0xef);
-            MenuText_DrawNumber(2, ((Ov007Settings *)records)->bootArgs->level1dStars[slot]);
+            gMenuTextColumn = BOARD_COL_STARS;
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+            MenuText_DrawNumber(MENU_PLANE_BOARD, ((Ov007Settings *)records)->bootArgs->level1dStars[slot]);
             break;
         default: {
-            int row = MenuText_MessageIDToIndex(0x1388);
-            row += boardLine - 2;
+            int row = MenuText_MessageIDToIndex(BOARD_MSG_FIRST_COURSE);
+            row += boardLine - BOARD_FIRST_COURSE_LINE;
             u8 *m = (u8 *)(base15 + *(int *)records);
-            m += boardLine - 2;
-            b8 = m[0x11];
-            bc = m[0x3e];
-            b10 = m[0x6b];
-            gMenuTextColumn = 6;
-            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, row), 1);
-            gMenuTextColumn = 0x9c;
-            MenuText_DrawGlyph(2, 0xf0);
-            MenuText_DrawGlyph(2, 0xef);
-            b8 = (b8 >= 8) ? 7 : b8;
-            MenuText_DrawNumber(2, b8);
-            gMenuTextColumn = 0xc0;
-            MenuText_DrawGlyph(2, 0xee);
-            MenuText_DrawGlyph(2, 0xef);
-            MenuText_DrawNumber(2, bc);
+            m += boardLine - BOARD_FIRST_COURSE_LINE;
+            b8 = m[BOARD_OFFSET_STARS];
+            bc = m[BOARD_OFFSET_COINS];
+            b10 = m[BOARD_OFFSET_FIRST_STAR];
+            gMenuTextColumn = BOARD_COL_COURSE;
+            MenuText_DrawString(MENU_PLANE_BOARD, (u8 *)MessageBank_GetText(0, row), 1);
+            gMenuTextColumn = BOARD_COL_STARS;
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+            b8 = (b8 >= BOARD_MAX_STARS_SHOWN + 1) ? BOARD_MAX_STARS_SHOWN : b8;
+            MenuText_DrawNumber(MENU_PLANE_BOARD, b8);
+            gMenuTextColumn = BOARD_COL_RIGHT;
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_COIN);
+            MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+            MenuText_DrawNumber(MENU_PLANE_BOARD, bc);
             if (b10 != 0)
-                MenuText_DrawGlyph(2, 0xf0);
+                MenuText_DrawGlyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
             break;
         }
         }
-        cursorLine += 2;
+        cursorLine += 2; /* two tile rows a board line */
     }
 }
 
@@ -657,27 +734,27 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
  * planes 1 and 0, 0x17 rows each, clearing what it does not cover. */
 extern "C" void MenuText_ScrollRecordBoard(int n) {
     volatile int z1, z2, z3, z4;
-    if (n < 0x17) {
+    if (n < MENU_PLANE_ROWS) {
         int b, a;
-        a = 0x17 - n;
-        b = 0x24 - a;
-        if (b >= 0x17)
-            b = 0x16;
-        MI_CpuCopyFast(gMenuTextPlanes[2], gMenuTextPlanes[1] + n * 0x100, a * 0x400);
+        a = MENU_PLANE_ROWS - n;
+        b = MENU_BOARD_ROWS - a;
+        if (b >= MENU_PLANE_ROWS)
+            b = MENU_PLANE_ROWS - 1;
+        MI_CpuCopyFast(gMenuTextPlanes[2], gMenuTextPlanes[1] + n * MENU_PLANE_ROW_WORDS, a * MENU_PLANE_ROW_BYTES);
         z1 = 0;
-        MI_CpuFillFast(gMenuTextPlanes[1], z1, n * 0x400);
-        MI_CpuCopyFast(gMenuTextPlanes[2] + a * 0x100, gMenuTextPlanes[0] + 0x100,
-                       b * 0x400);
+        MI_CpuFillFast(gMenuTextPlanes[1], z1, n * MENU_PLANE_ROW_BYTES);
+        MI_CpuCopyFast(gMenuTextPlanes[2] + a * MENU_PLANE_ROW_WORDS, gMenuTextPlanes[0] + MENU_PLANE_ROW_WORDS,
+                       b * MENU_PLANE_ROW_BYTES);
         z2 = 0;
-        MI_CpuFillFast(gMenuTextPlanes[0] + (b + 1) * 0x100, z2, (0x17 - b) * 0x400);
+        MI_CpuFillFast(gMenuTextPlanes[0] + (b + 1) * MENU_PLANE_ROW_WORDS, z2, (MENU_PLANE_ROWS - b) * MENU_PLANE_ROW_BYTES);
     } else {
-        int a = n - 0x16;
+        int a = n - (MENU_PLANE_ROWS - 1);
         z4 = 0;
         MI_CpuFillFast(gMenuTextPlanes[1], z4, gMenuTextPlaneSizes[1]);
         z3 = 0;
-        MI_CpuFillFast(gMenuTextPlanes[0], z3, a * 0x400);
-        MI_CpuCopyFast(gMenuTextPlanes[2], gMenuTextPlanes[0] + a * 0x100,
-                       (0x17 - a) * 0x400);
+        MI_CpuFillFast(gMenuTextPlanes[0], z3, a * MENU_PLANE_ROW_BYTES);
+        MI_CpuCopyFast(gMenuTextPlanes[2], gMenuTextPlanes[0] + a * MENU_PLANE_ROW_WORDS,
+                       (MENU_PLANE_ROWS - a) * MENU_PLANE_ROW_BYTES);
     }
 }
 
@@ -686,37 +763,37 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
  * and 0xc, swapped when backlightOn is clear. */
 void Ov007BootArgs::DrawSoundAndBacklightText() {
     int r;
-    BgScreen_FillTileSequence(gMenuTextSourceScreen, 0x18, 0xf);
-    BgScreen_FillTileSequence(gMenuTextMainScreen, 0x18, 0xf);
+    BgScreen_FillTileSequence(gMenuTextSourceScreen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
+    BgScreen_FillTileSequence(gMenuTextMainScreen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
     {
         volatile int z = 0;
         MI_CpuFillFast(gMenuTextPlanes[0], z, gMenuTextPlaneSizes[0]);
     }
-    gMenuTextColor = 0xb;
-    gMenuTextColumn = 0xac;
-    gMenuTextLine = 4;
+    gMenuTextColor = MENU_TEXT_COLOR_SELECTED;
+    gMenuTextColumn = HEADER_SOUND_COL;
+    gMenuTextLine = HEADER_SOUND_LINE;
     r = MenuText_MessageIDToIndex(gSoundModeMessageIds[this->soundModeItem]);
     r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
-    gMenuTextColumn = 0x8c;
-    gMenuTextLine = 0xa;
+    gMenuTextColumn = HEADER_BACKLIGHT_ON_COL;
+    gMenuTextLine = HEADER_BACKLIGHT_LINE;
     if (this->backlightOn != 0) {
-        gMenuTextColor = 0xb;
+        gMenuTextColor = MENU_TEXT_COLOR_SELECTED;
     } else {
-        gMenuTextColor = 0xc;
+        gMenuTextColor = MENU_TEXT_COLOR_UNSELECTED;
     }
-    r = MenuText_MessageIDToIndex(0x1f51);
+    r = MenuText_MessageIDToIndex(MENU_MSG_BACKLIGHT_ON);
     r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
-    gMenuTextColumn = 0xcc;
-    gMenuTextLine = 0xa;
+    gMenuTextColumn = HEADER_BACKLIGHT_OFF_COL;
+    gMenuTextLine = HEADER_BACKLIGHT_LINE;
     r = gMenuTextColor;
-    if (r == 0xb) {
-        gMenuTextColor = 0xc;
+    if (r == MENU_TEXT_COLOR_SELECTED) {
+        gMenuTextColor = MENU_TEXT_COLOR_UNSELECTED;
     } else {
-        gMenuTextColor = 0xb;
+        gMenuTextColor = MENU_TEXT_COLOR_SELECTED;
     }
-    r = MenuText_MessageIDToIndex(0x1f52);
+    r = MenuText_MessageIDToIndex(MENU_MSG_BACKLIGHT_OFF);
     r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
 }
@@ -726,36 +803,36 @@ void Ov007BootArgs::DrawSoundAndBacklightText() {
  * language, and lays the frame out. */
 extern "C" void MessageWindow_Open(int kind) {
     switch (kind) {
-    case 0:
+    case MSGWIN_NONE:
         return;
-    case 1:
-    case 2:
-    case 6:
-    case 7:
-    case 8:
+    case MSGWIN_FILES_FAILED:
+    case MSGWIN_MINIGAMES_FAILED:
+    case MSGWIN_COPY_FAILED_FILE_A:
+    case MSGWIN_COPY_FAILED_FILE_B:
+    case MSGWIN_COPY_FAILED_FILE_C:
         gMessageWindowFrame->screenX = FX32_CONST(128);
         gMessageWindowFrame->screenY = FX32_CONST(98);
-        gMessageWindowFrame->width = 192;
-        gMessageWindowFrame->height = 88;
+        gMessageWindowFrame->width = MSGWIN_NOTICE_WIDTH;
+        gMessageWindowFrame->height = MSGWIN_NOTICE_HEIGHT;
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 10:
-    case 11:
+    case MSGWIN_EMPTY_FILE:
+    case MSGWIN_COPYING:
+    case MSGWIN_COPY_DONE:
+    case MSGWIN_ERASING:
+    case MSGWIN_ERASE_DONE:
         gMessageWindowFrame->screenX = FX32_CONST(128);
         gMessageWindowFrame->screenY = FX32_CONST(90);
-        gMessageWindowFrame->width = 192;
-        gMessageWindowFrame->height = 64;
-        gMessageWindow.textLine = 0xa;
+        gMessageWindowFrame->width = MSGWIN_NOTICE_WIDTH;
+        gMessageWindowFrame->height = MSGWIN_PROGRESS_HEIGHT;
+        gMessageWindow.textLine = HEADER_BACKLIGHT_LINE; /* first text row (the table below overrides it) */
         break;
-    case 9:
-    case 12:
+    case MSGWIN_COPY_CONFIRM:
+    case MSGWIN_ERASE_CONFIRM:
         gMessageWindowFrame->screenX = FX32_CONST(128);
         gMessageWindowFrame->screenY = FX32_CONST(110);
-        gMessageWindowFrame->width = 200;
-        gMessageWindowFrame->height = 104;
-        gMessageWindow.textLine = 0xa;
+        gMessageWindowFrame->width = MSGWIN_CHOICE_WIDTH;
+        gMessageWindowFrame->height = MSGWIN_CHOICE_HEIGHT;
+        gMessageWindow.textLine = HEADER_BACKLIGHT_LINE; /* first text row (the table below overrides it) */
         break;
     }
     gMessageWindow.textLine = ((const u8(*)[6])gMessageWindowFirstLines)[kind][gMenuTextLanguage];
@@ -780,9 +857,9 @@ void MessageWindow_Update(void) {
                 volatile int zero;
                 zero = 0;
                 MI_CpuFillFast(gMenuTextPlanes[0], zero, gMenuTextPlaneSizes[0]);
-            } else if (gMessageWindow.scale >= 0xAF0) {
-                gMenuTextColor = 0xF;
-                gMenuTextColumn = 0x80;
+            } else if (gMessageWindow.scale >= MSGWIN_TEXT_SCALE) {
+                gMenuTextColor = MENU_TEXT_COLOR_WINDOW;
+                gMenuTextColumn = MENU_PLANE_WIDTH / 2; /* centred: DrawString mode 0 */
                 gMenuTextLine = gMessageWindow.textLine;
                 MenuText_DrawString(0,
                                     (u8 *)MessageBank_GetText(
@@ -790,9 +867,9 @@ void MessageWindow_Update(void) {
                                                gMessageWindowMessageIds[gMessageWindow.kind])),
                                     0);
                 gMessageWindow.textDrawn = 1;
-                if (gMessageWindow.kind == 5) {
+                if (gMessageWindow.kind == MSGWIN_COPY_DONE) {
                     MenuSound_Play(MENU_SOUND_COPY_COMP);
-                } else if (gMessageWindow.kind == 0xB) {
+                } else if (gMessageWindow.kind == MSGWIN_ERASE_DONE) {
                     MenuSound_Play(MENU_SOUND_DEL_COMP);
                 }
             }
@@ -800,9 +877,11 @@ void MessageWindow_Update(void) {
         gMessageWindow.scale += FX32_CONST(0.0625);
         if (gMessageWindow.scale > FX32_CONST(1.0)) {
             gMessageWindow.scale = FX32_CONST(1.0);
-            if (gMessageWindow.kind == 1 || gMessageWindow.kind == 2 ||
-                gMessageWindow.kind == 6 || gMessageWindow.kind == 7 ||
-                gMessageWindow.kind == 8) {
+            if (gMessageWindow.kind == MSGWIN_FILES_FAILED ||
+                gMessageWindow.kind == MSGWIN_MINIGAMES_FAILED ||
+                gMessageWindow.kind == MSGWIN_COPY_FAILED_FILE_A ||
+                gMessageWindow.kind == MSGWIN_COPY_FAILED_FILE_B ||
+                gMessageWindow.kind == MSGWIN_COPY_FAILED_FILE_C) {
                 gMessageWindow.state = OV007_WINDOW_HOLDING;
             } else {
                 gMessageWindow.state = OV007_WINDOW_SHOWN;
@@ -811,14 +890,15 @@ void MessageWindow_Update(void) {
         break;
     case OV007_WINDOW_HOLDING:
         gMessageWindow.timer += 1;
-        if (gMessageWindow.timer >= 60) {
+        if (gMessageWindow.timer >= MSGWIN_HOLD_FRAMES) {
             gMessageWindow.timer = 0;
             gMessageWindow.state = OV007_WINDOW_SHOWN;
         }
         break;
     case OV007_WINDOW_SHOWN:
         if (gMessageWindow.timer == 0 &&
-            (gMessageWindow.kind == 9 || gMessageWindow.kind == 0xC)) {
+            (gMessageWindow.kind == MSGWIN_COPY_CONFIRM ||
+             gMessageWindow.kind == MSGWIN_ERASE_CONFIRM)) {
             InputLock_Clear(0);
         }
         {
@@ -832,10 +912,10 @@ void MessageWindow_Update(void) {
         }
         break;
     case OV007_WINDOW_CLOSING:
-        if (gMessageWindow.kind == 9 || gMessageWindow.kind == 0xC) {
+        if (gMessageWindow.kind == MSGWIN_COPY_CONFIRM || gMessageWindow.kind == MSGWIN_ERASE_CONFIRM) {
             InputLock_Set(0);
         }
-        if (gMessageWindow.textDrawn != 0 && gMessageWindow.scale <= 0xAF0) {
+        if (gMessageWindow.textDrawn != 0 && gMessageWindow.scale <= MSGWIN_TEXT_SCALE) {
             volatile int zero;
             zero = 0;
             gMessageWindow.textDrawn = 0;
@@ -854,7 +934,7 @@ void MessageWindow_Update(void) {
 
     if (gMessageWindow.scale > 0) {
         int t = gMessageWindow.scale;
-        int ease = MulFx(t, 0x2000 - t);
+        int ease = MulFx(t, FX32_CONST(2.0) - t);
         gMessageWindowFill->scaleX = gMessageWindowFill->scaleY = ease;
         gMessageWindowFrame->scaleX = gMessageWindowFrame->scaleY = ease;
     } else {

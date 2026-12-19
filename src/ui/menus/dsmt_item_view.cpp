@@ -80,11 +80,6 @@
 #define ITEMVIEW_PRESS_SLOPE_B    0xa28 /* slope (and end value) of the third */
 #define ITEMVIEW_SLIDE_PIXELS     8     /* the sound option arrows nudge this far, px */
 
-/* The item the 0x16 / 0x17 choice picked (gChoiceState). */
-#define CHOICE_OPEN 1
-#define CHOICE_YES  2
-#define CHOICE_NO   3
-
 /* menu textures (Ov007Work::textures) the item views draw from */
 #define ITEM_TEXTURE_PICKER       1 /* the picker's face buttons */
 #define ITEM_TEXTURE_FILE_SELECT  2 /* file select panels, yes/no, number sprites */
