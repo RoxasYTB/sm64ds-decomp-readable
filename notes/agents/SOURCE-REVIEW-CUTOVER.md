@@ -12,7 +12,7 @@ longer apply.
 
 This upgrades the in-progress fleet. It does not restart classes, rebase worker
 branches, erase earlier proof or replace the designated coordinator. The tooling
-PR for [#2449](https://github.com/tangosdev/sm64ds-decomp/issues/2449) installs the
+PR for #2449 installs the
 mechanism; the steps below activate it. Do not claim it is live merely because
 the files exist on a branch or have merged.
 
@@ -132,7 +132,7 @@ inherit the original task and have actually published an independent verify
 output for that composition/base. A nested JSON assertion naming a reviewer is
 insufficient. The composition must retain both source and base ancestry.
 
-The first concrete adoption case is [PR #2447](https://github.com/tangosdev/sm64ds-decomp/pull/2447),
+The first concrete adoption case is PR #2447,
 `daSanbo_c`, task `sanbo-ov096-0907b`: accepted source
 `287c12ab9c2e5914d2ea23c1a6857bc375bc7491`, proposed PR head at review
 `54ff0fef2df15e60916221ddc53e0efadf37f416`. The old task recorded the composition

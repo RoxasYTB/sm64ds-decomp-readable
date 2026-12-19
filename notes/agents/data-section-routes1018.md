@@ -1,6 +1,6 @@
 # Complete native initialized-section routes
 
-Task `tools-data-section-routes1018`, [issue #4069](https://github.com/tangosdev/sm64ds-decomp/issues/4069), uses workflow `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Producer: `codex-data-section-routes1018`. Base: `37112dfd8a6860fe5675506cc3021ab2e2863cef`, `refs/heads/tools/linker-align1017`. Independent review and publication follow the immutable queue offer; no merge is authorized.
+Task `tools-data-section-routes1018`, issue #4069, uses workflow `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Producer: `codex-data-section-routes1018`. Base: `37112dfd8a6860fe5675506cc3021ab2e2863cef`, `refs/heads/tools/linker-align1017`. Independent review and publication follow the immutable queue offer; no merge is authorized.
 
 Dorifu exposes a production-routing limitation. Five native 24-byte CLPS objects occur at 0x02111b60, 0x02111ba0, 0x02111c40, 0x02111c60, and 0x02111c80 in OV043. Each is followed by eight 0xff bytes whose purpose remains unknown. Repeating `.data` claims for one source makes the pinned DSD reject its configuration with `Section '.data' already exists`. The existing same-name linker selector also cannot distinguish separated contributions. Neither observation establishes a source compiler failure or licenses the intervening bytes as padding.
 

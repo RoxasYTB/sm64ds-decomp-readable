@@ -17,7 +17,7 @@ Read [The four stores](#the-four-stores) before you trust any single one of them
 | `refs/claims/<role>/<Class>` on origin | class, role, worktree, holder, host, UTC time, nonce | **deleted on release** |
 | `origin/cpp/<Class>-tu` | the work product | durable, but nothing indexes it |
 | `notes/data/class-facts/<Class>.json` | what the scout read off the cartridge | durable once it reaches `main` |
-| `..\sm64ds-handoff-ledger.tsv` (outside the repo) | the Tango bridge conversation | never committed, machine-local |
+| `..\sm64ds-handoff-ledger.tsv` (outside the repo) | the the maintainer bridge conversation | never committed, machine-local |
 
 The gap is between rows one and two. `classqueue.py` consults **only** the claim
 ref, and `cmd_claim` deletes that ref on release — so a class whose agent finished,

@@ -1,16 +1,14 @@
 #include "Ov007SpriteGroup.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/g2d.h"
 
-extern void SpriteItem_Destroy(Ov007SpriteItem *item);
-extern "C" void OamNode_Destroy(Ov007OamNode *node);
-
-void SpriteGroup_Destroy(Ov007SpriteGroup *grp) {
+void Ov007SpriteGroup::Destroy() {
     int i;
-    for (i = 0; i < *grp->layout; i++) {
-        SpriteItem_Destroy(grp->items[i]);
+    for (i = 0; i < *layout; i++) {
+        items[i]->Destroy();
     }
-    MenuMem_Free(grp->items);
-    OamNode_Destroy(grp->root);
-    SpriteItem_Destroy(grp->extra);
-    MenuMem_Free(grp);
+    MenuMem_Free(items);
+    root->Destroy();
+    extra->Destroy();
+    MenuMem_Free(this);
 }

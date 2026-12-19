@@ -1,6 +1,5 @@
 #include "Ov007Model.h"
-
-extern void Model_StartBoneAnim(Ov007Model *model, int i, int startFrame);
+#include "dsmt/g3d.h"
 
 void Model_CrossFadeBoneAnim(Ov007Model *model, int i, int startFrame, int fadeFrames) {
     Ov007AnimPlayer *src = model->boneAnim;

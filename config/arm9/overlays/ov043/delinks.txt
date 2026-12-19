@@ -35,6 +35,6 @@ src/game/actors/d_a_obj_km1_dorifu.cpp:
     .ctor start:0x02111af4 end:0x02111af8
     .bss start:0x02112658 end:0x02112720
 
-src/game/stages/d_s_map_ov043.c:
+src/game/stages/d_s_map_ov043.cpp:
     complete
     .data start:0x02111b00 end:0x02112270

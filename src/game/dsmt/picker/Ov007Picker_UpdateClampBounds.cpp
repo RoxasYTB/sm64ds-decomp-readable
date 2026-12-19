@@ -1,7 +1,6 @@
 #include "Ov007Picker.h"
 #include "Ov007Camera.h"
-
-extern "C" void Camera_Unproject(Ov007Camera *pickerCamera, int screenX, int y, int z, VecFx32 *out);
+#include "dsmt/g3d.h"
 
 void Ov007Picker::UpdateClampBounds() {
     int depth;

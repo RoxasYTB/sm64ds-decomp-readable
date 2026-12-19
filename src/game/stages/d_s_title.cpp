@@ -4,6 +4,7 @@
 #include "ProfileId.h"
 #include "SpawnInfo.h"
 #include "decl_common.h"
+#include "system/debug.h"
 #include "Sound.h"
 #include "PlayerInput.h"
 #include "private/controller_input.h"
@@ -51,7 +52,6 @@ extern dFdColor_c gSceneColorFader;
 extern char gBuildTimeString[];
 extern u8 gMainScreenLayers;
 extern int gFrameStep;
-extern char gDebugSettings[];
 extern void Enable3dEngines(void);
 
 struct TitleLevelEntry {

@@ -1,7 +1,6 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
-
-extern "C" void AnimPlayer_Free(void *animPlayer);
+#include "dsmt/g3d.h"
 
 void Model_Destroy(Ov007Model *model) {
     if (model->boneAnim) {

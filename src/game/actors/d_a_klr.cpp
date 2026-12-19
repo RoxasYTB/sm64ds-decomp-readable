@@ -1,5 +1,6 @@
 #include "daKlr_c.h"
 #include "decl_common.h"
+#include "math/MtxStack.h"
 #include "SharedFilePtr.h"
 #include "daPly_c.h"
 #include "Sound.h"

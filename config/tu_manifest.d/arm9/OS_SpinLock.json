@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_SpinLock",
   "module": "arm9",
-  "source": "src/engine/os/OS_SpinLock.cpp",
-  "promoted_source": "src/engine/os/OS_SpinLock.cpp",
+  "source": "src/engine/os/OS_SpinLock.c",
+  "promoted_source": "src/engine/os/OS_SpinLock.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

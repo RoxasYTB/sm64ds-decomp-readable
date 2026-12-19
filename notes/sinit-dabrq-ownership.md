@@ -2,7 +2,7 @@
 
 Current follow-up: [native Amp initialization](agents/handoffs/brq-sinit1015.md) now owns the initializer, ctor entry and BSS in the production TU. The assessment below records the earlier checkpoint; historical initializer links pin its original transcription.
 
-This is a production-boundary audit for [historical initializer](https://github.com/tangosdev/sm64ds-decomp/blob/c4cace0ee05f2c0b3c6536665e981927ead132e2/src/__sinit_ov070_02122d80.cpp). It does not
+This is a production-boundary audit for historical initializer. It does not
 change an enrolled source, linker configuration, or symbol name. The guarded
 probe in [notes/sinit-probes/dabrq.cpp](../notes/sinit-probes/dabrq.cpp) contains ordinary global C++ objects and
 no hand-written initializer.
@@ -14,7 +14,7 @@ It is a proof note. It was first written on a branch named
 regenerates the initializer from a "resource TU", and the production enrolment
 of the initializer was never changed by that audit. At its audited `main` checkpoint:
 
-- [historical initializer](https://github.com/tangosdev/sm64ds-decomp/blob/c4cace0ee05f2c0b3c6536665e981927ead132e2/src/__sinit_ov070_02122d80.cpp) is still the hand-transcribed, separately
+- historical initializer is still the hand-transcribed, separately
   enrolled initializer, byte-identical to the version this audit was measured
   against;
 - [src/game/actors/d_a_brq.cpp](../src/game/actors/d_a_brq.cpp), described by
@@ -32,7 +32,7 @@ produced this initializer organically? It could, as shown below.
 
 ## Verdict
 
-[historical initializer](https://github.com/tangosdev/sm64ds-decomp/blob/c4cace0ee05f2c0b3c6536665e981927ead132e2/src/__sinit_ov070_02122d80.cpp), its `.ctor` word, six PMF descriptors, and the BSS
+historical initializer, its `.ctor` word, six PMF descriptors, and the BSS
 objects they initialize belong to the [ov070](../config/arm9/overlays/ov070/symbols.txt) [daBrq_c](../src/game/actors/d_a_brq.cpp) translation unit.
 CodeWarrior 2004/b56 organically reproduces the entire initializer from five
 resource objects, three state-handler pairs, and one `Vector3`-shaped object:
@@ -117,7 +117,7 @@ without a hand-written `extern "C"` initializer.
 Compile the guarded probe with the pinned production C++ flags (the
 `CPP_FLAGS` string in [tools/swarm.py](../tools/swarm.py), through `compile_c` in
 [tools/match.py](../tools/match.py)) plus `-DSINIT_OWNERSHIP_PROBE`. Comparing `__sinit_dabrq.cpp`
-in that object with [historical initializer](https://github.com/tangosdev/sm64ds-decomp/blob/c4cace0ee05f2c0b3c6536665e981927ead132e2/src/__sinit_ov070_02122d80.cpp) from the committed exact
+in that object with historical initializer from the committed exact
 transcription gives:
 
 ```text
@@ -129,7 +129,7 @@ all 34 relocation offsets/types/addends: equal
 Compiling without `SINIT_OWNERSHIP_PROBE` contributes no production sections.
 
 Re-measured on 2026-09-07 against `main` at `c4cace0ee` for
-https://github.com/tangosdev/sm64ds-decomp/issues/2422, with the same result:
+#2422, with the same result:
 34 of 34 relocation slots agree in offset, type, and addend, and the only
 differences are the 34 symbol spellings the table above maps (neutral probe
 constructors, destructors, and objects against the ROM's `func_*`,

@@ -26,7 +26,7 @@ Thirteen address-named helpers and an unnamed foreign daStar_c field remain
 explicit boundaries; this is not whole-class/interface completion.
 
 SS2874-01 through09 are preserved in the evidence. The incorrect OnGroundPounded
-credit is restored: all twenty original address identities remain tangosdev's.
+credit is restored: all twenty original address identities remain original-decomp's.
 Four converted identities retain their positions and score from actual bodies,
 including genuine inline destructor fragments without synthetic markers.
 Declaration reconciliation starts from actual post-axle main, removes only

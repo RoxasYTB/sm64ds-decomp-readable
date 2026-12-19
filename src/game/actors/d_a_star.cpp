@@ -186,7 +186,6 @@ enum {
 enum { CUTSCENE_FLAG = ACTOR_UPDATE_MASK_STAR_CUTSCENE };
 
 extern "C" {
-extern int Vec3_NotEqual(struct Vector3*, struct Vector3*);
 }
 
 extern "C" void DeathTable_ClearBit(int);

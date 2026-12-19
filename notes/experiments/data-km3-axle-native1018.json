@@ -298,7 +298,7 @@
     "ASSET-NAMING-RECONSTRUCTION-01": {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -308,7 +308,7 @@
     "DATA-ROUTES-DORIFU-CONTINUATION-001": {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -352,7 +352,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -362,7 +362,7 @@
     {
       "disposition": "fixed",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -416,7 +416,7 @@
       "summary": "Original resource identifiers and declaration syntax remain unknown.",
       "reason": "Four descriptive names follow the model/KCL catalog, three-field descriptor consumer and CLPS access path. Seven exact local relocation sites change target spelling only. Class identity follows existing RTTI; this does not repair historical RickshawBs alias attribution or rename the shared base.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4095",
+      "issue": "#4095",
       "owner": "Next reserved KM3 axle/shared-base producer and global-data coordinator"
     },
     {
@@ -434,7 +434,7 @@
       "summary": "The shared CLPS API still exposes a nonconst opaque pointer.",
       "reason": "The native block is const; its legacy boundary cast preserves the existing ResourceDescriptor API. Audited setup forwards the block, SetFile stores its address through CLPS_BlockRef, lookup reads stride/index and accessors read entry words. No input-block write occurs in the reviewed path. Sixteen actual one-based KCL prisms excluding unused index0 all select entry0. This does not repair the wider shared API or prove unique original header syntax.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4095",
+      "issue": "#4095",
       "owner": "Next reserved KM3 axle/shared-base producer and global-data coordinator"
     },
     {
@@ -444,7 +444,7 @@
       "summary": "The following16 FF bytes have no recovered source ownership.",
       "reason": "Range ov04702111b64..02111b74 remains outside the16-byte CLPS and is independently checked as DSD-gap storage with exact retail bytes. Existing numeric interior labels are retained. The bytes are not asserted to be compiler padding or appended to the aggregate.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4095",
+      "issue": "#4095",
       "owner": "Next reserved KM3 axle/shared-base producer and global-data coordinator"
     },
     {
@@ -478,7 +478,7 @@
       "summary": "Open PR3937 and shared reconstruction debt require later reconciliation.",
       "reason": "Recorded PR3937 head96a5819fb0c939045f2e9707c4811c7d0d2a4ba2 keeps this CLPS external but proposes different same-file wrapper/profile changes. It is neither overwritten nor closed; future integration must reconcile it. Shared daObjKurumajiku_c helpers/header stay read-only under the recorded reservation. Original TU/class reconstruction and whole global-data backlog remain partial.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4095",
+      "issue": "#4095",
       "owner": "Next reserved KM3 axle/shared-base producer and global-data coordinator"
     }
   ]

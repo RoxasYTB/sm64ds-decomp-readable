@@ -409,11 +409,11 @@ def ledger(plan, row):
 # The last lots (docs/briefs/README.md, "N11", then the cleanup lots from "N14" on) own
 # the whole tree: their renames are checked and recorded like a brief's, in
 # symbols/renames/<lot>.tsv.
-FINAL_LOTS = ("N11", "N14")
+FINAL_LOTS = ("N11", "N14", "N17")
 
 
 def check_owner(plan, what, owner):
-    if plan.owner is not None and plan.owner not in FINAL_LOTS and not plan.owner.startswith("N16") and owner != plan.owner:
+    if plan.owner is not None and plan.owner not in FINAL_LOTS and not plan.owner.startswith(("N16", "N17")) and owner != plan.owner:
         raise RenameError(f"{what} belongs to {owner or 'nobody'}, not {plan.owner} "
                           f"(tools/readable/owners.py): leave it to its owner")
 
@@ -529,12 +529,12 @@ def move_file(plan, src, dst):
             dst_owner = OWN.owner_of_path(rd)
         except SystemExit:
             dst_owner = None
-        if plan.owner is not None and plan.owner not in FINAL_LOTS and not plan.owner.startswith("N16") and dst_owner != plan.owner:
+        if plan.owner is not None and plan.owner not in FINAL_LOTS and not plan.owner.startswith(("N16", "N17")) and dst_owner != plan.owner:
             raise RenameError(f"{rd} would belong to {dst_owner or 'no brief'} "
                               f"(tools/readable/owners.py rules): pick a folder you own, "
                               f"or add the rule there first")
-    if s.suffix != d.suffix:
-        raise RenameError("keep the extension (.c is C, .cpp is C++)")
+    if s.suffix != d.suffix and {s.suffix, d.suffix} != {".c", ".cpp"}:
+        raise RenameError("keep the extension (.c is C, .cpp is C++), or switch between C and C++ (.c <-> .cpp)")
     rx = re.compile(r"(?<![A-Za-z0-9_./])" + re.escape(rs) + r"(?![A-Za-z0-9_])")
     n = 0
     lead = max(RUN.findall(rs), key=len)   # every run of the path is a whole run in text

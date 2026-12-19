@@ -1,6 +1,6 @@
 {
   "task": "data-entry-sprites1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+  "issue": "#4084",
   "base": "80540cd731544149a70ba014b177a7cd7c79fce6",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -9,7 +9,7 @@
     {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -35,7 +35,7 @@
     {
       "disposition": "deferred",
       "id": "OV075-RECONSTRUCTION-CONTINUATION",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3970",
+      "issue": "#3970",
       "kind": "reconstruction",
       "location": "src/game/stages/d_s_entry.cpp and src/unnamed/ov007",
       "owner": "codex-overlay-root1016",
@@ -69,7 +69,7 @@
     {
       "disposition": "deferred",
       "id": "PUBLICATION-STYLE-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3970",
+      "issue": "#3970",
       "kind": "reconstruction",
       "location": "config/source-style-exceptions.json and four changed source files",
       "owner": "codex-overlay-root1016",
@@ -79,7 +79,7 @@
     {
       "disposition": "deferred",
       "id": "SNMBODY-RECONSTRUCTION-CONTINUATION",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2476",
+      "issue": "#2476",
       "kind": "reconstruction",
       "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
       "owner": "codex-overlay-root1016",
@@ -151,7 +151,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-1",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "shared scene/minigame headers",
       "owner": "codex-pr2955-integrator1017",
@@ -161,7 +161,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-2",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "raw enclosing scene layouts and Smartball byte-reader boundaries",
       "owner": "codex-pr2955-integrator1017",
@@ -171,7 +171,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-3",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
       "owner": "codex-pr2955-integrator1017",
@@ -181,7 +181,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-4",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "legacy member-pointer and raw ABI boundaries",
       "owner": "codex-pr2955-integrator1017",
@@ -295,7 +295,7 @@
     {
       "disposition": "deferred",
       "id": "ENTRY-SPRITE-NAMES-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+      "issue": "#4084",
       "kind": "reconstruction",
       "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "owner": "root global-data coordinator and future Entry producer",
@@ -305,7 +305,7 @@
     {
       "disposition": "deferred",
       "id": "ENTRY-SPLIT-SOURCE-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+      "issue": "#4084",
       "kind": "reconstruction",
       "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "owner": "root global-data coordinator and future Entry producer",
@@ -344,7 +344,7 @@
       "summary": "Four-byte observed layout window has no proved array extent yet.",
       "reason": "Reader indexes4-playerCount; three nonzero values and followingzero do not alone establish whether the lastbyte is an element or alignment. Excluded until bounds and native form are proved.",
       "owner": "codex-entry-sprites1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084"
+      "issue": "#4084"
     },
     {
       "id": "ENTRY-SPRITES-ARTWORK-NAMES-001",
@@ -354,7 +354,7 @@
       "summary": "Original artwork/template identifiers remain unknown.",
       "reason": "OamAttr field format, terminators and pointer-table readers are proved; retain numeric identities rather than inventing exact artwork meanings. Existing inherited ENTRY-SPRITE-NAMES-001 also remains open.",
       "owner": "codex-entry-sprites1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084"
+      "issue": "#4084"
     },
     {
       "id": "ENTRY-SPRITES-COMPILER-RATIONALE-001",
@@ -368,7 +368,7 @@
   "plan": {
     "base": "80540cd731544149a70ba014b177a7cd7c79fce6",
     "task": "data-entry-sprites1018",
-    "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+    "issue": "#4084",
     "queue_commit": "4cbc527e297c2ba82355d1df380c535ccfc06294",
     "source": "src/game/stages/d_s_entry.cpp",
     "scope_bytes": 596,

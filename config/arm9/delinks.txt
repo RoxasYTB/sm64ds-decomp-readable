@@ -98,23 +98,23 @@ src/init_cp15.c:
     complete
     .text start:0x020049f0 end:0x02004ad8
 
-src/_ZN9dCamera_c24GrabBowserTailState_MainEv.cpp:
+src/engine/view/d_camera_grab_bowser_tail_main.cpp:
     complete
     .text start:0x02005000 end:0x02005060
 
-src/_ZN9dCamera_c24GrabBowserTailState_InitEv.cpp:
+src/engine/view/d_camera_grab_bowser_tail_init.cpp:
     complete
     .text start:0x02005060 end:0x02005098
 
-src/_ZN9dCamera_c24GoBehindPlayerState_MainEv.cpp:
+src/engine/view/d_camera_go_behind_player_main.cpp:
     complete
     .text start:0x02005098 end:0x020050dc
 
-src/_ZN9dCamera_c24GoBehindPlayerState_InitEv.cpp:
+src/engine/view/d_camera_go_behind_player_init.cpp:
     complete
     .text start:0x020050dc end:0x02005110
 
-src/_ZN9dCamera_c20LookTargetState_MainEv.cpp:
+src/engine/view/d_camera_look_target_main.cpp:
     complete
     .text start:0x02005110 end:0x02005324
 
@@ -244,26 +244,26 @@ src/FileLoader.cpp:
     .data start:0x0208eb54 end:0x0208eb58
     .bss start:0x0209d3b0 end:0x0209d454
 
-src/system/file/InitFileSystem.c:
+src/system/file/InitFileSystem.cpp:
     complete
     .text start:0x02018aa4 end:0x02018ac4
 
-src/system/file/GetLZDecompressedSize.c:
+src/system/file/GetLZDecompressedSize.cpp:
     complete
     .text start:0x02018ac4 end:0x02018ad0
 
-src/FS_LoadOverlay.c:
+src/FS_LoadOverlay.cpp:
     complete
     .text start:0x02018ad0 end:0x02018b64
 
-src/system/file/myFS_LoadOverlayImage.c:
+src/system/file/myFS_LoadOverlayImage.cpp:
     complete
     .text start:0x02018b64 end:0x02018c00
 
-src/system/file/myFS_LoadOverlayInfo.c:
+src/system/file/myFS_LoadOverlayInfo.cpp:
     complete
     .text start:0x02018c00 end:0x02018d48
-src/myFS_ReadFile.c:
+src/myFS_ReadFile.cpp:
     complete
     .text start:0x02018d48 end:0x02018ea0
     .data start:0x0208ecc4 end:0x0208ecf4
@@ -287,11 +287,11 @@ src/Timer.cpp:
     .ctor start:0x02086b78 end:0x02086b7c
     .bss start:0x0209d4b8 end:0x0209d4d4
 
-src/TurnBacklightOff.c:
+src/TurnBacklightOff.cpp:
     complete
     .text start:0x02019664 end:0x02019698
 
-src/TurnBacklightOn.c:
+src/TurnBacklightOn.cpp:
     complete
     .text start:0x02019698 end:0x020196cc
 
@@ -343,7 +343,7 @@ src/system/memory/CreateHeapInSoundMemory.cpp:
 src/system/memory/OverlayGapHeap.cpp:
     complete
     .text start:0x0201a428 end:0x0201a490
-src/PutStartupNewlines.c:
+src/PutStartupNewlines.cpp:
     complete
     .text start:0x0201a490 end:0x0201a4bc
 
@@ -351,7 +351,7 @@ src/IRQ2.cpp:
     complete
     .text start:0x0201a4bc end:0x0201a5cc
 
-src/system/overlay/SceneOverlayHooks.c:
+src/system/overlay/SceneOverlayHooks.cpp:
     complete
     .text start:0x0201a5cc end:0x0201a8b4
 
@@ -366,11 +366,11 @@ src/system/watchdog/Watchdog_SetSuspended.cpp:
     .ctor start:0x02086b7c end:0x02086b80
     .bss start:0x0209d528 end:0x0209d64c
 
-src/system/watchdog/Watchdog_Suspend.c:
+src/system/watchdog/Watchdog_Suspend.cpp:
     complete
     .text start:0x0201a9ec end:0x0201a9fc
 
-src/system/watchdog/Watchdog_ResetBase.c:
+src/system/watchdog/Watchdog_ResetBase.cpp:
     complete
     .text start:0x0201a9fc end:0x0201aa18
 
@@ -378,23 +378,23 @@ src/system/watchdog/Watchdog_Construct.cpp:
     complete
     .text start:0x0201aa18 end:0x0201aa50
 
-src/system/watchdog/SetAlarmIfAvailable.c:
+src/system/watchdog/SetAlarmIfAvailable.cpp:
     complete
     .text start:0x0201aa50 end:0x0201aaa4
 
-src/system/watchdog/Alarm_Cancel.c:
+src/system/watchdog/Alarm_Cancel.cpp:
     complete
     .text start:0x0201aaa4 end:0x0201aab0
 
-src/system/watchdog/Alarm_Destruct.c:
+src/system/watchdog/Alarm_Destruct.cpp:
     complete
     .text start:0x0201aab0 end:0x0201aac8
 
-src/system/watchdog/Alarm_Create.c:
+src/system/watchdog/Alarm_Create.cpp:
     complete
     .text start:0x0201aac8 end:0x0201aad4
 
-src/system/watchdog/Alarm_Construct.c:
+src/system/watchdog/Alarm_Construct.cpp:
     complete
     .text start:0x0201aad4 end:0x0201aaec
 
@@ -421,7 +421,7 @@ src/system/link/StartLink.cpp:
     .bss start:0x0209e64c end:0x0209e660
     .rodata start:0x020752cc end:0x020755a0
 
-src/engine/link/LinkSettings.c:
+src/engine/link/LinkSettings.cpp:
     complete
     .text start:0x0201ffcc end:0x0202043c
 
@@ -431,7 +431,7 @@ src/system/oam/OamAnimation_Restart.cpp:
     .init start:0x02074e80 end:0x02074e84
     .ctor start:0x02086b84 end:0x02086b88
 
-src/system/oam/OamAnimation_SetFrame.c:
+src/system/oam/OamAnimation_SetFrame.cpp:
     complete
     .text start:0x0202044c end:0x0202048c
 
@@ -439,7 +439,7 @@ src/system/oam/OamAnimation_Draw.cpp:
     complete
     .text start:0x0202048c end:0x02020768
 
-src/system/oam/OamAnimation_Update.c:
+src/system/oam/OamAnimation_Update.cpp:
     complete
     .text start:0x02020768 end:0x02020820
 
@@ -462,12 +462,12 @@ src/engine/particle/Particle.cpp:
     .text start:0x020226d4 end:0x020233d4
     .data start:0x0208f668 end:0x0208f670
 
-src/GetActorDebugName.c:
+src/GetActorDebugName.cpp:
     complete
     .text start:0x020233d4 end:0x020233f0
     .data start:0x020914a0 end:0x020914a8
 
-src/system/debug/DebugFontLoaded.c:
+src/system/debug/DebugFontLoaded.cpp:
     complete
     .text start:0x020233f0 end:0x0202341c
 src/LoadDebugFont.cpp:
@@ -492,7 +492,7 @@ src/game/stages/d_s_stage_methods.cpp:
     .data start:0x02092110 end:0x0209213c
     .rodata start:0x020755b8 end:0x02075b04
 
-src/GetStageDebugName.c:
+src/GetStageDebugName.cpp:
     complete
     .text start:0x0202e118 end:0x0202e140
     .data start:0x02092654 end:0x02092660
@@ -522,23 +522,23 @@ src/Quaternion_FromVector3.cpp:
     .text start:0x0202fd4c end:0x0202fef8
     .rodata start:0x02075b04 end:0x02075b14
 
-src/Quaternion_SLerp.c:
+src/Quaternion_SLerp.cpp:
     complete
     .text start:0x0202fef8 end:0x0202ffec
 
-src/Quaternion_Multiply.c:
+src/Quaternion_Multiply.cpp:
     complete
     .text start:0x0202ffec end:0x020301c4
 
-src/Matrix4x3_FromQuaternion.c:
+src/Matrix4x3_FromQuaternion.cpp:
     complete
     .text start:0x020301c4 end:0x020301e8
 
-src/Matrix3x3_FromQuaternion.c:
+src/Matrix3x3_FromQuaternion.cpp:
     complete
     .text start:0x020301e8 end:0x02030450
 
-src/Quaternion_Normalize.c:
+src/Quaternion_Normalize.cpp:
     complete
     .text start:0x02030450 end:0x02030500
 
@@ -628,11 +628,11 @@ src/engine/path/PathPtr.cpp:
     .data start:0x020994d4 end:0x020994e0
     .bss start:0x020a0d84 end:0x020a0db8
 
-src/DecIfAbove0_Short.c:
+src/DecIfAbove0_Short.cpp:
     complete
     .text start:0x0203adbc end:0x0203add4
 
-src/DecIfAbove0_Byte.c:
+src/DecIfAbove0_Byte.cpp:
     complete
     .text start:0x0203add4 end:0x0203adec
 
@@ -640,31 +640,31 @@ src/ApproachAngle.cpp:
     complete
     .text start:0x0203adec end:0x0203b0e8
 
-src/AngleDiff.c:
+src/AngleDiff.cpp:
     complete
     .text start:0x0203b0e8 end:0x0203b0fc
 
-src/ApproachAsymptotic.c:
+src/ApproachAsymptotic.cpp:
     complete
     .text start:0x0203b0fc end:0x0203b14c
 
-src/ApproachAsymptoticMinStep.c:
+src/ApproachAsymptoticMinStep.cpp:
     complete
     .text start:0x0203b14c end:0x0203b20c
 
-src/system/list/LinkedList_PushFront.c:
+src/system/list/LinkedList_PushFront.cpp:
     complete
     .text start:0x0203b20c end:0x0203b244
 
-src/system/list/LinkedList_PushBack.c:
+src/system/list/LinkedList_PushBack.cpp:
     complete
     .text start:0x0203b244 end:0x0203b27c
 
-src/system/list/LinkedList_Remove.c:
+src/system/list/LinkedList_Remove.cpp:
     complete
     .text start:0x0203b27c end:0x0203b2ec
 
-src/system/list/LinkedList_InsertAfter.c:
+src/system/list/LinkedList_InsertAfter.cpp:
     complete
     .text start:0x0203b2ec end:0x0203b358
 
@@ -676,11 +676,11 @@ src/cstd_atan2.cpp:
     complete
     .text start:0x0203b4dc end:0x0203b684
 
-src/system/timer/ResetGlobalTimers.c:
+src/system/timer/ResetGlobalTimers.cpp:
     complete
     .text start:0x0203b684 end:0x0203b6a4
 
-src/Vec3_RotateYAndTranslate.c:
+src/Vec3_RotateYAndTranslate.cpp:
     complete
     .text start:0x0203b6a4 end:0x0203b770
 
@@ -699,11 +699,11 @@ src/Vec3_ApproachHorz.cpp:
     .ctor start:0x02086ba0 end:0x02086ba4
     .bss start:0x020a0db8 end:0x020a0dd8
 
-src/RandomIntInternal.c:
+src/RandomIntInternal.cpp:
     complete
     .text start:0x0203b990 end:0x0203b9b4
 
-src/system/math/RandomState_Seed.c:
+src/system/math/RandomState_Seed.cpp:
     complete
     .text start:0x0203b9b4 end:0x0203b9bc
 
@@ -711,7 +711,7 @@ src/system/input/ReadTouchPanel.c:
     complete
     .text start:0x0203b9bc end:0x0203bb14
 
-src/system/input/ClearTouchInfo.c:
+src/system/input/ClearTouchInfo.cpp:
     complete
     .text start:0x0203bb14 end:0x0203bb5c
     .bss start:0x020a0dd8 end:0x020a0de8
@@ -723,28 +723,28 @@ src/system/input/TouchInfo.cpp:
     .ctor start:0x02086ba4 end:0x02086ba8
     .bss start:0x020a0de8 end:0x020a0df8
 
-src/system/input/UpdateTouchInfo.c:
+src/system/input/UpdateTouchInfo.cpp:
     complete
     .text start:0x0203bb60 end:0x0203bbc0
 
-src/system/input/InitTouchPanel.c:
+src/system/input/InitTouchPanel.cpp:
     complete
     .text start:0x0203bbc0 end:0x0203bc50
     .bss start:0x020a0df8 end:0x020a0e40
 
-src/system/input/ClearPadData.c:
+src/system/input/ClearPadData.cpp:
     complete
     .text start:0x0203bc50 end:0x0203bc7c
 
-src/system/input/UpdatePadData.c:
+src/system/input/UpdatePadData.cpp:
     complete
     .text start:0x0203bc7c end:0x0203bd24
 
-src/system/display/DisplayPowerOnStub.c:
+src/system/display/DisplayPowerOnStub.cpp:
     complete
     .text start:0x0203bd24 end:0x0203bd28
 
-src/runtime/math/Matrix4x3.c:
+src/runtime/math/Matrix4x3.cpp:
     complete
     .text start:0x0203bd28 end:0x0203c1b4
 
@@ -756,10 +756,10 @@ src/engine/heap/Heap.cpp:
     .data start:0x02099d28 end:0x02099e18
     .bss start:0x020a0e98 end:0x020a0ec8
 
-src/system/math/Vec3_Rotate.c:
+src/system/math/Vec3_Rotate.cpp:
     complete
     .text start:0x0203cc28 end:0x0203ce2c
-src/NormalizeVec3IfNonZero.c:
+src/NormalizeVec3IfNonZero.cpp:
     complete
     .text start:0x0203ce2c end:0x0203ce80
 
@@ -774,7 +774,7 @@ src/Vec3_HorzLen.cpp:
     complete
     .text start:0x0203cf78 end:0x0203cf94
 
-src/system/math/Vec3_DistanceSquared.c:
+src/system/math/Vec3_DistanceSquared.cpp:
     complete
     .text start:0x0203cf94 end:0x0203cfdc
 
@@ -782,27 +782,27 @@ src/Vec3_Dist.cpp:
     complete
     .text start:0x0203cfdc end:0x0203d024
 
-src/system/math/Vec3_NotEqual.c:
+src/system/math/Vec3_NotEqual.cpp:
     complete
     .text start:0x0203d024 end:0x0203d064
 
-src/Vec3_Equal.c:
+src/Vec3_Equal.cpp:
     complete
     .text start:0x0203d064 end:0x0203d0a0
 
-src/Vec3_LslInPlace.c:
+src/Vec3_LslInPlace.cpp:
     complete
     .text start:0x0203d0a0 end:0x0203d0d0
 
-src/Vec3_Lsl.c:
+src/Vec3_Lsl.cpp:
     complete
     .text start:0x0203d0d0 end:0x0203d108
 
-src/Vec3_AsrInPlace.c:
+src/Vec3_AsrInPlace.cpp:
     complete
     .text start:0x0203d108 end:0x0203d138
 
-src/Vec3_Asr.c:
+src/Vec3_Asr.cpp:
     complete
     .text start:0x0203d138 end:0x0203d170
 
@@ -810,15 +810,15 @@ src/Vec3_DivScalarInPlace.cpp:
     complete
     .text start:0x0203d170 end:0x0203d224
 
-src/Vec3_MulScalarInPlace.c:
+src/Vec3_MulScalarInPlace.cpp:
     complete
     .text start:0x0203d224 end:0x0203d290
 
-src/Vec3_MulScalar.c:
+src/Vec3_MulScalar.cpp:
     complete
     .text start:0x0203d290 end:0x0203d2fc
 
-src/Vec3_Sub.c:
+src/Vec3_Sub.cpp:
     complete
     .text start:0x0203d2fc end:0x0203d340
 
@@ -826,7 +826,7 @@ src/Vec3_Add.cpp:
     complete
     .text start:0x0203d340 end:0x0203d384
 
-src/system/math/Vector3_EmptyConstructor.c:
+src/system/math/Vector3_EmptyConstructor.cpp:
     complete
     .text start:0x0203d384 end:0x0203d388
 
@@ -847,7 +847,7 @@ src/cstd_sqrt.cpp:
     .ctor start:0x02086bb0 end:0x02086bb4
     .bss start:0x020a0edc end:0x020a0ef0
 
-src/IDENTITY_MATRIX4X3.c:
+src/IDENTITY_MATRIX4X3.cpp:
     complete
     .rodata start:0x02082128 end:0x02082158
 
@@ -906,7 +906,7 @@ src/engine/animation/dExtFrameCtrl_c_UpdateFileOffsets.cpp:
     complete
     .text start:0x020469ac end:0x020469e0
 
-src/system/model/ModelFile_GetKeptSize.c:
+src/system/model/ModelFile_GetKeptSize.cpp:
     complete
     .text start:0x020469e0 end:0x020469e8
 
@@ -914,23 +914,23 @@ src/system/model/BTA_ApplyFrame.cpp:
     complete
     .text start:0x020469e8 end:0x02046b64
 
-src/system/model/BTA_BindToModel.c:
+src/system/model/BTA_BindToModel.cpp:
     complete
     .text start:0x02046b64 end:0x02046bbc
 
-src/system/model/BTP_ApplyFrame.c:
+src/system/model/BTP_ApplyFrame.cpp:
     complete
     .text start:0x02046bbc end:0x02046d50
 
-src/system/model/BTP_BindToModel.c:
+src/system/model/BTP_BindToModel.cpp:
     complete
     .text start:0x02046d50 end:0x02046e28
 
-src/system/model/BMA_ApplyFrame.c:
+src/system/model/BMA_ApplyFrame.cpp:
     complete
     .text start:0x02046e28 end:0x020470e8
 
-src/system/model/BMA_BindToModel.c:
+src/system/model/BMA_BindToModel.cpp:
     complete
     .text start:0x020470e8 end:0x02047144
 
@@ -942,7 +942,7 @@ src/system/model/BMD_FindTexture.cpp:
     complete
     .text start:0x020471ac end:0x02047218
 
-src/system/model/Matrix4x3_AddScaledProduct.c:
+src/system/model/Matrix4x3_AddScaledProduct.cpp:
     complete
     .text start:0x02047218 end:0x02047910
 
@@ -950,7 +950,7 @@ src/system/model/Matrix4x3_Blend.cpp:
     complete
     .text start:0x02047910 end:0x02048234
 
-src/system/math/Matrix4x3_FromScaleRotationTranslation.c:
+src/system/math/Matrix4x3_FromScaleRotationTranslation.cpp:
     complete
     .text start:0x02048234 end:0x02048528
 
@@ -1062,7 +1062,7 @@ src/FX_Init.c:
     complete
     .text start:0x02053a8c end:0x02053a90
 
-src/engine/gx/GX_Init.cpp:
+src/engine/gx/GX_Init.c:
     complete
     .text start:0x02053a90 end:0x02053d9c
     .data start:0x02099fcc end:0x02099fd0
@@ -1071,7 +1071,7 @@ src/GX_InitGXState.c:
     complete
     .text start:0x02053d9c end:0x02053e1c
 
-src/engine/gx/GX_VramCnt.cpp:
+src/engine/gx/GX_VramCnt.c:
     complete
     .text start:0x02053e1c end:0x02054d38
 
@@ -1095,16 +1095,16 @@ src/engine/gx/G3X.cpp:
     complete
     .text start:0x02055454 end:0x02055998
 
-src/engine/gx/G3i.cpp:
+src/engine/gx/G3i.c:
     complete
     .text start:0x02055998 end:0x02055dec
 
-src/engine/gx/GXS.cpp:
+src/engine/gx/GXS.c:
     complete
     .text start:0x02055dec end:0x020568cc
     .bss start:0x020a60a4 end:0x020a60ac
 
-src/engine/gx/GX.cpp:
+src/engine/gx/GX.c:
     complete
     .text start:0x020568cc end:0x02056c1c
     .rodata start:0x02086314 end:0x02086384
@@ -1118,16 +1118,16 @@ src/OSi_IrqCallbackInfoIndex.c:
     complete
     .data start:0x02099fd4 end:0x02099fe4
 
-src/engine/os/OS_IrqTable.cpp:
+src/engine/os/OS_IrqTable.c:
     complete
     .text start:0x02056c40 end:0x02056d64
 
-src/engine/os/OS_Interrupt.cpp:
+src/engine/os/OS_Interrupt.c:
     complete
     .text start:0x02056d64 end:0x02057014
     .data start:0x02099fe4 end:0x0209a03c
 
-src/engine/os/OS_SpinLock.cpp:
+src/engine/os/OS_SpinLock.c:
     complete
     .text start:0x02057014 end:0x02057410
     .bss start:0x020a6124 end:0x020a6128
@@ -1136,7 +1136,7 @@ src/engine/os/OS_Printf.c:
     complete
     .text start:0x02057410 end:0x02057e34
 
-src/engine/os/OS_Thread.cpp:
+src/engine/os/OS_Thread.c:
     complete
     .text start:0x02057e34 end:0x02058568
     .bss start:0x020a6128 end:0x020a621c
@@ -1145,49 +1145,49 @@ src/engine/os/OS_Context.c:
     complete
     .text start:0x02058568 end:0x0205865c
 
-src/engine/os/OS_Emulator.cpp:
+src/engine/os/OS_Emulator.c:
     complete
     .text start:0x0205865c end:0x020587e4
     .data start:0x0209a040 end:0x0209a044
 
-src/engine/os/OS_Message.cpp:
+src/engine/os/OS_Message.c:
     complete
     .text start:0x020587e4 end:0x02058960
 
-src/engine/os/OS_Mutex.cpp:
+src/engine/os/OS_Mutex.c:
     complete
     .text start:0x02058960 end:0x02058bb0
 
-src/engine/cp15/CP15.cpp:
+src/engine/cp15/CP15.c:
     .text start:0x02058bb0 end:0x02058c84
     complete
 
-src/OS_Init.cpp:
+src/OS_Init.c:
     .text start:0x02058c84 end:0x02058cd0
     complete
 
-src/engine/os/OS_Arena.cpp:
+src/engine/os/OS_Arena.c:
     complete
     .text start:0x02058cd0 end:0x02059040
 
-src/engine/os/OS_Alloc.cpp:
+src/engine/os/OS_Alloc.c:
     complete
     .text start:0x02059040 end:0x020593a8
     .bss start:0x020a637c end:0x020a63a0
 
-src/engine/cp15/CP15_TCM.cpp:
+src/engine/cp15/CP15_TCM.c:
     complete
     .text start:0x020593a8 end:0x020593cc
 
-src/engine/cp15/CP15_ProtectionUnit.cpp:
+src/engine/cp15/CP15_ProtectionUnit.c:
     complete
     .text start:0x020593cc end:0x020593ec
 
-src/engine/cp15/OS_SetProtectionRegion1.cpp:
+src/engine/cp15/OS_SetProtectionRegion1.c:
     complete
     .text start:0x020593ec end:0x020593f4
 
-src/engine/os/OS_Exception.cpp:
+src/engine/os/OS_Exception.c:
     complete
     .text start:0x020593f4 end:0x02059624
     .bss start:0x020a63a0 end:0x020a642c
@@ -1196,21 +1196,21 @@ src/OSi_SetTimerReserved.c:
     complete
     .text start:0x02059624 end:0x02059640
 
-src/engine/os/OS_Tick.cpp:
+src/engine/os/OS_Tick.c:
     complete
     .text start:0x02059640 end:0x02059824
     .bss start:0x020a6430 end:0x020a6440
 
-src/engine/os/OS_Alarm.cpp:
+src/engine/os/OS_Alarm.c:
     complete
     .text start:0x02059824 end:0x02059cb4
     .bss start:0x020a6440 end:0x020a644c
 
-src/OS_InitVAlarm.cpp:
+src/OS_InitVAlarm.c:
     .text start:0x02059cb4 end:0x02059d08
     complete
 
-src/IRQ3.cpp:
+src/IRQ3.c:
     .text start:0x02059d08 end:0x02059d8c
     complete
 
@@ -1234,11 +1234,11 @@ src/MI_SetWramBank.c:
     complete
     .text start:0x02059f48 end:0x02059f58
 
-src/engine/mi/MI_Dma.cpp:
+src/engine/mi/MI_Dma.c:
     complete
     .text start:0x02059f58 end:0x0205a21c
 
-src/engine/mi/MI_DmaGXCommand.cpp:
+src/engine/mi/MI_DmaGXCommand.c:
     complete
     .text start:0x0205a21c end:0x0205a448
     .bss start:0x020a6460 end:0x020a6480
@@ -1273,7 +1273,7 @@ src/engine/snd/SND_Alarm.cpp:
     .text start:0x0205b470 end:0x0205b554
     .bss start:0x020a7f60 end:0x020a7fc0
 
-src/engine/snd/SND_Work.cpp:
+src/engine/snd/SND_Work.c:
     complete
     .text start:0x0205b554 end:0x0205b63c
 
@@ -1301,7 +1301,7 @@ src/engine/fs/FS_CommandDefault.cpp:
     .rodata start:0x02086758 end:0x0208677c
     .data start:0x0209a044 end:0x0209a048
 
-src/engine/fs/FS_Command.cpp:
+src/engine/fs/FS_Command.c:
     complete
     .text start:0x0205c5e4 end:0x0205c7c4
 
@@ -1323,7 +1323,7 @@ src/FSi_CutFromList.c:
     complete
     .text start:0x0205d920 end:0x0205d94c
 
-src/engine/fs/FS_Rom.cpp:
+src/engine/fs/FS_Rom.c:
     complete
     .text start:0x0205d94c end:0x0205db88
     .data start:0x0209a048 end:0x0209a04c
@@ -1359,7 +1359,7 @@ src/engine/spi/PM.c:
     .text start:0x0205f5c0 end:0x0205ff70
     .bss start:0x020a8104 end:0x020a8160
 
-src/engine/card/CARD_Common.cpp:
+src/engine/card/CARD_Common.c:
     complete
     .text start:0x0205ff70 end:0x02060364
     .bss start:0x020a8160 end:0x020a8760
@@ -1453,11 +1453,11 @@ src/engine/mb/MB_WmBase.c:
     .text start:0x0206879c end:0x0206a318
     .data start:0x0209a084 end:0x0209a0a0
 
-src/engine/ctrdg/CTRDG_Common.cpp:
+src/engine/ctrdg/CTRDG_Common.c:
     complete
     .text start:0x0206a318 end:0x0206a600
 
-src/engine/ctrdg/CTRDG_Proc.cpp:
+src/engine/ctrdg/CTRDG_Proc.c:
     complete
     .text start:0x0206a600 end:0x0206a928
 
@@ -1497,11 +1497,11 @@ src/engine/isd/isdoverlay.cpp:
     .text start:0x0206cf98 end:0x0206d9cc
     .rodata start:0x020868fc end:0x02086a58
 
-src/system/cpu/DisableFiqGetPrevious.cpp:
+src/system/cpu/DisableFiqGetPrevious.c:
     complete
     .text start:0x0206d9cc end:0x0206da18
 
-src/system/cpu/DisableIrqGetPrevious.cpp:
+src/system/cpu/DisableIrqGetPrevious.c:
     complete
     .text start:0x0206da18 end:0x0206da64
 
@@ -1520,7 +1520,7 @@ src/lib/msl/printf.c:
     .rodata start:0x02086a58 end:0x02086b60
     .data start:0x0209a5fc end:0x0209a614
 
-src/cstd6.cpp:
+src/cstd6.c:
     complete
     .text start:0x02070348 end:0x020707a4
     .data start:0x0209a624 end:0x0209a628

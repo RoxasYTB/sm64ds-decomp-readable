@@ -1,8 +1,7 @@
 #include "types.h"
 #include "Ov007Tween.h"
 #include "nitro/fx/fx_vec.h"
-
-extern void Tween_StepBlend(void *self);
+#include "dsmt/math.h"
 
 static inline int TweenLerp(int t, int from, int to) {
     if (t < FX32_CONST(1.0)) {
@@ -25,7 +24,7 @@ int VecTween_Update(Ov007VecTween *vecTween) {
             vecTween->out->x = TweenLerp(vecTween->t, vecTween->from.x, vecTween->to.x);
             vecTween->out->y = TweenLerp(vecTween->t, vecTween->from.y, vecTween->to.y);
             vecTween->out->z = TweenLerp(vecTween->t, vecTween->from.z, vecTween->to.z);
-            Tween_StepBlend(vecTween);
+            Tween_StepBlend((Ov007Tween *)vecTween);
             break;
 
         case TWEEN_STEP: {

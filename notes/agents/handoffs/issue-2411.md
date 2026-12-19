@@ -31,13 +31,13 @@ proof. The documentation corrections in this revision do not resolve them.
 ## Identity and resumption
 
 - Issue URL, task ID, stage, session and harness:
-  https://github.com/tangosdev/sm64ds-decomp/issues/2411, task `issue-2411`,
+  #2411, task `issue-2411`,
   stage `reconstruct` (role producer, third attempt), session
   `prod-2411c-0907`, Claude Code. The earlier producer sessions were
   `prod-2411-0907` (first attempt) and `prod-2411b-0907` (second); the
   independent verifications were `vfy-2411-0907` (rejected the first attempt)
   and the session whose report is
-  https://github.com/tangosdev/sm64ds-decomp/issues/2411#issuecomment-5572536511
+  #2411#issuecomment-5572536511
   (returned the second attempt for these four text corrections).
 - Source branch and previous accepted input SHA: branch `cpp/da1up_c-v2c`;
   accepted input `aa6c2a2c60d2112b111ccce2fce8362aa8644d20` (tip of
@@ -45,7 +45,7 @@ proof. The documentation corrections in this revision do not resolve them.
   `21fc66043be11b99ab656cd8d19e44bd488f46ea` (tip of `cpp/da1up_c-v2`), which
   in turn descends from `bc83b2fdb1d1c1becde6989cb26b3e3788780891` (the tip of
   the v1 branch `cpp/OneUpMushroom-tu`, PR
-  https://github.com/tangosdev/sm64ds-decomp/pull/2398) by two merges of
+  PR #2398) by two merges of
   `origin/main` (`115027eacb788a5ca603169f9df3c9b41904960d` at `7fc2b9ee4`,
   then `14b2673919d58a2503d889ad46098c2521e0fdec` at
   `2d293216c3eb0938ea291d0ad59f21e630cea041`); both merges were conflict-free
@@ -69,7 +69,7 @@ proof. The documentation corrections in this revision do not resolve them.
   not move the source file; see the placement note under blockers.
 - Original source base SHA and installed workflow/tool SHA: source base
   `2996608719a316a98d0c5da24ff90e45b00ac550` (the earlier duplicate issue
-  https://github.com/tangosdev/sm64ds-decomp/issues/2405 recorded
+  #2405 recorded
   `a81adfa3702637cf566bcc97167786387eb582e6`); workflow/tool commit
   `d7e28406933497ff40150f9b912efe64666a00b2`. The tested base for every
   proof below is `2d293216c3eb0938ea291d0ad59f21e630cea041`.
@@ -83,11 +83,11 @@ proof. The documentation corrections in this revision do not resolve them.
   stage on this exact commit and re-runs the proof below in its own worktree.
   Integrator: the private validator's `rom_data_regressions` line on the
   predecessor was the defect tracked by
-  https://github.com/tangosdev/sm64ds-decomp/issues/2409 -- it read the alias
+  #2409 -- it read the alias
   collapse `_ZTV13OneUpMushroom` -> `_ZTV7da1up_c` at the one address
   [ov002](../../../config/arm9/overlays/ov002/symbols.txt):0x021083c8 as a lost symbol. **That defect is now fixed and landed on
   main** as commit `abda09fdd62e4907151fabb4e2d3411274f591b3`
-  (https://github.com/tangosdev/sm64ds-decomp/pull/2425), which anchors the
+  (PR #2425), which anchors the
   ROM-data diff on `(module, address, bytes)` instead of the symbol name, so a
   rename reads as a rename. Confirmed present on `origin/main` by this session.
   This candidate is based on `2d293216c3...`, which PREDATES that fix, so the
@@ -128,10 +128,10 @@ proof. The documentation corrections in this revision do not resolve them.
 - Source placement (raised as blocking by the first verification, overturned):
   the TU stays at `src/game/actors/d_a_1up.cpp`. The measurement behind that ruling,
   made by the domain coordinator and posted on
-  https://github.com/tangosdev/sm64ds-decomp/issues/2426, is that all 18 most
+  #2426, is that all 18 most
   recently landed promoted TUs on main sit at `src/game/<dir>/<file>.cpp`, with
   none landing under `src/game/actors/` as `d_a_<snake>.cpp` since
-  https://github.com/tangosdev/sm64ds-decomp/pull/2270; that
+  PR #2270; that
   `tools/srcpath.py`, the resolver this workflow designates, returns the flat
   path for this class (re-checked **[rev b]**:
   `python tools/srcpath.py _ZN7da1up_c6RenderEv` -> `src/game/actors/d_a_1up.cpp`);
@@ -351,13 +351,13 @@ proof. The documentation corrections in this revision do not resolve them.
 
   | # | Ordinal | Address | Override key(s) to add on [src/game/actors/d_a_1up.cpp](../../../src/game/actors/d_a_1up.cpp) | Value | Where the base credit comes from |
   |---|---|---|---|---|---|
-  | 1 | 1 | 0x020aee88 | `#_ZN7da1up_cD0Ev` **and** `#_ZN13OneUpMushroomD0Ev` | `tangosdev` | an `attribution.json` **bare-path** override keyed on the deleted shard `_ZN13OneUpMushroomD0Ev.cpp`; drop that row |
+  | 1 | 1 | 0x020aee88 | `#_ZN7da1up_cD0Ev` **and** `#_ZN13OneUpMushroomD0Ev` | `original-decomp` | an `attribution.json` **bare-path** override keyed on the deleted shard `_ZN13OneUpMushroomD0Ev.cpp`; drop that row |
   | 2 | 3 | 0x020aefa4 | `#func_ov002_020aefa4` | `ruspecial` | an `attribution.json` **bare-path** override keyed on the deleted shard `func_ov002_020aefa4.c`; drop that row |
   | 3 | 4 | 0x020aefb8 | `#func_ov002_020aefb8` | `lunavyqo` | `the old credit check` on the deleted shard |
-  | 4 | 15 | 0x020af724 | `#func_ov002_020af724` | `tangosdev` | `the old credit check` on the deleted shard |
-  | 5 | 20 | 0x020af950 | `#func_ov002_020af950` | `tangosdev` | `the old credit check` on the deleted shard |
-  | 6 | 26 | 0x020afc68 | `#func_ov002_020afc68` | `tangosdev` | `the old credit check` on the deleted shard |
-  | 7 | 30 | 0x020aff10 | `#func_ov002_020aff10` | `tangosdev` | `the old credit check` on the deleted shard |
+  | 4 | 15 | 0x020af724 | `#func_ov002_020af724` | `original-decomp` | `the old credit check` on the deleted shard |
+  | 5 | 20 | 0x020af950 | `#func_ov002_020af950` | `original-decomp` | `the old credit check` on the deleted shard |
+  | 6 | 26 | 0x020afc68 | `#func_ov002_020afc68` | `original-decomp` | `the old credit check` on the deleted shard |
+  | 7 | 30 | 0x020aff10 | `#func_ov002_020aff10` | `original-decomp` | `the old credit check` on the deleted shard |
   | 8 | 34 | 0x020b00e8 | `#_ZN7da1up_c8BehaviorEv` **and** `#_ZN13OneUpMushroom8BehaviorEv` | `alexsobolew7` | `the old credit check` on the deleted shard |
 
   Ten rows for eight shards. Rows 3-7 need only one spelling because a
@@ -383,7 +383,7 @@ proof. The documentation corrections in this revision do not resolve them.
   Which person: `attribution.json`'s own `aliases` map collapses
   `alexsobolew7` onto `ruspecial`, so **two** distinct contributors outside the
   project account are owed here, not three -- `ruspecial` **x2** (rows 2 and 8)
-  and `lunavyqo` **x1** (row 3) -- with `tangosdev` owed the other 5. An
+  and `lunavyqo` **x1** (row 3) -- with `original-decomp` owed the other 5. An
   earlier revision of this document counted `alexsobolew7` as a third person;
   it is the same person as `ruspecial`, and `lunavyqo` is not aliased to
   anyone.
@@ -548,7 +548,7 @@ worktree's ignored `build/`; they are not committed.
     both bare-path overrides dropped) -> **exit 1**, `27 consolidated with
     credit intact, 0 changed, 1 lost`, and the line
     `CREDIT LOST     _ZN13OneUpMushroomD0Ev`, whose tail names the deleted
-    shard stem and `tangosdev`. [func_ov002_020aefa4](../../../src/game/actors/d_a_1up.cpp) is rescued (its shard
+    shard stem and `original-decomp`. [func_ov002_020aefa4](../../../src/game/actors/d_a_1up.cpp) is rescued (its shard
     basename and its symbol are the same string); the renamed destructor is not.
   - The table **as corrected above** (both spellings for rows 1 and 8) ->
     **exit 0**, `9718 tracked, 0 moved with credit intact, 0 renamed with
@@ -612,7 +612,7 @@ worktree's ignored `build/`; they are not committed.
   document rests on a measurement this revision made but did not name.
 - Private validation, if run, and the exact PR head/base it tested: not run on
   this commit. On the predecessor (PR head `bc83b2fdb1d1c1becde6989cb26b3e3788780891`,
-  https://github.com/tangosdev/sm64ds-decomp/pull/2398#issuecomment-5565596161)
+  PR #2398#issuecomment-5565596161)
   every check passed except the literal line
   `Validation failed: ROM data verification lost 1 exact symbol(s): ov002:_ZTV13OneUpMushroom`,
   plus a non-blocking `8 contributor credit reassignment(s)` note -- the 8 rows
@@ -621,11 +621,11 @@ worktree's ignored `build/`; they are not committed.
   `(ov002, _ZTV13OneUpMushroom)` and a head row `(ov002, _ZTV7da1up_c)` at the
   same address returned exactly that message, because the old `_data_symbol_set`
   keyed identity by `(module, symbol)` and set-subtracted. That was the defect
-  tracked by https://github.com/tangosdev/sm64ds-decomp/issues/2409, not a
+  tracked by #2409, not a
   defect in this source: this commit's own full build verifies `_ZTV7da1up_c`
   at [ov002](../../../config/arm9/overlays/ov002/symbols.txt) and the cartridge holds one vtable at 0x021083c8. **That defect is
   now fixed on main** by `abda09fdd62e4907151fabb4e2d3411274f591b3`
-  (https://github.com/tangosdev/sm64ds-decomp/pull/2425), which anchors the
+  (PR #2425), which anchors the
   ROM-data diff on `(module, address, bytes)`; confirmed an ancestor of
   `origin/main` **[this revision]**. The next validation must run on a base
   containing it, with the base ROM report regenerated rather than served from a

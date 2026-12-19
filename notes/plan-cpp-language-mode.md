@@ -8,7 +8,7 @@
 > of original translation units.
 
 **Original status:** proposal.
-**Provoked by:** [#821 "This is 100% fakematch"](https://github.com/tangosdev/sm64ds-decomp/issues/821).
+**Provoked by:** #821 "This is 100% fakematch".
 **Prerequisite reading:** `notes/runbook-type-reconstruction.md` (the ladder, the safety
 model, the dead ends). This plan schedules that runbook; it does not replace it.
 

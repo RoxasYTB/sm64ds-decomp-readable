@@ -1,6 +1,6 @@
 # Eykn native initialized data
 
-This commit reconstructs Mr. I's remaining initialized-data group in the existing modern `src/game/actors/d_a_eykn.cpp`. Task `data-eykn-native1017`, producer `codex-eykn-native1017`, issue [4033](https://github.com/tangosdev/sm64ds-decomp/issues/4033). Independent source/byte review and source PR publication are next; do not merge.
+This commit reconstructs Mr. I's remaining initialized-data group in the existing modern `src/game/actors/d_a_eykn.cpp`. Task `data-eykn-native1017`, producer `codex-eykn-native1017`, issue 4033. Independent source/byte review and source PR publication are next; do not merge.
 
 Base: `2801e012eea47be85d78732b81ff32c3df84e2fb`, accepted PR4024, branch `refs/heads/tools/elf-symbol-name-growth`. That separately reviewed tooling supports longer names for compiler-generated PMF literals. No tooling or shared-header edits belong to this source change. Neighboring ov071 source/ranges are untouched.
 

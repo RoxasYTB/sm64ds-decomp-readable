@@ -9,7 +9,7 @@ case; its old launch, claim, path, and completion rules are not the active workf
 a real header. Your job is not to author a class; it is to **gather** its
 scattered bodies into the translation unit Nintendo actually shipped.
 
-**Reference commit: [#a6486519a](https://github.com/tangosdev/sm64ds-decomp/commit/a6486519a)** — "ov009: promote daObjMc_Metalnet_c into a
+**Reference commit: #a6486519a** — "ov009: promote daObjMc_Metalnet_c into a
 single C++ TU". Read it (`git show --stat a6486519a`) before you start.
 
 Do **not** use a `Reconstruct N actor profiles (wave NN)` commit as your

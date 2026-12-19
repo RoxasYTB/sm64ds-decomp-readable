@@ -87,7 +87,6 @@ extern int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
 extern ModelFile gYoshiEggModelFile;
 extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const sEggModelFiles[2];
-extern int ApproachAsymptoticMinStep(void *ptr, int target, int rate, int limit, int step);
 }
 
 daYegg_c::~daYegg_c() {}

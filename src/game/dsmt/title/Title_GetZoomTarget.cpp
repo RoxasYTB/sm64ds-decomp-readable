@@ -1,0 +1,44 @@
+#include "types.h"
+#include "nitro/fx/fx.h"
+#include "dExtModel_c.h"
+#include "Ov007Work.h"
+#include "Ov007Model.h"
+#include "nitro/fx/fx_vec.h"
+#include "dsmt/title.h"
+
+#define TITLE_ZOOM_Y_GAIN_FIGURE_0 0x8543
+#define TITLE_ZOOM_Y_GAIN_FIGURE_1 0x987b
+#define TITLE_ZOOM_BASE_WEIGHT_FIGURE_0 0xbb8
+#define TITLE_ZOOM_BASE_WEIGHT_FIGURE_1 0x960
+
+void Title_GetZoomTarget(VecFx32 *out, fx32 *distance) {
+    int weight;
+    struct Ov007Work *work;
+    Matrix4x3 *head;
+    VecFx32 *base;
+    VecFx32 below;
+    VecFx32 offset;
+
+    work = gMenuWork;
+    head = work->model->model->transforms;
+    offset.z = 0;
+    offset.y = 0;
+    offset.x = 0;
+    base = &head->t;
+
+    switch (work->figureIndex) {
+    case 0:
+        offset.y = FX_MUL((-head->r.m[1][1]), TITLE_ZOOM_Y_GAIN_FIGURE_0);
+        weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_0;
+        *distance = *distance - FX32_CONST(5);
+        break;
+    case 1:
+        offset.y = FX_MUL(head->r.m[0][1], TITLE_ZOOM_Y_GAIN_FIGURE_1);
+        weight = TITLE_ZOOM_BASE_WEIGHT_FIGURE_1;
+        *distance = *distance - FX32_CONST(10);
+        break;
+    }
+    VEC_Add(base, &offset, &below);
+    out->x = base->x;
+    out->y = (((long long)(FX32_CONST(1.0) - weight) * below.y + (long long)weight * base->y) >> 12);
+}

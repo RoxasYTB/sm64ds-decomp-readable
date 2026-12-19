@@ -6,7 +6,7 @@
     .data.m11Ang start:0x02112b80 end:0x02112b88 kind:data align:4
     .data.m11Rest start:0x02112b88 end:0x02112c60 kind:data align:4
     .bss        start:0x02112c60 end:0x02112ce0 kind:bss align:32
-src/game/stages/d_s_map_ov035.c:
+src/game/stages/d_s_map_ov035.cpp:
     complete
     .rodata start:0x02111bd0 end:0x02111ef0
     .data start:0x02112040 end:0x02112a84

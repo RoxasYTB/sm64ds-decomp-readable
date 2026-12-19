@@ -1,7 +1,7 @@
 {
   "schema": "native-data-campaign-evidence-v1",
   "task": "data-snmbth-native1017",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+  "issue": "#4064",
   "producer": "codex-snmbth-compose1018",
   "base": "37112dfd8a6860fe5675506cc3021ab2e2863cef",
   "dependency_pr": 4055,
@@ -387,7 +387,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -508,7 +508,7 @@
       "reason": "Fix12<int> by-value compiler constraints and existing raw callback views are unchanged; no shared header agreement is asserted.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "issue": "#4064",
       "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
     },
     {
@@ -518,7 +518,7 @@
       "reason": "Fifty 0x60-byte members and their consumers establish current layout, but no retail member type string proves the coined name.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "issue": "#4064",
       "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
     },
     {
@@ -528,7 +528,7 @@
       "reason": "The existing source records that a Matrix4x3 member changes destructor emission order; this data continuation preserves all old definitions.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "issue": "#4064",
       "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
     },
     {
@@ -538,7 +538,7 @@
       "reason": "Existing source records that the negated disjunction adds four bytes. This continuation does not reopen that compiler floor.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "issue": "#4064",
       "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
     },
     {
@@ -548,7 +548,7 @@
       "reason": "Native objects establish the 188-byte current contribution. The new address-only boundary label is not a recovered identifier or source allocation.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "issue": "#4064",
       "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
     },
     {
@@ -558,7 +558,7 @@
       "reason": "PR3887 merged the native initializer; the old cancelled batch was a workflow handoff, not acceptance. This current TU requires fresh independent review without closing the historical task.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "issue": "#4064",
       "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
     },
     {
@@ -569,7 +569,7 @@
       "summary": "Prospective publication base advanced from1b981 to37112dfd with substantive source/tool changes.",
       "reason": "The successor merges pinned37112dfd without changing Snowman source. Both fresh raw objects retain the prior hashes; final-configuration control, all five section ranges/41relocations, native rombuild five-provider proof/full vtable/init/ctor/aliases and106modules/fullROM all pass. Exact successor independent review remains the next stage; old400/base1b evidence is preserved separately.",
       "owner": "codex-snmbth-native1017",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064"
+      "issue": "#4064"
     }
   ],
   "inherited_findings_preserved_from_live_queue": "a4e6da1820ae8b8da392a46652bb21337707997b",

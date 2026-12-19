@@ -9,7 +9,9 @@
 #include "msl/string.h"
 #include "Memory.h"
 #include "Heap.h"
-
+#include "FileLoader.h"
+#include "system/file.h"
+#include "Link.h"
 #define OS_LANGUAGE_FRENCH  2
 #define OS_LANGUAGE_GERMAN  3
 #define OS_LANGUAGE_ITALIAN 4
@@ -31,12 +33,6 @@ struct OverlaySlot {
     int id, start, size;
 };
 
-extern int Link_HasFileReadFailed(void);
-extern int myFS_OpenFileFast(FSFile *p_file, FSFileID id);
-extern int myFS_OpenFile(FSFile *p_file, const char *path);
-extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
-extern int myFS_ConvertPathToFileID(FSFileID *p_file_id, const char *path);
-extern unsigned GetLZDecompressedSize(const void *p);
 extern void DecompressLZ16(void *src, void *dst);
 extern int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, unsigned int index);
 extern unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *archive, unsigned int i);
@@ -52,7 +48,7 @@ int gAssetHandleCount;
 FSArchive *gLastPathArchive;
 unsigned short *gAssetHandleTable;
 unsigned int gLastUsedFileID;
-void *gFailedFileCallName;
+const char *gFailedFileCallName;
 struct OverlaySlot gLoadedOverlays[NUM_OVERLAY_SLOTS] = {0};
 
 int AllocAssetHandleTable(int n) {

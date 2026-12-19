@@ -121,7 +121,7 @@ Entry bp gives args cheaply. Return values need a second bp at each `bx lr`/`pop
   "field_types": [                          // struct-offset -> inferred type
     { "off": 0x5c, "type": "Fix12 x", "evidence": "≡0 mod 4096, 3 hits" }
   ],
-  "sem_name": "Actor_UpdateShadowMatrix",   // proposed real name (coordinate w/ Tango)
+  "sem_name": "Actor_UpdateShadowMatrix",   // proposed real name (coordinate w/ the maintainer)
   "behavior": "2-line summary from trace+asm",
   "callers": ["func_ov063_02116210"],
   "callees": ["Vec3_Asr","Matrix4x3_FromTranslation", ...],
@@ -252,7 +252,7 @@ still a permanent win; ship that and shelve the matching bet.
 Sweep already-**matched** `func_*` symbols that have traces → propose real names +
 doc comments from callgraph + arg semantics. This is pure repo-quality gain at
 Haiku-tier cost and doesn't depend on any match-rate lift.
-**Coordinate naming conventions with Tango before any mass rename** (see
+**Coordinate naming conventions with the maintainer before any mass rename** (see
 `notes/actor-naming.md`).
 
 ## 10. Phase 4 — behavioral replay gate (optional, build only if justified)

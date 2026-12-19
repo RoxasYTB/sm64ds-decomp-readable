@@ -3,6 +3,10 @@
 
 #include "ProcessList.h"
 
+extern "C" {
+extern int (*gBeforeCreateHook)(int actorID);
+extern void (*gAfterDeleteHook)(int actorID);
+}
 namespace ProcessTree {
 struct Thing;
 }

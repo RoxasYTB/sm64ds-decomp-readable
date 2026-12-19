@@ -3,12 +3,8 @@
 #include "Ov007Mesh.h"
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
-
-extern Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMass);
-extern Ov007Link *Link_Create(void);
-extern void Grid_BindLinks(Ov007Grid *grid);
-extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern void Mesh_UpdateNormals(Ov007Mesh *mesh);
+#include "dsmt/g3d.h"
+#include "dsmt/picker.h"
 
 #define FX_SQRT2 0x16a1
 

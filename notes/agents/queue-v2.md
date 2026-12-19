@@ -56,7 +56,7 @@ Save a JSON specification outside tracked source (for example under `build/`):
 ```json
 {
   "task_id": "issue-2400",
-  "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2400",
+  "issue_url": "#2400",
   "coordinator": "fleet-0907",
   "workflow_commit": "FULL_WORKFLOW_COMMIT_SHA",
   "resources": [

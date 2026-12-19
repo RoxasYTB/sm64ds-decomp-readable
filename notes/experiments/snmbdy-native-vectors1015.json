@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "task": "snmbdy-native-vectors1015",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2476",
+  "issue": "#2476",
   "status": "Current-main producer proof complete; fresh independent exact Source and byte review required.",
   "completion": "partial",
   "candidate": "This commit; the coordination queue records its exact immutable output SHA.",
@@ -313,7 +313,7 @@
     {
       "disposition": "deferred",
       "id": "SNM-06",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2476",
+      "issue": "#2476",
       "kind": "reconstruction",
       "location": "src/actors/daBgSnmBdy_c.cpp:33-82,146-186,244-279,294-630",
       "owner": "humanizer/integrator support through @andrewboudreau",

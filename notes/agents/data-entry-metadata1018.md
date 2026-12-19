@@ -1,7 +1,7 @@
 # Entry native metadata and sprite lists
 
 This commit continues task `data-entry-metadata1018`, issue
-[4084](https://github.com/tangosdev/sm64ds-decomp/issues/4084), from accepted tool
+4084, from accepted tool
 base `fe73dec6ed2f323d1d009f693d2e98c9c7c29280`. The active queue workflow is
 `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. Producer session
 `codex-entry-expanded1018` uses branch `data/entry-metadata1018`. The queue records

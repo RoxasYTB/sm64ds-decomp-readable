@@ -3,9 +3,8 @@
 #include "Ov007Camera.h"
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
-
-void Model_Update(Ov007Model *model, void *viewMatrix);
-void Model_Render(Ov007Model *model);
+#include "dsmt/g3d.h"
+#include "dsmt/title.h"
 
 void Title_DrawModels(void) {
     Ov007Work *work = gMenuWork;

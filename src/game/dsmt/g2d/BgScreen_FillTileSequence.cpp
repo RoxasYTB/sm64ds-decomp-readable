@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dsmt/g2d.h"
 
 void BgScreen_FillTileSequence(u16 *screen, int rows, int palette) {
     u32 i = 0;

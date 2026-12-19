@@ -109,7 +109,7 @@ typedef struct Ov007Work {
     int tweenOut[2];
     struct Ov007Tween *tweens[2];
     struct Ov007Display *display;
-    void *textures[MENU_TEXTURE_COUNT];
+    struct Ov007Texture *textures[MENU_TEXTURE_COUNT];
     struct Ov007ItemNode *itemNodes[MENU_ITEM_NODE_COUNT];
     struct Ov007LayerSlot *layerSlots[MENU_LAYER_SLOT_COUNT];
 

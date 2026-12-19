@@ -249,7 +249,7 @@ COIN_WEIGHTS = {"itcm": 10}
 # matches landed AFTER it.
 #
 # 2 -> 3: policy D. `matched` now excludes the byte-gate-failure class, which takes 58
-# coins back off five contributors (ruspecial -43, tangosdev -8, lunavyqo -4,
+# coins back off five contributors (ruspecial -43, original-decomp -8, lunavyqo -4,
 # andrewboudreau -2, mitch030504 -1). Without the bump the backend would read those as
 # negative deltas and claw the balances back; with it, the smaller totals are banked as
 # the new baseline and nobody's balance moves.
@@ -291,7 +291,7 @@ def no_match_needed(head: str) -> dict[str, str] | None:
 # (embedded hatches inside real C, e.g. CP15 intrinsics) and is only WARNED about.
 # The detector is asm_policy.classify, shared with validate_merge and pr_linkcheck.
 #
-# When a file carries BOTH banners the HAND-ASM one wins (Tango's ruling, 2026-09-09).
+# When a file carries BOTH banners the HAND-ASM one wins (the maintainer's ruling, 2026-09-09).
 # Twenty files here say "byte-exact hand-written asm ... no original C to recover and
 # no match to chase" and then also print the word NONMATCHING, and the count read only
 # the second half. asm_policy.counts_as_matched holds that whole rule so this generator,
@@ -402,7 +402,7 @@ def main():
             # fixed byte window.
             head = asm_policy.header_region(text)
             cls = asm_policy.classify(text, src_path) if src_path else None
-            # Policy D (Tango's ruling on the 2026-08 enrollment audit, section 6;
+            # Policy D (the maintainer's ruling on the 2026-08 enrollment audit, section 6;
             # retired, in git history): a file
             # that exists is not evidence if the byte gate cannot get a verdict out of
             # it. linkcheck reports 22 of the 251 matched-but-unverified functions as

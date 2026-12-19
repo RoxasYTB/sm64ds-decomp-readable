@@ -1,8 +1,8 @@
 {
   "id": "arm9/FS_Rom",
   "module": "arm9",
-  "source": "src/engine/fs/FS_Rom.cpp",
-  "promoted_source": "src/engine/fs/FS_Rom.cpp",
+  "source": "src/engine/fs/FS_Rom.c",
+  "promoted_source": "src/engine/fs/FS_Rom.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

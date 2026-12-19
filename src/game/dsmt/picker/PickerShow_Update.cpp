@@ -2,12 +2,8 @@
 #include "Ov007Work.h"
 #include "Ov007Item.h"
 #include "nitro/fx/fx_cp.h"
-
-extern int PickerScene_IsIdle(void);
-extern void PickerShow_PickAnims(int cycle, int cycleTick, int *scaleAnim, int *moveAnim);
-extern Ov007MenuState *PickerScene_GetScaleAnimState(void);
-extern Ov007MenuState *PickerScene_GetMoveAnimState(void);
-extern "C" void PickerScene_Update(void);
+#include "dsmt/picker.h"
+#include "dsmt/picker_scene.h"
 
 typedef char
     Ov007Work_itemNodes_must_be_at_0xa4[(int)&((Ov007Work *)0)->itemNodes == 0xa4 ? 1 : -1];

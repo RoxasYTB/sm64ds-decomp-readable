@@ -1,8 +1,8 @@
 {
   "id": "arm9/GX_VramCnt",
   "module": "arm9",
-  "source": "src/engine/gx/GX_VramCnt.cpp",
-  "promoted_source": "src/engine/gx/GX_VramCnt.cpp",
+  "source": "src/engine/gx/GX_VramCnt.c",
+  "promoted_source": "src/engine/gx/GX_VramCnt.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

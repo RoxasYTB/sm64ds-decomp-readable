@@ -6,15 +6,10 @@
 #include "nitro/fx/fx_cp.h"
 
 #include "nitro/gx/g3imm_cmd.h"
+#include "dsmt/g3d.h"
+#include "dsmt/texture.h"
 
-extern "C" void Texture_BindPalette(Ov007Texture *tex);
-extern void Mesh_EmitSmooth(VecFx32 *points, Vector3_16 *normals, s32 *texOffsetS, s32 *texOffsetT,
-                            s32 cellColumns, s32 cellRows, s32 texS, s32 texT, s32 texStepS,
-                            s32 texStepT, s32 texScaleS, s32 texScaleT, s32 shift);
-extern void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColumns, s32 cellRows,
-                          s32 shift);
-
-extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
+void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
                                     int scaleZ, int smooth) {
     Ov007Texture *tex = mat->texture;
     Ov007Grid *grid = mesh->grid;
@@ -29,7 +24,7 @@ extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
         th = 8 << tex->sizeT;
     }
     tex->BindTexImageParam(1, mat->texRepeat, 0, mat->texColor0);
-    Texture_BindPalette(tex);
+    tex->BindPalette();
     REG_POLYGON_ATTR =
         0x8c1 | (mat->polygonMode << 4) | (mat->polygonId << 24) | (mat->alpha << 16);
     G3_PushMtx();

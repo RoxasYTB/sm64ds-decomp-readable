@@ -104,8 +104,7 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
 }
 #undef REBASE
 
-extern "C" int BMD_FindMaterial(const void *tbl, const char *name) {
-    const BMD_File *t = (const BMD_File *)tbl;
+int BMD_FindMaterial(const BMD_File *t, const char *name) {
     u32 count = t->numMaterials;
     u32 i = 0;
     if (i < count) {

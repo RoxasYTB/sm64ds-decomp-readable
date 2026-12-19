@@ -13,6 +13,12 @@
 #include "Ov007MenuMem.h"
 #include "menu_sound_ids.h"
 #include "file_cache_ids.h"
+#include "dExtSimpleModel_c.h"
+#include "dsmt/file_cache.h"
+#include "dsmt/g3d.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/screen_fade.h"
+#include "dsmt/transition.h"
 
 #define SCREEN_FADE_FROM_WHITE        1
 #define SCREEN_FADE_FROM_BLACK        2
@@ -54,28 +60,13 @@ typedef char Ov007Fade_size_must_be_0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
 
 Ov007Fade *sScreenFade;
 
-extern "C" void InitialiseVramGlobals(void);
-extern "C" void FileCache_Release(int size);
-extern "C" void *FileCache_Get(int idx);
-extern void Model_Render(Ov007Model *c);
-extern void Model_Update(Ov007Model *a, void *b);
-extern "C" void Model_Init(Ov007Model *thiz);
-extern void Model_Destroy(Ov007Model *p);
-extern "C" Ov007Model *Model_Create(void *file, int flags);
-extern "C" int MenuSound_Play(int a);
-extern "C" void Transition_Update(Ov007Transition *tr);
-extern "C" void Transition_StartBackward(Ov007Transition *tr, int v);
-extern "C" void Transition_StartForward(Ov007Transition *tr, int v);
-extern "C" void Transition_Destroy(void *p);
-extern "C" Ov007Transition *Transition_Create(void);
-
 void ScreenFade_Create(void) {
-    void *file;
+    BMD_File *file;
 
     sScreenFade = (Ov007Fade *)MenuMem_Alloc(0, sizeof(Ov007Fade));
-    sScreenFade->transition = Transition_Create();
+    sScreenFade->transition = Ov007Transition::Create();
     InitialiseVramGlobals();
-    file = FileCache_Get(FILE_CACHE_WIPE_STAR_BMD);
+    file = (BMD_File *)FileCache_Get(FILE_CACHE_WIPE_STAR_BMD);
     sScreenFade->model = Model_Create(file, 0);
     sScreenFade->model->visible = 0;
     sScreenFade->request = 0;
@@ -135,7 +126,7 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     Model_Render(model);
 }
 
-extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void)) {
+void RequestScreenFade(int kind, int flags, void (*onEnd)(void)) {
     sScreenFade->request = kind;
     sScreenFade->flags = flags;
     sScreenFade->onEnd = onEnd;
@@ -268,9 +259,9 @@ void ScreenFade_Start(void) {
     }
 
     if (flags & SCREEN_FADE_FORWARD) {
-        Transition_StartForward(tr, screens);
+        tr->StartForward(screens);
     } else {
-        Transition_StartBackward(tr, screens);
+        tr->StartBackward(screens);
     }
 
     sScreenFade->transition->onEnd = sScreenFade->onEnd;
@@ -286,7 +277,7 @@ void ScreenFade_Update(void) {
         sScreenFade->request = 0;
         started = 1;
     }
-    Transition_Update(tr);
+    tr->Update();
     if ((flags & SCREEN_FADE_MODEL) == 0)
         return;
     int progress = tr->t;

@@ -7,6 +7,8 @@
 #include "SaveData.h"
 #include "Heap.h"
 #include "decl_common.h"
+#include "FileLoader.h"
+#include "Link.h"
 #include "LinkSettings.h"
 #include "nitro/spi/tp.h"
 #include "Memory.h"

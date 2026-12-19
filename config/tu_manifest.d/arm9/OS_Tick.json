@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Tick",
   "module": "arm9",
-  "source": "src/engine/os/OS_Tick.cpp",
-  "promoted_source": "src/engine/os/OS_Tick.cpp",
+  "source": "src/engine/os/OS_Tick.c",
+  "promoted_source": "src/engine/os/OS_Tick.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

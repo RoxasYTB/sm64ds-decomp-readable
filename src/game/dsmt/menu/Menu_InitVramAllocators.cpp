@@ -1,9 +1,8 @@
-extern "C" void InitialiseVramGlobals(void);
-extern "C" int Vram_GetTex4x4TexelDataStart(void);
-extern "C" int Vram_GetPaletteStart(void);
-extern void Texture_InitRegions(int, int);
+#include "dExtSimpleModel_c.h"
+#include "dsmt/menu.h"
+#include "dsmt/texture.h"
 
-extern "C" void Menu_InitVramAllocators(int phase) {
+void Menu_InitVramAllocators(int phase) {
     switch (phase) {
     case 0:
         InitialiseVramGlobals();

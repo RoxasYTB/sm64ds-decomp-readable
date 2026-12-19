@@ -83,6 +83,8 @@ struct dExtModel_c {
 typedef char ModelComponents_size_must_be_0x14[sizeof(ModelComponents) == 0x14 ? 1 : -1];
 typedef char dExtModel_c_size_must_be_0x8[sizeof(dExtModel_c) == 0x8 ? 1 : -1];
 
+void ModelComponents_UpdateWeightedMatrices(ModelComponents *self);
+
 #else
 
 struct ModelComponents {

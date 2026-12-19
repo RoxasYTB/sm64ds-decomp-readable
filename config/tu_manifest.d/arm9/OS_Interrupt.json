@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Interrupt",
   "module": "arm9",
-  "source": "src/engine/os/OS_Interrupt.cpp",
-  "promoted_source": "src/engine/os/OS_Interrupt.cpp",
+  "source": "src/engine/os/OS_Interrupt.c",
+  "promoted_source": "src/engine/os/OS_Interrupt.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

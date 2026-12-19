@@ -2,7 +2,7 @@
   "schema": "native-data-campaign-evidence-v1",
   "task": "data-gameover-native1017",
   "base": "e8dc126bcda1865cce7a4a4cb920fb2095deefb9",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4037",
+  "issue": "#4037",
   "producer": "codex-gameover-native1017",
   "independent_review": "pending",
   "source_completion": "partial: complete native initialized-data group; historical declaration extent/naming and existing body-form limitations deferred",
@@ -633,7 +633,7 @@
       "location": "src/game/stages/d_s_game_over.cpp:func_ov003_020b060c and OAM Render bridge",
       "summary": "Known body/addressing, pragma and Fix12 source-form limitations remain.",
       "reason": "The existing measured codegen floors are retained without reopening search; new data declarations preserve every function and relocation. No claim of complete original source recovery.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4037",
+      "issue": "#4037",
       "owner": "Next independently claimed Game Over reconstruction producer coordinated on issue4037; shared-header changes require their own reservation."
     },
     {
@@ -643,7 +643,7 @@
       "location": "include/decl_common.h and data_ov003_020b1764",
       "summary": "Initial glyph-X table retains its address-derived shared declaration.",
       "reason": "Actual s16[8] type and contents are recovered; the shared header is reserved by another task, so this continuation defines the compatible existing symbol and describes its meaning locally.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4037",
+      "issue": "#4037",
       "owner": "Next independently claimed Game Over reconstruction producer coordinated on issue4037; shared-header changes require their own reservation."
     },
     {
@@ -653,7 +653,7 @@
       "location": "ov003:0x020b1844..0x020b18a0",
       "summary": "Original grouping of ninth template pointer and storage after composite terminator remains uncertain.",
       "reason": "The ninth adjacent pointer is preserved in a native nine-entry table, but only entries 0..7 have an observed Render consumer. Eight composite OamAttr records terminate at 0x020b1888; following 24 zero bytes remain ROM-owned under an address-derived boundary label. Neither original array extent nor padding ownership is claimed.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4037",
+      "issue": "#4037",
       "owner": "Next independently claimed Game Over reconstruction producer coordinated on issue4037; shared-header changes require their own reservation."
     }
   ],

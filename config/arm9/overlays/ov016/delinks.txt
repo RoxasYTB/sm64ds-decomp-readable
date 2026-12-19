@@ -8,7 +8,7 @@
     .data.morayTail start:0x02114950 end:0x02114d20 kind:data align:4
     .bss        start:0x02114d20 end:0x02114ea0 kind:bss align:32
 
-src/game/stages/d_s_map_ov016.c:
+src/game/stages/d_s_map_ov016.cpp:
     complete
     .rodata start:0x0211354c end:0x021136dc
     .data start:0x02113ae0 end:0x02114878

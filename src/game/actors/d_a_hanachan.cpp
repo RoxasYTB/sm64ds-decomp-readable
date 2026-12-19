@@ -101,7 +101,6 @@ extern "C" {
 extern AnimFile *const sSegmentWalkStartAnims[];
 extern AnimFile *const sSegmentWalkEndAnims[];
 extern AnimFile *const sSegmentWaitAnims[];
-extern int ApproachAsymptoticMinStep(void *base, int a, int b, int c, int d);
 extern const int sSegmentSpacing[];
 extern const short sTalkMessageIds[];
 extern AnimFile *const sSegmentDamageAnims[];
@@ -233,7 +232,7 @@ void daHanachan_c::StateDeadMain() {
         a = ApproachAsymptoticMinStep(&mSegmentSpacing[i], sSegmentSpacing[i] >> 1, FX32_CONST(0.5), FX32_CONST(32),
                                    FX32_CONST(0.125)) &
             0xff ;
-        b = ApproachAsymptoticMinStep(&mSegmentScale[i], FX32_CONST(0.5), FX32_CONST(0.5), FX32_CONST(2), FX32_CONST(0.125)) & 0xff;
+        b = ApproachAsymptoticMinStep(&mSegmentScale[i].x, FX32_CONST(0.5), FX32_CONST(0.5), FX32_CONST(2), FX32_CONST(0.125)) & 0xff;
     }
 
     if (a != 0)

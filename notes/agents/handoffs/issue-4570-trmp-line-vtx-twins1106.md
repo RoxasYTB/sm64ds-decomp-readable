@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and resumption
 
-- Issue: https://github.com/tangosdev/sm64ds-decomp/issues/4570
+- Issue: #4570
 - Task: `issue-4570-trmp-line-vtx-twins1106`; stage `replace-views`; session `codex-trmp-line-vtx-twins1106`; harness Codex.
 - Source branch: `producer branch recorded in the queue`; input/base: `c1b98e90c6a1b1997dd66b74b9e138965529c48f`.
 - Workflow/tool pin: `c1b98e90c6a1b1997dd66b74b9e138965529c48f`.

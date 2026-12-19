@@ -1,6 +1,6 @@
 # Cup native initialized-data continuation
 
-This document describes this commit; the queue records its immutable SHA. Task `data-cup-native1017` continues [issue #4039](https://github.com/tangosdev/sm64ds-decomp/issues/4039). Producer: `codex-cup-native1017`. Independent verification and PR publication are pending; no merge is authorized.
+This document describes this commit; the queue records its immutable SHA. Task `data-cup-native1017` continues issue #4039. Producer: `codex-cup-native1017`. Independent verification and PR publication are pending; no merge is authorized.
 
 The exact source base is `5d16d3fa46e9689c797d1c18d4396ae2039c38f9`, a composition of accepted Cup table PR #4042 (`c702d3f074e4dfc97425d688276cffbd753cd769`) and the accepted tool foundation (`e2a4ac2b61602d3e48e44404d1bf7c57418c6b3a`, PRs #4024/#4025). The explicit dependency branch is `refs/heads/bases/cup-native1017`; the source diff contains no tooling changes. Activated queue workflow: `18af52b49b9fb5663d417bdfa86109b7b157aaa3`.
 

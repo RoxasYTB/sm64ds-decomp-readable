@@ -2,7 +2,7 @@
 
 This commit defines six native shared BSS globals in the cap-icon request manager and gives its two consumers one declaration header. It adds 32 bytes of source-owned OV001 storage without changing existing function bytes or relocation destinations. The manager is a reconstructed owner chosen from its request/dispatch role, not a recovered original TU assignment.
 
-Task `data-capicon-bss-native1018`, issue [4101](https://github.com/tangosdev/sm64ds-decomp/issues/4101), producer `codex-capicon-bss-native1018`, branch `data/capicon-bss-native1018`. Exact tested base is `2ce7feae14acb61960daa513f01d9c7e2dcd59ef`, the accepted CapIcon metadata predecessor from PR #4104. Queue workflow is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`; the queue records this commit's immutable SHA. Independent acceptance and private PR validation are subsequent gates. No merge is authorized.
+Task `data-capicon-bss-native1018`, issue 4101, producer `codex-capicon-bss-native1018`, branch `data/capicon-bss-native1018`. Exact tested base is `2ce7feae14acb61960daa513f01d9c7e2dcd59ef`, the accepted CapIcon metadata predecessor from PR #4104. Queue workflow is `18af52b49b9fb5663d417bdfa86109b7b157aaa3`; the queue records this commit's immutable SHA. Independent acceptance and private PR validation are subsequent gates. No merge is authorized.
 
 ## Storage and consumers
 

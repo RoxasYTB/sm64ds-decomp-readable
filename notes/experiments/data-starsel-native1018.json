@@ -1,6 +1,6 @@
 {
   "task": "data-starsel-native1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079",
+  "issue": "#4079",
   "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -463,7 +463,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -685,7 +685,7 @@
       "disposition": "deferred",
       "reason": "The observed index uses three four-slot strides. Current loops read indices 0,4,5,8,9,10; the remaining zero slots cannot establish one unique original declared length or padding interpretation. The physical 12-byte and 24-byte contributions remain fully checked.",
       "owner": "Next claimed Star Select reconstruction producer",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+      "issue": "#4079"
     },
     {
       "id": "STARSEL-CAMERA-HEADER-01",
@@ -695,7 +695,7 @@
       "disposition": "deferred",
       "reason": "The shared header declares their addresses as void* and is actively reserved by jump-contract-repair-0918. Native vector definitions need a coordinated declaration correction and affected-consumer proof; no aliases or forced raw storage bypass the resource constraint.",
       "owner": "jump-contract-repair-0918 owner for header handoff, then next Star Select producer",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+      "issue": "#4079"
     },
     {
       "id": "STARSEL-SHARED-NAMES-01",
@@ -705,7 +705,7 @@
       "disposition": "deferred",
       "reason": "Definitions agree with their existing shared-header types and comments record observed roles. Renaming those declarations requires the same unavailable shared-header reservation; this PR does not claim naming completion.",
       "owner": "Next claimed Star Select reconstruction producer",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+      "issue": "#4079"
     },
     {
       "id": "STARSEL-PARTIAL-CLASS-01",
@@ -715,7 +715,7 @@
       "disposition": "deferred",
       "reason": "The data continuation preserves current function bytes and interfaces; it does not establish complete class reconstruction or one original TU arrangement.",
       "owner": "Next claimed Star Select reconstruction producer",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+      "issue": "#4079"
     }
   ],
   "production": {

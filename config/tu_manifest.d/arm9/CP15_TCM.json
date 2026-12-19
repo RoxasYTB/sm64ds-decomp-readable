@@ -1,8 +1,8 @@
 {
   "id": "arm9/CP15_TCM",
   "module": "arm9",
-  "source": "src/engine/cp15/CP15_TCM.cpp",
-  "promoted_source": "src/engine/cp15/CP15_TCM.cpp",
+  "source": "src/engine/cp15/CP15_TCM.c",
+  "promoted_source": "src/engine/cp15/CP15_TCM.c",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [

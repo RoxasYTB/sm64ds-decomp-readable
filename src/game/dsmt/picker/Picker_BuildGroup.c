@@ -4,18 +4,12 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
-
-extern int StrokePath_GetLength(Ov007StrokePath *path);
-extern Ov007Link *Link_Create(void);
-extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
-
-extern Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
-extern void PointList_BindLinks(Ov007PointList *list);
+#include "dsmt/g3d.h"
+#include "dsmt/picker.h"
 
 void Picker_BuildGroup(Ov007Picker *self, int groupIndex) {
     Ov007StrokePath *stroke;
-    Ov007PickerParams *params;
+    const Ov007PickerParams *params;
     int flagsThenOffset;
     int count;
     int i;
@@ -24,7 +18,7 @@ void Picker_BuildGroup(Ov007Picker *self, int groupIndex) {
     int *xs, *ys;
     int last;
     int dx, dz, closeDistance, endGapSquared;
-    Ov007PickerParams *closeParams;
+    const Ov007PickerParams *closeParams;
 
     stroke = self->groups[groupIndex];
     params = self->params;
@@ -50,9 +44,9 @@ void Picker_BuildGroup(Ov007Picker *self, int groupIndex) {
     }
     pointList = self->pointLists[groupIndex];
 
-    self->groupPoints[groupIndex] = MenuMem_Alloc(0, flagsThenOffset);
-    self->groupPointCopies[groupIndex] = MenuMem_Alloc(0, flagsThenOffset);
-    self->groupLinks[groupIndex] = MenuMem_Alloc(0, count << 2);
+    self->groupPoints[groupIndex] = (VecFx32 *)MenuMem_Alloc(0, flagsThenOffset);
+    self->groupPointCopies[groupIndex] = (VecFx32 *)MenuMem_Alloc(0, flagsThenOffset);
+    self->groupLinks[groupIndex] = (Ov007Link **)MenuMem_Alloc(0, count << 2);
 
     i = 0;
     if (count > 0) {

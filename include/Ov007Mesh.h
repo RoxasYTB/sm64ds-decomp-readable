@@ -87,6 +87,12 @@ typedef struct Ov007MeshWave {
     int delay;
     Ov007MenuState *waves[4];
     Ov007MeshWaveParams *params;
+#ifdef __cplusplus
+    static Ov007MeshWave *Create(Ov007MeshWaveParams *params);
+    void Destroy();
+    void Step(Ov007Mesh *mesh, int i);
+    void Update(Ov007Mesh *mesh);
+#endif
 } Ov007MeshWave;
 
 typedef char Ov007MeshWave_size_must_be_0x1c[sizeof(Ov007MeshWave) == 0x1c ? 1 : -1];

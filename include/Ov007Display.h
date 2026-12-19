@@ -31,6 +31,11 @@ typedef struct Ov007Palette {
     const u16 *colors;
     u16 colorCount;
     u8 reserved;
+#ifdef __cplusplus
+    static Ov007Palette *Create(const u16 *colors, int colorCount);
+    static Ov007Palette *CreateFromFile(int x);
+    void Load(int target, unsigned int row, int skip);
+#endif
 } Ov007Palette;
 
 typedef struct Ov007CharRecord {
@@ -39,6 +44,11 @@ typedef struct Ov007CharRecord {
     u8 width;
     u8 height;
     u8 reserved;
+#ifdef __cplusplus
+    static Ov007CharRecord *Create(const void *tiles, int width, int height, int is8bpp);
+    static Ov007CharRecord *CreateFromFile(int charFile);
+    void Load(int target, unsigned int offset);
+#endif
 } Ov007CharRecord;
 
 typedef struct Ov007Display {
@@ -62,6 +72,15 @@ typedef struct Ov007Display {
     Ov007SpriteBank **spriteBanks;
     int oamNodeCount;
     Ov007OamNode **oamNodes;
+#ifdef __cplusplus
+    void AllocBgLayers(int n);
+    void AllocCharsAndPalettes(int charCount, int paletteCount);
+    void AllocSpriteBanks(int n);
+    void ApplyBgLists();
+    void CopyOamBuffers();
+    static Ov007Display *Create(int maskMain, int maskSub);
+    void Destroy();
+#endif
 } Ov007Display;
 
 typedef char Ov007Palette_size_must_be_0x8[sizeof(Ov007Palette) == 0x8 ? 1 : -1];

@@ -4,6 +4,8 @@
 #include "nitro/hw/mmap_global.h"
 #include "AsyncJob.h"
 #include "decl_common.h"
+#include "FileLoader.h"
+#include "Link.h"
 #include "Heap.h"
 #include "OAM.h"
 #include "OamAttr.h"

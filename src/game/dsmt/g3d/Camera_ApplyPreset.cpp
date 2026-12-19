@@ -3,10 +3,7 @@
 #include "nitro/gx/g3_util.h"
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
-
-extern "C" void Camera_Reset(Ov007Camera *cam);
-extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
-extern void Camera_LoadProjection(Ov007Camera *cam);
+#include "dsmt/g3d.h"
 
 #define CAMERA_FOVY_FIGURE_0 15
 #define CAMERA_FOVY_FIGURE_1 18
@@ -14,7 +11,7 @@ extern void Camera_LoadProjection(Ov007Camera *cam);
 #define CAMERA_FIGURE_TARGET_Y   (-0x3e8)
 #define CAMERA_FIGURE_1_TARGET_Y (-0x7d0)
 
-extern "C" void Camera_ApplyPreset(int preset) {
+void Camera_ApplyPreset(int preset) {
     Ov007Camera *cam = gMenuWork->cameras[0];
     Camera_Reset(cam);
     switch (preset) {

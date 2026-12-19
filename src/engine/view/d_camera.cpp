@@ -6,6 +6,7 @@
 #include "dBgCh_Gnd.h"
 #include "Memory.h"
 #include "decl_common.h"
+#include "Link.h"
 #include "decl_Particle.h"
 #include "dClipper.h"
 #include "cstd.h"
@@ -191,6 +192,9 @@ extern s16 Vec3_VertAngle(const Vector3 *v1, const Vector3 *v0);
 extern "C" int Vec3_HorzDist(const Vector3 *a, const Vector3 *b);
 extern "C" int Vec3_HorzLen(const Vector3 *v);
 extern "C" {
+int AngleDiff(int, int);
+void ApproachAsymptotic(int *, int, int, int);
+void Vec3_Cross(Vector3 *, Vector3 *, Vector3 *);
 extern void Vec3_Add(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
 extern void Vec3_Sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
 extern void Vec3_MulScalar(Vector3 *out, const Vector3 *in, int scale);

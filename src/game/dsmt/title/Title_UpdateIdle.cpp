@@ -7,10 +7,9 @@
 #include "Ov007Pad.h"
 #include "nitro/pad/pad.h"
 #include "nitro/fx/fx_cp.h"
-
-extern "C" void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
-extern int InputLock_IsSet(int index);
-extern "C" void Menu_Choose(int choice);
+#include "dsmt/input_lock.h"
+#include "dsmt/menu.h"
+#include "dsmt/title.h"
 
 #define TITLE_IDLE_WIGGLE_FIRST_TICK 40
 #define TITLE_IDLE_WIGGLE_CYCLE 340
@@ -19,7 +18,7 @@ extern "C" void Menu_Choose(int choice);
 #define TITLE_IDLE_WIGGLE_MINIGAMES_PHASE 210
 #define TITLE_WIGGLE_FRAMES 60
 
-extern "C" void Title_UpdateIdle(void) {
+void Title_UpdateIdle(void) {
     Ov007Model *model = gMenuWork->model;
     Ov007MenuState *step = gMenuWork->states[STATES_STEP];
     int previousStep = step->previousState;

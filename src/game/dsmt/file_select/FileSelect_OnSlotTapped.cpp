@@ -1,7 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
-
-extern "C" void Menu_Choose(int);
+#include "dsmt/file_select.h"
+#include "dsmt/menu.h"
 
 void FileSelect_OnSlotTapped(int slot){
     Ov007Work *work = gMenuWork;

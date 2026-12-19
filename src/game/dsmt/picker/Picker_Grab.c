@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
-
-int Math_FindNearestPoint(VecFx32 *arr, int count, VecFx32 *target, int arg4, int *out);
+#include "dsmt/math.h"
+#include "dsmt/picker.h"
 
 void Picker_Grab(Ov007Picker *self, VecFx32 *target, int flag) {
     self->hitGroup = self->hitIndex = -1;

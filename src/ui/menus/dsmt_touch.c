@@ -2,12 +2,10 @@
 #include "nitro/spi/tp.h"
 #include "Ov007Touch.h"
 #include "Ov007MenuMem.h"
-
-extern char gTouchHeapName[];
-void Touch_Reset(Ov007Touch *t);
+#include "dsmt/touch.h"
 
 Ov007Touch *Touch_Create(void) {
-    Ov007Touch *t = MenuMem_Alloc(gTouchHeapName, sizeof(Ov007Touch));
+    Ov007Touch *t = (Ov007Touch *)MenuMem_Alloc(gTouchHeapName, sizeof(Ov007Touch));
     Touch_Reset(t);
     return t;
 }

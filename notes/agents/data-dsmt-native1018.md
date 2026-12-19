@@ -1,14 +1,14 @@
 # DSMT native metadata
 
-Task `data-dsmt-native1018`, [issue4085](https://github.com/tangosdev/sm64ds-decomp/issues/4085).
+Task `data-dsmt-native1018`, issue4085.
 Producer `codex-dsmt-native1018`; tested dependency base
 `fe73dec6ed2f323d1d009f693d2e98c9c7c29280` from
-[PR4073](https://github.com/tangosdev/sm64ds-decomp/pull/4073).
+PR4073.
 The queue records the immutable candidate and independent review separately.
 No merge is authorized.
 
 The existing DSMT translation unit now defines 184 initialized bytes in two
-complete named sections: ov007 `[0x02103260,0x02103290)` and
+complete named sections: ov007 `0x02103260,0x02103290)` and
 `[0x021032a8,0x02103330)`. Eight native objects occupy 181 bytes; three
 measured internal alignment bytes complete these ranges. The definitions are
 the scene and nested callback RTTI/name/vtable objects, a typed
@@ -73,7 +73,7 @@ manual lifecycle and address-derived helpers remain partial reconstruction.
 Historical text-only and old ROM-packaging diagnostics remain historical;
 fresh controls establish the candidate's actual current result.
 
-The original TU promotion landed in [PR3327](https://github.com/tangosdev/sm64ds-decomp/pull/3327).
+The original TU promotion landed in [PR3327.
 Its cancelled queue task `tu-ov007-ov065-0928` is historical context, not an
 accepted verifier handoff. Accepted predecessor tasks are
 `native-destructor-repair-0922`, `pr3955-final-comment-review1017` and
@@ -83,7 +83,7 @@ The pre-edit source/header/manifest/symbol blobs equal inspected main
 `06586a6aae3f05886f95a906d0c97f539993264c`; its differing delinks rows are
 unrelated C-to-C++ path migrations and are not transplanted into this branch.
 
-[PR3937](https://github.com/tangosdev/sm64ds-decomp/pull/3937), at inspected
+PR3937, at inspected
 head `96a5819fb0c939045f2e9707c4811c7d0d2a4ba2`, proposes a raw 16-byte
 public callback-vtable definition. This native full-storage reconstruction
 overlaps and would supersede that part; future integration must reconcile

@@ -1,6 +1,6 @@
 {
   "task_id": "data-entry-metadata1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+  "issue": "#4084",
   "base": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
   "completion": "partial",
   "candidate": "this commit",
@@ -461,7 +461,7 @@
     {
       "disposition": "deferred",
       "id": "OV075-RECONSTRUCTION-CONTINUATION",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3970",
+      "issue": "#3970",
       "kind": "reconstruction",
       "location": "src/game/stages/d_s_entry.cpp and src/unnamed/ov007",
       "owner": "codex-overlay-root1016",
@@ -471,7 +471,7 @@
     {
       "disposition": "deferred",
       "id": "SNMBODY-RECONSTRUCTION-CONTINUATION",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2476",
+      "issue": "#2476",
       "kind": "reconstruction",
       "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
       "owner": "codex-overlay-root1016",
@@ -497,7 +497,7 @@
     {
       "disposition": "deferred",
       "id": "PUBLICATION-STYLE-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3970",
+      "issue": "#3970",
       "kind": "reconstruction",
       "location": "config/source-style-exceptions.json and four changed source files",
       "owner": "codex-overlay-root1016",
@@ -515,7 +515,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-1",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "shared scene/minigame headers",
       "owner": "codex-pr2955-integrator1017",
@@ -525,7 +525,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-2",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "raw enclosing scene layouts and Smartball byte-reader boundaries",
       "owner": "codex-pr2955-integrator1017",
@@ -535,7 +535,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-3",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
       "owner": "codex-pr2955-integrator1017",
@@ -545,7 +545,7 @@
     {
       "disposition": "deferred",
       "id": "pr3955-adopted-partial-4",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "issue": "#3955",
       "kind": "reconstruction",
       "location": "legacy member-pointer and raw ABI boundaries",
       "owner": "codex-pr2955-integrator1017",
@@ -651,7 +651,7 @@
     {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -717,7 +717,7 @@
       "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "summary": "Original sprite-list identifiers and artwork roles remain unproven.",
       "reason": "Retain address-based symbols. Recover artwork roles from referenced graphics assets and animation behavior before assigning semantic names; byte matching alone does not recover historical names.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+      "issue": "#4084",
       "owner": "root global-data coordinator and future Entry producer"
     },
     {
@@ -727,7 +727,7 @@
       "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
       "summary": "This native data group does not finish the broader Entry translation unit.",
       "reason": "Fifteen enrolled text functions remain in this lower source;58 loose helpers and upper methods/factories/initializer remain split. Preserve legacy scene-tu-reduce-1002 ownership and coordinate its handoff before any consolidation.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+      "issue": "#4084",
       "owner": "root global-data coordinator and future Entry producer"
     },
     {

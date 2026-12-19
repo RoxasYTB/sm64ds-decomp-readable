@@ -18,15 +18,15 @@ why is the part worth reading.
 - **Queue initialized** on `refs/heads/agents/coordination`, session `fleet-0907`.
   That branch holds `state.json`. It is metadata; never merge or check it out.
 - **Stop condition met.** `refs/claims/*` was empty, `classqueue.py list` reported
-  no live claims, the tangos.dev range service reported zero claims project-wide,
+  no live claims, the claims service reported zero claims project-wide,
   and no `mwccarm`/`tubuild`/`rombuild` process was running. None of that is proof
   on its own — the protocol is right that silence is not a stop — so the two live
   agent sessions were confirmed idle by a human before initialization.
 
-Six tasks are registered: [#2409](https://github.com/tangosdev/sm64ds-decomp/issues/2409) (the gate fix) and the five
-classes of the stopped wave — [#2410](https://github.com/tangosdev/sm64ds-decomp/issues/2410) `daMky_c`,
-[#2411](https://github.com/tangosdev/sm64ds-decomp/issues/2411) `da1up_c`, [#2412](https://github.com/tangosdev/sm64ds-decomp/issues/2412) `daGmch_c`,
-[#2413](https://github.com/tangosdev/sm64ds-decomp/issues/2413) `daBmb_c`, [#2414](https://github.com/tangosdev/sm64ds-decomp/issues/2414) `daMip_c`.
+Six tasks are registered: #2409 (the gate fix) and the five
+classes of the stopped wave — #2410 `daMky_c`,
+#2411 `da1up_c`, #2412 `daGmch_c`,
+#2413 `daBmb_c`, #2414 `daMip_c`.
 
 ## Three corrections
 

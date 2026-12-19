@@ -81,6 +81,7 @@
 #include "OamAttr.h"
 #include "decl_Scene.h"
 #include "decl_common.h"
+#include "system/debug.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx.h"

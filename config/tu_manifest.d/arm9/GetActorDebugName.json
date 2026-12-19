@@ -1,8 +1,8 @@
 {
   "id": "arm9/GetActorDebugName",
   "module": "arm9",
-  "source": "src/GetActorDebugName.c",
-  "promoted_source": "src/GetActorDebugName.c",
+  "source": "src/GetActorDebugName.cpp",
+  "promoted_source": "src/GetActorDebugName.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -26,7 +26,7 @@
       "symbol": "GetActorDebugName",
       "address": "0x020233d4",
       "size": "0x1c",
-      "legacy_source": "src/GetActorDebugName.c",
+      "legacy_source": "src/GetActorDebugName.cpp",
       "ordinal": 0
     }
   ],

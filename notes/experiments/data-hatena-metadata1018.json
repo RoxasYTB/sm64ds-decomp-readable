@@ -1,6 +1,6 @@
 {
   "task": "data-hatena-metadata1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4076",
+  "issue": "#4076",
   "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -1154,7 +1154,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -1285,7 +1285,7 @@
       "disposition": "deferred",
       "reason": "Existing class/profile names are retained; configured descriptor labels identify addresses rather than recovered source names. Emission and ownership prove this production TU, not one unique original declaration grouping.",
       "owner": "Next claimed Hatena reconstruction producer",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4076"
+      "issue": "#4076"
     },
     {
       "id": "HATENA-CLASS-LIFECYCLE-01",
@@ -1295,7 +1295,7 @@
       "disposition": "deferred",
       "reason": "The native data work does not claim complete class reconstruction. Existing fixed-point ABI bridges, wrapper storage and unrelated offset views require separately measured continuation.",
       "owner": "Next claimed Hatena reconstruction producer",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4076"
+      "issue": "#4076"
     },
     {
       "id": "HATENA-HISTORICAL-BINDING-01",

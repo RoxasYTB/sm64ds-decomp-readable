@@ -820,7 +820,7 @@
     "checkpoint": "86b06288df0f791e93b754f6a8553aae578f11f3",
     "composition_base": "ddeb8f88788703eb16b1e8227777ec43c31e80b3",
     "status": "partial reconstruction; fresh candidate requires independent review",
-    "remaining_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2558",
+    "remaining_issue": "#2558",
     "historical_scope": "The scout observations, pre-rename paths, blockers and unmeasured status above are retained as dated history. They are not current instructions or acceptance claims.",
     "current_corrections": [
       "The live class is daSanbo_c. The text-only promoted TU emits compiler-only metadata; its manifest records canonical homes while production owns no data or BSS. The scout prohibition on emitting the vtable is superseded.",

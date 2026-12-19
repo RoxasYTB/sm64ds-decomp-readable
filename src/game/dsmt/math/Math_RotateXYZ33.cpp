@@ -1,11 +1,9 @@
 #include "math/Matrix.h"
 #include "nitro/fx/fx_trig.h"
+#include "dsmt/math.h"
+#include "nitro/fx/fx_mtx33.h"
 
-extern "C" {
-extern void MTX_RotX33_(Matrix3x3 *matrix, int sine, int cosine);
-extern void MTX_RotY33_(Matrix3x3 *matrix, int sine, int cosine);
-extern void MTX_RotZ33_(Matrix3x3 *matrix, int sine, int cosine);
-extern void MTX_Concat33(const int *left, const int *right, int *dst);
+extern "C" void MTX_Concat33(const int *A, const int *B, int *dst);
 
 void Math_RotateXYZ33(Matrix3x3 *out, int angleX, int angleY, int angleZ) {
     Matrix3x3 rot;
@@ -25,5 +23,4 @@ void Math_RotateXYZ33(Matrix3x3 *out, int angleX, int angleY, int angleZ) {
         MTX_RotZ33_(&rot, FX_SinIdx(angleIndex), FX_CosIdx(angleIndex));
         MTX_Concat33((const int *)out, &rot.m[0][0], (int *)out);
     }
-}
 }

@@ -1046,7 +1046,7 @@
     "ASSET-NAMING-RECONSTRUCTION-01": {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -1104,7 +1104,7 @@
     "FAC-R7": {
       "disposition": "deferred",
       "id": "FAC-R7",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "issue": "#3171",
       "kind": "reconstruction",
       "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigames/d_s_mg_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
       "owner": "the tasks that reserve each class header, through the issue 3171 coordinator",
@@ -1114,7 +1114,7 @@
     "FAC-R8": {
       "disposition": "deferred",
       "id": "FAC-R8",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "issue": "#3171",
       "kind": "reconstruction",
       "location": "src/d_s_mg_bomroom.c, src/d_s_mg_curling.c, src/d_s_mg_curling2.c, src/d_s_mg_pachinko.c, src/d_s_mg_panel.c, src/d_s_mg_teresa.c",
       "owner": "issue 3171 coordinator",
@@ -1247,7 +1247,7 @@
     "DATA-ROUTES-DORIFU-CONTINUATION-001": {
       "disposition": "deferred",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -1275,7 +1275,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -1333,7 +1333,7 @@
     {
       "disposition": "deferred",
       "id": "FAC-R7",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "issue": "#3171",
       "kind": "reconstruction",
       "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigames/d_s_mg_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
       "owner": "the tasks that reserve each class header, through the issue 3171 coordinator",
@@ -1343,7 +1343,7 @@
     {
       "disposition": "deferred",
       "id": "FAC-R8",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "issue": "#3171",
       "kind": "reconstruction",
       "location": "src/d_s_mg_bomroom.c, src/d_s_mg_curling.c, src/d_s_mg_curling2.c, src/d_s_mg_pachinko.c, src/d_s_mg_panel.c, src/d_s_mg_teresa.c",
       "owner": "issue 3171 coordinator",
@@ -1476,7 +1476,7 @@
     {
       "disposition": "fixed",
       "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "issue": "#4069",
       "kind": "reconstruction",
       "location": "Private OV043 Dorifu fixture and future source ownership",
       "owner": "codex-data-section-routes1018 and root global-data coordinator",
@@ -1514,7 +1514,7 @@
       "summary": "Original identifiers, grouping and declaration syntax remain uncertain.",
       "reason": "Existing semantic names follow the observed consumers. sCoinSparkleSpawnOffsets names four XY pixel offset pairs but retains flat int[8] access; exactly one raw ABS32 site changes spelling. Const arrays match retail storage and read-only consumers, without claiming unique original constness, grouping or syntax.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "issue": "#4097",
       "owner": "Next reserved Coincentration producer and global-data coordinator"
     },
     {
@@ -1524,7 +1524,7 @@
       "summary": "Stored counts do not independently prove every external runtime state precondition.",
       "reason": "Blink frame&1 justifies two byte entries each; count-in/block animation4, loop 8, angle loop 4, hop choices 2/3, coin/popup rows 3 and guarded bag stages 6 follow explicit consumers. Block rows cycle 3..5 and stage advances from 0 until passing the destination. The tables and all existing indexing behavior are preserved; no new runtime bounds checks or general corruption-proof indexing guarantee is claimed.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "issue": "#4097",
       "owner": "Next reserved Coincentration producer and global-data coordinator"
     },
     {
@@ -1534,7 +1534,7 @@
       "summary": "The 24-PMF data family still needs coherent signature reconstruction.",
       "reason": "Bag_StateIdle, Coin_StateSettled and Block_StateResting are empty void() methods while their imported descriptors dispatch through void(int). Live Ev rename-ledger rows would need legitimate signature-hop updates; issue2410-sound-playsub1015 owns the shared ledger at the recorded snapshot. All 24 imports and signatures remain unchanged. No cast or stale-alias workaround is used in this scalar slice.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "issue": "#4097",
       "owner": "Next reserved Coincentration producer and global-data coordinator"
     },
     {
@@ -1544,7 +1544,7 @@
       "summary": "Other Coin data remains required reconstruction work.",
       "reason": "The 412-byte data interval 0213be44..0213bfe0 containing PMFs/profile/pointers/own metadata remains DSD-owned, proven through actual final map and bytes. Far sprite/OAM lists likewise remain outside this claim. This source group does not complete the entire historical TU or global-data backlog.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "issue": "#4097",
       "owner": "Next reserved Coincentration producer and global-data coordinator"
     },
     {
@@ -1570,7 +1570,7 @@
       "summary": "Other open proposals touch OV006 module config files.",
       "reason": "Fresh open-PR audit uses all 591 files of PR3937 and all 834 files of PR3758, with exact recorded heads. No proposal touches this leaf/header/manifest; other OV006 symbols/delinks changes must be reconciled before later integration. No external branch or PR is overwritten, closed or merged.",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "issue": "#4097",
       "owner": "Next reserved Coincentration producer and global-data coordinator"
     }
   ]

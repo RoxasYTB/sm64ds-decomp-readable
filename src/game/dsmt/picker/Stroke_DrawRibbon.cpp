@@ -2,12 +2,11 @@
 #include "math/Matrix.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/g3imm_cmd.h"
+#include "dsmt/picker.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/gx/g3imm.h"
 
 #define RIBBON_MIN_POINTS 2
-
-extern "C" {
-extern void MTX_RotZ33_(Matrix3x3 *matrix, int sine, int cosine);
-extern void G3_MultTransMtx33(int *mtx, int *trans);
 
 void Stroke_DrawRibbon(int count, VecFx32 *points, int halfWidth, int lastFraction) {
     int width;
@@ -121,5 +120,4 @@ void Stroke_DrawRibbon(int count, VecFx32 *points, int halfWidth, int lastFracti
         } while (i < count);
     }
     G3_End();
-}
 }

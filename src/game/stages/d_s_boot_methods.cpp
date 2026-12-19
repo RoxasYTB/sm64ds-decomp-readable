@@ -17,6 +17,7 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "SaveData.h"
 #include "dFdColor_c.h"
 #include "decl_common.h"
+#include "system/debug.h"
 #include "MessageBank.h"
 #include "PlayerInput.h"
 #include "private/controller_input.h"

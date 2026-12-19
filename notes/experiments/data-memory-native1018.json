@@ -1,6 +1,6 @@
 {
   "task": "data-memory-native1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+  "issue": "#4083",
   "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -1082,7 +1082,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -1164,7 +1164,7 @@
       "location": "dScMgMemory_c::RoundWaitDeal",
       "summary": "Void return matches the ignored-result native round dispatch; historical return type remains unproven.",
       "reason": "Changing void* to void and returning without a value preserves the complete emitted function. Unused r0 contents are not evidence for one unique historical signature.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+      "issue": "#4083",
       "owner": "Memory Match reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1174,7 +1174,7 @@
       "location": "dScMgMemory_c methods and header",
       "summary": "Raw card walks, histogram indexing, CheckFinished alias, unknown fields and shared declaration debts remain.",
       "reason": "This data ownership pass preserves existing behavior and measured iterator/code-generation constraints; it does not claim completed class reconstruction.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+      "issue": "#4083",
       "owner": "Memory Match reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1184,7 +1184,7 @@
       "location": "dScMgMemory_c_classInit",
       "summary": "Typed factory/profile retain the explicit manual construction sequence.",
       "reason": "The typed return and final pointer cast are whole-object exact; actual class construction is still not expressed by a recovered constructor.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+      "issue": "#4083",
       "owner": "Memory Match reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1194,7 +1194,7 @@
       "location": "Native state descriptors and coordinate tables",
       "summary": "State/coordinate names and modern TU ownership are inferred, not recovered original identifiers or source file boundaries.",
       "reason": "Consumer and initializer correspondence establishes roles and exact targets; the ROM cannot prove unique original source spelling.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+      "issue": "#4083",
       "owner": "Memory Match reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1220,7 +1220,7 @@
       "location": "sMemoryFlipFrameTimes[6]",
       "summary": "Six stored u16 timing values are present; only frames0..4 have observed consumers.",
       "reason": "The sixth24 is nonzero and preserved as a native table element. Its historical extra-entry purpose and original declared extent are not uniquely recovered.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+      "issue": "#4083",
       "owner": "Memory Match reconstruction coordinator and next explicitly claimed producer"
     },
     {
@@ -1230,7 +1230,7 @@
       "location": "CardMove and sMemoryCardPositions*",
       "summary": "Retain flat interleaved x/y arrays and existing CardMove indexing.",
       "reason": "Private {u16 x,y} consumer trial changes CardMove size/payload/relocations. The flat typed u16 arrays preserve all prior definitions and actual pair semantics; no universal compiler impossibility is claimed.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4083",
+      "issue": "#4083",
       "owner": "Memory Match reconstruction coordinator and next explicitly claimed producer"
     },
     {

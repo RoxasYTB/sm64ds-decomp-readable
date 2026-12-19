@@ -5,6 +5,9 @@
 #include "Ov007Mesh.h"
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/g3d.h"
+#include "dsmt/math.h"
+#include "dsmt/menu.h"
 
 #define MESH_WAVE_COUNT 4
 #define WAVE_ROWS_A 0
@@ -16,12 +19,7 @@
 #define WAVE_CHANCE_PER_UNIT 10
 #define WAVE_IDLE_STATE (-2)
 
-extern "C" int Math_Random(int);
-extern "C" void *MenuState_Create(int initialState);
-extern "C" void MenuState_Free(void *state);
-extern "C" void MenuState_Update(Ov007MenuState *state);
-
-void MeshWave_Step(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
+void Ov007MeshWave::Step(Ov007Mesh *mesh, int i) {
     Ov007MenuState *state;
     Ov007MeshWaveParams *params;
     int line;
@@ -33,16 +31,16 @@ void MeshWave_Step(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     int ticks;
     int j;
 
-    state = wave->waves[i];
-    params = wave->params;
+    state = waves[i];
+    params = this->params;
     speed = params->speed;
     line = state->currentState;
     spread = params->spread;
     amplitude = params->amplitude;
 
     if (state->stateTicks == 0)
-        wave->waves[i]->stateTicks = Math_Random(WAVE_START_JITTER_FRAMES);
-    ticks = wave->waves[i]->stateTicks;
+        waves[i]->stateTicks = Math_Random(WAVE_START_JITTER_FRAMES);
+    ticks = waves[i]->stateTicks;
 
     if (i == WAVE_ROWS_A || i == WAVE_ROWS_B) {
         Ov007Grid *grid = mesh->grid;
@@ -82,18 +80,18 @@ void MeshWave_Step(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     {
         int idle = params->idleChance;
         if (Math_Random(WAVE_CHANCE_SCALE) <= idle * WAVE_CHANCE_PER_UNIT - 1) {
-            wave->waves[i]->requestedState = -1;
+            waves[i]->requestedState = -1;
             return;
         }
     }
-    wave->waves[i]->requestedState = Math_Random(lines);
+    waves[i]->requestedState = Math_Random(lines);
 }
 
-Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params) {
+Ov007MeshWave *Ov007MeshWave::Create(Ov007MeshWaveParams *params) {
     Ov007MeshWave *wave = (Ov007MeshWave *)MenuMem_Alloc(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
-        wave->waves[i] = (Ov007MenuState *)MenuState_Create(WAVE_IDLE_STATE);
+        wave->waves[i] = (Ov007MenuState *)Ov007MenuState::Create(WAVE_IDLE_STATE);
     }
     wave->params = params;
     wave->delay = 0;
@@ -101,23 +99,23 @@ Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params) {
     return wave;
 }
 
-void MeshWave_Destroy(Ov007MeshWave *wave) {
+void Ov007MeshWave::Destroy() {
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
-        MenuState_Free(wave->waves[i]);
+        MenuState_Free(waves[i]);
     }
-    MenuMem_Free(wave);
+    MenuMem_Free(this);
 }
 
-void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh) {
+void Ov007MeshWave::Update(Ov007Mesh *mesh) {
     int i;
-    if (wave->delay <= 0) {
+    if (delay <= 0) {
         for (i = 0; i < MESH_WAVE_COUNT; i++) {
-            MenuState_Update(wave->waves[i]);
+            MenuState_Update(waves[i]);
             switch (i) {
             case WAVE_ROWS_A:
             case WAVE_COLUMNS_A:
-                MeshWave_Step(wave, mesh, i);
+                Step(mesh, i);
                 break;
             case WAVE_ROWS_B:
             case WAVE_COLUMNS_B:
@@ -125,9 +123,9 @@ void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh) {
             }
         }
     } else {
-        wave->delay--;
-        if (wave->delay <= 0)
-            wave->delay = 0;
+        delay--;
+        if (delay <= 0)
+            delay = 0;
     }
-    wave->frame++;
+    frame++;
 }

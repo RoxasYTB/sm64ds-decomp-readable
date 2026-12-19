@@ -279,7 +279,7 @@ All commands run in `C:/tmp/sm64ds-sm64ds-yurei` at this tree, on the pinned
    passed with "zero new symbol errors, storage aliases exact".
 
 2. **The old credit check reports 2 CREDIT LOST** --
-   `d_a_yurei_mucho` [tangosdev] and `_ZN6Snufit13OnYoshiTryEatEv` [andrewboudreau]
+   `d_a_yurei_mucho` [original-decomp] and `_ZN6Snufit13OnYoshiTryEatEv` [andrewboudreau]
    -- alongside 17 consolidated-with-credit-intact and 1 renamed-with-credit-intact.
    CONTROL: the same tool over the landed, merged `daBmb_c` promotion reports
    **13 CREDIT LOST**, including `d_a_bmb`, the exact analogue of `d_a_yurei_mucho`.
@@ -351,7 +351,7 @@ The earlier proof is historical. This review continues PR #2456 at input
 `pr2456-source-repair-0910`; final acceptance also requires current-main
 composition and independent review. The class remains a partial reconstruction
 owned by the humanizer/integrator support session through @andrewboudreau in
-[issue #2478](https://github.com/tangosdev/sm64ds-decomp/issues/2478).
+issue #2478.
 
 YUR-02 corrects the tail layout. `mShotCount` is the signed word at +0x3dc,
 cleared by the attack entry and compared with three/incremented by the attack

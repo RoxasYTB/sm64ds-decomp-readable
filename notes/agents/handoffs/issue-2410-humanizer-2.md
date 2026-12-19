@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and resumption
 
-- Issue: https://github.com/tangosdev/sm64ds-decomp/issues/2410. Task
+- Issue: #2410. Task
   `issue-2410-humanizer-2`, stage `revise`, role producer, session
   `codex-humanizer-ukiki-20260907-01`, harness Codex.
 - Branch: `cpp/humanizer-ukiki-0907`. Accepted input and source base:

@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_IrqTable",
   "module": "arm9",
-  "source": "src/engine/os/OS_IrqTable.cpp",
-  "promoted_source": "src/engine/os/OS_IrqTable.cpp",
+  "source": "src/engine/os/OS_IrqTable.c",
+  "promoted_source": "src/engine/os/OS_IrqTable.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

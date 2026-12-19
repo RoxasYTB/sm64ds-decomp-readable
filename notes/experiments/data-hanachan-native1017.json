@@ -649,7 +649,7 @@
   ],
   "schema": 1,
   "task": "data-hanachan-native1017",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4028",
+  "issue": "#4028",
   "base_commit": "b7acba2fb5aed0e887869ba72ff60f7909afc2f6",
   "preserved_candidate_commit": "7268d28db7515fd30509c1f261b532407dd297d1",
   "source": "src/minigames/d_s_mg_hanachan_methods.cpp",

@@ -6,6 +6,8 @@
 #define OV007_TEXTURE_HAS_TEXELS  0x1
 #define OV007_TEXTURE_HAS_PALETTE 0x2
 
+struct BMD_File;
+
 typedef struct Ov007Texture {
     u32 flags;
     u32 fmt;
@@ -23,6 +25,12 @@ typedef struct Ov007Texture {
     void FreeRecord();
     void UploadToVram();
     void BindTexImageParam(u32 texGen, u32 repeat, u32 flip, u32 color0);
+    void BindBmdRecord(struct BMD_File *file, int i);
+    void BindPalette();
+    static Ov007Texture *Create(int fmt, int texSrc, int sizeS, int sizeT, int plttSrc, unsigned short plttColorCount);
+    static Ov007Texture *CreateFromBmd(struct BMD_File *file, int index);
+    void LoadPalette();
+    void LoadTexels();
 #endif
 } Ov007Texture;
 

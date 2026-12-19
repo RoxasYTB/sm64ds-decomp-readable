@@ -16,7 +16,7 @@
     .data.gap3  start:0x021147e4 end:0x02114940 kind:data align:4
     .bss        start:0x02114940 end:0x021149e0 kind:bss align:32
 
-src/game/stages/d_s_map_ov014.c:
+src/game/stages/d_s_map_ov014.cpp:
     complete
     .data start:0x02113380 end:0x02114558
 

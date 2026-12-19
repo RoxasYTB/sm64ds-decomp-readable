@@ -1,5 +1,5 @@
 #include "Ov007Mesh.h"
-extern "C" {
+#include "dsmt/g3d.h"
 typedef short s16;
 
 #define FACE_B_Y 4
@@ -68,5 +68,4 @@ void Mesh_SumPointNormal(s16 *sum, s16 *faceNormals, int cellColumns, int cellRo
             }
         }
     }
-}
 }

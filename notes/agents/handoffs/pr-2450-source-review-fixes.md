@@ -33,7 +33,7 @@ All prior findings remain recorded:
 | PKN-02 | Fixed in the preserved input: state-1 PMF provenance. |
 | PKN-03 | Fixed in the preserved input: scoped declaration and ABI claims. |
 | PKN-04 | Fixed in the preserved input: real class PMF receiver. |
-| PKN-05 | Previously accepted as deferred, partial reconstruction; continue under [issue #2473](https://github.com/tangosdev/sm64ds-decomp/issues/2473), owned by the humanizer integrator through @andrewboudreau. |
+| PKN-05 | Previously accepted as deferred, partial reconstruction; continue under issue #2473, owned by the humanizer integrator through @andrewboudreau. |
 | PKN-06 | Manifest endpoint explanation corrected here; fresh independent review required. |
 
 Only this handoff and one manifest explanation changed. Source, headers,
@@ -54,7 +54,7 @@ the durable continuation issue and current PKN-06 disposition are above.
 ### Identity and resumption
 
 - Task: `pr-2450-source-review-fixes`, producer stage `fix`.
-- Durable thread: [PR #2450](https://github.com/tangosdev/sm64ds-decomp/pull/2450),
+- Durable thread: PR #2450,
   temporarily used until a class issue is available.
 - Producer: `codex-pkn-source-review-fixes-20260908-01`, Codex.
 - Coordinator: `codex-humanizer-integrator-20260908`; predecessor task

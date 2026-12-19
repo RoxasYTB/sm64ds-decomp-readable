@@ -1,6 +1,6 @@
 # Reconciled ground truth — 2026-08-25
 
-Two censuses ran read-only over worktree `C:\Users\andre\source\tangosdev\sm64ds-decomp` (branch `fix/1607-restack2`).
+Two censuses ran read-only over worktree `C:\Users\andre\source\original-decomp\sm64ds-decomp` (branch `fix/1607-restack2`).
 
 Data (checked in under `notes/data/`):
 - `c-cpp-classification.tsv` — 7,108 `.c` files, one row each, tiered by C++ evidence

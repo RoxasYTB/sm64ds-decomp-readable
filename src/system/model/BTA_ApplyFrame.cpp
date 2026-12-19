@@ -16,7 +16,7 @@ struct MaterialState {
     char pad_1c[0x30 - 0x1c];
 };
 
-extern "C" void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, int frame) {
+void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, int frame) {
     int i;
     for (i = 0; i < file->numMaterialRecords; i++) {
         BTAMaterialRecord *rec = &file->materialRecords[i];

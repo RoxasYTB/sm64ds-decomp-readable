@@ -2,12 +2,9 @@
 #include "Ov007Work.h"
 #include "nitro/gx/g3_util.h"
 #include "Ov007Camera.h"
+#include "dsmt/g3d.h"
 
-extern "C" void Camera_Reset(Ov007Camera *cam);
-extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
-extern void Camera_LoadProjection(Ov007Camera *cam);
-
-extern "C" void Camera_FrameItemViews(void) {
+void Camera_FrameItemViews(void) {
     Ov007Camera *cam = gMenuWork->cameras[1];
     Camera_Reset(cam);
     cam->distance = FX32_CONST(8);

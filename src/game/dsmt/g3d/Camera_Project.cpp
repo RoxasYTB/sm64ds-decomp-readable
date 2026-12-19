@@ -3,6 +3,7 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
+#include "dsmt/g3d.h"
 
 void Camera_Project(Ov007Camera *camera, void *worldPos, int *outX, int *outY) {
     Vector3 viewPos;

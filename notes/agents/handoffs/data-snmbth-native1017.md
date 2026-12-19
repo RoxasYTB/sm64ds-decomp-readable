@@ -1,6 +1,6 @@
 # Snowman Breath native metadata
 
-Task `data-snmbth-native1017`, producer `codex-snmbth-native1017`, issue [4064](https://github.com/tangosdev/sm64ds-decomp/issues/4064). Original producer base was `1b98141e598440a0432317b58678f3c5c088d558`. The publication continuation composes the updated PR 4055 base `37112dfd8a6860fe5675506cc3021ab2e2863cef`; original candidate `400abf63a9a871f3fce5f1b62a4524b2c8a43f92` and its proof remain preserved. Independent source review and publication are pending. No merge is authorized.
+Task `data-snmbth-native1017`, producer `codex-snmbth-native1017`, issue 4064. Original producer base was `1b98141e598440a0432317b58678f3c5c088d558`. The publication continuation composes the updated PR 4055 base `37112dfd8a6860fe5675506cc3021ab2e2863cef`; original candidate `400abf63a9a871f3fce5f1b62a4524b2c8a43f92` and its proof remain preserved. Independent source review and publication are pending. No merge is authorized.
 
 The current production TU gains a complete 188-byte `.data` contribution at ov027 `0x02113b10..0x02113bcc`. It contains native single-inheritance RTTI (12 bytes), the retail class name `daSnmBth_c` (13 bytes), three natural alignment bytes, `SpawnInfo<daSnmBth_c>` (28 bytes), and the complete native vtable (132 bytes). The vtable storage begins at `0x02113b48`; its public address point is `0x02113b50`, after the two header words. All 31 virtual slots retain their configured targets. Ancestor metadata retains its external provider.
 

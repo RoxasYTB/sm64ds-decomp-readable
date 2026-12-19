@@ -1,0 +1,138 @@
+#include "nitro/os/cache.h"
+#include "nitro/os/interrupt.h"
+#include "nitro/ctrdg/ctrdg_common.h"
+#include "nitro/pxi/fifo.h"
+#include "nitro/pxi/init.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/system.h"
+#include "nitro/hw/registers.h"
+#include "nitro/hw/mmap_global.h"
+#include "nitro/mi/dma.h"
+
+#define CTRDG_EXMEMCNT_BIT15      0x8000
+#define CTRDG_HEADER_TAIL_OFFSET  0x80
+#define CTRDG_HEADER_TAIL_SIZE    0x40
+#define CTRDG_BIOS_LOGO_ADDR      0xffff0020
+#define CTRDG_LOGO_SIZE           0x9c
+#define CTRDG_NUM_EX_LSI_ID       3
+#define CTRDG_PXI_COMMAND_MASK    0x3f
+#define CTRDG_PXI_CMD_INIT_MODULE_INFO 1
+#define CTRDG_PXI_CMD_PULLED_OUT  0x11
+#define CTRDG_PXI_CMD_TERMINATE   2
+
+static inline int OS_EnableIrq(void) {
+    u16 prep = REG_IME;
+    REG_IME = 1;
+    return prep;
+}
+
+static inline int OS_RestoreIrq(int enable) {
+    u16 prep = REG_IME;
+    REG_IME = (u16)enable;
+    return prep;
+}
+
+typedef int BOOL;
+#define FALSE 0
+#define NULL 0
+
+extern void SVC_WaitByLoop(int n);
+
+extern CTRDGWork CTRDGi_Work;
+extern int sCtrdgModuleInfoInitialized;
+extern int sCtrdgInitialized;
+extern int (*CTRDG_UserCallback)(int);
+
+extern CTRDGHeader sCtrdgHeader;
+
+void CTRDGi_InitModuleInfo(void);
+void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err);
+void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err);
+void CTRDG_TerminateForPulledOut(void);
+
+void CTRDG_Init(void) {
+    if (sCtrdgInitialized)
+        return;
+    sCtrdgInitialized = 1;
+    CTRDGi_InitCommon();
+    PXI_Init();
+    while (!PXI_IsCallbackReady(PXI_FIFO_TAG_CTRDG, PXI_PROC_ARM7))
+        ;
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG, CTRDGi_CallbackForInitModuleInfo);
+    CTRDGi_InitModuleInfo();
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG, NULL);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_CTRDG, CTRDGi_PulledOutCallback);
+    CTRDG_UserCallback = 0;
+}
+
+void CTRDGi_InitModuleInfo(void) {
+    int sp[4];
+    OSIrqMask lastIrq;
+    int flag;
+    int lastIme;
+    int i;
+    u32 data;
+
+    if (sCtrdgModuleInfoInitialized != 0)
+        return;
+    sCtrdgModuleInfoInitialized = 1;
+    if (!(REG_PAUSE & REG_OS_PAUSE_CHK_MASK))
+        return;
+    lastIrq = OS_SetIrqMask(OS_IE_SPFIFO_RECV);
+    lastIme = OS_EnableIrq();
+    CTRDGi_LockByProcessor(CTRDGi_Work.lockID, sp);
+    flag = ((int)REG_EXMEMCNT & CTRDG_EXMEMCNT_BIT15) >> 15;
+    CTRDGi_ChangeLatestAccessCycle(sp + 2);
+    REG_EXMEMCNT &= ~CTRDG_EXMEMCNT_BIT15;
+    MI_DmaCopy16(0, (void *)(HW_CTRDG_ROM + CTRDG_HEADER_TAIL_OFFSET), (void *)((char *)&sCtrdgHeader + CTRDG_HEADER_TAIL_OFFSET), CTRDG_HEADER_TAIL_SIZE);
+    REG_EXMEMCNT = (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_BIT15) | (flag << 15);
+    CTRDGi_RestoreAccessCycle(sp + 2);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, sp);
+    {
+        CTRDGModuleInfo *cip = CTRDGi_GetModuleInfoAddr();
+        CTRDGHeader *chd = &sCtrdgHeader;
+        cip->moduleID = chd->moduleID;
+        for (i = 0; i < CTRDG_NUM_EX_LSI_ID; i++)
+            cip->exLsiID[i] = chd->exLsiID[i];
+        cip->makerCode = chd->makerCode;
+        cip->gameCode = chd->gameCode;
+    }
+    MI_CpuCopy32((int *)CTRDG_BIOS_LOGO_ADDR, sCtrdgHeader.nintendoLogo, CTRDG_LOGO_SIZE);
+    DC_FlushAll();
+    data = (((unsigned int)&sCtrdgHeader + 0xfe000000) >> 5) << 6 | 1;
+    CTRDGi_SendtoPxi(data);
+    if (CTRDGi_Work.subpState != 1) {
+        do {
+            SVC_WaitByLoop(1);
+        } while (CTRDGi_Work.subpState != 1);
+    }
+    (void)OS_RestoreIrq(lastIme);
+    (void)OS_SetIrqMask(lastIrq);
+}
+
+void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err) {
+    if ((data & CTRDG_PXI_COMMAND_MASK) == 1) {
+        CTRDGi_Work.subpState = 1;
+        return;
+    }
+    OS_Terminate();
+}
+
+void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err) {
+    if ((data & CTRDG_PXI_COMMAND_MASK) == CTRDG_PXI_CMD_PULLED_OUT) {
+        int r = 0;
+        if (CTRDG_UserCallback)
+            r = CTRDG_UserCallback(0);
+        if (r == 0)
+            return;
+        CTRDG_TerminateForPulledOut();
+    } else {
+        OS_Terminate();
+    }
+}
+
+void CTRDG_TerminateForPulledOut(void) {
+    while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, CTRDG_PXI_CMD_TERMINATE, FALSE) != PXI_FIFO_SUCCESS)
+        ;
+    OS_Terminate();
+}

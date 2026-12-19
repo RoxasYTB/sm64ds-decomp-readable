@@ -624,7 +624,7 @@
     {
       "disposition": "deferred",
       "id": "TRAMP2-05",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2497",
+      "issue": "#2497",
       "kind": "reconstruction",
       "location": "include/dScMgTrampoline2_c.h:58; src/minigames/d_s_mg_trampoline2.cpp:359,803,839,1145",
       "owner": "codex-humanizer-integrator-20260908",
@@ -634,7 +634,7 @@
     {
       "disposition": "deferred",
       "id": "TRAMP2-06",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2497",
+      "issue": "#2497",
       "kind": "reconstruction",
       "location": "src/minigames/d_s_mg_trampoline2.cpp:86,96,406,1136,1686; include/dScMgTrampoline2_c.h:44",
       "owner": "codex-humanizer-integrator-20260908",
@@ -644,7 +644,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -688,7 +688,7 @@
     {
       "disposition": "deferred",
       "id": "TRAMP2-05",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4058",
+      "issue": "#4058",
       "kind": "reconstruction",
       "location": "include/dScMgTrampoline2_c.h:67; src/minigames/d_s_mg_trampoline2.cpp:504,559,662,689",
       "owner": "codex-trampoline2-wave-tables1017",
@@ -698,7 +698,7 @@
     {
       "disposition": "deferred",
       "id": "TRAMP2-06",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4058",
+      "issue": "#4058",
       "kind": "reconstruction",
       "location": "src/minigames/d_s_mg_trampoline2.cpp:86,96,406,1136,1686; include/dScMgTrampoline2_c.h:44",
       "owner": "codex-trampoline2-wave-tables1017",
@@ -708,7 +708,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -738,7 +738,7 @@
       "location": "src/minigames/d_s_mg_trampoline2.cpp:1386",
       "summary": "Reconstructed data identifiers and consumed array lengths do not recover original declaration spelling or grouping.",
       "reason": "Arrays use demonstrated2/3/5 counts and11 random positions. Fifteen2-byte gaps follow the pinned linkers ALIGNALL(4) policy without invented padding objects/attributes. Exact bytes do not prove that the historical source used these same bounds or separate declarations, nor the complete historical TU boundary.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4058",
+      "issue": "#4058",
       "owner": "codex-trampoline2-wave-tables1017"
     }
   ],

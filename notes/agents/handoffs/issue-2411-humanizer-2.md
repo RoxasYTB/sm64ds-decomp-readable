@@ -8,7 +8,7 @@ replacement writers for these classes or release its resources.
 ## Identity and ownership
 
 - Task `issue-2411-humanizer-2`, stage `revise`, class `da1up_c` / PR #2398,
-  issue https://github.com/tangosdev/sm64ds-decomp/issues/2411.
+  issue #2411.
 - Producer `codex-humanizer-oneup-20260907-01`; scoped coordinator
   `codex-humanizer-fixes-20260907-01`; `fleet-0907` retains global coordination.
 - Originating branch `cpp/humanizer-oneup-0907`, wired worktree

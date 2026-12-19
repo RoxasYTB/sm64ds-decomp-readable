@@ -22,6 +22,12 @@ typedef struct Ov007Pad {
     s8 shoulder;
     s8 prevShoulder;
     char pad_6e[2];
+#ifdef __cplusplus
+    void Clear();
+    void ClearFrameCounts();
+    static Ov007Pad *Create(void);
+    void Update(u16 *src);
+#endif
 } Ov007Pad;
 
 static inline int Pad_GetInputLock(const Ov007Pad *pad) {

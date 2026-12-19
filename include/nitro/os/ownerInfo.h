@@ -13,4 +13,14 @@ typedef enum OSLanguage {
     OS_LANGUAGE_CODE_MAX
 } OSLanguage;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void OS_GetOwnerInfo(unsigned char *dst);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

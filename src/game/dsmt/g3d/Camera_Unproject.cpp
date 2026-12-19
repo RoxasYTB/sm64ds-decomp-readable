@@ -3,8 +3,8 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
+#include "dsmt/g3d.h"
 
-extern "C" {
 void Camera_Unproject(Ov007Camera *camera, int screenX, int screenY, int depth, VecFx32 *out) {
     VecFx32 local;
     Matrix4x3 inverseView;
@@ -22,5 +22,4 @@ void Camera_Unproject(Ov007Camera *camera, int screenX, int screenY, int depth, 
     MTX_Inverse43(&camera->viewMatrix, &inverseView);
 
     MTX_MultVec43(&local, (MtxFx43 *)&inverseView, out);
-}
 }

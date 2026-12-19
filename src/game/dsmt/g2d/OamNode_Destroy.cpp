@@ -1,11 +1,10 @@
 #include "Ov007OamNode.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/g2d.h"
 
-extern "C" {
-void OamNode_Destroy(Ov007OamNode *node) {
-    if (node->animCount) {
-        MenuMem_Free(node->anims);
+void Ov007OamNode::Destroy() {
+    if (animCount) {
+        MenuMem_Free(anims);
     }
-    MenuMem_Free(node);
-}
+    MenuMem_Free(this);
 }

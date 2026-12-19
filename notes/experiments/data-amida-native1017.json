@@ -1,7 +1,7 @@
 {
   "schema": "native-data-campaign-evidence-v1",
   "task": "data-amida-native1017",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4044",
+  "issue": "#4044",
   "producer": "codex-amida-native1017",
   "base": "32c71fc636ce4d11f8150e2af0b6498cb5bcecff",
   "dependency_pr": 4043,
@@ -162,7 +162,7 @@
     {
       "disposition": "deferred",
       "id": "ASSET-NAMING-RECONSTRUCTION-01",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "issue": "#2750",
       "kind": "reconstruction",
       "location": "Source naming scope and existing actor/interface reconstruction",
       "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
@@ -176,7 +176,7 @@
       "reason": "Current bodies and all emitted function bytes/relocations are preserved. Prior measured member-access floors and free callback/helper membership uncertainty are outside this data slice.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4044",
+      "issue": "#4044",
       "owner": "Next independently claimed Amida reconstruction producer coordinated on issue4044."
     },
     {
@@ -186,7 +186,7 @@
       "reason": "BaseSpawnInfo<void> matches the existing source declaration without a cast. Original return-type reconstruction is not established by ROM pointer bytes.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4044",
+      "issue": "#4044",
       "owner": "Next independently claimed Amida reconstruction producer coordinated on issue4044."
     },
     {
@@ -196,7 +196,7 @@
       "reason": "The consumer copies all56bytes but indexes the copied block by lane0..3. This exact indexed behavior is preserved; a fourteen-frame animation counter elsewhere does not prove a different original index or declaration.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4044",
+      "issue": "#4044",
       "owner": "Next independently claimed Amida reconstruction producer coordinated on issue4044."
     },
     {
@@ -206,7 +206,7 @@
       "reason": "The408-byte band is fully tiled by current compiler objects/alignment, with exact consumers and metadata. Adjacency does not establish the original source file; other referenced graphics/pattern objects still have their existing providers.",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4044",
+      "issue": "#4044",
       "owner": "Next independently claimed Amida reconstruction producer coordinated on issue4044."
     }
   ],

@@ -1,3 +1,0 @@
-void DisplayPowerOnStub(void)
-{
-}

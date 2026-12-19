@@ -12,6 +12,11 @@
 #include "menu_sound_ids.h"
 #include "nitro/pad/pad.h"
 #include "menu_pad_ids.h"
+#include "dsmt/cursor.h"
+#include "dsmt/input_lock.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/message_window.h"
 
 #define CURSOR_TO_BACKLIGHT  0xfd
 #define CURSOR_TO_STEP_ITEM  0xfe
@@ -61,23 +66,6 @@ typedef char Ov007Cursor_size_must_be_0x1c[sizeof(Ov007Cursor) == 0x1c ? 1 : -1]
 Ov007Cursor *sCursor;
 int gCursorConfirmToggle;
 
-extern unsigned char gCursorModeShadowPolygonIds[];
-extern unsigned char gCursorModeTextures[];
-extern unsigned char gCursorModeTexCoords[];
-extern unsigned char gCursorModeTexCoordsT[];
-extern unsigned char gCursorModeSizes[];
-extern unsigned char gCursorModeSizesHeight[];
-extern short gCursorModeShadowOffsets[];
-extern short gCursorModeShadowOffsetsY[];
-
-extern "C" int MessageWindow_IsOpen(void);
-extern "C" int MenuSound_Play(int a);
-extern int InputLock_IsSet(int i);
-extern "C" void Pad_ClearFrameCounts(Ov007Pad *pad);
-extern "C" void MenuState_Update(Ov007MenuState *state);
-extern "C" void MenuState_Free(void *state);
-extern "C" void *MenuState_Create(int initialState);
-
 void Cursor_TouchItem(TPData *sample) {
     Ov007Item *item = gMenuWork->itemViews[sCursor->state->currentState]->item;
     int x = item->posX;
@@ -126,7 +114,7 @@ void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx) {
         sprite->depth = CURSOR_DEPTH_SETTINGS_BUTTON;
     else
         sprite->depth = CURSOR_DEPTH_DEFAULT;
-    Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
+    sprite->SizeForCamera(gMenuWork->cameras[1]);
 }
 
 void Cursor_UpdateMode(void) {
@@ -440,7 +428,7 @@ void Cursor_UpdateState(void) {
                         Ov007Pad *o = gMenuWork->pad;
                         o->inputLock = Pad_GetInputLock(o) | 1;
                     }
-                    Pad_ClearFrameCounts(gMenuWork->pad);
+                    gMenuWork->pad->ClearFrameCounts();
                 }
                 if (gMenuWork->states[STATES_STEP]->requestedState == -1)
                     sCursor->state->requestedState = Cursor_NextState();
@@ -598,7 +586,7 @@ void Cursor_Create(void) {
     if (sCursor != 0)
         return;
     sCursor = (Ov007Cursor *)MenuMem_Alloc(0, sizeof(Ov007Cursor));
-    sCursor->state = (Ov007MenuState *)MenuState_Create(CURSOR_PARKED);
+    sCursor->state = (Ov007MenuState *)Ov007MenuState::Create(CURSOR_PARKED);
     sCursor->sprite = Sprite_Create(1);
     sCursor->mode = 1;
     sCursor->dirPressed = -1;
@@ -618,7 +606,7 @@ void Cursor_Destroy(void) {
     if (sCursor == 0)
         return;
     MenuState_Free(sCursor->state);
-    Sprite_Destroy(sCursor->sprite);
+    sCursor->sprite->Destroy();
     MenuMem_Free(sCursor);
     sCursor = 0;
 }
@@ -718,11 +706,11 @@ void Cursor_Draw(void) {
     }
     sCursor->sprite->screenX = easeX + (x << 12);
     sCursor->sprite->screenY = easeY + (y << 12);
-    Sprite_PlaceInWorld(sCursor->sprite, gMenuWork->cameras[1]);
-    Sprite_Draw(sCursor->sprite);
+    sCursor->sprite->PlaceInWorld(gMenuWork->cameras[1]);
+    sCursor->sprite->Draw();
 }
 
-extern "C" Ov007MenuState *Cursor_GetState(void) {
+Ov007MenuState *Cursor_GetState(void) {
     return sCursor->state;
 }
 

@@ -10,18 +10,15 @@
 #include "Ov007Model.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+#include "dsmt/g2d.h"
+#include "dsmt/g3d.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/message_window.h"
+#include "dsmt/screen_fade.h"
+#include "dsmt/title.h"
 
-extern "C" int Menu_IsFirstBootWithNoSave(void);
-extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern "C" void Camera_ApplyPreset(int preset);
-extern "C" void Title_OpeningFigureHook(Ov007Figure *figure);
-extern "C" void BgLayer_Scroll(void *layer, int x, int y, unsigned short tile);
-extern void MenuText_ClearMainPlane(void);
-extern "C" int MenuSound_Play(int idx);
-extern void MenuSound_Stop(int idx, int arg);
-extern "C" void Title_ResetPanels(void);
-
-extern "C" void Title_UpdateOpening(void) {
+void Title_UpdateOpening(void) {
     Ov007Model *model;
     int ticks;
     int done;
@@ -42,7 +39,7 @@ extern "C" void Title_UpdateOpening(void) {
         gMenuWork->figure->update = Title_OpeningFigureHook;
         gMenuWork->figure->StartAnim(1, 0);
         gMenuWork->figure->HoldAnim();
-        BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+        gMenuWork->layerSlots[6]->layer->Scroll(0, 0, 0);
         MenuText_ClearMainPlane();
         model->scale.z = (Menu_IsFirstBootWithNoSave() == 0) ? 0xDAC : 0x1770;
         model->scale.y = model->scale.z;

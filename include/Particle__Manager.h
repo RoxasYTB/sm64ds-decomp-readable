@@ -95,4 +95,7 @@ typedef char Manager_size_must_be_0x3c[
     sizeof(Manager) == 0x3c ? 1 : -1];
 }
 
+void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *matrix);
+void ParticleManager_FreeSystemParticles(Particle::Manager *manager, Particle::System *system);
+
 #endif

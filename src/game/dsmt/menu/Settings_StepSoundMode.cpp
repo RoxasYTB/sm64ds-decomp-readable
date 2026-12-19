@@ -1,10 +1,11 @@
 #include "types.h"
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
+#include "dsmt/menu.h"
 
 #define SOUND_OPTION_LAST 2
 
-extern "C" void Settings_StepSoundMode(int step) {
+void Settings_StepSoundMode(int step) {
     int option = gMenuWork->settings->bootArgs->soundModeItem + step;
     if (option < 0)
         option = SOUND_OPTION_LAST;

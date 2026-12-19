@@ -1,8 +1,8 @@
 {
   "id": "arm9/CARD_Common",
   "module": "arm9",
-  "source": "src/engine/card/CARD_Common.cpp",
-  "promoted_source": "src/engine/card/CARD_Common.cpp",
+  "source": "src/engine/card/CARD_Common.c",
+  "promoted_source": "src/engine/card/CARD_Common.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

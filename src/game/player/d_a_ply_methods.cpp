@@ -29,6 +29,7 @@
 #include "SaveData.h"
 #include "Timer.h"
 #include "daObj1UpLogo_c.h"
+#include "daBtn_c.h"
 #include "daOwl_c.h"
 #include "daShl_c.h"
 #include "daSoundObj_c.h"
@@ -1356,10 +1357,6 @@ extern void HitDeathPlane(int arg);
 extern "C" void KillPlayer(void);
 extern void LoadKeyModels(int idx);
 extern void LoadSilverStarAndNumber(void);
-extern "C" {
-extern int ApproachAsymptoticMinStep(void *, int a, int b, int c, int d);
-}
-
 extern "C" int SublevelToLevel(int);
 extern int SurfaceInfo_TestFlag0x20(int *);
 extern "C" {
@@ -6113,8 +6110,7 @@ int daPly_c::St_Squish_Main() {
                     dActor_c *a = mAttachedActor;
                     if (a != 0) {
                         if (IsActorID(a, daPly_ACTOR_BATAN) || IsActorID(a, daPly_ACTOR_BATANKING))
-
-                            *((u8 *)a + 0x407) = 1;
+                            static_cast<daBtn_c *>(a)->mPlayerSquashed = 1;
                     }
                 }
             } else {

@@ -90,7 +90,7 @@ received → validating → verdict, so a pull request can tell "queued behind o
 from "building right now" from "nothing is happening" — which matters because the queue
 runs one job at a time and a wait is normal rather than a fault.
 
-`https://tangos.dev/validator` shows the queue itself: depth, what is building and for
+`` shows the queue itself: depth, what is building and for
 how long, and recent verdicts. Note that worker liveness there is inferred from work in
 progress, not from the heartbeat — only claiming a job records one, so a worker mid-build
 looks silent for the entire build.

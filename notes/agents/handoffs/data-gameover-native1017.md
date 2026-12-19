@@ -1,6 +1,6 @@
 # Game Over native data continuation
 
-Task `data-gameover-native1017`, producer `codex-gameover-native1017`, issue [4037](https://github.com/tangosdev/sm64ds-decomp/issues/4037). Base `e8dc126bcda1865cce7a4a4cb920fb2095deefb9`. This commit is the producer candidate; independent source review and publication acceptance are pending. No merge is authorized.
+Task `data-gameover-native1017`, producer `codex-gameover-native1017`, issue 4037. Base `e8dc126bcda1865cce7a4a4cb920fb2095deefb9`. This commit is the producer candidate; independent source review and publication acceptance are pending. No merge is authorized.
 
 The existing complete `.text` range `0x020b0580..0x020b117c` keeps all ten licensed functions. A new complete `.data` range `0x020b174c..0x020b1888` owns 17 native objects totaling 316 bytes: three 16-bit tables, the eight-byte `BaseSpawnInfo<dScGameOver_c>`, eight `OamAttr` glyphs, nine pointers, one terminated eight-record composite, and compiler RTTI/vtable. `production_mode: intact-object` now enrolls the whole contribution. There is no new initializer or BSS storage.
 

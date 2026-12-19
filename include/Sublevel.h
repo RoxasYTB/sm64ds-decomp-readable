@@ -91,4 +91,5 @@ enum Course {
     COURSE_CASTLE
 };
 
+extern signed char gCurrentSublevel;
 #endif

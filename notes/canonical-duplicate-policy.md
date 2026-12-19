@@ -41,7 +41,7 @@ Policies without `canonical_symbol` retain their previous behavior.
 
 ## Producer handoff
 
-Issue: [#3763](https://github.com/tangosdev/sm64ds-decomp/issues/3763).
+Issue: #3763.
 This commit contains the tooling policy and tests; the source factory is a
 separate candidate. Accepted task input was `731efc06d5d5e84ac33ff5f97880e9f90476158e`;
 the producer restacked onto `d6f7cf11a9d03bd2c7adda0d137a0de81b35be43` before final

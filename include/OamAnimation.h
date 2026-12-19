@@ -38,4 +38,15 @@ struct OamAnimation {
 typedef char OamAnimFrame_size_must_be_8[sizeof(OamAnimFrame) == 8 ? 1 : -1];
 typedef char OamAnimation_size_must_be_0x2c[sizeof(struct OamAnimation) == 0x2c ? 1 : -1];
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int OamAnimation_SetFrame(struct OamAnimation *, int);
+int OamAnimation_Restart(struct OamAnimation *);
+void OamAnimation_Update(struct OamAnimation *);
+
+#ifdef __cplusplus
+}
+#endif
 #endif

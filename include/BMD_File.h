@@ -82,11 +82,24 @@ struct BMD_File {
     u32 numWeightedMatrices;
 
     void *skin;
+    u32 keptSize;
 #ifdef __cplusplus
     void BuildInverseBindMatrices();
 #endif
 };
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int BMD_FindMaterial(const struct BMD_File *, const char *);
+int BMD_FindTexture(const struct BMD_File *, const char *);
+int BMD_FindPalette(const struct BMD_File *, const char *);
+int ModelFile_GetKeptSize(const struct BMD_File *);
+
+#ifdef __cplusplus
+}
+#endif
 typedef char BMD_DisplayList_size_must_be_0x10[sizeof(struct BMD_DisplayList) == 0x10 ? 1 : -1];
 typedef char BMD_DisplayListGroup_size_must_be_0x8[sizeof(struct BMD_DisplayListGroup) == 0x8 ? 1 : -1];
 typedef char BMD_Bone_size_must_be_0x40[sizeof(struct BMD_Bone) == 0x40 ? 1 : -1];

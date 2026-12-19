@@ -77,4 +77,14 @@ static inline void G3_TexPlttBase(u32 addr, GXTexFmt texFmt) {
     reg_G3_TEXPLTT_BASE = GX_PACK_TEXPLTTBASE_PARAM(addr, texFmt);
 }
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void G3_MultTransMtx33(int *mtx, int *trans);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

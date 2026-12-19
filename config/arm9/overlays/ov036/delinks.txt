@@ -70,6 +70,6 @@ src/game/actors/d_a_obj_rc_carpet.cpp:
     .data.data_ov036_02113f4c start:0x02113f4c end:0x02114020
     .bss start:0x0211419c end:0x021141e0
 
-src/game/stages/d_s_map_ov036.c:
+src/game/stages/d_s_map_ov036.cpp:
     complete
     .data start:0x02112a00 end:0x02113a54

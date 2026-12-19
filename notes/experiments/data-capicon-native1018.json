@@ -1,6 +1,6 @@
 {
   "task": "data-capicon-native1018",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+  "issue": "#4101",
   "base": "53300e62058b1a3f18e0af75c3e0e1251106af69",
   "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "completion": "partial",
@@ -165,7 +165,7 @@
       "summary": "Shared slot and CapIconMgr/state BSS remain ROM-owned.",
       "reason": "Their consumers span a subsystem; current40-byte class ABI ownership does not establish original TU ownership or correct shared array extents. Separate ownership and consumer proof required.",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101"
+      "issue": "#4101"
     },
     {
       "id": "capicon-source-reconstruction-001",
@@ -175,7 +175,7 @@
       "summary": "Existing encoded helpers, owner unique-ID offset access, unknown fields and codegen pragmas remain.",
       "reason": "Source and header are exactly unchanged. This task supplies native ABI metadata and preserves historical declaration choices without asserting recovered original source names/types.",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101"
+      "issue": "#4101"
     },
     {
       "id": "capicon-tu-boundary-001",
@@ -185,7 +185,7 @@
       "summary": "Reconstructed class-owned ABI range does not prove the entire historical translation unit.",
       "reason": "Three compiler ABI objects37bytes and internal3-byte alignment are verified; neighboring dThIcon metadata and other globals are excluded.",
       "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101"
+      "issue": "#4101"
     },
     {
       "id": "capicon-current-evidence-001",
@@ -203,7 +203,7 @@
       "summary": "Documentation mistakes the raw ABI storage-prefix calculation for the actual prepared relocation.",
       "reason": "Actual normal prepared provider inspected: public ABI symbol with addend0. Manifest/handoff now distinguish that normalization from raw storage+8 arithmetic. Re-preparation before/after rationale-only manifest change is byte/report identical.",
       "owner": "codex-capicon-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "issue": "#4101",
       "evidence": [
         "build/own-metadata-layout.json",
         "build/own-prepared-relocations.json",

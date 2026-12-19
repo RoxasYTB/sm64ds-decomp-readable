@@ -4,9 +4,7 @@
 #include "Ov007Work.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
-
-extern "C" {
-extern void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
+#include "dsmt/title.h"
 
 #define TITLE_GROW_RISE_FRAMES 10
 #define TITLE_GROW_END_FRAME 30
@@ -35,5 +33,4 @@ void Title_UpdateGrow(void)
 
     if (gMenuWork->figureIndex == 1)
         gMenuWork->modelGrowth = FX32_ONE;
-}
 }

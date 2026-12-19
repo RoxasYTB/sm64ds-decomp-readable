@@ -3,8 +3,8 @@
   "generated": "2026-12-19T17:03:21+01:00",
   "base": {
    "rev": "9453bca729ff0660a0051d42ea85e7679361eb60",
-   "subject": "Import tangosdev/sm64ds-decomp @ d26f276 (MIT)",
-   "upstream": "tangosdev/sm64ds-decomp@d26f276",
+   "subject": "Import the original decomp @ d26f276 (MIT)",
+   "upstream": "the original decomp @ d26f276",
    "same_tree_as_upstream": true
   },
   "head": {

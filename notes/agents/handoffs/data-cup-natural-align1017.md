@@ -1,6 +1,6 @@
 # Cup native table alignment
 
-Task `data-cup-natural-align1017` continues [issue #4039](https://github.com/tangosdev/sm64ds-decomp/issues/4039). This commit removes the explicit `aligned(4)` annotation from the existing 14-byte `sCupFxFrameSprites` array. It adds no storage or delinks ranges. Producer: `codex-cup-natural-align1017`; workflow `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. The queue records the immutable candidate. Independent source acceptance and PR publication follow; no merge is authorized.
+Task `data-cup-natural-align1017` continues issue #4039. This commit removes the explicit `aligned(4)` annotation from the existing 14-byte `sCupFxFrameSprites` array. It adds no storage or delinks ranges. Producer: `codex-cup-natural-align1017`; workflow `18af52b49b9fb5663d417bdfa86109b7b157aaa3`. The queue records the immutable candidate. Independent source acceptance and PR publication follow; no merge is authorized.
 
 Base `4aa26799c1cac101d9b07e2b309d225d508904c7` composes accepted Cup PR #4053 (`f1231f9a12419f01aab4ccdf2b39131ce6d2d77f`) with independently accepted alignment tooling PR #4055 (`1b98141e598440a0432317b58678f3c5c088d558`). The dependency branch is `refs/heads/bases/cup-natural-align1017`. The source PR contains no tooling change. The earlier Cup candidate remains preserved and verified.
 

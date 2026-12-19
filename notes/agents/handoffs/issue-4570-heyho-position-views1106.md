@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and resumption
 
-- Issue: https://github.com/tangosdev/sm64ds-decomp/issues/4570
+- Issue: #4570
 - Task: `issue-4570-heyho-position-views1106`; stage `replace-views`; session `codex-heyho-position-views1106`; harness Codex.
 - Source branch: `producer branch recorded in the queue`; queue input/original source base: `1a882b6e17271993d32fb4e52adba1c079f4798a`.
 - Candidate was rebased onto and tested against current `main` `ce959c55727fad6c5db2e3c38ed6435f222f7700`.

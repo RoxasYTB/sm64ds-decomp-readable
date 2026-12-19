@@ -5,7 +5,7 @@ This document describes this commit. The queue records its immutable output SHA.
 ## Identity and resumption
 
 - Issue URL, task ID, stage, session and harness:
-  https://github.com/tangosdev/sm64ds-decomp/issues/2410 — task `issue-2410`,
+  #2410 — task `issue-2410`,
   stage `reconstruct` (role producer), session `prod-2410-0907`, harness Claude Code.
 - Source branch and previous accepted input SHA:
   `cpp/daMky_c-v2`, continued from accepted input `b10aa134dea859d461e11afade5c41c445c64071`
@@ -301,7 +301,7 @@ only part that describes the composition.
 
   | contributor | delta |
   |---|---|
-  | tangosdev | −24 |
+  | original-decomp | −24 |
   | andrewboudreau | −4 |
   | lunavyqo | −3 |
   | ruspecial | −2 |

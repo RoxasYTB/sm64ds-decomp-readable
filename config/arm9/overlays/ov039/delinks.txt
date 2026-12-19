@@ -3,7 +3,7 @@
     .ctor       start:0x021113f4 end:0x021113f8 kind:rodata align:4
     .data       start:0x02111400 end:0x021118e0 kind:data align:32
     .bss        start:0x021118e0 end:0x02111900 kind:bss align:32
-src/game/stages/d_s_map_ov039.c:
+src/game/stages/d_s_map_ov039.cpp:
     complete
     .data start:0x02111400 end:0x02111818
 

@@ -20,6 +20,11 @@ typedef struct Ov007BgLayer {
     int scrollY;
     struct Ov007BgLayer *next;
     struct Ov007BgLayer *prev;
+#ifdef __cplusplus
+    void Reset();
+    void Scroll(int x, int y, u16 tile);
+    void Upload(int engines);
+#endif
 } Ov007BgLayer;
 
 typedef char Ov007BgLayer_size_must_be_0x38[sizeof(Ov007BgLayer) == 0x38 ? 1 : -1];
@@ -39,6 +44,12 @@ typedef struct Ov007BgList {
     int mask;
     Ov007BgLayer *head;
     Ov007BgLayer *tail;
+#ifdef __cplusplus
+    void Append(Ov007BgLayer *layer);
+    void Apply();
+    void Clear();
+    static Ov007BgList *Create(int engines, int mask);
+#endif
 } Ov007BgList;
 
 #endif

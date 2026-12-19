@@ -5,7 +5,7 @@
 #include "nitro/fx/fx.h"
 #include "nitro/gx/gx.h"
 #include "dScene_c.h"
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 #include "nitro/gx/g3imm_light.h"
 #include "nitro/hw/registers.h"
 #include "nitro/mb/mb.h"

@@ -8,10 +8,9 @@
 #include "Ov007Item.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
-
-extern "C" unsigned short Color_Blend(int fraction, int from, int to);
-extern "C" void ItemView_UpdateFileSlot(Ov007ItemView *view);
-extern "C" int Tween_Update(struct Ov007Tween *tween);
+#include "dsmt/g2d.h"
+#include "dsmt/item.h"
+#include "dsmt/math.h"
 
 #define TITLE_WIGGLE_DEGREES_PER_FRAME 72
 #define WIGGLE_TILT_FILE_SELECT 4
@@ -20,8 +19,8 @@ extern "C" int Tween_Update(struct Ov007Tween *tween);
 #define ITEM_LIT_COLOR 0x7fff
 #define ITEM_FULL_ALPHA (31 << FX32_SHIFT)
 
-void ItemView_UpdateLook(Ov007ItemView *view) {
-    Ov007Item *item = view->item;
+void Ov007ItemView::UpdateLook() {
+    Ov007Item *item = this->item;
     int dims = 0;
     int fades = 0;
     int slides = 0;
@@ -48,10 +47,10 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
                 wave = FX_MUL(sine, decay);
                 amplitude = (id == BUTTON_FILE_SELECT) ? WIGGLE_TILT_FILE_SELECT : WIGGLE_TILT_OTHER;
                 tilt = (wave * amplitude) >> 0xc;
-                view->sprite->rotZ = FX_DivS32(tilt << 0x10, DEGREES_PER_TURN);
+                this->sprite->rotZ = FX_DivS32(tilt << 0x10, DEGREES_PER_TURN);
             }
         } else {
-            view->sprite->rotZ = 0;
+            this->sprite->rotZ = 0;
         }
     }
 
@@ -66,7 +65,7 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
             fades = 1;
             break;
         case ITEM_VIEW_KIND_FILE_PAGE: {
-            s16 itemState = view->item->state->currentState;
+            s16 itemState = this->item->state->currentState;
             if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
                 slides = 1;
             } else {
@@ -87,17 +86,17 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
                   (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn == 0))) ||
                 (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn == 0) ||
                 (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn != 0)) {
-                Ov007Sprite *sprite = view->sprite;
+                Ov007Sprite *sprite = this->sprite;
                 sprite->texS = sprite->width;
             } else if (itemState != ITEM_PRESSED &&
                        (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
                         (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn == 0))) {
-                view->sprite->texS = 0;
+                this->sprite->texS = 0;
             }
             break;
         }
         case ITEM_VIEW_KIND_FILE_ACTION: {
-            s16 itemState = view->item->state->currentState;
+            s16 itemState = this->item->state->currentState;
             if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
                 slides = 1;
             } else {
@@ -113,27 +112,27 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
 
         if (fades != 0 || slides != 0) {
             if (level >= FX32_ONE) {
-                view->sprite->alpha = ITEM_FULL_ALPHA;
+                this->sprite->alpha = ITEM_FULL_ALPHA;
             } else if (level <= 0) {
-                view->sprite->alpha = 0;
+                this->sprite->alpha = 0;
             } else {
-                view->sprite->alpha = FX_MUL(level, ITEM_FULL_ALPHA);
+                this->sprite->alpha = FX_MUL(level, ITEM_FULL_ALPHA);
             }
         }
 
         if (dims != 0) {
             if (level >= FX32_ONE) {
-                view->sprite->color = ITEM_LIT_COLOR;
+                this->sprite->color = ITEM_LIT_COLOR;
             } else if (level <= 0) {
-                view->sprite->color = ITEM_DIM_COLOR;
+                this->sprite->color = ITEM_DIM_COLOR;
             } else {
-                view->sprite->color = Color_Blend(level, ITEM_DIM_COLOR, ITEM_LIT_COLOR);
+                this->sprite->color = Color_Blend(level, ITEM_DIM_COLOR, ITEM_LIT_COLOR);
             }
         }
     }
 
     if ((u32)(u16)(item->id + 0xfff2) <= MENU_NUM_FILES - 1u) {
-        ItemView_UpdateFileSlot(view);
+        UpdateFileSlot();
     }
-    Tween_Update(view->slideTween);
+    Tween_Update(slideTween);
 }

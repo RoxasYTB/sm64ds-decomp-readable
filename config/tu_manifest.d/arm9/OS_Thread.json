@@ -1,8 +1,8 @@
 {
   "id": "arm9/OS_Thread",
   "module": "arm9",
-  "source": "src/engine/os/OS_Thread.cpp",
-  "promoted_source": "src/engine/os/OS_Thread.cpp",
+  "source": "src/engine/os/OS_Thread.c",
+  "promoted_source": "src/engine/os/OS_Thread.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

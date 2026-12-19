@@ -6,7 +6,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 Producer `codex-axle-source-0920` (Codex); stage `reconstruct`; branch `fix/pr2873-source-0920`; own wired worktree `C:/tmp/sm64ds-axle2873-0920`.
 Input: `9d889e90b7a71db67a9af73221844979c97011a8`, source base `2705c624d2554ee8d21a56641275a2b85cce3a8b`, task workflow `18af52b49b9fb5663d417bdfa86109b7b157aaa3`.
-PR: https://github.com/tangosdev/sm64ds-decomp/pull/2873.
+PR: PR #2873.
 
 Verified local source candidate for integrator composition; **not independent Source acceptance or current-main/CI acceptance**. Reconstruction remains partial. No original PR push, public review, issue posting, ledger edit, queue TSV edit, enrollment change, shared-header edit or descendant-source edit was performed.
 
@@ -35,6 +35,6 @@ Durable detail/reproduction: `notes/experiments/pr2873-source-repair-0920.json`.
 
 ## Integrator continuation
 
-Compose on actual main after Koopa releases overlapping integration surfaces. Preserve four original credits: tangosdev for both helpers and Render, andrewboudreau for Behavior. Preserve the sole converted Render identity. Remove only the two now-stale `func_ov002_020b6ac8` receiver fingerprints at the ov043/ov047 caller paths; do not bank unrelated declarations. Update only this actor's promotion row using the committed source counts. Reserved callers, headers and unrelated ledger rows must remain unchanged.
+Compose on actual main after Koopa releases overlapping integration surfaces. Preserve four original credits: original-decomp for both helpers and Render, andrewboudreau for Behavior. Preserve the sole converted Render identity. Remove only the two now-stale `func_ov002_020b6ac8` receiver fingerprints at the ov043/ov047 caller paths; do not bank unrelated declarations. Update only this actor's promotion row using the committed source counts. Reserved callers, headers and unrelated ledger rows must remain unchanged.
 
 Publish a suitable follow-up issue for the partial interface/destructor scope, then obtain a different-session source/byte review at the exact final composition/base and terminal required CI. This source offer deliberately does not close the integration findings or assert merge readiness. Ignored local compiler/ROM outputs and the private receipt remain in the producer worktree; no subprocess is intentionally left running at handoff.

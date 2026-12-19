@@ -1589,7 +1589,7 @@ def unit_verdict(tool, unit_id, result, **fields):
     """The stable machine line `--verdict` appends: one line, space-separated
     ``key=value`` pairs after a fixed prefix, keys in a fixed order per tool.
 
-    For callers that cannot parse a human report (tangOS Console scores a run by
+    For callers that cannot parse a human report (the console scores a run by
     a success pattern): match ``^UNIT-VERDICT `` and read ``result=``. The line is
     printed only when the command reached a verdict; an exception, a compile
     error or a missing manifest entry prints none, and the absence is itself the

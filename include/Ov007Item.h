@@ -86,15 +86,34 @@ typedef struct Ov007Item {
     s32 visible;
     Ov007ItemLayout *layout;
     Ov007HitBox *hitBox;
+#ifdef __cplusplus
+    static Ov007Item *Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
+    void Destroy();
+    int GetStateProgress(int flag, int lo, int hi);
+    void ResetPosition();
+    void SetSlidePosition(int t);
+    void UpdateState();
+#endif
 } Ov007Item;
 
 typedef struct Ov007ItemNode {
     Ov007Item *item;
     Ov007OamNode *node;
+#ifdef __cplusplus
+    static Ov007ItemNode *Create(int index);
+    void Destroy();
+    int PickNextState();
+    void PlayModeAnim();
+    void Update();
+    void UpdateIdleEffects();
+    void UpdateWiggle();
+#endif
 } Ov007ItemNode;
 
 struct Ov007Sprite;
 struct Ov007Tween;
+
+struct Ov007Camera;
 
 typedef struct Ov007ItemView {
     Ov007Item *item;
@@ -108,6 +127,19 @@ typedef struct Ov007ItemView {
     s16 slideToY;
 #ifdef __cplusplus
     void ItemView_HandleTouch(void *touch);
+    void Choose();
+    static Ov007ItemView *Create(int id);
+    void Destroy();
+    void Draw(Ov007Camera *camera);
+    void DrawNumber(int number);
+    int PickItemState();
+    void ResetSprite(Ov007Camera *camera);
+    void TryChoose();
+    void Update();
+    void UpdateChosen();
+    void UpdateFileSlot();
+    void UpdateIdle();
+    void UpdateLook();
 #endif
 } Ov007ItemView;
 

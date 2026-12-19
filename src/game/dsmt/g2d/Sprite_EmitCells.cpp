@@ -2,8 +2,8 @@
 #include "Ov007Sprite.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/gx/g3imm_cmd.h"
+#include "dsmt/g2d.h"
 
-extern "C" {
 void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU, int repeatV,
                          u16 *tilemap, int texWidth) {
     int cols = width >> 3;
@@ -56,5 +56,4 @@ void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU, 
         }
     }
     G3_End();
-}
 }

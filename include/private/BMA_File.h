@@ -27,4 +27,17 @@ typedef struct BMA_File {
 
 typedef char BMAMaterialRecord_size_must_be_0x3c[sizeof(BMAMaterialRecord) == 0x3c ? 1 : -1];
 
+struct ModelComponents;
+struct BMD_File;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void BMA_ApplyFrame(struct ModelComponents *model, BMA_File *file, unsigned short frame);
+void BMA_BindToModel(struct BMD_File *model, BMA_File *file);
+
+#ifdef __cplusplus
+}
+#endif
 #endif

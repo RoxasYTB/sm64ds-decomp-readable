@@ -324,26 +324,26 @@
         ],
         "operations": {
           "twenty_original_credits": {
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD1Ev": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD0Ev": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020b9f00": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020b9f80": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba01c": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba0bc": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba0f8": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba1ac": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba2ac": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba2d0": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba3a8": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba3fc": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba4c0": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba4d8": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba520": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c16CleanupResourcesEv": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c6RenderEv": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c8BehaviorEv": "tangosdev",
-            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c13InitResourcesEv": "tangosdev"
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD1Ev": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD0Ev": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020b9f00": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020b9f80": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba01c": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba0bc": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba0f8": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba1ac": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba2ac": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba2d0": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba3a8": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba3fc": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba4c0": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba4d8": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#func_ov002_020ba520": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c16CleanupResourcesEv": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c6RenderEv": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c8BehaviorEv": "original-decomp",
+            "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c13InitResourcesEv": "original-decomp"
           },
           "all_unrelated_text_and_order_preserved": true
         },
@@ -358,7 +358,7 @@
         },
         "before_sha256": "ab13b6c2ae75a49ea9094d5db99f0642f73235e3d6912adf4529f3b4fd92afd6",
         "after_sha256": "8a5d04a7c46a678115cdfc8f91c59dd80cfa9297e6fc21cd4ca0e9185496e443",
-        "diff_against_main": "--- main/attribution.json\n+++ candidate/attribution.json\n@@ -4219,6 +4219,26 @@\n     \"src/actors/daObjKurumajiku_c.cpp#func_ov002_020b6a80\": \"tangosdev\",\n     \"src/actors/daObjKurumajiku_c.cpp#func_ov002_020b6ac8\": \"tangosdev\",\n     \"src/actors/daObjKurumajiku_c.cpp#_ZN17daObjKurumajiku_c6RenderEv\": \"tangosdev\",\n-    \"src/actors/daObjKurumajiku_c.cpp#_ZN17daObjKurumajiku_c8BehaviorEv\": \"andrewboudreau\"\n+    \"src/actors/daObjKurumajiku_c.cpp#_ZN17daObjKurumajiku_c8BehaviorEv\": \"andrewboudreau\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD1Ev\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD0Ev\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020b9f00\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020b9f80\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba01c\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba0bc\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba0f8\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba1ac\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba2ac\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba2d0\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba3a8\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba3fc\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba4c0\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba4d8\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba520\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c16CleanupResourcesEv\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c6RenderEv\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c8BehaviorEv\": \"tangosdev\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c13InitResourcesEv\": \"tangosdev\"\n   }\n }\n"
+        "diff_against_main": "--- main/attribution.json\n+++ candidate/attribution.json\n@@ -4219,6 +4219,26 @@\n     \"src/actors/daObjKurumajiku_c.cpp#func_ov002_020b6a80\": \"original-decomp\",\n     \"src/actors/daObjKurumajiku_c.cpp#func_ov002_020b6ac8\": \"original-decomp\",\n     \"src/actors/daObjKurumajiku_c.cpp#_ZN17daObjKurumajiku_c6RenderEv\": \"original-decomp\",\n-    \"src/actors/daObjKurumajiku_c.cpp#_ZN17daObjKurumajiku_c8BehaviorEv\": \"andrewboudreau\"\n+    \"src/actors/daObjKurumajiku_c.cpp#_ZN17daObjKurumajiku_c8BehaviorEv\": \"andrewboudreau\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD1Ev\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD0Ev\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020b9f00\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020b9f80\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba01c\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba0bc\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba0f8\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba1ac\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba2ac\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba2d0\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba3a8\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba3fc\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba4c0\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba4d8\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#func_ov002_020ba520\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c16CleanupResourcesEv\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c6RenderEv\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c8BehaviorEv\": \"original-decomp\",\n+    \"src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c13InitResourcesEv\": \"original-decomp\"\n   }\n }\n"
       },
       "notes/data/tu-promotion-queue.tsv": {
         "input_state": [
@@ -424,8 +424,8 @@
         "original_source_blob": "e5d755d31708d69f23e6ce6318147f0acd71b6bf",
         "new_symbol": "_ZN13daObjSwitch_cD1Ev",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD1Ev",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [
           297
         ],
@@ -442,8 +442,8 @@
         "original_source_blob": "e42bdc6dce839aabd4fa9208d008b9cd32dc7474",
         "new_symbol": "_ZN13daObjSwitch_cD0Ev",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_cD0Ev",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [
           296
         ],
@@ -460,8 +460,8 @@
         "original_source_blob": "25485461ada422b696472b7d9827feeab07965c0",
         "new_symbol": "func_ov002_020b9f00",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020b9f00",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020b9f00.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -476,8 +476,8 @@
         "original_source_blob": "4ec868648606eecaae35a3551b26eb15a304a76c",
         "new_symbol": "func_ov002_020b9f80",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020b9f80",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020b9f80.cpp",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -492,7 +492,7 @@
         "original_source_blob": "1b6e117838bd915a4dbde215e1bc280f2cd5b173",
         "new_symbol": "_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c",
-        "credit": "tangosdev",
+        "credit": "original-decomp",
         "original_pr_credit": "andrewboudreau",
         "converted_positions": [],
         "manifest_legacy_source": "src/_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c.cpp",
@@ -508,8 +508,8 @@
         "original_source_blob": "18a00a365b0074da180ffe7fc480cac675fe6f80",
         "new_symbol": "func_ov002_020ba01c",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba01c",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba01c.cpp",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -524,8 +524,8 @@
         "original_source_blob": "92ccd8b10d7f89b7c5c0c110966e1301753b7cf0",
         "new_symbol": "func_ov002_020ba0bc",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba0bc",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba0bc.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -540,8 +540,8 @@
         "original_source_blob": "1c038848db9348e83ff66fd56189fa9da725ce81",
         "new_symbol": "func_ov002_020ba0f8",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba0f8",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba0f8.cpp",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -556,8 +556,8 @@
         "original_source_blob": "1b8bab77555698a1d5911342b6502a792500c3bf",
         "new_symbol": "func_ov002_020ba1ac",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba1ac",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba1ac.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -572,8 +572,8 @@
         "original_source_blob": "0d0929360a4e9690fe6bc07e5c481a28ea30aa98",
         "new_symbol": "func_ov002_020ba2ac",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba2ac",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba2ac.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -588,8 +588,8 @@
         "original_source_blob": "13932713291b811892c20b914cb303ce235ec0d6",
         "new_symbol": "func_ov002_020ba2d0",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba2d0",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba2d0.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -604,8 +604,8 @@
         "original_source_blob": "bac1b31420d2348ed8ce677bd70d5fb5d326abe1",
         "new_symbol": "func_ov002_020ba3a8",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba3a8",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba3a8.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -620,8 +620,8 @@
         "original_source_blob": "7c9429e938a4cadc03f071531022dcb3156b710a",
         "new_symbol": "func_ov002_020ba3fc",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba3fc",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba3fc.cpp",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -636,8 +636,8 @@
         "original_source_blob": "69406d1655473b77ff0f3156fe1381c6f18471a0",
         "new_symbol": "func_ov002_020ba4c0",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba4c0",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba4c0.c",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -652,8 +652,8 @@
         "original_source_blob": "d73c6084f51dc293b857adcb24e76e933290089f",
         "new_symbol": "func_ov002_020ba4d8",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba4d8",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba4d8.cpp",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -668,8 +668,8 @@
         "original_source_blob": "2530e334d1c8c227024240aac7cdba9e19d8172e",
         "new_symbol": "func_ov002_020ba520",
         "new_identity": "src/actors/daObjSwitch_c.cpp#func_ov002_020ba520",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/func_ov002_020ba520.cpp",
         "legacy_path_history_commit": "2705c624d2554ee8d21a56641275a2b85cce3a8b"
@@ -684,8 +684,8 @@
         "original_source_blob": "6250ba2d5bc73cebfdc3cce1dd21f765d9964d89",
         "new_symbol": "_ZN13daObjSwitch_c16CleanupResourcesEv",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c16CleanupResourcesEv",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [
           294
         ],
@@ -702,8 +702,8 @@
         "original_source_blob": "32e2ff5a29fd42c0af5cfe10b460567b7d84de83",
         "new_symbol": "_ZN13daObjSwitch_c6RenderEv",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c6RenderEv",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [
           295
         ],
@@ -720,8 +720,8 @@
         "original_source_blob": "ffb653d9a7b360944e76cad3dcf74e5cace63de8",
         "new_symbol": "_ZN13daObjSwitch_c8BehaviorEv",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c8BehaviorEv",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/_ZN13daObjSwitch_c8BehaviorEv.cpp",
         "legacy_path_history_commit": "a6e6eb8379738f97c6b62e558d028b23a0820128"
@@ -736,15 +736,15 @@
         "original_source_blob": "098cd2804ccaf3f1ba8c041ed893b5acba8a2b51",
         "new_symbol": "_ZN13daObjSwitch_c13InitResourcesEv",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c13InitResourcesEv",
-        "credit": "tangosdev",
-        "original_pr_credit": "tangosdev",
+        "credit": "original-decomp",
+        "original_pr_credit": "original-decomp",
         "converted_positions": [],
         "manifest_legacy_source": "src/_ZN13daObjSwitch_c13InitResourcesEv.cpp",
         "legacy_path_history_commit": "a6e6eb8379738f97c6b62e558d028b23a0820128"
       }
     ],
     "credit_counts": {
-      "tangosdev": 20
+      "original-decomp": 20
     },
     "credit_regressions": [
       {
@@ -757,7 +757,7 @@
         "original_source_blob": "1b6e117838bd915a4dbde215e1bc280f2cd5b173",
         "new_symbol": "_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c",
         "new_identity": "src/actors/daObjSwitch_c.cpp#_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c",
-        "credit": "tangosdev",
+        "credit": "original-decomp",
         "original_pr_credit": "andrewboudreau",
         "converted_positions": [],
         "manifest_legacy_source": "src/_ZN13daObjSwitch_c15OnGroundPoundedER8dActor_c.cpp",
@@ -1268,45 +1268,45 @@
     "koopa_preservation": {
       "main_commit": "5ff95cd1ec5f05f3bd56c28edcfeb29e839f2a6a",
       "symbol_credits": {
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_cD1Ev": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_cD0Ev": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117570": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_cD1Ev": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_cD0Ev": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117570": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#func_ov062_021175c0": "andrewboudreau",
         "src/game/actors/d_a_nknk.cpp#func_ov062_02117724": "lunavyqo",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117994": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_021179e4": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117a3c": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117acc": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117b48": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117b60": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117b9c": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02117bf4": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117994": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_021179e4": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117a3c": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117acc": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117b48": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117b60": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117b9c": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02117bf4": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#func_ov062_02117c98": "ruspecial",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118004": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118058": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_021180d4": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_0211811c": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118004": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118058": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_021180d4": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_0211811c": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#func_ov062_021181a0": "ruspecial",
         "src/game/actors/d_a_nknk.cpp#func_ov062_02118258": "ruspecial",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118334": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_021183e0": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118334": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_021183e0": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#func_ov062_02118588": "lunavyqo",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118718": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118a00": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118718": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118a00": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#func_ov062_02118a50": "lunavyqo",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118b4c": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118cdc": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#func_ov062_02118de8": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c16CleanupResourcesEv": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c16OnPendingDestroyEv": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c6RenderEv": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118b4c": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118cdc": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#func_ov062_02118de8": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c16CleanupResourcesEv": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c16OnPendingDestroyEv": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c6RenderEv": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c8BehaviorEv": "lunavyqo",
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c13InitResourcesEv": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c16OnAimedAtWithEggEv": "tangosdev",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c13InitResourcesEv": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c16OnAimedAtWithEggEv": "original-decomp",
         "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c13OnTurnIntoEggER7daPly_c": "ruspecial",
         "src/game/actors/d_a_nknk.cpp#_ZN8daNknk_c13OnYoshiTryEatEv": "andrewboudreau",
-        "src/game/actors/d_a_nknk.cpp#daNknk_c_classInit_NOKONOKO_S": "tangosdev",
-        "src/game/actors/d_a_nknk.cpp#daNknk_c_classInit_NOKONOKO": "tangosdev"
+        "src/game/actors/d_a_nknk.cpp#daNknk_c_classInit_NOKONOKO_S": "original-decomp",
+        "src/game/actors/d_a_nknk.cpp#daNknk_c_classInit_NOKONOKO": "original-decomp"
       },
       "converted": [
         [
@@ -1490,7 +1490,7 @@
       "id": "SS2874-06",
       "kind": "provenance",
       "disposition": "fixed",
-      "reason": "All twenty address-based original credits resolve to tangosdev, including OnGroundPounded. Four converted identities are rekeyed in place, scored from actual method or inline destructor bodies. Every unrelated current-main identity remains intact."
+      "reason": "All twenty address-based original credits resolve to original-decomp, including OnGroundPounded. Four converted identities are rekeyed in place, scored from actual method or inline destructor bodies. Every unrelated current-main identity remains intact."
     },
     {
       "id": "SS2874-07",
@@ -15298,7 +15298,7 @@
       "diffs": []
     },
     {
-      "file": "src/game/dsmt/picker/Picker_MeasureGroupLinks.c",
+      "file": "src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp",
       "name": "func_ov007_020c6174",
       "module": "ov007",
       "addr": "0x20c6174",
@@ -15316,7 +15316,7 @@
       "diffs": []
     },
     {
-      "file": "src/game/dsmt/picker/Link_SpringToOffset.c",
+      "file": "src/game/dsmt/picker/Link_SpringToOffset.cpp",
       "name": "func_ov007_020c7c60",
       "module": "ov007",
       "addr": "0x20c7c60",
@@ -20896,7 +20896,7 @@
           "src/func_ov006_020c5530.c",
           "src/func_ov006_020cbaec.cpp",
           "src/func_ov006_02110244.c",
-          "src/game/dsmt/picker/Picker_MeasureGroupLinks.c",
+          "src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp",
           "src/func_ov016_021119ec.c",
           "src/func_ov034_02111a64.c",
           "src/func_ov060_021145d4.c",
@@ -21021,7 +21021,7 @@
           "src/func_ov006_020c5530.c",
           "src/func_ov006_020cbaec.cpp",
           "src/func_ov006_02110244.c",
-          "src/game/dsmt/picker/Picker_MeasureGroupLinks.c",
+          "src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp",
           "src/func_ov016_021119ec.c",
           "src/func_ov034_02111a64.c",
           "src/func_ov060_021145d4.c",
@@ -21416,7 +21416,7 @@
           "src/func_ov006_020c6088.c",
           "src/func_ov006_020cd12c.c",
           "src/unnamed/ov007/func_ov007_020baa10.c",
-          "src/game/dsmt/picker/Link_SpringToOffset.c",
+          "src/game/dsmt/picker/Link_SpringToOffset.cpp",
           "src/func_ov021_021123b0.c",
           "src/func_ov034_02112688.c",
           "src/func_ov060_02118728.c",
@@ -21539,7 +21539,7 @@
           "src/func_ov006_020c6088.c",
           "src/func_ov006_020cd12c.c",
           "src/unnamed/ov007/func_ov007_020baa10.c",
-          "src/game/dsmt/picker/Link_SpringToOffset.c",
+          "src/game/dsmt/picker/Link_SpringToOffset.cpp",
           "src/func_ov021_021123b0.c",
           "src/func_ov034_02112688.c",
           "src/func_ov060_02118728.c",
@@ -22215,9 +22215,9 @@
         "src/unnamed/ov007/func_ov007_020bee14.c",
         "src/game/dsmt/g2d/Sprite_Create.c",
         "src/game/dsmt/picker/Picker_Simulate.c",
-        "src/game/dsmt/picker/Picker_MeasureGroupLinks.c",
+        "src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp",
         "src/game/dsmt/picker/Picker_MeasureAllRestLinks.c",
-        "src/game/dsmt/picker/Link_SpringToOffset.c",
+        "src/game/dsmt/picker/Link_SpringToOffset.cpp",
         "src/func_ov016_021115c0.c",
         "src/func_ov016_02111758.cpp",
         "src/func_ov016_021118b4.cpp",
@@ -28262,7 +28262,7 @@
           "name": "func_ov007_020c5188"
         },
         {
-          "file": "src/game/dsmt/picker/Picker_MeasureGroupLinks.c",
+          "file": "src/game/dsmt/picker/Picker_MeasureGroupLinks.cpp",
           "name": "func_ov007_020c6174"
         },
         {
@@ -28270,7 +28270,7 @@
           "name": "func_ov007_020c64c4"
         },
         {
-          "file": "src/game/dsmt/picker/Link_SpringToOffset.c",
+          "file": "src/game/dsmt/picker/Link_SpringToOffset.cpp",
           "name": "func_ov007_020c7c60"
         },
         {

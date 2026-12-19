@@ -6,7 +6,6 @@
 #include "Ov007Model.h"
 #include "nitro/fx/fx_cp.h"
 
-#include "decl_common.h"
 #include "common.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -16,6 +15,10 @@
 #include "Ov007Figure.h"
 #include "math/ProgressRatio.h"
 #include "math/MtxStack.h"
+#include "dsmt/math.h"
+#include "dsmt/menu.h"
+#include "dsmt/menu_sound.h"
+#include "dsmt/title.h"
 
 #define OPENING_TOUCH_FIRST_TICK 4
 #define OPENING_TOUCH_X_MIN 0x60

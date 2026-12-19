@@ -1,6 +1,6 @@
 #include "Ov007MenuState.h"
+#include "dsmt/menu.h"
 
-extern "C" {
 void MenuState_Update(Ov007MenuState *state) {
     s16 pending = state->requestedState;
 
@@ -23,5 +23,4 @@ void MenuState_Update(Ov007MenuState *state) {
     }
 
     state->lastTickState = state->currentState;
-}
 }

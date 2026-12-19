@@ -1,8 +1,8 @@
 {
   "id": "arm9/MI_DmaGXCommand",
   "module": "arm9",
-  "source": "src/engine/mi/MI_DmaGXCommand.cpp",
-  "promoted_source": "src/engine/mi/MI_DmaGXCommand.cpp",
+  "source": "src/engine/mi/MI_DmaGXCommand.c",
+  "promoted_source": "src/engine/mi/MI_DmaGXCommand.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

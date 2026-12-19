@@ -33,7 +33,7 @@
       "src/Copy48BytesFixed.c",
       "src/DecompressLZ16.c",
       "src/Entry.c",
-      "src/IRQ3.cpp",
+      "src/IRQ3.c",
       "src/Matrix3x3_LoadIdentity.c",
       "src/Matrix4x3_LoadIdentity.c",
       "src/MultiCopy32Bytes.c",
@@ -43,7 +43,7 @@
       "src/_ZN3IRQ20UserInterruptHandlerEv.cpp",
       "src/engine/cp15/CP15_SystemSetup.cpp",
       "src/cstd4.cpp",
-      "src/engine/cp15/CP15.cpp",
+      "src/engine/cp15/CP15.c",
       "src/engine/cp15/CP154.cpp",
       "src/unnamed/arm9/01ff/func_01ff859c.c",
       "src/system/runtime/fp/SoftFp_Compare3Way.c",
@@ -57,8 +57,8 @@
       "src/unnamed/arm9/0200/func_020048d8.c",
       "src/unnamed/arm9/0205/func_020593f4.c",
       "src/unnamed/arm9/0205/func_0205947c.c",
-      "src/system/cpu/DisableFiqGetPrevious.cpp",
-      "src/system/cpu/DisableIrqGetPrevious.cpp",
+      "src/system/cpu/DisableFiqGetPrevious.c",
+      "src/system/cpu/DisableIrqGetPrevious.c",
       "src/unnamed/arm9/0207/func_02071974.c",
       "src/unnamed/arm9/0207/func_02071988.c",
       "src/unnamed/arm9/0207/func_0207199c.c"
@@ -135,8 +135,8 @@
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.cpp": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries"
+      "src/IRQ3.c": [
+        "src/IRQ3.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -168,8 +168,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.cpp": [
-        "src/engine/cp15/OS_SetProtectionRegion1.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/OS_SetProtectionRegion1.c": [
+        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -183,8 +183,8 @@
       "src/cstd4.cpp": [
         "src/cstd4.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.cpp": [
-        "src/engine/cp15/CP15.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/CP15.c": [
+        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
       ],
       "src/engine/cp15/CP154.cpp": [
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
@@ -231,11 +231,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.cpp": [
-        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.c": [
+        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.cpp": [
-        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.c": [
+        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -250,7 +250,7 @@
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
       "include/types.h": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries",
+        "src/IRQ3.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
         "src/cstd4.cpp: assembly requires original instruction line boundaries",
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
@@ -500,8 +500,8 @@
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.cpp": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries"
+      "src/IRQ3.c": [
+        "src/IRQ3.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -533,8 +533,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.cpp": [
-        "src/engine/cp15/OS_SetProtectionRegion1.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/OS_SetProtectionRegion1.c": [
+        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -548,8 +548,8 @@
       "src/cstd4.cpp": [
         "src/cstd4.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.cpp": [
-        "src/engine/cp15/CP15.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/CP15.c": [
+        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
       ],
       "src/engine/cp15/CP154.cpp": [
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
@@ -596,11 +596,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.cpp": [
-        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.c": [
+        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.cpp": [
-        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.c": [
+        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -615,7 +615,7 @@
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
       "include/types.h": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries",
+        "src/IRQ3.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
         "src/cstd4.cpp: assembly requires original instruction line boundaries",
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
@@ -684,8 +684,8 @@
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.cpp": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries"
+      "src/IRQ3.c": [
+        "src/IRQ3.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -717,8 +717,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.cpp": [
-        "src/engine/cp15/OS_SetProtectionRegion1.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/OS_SetProtectionRegion1.c": [
+        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -732,8 +732,8 @@
       "src/cstd4.cpp": [
         "src/cstd4.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.cpp": [
-        "src/engine/cp15/CP15.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/CP15.c": [
+        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
       ],
       "src/engine/cp15/CP154.cpp": [
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
@@ -780,11 +780,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.cpp": [
-        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.c": [
+        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.cpp": [
-        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.c": [
+        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -799,7 +799,7 @@
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
       "include/types.h": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries",
+        "src/IRQ3.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
         "src/cstd4.cpp: assembly requires original instruction line boundaries",
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",
@@ -915,8 +915,8 @@
       "src/Entry.c": [
         "src/Entry.c: assembly requires original instruction line boundaries"
       ],
-      "src/IRQ3.cpp": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries"
+      "src/IRQ3.c": [
+        "src/IRQ3.c: assembly requires original instruction line boundaries"
       ],
       "src/Matrix3x3_LoadIdentity.c": [
         "src/Matrix3x3_LoadIdentity.c: assembly requires original instruction line boundaries"
@@ -948,8 +948,8 @@
       "src/engine/cp15/CP15_SystemSetup.cpp": [
         "src/engine/cp15/CP15_SystemSetup.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/OS_SetProtectionRegion1.cpp": [
-        "src/engine/cp15/OS_SetProtectionRegion1.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/OS_SetProtectionRegion1.c": [
+        "src/engine/cp15/OS_SetProtectionRegion1.c: assembly requires original instruction line boundaries"
       ],
       "src/_ZN4CP1516WaitForInterruptEv.cpp": [
         "src/_ZN4CP1516WaitForInterruptEv.cpp: assembly requires original instruction line boundaries"
@@ -963,8 +963,8 @@
       "src/cstd4.cpp": [
         "src/cstd4.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/engine/cp15/CP15.cpp": [
-        "src/engine/cp15/CP15.cpp: assembly requires original instruction line boundaries"
+      "src/engine/cp15/CP15.c": [
+        "src/engine/cp15/CP15.c: assembly requires original instruction line boundaries"
       ],
       "src/engine/cp15/CP154.cpp": [
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries"
@@ -1011,11 +1011,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableFiqGetPrevious.cpp": [
-        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.c": [
+        "src/system/cpu/DisableFiqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
-      "src/system/cpu/DisableIrqGetPrevious.cpp": [
-        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.c": [
+        "src/system/cpu/DisableIrqGetPrevious.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -1030,7 +1030,7 @@
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries"
       ],
       "include/types.h": [
-        "src/IRQ3.cpp: assembly requires original instruction line boundaries",
+        "src/IRQ3.c: assembly requires original instruction line boundaries",
         "src/_ZN3IRQ20UserInterruptHandlerEv.cpp: assembly requires original instruction line boundaries",
         "src/cstd4.cpp: assembly requires original instruction line boundaries",
         "src/engine/cp15/CP154.cpp: assembly requires original instruction line boundaries",

@@ -593,24 +593,24 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@798",
+      "from": "@829",
       "to": "sInitStateActivePmf",
-      "evidence": "compiler temp for the InitStateActive member pointer; retail names that .data constant sInitStateActivePmf Re-keyed from @835 to @798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the InitStateActive member pointer; retail names that .data constant sInitStateActivePmf Re-keyed from @835 to @798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @798 to @829 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@804",
+      "from": "@835",
       "to": "sStatePassedPmf",
-      "evidence": "compiler temp for the StatePassed member pointer; retail names that .data constant sStatePassedPmf Re-keyed from @841 to @804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the StatePassed member pointer; retail names that .data constant sStatePassedPmf Re-keyed from @841 to @804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @804 to @835 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@802",
+      "from": "@833",
       "to": "sInitStatePassedPmf",
-      "evidence": "compiler temp for the InitStatePassed member pointer; retail names that .data constant sInitStatePassedPmf Re-keyed from @839 to @802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the InitStatePassed member pointer; retail names that .data constant sInitStatePassedPmf Re-keyed from @839 to @802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @802 to @833 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@800",
+      "from": "@831",
       "to": "sStateActivePmf",
-      "evidence": "compiler temp for the StateActive member pointer; retail names that .data constant sStateActivePmf Re-keyed from @837 to @800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the StateActive member pointer; retail names that .data constant sStateActivePmf Re-keyed from @837 to @800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @800 to @831 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

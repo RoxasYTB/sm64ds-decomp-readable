@@ -5,6 +5,7 @@
 #include "nitro/gx/g3imm.h"
 #include "nitro/os/system.h"
 #include "Ov007MenuMem.h"
+#include "dsmt/texture.h"
 
 #define TEXIMAGE_PARAM_NONE 0x40000000
 #define TEXTURE_MIN_SIZE 8
@@ -17,8 +18,6 @@ u32 gTextureNextSlot;
 u32 gPaletteRegionEnd;
 u32 gTextureRegionEnd;
 u32 gPaletteNextSlot;
-
-void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSize, u32 *plttSize);
 
 void Texture_ResetRegions(void) {
     int texBanks = GX_GetBankForTex();
@@ -130,8 +129,7 @@ void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSi
     }
 }
 
-Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int plttSrc,
-                             unsigned short plttColorCount) {
+Ov007Texture *Ov007Texture::Create(int fmt, int texSrc, int sizeS, int sizeT, int plttSrc, unsigned short plttColorCount) {
     Ov007Texture *tex = (Ov007Texture *)MenuMem_Alloc(0, sizeof(Ov007Texture));
     int width = TEXTURE_MIN_SIZE << sizeS;
     int height = TEXTURE_MIN_SIZE << sizeT;
@@ -170,41 +168,41 @@ void Ov007Texture::ClearRecord() {
     this->plttAddr = 0;
 }
 
-void Texture_LoadTexels(Ov007Texture *tex) {
-    if (!(tex->flags & OV007_TEXTURE_HAS_TEXELS))
+void Ov007Texture::LoadTexels() {
+    if (!(flags & OV007_TEXTURE_HAS_TEXELS))
         return;
 
-    if (gTextureNextSlot + tex->texSize <= gTextureRegionEnd) {
+    if (gTextureNextSlot + texSize <= gTextureRegionEnd) {
         GX_BeginLoadTex();
-        GX_LoadTex(tex->texSrc, gTextureNextSlot, tex->texSize);
+        GX_LoadTex(texSrc, gTextureNextSlot, texSize);
         GX_EndLoadTex();
 
-        tex->texAddr = gTextureNextSlot;
-        gTextureNextSlot += tex->texSize;
+        texAddr = gTextureNextSlot;
+        gTextureNextSlot += texSize;
     } else {
         OS_Terminate();
     }
 }
 
-void Texture_LoadPalette(Ov007Texture *tex) {
-    if (!(tex->flags & OV007_TEXTURE_HAS_PALETTE))
+void Ov007Texture::LoadPalette() {
+    if (!(flags & OV007_TEXTURE_HAS_PALETTE))
         return;
 
-    if (gPaletteNextSlot + tex->plttSize <= gPaletteRegionEnd) {
+    if (gPaletteNextSlot + plttSize <= gPaletteRegionEnd) {
         GX_BeginLoadTexPltt();
-        GX_LoadTexPltt(tex->plttSrc, gPaletteNextSlot, tex->plttSize);
+        GX_LoadTexPltt(plttSrc, gPaletteNextSlot, plttSize);
         GX_EndLoadTexPltt();
 
-        tex->plttAddr = gPaletteNextSlot;
-        gPaletteNextSlot += tex->plttSize;
+        plttAddr = gPaletteNextSlot;
+        gPaletteNextSlot += plttSize;
     } else {
         OS_Terminate();
     }
 }
 
 void Ov007Texture::UploadToVram() {
-    Texture_LoadTexels(this);
-    Texture_LoadPalette(this);
+    LoadTexels();
+    LoadPalette();
 }
 
 void Ov007Texture::BindTexImageParam(u32 texGen, u32 repeat, u32 flip, u32 color0) {
@@ -217,9 +215,9 @@ void Ov007Texture::BindTexImageParam(u32 texGen, u32 repeat, u32 flip, u32 color
     }
 }
 
-extern "C" void Texture_BindPalette(Ov007Texture *tex) {
-    if (tex) {
-        G3_TexPlttBase(tex->plttAddr, (GXTexFmt)tex->fmt);
+void Ov007Texture::BindPalette() {
+    if (this) {
+        G3_TexPlttBase(plttAddr, (GXTexFmt)fmt);
     } else {
         reg_G3_TEXPLTT_BASE = 0;
     }

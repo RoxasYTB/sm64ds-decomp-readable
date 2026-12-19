@@ -325,9 +325,6 @@ void Message::AddCharPairVS() {
     AddCharVS((u8)(sVsStarGlyphPairs[idx] + 1));
 }
 
-#pragma push
-
-#pragma opt_common_subs off
 void Message::ScrollTextVS(void) {
     int cnt;
     int i;
@@ -400,7 +397,6 @@ void Message::ScrollTextVS(void) {
 
     gVsMsgScrollStep += MSG_SCROLL_ROWS - 1;
 }
-#pragma pop
 
 void Message::BlitGlyphVS(int screen, int c, u32 x, void *buf) {
     u32 *chr;

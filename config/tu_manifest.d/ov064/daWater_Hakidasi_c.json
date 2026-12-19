@@ -506,14 +506,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@851",
+      "from": "@886",
       "to": "sWaterHakidasiState0Pmf",
-      "evidence": "compiler temp for the State0 member pointer; retail names that .data constant sWaterHakidasiState0Pmf Re-keyed from @888 to @851 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the State0 member pointer; retail names that .data constant sWaterHakidasiState0Pmf Re-keyed from @888 to @851 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @851 to @886 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@849",
+      "from": "@884",
       "to": "sWaterHakidasiInitState0Pmf",
-      "evidence": "compiler temp for the InitState0 member pointer; retail names that .data constant sWaterHakidasiInitState0Pmf Re-keyed from @886 to @849 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the InitState0 member pointer; retail names that .data constant sWaterHakidasiInitState0Pmf Re-keyed from @886 to @849 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @849 to @884 when N17 moved the game code to C++ and its declarations into module headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

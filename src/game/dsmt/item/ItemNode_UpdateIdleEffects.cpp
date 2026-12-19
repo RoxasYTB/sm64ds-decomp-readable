@@ -6,6 +6,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+#include "dsmt/item.h"
 
 #define BANNER_WIGGLE_FIRST_TICK 40
 #define BANNER_WIGGLE_PERIOD 270
@@ -13,12 +14,11 @@
 #define BOBBER_PERIOD_FRAMES 50
 #define BOBBER_PIXELS 3
 
-extern "C" {
 typedef char
     Ov007Work_itemViews_must_be_at_0x114[(int)&((Ov007Work *)0)->itemViews == 0x114 ? 1 : -1];
 
-void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
-    Ov007Item *item = self->item;
+void Ov007ItemNode::UpdateIdleEffects() {
+    Ov007Item *item = this->item;
     u16 id = item->id;
     int ticks = item->state->stateTicks;
 
@@ -38,7 +38,7 @@ void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
         if (FX_ModS32(ticks - BANNER_WIGGLE_FIRST_TICK, BANNER_WIGGLE_PERIOD) != 0)
             return;
         {
-            Ov007Item *wiggling = self->item;
+            Ov007Item *wiggling = this->item;
             wiggling->wiggleFrames = WIGGLE_FRAMES;
             wiggling->wiggleTimer = wiggling->wiggleFrames;
         }
@@ -53,7 +53,7 @@ void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
         angle = (-phase) * ANGLE_TURN_MAX;
         angle = ((unsigned)(angle << 4)) >> 0x10;
         sine = FX_SinIdx(angle >> 4);
-        work = self->item;
+        work = this->item;
         base = work->layout->homeY;
         work->posY = sine * BOBBER_PIXELS + (base << 12);
         return;
@@ -73,5 +73,4 @@ void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
         return;
     }
     }
-}
 }

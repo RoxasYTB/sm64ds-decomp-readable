@@ -1,6 +1,8 @@
 #include "nitro/fx/fx_cp.h"
 
 #include "Ov007Picker.h"
+#include "dsmt/math.h"
+#include "dsmt/picker.h"
 
 #define PICK_CYCLE_LENGTH 8
 #define PICK_STEP_SWAY_A 0
@@ -13,8 +15,6 @@
 #define PICK_STEP_BURSTS_B 7
 #define PICK_COIN_FLIP 2
 #define PICK_MOVE_DROP_ODDS 4
-
-extern "C" int Math_Random(int range);
 
 void PickerShow_PickAnims(int cycle, int cycleTick, int *scaleAnim, int *moveAnim) {
     int tick = cycleTick;

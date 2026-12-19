@@ -3,8 +3,8 @@
 
 #define STROKE_FIRST_TURN_POINT 2
 #include "nitro/fx/fx_cp.h"
+#include "dsmt/picker.h"
 
-extern "C" {
 int StrokePath_IsGentleTurn(Ov007StrokePath *path, int pointIndex, int maxDegrees) {
     int maxAngle;
     unsigned short *angles;
@@ -16,5 +16,4 @@ int StrokePath_IsGentleTurn(Ov007StrokePath *path, int pointIndex, int maxDegree
         return turn * turn < maxAngle * maxAngle;
     }
     return 0;
-}
 }

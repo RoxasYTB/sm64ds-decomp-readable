@@ -11,6 +11,10 @@
 #include "Ov007Figure.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+#include "dsmt/g2d.h"
+#include "dsmt/input_lock.h"
+#include "dsmt/menu.h"
+#include "dsmt/screen_fade.h"
 
 #define LAYER_SLOT_FOLLOW_A        1
 #define LAYER_SLOT_FOLLOW_B        6
@@ -25,14 +29,7 @@
 #define LAYER_SHAKE_MIN_AMPLITUDE  0x50
 #define LAYER_SHAKE_PIXELS         25
 
-extern "C" void MenuState_Update(Ov007MenuState *state);
-extern "C" void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
-extern "C" void BgScreen_Fill(void *screen, int rows, u16 tile);
-extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern "C" void InputLock_Set(int a);
-extern void LayerSlot_LoadThemePalette(void);
-
-void LayerSlot_Update(Ov007LayerSlot *slot) {
+void Ov007LayerSlot::Update() {
     Ov007MenuState *mainState;
     Ov007MenuState *menuState;
     int ticks;
@@ -40,21 +37,21 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
     mainState = gMenuWork->states[STATES_SCREEN];
     menuState = gMenuWork->states[STATES_STEP];
 
-    if (slot->layer->visible == 0) {
+    if (layer->visible == 0) {
         return;
     }
 
-    MenuState_Update(slot->state);
+    MenuState_Update(state);
 
-    ticks = slot->state->stateTicks;
+    ticks = state->stateTicks;
 
-    switch (slot->kind) {
+    switch (kind) {
     case LAYER_SLOT_FOLLOW_A:
     case LAYER_SLOT_FOLLOW_B: {
         Ov007Item *item = gMenuWork->itemViews[LAYER_FOLLOWED_ITEM_VIEW]->item;
         s16 itemState = item->state->currentState;
         if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
-            BgLayer_Scroll(slot->layer, 0, (item->posY >> 12) - item->layout->homeY, 0);
+            layer->Scroll(0, (item->posY >> 12) - item->layout->homeY, 0);
         }
         return;
     }
@@ -63,18 +60,18 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             return;
         }
         if (mainState->stateTicks == 0) {
-            BgScreen_Fill(slot->layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE);
+            BgScreen_Fill(layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE);
         }
         if (gMenuWork->paletteState->stateTicks != 0) {
             return;
         }
         RequestScreenFade(SCREEN_FADE_CROSSFADE, 0, LayerSlot_LoadThemePalette);
-        BgScreen_Fill(slot->layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE + 1);
-        slot->layer->dirty = 1;
+        BgScreen_Fill(layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE + 1);
+        layer->dirty = 1;
         InputLock_Set(0);
         return;
     case LAYER_SLOT_TITLE_SHAKE:
-        switch (slot->state->currentState) {
+        switch (state->currentState) {
         case 0: {
             s16 titleStep;
             if (mainState->currentState != SCREEN_TITLE) {
@@ -82,10 +79,10 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             }
             titleStep = menuState->currentState;
             if (titleStep == TITLE_OPENING && menuState->stateTicks == 0) {
-                slot->layer->priority = LAYER_PRIORITY_OPENING;
+                layer->priority = LAYER_PRIORITY_OPENING;
             } else if (titleStep == TITLE_SHORT_OPENING && menuState->stateTicks == 0) {
-                slot->layer->priority = LAYER_PRIORITY_NORMAL;
-                slot->state->requestedState = LAYER_SHAKE_LONG;
+                layer->priority = LAYER_PRIORITY_NORMAL;
+                state->requestedState = LAYER_SHAKE_LONG;
             }
             if (gMenuWork->figureIndex != 1) {
                 return;
@@ -97,7 +94,7 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
                 u16 frame = gMenuWork->altFigure->model->boneAnim->frame;
                 if (frame == 0x11d || frame == 0x12c || frame == 0x13d || frame == 0x163 ||
                     frame == 0x178 || frame == 0x18f) {
-                    slot->state->requestedState = LAYER_SHAKE_SHORT;
+                    state->requestedState = LAYER_SHAKE_SHORT;
                 }
             }
             return;
@@ -111,9 +108,9 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             if (amplitude < LAYER_SHAKE_MIN_AMPLITUDE) {
                 amplitude = 0;
             }
-            slot->layer->scrollY = FX_MUL(amplitude, FX_SinIdx(angle >> 4) * LAYER_SHAKE_PIXELS);
+            layer->scrollY = FX_MUL(amplitude, FX_SinIdx(angle >> 4) * LAYER_SHAKE_PIXELS);
             if (progress >= FX32_ONE) {
-                slot->state->requestedState = 0;
+                state->requestedState = 0;
             }
             return;
         }
@@ -122,9 +119,9 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             int remaining = FX32_ONE - progress;
             int remainingSquared = (fx32)(((fx64)remaining * remaining) >> FX32_SHIFT);
             u16 angle = (u32)(progress * (DEG(360) - 1)) >> FX32_SHIFT;
-            slot->layer->scrollY = -FX_MUL(remainingSquared / 2 + FX32_CONST(0.5), FX_SinIdx(angle >> 4));
+            layer->scrollY = -FX_MUL(remainingSquared / 2 + FX32_CONST(0.5), FX_SinIdx(angle >> 4));
             if (progress >= FX32_ONE) {
-                slot->state->requestedState = 0;
+                state->requestedState = 0;
             }
             return;
         }

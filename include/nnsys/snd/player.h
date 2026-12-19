@@ -55,4 +55,17 @@ void NNS_SndPlayerSetTempoRatio(NNSSndHandle *handle, int ratio);
 }
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void NNS_SndHandleInit(NNSSndHandle *handle);
+void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
+void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int fade);
+int NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, int index);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

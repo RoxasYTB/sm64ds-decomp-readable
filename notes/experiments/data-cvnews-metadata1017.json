@@ -3,7 +3,7 @@
   "base_commit": "121ca67be3ac06751cc6d8106ff6487a76dc52fd",
   "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
   "task": "data-cvnews-metadata1017",
-  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+  "issue": "#4048",
   "completion": "partial; independent acceptance pending",
   "scope": {
     "module": "ov021",
@@ -1474,40 +1474,40 @@
     {
       "disposition": "deferred",
       "id": "NEWSLIFT-0923-R1",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp InitResources and its extern C block",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "Byte- and relocation-verified. The same mangled seam appears in 111 other sources, and the handoff names it as remaining scope. There is no committed experiment artifact, so compiler_constraint does not apply. Accepted as partial. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "InitResources calls dBgW_KcMbg::SetFile through the hand-spelled mangled extern _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block (Fix12 by value), and calls the unnamed func_020393c4 and func_020393d4 with void* callbacks. These are ABI bridges, not header-declared methods.",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "NEWSLIFT-0923-R2",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp func_ov021_0211129c",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "The handoff says mPlatformMats[i] and a second pointer each changed register allocation in measurement, but no committed artifact backs that. Deferred rather than compiler_constraint. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "The platform-matrix store is a raw offset walk: *(Matrix4x3 *)((char *)platform + 0x460), with platform, a daObjCvNewsLift_c* reinterpretation, stepped by 0x30. It is not written as mPlatformMats[i].",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "NEWSLIFT-0923-R3",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp func_ov021_02111434 tail",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "Byte-exact, and the comment says why. The original shape is not recovered. Reconstruction gap, accepted as partial. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "This is now plain C++ with no asm: the static asm conv_ov021 helper is gone, and tubuild reloc-destinations and prepush_linkcheck verify its relocation destinations. The function is void and ends in two empty early returns on mResetTimer (>= 0x2d, & 1). They exist only to reproduce the ROM's dead flag-setting test. The original probably returned a value or had compiled-out work there; the test mirrors Render's blink check.",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "fixed",
       "id": "NEWSLIFT-0923-R4",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073",
+      "issue": "#3073",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp helpers func_ov021_0211129c, func_ov021_02111434 and func_ov021_02111ec4..func_ov021_02112128",
       "owner": "class owner of daObjCvNewsLift_c on issue #3073 (next producer task scheduled by claude-promo-coord-0923)",
@@ -1517,40 +1517,40 @@
     {
       "disposition": "deferred",
       "id": "NEWSLIFT-0923-R5",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "config/decl-agreement-baseline.json keys (func_ov021_02111434, include/decl_common.h: return:int) and (data_ov021_02114a20, src/actors/daObjCvNewsLift_c.cpp: return:Vector3 [] against the int [] placeholder)",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "decl_common.h is a shared header this task did not reserve. Fixing it needs a reservation and fan-out byte proof. The keys were banked in place, with no re-sort and order preserved. Deferred to a follow-up that reserves include/decl_common.h. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "include/decl_common.h still declares the ov021 helpers with int placeholders. There func_ov021_02111434 returns int, but the definition is void; data_ov021_02114a20 is int[] there and Vector3[] in the TU. These disagreements are banked in the decl baseline, not fixed.",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "NEWSLIFT-0923-R6",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp NewsLiftFile, InitResources, CleanupResources and Behavior",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "SharedFilePtr.h deliberately declares no fields, so a real accessor needs a shared-header change outside this scope. The lever claims have no committed artifacts. Deferred. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "A local layout, NewsLiftFile, shadows SharedFilePtr so the code can read the loaded buffer at +4, and every use goes through a *(SharedFilePtr *)& cast. The dActor_c position fields are reached through (Vector3 *)&mPosX casts. The volatile reads of data_02092768 and the per-element pointer writes are kept as measured byte levers.",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "NEWSLIFT-0923-R7",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp file-scope data declarations; src/__sinit_ov021_02113500.c",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "This matches the sibling promoted ov021/daObjCvShutter_c. The module's sinits sit together at the end of ov021 .text, so moving this one needs its own boundary evidence. Deferred. Re-checked on the composition ecf3d02685: the TU source is patch-identical to the verified candidate f725153603 (git diff 23537af88f..ecf3d02685 equals eb8f46d46a..f725153603 on every non-ledger path), so the finding stands unchanged and remains deferred. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "The TU's own static objects are declared extern: the four SharedFilePtr resources at 0x021149a0..0x021149b8 and the platform-offset Vector3 table at 0x02114a20. Their initialisation stays in the separate shard __sinit_ov021_02113500, and the data stays ROM-owned (text-only route).",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "fixed",
       "id": "NEWSLIFT-0923-R8",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073",
+      "issue": "#3073",
       "kind": "reconstruction",
       "location": "include/daObjCvNewsLift_c.h header comment",
       "owner": "class owner of daObjCvNewsLift_c on issue #3073 (next producer task scheduled by claude-promo-coord-0923)",
@@ -1560,7 +1560,7 @@
     {
       "disposition": "fixed",
       "id": "NEWSLIFT-0923-C1",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073",
+      "issue": "#3073",
       "kind": "reconstruction",
       "location": "config/decl-agreement-baseline.json (41 rows keyed src/_ZN17daObjCvNewsLift_c13InitResourcesEv.cpp and src/_ZN17daObjCvNewsLift_c8BehaviorEv.cpp, including 4 'return:WorkElevatorFile' reasons); attribution.json plain key src/_ZN17daObjCvNewsLift_c8BehaviorEv.cpp",
       "owner": "class owner of daObjCvNewsLift_c on issue #3073 (next producer task scheduled by claude-promo-coord-0923)",
@@ -1570,35 +1570,35 @@
     {
       "disposition": "deferred",
       "id": "R1",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp InitResources",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "The member-call measurement (0x26c against 0x258) exists only as prose, so this is deferred, not a compiler_constraint. func_020393c4 and func_020393d4 are arm9 symbols defined in their own live shards outside this reservation; verified present. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "Mangled dBgW_KcMbg::SetFile bridge; unnamed func_020393c4 and func_020393d4",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "R2",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp UpdateClsnTransforms",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "Raw offsets are gone. mPlatformMats is at 0x460 and sizeof(Matrix4x3) is 0x30 per the header (0x460 + 4*0x30 = 0x520 = mPlatformColliders), so the rewrite stores to the same address with the same stride: semantically equal to the base as well as byte-identical. A daObjCvNewsLift_c pointer cursor that points between objects remains; the alternatives were measured only in prose. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "Raw +0x460 and +0x30 walk",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "R3",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp UpdateModelTransforms tail",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "Base: an unsigned copy, return if >= 0x2d, return if odd, then fall off the end. Candidate: one if (mResetTimer < 45 && (mResetTimer & 1)) return; at the end of the function. Both are side-effect-free no-ops, so semantically equal; the object tail (ldrh, cmp #0x2d, pophs, ands #1, pop) is identical. The dead test itself remains; alternatives were measured only in prose. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "Dead early returns",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "fixed",
@@ -1611,35 +1611,35 @@
     {
       "disposition": "deferred",
       "id": "R5",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "include/decl_common.h lines 1438, 2542, 2543",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "decl_common.h is reserved by the running task jump-contract-repair-0918 (verified in v2 list). Its lines now name no defined symbol and no file uses them. Empty diff in this commit, as ruled. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "int placeholders for the ov021 helpers",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "R6",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/actors/daObjCvNewsLift_c.cpp NewsLiftFile",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "Verified: the _ZN13SharedFilePtr4LoadEv definition declares {unsigned short fileID; unsigned char numRefs; void *filePtr;}, reads fileID and writes filePtr at +4. The new fields match (numRefs is evidenced by that declaration only). The shadow remains because include/SharedFilePtr.h is a shared header that declares no fields. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "NewsLiftFile shadow of SharedFilePtr, Vector3 casts, volatile levers",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "deferred",
       "id": "R7",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "src/__sinit_ov021_02113500.c",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "The shard exists outside this reservation; the reason is true. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "File-scope statics initialised by a separate sinit shard",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "disposition": "fixed",
@@ -1676,13 +1676,13 @@
     {
       "disposition": "deferred",
       "id": "V3",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "kind": "reconstruction",
       "location": "include/daObjCvNewsLift_c.h, comment above the five static callbacks",
       "owner": "Next daObjCvNewsLift_c reconstruction producer coordinated on issue4048; reserved shared headers require their owner.",
       "reason": "A missing optional detail, not a false statement: the handoff says so explicitly, and the ROM has no names for these functions. Header edit for a later readability pass. Historical source locations and measurements retained. This slice leaves that reconstruction scope unchanged; the source is now data-owned only for the204-byte metadata group.",
       "summary": "The comment on Platform0Callback..Platform3Callback and MainMeshCallback does not say the names are coined, unlike the non-virtual block.",
-      "historical_issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3073"
+      "historical_issue": "#3073"
     },
     {
       "id": "cvnews-native-lifecycle-001",
@@ -1691,7 +1691,7 @@
       "location": "src/unnamed/ov021/__sinit_ov021_02113500.c and four resource/four vector globals",
       "summary": "Native lifecycle checkpoint has13 scheduling-word mismatches in the last three vector constructions.",
       "reason": "Preserved immutable e56ffc1953e40dfafc578704400bd7c129f6fc90 and its handoff. Direct, const, volatile, const-volatile and copy forms were already measured; no retry absent a new mechanism. Current C initializer remains source-owned unchanged; its BSS/ctor remain outside this task.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "owner": "Future separately claimed lifecycle producer coordinated by campaign root"
     },
     {
@@ -1701,7 +1701,7 @@
       "location": "include/decl_common.h:23 and CLPS blocks02113a60/02113a80",
       "summary": "Existing shared Matrix4x3 declarations disagree with the two16-byte collision-property blocks.",
       "reason": "Header reserved by jump-contract-repair-0918. Keep both blocks outside this task; a separate owned correction and consumer proof must precede typed source migration. Do not hide the conflicting declaration or turn FF padding into object storage.",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4048",
+      "issue": "#4048",
       "owner": "Reserved header owner and future separately claimed CLPS producer"
     }
   ],

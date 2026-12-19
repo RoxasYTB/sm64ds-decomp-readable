@@ -4,7 +4,7 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Identity and scope
 
-- Issue: https://github.com/tangosdev/sm64ds-decomp/issues/4058; producer session `codex-trampoline2-wave-tables1017` (Codex).
+- Issue: #4058; producer session `codex-trampoline2-wave-tables1017` (Codex).
 - Branch: `refs/heads/data/trampoline2-wave-tables1017`; input/base `1b98141e598440a0432317b58678f3c5c088d558` (accepted ALIGNALL tooling, PR #4055). Workflow `18af52b49b9fb5663d417bdfa86109b7b157aaa3`.
 - Predecessors: `issue-2497-trampoline2-composition-review-0908` and `asset-readability1014`. PR #3937 at `7268d28db7515fd30509c1f261b532407dd297d1` was a preserved research reference, not transplanted source or accepted proof.
 - Verified producer candidate; independent source review, verifier production proof, PR publication and CI remain pending. No merge is authorized. Root is the intended independent verifier.

@@ -1,8 +1,8 @@
 #include "Ov007Picker.h"
+#include "dsmt/picker.h"
 
-void Picker_Reset(char *o)
+void Picker_Reset(Ov007Picker *picker)
 {
-    Ov007Picker *picker = (Ov007Picker *)o;
     VecFx32 zero;
     VecFx32 *tp;
     picker->mode = 1;

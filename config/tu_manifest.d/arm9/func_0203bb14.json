@@ -1,8 +1,8 @@
 {
  "id": "arm9/func_0203bb14",
  "module": "arm9",
- "source": "src/system/input/ClearTouchInfo.c",
- "promoted_source": "src/system/input/ClearTouchInfo.c",
+ "source": "src/system/input/ClearTouchInfo.cpp",
+ "promoted_source": "src/system/input/ClearTouchInfo.cpp",
  "status": "promoted",
  "production_mode": "intact-object",
  "boundary_confidence": "high",
@@ -26,7 +26,7 @@
    "symbol": "ClearTouchInfo",
    "address": "0x0203bb14",
    "size": "0x48",
-   "legacy_source": "src/system/input/ClearTouchInfo.c",
+   "legacy_source": "src/system/input/ClearTouchInfo.cpp",
    "ordinal": 0
   }
  ],

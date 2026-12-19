@@ -46,4 +46,23 @@ struct dExtSimpleModel_c : dExtModel_c {
 
 typedef char dExtSimpleModel_c_size_must_be_0x50[sizeof(dExtSimpleModel_c) == 0x50 ? 1 : -1];
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int BMD_GetBlendBufferSize(void *p);
+int BMD_GetTransformBufferSize(void *p);
+void InitialiseVramGlobals(void);
+int Vram_GetPaletteStart(void);
+int Vram_GetPaletteEnd(void);
+int Vram_GetTex4x4TexelDataStart(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+void InitialiseRenderState(void);
+void Model_SetBlendBuffer(int *p, int v);
+int Vram_GetTexEnd(void);
+
 #endif

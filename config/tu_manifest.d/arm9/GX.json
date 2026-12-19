@@ -1,8 +1,8 @@
 {
   "id": "arm9/GX",
   "module": "arm9",
-  "source": "src/engine/gx/GX.cpp",
-  "promoted_source": "src/engine/gx/GX.cpp",
+  "source": "src/engine/gx/GX.c",
+  "promoted_source": "src/engine/gx/GX.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [

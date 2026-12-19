@@ -75,17 +75,17 @@
       "id": "OV007-PORTRAIT-NAMES-01",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
+      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp",
       "summary": "Portrait/stroke names are functional reconstructions.",
       "reason": "Plotting all 184 decoded paths identifies two Mario, one Luigi and three Yoshi drawings. Original identifiers and exact game-screen role remain unproven.",
       "owner": "codex-ov007-pathsets-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4112"
+      "issue": "#4112"
     },
     {
       "id": "OV007-PATH-CONTRACTS-01",
       "kind": "correctness",
       "disposition": "fixed",
-      "location": "src/game/dsmt/picker/Picker_LoadDrawing.c",
+      "location": "src/game/dsmt/picker/Picker_LoadDrawing.cpp",
       "summary": "Replace integer-erased pointer arguments with sound mode-dependent pointer-table contracts.",
       "reason": "All five original helper definitions, 812 code bytes and 20 relocations are preserved. The coordinate table object enters as const void* and is interpreted through its actual byte or 32-bit representation inside each mode; no universal nested pointer representation is assumed."
     },
@@ -101,11 +101,11 @@
       "id": "OV007-PATH-ALLOCATOR-01",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/dsmt/picker/StrokePath_Create.c",
+      "location": "src/game/dsmt/picker/StrokePath_Create.cpp",
       "summary": "Lower allocator integer-address ABI and its other callers remain historical debt.",
       "reason": "This unchanged function returns an integer address while the existing declaration in 020c2b9c returns void*. Additional callers 020c2a04 and 020c690c remain outside the five-helper scope; no new disagreement is introduced.",
       "owner": "codex-ov007-pathsets-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4112"
+      "issue": "#4112"
     },
     {
       "id": "OV007-PATH-NESTED-STORAGE-01",
@@ -115,17 +115,17 @@
       "summary": "Nested stroke arrays remain ROM-owned imports.",
       "reason": "Only five top-level objects totaling 120 bytes are enrolled. Root read-only audit reports 24 nested index/count arrays totaling 2944 bytes; unique coordinate/threshold storage is shared across drawings, so 184 paths must not be duplicated as 184 independent objects. Future ownership/type/extent proof is required.",
       "owner": "codex-ov007-pathsets-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4112"
+      "issue": "#4112"
     },
     {
       "id": "OV007-PATH-PROGRESS-01",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
+      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp",
       "summary": "Progress thresholds are cumulative interpolation values; literal timing units are unknown.",
       "reason": "Consumers compare running progress and interpolate between per-point values. The routine scales overall duration separately; frame/tick naming is not established.",
       "owner": "codex-ov007-pathsets-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4112"
+      "issue": "#4112"
     },
     {
       "id": "OV007-PATH-ORIGINAL-TU-01",
@@ -135,17 +135,17 @@
       "summary": "Intact ownership of a reconstructed carrier is not original-TU recovery.",
       "reason": "The existing one-function production file is admitted intact with its tables. Four helper files remain separately enrolled; raw scene/controller offsets and historical source boundaries are not reconstructed.",
       "owner": "codex-ov007-pathsets-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4112"
+      "issue": "#4112"
     },
     {
       "id": "OV007-PATH-CONSTNESS-01",
       "kind": "reconstruction",
       "disposition": "deferred",
-      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
+      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp",
       "summary": "Const pointees describe observed read-only use; historical qualifier spelling is unknown.",
       "reason": "The top-level pointers remain mutable initialized .data objects. Both coordinate modes copy source values into newly allocated arrays; no mutation of imported input tables is observed.",
       "owner": "codex-ov007-pathsets-native1018",
-      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4112"
+      "issue": "#4112"
     },
     {
       "id": "OV007-PATH-RELOCATION-LICENSE-01",
@@ -159,7 +159,7 @@
       "id": "OV007-PORTRAIT-AXES-01",
       "kind": "reconstruction",
       "disposition": "fixed",
-      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
+      "location": "src/game/dsmt/menu/Portrait_LoadNextDrawing.cpp",
       "summary": "The second portrait coordinate is screen Y, not depth Z.",
       "reason": "Initial research followed inherited px/pz local names in 020c6e68. Independent review traced its actual 020bfe4c call: first input becomes v.x=a-0x80000, second becomes v.y=-(b-0x60000), and separate input c becomes depth v.z. Source now uses YCoords and yCoords; the misleading earlier interpretation and frozen attempt are retained as history. Numeric values and code behavior are unchanged."
     }

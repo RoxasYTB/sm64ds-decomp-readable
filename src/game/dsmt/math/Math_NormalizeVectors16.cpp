@@ -2,8 +2,8 @@
 #include "Ov007Fixed.h"
 #include "nitro/cp/divider.h"
 #include "nitro/cp/sqrt.h"
+#include "dsmt/math.h"
 
-extern "C" {
 void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
     int i;
     s64 len2;
@@ -62,5 +62,4 @@ void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
         if (v->z > NORMAL_COMPONENT_MAX)
             v->z = NORMAL_COMPONENT_MAX;
     }
-}
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 #include "Sound.h"
-#include "private/watchdog_alarm.h"
+#include "system/watchdog.h"
 #include "Memory.h"
 #include "math/Approach.h"
 #include "nnsys/snd/player.h"

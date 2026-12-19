@@ -7,6 +7,7 @@
 #include "nitro/hw/registers.h"
 #include "nitro/mi/memory.h"
 #include "Ov007Work.h"
+#include "dsmt/menu_gfx.h"
 
 #define MENUGFX_PRIORITY_FRONT     0
 #define MENUGFX_PRIORITY_UPPER_MID 1

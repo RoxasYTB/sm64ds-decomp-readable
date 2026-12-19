@@ -29,6 +29,9 @@ typedef struct Ov007CellEntry {
 typedef struct Ov007Cell {
     Ov007CellEntry *oam;
     int count;
+#ifdef __cplusplus
+    void Free();
+#endif
 } Ov007Cell;
 
 typedef struct Ov007CellAnim {
@@ -38,6 +41,10 @@ typedef struct Ov007CellAnim {
     u16 offsetX;
     u16 offsetY;
     u32 frameCount;
+#ifdef __cplusplus
+    void Alloc(int frameCount, u16 offsetX, u16 offsetY);
+    void Free();
+#endif
 } Ov007CellAnim;
 
 typedef struct Ov007SpriteBank {
@@ -45,6 +52,11 @@ typedef struct Ov007SpriteBank {
     Ov007Cell *cells;
     int animCount;
     Ov007CellAnim *anims;
+#ifdef __cplusplus
+    static Ov007SpriteBank *Create(int cellCount, int animCount);
+    static Ov007SpriteBank *CreateFromFile(int spriteFile);
+    void Destroy();
+#endif
 } Ov007SpriteBank;
 
 typedef char Ov007CellEntry_size_must_be_0x6[sizeof(Ov007CellEntry) == 0x6 ? 1 : -1];

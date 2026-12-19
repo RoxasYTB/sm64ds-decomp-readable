@@ -1,6 +1,6 @@
 #include "nitro/fx/fx.h"
+#include "dsmt/math.h"
 
-extern "C" {
 void Math_GetPointBounds(VecFx32 *points, int pointCount, int *outMinX, int *outMaxX, int *outMinY,
                          int *outMaxY, int *outMinZ, int *outMaxZ) {
     VecFx32 maximum = points[0];
@@ -55,5 +55,4 @@ void Math_GetPointBounds(VecFx32 *points, int pointCount, int *outMinX, int *out
     if (outMaxZ) {
         *outMaxZ = maxZIndex;
     }
-}
 }

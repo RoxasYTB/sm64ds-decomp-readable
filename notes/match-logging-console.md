@@ -1,4 +1,4 @@
-# Match logging for tangOS Console (required tools)
+# Match logging for the console (required tools)
 
 This tree includes the EP-compatible logging stack. **Console only works if these tools exist** — `matchConventions` is not enough.
 
@@ -10,4 +10,4 @@ This tree includes the EP-compatible logging stack. **Console only works if thes
 
 Stores: `config/match_attempts.jsonl`, `config/match_provenance.jsonl`, tip C in `nearmiss/db.jsonl`.
 
-Open this branch (or a main that contains these files) in **lunavyqo/tangOS**.
+Open this branch (or a main that contains these files) in **lunavyqo/the console**.

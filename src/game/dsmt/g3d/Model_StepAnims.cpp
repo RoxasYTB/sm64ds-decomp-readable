@@ -1,26 +1,25 @@
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
-
-extern "C" void AnimPlayer_Update(void *);
-extern "C" void BTP_ApplyFrame(void *, void *, unsigned int);
-extern "C" void BTA_ApplyFrame(void *, void *, int);
+#include "dsmt/g3d.h"
+#include "private/BTA_File.h"
+#include "private/BTP_File.h"
 
 void Model_StepAnims(Ov007Model *self) {
-    void *model = self->model;
+    ModelComponents *model = self->model;
     Ov007AnimPlayer *animPlayer;
     short anim;
     animPlayer = self->boneAnim;
     if (animPlayer) {
-        AnimPlayer_Update(animPlayer);
+        animPlayer->Update();
         animPlayer = self->boneAnim;
         anim = animPlayer->anim;
         if (anim != -1) {
-            ((ModelComponents *)model)->UpdateBones(self->boneAnims[anim], animPlayer->frame);
+            model->UpdateBones(self->boneAnims[anim], animPlayer->frame);
         }
     }
     animPlayer = self->texSeqAnim;
     if (animPlayer) {
-        AnimPlayer_Update(animPlayer);
+        animPlayer->Update();
         animPlayer = self->texSeqAnim;
         anim = animPlayer->anim;
         if (anim != -1) {
@@ -29,7 +28,7 @@ void Model_StepAnims(Ov007Model *self) {
     }
     animPlayer = self->texSrtAnim;
     if (animPlayer) {
-        AnimPlayer_Update(animPlayer);
+        animPlayer->Update();
         animPlayer = self->texSrtAnim;
         anim = animPlayer->anim;
         if (anim != -1) {
