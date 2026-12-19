@@ -915,6 +915,30 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define LEVEL_ENTER_PHASE_LAUNCH 5
 #define LEVEL_ENTER_PHASE_SHOW_KEY 6
 
+/* daPly_c::mLoadedResourceFlags: what InitResources and the character change
+   loaded beyond the player's own files, so CleanupResources releases it. */
+#define PLAYER_RES_SILVER_STARS     0x1   /* the silver stars and their number */
+#define PLAYER_RES_MARIO_CAP        0x2
+#define PLAYER_RES_LUIGI_CAP        0x4
+#define PLAYER_RES_WARIO_CAP        0x8
+#define PLAYER_RES_KEY_MODELS       0x10
+#define PLAYER_RES_POWERUP_MODELS   0x20  /* mega Mario, the wings, metal Wario */
+#define PLAYER_RES_OTHER_CHAR_ANIMS 0x40  /* the animations of the character it turned into */
+
+/* daPly_c::mCapFlags: the phase of a cap (character) change, each lasting
+   mCapTimer frames, plus OTHER_CHAR when the new cap is not the player's own
+   character (it flickers faster). StartCapChange starts at SETTLE. */
+#define CAP_PHASE_MASK 7
+#define CAP_PHASE_NONE 0
+#define CAP_PHASE_TOON_ON 1
+#define CAP_PHASE_WAIT 2
+#define CAP_PHASE_LOAD_ANIMS 3
+#define CAP_PHASE_FLICKER 4
+#define CAP_PHASE_SETTLE 5
+#define CAP_PHASE_FADE 6
+#define CAP_PHASE_TOON_OFF 7
+#define CAP_FLAG_OTHER_CHAR 0x8000
+
 /* Durations, in frames. */
 #define POWERUP_DURATION 600          /* metal, vanish, fire, balloon, mega */
 #define WING_CAP_DURATION 1800
@@ -2177,9 +2201,9 @@ void daPly_c::SetNewHatCharacter(unsigned int p1, unsigned int p2, bool p3) {
   if (p1 == old) return;
   mPrevCharacter = (unsigned char)old;
   mHatCharacter = (unsigned char)p1;
-  mCapFlags = 1;
+  mCapFlags = CAP_PHASE_TOON_ON;
   if (p1 != mCharacter) {
-    this->mCapFlags |= 0x8000;
+    this->mCapFlags |= CAP_FLAG_OTHER_CHAR;
   }
   ReleaseHeldAndMouthObjs(p2);
   EndAllPowerups();
@@ -2249,16 +2273,16 @@ void daPly_c::UpdateCharacterChange() {
     capFlags = mCapFlags;
     flickerPeriod = 3;
     timerRow = 0;
-    if (capFlags & 0x8000) {
+    if (capFlags & CAP_FLAG_OTHER_CHAR) {
         flickerPeriod = 2;
         timerRow = 5;
     }
-    phase = capFlags & 7;
+    phase = capFlags & CAP_PHASE_MASK;
 
     switch (phase) {
-    case 0:
+    case CAP_PHASE_NONE:
         return;
-    case 1: {
+    case CAP_PHASE_TOON_ON: {
         dExtSimpleModel_c *m1 = mModels.mBodyModels[this->GetBodyModelID((u8)(this->param1), 0)];
         m1->SetPolygonMode(2);
         {
@@ -2271,7 +2295,7 @@ void daPly_c::UpdateCharacterChange() {
         this->param1 = mPrevCharacter;
         break;
     }
-    case 2:
+    case CAP_PHASE_WAIT:
         mCapPaletteBlend += 0x199;
         if ((u32)mCapPaletteBlend >= 0x1000) {
             mCapPaletteBlend = 0x1000;
@@ -2282,7 +2306,7 @@ void daPly_c::UpdateCharacterChange() {
         }
         this->param1 = mPrevCharacter;
         break;
-    case 3: {
+    case CAP_PHASE_LOAD_ANIMS: {
         if ((mCapTimer % flickerPeriod) == 0) {
             bodyModel = mModels.mBodyModels[this->GetBodyModelID((u8)(this->param1), 0)];
             headModel = mModels.mHeadModels[GetHeadModelID((u8)(this->param1), 0)];
@@ -2322,12 +2346,12 @@ void daPly_c::UpdateCharacterChange() {
                     *mModels.mBodyModels[this->GetBodyModelID(mPrevCharacter, 0)],
                     (char *)gPlayerAnimFiles[mCharFileBase + mHatCharacter]->filePtr, 0);
             }
-            mLoadedResourceFlags |= 0x40;
+            mLoadedResourceFlags |= PLAYER_RES_OTHER_CHAR_ANIMS;
         }
         this->param1 = mPrevCharacter;
         break;
     }
-    case 4:
+    case CAP_PHASE_FLICKER:
         if ((mCapTimer % flickerPeriod) == 0) {
             if ((mCapTimer % (flickerPeriod * 2)) == 0) {
                 this->param1 = mPrevCharacter;
@@ -2366,7 +2390,7 @@ void daPly_c::UpdateCharacterChange() {
             mModels.mBodyModels[this->GetBodyModelID((u8)mm, 0)]->SetOtherAnim(
                 (BCA_File *)gPlayerAnimFilesPart2[mm]->filePtr, 0, FX32_ONE, 0);
             gPlayerAnimFiles[mCharFileBase + mPrevCharacter]->Release();
-            mLoadedResourceFlags &= ~0x40;
+            mLoadedResourceFlags &= ~PLAYER_RES_OTHER_CHAR_ANIMS;
             ReleaseHeldAndMouthObjs(0);
         } else {
             u8 a, b;
@@ -2384,7 +2408,7 @@ void daPly_c::UpdateCharacterChange() {
                                             0);
         }
         break;
-    case 5:
+    case CAP_PHASE_SETTLE:
         if (mCapTimer == 0) {
             mCapFlags++;
             mCapTimer = sCharacterChangeTimes[timerRow + 4];
@@ -2393,7 +2417,7 @@ void daPly_c::UpdateCharacterChange() {
             }
         }
         break;
-    case 6: {
+    case CAP_PHASE_FADE: {
         int divv = sCharacterChangeTimes[timerRow + 4];
         mCapPaletteBlend -= 0x1000 / divv;
         if ((s16)mCapPaletteBlend < 0) {
@@ -2404,10 +2428,10 @@ void daPly_c::UpdateCharacterChange() {
         }
         break;
     }
-    case 7:
+    case CAP_PHASE_TOON_OFF:
         this->TurnOffToonShading(mHatCharacter);
         this->TurnOffToonShading(mPrevCharacter);
-        mCapFlags = 0;
+        mCapFlags = CAP_PHASE_NONE;
         break;
     }
 
@@ -2424,7 +2448,7 @@ int daPly_c::IsChangingCap() {
 
 int daPly_c::IsCollectingCap() {
     unsigned short v = mCapFlags;
-    if (v != 0 && (v & 7) < 5)
+    if (v != 0 && (v & CAP_PHASE_MASK) < CAP_PHASE_SETTLE)
         return 1;
     return 0;
 }
@@ -2433,7 +2457,7 @@ int daPly_c::IsCollectingCap() {
  * body and head models into blink polygon mode (IsChangingCap is true while mCapFlags is
  * nonzero). Called from InitResources when the cap changed. */
 void daPly_c::StartCapChange() {
-    mCapFlags = 5;
+    mCapFlags = CAP_PHASE_SETTLE;
     mCapTimer = 47;
     mCapPaletteBlend = 0x1000;
     this->mPrevCharacter = this->mCharacter;
@@ -2591,7 +2615,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
         body = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         body->file = 0;
 
-        if ((mCapFlags & 7) == 4) {
+        if ((mCapFlags & CAP_PHASE_MASK) == CAP_PHASE_FLICKER) {
             capChar = mHatCharacter;
             if (capChar == param1)
                 capChar = mPrevCharacter;
@@ -3651,7 +3675,7 @@ void daPly_c::ProbeSurfaces() {
     int savedY;
 
     savedY = 0x80000000;
-    if (IsInNoControlKind(7) || IsInNoControlKind(0xa) || IsInNoControlKind(0xb) || IsInNoControlKind(0xe))
+    if (IsInNoControlKind(PLAYER_NOCTRL_ENTER_DOOR) || IsInNoControlKind(PLAYER_NOCTRL_ENTER_STAR_DOOR) || IsInNoControlKind(PLAYER_NOCTRL_UNLOCK_KEY_DOOR) || IsInNoControlKind(PLAYER_NOCTRL_UNLOCK_STAR_DOOR))
         savedY = mPos.y;
     mProbedGroundY = 0x80000000;
     mGroundY = mProbedGroundY;
@@ -6793,7 +6817,7 @@ int daPly_c::TryLoadReturnedKeyModel() {
 
         if (mKeyModelId >= 0) {
             LoadKeyModels(mKeyModelId);
-            mLoadedResourceFlags |= 0x10;
+            mLoadedResourceFlags |= PLAYER_RES_KEY_MODELS;
             this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             return 1;
         }
@@ -7848,81 +7872,81 @@ int daPly_c::IsInNoControlKind(unsigned char h) {
     if (mNoCtrlKind != h)
         return 0;
     switch (h) {
-    case 0:
-    case 3: {
+    case PLAYER_NOCTRL_STAR_EXIT:
+    case PLAYER_NOCTRL_KEY_EXIT: {
         unsigned char s = mStateStep;
-        if (s == 1)
+        if (s == PLAYER_NOCTRL_STEP_STAR_EXIT)
             return 1;
     } break;
-    case 0x11: {
+    case PLAYER_NOCTRL_WHITE_DOOR_STAR: {
         unsigned char s = mStateStep;
-        if (s == 0x18)
+        if (s == PLAYER_NOCTRL_STEP_DOOR_REWARD)
             return 1;
     }
         /* fallthrough */
-    case 1:
-    case 2: {
+    case PLAYER_NOCTRL_STAR_STAY:
+    case PLAYER_NOCTRL_COLLECT: {
         unsigned char s = mStateStep;
-        if (s == 2 || (unsigned char)(s + 0xec) <= 1)
+        if (s == PLAYER_NOCTRL_STEP_COLLECT_END || (unsigned char)(s + 0xec) <= 1)
             return 1;
     } break;
-    case 4: {
+    case PLAYER_NOCTRL_FACE_CAMERA: {
         unsigned char s = mStateStep;
-        if (s == 3)
+        if (s == PLAYER_NOCTRL_STEP_STAND_AFTER_LANDING)
             return 1;
     } break;
-    case 5: {
+    case PLAYER_NOCTRL_WATCH_EVENT: {
         unsigned char s = mStateStep;
         if ((unsigned char)(s + 0xfc) <= 1)
             return 1;
     } break;
-    case 6: {
+    case PLAYER_NOCTRL_WARP: {
         unsigned char s = mStateStep;
-        if (s == 6)
+        if (s == PLAYER_NOCTRL_STEP_STAND)
             return 1;
     } break;
-    case 7: {
+    case PLAYER_NOCTRL_ENTER_DOOR: {
         unsigned char s = mStateStep;
         if ((unsigned char)(s + 0xf9) <= 1)
             return 1;
     } break;
-    case 8: {
+    case PLAYER_NOCTRL_CHANGE_CAP: {
         unsigned char s = mStateStep;
-        if (s == 9 || (unsigned char)(s + 0xec) <= 1)
+        if (s == PLAYER_NOCTRL_STEP_CHANGE_CAP || (unsigned char)(s + 0xec) <= 1)
             return 1;
     } break;
-    case 9: {
+    case PLAYER_NOCTRL_BOO_CAGE: {
         unsigned char s = mStateStep;
         if ((unsigned char)(s + 0xf5) <= 2)
             return 1;
     } break;
-    case 0xa:
-    case 0xc: {
+    case PLAYER_NOCTRL_ENTER_STAR_DOOR:
+    case PLAYER_NOCTRL_WAIT_BEFORE_WALK: {
         unsigned char s = mStateStep;
         if ((unsigned char)(s + 0xf2) <= 1)
             return 1;
     } break;
-    case 0xb: {
+    case PLAYER_NOCTRL_UNLOCK_KEY_DOOR: {
         unsigned char s = mStateStep;
-        if (s == 0x10)
+        if (s == PLAYER_NOCTRL_STEP_UNLOCK_KEY_DOOR)
             return 1;
     } break;
-    case 0xd: {
+    case PLAYER_NOCTRL_MEGA_GROW: {
         unsigned char s = mStateStep;
-        if (s == 0x11)
+        if (s == PLAYER_NOCTRL_STEP_MEGA_GROW)
             return 1;
     } break;
-    case 0xe: {
+    case PLAYER_NOCTRL_UNLOCK_STAR_DOOR: {
         unsigned char s = mStateStep;
-        if (s == 0x12)
+        if (s == PLAYER_NOCTRL_STEP_UNLOCK_STAR_DOOR)
             return 1;
     } break;
-    case 0xf: {
+    case PLAYER_NOCTRL_PUT_CAP_BACK_ON: {
         unsigned char s = mStateStep;
         if ((unsigned char)(s + 0xea) <= 1)
             return 1;
     } break;
-    case 0x10: {
+    case PLAYER_NOCTRL_CHARACTER_INTRO: {
         unsigned char s = mStateStep;
         if ((unsigned char)(s + 0xe8) <= 1)
             return 1;
@@ -8027,7 +8051,7 @@ int daPly_c::TryTalkToDoor(unsigned char a) {
 }
 
 int daPly_c::IsOpeningDoorWithStar() {
-    return this->IsInNoControlKind(0xe) || this->GetTalkState() > 0;
+    return this->IsInNoControlKind(PLAYER_NOCTRL_UNLOCK_STAR_DOOR) || this->GetTalkState() > 0;
 }
 
 int daPly_c::TryTalkToKeyDoor() {
@@ -8041,7 +8065,7 @@ int daPly_c::TryTalkToKeyDoor() {
 
 /* Whether the player is in St_NoControl unlocking a key door. */
 int daPly_c::IsUnlockingKeyDoor() {
-    return this->IsInNoControlKind(11);
+    return this->IsInNoControlKind(PLAYER_NOCTRL_UNLOCK_KEY_DOOR);
 }
 
 /* Only from the walking, waiting or crouching states. Takes control, records
@@ -19651,18 +19675,18 @@ int daPly_c::CleanupResources() {
         gYTxLieEndTexSeqFile.Release();
         gYTxReturnDownTexSeqFile.Release();
     }
-    if (mLoadedResourceFlags & 1)
+    if (mLoadedResourceFlags & PLAYER_RES_SILVER_STARS)
         UnloadSilverStarAndNumber();
-    if (mLoadedResourceFlags & 2)
+    if (mLoadedResourceFlags & PLAYER_RES_MARIO_CAP)
         gMarioCapModelFile.Release();
-    if (mLoadedResourceFlags & 4)
+    if (mLoadedResourceFlags & PLAYER_RES_LUIGI_CAP)
         gLuigiCapModelFile.Release();
-    if (mLoadedResourceFlags & 8)
+    if (mLoadedResourceFlags & PLAYER_RES_WARIO_CAP)
         gWarioCapModelFile.Release();
-    if (mLoadedResourceFlags & 0x10)
+    if (mLoadedResourceFlags & PLAYER_RES_KEY_MODELS)
         UnloadKeyModels(mKeyModelId);
     if (!IsVsMode()) {
-        if (mLoadedResourceFlags & 0x20) {
+        if (mLoadedResourceFlags & PLAYER_RES_POWERUP_MODELS) {
             gBMarioAllModelFile.Release();
             gWingModelFile.Release();
             gWarioMetalModelFile.Release();
@@ -19670,7 +19694,7 @@ int daPly_c::CleanupResources() {
     } else {
         gWingModelFile.Release();
     }
-    if (mLoadedResourceFlags & 0x40) {
+    if (mLoadedResourceFlags & PLAYER_RES_OTHER_CHAR_ANIMS) {
         u32 idx = mHatCharacter;
         if (idx == param1)
             idx = mPrevCharacter;
@@ -20506,9 +20530,9 @@ s32 daPly_c::InitResources() {
             mEggParams = f254;
             SpawnEgg();
             if ((f254 & 0x80) != 0) {
-                if ((mLoadedResourceFlags & 1) == 0) {
+                if ((mLoadedResourceFlags & PLAYER_RES_SILVER_STARS) == 0) {
                     LoadSilverStarAndNumber();
-                    mLoadedResourceFlags |= 1;
+                    mLoadedResourceFlags |= PLAYER_RES_SILVER_STARS;
                 }
             }
         }
@@ -20566,7 +20590,7 @@ void daPly_c::LoadModelsAndAnims() {
 
     if (gNumStageStars[mPlayerNo] != 0) {
         LoadSilverStarAndNumber();
-        mLoadedResourceFlags |= 1;
+        mLoadedResourceFlags |= PLAYER_RES_SILVER_STARS;
     }
 
     {
@@ -20576,15 +20600,15 @@ void daPly_c::LoadModelsAndAnims() {
         switch (b) {
         case PLAYER_CHAR_MARIO:
             dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
-            mLoadedResourceFlags |= 2;
+            mLoadedResourceFlags |= PLAYER_RES_MARIO_CAP;
             break;
         case PLAYER_CHAR_LUIGI:
             dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
-            mLoadedResourceFlags |= 4;
+            mLoadedResourceFlags |= PLAYER_RES_LUIGI_CAP;
             break;
         case PLAYER_CHAR_WARIO:
             dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
-            mLoadedResourceFlags |= 8;
+            mLoadedResourceFlags |= PLAYER_RES_WARIO_CAP;
             break;
         }
     }
@@ -20724,7 +20748,7 @@ void daPly_c::LoadModelsAndAnims() {
         mModels.mSleepBubbleModel->SetFile(dExtSimpleModel_c::LoadFile(gAbukuModelFile), 1, -1);
 
         if (gCurrentSublevel != SUBLEVEL_CASTLE_1F && gCurrentSublevel != SUBLEVEL_CASTLE_2F && gCurrentSublevel != SUBLEVEL_CASTLE_B1) {
-            mLoadedResourceFlags |= 0x20;
+            mLoadedResourceFlags |= PLAYER_RES_POWERUP_MODELS;
             mModels.mBodyModels[4] = new dExtAnm2Model_c;
             mModels.mBodyModels[4]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelFile), 1,
                                             -1);
