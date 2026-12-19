@@ -47,7 +47,7 @@ int daKpFr_c::init_resources()
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
     set_state(STATE_CHASE);
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
     return 1;
 }
 

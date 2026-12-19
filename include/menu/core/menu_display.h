@@ -74,7 +74,7 @@ typedef struct Ov007Display {
     Ov007OamNode** oam_nodes;
 #ifdef __cplusplus
     void alloc_bg_layers(int n);
-    void alloc_chars_and_palettes(int charCount, int palette_count);
+    void alloc_chars_and_palettes(int char_count, int palette_count);
     void alloc_sprite_banks(int n);
     void apply_bg_lists();
     void copy_oam_buffers();

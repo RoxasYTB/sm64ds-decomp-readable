@@ -10,9 +10,9 @@ void MB_ReadMultiBootParentBssDesc(
         WMBssDesc* p_desc, u16 parent_max_size, u16 child_max_size, int ks_flag, int cs_flag
 )
 {
-    const MBParentBssDesc* parentInfo = MB_GetMultiBootParentBssDesc();
+    const MBParentBssDesc* parent_info = MB_GetMultiBootParentBssDesc();
     int flags;
-    MI_CpuCopy8(parentInfo, p_desc, sizeof(MBParentBssDesc));
+    MI_CpuCopy8(parent_info, p_desc, sizeof(MBParentBssDesc));
     p_desc->gameInfoLength = MB_GAME_INFO_LEN_NO_USER;
     p_desc->gameInfo.ggid[0] = p_desc->ssid[0];
     p_desc->gameInfo.ggid[1] = p_desc->ssid[1];

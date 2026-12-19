@@ -20,7 +20,7 @@
 #define OSPF_UNBOUNDED    0x7fffffff
 
 typedef struct printfStr {
-    s32 spaceLeft;
+    s32 space_left;
     char* stringEnd;
     char* stringStart;
 } printfStr;
@@ -39,9 +39,9 @@ void OS_PutStringInit(const char* str)
 
 void string_put_char(printfStr* dest, int value)
 {
-    if (dest->spaceLeft != 0) {
+    if (dest->space_left != 0) {
         dest->stringEnd[0] = value;
-        dest->spaceLeft--;
+        dest->space_left--;
     }
 
     dest->stringEnd++;
@@ -50,38 +50,38 @@ void string_put_char(printfStr* dest, int value)
 void string_fill_char(printfStr* dest, s8 value, int count)
 {
     u32 written;
-    u32 toWrite;
+    u32 to_write;
 
     if (count <= 0)
         return;
 
-    toWrite = dest->spaceLeft;
-    if (toWrite > count)
-        toWrite = count;
+    to_write = dest->space_left;
+    if (to_write > count)
+        to_write = count;
 
-    for (written = 0; written < toWrite; written++)
+    for (written = 0; written < to_write; written++)
         dest->stringEnd[written] = value;
 
-    dest->spaceLeft -= toWrite;
+    dest->space_left -= to_write;
     dest->stringEnd += count;
 }
 
 void string_put_string(printfStr* dest, const char* src, int count)
 {
     u32 written;
-    u32 toWrite;
+    u32 to_write;
 
     if (count <= 0)
         return;
 
-    toWrite = dest->spaceLeft;
-    if (toWrite > count)
-        toWrite = count;
+    to_write = dest->space_left;
+    if (to_write > count)
+        to_write = count;
 
-    for (written = 0; written < toWrite; written++)
+    for (written = 0; written < to_write; written++)
         dest->stringEnd[written] = src[written];
 
-    dest->spaceLeft -= toWrite;
+    dest->space_left -= to_write;
     dest->stringEnd += count;
 }
 
@@ -127,7 +127,7 @@ int OS_VSNPrintf(char* buffer, int bufsz, const char* fmt, int* args)
     int lj;
     const char* pct;
 
-    str.spaceLeft = bufsz;
+    str.space_left = bufsz;
     str.stringStart = buffer;
     str.stringEnd = buffer;
     nsave = bufsz;
@@ -451,7 +451,7 @@ int OS_VSNPrintf(char* buffer, int bufsz, const char* fmt, int* args)
             }
         } while (*fmt != 0);
     }
-    if (str.spaceLeft != 0) {
+    if (str.space_left != 0) {
         *str.stringEnd = 0;
     } else if (nsave != 0) {
         *((str.stringStart + nsave) - 1) = 0;

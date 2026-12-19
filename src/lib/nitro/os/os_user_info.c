@@ -17,13 +17,13 @@ void OS_GetMacAddress(unsigned char* macAddress)
 
 typedef struct OSOwnerInfo {
     unsigned char language;
-    unsigned char favouriteColour;
-    unsigned char birthdayMonth;
-    unsigned char birthdayDay;
-    unsigned short nickName[10];
-    unsigned short nickNameLength;
+    unsigned char favourite_colour;
+    unsigned char birthday_month;
+    unsigned char birthday_day;
+    unsigned short nick_name[10];
+    unsigned short nick_name_length;
     unsigned short comment[26];
-    unsigned short commentLength;
+    unsigned short comment_length;
 } OSOwnerInfo;
 
 void OS_GetOwnerInfo(unsigned char* dst)
@@ -32,11 +32,11 @@ void OS_GetOwnerInfo(unsigned char* dst)
     OSOwnerInfo* info = (OSOwnerInfo*)dst;
 
     info->language = src->ncd.option.language;
-    info->favouriteColour = src->ncd.owner.favoriteColor;
-    info->birthdayMonth = src->ncd.owner.birthday.month;
-    info->birthdayDay = src->ncd.owner.birthday.day;
-    info->nickNameLength = src->ncd.owner.nickname.length;
-    info->commentLength = src->ncd.owner.comment.length;
-    MI_CpuCopy16(src->ncd.owner.nickname.str, info->nickName, sizeof(info->nickName));
+    info->favourite_colour = src->ncd.owner.favoriteColor;
+    info->birthday_month = src->ncd.owner.birthday.month;
+    info->birthday_day = src->ncd.owner.birthday.day;
+    info->nick_name_length = src->ncd.owner.nickname.length;
+    info->comment_length = src->ncd.owner.comment.length;
+    MI_CpuCopy16(src->ncd.owner.nickname.str, info->nick_name, sizeof(info->nick_name));
     MI_CpuCopy16(src->ncd.owner.comment.str, info->comment, sizeof(info->comment));
 }

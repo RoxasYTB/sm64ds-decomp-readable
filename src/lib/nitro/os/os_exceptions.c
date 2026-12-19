@@ -43,7 +43,7 @@ typedef struct OSiExContext {
     u32 spsr;
 } OSiExContext;
 
-typedef char OSiExContext_size_must_be_0x80[sizeof(OSiExContext) == 0x80 ? 1 : -1];
+typedef char OSiExContextSizeMustBe0x80[sizeof(OSiExContext) == 0x80 ? 1 : -1];
 
 #define HW_EXCP_VECTOR_BUF_FOR_DEBUGGER HW_EXCP_VECTOR_MAIN
 

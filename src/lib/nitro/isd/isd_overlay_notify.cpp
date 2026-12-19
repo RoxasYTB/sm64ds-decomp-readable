@@ -24,7 +24,7 @@ void SetIRQState(bool);
 extern "C" {
 struct OverlayInfo {
     u32 m_VMA;
-    u32 romOffset;
+    u32 rom_offset;
     u32 m_SIZE;
     u32 unused;
 };
@@ -33,7 +33,7 @@ struct OverlayInfoWords {
     u32 w[4];
 };
 
-inline void CopyInfo(struct OverlayInfo* d, const struct OverlayInfo* s)
+inline void copy_info(struct OverlayInfo* d, const struct OverlayInfo* s)
 {
     *(struct OverlayInfoWords*)d = *(const struct OverlayInfoWords*)s;
 }
@@ -54,9 +54,9 @@ struct OverlayTable {
 };
 
 struct SavedIntState {
-    u32 irqState;
-    u32 fiqState;
-    u32 mpuRegion7;
+    u32 irq_state;
+    u32 fiq_state;
+    u32 mpu_region7;
 
     void EnterEdit();
     void LeaveEdit() const;
@@ -87,7 +87,7 @@ void OverlayTable::InsertSlot(u32 nIndex)
     n = this->m_header.m_nInfoCount;
     if (n - nIndex != 0) {
         for (i = (int)n - 1; i >= (int)nIndex; i--)
-            CopyInfo(&this->m_info[i + 1], &this->m_info[i]);
+            copy_info(&this->m_info[i + 1], &this->m_info[i]);
     }
     this->m_header.m_nInfoCount++;
 }
@@ -100,22 +100,22 @@ void OverlayTable::DeleteSlot(u32 nIndex)
     }
     this->m_header.m_nInfoCount--;
     for (n = this->m_header.m_nInfoCount; nIndex < n; nIndex++)
-        CopyInfo(&this->m_info[nIndex], &this->m_info[nIndex + 1]);
+        copy_info(&this->m_info[nIndex], &this->m_info[nIndex + 1]);
 }
 
 void SavedIntState::EnterEdit()
 {
-    this->irqState = DisableIrqGetPrevious();
-    this->fiqState = DisableFiqGetPrevious();
-    this->mpuRegion7 = CP15::MPUGetDataRegion7();
+    this->irq_state = DisableIrqGetPrevious();
+    this->fiq_state = DisableFiqGetPrevious();
+    this->mpu_region7 = CP15::MPUGetDataRegion7();
     CP15::MPUDataRegion7(ISD_EDIT_MPU_REGION);
 }
 
 void SavedIntState::LeaveEdit() const
 {
-    CP15::MPUDataRegion7(this->mpuRegion7);
-    ((void (*)(int))IRQ::SetFIQState)(this->fiqState);
-    ((void (*)(int))IRQ::SetIRQState)(this->irqState);
+    CP15::MPUDataRegion7(this->mpu_region7);
+    ((void (*)(int))IRQ::SetFIQState)(this->fiq_state);
+    ((void (*)(int))IRQ::SetIRQState)(this->irq_state);
 }
 
 int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
@@ -156,7 +156,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
             found = 1;
             pInfo->InsertSlot(i);
             pInfo->m_info[i].m_VMA = nVMA;
-            pInfo->m_info[i].romOffset = lma;
+            pInfo->m_info[i].rom_offset = lma;
             pInfo->m_info[i].m_SIZE = size;
             pInfo->m_info[i].unused = 0;
             j = i + 1;
@@ -173,7 +173,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                         cstd::__assert(sIsdOverlayFileName, 289, &sIsdAssertSizeAboveWrap, 1);
                     }
                     EB(pInfo, j)->m_info[0].m_VMA += (u32)nWrapSize;
-                    EB(pInfo, j)->m_info[0].romOffset += (u32)nWrapSize;
+                    EB(pInfo, j)->m_info[0].rom_offset += (u32)nWrapSize;
                     EB(pInfo, j)->m_info[0].m_SIZE -= (u32)nWrapSize;
                     if (!(pInfo->m_info[j].m_SIZE != 0)) {
                         cstd::__assert(sIsdOverlayFileName, 295, sIsdAssertSizeNonZero, 1);
@@ -201,10 +201,10 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                     dstb = EB(pInfo, i);
                     srcb = EB(pInfo, ni);
                     i = ni;
-                    CopyInfo(&dstb->m_info[0], &srcb->m_info[0]);
+                    copy_info(&dstb->m_info[0], &srcb->m_info[0]);
                     dstb->m_info[0].m_SIZE = nVMA - dstb->m_info[0].m_VMA;
                     srcb->m_info[0].m_VMA += dstb->m_info[0].m_SIZE;
-                    srcb->m_info[0].romOffset += dstb->m_info[0].m_SIZE;
+                    srcb->m_info[0].rom_offset += dstb->m_info[0].m_SIZE;
                     srcb->m_info[0].m_SIZE -= dstb->m_info[0].m_SIZE;
                 }
                 if (!(nVMA == pInfo->m_info[i].m_VMA)) {
@@ -212,7 +212,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                 }
                 if (pInfo->m_info[i].m_SIZE <= size) {
                     found = 1;
-                    pInfo->m_info[i].romOffset = lma;
+                    pInfo->m_info[i].rom_offset = lma;
                     pInfo->m_info[i].m_SIZE = size;
                     k = i + 1;
                     while (i + 1 < pInfo->m_header.m_nInfoCount) {
@@ -230,18 +230,18 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                                 cstd::__assert(sIsdOverlayFileName, 337, &sIsdAssertSizeAboveWrap, 1);
                             }
                             EB(pInfo, k)->m_info[0].m_VMA += (u32)nWrapSize;
-                            EB(pInfo, k)->m_info[0].romOffset += (u32)nWrapSize;
+                            EB(pInfo, k)->m_info[0].rom_offset += (u32)nWrapSize;
                             EB(pInfo, k)->m_info[0].m_SIZE -= (u32)nWrapSize;
                         }
                     }
                 } else {
                     found = 1;
                     EB(pInfo, i)->m_info[0].m_VMA += size;
-                    EB(pInfo, i)->m_info[0].romOffset += size;
+                    EB(pInfo, i)->m_info[0].rom_offset += size;
                     EB(pInfo, i)->m_info[0].m_SIZE -= size;
                     pInfo->InsertSlot(i);
                     pInfo->m_info[i].m_VMA = nVMA;
-                    pInfo->m_info[i].romOffset = lma;
+                    pInfo->m_info[i].rom_offset = lma;
                     pInfo->m_info[i].m_SIZE = size;
                     pInfo->m_info[i].unused = 0;
                 }
@@ -252,7 +252,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
     if (!found) {
         pInfo->InsertSlot(i);
         pInfo->m_info[i].m_VMA = nVMA;
-        pInfo->m_info[i].romOffset = lma;
+        pInfo->m_info[i].rom_offset = lma;
         pInfo->m_info[i].m_SIZE = size;
         pInfo->m_info[i].unused = 0;
     }
@@ -323,10 +323,10 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
             dstb = EB(pInfo, i);
             srcb = EB(pInfo, ni);
             i = ni;
-            CopyInfo(&dstb->m_info[0], &srcb->m_info[0]);
+            copy_info(&dstb->m_info[0], &srcb->m_info[0]);
             dstb->m_info[0].m_SIZE = nVMA - dstb->m_info[0].m_VMA;
             srcb->m_info[0].m_VMA += dstb->m_info[0].m_SIZE;
-            srcb->m_info[0].romOffset += dstb->m_info[0].m_SIZE;
+            srcb->m_info[0].rom_offset += dstb->m_info[0].m_SIZE;
             srcb->m_info[0].m_SIZE -= dstb->m_info[0].m_SIZE;
         }
 
@@ -351,14 +351,14 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
                         cstd::__assert(sIsdOverlayFileName, 458, &sIsdAssertSizeAboveWrap, 1);
                     }
                     EB(pInfo, i)->m_info[0].m_VMA += (u32)nWrapSize;
-                    EB(pInfo, i)->m_info[0].romOffset += (u32)nWrapSize;
+                    EB(pInfo, i)->m_info[0].rom_offset += (u32)nWrapSize;
                     EB(pInfo, i)->m_info[0].m_SIZE -= (u32)nWrapSize;
                 }
             }
         } else {
             struct OverlayTable* eb = EB(pInfo, i);
             eb->m_info[0].m_VMA += size;
-            eb->m_info[0].romOffset += size;
+            eb->m_info[0].rom_offset += size;
             eb->m_info[0].m_SIZE -= size;
         }
     }

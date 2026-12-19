@@ -8,29 +8,29 @@
 #define DMA_CONTROL_DEST_FIXED (2u << 21)
 #define GXFIFO_DMA_CONTROL (DMA_CONTROL_ENABLE | DMA_CONTROL_32_BIT | DMA_CONTROL_DEST_FIXED)
 
-void MI_SendGXCommand(u32 dmaNo, const void* src, u32 commandLength)
+void MI_SendGXCommand(u32 dmaNo, const void* src, u32 command_length)
 {
-    volatile u32* dmaCtrl;
-    u32 currentSrc;
+    volatile u32* dma_ctrl;
+    u32 current_src;
     u32 chunk;
 
-    if (commandLength == 0)
+    if (command_length == 0)
         return;
 
-    dmaCtrl = REG_DMA_CNT_PTR(dmaNo);
+    dma_ctrl = REG_DMA_CNT_PTR(dmaNo);
 
-    while (*dmaCtrl & DMA_CONTROL_ENABLE)
+    while (*dma_ctrl & DMA_CONTROL_ENABLE)
         ;
 
-    currentSrc = (u32)src;
-    while (commandLength != 0) {
-        chunk = commandLength > GXFIFO_DMA_CHUNK_MAX ? GXFIFO_DMA_CHUNK_MAX : commandLength;
-        MIi_DmaSetParams(dmaNo, currentSrc, (u32)&REG_GXFIFO, GXFIFO_DMA_CONTROL | (chunk >> 2));
-        commandLength -= chunk;
-        currentSrc += chunk;
+    current_src = (u32)src;
+    while (command_length != 0) {
+        chunk = command_length > GXFIFO_DMA_CHUNK_MAX ? GXFIFO_DMA_CHUNK_MAX : command_length;
+        MIi_DmaSetParams(dmaNo, current_src, (u32)&REG_GXFIFO, GXFIFO_DMA_CONTROL | (chunk >> 2));
+        command_length -= chunk;
+        current_src += chunk;
     }
 
-    while (*dmaCtrl & DMA_CONTROL_ENABLE)
+    while (*dma_ctrl & DMA_CONTROL_ENABLE)
         ;
 }
 
@@ -61,9 +61,9 @@ typedef struct DMAChannelRegsWait {
 void MIi_DmaSetParams_wait(u32 channel, u32 src, u32 dst, u32 cnt)
 {
     volatile DMAChannelRegsWait* reg;
-    OSIntrMode savedState;
+    OSIntrMode saved_state;
 
-    savedState = OS_DisableInterrupts();
+    saved_state = OS_DisableInterrupts();
 
     reg = (DMAChannelRegsWait*)REG_DMA_BASE + channel;
     reg->src = src;
@@ -73,5 +73,5 @@ void MIi_DmaSetParams_wait(u32 channel, u32 src, u32 dst, u32 cnt)
     REG_DMA_BASE[0];
     REG_DMA_BASE[0];
 
-    OS_RestoreInterrupts(savedState);
+    OS_RestoreInterrupts(saved_state);
 }

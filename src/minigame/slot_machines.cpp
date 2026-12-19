@@ -661,7 +661,7 @@ s32 dScMgSlot3_c::Render()
 
     if (m_reel_draw_y > 0) {
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            OAM::Render(
+            g_oam::Render(
                     0,
                     s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i],
                     SLOT3_REEL_CENTRE_X,
@@ -675,7 +675,7 @@ s32 dScMgSlot3_c::Render()
             );
         }
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            OAM::Render(
+            g_oam::Render(
                     0,
                     s_slot3_face_sprites[m_next_win_symbol * SLOT3_FACE_PARTS + i],
                     SLOT3_REEL_CENTRE_X,
@@ -690,7 +690,7 @@ s32 dScMgSlot3_c::Render()
         }
     } else {
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            OAM::Render(
+            g_oam::Render(
                     0,
                     s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i],
                     SLOT3_REEL_CENTRE_X,
@@ -1111,7 +1111,7 @@ void dScMgSlot1_c::betIcon_c::Reset()
 
 void dScMgSlot1_c::betIcon_c::Render()
 {
-    OAM::render_sub(s_slot_bet_icon_sprites[m_on], m_x, m_y, -1, 1);
+    g_oam::render_sub(s_slot_bet_icon_sprites[m_on], m_x, m_y, -1, 1);
     int i;
     for (i = 0; i < BET_ICON(this)->m_bet_count; i++) {
         mg_render_sub_sprite_mtx(

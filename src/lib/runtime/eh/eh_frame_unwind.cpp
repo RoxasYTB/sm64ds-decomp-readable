@@ -8,8 +8,8 @@
 void* ThrowContext::UnwindFrame(void*)
 {
     int off = (mFrame.mArgsPushed != 0) ? EH_FRAME_ARG_BYTES : 0;
-    int frameSize = mFrame.mFrameSize;
-    int* save = (int*)((int)mFP + frameSize - off);
+    int frame_size = mFrame.mFrameSize;
+    int* save = (int*)((int)mFP + frame_size - off);
     int i;
 
     for (i = ARM_LAST_REG; i >= 0; i--) {
@@ -20,6 +20,6 @@ void* ThrowContext::UnwindFrame(void*)
         }
     }
 
-    mSP = mFP + frameSize;
+    mSP = mFP + frame_size;
     return (void*)mFrame.mGPR[ARM_REG_LR];
 }

@@ -1227,7 +1227,7 @@ void Message::open_message(int msgID)
     volatile u16 sub_blank;
     volatile u16 bg3_blank;
     volatile s32 main_zero;
-    volatile s32 subZero;
+    volatile s32 sub_zero;
     volatile s32 bg3_zero;
 
     if (g_message_info_section->message_count <= (u16)msgID)
@@ -1303,8 +1303,8 @@ void Message::open_message(int msgID)
     } else if (g_loaded_font_kind == MSG_FONT_KIND_SUB_BG1) {
         {
             void* pa = (char*)G2S_GetBG1CharPtr() + MSG_GLYPH_CHAR_OFFSET;
-            subZero = 0;
-            MI_CpuFill32(pa, subZero, MSG_GLYPH_CHAR_SIZE);
+            sub_zero = 0;
+            MI_CpuFill32(pa, sub_zero, MSG_GLYPH_CHAR_SIZE);
         }
         {
             void* pb = G2S_GetBG1ScrPtr();

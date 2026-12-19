@@ -2,17 +2,17 @@
 
 void ThrowContext::HandleUnexpected(ActionIterator* it, ExSpecification* spec, unsigned char* action)
 {
-    CatchInfo* catchInfo;
+    CatchInfo* catch_info;
     int off;
 
     UnwindToAction(it, (char*)action);
 
     off = spec->mCatchInfoRef;
-    catchInfo = (CatchInfo*)(mFP + off);
-    catchInfo->mLocation = mLocation;
-    catchInfo->mTypeInfo = mThrowType;
-    catchInfo->mDtor = mDtor;
-    catchInfo->mStackTop = action;
+    catch_info = (CatchInfo*)(mFP + off);
+    catch_info->mLocation = mLocation;
+    catch_info->mTypeInfo = mThrowType;
+    catch_info->mDtor = mDtor;
+    catch_info->mStackTop = action;
 
     JumpToLandingPad(it, it->mFuncStart + spec->mPCOffset);
 }

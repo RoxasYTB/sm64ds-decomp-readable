@@ -207,7 +207,7 @@ void daRedBombhei_c::update_model_transform()
     this->m_anm_model.mat4x3.t.x = this->m_pos.x >> 3;
     this->m_anm_model.mat4x3.t.y = (this->m_pos.y + FX32_CONST(4)) >> 3;
     this->m_anm_model.mat4x3.t.z = this->m_pos.z >> 3;
-    this->m_shadow_mat = IDENTITY_MATRIX4X3;
+    this->m_shadow_mat = g_identity_matrix4x3;
     this->m_shadow_mat.t.x = this->m_pos.x >> 3;
     this->m_shadow_mat.t.y = (this->m_pos.y - FX32_CONST(8)) >> 3;
     this->m_shadow_mat.t.z = this->m_pos.z >> 3;

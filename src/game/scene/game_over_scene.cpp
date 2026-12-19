@@ -365,7 +365,7 @@ s32 dScGameOver_c::Render()
 {
     int i;
     for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
-        OAM::Render(
+        g_oam::Render(
                 0,
                 s_game_over_glyph_templates[i],
                 m_glyph_x[i],

@@ -20,7 +20,7 @@ struct BTPFile;
 typedef struct Ov007AnimPlayer {
     s32 state;
 
-    s32 loopMode;
+    s32 loop_mode;
 
     s32 flags;
 
@@ -35,7 +35,7 @@ typedef struct Ov007AnimPlayer {
 #ifdef __cplusplus
     static Ov007AnimPlayer* create(void);
     void Reset();
-    void Start(int anim, int loopMode, int frameCount, int start_frame, int speed);
+    void Start(int anim, int loop_mode, int frameCount, int start_frame, int speed);
     void Update();
 #endif
 } Ov007AnimPlayer;

@@ -18,57 +18,57 @@ extern void MIi_DmaSetParams_wait(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
 
 void MI_DmaFill32(u32 dmaNo, void* dest, u32 data, u32 size)
 {
-    vu32* dmaCntp;
-    vu32* fillReg;
+    vu32* dma_cntp;
+    vu32* fill_reg;
 
     if (size == 0)
         return;
 
-    dmaCntp = REG_DMA_CNT_PTR(dmaNo);
-    while (*dmaCntp & MI_CNT_ENABLE)
+    dma_cntp = REG_DMA_CNT_PTR(dmaNo);
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 
-    fillReg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
-    *fillReg = data;
+    fill_reg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
+    *fill_reg = data;
     MIi_DmaSetParams_wait(
-            dmaNo, (u32)fillReg, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
+            dmaNo, (u32)fill_reg, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
     );
 
-    while (*dmaCntp & MI_CNT_ENABLE)
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
 void MI_DmaCopy32(u32 dmaNo, const void* src, void* dest, u32 size)
 {
-    vu32* dmaCntp;
+    vu32* dma_cntp;
 
     if (size == 0)
         return;
 
-    dmaCntp = REG_DMA_CNT_PTR(dmaNo);
-    while (*dmaCntp & MI_CNT_ENABLE)
+    dma_cntp = REG_DMA_CNT_PTR(dmaNo);
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 
     MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT);
 
-    while (*dmaCntp & MI_CNT_ENABLE)
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
 void MI_DmaCopy16(u32 dmaNo, const void* src, void* dest, u32 size)
 {
-    vu32* dmaCntp;
+    vu32* dma_cntp;
 
     if (size == 0)
         return;
 
-    dmaCntp = REG_DMA_CNT_PTR(dmaNo);
-    while (*dmaCntp & MI_CNT_ENABLE)
+    dma_cntp = REG_DMA_CNT_PTR(dmaNo);
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 
     MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, (size >> 1) | MI_CNT_ENABLE);
 
-    while (*dmaCntp & MI_CNT_ENABLE)
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
@@ -83,19 +83,19 @@ void MI_DmaFill32Async(u32 dmaNo, void* dest, u32 data, u32 size, MIDmaCallback 
     MI_WaitDma(dmaNo);
     if (callback) {
         OSi_EnterDmaCallback(dmaNo, callback, arg);
-        vu32* fillReg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
-        *fillReg = data;
+        vu32* fill_reg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
+        *fill_reg = data;
         MIi_DmaSetParams(
                 dmaNo,
-                (u32)fillReg,
+                (u32)fill_reg,
                 (u32)dest,
                 (size >> 2) | MI_CNT_ENABLE | MI_CNT_IRQ | MI_CNT_32BIT | MI_CNT_SRC_FIX
         );
     } else {
-        vu32* fillReg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
-        *fillReg = data;
+        vu32* fill_reg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
+        *fill_reg = data;
         MIi_DmaSetParams(
-                dmaNo, (u32)fillReg, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
+                dmaNo, (u32)fill_reg, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
         );
     }
 }
@@ -119,21 +119,21 @@ void MI_DmaCopy32Async(u32 dmaNo, const void* src, void* dest, u32 size, MIDmaCa
 
 void MI_WaitDma(u32 dmaNo)
 {
-    vu32* dmaCntp = REG_DMA_CNT_PTR(dmaNo);
+    vu32* dma_cntp = REG_DMA_CNT_PTR(dmaNo);
 
-    while (*dmaCntp & MI_CNT_ENABLE)
+    while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
 void MI_StopDma(u32 dmaNo)
 {
     OSIntrMode enabled = OS_DisableInterrupts();
-    vu16* dmaCntp = &((vu16*)REG_DMA_BASE)[dmaNo * MI_DMA_CH_HALFWORDS + MI_DMA_CNT_HI_INDEX];
+    vu16* dma_cntp = &((vu16*)REG_DMA_BASE)[dmaNo * MI_DMA_CH_HALFWORDS + MI_DMA_CNT_HI_INDEX];
 
-    *dmaCntp &= ~MI_DMA_CNT_TIMING_REPEAT_MASK;
-    *dmaCntp &= ~MI_DMA_CNT_ENABLE;
-    (void)*dmaCntp;
-    (void)*dmaCntp;
+    *dma_cntp &= ~MI_DMA_CNT_TIMING_REPEAT_MASK;
+    *dma_cntp &= ~MI_DMA_CNT_ENABLE;
+    (void)*dma_cntp;
+    (void)*dma_cntp;
 
     OS_RestoreInterrupts(enabled);
 }

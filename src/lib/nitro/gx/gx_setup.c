@@ -54,8 +54,8 @@ void GX_Init(void)
         volatile u32 zero = 0;
         MI_CpuFill32(REG_BG0CNT_ADDR, zero, GX_MAIN_REGS_SIZE);
         REG_MASTER_BRIGHT = 0;
-        volatile u32 subZero = 0;
-        MI_CpuFill32(REG_DB_DISPCNT_ADDR, subZero, GX_SUB_REGS_SIZE);
+        volatile u32 sub_zero = 0;
+        MI_CpuFill32(REG_DB_DISPCNT_ADDR, sub_zero, GX_SUB_REGS_SIZE);
     }
 
     REG_BG2PA = BG_AFFINE_IDENTITY;
@@ -105,21 +105,21 @@ void GX_DispOn(void)
         REG_DISPCNT |= DISPMODE_GRAPHICS << DISPCNT_MODE_SHIFT;
 }
 
-void GX_SetGraphicsMode(int dispMode, int bgMode, int bg0As3d)
+void GX_SetGraphicsMode(int disp_mode, int bg_mode, int bg0_as3_d)
 {
     u32 cnt = REG_DISPCNT;
-    sDispMode = (u16)dispMode;
+    sDispMode = (u16)disp_mode;
     if (sIsDispOn == 0)
-        dispMode = 0;
+        disp_mode = 0;
     cnt &= ~(DISPCNT_BGMODE_MASK | DISPCNT_BG0_3D | DISPCNT_MODE_MASK | DISPCNT_VRAM_MASK);
-    REG_DISPCNT = cnt | (dispMode << DISPCNT_MODE_SHIFT) | bgMode | (bg0As3d << DISPCNT_BG0_3D_SHIFT);
+    REG_DISPCNT = cnt | (disp_mode << DISPCNT_MODE_SHIFT) | bg_mode | (bg0_as3_d << DISPCNT_BG0_3D_SHIFT);
     if (sDispMode == 0)
         sIsDispOn = 0;
 }
 
-void GXS_SetGraphicsMode(int bgMode)
+void GXS_SetGraphicsMode(int bg_mode)
 {
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~DISPCNT_BGMODE_MASK) | bgMode;
+    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~DISPCNT_BGMODE_MASK) | bg_mode;
 }
 
 void GXx_SetMasterBrightness_(volatile u16* reg, int brightness)

@@ -80,7 +80,7 @@ s32 daChair_c::init_resources()
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;
-    m_shadow_mat = IDENTITY_MATRIX4X3;
+    m_shadow_mat = g_identity_matrix4x3;
     return 1;
 }
 

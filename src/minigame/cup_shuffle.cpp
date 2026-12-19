@@ -226,7 +226,7 @@ void CupFx::move(int dx, int dy)
 void CupFx::Draw()
 {
     int frame_index = frame + row * CUP_FX_FRAMES_PER_ROW;
-    OAM::Render(
+    g_oam::Render(
             1,
             s_cup_fx_sprites[s_cup_fx_frame_sprites[frame_index]],
             x >> 12,

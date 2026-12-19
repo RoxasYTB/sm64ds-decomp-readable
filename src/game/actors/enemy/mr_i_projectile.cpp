@@ -63,7 +63,7 @@ int daEyBm_c::init_resources()
     m_terminal_velocity = 0;
     m_horz_speed = FX32_CONST(10);
     m_life_timer = EYBM_LIFE_FRAMES;
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
     update_shadow();
     return 1;
 }

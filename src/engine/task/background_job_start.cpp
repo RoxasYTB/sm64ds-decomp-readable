@@ -10,7 +10,7 @@ extern unsigned char g_async_job_running;
 extern void* g_async_job_stack;
 extern OSThread g_async_job_thread;
 
-int async_job_start(AsyncJobCallback callback, int argument, int priority, void* stack_base, int stackSize)
+int async_job_start(AsyncJobCallback callback, int argument, int priority, void* stack_base, int stack_size)
 {
     void* stack;
     u32 size;
@@ -19,7 +19,7 @@ int async_job_start(AsyncJobCallback callback, int argument, int priority, void*
         return 1;
     }
     g_async_job_running = 1;
-    size = stackSize;
+    size = stack_size;
     stack = stack_base;
     if (stack_base == 0) {
         stack = Memory::allocate(size, -4);

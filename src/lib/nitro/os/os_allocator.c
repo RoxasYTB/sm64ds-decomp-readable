@@ -18,11 +18,11 @@ typedef struct HeapDesc {
 } HeapDesc;
 
 typedef struct OSHeapInfo {
-    int currentHeap;
-    int numHeaps;
-    void* arenaStart;
-    void* arenaEnd;
-    HeapDesc* heapArray;
+    int current_heap;
+    int num_heaps;
+    void* arena_start;
+    void* arena_end;
+    HeapDesc* heap_array;
 } OSHeapInfo;
 
 #define HEADERSIZE ROUND(sizeof(Cell), ALIGNMENT)
@@ -51,33 +51,33 @@ Cell* DLExtract(Cell* list, Cell* cell)
 
 Cell* DLInsert(Cell* original, Cell* inserted)
 {
-    Cell* prevCell = 0;
-    Cell* nextCell = original;
+    Cell* prev_cell = 0;
+    Cell* next_cell = original;
 
-    for (; nextCell != 0; prevCell = nextCell, nextCell = nextCell->next) {
-        if (inserted <= nextCell)
+    for (; next_cell != 0; prev_cell = next_cell, next_cell = next_cell->next) {
+        if (inserted <= next_cell)
             break;
     }
 
-    inserted->next = nextCell;
-    inserted->prev = prevCell;
-    if (nextCell != 0) {
-        nextCell->prev = inserted;
-        if ((char*)inserted + inserted->size == (char*)nextCell) {
-            inserted->size += nextCell->size;
-            nextCell = nextCell->next;
-            inserted->next = nextCell;
-            if (nextCell != 0)
-                nextCell->prev = inserted;
+    inserted->next = next_cell;
+    inserted->prev = prev_cell;
+    if (next_cell != 0) {
+        next_cell->prev = inserted;
+        if ((char*)inserted + inserted->size == (char*)next_cell) {
+            inserted->size += next_cell->size;
+            next_cell = next_cell->next;
+            inserted->next = next_cell;
+            if (next_cell != 0)
+                next_cell->prev = inserted;
         }
     }
-    if (prevCell != 0) {
-        prevCell->next = inserted;
-        if ((char*)prevCell + prevCell->size == (char*)inserted) {
-            prevCell->size += inserted->size;
-            prevCell->next = nextCell;
-            if (nextCell != 0)
-                nextCell->prev = prevCell;
+    if (prev_cell != 0) {
+        prev_cell->next = inserted;
+        if ((char*)prev_cell + prev_cell->size == (char*)inserted) {
+            prev_cell->size += inserted->size;
+            prev_cell->next = next_cell;
+            if (next_cell != 0)
+                next_cell->prev = prev_cell;
         }
         return original;
     }
@@ -86,22 +86,22 @@ Cell* DLInsert(Cell* original, Cell* inserted)
 
 void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
 {
-    OSHeapInfo* heapInfo;
+    OSHeapInfo* heap_info;
     HeapDesc* hd;
     Cell* cell;
-    Cell* newCell;
-    long leftoverSize;
+    Cell* new_cell;
+    long leftover_size;
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    heapInfo = OSiHeapInfo[id];
-    if (heapInfo == 0) {
+    heap_info = OSiHeapInfo[id];
+    if (heap_info == 0) {
         OS_RestoreInterrupts(enabled);
         return 0;
     }
     if (heap < 0)
-        heap = heapInfo->currentHeap;
+        heap = heap_info->current_heap;
 
-    hd = &heapInfo->heapArray[heap];
+    hd = &heap_info->heap_array[heap];
 
     size += HEADERSIZE;
     size = ROUND(size, ALIGNMENT);
@@ -116,23 +116,23 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
         return 0;
     }
 
-    leftoverSize = cell->size - (long)size;
-    if (leftoverSize < MINOBJSIZE) {
+    leftover_size = cell->size - (long)size;
+    if (leftover_size < MINOBJSIZE) {
         hd->free = DLExtract(hd->free, cell);
     } else {
         cell->size = (long)size;
 
-        newCell = (Cell*)((char*)cell + size);
-        newCell->size = leftoverSize;
+        new_cell = (Cell*)((char*)cell + size);
+        new_cell->size = leftover_size;
 
-        newCell->prev = cell->prev;
-        newCell->next = cell->next;
-        if (newCell->next != 0)
-            newCell->next->prev = newCell;
-        if (newCell->prev != 0)
-            newCell->prev->next = newCell;
+        new_cell->prev = cell->prev;
+        new_cell->next = cell->next;
+        if (new_cell->next != 0)
+            new_cell->next->prev = new_cell;
+        if (new_cell->prev != 0)
+            new_cell->prev->next = new_cell;
         else
-            hd->free = newCell;
+            hd->free = new_cell;
     }
 
     hd->allocated = DLAddFront(hd->allocated, cell);
@@ -143,17 +143,17 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
 
 void OS_FreeToHeap(int id, OSHeapHandle heap, void* ptr)
 {
-    OSHeapInfo* heapInfo;
+    OSHeapInfo* heap_info;
     HeapDesc* hd;
     Cell* cell;
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    heapInfo = OSiHeapInfo[id];
+    heap_info = OSiHeapInfo[id];
     if (heap < 0)
-        heap = heapInfo->currentHeap;
+        heap = heap_info->current_heap;
 
     cell = (Cell*)((char*)ptr - HEADERSIZE);
-    hd = &heapInfo->heapArray[heap];
+    hd = &heap_info->heap_array[heap];
 
     hd->allocated = DLExtract(hd->allocated, cell);
     hd->free = DLInsert(hd->free, cell);
@@ -161,33 +161,33 @@ void OS_FreeToHeap(int id, OSHeapHandle heap, void* ptr)
     OS_RestoreInterrupts(enabled);
 }
 
-void* OS_InitAlloc(int id, void* arenaStart, void* arenaEnd, int maxHeaps)
+void* OS_InitAlloc(int id, void* arena_start, void* arena_end, int max_heaps)
 {
-    OSHeapInfo* heapInfo;
-    u32 arraySize;
+    OSHeapInfo* heap_info;
+    u32 array_size;
     int i;
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    heapInfo = (OSHeapInfo*)arenaStart;
-    OSiHeapInfo[id] = heapInfo;
+    heap_info = (OSHeapInfo*)arena_start;
+    OSiHeapInfo[id] = heap_info;
 
-    arraySize = sizeof(HeapDesc) * maxHeaps;
-    heapInfo->heapArray = (HeapDesc*)((u32)arenaStart + sizeof(OSHeapInfo));
-    heapInfo->numHeaps = maxHeaps;
+    array_size = sizeof(HeapDesc) * max_heaps;
+    heap_info->heap_array = (HeapDesc*)((u32)arena_start + sizeof(OSHeapInfo));
+    heap_info->num_heaps = max_heaps;
 
-    for (i = 0; i < heapInfo->numHeaps; i++) {
-        HeapDesc* hd = &heapInfo->heapArray[i];
+    for (i = 0; i < heap_info->num_heaps; i++) {
+        HeapDesc* hd = &heap_info->heap_array[i];
         hd->size = -1;
         hd->free = hd->allocated = 0;
     }
 
-    heapInfo->currentHeap = -1;
+    heap_info->current_heap = -1;
 
-    arenaStart = (void*)((char*)heapInfo->heapArray + arraySize);
-    arenaStart = (void*)ROUND(arenaStart, ALIGNMENT);
-    heapInfo->arenaStart = arenaStart;
-    heapInfo->arenaEnd = (void*)TRUNC(arenaEnd, ALIGNMENT);
+    arena_start = (void*)((char*)heap_info->heap_array + array_size);
+    arena_start = (void*)ROUND(arena_start, ALIGNMENT);
+    heap_info->arena_start = arena_start;
+    heap_info->arena_end = (void*)TRUNC(arena_end, ALIGNMENT);
 
     OS_RestoreInterrupts(enabled);
-    return heapInfo->arenaStart;
+    return heap_info->arena_start;
 }

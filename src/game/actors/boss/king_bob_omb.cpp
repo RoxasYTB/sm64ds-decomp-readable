@@ -1289,7 +1289,7 @@ void daBombking_c::update_shadow()
     int scale = FX32_CONST(350) - FX_MUL(ip, BK_SHADOW_SHRINK);
     if (scale < FX32_CONST(10.0))
         scale = FX32_CONST(10.0);
-    this->m_shadow_mtx = IDENTITY_MATRIX4X3;
+    this->m_shadow_mtx = g_identity_matrix4x3;
     this->m_shadow_mtx.t.x = this->m_pos.x >> 3;
     this->m_shadow_mtx.t.y = this->m_pos.y >> 3;
     this->m_shadow_mtx.t.z = this->m_pos.z >> 3;

@@ -81,48 +81,48 @@ void G3X_ClearFifo(void)
 
 void G3X_InitMtxStack(void)
 {
-    int PV_level, PJ_level;
+    int pv_level, pj_level;
     REG_GXSTAT |= REG_G3X_GXSTAT_SE_MASK;
-    while (G3X_GetMtxStackLevelPV(&PV_level))
+    while (G3X_GetMtxStackLevelPV(&pv_level))
         ;
-    while (G3X_GetMtxStackLevelPJ(&PJ_level))
+    while (G3X_GetMtxStackLevelPJ(&pj_level))
         ;
     REG_MTX_MODE = GX_MTXMODE_TEXTURE;
     REG_MTX_IDENTITY = 0;
     REG_MTX_MODE = GX_MTXMODE_PROJECTION;
-    if (PJ_level != 0)
-        REG_MTX_POP = PJ_level;
+    if (pj_level != 0)
+        REG_MTX_POP = pj_level;
     REG_MTX_IDENTITY = 0;
     REG_MTX_MODE = GX_MTXMODE_POSITION_VECTOR;
-    REG_MTX_POP = PV_level;
+    REG_MTX_POP = pv_level;
     REG_MTX_IDENTITY = 0;
 }
 
 void G3X_ResetMtxStack(void)
 {
-    int PV_level;
-    int PJ_level;
+    int pv_level;
+    int pj_level;
     REG_GXSTAT |= REG_G3X_GXSTAT_SE_MASK;
-    while (G3X_GetMtxStackLevelPV(&PV_level))
+    while (G3X_GetMtxStackLevelPV(&pv_level))
         ;
-    while (G3X_GetMtxStackLevelPJ(&PJ_level))
+    while (G3X_GetMtxStackLevelPJ(&pj_level))
         ;
     REG_MTX_MODE = GX_MTXMODE_TEXTURE;
     REG_MTX_IDENTITY = 0;
     REG_MTX_MODE = GX_MTXMODE_PROJECTION;
-    if (PJ_level != 0)
-        REG_MTX_POP = PJ_level;
+    if (pj_level != 0)
+        REG_MTX_POP = pj_level;
     REG_MTX_MODE = GX_MTXMODE_POSITION_VECTOR;
-    REG_MTX_POP = PV_level;
+    REG_MTX_POP = pv_level;
     REG_MTX_IDENTITY = 0;
 }
 
-void G3X_SetFog(int enable, int fogMode, int fogSlope, int fogOffset)
+void G3X_SetFog(int enable, int fog_mode, int fog_slope, int fog_offset)
 {
     if (enable) {
-        REG_FOG_OFFSET = (u16)fogOffset;
-        REG_DISP3DCNT = (fogSlope << REG_G3X_DISP3DCNT_FOG_SHIFT_SHIFT)
-                | (fogMode << REG_G3X_DISP3DCNT_FMOD_SHIFT) | REG_G3X_DISP3DCNT_FME_MASK
+        REG_FOG_OFFSET = (u16)fog_offset;
+        REG_DISP3DCNT = (fog_slope << REG_G3X_DISP3DCNT_FOG_SHIFT_SHIFT)
+                | (fog_mode << REG_G3X_DISP3DCNT_FMOD_SHIFT) | REG_G3X_DISP3DCNT_FME_MASK
                 | (REG_DISP3DCNT
                    & ~(REG_G3X_DISP3DCNT_FOG_SHIFT_MASK | REG_G3X_DISP3DCNT_FMOD_MASK
                        | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK));
@@ -132,14 +132,14 @@ void G3X_SetFog(int enable, int fogMode, int fogSlope, int fogOffset)
     }
 }
 
-void G3X_SetFogTable(void* fogTable)
+void G3X_SetFogTable(void* fog_table)
 {
-    MI_Copy32B(fogTable, (void*)REG_FOG_TABLE_ADDR);
+    MI_Copy32B(fog_table, (void*)REG_FOG_TABLE_ADDR);
 }
 
-void G3X_SetToonTable(void* toonTable)
+void G3X_SetToonTable(void* toon_table)
 {
-    MI_CpuCopy16(toonTable, (void*)REG_TOON_TABLE_ADDR, GX_TOON_TABLE_SIZE);
+    MI_CpuCopy16(toon_table, (void*)REG_TOON_TABLE_ADDR, GX_TOON_TABLE_SIZE);
 }
 
 void G3X_SetClearColor(unsigned short color, int alpha, int depth, int polygonID, int fog)

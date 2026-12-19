@@ -142,7 +142,7 @@ int daBrq_c::init_resources()
     m_terminal_velocity = 0;
     set_state(STATE_ACTIVE);
 
-    m_mat4_x3 = IDENTITY_MATRIX4X3;
+    m_mat4_x3 = g_identity_matrix4x3;
 
     update_model_transform();
     return 1;

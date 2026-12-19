@@ -792,19 +792,19 @@ void dScMiniGm_c::draw_records()
                 if (type == 1) {
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
-                    OAM::render_sub(s_mini_gm_record_labels[0], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
+                    g_oam::render_sub(s_mini_gm_record_labels[0], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = get_record(g_mg_group_base + i * 4, 0);
                     draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val);
                 } else if (type == 2) {
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
-                    OAM::render_sub(s_mini_gm_record_labels[1], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
+                    g_oam::render_sub(s_mini_gm_record_labels[1], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = get_record(g_mg_group_base + i * 4, 0);
                     draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val);
                 } else if (type == 4) {
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
-                    OAM::render_sub(s_mini_gm_record_labels[2], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
+                    g_oam::render_sub(s_mini_gm_record_labels[2], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = get_record(g_mg_group_base + i * 4, 0);
                     draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val);
                 } else if (type == 3) {
@@ -819,7 +819,7 @@ void dScMiniGm_c::draw_records()
                     u = val;
                     major = u / MINIGM_TIME_BASE;
                     draw_number(x - MINIGM_TIME_MINUTES_DX, y, major);
-                    OAM::render_sub(s_mini_gm_record_labels[4], x, y - MINIGM_TIME_COLON_DY, -1, 0);
+                    g_oam::render_sub(s_mini_gm_record_labels[4], x, y - MINIGM_TIME_COLON_DY, -1, 0);
 
                     val = get_record(g_mg_group_base + i * 4, 0);
                     u = val;
@@ -841,7 +841,7 @@ void dScMiniGm_c::draw_records()
 void dScMiniGm_c::draw_number(int x, int y, int val)
 {
     if (val == 0) {
-        OAM::render_sub(s_mini_gm_digits[0], x, y, -1, 0);
+        g_oam::render_sub(s_mini_gm_digits[0], x, y, -1, 0);
         return;
     }
     int n = 1;
@@ -857,7 +857,7 @@ void dScMiniGm_c::draw_number(int x, int y, int val)
         return;
     do {
         int dig = val % MINIGM_DIGIT_RADIX;
-        OAM::render_sub(s_mini_gm_digits[dig], x + xx, y, -1, 0);
+        g_oam::render_sub(s_mini_gm_digits[dig], x + xx, y, -1, 0);
         val = val / MINIGM_DIGIT_RADIX;
         xx -= MINIGM_DIGIT_PITCH;
     } while (val > 0);
@@ -882,7 +882,7 @@ void dScMiniGm_c::draw_new_badges()
             continue;
         if (is_new(g_mg_group_base + i * 4) == 0)
             continue;
-        OAM::render_sub(
+        g_oam::render_sub(
                 s_mini_gm_new_badge[g],
                 s_mini_gm_badge_pos[i].x,
                 s_mini_gm_badge_pos[i].y + MINIGM_BADGE_DY,
@@ -902,7 +902,7 @@ s32 dScMiniGm_c::Render()
     int scale;
 
     if (g_mg_save_dirty == 1) {
-        OAM::Render(
+        g_oam::Render(
                 0,
                 s_mini_gm_saving_caption,
                 MINIGM_CAPTION_X,
@@ -915,7 +915,7 @@ s32 dScMiniGm_c::Render()
                 -1
         );
     } else {
-        OAM::Render(
+        g_oam::Render(
                 0, s_mini_gm_caption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1
         );
     }
@@ -932,13 +932,13 @@ s32 dScMiniGm_c::Render()
         for (j = 0; j < MINIGM_GAMES_PER_GROUP; j++) {
             if (is_unlocked(s_mini_gm_group_bases[i] + j * 4) != 0
                 && is_new(j * 4 + s_mini_gm_group_bases[i]) != 0) {
-                OAM::render_sub(s_mini_gm_new_badge[blink], MINIGM_TAB_X, y1, -1, 0);
+                g_oam::render_sub(s_mini_gm_new_badge[blink], MINIGM_TAB_X, y1, -1, 0);
                 break;
             }
         }
         if (m_group_base != s_mini_gm_group_bases[i])
             k += MINIGM_NUM_GROUPS;
-        OAM::render_sub(s_mini_gm_group_tabs[k], MINIGM_TAB_X, y0, -1, 0);
+        g_oam::render_sub(s_mini_gm_group_tabs[k], MINIGM_TAB_X, y0, -1, 0);
         y1 += MINIGM_TAB_PITCH;
         y0 += MINIGM_TAB_PITCH;
     }
@@ -953,7 +953,7 @@ s32 dScMiniGm_c::Render()
             else
                 scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             if (m_arrow_bob_phase < MINIGM_BLINK_HALF)
-                OAM::Render(
+                g_oam::Render(
                         1,
                         s_mini_gm_page_arrows[0],
                         MINIGM_PREV_ARROW_X - m_arrow_bob_phase / 2,
@@ -964,7 +964,7 @@ s32 dScMiniGm_c::Render()
                         0
                 );
             else
-                OAM::Render(
+                g_oam::Render(
                         1,
                         s_mini_gm_page_arrows[0],
                         MINIGM_PREV_ARROW_X - (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2,
@@ -983,7 +983,7 @@ s32 dScMiniGm_c::Render()
             else
                 scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             if (m_arrow_bob_phase < MINIGM_BLINK_HALF)
-                OAM::Render(
+                g_oam::Render(
                         1,
                         s_mini_gm_page_arrows[1],
                         m_arrow_bob_phase / 2 + MINIGM_NEXT_ARROW_X,
@@ -994,7 +994,7 @@ s32 dScMiniGm_c::Render()
                         0
                 );
             else
-                OAM::Render(
+                g_oam::Render(
                         1,
                         s_mini_gm_page_arrows[1],
                         (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2 + MINIGM_NEXT_ARROW_X,
@@ -1017,7 +1017,7 @@ s32 dScMiniGm_c::Render()
         scale = (((t - MINIGM_EXIT_BUMP_START) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
     else
         scale = (((MINIGM_EXIT_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
-    OAM::Render(1, s_mini_gm_exit_button, MINIGM_EXIT_X, MINIGM_EXIT_Y, -1, 0, scale, 0);
+    g_oam::Render(1, s_mini_gm_exit_button, MINIGM_EXIT_X, MINIGM_EXIT_Y, -1, 0, scale, 0);
     return 1;
 }
 

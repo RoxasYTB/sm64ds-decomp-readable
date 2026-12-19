@@ -7,9 +7,10 @@ extern OamAttr g_touch_mode_text_es[];
 extern OamAttr g_dual_hand_mode_text_es[];
 extern OamAttr g_controller_mode_panel_es[];
 }
-OamAttr OAM::POINTER_RIGHT = { 0x00f8, 0x41f8, 0xf05c, 0xffff };
-OamAttr OAM::POINTER_DOWN = { 0x00f8, 0x41f8, 0xf05e, 0xffff };
-OamAttr OAM::BOUNCING_ARROW[] = { { 0x00f4, 0x41f8, 0x1080, 0x0000 }, { 0x4004, 0x01f8, 0x10a2, 0xffff } };
+OamAttr g_oam::g_pointer_right = { 0x00f8, 0x41f8, 0xf05c, 0xffff };
+OamAttr g_oam::g_pointer_down = { 0x00f8, 0x41f8, 0xf05e, 0xffff };
+OamAttr g_oam::g_bouncing_arrow[]
+        = { { 0x00f4, 0x41f8, 0x1080, 0x0000 }, { 0x4004, 0x01f8, 0x10a2, 0xffff } };
 extern "C" {
 OamAttr* g_controller_mode_texts_es[] = {
     g_standard_mode_text_es, g_touch_mode_text_es, g_dual_hand_mode_text_es, g_controller_mode_panel_es

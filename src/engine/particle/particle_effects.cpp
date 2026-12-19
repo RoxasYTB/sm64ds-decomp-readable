@@ -33,7 +33,7 @@ dPa_c::level_c::simpleCallback_c::simpleCallback_c()
 
 void dPa_c::level_c::simpleCallback_c::SpawnParticles(Particle::System& system)
 {
-    system.stopGenerate = 1;
+    system.stop_generate = 1;
     system.callbackValue = value;
     particle_manager_emit(g_particle_control->m_manager, &system);
 }
@@ -189,9 +189,9 @@ int dPa_c::level_c::checkWaterCallback_c::on_update(Particle::System& system, bo
     Particle::ParticleNode* particle = system.particles.head;
 
     if (active) {
-        system.stopGenerate = 0;
+        system.stop_generate = 0;
     } else {
-        system.stopGenerate = 1;
+        system.stop_generate = 1;
         if (particle == 0)
             return 0;
     }
@@ -210,9 +210,9 @@ int dPa_c::level_c::checkWaterRippleCallback_c::on_update(Particle::System& syst
     Particle::ParticleNode* particle = system.particles.head;
 
     if (active) {
-        system.stopGenerate = 0;
+        system.stop_generate = 0;
     } else {
-        system.stopGenerate = 1;
+        system.stop_generate = 1;
         if (particle == 0)
             return 0;
     }
@@ -236,9 +236,9 @@ int dPa_c::level_c::fitWaterCallback_c::on_update(Particle::System& system, bool
     Particle::ParticleNode* particle = system.particles.head;
 
     if (active) {
-        system.stopGenerate = 0;
+        system.stop_generate = 0;
     } else {
-        system.stopGenerate = 1;
+        system.stop_generate = 1;
         if (particle == 0)
             return 0;
     }
@@ -260,7 +260,7 @@ int dPa_c::level_c::clipCallback_c::on_update(Particle::System& system, bool act
     int result;
 
     if (enabled == 0) {
-        system.stopGenerate = 1;
+        system.stop_generate = 1;
         particle = system.particles.head;
         while (particle != 0) {
             particle->age = particle->lifetime;
@@ -269,7 +269,7 @@ int dPa_c::level_c::clipCallback_c::on_update(Particle::System& system, bool act
         return 1;
     }
 
-    system.stopGenerate = 0;
+    system.stop_generate = 0;
     particle = system.particles.head;
     while (particle != 0) {
         world_pos.x = particle->offset_asr3.x + particle->position_asr3.x;

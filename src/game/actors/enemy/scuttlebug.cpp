@@ -132,7 +132,7 @@ int daSpd_c::init_resources()
     m_scale.z = FX32_ONE;
     m_eating_player = 0;
     m_timer = SPD_INIT_RESOURCES_TIMER_FRAMES;
-    m_shadow_mtx = IDENTITY_MATRIX4X3;
+    m_shadow_mtx = g_identity_matrix4x3;
     update_model_and_shadow();
     return 1;
 }

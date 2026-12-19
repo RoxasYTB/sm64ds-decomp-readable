@@ -18,7 +18,7 @@ CatchInfo* EH_FindRethrowCatchInfo(ThrowContext* c, struct ActionCursor* cursor)
 
     l.iterator = cursor->iterator;
     l.unknown_14 = cursor->unknown_14;
-    l.mThrow = *c;
+    l.m_throw = *c;
 
     sel = l.CurrentAction();
     for (;;) {
@@ -52,7 +52,7 @@ CatchInfo* EH_FindRethrowCatchInfo(ThrowContext* c, struct ActionCursor* cursor)
         break;
     }
     ReadSignedVarInt(l.iterator.mAction + 1, &tmp);
-    info = (CatchInfo*)(l.mThrow.mFP + tmp);
+    info = (CatchInfo*)(l.m_throw.mFP + tmp);
     c->mThrowType = info->mTypeInfo;
     c->mLocation = info->mLocation;
     c->mDtor = 0;

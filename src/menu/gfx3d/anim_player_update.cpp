@@ -27,7 +27,7 @@ void Ov007AnimPlayer::Update()
                     break;
             }
             if (hit != 0) {
-                switch (loopMode) {
+                switch (loop_mode) {
                     case ANIM_LOOP_ONCE:
                         state = ANIM_STATE_STOPPED;
                         break;

@@ -245,7 +245,7 @@ void daWanwan_c::update_model_transform()
             t + FX32_CONST(40),
             WANWAN_SHADOW_ALPHA
     );
-    identity = IDENTITY_MATRIX4X3;
+    identity = g_identity_matrix4x3;
     sm = m_link_shadows;
     i = 0;
     m = m_link_models;

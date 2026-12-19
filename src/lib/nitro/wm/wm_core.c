@@ -138,27 +138,27 @@ void WM_SetCallbackTable(WMApiid id, WMCallbackFunc callback)
 
 WMErrCode WM_SendCommand(WMApiid id, u16 paramNum, ...)
 {
-    u32* tmpAddr;
+    u32* tmp_addr;
     char* vlist;
     s32 i;
     int result;
 
-    (void)OS_ReceiveMessage(&bufMsgQ, (OSMessage*)&tmpAddr, OS_MESSAGE_BLOCK);
+    (void)OS_ReceiveMessage(&bufMsgQ, (OSMessage*)&tmp_addr, OS_MESSAGE_BLOCK);
 
     if (paramNum == 0) {
         DC_StoreRange(wm9buf->fifo9to7, WM_FIFO_BUF_SIZE);
-        DC_InvalidateRange(tmpAddr, WM_FIFO_BUF_SIZE);
-        MI_DmaCopy32(wm9buf->dmaNo, wm9buf->fifo9to7, tmpAddr, WM_FIFO_BUF_SIZE);
+        DC_InvalidateRange(tmp_addr, WM_FIFO_BUF_SIZE);
+        MI_DmaCopy32(wm9buf->dmaNo, wm9buf->fifo9to7, tmp_addr, WM_FIFO_BUF_SIZE);
     }
 
-    *(u16*)tmpAddr = (u16)id;
+    *(u16*)tmp_addr = (u16)id;
     vlist = (char*)(((u32)&paramNum) & ~(WM_ARG_WORD_BYTES - 1)) + WM_ARG_WORD_BYTES;
     for (i = 0; i < paramNum; i++)
-        *(tmpAddr + i + 1) = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
+        *(tmp_addr + i + 1) = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
 
-    DC_StoreRange(tmpAddr, WM_FIFO_BUF_SIZE);
-    result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)tmpAddr, FALSE);
-    (void)OS_SendMessage(&bufMsgQ, tmpAddr, OS_MESSAGE_BLOCK);
+    DC_StoreRange(tmp_addr, WM_FIFO_BUF_SIZE);
+    result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)tmp_addr, FALSE);
+    (void)OS_SendMessage(&bufMsgQ, tmp_addr, OS_MESSAGE_BLOCK);
 
     if (result < 0)
         return WM_ERRCODE_FIFO_ERROR;
@@ -251,11 +251,11 @@ static void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)
         }
     } else {
         if (callback_p->apiid == WM_APIID_START_MP) {
-            WMStartMPCallback* cb_StartMP = (WMStartMPCallback*)callback_p;
+            WMStartMPCallback* cb_start_mp = (WMStartMPCallback*)callback_p;
 
-            if (cb_StartMP->state == WM_STATECODE_MPEND_IND || cb_StartMP->state == WM_STATECODE_MP_IND) {
-                if (cb_StartMP->errcode == WM_ERRCODE_SUCCESS)
-                    DC_InvalidateRange(cb_StartMP->recvBuf, wm9buf->status->mp_recvBufSize);
+            if (cb_start_mp->state == WM_STATECODE_MPEND_IND || cb_start_mp->state == WM_STATECODE_MP_IND) {
+                if (cb_start_mp->errcode == WM_ERRCODE_SUCCESS)
+                    DC_InvalidateRange(cb_start_mp->recvBuf, wm9buf->status->mp_recvBufSize);
             }
         }
 
@@ -281,7 +281,7 @@ static void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)
 
             if (state == WM_STATECODE_CONNECTED || state == WM_STATECODE_DISCONNECTED) {
                 static WMPortRecvCallback cb_Port;
-                u16 iPort;
+                u16 i_port;
 
                 cb_Port.apiid = WM_APIID_PORT_RECV;
                 cb_Port.errcode = WM_ERRCODE_SUCCESS;
@@ -293,11 +293,11 @@ static void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)
                 cb_Port.seqNo = WM_SEQNO_INIT;
                 MI_CpuCopy16(macAddress, cb_Port.macAddress, WM_SIZE_MACADDR);
 
-                for (iPort = 0; iPort < WM_NUM_OF_PORT; iPort++) {
-                    cb_Port.port = iPort;
-                    if (wm9buf->portCallbackTable[iPort] != NULL) {
-                        cb_Port.arg = wm9buf->portCallbackArgument[iPort];
-                        (wm9buf->portCallbackTable[iPort])(&cb_Port);
+                for (i_port = 0; i_port < WM_NUM_OF_PORT; i_port++) {
+                    cb_Port.port = i_port;
+                    if (wm9buf->portCallbackTable[i_port] != NULL) {
+                        cb_Port.arg = wm9buf->portCallbackArgument[i_port];
+                        (wm9buf->portCallbackTable[i_port])(&cb_Port);
                     }
                 }
             }

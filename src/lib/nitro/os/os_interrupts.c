@@ -16,10 +16,10 @@ extern void OS_InitIrqTable(void)
     OSi_IrqThreadQueue = 0;
 }
 
-extern void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function)
+extern void OS_SetIrqFunction(OSIrqMask intr_bit, OSIrqFunction function)
 {
     for (int i = 0; i < OS_IRQ_TABLE_MAX; i++) {
-        if (intrBit & 1) {
+        if (intr_bit & 1) {
             OSIrqCallbackInfo* info = 0;
             if (REG_OS_IE_D0_SHIFT <= i && i <= REG_OS_IE_D3_SHIFT)
                 info = &OSi_IrqCallbackInfo[i - REG_OS_IE_D0_SHIFT];
@@ -34,25 +34,25 @@ extern void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function)
                 info->enable = 1;
             }
         }
-        intrBit >>= 1;
+        intr_bit >>= 1;
     }
 }
 
-extern OSIrqFunction OS_GetIrqFunction(OSIrqMask intrBit)
+extern OSIrqFunction OS_GetIrqFunction(OSIrqMask intr_bit)
 {
     int i = 0;
-    OSIrqFunction* funcPtr = &OS_IRQTable[0];
+    OSIrqFunction* func_ptr = &OS_IRQTable[0];
     for (; i < OS_IRQ_TABLE_MAX; i++) {
-        if (intrBit & 1) {
+        if (intr_bit & 1) {
             if (REG_OS_IE_D0_SHIFT <= i && i <= REG_OS_IE_D3_SHIFT)
                 return (OSIrqFunction)OSi_IrqCallbackInfo[i - REG_OS_IE_D0_SHIFT].func;
             if (REG_OS_IE_T0_SHIFT <= i && i <= REG_OS_IE_T3_SHIFT)
                 return (OSIrqFunction)OSi_IrqCallbackInfo[i - REG_OS_IE_T0_SHIFT + OSi_IRQCALLBACK_NO_TIMER0]
                         .func;
-            return *funcPtr;
+            return *func_ptr;
         }
-        intrBit >>= 1;
-        funcPtr++;
+        intr_bit >>= 1;
+        func_ptr++;
     }
     return 0;
 }
@@ -66,15 +66,15 @@ extern void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(void*), void* arg)
     OSi_IrqCallbackInfo[dmaNo].enable = OS_EnableIrqMask(imask) & imask;
 }
 
-extern void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void*), void* arg)
+extern void OSi_EnterTimerCallback(u32 timer_no, void (*callback)(void*), void* arg)
 {
-    OSIrqMask imask = 1UL << (REG_OS_IE_T0_SHIFT + timerNo);
+    OSIrqMask imask = 1UL << (REG_OS_IE_T0_SHIFT + timer_no);
 
-    (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timerNo].func = callback;
-    (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timerNo].arg = arg;
+    (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timer_no].func = callback;
+    (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timer_no].arg = arg;
 
     OS_EnableIrqMask(imask);
-    (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timerNo].enable = 1;
+    (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timer_no].enable = 1;
 }
 
 extern OSIrqMask OS_SetIrqMask(OSIrqMask mask)

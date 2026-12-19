@@ -170,7 +170,7 @@ extern "C" void clean_common_model_data_arr(void)
 dExtSimpleModel_c::dExtSimpleModel_c()
     : transforms_buf(0)
 {
-    mat4x3 = IDENTITY_MATRIX4X3;
+    mat4x3 = g_identity_matrix4x3;
 }
 
 dExtSimpleModel_c::~dExtSimpleModel_c()
@@ -489,7 +489,7 @@ void dExtAnm2Model_c::Copy(const dExtAnm2Model_c& src, char* new_file, BCAFile* 
 dExtCommonModel_c::dExtCommonModel_c()
     : data(0)
 {
-    mat4x3 = IDENTITY_MATRIX4X3;
+    mat4x3 = g_identity_matrix4x3;
 }
 
 dExtCommonModel_c::~dExtCommonModel_c()

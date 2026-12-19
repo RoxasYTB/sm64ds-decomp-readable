@@ -152,10 +152,10 @@ void MBi_ParentCallback(void* arg)
                         if (sWmWork->status.mp_flag == 0) {
                             MB_CommPWork* mb = pPwork;
                             if (mb->common.start_mp_busy == 0) {
-                                int mpFreq = 1;
+                                int mp_freq = 1;
                                 mb->common.start_mp_busy = 1;
                                 if (sWmWork->mpContinuous != 0) {
-                                    mpFreq = 0;
+                                    mp_freq = 0;
                                 }
                                 MBi_CheckWmErrcode(
                                         WM_APIID_START_MP,
@@ -165,7 +165,7 @@ void MBi_ParentCallback(void* arg)
                                                 sWmWork->recvBufSize,
                                                 (u16*)sWmWork->sendBuf,
                                                 sWmWork->sendBufSize,
-                                                mpFreq,
+                                                mp_freq,
                                                 0,
                                                 0,
                                                 0,
@@ -306,7 +306,7 @@ void MBi_ChildPortCallback(void* arg)
     }
 }
 
-static inline void RecordScannedParent(WmWork* const w, WmStartScanCallback* const cb)
+static inline void record_scanned_parent(WmWork* const w, WmStartScanCallback* const cb)
 {
     WmParentRecord* tbl = w->parents;
     int i;
@@ -396,7 +396,7 @@ void MBi_ChildCallback(void* arg)
                     case WM_STATECODE_SCAN_START:
                         return;
                     case WM_STATECODE_PARENT_FOUND:
-                        RecordScannedParent(w, (WmStartScanCallback*)arg);
+                        record_scanned_parent(w, (WmStartScanCallback*)arg);
                         w->userCallback(MB_CALLBACK_PARENT_FOUND, arg);
                         if (w->scanContinue == 0)
                             return;
@@ -717,9 +717,9 @@ void MB_End(void)
     OS_RestoreInterrupts(saved);
 }
 
-int MBi_SetMPData(WMCallbackFunc callback, const u16* sendData, u16 sendDataSize, u16 tmptt, u16 pollbmp)
+int MBi_SetMPData(WMCallbackFunc callback, const u16* send_data, u16 send_data_size, u16 tmptt, u16 pollbmp)
 {
-    return WM_SetMPDataToPort(callback, sendData, sendDataSize, pollbmp, 1, WM_PRIORITY_LOW);
+    return WM_SetMPDataToPort(callback, send_data, send_data_size, pollbmp, 1, WM_PRIORITY_LOW);
 }
 
 int MBi_SendMP(const void* buf, int len, int pollbmp)

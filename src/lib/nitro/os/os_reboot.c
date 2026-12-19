@@ -60,11 +60,11 @@ _wait_release:
 
 void OSReadROMArea(u32 src, void* dst, int len)
 {
-    vu8* const reg_CARD_MASTERCNT = (vu8*)(HW_REG_BASE + BOOT_CARD_MASTERCNT_OFS);
-    vu8* const reg_CARD_CMD = (vu8*)(HW_REG_BASE + BOOT_CARD_CMD_OFS);
-    vu32* const reg_CARD_CNT = (vu32*)(HW_REG_BASE + BOOT_CARD_CNT_OFS);
-    vu32* const reg_CARD_DATA = (vu32*)(HW_REG_BASE + BOOT_CARD_DATA_OFS);
-    vu32* const hdr_GAME_BUF = (vu32*)(HW_ROM_HEADER_BUF + BOOT_HDR_GAME_CTRL_OFS);
+    vu8* const reg_card_mastercnt = (vu8*)(HW_REG_BASE + BOOT_CARD_MASTERCNT_OFS);
+    vu8* const reg_card_cmd = (vu8*)(HW_REG_BASE + BOOT_CARD_CMD_OFS);
+    vu32* const reg_card_cnt = (vu32*)(HW_REG_BASE + BOOT_CARD_CNT_OFS);
+    vu32* const reg_card_data = (vu32*)(HW_REG_BASE + BOOT_CARD_DATA_OFS);
+    vu32* const hdr_game_buf = (vu32*)(HW_ROM_HEADER_BUF + BOOT_HDR_GAME_CTRL_OFS);
 
     enum {
         CARD_MASTER_SELECT_ROM = 0x00,
@@ -80,31 +80,31 @@ void OSReadROMArea(u32 src, void* dst, int len)
     };
 
     const u32 ctrl_start
-            = (u32)((*hdr_GAME_BUF & ~CARD_CTRL_CMD_MASK)
+            = (u32)((*hdr_game_buf & ~CARD_CTRL_CMD_MASK)
                     | (CARD_CTRL_CMD_PAGE | CARD_CTRL_READ | CARD_CTRL_START | CARD_CTRL_RESET_HI));
 
     int pos = -(int)(src & (BOOT_CARD_PAGE_SIZE - 1));
 
-    while ((*reg_CARD_CNT & CARD_CTRL_START) != 0) {
+    while ((*reg_card_cnt & CARD_CTRL_START) != 0) {
     }
-    *reg_CARD_MASTERCNT = (u32)(CARD_MASTER_SELECT_ROM | CARD_MASTER_ENABLE);
+    *reg_card_mastercnt = (u32)(CARD_MASTER_SELECT_ROM | CARD_MASTER_ENABLE);
 
     for (src = (u32)(src + pos); pos < len; src += BOOT_CARD_PAGE_SIZE) {
-        reg_CARD_CMD[0] = (u8)(CARD_CMD_READ_PAGE);
-        reg_CARD_CMD[1] = (u8)(src >> 24);
-        reg_CARD_CMD[2] = (u8)(src >> 16);
-        reg_CARD_CMD[3] = (u8)(src >> 8);
-        reg_CARD_CMD[4] = (u8)(src >> 0);
-        reg_CARD_CMD[5] = (u8)(0);
-        reg_CARD_CMD[6] = (u8)(0);
-        reg_CARD_CMD[7] = (u8)(0);
+        reg_card_cmd[0] = (u8)(CARD_CMD_READ_PAGE);
+        reg_card_cmd[1] = (u8)(src >> 24);
+        reg_card_cmd[2] = (u8)(src >> 16);
+        reg_card_cmd[3] = (u8)(src >> 8);
+        reg_card_cmd[4] = (u8)(src >> 0);
+        reg_card_cmd[5] = (u8)(0);
+        reg_card_cmd[6] = (u8)(0);
+        reg_card_cmd[7] = (u8)(0);
 
-        *reg_CARD_CNT = ctrl_start;
+        *reg_card_cnt = ctrl_start;
         for (;;) {
-            u32 ctrl = *reg_CARD_CNT;
+            u32 ctrl = *reg_card_cnt;
 
             if ((ctrl & CARD_CTRL_READY) != 0) {
-                const u32 data = *reg_CARD_DATA;
+                const u32 data = *reg_card_data;
 
                 if ((pos >= 0) && (pos < len)) {
                     *(u32*)((u32)dst + pos) = data;

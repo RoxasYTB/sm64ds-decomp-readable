@@ -11,7 +11,8 @@ OamAttr g_star_sel_plate_mark_selected = { 0x00f8, 0x41f8, 0x6000, 0xffff };
 OamAttr g_star_sel_plate_mark_unselected = { 0x00f8, 0x41f8, 0x6002, 0xffff };
 OamAttr g_life_icon_yoshi[] = { { 0x00f8, 0x41f0, 0xd072, 0x0000 }, { 0x80f8, 0x0000, 0xd074, 0xffff } };
 }
-OamAttr* OAM::LIFE_ICONS[] = { g_life_icon_mario, g_life_icon_luigi, g_life_icon_wario, g_life_icon_yoshi };
+OamAttr* g_oam::g_life_icons[]
+        = { g_life_icon_mario, g_life_icon_luigi, g_life_icon_wario, g_life_icon_yoshi };
 extern "C" {
 OamAttr g_life_icon_wario[] = { { 0x00f4, 0x41f0, 0xc06f, 0x0000 },
                                 { 0x80f4, 0x0000, 0xc071, 0x0000 },

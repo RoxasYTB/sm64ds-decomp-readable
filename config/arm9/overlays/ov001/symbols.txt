@@ -33,30 +33,30 @@ gShadowCubeDisplayList kind:data(any) addr:0x020ab620
 gShadowCylinderDisplayList kind:data(any) addr:0x020ab630
 gShadowCubeGxCommands kind:data(any) addr:0x020ab640
 gShadowCylinderGxCommands kind:data(any) addr:0x020ab6b0
-_ZN3OAM13MM_MARIO_ICONE kind:data(any) addr:0x020ab800 ambiguous
-_ZN3OAM19MM_MARIO_W_CAP_ICONE kind:data(any) addr:0x020ab808 ambiguous
-_ZN3OAM19MM_MARIO_L_CAP_ICONE kind:data(any) addr:0x020ab820 ambiguous
-_ZN3OAM20MM_MARIO_NO_CAP_ICONE kind:data(any) addr:0x020ab838 ambiguous
-_ZN3OAM13MM_LUIGI_ICONE kind:data(any) addr:0x020ab850 ambiguous
-_ZN3OAM19MM_LUIGI_W_CAP_ICONE kind:data(any) addr:0x020ab858 ambiguous
-_ZN3OAM19MM_LUIGI_M_CAP_ICONE kind:data(any) addr:0x020ab870 ambiguous
-_ZN3OAM20MM_LUIGI_NO_CAP_ICONE kind:data(any) addr:0x020ab888 ambiguous
-_ZN3OAM13MM_WARIO_ICONE kind:data(any) addr:0x020ab8a0 ambiguous
-_ZN3OAM20MM_WARIO_NO_CAP_ICONE kind:data(any) addr:0x020ab8a8 ambiguous
-_ZN3OAM19MM_WARIO_L_CAP_ICONE kind:data(any) addr:0x020ab8b8 ambiguous
-_ZN3OAM19MM_WARIO_M_CAP_ICONE kind:data(any) addr:0x020ab8d0 ambiguous
-_ZN3OAM13MM_YOSHI_ICONE kind:data(any) addr:0x020ab8e8 ambiguous
-_ZN3OAM19MM_YOSHI_L_CAP_ICONE kind:data(any) addr:0x020ab8f0 ambiguous
-_ZN3OAM19MM_YOSHI_M_CAP_ICONE kind:data(any) addr:0x020ab908 ambiguous
-_ZN3OAM19MM_YOSHI_W_CAP_ICONE kind:data(any) addr:0x020ab920 ambiguous
+_ZN5g_oam15g_mm_mario_iconE kind:data(any) addr:0x020ab800 ambiguous
+_ZN5g_oam21g_mm_mario_w_cap_iconE kind:data(any) addr:0x020ab808 ambiguous
+_ZN5g_oam21g_mm_mario_l_cap_iconE kind:data(any) addr:0x020ab820 ambiguous
+_ZN5g_oam22g_mm_mario_no_cap_iconE kind:data(any) addr:0x020ab838 ambiguous
+_ZN5g_oam15g_mm_luigi_iconE kind:data(any) addr:0x020ab850 ambiguous
+_ZN5g_oam21g_mm_luigi_w_cap_iconE kind:data(any) addr:0x020ab858 ambiguous
+_ZN5g_oam21g_mm_luigi_m_cap_iconE kind:data(any) addr:0x020ab870 ambiguous
+_ZN5g_oam22g_mm_luigi_no_cap_iconE kind:data(any) addr:0x020ab888 ambiguous
+_ZN5g_oam15g_mm_wario_iconE kind:data(any) addr:0x020ab8a0 ambiguous
+_ZN5g_oam22g_mm_wario_no_cap_iconE kind:data(any) addr:0x020ab8a8 ambiguous
+_ZN5g_oam21g_mm_wario_l_cap_iconE kind:data(any) addr:0x020ab8b8 ambiguous
+_ZN5g_oam21g_mm_wario_m_cap_iconE kind:data(any) addr:0x020ab8d0 ambiguous
+_ZN5g_oam15g_mm_yoshi_iconE kind:data(any) addr:0x020ab8e8 ambiguous
+_ZN5g_oam21g_mm_yoshi_l_cap_iconE kind:data(any) addr:0x020ab8f0 ambiguous
+_ZN5g_oam21g_mm_yoshi_m_cap_iconE kind:data(any) addr:0x020ab908 ambiguous
+_ZN5g_oam21g_mm_yoshi_w_cap_iconE kind:data(any) addr:0x020ab920 ambiguous
 g_star_sel_plate_mark_selected kind:data(any) addr:0x020ab938 ambiguous
 g_star_sel_plate_mark_unselected kind:data(any) addr:0x020ab940 ambiguous
-_ZN3OAM10LIFE_ICONSE kind:data(any) addr:0x020ab948 ambiguous
+_ZN5g_oam12g_life_iconsE kind:data(any) addr:0x020ab948 ambiguous
 g_life_icon_yoshi kind:data(any) addr:0x020ab958
 g_life_icon_wario kind:data(any) addr:0x020ab968
 g_life_icon_mario kind:data(any) addr:0x020ab988
 g_life_icon_luigi kind:data(any) addr:0x020ab9a8
-_ZN3OAM5TIMESE kind:data(any) addr:0x020ab9c8 ambiguous
+_ZN5g_oam7g_timesE kind:data(any) addr:0x020ab9c8 ambiguous
 g_number_sprite9_pal8 kind:data(any) addr:0x020ab9d0
 g_number_sprite8_pal8 kind:data(any) addr:0x020ab9d8
 g_number_sprite7_pal8 kind:data(any) addr:0x020ab9e0
@@ -77,11 +77,11 @@ g_number_sprite3 kind:data(any) addr:0x020aba50
 g_number_sprite2 kind:data(any) addr:0x020aba58
 g_number_sprite1 kind:data(any) addr:0x020aba60
 g_number_sprite0 kind:data(any) addr:0x020aba68
-_ZN3OAM7NUMBERSE kind:data(any) addr:0x020aba70 ambiguous
-_ZN3OAM16SMALL_STAR_EMPTYE kind:data(any) addr:0x020abac0 ambiguous
-_ZN3OAM11SILVER_STARE kind:data(any) addr:0x020abac8 ambiguous
-_ZN3OAM10POWER_STARE kind:data(any) addr:0x020abad0 ambiguous
-_ZN3OAM4COINE kind:data(any) addr:0x020abad8 ambiguous
+_ZN5g_oam9g_numbersE kind:data(any) addr:0x020aba70 ambiguous
+_ZN5g_oam18g_small_star_emptyE kind:data(any) addr:0x020abac0 ambiguous
+_ZN5g_oam11SILVER_STARE kind:data(any) addr:0x020abac8 ambiguous
+_ZN5g_oam12g_power_starE kind:data(any) addr:0x020abad0 ambiguous
+_ZN5g_oam4COINE kind:data(any) addr:0x020abad8 ambiguous
 g_star_sel_plate_number7 kind:data(any) addr:0x020abae0
 g_star_sel_plate_number6 kind:data(any) addr:0x020abae8
 g_star_sel_plate_number5 kind:data(any) addr:0x020abaf0
@@ -90,10 +90,10 @@ g_star_sel_plate_number3 kind:data(any) addr:0x020abb00
 g_star_sel_plate_number2 kind:data(any) addr:0x020abb08
 g_star_sel_plate_number1 kind:data(any) addr:0x020abb10
 g_star_sel_plate_numbers kind:data(any) addr:0x020abb18 ambiguous
-_ZN3OAM19PLAYER_SELECT_MARIOE kind:data(any) addr:0x020abb34 ambiguous
-_ZN3OAM19PLAYER_SELECT_LUIGIE kind:data(any) addr:0x020abb54 ambiguous
-_ZN3OAM19PLAYER_SELECT_WARIOE kind:data(any) addr:0x020abb74 ambiguous
-_ZN3OAM19PLAYER_SELECT_YOSHIE kind:data(any) addr:0x020abb94 ambiguous
+_ZN5g_oam21g_player_select_marioE kind:data(any) addr:0x020abb34 ambiguous
+_ZN5g_oam21g_player_select_luigiE kind:data(any) addr:0x020abb54 ambiguous
+_ZN5g_oam21g_player_select_warioE kind:data(any) addr:0x020abb74 ambiguous
+_ZN5g_oam21g_player_select_yoshiE kind:data(any) addr:0x020abb94 ambiguous
 g_star_sel_bottom_bar_main_course kind:data(any) addr:0x020abbb4 ambiguous
 g_star_sel_bottom_bar_secret_course kind:data(any) addr:0x020abbf4 ambiguous
 g_star_sel_char_luigi kind:data(any) addr:0x020abc34
@@ -106,9 +106,9 @@ g_star_sel_char_strip1 kind:data(any) addr:0x020abc94
 g_star_sel_char_sprites kind:data(any) addr:0x020abcb4 ambiguous
 g_star_sel_char_strip2 kind:data(any) addr:0x020abcd8
 g_star_sel_char_strip3 kind:data(any) addr:0x020abd18
-_ZN3OAM12POINTER_DOWNE kind:data(any) addr:0x020abd78 ambiguous
-_ZN3OAM13POINTER_RIGHTE kind:data(any) addr:0x020abd80 ambiguous
-_ZN3OAM14BOUNCING_ARROWE kind:data(any) addr:0x020abd88 ambiguous
+_ZN5g_oam14g_pointer_downE kind:data(any) addr:0x020abd78 ambiguous
+_ZN5g_oam15g_pointer_rightE kind:data(any) addr:0x020abd80 ambiguous
+_ZN5g_oam16g_bouncing_arrowE kind:data(any) addr:0x020abd88 ambiguous
 g_controller_mode_texts_es kind:data(any) addr:0x020abd98 ambiguous
 g_controller_mode_panel_es kind:data(any) addr:0x020abda8
 g_touch_mode_text_es kind:data(any) addr:0x020abdd8
@@ -126,10 +126,10 @@ g_controller_mode_texts_fr kind:data(any) addr:0x020acb68 ambiguous
 g_touch_mode_text_fr kind:data(any) addr:0x020acb74
 g_standard_mode_text_fr kind:data(any) addr:0x020accfc
 g_dual_hand_mode_text_fr kind:data(any) addr:0x020ace84
-_ZN3OAM21CONTROLLER_MODE_TEXTSE kind:data(any) addr:0x020ad04c ambiguous
-_ZN3OAM15TOUCH_MODE_TEXTE kind:data(any) addr:0x020ad058
-_ZN3OAM18STANDARD_MODE_TEXTE kind:data(any) addr:0x020ad188
-_ZN3OAM19DUAL_HAND_MODE_TEXTE kind:data(any) addr:0x020ad2d0
+_ZN5g_oam23g_controller_mode_textsE kind:data(any) addr:0x020ad04c ambiguous
+_ZN5g_oam17g_touch_mode_textE kind:data(any) addr:0x020ad058
+_ZN5g_oam20g_standard_mode_textE kind:data(any) addr:0x020ad188
+_ZN5g_oam21g_dual_hand_mode_textE kind:data(any) addr:0x020ad2d0
 _ZTI10dCapIcon_c kind:data(any) addr:0x020ad450
 _ZTS10dCapIcon_c kind:data(any) addr:0x020ad458
 _ZTV10dCapIcon_c kind:data(any) addr:0x020ad470

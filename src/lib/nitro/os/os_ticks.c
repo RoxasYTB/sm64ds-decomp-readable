@@ -8,7 +8,7 @@
 
 #define OSi_TICK_TIMERCONTROL 0xc1
 
-extern void OSi_SetTimerReserved(int timerNum);
+extern void OSi_SetTimerReserved(int timer_num);
 
 u16 OSi_UseTick;
 int OSi_NeedResetTimer;
@@ -46,12 +46,12 @@ void OSi_CountUpTick(void)
 long long OS_GetTick(void)
 {
     OSIntrMode saved = OS_DisableInterrupts();
-    volatile u16 countL = REG_TM0CNT_L;
-    volatile u64 countH = OSi_TickCounter & OS_TICK_COUNTER_MASK;
-    if ((REG_IF & OS_IE_TIMER0) && !(countL & OS_TM0CNT_L_TOP_BIT))
-        countH = countH + 1;
+    volatile u16 count_l = REG_TM0CNT_L;
+    volatile u64 count_h = OSi_TickCounter & OS_TICK_COUNTER_MASK;
+    if ((REG_IF & OS_IE_TIMER0) && !(count_l & OS_TM0CNT_L_TOP_BIT))
+        count_h = count_h + 1;
     OS_RestoreInterrupts(saved);
-    return (countH << 16) | countL;
+    return (count_h << 16) | count_l;
 }
 
 int OS_GetTickLo(void)

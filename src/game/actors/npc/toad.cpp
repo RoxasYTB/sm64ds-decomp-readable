@@ -291,7 +291,7 @@ void daKinopio_c::update_model_pose()
         }
     }
 
-    m_shadow_transform = IDENTITY_MATRIX4X3;
+    m_shadow_transform = g_identity_matrix4x3;
     m_shadow_transform.t.x = m_pos.x >> 3;
     m_shadow_transform.t.y = (m_pos.y - FX32_CONST(8)) >> 3;
     m_shadow_transform.t.z = m_pos.z >> 3;

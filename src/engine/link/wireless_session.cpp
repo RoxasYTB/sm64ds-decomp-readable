@@ -323,7 +323,7 @@ void wireless_on_enable(void* arg);
 void wireless_on_set_entry(void* arg);
 void wireless_reload_parent_param(void);
 void* wireless_get_shared_data(unsigned short aid);
-int wireless_step_data_sharing(unsigned char* sendData, unsigned short* out);
+int wireless_step_data_sharing(unsigned char* send_data, unsigned short* out);
 int wireless_get_aid(void);
 int wireless_get_status(void);
 void wireless_shutdown(void);
@@ -1630,9 +1630,9 @@ int wireless_get_aid(void)
     return g_wireless_aid;
 }
 
-int wireless_step_data_sharing(unsigned char* sendData, unsigned short* out)
+int wireless_step_data_sharing(unsigned char* send_data, unsigned short* out)
 {
-    if (WM_StepDataSharing(g_data_sharing_info, sendData, g_data_sharing_set) != WM_ERRCODE_SUCCESS)
+    if (WM_StepDataSharing(g_data_sharing_info, send_data, g_data_sharing_set) != WM_ERRCODE_SUCCESS)
         return 0;
     *out = g_data_sharing_set->receivedBitmap;
     return 1;
@@ -2996,10 +2996,10 @@ typedef struct {
     u8 language;
     u8 favoriteColor;
     u8 birthday[2];
-    u16 nickName[10];
-    u16 nickNameLength;
+    u16 nick_name[10];
+    u16 nick_name_length;
     u16 comment[26];
-    u16 commentLength;
+    u16 comment_length;
 } OwnerInfo;
 
 void link_init(void* parentParam, const void* game_registry)
@@ -3087,13 +3087,13 @@ void link_init(void* parentParam, const void* game_registry)
         OS_GetOwnerInfo(&buf);
         MI_CpuClear8(&g_download_play_profiles[0], LINK_PROFILE_SIZE);
         g_download_play_profiles[0].favoriteColor = buf.favoriteColor;
-        g_download_play_profiles[0].nameLength = buf.nickNameLength;
+        g_download_play_profiles[0].nameLength = buf.nick_name_length;
         g_player_profiles[0].favoriteColor = g_download_play_profiles[0].favoriteColor;
         g_download_play_profiles[0].playerNo = 0;
         g_player_profiles[0].playerNo = g_download_play_profiles[0].playerNo;
         g_player_profiles[0].nameLength = g_download_play_profiles[0].nameLength;
-        MI_CpuCopy8(buf.nickName, g_download_play_profiles[0].name, buf.nickNameLength * 2);
-        MI_CpuCopy8(buf.nickName, g_player_profiles[0].name, buf.nickNameLength * 2);
+        MI_CpuCopy8(buf.nick_name, g_download_play_profiles[0].name, buf.nick_name_length * 2);
+        MI_CpuCopy8(buf.nick_name, g_player_profiles[0].name, buf.nick_name_length * 2);
         g_owner_language = buf.language;
         OS_GetMacAddress(g_download_play_mac_addresses[0]);
         OS_GetMacAddress(g_player_mac_addresses);

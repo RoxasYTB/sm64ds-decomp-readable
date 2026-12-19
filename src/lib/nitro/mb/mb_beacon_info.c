@@ -34,15 +34,15 @@ extern u16 MBi_GetTgid(void);
 extern u8 MBi_GetAttribute(void);
 
 typedef struct MbBeaconSendStatus {
-    MBGameInfo* gameInfoListTop;
-    MBGameInfo* nowGameInfop;
+    MBGameInfo* game_info_list_top;
+    MBGameInfo* now_game_infop;
     u8* srcp;
     u8 state;
     u8 seqNoFixed;
     u8 seqNoVolat;
-    u8 fragmentNo;
-    u8 fragmentMaxNum;
-    u8 beaconNo;
+    u8 fragment_no;
+    u8 fragment_max_num;
+    u8 beacon_no;
 } MbBeaconSendStatus;
 
 typedef struct MbBeacon {
@@ -51,12 +51,12 @@ typedef struct MbBeacon {
     u8 fileNo : 6;
     u8 seqNoFixed;
     u8 seqNoVolat;
-    u8 beaconNo;
+    u8 beacon_no;
     union {
         struct {
             u16 sum;
-            u8 fragmentNo;
-            u8 fragmentMaxNum;
+            u8 fragment_no;
+            u8 fragment_max_num;
             u8 size;
             u8 rsv;
             u8 data[0x62];
@@ -72,14 +72,14 @@ typedef struct MbBeacon {
     } data;
 } MbBeacon;
 
-typedef char MbBeacon_size_must_be_0x70[sizeof(MbBeacon) == 0x70 ? 1 : -1];
+typedef char MbBeaconSizeMustBe0x70[sizeof(MbBeacon) == 0x70 ? 1 : -1];
 
 extern MbBeaconSendStatus mbss;
 
 extern MbBeacon bsendBuf;
 
 void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent);
-int MBi_ReadIconInfo(const char* filePathp, char* iconp, int char_flag);
+int MBi_ReadIconInfo(const char* file_pathp, char* iconp, int char_flag);
 void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s);
 int mystrlen(const u16* str);
 void MB_AddGameInfo(MBGameInfo* n);
@@ -122,7 +122,7 @@ void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent)
     info->volat.broadcastedPlayerFlag = 1;
 }
 
-int MBi_ReadIconInfo(const char* filePathp, char* iconp, int char_flag)
+int MBi_ReadIconInfo(const char* file_pathp, char* iconp, int char_flag)
 {
     FSFile file;
     int sz;
@@ -132,12 +132,12 @@ int MBi_ReadIconInfo(const char* filePathp, char* iconp, int char_flag)
     if (char_flag)
         iconp += MB_ICON_PLTT_SIZE;
 
-    if (filePathp == 0)
+    if (file_pathp == 0)
         return 0;
 
     FS_InitFile(&file);
 
-    if (FS_OpenFile(&file, filePathp) == 0)
+    if (FS_OpenFile(&file, file_pathp) == 0)
         return 0;
 
     param = FS_GetLength(&file);
@@ -180,9 +180,9 @@ int mystrlen(const u16* str)
 
 void MB_AddGameInfo(MBGameInfo* n)
 {
-    MBGameInfo* p = mbss.gameInfoListTop;
+    MBGameInfo* p = mbss.game_info_list_top;
     if (p == 0) {
-        mbss.gameInfoListTop = n;
+        mbss.game_info_list_top = n;
     } else {
         while (p->nextp != 0) {
             p = p->nextp;
@@ -194,8 +194,8 @@ void MB_AddGameInfo(MBGameInfo* n)
 
 void MB_InitSendGameInfoStatus(void)
 {
-    mbss.gameInfoListTop = 0;
-    mbss.nowGameInfop = 0;
+    mbss.game_info_list_top = 0;
+    mbss.now_game_infop = 0;
     mbss.state = 1;
     MBi_ClearSendStatus();
 }
@@ -204,9 +204,9 @@ void MBi_ClearSendStatus(void)
 {
     mbss.seqNoFixed = 0;
     mbss.seqNoVolat = 0;
-    mbss.fragmentNo = 0;
-    mbss.fragmentMaxNum = 0;
-    mbss.beaconNo = 0;
+    mbss.fragment_no = 0;
+    mbss.fragment_max_num = 0;
+    mbss.beacon_no = 0;
 }
 
 void MB_SendGameInfoBeacon(void)
@@ -238,22 +238,22 @@ void MB_SendGameInfoBeacon(void)
 
 int MBi_ReadyBeaconSendStatus(void)
 {
-    MBGameInfo* sel = mbss.gameInfoListTop;
+    MBGameInfo* sel = mbss.game_info_list_top;
     MBGameInfo* p;
     MBGameInfo* res;
 
     if (sel == 0)
         return 0;
 
-    p = mbss.nowGameInfop;
+    p = mbss.now_game_infop;
     if (p == 0 || (p = p->nextp) == 0)
         res = sel;
     else
         res = p;
-    mbss.nowGameInfop = res;
+    mbss.now_game_infop = res;
 
     MBi_ClearSendStatus();
-    mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
+    mbss.seqNoVolat = mbss.now_game_infop->seqNoVolat;
     mbss.state = MB_BEACON_INIT_FIXED;
     return 1;
 }
@@ -263,12 +263,12 @@ void MBi_InitSendFixedBeacon(void)
     MBGameInfo* p;
     if (mbss.state != MB_BEACON_INIT_FIXED)
         return;
-    p = mbss.nowGameInfop;
+    p = mbss.now_game_infop;
     if (p->dataAttr == 0) {
-        mbss.fragmentMaxNum = MB_FIXED_FRAGMENTS_WITH_ICON;
+        mbss.fragment_max_num = MB_FIXED_FRAGMENTS_WITH_ICON;
         mbss.srcp = (u8*)p;
     } else {
-        mbss.fragmentMaxNum = MB_FIXED_FRAGMENTS_NO_ICON;
+        mbss.fragment_max_num = MB_FIXED_FRAGMENTS_NO_ICON;
         mbss.srcp = (u8*)&p->fixed.parent;
     }
     mbss.state = MB_BEACON_SEND_FIXED;
@@ -279,7 +279,7 @@ void MBi_SendFixedBeacon(void)
     volatile u16 v;
 
     {
-        u8* p = (u8*)mbss.nowGameInfop;
+        u8* p = (u8*)mbss.now_game_infop;
         u8* cur = mbss.srcp;
         unsigned lim = (unsigned)p + MB_FIXED_SEND_SIZE;
         unsigned nxt = (unsigned)cur + MB_FIXED_FRAGMENT_SIZE;
@@ -297,18 +297,18 @@ void MBi_SendFixedBeacon(void)
     }
     MI_CpuCopy16(mbss.srcp, bsendBuf.data.fixed.data, bsendBuf.data.fixed.size);
 
-    bsendBuf.data.fixed.fragmentNo = mbss.fragmentNo;
-    bsendBuf.data.fixed.fragmentMaxNum = mbss.fragmentMaxNum;
-    bsendBuf.dataAttr = mbss.nowGameInfop->dataAttr;
-    bsendBuf.seqNoFixed = mbss.nowGameInfop->seqNoFixed;
+    bsendBuf.data.fixed.fragment_no = mbss.fragment_no;
+    bsendBuf.data.fixed.fragment_max_num = mbss.fragment_max_num;
+    bsendBuf.dataAttr = mbss.now_game_infop->dataAttr;
+    bsendBuf.seqNoFixed = mbss.now_game_infop->seqNoFixed;
     bsendBuf.seqNoVolat = mbss.seqNoVolat;
-    bsendBuf.ggid = mbss.nowGameInfop->ggid;
-    bsendBuf.fileNo = mbss.nowGameInfop->fileNo;
-    bsendBuf.beaconNo = mbss.beaconNo++;
+    bsendBuf.ggid = mbss.now_game_infop->ggid;
+    bsendBuf.fileNo = mbss.now_game_infop->fileNo;
+    bsendBuf.beacon_no = mbss.beacon_no++;
     bsendBuf.data.fixed.sum = 0;
     bsendBuf.data.fixed.sum = MBi_calc_cksum(&bsendBuf.data.fixed.sum, MB_BEACON_SUM_SIZE);
 
-    if (++mbss.fragmentNo < mbss.fragmentMaxNum)
+    if (++mbss.fragment_no < mbss.fragment_max_num)
         mbss.srcp += MB_FIXED_FRAGMENT_SIZE;
     else
         mbss.state = MB_BEACON_INIT_VOLAT;
@@ -326,8 +326,8 @@ void MBi_SendFixedBeacon(void)
 
 void MBi_InitSendVolatBeacon(void)
 {
-    mbss.nowGameInfop->volat.broadcastedPlayerFlag = 1;
-    mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
+    mbss.now_game_infop->volat.broadcastedPlayerFlag = 1;
+    mbss.seqNoVolat = mbss.now_game_infop->seqNoVolat;
     mbss.state = MB_BEACON_SEND_VOLAT;
 }
 
@@ -344,19 +344,19 @@ void MBi_SendVolatBeacon(void)
     u16 c;
     u8 seq;
 
-    if (mbss.seqNoVolat != mbss.nowGameInfop->seqNoVolat) {
+    if (mbss.seqNoVolat != mbss.now_game_infop->seqNoVolat) {
         MBi_InitSendVolatBeacon();
     }
 
-    ptr = mbss.nowGameInfop;
+    ptr = mbss.now_game_infop;
     bsendBuf.dataAttr = MB_DATA_ATTR_VOLATILE;
     bsendBuf.seqNoFixed = ptr->seqNoFixed;
     bsendBuf.seqNoVolat = mbss.seqNoVolat;
     bsendBuf.ggid = ptr->ggid;
     bsendBuf.fileNo = ptr->fileNo;
-    seq = mbss.beaconNo;
-    mbss.beaconNo = seq + 1;
-    bsendBuf.beaconNo = seq;
+    seq = mbss.beacon_no;
+    mbss.beacon_no = seq + 1;
+    bsendBuf.beacon_no = seq;
     bsendBuf.data.volat.nowPlayerNum = ptr->volat.nowPlayerNum;
     bsendBuf.data.volat.nowPlayerFlag = ptr->volat.nowPlayerFlag;
     bsendBuf.data.volat.changePlayerFlag = ptr->volat.changePlayerFlag;
@@ -364,16 +364,16 @@ void MBi_SendVolatBeacon(void)
     zero = 0;
     MI_CpuFill16(bsendBuf.data.volat.member, zero, MB_VOLAT_MEMBERS_PER_BEACON * sizeof(MBUserInfo));
 
-    ptr = mbss.nowGameInfop;
+    ptr = mbss.now_game_infop;
     mask = ptr->volat.broadcastedPlayerFlag ^ ptr->volat.nowPlayerFlag;
     count = 0;
     dst = bsendBuf.data.volat.member[0];
     for (i = 0; i < MB_MAX_CHILDREN; i++) {
         if (mask & MB_CHILD_FLAG(i)) {
-            MI_CpuCopy16(&mbss.nowGameInfop->volat.member[i], dst, sizeof(MBUserInfo));
+            MI_CpuCopy16(&mbss.now_game_infop->volat.member[i], dst, sizeof(MBUserInfo));
             count++;
             dst += sizeof(MBUserInfo);
-            mbss.nowGameInfop->volat.broadcastedPlayerFlag |= MB_CHILD_FLAG(i);
+            mbss.now_game_infop->volat.broadcastedPlayerFlag |= MB_CHILD_FLAG(i);
             if (count == MB_VOLAT_MEMBERS_PER_BEACON) {
                 break;
             }
@@ -387,7 +387,7 @@ void MBi_SendVolatBeacon(void)
     bsendBuf.data.volat.sum = 0;
     bsendBuf.data.volat.sum = MBi_calc_cksum(&bsendBuf.data.volat.sum, MB_BEACON_SUM_SIZE);
 
-    ptr = mbss.nowGameInfop;
+    ptr = mbss.now_game_infop;
     if (ptr->volat.broadcastedPlayerFlag == ptr->volat.nowPlayerFlag) {
         mbss.state = 1;
     }

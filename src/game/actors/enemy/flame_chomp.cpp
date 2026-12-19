@@ -97,7 +97,7 @@ int daKrpa_c::init_resources()
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
 
     dBgCh_Gnd ground;
     ground.set_obj_and_pos(m_pos, this);

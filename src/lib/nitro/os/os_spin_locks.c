@@ -48,72 +48,72 @@ void OS_InitLock(void)
     OS_TryLockByWord(OS_LOCK_ID_KEPT, lockp, 0);
 }
 
-s32 OSi_DoLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void), u32 disableFiq)
+s32 OSi_DoLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrl_funcp)(void), u32 disable_fiq)
 {
-    s32 lastLockFlag;
+    s32 last_lock_flag;
 
-    while ((lastLockFlag = OSi_DoTryLockByWord(lockID, lockp, ctrlFuncp, disableFiq)) > 0) {
+    while ((last_lock_flag = OSi_DoTryLockByWord(lockID, lockp, ctrl_funcp, disable_fiq)) > 0) {
         OSi_WaitByLoop();
     }
 
-    return lastLockFlag;
+    return last_lock_flag;
 }
 
-s32 OS_TryLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void))
+s32 OS_TryLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrl_funcp)(void))
 {
-    return OSi_DoLockByWord(lockID, lockp, ctrlFuncp, 0);
+    return OSi_DoLockByWord(lockID, lockp, ctrl_funcp, 0);
 }
 
-s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void), u32 disableFiq)
+s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord* lockp, void (*ctrl_funcp)(void), u32 disable_fiq)
 {
-    OSIntrMode lastIntrMode;
+    OSIntrMode last_intr_mode;
 
     if (lockID != lockp->ownerID) {
         return OS_UNLOCK_NOT_OWNER;
     }
 
-    lastIntrMode = disableFiq ? OS_DisableInterrupts_IrqAndFiq() : OS_DisableInterrupts();
+    last_intr_mode = disable_fiq ? OS_DisableInterrupts_IrqAndFiq() : OS_DisableInterrupts();
 
     lockp->ownerID = 0;
-    if (ctrlFuncp) {
-        ctrlFuncp();
+    if (ctrl_funcp) {
+        ctrl_funcp();
     }
     lockp->lockFlag = 0;
 
-    if (disableFiq) {
-        OS_RestoreInterrupts_IrqAndFiq(lastIntrMode);
+    if (disable_fiq) {
+        OS_RestoreInterrupts_IrqAndFiq(last_intr_mode);
     } else {
-        OS_RestoreInterrupts(lastIntrMode);
+        OS_RestoreInterrupts(last_intr_mode);
     }
 
     return 0;
 }
 
-s32 OS_UnlockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void))
+s32 OS_UnlockByWord(u16 lockID, OSLockWord* lockp, void (*ctrl_funcp)(void))
 {
-    return OSi_DoUnlockByWord(lockID, lockp, ctrlFuncp, 0);
+    return OSi_DoUnlockByWord(lockID, lockp, ctrl_funcp, 0);
 }
 
-s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void), u32 disableFiq)
+s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrl_funcp)(void), u32 disable_fiq)
 {
-    OSIntrMode lastIntrMode = disableFiq ? OS_DisableInterrupts_IrqAndFiq() : OS_DisableInterrupts();
+    OSIntrMode last_intr_mode = disable_fiq ? OS_DisableInterrupts_IrqAndFiq() : OS_DisableInterrupts();
 
-    s32 lastLockFlag = MI_SwapWord(lockID, &lockp->lockFlag);
+    s32 last_lock_flag = MI_SwapWord(lockID, &lockp->lockFlag);
 
-    if (!lastLockFlag) {
-        if (ctrlFuncp) {
-            ctrlFuncp();
+    if (!last_lock_flag) {
+        if (ctrl_funcp) {
+            ctrl_funcp();
         }
         lockp->ownerID = lockID;
     }
 
-    if (disableFiq) {
-        OS_RestoreInterrupts_IrqAndFiq(lastIntrMode);
+    if (disable_fiq) {
+        OS_RestoreInterrupts_IrqAndFiq(last_intr_mode);
     } else {
-        OS_RestoreInterrupts(lastIntrMode);
+        OS_RestoreInterrupts(last_intr_mode);
     }
 
-    return lastLockFlag;
+    return last_lock_flag;
 }
 
 s32 OS_UnlockCartridge(u16 lockID)

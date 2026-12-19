@@ -21,23 +21,23 @@ static inline void FX_InvAsyncImm(fx32 denom)
 }
 
 void G3i_PerspectiveW_(
-        fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW, int draw, Matrix4x3* mtxp
+        fx32 fovy_sin, fx32 fovy_cos, fx32 aspect, fx32 n, fx32 f, fx32 scale_w, int draw, Matrix4x3* mtxp
 )
 {
     MtxFx44* mtx = (MtxFx44*)mtxp;
-    fx32 fovyCot;
+    fx32 fovy_cot;
     volatile s32* port;
-    fx32 xScale;
-    fx64c invNearMinusFar;
-    fx32 zScale;
-    fx32 nearFar2;
-    fx32 wScale;
+    fx32 x_scale;
+    fx64c inv_near_minus_far;
+    fx32 z_scale;
+    fx32 near_far2;
+    fx32 w_scale;
 
-    fovyCot = FX_Div(fovyCos, fovySin);
-    if (scaleW != FX32_ONE)
-        fovyCot = fovyCot * scaleW / FX32_ONE;
+    fovy_cot = FX_Div(fovy_cos, fovy_sin);
+    if (scale_w != FX32_ONE)
+        fovy_cot = fovy_cot * scale_w / FX32_ONE;
 
-    FX_DivAsyncImm(fovyCot, aspect);
+    FX_DivAsyncImm(fovy_cot, aspect);
     if (draw) {
         reg_G3_MTX_MODE = GX_MTXMODE_PROJECTION;
         port = &reg_G3_MTX_LOAD_4x4;
@@ -51,86 +51,86 @@ void G3i_PerspectiveW_(
         mtx->m[1][3] = 0;
         mtx->m[2][0] = 0;
         mtx->m[2][1] = 0;
-        mtx->m[2][3] = -scaleW;
+        mtx->m[2][3] = -scale_w;
         mtx->m[3][0] = 0;
         mtx->m[3][1] = 0;
         mtx->m[3][3] = 0;
     }
-    xScale = FX_GetDivResult();
+    x_scale = FX_GetDivResult();
     FX_InvAsyncImm(n - f);
     if (draw) {
-        *port = xScale;
+        *port = x_scale;
         *port = 0;
         *port = 0;
         *port = 0;
         *port = 0;
-        *port = fovyCot;
+        *port = fovy_cot;
         *port = 0;
         *port = 0;
         *port = 0;
         *port = 0;
     }
     if (mtx) {
-        mtx->m[0][0] = xScale;
-        mtx->m[1][1] = fovyCot;
+        mtx->m[0][0] = x_scale;
+        mtx->m[1][1] = fovy_cot;
     }
-    invNearMinusFar = FX_GetDivResultFx64c();
-    if (scaleW != FX32_ONE)
-        invNearMinusFar = invNearMinusFar * scaleW / FX32_ONE;
-    zScale = (((f + n) * invNearMinusFar + G3I_ROUND_HALF_32) >> 32);
-    nearFar2 = FX_MUL(n << 1, f);
-    wScale = ((invNearMinusFar * nearFar2 + G3I_ROUND_HALF_32) >> 32);
+    inv_near_minus_far = FX_GetDivResultFx64c();
+    if (scale_w != FX32_ONE)
+        inv_near_minus_far = inv_near_minus_far * scale_w / FX32_ONE;
+    z_scale = (((f + n) * inv_near_minus_far + G3I_ROUND_HALF_32) >> 32);
+    near_far2 = FX_MUL(n << 1, f);
+    w_scale = ((inv_near_minus_far * near_far2 + G3I_ROUND_HALF_32) >> 32);
     if (draw) {
-        *port = zScale;
-        *port = -scaleW;
+        *port = z_scale;
+        *port = -scale_w;
         *port = 0;
         *port = 0;
-        *port = wScale;
+        *port = w_scale;
         *port = 0;
     }
     if (mtx) {
-        mtx->m[2][2] = zScale;
-        mtx->m[3][2] = wScale;
+        mtx->m[2][2] = z_scale;
+        mtx->m[3][2] = w_scale;
     }
 }
 
 void G3i_LookAt_(const VecFx32* camPos, const VecFx32* camUp, const VecFx32* target, int draw, MtxFx43* mtx)
 {
-    VecFx32 vLook;
-    VecFx32 vRight;
-    VecFx32 vUp;
+    VecFx32 v_look;
+    VecFx32 v_right;
+    VecFx32 v_up;
     fx32 tx;
     fx32 ty;
     fx32 tz;
     volatile s32* port;
 
-    vLook.x = camPos->x - target->x;
-    vLook.y = camPos->y - target->y;
-    vLook.z = camPos->z - target->z;
-    VEC_Normalize(&vLook, &vLook);
+    v_look.x = camPos->x - target->x;
+    v_look.y = camPos->y - target->y;
+    v_look.z = camPos->z - target->z;
+    VEC_Normalize(&v_look, &v_look);
 
-    VEC_CrossProduct(camUp, &vLook, &vRight);
-    VEC_Normalize(&vRight, &vRight);
+    VEC_CrossProduct(camUp, &v_look, &v_right);
+    VEC_Normalize(&v_right, &v_right);
 
-    VEC_CrossProduct(&vLook, &vRight, &vUp);
+    VEC_CrossProduct(&v_look, &v_right, &v_up);
 
     if (draw) {
         reg_G3_MTX_MODE = GX_MTXMODE_POSITION_VECTOR;
         port = &reg_G3_MTX_LOAD_4x3;
-        *port = vRight.x;
-        *port = vUp.x;
-        *port = vLook.x;
-        *port = vRight.y;
-        *port = vUp.y;
-        *port = vLook.y;
-        *port = vRight.z;
-        *port = vUp.z;
-        *port = vLook.z;
+        *port = v_right.x;
+        *port = v_up.x;
+        *port = v_look.x;
+        *port = v_right.y;
+        *port = v_up.y;
+        *port = v_look.y;
+        *port = v_right.z;
+        *port = v_up.z;
+        *port = v_look.z;
     }
 
-    tx = -VEC_DotProduct(camPos, &vRight);
-    ty = -VEC_DotProduct(camPos, &vUp);
-    tz = -VEC_DotProduct(camPos, &vLook);
+    tx = -VEC_DotProduct(camPos, &v_right);
+    ty = -VEC_DotProduct(camPos, &v_up);
+    tz = -VEC_DotProduct(camPos, &v_look);
 
     if (draw) {
         *port = tx;
@@ -142,15 +142,15 @@ void G3i_LookAt_(const VecFx32* camPos, const VecFx32* camUp, const VecFx32* tar
         return;
     }
 
-    mtx->m[0][0] = vRight.x;
-    mtx->m[0][1] = vUp.x;
-    mtx->m[0][2] = vLook.x;
-    mtx->m[1][0] = vRight.y;
-    mtx->m[1][1] = vUp.y;
-    mtx->m[1][2] = vLook.y;
-    mtx->m[2][0] = vRight.z;
-    mtx->m[2][1] = vUp.z;
-    mtx->m[2][2] = vLook.z;
+    mtx->m[0][0] = v_right.x;
+    mtx->m[0][1] = v_up.x;
+    mtx->m[0][2] = v_look.x;
+    mtx->m[1][0] = v_right.y;
+    mtx->m[1][1] = v_up.y;
+    mtx->m[1][2] = v_look.y;
+    mtx->m[2][0] = v_right.z;
+    mtx->m[2][1] = v_up.z;
+    mtx->m[2][2] = v_look.z;
     mtx->m[3][0] = tx;
     mtx->m[3][1] = ty;
     mtx->m[3][2] = tz;

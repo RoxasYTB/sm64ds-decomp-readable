@@ -222,12 +222,12 @@ void dScStarSel_c::render_coin_score()
     for (i = STAR_SEL_NUM_DIGITS - 1; i >= 0; i--) {
         signed char d = m_digits[i];
         if (d >= 0) {
-            OAM::Render(0, OAM::NUMBERS[d], x, STAR_SEL_COIN_ROW_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+            g_oam::Render(0, g_oam::g_numbers[d], x, STAR_SEL_COIN_ROW_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
             x -= STAR_SEL_DIGIT_WIDTH;
         }
     }
-    OAM::Render(0, &OAM::TIMES, x, STAR_SEL_COIN_ROW_Y + STAR_SEL_TIMES_DY, -1, -1, 0);
-    OAM::Render(0, &OAM::COIN, x - STAR_SEL_ICON_DX, STAR_SEL_COIN_ROW_Y, -1, -1, 0);
+    g_oam::Render(0, &g_oam::g_times, x, STAR_SEL_COIN_ROW_Y + STAR_SEL_TIMES_DY, -1, -1, 0);
+    g_oam::Render(0, &g_oam::COIN, x - STAR_SEL_ICON_DX, STAR_SEL_COIN_ROW_Y, -1, -1, 0);
 }
 
 void dScStarSel_c::render_star_count()
@@ -247,14 +247,14 @@ void dScStarSel_c::render_star_count()
         do {
             signed char d = m_digits[i];
             if (d >= 0) {
-                OAM::Render(0, OAM::NUMBERS[d], x, y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+                g_oam::Render(0, g_oam::g_numbers[d], x, y, STAR_SEL_DIGIT_PALETTE, -1, 0);
                 x -= STAR_SEL_DIGIT_WIDTH;
             }
             i--;
         } while (i >= 0);
     }
-    OAM::Render(0, &OAM::TIMES, x, y + STAR_SEL_TIMES_DY, -1, -1, 0);
-    OAM::Render(0, &OAM::POWER_STAR, x - STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
+    g_oam::Render(0, &g_oam::g_times, x, y + STAR_SEL_TIMES_DY, -1, -1, 0);
+    g_oam::Render(0, &g_oam::g_power_star, x - STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
 }
 
 void dScStarSel_c::calculate_digits(int value)
@@ -285,8 +285,10 @@ void dScStarSel_c::render_life_count()
         x = STAR_SEL_LIFE_X;
         y = STAR_SEL_COUNTER_Y;
     }
-    OAM::Render(0, OAM::LIFE_ICONS[m_life_icon], x, y + STAR_SEL_TIMES_DY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    OAM::Render(0, &OAM::TIMES, x + STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
+    g_oam::Render(
+            0, g_oam::g_life_icons[m_life_icon], x, y + STAR_SEL_TIMES_DY, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+    );
+    g_oam::Render(0, &g_oam::g_times, x + STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
     calculate_digits((unsigned short)g_num_lives);
     {
         int i = 0;
@@ -294,7 +296,7 @@ void dScStarSel_c::render_life_count()
         do {
             signed char d = m_digits[i];
             if (d >= 0) {
-                OAM::Render(0, OAM::NUMBERS[d], x, y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+                g_oam::Render(0, g_oam::g_numbers[d], x, y, STAR_SEL_DIGIT_PALETTE, -1, 0);
                 x += STAR_SEL_DIGIT_WIDTH;
             }
             i++;
@@ -426,9 +428,9 @@ s32 dScStarSel_c::Render()
         level_num = sublevel_to_level(g_next_sublevel) + 1;
         if (level_num <= STAR_SEL_LAST_LEVEL_NUMBER) {
             if (level_num >= STAR_SEL_TWO_DIGIT_LEVEL) {
-                OAM::Render(
+                g_oam::Render(
                         0,
-                        OAM::NUMBERS[level_num / STAR_SEL_TWO_DIGIT_LEVEL],
+                        g_oam::g_numbers[level_num / STAR_SEL_TWO_DIGIT_LEVEL],
                         num_x = STAR_SEL_LEVEL_NUM_X_TWO_DIGITS,
                         STAR_SEL_LEVEL_NUM_Y,
                         STAR_SEL_DIGIT_PALETTE,
@@ -439,9 +441,9 @@ s32 dScStarSel_c::Render()
             } else {
                 num_x = STAR_SEL_LEVEL_NUM_X;
             }
-            OAM::Render(
+            g_oam::Render(
                     0,
-                    OAM::NUMBERS[level_num % STAR_SEL_TWO_DIGIT_LEVEL],
+                    g_oam::g_numbers[level_num % STAR_SEL_TWO_DIGIT_LEVEL],
                     num_x,
                     STAR_SEL_LEVEL_NUM_Y,
                     STAR_SEL_DIGIT_PALETTE,
@@ -490,27 +492,29 @@ s32 dScStarSel_c::Render()
         for (i = 0; i < m_plate_count; i++) {
             if ((m_plate_mask >> i) & 1) {
                 if (i == m_selected_plate) {
-                    OAM::render_sub(&g_star_sel_plate_mark_selected, m_plate_x[i], STAR_SEL_PLATE_MARK_Y);
+                    g_oam::render_sub(&g_star_sel_plate_mark_selected, m_plate_x[i], STAR_SEL_PLATE_MARK_Y);
                 } else {
-                    OAM::render_sub(&g_star_sel_plate_mark_unselected, m_plate_x[i], STAR_SEL_PLATE_MARK_Y);
+                    g_oam::render_sub(&g_star_sel_plate_mark_unselected, m_plate_x[i], STAR_SEL_PLATE_MARK_Y);
                 }
             }
-            OAM::Render(0, g_star_sel_plate_numbers[i], m_plate_x[i], STAR_SEL_PLATE_NUMBER_Y, -1, -1, 0);
+            g_oam::Render(0, g_star_sel_plate_numbers[i], m_plate_x[i], STAR_SEL_PLATE_NUMBER_Y, -1, -1, 0);
         }
 
         if (m_cursor_shown != STAR_SEL_POINTER_HIDDEN) {
             if (m_cursor_target == STAR_SEL_CURSOR_PLATES) {
-                OAM::render_sub(&OAM::POINTER_DOWN, m_plate_x[m_selected_plate], STAR_SEL_PLATE_POINTER_Y);
+                g_oam::render_sub(
+                        &g_oam::g_pointer_down, m_plate_x[m_selected_plate], STAR_SEL_PLATE_POINTER_Y
+                );
             } else if (m_cursor_target == STAR_SEL_CURSOR_CHARS) {
                 int slot = get_cursor_character();
-                OAM::render_sub(
-                        &OAM::POINTER_RIGHT,
+                g_oam::render_sub(
+                        &g_oam::g_pointer_right,
                         m_char_x[slot] - STAR_SEL_CHAR_POINTER_DX,
                         m_char_y[slot] - STAR_SEL_CHAR_POINTER_DY
                 );
             } else {
-                OAM::render_sub(
-                        &OAM::POINTER_RIGHT, STAR_SEL_FACE_POINTER_X, m_face_y + STAR_SEL_FACE_POINTER_DY
+                g_oam::render_sub(
+                        &g_oam::g_pointer_right, STAR_SEL_FACE_POINTER_X, m_face_y + STAR_SEL_FACE_POINTER_DY
                 );
             }
         }
@@ -564,9 +568,9 @@ s32 dScStarSel_c::Render()
 
         switch (g_save_block.file.m_character) {
             case SEL_CHAR_MARIO:
-                OAM::Render(
+                g_oam::Render(
                         1,
-                        OAM::PLAYER_SELECT_MARIO,
+                        g_oam::g_player_select_mario,
                         STAR_SEL_FACE_X,
                         m_face_y,
                         -1,
@@ -578,9 +582,9 @@ s32 dScStarSel_c::Render()
                 );
                 break;
             case SEL_CHAR_LUIGI:
-                OAM::Render(
+                g_oam::Render(
                         1,
-                        OAM::PLAYER_SELECT_LUIGI,
+                        g_oam::g_player_select_luigi,
                         STAR_SEL_FACE_X,
                         m_face_y,
                         -1,
@@ -592,9 +596,9 @@ s32 dScStarSel_c::Render()
                 );
                 break;
             case SEL_CHAR_WARIO:
-                OAM::Render(
+                g_oam::Render(
                         1,
-                        OAM::PLAYER_SELECT_WARIO,
+                        g_oam::g_player_select_wario,
                         STAR_SEL_FACE_X,
                         m_face_y,
                         -1,
@@ -606,9 +610,9 @@ s32 dScStarSel_c::Render()
                 );
                 break;
             case SEL_CHAR_YOSHI:
-                OAM::Render(
+                g_oam::Render(
                         1,
-                        OAM::PLAYER_SELECT_YOSHI,
+                        g_oam::g_player_select_yoshi,
                         STAR_SEL_FACE_X,
                         m_face_y,
                         -1,
@@ -627,7 +631,7 @@ s32 dScStarSel_c::Render()
                         if (m_anim_mode == STAR_SEL_ANIM_CHARACTER) {
                             if (i == get_cursor_character()) {
                                 if (m_anim_flip == 0) {
-                                    OAM::Render(
+                                    g_oam::Render(
                                             1,
                                             g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS],
                                             m_char_x[i],
@@ -639,7 +643,7 @@ s32 dScStarSel_c::Render()
                                             0,
                                             -1
                                     );
-                                    OAM::Render(
+                                    g_oam::Render(
                                             1,
                                             g_star_sel_char_sprites[m_char_sprite[i]],
                                             m_char_x[i],
@@ -652,7 +656,7 @@ s32 dScStarSel_c::Render()
                                             -1
                                     );
                                 } else {
-                                    OAM::Render(
+                                    g_oam::Render(
                                             1,
                                             g_star_sel_char_sprites[m_char_sprite[i ^ ((i != 0) ? 3 : 0)]],
                                             m_char_x[i],
@@ -666,7 +670,7 @@ s32 dScStarSel_c::Render()
                                     );
                                 }
                             } else if (m_idle_icon_scale != 0) {
-                                OAM::Render(
+                                g_oam::Render(
                                         1,
                                         g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS],
                                         m_char_x[i],
@@ -678,7 +682,7 @@ s32 dScStarSel_c::Render()
                                         0,
                                         -1
                                 );
-                                OAM::Render(
+                                g_oam::Render(
                                         1,
                                         g_star_sel_char_sprites[m_char_sprite[i]],
                                         m_char_x[i],
@@ -692,12 +696,12 @@ s32 dScStarSel_c::Render()
                                 );
                             }
                         } else {
-                            OAM::render_sub(
+                            g_oam::render_sub(
                                     g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS],
                                     m_char_x[i],
                                     press_y + m_char_y[i]
                             );
-                            OAM::render_sub(
+                            g_oam::render_sub(
                                     g_star_sel_char_sprites[m_char_sprite[i]],
                                     m_char_x[i],
                                     press_y + m_char_y[i]
@@ -710,13 +714,13 @@ s32 dScStarSel_c::Render()
 
         if (m_strip_mode <= 1 || g_save_block.file.m_character != SEL_CHAR_YOSHI) {
             if (sublevel_to_level(g_next_sublevel) <= COURSE_RAINBOW_CRUISE) {
-                OAM::render_sub(
+                g_oam::render_sub(
                         g_star_sel_bottom_bar_main_course,
                         STAR_SEL_FACE_X,
                         (m_prompt_y_offset >> 8) + STAR_SEL_BOTTOM_BAR_Y
                 );
             } else {
-                OAM::render_sub(
+                g_oam::render_sub(
                         g_star_sel_bottom_bar_secret_course,
                         STAR_SEL_FACE_X,
                         (m_prompt_y_offset >> 8) + STAR_SEL_BOTTOM_BAR_Y

@@ -732,7 +732,7 @@ int daGmch_c::init_resources()
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;
     m_state = 1;
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
     update_draw_matrices();
     return 1;
 }

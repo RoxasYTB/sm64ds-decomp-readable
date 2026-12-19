@@ -316,12 +316,12 @@ void GX_SetBankForSubOBJ(int subObj)
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
 }
 
-void GX_SetBankForSubBGExtPltt(int subBgExtPltt)
+void GX_SetBankForSubBGExtPltt(int sub_bg_ext_pltt)
 {
-    gGXState.lcdc = (u16)((gGXState.lcdc | gGXState.sub_bgExtPltt) & ~subBgExtPltt);
-    gGXState.sub_bgExtPltt = subBgExtPltt;
-    if (subBgExtPltt != GX_VRAM_SUB_BGEXTPLTT_NONE) {
-        if (subBgExtPltt == GX_VRAM_SUB_BGEXTPLTT_0123_H) {
+    gGXState.lcdc = (u16)((gGXState.lcdc | gGXState.sub_bgExtPltt) & ~sub_bg_ext_pltt);
+    gGXState.sub_bgExtPltt = sub_bg_ext_pltt;
+    if (sub_bg_ext_pltt != GX_VRAM_SUB_BGEXTPLTT_NONE) {
+        if (sub_bg_ext_pltt == GX_VRAM_SUB_BGEXTPLTT_0123_H) {
             REG_DISPCNT_SUB |= DISPLAY_CONTROL_BG_EXT_PALETTE;
             REG_VRAMCNT_H = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_BG_EXT_PLTT_FROM_H, 0);
         }
@@ -331,12 +331,12 @@ void GX_SetBankForSubBGExtPltt(int subBgExtPltt)
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
 }
 
-void GX_SetBankForSubOBJExtPltt(int subObjExtPltt)
+void GX_SetBankForSubOBJExtPltt(int sub_obj_ext_pltt)
 {
-    gGXState.lcdc = (u16)((gGXState.lcdc | gGXState.sub_objExtPltt) & ~subObjExtPltt);
-    gGXState.sub_objExtPltt = subObjExtPltt;
-    if (subObjExtPltt != GX_VRAM_SUB_OBJEXTPLTT_NONE) {
-        if (subObjExtPltt == GX_VRAM_SUB_OBJEXTPLTT_0_I) {
+    gGXState.lcdc = (u16)((gGXState.lcdc | gGXState.sub_objExtPltt) & ~sub_obj_ext_pltt);
+    gGXState.sub_objExtPltt = sub_obj_ext_pltt;
+    if (sub_obj_ext_pltt != GX_VRAM_SUB_OBJEXTPLTT_NONE) {
+        if (sub_obj_ext_pltt == GX_VRAM_SUB_OBJEXTPLTT_0_I) {
             REG_DISPCNT_SUB |= DISPLAY_CONTROL_OBJ_EXT_PALETTE;
             REG_VRAMCNT_I = GX_VRAMCNT(GX_VRAMCNT_MST_SUB_OBJ_EXT_PLTT_FROM_I, 0);
         }

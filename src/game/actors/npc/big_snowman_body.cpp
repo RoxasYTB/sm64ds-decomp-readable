@@ -128,7 +128,7 @@ int daBgSnmBdy_c::init_resources()
     m_unused_timer = SNM_BDY_UNUSED_TIMER_START;
     set_state(SNM_BDY_STATE_WAIT);
     m_talk_player = 0;
-    m_shadow_mat = IDENTITY_MATRIX4X3;
+    m_shadow_mat = g_identity_matrix4x3;
     update_model();
     m_path.from_id(param1 & SNM_BDY_PARAM_MASK);
     return 1;

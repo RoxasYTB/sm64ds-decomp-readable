@@ -689,7 +689,7 @@ s32 daEykn_c::init_resources()
     m_target = 0;
     m_circle_timer = CIRCLE_FRAMES;
 
-    m_shadow_mat = IDENTITY_MATRIX4X3;
+    m_shadow_mat = g_identity_matrix4x3;
 
     dBgCh_Gnd ray;
     ray.set_obj_and_pos(m_pos, this);

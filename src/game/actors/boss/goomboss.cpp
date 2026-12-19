@@ -1441,7 +1441,7 @@ void daKuriKing_c::update_shadows()
     if (m_no_shadow != 0)
         return;
 
-    mtx = IDENTITY_MATRIX4X3;
+    mtx = g_identity_matrix4x3;
     for (i = 0; i < KURI_KING_NUM_FEET; i++) {
         height = m_pos.y - m_spawn_pos_y;
         if (height <= FX32_CONST(1.0))
@@ -1863,7 +1863,7 @@ int daKuriKing_c::behavior_vanish()
         this->m_angle.x += DEG(33.75);
     }
 
-    m_shadow_matrices[0] = IDENTITY_MATRIX4X3;
+    m_shadow_matrices[0] = g_identity_matrix4x3;
 
     m_shadow_matrices[0].t.x = this->m_pos.x >> 3;
     m_shadow_matrices[0].t.y = this->m_pos.y >> 3;

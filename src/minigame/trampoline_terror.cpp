@@ -458,13 +458,13 @@ void dScMgTrampoline2_c::StatePlay()
     if (m_script_done == 0) {
         const Trampoline2WaveDef* d = &s_trmp2_spawn_defs[m_pattern];
         int i;
-        Vector3 vecA;
+        Vector3 vec_a;
         for (i = 0; i < d->count; i++) {
-            vecA.x = 0;
-            vecA.y = FX32_ONE;
-            vecA.z = 0;
-            vec3_rotate_z(&vecA, d->angles[i]);
-            TrmpItem::spawn(&d->positions[i], &vecA, d->item_types[i], d->motion_types[i]);
+            vec_a.x = 0;
+            vec_a.y = FX32_ONE;
+            vec_a.z = 0;
+            vec3_rotate_z(&vec_a, d->angles[i]);
+            TrmpItem::spawn(&d->positions[i], &vec_a, d->item_types[i], d->motion_types[i]);
         }
         if (approach_linear(m_pattern, TRMP2_NUM_PATTERNS, 1)) {
             m_script_done = 1;
@@ -475,13 +475,13 @@ void dScMgTrampoline2_c::StatePlay()
             unsigned int rnd = random_int_internal(&g_actor_rng.value) & TRMP2_RAND_MASK;
             const Trampoline2WaveDef* d = &s_trmp2_spawn_defs[(int)((rnd >> 19) * TRMP2_NUM_PATTERNS) >> 12];
             int i;
-            Vector3 vecB;
+            Vector3 vec_b;
             for (i = 0; i < d->count; i++) {
-                vecB.x = 0;
-                vecB.y = FX32_ONE;
-                vecB.z = 0;
-                vec3_rotate_z(&vecB, d->angles[i]);
-                TrmpItem::spawn(&d->positions[i], &vecB, d->item_types[i], d->motion_types[i]);
+                vec_b.x = 0;
+                vec_b.y = FX32_ONE;
+                vec_b.z = 0;
+                vec3_rotate_z(&vec_b, d->angles[i]);
+                TrmpItem::spawn(&d->positions[i], &vec_b, d->item_types[i], d->motion_types[i]);
             }
             m_wave_step = 0;
         } else {

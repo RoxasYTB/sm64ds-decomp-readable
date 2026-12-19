@@ -176,7 +176,7 @@ void daIbl_c::update_wall_and_floor()
 
 void daIbl_c::update_model_matrix()
 {
-    m_model.mat4x3 = IDENTITY_MATRIX4X3;
+    m_model.mat4x3 = g_identity_matrix4x3;
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
     m_model.mat4x3.t.z = m_pos.z >> 3;

@@ -114,7 +114,7 @@ int dScMB_c::graphCallback_c::graph_callback3()
     if (m_owner != 0) {
         ((dScMB_c*)m_owner)->update_fader();
     }
-    OAM::Reset();
+    g_oam::Reset();
 
     if (m_enabled != 0) {
         int language = get_language_index();
@@ -134,8 +134,8 @@ int dScMB_c::graphCallback_c::graph_callback3()
                     y = MB_WAVE_CENTER_Y;
                 }
 
-                OAM::Render(false, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
-                OAM::Render(true, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+                g_oam::Render(false, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+                g_oam::Render(true, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
 
                 if (sprite->attr3 == OAM_ATTR3_LAST)
                     break;
@@ -149,16 +149,16 @@ int dScMB_c::graphCallback_c::graph_callback3()
                     m_still_timer = MB_STILL_FRAMES;
             }
         } else {
-            OAM::Render(0, sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            OAM::render_sub(sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y);
+            g_oam::Render(0, sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            g_oam::render_sub(sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y);
             m_still_timer -= g_frame_step;
             m_spin_angle = 0;
         }
     }
 
     session_draw_link_icon();
-    OAM::Flush();
-    OAM::Load();
+    g_oam::Flush();
+    g_oam::Load();
     return 1;
 }
 

@@ -283,8 +283,8 @@ void MBi_CommParentCallback(u16 type, void* arg)
             }
         } break;
         case MB_CALLBACK_ERROR: {
-            WMCallback* pWmcb = arg;
-            switch (pWmcb->apiid) {
+            WMCallback* p_wmcb = arg;
+            switch (p_wmcb->apiid) {
                 case WM_APIID_INITIALIZE:
                 case WM_APIID_SET_LIFETIME:
                 case WM_APIID_SET_P_PARAM:
@@ -441,7 +441,7 @@ static void MBi_CommParentRecvDataPerChild(void* arg, u16 child)
 
 static void MBi_CommParentRecvData(void* arg)
 {
-    WMMpRecvHeader* mpHeader = arg;
+    WMMpRecvHeader* mp_header = arg;
     u16 i;
     WMMpRecvData* datap;
 
@@ -451,7 +451,7 @@ static void MBi_CommParentRecvData(void* arg)
     }
 
     for (i = 1; i <= WM_NUM_MAX_CHILD; ++i) {
-        datap = WM_ReadMPData(mpHeader, i);
+        datap = WM_ReadMPData(mp_header, i);
 
         if (datap != NULL) {
             if (datap->length == MB_MSG_LEN_NONE) {

@@ -145,10 +145,10 @@ void Ov007Figure::aim_particles()
             }
             sys->emitInterval = (((frames << 2) >> 12) + 1);
             sys->callbackVelocity = vel;
-            sys->stopGenerate = 0;
+            sys->stop_generate = 0;
             *(Vec3Words*)&sys->position = *(Vec3Words*)pos;
         } else {
-            sys->stopGenerate = 1;
+            sys->stop_generate = 1;
         }
     }
 }

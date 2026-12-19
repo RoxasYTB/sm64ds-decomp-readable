@@ -16,7 +16,7 @@ typedef struct OSiAlarmQueue {
     OSAlarm* tail;
 } OSiAlarmQueue;
 
-extern void OSi_SetTimerReserved(int timerNum);
+extern void OSi_SetTimerReserved(int timer_num);
 
 u16 OSi_UseAlarm;
 OSiAlarmQueue OSi_AlarmQueue;
@@ -29,18 +29,18 @@ void OSi_SetTimer(OSAlarm* alarm)
 {
     long long tick;
     long long delta;
-    u16 timerCount;
+    u16 timer_count;
     tick = OS_GetTick();
     REG_TM1CNT_H = 0;
     delta = alarm->fire - tick;
     OSi_EnterTimerCallback(1, OSi_AlarmHandler, 0);
     if (delta < 0)
-        timerCount = OS_ALARM_TIMER_OVERDUE;
+        timer_count = OS_ALARM_TIMER_OVERDUE;
     else if (delta < OS_ALARM_TIMER_RANGE)
-        timerCount = (u16) ~(u32)delta;
+        timer_count = (u16) ~(u32)delta;
     else
-        timerCount = 0;
-    REG_TM1CNT_L = timerCount;
+        timer_count = 0;
+    REG_TM1CNT_L = timer_count;
     REG_TM1CNT_H = OSi_TICK_TIMERCONTROL;
     OS_EnableIrqMask(OS_IE_TIMER1);
 }
