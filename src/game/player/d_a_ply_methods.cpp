@@ -1045,6 +1045,17 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define PLAYER_HEALTH_FULL                     0x880 /* gPlayerHealth with the meter full (eight wedges) */
+#define TALK_ARG_FIELD_MASK                    3 /* mStateArg of St_Talk: two 2-bit fields */
+#define TALK_ARG_CAMERA_SHIFT                  2 /* mStateArg of St_Talk: camera mode field position (the low field is the after-message action) */
+#define TALK_AFTER_END                         0 /* after the message: end the talk */
+#define TALK_AFTER_HELD_BY_ACTOR               1 /* after the message: stay held by the actor */
+#define TALK_AFTER_FADE_MUSIC                  2 /* after the message: fade out the Kuppa message music first */
+#define TALK_CAMERA_LOOK_TARGET                0 /* camera: look at mStateTarget */
+#define TALK_CAMERA_TALK                       1 /* camera: talk state */
+#define TALK_CAMERA_FLAG_3                     2 /* camera: SetFlag_3 */
+
+
 #define PLAYER_TEXSEQ_VS_FIRST                 0x11 /* first tex seq anim prepared in VS mode (otherwise all from 0) */
 #define PLAYER_TEXSEQ_END                      0x19 /* tex seq anim past the last prepared; the one before it also starts on mTexSeqBody */
 
@@ -2440,7 +2451,7 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     gSaveBlock.file.mCharacter = (u8)param1;
     dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[mCharFileBase + (param1 & PLAYER_CHAR_INDEX_MASK)]);
     PlayCharacterSound();
-    this->Heal(0x880);
+    this->Heal(PLAYER_HEALTH_FULL);
     mCapFlags = 0;
 
     m1 = this->GetBodyModelID(chr, 0);
@@ -5230,7 +5241,7 @@ int daPly_c::TryStartLevelEntryEvent() {
             /* First entry constructs it: guard, three stores, ~Vector3() registration. */
             static Vector3 sLevelIntroOff(0, FX32_CONST(150), FX32_CONST(100));
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
-            this->ShowMessage(*this, 0x177, &pos, 2, 2);
+            this->ShowMessage(*this, 0x177, &pos, TALK_AFTER_FADE_MUSIC, TALK_CAMERA_FLAG_3);
             daDoor_c::StartKuppaMsgBgm(KUPPA_MSG_BGM_FRAMES);
             daDoor_c::UpdateKuppaMsgBgm();
             PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
@@ -5363,11 +5374,11 @@ int daPly_c::St_Talk_Main() {
             Message::OpenMessage((short)mAttachOffsetY);
         {
             dCamera_c *cam = gCamera;
-            switch ((mStateArg >> 2) & 3) {
-            case 0:
+            switch ((mStateArg >> TALK_ARG_CAMERA_SHIFT) & TALK_ARG_FIELD_MASK) {
+            case TALK_CAMERA_LOOK_TARGET:
                 cam->SetLookTargetState(mPlayerNo, &mStateTarget);
                 break;
-            case 1:
+            case TALK_CAMERA_TALK:
                 cam->SetTalkState(mPlayerNo);
                 break;
             }
@@ -5376,14 +5387,14 @@ int daPly_c::St_Talk_Main() {
     case PLAYER_TALK_STEP_READ:
         if (gMsgBoxOpen != 0)
             break;
-        switch (mStateArg & 3) {
-        case 0:
+        switch (mStateArg & TALK_ARG_FIELD_MASK) {
+        case TALK_AFTER_END:
             mStateStep = PLAYER_TALK_STEP_END;
             break;
-        case 1:
+        case TALK_AFTER_HELD_BY_ACTOR:
             mStateStep = PLAYER_TALK_STEP_HELD_BY_ACTOR;
             break;
-        case 2:
+        case TALK_AFTER_FADE_MUSIC:
             mStateStep = PLAYER_TALK_STEP_FADE_MUSIC;
             break;
         }
@@ -5489,8 +5500,8 @@ int daPly_c::ShowMessage2(fBase_c &actor_, unsigned int msg, const Vector3 *pos,
         mTalkActor = actor;
     }
     mStateWork = 0;
-    mStateArg = d & 3;
-    *(&mStateArg) |= (e & 3) << 2;
+    mStateArg = d & TALK_ARG_FIELD_MASK;
+    *(&mStateArg) |= (e & TALK_ARG_FIELD_MASK) << TALK_ARG_CAMERA_SHIFT;
 
     /* First entry constructs it: guard, three stores, ~Vector3() registration. */
     static Vector3 sTalkOff(0, FX32_CONST(100), FX32_CONST(100));
@@ -5505,7 +5516,7 @@ int daPly_c::ShowMessage2(fBase_c &actor_, unsigned int msg, const Vector3 *pos,
     mStateStep = 1;
     mAttachOffsetY = msg;
 
-    if (e == 2) {
+    if (e == TALK_CAMERA_FLAG_3) {
         gCamera->SetFlag_3();
     }
 
@@ -6131,7 +6142,7 @@ int daPly_c::TryEnterSquishState() {
         return 0;
     if (this->IsState(St_Squish) || this->IsState(St_Climb) || this->IsState(St_Headstand) || this->IsState(St_TornadoSpin) || this->IsState(St_LedgeHang) || this->IsState(St_CeilingGrate) || mIsUnderwater != 0)
         return 0;
-    if ((mClsnFlags & (PLAYER_CLSN_GROUND | PLAYER_CLSN_CEILING)) == 5) {
+    if ((mClsnFlags & (PLAYER_CLSN_GROUND | PLAYER_CLSN_CEILING)) == (PLAYER_CLSN_GROUND | PLAYER_CLSN_CEILING)) {
         if (mIsBalloon != 0 || mIsMega != 0) {
             int d;
             int yv, zv, xv;
@@ -6558,7 +6569,7 @@ int daPly_c::ShowStarCountMessage() {
         if (idx == -1)
             return 0;
 
-        if (ShowMessage(*this, sStarCountMessages[idx], 0, 0, 2)) {
+        if (ShowMessage(*this, sStarCountMessages[idx], 0, TALK_AFTER_END, TALK_CAMERA_FLAG_3)) {
             gCamera->SetFlag_3();
             return 1;
         }
@@ -6817,7 +6828,7 @@ void daPly_c::UpdateLevelEnterFall() {
         mStateArg = 0;
         mStateWork = LEVEL_ENTER_PHASE_LANDING;
         if (gPrevReturnState == 1 || gPrevReturnState == 2) {
-            this->Heal(0x880);
+            this->Heal(PLAYER_HEALTH_FULL);
         }
         switch (mStateStep)
         {
@@ -7047,7 +7058,7 @@ void daPly_c::StartLevelEntry(int i) {
             mStateStep = LEVEL_ENTER_PAINTING_LOST_LIFE;
             break;
         }
-        Heal(-0x880);
+        Heal(-PLAYER_HEALTH_FULL);
         Heal(PLAYER_HEALTH_UNIT);
     } else if (g == 1) {
         if (mStateStep == LEVEL_ENTER_FALL) {
@@ -7474,7 +7485,7 @@ int daPly_c::UpdateUnlockStarDoor() {
             unsigned int msg = 0x188;
             if (mStateArg)
                 msg = 0x29;
-            ShowMessage(*this, msg, &v, 0, 2);
+            ShowMessage(*this, msg, &v, TALK_AFTER_END, TALK_CAMERA_FLAG_3);
             mIsOpeningBigDoor = saved;
         }
     }
