@@ -39,9 +39,9 @@ struct dExtShadowModel_c : dExtModel_c {
     Matrix4x3 *mat;            /* 0x0c */
     Vector3 scale;             /* 0x10 */
     u8 opacity;                /* 0x1c */
-    u8 unk_1d;
-    u8 unk_1e;
-    u8 unk_1f;
+    u8 pad_1d;
+    u8 pad_1e;
+    u8 pad_1f;
     dExtShadowModel_c *prev;         /* 0x20 */
     dExtShadowModel_c *next;         /* 0x24 */
 

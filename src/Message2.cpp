@@ -194,9 +194,9 @@ void Message::AddChoice() {
 void Message::AddNumber(void) {
 
     struct MsgTextChar {
-        u8 unk0;
-        u8 unk1;
-        u8 unk2;
+        u8 escape;
+        u8 length;
+        u8 command;
         u8 indexHi; /* 3 */
         u8 indexLo; /* 4 */
         u8 mode;    /* 5 */
@@ -243,9 +243,9 @@ void Message::AddCharPair() {
        Index is gMsgTextCursor bytes [3] and [4], looked up in sStarGlyphPairs. */
 
     struct MsgTextChar {
-        u8 unk0;
-        u8 unk1;
-        u8 unk2;
+        u8 escape;
+        u8 length;
+        u8 command;
         u8 indexHi; /* offset 3 */
         u8 indexLo; /* offset 4 */
     };

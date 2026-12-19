@@ -1,5 +1,36 @@
 module	addr	old	new	evidence
+type	-	ActorBase__SceneNode::unk_000	parent	fBase_c::SceneNode word 0 is parent (include/fBase_c.h); Reset() clears it
+type	-	ActorBase__SceneNode::unk_004	child	fBase_c::SceneNode word 1 is child; Reset() clears it
+type	-	ActorBase__SceneNode::unk_008	prev	fBase_c::SceneNode word 2 is prev; Reset() clears it
+type	-	ActorBase__SceneNode::unk_00c	next	fBase_c::SceneNode word 3 is next; Reset() clears it
+type	-	BMD_Bone::unk_00	id	BMD bone record word 0: the bone's id
+type	-	BMD_Bone::unk_04	name	BMD bone record name offset, rebased by UpdateFileOffsets
+type	-	BMD_DisplayList::unk_00	numTransforms	BMD display-list record: count of the transform ids at +4
+type	-	BMD_DisplayList::unk_04	transformIds	BMD display-list record: transform-id list offset, rebased by UpdateFileOffsets
+type	-	Message::unk_196	pad_196	never read or written
+type	-	MessageBankHeader::unk_10	encoding	BMG header 0x10: text encoding (BMG family, not read)
+type	-	MessageInfoSection::unk_0a	entrySize	BMG INF1 0x0a: size of one entry (8 here, the stride the window reads)
+type	-	MessageInfoSection::unk_0c	groupInfo	BMG INF1 0x0c: group id and default colour (BMG family, not read)
+type	-	OAM::unk_0a8	pad_0a8	never read or written through OAM
+type	-	OAM::unk_4660	pad_4660	never read or written
+type	-	OAM::unk_4684	pad_4684	never read or written
+type	-	OAM::unk_4690	pad_4690	never read or written
+type	-	OAM::unk_46b4	pad_46b4	never read or written
+type	-	PathDef::unk_003	pad_003	never read or written
+type	-	PathDef::unk_004	param	per-path parameter: ApplyCurrentFlow's sCurrentFlowScales index, the parallel camera's step cap (0xff = none)
+type	-	PathPtr::unk_004	unusedWord	constructor zeroes it, nothing reads it
 type	-	cMgSmartball_ball_c::unk_039	mUnusedWallFlag	cleared with mUpperWallSolid and by RestoreInitial, never read
+type	-	dExtShadowModel_c::unk_1d	pad_1d	never read or written
+type	-	dExtShadowModel_c::unk_1e	pad_1e	never read or written
+type	-	dExtShadowModel_c::unk_1f	pad_1f	never read or written
+type	-	dMap_c::mUnk90	mUnusedWord0	InitResources zeroes it, nothing reads it
+type	-	dMap_c::mUnk94	mUnusedWord1	InitResources zeroes it, nothing reads it
+type	-	dMap_c::mUnk98	mUnusedWord2	InitResources zeroes it, nothing reads it
+type	-	dMap_c::mUnk9c	mUnusedWord3	InitResources zeroes it, nothing reads it
+type	-	dMap_c::mUnk1ec	mUnusedMapWord	InitResources zeroes it beside the map origin, nothing reads it
+type	-	dMeter_c::mUnk62	mUnusedVsCount	InitResources clears it beside the VS timer, nothing reads it
+type	-	dMeter_c::mUnk64	mUnusedVsTickTimer	InitResources seeds 0xb4 (gVsTimerTickTimer's 180), nothing reads it
+type	-	dMeter_c::mUnk72	mUnusedHealthFlag	cleared beside mHealthMeterState on full health, never read
 type	-	dMg3DEspModel_c::unk_000	mUnusedPosX	constructor stores fx32 140.0, read nowhere
 type	-	dMg3DEspModel_c::unk_004	mUnusedPosY	constructor stores fx32 140.0, read nowhere
 type	-	dMg3DEspModel_c::unk_008	mUnusedPosZ	constructor stores 0, read nowhere
@@ -64,3 +95,14 @@ type	-	Reveal::unk_1b	unusedFlag	Reveal_Start clears it, never read
 type	-	dScMiniGm_c::unk_060	mUnusedWordA	InitResources zeroes it, never read
 type	-	dScMiniGm_c::unk_0a4	mUnusedWordB	InitResources zeroes it, never read
 type	-	dScMiniGm_c::unk_0a8	mUnusedWordC	InitResources zeroes it, never read
+type	-	dWipe_c::unk_00e	unusedFlag	EnableWindows and Reset store 1, never read
+type	-	PlayerInputRecord::unk23	pad23	never read or written
+type	-	MsgTextChar::unk0	escape	control record byte 0: the escape byte (text format, not read)
+type	-	MsgTextChar::unk1	length	control record byte 1: record length (text format, not read)
+type	-	MsgTextChar::unk2	command	control record byte 2: command type (text format, not read)
+type	-	C::unk8	cbArg0	AdvanceBlock passes it through as the callback's fifth argument
+type	-	C::unk1c	cbArg1	AdvanceBlock passes it through as the callback's sixth argument
+type	-	E::field0	bufferAddr	AdvanceBlock adds the block offset to it for each channel's block address
+type	-	E::field4	volumeOffset	SoundStream_SetVolume adds it to the stream volume per channel
+type	-	WipeEntry::field4	currInterp	dFader_c +0x04 currInterp; StartCannonViewWipe seeds 0xc00
+type	-	WipeEntry::field8	speed	dFader_c +0x08 speed; StartCannonViewWipe zeroes it

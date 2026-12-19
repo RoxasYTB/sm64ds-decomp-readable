@@ -3009,8 +3009,8 @@ extern "C" void EndCannonViewWipe(void) {
    +0x8 are written by StartCannonViewWipe. */
 typedef struct WipeEntry {
     u32 pad0;
-    u32 field4;
-    u32 field8;
+    u32 currInterp;
+    u32 speed;
 } WipeEntry;
 
 /* Enters the cannon view through the circle wipe. */
@@ -3020,8 +3020,8 @@ void StartCannonViewWipe(void) {
     dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     entry = (WipeEntry *)wipe;
     gTransitionFader = wipe;
-    entry->field4 = 0xc00;
-    entry->field8 = 0;
+    entry->currInterp = 0xc00;
+    entry->speed = 0;
     gInCannonView = 1;
 }
 
