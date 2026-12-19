@@ -80,6 +80,25 @@ enum {
 /* How fast a launched book travels: 50 units a frame. */
 enum { kFlightSpeed = 0x32000 };
 
+#define BOOK_PARTNER_X_STEP 0x1f4 /* times the book's bit */
+#define BOOK_PARTNER_X_HALF_STEP 0xfa
+#define BOOK_VULN_FLAGS 0x26fe0 /* attack bits the book is vulnerable to */
+#define BOOK_VULN_FLAGS_KILLER 0x2efe0 /* BOOK_VULN_FLAGS with bit 0x8000 added */
+#define BOOK_SWITCH_RETRACT_FRAMES 10
+#define BOOK_TILT_FRAMES 3
+#define BOOK_AIM_START 5 /* mStateTimer values while aiming: yaw and pitch follow the player from here */
+#define BOOK_AIM_ROLL_START 9 /* roll follows from here */
+#define BOOK_AIM_END 19 /* aiming ends */
+#define BOOK_AIM_STEP 0x7d0
+#define BOOK_RADIUS_SCALE 0x32 /* collision radius per 1.0 of mUniformScale */
+#define BOOK_HEIGHT_SCALE 0x64
+#define BOOK_PITCH_STEP 0x200
+#define BOOK_BLUE_COIN_PARAM 2 /* spawnParam */
+#define BOOK_SHADOW_SCALE 0x64
+#define BOOK_SHADOW_ALPHA 0xf
+#define BOOK_SPIT_OUT_FRAME 5
+#define BOOK_GEN_INTERVAL 40
+
 /* BOOK_SWITCH push order, indexed by the book's param1: the value the
  * partner's low three book bits must have when that book is pushed. {0, 1, 3}
  * is book 0, then book 1, then book 2. */
@@ -137,9 +156,9 @@ void daBook_c::SpawnShootBook() {
             struct Vector3 pos;
             struct Vector3_16 rot;
             int *fp = &partner->mPos.x;
-            int mul = 0x1f4 * bit;
+            int mul = BOOK_PARTNER_X_STEP * bit;
             int x = fp[0];
-            int dx = mul - 0xfa;
+            int dx = mul - BOOK_PARTNER_X_HALF_STEP;
             pos.x = x;
             {
                 int y = fp[1];
@@ -154,7 +173,7 @@ void daBook_c::SpawnShootBook() {
                 }
             }
             pos.z = mTouchedPlayer->mPos.z;
-            rot.y = (short)((bit << 15) + 0x4000);
+            rot.y = (short)((bit << 15) + DEG(90));
             rot.x = 0;
             rot.z = 0;
             dActor_c::Spawn(kShootBookActorId, 0, pos, &rot, mAreaId, -1);
@@ -191,7 +210,7 @@ int daBook_c::CheckAttacks() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            mTouchedPlayer->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+            mTouchedPlayer->Hurt(v, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
         } else {
             Vector3 v;
             v.x = mPos.x;
@@ -244,7 +263,7 @@ int daBook_c::GetHitType() {
     mTouchedPlayer = found;
 
     /* the attack bits the profile made the collider vulnerable to */
-    if ((mdCcAcPos_c.hitFlags & 0x26fe0) != 0)
+    if ((mdCcAcPos_c.hitFlags & BOOK_VULN_FLAGS) != 0)
         return HIT_ATTACKED;
 
     if (BumpedUnderneathByPlayer(*found) != 0) {
@@ -304,7 +323,7 @@ void daBook_c::UpdateSwitchBook() {
             return;
         }
         mPos.z -= FX32_CONST(4);
-        if (mHomePosZ - mPos.z < 0x28000)
+        if (mHomePosZ - mPos.z < FX32_CONST(40))
             return;
         mPos.z = mHomePosZ - FX32_CONST(40);
         mState = STATE_SWITCH_READY;
@@ -333,7 +352,7 @@ void daBook_c::UpdateSwitchBook() {
                 SpawnShootBook();
         }
         mTouchedPlayer = 0;
-        partner->OnBookSwitch((1u << param1) & 0xff);
+        partner->OnBookSwitch((1u << param1) & 0xff); /* a byte of the partner's book bits */
         mPos.z = mHomePosZ;
         mState = STATE_SWITCH_DONE;
         return;
@@ -344,7 +363,7 @@ void daBook_c::UpdateSwitchBook() {
          * phase 3 removes it at once */
         if ((partner->mBookFlags & (1 << param1)) == 0) {
             mState = STATE_SWITCH_RETRACT;
-            mStateTimer = 10;
+            mStateTimer = BOOK_SWITCH_RETRACT_FRAMES;
             return;
         }
         if (partner->mState == BOOKSHELF_STATE_SLIDE) {
@@ -393,7 +412,7 @@ void daBook_c::StateYoshiSkid() {
 void daBook_c::StateSpawned() {
     mCoinType = ENEMY_COIN_NONE;
     mStateTimer++;
-    if (mStateTimer >= 3) {
+    if (mStateTimer >= BOOK_TILT_FRAMES) {
         mState = STATE_FLY;
         mHorzSpeed = kFlightSpeed;
         mdCcAcPos_c.flags &= ~HIT_ATTACKED;
@@ -427,7 +446,7 @@ void daBook_c::StateFly() {
         dBgPi *w = mWithMeshClsn.GetWallResult();
         w->surface.CopyNormalTo(normal);
         short angle = cstd::atan2(normal.x, normal.z);
-        if (GetSubtraction(mPrevAngle.y, angle) <= 0x4000)
+        if (GetSubtraction(mPrevAngle.y, angle) <= DEG(90))
             return;
     }
     mCoinType = ENEMY_COIN_NONE;
@@ -464,35 +483,35 @@ void daBook_c::StateWindUp() {
 
         {
             /* velocity = kFlightSpeed along (yaw, pitch) */
-            s32 r = FX_MUL(FX_CosIdx((u16)mAngle.x >> 4), 0x32000);
+            s32 r = FX_MUL(FX_CosIdx((u16)mAngle.x >> 4), kFlightSpeed);
             mSpeed.x = FX_MUL(r, FX_SinIdx((u16)mAngle.y >> 4));
-            mSpeed.y = FX_MUL(FX_SinIdx((u16)mAngle.x >> 4), -0x32000);
+            mSpeed.y = FX_MUL(FX_SinIdx((u16)mAngle.x >> 4), -kFlightSpeed);
             mSpeed.z = FX_MUL(r, FX_CosIdx((u16)mAngle.y >> 4));
         }
         return;
     }
 
     mStateTimer++;
-    if (mStateTimer < 5)
+    if (mStateTimer < BOOK_AIM_START)
         return;
 
     AimAtPlayer();
-    ApproachLinear(mAngle.y, mAimYaw, 0x7d0);
-    ApproachLinear(mAngle.x, -mAimPitch, 0x7d0);
+    ApproachLinear(mAngle.y, mAimYaw, BOOK_AIM_STEP);
+    ApproachLinear(mAngle.x, -mAimPitch, BOOK_AIM_STEP);
 
-    if (mStateTimer < 9)
+    if (mStateTimer < BOOK_AIM_ROLL_START)
         return;
 
-    ApproachLinear(mAngle.z, mAimRoll, 0x7d0);
+    ApproachLinear(mAngle.z, mAimRoll, BOOK_AIM_STEP);
 
-    if (mStateTimer < 19)
+    if (mStateTimer < BOOK_AIM_END)
         return;
 
     /* collider radius is 50 units and height 100 units at scale 1.0 */
     ApproachLinear(mUniformScale, FX32_CONST(1.5), FX32_CONST(0.1));
-    mdCcAcPos_c.radius = mUniformScale * 0x32;
-    mdCcAcPos_c.height = mUniformScale * 0x64;
-    mClsnOffset.y = mUniformScale * -0x32;
+    mdCcAcPos_c.radius = mUniformScale * BOOK_RADIUS_SCALE;
+    mdCcAcPos_c.height = mUniformScale * BOOK_HEIGHT_SCALE;
+    mClsnOffset.y = mUniformScale * -BOOK_RADIUS_SCALE;
     {
         s32 v = mUniformScale;
         mScale.x = v;
@@ -508,7 +527,7 @@ void daBook_c::StateTiltBack() {
     int r = CheckAttacks();
     if (r)
         return;
-    if (ApproachLinear(mAngle.x, -0x2000, 0x200)) {
+    if (ApproachLinear(mAngle.x, DEG(-45), BOOK_PITCH_STEP)) {
         int s;
         mHorzSpeed = 0;
         s = mAnmModel.SetFile((BMD_File *)gBookModelFile.filePtr, 1, -1);
@@ -540,7 +559,7 @@ void daBook_c::StateWait() {
         return;
     {
         short ang = Vec3_HorzAngle(&mPos, &v);
-        if (GetSubtraction(mPrevAngle.y, ang) >= 0x3000)
+        if (GetSubtraction(mPrevAngle.y, ang) >= DEG(67.5))
             return;
     }
     mState = STATE_TILT_BACK;
@@ -583,7 +602,7 @@ void daBook_c::UpdateFlyingBook() {
 void daBook_c::Die() {
     if (mCoinType) {
         int param = mAreaId;
-        dActor_c::Spawn(kBlueCoinActorId, 2, mPos, 0, param, -1);
+        dActor_c::Spawn(kBlueCoinActorId, BOOK_BLUE_COIN_PARAM, mPos, 0, param, -1);
     }
     PoofDust();
     MarkForDestruction();
@@ -604,7 +623,7 @@ void daBook_c::UpdateModelMatrix() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mHomePosY >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * 0x64, FX32_CONST(300), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * BOOK_SHADOW_SCALE, FX32_CONST(300), BOOK_SHADOW_ALPHA);
 }
 
 int daBook_c::CleanupResources() {
@@ -643,7 +662,7 @@ int daBook_c::Behavior() {
         /* Yoshi released the book (mEatenByYoshi, mSpitOutTimer == 5): save the
          * state, give it 0x8000 forward speed and let STATE_YOSHI_SKID bring
          * it to rest */
-        if (mEatenByYoshi != 0 && mSpitOutTimer == 5) {
+        if (mEatenByYoshi != 0 && mSpitOutTimer == BOOK_SPIT_OUT_FRAME) {
             mSavedState = mState;
             mState = STATE_YOSHI_SKID;
             mEatenByYoshi = 0;
@@ -673,7 +692,7 @@ int daBook_c::Behavior() {
  * rotation, at a player who is within 600 units horizontally and within 0x2000
  * (45 degrees) of the way it faces. A shot clears mSpawnTimer. */
 int daBookGen_c::Behavior() {
-    if (mSpawnTimer > 40) {
+    if (mSpawnTimer > BOOK_GEN_INTERVAL) {
         daPly_c *player = ClosestPlayer();
         if (player != 0) {
 
@@ -683,7 +702,7 @@ int daBookGen_c::Behavior() {
 
             if (Vec3_HorzDist(&mPos, &target) < FX32_CONST(600)) {
                 short angle = Vec3_HorzAngle(&mPos, &target);
-                if (GetSubtraction(mAngle.y, angle) < 0x2000) {
+                if (GetSubtraction(mAngle.y, angle) < DEG(45)) {
                     signed char sc = mAreaId;
                     dActor_c::Spawn(kShootBookActorId, 0, mPos, &mPrevAngle, sc, -1);
                     mSpawnTimer = 0;
@@ -735,19 +754,19 @@ int daBook_c::InitResources() {
 
     mShadowMat = IDENTITY_MATRIX4X3;
     mUsesAnmModel = 0;
-    mAngle.y += 0x8000;
+    mAngle.y += DEG(180);
     mUniformScale = FX32_CONST(0.5);
 
     if (IsActorID(this, kShootBookActorId)) {
         mKind = KIND_FLYING_BOOK;
         mState = STATE_SPAWNED;
         mCoinType = ENEMY_COIN_NONE;
-        mdCcAcPos_c.vulnFlags |= 0x26fe0;
+        mdCcAcPos_c.vulnFlags |= BOOK_VULN_FLAGS;
     } else if (IsActorID(this, kKillerBookActorId)) {
         mKind = KIND_FLYING_BOOK;
         mState = STATE_WAIT;
         mCoinType = ENEMY_COIN_BLUE;
-        mdCcAcPos_c.vulnFlags |= 0x2efe0;
+        mdCcAcPos_c.vulnFlags |= BOOK_VULN_FLAGS_KILLER;
     } else if (IsActorID(this, kBookSwitchActorId)) {
         mKind = KIND_SWITCH_BOOK;
         mState = STATE_SWITCH_WAIT;
@@ -775,7 +794,7 @@ int daBookGen_c::InitResources() {
 s32 daBook_c::OnAimedAtWithEgg() {
     if (IsActorID(this, kKillerBookActorId))
         return 0;
-    return 0x19000;
+    return FX32_CONST(25);
 }
 
 /* KILLER_BOOK answers 2, the others 0. */
