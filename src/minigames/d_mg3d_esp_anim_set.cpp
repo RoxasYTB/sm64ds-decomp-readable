@@ -44,6 +44,7 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "dExtFrameCtrl_c.h"
 extern "C" void Mg_ShowBanner(int, int, int, int, int, short);
 extern "C" void Mg_SetSharedState(s32);
 extern "C" void FreeGfxSlotsById(int);
@@ -203,8 +204,8 @@ void dMg3DEspAnimSet_c::InitResources()
     dExtAnmMaterial_c::Prepare(*bmd, sEsp3DMaterialAnim);
     for (i = 0; i < 3; i++) {
         mModels[i].SetFile(bmd, 1, -1);
-        mModels[i].SetAnim(bca, 0x40000000, mSpeed, 0);
-        mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, 0x40000000, mSpeed, 0);
+        mModels[i].SetAnim(bca, ANIM_PLAY_ONCE, mSpeed, 0);
+        mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, ANIM_PLAY_ONCE, mSpeed, 0);
         mModels[i].SetPolygonID((i + 1) & 0xff);
         mActive[i] = 0;
     }
@@ -263,7 +264,7 @@ void dMg3DEspModel_c::Behavior()
 void dMg3DEspModel_c::Hit()
 {
     if (mAnmModel.Finished() != 0 && mAnmModel.file == (BCA_File *)gEspCardOpenAnimFile.filePtr) {
-        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, 0, FX32_CONST(0.5), 0);
+        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
     if (mAnmModel.WillHitFrame(0x10) == 0 && mAnmModel.WillHitFrame(0x50) == 0)
@@ -275,7 +276,7 @@ void dMg3DEspModel_c::Hit()
 
 void dMg3DEspModel_c::StartHit()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     if (mMuted == 0)
         Sound::PlayBank2_2D(NCS_SE_MGM_ESP_ROLL);
     mState = &dMg3DEspModel_c::Hit;
@@ -299,7 +300,7 @@ void dMg3DEspModel_c::Intro()
 
 void dMg3DEspModel_c::StartIntro()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.SetPeriod(0xf);
     mAnimSet.SetSpeed(0x1000);
     mAnimSet.SetRepeats(3);
@@ -321,7 +322,7 @@ void dMg3DEspModel_c::Wait()
 
 void dMg3DEspModel_c::StartWait()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, 0, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMg3DEspModel_c::Wait;
 }
 
@@ -347,8 +348,8 @@ int dMg3DEspModel_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gEspCardOpenWaitAnimFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gEspCardModelFile.filePtr,
                              *(BTP_File *)gEspCardTexSeqFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, 0, FX32_ONE, 0);
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
+    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.InitResources();
     ResetTransform();
     Reset();
@@ -1246,7 +1247,7 @@ s32 dScMg3DEsp_c::InitResources()
         return 0;
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gEspIrieModelFile.filePtr, sEsp3DTextureAnim);
-    mTextureTransformer.SetFile(sEsp3DTextureAnim, 0, FX32_ONE, 0);
+    mTextureTransformer.SetFile(sEsp3DTextureAnim, ANIM_LOOP, FX32_ONE, 0);
 
     if (mEspModel.InitResources() == 0)
         return 0;

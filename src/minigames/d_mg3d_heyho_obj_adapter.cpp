@@ -29,6 +29,7 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "dExtFrameCtrl_c.h"
 
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
@@ -896,7 +897,7 @@ int Heyho::LoadResources() {
     if (mAnmModel.SetFile(m, 1, -1) == 0) {
         return 0;
     }
-    mAnmModel.SetAnim(a, 0, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.ClearMaterialFlags(1);
     mAnmModel.SetMaterialFlags(2);
     int b = gCurrentScene->actorID == 0x175;

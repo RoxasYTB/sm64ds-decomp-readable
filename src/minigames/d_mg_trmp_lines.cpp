@@ -31,6 +31,7 @@
 #include "math/MtxStack.h"
 #include "MgCamera.h"
 #include "sound_data.h"
+#include "dExtFrameCtrl_c.h"
 
 #pragma defer_codegen off
 
@@ -759,7 +760,7 @@ void TrmpItem::Load() {
     mRingB.SetPolygonID(2);
     mRingC.SetPolygonID(3);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)sTrmpItemRingAModelFile.filePtr, sTrmpItemTextureAnim);
-    mTexAnim.SetFile(sTrmpItemTextureAnim, 0, FX32_ONE, 0);
+    mTexAnim.SetFile(sTrmpItemTextureAnim, ANIM_LOOP, FX32_ONE, 0);
     Hide();
 }
 
