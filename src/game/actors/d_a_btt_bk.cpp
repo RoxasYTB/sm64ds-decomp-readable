@@ -191,7 +191,7 @@ int daBttBk_c::StateYoshiMouthMain() {
 int daBttBk_c::StateYoshiMouthInit() {
     mHorzSpeed = 0;
     mdCcAc_c.Clear();
-    mState = 2;
+    mState = STATE_YOSHI_MOUTH;
     return 1;
 }
 
@@ -243,7 +243,7 @@ int daBttBk_c::StateCarriedMain() {
 
 /* State 1 enter. */
 int daBttBk_c::StateCarriedInit() {
-    mState = 1;
+    mState = STATE_CARRIED;
     mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     return 1;
 }
@@ -268,7 +268,7 @@ int daBttBk_c::StateFallMain() {
 int daBttBk_c::StateFallInit() {
     mSpeed.y = 0xc000;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 0;
+    mState = STATE_FALL;
     return 1;
 }
 

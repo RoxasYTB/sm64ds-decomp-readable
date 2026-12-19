@@ -93,6 +93,14 @@ int SurfaceInfo_TestFlag0x20(int *si);
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* mState values, named after the function that enters each one. */
+#define STATE_WALK 0
+#define STATE_TURN 1
+#define STATE_NOTICE_HOP 2
+#define STATE_CARRIED 3
+#define STATE_THROWN 4
+#define STATE_RESPAWN 5
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_OFF_SCREEN 0x8
@@ -249,7 +257,7 @@ int daBmb_c::Behavior()
     }
 
     UpdateState();
-    if (mState != 5) {
+    if (mState != STATE_RESPAWN) {
         if (mVertAccel != 0) {
             if ((mdCc_c.hitFlags & DCC_MEGA_CHARACTER) != 0) {
                 Vector3_16 spin;
@@ -280,7 +288,7 @@ int daBmb_c::Behavior()
                     Explode();
                     return 1;
                 }
-                if (mWithMeshClsn.IsOnWall() && mState == 0) {
+                if (mWithMeshClsn.IsOnWall() && mState == STATE_WALK) {
                     BeginTurn();
                 }
             }
@@ -295,7 +303,7 @@ int daBmb_c::Behavior()
             if ((mdCc_c.hitFlags & DCC_EXPLOSION) != 0) {
                 LightFuse(4);
             }
-            if (mState == 4) {
+            if (mState == STATE_THROWN) {
                 unsigned char b = mVariant;
                 if (b == 2 || b == 3) {
                     other = dActor_c::FindWithID(mdCc_c.otherOwner);
@@ -354,7 +362,7 @@ int daBmb_c::CleanupResources()
  * ======================================================================== */
 
 void daBmb_c::BeginWalk() {
-    mState = 0;
+    mState = STATE_WALK;
     if (mVariant == 1)
         mHorzSpeed = 0;
     else
@@ -389,7 +397,7 @@ void daBmb_c::State0() {
             if (mChasePlayer != 0) {
                 mHorzSpeed = 0;
                 mSpeed.y = 0x14000;
-                mState = 2;
+                mState = STATE_NOTICE_HOP;
             } else {
                 if (mVariant == 5) {
                     s16 ang = Vec3_HorzAngle(&mPos, &mHomePos);
@@ -426,7 +434,7 @@ extern "C" {
 void daBmb_c::BeginTurn() {
     extern int gActorRng;
 
-    mState = 1;
+    mState = STATE_TURN;
     mTurnCount += 1;
     daPly_c *o = mChasePlayer;
     if (o == 0) {
@@ -460,7 +468,7 @@ void daBmb_c::State1() {
     }
     mAngle.y = mPrevAngle.y;
     mAnmModel.dExtFrameCtrl_c::Advance();
-    if (mState == 2) return;
+    if (mState == STATE_NOTICE_HOP) return;
     if (mPrevAngle.y != mTargetAngY)
         return;
     BeginWalk();
@@ -494,7 +502,7 @@ void daBmb_c::State2() {
  * ======================================================================== */
 
 void daBmb_c::BeginCarried() {
-    mState = 3;
+    mState = STATE_CARRIED;
     mVertAccel = 0;
     mHorzSpeed = 0;
     mAnmModel.SetAnim((BCA_File *)gBmbCarryAnimFile.filePtr, 0, 0x1000, 0);
@@ -560,7 +568,7 @@ void daBmb_c::BeginThrown() {
     }
     mHorzSpeed = a1.v[idx];
     mSpeed.y = a2.v[idx];
-    mState = 4;
+    mState = STATE_THROWN;
     mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, 0, 0x1000, 0);
     mVertAccel = -0x2000;
 }
@@ -594,7 +602,7 @@ void daBmb_c::BeginRespawn() {
         return;
     }
 
-    mState = 5;
+    mState = STATE_RESPAWN;
     mHorzSpeed = 0;
     mdCc_c.Clear();
 
@@ -820,7 +828,7 @@ void daBmb_c::UpdateShadow() {
 extern "C" {
 
 void daBmb_c::PickUp(int a1) {
-    if (mState == 3 || mState == 4)
+    if (mState == STATE_CARRIED || mState == STATE_THROWN)
         return;
     if (mFuse > 4 || mFuse == 0) {
         mCarrier = (daPly_c *)a1;
@@ -835,7 +843,7 @@ void daBmb_c::PickUp(int a1) {
 extern "C" {
 
 void daBmb_c::Throw() {
-    if (mState != 3)
+    if (mState != STATE_CARRIED)
         return;
     BeginThrown();
     mPrevAngle.y = mCarrier->mAngle.y;
@@ -941,28 +949,28 @@ void daBmb_c::CheckInteractions() {
  * ======================================================================== */
 
 void daBmb_c::UpdateState() {
-    if (mState < 2 && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
+    if (mState < STATE_NOTICE_HOP && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
         if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(0x10) != 0) {
             PlayBank3SoundAt(NCS_SE_SCT_BMH_WALK, &mCamSpacePos);
         }
     }
     switch (mState) {
-    case 0:
+    case STATE_WALK:
         State0();
         return;
-    case 1:
+    case STATE_TURN:
         State1();
         return;
-    case 2:
+    case STATE_NOTICE_HOP:
         State2();
         return;
-    case 3:
+    case STATE_CARRIED:
         State3();
         return;
-    case 4:
+    case STATE_THROWN:
         State4();
         return;
-    case 5:
+    case STATE_RESPAWN:
         State5();
         return;
     }
@@ -1103,7 +1111,7 @@ int daBmb_c::UpdateEatenByYoshi() {
 
         if (mVariant == 2) {
             mVariant = 3;
-            mState = 0;
+            mState = STATE_WALK;
             mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, 0, 0x1000, 0);
             mTurnTimer = 512;
             mVertAccel = -0x2000;

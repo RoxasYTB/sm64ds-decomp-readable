@@ -58,6 +58,14 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* mState values, named after the function that enters each one. */
+#define STATE_STACKED 0
+#define STATE_LEADER 1
+#define STATE_KNOCKBACK 2
+#define STATE_IN_MOUTH 3
+#define STATE_STACKED_GROWING 4
+#define STATE_MEGA_KILL 5
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -223,7 +231,7 @@ void daSanbo_c::CallStateUpdate() {
 }
 
 int daSanbo_c::EnterStacked() {
-    mState = 0;
+    mState = STATE_STACKED;
     return 1;
 }
 
@@ -286,7 +294,7 @@ int daSanbo_c::EnterLeader() {
         mScale.y = FX32_ONE;
         mScale.z = FX32_ONE;
     }
-    mState = 1;
+    mState = STATE_LEADER;
     return 1;
 }
 
@@ -339,7 +347,7 @@ int daSanbo_c::EnterKnockback() {
         mHorzSpeed = 0x28000;
     else
         mHorzSpeed = 0x14000;
-    mState = 2;
+    mState = STATE_KNOCKBACK;
     return 1;
 }
 
@@ -379,7 +387,7 @@ int daSanbo_c::EnterInMouth() {
 
     UnlinkSegment();
     mHorzSpeed = 0;
-    mState = 3;
+    mState = STATE_IN_MOUTH;
     return 1;
 }
 
@@ -394,7 +402,7 @@ int daSanbo_c::UpdateInMouth() {
 }
 
 int daSanbo_c::EnterStackedGrowing() {
-    mState = 4;
+    mState = STATE_STACKED_GROWING;
     return 1;
 }
 
@@ -443,7 +451,7 @@ int daSanbo_c::EnterMegaKill() {
     mTimer = 45;
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
-    mState = 5;
+    mState = STATE_MEGA_KILL;
     return 1;
 }
 
@@ -461,7 +469,7 @@ void daSanbo_c::UpdateModelAndShadow() {
     struct Vector3 cam;
     int head;
 
-    if (mState == 5) {
+    if (mState == STATE_MEGA_KILL) {
         head = (actorID == SANBO_HEAD);
         if (head) {
             int y;
@@ -491,7 +499,7 @@ void daSanbo_c::UpdateModelAndShadow() {
     mModel.mat4x3.t.y = (mPos.y + 0x3c000) >> 3;
     mModel.mat4x3.t.z = (mPos.z + mOffset.z) >> 3;
 
-    if (mNextSegment == 0 || mState == 2 || mState == 5) {
+    if (mNextSegment == 0 || mState == STATE_KNOCKBACK || mState == STATE_MEGA_KILL) {
         DropShadowRadHeight(mShadowModel, mModel.mat4x3, 0x82000, 0x2bc000, 0xf);
     }
 }
@@ -567,7 +575,7 @@ void daSanbo_c::HandleAttacks() {
     if (other == 0)
         return;
 
-    if (mState == 1) {
+    if (mState == STATE_LEADER) {
         if (IsActorID(other, ACTOR_ONIMASU)) {
             radius = mdCcAc_c.radius;
             if (Vec3_HorzDist(&mPos, &other->mPos) < radius + 0x1a9000) {

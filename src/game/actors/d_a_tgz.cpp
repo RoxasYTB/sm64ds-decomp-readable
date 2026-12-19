@@ -235,7 +235,7 @@ void daTgz_c::HandlePlayerCollision() {
 
     /* 0x403c0 = punch | kick | breakdance | slide kick | fire. */
     if ((this->mdCcAc_c.hitFlags & 0x403c0) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
-        if (this->mState != 1)
+        if (this->mState != STATE_WALK)
             return;
         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);
         this->mChasePlayer = player;
@@ -250,7 +250,7 @@ void daTgz_c::HandlePlayerCollision() {
         return;
     }
 
-    if (this->mState == 4)
+    if (this->mState == STATE_SPIT)
         return;
 
     {
@@ -343,7 +343,7 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 void daTgz_c::UpdateMatrixAndShadow() {
     if (IsInYoshiMouth(this))
         return;
-    if (this->mState == 5)
+    if (this->mState == STATE_KNOCKED_AWAY)
         this->UpdateTumbleMatrix();
     else
         this->UpdateModelMatrix();
@@ -391,7 +391,7 @@ int daTgz_c::St_KnockedAway_Init() {
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + aimHeight, mPos.z);
     int aimHeightAgain = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + aimHeightAgain, mPos.z);
-    mState = 5;
+    mState = STATE_KNOCKED_AWAY;
     return 1;
 }
 
@@ -491,7 +491,7 @@ int daTgz_c::St_Spit_Init() {
     mEatingPlayer = 0;
     mWithMeshClsn.SetLimMovFlag();
 
-    mState = 4;
+    mState = STATE_SPIT;
     return 1;
 }
 
@@ -523,7 +523,7 @@ int daTgz_c::St_YoshiMouth_Main() {
 int daTgz_c::St_YoshiMouth_Init() {
     mHorzSpeed = 0;
     mdCcAc_c.Clear();
-    mState = 3;
+    mState = STATE_YOSHI_MOUTH;
     return 1;
 }
 
@@ -570,7 +570,7 @@ int daTgz_c::St_Knockback_Init() {
     short ang = Vec3_HorzAngle(&mChasePlayer->mPos, &mPos);
     mPrevAngle.y = ang;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 2;
+    mState = STATE_KNOCKBACK;
     return 1;
 }
 
@@ -609,7 +609,7 @@ void daTgz_c::St_Walk_Init() {
     mHorzSpeed = 0x1b33;
     mTurnTarget = RandomIntInternal(&gActorRng.value);
     mActionTimer = RandomIntInternal(&gActorRng.value);
-    mState = 1;
+    mState = STATE_WALK;
 }
 
 /* State 0 update: spin, splash, and settle into the walk. */
@@ -682,7 +682,7 @@ int daTgz_c::St_Spin_Init() {
     mHorzSpeed = 0x4000;
     mSpeed.y = 0x19000;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 0;
+    mState = STATE_SPIN;
     return 1;
 }
 
@@ -727,7 +727,7 @@ int daTgz_c::Render()
 
 int daTgz_c::Behavior()
 {
-    if ((mState != 1 || mWithMeshClsn.IsOnGround()) && mState != 4 && mState != 5 &&
+    if ((mState != STATE_WALK || mWithMeshClsn.IsOnGround()) && mState != STATE_SPIT && mState != STATE_KNOCKED_AWAY &&
         IsTooFarAwayFromPlayer(0x5dc000)) {
         if (DecIfAbove0_Byte(&mDespawnTimer) == 0) {
             MarkForDestruction();

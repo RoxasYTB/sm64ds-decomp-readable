@@ -34,6 +34,17 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* mState values, named after the function that enters each one. */
+#define STATE_WAIT 0
+#define STATE_DROP 1
+#define STATE_WALK 2
+#define STATE_LEAP 3
+#define STATE_RECOIL 4
+#define STATE_RETURN 5
+#define STATE_EATEN 6
+#define STATE_SPIT 7
+#define STATE_KNOCKED_AWAY 8
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_YOSHI_MOUTH_A 0x20000
@@ -218,7 +229,7 @@ int daSpd_c::St_Wait_Init() {
     mHorzSpeed = z;
     mTimer = 30;
     mdCcAc_c.Clear();
-    mState = 0;
+    mState = STATE_WAIT;
     return 1;
 }
 
@@ -237,7 +248,7 @@ int daSpd_c::St_Drop_Init() {
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.SetLimMovFlag();
     PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
-    mState = 1;
+    mState = STATE_DROP;
     return 1;
 }
 
@@ -275,7 +286,7 @@ int daSpd_c::St_Walk_Init() {
     mHorzSpeed = 0x4000;
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mState = 2;
+    mState = STATE_WALK;
     return 1;
 }
 
@@ -308,7 +319,7 @@ int daSpd_c::St_Leap_Init() {
     mAnmModel.speed = 0x2c00;
     mAnmModel.currFrame = 0;
     PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
-    mState = 3;
+    mState = STATE_LEAP;
     return 1;
 }
 
@@ -341,7 +352,7 @@ int daSpd_c::St_Recoil_Init() {
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x2c00;
     PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
-    mState = 4;
+    mState = STATE_RECOIL;
     return 1;
 }
 
@@ -365,7 +376,7 @@ int daSpd_c::St_Return_Init() {
     mHorzSpeed = 0x4000;
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mState = 5;
+    mState = STATE_RETURN;
     return 1;
 }
 
@@ -390,7 +401,7 @@ int daSpd_c::St_Return_Main() {
 
 int daSpd_c::St_Eaten_Init() {
     mHorzSpeed = 0;
-    mState = 6;
+    mState = STATE_EATEN;
     return 1;
 }
 
@@ -433,7 +444,7 @@ int daSpd_c::St_Spit_Init() {
     DetectRaycastClsn(v, mPos, 1);
     mEatingPlayer = 0;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 7;
+    mState = STATE_SPIT;
     return 1;
 }
 
@@ -475,7 +486,7 @@ int daSpd_c::St_KnockedAway_Init() {
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + yOffset1, mPos.z);
     int yOffset2 = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + yOffset2, mPos.z);
-    mState = 8;
+    mState = STATE_KNOCKED_AWAY;
     return 1;
 }
 
@@ -491,7 +502,7 @@ int daSpd_c::St_KnockedAway_Main() {
 
 void daSpd_c::UpdateModelAndShadow() {
     if (IsInYoshiMouth(this)) {
-        if (mState == 0)
+        if (mState == STATE_WAIT)
             return;
     }
 
@@ -514,7 +525,7 @@ void daSpd_c::UpdateModelAndShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
 
-    int dh = (mState == 8) ? 0x190000 : 0xc8000;
+    int dh = (mState == STATE_KNOCKED_AWAY) ? 0x190000 : 0xc8000;
     DropShadowRadHeight(mShadowModel, mShadowMtx, 0xa0000, dh, 0xf);
 }
 
@@ -585,7 +596,7 @@ void daSpd_c::CheckInteractions() {
         return;
     }
 
-    if (mState == 7)
+    if (mState == STATE_SPIT)
         return;
 
     {

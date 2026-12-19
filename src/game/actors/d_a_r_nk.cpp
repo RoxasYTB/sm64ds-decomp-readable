@@ -192,7 +192,7 @@ int daRNk_c::InitResources()
     mScale.z = 0x14cc;
     /* Body cylinder: radius 120 units, height 300 units. */
     mdCcAc_c.Init(this, 0x78000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    mState = 0;
+    mState = STATE_WAIT_FOR_PLAYER;
     mUnusedAngle = 0;
     mHasFinished = 0;
     mSpawnPos.x = mPos.x;

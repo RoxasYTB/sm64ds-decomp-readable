@@ -142,7 +142,7 @@ s32 daJgm_c::Render()
         return 1;
     mTextureSequence.Update(mAnmModel.data);
     mAnmModel.Render(0);
-    if (mState == 1) {
+    if (mState == STATE_THROW) {
         unsigned int v = ((unsigned int)(mAnmModel.currFrame << 4)) >> 0x10;
         if (v >= 0x19 && v <= 0x3a)
             mModel.Render(0);
@@ -195,7 +195,7 @@ s32 daJgm_c::EnterHoverState()
     mTextureSequence.SetFile(*(BTP_File *)gJugemWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mTextureSequence.speed = 0x1000;
     mTimer = 150;
-    mState = 0;
+    mState = STATE_HOVER;
     return 1;
 }
 
@@ -244,7 +244,7 @@ s32 daJgm_c::EnterThrowState()
     mTextureSequence.SetFlags(0x40000000);
     mTextureSequence.speed = 0x1000;
     mTextureSequence.currFrame = 0;
-    mState = 1;
+    mState = STATE_THROW;
     return 1;
 }
 
@@ -280,7 +280,7 @@ s32 daJgm_c::EnterYoshiMouthState()
 {
     mHorzSpeed = 0;
     mdCcAcPos_c.Clear();
-    mState = 2;
+    mState = STATE_YOSHI_MOUTH;
     return 1;
 }
 
@@ -322,7 +322,7 @@ s32 daJgm_c::EnterSpitState()
     mAngVelY = 0x7000;
     mTimer = 30;
     mEatingPlayer = 0;
-    mState = 3;
+    mState = STATE_SPIT;
     return 1;
 }
 
@@ -356,7 +356,7 @@ s32 daJgm_c::EnterFallState()
         int aimHeightAgain = OnAimedAtWithEgg();
         Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + aimHeightAgain, mPos.z);
     }
-    mState = 4;
+    mState = STATE_FALL;
     return 1;
 }
 
@@ -381,7 +381,7 @@ void daJgm_c::UpdateModels()
     mAnmModel.mat4x3.t.y = (mPos.y + mBobOffsetY) >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 
-    if (mState == 4) {
+    if (mState == STATE_FALL) {
         gScratchMtx = mAnmModel.mat4x3;
         int y1 = OnAimedAtWithEgg() >> 3;
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, y1, 0);
@@ -397,7 +397,7 @@ void daJgm_c::UpdateModels()
 
     DropShadowRadHeight(mShadowModel, mMatrix, 0x5a000, 0x320000, 0xf);
 
-    if (mState != 1)
+    if (mState != STATE_THROW)
         return;
 
     u32 t = (u32)(mAnmModel.currFrame << 4) >> 0x10;
@@ -505,7 +505,7 @@ void daJgm_c::HandlePlayerCollision()
         return;
     }
 
-    if (mState == 3)
+    if (mState == STATE_SPIT)
         return;
 
     {
