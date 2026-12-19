@@ -14096,7 +14096,7 @@ int daPly_c::St_YoshiPower_Main() {
                     ((daPly_c *)obj0)->BeSpitOut();
                     mStateFlags &= ~PLAYER_SF_MOUTHFUL;
                 } else {
-                    (obj0)->mFlags |= 0x80000;
+                    (obj0)->mFlags |= ACTOR_FLAG_SPAT_OUT;
                     mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
                 }
             }
@@ -14306,7 +14306,7 @@ int daPly_c::St_DizzyStars_Main() {
 
 int daPly_c::St_DizzyStars_Init() {
     mStateTimer = DIZZY_FRAMES;
-    mFlags |= 0x80;
+    mFlags |= ACTOR_FLAG_GRABBABLE;
     return 1;
 }
 
@@ -14937,7 +14937,7 @@ int daPly_c::DropStar() {
 
 /* Leaving the hurt state clears bit 0x80 of the actor flags. */
 int daPly_c::St_Hurt_Cleanup() {
-    mFlags &= ~0x80;
+    mFlags &= ~ACTOR_FLAG_GRABBABLE;
     return 1;
 }
 
@@ -14996,7 +14996,7 @@ int daPly_c::St_Hurt_Main() {
             UpdateDizzyStars();
             return 1;
         }
-        mFlags &= ~0x80;
+        mFlags &= ~ACTOR_FLAG_GRABBABLE;
         mStateWork &= 0xf0;
         if (FinishedAnim()) {
             if ((mStateStep & 1) == 0) {
@@ -15049,7 +15049,7 @@ void daPly_c::UpdateDizzyStars() {
         s.y += FX32_CONST(80);
         mParticle1 = (s32)Particle::System::New(mParticle1, kPtclDizzyStars, s.x, s.y, s.z, 0, 0);
     }
-    mFlags |= 0x80;
+    mFlags |= ACTOR_FLAG_GRABBABLE;
 }
 
 void daPly_c::StartHurtFallAnim() {
