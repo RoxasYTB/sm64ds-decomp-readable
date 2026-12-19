@@ -114,6 +114,11 @@ u32 PlayBank3_2D(u32);
 u32  PlayCharVoice(u32, u32, const Vector3 &v);
 int  PlayLong(u32 handle, u32, u32, const Vector3 &pos, s16);
 bool PlaySub(u32, u32, u32, fx32, int);
+/* PlaySub's volumes (music, then sub channel): a jingle on the sub channel
+   ducks the music to SOUND_VOLUME_DUCKED, and the call with the two swapped
+   and a sub volume of 0 brings the music back. */
+#define SOUND_VOLUME_MAX    0x7f
+#define SOUND_VOLUME_DUCKED 0x14
 /* A named parameter here numbers @NNN in every includer. */
 int ChangeMusicVolume(u32, fx32);
 int  PlaySecretSound(dActor_c *actor, u16 *counter);

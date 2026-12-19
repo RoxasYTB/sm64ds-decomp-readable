@@ -34,6 +34,7 @@
 #define SESSION_RANK_PLAYERS        3 /* rank the present slots until all have joined */
 #define SESSION_WATCH_PEERS         4 /* in play: a peer that drops ends the session */
 #define SESSION_SYNC_HOST_MASK      5 /* the host posts who is present, the others follow */
+#define SESSION_CONNECTION_ERROR    6 /* Session_EndOnError: the session ended on an error */
 
 #ifdef __cplusplus
 extern "C" {
