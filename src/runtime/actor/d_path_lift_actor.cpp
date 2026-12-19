@@ -41,6 +41,22 @@
 #include "SharedFilePtr.h"
 #include "sound_data.h"
 
+/* sPathLiftStates */
+#define PATH_LIFT_STATE_WAIT  0
+#define PATH_LIFT_STATE_PATH  1
+#define PATH_LIFT_STATE_FALL  2
+#define PATH_LIFT_NUM_STATES  3
+#define PATH_LIFT_NUM_MODELS  3 /* mModels */
+#define PATH_LIFT_ACTOR_ID_PATH_LIFT 0x1f /* PROFILE_PATH_LIFT */
+#define PATH_LIFT_ACTOR_ID_RC_CARPET 0x82 /* PROFILE_RC_CARPET */
+#define PATH_LIFT_WAIT_TRIGGER_FRAMES       24
+#define PATH_LIFT_RESET_FRAMES              300 /* unridden this long, back to the start */
+#define PATH_LIFT_TURN_FRAMES               20
+#define PATH_LIFT_FALL_FRAMES               250
+#define PATH_LIFT_FALL_DELAY_FRAMES         60
+#define PATH_LIFT_TILTED_FALL_DELAY_FRAMES  30
+#define PATH_LIFT_BOUNCE_FRAMES             24
+
 typedef void (dPathLiftActor_c::*PathLiftStateFn)();
 
 struct PathLiftState {
@@ -105,8 +121,8 @@ void dPathLiftActor_c::StateWait()
 
 void dPathLiftActor_c::StateWaitInit()
 {
-    mTriggerDelay = 24;
-    mWaitTimer = 300;
+    mTriggerDelay = PATH_LIFT_WAIT_TRIGGER_FRAMES;
+    mWaitTimer = PATH_LIFT_RESET_FRAMES;
 }
 
 void dPathLiftActor_c::StateFall()
@@ -121,7 +137,7 @@ void dPathLiftActor_c::StateFall()
                 return;
             }
         } else {
-            mWaitTimer = 300;
+            mWaitTimer = PATH_LIFT_RESET_FRAMES;
         }
     }
     if (DecIfAbove0_Byte(&mFallDelay) != 0)
@@ -146,28 +162,28 @@ void dPathLiftActor_c::StateFall()
 }
 
 void dPathLiftActor_c::StateFallInit() {
-    if (IsActorID(this, 0x82)) {
+    if (IsActorID(this, PATH_LIFT_ACTOR_ID_RC_CARPET)) {
         mVertAccel = -0x1000;
         mTerminalVelocity = -FX32_CONST(30);
     } else {
         mVertAccel = -FX32_CONST(2);
         mTerminalVelocity = -FX32_CONST(60);
     }
-    mTriggerDelay = 250;
+    mTriggerDelay = PATH_LIFT_FALL_FRAMES;
     mPrevAngle.x = mAngle.x;
     mPrevAngle.y = mAngle.y;
     mPrevAngle.z = mAngle.z;
     mSpeed.y = 0;
     if (HasNonzeroAngleZ() == 0) {
-        mFallDelay = 60;
+        mFallDelay = PATH_LIFT_FALL_DELAY_FRAMES;
         mFallBounceTimer = 0;
     } else {
-        mFallDelay = 30;
-        mFallBounceTimer = 24;
+        mFallDelay = PATH_LIFT_TILTED_FALL_DELAY_FRAMES;
+        mFallBounceTimer = PATH_LIFT_BOUNCE_FRAMES;
         mFallAngle = 0;
         mFallStartY = mPos.y;
     }
-    if (IsActorID(this, 0x82))
+    if (IsActorID(this, PATH_LIFT_ACTOR_ID_RC_CARPET))
         mHorzSpeed = Vec3_HorzDist(&mPos, &mPrevPos);
 }
 
@@ -193,7 +209,7 @@ void dPathLiftActor_c::StatePath()
                 return;
             }
         } else {
-            mWaitTimer = 300;
+            mWaitTimer = PATH_LIFT_RESET_FRAMES;
         }
     }
 
@@ -261,7 +277,7 @@ void dPathLiftActor_c::StatePath()
         if (mPath.Loops()) {
             mCurrPathNode = mPath.NumNodes() - 1;
         } else {
-            mTriggerDelay = 20;
+            mTriggerDelay = PATH_LIFT_TURN_FRAMES;
             mPathDirection = 1;
             mCurrPathNode += mPathDirection * 2;
         }
@@ -270,9 +286,9 @@ void dPathLiftActor_c::StatePath()
         if (mPath.Loops()) {
             mCurrPathNode = 0;
         } else if (Param10ModeIs1() != 0) {
-            SetState(2);
+            SetState(PATH_LIFT_STATE_FALL);
         } else {
-            mTriggerDelay = 20;
+            mTriggerDelay = PATH_LIFT_TURN_FRAMES;
             mPathDirection = -1;
             mCurrPathNode += mPathDirection * 2;
         }
@@ -285,7 +301,7 @@ void dPathLiftActor_c::StatePath()
 
 void dPathLiftActor_c::StatePathInit()
 {
-    mWaitTimer = 300;
+    mWaitTimer = PATH_LIFT_RESET_FRAMES;
 }
 
 void dPathLiftActor_c::SetState(int state) {
@@ -303,12 +319,12 @@ void dPathLiftActor_c::BaseBehavior()
 
 void dPathLiftActor_c::BaseInitResources()
 {
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++)
         mModels[i].SetFile((BMD_File *)gKokutenModelFile.filePtr, 1, -1);
 
     mPath.FromID(param1 & 0xff);
-    if (Param08ModeIs1Or2()) SetState(0);
-    else SetState(1);
+    if (Param08ModeIs1Or2()) SetState(PATH_LIFT_STATE_WAIT);
+    else SetState(PATH_LIFT_STATE_PATH);
 
     mPrevPathAngle.x = mAngle.x;
     mPrevPathAngle.y = mAngle.y;
@@ -335,15 +351,15 @@ void dPathLiftActor_c::ResetPath()
     mPrevAngle.z = mInitialAngle.z;
     mCurrPathNode = 0;
     mHorzSpeed = mPathSpeed;
-    if (Param08ModeIs1Or2()) SetState(0);
-    else SetState(1);
+    if (Param08ModeIs1Or2()) SetState(PATH_LIFT_STATE_WAIT);
+    else SetState(PATH_LIFT_STATE_PATH);
 }
 
 void dPathLiftActor_c::RenderPathModels()
 {
     if (Param12ModeIs1() == 0) return;
-    if (mState == 2) return;
-    for (int i = 0; i < 3; i++) {
+    if (mState == PATH_LIFT_STATE_FALL) return;
+    for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++) {
         /* The ROM copy-initializes the scale with one ldm/stm block move,
            which only a POD VecFx32 gives (and keeps the global's literal in
            .data). */
@@ -369,7 +385,7 @@ void dPathLiftActor_c::UpdatePathModels()
     i = found;
     one = 1;
 
-    for (; i < 3; i++) {
+    for (; i < PATH_LIFT_NUM_MODELS; i++) {
         node.x = 0;
         node.y = 0;
         node.z = 0;
@@ -443,11 +459,11 @@ int dPathLiftActor_c::IsUnk42cSet() const {
 void dPathLiftActor_c::AfterClsn(int)
 {
     if (Param08ModeIs1Or2() != 0 &&
-        mState == 0 &&
+        mState == PATH_LIFT_STATE_WAIT &&
         DecIfAbove0_Byte(&mTriggerDelay) == 0) {
-        if (IsActorID(this, 0x1f))
+        if (IsActorID(this, PATH_LIFT_ACTOR_ID_PATH_LIFT))
             PlayBank3SoundAtPosition(NCS_SE_SCT_PATHLIFT_START, &mCamSpacePos);
-        SetState(1);
+        SetState(PATH_LIFT_STATE_PATH);
     }
     mAfterClsnRan = 1;
 }
@@ -473,7 +489,7 @@ static char s_fallName[8] = "FALL";
 /* The state table SetState and BaseBehavior index by mState. Its six
  * pointer-to-member descriptors are anonymous compiler objects; this
  * definition is what makes mwcc emit __sinit_d_path_lift_actor.cpp. */
-PathLiftState sPathLiftStates[3] = {
+PathLiftState sPathLiftStates[PATH_LIFT_NUM_STATES] = {
     { &dPathLiftActor_c::StateWaitInit, &dPathLiftActor_c::StateWait, s_waitName },
     { &dPathLiftActor_c::StatePathInit, &dPathLiftActor_c::StatePath, s_pathName },
     { &dPathLiftActor_c::StateFallInit, &dPathLiftActor_c::StateFall, s_fallName },
