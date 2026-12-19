@@ -38,6 +38,11 @@
 
 #pragma defer_codegen off
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_DISABLED = 0x1,
@@ -283,7 +288,7 @@ void daFPkn_c::CheckClsnHits()
             mSpinSpeed = 0x1f40;
             mdCcAc_c.flags |= CC_DISABLED;
             mFlags &= ~0x10000000;
-            mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mSuppressDeathReward = 0;
             mParticleHandle1 = 0;
         }
@@ -355,7 +360,7 @@ second:
         mSpinSpeed = 0x1f40;
         mdCcAc_c.flags |= CC_DISABLED;
         mFlags &= ~0x10000000;
-        mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mSuppressDeathReward = 0;
         mParticleHandle1 = 0;
         return;
@@ -571,10 +576,10 @@ void daFPkn_c::StateWait()
     cmp = actorID == ACTOR_PAKUN2;
     if (cmp != false) {
         mState = STATE_GROW;
-        mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     } else {
         mState = STATE_SPIT;
-        mAnmModel.SetAnim((BCA_File *)gPakkunFireAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunFireAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mAnmModel.currFrame = 0;
     }
     cmp = actorID == ACTOR_FIREPAKUN;
@@ -705,7 +710,7 @@ int daFPkn_c::InitResources()
     dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     LoadBlueCoinModel();
 
-    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 
     mdCcAc_c.Init(this, 0, 0, CC_DISABLED | CC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
 

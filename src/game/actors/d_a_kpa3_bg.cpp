@@ -32,6 +32,13 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* sKpa3BgStates indices: the state mState holds. */
+enum {
+    STATE_START = 0,
+    STATE_CHECK = 1,
+    STATE_FALL = 2
+};
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_KOOPA = 279
@@ -115,7 +122,7 @@ s32 daKpa3Bg_c::InitResources()
     mMeshCollider.Enable(this);
     mKoopaUniqueId = 0;
     mTouchedKoopa = 0;
-    mState = 0;
+    mState = STATE_START;
     mActive = 0;
     mPhase = 0;
     mTimer = mPhase;
@@ -153,7 +160,7 @@ void daKpa3Bg_c::StateStart() {
     dActor_c *koopa = dActor_c::FindWithActorID(ACTOR_KOOPA, 0);
     if (koopa) {
         mKoopaUniqueId = koopa->uniqueID;
-        mState = 1;
+        mState = STATE_CHECK;
     }
 }
 
@@ -171,7 +178,7 @@ void daKpa3Bg_c::StateCheck() {
     }
     if (mTouchedKoopa != 0 && koopa->mState == 0xd) {
         if ((koopa->mCondFlags & 0x10000) != 0)
-            mState = 2;
+            mState = STATE_FALL;
     }
     if (koopa->mHealth == 1) {
         if (koopa->mState == 3 || koopa->mHoldState != 0)
@@ -182,7 +189,7 @@ void daKpa3Bg_c::StateCheck() {
         return;
     }
     if (mVariant * 20 < mTimer)
-        mState = 2;
+        mState = STATE_FALL;
     mTimer++;
 }
 

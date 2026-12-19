@@ -50,6 +50,11 @@ enum daChoropu_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_PROJECTILE = 0x4,
@@ -156,7 +161,7 @@ void daChoropu_c::UpdateWait() {
     mAnmModel.Advance();
     if (mAnmModel.Finished()) {
         mState = daChoropu_ST_LEAP;
-        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         return;
     }
     {
@@ -173,7 +178,7 @@ void daChoropu_c::UpdateWait() {
         if (Vec3_HorzDist(&mPos, &v) >= 0x1f4000)
             return;
         mState = daChoropu_ST_LEAP;
-        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
 }
 
@@ -245,10 +250,10 @@ void daChoropu_c::UpdateThrowRock() {
 
     if (DistToCPlayer() < 0x3e8000) {
         mState = daChoropu_ST_LEAP;
-        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     } else {
         mState = daChoropu_ST_WAIT;
-        mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
 }
 
@@ -305,16 +310,16 @@ void daChoropu_c::UpdateEmerge() {
         unsigned int rem = (rv % 3) & 0xff;
         if (rem == 0) {
             mState = daChoropu_ST_THROW_ROCK;
-            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             return;
         }
         if (rem == 1) {
             mState = daChoropu_ST_WAIT;
-            mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             return;
         }
         mState = daChoropu_ST_LEAP;
-        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gChoropuEndAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         return;
     }
 
@@ -322,7 +327,7 @@ void daChoropu_c::UpdateEmerge() {
         daPly_c *player = ClosestPlayer();
         if (player == 0) {
             mState = daChoropu_ST_THROW_ROCK;
-            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             return;
         }
         {
@@ -337,10 +342,10 @@ void daChoropu_c::UpdateEmerge() {
             diff = (short)AngleDiff(mAngle.y, horz);
             if (diff < 0x4000) {
                 mState = daChoropu_ST_THROW_ROCK;
-                mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             } else {
                 mState = daChoropu_ST_WAIT;
-                mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             }
         }
     }
@@ -365,7 +370,7 @@ void daChoropu_c::UpdateHidden() {
     if (*(signed char *)&mHasTurn != 1) return;   /* read signed, as the ROM does (ldrsb) */
     if (dist >= 0xfa000) {
         mState = daChoropu_ST_EMERGE;
-        mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         daPly_c *p2 = ClosestPlayer();
         mAngle.y = Vec3_HorzAngle(&mPos, &p2->mPos);
         {
@@ -436,7 +441,7 @@ void daChoropu_c::KnockUnderground() {
     daChoropu_c *a;
 
     mState = daChoropu_ST_HIDDEN;
-    mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 
     mAnmModel.currFrame = 0;
     {

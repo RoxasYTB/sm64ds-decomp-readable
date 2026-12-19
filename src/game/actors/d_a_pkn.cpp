@@ -25,6 +25,11 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -294,7 +299,7 @@ void daPkn_c::StateSleep()
         mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
     int thr = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
     if (mPlayerDist < thr && PlayerMovingFast()) {
-        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mState = 3;
         PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
         Particle::System::NewSimple(kPtclPiranhaWakeA, mBubblePos.x, mBubblePos.y, mBubblePos.z);
@@ -448,7 +453,7 @@ void daPkn_c::StateWake()
         return;
     if (!mAnmModel.Finished())
         return;
-    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mState = 2;
 }
 
@@ -457,7 +462,7 @@ void daPkn_c::StateDoze()
 {
     mClsnEnabled = 1;
     if (mAnmModel.Finished()) {
-        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mState = 1;
     } else {
         int thresh = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
@@ -756,7 +761,7 @@ s32 daPkn_c::OnAimedAtWithEgg()
 void daPkn_c::EnterLunge(int frame)
 {
     mState = 2;
-    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnmModel.currFrame = (u16)frame << 12;
 }
 
@@ -766,7 +771,7 @@ void daPkn_c::Die()
 {
     PlayBank3SoundAt(NCS_SE_SCT_PKF_DOWN, &mCamSpacePos);
     mState = 5;
-    mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 }
 
 /* Six words of section-tail storage no function reads; the ROM keeps them

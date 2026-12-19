@@ -32,6 +32,11 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* sRedBombheiStates indices: the state ChangeState installs. */
+enum {
+    STATE_IDLE = 0
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_CLIP_BEHAVIOR = 0x1
@@ -143,7 +148,7 @@ s32 daRedBombhei_c::InitResources()
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gRedBombheiWaitAnimFile);
     mdCcAc_c.Init(this, 0x8c000, 0x8c000, 0x4200004, 0);
-    ChangeState(0);
+    ChangeState(STATE_IDLE);
     mShutterID = 0;
 
     {

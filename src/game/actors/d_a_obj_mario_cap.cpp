@@ -137,6 +137,11 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_OFF_SCREEN = 0x8,
@@ -648,7 +653,7 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(8, -1, 0) == 1) {
         player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mAnimStarted = 1;
     }
     mPlayer = &player;
@@ -1096,7 +1101,7 @@ int daObjMarioCap_c::Taken() {
         if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
             PlayerRegainCap();
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mTakenStep = 2;
         }
         break;
@@ -1113,7 +1118,7 @@ int daObjMarioCap_c::Taken() {
 
     if (mAnimStarted == 0) {
         if (mPlayer->IsInNoControlKind(8) == 1) {
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mAnimStarted = 1;
         }
     }
@@ -1162,21 +1167,21 @@ int daObjMarioCap_c::InitAnim()
 
     switch (mType) {
     case 0xa:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         break;
     case 0xf:
-        mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
                           0x1000, 0);
         break;
     case 0x14:
-        mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
                           0x1000, 0);
         break;
     case 0x15:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         break;
     case 0x16:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         break;
     }
 

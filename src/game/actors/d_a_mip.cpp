@@ -52,6 +52,11 @@ enum daMip_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_YOSHI_MOUTH_B = 0x40000
@@ -612,7 +617,7 @@ int daMip_c::StateRestInit()
 {
     extern AnimFile gMipRunEdAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -772,7 +777,7 @@ int daMip_c::StateStartleInit()
 {
     extern AnimFile gMipRunStAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -834,11 +839,11 @@ int daMip_c::StateIdleMain()
         switch (mActionStep) {
         case 1:
             mHorzSpeed = 0x4000;
-            mAnmModel.SetAnim((BCA_File *)gMipRunAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipRunAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             (mActionStep)++;
             break;
         case 2:
-            mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mHorzSpeed = 0;
             (mActionStep)++;
             break;
@@ -853,7 +858,7 @@ int daMip_c::StateIdleMain()
     if (mActionStep == 0 && mStateTimer == 0) {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mIdlePos);
         mTargetAngY += 0x1800 - ((r & 3) << 12);
-        mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mActionStep = 1;
     }
 

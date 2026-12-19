@@ -69,6 +69,11 @@ extern "C" int AngleDiff(int a, int b);
 #include "Sound.h"
 #include "Sublevel.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_OFF_SCREEN = 0x8
@@ -877,7 +882,7 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, 0x1000, 0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
         found->mVertAccel = -0x2000;

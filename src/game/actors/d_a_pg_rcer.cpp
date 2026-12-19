@@ -28,6 +28,21 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* sPgRcerStates indices: the state SetState installs. */
+enum {
+    STATE_WAIT_FOR_MARIO = 0,
+    STATE_SHOW_INIT_TEXT = 1,
+    STATE_PREPARE_FOR_RACE = 2,
+    STATE_RACE = 3,
+    STATE_FINISH_RACE = 4,
+    STATE_SHOW_FINAL_TEXT = 5
+};
+
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_PROJECTILE = 0x4,
@@ -141,7 +156,7 @@ int daPgRcer_c::InitResources()
     }
 
     mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), 2);
-    SetState(0);
+    SetState(STATE_WAIT_FOR_MARIO);
     mPath.FromID(param1 & 0xff);
     mPathNodeIndex = 0;
     mPath.GetNode(mPos, mPathNodeIndex);
@@ -219,7 +234,7 @@ int daPgRcer_c::StateWaitForMario() {
     if (Vec3_Dist(&mPos, &pl->mPos) < radius + 0x78000) {
         if (pl->StartTalk(*this, 1)) {
             mTalkPlayer = pl;
-            SetState(1);
+            SetState(STATE_SHOW_INIT_TEXT);
         }
     }
     return 1;
@@ -265,12 +280,12 @@ int daPgRcer_c::StateShowInitText() {
             unsigned char choice = gMsgChoiceResult;
             if (choice == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
-                SetState(2);
+                SetState(STATE_PREPARE_FOR_RACE);
             } else if (choice == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
                 mTalkWaitTimer = 90;
                 mTalkPlayer->HasFinishedTalking();
-                SetState(0);
+                SetState(STATE_WAIT_FOR_MARIO);
             }
         }
         break;
@@ -280,7 +295,7 @@ int daPgRcer_c::StateShowInitText() {
 
 /* State 2: jump into the countdown. */
 int daPgRcer_c::InitStatePrepareForRace() {
-    mAnmModel.SetAnim((BCA_File *)gPenguinJumpStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPenguinJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mSpeed.y = 0x16000;
@@ -304,7 +319,7 @@ int daPgRcer_c::StatePrepareForRace() {
         UpdatePos(&mdCcAc_c);
         UpdateFloorAndWalls(&mWithMeshClsn);
         if (mWithMeshClsn.JustHitGround() != 0) {
-            mAnmModel.SetAnim((BCA_File *)gPenguinJumpEdAnimationFile.filePtr, 0x40000000, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)gPenguinJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                               0);
             ++mActionStep;
         }
@@ -316,7 +331,7 @@ int daPgRcer_c::StatePrepareForRace() {
         if (mTalkPlayer->GetTalkState() == -1) {
             Sound::PlaySub(0x1f, 0x7f, 0, 0x15666, 0);
             PlayBank3SoundAt(NCS_SE_SCT_READY_GO_SHOT, &mCamSpacePos);
-            SetState(3);
+            SetState(STATE_RACE);
         }
         break;
     }
@@ -327,7 +342,7 @@ int daPgRcer_c::StatePrepareForRace() {
 int daPgRcer_c::InitStateRace() {
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
-    mAnmModel.SetAnim((BCA_File *)gPenguinDiveAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPenguinDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mTextureSequence.SetFile(*(BTP_File *)gPenguinSliderTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mHorzSpeed = 0x30000;
     mActionStep = 0;
@@ -376,7 +391,7 @@ int daPgRcer_c::StateRace() {
     case 1:
         if (FollowPath()) {
             if (mPathNodeIndex >= (int)mPath.NumNodes() - 2) {
-                mAnmModel.SetAnim((BCA_File *)gPenguinStandUpAnimationFile.filePtr, 0x40000000,
+                mAnmModel.SetAnim((BCA_File *)gPenguinStandUpAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                   0x1000, 0);
                 mActionStep++;
             } else {
@@ -430,7 +445,7 @@ int daPgRcer_c::StateRace() {
 
     case 2:
         if (mAnmModel.dExtFrameCtrl_c::Finished()) {
-            SetState(4);
+            SetState(STATE_FINISH_RACE);
         }
         break;
     }
@@ -484,7 +499,7 @@ int daPgRcer_c::StateFinishRace() {
     case 1: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
         if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
-            SetState(5);
+            SetState(STATE_SHOW_FINAL_TEXT);
         }
         break;
     }

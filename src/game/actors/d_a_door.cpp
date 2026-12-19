@@ -93,6 +93,11 @@ enum daDoor_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* The vector temps below are VecFx32: a stack Vector3 would run its destructor. */
 /* One entry of gDoorVariantTable, indexed by param1 (the variant). */
 struct DoorVariantInfo {
@@ -993,7 +998,7 @@ s32 daDoor_c::InitResources() {
     }
 
     an = dExtFrameCtrl_c::LoadFile(gDoorOpenAnimationFile);
-    mModel.SetAnim((BCA_File *)an, 0x40000000, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)an, ANIM_PLAY_ONCE, 0x1000, 0);
 
     /* The model matrix takes the position >> 3. */
     Vec3_Asr(&scaledPos, &mPos, 3);

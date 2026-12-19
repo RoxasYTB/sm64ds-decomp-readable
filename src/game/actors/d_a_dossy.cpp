@@ -55,6 +55,16 @@ enum daDossy_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* sDossyStates indices: the state mState holds. */
+enum {
+    STATE_SWIM = 0
+};
+
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -443,7 +453,7 @@ void daDossy_c::UpdateSwim() {
         mState++;
         mHorzSpeed = 0;
         mAngVelY = 0;
-        mAnmModel.SetAnim((BCA_File *)gDossyHeadDownAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gDossyHeadDownAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mCylClsn1.Clear();
         mCylClsn2.Clear();
         mStateTimer = 0;
@@ -513,7 +523,7 @@ void daDossy_c::UpdateHeadDown() {
                     ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
                     mState++;
                     mStateState = 0;
-                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000, 0x1000,
+                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                                       0);
                     mRider = mClsnPlayer;
                 }
@@ -525,7 +535,7 @@ void daDossy_c::UpdateHeadDown() {
         if (mStateTimer > 150) {
             mState++;
             mStateState = 0;
-            mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         }
         mStateTimer++;
     }
@@ -547,7 +557,7 @@ void daDossy_c::UpdateHeadUp() {
             if (((daPly_c *)mRider)->IsInNoControlKind(5) != 0)
                 return;
         }
-        mState = 0;
+        mState = STATE_SWIM;
         mStateState = 0;
         mRider = 0;
         return;

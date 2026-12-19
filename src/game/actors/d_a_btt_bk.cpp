@@ -26,6 +26,13 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* sBttBkStates indices: the state SetState installs. */
+enum {
+    STATE_FALL = 0,
+    STATE_CARRIED = 1,
+    STATE_YOSHI_MOUTH = 2
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_CLIP_BEHAVIOR = 0x1,
@@ -81,7 +88,7 @@ void daBttBk_c::HandleCollision() {
     void *p = GetGrabbingPlayer(&mdCcAc_c);
     if (p != 0) {
         mCarrier = (dActor_c *)p;
-        SetState(1);
+        SetState(STATE_CARRIED);
         return;
     }
     dActor_c *other = dActor_c::FindWithID(mdCcAc_c.otherOwner);
@@ -90,7 +97,7 @@ void daBttBk_c::HandleCollision() {
     if (!IsPlayerActor(other))
         return;
     if (IsBeingEaten(this)) {
-        SetState(2);
+        SetState(STATE_YOSHI_MOUTH);
         return;
     }
     if ((mdCcAc_c.hitFlags & CC_MEGA_CHAR) == 0)
@@ -189,7 +196,7 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 int daBttBk_c::StateYoshiMouthMain() {
     if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
-        SetState(0);
+        SetState(STATE_FALL);
     }
     return 1;
 }
@@ -346,7 +353,7 @@ int daBttBk_c::InitResources() {
     mScale.z = FX32_ONE;
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mCarrier = 0;
-    SetState(0);
+    SetState(STATE_FALL);
     UpdateModelTransform();
     return 1;
 }

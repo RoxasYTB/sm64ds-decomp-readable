@@ -55,6 +55,11 @@ enum daObjShell_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_DISABLED = 0x1,
@@ -106,7 +111,7 @@ int daObjShell_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gObjShellCloseAnimationFile);
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gObjShellModelFile);
     mAnmModel.SetFile(modelFile, 1, -1);
-    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mdCcAc_c.Init(this, 0x64000, 0x64000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
     UpdateModelTransform();
     mState = STATE_SHUT;
@@ -152,7 +157,7 @@ int daObjShell_c::Behavior() {
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);
                 mStateTimer = 0;
                 mState = STATE_LUNGE;
-                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             } else {
                 if (mShutTimer != 0)
                     mShutTimer--;
@@ -162,7 +167,7 @@ int daObjShell_c::Behavior() {
     case STATE_LUNGE:
         if (mStateTimer > 150) {
             mState = STATE_SHUT;
-            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mStateTimer = 0;
         } else {
             if (!mAnmModel.WillHitFrame(8)) {

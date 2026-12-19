@@ -28,6 +28,11 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_OFF_SCREEN = 0x8,
@@ -550,7 +555,7 @@ int daMenbo_c::St_WaterChase_Main() {
 
 /* Water-chase entry. The 0x40000000 flag is passed straight through. */
 int daMenbo_c::St_WaterChase_Init() {
-    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnimSpeed = 0x1000;
     mAnimLoops = 0;
     return 1;

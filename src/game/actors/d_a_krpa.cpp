@@ -46,6 +46,18 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* sKrpaStates indices: the state ChangeState installs. */
+enum {
+    STATE_IDLE = 0,
+    STATE_SPIT = 1,
+    STATE_EATEN = 2
+};
+
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -112,7 +124,7 @@ int daKrpa_c::InitResources() {
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    ChangeState(0);
+    ChangeState(STATE_IDLE);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -280,7 +292,7 @@ int daKrpa_c::ExecuteIdle() {
     if (this->mPlayer) {
         if (this->mPos.y > gWaterHeight) {
             if (DecIfAbove0_Byte(&this->mStateTimer) == 0)
-                this->ChangeState(1);
+                this->ChangeState(STATE_SPIT);
         }
     } else {
         this->mStateTimer = 115;
@@ -297,7 +309,7 @@ int daKrpa_c::ExecuteIdle() {
     return 1;
 }
 int daKrpa_c::EnterSpit() {
-    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
     this->mFrameController.SetFrames(sKrpaSpitScaleCurve, 0x47, 0);
     this->mStateIndex = 1;
     return 1;
@@ -319,7 +331,7 @@ int daKrpa_c::ExecuteSpit() {
         PlayBank3SoundAt(NCS_SE_SCT_SPK_FIRE, &this->mCamSpacePos);
     }
     if (this->mFrameController.cursor == this->mFrameController.count)
-        this->ChangeState(0);
+        this->ChangeState(STATE_IDLE);
     this->mAnmModel.Advance();
     u32 frame = this->mFrameController.NextFrame();
     this->mScale.x = frame;
@@ -427,7 +439,7 @@ void daKrpa_c::HandlePlayerHit() {
         return;
     daPly_c *player = (daPly_c *)found;
     if (IsBeingEaten(this)) {
-        this->ChangeState(2);
+        this->ChangeState(STATE_EATEN);
         return;
     }
     if ((this->mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) == 0)

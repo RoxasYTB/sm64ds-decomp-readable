@@ -34,6 +34,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_ENEMY = 0x200000
@@ -410,7 +415,7 @@ int daYurei_Mucho_c::UpdateChase() {
 /* -------------------------------------------------------------------------- */
 short daYurei_Mucho_c::EnterShoot() {
     mShotCount = 0;
-    mAnmModel.SetAnim((BCA_File *)gYureiMuchoAttackAnimFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gYureiMuchoAttackAnimFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mStateTimer = 0;
     return 1;
 }

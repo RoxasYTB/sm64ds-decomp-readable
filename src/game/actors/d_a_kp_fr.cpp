@@ -41,6 +41,12 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 #include "dBgCh_Actr.h"
 #include "sound_data.h"
 
+/* sKpFrStates indices: the state SetState installs. */
+enum {
+    STATE_CHASE = 0,
+    STATE_EATEN = 1
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -70,7 +76,7 @@ int daKpFr_c::InitResources()
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    SetState(0);
+    SetState(STATE_CHASE);
     mMatrix = IDENTITY_MATRIX4X3;
     return 1;
 }
@@ -223,7 +229,7 @@ void daKpFr_c::BurnTouchedPlayer(){
   player = (daPly_c *)found;
   b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
   if (b != 0) {
-      SetState(1);
+      SetState(STATE_EATEN);
       return;
   }
   if (player->mIsVanish != 0) return;

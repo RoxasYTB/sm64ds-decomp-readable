@@ -78,6 +78,11 @@ enum daStar_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_DISABLED = 0x1,
@@ -361,8 +366,8 @@ s32 daStar_c::InitResources()
         mMarkerType = 1;
     }
 
-    mAnmModel1.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
@@ -1171,9 +1176,9 @@ void daStar_c::StateCollectBegin() {
         StopMotion();
 
         if (common->mIsUnderwater != 0) {
-            mAnmModel1.SetAnim((BCA_File *)gPowerStarSwimGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel1.SetAnim((BCA_File *)gPowerStarSwimGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         } else {
-            mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         }
 
         {
@@ -2841,8 +2846,8 @@ void daStar_c::SpawnCollectSoundObj(int arg) {
 void daStar_c::InitKind8() {
     struct Vector3 v;
     mKind = KIND_8;
-    mAnmModel1.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     v.x = gStarClsnOffset[0];
     v.y = gStarClsnOffset[1];
     v.z = gStarClsnOffset[2];
@@ -2858,8 +2863,8 @@ void daStar_c::InitKind8() {
  * in STATE_COLLECT_HOLD. */
 void daStar_c::InitKind9() {
     mKind = KIND_9;
-    mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     {
         Vector3 v;
         v.x = gStarClsnOffset[0];

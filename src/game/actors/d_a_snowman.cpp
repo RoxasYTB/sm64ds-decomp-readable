@@ -47,6 +47,11 @@ enum daSnowman_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_CLIP_BEHAVIOR = 0x1,
@@ -509,7 +514,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
 
 /* State "throw", enter. */
 int daSnowman_c::StateThrowSnowballEnter() {
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -626,7 +631,7 @@ int daSnowman_c::StateHopExecute() {
     if (this->mWithMeshClsn.IsOnGround()) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_NOK_WALK, &this->mCamSpacePos);
         SetState(&sSnowmanWalkState);
-        this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, 0x40000000, 0x1000,
+        this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                                 0);
         return 1;
     }
@@ -683,7 +688,7 @@ int daSnowman_c::StateWalkExecute() {
             this->mStep = 0;
             this->mSpeed.y = 0x3a000;
             this->mVertAccel = -0x4000;
-            this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, 0x40000000,
+            this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                     0x1000, 0);
             PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_JUMP, &this->mCamSpacePos);
             SetState(&sHopState);

@@ -74,6 +74,13 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* gEyknStates indices: the state SetState installs. */
+enum {
+    STATE_WAIT = 0,
+    STATE_ATTACK = 1,
+    STATE_DIE = 2
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_CLIP_BEHAVIOR = 0x1
@@ -271,7 +278,7 @@ void daEykn_c::LookForPlayer()
         return;
     mTarget = p;
     mCircleTimer = kCircleFrames;
-    SetState(1);
+    SetState(STATE_ATTACK);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -286,7 +293,7 @@ void daEykn_c::CheckAttacks()
     dActor_c *egg = FindEgg(mdCcAcPos_c);
     if ((egg != 0 && IsActorID(egg, kYoshiEgg)) || FindExplosionActor(mdCcAcPos_c) != 0) {
         Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-        SetState(2);
+        SetState(STATE_DIE);
         return;
     }
 
@@ -303,7 +310,7 @@ void daEykn_c::CheckAttacks()
             Particle::System::New(mParticleID0, kDeathPtcl0, mPos.x, mPos.y, mPos.z, 0, 0);
         mParticleID1 = Particle::System::NewCleanParticle(mParticleID1, kDeathPtcl1, mPos.x, mPos.y,
                                                           mPos.z, 0);
-        SetState(2);
+        SetState(STATE_DIE);
         return;
     }
 
@@ -574,13 +581,13 @@ int daEykn_c::St_Attack_Main()
     }
 
     if (UpdateCircling() != 0) {
-        SetState(2);
+        SetState(STATE_DIE);
     } else if (Vec3_Dist(&mPos, &target1) > kWatchRange) {
-        SetState(0);
+        SetState(STATE_WAIT);
     } else if (mTarget->mIsVanish != 0) {
-        SetState(0);
+        SetState(STATE_WAIT);
     } else if (DetectRaycastClsn(target3, mPos, false) != 0) {
-        SetState(0);
+        SetState(STATE_WAIT);
     }
 
     CheckAttacks();
@@ -725,7 +732,7 @@ s32 daEykn_c::InitResources()
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    SetState(0);
+    SetState(STATE_WAIT);
 
     mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, 0, 0x1000, 0);
 

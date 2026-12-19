@@ -31,6 +31,18 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* sBrqStates indices: the state SetState installs. */
+enum {
+    STATE_COOLDOWN = 0,
+    STATE_ACTIVE = 1,
+    STATE_DEFEATED = 2
+};
+
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -156,7 +168,7 @@ int daBrq_c::InitResources() {
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    SetState(1);
+    SetState(STATE_ACTIVE);
 
     mMat4x3 = IDENTITY_MATRIX4X3;
 
@@ -218,7 +230,7 @@ void daBrq_c::UpdateState() {
 }
 
 s32 daBrq_c::EnterCooldownState() {
-    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mStateTimer = 60;
     mState = 0;
     return 1;
@@ -228,7 +240,7 @@ s32 daBrq_c::UpdateCooldownState() {
     mAnmModel.Advance();
     unsigned char timeLeft = DecIfAbove0_Byte(&mStateTimer);
     if (timeLeft == 0) {
-        SetState(1);
+        SetState(STATE_ACTIVE);
     }
     return 1;
 }
@@ -301,7 +313,7 @@ s32 daBrq_c::EnterDefeatedState() {
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mStateTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y, mPos.z);
     mState = 2;
@@ -379,10 +391,10 @@ s32 daBrq_c::HandlePlayerCollision() {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();
-        SetState(2);
+        SetState(STATE_DEFEATED);
     } else {
         if (player->Shock(1) != 0)
-            SetState(0);
+            SetState(STATE_COOLDOWN);
     }
     return 1;
 }

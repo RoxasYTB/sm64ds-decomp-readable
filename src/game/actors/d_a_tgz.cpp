@@ -45,6 +45,16 @@
 
 #pragma defer_codegen off
 
+/* gTgzStates indices: the state SetState installs. */
+enum {
+    STATE_SPIN = 0,
+    STATE_WALK = 1,
+    STATE_KNOCKBACK = 2,
+    STATE_YOSHI_MOUTH = 3,
+    STATE_SPIT = 4,
+    STATE_KNOCKED_AWAY = 5
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_YOSHI_MOUTH_A = 0x20000,
@@ -230,7 +240,7 @@ void daTgz_c::HandlePlayerCollision() {
 
     b = ((this->mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
-        this->SetState(3);
+        this->SetState(STATE_YOSHI_MOUTH);
         return;
     }
 
@@ -240,14 +250,14 @@ void daTgz_c::HandlePlayerCollision() {
             return;
         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);
         this->mChasePlayer = player;
-        this->SetState(2);
+        this->SetState(STATE_KNOCKBACK);
         return;
     }
 
     if (this->mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         player->IncMegaKillCount();
-        this->SetState(5);
+        this->SetState(STATE_KNOCKED_AWAY);
         return;
     }
 
@@ -285,7 +295,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     if (!IsPlayerActor(player))
         return;
     if (IsBeingEaten(this)) {
-        this->SetState(3);
+        this->SetState(STATE_YOSHI_MOUTH);
         return;
     }
     int flags = this->mdCcAc_c.hitFlags;
@@ -293,7 +303,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         this->mAngle.y = this->mPrevAngle.y + 0x8000;
         player->IncMegaKillCount();
-        this->SetState(5);
+        this->SetState(STATE_KNOCKED_AWAY);
         return;
     }
     if ((flags & 0x40000) != 0)
@@ -424,7 +434,7 @@ int daTgz_c::St_Spit_Main() {
             mSpeed.y = 0;
             mAngle.x = 0;
             mWithMeshClsn.ClearLimMovFlag();
-            this->SetState(1);
+            this->SetState(STATE_WALK);
         }
     }
 
@@ -512,10 +522,10 @@ int daTgz_c::St_YoshiMouth_Main() {
         mPos.z = src[2];
     }
     if (IsFlagSet(this, 0x80000))
-        this->SetState(4);
+        this->SetState(STATE_SPIT);
     else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
-        this->SetState(1);
+        this->SetState(STATE_WALK);
     }
     return 1;
 }
@@ -540,7 +550,7 @@ int daTgz_c::St_Knockback_Main() {
         mWithMeshClsn.ClearLimMovFlag();
         mChasePlayer = 0;
         mPrevAngle.y = mAngle.y;
-        this->SetState(1);
+        this->SetState(STATE_WALK);
     }
 
     if (mWaterY != 0)
@@ -596,7 +606,7 @@ int daTgz_c::St_Walk_Main() {
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
     if (DecIfAbove0_Byte(&mActionTimer) == 0)
-        this->SetState(1);
+        this->SetState(STATE_WALK);
     return 1;
 }
 
@@ -658,7 +668,7 @@ int daTgz_c::St_Spin_Main() {
             mAngle.z = mPrevAngle.z;
             mWithMeshClsn.ClearLimMovFlag();
             mFlags |= 0x10000000u;
-            this->SetState(1);
+            this->SetState(STATE_WALK);
         } else {
             x = mPos.x;
             y = mPos.y + 0x28000;
@@ -765,7 +775,7 @@ int daTgz_c::InitResources()
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mDespawnTimer = 44;
-    this->SetState(0);
+    this->SetState(STATE_SPIN);
     mShadowMatrix = IDENTITY_MATRIX4X3;
     this->UpdateMatrixAndShadow();
     return 1;

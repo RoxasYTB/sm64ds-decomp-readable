@@ -37,6 +37,15 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* sJgmStates indices: the state SetState installs. */
+enum {
+    STATE_HOVER = 0,
+    STATE_THROW = 1,
+    STATE_YOSHI_MOUTH = 2,
+    STATE_SPIT = 3,
+    STATE_FALL = 4
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -119,7 +128,7 @@ s32 daJgm_c::InitResources()
     mSpawnPos = mPos;
     mSoundHandle = 0;
 
-    SetState(0);
+    SetState(STATE_HOVER);
     mMatrix = IDENTITY_MATRIX4X3;
     UpdateModels();
     return 1;
@@ -211,7 +220,7 @@ s32 daJgm_c::UpdateHoverState()
         if (p != 0) {
             if (p->mPos.y < mPos.y && Vec3_HorzDist(&mPos, &p->mPos) < 0x190000 &&
                 CountSpinies() < 4)
-                SetState(1);
+                SetState(STATE_THROW);
             else
                 mTimer = 150;
         } else {
@@ -259,7 +268,7 @@ s32 daJgm_c::UpdateThrowState()
         PlayBank3SoundAt(NCS_SE_SCT_THROW_S, &mCamSpacePos);
     }
     if (mAnmModel.Finished())
-        SetState(0);
+        SetState(STATE_HOVER);
     UpdateFlight();
     UpdateHoverBob();
     mAnmModel.Advance();
@@ -305,9 +314,9 @@ s32 daJgm_c::UpdateYoshiMouthState()
         mPos.z = carrierPos[2];
     }
     if (IsFlagSet(this, 0x80000))
-        SetState(3);
+        SetState(STATE_SPIT);
     else if (!IsBeingEaten(this) && !IsInYoshiMouth(this))
-        SetState(0);
+        SetState(STATE_HOVER);
     return 1;
 }
 
@@ -339,7 +348,7 @@ s32 daJgm_c::UpdateSpitState()
     mdCcAcPos_c.Clear();
     mdCcAcPos_c.Update();
     if (!DecIfAbove0_Byte(&mTimer))
-        SetState(0);
+        SetState(STATE_HOVER);
     return 1;
 }
 
@@ -480,7 +489,7 @@ void daJgm_c::HandlePlayerCollision()
 
     b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
-        SetState(2);
+        SetState(STATE_YOSHI_MOUTH);
         return;
     }
 
@@ -498,7 +507,7 @@ void daJgm_c::HandlePlayerCollision()
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();
-        SetState(4);
+        SetState(STATE_FALL);
         return;
     }
 

@@ -41,6 +41,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -586,7 +591,7 @@ int daHolhei_c::St_Thrown_Main() {
 
 /* Play the lift animation once, from the top. */
 int daHolhei_c::St_Lift_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), 0x40000000, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), ANIM_PLAY_ONCE, 0x1000, 0);
     mChargeStep = 0;
     return 1;
 }
@@ -619,7 +624,7 @@ int daHolhei_c::St_LiftLoop_Main() {
 
 /* Play the throw animation once, from the top. */
 int daHolhei_c::St_Throw_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), 0x40000000, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 

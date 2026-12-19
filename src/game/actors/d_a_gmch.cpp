@@ -44,6 +44,11 @@ enum daGmch_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_CLIP_BEHAVIOR = 0x1
@@ -548,7 +553,7 @@ int daGmch_c::EnterState4()
 {
     extern AnimFile gGamaguchiJumpEndAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpEndAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpEndAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0;
     mStateIndex = 4;
@@ -588,7 +593,7 @@ int daGmch_c::EnterState3()
     extern int gActorRng[];
 
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnmModel.currFrame = 0;
     mAngle.y = (short)RandomIntInternal(gActorRng);
     mPrevAngle.y = mAngle.y;
@@ -614,7 +619,7 @@ int daGmch_c::EnterState2()
 {
     extern AnimFile gGamaguchiWalkEndAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkEndAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkEndAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0;
     mStateIndex = 2;

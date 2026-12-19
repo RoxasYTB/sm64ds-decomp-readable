@@ -47,6 +47,11 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* Actor IDs this TU compares. No header vocabulary exists (cleaned callers
  * pass raw hex), so they live here, cited to the ROM's own debug table. */
 enum {
@@ -275,7 +280,7 @@ s32 daDsnBase_c::Init() {
                                  *(BTP_File *)files->texAnim->filePtr);
         files = mFileTable;
         texAnim = files->texAnim;
-        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
 
     if (!mShadowModel.InitCuboid())

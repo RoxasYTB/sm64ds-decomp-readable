@@ -131,6 +131,11 @@ enum daKing_Donketu_c_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_MEGA_CHAR = 0x10,
@@ -534,7 +539,7 @@ s32 daKing_Donketu_c::HandleHit() {
         mPrevAngle.y += 0x8000;
         PlayBank3SoundAtPosition(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
-        mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, 0x40000000,
+        mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                                0x1000, 0);
         mBlendAnmModel.speed = 0x1000;
         mPhase = 2;
@@ -795,7 +800,7 @@ int daKing_Donketu_c::UpdateJumpEnd() {
 struct BCA_File;
 int daKing_Donketu_c::EnterJumpEnd() {
     mEdgeRecovered = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, 4, 0x40000000,
+    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                            0x1000, 0);
     return 1;
 }
@@ -818,7 +823,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
     if (state != 0) {
         if (state == 1) {
             mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpStAnimationFile.filePtr, 4,
-                                   0x40000000, 0x1000, 0);
+                                   ANIM_PLAY_ONCE, 0x1000, 0);
             mBlendAnmModel.speed = 0x1000;
             mSpeed.y = 0x46000;
             mLandedWaypoint = 0xff;
@@ -885,7 +890,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
             mLandedWaypoint = 0;
             if (mStateScratch == 0) {
                 mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, 4,
-                                       0x40000000, 0x1000, 0);
+                                       ANIM_PLAY_ONCE, 0x1000, 0);
             }
             mStateScratch += 1;
             if (mStateScratch < 0x82) {
@@ -1238,7 +1243,7 @@ int daKing_Donketu_c::EnterHitReaction() {
 
     fix = 0x1000;
     t = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, 4, 0x40000000,
+    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                            fix, t);
     mBlendAnmModel.speed = fix;
     ang = HorzAngleToCPlayer();

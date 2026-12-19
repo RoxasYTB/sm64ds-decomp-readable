@@ -38,6 +38,12 @@
 #include "math/CalcLib.h"
 #include "Sublevel.h"
 
+/* sKinopioStates indices: the state SetState installs. */
+enum {
+    STATE_WAIT = 0,
+    STATE_TALK = 1
+};
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_STAR = 178,
@@ -222,7 +228,7 @@ void daKinopio_c::St_Talk_Main()
     if (Sound::PlaySub(0x25, 127, 0, 0x7222, 0) == 0)
         return;
     Message::EndTalk();
-    SetState(0);
+    SetState(STATE_WAIT);
 }
 
 void daKinopio_c::St_Talk_Init()
@@ -246,7 +252,7 @@ void daKinopio_c::St_Idle_Main()
         return;
 
     Message::PrepareTalk();
-    SetState(1);
+    SetState(STATE_TALK);
 }
 
 void daKinopio_c::St_Idle_Init()
@@ -506,7 +512,7 @@ int daKinopio_c::InitResources()
             mMessageID++;
         }
     }
-    SetState(0);
+    SetState(STATE_WAIT);
     objPos.x = mPos.x;
     objPos.y = mPos.y;
     objPos.z = mPos.z;

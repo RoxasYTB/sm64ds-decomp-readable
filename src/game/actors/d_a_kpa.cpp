@@ -96,6 +96,11 @@ enum daKpa_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_PROJECTILE = 0x4,
@@ -850,7 +855,7 @@ reaches its last frame, set mHorzSpeed to 0x3000 (3.0) and return 1, otherwise
 return 0. The sequence continues with 0x11 looping (SetAnimSlowGait) and ends
 with 0x12 (SetAnimLookDownStopWalk); the intro and turn handlers use it. */
 int daKpa_c::SetAnimLookUpAndWalk() {
-    InitAnimation(0x13, 0x40000000);
+    InitAnimation(0x13, ANIM_PLAY_ONCE);
     int r = Bowser_IsAnimAtLastFrame();
     if (r != 0) {
         this->mHorzSpeed = 0x3000;
@@ -872,7 +877,7 @@ int daKpa_c::SetAnimSlowGait() {
 Play animation 0x12 once with mHorzSpeed 0; return whether it is at its last
 frame. */
 int daKpa_c::SetAnimLookDownStopWalk() {
-    InitAnimation(0x12, 0x40000000);
+    InitAnimation(0x12, ANIM_PLAY_ONCE);
     this->mHorzSpeed = 0;
     return Bowser_IsAnimAtLastFrame();
 }
@@ -1219,18 +1224,18 @@ void daKpa_c::ActBreathFire() {
     }
     if (Bowser_IsAnimAtLastFrame() == 0) return;
     if ((int)this->mAnmModel.file == (int)gKoopaFireStAnimationFile.filePtr) {
-        InitAnimation(6, 0x40000000);
+        InitAnimation(6, ANIM_PLAY_ONCE);
         return;
     }
     if ((int)this->mAnmModel.file == (int)gKoopaFireAnimationFile.filePtr) {
-        InitAnimation(7, 0x40000000);
+        InitAnimation(7, ANIM_PLAY_ONCE);
         return;
     }
     if ((int)this->mAnmModel.file == (int)gKoopaFireEdAnimationFile.filePtr) {
         this->mState = BOWSER_STATE_IDLE;
         return;
     }
-    InitAnimation(8, 0x40000000);
+    InitAnimation(8, ANIM_PLAY_ONCE);
 }
 
 /*
@@ -1418,7 +1423,7 @@ void daKpa_c::ActSpitFireIntoSky() {
     switch (this->mStep)
     {
         case 0:
-            InitAnimation(0x16, 0x40000000);
+            InitAnimation(0x16, ANIM_PLAY_ONCE);
             PlayBank3SoundAtPosition(BOWSER_SND_B5, &mCamSpacePos);
             this->mStep++;
             return;
@@ -1429,7 +1434,7 @@ void daKpa_c::ActSpitFireIntoSky() {
             return;
 
         case 2:
-            InitAnimation(0x17, 0x40000000);
+            InitAnimation(0x17, ANIM_PLAY_ONCE);
             this->mStep++;
             return;
 
@@ -1470,7 +1475,7 @@ void daKpa_c::ActHitMine() {
     {
         u8 st = this->mStep;
         if (st == 0) {
-            InitAnimation(1, 0x40000000);
+            InitAnimation(1, ANIM_PLAY_ONCE);
             this->mStep++;
             this->mStepCounter = 0;
             return;
@@ -1478,7 +1483,7 @@ void daKpa_c::ActHitMine() {
         if (st == 1) {
             BounceEffects(&this->mStepCounter);
             if (this->mStepCounter == 1)
-                InitAnimation(2, 0x40000000);
+                InitAnimation(2, ANIM_PLAY_ONCE);
             if (this->mStepCounter < 3) return;
             this->mSpeed.y = 0;
             this->mHorzSpeed = 0;
@@ -1498,7 +1503,7 @@ void daKpa_c::ActHitMine() {
 Jump wind-up: play animation 0xb once; return 1 when the animation will cross
 frame 0x20 on this advance, otherwise 0. */
 int daKpa_c::SetAnimJump() {
-    InitAnimation(0xb, 0x40000000);
+    InitAnimation(0xb, ANIM_PLAY_ONCE);
     int r = this->mAnmModel.WillHitFrame(0x20);
     if (r != 0) return 1;
     return 0;
@@ -1520,7 +1525,7 @@ int daKpa_c::BowserLand() {
         v.y = this->mPos.y;
         v.z = this->mPos.z;
         SpawnBossLandingDust(&v, 0);
-        InitAnimation(0xc, 0x40000000);
+        InitAnimation(0xc, ANIM_PLAY_ONCE);
         PlayBank3SoundAtPosition(BOWSER_SND_LAND, &mCamSpacePos);
         if(this->mVariantID == 0){
             b = (this->mDistToTarget >= 0x352000);
@@ -1591,7 +1596,7 @@ void daKpa_c::ActBigJump() {
         if (this->mSpeed.y != 0) {
             vec = this->mPos;
             SpawnBossLandingDust(&vec, 0);
-            InitAnimation(0xc, 0x40000000);
+            InitAnimation(0xc, ANIM_PLAY_ONCE);
         }
         this->mCondFlags &= ~BOWSER_COND_RECOVERING;
         this->mHorzSpeed = 0;
@@ -1647,7 +1652,7 @@ void daKpa_c::ActHitEdge() {
     if (this->mTimer == 0) {
         this->mStepCounter = 0;
     }
-    InitAnimation(0x1b, 0x40000000);
+    InitAnimation(0x1b, ANIM_PLAY_ONCE);
     int r = Bowser_IsAnimAtLastFrame();
     if (r != 0) {
         this->mState = BOWSER_STATE_TURN_IN_PLACE;
@@ -1710,12 +1715,12 @@ int daKpa_c::TurnOnTimer(unsigned short minFrames, int turnStep) {
     int done;
     unsigned char step = this->mStep;
     if (step == 0) {
-        InitAnimation(0x13, 0x40000000);
+        InitAnimation(0x13, ANIM_PLAY_ONCE);
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStep++;
         }
     } else if (step == 1) {
-        InitAnimation(0x12, 0x40000000);
+        InitAnimation(0x12, ANIM_PLAY_ONCE);
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStep++;
         }
@@ -1762,7 +1767,7 @@ void daKpa_c::ActChargeMario() {
 
     switch (this->mStep) {
     case 0:
-        InitAnimation(0x18, 0x40000000);
+        InitAnimation(0x18, ANIM_PLAY_ONCE);
         this->mStepCounter = 0;
         if (Bowser_IsAnimAtLastFrame() != 0)
             this->mStep = 1;
@@ -1785,7 +1790,7 @@ void daKpa_c::ActChargeMario() {
         break;
     case 3:
         this->mStepCounter = 0;
-        InitAnimation(0x1a, 0x40000000);
+        InitAnimation(0x1a, ANIM_PLAY_ONCE);
         this->mParticleHandle =
             Particle::System::New(this->mParticleHandle, kPtclSlideDust, this->mPos.x,
                                   this->mPos.y + 0x32000, this->mPos.z, 0, 0);
@@ -1890,7 +1895,7 @@ void daKpa_c::ActThrown() {
                 this->mHorzSpeed = 0;
                 this->mBounceOnLand = 0;
                 this->mStep++;
-                InitAnimation(0xd, 0x40000000);
+                InitAnimation(0xd, ANIM_PLAY_ONCE);
             }
         }
     } else {
@@ -1998,7 +2003,7 @@ void daKpa_c::ActJumpOntoStage() {
         return;
     }
     case 1:
-        InitAnimation(0xb, 0x40000000);
+        InitAnimation(0xb, ANIM_PLAY_ONCE);
         if ((((u32)this->mAnmModel.currFrame << 4) >> 16) >= 0x20) {
             this->mAngle.y = this->mAngleToCenter;
             this->mPrevAngle.y = this->mAngle.y;
@@ -2105,7 +2110,7 @@ mSpeed.y 0x50000 (80.0), gravity -0x2000 (-2.0), mAngle.y = angle to the centre
 mStepCounter, advance, widen the body collider's radius to 0xb4000 (180 units)
 and play sound 0xb1. */
 void daKpa_c::FlyBackDead() {
-    InitAnimation(0, 0x40000000);
+    InitAnimation(0, ANIM_PLAY_ONCE);
     if (this->mVariantID == 2)
         this->mHorzSpeed = -0x1c000;
     else
@@ -2130,7 +2135,7 @@ void daKpa_c::DeadBounce() {
     BounceEffects(&this->mStepCounter);
     if (this->mWithMeshClsn.JustHitGround()) {
         if ((int)this->mAnmModel.file == (int)gKoopaDamageAnimationFile.filePtr) {
-            InitAnimation(5, 0x40000000);
+            InitAnimation(5, ANIM_PLAY_ONCE);
         }
         this->mHorzSpeed >>= 1;
     }
@@ -2281,7 +2286,7 @@ int daKpa_c::DeadDefaultStageEnding() {
             if (this->mTargetPlayer->GetTalkState() == -1) {
                 this->mStepCounter++;
                 this->mTalkStep++;
-                InitAnimation(4, 0x40000000);
+                InitAnimation(4, ANIM_PLAY_ONCE);
                 Sound::StopLoadedMusic_Layer1(0x3c);
                 Sound::ChangeMusicVolume(0x7f, 0x7222);
             }
@@ -2340,7 +2345,7 @@ int daKpa_c::DeadFinalStageEnding() {
                 SpawnCollectable();
                 this->mStepCounter++;
                 this->mTalkStep++;
-                InitAnimation(4, 0x40000000);
+                InitAnimation(4, ANIM_PLAY_ONCE);
             }
             break;
         }
@@ -2630,7 +2635,7 @@ void daKpa_c::ThrownDroppedUpdate() {
     int v;
     daKpaTail_c *tail;
 
-    InitAnimation(0xe, 0x40000000);
+    InitAnimation(0xe, ANIM_PLAY_ONCE);
     if (this->mHoldState == BOWSER_HOLD_RELEASE_AFTER_ANIM) {
         if (Bowser_IsAnimAtLastFrame() == 0)
             return;

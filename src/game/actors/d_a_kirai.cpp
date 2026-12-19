@@ -31,6 +31,13 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
 
+/* sKiraiStates indices: the state mStateIndex holds. */
+enum {
+    STATE_ARMED = 0,
+    STATE_SWELLING = 1,
+    STATE_SPENT = 3
+};
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
     MFLAG_OFF_SCREEN = 0x8
@@ -85,7 +92,7 @@ void daKirai_c::Disarm() {
 
     ClearSpikeBomb(mSlotIndex);
     mdCcAcPos_c.flags |= CC_DISABLED;
-    mStateIndex = 3;
+    mStateIndex = STATE_SPENT;
     a = 0;
     for (i = 0; i < 8; i++)
         mOtherBombIDs[i] = 0;
@@ -107,7 +114,7 @@ void daKirai_c::Disarm() {
 /* Is `pos` close enough to set this bomb off? */
 int daKirai_c::IsInTriggerRange(Vector3 *pos) {
     int horz, homeHorz;
-    if (mStateIndex != 0)
+    if (mStateIndex != STATE_ARMED)
         return 0;
     horz = Vec3_HorzLen(pos);
     homeHorz = mHomeHorzDist;
@@ -121,7 +128,7 @@ int daKirai_c::IsInTriggerRange(Vector3 *pos) {
 /* Explode. */
 void daKirai_c::Explode() {
     Vector3 v;
-    mStateIndex = 1;
+    mStateIndex = STATE_SWELLING;
     Particle::System::NewSimple(kPtclSpikeBombExplodeA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeB, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeC, mPos.x, mPos.y, mPos.z);
@@ -148,7 +155,7 @@ void daKirai_c::Rearm() {
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
     mOpacity = 0xff;
-    mStateIndex = 0;
+    mStateIndex = STATE_ARMED;
     mdCcAcPos_c.flags &= ~CC_DISABLED;
     mTimer = 0;
     mSlotIndex = AddSpikeBomb(this);
@@ -185,7 +192,7 @@ void daKirai_c::StateSpent() {
             continue;
         actor = (daKirai_c *)dActor_c::FindWithID(id);
         if (actor != 0) {
-            if (actor->mStateIndex != 3)
+            if (actor->mStateIndex != STATE_SPENT)
                 return;
             if (!IsOffScreen(actor))
                 continue;
@@ -268,7 +275,7 @@ int daKirai_c::CleanupResources() {
 }
 
 int daKirai_c::Render() {
-    if (mStateIndex != 0)
+    if (mStateIndex != STATE_ARMED)
         return 1;
     if (mOpacity < 8)
         return 1;
@@ -312,7 +319,7 @@ int daKirai_c::InitResources() {
     mHomePos.z = mPos.z;
     mHomePos.y += mHomeYOffset >> 3;
     mHomeHorzDist = Vec3_HorzLen(&mPos);
-    mStateIndex = 0;
+    mStateIndex = STATE_ARMED;
     mSlotIndex = AddSpikeBomb(this);
     return 1;
 }

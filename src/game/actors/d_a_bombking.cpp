@@ -40,6 +40,11 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_MOVE = 0x2,
@@ -318,7 +323,7 @@ int daBombking_c::TickThrowPlayer() {
 struct BCA_File;
 
 int daBombking_c::EnterThrowPlayer() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     this->mHorzSpeed = 0;
     return 1;
@@ -402,7 +407,7 @@ int daBombking_c::TickGrabPlayer() {
 
 int daBombking_c::EnterGrabPlayer() {
     this->mVertAccel = -0x2000;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingLiftAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingLiftAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     return 1;
 }
@@ -422,7 +427,7 @@ int daBombking_c::TickGetUp() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterGetUp() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingGetupAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingGetupAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     return 1;
 }
@@ -630,7 +635,7 @@ int daBombking_c::TickHomeTalk() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterHomeTalk() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     return 1;
 }
@@ -700,7 +705,7 @@ int daBombking_c::TickReturnHome() {
 
         if (this->mActionStep == 1) {
             this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpedAnimationFile.filePtr, 0,
-                                         0x40000000, 0x1000, 0);
+                                         ANIM_PLAY_ONCE, 0x1000, 0);
             this->mVertAccel = -0x2000;
             this->mFlags = 0x10000002;
             PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_STOMP, &this->mCamSpacePos);
@@ -735,7 +740,7 @@ int daBombking_c::TickReturnHome() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterReturnHome() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_JUMP, &this->mCamSpacePos);
     this->mWithMeshClsn.ClearGroundFlag();
@@ -973,7 +978,7 @@ int daBombking_c::EnterThrowBomb() {
 
     this->mAnimSpeed = 1;
     this->mVertAccel = -0x2000;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
 
     this->mHorzSpeed = 0;
@@ -1142,7 +1147,7 @@ int daBombking_c::TickActivate() {
 
 int daBombking_c::EnterActivate() {
     this->mVertAccel = -0x2000;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     if (this->mMusicLayer3 == 0) {
         this->mMusicLayer3 = 1;

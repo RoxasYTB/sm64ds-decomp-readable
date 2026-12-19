@@ -19,6 +19,21 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* gPenguinBabyStates indices: the state ChangeState installs. */
+enum {
+    STATE_KEEP_DISTANCE = 0,
+    STATE_DIVE = 1,
+    STATE_HELD = 2,
+    STATE_WALK_TO_MOTHER = 3,
+    STATE_EATEN = 4,
+    STATE_SPAT_OUT = 5
+};
+
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_PROJECTILE = 0x4,
@@ -84,7 +99,7 @@ s32 daPgBby_c::InitResources()
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mEatingPlayer = 0;
     mCarrier = 0;
-    ChangeState(0);
+    ChangeState(STATE_KEEP_DISTANCE);
     UpdateModelAndShadow();
     return 1;
 }
@@ -228,7 +243,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
 int daPgBby_c::StateDiveEnter() {
     mHorzSpeed = 0x19000;
     mSpeed.y = 0xc000;
-    mAnmModel.SetAnim((BCA_File *)gPenguinBabyDiveAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPenguinBabyDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mSubState = 0;
     mStateId = 1;
     return 1;
@@ -247,7 +262,7 @@ int daPgBby_c::StateDiveUpdate() {
     case 1:
         mHorzSpeed -= 0x3000;
         if (mHorzSpeed < 0) {
-            mAnmModel.SetAnim((BCA_File *)gPenguinBabyStandUpAnimationFile.filePtr, 0x40000000,
+            mAnmModel.SetAnim((BCA_File *)gPenguinBabyStandUpAnimationFile.filePtr, ANIM_PLAY_ONCE,
                               0x1000, 0);
             mHorzSpeed = 0;
             mSubState++;
@@ -255,7 +270,7 @@ int daPgBby_c::StateDiveUpdate() {
         break;
     case 2:
         if (mAnmModel.Finished()) {
-            ChangeState(0);
+            ChangeState(STATE_KEEP_DISTANCE);
         }
         break;
     }
@@ -298,7 +313,7 @@ int daPgBby_c::StateHeldUpdate() {
         from.z = z;
         DetectRaycastClsn(from, mPos, true);
         mCarrier = 0;
-        ChangeState(0);
+        ChangeState(STATE_KEEP_DISTANCE);
     }
     mAnmModel.Advance();
     mCylClsn.Clear();
@@ -374,7 +389,7 @@ int daPgBby_c::StateEatenUpdate()
             if (talking) break;
             if (inMouth) break;
             mEatingPlayer = 0;
-            ChangeState(0);
+            ChangeState(STATE_KEEP_DISTANCE);
         }
         break;
     }
@@ -386,7 +401,7 @@ int daPgBby_c::StateEatenUpdate()
         }
         int spat = (mFlags & 0x80000) != 0;
         if (spat) {
-            ChangeState(5);
+            ChangeState(STATE_SPAT_OUT);
         }
         break;
     }
@@ -400,7 +415,7 @@ int daPgBby_c::StateEatenUpdate()
     {
         int spat = (mFlags & 0x80000) != 0;
         if (spat) {
-            ChangeState(5);
+            ChangeState(STATE_SPAT_OUT);
         }
         break;
     }
@@ -491,7 +506,7 @@ int daPgBby_c::StateSpatOutUpdate()
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
-        ChangeState(0);
+        ChangeState(STATE_KEEP_DISTANCE);
     }
     UpdatePos(&mCylClsn);
     CheckCarrierContact();
@@ -615,10 +630,10 @@ int daPgBby_c::CheckCarrierContact()
     flag = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (flag) {
         mCarrier = a;
-        ChangeState(4);
+        ChangeState(STATE_EATEN);
     } else if ((mCylClsn.hitFlags & CC_GRAB) && a->TryGrab(*this)) {
         mCarrier = a;
-        ChangeState(2);
+        ChangeState(STATE_HELD);
     }
     return 1;
 }
@@ -627,7 +642,7 @@ int daPgBby_c::CheckCarrierContact()
 void daPgBby_c::CheckDive() {
     daPly_c *player = ClosestPlayer();
     if (player->IsDiving())
-        ChangeState(1);
+        ChangeState(STATE_DIVE);
 }
 
 /* Within 0x190 of the mother: state 3. */
@@ -637,7 +652,7 @@ void daPgBby_c::CheckNearMother() {
         return;
     if (Vec3_Dist(&mPos, &mother->mPos) >= 0x190000)
         return;
-    ChangeState(3);
+    ChangeState(STATE_WALK_TO_MOTHER);
 }
 
 /* Respawn: fallen far below the level, or far from home with the timer

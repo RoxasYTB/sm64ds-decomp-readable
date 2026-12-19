@@ -333,6 +333,11 @@ int daPropeller_Heyho_c::CleanupResources()
 #include "common.h"
 #include "math/MtxStack.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 
 /* Refreshes the draw matrices: the model matrix from position >> 3 (Vec3_Asr by 3)
  * and the three angles, copied into mAnmModel.mat4x3; the shadow matrix from the
@@ -567,7 +572,7 @@ int daPropeller_Heyho_c::St_Dive_Init() {
     this->mStateTimer = 63;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -714,7 +719,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 int daPropeller_Heyho_c::St_Settle_Init() {
     this->mStateStep = 0;
     if (this->mHitDuringAttack == 0) {
-        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
     return 1;
 }
@@ -747,7 +752,7 @@ struct BCA_File;
 int daPropeller_Heyho_c::St_Fire_Init() {
     unsigned int flags = 0;
     BCA_File *file = (BCA_File *)gPropellerHeyhoFireAttackAnimationFile.filePtr;
-    this->mAnmModel.SetAnim(file, 0x40000000, 0x1000, flags);
+    this->mAnmModel.SetAnim(file, ANIM_PLAY_ONCE, 0x1000, flags);
     return 1;
 }
 
@@ -939,7 +944,7 @@ void daPropeller_Heyho_c::HandleContact() {
     if (this->mCurrentState != &sPropellerHeyhoDiveState)
         return;
 
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     this->mStateStep = 1;
     this->mHitDuringAttack = 1;
 }

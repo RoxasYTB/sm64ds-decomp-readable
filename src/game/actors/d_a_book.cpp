@@ -44,6 +44,11 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
     CC_CHAR_PROJECTILE = 0x4,
@@ -527,7 +532,7 @@ void daBook_c::StateTiltBack() {
         if (s == 0)
             return;
         mState = STATE_WIND_UP;
-        mAnmModel.SetAnim((BCA_File *)gBookAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBookAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mUsesAnmModel = 1;
         mStateTimer = 0;
         mPos.y += 0x32000;

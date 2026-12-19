@@ -26,6 +26,11 @@ enum daFRing_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
+enum {
+    ANIM_PLAY_ONCE = 0x40000000
+};
+
 int sShockwaveBandScales[] = {0x787, 0x800, 0x0f0f, 0x1000};
 
 extern AnimFile gKpaShwaveAnimationFile;
@@ -99,25 +104,25 @@ s32 daFRing_c::InitResources() {
     mAnmModel1.SetMaterialFlags(0x4000);
     mAnmModel2.SetMaterialFlags(0x4000);
 
-    mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
                              *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
                              *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
-    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
-    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
+    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
-    mMaterialChanger1.SetFile(sFRingMatAnim, 0x40000000, 0x1000, 0);
-    mMaterialChanger2.SetFile(sFRingMatAnim, 0x40000000, 0x1000, 0);
+    mMaterialChanger1.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, 0x1000, 0);
+    mMaterialChanger2.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, 0x1000, 0);
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
-    mTextureTransformer1.SetFile(sFRingTexAnim, 0x40000000, 0x1000, 0);
-    mTextureTransformer2.SetFile(sFRingTexAnim, 0x40000000, 0x1000, 0);
+    mTextureTransformer1.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, 0x1000, 0);
+    mTextureTransformer2.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, 0x1000, 0);
 
     mFrame = 0;
     return 1;
