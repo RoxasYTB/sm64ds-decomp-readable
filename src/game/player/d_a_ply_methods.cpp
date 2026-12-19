@@ -824,6 +824,22 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 #include "Sublevel.h"
 
+/* daPly_c::mPunchKickStep, the index into sPunchKickAnims. */
+#define PUNCH_KICK_STEP_PUNCH 0
+#define PUNCH_KICK_STEP_KICK 2
+
+/* daPly_c::mHeadRotMode, how UpdateBoneRotations applies mHeadRot. */
+#define HEAD_ROT_OFF 0
+#define HEAD_ROT_ADD 1
+#define HEAD_ROT_SET 2
+#define HEAD_ROT_SET_SWIZZLED 3
+#define HEAD_ROT_EASE_BACK 4
+
+/* daPly_c::mRootMotionMode: an odd value latches the bone translation, the even one after it applies it. */
+#define ROOT_MOTION_OFF 0
+#define ROOT_MOTION_HORZ_LATCH 1
+#define ROOT_MOTION_WITH_Y_LATCH 3
+
 /* daPly_c::mStatePhase values, named after the function each one runs. */
 #define PHASE_JUMBO_STAR_CUTSCENE_FALLING 0
 #define PHASE_JUMBO_STAR_CUTSCENE_FLYING 2
@@ -1542,7 +1558,7 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
         }
         break;
     case 15:
-        this->mRootMotionMode = 0;
+        this->mRootMotionMode = ROOT_MOTION_OFF;
         break;
     default:
         break;
@@ -1564,7 +1580,7 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
         }
         break;
     case 14:
-        this->mRootMotionMode = 1;
+        this->mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
         break;
     case 2:
         Sound::PlayBank0(NCS_SE_PT_OP_LETSGO_M, mCamSpacePos);
@@ -4431,7 +4447,7 @@ void daPly_c::JumboStarCutsceneFlying() {
     switch (mStateWork) {
     case 0:
         this->SetAnim(PLAYER_ANIM_ED_FLY, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-        mRootMotionMode = 0;
+        mRootMotionMode = ROOT_MOTION_OFF;
         AnimSplineInit();
         mModelOffsetY = -0x20000;
         p = &this->mStateWork;
@@ -4533,7 +4549,7 @@ void daPly_c::JumboStarCutsceneFalling() {
         KuppaScript::StartEndingCutscene();
         AdvanceCutsceneStep();
         this->SetAnim(PLAYER_ANIM_ED_FLY_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-        mRootMotionMode = 3;
+        mRootMotionMode = ROOT_MOTION_WITH_Y_LATCH;
         mSkipGroundUpdate = 1;
         mIsBodyClsnEnabled = 0;
         this->mSpeed.y = 0;
@@ -4953,7 +4969,7 @@ int daPly_c::TurnTowardStateTarget() {
     mHeadRot[0] = mAngleYSpeed;
     a = ApproachAngle(&this->mAngle.y, (short)(Vec3_HorzAngle(&mStateTarget, &vec) + 0x8000), 4,
                       0x1000, 0x200);
-    mHeadRotMode = 3;
+    mHeadRotMode = HEAD_ROT_SET_SWIZZLED;
     if (r != 0 && a == 0)
         return 1;
     return 0;
@@ -5034,7 +5050,7 @@ int daPly_c::St_Talk_Main() {
             dCamera_c *cam = gCamera;
             cam->SetDefaultState(mPlayerNo);
             cam->mFlags &= ~8;
-            mHeadRotMode = 4;
+            mHeadRotMode = HEAD_ROT_EASE_BACK;
         }
         break;
     case PLAYER_TALK_STEP_RELEASE_DELAYED:
@@ -5905,7 +5921,7 @@ int daPly_c::St_Squish_Main() {
                 mScale.y = (r << 12) / 160;
                 if (r >= 0x20)
                     break;
-                if (mStatePhase != PHASE_JUMBO_STAR_CUTSCENE_FLYING)
+                if (mStatePhase != 2)
                     break;
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
                 mScale.y = 0x100;
@@ -6008,7 +6024,7 @@ int daPly_c::St_Squish_Init() {
     ReleaseHeldActor();
     this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
     mStateWork = 0;
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     mHorzSpeed = 0;
     mSpeed.y = 0;
     mVertAccel = 0;
@@ -6765,7 +6781,7 @@ void daPly_c::StartNoControlCamera() {
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JOY, mCamSpacePos);
-    if (mStatePhase != PHASE_JUMBO_STAR_CUTSCENE_FALLING) return;
+    if (mStatePhase != 0) return;
     Sound_PlayBank2_2D(NCS_SE_SYS_GET_STAR);
 }
 
@@ -6907,7 +6923,7 @@ unsigned char daPly_c::UpdateHeadTrackTarget() {
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[0] = this->mAngleYSpeed;
-    mHeadRotMode = 3;
+    mHeadRotMode = HEAD_ROT_SET_SWIZZLED;
     return 0;
 }
 
@@ -7038,7 +7054,7 @@ int daPly_c::UpdateUnlockKeyDoor() {
         } else if (this->FinishedAnim()) {
             FinishDoorSequence();
             this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-            mRootMotionMode = 0;
+            mRootMotionMode = ROOT_MOTION_OFF;
         }
     }
     return 0;
@@ -7119,7 +7135,7 @@ int daPly_c::UpdateEnterDoor() {
         if (gNextSublevel >= 0)
             mIsOpeningBigDoor = 1;
         FinishDoorSequence();
-        mRootMotionMode = 0;
+        mRootMotionMode = ROOT_MOTION_OFF;
         this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
     }
     return 0;
@@ -7264,7 +7280,7 @@ int daPly_c::UpdateNoControlHeadTurn() {
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[2] = mAngleYSpeed;
-    mHeadRotMode = 2;
+    mHeadRotMode = HEAD_ROT_SET;
     return 0;
 }
 
@@ -7299,7 +7315,7 @@ int daPly_c::OpenNoControlMessage() {
 int daPly_c::UpdateFirstCapEvent() {
 
     if (!IsChangingCap()) {
-        if (mStatePhase == PHASE_JUMBO_STAR_CUTSCENE_FALLING) {
+        if (mStatePhase == 0) {
             StartEvent(6);
             mStatePhase = 1;
         } else if (mIsUnderwater != 0) {
@@ -7345,7 +7361,7 @@ int daPly_c::UpdateCollectEnd() {
                     SaveData::IsCharacterUnlocked(PLAYER_CHAR_MARIO) == 0 && mHatCharacter == PLAYER_CHAR_MARIO &&
                     mPrevCharacter == PLAYER_CHAR_YOSHI) {
                     mStateStep = PLAYER_NOCTRL_STEP_FIRST_CAP_EVENT;
-                    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+                    mStatePhase = 0;
                     gCamera->SetLookTargetState(mPlayerNo, 0);
                     return 0;
                 }
@@ -7455,7 +7471,7 @@ void daPly_c::FloatToWaterSurface() {
 int daPly_c::St_NoControl_Init() {
     extern void (daPly_c::*sNoControlStarts[])();
     mIsControlDisabled = 1;
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     DisableInteraction();
     ReleaseHeldActor();
     mRidingShell = 0;
@@ -7566,7 +7582,7 @@ void daPly_c::StartMegaGrow() {
 /* NoControl kind 0xb init (TryTalkToKeyDoor, daDoor_c's St_UnlockingWithKey): root motion on,
  * ground update and body collision off, no gravity, step 0x10, anim 0x93. */
 void daPly_c::StartUnlockKeyDoor() {
-    mRootMotionMode = 1;
+    mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
     this->mVertAccel = 0;
@@ -7628,7 +7644,7 @@ void daPly_c::StartChangeCap() {
 void daPly_c::StartEnterDoor() {
     this->SetAnim(sEnterDoorAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
     this->mStateStep += 7;
-    mRootMotionMode = 1;
+    mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
     this->mVertAccel = 0;
@@ -8205,7 +8221,7 @@ void daPly_c::LookAtCamera() {
         r8 = 0x2aaa;
     mHeadRot[1] = (short)FX_MUL(r8, 0xc00);
     mHeadRot[2] = (short)FX_MUL(r4, 0xc00);
-    mHeadRotMode = 2;
+    mHeadRotMode = HEAD_ROT_SET;
 }
 
 int daPly_c::St_CameraZoom_Init() {
@@ -8901,7 +8917,7 @@ void daPly_c::UpdateShellLean(int angle) {
     else if (w > 0x1000)
         w = 0x1000;
     ApproachAngle(&mSpineRot[2], w, 8, 0x200, 0x20);
-    mHeadRotMode = 1;
+    mHeadRotMode = HEAD_ROT_ADD;
     mModelOffsetY = 0x46000;
 }
 
@@ -10807,7 +10823,7 @@ int daPly_c::St_LedgeHang_Init() {
         off.z = z3.z;
         mdCcAcPos_c.SetPosRelativeToActor(off);
     }
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     return 1;
 }
 
@@ -10962,7 +10978,7 @@ int daPly_c::TryCrouchAttack() {
 
     if ((gControllerInputs[gActivePlayerSlot].pressed & 1) != 0) {
         if (mIsMega != 0) {
-            mPunchKickStep = 2;
+            mPunchKickStep = PUNCH_KICK_STEP_KICK;
             ChangeState(St_PunchKick);
         } else {
             if (mHorzSpeed >= ScaleByCharFactor(0xa000)) {
@@ -11425,7 +11441,7 @@ int daPly_c::St_WaitQuicksand_Init() {
  * bubble on it and UpdatePlayerMatrices positions the bubble model. */
 int daPly_c::HasSleepBubble() {
 
-    if (param1 == PLAYER_CHAR_YOSHI && mSleepStage == 2 && mStatePhase == PHASE_JUMBO_STAR_CUTSCENE_FALLING)
+    if (param1 == PLAYER_CHAR_YOSHI && mSleepStage == 2 && mStatePhase == 0)
         return 1;
     return 0;
 }
@@ -11465,7 +11481,7 @@ int daPly_c::St_Wait_Cleanup() {
     if (!IsVsMode() &&
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || IsCastleFallCutsceneRunning())) {
         if (mAnimScriptId == 0xf)
-            mRootMotionMode = 0;
+            mRootMotionMode = ROOT_MOTION_OFF;
         mAnimScriptId = 0;
         mAnimScriptStep = 0;
     }
@@ -11672,7 +11688,7 @@ int daPly_c::St_Wait_Main() {
         }
 
         case PLAYER_WAIT_STEP_LYING: {
-            if (mStatePhase == PHASE_JUMBO_STAR_CUTSCENE_FALLING) {
+            if (mStatePhase == 0) {
                 UpdateSleepBubble();
                 if (mMuteSleepVoice == 0 &&
                     mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(
@@ -11880,7 +11896,7 @@ int daPly_c::UpdateWaitAnim() {
 }
 
 int daPly_c::St_Wait_Init() {
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     if (!IsVsMode() &&
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || IsCastleFallCutsceneRunning())) {
         this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
@@ -13653,7 +13669,7 @@ dActor_c *daPly_c::FindEatTarget() {
         this->mHeadRot[0] = 0;
         this->mHeadRot[1] = (short)bestAng;
         this->mHeadRot[2] = v;
-        this->mHeadRotMode = 1;
+        this->mHeadRotMode = HEAD_ROT_ADD;
     }
     return best;
 }
@@ -13813,7 +13829,7 @@ int daPly_c::St_YoshiPower_Main() {
     case PLAYER_YOSHI_STEP_TONGUE_BACK: {
         ApproachLinear2(mHeadRot[1], 0, 0x200);
         ApproachLinear2(mHeadRot[2], 0, 0x200);
-        int flag = 1;
+        int flag = HEAD_ROT_ADD;
         mHeadRotMode = flag;
         if (mObjInMouth != 0) {
             int b = mUseAltBodyModel;
@@ -13900,7 +13916,7 @@ int daPly_c::St_YoshiPower_Main() {
     case PLAYER_YOSHI_STEP_TONGUE_REWIND: {
         ApproachLinear2(mHeadRot[1], 0, 0x200);
         ApproachLinear2(mHeadRot[2], 0, 0x200);
-        mHeadRotMode = 1;
+        mHeadRotMode = HEAD_ROT_ADD;
         if (mStateTimer != 0) {
             return 1;
         }
@@ -14814,7 +14830,7 @@ int daPly_c::St_Hurt_Main() {
     }
 
     switch (mStatePhase) {
-    case PHASE_JUMBO_STAR_CUTSCENE_FALLING:
+    case 0:
         CheckHurtLandFrame();
         StartHurtFallAnim();
         if (mIsAirborne != 0) break;
@@ -14843,13 +14859,13 @@ int daPly_c::St_Hurt_Main() {
         if (mIsAirborne != 0) break;
         UpdateHurtKnockback();
         if (mHorzSpeed != 0) break;
-        mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FLYING;
+        mStatePhase = 2;
         if ((mStateWork >> 4) == 2) {
             mStateTimer = 90;
         }
         break;
 
-    case PHASE_JUMBO_STAR_CUTSCENE_FLYING:
+    case 2:
         if (mStateTimer != 0) {
             UpdateDizzyStars();
             return 1;
@@ -14973,7 +14989,7 @@ int daPly_c::St_Hurt_Init() {
      * (0xe0). The masked round trip is what keeps the add. */
     m = (char *)((unsigned int)&(dExtFrameCtrl_c &)*(dExtAnmModel_c *)m & 0xFFFFFFFFU);
     ((dExtFrameCtrl_c *)m)->currFrame = 0;
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     old = mStateWork;
     mStateWork = 0;
     if ((mStateStep & 0xf0) == 0x10)
@@ -15462,7 +15478,7 @@ int daPly_c::TryGrab(dActor_c &actor_) {
     if (IsHoldingObject(this))
         return 0;
     if ((actor->mFlags & 0x80) == 0) return 0;
-    if ((IsState(St_PunchKick) && mPunchKickStep != 2) || IsState(St_Swim)) {
+    if ((IsState(St_PunchKick) && mPunchKickStep != PUNCH_KICK_STEP_KICK) || IsState(St_Swim)) {
         StartHolding(actor);
         return 1;
     }
@@ -16314,7 +16330,7 @@ void daPly_c::UpdateSlideSteering() {
 int daPly_c::St_ButtSlide_Main() {
     extern u16 gControllerInputsPressed[];
     switch (mStatePhase) {
-    case PHASE_JUMBO_STAR_CUTSCENE_FALLING:
+    case 0:
         PlaySlideSoundAndDust();
         if (mIsAirborne == 0) {
             mIsSlidingOnGround = 1;
@@ -16323,13 +16339,13 @@ int daPly_c::St_ButtSlide_Main() {
         }
         if (mHorzSpeed == 0) {
             if (mSlideType == 0) {
-                mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FLYING;
+                mStatePhase = 2;
                 mStateWork = 0;
                 break;
             }
             (this->mSlideStoppedTimer)++;
             if (mSlideStoppedTimer >= 30) {
-                mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FLYING;
+                mStatePhase = 2;
                 mStateWork = 0;
                 break;
             }
@@ -16370,7 +16386,7 @@ int daPly_c::St_ButtSlide_Main() {
                 mSpeed.y = -mPrevVertSpeed / 2;
                 (this->mStateWork)++;
             } else {
-                mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+                mStatePhase = 0;
                 mSpeed.y = 0;
                 break;
             }
@@ -16383,7 +16399,7 @@ int daPly_c::St_ButtSlide_Main() {
             return 1;
         }
         break;
-    case PHASE_JUMBO_STAR_CUTSCENE_FLYING:
+    case 2:
         mAngle.z = 0;
         mAngle.x = mAngle.z;
         if (mStateWork == 0) {
@@ -16409,7 +16425,7 @@ int daPly_c::St_ButtSlide_Init() {
     if (mSlideType) {
         gCamera->SetSlideState(mPlayerNo);
     }
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     mStateArg = mSlideType;
     mStateWaitTimer = 6;
     mIsSlidingOnGround = 0;
@@ -16447,7 +16463,7 @@ int daPly_c::St_StomachSlide_Main() {
     }
 
     switch (mStatePhase) {
-    case PHASE_JUMBO_STAR_CUTSCENE_FALLING:
+    case 0:
         PlaySlideSoundAndDust();
         if (mIsAirborne == 0) {
             mIsSlidingOnGround = 1;
@@ -16469,7 +16485,7 @@ int daPly_c::St_StomachSlide_Main() {
         if (mHorzSpeed == 0) {
             if (mSlideType == 0) {
                 mStateStep = 0;
-                mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FLYING;
+                mStatePhase = 2;
                 break;
             }
             {
@@ -16480,7 +16496,7 @@ int daPly_c::St_StomachSlide_Main() {
             }
             if (mSlideStoppedTimer >= 30) {
                 mStateStep = 0;
-                mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FLYING;
+                mStatePhase = 2;
                 break;
             }
         } else {
@@ -16526,7 +16542,7 @@ int daPly_c::St_StomachSlide_Main() {
         mAttackClsn.Clear();
         mAttackClsn.Update();
         if (mIsAirborne == 0) {
-            mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+            mStatePhase = 0;
             mSpeed.y = 0;
             mStateStep = 0;
             this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -16544,7 +16560,7 @@ int daPly_c::St_StomachSlide_Main() {
         this->ChangeState(St_Fall);
         return 1;
 
-    case PHASE_JUMBO_STAR_CUTSCENE_FLYING:
+    case 2:
         mAngle.z = 0;
         mAngle.x = mAngle.z;
         if (mStateStep == 0) {
@@ -16598,7 +16614,7 @@ int daPly_c::St_StomachSlide_Init() {
         gCamera->SetSlideState(mPlayerNo);
     }
     mStateWork = 0;
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     mSlideStoppedTimer = 0;
     mStateArg = mSlideType;
     mIsSlidingOnGround = 0;
@@ -16619,7 +16635,7 @@ int daPly_c::St_Dive_Init() {
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     mStateWork = 0;
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+    mStatePhase = 0;
     mSlideStoppedTimer = 0;
     mIsSlidingOnGround = 0;
     mStateArg = mSlideType;
@@ -16675,7 +16691,7 @@ int daPly_c::St_PunchKick_Main() {
         if (mPunchKickCooldown == 0) {
             u8 idx = gActivePlayerSlot;
             u16 flags = gControllerInputs[idx].pressed;
-            if ((flags & 1) != 0 && mPunchKickStep < 2) {
+            if ((flags & 1) != 0 && mPunchKickStep < PUNCH_KICK_STEP_KICK) {
                 mPunchKickStep++;
                 this->St_PunchKick_Init();
                 return 1;
@@ -16685,7 +16701,7 @@ int daPly_c::St_PunchKick_Main() {
         UpdatePunchKickAttack(mPunchKickStep);
 
         if (mIsAirborne == 0) {
-            if (mPunchKickStep == 2 && mStatePhase == PHASE_JUMBO_STAR_CUTSCENE_FALLING) {
+            if (mPunchKickStep == PUNCH_KICK_STEP_KICK && mStatePhase == 0) {
                 mStatePhase = 1;
                 if (CheckFallDamage() != 0)
                     return 1;
@@ -16699,11 +16715,11 @@ int daPly_c::St_PunchKick_Main() {
                 return 1;
             }
 
-            if (this->FinishedAnim() || mPunchKickStep == 2) {
+            if (this->FinishedAnim() || mPunchKickStep == PUNCH_KICK_STEP_KICK) {
                 this->ChangeState(St_Walk);
                 mPunchKickCooldown = 16;
 
-                if (mPunchKickStep != 2)
+                if (mPunchKickStep != PUNCH_KICK_STEP_KICK)
                     mHorzSpeed = 0;
 
                 if (mPrevAngle.y != mAngle.y) {
@@ -16714,14 +16730,14 @@ int daPly_c::St_PunchKick_Main() {
                 {
                     u8 idx2 = gActivePlayerSlot;
                     s16 val = gControllerInputs[idx2].mag;
-                    if (val == 0 && mPunchKickStep == 2) {
+                    if (val == 0 && mPunchKickStep == PUNCH_KICK_STEP_KICK) {
                         this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
                         mPrevAngle.y = mAngle.y;
                         mHorzSpeed = 0;
                     }
                 }
 
-                if (mPunchKickStep == 2 && mIsInShallowWater == 0)
+                if (mPunchKickStep == PUNCH_KICK_STEP_KICK && mIsInShallowWater == 0)
                     SpawnMegaLandingPuff();
             }
         }
@@ -16742,7 +16758,7 @@ void daPly_c::StartPunchKickStep() {
     u32 r;
     int idx;
     if (gControllerInputs[gActivePlayerSlot].held & 2) {
-        mPunchKickStep = 2;
+        mPunchKickStep = PUNCH_KICK_STEP_KICK;
     }
     SetAnim(sPunchKickAnims[mPunchKickStep], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
     model = GetBodyModelID(param1 & 0xff, 0);
@@ -16751,7 +16767,7 @@ void daPly_c::StartPunchKickStep() {
     }
     ctrl->currFrame = 0;
     mPunchKickCooldown = sPunchKickCooldowns[mPunchKickStep];
-    if ((mPunchKickStep) == 2) {
+    if ((mPunchKickStep) == PUNCH_KICK_STEP_KICK) {
         if (((gControllerInputs[gActivePlayerSlot].held & 2) != 0) || ((mIsAirborne) != 0)) {
             mSpeed.y = 0x20000;
             mVertAccel = -0x4000;
@@ -16763,7 +16779,7 @@ void daPly_c::StartPunchKickStep() {
         mLandSoundPlayed = 0;
     }
     idx = mPunchKickStep;
-    if (idx != 2) {
+    if (idx != PUNCH_KICK_STEP_KICK) {
         r = RandomIntInternal(&sPlayerRng.value);
         idx = (idx + (r >> 4)) & 1;
     }
@@ -16772,7 +16788,7 @@ void daPly_c::StartPunchKickStep() {
         Sound::PlayBank0(NCS_SE_PT_BIG_PUNCHKICK, mCamSpacePos);
         return;
     }
-    if ((mPunchKickStep) != 2) {
+    if ((mPunchKickStep) != PUNCH_KICK_STEP_KICK) {
         Sound::PlayBank0(NCS_SE_PT_PUNCH_SWING, mCamSpacePos);
     } else {
         Sound::PlayBank0(NCS_SE_PT_KICK_SWING, mCamSpacePos);
@@ -16783,8 +16799,8 @@ int daPly_c::St_PunchKick_Init() {
     mPeakY = mPos.y;
     mAttackClashed = 0;
     mStateTimer = 2;
-    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
-    if (mPunchKickStep == 2 || this->IsCollectingCap())
+    mStatePhase = 0;
+    if (mPunchKickStep == PUNCH_KICK_STEP_KICK || this->IsCollectingCap())
         return 1;
     if (mIsMega == 0) {
         SetPunchAttackClsn();
@@ -17016,9 +17032,9 @@ int daPly_c::BeginAttack() {
     }
 
     if (mIsAirborne != 0)
-        mPunchKickStep = 2;
+        mPunchKickStep = PUNCH_KICK_STEP_KICK;
     else
-        mPunchKickStep = 0;
+        mPunchKickStep = PUNCH_KICK_STEP_PUNCH;
     return ChangeState(St_PunchKick);
 }
 
@@ -17048,7 +17064,7 @@ int daPly_c::St_TornadoSpin_Main() {
     /* The attached actor is the tornado: EnterTornado, the only way
        into this state, is called only by daTor_c with itself. */
     if (mAttachOffsetY > ((daTor_c *)mAttachedActor)->mdCcAc_c.height || (mClsnFlags & 4) != 0) {
-        mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+        mStatePhase = 0;
         this->ChangeState(St_Spin);
         if (mSpeed.y < 0x14000)
             mSpeed.y = 0x14000;
@@ -18467,7 +18483,7 @@ int daPly_c::St_SideFlip_Main() {
             }
         } else {
             if (param1 == PLAYER_CHAR_LUIGI && IsState(St_BackFlip)) {
-                mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
+                mStatePhase = 0;
                 this->ChangeState(St_Spin);
                 return 1;
             }
@@ -19005,7 +19021,7 @@ int daPly_c::CheckAirCancels() {
                     ChangeState(St_Dive);
                 }
             } else {
-                mPunchKickStep = 2;
+                mPunchKickStep = PUNCH_KICK_STEP_KICK;
                 ChangeState(St_PunchKick);
             }
 
@@ -20678,23 +20694,23 @@ void daPly_c::UpdateBoneRotations() {
 
     {
         int b = mHeadRotMode;
-        if (b == 0) {
-        } else if (b == 1) {
+        if (b == HEAD_ROT_OFF) {
+        } else if (b == HEAD_ROT_ADD) {
             md[15].rotX += (u16)mHeadRot[0];
             md[15].rotY += (u16)mHeadRot[1];
             md[15].rotZ += (u16)mHeadRot[2];
-        } else if (b == 2) {
+        } else if (b == HEAD_ROT_SET) {
             md[15].rotX = *mHeadRot;
             md[15].rotY = mHeadRot[1];
             md[15].rotZ = mHeadRot[2];
-        } else if (b == 3) {
+        } else if (b == HEAD_ROT_SET_SWIZZLED) {
             md[15].rotZ = (s16)(*mHeadRot + 0x4000);
             md[15].rotY = mHeadRot[1];
             md[15].rotX = mHeadRot[2];
             md[8].rotZ = *mSpineRot;
             md[8].rotX = mSpineRot[1];
             md[8].rotY = mSpineRot[2];
-        } else if (b == 4) {
+        } else if (b == HEAD_ROT_EASE_BACK) {
             ApproachLinear2(mHeadRot[0], (s16)(md[15].rotZ - 0x4000), 0x400);
             ApproachLinear2(mHeadRot[1], md[15].rotY, 0x400);
             ApproachLinear2(mHeadRot[2], md[15].rotX, 0x400);
@@ -20714,10 +20730,10 @@ void daPly_c::UpdateBoneRotations() {
 
     {
         int b = mRootMotionMode;
-        if (b != 0) {
+        if (b != ROOT_MOTION_OFF) {
             if ((b & 1) == 1) {
                 mStateTarget.x = md[1].transX;
-                if (mRootMotionMode < 3)
+                if (mRootMotionMode < ROOT_MOTION_WITH_Y_LATCH)
                     mStateTarget.y = 0;
                 else
                     mStateTarget.y = md[1].transY;
@@ -20726,19 +20742,19 @@ void daPly_c::UpdateBoneRotations() {
                 mRootMotionMode++;
             } else {
                 d.x = (md[1].transX - mStateTarget.x) << 3;
-                if (mRootMotionMode < 3)
+                if (mRootMotionMode < ROOT_MOTION_WITH_Y_LATCH)
                     d.y = 0;
                 else
                     d.y = (md[1].transY - mStateTarget.y) << 3;
                 d.z = (md[1].transZ - mStateTarget.z) << 3;
                 Vec3_RotateYAndTranslate(&mPos, &mPos, mAngle.y, &d);
                 mStateTarget.x = md[1].transX;
-                if (mRootMotionMode >= 3)
+                if (mRootMotionMode >= ROOT_MOTION_WITH_Y_LATCH)
                     mStateTarget.y = md[1].transY;
                 mStateTarget.z = md[1].transZ;
             }
             md[1].transX = 0;
-            if (mRootMotionMode >= 3)
+            if (mRootMotionMode >= ROOT_MOTION_WITH_Y_LATCH)
                 md[1].transY = 0;
             md[1].transZ = 0;
         }
@@ -20768,7 +20784,7 @@ void daPly_c::ResetHeadAndSpineRot() {
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[2] = 0;
-    mHeadRotMode = 0;
+    mHeadRotMode = HEAD_ROT_OFF;
 }
 
 /* Out-of-line ~daPly_c is the key function. The variants come out D2, D0,
