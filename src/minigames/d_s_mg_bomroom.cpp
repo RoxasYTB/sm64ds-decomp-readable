@@ -37,6 +37,148 @@
 #define BG2_LIFT_RAISE 1
 #define BG2_LIFT_HOLD  2
 
+/* Table sizes (the arrays are in dScMgBomroom_c.h). */
+#define BOMROOM_NUM_BOMBS         112
+#define BOMROOM_NUM_MARKERS       2
+#define BOMROOM_NUM_PEN_GATES     2
+#define BOMROOM_NUM_HATCH_PANELS  2
+#define BOMROOM_MAX_LEVEL         9998
+
+/* Field layout, px. Bombs bounce inside BOMROOM_FIELD_W x BOMROOM_FIELD_H;
+ * the right pen (colored bombs) starts at x = BOMROOM_RIGHT_PEN_X, the left
+ * pen (plain bombs) ends at x = BOMROOM_LEFT_PEN_X; both span y from
+ * BOMROOM_PEN_TOP_Y to BOMROOM_PEN_BOTTOM_Y. */
+#define BOMROOM_FIELD_W        0x100
+#define BOMROOM_FIELD_H        0xb8
+#define BOMROOM_RIGHT_PEN_X    0xc0
+#define BOMROOM_LEFT_PEN_X     0x40
+#define BOMROOM_PEN_TOP_Y      0x40
+#define BOMROOM_PEN_BOTTOM_Y   0x80
+#define BOMROOM_PEN_MID_Y      0x60
+#define BOMB_RADIUS            12
+#define BOMB_GATE_TOLERANCE    2 /* px around the gate position */
+#define BOMB_CORNER_PUSH_SCALE 0xf /* raw multiplier on the cos/sin of the push-out angle */
+#define BOMB_GRAB_HALF_WIDTH   0xc
+#define BOMB_GRAB_HALF_HEIGHT  0xf
+#define BOMB_EXIT_RIGHT_X      0x110
+#define BOMB_EXIT_LEFT_X       0x10
+
+#define BOMROOM_ROUND_OVER_X   128
+#define BOMROOM_ROUND_OVER_Y   192
+#define BOMROOM_TALLY_X        0x80
+#define BOMROOM_TALLY_Y        0xc
+#define BOMROOM_SORT_TARGET    0x28 /* bombs sorted into one pen that end the round */
+#define BOMROOM_BLAST_DELAY    96
+#define BOMROOM_TALLY_DELAY    16
+#define BOMROOM_TALLY_TICKS    4
+#define BOMROOM_TALLY_END_DELAY 64
+#define BOMROOM_LINEUP_DELAY   16
+#define BOMROOM_RAND_MASK      0x7fff /* RandomIntInternal gives 15 usable bits */
+
+/* BG2 lift. */
+#define BG2_LIFT_SPEED         FX32_CONST(3)
+#define BG2_LIFT_TOP           0xc0
+
+/* Markers, doors, gates, hatches. */
+#define MARKER_TICKS               4
+#define MARKER_FRAME_MASK          3
+#define TOP_DOOR_TICKS             3
+#define TOP_DOOR_LAST_FRAME        4
+#define PEN_GATE_SPRITES_PER_COLOR 5
+#define PEN_GATE_CLOSE_TICKS       4
+#define PEN_GATE_OPEN_TICKS        5
+#define PEN_GATE_LAST_LEVEL        4
+#define PEN_GATE_HOLD_FRAMES       32
+#define BG0_GATE_OPEN_X            0x100 /* BG0 scroll x while a pen gate is open */
+#define HATCH_REVERT_TICKS         3
+#define HATCH_ANIMATE_TICKS        5
+#define HATCH_LAST_LEVEL           4
+#define HATCH_NUDGE_LEVEL_1        2 /* levels at which the marker is nudged down 8 px */
+#define HATCH_NUDGE_LEVEL_2        4
+#define HATCH_MARKER_SHOW_LEVEL    3
+
+/* mBombs[].type: which animation set the bomb plays. */
+#define BOMB_TYPE_FUSE_LOW   2 /* fuse in its last BOMB_FUSE_LOW_FRAMES */
+#define BOMB_TYPE_EXPLOSION  3
+#define BOMB_PEN_RIGHT       2 /* mBombs[].pen: wrong-pen blast by a plain bomb */
+#define BOMB_ACTIVE_COUNTED  2 /* mBombs[].active: lined up and already tallied */
+#define BOMB_NONE_HELD       0xff /* mHeldColor with no bomb held */
+#define BOMB_WALK_SPEED     0x999
+#define BOMB_FUSE_FRAMES    0x200
+#define BOMB_FUSE_LOW_FRAMES 0x40
+#define BOMB_FUSE_REFUND    0x40 /* added back when a held bomb is let go */
+#define BOMB_CHAIN_DELAY_FRAMES 32
+
+/* mBombs[].substate while state is BOMB_MARCH (rows of sBombMarchStateTable). */
+#define BOMB_MARCH_OFFSCREEN 2
+#define BOMB_MARCH_TO_LINE   3
+#define BOMB_MARCH_LINED_UP  4
+
+/* mSubState while mSceneState is ROUND_END (rows of the round-end table). */
+#define ROUND_END_TALLY  2
+#define ROUND_END_FINISH 3
+
+/* Lined-up bombs sit on a grid: LINE_SLOTS_PER_ROW slots per row, colored
+ * bombs in the first LINE_COLS_PER_COLOR, plain ones in the next. */
+#define LINE_COLS_PER_COLOR 5
+#define LINE_SLOTS_PER_ROW  10
+#define LINE_SLOT_WIDTH     16
+#define LINE_X0             0x38
+#define LINE_ROW_HEIGHT     20
+#define LINE_Y0             0xc0
+
+/* SpawnBombs: stages are entered when mSpawnCount reaches SPAWN_STAGE_n_AT. */
+#define SPAWN_STAGE_1_AT   3
+#define SPAWN_STAGE_2_AT   9
+#define SPAWN_STAGE_3_AT   15
+#define SPAWN_STAGE_4_AT   21
+#define SPAWN_STAGE_5_AT   27
+#define SPAWN_STAGE_6_AT   33
+#define SPAWN_STAGE_7_AT   57
+#define SPAWN_STAGE_8_AT   92
+#define SPAWN_STAGE_9_AT   132
+#define SPAWN_STAGE_10_AT  159
+#define SPAWN_STAGE_11_AT  198
+#define SPAWN_STAGE_12_AT  300
+#define SPAWN_STAGE_1  1
+#define SPAWN_STAGE_2  2
+#define SPAWN_STAGE_3  3
+#define SPAWN_STAGE_4  4
+#define SPAWN_STAGE_5  5
+#define SPAWN_STAGE_6  6
+#define SPAWN_STAGE_7  7  /* pairs from alternating hatches */
+#define SPAWN_STAGE_8  8  /* two or three from alternating hatches */
+#define SPAWN_STAGE_9  9  /* back to one at a time */
+#define SPAWN_STAGE_10 10 /* four at once */
+#define SPAWN_STAGE_11 11 /* three from alternating hatches */
+#define SPAWN_STAGE_12 12 /* six at once */
+#define SPAWN_TWO               2 /* bombs per spawn from stage 5 */
+#define SPAWN_STAGE_10_COUNT    4
+#define SPAWN_STAGE_11_COUNT    3
+#define SPAWN_STAGE_12_COUNT    6
+#define SPAWN_WIDE_STEP         0x3000 /* angle between simultaneous bombs */
+#define SPAWN_NARROW_STEP       0x1800
+#define SPAWN_JITTER_STEPS      4 /* random heading offsets of 0x1000 each */
+#define SPAWN_MARCH_DELAY       4
+#define SPAWN_TOP_ANGLE         0x2000 /* base heading for bombs dropped from the top */
+#define SPAWN_BOTTOM_ANGLE      0xa000 /* ... and from the bottom */
+#define SPAWN_TOP_ANGLE_ODD     0x2800
+#define SPAWN_BOTTOM_ANGLE_ODD  0xa800
+
+/* Screen setup. */
+#define BOMROOM_BLEND_PLANE2       0x1c
+#define BOMROOM_BLEND_EV1          4
+#define BOMROOM_BLEND_EV2          3
+#define BOMROOM_BG3_PRIORITY_MAIN  2
+#define BOMROOM_BG3_CHAR_OFFSET    0x4000
+#define BOMROOM_BG_PLTT_OFFSET     0x180
+#define BOMROOM_BG_PLTT_BYTES      0x80
+#define BOMROOM_SCREEN_BYTES       0x800 /* one 32x32 BG screen */
+#define BOMROOM_ELEVATOR_FILL      0xf23f /* tile entry the elevator BG2 is filled with */
+#define BOMROOM_ELEVATOR_FILL_BYTES 0x1000
+#define BOMROOM_OBJ_PLTT_BYTES     0x100
+#define BOMROOM_TOP_SCREEN_Y_OFFSET 0x20
+
 /* Indices into sBomroomTopDoorStateTable, named after the state each row runs. */
 #define TOP_DOOR_SHUT    0
 #define TOP_DOOR_OPENING 1
@@ -346,8 +488,8 @@ typedef void (dScMgBomroom_c::*PMFv)();
    two words. */
 static inline void SetSceneLevel(dScMgBase_c *scene, u32 level) {
     scene->mLevel = level;
-    if (scene->mLevel > 9998)
-        scene->mLevel = 9998;
+    if (scene->mLevel > BOMROOM_MAX_LEVEL)
+        scene->mLevel = BOMROOM_MAX_LEVEL;
 }
 
 #pragma defer_codegen off
@@ -364,7 +506,7 @@ dScMgBomroom_c::~dScMgBomroom_c()
 void dScMgBomroom_c::DrawRoundOver() {
     if (mRoundOver == 0)
         return;
-    RenderOamMainScreen(sBomroomRoundOverSprites, 128, 192, -1, 1);
+    RenderOamMainScreen(sBomroomRoundOverSprites, BOMROOM_ROUND_OVER_X, BOMROOM_ROUND_OVER_Y, -1, 1);
 }
 
 void dScMgBomroom_c::SetRoundOver() {
@@ -385,13 +527,13 @@ void dScMgBomroom_c::UpdateBg2Lift() {
     if (state == BG2_LIFT_RAISE) {
         s32 v;
         s32 shifted;
-        mBg2Y += 0x3000;
+        mBg2Y += BG2_LIFT_SPEED;
         v = mBg2Y;
         shifted = v >> 0xc;
-        if (shifted >= 0xc0) {
-            mBg2Y = 0xc0000;
+        if (shifted >= BG2_LIFT_TOP) {
+            mBg2Y = (BG2_LIFT_TOP << 12);
             mBg2State = BG2_LIFT_HOLD;
-            shifted = 0xc0;
+            shifted = BG2_LIFT_TOP;
             mBg2Hold = shifted;
             Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
             HideExplodedBombs();
@@ -416,7 +558,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
     {
         s32 v;
         s32 shifted;
-        mBg2Y -= 0x3000;
+        mBg2Y -= BG2_LIFT_SPEED;
         v = mBg2Y;
         shifted = v >> 0xc;
         if (shifted <= 0) {
@@ -440,7 +582,7 @@ void dScMgBomroom_c::ResetBg2Lift() {
 
 void dScMgBomroom_c::Marker_DrawAll() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMROOM_NUM_MARKERS; i++) {
         if (mMarkers[i].gate != 0) {
             int xv = mMarkers[i].x;
             int yv = mMarkers[i].y;
@@ -456,13 +598,13 @@ void dScMgBomroom_c::Marker_DrawAll() {
 
 void dScMgBomroom_c::Marker_UpdateAll() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMROOM_NUM_MARKERS; i++) {
         if (mMarkers[i].state) {
             mMarkers[i].timer = mMarkers[i].timer + 1;
-            if (mMarkers[i].timer >= 4) {
+            if (mMarkers[i].timer >= MARKER_TICKS) {
                 mMarkers[i].timer = 0;
                 mMarkers[i].idx = mMarkers[i].idx + 1;
-                mMarkers[i].idx = mMarkers[i].idx & 3;
+                mMarkers[i].idx = mMarkers[i].idx & MARKER_FRAME_MASK;
             }
         }
     }
@@ -482,7 +624,7 @@ void dScMgBomroom_c::Marker_Show(int idx) {
 
 void dScMgBomroom_c::Marker_HideAll() {
     int slot;
-    for (slot = 0; slot < 2; slot++) {
+    for (slot = 0; slot < BOMROOM_NUM_MARKERS; slot++) {
         mMarkers[slot].state = 0;
         mMarkers[slot].gate = 0;
     }
@@ -517,7 +659,7 @@ void dScMgBomroom_c::TopDoor_Draw() {
 void dScMgBomroom_c::TopDoor_StateClosing(int index) {
     if (mTopDoor[index].idx != 0) {
         mTopDoor[index].timer++;
-        if (mTopDoor[index].timer < 3)
+        if (mTopDoor[index].timer < TOP_DOOR_TICKS)
             return;
         mTopDoor[index].timer = 0;
         mTopDoor[index].idx--;
@@ -529,19 +671,19 @@ void dScMgBomroom_c::TopDoor_StateClosing(int index) {
 void dScMgBomroom_c::TopDoor_StateOpen(int index) {}
 
 void dScMgBomroom_c::TopDoor_StateOpening(int index) {
-    if (mTopDoor[index].idx >= 4) {
-        mTopDoor[index].idx = 4;
+    if (mTopDoor[index].idx >= TOP_DOOR_LAST_FRAME) {
+        mTopDoor[index].idx = TOP_DOOR_LAST_FRAME;
         mTopDoor[index].state = TOP_DOOR_OPEN;
         return;
     }
     mTopDoor[index].timer++;
-    if (mTopDoor[index].timer < 3) {
+    if (mTopDoor[index].timer < TOP_DOOR_TICKS) {
         return;
     }
     mTopDoor[index].timer = 0;
     mTopDoor[index].idx++;
-    if (mTopDoor[index].idx >= 4) {
-        mTopDoor[index].idx = 4;
+    if (mTopDoor[index].idx >= TOP_DOOR_LAST_FRAME) {
+        mTopDoor[index].idx = TOP_DOOR_LAST_FRAME;
         mTopDoor[index].state = TOP_DOOR_OPEN;
     }
 }
@@ -574,11 +716,11 @@ void dScMgBomroom_c::TopDoor_Hide() {
 
 void dScMgBomroom_c::PenGate_DrawAll() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMROOM_NUM_PEN_GATES; i++) {
         int xv = mPenGates[i].x >> 12;
         int yv = mPenGates[i].y >> 12;
         int k = mPenGates[i].level;
-        if (i != 0) k += 5;
+        if (i != 0) k += PEN_GATE_SPRITES_PER_COLOR;
         Hud_RenderSprite(sBomroomPenGateSprites[k], xv, yv, -1, -1);
     }
 }
@@ -586,7 +728,7 @@ void dScMgBomroom_c::PenGate_DrawAll() {
 void dScMgBomroom_c::PenGate_StateClosing(int index) {
     if (mPenGates[index].level != 0) {
         mPenGates[index].timer++;
-        if (mPenGates[index].timer < 4)
+        if (mPenGates[index].timer < PEN_GATE_CLOSE_TICKS)
             return;
         mPenGates[index].timer = 0;
         mPenGates[index].level--;
@@ -608,13 +750,13 @@ void dScMgBomroom_c::PenGate_StateHold(int index) {
 
 void dScMgBomroom_c::PenGate_StateOpening(int index) {
     mPenGates[index].timer++;
-    if (mPenGates[index].timer < 5)
+    if (mPenGates[index].timer < PEN_GATE_OPEN_TICKS)
         return;
     mPenGates[index].timer = 0;
     mPenGates[index].level++;
-    if (mPenGates[index].level >= 4) {
+    if (mPenGates[index].level >= PEN_GATE_LAST_LEVEL) {
         mPenGates[index].state = PEN_GATE_HOLD;
-        mPenGates[index].timer = 32;
+        mPenGates[index].timer = PEN_GATE_HOLD_FRAMES;
     }
 }
 
@@ -624,7 +766,7 @@ void dScMgBomroom_c::PenGate_StateShut(int index) {
 
 extern "C" PMF sBomroomPenGateStateTable[];
 void dScMgBomroom_c::PenGate_UpdateAll() {
-    for (int slot = 0; slot < 2; slot++) {
+    for (int slot = 0; slot < BOMROOM_NUM_PEN_GATES; slot++) {
         if (mPenGates[slot].gate) {
             u8 state = mPenGates[slot].state;
             (this->*sBomroomPenGateStateTable[state])(slot);
@@ -634,7 +776,7 @@ void dScMgBomroom_c::PenGate_UpdateAll() {
 
 void dScMgBomroom_c::PenGate_ShowAll() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMROOM_NUM_PEN_GATES; i++) {
         mPenGates[i].gate = 1;
         mPenGates[i].state = PEN_GATE_SHUT;
         mPenGates[i].idx = 1;
@@ -648,20 +790,20 @@ void dScMgBomroom_c::PenGate_ShowAll() {
 void dScMgBomroom_c::PenGate_Open(int index) {
     unsigned char st = mPenGates[index].state;
     if (st != 0) {
-        if (st == 2) {
-            mPenGates[index].timer = 32;
+        if (st == PEN_GATE_HOLD) {
+            mPenGates[index].timer = PEN_GATE_HOLD_FRAMES;
         } else {
             mPenGates[index].state = PEN_GATE_OPENING;
         }
         return;
     }
     mPenGates[index].state = PEN_GATE_OPENING;
-    SetBg0Offset(0x100, 0);
+    SetBg0Offset(BG0_GATE_OPEN_X, 0);
 }
 
 void dScMgBomroom_c::PenGate_HideAll() {
     int slot;
-    for (slot = 0; slot < 2; slot++) {
+    for (slot = 0; slot < BOMROOM_NUM_PEN_GATES; slot++) {
         mPenGates[slot].gate = 0;
         mPenGates[slot].idx = 0;
     }
@@ -669,7 +811,7 @@ void dScMgBomroom_c::PenGate_HideAll() {
 
 void dScMgBomroom_c::HatchPanel_DrawAll() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMROOM_NUM_HATCH_PANELS; i++) {
         if (mHatchPanels[i].idx != 0) {
             int xv = mHatchPanels[i].x >> 12;
             int yv = mHatchPanels[i].y >> 12;
@@ -683,7 +825,7 @@ void dScMgBomroom_c::HatchPanel_DrawAll() {
 void dScMgBomroom_c::HatchPanel_StateRevert(int index) {
     if (mHatchPanels[index].level != 0) {
         mHatchPanels[index].timer++;
-        if (mHatchPanels[index].timer < 3)
+        if (mHatchPanels[index].timer < HATCH_REVERT_TICKS)
             return;
         mHatchPanels[index].timer = 0;
         mHatchPanels[index].level--;
@@ -696,19 +838,19 @@ void dScMgBomroom_c::HatchPanel_StateHeld(int index) {}
 
 void dScMgBomroom_c::HatchPanel_StateAnimate(int index) {
     mHatchPanels[index].timer += 1;
-    if (mHatchPanels[index].timer < 5)
+    if (mHatchPanels[index].timer < HATCH_ANIMATE_TICKS)
         return;
     mHatchPanels[index].timer = 0;
     mHatchPanels[index].level += 1;
     if (index == 0) {
         u8 level = mHatchPanels[index].level;
-        if (level == 2 || level == 4) {
+        if (level == HATCH_NUDGE_LEVEL_1 || level == HATCH_NUDGE_LEVEL_2) {
             mMarkers[0].y += FX32_CONST(8);
         }
     }
-    if (mHatchPanels[index].level == 3 && index == 1)
+    if (mHatchPanels[index].level == HATCH_MARKER_SHOW_LEVEL && index == 1)
         Marker_Show(index);
-    if (mHatchPanels[index].level >= 4)
+    if (mHatchPanels[index].level >= HATCH_LAST_LEVEL)
         mHatchPanels[index].state = HATCH_HELD;
 }
 
@@ -718,7 +860,7 @@ void dScMgBomroom_c::HatchPanel_StateIdle(int index) {
 
 extern "C" PMF sBomroomHatchPanelStateTable[];
 void dScMgBomroom_c::HatchPanel_UpdateAll() {
-    for (int slot = 0; slot < 2; slot++) {
+    for (int slot = 0; slot < BOMROOM_NUM_HATCH_PANELS; slot++) {
         if (mHatchPanels[slot].gate) {
             u8 state = mHatchPanels[slot].state;
             (this->*sBomroomHatchPanelStateTable[state])(slot);
@@ -728,7 +870,7 @@ void dScMgBomroom_c::HatchPanel_UpdateAll() {
 
 void dScMgBomroom_c::HatchPanel_ShowAll() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMROOM_NUM_HATCH_PANELS; i++) {
         mHatchPanels[i].gate = 1;
         mHatchPanels[i].state = HATCH_IDLE;
         mHatchPanels[i].x = sBomroomHatchPanelX[i] << 0xc;
@@ -741,7 +883,7 @@ void dScMgBomroom_c::HatchPanel_ShowAll() {
 
 void dScMgBomroom_c::HatchPanel_HideAll() {
     int slot;
-    for (slot = 0; slot < 2; slot++) {
+    for (slot = 0; slot < BOMROOM_NUM_HATCH_PANELS; slot++) {
         mHatchPanels[slot].gate = 0;
         mHatchPanels[slot].idx = 0;
     }
@@ -759,20 +901,20 @@ void dScMgBomroom_c::HatchPanel_Activate(int index) {
 void dScMgBomroom_c::DrawRemaining() {
     if (mShowTally == 0)
         return;
-    Mg_DrawBigNumber(0x80, 0xc, mTallyCount, 1, -1, 0, 0);
+    Mg_DrawBigNumber(BOMROOM_TALLY_X, BOMROOM_TALLY_Y, mTallyCount, 1, -1, 0, 0);
 }
 
 void dScMgBomroom_c::CountSortedBombs() {
     int plain, colored, i;
     colored = 0;
     plain = 0;
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         if (mBombs[i].active == 0) continue;
         if (mBombs[i].state != BOMB_IN_PEN) continue;
         if (mBombs[i].color != 0) colored++;
         else plain++;
     }
-    if (plain >= 0x28) {
+    if (plain >= BOMROOM_SORT_TARGET) {
         mSceneState = ROUND_END;
         mSubState = 0;
         mBlastPen = 0;
@@ -780,7 +922,7 @@ void dScMgBomroom_c::CountSortedBombs() {
         SetSceneLevel(this, mLevel + 1);
         mFusesFrozen = 1;
         Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
-    } else if (colored >= 0x28) {
+    } else if (colored >= BOMROOM_SORT_TARGET) {
         mSceneState = ROUND_END;
         mSubState = 0;
         mBlastPen = 0;
@@ -798,29 +940,29 @@ void dScMgBomroom_c::CountSortedBombs() {
  * sets mSceneState to 3. */
 void dScMgBomroom_c::OnBombExploded(int picked) {
     int i;
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         if (mBombs[i].active == 0 || i == picked)
             continue;
         if (mBombs[picked].pen == 0) {
             if (mBombs[i].state != BOMB_IN_PEN) {
                 mBombs[i].state = BOMB_CHAIN_DELAY;
-                mBombs[i].marchDelay = 32;
+                mBombs[i].marchDelay = BOMB_CHAIN_DELAY_FRAMES;
             }
         } else {
             if (mBombs[i].state == BOMB_IN_PEN && mBombs[i].color + 1 == mBombs[picked].pen) {
                 mBombs[i].state = BOMB_CHAIN_DELAY;
-                mBombs[i].marchDelay = 32;
+                mBombs[i].marchDelay = BOMB_CHAIN_DELAY_FRAMES;
             }
             if (mBombs[i].state <= BOMB_WALK) {
                 mBombs[i].state = BOMB_CHAIN_DELAY;
-                mBombs[i].marchDelay = 32;
+                mBombs[i].marchDelay = BOMB_CHAIN_DELAY_FRAMES;
             }
         }
     }
     if (mBlastPen != 0)
         return;
     mBlastPen = mBombs[picked].pen + 1;
-    mStateTimer = 96;
+    mStateTimer = BOMROOM_BLAST_DELAY;
     mSceneState = ROUND_END;
     mSubState = 0;
 }
@@ -838,7 +980,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
     type = mBombs[index].type;
     frame = mBombs[index].frame;
 
-    if (type != 3 && type != 0 && mSceneState != ROUND_END) {
+    if (type != BOMB_TYPE_EXPLOSION && type != 0 && mSceneState != ROUND_END) {
         mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BSMOKE, 4, 0, 0,
                                ScreenXToPan(mBombs[index].x), 0);
     }
@@ -847,7 +989,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
         frame++;
         mBombs[index].frame = frame;
         mBombs[index].counter = 0;
-        if (type != 3 && mBombs[index].state != BOMB_HELD && (type != 0 || mBombs[index].state != BOMB_IN_PEN)) {
+        if (type != BOMB_TYPE_EXPLOSION && mBombs[index].state != BOMB_HELD && (type != 0 || mBombs[index].state != BOMB_IN_PEN)) {
             if (mBombs[index].active == 1 && mSceneState != ROUND_END) {
                 if (mBombs[index].color != 0) {
                     PlayBank2AtScreenX(NCS_SE_MGS_BSTEP_B, mBombs[index].x);
@@ -856,7 +998,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
                 }
             }
         }
-        if (type == 3 && frame == 1) {
+        if (type == BOMB_TYPE_EXPLOSION && frame == 1) {
             PlayBank2AtScreenX(NCS_SE_MGS_BOMBOM, mBombs[index].x);
         }
     }
@@ -865,7 +1007,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
     if (frame < max) {
         return;
     }
-    if (type == 3) {
+    if (type == BOMB_TYPE_EXPLOSION) {
         mBombs[index].active = 0;
         mBombs[index].visible = 0;
     } else {
@@ -879,24 +1021,24 @@ void dScMgBomroom_c::Bomb_CheckSorted(int index) {
     int x = mBombs[index].x >> 0xc;
     int y = mBombs[index].y >> 0xc;
     if (color != 0) {
-        if (x <= 0xc0) return;
-        if (y <= 0x40) return;
-        if (y >= 0x80) return;
+        if (x <= BOMROOM_RIGHT_PEN_X) return;
+        if (y <= BOMROOM_PEN_TOP_Y) return;
+        if (y >= BOMROOM_PEN_BOTTOM_Y) return;
         mBombs[index].state = BOMB_IN_PEN;
         mBombs[index].type = 0;
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
-        mBombs[index].speed = 0x999;
+        mBombs[index].speed = BOMB_WALK_SPEED;
         PlayBank2AtScreenX(NCS_SE_MGS_BSMKDWN, mBombs[index].x);
     } else {
-        if (x >= 0x40) return;
-        if (y <= 0x40) return;
-        if (y >= 0x80) return;
+        if (x >= BOMROOM_LEFT_PEN_X) return;
+        if (y <= BOMROOM_PEN_TOP_Y) return;
+        if (y >= BOMROOM_PEN_BOTTOM_Y) return;
         mBombs[index].state = BOMB_IN_PEN;
         mBombs[index].type = 0;
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
-        mBombs[index].speed = 0x999;
+        mBombs[index].speed = BOMB_WALK_SPEED;
         PlayBank2AtScreenX(NCS_SE_MGS_BSMKDWN, mBombs[index].x);
     }
 }
@@ -907,33 +1049,33 @@ void dScMgBomroom_c::Bomb_CheckWrongPen(int index) {
     int y = mBombs[index].y >> 12;
 
     if (color != 0) {
-        if (x >= 0x40)
+        if (x >= BOMROOM_LEFT_PEN_X)
             return;
-        if (y <= 0x40)
+        if (y <= BOMROOM_PEN_TOP_Y)
             return;
-        if (y >= 0x80)
+        if (y >= BOMROOM_PEN_BOTTOM_Y)
             return;
         mBombs[index].fuse = 0;
         mBombs[index].state = BOMB_EXPLODING;
-        mBombs[index].type = 3;
+        mBombs[index].type = BOMB_TYPE_EXPLOSION;
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
         mBombs[index].pen = 1;
         mBombs[index].exploded = 1;
         OnBombExploded(index);
     } else {
-        if (x <= 0xc0)
+        if (x <= BOMROOM_RIGHT_PEN_X)
             return;
-        if (y <= 0x40)
+        if (y <= BOMROOM_PEN_TOP_Y)
             return;
-        if (y >= 0x80)
+        if (y >= BOMROOM_PEN_BOTTOM_Y)
             return;
         mBombs[index].fuse = 0;
         mBombs[index].state = BOMB_EXPLODING;
-        mBombs[index].type = 3;
+        mBombs[index].type = BOMB_TYPE_EXPLOSION;
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
-        mBombs[index].pen = 2;
+        mBombs[index].pen = BOMB_PEN_RIGHT;
         mBombs[index].exploded = 1;
         OnBombExploded(index);
     }
@@ -951,13 +1093,13 @@ void dScMgBomroom_c::Bomb_CheckGrab(int index) {
         touchBegan = gTouchInfo[slot].edge != 0;
     if (touchBegan == 0)
         return;
-    if (mHeldColor != 0xff) return;
+    if (mHeldColor != BOMB_NONE_HELD) return;
     dx = gTouchInfo[slot].x - (mBombs[index].x >> 0xc);
     dy = gTouchInfo[slot].y - (mBombs[index].y >> 0xc);
-    if (dx > 0xc) return;
-    if (dx < -0xc) return;
-    if (dy > 0xf) return;
-    if (dy < -0xf) return;
+    if (dx > BOMB_GRAB_HALF_WIDTH) return;
+    if (dx < -BOMB_GRAB_HALF_WIDTH) return;
+    if (dy > BOMB_GRAB_HALF_HEIGHT) return;
+    if (dy < -BOMB_GRAB_HALF_HEIGHT) return;
     mHeldColor = mBombs[index].color;
     mBombs[index].type = 1;
     mBombs[index].state = BOMB_HELD;
@@ -973,18 +1115,18 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     x = mBombs[index].x >> 12;
     y = mBombs[index].y >> 12;
 
-    if (x + 12 > 0x100) {
+    if (x + BOMB_RADIUS > BOMROOM_FIELD_W) {
         mBombs[index].angle = DEG(180) - mBombs[index].angle;
         mBombs[index].x = FX32_CONST(244);
-    } else if (x - 12 < 0) {
+    } else if (x - BOMB_RADIUS < 0) {
         mBombs[index].angle = DEG(180) - mBombs[index].angle;
         mBombs[index].x = FX32_CONST(12);
     }
 
-    if (y + 12 > 0xB8) {
+    if (y + BOMB_RADIUS > BOMROOM_FIELD_H) {
         mBombs[index].angle = 0 - mBombs[index].angle;
         mBombs[index].y = FX32_CONST(172);
-    } else if (y - 12 < 0) {
+    } else if (y - BOMB_RADIUS < 0) {
         mBombs[index].angle = 0 - mBombs[index].angle;
         mBombs[index].y = FX32_CONST(12);
     }
@@ -992,20 +1134,20 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     px = mBombs[index].x >> 12;
     py = mBombs[index].y >> 12;
 
-    if (px + 12 > 0xC0 && py + 12 > 0x40 && py - 12 < 0x80) {
-        dx = px - 0xC0;
-        dy1 = py - 0x40;
-        dy2 = 0x80 - py;
-        if (px <= 0xC0 && py >= 0x40 && py <= 0x80) {
+    if (px + BOMB_RADIUS > BOMROOM_RIGHT_PEN_X && py + BOMB_RADIUS > BOMROOM_PEN_TOP_Y && py - BOMB_RADIUS < BOMROOM_PEN_BOTTOM_Y) {
+        dx = px - BOMROOM_RIGHT_PEN_X;
+        dy1 = py - BOMROOM_PEN_TOP_Y;
+        dy2 = BOMROOM_PEN_BOTTOM_Y - py;
+        if (px <= BOMROOM_RIGHT_PEN_X && py >= BOMROOM_PEN_TOP_Y && py <= BOMROOM_PEN_BOTTOM_Y) {
             mBombs[index].angle = DEG(180) - mBombs[index].angle;
             mBombs[index].x = FX32_CONST(180);
-        } else if (px > 0xC0 && py < 0x40) {
+        } else if (px > BOMROOM_RIGHT_PEN_X && py < BOMROOM_PEN_TOP_Y) {
             mBombs[index].angle = 0 - mBombs[index].angle;
             mBombs[index].y = FX32_CONST(52);
-        } else if (px > 0xC0 && py > 0x80) {
+        } else if (px > BOMROOM_RIGHT_PEN_X && py > BOMROOM_PEN_BOTTOM_Y) {
             mBombs[index].angle = 0 - mBombs[index].angle;
             mBombs[index].y = FX32_CONST(140);
-        } else if (px > 0xC0 && py > 0x40 && py < 0x80) {
+        } else if (px > BOMROOM_RIGHT_PEN_X && py > BOMROOM_PEN_TOP_Y && py < BOMROOM_PEN_BOTTOM_Y) {
             if (dy1 < dy2) {
                 if (dx < dy1) {
                     mBombs[index].angle = DEG(180) - mBombs[index].angle;
@@ -1024,52 +1166,52 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
                 }
             }
         } else {
-            if (py >= 0x60) {
-                sy = 0xC0 - px;
+            if (py >= BOMROOM_PEN_MID_Y) {
+                sy = BOMROOM_RIGHT_PEN_X - px;
             } else {
-                dy2 = 0x40 - py;
-                sy = 0xC0 - px;
+                dy2 = BOMROOM_PEN_TOP_Y - py;
+                sy = BOMROOM_RIGHT_PEN_X - px;
             }
             cstd::sqrt((sy * sy + dy2 * dy2));
             ang = (u16)cstd::atan2(dy2, sy);
-            mBombs[index].x = (FX32_CONST(0.046875) - FX_MUL(FX_CosIdx(ang >> 4), 0xF)) << 12;
-            if (py >= 0x60) {
-                mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+            mBombs[index].x = (FX32_CONST(0.046875) - FX_MUL(FX_CosIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+            if (py >= BOMROOM_PEN_MID_Y) {
+                mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
             } else {
-                mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+                mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
             }
             a = mBombs[index].angle;
             if (FX_CosIdx(a >> 4) > 0) {
-                mBombs[index].angle = 0x8000 - a;
+                mBombs[index].angle = DEG(180) - a;
             } else {
                 mBombs[index].angle = 0 - a;
             }
         }
     }
 
-    if (px - 12 >= 0x40) return;
-    if (py + 12 <= 0x40) return;
-    if (py - 12 >= 0x80) return;
+    if (px - BOMB_RADIUS >= BOMROOM_LEFT_PEN_X) return;
+    if (py + BOMB_RADIUS <= BOMROOM_PEN_TOP_Y) return;
+    if (py - BOMB_RADIUS >= BOMROOM_PEN_BOTTOM_Y) return;
 
-    dy2 = 0x40 - px;
-    dy1 = py - 0x40;
-    sy = 0x80 - py;
-    if (px >= 0x40 && py >= 0x40 && py <= 0x80) {
+    dy2 = BOMROOM_LEFT_PEN_X - px;
+    dy1 = py - BOMROOM_PEN_TOP_Y;
+    sy = BOMROOM_PEN_BOTTOM_Y - py;
+    if (px >= BOMROOM_LEFT_PEN_X && py >= BOMROOM_PEN_TOP_Y && py <= BOMROOM_PEN_BOTTOM_Y) {
         mBombs[index].angle = DEG(180) - mBombs[index].angle;
         mBombs[index].x = FX32_CONST(76);
         return;
     }
-    if (px < 0x40 && py < 0x40) {
+    if (px < BOMROOM_LEFT_PEN_X && py < BOMROOM_PEN_TOP_Y) {
         mBombs[index].angle = 0 - mBombs[index].angle;
         mBombs[index].y = FX32_CONST(52);
         return;
     }
-    if (px < 0x40 && py > 0x80) {
+    if (px < BOMROOM_LEFT_PEN_X && py > BOMROOM_PEN_BOTTOM_Y) {
         mBombs[index].angle = 0 - mBombs[index].angle;
         mBombs[index].y = FX32_CONST(140);
         return;
     }
-    if (px < 0x40 && py > 0x40 && py < 0x80) {
+    if (px < BOMROOM_LEFT_PEN_X && py > BOMROOM_PEN_TOP_Y && py < BOMROOM_PEN_BOTTOM_Y) {
         if (dy1 < sy) {
             if (dy2 < dy1) {
                 mBombs[index].angle = DEG(180) - mBombs[index].angle;
@@ -1090,20 +1232,20 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
         return;
     }
 
-    if (py < 0x60) {
-        sy = 0x40 - py;
+    if (py < BOMROOM_PEN_MID_Y) {
+        sy = BOMROOM_PEN_TOP_Y - py;
     }
     cstd::sqrt((dy2 * dy2 + sy * sy));
     ang = (u16)cstd::atan2(sy, dy2);
-    mBombs[index].x = (FX32_CONST(0.015625) - FX_MUL(FX_CosIdx(ang >> 4), 0xF)) << 12;
-    if (py >= 0x60) {
-        mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+    mBombs[index].x = (FX32_CONST(0.015625) - FX_MUL(FX_CosIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+    if (py >= BOMROOM_PEN_MID_Y) {
+        mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
     } else {
-        mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+        mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
     }
     a = mBombs[index].angle;
     if (FX_CosIdx(a >> 4) < 0) {
-        mBombs[index].angle = 0x8000 - a;
+        mBombs[index].angle = DEG(180) - a;
     } else {
         mBombs[index].angle = 0 - a;
     }
@@ -1111,7 +1253,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
 
 void dScMgBomroom_c::DrawBombs() {
     int i;
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         if (mBombs[i].visible == 0)
             continue;
         {
@@ -1122,7 +1264,7 @@ void dScMgBomroom_c::DrawBombs() {
             int state;
             int fy;
             int x, y;
-            if (type == 3)
+            if (type == BOMB_TYPE_EXPLOSION)
                 palette = 0;
             color = mBombs[i].color;
             frame = mBombs[i].frame;
@@ -1136,7 +1278,7 @@ void dScMgBomroom_c::DrawBombs() {
             fy = mBombs[i].y;
             y = fy >> 12;
             if (state == BOMB_MARCH) {
-                if (mBombs[i].substate == 4) {
+                if (mBombs[i].substate == BOMB_MARCH_LINED_UP) {
                     y = (fy - mBg2Y) >> 12;
                 }
             }
@@ -1151,21 +1293,21 @@ void dScMgBomroom_c::CheckColorComplete() {
     int nLined = 0;
     int i;
 
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         if (mBombs[i].active != 0) {
             if (mBlastPen == 1) {
                 if (mBombs[i].color != 0) {
                     int col;
                     int row;
-                    mBombs[i].substate = 3;
+                    mBombs[i].substate = BOMB_MARCH_TO_LINE;
                     col = nColored;
                     row = 0;
                     mBombs[i].marchDelay = (unsigned short)(nLined * 8);
-                    while (col >= 5) {
-                        col -= 5;
+                    while (col >= LINE_COLS_PER_COLOR) {
+                        col -= LINE_COLS_PER_COLOR;
                         row++;
                     }
-                    mBombs[i].lineSlot = (unsigned char)(row * 10 + col);
+                    mBombs[i].lineSlot = (unsigned char)(row * LINE_SLOTS_PER_ROW + col);
                     nColored++;
                     nLined++;
                 } else {
@@ -1173,27 +1315,27 @@ void dScMgBomroom_c::CheckColorComplete() {
                     int row;
                     /* The ROM keeps this store, overwritten below. */
                     mBombs[i].lineSlot = (unsigned char)nPlain;
-                    mBombs[i].substate = 3;
+                    mBombs[i].substate = BOMB_MARCH_TO_LINE;
                     col = nPlain;
                     mBombs[i].marchDelay = (unsigned short)(nLined * 8);
                     row = 0;
-                    while (col >= 5) {
-                        col -= 5;
+                    while (col >= LINE_COLS_PER_COLOR) {
+                        col -= LINE_COLS_PER_COLOR;
                         row++;
                     }
-                    mBombs[i].lineSlot = (unsigned char)(row * 10 + col + 5);
+                    mBombs[i].lineSlot = (unsigned char)(row * LINE_SLOTS_PER_ROW + col + LINE_COLS_PER_COLOR);
                     nPlain++;
                     nLined++;
                 }
             } else if (mBlastPen != 0) {
                 mBombs[i].lineSlot = (unsigned char)nLined;
-                mBombs[i].substate = 3;
+                mBombs[i].substate = BOMB_MARCH_TO_LINE;
                 mBombs[i].marchDelay = (unsigned short)(nLined * 8);
                 nLined++;
             } else {
                 if (mWinColor == mBombs[i].color && mBombs[i].state == BOMB_MARCH) {
                     mBombs[i].lineSlot = (unsigned char)nLined;
-                    mBombs[i].substate = 3;
+                    mBombs[i].substate = BOMB_MARCH_TO_LINE;
                     mBombs[i].marchDelay = (unsigned short)(nLined * 8);
                     nLined++;
                 }
@@ -1216,13 +1358,13 @@ void dScMgBomroom_c::BombMarch_ToLine(int index) {
         int slot = mBombs[index].lineSlot;
         int row = 0;
         int curX, curY, targetY, targetX;
-        while (slot >= 10) { slot -= 10; row++; }
-        targetX = slot * 16 + 0x38;
-        targetY = row * 20 - 0xC0;
+        while (slot >= LINE_SLOTS_PER_ROW) { slot -= LINE_SLOTS_PER_ROW; row++; }
+        targetX = slot * LINE_SLOT_WIDTH + LINE_X0;
+        targetY = row * LINE_ROW_HEIGHT - LINE_Y0;
         curX = mBombs[index].x >> 12;
         curY = mBombs[index].y >> 12;
         if (targetX == curX && targetY == curY) {
-            mBombs[index].substate = 4;
+            mBombs[index].substate = BOMB_MARCH_LINED_UP;
             if (mBombs[index].color != 0)
                 PlayBank2AtScreenX(NCS_SE_MGS_BSTEP_B, mBombs[index].x);
             else
@@ -1262,14 +1404,14 @@ void dScMgBomroom_c::BombMarch_Exit(int index) {
     color = mBombs[index].color;
     x = mBombs[index].x >> 12;
     if (color != 0) {
-        if (x >= 0x110) {
-            mBombs[index].substate = 2;
+        if (x >= BOMB_EXIT_RIGHT_X) {
+            mBombs[index].substate = BOMB_MARCH_OFFSCREEN;
             mBombs[index].x = FX32_CONST(128);
             mBombs[index].y = -FX32_CONST(240);
         }
     } else {
-        if (x <= -0x10) {
-            mBombs[index].substate = 2;
+        if (x <= -BOMB_EXIT_LEFT_X) {
+            mBombs[index].substate = BOMB_MARCH_OFFSCREEN;
             mBombs[index].x = FX32_CONST(128);
             mBombs[index].y = -FX32_CONST(240);
         }
@@ -1280,8 +1422,8 @@ void dScMgBomroom_c::BombMarch_Exit(int index) {
 void dScMgBomroom_c::BombMarch_ToGate(int index) {
     int color, x, z, tx, ty;
 
-    tx = (mBombs[index].color != 0) ? 0x100 : 0;
-    ty = 0x60;
+    tx = (mBombs[index].color != 0) ? BOMROOM_FIELD_W : 0;
+    ty = BOMROOM_PEN_MID_Y;
     tx -= mBombs[index].x >> 12;
     ty -= mBombs[index].y >> 12;
 
@@ -1299,9 +1441,9 @@ void dScMgBomroom_c::BombMarch_ToGate(int index) {
     color = mBombs[index].color;
     x = mBombs[index].x >> 12;
     z = mBombs[index].y >> 12;
-    tx = color ? 0x100 : 0;
+    tx = color ? BOMROOM_FIELD_W : 0;
 
-    if (x <= tx + 2 && x >= tx - 2 && z <= 0x62 && z >= 0x5e) {
+    if (x <= tx + BOMB_GATE_TOLERANCE && x >= tx - BOMB_GATE_TOLERANCE && z <= BOMROOM_PEN_MID_Y + BOMB_GATE_TOLERANCE && z >= BOMROOM_PEN_MID_Y - BOMB_GATE_TOLERANCE) {
         mBombs[index].substate = 1;
         if (mBombs[index].color != 0)
             mBombs[index].angle = 0;
@@ -1342,32 +1484,32 @@ void dScMgBomroom_c::Bomb_StateInPen(int idx) {
     xv = mBombs[idx].x >> 12;
     yv = mBombs[idx].y >> 12;
     if (mBombs[idx].color != 0) {
-        if (xv + 0xc > 0x100) {
+        if (xv + BOMB_RADIUS > BOMROOM_FIELD_W) {
             mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(244);
-        } else if (xv - 0xc < 0xc0) {
+        } else if (xv - BOMB_RADIUS < BOMROOM_RIGHT_PEN_X) {
             mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(204);
         }
-        if (yv + 0xc > 0x80) {
+        if (yv + BOMB_RADIUS > BOMROOM_PEN_BOTTOM_Y) {
             mBombs[idx].angle = -mBombs[idx].angle;
             mBombs[idx].y = FX32_CONST(116);
-        } else if (yv - 0xc < 0x40) {
+        } else if (yv - BOMB_RADIUS < BOMROOM_PEN_TOP_Y) {
             mBombs[idx].angle = -mBombs[idx].angle;
             mBombs[idx].y = FX32_CONST(76);
         }
     } else {
-        if (xv + 0xc > 0x40) {
+        if (xv + BOMB_RADIUS > BOMROOM_LEFT_PEN_X) {
             mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(52);
-        } else if (xv - 0xc < 0) {
+        } else if (xv - BOMB_RADIUS < 0) {
             mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(12);
         }
-        if (yv + 0xc > 0x80) {
+        if (yv + BOMB_RADIUS > BOMROOM_PEN_BOTTOM_Y) {
             mBombs[idx].angle = -mBombs[idx].angle;
             mBombs[idx].y = FX32_CONST(116);
-        } else if (yv - 0xc < 0x40) {
+        } else if (yv - BOMB_RADIUS < BOMROOM_PEN_TOP_Y) {
             mBombs[idx].angle = -mBombs[idx].angle;
             mBombs[idx].y = FX32_CONST(76);
         }
@@ -1380,7 +1522,7 @@ void dScMgBomroom_c::Bomb_StateExploding(int i) {
     if (mBombs[i].frame != 0) return;
     if (mBombs[i].counter != 1) return;
     Sound::PlayBank2_2D(NCS_SE_MGS_BYOYOMI);
-    mDispatchDelay = 96;
+    mDispatchDelay = BOMROOM_BLAST_DELAY;
 }
 
 void dScMgBomroom_c::Bomb_StateChainDelay(int idx) {
@@ -1390,7 +1532,7 @@ void dScMgBomroom_c::Bomb_StateChainDelay(int idx) {
             mBombs[idx].marchDelay = 0;
     } else {
         mBombs[idx].state = BOMB_EXPLODING;
-        mBombs[idx].type = 3;
+        mBombs[idx].type = BOMB_TYPE_EXPLOSION;
         mBombs[idx].frame = 0;
         mBombs[idx].counter = 0;
     }
@@ -1401,9 +1543,9 @@ void dScMgBomroom_c::Bomb_StateChainDelay(int idx) {
  * bomb goes back to state 1 instead. */
 
 void dScMgBomroom_c::Bomb_StateHeld(int idx) {
-    if (mHeldColor == 0xff) {
+    if (mHeldColor == BOMB_NONE_HELD) {
         mBombs[idx].state = BOMB_WALK;
-        mBombs[idx].fuse += 0x40;
+        mBombs[idx].fuse += BOMB_FUSE_REFUND;
         Bomb_CheckSorted(idx);
         Bomb_CheckWrongPen(idx);
     } else {
@@ -1428,13 +1570,13 @@ void dScMgBomroom_c::Bomb_StateHeld(int idx) {
 
         was = mBombs[idx].overPen;
         if (mBombs[idx].color != 0) {
-            if (cx > 0xc0 && cy > 0x40 && cy < 0x80) {
+            if (cx > BOMROOM_RIGHT_PEN_X && cy > BOMROOM_PEN_TOP_Y && cy < BOMROOM_PEN_BOTTOM_Y) {
                 mBombs[idx].overPen = 1;
             } else {
                 mBombs[idx].overPen = 0;
             }
         } else {
-            if (cx < 0x40 && cy > 0x40 && cy < 0x80) {
+            if (cx < BOMROOM_LEFT_PEN_X && cy > BOMROOM_PEN_TOP_Y && cy < BOMROOM_PEN_BOTTOM_Y) {
                 mBombs[idx].overPen = 1;
             } else {
                 mBombs[idx].overPen = 0;
@@ -1464,13 +1606,13 @@ void dScMgBomroom_c::Bomb_StateWalk(int idx) {
         if ((short)mBombs[idx].fuse < 0) {
             mBombs[idx].fuse = 0;
         }
-        if (mBombs[idx].fuse <= 0x40) {
-            mBombs[idx].type = 2;
+        if (mBombs[idx].fuse <= BOMB_FUSE_LOW_FRAMES) {
+            mBombs[idx].type = BOMB_TYPE_FUSE_LOW;
         }
     } else {
         mBombs[idx].fuse = 0;
         mBombs[idx].state = BOMB_EXPLODING;
-        mBombs[idx].type = 3;
+        mBombs[idx].type = BOMB_TYPE_EXPLOSION;
         mBombs[idx].frame = 0;
         mBombs[idx].counter = 0;
         mBombs[idx].pen = 0;
@@ -1514,9 +1656,9 @@ void dScMgBomroom_c::Bomb_StateWaiting(int i) {
 extern PMF sBomroomBombStateTable[];
 void dScMgBomroom_c::UpdateBombs() {
     if (gTouchInfo[gActivePlayerSlot].held == 0)
-        mHeldColor = 0xff;
+        mHeldColor = BOMB_NONE_HELD;
     int i;
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         u8 flag;
         flag = mBombs[i].active;
         if (flag != 0) {
@@ -1539,71 +1681,71 @@ void dScMgBomroom_c::SpawnBombs() {
     }
 
     int stage = 0;
-    if (mSpawnCount >= 300)
-        stage = 12;
-    else if (mSpawnCount >= 198)
-        stage = 11;
-    else if (mSpawnCount >= 159)
-        stage = 10;
-    else if (mSpawnCount >= 132)
-        stage = 9;
-    else if (mSpawnCount >= 92)
-        stage = 8;
-    else if (mSpawnCount >= 57)
-        stage = 7;
-    else if (mSpawnCount >= 33)
-        stage = 6;
-    else if (mSpawnCount >= 27)
-        stage = 5;
-    else if (mSpawnCount >= 21)
-        stage = 4;
-    else if (mSpawnCount >= 15)
-        stage = 3;
-    else if (mSpawnCount >= 9)
-        stage = 2;
-    else if (mSpawnCount >= 3)
+    if (mSpawnCount >= SPAWN_STAGE_12_AT)
+        stage = SPAWN_STAGE_12;
+    else if (mSpawnCount >= SPAWN_STAGE_11_AT)
+        stage = SPAWN_STAGE_11;
+    else if (mSpawnCount >= SPAWN_STAGE_10_AT)
+        stage = SPAWN_STAGE_10;
+    else if (mSpawnCount >= SPAWN_STAGE_9_AT)
+        stage = SPAWN_STAGE_9;
+    else if (mSpawnCount >= SPAWN_STAGE_8_AT)
+        stage = SPAWN_STAGE_8;
+    else if (mSpawnCount >= SPAWN_STAGE_7_AT)
+        stage = SPAWN_STAGE_7;
+    else if (mSpawnCount >= SPAWN_STAGE_6_AT)
+        stage = SPAWN_STAGE_6;
+    else if (mSpawnCount >= SPAWN_STAGE_5_AT)
+        stage = SPAWN_STAGE_5;
+    else if (mSpawnCount >= SPAWN_STAGE_4_AT)
+        stage = SPAWN_STAGE_4;
+    else if (mSpawnCount >= SPAWN_STAGE_3_AT)
+        stage = SPAWN_STAGE_3;
+    else if (mSpawnCount >= SPAWN_STAGE_2_AT)
+        stage = SPAWN_STAGE_2;
+    else if (mSpawnCount >= SPAWN_STAGE_1_AT)
         stage = 1;
 
     int count = 1;
     int step = 0;
-    if (stage >= 5)
-        count = 2;
-    if (stage == 9)
+    if (stage >= SPAWN_STAGE_5)
+        count = SPAWN_TWO;
+    if (stage == SPAWN_STAGE_9)
         count = 1;
     int hatch = 0;
-    if (stage == 7) {
-        count = 2;
+    if (stage == SPAWN_STAGE_7) {
+        count = SPAWN_TWO;
         hatch = (mSpawnHatchFlip & 1) + 1;
         mSpawnHatchFlip ^= 1;
-        step = 0x3000;
+        step = SPAWN_WIDE_STEP;
     }
-    if (stage == 8) {
+    if (stage == SPAWN_STAGE_8) {
         int bit = mSpawnHatchFlip & 1;
-        count = bit + 2;
+        count = bit + SPAWN_TWO;
         mSpawnHatchFlip ^= 1;
         hatch = bit + 1;
-        if (count == 2)
-            step = 0x3000;
+        if (count == SPAWN_TWO)
+            step = SPAWN_WIDE_STEP;
         else
-            step = 0x1800;
+            step = SPAWN_NARROW_STEP;
     }
-    if (stage == 10) {
-        count = 4;
-        step = 0x3000;
+    if (stage == SPAWN_STAGE_10) {
+        count = SPAWN_STAGE_10_COUNT;
+        step = SPAWN_WIDE_STEP;
     }
-    if (stage == 11) {
-        count = 3;
+    if (stage == SPAWN_STAGE_11) {
+        count = SPAWN_STAGE_11_COUNT;
         hatch = (mSpawnHatchFlip & 1) + 1;
         mSpawnHatchFlip ^= 1;
-        step = 0x1800;
+        step = SPAWN_NARROW_STEP;
     }
-    if (stage >= 12) {
-        count = 6;
-        step = 0x1800;
+    if (stage >= SPAWN_STAGE_12) {
+        count = SPAWN_STAGE_12_COUNT;
+        step = SPAWN_NARROW_STEP;
     }
 
     for (int i = 0; i < count; i++) {
-        for (int j = 0; j < 112; j++) {
+        for (int j = 0; j < BOMROOM_NUM_BOMBS; j++) {
             if (mBombs[j].active == 0) {
                 mBombs[j].active = 1;
                 mBombs[j].state = BOMB_WAITING;
@@ -1611,44 +1753,44 @@ void dScMgBomroom_c::SpawnBombs() {
                 mBombs[j].lineSlot = 0;
                 mBombs[j].exploded = 0;
                 mBombs[j].x = FX32_CONST(128);
-                mBombs[j].marchDelay = 4;
-                mBombs[j].fuse = 0x200;
+                mBombs[j].marchDelay = SPAWN_MARCH_DELAY;
+                mBombs[j].fuse = BOMB_FUSE_FRAMES;
                 /* The color is BOMROOM_RAND(2) rolled into rnd first: the
                    ROM computes the color's address after the roll, and
                    the macro inside the store computes it before. */
                 u32 rnd = RandomIntInternal(&gMinigameRng.value);
-                mBombs[j].color = (((rnd >> 16) & 0x7fff) * 2) >> 15;
-                mBombs[j].speed = 0x999;
+                mBombs[j].color = (((rnd >> 16) & BOMROOM_RAND_MASK) * 2) >> 15;
+                mBombs[j].speed = BOMB_WALK_SPEED;
                 mBombs[j].dragSound = 0;
                 if (stage == 0) {
                     mBombs[j].color = 1;
                     HatchPanel_Activate(0);
                 }
                 if (stage <= 1) {
-                    mBombs[j].angle = (BOMROOM_RAND(4) << 12) + 0x2000;
+                    mBombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_TOP_ANGLE;
                     mBombs[j].y = 0;
                 } else if (hatch != 0) {
                     if (hatch == 1) {
-                        mBombs[j].angle = step * i + 0x2000;
+                        mBombs[j].angle = step * i + SPAWN_TOP_ANGLE;
                         mBombs[j].y = 0;
                         HatchPanel_Activate(0);
                     } else {
-                        mBombs[j].angle = step * i + 0xa000;
+                        mBombs[j].angle = step * i + SPAWN_BOTTOM_ANGLE;
                         mBombs[j].y = FX32_CONST(184);
                         HatchPanel_Activate(1);
                     }
                 } else if (mSpawnCount & 1) {
                     if (step != 0)
-                        mBombs[j].angle = step * (i >> 1) + 0x2800;
+                        mBombs[j].angle = step * (i >> 1) + SPAWN_TOP_ANGLE_ODD;
                     else
-                        mBombs[j].angle = (BOMROOM_RAND(4) << 12) + 0x2000;
+                        mBombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_TOP_ANGLE;
                     mBombs[j].y = 0;
                     HatchPanel_Activate(0);
                 } else {
                     if (step != 0)
-                        mBombs[j].angle = step * (i >> 1) + 0xa800;
+                        mBombs[j].angle = step * (i >> 1) + SPAWN_BOTTOM_ANGLE_ODD;
                     else
-                        mBombs[j].angle = (BOMROOM_RAND(4) << 12) + 0xa000;
+                        mBombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_BOTTOM_ANGLE;
                     mBombs[j].y = FX32_CONST(184);
                     HatchPanel_Activate(1);
                 }
@@ -1662,7 +1804,7 @@ void dScMgBomroom_c::SpawnBombs() {
 
 void dScMgBomroom_c::HideExplodedBombs() {
     int i;
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         if (mBombs[i].active != 0) {
             if (mBombs[i].state == BOMB_MARCH)
                 mBombs[i].visible = 0;
@@ -1674,7 +1816,7 @@ void dScMgBomroom_c::HideExplodedBombs() {
  * halfwords and 10 bytes each. */
 void dScMgBomroom_c::ClearBombs() {
     int i;
-    for (i = 0; i < 112; i++) {
+    for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         mBombs[i].x = 0;
         mBombs[i].y = 0;
         mBombs[i].grabX = 0;
@@ -1715,10 +1857,10 @@ void dScMgBomroom_c::RoundEnd_Finish() {
         return;
     }
 
-    for (j = 0; j < 112; j++) {
-        if (mBombs[j].active == 2) {
+    for (j = 0; j < BOMROOM_NUM_BOMBS; j++) {
+        if (mBombs[j].active == BOMB_ACTIVE_COUNTED) {
             if (mBombs[j].state == BOMB_MARCH
-             && mBombs[j].substate == 4) {
+             && mBombs[j].substate == BOMB_MARCH_LINED_UP) {
                 mBombs[j].active = 0;
                 mBombs[j].visible = 0;
             }
@@ -1726,7 +1868,7 @@ void dScMgBomroom_c::RoundEnd_Finish() {
     }
 
     if (mBlastPen != 0) {
-        mStateTimer = 96;
+        mStateTimer = BOMROOM_BLAST_DELAY;
         mSceneState = ROUND_GAME_OVER;
         mSubState = 0;
         Mg_SubmitScore(mTallyCount + Mg_GetSubmittedScore());
@@ -1753,7 +1895,7 @@ void dScMgBomroom_c::RoundEnd_Tally() {
         if ((s16)mStateTimer > 0)
             return;
         mStateTimer = 0;
-        mTallyDelay = 16;
+        mTallyDelay = BOMROOM_TALLY_DELAY;
         if (AnyBombMarching() != 0) {
             mBg2State = BG2_LIFT_RAISE;
             Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT0);
@@ -1769,24 +1911,24 @@ void dScMgBomroom_c::RoundEnd_Tally() {
     found = 0;
     j = 0;
     do {
-        if (mBombs[j].active == 1 && mBombs[j].state == BOMB_MARCH && mBombs[j].substate == 4)
+        if (mBombs[j].active == 1 && mBombs[j].state == BOMB_MARCH && mBombs[j].substate == BOMB_MARCH_LINED_UP)
             found = j + 1;
         j++;
-    } while (j < 112);
+    } while (j < BOMROOM_NUM_BOMBS);
 
     (mTallyTick)++;
-    if (mTallyTick < 4)
+    if (mTallyTick < BOMROOM_TALLY_TICKS)
         return;
 
     if (found != 0) {
-        mBombs[found - 1].active = 2;
+        mBombs[found - 1].active = BOMB_ACTIVE_COUNTED;
         mTallyTick = 0;
         (mTallyCount)++;
         Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
     } else {
         mTallyTick = 0;
-        mStateTimer = 64;
-        mSubState = 3;
+        mStateTimer = BOMROOM_TALLY_END_DELAY;
+        mSubState = ROUND_END_FINISH;
     }
 }
 
@@ -1797,7 +1939,7 @@ int dScMgBomroom_c::AnyBombMarching() {
         if (mBombs[i].active == 1 && mBombs[i].state == BOMB_MARCH)
             return 1;
         i++;
-    } while (i < 112);
+    } while (i < BOMROOM_NUM_BOMBS);
     return 0;
 }
 
@@ -1809,18 +1951,18 @@ void dScMgBomroom_c::RoundEnd_WaitLinedUp() {
     do {
         if (mBombs[i].active != 0 && mBombs[i].state == BOMB_MARCH) {
             unsigned char v = mBombs[i].substate;
-            if (v != 2) c2++;
-            if (v != 4) c4++;
+            if (v != BOMB_MARCH_OFFSCREEN) c2++;
+            if (v != BOMB_MARCH_LINED_UP) c4++;
         }
         i++;
-    } while (i < 112);
+    } while (i < BOMROOM_NUM_BOMBS);
     if (c2 == 0 && mBg2State == BG2_LIFT_IDLE) {
         CheckColorComplete();
     }
     if (c4 != 0) return;
     TopDoor_Close();
-    mStateTimer = 16;
-    mSubState = 2;
+    mStateTimer = BOMROOM_LINEUP_DELAY;
+    mSubState = ROUND_END_TALLY;
     mShowTally = 1;
 }
 
@@ -1852,7 +1994,7 @@ void dScMgBomroom_c::RoundEnd_StartMarch() {
                 count++;
             }
             i++;
-        } while (i < 112);
+        } while (i < BOMROOM_NUM_BOMBS);
         if (count != 0) {
             Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
             if (mBlastPen == 1) {
@@ -1873,7 +2015,7 @@ void dScMgBomroom_c::RoundEnd_StartMarch() {
                 }
             }
             i++;
-        } while (i < 112);
+        } while (i < BOMROOM_NUM_BOMBS);
         Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
         PenGate_Open(mWinColor);
     }
@@ -1929,7 +2071,7 @@ void dScMgBomroom_c::ResetRound() {
     mSpawnDelay = 0;
     mUnusedTimerA = 0;
     mUnusedTimerB = 0;
-    mHeldColor = 0xff;
+    mHeldColor = BOMB_NONE_HELD;
     mUnusedFlag = 0;
     mTallyTick = 0;
     mBlastPen = 0;
@@ -1954,7 +2096,7 @@ void dScMgBomroom_c::StartRound(int /* arg */) {
     ResetRound();
     mTallyCount = 0;
     mSceneState = ROUND_SETUP;
-    G2_SetBlendAlpha(1, 0x1c, 4, 3);
+    G2_SetBlendAlpha(1, BOMROOM_BLEND_PLANE2, BOMROOM_BLEND_EV1, BOMROOM_BLEND_EV2);
     SetBg0Offset(0, 0);
 }
 
@@ -2002,20 +2144,20 @@ s32 dScMgBomroom_c::InitResources() {
     void *arc;
 
     gMainScreenLayers |= DISPLAY_LAYER_BG3;
-    G2_SetBG3Priority(2);
+    G2_SetBG3Priority(BOMROOM_BG3_PRIORITY_MAIN);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
 
     f = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCG_BIN);
-    DecompressLZ16(f, (void *)((int)G2_GetBG3CharPtr() + 0x4000));
+    DecompressLZ16(f, (void *)((int)G2_GetBG3CharPtr() + BOMROOM_BG3_CHAR_OFFSET));
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCL_BIN);
-    GX_LoadBGPltt(f, 0x180, 0x80);
+    GX_LoadBGPltt(f, BOMROOM_BG_PLTT_OFFSET, BOMROOM_BG_PLTT_BYTES);
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_UP_NSC_BIN);
-    GX_LoadBG3Scr(f, 0, 0x800);
+    GX_LoadBG3Scr(f, 0, BOMROOM_SCREEN_BYTES);
     Deallocate(f);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
@@ -2025,9 +2167,9 @@ s32 dScMgBomroom_c::InitResources() {
 
     f = LoadFile(ASSET_D_2D_ELEVATOR_NSC_BIN);
     b = (char *)G2_GetBG2ScrPtr();
-    fill = 0xf23f;
-    MI_CpuFill16(b, fill, 0x1000);
-    GX_LoadBG2Scr(f, 0, 0x800);
+    fill = BOMROOM_ELEVATOR_FILL;
+    MI_CpuFill16(b, fill, BOMROOM_ELEVATOR_FILL_BYTES);
+    GX_LoadBG2Scr(f, 0, BOMROOM_SCREEN_BYTES);
     Deallocate(f);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG0;
@@ -2036,19 +2178,19 @@ s32 dScMgBomroom_c::InitResources() {
                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
 
     f = LoadFile(ASSET_D_2D_BLUE_SHADOW_NSC_BIN);
-    GX_LoadBG0Scr(f, 0, 0x800);
+    GX_LoadBG0Scr(f, 0, BOMROOM_SCREEN_BYTES);
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_LIGHT_UP_NSC_BIN);
-    GX_LoadBG0Scr(f, 0x800, 0x800);
+    GX_LoadBG0Scr(f, BOMROOM_SCREEN_BYTES, BOMROOM_SCREEN_BYTES);
     Deallocate(f);
 
-    G2_SetBlendAlpha(1, 0x1c, 4, 3);
+    G2_SetBlendAlpha(1, BOMROOM_BLEND_PLANE2, BOMROOM_BLEND_EV1, BOMROOM_BLEND_EV2);
 
     arc = LoadFile(ASSET_D_2D_MG_BOMROOM_NCG_BIN);
     f = LoadFile(ASSET_D_2D_MG_BOMROOM_NCL_BIN);
     DecompressLZ16(arc, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(f, 0, 0x100);
+    GX_LoadOBJPltt(f, 0, BOMROOM_OBJ_PLTT_BYTES);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(1);
@@ -2057,19 +2199,19 @@ s32 dScMgBomroom_c::InitResources() {
 
     {
         void *f7 = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCG_BIN);
-        DecompressLZ16(f7, (char *)G2S_GetBG3CharPtr() + 0x4000);
+        DecompressLZ16(f7, (char *)G2S_GetBG3CharPtr() + BOMROOM_BG3_CHAR_OFFSET);
         Deallocate(f7);
 
         f7 = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCL_BIN);
-        GXS_LoadBGPltt(f7, 0x180, 0x80);
+        GXS_LoadBGPltt(f7, BOMROOM_BG_PLTT_OFFSET, BOMROOM_BG_PLTT_BYTES);
         Deallocate(f7);
 
         f7 = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_DOWN_NSC_BIN);
-        GXS_LoadBG3Scr(f7, 0, 0x800);
+        GXS_LoadBG3Scr(f7, 0, BOMROOM_SCREEN_BYTES);
         Deallocate(f7);
 
         DecompressLZ16(arc, G2S_GetOBJCharPtr());
-        GXS_LoadOBJPltt(f, 0, 0x100);
+        GXS_LoadOBJPltt(f, 0, BOMROOM_OBJ_PLTT_BYTES);
         Deallocate(arc);
         Deallocate(f);
     }
@@ -2080,7 +2222,7 @@ s32 dScMgBomroom_c::InitResources() {
     TopDoor_Show();
     mSceneState = ROUND_START;
     mTallyCount = 0;
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(BOMROOM_TOP_SCREEN_Y_OFFSET);
     Mg_SubmitScore(0);
     return 1;
 }

@@ -53,6 +53,59 @@
 #include "mg_limits.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
+#define TERESA_MAX_LEVEL          9998
+#define TERESA_FRAMES_PER_SECOND  60
+#define TERESA_RESULT_DELAY       96
+#define TERESA_BANNER_FRAMES      32
+#define TERESA_BG3_FLASH_STEPS    8
+#define TERESA_FADE_MAX           0x10 /* mFade runs 0..0x10, the full range of a blend coefficient */
+#define TERESA_BG3_BLEND_PLANE2   0xc
+#define TERESA_BG3_BLEND_EV1      0xc
+
+/* Boo placement and patterns. */
+#define TERESA_NO_BOO             0xff /* mFirstFoundBoo with nothing found yet */
+#define TERESA_NO_PATTERN         0xff /* mBooPattern before one is picked */
+#define TERESA_NUM_PATTERNS       0xf
+#define TERESA_NUM_FIXED_PATTERNS 10   /* patterns 0..9 are fixed; the rest are random */
+#define TERESA_NUM_RANDOM_PATTERNS 4
+#define TERESA_FIELD_COLS         0xf  /* Boos start on a grid of 16 px cells */
+#define TERESA_FIELD_ROWS         0xb
+#define TERESA_FIELD_X0           0x10
+#define TERESA_FIELD_Y0           0x10
+#define TERESA_HEADING_STEPS      32   /* a heading is picked in 32 steps of 0x800 */
+#define TERESA_PHASE_STEPS        16
+#define TERESA_LAG_STEPS          8
+#define TERESA_LAG_BASE           0x60
+
+/* The scratch layer is drawn on the sub screen BG0: 4bpp, 8x8 tiles. */
+#define TERESA_TILE_SIZE          8
+#define TERESA_TILE_MASK          7
+#define TERESA_NIBBLE_MASK        0xf
+#define TERESA_SCREEN_W           0x100
+#define TERESA_SCREEN_H           0xc0
+
+/* Screen layout, px. */
+#define TERESA_BANNER_X           0x80
+#define TERESA_LEVEL_BANNER_Y     0xa8
+#define TERESA_START_BANNER_Y     0x40
+#define TERESA_GAME_OVER_BANNER_Y 0x60
+#define TERESA_TALLY_X            0xe0
+#define TERESA_TALLY_Y            0x14
+#define TERESA_TIMER_X            0x80
+#define TERESA_TIMER_Y            0x60
+#define TERESA_CAPTION_X          128
+#define TERESA_CAPTION_Y          72
+
+/* Resource loading. */
+#define TERESA_SUB_FILL           0x1111
+#define TERESA_BG2_BYTES          0x6000
+#define TERESA_BG_FILL_A          0x5300
+#define TERESA_BG_PLTT_OFFSET     0x60
+#define TERESA_BG_PLTT_BYTES      0x1a0
+#define TERESA_SCREEN_BYTES       0x800 /* one 32x32 BG screen */
+#define TERESA_OBJ_PLTT_BYTES     0x100
+#define TERESA_TOP_SCREEN_Y_OFFSET 0x20
+
 #define ASSET_D_2D_MG_BG_TERESA1_NCG_BIN     0x009b
 #define ASSET_D_2D_MG_BG_TERESA1_NCL_BIN     0x009c
 #define ASSET_D_2D_MG_BG_TERESA1_OFF_NSC_BIN 0x009d
@@ -1006,7 +1059,7 @@ void dScMgTeresa_c::BigBoo_StateDropIn(int i) {
     mBigBoo[i].yVel = 0;
     mBigBoo[i].state = BIG_BOO_HOVER;
     mBigBoo[i].wait = 0x30;
-    Mg_ShowBanner(MG_BANNER_START, 0x80, 0x40, 1, -1, MG_BANNER_STYLE_AUTO);
+    Mg_ShowBanner(MG_BANNER_START, TERESA_BANNER_X, TERESA_START_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 void dScMgTeresa_c::BigBoo_Update()
@@ -1029,7 +1082,7 @@ void dScMgTeresa_c::BigBoo_Start()
     mBigBoo[0].frame = 8;
     mBigBoo[0].moveRight = 0;
     mBigBoo[0].done = 0;
-    G2_SetBlendAlpha(0, 0xc, 0xc, 0x10);
+    G2_SetBlendAlpha(0, TERESA_BG3_BLEND_PLANE2, TERESA_BG3_BLEND_EV1, TERESA_FADE_MAX);
 }
 
 void dScMgTeresa_c::BigBoo_Hide()
@@ -1039,7 +1092,7 @@ void dScMgTeresa_c::BigBoo_Hide()
 }
 
 void dScMgTeresa_c::StepBg3Scroll() {
-    if (mBg3FlashStep >= 8) {
+    if (mBg3FlashStep >= TERESA_BG3_FLASH_STEPS) {
         return;
     }
     mBg3FlashTick++;
@@ -1052,7 +1105,7 @@ void dScMgTeresa_c::StepBg3Scroll() {
             SetBg3Offset(0, 0x100);
         }
     }
-    if (mBg3FlashStep >= 8) {
+    if (mBg3FlashStep >= TERESA_BG3_FLASH_STEPS) {
         SetBg3Offset(0, 0);
     }
 }
@@ -1088,7 +1141,7 @@ void dScMgTeresa_c::Reveal_Draw()
 {
     if (mReveal[0].visible == 0) return;
     OAM::Render(0, sTeresaRevealSprites[mReveal[0].sprite], mReveal[0].x >> 12, mReveal[0].y >> 12,
-                -1, 0, 0x1000, 0x1000, mReveal[0].angle, -1);
+                -1, 0, FX32_CONST(1), FX32_CONST(1), mReveal[0].angle, -1);
 }
 
 void dScMgTeresa_c::Reveal_StateFinish(int idx) {
@@ -1366,8 +1419,8 @@ void dScMgTeresa_c::DrawCountdown()
 {
     if (mCountdownShown == 0)
         return;
-    Mg_DrawNumberRotated(0x80, 0x60, mTimeLeft, 1, 0, 0x800, 0);
-    DrawOamSprite(sTeresaCountdownSprites[GetGameLanguage()][3], 128, 72, 0);
+    Mg_DrawNumberRotated(TERESA_TIMER_X, TERESA_TIMER_Y, mTimeLeft, 1, 0, 0x800, 0);
+    DrawOamSprite(sTeresaCountdownSprites[GetGameLanguage()][3], TERESA_CAPTION_X, TERESA_CAPTION_Y, 0);
 }
 
 void dScMgTeresa_c::UpdateCountdown()
@@ -1377,7 +1430,7 @@ void dScMgTeresa_c::UpdateCountdown()
     if (mTimeLeft == 0)
         return;
     mCountdownFrames += 1;
-    if (mCountdownFrames >= 60) {
+    if (mCountdownFrames >= TERESA_FRAMES_PER_SECOND) {
         mCountdownFrames = 0;
         mTimeLeft -= 1;
         if ((s16)mTimeLeft < 0)
@@ -1453,7 +1506,7 @@ void dScMgTeresa_c::Exclaim_Spawn(int idx)
             mExclaims[i].visible = 1;
             mExclaims[i].x = mBoos[idx].mX;
             mExclaims[i].y = mBoos[idx].mY - FX32_CONST(24);
-            mExclaims[i].timer = 96;
+            mExclaims[i].timer = TERESA_RESULT_DELAY;
             return;
         }
     }
@@ -1483,7 +1536,7 @@ void dScMgTeresa_c::CheckRoundEnd()
     if (mTimeLeft == 0 && mRevealDone != 0) {
         mRoundCleared = 0;
         mSceneState = SCENE_ROUND_END;
-        mSceneTimer = 96;
+        mSceneTimer = TERESA_RESULT_DELAY;
         BigBoo_SetDone();
         mRubLocked = 1;
         return;
@@ -1500,7 +1553,7 @@ void dScMgTeresa_c::CheckRoundEnd()
         if (count != 0)
             return;
         mSceneState = SCENE_ROUND_END;
-        mSceneTimer = 96;
+        mSceneTimer = TERESA_RESULT_DELAY;
         BigBoo_SetDone();
         mRoundCleared = 1;
     }
@@ -1532,7 +1585,7 @@ void dScMgTeresa_c::DrawBoos()
 
             if (translucent != 0)
                 mode = 1;
-            OAM::Render(1, (struct OamAttr *)frames[idx], x, y, -1, priority, 0x1000, 0x1000, 0,
+            OAM::Render(1, (struct OamAttr *)frames[idx], x, y, -1, priority, FX32_CONST(1), FX32_CONST(1), 0,
                         mode);
         }
     }
@@ -1586,9 +1639,9 @@ void dScMgTeresa_c::TouchTestBoo(int idx)
     for (i = 0; i < 5; i++) {
         x = (mBoos[idx].mX >> 12) - sTeresaBooTouchOffsets[i * 2];
         y = (mBoos[idx].mY >> 12) - sTeresaBooTouchOffsets[i * 2 + 1];
-        r = ((int(*)[8])G2S_GetBG0CharPtr())[(x >> 3) + ((y >> 3) << 5)];
-        word = r[y & 7];
-        if (((word >> ((x & 7) << 2)) & 0xf) == 0) {
+        r = ((int(*)[TERESA_TILE_SIZE])G2S_GetBG0CharPtr())[(x >> 3) + ((y >> 3) << 5)];
+        word = r[y & TERESA_TILE_MASK];
+        if (((word >> ((x & TERESA_TILE_MASK) << 2)) & TERESA_NIBBLE_MASK) == 0) {
             count++;
             if (i == 0)
                 firstOk++;
@@ -1608,7 +1661,7 @@ void dScMgTeresa_c::TouchTestBoo(int idx)
     mFoundCount++;
     Exclaim_Spawn(idx);
     PlayBank2AtScreenX(NCS_SE_MGS_TFOUND, mBoos[idx].mX);
-    if (mFirstFoundBoo == 0xff)
+    if (mFirstFoundBoo == TERESA_NO_BOO)
         mFirstFoundBoo = idx;
 }
 #undef A
@@ -1622,12 +1675,12 @@ void dScMgTeresa_c::CountRubbedTiles(int idx)
     int *row;
 
     cnt = 0;
-    for (y = 0; y < 8; y++) {
-        for (x = 0; x < 8; x++) {
-            gx = x + ((mBoos[idx].mX >> 12) - 4);
-            gy = y + ((mBoos[idx].mY >> 12) - 4);
+    for (y = 0; y < TERESA_TILE_SIZE; y++) {
+        for (x = 0; x < TERESA_TILE_SIZE; x++) {
+            gx = x + ((mBoos[idx].mX >> 12) - TERESA_TILE_SIZE / 2);
+            gy = y + ((mBoos[idx].mY >> 12) - TERESA_TILE_SIZE / 2);
             row = (int *)((char *)G2S_GetBG0CharPtr() + ((gx >> 3) + ((gy >> 3) << 5)) * 32);
-            if (((row[gy & 7] >> ((gx & 7) << 2)) & 0xf) == 0)
+            if (((row[gy & TERESA_TILE_MASK] >> ((gx & TERESA_TILE_MASK) << 2)) & TERESA_NIBBLE_MASK) == 0)
                 cnt++;
         }
     }
@@ -1689,9 +1742,9 @@ void dScMgTeresa_c::Boo_StateFadeAway(int i) {
     mBoos[i].mFade++;
     mBoos[i].mTimer = 0;
     if (i == mLastSettledBoo) {
-        G2S_SetBlendAlpha(0, 4, 0x10 - mBoos[i].mFade, 0x10);
+        G2S_SetBlendAlpha(0, 4, TERESA_FADE_MAX - mBoos[i].mFade, TERESA_FADE_MAX);
     }
-    if (mBoos[i].mFade >= 0x10) {
+    if (mBoos[i].mFade >= TERESA_FADE_MAX) {
         mBoos[i].mInPlay = 0;
         mBoos[i].mVisible = 0;
     }
@@ -1723,7 +1776,7 @@ void dScMgTeresa_c::Boo_StateFadeIn(int i) {
     else
         mBoos[i].mAnim = 0;
 
-    if (mBoos[i].mFade >= 0x10)
+    if (mBoos[i].mFade >= TERESA_FADE_MAX)
         return;
 
     mBoos[i].mTimer++;
@@ -1735,10 +1788,10 @@ void dScMgTeresa_c::Boo_StateFadeIn(int i) {
     mBoos[i].mTimer = 0;
 
     if (i == mLastSettledBoo) {
-        G2S_SetBlendAlpha(0, 1, mBoos[i].mFade, 0x10);
+        G2S_SetBlendAlpha(0, 1, mBoos[i].mFade, TERESA_FADE_MAX);
     }
 
-    if (mBoos[i].mFade < 0x10)
+    if (mBoos[i].mFade < TERESA_FADE_MAX)
         return;
 
     mBoos[i].mTurnTimer = 128;
@@ -1803,8 +1856,8 @@ void dScMgTeresa_c::Boo_StateFadeOut(int i) {
     mBoos[i].mFade++;
     mBoos[i].mTimer = 0;
     if (i == 0)
-        G2S_SetBlendAlpha(0, 1, 0x10 - mBoos[i].mFade, 0x10);
-    if (mBoos[i].mFade < 0x10)
+        G2S_SetBlendAlpha(0, 1, TERESA_FADE_MAX - mBoos[i].mFade, TERESA_FADE_MAX);
+    if (mBoos[i].mFade < TERESA_FADE_MAX)
         return;
     mBoos[i].mFade = 0;
     mBoos[i].mState = BOO_HIDDEN;
@@ -1909,22 +1962,22 @@ void dScMgTeresa_c::SpawnBoos() {
     int full;
 
     sel = mLevel;
-    if (sel >= 0xf) {
+    if (sel >= TERESA_NUM_PATTERNS) {
         int k;
-        k = MG_RAND(4);
-        if (k + 0xa == mBooPattern) {
-            k += MG_RAND(3) + 1;
-            if (k >= 4) k -= 4;
+        k = MG_RAND(TERESA_NUM_RANDOM_PATTERNS);
+        if (k + TERESA_NUM_FIXED_PATTERNS == mBooPattern) {
+            k += MG_RAND(TERESA_NUM_RANDOM_PATTERNS - 1) + 1;
+            if (k >= TERESA_NUM_RANDOM_PATTERNS) k -= TERESA_NUM_RANDOM_PATTERNS;
         }
-        sel = k + 0xa;
+        sel = k + TERESA_NUM_FIXED_PATTERNS;
     }
     mBooPattern = sel;
     count = sTeresaSpawnCounts[sel];
     mBooCount = count;
 
-    phase = MG_RAND(16) << 12;
-    valA = ((MG_RAND(8) << 3) + 0x60) << 12;
-    valB = ((MG_RAND(8) << 3) + 0x60) << 12;
+    phase = MG_RAND(TERESA_PHASE_STEPS) << 12;
+    valA = ((MG_RAND(TERESA_LAG_STEPS) << 3) + TERESA_LAG_BASE) << 12;
+    valB = ((MG_RAND(TERESA_LAG_STEPS) << 3) + TERESA_LAG_BASE) << 12;
 
     i = 0;
     if (count <= 0) {
@@ -1935,9 +1988,9 @@ void dScMgTeresa_c::SpawnBoos() {
     full = 0x10000;
     do {
         if (flagA == 0) {
-            mBoos[i].mX = ((MG_RAND(0xf) << 4) + 0x10) << 12;
-            mBoos[i].mY = ((MG_RAND(0xb) << 4) + 0x10) << 12;
-            mBoos[i].mHeading = MG_RAND(32) << 11;
+            mBoos[i].mX = ((MG_RAND(TERESA_FIELD_COLS) << 4) + TERESA_FIELD_X0) << 12;
+            mBoos[i].mY = ((MG_RAND(TERESA_FIELD_ROWS) << 4) + TERESA_FIELD_Y0) << 12;
+            mBoos[i].mHeading = MG_RAND(TERESA_HEADING_STEPS) << 11;
         } else {
             mBoos[i].mX = valA;
             mBoos[i].mY = valB;
@@ -2072,7 +2125,7 @@ void dScMgTeresa_c::ResetRound() {
     mBg3FlashStep = 0;
     BigBoo_Hide();
     mRubSound = 0;
-    mFirstFoundBoo = 0xff;
+    mFirstFoundBoo = TERESA_NO_BOO;
     mRubLocked = 0;
 }
 
@@ -2103,7 +2156,7 @@ void dScMgTeresa_c::Scene_StateResult() {
         if (Mg_IsNewRecord() != 0) {
             mCountdownShown = 0;
         }
-        Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
+        Mg_ShowBanner(MG_BANNER_GAME_OVER, TERESA_BANNER_X, TERESA_GAME_OVER_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
         Mg_SetSharedState(MG_STATE_GAME_OVER);
     }
     mPromptEnabled = 0;
@@ -2118,12 +2171,12 @@ void dScMgTeresa_c::Scene_StateRoundEnd() {
             return;
         if (mRoundCleared != 0) {
             FoundNumber_SpawnForFound();
-            mBg3FlashTimer = 96;
+            mBg3FlashTimer = TERESA_RESULT_DELAY;
             return;
         }
         FoundNumber_SpawnForFound();
         AreBoosSettled();
-        mBg3FlashTimer = 96;
+        mBg3FlashTimer = TERESA_RESULT_DELAY;
         return;
     }
     FoundNumber_UpdateAll();
@@ -2139,7 +2192,7 @@ void dScMgTeresa_c::Scene_StateRoundEnd() {
     }
     FoundNumber_ClearAll();
     mSceneState = SCENE_RESULT;
-    mSceneTimer = 96;
+    mSceneTimer = TERESA_RESULT_DELAY;
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     gSubScreenLayers = gSubScreenLayers & ~1;
     Sound::PlayBank2_2D(NCS_SE_MGS_THOJHO);
@@ -2226,12 +2279,12 @@ void dScMgTeresa_c::PaintSquare(int cx, int cy, int val, int n)
             for (i = 0; i < n; i++) {
                 if (sTeresaPaintMask[j] & (1 << (i * 4))) {
                     x = i + x0;
-                    if (x >= 0 && x < 0x100) {
-                        if (y >= -0xc0 - sMgTopScreenYOffset && y >= 0 && y < 0xc0) {
+                    if (x >= 0 && x < TERESA_SCREEN_W) {
+                        if (y >= -TERESA_SCREEN_H - sMgTopScreenYOffset && y >= 0 && y < TERESA_SCREEN_H) {
                             addr = (int *)((char *)G2S_GetBG0CharPtr() +
-                                           ((x / 8) + (y / 8) * 32) * 32 + (y & 7) * 4);
+                                           ((x / 8) + (y / 8) * 32) * 32 + (y & TERESA_TILE_MASK) * 4);
                             MI_CpuCopy32(addr, &buf, 4);
-                            buf = (buf & (-1 ^ (0xf << ((x & 7) * 4)))) | (val << ((x & 7) * 4));
+                            buf = (buf & (-1 ^ (TERESA_NIBBLE_MASK << ((x & TERESA_TILE_MASK) * 4)))) | (val << ((x & TERESA_TILE_MASK) * 4));
                             MI_CpuCopy32(&buf, addr, 4);
                         }
                     }
@@ -2266,25 +2319,25 @@ void dScMgTeresa_c::StartRound(int reset) {
            ldr r1,[r4,#0xbc]. Same lever as dScMgHanachan_c::StartRound. */
         const unsigned int level = mLevel;
         mLevel = level + 1;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > TERESA_MAX_LEVEL)
+            mLevel = TERESA_MAX_LEVEL;
     } else {
         mHudScore = 0;
         mLevel = 0;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > TERESA_MAX_LEVEL)
+            mLevel = TERESA_MAX_LEVEL;
     }
     ResetRound();
     Reveal_Start();
     Marker_Show();
     SpawnBoos();
     char *dst = (char *)G2S_GetBG0CharPtr();
-    val = 0x1111;
-    MI_CpuFill16(dst, val, 0x6000);
+    val = TERESA_SUB_FILL;
+    MI_CpuFill16(dst, val, TERESA_BG2_BYTES);
     mSceneState = SCENE_INIT;
     FreeGfxSlotsById(MG_BANNER_NONE);
-    mBannerTimer = 32;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
+    mBannerTimer = TERESA_BANNER_FRAMES;
+    Mg_ShowBanner(MG_BANNER_LEVEL, TERESA_BANNER_X, TERESA_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
     void *h = LoadFile(ASSET_D_2D_MG_TERESA_NCG_BIN);
     DecompressLZ16(h, G2_GetOBJCharPtr());
     Deallocate(h);
@@ -2293,7 +2346,7 @@ void dScMgTeresa_c::StartRound(int reset) {
 /* Vtable slot 9. */
 s32 dScMgTeresa_c::Render()
 {
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawScoreTally(TERESA_TALLY_X, TERESA_TALLY_Y, 1);
     FoundNumber_DrawAll();
     DrawCountdown();
     Exclaim_DrawAll();
@@ -2332,8 +2385,8 @@ s32 dScMgTeresa_c::InitResources()
                          GX_BG_CHARBASE_0x10000);
     {
         void *p = G2_GetBG2ScrPtr();
-        fa = 0x5300;
-        MI_CpuFill16(p, fa, 0x800);
+        fa = TERESA_BG_FILL_A;
+        MI_CpuFill16(p, fa, TERESA_SCREEN_BYTES);
     }
     gMainScreenLayers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(0);
@@ -2345,18 +2398,18 @@ s32 dScMgTeresa_c::InitResources()
     DecompressLZ16(t, G2_GetBG2CharPtr());
     Deallocate(t);
     t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_NCL_BIN);
-    GX_LoadBGPltt(t, 0x60, 0x1a0);
+    GX_LoadBGPltt(t, TERESA_BG_PLTT_OFFSET, TERESA_BG_PLTT_BYTES);
     Deallocate(t);
     t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_ON_NSC_BIN);
-    GX_LoadBG3Scr(t, 0, 0x800);
+    GX_LoadBG3Scr(t, 0, TERESA_SCREEN_BYTES);
     Deallocate(t);
     t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_OFF_NSC_BIN);
-    GX_LoadBG3Scr(t, 0x800, 0x800);
+    GX_LoadBG3Scr(t, TERESA_SCREEN_BYTES, TERESA_SCREEN_BYTES);
     Deallocate(t);
     f1 = LoadFile(ASSET_D_2D_MG_TERESA_NCG_BIN);
     f2 = LoadFile(ASSET_D_2D_MG_TERESA_NCL_BIN);
     DecompressLZ16(f1, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(f2, 0, 0x100);
+    GX_LoadOBJPltt(f2, 0, TERESA_OBJ_PLTT_BYTES);
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                       GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
     G2S_BG0Mosaic(0);
@@ -2365,13 +2418,13 @@ s32 dScMgTeresa_c::InitResources()
     {
         void *p = G2S_GetBG0ScrPtr();
         fb = 0;
-        MI_CpuFill16(p, fb, 0x800);
+        MI_CpuFill16(p, fb, TERESA_SCREEN_BYTES);
     }
     InitBrush(0, 0, 0);
     {
         void *p = G2S_GetBG0CharPtr();
-        fc = 0x1111;
-        MI_CpuFill16(p, fc, 0x6000);
+        fc = TERESA_SUB_FILL;
+        MI_CpuFill16(p, fc, TERESA_BG2_BYTES);
     }
     gSubScreenLayers |= DISPLAY_LAYER_BG2;
     G2S_SetBG2Priority(1);
@@ -2383,25 +2436,25 @@ s32 dScMgTeresa_c::InitResources()
     DecompressLZ16(t, G2S_GetBG2CharPtr());
     Deallocate(t);
     t = LoadFile(ASSET_D_2D_MG_BG_TERESA2_NCL_BIN);
-    GXS_LoadBGPltt(t, 0x60, 0x1a0);
+    GXS_LoadBGPltt(t, TERESA_BG_PLTT_OFFSET, TERESA_BG_PLTT_BYTES);
     Deallocate(t);
     t = LoadFile(ASSET_D_2D_MG_BG_TERESA2_NSC_BIN);
-    GXS_LoadBG2Scr(t, 0, 0x800);
+    GXS_LoadBG2Scr(t, 0, TERESA_SCREEN_BYTES);
     Deallocate(t);
     DecompressLZ16(f1, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(f2, 0, 0x100);
+    GXS_LoadOBJPltt(f2, 0, TERESA_OBJ_PLTT_BYTES);
     Deallocate(f1);
     Deallocate(f2);
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(TERESA_TOP_SCREEN_Y_OFFSET);
     ResetRound();
-    mBooPattern = 0xff;
+    mBooPattern = TERESA_NO_PATTERN;
     Marker_Show();
     Reveal_Start();
     SpawnBoos();
     mSceneState = SCENE_REVEAL;
-    mBannerTimer = 32;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
-    sMgClearBannerX = 0x80;
+    mBannerTimer = TERESA_BANNER_FRAMES;
+    Mg_ShowBanner(MG_BANNER_LEVEL, TERESA_BANNER_X, TERESA_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
+    sMgClearBannerX = TERESA_BANNER_X;
     sMgClearBannerY = -128;
     mHudScore = 0;
     return 1;

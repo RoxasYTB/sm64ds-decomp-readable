@@ -26,6 +26,62 @@
    pragmas bind: one O3, on Wiggler::Update. Without it the 49-function version matched 44/49
    and failed the order check. */
 /* Runtime asset handles resolved through the overlay 0 file table. */
+#define HANA_NUM_POPUPS        16
+#define HANA_NUM_SEGMENTS      5 /* a wiggler has five body segments */
+#define HANA_MAX_LEVEL         9998
+#define HANA_FRAMES_PER_SECOND 60
+#define HANA_ROUND_SECONDS     20 /* mTimeLeft at the start of a round */
+#define HANA_MISS_PENALTY_SECONDS 10 /* taken off mTimeLeft by a wrong touch */
+#define HANA_COUNT_SOUND_1_ABOVE  2  /* above this the tick is COUNT_TIMER_1, else COUNT_TIMER_0 */
+#define HANA_PLAY_FRAMES       1200
+#define HANA_INTRO_FRAMES      60
+#define HANA_RESULT_FRAMES_HIT  180
+#define HANA_RESULT_FRAMES_MISS 228
+#define HANA_RESULT_HIT_TOUCH_AT 90  /* mPhaseTimer value at which the hit wiggler reacts */
+#define HANA_RESULT_MISS_STOP_AT 138 /* ... and at which the target stops after a miss */
+#define HANA_SCRIPTED_LEVELS    10   /* levels below this use sHanaRoundPatterns */
+#define HANA_ALL_MOVES_WIGGLERS 15
+#define HANA_MIN_RANDOM_WIGGLERS 3
+#define HANA_RANDOM_WIGGLER_SPAN 3
+#define HANA_RAND_MASK          0x7fffffff /* RandomIntInternal result without the sign bit */
+
+/* Popups. */
+#define STAR_POPUP_GRAVITY   0x100
+#define HANA_POPUP_FRAMES    0x18
+#define HANA_POPUP_MIN_X     20
+#define HANA_POPUP_MAX_X     240
+
+/* Wiggler keep-in-screen box (fx32 coordinates) and the edge bits it reports. */
+#define WIGGLER_MIN            24
+#define WIGGLER_MAX_X          232
+#define WIGGLER_MAX_Y          168
+#define WIGGLER_EDGE_RIGHT     1
+#define WIGGLER_EDGE_LEFT      2
+#define WIGGLER_EDGE_TOP       4
+#define WIGGLER_EDGE_BOTTOM    8
+#define WIGGLER_EDGE_MASK      0xff
+#define WIGGLER_TURN_JITTER    0x1e
+#define WIGGLER_TURN_FRAMES    0x3c /* base number of frames before a wiggler picks a new heading */
+
+/* Screen layout, px. */
+#define HANA_SCREEN_W          0x100
+#define HANA_SCREEN_H          0xc0
+#define HANA_TALLY_X           0xe0
+#define HANA_TALLY_Y           0x14
+#define HANA_CAPTION_X         128
+#define HANA_CAPTION_Y         16
+#define HANA_TIMER_X           0x80
+#define HANA_TIMER_Y           0x28
+#define HANA_BANNER_X          0x80
+#define HANA_BANNER_Y          0x50
+#define HANA_TOP_SCREEN_Y_OFFSET 0x20
+#define HANA_OBJ_PLTT_BYTES    0xc0
+#define HANA_BG_PLTT_OFFSET    0x60
+#define HANA_BG_PLTT_BYTES     0x1a0
+#define HANA_SCREEN_BYTES      0x800 /* one 32x32 BG screen */
+#define HANA_BGPART_KEEP_MASK  0xc1fffcff /* bits of the background part's word that are kept */
+#define HANA_BGPART_SET        0x100      /* bit set on each background part's word */
+
 enum dScMgHanachan_c_AssetId {
     ASSET_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN = 0x003b,
     ASSET_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN = 0x003c,
@@ -277,7 +333,7 @@ void StarPopup_Update(int *timeLeft) {
         ph = f->phase;
         if (ph == 0) {
             f->y += f->vy;
-            f->vy -= 0x100;
+            f->vy -= STAR_POPUP_GRAVITY;
             if (f->timer != 0) {
                 int v;
                 sHanaStarPopups[i].t--;
@@ -357,7 +413,7 @@ unsigned char StarPopup_Clear(void) {
 void HanaPopup_DrawAll(void) {
     Matrix2x2 *a = 0, *b = 0, *c = 0;
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < HANA_NUM_POPUPS; i++) {
         HanaPopup *e = &sHanaPopups[i];
         if (e->visible != 0) {
             int sb = e->x >> 12;
@@ -377,7 +433,7 @@ void HanaPopup_DrawAll(void) {
    as StarPopup_Update's do. */
 void HanaPopup_UpdateAll(void) {
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < HANA_NUM_POPUPS; i++) {
         HanaPopup *e = &sHanaPopups[i];
         if (e->active) {
             if (e->y > FX32_CONST(184))
@@ -413,15 +469,15 @@ void HanaPopup_UpdateAll(void) {
 
 void HanaPopup_Spawn(int r0, int r1) {
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < HANA_NUM_POPUPS; i++) {
         if (sHanaPopups[i].active == 0) {
             sHanaPopups[i].active = 1;
             sHanaPopups[i].visible = 1;
-            sHanaPopups[i].timer = 0x18;
-            if (r0 < 0x14000)
-                r0 = 0x14000;
-            else if (r0 > 0xf0000)
-                r0 = 0xf0000;
+            sHanaPopups[i].timer = HANA_POPUP_FRAMES;
+            if (r0 < FX32_CONST(HANA_POPUP_MIN_X))
+                r0 = FX32_CONST(HANA_POPUP_MIN_X);
+            else if (r0 > FX32_CONST(HANA_POPUP_MAX_X))
+                r0 = FX32_CONST(HANA_POPUP_MAX_X);
             sHanaPopups[i].x = r0;
             sHanaPopups[i].y = r1;
             sHanaPopups[i].velY = FX32_CONST(0.5);
@@ -435,7 +491,7 @@ void HanaPopup_Spawn(int r0, int r1) {
    that is already inactive. */
 void HanaPopup_ClearAll(void) {
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < HANA_NUM_POPUPS; i++) {
         if (sHanaPopups[i].active == 0) {
             sHanaPopups[i].active = 0;
             sHanaPopups[i].visible = 0;
@@ -463,7 +519,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
     Vector2 va;
     Vector2 vb;
     Vector2 vout;
-    Vector2 pts[5];
+    Vector2 pts[HANA_NUM_SEGMENTS];
 
     pts[4].x = FX32_CONST(180);
     pts[4].y = FX32_CONST(128);
@@ -476,7 +532,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
     pts[0].y = pts[1].y;
     pts[0].x = pts[0].x - (stretch[0] + 0x2000);
 
-    for (i = 0, A = 0, B = 0; i < 5; i++) {
+    for (i = 0, A = 0, B = 0; i < HANA_NUM_SEGMENTS; i++) {
         rot = -DEG(90);
         va.y = FX32_ONE;
         va.x = 0;
@@ -550,7 +606,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
     vb0.x = FX32_CONST(2);
     s3.vc0.x = 0;
     t.va0x = 0;
-    for (; i < 5; i++) {
+    for (; i < HANA_NUM_SEGMENTS; i++) {
         rot = ang[i];
         s.pos.x = seg[i].x;
         s.pos.y = seg[i].y;
@@ -632,12 +688,12 @@ void dScMgHanachan_c::Wiggler::Update() {
         int max = 0x200;
         int *p = stretch;
         do {
-            if (popCount > (5 - i) * 3)
+            if (popCount > (HANA_NUM_SEGMENTS - i) * 3)
                 ApproachAsymptotic(p, 0x9800, 0x400, max);
             i++;
             max += 0x140;
             p++;
-        } while (i < 5);
+        } while (i < HANA_NUM_SEGMENTS);
     }
     StepSegmentsB();
 }
@@ -667,13 +723,13 @@ void dScMgHanachan_c::Wiggler::StateHold() {
     int scale = FX32_CONST(0.125);
     int *q = stretch;
     do {
-        if (popCount > (5 - i) * 3) {
+        if (popCount > (HANA_NUM_SEGMENTS - i) * 3) {
             ApproachAsymptotic(q, 0x9800, 0x400, scale);
         }
         scale += 0x140;
         q += 1;
         i++;
-    } while (i < 5);
+    } while (i < HANA_NUM_SEGMENTS);
 
     StepSegmentsB();
 }
@@ -755,7 +811,7 @@ void dScMgHanachan_c::Wiggler::StateMoveB() {
             bobRate = 0x600;
             face = 2;
             voice = 0;
-            voiceId = 0x1ec;
+            voiceId = NCS_SE_MGS_HWALK;
         }
         state = sub;
         return;
@@ -826,7 +882,7 @@ void dScMgHanachan_c::Wiggler::Move() {
 
 int dScMgHanachan_c::Wiggler::HitTest(const Vector2 *touchPoint) {
     int segmentIndex;
-    for (segmentIndex = 0; segmentIndex < 5; segmentIndex++) {
+    for (segmentIndex = 0; segmentIndex < HANA_NUM_SEGMENTS; segmentIndex++) {
         if (seg[segmentIndex].Dist(touchPoint) < FX32_CONST(20))
             return 1;
     }
@@ -1014,28 +1070,28 @@ int Hana_PickMoveKind(void) {
 int dScMgHanachan_c::Wiggler::ClampToScreen() {
     int boundaryMask = 0;
     int coordinate = seg[1].x;
-    if (coordinate >= 0xe8000) {
+    if (coordinate >= FX32_CONST(WIGGLER_MAX_X)) {
         boundaryMask |= 1;
-        coordinate = 0xe8000;
+        coordinate = FX32_CONST(WIGGLER_MAX_X);
         seg[1].x = coordinate;
-        boundaryMask &= 0xff;
-    } else if (coordinate <= 0x18000) {
-        boundaryMask |= 2;
-        coordinate = 0x18000;
+        boundaryMask &= WIGGLER_EDGE_MASK;
+    } else if (coordinate <= FX32_CONST(WIGGLER_MIN)) {
+        boundaryMask |= WIGGLER_EDGE_LEFT;
+        coordinate = FX32_CONST(WIGGLER_MIN);
         seg[1].x = coordinate;
-        boundaryMask &= 0xff;
+        boundaryMask &= WIGGLER_EDGE_MASK;
     }
     coordinate = seg[1].y;
-    if (coordinate >= 0xa8000) {
-        boundaryMask |= 8;
-        coordinate = 0xa8000;
+    if (coordinate >= FX32_CONST(WIGGLER_MAX_Y)) {
+        boundaryMask |= WIGGLER_EDGE_BOTTOM;
+        coordinate = FX32_CONST(WIGGLER_MAX_Y);
         seg[1].y = coordinate;
-        boundaryMask &= 0xff;
-    } else if (coordinate <= 0x18000) {
-        boundaryMask |= 4;
-        coordinate = 0x18000;
+        boundaryMask &= WIGGLER_EDGE_MASK;
+    } else if (coordinate <= FX32_CONST(WIGGLER_MIN)) {
+        boundaryMask |= WIGGLER_EDGE_TOP;
+        coordinate = FX32_CONST(WIGGLER_MIN);
         seg[1].y = coordinate;
-        boundaryMask &= 0xff;
+        boundaryMask &= WIGGLER_EDGE_MASK;
     }
     return boundaryMask;
 }
@@ -1066,7 +1122,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
     zero = 0;
     angleStep = DEG(1.40625);
 
-    for (; segmentIndex < 5; segmentIndex++) {
+    for (; segmentIndex < HANA_NUM_SEGMENTS; segmentIndex++) {
         previousIndex = segmentIndex - 1;
         previousSegment = &seg[previousIndex];
         segmentOffset.SetDiff(&seg[segmentIndex], previousSegment);
@@ -1168,7 +1224,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
     Vector2 *segment = &seg[segmentIndex];
     int previousIndex;
 
-    for (; segmentIndex < 5; segmentIndex++) {
+    for (; segmentIndex < HANA_NUM_SEGMENTS; segmentIndex++) {
         previousIndex = segmentIndex - 1;
         segmentOffset.SetDiff(segment, &seg[previousIndex]);
         if (segmentOffset.Normalize() != 0) {
@@ -1208,12 +1264,12 @@ void dScMgHanachan_c::Wiggler::CheckOffLeftA() {
     int i;
     s16 v = aim;
     if (v < 0 && seg[0].x < -FX32_CONST(96)) {
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < HANA_NUM_SEGMENTS; i++)
             seg[i].x += FX32_CONST(368);
         return;
     }
     if (v > 0 && seg[0].x > FX32_CONST(352)) {
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < HANA_NUM_SEGMENTS; i++)
             seg[i].x -= FX32_CONST(368);
     }
 }
@@ -1257,7 +1313,7 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
         base.x = FX_MUL(cm, rC) + FX_MUL(dm, rD);
         base.y = (int)((((long long)rA << 16) + 0x800) >> 12) + FX_MUL(rB, 0xb0000);
 
-        for (; i < 5; i++) {
+        for (; i < HANA_NUM_SEGMENTS; i++) {
             seg[i].x = base.x;
             seg[i].y = base.y;
             if (aim < 0)
@@ -1271,7 +1327,7 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
 
     StepSegmentsC();
     voice = 0;
-    voiceId = 0x1ec;
+    voiceId = NCS_SE_MGS_HWALK;
     state = &Wiggler::CheckOffLeftA;
     saved = state;
 }
@@ -1290,9 +1346,9 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
         targetX = x;
         targetY = y;
         /* Keep the matched OR expressions: any boundary hit targets the centre. */
-        if (boundaryMask | 3)
+        if (boundaryMask | (WIGGLER_EDGE_RIGHT | WIGGLER_EDGE_LEFT))
             targetX = FX32_CONST(128);
-        if (boundaryMask | 0xc)
+        if (boundaryMask | (WIGGLER_EDGE_TOP | WIGGLER_EDGE_BOTTOM))
             targetY = FX32_CONST(96);
         targetAngle = cstd::atan2(targetX - x, -(targetY - y));
         angleDifference = (s16)(targetAngle - ang[0]);
@@ -1311,12 +1367,12 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
         timer -= 1;
         if (timer >= 0)
             return;
-        timer = (s16)(RAND_FX_SCALE(0x1e) + 0x3c);
+        timer = (s16)(RAND_FX_SCALE(WIGGLER_TURN_JITTER) + WIGGLER_TURN_FRAMES);
         randomX = RandomIntInternal(&gActorRng.value);
         randomY = RandomIntInternal(&gActorRng.value);
         targetAngle =
-            cstd::atan2(((int)((unsigned int)(randomX & 0x7fffffff) >> 19) * 0x100) - seg[1].x,
-                        -(((int)((unsigned int)(randomY & 0x7fffffff) >> 19) * 0xc0) - seg[1].y));
+            cstd::atan2(((int)((unsigned int)(randomX & HANA_RAND_MASK) >> 19) * HANA_SCREEN_W) - seg[1].x,
+                        -(((int)((unsigned int)(randomY & HANA_RAND_MASK) >> 19) * HANA_SCREEN_H) - seg[1].y));
         angleDifference = (s16)(targetAngle - ang[0]);
         if (angleDifference > DEG(45))
             angleDifference = DEG(45);
@@ -1330,7 +1386,7 @@ void dScMgHanachan_c::Wiggler::StartBounce(int) {
     int i;
     speed = FX32_CONST(0.625);
     speedTarget = FX32_CONST(0.625);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < HANA_NUM_SEGMENTS; i++) {
         seg[i].x = RAND_FX() << 8;
         seg[i].y = RAND_FX() * FX32_CONST(0.046875);
         ang[i] = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
@@ -1340,7 +1396,7 @@ void dScMgHanachan_c::Wiggler::StartBounce(int) {
     StepSegmentsC();
     timer = 30;
     voice = 0;
-    voiceId = 0x1ec;
+    voiceId = NCS_SE_MGS_HWALK;
     state = &Wiggler::MoveBounce;
     saved = state;
 }
@@ -1349,12 +1405,12 @@ void dScMgHanachan_c::Wiggler::CheckOffLeftB() {
     int i;
     s16 v = aim;
     if (v < 0 && seg[0].x < -FX32_CONST(96)) {
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < HANA_NUM_SEGMENTS; i++)
             seg[i].x += FX32_CONST(368);
         return;
     }
     if (v > 0 && seg[0].x > FX32_CONST(352)) {
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < HANA_NUM_SEGMENTS; i++)
             seg[i].x -= FX32_CONST(368);
     }
 }
@@ -1392,7 +1448,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
         pos.x -= RAND_FX() << 7;
     }
 
-    for (i = 0, off = 0; i < 5; i++) {
+    for (i = 0, off = 0; i < HANA_NUM_SEGMENTS; i++) {
         seg[i].x = pos.x;
         seg[i].y = pos.y;
         if (aim < 0)
@@ -1405,7 +1461,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
 
     StepSegmentsC();
     voice = 0;
-    voiceId = 0x1ec;
+    voiceId = NCS_SE_MGS_HWALK;
     state = &Wiggler::CheckOffLeftB;
     saved = state;
 }
@@ -1448,7 +1504,7 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
     seg[0] = initialHead;
     ang[0] = aim - 0x2000;
 
-    for (segmentIndex = 1; segmentIndex < 5; segmentIndex++) {
+    for (segmentIndex = 1; segmentIndex < HANA_NUM_SEGMENTS; segmentIndex++) {
         previousIndex = segmentIndex - 1;
         segmentOffset.x = 0;
         segmentOffset.y = (segmentIndex * 2 + 0x10) << 12;
@@ -1489,7 +1545,7 @@ void dScMgHanachan_c::Wiggler::Spawn(int slot, int roundNo) {
     round = roundNo;
     alive = 1;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < HANA_NUM_SEGMENTS; i++)
         stretch[i] = 0x10000;
 
     color = (short)Hana_PickUnused(slot, 0xff);
@@ -1517,7 +1573,7 @@ s32 dScMgHanachan_c::CleanupResources() {
 }
 
 s32 dScMgHanachan_c::Render() {
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawScoreTally(HANA_TALLY_X, HANA_TALLY_Y, 1);
     HanaPopup_DrawAll();
     StarPopup_Draw();
 
@@ -1525,7 +1581,7 @@ s32 dScMgHanachan_c::Render() {
         for (int i = 0; i < sHanaFieldWigglerCount; i++)
             mWiggler[i].DrawField();
     } else if (mPhase == &dScMgHanachan_c::Phase_Result) {
-        if ((mHit != 0 && mPhaseTimer < 90) || (mHit == 0 && mPhaseTimer < 138)) {
+        if ((mHit != 0 && mPhaseTimer < HANA_RESULT_HIT_TOUCH_AT) || (mHit == 0 && mPhaseTimer < HANA_RESULT_MISS_STOP_AT)) {
             mTarget->DrawField();
         } else {
             for (int i = 0; i < sHanaFieldWigglerCount; i++)
@@ -1542,8 +1598,8 @@ s32 dScMgHanachan_c::Render() {
         int idx = GetGameLanguage();
         OamAttr **e = sHanaTextSpritesByLanguage[idx];
         OamAttr *f = e[3];
-        DrawOamSprite(f, 128, 16, 0);
-        Mg_DrawNumberRotated(0x80, 0x28, mTimeLeft, 1, -1, 0x800, 0);
+        DrawOamSprite(f, HANA_CAPTION_X, HANA_CAPTION_Y, 0);
+        Mg_DrawNumberRotated(HANA_TIMER_X, HANA_TIMER_Y, mTimeLeft, 1, -1, 0x800, 0);
     }
 
     return 1;
@@ -1590,7 +1646,7 @@ void dScMgHanachan_c::Phase_WaitTouch() {
 }
 
 void dScMgHanachan_c::BeginResultWait() {
-    mPhaseTimer = 180;
+    mPhaseTimer = HANA_RESULT_FRAMES_HIT;
     mPhase = &dScMgHanachan_c::Phase_WaitTouch;
 }
 
@@ -1615,11 +1671,11 @@ void dScMgHanachan_c::Phase_Result() {
         }
         mPromptEnabled = 0;
     } else if (mHit != 0) {
-        if (v == 0x5a) {
+        if (v == HANA_RESULT_HIT_TOUCH_AT) {
             mTarget->OnTouched();
         }
     } else {
-        if (v == 0x8a) {
+        if (v == HANA_RESULT_MISS_STOP_AT) {
             mTarget->StopIfIdle();
         }
     }
@@ -1634,9 +1690,9 @@ void dScMgHanachan_c::BeginResult() {
         } while (i < sHanaFieldWigglerCount);
     }
     if (mHit != 0)
-        mPhaseTimer = 180;
+        mPhaseTimer = HANA_RESULT_FRAMES_HIT;
     else
-        mPhaseTimer = 228;
+        mPhaseTimer = HANA_RESULT_FRAMES_MISS;
     mPhase = &dScMgHanachan_c::Phase_Result;
 }
 
@@ -1731,7 +1787,7 @@ void dScMgHanachan_c::Phase_Play() {
                 HanaPopup_Spawn(popup.x, popup.y);
 
                 {
-                    int t = mTimeLeft - 10;
+                    int t = mTimeLeft - HANA_MISS_PENALTY_SECONDS;
                     if (t < 0)
                         t = 0;
                     mTimeLeft = t;
@@ -1743,20 +1799,20 @@ void dScMgHanachan_c::Phase_Play() {
     if (ApproachLinear(mTimeTick, 0, 1) == 0)
         return;
 
-    mTimeTick = 0x3c;
+    mTimeTick = HANA_FRAMES_PER_SECOND;
     if (ApproachLinear(mTimeLeft, 0, 1) != 0) {
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         BeginResult();
     }
 
-    if (mTimeLeft > 2)
+    if (mTimeLeft > HANA_COUNT_SOUND_1_ABOVE)
         Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
     else
         Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
 }
 
 void dScMgHanachan_c::BeginPlay() {
-    mPhaseTimer = 1200;
+    mPhaseTimer = HANA_PLAY_FRAMES;
     mPhase = &dScMgHanachan_c::Phase_Play;
 }
 
@@ -1773,7 +1829,7 @@ void dScMgHanachan_c::Phase_WaitIntro() {
 }
 
 void dScMgHanachan_c::Phase_SetupRound() {
-    if ((s32)mLevel < 0xa) {
+    if ((s32)mLevel < HANA_SCRIPTED_LEVELS) {
         int bc = mLevel;
         sHanaRoundPattern = sHanaRoundPatterns[bc];
         sHanaFieldWigglerCount = sHanaFieldWigglerCounts[bc];
@@ -1781,14 +1837,14 @@ void dScMgHanachan_c::Phase_SetupRound() {
         int ret = Hana_PickMoveKind();
         sHanaRoundPattern = ret;
         if (ret == 3) {
-            sHanaFieldWigglerCount = 0xf;
+            sHanaFieldWigglerCount = HANA_ALL_MOVES_WIGGLERS;
         } else {
-            unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
-            sHanaFieldWigglerCount = ((int)(rnd >> 19) * 3 >> 12) + 3;
+            unsigned int rnd = RandomIntInternal(&gActorRng.value) & HANA_RAND_MASK;
+            sHanaFieldWigglerCount = ((int)(rnd >> 19) * HANA_RANDOM_WIGGLER_SPAN >> 12) + HANA_MIN_RANDOM_WIGGLERS;
         }
     }
 
-    if (mLevel < 0xa)
+    if (mLevel < HANA_SCRIPTED_LEVELS)
         Hana_ChooseStarWiggler(2);
     else
         Hana_ChooseStarWiggler(3);
@@ -1806,13 +1862,13 @@ void dScMgHanachan_c::Phase_SetupRound() {
     }
 
     {
-        unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
+        unsigned int rnd = RandomIntInternal(&gActorRng.value) & HANA_RAND_MASK;
         int k = (int)(rnd >> 19) * sHanaFieldWigglerCount >> 12;
         mTarget = mWiggler + k;
         mTarget->decoy = 0;
-        mDelay = 60;
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, MG_BANNER_STYLE_AUTO);
-        mTimeTick = 0x3c;
+        mDelay = HANA_INTRO_FRAMES;
+        Mg_ShowBanner(MG_BANNER_LEVEL, HANA_BANNER_X, HANA_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
+        mTimeTick = HANA_FRAMES_PER_SECOND;
         mHit = 0;
         mPhase = &dScMgHanachan_c::Phase_WaitIntro;
     }
@@ -1829,21 +1885,21 @@ inline u32 dScMgBase_c::GetLevel() const {
 void dScMgHanachan_c::StartRound(int state) {
     if (state == MG_STATE_NEXT_ROUND) {
         mLevel = GetLevel() + 1;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > HANA_MAX_LEVEL)
+            mLevel = HANA_MAX_LEVEL;
     } else if (state == MG_STATE_GAME_OVER) {
         mLevel = 0;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > HANA_MAX_LEVEL)
+            mLevel = HANA_MAX_LEVEL;
         if (gMgScene != 0)
             gMgScene->mHudScore = 0;
         Mg_SubmitScore(mHudScore);
-        mTimeLeft = 0x14;
+        mTimeLeft = HANA_ROUND_SECONDS;
     } else {
         int v = mLevel;
         if (gMgScene != 0)
             gMgScene->mHudScore = v;
-        mTimeLeft = 0x14;
+        mTimeLeft = HANA_ROUND_SECONDS;
     }
     HanaPopup_ClearAll();
     StarPopup_Clear();
@@ -1859,26 +1915,26 @@ s32 dScMgHanachan_c::InitResources() {
     ncl = LoadFile(ASSET_D_2D_MG_HANA_SAGASE_NCL_BIN);
     DecompressLZ16(ncg, G2_GetOBJCharPtr());
     DecompressLZ16(ncg, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(ncl, 0, 0xc0);
-    GX_LoadOBJPltt(ncl, 0, 0xc0);
+    GXS_LoadOBJPltt(ncl, 0, HANA_OBJ_PLTT_BYTES);
+    GX_LoadOBJPltt(ncl, 0, HANA_OBJ_PLTT_BYTES);
     Deallocate(ncg);
     Deallocate(ncl);
     mCredits = sHanaStartCredits;
     mCreditsShown = mCredits;
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(HANA_TOP_SCREEN_Y_OFFSET);
     StartRound(-1);
-    *sHanaBackgroundParts[0] = (*sHanaBackgroundParts[0] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[1] = (*sHanaBackgroundParts[1] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[2] = (*sHanaBackgroundParts[2] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[3] = (*sHanaBackgroundParts[3] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[4] = (*sHanaBackgroundParts[4] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[5] = (*sHanaBackgroundParts[5] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[6] = (*sHanaBackgroundParts[6] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[7] = (*sHanaBackgroundParts[7] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[8] = (*sHanaBackgroundParts[8] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[9] = (*sHanaBackgroundParts[9] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[10] = (*sHanaBackgroundParts[10] & 0xc1fffcff) | 0x100;
-    *sHanaBackgroundParts[11] = (*sHanaBackgroundParts[11] & 0xc1fffcff) | 0x100;
+    *sHanaBackgroundParts[0] = (*sHanaBackgroundParts[0] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[1] = (*sHanaBackgroundParts[1] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[2] = (*sHanaBackgroundParts[2] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[3] = (*sHanaBackgroundParts[3] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[4] = (*sHanaBackgroundParts[4] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[5] = (*sHanaBackgroundParts[5] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[6] = (*sHanaBackgroundParts[6] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[7] = (*sHanaBackgroundParts[7] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[8] = (*sHanaBackgroundParts[8] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[9] = (*sHanaBackgroundParts[9] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[10] = (*sHanaBackgroundParts[10] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[11] = (*sHanaBackgroundParts[11] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
     return 1;
 }
 
@@ -1891,8 +1947,8 @@ void Hana_LoadBackground(void) {
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                          GX_BG_CHARBASE_0x14000);
     DecompressLZ16(ncg, (void *)G2_GetBG3CharPtr());
-    GX_LoadBG3Scr(nsc, 0, 0x800);
-    GX_LoadBGPltt(ncl, 0x60, 0x1a0);
+    GX_LoadBG3Scr(nsc, 0, HANA_SCREEN_BYTES);
+    GX_LoadBGPltt(ncl, HANA_BG_PLTT_OFFSET, HANA_BG_PLTT_BYTES);
     gMainScreenLayers |= DISPLAY_LAYER_BG3;
     Deallocate(ncg);
     Deallocate(nsc);
@@ -1905,8 +1961,8 @@ void Hana_LoadBackground(void) {
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                           GX_BG_CHARBASE_0x14000);
     DecompressLZ16(ncg, G2S_GetBG3CharPtr());
-    GXS_LoadBG3Scr(nsc, 0, 0x800);
-    GXS_LoadBGPltt(ncl, 0x60, 0x1a0);
+    GXS_LoadBG3Scr(nsc, 0, HANA_SCREEN_BYTES);
+    GXS_LoadBGPltt(ncl, HANA_BG_PLTT_OFFSET, HANA_BG_PLTT_BYTES);
     gSubScreenLayers |= DISPLAY_LAYER_BG3;
     Deallocate(ncg);
     Deallocate(nsc);

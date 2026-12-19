@@ -48,6 +48,34 @@ enum dScMgRoulette_c_AssetId {
 #include "mg_banner_ids.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
+/* Tile ids: 0..11 are the numbers, then pair, quad and the two half bets. */
+#define ROULETTE_NUM_NUMBERS  12
+#define ROULETTE_PAIR_FIRST   0xc
+#define ROULETTE_PAIR_LAST    0x1c
+#define ROULETTE_QUAD_FIRST   0x1d
+#define ROULETTE_QUAD_LAST    0x22
+#define ROULETTE_HALF_LOW     0x23 /* wins on numbers 0..5 */
+#define ROULETTE_HALF_HIGH    0x24 /* wins on numbers 6..11 */
+
+/* Credits paid back per racer, by the kind of tile it sits on. */
+#define ROULETTE_PAYOUT_SINGLE 12
+#define ROULETTE_PAYOUT_PAIR   6
+#define ROULETTE_PAYOUT_QUAD   3
+#define ROULETTE_PAYOUT_HALF   2
+
+#define ROULETTE_NUM_STRIPS    4 /* result strips shown at the end, one per payout kind */
+#define ROULETTE_RESULT_FRAMES 120
+#define ROULETTE_FPS           60
+#define ROULETTE_COUNTDOWN_FRAMES 180 /* the bell countdown shows the last 3 seconds */
+#define ROULETTE_COUNT_X       0x80
+#define ROULETTE_COUNT_Y       0x60
+#define ROULETTE_CREDITS_X     0xc
+#define ROULETTE_CREDITS_Y     0xc
+#define ROULETTE_TOP_SCREEN_Y_OFFSET 0x20
+#define ROULETTE_SUB_PLTT_OFFSET 0x1a0
+#define ROULETTE_SUB_PLTT_BYTES  0x60
+#define ROULETTE_OBJ_PLTT_BYTES  0x100
+
 #define ASSET_ROULETTE_BMD      0x021d
 #define ASSET_ROULETTE_BALL_BMD 0x021e
 
@@ -159,11 +187,11 @@ static inline int Roulette_IsSingleTile(int tile) {
 }
 
 static inline int Roulette_IsPairTile(int tile) {
-    return tile >= 0xc && tile <= 0x1c;
+    return tile >= ROULETTE_PAIR_FIRST && tile <= ROULETTE_PAIR_LAST;
 }
 
 static inline int Roulette_IsQuadTile(int tile) {
-    return tile >= 0x1d && tile <= 0x22;
+    return tile >= ROULETTE_QUAD_FIRST && tile <= ROULETTE_QUAD_LAST;
 }
 
 extern ShortTbl12 sRouletteSlowStops;
@@ -233,7 +261,7 @@ void RouletteStrip_Draw(RouletteStrip *strip, int y);
 s32 dScMgRoulette_c::InitResources() {
     void *bgChars, *bgMap, *file, *pltt;
 
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(ROULETTE_TOP_SCREEN_Y_OFFSET);
 
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
                           GX_BG_CHARBASE_0x04000);
@@ -247,7 +275,7 @@ s32 dScMgRoulette_c::InitResources() {
     DecompressLZ16(bgChars, G2S_GetBG2CharPtr());
     DecompressLZ16(bgMap, G2S_GetBG2ScrPtr());
     DecompressLZ16(file, G2S_GetBG0ScrPtr());
-    GXS_LoadBGPltt(pltt, 0x1a0, 0x60);
+    GXS_LoadBGPltt(pltt, ROULETTE_SUB_PLTT_OFFSET, ROULETTE_SUB_PLTT_BYTES);
     Deallocate(bgChars);
     Deallocate(bgMap);
     Deallocate(file);
@@ -264,8 +292,8 @@ s32 dScMgRoulette_c::InitResources() {
     pltt = LoadFile(ASSET_D_2D_MG_ROULETTE_NCL_BIN);
     DecompressLZ16(file, G2_GetOBJCharPtr());
     DecompressLZ16(file, G2S_GetOBJCharPtr());
-    GX_LoadOBJPltt(pltt, 0, 0x100);
-    GXS_LoadOBJPltt(pltt, 0, 0x100);
+    GX_LoadOBJPltt(pltt, 0, ROULETTE_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(pltt, 0, ROULETTE_OBJ_PLTT_BYTES);
     Deallocate(file);
     Deallocate(pltt);
 
@@ -346,7 +374,7 @@ s32 dScMgRoulette_c::Behavior() {
         break;
     case 2: {
         int timer = mPhaseTimer;
-        if (timer % 60 == 0 && timer > 0 && timer <= 180) {
+        if (timer % ROULETTE_FPS == 0 && timer > 0 && timer <= ROULETTE_COUNTDOWN_FRAMES) {
             Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
         }
         mPhaseTimer -= 1;
@@ -400,13 +428,13 @@ s32 dScMgRoulette_c::Behavior() {
                 mScore = 0;
                 for (int j = 0; j < mRacerCount; j++) {
                     int payout = RouletteRacer_GetPayout(&mRacers[j], tile);
-                    if (payout == 2) {
+                    if (payout == ROULETTE_PAYOUT_HALF) {
                         RouletteStrip_AddRacer((RouletteStrip *)mMeter[3], &mRacers[j]);
-                    } else if (payout == 3) {
+                    } else if (payout == ROULETTE_PAYOUT_QUAD) {
                         RouletteStrip_AddRacer((RouletteStrip *)mMeter[2], &mRacers[j]);
-                    } else if (payout == 6) {
+                    } else if (payout == ROULETTE_PAYOUT_PAIR) {
                         RouletteStrip_AddRacer((RouletteStrip *)mMeter[1], &mRacers[j]);
-                    } else if (payout == 0xc) {
+                    } else if (payout == ROULETTE_PAYOUT_SINGLE) {
                         RouletteStrip_AddRacer((RouletteStrip *)mMeter[0], &mRacers[j]);
                     }
                     mScore += payout;
@@ -460,7 +488,7 @@ void Roulette_DrawResultsThunk(dScMgRoulette_c *) {
    countdown (its volume ramps over the last 3 seconds), and moves the camera
    to the current preset. */
 s32 dScMgRoulette_c::Render() {
-    DrawCredits(0xc, 0xc, 0);
+    DrawCredits(ROULETTE_CREDITS_X, ROULETTE_CREDITS_Y, 0);
     MgCoins_Draw();
 
     {
@@ -485,14 +513,14 @@ s32 dScMgRoulette_c::Render() {
 
     if (mPhase == 2) {
         int timer = mPhaseTimer;
-        if (timer <= 180) {
-            int frames = timer + 59;
-            s16 rem = frames % 60;
-            int seconds = frames / 60;
+        if (timer <= ROULETTE_COUNTDOWN_FRAMES) {
+            int frames = timer + (ROULETTE_FPS - 1);
+            s16 rem = frames % ROULETTE_FPS;
+            int seconds = frames / ROULETTE_FPS;
             int vol = rem * 0x88 + 0x1000;
             if (vol > 0x2000)
                 vol = 0x2000;
-            Mg_DrawNumberRotated(0x80, 0x60, seconds, 1, -1, FX_Inv(vol), 0);
+            Mg_DrawNumberRotated(ROULETTE_COUNT_X, ROULETTE_COUNT_Y, seconds, 1, -1, FX_Inv(vol), 0);
         }
     }
 
@@ -664,7 +692,7 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
     Vector2 goal;
     goal.x = racer->target.x;
     goal.y = racer->target.y;
-    if ((unsigned short)(short)(tile - 0x23) <= 1) {
+    if ((unsigned short)(short)(tile - ROULETTE_HALF_LOW) <= 1) {
         Vector2 centre = sRouletteTiles[tile];
         int lo = centre.x + FX32_CONST(8);
         int hi = centre.x + FX32_CONST(24);
@@ -897,19 +925,19 @@ int RouletteRacer_GetPayout(RouletteRacer *racer, int tile) {
 
     if (Roulette_IsSingleTile(landed)) {
         if (landed == tile)
-            payout = 0xc;
+            payout = ROULETTE_PAYOUT_SINGLE;
     } else if (Roulette_IsPairTile(landed)) {
-        if (tile == sRoulettePairNumbers[landed - 0xc][0] ||
-            tile == sRoulettePairNumbers[landed - 0xc][1])
-            payout = 6;
+        if (tile == sRoulettePairNumbers[landed - ROULETTE_PAIR_FIRST][0] ||
+            tile == sRoulettePairNumbers[landed - ROULETTE_PAIR_FIRST][1])
+            payout = ROULETTE_PAYOUT_PAIR;
     } else if (Roulette_IsQuadTile(landed)) {
-        if (tile == sRouletteQuadNumbers[landed - 0x1d][0] ||
-            tile == sRouletteQuadNumbers[landed - 0x1d][1] ||
-            tile == sRouletteQuadNumbers[landed - 0x1d][2] ||
-            tile == sRouletteQuadNumbers[landed - 0x1d][3])
-            payout = 3;
-    } else if ((landed == 0x23 && tile < 6) || (landed == 0x24 && tile >= 6)) {
-        payout = 2;
+        if (tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][0] ||
+            tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][1] ||
+            tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][2] ||
+            tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][3])
+            payout = ROULETTE_PAYOUT_QUAD;
+    } else if ((landed == ROULETTE_HALF_LOW && tile < ROULETTE_NUM_NUMBERS / 2) || (landed == ROULETTE_HALF_HIGH && tile >= ROULETTE_NUM_NUMBERS / 2)) {
+        payout = ROULETTE_PAYOUT_HALF;
     }
     racer->payout = payout;
     return payout;
@@ -920,9 +948,9 @@ short Roulette_TileAt(int x, int y) {
 
     if (x > sRouletteTileBounds[0] && x <= sRouletteTileBounds[1]) {
         if (y > 0x10 && y <= 0x60) {
-            tile = 0x23;
+            tile = ROULETTE_HALF_LOW;
         } else if (y > 0x60 && y <= 0xb0) {
-            tile = 0x24;
+            tile = ROULETTE_HALF_HIGH;
         }
     } else if (x > sRouletteTileBounds[1] && x <= sRouletteTileBounds[2]) {
         if (y > sRouletteRowEdgesY[0] && y <= sRouletteRowEdgesY[1]) {
@@ -1140,7 +1168,7 @@ void RouletteBoard::StateSlow() {
 
     stops = sRouletteSlowStops;
 
-    for (idx = 0; idx < 12; idx++) {
+    for (idx = 0; idx < ROULETTE_NUM_NUMBERS; idx++) {
         short ad;
         diff = sum - stops.v[idx];
         ad = diff < 0 ? (short)(-diff) : diff;
@@ -1276,7 +1304,7 @@ void RouletteStrip_DrawRacers(RouletteStrip *strip) {
 
 void RouletteStrip_LinkAll(char *p) {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ROULETTE_NUM_STRIPS; i++) {
         sRouletteStrips[i] = (RouletteStrip *)p;
         p += 0x18;
     }
@@ -1284,7 +1312,7 @@ void RouletteStrip_LinkAll(char *p) {
 
 void RouletteStrip_ResetAll(void) {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ROULETTE_NUM_STRIPS; i++) {
         RouletteStrip_Reset(sRouletteStrips[i]);
         sRouletteStrips[i]->payoutIndex = (short)i;
     }
@@ -1297,18 +1325,18 @@ int RouletteResults_Tick(void) {
         int idx;
         sRouletteResultIndex = sRouletteResultIndex + 1;
         idx = sRouletteResultIndex;
-        sRouletteResultsTimer = 120;
-        while (idx < 4) {
+        sRouletteResultsTimer = ROULETTE_RESULT_FRAMES;
+        while (idx < ROULETTE_NUM_STRIPS) {
             if (sRouletteStrips[idx]->count != 0)
                 break;
             sRouletteResultIndex = sRouletteResultIndex + 1;
             idx = sRouletteResultIndex;
         }
-        if (idx < 4) {
+        if (idx < ROULETTE_NUM_STRIPS) {
             Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
         }
     }
-    return sRouletteResultIndex >= 4;
+    return sRouletteResultIndex >= ROULETTE_NUM_STRIPS;
 }
 
 void RouletteResults_Draw(void) {
@@ -1318,8 +1346,8 @@ void RouletteResults_Draw(void) {
     if (n < 0)
         return;
     n = n + 1;
-    if (n > 4)
-        n = 4;
+    if (n > ROULETTE_NUM_STRIPS)
+        n = ROULETTE_NUM_STRIPS;
     y = 0x28;
     for (i = 0; i < n; i++) {
         RouletteStrip *strip = sRouletteStrips[i];
@@ -1328,7 +1356,7 @@ void RouletteResults_Draw(void) {
             y += 0x24;
         }
     }
-    if (sRouletteResultIndex >= 4)
+    if (sRouletteResultIndex >= ROULETTE_NUM_STRIPS)
         return;
     RouletteStrip_DrawRacers(sRouletteStrips[sRouletteResultIndex]);
 }
