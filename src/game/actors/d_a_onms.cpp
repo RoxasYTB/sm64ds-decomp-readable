@@ -31,6 +31,21 @@ enum daOnms_c_AssetId {
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define ONMS_POS_SHIFT 3
+#define ONMS_BOUNCE_SOUND_TYPE 8 /* floor sound type (CLPS) on which a landing box bounces instead of breaking */
+#define ONMS_ORIENT_X_MASK 3     /* mOrientBits: the X, Y and Z quarter-turn counts, two bits each */
+#define ONMS_ORIENT_Y_MASK 0xc
+#define ONMS_ORIENT_Z_MASK 0x30
+#define ONMS_ORIENT_Z_ODD 0x10   /* low bit of the Z count */
+#define ONMS_ORIENT_Z_HIGH 0x20  /* high bit of the Z count */
+#define ONMS_ORIENT_FLAT_SUM_MASK 0xf /* X and Y counts, summed with the Z count, are a multiple of 4 on a flat side */
+#define ONMS_QUARTER_MASK 3
+#define ONMS_BOB_AMPLITUDE 0x6793a /* sine amplitude of the hover bob, 20.12: ~103.6 */
+#define ONMS_HOW_PUNCH 0 /* Launch's how: punched, kicked, bumped from below */
+#define ONMS_HOW_KICK 1
+#define ONMS_HOW_BUMP 2
+#define ONMS_PLAYER_CHAR_MASK 3 /* param1's low bits are the character */
+#define ONMS_PROFILE_FLAG_2000000 0x2000000 /* profile-authored mFlags bit (consumer not recovered) that a launch clears */
+#define ONMS_PARAM_PATH_ID_MASK 0xf /* param1 bits 8..11 */
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define ONMS_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_ENEMY | DCC_PLAYER)
@@ -223,7 +238,7 @@ void daOnms_c::StateKnocked()
         mHorzSpeed = 0;
         mSpeed.y = 0;
         PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_LAND, CamPos(this));
-    } else if (floor->surface.clps.GetSoundType() == 8) {
+    } else if (floor->surface.clps.GetSoundType() == ONMS_BOUNCE_SOUND_TYPE) {
         /* The player's position is read through p: reading o->mPos.x
            directly changes the code. */
         dActor_c *o;
@@ -271,11 +286,11 @@ void daOnms_c::NextPathNode() {
         return;
     }
     u16 a = Vec3_HorzAngle(&old, &mPathNode);
-    if (a >= 0x2000 && a < 0x6000)
+    if (a >= DEG(45) && a < DEG(135))
         mMoveDir = kDirRollPosX;
-    else if (a >= 0x6000 && a < 0xa000)
+    else if (a >= DEG(135) && a < DEG(225))
         mMoveDir = kDirRollNegZ;
-    else if (a >= 0xa000 && a < 0xe000)
+    else if (a >= DEG(225) && a < DEG(315))
         mMoveDir = kDirRollNegX;
     else
         mMoveDir = kDirRollPosZ;
@@ -296,9 +311,9 @@ void daOnms_c::NextMove()
             mMoveSeqIndex = 0;
         }
     }
-    mOrientBits = (mPrevAngle.x >> 0xe) & 3;
-    mOrientBits |= (mPrevAngle.y >> 0xc) & 0xc;
-    mOrientBits |= (mPrevAngle.z >> 0xa) & 0x30;
+    mOrientBits = (mPrevAngle.x >> 0xe) & ONMS_ORIENT_X_MASK;
+    mOrientBits |= (mPrevAngle.y >> 0xc) & ONMS_ORIENT_Y_MASK;
+    mOrientBits |= (mPrevAngle.z >> 0xa) & ONMS_ORIENT_Z_MASK;
 }
 
 /* State 1: sit still, take the next move after 0x14 frames, watch for a hit. */
@@ -362,7 +377,7 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
     }
     y = mRestPos.y + FX32_CONST(3);
     mv = FX_SinIdx(idx);
-    mPos.y = y + ((mv * 0x6793a) >> 12);
+    mPos.y = y + ((mv * ONMS_BOB_AMPLITUDE) >> 12);
 
     mPos.x += stepX;
     ang = &mAngle.x;
@@ -370,13 +385,13 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
 
     if (pitch) {
         u8 f = mOrientBits;
-        if ((f & 0x10) != 0) {
-            if ((f & 0x20) != 0)
+        if ((f & ONMS_ORIENT_Z_ODD) != 0) {
+            if ((f & ONMS_ORIENT_Z_HIGH) != 0)
                 mAngle.y += pitch;
             else
                 mAngle.y -= pitch;
         } else {
-            if ((f & 0x20) != 0)
+            if ((f & ONMS_ORIENT_Z_HIGH) != 0)
                 mAngle.x -= pitch;
             else
                 mAngle.x += pitch;
@@ -413,9 +428,9 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
 void daOnms_c::Launch(dActor_c *player, u32 how)
 {
     u8 f = mOrientBits;
-    int t = (f & 0xf) + ((f >> 4) & 3);
-    if ((t & 3) != 0) return;
-    if ((player->param1 & 3) != PLAYER_CHAR_WARIO) return;
+    int t = (f & ONMS_ORIENT_FLAT_SUM_MASK) + ((f >> 4) & ONMS_QUARTER_MASK);
+    if ((t & ONMS_QUARTER_MASK) != 0) return;
+    if ((player->param1 & ONMS_PLAYER_CHAR_MASK) != PLAYER_CHAR_WARIO) return;
     if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= FX32_CONST(210)) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_JUMP, CamPos(this));
     mMoveDir = kDirKnocked;
@@ -423,7 +438,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     mTerminalVelocity = -FX32_CONST(72);
     mSpeed.y = sLaunchVertSpeed[how];
     mHorzSpeed = sLaunchHorzSpeed[how];
-    if (how < 2)
+    if (how < ONMS_HOW_BUMP)
         mPrevAngle.y = player->mAngle.y;
     else
         mPrevAngle.y = Vec3_HorzAngle(ActorPos(player), ActorPos(this));
@@ -432,7 +447,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     mTumbleVelX = (FX_CosIdx(n) >> 2);
     mTumbleVelY = 0;
     mTumbleVelZ = ((-FX_SinIdx(n)) >> 2);
-    mFlags &= ~0x2000000;
+    mFlags &= ~ONMS_PROFILE_FLAG_2000000;
     mdCcAcPos_c.radius = FX32_CONST(425);
 }
 
@@ -453,12 +468,12 @@ void daOnms_c::CheckPlayerHit()
     int f = mdCcAcPos_c.hitFlags;
     daPly_c *player = (daPly_c *)o;
     if (f & DCC_PUNCH) {
-        Launch(o, 0);
+        Launch(o, ONMS_HOW_PUNCH);
     } else if (f & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) {
-        Launch(o, 1);
+        Launch(o, ONMS_HOW_KICK);
     } else if (BumpedUnderneathByPlayer(*player) != 0) {
         if (o->mPos.y > mPos.y - FX32_CONST(100))
-            Launch(o, 2);
+            Launch(o, ONMS_HOW_BUMP);
     }
     mPlayerActor = o;
 }
@@ -555,7 +570,7 @@ int daOnms_c::InitResources()
         mMoveSeqIndex = 0;
         mMoveDir = *mMoveSeq;
     } else {
-        mPathPtr.FromID((param1 >> 8) & 0xf);
+        mPathPtr.FromID((param1 >> 8) & ONMS_PARAM_PATH_ID_MASK);
         mPathNodeCount = mPathPtr.NumNodes();
         mPathNodeIndex = 0;
         mPathPtr.GetNode(mPathNode, mPathNodeIndex);
@@ -579,9 +594,9 @@ int daOnms_c::InitResources()
                           *(CLPS_Block *)(&sOnimasuClpsBlock));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
-    mOrientBits = ((mAngle.x >> 0xe) & 3);
-    mOrientBits |= (mAngle.y >> 0xc) & 0xc;
-    mOrientBits |= (mAngle.z >> 0xa) & 0x30;
+    mOrientBits = ((mAngle.x >> 0xe) & ONMS_ORIENT_X_MASK);
+    mOrientBits |= (mAngle.y >> 0xc) & ONMS_ORIENT_Y_MASK;
+    mOrientBits |= (mAngle.z >> 0xa) & ONMS_ORIENT_Z_MASK;
 
     {
         Vector3 offset;

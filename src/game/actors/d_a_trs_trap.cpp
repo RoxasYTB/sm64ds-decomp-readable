@@ -70,6 +70,7 @@ enum d_a_trs_trap_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "ProfileId.h"
 
 /* Actor id, from symbols/actor_debug_names.tsv. */
 #define ACTOR_BOOK_SWITCH 0xd5
@@ -80,6 +81,28 @@ enum d_a_trs_trap_AssetId {
 #define STAIRS_STATE_SETTLE 2
 #define STAIRS_STATE_CHIME 3
 #define STAIRS_STATE_DONE 4
+#define STAIRS_NUM_SETTLE_FRAMES 4       /* entries of sStaircaseSettleOffsets */
+#define STAIRS_RISE_PER_FRAME 8          /* units the step rises each frame */
+#define STAIRS_TOP_STEP 2                /* the top step is the one that plays the chime */
+#define STAIRS_STEP_PARAM_SHIFT 8        /* param1 bits 8..9: this step's index */
+#define STAIRS_STEP_PARAM_MASK 3
+#define STAIRS_NUM_EXTRA_STEPS 2         /* steps 1 and 2 are spawned by step 0 */
+#define STAIRS_STEP_SPACING_Z FX32_CONST(200) /* each further step is this much further back in z */
+#define STAIRS_STEP_ID_STRIDE 0x100      /* spawn param1 of step i is i << 8 */
+#define MERRY_GO_ROUND_SPIN DEG(0.703125) /* mAngVelY while it turns, angle units per frame */
+#define BOOKSHELF_BOOKS_FIRST 1          /* mBookFlags book bits after the first book is pressed */
+#define BOOKSHELF_BOOKS_FIRST_TWO 3      /* ... after the first two */
+#define BOOKSHELF_CHIME_DELAY_FRAMES 30  /* frames before the opening chime is played */
+#define BOOKSHELF_CHIME_END_FRAMES 100   /* frames after which the bookshelf starts to slide */
+#define BOOKSHELF_SLIDE_FRAMES 101       /* frames the slide sound plays before the shelf waits for the chime to end */
+#define BOOKSHELF_NUM_BOOKS 3            /* book switches the bookshelf spawns */
+#define BOOKSHELF_OFFSET_STRIDE 2        /* sBookSwitchSpawnOffsets holds x/y pairs */
+#define TRAP_TILT_REST_ANGLE 0xbb8       /* |mAngle.x| below which the unoccupied door stops swinging */
+#define TRAP_TILT_REST_FRAMES 15         /* ... or after this many frames */
+#define TRAP_TILT_RETURN_SPEED 0xc8      /* angle units per frame the door swings back */
+#define TRAP_CLSN_SCALE 0x199      /* collision-mesh scale of every trap but the merry-go-round (0x199 is about 0.1 in 20.12) */
+#define TRAP_BOOK_FACING DEG(-180)       /* the book switches' y rotation */
+#define TRAP_POS_TO_MATRIX_SHIFT 3       /* matrix units are position >> 3 */
 
 /* daTrsTrap_c::mIndex, the trap kind: its index into sTrsTrapStates. */
 #define TRAP_STAIRCASE 0
@@ -162,7 +185,7 @@ daTrsTrap_c::~daTrsTrap_c() {}
    mModel.mat4x3 at 0xf0. Called from Behavior. */
 void daTrsTrap_c::UpdateModelTransform() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, TRAP_POS_TO_MATRIX_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
@@ -180,7 +203,7 @@ void daTrsTrap_c::UpdateClsnMatrix() {
 /* Staircase settle: frames 0..3 nudge mPos.y by the signed table entry
    (<< 12); any later frame reports done. */
 int daTrsTrap_c::SettleStaircase(int frame) {
-    if ((unsigned int)frame > 3 || (short)frame < 0)
+    if ((unsigned int)frame > STAIRS_NUM_SETTLE_FRAMES - 1 || (short)frame < 0)
         return 1;
     mPos.y += sStaircaseSettleOffsets[frame] << 12;
     return 0;
@@ -194,7 +217,7 @@ void daTrsTrap_c::UpdateMerryGoRound() {
         mAngVelY = 0;
         return;
     }
-    mAngVelY = 0x80;
+    mAngVelY = MERRY_GO_ROUND_SPIN;
     t = &mAngle.y;
     *t = (*t + mAngVelY);
     UpdateOccupiedFlag();
@@ -254,20 +277,20 @@ void daTrsTrap_c::UpdateBookshelf() {
                 mState = BOOKSHELF_STATE_OPEN_CHIME;
                 return;
             }
-            if (m == 1)
+            if (m == BOOKSHELF_BOOKS_FIRST)
                 return;
-            if (m == 3)
+            if (m == BOOKSHELF_BOOKS_FIRST_TWO)
                 return;
             mBookFlags &= BOOKSHELF_FLAG_PLAYER_NEAR;
         }
         return;
     case BOOKSHELF_STATE_OPEN_CHIME: {
         u16 t = mStateTimer;
-        if (t > 0x64) {
+        if (t > BOOKSHELF_CHIME_END_FRAMES) {
             mState = BOOKSHELF_STATE_SLIDE;
             return;
         }
-        if (t < 0x1e)
+        if (t < BOOKSHELF_CHIME_DELAY_FRAMES)
             return;
         Sound::PlaySecretSound(this, &mSoundTimer);
     }
@@ -276,7 +299,7 @@ void daTrsTrap_c::UpdateBookshelf() {
         mPos.x += FX32_CONST(5);
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         Sound::PlaySecretSound(this, &mSoundTimer);
-        if (mStateTimer > 101)
+        if (mStateTimer > BOOKSHELF_SLIDE_FRAMES)
             mState = BOOKSHELF_STATE_WAIT_CHIME_END;
         return;
     case BOOKSHELF_STATE_WAIT_CHIME_END:
@@ -292,7 +315,7 @@ void daTrsTrap_c::UpdateBookshelf() {
 void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
     unsigned char v = mBookFlags & BOOKSHELF_BOOKS_MASK;
-    if (v != 1 && v != 3 && v != BOOKSHELF_BOOKS_ALL) {
+    if (v != BOOKSHELF_BOOKS_FIRST && v != BOOKSHELF_BOOKS_FIRST_TWO && v != BOOKSHELF_BOOKS_ALL) {
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     }
@@ -310,20 +333,20 @@ void daTrsTrap_c::UpdateTiltingTrap() {
         int a = mAngle.x;
         if (a < 0)
             a = -a;
-        if (a < 0xbb8 || mStateTimer > 15) {
+        if (a < TRAP_TILT_REST_ANGLE || mStateTimer > TRAP_TILT_REST_FRAMES) {
             int v;
             mAngVelX = 0;
             v = mAngle.x;
             if (v > 0) {
-                if (v < 0xc8)
+                if (v < TRAP_TILT_RETURN_SPEED)
                     mAngle.x = 0;
                 else
-                    mAngVelX = -0xc8;
+                    mAngVelX = -TRAP_TILT_RETURN_SPEED;
             } else {
-                if (v > -0xc8)
+                if (v > -TRAP_TILT_RETURN_SPEED)
                     mAngle.x = 0;
                 else
-                    mAngVelX = 0xc8;
+                    mAngVelX = TRAP_TILT_RETURN_SPEED;
             }
         }
     }
@@ -356,8 +379,8 @@ void daTrsTrap_c::UpdateStaircase() {
         mState++;
         /* fallthrough */
     case STAIRS_STATE_RISE:
-        mPos.y += FX32_CONST(8);
-        mRiseProgress += 8;
+        mPos.y += FX32_CONST(STAIRS_RISE_PER_FRAME);
+        mRiseProgress += STAIRS_RISE_PER_FRAME;
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         if (mRiseProgress <= limit)
             return;
@@ -372,7 +395,7 @@ void daTrsTrap_c::UpdateStaircase() {
             mState++;
         return;
     case STAIRS_STATE_CHIME:
-        if (mStepIndex == 2) {
+        if (mStepIndex == STAIRS_TOP_STEP) {
             if (Sound::PlaySecretSound(this, &mSoundTimer) != 0)
                 mState++;
         } else {
@@ -447,11 +470,11 @@ int daTrsTrap_c::InitResources() {
     void *sp;
 
     param = param1;
-    mStepIndex = (param >> 8) & 3;
+    mStepIndex = (param >> STAIRS_STEP_PARAM_SHIFT) & STAIRS_STEP_PARAM_MASK;
     mParentUniqueID = 0;
     mVisible = 1;
     actorType = actorID;
-    if (IsActorType(actorType, 0x41)) {
+    if (IsActorType(actorType, PROFILE_KAIDAN)) {
         mIndex = TRAP_STAIRCASE;
         if (mStepIndex == 0) {
             bit = param1 & 1;
@@ -462,17 +485,17 @@ int daTrsTrap_c::InitResources() {
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
-            for (i = 1; i <= 2; i++) {
-                pos.z -= FX32_CONST(200);
+            for (i = 1; i <= STAIRS_NUM_EXTRA_STEPS; i++) {
+                pos.z -= STAIRS_STEP_SPACING_Z;
                 pos.y += dx;
-                sp = dActor_c::Spawn(ACTOR_KAIDAN, 0x100 * i, pos, 0, mAreaId, -1);
+                sp = dActor_c::Spawn(ACTOR_KAIDAN, STAIRS_STEP_ID_STRIDE * i, pos, 0, mAreaId, -1);
                 ((daTrsTrap_c *)sp)->mParentUniqueID = uniqueID;
                 ((daTrsTrap_c *)sp)->mVisible = mVisible;
             }
         }
-    } else if (IsActorType(actorType, 0xa0)) {
+    } else if (IsActorType(actorType, PROFILE_TERESAPIT)) {
         mIndex = TRAP_TILTING;
-    } else if (IsActorType(actorType, 0x9e)) {
+    } else if (IsActorType(actorType, PROFILE_BOOKSHELF)) {
         mIndex = TRAP_BOOKSHELF;
     } else {
         mIndex = TRAP_MERRY_GO_ROUND;
@@ -498,12 +521,12 @@ int daTrsTrap_c::InitResources() {
 
     {
         int m = mIndex;
-        if (m == 3) {
+        if (m == TRAP_MERRY_GO_ROUND) {
             mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
                                         FX32_CONST(1.0), mAngle.y, *(sTrapClpsBlocks[m]));
         } else {
             mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
-                                        0x199, mAngle.y, *(sTrapClpsBlocks[m]));
+                                        TRAP_CLSN_SCALE, mAngle.y, *(sTrapClpsBlocks[m]));
         }
     }
 
@@ -521,19 +544,19 @@ int daTrsTrap_c::InitResources() {
         base.z = mHomePos.z;
         v16.x = 0;
         even = j;
-        v16.y = -0x8000;
+        v16.y = TRAP_BOOK_FACING;
         v16.z = 0;
         odd = 1;
         actorId = ACTOR_BOOK_SWITCH;
         neg1 = -1;
-        for (; j < 3; j++) {
+        for (; j < BOOKSHELF_NUM_BOOKS; j++) {
             base.x = mHomePos.x - sBookSwitchSpawnOffsets[even];
             base.y = mHomePos.y + sBookSwitchSpawnOffsets[odd];
             base.z = mHomePos.z - FX32_CONST(180);
             sp = dActor_c::Spawn(actorId, j, base, &v16, mAreaId, neg1);
             ((daBook_c *)sp)->mLinkedActorID = uniqueID;
-            even += 2;
-            odd += 2;
+            even += BOOKSHELF_OFFSET_STRIDE;
+            odd += BOOKSHELF_OFFSET_STRIDE;
         }
         mSavedAreaId = mAreaId;
     }

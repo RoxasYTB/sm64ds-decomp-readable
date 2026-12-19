@@ -35,6 +35,9 @@
 #include "LevelRng.h"
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PUKUPUKU_DIRECTION_MASK 0xf /* swim heading: one of 16 directions, DEG(22.5) apart */
+#define PUKUPUKU_PHASE_TIMER_RANDOM_MASK 0x3f /* random part of a swim or pause timer: 0..63 frames... */
+#define PUKUPUKU_PHASE_TIMER_MIN 50 /* ...on top of this many */
 #define PUKUPUKU_STATE_SWIM_STATE_TIMER_FRAMES 50
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
@@ -180,9 +183,9 @@ int daPukupuku_c::SetState(PukuStatePMF *p) {
 /* Swim enter: a random heading (one of sixteen), 50..113 frames, speed 5.0. */
 int daPukupuku_c::InitStateSwim() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
-    mTargetAngleY = ((r >> 8) & 0xf) << 0xc;
+    mTargetAngleY = ((r >> 8) & PUKUPUKU_DIRECTION_MASK) << 0xc;
     r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = (s16)(((r >> 8) & 0x3f) + 50);
+    mStateTimer = (s16)(((r >> 8) & PUKUPUKU_PHASE_TIMER_RANDOM_MASK) + PUKUPUKU_PHASE_TIMER_MIN);
     mHorzSpeed = FX32_CONST(5);
     return 1;
 }
@@ -203,7 +206,7 @@ int daPukupuku_c::StateSwim() {
 /* Pause enter: stop for 50..113 frames. */
 int daPukupuku_c::InitStatePause() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = (s16)(((r >> 8) & 0x3f) + 50);
+    mStateTimer = (s16)(((r >> 8) & PUKUPUKU_PHASE_TIMER_RANDOM_MASK) + PUKUPUKU_PHASE_TIMER_MIN);
     mHorzSpeed = 0;
     return 1;
 }

@@ -68,7 +68,7 @@ s32 daObjUkiyuka_c::Behavior() {
         IsClsnInRange(0, 0);
         return 1;
     }
-    mBobPhase += 0x100;
+    mBobPhase += DEG(1.40625);
     {
         s16 phase = mBobPhase;
         mPos.y -= FX_MUL(mBobAmplitude, FX_SinIdx((u16)phase >> 4));

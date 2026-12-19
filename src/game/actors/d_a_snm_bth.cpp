@@ -22,6 +22,15 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SNM_BTH_POS_SHIFT 3
+#define SNM_BTH_CAP_SPAWN_PARAM 3 /* low byte of the cap's spawn param (its param1 << 8 is the player character) */
+#define SNM_BTH_ANGLE_RANGE_MASK 0x1fff /* random spread of the heading, 0 to just under 45 degrees (centred by DEG(22.5)) */
+#define SNM_BTH_TALK_STEP_WAIT_END 2 /* talk step: wait for the player's talk to finish */
+#define SNM_BTH_PARTICLE_PERIOD_MASK 7 /* a particle is launched on 7 frames out of 8 */
+#define SNM_BTH_PARTICLE_COUNT 50 /* the size of the mParticles ring */
+#define SNM_BTH_GAME_MODE_CASTLE_FALL 2 /* gGameMode value (GameMode.h GAME_MODE_CASTLE_FALL): Render and Behavior do nothing */
+#define SNM_BTH_START_POS_X 0x3fa770 /* InitResources places the actor at this fixed spot (y is 3250 units) */
+#define SNM_BTH_START_POS_Z 0x46988e
+#define SNM_BTH_START_ANGLE_Y 0x5d30
 #pragma defer_codegen off
 
 #include "daSnmBth_c.h"
@@ -119,7 +128,7 @@ void SnowmanBreathParticle::HitPlayer()
         spawnPos.z = posZ;
     }
     dActor_c *cap = dActor_c::Spawn(
-        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
+        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | SNM_BTH_CAP_SPAWN_PARAM, spawnPos, &rotation, 0, -1);
     if (cap == 0)
         return;
     cap->mSpeed.x = 0;
@@ -184,7 +193,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
     {
         s32 random = RandomIntInternal(&gActorRng.value);
         mAngleX = DEG(17.03);
-        mAngleY = (s16)(angle + ((random & 0x1fff) - DEG(22.5)));
+        mAngleY = (s16)(angle + ((random & SNM_BTH_ANGLE_RANGE_MASK) - DEG(22.5)));
     }
     mAngleZ = 0;
     mTimer = SNM_BTH_TRY_SPAWN_TIMER_FRAMES;
@@ -209,7 +218,7 @@ int daSnmBth_c::IsPlayerInRange()
 
     Vector3 localPos;
     MTX_MultVec43(&playerPos, &gScratchMtx, &localPos);
-    Vec3_LslInPlace(&localPos, 3);
+    Vec3_LslInPlace(&localPos, SNM_BTH_POS_SHIFT);
 
     if (localPos.x >= -FX32_CONST(225) && localPos.x <= FX32_CONST(225) && localPos.y >= -FX32_CONST(5) &&
         localPos.y <= FX32_CONST(768) && localPos.z >= -FX32_CONST(1072) && localPos.z <= FX32_CONST(1072))
@@ -236,7 +245,7 @@ void daSnmBth_c::OnPendingDestroy()
 int daSnmBth_c::Render()
 {
     int b = gGameMode;
-    b = (b == 2);
+    b = (b == SNM_BTH_GAME_MODE_CASTLE_FALL);
     if (b)
         return 1;
     {
@@ -258,7 +267,7 @@ int daSnmBth_c::Behavior()
     SnowmanBreathParticle *slot;
 
     b = gGameMode;
-    b = (b == 2);
+    b = (b == SNM_BTH_GAME_MODE_CASTLE_FALL);
     if (b) {
         return 1;
     }
@@ -284,7 +293,7 @@ int daSnmBth_c::Behavior()
             }
             mTalkState++;
             break;
-        case 2:
+        case SNM_BTH_TALK_STEP_WAIT_END:
             if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 mTalkPlayer->HasFinishedTalking();
                 mTalkDone = 1;
@@ -294,14 +303,14 @@ int daSnmBth_c::Behavior()
     } else {
         if (IsPlayerInRange() != 0) {
             mTalkTimer++;
-            if ((mTalkTimer & 7) != 0) {
+            if ((mTalkTimer & SNM_BTH_PARTICLE_PERIOD_MASK) != 0) {
                 slotBase = mParticles;
                 idx = &mNextParticle;
                 do {
                     slot = slotBase + mNextParticle;
                     b = slot->TrySpawn(*mTalkPlayer);
                     *idx = *idx + 1;
-                    *idx = *idx % 50;
+                    *idx = *idx % SNM_BTH_PARTICLE_COUNT;
                 } while (b == 0);
             }
             mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_HYK_BREATH, mCamSpacePos, 0);
@@ -324,10 +333,10 @@ int daSnmBth_c::InitResources()
     dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
-    mPos.x = 0x3fa770;
+    mPos.x = SNM_BTH_START_POS_X;
     mPos.y = FX32_CONST(3250);
-    mPos.z = 0x46988e;
-    mAngle.y = 0x5d30;
+    mPos.z = SNM_BTH_START_POS_Z;
+    mAngle.y = SNM_BTH_START_ANGLE_Y;
     Vector3 pos;
     Vec3_Asr(&pos, &mPos, SNM_BTH_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);

@@ -88,6 +88,21 @@ s16 atan2(s32, s32);
 /* Actor IDs from symbols/actor_debug_names.tsv. */
 #define WANWAN2_HALT_FRAMES 90  /* mHaltTimer set by an explosion, mega or egg hit */
 #define WANWAN2_SHADOW_ALPHA 15
+#define WANWAN2_NUM_LINKS 6              /* chain links: mModels / mLinkPos entries (the head is separate) */
+#define WANWAN2_CHAIN_END (WANWAN2_NUM_LINKS - 1) /* the last link, where the chain-end star / silver star sits */
+#define WANWAN2_HURT_DAMAGE 2            /* Hurt's second argument when the chomp hits another player */
+#define WANWAN2_VS_STAR_PARAM 0x30       /* star param1 kind 3 (bits 4..5), ORed with the star id in mSpawnParam */
+#define WANWAN2_LINK_DAMPING 0xbb8       /* each link keeps this fraction (0.73) of its position correction as velocity */
+#define WANWAN2_COIN_SPAWN_BEHAVIOR 2    /* param1 of the VS coin: coin behavior 2 */
+#define WANWAN2_COIN_LAUNCH_SPEED_Y 4    /* initial upward speed of a VS coin, units per frame */
+#define WANWAN2_COIN_INTERVAL_FRAMES 200 /* VS coins drop this often (mCoinTimer reload) */
+#define WANWAN2_TURN_DIVISOR 0x10        /* ApproachAngle divisor: a sixteenth of the remaining angle per frame */
+#define WANWAN2_TURN_BAND 0x20           /* ... ApproachAngle band */
+#define WANWAN2_PATH_PARAM_MASK 0xff     /* param1 low byte: path id; 0xff means path 0 */
+#define WANWAN2_SPAWN_PARAM_SHIFT 8      /* param1 bits 8..11: mSpawnParam */
+#define WANWAN2_SPAWN_PARAM_MASK 0xf
+#define WANWAN2_UNUSED_ALPHA 0x1f        /* mUnusedAlpha, never read */
+#define WANWAN2_UNUSED_COUNT 3           /* mUnusedCount, never read */
 
 enum {
     daWanwan2_ACTOR_YOSHI_EGG   = 9,
@@ -259,7 +274,7 @@ void daWanwan2_c::CheckChompContact() {
         pos.x = this->mPos.x;
         pos.y = this->mPos.y;
         pos.z = this->mPos.z;
-        other->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+        other->Hurt(pos, WANWAN2_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -268,7 +283,7 @@ static inline int IsVsMode(void) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* The actor kept at the chain's last link (mLinkPos[5]). While
+/* The actor kept at the chain's last link (mLinkPos[WANWAN2_CHAIN_END]). While
    mChainEndActorID is 0 it is spawned (once Spawn succeeds): SILVER_STAR (0xb3) normally, or
    when gGameMode is 1 a STAR (0xb2, param mSpawnParam | 0x30) plus a
    STARBASE (0xb4) whose ID is not kept. Its uniqueID goes into
@@ -282,7 +297,7 @@ void daWanwan2_c::UpdateChainEndActor() {
 
     if (!IsVsMode()) {
         if (this->mChainEndActorID == 0) {
-            dActor_c *a = dActor_c::Spawn(daWanwan2_ACTOR_SILVER_STAR, 0, this->mLinkPos[5], 0,
+            dActor_c *a = dActor_c::Spawn(daWanwan2_ACTOR_SILVER_STAR, 0, this->mLinkPos[WANWAN2_CHAIN_END], 0,
                                           this->mAreaId, -1);
             if (a != 0)
                 this->mChainEndActorID = a->uniqueID;
@@ -294,9 +309,9 @@ void daWanwan2_c::UpdateChainEndActor() {
                     this->mChainEndActorID = 0;
                     return;
                 }
-                a->mPos.x = this->mLinkPos[5].x;
-                a->mPos.y = this->mLinkPos[5].y;
-                a->mPos.z = this->mLinkPos[5].z;
+                a->mPos.x = this->mLinkPos[WANWAN2_CHAIN_END].x;
+                a->mPos.y = this->mLinkPos[WANWAN2_CHAIN_END].y;
+                a->mPos.z = this->mLinkPos[WANWAN2_CHAIN_END].z;
                 return;
             }
             this->mChainEndDone = 1;
@@ -304,11 +319,11 @@ void daWanwan2_c::UpdateChainEndActor() {
         }
     } else {
         if (this->mChainEndActorID == 0) {
-            dActor_c *a = dActor_c::Spawn(daWanwan2_ACTOR_STAR, this->mSpawnParam | 0x30,
-                                          this->mLinkPos[5], 0, this->mAreaId, -1);
+            dActor_c *a = dActor_c::Spawn(daWanwan2_ACTOR_STAR, this->mSpawnParam | WANWAN2_VS_STAR_PARAM,
+                                          this->mLinkPos[WANWAN2_CHAIN_END], 0, this->mAreaId, -1);
             if (a != 0)
                 this->mChainEndActorID = a->uniqueID;
-            dActor_c::Spawn(daWanwan2_ACTOR_STARBASE, this->mSpawnParam | 0x30, this->mLinkPos[5],
+            dActor_c::Spawn(daWanwan2_ACTOR_STARBASE, this->mSpawnParam | WANWAN2_VS_STAR_PARAM, this->mLinkPos[WANWAN2_CHAIN_END],
                             0, this->mAreaId, -1);
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
@@ -318,9 +333,9 @@ void daWanwan2_c::UpdateChainEndActor() {
                     this->mChainEndActorID = 0;
                     return;
                 }
-                a->mPos.x = this->mLinkPos[5].x;
-                a->mPos.y = this->mLinkPos[5].y;
-                a->mPos.z = this->mLinkPos[5].z;
+                a->mPos.x = this->mLinkPos[WANWAN2_CHAIN_END].x;
+                a->mPos.y = this->mLinkPos[WANWAN2_CHAIN_END].y;
+                a->mPos.z = this->mLinkPos[WANWAN2_CHAIN_END].z;
                 return;
             }
             this->mChainEndDone = 1;
@@ -395,7 +410,7 @@ void daWanwan2_c::UpdateChain() {
         in.y = 0;
     }
 
-    for (; loop < 6; ) {
+    for (; loop < WANWAN2_NUM_LINKS; ) {
         if (loop != 0)
             src = pos - 1;
         else
@@ -416,7 +431,7 @@ void daWanwan2_c::UpdateChain() {
         Vec3_Add(&v48, src, &out);
         pos->x = v48.x; pos->y = v48.y; pos->z = v48.z;
         Vec3_Sub(&v54, pos, vel);
-        Vec3_MulScalar(&v60, &v54, 0xbb8);
+        Vec3_MulScalar(&v60, &v54, WANWAN2_LINK_DAMPING);
         vel->x = v60.x; vel->y = v60.y; vel->z = v60.z;
         *heights = this->mPos.y - FX32_CONST(200); /* 200 units below the chomp */
         if (*heights - pos->y > FX32_CONST(200)) *heights = pos->y;
@@ -518,7 +533,7 @@ void daWanwan2_c::OnPendingDestroy()
 int daWanwan2_c::Render()
 {
     mAnmModel.Render(&mScale);
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < WANWAN2_NUM_LINKS - 1; i++)
         mModels[i].Render(0);
     return 1;
 }
@@ -584,14 +599,14 @@ int daWanwan2_c::Behavior()
     }
 
     if (IsVsMode() && mCoinTimer == 0) {
-        int q16 = 0x10000 / mPathNodeIndex;
+        int q16 = DEG(360) / mPathNodeIndex;
         short spd = (short)q16;
         ClosestPlayer();
 
-        Vector3 v(0, 4, 0);
+        Vector3 v(0, WANWAN2_COIN_LAUNCH_SPEED_Y, 0);
 
         dActor_c *sp =
-            dActor_c::Spawn(daWanwan2_ACTOR_COIN, 2, mPos, (const Vector3_16 *)0, mAreaId, -1);
+            dActor_c::Spawn(daWanwan2_ACTOR_COIN, WANWAN2_COIN_SPAWN_BEHAVIOR, mPos, (const Vector3_16 *)0, mAreaId, -1);
         if (mMuteSoundTimer == 0) {
             PlayBank3SoundAtPosition(daWanwan2_SND_COIN_SPAWN, &mCamSpacePos);
         }
@@ -605,7 +620,7 @@ int daWanwan2_c::Behavior()
             sp->mSpeed.y = vy << 12;
             sp->mSpeed.z = vx << 12;
         }
-        mCoinTimer = 200;
+        mCoinTimer = WANWAN2_COIN_INTERVAL_FRAMES;
     }
 
     {
@@ -628,7 +643,7 @@ int daWanwan2_c::Behavior()
         short ang = Vec3_HorzAngle(&mPos, &node);
         mTargetAngle = ang;
 
-        ApproachAngle(&mPrevAngle.y, mTargetAngle, 0x10, 0x20, DEG(7.03125));
+        ApproachAngle(&mPrevAngle.y, mTargetAngle, WANWAN2_TURN_DIVISOR, WANWAN2_TURN_BAND, DEG(7.03125));
 
         mAngle.y = mPrevAngle.y;
 
@@ -669,9 +684,9 @@ int daWanwan2_c::InitResources()
     for (int i = 0; i < daWanwan2_NUM_LINKS; i++)
         mShadowModels[i].InitCylinder();
 
-    mPathID = param1 & 0xff;
-    mSpawnParam = (param1 >> 8) & 0xf;
-    if (mPathID == 0xff)
+    mPathID = param1 & WANWAN2_PATH_PARAM_MASK;
+    mSpawnParam = (param1 >> WANWAN2_SPAWN_PARAM_SHIFT) & WANWAN2_SPAWN_PARAM_MASK;
+    if (mPathID == WANWAN2_PATH_PARAM_MASK)
         mPathID = 0;
 
     {
@@ -692,8 +707,8 @@ int daWanwan2_c::InitResources()
                          DCC_MEGA_CHARACTER | DCC_EGG | DCC_EXPLOSION); /* radius 170, height 320 units */
     }
 
-    mUnusedAlpha = 0x1f;
-    mUnusedCount = 3;
+    mUnusedAlpha = WANWAN2_UNUSED_ALPHA;
+    mUnusedCount = WANWAN2_UNUSED_COUNT;
 
     mAngle.y = mPrevAngle.y;
     mTargetAngle = mAngle.y;
@@ -712,7 +727,7 @@ int daWanwan2_c::InitResources()
         } while (i < daWanwan2_NUM_LINKS);
     }
 
-    mCoinTimer = 200;
+    mCoinTimer = WANWAN2_COIN_INTERVAL_FRAMES;
 
     /* Start at node 1: GetNode writes that node's position over mPos.x/.y/.z,
        after the links were seeded above from the placed position. */

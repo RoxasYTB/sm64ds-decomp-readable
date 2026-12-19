@@ -39,6 +39,11 @@
 #define S_COIN_STAR_ID_PARAM_MASK 0xf
 #define S_COIN_GROUP_ID_PARAM_SHIFT 8
 #define S_COIN_GROUP_ID_PARAM_MASK 0xf
+#define S_COIN_GROUP_ANY_ORDER 0xf /* group id of a coin that may be collected out of order, and that leads its set like group 0 */
+#define S_COIN_ROLE_LEADER 1 /* mGroupRole values: the leader keeps the tally... */
+#define S_COIN_ROLE_FOLLOWER 2 /* ...the others point at it through mLeaderUniqueID */
+#define S_COIN_SET_SIZE 5 /* coins to collect to get the star */
+#define S_COIN_STAR_NO_MARKER 0x40 /* star spawn param bit: no map marker (AddStarMarker is called instead) */
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_HATENA_BLOCK 20
@@ -88,21 +93,21 @@ s32 daSCoin_c::Behavior()
     }
     if (mGroupRole == 0) {
         u8 group = mGroupId;
-        if (group == 0 || group == 0xf) {
-            mGroupRole = 1;
+        if (group == 0 || group == S_COIN_GROUP_ANY_ORDER) {
+            mGroupRole = S_COIN_ROLE_LEADER;
             mLeaderUniqueID = uniqueID;
             daSCoin_c *other = 0;
             for (;;) {
                 other = (daSCoin_c *)dActor_c::FindWithActorID(ACTOR_SECRET_COIN, other);
                 if (other == 0) break;
                 if (other != this) {
-                    other->mGroupRole = 2;
+                    other->mGroupRole = S_COIN_ROLE_FOLLOWER;
                     other->mLeaderUniqueID = uniqueID;
                 }
             }
         }
     }
-    if (mGroupRole == 1 && mCollectedCount == 5) {
+    if (mGroupRole == S_COIN_ROLE_LEADER && mCollectedCount == S_COIN_SET_SIZE) {
         MarkForDestruction();
         return 1;
     }
@@ -140,7 +145,7 @@ void daSCoin_c::SpawnStar()
             pos.z = base[2];
             pos.y += FX32_CONST(300);
             daStar_c *star = (daStar_c *)dActor_c::Spawn(
-                ACTOR_STAR, mStarID | 0x40, pos, 0, mAreaId, -1);
+                ACTOR_STAR, mStarID | S_COIN_STAR_NO_MARKER, pos, 0, mAreaId, -1);
             if (star != 0) {
                 star->AddStarMarker();
             }
@@ -185,7 +190,7 @@ void daSCoin_c::Collect()
 {
     daSCoin_c *leader = (daSCoin_c *)dActor_c::FindWithID(mLeaderUniqueID);
     if (!leader) return;
-    if (mGroupId != 0xf && mGroupId != leader->mCollectedCount) return;
+    if (mGroupId != S_COIN_GROUP_ANY_ORDER && mGroupId != leader->mCollectedCount) return;
     Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
     leader->mCollectedCount++;
     {
@@ -193,10 +198,10 @@ void daSCoin_c::Collect()
         SpawnNumber(v, leader->mCollectedCount, false, 0, 0);
     }
     mdCcAc_c.flags |= DCC_DISABLED;
-    if (leader->mCollectedCount == 5) {
+    if (leader->mCollectedCount == S_COIN_SET_SIZE) {
         mDeathTimer = S_COIN_COLLECT_DEATH_TIMER_FRAMES;
         return;
     }
-    if (mGroupRole != 2) return;
+    if (mGroupRole != S_COIN_ROLE_FOLLOWER) return;
     MarkForDestruction();
 }

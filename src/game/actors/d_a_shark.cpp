@@ -43,6 +43,10 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SHARK_POS_SHIFT 3
+#define SHARK_LAST_SWING_PHASE 2 /* mSwingPhase cycles 0, 1, 2: the hurt cylinder is centred, then offset +140 and -140 along Z */
+#define SHARK_SWING_PHASE_MINUS_Z 2
+#define SHARK_TURN_STEP_Y 0x180 /* per-frame step of the heading toward the next path node (about 3.4 degrees) */
+#define SHARK_TURN_STEP_X 0x40 /* ...and of its pitch (about 0.35 degrees) */
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -95,14 +99,14 @@ void daShark_c::CheckPlayerHit() {
     Vector3 offset;
     Vector3 pos;
     mSwingPhase += 1;
-    if (mSwingPhase > 2)
+    if (mSwingPhase > SHARK_LAST_SWING_PHASE)
         mSwingPhase = 0;
     offset.x = 0;
     offset.y = 0;
     offset.z = 0;
     if (mSwingPhase == 1)
         offset.z = FX32_CONST(140);
-    else if (mSwingPhase == 2)
+    else if (mSwingPhase == SHARK_SWING_PHASE_MINUS_Z)
         offset.z = -FX32_CONST(140);
     Matrix4x3_FromRotationY(&gScratchMtx, 0);
     MTX_MultVec43(&offset, &gScratchMtx, &mClsnOffset);
@@ -199,8 +203,8 @@ int daShark_c::Behavior() {
             if (mPathNodeIdx >= mPathNodeCount)
                 mPathNodeIdx = 0;
         }
-        ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), 0x180);
-        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &node), 0x40);
+        ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), SHARK_TURN_STEP_Y);
+        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &node), SHARK_TURN_STEP_X);
         mAngle.x = mPrevAngle.x;
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;

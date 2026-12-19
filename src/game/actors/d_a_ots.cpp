@@ -135,6 +135,15 @@ enum {
 /* Particle effect id SpawnHitParticles spawns at the point the bully's hit
  * reaction aims at. */
 enum { kParticleHit = 0xf6 };
+#define OTS_HOME_TURN_STEP 0x140 /* per-frame turn of the move yaw toward home (320 on the N64) */
+#define OTS_CLIFF_MAX_SLOPE 0x2888 /* IsGoingOffCliff maxSlope: 57 degrees */
+#define OTS_RECOVER_FRAMES_BIG 20 /* frames the knocked-back big bully stays down after its hops... */
+#define OTS_RECOVER_FRAMES 10 /* ...and the small ones */
+#define OTS_KNOCKBACK_HOPS 2 /* hops of the knock-back before the recovery counts */
+#define OTS_STEP_FRAME_A 4 /* the two animation frames of a footstep */
+#define OTS_STEP_FRAME_B 7
+#define OTS_FLOOR_PROBE_HEIGHT FX32_CONST(150) /* the floor probe of CheckFloorDeath starts this far above the model */
+#define OTS_AIM_HEIGHT FX32_CONST(70) /* the bully aims at this height above the target's position */
 
 /* Which SharedFilePtr in the resource block holds what: slot 0 is the model, the
  * other four are animation (BCA) files, named by the state that plays them. The
@@ -542,7 +551,7 @@ void daOts_c::CheckMarioCollision() {
 int daOts_c::ReturnHomeIfSafe() {
     Vector3 v;
     tail().mHomeAngle = Vec3_HorzAngle(&this->mPos, &tail().mHomePos);
-    ApproachLinear(this->mPrevAngle.y, tail().mHomeAngle, 0x140);
+    ApproachLinear(this->mPrevAngle.y, tail().mHomeAngle, OTS_HOME_TURN_STEP);
     v.x = tail().mHomePos.x;
     v.y = tail().mHomePos.y;
     v.z = tail().mHomePos.z;
@@ -567,7 +576,7 @@ int daOts_c::ReturnHomeIfSafe() {
 void daOts_c::Step() {
     this->UpdatePos(0);
 
-    if (this->IsGoingOffCliff(this->mWithMeshClsn, mFileTable->cliffDown, 0x2888, 0, 1, FX32_CONST(50)) !=
+    if (this->IsGoingOffCliff(this->mWithMeshClsn, mFileTable->cliffDown, OTS_CLIFF_MAX_SLOPE, 0, 1, FX32_CONST(50)) !=
             0 &&
         tail().mState != STATE_KNOCKED_BACK && tail().mState != STATE_LEDGE_TURN) {
         this->mPos.x = tail().mPosBeforeMove.x;
@@ -625,8 +634,8 @@ void daOts_c::ActChaseMario() {
  * hops. */
 void daOts_c::ActKnockback() {
     if (ApproachLinear(this->mHorzSpeed, 0, tail().mHorzDecel) != 0) {
-        u32 lim = IsActorID(this, kBigBullyActorId) ? 0x14 : 0xa;
-        if (tail().mHopCount < 2) {
+        u32 lim = IsActorID(this, kBigBullyActorId) ? OTS_RECOVER_FRAMES_BIG : OTS_RECOVER_FRAMES;
+        if (tail().mHopCount < OTS_KNOCKBACK_HOPS) {
             if (this->mWithMeshClsn.IsOnGround()) {
                 unsigned char *p = &tail().mHopCount;
                 this->mSpeed.y = kHopSpeed;
@@ -684,8 +693,8 @@ void daOts_c::UpdateDeathState()
 /* Slot 33. Plays the footstep sound on frames 4 and 7 of the animation. */
 void daOts_c::PlayStepSound()
 {
-    if (mAnmModel.WillHitFrame(4) == 0) {
-        if (mAnmModel.WillHitFrame(7) == 0)
+    if (mAnmModel.WillHitFrame(OTS_STEP_FRAME_A) == 0) {
+        if (mAnmModel.WillHitFrame(OTS_STEP_FRAME_B) == 0)
             return;
     }
     PlayBank3SoundAt(kSfxStep, &mCamSpacePos);
@@ -732,7 +741,7 @@ void daOts_c::CheckFloorDeath() {
     int z = this->mPos.z;
     int x = this->mPos.x;
     int sum = y + yoff;
-    int yv = sum + 0x96000;
+    int yv = sum + OTS_FLOOR_PROBE_HEIGHT;
     v.x = x;
     v.y = yv;
     v.z = z;
@@ -827,7 +836,7 @@ void daOts_c::SpawnHitParticles(char *a1) {
     tmpy = p1[1];
     pos1.y = tmpy;
     pos1.z = p1[2];
-    tmpy = tmpy + 0x46000;
+    tmpy = tmpy + OTS_AIM_HEIGHT;
 
     scale = mFileTable->cylinderRadius;
     pos0.y = y0 + tail().mModelYOffset;

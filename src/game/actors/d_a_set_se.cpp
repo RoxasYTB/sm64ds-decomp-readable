@@ -35,9 +35,12 @@
 #include "Sound.h"
 #include "SaveData.h"
 #include "Sublevel.h"
+#include "sound_data.h"
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define SET_SE_SOUND_ID_PARAM_MASK 15
+#define SET_SE_FIRST_AMBIENT_EFFECT 1 /* param1 values 1..4 are the sounds that stay silent under a power-cap music or underwater */
+#define SET_SE_LAST_AMBIENT_EFFECT 4
 
 /* Sound ids indexed by param1. Ten entries; a following zero word is the vtable preamble. */
 int sSetSeSoundIds[] = {
@@ -83,7 +86,7 @@ int daSetSE_c::InitResources()
 {
     int disabled;
 
-    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && (gCurrentStarId == 1 || IsStarCollectedInLevel(8, 1) == 0))
+    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && (gCurrentStarId == 1 || IsStarCollectedInLevel(COURSE_WATER_LAND, 1) == 0))
         return 0;
 
     /* The int local is load-bearing: a u32 temporary or `param1 &= 0xf`
@@ -114,15 +117,15 @@ int daSetSE_c::Behavior()
         return 1;
 
     effect = param1;
-    if (effect >= 1 && effect <= 4) {
+    if (effect >= SET_SE_FIRST_AMBIENT_EFFECT && effect <= SET_SE_LAST_AMBIENT_EFFECT) {
         cam = gCamera;
         music = gCurrentMusicID;
-        if (music == 0x32 || music == 0x33 || music == 0x34 ||
+        if (music == NCS_BGM_FIRE || music == NCS_BGM_MUTEKI || music == NCS_BGM_METAL ||
             cam->IsUnderwater())
             return 1;
     }
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, sSetSeSoundIds[param1], mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, sSetSeSoundIds[param1], mCamSpacePos, 0);
     return 1;
 }
 

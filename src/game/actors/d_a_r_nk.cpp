@@ -44,6 +44,24 @@ enum daRNk_c_AssetId {
 
 #define R_NK_PARAM_PATH_ID_MASK 0xf /* param1 bits holding the path id */
 #define R_NK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define R_NK_MODEL_SCALE 0x14cc /* mScale on all three axes: ~1.3 */
+#define R_NK_JUMP_POINT_MASK 0x3f /* param1 bit fields: path point (minus one) at which he jumps */
+#define R_NK_NO_JUMP_POINT 0xff /* mPathPtToJumpAt1/2 when the field names point 0 or 1: never jumps */
+#define R_NK_STAR_ID_MASK 0xf /* mAngle.x's low nibble is the star id */
+#define R_NK_CHOICE_NO 2 /* gMsgChoiceResult: the player declined the race */
+#define R_NK_RELEASE_DELAY_FRAMES 90 /* ReleaseFromTalk: frames the player waits before leaving the talk */
+#define R_NK_SLOPE_GAIN 7 /* uphill speed scale is normalY * this - 6 */
+#define R_NK_SPEED_MUL_NORMAL 4 /* target speed is this times 6 units a frame */
+#define R_NK_SPEED_MUL_ALT_LEVEL 6
+#define R_NK_SPEED_MUL_CATCH_UP 8
+#define R_NK_ACCEL_UNIT FX32_CONST(0.1) /* speed step per speedMul and frame */
+#define R_NK_STAR_SPAWN_MODE 4 /* UntrackAndSpawnStar's howToSpawnStar */
+#define R_NK_BALL_SPEED_MARGIN FX32_CONST(0.7) /* the ball ahead only matters if it is slower than this share of his speed */
+#define R_NK_FOOT_A_FIRST 2 /* run-animation frames on which the left foot comes down... */
+#define R_NK_FOOT_A_LAST 8
+#define R_NK_FOOT_B_FIRST 0x13 /* ...and the right foot */
+#define R_NK_FOOT_B_LAST 0x19
+#define R_NK_FOOTSTEP_SIDE_OFFSET 30 /* units to the side of his position that the dust appears */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES 60
@@ -223,9 +241,9 @@ int daRNk_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-    mScale.x = 0x14cc; /* 0x14cc / 0x1000 = ~1.3 (1.2998) */
-    mScale.y = 0x14cc;
-    mScale.z = 0x14cc;
+    mScale.x = R_NK_MODEL_SCALE; /* 0x14cc / 0x1000 = ~1.3 (1.2998) */
+    mScale.y = R_NK_MODEL_SCALE;
+    mScale.z = R_NK_MODEL_SCALE;
     /* Body cylinder: radius 120 units, height 300 units. */
     mdCcAc_c.Init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mState = STATE_WAIT_FOR_PLAYER;
@@ -246,13 +264,13 @@ int daRNk_c::InitResources()
     mPrevPathPt.z = mPos.z;
     mPathPtr.GetNode(mPathTarget, mCurPathPt);
     mHasPlayerUsedCannon = 0;
-    mPathPtToJumpAt1 = ((param1 >> 4) + 1) & 0x3f;
-    mPathPtToJumpAt2 = ((param1 >> 10) + 1) & 0x3f;
+    mPathPtToJumpAt1 = ((param1 >> 4) + 1) & R_NK_JUMP_POINT_MASK;
+    mPathPtToJumpAt2 = ((param1 >> 10) + 1) & R_NK_JUMP_POINT_MASK;
     if (mPathPtToJumpAt1 <= 1)
-        mPathPtToJumpAt1 = 0xff;
+        mPathPtToJumpAt1 = R_NK_NO_JUMP_POINT;
     if (mPathPtToJumpAt2 <= 1)
-        mPathPtToJumpAt2 = 0xff;
-    mStarID = mAngle.x & 0xf;
+        mPathPtToJumpAt2 = R_NK_NO_JUMP_POINT;
+    mStarID = mAngle.x & R_NK_STAR_ID_MASK;
     mTrackedStar = TrackStar(mStarID, R_NK_STAR_MARKER_TYPE);
     mFlagID = 0;
     mPlayer = 0;
@@ -423,7 +441,7 @@ void daRNk_c::StateShowInitText() {
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
                 this->mUnusedAngle = 0;
                 this->mIsTalkingToMario = 0;
-            } else if (gMsgChoiceResult == 2) {
+            } else if (gMsgChoiceResult == R_NK_CHOICE_NO) {
                 this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
                 this->mStateTimer = 60; /* 60 frames before he speaks again */
                 this->mPlayer->HasFinishedTalking();
@@ -469,7 +487,7 @@ void daRNk_c::StateRace() {
 
     switch (this->mStep) {
     case RACE_STEP_RELEASE_PLAYER:
-        if (this->mPlayer->ReleaseFromTalk(0x5a) != 0)
+        if (this->mPlayer->ReleaseFromTalk(R_NK_RELEASE_DELAY_FRAMES) != 0)
             this->mStep++;
         return;
     case RACE_STEP_WAIT_TALK_END:
@@ -511,7 +529,7 @@ void daRNk_c::StateRace() {
            on a slope); otherwise full speed (1.0). */
         if (this->GetSubtraction(this->mPrevAngle.y,
                                  cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= FX32_CONST(6))
-            speedScale = this->mFloorNormal.y * 7 - FX32_CONST(6);
+            speedScale = this->mFloorNormal.y * R_NK_SLOPE_GAIN - FX32_CONST(6);
         else
             speedScale = FX32_CONST(1.0);
         if (this->mHasPlayerUsedCannon == 0)
@@ -520,22 +538,22 @@ void daRNk_c::StateRace() {
            LEVEL_ID 0x18, 48 once the player has touched the flag and is
            more than 2000 units away. The 36 and 48 only apply while mFlagID
            is set and the flag is found; otherwise speedMul stays 4. */
-        speedMul = 4;
+        speedMul = R_NK_SPEED_MUL_NORMAL;
         if (this->mFlagID != 0) {
             daRFlag_c *flag = (daRFlag_c *)dActor_c::FindWithID(this->mFlagID);
             if (flag != 0) {
                 if (flag->mHasTouchedFlag != 0 &&
                     Vec3_Dist(&this->mPos, &this->mPlayer->mPos) > kCatchUpDist)
-                    speedMul = 8;
+                    speedMul = R_NK_SPEED_MUL_CATCH_UP;
                 else if (gCurrentSublevel == kAltLevelID)
-                    speedMul = 6;
+                    speedMul = R_NK_SPEED_MUL_ALT_LEVEL;
             }
         }
         {
             /* target = speedMul * 6 units * speedScale (fix12 multiply, rounded);
                the step is speedMul * 0.1 units a frame. */
             int acc = speedMul * FX32_CONST(6);
-            ApproachLinear(this->mHorzSpeed, FX_MUL(acc, speedScale), speedMul * 0x19a);
+            ApproachLinear(this->mHorzSpeed, FX_MUL(acc, speedScale), speedMul * R_NK_ACCEL_UNIT);
         }
         ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep);
         if (this->mAnmModel.file == (BCA_File *)ANIM_RUN) {
@@ -728,7 +746,7 @@ void daRNk_c::StateAfterRace() {
             starPos.y = this->mPos.y;
             starPos.z = this->mPos.z;
             starPos.y += kStarSpawnHeight;
-            this->UntrackAndSpawnStar(this->mTrackedStar, this->mStarID, starPos, 4);
+            this->UntrackAndSpawnStar(this->mTrackedStar, this->mStarID, starPos, R_NK_STAR_SPAWN_MODE);
             return;
         }
         if (this->mRestartTalk == 1) {
@@ -861,7 +879,7 @@ int daRNk_c::DetectBowlingBall() {
     s32 r;
 
     other = (daIbl_c *)this->ClosestWithActorID(kIronBallActorId);
-    if (other != 0 && other->mVariant == 2) {
+    if (other != 0 && other->mVariant == daIbl_KIND_PATH_SLOPE) {
         angle = Vec3_HorzAngle(&this->mPos, &other->mPos);
         dist = Vec3_Dist(&this->mPos, &other->mPos);
         selfAngle = this->mPrevAngle.y;
@@ -872,9 +890,9 @@ int daRNk_c::DetectBowlingBall() {
         fixed1 = FX_MUL(otherK, tableVal);
 
         r = this->GetSubtraction(selfAngle, angle);
-        if (r < 0x4000) {
+        if (r < DEG(90)) {
             if (dist < kBallAheadRange) {
-                if (fixed1 < FX_MUL(this->mHorzSpeed, 0xb33))
+                if (fixed1 < FX_MUL(this->mHorzSpeed, R_NK_BALL_SPEED_MARGIN))
                     return BALL_AHEAD_JUMP;
                 this->mHorzSpeed -= FX32_CONST(2);
             }
@@ -902,7 +920,7 @@ void daRNk_c::BeginJump() {
 void daRNk_c::PlayFootsteps() {
     unsigned int kind = ((unsigned int)(this->mAnmModel.currFrame << 4)) >> 16;
 
-    if ((kind >= 2 && kind <= 8) || (kind >= 0x13 && kind <= 0x19)) {
+    if ((kind >= R_NK_FOOT_A_FIRST && kind <= R_NK_FOOT_A_LAST) || (kind >= R_NK_FOOT_B_FIRST && kind <= R_NK_FOOT_B_LAST)) {
         if (this->mFootstepDone != 0)
             return;
         PlayBank3SoundAt(kSfxFootstep, &this->mCamSpacePos);
@@ -910,12 +928,12 @@ void daRNk_c::PlayFootsteps() {
         s16 ang = this->mAngle.y + 0x4000; /* a quarter turn: the sideways direction */
         Vector3 pos = this->mPos;
         pos.y += FX32_CONST(30);
-        if (kind <= 8) {
-            pos.x -= FX_SinIdx((u16)ang >> 4) * 0x1e;
-            pos.z -= FX_CosIdx((u16)ang >> 4) * 0x1e;
+        if (kind <= R_NK_FOOT_A_LAST) {
+            pos.x -= FX_SinIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
+            pos.z -= FX_CosIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
         } else {
-            pos.x += FX_SinIdx((u16)ang >> 4) * 0x1e;
-            pos.z += FX_CosIdx((u16)ang >> 4) * 0x1e;
+            pos.x += FX_SinIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
+            pos.z += FX_CosIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
         }
         Particle::System::NewSimple(kPtclFootstepDust, pos.x, pos.y, pos.z);
     } else {

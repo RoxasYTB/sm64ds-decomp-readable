@@ -141,6 +141,48 @@ enum daStar_c_AssetId {
 #define STAR_CLSN_RADIUS_OTHER 100
 #define STAR_CAM_PUSH_DISTANCE 1000   /* units the intro camera is pushed along each try */
 #define STAR_CAM_MAX_TRIES 0x14       /* tries before the intro camera gives up and keeps mCamPos */
+#define STAR_CAM_TRY_DROP_FAR 0x10    /* from this try on the intro camera is 600 below the star... */
+#define STAR_CAM_TRY_DROP_NEAR 0xc    /* ...300 below from this one... */
+#define STAR_CAM_TRY_RISE_FAR 8       /* ...600 above... */
+#define STAR_CAM_TRY_RISE_NEAR 4      /* ...300 above */
+#define STAR_CAM_TRY_YAW(r) (((r) & 3) << 14) /* each try turns the camera another quarter turn around the star */
+#define STAR_HIGH_MT_STAR_ENTRANCE 4  /* entrance that has to be used for High Mt star 4's marker */
+#define STAR_CAM_TRIES_PER_RING 4     /* intro camera tries: four quarter turns around the star, then the next ring up or down */
+#define STAR_CAM_TRY_MASK 0xff        /* the try counter is a byte */
+#define STAR_NUM_COURSE_STARS 8       /* star ids 0..7 are a course's stars */
+#define STAR_ID_UNRECORDED 8          /* not one of the course's stars: never saved, PickTalkState says 3 */
+#define STAR_ID_SNOW_SLIDER_SHORT_ARC 3 /* the snow slider star that AimArcTo throws a shorter arc */
+#define STAR_ID_KIND9 6               /* the star id the kind-9 star gives itself */
+#define STAR_TALK_COLLECT_LEVEL 1     /* PickTalkState: star 0 or a level whose collect talk plays */
+#define STAR_TALK_VS_OR_MARKER 2      /* PickTalkState: VS mode, silver star, or a star placed by its marker */
+#define STAR_TALK_UNRECORDED 3        /* PickTalkState: star id 8 */
+#define STAR_COLLECT_VOLUME 0x14      /* SpawnCollectSoundObj's volume for the star's own collect sound */
+#define STAR_SOUND_OBJ_COLLECT 4      /* SpawnSoundObj kind of the collect sound object */
+#define STAR_SOUND_OBJ_AMBIENT 6      /* SpawnSoundObj kind of the object SpawnSoundObj6 keeps */
+#define STAR_SOUND_MODE_STOP_COUNTER 1 /* mSoundObjMode: StopCollectSoundObj zeroes the object's mCounterLimit */
+#define STAR_SOUND_MODE_DESTROY 2     /* mSoundObjMode: StopCollectSoundObj destroys the object */
+#define STAR_BASE_PARAM_PLAIN 0x40    /* param1 of the daStarBase_c marker a plain star spawns */
+#define STAR_BASE_PARAM_VS_OR_SILVER 0x50 /* ... and in VS mode or for a silver star */
+#define STAR_BASE_PARAM_STAY_HIDDEN 0x20 /* marker param1 bit: ReturnToHome leaves the marker hidden */
+#define STAR_PARAM_COIN_STAR 0x20     /* star param1: the star that 100 coins give (see d_a_coin.cpp) */
+#define STAR_PARAM_NO_MARKER 0x40     /* star param1: the star a set of red coins gives, without a marker */
+#define STAR_MFLAGS_YOSHI_MOUTH 0xe0000 /* the mFlags bits StateIdle clears when Yoshi lets go of the star (MFLAG_YOSHI_MOUTH_B among them) */
+#define STAR_HEAL_AMOUNT 0x880        /* Heal amount of a collected power star: 8.5 coins' worth (a coin heals 0x100) */
+#define STAR_KIND_BIT_HOLD 2          /* kinds with this bit set start held (mBits.hold) */
+#define STAR_ANSWER_YES 1             /* mBits.answer once the save prompt is answered yes */
+#define STAR_ANSWER_NO 2              /* ... and no */
+#define STAR_CHOICE_MASK 3            /* gMsgChoiceResult's low bits are the prompt's choice */
+#define STAR_PROMPT_KIND9_TALK_STATE 0x11 /* st2 handed to the collect prompt by the kind-9 star */
+#define STAR_VS_FOURTH_STAR_FRAME 1   /* mSeqTimer frame at which the VS winner's fifth star is given */
+#define STAR_VS_NORMAL_STAR_FRAME 5   /* mSeqTimer frame at which an ordinary VS star is given */
+#define STAR_POSE_FIRST_FRAME 2       /* SpawnPoseEffects waits for this whole frame of the pose animation */
+#define STAR_COLLECT_MSG_FIRST_STAR 0x186 /* message of the collect talk for star 0 */
+#define STAR_COLLECT_MSG_LEVEL 0x187  /* message of the collect talk in IsCollectTalkLevel levels */
+#define STAR_NUM_COIN_RECORD_MASK 0xff /* the coin record is a byte */
+#define STAR_CENTER_LIFT_SCALE 13     /* ComputeStarCenter raises the centre by the root bone's scaleX times this */
+#define STAR_CENTER_OFFSET_SHIFT 3    /* ... after scaling the bone-to-position offset by 8 */
+#define STAR_FLOOR_CLASS_SLIDE 5      /* mFloorClass of the slipperiest floors: the star bounces off them instead of stopping */
+#define STAR_NUMBER_DELAY_FRAMES 0x15 /* SpawnNumber delay of the star-count popup over the player */
 
 /* daStar_c::mTalkStep in STATE_SAVE_MESSAGE (it starts at 2). */
 #define SAVE_STEP_WAIT_ANSWER 2
@@ -461,7 +503,7 @@ s32 daStar_c::InitResources()
         mStarFlags |= FLAG_VISIBLE;
 
     kind = mKind;
-    if (kind == KIND_0 || (u32)(kind - KIND_5) <= 2) {
+    if (kind == KIND_0 || (u32)(kind - KIND_5) <= KIND_7 - KIND_5) {
         mState = STATE_IDLE;
         if (mKind != KIND_6) {
             b = (actorID == ACTOR_SILVER_STAR);
@@ -474,7 +516,7 @@ s32 daStar_c::InitResources()
             v.y = mPos.y;
             v.z = mPos.z;
             v.y = v.y + FX32_CONST(10);
-            sp = (char *)dActor_c::Spawn(ACTOR_STAR_MARKER, 0x40, v, 0, mSavedAreaId, -1);
+            sp = (char *)dActor_c::Spawn(ACTOR_STAR_MARKER, STAR_BASE_PARAM_PLAIN, v, 0, mSavedAreaId, -1);
             if (sp != 0) {
                 mMarkerID = ((dActor_c *)sp)->uniqueID;
             } else {
@@ -518,7 +560,7 @@ s32 daStar_c::InitResources()
     if (!mBits.visible)
         mdCc_c.flags |= DCC_DISABLED;
 
-    if (mStarID < 8 && mKind != KIND_5 && mKind != KIND_3 && !IsVsMode() &&
+    if (mStarID < STAR_NUM_COURSE_STARS && mKind != KIND_5 && mKind != KIND_3 && !IsVsMode() &&
         IsStarCollectedInCurLevel(mStarID) != 0) {
         if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
             MarkForDestruction();
@@ -535,7 +577,7 @@ s32 daStar_c::InitResources()
         Event::ClearBit(EVENT_COLLECTING_STAR);
         if (mKind != KIND_3) {
             if (IsVsMode() || IsSilverStar(this)) {
-                sp = (char *)dActor_c::Spawn(ACTOR_STAR_MARKER, 0x50, mPos, 0, mSavedAreaId, -1);
+                sp = (char *)dActor_c::Spawn(ACTOR_STAR_MARKER, STAR_BASE_PARAM_VS_OR_SILVER, mPos, 0, mSavedAreaId, -1);
                 if (sp != 0) {
                     mMarkerID = ((dActor_c *)sp)->uniqueID;
                 } else {
@@ -548,13 +590,13 @@ s32 daStar_c::InitResources()
     sp = (char *)dActor_c::FindWithID(mMarkerID);
     if (sp != 0)
         ((daStarBase_c *)(sp))->LinkSilverStarAndStarMarker(this);
-    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && mStarID == 7) {
+    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && mStarID == 7) { /* star 7 is hidden until star 1 is collected */
         if (IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0 || gCurrentStarId == 1) {
             MarkForDestruction();
             return ret;
         }
     }
-    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && mStarID == 2) {
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && mStarID == 2) { /* star 2 needs star 1 first */
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             MarkForDestruction();
             return 0;
@@ -613,9 +655,9 @@ int daStarBase_c::InitResources()
     mStarID = (u8)(param1 & STAR_PARAM_ID_MASK);
     mState = 0;
 
-    if (kind == 6) {
+    if (kind == daStar_c::KIND_6) {
         void *sp;
-        sp = dActor_c::Spawn(ACTOR_STAR, mStarID | 0x60, mPos, 0, mAreaId, -1);
+        sp = dActor_c::Spawn(ACTOR_STAR, mStarID | STAR_PARAM_COIN_STAR | STAR_PARAM_NO_MARKER, mPos, 0, mAreaId, -1);
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
@@ -623,23 +665,23 @@ int daStarBase_c::InitResources()
         return 0;
     }
 
-    if (kind == 4) {
-        mState = 2;
+    if (kind == daStar_c::KIND_4) {
+        mState = daStar_c::STATE_FLY_TO_MARKER;
         mBits.visible = 1;
         v4.x = 0;
         v4.y = -FX32_CONST(80);
         v4.z = 0;
         mdCcAcPos_c.Init(this, v4, FX32_CONST(80), FX32_CONST(160), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0);
         mAppearTimer = 0;
-    } else if (kind == 5) {
-        mState = 3;
+    } else if (kind == daStar_c::KIND_5) {
+        mState = daStar_c::STATE_LAND;
         v5.x = 0;
         v5.y = -FX32_CONST(80);
         v5.z = 0;
         mdCcAcPos_c.Init(this, v5, FX32_CONST(80), FX32_CONST(160), DCC_DISABLED, 0);
     } else if (kind & 1) {
         mState = 1;
-        if (kind & 2) {
+        if (kind & STAR_KIND_BIT_HOLD) {
             mBits.hold = 1;
         }
         mBits.refresh = 1;
@@ -705,7 +747,7 @@ int daStar_c::Behavior()
         if (state >= STATE_COLLECT_BEGIN && state <= STATE_COLLECT_TALK && mEatingPlayer != 0) {
             mEatingPlayer->ClearMouthObject();
             mEatingPlayer = 0;
-            mFlags &= ~0xe0000;
+            mFlags &= ~STAR_MFLAGS_YOSHI_MOUTH;
             UpdateModelMatrix();
             mdCc_c.Clear();
             return 1;
@@ -801,7 +843,7 @@ int daStarBase_c::Behavior()
             /* Both are fields of the dCcAcPos_c at 0x0d4, which the cartridge's own
                ~daStarBase_c names (tools/dtor_members.py): 0x0f8 is +0x24,
                dCc_c::otherOwner, and 0x0f4 is +0x20, dCc_c::hitFlags. */
-            if (mState != 2 && mdCcAcPos_c.otherOwner != 0) {
+            if (mState != daStar_c::STATE_FLY_TO_MARKER && mdCcAcPos_c.otherOwner != 0) {
                 dActor_c *a = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
                 if (a != 0) {
                     if ((mdCcAcPos_c.hitFlags & (DCC_YOSHI_TONGUE | DCC_PLAYER)) != 0) {
@@ -943,7 +985,7 @@ void daStar_c::StateLaunch() {
                 v1.y = v0.y;
                 v1.z = v0.z;
                 AimArcTo(&v1, FX32_CONST(100));
-            } else if (area == SUBLEVEL_SNOW_SLIDER && mStarID == 3) {
+            } else if (area == SUBLEVEL_SNOW_SLIDER && mStarID == STAR_ID_SNOW_SLIDER_SHORT_ARC) {
                 v2.x = v0.x;
                 v2.y = v0.y;
                 v2.z = v0.z;
@@ -1014,7 +1056,7 @@ void daStar_c::StateFlyToMarker() {
         mPos.y += FX32_CONST(200);
         mHorzSpeed = 0;
         mSpeed.y = FX32_CONST(24);
-        if (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER && mStarID == 3)
+        if (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER && mStarID == STAR_ID_SNOW_SLIDER_SHORT_ARC)
             mSpeed.y = FX32_CONST(16);
         else
             mSpeed.y = FX32_CONST(24);
@@ -1212,12 +1254,12 @@ void daStar_c::StateCollectBegin() {
     state = PickTalkState();
 
     if (common->IsInNoControlKind(state)) {
-        if ((int)state == 1 || (int)state == 2) {
-            SpawnCollectSoundObj(0x14);
-            mSoundObjMode = 1;
-        } else if (state != 3) {
+        if ((int)state == STAR_TALK_COLLECT_LEVEL || (int)state == STAR_TALK_VS_OR_MARKER) {
+            SpawnCollectSoundObj(STAR_COLLECT_VOLUME);
+            mSoundObjMode = STAR_SOUND_MODE_STOP_COUNTER;
+        } else if (state != STAR_TALK_UNRECORDED) {
             SpawnCollectSoundObj(0);
-            mSoundObjMode = 2;
+            mSoundObjMode = STAR_SOUND_MODE_DESTROY;
         }
 
         mState = STATE_COLLECT_HOLD;
@@ -1366,17 +1408,17 @@ void daStar_c::StateCollectTalk() {
         else
             st = 0;
         mode = mSeqTimer;
-        if (mode == 1 && r2v == 0) {
+        if (mode == STAR_VS_FOURTH_STAR_FRAME && r2v == 0) {
             int idx = mPlayer->mPlayerNo;
-            if (gNumStageStars[idx] == 4) {
+            if (gNumStageStars[idx] == STAR_NUM_VS_STARS - 1) {
                 GiveVsStars(idx, 1);
                 Vector3 t1 = this->ComputeStarCenter();
-                SpawnNumber(t1, 5, st, 0, mPlayer);
+                SpawnNumber(t1, STAR_NUM_VS_STARS, st, 0, mPlayer);
                 FinishCollection();
             }
-        } else if (mode == 5) {
+        } else if (mode == STAR_VS_NORMAL_STAR_FRAME) {
             int idx2 = mPlayer->mPlayerNo;
-            if (!(gNumStageStars[idx2] == 5 && r2v == false)) {
+            if (!(gNumStageStars[idx2] == STAR_NUM_VS_STARS && r2v == false)) {
                 if (r2v == false)
                     GiveVsStars(idx2, 1);
                 Vector3 t2 = this->ComputeStarCenter();
@@ -1391,16 +1433,16 @@ void daStar_c::StateCollectTalk() {
          * is 0x340 against 0x354; the prompt as an inline helper called from
          * two early-return ifs is 0x42c (mwcc does not merge the copies). */
         if (mKind == KIND_9) {
-            st2 = 0x11;
+            st2 = STAR_PROMPT_KIND9_TALK_STATE;
 LA:
         if (mBits.answer == 0) {
             u16 *starFlags = &mStarFlags;
-            *starFlags = (*starFlags & ~STAR_FLAG_CHOICE_MASK) | ((gMsgChoiceResult & 3) << STAR_FLAG_CHOICE_SHIFT);
+            *starFlags = (*starFlags & ~STAR_FLAG_CHOICE_MASK) | ((gMsgChoiceResult & STAR_CHOICE_MASK) << STAR_FLAG_CHOICE_SHIFT);
             {
                 u32 b3 = mBits.answer;
-                if (b3 == 1) {
+                if (b3 == STAR_ANSWER_YES) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_SAVE);
-                } else if (b3 != 2) {
+                } else if (b3 != STAR_ANSWER_NO) {
                     mBits.answer = 0;
                 } else {
                     Sound_PlayBank2_2D(NCS_SE_SYS_KEY_BACK);
@@ -1423,7 +1465,7 @@ LA:
             st2 = 1;
             goto LA;
         }
-        if (mHomeState == STATE_WAIT_MARKER || mStarID == 8)
+        if (mHomeState == STATE_WAIT_MARKER || mStarID == STAR_ID_UNRECORDED)
             FinishCollection();
     }
     mAnmModel1.Advance();
@@ -1452,12 +1494,12 @@ void daStar_c::StateSaveMessage() {
     case SAVE_STEP_WAIT_ANSWER:
         if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u32 t = mBits.answer;
-            if (t == 1) {
+            if (t == STAR_ANSWER_YES) {
                 Message::DisplaySaving(MSG_SAVING);
                 mTalkStep++;
                 mPlayer->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
-            } else if (t == 2) {
-                mTalkStep += 2;
+            } else if (t == STAR_ANSWER_NO) {
+                mTalkStep += SAVE_STEP_STAR_COUNT - SAVE_STEP_WAIT_ANSWER;
                 Message::EndTalk();
             }
         }
@@ -1471,7 +1513,7 @@ void daStar_c::StateSaveMessage() {
         if (mPlayer->ShowStarCountMessage() != 0) {
             mTalkStep++;
         } else {
-            mTalkStep += 2;
+            mTalkStep += SAVE_STEP_FINISH - SAVE_STEP_STAR_COUNT;
         }
         break;
     case SAVE_STEP_WAIT_COUNT_CLOSED:
@@ -1497,7 +1539,7 @@ void daStar_c::StateSaveMessage() {
 void daStar_c::StateBounce() {
     CheckBounds();
     mPrevPos.y = mPos.y;
-    UpdateWMClsn(mWithMeshClsn, 2);
+    UpdateWMClsn(mWithMeshClsn, 2); /* the wall-clsn mode StateBounce uses */
     if (mWithMeshClsn.IsOnWall()) {
         mPrevAngle.y = ReflectAngle(mWallNormal.x, mWallNormal.z, mPrevAngle.y);
     }
@@ -1633,7 +1675,7 @@ int daStar_c::IsCollectTalkLevel() {
     int lv = SublevelToLevel(gCurrentSublevel);
     if (lv == COURSE_KOOPA1 || lv == COURSE_KOOPA2 || lv == COURSE_KOOPA3 || lv == COURSE_EX_MARIO ||
         lv == COURSE_EX_LUIGI || lv == COURSE_EX_WARIO || lv == COURSE_CASTLE)
-        return 1;
+        return STAR_TALK_COLLECT_LEVEL;
     return 0;
 }
 
@@ -1800,8 +1842,8 @@ int daStar_c::Collect(daPly_c *player) {
             Sound_PlayBank2_2D(NCS_SE_SYS_GET_STAR);
             mdCc_c.flags |= DCC_DISABLED;
             mdCc_c.Clear();
-            SpawnCollectSoundObj(0x14);
-            mSoundObjMode = 1;
+            SpawnCollectSoundObj(STAR_COLLECT_VOLUME);
+            mSoundObjMode = STAR_SOUND_MODE_STOP_COUNTER;
             return 1;
         }
     }
@@ -1814,11 +1856,11 @@ int daStar_c::Collect(daPly_c *player) {
         if (r4 != 0 && !(t1 = (gGameMode == GAME_MODE_VS)) && !(t2 = (actorID == ACTOR_SILVER_STAR)) &&
             mHomeState != STATE_WAIT_MARKER) {
             if (mStarID == 0) {
-                sb = player->SetNoControlState(r4, 0x186, 0);
+                sb = player->SetNoControlState(r4, STAR_COLLECT_MSG_FIRST_STAR, 0);
                 Message::PrepareTalk();
                 r5 = 1;
             } else if (IsCollectTalkLevel() != 0) {
-                sb = player->SetNoControlState(r4, 0x187, 0);
+                sb = player->SetNoControlState(r4, STAR_COLLECT_MSG_LEVEL, 0);
                 Message::PrepareTalk();
                 r5 = 1;
             } else {
@@ -1843,7 +1885,7 @@ int daStar_c::Collect(daPly_c *player) {
 
         {
             int b3;
-            if (!IsVsMode() && !(b3 = (actorID == ACTOR_SILVER_STAR)) && mStarID < 8 &&
+            if (!IsVsMode() && !(b3 = (actorID == ACTOR_SILVER_STAR)) && mStarID < STAR_NUM_COURSE_STARS &&
                 mHomeState != STATE_WAIT_MARKER) {
                 gCollectedStarId = mStarID;
                 if (IsStarCollectedInCurLevel(mStarID) != 0) {
@@ -1862,7 +1904,7 @@ int daStar_c::Collect(daPly_c *player) {
                         int rec = SaveData::GetCoinRecord(lvl);
                         if (rec < NumCoins()) {
                             SaveData::SetCoinRecordIfHigher(
-                                lvl, (u8)(gNumCoins[player->mPlayerNo] & 0xff));
+                                lvl, (u8)(gNumCoins[player->mPlayerNo] & STAR_NUM_COIN_RECORD_MASK));
                         }
                     }
                 }
@@ -1886,7 +1928,7 @@ int daStar_c::Collect(daPly_c *player) {
         mdCc_c.Clear();
         {
             if (IsActorID(this, ACTOR_STAR) && r4 != 0) {
-                player->Heal(0x880);
+                player->Heal(STAR_HEAL_AMOUNT);
             }
         }
         StopMotion();
@@ -1928,13 +1970,13 @@ void daStar_c::MaybeAddStarMarker() {
     signed char g1 = gCurrentSublevel;
     int t;
     if (g1 == SUBLEVEL_CASTLE_2F) {
-        if (mStarID == 5) {
+        if (mStarID == 5) { /* star 5 of the castle 2F gets no marker */
             return;
         }
     }
     if (g1 == SUBLEVEL_HIGH_MT) {
-        if (mStarID == 4) {
-            if (gCurrentEntranceId != 4) {
+        if (mStarID == 4) { /* star 4 of High Mt gets its marker only when entered through entrance 4 */
+            if (gCurrentEntranceId != STAR_HIGH_MT_STAR_ENTRANCE) {
                 return;
             }
             AddStarMarker();
@@ -1943,7 +1985,7 @@ void daStar_c::MaybeAddStarMarker() {
     }
     if (mMarkerType == STAR_MARKER_AUTO) {
         t = mKind;
-        if ((t != 2) && (t != 4)) {
+        if ((t != KIND_2) && (t != KIND_4)) {
             return;
         }
     }
@@ -1973,7 +2015,7 @@ void daStar_c::AddStarMarker()
             if (mMarkerType == STAR_MARKER_POWER) {
                 int f43c;
                 if (mBits.collectedModel ||
-                    (((f43c = mKind) == 5 || f43c == 7) && IsStarCollectedInCurLevel(mStarID) != 0))
+                    (((f43c = mKind) == KIND_5 || f43c == KIND_7) && IsStarCollectedInCurLevel(mStarID) != 0))
                     mMarkerType = STAR_MARKER_COLLECTED;
             }
             SetStarMarker(i, this, mMarkerType);
@@ -2042,7 +2084,7 @@ void daStar_c::ReturnToHome() {
         mBits.visible = 0;
         mBits.noPickup = 1;
         mBits.water = WATER_NONE;
-        if (a->param1 & 0x20) {
+        if (a->param1 & STAR_BASE_PARAM_STAY_HIDDEN) {
             return;
         }
         {
@@ -2121,7 +2163,7 @@ void daStar_c::OnBounceLand() {
         if (mFloorNormal.y >= FX_SinCosTable_[STAR_SLOPE_LIMIT_ANGLE_IDX * 2 + 1]) {
             if (gCurrentSublevel != SUBLEVEL_PEACH_SLIDER)
                 return;
-            if (mWithMeshClsn.GetFloorResult()->surface.clps.GetFloorClass() != 5)
+            if (mWithMeshClsn.GetFloorResult()->surface.clps.GetFloorClass() != STAR_FLOOR_CLASS_SLIDE)
                 return;
         }
         mPrevAngle.y += DEG(180);
@@ -2323,11 +2365,11 @@ Vector3 daStar_c::ComputeStarCenter() {
     b->mCenter.y = gScratchMtx.t.y;
     b->mCenter.z = gScratchMtx.t.z;
     VEC_Subtract(&b->mCenter, &b->mPos, &b->mCenter);
-    Vec3_LslInPlace(&b->mCenter, 3);
+    Vec3_LslInPlace(&b->mCenter, STAR_CENTER_OFFSET_SHIFT);
     VEC_Add(&b->mCenter, &b->mPos, &b->mCenter);
     {
         int *p = &b->mCenter.y;
-        *p = b->mAnmModel1.data.bones->scaleX * 0xd + *p;
+        *p = b->mAnmModel1.data.bones->scaleX * STAR_CENTER_LIFT_SCALE + *p;
     }
     out->x = b->mCenter.x;
     out->y = b->mCenter.y;
@@ -2382,7 +2424,7 @@ void daStar_c::SpawnPoseEffects() {
 
     root = mAnmModel1.data.bones;
 
-    if (!mAnmModel1.Finished() && (((u32)mAnmModel1.currFrame << 4) >> 0x10) >= 2 &&
+    if (!mAnmModel1.Finished() && (((u32)mAnmModel1.currFrame << 4) >> 0x10) >= STAR_POSE_FIRST_FRAME &&
         root->scaleX != 0) {
         struct Vector3 v1 = this->ComputeStarCenter();
         mParticle[0] = Particle::System::New(mParticle[0], kPtclStarPose, v1.x, v1.y, v1.z, 0, 0);
@@ -2450,7 +2492,7 @@ void daStar_c::StopCollectSoundObj() {
 void daStar_c::SpawnSoundObj6() {
     if (mSoundObj6State != SOUND_OBJ6_IDLE)
         return;
-    if (SpawnSoundObj(6))
+    if (SpawnSoundObj(STAR_SOUND_OBJ_AMBIENT))
         mSoundObj6State = STAR_SOUND_OBJ6_SPAWNED;
 }
 
@@ -2544,26 +2586,26 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
            IsAreaShowing(mSavedAreaId);
 
     while (1) {
-        if (r6 >= 0x10)
+        if (r6 >= STAR_CAM_TRY_DROP_FAR)
             vec[0].y -= FX32_CONST(600);
-        else if (r6 >= 0xc)
+        else if (r6 >= STAR_CAM_TRY_DROP_NEAR)
             vec[0].y -= FX32_CONST(300);
-        else if (r6 >= 8)
+        else if (r6 >= STAR_CAM_TRY_RISE_FAR)
             vec[0].y += FX32_CONST(600);
-        else if (r6 >= 4)
+        else if (r6 >= STAR_CAM_TRY_RISE_NEAR)
             vec[0].y += FX32_CONST(300);
 
         if (flag) {
             short ang = Vec3_HorzAngle(&vec[0], &mCamPos);
-            vec[0].x = FX_SinIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].x;
-            vec[0].z = FX_CosIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].z;
+            vec[0].x = FX_SinIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].x;
+            vec[0].z = FX_CosIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].z;
             cam->SetPos(vec[0]);
         } else {
             if (!IsAreaShowing(mAreaId))
                 return;
             short ang = Vec3_HorzAngle(&vec[0], &mCamPos);
-            vec[0].x += FX_MUL(dist, FX_SinIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4));
-            vec[0].z += FX_MUL(dist, FX_CosIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4));
+            vec[0].x += FX_MUL(dist, FX_SinIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4));
+            vec[0].z += FX_MUL(dist, FX_CosIdx((u16)(s16)(ang + STAR_CAM_TRY_YAW(r6)) >> 4));
             cam->SetPos(vec[0]);
         }
 
@@ -2582,7 +2624,7 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
             b.z = vec[0].z;
             rl.SetObjAndLine(a, b, this);
             if (rl.DetectClsn()) {
-                r6 = (r6 + 1) & 0xff;
+                r6 = (r6 + 1) & STAR_CAM_TRY_MASK;
                 vec[0] = vec[1];
                 if (r6 >= STAR_CAM_MAX_TRIES) {
                     cam->SetPos(mCamPos);
@@ -2751,15 +2793,15 @@ void daStar_c::RelinkMarker() {
 u8 daStar_c::PickTalkState() {
     int c, a, b;
     unsigned char r2 = mStarID;
-    if (r2 == 8)
-        return 3;
+    if (r2 == STAR_ID_UNRECORDED)
+        return STAR_TALK_UNRECORDED;
 
     a = gGameMode == GAME_MODE_VS;
     if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = mHomeState) == STATE_WAIT_MARKER)
-        return 2;
+        return STAR_TALK_VS_OR_MARKER;
 
     if (r2 == 0 || IsCollectTalkLevel() != 0)
-        return 1;
+        return STAR_TALK_COLLECT_LEVEL;
     return 0;
 }
 
@@ -2806,7 +2848,7 @@ void daStar_c::SeekNewMarker(daPly_c *player, int gate) {
         pos[1].x = pos[0].x;
         pos[1].z = pos[0].z;
         pos[1].y = pos[0].y;
-        SpawnNumber(pos[1], gNumStageStars[player->mPlayerNo], b, 0x15, player);
+        SpawnNumber(pos[1], gNumStageStars[player->mPlayerNo], b, STAR_NUMBER_DELAY_FRAMES, player);
     }
     mBits.relink = 1;
     LinkRandomFreeMarker();
@@ -2910,7 +2952,7 @@ void daStar_c::CheckIceBlock() {
 void daStar_c::SpawnCollectSoundObj(int arg) {
     if (mSoundObjID != 0)
         return;
-    daSoundObj_c *s = (daSoundObj_c *)SpawnSoundObj(4);
+    daSoundObj_c *s = (daSoundObj_c *)SpawnSoundObj(STAR_SOUND_OBJ_COLLECT);
     if (s == 0)
         return;
     mSoundObjID = s->uniqueID;
@@ -2953,7 +2995,7 @@ void daStar_c::InitKind9() {
     }
     mBits.noSpin = 1;
     mBits.visible = 1;
-    mStarID = 6;
+    mStarID = STAR_ID_KIND9;
     mState = STATE_COLLECT_HOLD;
 }
 

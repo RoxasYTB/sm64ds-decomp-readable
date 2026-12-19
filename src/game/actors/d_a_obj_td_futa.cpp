@@ -18,6 +18,7 @@ enum d_a_obj_td_futa_AssetId { ASSET_TD_OBJ_FUTA_BMD = 0x06b5, ASSET_TD_OBJ_FUTA
 #include "SpawnInfo.h"
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_TD_FUTA_DRAIN_EVENT_BIT 0xe /* Event bit set when the drain lid (d_a_obj_tt_futa) is pounded off; the water and lid read it */
 #define OBJ_TD_FUTA_CLSN_SCALE 0x199
 
 struct KCL_File;
@@ -45,7 +46,7 @@ s32 daObjTdFuta_c::InitResources() {
     KCL_File *kcl = dBgW_Kc::LoadFile(gTdObjFutaCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, OBJ_TD_FUTA_CLSN_SCALE, mAngle.y, sObjTdFutaClps);
 
-    return Event::GetBit(0xe) == 0;
+    return Event::GetBit(OBJ_TD_FUTA_DRAIN_EVENT_BIT) == 0;
 }
 
 s32 daObjTdFuta_c::Behavior() {

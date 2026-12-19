@@ -49,7 +49,9 @@ u8 IsAreaShowing(int idx);
 
 extern ModelFile daObjWc_Obj07_c_ModelFile;
 extern ClsnFile daObjWc_Obj07_c_ClsnFile;
-extern const int sWcMizuWaterLevels[3] = {
+#define OBJ_WC_MIZU_LEVEL_COUNT 3 /* entries of sWcMizuWaterLevels, picked by gLevelEntryBand */
+#define OBJ_WC_MIZU_WAVE_HEIGHT 15 /* units the surface rises and falls around its resting height */
+extern const int sWcMizuWaterLevels[OBJ_WC_MIZU_LEVEL_COUNT] = {
     0x0002d000,
     0x003e8000,
     0x00abe000,
@@ -82,8 +84,8 @@ int daObjWc_Mizu_c::InitResources() {
     mUseSpawnPosY = (u8)(param1 & 1);
     if (mUseSpawnPosY == 0) {
         unsigned int idx = gLevelEntryBand;
-        if (idx >= 3)
-            idx = 2;
+        if (idx >= OBJ_WC_MIZU_LEVEL_COUNT)
+            idx = OBJ_WC_MIZU_LEVEL_COUNT - 1;
         mPos.y = sWcMizuWaterLevels[idx];
     }
     mTargetPosY = mPos.y;
@@ -138,7 +140,7 @@ int daObjWc_Mizu_c::Behavior() {
     }
 
     mPhaseAngle += DEG(2.8125);
-    mWaterHeight = FX_SinIdx((u16)mPhaseAngle >> 4) * 15 + mPos.y;
+    mWaterHeight = FX_SinIdx((u16)mPhaseAngle >> 4) * OBJ_WC_MIZU_WAVE_HEIGHT + mPos.y;
     gWaterHeight = mWaterHeight;
     UpdateModelTransform();
     UpdateClsnTransform();

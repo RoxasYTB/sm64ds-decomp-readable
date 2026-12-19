@@ -46,6 +46,15 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define RED_BOMBHEI_SHADOW_ALPHA 15
+#define RED_BOMBHEI_MSG_STATE_SCROLL 3 /* gMsgState values (Message.h MSG_STATE_*): scrolling a line up... */
+#define RED_BOMBHEI_MSG_STATE_CLOSED 9 /* ... and the box closed */
+#define RED_BOMBHEI_VARIANT_MASK 0xff /* mAngle.x's low byte picks the role */
+#define RED_BOMBHEI_MSG_CANNON_HINT 0x8a /* the cannon talk whose second page shows the touch-screen arrows */
+#define RED_BOMBHEI_RED_COINS_FEW 3 /* the red-coin talk says "few" up to this many red coins... */
+#define RED_BOMBHEI_RED_COINS_MANY 6 /* ... "many" up to this many... */
+#define RED_BOMBHEI_RED_COINS_ONE_LEFT 7 /* ... and has its own talk at this many */
+#define RED_BOMBHEI_NO_MSG_PARAM 0xffff /* param1 when the buddy carries no message id */
+#define RED_BOMBHEI_SHUTTER_PARAM_MASK 0xff /* a cannon shutter's param1 low byte; 1 is the one this buddy opens */
 
 /* sRedBombheiStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
@@ -187,7 +196,7 @@ s32 daRedBombhei_c::InitResources()
         u8 character = ClosestPlayer()->mCharacter;
         if ((character == 0 && param1 == kParamMario) ||
             (character == 1 && param1 == kParamLuigi) ||
-            (character == 2 && param1 == kParamWario) || SaveData::HasPlayerLostCap())
+            (character == PLAYER_CHAR_WARIO && param1 == kParamWario) || SaveData::HasPlayerLostCap())
             return 0;
     }
 
@@ -288,7 +297,7 @@ int daRedBombhei_c::PanCameraBack() {
     }
     int lookAtDone = StepCameraPoint(&lookAt, &this->mSavedCamLookAt);
     posDone = StepCameraPoint(&pos, &this->mSavedCamPos);
-    if ((this->mAngle.x & 0xff) == kVariantCannonCut) {
+    if ((this->mAngle.x & RED_BOMBHEI_VARIANT_MASK) == kVariantCannonCut) {
         lookAtDone = 1;
         posDone = 1;
         cam->SetLookAt(this->mSavedCamLookAt);
@@ -343,7 +352,7 @@ int daRedBombhei_c::PanCameraToShutter() {
             }
             lookAtDone = StepCameraPoint(&lookAt, &targetLookAt);
             posDone = StepCameraPoint(&pos, &targetPos);
-            if ((this->mAngle.x & 0xff) == kVariantCannonCut) {
+            if ((this->mAngle.x & RED_BOMBHEI_VARIANT_MASK) == kVariantCannonCut) {
                 lookAtDone = 1;
                 posDone = 1;
                 cam->SetLookAt(targetLookAt);
@@ -362,7 +371,7 @@ int daRedBombhei_c::PanCameraToShutter() {
 int daRedBombhei_c::IsCannonRole() {
     int variant = this->mAngle.x;
     int result = 1;
-    variant = variant & 0xff;
+    variant = variant & RED_BOMBHEI_VARIANT_MASK;
     if (variant == kVariantCannonPan) return result;
     if (variant != kVariantCannonCut) result = 0;
     return result;
@@ -370,7 +379,7 @@ int daRedBombhei_c::IsCannonRole() {
 
 /* Is this the red-coin tutor? */
 int daRedBombhei_c::IsRedCoinRole() {
-    return (this->mAngle.x & 0xff) == kVariantRedCoins;
+    return (this->mAngle.x & RED_BOMBHEI_VARIANT_MASK) == kVariantRedCoins;
 }
 
 /* Was this buddy placed for one character only? */
@@ -450,7 +459,7 @@ void daRedBombhei_c::UpdateTalk() {
     Vector3 playerPos;
     int msg;
     u16 shownMsg;
-    if (param != 0xffff)
+    if (param != RED_BOMBHEI_NO_MSG_PARAM)
         msgID = (u16)param;
     {
         Vector3 *p = &player->mPos;
@@ -477,11 +486,11 @@ void daRedBombhei_c::UpdateTalk() {
                 if ((gSaveBlock.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
                     gSaveBlock.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
                     msg = RED_BOMBHEI_MSG_UPDATE_TALK;
-                } else if (NumRedCoins() <= 3) {
+                } else if (NumRedCoins() <= RED_BOMBHEI_RED_COINS_FEW) {
                     msg = RED_BOMBHEI_MSG_UPDATE_TALK_2;
-                } else if (NumRedCoins() <= 6) {
+                } else if (NumRedCoins() <= RED_BOMBHEI_RED_COINS_MANY) {
                     msg = RED_BOMBHEI_MSG_UPDATE_TALK_3;
-                } else if (NumRedCoins() == 7) {
+                } else if (NumRedCoins() == RED_BOMBHEI_RED_COINS_ONE_LEFT) {
                     msg = RED_BOMBHEI_MSG_UPDATE_TALK_4;
                 } else {
                     msg = RED_BOMBHEI_MSG_UPDATE_TALK_5;
@@ -519,7 +528,7 @@ void daRedBombhei_c::UpdateTalk() {
     if (gMsgBoxOpen == 0)
         return;
 
-    if (gMsgState == 9) {
+    if (gMsgState == RED_BOMBHEI_MSG_STATE_CLOSED) {
         if (IsRedCoinRole() != 0)
             gShowRedCoinMarkers = 0;
     }
@@ -527,31 +536,31 @@ void daRedBombhei_c::UpdateTalk() {
     {
         u8 pageState = gMsgState;
         if (this->mPrevMsgPageState != pageState) {
-            if (pageState == 3 || pageState == 9) {
+            if (pageState == RED_BOMBHEI_MSG_STATE_SCROLL || pageState == RED_BOMBHEI_MSG_STATE_CLOSED) {
                 this->mMsgPage++;
             }
         }
     }
 
     shownMsg = gCurrentMsgId;
-    if (shownMsg == 0x15c || shownMsg == 0x15e || IsCharacterSpecific() != 0) {
+    if (shownMsg == RED_BOMBHEI_MSG_UPDATE_TALK_2 || shownMsg == RED_BOMBHEI_MSG_UPDATE_TALK_4 || IsCharacterSpecific() != 0) {
         if (this->mMsgPage == 0)
             gShowTouchScreenArrows = 1;
         else
             gShowTouchScreenArrows = 0;
     }
 
-    if (shownMsg == 0x15b || shownMsg == 0x15d) {
+    if (shownMsg == RED_BOMBHEI_MSG_UPDATE_TALK || shownMsg == RED_BOMBHEI_MSG_UPDATE_TALK_3) {
         if (this->mMsgPage == 1)
             gShowTouchScreenArrows = 1;
         else
             gShowTouchScreenArrows = 0;
     }
 
-    if (shownMsg == 0x8a) {
+    if (shownMsg == RED_BOMBHEI_MSG_CANNON_HINT) {
         if (this->mMsgPage == 1)
             gShowTouchScreenArrows = 1;
-        if (gMsgState == 9)
+        if (gMsgState == RED_BOMBHEI_MSG_STATE_CLOSED)
             gShowTouchScreenArrows = 0;
     }
 
@@ -567,7 +576,7 @@ void daRedBombhei_c::EnterCannonOpening() {
     dActor_c *actor;
     actor = dActor_c::FindWithActorID(kCannonShutterActorID, 0);
     while (actor) {
-        if ((actor->param1 & 0xff) == 1) {
+        if ((actor->param1 & RED_BOMBHEI_SHUTTER_PARAM_MASK) == 1) {
             if (((daObjCannonShutter_c *)actor)->mCannonOpen == 0) {
                 this->mShutterID = actor->uniqueID;
             }
@@ -598,7 +607,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
             int msg;
             if (ApproachLinear(this->mAngle.y, angle, DEG(11.25)) == 0)
                 return;
-            msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x8f : 0x14a;
+            msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? RED_BOMBHEI_MSG_UPDATE_TALK_6 : RED_BOMBHEI_MSG_UPDATE_TALK_7;
             if (this->mShutterID != 0)
                 ShowTalkMessage(msg, 1);
             else
@@ -660,7 +669,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
         if (talkState == PLAYER_TALK_ACTIVE)
             return;
         if (talkState == PLAYER_TALK_HELD) {
-            int msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x90 : 0x14b;
+            int msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? RED_BOMBHEI_MSG_UPDATE_TALK_8 : RED_BOMBHEI_MSG_UPDATE_TALK_9;
             ShowTalkMessage(msg, 0);
             return;
         }

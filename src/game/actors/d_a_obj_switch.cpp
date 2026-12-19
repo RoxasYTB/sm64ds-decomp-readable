@@ -54,6 +54,20 @@ enum daObjSwitch_c_AssetId {
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_SWITCH_CLSN_SCALE 0x199
 
+#define OBJ_SWITCH_TIME_LIMIT_UNSET 0xff /* param1's time-limit byte meaning "none given" (0 does too) */
+#define OBJ_SWITCH_DEFAULT_TIME_LIMIT 400 /* frames of the star switch's countdown when none is given */
+#define OBJ_SWITCH_TIME_LIMIT_UNIT 10 /* the time-limit byte counts tens of frames */
+#define OBJ_SWITCH_SCALE_X 1 /* ScaleOverTime axis mask bits */
+#define OBJ_SWITCH_SCALE_Y 2
+#define OBJ_SWITCH_SCALE_Z 4
+#define OBJ_SWITCH_SCALE_INSTANT_FRAMES 1 /* ScaleOverTime frames: snaps in one frame */
+#define OBJ_SWITCH_SCALE_ANIM_FRAMES 3 /* ... or over three frames */
+#define OBJ_SWITCH_MUSIC_DUCKED SOUND_VOLUME_HALF /* mMusicVolume while the countdown runs */
+#define OBJ_SWITCH_MUSIC_NORMAL SOUND_VOLUME_MAX /* ... and when it is not */
+#define OBJ_SWITCH_MUSIC_RESTORE_RATE 0x64cc /* ChangeMusicVolume rate used when the volume goes back to normal (~6.3) */
+#define OBJ_SWITCH_MUSIC_DUCK_RATE 0xc999 /* ChangeMusicVolume rate used when the countdown ducks it (~12.6) */
+#define OBJ_SWITCH_FAST_TICK_FRAMES 45 /* the countdown ticks fast when this many frames or fewer remain */
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSwitch_c_ActorId {
     ACTOR_HANSWITCH = 11,
@@ -202,10 +216,10 @@ int daObjSwitch_c::InitResources()
 
     {
         u16 h = mTimeLimit;
-        if (h == 0xff || h == 0)
-            mTimeLimit = 400;
+        if (h == OBJ_SWITCH_TIME_LIMIT_UNSET || h == 0)
+            mTimeLimit = OBJ_SWITCH_DEFAULT_TIME_LIMIT;
         else
-            mTimeLimit *= 10;
+            mTimeLimit *= OBJ_SWITCH_TIME_LIMIT_UNIT;
     }
     mPressTimer = OBJ_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES;
     mPos.y += FX32_CONST(5);
@@ -222,7 +236,7 @@ int daObjSwitch_c::Behavior()
     if (IsAreaShowing(mHomeAreaId) == 0) {
         mAreaId = mHomeAreaId;
         mTimer = 1;
-        ScaleOverTime(2, 1, FX32_CONST(0.2), FX32_ONE);
+        ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_INSTANT_FRAMES, FX32_CONST(0.2), FX32_ONE);
         SetState(SWITCH_STATE_IDLE);
         a = dActor_c::FindWithID(mTargetActorID);
         if (a != 0) {
@@ -242,7 +256,7 @@ int daObjSwitch_c::Behavior()
     if (IsStarSwitch(this)) {
         id344 = mTargetActorID;
         if (id344 == 0) {
-            ScaleOverTime(2, 3, FX32_CONST(0.2), FX32_ONE);
+            ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
             UpdateModelPosAndRotY();
             if (IsClsnInRange(0, 0) != 0) {
                 UpdateClsnMatrix();
@@ -268,14 +282,14 @@ int daObjSwitch_c::Behavior()
     if (mSwitchType == SWITCH_TYPE_STAR) {
         if (mMusicFadeDone == 0) {
             v = mMusicVolume;
-            if (v != 64) {
-                if (v == 127) {
+            if (v != OBJ_SWITCH_MUSIC_DUCKED) {
+                if (v == OBJ_SWITCH_MUSIC_NORMAL) {
                     if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
-                        mMusicFadeDone = Sound::ChangeMusicVolume(v, 0x64cc);
+                        mMusicFadeDone = Sound::ChangeMusicVolume(v, OBJ_SWITCH_MUSIC_RESTORE_RATE);
                     }
                 }
             } else {
-                mMusicFadeDone = Sound::ChangeMusicVolume(v, 0xc999);
+                mMusicFadeDone = Sound::ChangeMusicVolume(v, OBJ_SWITCH_MUSIC_DUCK_RATE);
             }
         }
     }
@@ -343,7 +357,7 @@ void daObjSwitch_c::StateIdleInit() {
         }
     }
     if (ok != 0)
-        mMusicVolume = 127;
+        mMusicVolume = OBJ_SWITCH_MUSIC_NORMAL;
 }
 
 void daObjSwitch_c::StateIdleMain() {
@@ -356,7 +370,7 @@ void daObjSwitch_c::StateIdleMain() {
 }
 
 void daObjSwitch_c::StatePressedMain() {
-    ScaleOverTime(2, 3, FX32_ONE, FX32_CONST(0.2));
+    ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_ONE, FX32_CONST(0.2));
     if (mTimer != OBJ_SWITCH_STATE_PRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
     Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
@@ -378,7 +392,7 @@ void daObjSwitch_c::StateTickingInit() {
     mTimer = 0;
     mPressTimer = OBJ_SWITCH_STATE_TICKING_INIT_PRESS_TIMER_FRAMES;
     mMusicFadeDone = 0;
-    mMusicVolume = 64;
+    mMusicVolume = OBJ_SWITCH_MUSIC_DUCKED;
 }
 
 void daObjSwitch_c::StateTickingMain() {
@@ -392,9 +406,9 @@ void daObjSwitch_c::StateTickingMain() {
     }
     diff = mTimeLimit - mTimer;
     if (!(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE)) {
-        if (diff == 45) {
+        if (diff == OBJ_SWITCH_FAST_TICK_FRAMES) {
             mTickSoundHandle = 0;
-        } else if (diff < 45) {
+        } else if (diff < OBJ_SWITCH_FAST_TICK_FRAMES) {
             mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, NCS_SE_SYS_TIMER_FAST, 0);
         } else {
             mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, NCS_SE_SYS_TIMER_SLOW, 0);
@@ -410,7 +424,7 @@ void daObjSwitch_c::StateTickingMain() {
 }
 
 void daObjSwitch_c::StateUnpressedMain() {
-    ScaleOverTime(2, 3, FX32_CONST(0.2), FX32_ONE);
+    ScaleOverTime(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
     if (mTimer != OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
     Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
@@ -438,9 +452,9 @@ void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target)
     fx32 v = base + FX_Div(e, FX32_ONE);
     fx32 h = FX_MUL(v, FX32_CONST(60));
     mDisplacementY = FX32_CONST(60) - h;
-    if (mask & 1) mDrawScale.x = v;
-    if (mask & 2) mDrawScale.y = v;
-    if (mask & 4) mDrawScale.z = v;
+    if (mask & OBJ_SWITCH_SCALE_X) mDrawScale.x = v;
+    if (mask & OBJ_SWITCH_SCALE_Y) mDrawScale.y = v;
+    if (mask & OBJ_SWITCH_SCALE_Z) mDrawScale.z = v;
 }
 
 void daObjSwitch_c::OnGroundPounded(dActor_c &other)

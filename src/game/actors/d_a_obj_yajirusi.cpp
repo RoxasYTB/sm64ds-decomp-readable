@@ -43,6 +43,7 @@
  */
 
 #include "daObjYajirusi_c.h"
+#define OBJ_YAJIRUSI_PTCL_BREAK 0xe /* particle id of the burst when the sign breaks (not named in ParticleIds.h) */
 #include "Particle__System.h"
 #include "Sound.h"
 #include "SharedFilePtr.h"
@@ -62,6 +63,8 @@
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjYajirusi_c_ActorId {
     ACTOR_BOMBHEI = 206,
+    ACTOR_YAJIRUSI_L = 0x12b, /* column 0 of sYajirusiAssets */
+    ACTOR_YAJIRUSI_R = 0x12c, /* column 1 */
 };
 
 /* One row of the table, indexed by mVariant. */
@@ -95,8 +98,8 @@ int daObjYajirusi_c::InitResources() {
     /* 0x12b YAJIRUSI_L -> column 0, 0x12c YAJIRUSI_R -> column 1.
        Any other id leaves mVariant untouched. */
     u16 id = actorID;
-    if (id != 0x12b) {
-        if (id == 0x12c)
+    if (id != ACTOR_YAJIRUSI_L) {
+        if (id == ACTOR_YAJIRUSI_R)
             mVariant = 1;
     } else {
         mVariant = 0;
@@ -118,7 +121,7 @@ int daObjYajirusi_c::InitResources() {
 }
 
 int daObjYajirusi_c::Behavior() {
-    if (UpdateKillByMegaChar(-0x2000, 0, 0, FX32_CONST(150)))
+    if (UpdateKillByMegaChar(-DEG(45), 0, 0, FX32_CONST(150)))
         return 1;
     mMeshCollider.SetClipOffsetY(FX32_CONST(192));
     mMeshCollider.SetClipRadius(FX32_CONST(224));
@@ -177,7 +180,7 @@ void daObjYajirusi_c::Kill() {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::NewSimple(0xe, pos.x, pos.y, pos.z);
+    Particle::System::NewSimple(OBJ_YAJIRUSI_PTCL_BREAK, pos.x, pos.y, pos.z);
     dustPos.x = pos.x;
     dustPos.y = pos.y;
     dustPos.z = pos.z;

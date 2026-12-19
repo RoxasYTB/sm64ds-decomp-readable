@@ -29,6 +29,9 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_WL_POLELIFT_SHADOW_ALPHA 15
+#define OBJ_WL_POLELIFT_SAVE_FLAGS 0x204 /* gSaveBlock.file.flags1 bits (unnamed): the lift only loads when one is set; see d_a_obj_bk_killerdai.cpp */
+#define OBJ_WL_POLELIFT_NODE_REACHED_DIST FX32_CONST(10) /* within this distance of a node (one frame of travel) the lift snaps onto it */
+#define OBJ_WL_POLELIFT_END_PAUSE_FRAMES 60 /* pause at a dead end of a path that does not loop */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -49,7 +52,7 @@ daObjWlPolelift_c *daObjWlPolelift_c_classInit() {
  * actor-owned shadow and cylinder. */
 s32 daObjWlPolelift_c::InitResources() {
     model.SetFile(dExtSimpleModel_c::LoadFile(gWlPoleLiftModelFile), 1, -1);
-    if ((gSaveBlock.file.flags1 & 0x204) == 0)
+    if ((gSaveBlock.file.flags1 & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
         return 0;
 
     shadow.InitCuboid();
@@ -99,7 +102,7 @@ s32 daObjWlPolelift_c::Behavior() {
         path.GetNode(prevNode, prevNodeIdx);
         Vec3_Sub(&delta, &mPos, &node);
         length = VEC_Mag(&delta);
-        if (length == 0 || length <= 0xa000) {
+        if (length == 0 || length <= OBJ_WL_POLELIFT_NODE_REACHED_DIST) {
             mPos.x = node.x;
             moved = 1;
             mPos.y = node.y;
@@ -116,7 +119,7 @@ s32 daObjWlPolelift_c::Behavior() {
                 if (path.Loops()) {
                     curNodeIdx = numNodes - 1;
                 } else {
-                    bounceTimer = 60;
+                    bounceTimer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
                     moveSpeed = 1;
                     curNodeIdx += moveSpeed << 1;
                 }
@@ -125,7 +128,7 @@ s32 daObjWlPolelift_c::Behavior() {
                 if (path.Loops()) {
                     curNodeIdx = 0;
                 } else {
-                    bounceTimer = 60;
+                    bounceTimer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
                     moveSpeed = -1;
                     curNodeIdx += moveSpeed << 1;
                 }

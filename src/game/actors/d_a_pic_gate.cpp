@@ -61,6 +61,22 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PIC_GATE_POS_SHIFT 3
+/* POLYGON_ATTR words: front faces drawn (0x80), light 3 (0x8); the flat gate is polygon ID 1, alpha 31. */
+#define PIC_GATE_POLYGON_ATTR_FLAT 0x11f0088
+#define PIC_GATE_POLYGON_ATTR_RIPPLE 0x01000088 /* the rippling gate adds its alpha in bits 16..20 */
+#define PIC_GATE_ALPHA_OPAQUE 0x1f
+#define PIC_GATE_ALPHA_TRANSLUCENT 0x14 /* alpha 20 of 31 for kind 7 */
+#define PIC_GATE_KIND_TRANSLUCENT 7     /* param1 kind drawn translucent; its wave uses its own row */
+#define PIC_GATE_KIND_OWN_WAVE 4         /* param1 kind whose wave uses its own row */
+#define PIC_GATE_WAVE_ROW_KIND_A 12     /* sWaveParamsByShape row of kind 4 (continuous state) */
+#define PIC_GATE_WAVE_ROW_KIND_B 13     /* ... and of kind 7 */
+#define PIC_GATE_NUM_FRONT_WAVE_ROWS 6  /* rows 0..5 are the front's, the back's wave rows follow */
+#define PIC_GATE_TEXTURE_RECORD_SIZE 0x18 /* bytes per sPictureTextureRecords / sPictureTextureLoaded entry */
+#define PIC_GATE_SMALL_PALETTE_SIZE 8   /* palettes of up to this size are allocated from the start of palette VRAM, larger ones from the end */
+#define PIC_GATE_NORMAL_COMPONENT_MASK 0x3ff /* one 10-bit component of a packed normal */
+#define PIC_GATE_NORMAL_FLAT_PACKED 0x1ff00000 /* packed normal with only z = +0x1ff */
+#define PIC_GATE_PHASE_CYCLE 0xffff     /* a full wave phase (one 16-bit turn) */
+#define PIC_GATE_NUM_CORNERS 4          /* the gate quad's corners */
 
 #pragma defer_codegen off
 
@@ -90,9 +106,9 @@ daPicGate_c::~daPicGate_c()
 
 void daPicGate_c::LoadMaterial() {
     Ov080Mat *mat = (Ov080Mat *)mTexRecord;
-    unsigned char mode = (param1 >> 13) & 3;
+    unsigned char mode = (param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK;
     u32 difAmb = mat->difAmb;
-    if (mode >= 2 || mWaveTimer == PIC_GATE_LOAD_MATERIAL_WAVE_TIMER_FRAMES_LIMIT)
+    if (mode >= PIC_GATE_STATE_FIRST_FLAT || mWaveTimer == PIC_GATE_LOAD_MATERIAL_WAVE_TIMER_FRAMES_LIMIT)
         difAmb |= PIC_GATE_AMBIENT_WHITE;
     REG_DIF_AMB = difAmb;
     REG_SPE_EMI = ((Ov080Mat *)mTexRecord)->speEmi;
@@ -107,7 +123,7 @@ void daPicGate_c::LoadMaterial() {
         Ov080Mat *m3 = (Ov080Mat *)mTexRecord;
         G3_TexPlttBase(m3->pltAddr, (GXTexFmt)PIC_GATE_TEX_FORMAT(m3->param));
     }
-    REG_POLYGON_ATTR = 0x11f0088;
+    REG_POLYGON_ATTR = PIC_GATE_POLYGON_ATTR_FLAT;
 }
 
 /* mMtx = translate(pos) * rotate(mAngle) * translate(-width/2): the gate's
@@ -129,7 +145,7 @@ void daPicGate_c::BuildGateMatrix() {
  * The record keeps the texture port address, the palette port address and
  * the packed parameter word LoadMaterial pushes. */
 u8 *daPicGate_c::LoadTexture(s32 i) {
-    int off = 0x18 * i;
+    int off = PIC_GATE_TEXTURE_RECORD_SIZE * i;
     Ov080Mat *e = (Ov080Mat *)&sPictureTextureRecords[off];
     unsigned char *fl = &sPictureTextureLoaded[off];
     if (sPictureTextureLoaded[off] == 0) {
@@ -145,7 +161,7 @@ u8 *daPicGate_c::LoadTexture(s32 i) {
         e->texAddr =
             dExtSimpleModel_c::LoadCompressedTextureToVram(a->data, a->size, a->data + a->size);
         sz = c->size;
-        if (sz <= 8)
+        if (sz <= PIC_GATE_SMALL_PALETTE_SIZE)
             e->pltAddr = Vram_AllocPalette(c->data, sz);
         else
             e->pltAddr = Vram_AllocPaletteFromEnd(c->data, sz);
@@ -191,13 +207,13 @@ void daPicGate_c::HitTest() {
         if (x < 0)
             return;
         raw = param1;
-        nib = raw & 15;
+        nib = raw & PIC_GATE_PARAM_WIDTH_MASK;
         lim = (nib + 1) * FX32_CONST(100);
         if (x > lim)
             return;
         if (y < 0)
             return;
-        nib = (raw >> 4) & 15;
+        nib = (raw >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK;
         lim = (nib + 1) * FX32_CONST(100);
         if (y > lim)
             return;
@@ -218,13 +234,13 @@ void daPicGate_c::HitTest() {
     if (x < -FX32_CONST(70))
         return;
     raw = param1;
-    nib = raw & 15;
+    nib = raw & PIC_GATE_PARAM_WIDTH_MASK;
     lim = (nib + 1) * FX32_CONST(100) + FX32_CONST(70);
     if (x > lim)
         return;
     if (y < -FX32_CONST(200))
         return;
-    nib = (raw >> 4) & 15;
+    nib = (raw >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK;
     lim = (nib + 1) * FX32_CONST(100) + FX32_CONST(200);
     if (y > lim)
         return;
@@ -271,7 +287,7 @@ void daPicGate_c::BuildNormals() {
             n.z >>= 1;
             VEC_Normalize(&n, &n);
             p->normal =
-                (n.x >> 3 & 0x3ff) | ((n.y >> 3 & 0x3ff) << 10) | ((n.z >> 3 & 0x3ff) << 20);
+                (n.x >> 3 & PIC_GATE_NORMAL_COMPONENT_MASK) | ((n.y >> 3 & PIC_GATE_NORMAL_COMPONENT_MASK) << 10) | ((n.z >> 3 & PIC_GATE_NORMAL_COMPONENT_MASK) << 20);
             p += 1;
         }
     }
@@ -286,7 +302,7 @@ void daPicGate_c::FlattenFrame() {
         if (e->pos.x == 0 || e->pos.x == ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * FX32_CONST(100) ||
             e->pos.y == 0 || e->pos.y == ((unsigned char)((param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * PIC_GATE_CELL_SIZE) {
             e->pos.z = 0;
-            mCells[i].normal = 0x1ff00000;
+            mCells[i].normal = PIC_GATE_NORMAL_FLAT_PACKED;
         }
     }
 }
@@ -309,7 +325,7 @@ s32 daPicGate_c::RippleHeight(s32 r6) {
         {
             /* Frames per cycle, then distance per frame: past the
                wavefront the picture is still flat. */
-            int a = 0xffff / wave->phaseStep;
+            int a = PIC_GATE_PHASE_CYCLE / wave->phaseStep;
             int b = wave->wavelength / a;
             if (r6 > b * (wave->duration - r4))
                 return 0;
@@ -341,7 +357,7 @@ s32 daPicGate_c::WaveAmplitude(s32 n) {
 /* The wave's phase at distance dist from the origin: dist * 0xffff /
  * wavelength, 4.12 fixed-point, minus the running phase mWavePhase. */
 s32 daPicGate_c::WavePhase(s32 dist) {
-    fx32 speed = FX_Div(0xffff, mWaveParams->wavelength);
+    fx32 speed = FX_Div(PIC_GATE_PHASE_CYCLE, mWaveParams->wavelength);
     int result = FX_MUL(dist, speed);
     s16 cur = mWavePhase;
     return (s16)(result - cur);
@@ -376,23 +392,23 @@ void daPicGate_c::BeginWave(s32 a1, s32 a2, s32 a3) {
     UpdateCellDistances();
     m8 = param1;
     r0 = 0;
-    if ((unsigned char)((m8 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1) {
+    if ((unsigned char)((m8 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == PIC_GATE_STATE_CONTINUOUS_RIPPLE) {
         f = ((m8 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK);
-        if (f == 4)
-            r0 = 12;
-        else if (f == 7)
-            r0 = 13;
+        if (f == PIC_GATE_KIND_OWN_WAVE)
+            r0 = PIC_GATE_WAVE_ROW_KIND_A;
+        else if (f == PIC_GATE_KIND_TRANSLUCENT)
+            r0 = PIC_GATE_WAVE_ROW_KIND_B;
     } else {
         switch ((unsigned char)(m8 & PIC_GATE_PARAM_WIDTH_MASK) + 1) {
-        case 3: r0 = 0; break;
-        case 4: r0 = 1; break;
-        case 5: r0 = 2; break;
-        case 6: r0 = 3; break;
-        case 7: r0 = 4; break;
-        case 16: r0 = 5; break;
+        case 3: r0 = 0; break; /* 3 cells across: wave row 0 */
+        case 4: r0 = 1; break; /* 4 cells: row 1 */
+        case 5: r0 = 2; break; /* 5 cells: row 2 */
+        case 6: r0 = 3; break; /* 6 cells: row 3 */
+        case 7: r0 = 4; break; /* 7 cells: row 4 */
+        case 16: r0 = 5; break; /* 16 cells: row 5 */
         }
         if (a3 != 0)
-            r0 += 6;
+            r0 += PIC_GATE_NUM_FRONT_WAVE_ROWS;
     }
     mWaveParams = &sWaveParamsByShape[r0];
     mWaveTimer = mWaveParams->duration;
@@ -442,7 +458,7 @@ void daPicGate_c::DrawFlat() {
     G3_Scale(FX32_CONST(32), FX32_CONST(32), FX32_CONST(32));
     G3_Begin(GX_BEGIN_QUADS);
 
-    for (i = 0, p = mCorners; i < 4; i++, p++) {
+    for (i = 0, p = mCorners; i < PIC_GATE_NUM_CORNERS; i++, p++) {
         REG_TEXCOORD = p->texCoord;
         REG_NORMAL = p->normal;
         G3_Vtx(p->pos.x >> 8, p->pos.y >> 8, p->pos.z >> 8);
@@ -515,7 +531,7 @@ void daPicGate_c::DrawRippleEnvMapped() {
         struct Ov080Mat *m3 = (struct Ov080Mat *)mTexRecord;
         G3_TexPlttBase(m3->pltAddr, (GXTexFmt)PIC_GATE_TEX_FORMAT(m3->param));
     }
-    REG_POLYGON_ATTR = 0x01000088 | ((((u8)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK)) == 7) ? 0x14 : 0x1f) << 16;
+    REG_POLYGON_ATTR = PIC_GATE_POLYGON_ATTR_RIPPLE | ((((u8)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK)) == PIC_GATE_KIND_TRANSLUCENT) ? PIC_GATE_ALPHA_TRANSLUCENT : PIC_GATE_ALPHA_OPAQUE) << 16;
     G3_Scale(FX32_CONST(16), FX32_CONST(16), FX32_CONST(16));
 
     for (i = 0; i < mCols - 1; i++) {

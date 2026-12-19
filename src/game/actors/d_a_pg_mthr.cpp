@@ -54,6 +54,16 @@ enum d_a_pg_mthr_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define PG_MTHR_SHADOW_ALPHA 15
+#define PG_MTHR_TURN_RATE 0x514 /* ApproachLinear step of its yaw toward the player, angle units per frame */
+#define PG_MTHR_LOOK_RATE 0x250 /* ... of its head toward the look target */
+#define PG_MTHR_FOOT_FRAME_A 9 /* walk-animation frames on which a foot comes down */
+#define PG_MTHR_FOOT_FRAME_B 0x15
+#define PG_MTHR_CRY_FRAME_A 0x10 /* frames of the idle animation on which it calls out */
+#define PG_MTHR_CRY_FRAME_B 0x25
+#define PG_MTHR_STAR_PARAM_NO_MARKER 0x40 /* the star's param1 flag: spawned without a map marker, ORed with the slot */
+#define TALK_STEP_TURN_AND_SPEAK 1 /* mTalkStep: faces the player, then shows its message */
+#define TALK_STEP_WAIT_END 2 /* ...then gives the star (own baby) and lets go once the talk ends */
+#define TALK_STEP_COOLDOWN 3 /* ...then waits mTalkTimer frames */
 
 /* sPgMthrStates indices: the state ChangeState installs. */
 #define STATE_STAND 0
@@ -232,7 +242,7 @@ int daPgMthr_c::StateStandUpdate() {
     UpdateFloorAndWalls(&mWithMeshClsn);
     if (mGaveStar == 0 && mHoldingBaby == 0) {
         unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 16;
-        if (frame == 0x10 || frame == 0x25)
+        if (frame == PG_MTHR_CRY_FRAME_A || frame == PG_MTHR_CRY_FRAME_B)
             PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
     }
     return 1;
@@ -258,8 +268,8 @@ int daPgMthr_c::StateTalkUpdate() {
             ChangeState(STATE_STAND);
         }
         break;
-    case 1:
-        if (ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mPlayer->mPos), 0x514)) {
+    case TALK_STEP_TURN_AND_SPEAK:
+        if (ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mPlayer->mPos), PG_MTHR_TURN_RATE)) {
             Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
             Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
             Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(768), -FX32_CONST(1152));
@@ -275,21 +285,21 @@ int daPgMthr_c::StateTalkUpdate() {
             }
         }
         break;
-    case 2:
+    case TALK_STEP_WAIT_END:
         if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             if (mMessageId == MSG_OWN_BABY) {
                 unsigned starParam;
                 unsigned char slot;
                 mGaveStar = 1;
                 slot = (unsigned char)(param1 & PG_MTHR_SLOT_PARAM_MASK);
-                starParam = slot | 0x40;
+                starParam = slot | PG_MTHR_STAR_PARAM_NO_MARKER;
                 dActor_c::Spawn(ACTOR_POWER_STAR, starParam, mPos, 0, mAreaId, -1);
             }
             mPlayer->DropActor();
             mTalkStep++;
         }
         break;
-    case 3:
+    case TALK_STEP_COOLDOWN:
         if (!DecIfAbove0_Byte(&mTalkTimer))
             ChangeState(STATE_STAND);
         break;
@@ -297,7 +307,7 @@ int daPgMthr_c::StateTalkUpdate() {
     TurnHeadToward((char *)mPlayer);
     if (mGaveStar == 0 && mHoldingBaby == 0) {
         unsigned frame = ((unsigned)mAnmModel.currFrame << 4) >> 0x10;
-        if (frame == 0x10 || frame == 0x25)
+        if (frame == PG_MTHR_CRY_FRAME_A || frame == PG_MTHR_CRY_FRAME_B)
             PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
     }
     return 1;
@@ -315,13 +325,13 @@ int daPgMthr_c::StateFollowEnter() {
 }
 
 int daPgMthr_c::StateFollowUpdate() {
-    ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mPlayer->mPos), 0x514);
+    ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mPlayer->mPos), PG_MTHR_TURN_RATE);
     mPrevAngle.y = mAngle.y;
     UpdatePos(&mdCcAc_c);
     UpdateFloorAndWalls(&mWithMeshClsn);
     TurnHeadToward((char *)mPlayer);
     unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
-    if (frame == 9 || frame == 0x15)
+    if (frame == PG_MTHR_FOOT_FRAME_A || frame == PG_MTHR_FOOT_FRAME_B)
         PlayBank3SoundAt(NCS_SE_SCT_LPN_WALK, &mCamSpacePos);
     int holding;
     if (mPlayer->param1 == CHAR_YOSHI)
@@ -432,8 +442,8 @@ void daPgMthr_c::TurnHeadToward(char *b) {
         delta = 0;
     }
 
-    ApproachLinear(mLookAngY, delta, 0x250);
-    ApproachLinear(mLookAngX, vert, 0x250);
+    ApproachLinear(mLookAngY, delta, PG_MTHR_LOOK_RATE);
+    ApproachLinear(mLookAngX, vert, PG_MTHR_LOOK_RATE);
 }
 
 void daPgMthr_c::BeginTalk(daPly_c *who, dActor_c *held) {

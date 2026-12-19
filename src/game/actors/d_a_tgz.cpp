@@ -57,6 +57,15 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define TGZ_SHADOW_ALPHA 15
+#define TGZ_GROUND_PROBE_HEIGHT FX32_CONST(200) /* the ground probe starts this far above it */
+#define TGZ_TUMBLE_SPEED 0x4e20 /* mAngle.x advance per frame while it tumbles after a hit */
+#define TGZ_DROP_BOUNCE_PERCENT 60 /* the knocked-away and spit-out bounces keep this share of the fall speed */
+#define TGZ_KNOCKBACK_BOUNCE_PERCENT 50 /* the knockback bounce keeps this share */
+#define TGZ_PERCENT 100
+#define TGZ_DROWN_DEPTH FX32_CONST(200) /* it disappears this far below the water surface */
+#define TGZ_TURN_RATE 0x64 /* ApproachLinear step of its yaw toward mTurnTarget, angle units per frame */
+#define TGZ_WALK_SPEED 0x1b33 /* mHorzSpeed once it starts walking: ~1.7 units per frame */
+#define TGZ_PROFILE_FLAG_10000000 0x10000000 /* profile-authored mFlags bit (consumer not recovered), set when it lands from the spit state */
 
 #pragma defer_codegen off
 
@@ -177,7 +186,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
         {
             int actorY = this->mPos.y;
             int pz = this->mPos.z;
-            int py = actorY + 0xc8000;
+            int py = actorY + TGZ_GROUND_PROBE_HEIGHT;
             pos.x = this->mPos.x;
             pos.y = py;
             pos.z = pz;
@@ -339,7 +348,7 @@ void daTgz_c::UpdateModelMatrix() {
     int b = 1;
     Matrix4x3 *m;
     if (v != 0)
-        b = (v == 4);
+        b = (v == STATE_SPIT);
     if (b)
         m = &this->mModel.mat4x3;
     else
@@ -415,7 +424,7 @@ int daTgz_c::St_Spit_Main() {
     int x, y, z;
     int d;
 
-    mAngle.x = mAngle.x + 0x4e20;
+    mAngle.x = mAngle.x + TGZ_TUMBLE_SPEED;
 
     if (mHorzSpeed >= mWithMeshClsn.mRadius || mSpeed.y >= mWithMeshClsn.mRadius)
         dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
@@ -423,7 +432,7 @@ int daTgz_c::St_Spit_Main() {
         dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
 
     if (mWithMeshClsn.JustHitGround()) {
-        mSpeed.y = mSpeed.y * -0x3c / 100;
+        mSpeed.y = mSpeed.y * -TGZ_DROP_BOUNCE_PERCENT / TGZ_PERCENT;
         if (mSpeed.y > FX32_CONST(8)) {
             x = mPos.x;
             y = mPos.y + FX32_CONST(40);
@@ -547,7 +556,7 @@ int daTgz_c::St_Knockback_Main() {
 
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
     if (mWithMeshClsn.JustHitGround() != 0)
-        mSpeed.y = mSpeed.y * -50 / 100;
+        mSpeed.y = mSpeed.y * -TGZ_KNOCKBACK_BOUNCE_PERCENT / TGZ_PERCENT;
     else if (mWithMeshClsn.IsOnGround() != 0) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
@@ -561,7 +570,7 @@ int daTgz_c::St_Knockback_Main() {
     else
         v = 0;
 
-    if (v < -0xc8000) {
+    if (v < -TGZ_DROWN_DEPTH) {
         PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
@@ -591,7 +600,7 @@ int daTgz_c::St_Knockback_Init() {
 /* State 1 update: walk, turning toward mTurnTarget, until the timer expires. */
 int daTgz_c::St_Walk_Main() {
     int d;
-    ApproachLinear(mAngle.y, mTurnTarget, 0x64);
+    ApproachLinear(mAngle.y, mTurnTarget, TGZ_TURN_RATE);
     mPrevAngle.y = mAngle.y;
     mAnmModel.dExtFrameCtrl_c::Advance();
     this->HandlePlayerCollision();
@@ -620,7 +629,7 @@ void daTgz_c::St_Walk_Init() {
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mWithMeshClsn.SetHeight(FX32_CONST(40));
-    mHorzSpeed = 0x1b33;
+    mHorzSpeed = TGZ_WALK_SPEED;
     mTurnTarget = RandomIntInternal(&gActorRng.value);
     mActionTimer = RandomIntInternal(&gActorRng.value);
     mState = STATE_WALK;
@@ -633,7 +642,7 @@ int daTgz_c::St_Spin_Main() {
     int x, y, z;
     Vector3 vec;
 
-    mAngle.x = mAngle.x + 0x4e20;
+    mAngle.x = mAngle.x + TGZ_TUMBLE_SPEED;
     UpdatePos(&mdCcAc_c);
     this->HandlePlayerCollisionSpinning();
     mWithMeshClsn.SetLimMovFlag();
@@ -658,7 +667,7 @@ int daTgz_c::St_Spin_Main() {
     mInWater = underwater;
 
     if (mWithMeshClsn.JustHitGround()) {
-        mSpeed.y = (mSpeed.y * -0x3c) / 100;
+        mSpeed.y = (mSpeed.y * -TGZ_DROP_BOUNCE_PERCENT) / TGZ_PERCENT;
         d = mWaterY ? mPos.y - mWaterY : 0;
         if (d < -FX32_CONST(200)) {
             PoofDust();
@@ -670,7 +679,7 @@ int daTgz_c::St_Spin_Main() {
             mAngle.y = mPrevAngle.y;
             mAngle.z = mPrevAngle.z;
             mWithMeshClsn.ClearLimMovFlag();
-            mFlags |= 0x10000000u;
+            mFlags |= TGZ_PROFILE_FLAG_10000000;
             this->SetState(STATE_WALK);
         } else {
             x = mPos.x;
@@ -732,7 +741,7 @@ int daTgz_c::Render()
     if (IsInYoshiMouth(this))
         return 1;
     int s = mState;
-    if (s == 0 || s == 4)
+    if (s == STATE_SPIN || s == STATE_SPIT)
         mModel.Render(0);
     else
         mAnmModel.Render(0);

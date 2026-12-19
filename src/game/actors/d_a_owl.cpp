@@ -68,6 +68,12 @@ int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 
 /* Opacity (0..31) of the drop shadow. */
 #define OWL_SHADOW_ALPHA 15
+#define OWL_FLAP_FRAME 2 /* the wing-beat sound plays while the fly animation is at or before this frame */
+#define OWL_GRIP_FLAP_FRAMES 10 /* mStateTimer set while a rider holds on: frames the glide sound is held off */
+#define OWL_TURN_DIVISOR 0xa /* ApproachAngle divisor of its yaw and pitch */
+#define OWL_WANDER_RANDOM_MASK 0x3f /* hover wander time is OWL_UPDATE_HOVER_STATE_TIMER_FRAMES plus this much random */
+#define OWL_BOB_PHASE_STEP 0x200 /* mOwlScratch advance per frame: phase of the hover bob */
+#define OWL_BOB_AMPLITUDE FX32_CONST(100) /* height of the hover bob (a sine of the phase times this) */
 
 /* One BSS state: two pointer-to-member constants, copied by the initializer. */
 struct OwlState {
@@ -226,22 +232,22 @@ int daOwl_c::UpdateCarrying() {
     }
 
     if (OWL_TIMER(this) != 0) {
-        if (mOwlScratch == 0 && OWL_FRAME(this) <= 2) {
+        if (mOwlScratch == 0 && OWL_FRAME(this) <= OWL_FLAP_FRAME) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_OWL, &mCamSpacePos);
             mOwlScratch = 1;
         } else {
-            if (OWL_FRAME(this) > 2)
+            if (OWL_FRAME(this) > OWL_FLAP_FRAME)
                 mOwlScratch = 0;
         }
     }
 
     rider = mRider;
     if (rider != 0 && (rider)->GetOwlGripState() == 1) {
-        OWL_TIMER(this) = 0xa;
+        OWL_TIMER(this) = OWL_GRIP_FLAP_FRAMES;
         mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
-    ApproachAngle(&mPrevAngle.x, 0, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, 0, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
     if (mWithMeshClsn.IsOnWall() != 0 || dBgCh_Actr_IsOnCeiling(&mWithMeshClsn) != 0) {
         rider = mRider;
@@ -305,11 +311,11 @@ int daOwl_c::UpdateHover() {
         mWanderAngleY = Vec3_HorzAngle(&mPos, &mAnchor);
     } else if (OWL_TIMER(this) == 0) {
         mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 12);
-        mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
+        mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & OWL_WANDER_RANDOM_MASK) + OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
     }
 
-    ApproachAngle(&mPrevAngle.y, mWanderAngleY, 0xa, DEG(2.8125), DEG(1.40625));
-    ApproachAngle(&mPrevAngle.x, 0, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mWanderAngleY, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, 0, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
     /* The forward step rotated into the speed, and a zero vector nothing
        reads. Without it the function is 0x230 of 0x23c.
@@ -317,8 +323,8 @@ int daOwl_c::UpdateHover() {
     Vector3 step(0, 0, FX32_CONST(5));
     Vector3 unused(0, 0, 0);
 
-    mOwlScratch += 0x200;
-    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mOwlScratch >> 4), 0x64000), FX32_CONST(3));
+    mOwlScratch += OWL_BOB_PHASE_STEP;
+    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mOwlScratch >> 4), OWL_BOB_AMPLITUDE), FX32_CONST(3));
 
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     MTX_MultVec43(&step, &gScratchMtx, &mSpeed);
@@ -330,7 +336,7 @@ int daOwl_c::UpdateHover() {
 int daOwl_c::EnterHover() {
     mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
-    mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
+    mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & OWL_WANDER_RANDOM_MASK) + OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
     mAnimSpeed = FX32_ONE;
     return 1;
 }
@@ -350,13 +356,13 @@ int daOwl_c::UpdateTalk() {
     w.x = v.x;
     w.y = v.y;
     w.z = v.z;
-    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &w), 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &w), OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     Vector3 u;
     v.y += FX32_CONST(200);
     u.x = v.x;
     u.y = v.y;
     u.z = v.z;
-    ApproachAngle(&mPrevAngle.x, Vec3_VertAngle(&mPos, &u), 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, Vec3_VertAngle(&mPos, &u), OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     if (mTalkTarget->GetTalkState() < 0) {
         mTalkState = TALK_DONE;
         ChangeState(OWL_STATE_HOVER);
