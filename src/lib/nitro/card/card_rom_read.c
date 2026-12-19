@@ -128,13 +128,13 @@ typedef struct {
     u32 src;
     u32 dst;
     u32 ctrl;
-} DmaCh;
+} dma_ch;
 
 static void CARDi_SetCardDma(void)
 {
     CARDiCommon* const c = &cardi_common;
     CARDRomStat* const p = &rom_stat;
-    DmaCh* ch = (DmaCh*)(REG_DMA0SAD_ADDR + c->dma * sizeof(DmaCh));
+    dma_ch* ch = (dma_ch*)(REG_DMA0SAD_ADDR + c->dma * sizeof(dma_ch));
     ch->src = REG_CARD_DATA_ADDR;
     ch->dst = c->dst;
     ch->ctrl = 0xaf000001;

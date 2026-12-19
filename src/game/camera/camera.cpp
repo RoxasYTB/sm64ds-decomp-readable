@@ -777,7 +777,7 @@ int dCamera_c::Behavior()
         else
             weather = -1;
         if (weather >= 0) {
-            MTX_MultVec43(&CAM_SPACE_CAM_POS_ASR_3, &g_inv_view_mtx, &weather_pos);
+            MTX_MultVec43(&g_cam_space_cam_pos_asr_3, &g_inv_view_mtx, &weather_pos);
             vec3_lsl_in_place(&weather_pos, CAM_VIEW_SCALE_SHIFT);
             int flag;
             if (weather != WEATHER_PTCL_RAIN)
@@ -858,7 +858,7 @@ int dCamera_c::Render()
         s32 flags = m_flags;
         if (!(flags & CAM_FLAG_SCRIPT_HOLD)) {
             if ((u8*)m_mode == &s_camera_mode_inside_cannon) {
-                OAM::Render(
+                g_oam::Render(
                         0,
                         &s_cannon_reticle_sprite,
                         CAM_SCREEN_CENTER_X,
@@ -875,7 +875,7 @@ int dCamera_c::Render()
                 );
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {
-                    OAM::Render(
+                    g_oam::Render(
                             0,
                             g_camera_turn_arrows[0],
                             CAM_TURN_ARROW_LEFT_X,
@@ -889,7 +889,7 @@ int dCamera_c::Render()
                     );
                 }
                 if (m_flags & CAM_FLAG_TURN_RIGHT) {
-                    OAM::Render(
+                    g_oam::Render(
                             0,
                             g_camera_turn_arrows[1],
                             CAM_TURN_ARROW_RIGHT_X,
@@ -934,15 +934,15 @@ int dCamera_c::Render()
 
     G3_ViewPort(m_viewport[0], m_viewport[1], m_viewport[2], m_viewport[3]);
 
-    s32 scaleW;
+    s32 scale_w;
     if (g_current_sublevel == SUBLEVEL_KOOPA3_BOSS) {
-        scaleW = CAM_SCALE_W_BOSS;
+        scale_w = CAM_SCALE_W_BOSS;
     } else {
-        scaleW = g_debug_settings[0x44 / 4];
+        scale_w = g_debug_settings[0x44 / 4];
     }
 
     G3i_PerspectiveW_(
-            FX_SinIdx((u16)fov >> 4), FX_CosIdx((u16)fov >> 4), m_aspect, m_near, m_far, scaleW, 1, 0
+            FX_SinIdx((u16)fov >> 4), FX_CosIdx((u16)fov >> 4), m_aspect, m_near, m_far, scale_w, 1, 0
     );
 
     to_camera_units(target);

@@ -98,7 +98,7 @@ void matrix4_x3_from_rotation_xyz_ext(Matrix4x3* m, int x, int y, int z)
     if (z != 0)
         matrix4_x3_from_rotation_z(m, z);
     else
-        *m = IDENTITY_MATRIX4X3;
+        *m = g_identity_matrix4x3;
     if (y != 0) {
         matrix4_x3_from_rotation_y(&rot, y);
         MTX_Concat43(&rot, m, m);
@@ -115,7 +115,7 @@ void matrix4_x3_from_rotation_zxy_ext(Matrix4x3* m, int x, int y, int z)
     if (y != 0)
         matrix4_x3_from_rotation_y(m, y);
     else
-        *m = IDENTITY_MATRIX4X3;
+        *m = g_identity_matrix4x3;
     if (x != 0) {
         matrix4_x3_from_rotation_x(&rot, x);
         MTX_Concat43(&rot, m, m);

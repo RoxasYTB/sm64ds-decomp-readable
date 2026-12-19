@@ -1168,7 +1168,7 @@ void dScMgTeresa_c::reveal_draw()
 {
     if (m_reveal[0].visible == 0)
         return;
-    OAM::Render(
+    g_oam::Render(
             0,
             s_teresa_reveal_sprites[m_reveal[0].sprite],
             m_reveal[0].x >> 12,
@@ -1638,7 +1638,7 @@ void dScMgTeresa_c::draw_boos()
 
             if (translucent != 0)
                 mode = 1;
-            OAM::Render(
+            g_oam::Render(
                     1, (struct OamAttr*)frames[idx], x, y, -1, priority, FX32_CONST(1), FX32_CONST(1), 0, mode
             );
         }

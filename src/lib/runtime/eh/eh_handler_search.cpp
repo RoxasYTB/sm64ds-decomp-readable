@@ -14,7 +14,7 @@ extern "C" int __throw_catch_compare(const u8* throwtype, const u8* catchtype, i
 extern unsigned char EH_NextAction(struct ActionWalk* c);
 
 struct ExCatchBlock {
-    int mCatchType;
+    int m_catch_type;
     int mPCOffset;
     int mCatchInfoRef;
 };
@@ -26,19 +26,19 @@ u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
 
     buf.iterator = src->iterator;
     buf.unknown_14 = src->unknown_14;
-    buf.mThrow = *this;
+    buf.m_throw = *this;
 
     state = buf.CurrentAction();
 
     for (;; state = EH_NextAction(&buf)) {
         switch (state) {
             case EH_ACTION_CATCH_BLOCK: {
-                ExCatchBlock catchBlock;
+                ExCatchBlock catch_block;
                 u8* cur = buf.iterator.mAction;
-                catchBlock.mCatchType = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
-                u8* p = ReadUnsignedVarInt(cur + 5, &catchBlock.mPCOffset);
-                p = ReadSignedVarInt(p, &catchBlock.mCatchInfoRef);
-                if (!__throw_catch_compare((u8*)this->mThrowType, (u8*)catchBlock.mCatchType, flag)) {
+                catch_block.m_catch_type = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
+                u8* p = ReadUnsignedVarInt(cur + 5, &catch_block.mPCOffset);
+                p = ReadSignedVarInt(p, &catch_block.mCatchInfoRef);
+                if (!__throw_catch_compare((u8*)this->mThrowType, (u8*)catch_block.m_catch_type, flag)) {
                     continue;
                 }
                 break;

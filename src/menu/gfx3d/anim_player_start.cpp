@@ -1,10 +1,10 @@
 #include "menu/gfx3d/menu_model.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Ov007AnimPlayer::Start(int anim, int loopMode, int frameCount, int start_frame, int speed)
+void Ov007AnimPlayer::Start(int anim, int loop_mode, int frameCount, int start_frame, int speed)
 {
     state = 0;
-    this->loopMode = loopMode;
+    this->loop_mode = loop_mode;
     prev_anim = this->anim;
     this->anim = anim;
     frame = (short)start_frame;

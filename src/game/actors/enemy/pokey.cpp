@@ -144,7 +144,7 @@ int daSanbo_c::init_resources()
     }
 
     change_state(STATE_LEADER);
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
     update_model_and_shadow();
     return 1;
 }

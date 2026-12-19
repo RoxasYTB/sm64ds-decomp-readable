@@ -2073,9 +2073,9 @@ void initialize_asset_handle_table(void)
     unsigned char saved_timer_state = watchdog_suspend(&g_watchdog);
     alloc_asset_handle_table(ASSET_HANDLE_COUNT);
 
-    OSThread* currentThread = OSi_ThreadInfo.current;
-    unsigned int saved_priority = OS_GetThreadPriority(currentThread);
-    OS_SetThreadPriority(currentThread, ASSET_LOOKUP_PRIORITY);
+    OSThread* current_thread = OSi_ThreadInfo.current;
+    unsigned int saved_priority = OS_GetThreadPriority(current_thread);
+    OS_SetThreadPriority(current_thread, ASSET_LOOKUP_PRIORITY);
 
     int handle;
     for (handle = 0; handle < ASSET_HANDLE_COUNT; handle++) {
@@ -2085,7 +2085,7 @@ void initialize_asset_handle_table(void)
         }
     }
 
-    OS_SetThreadPriority(currentThread, saved_priority);
+    OS_SetThreadPriority(current_thread, saved_priority);
 
     watchdog_reset_base(&g_watchdog);
     watchdog_set_suspended(&g_watchdog, saved_timer_state);

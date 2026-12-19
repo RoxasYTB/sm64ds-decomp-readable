@@ -652,7 +652,7 @@ int daBook_c::init_resources()
     if (m_model.set_file((BMDFile*)g_nom_book_model_file.file_ptr, 1, -1) == 0)
         return 0;
 
-    m_shadow_mat = IDENTITY_MATRIX4X3;
+    m_shadow_mat = g_identity_matrix4x3;
     m_uses_anm_model = 0;
     m_angle.y += DEG(180);
     m_uniform_scale = FX32_CONST(0.5);

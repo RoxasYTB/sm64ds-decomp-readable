@@ -44,7 +44,7 @@ typedef union {
     } e;
     u32 raw;
     u16 halfs[2];
-} SPITpData;
+} spi_tp_data;
 
 #define GX_LCD_SIZE_X 256
 #define GX_LCD_SIZE_Y 192
@@ -59,11 +59,11 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err);
 typedef struct {
     s32 x0;
     s32 xDotSize;
-    s32 xDotSizeInv;
+    s32 x_dot_size_inv;
     s32 y0;
     s32 yDotSize;
-    s32 yDotSizeInv;
-} TPiCalibrateParam;
+    s32 y_dot_size_inv;
+} t_pi_calibrate_param;
 
 static struct {
     TPRecvCallback callback;
@@ -72,7 +72,7 @@ static struct {
     u16 frequence;
     TPData* samplingBufs;
     u16 bufSize;
-    TPiCalibrateParam calibrate;
+    t_pi_calibrate_param calibrate;
     u16 calibrate_flg;
     vu16 state;
     vu16 err_flg;
@@ -93,7 +93,7 @@ static inline BOOL TPi_SamplingNow(void)
     return TRUE;
 }
 
-static inline BOOL TPi_AutoSamplingOn(u16 vCount, u8 frequency)
+static inline BOOL TPi_AutoSamplingOn(u16 v_count, u8 frequency)
 {
     if (0 > PXI_SendWordByFifo(
                 PXI_FIFO_TAG_TOUCHPANEL,
@@ -105,7 +105,7 @@ static inline BOOL TPi_AutoSamplingOn(u16 vCount, u8 frequency)
     }
 
     if (0 > PXI_SendWordByFifo(
-                PXI_FIFO_TAG_TOUCHPANEL, SPI_PXI_END_BIT | (1 << SPI_PXI_INDEX_SHIFT) | vCount, 0
+                PXI_FIFO_TAG_TOUCHPANEL, SPI_PXI_END_BIT | (1 << SPI_PXI_INDEX_SHIFT) | v_count, 0
         )) {
         return FALSE;
     }
@@ -135,7 +135,7 @@ static inline BOOL TPi_SetupStability(u8 retry, u16 range)
 
 static inline void TPi_CopyTpFromSystemWork(TPData* result)
 {
-    SPITpData spi_tp;
+    spi_tp_data spi_tp;
 
     spi_tp.halfs[0] = *(u16*)(&(OS_GetSystemWork()->touch_panel[0]));
     spi_tp.halfs[1] = *(u16*)(&(OS_GetSystemWork()->touch_panel[2]));
@@ -303,13 +303,13 @@ void TP_SetCalibrateParam(const TPCalibrateParam* param)
 
     tpState.calibrate.x0 = param->x0;
     tpState.calibrate.xDotSize = param->xDotSize;
-    tpState.calibrate.xDotSizeInv = CP_GetDivResult32();
+    tpState.calibrate.x_dot_size_inv = CP_GetDivResult32();
 
     CP_SetDiv32_32(TP_DIV_ONE, param->yDotSize);
 
     tpState.calibrate.y0 = param->y0;
     tpState.calibrate.yDotSize = param->yDotSize;
-    tpState.calibrate.yDotSizeInv = CP_GetDivResult32();
+    tpState.calibrate.y_dot_size_inv = CP_GetDivResult32();
 
     OS_RestoreInterrupts(enabled);
 
@@ -477,7 +477,7 @@ u32 TP_CalcCalibrateParam(
 
 void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
 {
-    TPiCalibrateParam* cal;
+    t_pi_calibrate_param* cal;
 
     enum {
         MAX_X = GX_LCD_SIZE_X - 1,
@@ -501,7 +501,7 @@ void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
     }
 
     disp->x
-            = ((((u64)(raw->x << TP_CALIBRATE_ORIGIN_SCALE_SHIFT) - cal->x0) * cal->xDotSizeInv)
+            = ((((u64)(raw->x << TP_CALIBRATE_ORIGIN_SCALE_SHIFT) - cal->x0) * cal->x_dot_size_inv)
                >> (TP_CALIBRATE_DOT_INV_SCALE_SHIFT + TP_CALIBRATE_ORIGIN_SCALE_SHIFT));
 
     if ((s16)disp->x < 0) {
@@ -511,7 +511,7 @@ void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
     }
 
     disp->y
-            = ((((u64)(raw->y << TP_CALIBRATE_ORIGIN_SCALE_SHIFT) - cal->y0) * cal->yDotSizeInv)
+            = ((((u64)(raw->y << TP_CALIBRATE_ORIGIN_SCALE_SHIFT) - cal->y0) * cal->y_dot_size_inv)
                >> (TP_CALIBRATE_DOT_INV_SCALE_SHIFT + TP_CALIBRATE_ORIGIN_SCALE_SHIFT));
 
     if ((s16)disp->y < 0) {

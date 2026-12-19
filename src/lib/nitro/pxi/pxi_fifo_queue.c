@@ -19,19 +19,19 @@ typedef int BOOL;
 
 #define REG_PXI_INTF_OFFSET 0x180
 #define REG_PXI_INTF_ADDR (HW_REG_BASE + REG_PXI_INTF_OFFSET)
-#define reg_PXI_INTF (*(vu16 *)REG_PXI_INTF_ADDR)
+#define reg_pxi_intf (*(vu16 *)REG_PXI_INTF_ADDR)
 
 #define REG_PXI_FIFO_CNT_OFFSET 0x184
 #define REG_PXI_FIFO_CNT_ADDR (HW_REG_BASE + REG_PXI_FIFO_CNT_OFFSET)
-#define reg_PXI_FIFO_CNT (*(vu16 *)REG_PXI_FIFO_CNT_ADDR)
+#define reg_pxi_fifo_cnt (*(vu16 *)REG_PXI_FIFO_CNT_ADDR)
 
 #define REG_PXI_SEND_FIFO_OFFSET 0x188
 #define REG_PXI_SEND_FIFO_ADDR (HW_REG_BASE + REG_PXI_SEND_FIFO_OFFSET)
-#define reg_PXI_SEND_FIFO (*(vu32 *)REG_PXI_SEND_FIFO_ADDR)
+#define reg_pxi_send_fifo (*(vu32 *)REG_PXI_SEND_FIFO_ADDR)
 
 #define REG_PXI_RECV_FIFO_OFFSET 0x100000
 #define REG_PXI_RECV_FIFO_ADDR (HW_REG_BASE + REG_PXI_RECV_FIFO_OFFSET)
-#define reg_PXI_RECV_FIFO (*(vu32 *)REG_PXI_RECV_FIFO_ADDR)
+#define reg_pxi_recv_fifo (*(vu32 *)REG_PXI_RECV_FIFO_ADDR)
 
 #define REG_PXI_FIFO_CNT_E_MASK 0x8000
 #define REG_PXI_FIFO_CNT_ERR_MASK 0x4000
@@ -66,7 +66,7 @@ void PXI_InitFifo(void)
         OS_SetIrqFunction(OS_IE_SPFIFO_RECV, PXIi_HandlerRecvFifoNotEmpty);
         OS_EnableIrqMask(OS_IE_SPFIFO_RECV);
 
-        reg_PXI_FIFO_CNT
+        reg_pxi_fifo_cnt
                 = (REG_PXI_FIFO_CNT_SEND_CL_MASK | REG_PXI_FIFO_CNT_RECV_RI_MASK | REG_PXI_FIFO_CNT_E_MASK
                    | REG_PXI_FIFO_CNT_ERR_MASK);
 
@@ -75,14 +75,14 @@ void PXI_InitFifo(void)
             s32 c;
 
             for (i = 0;; i++) {
-                c = reg_PXI_INTF & PXI_INTF_RECV_MASK;
-                reg_PXI_INTF = (c << PXI_INTF_SEND_SHIFT);
+                c = reg_pxi_intf & PXI_INTF_RECV_MASK;
+                reg_pxi_intf = (c << PXI_INTF_SEND_SHIFT);
 
                 if (c == 0 && i > PXI_SYNC_STABLE_READS) {
                     break;
                 }
 
-                for (timeout = PXI_SYNC_TIMEOUT; (reg_PXI_INTF & PXI_INTF_RECV_MASK) == c; timeout--) {
+                for (timeout = PXI_SYNC_TIMEOUT; (reg_pxi_intf & PXI_INTF_RECV_MASK) == c; timeout--) {
                     if (timeout == 0) {
                         i = 0;
                         break;
@@ -131,18 +131,18 @@ static inline PXIFifoStatus PXIi_SetToFifo(u32 data)
 {
     OSIntrMode enabled;
 
-    if (reg_PXI_FIFO_CNT & REG_PXI_FIFO_CNT_ERR_MASK) {
-        reg_PXI_FIFO_CNT |= (REG_PXI_FIFO_CNT_E_MASK | REG_PXI_FIFO_CNT_ERR_MASK);
+    if (reg_pxi_fifo_cnt & REG_PXI_FIFO_CNT_ERR_MASK) {
+        reg_pxi_fifo_cnt |= (REG_PXI_FIFO_CNT_E_MASK | REG_PXI_FIFO_CNT_ERR_MASK);
         return PXI_FIFO_FAIL_SEND_ERR;
     }
 
     enabled = OS_DisableInterrupts();
-    if (reg_PXI_FIFO_CNT & REG_PXI_FIFO_CNT_SEND_FULL_MASK) {
+    if (reg_pxi_fifo_cnt & REG_PXI_FIFO_CNT_SEND_FULL_MASK) {
         OS_RestoreInterrupts(enabled);
         return PXI_FIFO_FAIL_SEND_FULL;
     }
 
-    reg_PXI_SEND_FIFO = data;
+    reg_pxi_send_fifo = data;
     OS_RestoreInterrupts(enabled);
     return PXI_FIFO_SUCCESS;
 }
@@ -151,18 +151,18 @@ static inline PXIFifoStatus PXIi_GetFromFifo(u32* data_buf)
 {
     OSIntrMode enabled;
 
-    if (reg_PXI_FIFO_CNT & REG_PXI_FIFO_CNT_ERR_MASK) {
-        reg_PXI_FIFO_CNT |= (REG_PXI_FIFO_CNT_E_MASK | REG_PXI_FIFO_CNT_ERR_MASK);
+    if (reg_pxi_fifo_cnt & REG_PXI_FIFO_CNT_ERR_MASK) {
+        reg_pxi_fifo_cnt |= (REG_PXI_FIFO_CNT_E_MASK | REG_PXI_FIFO_CNT_ERR_MASK);
         return PXI_FIFO_FAIL_RECV_ERR;
     }
 
     enabled = OS_DisableInterrupts();
-    if (reg_PXI_FIFO_CNT & REG_PXI_FIFO_CNT_RECV_EMP_MASK) {
+    if (reg_pxi_fifo_cnt & REG_PXI_FIFO_CNT_RECV_EMP_MASK) {
         OS_RestoreInterrupts(enabled);
         return PXI_FIFO_FAIL_RECV_EMPTY;
     }
 
-    *data_buf = reg_PXI_RECV_FIFO;
+    *data_buf = reg_pxi_recv_fifo;
     OS_RestoreInterrupts(enabled);
 
     return PXI_FIFO_SUCCESS;

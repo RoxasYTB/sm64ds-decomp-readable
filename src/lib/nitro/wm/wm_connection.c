@@ -151,32 +151,32 @@ WMErrCode WM_End(WMCallbackFunc callback)
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam* pparaBuf)
+WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam* ppara_buf)
 {
     WMErrCode result;
 
     result = WM_CheckStateEx(1, WM_STATE_IDLE);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
-    if (pparaBuf == NULL)
+    if (ppara_buf == NULL)
         return WM_ERRCODE_INVALID_PARAM;
-    if (pparaBuf->userGameInfoLength > 0) {
-        if (pparaBuf->userGameInfo == NULL)
+    if (ppara_buf->userGameInfoLength > 0) {
+        if (ppara_buf->userGameInfo == NULL)
             return WM_ERRCODE_INVALID_PARAM;
     }
-    if ((pparaBuf->parentMaxSize
-                 + (pparaBuf->KS_Flag ? WM_SIZE_KS_PARENT_DATA + WM_SIZE_MP_PARENT_PADDING : 0)
+    if ((ppara_buf->parentMaxSize
+                 + (ppara_buf->KS_Flag ? WM_SIZE_KS_PARENT_DATA + WM_SIZE_MP_PARENT_PADDING : 0)
          > WM_SIZE_MP_DATA_MAX)
-        || (pparaBuf->childMaxSize
-                    + (pparaBuf->KS_Flag ? WM_SIZE_KS_CHILD_DATA + WM_SIZE_MP_CHILD_PADDING : 0)
+        || (ppara_buf->childMaxSize
+                    + (ppara_buf->KS_Flag ? WM_SIZE_KS_CHILD_DATA + WM_SIZE_MP_CHILD_PADDING : 0)
             > WM_SIZE_MP_DATA_MAX))
         return WM_ERRCODE_INVALID_PARAM;
-    WmCheckParentParameter(pparaBuf);
+    WmCheckParentParameter(ppara_buf);
     WM_SetCallbackTable(WM_APIID_SET_P_PARAM, callback);
-    DC_StoreRange((void*)pparaBuf, sizeof(WMParentParam));
-    if (pparaBuf->userGameInfoLength > 0)
-        DC_StoreRange(pparaBuf->userGameInfo, pparaBuf->userGameInfoLength);
-    result = WM_SendCommand(WM_APIID_SET_P_PARAM, 1, (u32)pparaBuf);
+    DC_StoreRange((void*)ppara_buf, sizeof(WMParentParam));
+    if (ppara_buf->userGameInfoLength > 0)
+        DC_StoreRange(ppara_buf->userGameInfo, ppara_buf->userGameInfoLength);
+    result = WM_SendCommand(WM_APIID_SET_P_PARAM, 1, (u32)ppara_buf);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     return WM_ERRCODE_OPERATING;

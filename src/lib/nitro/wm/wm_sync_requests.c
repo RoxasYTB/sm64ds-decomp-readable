@@ -62,7 +62,7 @@ WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void* arg)
     return WM_ERRCODE_SUCCESS;
 }
 
-WMErrCode WM_ReadStatus(WMStatus* statusBuf)
+WMErrCode WM_ReadStatus(WMStatus* status_buf)
 {
     WMErrCode result;
     WMArm9Buf* p = WM_GetSystemWork();
@@ -71,11 +71,11 @@ WMErrCode WM_ReadStatus(WMStatus* statusBuf)
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
-    if (statusBuf == NULL)
+    if (status_buf == NULL)
         return WM_ERRCODE_INVALID_PARAM;
 
     DC_InvalidateRange(p->status, sizeof(WMStatus));
-    MI_CpuCopyFast(p->status, statusBuf, sizeof(WMStatus));
+    MI_CpuCopyFast(p->status, status_buf, sizeof(WMStatus));
 
     return WM_ERRCODE_SUCCESS;
 }
@@ -83,7 +83,7 @@ WMErrCode WM_ReadStatus(WMStatus* statusBuf)
 int WM_GetMPSendBufferSize(void)
 {
     WMErrCode result;
-    int maxSendSize;
+    int max_send_size;
     WMArm9Buf* p = WM_GetSystemWork();
 
     result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
@@ -95,16 +95,16 @@ int WM_GetMPSendBufferSize(void)
         return 0;
 
     DC_InvalidateRange(&(p->status->mp_maxSendSize), sizeof(u32));
-    maxSendSize = p->status->mp_maxSendSize;
+    max_send_size = p->status->mp_maxSendSize;
 
-    return ((maxSendSize + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1));
+    return ((max_send_size + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1));
 }
 
 int WM_GetMPReceiveBufferSize(void)
 {
     WMErrCode result;
     BOOL isParent;
-    int maxReceiveSize;
+    int max_receive_size;
     int maxEntry;
     WMArm9Buf* p = WM_GetSystemWork();
 
@@ -119,19 +119,19 @@ int WM_GetMPReceiveBufferSize(void)
     DC_InvalidateRange(&(p->status->aid), sizeof(u16));
     isParent = (p->status->aid == 0) ? TRUE : FALSE;
     DC_InvalidateRange(&(p->status->mp_maxRecvSize), sizeof(u16));
-    maxReceiveSize = p->status->mp_maxRecvSize;
+    max_receive_size = p->status->mp_maxRecvSize;
 
     if (isParent == TRUE) {
         DC_InvalidateRange(&(p->status->pparam.maxEntry), sizeof(u16));
         maxEntry = p->status->pparam.maxEntry;
         return (int)((sizeof(WMMpRecvHeader) - sizeof(WMMpRecvData)
-                      + ((sizeof(WMMpRecvData) + maxReceiveSize - WM_CDATA_SIZE + WM_MP_ENTRY_EXTRA)
+                      + ((sizeof(WMMpRecvData) + max_receive_size - WM_CDATA_SIZE + WM_MP_ENTRY_EXTRA)
                          * maxEntry)
                       + WM_BUF_ALIGN - 1)
                      & ~(WM_BUF_ALIGN - 1))
                 * 2;
     } else {
-        return (int)((sizeof(WMMpRecvBuf) + maxReceiveSize - WM_RECV_DATA_SIZE + WM_BUF_ALIGN - 1)
+        return (int)((sizeof(WMMpRecvBuf) + max_receive_size - WM_RECV_DATA_SIZE + WM_BUF_ALIGN - 1)
                      & ~(WM_BUF_ALIGN - 1))
                 * 2;
     }

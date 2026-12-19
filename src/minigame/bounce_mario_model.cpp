@@ -428,7 +428,7 @@ void dMgJump3DMario_c::Draw()
         mp[3] = 0;
         mtx.m11 = scale_y;
         mtx.m00 = scale_x;
-        OAM::Render(false, s_jump3_d_marker_sprite, screen[0], screen[1], -1, -1, &mtx);
+        g_oam::Render(false, s_jump3_d_marker_sprite, screen[0], screen[1], -1, -1, &mtx);
     }
 
     m_anm_model.Render(&s_jump3_d_mario_scale);

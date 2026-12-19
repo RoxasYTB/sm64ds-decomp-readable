@@ -400,7 +400,7 @@ void daWanwan2_c::update_body_and_link_matrices()
     drop_shadow_rad_height(
             m_shadow_model, m_anm_model.mat4x3, FX32_CONST(350), FX32_CONST(500), WANWAN2_SHADOW_ALPHA
     );
-    identity = IDENTITY_MATRIX4X3;
+    identity = g_identity_matrix4x3;
     i = 0;
     mdst = m_models;
     for (; i < da_wanwan2_num_links; i++) {

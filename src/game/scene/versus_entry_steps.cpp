@@ -735,15 +735,19 @@ void dScEntry_c::render_sound_settings()
         cursor_x = s_left_button_x_by_language[j];
         cursor_y = ENTRY_OK_ROW_Y;
     }
-    OAM::render_sub(s_selection_cursor_sprite, cursor_x, cursor_y);
+    g_oam::render_sub(s_selection_cursor_sprite, cursor_x, cursor_y);
 
     m_step_work[1] += 1;
     int arrow_y = (m_step_work[1] & ENTRY_ARROW_BOB_BIT) ? ENTRY_ARROW_Y_UP : ENTRY_ARROW_Y_DOWN;
-    OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    OAM::Render(
-            false, OAM::BOUNCING_ARROW, ENTRY_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+    g_oam::Render(
+            false, g_oam::g_bouncing_arrow, ENTRY_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
     );
-    OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::Render(
+            false, g_oam::g_bouncing_arrow, ENTRY_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+    );
+    g_oam::Render(
+            false, g_oam::g_bouncing_arrow, ENTRY_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+    );
 }
 
 void dScEntry_c::update_sound_settings()
@@ -901,7 +905,9 @@ void dScEntry_c::render_control_settings()
 {
     int* tbl = s_controller_mode_texts_by_language[get_language_index()];
     OamAttr* attr = (OamAttr*)tbl[m_step_work[0]];
-    OAM::Render(false, attr, ENTRY_SCREEN_CENTER_X, ENTRY_CONTROL_TEXT_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::Render(
+            false, attr, ENTRY_SCREEN_CENTER_X, ENTRY_CONTROL_TEXT_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+    );
 
     int cursor_x, cursor_y;
     unsigned char idx = m_selected_icon;
@@ -913,7 +919,7 @@ void dScEntry_c::render_control_settings()
         cursor_x = s_left_button_x_by_language[j];
         cursor_y = ENTRY_OK_ROW_Y;
     }
-    OAM::render_sub(s_selection_cursor_sprite, cursor_x, cursor_y);
+    g_oam::render_sub(s_selection_cursor_sprite, cursor_x, cursor_y);
 }
 
 void dScEntry_c::update_control_settings()
@@ -1208,7 +1214,7 @@ void dScEntry_c::render_win_counts()
             n = n % ENTRY_SCORE_MODULUS;
             tens = n / ENTRY_SCORE_BASE;
             if (tens != 0) {
-                p = (int*)OAM::Render(
+                p = (int*)g_oam::Render(
                         false, s_digit_sprite, ENTRY_SCORE_TENS_X, y_base + y_off, 8, -1, FX32_ONE, 0
                 );
                 if (p != 0) {
@@ -1218,7 +1224,7 @@ void dScEntry_c::render_win_counts()
                             | ((tens + ((u32)(val << 22) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
             }
-            p = (int*)OAM::Render(
+            p = (int*)g_oam::Render(
                     false, s_digit_sprite, ENTRY_SCORE_ONES_X, y_base + y_off, 8, -1, FX32_ONE, 0
             );
             if (p != 0) {
@@ -1307,7 +1313,7 @@ void dScEntry_c::enter_rematch_prompt()
 void dScEntry_c::render_results()
 {
     int id = get_local_player_id();
-    OAM::Render(
+    g_oam::Render(
             false,
             s_results_title_sprite,
             ENTRY_SCREEN_CENTER_X,
@@ -1332,7 +1338,7 @@ void dScEntry_c::render_results()
         int i = 0;
         do {
             int fix = (i == m_step_work[1]) ? FX32_CONST(0.875) : FX32_ONE;
-            OAM::Render(true, sb, ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_TEXT_Y, -1, -1, fix, 0);
+            g_oam::Render(true, sb, ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_TEXT_Y, -1, -1, fix, 0);
             if (sb->attr3 == OAM_ATTR3_LAST)
                 break;
             sb++;
@@ -1542,7 +1548,7 @@ void dScEntry_c::enter_match_loading()
 
 void dScEntry_c::render_course_select_title()
 {
-    OAM::Render(
+    g_oam::Render(
             0,
             s_course_select_title_sprite,
             ENTRY_SCREEN_CENTER_X,
@@ -1820,7 +1826,7 @@ void dScEntry_c::render_waiting_text()
             } else {
                 y = ENTRY_WAVE_CENTER_Y;
             }
-            OAM::Render(true, glyph, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+            g_oam::Render(true, glyph, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
             if (glyph->attr3 == OAM_ATTR3_LAST)
                 break;
             ++glyph;
@@ -1831,7 +1837,7 @@ void dScEntry_c::render_waiting_text()
         if (!waving)
             m_waiting.wave_delay = ENTRY_WAVE_PAUSE_FRAMES;
     } else {
-        OAM::render_sub(glyph, ENTRY_SCREEN_CENTER_X, ENTRY_WAVE_CENTER_Y);
+        g_oam::render_sub(glyph, ENTRY_SCREEN_CENTER_X, ENTRY_WAVE_CENTER_Y);
         m_waiting.wave_delay -= g_frame_step;
         m_waiting.wavePhase = 0;
     }
@@ -1956,7 +1962,7 @@ void dScEntry_c::render_recruit_text()
                 y = ENTRY_WAVE_SUB_CENTER_Y;
             }
 
-            OAM::Render(true, attr, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+            g_oam::Render(true, attr, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
 
             if (attr->attr3 == OAM_ATTR3_LAST)
                 break;
@@ -1970,7 +1976,7 @@ void dScEntry_c::render_recruit_text()
         if (!flag)
             m_waiting.wave_delay = ENTRY_WAVE_PAUSE_FRAMES;
     } else {
-        OAM::render_sub(attr, ENTRY_SCREEN_CENTER_X, ENTRY_WAVE_SUB_CENTER_Y);
+        g_oam::render_sub(attr, ENTRY_SCREEN_CENTER_X, ENTRY_WAVE_SUB_CENTER_Y);
         m_waiting.wave_delay -= g_frame_step;
         m_waiting.wavePhase = 0;
     }
@@ -2380,7 +2386,7 @@ int s_play_mode_select_screen_files[5] = {
     FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
     FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
 };
-int* s_controller_mode_texts_by_language[5] = { (int*)OAM::CONTROLLER_MODE_TEXTS,
+int* s_controller_mode_texts_by_language[5] = { (int*)g_oam::g_controller_mode_texts,
                                                 (int*)g_controller_mode_texts_fr,
                                                 (int*)g_controller_mode_texts_de,
                                                 (int*)g_controller_mode_texts_it,

@@ -28,7 +28,7 @@ void CTRDGi_InitCommon(void)
 
 int CTRDG_IsExisting(void)
 {
-    int lockInfo[2];
+    int lock_info[2];
     int cycle[2];
     int ret = 1;
     CTRDGModuleInfo* cip = CTRDGi_GetModuleInfoAddr();
@@ -39,7 +39,7 @@ int CTRDG_IsExisting(void)
     if (cip->detectPullOut == 1)
         return 0;
 
-    CTRDGi_LockByProcessor(CTRDGi_Work.lockID, lockInfo);
+    CTRDGi_LockByProcessor(CTRDGi_Work.lockID, lock_info);
     CTRDGi_ChangeLatestAccessCycle(cycle);
 
     if ((chp->isRomCode == CTRDG_IS_ROM_CODE && cip->moduleID != chp->moduleID)
@@ -50,7 +50,7 @@ int CTRDG_IsExisting(void)
     }
 
     CTRDGi_RestoreAccessCycle(cycle);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, lockInfo);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, lock_info);
     return ret;
 }
 

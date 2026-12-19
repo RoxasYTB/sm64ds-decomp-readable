@@ -378,8 +378,8 @@ int dMap_c::Render()
         || (flag20c != 0 && g_level_clear_step < DMAP_LEVEL_CLEAR_STEP_MENU)) {
         daPly_c* player = g_players[idx];
         if (IsVsMode()) {
-            OAM::render_sub(
-                    OAM::MM_VS_PLAYER_ICONS[player->param1 + idx * 4],
+            g_oam::render_sub(
+                    g_oam::g_mm_vs_player_icons[player->param1 + idx * 4],
                     this->m_player_icon_x[idx],
                     this->m_player_icon_y[idx],
                     -1,
@@ -393,9 +393,9 @@ int dMap_c::Render()
                 this->m_arrow_matrix_b = (s16)FX_MUL(sn, this->m_arrow_scale);
                 this->m_arrow_matrix_c = -this->m_arrow_matrix_b;
                 this->m_arrow_matrix_d = this->m_arrow_matrix_a;
-                OAM::Render(
+                g_oam::Render(
                         1,
-                        &OAM::MM_ARROW,
+                        &g_oam::g_mm_arrow,
                         this->m_player_icon_x[idx],
                         this->m_player_icon_y[idx],
                         -1,
@@ -412,8 +412,8 @@ int dMap_c::Render()
                             int x = this->m_player_icon_x[i];
                             if (ICON_X_VISIBLE(x)) {
                                 if (g_current_minimap_id == this->m_player_map_i_ds[i]) {
-                                    OAM::render_sub(
-                                            OAM::MM_VS_PLAYER_ICONS_S[j + g_players[i]->param1],
+                                    g_oam::render_sub(
+                                            g_oam::g_mm_vs_player_icons_s[j + g_players[i]->param1],
                                             x,
                                             y,
                                             -1,
@@ -435,8 +435,8 @@ int dMap_c::Render()
                         icon = player->m_character * DMAP_ICONS_PER_CHARACTER + DMAP_ICON_NO_CAP;
                     else
                         icon = player->param1 + player->m_character * DMAP_ICONS_PER_CHARACTER;
-                    OAM::render_sub(
-                            OAM::MM_PLAYER_ICONS[icon],
+                    g_oam::render_sub(
+                            g_oam::g_mm_player_icons[icon],
                             this->m_player_icon_x[idx],
                             this->m_player_icon_y[idx],
                             -1,
@@ -458,9 +458,9 @@ int dMap_c::Render()
                             this->m_arrow_matrix_b = (s16)FX_MUL(sn, this->m_arrow_scale);
                             this->m_arrow_matrix_c = -this->m_arrow_matrix_b;
                             this->m_arrow_matrix_d = this->m_arrow_matrix_a;
-                            OAM::Render(
+                            g_oam::Render(
                                     1,
-                                    &OAM::MM_ARROW,
+                                    &g_oam::g_mm_arrow,
                                     this->m_player_icon_x[idx],
                                     this->m_player_icon_y[idx],
                                     -1,
@@ -497,8 +497,12 @@ int dMap_c::Render()
                                     if (ICON_Y_VISIBLE(y)) {
                                         int x = this->m_star_icon_x[i];
                                         if (ICON_X_VISIBLE(x)) {
-                                            OAM::render_sub(
-                                                    OAM::MM_STAR_MARKERS[icon], x, y, -1, DMAP_ICON_PRIORITY
+                                            g_oam::render_sub(
+                                                    g_oam::g_mm_star_markers[icon],
+                                                    x,
+                                                    y,
+                                                    -1,
+                                                    DMAP_ICON_PRIORITY
                                             );
                                         }
                                     }
@@ -509,9 +513,9 @@ int dMap_c::Render()
                         }
                     } else {
                         if (g_show_red_coin_markers != 0) {
-                            OAM::Render(
+                            g_oam::Render(
                                     true,
-                                    &OAM::MM_RED_COIN,
+                                    &g_oam::g_mm_red_coin,
                                     this->m_star_icon_x[i],
                                     this->m_star_icon_y[i],
                                     -1,
@@ -529,7 +533,7 @@ int dMap_c::Render()
         {
             u8* p1 = g_map_cap_icon_shown;
             u8* p2 = g_map_cap_icon_characters;
-            OamAttr** tbl = IsVsMode() ? OAM::MM_VS_CAP_ICONS : OAM::MM_CAP_ICONS;
+            OamAttr** tbl = IsVsMode() ? g_oam::g_mm_vs_cap_icons : g_oam::g_mm_cap_icons;
             for (i = 0; i < DMAP_CAP_ICONS; i++, p1++, p2++) {
                 if (*p1 != 0) {
                     if (g_current_minimap_id == this->m_cap_map_i_ds[i]) {
@@ -537,7 +541,7 @@ int dMap_c::Render()
                         if (ICON_Y_VISIBLE(y)) {
                             int x = this->m_cap_icon_x[i];
                             if (ICON_X_VISIBLE(x)) {
-                                OAM::Render(true, tbl[*p2], x, y, -1, DMAP_ICON_PRIORITY, 0);
+                                g_oam::Render(true, tbl[*p2], x, y, -1, DMAP_ICON_PRIORITY, 0);
                             }
                         }
                     }
@@ -553,9 +557,9 @@ int dMap_c::Render()
             if (this->m_star_key_map_id >= 0) {
                 if (g_msg_box_open == 0 || !(g_global_timer & DMAP_MSGBOX_BLINK_BIT)) {
                     int sel = this->m_star_key_blink_timer < DMAP_STAR_KEY_LIT_FRAMES;
-                    OAM::Render(
+                    g_oam::Render(
                             true,
-                            OAM::MM_STAR_KEYS[sel],
+                            g_oam::g_mm_star_keys[sel],
                             this->m_star_key_icon_x,
                             this->m_star_key_icon_y,
                             -1,
@@ -572,7 +576,7 @@ int dMap_c::Render()
                 if (ICON_Y_VISIBLE(y)) {
                     int x = this->m_spike_bomb_icon_x[i];
                     if (ICON_X_VISIBLE(x)) {
-                        OAM::Render(true, &OAM::MM_SPIKE_BOMB, x, y, -1, DMAP_ICON_PRIORITY, 0);
+                        g_oam::Render(true, &g_oam::g_mm_spike_bomb, x, y, -1, DMAP_ICON_PRIORITY, 0);
                     }
                 }
             }
@@ -1076,10 +1080,11 @@ extern "C" BaseSpawnInfo<dMap_c> g_profile_map = {
     0x014f,
 };
 
-OamAttr* OAM::MM_PLAYER_ICONS[17] = {
-    &OAM::MM_MARIO_ICON,      OAM::MM_MARIO_L_CAP_ICON, OAM::MM_MARIO_W_CAP_ICON, OAM::MM_MARIO_NO_CAP_ICON,
-    OAM::MM_LUIGI_M_CAP_ICON, &OAM::MM_LUIGI_ICON,      OAM::MM_LUIGI_W_CAP_ICON, OAM::MM_LUIGI_NO_CAP_ICON,
-    OAM::MM_WARIO_M_CAP_ICON, OAM::MM_WARIO_L_CAP_ICON, &OAM::MM_WARIO_ICON,      OAM::MM_WARIO_NO_CAP_ICON,
-    OAM::MM_YOSHI_M_CAP_ICON, OAM::MM_YOSHI_L_CAP_ICON, OAM::MM_YOSHI_W_CAP_ICON, &OAM::MM_YOSHI_ICON,
-    &OAM::MM_LUIGI_ICON,
+OamAttr* g_oam::g_mm_player_icons[17] = {
+    &g_oam::g_mm_mario_icon,       g_oam::g_mm_mario_l_cap_icon,  g_oam::g_mm_mario_w_cap_icon,
+    g_oam::g_mm_mario_no_cap_icon, g_oam::g_mm_luigi_m_cap_icon,  &g_oam::g_mm_luigi_icon,
+    g_oam::g_mm_luigi_w_cap_icon,  g_oam::g_mm_luigi_no_cap_icon, g_oam::g_mm_wario_m_cap_icon,
+    g_oam::g_mm_wario_l_cap_icon,  &g_oam::g_mm_wario_icon,       g_oam::g_mm_wario_no_cap_icon,
+    g_oam::g_mm_yoshi_m_cap_icon,  g_oam::g_mm_yoshi_l_cap_icon,  g_oam::g_mm_yoshi_w_cap_icon,
+    &g_oam::g_mm_yoshi_icon,       &g_oam::g_mm_luigi_icon,
 };

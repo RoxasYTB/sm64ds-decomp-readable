@@ -570,7 +570,7 @@ void cMgSmartball_wing_c::Update()
                 SMARTBALL_LAYER_MID
         );
     }
-    OAM::Render(
+    g_oam::Render(
             0,
             s_smartball_wing_sprites[0],
             (m_current.x >> 12) - SMARTBALL_WING_BLADE_DX,
@@ -582,7 +582,7 @@ void cMgSmartball_wing_c::Update()
             (unsigned short)(short)(-DEG(90) - m_angle),
             -1
     );
-    OAM::Render(
+    g_oam::Render(
             0,
             s_smartball_wing_sprites[0],
             (m_current.x >> 12) + SMARTBALL_WING_BLADE_DX,
@@ -594,7 +594,7 @@ void cMgSmartball_wing_c::Update()
             (unsigned short)(short)(m_angle - DEG(90)),
             -1
     );
-    OAM::Render(
+    g_oam::Render(
             0,
             s_smartball_wing_sprites[1],
             (m_current.x >> 12) - SMARTBALL_WING_BLADE_DX,
@@ -606,7 +606,7 @@ void cMgSmartball_wing_c::Update()
             (unsigned short)(short)(-DEG(90) - m_angle),
             -1
     );
-    OAM::Render(
+    g_oam::Render(
             0,
             s_smartball_wing_sprites[1],
             (m_current.x >> 12) + SMARTBALL_WING_BLADE_DX,

@@ -23,8 +23,8 @@ OamAttr g_number_sprite7_pal8 = { 0x8000, 0x0000, 0x80c7, 0xffff };
 OamAttr g_number_sprite8_pal8 = { 0x8000, 0x0000, 0x80c8, 0xffff };
 OamAttr g_number_sprite9_pal8 = { 0x8000, 0x0000, 0x84c9, 0xffff };
 }
-OamAttr OAM::TIMES = { 0x00f8, 0x41f8, 0x10de, 0xffff };
-OamAttr* OAM::NUMBERS[]
+OamAttr g_oam::g_times = { 0x00f8, 0x41f8, 0x10de, 0xffff };
+OamAttr* g_oam::g_numbers[]
         = { &g_number_sprite0,      &g_number_sprite1,      &g_number_sprite2,      &g_number_sprite3,
             &g_number_sprite4,      &g_number_sprite5,      &g_number_sprite6,      &g_number_sprite7,
             &g_number_sprite8,      &g_number_sprite9,      &g_number_sprite0_pal8, &g_number_sprite1_pal8,

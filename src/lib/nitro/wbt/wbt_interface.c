@@ -7,9 +7,9 @@
 typedef struct {
     int initialized;
     u8 rest[0xf5c];
-} WbtBssBlob;
+} wbt_bss_blob;
 
-extern WbtBssBlob sWbtBssTail;
+extern wbt_bss_blob sWbtBssTail;
 extern u8 sCommandCounter;
 extern s16 sPeerPacketSize;
 extern s16 sOwnPacketSize;
@@ -495,7 +495,7 @@ void WBT_End(void)
     OS_RestoreInterrupts(saved);
 }
 
-WbtBssBlob sWbtBssTail;
+wbt_bss_blob sWbtBssTail;
 
 int WBT_MpParentSendHook(void* sendbuf, int send_size)
 {

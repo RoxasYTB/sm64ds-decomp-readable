@@ -31,7 +31,7 @@ Heap* Memory::tmp_heap_ptr;
 extern "C" {
 unsigned int OS_GetArenaLo(s32 arena);
 unsigned int OS_GetArenaHi(s32 arena);
-void* OS_InitAlloc(s32 arena, void* lo, void* hi, int maxHeaps);
+void* OS_InitAlloc(s32 arena, void* lo, void* hi, int max_heaps);
 void OS_SetArenaLo(s32 arena, unsigned int lo);
 void* OS_AllocFromArenaLo(s32 arena, unsigned int size, unsigned int align);
 }

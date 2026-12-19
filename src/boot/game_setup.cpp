@@ -50,7 +50,7 @@ extern void install_scene_overlay_hooks(void);
 }
 
 char s_save_magic[12] = "ds mario";
-extern char ACTOR_SPAWN_TABLE[];
+extern char g_actor_spawn_table[];
 extern void* g_actor_info_table;
 struct S0209Ee90 {
     char pad[0x44];
@@ -91,7 +91,7 @@ void init_game(void)
     if (!is_child)
         init_sound();
     reset_global_timers();
-    g_actor_info_table = ACTOR_SPAWN_TABLE;
+    g_actor_info_table = g_actor_spawn_table;
     debug_font_boot_stub();
     dScene_c::prepare_to_spawn_boot();
     init_backlight_and_random();

@@ -24,12 +24,12 @@ struct Ring {
 
 struct Csl {
     int f0;
-    int maxLength;
-    int charCount;
-    int storedCount;
+    int max_length;
+    int char_count;
+    int stored_count;
 };
 
-static inline int ReadByte(const void* a)
+static inline int read_byte(const void* a)
 {
     int p = (int)a;
     if (p & 1)
@@ -75,16 +75,16 @@ void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count)
 
     if (sl != 0) {
         while (count-- != 0) {
-            if ((u32)sl->storedCount < (u32)(sl->maxLength - 1)) {
-                v = ReadByte(sb);
+            if ((u32)sl->stored_count < (u32)(sl->max_length - 1)) {
+                v = read_byte(sb);
                 v = (u16)v;
                 fn(base, v & ISD_BYTE_MASK);
-                sl->storedCount += 1;
+                sl->stored_count += 1;
             }
             {
-                int t = sl->charCount;
+                int t = sl->char_count;
                 sb += 1;
-                sl->charCount = t + 1;
+                sl->char_count = t + 1;
             }
         }
     }

@@ -269,7 +269,7 @@ void daHolhei_c::build_hold_matrix()
 
 void daHolhei_c::update_shadow()
 {
-    m_shadow_mtx = IDENTITY_MATRIX4X3;
+    m_shadow_mtx = g_identity_matrix4x3;
     m_shadow_mtx.t.x = m_pos.x >> 3;
     m_shadow_mtx.t.y = m_pos.y >> 3;
     m_shadow_mtx.t.z = m_pos.z >> 3;
@@ -286,7 +286,7 @@ void daHolhei_c::update_shadow()
 
 void daHolhei_c::update_held_shadow()
 {
-    m_shadow_mtx = IDENTITY_MATRIX4X3;
+    m_shadow_mtx = g_identity_matrix4x3;
     m_shadow_mtx.t.x = m_held->m_pos.x >> 3;
     m_shadow_mtx.t.y = m_held->m_pos.y >> 3;
     m_shadow_mtx.t.z = m_held->m_pos.z >> 3;

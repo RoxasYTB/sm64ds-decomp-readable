@@ -36,11 +36,11 @@ int OSi_GetDeviceType(void)
 {
     int result;
     int checked = 0;
-    u16 lockId;
+    u16 lock_id;
     s32 ret;
     OSIntrMode enabled;
 
-    lockId = (u16)OS_GetLockID();
+    lock_id = (u16)OS_GetLockID();
     result = checked;
 
     do {
@@ -48,14 +48,14 @@ int OSi_GetDeviceType(void)
         enabled = OS_DisableInterrupts();
 
         if ((OS_ReadOwnerOfLockCartridge() & OS_MAINP_LOCKED_FLAG) != 0
-            || (ret = OS_TryLockCartridge(lockId)) == 0) {
+            || (ret = OS_TryLockCartridge(lock_id)) == 0) {
             if (((u32*)HW_CTRDG_ROM)[0] == 'TNIN' && ((u32*)HW_CTRDG_ROM)[1] == 'ODNE')
                 result = OS_CONSOLE_DEV_CARTRIDGE;
             else
                 result = OS_CONSOLE_DEV_CARD;
 
             if (ret == 0) {
-                OS_UnlockCartridge(lockId);
+                OS_UnlockCartridge(lock_id);
                 checked = 1;
             }
         }
@@ -68,10 +68,10 @@ int OSi_GetDeviceType(void)
 
 int OSi_IsRunOnDebugger(void)
 {
-    u32 checkAddress;
+    u32 check_address;
     if (*(volatile u16*)HW_CHECK_DEBUGGER_SW == 0)
-        checkAddress = HW_CHECK_DEBUGGER_BUF1;
+        check_address = HW_CHECK_DEBUGGER_BUF1;
     else
-        checkAddress = HW_CHECK_DEBUGGER_BUF2;
-    return *(volatile u16*)checkAddress == 1;
+        check_address = HW_CHECK_DEBUGGER_BUF2;
+    return *(volatile u16*)check_address == 1;
 }

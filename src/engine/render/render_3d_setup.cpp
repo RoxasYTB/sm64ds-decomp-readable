@@ -33,7 +33,7 @@ void initialise3_d_graphics_and_view(void)
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
     initialise_render_state();
-    g_view_mtx = IDENTITY_MATRIX4X3;
+    g_view_mtx = g_identity_matrix4x3;
     MTX_Inverse43(&g_view_mtx, &g_inv_view_mtx);
 }
 

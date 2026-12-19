@@ -19,7 +19,7 @@ void anim_player_free(void* anim_player)
 void Ov007AnimPlayer::Reset()
 {
     state = ANIM_STATE_STOPPED;
-    loopMode = 0;
+    loop_mode = 0;
     flags = 1;
     anim = -1;
     prev_anim = -1;

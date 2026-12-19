@@ -89,7 +89,7 @@ typedef struct {
 
 T4 sSha1KTable = { { 0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6 } };
 
-#define SHA1CircularShift(bits, word) (((word) << (bits)) | ((word) >> (32 - (bits))))
+#define sha1_circular_shift(bits, word) (((word) << (bits)) | ((word) >> (32 - (bits))))
 
 void SHA1ProcessMessageBlock(SHA1Context* context)
 {
@@ -118,7 +118,7 @@ void SHA1ProcessMessageBlock(SHA1Context* context)
     }
 
     for (t = SHA1_BLOCK_SIZE / 4; t < SHA1_NUM_ROUNDS; t++) {
-        W[t] = SHA1CircularShift(1, W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]);
+        W[t] = sha1_circular_shift(1, W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]);
     }
 
     A = context->Intermediate_Hash[0];
@@ -128,37 +128,37 @@ void SHA1ProcessMessageBlock(SHA1Context* context)
     E = context->Intermediate_Hash[4];
 
     for (t = 0; t < SHA1_ROUNDS_PER_K; t++) {
-        temp = SHA1CircularShift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0];
+        temp = sha1_circular_shift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0];
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = sha1_circular_shift(30, B);
         B = A;
         A = temp;
     }
 
     for (t = SHA1_ROUNDS_PER_K; t < 2 * SHA1_ROUNDS_PER_K; t++) {
-        temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1];
+        temp = sha1_circular_shift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1];
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = sha1_circular_shift(30, B);
         B = A;
         A = temp;
     }
 
     for (t = 2 * SHA1_ROUNDS_PER_K; t < 3 * SHA1_ROUNDS_PER_K; t++) {
-        temp = SHA1CircularShift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2];
+        temp = sha1_circular_shift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2];
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = sha1_circular_shift(30, B);
         B = A;
         A = temp;
     }
 
     for (t = 3 * SHA1_ROUNDS_PER_K; t < SHA1_NUM_ROUNDS; t++) {
-        temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3];
+        temp = sha1_circular_shift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3];
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = sha1_circular_shift(30, B);
         B = A;
         A = temp;
     }

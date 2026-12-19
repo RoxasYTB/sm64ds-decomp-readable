@@ -21,12 +21,12 @@ WMErrCode WM_StartMPEx(
         u16 recvBufSize,
         u16* sendBuf,
         u16 sendBufSize,
-        u16 mpFreq,
-        u16 defaultRetryCount,
-        BOOL minPollBmpMode,
+        u16 mp_freq,
+        u16 default_retry_count,
+        BOOL min_poll_bmp_mode,
         BOOL singlePacketMode,
-        BOOL fixFreqMode,
-        BOOL ignoreFatalError
+        BOOL fix_freq_mode,
+        BOOL ignore_fatal_error
 )
 {
     WMArm9Buf* p;
@@ -55,12 +55,12 @@ WMErrCode WM_StartMPEx(
             (u32)recvBufSize / 2,
             (u32)sendBuf,
             (u32)sendBufSize,
-            (u32)mpFreq,
-            (u32)defaultRetryCount,
-            (u32)minPollBmpMode,
+            (u32)mp_freq,
+            (u32)default_retry_count,
+            (u32)min_poll_bmp_mode,
             (u32)singlePacketMode,
-            (u32)fixFreqMode,
-            (u32)ignoreFatalError
+            (u32)fix_freq_mode,
+            (u32)ignore_fatal_error
     );
     if (result == WM_ERRCODE_SUCCESS)
         result = WM_ERRCODE_OPERATING;
@@ -85,14 +85,14 @@ WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param)
 WMErrCode WM_SetMPDataToPortEx(
         WMCallbackFunc callback,
         void* arg,
-        const u16* sendData,
-        u16 sendDataSize,
-        u16 destBitmap,
+        const u16* send_data,
+        u16 send_data_size,
+        u16 dest_bitmap,
         u16 port,
         u16 prio
 )
 {
-    int maxSendSize;
+    int max_send_size;
     u16 childBitmap;
     WMArm9Buf* p;
     WMErrCode result;
@@ -105,7 +105,7 @@ WMErrCode WM_SetMPDataToPortEx(
         return result;
 
     DC_InvalidateRange(&p->status->mp_maxSendSize, sizeof(u16));
-    maxSendSize = p->status->mp_maxSendSize;
+    max_send_size = p->status->mp_maxSendSize;
     DC_InvalidateRange(&p->status->aid, sizeof(u16));
     isParent = (p->status->aid == 0) ? TRUE : FALSE;
     if (isParent == TRUE) {
@@ -114,22 +114,22 @@ WMErrCode WM_SetMPDataToPortEx(
         DC_InvalidateRange(&p->status->mp_readyBitmap, sizeof(u16));
     }
 
-    if (sendData == NULL)
+    if (send_data == NULL)
         return WM_ERRCODE_INVALID_PARAM;
     if (childBitmap == 0)
         return WM_ERRCODE_NO_CHILD;
-    if (sendDataSize + (isParent ? WM_MP_PARENT_OVERHEAD : WM_MP_CHILD_OVERHEAD) > maxSendSize)
+    if (send_data_size + (isParent ? WM_MP_PARENT_OVERHEAD : WM_MP_CHILD_OVERHEAD) > max_send_size)
         return WM_ERRCODE_INVALID_PARAM;
-    if (sendDataSize == 0)
+    if (send_data_size == 0)
         return WM_ERRCODE_INVALID_PARAM;
 
-    DC_StoreRange((void*)sendData, sendDataSize);
+    DC_StoreRange((void*)send_data, send_data_size);
     result = WM_SendCommand(
             WM_APIID_SET_MP_DATA,
             7,
-            (u32)sendData,
-            (u32)sendDataSize,
-            (u32)destBitmap,
+            (u32)send_data,
+            (u32)send_data_size,
+            (u32)dest_bitmap,
             (u32)port,
             (u32)prio,
             (u32)callback,
@@ -141,8 +141,8 @@ WMErrCode WM_SetMPDataToPortEx(
 }
 
 WMErrCode WM_SetMPDataToPort(
-        WMCallbackFunc callback, const u16* sendData, u16 sendDataSize, u16 destBitmap, u16 port, u16 prio
+        WMCallbackFunc callback, const u16* send_data, u16 send_data_size, u16 dest_bitmap, u16 port, u16 prio
 )
 {
-    return WM_SetMPDataToPortEx(callback, NULL, sendData, sendDataSize, destBitmap, port, prio);
+    return WM_SetMPDataToPortEx(callback, NULL, send_data, send_data_size, dest_bitmap, port, prio);
 }

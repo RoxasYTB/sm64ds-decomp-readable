@@ -1120,7 +1120,7 @@ void dScMgPachinko2_c::paddle_state_rise_home(int idx)
     if (home_y < y)
         return;
     m_paddles[idx].y = home_y;
-    m_paddles[idx].state = m_paddles[idx].savedState;
+    m_paddles[idx].state = m_paddles[idx].saved_state;
     m_paddles[idx].vx = m_paddles[idx].saved_vx;
     m_paddles[idx].vy = m_paddles[idx].saved_vy;
 }
@@ -1212,7 +1212,7 @@ void dScMgPachinko2_c::paddle_hit(int i)
 
     m_paddles[i].home_x = m_paddles[i].x;
     m_paddles[i].home_y = m_paddles[i].y;
-    m_paddles[i].savedState = m_paddles[i].state;
+    m_paddles[i].saved_state = m_paddles[i].state;
     m_paddles[i].saved_vx = m_paddles[i].vx;
     m_paddles[i].saved_vy = m_paddles[i].vy;
     m_paddles[i].vx = 0;

@@ -131,7 +131,7 @@ u8 g_vs_player_name_glyphs[12] = {
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0,
 };
 u8 s_vs_digit_glyphs[12] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0 };
-void (*MSG_GEN_TEXT_FUNCS_VS[3])(void) = {
+void (*g_msg_gen_text_funcs_vs[3])(void) = {
     (void (*)(void))&Message::add_number_vs,
     (void (*)(void))&Message::add_choice_vs,
     (void (*)(void))&Message::add_char_pair_vs,
@@ -750,7 +750,7 @@ void Message::layout_line_vs()
             case MSG_CODE_ESCAPE: {
                 u8 idx = p[2];
                 g_vs_msg_text_code_index = idx;
-                (MSG_GEN_TEXT_FUNCS_VS + idx)[-1]();
+                (g_msg_gen_text_funcs_vs + idx)[-1]();
                 p = g_vs_msg_text_cursor;
                 g_vs_msg_text_cursor = p + p[1];
                 break;
@@ -944,9 +944,11 @@ void Message::update_vs(void)
                         + g_vs_msg_box_left + MSG_CURSOR_OFFSET_X;
                 int r4 = g_vs_msg_box_top + (g_vs_msg_choice_line * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
-                    OAM::Render(0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(
+                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 } else {
-                    OAM::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }
@@ -973,9 +975,11 @@ void Message::update_vs(void)
                         + (g_vs_msg_choice_positions[g_vs_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
-                    OAM::Render(0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(
+                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 } else {
-                    OAM::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }
@@ -1051,9 +1055,11 @@ void Message::update_vs(void)
                         + (g_vs_msg_choice_positions[g_vs_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
-                    OAM::Render(0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(
+                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 } else {
-                    OAM::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }
@@ -1075,9 +1081,11 @@ void Message::update_vs(void)
                     return;
                 }
                 if (g_vs_msg_box_style != 0) {
-                    OAM::Render(0, &g_message_wait_marker_tinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(
+                            0, &g_message_wait_marker_tinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 } else {
-                    OAM::Render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::Render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }

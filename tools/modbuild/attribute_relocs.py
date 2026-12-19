@@ -13,9 +13,9 @@ same amount. A row becomes module:overlay(N) when one overlay is certain:
      listed overlay is loaded with it in one of those levels;
   3. otherwise, outside the level overlays: exactly one listed overlay has an
      actor profile (g_profile_*, for a data pointer) or a function (for a
-     call) at that address. ACTOR_SPAWN_TABLE is the bulk of these.
+     call) at that address. g_actor_spawn_table is the bulk of these.
 
-  1b. the actor spawn table (ACTOR_SPAWN_TABLE, one profile pointer per actor
+  1b. the actor spawn table (g_actor_spawn_table, one profile pointer per actor
      id): entry i points at g_profile_<name of actor i>
      (the ROM's actor debug name table), and exactly one listed overlay has it;
   0. before all of these, config/modbuild/reloc-attributions.txt: rows settled by
@@ -111,7 +111,7 @@ def actor_names():
         if m:
             count = int(m.group(1), 0)
             break
-    table = symbol_addr("ACTOR_DEBUG_NAMES") - MAIN_BASE
+    table = symbol_addr("g_actor_debug_names") - MAIN_BASE
     out = {}
     for i in range(count):
         ptr = struct.unpack_from("<I", main, table + 4 * i)[0] - MAIN_BASE
@@ -278,7 +278,7 @@ def main():
     syms = overlay_symbols()
     level_ov, loaded, coload = level_tables()
     table = symbol_addr("g_level_info_table")
-    spawn = symbol_addr("ACTOR_SPAWN_TABLE")
+    spawn = symbol_addr("g_actor_spawn_table")
     names = actor_names()
     hand = hand_rows()
     ovbytes = overlay_bytes()

@@ -717,7 +717,7 @@ int daStarBase_c::Behavior()
         m_model.mat4x3.t.z = m_pos.z >> 3;
     }
     if (m_bits.visible) {
-        m_shadow_mtx = IDENTITY_MATRIX4X3;
+        m_shadow_mtx = g_identity_matrix4x3;
         m_shadow_mtx.t.x = m_pos.x >> 3;
         m_shadow_mtx.t.y = m_pos.y >> 3;
         m_shadow_mtx.t.z = m_pos.z >> 3;
@@ -2044,7 +2044,7 @@ void daStar_c::draw_shadow()
 
     t = delta + FX32_CONST(40);
 
-    m_shadow_mtx = IDENTITY_MATRIX4X3;
+    m_shadow_mtx = g_identity_matrix4x3;
 
     m_shadow_mtx.t.x = m_pos.x >> 3;
     m_shadow_mtx.t.y = m_pos.y >> 3;

@@ -128,7 +128,7 @@ s32 daJgm_c::init_resources()
     m_sound_handle = 0;
 
     set_state(STATE_HOVER);
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
     update_models();
     return 1;
 }

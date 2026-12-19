@@ -122,7 +122,7 @@ void BeginFrame(void)
             return;
         }
     }
-    OAM::Reset();
+    g_oam::Reset();
     if (are3_d_engines_powered() != 0) {
         reset_matrix_stacks();
     }
@@ -139,8 +139,8 @@ void commit_display_state(void)
         if (callback->graph_callback2() == 0)
             return;
     }
-    OAM::Flush();
-    OAM::Load();
+    g_oam::Flush();
+    g_oam::Load();
     GX_SetVisiblePlane(g_main_screen_layers);
     GXS_SetVisiblePlane(g_sub_screen_layers);
     if (!(REG_DISPCNT & DISPCNT_BG0_3D)) {

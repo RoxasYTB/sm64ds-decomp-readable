@@ -461,7 +461,7 @@ void daDemo_c::step_sprites()
                     m_scroll->sprite_delay[i] = (i + 1) << 5;
                 }
             }
-            OAM::render_sub(
+            g_oam::render_sub(
                     g_scroll_sprites[i],
                     m_scroll->sprite_x[i],
                     m_scroll->sprite_y[i],
@@ -507,8 +507,8 @@ void daDemo_c::respawn_sprites()
 
 void daDemo_c::draw_center_sprites()
 {
-    OAM::render_sub(&g_scroll_center_sprite, SCROLL_CENTER_SPRITE_X, m_scroll->center_sprite_y[0]);
-    OAM::render_sub(&g_scroll_center_sprite, SCROLL_CENTER_SPRITE_X, m_scroll->center_sprite_y[1]);
+    g_oam::render_sub(&g_scroll_center_sprite, SCROLL_CENTER_SPRITE_X, m_scroll->center_sprite_y[0]);
+    g_oam::render_sub(&g_scroll_center_sprite, SCROLL_CENTER_SPRITE_X, m_scroll->center_sprite_y[1]);
 }
 
 void daDemo_c::scroll_backgrounds()
@@ -637,7 +637,7 @@ void StaffRoll::draw_sparkles()
             s = SPARKLE_MAX_STEP;
         if (s == 0)
             continue;
-        OAM::Render(
+        g_oam::Render(
                 1, s_sparkle_sprites[idx], e->x, e->y, -1, 1, ((SPARKLE_MAX_STEP - s) << 10) + FX32_ONE, 0
         );
     }
@@ -721,7 +721,7 @@ void StaffRoll::draw_the_end()
     else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
         idx = THE_END_SPRITE_ITALIAN;
 
-    OAM::Render(0, s_the_end_sprites_by_language[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::Render(0, s_the_end_sprites_by_language[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 void StaffRoll::show_the_end()
@@ -853,7 +853,7 @@ void StaffRoll::draw_dolls()
     int i;
     for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         if (dolls[i].visible != 0) {
-            OAM::render_sub(
+            g_oam::render_sub(
                     g_staff_roll_doll_sprites[dolls[i].frame],
                     dolls[i].x >> 12,
                     dolls[i].y >> 12,
@@ -1153,7 +1153,7 @@ void StaffRoll::draw_stars()
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (star->visible) {
-            OAM::Render(true, s_star_sprites[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
+            g_oam::Render(true, s_star_sprites[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
         }
         star++;
     }

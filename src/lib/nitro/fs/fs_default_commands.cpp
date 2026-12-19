@@ -34,7 +34,7 @@ typedef struct FSDirEntry {
     u8 name[128];
 } FSDirEntry;
 
-typedef char FSDirEntry_size_must_be_0x94[sizeof(FSDirEntry) == 0x94 ? 1 : -1];
+typedef char FSDirEntrySizeMustBe0x94[sizeof(FSDirEntry) == 0x94 ? 1 : -1];
 
 typedef struct FSArchiveFAT {
     u32 top;

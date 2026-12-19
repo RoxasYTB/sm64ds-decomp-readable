@@ -635,7 +635,7 @@ void daObjKey_c::update_model_transform()
         m_model.mat4x3.t.y = (m_pos.y + Y_LOOK) >> 3;
         m_model.mat4x3.t.z = m_pos.z >> 3;
     }
-    m_shadow_matrix = IDENTITY_MATRIX4X3;
+    m_shadow_matrix = g_identity_matrix4x3;
     m_shadow_matrix.t.x = m_pos.x >> 3;
     m_shadow_matrix.t.y = m_pos.y >> 3;
     m_shadow_matrix.t.z = m_pos.z >> 3;

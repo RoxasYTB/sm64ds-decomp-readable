@@ -72,7 +72,7 @@
 #pragma defer_codegen off
 
 #define READ8(a) ((((int)(a)) & 1) ? (((*(u16 *)((a) - 1)) & 0xff00) >> 8) : ((*(u16 *)(a)) & 0xff))
-#define READ8u(a) ((((int)(a)) & ((unsigned int)1)) ? (((*(u16 *)((a) - 1)) & 0xff00) >> 8) : ((*(u16 *)(a)) & 0xff))
+#define read8_u(a) ((((int)(a)) & ((unsigned int)1)) ? (((*(u16 *)((a) - 1)) & 0xff00) >> 8) : ((*(u16 *)(a)) & 0xff))
 #define WRITE8(a, v) \
     if (((int)(a)) & 1) \
         *(u16 *)((a) - 1) = (*(u16 *)((a) - 1) & 0xff) | (((v) & 0xff) << 8); \
@@ -85,12 +85,12 @@ struct Stream {
     WriteFn fn;
 };
 struct Ieee754DoubleBytes {
-    u8 fractionLow[6];
+    u8 fraction_low[6];
     u8 exponentLowAndFractionHigh;
-    u8 signAndExponent;
+    u8 sign_and_exponent;
 };
 
-static inline int ReadByteExp(const void* a)
+static inline int read_byte_exp(const void* a)
 {
     int p = (int)a;
     if (p & 1)
@@ -98,7 +98,7 @@ static inline int ReadByteExp(const void* a)
     else
         return *(unsigned short*)p & ISD_CHAR_MASK;
 }
-static inline int ReadByteStr(const void* a)
+static inline int read_byte_str(const void* a)
 {
     unsigned p = (unsigned)a;
     if (p & 1)
@@ -516,12 +516,12 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                 nz = 0;
                 strip = 1;
                 flags |= ISD_FLAG_MAGNITUDE;
-                b = (char*)&((struct Ieee754DoubleBytes*)&d)->signAndExponent;
+                b = (char*)&((struct Ieee754DoubleBytes*)&d)->sign_and_exponent;
                 if (READ8(b) & ISD_DOUBLE_SIGN_BIT) {
                     flags |= ISD_FLAG_NEGATIVE;
-                    b = (char*)&((struct Ieee754DoubleBytes*)&d)->signAndExponent;
+                    b = (char*)&((struct Ieee754DoubleBytes*)&d)->sign_and_exponent;
                     ch = READ8(b) & (ISD_DOUBLE_SIGN_BIT - 1);
-                    b = (char*)&((struct Ieee754DoubleBytes*)&d)->signAndExponent;
+                    b = (char*)&((struct Ieee754DoubleBytes*)&d)->sign_and_exponent;
                     if (((int)b) & 1)
                         *(u16*)(b - 1) = (*(u16*)(b - 1) & ISD_CHAR_MASK) | (ch << 8);
                     else
@@ -881,7 +881,7 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
         for (k = 0; k < c35; k++)
             m >>= 1;
         p = pad((char*)(&out), i);
-        b = READ8u(p) | ((int)m & ISD_CHAR_MASK);
+        b = read8_u(p) | ((int)m & ISD_CHAR_MASK);
         p = pad((char*)(&out), i);
         WRITE8(p, b);
     }
@@ -1034,7 +1034,7 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 b)
     for (i = ISD_DOUBLE_BYTE_MANT_HI; i >= 0; i--) {
         t = shr_n_add(mantb, i << 3, &j);
         q = pad((char*)&out, i);
-        bb = READ8u(q) | ((int)t & ISD_CHAR_MASK);
+        bb = read8_u(q) | ((int)t & ISD_CHAR_MASK);
         WRITE8(q, bb);
     }
     return out;
@@ -1044,8 +1044,8 @@ int ISDi_SoftDoubleExponent(u64 x)
 {
     int hi, lo;
 
-    hi = ReadByteExp((u8*)&x + ISD_DOUBLE_BYTE_SIGN_EXP);
-    lo = ReadByteExp((u8*)&x + ISD_DOUBLE_BYTE_MANT_HI);
+    hi = read_byte_exp((u8*)&x + ISD_DOUBLE_BYTE_SIGN_EXP);
+    lo = read_byte_exp((u8*)&x + ISD_DOUBLE_BYTE_MANT_HI);
 
     return ((hi & ISD_DOUBLE_SIGN_BIT - 1) << 4) + (lo >> 4);
 }
@@ -1102,7 +1102,7 @@ int ISDi_StrLen(const char* s)
 {
     unsigned p = (unsigned)s;
     int count = 0;
-    while (ReadByteStr((const void*)p) != 0) {
+    while (read_byte_str((const void*)p) != 0) {
         count++;
         p++;
     }

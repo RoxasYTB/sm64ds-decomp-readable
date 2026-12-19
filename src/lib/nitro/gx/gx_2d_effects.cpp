@@ -36,10 +36,12 @@ void G2x_SetBGyAffine_(volatile unsigned short* p, Matrix2x2* m, int a, int b, i
     regs->y = y >> 4;
 }
 
-void G2x_SetBlendAlpha_(volatile u16* reg, int firstTarget, int secondTarget, int firstAlpha, int secondAlpha)
+void G2x_SetBlendAlpha_(
+        volatile u16* reg, int first_target, int second_target, int first_alpha, int second_alpha
+)
 {
-    *(volatile u32*)reg = ((firstTarget | BLDCNT_MODE_ALPHA) | (secondTarget << 8))
-            | ((firstAlpha | (secondAlpha << 8)) << 16);
+    *(volatile u32*)reg = ((first_target | BLDCNT_MODE_ALPHA) | (second_target << 8))
+            | ((first_alpha | (second_alpha << 8)) << 16);
 }
 
 void G2x_SetBlendBrightness_(volatile unsigned short* p, int val, int amt)

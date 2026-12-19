@@ -147,7 +147,7 @@ int daBmb_c::init_resources()
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;
-    m_matrix = IDENTITY_MATRIX4X3;
+    m_matrix = g_identity_matrix4x3;
     m_turn_timer = 0;
     m_fuse = 0;
     m_scale.x = FX32_ONE;

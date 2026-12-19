@@ -582,15 +582,15 @@ enum {
 extern unsigned char* parse_format(unsigned char* format_string, char** arg, print_format* format);
 
 typedef struct {
-    char* CharStr;
-    size_t MaxCharCount;
+    char* char_str;
+    size_t max_char_count;
     size_t CharsWritten;
 } __OutStrCtrl;
 
 extern int __StringWrite(void* osc, const char* Buffer, size_t NumChars);
 extern int __pformatter(
         int (*WriteProc)(void*, const char*, size_t),
-        void* WriteProcArg,
+        void* write_proc_arg,
         const unsigned char* format_str,
         char* arg
 );
@@ -667,8 +667,8 @@ int vsnprintf(char* s, size_t n, const char* format, char* arg)
 {
     int end;
     __OutStrCtrl osc;
-    osc.CharStr = s;
-    osc.MaxCharCount = n;
+    osc.char_str = s;
+    osc.max_char_count = n;
     osc.CharsWritten = 0;
     end = __pformatter(__StringWrite, &osc, (const unsigned char*)format, arg);
     if (s) {
@@ -686,12 +686,12 @@ int vsnprintf(char* s, size_t n, const char* format, char* arg)
 
 int __StringWrite(void* osc, const char* Buffer, size_t NumChars)
 {
-    __OutStrCtrl* Oscp = (__OutStrCtrl*)osc;
-    size_t CharsToBeWritten = (Oscp->CharsWritten + NumChars <= Oscp->MaxCharCount)
+    __OutStrCtrl* oscp = (__OutStrCtrl*)osc;
+    size_t chars_to_be_written = (oscp->CharsWritten + NumChars <= oscp->max_char_count)
             ? NumChars
-            : Oscp->MaxCharCount - Oscp->CharsWritten;
-    memcpy(Oscp->CharStr + Oscp->CharsWritten, Buffer, CharsToBeWritten);
-    Oscp->CharsWritten += CharsToBeWritten;
+            : oscp->max_char_count - oscp->CharsWritten;
+    memcpy(oscp->char_str + oscp->CharsWritten, Buffer, chars_to_be_written);
+    oscp->CharsWritten += chars_to_be_written;
     return 1;
 }
 #pragma pop
@@ -701,7 +701,7 @@ int __StringWrite(void* osc, const char* Buffer, size_t NumChars)
 
 int __pformatter(
         int (*WriteProc)(void*, const char*, size_t),
-        void* WriteProcArg,
+        void* write_proc_arg,
         const unsigned char* format_str,
         char* arg
 )
@@ -726,13 +726,13 @@ int __pformatter(
 
         if (curr_format == 0) {
             num_chars += (n = strlen((const char*)format_str));
-            if (n && !(*WriteProc)(WriteProcArg, (const char*)format_str, n))
+            if (n && !(*WriteProc)(write_proc_arg, (const char*)format_str, n))
                 return -1;
             break;
         }
 
         num_chars += (n = curr_format - format_str);
-        if (n && !(*WriteProc)(WriteProcArg, (const char*)format_str, n))
+        if (n && !(*WriteProc)(write_proc_arg, (const char*)format_str, n))
             return -1;
 
         format_str = parse_format((unsigned char*)curr_format, &arg, &format);
@@ -890,7 +890,7 @@ int __pformatter(
             default:
             invalid_conversion:
                 num_chars += (n = strlen((const char*)curr_format));
-                if (n && !(*WriteProc)(WriteProcArg, (const char*)curr_format, n))
+                if (n && !(*WriteProc)(write_proc_arg, (const char*)curr_format, n))
                     return -1;
                 return num_chars;
         }
@@ -901,26 +901,26 @@ int __pformatter(
             fill_char = (format.justification_options == zero_fill) ? '0' : ' ';
 
             if ((*buff_ptr == '+' || *buff_ptr == '-' || *buff_ptr == ' ') && fill_char == '0') {
-                if (!(*WriteProc)(WriteProcArg, (const char*)buff_ptr, 1))
+                if (!(*WriteProc)(write_proc_arg, (const char*)buff_ptr, 1))
                     return -1;
                 buff_ptr++;
                 n--;
             }
 
             while (chars_written < format.field_width) {
-                if (!(*WriteProc)(WriteProcArg, (const char*)&fill_char, 1))
+                if (!(*WriteProc)(write_proc_arg, (const char*)&fill_char, 1))
                     return -1;
                 chars_written++;
             }
         }
 
-        if (n && !(*WriteProc)(WriteProcArg, (const char*)buff_ptr, n))
+        if (n && !(*WriteProc)(write_proc_arg, (const char*)buff_ptr, n))
             return -1;
 
         if (format.justification_options == left_justification) {
             while (chars_written < format.field_width) {
                 blank = ' ';
-                if (!(*WriteProc)(WriteProcArg, &blank, 1))
+                if (!(*WriteProc)(write_proc_arg, &blank, 1))
                     return -1;
                 chars_written++;
             }

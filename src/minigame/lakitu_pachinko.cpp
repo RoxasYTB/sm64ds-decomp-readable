@@ -294,7 +294,7 @@ void dScMgPachinko_c::deco_draw_all()
 {
     for (int i = 0; i < PACHINKO_DECO_ROWS; i++) {
         if (m_row[i].visible != 0) {
-            OAM::Render(
+            g_oam::Render(
                     false,
                     s_pachinko_deco_sprite,
                     m_row[i].x >> 12,

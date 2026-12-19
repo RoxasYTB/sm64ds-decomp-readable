@@ -28,8 +28,8 @@ unsigned int OS_GetArenaHi(int id);
 unsigned int OS_GetArenaLo(int id);
 unsigned int OS_GetInitArenaHi(int id);
 unsigned int OS_GetInitArenaLo(int id);
-void OS_SetArenaHi(int id, unsigned int newHi);
-void OS_SetArenaLo(int id, unsigned int newLo);
+void OS_SetArenaHi(int id, unsigned int new_hi);
+void OS_SetArenaLo(int id, unsigned int new_lo);
 
 void OS_InitArena(void)
 {
@@ -79,20 +79,20 @@ unsigned int OS_GetInitArenaHi(int id)
         case OS_ARENA_ITCM:
             return HW_ITCM_END;
         case OS_ARENA_DTCM: {
-            u32 irqStackLo = (u32)HW_DTCM_IRQ_STACK_END - (s32)SDK_IRQ_STACKSIZE;
-            u32 sysStackLo;
+            u32 irq_stack_lo = (u32)HW_DTCM_IRQ_STACK_END - (s32)SDK_IRQ_STACKSIZE;
+            u32 sys_stack_lo;
 
             if (!(s32)SDK_SYS_STACKSIZE) {
-                sysStackLo = HW_DTCM;
-                if (sysStackLo < (u32)SDK_SECTION_ARENA_DTCM_START) {
-                    sysStackLo = (u32)SDK_SECTION_ARENA_DTCM_START;
+                sys_stack_lo = HW_DTCM;
+                if (sys_stack_lo < (u32)SDK_SECTION_ARENA_DTCM_START) {
+                    sys_stack_lo = (u32)SDK_SECTION_ARENA_DTCM_START;
                 }
             } else if ((s32)SDK_SYS_STACKSIZE < 0) {
-                sysStackLo = HW_DTCM - (s32)SDK_SYS_STACKSIZE;
+                sys_stack_lo = HW_DTCM - (s32)SDK_SYS_STACKSIZE;
             } else {
-                sysStackLo = irqStackLo - (s32)SDK_SYS_STACKSIZE;
+                sys_stack_lo = irq_stack_lo - (s32)SDK_SYS_STACKSIZE;
             }
-            return sysStackLo;
+            return sys_stack_lo;
         }
         case OS_ARENA_SHARED:
             return HW_RED_RESERVED;
@@ -122,27 +122,27 @@ unsigned int OS_GetInitArenaLo(int id)
     return 0;
 }
 
-void OS_SetArenaHi(int id, unsigned int newHi)
+void OS_SetArenaHi(int id, unsigned int new_hi)
 {
-    OSi_ARENA_HI[id] = newHi;
+    OSi_ARENA_HI[id] = new_hi;
 }
 
-void OS_SetArenaLo(int id, unsigned int newLo)
+void OS_SetArenaLo(int id, unsigned int new_lo)
 {
-    OSi_ARENA_LO[id] = newLo;
+    OSi_ARENA_LO[id] = new_lo;
 }
 
 void* OS_AllocFromArenaLo(int id, unsigned int size, unsigned int align)
 {
     unsigned int ptr = OS_GetArenaLo(id);
-    unsigned int arenaLo, arenaHi;
+    unsigned int arena_lo, arena_hi;
     if (ptr == 0)
         return 0;
-    arenaLo = (ptr + align - 1) & ~(align - 1);
-    arenaHi = arenaLo + size;
-    arenaHi = (arenaHi + align - 1) & ~(align - 1);
-    if (arenaHi > OS_GetArenaHi(id))
+    arena_lo = (ptr + align - 1) & ~(align - 1);
+    arena_hi = arena_lo + size;
+    arena_hi = (arena_hi + align - 1) & ~(align - 1);
+    if (arena_hi > OS_GetArenaHi(id))
         return 0;
-    OS_SetArenaLo(id, arenaHi);
-    return (void*)arenaLo;
+    OS_SetArenaLo(id, arena_hi);
+    return (void*)arena_lo;
 }

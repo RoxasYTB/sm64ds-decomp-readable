@@ -19,6 +19,6 @@ typedef union Matrix4x3 {
 typedef char Matrix3X3SizeMustBe0x24[sizeof(Matrix3x3) == 0x24 ? 1 : -1];
 typedef char Matrix4X3SizeMustBe0x30[sizeof(Matrix4x3) == 0x30 ? 1 : -1];
 
-extern const Matrix4x3 IDENTITY_MATRIX4X3;
+extern const Matrix4x3 g_identity_matrix4x3;
 
 #endif

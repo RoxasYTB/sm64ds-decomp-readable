@@ -20,17 +20,17 @@ extern "C" {
 
 typedef struct {
     s16 variable[16];
-    u32 tickCounter;
+    u32 tick_counter;
 } SNDSharedPlayer;
 
 typedef struct {
-    u32 finishCommandTag;
-    u32 playerStatus;
-    u16 channelStatus;
-    u16 captureStatus;
+    u32 finish_command_tag;
+    u32 player_status;
+    u16 channel_status;
+    u16 capture_status;
     u32 padding[5];
     SNDSharedPlayer player[16];
-    s16 globalVariable[16];
+    s16 global_variable[16];
 } SNDSharedWork;
 
 #pragma cplusplus off
@@ -104,7 +104,7 @@ void SND_CommandInit(void)
 
 const SNDCommand* SND_RecvCommandReply(u32 flags)
 {
-    SNDCommand* queueRead;
+    SNDCommand* queue_read;
     SNDCommand* cur;
     s32 read;
 
@@ -117,24 +117,24 @@ const SNDCommand* SND_RecvCommandReply(u32 flags)
     }
 
     read = sWaitingCommandListQueueRead;
-    queueRead = sWaitingCommandListQueue[read];
+    queue_read = sWaitingCommandListQueue[read];
     sWaitingCommandListQueueRead = ++read;
     if (read > SND_CMD_WAIT_QUEUE_COUNT)
         sWaitingCommandListQueueRead = 0;
 
-    cur = queueRead;
+    cur = queue_read;
     while (cur->next != 0)
         cur = cur->next;
 
     if (sFreeListEnd != 0)
-        sFreeListEnd->next = queueRead;
+        sFreeListEnd->next = queue_read;
     else
-        sSndFreeList = queueRead;
+        sSndFreeList = queue_read;
 
     sFreeListEnd = cur;
     sWaitingCommandListCount--;
     sFinishedTag++;
-    return queueRead;
+    return queue_read;
 }
 
 SNDCommand* SND_AllocCommand(u32 flags)

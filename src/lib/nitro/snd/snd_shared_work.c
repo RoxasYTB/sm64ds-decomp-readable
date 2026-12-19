@@ -8,17 +8,17 @@
 
 typedef struct SNDSharedPlayer {
     s16 variable[SND_PLAYER_VARIABLE_COUNT];
-    u32 tickCounter;
+    u32 tick_counter;
 } SNDSharedPlayer;
 
 typedef struct SNDSharedWork {
-    u32 finishCommandTag;
-    u32 playerStatus;
-    u16 channelStatus;
-    u16 captureStatus;
+    u32 finish_command_tag;
+    u32 player_status;
+    u16 channel_status;
+    u16 capture_status;
     u32 padding[5];
     SNDSharedPlayer player[SND_PLAYER_COUNT];
-    s16 globalVariable[SND_GLOBAL_VARIABLE_COUNT];
+    s16 global_variable[SND_GLOBAL_VARIABLE_COUNT];
 } SNDSharedWork;
 
 extern SNDSharedWork* SNDi_SharedWork;
@@ -26,32 +26,32 @@ extern SNDSharedWork* SNDi_SharedWork;
 u32 SND_GetPlayerStatus(void)
 {
     DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));
-    return SNDi_SharedWork->playerStatus;
+    return SNDi_SharedWork->player_status;
 }
 
 u32 SNDi_GetFinishedCommandTag(void)
 {
     DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));
-    return SNDi_SharedWork->finishCommandTag;
+    return SNDi_SharedWork->finish_command_tag;
 }
 
 void SNDi_InitSharedWork(SNDSharedWork* sw)
 {
     int i, j;
 
-    sw->playerStatus = 0;
-    sw->channelStatus = 0;
-    sw->captureStatus = 0;
-    sw->finishCommandTag = 0;
+    sw->player_status = 0;
+    sw->channel_status = 0;
+    sw->capture_status = 0;
+    sw->finish_command_tag = 0;
 
     for (i = 0; i < SND_PLAYER_COUNT; i++) {
-        sw->player[i].tickCounter = 0;
+        sw->player[i].tick_counter = 0;
         for (j = 0; j < SND_PLAYER_VARIABLE_COUNT; j++)
             sw->player[i].variable[j] = SND_DEFAULT_VARIABLE;
     }
 
     for (j = 0; j < SND_GLOBAL_VARIABLE_COUNT; j++)
-        sw->globalVariable[j] = SND_DEFAULT_VARIABLE;
+        sw->global_variable[j] = SND_DEFAULT_VARIABLE;
 
     DC_FlushRange(sw, sizeof(SNDSharedWork));
 }

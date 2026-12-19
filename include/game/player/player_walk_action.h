@@ -14,12 +14,12 @@ struct ActionCursor {
 struct ActionWalk {
     ActionIterator iterator;
     int unknown_14;
-    ThrowContext mThrow;
+    ThrowContext m_throw;
 #ifdef __cplusplus
     unsigned char CurrentAction();
 #endif
 };
 
-typedef char ActionWalkThrowStateMustStartAt0x18[(int)&((struct ActionWalk*)0)->mThrow == 0x18 ? 1 : -1];
+typedef char ActionWalkThrowStateMustStartAt0x18[(int)&((struct ActionWalk*)0)->m_throw == 0x18 ? 1 : -1];
 
 #endif

@@ -88,7 +88,7 @@ void VEC_Fx16Normalize(const VecFx16* in, VecFx16* out)
 {
     u64 sq;
     int sqrtResult;
-    s64 divResult;
+    s64 div_result;
     s64 scale;
     s64 prod;
 
@@ -100,9 +100,9 @@ void VEC_Fx16Normalize(const VecFx16* in, VecFx16* out)
     CP_SetSqrt64(sq << 2);
 
     sqrtResult = CP_GetSqrtResult32();
-    divResult = CP_GetDivResult64();
+    div_result = CP_GetDivResult64();
 
-    scale = divResult * (s64)sqrtResult;
+    scale = div_result * (s64)sqrtResult;
 
     prod = scale * (s64)in->x;
     out->x = ((prod + (1LL << 44)) >> 45);

@@ -33,7 +33,7 @@ void camera_reset(Ov007Camera* cam)
     cam->word_d0 = 0xc00;
     MTX_Identity43_(&cam->view_matrix);
     MTX_Identity44_(cam->proj_matrix);
-    cam->scaleW = 0x1000;
+    cam->scale_w = 0x1000;
     cam->word00 = 0;
     cam->tweening = 0;
 }

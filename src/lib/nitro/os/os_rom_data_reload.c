@@ -22,12 +22,12 @@ extern void OSi_DoBoot(void);
 extern vu16 OSi_IsResetOccurred;
 extern void OSReadROMArea(u32 src, void* dst, int len);
 
-void OS_ResetSystem(u32 resetArg)
+void OS_ResetSystem(u32 reset_arg)
 {
     if (MB_IsMultiBootChild())
         OS_Terminate();
 
-    *(u32*)HW_RESET_PARAMETER_BUF = resetArg;
+    *(u32*)HW_RESET_PARAMETER_BUF = reset_arg;
     OSi_SendToPxi(OS_PXI_RESET_REQUEST);
 
     while (OSi_IsResetOccurred == 0)

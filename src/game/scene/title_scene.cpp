@@ -286,11 +286,11 @@ s32 dScTitle_c::Behavior()
 s32 dScTitle_c::Render()
 {
     OamTmp tmp;
-    OAM::enable_sub_oam(&tmp);
+    g_oam::enable_sub_oam(&tmp);
     {
-        int idx = OAM::obj_count_main;
+        int idx = g_oam::obj_count_main;
         unsigned int v = ((g_title_cursor - g_title_list_top + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff;
-        GXOamAttr* p = &OAM::buffer_main[idx];
+        GXOamAttr* p = &g_oam::buffer_main[idx];
         p->attr01 = v | (TITLE_CURSOR_X << 16);
         p->attr2 = 0;
     }

@@ -502,7 +502,7 @@ void WBTi_NotifyCommandResponse(WBTWork* self, int r1, int r2)
         self->cmd.command = WBT_CMD_REQ_NONE;
 }
 
-static inline int IsTargeted(u16 bmp)
+static inline int is_targeted(u16 bmp)
 {
     if (WBT_GetOwnAid() == -1) {
         return 0;
@@ -543,7 +543,7 @@ int WBTi_ParsePacket(WBTWork* work, int aid, int buf, int size)
                     MI_CpuCopy8(cur, &peer->target_bmp, sizeof(u16));
                     cur += sizeof(u16);
                     consumed += sizeof(u16);
-                    if (!IsTargeted(peer->target_bmp)) {
+                    if (!is_targeted(peer->target_bmp)) {
                         return consumed;
                     }
                     field = WBT_FIELD_COUNTER;

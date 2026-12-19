@@ -23,8 +23,8 @@ int OS_SendMessage(OSMessageQueue* mq, OSMessage msg, s32 flags)
         OS_SleepThread(&mq->queueSend);
     }
     {
-        s32 lastIndex = (mq->firstIndex + mq->usedCount) % mq->msgCount;
-        mq->msgArray[lastIndex] = msg;
+        s32 last_index = (mq->firstIndex + mq->usedCount) % mq->msgCount;
+        mq->msgArray[last_index] = msg;
         mq->usedCount++;
         OS_WakeupThread(&mq->queueReceive);
         OS_RestoreInterrupts(enabled);

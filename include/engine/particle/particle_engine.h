@@ -46,7 +46,7 @@ struct System {
         u32 callbackFlags;
         struct {
             u32 terminate : 1;
-            u32 stopGenerate : 1;
+            u32 stop_generate : 1;
             u32 skip_update : 1;
             u32 skip_draw : 1;
             u32 : 28;

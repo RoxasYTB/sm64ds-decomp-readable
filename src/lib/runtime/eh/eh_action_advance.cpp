@@ -10,7 +10,7 @@ extern "C" u8* ReadSignedVarInt(u8* p, int* out);
 
 u8 EH_NextAction(ActionWalk* c)
 {
-    ThrowContext* frame = &c->mThrow;
+    ThrowContext* frame = &c->m_throw;
     u8* ip;
     u8 op;
     int m;

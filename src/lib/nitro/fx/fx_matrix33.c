@@ -7,7 +7,7 @@
 typedef long long s64;
 typedef struct {
     int m[9];
-} Mat9;
+} mat9;
 
 void MTX_Concat33(const int* A, const int* B, int* dst)
 {
@@ -47,7 +47,7 @@ void MTX_Concat33(const int* A, const int* B, int* dst)
     d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12);
 
     if (d == tmp) {
-        *(Mat9*)dst = *(Mat9*)tmp;
+        *(mat9*)dst = *(mat9*)tmp;
     }
 }
 

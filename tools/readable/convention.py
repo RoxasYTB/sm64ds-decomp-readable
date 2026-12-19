@@ -7,6 +7,7 @@ The convention:
 
     functions, methods, locals, parameters   snake_case          init_resources, half_height
     globals / file statics / members         g_ / s_ / m_ snake  g_player_count, s_timer, m_clsn
+    global variables written in capitals     g_ snake            g_actor_spawn_table
     enumerators written kFoo                 SCREAMING_CASE      HEIGHT_MUL
     macros, constants already in capitals    unchanged
     types (class, struct, union, enum, typedef, namespace)   PascalCase
@@ -14,9 +15,10 @@ The convention:
 A name is never touched when the ROM, the SDK or the toolchain fixes it: C and C++
 keywords, the NITRO-SDK, NitroSystem and MSL prefixes, the C runtime, every word
 that appears as a string in the cartridge (RTTI type names, debug names), and every
-identifier the SDK headers and SDK sources spell. Inside asm bodies only names
-that the C side also uses are rewritten, so mnemonics and registers stay as they
-are. Strings, character constants, #include and #pragma lines are left alone.
+identifier the SDK headers spell, and the linkage names the SDK sources
+define; an SDK function's locals and parameters follow the convention. Inside
+asm bodies only names that the C side also uses are rewritten, so mnemonics and
+registers stay as they are. Strings, character constants, #include and #pragma lines are left alone.
 
 The mapping is a renaming of tokens: it is applied the same way everywhere, it
 is injective, and no target spelling exists anywhere in the tree beforehand, so
@@ -140,11 +142,15 @@ def snake(name):
 
 
 def pascal(name):
+    if name[:1].isupper() and "_" not in name:
+        return name
     w = words(name)
-    return "".join(x[:1].upper() + x[1:] for x in w) if w else name
+    return "".join(x[:1].upper() + x[1:] if x[:1].isalpha() else x for x in w) if w else name
 
 
-def target(name, types):
+def target(name, types, caps_data=frozenset()):
+    if name in caps_data:
+        return "g_" + name.lower()
     if not any(c.islower() for c in name):
         return name
     if not any(c.isupper() for c in name) and "$" not in name:
@@ -173,8 +179,25 @@ def rom_names():
     return out
 
 
+def linkage_names():
+    """(names of every ROM symbol and of the parts of the mangled ones, the data subset)."""
+    from rewrite_audit import ident_parts
+    every, data = set(), set()
+    for p in (REPO / "config" / "arm9").rglob("symbols.txt"):
+        for line in p.read_text().splitlines():
+            name, _, rest = line.partition(" ")
+            parts = ident_parts(name)
+            every.update(parts)
+            if "kind:data" in rest:
+                data.update(parts)
+    return every, data
+
+
 def plan():
     romwords = rom_names()
+    linkage, data_names = linkage_names()
+    sdk_api = set()
+    sdk_tokens = set()
     seen = collections.Counter()
     asm_only = set()
     keep = set()
@@ -199,14 +222,19 @@ def plan():
                 continue
             seen[tok] += 1
             if sdk:
-                keep.add(tok)
+                sdk_tokens.add(tok)
+                if p.suffix in (".h", ".hpp"):
+                    sdk_api.add(tok)
+    keep |= sdk_api | (sdk_tokens & linkage)
+    caps_data = {n for n in data_names if n in seen and not any(c.islower() for c in n)
+                 and any(c.isupper() for c in n) and n not in keep}
     asm_only -= set(seen)
     universe = set(seen) | asm_only | keep
     mapping, skipped = {}, collections.Counter()
     for name in seen:
         if name in keep or imposed(name, romwords):
             continue
-        new = target(name, types)
+        new = target(name, types, caps_data)
         if new != name:
             mapping[name] = new
     by_target = collections.defaultdict(list)

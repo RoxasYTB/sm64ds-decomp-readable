@@ -74,7 +74,7 @@ static inline void set_affine_params(OamAttr* oam, const Matrix2x2* mtx)
     oam[3].attr3 = mtx->m11 >> 4;
 }
 
-int OAM::load_affine_params(OamAttr* oam, int* count, Matrix2x2* mtx)
+int g_oam::load_affine_params(OamAttr* oam, int* count, Matrix2x2* mtx)
 {
     u16 pa = mtx->m00 >> 4;
     u16 pb = mtx->m01 >> 4;
@@ -96,19 +96,19 @@ int OAM::load_affine_params(OamAttr* oam, int* count, Matrix2x2* mtx)
     return slot;
 }
 
-u8 OAM::get_obj_height(int shape, int size_bits)
+u8 g_oam::get_obj_height(int shape, int size_bits)
 {
     return *(unsigned char*)&((int*)(s_obj_heights + size_bits))[shape];
 }
 
-u8 OAM::get_obj_width(int shape, int size_bits)
+u8 g_oam::get_obj_width(int shape, int size_bits)
 {
     return *(unsigned char*)&((int*)(s_obj_widths + size_bits))[shape];
 }
 
 #pragma opt_propagation off
 
-void OAM::Render(
+void g_oam::Render(
         bool sub,
         struct OamAttr* attr_,
         int x_off,
@@ -334,7 +334,7 @@ void OAM::Render(
 #pragma cplusplus on
 #pragma opt_propagation on
 
-OamAttr* OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, int scale0, int rot0)
+OamAttr* g_oam::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, int scale0, int rot0)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     int* counter;
@@ -373,8 +373,8 @@ OamAttr* OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio
         x -= OAM_X_RANGE;
     }
     y = (s8)obj->y;
-    w = OAM::get_obj_width(obj->shape, obj->size);
-    h = OAM::get_obj_height(obj->shape, obj->size);
+    w = g_oam::get_obj_width(obj->shape, obj->size);
+    h = g_oam::get_obj_height(obj->shape, obj->size);
     if (rot != 0) {
         int sy;
         int sx;
@@ -440,7 +440,7 @@ OamAttr* OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio
                 mtx.m10 = -mtx.m10;
                 mtx.m11 = -mtx.m11;
             }
-            idx = OAM::load_affine_params((OamAttr*)(res - *counter), affctr, &mtx);
+            idx = g_oam::load_affine_params((OamAttr*)(res - *counter), affctr, &mtx);
             if (idx == (-1)) {
                 return 0;
             }
@@ -495,7 +495,7 @@ OamAttr* OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio
     return (OamAttr*)res;
 }
 
-void OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, Matrix2x2* mtx)
+void g_oam::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, Matrix2x2* mtx)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     GXOamAttr* res;
@@ -606,7 +606,7 @@ void OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, Ma
     *counter += 1;
 }
 
-void OAM::Reset()
+void g_oam::Reset()
 {
     int i;
     if (g_oam_main_screen_only[0] != 0) {
@@ -627,13 +627,13 @@ void OAM::Reset()
     cur_affine_set_main = 0;
 }
 
-void OAM::Flush()
+void g_oam::Flush()
 {
     DC_FlushRange(buffer_main, OAM_TABLE_SIZE);
     DC_FlushRange(buffer_sub, OAM_TABLE_SIZE);
 }
 
-void OAM::Load()
+void g_oam::Load()
 {
     if (g_oam_main_screen_only[0]) {
         GX_LoadOAM(buffer_main, 0, OAM_BYTES);
@@ -648,17 +648,17 @@ void OAM::Load()
     }
 }
 
-void OAM::render_sub(OamAttr* data, s32 x, s32 y)
+void g_oam::render_sub(OamAttr* data, s32 x, s32 y)
 {
-    OAM::Render(1, data, x, y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::Render(1, data, x, y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-void OAM::render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority)
+void g_oam::render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority)
 {
-    OAM::Render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::Render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-u32 OAM::enable_sub_oam(OamTmp* tmp)
+u32 g_oam::enable_sub_oam(OamTmp* tmp)
 {
     g_oam_main_screen_only[0] = (long)0;
 }

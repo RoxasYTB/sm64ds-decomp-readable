@@ -30,7 +30,7 @@ typedef struct Ov007Camera {
     Ov007Tween* distance_tween;
     Matrix4x3 view_matrix;
     int proj_matrix[16];
-    int scaleW;
+    int scale_w;
 
     unsigned char viewport_min_x;
     unsigned char viewport_max_x;

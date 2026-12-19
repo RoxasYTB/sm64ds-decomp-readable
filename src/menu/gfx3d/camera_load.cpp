@@ -17,7 +17,7 @@ void camera_load(int mode)
                     (g_menu_work->cameras[1]->aspect >> 20),
                     g_menu_work->cameras[1]->near_z,
                     g_menu_work->cameras[1]->far_z,
-                    g_menu_work->cameras[1]->scaleW,
+                    g_menu_work->cameras[1]->scale_w,
                     1,
                     (Matrix4x3*)g_menu_work->cameras[1]->proj_matrix
             );

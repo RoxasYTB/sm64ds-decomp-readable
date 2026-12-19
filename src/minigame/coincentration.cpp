@@ -954,7 +954,7 @@ void dScMgCoin_c::draw_blocks()
     }
 }
 
-extern "C" void mg_spawn_fx(short state, short timer, Vector2* pos, Vector2* vecA, Vector2* vecB);
+extern "C" void mg_spawn_fx(short state, short timer, Vector2* pos, Vector2* vec_a, Vector2* vec_b);
 
 void dScMgCoin_c::block_state_fall_in(int i)
 {

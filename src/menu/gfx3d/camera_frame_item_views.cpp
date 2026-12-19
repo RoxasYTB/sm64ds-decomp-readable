@@ -10,7 +10,7 @@ void camera_frame_item_views(void)
     camera_reset(cam);
     cam->distance = FX32_CONST(8);
     cam->fovy = 0x4da;
-    cam->scaleW = 0x12bb;
+    cam->scale_w = 0x12bb;
     camera_place_eye_on_orbit(cam);
     G3i_LookAt_(&cam->eye, &cam->up, &cam->target, true, &cam->view_matrix);
     camera_load_projection(cam);

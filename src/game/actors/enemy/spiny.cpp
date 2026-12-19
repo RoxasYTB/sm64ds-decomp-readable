@@ -746,7 +746,7 @@ int daTgz_c::init_resources()
     m_scale.z = FX32_ONE;
     m_despawn_timer = TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES;
     this->set_state(STATE_SPIN);
-    m_shadow_matrix = IDENTITY_MATRIX4X3;
+    m_shadow_matrix = g_identity_matrix4x3;
     this->update_matrix_and_shadow();
     return 1;
 }

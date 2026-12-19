@@ -51,7 +51,7 @@ struct DScMgPachinko2Paddle {
     u8 active;
     u8 visible;
     u8 state;
-    u8 savedState;
+    u8 saved_state;
     u8 dir;
     u8 balls_held;
     u8 swing;

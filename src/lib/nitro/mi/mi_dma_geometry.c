@@ -20,8 +20,8 @@ typedef struct MIiGXDmaParams {
     u32 length;
     MIDmaCallback callback;
     void* arg;
-    u32 fifoCond;
-    OSIrqFunction fifoFunc;
+    u32 fifo_cond;
+    OSIrqFunction fifo_func;
 } MIiGXDmaParams;
 
 static inline void MIi_CallCallback(MIDmaCallback callback, void* arg)
@@ -35,9 +35,9 @@ MIiGXDmaParams MIi_GXDmaParams;
 void MIi_FIFOCallback(void);
 void MIi_DMACallback(void* arg);
 
-void MI_SendGXCommandAsync(u32 dmaNo, const void* src, u32 commandLength, MIDmaCallback callback, void* arg)
+void MI_SendGXCommandAsync(u32 dmaNo, const void* src, u32 command_length, MIDmaCallback callback, void* arg)
 {
-    if (!commandLength) {
+    if (!command_length) {
         MIi_CallCallback(callback, arg);
         return;
     }
@@ -51,16 +51,16 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void* src, u32 commandLength, MIDmaC
     MIi_GXDmaParams.isBusy = 1;
     MIi_GXDmaParams.dmaNo = dmaNo;
     MIi_GXDmaParams.src = (u32)src;
-    MIi_GXDmaParams.length = commandLength;
+    MIi_GXDmaParams.length = command_length;
     MIi_GXDmaParams.callback = callback;
     MIi_GXDmaParams.arg = arg;
 
     MI_WaitDma(dmaNo);
     {
-        OSIntrMode lastIntrMode = OS_DisableInterrupts();
+        OSIntrMode last_intr_mode = OS_DisableInterrupts();
 
-        MIi_GXDmaParams.fifoCond = (REG_GXSTAT & GXSTAT_FIFO_COND_MASK) >> GXSTAT_FIFO_COND_SHIFT;
-        MIi_GXDmaParams.fifoFunc = OS_GetIrqFunction(OS_IE_GXFIFO);
+        MIi_GXDmaParams.fifo_cond = (REG_GXSTAT & GXSTAT_FIFO_COND_MASK) >> GXSTAT_FIFO_COND_SHIFT;
+        MIi_GXDmaParams.fifo_func = OS_GetIrqFunction(OS_IE_GXFIFO);
 
         REG_GXSTAT = (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK)
                 | (GX_FIFOINTR_COND_UNDERHALF << GXSTAT_FIFO_COND_SHIFT);
@@ -69,7 +69,7 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void* src, u32 commandLength, MIDmaC
 
         MIi_FIFOCallback();
 
-        OS_RestoreInterrupts(lastIntrMode);
+        OS_RestoreInterrupts(last_intr_mode);
     }
 }
 
@@ -98,8 +98,8 @@ void MIi_DMACallback(void* arg)
 {
     OS_DisableIrqMask(OS_IE_GXFIFO);
 
-    REG_GXSTAT = (MIi_GXDmaParams.fifoCond << 30) | (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK);
-    OS_SetIrqFunction(OS_IE_GXFIFO, MIi_GXDmaParams.fifoFunc);
+    REG_GXSTAT = (MIi_GXDmaParams.fifo_cond << 30) | (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK);
+    OS_SetIrqFunction(OS_IE_GXFIFO, MIi_GXDmaParams.fifo_func);
 
     MIi_GXDmaParams.isBusy = 0;
 

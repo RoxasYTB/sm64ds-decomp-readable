@@ -316,7 +316,7 @@ void daCoin_c::update_model_matrix()
     m_common_model1.mat4x3.t.y = m_pos.y >> 3;
     m_common_model1.mat4x3.t.z = m_pos.z >> 3;
     m_common_model2.mat4x3 = m_common_model1.mat4x3;
-    m_shadow_mat = IDENTITY_MATRIX4X3;
+    m_shadow_mat = g_identity_matrix4x3;
     m_shadow_mat.t.x = m_pos.x >> 3;
     m_shadow_mat.t.y = m_pos.y >> 3;
     m_shadow_mat.t.z = m_pos.z >> 3;
@@ -858,7 +858,7 @@ s32 daCoin_c::init_resources()
         }
     }
 
-    m_shadow_mat = IDENTITY_MATRIX4X3;
+    m_shadow_mat = g_identity_matrix4x3;
 
     m_track_star_id = -1;
     m_spawn_filter = COIN_NO_FILTER;

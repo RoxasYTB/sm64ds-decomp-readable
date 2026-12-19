@@ -105,20 +105,20 @@ const u8 sVolumeTable[724] = {
 
 u16 SND_CalcChannelVolume(s32 x)
 {
-    u8 resultLo;
-    int resultHi;
+    u8 result_lo;
+    int result_hi;
     if (x < SND_VOL_MIN)
         x = SND_VOL_MIN;
     else if (x > 0)
         x = 0;
-    resultLo = sVolumeTable[x - SND_VOL_MIN];
+    result_lo = sVolumeTable[x - SND_VOL_MIN];
     if (x < SND_VOL_HI3_BELOW)
-        resultHi = 3;
+        result_hi = 3;
     else if (x < SND_VOL_HI2_BELOW)
-        resultHi = 2;
+        result_hi = 2;
     else if (x < SND_VOL_HI1_BELOW)
-        resultHi = 1;
+        result_hi = 1;
     else
-        resultHi = 0;
-    return (resultLo | (resultHi << 8));
+        result_hi = 0;
+    return (result_lo | (result_hi << 8));
 }

@@ -49,9 +49,9 @@ void PushCommand_impl(s32 id, u32 par1, u32 par2, u32 par3, u32 par4);
 void SNDi_SetPlayerParam(s32 player, u32 offset, u32 data, s32 size);
 void SNDi_SetTrackParam(s32 player, u32 trackBitMask, u32 offset, u32 data, s32 size);
 
-void SND_StartSeq(s32 player, const void* seqBasePtr, u32 seqOffset, SNDBankData* bankData)
+void SND_StartSeq(s32 player, const void* seq_base_ptr, u32 seq_offset, SNDBankData* bank_data)
 {
-    PushCommand_impl(SND_CMD_START_SEQ, player, (u32)seqBasePtr, seqOffset, (u32)bankData);
+    PushCommand_impl(SND_CMD_START_SEQ, player, (u32)seq_base_ptr, seq_offset, (u32)bank_data);
 }
 
 void SND_StopSeq(s32 player)
@@ -104,33 +104,33 @@ void SND_SetTrackModSpeed(s32 player, u32 trackBitMask, s32 speed)
     SNDi_SetTrackParam(player, trackBitMask, SND_TRACK_MOD_SPEED, speed, 1);
 }
 
-void SND_StartTimer(u32 chnBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags)
+void SND_StartTimer(u32 chn_bit_mask, u32 cap_bit_mask, u32 alarm_bit_mask, u32 flags)
 {
-    PushCommand_impl(SND_CMD_START_TIMER, chnBitMask, capBitMask, alarmBitMask, flags);
+    PushCommand_impl(SND_CMD_START_TIMER, chn_bit_mask, cap_bit_mask, alarm_bit_mask, flags);
 }
 
-void SND_StopTimer(u32 chnBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags)
+void SND_StopTimer(u32 chn_bit_mask, u32 cap_bit_mask, u32 alarm_bit_mask, u32 flags)
 {
     s32 i = 0;
-    u32 tmpMask = alarmBitMask;
+    u32 tmp_mask = alarm_bit_mask;
 
-    while (i < SND_ALARM_COUNT && tmpMask != 0) {
-        if (tmpMask & 1)
+    while (i < SND_ALARM_COUNT && tmp_mask != 0) {
+        if (tmp_mask & 1)
             SNDi_IncAlarmId(i);
         i++;
-        tmpMask >>= 1;
+        tmp_mask >>= 1;
     }
 
-    PushCommand_impl(SND_CMD_STOP_TIMER, chnBitMask, capBitMask, alarmBitMask, flags);
+    PushCommand_impl(SND_CMD_STOP_TIMER, chn_bit_mask, cap_bit_mask, alarm_bit_mask, flags);
 }
 
-void SND_SetupCapture(s32 capture, s32 format, void* bufferPtr, u32 length, int loopFlag, s32 in, s32 out)
+void SND_SetupCapture(s32 capture, s32 format, void* bufferPtr, u32 length, int loop_flag, s32 in, s32 out)
 {
     PushCommand_impl(
             SND_CMD_SETUP_CAPTURE,
             (u32)bufferPtr,
             length,
-            (u32)((capture << 31) | (format << 30) | (loopFlag << 29) | (in << 28) | (out << 27)),
+            (u32)((capture << 31) | (format << 30) | (loop_flag << 29) | (in << 28) | (out << 27)),
             0
     );
 }
@@ -145,30 +145,30 @@ void SND_SetTrackMute(s32 player, u32 trackBitMask, int flag)
     PushCommand_impl(SND_CMD_MUTE_TRACK, player, trackBitMask, flag, 0);
 }
 
-void SND_LockChannel(u32 chnBitMask, u32 flags)
+void SND_LockChannel(u32 chn_bit_mask, u32 flags)
 {
-    PushCommand_impl(SND_CMD_LOCK_CHANNEL, chnBitMask, flags, 0, 0);
+    PushCommand_impl(SND_CMD_LOCK_CHANNEL, chn_bit_mask, flags, 0, 0);
 }
 
-void SND_UnlockChannel(u32 chnBitMask, u32 flags)
+void SND_UnlockChannel(u32 chn_bit_mask, u32 flags)
 {
-    PushCommand_impl(SND_CMD_UNLOCK_CHANNEL, chnBitMask, flags, 0, 0);
+    PushCommand_impl(SND_CMD_UNLOCK_CHANNEL, chn_bit_mask, flags, 0, 0);
 }
 
-void SND_SetChannelVolume(u32 chnBitMask, s32 volume, s32 chnDataShift)
+void SND_SetChannelVolume(u32 chn_bit_mask, s32 volume, s32 chn_data_shift)
 {
-    PushCommand_impl(SND_CMD_CHANNEL_VOLUME, chnBitMask, volume, chnDataShift, 0);
+    PushCommand_impl(SND_CMD_CHANNEL_VOLUME, chn_bit_mask, volume, chn_data_shift, 0);
 }
 
 void SND_SetupChannelPcm(
         s32 chn,
-        s32 waveFormat,
-        const void* dataAddr,
-        s32 loopMode,
-        s32 loopStart,
-        s32 dataLen,
+        s32 wave_format,
+        const void* data_addr,
+        s32 loop_mode,
+        s32 loop_start,
+        s32 data_len,
         s32 volume,
-        s32 chnDataShift,
+        s32 chn_data_shift,
         s32 timer,
         s32 pan
 )
@@ -176,9 +176,9 @@ void SND_SetupChannelPcm(
     PushCommand_impl(
             SND_CMD_SETUP_CHANNEL_PCM,
             (u32)(chn | (timer << 16)),
-            (u32)dataAddr,
-            (u32)((volume << 24) | (chnDataShift << 22) | dataLen),
-            (u32)((loopMode << 26) | (waveFormat << 24) | (pan << 16) | loopStart)
+            (u32)data_addr,
+            (u32)((volume << 24) | (chn_data_shift << 22) | data_len),
+            (u32)((loop_mode << 26) | (wave_format << 24) | (pan << 16) | loop_start)
     );
 }
 

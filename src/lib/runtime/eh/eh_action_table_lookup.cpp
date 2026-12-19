@@ -9,7 +9,7 @@ void EH_FindActionTable(int pc, ActionIterator* info)
 {
     struct EHIndexEntry* e;
     unsigned char* p;
-    int gap, length, actionOffset;
+    int gap, length, action_offset;
     unsigned int end;
     unsigned int acc;
     unsigned int tmp;
@@ -34,11 +34,11 @@ void EH_FindActionTable(int pc, ActionIterator* info)
         if (gap == 0)
             return;
         p = ReadUnsignedVarInt(p, &length);
-        p = ReadUnsignedVarInt(p, &actionOffset);
+        p = ReadUnsignedVarInt(p, &action_offset);
         tmp = acc + (unsigned int)gap;
         if (end < tmp)
             return;
         acc = tmp + (unsigned int)length;
     } while (end > acc);
-    info->mAction = info->mActionTable + actionOffset;
+    info->mAction = info->mActionTable + action_offset;
 }

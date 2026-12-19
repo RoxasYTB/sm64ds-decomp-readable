@@ -1,14 +1,14 @@
 #include "engine/render/sprite_attributes.h"
 #include "engine/render/sprite_oam.h"
 
-OamAttr OAM::POWER_STAR = { 0x00f8, 0x41f8, 0x609e, 0xffff };
-OamAttr OAM::COIN = { 0x0000, 0x41f8, 0x009a, 0xffff };
-OamAttr OAM::SMALL_STAR_EMPTY = { 0x00f8, 0x41f8, 0x80dc, 0xffff };
+OamAttr g_oam::g_power_star = { 0x00f8, 0x41f8, 0x609e, 0xffff };
+OamAttr g_oam::COIN = { 0x0000, 0x41f8, 0x009a, 0xffff };
+OamAttr g_oam::g_small_star_empty = { 0x00f8, 0x41f8, 0x80dc, 0xffff };
 extern "C" {
 OamAttr g_star_sel_plate_number7 = { 0x00fc, 0x01fc, 0x007d, 0xffff };
 OamAttr g_star_sel_plate_number6 = { 0x00fc, 0x01fc, 0x007c, 0xffff };
 }
-OamAttr OAM::SILVER_STAR = { 0x00f8, 0x41f8, 0x609c, 0xffff };
+OamAttr g_oam::SILVER_STAR = { 0x00f8, 0x41f8, 0x609c, 0xffff };
 
 extern "C" {
 OamAttr g_star_sel_plate_number1 = { 0x00fc, 0x01fc, 0x0077, 0xffff };
@@ -23,22 +23,22 @@ OamAttr* g_star_sel_plate_numbers[]
             &g_star_sel_plate_number7 };
 }
 
-OamAttr OAM::PLAYER_SELECT_MARIO[] = { { 0x20e8, 0xc1d8, 0x0240, 0x0000 },
-                                       { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
-                                       { 0x20d8, 0xc1d8, 0x0200, 0x0000 },
-                                       { 0x20d8, 0xc1e8, 0x0204, 0xffff } };
-OamAttr OAM::PLAYER_SELECT_WARIO[] = { { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
-                                       { 0x20d8, 0xc1e8, 0x0204, 0x0000 },
-                                       { 0x20d8, 0xc1d8, 0x0200, 0x0000 },
-                                       { 0x20e8, 0xc1d8, 0x0240, 0xffff } };
-OamAttr OAM::PLAYER_SELECT_YOSHI[] = { { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
-                                       { 0x20d8, 0xc1e8, 0x0204, 0x0000 },
-                                       { 0x20d8, 0xc1d8, 0x0200, 0x0000 },
-                                       { 0x20e8, 0xc1d8, 0x0240, 0xffff } };
-OamAttr OAM::PLAYER_SELECT_LUIGI[] = { { 0x20e8, 0xc1d8, 0x0240, 0x0000 },
-                                       { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
-                                       { 0x20d8, 0xc1e8, 0x0204, 0x0000 },
-                                       { 0x20d8, 0xc1d8, 0x0200, 0xffff } };
+OamAttr g_oam::g_player_select_mario[] = { { 0x20e8, 0xc1d8, 0x0240, 0x0000 },
+                                           { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
+                                           { 0x20d8, 0xc1d8, 0x0200, 0x0000 },
+                                           { 0x20d8, 0xc1e8, 0x0204, 0xffff } };
+OamAttr g_oam::g_player_select_wario[] = { { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
+                                           { 0x20d8, 0xc1e8, 0x0204, 0x0000 },
+                                           { 0x20d8, 0xc1d8, 0x0200, 0x0000 },
+                                           { 0x20e8, 0xc1d8, 0x0240, 0xffff } };
+OamAttr g_oam::g_player_select_yoshi[] = { { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
+                                           { 0x20d8, 0xc1e8, 0x0204, 0x0000 },
+                                           { 0x20d8, 0xc1d8, 0x0200, 0x0000 },
+                                           { 0x20e8, 0xc1d8, 0x0240, 0xffff } };
+OamAttr g_oam::g_player_select_luigi[] = { { 0x20e8, 0xc1d8, 0x0240, 0x0000 },
+                                           { 0x20e8, 0xc1e8, 0x0244, 0x0000 },
+                                           { 0x20d8, 0xc1e8, 0x0204, 0x0000 },
+                                           { 0x20d8, 0xc1d8, 0x0200, 0xffff } };
 
 extern "C" {
 OamAttr g_star_sel_bottom_bar_main_course[]

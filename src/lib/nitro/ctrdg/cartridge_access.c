@@ -71,9 +71,9 @@ void CTRDG_Init(void)
 void CTRDGi_InitModuleInfo(void)
 {
     int sp[4];
-    OSIrqMask lastIrq;
+    OSIrqMask last_irq;
     int flag;
-    int lastIme;
+    int last_ime;
     int i;
     u32 data;
 
@@ -82,8 +82,8 @@ void CTRDGi_InitModuleInfo(void)
     sCtrdgModuleInfoInitialized = 1;
     if (!(REG_PAUSE & REG_OS_PAUSE_CHK_MASK))
         return;
-    lastIrq = OS_SetIrqMask(OS_IE_SPFIFO_RECV);
-    lastIme = OS_EnableIrq();
+    last_irq = OS_SetIrqMask(OS_IE_SPFIFO_RECV);
+    last_ime = OS_EnableIrq();
     CTRDGi_LockByProcessor(CTRDGi_Work.lockID, sp);
     flag = ((int)REG_EXMEMCNT & CTRDG_EXMEMCNT_BIT15) >> 15;
     CTRDGi_ChangeLatestAccessCycle(sp + 2);
@@ -115,8 +115,8 @@ void CTRDGi_InitModuleInfo(void)
             SVC_WaitByLoop(1);
         } while (CTRDGi_Work.subpState != 1);
     }
-    (void)OS_RestoreIrq(lastIme);
-    (void)OS_SetIrqMask(lastIrq);
+    (void)OS_RestoreIrq(last_ime);
+    (void)OS_SetIrqMask(last_irq);
 }
 
 void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err)

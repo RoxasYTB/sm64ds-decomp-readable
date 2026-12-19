@@ -21,44 +21,44 @@
 
 VecFx16 sUpVector = { 0, 0x1000, 0 };
 
-static inline u32 RandVal(void)
+static inline u32 rand_val(void)
 {
     u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = s;
     return s;
 }
 
-static inline int RandScale(void)
+static inline int rand_scale(void)
 {
-    return (int)(((RandVal() >> 0x17) << 12) - 0x100000) >> 8;
+    return (int)(((rand_val() >> 0x17) << 12) - 0x100000) >> 8;
 }
 
-static inline int FMul(int a, int b)
+static inline int f_mul(int a, int b)
 {
     return FX_MUL(a, b);
 }
 
 void SPLEmitter_ComputeOrthogonalAxes(ParticleSystem* sys)
 {
-    VecFx16 vecA;
-    VecFx16 vecB;
+    VecFx16 vec_a;
+    VecFx16 vec_b;
 
-    vecA = sUpVector;
-    VEC_Fx16Normalize(&sys->direction, &vecB);
+    vec_a = sUpVector;
+    VEC_Fx16Normalize(&sys->direction, &vec_b);
 
-    if (vecA.x == vecB.x && vecA.y == vecB.y && vecA.z == vecB.z) {
-        vecA.x = FX16_CONST(1.0);
-        vecA.y = 0;
-        vecA.z = 0;
+    if (vec_a.x == vec_b.x && vec_a.y == vec_b.y && vec_a.z == vec_b.z) {
+        vec_a.x = FX16_CONST(1.0);
+        vec_a.y = 0;
+        vec_a.z = 0;
     }
 
-    sys->basisU.x = (s16)(FX_MUL(vecB.y, vecA.z) - FX_MUL(vecB.z, vecA.y));
-    sys->basisU.y = (s16)(FX_MUL(vecB.z, vecA.x) - FX_MUL(vecB.x, vecA.z));
-    sys->basisU.z = (s16)(FX_MUL(vecB.x, vecA.y) - FX_MUL(vecB.y, vecA.x));
+    sys->basisU.x = (s16)(FX_MUL(vec_b.y, vec_a.z) - FX_MUL(vec_b.z, vec_a.y));
+    sys->basisU.y = (s16)(FX_MUL(vec_b.z, vec_a.x) - FX_MUL(vec_b.x, vec_a.z));
+    sys->basisU.z = (s16)(FX_MUL(vec_b.x, vec_a.y) - FX_MUL(vec_b.y, vec_a.x));
 
-    sys->basisV.x = (s16)(FX_MUL(vecB.y, sys->basisU.z) - FX_MUL(vecB.z, sys->basisU.y));
-    sys->basisV.y = (s16)(FX_MUL(vecB.z, sys->basisU.x) - FX_MUL(vecB.x, sys->basisU.z));
-    sys->basisV.z = (s16)(FX_MUL(vecB.x, sys->basisU.y) - FX_MUL(vecB.y, sys->basisU.x));
+    sys->basisV.x = (s16)(FX_MUL(vec_b.y, sys->basisU.z) - FX_MUL(vec_b.z, sys->basisU.y));
+    sys->basisV.y = (s16)(FX_MUL(vec_b.z, sys->basisU.x) - FX_MUL(vec_b.x, sys->basisU.z));
+    sys->basisV.z = (s16)(FX_MUL(vec_b.x, sys->basisU.y) - FX_MUL(vec_b.y, sys->basisU.x));
 }
 
 void SPLUtil_TiltCoordinates(VecFx32* out, VecFx32* in, int sel, ParticleSystem* sys)
@@ -93,11 +93,11 @@ void SPLEmitter_EmitParticles(ParticleSystem* sys, SPLList* list)
     int count;
     int mag1;
     int mag2;
-    int ringAngle;
+    int ring_angle;
     u16 arr[3];
-    VecFx32 vecB;
-    VecFx32 vecC;
-    VecFx32 vecE;
+    VecFx32 vec_b;
+    VecFx32 vec_c;
+    VecFx32 vec_e;
     VecFx32 nrm;
     PtclDef* emitter;
     PtclData* def;
@@ -118,7 +118,7 @@ void SPLEmitter_EmitParticles(ParticleSystem* sys, SPLList* list)
     i = 0;
     if (count <= 0)
         return;
-    ringAngle = 0;
+    ring_angle = 0;
     do {
         p = (ParticleElement*)SPLList_PopFront(list);
         if (p == 0)
@@ -135,34 +135,34 @@ void SPLEmitter_EmitParticles(ParticleSystem* sys, SPLList* list)
                 p->offset.z = FX_MUL(p->offset.z, sys->emitRadius);
                 break;
             case SPL_EMIT_CIRCLE:
-                SPLRandom_VecFx32_XY(&vecB);
-                vecB.x = FX_MUL(vecB.x, sys->emitRadius);
-                vecB.y = FX_MUL(vecB.y, sys->emitRadius);
-                SPLUtil_TiltCoordinates(&p->offset, &vecB, def->circleAxis, sys);
+                SPLRandom_VecFx32_XY(&vec_b);
+                vec_b.x = FX_MUL(vec_b.x, sys->emitRadius);
+                vec_b.y = FX_MUL(vec_b.y, sys->emitRadius);
+                SPLUtil_TiltCoordinates(&p->offset, &vec_b, def->circleAxis, sys);
                 break;
             case SPL_EMIT_RING: {
-                int q = ringAngle / count;
+                int q = ring_angle / count;
                 fx16 s, c;
-                ringAngle += DEG(360);
+                ring_angle += DEG(360);
                 s = FX_SinIdx(q >> 4);
                 c = FX_CosIdx(q >> 4);
-                vecC.x = FMul(s, sys->emitRadius);
-                vecC.y = FMul(c, sys->emitRadius);
-                vecC.z = 0;
-                SPLUtil_TiltCoordinates(&p->offset, &vecC, def->circleAxis, sys);
+                vec_c.x = f_mul(s, sys->emitRadius);
+                vec_c.y = f_mul(c, sys->emitRadius);
+                vec_c.z = 0;
+                SPLUtil_TiltCoordinates(&p->offset, &vec_c, def->circleAxis, sys);
                 break;
             }
             case SPL_EMIT_SPHERE_RANDOM_RADIUS:
                 SPLRandom_VecFx32(&p->offset);
-                p->offset.x = FMul(FMul(p->offset.x, sys->emitRadius), RandScale());
-                p->offset.y = FMul(FMul(p->offset.y, sys->emitRadius), RandScale());
-                p->offset.z = FMul(FMul(p->offset.z, sys->emitRadius), RandScale());
+                p->offset.x = f_mul(f_mul(p->offset.x, sys->emitRadius), rand_scale());
+                p->offset.y = f_mul(f_mul(p->offset.y, sys->emitRadius), rand_scale());
+                p->offset.z = f_mul(f_mul(p->offset.z, sys->emitRadius), rand_scale());
                 break;
             case SPL_EMIT_CIRCLE_RANDOM_RADIUS:
-                SPLRandom_VecFx32_XY(&vecE);
-                vecE.x = FMul(FMul(vecE.x, sys->emitRadius), RandScale());
-                vecE.y = FMul(FMul(vecE.y, sys->emitRadius), RandScale());
-                SPLUtil_TiltCoordinates(&p->offset, &vecE, def->circleAxis, sys);
+                SPLRandom_VecFx32_XY(&vec_e);
+                vec_e.x = f_mul(f_mul(vec_e.x, sys->emitRadius), rand_scale());
+                vec_e.y = f_mul(f_mul(vec_e.y, sys->emitRadius), rand_scale());
+                SPLUtil_TiltCoordinates(&p->offset, &vec_e, def->circleAxis, sys);
                 break;
         }
         {
@@ -220,7 +220,7 @@ void SPLEmitter_EmitParticles(ParticleSystem* sys, SPLList* list)
             p->angle = 0;
         }
         if (def->hasRotation) {
-            p->angularSpeed = (s16)((u32)((def->maxRotation - def->minRotation) * (int)(RandVal() >> 0x14)
+            p->angularSpeed = (s16)((u32)((def->maxRotation - def->minRotation) * (int)(rand_val() >> 0x14)
                                           + (def->minRotation << 12))
                                     >> 12);
         } else {
@@ -261,8 +261,8 @@ void SPLEmitter_EmitChildren(ParticleElement* self, SystemListView* sys, SPLList
     ParticleElement* p;
     PtclChild* def;
     int i;
-    int eA, eB, eC, d1c;
-    u32 rngA, rngC;
+    int eA, e_b, e_c, d1c;
+    u32 rng_a, rng_c;
 
     def = sys->mDefinition->child;
     i = 0;
@@ -270,11 +270,11 @@ void SPLEmitter_EmitChildren(ParticleElement* self, SystemListView* sys, SPLList
         return;
 
     eA = 0;
-    eB = 0;
-    eC = 0;
+    e_b = 0;
+    e_c = 0;
     d1c = FX32_ONE;
-    rngA = SPL_RAND_MUL;
-    rngC = SPL_RAND_ADD;
+    rng_a = SPL_RAND_MUL;
+    rng_c = SPL_RAND_ADD;
 
     do {
         int ratio;
@@ -289,15 +289,15 @@ void SPLEmitter_EmitChildren(ParticleElement* self, SystemListView* sys, SPLList
 
         ratio = def->velocityRatio + 1;
 
-        gSPLRandomState = gSPLRandomState * rngA + rngC;
+        gSPLRandomState = gSPLRandomState * rng_a + rng_c;
         p->velocity.x = ((self->velocity.x * ratio) >> 8)
                 + ((def->spread * (int)(gSPLRandomState >> 0x17) - (def->spread << 8)) >> 8);
 
-        gSPLRandomState = gSPLRandomState * rngA + rngC;
+        gSPLRandomState = gSPLRandomState * rng_a + rng_c;
         p->velocity.y = ((self->velocity.y * ratio) >> 8)
                 + ((def->spread * (int)(gSPLRandomState >> 0x17) - (def->spread << 8)) >> 8);
 
-        gSPLRandomState = gSPLRandomState * rngA + rngC;
+        gSPLRandomState = gSPLRandomState * rng_a + rng_c;
         p->velocity.z = ((self->velocity.z * ratio) >> 8)
                 + ((def->spread * (int)(gSPLRandomState >> 0x17) - (def->spread << 8)) >> 8);
 
@@ -326,8 +326,8 @@ void SPLEmitter_EmitChildren(ParticleElement* self, SystemListView* sys, SPLList
             int mode = def->flags.rotationType;
             switch (mode) {
                 case 0:
-                    p->angle = eB;
-                    p->angularSpeed = eB;
+                    p->angle = e_b;
+                    p->angularSpeed = e_b;
                     break;
                 case 1:
                     p->angle = self->angle;
@@ -341,7 +341,7 @@ void SPLEmitter_EmitChildren(ParticleElement* self, SystemListView* sys, SPLList
         }
 
         p->lifetime = def->lifetime;
-        p->age = eC;
+        p->age = e_c;
         p->texture = def->texture;
         p->loopTimeFactor = SPL_FACTOR_ONE / (int)((u32)self->lifetime >> 1);
         p->lifeRateFactor = SPL_FACTOR_ONE / self->lifetime;

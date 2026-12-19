@@ -210,7 +210,7 @@ void SPLDraw_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
     s16 aspectRatio = sys->mDefinition->data->aspectRatio;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
-    VecFx32 velDir;
+    VecFx32 vel_dir;
     VecFx32 trans;
     VecFx32 dir;
     VecFx32 look;
@@ -254,12 +254,12 @@ void SPLDraw_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
     MI_Copy36B(view, &rot);
     MTX_MultVec33(&dir, &rot, &dir);
     MTX_MultVec43(&trans, view, &trans);
-    velDir = ptcl->velocity;
-    VEC_Normalize(&velDir, &velDir);
+    vel_dir = ptcl->velocity;
+    VEC_Normalize(&vel_dir, &vel_dir);
 
     {
-        int dot = FX_MUL(velDir.x, -view->m[0][2]) + FX_MUL(velDir.y, -view->m[1][2])
-                + FX_MUL(velDir.z, -view->m[2][2]);
+        int dot = FX_MUL(vel_dir.x, -view->m[0][2]) + FX_MUL(vel_dir.y, -view->m[1][2])
+                + FX_MUL(vel_dir.z, -view->m[2][2]);
         int side;
         int stretch;
         int sy2;
@@ -298,7 +298,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
     s16 aspectRatio = sys->mDefinition->data->aspectRatio;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
-    VecFx32 velDir;
+    VecFx32 vel_dir;
     VecFx32 trans;
     VecFx32 dir;
     VecFx32 look;
@@ -342,12 +342,12 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
     MI_Copy36B(view, &rot);
     MTX_MultVec33(&dir, &rot, &dir);
     MTX_MultVec43(&trans, view, &trans);
-    velDir = ptcl->velocity;
-    VEC_Normalize(&velDir, &velDir);
+    vel_dir = ptcl->velocity;
+    VEC_Normalize(&vel_dir, &vel_dir);
 
     {
-        int dot = FX_MUL(velDir.x, -view->m[0][2]) + FX_MUL(velDir.y, -view->m[1][2])
-                + FX_MUL(velDir.z, -view->m[2][2]);
+        int dot = FX_MUL(vel_dir.x, -view->m[0][2]) + FX_MUL(vel_dir.y, -view->m[1][2])
+                + FX_MUL(vel_dir.z, -view->m[2][2]);
         int side;
         int stretch;
         int sy2;

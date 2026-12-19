@@ -105,7 +105,7 @@ void menu_effect_spawn(int idx, void* pos)
         Particle::System* system;
         g_menu_effect_systems[idx] = g_menu_effect_manager->add_system(0, *static_cast<Vector3*>(pos));
         system = g_menu_effect_systems[idx];
-        system->stopGenerate = 1;
+        system->stop_generate = 1;
     }
 }
 

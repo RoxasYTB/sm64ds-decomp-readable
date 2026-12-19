@@ -14,8 +14,8 @@ extern "C" {
 
 extern char g_debug_settings[];
 
-extern char* ACTOR_DEBUG_NAMES[ACTOR_DEBUG_NAME_COUNT];
-extern char* STAGE_DEBUG_NAMES[STAGE_DEBUG_NAME_COUNT];
+extern char* g_actor_debug_names[ACTOR_DEBUG_NAME_COUNT];
+extern char* g_stage_debug_names[STAGE_DEBUG_NAME_COUNT];
 extern char s_actor_debug_name_error[8];
 extern char s_stage_debug_name_not_stage[12];
 
