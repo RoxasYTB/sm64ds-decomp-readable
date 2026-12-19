@@ -97,7 +97,7 @@ enum dMeter_c_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "Link.h"
 #include "sound_data.h"
-#include "nitro/os/ownerInfo.h"
+#include "owner_language_ids.h"
 #include "meter_ids.h"
 #include "nitro/pad/pad.h"
 
@@ -247,7 +247,7 @@ extern "C" short gHealthMeterPalettes[64] = {
 int dMeter_c::InitResources() {
     if (IsVsMode()) {
         void *h;
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
             h = LoadFile(0xB003);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
@@ -255,7 +255,7 @@ int dMeter_c::InitResources() {
             h = LoadFile(0xB007);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
             h = LoadFile(0xAC03);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
@@ -263,7 +263,7 @@ int dMeter_c::InitResources() {
             h = LoadFile(0xAC07);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
             h = LoadFile(0xA803);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
@@ -271,7 +271,7 @@ int dMeter_c::InitResources() {
             h = LoadFile(0xA807);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             h = LoadFile(0xA403);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
@@ -303,26 +303,26 @@ int dMeter_c::InitResources() {
         Deallocate(h);
     } else {
         void *h;
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
             h = LoadFile(ASSET_D_2D_CMN_ICON_S_NCG_BIN);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
             h = LoadFile(ASSET_D_2D_CMN_ICON_I_NCG_BIN);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
             h = LoadFile(ASSET_D_2D_CMN_ICON_G_NCG_BIN);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
             h = LoadFile(ASSET_D_2D_CMN_ICON_F_NCG_BIN);
         else
             h = LoadFile(ASSET_D_2D_CMN_ICON_E_NCG_BIN);
         DecompressLZ16(h, G2_GetOBJCharPtr());
         DecompressLZ16(h, G2S_GetOBJCharPtr());
         Deallocate(h);
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
             h = LoadFile(0xB00E);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
             h = LoadFile(0xAC0E);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
             h = LoadFile(0xA80E);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
             h = LoadFile(0xA40E);
         else
             h = LoadFile(0xA00E);
@@ -331,13 +331,13 @@ int dMeter_c::InitResources() {
         h = LoadFile(ASSET_D_2D_BTM_ICON_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
             h = LoadFile(0xB00A);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
             h = LoadFile(0xAC0A);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
             h = LoadFile(0xA80A);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+        else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
             h = LoadFile(0xA40A);
         else
             h = LoadFile(0xA00A);
@@ -723,11 +723,11 @@ void dMeter_c::RenderHealthMeter() {
     if (gPlayers[gLocalPlayerId]->IsInsideOfCannon())
         return;
 
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+    if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         OAM::Render(0, OAM::HEALTH_METERS_ES[gMeterShownHealth], 0x80, mHealthMeterY, -1, 1, 0x1000,
                     0x1000, 0, -1);
         OAM::Render(0, &OAM::HEALTH_METER_BG_ES, 0x80, mHealthMeterY, -1, 1, 0x1000, 0x1000, 0, -1);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN || GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
         OAM::Render(0, OAM::HEALTH_METERS_FR_IT[gMeterShownHealth], 0x80, mHealthMeterY, -1, 1,
                     0x1000, 0x1000, 0, -1);
         OAM::Render(0, &OAM::HEALTH_METER_BG_FR_IT, 0x80, mHealthMeterY, -1, 1, 0x1000, 0x1000, 0,
@@ -803,13 +803,13 @@ void dMeter_c::RenderVsTimer() {
     int t = mVsTimer;
 
     if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) == 0) {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
             OAM::Render(0, &OAM::VS_TIME_ES, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
             OAM::Render(0, &OAM::VS_TIME_IT, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
             OAM::Render(0, &OAM::VS_TIME_DE, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::VS_TIME_FR, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
         } else {
             OAM::Render(0, &OAM::VS_TIME, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -831,13 +831,13 @@ void dMeter_c::RenderVsTimer() {
             }
         }
     } else {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
             OAM::Render(0, &OAM::VS_TIME_UP_ES, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
             OAM::Render(0, &OAM::VS_TIME_UP_IT, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
             OAM::Render(0, &OAM::VS_TIME_UP_DE, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::VS_TIME_UP_FR, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
         } else {
             OAM::Render(0, &OAM::VS_TIME_UP, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -1155,14 +1155,14 @@ void dMeter_c::RenderTimeTimer() {
     }
 
     if (min / 10 != 0) {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_ITALIAN || GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xa4, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
         } else {
             OAM::Render(0, &OAM::TIME, 0xa4, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
         }
         OAM::Render(false, OAM::NUMBERS[min / 10], 0xb8, 0x16, -1, 1, 0);
     } else {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_ITALIAN || GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xac, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
         } else {
             OAM::Render(0, &OAM::TIME, 0xac, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);

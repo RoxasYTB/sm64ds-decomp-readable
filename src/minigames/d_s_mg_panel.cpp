@@ -101,7 +101,7 @@ enum dScMgPanel_c_AssetId {
 #include "math/CalcLib.h"
 #include "PlayerInput.h"
 #include "sound_data.h"
-#include "nitro/os/ownerInfo.h"
+#include "owner_language_ids.h"
 
 /* Callees of the member helpers. Declared here, not in the bodies: a
    declaration inside a member body gets C++ linkage and names a symbol the ROM
@@ -1555,7 +1555,7 @@ extern void Mg_DrawScoreTally(void *a, int b, int c, int d);
 void dScMgPanel_c::StartRound(int flag) {
     extern u8 gSubScreenLayers;
 
-    if (flag == 0) {
+    if (flag == MG_STATE_ROUND_CLEAR) {
         mLevel++;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
@@ -1654,13 +1654,13 @@ s32 dScMgPanel_c::InitResources() {
     Deallocate(file);
 
     msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_NCG_BIN);
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+    if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_F_NCG_BIN);
     }
 

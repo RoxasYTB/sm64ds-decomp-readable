@@ -267,13 +267,13 @@ void dScMgSlot3_c::StatePayout() {
                 mHudScore += 1;
             if (mHudScore > mBestHudScore)
                 mBestHudScore = mHudScore;
-            StartRound(4);
+            StartRound(MG_STATE_WIN);
         } else {
             if (mCredits <= 0) {
                 mStateTimer = 120;
                 mState = SLOT3_GAME_OVER;
             } else {
-                StartRound(5);
+                StartRound(MG_STATE_LOSE);
             }
         }
     }
@@ -468,7 +468,7 @@ void dScMgSlot3_c::StateIntro() {
 }
 
 void dScMgSlot3_c::StartRound(int mode) {
-    if (mode == 3 || mode == 0x12) {
+    if (mode == MG_STATE_RETRY_PROMPT || mode == MG_STATE_GAME_OVER) {
         mCredits = 0xc;
         mCreditsShown = mCredits;
         mLevel = mReelDifficulty;
@@ -478,7 +478,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         mHudScore = 0;
         Mg_SubmitScore(mHudScore);
         Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
-    } else if (mode == 4) {
+    } else if (mode == MG_STATE_WIN) {
         if (mReelDifficulty < 5) {
             mReelDifficulty += 1;
         }
@@ -488,7 +488,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
     }
 
-    if (mode == 3 || mode == 0x12 || mode == 4) {
+    if (mode == MG_STATE_RETRY_PROMPT || mode == MG_STATE_GAME_OVER || mode == MG_STATE_WIN) {
         int v;
         int v2;
         int i;
@@ -525,7 +525,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
 
         mNextWinSymbol = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % mStripLength;
-        if (mode != 4) {
+        if (mode != MG_STATE_WIN) {
             mReelDrawY = 0;
             mWinSymbol = mNextWinSymbol;
         } else {
@@ -833,7 +833,7 @@ s32 dScMgSlot3_c::InitResources() {
 
     mReelDifficulty = mLevel;
 
-    StartRound(3);
+    StartRound(MG_STATE_RETRY_PROMPT);
 
     mWinSymbol = mNextWinSymbol;
     mReelDrawY = 0;
@@ -1070,9 +1070,9 @@ void dScMgSlot1_c::InitHud() {
 
 /* Slot 18. */
 void dScMgSlot1_c::StartRound(int i) {
-    if (i == 4) {
+    if (i == MG_STATE_WIN) {
         mPrevMatchedSymbol = mMatchedSymbol;
-    } else if (i == 3) {
+    } else if (i == MG_STATE_RETRY_PROMPT) {
         InitHud();
     }
     mBetIcon.Reset();
@@ -1281,7 +1281,7 @@ s32 dScMgSlot1_c::Behavior() {
         if (done != 0) {
             Mg_SubmitScore(mCredits);
             if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-                StartRound(4);
+                StartRound(MG_STATE_WIN);
             }
         }
         break;
@@ -1289,7 +1289,7 @@ s32 dScMgSlot1_c::Behavior() {
     case SLOT1_NO_WIN:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             if (mCredits > 0) {
-                StartRound(5);
+                StartRound(MG_STATE_LOSE);
             } else {
                 int j;
                 for (j = 0; j < SLOT_REEL_COUNT; j++) {
@@ -1312,7 +1312,7 @@ s32 dScMgSlot1_c::Behavior() {
             mState++;
             PlayBank2AtScreenX(NCS_SE_MGM_SLOT_OVER, sSlot1ReelPos[idx][0] << 12);
             if (idx == 0) {
-                Mg_PlayJingle((void *)2);
+                Mg_PlayJingle((void *)NCS_BGM_OVERSLOT);
             }
         }
         break;
@@ -1462,7 +1462,7 @@ s32 dScMgSlot1_c::InitResources() {
     mStartCredits = 0xa;
     Mg_SubmitScore(mStartCredits);
     mBetIcon.Place();
-    StartRound(3);
+    StartRound(MG_STATE_RETRY_PROMPT);
     Mg_SetTopScreenYOffset(0x20);
     gFrameStep = 1;
     return 1;

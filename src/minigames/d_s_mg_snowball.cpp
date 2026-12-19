@@ -1743,7 +1743,7 @@ s32 dScMgSnowball_c::CleanupResources() {
 void dScMgSnowball_c::StartRound(int i) {
     Mg_SubmitScore(0);
     ResetScene();
-    if (i != 0x13)
+    if (i != MG_STATE_FINISHED)
         return;
     BuildCourse();
     RedrawCourse();

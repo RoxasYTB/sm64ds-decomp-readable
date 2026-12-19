@@ -144,10 +144,10 @@ void dScMgJump_c::StartRound(int arg)
 {
     u32 idx;
 
-    if (arg == 0) {
+    if (arg == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
         if (mLevel > 0x270e) mLevel = 0x270e;
-    } else if (arg == 0x12) {
+    } else if (arg == MG_STATE_GAME_OVER) {
         mLevel = 0;
         if (mLevel > 0x270e) mLevel = 0x270e;
         if (gMgScene != 0)
@@ -191,7 +191,7 @@ void dScMgJump_c::StartRound(int arg)
 /* Slot 19. mStateTimer is the same countdown the state functions below use. */
 int dScMgJump_c::CanEndState(int sel)
 {
-    if (sel == 0) {
+    if (sel == MG_STATE_ROUND_CLEAR) {
         if (mLevel % 5 == 4) {
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
                 if (sJump3DMariosLeft < 3) {

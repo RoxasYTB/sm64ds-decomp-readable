@@ -382,7 +382,7 @@ void dScMgSound_c::StartRound(int mode) {
 
     mState = 0;
 
-    if (mode == 0) {
+    if (mode == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
         if (mLevel > 0x270e)
             mLevel = 0x270e;

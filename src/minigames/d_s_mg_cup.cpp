@@ -666,8 +666,8 @@ void dScMgCup_c::OnNewRecord() {
 void dScMgCup_c::StartRound(int msg) {
     int i;
 
-    if (msg == 3 || msg == 0x12) {
-        if (msg == 3) {
+    if (msg == MG_STATE_RETRY_PROMPT || msg == MG_STATE_GAME_OVER) {
+        if (msg == MG_STATE_RETRY_PROMPT) {
             mHudScore = 0;
         } else {
             mHudScore = 0;
@@ -683,7 +683,7 @@ void dScMgCup_c::StartRound(int msg) {
             mCupContents[2] = 0;
         }
         mTargetContent = 1;
-    } else if (msg == 0) {
+    } else if (msg == MG_STATE_ROUND_CLEAR) {
         mCredits = 2;
         mCreditsShown = mCredits;
         if (mHudScore == 3) {
@@ -782,7 +782,7 @@ s32 dScMgCup_c::Behavior() {
 }
 
 /* Slot 0: sets up the sub-screen backgrounds, loads the board graphics,
-   places the three cups and starts a game through StartRound(3). */
+   places the three cups and starts a game through StartRound(MG_STATE_RETRY_PROMPT). */
 s32 dScMgCup_c::InitResources() {
     void *file;
 
@@ -837,7 +837,7 @@ s32 dScMgCup_c::InitResources() {
         }
     }
 
-    StartRound(3);
+    StartRound(MG_STATE_RETRY_PROMPT);
     CupFx_ClearAll(mFx);
     return 1;
 }

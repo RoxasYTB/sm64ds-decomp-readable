@@ -24,6 +24,7 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/os/cache.h"
 #include "sound_data.h"
+#include "mg_display_mode_ids.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
@@ -353,7 +354,7 @@ int dScMgD3DBase_c::OnGraphCallback3()
 /* Slot 26: marks the 3D scenes with 2. */
 int dScMgD3DBase_c::GetDisplayMode()
 {
-    return 2;
+    return MG_DISPLAY_D3D;
 }
 
 void D3D_PlaySeAtX(int a, int b) {

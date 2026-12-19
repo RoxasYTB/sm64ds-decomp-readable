@@ -30,6 +30,7 @@ enum d_s_mg_single3_d_base_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/g2.h"
 #include "nitro/gx/g3x.h"
+#include "mg_display_mode_ids.h"
 
 /* SDK calls this file makes. */
 #include "nitro/os/cache.h"
@@ -142,7 +143,7 @@ void dScMgSingle3DBase_c::AfterCleanupResources(u32 vfSuccess)
 /* Slot 26 identifies this branch of minigame scenes with the value 1. */
 int dScMgSingle3DBase_c::GetDisplayMode()
 {
-    return 1;
+    return MG_DISPLAY_SINGLE3D;
 }
 
 /* Load the sub screen's BG3 characters, palette and map, releasing each

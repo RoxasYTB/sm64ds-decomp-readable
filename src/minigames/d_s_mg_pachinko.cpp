@@ -2058,7 +2058,7 @@ void dScMgPachinko_c::StartRound(int n)
     const dScMgPachinko_c *ro = this;
 
     mPhase = 0;
-    if (n == 9) {
+    if (n == MG_STATE_ROUND_CLEAR_TOP) {
         mLevel = ro->mLevel + 1;
         if (mLevel > 0x270e) mLevel = 0x270e;
     } else {

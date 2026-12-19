@@ -81,7 +81,7 @@ int sMgLoseBannerY = 0x60;
 int sMgRetryBannerX = 0x80;
 int sMgPlayAgainY = 0x6c;
 int sMgScoreY = 0x60;
-int sMgNextBanner = 0x1d;
+int sMgNextBanner = MG_BANNER_NONE;
 int sMgQuitY = 0x9c;
 int sMgPlayAgainX = 0x80;
 int sMgTopBannerY = 0x60;
@@ -115,7 +115,7 @@ void Mg_ResetBannerLayout(void) {
     sMgRetryBannerY = 0x28;
     sMgPlayAgainY = 0x6c;
     sMgQuitY = 0x9c;
-    sMgNextBanner = 0x1d;
+    sMgNextBanner = MG_BANNER_NONE;
     sMgBannerButtonsArmed = 1;
     sMgDrawBannerX = 0x80;
     sMgTopBannerX = 0x80;
@@ -183,13 +183,13 @@ void dMgState_c::RoundClear_Enter() {
     int prevId, id;
     mTimer = 180;
     prevId = sMgNextBanner;
-    id = 3;
-    if (prevId != 0x1d) {
-        sMgNextBanner = 0x1d;
+    id = MG_BANNER_LEVEL_CLEAR;
+    if (prevId != MG_BANNER_NONE) {
+        sMgNextBanner = MG_BANNER_NONE;
         id = prevId;
     }
     Mg_ShowBanner(id, sMgClearBannerX, sMgClearBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)4);
+    Mg_PlayJingle((void *)NCS_BGM_MINICLEAR);
     mBehavior = &dMgState_c::RoundClear_Update;
 }
 
@@ -197,7 +197,7 @@ void dMgState_c::RoundClear_Update() {
     dScMgBase_c *scene = gMgScene;
     if (gSceneFader->IsAtEnd()) {
         gSceneFader->SetBackwardTime(0x1e, 0);
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         Mg_RestoreMusic();
         Mg_StartMusic();
         scene->CallStartRound(mState);
@@ -231,7 +231,7 @@ void dMgState_c::NextRound_Update() {
         if (scene->CanEndState(mState) == 0)
             return;
         gSceneFader->SetBackwardTime(0x1e, 0);
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         scene->CallStartRound(mState);
         mTimer = 0;
         mState = -1;
@@ -249,7 +249,7 @@ void dMgState_c::NextRound_Update() {
 void dMgState_c::RoundBanner5_Enter() {
     mTimer = 180;
     Mg_ShowBanner(MG_BANNER_HI_SCORE, sMgRecordBannerX, sMgRecordBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)1);
+    Mg_PlayJingle((void *)NCS_BGM_MINIHISCORE);
     mBehavior = &dMgState_c::RoundBanner5_Update;
 }
 
@@ -261,7 +261,7 @@ void dMgState_c::RoundBanner5_Update() {
         if (scene->CanEndState(mState) == 0)
             return;
         gSceneFader->SetBackwardTime(0x1e, 0);
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         Mg_RestoreMusic();
         Mg_StartMusic();
         scene->CallStartRound(mState);
@@ -281,13 +281,13 @@ void dMgState_c::RetryPrompt_Enter() {
     int prevId, id;
     mTimer = 60;
     prevId = sMgNextBanner;
-    id = 8;
-    if (prevId != 0x1d) {
-        sMgNextBanner = 0x1d;
+    id = MG_BANNER_GAME_OVER;
+    if (prevId != MG_BANNER_NONE) {
+        sMgNextBanner = MG_BANNER_NONE;
         id = prevId;
     }
     Mg_ShowBanner(id, sMgMainBannerX, sMgMainBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)3);
+    Mg_PlayJingle((void *)NCS_BGM_MINIOVER);
     mBehavior = &dMgState_c::RetryPrompt_Update;
 }
 
@@ -322,7 +322,7 @@ void dMgState_c::UpdateRetryFadeOut() {
     if (scene == 0)
         return;
     gSceneFader->SetBackwardTime(0x1e, 0);
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     Mg_RestoreMusic();
     Mg_StartMusic();
     scene->CallStartRound(mState);
@@ -336,9 +336,9 @@ void dMgState_c::Win_Enter() {
     int prevId, id;
     mTimer = 120;
     prevId = sMgNextBanner;
-    id = 9;
-    if (prevId != 0x1d) {
-        sMgNextBanner = 0x1d;
+    id = MG_BANNER_YOU_WIN;
+    if (prevId != MG_BANNER_NONE) {
+        sMgNextBanner = MG_BANNER_NONE;
         id = prevId;
     }
     Mg_ShowBanner(id, sMgWinBannerX, sMgWinBannerY, -1, -1, 0xd);
@@ -356,7 +356,7 @@ void dMgState_c::Win_Update() {
         return;
     if (scene->CanEndState(mState) == 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     Mg_RestoreMusic();
     Mg_StartMusic();
     scene->CallStartRound(mState);
@@ -390,7 +390,7 @@ void dMgState_c::Lose_Update() {
         gMgCoinsShowDelta = 0;
         sMgCoinsDeltaShown = 0;
         Mg_RestoreMusic();
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         mTimer = 180;
         mBehavior = &dMgState_c::UpdateGameOverToMenu;
     } else {
@@ -401,7 +401,7 @@ void dMgState_c::Lose_Update() {
             return;
         if (scene->CanEndState(mState) == 0)
             return;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         Mg_RestoreMusic();
         Mg_StartMusic();
         scene->CallStartRound(mState);
@@ -417,7 +417,7 @@ void dMgState_c::UpdateGameOverToMenu() {
     int v = mTimer;
     if (v == 0xb3) {
         Mg_ShowBanner(MG_BANNER_GAME_OVER, sMgMainBannerX, sMgMainBannerY, -1, -1, 0xd);
-        Mg_PlayJingle((void *)3);
+        Mg_PlayJingle((void *)NCS_BGM_MINIOVER);
         return;
     }
     if (v != 0)
@@ -444,7 +444,7 @@ void dMgState_c::LoseResume_Update() {
         return;
     if (v != 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     mBehavior = &dMgState_c::UpdateAfterHidden;
     mSuspended = 1;
     gMgCoinsShowDelta = 0;
@@ -499,7 +499,7 @@ void dMgState_c::UpdateWaitThenResume() {
         return;
     if (scene->CanEndState(mState) == 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     scene->CallStartRound(mState);
     mTimer = 0;
     mState = -1;
@@ -510,11 +510,11 @@ void dMgState_c::UpdateWaitThenResume() {
 void dMgState_c::RoundClearTop_Enter() {
     int id;
     mTimer = 180;
-    Mg_PlayJingle((void *)4);
-    id = 3;
-    if (sMgNextBanner != 0x1d) {
+    Mg_PlayJingle((void *)NCS_BGM_MINICLEAR);
+    id = MG_BANNER_LEVEL_CLEAR;
+    if (sMgNextBanner != MG_BANNER_NONE) {
         id = sMgNextBanner;
-        sMgNextBanner = 0x1d;
+        sMgNextBanner = MG_BANNER_NONE;
     }
     Mg_ShowBanner(id, sMgTopBannerX, sMgTopBannerY - (sMgTopScreenYOffset + 0xc0), -1, -1, 0xa);
     mBehavior = &dMgState_c::RoundClearTop_Update;
@@ -528,7 +528,7 @@ void dMgState_c::RoundClearTop_Update() {
         return;
     if (scene->CanEndState(mState) == 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     Mg_RestoreMusic();
     Mg_StartMusic();
     scene->CallStartRound(mState);
@@ -540,7 +540,7 @@ void dMgState_c::RoundClearTop_Update() {
 
 void dMgState_c::RetryPromptB_Enter() {
     mTimer = 180;
-    Mg_PlayJingle((void *)3);
+    Mg_PlayJingle((void *)NCS_BGM_MINIOVER);
     Mg_ShowBanner(MG_BANNER_GAME_OVER, sMgRetryBannerX, sMgRetryBannerY, -1, -1, 0xb);
     mBehavior = &dMgState_c::RetryPromptB_Update;
 }
@@ -571,7 +571,7 @@ void dMgState_c ::RetryPromptB_Update() {
 
 void dMgState_c::ScoreThenRound_Enter() {
     mTimer = 180;
-    Mg_PlayJingle((void *)1);
+    Mg_PlayJingle((void *)NCS_BGM_MINIHISCORE);
     mBehavior = &dMgState_c::ScoreThenRound_Update;
     mRender = &dMgState_c::DrawScore;
 }
@@ -584,7 +584,7 @@ void dMgState_c::ScoreThenRound_Update() {
         if (scene->CanEndState(mState) == 0)
             return;
         gSceneFader->SetBackwardTime(0x1e, 0);
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         Mg_RestoreMusic();
         Mg_StartMusic();
         scene->CallStartRound(mState);
@@ -636,7 +636,7 @@ void dMgState_c::UpdateRetryPrompt() {
 void dMgState_c::DigitsThenRound_Enter() {
     mTimer = 180;
     Mg_ShowBanner(MG_BANNER_HI_SCORE, sMgRecordBannerX, sMgRecordBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)1);
+    Mg_PlayJingle((void *)NCS_BGM_MINIHISCORE);
     mBehavior = &dMgState_c::UpdateFadeThenResume;
     mRender = &dMgState_c::DrawScoreDigits;
 }
@@ -652,7 +652,7 @@ void dMgState_c::UpdateFadeThenResume() {
         Mg_RestoreMusic();
         Mg_StartMusic();
         scene->CallStartRound(mState);
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         mTimer = 0;
         mState = -1;
         mUnusedValue = 0;
@@ -668,7 +668,7 @@ void dMgState_c::UpdateFadeThenResume() {
 void dMgState_c::BannerEThenRound_Enter() {
     mTimer = 60;
     Mg_ShowBanner(MG_BANNER_TIME_OVER, sMgMainBannerX, sMgMainBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)3);
+    Mg_PlayJingle((void *)NCS_BGM_MINIOVER);
     mBehavior = &dMgState_c::UpdateFadeThenResume;
 }
 
@@ -740,10 +740,10 @@ void dMgState_c::ResultsNewRecord_Update() {
         scene->OnNewRecord();
     }
 
-    id = 5;
+    id = MG_BANNER_HI_SCORE;
     v = sMgNextBanner;
-    if (v != 0x1d) {
-        sMgNextBanner = 0x1d;
+    if (v != MG_BANNER_NONE) {
+        sMgNextBanner = MG_BANNER_NONE;
         id = v;
     }
 
@@ -752,13 +752,13 @@ void dMgState_c::ResultsNewRecord_Update() {
         s -= Mg_GetTopScreenYOffset();
 
     Mg_ShowBanner(id, sMgResultsBannerX, s, -1, -1, 0xd);
-    Mg_PlayJingle((void *)1);
+    Mg_PlayJingle((void *)NCS_BGM_MINIHISCORE);
 }
 
 void dMgState_c::GameOver_Enter() {
     mTimer = 180;
     Mg_ShowBanner(MG_BANNER_GAME_OVER, sMgMainBannerX, sMgMainBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)3);
+    Mg_PlayJingle((void *)NCS_BGM_MINIOVER);
     mBehavior = &dMgState_c::GameOver_Update;
 }
 
@@ -777,7 +777,7 @@ void dMgState_c::GameOver_Update() {
     if (g->CanEndState(mState) == 0)
         return;
     mRender = __ptmf_null;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (Mg_IsNewRecord() != 0) {
         ResultsNewRecord_Enter();
         return;
@@ -789,13 +789,13 @@ void dMgState_c::Finished_Enter() {
     int prevId, id;
     mTimer = 180;
     prevId = sMgNextBanner;
-    id = 3;
-    if (prevId != 0x1d) {
-        sMgNextBanner = 0x1d;
+    id = MG_BANNER_LEVEL_CLEAR;
+    if (prevId != MG_BANNER_NONE) {
+        sMgNextBanner = MG_BANNER_NONE;
         id = prevId;
     }
     Mg_ShowBanner(id, sMgClearBannerX, sMgClearBannerY, -1, -1, 0xd);
-    Mg_PlayJingle((void *)4);
+    Mg_PlayJingle((void *)NCS_BGM_MINICLEAR);
     mBehavior = &dMgState_c::Finished_Update;
 }
 
@@ -814,7 +814,7 @@ void dMgState_c::Finished_Update() {
     if (g->CanEndState(mState) == 0)
         return;
     mRender = __ptmf_null;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (Mg_IsNewRecord() != 0) {
         ResultsNewRecord_Enter();
         return;

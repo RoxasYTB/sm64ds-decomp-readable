@@ -2260,7 +2260,7 @@ void dScMgPachinko2_c::StartRound(int n) {
     const dScMgPachinko2_c *ro = this;
 
     mPhase = 0;
-    if (n == 0x10) {
+    if (n == MG_STATE_RESULTS) {
         mLevel = ro->mLevel + 1;
         if (mLevel > 0x270e)
             mLevel = 0x270e;

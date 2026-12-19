@@ -30,6 +30,7 @@
 #include "Matrix2x2.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_display_mode_ids.h"
 
 struct SlotCharNos {
     int v[3];
@@ -1168,7 +1169,7 @@ extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen,
        the main engine's. */
     u8 *chars, *mirrorChars;
 
-    if (gMgScene->GetDisplayMode() == 2) {
+    if (gMgScene->GetDisplayMode() == MG_DISPLAY_D3D) {
         chars = (u8 *)HW_OBJ_VRAM;
         mirrorChars = 0;
     } else {

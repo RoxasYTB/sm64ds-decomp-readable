@@ -1164,10 +1164,10 @@ void dScMg3DEsp_c::StartRound(int a)
 {
     ResetRound();
     mRoundState = 0;
-    if (a == 0) {
+    if (a == MG_STATE_ROUND_CLEAR) {
         mLevel++;
         if (mLevel > 9998) mLevel = 9998;
-    } else if (a == 0x12) {
+    } else if (a == MG_STATE_GAME_OVER) {
         if (gMgScene != 0) gMgScene->mHudScore = 0;
         mLevel = 0;
         if (mLevel > 9998) mLevel = 9998; /* the ROM keeps this clamp; 16 bytes */

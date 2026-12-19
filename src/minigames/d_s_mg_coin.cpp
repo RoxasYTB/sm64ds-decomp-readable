@@ -1299,7 +1299,7 @@ void dScMgCoin_c::Phase_StateSettle() {
             this->Caption_Finish();
         if (mCountdown == 32 && mClearedAll != 0) {
             Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x80, -1, -1, 0xd);
-            Mg_PlayJingle(0);
+            Mg_PlayJingle((void *)NCS_BGM_PERFECT);
         }
         if (mCountdown <= 0)
             mCountdown = 0;

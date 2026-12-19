@@ -2245,7 +2245,7 @@ void dScMgTeresa_c::StartRound(int reset) {
        it (strh/ldrh [sp]) before MIi_CpuClear16. Plain locals, by-value and
        by-reference wrappers all fold the constant; no other spelling found. */
     volatile unsigned short val;
-    if (reset == 0) {
+    if (reset == MG_STATE_ROUND_CLEAR) {
         /* `const` on the read is load-bearing: without it mwcc CSEs the +0xbc
            field address into its own register (add r2,r4,#0xbc / ldr [r2] /
            str [r2]) and the function grows a word; the cartridge re-issues

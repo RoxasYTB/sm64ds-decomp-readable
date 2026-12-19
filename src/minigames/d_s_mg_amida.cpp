@@ -84,7 +84,7 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
-#include "nitro/os/ownerInfo.h"
+#include "owner_language_ids.h"
 #include "mg_banner_ids.h"
 
 extern "C" {
@@ -1981,7 +1981,7 @@ s32 dScMgAmida_c::Behavior() {
 
 /* Slot 18: counts a win (arg 0) or resets the score, then sets up the next board. */
 void dScMgAmida_c::StartRound(int arg) {
-    if (arg == 0) {
+    if (arg == MG_STATE_ROUND_CLEAR) {
         if (mLevel < 0x7cf) {
             mLevel = mLevel + 1;
             if (mLevel > 0x270e)
@@ -2092,16 +2092,16 @@ s32 dScMgAmida_c::InitResources() {
     }
 
     if (IsVariant2() != 0) {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2S_GetOBJCharPtr());
         } else {

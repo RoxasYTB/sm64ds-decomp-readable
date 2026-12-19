@@ -1823,11 +1823,11 @@ inline u32 dScMgBase_c::GetLevel() const {
 }
 
 void dScMgHanachan_c::StartRound(int state) {
-    if (state == 1) {
+    if (state == MG_STATE_NEXT_ROUND) {
         mLevel = GetLevel() + 1;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
-    } else if (state == 0x12) {
+    } else if (state == MG_STATE_GAME_OVER) {
         mLevel = 0;
         if (mLevel > 0x270e)
             mLevel = 0x270e;

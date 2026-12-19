@@ -1581,7 +1581,7 @@ void dScMgLuigi_c::StartRound(int mode) {
             mLevel = 0x270e;
     }
 
-    if (mode == 0x12) {
+    if (mode == MG_STATE_GAME_OVER) {
         mTime = 0xa;
         mLevel = 0;
         if (mLevel > 0x270e)
