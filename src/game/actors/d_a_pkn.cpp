@@ -155,7 +155,7 @@ int daPkn_c::InitResources()
     mClsnEnabled = 0;
     mSubSoundFadedOut = 1;
     mStateTimer = 0;
-    mCoinType = 3;
+    mCoinType = ENEMY_COIN_BLUE;
     mPlayerAirborne = 0;
     mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
     mHeadClsnOffset.x = mPos.x;
@@ -197,7 +197,7 @@ int daPkn_c::Behavior()
     r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 1);
     if (r != 0) {
         if (r == 2) {
-            mCoinType = 0;
+            mCoinType = ENEMY_COIN_NONE;
             mState = STATE_GONE;
             mScale.x = 0;
             mScale.y = 0;
@@ -357,7 +357,7 @@ void daPkn_c::StateBite()
         if (actor != 0) {
             if (IsPlayerActor(actor)) {
                 flags = mdCcAc_c1.hitFlags;
-                if (flags & 0x10) {
+                if (flags & DCC_MEGA_CHARACTER) {
                     ((daPly_c *)actor)->IncMegaKillCount();
                     PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     Die();
@@ -374,7 +374,7 @@ void daPkn_c::StateBite()
                     ((daPly_c *)actor)->Hurt(pos1, 3, FX32_CONST(12), 1, 0, 1);
                     return;
                 }
-                if ((flags & 0x40000) == 0)
+                if ((flags & DCC_FIRE) == 0)
                     return;
                 Die();
                 return;
@@ -515,10 +515,10 @@ void daPkn_c::StateShrink()
         scale = scale - 0xa3;
     } else {
         scale = 0;
-        if (mCoinType != 0) {
+        if (mCoinType != ENEMY_COIN_NONE) {
             Vector3 v(mPos.x, mPos.y + FX32_CONST(120), mPos.z);
             dActor_c::Spawn(ACTOR_BLUE_COIN, 0, v, 0, mAreaId, -1);
-            mCoinType = 0;
+            mCoinType = ENEMY_COIN_NONE;
         }
         mState = STATE_GONE;
     }
@@ -607,7 +607,7 @@ int daPkn_c::CheckHits()
             if (IsPlayerActor(actor)) {
                 flags = mdCcAc_c1.hitFlags & 0x26ff0;
                 if (flags != 0) {
-                    if (flags & 0x10) {
+                    if (flags & DCC_MEGA_CHARACTER) {
                         actor->IncMegaKillCount();
                         PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     }
@@ -625,7 +625,7 @@ int daPkn_c::CheckHits()
                     v.z = mPos.z;
                     actor->Hurt(v, 3, FX32_CONST(12), 1, 0, 1);
                     mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-                    mAnmModel.SetFlags(0x40000000);
+                    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
                     mState = STATE_WAKE;
                     PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
                     return 0;
@@ -647,7 +647,7 @@ int daPkn_c::CheckHits()
             if (IsPlayerActor(actor)) {
                 flags = mdCcAc_c2.hitFlags & 0x26ff0;
                 if (flags != 0) {
-                    if (flags & 0x10) {
+                    if (flags & DCC_MEGA_CHARACTER) {
                         actor->IncMegaKillCount();
                         PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     }

@@ -80,7 +80,7 @@ s32 daGrock_c::OnAimedAtWithEgg() {
 /* Retire the marker and spawn the star. Still rocks pass spawn mode 2;
  * rolling rocks pass 4. No star (index 0xff) does nothing. */
 void daGrock_c::SpawnStar() {
-    if (mStarID == 0xff)
+    if (mStarID == STAR_ID_NONE)
         return;
     if (mType == kGrockStill) {
         UntrackAndSpawnStar(mTrackStarID, mStarID, mPos, 2);
@@ -117,7 +117,7 @@ void daGrock_c::HandleCylinderHit() {
         return;
 
     hit = mdCcAcPos_c.hitFlags;
-    if ((hit & 0x10) != 0) {
+    if ((hit & DCC_MEGA_CHARACTER) != 0) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
         ((daPly_c *)other)->IncMegaKillCount();
         TriplePoofDust();
@@ -133,8 +133,8 @@ void daGrock_c::HandleCylinderHit() {
     if (((daPly_c *)other)->mIsVanish != 0)
         return;
 
-    if ((hit & 0x3c0) != 0) {
-        if (other->param1 == 2) {
+    if ((hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) != 0) {
+        if (other->param1 == PLAYER_CHAR_WARIO) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
             MarkForDestruction();
             TriplePoofDust();
@@ -317,7 +317,7 @@ int daGrock_c::Behavior() {
 int daGrock_c::InitResources() {
 
     mType = (u8)(param1 & 0xf);
-    mStarID = 0xff;
+    mStarID = STAR_ID_NONE;
     mTrackStarID = -1;
     mSpawnCount = 0;
 
@@ -359,7 +359,7 @@ int daGrock_c::InitResources() {
         mStarID = (u8)((param1 >> 8) & 0xf);
     }
 
-    if (mType != kGrockStarSpawner && mStarID != 0xff)
+    if (mType != kGrockStarSpawner && mStarID != STAR_ID_NONE)
         mTrackStarID = TrackStar(mStarID, 2);
     mDustParticleID = 0;
     mDeathState = ENEMY_DEATH_NONE;

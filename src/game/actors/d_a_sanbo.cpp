@@ -343,7 +343,7 @@ int daSanbo_c::EnterKnockback() {
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
     mSpeed.y = FX32_CONST(20);
-    if (mHitActor->param1 == 2)
+    if (mHitActor->param1 == PLAYER_CHAR_WARIO)
         mHorzSpeed = FX32_CONST(40);
     else
         mHorzSpeed = FX32_CONST(20);
@@ -597,10 +597,10 @@ void daSanbo_c::HandleAttacks() {
     }
 
     flags = mdCcAc_c.hitFlags;
-    if (!(flags & 0x8000)) {
+    if (!(flags & DCC_YOSHI_TONGUE)) {
         daPly_c *player = (daPly_c *)other;
 
-        if (flags & 0x40000) {
+        if (flags & DCC_FIRE) {
             x = mPos.x;
             z = mPos.z;
             y = mPos.y + FX32_CONST(60);
@@ -757,7 +757,7 @@ int daSanbo_c::OnAimedAtWithEgg()
 /* Returns a constant. The body ignores `this`. */
 int daSanbo_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* D1 and D0 come from the inline destructor in include/daSanbo_c.h.

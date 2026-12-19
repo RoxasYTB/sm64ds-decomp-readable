@@ -97,7 +97,7 @@ s16 atan2(s32, s32);
 }
 
 #define SetChompAnim(self, bca) \
-    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, 0, 0x1000, 0)
+    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, ANIM_LOOP, FX32_ONE, 0)
 
 daWanwan_c *daWanwan_c_classInit() {
     return new daWanwan_c();
@@ -571,7 +571,7 @@ void daWanwan_c::PlayLandingEffects() {
  * accepts the no-control lock. */
 int daWanwan_c::TryStartReleaseCutscene() {
     daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
-    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(4, -1, 0) != 0) {
+    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(PLAYER_NOCTRL_FACE_CAMERA, -1, 0) != 0) {
         SetState(STATE_ESCAPE_DEMO);
         mChainBroken = 1;
         return 1;

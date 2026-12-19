@@ -789,7 +789,7 @@ int daIbl_c::InitResources()
     }
 
     mStateTimer = 0;
-    mCoinType = 0; /* a dEnemyBase_c byte; nothing in this file reads it */
+    mCoinType = ENEMY_COIN_NONE; /* a dEnemyBase_c byte; nothing in this file reads it */
     mRollSoundHandle = 0;
     mDispenser = 0;
     mLiveBalls = 0;

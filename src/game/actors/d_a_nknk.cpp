@@ -62,6 +62,12 @@ enum d_a_nknk_AssetId {
 #define ANIM_DIVE 7
 #define ANIM_DIVE_ED 8
 
+/* daNknk_c::mKoopaVariant. NOKONOKO_S starts SMALL; DropShell turns a SHELL
+ * Koopa into NO_SHELL. */
+#define KOOPA_VARIANT_SHELL 0
+#define KOOPA_VARIANT_NO_SHELL 1
+#define KOOPA_VARIANT_SMALL 2
+
 /* daNknk_c::mState for a Koopa with its shell (UpdateStateWithShell). */
 #define SHELL_STATE_WAIT_UNTIL_GROUNDED 0
 #define SHELL_STATE_WAIT 1
@@ -123,13 +129,13 @@ daNknk_c *daNknk_c_classInit_NOKONOKO_S()
 }
 
 s32 daNknk_c::OnYoshiTryEat() {
-  if(mModelIndex==0) return 6;
-  return 5;
+  if(mModelIndex==0) return YOSHI_EAT_HOLD;
+  return YOSHI_EAT_FIRE;
 }
 
 void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
-    if (mCoinType == 3) {
-        if (OnYoshiTryEat() == 6 && !player.IsCollectingCap()) {
+    if (mCoinType == ENEMY_COIN_BLUE) {
+        if (OnYoshiTryEat() == YOSHI_EAT_HOLD && !player.IsCollectingCap()) {
             player.RegisterEggCoinCount(0, 0, 1);
         } else {
             GivePlayerCoins(player, 1, 2);
@@ -171,7 +177,7 @@ int daNknk_c::InitResources()
     isSpecial = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S */
     if (isSpecial)
     {
-        mKoopaVariant = 2;
+        mKoopaVariant = KOOPA_VARIANT_SMALL;
         mAnimSpeed = FX32_CONST(2);
         mScale.x = 0x599;
         mScale.y = 0x599;
@@ -181,7 +187,7 @@ int daNknk_c::InitResources()
     }
     else
     {
-        mKoopaVariant = 0;
+        mKoopaVariant = KOOPA_VARIANT_SHELL;
         mAnimSpeed = 0x1000;
         mScale.x = FX32_CONST(0.65);
         mScale.y = FX32_CONST(0.65);
@@ -195,7 +201,7 @@ int daNknk_c::InitResources()
 
     mStateTimer = 0;
     mWalkState = WALK_STATE_START;
-    mState = 1;
+    mState = SHELL_STATE_WAIT;
     SetAnimByIndex(ANIM_WALK_ST);
 
     mCliffState = 0;
@@ -209,7 +215,7 @@ int daNknk_c::InitResources()
 
     mWithMeshClsn.StartDetectingWater();
 
-    mCoinType = 3;
+    mCoinType = ENEMY_COIN_BLUE;
     LoadBlueCoinModel();
 
     return 1;
@@ -238,7 +244,7 @@ int daNknk_c::Behavior()
         mdCc_c.Clear();
         if (mEatenByYoshi != 0 && mSpitOutTimer == 0)
             mdCc_c.Update();
-        if (mKoopaVariant == 1)
+        if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
             mState = NOSHELL_STATE_WAIT;
         else
             mState = SHELL_STATE_WAIT;
@@ -267,11 +273,11 @@ int daNknk_c::Behavior()
         kind = mKoopaVariant;
         state = mState;
         switch (kind) {
-        case 0:
-        case 2:
+        case KOOPA_VARIANT_SHELL:
+        case KOOPA_VARIANT_SMALL:
             UpdateStateWithShell();
             break;
-        case 1:
+        case KOOPA_VARIANT_NO_SHELL:
             UpdateStateNoShell();
             break;
         }
@@ -323,7 +329,7 @@ int daNknk_c::Render()
     int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b)
         return 1;
-    if (mKoopaVariant == 1) {
+    if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL) {
         mAnmModel.ShowMaterial(0, 1);
         mAnmModel.HideMaterial(0, 2);
     } else {
@@ -331,7 +337,7 @@ int daNknk_c::Render()
         mAnmModel.ShowMaterial(0, 2);
     }
     Vector3 saved = mScale;
-    if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == 2) {
+    if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == KOOPA_VARIANT_SMALL) {
         mScale.x = FX_MUL(mScale.x, 0x800);
         mScale.y = FX_MUL(mScale.y, 0x800);
         mScale.z = FX_MUL(mScale.z, 0x800);
@@ -378,7 +384,7 @@ void daNknk_c::UpdateWait() {
         return;
     }
     SetAnimByIndex(ANIM_WALK_ST);
-    if (mKoopaVariant == 1)
+    if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
         mState = NOSHELL_STATE_WALK;
     else
         mState = SHELL_STATE_WALK;
@@ -484,7 +490,7 @@ void daNknk_c::WaitUntilGrounded() {
     int gr = mWithMeshClsn.IsOnGround();
     if (gr == 0) return;
     int v = mKoopaVariant;
-    if (v == 1) {
+    if (v == KOOPA_VARIANT_NO_SHELL) {
         mState = NOSHELL_STATE_WALK;
     } else {
         mState = SHELL_STATE_WALK;
@@ -569,7 +575,7 @@ void daNknk_c::UpdateDive() {
         }
     }
     if (match != 0) {
-        mKoopaVariant = 0;
+        mKoopaVariant = KOOPA_VARIANT_SHELL;
         mState = NOSHELL_STATE_WAIT;
         mHorzSpeed = mHorzSpeed / 2;
         found->MarkForDestruction();
@@ -635,7 +641,7 @@ void daNknk_c::UpdateWalkNoShell() {
         return;
     }
 
-    if (mKoopaVariant == 2)
+    if (mKoopaVariant == KOOPA_VARIANT_SMALL)
         ApproachLinear(mHorzSpeed, 0x2000, 0x4cc);
     else
         ApproachLinear(mHorzSpeed, 0x3000, 0x4cc);
@@ -678,7 +684,7 @@ void daNknk_c::UpdateClosestPlayer(int lim) {
 }
 
 void daNknk_c::UpdateWalkStart() {
-    if (mKoopaVariant == 2) {
+    if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
         ApproachLinear(mHorzSpeed, 0x2000, 0x4cc);
     } else {
         ApproachLinear(mHorzSpeed, 0x3000, 0x4cc);
@@ -719,7 +725,7 @@ void daNknk_c::TryStartRun() {
     int s = GetSubtraction(mAimAngle, mPrevAngle.y);
     if (s >= 0x3000)
         return;
-    if (mKoopaVariant == 1)
+    if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
         mState = SHELL_STATE_WAIT;
     else
         mState = SHELL_STATE_RUN;
@@ -752,7 +758,7 @@ void daNknk_c::HandleCollision() {
     flags = mdCc_c.hitFlags;
     turnAround = 0;
 
-    if (flags & 0x10) {
+    if (flags & DCC_MEGA_CHARACTER) {
         Vector3_16 v;
         v.x = -0x2000;
         v.y = turnAround;
@@ -761,7 +767,7 @@ void daNknk_c::HandleCollision() {
         return;
     }
     if (flags & 0x22400) {
-        if (mKoopaVariant == 0) {
+        if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
             DropShell();
             return;
         }
@@ -769,22 +775,22 @@ void daNknk_c::HandleCollision() {
         KillByAttack(found, (dBgCh_Actr *)turnAround);
         return;
     }
-    if (flags & 0x4000) {
+    if (flags & DCC_EXPLOSION) {
         mDeathState = ENEMY_DEATH_EXPLOSION;
         turnAround = 1;
     } else if (flags & 0x447e0) {
-        if (mKoopaVariant == 0) {
+        if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
             DropShell();
-            if (flags & 0x3c0)
+            if (flags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
                 mPrevAngle.y = found->mAngle.y;
         } else {
-            if (flags & 0x40040)
+            if (flags & (DCC_PUNCH | DCC_FIRE))
                 mDeathState = ENEMY_DEATH_PUNCH;
             else if (flags & 0x20400)
                 mDeathState = ENEMY_DEATH_DIVE;
-            else if (flags & 0x380)
+            else if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
                 mDeathState = ENEMY_DEATH_KICK;
-            else if (flags & 0x4000)
+            else if (flags & DCC_EXPLOSION)
                 mDeathState = ENEMY_DEATH_EXPLOSION;
             else {
                 mDeathState = ENEMY_DEATH_STOMP;
@@ -804,7 +810,7 @@ void daNknk_c::HandleCollision() {
         isPlayer = (player->actorID == ACTOR_PLAYER /* PLAYER */) ? 1 : turnAround;
         if (isPlayer != 0) {
             if (player->mIsMetal != 0) {
-                if (mKoopaVariant == 0) {
+                if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
                     DropShell();
                 } else {
                     mDeathState = ENEMY_DEATH_EXPLOSION;
@@ -820,7 +826,7 @@ void daNknk_c::HandleCollision() {
                     mDeathState = ENEMY_DEATH_DIVE;
                     turnAround = 1;
                 } else if (JumpedOnByPlayer(mdCc_c, *player)) {
-                    if (mKoopaVariant == 0) {
+                    if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
                         DropShell();
                     } else {
                         mDeathState = ENEMY_DEATH_STOMP;
@@ -841,7 +847,7 @@ void daNknk_c::HandleCollision() {
                         pw = 0xf000;
                     player->Hurt(hurtFrom, 0, pw, 1, 0, 1);
                     BounceOffHurtPlayer();
-                    if (mKoopaVariant == 2) {
+                    if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
                         PoofDust();
                         SpawnBlueCoin();
                         KillAndTrackInDeathTable();
@@ -858,7 +864,7 @@ void daNknk_c::HandleCollision() {
 
 void daNknk_c::DropShell() {
     PlayBank3SoundAt(NCS_SE_SCT_NOK_CRY, &mCamSpacePos);
-    mKoopaVariant = 1;
+    mKoopaVariant = KOOPA_VARIANT_NO_SHELL;
     mState = NOSHELL_STATE_SHELL_LOST;
     mHorzSpeed = FX32_CONST(20);
     SetAnimByIndex(ANIM_DIVE);

@@ -54,6 +54,47 @@ enum PlayerCharacter {
     PLAYER_CHAR_YOSHI = 3
 };
 
+/* The character byte of the player's param1 (GetBodyModelID(param1 & ...)). */
+#define PLAYER_PARAM_CHAR_MASK 0xff
+
+/* Bits of daPly_c::mStateFlags. Behavior clears TALK_PENDING and
+   RELEASE_NO_CONTROL every frame and ChangeState clears NO_WALL_SLIDE. */
+#define PLAYER_SF_ON_SLIPPERY_FLOOR  0x1     /* FloorIsSlippery; ProbeSurfaces clears it */
+#define PLAYER_SF_MOUTHFUL           0x2     /* a hidden player is still in Yoshi's mouth */
+#define PLAYER_SF_CAMERA_ZOOM        0x4     /* the first-person view was asked for */
+#define PLAYER_SF_TELEPORT_REQUEST   0x8     /* CheckWarpRequest set mTeleportId */
+#define PLAYER_SF_HIT_LEVEL_OBJECT   0x20    /* MarkHitLevelObject (d_bg_actor.cpp) */
+#define PLAYER_SF_TALK_PENDING       0x40    /* StartTalk refused while landing */
+#define PLAYER_SF_ANIM_CHANGED       0x80    /* SetAnim this frame */
+#define PLAYER_SF_JUMP_BUFFERED      0x100   /* jump pressed before landing: St_Land jumps again */
+#define PLAYER_SF_NO_WALL_SLIDE      0x200   /* TryEnterWallSlide refuses */
+#define PLAYER_SF_RELEASE_NO_CONTROL 0x400   /* St_NoControl may change to any state */
+#define PLAYER_SF_HELD_BY_MESSAGE    0x800   /* an actor's message keeps the player waiting */
+#define PLAYER_SF_FIRE_IN_MOUTH      0x1000  /* fire Yoshi: the next swallow breathes fire */
+
+/* Bits of daPly_c::mClsnFlags, rebuilt by UpdateGroundCollision each frame. */
+#define PLAYER_CLSN_GROUND    0x1
+#define PLAYER_CLSN_WALL      0x2
+#define PLAYER_CLSN_CEILING   0x4
+#define PLAYER_CLSN_HEAD_BONK 0x8   /* CheckCeilingHit */
+
+/* St_Hurt's mStateStep: the low bits index sHurtAnims (KIND, plus 1 when hit
+   from behind), the high nibble says what hurt (0 or EFFECT drop the star and
+   the cap; with EFFECT, mStateWork carries the effect). */
+#define HURT_KIND_MASK 7
+#define HURT_KIND_SMALL 0
+#define HURT_KIND_BIG 2
+#define HURT_KIND_AIR 4
+#define HURT_KIND_AIR_FROM_BEHIND 5   /* GetHurtState() also returns these */
+#define HURT_SOURCE_MASK 0xf0
+#define HURT_SOURCE_EFFECT 0x10
+
+/* SetSignAnim / IsSignAnim's index into sSignAnims, by the animation. */
+#define SIGN_ANIM_WAIT        0
+#define SIGN_ANIM_WALK        1
+#define SIGN_ANIM_SQUAT_START 2
+#define SIGN_ANIM_CRAWL_START 3
+
 /* SetAnim's flags: a looping animation wraps around; a one-shot one stops on
    its last frame (dExtFrameCtrl_c::Advance clamps it there). */
 enum PlayerAnimFlags {

@@ -34,6 +34,15 @@
  * - Sound ids, particle ids and timer lengths stay numeric.
  */
 
+/* daWbm_c::mVariant (param1 & 0xf) and mState, the index into sWbmStates. */
+#define WBM_VARIANT_DROPPER 0
+#define WBM_VARIANT_BOMB 1
+#define WBM_VARIANT_FRAGMENT 2
+#define WBM_VARIANT_RISING 3
+#define WBM_STATE_DROP 0
+#define WBM_STATE_FALL 1
+#define WBM_STATE_BOUNCE 2
+
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daWbm_c_AssetId {
     ASSET_WATER_BOMB_BMD = 0x042c
@@ -106,7 +115,7 @@ int daWbm_c::InitResources()
 
     mVariant = param1 & 0xf;
 
-    if (mVariant == 2)
+    if (mVariant == WBM_VARIANT_FRAGMENT)
     {
         bmd = dExtSimpleModel_c::LoadFile(gAbukuModelFile);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
@@ -123,14 +132,14 @@ int daWbm_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    if (mVariant == 0)
-        mState = 0;
+    if (mVariant == WBM_VARIANT_DROPPER)
+        mState = WBM_STATE_DROP;
     else
-        mState = 1;
+        mState = WBM_STATE_FALL;
 
-    if (mVariant != 0)
+    if (mVariant != WBM_VARIANT_DROPPER)
     {
-        if (mVariant == 2)
+        if (mVariant == WBM_VARIANT_FRAGMENT)
         {
             mScale.x = FX32_CONST(0.5);
             mScale.y = FX32_CONST(0.5);
@@ -155,7 +164,7 @@ int daWbm_c::InitResources()
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
 
-    if ((unsigned int)(mVariant - 1) <= 1)
+    if ((unsigned int)(mVariant - WBM_VARIANT_BOMB) <= 1)
     {
         mVertAccel = -FX32_CONST(3);
         mTerminalVelocity = -FX32_CONST(80);
@@ -174,11 +183,11 @@ int daWbm_c::Behavior()
 
     (this->*sWbmStates[mState])();
 
-    if (mVariant != 0) {
+    if (mVariant != WBM_VARIANT_DROPPER) {
         UpdatePos(&mdCcAc_c);
         UpdateWMClsn(mWithMeshClsn, 0);
         if (mWithMeshClsn.IsOnWall()) {
-            if (mVariant == 1)
+            if (mVariant == WBM_VARIANT_BOMB)
                 Burst();
             else
                 MarkForDestruction();
@@ -195,7 +204,7 @@ int daWbm_c::Behavior()
 
 int daWbm_c::Render()
 {
-    if (mVariant != 0) {
+    if (mVariant != WBM_VARIANT_DROPPER) {
         mModel.Render(&mScale);
     }
     return 1;
@@ -203,7 +212,7 @@ int daWbm_c::Render()
 
 int daWbm_c::CleanupResources()
 {
-    if (mVariant == 2) {
+    if (mVariant == WBM_VARIANT_FRAGMENT) {
         gAbukuModelFile.Release();
     } else {
         gAbukuModelFile.Release();
@@ -217,11 +226,11 @@ int daWbm_c::CleanupResources()
  * it rises to 6144 units; nothing in this TU spawns one. */
 void daWbm_c::StateFall()
 {
-    if (mVariant != 3) {
+    if (mVariant != WBM_VARIANT_RISING) {
         if (mWithMeshClsn.IsOnGround() == 0)
             return;
-        if (mVariant == 1) {
-            mState = 2;
+        if (mVariant == WBM_VARIANT_BOMB) {
+            mState = WBM_STATE_BOUNCE;
             Land();
             StateBounce();
             return;
@@ -284,7 +293,7 @@ void daWbm_c::StateDrop()
     spawnPos.x = x;
     z = lead * cosine + spawnPos.z;
     spawnPos.z = z;
-    dActor_c::Spawn(ACTOR_WATERBOMB, 1, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
+    dActor_c::Spawn(ACTOR_WATERBOMB, WBM_VARIANT_BOMB, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
     mStateTimer = 150;
     PlayBank3SoundAt(NCS_SE_SCT_WAT_FALL, &mCamSpacePos);
 }
@@ -335,7 +344,7 @@ void daWbm_c::StateBounce()
             mScale.y = FX32_CONST(1.125);
             mScale.z = 0xf00;
         } else {
-            mState = 1;
+            mState = WBM_STATE_FALL;
             mScale.x = FX32_ONE;
             mScale.y = FX32_ONE;
             mScale.z = FX32_ONE;
@@ -362,7 +371,7 @@ int daWbm_c::CheckBurstHit()
                 pos.y = mPos.y;
                 pos.z = mPos.z;
                 other->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
-                if (mVariant == 1) {
+                if (mVariant == WBM_VARIANT_BOMB) {
                     Particle::System::NewSimple(kPtclWaterBombBurstA, mPos.x, mPos.y, mPos.z);
                     Particle::System::NewSimple(kPtclWaterBombBurstB, mPos.x, mPos.y, mPos.z);
                     Burst();
@@ -371,7 +380,7 @@ int daWbm_c::CheckBurstHit()
             } else {
                 cmp = actorID == ACTOR_BOMBHEI;
                 if (cmp) {
-                    if (mVariant == 1) {
+                    if (mVariant == WBM_VARIANT_BOMB) {
                         Burst();
                         return 1;
                     }
@@ -388,7 +397,7 @@ void daWbm_c::Burst()
     int i;
     for (i = 0; i < 5; i++) {
         dActor_c *frag =
-            dActor_c::Spawn(ACTOR_WATERBOMB, 2, mPos, (const Vector3_16 *)0, mAreaId, -1);
+            dActor_c::Spawn(ACTOR_WATERBOMB, WBM_VARIANT_FRAGMENT, mPos, (const Vector3_16 *)0, mAreaId, -1);
         frag->mSpeed.x = 0;
         frag->mSpeed.y = FX32_CONST(20);
         frag->mSpeed.z = 0;

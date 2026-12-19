@@ -232,4 +232,9 @@ struct daKrb_c : dCapEnemy_c {
 
 typedef char daKrb_c_size_must_be_0x478[sizeof(daKrb_c) == 0x478 ? 1 : -1];
 
+/* param1 of the Goombas the Goomba King summons (daKuriKing_c spawns them,
+   daKrb_c::InitResources reads them): NO_COIN drops no coin. */
+#define KURIBO_PARAM_KING_MINION_NO_COIN 0xeeee
+#define KURIBO_PARAM_KING_MINION 0xeeef
+
 #endif

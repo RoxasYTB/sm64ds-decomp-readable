@@ -84,7 +84,7 @@ int daObjC0Water_c::InitResources() {
                           sObjC0WaterClps);
     mMeshCollider.Enable(this);
     mLoweredY = mPos.y - FX32_CONST(1200);
-    if (gSaveBlock.file.flags2 & 0x80000) {
+    if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
         mPos.y = mLoweredY;
     }
     return 1;
@@ -95,7 +95,7 @@ int daObjC0Water_c::Behavior() {
         Sound::PlaySecretSound(this, &mSoundTimer);
     if (mPos.y <= mLoweredY) {
         mPos.y = mLoweredY;
-    } else if (gSaveBlock.file.flags2 & 0x80000) {
+    } else if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
         mPos.y -= FX32_CONST(5);
         mWasJustDrained = 1;

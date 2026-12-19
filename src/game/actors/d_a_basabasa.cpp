@@ -70,7 +70,7 @@ void daBasabasa_c::CheckTouch() {
     if (p == 0)
         return;
     flags = mdCcAc_c.hitFlags;
-    if (flags & 0x2400) {
+    if (flags & (DCC_DIVE | DCC_EGG)) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mDeathState = ENEMY_DEATH_PUNCH;
@@ -78,7 +78,7 @@ void daBasabasa_c::CheckTouch() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x10) {
+    if (flags & DCC_MEGA_CHARACTER) {
         Vector3_16 v;
         v.x = -0x2000;
         v.y = 0;
@@ -87,7 +87,7 @@ void daBasabasa_c::CheckTouch() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x40000) {
+    if (flags & DCC_FIRE) {
         mDeathState = ENEMY_DEATH_FIRE;
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
@@ -95,7 +95,7 @@ void daBasabasa_c::CheckTouch() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x4380) {
+    if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EXPLOSION)) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mDeathState = ENEMY_DEATH_KICK;
@@ -103,7 +103,7 @@ void daBasabasa_c::CheckTouch() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x40) {
+    if (flags & DCC_PUNCH) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mDeathState = ENEMY_DEATH_PUNCH;
@@ -111,7 +111,7 @@ void daBasabasa_c::CheckTouch() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x20) {
+    if (flags & DCC_GROUND_POUND) {
         mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
@@ -422,7 +422,7 @@ int daBasabasa_c::InitResources() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     SetState(&sPerchState);
     return 1;
 }
@@ -437,7 +437,7 @@ void daBasabasa_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 s32 daBasabasa_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 daBasabasa_c *daBasabasa_c_classInit() {

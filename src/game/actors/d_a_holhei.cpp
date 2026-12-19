@@ -155,7 +155,7 @@ int daHolhei_c::InitResources()
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 4;
     mPrevPosX = mPos.x;
     mPrevPosY = mPos.y;
@@ -648,7 +648,7 @@ void daHolhei_c::HandleCylinderHit() {
         return;
     }
 
-    mFlags &= ~0x80;
+    mFlags &= ~ACTOR_FLAG_GRABBABLE;
 
     id = mdCc_c.otherOwner;
     if (id == 0)
@@ -664,7 +664,7 @@ void daHolhei_c::HandleCylinderHit() {
     if (angle > 0x2000) {
         if ((mdCc_c.hitFlags & DCC_GRAB) == 0)
             return;
-        mFlags |= 0x80;
+        mFlags |= ACTOR_FLAG_GRABBABLE;
         if (player->TryGrab(*this) == 0)
             return;
         mHeld = player;

@@ -86,7 +86,7 @@ daObjC0_Switch_c *daObjC0_Switch_c_classInit() {
 int daObjC0_Switch_c::InitResources() {
     BMD_File *mdl = dExtSimpleModel_c::LoadFile(gC0SwitchModelFile);
     mModel.SetFile(mdl, 1, -1);
-    if (gSaveBlock.file.flags2 & 0x80000) {
+    if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
         mPos.y -= FX32_CONST(100);
         mPressed = 1;
     }
@@ -137,7 +137,7 @@ void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
          p = dActor_c::FindWithActorID(ACTOR_C0_SWITCH, p)) {
         if (p != this) {
             if (((daObjC0_Switch_c *)p)->mPressed) {
-                gSaveBlock.file.flags2 |= 0x80000;
+                gSaveBlock.file.flags2 |= FILE_FLAGS2_BASEMENT_WATER_DRAINED;
             }
             return;
         }

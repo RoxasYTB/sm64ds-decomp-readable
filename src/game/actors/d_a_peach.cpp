@@ -191,7 +191,7 @@ int daPeach_c::InitState0() {
 
 int daPeach_c::State0() {
     mAnmModel.SetAnim((BCA_File *)gPeachJumpAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.SetFlags(0x40000000);
+    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mHorzSpeed = FX32_CONST(4);
     mSpeed.y = FX32_CONST(10);
     mStateValue = 4;

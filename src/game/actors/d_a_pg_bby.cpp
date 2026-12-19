@@ -163,7 +163,7 @@ void daPgBby_c::CallStateUpdate() {
 int daPgBby_c::StateKeepDistanceEnter() {
     mSubState = KEEP_STEP_FLEE;
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mStateId = 0;
+    mStateId = STATE_KEEP_DISTANCE;
     return 1;
 }
 
@@ -239,7 +239,7 @@ int daPgBby_c::StateDiveEnter() {
     mSpeed.y = FX32_CONST(12);
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mSubState = DIVE_STEP_DIVE;
-    mStateId = 1;
+    mStateId = STATE_DIVE;
     return 1;
 }
 
@@ -282,7 +282,7 @@ int daPgBby_c::StateDiveUpdate() {
 int daPgBby_c::StateHeldEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
-    mStateId = 2;
+    mStateId = STATE_HELD;
     return 1;
 }
 
@@ -325,7 +325,7 @@ int daPgBby_c::StateWalkToMotherEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mHorzSpeed = FX32_CONST(5);
-    mStateId = 3;
+    mStateId = STATE_WALK_TO_MOTHER;
     return 1;
 }
 
@@ -363,7 +363,7 @@ int daPgBby_c::StateEatenEnter()
     mSubState = 0;
     mHorzSpeed = 0;
     mCylClsn.Clear();
-    mStateId = 4;
+    mStateId = STATE_EATEN;
     return 1;
 }
 
@@ -375,11 +375,11 @@ int daPgBby_c::StateEatenUpdate()
     case 0:
     {
         u32 flags = mFlags;
-        int inMouth = (flags & 0x40000) != 0;
+        int inMouth = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
         if (inMouth) {
             mSubState++;
         } else {
-            int talking = (flags & 0x20000) != 0;
+            int talking = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
             if (talking) break;
             if (inMouth) break;
             mEatingPlayer = 0;
@@ -393,7 +393,7 @@ int daPgBby_c::StateEatenUpdate()
             PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
             mSubState++;
         }
-        int spat = (mFlags & 0x80000) != 0;
+        int spat = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
         if (spat) {
             ChangeState(STATE_SPAT_OUT);
         }
@@ -407,7 +407,7 @@ int daPgBby_c::StateEatenUpdate()
         break;
     case 3:
     {
-        int spat = (mFlags & 0x80000) != 0;
+        int spat = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
         if (spat) {
             ChangeState(STATE_SPAT_OUT);
         }
@@ -438,7 +438,7 @@ int daPgBby_c::StateSpatOutEnter()
     int z;
     int aboveY;
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = 0;
 
@@ -487,7 +487,7 @@ int daPgBby_c::StateSpatOutEnter()
 
     mEatingPlayer = 0;
     mWithMeshClsn.SetLimMovFlag();
-    mStateId = 5;
+    mStateId = STATE_SPAT_OUT;
     return 1;
 }
 
@@ -654,7 +654,7 @@ void daPgBby_c::CheckNearMother() {
 void daPgBby_c::CheckRespawn() {
     Vector3 out;
     Vector3 scaledPos;
-    if (mStateId == 3) return;
+    if (mStateId == STATE_WALK_TO_MOTHER) return;
     if ((unsigned)mPos.y > (unsigned)(-0x1800000)) {
         if (Vec3_Dist(&mSpawnPos, &mPos) < FX32_CONST(400))
             return;
@@ -670,7 +670,7 @@ void daPgBby_c::CheckRespawn() {
 
 s32 daPgBby_c::OnYoshiTryEat()
 {
-    return 7;
+    return YOSHI_EAT_CARRY;
 }
 
 /* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header

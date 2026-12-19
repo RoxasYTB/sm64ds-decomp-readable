@@ -272,7 +272,7 @@ int daOwl_c::UpdateHover() {
         if (ClosestPlayer() != 0) {
             daPly_c *player = mTalkTarget;
             if (player != 0) {
-                u16 busy = player->mStateFlags & 0x800;
+                u16 busy = player->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE;
                 if (busy == 0) {
                     if (player->StartTalk(*this, 1) != 0) {
                         if (mTalkTarget->ShowMessage(*this, 0xa2, &mPos, 0, 0) == 1) {

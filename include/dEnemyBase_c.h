@@ -7,6 +7,18 @@
 #include "types.h"
 #include "dActor_c.h"
 
+/* UpdateYoshiEat's answer: where the enemy is with Yoshi's mouth this frame. */
+#define YOSHI_EAT_STATE_NONE 0
+#define YOSHI_EAT_STATE_SWALLOWED 1
+#define YOSHI_EAT_STATE_HELD 2
+#define YOSHI_EAT_STATE_SPAT_OUT 3
+
+/* dEnemyBase_c::mCoinType: the coin SpawnCoin drops (0 drops none). */
+#define ENEMY_COIN_NONE 0
+#define ENEMY_COIN_PLAIN 1
+#define ENEMY_COIN_RED 2
+#define ENEMY_COIN_BLUE 3
+
 /* fwd */
 struct dCc_c;
 struct dExtAnmModel_c;

@@ -249,7 +249,7 @@ int daObjTatefuda_c::Behavior()
 
     {
         void *p = mHoldingPlayer;
-        if (p != 0 && (enum Bool)((mFlags & 0x4000) != 0) != FALSE &&
+        if (p != 0 && (enum Bool)((mFlags & ACTOR_FLAG_CARRIED) != 0) != FALSE &&
             ((dActor_c *)p)->mCarryMatrix != 0) {
             u32 *fp;
             AttachToHolder();
@@ -345,7 +345,7 @@ int daObjTatefuda_c::Render() {
         return 1;
     void *r = mHoldingPlayer;
     if (r != 0) {
-        int b = (mFlags & 0x4000) != 0;
+        int b = (mFlags & ACTOR_FLAG_CARRIED) != 0;
         if (b && ((dActor_c *)r)->mCarryMatrix != 0) {
             AttachToHolder();
         }
@@ -395,15 +395,15 @@ void daObjTatefuda_c::Carried()
     int flags = mFlags;
     bool t;
 
-    t = flags & 0x400;
+    t = flags & ACTOR_FLAG_THROWN;
     if (t != false) {
         SetState(STATE_THROWN);
     } else {
-        t = flags & 0x2000;
+        t = flags & ACTOR_FLAG_DROPPED;
         if (t != false) {
             SetState(STATE_DROPPED);
         } else {
-            t = flags & 0x100;
+            t = flags & ACTOR_FLAG_HELD;
             if (t == false) {
                 SetState(STATE_DROPPED);
             }
@@ -663,7 +663,7 @@ void daObjTatefuda_c::Talk()
             } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), 0x800) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
-                player->SetSignAnim(1, 0, FX32_ONE, 0);
+                player->SetSignAnim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
             break;
         case 1:
@@ -675,15 +675,15 @@ void daObjTatefuda_c::Talk()
         case 2:
             if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
                 if (mPoundsLeft == 1) {
-                    if ((player)->IsSignAnim(1) != 0 || (player)->IsSignAnim(0) != 0) {
-                        player->SetSignAnim(2, 0x40000000, FX32_ONE, 0);
-                    } else if ((player)->IsSignAnim(2) != 0 && player->FinishedAnim() != 0) {
-                        player->SetSignAnim(3, 0x40000000, FX32_ONE, 0);
-                    } else if ((player)->IsSignAnim(3) != 0 && player->FinishedAnim() != 0) {
+                    if ((player)->IsSignAnim(SIGN_ANIM_WALK) != 0 || (player)->IsSignAnim(SIGN_ANIM_WAIT) != 0) {
+                        player->SetSignAnim(SIGN_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+                    } else if ((player)->IsSignAnim(SIGN_ANIM_SQUAT_START) != 0 && player->FinishedAnim() != 0) {
+                        player->SetSignAnim(SIGN_ANIM_CRAWL_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+                    } else if ((player)->IsSignAnim(SIGN_ANIM_CRAWL_START) != 0 && player->FinishedAnim() != 0) {
                         player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                     }
                 } else {
-                    player->SetSignAnim(0, 0, FX32_ONE, 0);
+                    player->SetSignAnim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                     player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                 }
             }
@@ -872,7 +872,7 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
     if (mPoundsLeft == 0) return;
     if (mPoundCooldown != 0) return;
     Sound::PlayBank3(NCS_SE_SCT_PILE_HIT, mCamSpacePos);
-    if (other.param1 == 2 || ((daPly_c &)other).mIsMega != 0) {
+    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c &)other).mIsMega != 0) {
         mPos.y -= (mPoundsLeft * 0x2d) << 12;
         mPoundsLeft = 0;
         UpdateModelPosAndRotY();

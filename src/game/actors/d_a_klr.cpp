@@ -97,12 +97,12 @@ s32 daKlr_c::Behavior() {
     id = mCylClsn.otherOwner;
     if (id != 0) {
         flags = mCylClsn.hitFlags;
-        if (flags & 0x10) {
+        if (flags & DCC_MEGA_CHARACTER) {
             ((daPly_c *)FindWithID(id))->IncMegaKillCount();
             Particle::System::NewSimple(kBurstParticle, mPos.x, mPos.y, mPos.z);
             MarkForDestruction();
             PlayBank3SoundAtPosition(NCS_SE_KILLER_BOMB, &mCamSpacePos);
-        } else if (flags & 0x3c0) {
+        } else if (flags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) {
             mState = STATE_SHOT_DOWN;
             Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
         } else {

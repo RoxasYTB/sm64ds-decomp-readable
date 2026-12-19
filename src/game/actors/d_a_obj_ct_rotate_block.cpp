@@ -61,6 +61,15 @@ s16 sCtRotateBlockTurnSteps[2] = {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
+#define CLOCK_SETTING_SLOW 0
+#define CLOCK_SETTING_FAST 1
+#define CLOCK_SETTING_RANDOM 2
+#define CLOCK_SETTING_STOPPED 3
+
+/* dActor_c::mFlags bit: off screen. */
+#define MFLAG_OFF_SCREEN 0x8
+
 /* One record per mVariant: the base model's and the collision mesh's file
  * handles, and the CLPS block SetFile gets with that mesh. */
 struct CtRotateBlockFiles {
@@ -135,7 +144,7 @@ int daObjCtRotateBlock_c::Render() {
     int flags;
     int b;
     flags = mFlags;
-    b = flags & 8;
+    b = flags & MFLAG_OFF_SCREEN;
     b = (b != 0);
     if (!b) {
         mModel.Render(0);
@@ -145,7 +154,7 @@ int daObjCtRotateBlock_c::Render() {
 }
 
 int daObjCtRotateBlock_c::Behavior() {
-    if (gLevelEntryBand != 3) {
+    if (gLevelEntryBand != CLOCK_SETTING_STOPPED) {
         switch (mState) {
         case 0:
             if (DecIfAbove0_Short(&mWaitTimer) != 0)
@@ -171,7 +180,7 @@ int daObjCtRotateBlock_c::Behavior() {
             Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
             mState = 0;
             mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
-            if (gLevelEntryBand == 2)
+            if (gLevelEntryBand == CLOCK_SETTING_RANDOM)
                 mWaitTimer = (unsigned int)RandomIntInternal(&gActorRng.value) % 7 * 20 + 5;
             mTargetAngleZ += sCtRotateBlockTurnSteps[mVariant];
             break;

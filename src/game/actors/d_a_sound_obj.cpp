@@ -42,6 +42,7 @@
 
 #include "daSoundObj_c.h"
 #include "Sound.h"
+#include "sound_data.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SOUND_OBJ 359
@@ -162,7 +163,7 @@ int daSoundObj_c::Behavior()
     int done = (owner->*sSoundObjStartersByParam[param1])(&mCounter);
     if (done != 0 || mSoundID != gSubSoundID || (mCounter > 10 && gSubVolume <= 127)) {
         MarkForDestruction();
-        if (gSubSoundID != 0x22) {
+        if (gSubSoundID != NCS_BGM_CLEAR) {
             Sound::PlaySub(gSubSoundID, 127, 0, FX32_CONST(127), 0);
         }
     }

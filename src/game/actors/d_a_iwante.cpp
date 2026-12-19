@@ -2060,7 +2060,7 @@ int daIwante_c::BodyTalkExecute() {
         cam->SetFlag_3();
         mTalkPlayer = ClosestPlayer();
         if (mTalkPlayer != 0)
-            mTalkPlayer->SetNoControlState(5, -1, 0);
+            mTalkPlayer->SetNoControlState(PLAYER_NOCTRL_WATCH_EVENT, -1, 0);
         mSubState = 1;
     } else {
         v1.x = mPos.x;
@@ -2101,7 +2101,7 @@ int daIwante_c::BodyTalkExecute() {
                 Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
             }
 
-            mTalkPlayer->mStateFlags |= 0x400;
+            mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
             Message::PrepareTalk();
             if (mTalkPlayer->ShowMessage(*this, msgid, &out, 0, 0) == 1) {
                 mStateWork1 = 1;
@@ -2111,7 +2111,7 @@ int daIwante_c::BodyTalkExecute() {
     } else {
         if (mTalkPlayer != 0) {
             if (mTalkPlayer->GetTalkState() < 0) {
-                cam->mFlags &= ~8;
+                cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                 Message::EndTalk();
                 if (sHandsAlive == HANDS_BOTH) {
                     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);

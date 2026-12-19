@@ -91,6 +91,9 @@ enum daKuriKing_c_AssetId {
 #define GROW_STEP_TURN 0
 #define GROW_STEP_GROW 1
 
+/* param1 of the vanishing copies SpawnVanishCopy spawns (BehaviorVanish runs them). */
+#define KURI_KING_VANISH_PARAM 0x1111
+
 /* daKuriKing_c::mState, the index into sKuriKingStateTable that ChangeState takes. */
 #define STATE_INTRO_TALK 0
 #define STATE_INTRO_TALK_END 1
@@ -391,7 +394,7 @@ int daKuriKing_c::SpawnVanishCopy() {
         spawnPos.x += FX_MUL(radius, FX_SinIdx((u16)spawnAngle.y >> 4));
         spawnPos.z += FX_MUL(radius, FX_CosIdx((u16)spawnAngle.y >> 4));
         spawnAngle.x=Vec3_VertAngle(&basePos, &spawnPos);
-        dActor_c::Spawn(ACTOR_KURIKING_VANISH, 0x1111, spawnPos, &spawnAngle, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_KURIKING_VANISH, KURI_KING_VANISH_PARAM, spawnPos, &spawnAngle, this->mAreaId, -1);
         this->mSpawnedCount += 1;
         this->mTimer = 2;
     }
@@ -509,7 +512,7 @@ void daKuriKing_c::UpdateDefeat() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_DOWN, &this->mCamSpacePos);
         SetOtherCopiesShouldRender(1);
         LaunchVanishCopies();
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
         Sound_SetRange0();
@@ -667,9 +670,9 @@ void daKuriKing_c::UpdateSummonGoombas() {
     pp.z = pos.z;
     this->DisappearPoofDustAt(pp);
 
-    u32 sid = 0xeeee;
+    u32 sid = KURIBO_PARAM_KING_MINION_NO_COIN;
     if (pl->param1 != PLAYER_CHAR_YOSHI) {
-        if (this->mSpawnedCount % 2 == 0) sid = 0xeeef;
+        if (this->mSpawnedCount % 2 == 0) sid = KURIBO_PARAM_KING_MINION;
     }
 
     daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(ACTOR_KURIBO, sid, pos, &this->mAngle, this->mAreaId, -1);
@@ -753,7 +756,7 @@ void Sound_SetRange5(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
         return;
-    gCamera->mFlags &= ~8;
+    gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
     Sound_SetRange5();
     Message::EndTalk();
@@ -1126,7 +1129,7 @@ void daKuriKing_c::HandleCylinderHits() {
 
     flags = cur->hitFlags;
     hit = 0;
-    if (flags & 0x2000) {
+    if (flags & DCC_EGG) {
         hit = 1;
     } else {
         if (IsPlayerActor(player)) {
@@ -1454,7 +1457,7 @@ int daKuriKing_c::CleanupResources()
 {
     int i;
 
-    if (param1 == 0x1111) {
+    if (param1 == KURI_KING_VANISH_PARAM) {
         return CleanupVanishResources();
     }
     gScaleUpKinokoModelFile.Release();
@@ -1471,7 +1474,7 @@ int daKuriKing_c::CleanupResources()
 
 int daKuriKing_c::Render()
 {
-    if (param1 == 0x1111)
+    if (param1 == KURI_KING_VANISH_PARAM)
         return RenderVanish();
     if (mShouldRender == 0) return 1;
     mAnmModel.Render(&mScale);
@@ -1487,7 +1490,7 @@ int daKuriKing_c::Behavior()
     int u;
     int quake;
 
-    if (param1 == 0x1111) {
+    if (param1 == KURI_KING_VANISH_PARAM) {
         return BehaviorVanish();
     }
 
@@ -1584,7 +1587,7 @@ int daKuriKing_c::InitResources()
     void *p;
     Vector3 pos;
 
-    if (param1 == 0x1111) {
+    if (param1 == KURI_KING_VANISH_PARAM) {
         return InitVanishResources();
     }
 

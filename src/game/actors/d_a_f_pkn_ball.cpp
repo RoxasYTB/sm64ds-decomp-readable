@@ -347,8 +347,8 @@ int daFPknBall_c::InitResources() {
 s32 daFPknBall_c::OnYoshiTryEat() {
     unsigned char b = mVariant;
     if (b != VARIANT_DROPS_ITEM && b != VARIANT_COIN_DROP)
-        return 5;
-    return 0;
+        return YOSHI_EAT_FIRE;
+    return YOSHI_EAT_NONE;
 }
 
 /* FPAKUN_BALL registry factory. */

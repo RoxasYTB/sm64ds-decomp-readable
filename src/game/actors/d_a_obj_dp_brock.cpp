@@ -41,6 +41,12 @@ enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 
 #include "SharedFilePtr.h"
 #include "math/MtxStack.h"
 
+/* param1 & 3: where in the sink/rise cycle the step starts. */
+#define DP_BROCK_PARAM_PHASE_MASK 3
+#define DP_BROCK_PHASE_TOP 0
+#define DP_BROCK_PHASE_HALFWAY 1
+#define DP_BROCK_PHASE_BOTTOM 2
+
 /* The block's model file and collision file (ov025 .bss), and the CLPS
    block handed to dBgW_KcMbg::SetFile. */
 extern ModelFile gDpBrockModelFile;
@@ -92,19 +98,19 @@ int daObjDpBrock_c::InitResources() {
                           sObjDpBrockClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
-    int phase = param1 & 3;
+    int phase = param1 & DP_BROCK_PARAM_PHASE_MASK;
     mSpeed.y = -kVertStep;
     mState = kSinking;
     mStateTimer = 0;
     switch (phase) {
-    case 0:
+    case DP_BROCK_PHASE_TOP:
         break;
-    case 1:
+    case DP_BROCK_PHASE_HALFWAY:
         /* Halfway down, halfway through the sink. */
         mPos.y -= kHalfDrop;
         mStateTimer += kFramesPerState / 2;
         break;
-    case 2:
+    case DP_BROCK_PHASE_BOTTOM:
         /* At the bottom, about to rise. */
         mPos.y -= kFullDrop;
         mState = kRising;

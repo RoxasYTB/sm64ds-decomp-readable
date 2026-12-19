@@ -194,7 +194,7 @@ void daFish_c::StateWaitForPlayer() {
     if (Vec3_HorzLen(&diff) >= FX32_CONST(5000))
         return;
 
-    if (gSaveBlock.file.flags2 & 0x80000) {
+    if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
         int lim = gWaterHeight - FX32_CONST(100);
         if (this->mSurfaceY > lim) {
             this->mSurfaceY = lim;

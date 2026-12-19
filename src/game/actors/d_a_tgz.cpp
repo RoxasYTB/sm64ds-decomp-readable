@@ -105,7 +105,7 @@ daTgz_c::~daTgz_c()
 /* Vtable slot 18. */
 int daTgz_c::OnYoshiTryEat()
 {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }
 
 /* Vtable slot 29: the height an egg aims at (30.0). */
@@ -233,8 +233,7 @@ void daTgz_c::HandlePlayerCollision() {
         return;
     }
 
-    /* 0x403c0 = punch | kick | breakdance | slide kick | fire. */
-    if ((this->mdCcAc_c.hitFlags & 0x403c0) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
+    if ((this->mdCcAc_c.hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_FIRE)) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
         if (this->mState != STATE_WALK)
             return;
         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);
@@ -288,14 +287,14 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
         return;
     }
     int flags = this->mdCcAc_c.hitFlags;
-    if ((flags & 0x10) != 0) {
+    if ((flags & DCC_MEGA_CHARACTER) != 0) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         this->mAngle.y = this->mPrevAngle.y + 0x8000;
         player->IncMegaKillCount();
         this->SetState(STATE_KNOCKED_AWAY);
         return;
     }
-    if ((flags & 0x40000) != 0)
+    if ((flags & DCC_FIRE) != 0)
         return;
     Vector3 v;
     v.x = this->mPos.x;
@@ -450,7 +449,7 @@ int daTgz_c::St_Spit_Init() {
     Vector3 v;
     int one;
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = 0;
 

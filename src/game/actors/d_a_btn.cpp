@@ -292,7 +292,7 @@ int daBtn_c::InitResources() {
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gBattanKingModelFile.filePtr,
                                  *(BTP_File *)gBattanKingTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gBattanKingTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mTextureSequence.SetFlags(0x40000000);
+        mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
         mTextureSequence.speed = FX32_ONE;
         mTextureSequence.currFrame = 0;
         mStarID = (param1 & 0xf);
@@ -765,7 +765,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         mStepPlayed = 1;
         PlayBank3SoundAt(NCS_SE_SCT_BTN_WALK, &mCamSpacePos);
 
-        if ((gNextActorUpdateMask & 0x800000) == 0) {
+        if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_TALK) == 0) {
             v[1].x = mPos.x;
             v[1].y = mPos.y;
             v[1].z = mPos.z;

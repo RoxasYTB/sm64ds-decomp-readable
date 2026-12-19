@@ -29,6 +29,18 @@ enum d_a_obj_wc_obj05_AssetId { ASSET_WC_OBJ05_BMD = 0x06d3, ASSET_WC_OBJ05_KCL 
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* mState. */
+#define STATE_WAIT_PLAYER 0
+#define STATE_DESCEND 1
+#define STATE_DWELL_THEN_RISE 2
+#define STATE_PARKED 3   /* param1 bit 0: never moves */
+
+/* param1 bit 0: the lift stays parked. */
+#define CAGE_LIFT_PARAM_PARKED 1
+
+/* Frames at the bottom before rising back. */
+#define CAGE_LIFT_DWELL_FRAMES 110
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj05_ActorId {
     ACTOR_PLAYER = 191,
@@ -78,10 +90,10 @@ s32 daObjWc_Obj05_c::InitResources() {
     mPrevPlayerOnTop = 0;
     mPlayerOnTop = mPrevPlayerOnTop;
     mDwellTimer = 0;
-    if (param1 & 1)
-        mState = 3;
+    if (param1 & CAGE_LIFT_PARAM_PARKED)
+        mState = STATE_PARKED;
     else
-        mState = 0;
+        mState = STATE_WAIT_PLAYER;
     mRestPosY = mPos.y;
     return 1;
 }
@@ -91,7 +103,7 @@ s32 daObjWc_Obj05_c::Behavior() {
     mMeshCollider.SetClipRadius(FX32_CONST(592));
 
     switch (mState) {
-    case 0:
+    case STATE_WAIT_PLAYER:
         if (mPlayerOnTop != 0) {
             if (mPrevPlayerOnTop == 0) {
                 mState++;
@@ -99,7 +111,7 @@ s32 daObjWc_Obj05_c::Behavior() {
         }
         mPrevPlayerOnTop = mPlayerOnTop;
         break;
-    case 1: {
+    case STATE_DESCEND: {
         mPos.y -= FX32_CONST(20);
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         {
@@ -112,14 +124,14 @@ s32 daObjWc_Obj05_c::Behavior() {
         }
         break;
     }
-    case 2: {
-        if (mDwellTimer >= 110) {
+    case STATE_DWELL_THEN_RISE: {
+        if (mDwellTimer >= CAGE_LIFT_DWELL_FRAMES) {
             int snd = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
             mSoundHandle = snd;
             mPos.y += FX32_CONST(10);
             if (mPos.y >= mRestPosY) {
                 mPos.y = mRestPosY;
-                mState = 0;
+                mState = STATE_WAIT_PLAYER;
                 mDwellTimer = 0;
             }
         } else {
@@ -127,7 +139,7 @@ s32 daObjWc_Obj05_c::Behavior() {
         }
         break;
     }
-    case 3:
+    case STATE_PARKED:
         break;
     }
 

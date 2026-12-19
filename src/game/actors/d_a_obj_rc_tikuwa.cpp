@@ -58,15 +58,21 @@ s32 daObjRc_Tikuwa_c::CleanupResources() {
 
 void daObjRc_Tikuwa_c::OnPendingDestroy() {}
 
+/* daObjRc_Tikuwa_c::mState: the log falls once stood on for 15 frames, then
+ * waits, gone, until the player is far enough away to see it come back. */
+#define TIKUWA_STATE_WAIT 0
+#define TIKUWA_STATE_FALL 1
+#define TIKUWA_STATE_GONE 2
+
 s32 daObjRc_Tikuwa_c::Render() {
-    if (mState != 2)
+    if (mState != TIKUWA_STATE_GONE)
         mModel.Render(0);
     return 1;
 }
 
 s32 daObjRc_Tikuwa_c::Behavior() {
     switch (mState) {
-    case 0:
+    case TIKUWA_STATE_WAIT:
         if (mHadClsn == 0)
             mClsnTimer = 0;
         else {
@@ -74,9 +80,9 @@ s32 daObjRc_Tikuwa_c::Behavior() {
             mHadClsn = 0;
         }
         if (mClsnTimer >= 15)
-            mState = 1;
+            mState = TIKUWA_STATE_FALL;
         break;
-    case 1:
+    case TIKUWA_STATE_FALL:
         UpdatePos(0);
         dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
         if (mWithMeshClsn.IsOnGround() == 0) {
@@ -89,9 +95,9 @@ s32 daObjRc_Tikuwa_c::Behavior() {
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
         mPos.z = mHomePos.z;
-        mState = 2;
+        mState = TIKUWA_STATE_GONE;
         break;
-    case 2: {
+    case TIKUWA_STATE_GONE: {
         s32 dist = DistToCPlayer();
         if (dist <= FX32_CONST(1000))
             break;
@@ -99,13 +105,13 @@ s32 daObjRc_Tikuwa_c::Behavior() {
             mSpeed.y = 0;
             mClsnTimer = 0;
             mHadClsn = 0;
-            mState = 0;
+            mState = TIKUWA_STATE_WAIT;
         }
         break;
     }
     }
     UpdateModelPosAndRotY();
-    if (mState != 2) {
+    if (mState != TIKUWA_STATE_GONE) {
         if (IsClsnInRange(FX32_CONST(1500), 0) != 0)
             UpdateClsnPosAndRot();
     }

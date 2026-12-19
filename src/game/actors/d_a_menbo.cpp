@@ -163,17 +163,17 @@ void daMenbo_c::HandleContact() {
         return;
     int flags = mdCcAcPos_c.hitFlags;
 
-    if (flags & 0x2400) {
+    if (flags & (DCC_DIVE | DCC_EGG)) {
         mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         return;
     }
-    if (flags & 0x40000) {
+    if (flags & DCC_FIRE) {
         mDeathState = ENEMY_DEATH_FIRE;
         KillByAttack(p, 0);
         return;
     }
-    if (flags & 0x40) {
+    if (flags & DCC_PUNCH) {
         mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         return;
@@ -184,7 +184,7 @@ void daMenbo_c::HandleContact() {
         KillByAttack(p, 0);
         return;
     }
-    if (flags & 0x20) {
+    if (flags & DCC_GROUND_POUND) {
         mVertAccel = 0;
         mSpeed.x = 0;
         mSpeed.y = 0;
@@ -193,7 +193,7 @@ void daMenbo_c::HandleContact() {
         KillByAttack(p, 0);
         return;
     }
-    if (flags & 0x10) {
+    if (flags & DCC_MEGA_CHARACTER) {
         hv.x = 0x1000;
         hv.y = 0;
         hv.z = 0;
@@ -201,7 +201,7 @@ void daMenbo_c::HandleContact() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
         return;
     }
-    if (flags & 0x4380) {
+    if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EXPLOSION)) {
         mDeathTumble = 3;
         mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
@@ -732,7 +732,7 @@ int daMenbo_c::InitResources()
     mWithMeshClsn.Init(this, FX32_CONST(200), 0, 0, 0);
     mWithMeshClsn.SetNoUpdatePosYFlag();
 
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 2;
     mVertAccel = -FX32_CONST(3);
 
@@ -807,7 +807,7 @@ void daMenbo_c::OnTurnIntoEgg(daPly_c &player) {
 /* What Yoshi turns this into when he swallows it. */
 s32 daMenbo_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* The five file handles and the four state nodes. mwccarm emits

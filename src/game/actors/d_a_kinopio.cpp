@@ -169,8 +169,8 @@ void daKinopio_c::St_Talk_Main()
         if (ApproachLinear(mAngle.y, angleToPlayer, 0x800) == 0)
             return;
         if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
-            if ((gSaveBlock.file.flags1 & 0x40000000) == 0)
-                gSaveBlock.file.flags1 |= 0x40000000;
+            if ((gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
+                gSaveBlock.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
         }
         if (Sound::PlaySub(NCS_BGM_KINOPIO, 20, 127, FX32_CONST(21.4), 1) == 0)
             return;
@@ -192,7 +192,7 @@ void daKinopio_c::St_Talk_Main()
 
     if (mTalkFinished == 0) {
         mTalkFinished = 1;
-        if (mStarID != 0xff && IsStarCollectedInCurLevel(mStarID) == 0) {
+        if (mStarID != STAR_ID_NONE && IsStarCollectedInCurLevel(mStarID) == 0) {
             if (NumStars() >= sStarRequirements[mStarReqIndex]) {
                 starPos.x = mPos.x;
                 starPos.y = mPos.y;
@@ -497,7 +497,7 @@ int daKinopio_c::InitResources()
             }
         }
     }
-    if (mStarID != 0xff) {
+    if (mStarID != STAR_ID_NONE) {
         u16 message = mMessageID;
         switch (message) {
         case 0xaf5: mStarReqIndex = 0; break;

@@ -71,11 +71,8 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* daTrsTrap_c::mState for the bookshelf. */
-#define BOOKSHELF_STATE_WAIT_BOOKS 0
-#define BOOKSHELF_STATE_OPEN_CHIME 1
-#define BOOKSHELF_STATE_SLIDE 2
-#define BOOKSHELF_STATE_WAIT_CHIME_END 3
+/* Actor id, from symbols/actor_debug_names.tsv. */
+#define ACTOR_BOOK_SWITCH 0xd5
 
 /* daTrsTrap_c::mState for a staircase step. */
 #define STAIRS_STATE_START 0
@@ -246,14 +243,14 @@ void daTrsTrap_c::UpdateBookshelf() {
 
     switch (mState) {
     case BOOKSHELF_STATE_WAIT_BOOKS:
-        if ((mBookFlags & 8) == 0 && Vec3_Dist(&mPos, &pp) < FX32_CONST(800)) {
+        if ((mBookFlags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0 && Vec3_Dist(&mPos, &pp) < FX32_CONST(800)) {
             short a = Vec3_HorzAngle(&mPos, &pp);
             if (a <= -0x7000 || a >= 0x7000)
-                mBookFlags |= 8;
+                mBookFlags |= BOOKSHELF_FLAG_PLAYER_NEAR;
         }
         {
-            u8 m = mBookFlags & 7;
-            if (m == 7) {
+            u8 m = mBookFlags & BOOKSHELF_BOOKS_MASK;
+            if (m == BOOKSHELF_BOOKS_ALL) {
                 mState = BOOKSHELF_STATE_OPEN_CHIME;
                 return;
             }
@@ -261,7 +258,7 @@ void daTrsTrap_c::UpdateBookshelf() {
                 return;
             if (m == 3)
                 return;
-            mBookFlags &= 8;
+            mBookFlags &= BOOKSHELF_FLAG_PLAYER_NEAR;
         }
         return;
     case BOOKSHELF_STATE_OPEN_CHIME: {
@@ -294,8 +291,8 @@ void daTrsTrap_c::UpdateBookshelf() {
    wrong chime -- the order is 1, then 1|2, then all three. */
 void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
-    unsigned char v = mBookFlags & 7;
-    if (v != 1 && v != 3 && v != 7) {
+    unsigned char v = mBookFlags & BOOKSHELF_BOOKS_MASK;
+    if (v != 1 && v != 3 && v != BOOKSHELF_BOOKS_ALL) {
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     }
@@ -527,7 +524,7 @@ int daTrsTrap_c::InitResources() {
         v16.y = -0x8000;
         v16.z = 0;
         odd = 1;
-        actorId = 0xd5;
+        actorId = ACTOR_BOOK_SWITCH;
         neg1 = -1;
         for (; j < 3; j++) {
             base.x = mHomePos.x - sBookSwitchSpawnOffsets[even];

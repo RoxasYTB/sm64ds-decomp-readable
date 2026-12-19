@@ -105,6 +105,7 @@ enum daObjHatenaBlock_c_AssetId {
 };
 
 #include "common.h"
+#include "GameMode.h"
 #include "SpawnInfo.h"
 #include "types.h"
 #include "daObjHatenaBlock_c.h"
@@ -129,6 +130,14 @@ enum daObjHatenaBlock_c_AssetId {
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
+
+/* actorID - ACTOR_HATENA_BLOCK: which of the six block actors this is. */
+#define BLOCK_KIND_HATENA 0
+#define BLOCK_KIND_ITEM 1
+#define BLOCK_KIND_VS_ITEM 2
+#define BLOCK_KIND_CAP_M 3
+#define BLOCK_KIND_CAP_W 4
+#define BLOCK_KIND_CAP_L 5
 
 struct CLPS_Block;
 struct KCL_File;
@@ -200,7 +209,7 @@ void GetPrizeSpawnPos(Vector3 *dst, daObjHatenaBlock_c *src);
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. These int-returning
    predicates are what make the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
@@ -307,27 +316,27 @@ int daObjHatenaBlock_c::InitResources()
 {
     void *modelFile = 0;
     switch (actorID - ACTOR_HATENA_BLOCK) {
-    case 0:   /* HATENA_BLOCK */
+    case BLOCK_KIND_HATENA:   /* HATENA_BLOCK */
         modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, 0x19);
         mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), ANIM_LOOP, FX32_ONE, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
-    case 1:   /* ITEM_BLOCK */
-    case 2:   /* VS_ITEM_BLOCK */
+    case BLOCK_KIND_ITEM:   /* ITEM_BLOCK */
+    case BLOCK_KIND_VS_ITEM:   /* VS_ITEM_BLOCK */
         modelFile = dExtSimpleModel_c::LoadFile(gObjHatenaYBoxModelFile);
         break;
-    case 3:   /* CAP_BLOCK_M */
+    case BLOCK_KIND_CAP_M:   /* CAP_BLOCK_M */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxMModelFile);
         dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
-    case 5:   /* CAP_BLOCK_L */
+    case BLOCK_KIND_CAP_L:   /* CAP_BLOCK_L */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxLModelFile);
         dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
-    case 4:   /* CAP_BLOCK_W */
+    case BLOCK_KIND_CAP_W:   /* CAP_BLOCK_W */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxWModelFile);
         dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
@@ -354,7 +363,7 @@ int daObjHatenaBlock_c::InitResources()
         mContentType = 0;
     if (mContentType == CONTENT_STAR) {
         mStarId = (unsigned char)(param1 >> 8);
-        if (mStarId == 0xff)
+        if (mStarId == STAR_ID_NONE)
             mStarId = 0;
         mStarTracked = TrackStar(mStarId, 2);
     }
@@ -507,27 +516,27 @@ int daObjHatenaBlock_c::CleanupResources()
     }
 
     switch (actorID - ACTOR_HATENA_BLOCK) {
-    case 0:   /* HATENA_BLOCK */
+    case BLOCK_KIND_HATENA:   /* HATENA_BLOCK */
         gHatenaBoxModelFile.Release();
         gHatenaKaraboxModelFile.Release();
         gHatenaKaraboxAnimationFile.Release();
         gBombheiModelFile.Release();
         break;
-    case 1:   /* ITEM_BLOCK */
-    case 2:   /* VS_ITEM_BLOCK */
+    case BLOCK_KIND_ITEM:   /* ITEM_BLOCK */
+    case BLOCK_KIND_VS_ITEM:   /* VS_ITEM_BLOCK */
         gObjHatenaYBoxModelFile.Release();
         break;
-    case 3:   /* CAP_BLOCK_M */
+    case BLOCK_KIND_CAP_M:   /* CAP_BLOCK_M */
         gObjCapBoxMModelFile.Release();
         gMarioCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
-    case 5:   /* CAP_BLOCK_L */
+    case BLOCK_KIND_CAP_L:   /* CAP_BLOCK_L */
         gObjCapBoxLModelFile.Release();
         gLuigiCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
-    case 4:   /* CAP_BLOCK_W */
+    case BLOCK_KIND_CAP_W:   /* CAP_BLOCK_W */
         gObjCapBoxWModelFile.Release();
         gWarioCapModelFile.Release();
         gBombheiModelFile.Release();
@@ -715,13 +724,13 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     Particle::System::NewSimple(kPtclBlockBreakB, pos.x, pos.y, pos.z);
     typ = actorID;
     switch (typ - ACTOR_HATENA_BLOCK) {
-    case 1: case 2:   /* ITEM_BLOCK, VS_ITEM_BLOCK */
+    case BLOCK_KIND_ITEM: case BLOCK_KIND_VS_ITEM:   /* ITEM_BLOCK, VS_ITEM_BLOCK */
         Particle::System::NewSimple(kPtclItemBlockBreak, pos.x, pos.y, pos.z);
         break;
-    case 0:           /* HATENA_BLOCK */
+    case BLOCK_KIND_HATENA:           /* HATENA_BLOCK */
         Particle::System::NewSimple(kPtclHatenaBlockBreak, pos.x, pos.y, pos.z);
         break;
-    case 3: case 4: case 5:   /* CAP_BLOCK_M, W, L */
+    case BLOCK_KIND_CAP_M: case BLOCK_KIND_CAP_W: case BLOCK_KIND_CAP_L:   /* CAP_BLOCK_M, W, L */
         Particle::System::NewSimple(kPtclCapBlockBreak, pos.x, pos.y, pos.z);
         break;
     }
@@ -729,20 +738,20 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     if (ch < 0) ch = 0; else if (ch > 3) ch = 3;
     typ = actorID;
     switch (typ - ACTOR_HATENA_BLOCK) {
-    case 1: {   /* ITEM_BLOCK */
+    case BLOCK_KIND_ITEM: {   /* ITEM_BLOCK */
         PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
         u8 content = mContentType;
         (this->*tbl[content][0])();
         break;
     }
-    case 2: {   /* VS_ITEM_BLOCK */
+    case BLOCK_KIND_VS_ITEM: {   /* VS_ITEM_BLOCK */
         PMF (*tbl)[4] = sHatenaBlockVsPrizeSpawners;
         u8 content = mContentType;
         if (ch >= 4) ch = 0;
         (this->*tbl[content][ch])();
         break;
     }
-    case 0:     /* HATENA_BLOCK */
+    case BLOCK_KIND_HATENA:     /* HATENA_BLOCK */
         if (SaveData::HasPlayerLostCap() == 0 || gCurrentSublevel == SUBLEVEL_HABATAKE) {
             PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
             u8 content = mContentType;
@@ -752,19 +761,19 @@ void daObjHatenaBlock_c::UpdateBouncing() {
             SpawnPrizeBobOmb();
         }
         break;
-    case 3:     /* CAP_BLOCK_M: character 0 */
+    case BLOCK_KIND_CAP_M:     /* CAP_BLOCK_M: character 0 */
         if (SaveData::HasPlayerLostCap() == 0)
             SpawnPrizeMarioCap(0, 0x12);
         else
             SpawnPrizeBobOmb();
         break;
-    case 5:     /* CAP_BLOCK_L: character 1 */
+    case BLOCK_KIND_CAP_L:     /* CAP_BLOCK_L: character 1 */
         if (SaveData::HasPlayerLostCap() == 0)
             SpawnPrizeMarioCap(1, 0x12);
         else
             SpawnPrizeBobOmb();
         break;
-    case 4:     /* CAP_BLOCK_W: character 2 */
+    case BLOCK_KIND_CAP_W:     /* CAP_BLOCK_W: character 2 */
         if (SaveData::HasPlayerLostCap() == 0)
             SpawnPrizeMarioCap(2, 0x12);
         else

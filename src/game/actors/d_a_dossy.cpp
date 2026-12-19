@@ -63,6 +63,11 @@ enum daDossy_c_AssetId {
 #define HEAD_UP_STEP_RAISE 0
 #define HEAD_UP_STEP_WAIT_RIDER 1
 
+/* mClsnState: which collider the player stood on this frame. */
+#define CLSN_STATE_NONE 0
+#define CLSN_STATE_BODY 1
+#define CLSN_STATE_HEAD 2
+
 /* sDossyStates indices: the state mState holds. */
 #define STATE_SWIM 0
 
@@ -133,7 +138,7 @@ daDossyCap_c *daDossyCap_c_classInit(void) {
 }
 
 int daDossyCap_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 #pragma long_calls on
@@ -151,7 +156,7 @@ void daDossy_c::HeadStoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *o
 void daDossy_c::OnBodyStoodOn(dActor_c *other) {
     BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
-        mClsnState = 1;
+        mClsnState = CLSN_STATE_BODY;
         mClsnPlayer = other;
     }
 }
@@ -159,7 +164,7 @@ void daDossy_c::OnBodyStoodOn(dActor_c *other) {
 void daDossy_c::OnHeadStoodOn(dActor_c *other) {
     BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
-        mClsnState = 2;
+        mClsnState = CLSN_STATE_HEAD;
         mClsnPlayer = other;
     }
 }
@@ -209,7 +214,7 @@ int daDossy_c::InitResources() {
     mCylClsn2.Init(this, offset, FX32_CONST(96), FX32_CONST(432), DCC_CHAR_MOVEMENT, DCC_PLAYER);
     mHomePos = mPos;
     mStateTimer = 0;
-    mClsnState = 0;
+    mClsnState = CLSN_STATE_NONE;
     mClsnPlayer = 0;
     mRider = 0;
     mPushDownHeight = mSinkHeight = 0;
@@ -281,7 +286,7 @@ int daDossy_c::Behavior() {
     int neck;
     int neckReach;
 
-    if (mClsnState != 0)
+    if (mClsnState != CLSN_STATE_NONE)
         ApproachLinear(mSinkHeight, 0xa000, 0x1000);
     else
         ApproachLinear(mSinkHeight, 0, 0x1000);
@@ -320,7 +325,7 @@ int daDossy_c::Behavior() {
     UpdateModelMatrix();
     UpdatePlatformMatrices();
     UpdatePlatformClsn();
-    mClsnState = 0;
+    mClsnState = CLSN_STATE_NONE;
     mClsnPlayer = 0;
     return 1;
 }
@@ -506,11 +511,11 @@ void daDossy_c::UpdateHeadDown() {
     DecIfAbove0_Short(&mRideCooldown);
 
     if (mClsnPlayer != 0) {
-        if (mClsnState == 2 && mRideCooldown == 0) {
+        if (mClsnState == CLSN_STATE_HEAD && mRideCooldown == 0) {
             if (mCap == 0 || mCap->IsRealCap() == 0) {
                 playerPos = mClsnPlayer->mPos;
                 if (playerPos.y >= mHomePos.y && Vec3_HorzDist(&playerPos, &mHomePos) < FX32_CONST(136) &&
-                    ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
+                    ((daPly_c *)mClsnPlayer)->SetNoControlState(PLAYER_NOCTRL_WATCH_EVENT, -1, 0) != 0) {
                     mState++;
                     mStateState = HEAD_UP_STEP_RAISE;
                     mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
@@ -544,7 +549,7 @@ void daDossy_c::UpdateHeadUp() {
         return;
     case HEAD_UP_STEP_WAIT_RIDER:
         if (mRider != 0) {
-            if (((daPly_c *)mRider)->IsInNoControlKind(5) != 0)
+            if (((daPly_c *)mRider)->IsInNoControlKind(PLAYER_NOCTRL_WATCH_EVENT) != 0)
                 return;
         }
         mState = STATE_SWIM;
@@ -589,7 +594,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
     if (id != 0 && (this->mdCcAc_c.hitFlags & DCC_PLAYER)) {
         player = (daPly_c *)dActor_c::FindWithID(id);
         if (player != 0) {
-            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(5) == 0) {
+            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(PLAYER_NOCTRL_WATCH_EVENT) == 0) {
                 Vector3 *playerPos = &player->mPos;
                 Vector3 pos = *playerPos;
                 int idx = (u16)player->mAngle.y >> 4;

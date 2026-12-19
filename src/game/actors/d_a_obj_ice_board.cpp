@@ -91,7 +91,7 @@ int daObjIceBoard_c::CleanupResources() {
 void daObjIceBoard_c::OnGroundPounded(dActor_c &other) {
     if (&other == 0)
         return;
-    if (other.param1 != 2)
+    if (other.param1 != PLAYER_CHAR_WARIO)
         return;
     Kill();
 }

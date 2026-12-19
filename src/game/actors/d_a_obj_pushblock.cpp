@@ -244,7 +244,7 @@ void daObjPushblock_c::OnPushed(dActor_c &other) {
     dActor_c *pusher = &other;
     if (pusher != 0) {
         mPrevAngle.y = pusher->mAngle.y;
-        if (pusher->param1 == 2)
+        if (pusher->param1 == PLAYER_CHAR_WARIO)
             mHorzSpeed = FX32_CONST(8);
         else
             mHorzSpeed = FX32_CONST(4);

@@ -370,7 +370,7 @@ void daObjKey_c::StateFlyToCenter()
                     mStep++;
                     mStateTimer = 0;
                     mdCcAcPos_c.flags &= ~CC_DISABLED;
-                    cam->mFlags &= ~8;
+                    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                     mFlags &= ~FLAG_CAM_TAKEOVER;
                     gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
                 }
@@ -522,7 +522,7 @@ void daObjKey_c::StateStarJump()
             return;
         cam->SetLookAt(mSavedCamLookAt);
         cam->SetPos(mSavedCamPos);
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         mFlags &= ~FLAG_CAM_TAKEOVER;
         gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
         mStep++;
@@ -612,7 +612,7 @@ void daObjKey_c::StateDrop()
             return;
         cam->SetLookAt(mSavedCamLookAt);
         cam->SetPos(mSavedCamPos);
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         mFlags &= ~FLAG_CAM_TAKEOVER;
         gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
         mStep++;
@@ -658,10 +658,10 @@ void daObjKey_c::StartCollect(daPly_c &p) {
     gSaveBlock.file.flags1 |= (2 << mState);
 
     if (mState <= 1) {
-        player->SetNoControlState(3, -1, 0);
+        player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
         Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
     } else if (mState != KEY_KIND_STAR) {
-        player->SetNoControlState(3, -1, 0);
+        player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
         Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
     }
 
@@ -688,7 +688,7 @@ void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 s32 daObjKey_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 void daObjKey_c::UpdateModelTransform()

@@ -735,9 +735,9 @@ void daOts_c::CheckFloorDeath() {
         tail().mFloorY = rg.clsnY;
         if (this->mPos.y <= rg.clsnY + FX32_CONST(20)) {
             int r = rg.surface.clps.GetSurfaceType();
-            if (r == 4 || r == 5 || r == 0x13) {
+            if (r == SURFACE_TYPE_DEATH_PIT || r == SURFACE_TYPE_SAFE_PIT || r == SURFACE_TYPE_WIND) {
                 tail().mState = STATE_REMOVE;
-            } else if (r == 1) {
+            } else if (r == SURFACE_TYPE_LAVA) {
                 tail().mState = STATE_DYING;
                 this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimDeath]->filePtr, ANIM_LOOP,
                                         kAnimSpeedNormal, 0);

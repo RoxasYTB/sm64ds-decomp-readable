@@ -448,7 +448,7 @@ void daHanachan_c::StateMoveStartMain() {
                         mVertAccel = -FX32_CONST(4);
                     }
                 }
-                gCamera->mFlags &= ~8;
+                gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                 mDriveCamera = 0;
                 SetState(STATE_MOVE);
             }
@@ -968,7 +968,7 @@ int daHanachan_c::InitResources() {
     s32 j;
 
     mStarID = param1;
-    if (mStarID == 0xFF) {
+    if (mStarID == STAR_ID_NONE) {
         mStarID = 0;
     }
     mStarTrackID = TrackStar(mStarID, 2);
@@ -977,7 +977,7 @@ int daHanachan_c::InitResources() {
     cyl1 = &mdCc_cs1[0];
     cyl2 = &mdCc_cs2[0];
     cyl1Height = FX32_CONST(120);
-    cyl1Flags = 0x200000;
+    cyl1Flags = DCC_ENEMY;
     cyl2Height = FX32_CONST(50);
     one = 1;
     /* These three start at this and step by one element. Measured:

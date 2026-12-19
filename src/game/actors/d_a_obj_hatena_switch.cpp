@@ -120,7 +120,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
 
     BCA_File *anim = dExtFrameCtrl_c::LoadFile(gHatenaSwitchAnimationFile);
     mAnmModel.SetAnim(anim, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.SetFlags(0x40000000);
+    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mAnmModel.speed = FX32_ONE;
     UpdateModelTransform();
 
@@ -132,7 +132,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
 
     mStaticMeshCollider.SetStoodOnCallback(&daObjHatenaSwitch_c::AfterClsnCallback);
 
-    if (gSaveBlock.file.flags1 & 0x80000000) {
+    if (gSaveBlock.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED) {
         mActiveMeshCollider = &mMovingMeshCollider;
         mAnmModel.currFrame = mAnmModel.GetFrameCount() << 12;
         mAnmModel.Advance();
@@ -201,7 +201,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 if (mActiveMeshCollider->IsEnabled() != 0)
                     mActiveMeshCollider->Disable();
                 mActiveMeshCollider = &mMovingMeshCollider;
-                gSaveBlock.file.flags1 |= 0x80000000;
+                gSaveBlock.file.flags1 |= FILE_FLAGS1_QUESTION_SWITCH_PRESSED;
                 {
                     Vector3 position(mPos.x, mPos.y + FX32_CONST(100), mPos.z);
                     Particle::System::NewSimple(kPtclHatenaSwitchPressA, position.x, position.y,
@@ -219,7 +219,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
         }
     }
 
-    if ((gSaveBlock.file.flags1 & 0x80000000) == 0)
+    if ((gSaveBlock.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED) == 0)
         mActiveMeshCollider = &mStaticMeshCollider;
 
     if (UpdateClsnState() == 0) {

@@ -89,7 +89,7 @@ daYurei_Mucho_c *daYurei_Mucho_c_classInit(void) {
 /* dActor_c vtable slot 18. */
 s32 daYurei_Mucho_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -123,7 +123,7 @@ int daYurei_Mucho_c::InitResources()
     mdCcAc_c.Init(this, FX32_CONST(56), FX32_CONST(126), DCC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, FX32_CONST(70), 0, 0, 0);
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 1;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -503,19 +503,19 @@ void daYurei_Mucho_c::HandleCollision() {
     if (p == 0) return;
     flags = mdCcAc_c.hitFlags;
 
-    if (flags & 0x40000) {
+    if (flags & DCC_FIRE) {
         mDeathState = ENEMY_DEATH_FIRE;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x2400) {
+    if (flags & (DCC_DIVE | DCC_EGG)) {
         mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x4380) {
+    if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EXPLOSION)) {
         mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
@@ -526,7 +526,7 @@ void daYurei_Mucho_c::HandleCollision() {
         ChangeState(&sBumpedState);
         return;
     }
-    if (flags & 0x10) {
+    if (flags & DCC_MEGA_CHARACTER) {
         v.x = -0x2000;
         v.y = 0;
         v.z = 0;
@@ -534,13 +534,13 @@ void daYurei_Mucho_c::HandleCollision() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x40) {
+    if (flags & DCC_PUNCH) {
         mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
-    if (flags & 0x20) {
+    if (flags & DCC_GROUND_POUND) {
         mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);

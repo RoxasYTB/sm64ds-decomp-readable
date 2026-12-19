@@ -177,7 +177,7 @@ int daC_Jugem_c::StateIntroMain() {
     mTimer++;
     if (mTimer > 100) {
         if (Sound::PlaySub(NCS_BGM_WAKEUP, 0x7f, 0, 0x7222, false) != 0) {
-            cam->mFlags &= ~8;
+            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             mHorzSpeed = 0;
             mTimer = 0;
             mAuxCounter = 0;
@@ -535,23 +535,23 @@ int daC_Jugem_c::StateTalkMain()
     ApproachLinear(mAngle.y, HorzAngleToCPlayer(), 0x800);
     switch (mTalkStep) {
     case 0:
-        mTalkPlayer->mStateFlags |= 0x400;
+        mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
         if (mTalkPlayer->ShowMessage(*this, 0x182, &mPos, 1, 0) == 1) {
             mTalkStep += 1;
         }
         break;
     case 1:
-        if (gMsgState == 7) { mTalkStep += 1; }
+        if (gMsgState == MSG_STATE_WAIT_PAGE) { mTalkStep += 1; }
         break;
     case 2:
-        if (gMsgState == 7)
+        if (gMsgState == MSG_STATE_WAIT_PAGE)
             break;
         Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;
     case 3:
-        if (gMsgState == 9) { mTalkStep += 1; }
+        if (gMsgState == MSG_STATE_CLOSED) { mTalkStep += 1; }
         break;
     case 4:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD)
@@ -564,7 +564,7 @@ int daC_Jugem_c::StateTalkMain()
 int daC_Jugem_c::StateTalkInit()
 {
     SaveBlock *save = &gSaveBlock;
-    save->file.flags2 |= 0x20000;
+    save->file.flags2 |= FILE_FLAGS2_LAKITU_TALK_DONE;
     mTalkStep = 0;
     return 1;
 }
@@ -631,8 +631,8 @@ int daC_Jugem_c::StateHiddenMain()
     if (p != 0) {
         /* Measured: copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
         VecFx32 v = *(VecFx32 *)&p->mPos;
-        if ((gSaveBlock.file.flags2 & 0x10000) != 0 && v.z > -FX32_CONST(40) &&
-            p->SetNoControlState(0x12, -1, 0) != 0) {
+        if ((gSaveBlock.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40) &&
+            p->SetNoControlState(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
             p->mStateTarget = mPos;
             *(VecFx32 *)&mPos = v;
             mPos.x -= FX32_CONST(1000);
