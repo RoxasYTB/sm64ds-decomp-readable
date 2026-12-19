@@ -185,6 +185,26 @@ struct Flags3eb {
 
 #define CAP_TIMER(cap) ((cap)->mStateTimer)
 
+/* mType is param1's low byte; mIconKind is CAP_ICON_NONE when the cap
+   registers no dCapIcon_c. */
+#define CAP_PARAM_TYPE_MASK 0xff
+#define CAP_ICON_NONE 0xff
+
+/* The other mType values, by the state InitResources enters (see the top;
+   the header's enum names 4, 6..9 and 19). 5, 11 and 16..18 slide as well. */
+#define TYPE_WAIT 0
+#define TYPE_TIMED_WAIT 1
+#define TYPE_TOUCH_WAIT 2
+#define TYPE_TIMED_WAIT2 3
+#define TYPE_ANIM 10                 /* plays its anim beside the player */
+#define TYPE_FALL 12
+#define TYPE_DORMANT 13
+#define TYPE_RESPAWNING_LARGE 14     /* rewritten to TYPE_RESPAWNING */
+#define TYPE_FIRST_CHANGE 15         /* the first-change anims */
+#define TYPE_ENDING_A 20             /* 20..22: the ending's cap-off anims */
+#define TYPE_ENDING_B 21
+#define TYPE_ENDING_C 22
+
 /* mCarryMatrix: the actor carrying the cap sets it (daMky_c stores its
  * mCapMtx there for the cap it spawns); this file only tests it and clears
  * it. While it is non-null, UpdateMatrix copies it into the model matrix
@@ -297,7 +317,7 @@ int daObjMarioCap_c::InitResources()
     int flag;   /* 1 only for type 17: the cap-bank bit passed to the icon */
     unsigned char v;
 
-    mType = param1 & 0xff;
+    mType = param1 & CAP_PARAM_TYPE_MASK;
     mModelIndex = (param1 >> 8) & 0xf;
     mIconKind = (param1 >> 0xc) & 0xf;
 
@@ -308,7 +328,7 @@ int daObjMarioCap_c::InitResources()
         return 0;
 
     /* Types 17 and 4 accept icon kinds 0..2; every other type only 0..1. */
-    if (mType == 0x11 || mType == 4) {
+    if (mType == 0x11 || mType == TYPE_RESPAWNING) {
         if (mIconKind > 2)
             mIconKind = 0;
     } else {
@@ -320,14 +340,14 @@ int daObjMarioCap_c::InitResources()
        set. Type 15 and types 20..22 load their own sets, every other type the
        pair at the bottom. */
     switch (mType) {
-    case 0xf:
+    case TYPE_FIRST_CHANGE:
         dExtFrameCtrl_c::LoadFile(gMarioCapWFirstChangeAnimationFile);
         dExtFrameCtrl_c::LoadFile(gMarioCapLFirstChangeAnimationFile);
         dExtFrameCtrl_c::LoadFile(gMarioCapMFirstChangeAnimationFile);
         break;
-    case 0x14:
-    case 0x15:
-    case 0x16:
+    case TYPE_ENDING_A:
+    case TYPE_ENDING_B:
+    case TYPE_ENDING_C:
         dExtFrameCtrl_c::LoadFile(gMarioCapEdMCapOffAnimationFile);
         dExtFrameCtrl_c::LoadFile(gMarioCapEdLCapOffAnimationFile);
         dExtFrameCtrl_c::LoadFile(gMarioCapEdWCapOffAnimationFile);
@@ -376,51 +396,51 @@ int daObjMarioCap_c::InitResources()
     switch (mType) {
     default:
         break;
-    case 0:
+    case TYPE_WAIT:
         mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
         mIconKind = 4;
         EnterState(&sMarioCapWaitState);
         break;
-    case 1:
-        mIconKind = 0xff;
+    case TYPE_TIMED_WAIT:
+        mIconKind = CAP_ICON_NONE;
         EnterState(&sMarioCapTimedWaitState);
         break;
-    case 2:
+    case TYPE_TOUCH_WAIT:
         mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
         mIconKind = 4;
         EnterState(&sMarioCapTouchWaitState);
         break;
-    case 3:
-        mIconKind = 0xff;
+    case TYPE_TIMED_WAIT2:
+        mIconKind = CAP_ICON_NONE;
         EnterState(&sMarioCapTimedWait2State);
         break;
     case TYPE_START_TAKEN:
-        mIconKind = 0xff;
+        mIconKind = CAP_ICON_NONE;
         mPlayer = ClosestPlayer();
         EnterState(&sMarioCapTakenState);
         mTakenStep = 1;
         break;
-    case 20:
-    case 21:
-    case 22:
+    case TYPE_ENDING_A:
+    case TYPE_ENDING_B:
+    case TYPE_ENDING_C:
         /* These three run the render-matrix update once here before entering
            the animation state they share with 10 and 15. */
         UpdateMatrix();
         /* fallthrough */
-    case 10:
-    case 15:
-        mIconKind = 0xff;
+    case TYPE_ANIM:
+    case TYPE_FIRST_CHANGE:
+        mIconKind = CAP_ICON_NONE;
         EnterState(&sMarioCapAnimState);
         break;
-    case 12:
+    case TYPE_FALL:
         mIconKind = 4;
         EnterState(&sMarioCapFallState);
         break;
-    case 13:
+    case TYPE_DORMANT:
         mIconKind = 4;
         EnterState(&sMarioCapDormantState);
         break;
-    case 14:
+    case TYPE_RESPAWNING_LARGE:
         mIconKind = 2;
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
@@ -438,7 +458,7 @@ int daObjMarioCap_c::InitResources()
     case TYPE_VANISH_LUIGI_B:
     case TYPE_METAL_WARIO_A:
     case TYPE_METAL_WARIO_B:
-        mIconKind = 0xff;
+        mIconKind = CAP_ICON_NONE;
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
         EnterState(&sMarioCapSlideState);
@@ -462,7 +482,7 @@ int daObjMarioCap_c::InitResources()
 
     /* Register with the cap-icon list for this character; flag is the
        cap-bank bit. */
-    if (mIconKind != 0xff) {
+    if (mIconKind != CAP_ICON_NONE) {
         if (flag != 0)
             v = 1;
         else
@@ -486,7 +506,7 @@ int daObjMarioCap_c::InitResources()
  * the site), and the collider refresh. Always returns 1. */
 int daObjMarioCap_c::Behavior()
 {
-    if (mIconKind != 0xff) {
+    if (mIconKind != CAP_ICON_NONE) {
         if (((Flags3eb *)&mCapIcon.mFlags)->real == 0) {
             mDormant = 1;
         } else if (mDormant == 1) {
@@ -507,7 +527,7 @@ int daObjMarioCap_c::Behavior()
 
     /* Pop-in: the target eases from 2.0 to 1.0 by 0.125 a frame, the scale
        follows it by 0.25 a frame, and the cap moves and collides meanwhile. */
-    if (mIconKind != 0xff && mPopIn != 0) {
+    if (mIconKind != CAP_ICON_NONE && mPopIn != 0) {
         ApproachLinear(mPopScale, 0x1000, 0x200);
         ApproachLinear(mScale.x, mPopScale, 0x400);
         mScale.z = mScale.x;
@@ -583,7 +603,7 @@ int daObjMarioCap_c::Render()
 /* Takes the cap off the cap-icon list, if it was on it. */
 void daObjMarioCap_c::OnPendingDestroy()
 {
-    if (mIconKind == 0xff)
+    if (mIconKind == CAP_ICON_NONE)
         return;
     mCapIcon.Unlink();
 }
@@ -596,14 +616,14 @@ int daObjMarioCap_c::CleanupResources() {
         return 1;
     sMarioCapModelFiles[i]->Release();
     switch (mType) {
-    case 0xf:
+    case TYPE_FIRST_CHANGE:
         gMarioCapWFirstChangeAnimationFile.Release();
         gMarioCapLFirstChangeAnimationFile.Release();
         gMarioCapMFirstChangeAnimationFile.Release();
         break;
-    case 0x14:
-    case 0x15:
-    case 0x16:
+    case TYPE_ENDING_A:
+    case TYPE_ENDING_B:
+    case TYPE_ENDING_C:
         gMarioCapEdMCapOffAnimationFile.Release();
         gMarioCapEdLCapOffAnimationFile.Release();
         gMarioCapEdWCapOffAnimationFile.Release();
@@ -630,7 +650,7 @@ int daObjMarioCap_c::CleanupResources() {
    overrides on this tree use 0 for "refuse the bite"; what 4 selects is not
    recovered here. */
 s32 daObjMarioCap_c::OnYoshiTryEat() {
-  if (mType == 2) return YOSHI_EAT_NONE;
+  if (mType == TYPE_TOUCH_WAIT) return YOSHI_EAT_NONE;
   return YOSHI_EAT_SWALLOW;
 }
 
@@ -1113,7 +1133,7 @@ int daObjMarioCap_c::Taken() {
 
     if (mAnimStarted == 1) {
         if (mAnmModel.Finished() != 0) {
-            if (mType == 4) {
+            if (mType == TYPE_RESPAWNING) {
                 dActor_c::Spawn(kActorMarioCap, param1, mHomePos, 0, mAreaId, -1);
             }
             MarkForDestruction();
@@ -1186,7 +1206,7 @@ int daObjMarioCap_c::Anim()
     short* sp;
     int* ip;
 
-    if (mType == 0xa || mType == 0xf) {
+    if (mType == TYPE_ANIM || mType == TYPE_FIRST_CHANGE) {
         if (mPlayer != 0) {
             sp = &mPlayer->mAngle.x;
             mPrevAngle.x = sp[0];

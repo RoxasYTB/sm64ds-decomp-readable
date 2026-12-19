@@ -2101,7 +2101,7 @@ int daIwante_c::BodyTalkExecute() {
                 Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
             }
 
-            mTalkPlayer->mStateFlags |= 0x400;
+            mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
             Message::PrepareTalk();
             if (mTalkPlayer->ShowMessage(*this, msgid, &out, 0, 0) == 1) {
                 mStateWork1 = 1;

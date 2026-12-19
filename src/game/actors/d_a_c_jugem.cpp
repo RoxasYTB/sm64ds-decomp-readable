@@ -535,7 +535,7 @@ int daC_Jugem_c::StateTalkMain()
     ApproachLinear(mAngle.y, HorzAngleToCPlayer(), 0x800);
     switch (mTalkStep) {
     case 0:
-        mTalkPlayer->mStateFlags |= 0x400;
+        mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
         if (mTalkPlayer->ShowMessage(*this, 0x182, &mPos, 1, 0) == 1) {
             mTalkStep += 1;
         }
