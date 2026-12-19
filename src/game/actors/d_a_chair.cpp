@@ -60,6 +60,22 @@ enum ChairSfxId {
     kSfxHop = 0x5d,    /* State2: hop timer expires, aims at the player */
 };
 
+#define CHAIR_SHADOW_ALPHA 0xf
+#define CHAIR_TIP_START_LEFT 0xfa24 /* -0x5dc as an unsigned 16-bit value */
+#define CHAIR_TIP_START_RIGHT 0x5dc
+#define CHAIR_WOBBLE_PERIOD_BIT 8 /* mStateTimer bit that alternates the wobble direction */
+#define CHAIR_WOBBLE_STEP 4
+#define CHAIR_WOBBLE_ANGLE 0x32 /* wobble angle per wobble step */
+#define CHAIR_WOBBLE_FRAMES 30
+#define CHAIR_STATE_VALUE2_START 0xc8
+#define CHAIR_ACTION_FRAMES 40
+#define CHAIR_WINDUP_END 70
+#define CHAIR_WINDUP_RISE_END 50 /* mSpeed.y is 6.0 before this frame, 0 after */
+#define CHAIR_SPIN_FRAMES 20
+#define CHAIR_SPIN_STEP 0x2710
+#define CHAIR_OFFSET_SCALE 0x50
+#define CHAIR_LIFT_SCALE 0x28
+
 /* local extern: arm9 C helpers with no shared header yet. Vec3_Sub takes the
    shared Vector3 interface; this TU keeps NitroSDK VecFx32 views. */
 extern "C" {
@@ -129,7 +145,7 @@ void daChair_c::UpdateModel() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mHomePos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(50), FX32_CONST(30), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(50), FX32_CONST(30), CHAIR_SHADOW_ALPHA);
 }
 
 void daChair_c::Break() {
@@ -194,8 +210,8 @@ void daChair_c::State1() {
         targetPos.z = av->z;
         if (Vec3_Dist(&mPos, &targetPos) >= FX32_CONST(250))
             return;
-        delta = (Vec3_HorzAngle(&mPos, &targetPos) - mAngle.y + 0x2000);
-        if (delta & 0x4000) {
+        delta = (Vec3_HorzAngle(&mPos, &targetPos) - mAngle.y + DEG(45));
+        if (delta & 0x4000) /* bit 14 of the angle: 90-degree steps */ {
             mTrackedAngle = &mAngle.z;
             if (delta > 0)
                 mTargetAngle = DEG(90);
@@ -209,9 +225,9 @@ void daChair_c::State1() {
                 mTargetAngle = -DEG(90);
         }
         if (mTargetAngle < 0)
-            mStateValue0 = 0xfa24;
+            mStateValue0 = CHAIR_TIP_START_LEFT;
         else
-            mStateValue0 = 0x5dc;
+            mStateValue0 = CHAIR_TIP_START_RIGHT;
         mState = CHAIR_STATE_TIP_OVER;
         return;
     }
@@ -227,29 +243,29 @@ void daChair_c::State1() {
     }
 
     mStateTimer++;
-    if (mStateTimer & 8) {
+    if (mStateTimer & CHAIR_WOBBLE_PERIOD_BIT) {
         if (mAngle.x >= 0) {
-            wobble = -4;
+            wobble = -CHAIR_WOBBLE_STEP;
         } else {
             PlayBank3SoundAt(kSfxWobble, &mCamSpacePos);
-            wobble = 4;
+            wobble = CHAIR_WOBBLE_STEP;
         }
         mPos.x -= wobble << 12;
         mPos.z -= wobble << 12;
-        mAngle.z = (wobble * 0x32);
+        mAngle.z = (wobble * CHAIR_WOBBLE_ANGLE);
         mAngle.x = mAngle.z;
     } else {
         mAngle.z = 0;
         mAngle.x = mAngle.z;
     }
 
-    if (mStateTimer < 30)
+    if (mStateTimer < CHAIR_WOBBLE_FRAMES)
         return;
     mState = CHAIR_STATE_LAUNCH;
     mStateValue0 = 0;
     mStateValue1 = 0;
-    mStateValue2 = 0xc8;
-    mActionTimer = 40;
+    mStateValue2 = CHAIR_STATE_VALUE2_START;
+    mActionTimer = CHAIR_ACTION_FRAMES;
     mStateTimer = 0;
 }
 
@@ -257,14 +273,14 @@ void daChair_c::State2() {
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     mStateTimer++;
 
-    if (mStateTimer <= 70) {
-        if (mStateTimer < 50)
+    if (mStateTimer <= CHAIR_WINDUP_END) {
+        if (mStateTimer < CHAIR_WINDUP_RISE_END)
             mSpeed.y = FX32_CONST(6);
         else
             mSpeed.y = 0;
-        ApproachStateValue(&mAngle.x, &mStateValue0, -0xfa0, 0xc8, 0x14, 2);
-        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0, 0x14, 1);
-        if (mStateTimer == 70)
+        ApproachStateValue(&mAngle.x, &mStateValue0, -0xfa0, 0xc8, 0x14, 2); /* the last four arguments of ApproachStateValue are tuning values */
+        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0, 0x14, 1); /* the last four arguments of ApproachStateValue are tuning values */
+        if (mStateTimer == CHAIR_WINDUP_END)
             PlayBank3SoundAt(kSfxWindup, &mCamSpacePos);
     } else {
         if (mActionTimer != 0) {
@@ -289,13 +305,13 @@ void daChair_c::State2() {
                 mPrevAngle.y = cstd::atan2(diff.x, diff.z);
                 mPrevAngle.x = cstd::atan2(diff.y, Vec3_HorzLen(&diff)) * -1;
                 /* mSpeed.x / mSpeed.z: lateral velocity beside mSpeed.y. */
-                reach = FX_MUL(FX_CosIdx((u16)mPrevAngle.x >> 4), 0x32000);
+                reach = FX_MUL(FX_CosIdx((u16)mPrevAngle.x >> 4), FX32_CONST(50));
                 mSpeed.x = FX_MUL(reach, FX_SinIdx((u16)mPrevAngle.y >> 4));
-                mSpeed.y = FX_MUL(FX_SinIdx((u16)mPrevAngle.x >> 4), -0x32000);
+                mSpeed.y = FX_MUL(FX_SinIdx((u16)mPrevAngle.x >> 4), -FX32_CONST(50));
                 mSpeed.z = FX_MUL(reach, FX_CosIdx((u16)mPrevAngle.y >> 4));
             } else {
-                if (mActionTimer > 20) {
-                    mAngle.y += 0x2710;
+                if (mActionTimer > CHAIR_SPIN_FRAMES) {
+                    mAngle.y += CHAIR_SPIN_STEP;
                 }
             }
         } else {
@@ -305,7 +321,7 @@ void daChair_c::State2() {
                 dBgPi *wall = mWithMeshClsn.GetWallResult();
                 VecFx32 normal;
                 wall->surface.CopyNormalTo((Vector3 &)normal);
-                if (GetSubtraction(mPrevAngle.y, cstd::atan2(normal.x, normal.z)) > 0x4000)
+                if (GetSubtraction(mPrevAngle.y, cstd::atan2(normal.x, normal.z)) > DEG(90))
                     Break();
             }
         }
@@ -334,7 +350,7 @@ void daChair_c::State2() {
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
-            ((daPly_c *)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+            ((daPly_c *)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
         }
     }
 }
@@ -347,12 +363,12 @@ void daChair_c::State3() {
     s16 wrapped;
     int offset;
 
-    ApproachStateValue(tracked, &mStateValue0, mTargetAngle, 0xfa0, 0x14, 2);
+    ApproachStateValue(tracked, &mStateValue0, mTargetAngle, 0xfa0, 0x14, 2); /* the last four arguments of ApproachStateValue are tuning values */
     angle = AngleDiff(*mTrackedAngle, 0);
     ip = mTrackedAngle;
     sample = FX_SinIdx((u16)*ip >> 4);
     wrapped = angle;
-    offset = sample * 0x50;
+    offset = sample * CHAIR_OFFSET_SCALE;
     if (ip != &mAngle.x) {
         mClsnOffset.x = -offset;
         mClsnOffset.y = 0;
@@ -362,13 +378,13 @@ void daChair_c::State3() {
         mClsnOffset.y = 0;
         mClsnOffset.z = offset;
     }
-    if (wrapped >= 0x4000) {
-        s16 past = (wrapped - 0x4000);
+    if (wrapped >= DEG(90)) {
+        s16 past = (wrapped - DEG(90));
         s16 tip = FX_SinIdx((u16)past >> 4);
-        mPos.y = tip * 0x28 + (mHomePos.y + FX32_CONST(40));
+        mPos.y = tip * CHAIR_LIFT_SCALE + (mHomePos.y + FX32_CONST(40));
     } else {
         s16 tip = FX_SinIdx((u16)wrapped >> 4);
-        mPos.y = tip * 0x28 + mHomePos.y;
+        mPos.y = tip * CHAIR_LIFT_SCALE + mHomePos.y;
     }
 }
 
