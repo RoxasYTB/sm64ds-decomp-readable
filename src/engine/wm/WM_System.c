@@ -19,6 +19,10 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+#define WM_BUF_ALIGN_MASK 0x01f /* the system buffer must be 32-byte aligned */
+#define WM_ARG_WORD_BYTES 4     /* bytes per argument word of the variadic command list */
+#define WM_SEQNO_INIT     0xffff /* the seqNo of the port callback before any packet */
+
 typedef int BOOL;
 #define FALSE 0
 #define NULL 0
@@ -83,7 +87,7 @@ WMErrCode WM_Init(void *wmSysBuf, u16 dmaNo) {
         wmInitialized = 0;
         return WM_ERRCODE_INVALID_PARAM;
     }
-    if ((u32)wmSysBuf & 0x01f) {
+    if ((u32)wmSysBuf & WM_BUF_ALIGN_MASK) {
         wmInitialized = 0;
         return WM_ERRCODE_INVALID_PARAM;
     }
@@ -169,9 +173,9 @@ WMErrCode WM_SendCommand(WMApiid id, u16 paramNum, ...) {
     }
 
     *(u16 *)tmpAddr = (u16)id;
-    vlist = (char *)(((u32)&paramNum) & ~3) + 4;
+    vlist = (char *)(((u32)&paramNum) & ~(WM_ARG_WORD_BYTES - 1)) + WM_ARG_WORD_BYTES;
     for (i = 0; i < paramNum; i++)
-        *(tmpAddr + i + 1) = *(u32 *)((vlist += 4) - 4);
+        *(tmpAddr + i + 1) = *(u32 *)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
 
     DC_StoreRange(tmpAddr, WM_FIFO_BUF_SIZE);
     result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)tmpAddr, FALSE);
@@ -200,7 +204,7 @@ WMErrCode WMi_CheckIdle(void) {
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
-    DC_InvalidateRange(&(wm9buf->status->state), 2);
+    DC_InvalidateRange(&(wm9buf->status->state), sizeof(u16));
     if ((wm9buf->status->state == WM_STATE_READY) || (wm9buf->status->state == WM_STATE_STOP))
         return WM_ERRCODE_ILLEGAL_STATE;
 
@@ -219,13 +223,13 @@ WMErrCode WM_CheckStateEx(s32 paramNum, ...) {
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
-    DC_InvalidateRange(&(wm9buf->status->state), 2);
+    DC_InvalidateRange(&(wm9buf->status->state), sizeof(u16));
     now = wm9buf->status->state;
 
     result = WM_ERRCODE_ILLEGAL_STATE;
-    vlist = (char *)(((u32)&paramNum) & ~3) + 4;
+    vlist = (char *)(((u32)&paramNum) & ~(WM_ARG_WORD_BYTES - 1)) + WM_ARG_WORD_BYTES;
     for (; paramNum; paramNum--) {
-        temp = *(u32 *)((vlist += 4) - 4);
+        temp = *(u32 *)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
         if (temp == now)
             result = WM_ERRCODE_SUCCESS;
     }
@@ -310,7 +314,7 @@ static void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err) {
                 cb_Port.data = NULL;
                 cb_Port.length = 0;
                 cb_Port.aid = aid;
-                cb_Port.seqNo = 0xffff;
+                cb_Port.seqNo = WM_SEQNO_INIT;
                 MI_CpuCopy16(macAddress, cb_Port.macAddress, WM_SIZE_MACADDR);
 
                 for (iPort = 0; iPort < WM_NUM_OF_PORT; iPort++) {

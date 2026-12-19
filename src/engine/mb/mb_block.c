@@ -8,6 +8,12 @@
 #include "private/mb_common.h"
 #include "private/mb_comm_child_block_header.h"
 
+#define MB_BYTE_MASK         0xff
+#define MB_HIGH_BYTE_MASK    0xff00
+#define MB_PIECE_HEADER_SIZE 3 /* bytes in front of the piece data in a received file-request packet */
+#define MB_REQ_HEADER_SIZE   2 /* a child file-request packet: the type byte and the piece number */
+#define MB_U16_HEADER_SIZE   3 /* a child packet carrying a u16 request: the type byte and its two bytes */
+
 typedef struct MBCommParentBlockHeader {
     u8 type;
     u8 pad1[1];
@@ -37,7 +43,7 @@ int MBi_ReceiveRequestDataPiece(u8 *a0, int idx) {
     }
     {
         int stride = g->common.req_data_piece_size;
-        MI_CpuCopy8(a0 + 3, row + (piece * stride), stride);
+        MI_CpuCopy8(a0 + MB_PIECE_HEADER_SIZE, row + (piece * stride), stride);
     }
     (g->req_data_buf.data_bmp)[i] |= 1u << piece;
     {
@@ -51,9 +57,9 @@ int MBi_ReceiveRequestDataPiece(u8 *a0, int idx) {
             do {
                 if ((1u << j) & bits) {
                     found++;
-                    found &= 0xff;
+                    found &= MB_BYTE_MASK;
                 }
-                j = (j + 1) & 0xff;
+                j = (j + 1) & MB_BYTE_MASK;
             } while (j < ((volatile MB_CommPWork *)g2)->common.req_data_piece_num);
         }
         return found == n;
@@ -69,9 +75,9 @@ u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *src, u8 *dst) {
     switch (src->type) {
     case MB_COMM_TYPE_PARENT_DATA:
         *ptr++ = src->fid;
-        *ptr++ = (src->fid & 0xff00) >> 8;
+        *ptr++ = (src->fid & MB_HIGH_BYTE_MASK) >> 8;
         *ptr++ = src->seqno;
-        *ptr++ = (src->seqno & 0xff00) >> 8;
+        *ptr++ = (src->seqno & MB_HIGH_BYTE_MASK) >> 8;
         break;
     case MB_COMM_TYPE_PARENT_SENDSTART:
     case MB_COMM_TYPE_PARENT_KICKREQ:
@@ -95,7 +101,7 @@ u8 *MBi_SetRecvBufferFromChild(u8 *src, u8 *dst) {
     hd->type = src[0];
     switch (hd->type) {
     case MB_COMM_TYPE_CHILD_FILEREQ:
-        ptr = src + 2;
+        ptr = src + MB_REQ_HEADER_SIZE;
         hd->u.req_data.piece = src[1];
         {
             MB_CommPWork *g = pPwork;
@@ -110,19 +116,19 @@ u8 *MBi_SetRecvBufferFromChild(u8 *src, u8 *dst) {
     case MB_COMM_TYPE_CHILD_ACCEPT_FILEINFO: {
         int lo = src[1];
         u16 *p = (u16 *)((int)&hd->u.data.req);
-        ptr = src + 3;
-        hd->u.data.req = lo & 0xff;
-        *((u16 *)((int)&hd->u.data.req)) = (*p) | ((src[2] << 8) & 0xff00);
+        ptr = src + MB_U16_HEADER_SIZE;
+        hd->u.data.req = lo & MB_BYTE_MASK;
+        *((u16 *)((int)&hd->u.data.req)) = (*p) | ((src[2] << 8) & MB_HIGH_BYTE_MASK);
     } break;
 
     case MB_COMM_TYPE_CHILD_CONTINUE: {
         int lo = src[1];
         u16 *p = &hd->u.data.req;
-        hd->u.data.req = lo & 0xff;
+        hd->u.data.req = lo & MB_BYTE_MASK;
         {
             int hi = src[2];
-            ptr = src + 3;
-            *p = (*p) | ((hi << 8) & 0xff00);
+            ptr = src + MB_U16_HEADER_SIZE;
+            *p = (*p) | ((hi << 8) & MB_HIGH_BYTE_MASK);
         }
         MI_CpuCopy8(ptr, hd->u.data.reserved, pPwork->common.req_data_piece_size);
         ptr = ptr + pPwork->common.req_data_piece_size;
