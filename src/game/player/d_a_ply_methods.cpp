@@ -970,6 +970,11 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define ANIM_SCRIPT_ED_BRAKE 17
 #define ANIM_SCRIPT_ED_CAP_OFF_WAIT 18
 
+/* daPly_c::mQuicksandRunFlags: Luigi stood on quicksand this frame (ON_SAND),
+   and ArmQuicksandRunTimer already ran for this stay (LATCHED). */
+#define QUICKSAND_RUN_ON_SAND 0x1
+#define QUICKSAND_RUN_LATCHED 0x80
+
 /* Durations, in frames. */
 #define POWERUP_DURATION 600          /* metal, vanish, fire, balloon, mega */
 #define WING_CAP_DURATION 1800
@@ -3087,7 +3092,7 @@ int daPly_c::UpdateQuicksand() {
         return 0;
     }
 
-    mQuicksandRunFlags |= 1;
+    mQuicksandRunFlags |= QUICKSAND_RUN_ON_SAND;
 
     if (IsRidingShell(this) || mQuicksandRunTimer != 0) {
         mSinkDepth = 0;
@@ -4281,7 +4286,7 @@ void daPly_c::ArmQuicksandRunTimer() {
         return;
     if (this->mIsMega != 0) return;
     unsigned char flags = mQuicksandRunFlags;
-    if ((flags & 1) && !(flags & 0x80)) {
+    if ((flags & QUICKSAND_RUN_ON_SAND) && !(flags & QUICKSAND_RUN_LATCHED)) {
         if (this->mHorzSpeed >= ScaleByCharFactor(FX32_CONST(40))) {
             if (this->IsState(St_Walk)) {
                 mQuicksandRunTimer = 30;
@@ -4290,8 +4295,8 @@ void daPly_c::ArmQuicksandRunTimer() {
                 mQuicksandRunTimer = 30;
             }
         }
-        mQuicksandRunFlags = 0x80;
-    } else if (flags & 0x80) {
+        mQuicksandRunFlags = QUICKSAND_RUN_LATCHED;
+    } else if (flags & QUICKSAND_RUN_LATCHED) {
         if (mMeshClsn.IsOnGround()) {
             int r = mMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType();
             if (r >= SURFACE_TYPE_QUICKSAND_SHALLOW && r <= SURFACE_TYPE_QUICKSAND_SINK) return;
@@ -5099,7 +5104,7 @@ int daPly_c::TryStartLevelEntryEvent() {
         }
         break;
     case SUBLEVEL_HABATAKE:
-        if (gSaveBlock.file.flags1 & 0x80000000) {
+        if (gSaveBlock.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED) {
             return 0;
         }
         r4val = 12;
@@ -14420,7 +14425,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
     }
 
     {
-        int flag = flags & 0x380;
+        int flag = flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         if (flag != 0) {
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
@@ -14486,7 +14491,7 @@ int daPly_c::IsOpenToAttackFrom(dActor_c *o) {
 
 /* A dizzy or hurt player touched by Wario's grab gets carried. */
 int daPly_c::TryGrabbedByWario(daPly_c *arg, int flags) {
-    if ((flags & 0x1000) && arg->param1 == PLAYER_CHAR_WARIO &&
+    if ((flags & DCC_GRAB) && arg->param1 == PLAYER_CHAR_WARIO &&
         (this->IsState(St_DizzyStars) ||
          (this->IsState(St_Hurt) && this->mStateTimer != 0)) &&
         arg->TryGrab(*this)) {
