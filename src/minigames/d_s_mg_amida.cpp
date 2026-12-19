@@ -112,9 +112,14 @@ enum dScMgAmida_c_AssetId {
 /* Four lanes, 64 px apart; a rung joins two neighbours. A stroke that starts
  * and ends within AMIDA_LANE_REACH px of a lane's centre snaps to it. */
 #define AMIDA_NUM_LANES 4
+/* AmidaPattern::rungSkip: how many of the starting rungs the pattern draws. */
+enum { AMIDA_RUNGS_NONE, AMIDA_RUNGS_FIVE, AMIDA_RUNGS_ELEVEN };
+/* AmidaPattern::speedUp: how the speed grows when a round is won. */
+enum { AMIDA_SPEEDUP_NONE, AMIDA_SPEEDUP_EVERY_OTHER, AMIDA_SPEEDUP_EVERY };
+#define AMIDA_BLEND_EV1 6
+#define AMIDA_BLEND_EV2 16
 #define AMIDA_PARAM_MASK 0xff /* param1's low byte picks the variant */
 #define AMIDA_PEN_SE_TRACK 4 /* track argument of the pen's scratching sound */
-#define AMIDA_NUM_PATTERNS 10
 #define AMIDA_LANE0_X 0x20
 #define AMIDA_LANE1_X 0x60
 #define AMIDA_LANE2_X 0xa0
@@ -1112,16 +1117,16 @@ void dScMgAmida_c::StepWalkers() {
                                 switch (wantedGoal) {
                                 default:
                                     break;
-                                case 0:
+                                case AMIDA_GOAL_MARIO:
                                     PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_M, *walkerX << 0xc);
                                     break;
-                                case 1:
+                                case AMIDA_GOAL_LUIGI:
                                     PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_L, *walkerX << 0xc);
                                     break;
-                                case 2:
+                                case AMIDA_GOAL_WARIO:
                                     PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_W, *walkerX << 0xc);
                                     break;
-                                case 3:
+                                case AMIDA_GOAL_YOSHI:
                                     PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_Y, *walkerX << 0xc);
                                     break;
                                 }
@@ -1161,14 +1166,14 @@ void dScMgAmida_c::StepWalkers() {
                             }
                             speedMode = sAmidaPatterns[mPatternIndex].speedUp;
                             switch (speedMode) {
-                            case 0:
+                            case AMIDA_SPEEDUP_NONE:
                                 break;
-                            case 1:
+                            case AMIDA_SPEEDUP_EVERY_OTHER:
                                 if ((mRoundCount % 2) == 0) {
                                     mScrollSpeed += AMIDA_SPEED_STEP;
                                 }
                                 break;
-                            case 2:
+                            case AMIDA_SPEEDUP_EVERY:
                                 mScrollSpeed += AMIDA_SPEED_STEP;
                                 break;
                             }
@@ -1651,12 +1656,12 @@ void dScMgAmida_c::SetupRound() {
         } else {
             int sel = sAmidaPatterns[mPatternIndex].rungSkip;
             switch (sel) {
-            case 0:
+            case AMIDA_RUNGS_NONE:
                 break;
-            case 1:
+            case AMIDA_RUNGS_FIVE:
                 skip[MG_RAND(5)] = 1; // one of the first five rungs
                 break;
-            case 2: {
+            case AMIDA_RUNGS_ELEVEN: {
                 int count = MG_RAND(3) + 1;
                 int j = 0;
                 if (count > 0) {
@@ -1680,14 +1685,14 @@ void dScMgAmida_c::SetupRound() {
             case 0:
             case 1:
             case 2:
-                sel2 = 0;
+                sel2 = AMIDA_RUNGS_NONE;
                 break;
             case 3:
             case 4:
-                sel2 = 1;
+                sel2 = AMIDA_RUNGS_FIVE;
                 break;
             default:
-                sel2 = 2;
+                sel2 = AMIDA_RUNGS_ELEVEN;
                 break;
             }
         } else {
@@ -1695,9 +1700,9 @@ void dScMgAmida_c::SetupRound() {
         }
 
         switch (sel2) {
-        case 0:
+        case AMIDA_RUNGS_NONE:
             break;
-        case 1: {
+        case AMIDA_RUNGS_FIVE: {
             int i;
             for (i = 0; i < 5; i++) { // the first five rungs
                 if (skip[i] == 0) {
@@ -1708,7 +1713,7 @@ void dScMgAmida_c::SetupRound() {
             }
             break;
         }
-        case 2:
+        case AMIDA_RUNGS_ELEVEN:
         case 3: {
             int i;
             for (i = 0; i < AMIDA_NUM_RUNGS; i++) {
@@ -1749,7 +1754,7 @@ void dScMgAmida_c::SetupRound() {
     Amida_SaveBgChars(this);
     mUnusedRoundFlag = 1;
     G2_BlendNone();
-    G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 6, 16);
+    G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, AMIDA_BLEND_EV1, AMIDA_BLEND_EV2);
     Mg_ShowBanner(MG_BANNER_LEVEL, AMIDA_BANNER_X, AMIDA_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 
     mStartBannerTimer = AMIDA_BANNER_FRAMES;
@@ -2209,7 +2214,7 @@ s32 dScMgAmida_c::InitResources() {
         LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA2_2_NSC_BIN, G2S_GetBG2ScrPtr());
         LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA2_1_NSC_BIN, G2S_GetBG3ScrPtr());
         G2_BlendNone();
-        G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 6, 16);
+        G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, AMIDA_BLEND_EV1, AMIDA_BLEND_EV2);
         gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3;
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     }
