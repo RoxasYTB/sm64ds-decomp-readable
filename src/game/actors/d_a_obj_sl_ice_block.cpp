@@ -26,6 +26,7 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 #include "Sound.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSlIceBlock_c_ActorId {
@@ -89,7 +90,7 @@ int daObjSlIceBlock_c::Behavior() {
             }
         }
         UpdatePos(0);
-        mSoundID = Sound::PlayLong(mSoundID, 3, 0x98, mCamSpacePos, 0);
+        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_TRIANGLE_SLIDE, mCamSpacePos, 0);
     } else {
         if (DecIfAbove0_Short(&mDelayTimer) == 0) {
             Vector3 pos;

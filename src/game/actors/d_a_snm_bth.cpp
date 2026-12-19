@@ -27,6 +27,13 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "Sound.h"
+#include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_PENGUIN_DEFENDER 258
+#define ACTOR_OBJ_MARIO_CAP 269
 
 /* This scene owns the position used by the breath effect. */
 extern Vector3 sSnowmanBreathOrigin;
@@ -42,7 +49,7 @@ extern ModelFile gWarioCapModelFile;
 /* Actor ID 0xbf is PLAYER. int-returning, so the ROM materializes the 0/1
  * before testing it; a direct `!=` does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 daSnmBth_c::~daSnmBth_c()
@@ -103,7 +110,7 @@ void SnowmanBreathParticle::HitPlayer()
         spawnPos.z = posZ;
     }
     dActor_c *cap = dActor_c::Spawn(
-        0x10d, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
+        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
     if (cap == 0)
         return;
     cap->mSpeed.x = 0;
@@ -114,7 +121,7 @@ void SnowmanBreathParticle::HitPlayer()
 
 void SnowmanBreathParticle::CheckSnowman()
 {
-    dActor_c *snowman = dActor_c::FindWithActorID(0x102, 0);
+    dActor_c *snowman = dActor_c::FindWithActorID(ACTOR_PENGUIN_DEFENDER, 0);
     s32 threshold = mCollider.radius + 0x12b000;
     s32 distance = Vec3_Dist(&mPos, &snowman->mPos);
     if (distance >= threshold)
@@ -178,7 +185,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
     mPos = sSnowmanBreathOrigin;
-    mCollider.Init(mPos, 0x32000, 0x28000, 0x800002, 0x800000);
+    mCollider.Init(mPos, 0x32000, 0x28000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_PLAYER_INTERACT);
     mTimer = 0;
 }
 
@@ -269,7 +276,7 @@ int daSnmBth_c::Behavior()
             mTalkState++;
             break;
         case 2:
-            if (mTalkPlayer->GetTalkState() == -1) {
+            if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 mTalkPlayer->HasFinishedTalking();
                 mTalkDone = 1;
             }
@@ -288,7 +295,7 @@ int daSnmBth_c::Behavior()
                     *idx = *idx % 50;
                 } while (b == 0);
             }
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x184, mCamSpacePos, 0);
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_HYK_BREATH, mCamSpacePos, 0);
         }
     }
 

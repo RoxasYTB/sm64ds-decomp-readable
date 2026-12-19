@@ -78,6 +78,45 @@ enum daKuriKing_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* daKuriKing_c::mState, the index into sKuriKingStateTable that ChangeState takes. */
+#define STATE_INTRO_TALK 0
+#define STATE_INTRO_TALK_END 1
+#define STATE_SUMMON_GOOMBAS 2
+#define STATE_WALK 3
+#define STATE_PLAYER_BEHIND 4
+#define STATE_KNOCKBACK 5
+#define STATE_SCALE_CHANGE 6
+#define STATE_DEFEAT 7
+#define STATE_MEGA_KNOCKBACK 8
+
+/* Indices into sKuriKingAnims, the clips PlayAnim and IsAnimPlaying take. */
+#define ANIM_ANGER 0
+#define ANIM_DAMAGE_B 1
+#define ANIM_DAMAGE_F 2
+#define ANIM_DOWN_START 3
+#define ANIM_DOWN 4
+#define ANIM_SEARCH_WAIT 5
+#define ANIM_TURN 6
+#define ANIM_WAIT 7
+#define ANIM_WALK 8
+#define ANIM_WALK_END 9
+#define ANIM_WALK_START 10
+#define ANIM_SPAWN 11
+#define ANIM_WAIT_ONCE 12
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_KURIKING_VANISH 199
+#define ACTOR_KURIBO 200
+#define ACTOR_SCALEUP_KINOKO 277
+#define ACTOR_OBJ_KEY 282
 
 typedef void (daKuriKing_c::*KuriKingStateFn)();
 
@@ -120,15 +159,15 @@ float sScaleBySize[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
 
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -258,7 +297,7 @@ void daKuriKing_c::SetDefeatTalkCamera() {
 }
 
 void daKuriKing_c::LaunchVanishCopies() {
-    daKuriKing_c *a = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, 0);
+    daKuriKing_c *a = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, 0);
     if (a == 0) return;
     do {
         if (a != this) {
@@ -284,16 +323,16 @@ void daKuriKing_c::LaunchVanishCopies() {
             t->mAngle.z = z;
             t->mLaunched = 1;
         }
-        a = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, a);
+        a = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, a);
     } while (a != 0);
 }
 
 void daKuriKing_c::SetOtherCopiesShouldRender(u8 value) {
-    daKuriKing_c *other = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, 0);
+    daKuriKing_c *other = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, 0);
     while (other) {
         if (other != this)
             other->mShouldRender = value;
-        other = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, other);
+        other = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, other);
     }
 }
 
@@ -341,14 +380,14 @@ int daKuriKing_c::SpawnVanishCopy() {
         spawnPos.x += FX_MUL(radius, FX_SinIdx((u16)spawnAngle.y >> 4));
         spawnPos.z += FX_MUL(radius, FX_CosIdx((u16)spawnAngle.y >> 4));
         spawnAngle.x=Vec3_VertAngle(&basePos, &spawnPos);
-        dActor_c::Spawn(0xc7, 0x1111, spawnPos, &spawnAngle, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_KURIKING_VANISH, 0x1111, spawnPos, &spawnAngle, this->mAreaId, -1);
         this->mSpawnedCount += 1;
         this->mTimer = 2;
     }
     spawnTarget=sGoombasToSummonBySize[this->mSizeIndex];
     player=this->ClosestPlayer();
     if (this->mSizeIndex == 1) {
-        if (player->param1 != 3)
+        if (player->param1 != PLAYER_CHAR_YOSHI)
             spawnTarget += 1;
     }
     return this->mSpawnedCount >= spawnTarget;
@@ -370,7 +409,7 @@ void daKuriKing_c::UpdateDefeat() {
     player = this->mTalkPlayer;
 
     if (this->mAnmModel.Finished() != 0) {
-        PlayAnim(4);
+        PlayAnim(ANIM_DOWN);
     }
 
     switch (this->mSubState) {
@@ -395,7 +434,7 @@ void daKuriKing_c::UpdateDefeat() {
         return;
     case 1:
         if (DecIfAbove0_Short(&this->mTimer) == 0) {
-            dActor_c *actor = dActor_c::FindWithActorID(0xc8, 0);
+            dActor_c *actor = dActor_c::FindWithActorID(ACTOR_KURIBO, 0);
             if (actor != 0) {
                 while (1) {
                     if (!IsInYoshiMouth(actor)) {
@@ -409,17 +448,17 @@ void daKuriKing_c::UpdateDefeat() {
                         this->mTimer = 2;
                         return;
                     }
-                    actor = dActor_c::FindWithActorID(0xc8, actor);
+                    actor = dActor_c::FindWithActorID(ACTOR_KURIBO, actor);
                     if (actor == 0)
                         break;
                 }
             }
         }
         if (this->mSpawnedCount == 1) {
-            dActor_c *a2 = dActor_c::FindWithActorID(0xc8, 0);
+            dActor_c *a2 = dActor_c::FindWithActorID(ACTOR_KURIBO, 0);
             if (a2 != 0) {
                 s32 flag2;
-                if (a2->mFlags & 0x40000)
+                if (a2->mFlags & MFLAG_YOSHI_MOUTH_B)
                     flag2 = 1;
                 else
                     flag2 = 0;
@@ -473,7 +512,7 @@ void daKuriKing_c::UpdateDefeat() {
         vzero.y = this->mPos.y;
         vzero.z = this->mPos.z;
         vzero.y = vzero.y + 0x12c000;
-        dActor_c::Spawn(0x11a, 2, vzero, 0, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_OBJ_KEY, 2, vzero, 0, this->mAreaId, -1);
         PlayBank3SoundAtPosition(NCS_SE_SCT_KUPPA_KEYFALL, &this->mCamSpacePos);
         this->fBase_c::MarkForDestruction();
         return;
@@ -491,7 +530,7 @@ void daKuriKing_c::EnterDefeat() {
     this->mTextureSequence.currFrame = 0x2000;
     this->mMaterialChanger.currFrame = sMaterialFrames[1] << 0xc;
     this->mSubState = 0;
-    PlayAnim(3);
+    PlayAnim(ANIM_DOWN_START);
     this->mScaleSteps = 3;
 }
 
@@ -502,13 +541,13 @@ void daKuriKing_c::UpdateScaleChange() {
     int b;
     switch (this->mSubState) {
     case 0:
-        if (IsAnimPlaying(6) != 0) {
+        if (IsAnimPlaying(ANIM_TURN) != 0) {
             unsigned char* p;
             b = FinishTurnAround();
             if (b == 0) return;
             p = (unsigned char*)(((int)&this->mSubState));
             *p = *p + 1;
-            PlayAnim(0);
+            PlayAnim(ANIM_ANGER);
             PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
             return;
         }
@@ -516,7 +555,7 @@ void daKuriKing_c::UpdateScaleChange() {
             unsigned char* p = (unsigned char*)(((int)&this->mSubState));
             *p = *p + 1;
         }
-        PlayAnim(0);
+        PlayAnim(ANIM_ANGER);
         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
         return;
     case 1:
@@ -526,7 +565,7 @@ void daKuriKing_c::UpdateScaleChange() {
             return;
         if (b == 0)
             return;
-        ChangeState(2);
+        ChangeState(STATE_SUMMON_GOOMBAS);
         }
         return;
     }
@@ -545,7 +584,7 @@ void daKuriKing_c::EnterScaleChange() {
 
 void daKuriKing_c::UpdateMegaKnockback() {
     if(ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1)==0)
-        ChangeState(3);
+        ChangeState(STATE_WALK);
     else
         WalkAlongRing();
 }
@@ -563,15 +602,15 @@ void daKuriKing_c::UpdateKnockback() {
             if (player->StartTalk(*this, 1) == 0)
                 return;
             Message::PrepareTalk();
-            if (IsAnimPlaying(1) != 0 || IsAnimPlaying(2) != 0) {
-                PlayAnim(0xc);
+            if (IsAnimPlaying(ANIM_DAMAGE_B) != 0 || IsAnimPlaying(ANIM_DAMAGE_F) != 0) {
+                PlayAnim(ANIM_WAIT_ONCE);
                 return;
             }
-            ChangeState(7);
+            ChangeState(STATE_DEFEAT);
             this->mTalkPlayer = player;
             return;
         }
-        ChangeState(6);
+        ChangeState(STATE_SCALE_CHANGE);
         return;
     }
     WalkAlongRing();
@@ -588,22 +627,22 @@ void daKuriKing_c::EnterKnockback() {
 }
 
 void daKuriKing_c::UpdateSummonGoombas() {
-    if (IsAnimPlaying(6) != 0) {
+    if (IsAnimPlaying(ANIM_TURN) != 0) {
         if (FinishTurnAround() == 0)
             return;
-        PlayAnim(0xb);
+        PlayAnim(ANIM_SPAWN);
         return;
     }
-    if (IsAnimPlaying(0xb) == 0) {
+    if (IsAnimPlaying(ANIM_SPAWN) == 0) {
         if (StopWalking() == 0)
             return;
-        PlayAnim(0xb);
+        PlayAnim(ANIM_SPAWN);
         return;
     }
 
     int spawnTarget = sGoombasToSummonBySize[this->mSizeIndex];
     daPly_c *pl = this->ClosestPlayer();
-    if (this->mSizeIndex == 1 && pl->param1 != 3)
+    if (this->mSizeIndex == 1 && pl->param1 != PLAYER_CHAR_YOSHI)
         spawnTarget = spawnTarget + 1;
 
     if (this->mAnmModel.Finished() == 0)
@@ -618,11 +657,11 @@ void daKuriKing_c::UpdateSummonGoombas() {
     this->DisappearPoofDustAt(pp);
 
     u32 sid = 0xeeee;
-    if (pl->param1 != 3) {
+    if (pl->param1 != PLAYER_CHAR_YOSHI) {
         if (this->mSpawnedCount % 2 == 0) sid = 0xeeef;
     }
 
-    daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(0xc8, sid, pos, &this->mAngle, this->mAreaId, -1);
+    daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(ACTOR_KURIBO, sid, pos, &this->mAngle, this->mAreaId, -1);
     minion->mTargetUniqueID = this->uniqueID;
     Vector3 v2;
     v2.x = this->mSpawnPosX;
@@ -638,14 +677,14 @@ void daKuriKing_c::UpdateSummonGoombas() {
 
     daPly_c *pl2 = this->ClosestPlayer();
     int dv = 3;
-    if (pl2->param1 != 3) {
+    if (pl2->param1 != PLAYER_CHAR_YOSHI) {
         if (this->mSizeIndex == 1) dv = 5;
     }
     if (this->mSpawnedCount % dv == 0)
         this->mAnmModel.currFrame = 0;
 
     if (this->mSpawnedCount < spawnTarget) return;
-    ChangeState(3);
+    ChangeState(STATE_WALK);
 }
 
 void daKuriKing_c::EnterSummonGoombas() {
@@ -654,35 +693,35 @@ void daKuriKing_c::EnterSummonGoombas() {
 }
 
 void daKuriKing_c::UpdatePlayerBehind() {
-    if (IsAnimPlaying(5) == 0) {
+    if (IsAnimPlaying(ANIM_SEARCH_WAIT) == 0) {
         if (StopWalking() == 0)
             return;
-        PlayAnim(5);
+        PlayAnim(ANIM_SEARCH_WAIT);
         return;
     }
   if (this->DistToCPlayer() >= 0x4b0000) {
-      ChangeState(3);
+      ChangeState(STATE_WALK);
   } else {
       if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < 0x3000) {
-          ChangeState(3);
+          ChangeState(STATE_WALK);
           return;
       }
   }
   if (this->mSpawnedCount != 0) return;
-  ChangeState(2);
+  ChangeState(STATE_SUMMON_GOOMBAS);
 }
 
 void KuriKing_EnterPlayerBehind(void) {}
 
 void daKuriKing_c::UpdateWalk() {
     if (this->mSpawnedCount == 0) {
-        ChangeState(2);
+        ChangeState(STATE_SUMMON_GOOMBAS);
         return;
     }
-    if (IsAnimPlaying(0xa) != 0) {
+    if (IsAnimPlaying(ANIM_WALK_START) != 0) {
         if (this->mAnmModel.Finished() == 0)
             return;
-        PlayAnim(8);
+        PlayAnim(ANIM_WALK);
         return;
     }
     ApproachAngle(&this->mWalkSpeed, this->mMaxWalkSpeed, 0xa, 0x20, 1);
@@ -691,23 +730,23 @@ void daKuriKing_c::UpdateWalk() {
         return;
     if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) <= 0x4000)
         return;
-    ChangeState(4);
+    ChangeState(STATE_PLAYER_BEHIND);
 }
 
 void daKuriKing_c::EnterWalk() {
-    PlayAnim(0xa);
+    PlayAnim(ANIM_WALK_START);
     UpdateMaxWalkSpeed();
 }
 
 void Sound_SetRange5(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
-    if (this->mTalkPlayer->GetTalkState() != -1)
+    if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
         return;
     gCamera->mFlags &= ~8;
     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
     Sound_SetRange5();
     Message::EndTalk();
-    ChangeState(2);
+    ChangeState(STATE_SUMMON_GOOMBAS);
 }
 
 void KuriKing_EnterIntroTalkEnd(void) {}
@@ -774,7 +813,7 @@ void daKuriKing_c::UpdateIntroTalk() {
     msg = (unsigned short)((int)player->param1 + 0xd3);
     if (player->ShowMessage(*this, msg, &msgpos[1], 0, 2) == 0) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
-    ChangeState(1);
+    ChangeState(STATE_INTRO_TALK_END);
 }
 
 void KuriKing_EnterIntroTalk(void) {}
@@ -833,7 +872,7 @@ int daKuriKing_c::StepScaleTransition() {
         }
         if (this->mScaleSteps <= 1) return 1;
         this->mScaleSteps--;
-        if (this->mState == 6) {
+        if (this->mState == STATE_SCALE_CHANGE) {
             v.x = this->mPos.x;
             v.y = this->mPos.y;
             v.z = this->mPos.z;
@@ -852,17 +891,17 @@ int daKuriKing_c::StepScaleTransition() {
 }
 
 int daKuriKing_c::StopWalking() {
-    if (IsAnimPlaying(8) != 0) {
+    if (IsAnimPlaying(ANIM_WALK) != 0) {
         if (ApproachAngle(&this->mWalkSpeed, 0, 0x1e, 0x20, 1) == 0) {
             if ((unsigned short)(this->mAnmModel.currFrame >> 12) == 0) {
-                PlayAnim(9);
+                PlayAnim(ANIM_WALK_END);
             }
         } else {
             WalkAlongRing();
         }
-    } else if (IsAnimPlaying(0xa) != 0) {
-        PlayAnim(9);
-    } else if (IsAnimPlaying(9) != 0) {
+    } else if (IsAnimPlaying(ANIM_WALK_START) != 0) {
+        PlayAnim(ANIM_WALK_END);
+    } else if (IsAnimPlaying(ANIM_WALK_END) != 0) {
         if (this->mAnmModel.Finished() != 0)
             return 1;
     } else {
@@ -875,7 +914,7 @@ int daKuriKing_c::StopWalking() {
  * a turn and return 1. Otherwise return 0.
  */
 int daKuriKing_c::FinishTurnAround() {
-    if (IsAnimPlaying(6)) {
+    if (IsAnimPlaying(ANIM_TURN)) {
         if (this->mAnmModel.Finished()) {
             this->mAngle.y += 0x8000;
             return 1;
@@ -888,7 +927,7 @@ void daKuriKing_c::TurnIfPlayerBehind() {
     int ang = (short)(this->mWalkAngle + this->mDirection * 0x4500);
     if (AngleDiff(ang, this->HorzAngleToCPlayer()) <= 0x4000)
         return;
-    PlayAnim(6);
+    PlayAnim(ANIM_TURN);
     this->mDirection *= -1;
 }
 
@@ -903,7 +942,7 @@ Vector3 daKuriKing_c::GoombaSpawnPos(int n_) {
     out->y = mPos.y;
     out->z = mPos.z;
 
-    if (ClosestPlayer()->param1 == 3) {
+    if (ClosestPlayer()->param1 == PLAYER_CHAR_YOSHI) {
         int rem;
         int quo;
         int scale;
@@ -1112,27 +1151,27 @@ void daKuriKing_c::HandleCylinderHits() {
                     }
                 }
                 if (pl->mIsMega != 0) {
-                    if (cur->hitFlags & 0x3c0) {
+                    if (cur->hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) {
                         hit = 1;
                     } else {
                         int ang = Vec3_HorzAngle(&this->mPos, &pl->mPos);
                         dir = 1;
                         if (AngleDiff(ang, this->mAngle.y) > 0x4000)
                             dir = -1;
-                        PlayAnim(7);
-                        ChangeState(8);
+                        PlayAnim(ANIM_WAIT);
+                        ChangeState(STATE_MEGA_KNOCKBACK);
                         SpawnHitParticles(pl, cur, 0);
                         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
                         this->mWalkSpeed = dir * (this->mDirection * -0xc8);
                     }
                 } else {
                     if (cur == &this->mdCc_cs[1]) {
-                        if (cur->hitFlags & 0x80) {
-                            if (this->mState == 4)
-                                ChangeState(2);
+                        if (cur->hitFlags & DCC_KICK) {
+                            if (this->mState == STATE_PLAYER_BEHIND)
+                                ChangeState(STATE_SUMMON_GOOMBAS);
                             else
-                                ChangeState(4);
-                            if (pl->param1 == 0) {
+                                ChangeState(STATE_PLAYER_BEHIND);
+                            if (pl->param1 == PLAYER_CHAR_MARIO) {
                                 v0.x = this->mPos.x;
                                 v0.y = this->mPos.y;
                                 v0.z = this->mPos.z;
@@ -1149,7 +1188,7 @@ void daKuriKing_c::HandleCylinderHits() {
                                     v0.y += 0x32000;
                                     v0.z = FX_MUL(FX_CosIdx(k), 0x546000LL);
                                     this->mMegaMushroomID =
-                                        dActor_c::Spawn(0x115, 0, v0, 0, this->mAreaId, -1)
+                                        dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v0, 0, this->mAreaId, -1)
                                             ->uniqueID;
                                 }
                             }
@@ -1158,7 +1197,7 @@ void daKuriKing_c::HandleCylinderHits() {
                 }
             }
         } else {
-            if (IsActorID(player, 0xc8)) {
+            if (IsActorID(player, ACTOR_KURIBO)) {
                 if (flags & 0x22000)
                     hit = 1;
             }
@@ -1174,11 +1213,11 @@ void daKuriKing_c::HandleCylinderHits() {
             PlayAnim(dir2);
             dir2 = -1;
         } else {
-            PlayAnim(2);
+            PlayAnim(ANIM_DAMAGE_F);
         }
     }
     this->mWalkSpeed = dir2 * (this->mDirection * -0x190);
-    ChangeState(5);
+    ChangeState(STATE_KNOCKBACK);
     SpawnHitParticles(player, cur, 1);
 }
 
@@ -1286,14 +1325,14 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
         this->mRightFootSteppedOnGround = 0;
     }
     if (this->mFoot1Latch == 0) {
-        this->mdCc_cs[2].flags |= 0x20;
+        this->mdCc_cs[2].flags |= DCC_GROUND_POUND;
     } else {
-        this->mdCc_cs[2].flags &= ~0x20;
+        this->mdCc_cs[2].flags &= ~DCC_GROUND_POUND;
     }
     if (this->mFoot2Latch == 0) {
-        this->mdCc_cs[3].flags |= 0x20;
+        this->mdCc_cs[3].flags |= DCC_GROUND_POUND;
     } else {
-        this->mdCc_cs[3].flags &= ~0x20;
+        this->mdCc_cs[3].flags &= ~DCC_GROUND_POUND;
     }
 }
 
@@ -1344,9 +1383,9 @@ void daKuriKing_c::UpdateModelMatrix() {
 }
 
 void daKuriKing_c::UpdateAnimation() {
-    if (IsAnimPlaying(8)) {
+    if (IsAnimPlaying(ANIM_WALK)) {
         mAnmModel.speed = CalcWalkAnimSpeed();
-    } else if (IsAnimPlaying(0xb)) {
+    } else if (IsAnimPlaying(ANIM_SPAWN)) {
         if ((((unsigned int)mAnmModel.currFrame << 4) >> 0x10) == 8) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_GENERATE, &mCamSpacePos);
         }
@@ -1447,7 +1486,7 @@ int daKuriKing_c::Behavior()
 
     /* The camera frames the main boss (not param1 0x1111) every frame
        except in state 7 (defeat). */
-    if (mState != 7) {
+    if (mState != STATE_DEFEAT) {
         gCamera->mFramedActor = this;
     }
 
@@ -1468,7 +1507,7 @@ int daKuriKing_c::Behavior()
         }
     }
 
-    if (mState != 1 && mState != 0) {
+    if (mState != STATE_INTRO_TALK_END && mState != STATE_INTRO_TALK) {
         quake = sQuakeBySize[mSizeIndex];
 
         if (mLeftFootSteppedOnGround != 0) {
@@ -1578,7 +1617,7 @@ int daKuriKing_c::InitResources()
 
     k = 0;
     do {
-        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, 0x200004, 0x26fe0);
+        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26fe0);
         k++;
     } while (k < 4);
 
@@ -1595,7 +1634,7 @@ int daKuriKing_c::InitResources()
     } while (i < 7);
 
     mTextureSequence.SetFile(*(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    mMaterialChanger.SetFile(gKurikingMaterialAnimationFile, 0x40000000, 0x1000, 0);
+    mMaterialChanger.SetFile(gKurikingMaterialAnimationFile, ANIM_PLAY_ONCE, 0x1000, 0);
     mTextureTransformer.SetFile(gKurikingWalkTexSrtAnimation, 0, 0x1000, 0);
 
     mTextureSequence.speed = 0;
@@ -1764,7 +1803,7 @@ int daKuriKing_c::InitVanishResources() {
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, sKuriboTumbleMaterialAnimation);
 
-    this->mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, 0x40000000, 0x1000, 0);
+    this->mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
 
     this->mAnmModel.SetAnim((BCA_File *)gKuriboWaitAnimationFile.filePtr, 0, 0x1000, 0);
 

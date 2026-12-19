@@ -51,7 +51,7 @@ extern "C" SpawnInfo<daObjAbuku_c> g_profile_OBJ_ABUKU = {
 
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::InitResources() {
-    mdCcAc_c.Init(this, 0x96000, 0x96000, 0x100002, 0);
+    mdCcAc_c.Init(this, 0x96000, 0x96000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     mLifeTimer = 300;
     return 1;
 }

@@ -26,6 +26,21 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* sBttBkStates indices: the state SetState installs. */
+#define STATE_FALL 0
+#define STATE_CARRIED 1
+#define STATE_YOSHI_MOUTH 2
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
 extern ModelFile gBattaBlockModelFile;
@@ -42,11 +57,11 @@ s32 daBttBk_c::OnYoshiTryEat() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 /* Collision reaction, run from state 0's update: a carrier found by
@@ -59,7 +74,7 @@ void daBttBk_c::HandleCollision() {
     void *p = GetGrabbingPlayer(&mdCcAc_c);
     if (p != 0) {
         mCarrier = (dActor_c *)p;
-        SetState(1);
+        SetState(STATE_CARRIED);
         return;
     }
     dActor_c *other = dActor_c::FindWithID(mdCcAc_c.otherOwner);
@@ -68,10 +83,10 @@ void daBttBk_c::HandleCollision() {
     if (!IsPlayerActor(other))
         return;
     if (IsBeingEaten(this)) {
-        SetState(2);
+        SetState(STATE_YOSHI_MOUTH);
         return;
     }
-    if ((mdCcAc_c.hitFlags & 0x10) == 0)
+    if ((mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
         return;
     ((daPly_c *)other)->IncMegaKillCount();
     Vector3 v;
@@ -159,7 +174,7 @@ void daBttBk_c::UpdateModelTransform() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* State 2 update: once neither flag bit 17 nor 18 is set, forget the eating
@@ -167,7 +182,7 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 int daBttBk_c::StateYoshiMouthMain() {
     if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
-        SetState(0);
+        SetState(STATE_FALL);
     }
     return 1;
 }
@@ -176,7 +191,7 @@ int daBttBk_c::StateYoshiMouthMain() {
 int daBttBk_c::StateYoshiMouthInit() {
     mHorzSpeed = 0;
     mdCcAc_c.Clear();
-    mState = 2;
+    mState = STATE_YOSHI_MOUTH;
     return 1;
 }
 
@@ -228,8 +243,8 @@ int daBttBk_c::StateCarriedMain() {
 
 /* State 1 enter. */
 int daBttBk_c::StateCarriedInit() {
-    mState = 1;
-    mFlags &= ~3;
+    mState = STATE_CARRIED;
+    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     return 1;
 }
 
@@ -253,7 +268,7 @@ int daBttBk_c::StateFallMain() {
 int daBttBk_c::StateFallInit() {
     mSpeed.y = 0xc000;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 0;
+    mState = STATE_FALL;
     return 1;
 }
 
@@ -302,7 +317,7 @@ int daBttBk_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gBattaBlockModelFile);
     mModel.SetFile(file, 1, 1);
     mShadowModel.InitCuboid();
-    mdCcAc_c.Init(this, 0x64000, 0x78000, 0x800004, 0x9010);
+    mdCcAc_c.Init(this, 0x64000, 0x78000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_YOSHI_TONGUE);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     {
@@ -324,7 +339,7 @@ int daBttBk_c::InitResources() {
     mScale.z = FX32_ONE;
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mCarrier = 0;
-    SetState(0);
+    SetState(STATE_FALL);
     UpdateModelTransform();
     return 1;
 }

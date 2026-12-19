@@ -40,6 +40,8 @@ enum daRNk_c_AssetId {
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -190,8 +192,8 @@ int daRNk_c::InitResources()
     mScale.y = 0x14cc;
     mScale.z = 0x14cc;
     /* Body cylinder: radius 120 units, height 300 units. */
-    mdCcAc_c.Init(this, 0x78000, 0x12c000, 0x800004, 0);
-    mState = 0;
+    mdCcAc_c.Init(this, 0x78000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mState = STATE_WAIT_FOR_PLAYER;
     mUnusedAngle = 0;
     mHasFinished = 0;
     mSpawnPos.x = mPos.x;
@@ -343,7 +345,7 @@ void daRNk_c::StateShowInitText() {
             SET_ANIM(this, ANIM_TALK, kAnimLoop);
             this->mStep += 1;
             PlayBank3SoundAt(kSfxTurnToTalk, &this->mCamSpacePos);
-            if (this->mPlayer->param1 == 0) {
+            if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
                 this->mIsTalkingToMario = 1;
             }
@@ -351,7 +353,7 @@ void daRNk_c::StateShowInitText() {
         this->mAngle.y = this->mPrevAngle.y;
         return;
     case 1:
-        if (this->mPlayer->GetTalkState() != 0)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         {
             unsigned int msg;
@@ -377,7 +379,7 @@ void daRNk_c::StateShowInitText() {
         }
         return;
     case 2:
-        if (this->mPlayer->GetTalkState() != 2)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_HELD)
             return;
         if (this->mIsTalkingToMario != 0) {
             if (gMsgChoiceResult == 1) {
@@ -437,7 +439,7 @@ void daRNk_c::StateRace() {
         return;
     case 1:
         Sound::PlaySub(0x1f, 0x14, 0x7f, 0x6b000, 0);
-        if (this->mPlayer->GetTalkState() != -1)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
         Sound::PlaySub(0x1f, 0x7f, 0, 0x7f000, 0);
         PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
@@ -652,7 +654,7 @@ void daRNk_c::StateAfterRace() {
         this->mAngle.y = this->mPrevAngle.y;
         return;
     case 2:
-        if (this->mPlayer->param1 == 0) {
+        if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
             if (this->mPlayerWon == 0) {
                 msg = MSG_RESULT_KOOPA_FIRST;
             } else if (this->mHasPlayerUsedCannon != 0) {
@@ -711,7 +713,7 @@ void daRNk_c::StateAfterRace() {
             this->mStep++;
         return;
     case 5:
-        if (this->mPlayer->GetTalkState() != 0)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &this->mPlayer->mPos);
         SET_ANIM(this, ANIM_TALK, kAnimLoop);
@@ -724,7 +726,7 @@ void daRNk_c::StateAfterRace() {
         return;
     case 7: {
         daPly_c *p = this->mPlayer;
-        if (p->param1 == 0)
+        if (p->param1 == PLAYER_CHAR_MARIO)
             msg = MSG_CHAT_MARIO;
         else
             msg = MSG_CHAT_NOT_MARIO;

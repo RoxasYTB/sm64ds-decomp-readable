@@ -71,7 +71,7 @@ s32 daChair_c::InitResources() {
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mCylinder.Init(this, mClsnOffset, 0x32000, 0x64000, 0x200004, 0);
+    mCylinder.Init(this, mClsnOffset, 0x32000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     mState = 0;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

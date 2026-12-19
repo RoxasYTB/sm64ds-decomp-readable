@@ -79,6 +79,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -683,8 +684,8 @@ int daWanwan2_c::InitResources()
         offset.x = sContactBodyOffset[0];
         offset.y = sContactBodyOffset[1];
         offset.z = sContactBodyOffset[2];
-        mdCcAcPos_c.Init(this, offset, 0xaa000, 0x140000, 0x200004,
-                         0x6010); /* radius 170, height 320 units */
+        mdCcAcPos_c.Init(this, offset, 0xaa000, 0x140000, DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                         DCC_MEGA_CHARACTER | DCC_EGG | DCC_EXPLOSION); /* radius 170, height 320 units */
     }
 
     mUnusedAlpha = 0x1f;

@@ -16,7 +16,7 @@
  *   a time beside the pos walker; see the note there.
  * - ModelComponents::UpdateBones grows Render. Render keeps
  *   UpdateBonesOnly, which is that wrapper.
- * - Sound::Play(NCS_SEQARC_SCENE, 0xfa, pos) grows daMoray_c::StateLungeInit. PlayBank3SoundAtPosition is Play
+ * - Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_UTU_VOICE, pos) grows daMoray_c::StateLungeInit. PlayBank3SoundAtPosition is Play
  *   with bank 3.
  * - Deleting the dead mVariant == 0xff and mPathID < 0 tests, or the
  *   unused second PathPtr::FromID, shrinks InitResources. mwcc still
@@ -49,6 +49,7 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 
 #pragma defer_codegen off
+
 
 enum {
     ACTOR_PLAYER = 191,
@@ -333,7 +334,7 @@ int daMoray_c::StateLungeMain() {
 
 /* Lunge init: bite animation with flag bit 30, and the lunge sound. */
 int daMoray_c::StateLungeInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, 0x40000000, 0x1000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, ANIM_PLAY_ONCE, 0x1000,
                                  0);
     PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     return 1;
@@ -660,11 +661,11 @@ s32 daMoray_c::InitResources()
     cylOffset1.x = sMorayCylinderOffset.x;
     cylOffset1.y = sMorayCylinderOffset.y;
     cylOffset1.z = sMorayCylinderOffset.z;
-    mdCcAcPos_c1.Init(this, cylOffset1, 0x32000, 0x50000, 0x200004, 0);
+    mdCcAcPos_c1.Init(this, cylOffset1, 0x32000, 0x50000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     cylOffset2.x = sMorayCylinderOffset.x;
     cylOffset2.y = sMorayCylinderOffset.y;
     cylOffset2.z = sMorayCylinderOffset.z;
-    mdCcAcPos_c2.Init(this, cylOffset2, 0x32000, 0x50000, 0x200000, 0);
+    mdCcAcPos_c2.Init(this, cylOffset2, 0x32000, 0x50000, DCC_ENEMY, 0);
 
     /* Second bind is unused. Dropping the constructor and FromID shrinks
        InitResources by 0x14, so the ROM really does call them. */

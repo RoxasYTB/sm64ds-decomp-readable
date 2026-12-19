@@ -45,6 +45,16 @@ enum daUdlift_c_AssetId {
 #include "math/Approach.h"
 #include "sound_data.h"
 
+/* daUdlift_c::mState, the index into sUdliftStates. */
+#define STATE_WAIT 0
+#define STATE_MOVE_UP 1
+#define STATE_MOVE_DOWN 2
+#define STATE_STOP 3
+#define STATE_STOP_AT_BOTTOM 4
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 typedef void (daUdlift_c::*State)();
 
 /* Profile ids from the ROM debug-name table. */
@@ -103,7 +113,7 @@ void daUdlift_c::OnMeshClsnTouch(void *collider, daUdlift_c *self, daPly_c *play
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* If the touching actor is the player (0xbf), hold it as mRider and mark
@@ -136,7 +146,7 @@ int daUdlift_c::InitResources()
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&daUdlift_c::OnMeshClsnTouch);
     mRider = 0;
-    mState = 0;
+    mState = STATE_WAIT;
 
     /* The top of the shaft is where the lift was placed and the spawn word
        says how far down it travels. The mMode == 2 arm is unreachable here:
@@ -171,7 +181,7 @@ int daUdlift_c::Behavior()
 
     /* Waiting or stopped: once the rider is on the ground and mIsRidden is
        clear, forget them and arm the trigger again. */
-    if (mState == 0 || mState == 3 || mState == 4) {
+    if (mState == STATE_WAIT || mState == STATE_STOP || mState == STATE_STOP_AT_BOTTOM) {
         if (mRider != 0 && mRider->IsInAir() == 0 && mIsRidden == 0) {
             mRider = 0;
             mIsArmed = 1;
@@ -210,7 +220,7 @@ void daUdlift_c::StateWait()
 
     if (mIsAtBottom == 0) {
         if (mRider != 0 && mIsArmed == 1) {
-            mState = 2;
+            mState = STATE_MOVE_DOWN;
             mIsArmed = 0;
             return;
         }
@@ -227,13 +237,13 @@ void daUdlift_c::StateWait()
             mPos.y = mBottomY;
             mIsAtBottom = 1;
         } else {
-            mState = 2;
+            mState = STATE_MOVE_DOWN;
         }
         return;
     }
 
     if (mRider != 0 && mIsArmed == 1) {
-        mState = 1;
+        mState = STATE_MOVE_UP;
         mIsArmed = 0;
         return;
     }
@@ -247,7 +257,7 @@ void daUdlift_c::StateWait()
         mPos.y = mTopY;
         mIsAtBottom = 0;
     } else {
-        mState = 1;
+        mState = STATE_MOVE_UP;
     }
 }
 
@@ -255,7 +265,7 @@ void daUdlift_c::StateWait()
 void daUdlift_c::StateMoveUp()
 {
     Vector3 &camPos = mCamSpacePos;
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, camPos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
     ApproachLinear(mSpeed.y, (10 << 12), (2 << 12));
     mPos.y += mSpeed.y;
     if (mPos.y < mTopY)
@@ -264,21 +274,21 @@ void daUdlift_c::StateMoveUp()
     mIsAtBottom = 0;
 
     if (mMode != 0) {
-        mState = 3;
+        mState = STATE_STOP;
         return;
     }
     if (mClosestPlayer != 0 && mClosestPlayer->mPos.y <= mMiddleY) {
-        mState = 2;
+        mState = STATE_MOVE_DOWN;
         return;
     }
-    mState = 3;
+    mState = STATE_STOP;
 }
 
 /* State 2, descending: speed up toward 10 units a frame and stop at
  * mBottomY. */
 void daUdlift_c::StateMoveDown()
 {
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
     /* UDLIFT plays a one-shot (bank 3, id 0x40) on the first frame. One
        Vector3& shared with PlayLong grows this function, so this call names
        mCamSpacePos again. */
@@ -293,18 +303,18 @@ void daUdlift_c::StateMoveDown()
     mIsAtBottom = 1;
 
     if (mMode == 1) {
-        mState = 4;
+        mState = STATE_STOP_AT_BOTTOM;
         return;
     }
     if (mMode == 2) {
-        mState = 3;
+        mState = STATE_STOP;
         return;
     }
     if (mClosestPlayer != 0 && mClosestPlayer->mPos.y >= mMiddleY) {
-        mState = 1;
+        mState = STATE_MOVE_UP;
         return;
     }
-    mState = 3;
+    mState = STATE_STOP;
 }
 
 /* State 4, stopped at the bottom: on the first frame play bank-3 sound 0x6b
@@ -323,7 +333,7 @@ void daUdlift_c::StateStopAtBottom()
         Earthquake(pos, (800 << 12));
     }
     if (mIsArmed == 1)
-        mState = 1;
+        mState = STATE_MOVE_UP;
 }
 
 /* State 3, stopped: the same first-frame sound and Earthquake, then wait
@@ -341,7 +351,7 @@ void daUdlift_c::StateStop()
         Earthquake(pos, (800 << 12));
     }
     if (mIsArmed == 1)
-        mState = 0;
+        mState = STATE_WAIT;
 }
 
 /* Static-init globals (was the handwritten __sinit_ov095_0213722c shard).

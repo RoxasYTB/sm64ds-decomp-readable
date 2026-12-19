@@ -47,6 +47,9 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Ring_c_ActorId {
     ACTOR_OBJ_VOLCANO_CANNON = 243,
@@ -73,7 +76,7 @@ extern "C" {
  * off screen. This int-returning predicate is what makes the ROM
  * materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Ring_c through RTTI,

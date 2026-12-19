@@ -31,6 +31,9 @@ enum daDpLift_c_AssetId { ASSET_DP_LIFT_BMD = 0x05e1, ASSET_DP_LIFT_KCL = 0x05e2
 
 #pragma defer_codegen off
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* Lift model, collision file (ov025 .bss) and marker model (ov002 .bss).
  * This TU's two handles are defined at the end of this file so the
  * constructors do not enter .text. */
@@ -149,7 +152,7 @@ ClsnFile gDpLiftCollisionFile(ASSET_DP_LIFT_KCL);
 /* Remembers that the player (actor 0xbf) stood on the lift, for Behavior's
    idle state. */
 void daDpLift_c::OnStoodOn(dActor_c *rider) {
-    int isPlayer = rider->actorID == 0xbf;
+    int isPlayer = rider->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = true;
 }

@@ -27,6 +27,9 @@ enum daBgSnwmn_c_AssetId {
 
 #include "math/MtxStack.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_BIG_SNOWMAN_HEAD 273
+
 /* arm9 C helper with no shared header. */
 int IsStarCollectedInLevel(s8 levelID, int starID);
 
@@ -53,7 +56,7 @@ s32 daBgSnwmn_c::InitResources() {
     void *model;
 
     if (IsStarCollectedInLevel(0xa, 5) == 0) {
-        dActor_c::Spawn(0x111, 0, mPos, &mAngle, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BIG_SNOWMAN_HEAD, 0, mPos, &mAngle, mAreaId, -1);
         MarkForDestruction();
     }
 
@@ -71,7 +74,7 @@ s32 daBgSnwmn_c::InitResources() {
     if (mShadow.InitCylinder() == 0)
         return 0;
 
-    mCylClsn.Init(this, sBigSnowmanBodyOffset, 0xc3000, 0x17c000, 0x800004, 0);
+    mCylClsn.Init(this, sBigSnowmanBodyOffset, 0xc3000, 0x17c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     pos.x = mPos.x;
     pos.y = mPos.y;

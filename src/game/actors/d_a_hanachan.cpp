@@ -70,6 +70,22 @@ enum daHanachan_c_AssetId {
 #include "SpawnInfo.h"
 #include "CLPS.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* sHanachanStates indices: the state SetState installs. */
+#define STATE_DEMOWAIT 0
+#define STATE_DEMOCALL 1
+#define STATE_MOVE_STOP 2
+#define STATE_MOVE_START 3
+#define STATE_MOVE 4
+#define STATE_DAMAGE 5
+#define STATE_DAMAGETALK 6
+#define STATE_DEAD 7
+#define STATE_DAMAGE_STOP 8
+#define STATE_DAMAGE_WAIT 9
+#define STATE_DAMAGE_START 10
+
+
 
 extern daHanachan_c::State sHanachanStates[];
 
@@ -102,7 +118,7 @@ void daHanachan_c::StateDamageStartMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
                                   0);
     }
     {
@@ -122,7 +138,7 @@ void daHanachan_c::StateDamageStartMain() {
                 flag = 0;
         }
         if (flag == 1)
-            SetState(4);
+            SetState(STATE_MOVE);
     }
     mStateTimer++;
     if (mStateTimer > 12)
@@ -132,15 +148,15 @@ void daHanachan_c::StateDamageStartMain() {
 /* DAMAGE_START entry. */
 void daHanachan_c::StateDamageStartInit() {
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, 0x40000000, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 }
 
 /* DAMAGE_WAIT: wait out the timer, then DAMAGE_START. */
 void daHanachan_c::StateDamageWaitMain() {
     if (DecIfAbove0_Byte(&mStateTimer))
         return;
-    SetState(10);
+    SetState(STATE_DAMAGE_START);
 }
 
 /* DAMAGE_WAIT entry: 90 frames. */
@@ -156,7 +172,7 @@ void daHanachan_c::StateDamageStopMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
                                   0);
     }
 
@@ -175,7 +191,7 @@ void daHanachan_c::StateDamageStopMain() {
                 flag = 0;
         }
         if (flag == 1)
-            SetState(9);
+            SetState(STATE_DAMAGE_WAIT);
     }
 
     mStateTimer++;
@@ -186,8 +202,8 @@ void daHanachan_c::StateDamageStopMain() {
 /* DAMAGE_STOP entry. */
 void daHanachan_c::StateDamageStopInit() {
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, 0x40000000, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 }
 
 /* DEAD: poof one segment every five frames while the scales settle, then spawn the star and go to MOVE_START. */
@@ -242,7 +258,7 @@ void daHanachan_c::StateDeadMain() {
     }
     UntrackAndSpawnStar((s8 &)mStarTrackID, mStarID, mPos, 4);
     Sound::StopLoadedMusic_Layer3();
-    SetState(3);
+    SetState(STATE_MOVE_START);
 }
 
 /* DEAD entry. */
@@ -257,13 +273,13 @@ void daHanachan_c::StateDeadInit() {
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
 void daHanachan_c::StateDamageTalkMain() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
-    if (mPlayer->GetTalkState() != 2)
+    if (mPlayer->GetTalkState() != PLAYER_TALK_HELD)
         return;
     if (mHealth > 1) {
-        SetState(3);
+        SetState(STATE_MOVE_START);
         return;
     }
-    SetState(7);
+    SetState(STATE_DEAD);
 }
 
 /* DAMAGETALK entry. */
@@ -308,15 +324,15 @@ void daHanachan_c::StateDamageMain() {
     }
 
     PlayBank3SoundAt(NCS_SE_SCT_HNA_MESSAGE, &mCamSpacePos);
-    SetState(6);
+    SetState(STATE_DAMAGETALK);
 }
 
 /* DAMAGE entry: hurt animation, flag 4 on the first cylinder set, one health lost. */
 void daHanachan_c::StateDamageInit() {
     mParticle = 0;
     for (int i = 0; i < 5; i++) {
-        mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, 0x40000000, 0x1000, 0);
-        mdCc_cs1[i].flags |= 4;
+        mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mdCc_cs1[i].flags |= DCC_CHAR_PROJECTILE;
     }
     if (mHealth > 1)
         mHealth--;
@@ -401,7 +417,7 @@ void daHanachan_c::StateMoveStartMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
                                   0);
     }
 
@@ -434,7 +450,7 @@ void daHanachan_c::StateMoveStartMain() {
                 }
                 gCamera->mFlags &= ~8;
                 mDriveCamera = 0;
-                SetState(4);
+                SetState(STATE_MOVE);
             }
         }
     }
@@ -448,10 +464,10 @@ void daHanachan_c::StateMoveStartMain() {
 void daHanachan_c::StateMoveStartInit() {
     int i;
     for (i = 0; i < 5; i++)
-        mdCc_cs1[i].flags &= ~4;
+        mdCc_cs1[i].flags &= ~DCC_CHAR_PROJECTILE;
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, 0x40000000, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
 }
 
 /* MOVE_STOP: when the intro talk ends, start the music and enter MOVE_START. */
@@ -462,13 +478,13 @@ void daHanachan_c::StateMoveStopMain() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
 
     if (mStateTimer == 0) {
-        mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, 0x40000000, 0x1000, 0);
-        mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, 0x40000000, 0x1000, 0);
+        mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
                                   0);
     }
 
@@ -489,10 +505,10 @@ void daHanachan_c::StateMoveStopMain() {
                 flag = 0;
         }
         if (flag == 1) {
-            if (player->GetTalkState() == 2) {
+            if (player->GetTalkState() == PLAYER_TALK_HELD) {
                 Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
                 Message::EndTalk();
-                SetState(3);
+                SetState(STATE_MOVE_START);
             }
         }
     }
@@ -522,7 +538,7 @@ void daHanachan_c::StateDemoCallMain() {
     gCamera->SetFlag_3();
     mDriveCamera = 1;
     PlayBank3SoundAt(NCS_SE_SCT_HNA_MESSAGE, &mCamSpacePos);
-    SetState(2);
+    SetState(STATE_MOVE_STOP);
 }
 
 /* DEMOCALL entry: remember the closest player. */
@@ -540,7 +556,7 @@ void daHanachan_c::StateDemoWaitMain() {
     len = VEC_Mag(&v);
     player = ClosestPlayer();
     if (player->mPos.y > mPos.y + 0x12c000) {
-        SetState(1);
+        SetState(STATE_DEMOCALL);
         return;
     }
 
@@ -650,13 +666,13 @@ void daHanachan_c::HandlePlayerHits() {
             }
             mSegmentBounceTimer[0] = 0x1e;
             mPlayer = (daPly_c *)a;
-            SetState(5);
+            SetState(STATE_DAMAGE);
             return;
         }
         if (i == 0) {
             v = mPos;
             ((daPly_c *)a)->Hurt(v, 2, 0xc000, 1, 0, 1);
-            SetState(8);
+            SetState(STATE_DAMAGE_STOP);
         }
     }
     {
@@ -1029,7 +1045,7 @@ int daHanachan_c::InitResources() {
         ((daHanachan_c *)posRow)->mSegmentScale[0].z = 0x1000;
         radius = sSegmentClipRadius[i];
         cyl1->Init(this, *segPos, radius + 0xA000, cyl1Height, cyl1Flags, 0x26FE0);
-        cyl2->Init(this, *segPos, radius, cyl2Height, 0x200004, 0x26FE0);
+        cyl2->Init(this, *segPos, radius, cyl2Height, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26FE0);
         texRow += 0x14;
         animRow++;
         cyl1++;
@@ -1049,7 +1065,7 @@ int daHanachan_c::InitResources() {
                               (s16)((5 - j) * 3));
     }
 
-    SetState(0);
+    SetState(STATE_DEMOWAIT);
     mWithMeshClsn.Init(this, 0x14000, 0x14000, 0, 0);
     mHealth = 4;
     UpdateSegmentModels();

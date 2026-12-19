@@ -43,6 +43,9 @@
 #include "daSoundObj_c.h"
 #include "Sound.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_SOUND_OBJ 359
+
 /* opt_loop_invariants is set once, for the whole file. The one loop in
    the file is InitResources' FindWithActorID walk, whose 0x167 and
    PlaySub constants the ROM loads inside the loop. With loop-invariant
@@ -139,7 +142,7 @@ int daSoundObj_c::InitResources()
     /* while(1)/break is the ROM's loop shape: for and
        assignment-in-condition forms both un-match InitResources. */
     while (1) {
-        actor = FindWithActorID(0x167, actor);
+        actor = FindWithActorID(ACTOR_SOUND_OBJ, actor);
         if (actor == 0)
             break;
         if (actor != this) {

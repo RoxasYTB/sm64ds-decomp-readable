@@ -52,6 +52,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
 /* One row of the state table: enter action (pmf[0]), per-frame update
  * (pmf[1]) and a name literal. */
 typedef void (daObjPowerUpItem_c::*FlowerPMF)();
@@ -99,11 +104,11 @@ daObjPowerUpItem_c::~daObjPowerUpItem_c()
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* Update for a resting flower. Unless its param1 is FLOWER_PARAM_PERSISTENT it
@@ -457,7 +462,7 @@ int daObjPowerUpItem_c::InitResources()
     mScale.y = 0xfa0;
     mScale.z = 0xfa0;
 
-    mdCcAc_c.Init(this, 0x32000, 0x64000, 0x800002, 0x8000);
+    mdCcAc_c.Init(this, 0x32000, 0x64000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
 

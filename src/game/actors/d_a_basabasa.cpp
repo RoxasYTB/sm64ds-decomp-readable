@@ -25,6 +25,17 @@ enum daBasabasa_c_AssetId {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
 
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
@@ -62,7 +73,7 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x2400) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -77,7 +88,7 @@ void daBasabasa_c::CheckTouch() {
         return;
     }
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         KillByAttack(p, 0);
@@ -87,7 +98,7 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x4380) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 3;
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -95,20 +106,20 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x40) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
 
     /* Through an int: testing actorID in the `if` compiles differently. */
-    isPlayer = (p->actorID == 0xbf);
+    isPlayer = (p->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
 
@@ -126,7 +137,7 @@ void daBasabasa_c::CheckTouch() {
 
     if (JumpedOnByPlayer(mdCcAc_c, *p) != 0) {
         p->Bounce(0x28000);
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -154,11 +165,11 @@ int daBasabasa_c::ExecuteReturn() {
         if (mStateTimer < 20)
             mStateTimer = 20;
     }
-    if (dist < 0x1f4000 && (mFlags & 8)) {
+    if (dist < 0x1f4000 && (mFlags & MFLAG_OFF_SCREEN)) {
         mPerchTimer++;
         if (mPerchTimer > 100) {
             mPerchTimer = 0;
-            mFlags |= 1;
+            mFlags |= MFLAG_CLIP_BEHAVIOR;
             mPrevAngle.x = -0x8000;
             mAngle.x = mPrevAngle.x;
             mPos.x = mHomePos.x;
@@ -191,7 +202,7 @@ int daBasabasa_c::EnterReturn() {
     mStateTimer = ((r >> 8) & 0x1f) + 50;
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
     mAnmModel1.speed = 0x1000;
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     return 1;
 }
 
@@ -273,7 +284,7 @@ int daBasabasa_c::ExecutePerch() {
 }
 
 int daBasabasa_c::EnterPerch() {
-    mFlags = 3;
+    mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     mIsFlying = 0;
     mAnmModel2.speed = 0x1000;
     mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, 0, 0x1000, 0);
@@ -316,7 +327,7 @@ void daBasabasa_c::OnPendingDestroy() {}
 
 int daBasabasa_c::Render() {
     /* Through an int: testing mFlags in the `if` compiles differently. */
-    int flag = (mFlags & 0x40000) != 0;
+    int flag = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag != 0)
         return 1;
     if (mIsFlying == 1) {
@@ -341,7 +352,7 @@ int daBasabasa_c::Behavior() {
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel1, 3) != 0) {
         return 1;
     }
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
         return 1;
@@ -400,7 +411,7 @@ int daBasabasa_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gBasabasaFlyAnimationFile);
     dExtFrameCtrl_c::LoadFile(gBasabasaWaitAnimationFile);
     mTerminalVelocity = -0xa000;
-    mdCcAc_c.Init(this, 0x28000, 0x28000, 0x200000, 0x7eff0);
+    mdCcAc_c.Init(this, 0x28000, 0x28000, DCC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mPrevAngle.x = -0x8000;
     mAngle.x = mPrevAngle.x;

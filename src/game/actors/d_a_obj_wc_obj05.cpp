@@ -27,6 +27,7 @@ enum d_a_obj_wc_obj05_AssetId { ASSET_WC_OBJ05_BMD = 0x06d3, ASSET_WC_OBJ05_KCL 
 #include "SharedFilePtr.h"
 #include "Sound.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj05_ActorId {
@@ -100,7 +101,7 @@ s32 daObjWc_Obj05_c::Behavior() {
         break;
     case 1: {
         mPos.y -= 0x14000;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         {
             int v = mRestPosY - 0xa28000;
             if (mPos.y <= v) {
@@ -113,7 +114,7 @@ s32 daObjWc_Obj05_c::Behavior() {
     }
     case 2: {
         if (mDwellTimer >= 110) {
-            int snd = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+            int snd = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
             mSoundHandle = snd;
             mPos.y += 0xa000;
             if (mPos.y >= mRestPosY) {

@@ -41,6 +41,10 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* A state record: ChangeState stores its address in mState
    and calls a non-null enter; past the UpdateKillByInvincibleChar check,
    Behavior calls a non-null update. Every handler returns 1. */
@@ -107,7 +111,7 @@ HolheiState sThrowState = {&daHolhei_c::St_Throw_Init, &daHolhei_c::St_Throw_Mai
    int-returning: that is what makes the ROM materialize the 0/1 before
    testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
@@ -145,7 +149,7 @@ int daHolhei_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gHoruheiWalkAnimationFile);
     mVertAccel = -0x3000;
     mTerminalVelocity = -0x1e000;
-    mdCc_c.Init(this, 0xc8000, 0xfa000, 0x200004, 0x3010);
+    mdCc_c.Init(this, 0xc8000, 0xfa000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_EGG);
     mModel.speed = 0x1000;
     mMeshClsn.Init(this, 0x118000, 0x118000, 0, 0);
     mHomePos.x = mPos.x;
@@ -261,7 +265,7 @@ int daHolhei_c::CleanupResources()
    the carried matrix onto the model. */
 void daHolhei_c::HomeCarryOffset() {
     int idx = 0;
-    if (mHeld->param1 == 2)
+    if (mHeld->param1 == PLAYER_CHAR_WARIO)
         idx = 1;
     ApproachAsymptoticMinStep(&mCarryOffs.x, sHolheiCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
     ApproachAsymptoticMinStep(&mCarryOffs.y, sHolheiCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
@@ -369,7 +373,7 @@ int daHolhei_c::St_Walk_Main() {
     mHorzSpeed = 0xa000;
     pl = ClosestPlayer();
 
-    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, mCamSpacePos, 0);
+    mMoveSound = Sound::PlayLong(mMoveSound, NCS_SEQARC_SCENE, NCS_SE_SCL_HRU_MOVE, mCamSpacePos, 0);
 
     if (pl != 0 && mChaseCooldown == 0) {
         Vector3 *pos = &pl->mPos;
@@ -491,7 +495,7 @@ int daHolhei_c::St_Charge_Main() {
         }
     }
 
-    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, mCamSpacePos, 0);
+    mMoveSound = Sound::PlayLong(mMoveSound, NCS_SEQARC_SCENE, NCS_SE_SCL_HRU_MOVE, mCamSpacePos, 0);
 
     {
         int s = mChargeStep;
@@ -523,9 +527,9 @@ int daHolhei_c::St_Grabbed_Main() {
     if (IsFlagSet(this, 0x400) || IsFlagSet(this, 0x2000) || !IsFlagSet(this, 0x100)) {
         dActor_c *held = mHeld;
         mPrevAngle.y = held->mAngle.y;
-        mdCc_c.flags |= 2;
+        mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         ChangeState(&sHolheiThrownState);
-        if (mHeld->param1 == 2) {
+        if (mHeld->param1 == PLAYER_CHAR_WARIO) {
             mSpeed.y = 0x50000;
             mHorzSpeed = 0x14000;
         }
@@ -571,7 +575,7 @@ int daHolhei_c::St_Thrown_Main() {
 
 /* Play the lift animation once, from the top. */
 int daHolhei_c::St_Lift_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), 0x40000000, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), ANIM_PLAY_ONCE, 0x1000, 0);
     mChargeStep = 0;
     return 1;
 }
@@ -604,7 +608,7 @@ int daHolhei_c::St_LiftLoop_Main() {
 
 /* Play the throw animation once, from the top. */
 int daHolhei_c::St_Throw_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), 0x40000000, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -617,7 +621,7 @@ int daHolhei_c::St_Throw_Main() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_THROW, &mCamSpacePos);
     }
     if (mModel.Finished()) {
-        mdCc_c.flags &= ~2;
+        mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
         ChangeState(&sTurnHomeState);
     }
     return 1;
@@ -635,7 +639,7 @@ void daHolhei_c::HandleCylinderHit() {
     struct Vector3_16 v;
 
     id = mdCc_c.otherOwner;
-    if (id != 0 && (a = dActor_c::FindWithID(id)) != 0 && (mdCc_c.hitFlags & 0x10) != 0) {
+    if (id != 0 && (a = dActor_c::FindWithID(id)) != 0 && (mdCc_c.hitFlags & DCC_MEGA_CHARACTER) != 0) {
         v.x = 0x1000;
         v.y = 0;
         v.z = 0;
@@ -658,13 +662,13 @@ void daHolhei_c::HandleCylinderHit() {
     angle = HorzAngleToCPlayer();
     angle = AngleDiff(angle, mAngle.y);
     if (angle > 0x2000) {
-        if ((mdCc_c.hitFlags & 0x1000) == 0)
+        if ((mdCc_c.hitFlags & DCC_GRAB) == 0)
             return;
         mFlags |= 0x80;
         if (player->TryGrab(*this) == 0)
             return;
         mHeld = player;
-        mdCc_c.flags |= 2;
+        mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         mHorzSpeed = 0;
         ChangeState(&sGrabbedState);
         return;

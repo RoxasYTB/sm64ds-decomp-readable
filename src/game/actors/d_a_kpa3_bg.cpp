@@ -32,6 +32,14 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* sKpa3BgStates indices: the state mState holds. */
+#define STATE_START 0
+#define STATE_CHECK 1
+#define STATE_FALL 2
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_KOOPA 279
+
 struct BMD_File;
 struct KCL_File;
 struct CLPS_Block;
@@ -90,7 +98,7 @@ void daKpa3Bg_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *othe
    (actor ID 0x117); Behavior clears the flag every frame. The comparison
    is materialised into an int before the test, as the ROM does. */
 void daKpa3Bg_c::OnStoodOn(dActor_c *other) {
-    int isKoopa = other->actorID == 0x117;
+    int isKoopa = other->actorID == ACTOR_KOOPA;
     if (isKoopa != 0)
         mTouchedKoopa = 1;
 }
@@ -110,7 +118,7 @@ s32 daKpa3Bg_c::InitResources()
     mMeshCollider.Enable(this);
     mKoopaUniqueId = 0;
     mTouchedKoopa = 0;
-    mState = 0;
+    mState = STATE_START;
     mActive = 0;
     mPhase = 0;
     mTimer = mPhase;
@@ -145,10 +153,10 @@ s32 daKpa3Bg_c::CleanupResources()
 /* mState 0: finds the daKpa actor (id 0x117), remembers its uniqueID and
    moves to mState 1. Retries every frame until Bowser exists. */
 void daKpa3Bg_c::StateStart() {
-    dActor_c *koopa = dActor_c::FindWithActorID(0x117, 0);
+    dActor_c *koopa = dActor_c::FindWithActorID(ACTOR_KOOPA, 0);
     if (koopa) {
         mKoopaUniqueId = koopa->uniqueID;
-        mState = 1;
+        mState = STATE_CHECK;
     }
 }
 
@@ -166,7 +174,7 @@ void daKpa3Bg_c::StateCheck() {
     }
     if (mTouchedKoopa != 0 && koopa->mState == 0xd) {
         if ((koopa->mCondFlags & 0x10000) != 0)
-            mState = 2;
+            mState = STATE_FALL;
     }
     if (koopa->mHealth == 1) {
         if (koopa->mState == 3 || koopa->mHoldState != 0)
@@ -177,7 +185,7 @@ void daKpa3Bg_c::StateCheck() {
         return;
     }
     if (mVariant * 20 < mTimer)
-        mState = 2;
+        mState = STATE_FALL;
     mTimer++;
 }
 

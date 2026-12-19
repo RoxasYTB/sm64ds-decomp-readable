@@ -275,7 +275,7 @@ s32 daDsnBase_c::Init() {
                                  *(BTP_File *)files->texAnim->filePtr);
         files = mFileTable;
         texAnim = files->texAnim;
-        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
 
     if (!mShadowModel.InitCuboid())

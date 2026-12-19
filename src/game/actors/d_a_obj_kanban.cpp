@@ -27,6 +27,7 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 #include "nitro/fx/fx_trig.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
+#include "player_talk_ids.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjKanban_c_ActorId {
@@ -87,7 +88,7 @@ int daObjKanban_c::Behavior() {
         }
 
         switch (tgt->GetTalkState()) {
-        case 0:
+        case PLAYER_TALK_STARTING:
             switch (mState) {
             case 0:
                 if (Vec3_HorzDist(&tpos, &pos) < 0x32000) {
@@ -116,7 +117,7 @@ int daObjKanban_c::Behavior() {
                 break;
             }
             break;
-        case 1:
+        case PLAYER_TALK_ACTIVE:
             break;
         default:
             mTalkingPlayer = 0;

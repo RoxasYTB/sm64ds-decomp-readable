@@ -130,6 +130,8 @@ enum daKing_Donketu_c_AssetId {
 #include "math/Approach.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
 
 /* Actor ids (symbols/actor_debug_names.tsv gives them in decimal) that this
    boss looks up or spawns. */
@@ -408,7 +410,7 @@ s32 daKing_Donketu_c::HandleHit() {
         return 0;
 
     hit = 0;
-    if (mdCcAcPos_c.hitFlags & 0x6000) {
+    if (mdCcAcPos_c.hitFlags & (DCC_EGG | DCC_EXPLOSION)) {
         SpawnHitParticles(this);
         mHorzSpeed = 0x20000;
         hit = 1;
@@ -434,7 +436,7 @@ s32 daKing_Donketu_c::HandleHit() {
                 }
             }
             if (hit == 0) {
-                if ((mdCcAcPos_c.hitFlags & 0x70) || (player->mIsMetal != 0) ||
+                if ((mdCcAcPos_c.hitFlags & (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH)) || (player->mIsMetal != 0) ||
                     (JumpedOnByPlayer(mdCcAcPos_c, *player) != 0)) {
                     SpawnHitParticles(this);
                     mHorzSpeed = 0x20000;
@@ -445,7 +447,7 @@ s32 daKing_Donketu_c::HandleHit() {
     }
 
     if (hit == 0) {
-        if (mdCcAcPos_c.hitFlags & 0x400) {
+        if (mdCcAcPos_c.hitFlags & DCC_DIVE) {
             SpawnHitParticles(this);
             mHorzSpeed = 0x3d000;
             hit = 1;
@@ -523,7 +525,7 @@ s32 daKing_Donketu_c::HandleHit() {
         mPrevAngle.y += 0x8000;
         PlayBank3SoundAtPosition(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
-        mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, 0x40000000,
+        mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                                0x1000, 0);
         mBlendAnmModel.speed = 0x1000;
         mPhase = 2;
@@ -614,10 +616,10 @@ int daKing_Donketu_c::EnterDefeat() {
    effects going until mTalkPlayer's talk state reads -1, then goes to ..3370. */
 int daKing_Donketu_c::UpdateDefeatCutscene3() {
     daPly_c *pl = mTalkPlayer;
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     gCamera->SetFlag_3();
     RenewLoopedParticles();
-    if (pl->GetTalkState() == -1) {
+    if (pl->GetTalkState() == PLAYER_TALK_NONE) {
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatState);
     }
     return 1;
@@ -641,7 +643,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene2() {
     dCamera_c* cam;
 
     player = ClosestPlayer();
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     if (player == 0) return 1;
 
     RenewLoopedParticles();
@@ -715,7 +717,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene1() {
     daPly_c *player;
     dCamera_c* cam;
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
 
     player = ClosestPlayer();
     if (player != 0 && player->mIsAirborne == 0) {
@@ -784,7 +786,7 @@ int daKing_Donketu_c::UpdateJumpEnd() {
 struct BCA_File;
 int daKing_Donketu_c::EnterJumpEnd() {
     mEdgeRecovered = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, 4, 0x40000000,
+    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                            0x1000, 0);
     return 1;
 }
@@ -807,7 +809,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
     if (state != 0) {
         if (state == 1) {
             mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpStAnimationFile.filePtr, 4,
-                                   0x40000000, 0x1000, 0);
+                                   ANIM_PLAY_ONCE, 0x1000, 0);
             mBlendAnmModel.speed = 0x1000;
             mSpeed.y = 0x46000;
             mLandedWaypoint = 0xff;
@@ -874,7 +876,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
             mLandedWaypoint = 0;
             if (mStateScratch == 0) {
                 mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, 4,
-                                       0x40000000, 0x1000, 0);
+                                       ANIM_PLAY_ONCE, 0x1000, 0);
             }
             mStateScratch += 1;
             if (mStateScratch < 0x82) {
@@ -1050,7 +1052,7 @@ int daKing_Donketu_c::EnterFirstWaypointHop() {
    mHorzSpeed and goes to ..33b0. */
 int daKing_Donketu_c::UpdateDefeatFall() {
     ApproachLinear(mAngle.x, -0x4000, 0x400);
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     if (mSpawnPos.y > mPos.y && mWithMeshClsn.IsOnGround()) {
         SpawnLandingEffects(0x7d0000);
         PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
@@ -1098,7 +1100,7 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
         return 1;
     }
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x16e, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_HOLDOUT_LV, mCamSpacePos, 0);
 
     in.z = 0;
     in.z = 0x78000;
@@ -1227,7 +1229,7 @@ int daKing_Donketu_c::EnterHitReaction() {
 
     fix = 0x1000;
     t = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, 4, 0x40000000,
+    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                            fix, t);
     mBlendAnmModel.speed = fix;
     ang = HorzAngleToCPlayer();
@@ -1434,7 +1436,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     cam->SetLookAt(la);
     cam->SetPos(ps);
 
-    if (player->GetTalkState() == -1) {
+    if (player->GetTalkState() == PLAYER_TALK_NONE) {
         cam->mFlags &= ~8;
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
         Sound_SetRange7();
@@ -1826,7 +1828,7 @@ int daKing_Donketu_c::InitResources()
     v.x = sKingDonketuCylinderOffset.x;
     v.y = sKingDonketuCylinderOffset.y;
     v.z = sKingDonketuCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0xa4000, 0x1e4000, 0x200000, 0x567f0);
+    mdCcAcPos_c.Init(this, v, 0xa4000, 0x1e4000, DCC_ENEMY, 0x567f0);
     mBlendAnmModel.speed = 0x2000;
     mWithMeshClsn.Init(this, 0x96000, 0x94000, 0, 0);
     mSpawnPos.x = mPos.x;

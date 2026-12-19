@@ -135,7 +135,7 @@ int daWbm_c::InitResources()
             mScale.x = 0x800;
             mScale.y = 0x800;
             mScale.z = 0x800;
-            mdCcAc_c.Init(this, 0x14000, 0x28000, 0x200004, 0);
+            mdCcAc_c.Init(this, 0x14000, 0x28000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
             mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
         }
         else
@@ -143,7 +143,7 @@ int daWbm_c::InitResources()
             mScale.x = 0x1000;
             mScale.y = 0x1000;
             mScale.z = 0x1000;
-            mdCcAc_c.Init(this, 0x28000, 0x50000, 0x204004, 0);
+            mdCcAc_c.Init(this, 0x28000, 0x50000, DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
             mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
         }
     }

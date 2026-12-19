@@ -35,6 +35,14 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* The collider offset at sEyBmColliderOffset: Vector3's constructor keeps the three
  * stores in the sinit (bss, not .data). */
 extern Vector3 sEyBmColliderOffset;
@@ -44,15 +52,15 @@ extern Vector3 sEyBmColliderOffset;
  * PLAYER. These int-returning predicates are what make the ROM materialize
  * 0/1 before testing it. */
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* `new` calls the inherited fBase_c::operator new; the implicit constructor
@@ -69,7 +77,7 @@ int daEyBm_c::InitResources() {
     if (!mShadowModel.InitCylinder())
         return 0;
 
-    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, 0x200002, 0x8000);
+    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -160,7 +168,7 @@ void daEyBm_c::HurtPlayer() {
         return;
     if (!IsPlayerActor(found))
         return;
-    if (mdCcAcPos_c.hitFlags & 0x8000)
+    if (mdCcAcPos_c.hitFlags & DCC_YOSHI_TONGUE)
         return;
 
     daPly_c *player = (daPly_c *)found;

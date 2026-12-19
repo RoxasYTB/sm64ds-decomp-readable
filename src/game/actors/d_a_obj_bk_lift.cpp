@@ -189,7 +189,7 @@ int daObjBk_Lift_c::Behavior() {
         if (IsClsnInRange(0x150000, 0x1000) != 0)
             UpdateClsnPosAndRot();
         if (Vec3_Dist(&mPos, &mPrevPos) != 0) {
-            mSoundID = Sound::PlayLong(mSoundID, 3, 0x82, mCamSpacePos, 0);
+            mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         }
         mJustSteppedOn = 0;
     } else {

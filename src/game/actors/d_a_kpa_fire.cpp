@@ -146,7 +146,7 @@ int daKpaFire_c::InitResources()
     if (this->mShadowModel.InitCylinder() == 0)
         return 0;
 
-    this->mdCcAc_c.Init(this, 0x28000, 0x50000, 0x200002,
+    this->mdCcAc_c.Init(this, 0x28000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY,
                         0); /* radius 40, height 80 units; flags 0x200002, vulnFlags 0 */
     this->mWithMeshClsn.Init(
         this, 0x32000, 0x32000, 0,
@@ -166,7 +166,7 @@ int daKpaFire_c::InitResources()
     this->mSubVariant = (this->param1 >> 4) & 3;
     /* flags bit 0 set = this cylinder is disabled (dCc_c::flags). */
     if (this->mVariant == VARIANT_MOUTH)
-        this->mdCcAc_c.flags |= 1;
+        this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = 0x2000;      /* 2.0 */
     this->mParticleHandle2 = 0;
     this->mParticleHandle = this->mParticleHandle2;
@@ -355,7 +355,7 @@ void daKpaFire_c::EndBurnOut() {
     {
         daPly_c *player = this->ClosestPlayer();
         daKpa_c* koopa;
-        if (player != 0 && player->param1 == 3 &&
+        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI &&
             (koopa = (daKpa_c*)dActor_c::FindWithActorID(ACTOR_KOOPA, 0)) != 0 &&
             koopa->mCapActorAlive == 0) {
             int chr;
@@ -463,7 +463,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
         this->mParticleHandle =
             Particle::System::NewCleanParticle(this->mParticleHandle, kPtclFlameSmall, this->mPos.x,
                                                this->mPos.y + 0x37000, this->mPos.z, 0);
-        this->mdCcAc_c.flags |= 1;
+        this->mdCcAc_c.flags |= DCC_DISABLED;
         ApplySideWobble();
         if (this->mWithMeshClsn.IsOnGround()) {
             this->mLanded++;
@@ -481,7 +481,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
         }
     } else {
         KeepParticlePair(kPtclFlame, 1, this->mFireScale * 0xc);
-        this->mdCcAc_c.flags &= ~1;
+        this->mdCcAc_c.flags &= ~DCC_DISABLED;
         if (this->mFrameCount > this->mFireScale * 0xa / 0x1000 + 5) {
             this->mFireScale -= 0x266;
             if (this->mFireScale <= 0)
@@ -726,7 +726,7 @@ void daKpaFire_c::UpdateScatter() {
 /* Init shared by variants 0 and 3: cylinder flags bit 0 set (cylinder
  * disabled), mFireScale 2.0 (0x2000), shadow multiplier 0x10. */
 void daKpaFire_c::InitNoCylinder() {
-    this->mdCcAc_c.flags |= 1;
+    this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = 0x2000;
     this->mShadowRadiusMul = 0x10;
 }

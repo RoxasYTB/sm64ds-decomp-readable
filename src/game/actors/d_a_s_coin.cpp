@@ -32,6 +32,14 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_HATENA_BLOCK 20
+#define ACTOR_ITEM_BLOCK 21
+#define ACTOR_STAR 178
+#define ACTOR_STARBASE 180
+#define ACTOR_PUSHBLOCK 192
+#define ACTOR_SECRET_COIN 329
+
 extern ModelFile gNumberModelFile;
 
 /* int-returning, so the ROM materializes the 0/1 of each ID test before
@@ -50,7 +58,7 @@ extern "C" SpawnInfo<daSCoin_c> g_profile_SECRET_COIN = {
 
 s32 daSCoin_c::InitResources()
 {
-    mdCcAc_c.Init(this, 0x64000, 0x40000, 0x800002, 0);
+    mdCcAc_c.Init(this, 0x64000, 0x40000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mStarID = param1 & 0xf;
     mGroupId = (param1 >> 8) & 0xf;
     mGroupRole = 0;
@@ -77,7 +85,7 @@ s32 daSCoin_c::Behavior()
             mLeaderUniqueID = uniqueID;
             daSCoin_c *other = 0;
             for (;;) {
-                other = (daSCoin_c *)dActor_c::FindWithActorID(0x149, other);
+                other = (daSCoin_c *)dActor_c::FindWithActorID(ACTOR_SECRET_COIN, other);
                 if (other == 0) break;
                 if (other != this) {
                     other->mGroupRole = 2;
@@ -114,7 +122,7 @@ void daSCoin_c::SpawnStar()
 {
     daStarBase_c *marker = 0;
     for (;;) {
-        marker = (daStarBase_c *)dActor_c::FindWithActorID(0xb4, marker);
+        marker = (daStarBase_c *)dActor_c::FindWithActorID(ACTOR_STARBASE, marker);
         if (marker == 0) return;
         if (mStarID == marker->mStarID) {
             int *base = &marker->mPos.x;
@@ -124,7 +132,7 @@ void daSCoin_c::SpawnStar()
             pos.z = base[2];
             pos.y += 0x12c000;
             daStar_c *star = (daStar_c *)dActor_c::Spawn(
-                0xb2, mStarID | 0x40, pos, 0, mAreaId, -1);
+                ACTOR_STAR, mStarID | 0x40, pos, 0, mAreaId, -1);
             if (star != 0) {
                 star->AddStarMarker();
             }
@@ -142,13 +150,13 @@ void daSCoin_c::LinkToBlock()
 {
     if (mBlockScanDone != 0) return;
     for (dActor_c *other = dActor_c::Next(0); other != 0; other = dActor_c::Next(other)) {
-        if (HasActorID(other, 0x14) || HasActorID(other, 0x15)) {
+        if (HasActorID(other, ACTOR_HATENA_BLOCK) || HasActorID(other, ACTOR_ITEM_BLOCK)) {
             if (Vec3_Dist(&mPos, &other->mPos) < 0xc8000) {
                 mClsnDisabled = 1;
                 ((daObjHatenaBlock_c *)other)->mHeldActor = this;
                 break;
             }
-        } else if (HasActorID(other, 0xc0)) {
+        } else if (HasActorID(other, ACTOR_PUSHBLOCK)) {
             if (Vec3_Dist(&mPos, &other->mPos) < 0xc8000) {
                 mClsnDisabled = 1;
                 ((daObjPushblock_c *)other)->mLinkedActor = this;
@@ -176,7 +184,7 @@ void daSCoin_c::Collect()
         Vector3 v = mPos;
         SpawnNumber(v, leader->mCollectedCount, false, 0, 0);
     }
-    mdCcAc_c.flags |= 1;
+    mdCcAc_c.flags |= DCC_DISABLED;
     if (leader->mCollectedCount == 5) {
         mDeathTimer = 30;
         return;

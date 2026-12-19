@@ -29,6 +29,7 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 #include "SharedFilePtr.h"
 #include "daObjTbox_c.h"
 #include "private/BTA_File.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_ks_water_ActorId {
@@ -98,7 +99,7 @@ int daObjKsWater_c::Behavior() {
         if (d < 0)
             d = -d;
         if (d < 0x92e000) {
-            mSoundID = Sound::PlayLong(mSoundID, 3, 0x96, mCamSpacePos, 0);
+            mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
             mPos.y -= 0x5000;
         }
     }

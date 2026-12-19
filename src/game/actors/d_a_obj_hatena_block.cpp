@@ -127,6 +127,9 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 struct CLPS_Block;
 struct KCL_File;
 struct BCA_File;
@@ -201,7 +204,7 @@ static inline int IsVsMode(void) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {

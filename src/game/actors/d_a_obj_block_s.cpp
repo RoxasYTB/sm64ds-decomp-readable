@@ -132,6 +132,7 @@ void RunningSlidingDustAt(s32, s32, s32);
 int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
 #include "sound_data.h"
+
 int Slope_GetSlideLossFactor(int x);
 
 extern "C" int ApproachAsymptoticMinStep(int *dst, int a, int b, int c, int d);
@@ -254,7 +255,7 @@ void daObjBlockS_c::EnterInMouth() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
     mHorzSpeed = 0;
-    mdCcAcPos_c1.flags &= ~0x2000;
+    mdCcAcPos_c1.flags &= ~DCC_EGG;
 }
 
 /* STATE_BOUNCING, update. Moves the crate (UpdatePos, then the
@@ -309,7 +310,7 @@ void daObjBlockS_c::EnterBouncing() {
     mHorzSpeed = mBounceCount * 0x5000;
     mEatingPlayer = 0;
     mHoldingPlayer = 0;
-    mdCcAcPos_c1.flags &= ~0x2000;
+    mdCcAcPos_c1.flags &= ~DCC_EGG;
 }
 
 /* STATE_SPIT_OUT, update. The same frame as STATE_THROWN's: move, run the
@@ -378,7 +379,7 @@ void daObjBlockS_c::EnterSpitOut() {
     mSpeed.y = 0xf000;
     mPrevHolder = mEatingPlayer;
     mEatingPlayer = 0;
-    mdCcAcPos_c1.flags |= 0x2000;
+    mdCcAcPos_c1.flags |= DCC_EGG;
 }
 
 /* STATE_THROWN, update. The same frame as STATE_SPIT_OUT's: move, run the
@@ -442,7 +443,7 @@ void daObjBlockS_c::EnterThrown() {
     mPrevHolder = mHoldingPlayer;
     mHoldingPlayer = 0;
 
-    mdCcAcPos_c1.flags |= 0x2000;
+    mdCcAcPos_c1.flags |= DCC_EGG;
 }
 
 /* STATE_CARRIED, update. Runs the collision step, and kills the crate (after
@@ -496,7 +497,7 @@ void daObjBlockS_c::UpdateCarried() {
  * 0x2000 on the first cylinder and zeroes the sink offset and target. */
 void daObjBlockS_c::EnterCarried() {
     mHorzSpeed = 0;
-    mdCcAcPos_c1.flags &= ~0x2000;
+    mdCcAcPos_c1.flags &= ~DCC_EGG;
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
 }
@@ -632,12 +633,12 @@ void daObjBlockS_c::ResetToHome() {
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    mdCcAcPos_c1.Init(this, a1, 0x3c000, 0x6e000, 0x200002, 0x4d390);
+    mdCcAcPos_c1.Init(this, a1, 0x3c000, 0x6e000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x4d390);
 
     a2.x = zero.x;
     a2.y = zero.y;
     a2.z = zero.z;
-    mdCcAcPos_c2.Init(this, a2, 0x3c000, 0x1e000, 0x800004, 0);
+    mdCcAcPos_c2.Init(this, a2, 0x3c000, 0x1e000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 }
 
 /* Pays out three coins at the crate's position (spread argument 15 units, 0xf000;
@@ -657,11 +658,11 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* Reacts to what touched the crate, from the first cylinder's hit state.
@@ -878,7 +879,7 @@ int daObjBlockS_c::UpdateFloorContact() {
     ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, 0x800);
 
     if ((mFloorNormal.y | mHorzSpeed) == 0) {
-        mdCcAcPos_c1.flags &= ~0x2000;
+        mdCcAcPos_c1.flags &= ~DCC_EGG;
         return 0;
     }
 
@@ -940,7 +941,7 @@ int daObjBlockS_c::UpdateFloorContact() {
     if (ApproachLinear(mHorzSpeed, 0, 0x800) == 0 && mClsnYOffsetTarget != 0xa0 &&
         mHorzSpeed > 0xa000) {
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-        mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, 3, 0x93, mCamSpacePos, 0);
+        mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
     }
 
     {
@@ -1031,7 +1032,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
                 if ((unsigned int)(body->currFrame << 4) >> 0x10 < 0xe)
                     r5 = 1;
             }
-            if (mHoldingPlayer->param1 == 2) {
+            if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + 2) & 0xff;
             }
             ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);

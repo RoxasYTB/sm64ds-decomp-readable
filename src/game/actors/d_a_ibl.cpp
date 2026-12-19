@@ -46,6 +46,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
 /* The position overload reads mPos through its reference, so the break puff
    reloads mPos.y after the kill-height test (a scalar mPos.y reuses the test's
    load and RollOffBehavior comes out 0x1e8 against the ROM's 0x1ec).
@@ -163,7 +166,7 @@ void daIbl_c::CheckContact() {
         return;
     }
     if ((fl & daIbl_HIT_ATTACK) != 0) {
-        if (a->param1 == 2) {
+        if (a->param1 == PLAYER_CHAR_WARIO) {
             Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos.x, mPos.y, mPos.z);
             PoofDust();
             MarkForDestruction();
@@ -726,14 +729,14 @@ int daIbl_c::InitResources()
             mDrawScale.x = 0x800;
             mDrawScale.y = 0x800;
             mDrawScale.z = 0x800;
-            mdCcAc_c.Init(this, 0x1e000, 0x1e000, 0x200004, 0x3c0);
+            mdCcAc_c.Init(this, 0x1e000, 0x1e000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
             mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
             mKillY = -0x640000;        /* -1600 units */
         } else {
             mDrawScale.x = 0x1000;
             mDrawScale.y = 0x1000;
             mDrawScale.z = 0x1000;
-            mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200004, 0x3c0);
+            mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
             mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
             /* Full size: scale 1.0, collider radius and height 100 units.
                Speed per frame: 25 units in sublevel 0x18, 20 in 6, else 10. */
@@ -756,11 +759,11 @@ int daIbl_c::InitResources()
     } else if (kind == daIbl_KIND_FREE_ROLL) {
         /* Kind 1, the free roller: no path. mFlags |= 1 clip-tests the ball,
            so its Behavior is skipped while it is off screen. */
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
         mDrawScale.x = 0x1000;
         mDrawScale.y = 0x1000;
         mDrawScale.z = 0x1000;
-        mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200004, 0x3c0);
+        mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
         mWithMeshClsn.SetLimMovFlag();
     } else if (kind == daIbl_KIND_SPAWNER) {

@@ -36,6 +36,9 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* local extern: no shared header declares these. */
 
 void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
@@ -75,7 +78,7 @@ extern SharkStateTable sSharkStates;
 daShark_c::~daShark_c() {}
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Step the hurt cylinder through its three offsets, then hurt the player
@@ -238,7 +241,7 @@ int daShark_c::InitResources() {
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mdCcAcPos_c.Init(this, mClsnOffset, 0x42000, 0x6e000, 0x200004, 0);
+    mdCcAcPos_c.Init(this, mClsnOffset, 0x42000, 0x6e000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     {
         PathPtr path;
         path.FromID(mPathID);

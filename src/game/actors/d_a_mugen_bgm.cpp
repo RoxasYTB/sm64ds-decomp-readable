@@ -117,7 +117,7 @@ int daMugenBGM_c::Behavior() {
     color = depth;
     flag = 0;
 
-    if (NumStars() < 80 || gSaveBlock.file.mCharacter != 0) {
+    if (NumStars() < 80 || gSaveBlock.file.mCharacter != PLAYER_CHAR_MARIO) {
         int x = rotated.x;
         color = 0xd00;
         if (x < 0)

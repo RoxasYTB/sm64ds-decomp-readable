@@ -26,7 +26,7 @@ daECreate_c *daECreate_c_classInit() {
 }
 
 int daESwitch_c::InitResources() {
-    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12, ((mAngle.y + 1) * 200) << 12, 2, 0x400000);
+    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12, ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     mEventID = param1 & 0x1f;
     mIsReusable = (param1 >> 5) & 1;
     if (mAngle.z <= 0)
@@ -55,12 +55,12 @@ int daESwitch_c::Behavior() {
     if (mHoldTimer != 0) {
         --mHoldTimer;
         if (mHoldTimer == 0) {
-            mdCcAc_c.flags &= ~1;
+            mdCcAc_c.flags &= ~DCC_DISABLED;
             Event::ClearBit(mEventID);
         }
     }
     if (mdCcAc_c.otherOwner != 0) {
-        mdCcAc_c.flags |= 1;
+        mdCcAc_c.flags |= DCC_DISABLED;
         Event::SetBit(mEventID);
         if (mIsReusable != 0)
             mHoldTimer = mHoldDuration;

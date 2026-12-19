@@ -33,6 +33,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 extern CLPS_Block gPathLiftClps;
 extern signed char gCurrentSublevel;
@@ -100,7 +101,7 @@ int daObjPathLift_c::Behavior() {
     BaseBehavior();
     if (Vec3_Dist(&mPos, &mPrevPos) != 0) {
         if (DecIfAbove0_Byte(&mTimer) == 0) {
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, mCamSpacePos, 0);
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         }
     }
     UpdateModelMatrix();

@@ -31,6 +31,10 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
 /* The cartridge preserves this descriptor's C-ABI symbol but not its source
  * spelling.  Keep that evidence-bounded alias; all seven scalar words and
  * the factory relocation are covered by the TU's data claim. */
@@ -94,7 +98,7 @@ enum {
  * These int-returning predicates are what make the ROM materialize 0/1
  * before testing it. */
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -132,6 +136,7 @@ s32 daPropeller_Heyho_c::OnAimedAtWithEgg() {
 
 /* -------------------------------------------------------------------------- */
 #include "SharedFilePtr.h"
+#include "enemy_death_ids.h"
 
 extern ModelFile gPropellerHeyhoModelFile;
 extern AnimFile gPropellerHeyhoWaitAnimationFile;
@@ -188,7 +193,7 @@ int daPropeller_Heyho_c::InitResources()
     mCanSpitFire = param1 & 0xff;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
     mTerminalVelocity = -0x1e000; /* -30.0 units/frame */
-    mdCcAc_c.Init(this, 0x3c000, 0x32000, 0x200000, 0x7eff0);
+    mdCcAc_c.Init(this, 0x3c000, 0x32000, DCC_ENEMY, 0x7eff0);
     mWithMeshClsn.Init(this, 0x50000, 0x3c000, 0, 0);
     mCoinType = 1;
     mExtraCoinCount = 1;
@@ -226,7 +231,7 @@ int daPropeller_Heyho_c::Behavior()
         return 1;
     }
 
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         UpdateModelAndShadow();
         return 1;
@@ -557,7 +562,7 @@ int daPropeller_Heyho_c::St_Dive_Init() {
     this->mStateTimer = 63;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -704,7 +709,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 int daPropeller_Heyho_c::St_Settle_Init() {
     this->mStateStep = 0;
     if (this->mHitDuringAttack == 0) {
-        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     }
     return 1;
 }
@@ -737,7 +742,7 @@ struct BCA_File;
 int daPropeller_Heyho_c::St_Fire_Init() {
     unsigned int flags = 0;
     BCA_File *file = (BCA_File *)gPropellerHeyhoFireAttackAnimationFile.filePtr;
-    this->mAnmModel.SetAnim(file, 0x40000000, 0x1000, flags);
+    this->mAnmModel.SetAnim(file, ANIM_PLAY_ONCE, 0x1000, flags);
     return 1;
 }
 
@@ -881,7 +886,7 @@ void daPropeller_Heyho_c::HandleContact() {
         return;
     }
     if (hitFlags & kHitSpinPound) {
-        this->mDeathState = 1;
+        this->mDeathState = ENEMY_DEATH_STOMP;
         this->KillByAttack(hitPlayer, 0);
         return;
     }
@@ -898,7 +903,7 @@ void daPropeller_Heyho_c::HandleContact() {
 
     if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer)) {
         hitPlayer->SpinBounce(0x28000);
-        this->mDeathState = 1;
+        this->mDeathState = ENEMY_DEATH_STOMP;
         this->KillByAttack(hitPlayer, 0);
         return;
     }
@@ -929,7 +934,7 @@ void daPropeller_Heyho_c::HandleContact() {
     if (this->mCurrentState != &sPropellerHeyhoDiveState)
         return;
 
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     this->mStateStep = 1;
     this->mHitDuringAttack = 1;
 }

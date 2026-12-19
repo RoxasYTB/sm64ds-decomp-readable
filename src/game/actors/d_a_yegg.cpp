@@ -47,6 +47,12 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_mtx43.h"
+#include "sound_data.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
 
 struct dBgPi;
 
@@ -101,11 +107,11 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -390,7 +396,7 @@ void daYegg_c::SeekStraight() {
                 rot.z = FX_CosIdx((u16)mAngle.y >> 4);
                 mParticleHandle = Particle::System::New(mParticleHandle, kPtclYoshiEggTrail, pos.x,
                                                         pos.y, pos.z, &rot, 0);
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x93, mCamSpacePos, 0);
+                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
                 flag = 1;
                 UpdateTilt();
                 if (HandleCylinderHit() != 0)
@@ -549,7 +555,7 @@ void daYegg_c::EnterSeek() {
                 this->BurstAndPayOut();
         }
     }
-    mdCcAc_c.Init(this, 0x64000, 0xc8000, 0x202000, 0);
+    mdCcAc_c.Init(this, 0x64000, 0xc8000, DCC_EGG | DCC_ENEMY, 0);
     mPrevAngle.y = mAngle.y;
 }
 
@@ -1259,14 +1265,14 @@ int daYegg_c::InitResources()
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mdCcAc_c.Init(this, 0x46000, 0x8c000, 0x200002, 0xa08000);
+        mdCcAc_c.Init(this, 0x46000, 0x8c000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
         mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
         break;
     case 2:
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
-        mdCcAc_c.Init(this, 0x78000, 0xa0000, 0x200002, 0xa08000);
+        mdCcAc_c.Init(this, 0x78000, 0xa0000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
         mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
         break;
     default:

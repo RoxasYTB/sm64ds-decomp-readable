@@ -81,6 +81,12 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
 /* 25000.0: the distance kept while there is nothing to chase. */
 #define KRB_NO_TARGET_DIST 0x61a8000
 
@@ -188,11 +194,11 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* Per-frame upkeep of mChaseRadius (how close the player must be to be
@@ -577,7 +583,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 mSpeed.y = 0x14000;   /* 20.0 */
                 dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr),
                                            sKuriboEatenMaterialAnimation);
-                mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, 0x40000000, 0x1000, 0);
+                mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
                 mMaterialChanger.currFrame = 0;
                 (&mdCcAc_c)->Clear();
                 return 0;
@@ -591,8 +597,8 @@ int daKrb_c::UpdateYoshiEatAndHit() {
             void *actor = dActor_c::FindWithID(mdCcAc_c.otherOwner);
             mDeathState = daKrb_c::DEATH_HIT_20000;
             KillByAttack((dActor_c *)actor, &mWithMeshClsn);
-            mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-            mdCcAc_c.flags |= 1;
+            mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+            mdCcAc_c.flags |= DCC_DISABLED;
             return 1;
         }
 
@@ -605,13 +611,13 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 if (s == 0) {
                     (&mdCcAc_c)->Update();
                 } else if (s == 5) {
-                    mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000,
+                    mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                                       0);
                     mPrevAngle.y += 0x8000; /* half a turn */
                     mHorzSpeed = -mHorzSpeed;
                     dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr),
                                                sKuriboEatenMaterialAnimation);
-                    mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, 0x40000000, 0x1000, 0);
+                    mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
                     mMaterialChanger.currFrame = 0;
                 }
             }
@@ -642,7 +648,7 @@ void daKrb_c::BeginJump() {
     mHorzSpeed = 0;
     mSpeed.y = sJumpSpeedByType[mGoombaType];
     mWithMeshClsn.ClearGroundFlag();
-    mdCcAc_c.flags |= 4;
+    mdCcAc_c.flags |= DCC_CHAR_PROJECTILE;
 }
 
 /* Choose what the Goomba is heading for. Sets mClosestPlayer, mDistToPlayer
@@ -812,26 +818,26 @@ void daKrb_c::ReactToCollision() {
         PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
     } else if (flags & HIT_FIRE) {
         turnAround = 1;
-        mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mDeathState = daKrb_c::DEATH_FIRE;
     } else {
         if (!IsActorID(this, ACTOR_KURIBO_L)) {
             if (flags & HIT_UNLISTED_20000) {
                 mDeathState = daKrb_c::DEATH_HIT_20000;
-                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-                mdCcAc_c.flags |= 1;
+                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+                mdCcAc_c.flags |= DCC_DISABLED;
             } else if (flags & (HIT_EGG | HIT_DIVE)) {
                 mDeathState = daKrb_c::DEATH_DIVE_OR_EGG;
-                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             } else if (flags & HIT_EXPLOSION) {
                 mDeathState = daKrb_c::DEATH_EXPLOSION;
-                mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             } else if (flags & (HIT_KICK | HIT_BREAKDANCE | HIT_SLIDE_KICK)) {
                 turnAround = 1;
-                mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
                 mDeathState = daKrb_c::DEATH_KICKED;
             } else if (flags & HIT_PUNCH) {
-                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
                 mDeathState = daKrb_c::DEATH_PUNCHED;
                 turnAround = 1;
             } else if (!(flags & HIT_YOSHI_TONGUE)) {
@@ -854,7 +860,7 @@ void daKrb_c::ReactToCollision() {
                     if (other->IsOnShell() != 0) {
                         mDeathState = daKrb_c::DEATH_DIVE_OR_EGG;
                         turnAround = 1;
-                        mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000,
+                        mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                           0x1000, 0);
                     } else if (JumpedOnByPlayer(mdCcAc_c, *other) != 0) {
                         other->Bounce(0x28000); /* 40.0 */
@@ -1022,7 +1028,7 @@ void daKrb_c::ActTumble() {
             mdCcAc_c.flags &= ~0x20000;
         }
         dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr), sKuriboTumbleMaterialAnimation);
-        mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, 0x40000000, 0x1000, 0);
+        mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
         mMaterialChanger.currFrame = 0;
         return;
     }
@@ -1091,8 +1097,8 @@ void daKrb_c::ActTumble() {
         void *a = dActor_c::FindWithID(mdCcAc_c.otherOwner);
         mDeathState = daKrb_c::DEATH_HIT_20000;
         KillByAttack((dActor_c *)a, &mWithMeshClsn);
-        mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-        mdCcAc_c.flags |= 1;
+        mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mdCcAc_c.flags |= DCC_DISABLED;
     }
     mEatenByYoshi = 0;
 }
@@ -1114,7 +1120,7 @@ void daKrb_c::ActJump() {
     }
     if (mWithMeshClsn.IsOnGround()) {
         mState = STATE_WALK;
-        mdCcAc_c.flags &= ~4;
+        mdCcAc_c.flags &= ~DCC_CHAR_PROJECTILE;
     } else {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
     }
@@ -1476,7 +1482,7 @@ void daKrb_c::OnPendingDestroy()
  * the draw and restored afterwards. */
 int daKrb_c::Render()
 {
-    int locked = (mFlags & 0x40000) != 0;
+    int locked = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (locked || mIsDormant != 0) return 1;
 
     Vector3 backup = mScale;
@@ -1714,7 +1720,7 @@ int daKrb_c::InitResources() {
         return 0;
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, sKuriboTumbleMaterialAnimation);
-    mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, 0x40000000, 0x1000, 0);
+    mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
 
     mCoinType = COIN_PLAIN;
 
@@ -1725,7 +1731,7 @@ int daKrb_c::InitResources() {
             if (IsActorID(this, ACTOR_KURIBO)) {
                 if (param1 == 0xeeee || param1 == 0xeeef) {
                     mGoombaType = GOOMBA_KING_MINION;
-                    mFlags &= ~2;
+                    mFlags &= ~MFLAG_CLIP_RENDER;
                     if (param1 == 0xeeee)
                         mCoinType = COIN_NONE;
                 } else {
@@ -1744,7 +1750,7 @@ int daKrb_c::InitResources() {
         mScale.y = scale;
         mScale.z = scale;
     }
-    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], 0x200000, 0xa6efe0);
+    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], DCC_ENEMY, 0xa6efe0);
 
     if (mGoombaType == GOOMBA_LARGE)
         mdCcAc_c.vulnFlags &= ~HIT_YOSHI_TONGUE;

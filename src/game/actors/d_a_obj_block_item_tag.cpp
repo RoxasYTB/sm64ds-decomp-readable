@@ -30,6 +30,13 @@
 #include "daStarBase_c.h"
 #include "math/CalcLib.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_SILVER_STAR 179
+#define ACTOR_STARBASE 180
+#define ACTOR_ONEUPKINOKO 276
+#define ACTOR_SCALEUP_KINOKO 277
+#define ACTOR_SHELL 285
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockItemTag_c_ActorId {
     ACTOR_BLOCK_L = 15,
@@ -87,7 +94,7 @@ void daObjBlockItemTag_c::GetSpawnPos(Vector3 &destination, daObjBlockItemTag_c 
 void daObjBlockItemTag_c::SpawnKoopaShell() {
     Vector3 spawnPos;
     GetSpawnPos(spawnPos, *this);
-    dActor_c *shell = Spawn(0x11d, 0, spawnPos, 0, mAreaId, -1);
+    dActor_c *shell = Spawn(ACTOR_SHELL, 0, spawnPos, 0, mAreaId, -1);
     if (shell)
         ((daShl_c *)shell)->mDespawnTimer = 180;
 }
@@ -95,13 +102,13 @@ void daObjBlockItemTag_c::SpawnKoopaShell() {
 void daObjBlockItemTag_c::SpawnMegaMushroom() {
     Vector3 spawnPos;
     GetSpawnPos(spawnPos, *this);
-    Spawn(0x115, 0, spawnPos, 0, mAreaId, -1);
+    Spawn(ACTOR_SCALEUP_KINOKO, 0, spawnPos, 0, mAreaId, -1);
 }
 
 void daObjBlockItemTag_c::SpawnOneUpMushroom() {
     Vector3 spawnPos;
     GetSpawnPos(spawnPos, *this);
-    Spawn(0x114, 0, spawnPos, 0, mAreaId, -1);
+    Spawn(ACTOR_ONEUPKINOKO, 0, spawnPos, 0, mAreaId, -1);
 }
 
 void daObjBlockItemTag_c::SpawnSilverStar() {
@@ -111,8 +118,8 @@ void daObjBlockItemTag_c::SpawnSilverStar() {
 
     UntrackStar(mTrackStarID);
     GetSpawnPos(spawnPos, *this);
-    starMarker = Spawn(0xb4, 0x50, spawnPos, 0, mAreaId, -1);
-    silverStar = Spawn(0xb3, mStarID | 0x10, spawnPos, 0, mAreaId, -1);
+    starMarker = Spawn(ACTOR_STARBASE, 0x50, spawnPos, 0, mAreaId, -1);
+    silverStar = Spawn(ACTOR_SILVER_STAR, mStarID | 0x10, spawnPos, 0, mAreaId, -1);
     if (starMarker == 0)
         return;
     if (silverStar == 0)

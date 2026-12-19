@@ -307,7 +307,7 @@ int daManta_c::InitResources() {
         offset.x = sMantaHurtOffset.x;
         offset.y = sMantaHurtOffset.y;
         offset.z = sMantaHurtOffset.z;
-        mdCcAcPos_c.Init(this, offset, 0x150000, 0xc8000, 0x200004, 0);
+        mdCcAcPos_c.Init(this, offset, 0x150000, 0xc8000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     }
 
     {

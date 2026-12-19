@@ -39,6 +39,10 @@ enum daTor_c_AssetId {
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "cstd.h"
+#include "sound_data.h"
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_ONIMASU 309
 
 /* The texture animation InitResources hands to mTextureTransformer lives in
  * the level overlay, not here. ov096 relocs.txt lists the load
@@ -92,7 +96,7 @@ void daTor_c::State2()
         UpdateSpin(scale / 60);
         return;
     }
-    mdCcAc_c.flags |= 1;
+    mdCcAc_c.flags |= DCC_DISABLED;
     mCaughtActor = 0;
 
     daPly_c *player = ClosestPlayer();
@@ -116,7 +120,7 @@ void daTor_c::State1()
     angle = Vec3_HorzAngle(&mPos, &mHomePos);
     mAngleToHome = angle;
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x85, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
     mHorzSpeed = 0x14000;
 
     daPly_c *player = ClosestPlayer();
@@ -185,10 +189,10 @@ void daTor_c::State0()
         if (DistToCPlayer() < 0x5dc000)
             ++mTriggerCount;
         mStateTimer = 0;
-        mdCcAc_c.flags &= ~1;
+        mdCcAc_c.flags &= ~DCC_DISABLED;
         mChaseTimer = 0;
     } else {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x85, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
         UpdateSpin((mStateTimer << 12) / 60);
         if (mStateTimer >= 60)
             mState = 1;
@@ -223,10 +227,10 @@ int daTor_c::Behavior()
         mTriggerCount = 0;
     }
     unsigned int id = mdCcAc_c.otherOwner;
-    if (id != 0 && (mdCcAc_c.hitFlags & 0x400000) != 0) {
+    if (id != 0 && (mdCcAc_c.hitFlags & DCC_PLAYER) != 0) {
         dActor_c *o = dActor_c::FindWithID(id);
         if (o != 0) {
-            dActor_c *closest = ClosestWithActorID(0x135 /* ONIMASU */);
+            dActor_c *closest = ClosestWithActorID(ACTOR_ONIMASU /* ONIMASU */);
             if (closest == 0 || Vec3_Dist(&o->mPos, &closest->mPos) > 0x118000) {
                 /* ov002 player-state helper: stores `this` into the player's
                    tornado slot and switches it into the tornado state. */
@@ -251,7 +255,7 @@ int daTor_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), 0, 0x1000, 0);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gSandTornadoModelFile.filePtr, sTorTexAnim);
     mTextureTransformer.SetFile(sTorTexAnim, 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0, 0, 0x200002, 0);
+    mdCcAc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, 0x50000, 0x50000, 0, 0);
 
     mHomePos.x = mPos.x;

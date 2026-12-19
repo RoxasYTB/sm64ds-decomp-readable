@@ -280,7 +280,7 @@ s32 daObjCvNewsLift_c::Behavior() {
         }
     } else {
         if (mLoweredPlatform != -1) {
-            mMotorSound = Sound::PlayLong(mMotorSound, 3, 0x88, mCamSpacePos, 0);
+            mMotorSound = Sound::PlayLong(mMotorSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
             mPrevAngle.y = sNewsLiftPlatformYaws[mLoweredPlatform];
             mHorzSpeed = 0x5000;
             rayStart[0].x = 0;

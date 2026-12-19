@@ -27,6 +27,9 @@ enum daDonketu_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_COIN 288
+
 /* The Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sDonketuFileTable;
 
@@ -58,7 +61,7 @@ int daDonketu_c::Behavior() {
             rot.z = 0;
             rot.y = yrot;
 
-            dActor_c *coin = dActor_c::Spawn(0x120, 2, pos, &rot, mAreaId, -1);
+            dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 2, pos, &rot, mAreaId, -1);
             if (coin) {
                 coin->mHorzSpeed = 0xa000;
                 coin->mSpeed.x = 0;
@@ -94,7 +97,7 @@ void daDonketu_c::UpdateDeathState() {
     rot.x = 0;
     rot.z = 0;
     rot.y = ang;
-    dActor_c *coin = dActor_c::Spawn(0x120, 2, pos, &rot, mAreaId, -1);
+    dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 2, pos, &rot, mAreaId, -1);
     if (coin) {
         coin->mHorzSpeed = 0xa000;
         coin->mSpeed.x = 0;

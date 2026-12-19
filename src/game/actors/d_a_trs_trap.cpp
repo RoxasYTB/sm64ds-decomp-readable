@@ -71,6 +71,15 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* daTrsTrap_c::mIndex, the trap kind: its index into sTrsTrapStates. */
+#define TRAP_STAIRCASE 0
+#define TRAP_TILTING 1
+#define TRAP_BOOKSHELF 2
+#define TRAP_MERRY_GO_ROUND 3
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_KAIDAN 65
+
 /* CLPS.h forward-declares the block; these two tables are the plain 8-word
    layout every overlay uses. */
 
@@ -179,7 +188,7 @@ void daTrsTrap_c::UpdateMerryGoRound() {
     t = &mAngle.y;
     *t = (*t + mAngVelY);
     UpdateOccupiedFlag();
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8f, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_TURNTABLE, mCamSpacePos, 0);
 }
 
 /* Merry-go-round occupancy. The first call only latches mInitLatch; after
@@ -255,7 +264,7 @@ void daTrsTrap_c::UpdateBookshelf() {
         return;
     case 2:
         mPos.x += 0x5000;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         Sound::PlaySecretSound(this, &mSoundTimer);
         if (mStateTimer > 101)
             mState = 3;
@@ -339,7 +348,7 @@ void daTrsTrap_c::UpdateStaircase() {
     case 1:
         mPos.y += 0x8000;
         mRiseProgress += 8;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         if (mRiseProgress <= limit)
             return;
         mRiseProgress = limit;
@@ -433,7 +442,7 @@ int daTrsTrap_c::InitResources() {
     mVisible = 1;
     actorType = actorID;
     if (IsActorType(actorType, 0x41)) {
-        mIndex = 0;
+        mIndex = TRAP_STAIRCASE;
         if (mStepIndex == 0) {
             bit = param1 & 1;
             dx = (bit ^ 1) * 0xc8000;
@@ -446,17 +455,17 @@ int daTrsTrap_c::InitResources() {
             for (i = 1; i <= 2; i++) {
                 pos.z -= 0xc8000;
                 pos.y += dx;
-                sp = dActor_c::Spawn(0x41, 0x100 * i, pos, 0, mAreaId, -1);
+                sp = dActor_c::Spawn(ACTOR_KAIDAN, 0x100 * i, pos, 0, mAreaId, -1);
                 ((daTrsTrap_c *)sp)->mParentUniqueID = uniqueID;
                 ((daTrsTrap_c *)sp)->mVisible = mVisible;
             }
         }
     } else if (IsActorType(actorType, 0xa0)) {
-        mIndex = 1;
+        mIndex = TRAP_TILTING;
     } else if (IsActorType(actorType, 0x9e)) {
-        mIndex = 2;
+        mIndex = TRAP_BOOKSHELF;
     } else {
-        mIndex = 3;
+        mIndex = TRAP_MERRY_GO_ROUND;
     }
 
     mHomePos.x = mPos.x;
@@ -492,7 +501,7 @@ int daTrsTrap_c::InitResources() {
     mMovingMeshCollider.SetStoodOnCallback(&daTrsTrap_c::OnMeshClsnTouch);
     mMovingMeshCollider.Enable(this);
 
-    if (mIndex == 2) {
+    if (mIndex == TRAP_BOOKSHELF) {
         Vector3 base;
         Vector3_16 v16;
         int j, even, odd, actorId, neg1;

@@ -95,7 +95,7 @@ int daRFlag_c::Behavior() {
 int daRFlag_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjRaceFlagModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjRaceFlagWaitAnimationFile), 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x35555, 0x294000, 0x280000c, 0);
+    mdCcAc_c.Init(this, 0x35555, 0x294000, DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
     mHasTouchedFlag = 0xff;
     mVictoryTimer = 0;
     return 1;

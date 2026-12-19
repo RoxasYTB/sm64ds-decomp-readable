@@ -95,6 +95,37 @@ enum daKpa_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* Indices into sKoopaAnimationFiles, named after their files. */
+#define ANIM_DAMAGE 0
+#define ANIM_DAMAGE2_ST 1
+#define ANIM_DAMAGE2_ED 2
+#define ANIM_DEAD 3
+#define ANIM_DEAD_ED 4
+#define ANIM_DEAD_ST 5
+#define ANIM_FIRE 6
+#define ANIM_FIRE_ED 7
+#define ANIM_FIRE_ST 8
+#define ANIM_HOLD 9
+#define ANIM_HOLD_ST 10
+#define ANIM_JUMP1 11
+#define ANIM_JUMP2 12
+#define ANIM_STAND_UP 13
+#define ANIM_THROW 14
+#define ANIM_VEXING 15
+#define ANIM_WALK 17
+#define ANIM_WALK_ED 18
+#define ANIM_WALK_ST 19
+#define ANIM_FIRE2 20
+#define ANIM_FIRE3 21
+#define ANIM_FIRE3_ST 22
+#define ANIM_FIRE3_ED 23
+#define ANIM_DUSH_ST 24
+#define ANIM_DUSH 25
+#define ANIM_DUSH_ED 26
+#define ANIM_STRETCH 27
+
 
 /* Names for the numbers this file uses. A name describes what the value does
  * at its use sites here; it is not a recovered symbol. */
@@ -349,7 +380,7 @@ the grab bit of dCc_c's hit-flag table (that table is a best-effort reading, see
 include/dCc_c.h). Always returns 1. */
 int daKpaTail_c::InitResources()
 {
-    mdCcAc_c.Init(this, 0x32000, 0x50000, 0x800000, 0x1000);
+    mdCcAc_c.Init(this, 0x32000, 0x50000, DCC_PLAYER_INTERACT, DCC_GRAB);
     return 1;
 }
 
@@ -403,7 +434,7 @@ int daKpa_c::InitResources()
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
-    this->mdCcAcPos_c.Init(this, pos, 0x78000, 0x118000, 0x200004, 0);
+    this->mdCcAcPos_c.Init(this, pos, 0x78000, 0x118000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
 
     this->mHomePos = this->mPos;
     /* fx32 gravity and terminal velocity. */
@@ -594,7 +625,7 @@ void daKpaTail_c::ActFree() {
     if (bowser->mState == BOWSER_STATE_DEFEATED) return;
     bowser->SetTangible(1);
     if (this->mdCcAc_c.otherOwner == 0) return;
-    if (!(this->mdCcAc_c.hitFlags & 0x1000)) return;
+    if (!(this->mdCcAc_c.hitFlags & DCC_GRAB)) return;
     daPly_c *player = static_cast<daPly_c *>(dActor_c::FindWithID(this->mdCcAc_c.otherOwner));
     if (!player) return;
     if (player->IsCollectingCap())
@@ -842,7 +873,7 @@ reaches its last frame, set mHorzSpeed to 0x3000 (3.0) and return 1, otherwise
 return 0. The sequence continues with 0x11 looping (SetAnimSlowGait) and ends
 with 0x12 (SetAnimLookDownStopWalk); the intro and turn handlers use it. */
 int daKpa_c::SetAnimLookUpAndWalk() {
-    InitAnimation(0x13, 0x40000000);
+    InitAnimation(ANIM_WALK_ST, ANIM_PLAY_ONCE);
     int r = Bowser_IsAnimAtLastFrame();
     if (r != 0) {
         this->mHorzSpeed = 0x3000;
@@ -855,7 +886,7 @@ int daKpa_c::SetAnimLookUpAndWalk() {
 Play animation 0x11 looping with mHorzSpeed 0x3000 (3.0); return whether it is at
 its last frame. */
 int daKpa_c::SetAnimSlowGait() {
-    InitAnimation(0x11, 0);
+    InitAnimation(ANIM_WALK, 0);
     this->mHorzSpeed = 0x3000;
     return Bowser_IsAnimAtLastFrame();
 }
@@ -864,7 +895,7 @@ int daKpa_c::SetAnimSlowGait() {
 Play animation 0x12 once with mHorzSpeed 0; return whether it is at its last
 frame. */
 int daKpa_c::SetAnimLookDownStopWalk() {
-    InitAnimation(0x12, 0x40000000);
+    InitAnimation(ANIM_WALK_ED, ANIM_PLAY_ONCE);
     this->mHorzSpeed = 0;
     return Bowser_IsAnimAtLastFrame();
 }
@@ -896,7 +927,7 @@ void daKpa_c::RunIntroTalk() {
             return;
 
         case 1:
-            if (player->GetTalkState() != 0) {
+            if (player->GetTalkState() != PLAYER_TALK_STARTING) {
                 return;
             }
             {
@@ -1211,18 +1242,18 @@ void daKpa_c::ActBreathFire() {
     }
     if (Bowser_IsAnimAtLastFrame() == 0) return;
     if ((int)this->mAnmModel.file == (int)gKoopaFireStAnimationFile.filePtr) {
-        InitAnimation(6, 0x40000000);
+        InitAnimation(ANIM_FIRE, ANIM_PLAY_ONCE);
         return;
     }
     if ((int)this->mAnmModel.file == (int)gKoopaFireAnimationFile.filePtr) {
-        InitAnimation(7, 0x40000000);
+        InitAnimation(ANIM_FIRE_ED, ANIM_PLAY_ONCE);
         return;
     }
     if ((int)this->mAnmModel.file == (int)gKoopaFireEdAnimationFile.filePtr) {
         this->mState = BOWSER_STATE_IDLE;
         return;
     }
-    InitAnimation(8, 0x40000000);
+    InitAnimation(ANIM_FIRE_ST, ANIM_PLAY_ONCE);
 }
 
 /*
@@ -1410,18 +1441,18 @@ void daKpa_c::ActSpitFireIntoSky() {
     switch (this->mStep)
     {
         case 0:
-            InitAnimation(0x16, 0x40000000);
+            InitAnimation(ANIM_FIRE3_ST, ANIM_PLAY_ONCE);
             PlayBank3SoundAtPosition(BOWSER_SND_B5, &mCamSpacePos);
             this->mStep++;
             return;
 
         case 1:
-            InitAnimation(0x15, 0);
+            InitAnimation(ANIM_FIRE3, 0);
             this->mStep++;
             return;
 
         case 2:
-            InitAnimation(0x17, 0x40000000);
+            InitAnimation(ANIM_FIRE3_ED, ANIM_PLAY_ONCE);
             this->mStep++;
             return;
 
@@ -1462,7 +1493,7 @@ void daKpa_c::ActHitMine() {
     {
         u8 st = this->mStep;
         if (st == 0) {
-            InitAnimation(1, 0x40000000);
+            InitAnimation(ANIM_DAMAGE2_ST, ANIM_PLAY_ONCE);
             this->mStep++;
             this->mStepCounter = 0;
             return;
@@ -1470,7 +1501,7 @@ void daKpa_c::ActHitMine() {
         if (st == 1) {
             BounceEffects(&this->mStepCounter);
             if (this->mStepCounter == 1)
-                InitAnimation(2, 0x40000000);
+                InitAnimation(ANIM_DAMAGE2_ED, ANIM_PLAY_ONCE);
             if (this->mStepCounter < 3) return;
             this->mSpeed.y = 0;
             this->mHorzSpeed = 0;
@@ -1490,7 +1521,7 @@ void daKpa_c::ActHitMine() {
 Jump wind-up: play animation 0xb once; return 1 when the animation will cross
 frame 0x20 on this advance, otherwise 0. */
 int daKpa_c::SetAnimJump() {
-    InitAnimation(0xb, 0x40000000);
+    InitAnimation(ANIM_JUMP1, ANIM_PLAY_ONCE);
     int r = this->mAnmModel.WillHitFrame(0x20);
     if (r != 0) return 1;
     return 0;
@@ -1512,7 +1543,7 @@ int daKpa_c::BowserLand() {
         v.y = this->mPos.y;
         v.z = this->mPos.z;
         SpawnBossLandingDust(&v, 0);
-        InitAnimation(0xc, 0x40000000);
+        InitAnimation(ANIM_JUMP2, ANIM_PLAY_ONCE);
         PlayBank3SoundAtPosition(BOWSER_SND_LAND, &mCamSpacePos);
         if(this->mVariantID == 0){
             b = (this->mDistToTarget >= 0x352000);
@@ -1583,7 +1614,7 @@ void daKpa_c::ActBigJump() {
         if (this->mSpeed.y != 0) {
             vec = this->mPos;
             SpawnBossLandingDust(&vec, 0);
-            InitAnimation(0xc, 0x40000000);
+            InitAnimation(ANIM_JUMP2, ANIM_PLAY_ONCE);
         }
         this->mCondFlags &= ~BOWSER_COND_RECOVERING;
         this->mHorzSpeed = 0;
@@ -1639,7 +1670,7 @@ void daKpa_c::ActHitEdge() {
     if (this->mTimer == 0) {
         this->mStepCounter = 0;
     }
-    InitAnimation(0x1b, 0x40000000);
+    InitAnimation(ANIM_STRETCH, ANIM_PLAY_ONCE);
     int r = Bowser_IsAnimAtLastFrame();
     if (r != 0) {
         this->mState = BOWSER_STATE_TURN_IN_PLACE;
@@ -1687,7 +1718,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
                 this->mState = BOWSER_STATE_IDLE;
             }
         } else {
-            InitAnimation(0x14, 0);
+            InitAnimation(ANIM_FIRE2, 0);
         }
         this->mAnmModel.currFrame = 0;
     }
@@ -1702,12 +1733,12 @@ int daKpa_c::TurnOnTimer(unsigned short minFrames, int turnStep) {
     int done;
     unsigned char step = this->mStep;
     if (step == 0) {
-        InitAnimation(0x13, 0x40000000);
+        InitAnimation(ANIM_WALK_ST, ANIM_PLAY_ONCE);
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStep++;
         }
     } else if (step == 1) {
-        InitAnimation(0x12, 0x40000000);
+        InitAnimation(ANIM_WALK_ED, ANIM_PLAY_ONCE);
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStep++;
         }
@@ -1754,13 +1785,13 @@ void daKpa_c::ActChargeMario() {
 
     switch (this->mStep) {
     case 0:
-        InitAnimation(0x18, 0x40000000);
+        InitAnimation(ANIM_DUSH_ST, ANIM_PLAY_ONCE);
         this->mStepCounter = 0;
         if (Bowser_IsAnimAtLastFrame() != 0)
             this->mStep = 1;
         break;
     case 1:
-        InitAnimation(0x19, 0);
+        InitAnimation(ANIM_DUSH, 0);
         this->mHorzSpeed = 0x2a000;
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStepCounter++;
@@ -1777,7 +1808,7 @@ void daKpa_c::ActChargeMario() {
         break;
     case 3:
         this->mStepCounter = 0;
-        InitAnimation(0x1a, 0x40000000);
+        InitAnimation(ANIM_DUSH_ED, ANIM_PLAY_ONCE);
         this->mParticleHandle =
             Particle::System::New(this->mParticleHandle, kPtclSlideDust, this->mPos.x,
                                   this->mPos.y + 0x32000, this->mPos.z, 0, 0);
@@ -1866,7 +1897,7 @@ void daKpa_c::ActThrown() {
     }
 
     if (this->mStep == 0) {
-        InitAnimation(9, 0);
+        InitAnimation(ANIM_HOLD, 0);
 
         int dy = this->mPos.y - referenceY;
         if (dy > 0xc8000 || this->mDistToCenter > 0xdac000) {
@@ -1882,7 +1913,7 @@ void daKpa_c::ActThrown() {
                 this->mHorzSpeed = 0;
                 this->mBounceOnLand = 0;
                 this->mStep++;
-                InitAnimation(0xd, 0x40000000);
+                InitAnimation(ANIM_STAND_UP, ANIM_PLAY_ONCE);
             }
         }
     } else {
@@ -1990,7 +2021,7 @@ void daKpa_c::ActJumpOntoStage() {
         return;
     }
     case 1:
-        InitAnimation(0xb, 0x40000000);
+        InitAnimation(ANIM_JUMP1, ANIM_PLAY_ONCE);
         if ((((u32)this->mAnmModel.currFrame << 4) >> 16) >= 0x20) {
             this->mAngle.y = this->mAngleToCenter;
             this->mPrevAngle.y = this->mAngle.y;
@@ -2057,7 +2088,7 @@ void daKpa_c::ActJumpOntoStage() {
 State BOWSER_STATE_PLAY_ANIM_0F (3): play animation 0xf looping until its last
 frame, then BOWSER_STATE_IDLE. */
 void daKpa_c::ActDance() {
-    InitAnimation(0xf, 0);
+    InitAnimation(ANIM_VEXING, 0);
     if (Bowser_IsAnimAtLastFrame() != 0) {
         this->mState = BOWSER_STATE_IDLE;
     }
@@ -2097,7 +2128,7 @@ mSpeed.y 0x50000 (80.0), gravity -0x2000 (-2.0), mAngle.y = angle to the centre
 mStepCounter, advance, widen the body collider's radius to 0xb4000 (180 units)
 and play sound 0xb1. */
 void daKpa_c::FlyBackDead() {
-    InitAnimation(0, 0x40000000);
+    InitAnimation(ANIM_DAMAGE, ANIM_PLAY_ONCE);
     if (this->mVariantID == 2)
         this->mHorzSpeed = -0x1c000;
     else
@@ -2122,7 +2153,7 @@ void daKpa_c::DeadBounce() {
     BounceEffects(&this->mStepCounter);
     if (this->mWithMeshClsn.JustHitGround()) {
         if ((int)this->mAnmModel.file == (int)gKoopaDamageAnimationFile.filePtr) {
-            InitAnimation(5, 0x40000000);
+            InitAnimation(ANIM_DEAD_ST, ANIM_PLAY_ONCE);
         }
         this->mHorzSpeed >>= 1;
     }
@@ -2262,7 +2293,7 @@ int daKpa_c::DeadDefaultStageEnding() {
             break;
 
         case 1:
-            if (this->mTargetPlayer->GetTalkState() == 0) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
                 int msg = (this->mVariantID == 0) ? 0xcd : 0xcf;
                 if (this->mTargetPlayer->ShowMessage(*this, msg, &mPos, 0, 2))
                     this->mTalkStep++;
@@ -2270,10 +2301,10 @@ int daKpa_c::DeadDefaultStageEnding() {
             break;
 
         case 2:
-            if (this->mTargetPlayer->GetTalkState() == -1) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 this->mStepCounter++;
                 this->mTalkStep++;
-                InitAnimation(4, 0x40000000);
+                InitAnimation(ANIM_DEAD_ED, ANIM_PLAY_ONCE);
                 Sound::StopLoadedMusic_Layer1(0x3c);
                 Sound::ChangeMusicVolume(0x7f, 0x7222);
             }
@@ -2317,7 +2348,7 @@ int daKpa_c::DeadFinalStageEnding() {
             break;
 
         case 1:
-            if (this->mTargetPlayer->GetTalkState() == 0) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
                 unsigned m = (NumStars() != 0x96) ? 0xd1 : 0xd2;
                 if (this->mTargetPlayer->ShowMessage(*this, m, &mPos, 0, 2)) {
                     this->mTalkStep++;
@@ -2327,12 +2358,12 @@ int daKpa_c::DeadFinalStageEnding() {
             break;
 
         case 2:
-            if (this->mTargetPlayer->GetTalkState() == -1) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 Sound::StopLoadedMusic_Layer1(0x3c);
                 SpawnCollectable();
                 this->mStepCounter++;
                 this->mTalkStep++;
-                InitAnimation(4, 0x40000000);
+                InitAnimation(ANIM_DEAD_ED, ANIM_PLAY_ONCE);
             }
             break;
         }
@@ -2580,13 +2611,13 @@ void daKpa_c::HeldUpdate() {
         this->mdCcAcPos_c.flags |= BOWSER_CC_DISABLED;
         PlayBank3SoundAtPosition(BOWSER_SND_GRABBED, &mCamSpacePos);
         this->mState = BOWSER_STATE_THROWN;
-        InitAnimation(0xa, 0);
+        InitAnimation(ANIM_HOLD_ST, 0);
         this->mAnimSpeed = 0x1000;
         (this->mHoldStep)++;
         break;
     case 1:
         if (Bowser_IsAnimAtLastFrame()) {
-            InitAnimation(9, 0);
+            InitAnimation(ANIM_HOLD, 0);
             (this->mHoldStep)++;
         }
         break;
@@ -2622,7 +2653,7 @@ void daKpa_c::ThrownDroppedUpdate() {
     int v;
     daKpaTail_c *tail;
 
-    InitAnimation(0xe, 0x40000000);
+    InitAnimation(ANIM_THROW, ANIM_PLAY_ONCE);
     if (this->mHoldState == BOWSER_HOLD_RELEASE_AFTER_ANIM) {
         if (Bowser_IsAnimAtLastFrame() == 0)
             return;
@@ -2751,7 +2782,7 @@ void daKpa_c::LoopLayDownAnimation() {
     if (!finished) return;
     if ((int)this->mAnmModel.file != (int)gKoopaDeadStAnimationFile.filePtr)
         return;
-    InitAnimation(3, 0);
+    InitAnimation(ANIM_DEAD, 0);
 }
 
 /*
@@ -2864,38 +2895,38 @@ every other idx (0 included) uses ac28 (these three with flags 0). */
 void daKpa_c::InitAnimation(int idx, int animFlags) {
     this->mAnmModel.SetAnim((BCA_File *)(sKoopaAnimationFiles[idx]->filePtr), animFlags, 0x1000, 0);
     switch (idx) {
-    case 1:
+    case ANIM_DAMAGE2_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDamage2StTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDamage2StTextureSequenceFile.filePtr, 0, 0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
-    case 2:
+    case ANIM_DAMAGE2_ED:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDamage2EdTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDamage2EdTextureSequenceFile.filePtr, 0, 0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
-    case 3:
-    case 5:
+    case ANIM_DEAD:
+    case ANIM_DEAD_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr, 0, 0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
-    case 14:
+    case ANIM_THROW:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr, 0, 0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
-    case 10:
+    case ANIM_HOLD_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaHoldTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaHoldTextureSequenceFile.filePtr, 0, 0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
-    case 0:
+    case ANIM_DAMAGE:
     default:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr);

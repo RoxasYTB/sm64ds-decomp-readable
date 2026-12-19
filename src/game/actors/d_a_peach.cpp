@@ -21,6 +21,10 @@
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 #include "nitro/fx/fx_cp.h"
+#include "player_talk_ids.h"
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
 
 struct BMD_File;
 struct Vector3_16;
@@ -242,7 +246,7 @@ int daPeach_c::State3() {
         }
         break;
     case 2:
-        if (mTalkPlayer->GetTalkState() == -1)
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
             SetState(0);
         break;
     }
@@ -259,7 +263,7 @@ int daPeach_c::InitState1() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* The same liveness question IsTouchingPlayer asks, written out here

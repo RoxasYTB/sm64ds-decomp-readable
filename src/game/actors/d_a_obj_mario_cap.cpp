@@ -137,6 +137,12 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
 /* --------------------------------------------------------------------------
  * Local shapes the merged members need.
  * ------------------------------------------------------------------------ */
@@ -245,7 +251,7 @@ static inline int IsVsMode(void) {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 void PlayerRegainCap(void);
@@ -354,7 +360,7 @@ int daObjMarioCap_c::InitResources()
 
     /* dCcAc_c collider: radius and height 30 units, flags 0x800002, vulnFlags 0.
        dBgCh_Actr level-collision: radius 30 units, height 22 units. */
-    mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, 0x800002, 0);
+    mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mWithMeshClsn.Init(this, kClsnSizeSmall, 0x16000, 0, 0);
 
     /* Remember where the cap was placed. */
@@ -370,7 +376,7 @@ int daObjMarioCap_c::InitResources()
     default:
         break;
     case 0:
-        mdCcAc_c.vulnFlags |= 0x8000;
+        mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
         mIconKind = 4;
         EnterState(&sMarioCapWaitState);
         break;
@@ -379,7 +385,7 @@ int daObjMarioCap_c::InitResources()
         EnterState(&sMarioCapTimedWaitState);
         break;
     case 2:
-        mdCcAc_c.vulnFlags |= 0x8000;
+        mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
         mIconKind = 4;
         EnterState(&sMarioCapTouchWaitState);
         break;
@@ -634,7 +640,7 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(8, -1, 0) == 1) {
         player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mAnimStarted = 1;
     }
     mPlayer = &player;
@@ -786,7 +792,7 @@ int daObjMarioCap_c::InitTimedWait()
 int daObjMarioCap_c::TimedWait()
 {
     if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
-        (mFlags & 8)) {
+        (mFlags & MFLAG_OFF_SCREEN)) {
         MarkForDestruction();
         return 1;
     }
@@ -820,7 +826,7 @@ int daObjMarioCap_c::InitTimedWait2()
 int daObjMarioCap_c::TimedWait2()
 {
     if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
-        (mFlags & 8)) {
+        (mFlags & MFLAG_OFF_SCREEN)) {
         MarkForDestruction();
         return 1;
     }
@@ -843,7 +849,7 @@ int daObjMarioCap_c::Fall() {
   if (mVertAccel != 0) {
     UpdatePos(&mdCcAc_c);
     UpdateWMClsn(mWithMeshClsn, 0);
-    mdCcAc_c.vulnFlags |= 0x8000;
+    mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
     if (mWithMeshClsn.IsOnGround()) {
       mHorzSpeed = 0;
       CheckTouch();
@@ -887,7 +893,7 @@ int daObjMarioCap_c::InitSlide()
         mStartTimer = CAP_TIMER(this);
     }
 
-    mdCcAc_c.vulnFlags |= 0x8000;
+    mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
     return 1;
 }
 
@@ -933,7 +939,7 @@ int daObjMarioCap_c::Slide()
     if (DecIfAbove0_Short(&mStateTimer) == 0)
         return 1;
     if (CAP_TIMER(this) == 1) {
-        b = ((mFlags & 0x60000) != 0);
+        b = ((mFlags & (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)) != 0);
         if (b == 0) {
             MarkForDestruction();
             return 1;
@@ -1008,8 +1014,8 @@ int daObjMarioCap_c::InitTaken()
     mCarryMatrix = 0;
     mTaken = 1;
 
-    mFlags &= ~0x40000u;
-    mdCcAc_c.vulnFlags &= ~0x8000u;
+    mFlags &= ~MFLAG_YOSHI_MOUTH_B;
+    mdCcAc_c.vulnFlags &= ~DCC_YOSHI_TONGUE;
 
     if (mPlayer == 0) {
         mPlayer = ClosestPlayer();
@@ -1017,7 +1023,7 @@ int daObjMarioCap_c::InitTaken()
 
     if (!IsVsMode()) {
         daPly_c *p = mPlayer;
-        if (p->mCharacter == 3) {
+        if (p->mCharacter == PLAYER_CHAR_YOSHI) {
             if (mModelIndex == p->param1) {
                 struct Vector3 v;
                 Sound::PlayBank3(kSfx1Up, mCamSpacePos);
@@ -1082,7 +1088,7 @@ int daObjMarioCap_c::Taken() {
         if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
             PlayerRegainCap();
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mTakenStep = 2;
         }
         break;
@@ -1099,7 +1105,7 @@ int daObjMarioCap_c::Taken() {
 
     if (mAnimStarted == 0) {
         if (mPlayer->IsInNoControlKind(8) == 1) {
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mAnimStarted = 1;
         }
     }
@@ -1148,21 +1154,21 @@ int daObjMarioCap_c::InitAnim()
 
     switch (mType) {
     case 0xa:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         break;
     case 0xf:
-        mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
                           0x1000, 0);
         break;
     case 0x14:
-        mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
                           0x1000, 0);
         break;
     case 0x15:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         break;
     case 0x16:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         break;
     }
 
@@ -1271,10 +1277,10 @@ void daObjMarioCap_c::CheckTouch()
             return;
     }
 
-    if ((mdCcAc_c.hitFlags & 0x8000) != 0) return;
+    if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) != 0) return;
     if (mPlayer->IsCollectingCap() != 0) return;
 
-    if (mPlayer->param1 == 3) {
+    if (mPlayer->param1 == PLAYER_CHAR_YOSHI) {
         if (mPlayer->mObjInMouth != 0) return;
     }
 

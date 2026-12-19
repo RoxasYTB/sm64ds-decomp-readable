@@ -25,6 +25,10 @@ enum daObjFl_KomaU_c_AssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_KomaU_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -59,7 +63,7 @@ s32 daObjFl_KomaU_c::Render() {
    screen; actor 0xbf is PLAYER. Int-returning, as the ROM materializes each
    0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -127,7 +131,7 @@ s32 daObjFl_KomaU_c::InitResources() {
 
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlKomaUFiles.model), 1, -1);
     for (i = 0; i < 8; i++)
-        mColliders[i].Init(mPos, 0x4b000, 0x96000, 0x200002, 0);
+        mColliders[i].Init(mPos, 0x4b000, 0x96000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sFlKomaUFiles.collision), mClsnMat, 0x199,

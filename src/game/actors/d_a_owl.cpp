@@ -209,7 +209,7 @@ int daOwl_c::UpdateCarrying() {
     }
 
     if (OWL_TIMER(this) == 0) {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x18c, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_OWL_GLIDE_LV, mCamSpacePos, 0);
     }
 
     if (OWL_TIMER(this) != 0) {
@@ -544,10 +544,10 @@ int daOwl_c::InitResources()
     v0.x = sOwlRiderOffset[0];
     v0.y = sOwlRiderOffset[1];
     v0.z = sOwlRiderOffset[2];
-    mdCcAcPos_c.Init(this, v0, 0x64000, 0x64000, 0x800004, 0);
+    mdCcAcPos_c.Init(this, v0, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     mRider = 0;
-    mdCcAcPos_c.flags |= 2;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     mTerminalVelocity = -0x1e000;
     mAnimSpeed = 0x1000;
     mOpacity = OPACITY_MAX;

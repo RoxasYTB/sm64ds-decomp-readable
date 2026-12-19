@@ -33,6 +33,16 @@
 
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_PROPELLER_HEYHO_FIRE 233
+
 /* Kept for UpdateShoot's playerPos (measured r57): any Vector3 copy is
  * memberwise, and the ROM block-moves the player's position.
  * Kept: `playerPos = pl->mPos` gives UpdateShoot 0x220 (ROM 0x224);
@@ -110,7 +120,7 @@ int daYurei_Mucho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gYureiMuchoWaitAnimFile);
     dExtFrameCtrl_c::LoadFile(gYureiMuchoAttackAnimFile);
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x38000, 0x7e000, 0x200000, 0x7eff0);
+    mdCcAc_c.Init(this, 0x38000, 0x7e000, DCC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x46000, 0, 0, 0);
     mCoinType = 1;
@@ -144,7 +154,7 @@ int daYurei_Mucho_c::Behavior()
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3) != 0) {
         return 1;
     }
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         ApproachAngle(&mAngle.x, -0x4000, 0xa, 0x200, 0x100);
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
@@ -202,7 +212,7 @@ int daYurei_Mucho_c::Behavior()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -393,7 +403,7 @@ int daYurei_Mucho_c::UpdateChase() {
 /* -------------------------------------------------------------------------- */
 short daYurei_Mucho_c::EnterShoot() {
     mShotCount = 0;
-    mAnmModel.SetAnim((BCA_File *)gYureiMuchoAttackAnimFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gYureiMuchoAttackAnimFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mStateTimer = 0;
     return 1;
 }
@@ -409,7 +419,7 @@ int daYurei_Mucho_c::UpdateShoot() {
         ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, 0x500, 0x500);
 
         if ((((u32)mAnmModel.currFrame << 4) >> 16) >= 0xf && mStateTimer == 0 && mShotCount < 3) {
-            void *spawned = dActor_c::Spawn(0xe9, 1, mShotPos, 0, mAreaId, -1);
+            void *spawned = dActor_c::Spawn(ACTOR_PROPELLER_HEYHO_FIRE, 1, mShotPos, 0, mAreaId, -1);
             if (spawned != 0) {
                 dActor_c *shot = (dActor_c *)spawned;
                 PlayBank3SoundAtPosition(NCS_SE_SCT_MCH_SHOT, &mCamSpacePos);
@@ -475,7 +485,7 @@ int daYurei_Mucho_c::UpdateBumped() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -494,19 +504,19 @@ void daYurei_Mucho_c::HandleCollision() {
     flags = mdCcAc_c.hitFlags;
 
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x2400) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
-        mDeathState = 3;
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
@@ -525,13 +535,13 @@ void daYurei_Mucho_c::HandleCollision() {
         return;
     }
     if (flags & 0x40) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
@@ -546,7 +556,7 @@ void daYurei_Mucho_c::HandleCollision() {
     }
     if (JumpedOnByPlayer(mdCcAc_c, *p)) {
         p->Bounce(0x28000);
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;

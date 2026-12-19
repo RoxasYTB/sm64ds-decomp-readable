@@ -22,6 +22,9 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* mMoveDir indexes the member-pointer table this file defines below. The
    compiler copies the nine pointer-to-member descriptors into it at
    overlay load. */
@@ -121,11 +124,11 @@ int daOnms_c::StateBounce()
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
         if ((player)->IsTornadoSpinning() != 0) {
-            mdCcAcPos_c.vulnFlags |= 0x400000;
-            mdCcAcPos_c.flags |= 4;
+            mdCcAcPos_c.vulnFlags |= DCC_PLAYER;
+            mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
         } else {
-            mdCcAcPos_c.vulnFlags &= ~0x400000;
-            mdCcAcPos_c.flags &= ~4;
+            mdCcAcPos_c.vulnFlags &= ~DCC_PLAYER;
+            mdCcAcPos_c.flags &= ~DCC_CHAR_PROJECTILE;
         }
     }
 
@@ -421,7 +424,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 void daOnms_c::CheckPlayerHit()
@@ -572,7 +575,7 @@ int daOnms_c::InitResources()
         offset.x = 0;
         offset.y = -0xfa000;
         offset.z = 0;
-        mdCcAcPos_c.Init(this, offset, 0xc8000, 0x190000, 2, 0x6003c0);
+        mdCcAcPos_c.Init(this, offset, 0xc8000, 0x190000, DCC_CHAR_MOVEMENT, 0x6003c0);
     }
 
     mPlayerActor = 0;

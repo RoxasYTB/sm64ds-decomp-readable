@@ -62,6 +62,16 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
+#include "player_talk_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_OFF_SCREEN 0x8
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_BIG_SNOWMAN_HEAD 273
 
 /* Real C++ names. Declared here, not via decl_common.h: that header's
  * other spellings of these symbols collide with this TU. */
@@ -115,11 +125,11 @@ static inline int FX_Mul32x64c(int v32, s64 v64c) {
  * off screen. Actor ID 0xbf is PLAYER. These int-returning predicates are
  * what make the ROM materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline short AbsAngle(short angle) {
@@ -158,7 +168,7 @@ int daBgSnmBdy_c::InitResources()
     mModel.SetFile(file, 1, 1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mCylinder.Init(this, 0x82000, 0x104000, 0x800004, 0);
+    mCylinder.Init(this, 0x82000, 0x104000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mWithMeshClsn.Init(this, 0x82000, 0x82000, 0, 0);
     pos.x = mPos.x;
     pos.y = mPos.y;
@@ -248,7 +258,7 @@ int daBgSnmBdy_c::InitState0()
     mWithMeshClsn.SetRadius(mRadius);
     mWithMeshClsn.SetHeight(mRadius);
     SetRanges(mRadius, mRadius, 0x1000000, 0x1000000);
-    mFlags |= 1;
+    mFlags |= MFLAG_CLIP_BEHAVIOR;
     mStateValue = 0;
     return 1;
 }
@@ -287,7 +297,7 @@ int daBgSnmBdy_c::State1()
         mSubstate++;
         break;
     case 1:
-        if (mTalkPlayer->GetTalkState() != -1)
+        if (mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
             break;
         mSubstate++;
         break;
@@ -303,7 +313,7 @@ int daBgSnmBdy_c::InitState2()
 {
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mPathNode = 0;
     mHorzSpeed = 0;
     mStateValue = 2;
@@ -336,7 +346,7 @@ int daBgSnmBdy_c::State2()
             SetState(4);
     }
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-    mSoundID = Sound::PlayLong(mSoundID, 3, 0x8a, mCamSpacePos, 0);
+    mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
     UpdateRollAngle();
     UpdatePos(&mCylinder);
     UpdateGroundCollision(&mWithMeshClsn);
@@ -362,10 +372,10 @@ int daBgSnmBdy_c::State3() {
         UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), 2, 0x600);
         mPrevAngle.y = mAngle.y;
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-        mSoundID = Sound::PlayLong(mSoundID, 3, 0x8a, mCamSpacePos, 0);
+        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
         if (distToLanding < 0x17c000) {
             daBgSnmHed_c *head =
-                (daBgSnmHed_c *)dActor_c::FindWithActorID(0x111, 0); /* BIG_SNOWMAN_HEAD */
+                (daBgSnmHed_c *)dActor_c::FindWithActorID(ACTOR_BIG_SNOWMAN_HEAD, 0); /* BIG_SNOWMAN_HEAD */
             head->mBodyArriving = 1;
             PlayBank3SoundAt(NCS_SE_SCT_GYK_JUMP, &mCamSpacePos);
             mSpeed.y = 0x1d000;
@@ -403,7 +413,7 @@ int daBgSnmBdy_c::State3() {
 
 int daBgSnmBdy_c::InitState4()
 {
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mStateValue = 4;
     return 1;
 }
@@ -412,7 +422,7 @@ int daBgSnmBdy_c::State4()
 {
     ApproachLinear(mHorzSpeed, 0x28000, 0x400);
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-    mSoundID = Sound::PlayLong(mSoundID, 3, 0x8a, mCamSpacePos, 0);
+    mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
     UpdateRollAngle();
     UpdatePos(&mCylinder);
     UpdateGroundCollision(&mWithMeshClsn);
@@ -424,7 +434,7 @@ int daBgSnmBdy_c::State4()
 
 int daBgSnmBdy_c::InitState5()
 {
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mStateValue = 5;
     return 1;
 }

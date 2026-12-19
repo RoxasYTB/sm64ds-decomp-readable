@@ -39,6 +39,13 @@
 #include "ParticleIds.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_BOMBHEI 206
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -156,7 +163,7 @@ int daBombking_c::CheckKnockbackHit() {
     unsigned int v = this->mdCcAcPos_c2.otherOwner;
     if (v == 0) return 0;
     if (dActor_c::FindWithID(v) == 0) return 0;
-    if ((this->mdCcAcPos_c2.hitFlags & 0x4000) == 0) return 0;
+    if ((this->mdCcAcPos_c2.hitFlags & DCC_EXPLOSION) == 0) return 0;
     KingBobOmb_SetState(sKnockbackState);
     return 1;
 }
@@ -183,7 +190,7 @@ int daBombking_c::TickDefeated() {
     Vector3 t;
     Vector3 u;
 
-    if (this->mTalkingPlayer->GetTalkState() != -1) {
+    if (this->mTalkingPlayer->GetTalkState() != PLAYER_TALK_NONE) {
         cam->SetFlag_3();
         return 1;
     }
@@ -301,7 +308,7 @@ int daBombking_c::TickThrowPlayer() {
 struct BCA_File;
 
 int daBombking_c::EnterThrowPlayer() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     this->mHorzSpeed = 0;
     return 1;
@@ -385,7 +392,7 @@ int daBombking_c::TickGrabPlayer() {
 
 int daBombking_c::EnterGrabPlayer() {
     this->mVertAccel = -0x2000;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingLiftAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingLiftAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     return 1;
 }
@@ -405,7 +412,7 @@ int daBombking_c::TickGetUp() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterGetUp() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingGetupAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingGetupAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     return 1;
 }
@@ -415,7 +422,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -572,7 +579,7 @@ int daBombking_c::TickHomeTalk() {
         this->HugeLandingDustAt(dust, 1);
     }
     player = this->mTalkingPlayer;
-    if (player->GetTalkState() != -1) {
+    if (player->GetTalkState() != PLAYER_TALK_NONE) {
         pp = &player->mPos.x;
         in.x = 0;
         in.y = 0;
@@ -613,7 +620,7 @@ int daBombking_c::TickHomeTalk() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterHomeTalk() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     return 1;
 }
@@ -683,7 +690,7 @@ int daBombking_c::TickReturnHome() {
 
         if (this->mActionStep == 1) {
             this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpedAnimationFile.filePtr, 0,
-                                         0x40000000, 0x1000, 0);
+                                         ANIM_PLAY_ONCE, 0x1000, 0);
             this->mVertAccel = -0x2000;
             this->mFlags = 0x10000002;
             PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_STOMP, &this->mCamSpacePos);
@@ -718,7 +725,7 @@ int daBombking_c::TickReturnHome() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterReturnHome() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_JUMP, &this->mCamSpacePos);
     this->mWithMeshClsn.ClearGroundFlag();
@@ -855,10 +862,10 @@ int daBombking_c::TickHeldByPlayer() {
         if (IsFlagSet(this, 0x400))
             this->mPrevAngle.y = this->mHeldActor->mAngle.y;
         this->mAngle.y = this->mPrevAngle.y;
-        this->mdCcAcPos_c.flags &= ~2;
+        this->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
         KingBobOmb_SetState(&sThrownState);
         daPly_c *p = this->mHeldActor;
-        if (p != 0 && p->param1 == 2) {
+        if (p != 0 && p->param1 == PLAYER_CHAR_WARIO) {
             this->mSpeed.y = 0x32000;
             this->mHorzSpeed = 0x1e000;
         }
@@ -869,7 +876,7 @@ int daBombking_c::TickHeldByPlayer() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterHeldByPlayer() {
-    this->mdCcAcPos_c.flags |= 2;
+    this->mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     this->mVertAccel = 0;
     this->mHorzSpeed = 0;
     this->mActionStep = 0;
@@ -939,7 +946,7 @@ int daBombking_c::TickThrowBomb() {
     if ((&this->mBlendAnmModel)->Finished() != 0) {
         player = this->ClosestPlayer();
         if (player != 0) {
-            if (player->param1 != 3) {
+            if (player->param1 != PLAYER_CHAR_YOSHI) {
                 this->mThrowCooldown = 100;
             }
         }
@@ -956,14 +963,14 @@ int daBombking_c::EnterThrowBomb() {
 
     this->mAnimSpeed = 1;
     this->mVertAccel = -0x2000;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingThrowAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  0x1000, 0);
 
     this->mHorzSpeed = 0;
 
     for (i = 0; i < this->mPhase; i++) {
         if (this->mSpawnedId[i] == 0) {
-            r = (int)dActor_c::Spawn(0xce, 2, this->mThrowPos, 0, this->mAreaId, -1);
+            r = (int)dActor_c::Spawn(ACTOR_BOMBHEI, 2, this->mThrowPos, 0, this->mAreaId, -1);
             if (r != 0) {
                 this->mSpawnedId[i] = ((dActor_c *)r)->uniqueID;
                 this->mSpawnSlot = i;
@@ -1019,11 +1026,11 @@ int daBombking_c::TickChase() {
         if (id != 0) {
             a = dActor_c::FindWithID(id);
             if (a != 0) {
-                isType = (a->actorID == 0xbf);
+                isType = (a->actorID == ACTOR_PLAYER);
                 if (isType != 0) {
                     daPly_c *player = static_cast<daPly_c *>(a);
                     if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > 0x2800) {
-                        if ((this->mdCcAcPos_c2.hitFlags & 0x1000) != 0) {
+                        if ((this->mdCcAcPos_c2.hitFlags & DCC_GRAB) != 0) {
                             this->mFlags |= 0x80;
                             if (player->TryGrab(*this) != 0) {
                                 this->mHeldActor = player;
@@ -1125,7 +1132,7 @@ int daBombking_c::TickActivate() {
 
 int daBombking_c::EnterActivate() {
     this->mVertAccel = -0x2000;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, 0x40000000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, 8, ANIM_PLAY_ONCE,
                                  0x1000, 0);
     if (this->mMusicLayer3 == 0) {
         this->mMusicLayer3 = 1;
@@ -1146,7 +1153,7 @@ int daBombking_c::TickIntroTalk() {
     short ang = Vec3_HorzAngle(&this->mPos, &v);
     ApproachLinear(this->mAngle.y, ang, 0x800);
     this->mPrevAngle.y = this->mAngle.y;
-    if (target->GetTalkState() == -1) {
+    if (target->GetTalkState() == PLAYER_TALK_NONE) {
         Message::EndTalk();
         Sound_SetRange2();
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
@@ -1326,7 +1333,7 @@ void daBombking_c::AttachHeldPlayer() {
     daPly_c *player = mHeldActor;
     int idx = 0;
     if (player == 0) return;
-    if (player->param1 == 2) idx = 1;
+    if (player->param1 == PLAYER_CHAR_WARIO) idx = 1;
     Matrix4x3 *res = this->UpdateCarry(*player, sHeldPlayerCarryOffsets[idx]);
     this->mBlendAnmModel.mat4x3 = *res;
 }
@@ -1469,11 +1476,11 @@ int daBombking_c::InitResources()
     v0.x = sCollisionSphereOffset.x;
     v0.y = sCollisionSphereOffset.y;
     v0.z = sCollisionSphereOffset.z;
-    mdCcAcPos_c.Init(this, v0, 0x78000, 0xc8000, 0x200004, 0x206000);
+    mdCcAcPos_c.Init(this, v0, 0x78000, 0xc8000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_EGG | DCC_EXPLOSION | DCC_ENEMY);
     v1.x = sCollisionSphereOffset.x;
     v1.y = sCollisionSphereOffset.y;
     v1.z = sCollisionSphereOffset.z;
-    mdCcAcPos_c2.Init(this, v1, 0xc8000, 0xc8000, 0x200000, 0x207000);
+    mdCcAcPos_c2.Init(this, v1, 0xc8000, 0xc8000, DCC_ENEMY, DCC_GRAB | DCC_EGG | DCC_EXPLOSION | DCC_ENEMY);
     mUnusedAlpha = 0x1f;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

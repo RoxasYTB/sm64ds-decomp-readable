@@ -146,6 +146,7 @@ extern daC_Jugem_c::StateFn sStateIntroMainPmf;
 #include "Message.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 #pragma defer_codegen off
 
@@ -219,7 +220,7 @@ int daC_Jugem_c::StateApproachMain()
 
     cam = gCamera;
     cam->SetFlag_3();
-    mSfxHandle = Sound::PlayLong(mSfxHandle, 3, 0x182, mCamSpacePos, 0);
+    mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
     ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
     ApproachLinear(mHorzSpeed, 0x28000, 0x2000);
@@ -297,7 +298,7 @@ int daC_Jugem_c::StateBobMain()
         ApproachLinear(mHorzSpeed, a1, 0x1000);
     }
 
-    mSfxHandle = Sound::PlayLong(mSfxHandle, 3, 0x182, mCamSpacePos, 0);
+    mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
 
     if (mTimer > 120) {
         mAngle.y = 0x4000;
@@ -503,7 +504,7 @@ int daC_Jugem_c::StateArriveInit()
 int daC_Jugem_c::StateLeaveMain() {
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget), 0x800);
     ApproachLinear(mAngle.y, mPrevAngle.y, 0x800);
-    mSfxHandle = Sound::PlayLong(mSfxHandle, 3, 0x182, mCamSpacePos, 0);
+    mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     if (AngleDiff(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget)) < 0x2000) {
         Vec3_ApproachHorz(&mPos, &mTarget, 0x1e000);
         ApproachLinear(mPos.y, mTarget.y, 0x1e000);
@@ -553,7 +554,7 @@ int daC_Jugem_c::StateTalkMain()
         if (gMsgState == 9) { mTalkStep += 1; }
         break;
     case 4:
-        if (mTalkPlayer->GetTalkState() == 2)
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD)
             SetState(sLeaveState);
         break;
     }
@@ -587,7 +588,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
         Sound::PlaySub(0x4a, 0x14, 0x7f, 0x15666, 0);
     }
 
-    mSfxHandle = Sound::PlayLong(mSfxHandle, 3, 0x182, mCamSpacePos, 0);
+    mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
 
     in.x = 0;
     in.y = 0;

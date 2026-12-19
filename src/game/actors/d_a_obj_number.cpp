@@ -88,7 +88,7 @@ s32 daObjNumber_c::InitResources() {
             return 0;
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gSilverNumberModelFile.filePtr,
                                  *(BTP_File *)gSNumberTextureSequenceFile.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)gSNumberTextureSequenceFile.filePtr, 0x40000000, 0,
+        mTextureSequence.SetFile(*(BTP_File *)gSNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0,
                                  0);
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
     } else {
@@ -98,7 +98,7 @@ s32 daObjNumber_c::InitResources() {
             return 0;
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gNumberModelFile.filePtr,
                                  *(BTP_File *)gNumberTextureSequenceFile.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, 0x40000000, 0, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0, 0);
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
     }
 

@@ -40,6 +40,14 @@
 #include "Sound.h"
 #include "math/MtxStack.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* Two 8-byte pointers-to-member. The second word is the this-adjustment;
    retail stores 0 for every entry. */
 typedef int (daShl_c::*ShlStateFn)();
@@ -95,7 +103,7 @@ s32 daShl_c::InitResources()
         return 0;
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCc_c.Init(this, 0x3c000, 0x46000, 0x100004, 0xa083c0);
+    mdCc_c.Init(this, 0x3c000, 0x46000, DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0xa083c0);
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
@@ -197,7 +205,7 @@ s32 daShl_c::Behavior()
  * over its last 45 frames instead of vanishing. */
 s32 daShl_c::Render()
 {
-    int b = (mFlags & 0x40000) != 0;
+    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b != 0)
         return 1;
     {
@@ -240,7 +248,7 @@ int daShl_c::St_Idle_Init() {
 
     if (mVariant != 0) {
         mFlags |= 0x80;
-        mdCc_c.vulnFlags |= 0x1000;
+        mdCc_c.vulnFlags |= DCC_GRAB;
         mVertAccel = 0;
     }
 
@@ -259,7 +267,7 @@ int daShl_c::St_Sliding_Init() {
     mAngle.y = mPrevAngle.y;
     mHorzSpeed = 0x1e000;
     mVertAccel = -0x2000;
-    mdCc_c2.Init(this, 0x28000, 0x3c000, 0x102002, 0);
+    mdCc_c2.Init(this, 0x28000, 0x3c000, DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
     return 1;
 }
 
@@ -273,8 +281,8 @@ int daShl_c::St_Sliding_Main() {
 
 /* Ridden: enter. The body cylinder is re-initialised with no extent. */
 int daShl_c::St_Ridden_Init() {
-    mdCc_c.Init(this, 0, 0, 0x100002, 0);
-    mFlags &= ~3;
+    mdCc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     mDespawnTimer = 100;
     return 1;
 }
@@ -294,8 +302,8 @@ int daShl_c::St_Ridden_Main() {
 
 /* Held: enter. */
 int daShl_c::St_Held_Init() {
-    mdCc_c.flags |= 2;
-    mdCc_c.flags &= ~4;
+    mdCc_c.flags |= DCC_CHAR_MOVEMENT;
+    mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
     return 1;
 }
 
@@ -345,14 +353,14 @@ void daShl_c::UpdateModelAndShadow() {
         mModel.mat4x3.t.y = mPos.y >> 3;
         mModel.mat4x3.t.z = mPos.z >> 3;
     }
-    int hidden = (mFlags & 0x40000) != 0;
+    int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (hidden)
         return;
     DropShadowRadHeight(mShadowModel, mModel.mat4x3, 0x50000, 0x50000, 15);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* What touching the player does, read off the body cylinder's last hit.

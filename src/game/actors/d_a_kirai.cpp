@@ -31,6 +31,18 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
 
+/* sKiraiStates indices: the state mStateIndex holds. */
+#define STATE_ARMED 0
+#define STATE_SWELLING 1
+#define STATE_SPENT 3
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* Per-member opt brackets bind only when codegen is not deferred, and that
  * also lays .text down in source order. The file is therefore ROM-ascending. */
 #pragma defer_codegen off
@@ -47,12 +59,12 @@ extern KiraiState sKiraiStates[4];
 
 /* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Actor 0xbf is the player. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 daKirai_c::~daKirai_c() {}
@@ -66,8 +78,8 @@ void daKirai_c::Disarm() {
     dActor_c *a;
 
     ClearSpikeBomb(mSlotIndex);
-    mdCcAcPos_c.flags |= 1;
-    mStateIndex = 3;
+    mdCcAcPos_c.flags |= DCC_DISABLED;
+    mStateIndex = STATE_SPENT;
     a = 0;
     for (i = 0; i < 8; i++)
         mOtherBombIDs[i] = 0;
@@ -89,7 +101,7 @@ void daKirai_c::Disarm() {
 /* Is `pos` close enough to set this bomb off? */
 int daKirai_c::IsInTriggerRange(Vector3 *pos) {
     int horz, homeHorz;
-    if (mStateIndex != 0)
+    if (mStateIndex != STATE_ARMED)
         return 0;
     horz = Vec3_HorzLen(pos);
     homeHorz = mHomeHorzDist;
@@ -103,7 +115,7 @@ int daKirai_c::IsInTriggerRange(Vector3 *pos) {
 /* Explode. */
 void daKirai_c::Explode() {
     Vector3 v;
-    mStateIndex = 1;
+    mStateIndex = STATE_SWELLING;
     Particle::System::NewSimple(kPtclSpikeBombExplodeA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeB, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeC, mPos.x, mPos.y, mPos.z);
@@ -130,8 +142,8 @@ void daKirai_c::Rearm() {
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
     mOpacity = 0xff;
-    mStateIndex = 0;
-    mdCcAcPos_c.flags &= ~1;
+    mStateIndex = STATE_ARMED;
+    mdCcAcPos_c.flags &= ~DCC_DISABLED;
     mTimer = 0;
     mSlotIndex = AddSpikeBomb(this);
 }
@@ -167,7 +179,7 @@ void daKirai_c::StateSpent() {
             continue;
         actor = (daKirai_c *)dActor_c::FindWithID(id);
         if (actor != 0) {
-            if (actor->mStateIndex != 3)
+            if (actor->mStateIndex != STATE_SPENT)
                 return;
             if (!IsOffScreen(actor))
                 continue;
@@ -203,7 +215,7 @@ void daKirai_c::StateExploding() {
 /* Swell for 0x1c frames without colliding, then disarm. */
 void daKirai_c::StateSwelling() {
     int scale;
-    mdCcAcPos_c.flags |= 1;
+    mdCcAcPos_c.flags |= DCC_DISABLED;
     scale = (mTimer * 9 << 12) / 14 + 0x1000;
     mScale.x = scale;
     mScale.y = scale;
@@ -250,7 +262,7 @@ int daKirai_c::CleanupResources() {
 }
 
 int daKirai_c::Render() {
-    if (mStateIndex != 0)
+    if (mStateIndex != STATE_ARMED)
         return 1;
     if (mOpacity < 8)
         return 1;
@@ -279,7 +291,7 @@ int daKirai_c::InitResources() {
     v.x = 0;
     v.y = -0x96000;
     v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, 0x204004, 0);
+    mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
@@ -294,7 +306,7 @@ int daKirai_c::InitResources() {
     mHomePos.z = mPos.z;
     mHomePos.y += mHomeYOffset >> 3;
     mHomeHorzDist = Vec3_HorzLen(&mPos);
-    mStateIndex = 0;
+    mStateIndex = STATE_ARMED;
     mSlotIndex = AddSpikeBomb(this);
     return 1;
 }

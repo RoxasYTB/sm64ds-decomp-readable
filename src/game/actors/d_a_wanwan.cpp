@@ -31,6 +31,18 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* daWanwan_c::mState, the index into sWanwanStates that SetState takes; the names are the table's own strings. */
+#define STATE_WAIT 0
+#define STATE_WALK 1
+#define STATE_ATTACK 2
+#define STATE_ESCAPE_DEMO 3
+#define STATE_BOMB_DAMAGE 4
+#define STATE_GIANT_DAMAGE 5
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+
 enum {
     kYoshiEggId = 9,
     kStumpActorId = 0x1b,
@@ -101,10 +113,10 @@ int daWanwan_c::InitResources() {
         v.x = sWanwanContactOffset[0];
         v.y = sWanwanContactOffset[1];
         v.z = sWanwanContactOffset[2];
-        mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, 0x200004, 0x26ff0);
+        mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26ff0);
     }
 
-    SetState(1);
+    SetState(STATE_WALK);
 
     {
         /* dst is the actor address advanced by one Vector3 per link, so
@@ -470,27 +482,27 @@ void daWanwan_c::HandleCylinderHit() {
         return;
 
     if (IsActorID(other, kYoshiEggId)) {
-        if (mdCcAcPos_c.hitFlags & 0x2000) {
+        if (mdCcAcPos_c.hitFlags & DCC_EGG) {
             mScale.x = 0x2000;
             mScale.y = mScale.x;
             mScale.z = mScale.y;
-            SetState(0);
+            SetState(STATE_WAIT);
             return;
         }
     }
 
-    if (mdCcAcPos_c.hitFlags & 0x4000) {
+    if (mdCcAcPos_c.hitFlags & DCC_EXPLOSION) {
         mScale.x = 0x2000;
         mScale.y = mScale.x;
         mScale.z = mScale.y;
-        SetState(4);
+        SetState(STATE_BOMB_DAMAGE);
         return;
     }
 
     if (IsActorID(other, kPlayerActorId)) {
         ang = Vec3_HorzAngle(&mPos, &other->mPos);
-        if (mdCcAcPos_c.hitFlags & 0x10) {
-            SetState(5);
+        if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
+            SetState(STATE_GIANT_DAMAGE);
             mPrevAngle.y = other->mAngle.y;
         }
         if (AngleDiff(ang, mAngle.y) < 0x4000) {
@@ -502,11 +514,11 @@ void daWanwan_c::HandleCylinderHit() {
         }
     }
 
-    if (mState == 4)
+    if (mState == STATE_BOMB_DAMAGE)
         return;
     if (IsActorID(other, kBobOmbActorId)) {
         ((daBmb_c *)other)->Explode();
-        SetState(4);
+        SetState(STATE_BOMB_DAMAGE);
     }
 }
 
@@ -529,7 +541,7 @@ void daWanwan_c::RestrictToChain() {
     mPos.x = out.x;
     mPos.y = out.y;
     mPos.z = out.z;
-    if (mState != 2)
+    if (mState != STATE_ATTACK)
         return;
     if (mChainExtension == kChainMax) {
         mHorzSpeed = 0;
@@ -548,7 +560,7 @@ void daWanwan_c::PlayLandingEffects() {
 int daWanwan_c::TryStartReleaseCutscene() {
     daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
     if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(4, -1, 0) != 0) {
-        SetState(3);
+        SetState(STATE_ESCAPE_DEMO);
         mChainBroken = 1;
         return 1;
     }
@@ -611,7 +623,7 @@ void daWanwan_c::StateWaitMain() {
     mScale.y = mScale.z;
     if (DecIfAbove0_Short(&mActionTimer) != 0)
         return;
-    SetState(1);
+    SetState(STATE_WALK);
 }
 
 /* State 1 enter: gravity back on, idle BCA, 0x78-frame pause. */
@@ -640,7 +652,7 @@ void daWanwan_c::StateWalkMain() {
         mSpeed.y = 0x14000;
         mUnusedAngle = 0;
         if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < 0x800 && mActionTimer == 0) {
-            SetState(2);
+            SetState(STATE_ATTACK);
         }
     }
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
@@ -688,7 +700,7 @@ void daWanwan_c::StateAttackMain() {
         return;
     if (!ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) &&
         !DecIfAbove0_Short(&mActionTimer))
-        SetState(1);
+        SetState(STATE_WALK);
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
@@ -701,7 +713,7 @@ void daWanwan_c::StateEscapeDemoInit() {
     mReleaseStep = 0;
     mUnusedAngle = 0;
     mActionTimer = 60;
-    mFlags &= ~3;
+    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     mPos.y = mSpawnPos.y + kRestLift;
 }
 
@@ -837,7 +849,7 @@ void daWanwan_c::StateBombDamageMain() {
     ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
     if (ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
         if (DecIfAbove0_Short(&mActionTimer) == 0)
-            SetState(1);
+            SetState(STATE_WALK);
     }
 }
 
@@ -854,7 +866,7 @@ void daWanwan_c::StateGiantDamageInit() {
  * vertical speed copies the horizontal one, which then brakes. */
 void daWanwan_c::StateGiantDamageMain() {
     if (DecIfAbove0_Short(&mActionTimer) == 0)
-        SetState(1);
+        SetState(STATE_WALK);
     if (mIsOnGround != 0)
         mSpeed.y = mHorzSpeed;
     ApproachLinear(mHorzSpeed, 0, 0x2000);

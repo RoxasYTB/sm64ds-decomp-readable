@@ -38,6 +38,7 @@
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* Actor IDs, from symbols/actor_debug_names.tsv. */
 enum {
@@ -101,7 +102,7 @@ void daFPknBall_c::TryDropItem() {
     {
         daPly_c *player = ClosestPlayer();
         daKpa_c *koopa;
-        if (player != 0 && player->param1 == 3 &&
+        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI &&
             (koopa = (daKpa_c *)dActor_c::FindWithActorID(ACTOR_KOOPA, 0)) != 0 &&
             koopa->mCapActorAlive == 0) {
             int c;
@@ -224,7 +225,7 @@ int daFPknBall_c::Behavior() {
 
     hitByID = mdCcAc_c.otherOwner;
     if (hitByID != 0) {
-        if ((mdCcAc_c.hitFlags & 0x8000) == 0) {
+        if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
             hitActor = dActor_c::FindWithID(hitByID);
             if (hitActor != 0) {
                 if (mdCcAc_c.hitFlags & HIT_MEGA_CHARACTER) {
@@ -237,7 +238,7 @@ int daFPknBall_c::Behavior() {
                     mSpinRateX = 0;
                     mSpinRateY = 0;
                     mSpinRateZ = 0;
-                    mDeathState = 8;
+                    mDeathState = ENEMY_DEATH_INVINCIBLE_CHAR;
                     mVertAccel = -0x2000;
                     mTerminalVelocity = -0x32000;
                     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
@@ -271,7 +272,7 @@ int daFPknBall_c::Behavior() {
                 }
             }
         } else {
-            mdCcAc_c.flags |= 1;
+            mdCcAc_c.flags |= DCC_DISABLED;
         }
     }
 
@@ -324,7 +325,7 @@ int daFPknBall_c::Behavior() {
 int daFPknBall_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x28000, 0x50000, 0x200002, 0);
+    mdCcAc_c.Init(this, 0x28000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mStateTimer = 0;
@@ -337,7 +338,7 @@ int daFPknBall_c::InitResources() {
     {
         unsigned char v = mVariant;
         if (v != VARIANT_DROPS_ITEM && v != VARIANT_COIN_DROP) {
-            mdCcAc_c.vulnFlags |= 0x8000;
+            mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
         }
     }
     return 1;

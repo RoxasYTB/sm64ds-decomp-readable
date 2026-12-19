@@ -46,6 +46,21 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* sKrpaStates indices: the state ChangeState installs. */
+#define STATE_IDLE 0
+#define STATE_SPIT 1
+#define STATE_EATEN 2
+
+
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_KERONPA_FIRE 271
+
 extern int gWaterHeight;
 
 daKrpa_c *daKrpa_c_classInit() {
@@ -87,12 +102,12 @@ int daKrpa_c::InitResources() {
     offset.x = 0;
     offset.y = -0x32000;
     offset.z = 0;
-    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, 0x200002, 0x8000);
+    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    ChangeState(0);
+    ChangeState(STATE_IDLE);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -260,7 +275,7 @@ int daKrpa_c::ExecuteIdle() {
     if (this->mPlayer) {
         if (this->mPos.y > gWaterHeight) {
             if (DecIfAbove0_Byte(&this->mStateTimer) == 0)
-                this->ChangeState(1);
+                this->ChangeState(STATE_SPIT);
         }
     } else {
         this->mStateTimer = 115;
@@ -277,7 +292,7 @@ int daKrpa_c::ExecuteIdle() {
     return 1;
 }
 int daKrpa_c::EnterSpit() {
-    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
     this->mFrameController.SetFrames(sKrpaSpitScaleCurve, 0x47, 0);
     this->mStateIndex = 1;
     return 1;
@@ -295,11 +310,11 @@ int daKrpa_c::ExecuteSpit() {
         firePos.x = x;
         firePos.z = z;
         firePos.y = y;
-        dActor_c::Spawn(0x10f, 0, firePos, &this->mAngle, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_KERONPA_FIRE, 0, firePos, &this->mAngle, this->mAreaId, -1);
         PlayBank3SoundAt(NCS_SE_SCT_SPK_FIRE, &this->mCamSpacePos);
     }
     if (this->mFrameController.cursor == this->mFrameController.count)
-        this->ChangeState(0);
+        this->ChangeState(STATE_IDLE);
     this->mAnmModel.Advance();
     u32 frame = this->mFrameController.NextFrame();
     this->mScale.x = frame;
@@ -330,7 +345,7 @@ int daKrpa_c::ExecuteEaten() {
 }
 int daKrpa_c::EnterKnockedAway() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, this->mCamSpacePos);
-    this->mFlags &= ~1;
+    this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     this->mVertAccel = -0x2000;
     this->mTerminalVelocity = -0x3c000;
     this->mHorzSpeed = 0xa000;
@@ -389,11 +404,11 @@ void daKrpa_c::TrackClosestPlayer() {
     ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), 0x800);
 }
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 void daKrpa_c::HandlePlayerHit() {
@@ -407,10 +422,10 @@ void daKrpa_c::HandlePlayerHit() {
         return;
     daPly_c *player = (daPly_c *)found;
     if (IsBeingEaten(this)) {
-        this->ChangeState(2);
+        this->ChangeState(STATE_EATEN);
         return;
     }
-    if ((this->mdCcAcPos_c.hitFlags & 0x10) == 0)
+    if ((this->mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
         return;
     this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
     this->mAngle.y = (short)(this->mPrevAngle.y + 0x8000);

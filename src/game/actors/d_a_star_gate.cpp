@@ -40,6 +40,7 @@ enum d_a_star_gate_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
@@ -230,7 +231,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
         entry = &sStarGateInfos[param1];
         isSpecial = entry->numStars == 0x50;
         notEnoughStars = NumStars() < entry->numStars;
-        isMario = gSaveBlock.file.mCharacter == 0;
+        isMario = gSaveBlock.file.mCharacter == PLAYER_CHAR_MARIO;
 
         /* A door already unlocked in the save just opens. So does the 80-star
            door from behind (mScale.z <= 0), or for Mario with enough stars.
@@ -275,7 +276,7 @@ bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Main(daPly_c *player) {
     daDoor_c::UpdateKuppaMsgBgm();
-    if (player->GetTalkState() == -1) {
+    if (player->GetTalkState() == PLAYER_TALK_NONE) {
         if (sStarGateInfos[param1].numStars == 0x50) {
             TryOpenDoor(player);
         } else if (!IsInFrontOfPlayer(player)) {

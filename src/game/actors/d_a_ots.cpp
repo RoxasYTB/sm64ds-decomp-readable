@@ -100,6 +100,10 @@
 #include "math/CalcLib.h"
 #include "math/Approach.h"
 #include "math/MtxStack.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -197,7 +201,7 @@ int daOts_c::InitResourcesCommon()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, 0, kAnimSpeedNormal, 0);
-    mdCcAc_c.Init(this, mFileTable->cylinderRadius, mFileTable->cylinderHeight, 0x200000,
+    mdCcAc_c.Init(this, mFileTable->cylinderRadius, mFileTable->cylinderHeight, DCC_ENEMY,
                   kHitAttackMask | kHitEgg);
     {
         if (IsActorID(this, kChillBullyActorId)) {
@@ -412,7 +416,7 @@ void daOts_c::CheckMarioCollision() {
     hitFlags = this->mdCcAc_c.hitFlags;
     if ((hitFlags & kHitAttackMask) || hitPlayer->mIsMetal != 0) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
-        if (hitPlayer->param1 == 2)
+        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
             this->mHorzSpeed = kHitSpeedHeavy;
         else
             this->mHorzSpeed = kHitSpeedLight;
@@ -463,7 +467,7 @@ void daOts_c::CheckMarioCollision() {
 
     if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer) != 0) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
-        if (hitPlayer->param1 == 2)
+        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
             this->mHorzSpeed = kHitSpeedHeavy;
         else
             this->mHorzSpeed = kHitSpeedLight;
@@ -569,9 +573,9 @@ void daOts_c::Step() {
     this->UpdateWMClsn(this->mWithMeshClsn, 0);
 
     if (this->mWithMeshClsn.IsOnGround() != 0 && IsTooFarAwayFromPlayer(kFarFromPlayer) != 0) {
-        this->mFlags |= 1;
+        this->mFlags |= MFLAG_CLIP_BEHAVIOR;
     } else {
-        this->mFlags &= ~1;
+        this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     }
 
     this->PlayStepSound();
@@ -737,7 +741,7 @@ void daOts_c::CheckFloorDeath() {
                 tail().mState = STATE_DYING;
                 this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimDeath]->filePtr, 0,
                                         kAnimSpeedNormal, 0);
-                this->mFlags &= ~1u;
+                this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
                 this->PlayDeathSound();
                 tail().mHomePos.x = this->mPos.x;
                 tail().mHomePos.y = this->mPos.y;

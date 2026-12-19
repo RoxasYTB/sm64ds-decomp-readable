@@ -40,6 +40,10 @@ enum daObjCtMecha04_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
+#include "sound_data.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
 
 enum {
     ACTOR_CT_MECHA04L = 0x6f,
@@ -70,7 +74,7 @@ extern const int sCtMecha04BeltSpeeds[4] = {
 
 /* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsLargeBelt(dActor_c *actor) {
@@ -205,7 +209,7 @@ int daObjCtMecha04_c::Behavior() {
             mTextureTransformer.speed = mBeltSpeed;
             mTextureTransformer.Advance();
             if (mBeltSpeed != 0) {
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x88, mCamSpacePos, 0);
+                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
             }
         }
 

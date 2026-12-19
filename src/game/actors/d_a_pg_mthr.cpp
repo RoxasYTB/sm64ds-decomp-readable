@@ -40,6 +40,13 @@ enum d_a_pg_mthr_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "player_talk_ids.h"
+
+/* sPgMthrStates indices: the state ChangeState installs. */
+#define STATE_STAND 0
+#define STATE_TALK 1
+#define STATE_FOLLOW 2
+
 
 enum {
     ACTOR_PLAYER = 0xbf,
@@ -105,8 +112,8 @@ int daPgMthr_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     /* Cylinder 260 x 300. Flags 0x4800004 / vuln 0x900000. */
-    mdCcAc_c.Init(this, 0x104000, 0x12c000, 0x4800004, 0x900000);
-    ChangeState(0);
+    mdCcAc_c.Init(this, 0x104000, 0x12c000, 0x4800004, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
+    ChangeState(STATE_STAND);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mScale.x = 0x1000;
@@ -235,7 +242,7 @@ int daPgMthr_c::StateTalkUpdate() {
                 mTalkStep++;
             }
         } else {
-            ChangeState(0);
+            ChangeState(STATE_STAND);
         }
         break;
     case 1:
@@ -256,7 +263,7 @@ int daPgMthr_c::StateTalkUpdate() {
         }
         break;
     case 2:
-        if (mPlayer->GetTalkState() == -1) {
+        if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             if (mMessageId == MSG_OWN_BABY) {
                 unsigned starParam;
                 unsigned char slot;
@@ -271,7 +278,7 @@ int daPgMthr_c::StateTalkUpdate() {
         break;
     case 3:
         if (!DecIfAbove0_Byte(&mTalkTimer))
-            ChangeState(0);
+            ChangeState(STATE_STAND);
         break;
     }
     TurnHeadToward((char *)mPlayer);
@@ -285,7 +292,7 @@ int daPgMthr_c::StateTalkUpdate() {
 
 int daPgMthr_c::StateFollowEnter() {
     if (mPlayer == 0 && mGaveStar == 0)
-        ChangeState(0);
+        ChangeState(STATE_STAND);
     mHorzSpeed = 0x5000;
     mAnmModel.SetAnim((BCA_File *)gPenguinWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
@@ -310,7 +317,7 @@ int daPgMthr_c::StateFollowUpdate() {
         holding = (mPlayer->mHeldObj != 0);
     if (holding == 0 || Vec3_Dist(&mHomePos, &mPlayer->mPos) > HOME_RANGE) {
         mPlayer = 0;
-        ChangeState(0);
+        ChangeState(STATE_STAND);
     }
     return 1;
 }
@@ -374,7 +381,7 @@ void daPgMthr_c::CheckFollow() {
     if (held->param1 != BABY_OWN)
         return;
     mPlayer = p;
-    ChangeState(2);
+    ChangeState(STATE_FOLLOW);
 }
 
 void daPgMthr_c::TurnHeadToward(char *b) {
@@ -422,7 +429,7 @@ void daPgMthr_c::BeginTalk(daPly_c *who, dActor_c *held) {
         mPlayer = who;
         mMessageId = MSG_OTHER_BABY;
         mHoldingBaby = 1;
-        ChangeState(1);
+        ChangeState(STATE_TALK);
         return;
     }
     if (mGaveStar)
@@ -435,7 +442,7 @@ void daPgMthr_c::BeginTalk(daPly_c *who, dActor_c *held) {
         mMessageId = MSG_NO_BABY;
     }
     mPlayer = who;
-    ChangeState(1);
+    ChangeState(STATE_TALK);
 }
 
 daPly_c *daPgMthr_c::FindNewToucher() {

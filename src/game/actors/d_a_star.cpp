@@ -77,6 +77,11 @@ enum daStar_c_AssetId {
 #include "KuppaScript.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
+
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* A state handler: sPowerStarStates holds one pointer-to-member per
    daStar_c::State. */
@@ -346,15 +351,15 @@ s32 daStar_c::InitResources()
         mMarkerType = 1;
     }
 
-    mAnmModel1.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
     v2.x = gStarClsnOffset[0];
     v2.y = gStarClsnOffset[1];
     v2.z = gStarClsnOffset[2];
-    mdCc_c.Init(this, v2, 0x64000, 0x96000, 0x100002, 0x8000);
+    mdCc_c.Init(this, v2, 0x64000, 0x96000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x50000, 0, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     mStarID = (u8)(param1 & 0xf);
@@ -392,7 +397,7 @@ s32 daStar_c::InitResources()
             }
         }
         if (mKind != KIND_0)
-            mdCc_c.flags |= 1;
+            mdCc_c.flags |= DCC_DISABLED;
     } else if (kind == KIND_1) {
         mState = STATE_BOUNCE;
         mSpeed.y = 0x20000;
@@ -402,11 +407,11 @@ s32 daStar_c::InitResources()
         mWithMeshClsn.StartDetectingWater();
     } else if (kind == KIND_2 || kind == KIND_4) {
         mState = STATE_LAUNCH;
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= DCC_DISABLED;
     } else {
         mState = STATE_WAIT_MARKER;
         mStarFlags |= 8;
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= DCC_DISABLED;
         if (mMarkerType != 1)
             mMarkerType = 2;
     }
@@ -417,7 +422,7 @@ s32 daStar_c::InitResources()
     mHomePos = *q;
     mMinPosY = gLevelMinY;
     if (!mBits.visible)
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= DCC_DISABLED;
 
     if (mStarID < 8 && mKind != KIND_5 && mKind != KIND_3 && !IsVsMode() &&
         IsStarCollectedInCurLevel(mStarID) != 0) {
@@ -493,7 +498,7 @@ int daStarBase_c::InitResources()
     v0.x = 0;
     v0.y = -0x50000;
     v0.z = 0;
-    mdCcAcPos_c.Init(this, v0, 0x50000, 0xa0000, 0x100002, 0x8000);
+    mdCcAcPos_c.Init(this, v0, 0x50000, 0xa0000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     dBgCh_Gnd ground;
     ground.StartDetectingWater();
 
@@ -530,14 +535,14 @@ int daStarBase_c::InitResources()
         v4.x = 0;
         v4.y = -0x50000;
         v4.z = 0;
-        mdCcAcPos_c.Init(this, v4, 0x50000, 0xa0000, 0x100004, 0);
+        mdCcAcPos_c.Init(this, v4, 0x50000, 0xa0000, DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0);
         mAppearTimer = 0;
     } else if (kind == 5) {
         mState = 3;
         v5.x = 0;
         v5.y = -0x50000;
         v5.z = 0;
-        mdCcAcPos_c.Init(this, v5, 0x50000, 0xa0000, 1, 0);
+        mdCcAcPos_c.Init(this, v5, 0x50000, 0xa0000, DCC_DISABLED, 0);
     } else if (kind & 1) {
         mState = 1;
         if (kind & 2) {
@@ -564,7 +569,7 @@ int daStarBase_c::InitResources()
     }
 
     if (!mBits.visible) {
-        mdCcAcPos_c.flags |= 1;
+        mdCcAcPos_c.flags |= DCC_DISABLED;
     }
     r3 = 0;
     mSpawnPos.x = mPos.x;
@@ -655,7 +660,7 @@ int daStarBase_c::Behavior()
             mAppearTimer = 0;
             if (!mBits.hold) {
                 mBits.visible = 1;
-                mdCcAcPos_c.flags &= ~1;
+                mdCcAcPos_c.flags &= ~DCC_DISABLED;
             }
         } else {
             mAppearTimer = 42;
@@ -670,7 +675,7 @@ int daStarBase_c::Behavior()
                     if (mAppearTimer == 0) {
                         if (!mBits.hold) {
                             mBits.visible = 1;
-                            mdCcAcPos_c.flags &= ~1;
+                            mdCcAcPos_c.flags &= ~DCC_DISABLED;
                         }
                     }
                 }
@@ -705,7 +710,7 @@ int daStarBase_c::Behavior()
             if (mState != 2 && mdCcAcPos_c.otherOwner != 0) {
                 dActor_c *a = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
                 if (a != 0) {
-                    if ((mdCcAcPos_c.hitFlags & 0x408000) != 0) {
+                    if ((mdCcAcPos_c.hitFlags & (DCC_YOSHI_TONGUE | DCC_PLAYER)) != 0) {
                         mHitActor = a;
                         Collect();
                         return 1;
@@ -724,7 +729,7 @@ int daStarBase_c::Behavior()
 int daStar_c::Render()
 {
     int locked;
-    if (mScale.x == 0 || (locked = (mFlags & 0x40000) != 0) || !mBits.visible)
+    if (mScale.x == 0 || (locked = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0) || !mBits.visible)
         return 1;
     else {
         if (!mBits.collectedModel)
@@ -936,7 +941,7 @@ void daStar_c::StateFlyToMarker() {
 void daStar_c::StateLand() {
     if (mSpeed.y <= -0x18000) {
         StopMotion();
-        mdCc_c.flags &= ~1;
+        mdCc_c.flags &= ~DCC_DISABLED;
     } else {
         if (mVertAccel == 0) {
             mState = STATE_IDLE;
@@ -986,7 +991,7 @@ void daStar_c::StateIdle() {
                 mAppearTimer = lim + 11;
                 mBits.appeared = 1;
                 AddStarMarker();
-                mdCc_c.flags &= ~1;
+                mdCc_c.flags &= ~DCC_DISABLED;
             }
             if (mAppearTimer < (unsigned int)lim) {
                 mAppearTimer += 1;
@@ -999,7 +1004,7 @@ void daStar_c::StateIdle() {
                 if (mAppearTimer >= lim + 0xa) {
                     if (ApproachLinear(spd, 0x1000, step) != 0) {
                         AddStarMarker();
-                        mdCc_c.flags &= ~1;
+                        mdCc_c.flags &= ~DCC_DISABLED;
                     }
                 } else {
                     mAppearTimer += 1;
@@ -1023,7 +1028,7 @@ void daStar_c::StateIdle() {
             }
             mStateTimer = 0;
         } else {
-            mdCc_c.flags |= 1;
+            mdCc_c.flags |= DCC_DISABLED;
             if (mAppearTimer != 0) {
                 mAppearTimer -= 1;
             } else if (mScale.x != 0) {
@@ -1156,9 +1161,9 @@ void daStar_c::StateCollectBegin() {
         StopMotion();
 
         if (common->mIsUnderwater != 0) {
-            mAnmModel1.SetAnim((BCA_File *)gPowerStarSwimGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel1.SetAnim((BCA_File *)gPowerStarSwimGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         } else {
-            mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         }
 
         {
@@ -1187,7 +1192,7 @@ void daStar_c::StateCollectBegin() {
             mSpeed.y = 0x20000;
             mHorzSpeed = 0xc000;
             SetDefaultGravity();
-            mdCc_c.flags &= ~1;
+            mdCc_c.flags &= ~DCC_DISABLED;
         }
     }
 
@@ -1351,7 +1356,7 @@ void daStar_c::StateSaveMessage() {
     mPrevAngle.y = mPlayer->mAngle.y;
     switch (mTalkStep) {
     case 2:
-        if (mPlayer->GetTalkState() == -1) {
+        if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u32 t = mBits.answer;
             if (t == 1) {
                 Message::DisplaySaving(0x295);
@@ -1459,7 +1464,7 @@ void daStar_c::StateWaitMarker() {
     mSpeed.y = 0x20000;
     SetDefaultGravity();
 
-    mdCc_c.flags &= ~1;
+    mdCc_c.flags &= ~DCC_DISABLED;
 
     {
         daPly_c *player = static_cast<daPly_c *>(actor->mHitActor);
@@ -1699,7 +1704,7 @@ int daStar_c::Collect(daPly_c *player) {
             mParticle[1] = 0;
             mParticle[0] = mParticle[1];
             Sound_PlayBank2_2D(NCS_SE_SYS_GET_STAR);
-            mdCc_c.flags |= 1;
+            mdCc_c.flags |= DCC_DISABLED;
             mdCc_c.Clear();
             SpawnCollectSoundObj(0x14);
             mSoundObjMode = 1;
@@ -1783,7 +1788,7 @@ int daStar_c::Collect(daPly_c *player) {
                 gNextActorUpdateMask |= CUTSCENE_FLAG;
             }
         }
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= DCC_DISABLED;
         mdCc_c.Clear();
         {
             if (IsActorID(this, ACTOR_STAR) && r4 != 0) {
@@ -1816,7 +1821,7 @@ void daStar_c::CollectByEgg(daPly_c *player) {
 
     mPlayer = player;
     StopMotion();
-    mFlags &= ~0x40000;
+    mFlags &= ~MFLAG_YOSHI_MOUTH_B;
     Collect(player);
 }
 
@@ -1939,7 +1944,7 @@ void daStar_c::ReturnToHome() {
         dBgCh_Actr_SetActorPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
         mState = mHomeState;
         StopMotion();
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= DCC_DISABLED;
         mBits.visible = 0;
         mBits.noPickup = 1;
         mBits.water = WATER_NONE;
@@ -2161,7 +2166,7 @@ void daStar_c::DrawShadow() {
 
     if (!mBits.visible)
         return;
-    flag2 = mFlags & 0x40000;
+    flag2 = mFlags & MFLAG_YOSHI_MOUTH_B;
     flag2 = flag2 != 0;
     if (flag2 != false)
         return;
@@ -2638,7 +2643,7 @@ void daStar_c::RelinkMarker() {
         a->mBits.hold = 0;
         a->mBits.visible = 1;
         mState = STATE_WAIT_MARKER;
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= DCC_DISABLED;
         mBits.visible = 0;
         mBits.noPickup = 1;
     }
@@ -2826,12 +2831,12 @@ void daStar_c::SpawnCollectSoundObj(int arg) {
 void daStar_c::InitKind8() {
     struct Vector3 v;
     mKind = KIND_8;
-    mAnmModel1.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     v.x = gStarClsnOffset[0];
     v.y = gStarClsnOffset[1];
     v.z = gStarClsnOffset[2];
-    mdCc_c.Init(this, v, 0x64000, 0x96000, 1, 0);
+    mdCc_c.Init(this, v, 0x64000, 0x96000, DCC_DISABLED, 0);
     mState = STATE_PLAY_AND_END;
     mBits.noSpin = 1;
     mBits.visible = 1;
@@ -2843,14 +2848,14 @@ void daStar_c::InitKind8() {
  * in STATE_COLLECT_HOLD. */
 void daStar_c::InitKind9() {
     mKind = KIND_9;
-    mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     {
         Vector3 v;
         v.x = gStarClsnOffset[0];
         v.y = gStarClsnOffset[1];
         v.z = gStarClsnOffset[2];
-        mdCc_c.Init(this, v, 0x64000, 0x96000, 1, 0);
+        mdCc_c.Init(this, v, 0x64000, 0x96000, DCC_DISABLED, 0);
     }
     mBits.noSpin = 1;
     mBits.visible = 1;

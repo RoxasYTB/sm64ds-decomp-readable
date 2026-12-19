@@ -40,6 +40,7 @@ enum d_a_obj_wc_mizu_AssetId { ASSET_WC_MIZU_BMD = 0x06ca, ASSET_WC_MIZU_KCL = 0
 #include "dBgW.h"
 #include "nitro/fx/fx_trig.h"
 #include "private/BTA_File.h"
+#include "sound_data.h"
 
 struct BMD_File;
 struct KCL_File;
@@ -133,7 +134,7 @@ int daObjWc_Mizu_c::Behavior() {
     }
 
     if (mPos.y != mPrevPos.y) {
-        mSoundID = Sound::PlayLong(mSoundID, 3, 0x96, mCamSpacePos, 0);
+        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
     }
 
     mPhaseAngle += 0x200;

@@ -58,6 +58,7 @@ enum daPopoi_c_AssetId {
 #include "math/MtxStack.h"
 #include "Sublevel.h"
 
+
 /* Static-init ownership (was the handwritten __sinit_ov077_021275fc shard).
  * The file-scope objects at the end of this file construct the four
  * resource handles (model file 0x40d, animation files 0x40e, 0x40f, 0x410)
@@ -135,11 +136,11 @@ int daPopoi_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x52000, 0x52000, 0x800004, 0);
+    mdCcAc_c.Init(this, 0x52000, 0x52000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     v.x = sPopoiSensorOffset.x;
     v.y = sPopoiSensorOffset.y;
     v.z = sPopoiSensorOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x54000, 0x32000, 0x200004, 0);
+    mdCcAcPos_c.Init(this, v, 0x54000, 0x32000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
     mCaughtPlayer = 0;
@@ -505,7 +506,7 @@ int daPopoi_c::UpdateChaseState() {
 int daPopoi_c::EnterGrabState() {
     mHorzSpeed = 0;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 

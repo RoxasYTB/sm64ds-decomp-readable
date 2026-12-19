@@ -46,6 +46,12 @@ enum daSnowman_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -226,7 +232,7 @@ void daSnowman_c::CheckAttacks() {
     hit = 0;
 
     if (flags & 0x2000) {
-        this->mDeathState = 2;
+        this->mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(found, 0);
         this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
         hit = 1;
@@ -239,7 +245,7 @@ void daSnowman_c::CheckAttacks() {
     if (IsPlayer(found)) {
         if (found->mIsVanish != 0) return;
         if (found->mIsMetal == 1) {
-            this->mDeathState = 2;
+            this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
             this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
             hit = 1;
@@ -253,8 +259,8 @@ void daSnowman_c::CheckAttacks() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &this->mCamSpacePos);
             hit = 1;
         }
-        if ((flags & 0x40) && found->param1 == 2) {
-            this->mDeathState = 2;
+        if ((flags & 0x40) && found->param1 == PLAYER_CHAR_WARIO) {
+            this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
             this->mDeathSound = 2;
             this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
@@ -492,7 +498,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
 
 /* State "throw", enter. */
 int daSnowman_c::StateThrowSnowballEnter() {
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -591,9 +597,9 @@ int daSnowman_c::StateHideUnhideExecute() {
 int daSnowman_c::StateHideUnhideEnter() {
     int v = this->mType;
     if (v != 2 && v != 3) {
-        this->mFlags = 3;
+        this->mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     } else if (v == 2) {
-        this->mFlags = 0x8000002;
+        this->mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
     }
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
@@ -609,7 +615,7 @@ int daSnowman_c::StateHopExecute() {
     if (this->mWithMeshClsn.IsOnGround()) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_NOK_WALK, &this->mCamSpacePos);
         SetState(&sSnowmanWalkState);
-        this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, 0x40000000, 0x1000,
+        this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                                 0);
         return 1;
     }
@@ -666,7 +672,7 @@ int daSnowman_c::StateWalkExecute() {
             this->mStep = 0;
             this->mSpeed.y = 0x3a000;
             this->mVertAccel = -0x4000;
-            this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, 0x40000000,
+            this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                     0x1000, 0);
             PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_JUMP, &this->mCamSpacePos);
             SetState(&sHopState);
@@ -832,12 +838,12 @@ int daSnowman_c::Behavior()
     }
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
         return 1;
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         if (UpdateDeath(mWithMeshClsn) && mType == 2) {
             dActor_c::Spawn(kSnowmanId, kSpawnWatcher, mHomePos, 0, mAreaId, -1);
             mType = 0;
         }
-        if (mDeathState == 0 && mDeathSound != 0) {
+        if (mDeathState == ENEMY_DEATH_NONE && mDeathSound != 0) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
             mDeathSound = 0;
         }
@@ -941,7 +947,7 @@ int daSnowman_c::InitResources()
     v.x = sCylinderOffset.x;
     v.y = sCylinderOffset.y;
     v.z = sCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x3c000, 0x96000, 0x200004, 0x42050);
+    mdCcAcPos_c.Init(this, v, 0x3c000, 0x96000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_EGG | DCC_FIRE);
 
     mAngle.y = mPrevAngle.y;
     mInitAngleY = mAngle.y;
@@ -964,12 +970,12 @@ int daSnowman_c::InitResources()
         if (mType == 3) {
             mCoinType = 0;
             mExtraCoinCount = 0;
-            mFlags = 2;
+            mFlags = MFLAG_CLIP_RENDER;
         }
         if (mType == 2)
-            mFlags = 0x8000002;
+            mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
         else
-            mFlags = 3;
+            mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     }
 
     return 1;

@@ -27,6 +27,15 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "enemy_death_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
 
 struct BMD_File;
 struct BCA_File;
@@ -77,15 +86,15 @@ extern daMenbo_c::StateFn sPatrolState[2];
  * mode. These int-returning predicates are what make the ROM materialize
  * 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsGameMode(int mode) {
@@ -155,23 +164,23 @@ void daMenbo_c::HandleContact() {
     int flags = mdCcAcPos_c.hitFlags;
 
     if (flags & 0x2400) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         return;
     }
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         KillByAttack(p, 0);
         return;
     }
     if (flags & 0x40) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         return;
     }
     if (JumpedOnByPlayer(mdCcAcPos_c, *(daPly_c *)p)) {
         ((daPly_c *)p)->Bounce(0x28000);
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         return;
     }
@@ -180,7 +189,7 @@ void daMenbo_c::HandleContact() {
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         return;
     }
@@ -194,7 +203,7 @@ void daMenbo_c::HandleContact() {
     }
     if (flags & 0x4380) {
         mDeathTumble = 3;
-        mDeathState = 3;
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         return;
     }
@@ -534,7 +543,7 @@ int daMenbo_c::St_WaterChase_Main() {
 
 /* Water-chase entry. The 0x40000000 flag is passed straight through. */
 int daMenbo_c::St_WaterChase_Init() {
-    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnimSpeed = 0x1000;
     mAnimLoops = 0;
     return 1;
@@ -605,14 +614,14 @@ int daMenbo_c::Behavior()
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
         return 1;
 
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         mWithMeshClsn.SetHeight(0xd2000);
         UpdateWMClsn(mWithMeshClsn, 0);
         if (UpdateDeath(mWithMeshClsn))
             return 1;
         UpdateSurfaceY();
         UpdateModelMatrix();
-        if (mDeathState == 0)
+        if (mDeathState == ENEMY_DEATH_NONE)
             PoofDust();
         if (mDeathTumble == 3) {
             ApproachLinear(mAngle.x, -32767, 0x500);
@@ -620,7 +629,7 @@ int daMenbo_c::Behavior()
                 mAngle.y += 0x1000;
             }
         }
-        if (mDeathState != 1 && mPos.y <= mSurfaceY) {
+        if (mDeathState != ENEMY_DEATH_STOMP && mPos.y <= mSurfaceY) {
             Vector3 v;
             v.x = mPos.x;
             v.y = mPos.y;
@@ -633,7 +642,7 @@ int daMenbo_c::Behavior()
     }
 
     {
-    int flag = (mFlags & 8) != 0;
+    int flag = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (flag) {
         mHorzSpeed = 0;
         UpdatePos(&mdCcAcPos_c);
@@ -645,7 +654,7 @@ int daMenbo_c::Behavior()
                 mSpeed.x = 0;
                 mSpeed.y = 0;
                 mSpeed.z = 0;
-                mDeathState = 1;
+                mDeathState = ENEMY_DEATH_STOMP;
                 KillByAttack(ClosestPlayer(), 0);
                 return 1;
             }
@@ -668,7 +677,7 @@ int daMenbo_c::Behavior()
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(ClosestPlayer(), 0);
         return 1;
     }
@@ -713,7 +722,7 @@ int daMenbo_c::InitResources()
     v.x = sMenboCylinderOffset.x;
     v.y = sMenboCylinderOffset.y;
     v.z = sMenboCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, 0x200000, 0x7eff0);
+    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, DCC_ENEMY, 0x7eff0);
 
     mAngle.y = mPrevAngle.y;
     mAnimSpeed = 0x1000;

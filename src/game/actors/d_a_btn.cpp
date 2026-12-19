@@ -78,6 +78,27 @@ enum d_a_btn_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
+#include "enemy_death_ids.h"
+
+/* daBtn_c::mState, the index into sBtnStates. */
+#define STATE_WAITING 0
+#define STATE_WALKING 1
+#define STATE_KING_WALKING 2
+#define STATE_LEANING_IN 3
+#define STATE_FALLING_ON_FACE 4
+#define STATE_SLAMMING_DOWN 5
+#define STATE_GETTING_UP 6
+#define STATE_TURNING_BACK 7
+#define STATE_DEFEATED 8
+#define STATE_KING_BEATEN 9
+#define STATE_WOBBLING 10
+#define STATE_KNOCKED_OVER 11
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_YOSHI_EGG 9
+#define ACTOR_BATANKING 165
+#define ACTOR_PLAYER 191
 
 /* local extern: include/Sound.h does not declare the layer-3 pair yet. It
    sits outside the extern "C" block below, where the names would come out
@@ -218,7 +239,7 @@ int daBtn_c::InitResources() {
     void *anim;
     int i;
 
-    if (IsActorID(this, 0xa5)) {
+    if (IsActorID(this, ACTOR_BATANKING)) {
         mIsKing = 1;
         bmd = dExtSimpleModel_c::LoadFile(gBattanKingModelFile);
         mAnmModel.SetFile((BMD_File *)bmd, 1, -1);
@@ -287,7 +308,7 @@ int daBtn_c::InitResources() {
 
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
 
-    mState = 0;
+    mState = STATE_WAITING;
     mTargetAngle = mPrevAngle.y;
     mSubState = 0;
     mSubTimer = 0;
@@ -357,7 +378,7 @@ int daBtn_c::InitResources() {
    ledges, collide with the walls, run the state handler, pose the model and
    shadow, and pose the collision mesh whenever it is live. */
 int daBtn_c::Behavior() {
-    if (mIsKing != 0 && mState != 9) {
+    if (mIsKing != 0 && mState != STATE_KING_BEATEN) {
         if (DistToCPlayer() < 0x1770000) {
             /* gCamera is the camera (symbols/verified.tsv: CAMERA).
                While the player is within 0x1770000 the king asks the camera
@@ -477,7 +498,7 @@ void daBtn_c::UpdateWaiting() {
             mAngle.y = mPrevAngle.y;
             break;
         case 2:
-            if (mPlayers[mNearestPlayer]->GetTalkState() == 0) {
+            if (mPlayers[mNearestPlayer]->GetTalkState() == PLAYER_TALK_STARTING) {
                 u16 ang;
                 int y;
                 {
@@ -513,12 +534,12 @@ void daBtn_c::UpdateWaiting() {
             }
             break;
         case 5:
-            if (mPlayers[mNearestPlayer]->GetTalkState() == -1) {
+            if (mPlayers[mNearestPlayer]->GetTalkState() == PLAYER_TALK_NONE) {
                 mSubState++;
             }
             break;
         case 6:
-            mState = 2;
+            mState = STATE_KING_WALKING;
             mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
             break;
@@ -526,7 +547,7 @@ void daBtn_c::UpdateWaiting() {
         PlaySfxFromPoundAnimation();
     } else {
         if (mNearestDist < 0x3e8000) {
-            mState = 1;
+            mState = STATE_WALKING;
             mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
         }
@@ -578,7 +599,7 @@ void daBtn_c::UpdateWalking() {
         lim = 0x2bc000;
     mAnmModel.speed = 0x1000;
     if (::Vec3_HorzDist(&mPos, &mSpawnPos) > lim) {
-        mState = 7;
+        mState = STATE_TURNING_BACK;
         mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000, 0);
         mFlags &= ~0x2000000;
     } else {
@@ -588,8 +609,8 @@ void daBtn_c::UpdateWalking() {
         }
         if (mAnmModel.file == sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
             if (mFrontDist < 0xc8000) {
-                mState = 3;
-                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, 0x40000000,
+                mState = STATE_LEANING_IN;
+                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, ANIM_PLAY_ONCE,
                                   0x1000, 0);
             }
         }
@@ -640,9 +661,9 @@ void daBtn_c::UpdateKingWalking() {
         r = mPlayers[mFrontPlayer];
         if (r->mIsMega == 0) {
             if (mFrontDist < 0x190000) {
-                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, 0x40000000,
+                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, ANIM_PLAY_ONCE,
                                   0x1000, 0);
-                mState = 3;
+                mState = STATE_LEANING_IN;
             }
         }
     }
@@ -665,7 +686,7 @@ void daBtn_c::UpdateKingWalking() {
 
         Sound::StopLoadedMusic_Layer3();
         Sound_SetRange0();
-        mState = 0;
+        mState = STATE_WAITING;
         mPos.x = mSpawnPos.x;
         mPos.y = mSpawnPos.y;
         five = 5;
@@ -769,7 +790,7 @@ void daBtn_c::UpdateLeaningIn() {
     mAnmModel.Advance();
     if (!mAnmModel.WillHitFrame(15))
         return;
-    mState = 4;
+    mState = STATE_FALLING_ON_FACE;
     mFlags |= 0x2000000;
 }
 
@@ -794,7 +815,7 @@ void daBtn_c::UpdateFallingOnFace() {
     if (mAngle.x > 0x4000) {
         mPitchSpeed = 0;
         mAngle.x = 0x4000;
-        mState = 5;
+        mState = STATE_SLAMMING_DOWN;
         PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
     }
     if (mIsKing) {
@@ -824,13 +845,13 @@ void daBtn_c::UpdateSlammingDown() {
     mMovingMeshCollider.ClearDepthByDir();
     mMovingMeshCollider.SetShallowOnly();
     mSubState++;
-    mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 1]->filePtr, 0x40000000, 0x1000,
+    mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 1]->filePtr, ANIM_PLAY_ONCE, 0x1000,
                       0);
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
     Earthquake(v, 0x7d0000);
-    mState = 6;
+    mState = STATE_GETTING_UP;
     mMovingMeshCollider.SetStoodOnCallback(daBtn_c::StoodOnCallback);
     if (mIsKing != 0) {
         Btn_GetBodyCenter(&a, this);
@@ -852,7 +873,7 @@ void daBtn_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) 
 #pragma long_calls off
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Contact from the lying body's back. Only players count. A contact that
@@ -925,10 +946,10 @@ void daBtn_c::KingOnGround() {
                 Particle::System::NewSimple(kPtclWhompPounded, p[0], p[1], p[2]);
             }
             if (mHitPoints == 0) {
-                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-                mState = 8;
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+                mState = STATE_DEFEATED;
             } else {
-                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
                 mPounder = 0;
                 mTextureSequence.Advance();
                 mSubState++;
@@ -979,7 +1000,7 @@ void daBtn_c::OnGround() {
                 w1.y = y;
 
                 SpawnCoins(w1, 5, 0x8000, 0);
-                mState = 8;
+                mState = STATE_DEFEATED;
             } else {
                 mSubState++;
             }
@@ -1023,7 +1044,7 @@ void daBtn_c::UpdateGettingUp() {
             }
             mPlayerSquashed = 0;
             mSubState = 0xb;
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, 0x40000000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, ANIM_PLAY_ONCE,
                               0x1000, 0);
             mSubTimer = 0;
             return;
@@ -1037,7 +1058,7 @@ void daBtn_c::UpdateGettingUp() {
             return;
         mPlayerSquashed = 0;
         mSubState++;
-        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, ANIM_PLAY_ONCE,
                           0x1000, 0);
         mSubTimer = 0;
         return;
@@ -1053,7 +1074,7 @@ void daBtn_c::UpdateGettingUp() {
         mPitchSpeed = 0;
         mAngle.x = 0;
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 4]->filePtr, 0x40000000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 4]->filePtr, ANIM_PLAY_ONCE,
                               0x1000, 0);
 
             if (mIsKing == 0) {
@@ -1064,14 +1085,14 @@ void daBtn_c::UpdateGettingUp() {
             if (mResumePending != 0) {
                 mState = mResumeState;
                 mResumePending = 0;
-                if (mState == 7)
+                if (mState == STATE_TURNING_BACK)
                     mResumeState = 0xb;
                 return;
             }
             if (mIsKing != 0)
-                mState = 2;
+                mState = STATE_KING_WALKING;
             else
-                mState = 1;
+                mState = STATE_WALKING;
             return;
         }
     }
@@ -1109,7 +1130,7 @@ void daBtn_c::UpdateTurningBack() {
     } else {
         mHorzSpeed = sWalkSpeedByKind[mIsKing];
         if (mStateTimer > 42) {
-            mState = 1;
+            mState = STATE_WALKING;
             mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
         }
@@ -1137,7 +1158,7 @@ void daBtn_c::UpdateDefeated() {
             mSubState++;
             return;
         case 1:
-            if (mPounder->GetTalkState() != 0)
+            if (mPounder->GetTalkState() != PLAYER_TALK_STARTING)
                 return;
             {
                 pos = mPlayers[mNearestPlayer]->mPos;
@@ -1152,12 +1173,12 @@ void daBtn_c::UpdateDefeated() {
             }
             return;
         case 2:
-            if (mPounder->GetTalkState() != -1)
+            if (mPounder->GetTalkState() != PLAYER_TALK_NONE)
                 return;
             mSubState++;
             return;
         case 3:
-            mState = 9;
+            mState = STATE_KING_BEATEN;
             starPos = mPos;
             starPos.y += 0x64000;
             PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
@@ -1207,7 +1228,7 @@ void daBtn_c::UpdateWobbling() {
         return;
     }
     mState = mResumeState;
-    if (mState == 7)
+    if (mState == STATE_TURNING_BACK)
         mResumeState = 10;
     mResumePending = 0;
 }
@@ -1226,7 +1247,7 @@ void daBtn_c::UpdateKnockedOver() {
         if (mAngle.x > 0x4000) {
             mPitchSpeed = 0;
             mAngle.x = 0x4000;
-            mState = 5;
+            mState = STATE_SLAMMING_DOWN;
             PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
         }
         if (mIsKing) {
@@ -1259,7 +1280,7 @@ int daBtn_c::IsClsnOutOfRange(int range) {
         return 1;
     }
 
-    if (mIsKing != 0 && mState != 0) {
+    if (mIsKing != 0 && mState != STATE_WAITING) {
         if (!mMovingMeshCollider.IsEnabled())
             mMovingMeshCollider.Enable(this);
         return 0;
@@ -1360,7 +1381,7 @@ void daBtn_c::UpdateClsnMatrix() {
     s = (s16)(0x4000 - a);
 
     if (n) {
-        if (mState == 0)
+        if (mState == STATE_WAITING)
             s = s / 32 + 0x1000;
         else
             s = s / 48 + 0x1000;
@@ -1373,7 +1394,7 @@ void daBtn_c::UpdateClsnMatrix() {
     mMeshMatrix = mAnmModel.mat4x3;
 
     Matrix4x3_ApplyInPlaceToRotationY(&mMeshMatrix, mBodyYaw);
-    if (mState != 1 && mState != 7) {
+    if (mState != STATE_WALKING && mState != STATE_TURNING_BACK) {
         Matrix4x3_ApplyInPlaceToRotationX(&mMeshMatrix, mBodyPitch);
         Matrix4x3_ApplyInPlaceToRotationZ(&mMeshMatrix, (mBodyRoll >> 1));
     }
@@ -1431,7 +1452,7 @@ void daBtn_c::TrackNearestPlayers() {
 void daBtn_c::OnHitByMegaChar(daPly_c &player) {
     if (mIsKing != 0)
         return;
-    if (mDeathState == 8)
+    if (mDeathState == ENEMY_DEATH_INVINCIBLE_CHAR)
         return;
     player.IncMegaKillCount();
     PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
@@ -1555,7 +1576,7 @@ int daBtn_c::EnableClsnNearEgg() {
     if (mShouldRender == 0)
         return 0;
 
-    dActor_c *closest = ClosestWithActorID(9);
+    dActor_c *closest = ClosestWithActorID(ACTOR_YOSHI_EGG);
     if (closest) {
         v.x = mPos.x;
         v.y = mPos.y;
@@ -1619,14 +1640,14 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
                     return;
             }
         }
-        if (mState != 0xa) {
+        if (mState != STATE_WOBBLING) {
             mResumeState = GetState();
             mSavedStateTimer = mStateTimer;
             mSavedSubState = mSubState;
         }
         mWobbleTimer = 90;
         mHorzSpeed = 0;
-        mState = 0xa;
+        mState = STATE_WOBBLING;
         mResumePending = 1;
         return;
     }
@@ -1644,7 +1665,7 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
                     return;
             }
         }
-        if (mState != 0xa) {
+        if (mState != STATE_WOBBLING) {
             mResumeState = GetState();
             mSavedStateTimer = mStateTimer;
             mSavedSubState = mSubState;
@@ -1658,10 +1679,10 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
             SpawnCoins(pos, 1, 0, 0);
         }
         mHorzSpeed = 0;
-        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, 0x40000000, 0x1000,
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, ANIM_PLAY_ONCE, 0x1000,
                           0);
         mAnmModel.speed = 0x4000;
-        mState = 0xb;
+        mState = STATE_KNOCKED_OVER;
         mResumePending = 1;
         return;
     }

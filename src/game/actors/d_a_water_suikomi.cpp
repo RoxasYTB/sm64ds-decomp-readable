@@ -102,7 +102,7 @@ int daWater_Suikomi_c::InitResources() {
     Vector3 vec;
     mUnusedParam = param1 & 0xff;
     vec = sSuikomiColliderOffset;
-    mdCcAcPos_c.Init(this, vec, 0x64000, 0xa4000, 0x800006, 0);
+    mdCcAcPos_c.Init(this, vec, 0x64000, 0xa4000, DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState(&sSuikomiState.state);
     return 1;
 }

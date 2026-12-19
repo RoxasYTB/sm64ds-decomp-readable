@@ -69,6 +69,10 @@ extern "C" int AngleDiff(int a, int b);
 #include "Sound.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
+
 /* Static-init ownership (was the handwritten __sinit_ov062_0211d6fc shard).
  * The file-scope objects at the end of this file construct the four
  * resource handles (model file 0x348, animation files 0x349, 0x34a, 0x34b)
@@ -152,7 +156,7 @@ enum { PARTICLE_AT_HURT_ENTER = 0x7e };
 /* dActor_c::mFlags bit 0x08 is set by the framework while the actor is off
    screen. Int-returning, as the ROM materializes the 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsNoControl(daPly_c *player) {
@@ -222,8 +226,8 @@ int daJango_c::InitResources()
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     /* Init(radius, height, flags, vulnFlags): radii 100 and 60 units, both 160 high. */
-    mdCcAc_c1.Init(this, 0x64000, 0xa0000, 0x200002, 0x3eff0);
-    mdCcAc_c2.Init(this, 0x3c000, 0xa0000, 0x200000, 0);
+    mdCcAc_c1.Init(this, 0x64000, 0xa0000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x3eff0);
+    mdCcAc_c2.Init(this, 0x3c000, 0xa0000, DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
 
     PathPtr path2;
@@ -255,7 +259,7 @@ int daJango_c::InitResources()
            start out holding a cap object, spawned with the player's mCharacter
            shifted left 8. (HandleCylinderHit builds the same shape from
            param1 when it takes the cap off the player.) */
-        if (pl != 0 && pl->param1 != 3 && SaveData::HasPlayerLostCap() != 0) {
+        if (pl != 0 && pl->param1 != PLAYER_CHAR_YOSHI && SaveData::HasPlayerLostCap() != 0) {
             {
                 unsigned int hat = pl->mCharacter;
                 int area = mAreaId;
@@ -866,7 +870,7 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, 0x1000, 0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
         found->mVertAccel = -0x2000;
@@ -1021,7 +1025,7 @@ int daJango_c::HandleCylinderHit() {
     st = mSilverStarFlag;
     hc = pl->mCharacter;
     if (st != 2 && pl->mHasWings == 0 && pl->mIsBalloon == 0 && pl->mIsVanish == 0 &&
-        pl->mIsMetal == 0 && pl->param1 != 3) {
+        pl->mIsMetal == 0 && pl->param1 != PLAYER_CHAR_YOSHI) {
         newchar = pl->param1;
         if (hc != newchar) {
             pl->SetNewHatCharacter(hc, 0, 0);
@@ -1047,7 +1051,7 @@ int daJango_c::HandleCylinderHit() {
 
     mHitPlayer = 1;
     flag = 0;
-    if (mSilverStarFlag == 2 || pl->param1 == 3)
+    if (mSilverStarFlag == 2 || pl->param1 == PLAYER_CHAR_YOSHI)
         flag = 1;
 
     pos.x = mPos.x;

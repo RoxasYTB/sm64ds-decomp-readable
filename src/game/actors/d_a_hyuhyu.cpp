@@ -45,6 +45,17 @@ enum d_a_hyuhyu_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_HYUHYU 231
+#define ACTOR_OBJ_MARIO_CAP 269
 
 struct BCA_File;
 struct BMD_File;
@@ -68,11 +79,11 @@ extern AnimFile gHyuhyuWaitAnimationFile;  /* BCA: wait */
  * actor is in Yoshi's mouth. int-returning, so the ROM materializes the 0/1
  * before testing it; a direct test does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 ModelFile gHyuhyuModelFile(ASSET_HYUHYU_BMD);       /* BMD */
@@ -121,13 +132,13 @@ int daHyuhyu_c::InitResources() {
     if (mVariant == 0xff)
         mVariant = 0;
     if (mVariant == 1) {
-        mdCcAc_c.Init(this, 0x3c000, 0x14000, 0x200002, 0);
+        mdCcAc_c.Init(this, 0x3c000, 0x14000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
         SetState(&sHyuhyuGustFlyState);
         mWithMeshClsn.Init(this, 0x14000, 0, 0, 0);
         mFlags = 0;
         return 1;
     }
-    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200002, 0x4a010);
+    mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE);
     mFlags = 0x10000000;
     dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
@@ -257,7 +268,7 @@ int daHyuhyu_c::StateWaitMain() {
 
 /* Cloud, blowing: enter. Play the blow animation once. */
 int daHyuhyu_c::StateBlowInit() {
-    mAnmModel.SetAnim((BCA_File *)gHyuhyuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gHyuhyuAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -293,7 +304,7 @@ int daHyuhyu_c::StateBlowMain() {
                                                pos.z, (const Vector3_16f *)(&rot), 0);
 
         if (!((u16)(mAnmModel.currFrame >> 12) & 1)) {
-            gust = dActor_c::Spawn(0xe7, 1, mPos, 0, mAreaId, -1);
+            gust = dActor_c::Spawn(ACTOR_HYUHYU, 1, mPos, 0, mAreaId, -1);
             if (gust != 0) {
                 player = ClosestPlayer();
                 if (player != 0) {
@@ -345,7 +356,7 @@ int daHyuhyu_c::StateGustFlyMain() {
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&fwd, &gScratchMtx, &mSpeed);
     if (mStateTimer == 0 || mWithMeshClsn.IsOnGround() != 0 || mWithMeshClsn.IsOnWall() != 0 ||
-        (mFlags & 8))
+        (mFlags & MFLAG_OFF_SCREEN))
         MarkForDestruction();
     return 1;
 }
@@ -369,8 +380,8 @@ void daHyuhyu_c::HandleCylinderHit() {
     player = (daPly_c *)dActor_c::FindWithID(id);
     if (mVariant == 0) {
         hitFlags = mdCcAc_c.hitFlags;
-        if ((hitFlags & 0x40000) != 0) {
-            mDeathState = 4;
+        if ((hitFlags & 0xENEMY_DEATH_FIRE0000) != 0) {
+            mDeathState = ENEMY_DEATH_FIRE;
             KillByAttack(player, 0);
             return;
         }
@@ -431,7 +442,7 @@ void daHyuhyu_c::HandleCylinderHit() {
                 rot.z = 0;
                 rot.y = mPrevAngle.y;
                 capParam = capParam | (capChar << 8);
-                cap = dActor_c::Spawn(0x10d, capParam, mPos, &rot, mAreaId, -1);
+                cap = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, capParam, mPos, &rot, mAreaId, -1);
                 if (cap == 0)
                     return;
                 cap->mHorzSpeed = 0x32000;

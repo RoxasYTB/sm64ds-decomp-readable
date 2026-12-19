@@ -32,6 +32,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_STAR 178
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockL_c_ActorId {
     ACTOR_HANSWITCH = 11,
@@ -235,7 +238,7 @@ void daObjBlockL_c::Kill() {
         if (((param1 >> 8) & 0xff) == 0xff) {
             UntrackAndSpawnStar(mTrackStarID, mStarID, starPos, 4);
         } else {
-            Spawn(0xb2, mStarID | 0x40, starPos, 0, mAreaId, -1);
+            Spawn(ACTOR_STAR, mStarID | 0x40, starPos, 0, mAreaId, -1);
         }
     } else {
         int isF = (actorID == ACTOR_BLOCK_L);

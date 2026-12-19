@@ -25,6 +25,9 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #include "SaveBlock.h"
 #include "nitro/fx/fx_cp.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 extern "C" {
 extern ModelFile gWlPoleLiftModelFile;
 }
@@ -53,7 +56,7 @@ s32 daObjWlPolelift_c::InitResources() {
     offset.x = sWlPoleliftColliderOffset[0];
     offset.y = sWlPoleliftColliderOffset[1];
     offset.z = sWlPoleliftColliderOffset[2];
-    clsn.Init(this, offset, 0x50000, 0x12c000, 0x80000c, 0);
+    clsn.Init(this, offset, 0x50000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT, 0);
     UpdateModelTransform();
     return 1;
 }
@@ -126,7 +129,7 @@ s32 daObjWlPolelift_c::Behavior() {
     }
 
     clsn.Clear();
-    skipCollision = (mFlags & 8) != 0;
+    skipCollision = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (!skipCollision) {
         rayPos = mPos;
         rayPos.y -= 0x14000;

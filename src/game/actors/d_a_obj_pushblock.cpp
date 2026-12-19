@@ -166,7 +166,7 @@ int daObjPushblock_c::Behavior() {
     IsClsnInRangeOnScreen(0x3e8000, 0x96000);
 
     if (mHorzSpeed != 0 && Vec3_Dist(&mPos, &mPrevPos) != 0) {
-        mSlideSound = Sound::PlayLong(mSlideSound, 3, 0x97, mCamSpacePos, 0);
+        mSlideSound = Sound::PlayLong(mSlideSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, mCamSpacePos, 0);
     }
 
     if (Vec3_HorzDist(&mHomePos, &mPos) >= 0x12c000) {

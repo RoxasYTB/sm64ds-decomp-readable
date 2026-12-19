@@ -43,6 +43,7 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
+#include "player_talk_ids.h"
 
 enum {
     kPlayerActor = 0xbf,
@@ -107,7 +108,7 @@ s32 daObjCloset_c::Behavior() {
         }
 
         switch (target->GetTalkState()) {
-        case 0: {
+        case PLAYER_TALK_STARTING: {
             /* Face the cupboard: half a turn off its yaw, stepped by 0x800. */
             short facing = (mAngle.y + kHalfTurn);
             if (ApproachLinear(target->mAngle.y, facing, kTurnStep) != 0) {
@@ -117,7 +118,7 @@ s32 daObjCloset_c::Behavior() {
             }
             break;
         }
-        case 1:
+        case PLAYER_TALK_ACTIVE:
             /* The message is up. Wait. */
             break;
         default: {

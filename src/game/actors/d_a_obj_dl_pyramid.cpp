@@ -232,7 +232,7 @@ s32 daObjDlPyramidDummy_c::InitResources() {
     }
 
     mPyramidTopID = top->uniqueID;
-    mCylinder.Init(this, 0x7d000, 0x28000, 2, 0x400000);
+    mCylinder.Init(this, 0x7d000, 0x28000, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 

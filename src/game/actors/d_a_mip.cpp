@@ -51,6 +51,15 @@ enum daMip_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_OBJ_MIP_KEY 229
 
 /* ground probe / collision */
 int SurfaceInfo_TestFlag0x20(int *);
@@ -126,11 +135,11 @@ extern int sGlowingRabbitsFound;
  * sits in Yoshi's mouth. These int-returning predicates are what make the
  * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 flag) {
@@ -180,11 +189,11 @@ void daMip_c::UpdateGrab()
     if (o == 0) return;
     if (!IsPlayerActor(o))
         return;
-    if ((mdCcAc_c.hitFlags & 0x1000) == 0) return;
+    if ((mdCcAc_c.hitFlags & DCC_GRAB) == 0) return;
     if (o->TryGrab(*this) == 0)
         return;
     mTalkingPlayer = o;
-    mdCcAc_c.flags |= 2;
+    mdCcAc_c.flags |= DCC_CHAR_MOVEMENT;
     if (mCatchState == 0) {
         SetState(&sCaughtState);
     } else {
@@ -276,7 +285,7 @@ int daMip_c::StateTalkMain()
 
     id = 0x139;
     switch (player->GetTalkState()) {
-    case 0:
+    case PLAYER_TALK_STARTING:
         pos.y = pos.y + 0x46000;
         if (mRabbitId == 7) {
             id = 0x13d;
@@ -291,7 +300,7 @@ int daMip_c::StateTalkMain()
             }
         }
         break;
-    case 1:
+    case PLAYER_TALK_ACTIVE:
         break;
     default:
         if (Sound::PlaySub(0x26, 0x7f, 0, 0x7444, 0)) {
@@ -333,7 +342,7 @@ int daMip_c::StateReleasedMain()
             /* obj is known non-null here; the ROM still re-tests it. */
             if (a && obj != 0)
                 mPrevAngle.y = obj->mAngle.y;
-            mdCcAc_c.flags = mdCcAc_c.flags & ~2;
+            mdCcAc_c.flags = mdCcAc_c.flags & ~DCC_CHAR_MOVEMENT;
             mTalkingPlayer = 0;
         }
         if (!IsFlagSet(this, 0x100))
@@ -376,10 +385,10 @@ int daMip_c::StateReleasedInit()
 
     mVertAccel = -0x1000;
     mCatchState = 1;
-    mdCcAc_c.vulnFlags &= ~0x1000;
+    mdCcAc_c.vulnFlags &= ~DCC_GRAB;
     mdCcAc_c.flags |= 0x4000000;
     mdCcAc_c.radius = 0x78000;
-    mdCcAc_c.vulnFlags &= ~0x8000;
+    mdCcAc_c.vulnFlags &= ~DCC_YOSHI_TONGUE;
     mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -427,7 +436,7 @@ int daMip_c::StateCaughtMain()
 
             if (mRabbitId != 7) {
                 if (IsRabbitCaught(mRabbitId, pl->param1) == 0) {
-                    if (pl->param1 != 3) {
+                    if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
                         Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
                         if (mRabbitId != 6) {
@@ -444,7 +453,7 @@ int daMip_c::StateCaughtMain()
                             msg = 0x12c;
                     }
                 } else {
-                    if (pl->param1 != 3) {
+                    if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
                         if (mIsGlowing == 0) {
                             Sound::PlaySub(0x26, 0x12, 0x7f, 0x15ccc, false);
@@ -496,7 +505,7 @@ int daMip_c::StateCaughtMain()
     if (mActionStep != 1)
         return 1;
 
-    if (pl->GetTalkState() != -1) {
+    if (pl->GetTalkState() != PLAYER_TALK_NONE) {
         if (gMsgBoxOpen != 0 && gMsgState == 9 &&
             (mRabbitId == 7 || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
             Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
@@ -505,14 +514,14 @@ int daMip_c::StateCaughtMain()
     }
 
     pl->DropActor();
-    mdCcAc_c.flags = mdCcAc_c.flags & ~2;
+    mdCcAc_c.flags = mdCcAc_c.flags & ~DCC_CHAR_MOVEMENT;
     mHorzSpeed = 0;
 
     if (mRabbitId == 7) {
         pos7 = mPos;
         pos7.y += 0x32000;
         {
-            dActor_c *spawned = dActor_c::Spawn(0xe5, mRabbitId, pos7, &mAngle, mAreaId, -1);
+            dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MIP_KEY, mRabbitId, pos7, &mAngle, mAreaId, -1);
             if (spawned != 0)
                 ((daObj_Mip_Key_c *)spawned)->mMipUniqueId = uniqueID;
         }
@@ -534,7 +543,7 @@ int daMip_c::StateCaughtMain()
             }
             posR.y += 0x32000;
             {
-                dActor_c *spawned = dActor_c::Spawn(0xe5, param, posR, 0, mAreaId, -1);
+                dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MIP_KEY, param, posR, 0, mAreaId, -1);
                 if (spawned != 0)
                     ((daObj_Mip_Key_c *)spawned)->mMipUniqueId = uniqueID;
             }
@@ -590,7 +599,7 @@ int daMip_c::StateRestInit()
 {
     extern AnimFile gMipRunEdAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -750,7 +759,7 @@ int daMip_c::StateStartleInit()
 {
     extern AnimFile gMipRunStAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     return 1;
 }
 
@@ -812,11 +821,11 @@ int daMip_c::StateIdleMain()
         switch (mActionStep) {
         case 1:
             mHorzSpeed = 0x4000;
-            mAnmModel.SetAnim((BCA_File *)gMipRunAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipRunAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             (mActionStep)++;
             break;
         case 2:
-            mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mHorzSpeed = 0;
             (mActionStep)++;
             break;
@@ -831,7 +840,7 @@ int daMip_c::StateIdleMain()
     if (mActionStep == 0 && mStateTimer == 0) {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mIdlePos);
         mTargetAngY += 0x1800 - ((r & 3) << 12);
-        mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         mActionStep = 1;
     }
 
@@ -891,7 +900,7 @@ void daMip_c::UpdateCarriedMatrix()
     if (mTalkingPlayer->IsFrontSliding() || mTalkingPlayer->LostGrabbedObject()) {
         idx = 1;
     }
-    if (mTalkingPlayer->param1 == 2) {
+    if (mTalkingPlayer->param1 == PLAYER_CHAR_WARIO) {
         idx = (idx + 2) & 0xff;
     }
     res = UpdateCarry(*mTalkingPlayer, sMipCarryOffsets[idx]);
@@ -1104,7 +1113,7 @@ int daMip_c::Behavior()
                             PlayBank3SoundAtPosition(soundId, &mCamSpacePos);
                             mTalkState = 1;
                         }
-                    } else if (talkStep == 1 && talker->GetTalkState() == -1) {
+                    } else if (talkStep == 1 && talker->GetTalkState() == PLAYER_TALK_NONE) {
                         talker->DropActor();
                         mTalkState = 2;
                         talker->mStateFlags |= 0x800;
@@ -1242,7 +1251,7 @@ int daMip_c::InitResources()
 
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x50000, 0x64000, 0xb00004, 0x9000);
+    mdCcAc_c.Init(this, 0x50000, 0x64000, DCC_CHAR_PROJECTILE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE);
     mTalkingPlayer = 0;
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
@@ -1289,7 +1298,7 @@ int daMip_c::InitResources()
             if (IsRabbitCaught(mRabbitId, v) != 0 && sGlowingRabbitsFound < 8) {
                 u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
                 if (NumStars() >= 0x51) {
-                    if (((daPly_c *)closest)->param1 == 3) {
+                    if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
                         if ((rnd & 0xf) == 0)
                             mColorVariant = 5;
                     } else {
@@ -1297,7 +1306,7 @@ int daMip_c::InitResources()
                             mColorVariant = 5;
                     }
                 } else if (NumStars() >= 0x28) {
-                    if (((daPly_c *)closest)->param1 == 3) {
+                    if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
                         if ((rnd & 0x1f) == 0)
                             mColorVariant = 5;
                     } else {

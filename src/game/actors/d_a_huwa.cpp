@@ -288,7 +288,7 @@ int daHuwa_c::InitResources() {
     mAnmModel.SetAnim((BCA_File *)gHuwahuwaMoveAnimationFile.filePtr, 0, 0x1000, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, 0x200000, 0xa6efe0);
+    mdCcAc_c.Init(this, 0x3c000, 0x78000, DCC_ENEMY, 0xa6efe0);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mHomePos.x = mPos.x;

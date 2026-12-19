@@ -15,7 +15,7 @@
  * RTTI names this class daPgDfdr_c; the debug table names PENGUIN_DEFENDER.
  *
  * What stays:
- * - Sound::Play(NCS_SEQARC_SCENE, 0xf3, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
+ * - Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_SPN_WALK, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
  *   The ROM calls PlayBank3SoundAt.
  * - Assigning mMeshCollider.beforeClsnCallback is -4 bytes in
  *   InitResources (0x1c8 -> 0x1c4). The ROM calls dBgW::SetBeforeClsnCallback.
@@ -121,7 +121,7 @@ s32 daPgDfdr_c::InitResources() {
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mdCcAc_c.Init(this, 0x82000, 0xc8000, 0x800004, 0);
+    mdCcAc_c.Init(this, 0x82000, 0xc8000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState(kStateWalk);
 
     pos.x = mPos.x;

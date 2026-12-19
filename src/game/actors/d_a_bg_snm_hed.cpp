@@ -23,6 +23,14 @@
 #include "ParticleIds.h"
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_STAR 178
 
 struct BMD_File;
 struct BTP_File;
@@ -81,9 +89,9 @@ int daBgSnmHed_c::State3() {
             mSubstate++;
         break;
     case 2:
-        if (mTalkPlayer->GetTalkState() == -1) {
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u8 starID = param1 & 0xf;
-            Spawn(0xb2, starID | 0x40, mPos, 0, mAreaId, -1);
+            Spawn(ACTOR_STAR, starID | 0x40, mPos, 0, mAreaId, -1);
             mSubstate++;
         }
         break;
@@ -132,7 +140,7 @@ int daBgSnmHed_c::State2() {
 }
 
 int daBgSnmHed_c::InitState2() {
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mSpeed.y = 0x2d000;
@@ -158,7 +166,7 @@ int daBgSnmHed_c::State1() {
         break;
     }
     case 1:
-        if (mTalkPlayer->GetTalkState() == -1)
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
             SetState(0);
         break;
     }
@@ -249,7 +257,7 @@ int daBgSnmHed_c::InitResources() {
                                  *(BTP_File *)tex->filePtr);
     }
 
-    mCylinder.Init(this, 0x96000, 0x12c000, 0x800004, 0);
+    mCylinder.Init(this, 0x96000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mScale.x = 0x1800;
     mScale.y = 0x1800;
     mScale.z = 0x1800;
