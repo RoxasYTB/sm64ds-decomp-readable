@@ -267,7 +267,7 @@ void dScMgJump2_c::State_Play() {
         done = 1;
         break;
     case 1:
-        if (ApproachLinear2(mStateTimer, 0, 2))
+        if (ApproachLinear2(mStateTimer, 0, 2)) /* one unsettled Heyho left: the settle timer runs twice as fast */
             done = 1;
         break;
     default:
@@ -297,14 +297,14 @@ void dScMgJump2_c::State_Play() {
     if (prevScore != sJumpComboCount) {
         switch (sJumpComboCount) {
         case JUMP2_COMBO_FOURTH:
-            sHeyhoCount = 4;
+            sHeyhoCount = 4; /* the fourth Heyho joins */
             mPromptEnabled = 0;
             break;
         case JUMP2_COMBO_FIFTH:
-            sHeyhoCount = 5;
+            sHeyhoCount = 5; /* the fifth joins */
             break;
         case JUMP2_COMBO_SIXTH:
-            sHeyhoCount = 6;
+            sHeyhoCount = JUMP2_MAX_HEYHOS;
             break;
         }
         Mg_SubmitScore(sJumpComboCount);

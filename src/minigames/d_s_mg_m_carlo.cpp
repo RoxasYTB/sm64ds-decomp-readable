@@ -29,6 +29,7 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #define MCARLO_HALF_SECOND_FRAMES 30
 #define MCARLO_REVEAL_FROM  10 /* the dealer reveals the deck while 11 to 18 cards are on the board */
 #define MCARLO_REVEAL_TO    18
+#define MCARLO_REVEAL_COUNT 2 /* cards the dealer reveals per StartReveal call */
 #define MCARLO_CREDITS_X    0xc
 #define MCARLO_CREDITS_Y    0xc
 #define MCARLO_TALLY_X      0xe0
@@ -321,8 +322,8 @@ s32 dScMgMCarlo_c::Behavior() {
                 mDealer.IsIdle() != 0) {
                 mRoundProgress = 0;
                 mDealer.mReserved = 0;
-                mDealer.StartReveal(2, &mRoundProgress); /* first argument 2: same as the deck size tested below */
-                if (sMCarloDeckSize == 2)
+                mDealer.StartReveal(MCARLO_REVEAL_COUNT, &mRoundProgress); /* with exactly this many cards left in the deck the dealer ends on deal_end */
+                if (sMCarloDeckSize == MCARLO_REVEAL_COUNT)
                     mDealer.mHand = 0;
             } else {
                 int revealLimit = mRoundProgress + MCARLO_REVEAL_TO;
@@ -709,16 +710,16 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
 
     if (stars < MCARLO_MEDIUM_STARS) {
         sMCarloCols = 6; /* board of 6 x 6, payout 5 */
-        sMCarloRows = 6;
-        sMCarloPayout = 5;
+        sMCarloRows = 6; /* 6 rows */
+        sMCarloPayout = 5; /* payout passed to MgCoins_StartPayout */
     } else if (stars < MCARLO_HARD_STARS) {
         sMCarloCols = 8; /* board of 8 x 7, payout 8 */
-        sMCarloRows = 7;
-        sMCarloPayout = 8;
+        sMCarloRows = 7; /* 7 rows */
+        sMCarloPayout = 8; /* payout of the 8 x 7 board */
     } else {
         sMCarloCols = 10; /* board of 10 x 8, payout 10 */
-        sMCarloRows = 8;
-        sMCarloPayout = 10;
+        sMCarloRows = 8; /* 8 rows */
+        sMCarloPayout = 10; /* payout of the 10 x 8 board */
     }
 
     sMCarloDeckSize = sMCarloRows * sMCarloCols;
