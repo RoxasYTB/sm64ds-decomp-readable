@@ -43,6 +43,28 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MENBO_POS_SHIFT 3
+#define MENBO_RIPPLE_PARTICLE 0xea /* particle id of the ripple under each of its four legs */
+#define MENBO_NUM_LEGS 4 /* mRippleParticles entries, one per leg */
+#define MENBO_LEG_FIRST_JOINT 6 /* joint of the first leg; the others follow every 3 joints */
+#define MENBO_LEG_JOINT_STRIDE 3
+#define MENBO_IDLE_LOOP_FRAME 0x3b /* idle animation frame from which mAnimLoops counts */
+#define MENBO_IDLE_MAX_LOOPS 2 /* idle animation loops before it starts patrolling */
+#define MENBO_STEP_FRAME_MASK 0xf /* the patrol step sound plays when the frame is a multiple of 16 */
+#define MENBO_HEADING_RAND_MASK 3 /* random 0..3 steps of 0x1000 angle units (22.5 degrees), subtracted from MENBO_HEADING_BIAS */
+#define MENBO_HEADING_BIAS 0x1800 /* angle units (33.75 degrees) added to the heading when it turns away */
+#define MENBO_WANDER_RAND_MASK 0x3f /* wander timer after a heading change: (roll + 50) masked to 0..63 frames */
+#define MENBO_PATROL_LOOP_FRAME 0x10 /* patrol animation frame from which mAnimLoops counts */
+#define MENBO_PATROL_MAX_LOOPS 0x1e /* patrol animation loops before it goes back to idle */
+#define MENBO_CHASE_WANDER_FRAMES 30 /* mWanderTimer while it chases a target */
+#define MENBO_WATER_JITTER_A_MASK 3 /* random 0..3 quarter turns added to the heading in water */
+#define MENBO_WATER_JITTER_B_MASK 7 /* random 0..7 steps of an eighth of a turn added next */
+#define MENBO_WATER_STATE_RAND_MASK 0x1f /* random 0..31 frames added to MENBO_WATER_STATE_MIN_FRAMES */
+#define MENBO_WATER_STATE_MIN_FRAMES 150 /* mStateTimer minimum in the water-rest state */
+#define MENBO_WATER_SWIM_FRAME 4 /* water chase animation frame from which it swims at speed 25, and on which the splash sound plays */
+#define MENBO_WATER_MAX_LOOPS 0x14 /* water chase animation loops before it goes back to rest */
+#define MENBO_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define MENBO_WMCLSN_MODE 2 /* UpdateWMClsn's second argument */
+#define MENBO_SPAWN_HEADING_MASK 0xf /* random 0..15 steps of 0x1000 angle units for the spawn heading */
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define MENBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
@@ -138,14 +160,14 @@ void daMenbo_c::UpdateLegRipples() {
 
     src = &mAnmModel.mat4x3;
     zero = 0;
-    sh = 3;
-    id = 0xea;
-    for (i = 0; i < 4; ++i) {
+    sh = MENBO_POS_SHIFT;
+    id = MENBO_RIPPLE_PARTICLE;
+    for (i = 0; i < MENBO_NUM_LEGS; ++i) {
         Vector3 v;
         Vector3 r;
 
         gScratchMtx = *src;
-        MTX_Concat43((const Matrix4x3 *)mAnmModel.data.transforms + (6 + i * 3), &gScratchMtx,
+        MTX_Concat43((const Matrix4x3 *)mAnmModel.data.transforms + (MENBO_LEG_FIRST_JOINT + i * MENBO_LEG_JOINT_STRIDE), &gScratchMtx,
                      &gScratchMtx);
         v.x = gScratchMtx.t.x;
         v.y = gScratchMtx.t.y;
@@ -314,9 +336,9 @@ int daMenbo_c::St_Idle_Main() {
     unsigned int v;
     mHorzSpeed = 0;
     v = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
-    if (v >= 0x3b)
+    if (v >= MENBO_IDLE_LOOP_FRAME)
         mAnimLoops += 1;
-    if (mAnimLoops > 2 || this->UpdateChaseTarget() == 1)
+    if (mAnimLoops > MENBO_IDLE_MAX_LOOPS || this->UpdateChaseTarget() == 1)
         this->SetState(sPatrolState);
     if (mOnWater == 1)
         this->SetState(sWaterRestState);
@@ -350,7 +372,7 @@ int daMenbo_c::St_Patrol_Main() {
     rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
     dist = Vec3_Dist(&mPos, &mAnchorPos);
 
-    if (((((u32)mAnmModel.currFrame) << 4) >> 0x10 & 0xf) == 0) {
+    if (((((u32)mAnmModel.currFrame) << 4) >> 0x10 & MENBO_STEP_FRAME_MASK) == 0) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_AME_WALK_G, &mCamSpacePos);
     }
 
@@ -386,11 +408,11 @@ int daMenbo_c::St_Patrol_Main() {
     if (!line.DetectClsn()) {
         if (mProbeLatch == 0) {
             ha = Vec3_HorzAngle(&mPos, &mAnchorPos);
-            sh = (rnd & 3) << 0xc;
+            sh = (rnd & MENBO_HEADING_RAND_MASK) << 0xc;
             mTargetAngleY = ha;
             p39a = &mTargetAngleY;
             angleSet = 1;
-            *p39a = *p39a + (0x1800 - sh);
+            *p39a = *p39a + (MENBO_HEADING_BIAS - sh);
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
@@ -417,11 +439,11 @@ int daMenbo_c::St_Patrol_Main() {
     if (mWithMeshClsn.IsOnWall() != 0) {
         if (mWallLatch == 0 && mFarLatch == 0 && mProbeLatch == 0) {
             ha = Vec3_HorzAngle(&mPos, &mAnchorPos);
-            sh = (rnd & 3) << 0xc;
+            sh = (rnd & MENBO_HEADING_RAND_MASK) << 0xc;
             mTargetAngleY = ha;
             p39a = &mTargetAngleY;
             angleSet = 1;
-            *p39a = *p39a + (0x1800 - sh);
+            *p39a = *p39a + (MENBO_HEADING_BIAS - sh);
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
@@ -432,14 +454,14 @@ int daMenbo_c::St_Patrol_Main() {
     }
 
     if (mWanderTimer == 0 && mWallLatch == 0 && mFarLatch == 0 && mProbeLatch == 0) {
-        mWanderTimer = (u16)((rnd + 50) & 0x3f);
+        mWanderTimer = (u16)((rnd + MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES) & MENBO_WANDER_RAND_MASK);
         p39a = &mTargetAngleY;
-        *p39a = *p39a + (0x1800 - ((rnd & 3) << 0xc));
+        *p39a = *p39a + (MENBO_HEADING_BIAS - ((rnd & MENBO_HEADING_RAND_MASK) << 0xc));
     }
 
     if (angleSet == 1) {
         mTurnTimer = MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES;
-        mWanderTimer = 50;
+        mWanderTimer = MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES;
         mSpeedHoldTimer = MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES;
         mHorzSpeed = FX32_CONST(9);
         mAnimSpeed = FX32_CONST(1.0);
@@ -452,18 +474,18 @@ int daMenbo_c::St_Patrol_Main() {
         mHorzSpeed = FX32_CONST(9);
         if (UpdateChaseTarget() == 1) {
             mSpeedHoldTimer = MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES;
-            mWanderTimer = 30;
+            mWanderTimer = MENBO_CHASE_WANDER_FRAMES;
             mAnimSpeed = FX32_CONST(2);
             mHorzSpeed = FX32_CONST(14);
         }
     }
 
-    if (((u32)(mAnmModel.currFrame << 4) >> 0x10) >= 0x10) {
+    if (((u32)(mAnmModel.currFrame << 4) >> 0x10) >= MENBO_PATROL_LOOP_FRAME) {
         p390 = &mAnimLoops;
         *p390 = *p390 + 1;
     }
 
-    if (mAnimLoops > 0x1e && mFarLatch == 0) {
+    if (mAnimLoops > MENBO_PATROL_MAX_LOOPS && mFarLatch == 0) {
         SetState(sIdleState);
     }
 
@@ -511,12 +533,12 @@ int daMenbo_c::St_WaterRest_Init() {
     short *s;
     r = RandomIntInternal(&gActorRng.value);
     s = &mTargetAngleY;
-    *s = (*s + ((int)(((r >> 8) & 3) << 0x1e) >> 16));
+    *s = (*s + ((int)(((r >> 8) & MENBO_WATER_JITTER_A_MASK) << 0x1e) >> 16));
     r = RandomIntInternal(&gActorRng.value);
     s = &mTargetAngleY;
-    *s = (*s + ((int)(((r >> 8) & 7) << 0x1d) >> 16));
+    *s = (*s + ((int)(((r >> 8) & MENBO_WATER_JITTER_B_MASK) << 0x1d) >> 16));
     r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = (short)(((r >> 8) & 0x1f) + 150);
+    mStateTimer = (short)(((r >> 8) & MENBO_WATER_STATE_RAND_MASK) + MENBO_WATER_STATE_MIN_FRAMES);
     mAnimSpeed = FX32_CONST(1.0);
     mAnmModel.SetAnim((BCA_File *)gMenboWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
@@ -526,10 +548,10 @@ int daMenbo_c::St_WaterRest_Init() {
  * heading kicks the target by a quarter turn. When the anim has looped
  * enough, go back to water rest. Off the water, drop the anchor and idle. */
 int daMenbo_c::St_WaterChase_Main() {
-    if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 >= 4)
+    if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 >= MENBO_WATER_SWIM_FRAME)
         mHorzSpeed = FX32_CONST(25);
 
-    if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 == 4)
+    if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 == MENBO_WATER_SWIM_FRAME)
         PlayBank3SoundAtPosition(NCS_SE_SCT_AME_WALK_W, &mCamSpacePos);
 
     if (mTurnTimer == 0 && mWithMeshClsn.IsOnWall() &&
@@ -543,7 +565,7 @@ int daMenbo_c::St_WaterChase_Main() {
     } else {
         if (mAnmModel.Finished()) {
             mAnimLoops++;
-            if (mAnimLoops > 0x14)
+            if (mAnimLoops > MENBO_WATER_MAX_LOOPS)
                 this->SetState(sWaterRestState);
         }
     }
@@ -629,7 +651,7 @@ int daMenbo_c::Behavior()
         return 1;
     }
 
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, MENBO_KILL_MODE))
         return 1;
 
     if (mDeathState != ENEMY_DEATH_NONE) {
@@ -642,7 +664,7 @@ int daMenbo_c::Behavior()
         if (mDeathState == ENEMY_DEATH_NONE)
             PoofDust();
         if (mDeathTumble == MENBO_TUMBLE_KICKED) {
-            ApproachLinear(mAngle.x, -32767, DEG(7.03125));
+            ApproachLinear(mAngle.x, -32767 /* DEG(180) - 1 */, DEG(7.03125));
             if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
                 mAngle.y += DEG(22.5);
             }
@@ -666,7 +688,7 @@ int daMenbo_c::Behavior()
         UpdatePos(&mdCcAcPos_c);
         UpdateSurfaceY();
         if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 1) {
-            UpdateWMClsn(mWithMeshClsn, 2);
+            UpdateWMClsn(mWithMeshClsn, MENBO_WMCLSN_MODE);
             if (dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
                 mVertAccel = 0;
                 mSpeed.x = 0;
@@ -687,7 +709,7 @@ int daMenbo_c::Behavior()
     DecIfAbove0_Short(&mTurnTimer);
     DecIfAbove0_Short(&mSpeedHoldTimer);
     DecIfAbove0_Short(&mWanderTimer);
-    UpdateWMClsn(mWithMeshClsn, 2);
+    UpdateWMClsn(mWithMeshClsn, MENBO_WMCLSN_MODE);
     if (mPos.y <= mSurfaceY)
         mPos.y = mSurfaceY;
     if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 1 && dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
@@ -800,7 +822,7 @@ int daMenbo_c::InitResources()
 
         {
             r = RandomIntInternal(&gActorRng.value);
-            short ang = (short)(((r >> 8) & 0xf) << 12);
+            short ang = (short)(((r >> 8) & MENBO_SPAWN_HEADING_MASK) << 12);
             mTargetAngleY = ang;
             mPrevAngle.y = mTargetAngleY;
             mAngle.y = mPrevAngle.y;
