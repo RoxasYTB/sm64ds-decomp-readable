@@ -39,6 +39,14 @@ enum dScMgCurling_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "sound_data.h"
 
+/* mBit[].driftState: indices into sCurlingBitAStateTable and sCurlingBitBStateTable,
+   which have the same four rows. */
+#define BIT_DRIFT_PAUSE 0
+#define BIT_DRIFT_RIGHT 1
+#define BIT_DRIFT_LEFT  2
+#define BIT_DRIFT_STOP  3
+
+
 /* Indices into sCurlingBitStateTable, named after the state each row runs. */
 #define BIT_FALL_START     0
 #define BIT_FALL_SPEED_UP  1
@@ -198,7 +206,7 @@ void dScMgCurling_c::BitA_StateDriftStop(int index) {
             mBit[index].vx = 0;
         return;
     }
-    mBit[index].driftState = 0;
+    mBit[index].driftState = BIT_DRIFT_PAUSE;
 }
 
 void dScMgCurling_c::BitA_StateDriftLeft(int index) {
@@ -221,7 +229,7 @@ void dScMgCurling_c::BitA_StateDriftLeft(int index) {
             mBit[index].driftTimer = 0;
         return;
     }
-    mBit[index].driftState = 3;
+    mBit[index].driftState = BIT_DRIFT_STOP;
     mBit[index].driftTimer = (u8)(CURL_RAND(32) + 32);
 }
 
@@ -245,7 +253,7 @@ void dScMgCurling_c::BitA_StateDriftRight(int index) {
             mBit[index].driftTimer = 0;
         return;
     }
-    mBit[index].driftState = 3;
+    mBit[index].driftState = BIT_DRIFT_STOP;
     mBit[index].driftTimer = (u8)(CURL_RAND(32) + 32);
 }
 
@@ -279,7 +287,7 @@ void dScMgCurling_c::BitB_StateDriftStop(int index) {
         if (mBit[index].vx > 0)
             mBit[index].vx = 0;
     } else {
-        mBit[index].driftState = 0;
+        mBit[index].driftState = BIT_DRIFT_PAUSE;
     }
 }
 
@@ -303,7 +311,7 @@ void dScMgCurling_c::BitB_StateDriftLeft(int index) {
             mBit[index].driftTimer = 0;
         return;
     }
-    mBit[index].driftState = 3;
+    mBit[index].driftState = BIT_DRIFT_STOP;
 }
 
 void dScMgCurling_c::BitB_StateDriftRight(int index) {
@@ -326,7 +334,7 @@ void dScMgCurling_c::BitB_StateDriftRight(int index) {
             mBit[index].driftTimer = 0;
         return;
     }
-    mBit[index].driftState = 3;
+    mBit[index].driftState = BIT_DRIFT_STOP;
 }
 
 void dScMgCurling_c::BitB_StatePause(int idx) {
@@ -353,7 +361,7 @@ void dScMgCurling_c::Bit_PickKind(int idx) {
     if (pick == 5)
         k = 1;
     mBit[idx].kind = sCurlingBitKinds[k];
-    mBit[idx].driftState = 0;
+    mBit[idx].driftState = BIT_DRIFT_PAUSE;
 }
 
 void dScMgCurling_c::Bit_UpdateAll() {
@@ -364,7 +372,7 @@ void dScMgCurling_c::Bit_UpdateAll() {
             if ((mBit[i].y >> 0xc) >= 0xc8) {
                 mBit[i].x = CURL_RAND(32) << 0xf;
                 mBit[i].y = -0x8000;
-                mBit[i].driftState = 0;
+                mBit[i].driftState = BIT_DRIFT_PAUSE;
                 mBit[i].kind = 0;
                 mBit[i].fallState = BIT_FALL_START;
             }
@@ -390,7 +398,7 @@ void dScMgCurling_c::Bit_InitAll() {
         mBit[i].fallTimer = 0;
         mBit[i].active = 0;
         mBit[i].kind = 0;
-        mBit[i].driftState = 0;
+        mBit[i].driftState = BIT_DRIFT_PAUSE;
         mBit[i].fallState = BIT_FALL_START;
         mBit[i].visible = 0;
         mBit[i].spriteA = 0;
@@ -403,7 +411,7 @@ void dScMgCurling_c::Bit_InitAll() {
         mBit[i].active = 1;
         mBit[i].visible = 1;
         mBit[i].kind = 0;
-        mBit[i].driftState = 0;
+        mBit[i].driftState = BIT_DRIFT_PAUSE;
 
         mBit[i].spriteA = CURL_RAND(5);
 
