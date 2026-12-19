@@ -4,6 +4,18 @@
 #include "Ov007Display.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
+#include "file_cache_ids.h"
+
+#define SCREEN_SET_FONT_SHEET FILE_CACHE_D_2D_MARIO_3DFONT_PAL_NCG_BIN
+#define SCREEN_SET_BG_PLTT FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN
+#define SCREEN_SET_OBJ_CHAR FILE_CACHE_D_2D_BTM_ICON_NCG_BIN
+#define SCREEN_SET_OBJ_PLTT FILE_CACHE_D_2D_BTM_ICON_NCL_BIN
+#define SCREEN_SET_OBJ_HALF_SIZE 0x2000 /* 8 KiB per OBJ character half */
+#define SCREEN_SET_BG3_CHAR_SIZE 0x4000 /* 16 KiB */
+#define SCREEN_SET_BG_PLTT_SIZE 0x200 /* 256 colours */
+#define SCREEN_SET_OBJ_PLTT_ROW 6
+#define SCREEN_SET_OBJ_PLTT_DST 0x1e0 /* OBJ palette 15 */
+#define SCREEN_SET_PLTT_ROW_SIZE 0x20 /* 16 colours */
 
 extern "C" void *FileCache_Get(int n);
 extern void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1,
@@ -27,26 +39,26 @@ extern "C" void Menu_LoadScreenSet(int idx) {
     case 0:
         return;
     case 1: {
-        void *sheet = FileCache_Get(0x25);
+        void *sheet = FileCache_Get(SCREEN_SET_FONT_SHEET);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
         void *messages = work->settings->bootArgs->messages;
         int langFile;
         MenuText_Init(0, sheet, 0, mainBg1, subBg1, 0, messages);
 
-        GX_LoadOBJ(display->characters[1]->tiles, 0, 0x2000);
+        GX_LoadOBJ(display->characters[1]->tiles, 0, SCREEN_SET_OBJ_HALF_SIZE);
         Palette_Load(display->palettes[1], 0, 0, 0);
-        GX_LoadOBJ(FileCache_Get(0x2c), 0x2000, 0x2000);
+        GX_LoadOBJ(FileCache_Get(SCREEN_SET_OBJ_CHAR), SCREEN_SET_OBJ_HALF_SIZE, SCREEN_SET_OBJ_HALF_SIZE);
         /* file 0x2d is 16-colour rows; its row 6 becomes OBJ palette 15 */
-        GX_LoadOBJPltt(((const u16(*)[16])FileCache_Get(0x2d))[6], 0x1e0, 0x20);
-        FileCache_Release(0x2c);
-        FileCache_Release(0x2d);
+        GX_LoadOBJPltt(((const u16(*)[16])FileCache_Get(SCREEN_SET_OBJ_PLTT))[SCREEN_SET_OBJ_PLTT_ROW], SCREEN_SET_OBJ_PLTT_DST, SCREEN_SET_PLTT_ROW_SIZE);
+        FileCache_Release(SCREEN_SET_OBJ_CHAR);
+        FileCache_Release(SCREEN_SET_OBJ_PLTT);
 
-        langFile = gMenuWork->settings->language + 0x25;
-        GX_LoadBG3Char(FileCache_Get(langFile), 0, 0x4000);
-        GX_LoadBGPltt(FileCache_Get(0x2b), 0, 0x200);
+        langFile = gMenuWork->settings->language + SCREEN_SET_FONT_SHEET;
+        GX_LoadBG3Char(FileCache_Get(langFile), 0, SCREEN_SET_BG3_CHAR_SIZE);
+        GX_LoadBGPltt(FileCache_Get(SCREEN_SET_BG_PLTT), 0, SCREEN_SET_BG_PLTT_SIZE);
         FileCache_Release(langFile);
-        FileCache_Release(0x2b);
+        FileCache_Release(SCREEN_SET_BG_PLTT);
 
         Menu_LoadSubObjChars(1);
         CharRecord_Load(display->characters[0], 8, 0);
@@ -54,7 +66,7 @@ extern "C" void Menu_LoadScreenSet(int idx) {
         MenuText_LoadFontPalette();
     } break;
     case 3: {
-        void *sheet = FileCache_Get(0x25);
+        void *sheet = FileCache_Get(SCREEN_SET_FONT_SHEET);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
         int mainBg3 = (int)G2_GetBG3CharPtr();
