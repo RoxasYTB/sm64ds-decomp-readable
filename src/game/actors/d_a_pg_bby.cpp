@@ -179,7 +179,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     dist = Vec3_Dist(&mPos, &player->mPos);
     switch (mSubState) {
     case KEEP_STEP_FLEE:
-        angle = (Vec3_HorzAngle(&mPos, &player->mPos) + 0x8000);
+        angle = (Vec3_HorzAngle(&mPos, &player->mPos) + DEG(180));
         ApproachLinear(mAngle.y, angle, 0x514);
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = FX32_CONST(5);
@@ -337,7 +337,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     if (dist > FX32_CONST(220)) {
         tgt = Vec3_HorzAngle(&mPos, &mMother->mPos);
     } else if (dist < FX32_CONST(200)) {
-        tgt = (Vec3_HorzAngle(&mPos, &mMother->mPos) + 0x8000);
+        tgt = (Vec3_HorzAngle(&mPos, &mMother->mPos) + DEG(180));
     }
     ApproachLinear(mAngle.y, tgt, 0x2bc);
     mPrevAngle.y = mAngle.y;
@@ -550,9 +550,9 @@ void daPgBby_c::UpdateModelAndShadow() {
         ground.SetObjAndPos(v, 0);
         if (ground.DetectClsn()) {
             shadowHeight = mPos.y - ground.clsnY;
-            if (shadowHeight < 0x1000) shadowHeight = 0x1000;
+            if (shadowHeight < FX32_CONST(1.0)) shadowHeight = FX32_CONST(1.0);
             shadowRadius = shadowRadius - FX_MUL(shadowHeight, 0x180);
-            if (shadowRadius < 0x1000) shadowRadius = 0x1000;
+            if (shadowRadius < FX32_CONST(1.0)) shadowRadius = FX32_CONST(1.0);
             if (shadowRadius > FX32_CONST(90)) shadowRadius = FX32_CONST(90);
             shadowHeight = shadowHeight + FX32_CONST(40);
         }

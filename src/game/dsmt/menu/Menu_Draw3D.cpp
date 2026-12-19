@@ -42,7 +42,7 @@ void Menu_Draw3D(void) {
     PaletteBuf_LoadToonTable(gMenuWork->paletteBufs[0]);
     G3X_Reset();
     G3X_ResetMtxStack();
-    G3X_SetClearColor(0x7fff, 0, 0x7fff, 0x3f, true);
+    G3X_SetClearColor(GX_RGB(31, 31, 31), 0, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), true);
     Camera_Load(1);
     switch (screen->currentState) {
     case 0:

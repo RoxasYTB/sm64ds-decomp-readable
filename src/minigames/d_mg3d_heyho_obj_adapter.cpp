@@ -908,8 +908,8 @@ int Heyho::LoadResources() {
     mAnmModel.SetMaterialFlags(2);
     int b = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (b != 0) {
-        mAnmModel.SetDiffuseColor(0x7fff);
-        mAnmModel.SetAmbientColor(0x7d40);
+        mAnmModel.SetDiffuseColor(GX_RGB(31, 31, 31));
+        mAnmModel.SetAmbientColor(GX_RGB(0, 10, 31));
     }
     UpdateMatrix();
     SetIdle();
@@ -2105,7 +2105,7 @@ void Heyho_SeparateAll(void) {
                     Vec3_Sub(&v2, ai, &oj->mVel);
                     if (VEC_Mag(&v1) >= FX32_CONST(18))
                         continue;
-                    if (VEC_Mag(&v2) >= 0x100)
+                    if (VEC_Mag(&v2) >= FX32_CONST(0.0625))
                         continue;
                     if (NormalizeVec3IfNonZero(&v1) == 0)
                         continue;

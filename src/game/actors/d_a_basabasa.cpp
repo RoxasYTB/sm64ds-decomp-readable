@@ -183,8 +183,8 @@ int daBasabasa_c::ExecuteReturn() {
         }
     }
 
-    ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
-    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.x, 0, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 0xa, DEG(2.8125), DEG(1.40625));
     v.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
@@ -253,7 +253,7 @@ int daBasabasa_c::ExecuteDrop() {
 }
 
 int daBasabasa_c::EnterDrop() {
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(10);
     mIsFlying = 0;
     mAnmModel2.speed = 0;

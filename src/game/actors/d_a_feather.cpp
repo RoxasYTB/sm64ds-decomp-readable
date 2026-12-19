@@ -101,7 +101,7 @@ int daFeather_c::InitResources() {
     b = (gGameMode == GAME_MODE_VS);
     if (!b) {
         /* dCamera_c::mAngleY, the same halfword Behavior re-reads every frame. */
-        mAngle.y = gCamera->mAngleY + 0x4000;
+        mAngle.y = gCamera->mAngleY + DEG(90);
     }
     mLifeTimer = 180;
     mSpeed.y = FX32_CONST(3);
@@ -145,7 +145,7 @@ int daFeather_c::Behavior() {
             MarkForDestruction();
         }
     } else {
-        mSwayAngle += 0x400;
+        mSwayAngle += DEG(5.625);
         mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
     }
 
@@ -156,7 +156,7 @@ int daFeather_c::Behavior() {
 
     {
         if (!IsVsMode()) {
-            mAngle.y = gCamera->mAngleY + 0x4000;
+            mAngle.y = gCamera->mAngleY + DEG(90);
         }
     }
 

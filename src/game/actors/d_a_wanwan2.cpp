@@ -417,7 +417,7 @@ void daWanwan2_c::UpdateChain() {
         vel->x = v60.x; vel->y = v60.y; vel->z = v60.z;
         *heights = this->mPos.y - FX32_CONST(200); /* 200 units below the chomp */
         if (*heights - pos->y > 0xc8000) *heights = pos->y;
-        angOff += 0x2000;
+        angOff += DEG(45);
         vel++;
         pos++;
         loop++;
@@ -625,7 +625,7 @@ int daWanwan2_c::Behavior()
         short ang = Vec3_HorzAngle(&mPos, &node);
         mTargetAngle = ang;
 
-        ApproachAngle(&mPrevAngle.y, mTargetAngle, 0x10, 0x20, 0x500);
+        ApproachAngle(&mPrevAngle.y, mTargetAngle, 0x10, 0x20, DEG(7.03125));
 
         mAngle.y = mPrevAngle.y;
 

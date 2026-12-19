@@ -104,7 +104,7 @@ void daObjFallBlock_c::LinkGroup() {
             Vector3 *a = &mPos;
             int ang = Vec3_HorzAngle(a, b);
             if (Vec3_Dist(a, b) < FX32_CONST(150)) {
-                if (AngleDiff(ang, mAngle.y) < 0x4000)
+                if (AngleDiff(ang, mAngle.y) < DEG(90))
                     mNextInGroup = (daObjFallBlock_c *)r;
                 else
                     mPrevInGroup = (daObjFallBlock_c *)r;
@@ -318,9 +318,9 @@ s32 daObjFallBlock_c::Behavior() {
                 mMeshCollider.Disable();
         }
         yaw = mAngle.z;
-        if (yaw > -0x400) {
-            if (yaw < 0x400) {
-                mTiltVelZ += 0x40;
+        if (yaw > -DEG(5.625)) {
+            if (yaw < DEG(5.625)) {
+                mTiltVelZ += DEG(0.3515625);
             }
         }
         mAngle.x += mShakeX;

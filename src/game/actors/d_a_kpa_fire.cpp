@@ -167,7 +167,7 @@ int daKpaFire_c::InitResources()
     /* flags bit 0 set = this cylinder is disabled (dCc_c::flags). */
     if (this->mVariant == VARIANT_MOUTH)
         this->mdCcAc_c.flags |= DCC_DISABLED;
-    this->mFireScale = 0x2000;      /* 2.0 */
+    this->mFireScale = FX32_CONST(2.0);      /* 2.0 */
     this->mParticleHandle2 = 0;
     this->mParticleHandle = this->mParticleHandle2;
     this->mKpaUniqueID = 0;
@@ -408,7 +408,7 @@ void daKpaFire_c::InitFall() {
     else
         this->mSpeed.y = FX32_CONST(10);
     this->mHorzSpeed = FX32_CONST(5);
-    this->mVertAccel = -0x1000;
+    this->mVertAccel = -FX32_CONST(1.0);
     this->mFireScale =
         (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + 0x1000;
     this->mShadowRadiusMul = 0x10;
@@ -422,7 +422,7 @@ void daKpaFire_c::InitTossUp() {
     this->mPrevAngle.y = r >> 0x10;
     this->mSpeed.y = FX32_CONST(10);
     this->mHorzSpeed = 0;
-    this->mFireScale = 0x6000;
+    this->mFireScale = FX32_CONST(6.0);
     this->mShadowRadiusMul = 0x10;
 }
 
@@ -468,7 +468,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
         if (this->mWithMeshClsn.IsOnGround()) {
             this->mLanded++;
             if (this->mVariant == 7) {
-                this->mFireScale = 0x6000;
+                this->mFireScale = FX32_CONST(6.0);
             } else {
                 this->mFireScale =
                     ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) * 2 + 0x6000;
@@ -497,7 +497,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
  * table values), mFireScale 2.0 (8192 = 0x2000), shadow multiplier 16. */
 void daKpaFire_c::InitSpray() {
     this->mHorzSpeed = 30;
-    this->mFireScale = 0x2000;
+    this->mFireScale = FX32_CONST(2.0);
     this->mShadowRadiusMul = 16;
 }
 
@@ -517,7 +517,7 @@ void daKpaFire_c::InitSpray() {
  * (random >> 16, % 17 != 0) and destroys this one; after 60 frames
  * (mFrameCount >= 0x3c) it destroys itself as well. */
 void daKpaFire_c::UpdateSpray() {
-    if (mFireScale < 0x5000)
+    if (mFireScale < FX32_CONST(5.0))
         mFireScale += 0x255;
     if (mPrevAngle.x > 0x800)
         mPrevAngle.x -= 0x200;
@@ -563,11 +563,11 @@ void daKpaFire_c::InitFlight() {
 
     r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10;
     this->mSpeed.y = (r % 10) << 0xc;
-    this->mVertAccel = -0x1000;
+    this->mVertAccel = -FX32_CONST(1.0);
 
     this->mPhaseOffset = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
     this->mTerminalVelocity = sTerminalVelocityBySubVariant[this->mSubVariant];
-    this->mFireScale = 0x2000;
+    this->mFireScale = FX32_CONST(2.0);
     this->mShadowRadiusMul = 0x10;
 }
 
@@ -603,8 +603,8 @@ void daKpaFire_c::UpdateFlight() {
 void daKpaFire_c::InitGrow() {
     this->mSpeed.y = FX32_CONST(7);
     this->mHorzSpeed = FX32_CONST(17.5);
-    this->mFireScale = 0x2000;
-    this->mVertAccel = 0x1000;
+    this->mFireScale = FX32_CONST(2.0);
+    this->mVertAccel = FX32_CONST(1.0);
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
     this->mShadowRadiusMul = 0x10;
 }
@@ -621,8 +621,8 @@ void daKpaFire_c::InitGrow() {
 void daKpaFire_c::UpdateGrowAndSplit() {
     int i;
     daKpaFire_c* child;
-    if (this->mFireScale < 0x5000) {
-        this->mFireScale += 0x200;
+    if (this->mFireScale < FX32_CONST(5.0)) {
+        this->mFireScale += FX32_CONST(0.125);
     }
     this->UpdatePos(0);
     KeepParticlePair(PARTICLE_SCALED_9A, 1, FX32_CONST(120));
@@ -632,15 +632,15 @@ void daKpaFire_c::UpdateGrowAndSplit() {
         for (i = 0; i < 3; i++) {
             child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(2, 0), this->mPos,
                                                    &this->mPrevAngle, this->mAreaId, -1);
-            child->mFireScale = 0x5000;
+            child->mFireScale = FX32_CONST(5.0);
         }
     } else {
         child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(2, 1), this->mPos,
                                                &this->mPrevAngle, this->mAreaId, -1);
-        child->mFireScale = 0x8000;
+        child->mFireScale = FX32_CONST(8.0);
         child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(2, 2), this->mPos,
                                                &this->mPrevAngle, this->mAreaId, -1);
-        child->mFireScale = 0x8000;
+        child->mFireScale = FX32_CONST(8.0);
     }
     this->MarkForDestruction();
 }
@@ -704,7 +704,7 @@ void daKpaFire_c::UpdateScatter() {
     player = this->ClosestPlayer();
     if (player == 0) return;
     this->mPrevAngle.y = Vec3_HorzAngle(&this->mPos, &player->mPos);
-    this->mFireScale = 0x5000;
+    this->mFireScale = FX32_CONST(5.0);
     {
         int i = 0;
         int ang = 0;
@@ -717,7 +717,7 @@ void daKpaFire_c::UpdateScatter() {
             child->mPrevAngle.z = 0;
             child->mFireScale = this->mFireScale;
             i++;
-            ang += 0x5555;
+            ang += DEG(120);
         } while (i < 3);
     }
     this->MarkForDestruction();
@@ -727,7 +727,7 @@ void daKpaFire_c::UpdateScatter() {
  * disabled), mFireScale 2.0 (0x2000), shadow multiplier 0x10. */
 void daKpaFire_c::InitNoCylinder() {
     this->mdCcAc_c.flags |= DCC_DISABLED;
-    this->mFireScale = 0x2000;
+    this->mFireScale = FX32_CONST(2.0);
     this->mShadowRadiusMul = 0x10;
 }
 
@@ -780,7 +780,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
 
     if (this->mParticleHandle != 0 && resize != 0) {
         sys = Particle::System::FromUniqueID(this->mParticleHandle);
-        if (this->mFireScale >= 0x8000) {
+        if (this->mFireScale >= FX32_CONST(8.0)) {
             sys->callbackScale = 0x7fff;
         } else {
             sys->callbackScale = (short)this->mFireScale;
@@ -800,7 +800,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
         return;
 
     sys = Particle::System::FromUniqueID(this->mParticleHandle2);
-    if (this->mFireScale >= 0x8000) {
+    if (this->mFireScale >= FX32_CONST(8.0)) {
         sys->callbackScale = 0x7fff;
     } else {
         sys->callbackScale = (short)this->mFireScale;

@@ -426,7 +426,7 @@ int daIwante_c::CheckAttacked() {
         if (actor == 0)
             return 0;
 
-        if (AngleDiff(mAngle.y, HorzAngleToCPlayer()) >= 0x4000)
+        if (AngleDiff(mAngle.y, HorzAngleToCPlayer()) >= DEG(90))
             return 0;
 
         hit = 0;
@@ -874,7 +874,7 @@ int daIwante_c::HandPattern9Execute() {
             }
 
             ang = Vec3_HorzAngle(&mPos, &mTargetPos);
-            ApproachAngle(&mAngle.y, ang, 2, 0x400, 0x200);
+            ApproachAngle(&mAngle.y, ang, 2, DEG(5.625), DEG(2.8125));
         }
 
         if (mStateWork1 == 1) {
@@ -920,7 +920,7 @@ int daIwante_c::HandPattern9Execute() {
 
     case P9_STEP_RETURN:
         SetRestHitVolume();
-        ApproachAngle(&mAngle.y, 0, 2, 0x400, 0x200);
+        ApproachAngle(&mAngle.y, 0, 2, DEG(5.625), DEG(2.8125));
         Vec3_ApproachHorz(&mPos, &mRestPos, 0x37000);
         if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(55)) {
             mPos.x = mRestPos.x;
@@ -1702,7 +1702,7 @@ int daIwante_c::HandRiseExecute() {
                 mVertAccel = -FX32_CONST(2);
             } else {
                 mSpeed.y = FX32_CONST(10);
-                mVertAccel = -0x800;
+                mVertAccel = -FX32_CONST(0.5);
             }
             mStateWork0 = 1;
             PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);

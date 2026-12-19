@@ -123,7 +123,7 @@ s32 daObjRc_Tikuwa_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(gRcTikuwaCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjRcTikuwaClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjRcTikuwaClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);

@@ -146,7 +146,7 @@ void dPathLiftActor_c::StateFall()
         raw = mFallAngle;
         v = FX_SinIdx((u16)raw >> 4);
         mPos.y = mFallStartY + (s32)(u32)((((long long)v << 15) + 0x800) >> 12);
-        mFallAngle += 0x3000;
+        mFallAngle += DEG(67.5);
         return;
     }
     UpdatePos(0);
@@ -163,7 +163,7 @@ void dPathLiftActor_c::StateFall()
 
 void dPathLiftActor_c::StateFallInit() {
     if (IsActorID(this, PATH_LIFT_ACTOR_ID_RC_CARPET)) {
-        mVertAccel = -0x1000;
+        mVertAccel = -FX32_CONST(1.0);
         mTerminalVelocity = -FX32_CONST(30);
     } else {
         mVertAccel = -FX32_CONST(2);

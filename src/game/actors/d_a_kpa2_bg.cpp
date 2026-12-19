@@ -90,7 +90,7 @@ s32 daKpa2Bg_c::Behavior() {
 int daKpa2Bg_c::InitResources() {
     mModel2.SetFile(dExtSimpleModel_c::LoadFile(daKpa2Bg_c_ModelFile), 1, -1);
     UpdateClsnMatrix();
-    mMovingMeshCollider2.SetFile(dBgW_Kc::LoadFile(daKpa2Bg_c_ClsnFile), mClsnMat, 0x1000, mAngle.y,
+    mMovingMeshCollider2.SetFile(dBgW_Kc::LoadFile(daKpa2Bg_c_ClsnFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                                  *(&sKpa2BgClps));
     mMovingMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMovingMeshCollider2.Enable(this);

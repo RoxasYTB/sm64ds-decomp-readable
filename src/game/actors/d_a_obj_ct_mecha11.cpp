@@ -77,7 +77,7 @@ void daObjCtMecha11_c::UpdateShadow() {
     int s = FX_CosIdx((u16)mAngle.x >> 4);
     int sa = s < 0 ? -s : s;
     int scaled = FX_MUL(sa, 0x26c000);
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + 0x50000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), 0xf);
 }
 
 void daObjCtMecha11_c::UpdateModel() {
@@ -138,7 +138,7 @@ int daObjCtMecha11_c::InitResources() {
     UpdateModel();
     UpdateClsnPosAndRot();
     KCL_File *kf = dBgW_Kc::LoadFile(RotatingClockHand_ClsnFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x1000, mAngle.y, sObjCtMecha11Clps);
+    mMeshCollider.SetFile(kf, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjCtMecha11Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetEdgeToleranceShift(0);
     Vector3 v;

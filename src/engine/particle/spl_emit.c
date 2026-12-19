@@ -26,7 +26,7 @@ void SPLEmitter_ComputeOrthogonalAxes(ParticleSystem *sys) {
     VEC_Fx16Normalize(&sys->direction, &vecB);
 
     if (vecA.x == vecB.x && vecA.y == vecB.y && vecA.z == vecB.z) {
-        vecA.x = 0x1000;
+        vecA.x = FX16_CONST(1.0);
         vecA.y = 0;
         vecA.z = 0;
     }
@@ -119,7 +119,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
         case 3: {
             int q = ringAngle / count;
             fx16 s, c;
-            ringAngle += 0x10000;
+            ringAngle += DEG(360);
             s = FX_SinIdx(q >> 4);
             c = FX_CosIdx(q >> 4);
             vecC.x = FMul(s, sys->emitRadius);

@@ -80,7 +80,7 @@ int daObjC0Water_c::InitResources() {
     mTextureTransformer.SetFile(sObjC0WaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile((KCL_File *)gC0WaterCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)gC0WaterCollisionFile.filePtr, mClsnMat, FX32_CONST(1.0), mAngle.y,
                           sObjC0WaterClps);
     mMeshCollider.Enable(this);
     mLoweredY = mPos.y - FX32_CONST(1200);

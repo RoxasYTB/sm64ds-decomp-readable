@@ -243,7 +243,7 @@ int daObjSeesaw_c::InitResources() {
     {
         int i = mVariant;
         f = dBgW_Kc::LoadFile(*sSeesawAssets[i].clsnFile);
-        mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x1000, mAngle.y,
+        mMeshCollider.SetFile((KCL_File *)f, mClsnMat, FX32_CONST(1.0), mAngle.y,
                               *sSeesawAssets[i].clps);
     }
     /* dBgW::SetBeforeClsnCallback stores dBgW+0x18 (beforeClsnCallback). dBgW::SetStoodOnCallback

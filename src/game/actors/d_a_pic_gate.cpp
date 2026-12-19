@@ -428,7 +428,7 @@ void daPicGate_c::DrawFlat() {
     MTX_Concat43(&mMtx, &gViewMtx, &modelView);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&modelView);
-    G3_LightVector(GX_LIGHTID_3, 0, 0, -0x1000);
+    G3_LightVector(GX_LIGHTID_3, 0, 0, -FX16_CONST(1.0));
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     LoadMaterial();
 
@@ -490,7 +490,7 @@ void daPicGate_c::DrawRippleEnvMapped() {
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&modelView);
     G3_TexCoord(FX32_CONST(64), FX32_CONST(64));
-    G3_LightVector(GX_LIGHTID_3, 0, 0, -0x1000);
+    G3_LightVector(GX_LIGHTID_3, 0, 0, -FX16_CONST(1.0));
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     {
         struct Ov080Mat *m2 = (struct Ov080Mat *)mTexRecord;

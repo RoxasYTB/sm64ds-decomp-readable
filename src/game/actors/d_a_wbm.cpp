@@ -340,9 +340,9 @@ void daWbm_c::StateBounce()
         mScale.x = mScale.z;
     } else {
         if (mSpeed.y >= 0) {
-            mScale.x = 0xf00;
+            mScale.x = FX32_CONST(0.9375);
             mScale.y = FX32_CONST(1.125);
-            mScale.z = 0xf00;
+            mScale.z = FX32_CONST(0.9375);
         } else {
             mState = WBM_STATE_FALL;
             mScale.x = FX32_ONE;
@@ -424,7 +424,7 @@ void daWbm_c::UpdateModelAndShadow() {
 /* Stop, start the squash from the current height and count the bounce. */
 void daWbm_c::Land()
 {
-    mSquashSpeed = 0x600;
+    mSquashSpeed = FX32_CONST(0.375);
     mSquashScale = mScale.y;
     mBounceCount++;
     mUnusedValue = 0;

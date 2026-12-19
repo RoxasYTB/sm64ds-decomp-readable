@@ -312,7 +312,7 @@ void daWanwan_c::UpdateChainSegments() {
 
     if (state == 2 || state == 4) {
         if (mChainBroken == 0) {
-            scale += 0x7800;
+            scale += FX32_CONST(7.5);
             yoff = 0;
         } else {
             scale += 0x190;
@@ -517,7 +517,7 @@ void daWanwan_c::HandleCylinderHit() {
             SetState(STATE_GIANT_DAMAGE);
             mPrevAngle.y = other->mAngle.y;
         }
-        if (AngleDiff(ang, mAngle.y) < 0x4000) {
+        if (AngleDiff(ang, mAngle.y) < DEG(90)) {
             Vector3 v;
             v.x = mPos.x;
             v.y = mPos.y;
@@ -651,7 +651,7 @@ void daWanwan_c::StateWalkInit() {
 void daWanwan_c::StateWalkMain() {
     if (TryStartReleaseCutscene())
         return;
-    ApproachAngle(&mAngle.x, 0, 4, 0x200, 0x80);
+    ApproachAngle(&mAngle.x, 0, 4, DEG(2.8125), DEG(0.703125));
     DecIfAbove0_Short(&mActionTimer);
     ApproachLinear(mChainExtension, kChainSlack, 0x1000);
     ApproachLinear(mAngle.y, mTargetAngY, 0x190);
@@ -663,7 +663,7 @@ void daWanwan_c::StateWalkMain() {
         mHorzSpeed = FX32_CONST(10);
         mSpeed.y = FX32_CONST(20);
         mUnusedAngle = 0;
-        if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < 0x800 && mActionTimer == 0) {
+        if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < DEG(11.25) && mActionTimer == 0) {
             SetState(STATE_ATTACK);
         }
     }
@@ -744,7 +744,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         partnerPos.x = src[0];
         partnerPos.y = src[1];
         partnerPos.z = src[2];
-        ApproachAngle(&mAngle.x, 0, 4, 0x200, 0x80);
+        ApproachAngle(&mAngle.x, 0, 4, DEG(2.8125), DEG(0.703125));
     }
     camera = gCamera;
     angleToPlayer = HorzAngleToCPlayer();
@@ -765,7 +765,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         camera->mFocusActor = this;
         ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.25));
         if (mIsOnGround != 0) {
-            mPrevAngle.y = (s16)(angleToAnchor + 0x2000);
+            mPrevAngle.y = (s16)(angleToAnchor + DEG(45));
             mAngle.y = mPrevAngle.y;
             mSpeed.y = FX32_CONST(50);
             mHorzSpeed = FX32_CONST(30);
@@ -801,7 +801,7 @@ void daWanwan_c::StateEscapeDemoMain() {
             target.z += FX_MUL(FX_CosIdx((u16)fence->mAngle.y >> 4), 0x96000);
             if (Vec3_ApproachHorz(&mPos, &target, mReleaseSpeed) != 0) {
                 mReleaseStep++;
-                mPrevAngle.y = (s16)(Vec3_HorzAngle(&mPos, &partnerPos) + 0x8000);
+                mPrevAngle.y = (s16)(Vec3_HorzAngle(&mPos, &partnerPos) + DEG(180));
                 mHorzSpeed = FX32_CONST(40);
                 mSpeed.y = FX32_CONST(10);
                 fence->Break();
@@ -858,7 +858,7 @@ void daWanwan_c::StateBombDamageMain() {
     ApproachLinear(mScale.x, FX32_ONE, 0x500);
     mScale.z = mScale.x;
     mScale.y = mScale.z;
-    ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
+    ApproachAngle(&mAngle.x, -DEG(90), 4, DEG(22.5), DEG(5.625));
     if (ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
         if (DecIfAbove0_Short(&mActionTimer) == 0)
             SetState(STATE_WALK);

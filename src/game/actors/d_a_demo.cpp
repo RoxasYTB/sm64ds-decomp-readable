@@ -1118,14 +1118,14 @@ void StaffRoll::OrbitStarAtSwoopEnd(int idx) {
     int b;
     a = FX_SinCosTable_[((arr[idx].heading >> 4) * 2) + 1];
     b = arr[idx].radius;
-    arr[idx].x = FX_MUL(a, b) + 0xe0000;
+    arr[idx].x = FX_MUL(a, b) + FX32_CONST(224.0);
     a = FX_SinCosTable_[(arr[idx].heading >> 4) * 2];
     b = arr[idx].radius;
-    arr[idx].y = FX_MUL(a, b) + 0x66000;
+    arr[idx].y = FX_MUL(a, b) + FX32_CONST(102.0);
     if (arr[idx].radius > FX32_CONST(24)) {
         arr[idx].radius = arr[idx].radius - 0x10;
     }
-    arr[idx].heading += 0x200;
+    arr[idx].heading += DEG(2.8125);
 }
 
 void StaffRoll::FlyStarToTarget(int i) {
@@ -1155,7 +1155,7 @@ void StaffRoll::FlyStarToTarget(int i) {
     if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
         this->stars[i].step += 1;
         this->stars[i].delay = 0;
-        this->stars[i].heading = 0xc000;
+        this->stars[i].heading = DEG(270);
         this->stars[i].radius = FX32_CONST(32);
         this->stars[i].x = FX32_CONST(224);
         this->stars[i].y = FX32_CONST(70);
@@ -1165,13 +1165,13 @@ void StaffRoll::FlyStarToTarget(int i) {
     target = cstd::atan2(dy, dx);
     ang = this->stars[i].heading;
     if (target > ang) {
-        this->stars[i].heading += 0x80;
+        this->stars[i].heading += DEG(0.703125);
         if (target <= this->stars[i].heading)
             this->stars[i].heading = target;
     } else {
         if (ang <= target)
             return;
-        this->stars[i].heading -= 0x80;
+        this->stars[i].heading -= DEG(0.703125);
         if (this->stars[i].heading <= target)
             this->stars[i].heading = target;
     }
@@ -1238,20 +1238,20 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
         if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
             this->stars[i].phase += 1;
             this->stars[i].orbitTravel = 0;
-            this->stars[i].heading = 0xc000;
+            this->stars[i].heading = DEG(270);
             return;
         }
 
         target = cstd::atan2(dy, dx);
         ang = this->stars[i].heading;
         if (target > ang) {
-            this->stars[i].heading += 0x100;
+            this->stars[i].heading += DEG(1.40625);
             if (target <= this->stars[i].heading)
                 this->stars[i].heading = target;
         } else {
             if (ang <= target)
                 return;
-            this->stars[i].heading -= 0x100;
+            this->stars[i].heading -= DEG(1.40625);
             if (this->stars[i].heading <= target)
                 this->stars[i].heading = target;
         }
@@ -1262,13 +1262,13 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
     {
         short tv = FX_SinCosTable_[idx * 2 + 1];
         int spd = this->stars[i].radius;
-        this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+        this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
     }
     idx = this->stars[i].heading >> 4;
     {
         short tv = FX_SinCosTable_[idx * 2];
         int spd = this->stars[i].radius;
-        this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+        this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
     }
     this->stars[i].heading += this->stars[i].angSpeed;
     this->stars[i].orbitTravel += this->stars[i].angSpeed;
@@ -1304,13 +1304,13 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
         {
             short tv = FX_SinCosTable_[idx * 2 + 1];
             int spd = this->stars[i].radius;
-            this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+            this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
         }
         idx = this->stars[i].heading >> 4;
         {
             short tv = FX_SinCosTable_[idx * 2];
             int spd = this->stars[i].radius;
-            this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+            this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
         }
 
         this->stars[i].heading -= this->stars[i].angSpeed;
@@ -1349,7 +1349,7 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
 
     this->stars[i].flyTimer += 1;
     this->stars[i].x += this->stars[i].speed;
-    this->stars[i].speed += 0x300;
+    this->stars[i].speed += FX32_CONST(0.1875);
     if (this->stars[0].flyTimer < 112)
         return;
     {
@@ -1411,7 +1411,7 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
             if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
                 this->stars[idx].phase++;
                 this->stars[idx].orbitTravel = 0;
-                this->stars[idx].heading = 0xc000;
+                this->stars[idx].heading = DEG(270);
                 return;
             }
             {
@@ -1419,7 +1419,7 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
                 unsigned short cur = this->stars[idx].heading;
                 if (a > cur) {
                     unsigned short nv;
-                    this->stars[idx].heading += 0x100;
+                    this->stars[idx].heading += DEG(1.40625);
                     nv = this->stars[idx].heading;
                     if (a <= nv)
                         this->stars[idx].heading = a;
@@ -1427,7 +1427,7 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
                 }
                 if (cur > a) {
                     unsigned short nv2;
-                    this->stars[idx].heading -= 0x100;
+                    this->stars[idx].heading -= DEG(1.40625);
                     nv2 = this->stars[idx].heading;
                     if (nv2 <= a)
                         this->stars[idx].heading = a;
@@ -1445,13 +1445,13 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
         {
             tv = FX_SinCosTable_[idxa * 2 + 1];
             spd = this->stars[idx].radius;
-            this->stars[idx].x = FX_MUL(tv, spd) + 0x80000;
+            this->stars[idx].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
         }
         idxa = this->stars[idx].heading >> 4;
         {
             tv = FX_SinCosTable_[idxa * 2];
             spd = this->stars[idx].radius;
-            this->stars[idx].y = FX_MUL(tv, spd) + 0x60000;
+            this->stars[idx].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
         }
         this->stars[idx].heading -= this->stars[idx].angSpeed;
         this->stars[idx].orbitTravel += this->stars[idx].angSpeed;
@@ -1487,14 +1487,14 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         {
             short tv = FX_SinCosTable_[idx * 2 + 1];
             int spd = this->stars[i].radius;
-            this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+            this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
         }
 
         idx = this->stars[i].heading >> 4;
         {
             short tv = FX_SinCosTable_[idx * 2];
             int spd = this->stars[i].radius;
-            this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+            this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
         }
 
         this->stars[i].heading -= this->stars[i].angSpeed;
@@ -1535,11 +1535,11 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
     this->stars[i].x += this->stars[i].speed;
 
     if (this->CountUnlockedCharacters() == 3 && i == 2) {
-        this->stars[i].speed += 0x300;
+        this->stars[i].speed += FX32_CONST(0.1875);
     } else if (i == 0 || i == 3) {
-        this->stars[i].speed += 0x300;
+        this->stars[i].speed += FX32_CONST(0.1875);
     } else {
-        this->stars[i].speed -= 0x300;
+        this->stars[i].speed -= FX32_CONST(0.1875);
     }
 
     if (this->stars[0].flyTimer < 96)
@@ -1550,7 +1550,7 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         this->stars[i].loops = 0;
         this->stars[i].phase = 0;
         this->stars[i].radius = FX32_CONST(56);
-        this->stars[i].heading = 0x8000;
+        this->stars[i].heading = DEG(180);
         this->stars[i].delay = (u16)(sStarStep5ReturnOrder[i] << 6);
 
         if (this->CountUnlockedCharacters() == 3) {
@@ -1603,7 +1603,7 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
         if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
             this->stars[i].phase++;
             this->stars[i].orbitTravel = 0;
-            this->stars[i].heading = 0xc000;
+            this->stars[i].heading = DEG(270);
             return;
         }
 
@@ -1614,7 +1614,7 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
         }
         if (target > ang) {
             unsigned short nv;
-            this->stars[i].heading += 0x100;
+            this->stars[i].heading += DEG(1.40625);
             nv = this->stars[i].heading;
             if (target <= nv)
                 this->stars[i].heading = target;
@@ -1622,7 +1622,7 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
         }
         if (ang > target) {
             unsigned short nv2;
-            this->stars[i].heading -= 0x100;
+            this->stars[i].heading -= DEG(1.40625);
             nv2 = this->stars[i].heading;
             if (nv2 <= target)
                 this->stars[i].heading = target;
@@ -1635,14 +1635,14 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
     {
         short tv = FX_SinCosTable_[idx * 2 + 1];
         int spd = this->stars[i].radius;
-        this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+        this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
     }
 
     idx = this->stars[i].heading >> 4;
     {
         short tv = FX_SinCosTable_[idx * 2];
         int spd = this->stars[i].radius;
-        this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+        this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
     }
 
     this->stars[i].heading -= this->stars[i].angSpeed;
@@ -1685,14 +1685,14 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
         {
             short tv = FX_SinCosTable_[idx * 2 + 1];
             int spd = this->stars[i].radius;
-            this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+            this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
         }
 
         idx = this->stars[i].heading >> 4;
         {
             short tv = FX_SinCosTable_[idx * 2];
             int spd = this->stars[i].radius;
-            this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+            this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
         }
 
         this->stars[i].heading += this->stars[i].angSpeed;
@@ -1722,7 +1722,7 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
 
     this->stars[i].flyTimer++;
     this->stars[i].x += this->stars[i].speed;
-    this->stars[i].speed -= 0x300;
+    this->stars[i].speed -= FX32_CONST(0.1875);
 
     if (this->stars[0].flyTimer < 112)
         return;
@@ -1730,7 +1730,7 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
     {
         this->stars[i].step++;
         this->stars[i].radius = FX32_CONST(56);
-        this->stars[i].heading = 0x8000;
+        this->stars[i].heading = DEG(180);
         this->stars[i].phase = 0;
         this->stars[i].loops = 0;
         this->stars[i].delay = sStarStep3ReturnOrder[i] << 6;
@@ -1795,7 +1795,7 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
         if (dx >= -2 && dx <= 2 && dy >= -2 && dy <= 2) {
             this->stars[i].phase++;
             this->stars[i].orbitTravel = 0;
-            this->stars[i].heading = 0xc000;
+            this->stars[i].heading = DEG(270);
             return;
         }
 
@@ -1806,7 +1806,7 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
         }
         if (target > ang) {
             unsigned short nv;
-            this->stars[i].heading += 0x100;
+            this->stars[i].heading += DEG(1.40625);
             nv = this->stars[i].heading;
             if (target <= nv)
                 this->stars[i].heading = target;
@@ -1814,7 +1814,7 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
         }
         if (ang > target) {
             unsigned short nv2;
-            this->stars[i].heading -= 0x100;
+            this->stars[i].heading -= DEG(1.40625);
             nv2 = this->stars[i].heading;
             if (nv2 <= target)
                 this->stars[i].heading = target;
@@ -1827,14 +1827,14 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
     {
         short tv = FX_SinCosTable_[idx * 2 + 1];
         int spd = this->stars[i].radius;
-        this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+        this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
     }
 
     idx = this->stars[i].heading >> 4;
     {
         short tv = FX_SinCosTable_[idx * 2];
         int spd = this->stars[i].radius;
-        this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+        this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
     }
 
     this->stars[i].heading += this->stars[i].angSpeed;
@@ -1868,13 +1868,13 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
             idx = this->stars[i].heading >> 4;
             short tv = FX_SinCosTable_[idx * 2 + 1];
             int spd = this->stars[i].radius;
-            this->stars[i].x = FX_MUL(tv, spd) + 0x80000;
+            this->stars[i].x = FX_MUL(tv, spd) + FX32_CONST(128.0);
         }
         {
             idx = this->stars[i].heading >> 4;
             short tv = FX_SinCosTable_[idx * 2];
             int spd = this->stars[i].radius;
-            this->stars[i].y = FX_MUL(tv, spd) + 0x60000;
+            this->stars[i].y = FX_MUL(tv, spd) + FX32_CONST(96.0);
         }
 
         this->stars[i].heading += this->stars[i].angSpeed;
@@ -1907,9 +1907,9 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
     this->stars[i].flyTimer += 1;
     this->stars[i].x += this->stars[i].speed;
     if (i == 1 || i == 3) {
-        this->stars[i].speed += 0x300;
+        this->stars[i].speed += FX32_CONST(0.1875);
     } else {
-        this->stars[i].speed -= 0x300;
+        this->stars[i].speed -= FX32_CONST(0.1875);
     }
 
     if (this->stars[0].flyTimer < 96)
@@ -2755,8 +2755,8 @@ int daDemo_c::PlaceFromRecord(unsigned char *p) {
 
 void daDemo_c::SteerTowardPoint(struct Vector3 *v, int amt) {
     Matrix4x3 *m;
-    ApproachAngle(&this->mAngle.x, Vec3_VertAngle((&this->mPos), v), amt, 0x4000, 0);
-    ApproachAngle(&this->mAngle.y, Vec3_HorzAngle((&this->mPos), v), amt, 0x4000, 0);
+    ApproachAngle(&this->mAngle.x, Vec3_VertAngle((&this->mPos), v), amt, DEG(90), 0);
+    ApproachAngle(&this->mAngle.y, Vec3_HorzAngle((&this->mPos), v), amt, DEG(90), 0);
     m = &this->mAnmModel->mat4x3;
     this->mSpeed.x = FX_MUL(this->mMagnitude, m->r.m[2][0]);
     this->mSpeed.y = FX_MUL(this->mMagnitude, m->r.m[2][1]);
@@ -2880,7 +2880,7 @@ int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     int t;
     if (a != 0 && sel == gKuppaScriptFrame) {
         Vector3 *p = ((simpleModel_c *)this->mModel)->mScale;
-        p->x = -0x5d00;
+        p->x = -FX32_CONST(5.8125);
         p->y = FX32_CONST(1.5);
         p->z = -FX32_CONST(22);
         this->mAngle.x = 0;
@@ -2930,11 +2930,11 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     /* First call stores each view-space endpoint and registers ~Vector3(). */
     static Vector3 sViewStart(0x2800, 0xfffee900, -FX32_CONST(4.125));
     static Vector3 sViewEnd(0x3300, 0xfffee900, -FX32_CONST(5.875));
-    static Vector3 sViewIdle(0x4c00, -FX32_CONST(15.125), -0xff00);
+    static Vector3 sViewIdle(0x4c00, -FX32_CONST(15.125), -FX32_CONST(15.9375));
 
     if (f1 != 0) {
         base = &sViewStart;
-        scale = 0x1000;
+        scale = FX32_CONST(1.0);
     } else {
         base = &sViewIdle;
         scale = 0;
@@ -2982,7 +2982,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
             {
                 short ang = ((dActor_c *)gPlayers[idx])->mAngle.y;
 
-                Vec3_RotateYAndTranslate(&this->mPos, &cam->pos, (ang + 0x8000), &v);
+                Vec3_RotateYAndTranslate(&this->mPos, &cam->pos, (ang + DEG(180)), &v);
             }
         }
 
@@ -3014,7 +3014,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
 
             state = *&this->mPhase;
             if (state < 0xa9) {
-                UpdateAngle(this->mPrevAngle.y, 0x1800, 0x1e, 0x4000);
+                UpdateAngle(this->mPrevAngle.y, DEG(33.75), 0x1e, DEG(90));
             }
             ApproachLinear(this->mPrevAngle.x, -0x3000, 0x70);
         }
@@ -3062,9 +3062,9 @@ int daDemo_c::UpdateOrbit(void *unused, int mode) {
         this->mPrevAngle.y += 0x200;
         ApproachAsymptotic(&this->mMagnitude, 0x64000, 0x7a, 0x7fffffff);
 
-        this->mAngle.x = cstd::atan2(this->mPos.y - 0x190000, 0xc8000);
+        this->mAngle.x = cstd::atan2(this->mPos.y - FX32_CONST(400.0), 0xc8000);
 
-        ApproachAngle(&this->mAngle.y, (short)(this->mPrevAngle.y + 0x8000), 4, 0x4000, 0);
+        ApproachAngle(&this->mAngle.y, (short)(this->mPrevAngle.y + 0x8000), 4, DEG(90), 0);
 
         sOrbitOffset[2] = this->mMagnitude;
         v.x = sOrbitCenter[0];
@@ -3080,7 +3080,7 @@ int daDemo_c::UpdateOrbit(void *unused, int mode) {
         this->mPos.y += FX_MUL(t, 0x96000);
 
         this->mPhase += this->mPhaseStep;
-        ApproachAngle(&this->mPhaseStep, 0x200, 0x14, 0x4000, 0);
+        ApproachAngle(&this->mPhaseStep, DEG(2.8125), 0x14, DEG(90), 0);
 
         this->mPos.x += this->mRate;
         ApproachAsymptotic(&this->mRate, 0, 0xcc, 0x7fffffff);

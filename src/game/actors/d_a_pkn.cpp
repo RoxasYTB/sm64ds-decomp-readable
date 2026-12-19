@@ -503,7 +503,7 @@ void daPkn_c::StateShrink()
     scale = mScale.x;
     if (mStateTimer == 0) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_SMALL, &mCamSpacePos);
-        scale = 0x1000;
+        scale = FX32_CONST(1.0);
     }
 
     mParticleHandle = Particle::System::New(mParticleHandle, kPtclPiranhaDeathSmokeA, mPos.x,
@@ -727,15 +727,15 @@ void daPkn_c::UpdatePose()
         if (d < 0)
             d = -d;
         scale = ((d << 12) / 10) + 0x400;
-        if (scale < 0x800)
-            scale = 0x800;
+        if (scale < FX32_CONST(0.5))
+            scale = FX32_CONST(0.5);
         mBubbleScale.x = scale;
         mBubbleScale.y = scale;
         mBubbleScale.z = scale;
     }
 
     bubblePos.x += FX_SinIdx((u16)mAngle.y >> 4) * 0xe0;
-    scale = scale - 0xc00;
+    scale = scale - FX32_CONST(0.75);
     bubblePos.z += FX_CosIdx((u16)mAngle.y >> 4) * 0xe0;
     bubblePos.y += scale * 0x18 + 0x38000;
 

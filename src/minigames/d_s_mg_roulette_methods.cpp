@@ -607,7 +607,7 @@ void dScMgRoulette_c::StartRound(int /* arg */) {
 
     sRouletteLandedRacer = 0;
     mCameraPreset = 0;
-    mUnusedScale = 0x100;
+    mUnusedScale = FX32_CONST(0.0625);
     mUnusedTimer = 0;
     mUnusedByteA = 0;
     mUnusedByteB = 0;
@@ -1031,13 +1031,13 @@ int RouletteBoard_FreeModels(RouletteBoard *res) {
 }
 
 void RouletteBoard_StartSpin(RouletteBoard *board) {
-    board->mBallRadius = 0x4200;
+    board->mBallRadius = FX32_CONST(4.125);
     board->mBallRadiusVel = 0;
     board->mOrbitAngle = 0;
     board->mBoardAngle = 0;
-    board->mAngleStep = 0x400;
+    board->mAngleStep = DEG(5.625);
     board->mBoardSpin = -0x200;
-    board->mSpinSpeed = RAND_FX() + 0x2000;
+    board->mSpinSpeed = RAND_FX() + FX32_CONST(2.0);
     board->mBraking = 0;
     RouletteBoard_SetStateSpin(board);
 }
@@ -1063,8 +1063,8 @@ void RouletteBoard::StateSpin() {
     mBallRadius += mBallRadiusVel;
 
     int radius = mBallRadius;
-    if (radius > 0x4200) {
-        radius = 0x4200;
+    if (radius > FX32_CONST(4.125)) {
+        radius = FX32_CONST(4.125);
         mBallRadius = radius;
         mBallRadiusVel = 0;
     } else if (radius < FX32_CONST(2.75)) {
@@ -1089,7 +1089,7 @@ void RouletteBoard::StateSpin() {
 
     Vector3 ballPos;
     ballPos.x = FX_MUL(dist, val1);
-    ballPos.y = FX_MUL(dist, 0x400) + 0x780;
+    ballPos.y = FX_MUL(dist, 0x400) + FX32_CONST(0.46875);
     ballPos.z = FX_MUL(dist, val0);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, ballPos.x, ballPos.y, ballPos.z);
 
@@ -1131,8 +1131,8 @@ void RouletteBoard::StateSlow() {
     if (mBallRadius > FX32_CONST(2.75)) {
         mBallRadius = FX32_CONST(2.75);
         mBallRadiusVel = 0;
-    } else if (mBallRadius < 0x1600) {
-        mBallRadius = 0x1600;
+    } else if (mBallRadius < FX32_CONST(1.375)) {
+        mBallRadius = FX32_CONST(1.375);
         mBallRadiusVel = 0;
     }
 
@@ -1185,7 +1185,7 @@ void RouletteBoard::StateSlow() {
     t1 = FX_SinIdx(angidx);
 
     x = FX_MUL(mBallRadius, t0);
-    y = FX_MUL(mBallRadius, 0x400) + 0x780 + extra;
+    y = FX_MUL(mBallRadius, 0x400) + FX32_CONST(0.46875) + extra;
     z = FX_MUL(mBallRadius, t1);
     ballPos.x = x;
     ballPos.y = y;

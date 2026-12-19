@@ -82,14 +82,14 @@ int daObjCtMecha03_c::InitResources() {
 
     mSwingDir = 1;
     mSwingAccel = sTTCPendulumInitialAccels[gLevelEntryBand];
-    mSwingAngle = 0x1964;
+    mSwingAngle = DEG(35.706);
     mAngle.z = mSwingAngle;
 
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
     kcl = dBgW_Kc::LoadFile(gCtMechaObj03CollisionFile);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha03Clps);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjCtMecha03Clps);
 
     mMeshCollider.SetClipRadius(FX32_CONST(768));
     mMeshCollider.SetClipOffsetY(-FX32_CONST(512));

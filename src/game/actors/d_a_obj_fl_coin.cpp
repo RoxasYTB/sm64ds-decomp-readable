@@ -157,7 +157,7 @@ int daObjFl_Puzzle_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlCoinModelFiles[mType]), 1, -1);
     UpdateModelMatrix();
     UpdateClsnMatrix();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gFl1400CollisionFile), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gFl1400CollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           sFlCoinClpsBlock);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mStepScript = sFlPuzzleStepScripts[mType];

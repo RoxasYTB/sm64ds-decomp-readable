@@ -710,7 +710,7 @@ void dScMgCurling2_c::DragUpdate() {
             u16 a = mThrowAngle;
 
             if (a <= 0x8000 && a >= 0x4000) {
-                mThrowAngle = 0x8000;
+                mThrowAngle = DEG(180);
             } else if (a <= 0x4000) {
                 mThrowAngle = 0;
             }
@@ -760,7 +760,7 @@ void dScMgCurling2_c::DragBegin() {
     mGrabOffsetX = x << 0xc;
     mGrabOffsetY = y << 0xc;
     mDragState = CURLING2_DRAG_UPDATE;
-    mThrowAngle = 0xc000;
+    mThrowAngle = DEG(270);
 
     if (sndCooldown == 0) {
         PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mDragX);
@@ -1093,11 +1093,11 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     zi = z >> 12;
 
     if (xi + 0xc >= 0x100) {
-        mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
+        mStone[stoneIndex].angle = DEG(180) - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = FX32_CONST(244);
         PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     } else if (xi - 0xc < 0) {
-        mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
+        mStone[stoneIndex].angle = DEG(180) - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = FX32_CONST(12);
         PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     }
@@ -1161,9 +1161,9 @@ void dScMgCurling2_c::StoneWait(int idx) {
 
     if (mThrowAngle < 0x9800u || mThrowAngle > 0xe800u) {
         if (mThrowAngle >= 0x4000u && mThrowAngle <= 0x9800u) {
-            mThrowAngle = 0x9800;
+            mThrowAngle = DEG(213.75);
         } else {
-            mThrowAngle = 0xe800;
+            mThrowAngle = DEG(326.25);
         }
         mStone[idx].angle = mThrowAngle;
     }

@@ -496,9 +496,9 @@ int daEykn_c::St_Attack_Main()
 
     Vec3_HorzAngle(&mPos, &target1);
     ang = Vec3_VertAngle(&mPos, &target1);
-    UpdateAngle(mAngle.x, ang, 2, 0x320);
+    UpdateAngle(mAngle.x, ang, 2, DEG(4.395));
     ang = Vec3_HorzAngle(&mPos, &target1);
-    UpdateAngle(mAngle.y, ang, 2, 0x8fc);
+    UpdateAngle(mAngle.y, ang, 2, DEG(12.634));
 
     if ((s16)(mAngle.y - mTurnRefAngleY) == 0) {
         if (DecIfAbove0_Byte(&mShotTimer) == 0 && StartEyeAnim() != 0)
@@ -529,7 +529,7 @@ int daEykn_c::St_Attack_Main()
             int param;
 
             px = mPos.x;
-            scale = 0x50000;
+            scale = FX32_CONST(80.0);
             pos.x = px;
             pos.y = mPos.y;
             pz = mPos.z;
@@ -716,7 +716,7 @@ s32 daEykn_c::InitResources()
         dActor_c::mScale.x = FX32_ONE;
         dActor_c::mScale.y = FX32_ONE;
         dActor_c::mScale.z = FX32_ONE;
-        mScale = 0x1000;
+        mScale = FX32_CONST(1.0);
     } else {
         if (IsActorID(this, kBigMrI)) {
             Vector3 v;
@@ -727,7 +727,7 @@ s32 daEykn_c::InitResources()
             dActor_c::mScale.x = FX32_CONST(2);
             dActor_c::mScale.y = FX32_CONST(2);
             dActor_c::mScale.z = FX32_CONST(2);
-            mScale = 0x2000;
+            mScale = FX32_CONST(2.0);
             {
                 unsigned char starID = (param1 & 0xf);
                 mStarTrackID = TrackStar(starID, 2);

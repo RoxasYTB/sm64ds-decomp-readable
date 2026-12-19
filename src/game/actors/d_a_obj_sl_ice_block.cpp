@@ -121,7 +121,7 @@ int daObjSlIceBlock_c::InitResources() {
             return 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
+        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, FX32_CONST(1.0), mAngle.y,
                               sObjSlIceBlockClps);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
         mMeshCollider.edgeContacts = false;

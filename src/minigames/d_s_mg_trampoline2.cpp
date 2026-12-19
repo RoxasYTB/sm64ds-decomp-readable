@@ -249,7 +249,7 @@ s32 dScMgTrampoline2_c::InitResources() {
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
     this->mCameras[0].mPos.z = fov;
-    this->mCameras[0].mFovAngle = 0x400;
+    this->mCameras[0].mFovAngle = DEG(5.625);
     Camera_UpdateMatrices(&mCameras[0]);
     this->mCameras[1].mLookAt.x = 0;
     this->mCameras[1].mLookAt.y = FX32_CONST(130);
@@ -257,7 +257,7 @@ s32 dScMgTrampoline2_c::InitResources() {
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
     this->mCameras[1].mPos.z = fov;
-    this->mCameras[1].mFovAngle = 0x400;
+    this->mCameras[1].mFovAngle = DEG(5.625);
     Camera_UpdateMatrices(&mCameras[1]);
     if (Trmp2Mario_InitPool(mMarios, 5) == 0)
         return 0;
@@ -372,7 +372,7 @@ void dScMgTrampoline2_c::StateIntro() {
         mTouch.x = (mixRaw >> 12);
         mTouch.y = sTrmpStartTouchY;
 
-        mTouch.y += ((RAND_FX() - 0x800) << 2) >> 12;
+        mTouch.y += ((RAND_FX() - FX32_CONST(0.5)) << 2) >> 12;
 
         Mg_DrawLine(old9c, old9e, mTouch.x, mTouch.y, 2, 0xc);
 
@@ -709,7 +709,7 @@ void dScMgTrampoline2_c::SpawnWave() {
         up.y = FX32_ONE;
         up.z = 0;
         if (kind >= 5 || ((kind & 1) != 0 && (faces[i] == 8 || faces[i] == 5))) {
-            Vec3_RotateZ(&up, 0x4000);
+            Vec3_RotateZ(&up, DEG(90));
         }
 
         variant = 1;
@@ -753,7 +753,7 @@ s32 dScMgTrampoline2_c::Render() {
     m.x = 0;
     m.y = 0;
     m.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&m, -0x4000);
+    Vec3_RotateX(&m, -DEG(90));
 
     G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -1080,10 +1080,10 @@ void Trmp2Spinner_Init(void *r0, int value) {
     spinner->mModel.SetEmissionColor(sTrmp2SpinnerColors[idx]);
     int scale = value * 0xA00;
     spinner->mLifeTimer = 240;
-    if (scale > 0x4000) {
-        scale = 0x4000;
+    if (scale > FX32_CONST(4.0)) {
+        scale = FX32_CONST(4.0);
     }
-    int size = scale + 0x4000;
+    int size = scale + FX32_CONST(4.0);
     spinner->mScale.x = size;
     spinner->mScale.y = size;
     spinner->mScale.z = size;
@@ -1093,7 +1093,7 @@ void Trmp2Spinner_Init(void *r0, int value) {
     spinner->mVel.x = -FX32_CONST(1.75);
     spinner->mVel.y = -FX32_CONST(1.75);
     spinner->mVel.z = 0;
-    spinner->mPos.x += (RAND_FX() - 0x800) * 0x40;
+    spinner->mPos.x += (RAND_FX() - FX32_CONST(0.5)) * 0x40;
     spinner->mVel.x -= RAND_FX() >> 1;
     spinner->mVel.y -= RAND_FX() >> 1;
     spinner->mModel.SetDiffuseColor(0);
@@ -1102,7 +1102,7 @@ void Trmp2Spinner_Init(void *r0, int value) {
 
 void Trmp2Spinner_Update(char *raw) {
     ApproachLinear2(SPINNER(raw)->mLifeTimer, 0, 1);
-    SPINNER(raw)->mAngleZ += 0x400;
+    SPINNER(raw)->mAngleZ += DEG(5.625);
     VEC_Add(&SPINNER(raw)->mPos, &SPINNER(raw)->mVel, &SPINNER(raw)->mPos);
 }
 

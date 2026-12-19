@@ -327,7 +327,7 @@ int daPgRcer_c::StatePrepareForRace() {
         }
         break;
     case PREPARE_STEP_TURN_TO_START:
-        UpdateAngle(mPrevAngle.y, mTargetAngY, 2, 0x800);
+        UpdateAngle(mPrevAngle.y, mTargetAngY, 2, DEG(11.25));
         mAngle.y = mPrevAngle.y;
         UpdatePos(&mdCcAc_c);
         UpdateFloorAndWalls(&mWithMeshClsn);
@@ -627,7 +627,7 @@ void daPgRcer_c::AdvancePathNode() {
 }
 
 int daPgRcer_c::FollowPath() {
-    UpdateAngle(mPrevAngle.y, mTargetAngY, 2, 0x600);
+    UpdateAngle(mPrevAngle.y, mTargetAngY, 2, DEG(8.4375));
     int n = mPathNodeIndex;
     if (n >= (int)mPath.NumNodes() - 2) {
         mAngle.y = mPrevAngle.y;

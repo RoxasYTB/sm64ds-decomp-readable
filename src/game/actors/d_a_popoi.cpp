@@ -134,7 +134,7 @@ int daPopoi_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPopoiAttackAnimationFile);
     dExtFrameCtrl_c::LoadFile(gPopoiMove1AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(30);
     mdCcAc_c.Init(this, FX32_CONST(82), FX32_CONST(82), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     v.x = sPopoiSensorOffset.x;
@@ -651,7 +651,7 @@ int daPopoi_c::IsBlockedAhead() {
         dir.y = 0;
         dir.z = FX32_CONST(44);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, 0x3000);
+        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, DEG(67.5));
         MTX_MultVec43(&dir, &gScratchMtx, &out);
         {
             int sx = start.x;

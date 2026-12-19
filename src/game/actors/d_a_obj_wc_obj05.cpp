@@ -84,7 +84,7 @@ s32 daObjWc_Obj05_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *mc = dBgW_Kc::LoadFile(gWcObj05CollisionFile);
-    mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, sObjWcObj05Clps);
+    mMeshCollider.SetFile(mc, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjWcObj05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mPrevPlayerOnTop = 0;

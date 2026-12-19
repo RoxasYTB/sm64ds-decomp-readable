@@ -188,7 +188,7 @@ void daBtfly_c::State6()
     if (mStateTimer <= 20)
         return;
     mScale += 0x40;
-    if (mScale < 0x800)
+    if (mScale < FX32_CONST(0.5))
         return;
     SetRanges(FX32_CONST(50), FX32_CONST(50), FX32_CONST(4096), FX32_CONST(800));
     mFlutterPhase = 0;
@@ -498,7 +498,7 @@ int daBtfly_c::InitResources()
     u32 rem = (u32)r % (u32)fc;
     mAnmModel.currFrame = (rem << 16) >> 4;
 
-    mScale = 0x1000;
+    mScale = FX32_CONST(1.0);
     s32 spd = mScale;
     dActor_c::mScale.x = spd;
     dActor_c::mScale.y = spd;

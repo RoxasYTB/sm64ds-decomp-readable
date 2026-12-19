@@ -113,7 +113,7 @@ s32 daObjBk_Dossunbar_c::InitResources() {
     KCL_File *kclFile =
         dBgW_Kc::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + j));
     (&mMeshCollider)
-        ->dBgW_KcMbg::SetFile((kclFile), *(&mClsnMat), 0x1000, mAngle.y,
+        ->dBgW_KcMbg::SetFile((kclFile), *(&mClsnMat), FX32_CONST(1.0), mAngle.y,
                               *(CLPS_Block *)(*(void **)((char *)&sBkDossunbarFiles[2] + j)));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
 

@@ -95,7 +95,7 @@ int daObjPushblock_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     kcl = dBgW_Kc::LoadFile(gObjPushblockCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gPushblockClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, gPushblockClps);
 
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);

@@ -327,7 +327,7 @@ s32 dScMgTrampoline_c::InitResources() {
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
     this->mCameras[0].mPos.z = fov;
-    this->mCameras[0].mFovAngle = 0x400;
+    this->mCameras[0].mFovAngle = DEG(5.625);
     Camera_UpdateMatrices(&mCameras[0]);
     this->mCameras[1].mLookAt.x = 0;
     this->mCameras[1].mLookAt.y = FX32_CONST(130);
@@ -335,7 +335,7 @@ s32 dScMgTrampoline_c::InitResources() {
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
     this->mCameras[1].mPos.z = fov;
-    this->mCameras[1].mFovAngle = 0x400;
+    this->mCameras[1].mFovAngle = DEG(5.625);
     Camera_UpdateMatrices(&mCameras[1]);
     if (Trmp3DMario_InitPool((unsigned char *)mMarios, 4) == 0)
         return 0;
@@ -466,7 +466,7 @@ void dScMgTrampoline_c::StateIntro() {
         mTouch.x = (s16)(penX >> 12);
         mTouch.y = sTrmpStartTouchY;
 
-        mTouch.y += ((RAND_FX() - 0x800) << 2) >> 12;
+        mTouch.y += ((RAND_FX() - FX32_CONST(0.5)) << 2) >> 12;
 
         Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
 
@@ -493,7 +493,7 @@ void dScMgTrampoline_c::UpdateScroll() {
         mLevel = level;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
-        if (mScrollTargetY < 0x50) {
+        if (mScrollTargetY < DEG(0.44)) {
             mScrollHoldTimer = 120;
             Sound::PlayBank2_2D(NCS_SE_MGS_TGRNDUP);
         }
@@ -765,7 +765,7 @@ int dScMgTrampoline_c::OnGraphCallback2() {
             G2_SetBG2Offset(0, mScrollY + mScrollOffsetY);
         } else {
             gMainScreenLayers |= DISPLAY_LAYER_BG3;
-            SetBg2Offset(0, mScrollY + 0xc0 + mScrollOffsetY + Mg_GetTopScreenYOffset());
+            SetBg2Offset(0, mScrollY + DEG(1.0546875) + mScrollOffsetY + Mg_GetTopScreenYOffset());
             G2_SetBG2Offset(0, mScrollY + 0xc0 + mScrollOffsetY + Mg_GetTopScreenYOffset());
         }
     }
@@ -1029,7 +1029,7 @@ void TrmpScorePopup::Update() {
     }
     x += speed.x;
     ApproachLinear(y, targetY, 0x1800);
-    speed.Scale(0xf00);
+    speed.Scale(FX32_CONST(0.9375));
 }
 
 void TrmpScorePopup::Render() {

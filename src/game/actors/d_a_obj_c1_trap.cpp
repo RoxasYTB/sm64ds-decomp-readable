@@ -178,7 +178,7 @@ int daObjC1_Trap_c::InitResources() {
     mDoorModel.SetFile(dExtSimpleModel_c::LoadFile(gC1TrapModelFile), 1, -1);
     UpdateModelTransform();
     UpdateCollisionTransform();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gC1TrapCollisionFile), mDoorMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gC1TrapCollisionFile), mDoorMat, FX32_CONST(1.0), mAngle.y,
                           sObjC1TrapClps);
     mMeshCollider.SetStoodOnCallback(daObjC1_Trap_c::StoodOnCallback);
     mMeshCollider.Enable(this);

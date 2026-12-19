@@ -178,7 +178,7 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
     clsn = mPlankClsn;
     for (; j < 5; ++j) {
         modelDst->mat4x3 = *sourceMat;
-        clsn->SetFile(dBgW_Kc::LoadFile(*clsnResource->clsnFile), mPlatformMat, 0x1000, mAngle.y,
+        clsn->SetFile(dBgW_Kc::LoadFile(*clsnResource->clsnFile), mPlatformMat, FX32_CONST(1.0), mAngle.y,
                       *clsnResource->clps);
         if (j == mActivePlank)
             clsn->Enable(this);

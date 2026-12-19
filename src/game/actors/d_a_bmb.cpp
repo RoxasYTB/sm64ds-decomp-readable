@@ -183,7 +183,7 @@ int daBmb_c::InitResources()
         return 0;
 
     mVariant = (unsigned char)(param1 & 7);
-    mNoticeAngle = 0x2000;
+    mNoticeAngle = DEG(45);
     BeginWalk();
     mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0xa6d380);
     mTerminalVelocity = -FX32_CONST(55);

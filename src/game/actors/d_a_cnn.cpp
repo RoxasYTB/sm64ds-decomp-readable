@@ -143,7 +143,7 @@ int daCnn_c::InitResources() {
     if (mVariant != 2) {
         if (mVariant == 1)
             mAngle.x = 0x2000;
-        mTargetPitch = 0x2000;
+        mTargetPitch = DEG(45);
         mTargetAngleY = mAngle.y;
         mState = STATE_AIM;
         PickNextAim();
@@ -151,7 +151,7 @@ int daCnn_c::InitResources() {
     } else {
         mPos.y -= FX32_CONST(400);
         mTargetAngleY = mAngle.z;
-        mTargetPitch = 0x2000;
+        mTargetPitch = DEG(45);
         mState = STATE_WAIT_FOR_RIDER;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
@@ -200,9 +200,9 @@ void daCnn_c::PickNextAim() {
     mTargetPitch = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) + 0x1000);
     angleY = mAngle.y;
     do {
-        mTargetAngleY = (mHomeAngleY + 0xe000 +
+        mTargetAngleY = (mHomeAngleY + DEG(315) +
                          ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0x3fff));
-    } while (AngleDiff(angleY, mTargetAngleY) < 0x800);
+    } while (AngleDiff(angleY, mTargetAngleY) < DEG(11.25));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -274,7 +274,7 @@ void daCnn_c::StateFire() {
             dActor_c *spawned = dActor_c::Spawn(kWaterBombActorID, 3, pos, 0, mAreaId, -1);
             const s16 *table = FX_SinCosTable_;
             s16 pitch = mPrevAngle.x;
-            int up = (s16)(0x4000 - pitch);
+            int up = (s16)(DEG(90) - pitch);
             int i = (u16)up >> 4;
             int sine = table[i * 2];
             sinCos = table;
@@ -329,14 +329,14 @@ void daCnn_c::StateFire() {
                               (const Vector3_16f *)(&rot), 0);
 
         Sound::PlayBank3(NCS_SE_SCT_TAIHOU, mCamSpacePos);
-        mRecoilSpeed = -0x1800;
+        mRecoilSpeed = -FX32_CONST(1.5);
         return;
     }
 
     mRecoil += mRecoilSpeed;
-    mRecoilSpeed += 0xc00;
-    if (mRecoilSpeed >= 0x800)
-        mRecoilSpeed = 0x800;
+    mRecoilSpeed += FX32_CONST(0.75);
+    if (mRecoilSpeed >= FX32_CONST(0.5))
+        mRecoilSpeed = FX32_CONST(0.5);
     if (mRecoil >= 0) {
         mRecoilSpeed = 0;
         mRecoil = mRecoilSpeed;
@@ -455,7 +455,7 @@ void daCnn_c::StateLoad() {
         break;
 
     case LOAD_STEP_WAIT_FOR_SHOT:
-        mAngle.y = GetAngleToCamera(mPlayer->mPlayerNo) + 0x4000;
+        mAngle.y = GetAngleToCamera(mPlayer->mPlayerNo) + DEG(90);
         if (!mPlayer->IsBeingShotOutOfCannon())
             break;
         mLoadStep++;

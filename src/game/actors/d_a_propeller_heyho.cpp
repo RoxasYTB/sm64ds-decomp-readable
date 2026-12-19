@@ -404,12 +404,12 @@ int daPropeller_Heyho_c::St_Wander_Main() {
         if (this->mStateTimer < 20)
             this->mStateTimer = 20;
     }
-    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 0xa, 0x200, 0x100);
+    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
 
     ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), 0x100);
 
-    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, 0x100,
-                  0x50);
+    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, DEG(1.40625),
+                  DEG(0.44));
 
     in.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
@@ -511,15 +511,15 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     vc.z = vb.z;
 
     this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &vc);
-    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 1, 0x500, 0x500);
+    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 1, DEG(7.03125), DEG(7.03125));
 
     vd.x = vb.x;
     vd.y = vb.y;
     vd.z = vb.z;
-    ApproachAngle(&this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &vd), 1, 0x500, 0x500);
+    ApproachAngle(&this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &vd), 1, DEG(7.03125), DEG(7.03125));
 
-    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, 0x100,
-                  0x50);
+    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, DEG(1.40625),
+                  DEG(0.44));
 
     vin.z = FX32_CONST(15);
     Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
@@ -605,8 +605,8 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     s16 half;
     s32 z;
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0x100, 0x1000, 0x1000);
-    ApproachAngle(&mPrevAngle.z, 0, 0x100, 0x1000, 0x1000);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, DEG(1.40625), DEG(22.5), DEG(22.5));
+    ApproachAngle(&mPrevAngle.z, 0, DEG(1.40625), DEG(22.5), DEG(22.5));
 
     if (mAnmModel.dExtFrameCtrl_c::Finished()) {
         if (mStateStep == 0) {
@@ -683,7 +683,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
         aim.z = tz;
     }
     vAngle = Vec3_VertAngle(&mPos, &aim);
-    ApproachAngle(&mPrevAngle.x, vAngle, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.x, vAngle, 0xa, DEG(2.8125), DEG(1.40625));
 
     v.z = FX32_CONST(17);
     if (mPos.y <= abovePlayer.y + 0x5000 || mPos.y <= player->mPos.y + 0x5000 ||
@@ -693,7 +693,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     }
 
     half = (mPrevAngle.y - mTargetAngY) / 2;
-    ApproachAngle(&mPrevAngle.z, half, 0xa, 0x100, 0x50);
+    ApproachAngle(&mPrevAngle.z, half, 0xa, DEG(1.40625), DEG(0.44));
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
@@ -774,7 +774,7 @@ int daPropeller_Heyho_c::St_Fire_Main() {
             target.z = posbuf.z;
             mTargetAngY = Vec3_HorzAngle(&mPos, &target);
         }
-        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x400, 0x200);
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(5.625), DEG(2.8125));
     }
 
     if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(kFireFrame) != 0) {
@@ -836,7 +836,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
         this->mParticle1 =
             Particle::System::NewCleanParticle(this->mParticle1, kPtclDeathB, v.x, v.y, v.z, 0);
     }
-    ApproachAngle(&this->mAngle.x, -0x4000, 0xa, 0x200, 0x100);
+    ApproachAngle(&this->mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
     ApproachLinear(this->mAngle.x, -0x4000, 0x200);
     if (this->mStateTimer == 0)
         this->DefeatIntoCoins();

@@ -68,7 +68,7 @@ s32 daObjMc_Metalnet_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gMcMetalnetCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjMcMetalnetClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjMcMetalnetClps);
 
     if ((param1 & 0xff) == 0xff) {
         if (!IsVsMode() && (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) != 0)

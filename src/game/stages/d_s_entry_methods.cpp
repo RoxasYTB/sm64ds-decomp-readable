@@ -1886,7 +1886,7 @@ void dScEntry_c::RenderRecruitText() {
         do {
             int y;
 
-            if (ang >= 0 && ang < 0x10000) {
+            if (ang >= 0 && ang < DEG(360)) {
                 flag = true;
                 y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> 10) + 28;
             } else {
@@ -1899,7 +1899,7 @@ void dScEntry_c::RenderRecruitText() {
                 break;
 
             attr += 1;
-            ang -= 0x2000;
+            ang -= DEG(45);
         } while (1);
 
         mWaiting.wavePhase += 0x800;

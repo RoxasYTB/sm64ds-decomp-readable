@@ -119,7 +119,7 @@ void daBook_c::AimAtPlayer() {
     Vec3_Sub(&toPlayer, &target, &mPos);
     mAimYaw = cstd::atan2(toPlayer.x, toPlayer.z);
     mAimPitch = cstd::atan2(toPlayer.y, Vec3_HorzLen(&toPlayer));
-    mAimRoll = 0x4000;
+    mAimRoll = DEG(90);
 }
 
 /* BOOK_SWITCH, wrong book pushed: fires a SHOOT_BOOK from beside the partner,
@@ -736,7 +736,7 @@ int daBook_c::InitResources() {
     mShadowMat = IDENTITY_MATRIX4X3;
     mUsesAnmModel = 0;
     mAngle.y += 0x8000;
-    mUniformScale = 0x800;
+    mUniformScale = FX32_CONST(0.5);
 
     if (IsActorID(this, kShootBookActorId)) {
         mKind = KIND_FLYING_BOOK;

@@ -387,7 +387,7 @@ int daObjMarioCap_c::InitResources()
     /* Remember where the cap was placed. */
     mHomePos = mPos;
 
-    mVertAccel = -0x1000;       /* gravity: -1 unit a frame each frame */
+    mVertAccel = -FX32_CONST(1.0);       /* gravity: -1 unit a frame each frame */
     mTerminalVelocity = -FX32_CONST(30);     /* -30 units a frame */
 
     /* Per type: the state record to enter (see the banner), the icon kind and
@@ -514,7 +514,7 @@ int daObjMarioCap_c::Behavior()
             mScale.y = 0;
             mScale.z = 0;
             mDormant = 0;
-            mPopScale = 0x2000;     /* 2.0 */
+            mPopScale = FX32_CONST(2.0);     /* 2.0 */
             mPopIn = 1;
             mSpeed.y = FX32_CONST(15); /* 15 units a frame, upward */
             SmallPoofDust();
@@ -586,7 +586,7 @@ int daObjMarioCap_c::Render()
 {
     if (IsInYoshiMouth(this))
         return 1;
-    if (mDormant == 1 || mScale.x < 0x100)
+    if (mDormant == 1 || mScale.x < FX32_CONST(0.0625))
         return 1;
 
     int t = mType;
@@ -719,7 +719,7 @@ void daObjMarioCap_c::UpdateMatrix()
             return;
     }
 
-    if (mScale.x < 0x500)
+    if (mScale.x < FX32_CONST(0.3125))
         return;
 
     {
@@ -1011,8 +1011,8 @@ int daObjMarioCap_c::Slide()
                  FX32_CONST(8));
     pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
     roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - 0x4000);
-    UpdateAngle(mAngle.x, pitch, 4, 0x1000);
-    UpdateAngle(mAngle.z, roll, 4, 0x1000);
+    UpdateAngle(mAngle.x, pitch, 4, DEG(22.5));
+    UpdateAngle(mAngle.z, roll, 4, DEG(22.5));
     return 1;
 }
 

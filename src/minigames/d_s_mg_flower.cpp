@@ -100,7 +100,7 @@ void dScMgFlower_c::UpdatePetals() {
         }
         if (i == mHeldPetal)
             continue;
-        mPetals[i].fallSpeed += 0x100;
+        mPetals[i].fallSpeed += FX32_CONST(0.0625);
         if (mPetals[i].fallSpeed >= FX32_CONST(4))
             mPetals[i].fallSpeed = FX32_CONST(4);
         mPetals[i].pos.x += mPetals[i].driftX;
@@ -211,7 +211,7 @@ void dScMgFlower_c::StartRound(int /* arg */) {
 s32 dScMgFlower_c::Render() {
     int i;
 
-    mBgScrollPhase += 0xc0;
+    mBgScrollPhase += DEG(1.0546875);
     {
         int off = (FX_SinIdx(mBgScrollPhase >> 4) + 0x80) / 0x100;
         SetSubBg2Offset(off, off + 8);
@@ -231,7 +231,7 @@ s32 dScMgFlower_c::Render() {
             if (mHeldPetal == i)
                 palette = 0;
             Mg_RenderSubSpriteScaled(&attr, mPetals[i].pos.x >> 12, mPetals[i].pos.y >> 12, -1,
-                                     palette, 0x1000, (s16)(mPetals[i].angle + 0x8000));
+                                     palette, FX32_CONST(1.0), (s16)(mPetals[i].angle + DEG(180)));
         }
     }
 

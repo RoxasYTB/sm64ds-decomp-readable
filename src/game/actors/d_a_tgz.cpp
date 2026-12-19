@@ -632,7 +632,7 @@ int daTgz_c::St_Spin_Main() {
             mRippleId =
                 Particle::System::New(mRippleId, kPtclRipple, mPos.x, gWaterHeight, mPos.z, 0, 0);
         }
-        mVertAccel = -0x400;
+        mVertAccel = -FX32_CONST(0.25);
         mTerminalVelocity = -FX32_CONST(5);
         mHorzSpeed = FX32_CONST(2);
     } else {
@@ -758,7 +758,7 @@ int daTgz_c::InitResources()
     if (!mShadowModel.InitCylinder())
         return 0;
     mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, 0x4a3d0);
-    mWithMeshClsn.Init(this, 0x2d000, 0, &mPrevAngle, &mAngle);
+    mWithMeshClsn.Init(this, FX32_CONST(45.0), 0, &mPrevAngle, &mAngle);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;

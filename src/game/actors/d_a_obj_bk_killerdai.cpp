@@ -151,7 +151,7 @@ s32 daObjBkKillerdai_c::Behavior() {
         daPly_c *player = ClosestPlayer();
         int dist = Vec3_HorzDist(&mPos, &player->mPos);
         s16 ang = Vec3_HorzAngle(&mPos, &player->mPos);
-        if (AngleDiff(ang, mAngle.y) < 0x2000 && dist > 0x320000 && dist < FX32_CONST(1500)) {
+        if (AngleDiff(ang, mAngle.y) < DEG(45) && dist > FX32_CONST(800.0) && dist < FX32_CONST(1500)) {
             long long yll = mPos.y;
             int z = mPos.z;
             int x = mPos.x;

@@ -69,7 +69,7 @@ int daObjKsWater_c::InitResources() {
     mTextureTransformer.SetFile(sObjKsWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gKsMizuCollisionFile), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gKsMizuCollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           sObjKsWaterClps);
     mMeshCollider.Enable(this);
     mOriginalPosY = mPos.y;

@@ -259,8 +259,8 @@ int daHyuhyu_c::StateWaitMain() {
             target.z = pos->z;
         }
         angle = Vec3_HorzAngle(&mPos, &target);
-        ApproachAngle(&mPrevAngle.y, angle, 0xa, 0x200, 0x100);
-        if (mStateTimer == 0 && Vec3_Dist(&mPos, &target) < 0x3e8000 && angle < 0x1000)
+        ApproachAngle(&mPrevAngle.y, angle, 0xa, DEG(2.8125), DEG(1.40625));
+        if (mStateTimer == 0 && Vec3_Dist(&mPos, &target) < FX32_CONST(1000.0) && angle < DEG(22.5))
             SetState(&sHyuhyuBlowState);
     }
     return 1;

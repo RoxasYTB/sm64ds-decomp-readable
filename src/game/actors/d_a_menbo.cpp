@@ -266,7 +266,7 @@ void daMenbo_c::UpdateSurfaceY() {
  * anchor and sets the patrol speed. */
 int daMenbo_c::UpdateChaseTarget() {
     daPly_c *p = this->ClosestNonVanishPlayer();
-    if (p != 0 && AngleDiff(this->mPrevAngle.y, this->HorzAngleToCPlayer()) < 0x2000) {
+    if (p != 0 && AngleDiff(this->mPrevAngle.y, this->HorzAngleToCPlayer()) < DEG(45)) {
         int *sv = &p->mPos.x;
         Vector3 v;
         v.x = sv[0];
@@ -308,7 +308,7 @@ int daMenbo_c::St_Idle_Main() {
 /* Idle entry. */
 int daMenbo_c::St_Idle_Init() {
     mAnimLoops = 0;
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     mAnmModel.SetAnim((BCA_File *)gMenboWait2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
@@ -353,7 +353,7 @@ int daMenbo_c::St_Patrol_Main() {
     in.z = FX32_CONST(500);
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, 0x2000);
+    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, DEG(45));
     MTX_MultVec43(&in, &gScratchMtx, &out);
 
     b.x = a.x;
@@ -424,13 +424,13 @@ int daMenbo_c::St_Patrol_Main() {
         mWanderTimer = 50;
         mSpeedHoldTimer = 30;
         mHorzSpeed = FX32_CONST(9);
-        mAnimSpeed = 0x1000;
+        mAnimSpeed = FX32_CONST(1.0);
     }
 
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
 
     if (mTurnTimer == 0 && mSpeedHoldTimer == 0) {
-        mAnimSpeed = 0x1000;
+        mAnimSpeed = FX32_CONST(1.0);
         mHorzSpeed = FX32_CONST(9);
         if (UpdateChaseTarget() == 1) {
             mSpeedHoldTimer = 30;
@@ -458,7 +458,7 @@ int daMenbo_c::St_Patrol_Main() {
 
 /* Patrol entry. */
 int daMenbo_c::St_Patrol_Init() {
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     mSpeedHoldTimer = 0;
     mWanderTimer = 50;
     mAnimLoops = 0;
@@ -480,7 +480,7 @@ int daMenbo_c::St_WaterRest_Main() {
         mTargetAngleY = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xd);
         this->SetState(sIdleState);
     }
-    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x100, 0x100);
+    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, DEG(1.40625), DEG(1.40625));
     if (mStateTimer == 0)
         this->SetState(sWaterChaseState);
     return 1;
@@ -499,7 +499,7 @@ int daMenbo_c::St_WaterRest_Init() {
     *s = (*s + ((int)(((r >> 8) & 7) << 0x1d) >> 16));
     r = RandomIntInternal(&gActorRng.value);
     mStateTimer = (short)(((r >> 8) & 0x1f) + 150);
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     mAnmModel.SetAnim((BCA_File *)gMenboWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
@@ -515,13 +515,13 @@ int daMenbo_c::St_WaterChase_Main() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_AME_WALK_W, &mCamSpacePos);
 
     if (mTurnTimer == 0 && mWithMeshClsn.IsOnWall() &&
-        AngleDiff(mPrevAngle.y, mTargetAngleY) < 0x200) {
-        mTargetAngleY += 0x4000;
+        AngleDiff(mPrevAngle.y, mTargetAngleY) < DEG(2.8125)) {
+        mTargetAngleY += DEG(90);
         mTurnTimer = 8;
     }
 
     if (mTurnTimer != 0) {
-        ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x1000, 0x1000);
+        ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, DEG(22.5), DEG(22.5));
     } else {
         if (mAnmModel.Finished()) {
             mAnimLoops++;
@@ -544,7 +544,7 @@ int daMenbo_c::St_WaterChase_Main() {
 /* Water-chase entry. The 0x40000000 flag is passed straight through. */
 int daMenbo_c::St_WaterChase_Init() {
     mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     mAnimLoops = 0;
     return 1;
 }
@@ -625,7 +625,7 @@ int daMenbo_c::Behavior()
             PoofDust();
         if (mDeathTumble == 3) {
             ApproachLinear(mAngle.x, -32767, 0x500);
-            if (AngleDiff(mAngle.x, -32767) < 0x1000) {
+            if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
                 mAngle.y += 0x1000;
             }
         }
@@ -725,7 +725,7 @@ int daMenbo_c::InitResources()
     mdCcAcPos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, 0x7eff0);
 
     mAngle.y = mPrevAngle.y;
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;

@@ -86,8 +86,8 @@ void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) 
     OamAnimation_Restart(this);
     this->palette = -1;
     this->priority = -1;
-    this->scaleX = 0x1000;
-    this->scaleY = 0x1000;
+    this->scaleX = FX32_CONST(1.0);
+    this->scaleY = FX32_CONST(1.0);
     this->rotation = 0;
     this->loops = loops;
     this->enabled = enabled;
@@ -249,14 +249,14 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                 h = GetObjHeight(attr->shape, attr->size);
                 y = u;
 
-                if (scaleX != 0x1000 || scaleY != 0x1000 || rotation != 0) {
+                if (scaleX != FX32_CONST(1.0) || scaleY != FX32_CONST(1.0) || rotation != 0) {
                     x = (x + (w >> 1)) << 12;
                     y = (y + (h >> 1)) << 12;
                     halfW = w >> 1;
                     halfH = h >> 1;
-                    if (scaleX != 0x1000)
+                    if (scaleX != FX32_CONST(1.0))
                         x = FX_Div(x, scaleX);
-                    if (scaleY != 0x1000)
+                    if (scaleY != FX32_CONST(1.0))
                         y = FX_Div(y, scaleY);
                     if (rotation != 0) {
                         s16 s, c;
@@ -332,7 +332,7 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
         {
             int aff;
             u32 ipVal;
-            if (scaleX != 0x1000 || scaleY != 0x1000 || rotation != 0) {
+            if (scaleX != FX32_CONST(1.0) || scaleY != FX32_CONST(1.0) || rotation != 0) {
                 s16 c2 = FX_SinCosTable_[mtxIdx + 1];
                 m.m00 = (c2 * scaleX + 0x800) >> 12;
                 {
@@ -464,7 +464,7 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
         x = (((sx * c) - (sy * s)) >> 12) - (w >> 1);
         y = (((sy * c) + (sx * s)) >> 12) - (h >> 1);
     }
-    if ((scale != 0x1000) || (rot != 0)) {
+    if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
         if (obj->rsMode != 1) {
             x -= w >> 1;
             y -= h >> 1;
@@ -500,7 +500,7 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
     }
     {
         u32 flags;
-        if ((scale != 0x1000) || (rot != 0)) {
+        if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
             int s = FX_SinIdx(rot >> 4);
             int c = FX_CosIdx(rot >> 4);
             int cs = ((c * scale) + 0x800) >> 12;

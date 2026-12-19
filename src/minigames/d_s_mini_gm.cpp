@@ -310,7 +310,7 @@ s32 dScMiniGm_c::InitResources()
     }
 
     if (gMgMenuPage == 1) {
-        mSubBgScrollX = 0xb0;
+        mSubBgScrollX = DEG(0.967);
     } else {
         mSubBgScrollX = 0;
     }
@@ -842,7 +842,7 @@ s32 dScMiniGm_c::Render()
         if (gMgMenuPage != 0) {
             t = mPrevPageTimer;
             if (t < 0xa)
-                scale = 0x1000;
+                scale = FX32_CONST(1.0);
             else if (t < 0xe)
                 scale = (((t - 0xa) << 12) / 16) + 0x1000;
             else
@@ -855,7 +855,7 @@ s32 dScMiniGm_c::Render()
         } else if (HasSecondPage() != 0) {
             t = mNextPageTimer;
             if (t < 0xa)
-                scale = 0x1000;
+                scale = FX32_CONST(1.0);
             else if (t < 0xe)
                 scale = (((t - 0xa) << 12) / 16) + 0x1000;
             else
@@ -873,7 +873,7 @@ s32 dScMiniGm_c::Render()
 
     t = mExitTimer;
     if (t < 0x14)
-        scale = 0x1000;
+        scale = FX32_CONST(1.0);
     else if (t < 0x18)
         scale = (((t - 0x14) << 12) / 16) + 0x1000;
     else
@@ -1137,10 +1137,10 @@ void dScMiniGm_c::UpdatePageScroll() {
             }
         }
     } else {
-        if (mSubBgScrollX <= 0xb0) {
+        if (mSubBgScrollX <= DEG(0.967)) {
             mSubBgScrollX += 8;
-            if (mSubBgScrollX >= 0xb0) {
-                mSubBgScrollX = 0xb0;
+            if (mSubBgScrollX >= DEG(0.967)) {
+                mSubBgScrollX = DEG(0.967);
                 mPageFlipped = 0;
             }
         }

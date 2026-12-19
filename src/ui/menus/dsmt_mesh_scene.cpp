@@ -280,8 +280,8 @@ void MeshScene_Update(void) {
     case 12:
         palette = 4;
         fadeFrames = 30;
-        diffuseTarget = 0x7fff;
-        ambientTarget = 0x4800;
+        diffuseTarget = GX_RGB(31, 31, 31);
+        ambientTarget = GX_RGB(0, 0, 18);
         break;
     case 2:
     case 3:
@@ -290,21 +290,21 @@ void MeshScene_Update(void) {
     case 6:
         palette = 5;
         fadeFrames = 60;
-        diffuseTarget = 0x575c;
-        ambientTarget = 0x178;
+        diffuseTarget = GX_RGB(28, 26, 21);
+        ambientTarget = GX_RGB(24, 11, 0);
         break;
     case 7:
     case 8:
         palette = 6;
         fadeFrames = 60;
-        diffuseTarget = 0x631a;
-        ambientTarget = 0x7fbf;
+        diffuseTarget = GX_RGB(26, 24, 24);
+        ambientTarget = GX_RGB(31, 29, 31);
         break;
     case 9:
     case 10:
         fadeFrames = 60;
-        diffuseTarget = 0x7fff;
-        ambientTarget = 0x49e0;
+        diffuseTarget = GX_RGB(31, 31, 31);
+        ambientTarget = GX_RGB(0, 15, 18);
         palette = 7;
         break;
     default:
@@ -326,11 +326,11 @@ void MeshScene_Update(void) {
     {
         int ratio;
         Ov007MenuState *fileState = gMenuWork->states[2];
-        int color = 0x7fff;
+        int color = GX_RGB(31, 31, 31);
         ratio = 0x1000;
         int state = fileState->currentState;
         if (state == 0xb) {
-            color = 0x3def;
+            color = GX_RGB(15, 15, 15);
             ratio = ProgressRatio(fileState->stateTicks, 30);
         } else if (state == 0xa) {
             ratio = ProgressRatio(fileState->stateTicks, 30);

@@ -809,7 +809,7 @@ int daDoor_c::IsInFrontOfPlayer(daPly_c *r1) {
         else
             a = mAngle.y + 0x8000;
         a = (short)a;
-        if (AngleDiff(a, r1->mAngle.y) < 0x2000)
+        if (AngleDiff(a, r1->mAngle.y) < DEG(45))
             return 1;
     }
     return 0;

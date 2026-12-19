@@ -646,7 +646,7 @@ void daSpd_c::TryLeapAtPlayer() {
     d = Vec3_Dist(&mPos, &p->mPos);
     if (d > FX32_CONST(1500)) return;
     ang = Vec3_HorzAngle(&mPos, &p->mPos);
-    if (AngleDiff(ang, mAngle.y) > 0x12c)
+    if (AngleDiff(ang, mAngle.y) > DEG(1.65))
         return;
     mLeapDist = d;
     mLeapAngle = ang;

@@ -111,8 +111,8 @@ s32 daFRing_c::InitResources() {
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
-    mMaterialChanger1.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, 0x1000, 0);
-    mMaterialChanger2.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, 0x1000, 0);
+    mMaterialChanger1.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
+    mMaterialChanger2.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);

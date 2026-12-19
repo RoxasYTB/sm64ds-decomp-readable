@@ -146,7 +146,7 @@ s32 daObjFl_Ring_c::Behavior() {
     case 1:
         /* Stopped: spawn while the cooldown runs, then spin back up. */
         if (DecIfAbove0_Short(&mCooldown) == 0) {
-            if (ApproachAngle(&mPrevAngle.z, -0x100, 0xf, 0x30, 2) != 0)
+            if (ApproachAngle(&mPrevAngle.z, -DEG(1.40625), 0xf, 0x30, 2) != 0)
                 break;
             mCooldown = 150;
             mState = 0;

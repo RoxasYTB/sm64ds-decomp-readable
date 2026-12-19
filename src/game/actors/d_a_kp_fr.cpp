@@ -59,7 +59,7 @@ int daKpFr_c::InitResources()
         return 0;
     mdCcAc_c.Init(this, FX32_CONST(55), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
-    mVertAccel = -0x400;
+    mVertAccel = -FX32_CONST(0.25);
     mTerminalVelocity = -FX32_CONST(5);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;

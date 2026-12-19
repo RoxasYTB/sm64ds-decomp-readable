@@ -67,7 +67,7 @@ int daObjPathLift_c::InitResources() {
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gObjPathliftCollisionFile), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gObjPathliftCollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           gPathLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = FX32_CONST(10);

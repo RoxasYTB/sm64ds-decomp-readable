@@ -991,26 +991,26 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
     f = this->kclFile;
     origin = &f->origin;
 
-    min.x -= 0x40;
+    min.x -= FX32_CONST(0.015625);
     loX = (min.x - origin->x) >> 6;
     if (loX < 0) loX = 0;
-    max.x += 0x40;
+    max.x += FX32_CONST(0.015625);
     hiX = (max.x - origin->x) >> 6;
     if (hiX > (s32)~f->xMask) hiX = ~f->xMask;
     if (loX >= hiX) return 0;
 
-    min.y -= 0x40;
+    min.y -= FX32_CONST(0.015625);
     loY = (min.y - origin->y) >> 6;
     if (loY < 0) loY = 0;
-    max.y += 0x40;
+    max.y += FX32_CONST(0.015625);
     hiY = (max.y - origin->y) >> 6;
     if (hiY > (s32)~f->yMask) hiY = ~f->yMask;
     if (loY >= hiY) return 0;
 
-    min.z -= 0x40;
+    min.z -= FX32_CONST(0.015625);
     loZ = (min.z - origin->z) >> 6;
     if (loZ < 0) loZ = 0;
-    max.z += 0x40;
+    max.z += FX32_CONST(0.015625);
     hiZ = (max.z - origin->z) >> 6;
     if (hiZ > (s32)~f->zMask) hiZ = ~f->zMask;
     if (loZ >= hiZ) return 0;

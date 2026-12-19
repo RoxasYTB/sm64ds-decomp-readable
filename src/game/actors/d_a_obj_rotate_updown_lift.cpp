@@ -435,7 +435,7 @@ int daObjRotateUpdownLift_c::Behavior()
         if (mWaypointIndex >= 10)
             mWaypointIndex = 0;
         if (mWaypointIndex > 3 && mWaypointIndex < 8)
-            mPitchStep = 0x2000;
+            mPitchStep = DEG(45);
         else
             mPitchStep = 0;
     }

@@ -88,7 +88,7 @@ int daBDonketu_c::InitResources() {
             }
 
             i++;
-            ang += 0x5555;
+            ang += DEG(120);
         } while (i < 3);
     } else {
         mNumBulliesKilled = 0xff;

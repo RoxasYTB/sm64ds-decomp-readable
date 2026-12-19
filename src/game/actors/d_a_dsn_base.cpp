@@ -194,11 +194,11 @@ void daDsnBase_c::UpdateDropShadow() {
     int radius = FX_MUL(heightAboveGround, 0x60);
     DsnBaseFileTable *files = mFileTable;
     int scaleX = files->shadowExtentX - radius;
-    if (scaleX < 0xa000)
-        scaleX = 0xa000;
+    if (scaleX < FX32_CONST(10.0))
+        scaleX = FX32_CONST(10.0);
     int scaleZ = files->shadowExtentZ - radius;
-    if (scaleZ < 0xa000)
-        scaleZ = 0xa000;
+    if (scaleZ < FX32_CONST(10.0))
+        scaleZ = FX32_CONST(10.0);
     mClipRadius = heightAboveGround + FX32_CONST(140);
     {
         int clamped = mClipRadius;

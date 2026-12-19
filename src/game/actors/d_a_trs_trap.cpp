@@ -500,7 +500,7 @@ int daTrsTrap_c::InitResources() {
         int m = mIndex;
         if (m == 3) {
             mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
-                                        0x1000, mAngle.y, *(sTrapClpsBlocks[m]));
+                                        FX32_CONST(1.0), mAngle.y, *(sTrapClpsBlocks[m]));
         } else {
             mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
                                         0x199, mAngle.y, *(sTrapClpsBlocks[m]));

@@ -225,7 +225,7 @@ int daObjCtRotateBlock_c::InitResources() {
     idx = mVariant;
     if (idx == 0) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sCtRotateBlockFiles[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sCtRotateBlockFiles[idx].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sCtRotateBlockFiles[idx].clps);

@@ -155,7 +155,7 @@ int daYurei_Mucho_c::Behavior()
         return 1;
     }
     if (mDeathState != ENEMY_DEATH_NONE) {
-        ApproachAngle(&mAngle.x, -0x4000, 0xa, 0x200, 0x100);
+        ApproachAngle(&mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
         return 1;
@@ -183,7 +183,7 @@ int daYurei_Mucho_c::Behavior()
         int ang;
         fx16 sine;
         int result;
-        mBobAngle += 0x200;
+        mBobAngle += DEG(2.8125);
         ang = mBobAngle;
         /* The shift must be LOGICAL so the angle wraps -- writing it on the
            signed s16 would read the wrong table entry for negative angles. */
@@ -322,8 +322,8 @@ int daYurei_Mucho_c::UpdateIdle() {
             mStateTimer = 20;
     }
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngle, 0xa, 0x200, 0x100);
-    ApproachAngle(&mPrevAngle.x, 0, 1, 0x500, 0x500);
+    ApproachAngle(&mPrevAngle.y, mTargetAngle, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, 0, 1, DEG(7.03125), DEG(7.03125));
 
     in.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
@@ -393,8 +393,8 @@ int daYurei_Mucho_c::UpdateChase() {
     } else {
         mStateTimer = pitch;
     }
-    ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, 0x500, 0x500);
-    ApproachAngle(&mPrevAngle.x, pitch, 1, 0x500, 0x500);
+    ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, DEG(7.03125), DEG(7.03125));
+    ApproachAngle(&mPrevAngle.x, pitch, 1, DEG(7.03125), DEG(7.03125));
     if (mStateTimer == 0)
         ChangeState(&sShootState);
     return 1;
@@ -416,7 +416,7 @@ int daYurei_Mucho_c::UpdateShoot() {
         *(V3A *)(&playerPos) = *(V3A *)(&pl->mPos.x);
         target = playerPos;
         mTargetAngle = Vec3_HorzAngle(&mPos, &target);
-        ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, 0x500, 0x500);
+        ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, DEG(7.03125), DEG(7.03125));
 
         if ((((u32)mAnmModel.currFrame << 4) >> 16) >= 0xf && mStateTimer == 0 && mShotCount < 3) {
             void *spawned = dActor_c::Spawn(ACTOR_PROPELLER_HEYHO_FIRE, 1, mShotPos, 0, mAreaId, -1);
@@ -477,7 +477,7 @@ int daYurei_Mucho_c::EnterBumped() {
 
 /* -------------------------------------------------------------------------- */
 int daYurei_Mucho_c::UpdateBumped() {
-    ApproachAngle(&mAngle.x, -0x4000, 0xa, 0x200, 0x100);
+    ApproachAngle(&mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
     ApproachLinear(mAngle.x, -0x4000, 0x200);
     if (mStateTimer == 0)
         KillWithCoins();

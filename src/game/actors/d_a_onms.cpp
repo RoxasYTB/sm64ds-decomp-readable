@@ -315,22 +315,22 @@ void daOnms_c::StateLand()
 
 void daOnms_c::StateRollPosX()
 {
-    Roll(0, 0x3e800, 0, -0x800);
+    Roll(0, 0x3e800, 0, -DEG(11.25));
 }
 
 void daOnms_c::StateRollNegX()
 {
-    Roll(0, -0x3e800, 0, 0x800);
+    Roll(0, -0x3e800, 0, DEG(11.25));
 }
 
 void daOnms_c::StateRollNegZ()
 {
-    Roll(-0x3e800, 0, -0x800, 0);
+    Roll(-0x3e800, 0, -DEG(11.25), 0);
 }
 
 void daOnms_c::StateRollPosZ()
 {
-    Roll(0x3e800, 0, 0x800, 0);
+    Roll(0x3e800, 0, DEG(11.25), 0);
 }
 
 /* One frame of an eight-frame roll: hop along the sine table, step, and
@@ -562,7 +562,7 @@ int daOnms_c::InitResources()
     SyncColliderToModel();
 
     f = dBgW_Kc::LoadFile(gOnimasuCollisionFile);
-    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, FX32_CONST(1.0), mAngle.y,
                           *(CLPS_Block *)(&sOnimasuClpsBlock));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 

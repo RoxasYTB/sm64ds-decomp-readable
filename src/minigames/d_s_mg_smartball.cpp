@@ -237,7 +237,7 @@ void SmartballObj_ElemDtor(void) {}
 int cMgSmartball_wing_c::IsSettled() {
     if (mTriggerCount == 0)
         return 1;
-    return mAngle == 0x3000;
+    return mAngle == DEG(67.5);
 }
 
 void cMgSmartball_wing_c::Trigger() {
@@ -370,13 +370,13 @@ void cMgSmartball_wing_c::Update() {
                             -1, 2);
     }
     OAM::Render(0, sSmartballWingSprites[0], (mCurrent.x >> 12) - 16, (mCurrent.y >> 12) + 0x118,
-                -1, 1, 0x1000, 0x1000, (unsigned short)(short)(-0x4000 - mAngle), -1);
+                -1, 1, 0x1000, 0x1000, (unsigned short)(short)(-DEG(90) - mAngle), -1);
     OAM::Render(0, sSmartballWingSprites[0], (mCurrent.x >> 12) + 16, (mCurrent.y >> 12) + 0x118,
-                -1, 1, 0x1000, 0x1000, (unsigned short)(short)(mAngle - 0x4000), -1);
+                -1, 1, 0x1000, 0x1000, (unsigned short)(short)(mAngle - DEG(90)), -1);
     OAM::Render(0, sSmartballWingSprites[1], (mCurrent.x >> 12) - 16, (mCurrent.y >> 12) + 0x11d,
-                -1, 2, 0x1000, 0x1000, (unsigned short)(short)(-0x4000 - mAngle), -1);
+                -1, 2, 0x1000, 0x1000, (unsigned short)(short)(-DEG(90) - mAngle), -1);
     OAM::Render(0, sSmartballWingSprites[1], (mCurrent.x >> 12) + 16, (mCurrent.y >> 12) + 0x11d,
-                -1, 2, 0x1000, 0x1000, (unsigned short)(short)(mAngle - 0x4000), -1);
+                -1, 2, 0x1000, 0x1000, (unsigned short)(short)(mAngle - DEG(90)), -1);
 }
 
 /* Slot 0: eases the flap angle toward its 0x3000 stop and rebuilds the
@@ -385,14 +385,14 @@ void cMgSmartball_wing_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
     if (mAngleSettled != 1 && mTriggerCount > 0) {
-        if (mAngle < 0x3000) {
-            mAngle += 0x200;
-            if (mAngle >= 0x3000)
-                mAngle = 0x3000;
+        if (mAngle < DEG(67.5)) {
+            mAngle += DEG(2.8125);
+            if (mAngle >= DEG(67.5))
+                mAngle = DEG(67.5);
         } else {
-            mAngle -= 0x200;
-            if (mAngle < 0x3000)
-                mAngle = 0x3000;
+            mAngle -= DEG(2.8125);
+            if (mAngle < DEG(67.5))
+                mAngle = DEG(67.5);
         }
     }
     RebuildVerts();
@@ -617,24 +617,24 @@ void cMgSmartball_board_c::Update() {
         s32 ang = mCellFlipAngle[j];
         s32 idx;
 
-        if (ang < 0x4000)
+        if (ang < DEG(90))
             idx = j + 0xb;
         else if (mCellHighlight[j] == 1 && (mFanfareTimer & 0x3c) >= 0x1e)
             idx = j + 0x16;
         else
             idx = j + 2;
 
-        if (ang == 0 || ang == 0x8000) {
+        if (ang == 0 || ang == DEG(180)) {
             Mg_RenderSpriteBoth(sSmartballCellSprites[idx], (j % 3 - 1) * 24 + (mCurrent.x >> 12),
                                 (j / 3 - 1) * 0x18 + (mCurrent.y >> 12), -1, 1);
-        } else if ((ang >= 0x3c00 && ang <= 0x4400) || (ang >= -0x3c00 && ang <= -0x4400)) {
+        } else if ((ang >= DEG(84.375) && ang <= DEG(95.625)) || (ang >= -DEG(84.375) && ang <= -DEG(95.625))) {
             Mg_RenderSpriteBoth(sSmartballCellSprites[1], (j % 3 - 1) * 24 + (mCurrent.x >> 12),
                                 (j / 3 - 1) * 0x18 + (mCurrent.y >> 12), -1, 1);
         } else {
             Matrix2x2 mtx;
 
-            if (ang < 0x4000)
-                mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)(ang + 0x8000) >> 4) * 2 + 1]);
+            if (ang < DEG(90))
+                mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)(ang + DEG(180)) >> 4) * 2 + 1]);
             else
                 mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)ang >> 4) * 2 + 1]);
             mtx.m01 = 0;
@@ -997,9 +997,9 @@ void cMgSmartball_board_c::SaveSnapshot() {
     }
     for (i = 0; i < 9; i++) {
         if (mCells[i] == 1) {
-            mCellFlipAngle[i] += 0x400;
-            if (mCellFlipAngle[i] >= 0x8000)
-                mCellFlipAngle[i] = 0x8000;
+            mCellFlipAngle[i] += DEG(5.625);
+            if (mCellFlipAngle[i] >= DEG(180))
+                mCellFlipAngle[i] = DEG(180);
         }
     }
 }
@@ -1370,7 +1370,7 @@ void cMgSmartball_pakkun_c::Update() {
             if (f38 < 0x20) {
                 scale = FX_Div(FX32_CONST(32), f38 << 12);
             } else {
-                scale = 0x1000;
+                scale = FX32_CONST(1.0);
                 if ((f38 - 0x20) % 16 < 4)
                     idx = 0;
             }
@@ -1866,7 +1866,7 @@ void cMgSmartball_kinoko_c::Update() {
         int d;
         int b, a;
         Matrix2x2 mtx;
-        if (mRadius < 0x1000)
+        if (mRadius < FX32_CONST(1.0))
             return;
         d = FX_Div(FX32_CONST(7), mRadius);
         b = FX_MUL(FX_SinCosTable_[1], d);
@@ -1935,11 +1935,11 @@ void cMgSmartball_kinoko_c::SaveSnapshot() {
 
     if (mVariant == 1) {
         if (mHitTimer <= 0) {
-            mRadius += 0x1000;
+            mRadius += FX32_CONST(1.0);
             if (mRadius > FX32_CONST(7))
                 mRadius = FX32_CONST(7);
         } else {
-            mRadius -= 0x1000;
+            mRadius -= FX32_CONST(1.0);
             if (mRadius < 0)
                 mRadius = 0;
         }
@@ -2651,7 +2651,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                     }
                 }
             }
-            angle += 0x800;
+            angle += DEG(11.25);
             i++;
         } while (i < 32);
 
@@ -2691,7 +2691,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                                                 hitC[i] = 1;
                                                 blocked = 1;
                                             }
-                                            angle += 0x800;
+                                            angle += DEG(11.25);
                                             i++;
                                         } while (i < 32);
                                     }
@@ -2716,7 +2716,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                 normal.x += unit.x;
                 normal.y += unit.y;
             }
-            angle += 0x800;
+            angle += DEG(11.25);
             i++;
         } while (i < 32);
         normal.Normalize();
@@ -2778,7 +2778,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             u32 randomAngle;
             mVel.x = 0;
             mVel.y = 0;
-            responseScale = -0x2000;
+            responseScale = -FX32_CONST(2.0);
             randomScale =
                 ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 0x10) >> 15)
                  << 12);
@@ -3104,12 +3104,12 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         ph.y = FX32_CONST(158);
         if (PointInTriangle(&pe, &pf, &pg, &ph) != 0) {
         bounce:
-            mVel.x += 0x80;
+            mVel.x += FX32_CONST(0.03125);
             if (mVel.x >= FX32_CONST(2))
                 mVel.x = FX32_CONST(2);
-            mVel.y += 0x80;
+            mVel.y += FX32_CONST(0.03125);
         } else {
-            mVel.y += 0x100;
+            mVel.y += FX32_CONST(0.0625);
         }
     }
     if (mVel.x != 0 || mVel.y != 0) {

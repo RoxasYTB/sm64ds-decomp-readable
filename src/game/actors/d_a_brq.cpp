@@ -254,9 +254,9 @@ s32 daBrq_c::UpdateActiveState() {
         mPrevAngle.y = mPrevAngle.y - mTurnSpeed;
     }
 
-    mOrbitAngle = mOrbitAngle + 0xa00;
+    mOrbitAngle = mOrbitAngle + DEG(14.0625);
 
-    int orbitRadius = (u8)(param1 >> 1 & 1) ? 0xb4000 : 0x168000;
+    int orbitRadius = (u8)(param1 >> 1 & 1) ? FX32_CONST(180.0) : FX32_CONST(360.0);
 
     mOrbitCenter = mPos;
 
@@ -266,9 +266,9 @@ s32 daBrq_c::UpdateActiveState() {
 
     VEC_Add(&mOrbitCenter, &mCylinderOffset, &mOrbitCenter);
 
-    mSpinAngle = mSpinAngle + 0x4000;
+    mSpinAngle = mSpinAngle + DEG(90);
 
-    int scale = FX_MUL(0x555, FX_SinIdx((u16)mSpinAngle >> 4)) + 0x800;
+    int scale = FX_MUL(0x555, FX_SinIdx((u16)mSpinAngle >> 4)) + FX32_CONST(0.5);
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;

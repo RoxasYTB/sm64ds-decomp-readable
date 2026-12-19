@@ -358,7 +358,7 @@ void daHanachan_c::StateMoveMain() {
         daPly_c *cp = ClosestPlayer();
         if (Vec3_HorzDist(&mPos, &cp->mPos) < FX32_CONST(200)) {
             mFalling = 1;
-            mVertAccel = -0x1000;
+            mVertAccel = -FX32_CONST(1.0);
             mTerminalVelocity = -FX32_CONST(60);
             mSpeed.y = 0;
         }
@@ -798,7 +798,7 @@ int daHanachan_c::Behavior() {
     }
 
     if (mWithMeshClsn.JustHitGround() != 0) {
-        mVertAccel = -0x1000;
+        mVertAccel = -FX32_CONST(1.0);
         LandingDust(true);
     }
 
@@ -842,7 +842,7 @@ int daHanachan_c::Behavior() {
             if (DecIfAbove0_Byte(&mSegmentBounceTimer[i]) != 0) {
                 mSegmentBouncePhase[i] += 0x1200;
                 mSegmentScale[i].y =
-                    (FX_MUL(FX_CosIdx((u16)mSegmentBouncePhase[i] >> 4), 0x3000) + 0xc000) / 10;
+                    (FX_MUL(FX_CosIdx((u16)mSegmentBouncePhase[i] >> 4), 0x3000) + FX32_CONST(12.0)) / 10;
             } else {
                 ApproachLinear(mSegmentScale[i].y, FX32_ONE, 0x199);
             }
@@ -1057,7 +1057,7 @@ int daHanachan_c::InitResources() {
         i += 1;
     } while (i < 5);
 
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(100);
     mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkAnims[0]->filePtr, ANIM_LOOP, FX32_ONE, 0xc);
     for (j = 1; j < 5; j++) {

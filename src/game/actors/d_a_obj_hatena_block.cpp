@@ -581,11 +581,11 @@ void daObjHatenaBlock_c::UpdateDropShadow() {
     if (!IsOffScreen(this) || IsVsMode())
         mFloorY = GetFloorY();
     height = mPos.y - mFloorY;
-    if (height <= 0x1000) height = 0x1000;
+    if (height <= FX32_CONST(1.0)) height = FX32_CONST(1.0);
     shadowScale = FX_MUL(height, 0x180);
-    shadowScale = 0xb4000 - shadowScale;
+    shadowScale = FX32_CONST(180.0) - shadowScale;
     paddedHeight = height + FX32_CONST(532);
-    if (shadowScale < 0xa000) shadowScale = 0xa000;
+    if (shadowScale < FX32_CONST(10.0)) shadowScale = FX32_CONST(10.0);
     if (paddedHeight < FX32_CONST(512)) paddedHeight = FX32_CONST(512);
     mClipOffsetY = -((int)((height + FX32_CONST(20)) + ((unsigned)(height + FX32_CONST(20)) >> 31)) >> 1);
     mClipRadius = (int)(paddedHeight + ((unsigned)paddedHeight >> 31)) >> 4;
@@ -706,7 +706,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     if (DecIfAbove0_Short(&mBounceTimer) != 0) {
 
         mScale.y = FX_MUL(FX_SinIdx((u16)mBounceAng >> 4) + 0x1000, 0x999) + 0x666;
-        mScale.x = FX_MUL(0x1000 - FX_SinIdx((u16)mBounceAng >> 4), 0x1000) + 0x1000;
+        mScale.x = FX_MUL(0x1000 - FX_SinIdx((u16)mBounceAng >> 4), 0x1000) + FX32_CONST(1.0);
         mScale.z = mScale.x;
         mBounceYOffs = (0x1000 - FX_SinIdx((u16)mBounceAng >> 4)) * 0xd;
         mBounceAng += 0x1000;
@@ -908,7 +908,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     Vector3 vel(0, FX32_CONST(17), 0);
     rnd = RandomIntInternal(&gActorRng.value);
     {
-        int vsum = rnd + (g->mAngleY + 0x8000);
+        int vsum = rnd + (g->mAngleY + DEG(180));
         o->mPrevAngle.x = 0;
         o->mPrevAngle.y = (short)vsum;
         o->mPrevAngle.z = 0;
@@ -986,7 +986,7 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
     if (IsVsMode()) {
         rot.y = mAngle.y;
     } else {
-        rot.y = gCamera->mAngleY + 0x4000;
+        rot.y = gCamera->mAngleY + DEG(90);
     }
     dActor_c::Spawn(ACTOR_FEATHER, 0, pos, &rot, mAreaId, -1);
 }

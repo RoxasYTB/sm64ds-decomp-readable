@@ -866,7 +866,7 @@ void dScMgSound_c::SpawnPops(int noteSlot) {
                         mPops[popSlot].timer = 8;
                     }
                 }
-                mPops[popSlot].scale = 0x1000;
+                mPops[popSlot].scale = FX32_CONST(1.0);
                 mPops[popSlot].velX = 0;
                 mPops[popSlot].velY = 0;
                 mPops[popSlot].state = 0;
@@ -907,15 +907,15 @@ void dScMgSound_c::Pop00_Fly(int slot) {
 
     dir = mPops[slot].dir;
     if (dir == 0) {
-        mPops[slot].velX -= 0x100;
-        if (mPops[slot].velX < -0xc00) {
-            mPops[slot].velX = -0xc00;
+        mPops[slot].velX -= FX32_CONST(0.0625);
+        if (mPops[slot].velX < -FX32_CONST(0.75)) {
+            mPops[slot].velX = -FX32_CONST(0.75);
             mPops[slot].dir = 1;
         }
     } else if (dir != 0) {
-        mPops[slot].velX += 0x100;
-        if (mPops[slot].velX > 0xc00) {
-            mPops[slot].velX = 0xc00;
+        mPops[slot].velX += FX32_CONST(0.0625);
+        if (mPops[slot].velX > FX32_CONST(0.75)) {
+            mPops[slot].velX = FX32_CONST(0.75);
             mPops[slot].dir = 0;
         }
     }
@@ -948,7 +948,7 @@ void dScMgSound_c::Pop01_Start(int slot) {
 void dScMgSound_c::Pop01_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x200;
+    mPops[slot].velY += FX32_CONST(0.125);
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
         mPops[slot].phase = POP_FINISH;
@@ -958,7 +958,7 @@ void dScMgSound_c::Pop01_Fly(int slot) {
 void dScMgSound_c::Pop01_Finish(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x100;
+    mPops[slot].velY += FX32_CONST(0.0625);
     if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x18)
         return;
     if (mPops[slot].velY > 0) {
@@ -984,7 +984,7 @@ void dScMgSound_c::Pop02_Start(int slot) {
 void dScMgSound_c::Pop02_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x100;
+    mPops[slot].velY += FX32_CONST(0.0625);
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
         mPops[slot].phase = POP_FINISH;
@@ -994,7 +994,7 @@ void dScMgSound_c::Pop02_Fly(int slot) {
 void dScMgSound_c::Pop02_Finish(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x100;
+    mPops[slot].velY += FX32_CONST(0.0625);
     if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x10)
         return;
     if (mPops[slot].velY > 0) {
@@ -1020,7 +1020,7 @@ void dScMgSound_c::Pop03_Start(int slot) {
 void dScMgSound_c::Pop03_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x400;
+    mPops[slot].velY += FX32_CONST(0.25);
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
         mPops[slot].phase = POP_FINISH;
@@ -1030,7 +1030,7 @@ void dScMgSound_c::Pop03_Fly(int slot) {
 void dScMgSound_c::Pop03_Finish(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x200;
+    mPops[slot].velY += FX32_CONST(0.125);
     if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x20)
         return;
     if (mPops[slot].velY > 0) {
@@ -1045,9 +1045,9 @@ void dScMgSound_c::Pop04_Update(int slot) {
 }
 
 void dScMgSound_c::Pop04_Start(int slot) {
-    mPops[slot].scale = 0x3000;
+    mPops[slot].scale = FX32_CONST(3.0);
     mPops[slot].visible = 1;
-    mPops[slot].velY = -0x1000;
+    mPops[slot].velY = -FX32_CONST(1.0);
     mPops[slot].velX = sSoundPop04VX[mPops[slot].kind];
     mPops[slot].phase = POP_FLY;
 }
@@ -1055,10 +1055,10 @@ void dScMgSound_c::Pop04_Start(int slot) {
 void dScMgSound_c::Pop04_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    if (mPops[slot].scale > 0x800) {
-        mPops[slot].scale -= 0x100;
-        if (mPops[slot].scale < 0x800)
-            mPops[slot].scale = 0x800;
+    if (mPops[slot].scale > FX32_CONST(0.5)) {
+        mPops[slot].scale -= FX32_CONST(0.0625);
+        if (mPops[slot].scale < FX32_CONST(0.5))
+            mPops[slot].scale = FX32_CONST(0.5);
     }
     mPops[slot].velY -= 0x20;
     {
@@ -1088,7 +1088,7 @@ void dScMgSound_c::Pop05_Start(int slot) {
 
 void dScMgSound_c::Pop05_Fly(int slot) {
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x400;
+    mPops[slot].velY += FX32_CONST(0.25);
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
         mPops[slot].phase = POP_FINISH;
@@ -1097,7 +1097,7 @@ void dScMgSound_c::Pop05_Fly(int slot) {
 
 void dScMgSound_c::Pop05_Finish(int slot) {
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x100;
+    mPops[slot].velY += FX32_CONST(0.0625);
     if (((mPops[slot].startY - mPops[slot].y) >> 12) <= 0x18) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
@@ -1134,7 +1134,7 @@ void dScMgSound_c::Pop06_Fly(int slot) {
         mPops[slot].timer = 0;
         mPops[slot].phase = POP_FINISH;
         mPops[slot].dir = 0;
-        mPops[slot].velX = 0xc00;
+        mPops[slot].velX = FX32_CONST(0.75);
     }
 }
 
@@ -1145,15 +1145,15 @@ void dScMgSound_c::Pop06_Finish(int slot) {
     mPops[slot].velY -= 0x40;
     direction = mPops[slot].dir;
     if (direction == 0) {
-        mPops[slot].velX -= 0x100;
-        if (mPops[slot].velX < -0xc00) {
-            mPops[slot].velX = -0xc00;
+        mPops[slot].velX -= FX32_CONST(0.0625);
+        if (mPops[slot].velX < -FX32_CONST(0.75)) {
+            mPops[slot].velX = -FX32_CONST(0.75);
             mPops[slot].dir = 1;
         }
     } else if (direction != 0) {
-        mPops[slot].velX += 0x100;
-        if (mPops[slot].velX > 0xc00) {
-            mPops[slot].velX = 0xc00;
+        mPops[slot].velX += FX32_CONST(0.0625);
+        if (mPops[slot].velX > FX32_CONST(0.75)) {
+            mPops[slot].velX = FX32_CONST(0.75);
             mPops[slot].dir = 0;
         }
     }
@@ -1216,7 +1216,7 @@ void dScMgSound_c::Pop08_Start(int slot) {
 
 void dScMgSound_c::Pop08_Fly(int slot) {
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x400;
+    mPops[slot].velY += FX32_CONST(0.25);
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
         mPops[slot].phase = POP_FINISH;
@@ -1251,7 +1251,7 @@ void dScMgSound_c::Pop09_Start(int slot) {
 void dScMgSound_c::Pop09_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x200;
+    mPops[slot].velY += FX32_CONST(0.125);
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
@@ -1261,10 +1261,10 @@ void dScMgSound_c::Pop09_Fly(int slot) {
 
 void dScMgSound_c::Pop09_Finish(int slot) {
     int scale = mPops[slot].scale;
-    if (scale > 0x800) {
+    if (scale > FX32_CONST(0.5)) {
         mPops[slot].scale = scale - 0x60;
-        if (mPops[slot].scale < 0x800)
-            mPops[slot].scale = 0x800;
+        if (mPops[slot].scale < FX32_CONST(0.5))
+            mPops[slot].scale = FX32_CONST(0.5);
     }
     mPops[slot].timer += 1;
     if (mPops[slot].timer >= 32) {
@@ -1283,7 +1283,7 @@ void dScMgSound_c::Pop10_Start(int slot) {
     mPops[slot].visible = 1;
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop10XOffsets[kind];
-    mPops[slot].velY = -0x3200;
+    mPops[slot].velY = -FX32_CONST(3.125);
     mPops[slot].velX = sSoundPop10VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;
@@ -1292,7 +1292,7 @@ void dScMgSound_c::Pop10_Start(int slot) {
 void dScMgSound_c::Pop10_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x200;
+    mPops[slot].velY += FX32_CONST(0.125);
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
@@ -1302,10 +1302,10 @@ void dScMgSound_c::Pop10_Fly(int slot) {
 
 void dScMgSound_c::Pop10_Finish(int slot) {
     int scale = mPops[slot].scale;
-    if (scale > 0x800) {
+    if (scale > FX32_CONST(0.5)) {
         mPops[slot].scale = scale - 0x70;
-        if (mPops[slot].scale < 0x800)
-            mPops[slot].scale = 0x800;
+        if (mPops[slot].scale < FX32_CONST(0.5))
+            mPops[slot].scale = FX32_CONST(0.5);
     }
     mPops[slot].timer += 1;
     if (mPops[slot].timer >= 32) {
@@ -1331,7 +1331,7 @@ void dScMgSound_c::Pop11_Start(int slot) {
 void dScMgSound_c::Pop11_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x200;
+    mPops[slot].velY += FX32_CONST(0.125);
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
@@ -1372,7 +1372,7 @@ void dScMgSound_c::Pop12_Start(int slot) {
 void dScMgSound_c::Pop12_Fly(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
-    mPops[slot].velY += 0x200;
+    mPops[slot].velY += FX32_CONST(0.125);
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;

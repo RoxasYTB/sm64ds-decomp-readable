@@ -228,10 +228,10 @@ void daFPkn_c::UpdateClsnOffset()
     isFirepakun = (actorID == ACTOR_FIREPAKUN);
     if (isFirepakun != false) {
         scaledCosAcc0 = FX_CosIdx((u16)rot.x >> 4) * 0x32;
-        mClsnOffset.y = mClsnOffset.y - (0x19000 - scaledCosAcc0);
+        mClsnOffset.y = mClsnOffset.y - (FX32_CONST(25.0) - scaledCosAcc0);
     } else {
         scaledCosAcc0 = FX_CosIdx((u16)rot.x >> 4) * 0x32;
-        mClsnOffset.y = mClsnOffset.y - (0x32000 - scaledCosAcc0);
+        mClsnOffset.y = mClsnOffset.y - (FX32_CONST(50.0) - scaledCosAcc0);
     }
 
     cosAcc1 = FX_CosIdx((u16)rot.y >> 4);
@@ -446,7 +446,7 @@ void daFPkn_c::StateSpit()
             pos.y += mMaxScale * 0x5a;
             mAngle.x = 0x1000;
 
-            SpawnFireball(pos, &mAngle, 0x1e000, 0xa000, 3);
+            SpawnFireball(pos, &mAngle, FX32_CONST(30.0), FX32_CONST(10.0), 3);
         }
     } else if (mScale > (mMaxScale >> 1)) {
         mdCcAc_c.flags &= ~DCC_DISABLED;
@@ -726,7 +726,7 @@ int daFPkn_c::InitResources()
     if (cmp != 0) {
         mClsnRadiusFactor = 0x3c;
         mClsnHeightFactor = 0xaa;
-        mMaxScale = 0x800;
+        mMaxScale = FX32_CONST(0.5);
         mScaleRate = 0x52;
         mState = STATE_WAIT;
         mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
@@ -735,13 +735,13 @@ int daFPkn_c::InitResources()
         if (cmp != 0) {
             mClsnRadiusFactor = 0x28;
             mClsnHeightFactor = 0xaa;
-            mMaxScale = 0x1000;
+            mMaxScale = FX32_CONST(1.0);
             mScaleRate = 0xa4;
             mState = STATE_WAIT;
         } else {
             mClsnRadiusFactor = 0x28;
             mClsnHeightFactor = 0x96;
-            mMaxScale = 0x2000;
+            mMaxScale = FX32_CONST(2.0);
             mScaleRate = 0x147;
             mdCcAcPos_c.radius = FX32_CONST(100);
             mdCcAcPos_c.height = FX32_CONST(100);

@@ -228,7 +228,7 @@ void dScene_c::Initialise3dGraphics()
     ResetHardwareRegisters();
     G3X_Init();
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
-    G3_LightVector(GX_LIGHTID_0, 0, -0xb50, -0xb50); /* (0, -1/sqrt2, -1/sqrt2) */
+    G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707)); /* (0, -1/sqrt2, -1/sqrt2) */
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     REG_DIF_AMB = GX_RGB(31, 31, 31);
     REG_SPE_EMI = 0;

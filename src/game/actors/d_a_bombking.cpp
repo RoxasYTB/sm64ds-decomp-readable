@@ -282,7 +282,7 @@ int daBombking_c::TickWalkHome() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_WALK, &this->mCamSpacePos);
         this->mSoundCooldown = 5;
     }
-    ApproachAngle(&this->mPrevAngle.y, ang, 5, 0x1000, 0x100);
+    ApproachAngle(&this->mPrevAngle.y, ang, 5, DEG(22.5), DEG(1.40625));
     this->mAngle.y = this->mPrevAngle.y;
     if (Vec3_Dist(&this->mPos, &this->mHomePos) < FX32_CONST(50)) {
         KingBobOmb_SetState(sInactiveState);
@@ -361,7 +361,7 @@ int daBombking_c::TickCarryPlayer() {
         this->mHorzSpeed = 0;
     } else {
         s16 a = Vec3_HorzAngle(&this->mPos, &v);
-        ApproachAngle(&this->mPrevAngle.y, a, 5, 0x1000, 0x100);
+        ApproachAngle(&this->mPrevAngle.y, a, 5, DEG(22.5), DEG(1.40625));
     }
 
     this->mAngle.y = this->mPrevAngle.y;
@@ -422,7 +422,7 @@ int daBombking_c::EnterGrabPlayer() {
 
 int daBombking_c::TickGetUp() {
     s16 ang = this->HorzAngleToCPlayer();
-    ApproachAngle(&this->mPrevAngle.y, ang, 1, 0x500, 0x500);
+    ApproachAngle(&this->mPrevAngle.y, ang, 1, DEG(7.03125), DEG(7.03125));
     this->mAngle.y = this->mPrevAngle.y;
     if ((&this->mBlendAnmModel)->Finished()) {
         KingBobOmb_SetState(sBombkingChaseState);
@@ -459,9 +459,9 @@ int daBombking_c::TickKnockback() {
             if ((unsigned short)(mTalkingPlayer->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE) != 0)
                 return 1;
 
-            ApproachAngle(&mPrevAngle.y, HorzAngleToCPlayer(), 5, 0x1000, 0x200);
+            ApproachAngle(&mPrevAngle.y, HorzAngleToCPlayer(), 5, DEG(22.5), DEG(2.8125));
             mAngle.y = mPrevAngle.y;
-            if (AngleDiff(HorzAngleToCPlayer(), mAngle.y) < 0x1000) {
+            if (AngleDiff(HorzAngleToCPlayer(), mAngle.y) < DEG(22.5)) {
                 daPly_c *pl = mTalkingPlayer;
                 if (pl->StartTalk(*this, 1) != 0) {
                     msg = 0;
@@ -521,7 +521,7 @@ int daBombking_c::TickKnockback() {
     }
 
     mAngle.y = mPrevAngle.y;
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 5, 0x1000, 0x200);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 5, DEG(22.5), DEG(2.8125));
     return 1;
 }
 
@@ -546,7 +546,7 @@ int daBombking_c::EnterKnockback() {
 
 int daBombking_c::TickDamaged() {
     s16 ang = this->HorzAngleToCPlayer();
-    ApproachAngle(&this->mPrevAngle.y, ang, 1, 0x500, 0x500);
+    ApproachAngle(&this->mPrevAngle.y, ang, 1, DEG(7.03125), DEG(7.03125));
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 0)
         KingBobOmb_SetState(&sGetUpState);
@@ -662,8 +662,8 @@ int daBombking_c::TickReturnHome() {
         vA.x = 0;
         vA.y = 0;
         vA.z = 0;
-        ApproachAngle(&this->mPrevAngle.x, vert, 5, 0x1000, 0x300);
-        ApproachAngle(&this->mPrevAngle.y, horz, 5, 0x1000, 0x300);
+        ApproachAngle(&this->mPrevAngle.x, vert, 5, DEG(22.5), DEG(4.21875));
+        ApproachAngle(&this->mPrevAngle.y, horz, 5, DEG(22.5), DEG(4.21875));
         this->mAngle.y = this->mPrevAngle.y;
         if ((&this->mBlendAnmModel)->Finished() == 0)
             return 1;
@@ -1036,7 +1036,7 @@ int daBombking_c::TickChase() {
             return 1;
         }
 
-        ApproachAngle(&this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0xa, 0x200, 0x100);
+        ApproachAngle(&this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0xa, DEG(2.8125), DEG(1.40625));
         {
             s16 ang = this->mPrevAngle.y;
             this->mAngle.y = ang;
@@ -1050,7 +1050,7 @@ int daBombking_c::TickChase() {
                 isType = (a->actorID == ACTOR_PLAYER);
                 if (isType != 0) {
                     daPly_c *player = static_cast<daPly_c *>(a);
-                    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > 0x2800) {
+                    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > DEG(56.25)) {
                         if ((this->mdCcAcPos_c2.hitFlags & DCC_GRAB) != 0) {
                             this->mFlags |= ACTOR_FLAG_GRABBABLE;
                             if (player->TryGrab(*this) != 0) {
@@ -1072,7 +1072,7 @@ int daBombking_c::TickChase() {
         if (this->mThrowCooldown == 0) {
             if (gCurrentStarId == 1) {
                 if (this->DistToCPlayer() < FX32_CONST(1000)) {
-                    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < 0x2800) {
+                    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < DEG(56.25)) {
                         index = 0;
                         empty = index;
                         z = index;
@@ -1121,7 +1121,7 @@ int daBombking_c::TickActivate() {
     Vector3 v;
     if (CheckKnockbackHit() == 1)
         return 1;
-    ApproachAngle(&this->mPrevAngle.y, this->HorzAngleToCPlayer(), 1, 0x500, 0x500);
+    ApproachAngle(&this->mPrevAngle.y, this->HorzAngleToCPlayer(), 1, DEG(7.03125), DEG(7.03125));
     this->mAngle.y = this->mPrevAngle.y;
     if ((&this->mBlendAnmModel)->WillHitFrame(0x46)) {
         ShakeScreen(0x7d0000);
@@ -1293,8 +1293,8 @@ void daBombking_c::UpdateShadow() {
     if (ip <= 0x1000)
         ip = 0x1000;
     int scale = FX32_CONST(350) - FX_MUL(ip, 0x180);
-    if (scale < 0xa000)
-        scale = 0xa000;
+    if (scale < FX32_CONST(10.0))
+        scale = FX32_CONST(10.0);
     this->mShadowMtx = IDENTITY_MATRIX4X3;
     this->mShadowMtx.t.x = this->mPos.x >> 3;
     this->mShadowMtx.t.y = this->mPos.y >> 3;
@@ -1342,7 +1342,7 @@ void daBombking_c::UpdateHandMatrix() {
 
         gScratchMtx = this->mHoldMtx;
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(11), -FX32_CONST(7), -FX32_CONST(6));
-        Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0x4000, -0x1000, FX32_CONST(2));
+        Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, DEG(90), -DEG(22.5), FX32_CONST(2));
         this->mHoldMtx = gScratchMtx;
         ((dActor_c *)actor)->mCarryMatrix = &this->mHoldMtx;
     }

@@ -403,7 +403,7 @@ void InitialiseRenderState(void) {
     OS_EnableDTCM();
     G3X_AlphaTest(true, 0);
     G3X_AlphaBlend(true);
-    G3X_SetClearColor(0, 0, 0x7fff, 0, false);
+    G3X_SetClearColor(0, 0, GX_RGB(31, 31, 31), 0, false);
     if (GX_GetBankForTex() == 0) {
         OS_Terminate();
     }

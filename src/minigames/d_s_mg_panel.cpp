@@ -254,11 +254,11 @@ void dScMgPanel_c::Scroll_Update() {
             mScroll.timer = 0;
             mScroll.spawnDelay = 0;
             mScroll.x = 0;
-            mScroll.vel = 0x1000;
+            mScroll.vel = FX32_CONST(1.0);
         }
     } else if (mScroll.y < FX32_CONST(512)) {
         mScroll.y += mScroll.vel;
-        mScroll.vel += 0x200;
+        mScroll.vel += FX32_CONST(0.125);
         if (mScroll.y >= FX32_CONST(512))
             mScroll.y = FX32_CONST(512);
 
@@ -475,7 +475,7 @@ void dScMgPanel_c::IntroCard_StateDone() {}
 
 void dScMgPanel_c::IntroCard_StateSlideOut() {
     mSlide += mSlideVel;
-    mSlideVel -= 0x400;
+    mSlideVel -= FX32_CONST(0.25);
     if ((mSlide >> 12) > -0x40)
         return;
     mIntro++;
@@ -508,7 +508,7 @@ void dScMgPanel_c::IntroCard_StateHold() {
 
 void dScMgPanel_c::IntroCard_StateSlideIn() {
     mSlide += mSlideVel;
-    mSlideVel -= 0x400;
+    mSlideVel -= FX32_CONST(0.25);
     if (mSlide >> 12 > 0x58)
         return;
     mSlide = 0x58000;

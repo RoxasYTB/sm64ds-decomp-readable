@@ -564,7 +564,7 @@ int daKing_Donketu_c::UpdateDefeat() {
     mScale.z = mScale.x;
     mScale.y = mScale.z;
     RenewLoopedParticles();
-    if (mScale.x < 0x100) {
+    if (mScale.x < FX32_CONST(0.0625)) {
         pos.x = mSpawnPos.x;
         pos.y = mSpawnPos.y;
         pos.z = mSpawnPos.z;
@@ -731,7 +731,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene1() {
         player->StartTalk(*this, 1);
         angle = HorzAngleToCPlayer();
         player->mAngle.x = 0;
-        player->mAngle.y = angle + 0x8000;
+        player->mAngle.y = angle + DEG(180);
         player->mAngle.z = 0;
     }
 
@@ -1249,7 +1249,7 @@ int daKing_Donketu_c::EnterHitReaction() {
    mStateTimer 0x1e (30 frames). The Prev angles are copied into the angles. */
 int daKing_Donketu_c::UpdateTurnToSpawn() {
     ApproachLinear(mPrevAngle.y, mTargetAngle, 0x500);
-    if (AngleDiff(mTargetAngle, mAngle.y) < 0x100) {
+    if (AngleDiff(mTargetAngle, mAngle.y) < DEG(1.40625)) {
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
         mStateTimer = 30;
     }
@@ -1306,7 +1306,7 @@ int daKing_Donketu_c::UpdateChase() {
         if (mStateTimer == 0) {
             mTargetAngle = HorzAngleToCPlayer();
             mStateScratch = 0;
-            if (AngleDiff(mPrevAngle.y, mTargetAngle) <= 0x2000) {
+            if (AngleDiff(mPrevAngle.y, mTargetAngle) <= DEG(45)) {
                 mStateTimer = 30;
                 break;
             } else {
@@ -1761,7 +1761,7 @@ int daKing_Donketu_c::Behavior()
         ray.y = 0;
         ray.z = 0;
         start = mPos;
-        pitch = 0x2000;
+        pitch = DEG(45);
         start.y += FX32_CONST(120);
         if (mHitsRemaining > 1)
             dir.z = FX32_CONST(600);

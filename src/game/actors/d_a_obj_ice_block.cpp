@@ -73,8 +73,8 @@ s32 daObjIceBlock_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gIceBlockLlCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gIceBlockClps);
-    mScale = 0x1000;
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, gIceBlockClps);
+    mScale = FX32_CONST(1.0);
     return 1;
 }
 

@@ -463,7 +463,7 @@ void dScMgCup_c::StateShuffle() {
     {
         s16 speed = mShuffleSpeed;
         if ((speed >= 0 && mShuffleAngle >= 0x8000u) || (speed < 0 && mShuffleAngle <= 0x8000u)) {
-            mShuffleAngle = 0x8000;
+            mShuffleAngle = DEG(180);
         }
     }
 
@@ -509,7 +509,7 @@ void dScMgCup_c::StateShuffle() {
 
     {
         u16 angle = mShuffleAngle;
-        if (angle == 0x8000) {
+        if (angle == DEG(180)) {
             int cupB = mCupAtSlot[mSwapSlotB];
             int cupA = mCupAtSlot[mSwapSlotA];
             mCupAtSlot[mSwapSlotA] = cupB;
@@ -530,7 +530,7 @@ void dScMgCup_c::StateShuffle() {
                    the address calculation in this path. */
                 speed = -speed;
                 mShuffleSpeed = speed;
-                mShuffleAngle = mShuffleAngle + 0x8000;
+                mShuffleAngle = mShuffleAngle + DEG(180);
                 {
                     int cupB = mCupAtSlot[mSwapSlotB];
                     int cupA = mCupAtSlot[mSwapSlotA];
@@ -832,7 +832,7 @@ s32 dScMgCup_c::InitResources() {
         for (i = 0; i < 3; i++) {
             mCup[i].x = sCupHomePositions[i].x;
             mCup[i].y = sCupHomePositions[i].y;
-            mCupScale[i] = 0x1000;
+            mCupScale[i] = FX32_CONST(1.0);
             mCupAtSlot[i] = i;
             mRevealRequested[i] = 1;
         }

@@ -62,7 +62,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::Behavior() {
-    mSwayAngle += 0x400;
+    mSwayAngle += DEG(5.625);
     mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
     ApproachLinear(mDriftSpeed, FX32_CONST(6), 0x332);
     UpdatePos((dCc_c *)0);

@@ -107,7 +107,7 @@ int daObjMcWater_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gMcWaterCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjMcWaterClps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjMcWaterClps);
     }
     mMeshCollider.Enable(this);
     {

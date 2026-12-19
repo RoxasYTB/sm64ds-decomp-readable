@@ -78,7 +78,7 @@ int daMugenBGM_c::InitResources() {
         p = new Fog;
         sEndlessStairsFog = p;
         if (p != 0) {
-            p->Init(0, 0x700, 0xd00);
+            p->Init(0, FX32_CONST(0.4375), FX32_CONST(0.8125));
         }
         sEndlessStairsFogAreaId = mAreaId;
     }
@@ -120,7 +120,7 @@ int daMugenBGM_c::Behavior() {
 
     if (NumStars() < 80 || gSaveBlock.file.mCharacter != PLAYER_CHAR_MARIO) {
         int x = rotated.x;
-        color = 0xd00;
+        color = GX_RGB(0, 8, 3);
         if (x < 0)
             x = -x;
         if (x < FX32_CONST(512)) {
@@ -129,7 +129,7 @@ int daMugenBGM_c::Behavior() {
                 int d;
                 vol = 0;
                 flag = 127;
-                d = AngleDiff(mAngle.y, gCamera->mAngleY) - 0x2000;
+                d = AngleDiff(mAngle.y, gCamera->mAngleY) - DEG(45);
                 if (d < 0)
                     d = 0;
                 else if (d > 0x4000)

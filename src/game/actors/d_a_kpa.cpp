@@ -497,7 +497,7 @@ int daKpa_c::InitResources()
     this->mScale.x = FX32_ONE;
     this->mScale.y = FX32_ONE;
     this->mScale.z = FX32_ONE;
-    this->mAnimSpeed = 0x1000;
+    this->mAnimSpeed = FX32_CONST(1.0);
     this->mSkipIdleRoll = 1;
     InitFightState();
 
@@ -1099,7 +1099,7 @@ void daKpa_c::BitdwActions() {
             this->mState = BOWSER_STATE_TURN_TO_TARGET;
         }
         this->mPickToggle++;
-        this->mAnimSpeed = 0x1000;
+        this->mAnimSpeed = FX32_CONST(1.0);
     } else {
         this->mPickToggle = 0;
         if (this->mSkipIdleRoll == 0) {
@@ -1181,7 +1181,7 @@ void daKpa_c::BitsActionList() {
                 this->mState = BOWSER_STATE_ANIM_CHAIN;
             }
             this->mFireTimer = 0;
-            this->mAnimSpeed = 0x1000;
+            this->mAnimSpeed = FX32_CONST(1.0);
         } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 5) {
             this->mState = BOWSER_STATE_JUMP;
         } else {
@@ -1347,7 +1347,7 @@ void daKpa_c::ActWalkToMario() {
             this->mCondFlags &= ~BOWSER_COND_BREATHING;
             return;
         }
-        if (angleDiff >= 0x2000)
+        if (angleDiff >= DEG(45))
             return;
         this->mAnmModel.currFrame = 0;
         (this->mStep)++;
@@ -1522,7 +1522,7 @@ void daKpa_c::ActHitMine() {
     if (this->mTimer == 0) {
         this->mHorzSpeed = -FX32_CONST(28);
         this->mSpeed.y = FX32_CONST(80);
-        this->mAngle.y = this->mAngleToCenter + 0x8000;
+        this->mAngle.y = this->mAngleToCenter + DEG(180);
         this->mAirborne = 1;
         this->mAngle.x = -0xc00;
         PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
@@ -1643,7 +1643,7 @@ void daKpa_c::ActBigJump() {
             this->mPos.z = this->mLastGroundPos.z;
         }
         (this->mStep)++;
-        this->mAnimSpeed = 0x1000;
+        this->mAnimSpeed = FX32_CONST(1.0);
         return;
     }
     if (st == 1) {
@@ -1867,7 +1867,7 @@ void daKpa_c::ActChargeMario() {
                 this->mTimer = 30;
             if (this->mStepCounter > this->mTimer) {
                 this->mState = BOWSER_STATE_IDLE;
-                this->mAnimSpeed = 0x1000;
+                this->mAnimSpeed = FX32_CONST(1.0);
             }
             this->mStepCounter++;
         }
@@ -2083,7 +2083,7 @@ void daKpa_c::ActJumpOntoStage() {
         int thr;
         if (this->mVariantID == BOWSER_FIGHT_FIRE_SEA) thr = 0x8fc000; else thr = 0x9c4000;
         if (this->mPos.y >= this->mHomePos.y) {
-            this->mVertAccel = -0x1000;
+            this->mVertAccel = -FX32_CONST(1.0);
             if (this->mDistToCenter < thr) {
                 int d = ground - this->mHomePos.y;
                 if (d < 0) d = -d;
@@ -2178,7 +2178,7 @@ void daKpa_c::FlyBackDead() {
         this->mHorzSpeed = -FX32_CONST(25);
     this->mSpeed.y = FX32_CONST(80);
     this->mVertAccel = -FX32_CONST(2);
-    this->mAngle.y = (short)(this->mAngleToCenter + 0x8000);
+    this->mAngle.y = (short)(this->mAngleToCenter + DEG(180));
     this->mStepCounter = 0;
     this->mStep += 1;
     this->mdCcAcPos_c.radius = FX32_CONST(180);
@@ -2258,8 +2258,8 @@ int daKpa_c::DeadTwirlUp() {
     }
 
     if (this->mScale.x > 0x334) {
-        this->mScale.x -= 0x52;
-        this->mScale.z -= 0x52;
+        this->mScale.x -= FX32_CONST(0.02);
+        this->mScale.z -= FX32_CONST(0.02);
     } else {
         this->mScale.y -= 0x29;
         this->mSpeed.y = FX32_CONST(10);
@@ -2469,7 +2469,7 @@ void daKpa_c::TiltPlatform(int tiltSpeed) {
     daKpa2Bg_c *arena = (daKpa2Bg_c *)dActor_c::FindWithID(this->mArenaBgUniqueID);
     if (arena == 0)
         return;
-    s16 angle = mAngleToCenter + 0x8000;
+    s16 angle = mAngleToCenter + DEG(180);
     arena->mAngleXSpeed = (tiltSpeed * FX_CosIdx((u16)angle >> 4)) >> 12;
     arena->mAngleZSpeed = (tiltSpeed * -FX_SinIdx((u16)angle >> 4)) >> 12;
 }
@@ -2655,7 +2655,7 @@ void daKpa_c::HeldUpdate() {
         PlayBank3SoundAtPosition(BOWSER_SND_GRABBED, &mCamSpacePos);
         this->mState = BOWSER_STATE_THROWN;
         InitAnimation(ANIM_HOLD_ST, 0);
-        this->mAnimSpeed = 0x1000;
+        this->mAnimSpeed = FX32_CONST(1.0);
         (this->mHoldStep)++;
         break;
     case 1:
@@ -2867,7 +2867,7 @@ int daKpa_c::UpdateIntroCamera() {
         cam->SetLookAt(sp);
         this->mCamLookAt = sp;
         dist = Vec3_HorzDist(&mPos, &sp);
-        k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - 0x2000) >> 4;
+        k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - DEG(45)) >> 4;
         v = FX_MUL(dist, 0xA00);
         this->mCamPos.x = this->mPos.x + FX_MUL(v, FX_SinIdx(k));
         this->mCamPos.y = this->mPos.y + FX32_CONST(200);
@@ -2891,7 +2891,7 @@ int daKpa_c::UpdateIntroCamera() {
         d = FX_MUL(dist, 0x600);
         if (d < 0x1f4000)
             d = 0x1f4000;
-        k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - 0x1000) >> 4;
+        k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - DEG(22.5)) >> 4;
         sp.x = this->mPos.x + FX_MUL(d, FX_SinIdx(k));
         sp.z = this->mPos.z + FX_MUL(d, FX_CosIdx(k));
         ApproachLinear(this->mCamPos.x, sp.x, FX32_CONST(4));

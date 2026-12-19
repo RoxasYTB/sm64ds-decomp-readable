@@ -11,13 +11,13 @@ void SPLUtil_DrawXYPlane(int tileS, int tileT) {
 
     G3_Begin(GX_BEGIN_QUADS);
     G3_TexCoord(0, 0);
-    G3_Vtx10(-0x1000, 0x1000, 0);
+    G3_Vtx10(-FX16_CONST(1.0), FX16_CONST(1.0), 0);
     G3_TexCoord(s, 0);
-    G3_Vtx10(0x1000, 0x1000, 0);
+    G3_Vtx10(FX16_CONST(1.0), FX16_CONST(1.0), 0);
     G3_TexCoord(s, t);
-    G3_Vtx10(0x1000, -0x1000, 0);
+    G3_Vtx10(FX16_CONST(1.0), -FX16_CONST(1.0), 0);
     G3_TexCoord(0, t);
-    G3_Vtx10(-0x1000, -0x1000, 0);
+    G3_Vtx10(-FX16_CONST(1.0), -FX16_CONST(1.0), 0);
     G3_End();
 }
 
@@ -31,13 +31,13 @@ void SPLUtil_DrawXZPlane(int tileS, int tileT) {
 
     G3_Begin(GX_BEGIN_QUADS);
     G3_TexCoord(0, 0);
-    G3_Vtx10(-0x1000, 0, 0x1000);
+    G3_Vtx10(-FX16_CONST(1.0), 0, FX16_CONST(1.0));
     G3_TexCoord(s, 0);
-    G3_Vtx10(0x1000, 0, 0x1000);
+    G3_Vtx10(FX16_CONST(1.0), 0, FX16_CONST(1.0));
     G3_TexCoord(s, t);
-    G3_Vtx10(0x1000, 0, -0x1000);
+    G3_Vtx10(FX16_CONST(1.0), 0, -FX16_CONST(1.0));
     G3_TexCoord(0, t);
-    G3_Vtx10(-0x1000, 0, -0x1000);
+    G3_Vtx10(-FX16_CONST(1.0), 0, -FX16_CONST(1.0));
     G3_End();
 }
 

@@ -110,7 +110,7 @@ void daPeach_c::UpdateLookAt() {
     target.y = target.y - FX32_CONST(30);
     short yaw = Vec3_HorzAngle(&mPos, &target);
     short pitch = Vec3_VertAngle(&mPos, &target);
-    if (dist < 0x15e000 && AngleDiff(yaw, mAngle.y) < 0x3000) {
+    if (dist < FX32_CONST(350.0) && AngleDiff(yaw, mAngle.y) < DEG(67.5)) {
         mTargetLookVertAngle = pitch;
         mTargetLookHorzAngle = mAngle.y - yaw;
     } else {
@@ -220,7 +220,7 @@ int daPeach_c::InitState4() {
 
 int daPeach_c::State1() {
     mAnmModel.SetAnim((BCA_File *)gPeachWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mHorzSpeed = 0x1800;
+    mHorzSpeed = FX32_CONST(1.5);
     mStateValue = 2;
     return 1;
 }

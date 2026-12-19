@@ -727,8 +727,8 @@ s32 dScMgSlot3_c::Render() {
         Mg_DrawBigNumber(0x90, 0x28, 3, 0, 0, 0, 0x28);
     }
 
-    Mg_RenderMainSpriteScaled(sSlotLamp1Sprite, 0x18, 0x30, -1, 0, 0x1000, mLamp1Angle);
-    Mg_RenderMainSpriteScaled(sSlotLamp2Sprite, 0x40, 0x10, -1, 0, 0x1000, mLamp2Angle);
+    Mg_RenderMainSpriteScaled(sSlotLamp1Sprite, 0x18, 0x30, -1, 0, FX32_CONST(1.0), mLamp1Angle);
+    Mg_RenderMainSpriteScaled(sSlotLamp2Sprite, 0x40, 0x10, -1, 0, FX32_CONST(1.0), mLamp2Angle);
 
     return 1;
 }
@@ -755,8 +755,8 @@ s32 dScMgSlot3_c::Behavior() {
 
     for (i = 0; i < 3; i++) {
         if (mState == SLOT3_SPIN) {
-            mLamp1Angle -= 0x200;
-            mLamp2Angle -= 0x400;
+            mLamp1Angle -= DEG(2.8125);
+            mLamp2Angle -= DEG(5.625);
             break;
         }
     }
@@ -1108,7 +1108,7 @@ s32 dScMgSlot1_c::Render() {
             if ((int)wildCount > 0) {
                 pos = 0x18;
                 do {
-                    Mg_RenderSubSpriteScaled(sSlot1Sprites[0xb], pos, 0x30, -1, 2, 0x1000, 0);
+                    Mg_RenderSubSpriteScaled(sSlot1Sprites[0xb], pos, 0x30, -1, 2, FX32_CONST(1.0), 0);
                     pos += 0x10;
                     i++;
                 } while (i < mWildCount);
@@ -1121,7 +1121,7 @@ s32 dScMgSlot1_c::Render() {
             pos = 0x18;
             for (; i < 3; i++) {
                 Mg_RenderSubSpriteScaled(sSlot1Sprites[mMatchedSymbol + 6], pos, 0x40, -1, 2,
-                                         0x1000, 0);
+                                         FX32_CONST(1.0), 0);
                 pos += 0x10;
             }
             Mg_RenderSubSpritePalMtx(sSlotLangSprites[GetGameLanguage()][1], 0x50, 0x40, -1, 2, 0);
@@ -1306,7 +1306,7 @@ s32 dScMgSlot1_c::Behavior() {
     case SLOT1_OVER_REEL0:
     case SLOT1_OVER_REEL1: {
         int idx = (mState - SLOT1_OVER_REEL0) >> 1;
-        mReelScroll[idx] -= 0x2000;
+        mReelScroll[idx] -= DEG(45);
         if ((int)mReelScroll[idx] < 0) {
             mReelScroll[idx] = 0;
             mStateTimer = 10;
@@ -1319,7 +1319,7 @@ s32 dScMgSlot1_c::Behavior() {
         break;
     }
     case SLOT1_OVER_REEL2:
-        mReelScroll[2] -= 0x2000;
+        mReelScroll[2] -= DEG(45);
         if ((int)mReelScroll[2] < 0) {
             mReelScroll[2] = 0;
             mStateTimer = 60;

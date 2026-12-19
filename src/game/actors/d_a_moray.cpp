@@ -530,7 +530,7 @@ void daMoray_c::UpdatePose() {
     MTX_Concat43(&this->mBlendAnmModel.data.transforms[4], &this->mBlendAnmModel.mat4x3,
                  &this->mStarMtx);
     Matrix4x3_FromTranslation(&gScratchMtx, FX32_CONST(40), 0, 0);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0x4000, -0x8000, this->mStarSpinAngle);
+    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, DEG(90), -DEG(180), this->mStarSpinAngle);
     MTX_Concat43(&gScratchMtx, &this->mStarMtx, &this->mStarMtx);
     gScratchMtx = this->mStarMtx;
     this->mStarPos.x = gScratchMtx.t.x;
@@ -610,7 +610,7 @@ s32 daMoray_c::Behavior()
             star->mPos.x = mStarPos.x;
             star->mPos.y = mStarPos.y;
             star->mPos.z = mStarPos.z;
-            mStarSpinAngle += 0x1000;
+            mStarSpinAngle += DEG(22.5);
         }
     }
 

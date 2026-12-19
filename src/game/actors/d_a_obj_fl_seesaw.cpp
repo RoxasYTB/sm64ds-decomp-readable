@@ -85,7 +85,7 @@ s32 daObjFl_Seesaw_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(gFlShisoCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sFlShisoClpsBlock);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlShisoClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mSwingStep = -0x10;
     return 1;

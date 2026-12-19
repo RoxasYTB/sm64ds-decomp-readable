@@ -188,7 +188,7 @@ int daPukupuku_c::StateSwim() {
         mStateTimer = 50;
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
     }
-    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x100, 0x200);
+    ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, DEG(1.40625), DEG(2.8125));
     if (mStateTimer == 0)
         SetState((PukuStatePMF *)&sPukupukuPauseState);
     return 1;

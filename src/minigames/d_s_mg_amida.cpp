@@ -779,7 +779,7 @@ int dScMgAmida_c::StepWalker(int walker, int dir) {
     u8 *walkerMark;
 
     gridX = mWalkerCell[walker].x;
-    gridY = mWalkerCell[walker].y + 0xc0;
+    gridY = mWalkerCell[walker].y + FX32_CONST(0.046875);
 
     // Directions run across a 3x3 neighbourhood, skipping the centre.
     switch (dir) {
@@ -1113,7 +1113,7 @@ void dScMgAmida_c::StepWalkers() {
                         break;
                     case 0:
                         if (mWalkerCell[walker].x == 0x21 || mWalkerCell[walker].x == 0x61 ||
-                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == 0xe1) {
+                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == FX32_CONST(0.055)) {
                             {
                                 s32 *walkerX =
                                     &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
@@ -1159,7 +1159,7 @@ void dScMgAmida_c::StepWalkers() {
                         break;
                     case 3:
                         if (mWalkerCell[walker].x == 0x21 || mWalkerCell[walker].x == 0x61 ||
-                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == 0xe1) {
+                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == FX32_CONST(0.055)) {
                             {
                                 s32 *walkerX =
                                     &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
@@ -1197,7 +1197,7 @@ void dScMgAmida_c::StepWalkers() {
                         break;
                     case 5:
                         if (mWalkerCell[walker].x == 0x21 || mWalkerCell[walker].x == 0x61 ||
-                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == 0xe1) {
+                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == FX32_CONST(0.055)) {
                             {
                                 s32 *walkerX =
                                     &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
@@ -1749,7 +1749,7 @@ void dScMgAmida_c::RenderBoardAlt() {
     }
 }
 s32 dScMgAmida_c::Render() {
-    mBgScrollPhase += 0xc0;
+    mBgScrollPhase += DEG(1.0546875);
     {
         u16 idx = mBgScrollPhase;
         int sine = FX_SinIdx(idx >> 4);
@@ -1836,7 +1836,7 @@ s32 dScMgAmida_c::Behavior() {
                 mScrollAccum += mRoundCount * 5 + 0x20;
             }
         } else if (mEdgeBoost == 1) {
-            mScrollAccum += 0x64;
+            mScrollAccum += DEG(0.55);
         } else {
             mScrollAccum += mScrollSpeed;
         }
@@ -1923,7 +1923,7 @@ s32 dScMgAmida_c::Behavior() {
         mFinaleTimer += 1;
         lane = 0;
         do {
-            mLaneVel[lane].y -= 0x100;
+            mLaneVel[lane].y -= FX32_CONST(0.0625);
             mLanePos[lane].x += mLaneVel[lane].x;
             mLanePos[lane].y += mLaneVel[lane].y;
             lane++;

@@ -243,7 +243,7 @@ s32 dScMgJump_c::InitResources()
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
     this->mCameras[0].mPos.z = fov;
-    this->mCameras[0].mFovAngle = 0x800;
+    this->mCameras[0].mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(&mCameras[0]);
 
     this->mCameras[1].mLookAt.x = 0;
@@ -252,7 +252,7 @@ s32 dScMgJump_c::InitResources()
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
     this->mCameras[1].mPos.z = fov;
-    this->mCameras[1].mFovAngle = 0x800;
+    this->mCameras[1].mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(&mCameras[1]);
 
     if (Heyho_InitPool(mHeyhos, 6) == 0)
@@ -451,7 +451,7 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -FX32_CONST(0.998);
-        Vec3_RotateX(&m, -0x2000);
+        Vec3_RotateX(&m, -DEG(45));
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -462,7 +462,7 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -FX32_CONST(0.998);
-        Vec3_RotateX(&m, -0x2000);
+        Vec3_RotateX(&m, -DEG(45));
         G3_LightVector(GX_LIGHTID_1, m.x, m.y, m.z);
     }
 

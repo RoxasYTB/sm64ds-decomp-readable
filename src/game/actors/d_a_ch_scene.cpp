@@ -130,7 +130,7 @@ s32 daChScene_c::Behavior() {
             if (gNextSublevel < 0) {
                 LoadDestinationLevel();
                 dScene_c::SetAndStopColorFader();
-                gSceneColorFader.color = 0x7fff;
+                gSceneColorFader.color = GX_RGB(31, 31, 31);
             }
         }
     } else {
@@ -181,7 +181,7 @@ s32 daChScene_c::Behavior() {
                                         if (t == 0x1b || t == 0x12) {
                                             LoadDestinationLevel();
                                             dScene_c::SetAndStopColorFader();
-                                            gSceneColorFader.color = 0x7fff;
+                                            gSceneColorFader.color = GX_RGB(31, 31, 31);
                                         }
                                         mHorzSpeed = out2.z;
                                         cam->LookAtExit(*this);

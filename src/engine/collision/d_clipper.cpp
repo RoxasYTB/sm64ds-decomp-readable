@@ -182,5 +182,5 @@ void dClipper_EmitDestructor(dClipper *p) {
  * the half-angle UpdateFrustumPlanes takes the tangent of), near plane 1.0 and
  * far plane 5000.0. */
 dClipper::dClipper() {
-    SetProjection(0x1555, 0xe38, FX32_ONE, FX32_CONST(5000));
+    SetProjection(0x1555, DEG(19.995), FX32_ONE, FX32_CONST(5000));
 }

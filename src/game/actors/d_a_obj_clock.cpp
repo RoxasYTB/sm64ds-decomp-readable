@@ -123,15 +123,15 @@ int daObjClock_c::Behavior() {
         mAngle.z += sClockHandSpeeds[mHandIndex];
     } else if (IsAreaShowing(mAreaId) && mHandIndex == 0) {
         u16 angle = -mAngle.z;
-        if (angle < 0x2000)
+        if (angle < DEG(45))
             gLevelEntryBand = CLOCK_SETTING_STOPPED;
-        else if (angle < 0x6000 && angle >= 0x2000)
+        else if (angle < DEG(135) && angle >= DEG(45))
             gLevelEntryBand = CLOCK_SETTING_SLOW;
-        else if (angle < 0xa000 && angle >= 0x6000)
+        else if (angle < DEG(225) && angle >= DEG(135))
             gLevelEntryBand = CLOCK_SETTING_RANDOM;
-        else if (angle < 0xe000 && angle >= 0xa000)
+        else if (angle < DEG(315) && angle >= DEG(225))
             gLevelEntryBand = CLOCK_SETTING_FAST;
-        else if (angle >= 0xe000)
+        else if (angle >= DEG(315))
             gLevelEntryBand = CLOCK_SETTING_STOPPED;
     }
     UpdateModelTransform();

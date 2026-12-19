@@ -416,10 +416,10 @@ int daObjBlockL_c::InitResources() {
     if (idx <= 1) {
         if (IsActorID(this, ACTOR_DP_BLOCK_L)) {
             KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
-            mMeshCollider.SetFile(kcl, mClsnMat, 0x1800, mAngle.y, *gBigBrickBlockAssets[idx].clps);
+            mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.5), mAngle.y, *gBigBrickBlockAssets[idx].clps);
         } else {
             KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
-            mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *gBigBrickBlockAssets[idx].clps);
+            mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *gBigBrickBlockAssets[idx].clps);
         }
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);

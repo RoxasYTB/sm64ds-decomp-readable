@@ -71,7 +71,7 @@ void daObjSm_Lift_c::UpdateModelTransform() {
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, 0x4000);
+    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, DEG(90));
     mModel.mat4x3 = gScratchMtx;
 }
 
@@ -207,7 +207,7 @@ s32 daObjSm_Lift_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *kf = dBgW_Kc::LoadFile(gSmLiftCollisionFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x1000, mAngle.y, *(CLPS_Block *)&sObjSmLiftClps);
+    mMeshCollider.SetFile(kf, mClsnMat, FX32_CONST(1.0), mAngle.y, *(CLPS_Block *)&sObjSmLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mPauseTimer = 60;

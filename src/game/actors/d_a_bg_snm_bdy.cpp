@@ -379,7 +379,7 @@ int daBgSnmBdy_c::State3() {
     switch (mSubstate) {
     case 0: {
         int distToLanding = Vec3_HorzDist(&gBgSnmBdyLandingPoint, &mPos);
-        UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), 2, 0x600);
+        UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), 2, DEG(8.4375));
         mPrevAngle.y = mAngle.y;
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
@@ -437,7 +437,7 @@ int daBgSnmBdy_c::State4()
     UpdatePos(&mCylinder);
     UpdateGroundCollision(&mWithMeshClsn);
     HurtPlayer();
-    if (mPos.y < -0x1c9c380)
+    if (mPos.y < -FX32_CONST(7324.21875))
         SetState(SNM_BDY_STATE_RESPAWN);
     return 1;
 }
@@ -529,7 +529,7 @@ int daBgSnmBdy_c::AdvancePath()
     int numNodes;
     mPath.GetNode(node, mPathNode);
     int dist = Vec3_HorzDist(&mPos, &node);
-    UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &node), 2, 0x600);
+    UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &node), 2, DEG(8.4375));
     mPrevAngle.y = mAngle.y;
     if (dist < mRadius) {
         numNodes = mPath.NumNodes();
@@ -554,7 +554,7 @@ int daBgSnmBdy_c::IsPlayerNearCenter()
     int bodyAngle = Vec3_HorzAngle(&gBgSnmBdyLandingPoint, &mPos);
     int playerAngle = Vec3_HorzAngle(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos);
     int angleDiff = bodyAngle - playerAngle;
-    if ((playerDist < bodyDist && AbsAngle((short)angleDiff) < 0x700) ||
+    if ((playerDist < bodyDist && AbsAngle((short)angleDiff) < DEG(9.84375)) ||
         Vec3_Dist(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos) < FX32_CONST(768))
         return 1;
     return 0;

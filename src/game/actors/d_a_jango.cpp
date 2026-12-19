@@ -450,13 +450,13 @@ void daJango_c::UpdateModelAndShadow() {
             {
                 /* Offset (-13.0, 3.0, -4.0), rotation X/Y/Z = 0, -180, -95.6 degrees. */
                 Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(13), FX32_CONST(3), -FX32_CONST(4));
-                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, -0x8000, -FX32_CONST(4.25));
+                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, -DEG(180), -FX32_CONST(4.25));
             }
             else
             {
                 /* Offset (-7.0, 1.5, 0.0), rotation X/Y/Z = -67.5, -180, -90 degrees. */
                 Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(7), 0x1800, 0);
-                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x3000, -0x8000, -FX32_CONST(4));
+                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -DEG(67.5), -DEG(180), -FX32_CONST(4));
             }
             MTX_Concat43(&gScratchMtx, &mHeldMat, &mHeldMat);
             actor->mCarryMatrix = &mHeldMat;
@@ -499,7 +499,7 @@ int daJango_c::EnterFlyPathState() {
         out.x = 0; out.y = 0; out.z = 0;
         in.z = FX32_CONST(20);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -0x4000);
+        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -DEG(90));
         MTX_MultVec43(&in, &gScratchMtx, &out);
         mSpeed.y = out.y;
         mStateTimer = 60;
@@ -537,8 +537,8 @@ int daJango_c::UpdateFlyPathState() {
     path.FromID(mPathId);
     zero[0] = 0; zero[1] = 0; zero[2] = 0; zero[3] = 0; zero[4] = 0; zero[5] = 0;
     path.GetNode(node, mPathNodeIndex);
-    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), 0xa, 0x200, 0x100);
-    ApproachAngle(&mPrevAngle.z, 0, 0xa, 0x100, 0x50);
+    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.z, 0, 0xa, DEG(1.40625), DEG(0.44));
 
     idx = mPathNodeIndex - 1;
     if (idx < 0)
@@ -579,7 +579,7 @@ int daJango_c::UpdateFlyPathState() {
         return 1;
     }
 
-    if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < 0x2000) {
+    if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < DEG(45)) {
         int s;
         zero[1] = mPos.y;
         s = FX_Div(FX32_CONST(20), len);
@@ -682,11 +682,11 @@ int daJango_c::UpdateCircleState() {
     }
 
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
-        ApproachAngle(&mPrevAngle.x, angV, 0xa, 0x400, 0x200);
+        ApproachAngle(&mPrevAngle.x, angV, 0xa, DEG(5.625), DEG(2.8125));
     } else {
         ApproachLinear(mPrevAngle.x, angV, 0x300);
     }
-    ApproachAngle(&mPrevAngle.z, angD, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.z, angD, 0xa, DEG(2.8125), DEG(1.40625));
 
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == 2) {
         mPrevAngle.y -= 0x200;
@@ -726,7 +726,7 @@ int daJango_c::UpdateCircleState() {
         return 1;
     }
 
-    if (angD < 0x300) {
+    if (angD < DEG(4.21875)) {
         if (mStateParam == 1) {
             mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
             if (mSilverStarFlag == 2 || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
@@ -761,7 +761,7 @@ int daJango_c::UpdateCircleState() {
         PathPtr path;
         path.FromID(mPathId);
         path.GetNode(node, mPathNodeIndex);
-        if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < 0x2000) {
+        if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < DEG(45)) {
             ChangeState(&sFlyPathState);
         }
     }

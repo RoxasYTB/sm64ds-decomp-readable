@@ -938,7 +938,7 @@ void dScMgPachinko2_c::Paddle_StateGather(int i) {
             mPaddles[i].y += FX_MUL(s, mPaddles[i].speed);
         }
 
-        mPaddles[i].speed += 0x100;
+        mPaddles[i].speed += FX32_CONST(0.0625);
 
         {
             int dx = (mPaddles[i].x >> 12) - 0x80;
@@ -1258,13 +1258,13 @@ void dScMgPachinko2_c::Paddle_StateWeave(int i) {
 }
 
 void dScMgPachinko2_c::Paddle_StateOrbit(int i) {
-    mPaddles[i].x = FX_MUL(FX_CosIdx(mPaddles[i].angle >> 4), 0x50000) + 0x80000;
-    mPaddles[i].y = FX_MUL(FX_SinIdx(mPaddles[i].angle >> 4), 0x50000) - 0x80000;
+    mPaddles[i].x = FX_MUL(FX_CosIdx(mPaddles[i].angle >> 4), 0x50000) + FX32_CONST(128.0);
+    mPaddles[i].y = FX_MUL(FX_SinIdx(mPaddles[i].angle >> 4), 0x50000) - FX32_CONST(128.0);
 
     if (mPaddles[i].step != 0) {
-        mPaddles[i].angle -= 0x40;
+        mPaddles[i].angle -= DEG(0.3515625);
     } else {
-        mPaddles[i].angle += 0x40;
+        mPaddles[i].angle += DEG(0.3515625);
     }
 
     mPaddles[i].sound = Sound_PlayIfNotActive(mPaddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
@@ -1421,7 +1421,7 @@ void dScMgPachinko2_c::Paddle_StateDescend(int i) {
         if (mLaneConfig == 1) {
             mPaddles[i].state = PADDLE_ORBIT;
             if (mPaddles[i].vx > 0)
-                mPaddles[i].angle = 0x8000;
+                mPaddles[i].angle = DEG(180);
             else
                 mPaddles[i].angle = 0;
         }
@@ -1796,9 +1796,9 @@ void dScMgPachinko2_c::Ball_HitAt(int x, int z, int d) {
             mBalls[i].visible = 1;
             mBalls[i].sprite = 0;
             if (d != 0)
-                mBalls[i].angle = 0xd000;
+                mBalls[i].angle = DEG(292.5);
             else
-                mBalls[i].angle = 0xb000;
+                mBalls[i].angle = DEG(247.5);
             mBalls[i].x = x << 12;
             mBalls[i].y = (z - 0x12) << 12;
             mBalls[i].vx = FX_MUL(FX_CosIdx(mBalls[i].angle >> 4), 0x2000);
@@ -1839,7 +1839,7 @@ void dScMgPachinko2_c::Ball_DrawAll() {
             if (t != 0) {
                 Mg_RenderSpriteBoth(sPachinko2BallCountSprites[t - 1], x, y, -1, -1);
             } else {
-                Mg_RenderSpriteBothScaled(sPachinko2BallSprite, x, y, -1, -1, 0x1000,
+                Mg_RenderSpriteBothScaled(sPachinko2BallSprite, x, y, -1, -1, FX32_CONST(1.0),
                                           mBalls[i].rotation);
             }
         }
@@ -1971,7 +1971,7 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
             this->mBalls[i].angle = cstd::atan2(dx, dy);
             this->mBalls[i].speed = cstd::sqrt(dist) << 8;
             this->mBalls[i].speed += this->mBalls[i].speed >> 3;
-            this->mBalls[i].speed += 0x1800;
+            this->mBalls[i].speed += FX32_CONST(1.5);
             if (this->mBalls[i].speed >= FX32_CONST(9.25)) {
                 this->mBalls[i].speed = FX32_CONST(9.25);
             }
@@ -2021,8 +2021,8 @@ void dScMgPachinko2_c::Ball_StateFlying(int i) {
 
         mBalls[i].speed -= mBalls[i].gravity;
 
-        if (mBalls[i].gravity >= 0x600) {
-            mBalls[i].gravity = 0x600;
+        if (mBalls[i].gravity >= FX32_CONST(0.375)) {
+            mBalls[i].gravity = FX32_CONST(0.375);
         }
 
         if (mBalls[i].speed < 0) {

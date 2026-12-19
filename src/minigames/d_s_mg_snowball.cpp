@@ -524,7 +524,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 mProbeWater[j] = 1;
             else
                 mProbeWater[j] = zDry;
-            angle += 0x800;
+            angle += DEG(11.25);
         }
 
         response.x = zOrigin;
@@ -539,7 +539,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                     response.x += hitNormal.x;
                     response.y += hitNormal.y;
                 }
-                angle += 0x800;
+                angle += DEG(11.25);
             }
             response.Normalize();
             if (mVel.Len() < FX32_CONST(0.5))
@@ -560,7 +560,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 } else {
                     allWater = zNotAllWater;
                 }
-                angle += 0x800;
+                angle += DEG(11.25);
             }
             response.Normalize();
             mVel.x += response.x;
@@ -659,7 +659,7 @@ void dScMgSnowball_c::UpdateCamera() {
         mCamera.mPos.x = 0;
         mCamera.mPos.y = 0;
         mCamera.mPos.z = t;
-        mCamera.mFovAngle = 0x200;
+        mCamera.mFovAngle = DEG(2.8125);
         Camera_UpdateMatrices(&mCamera);
     } else {
         mCamera.mLookAt.x = 0;
@@ -668,7 +668,7 @@ void dScMgSnowball_c::UpdateCamera() {
         mCamera.mPos.x = 0;
         mCamera.mPos.y = 0;
         mCamera.mPos.z = t;
-        mCamera.mFovAngle = 0x200;
+        mCamera.mFovAngle = DEG(2.8125);
         Camera_UpdateMatrices(&mCamera);
     }
     y = mScroll.y - mPos.y + FX32_CONST(272);
@@ -1207,12 +1207,12 @@ void dScMgSnowball_c::ResetScene() {
     if (IsAltVariant()) {
         mStartY = 0x2dc0;
         mGoalY = 0x190;
-        mScrollLimit = 0x2e0;
+        mScrollLimit = DEG(4.043);
         mTimeLeft = 0x960;
     } else {
         mStartY = 0x1740;
         mGoalY = 0x190;
-        mScrollLimit = 0x178;
+        mScrollLimit = DEG(2.065);
         mTimeLeft = 0x4b0;
     }
 
@@ -1313,7 +1313,7 @@ s32 dScMgSnowball_c::Render() {
     light.z = -FX32_CONST(0.998);
     light.y = 0;
     light.x = 0;
-    Vec3_RotateX(&light, -0x2000);
+    Vec3_RotateX(&light, -DEG(45));
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
 
@@ -1644,7 +1644,7 @@ s32 dScMgSnowball_c::Behavior() {
     case SNOWBALL_MELT:
         if (mCrashTimer < 60) {
             if (mVel.x != 0 || mVel.y != 0) {
-                speed = mVel.Len() + 0x100;
+                speed = mVel.Len() + FX32_CONST(0.0625);
                 if (speed >= FX32_CONST(8))
                     speed = FX32_CONST(8);
                 if (mVel.Normalize() != 0)

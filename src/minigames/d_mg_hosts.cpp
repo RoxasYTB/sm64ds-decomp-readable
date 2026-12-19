@@ -227,12 +227,12 @@ void FlowerFace::Draw() {
     light.y = 0;
     light.z = -FX32_CONST(0.998);
     Vec3_RotateX(&light, 0);
-    Vec3_RotateY(&light, 0x600);
+    Vec3_RotateY(&light, DEG(8.4375));
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
-    mModel.SetDiffuseColor(0x2bff);
-    mModel.SetAmbientColor(0x1211);
+    mModel.SetDiffuseColor(GX_RGB(31, 31, 10));
+    mModel.SetAmbientColor(GX_RGB(17, 16, 4));
 
     mModel.mat4x3 = sFlowerFaceInitialMatrix;
 
@@ -261,11 +261,11 @@ int FlowerFace::IsIdle() {
 void Camera_InitFlowerView(MgCamera *camera) {
     camera->mLookAt.x = FX32_CONST(27);
     camera->mLookAt.y = FX32_CONST(23.375);
-    camera->mLookAt.z = -0x22f00;
+    camera->mLookAt.z = -FX32_CONST(34.9375);
     camera->mPos.x = FX32_CONST(56);
-    camera->mPos.y = 0x22500;
+    camera->mPos.y = FX32_CONST(34.3125);
     camera->mPos.z = -FX32_CONST(81.125);
-    camera->mFovAngle = 0xb30;
+    camera->mFovAngle = DEG(15.732);
     Camera_UpdateMatrices(camera);
 }
 
@@ -351,7 +351,7 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mVel.y = vel->y;
     mVel.z = vel->z;
     mAccel.x = 0;
-    mAccel.y = -0x40;
+    mAccel.y = -FX32_CONST(0.015625);
     mAccel.z = 0;
     mLife = 0xb4;
     mAxis.x = sAxis.x;
@@ -381,7 +381,7 @@ void FallingPetal::Update() {
         return;
     }
     VEC_Add(&mPos, &mVel, &mPos);
-    mAccel.y = -0x40;
+    mAccel.y = -FX32_CONST(0.015625);
     VEC_Add(&mVel, &mAccel, &mVel);
     phase = ((mPos.y >> 1) << 16) >> 20;
     wave = FX_SinIdx(phase);
@@ -606,11 +606,11 @@ void Presenter::Draw() {
     fillLight.x = 0;
     fillLight.y = 0;
     fillLight.z = -FX32_CONST(0.998);
-    mFace.SetAmbientColor(0x3d6d);
-    Vec3_RotateX(&keyLight, -0x2000);
-    Vec3_RotateY(&keyLight, 0x2000);
-    Vec3_RotateX(&fillLight, 0x4200);
-    Vec3_RotateY(&fillLight, 0x7000);
+    mFace.SetAmbientColor(GX_RGB(13, 11, 15));
+    Vec3_RotateX(&keyLight, -DEG(45));
+    Vec3_RotateY(&keyLight, DEG(45));
+    Vec3_RotateX(&fillLight, DEG(92.8125));
+    Vec3_RotateY(&fillLight, DEG(157.5));
 
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
@@ -781,7 +781,7 @@ void Camera_InitPresenterView(MgCamera *camera) {
     camera->mPos.x = 0;
     camera->mPos.y = 0;
     camera->mPos.z = FX32_CONST(45);
-    camera->mFovAngle = 0x800;
+    camera->mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(camera);
 }
 
@@ -811,7 +811,7 @@ void Mascot::Load() {
     mPos.y = 0;
     mPos.z = 0;
     mRot[0] = 0;
-    mRot[1] = -0x1400;
+    mRot[1] = -DEG(28.125);
     mRot[2] = 0;
 }
 
@@ -827,22 +827,22 @@ void Mascot::Draw() {
         s16 vertAngle = Vec3_VertAngle(&mPos, &mLookTarget);
         /* Turn the body toward the target, the head toward the body. */
         s16 deltaYaw = (horzAngle - mRot[1]);
-        if (deltaYaw < -0x2800)
-            deltaYaw = -0x2800;
-        else if (deltaYaw > 0x2800)
-            deltaYaw = 0x2800;
-        if (vertAngle < -0x1000)
-            vertAngle = -0x1000;
-        else if (vertAngle > 0x1000)
-            vertAngle = 0x1000;
-        UpdateAngle(mHeadYaw, deltaYaw, 8, 0x200);
-        UpdateAngle(mHeadPitch, vertAngle, 8, 0x200);
+        if (deltaYaw < -DEG(56.25))
+            deltaYaw = -DEG(56.25);
+        else if (deltaYaw > DEG(56.25))
+            deltaYaw = DEG(56.25);
+        if (vertAngle < -DEG(22.5))
+            vertAngle = -DEG(22.5);
+        else if (vertAngle > DEG(22.5))
+            vertAngle = DEG(22.5);
+        UpdateAngle(mHeadYaw, deltaYaw, 8, DEG(2.8125));
+        UpdateAngle(mHeadPitch, vertAngle, 8, DEG(2.8125));
         deltaYaw = (horzAngle - deltaYaw);
-        UpdateAngle(mRot[1], deltaYaw, 8, 0x200);
+        UpdateAngle(mRot[1], deltaYaw, 8, DEG(2.8125));
     } else {
-        UpdateAngle(mHeadPitch, 0, 8, 0x200);
-        UpdateAngle(mHeadYaw, 0x800, 8, 0x200);
-        UpdateAngle(mRot[1], -0x1400, 8, 0x200);
+        UpdateAngle(mHeadPitch, 0, 8, DEG(2.8125));
+        UpdateAngle(mHeadYaw, DEG(11.25), 8, DEG(2.8125));
+        UpdateAngle(mRot[1], -DEG(28.125), 8, DEG(2.8125));
     }
     UpdateMatrix();
     mModel.dExtSimpleModel_c::Render(0);
@@ -884,11 +884,11 @@ void Mascot::StopLooking() {
 void Camera_InitSlotsView(MgCamera *camera) {
     camera->mLookAt.x = 0;
     camera->mLookAt.y = FX32_CONST(14);
-    camera->mLookAt.z = -0x22f00;
+    camera->mLookAt.z = -FX32_CONST(34.9375);
     camera->mPos.x = 0;
     camera->mPos.y = FX32_CONST(15);
     camera->mPos.z = FX32_CONST(50);
-    camera->mFovAngle = 0xb00;
+    camera->mFovAngle = DEG(15.46875);
     Camera_UpdateMatrices(camera);
 }
 
@@ -993,7 +993,7 @@ void Dealer::Update() {
             mLampPattern = 1;
         mLampTimer = sDealerLampTimes[mLampPattern];
     }
-    mLightAngle += 0x400;
+    mLightAngle += DEG(5.625);
     mWalker.Update();
 }
 
@@ -1009,8 +1009,8 @@ void Dealer::Draw() {
     spinLight.x = 0;
     spinLight.y = 0;
     spinLight.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&keyLight, -0x1000);
-    Vec3_RotateY(&keyLight, 0x1000);
+    Vec3_RotateX(&keyLight, -DEG(22.5));
+    Vec3_RotateY(&keyLight, DEG(22.5));
 
     angle = mLightAngle;
     Vec3_RotateY(&spinLight, angle);
@@ -1018,8 +1018,8 @@ void Dealer::Draw() {
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
     G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
 
-    mModel.SetDiffuseColor(0x7fff);
-    mModel.SetAmbientColor(0x4210);
+    mModel.SetDiffuseColor(GX_RGB(31, 31, 31));
+    mModel.SetAmbientColor(GX_RGB(16, 16, 16));
 
     {
         short pattern = mLampPattern;
@@ -1326,11 +1326,11 @@ void Dealer::ResetMatrices() {
 void Camera_InitDealerView(MgCamera *camera) {
     camera->mLookAt.x = FX32_CONST(0.125);
     camera->mLookAt.y = FX32_CONST(9.375);
-    camera->mLookAt.z = -0x22f00;
-    camera->mPos.x = -0x100;
-    camera->mPos.y = 0x10500;
+    camera->mLookAt.z = -FX32_CONST(34.9375);
+    camera->mPos.x = -FX32_CONST(0.0625);
+    camera->mPos.y = FX32_CONST(16.3125);
     camera->mPos.z = FX32_CONST(30.875);
-    camera->mFovAngle = 0xbb0;
+    camera->mFovAngle = DEG(16.436);
     Camera_UpdateMatrices(camera);
 }
 
@@ -1394,14 +1394,14 @@ void MascotWalker::Update() {
             turn = -0x3000;
         else if (turn > 0x3000)
             turn = 0x3000;
-        UpdateAngle(mHeadAngle, turn, 8, 0x200);
+        UpdateAngle(mHeadAngle, turn, 8, DEG(2.8125));
 
         if (mState == &MascotWalker::StateWalk)
             return;
         turn = (angle - turn);
-        UpdateAngle(mAngleY, turn, 8, 0x200);
+        UpdateAngle(mAngleY, turn, 8, DEG(2.8125));
     } else {
-        UpdateAngle(mHeadAngle, 0, 8, 0x200);
+        UpdateAngle(mHeadAngle, 0, 8, DEG(2.8125));
     }
 }
 
@@ -1465,7 +1465,7 @@ void MascotWalker::StateWalk() {
     int stepX, stepZ;
     int doneX, doneZ;
 
-    UpdateAngle(mAngleY, mTargetAngle, 8, 0x100);
+    UpdateAngle(mAngleY, mTargetAngle, 8, DEG(1.40625));
 
     dx = mDir.x;
     if (dx < 0)

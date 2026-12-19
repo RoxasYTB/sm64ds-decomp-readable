@@ -757,7 +757,7 @@ void dScMgTeresa_c::BigBoo_ShowResult() {
     }
     mBigBoo[0].x = FX32_CONST(128);
     mBigBoo[0].y = FX32_CONST(256);
-    mBigBoo[0].yVel = -0x1800;
+    mBigBoo[0].yVel = -FX32_CONST(1.5);
     mBigBoo[0].frameTimer = 0;
     mBigBoo[0].moveRight = 0;
     mBigBoo[0].state = BIG_BOO_RESULT;
@@ -811,7 +811,7 @@ void dScMgTeresa_c::BigBoo_StateResult(int idx) {
     } else {
         mBigBoo[idx].shown = 1;
         mBigBoo[idx].y += mBigBoo[idx].yVel;
-        mBigBoo[idx].yVel -= 0x200;
+        mBigBoo[idx].yVel -= FX32_CONST(0.125);
         if ((mBigBoo[idx].y >> 12) > 0xc0)
             return;
         mBigBoo[idx].y = FX32_CONST(192);
@@ -905,11 +905,11 @@ void dScMgTeresa_c::BigBoo_StateFlyRight(int i) {
     mBigBoo[i].x += mBigBoo[i].xVel;
     v = mBigBoo[i].x >> 0xc;
     if (v >= 0xc0) {
-        if (mBigBoo[i].xVel >= 0x800)
+        if (mBigBoo[i].xVel >= FX32_CONST(0.5))
             mBigBoo[i].xVel -= 0x80;
     } else {
         if (mBigBoo[i].xVel <= FX32_CONST(7))
-            mBigBoo[i].xVel += 0x400;
+            mBigBoo[i].xVel += FX32_CONST(0.25);
     }
     if (v >= 0x120) {
         mBigBoo[i].xVel = 0;
@@ -937,12 +937,12 @@ void dScMgTeresa_c::BigBoo_StateFlyLeft(int i) {
     mBigBoo[i].x = mBigBoo[i].x + mBigBoo[i].xVel;
     t = mBigBoo[i].x >> 0xc;
     if (t <= 0x40) {
-        if (mBigBoo[i].xVel <= -0x800) {
+        if (mBigBoo[i].xVel <= -FX32_CONST(0.5)) {
             mBigBoo[i].xVel = mBigBoo[i].xVel + 0x80;
         }
     } else {
         if (mBigBoo[i].xVel >= -FX32_CONST(7)) {
-            mBigBoo[i].xVel = mBigBoo[i].xVel - 0x400;
+            mBigBoo[i].xVel = mBigBoo[i].xVel - FX32_CONST(0.25);
         }
     }
     if (t > -0x20) {
@@ -999,7 +999,7 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
 void dScMgTeresa_c::BigBoo_StateDropIn(int i) {
     mBigBoo[i].shown = 1;
     mBigBoo[i].y += mBigBoo[i].yVel;
-    mBigBoo[i].yVel -= 0x100;
+    mBigBoo[i].yVel -= FX32_CONST(0.0625);
     if (mBigBoo[i].y >> 0xc > 0xc0)
         return;
     mBigBoo[i].y = FX32_CONST(192);
@@ -1022,7 +1022,7 @@ void dScMgTeresa_c::BigBoo_Start()
     mBigBoo[0].x = FX32_CONST(128);
     mBigBoo[0].y = FX32_CONST(256);
     mBigBoo[0].xVel = 0;
-    mBigBoo[0].yVel = -0x1800;
+    mBigBoo[0].yVel = -FX32_CONST(1.5);
     mBigBoo[0].frameTimer = 0;
     mBigBoo[0].wait = 0;
     mBigBoo[0].state = BIG_BOO_DROP_IN;
@@ -1635,7 +1635,7 @@ void dScMgTeresa_c::CountRubbedTiles(int idx)
         return;
     if (mBoos[idx].mKind == 0)
         return;
-    mBoos[idx].mHeading = mBoos[idx].mHeading + 0x8000;
+    mBoos[idx].mHeading = mBoos[idx].mHeading + DEG(180);
 }
 
 void dScMgTeresa_c::MoveBoo(int i)
@@ -1676,7 +1676,7 @@ void dScMgTeresa_c::Boo_StateFadeAway(int i) {
         mBoos[i].mTurnTimer--;
         if (mBoos[i].mTurnTimer != 0)
             return;
-        mBoos[i].mHeading = mBoos[i].mHeading + 0x8000;
+        mBoos[i].mHeading = mBoos[i].mHeading + DEG(180);
         mBoos[i].mFrame = 6;
         if (mBoos[i].mPlaySettleSound != 0)
             Sound::PlayBank2_2D(NCS_SE_MGS_TDISAP);
@@ -1816,10 +1816,10 @@ void dScMgTeresa_c::BounceBooOffWalls(int i)
     int xt = mBoos[i].mX >> 12;
     int yt = mBoos[i].mY >> 12;
     if (xt + 8 > 0xfe) {
-        mBoos[i].mHeading = 0x8000 - mBoos[i].mHeading;
+        mBoos[i].mHeading = DEG(180) - mBoos[i].mHeading;
         mBoos[i].mX = FX32_CONST(246);
     } else if (xt - 8 < 2) {
-        mBoos[i].mHeading = 0x8000 - mBoos[i].mHeading;
+        mBoos[i].mHeading = DEG(180) - mBoos[i].mHeading;
         mBoos[i].mX = FX32_CONST(10);
     }
     if (yt + 8 > 0xbe) {
@@ -1864,12 +1864,12 @@ void dScMgTeresa_c::Boo_StateAppear(int idx) {
     mBoos[idx].mTimer = 96;
     mBoos[idx].mSettled = 0;
     mBoos[idx].mState = BOO_FLY;
-    mBoos[idx].mSpeed = 0xc00;
+    mBoos[idx].mSpeed = FX32_CONST(0.75);
     t = mBoos[idx].mKind;
     if (t == 0)
         return;
     if (t == 8)
-        mBoos[idx].mSpeed -= 0x200;
+        mBoos[idx].mSpeed -= FX32_CONST(0.125);
     else
         mBoos[idx].mSpeed += (t - 1) << 9;
 }

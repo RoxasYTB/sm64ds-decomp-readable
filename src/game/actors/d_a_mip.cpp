@@ -233,7 +233,7 @@ int daMip_c::StateSaveTalkMain()
     int state;
 
     mTargetAngY = Vec3_HorzAngle(&mPos, &player->mPos);
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, DEG(7.03125), DEG(7.03125));
 
     gb = gMsgChoiceResult;
     vec = mPos;
@@ -400,7 +400,7 @@ int daMip_c::StateReleasedInit()
 {
     extern AnimFile gMipWaitAnimationFile;
 
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mCatchState = 1;
     mdCcAc_c.vulnFlags &= ~DCC_GRAB;
     mdCcAc_c.flags |= DCC_TOUCH;
@@ -443,7 +443,7 @@ int daMip_c::StateCaughtMain()
         if (mCatchState != 0) {
             s16 ang = Vec3_HorzAngle(&mPos, &pv);
             ApproachLinear(mPrevAngle.y, ang, 0x800);
-            if (AngleDiff(mPrevAngle.y, ang) > 0x200)
+            if (AngleDiff(mPrevAngle.y, ang) > DEG(2.8125))
                 return 1;
         }
 
@@ -673,7 +673,7 @@ int daMip_c::StateFleeMain() {
     pathptr.FromID(mPathId);
     pathptr.GetNode(node, mPathNodeIndex);
     ang = Vec3_HorzAngle(&mPos, &node);
-    ApproachAngle(&mPrevAngle.y, ang, 1, 0x1000, 0x1000);
+    ApproachAngle(&mPrevAngle.y, ang, 1, DEG(22.5), DEG(22.5));
     idx = mPathNodeIndex + mPathDir;
     if (idx < 0) {
         idx = mNumPathNodes - 1;
@@ -703,7 +703,7 @@ int daMip_c::StateFleeMain() {
         }
     } else {
         ang = Vec3_HorzAngle(&mPos, &node);
-        if (AngleDiff(ang, mPrevAngle.y) < 0x2000) {
+        if (AngleDiff(ang, mPrevAngle.y) < DEG(45)) {
             ysave = mPos.y;
             {
                 int s = FX_Div(lim, len);
@@ -829,7 +829,7 @@ int daMip_c::StateIdleMain()
     u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8;
     if (mRabbitId == 1) {
         if (Vec3_HorzDist(&mPos, &pp) < FX32_CONST(1200)) {
-            mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + 0x8000;
+            mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + DEG(180);
             mStateTimer = 30;
         }
     }
@@ -861,7 +861,7 @@ int daMip_c::StateIdleMain()
         mActionStep = IDLE_STEP_RUN_START;
     }
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, DEG(7.03125), DEG(7.03125));
     return 1;
 }
 
@@ -992,7 +992,7 @@ int daMip_c::Render()
     if (IsInYoshiMouth(this))
         return 1;
 
-    mScale.x = 0x1500;
+    mScale.x = FX32_CONST(1.3125);
     mScale.z = mScale.x;
     mScale.y = mScale.z;
 
@@ -1023,7 +1023,7 @@ void daMip_c::RenderMirrorImage()
     Matrix4x3 saved;
     saved = mAnmModel.mat4x3;
     mAnmModel.mat4x3.t.x = FX32_CONST(1057.5) - mAnmModel.mat4x3.t.x;
-    MTX_Scale43_Veneer(&gScratchMtx, -0x1000, 0x1000, 0x1000);
+    MTX_Scale43_Veneer(&gScratchMtx, -FX32_CONST(1.0), FX32_CONST(1.0), FX32_CONST(1.0));
     MTX_Concat33(&mAnmModel.mat4x3, &gScratchMtx, &mAnmModel.mat4x3);
     mAnmModel.ClearMaterialFlags(0x80);
     mAnmModel.SetMaterialFlags(0x40);
@@ -1266,7 +1266,7 @@ int daMip_c::InitResources()
             return 0;
     }
 
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(30);
     mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE);
     mTalkingPlayer = 0;

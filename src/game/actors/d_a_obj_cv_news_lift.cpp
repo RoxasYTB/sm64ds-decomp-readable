@@ -443,7 +443,7 @@ void daObjCvNewsLift_c::UpdateModelTransforms() {
     for (i = 0; i < 4; i++) {
         hang = *offset;
         if (mLoweredPlatform == i && !mBumped)
-            hang.y -= 0x1e000;
+            hang.y -= FX32_CONST(30.0);
         gScratchMtx = *mainMat;
         Vec3_Asr(&scaled, &hang, 3);
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, scaled.x, scaled.y, scaled.z);
@@ -486,7 +486,7 @@ void daObjCvNewsLift_c::UpdateClsnTransforms() {
     for (; i < 4; i++) {
         hang = *offset;
         if (mLoweredPlatform == i && !mBumped)
-            hang.y -= 0x1e000;
+            hang.y -= FX32_CONST(30.0);
         gScratchMtx = mClsnMat;
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, hang.x, hang.y, hang.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, sNewsLiftPlatformYaws[i]);

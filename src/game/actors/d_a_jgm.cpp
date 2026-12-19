@@ -586,7 +586,7 @@ void daJgm_c::UpdateHoverBob()
     short s = FX_SinIdx(v >> 4);
     long long prod = (long long)s * 0x27000;
     mBobOffsetY = (int)((prod + 0x800) >> 12);
-    mBobAngle = (short)(mBobAngle + 0x700);
+    mBobAngle = (short)(mBobAngle + DEG(9.84375));
 }
 
 int daJgm_c::OnAimedAtWithEgg()

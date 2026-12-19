@@ -94,7 +94,7 @@ int daObjDpBrock_c::InitResources() {
     mStepModel.SetFile(dExtSimpleModel_c::LoadFile(gDpBrockModelFile), 1, -1);
     UpdateStepModelPosAndRotY();
     UpdateStepClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gDpBrockCollisionFile), mClsnMat2, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gDpBrockCollisionFile), mClsnMat2, FX32_CONST(1.0), mAngle.y,
                           sObjDpBrockClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 

@@ -1184,7 +1184,7 @@ void dMgCardObj_c::DealIn(const s32 *src)
     mPos.y = GetOffscreenY();
     mPos.x = FX32_CONST(128);
     delta.SetDiff(&mTarget, &mPos);
-    step.SetScaled(&delta, 0x100);
+    step.SetScaled(&delta, FX32_CONST(0.0625));
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -1206,7 +1206,7 @@ void dMgCardObj_c::Redeal()
     mPos.y = GetOffscreenY();
     mPos.x = FX32_CONST(128);
     delta.SetDiff(&mTarget, &mPos);
-    step.SetScaled(&delta, 0x100);
+    step.SetScaled(&delta, FX32_CONST(0.0625));
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;

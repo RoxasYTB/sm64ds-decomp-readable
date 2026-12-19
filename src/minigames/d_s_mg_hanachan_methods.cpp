@@ -388,7 +388,7 @@ void HanaPopup_UpdateAll(void) {
                     if ((s16)e->timer < 0)
                         e->timer = 0;
                     ((HanaPopup *)(int)e)->y += e->velY;
-                    ((HanaPopup *)(int)e)->velY += 0x100;
+                    ((HanaPopup *)(int)e)->velY += FX32_CONST(0.0625);
                 } else {
                     e->timer = 64;
                     ((HanaPopup *)(int)e)->phase += 1;
@@ -424,7 +424,7 @@ void HanaPopup_Spawn(int r0, int r1) {
                 r0 = 0xf0000;
             sHanaPopups[i].x = r0;
             sHanaPopups[i].y = r1;
-            sHanaPopups[i].velY = 0x800;
+            sHanaPopups[i].velY = FX32_CONST(0.5);
             sHanaPopups[i].phase = 0;
             return;
         }
@@ -477,13 +477,13 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
     pts[0].x = pts[0].x - (stretch[0] + 0x2000);
 
     for (i = 0, A = 0, B = 0; i < 5; i++) {
-        rot = -0x4000;
+        rot = -DEG(90);
         va.y = FX32_ONE;
         va.x = 0;
         pos.x = pts[i].x;
         pos.y = pts[i].y;
         ang = (s16)(bob - A);
-        va.Rotate(-0x4000);
+        va.Rotate(-DEG(90));
         if (bloom == 0) {
             if (i == 0) {
                 rot += FX_SinIdx((u16)ang >> 4) >> 1;
@@ -592,7 +592,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
                 s.vb.x += s.pos.x;
                 s.vb.y += s.pos.y;
                 if (fp2 != 0)
-                    scale = 0x1000;
+                    scale = FX32_CONST(1.0);
                 else
                     scale = FX_Inv((FX_SinIdx((unsigned short)sway >> 4) >> 2) + 0xc00);
                 OAM::Render(1, sHanaWigglerTargetSprites[fp2], s.vb.x >> 12, s.vb.y >> 12, -1, -1,
@@ -647,7 +647,7 @@ void dScMgHanachan_c::Wiggler::StateHold() {
         bloom = 0;
         busy = 1;
         flash = 0x21;
-        speedTarget = 0x1000;
+        speedTarget = FX32_CONST(1.0);
         bobRate = 0x900;
         face = 6;
     } else {
@@ -664,7 +664,7 @@ void dScMgHanachan_c::Wiggler::StateHold() {
     popCount += 1;
 
     int i = 0;
-    int scale = 0x200;
+    int scale = FX32_CONST(0.125);
     int *q = stretch;
     do {
         if (popCount > (5 - i) * 3) {
@@ -717,7 +717,7 @@ void dScMgHanachan_c::Wiggler::StateWait() {
     if (hold == 0) {
         bloom = 0;
         busy = 1;
-        speedTarget = 0x1000;
+        speedTarget = FX32_CONST(1.0);
         bobRate = 0x900;
         face = 4;
         flash = 0x78;
@@ -751,7 +751,7 @@ void dScMgHanachan_c::Wiggler::StateMoveB() {
         } else {
             bloom = 0;
             busy = 0;
-            speedTarget = 0xa00;
+            speedTarget = FX32_CONST(0.625);
             bobRate = 0x600;
             face = 2;
             voice = 0;
@@ -794,7 +794,7 @@ void dScMgHanachan_c::Wiggler::Move() {
 
     if (alive != 0) {
         step = 0x1000;
-        if (speed < 0xa00)
+        if (speed < FX32_CONST(0.625))
             step = step >> 2;
         ApproachLinear(speed, speedTarget, step);
         v.y = -speed;
@@ -876,7 +876,7 @@ void dScMgHanachan_c::Wiggler::OnTouched() {
 }
 
 void dScMgHanachan_c::Wiggler::SetCruiseSpeed() {
-    speedTarget = 0xa00;
+    speedTarget = FX32_CONST(0.625);
     bobRate = 0x600;
     flash = 0;
     busy = 0;
@@ -1059,12 +1059,12 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
     if (bloom != 0)
         return;
 
-    UpdateAngle(ang[1], aim, 8, 0x100);
+    UpdateAngle(ang[1], aim, 8, DEG(1.40625));
 
     segmentIndex = 2;
     step = 2;
     zero = 0;
-    angleStep = 0x100;
+    angleStep = DEG(1.40625);
 
     for (; segmentIndex < 5; segmentIndex++) {
         previousIndex = segmentIndex - 1;
@@ -1078,12 +1078,12 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
             bendExcess = zero;
             targetAngle = (s16)(-offsetAngle);
             angleDifference = (s16)(previousAngle - (s16)(-offsetAngle));
-            if (angleDifference > 0x2000) {
-                bendExcess = (s16)(angleDifference - 0x2000);
-                targetAngle = (s16)(previousAngle - 0x2000);
-            } else if (angleDifference < -0x2000) {
-                bendExcess = (s16)(angleDifference + 0x2000);
-                targetAngle = (s16)(previousAngle + 0x2000);
+            if (angleDifference > DEG(45)) {
+                bendExcess = (s16)(angleDifference - DEG(45));
+                targetAngle = (s16)(previousAngle - DEG(45));
+            } else if (angleDifference < -DEG(45)) {
+                bendExcess = (s16)(angleDifference + DEG(45));
+                targetAngle = (s16)(previousAngle + DEG(45));
             }
             UpdateAngle(ang[segmentIndex], targetAngle, step, angleStep);
             angleCorrection = ang[segmentIndex];
@@ -1099,7 +1099,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
         s16 dd = (s16)(aim - ang[1]);
         headOffset.x = 0;
         headOffset.y = -FX32_CONST(16);
-        UpdateAngle(ang[0], (s16)(ang[1] + dd), 8, 0x100);
+        UpdateAngle(ang[0], (s16)(ang[1] + dd), 8, DEG(1.40625));
     }
     headOffset.Rotate(ang[0]);
     segments = seg;
@@ -1132,12 +1132,12 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
             bendExcess = 0;
             targetAngle = (s16)(-offsetAngle);
             angleDifference = (s16)(previousAngle - (s16)(-offsetAngle));
-            if (angleDifference > 0x2000) {
-                bendExcess = (s16)(angleDifference - 0x2000);
-                targetAngle = (s16)(previousAngle - 0x2000);
-            } else if (angleDifference < -0x2000) {
-                bendExcess = (s16)(angleDifference + 0x2000);
-                targetAngle = (s16)(previousAngle + 0x2000);
+            if (angleDifference > DEG(45)) {
+                bendExcess = (s16)(angleDifference - DEG(45));
+                targetAngle = (s16)(previousAngle - DEG(45));
+            } else if (angleDifference < -DEG(45)) {
+                bendExcess = (s16)(angleDifference + DEG(45));
+                targetAngle = (s16)(previousAngle + DEG(45));
             }
             currentAngle = ang[segmentIndex];
             segmentOffset.Rotate((s16)(bendExcess - (targetAngle - currentAngle)));
@@ -1179,12 +1179,12 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
             bendExcess = 0;
             targetAngle = (s16)(-offsetAngle);
             angleDifference = (s16)(previousAngle - (s16)(-offsetAngle));
-            if (angleDifference > 0x2000) {
-                bendExcess = (s16)(angleDifference - 0x2000);
-                targetAngle = (s16)(previousAngle - 0x2000);
-            } else if (angleDifference < -0x2000) {
-                bendExcess = (s16)(angleDifference + 0x2000);
-                targetAngle = (s16)(previousAngle + 0x2000);
+            if (angleDifference > DEG(45)) {
+                bendExcess = (s16)(angleDifference - DEG(45));
+                targetAngle = (s16)(previousAngle - DEG(45));
+            } else if (angleDifference < -DEG(45)) {
+                bendExcess = (s16)(angleDifference + DEG(45));
+                targetAngle = (s16)(previousAngle + DEG(45));
             }
             ang[segmentIndex] = targetAngle;
             currentAngle = ang[segmentIndex];
@@ -1226,8 +1226,8 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
     int cm, dm;
     Vector2 base;
 
-    speed = 0xa00;
-    speedTarget = 0xa00;
+    speed = FX32_CONST(0.625);
+    speedTarget = FX32_CONST(0.625);
     g1 = sHanaFieldWigglerCount / 3 - 1;
 
     rA = FX_Div(a << 12, g1 << 12);
@@ -1296,10 +1296,10 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
             targetY = FX32_CONST(96);
         targetAngle = cstd::atan2(targetX - x, -(targetY - y));
         angleDifference = (s16)(targetAngle - ang[0]);
-        if (angleDifference > 0x2000)
-            angleDifference = 0x2000;
-        else if (angleDifference < -0x2000)
-            angleDifference = -0x2000;
+        if (angleDifference > DEG(45))
+            angleDifference = DEG(45);
+        else if (angleDifference < -DEG(45))
+            angleDifference = -DEG(45);
         aim = (s16)(ang[1] + angleDifference);
         return;
     }
@@ -1318,21 +1318,21 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
             cstd::atan2(((int)((unsigned int)(randomX & 0x7fffffff) >> 19) * 0x100) - seg[1].x,
                         -(((int)((unsigned int)(randomY & 0x7fffffff) >> 19) * 0xc0) - seg[1].y));
         angleDifference = (s16)(targetAngle - ang[0]);
-        if (angleDifference > 0x2000)
-            angleDifference = 0x2000;
-        else if (angleDifference < -0x2000)
-            angleDifference = -0x2000;
+        if (angleDifference > DEG(45))
+            angleDifference = DEG(45);
+        else if (angleDifference < -DEG(45))
+            angleDifference = -DEG(45);
         aim = (s16)(ang[1] + angleDifference);
     }
 }
 
 void dScMgHanachan_c::Wiggler::StartBounce(int) {
     int i;
-    speed = 0xa00;
-    speedTarget = 0xa00;
+    speed = FX32_CONST(0.625);
+    speedTarget = FX32_CONST(0.625);
     for (i = 0; i < 5; i++) {
         seg[i].x = RAND_FX() << 8;
-        seg[i].y = RAND_FX() * 0xc0;
+        seg[i].y = RAND_FX() * FX32_CONST(0.046875);
         ang[i] = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
     }
     aim = (short)((ang[0] + ang[1]) >> 1);
@@ -1368,8 +1368,8 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
     int i;
     int off;
 
-    speed = 0xa00;
-    speedTarget = 0xa00;
+    speed = FX32_CONST(0.625);
+    speedTarget = FX32_CONST(0.625);
 
     n1 = sHanaFieldWigglerCount - 1;
     A = FX_Div(idx << 12, n1 << 12);
@@ -1452,8 +1452,8 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
         previousIndex = segmentIndex - 1;
         segmentOffset.x = 0;
         segmentOffset.y = (segmentIndex * 2 + 0x10) << 12;
-        segmentOffset.Rotate((s16)(ang[previousIndex] + 0x2000));
-        ang[segmentIndex] = ang[previousIndex] + 0x2000;
+        segmentOffset.Rotate((s16)(ang[previousIndex] + DEG(45)));
+        ang[segmentIndex] = ang[previousIndex] + DEG(45);
         segmentPosition.SetSum(&seg[previousIndex], &segmentOffset);
         seg[segmentIndex].x = segmentPosition.x;
         seg[segmentIndex].y = segmentPosition.y;
@@ -1551,7 +1551,7 @@ s32 dScMgHanachan_c::Render() {
 
 s32 dScMgHanachan_c::Behavior() {
 
-    sHanaSpinAngle[0] = sHanaSpinAngle[0] + 0x800;
+    sHanaSpinAngle[0] = sHanaSpinAngle[0] + DEG(11.25);
     (this->*mPhase)();
     int i = 0;
     if (sHanaFieldWigglerCount > 0) {

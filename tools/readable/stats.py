@@ -33,8 +33,10 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                trivial_literals_in_function_bodies: 0, 1 and -1; a shift count
                (x >> 12); a power-of-two factor, divisor or modulus (x * 2,
                n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);
-               the number inside a unit macro, a tuning value written in its unit
-               (FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800). Named
+               the numbers inside a unit macro (include/units.h), a value written
+               in its unit: FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800;
+               DEG(90) is a quarter turn, not 0x4000; GX_RGB(31, 16, 0) is a
+               colour by channel, not 0x21f. Named
                constants are numeric #defines, enumerators and file-scope
                const/constexpr scalars.
   addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit
@@ -288,14 +290,31 @@ P_PAD = re.compile(r"(?i)^_?pad\w*$")
 P_SHIFT = re.compile(r"(?:<<|>>)=?\s*\(?\s*$")
 P_FACTOR = re.compile(r"(?<![*/%])(?:[*/%])=?\s*$")
 P_INDEX = re.compile(r"\[\s*$")
-P_UNIT = re.compile(r"\bFX(?:32|16)_CONST\(\s*-?\s*$")
+UNIT_MACROS = ("FX32_CONST", "FX16_CONST", "DEG", "GX_RGB")
+P_UNIT_CALL = re.compile(r"\b(?:" + "|".join(UNIT_MACROS) + r")\s*$")
+
+
+def in_unit_macro(body, pos):
+    """True when body[pos] sits inside the parentheses of a unit macro call."""
+    depth = 0
+    for i in range(pos - 1, max(-1, pos - 120), -1):
+        c = body[i]
+        if c == ")":
+            depth += 1
+        elif c == "(":
+            if depth == 0:
+                return bool(P_UNIT_CALL.search(body[max(0, i - 16):i]))
+            depth -= 1
+        elif c in ";{}":
+            return False
+    return False
 P_NEG = re.compile(r"(?:^|[=(,?:+*/&|<>!~\[{]|\breturn|\bcase)\s*-\s*$")
 
 
 def trivial_kind(body, m, v):
     pre = body[max(0, m.start() - 24):m.start()]
     post = body[m.end():m.end() + 2]
-    if P_UNIT.search(pre):
+    if in_unit_macro(body, m.start()):
         return "unit_macro_argument"
     if v == 1 and P_NEG.search(pre):
         return "minus_one"

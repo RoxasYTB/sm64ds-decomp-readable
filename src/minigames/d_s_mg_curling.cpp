@@ -1011,11 +1011,11 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     zi = z >> 12;
 
     if (xi + 0xc >= 0x100) {
-        mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
+        mStone[stoneIndex].angle = DEG(180) - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = FX32_CONST(244);
         PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     } else if (xi - 0xc < 0) {
-        mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
+        mStone[stoneIndex].angle = DEG(180) - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = FX32_CONST(12);
         PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     }

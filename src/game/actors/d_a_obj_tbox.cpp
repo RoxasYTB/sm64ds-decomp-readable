@@ -137,7 +137,7 @@ void daObjTbox_c::State0() {
         playerPos.x = playerPosPtr->x;
         playerPos.y = playerPosPtr->y;
         playerPos.z = playerPosPtr->z;
-        if (AngleDiff(Vec3_HorzAngle(&mPos, &playerPos), mAngle.y) < 0x4000) {
+        if (AngleDiff(Vec3_HorzAngle(&mPos, &playerPos), mAngle.y) < DEG(90)) {
             int openCount = 0;
             int chestCount = 0;
             dActor_c *chest = FindWithActorID(ACTOR_TREASURE_BOX, 0);

@@ -330,8 +330,8 @@ int daHolhei_c::St_TurnHome_Init() {
 int daHolhei_c::St_TurnHome_Main() {
     ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
     if (mTurnWait == 0) {
-        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
-        if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+        if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
             ChangeState(&sWalkState);
     }
     return 1;
@@ -368,7 +368,7 @@ int daHolhei_c::St_Walk_Main() {
         return 1;
     }
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
 
     mHorzSpeed = FX32_CONST(10);
     pl = ClosestPlayer();
@@ -398,7 +398,7 @@ int daHolhei_c::St_WallTurn_Init() {
     mPos.y = mPrevPosY;
     mPos.z = mPrevPosZ;
     mHorzSpeed = 0;
-    if (AngleDiff(mTargetAngY, Vec3_HorzAngle(&mPos, &mHomePos)) <= 0x2000)
+    if (AngleDiff(mTargetAngY, Vec3_HorzAngle(&mPos, &mHomePos)) <= DEG(45))
         mTargetAngY = (s16)(mPrevAngle.y - 0x1000);
     else
         mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
@@ -421,9 +421,9 @@ int daHolhei_c::St_WallTurn_Main() {
             return 1;
         }
     }
-    if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
+    if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
         mHorzSpeed = FX32_CONST(10);
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
     return 1;
 }
 
@@ -439,8 +439,8 @@ int daHolhei_c::St_SlopeTurn_Init() {
 /* Turn toward mTargetAngY. Facing it starts the walk; otherwise the timer
    is refreshed. When the timer expires, cool down and return to the walk. */
 int daHolhei_c::St_SlopeTurn_Main() {
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
-    if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+    if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
         mHorzSpeed = FX32_CONST(10);
     else
         mStateTimer = 20;
@@ -485,8 +485,8 @@ int daHolhei_c::St_Charge_Main() {
 
     if (mChargeStep == 0) {
         mTargetAngY = HorzAngleToCPlayer();
-        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0x80, 0x200, 0x400);
-        if (AngleDiff(mTargetAngY, mAngle.y) < 0x200) {
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, DEG(0.703125), DEG(2.8125), DEG(5.625));
+        if (AngleDiff(mTargetAngY, mAngle.y) < DEG(2.8125)) {
             mHorzSpeed = FX32_CONST(30);
             mChargeStep = 1;
             mChasePos.x = pos.x;
@@ -661,7 +661,7 @@ void daHolhei_c::HandleCylinderHit() {
     daPly_c *player = static_cast<daPly_c *>(a);
     angle = HorzAngleToCPlayer();
     angle = AngleDiff(angle, mAngle.y);
-    if (angle > 0x2000) {
+    if (angle > DEG(45)) {
         if ((mdCc_c.hitFlags & DCC_GRAB) == 0)
             return;
         mFlags |= ACTOR_FLAG_GRABBABLE;

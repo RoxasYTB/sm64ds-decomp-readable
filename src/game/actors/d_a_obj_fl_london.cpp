@@ -69,7 +69,7 @@ s32 daObjFl_London_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(gFlLondonCollisionFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x1000, mAngle.y, sFlLondonClpsBlock);
+    mMeshCollider.SetFile(k, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlLondonClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mFlag = 0;
     mCooldown = 15;

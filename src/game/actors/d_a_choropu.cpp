@@ -163,7 +163,7 @@ void daChoropu_c::UpdateWait() {
         v.x = q[0];
         v.y = q[1];
         v.z = q[2];
-        if ((short)AngleDiff(mAngle.y, Vec3_HorzAngle(&mPos, &v)) >= 0x4000)
+        if ((short)AngleDiff(mAngle.y, Vec3_HorzAngle(&mPos, &v)) >= DEG(90))
             return;
         if (Vec3_HorzDist(&mPos, &v) >= FX32_CONST(500))
             return;

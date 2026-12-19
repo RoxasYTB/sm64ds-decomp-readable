@@ -597,7 +597,7 @@ void daKuriKing_c::EnterScaleChange() {
 }
 
 void daKuriKing_c::UpdateMegaKnockback() {
-    if(ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1)==0)
+    if(ApproachAngle(&this->mWalkSpeed, 0, 0xa, DEG(1.40625), 1)==0)
         ChangeState(STATE_WALK);
     else
         WalkAlongRing();
@@ -608,7 +608,7 @@ void daKuriKing_c::EnterMegaKnockback()
 }
 
 void daKuriKing_c::UpdateKnockback() {
-    if (ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1) == 0) {
+    if (ApproachAngle(&this->mWalkSpeed, 0, 0xa, DEG(1.40625), 1) == 0) {
         if (this->mAnmModel.Finished() == 0)
             return;
         if (this->mSizeIndex == 0) {
@@ -716,7 +716,7 @@ void daKuriKing_c::UpdatePlayerBehind() {
   if (this->DistToCPlayer() >= FX32_CONST(1200)) {
       ChangeState(STATE_WALK);
   } else {
-      if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < 0x3000) {
+      if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < DEG(67.5)) {
           ChangeState(STATE_WALK);
           return;
       }
@@ -742,7 +742,7 @@ void daKuriKing_c::UpdateWalk() {
     WalkAlongRing();
     if (this->DistToCPlayer() >= FX32_CONST(1200))
         return;
-    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) <= 0x4000)
+    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) <= DEG(90))
         return;
     ChangeState(STATE_PLAYER_BEHIND);
 }
@@ -939,7 +939,7 @@ int daKuriKing_c::FinishTurnAround() {
 
 void daKuriKing_c::TurnIfPlayerBehind() {
     int ang = (short)(this->mWalkAngle + this->mDirection * 0x4500);
-    if (AngleDiff(ang, this->HorzAngleToCPlayer()) <= 0x4000)
+    if (AngleDiff(ang, this->HorzAngleToCPlayer()) <= DEG(90))
         return;
     PlayAnim(ANIM_TURN);
     this->mDirection *= -1;
@@ -970,7 +970,7 @@ Vector3 daKuriKing_c::GoombaSpawnPos(int n_) {
         quo = n / 3;
         mode = mSizeIndex;
         if (mode == 3) {
-            scale = 0x546000;
+            scale = FX32_CONST(1350.0);
         } else if (mode == 2) {
             scale = quo * 0xb4000 + 0x4ec000;
         } else {
@@ -1031,7 +1031,7 @@ int daKuriKing_c::CalcWalkAnimSpeed() {
     if (num < 0) num = -num;
     den = sWalkAnimDivisorBySize[this->mSizeIndex] + (sMaxWalkSpeedBySize[3] << 12) + 1;
     r = FX_Div(num, den);
-    if (r < 0x1000) return 0x1000;
+    if (r < 0x1000) return FX32_CONST(1.0);
     if (r > 0x3000) return FX32_CONST(3);
     return r;
 }
@@ -1170,7 +1170,7 @@ void daKuriKing_c::HandleCylinderHits() {
                     } else {
                         int ang = Vec3_HorzAngle(&this->mPos, &pl->mPos);
                         dir = 1;
-                        if (AngleDiff(ang, this->mAngle.y) > 0x4000)
+                        if (AngleDiff(ang, this->mAngle.y) > DEG(90))
                             dir = -1;
                         PlayAnim(ANIM_WAIT);
                         ChangeState(STATE_MEGA_KNOCKBACK);
@@ -1223,7 +1223,7 @@ void daKuriKing_c::HandleCylinderHits() {
     {
         int ang2 = Vec3_HorzAngle(&this->mPos, &player->mPos);
         dir2 = 1;
-        if (AngleDiff(ang2, this->mAngle.y) > 0x4000) {
+        if (AngleDiff(ang2, this->mAngle.y) > DEG(90)) {
             PlayAnim(dir2);
             dir2 = -1;
         } else {
@@ -1359,7 +1359,7 @@ void daKuriKing_c::WalkAlongRing() {
         this->mPos.x = FX_MUL(FX_SinIdx(((u16)this->mWalkAngle) >> 4), 0x546000);
         this->mPos.z = FX_MUL(FX_CosIdx(((u16)this->mWalkAngle) >> 4), 0x546000);
     }
-    ApproachAngle(&this->mAngle.y, (this->mDirection * 0x4500) + this->mWalkAngle, 0xa, 0x800,
+    ApproachAngle(&this->mAngle.y, (this->mDirection * 0x4500) + this->mWalkAngle, 0xa, DEG(11.25),
                   0x10);
 }
 
@@ -1373,8 +1373,8 @@ void daKuriKing_c::UpdateShadows() {
     mtx = IDENTITY_MATRIX4X3;
     for (i = 0; i < 3; i++) {
         height = mPos.y - mSpawnPosY;
-        if (height <= 0x1000)
-            height = 0x1000;
+        if (height <= FX32_CONST(1.0))
+            height = FX32_CONST(1.0);
         rad = (mdCc_cs[i + 1].radius << 1) - FX_MUL(height, 0x180);
         if (rad < 0xa000)
             rad = 0xa000;
@@ -1659,7 +1659,7 @@ int daKuriKing_c::InitResources()
     mDirection = -1;
     mMaxWalkSpeed = (s16)(mDirection * sMaxWalkSpeedBySize[mSizeIndex]);
     mWalkSpeed = 0;
-    mWalkAngle = 0x1000;
+    mWalkAngle = DEG(22.5);
     mWalkAngle += mWalkSpeed;
 
     mPos.x = FX_MUL(FX_SinIdx((u16)mWalkAngle >> 4), 0x546000);
@@ -1690,7 +1690,7 @@ int daKuriKing_c::InitResources()
 
     mMegaMushroomID = 0;
     mShouldRender = 1;
-    mCurrentScale = 0x1000;
+    mCurrentScale = FX32_CONST(1.0);
 
     return 1;
 }

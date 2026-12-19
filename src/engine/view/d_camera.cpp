@@ -501,7 +501,7 @@ int dCamera_c::Behavior()
                 if (ApproachLinear2(mRollShake, 0, 0x10) != 0) {
                     mRollShakePhase = 0;
                 } else {
-                    mRollShakePhase += 0x3000;
+                    mRollShakePhase += DEG(67.5);
                 }
             }
         }
@@ -587,7 +587,7 @@ int dCamera_c::Render()
     fov = mFovAngle;
     roll = mAngleZ;
 
-    if (Vec3_Dist(&target, &mPrevLookAt) < 0x1000 && Vec3_Dist(&eye, &mPrevPos) < 0x1000) {
+    if (Vec3_Dist(&target, &mPrevLookAt) < FX32_CONST(1.0) && Vec3_Dist(&eye, &mPrevPos) < FX32_CONST(1.0)) {
         target = mPrevLookAt;
         eye = mPrevPos;
     }
@@ -738,7 +738,7 @@ void dCamera_c::SetFovShake(int amplitude, int decay, int shakeSpeed) {
  * and phase step and only raises the shake; this one sets a fixed magnitude
  * unconditionally, so the address name stays. */
 void dCamera_c::StartRollShake() {
-    mRollShake = 0x180;
+    mRollShake = DEG(2.109375);
 }
 
 /* Returns the under-water bit of mFlags MASKED, not normalised to 0/1 -- the
@@ -1035,7 +1035,7 @@ void dCamera_c::ResetCamera() {
         PlaceBehindTargetPlayer();
         view = (CamViewObj *)GetViewObj(param1 & 0xff);
         SetVec(pos, view->x << 12, view->y << 12, view->z << 12);
-        mBaseAngleY = view->angleY + 0x8000;
+        mBaseAngleY = view->angleY + DEG(180);
         return;
     }
     SetMode(CAM_MODE_START);
@@ -1628,14 +1628,14 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
         if (behindHeld != 0) {
             mBehindAngleY = (mTargetPlayer->mAngle.y + 0x8000);
         }
-        mRecentering = (ApproachAngle(&mEasedAngleY, mBehindAngleY, 4, 0x400, 0x100) != 0);
+        mRecentering = (ApproachAngle(&mEasedAngleY, mBehindAngleY, 4, DEG(5.625), DEG(1.40625)) != 0);
         mBaseAngleOffset = (mEasedAngleY - mBaseAngleY);
-        mBaseAngleOffset = ((mBaseAngleOffset + 0x1000) & -0x2000);
+        mBaseAngleOffset = ((mBaseAngleOffset + DEG(22.5)) & -0x2000);
         mFlags |= CAM_FLAG_TURNING;
     } else {
         if (view != 0) {
             if (view->type == VIEW_TYPE_8_DIRECTIONS && view != mViewObj) {
-                mBaseAngleY = (view->angleY + 0x8000);
+                mBaseAngleY = (view->angleY + DEG(180));
                 if (view->p1 == 0) {
                     mEasedAngleY = mBaseAngleY;
                     mFlags |= CAM_FLAG_SNAP_POS;
@@ -1663,10 +1663,10 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
                 if (pressed != 0 || mStateTimer == 0) {
                     u32 dir = mTurnButtons;
                     if (dir & CAM_BUTTON_TURN_LEFT) {
-                        mBaseAngleOffset -= 0x2000;
+                        mBaseAngleOffset -= DEG(45);
                         mFlags |= CAM_FLAG_TURN_LEFT;
                     } else if (dir & CAM_BUTTON_TURN_RIGHT) {
-                        mBaseAngleOffset += 0x2000;
+                        mBaseAngleOffset += DEG(45);
                         mFlags |= CAM_FLAG_TURN_RIGHT;
                     }
                     mStateTimer = 20;
@@ -1736,7 +1736,7 @@ void dCamera_c::UpdateRadialCamera(CamViewObj *obj, int speed) {
                     s16 a2;
                     rc.surface.CopyNormalTo(normal);
                     a2 = cstd::atan2(normal.x, normal.z);
-                    if (AngleDiff(a2, angle) < 0x1800)
+                    if (AngleDiff(a2, angle) < DEG(33.75))
                         angle = a2;
                 }
             }
@@ -2301,7 +2301,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                     if (view->p1 == 0) {
                         SetVec(pos, view->x << 12, view->y << 12, view->z << 12);
                     } else {
-                        s16 a = (view->angleY + 0x8000);
+                        s16 a = (view->angleY + DEG(180));
                         if (mTargetAngleY != a) {
                             mTargetAngleY = a;
                             mTurningToTarget = 1;
@@ -2309,7 +2309,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                     }
                 } else {
                     if (mTurningToTarget == 0) {
-                        mTargetAngleY += 0x8000;
+                        mTargetAngleY += DEG(180);
                     }
                 }
                 Vec3_Sub(&offset, &pos, &lookAt);
@@ -2347,7 +2347,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                         diff = sba - mAngleY;
                                         sba += (diff < 0) ? 0x4000 : -0x4000;
                                         if (mTurningToTarget != 0) {
-                                            if (AngleDiff(sba, mTargetAngleY) >= 0x4000)
+                                            if (AngleDiff(sba, mTargetAngleY) >= DEG(90))
                                                 sba = mTargetAngleY;
                                         }
                                         mTargetAngleY = sba;
@@ -2389,22 +2389,22 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                     if (turnInput != 0) {
                                         mBehindAngleY = mTargetPlayer->mAngle.y + 0x8000;
                                     }
-                                    mRecentering = ApproachAngle(&mAngleY, mBehindAngleY, 4, 0x800,
-                                                                 0x400) != 0;
+                                    mRecentering = ApproachAngle(&mAngleY, mBehindAngleY, 4, DEG(11.25),
+                                                                 DEG(5.625)) != 0;
                                     if (mRecentering != 0)
                                         mFlags |= CAM_FLAG_TURNING;
                                 } else {
                                     if (turnInput & CAM_BUTTON_TURN_LEFT) {
-                                        mAngleY -= 0x400;
+                                        mAngleY -= DEG(5.625);
                                         mFlags |= CAM_FLAG_TURN_LEFT;
                                     } else {
-                                        mAngleY += 0x400;
+                                        mAngleY += DEG(5.625);
                                         mFlags |= CAM_FLAG_TURN_RIGHT;
                                     }
                                 }
                                 turnInput = 0;
                             } else if (mTurningToTarget != 0) {
-                                if (ApproachAngle(&mAngleY, mTargetAngleY, 0x10, 0x200, 0x100) == 0)
+                                if (ApproachAngle(&mAngleY, mTargetAngleY, 0x10, DEG(2.8125), DEG(1.40625)) == 0)
                                     mTurningToTarget = 0;
                             } else {
                                 m = mode;
@@ -2419,11 +2419,11 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                     if (m == &sCameraModeGrabBowserTailTurn) {
                                         mAngleY = t0 + mBaseAngleOffset;
                                     } else if (dist <= farDist) {
-                                        ApproachAngle(&mAngleY, t0, 0x14, 0x600, 0x28);
+                                        ApproachAngle(&mAngleY, t0, 0x14, DEG(8.4375), 0x28);
                                     } else if (m->flags & 0x100) {
                                         mAngleY = sb;
                                     } else if (r7 <= nearDist) {
-                                        ApproachAngle(&mAngleY, t0, 0x14, 0x64, 0x28);
+                                        ApproachAngle(&mAngleY, t0, 0x14, DEG(0.55), 0x28);
                                     }
                                 }
                             }
@@ -2438,7 +2438,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                         sb = 0x3f80;
                                     fp = Vec3_HorzLen(&offset);
                                     pitch = cstd::atan2(-offset.y, fp);
-                                    ApproachAngle((s16 *)&pitch, sb, 0x20, 0x800, 0);
+                                    ApproachAngle((s16 *)&pitch, sb, 0x20, DEG(11.25), 0);
                                     offset.y = FX_MUL(dist, -FX_SinIdx(pitch >> 4));
                                     t0 = FX_Div(FX_MUL(dist, FX_CosIdx(pitch >> 4)), fp);
                                     offset.x = FX_MUL(offset.x, t0);
@@ -2675,10 +2675,10 @@ int dCamera_c::CameraZoomState_Main() {
         this->mAngleY -= FX_MUL(yawInput, 0x200);
 
         yawDelta = (s16)(this->mAngleY - newAngle);
-        if (yawDelta < -0x2000) {
+        if (yawDelta < -DEG(45)) {
             clamped = -0x2000;
         } else {
-            if (yawDelta > 0x2000) {
+            if (yawDelta > DEG(45)) {
                 clamped = 0x2000;
             } else {
                 clamped = yawDelta;
@@ -2824,10 +2824,10 @@ int dCamera_c::InsideCannonState_Main() {
         }
         {
             int angle = this->mTargetAngleY;
-            if (angle < -0x4000)
-                angle = -0x4000;
-            else if (angle > 0x4000)
-                angle = 0x4000;
+            if (angle < -DEG(90))
+                angle = -DEG(90);
+            else if (angle > DEG(90))
+                angle = DEG(90);
             this->mTargetAngleY = angle;
         }
         this->mAngleY = this->mBehindAngleY + this->mTargetAngleY;
@@ -2837,8 +2837,8 @@ int dCamera_c::InsideCannonState_Main() {
             int angle = this->mAngleX;
             if (angle < 0)
                 angle = 0;
-            else if (angle > 0x38e3)
-                angle = 0x38e3;
+            else if (angle > DEG(79.997))
+                angle = DEG(79.997);
             this->mAngleX = angle;
         }
         if (this->mTargetAngleY != prevTargetYaw || this->mAngleX != prevPitch) {
@@ -2851,7 +2851,7 @@ int dCamera_c::InsideCannonState_Main() {
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngleY);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngleX);
     MTX_MultVec43(&v, &gScratchMtx, &this->lookAt);
-    this->mTargetPlayer->mAngle.y = this->mAngleY - 0x8000;
+    this->mTargetPlayer->mAngle.y = this->mAngleY - DEG(180);
     return 1;
 }
 
@@ -2874,7 +2874,7 @@ int dCamera_c::LookAtExitState_Main() {
 
     ApproachLinear(this->mLookTargetPos, goal, FX32_CONST(8));
 
-    this->ApproachDist(0x300000);
+    this->ApproachDist(FX32_CONST(768.0));
 
     return 1;
 }
@@ -2996,10 +2996,10 @@ int dCamera_c::ApproachLookAtAndAngles(Vector3 *target, int angleY, int angleX) 
     int angleMoving;
     moving = (Camera_EaseOutToward(this, &lookAt, target) != 1);
     UpdateAngles();
-    angleMoving = ApproachAngle(&mAngleY, angleY, 8, 0x4000, 0x80);
+    angleMoving = ApproachAngle(&mAngleY, angleY, 8, DEG(90), DEG(0.703125));
     if (angleMoving != 0)
         moving = 1;
-    angleMoving = ApproachAngle(&mAngleX, angleX, 8, 0x4000, 0x80);
+    angleMoving = ApproachAngle(&mAngleX, angleX, 8, DEG(90), DEG(0.703125));
     return (moving | angleMoving) == 0;
 }
 
@@ -3049,7 +3049,7 @@ int dCamera_c::KeepPosOutOfWalls() {
         }
     }
 
-    scale = 0x200;
+    scale = FX32_CONST(0.125);
     if (mFlags & (CAM_FLAG_WALL_HIT | CAM_FLAG_WALL_STEEP)) {
         SetVec(v0, mTargetPos.x, mTargetPos.y + CAM_TARGET_HEAD, mTargetPos.z);
         Vec3_Sub(&dir1, &pos, &v0);
@@ -3076,15 +3076,15 @@ int dCamera_c::KeepPosOutOfWalls() {
                     if ((f & CAM_FLAG_WALL_HIT) && mTurningToTarget != 0 &&
                         !(f & (CAM_FLAG_WALL_REVERSE | CAM_FLAG_HOLD_MODE))) {
                         int a = cstd::atan2(n1.x, n1.z);
-                        if (AngleDiff(a, cstd::atan2(mWallNormal.x, mWallNormal.z)) > 0x6000) {
-                            mTargetAngleY += 0x8000;
+                        if (AngleDiff(a, cstd::atan2(mWallNormal.x, mWallNormal.z)) > DEG(135)) {
+                            mTargetAngleY += DEG(180);
                             mFlags |= CAM_FLAG_WALL_REVERSE;
                         }
                     }
                 }
             }
         }
-        scale = 0x1000;
+        scale = FX32_CONST(1.0);
     }
 
     {
@@ -3093,7 +3093,7 @@ int dCamera_c::KeepPosOutOfWalls() {
             SetVec(v0, mTargetPos.x,
                    (f & CAM_FLAG_HOLD_MODE) ? pos.y : CAM_TARGET_HEAD + mTargetPos.y, mTargetPos.z);
         } else {
-            scale = 0x1000;
+            scale = FX32_CONST(1.0);
             v0 = mPrevPos;
         }
     }
@@ -3496,13 +3496,13 @@ int CutsceneDanceFlyAwayStart(dCamera_c *cam) {
     }
     lvl = SublevelToLevel(gCurrentSublevel);
     if (lvl == COURSE_SNOW_MT && gLastCollectedStarId == 4) {
-        StarDanceBoundYaw(cam, 0x5600, 0x800);
+        StarDanceBoundYaw(cam, DEG(120.9375), DEG(11.25));
     } else if (lvl == COURSE_HIGH_MT && gLastCollectedStarId == 2) {
-        StarDanceBoundYaw(cam, 0, 0x800);
+        StarDanceBoundYaw(cam, 0, DEG(11.25));
     } else if (lvl == COURSE_SNOW_LAND && gLastCollectedStarId == 1) {
-        StarDanceBoundYaw(cam, 0x2000, 0x800);
+        StarDanceBoundYaw(cam, DEG(45), DEG(11.25));
     } else if (lvl == COURSE_RAINBOW_CRUISE && gLastCollectedStarId == 3) {
-        StarDanceBoundYaw(cam, 0, 0x800);
+        StarDanceBoundYaw(cam, 0, DEG(11.25));
     }
     return 1;
 }
@@ -3632,7 +3632,7 @@ int RotateAndMoveVec3f(dCamera_c *cam, u8 *p) {
 int dCamera_c::ApproachFovAngle(u8 *data) {
     short v = ReadUnalignedShort(data);
     unsigned char b = data[2];
-    ApproachAngle(&this->mFovAngle, v, b, 0x4000, 0);
+    ApproachAngle(&this->mFovAngle, v, b, DEG(90), 0);
     return 1;
 }
 
@@ -3655,9 +3655,9 @@ int CutsceneDanceCloseupStart(dCamera_c *cam) {
     int lvl = SublevelToLevel(gCurrentSublevel);
 
     if (lvl == COURSE_KAIZOKU && gLastCollectedStarId == 5) {
-        StarDanceBoundYaw(camera, 0, 0x4000);
+        StarDanceBoundYaw(camera, 0, DEG(90));
     } else if (lvl == COURSE_WATER_LAND && gLastCollectedStarId == 1) {
-        StarDanceBoundYaw(camera, 0x8000, 0x5000);
+        StarDanceBoundYaw(camera, DEG(180), DEG(112.5));
     }
 
     return 1;
@@ -3705,7 +3705,7 @@ int CutsceneGrandStarStart(dCamera_c *cam) {
     Vector3 offset = sGrandStarStartLookAtOffset;
 
     short angle = cam->mTargetPlayer->mAngle.y;
-    angle = (angle + 0x8000);
+    angle = (angle + DEG(180));
 
     Vec3_RotateYAndTranslate(&cam->savedLookAt, &cam->mTargetPlayer->mPos, angle, &offset);
 
@@ -3740,7 +3740,7 @@ int CutsceneGrandStarFocusMario(dCamera_c *cam) {
    behind the target player and clear savedLookAt. */
 int CutsceneGrandStarMarioJump(dCamera_c *cam) {
     int yaw = cam->mTargetPlayer->mAngle.y;
-    yaw += 0x8000;
+    yaw += DEG(180);
     cam->mTargetAngleY = yaw;
     SetVec(cam->savedLookAt, 0, 0, 0);
     return 1;

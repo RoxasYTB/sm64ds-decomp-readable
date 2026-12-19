@@ -400,7 +400,7 @@ void daTrs_c::UpdatePose() {
         {
             TrsBone *m = (TrsBone *)this->mAnmModel.data.bones;
             m->rotX = this->mAngle.x;
-            m->rotY = (s16)(ang - 0x4000);
+            m->rotY = (s16)(ang - DEG(90));
             m->rotZ = this->mAngle.z;
         }
         this->mAnmModel.data.UpdateVertsUsingBones();
@@ -450,7 +450,7 @@ void daTrs_c::UpdateModelAndShadow() {
         return;
     if (mBooFlags.carrying) {
         if (this->mCarriedID != TRS_ID_T_BASKET) {
-            this->mCarriedAngleY += 0xc00;
+            this->mCarriedAngleY += DEG(16.875);
         }
         Matrix4x3_FromRotationY(&this->mCarriedModel.mat4x3, this->mCarriedAngleY);
         this->mCarriedModel.mat4x3.t.x = this->mCarriedPos.x >> 3;
@@ -527,7 +527,7 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     v.x = this->mHomePos.x;
     v.y = this->mHomePos.y;
     v.z = this->mHomePos.z;
-    this->mClsnScale = 0x2000;
+    this->mClsnScale = FX32_CONST(2.0);
 
     a = this->mState;
     if (a == 0) {
@@ -703,7 +703,7 @@ int daTrs_c::UpdateCageInactive() {
 
     this->mBigBooID = 0;
     this->mTargetOpacity = 0xff;
-    this->mClsnScale = 0x2000;
+    this->mClsnScale = FX32_CONST(2.0);
     this->mScale.x = FX32_CONST(2);
     this->mScale.y = FX32_CONST(2);
     this->mScale.z = FX32_CONST(2);
@@ -722,7 +722,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
     Vector3 target = this->mHomePos;
     s16 r4 = 0xc00;
 
-    this->mClsnScale = 0x1000;
+    this->mClsnScale = FX32_CONST(1.0);
 
     switch (this->mState) {
     case PATH_BOO_STATE_HIDDEN:
@@ -1314,7 +1314,7 @@ void daTrs_c::UpdateKeyBooAttack() {
             dActor_c *fb;
             this->mAngle.x = 0x1000;
             PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_FIRE, &this->mCamSpacePos);
-            fb = SpawnFireball(v, &this->mAngle, 0x14000, 0x6999, 4);
+            fb = SpawnFireball(v, &this->mAngle, FX32_CONST(20.0), 0x6999, 4);
             this->mAngle.x = 0;
             if (this->mBooFlags.mirrored)
                 ((daFPknBall_c *)fb)->mMirrored = 1;
@@ -1400,7 +1400,7 @@ void daTrs_c::UpdateKeyBooInit() {
     this->mState = KEY_BOO_STATE_INTRO;
     this->mOpacity = 0;
     this->mTargetOpacity = this->mOpacity;
-    this->mClsnScale = 0x1000;
+    this->mClsnScale = FX32_CONST(1.0);
     this->mHitPoints = 3;
 
     scale = this->mClsnScale;
@@ -1697,7 +1697,7 @@ void daTrs_c::UpdateBigBooInactive() {
                 this->mBooFlags.soundStarted = 1;
             }
 
-            this->mHorzSpeed = 0x800;
+            this->mHorzSpeed = FX32_CONST(0.5);
             this->mState = BIG_BOO_STATE_APPROACH;
             r = (char *)dActor_c::FindWithActorID(TRS_ID_MERRYGOROUND, 0);
 
@@ -2048,7 +2048,7 @@ void daTrs_c::UpdateLeashedInactive() {
 
     Stop();
     this->mState = BOO_STATE_CHASE;
-    this->mClsnScale = 0x1000;
+    this->mClsnScale = FX32_CONST(1.0);
     this->mTargetOpacity = 0xff;
 }
 
@@ -2061,7 +2061,7 @@ void daTrs_c::UpdateInactive() {
         if (this->mDeathMode != 2) this->mState = BOO_STATE_EMERGE;
         else this->mState = BOO_STATE_CHASE;
     }
-    this->mClsnScale = 0x1000;
+    this->mClsnScale = FX32_CONST(1.0);
     this->mTargetOpacity = 0xff;
 }
 

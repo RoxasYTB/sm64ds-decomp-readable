@@ -489,7 +489,7 @@ int daBakubaku_c::ExecuteSurface() {
         ApproachLinear(mPrevAngle.x, 0, 0x200);
         mLungePhase = 1;
         mMouthOpen = 0;
-        if (AngleDiff(mPrevAngle.x, 0) < 0x200) {
+        if (AngleDiff(mPrevAngle.x, 0) < DEG(2.8125)) {
             mPrevAngle.x = 0;
             mChaseCooldown = 100;
             mAngTarget = mAngle.y;

@@ -768,9 +768,9 @@ void MessageWindow_Update(void) {
                 }
             }
         }
-        gMessageWindow.scale += 0x100;
-        if (gMessageWindow.scale > 0x1000) {
-            gMessageWindow.scale = 0x1000;
+        gMessageWindow.scale += FX32_CONST(0.0625);
+        if (gMessageWindow.scale > FX32_CONST(1.0)) {
+            gMessageWindow.scale = FX32_CONST(1.0);
             if (gMessageWindow.kind == 1 || gMessageWindow.kind == 2 ||
                 gMessageWindow.kind == 6 || gMessageWindow.kind == 7 ||
                 gMessageWindow.kind == 8) {
@@ -812,7 +812,7 @@ void MessageWindow_Update(void) {
             gMessageWindow.textDrawn = 0;
             MI_CpuFillFast(gMenuTextPlanes[0], zero, gMenuTextPlaneSizes[0]);
         }
-        gMessageWindow.scale -= 0x100;
+        gMessageWindow.scale -= FX32_CONST(0.0625);
         if (gMessageWindow.scale < 0) {
             gMessageWindow.scale = 0;
             MessageWindow_SetClosed();
@@ -839,7 +839,7 @@ void MessageWindow_Close(void) {
     int kind = gMessageWindow.kind;
     gMessageWindow.state = OV007_WINDOW_CLOSING;
     gMessageWindow.timer = gMessageWindowShowFrames[kind];
-    gMessageWindow.scale = 0x1000;
+    gMessageWindow.scale = FX32_CONST(1.0);
 }
 
 /* The message kind the window was opened for. */

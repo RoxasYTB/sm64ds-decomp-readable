@@ -72,7 +72,7 @@ s32 daDgr_c::InitResources() {
     }
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gDonguruCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sDgrClps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sDgrClps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mAngle.y = 0;

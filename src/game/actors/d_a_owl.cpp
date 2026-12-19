@@ -228,7 +228,7 @@ int daOwl_c::UpdateCarrying() {
         mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
-    ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.x, 0, 0xa, DEG(2.8125), DEG(1.40625));
 
     if (mWithMeshClsn.IsOnWall() != 0 || dBgCh_Actr_IsOnCeiling(&mWithMeshClsn) != 0) {
         rider = mRider;
@@ -295,8 +295,8 @@ int daOwl_c::UpdateHover() {
         mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
     }
 
-    ApproachAngle(&mPrevAngle.y, mWanderAngleY, 0xa, 0x200, 0x100);
-    ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.y, mWanderAngleY, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, 0, 0xa, DEG(2.8125), DEG(1.40625));
 
     /* The forward step rotated into the speed, and a zero vector nothing
        reads. Without it the function is 0x230 of 0x23c.
@@ -337,13 +337,13 @@ int daOwl_c::UpdateTalk() {
     w.x = v.x;
     w.y = v.y;
     w.z = v.z;
-    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &w), 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &w), 0xa, DEG(2.8125), DEG(1.40625));
     Vector3 u;
     v.y += FX32_CONST(200);
     u.x = v.x;
     u.y = v.y;
     u.z = v.z;
-    ApproachAngle(&mPrevAngle.x, Vec3_VertAngle(&mPos, &u), 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.x, Vec3_VertAngle(&mPos, &u), 0xa, DEG(2.8125), DEG(1.40625));
     if (mTalkTarget->GetTalkState() < 0) {
         mTalkState = TALK_DONE;
         ChangeState(OWL_STATE_HOVER);
@@ -384,7 +384,7 @@ int daOwl_c::UpdateDormant() {
             d.x = 0;
             d.y = 0;
             d.z = FX32_CONST(800);
-            Matrix4x3_FromRotationY(&gScratchMtx, 0x4000);
+            Matrix4x3_FromRotationY(&gScratchMtx, DEG(90));
             MTX_MultVec43(&d, &gScratchMtx, &mAnchor);
             {
                 mAnchor.x += mPos.x;
@@ -441,7 +441,7 @@ void daOwl_c::FollowRiderMatrix() {
     m = mRider;
     gScratchMtx = *m->mCarryMatrix;
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(3), 0, 0);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x6000, 0x1000, FX32_CONST(4));
+    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -DEG(135), DEG(22.5), FX32_CONST(4));
     v.x = gScratchMtx.t.x;
     v.y = gScratchMtx.t.y;
     v.z = gScratchMtx.t.z;

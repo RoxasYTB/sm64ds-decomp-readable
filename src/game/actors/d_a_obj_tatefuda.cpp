@@ -623,9 +623,9 @@ void daObjTatefuda_c::Talk()
     msgPos.y = my;
     msgPos.z = mz;
 
-    scale = 0x5a000;
+    scale = FX32_CONST(90.0);
     if (mPoundsLeft == 1) {
-        scale = 0x78000;
+        scale = FX32_CONST(120.0);
     }
     tx = mPos.x;
     tgt.x = tx;
@@ -740,7 +740,7 @@ int daObjTatefuda_c::TryStartTalk() {
     if (other == 0 || !IsPlayerActor(other))
         return 0;
     int ang = Vec3_HorzAngle(&mPos, &other->mPos);
-    if (AngleDiff(ang, mAngle.y) > 0x4000)
+    if (AngleDiff(ang, mAngle.y) > DEG(90))
         return 0;
     mTalkingPlayer = other;
     if (other->StartTalk(*this, false) == 0)
@@ -780,7 +780,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
         int ang = Vec3_HorzAngle(&mPos, &other->mPos);
         if (other->param1 != PLAYER_CHAR_WARIO)
             return;
-        if (AngleDiff(ang, mAngle.y) <= 0x4000)
+        if (AngleDiff(ang, mAngle.y) <= DEG(90))
             return;
     }
     if ((mdCcAc_c.hitFlags & DCC_GRAB) == 0)

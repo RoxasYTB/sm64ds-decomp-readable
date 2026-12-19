@@ -310,7 +310,7 @@ void daFish_c::StateFlee() {
         this->mAnmModel.speed = FX32_ONE;
     }
     if (this->mHorzSpeed < this->mMaxSpeed) {
-        this->mHorzSpeed += 0x800;
+        this->mHorzSpeed += FX32_CONST(0.5);
     }
     pl = this->ClosestPlayer();
     if (pl == 0)

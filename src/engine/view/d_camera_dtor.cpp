@@ -53,9 +53,9 @@ void Camera_ApproachOrbitAroundTarget(dCamera_c *cam, int distTarget, int distSt
     Vec3fGetDistAndAngle(trans, &cam->pos, &dist, &vertAng, &horzAng);
     ApproachAsymptotic(&dist, distTarget, distStep, 0x7fffffff);
     if (vertDiv != 0)
-        ApproachAngle(&vertAng, vertTarget, vertDiv, 0x4000, 0);
+        ApproachAngle(&vertAng, vertTarget, vertDiv, DEG(90), 0);
     if (horzDiv != 0)
-        ApproachAngle(&horzAng, horzTarget, horzDiv, 0x4000, 0);
+        ApproachAngle(&horzAng, horzTarget, horzDiv, DEG(90), 0);
     Vec3fSetDistAndAngle(&cam->pos, trans, dist, vertAng, horzAng);
 }
 

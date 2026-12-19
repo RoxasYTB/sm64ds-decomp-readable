@@ -73,7 +73,7 @@ void daWater_Ring_c::CheckPlayerPass() {
         otherPos.y = pos.y;
         otherPos.z = pos.z;
     }
-    if (AngleDiff(mAngle.x, Vec3_VertAngle(&mPos, &otherPos)) >= 0x3000)
+    if (AngleDiff(mAngle.x, Vec3_VertAngle(&mPos, &otherPos)) >= DEG(67.5))
         return;
     if ((mRingType == 1 && ((mPrevPlayerAngle >> 16) & 1) != ((HorzAngleToCPlayer() >> 16) & 1)) ||
         mRingType != 1) {

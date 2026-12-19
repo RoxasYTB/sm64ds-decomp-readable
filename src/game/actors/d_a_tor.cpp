@@ -70,7 +70,7 @@ void daTor_c::UpdateSpin(s32 scale)
     s32 radiusScale = (wave + 0x1000) >> 1;
     s32 frameScale = FX_MUL(scale, 0x666);
     s32 radius = FX_MUL(radiusScale, 0x4cc);
-    radius += 0x1000;
+    radius += FX32_CONST(1.0);
     mScale.x = FX_MUL(radius, frameScale);
 
     u16 idx2 = mSpinPhase;
@@ -270,7 +270,7 @@ int daTor_c::InitResources()
     mSpinPhase = 0;
     mState = TOR_STATE_WAIT;
     mTriggerCount = 0;
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(30);
     {
         unsigned int t = param1 & 0xff;

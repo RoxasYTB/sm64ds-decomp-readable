@@ -974,10 +974,10 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     y = mBombs[index].y >> 12;
 
     if (x + 12 > 0x100) {
-        mBombs[index].angle = 0x8000 - mBombs[index].angle;
+        mBombs[index].angle = DEG(180) - mBombs[index].angle;
         mBombs[index].x = FX32_CONST(244);
     } else if (x - 12 < 0) {
-        mBombs[index].angle = 0x8000 - mBombs[index].angle;
+        mBombs[index].angle = DEG(180) - mBombs[index].angle;
         mBombs[index].x = FX32_CONST(12);
     }
 
@@ -997,7 +997,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
         dy1 = py - 0x40;
         dy2 = 0x80 - py;
         if (px <= 0xC0 && py >= 0x40 && py <= 0x80) {
-            mBombs[index].angle = 0x8000 - mBombs[index].angle;
+            mBombs[index].angle = DEG(180) - mBombs[index].angle;
             mBombs[index].x = FX32_CONST(180);
         } else if (px > 0xC0 && py < 0x40) {
             mBombs[index].angle = 0 - mBombs[index].angle;
@@ -1008,7 +1008,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
         } else if (px > 0xC0 && py > 0x40 && py < 0x80) {
             if (dy1 < dy2) {
                 if (dx < dy1) {
-                    mBombs[index].angle = 0x8000 - mBombs[index].angle;
+                    mBombs[index].angle = DEG(180) - mBombs[index].angle;
                     mBombs[index].x = FX32_CONST(180);
                 } else {
                     mBombs[index].angle = 0 - mBombs[index].angle;
@@ -1016,7 +1016,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
                 }
             } else {
                 if (dx < dy2) {
-                    mBombs[index].angle = 0x8000 - mBombs[index].angle;
+                    mBombs[index].angle = DEG(180) - mBombs[index].angle;
                     mBombs[index].x = FX32_CONST(180);
                 } else {
                     mBombs[index].angle = 0 - mBombs[index].angle;
@@ -1032,11 +1032,11 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
             }
             cstd::sqrt((sy * sy + dy2 * dy2));
             ang = (u16)cstd::atan2(dy2, sy);
-            mBombs[index].x = (0xC0 - FX_MUL(FX_CosIdx(ang >> 4), 0xF)) << 12;
+            mBombs[index].x = (FX32_CONST(0.046875) - FX_MUL(FX_CosIdx(ang >> 4), 0xF)) << 12;
             if (py >= 0x60) {
-                mBombs[index].y = (0x80 - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+                mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
             } else {
-                mBombs[index].y = (0x40 - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+                mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
             }
             a = mBombs[index].angle;
             if (FX_CosIdx(a >> 4) > 0) {
@@ -1055,7 +1055,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     dy1 = py - 0x40;
     sy = 0x80 - py;
     if (px >= 0x40 && py >= 0x40 && py <= 0x80) {
-        mBombs[index].angle = 0x8000 - mBombs[index].angle;
+        mBombs[index].angle = DEG(180) - mBombs[index].angle;
         mBombs[index].x = FX32_CONST(76);
         return;
     }
@@ -1072,7 +1072,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     if (px < 0x40 && py > 0x40 && py < 0x80) {
         if (dy1 < sy) {
             if (dy2 < dy1) {
-                mBombs[index].angle = 0x8000 - mBombs[index].angle;
+                mBombs[index].angle = DEG(180) - mBombs[index].angle;
                 mBombs[index].x = FX32_CONST(76);
                 return;
             }
@@ -1081,7 +1081,7 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
             return;
         }
         if (dy2 < sy) {
-            mBombs[index].angle = 0x8000 - mBombs[index].angle;
+            mBombs[index].angle = DEG(180) - mBombs[index].angle;
             mBombs[index].x = FX32_CONST(76);
             return;
         }
@@ -1095,11 +1095,11 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     }
     cstd::sqrt((dy2 * dy2 + sy * sy));
     ang = (u16)cstd::atan2(sy, dy2);
-    mBombs[index].x = (0x40 - FX_MUL(FX_CosIdx(ang >> 4), 0xF)) << 12;
+    mBombs[index].x = (FX32_CONST(0.015625) - FX_MUL(FX_CosIdx(ang >> 4), 0xF)) << 12;
     if (py >= 0x60) {
-        mBombs[index].y = (0x80 - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+        mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
     } else {
-        mBombs[index].y = (0x40 - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
+        mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), 0xF)) << 12;
     }
     a = mBombs[index].angle;
     if (FX_CosIdx(a >> 4) < 0) {
@@ -1306,7 +1306,7 @@ void dScMgBomroom_c::BombMarch_ToGate(int index) {
         if (mBombs[index].color != 0)
             mBombs[index].angle = 0;
         else
-            mBombs[index].angle = 0x8000;
+            mBombs[index].angle = DEG(180);
     }
 
     PenGate_Open(mBombs[index].color);
@@ -1343,10 +1343,10 @@ void dScMgBomroom_c::Bomb_StateInPen(int idx) {
     yv = mBombs[idx].y >> 12;
     if (mBombs[idx].color != 0) {
         if (xv + 0xc > 0x100) {
-            mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
+            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(244);
         } else if (xv - 0xc < 0xc0) {
-            mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
+            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(204);
         }
         if (yv + 0xc > 0x80) {
@@ -1358,10 +1358,10 @@ void dScMgBomroom_c::Bomb_StateInPen(int idx) {
         }
     } else {
         if (xv + 0xc > 0x40) {
-            mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
+            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(52);
         } else if (xv - 0xc < 0) {
-            mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
+            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
             mBombs[idx].x = FX32_CONST(12);
         }
         if (yv + 0xc > 0x80) {

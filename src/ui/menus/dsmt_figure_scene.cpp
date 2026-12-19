@@ -878,7 +878,7 @@ extern "C" void FigureScene_Create(void) {
         case 2:
             sprite->polygonId = 0x16;
             sprite->depth = -0x31f01;
-            sprite->color = 0x7fff;
+            sprite->color = GX_RGB(31, 31, 31);
             sprite->alpha = 0x1000;
             sprite->drawFlags |= 1;
             break;

@@ -264,8 +264,8 @@ void Ov007Swing::GetSpriteOffset(VecFx32 *offset, u16 *rotX, u16 *rotY) {
     angleX = FX_Atan2(span.x, span.z);
     VEC_Subtract(&this->yPointPos[0], &this->yPointPos[1], &span);
     angleY = FX_Atan2(span.z, span.y);
-    tiltX = (u16)(angleX + 0x3fff);
-    tiltY = (u16)(angleY + 0x7fff);
+    tiltX = (u16)(angleX + DEG(89.995));
+    tiltY = (u16)(angleY + DEG(179.995));
 
     sizeX = (tiltX >= 0) ? tiltX : -tiltX;
     fracX = ProgressRatio(sizeX, this->params->maxRotX);

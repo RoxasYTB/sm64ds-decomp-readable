@@ -143,7 +143,7 @@ void Jump3D_DrawAll(void) {
 
 void Jump3D_UpdateAll(void) {
     int i;
-    sJump3DSpinAngle = sJump3DSpinAngle + 0x800;
+    sJump3DSpinAngle = sJump3DSpinAngle + DEG(11.25);
     for (i = 0; i < sJump3DMarioCount; i++) {
         ((dMgJump3DMario_c *)(sJump3DMarioPool + i * 0xb8))->Update();
     }
@@ -198,7 +198,7 @@ void Jump3D_SetLowGravity(void) {
     int i;
     int off;
     i = 0;
-    sJump3DGravityStep = 0x100;
+    sJump3DGravityStep = FX32_CONST(0.0625);
     sJump3DFallSpeed = -FX32_CONST(4.5);
     if (sJump3DMarioCount <= 0)
         return;
@@ -655,10 +655,10 @@ void dMgJump3DMario_c::StateMove()
     }
 
     if (mVel.x > 0) {
-        UpdateAngle(mAngleY, 0x2800, 2, 0x1000);
+        UpdateAngle(mAngleY, DEG(56.25), 2, DEG(22.5));
         return;
     }
-    UpdateAngle(mAngleY, -0x2800, 2, 0x1000);
+    UpdateAngle(mAngleY, -DEG(56.25), 2, DEG(22.5));
 }
 
 
@@ -778,9 +778,9 @@ void dMgJump3DMario_c::StateBounce()
     }
 
     if (mVel.x > 0)
-        UpdateAngle(mAngleY, 0x2800, 2, 0x1000);
+        UpdateAngle(mAngleY, DEG(56.25), 2, DEG(22.5));
     else
-        UpdateAngle(mAngleY, -0x2800, 2, 0x1000);
+        UpdateAngle(mAngleY, -DEG(56.25), 2, DEG(22.5));
 }
 
 
@@ -881,8 +881,8 @@ int dMgJump3DMario_c::LoadResources()
 
     t = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (t != 0) {
-        mAnmModel.SetDiffuseColor(0x7fff);
-        mAnmModel.SetAmbientColor(0x210);
+        mAnmModel.SetDiffuseColor(GX_RGB(31, 31, 31));
+        mAnmModel.SetAmbientColor(GX_RGB(16, 16, 0));
     }
     mAnmModel.SetAnim(sJump3DAnimJump, ANIM_PLAY_ONCE, kAnimSpeed, 0);
 

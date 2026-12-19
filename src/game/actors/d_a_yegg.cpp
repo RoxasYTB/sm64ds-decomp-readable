@@ -632,7 +632,7 @@ void daYegg_c::ExecuteFollowPlayer() {
                 mHoldTarget.y = sumA.y;
                 mHoldTarget.z = sumA.z;
             } else {
-                mGoalAngleX = -0x4000;
+                mGoalAngleX = -DEG(90);
                 mGoalAngleZ = 0;
                 Vec3_Add(&sumB, &com->mPos, &out);
                 mHoldTarget.x = sumB.x;
@@ -667,9 +667,9 @@ void daYegg_c::ExecuteFollowPlayer() {
         ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, FX32_CONST(1000), 4);
     }
 
-    ApproachAngle(&mEasedAngleX, mGoalAngleX, 8, 0x4000, 0x100);
-    ApproachAngle(&mEasedAngleY, mGoalAngleY, 8, 0x4000, 0x100);
-    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, 8, 0x4000, 0x100);
+    ApproachAngle(&mEasedAngleX, mGoalAngleX, 8, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleY, mGoalAngleY, 8, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, 8, DEG(90), DEG(1.40625));
 
     mAngle.y = mEasedAngleY;
 
@@ -834,8 +834,8 @@ void daYegg_c::UpdateTilt() {
             }
         }
     }
-    UpdateAngle(mAngle.x, e4, 4, 0x1000);
-    UpdateAngle(mAngle.z, e6, 4, 0x1000);
+    UpdateAngle(mAngle.x, e4, 4, DEG(22.5));
+    UpdateAngle(mAngle.z, e6, 4, DEG(22.5));
 }
 
 /* -------------------------------------------------------------------------- */

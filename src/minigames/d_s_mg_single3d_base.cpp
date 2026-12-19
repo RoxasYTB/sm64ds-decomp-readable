@@ -138,7 +138,7 @@ int dScMgSingle3DBase_c::BeforeRender()
 void dScMgSingle3DBase_c::AfterCleanupResources(u32 vfSuccess)
 {
     if (vfSuccess == 2) {
-        G3_LightVector(GX_LIGHTID_0, 0, -0xb50, -0xb50);
+        G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         CleanCommonModelDataArr();
     }

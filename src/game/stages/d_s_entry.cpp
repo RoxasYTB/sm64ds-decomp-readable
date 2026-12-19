@@ -135,7 +135,7 @@ void dScEntry_c::icon_c::Render() {
 
         scale = mPressTimer;
         if (scale <= 0) {
-            scale = 0x1000;
+            scale = FX32_CONST(1.0);
         } else if (scale < 4) {
             scale = (scale << 8) + 0x1000;
         } else {

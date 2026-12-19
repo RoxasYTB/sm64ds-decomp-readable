@@ -208,7 +208,7 @@ int daObjSimpleLift_c::InitResources() {
     int v = mVariant;
     if (v == 6) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sSimpleLiftAssets[v].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleLiftAssets[v].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleLiftAssets[v].clps);

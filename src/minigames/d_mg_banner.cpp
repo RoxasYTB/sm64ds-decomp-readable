@@ -1316,7 +1316,7 @@ void MgBanner::DrawSpin() {
         m.m01 = fs;
         m.m10 = -fs;
         Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m);
-        angle = (u16)(angle + 0x4000);
+        angle = (u16)(angle + DEG(90));
         flag = oam->attr3;
         oam++;
     } while (flag != 0xffff);
@@ -1399,12 +1399,12 @@ void MgBanner::StartWaveBurst() {
     /* The particles' acceleration, which MgFx::UpdateDrift adds to their
        velocity every frame: built once, on the first burst, then registered
        for destruction at exit. */
-    static Vector2 sBannerWaveFxGravity(0, 0xc0);
+    static Vector2 sBannerWaveFxGravity(0, FX32_CONST(0.046875));
 
     for (i = 0; i < 32; i++) {
         spawnPos.SetSum(&center, &ringOffset);
-        burstVel.Rotate(0x800);
-        ringOffset.Rotate(0x800);
+        burstVel.Rotate(DEG(11.25));
+        ringOffset.Rotate(DEG(11.25));
         spawnVel.SetSum(&liftVel, &burstVel);
 
         Mg_SpawnFx(0, RAND_FX_SCALE(60) + 90, &spawnPos, &spawnVel, &sBannerWaveFxGravity);
@@ -1491,7 +1491,7 @@ void MgBanner::DrawPopSpinA() {
                 m2.m01 = fs;
                 m2.m10 = -fs;
                 Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m2);
-                angle = (u16)(angle + 0x4000);
+                angle = (u16)(angle + DEG(90));
                 flag = oam->attr3;
                 oam++;
             } while (flag != 0xffff);
@@ -1538,7 +1538,7 @@ void MgBanner::DrawPopSpinB() {
                 m2.m01 = fs;
                 m2.m10 = -fs;
                 Mg_RenderSpriteOnMtx(oam, mX, mY, mScreen, mPriority, &m2);
-                angle = (u16)(angle + 0x4000);
+                angle = (u16)(angle + DEG(90));
                 flag = oam->attr3;
                 oam++;
             } while (flag != 0xffff);
@@ -1568,7 +1568,7 @@ void MgBanner::DrawPressed() {
     int x = mTimer;
     u16 ang = (unsigned int)x >> 1;
     fx16 s = FX_SinIdx(ang >> 4);
-    int v = FX_Inv(FX_MUL(s, 0x800) + 0x1000);
+    int v = FX_Inv(FX_MUL(s, 0x800) + FX32_CONST(1.0));
     Matrix2x2 m = {0};
     u16 flag;
     m.m00 = v;
@@ -1644,7 +1644,7 @@ void MgBanner::DrawZoomA() {
                 Matrix2x2 m = {0};
                 m.m00 = d;
                 m.m11 = d;
-                scale = 0x1000 - scale;
+                scale = FX32_CONST(1.0) - scale;
                 do {
                     s16 x = oam->x;
                     if (x > 0x100)
@@ -1706,7 +1706,7 @@ void MgBanner::DrawZoomB() {
                 Matrix2x2 m = {0};
                 m.m00 = d;
                 m.m11 = d;
-                scale = 0x1000 - scale;
+                scale = FX32_CONST(1.0) - scale;
                 do {
                     s16 x = oam->x;
                     if (x > 0x100)
@@ -1761,12 +1761,12 @@ void MgBanner::SetupZoomBurst() {
     Vector2 center(mX << 12, mY << 12);
     Vector2 spawnPos, spawnVel;
 
-    static Vector2 sBannerZoomFxGravity(0, 0xc0);
+    static Vector2 sBannerZoomFxGravity(0, FX32_CONST(0.046875));
 
     for (i = 0; i < 32; i++) {
         spawnPos.SetSum(&center, &ringOffset);
-        burstVel.Rotate(0x800);
-        ringOffset.Rotate(0x800);
+        burstVel.Rotate(DEG(11.25));
+        ringOffset.Rotate(DEG(11.25));
         spawnVel.SetSum(&liftVel, &burstVel);
 
         Mg_SpawnFx(0, RAND_FX_SCALE(60) + 90, &spawnPos, &spawnVel, &sBannerZoomFxGravity);

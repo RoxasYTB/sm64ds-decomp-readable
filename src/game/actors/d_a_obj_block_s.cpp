@@ -947,8 +947,8 @@ int daObjBlockS_c::UpdateFloorContact() {
     {
         s16 r5 = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
         s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - 0x4000));
-        UpdateAngle(mAngle.x, r5, 4, 0x1000);
-        UpdateAngle(mAngle.z, r4, 4, 0x1000);
+        UpdateAngle(mAngle.x, r5, 4, DEG(22.5));
+        UpdateAngle(mAngle.z, r4, 4, DEG(22.5));
     }
     return 1;
 }

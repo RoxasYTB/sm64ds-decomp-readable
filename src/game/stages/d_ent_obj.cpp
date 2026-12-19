@@ -752,7 +752,7 @@ void dEntObj_c::SetCamera() {
                       0);
     G3i_LookAt_(&mCamPos, &sEntObjCameraUp, &mCamTarget, true, &view);
     CopyToViewMat(&view);
-    gClipper.SetProjection(0x1555, 0x105b, FX32_ONE, FX32_CONST(5000));
+    gClipper.SetProjection(0x1555, DEG(23), FX32_ONE, FX32_CONST(5000));
 }
 
 /* Releases the models and animations InitResources loaded. */
@@ -898,7 +898,7 @@ int dEntObj_c::InitResources() {
 
     mModel.SetFile((BMD_File *)sE3StartMapR00Model.filePtr, 1, -1);
 
-    MTX_Scale43_Veneer(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
+    MTX_Scale43_Veneer(&gScratchMtx, FX32_CONST(125.0), FX32_CONST(125.0), FX32_CONST(125.0));
     /* 0x888 is +0x1c inside the dExtSimpleModel_c at 0x86c -- its mat4x3. The cartridge's own
        ~dEntObj_c proves the extent; see tools/dtor_members.py. */
     mModel.mat4x3 = gScratchMtx;

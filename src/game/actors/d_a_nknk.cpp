@@ -188,7 +188,7 @@ int daNknk_c::InitResources()
     else
     {
         mKoopaVariant = KOOPA_VARIANT_SHELL;
-        mAnimSpeed = 0x1000;
+        mAnimSpeed = FX32_CONST(1.0);
         mScale.x = FX32_CONST(0.65);
         mScale.y = FX32_CONST(0.65);
         mScale.z = FX32_CONST(0.65);
@@ -443,7 +443,7 @@ void daNknk_c::UpdateRun() {
     }
 
     if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
-        mAimAngle += 0x8000;
+        mAimAngle += DEG(180);
         mPlayerDist = 0;
     }
     if (mStateTimer > 30 && mPlayerDist > FX32_CONST(800)) {
@@ -453,7 +453,7 @@ void daNknk_c::UpdateRun() {
         SetAnimByIndex(ANIM_WALK_ED);
         return;
     }
-    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + 0x8000), 0x400);
+    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + DEG(180)), 0x400);
     ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
 }
 
@@ -541,7 +541,7 @@ void daNknk_c::UpdateChaseShell() {
             if (mModelIndex != 0)
                 ApproachLinear(mPrevAngle.y, mAimAngle, 0x600);
             else
-                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + 0x8000), 0x600);
+                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + DEG(180)), 0x600);
         }
     }
 
@@ -631,7 +631,7 @@ void daNknk_c::UpdateWalkNoShell() {
         ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
     }
 
-    if (dist < 0xc8000 && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
+    if (dist < FX32_CONST(200.0) && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
         mPrevAngle.y = mTargetAngle;
         mState = NOSHELL_STATE_DIVE;
         mHorzSpeed = FX32_CONST(24);

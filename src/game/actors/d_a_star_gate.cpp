@@ -201,7 +201,7 @@ bool daStarGate_c::IsInFrontOfPlayer(daPly_c *player) {
             a = mAngle.y;
         else
             a = mAngle.y + 0x8000;
-        if (AngleDiff((short)a, player->mAngle.y) < 0x2000)
+        if (AngleDiff((short)a, player->mAngle.y) < DEG(45))
             return true;
     }
     return false;

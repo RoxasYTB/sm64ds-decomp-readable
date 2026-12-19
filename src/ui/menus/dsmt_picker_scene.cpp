@@ -223,7 +223,7 @@ void PickerScene_SetDeform(int mode, int percent, int range) {
         p = sPickerScene->picker;
         Picker_MeasureAllRestLinks(p, 0);
         Picker_MeasureAllLinks(p, 1);
-        Picker_ScaleLinkDirs(sPickerScene->picker, 0x1000, 0x1000);
+        Picker_ScaleLinkDirs(sPickerScene->picker, FX32_CONST(1.0), FX32_CONST(1.0));
         sPickerScene->picker->posOffset.y = 0;
         sPickerScene->picker->posOffset.x = sPickerScene->picker->posOffset.y;
         break;
@@ -1342,7 +1342,7 @@ void PickerScene_UpdateDisplay(void) {
     Tween_Update(sPickerScene->tweens[0]);
     Tween_Update(sPickerScene->tweens[1]);
     sPickerScene->totalPoints = Picker_CountPoints(sPickerScene->picker);
-    r5 = Color_Blend(sPickerScene->tweenOut[1], 0, 0x59e8);
+    r5 = Color_Blend(sPickerScene->tweenOut[1], 0, GX_RGB(8, 15, 22));
     t = sPickerScene->tweenOut[0];
     if (t >= 0x1000) {
         r7 = 0x200;
@@ -1435,7 +1435,7 @@ void PickerScene_UpdateDisplay(void) {
         if (sb <= 0) {
             sb = 1;
         }
-        Picker_DrawHighlighted(r6, r7, r5, 0x1f, r8v, Color_Blend(q, 0x18df, r5), sb);
+        Picker_DrawHighlighted(r6, r7, r5, 0x1f, r8v, Color_Blend(q, GX_RGB(31, 6, 6), r5), sb);
         if (r4 < 15) {
             return;
         }
@@ -1538,7 +1538,7 @@ void PickerScene_DrawSprites(Ov007Camera *camera) {
     }
     p_c->screenX = p5->item->posX + ((p_c->width * scale) / 2);
     p_c->screenY = p5->item->posY;
-    p_c->scaleX = 0x1000 - scale;
+    p_c->scaleX = FX32_CONST(1.0) - scale;
     p_10->screenX = p5->item->posX;
     p_10->screenY = p5->item->posY;
     Sprite_PlaceInWorld(p_c, camera);

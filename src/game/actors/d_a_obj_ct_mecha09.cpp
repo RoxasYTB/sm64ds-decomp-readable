@@ -138,7 +138,7 @@ int daObjCtMecha09_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     kcl = dBgW_Kc::LoadFile(gCtMechaObj09CollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha09Clps);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjCtMecha09Clps);
 
     mStartPosY = mPos.y;
     {

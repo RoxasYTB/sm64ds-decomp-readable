@@ -141,7 +141,7 @@ int daObjCtKaitendai_c::Behavior() {
             u16 roll = ((u32)RandomIntInternal(&gActorRng.value) >> 16);
 
             mPrevAngle.x = ((roll % 7) * 0xc8);
-            if (roll >= 0x7fff) {
+            if (roll >= DEG(179.995)) {
                 mPrevAngle.x *= -1;
             }
         }

@@ -107,7 +107,7 @@ s32 daObjHeart_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     UpdateModelMatrix();
     return 1;
 }

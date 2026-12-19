@@ -198,15 +198,15 @@ void daChair_c::State1() {
         if (delta & 0x4000) {
             mTrackedAngle = &mAngle.z;
             if (delta > 0)
-                mTargetAngle = 0x4000;
+                mTargetAngle = DEG(90);
             else
-                mTargetAngle = -0x4000;
+                mTargetAngle = -DEG(90);
         } else {
             mTrackedAngle = &mAngle.x;
             if (delta < 0)
-                mTargetAngle = 0x5800;
+                mTargetAngle = DEG(123.75);
             else
-                mTargetAngle = -0x4000;
+                mTargetAngle = -DEG(90);
         }
         if (mTargetAngle < 0)
             mStateValue0 = 0xfa24;

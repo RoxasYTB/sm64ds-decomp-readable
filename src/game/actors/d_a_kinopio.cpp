@@ -300,7 +300,7 @@ void daKinopio_c::UpdateModelPose()
 
             gScratchMtx = mCapTransform;
             Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(4), -0xa00);
-            Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x1000, 0, 0);
+            Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -DEG(22.5), 0, 0);
             mCapTransform = gScratchMtx;
 
             capPos.x = gScratchMtx.t.x;
@@ -403,7 +403,7 @@ int daKinopio_c::Behavior()
         else
             mTargetOpacity = 60;
 
-        if (horzDist < threshold && AngleDiff(yawToPlayer, mAngle.y) < 0x3000) {
+        if (horzDist < threshold && AngleDiff(yawToPlayer, mAngle.y) < DEG(67.5)) {
             mHeadYawTarget = (s16)(yawToPlayer - mAngle.y);
             mHeadPitchTarget = pitchToPlayer;
         } else if (gCurrentSublevel != SUBLEVEL_PLAYROOM) {

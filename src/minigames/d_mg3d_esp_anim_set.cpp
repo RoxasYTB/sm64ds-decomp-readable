@@ -226,7 +226,7 @@ void dMg3DEspAnimSet_c::InitResources()
     BMD_File *bmd;
     BCA_File *bca;
     int i;
-    mSpeed = 0x800;
+    mSpeed = FX32_CONST(0.5);
     bmd = dExtSimpleModel_c::LoadFile(gEspHamonModelFile);
     bca = dExtFrameCtrl_c::LoadFile(gEspHamonAnimFile);
     dExtAnmMaterial_c::Prepare(*bmd, sEsp3DMaterialAnim);
@@ -321,7 +321,7 @@ void dMg3DEspModel_c::Intro()
     if (mAnmModel.WillHitFrame(0x1e) == 0)
         return;
     mAnimSet.SetPeriod(0x1e);
-    mAnimSet.SetSpeed(0x800);
+    mAnimSet.SetSpeed(FX32_CONST(0.5));
     mAnimSet.SetRepeats(-1);
     mShowSparks = 1;
 }
@@ -330,7 +330,7 @@ void dMg3DEspModel_c::StartIntro()
 {
     mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.SetPeriod(0xf);
-    mAnimSet.SetSpeed(0x1000);
+    mAnimSet.SetSpeed(FX32_CONST(1.0));
     mAnimSet.SetRepeats(3);
     if (mMuted == 0)
         Sound::PlayBank2_2D(NCS_SE_MGM_ESP_UP);
@@ -615,7 +615,7 @@ void dScMg3DEsp_c::SlotWait(int idx)
         mSlots[idx].mVisible = 0;
         mSlots[idx].mX = MG_RAND(32) << 15;
         mSlots[idx].mY = ((MG_RAND(16) << 3) + 0x40) << 12;
-        mSlots[idx].mVelY = -0x200;
+        mSlots[idx].mVelY = -FX32_CONST(0.125);
         mSlots[idx].mFrame = 0;
     }
 }
@@ -688,7 +688,7 @@ void dScMg3DEsp_c::RowDecay(int i)
     int x = mRows[i].mScale;
     x = x - (x >> 6);
     mRows[i].mScale = x;
-    if (mRows[i].mScale <= 0x900) {
+    if (mRows[i].mScale <= FX32_CONST(0.5625)) {
         mRows[i].mState = 2;
     }
 }
@@ -728,7 +728,7 @@ void dScMg3DEsp_c::SpawnRows(int idx) {
         mRows[i].mState = 0;
         mRows[i].mTimer = sEsp3DRowStartTimers[i];
         mRows[i].mPriority = 0;
-        mRows[i].mScale = 0x1400;
+        mRows[i].mScale = FX32_CONST(1.25);
     }
 }
 
@@ -775,7 +775,7 @@ void dScMg3DEsp_c::RenderCards() {
             EspCardOamAttr *r7 = sEsp3DCardFaceSprites[mCards[i].mFace];
             for (;;) {
                 GXOamAttr *oam =
-                    (GXOamAttr *)Mg_RenderSubSpriteScaled(r7, x, y, -1, priority, 0x1000, 0);
+                    (GXOamAttr *)Mg_RenderSubSpriteScaled(r7, x, y, -1, priority, FX32_CONST(1.0), 0);
                 if (mFade && !mCards[i].mState) {
                     G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->cParam);
                 }
@@ -810,7 +810,7 @@ void dScMg3DEsp_c::CardSeek(int i) {
     sine = FX_SinIdx(mCards[i].mAngle >> 4);
     speed2 = mCards[i].mSpeed;
     mCards[i].mY += FX_MUL(sine, speed2);
-    mCards[i].mSpeed += 0x300;
+    mCards[i].mSpeed += FX32_CONST(0.1875);
 
     {
         int dx = 0x80 - (mCards[i].mX >> 0xc);
@@ -1221,7 +1221,7 @@ s32 dScMg3DEsp_c::Render()
     mCamera.mPos.x = 0xffed3000;
     mCamera.mPos.y = FX32_CONST(224);
     mCamera.mPos.z = FX32_CONST(64);
-    mCamera.mFovAngle = 0xc00;
+    mCamera.mFovAngle = DEG(16.875);
     Camera_UpdateMatrices(&mCamera);
     /* dExtSimpleModel_c::data, at +8. Naming the member makes mwcc add the 8 in a separate instruction. */
     mTextureTransformer.Update(mModel1.data);
@@ -1268,7 +1268,7 @@ s32 dScMg3DEsp_c::InitResources()
     mCamera.mPos.x = 0xffed3000;
     mCamera.mPos.y = FX32_CONST(224);
     mCamera.mPos.z = FX32_CONST(64);
-    mCamera.mFovAngle = 0xc00;
+    mCamera.mFovAngle = DEG(16.875);
     Camera_UpdateMatrices(&mCamera);
 
     if (gEspIrieModelFile.SetModelFileOf(&mModel1, 1) == 0)

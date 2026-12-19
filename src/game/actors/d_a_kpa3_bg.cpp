@@ -235,14 +235,14 @@ void daKpa3Bg_c::StateFall() {
         int baseZ = sFallPieceRows[row].z << 12;
         Vector3 dustPos;
 
-        dustPos.x = dist * FX_SinIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseX;
+        dustPos.x = dist * FX_SinIdx((u16)(s16)(ang + DEG(29.09)) >> 4) + baseX;
         dustPos.y = FX32_CONST(307);
-        dustPos.z = dist * FX_CosIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseZ;
+        dustPos.z = dist * FX_CosIdx((u16)(s16)(ang + DEG(29.09)) >> 4) + baseZ;
         PoofDustAt(Vector3(dustPos));
 
-        dustPos.x = dist * FX_SinIdx((u16)(s16)(ang - 0x14b0) >> 4) + baseX;
+        dustPos.x = dist * FX_SinIdx((u16)(s16)(ang - DEG(29.09)) >> 4) + baseX;
         dustPos.y = FX32_CONST(307);
-        dustPos.z = dist * FX_CosIdx((u16)(s16)(ang - 0x14b0) >> 4) + baseZ;
+        dustPos.z = dist * FX_CosIdx((u16)(s16)(ang - DEG(29.09)) >> 4) + baseZ;
         PoofDustAt(Vector3(dustPos));
     }
 

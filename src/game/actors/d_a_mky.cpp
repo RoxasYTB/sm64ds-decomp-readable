@@ -256,7 +256,7 @@ int daMky_c::FollowPath() {
   mPathPtr.GetNode(v, mPathNode);
   d = Vec3_HorzDist(&this->mPos, &v);
   ang = Vec3_HorzAngle(&this->mPos, &v);
-  UpdateAngle(this->mAngle.y, ang, 2, 0x400);
+  UpdateAngle(this->mAngle.y, ang, 2, DEG(5.625));
   this->mPrevAngle.y = this->mAngle.y;
   if (d < this->mHorzSpeed) {
       n = mPathPtr.NumNodes();
@@ -416,7 +416,7 @@ void daMky_c::UpdateModelAndCap() {
 
     obj = dActor_c::FindWithID(id);
 
-    trans = Vector3(FX32_CONST(0.625), 0, -0x2f00);
+    trans = Vector3(FX32_CONST(0.625), 0, -FX32_CONST(2.9375));
     rot.x = -0x3f00;
     rot.y = 0;
     rot.z = -0x4000;
@@ -436,7 +436,7 @@ void daMky_c::UpdateModelAndCap() {
  * heading away from the player -- at the 0x13000 EnterState10 armed, and hands
  * over to state 0 once mActionTimer runs out. */
 int daMky_c::St_Flee_Main() {
-    short ang = this->HorzAngleToCPlayer() + 0x8000;
+    short ang = this->HorzAngleToCPlayer() + DEG(180);
     ApproachLinear(this->mAngle.y, ang, 0xa28);
     this->mPrevAngle.y = this->mAngle.y;
     if (DecIfAbove0_Byte(&this->mActionTimer) == 0)
@@ -578,7 +578,7 @@ int daMky_c::St_PushCage_Main() {
         if (this->mAnmModel.Finished() != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             this->mAnmModel.speed = FX32_ONE;
-            cage->mHorzSpeed = 0x400;
+            cage->mHorzSpeed = FX32_CONST(0.25);
             Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(21.4), 0);
             this->mActionTimer = 120;
             this->mSubState++;
@@ -1208,7 +1208,7 @@ int daMky_c::St_KeepAway_Main() {
 
     switch (this->mSubState) {
     case KEEP_STEP_FLEE:
-        angle = Vec3_HorzAngle(&this->mPos, &p->mPos) + 0x8000;
+        angle = Vec3_HorzAngle(&this->mPos, &p->mPos) + DEG(180);
         this->mHorzSpeed = FX32_CONST(19);
         if (dist >= FX32_CONST(500))
             this->mSubState = KEEP_STEP_STAND;

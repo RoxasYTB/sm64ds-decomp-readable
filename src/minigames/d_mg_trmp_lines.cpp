@@ -217,7 +217,7 @@ void TrmpItem::MotionSpinHover() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -241,7 +241,7 @@ void TrmpItem::MotionSpinDrift() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -264,7 +264,7 @@ void TrmpItem::MotionSpinSway() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -297,7 +297,7 @@ void TrmpItem::SetMotionHover() {
 
 void TrmpItem::MotionSway() {
     int distanceFromCenterY;
-    int xSpeed = 0x400;
+    int xSpeed = FX32_CONST(0.25);
 
     mPhase += 0x40;
 
@@ -324,7 +324,7 @@ void TrmpItem::MotionSpin() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -716,7 +716,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mSide.y = normalComponents->y;
         mSide.z = normalComponents->z;
     }
-    Vec3_RotateZ(&mSide, -0x4000);
+    Vec3_RotateZ(&mSide, -DEG(90));
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -1020,9 +1020,9 @@ void TrmpLine::StateFade() {
         mStatus = 0;
         return;
     }
-    mScale.x += 0x80;
-    mScale.y += 0x80;
-    mScale.z += 0x80;
+    mScale.x += FX32_CONST(0.03125);
+    mScale.y += FX32_CONST(0.03125);
+    mScale.z += FX32_CONST(0.03125);
     ComputeNormals();
 }
 
@@ -1563,7 +1563,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
                 normalVelocity = VEC_DotProduct(&mNormal, &velocity);
                 VEC_DotProduct(&mAxis, &velocity);
 
-                if (normalVelocity < 0x100 && across <= selectedAcross && across > -0x24000) {
+                if (normalVelocity < FX32_CONST(0.0625) && across <= selectedAcross && across > -0x24000) {
                     s32 halfLength = mHalfWidth;
                     if (along > -halfLength && along < halfLength) {
                         selectedPosition = relativePosition;
@@ -1627,7 +1627,7 @@ void TrmpLine::DrawAll() {
     light.x = 0;
     light.y = 0;
     light.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&light, -0x2000);
+    Vec3_RotateX(&light, -DEG(45));
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     int i;

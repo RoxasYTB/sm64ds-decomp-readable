@@ -1704,7 +1704,7 @@ void dScMgBase_c::DrawMenu() {
             s16 *pos;
             u16 v;
             Matrix2x2 *pmtx = &mtx;
-            int scale = FX_Inv(FX_MUL(FX_SinIdx(idx), 0x800) + 0x1000);
+            int scale = FX_Inv(FX_MUL(FX_SinIdx(idx), 0x800) + FX32_CONST(1.0));
 
             /* Kept volatile: the ROM clears the matrix through a pointer
                held in r6, in order 0, 4, 8, 0xc, before the diagonal

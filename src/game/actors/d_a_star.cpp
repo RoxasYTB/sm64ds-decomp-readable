@@ -1505,7 +1505,7 @@ void daStar_c::StateWaitMarker() {
 
         mBits.noPickup = 1;
         mHorzSpeed = FX32_CONST(12);
-        mPrevAngle.y = GetAngleToCamera(player->mPlayerNo) + 0x8000;
+        mPrevAngle.y = GetAngleToCamera(player->mPlayerNo) + DEG(180);
     }
 }
 
@@ -1656,7 +1656,7 @@ void daStar_c::StopMotion() {
 /* -------------------------------------------------------------------------- */
 /* Default gravity: -1.375 per frame squared, terminal speed -32.0. */
 void daStar_c::SetDefaultGravity() {
-    mVertAccel = -0x1600;
+    mVertAccel = -FX32_CONST(1.375);
     mTerminalVelocity = -FX32_CONST(32);
 }
 
@@ -2110,7 +2110,7 @@ void daStar_c::UpdateWater() {
                 gWaterHeight = mWaterHeight;
                 if (mWaterHeight >= mPos.y + FX32_CONST(60)) {
                     mBits.water = WATER_IN;
-                    mVertAccel = -0x700;
+                    mVertAccel = -FX32_CONST(0.4375);
                     mTerminalVelocity = -FX32_CONST(16);
                     mHorzSpeed = FX32_CONST(12);
                     mSpeed.y = 0;
@@ -2169,7 +2169,7 @@ void daStar_c::UpdateModelMatrix() {
         mAnmModel1.mat4x3 = *mCarryMatrix;
     } else if (!mBits.noSpin) {
         ang = &mAngle.y;
-        t = *ang + 0xc00;
+        t = *ang + DEG(16.875);
         *ang = t;
         Matrix4x3_FromRotationY(&mAnmModel1.mat4x3, mAngle.y);
         mAnmModel1.mat4x3.t.x = mPos.x >> 3;

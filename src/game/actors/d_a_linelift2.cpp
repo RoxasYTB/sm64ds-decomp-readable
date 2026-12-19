@@ -213,7 +213,7 @@ void daLinelift2_c::StateForward() {
    first and settles in state 0 at the start; the other set loops. */
 void daLinelift2_c::StateReturn() {
     s16 old = mAngle.y;
-    mAngle.y = mBaseAngleY + 0x8000;
+    mAngle.y = mBaseAngleY + DEG(180);
     if (old != mAngle.y) {
         mMeshCollider.SetBeforeClsnCallback(0);
     } else {

@@ -500,7 +500,7 @@ void daRNk_c::StateRace() {
                                  cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= 0x6000)
             speedScale = this->mFloorNormal.y * 7 - 0x6000;
         else
-            speedScale = 0x1000;
+            speedScale = FX32_CONST(1.0);
         if (this->mHasPlayerUsedCannon == 0)
             this->mHasPlayerUsedCannon = this->mPlayer->IsBeingShotOutOfCannon();
         /* Target speed is speedMul * 6 units a frame: 24 normally, 36 in

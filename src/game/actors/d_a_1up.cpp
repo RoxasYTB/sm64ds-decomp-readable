@@ -847,7 +847,7 @@ void da1up_c::UpdateWaitThenAccelerate() {
 void da1up_c::WalkAwayFromPlayer() {
     daPly_c *p = ClosestPlayer();
     if (p) {
-        mPrevAngle.y = Vec3_HorzAngle(&mPos, &p->mPos) + 0x8000;
+        mPrevAngle.y = Vec3_HorzAngle(&mPos, &p->mPos) + DEG(180);
     }
     CollectOnTouch();
     if (mWithMeshClsn.IsOnWall())

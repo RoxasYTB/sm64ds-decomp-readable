@@ -401,7 +401,7 @@ void daPgMthr_c::TurnHeadToward(char *b) {
     dist = Vec3_HorzDist(&mPos, &who->mPos);
     horzAngle = Vec3_HorzAngle(&mPos, &who->mPos);
 
-    if (dist < LOOK_RANGE && AngleDiff(horzAngle, mAngle.y) < 0x1400) {
+    if (dist < LOOK_RANGE && AngleDiff(horzAngle, mAngle.y) < DEG(28.125)) {
         tz = who->mPos.z;
         ty = who->mPos.y + FX32_CONST(1600);
         tx = who->mPos.x;

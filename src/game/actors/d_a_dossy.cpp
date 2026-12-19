@@ -191,7 +191,7 @@ int daDossy_c::InitResources() {
 
     for (j = 0; j < 7; j++) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sDossyCollisionFiles[j]);
-        mPlatforms[j].mClsn.dBgW_KcMbg::SetFile(kcl, mPlatforms[j].mClsnNextMat, 0x1000, mAngle.y,
+        mPlatforms[j].mClsn.dBgW_KcMbg::SetFile(kcl, mPlatforms[j].mClsnNextMat, FX32_CONST(1.0), mAngle.y,
                                                 *sDorriePlatformClps[j]);
         if ((unsigned)j <= 2) {
             mPlatforms[j].mClsn.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
@@ -462,7 +462,7 @@ void daDossy_c::UpdateSwim() {
             target = player->mAngle.y;
             speed = FX32_CONST(7);
         } else {
-            s16 a = cstd::atan2(0x7d0000, mDistToCenter - 0x7d0000);
+            s16 a = cstd::atan2(0x7d0000, mDistToCenter - FX32_CONST(2000.0));
             if ((s16)(mAngle.y - mAngToCenter) < 0)
                 a = -a;
             target = mAngToCenter + a;

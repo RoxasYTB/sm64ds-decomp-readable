@@ -168,13 +168,13 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
         return 0;
     mPos = sSnowmanBreathOrigin;
     angle = Vec3_HorzAngle(&mPos, &player.mPos);
-    if (angle > 0x2af8)
-        angle = 0x2af8;
-    if (angle < 0x9de)
-        angle = 0x9de;
+    if (angle > DEG(60.425))
+        angle = DEG(60.425);
+    if (angle < DEG(13.876))
+        angle = DEG(13.876);
     {
         s32 random = RandomIntInternal(&gActorRng.value);
-        mAngleX = 0xc1c;
+        mAngleX = DEG(17.03);
         mAngleY = (s16)(angle + ((random & 0x1fff) - 0x1000));
     }
     mAngleZ = 0;

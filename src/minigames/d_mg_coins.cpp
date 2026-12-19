@@ -729,7 +729,7 @@ void Sprite::Launch(Vector2 *in) {
     mTarget.x = in->x;
     mTarget.y = in->y;
     loc0.SetDiff(&mTarget, &mPos);
-    loc2.SetScaled(&loc0, 0x100);
+    loc2.SetScaled(&loc0, FX32_CONST(0.0625));
     mStep.x = loc2.x;
     mStep.y = loc2.y;
     {
@@ -754,7 +754,7 @@ void Sprite::SendOff() {
     Vector2 b;
     mTarget.x = FX32_CONST(128);
     a.SetDiff(&mTarget, &mPos);
-    b.SetScaled(&a, 0xc0);
+    b.SetScaled(&a, FX32_CONST(0.046875));
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -811,7 +811,7 @@ void Sprite::Spend() {
     mTarget.x = FX32_CONST(128);
     mTarget.y = ((-Mg_GetTopScreenYOffset()) - 0x10) << 12;
     a.SetDiff(&mTarget, &mPos);
-    b.SetScaled(&a, 0xc0);
+    b.SetScaled(&a, FX32_CONST(0.046875));
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -861,7 +861,7 @@ void Sprite::Return() {
     mTarget.x = FX32_CONST(12);
     mTarget.y = FX32_CONST(12);
     v1.SetDiff(&mTarget, &mPos);
-    v2.SetScaled(&v1, 0xc0);
+    v2.SetScaled(&v1, FX32_CONST(0.046875));
     mStep.x = v2.x;
     mStep.y = v2.y;
     a = mStep.x;
@@ -902,7 +902,7 @@ void Sprite::PlacePayout(Vector2 *in) {
     mTarget.x = FX32_CONST(12);
     mTarget.y = FX32_CONST(12);
     a.SetDiff(&mTarget, &mPos);
-    b.SetScaled(&a, 0x100);
+    b.SetScaled(&a, FX32_CONST(0.0625));
     mStep.x = b.x;
     mStep.y = b.y;
     {

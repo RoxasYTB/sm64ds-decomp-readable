@@ -135,7 +135,7 @@ int daObjKanban_c::Behavior() {
                 if (isPlayer != 0) {
                     const Vector3 &plyPos = other->mPos;
                     opos = plyPos;
-                    if (AngleDiff(Vec3_HorzAngle(&mPos, &opos), mAngle.y) < 0x4000) {
+                    if (AngleDiff(Vec3_HorzAngle(&mPos, &opos), mAngle.y) < DEG(90)) {
                         if (static_cast<daPly_c *>(other)->StartTalk(*this, 0))
                             mTalkingPlayer = static_cast<daPly_c *>(other);
                     }

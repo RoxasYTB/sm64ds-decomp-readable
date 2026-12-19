@@ -206,7 +206,7 @@ void dMgTrmpln2Mario_c::EnterByKind() {
         EnterHidden();
         return;
     }
-    mGravityStep = 0x100;
+    mGravityStep = FX32_CONST(0.0625);
     mVel.x = 0;
     mVel.y = FX32_CONST(2);
     D3D_PlaySeAtX(NCS_SE_MGS_MVFALL1, mPos.x);
@@ -760,8 +760,8 @@ int dMgTrmpln2Mario_c::Load() {
     if (sMgMainCamera != 0)
         Camera_ProjectToScreen16(sMgMainCamera, &mPos, mScreenPos);
     mGravityStep = 0;
-    mAnmModel.SetDiffuseColor(0x73ff);
-    mAnmModel.SetAmbientColor(0x3e52);
+    mAnmModel.SetDiffuseColor(GX_RGB(31, 31, 28));
+    mAnmModel.SetAmbientColor(GX_RGB(18, 18, 15));
     EnterHidden();
     return ret;
 }
@@ -817,7 +817,7 @@ int Trmp2Mario_Hide(void) {
 void Trmp2Mario_EnterAll(void) {
     int i, n, off;
     n = sTrmp2MarioCount;
-    sTrmp2GravityStep = 0x100;
+    sTrmp2GravityStep = FX32_CONST(0.0625);
     sTrmp2FallSpeed = -FX32_CONST(4.5);
     sTrmpItemHitsOff = 1;
 
@@ -870,13 +870,13 @@ void Trmp2Mario_DrawAll(void) {
     v.x = 0;
     v.y = 0;
     v.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&v, -0x2000);
-    Vec3_RotateY(&v, -0x3000);
+    Vec3_RotateX(&v, -DEG(45));
+    Vec3_RotateY(&v, -DEG(67.5));
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
     w.x = 0;
     w.y = 0;
     w.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&w, -0x2000);
+    Vec3_RotateX(&w, -DEG(45));
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -1033,7 +1033,7 @@ void dMgTrmpln3DMario_c::EnterByKind() {
         return;
     if (mState == &dMgTrmpln3DMario_c::StateGoal)
         return;
-    mGravityStep = 0x100;
+    mGravityStep = FX32_CONST(0.0625);
     mVel.x = 0;
     mVel.y = FX32_CONST(2);
     Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
@@ -1057,7 +1057,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     }
 
     if (mAnmModel.file == sTrmpAnimRollJumpEnd) {
-        UpdateAngle(mRotY, 0, 2, 0x1000);
+        UpdateAngle(mRotY, 0, 2, DEG(22.5));
         if (mAnmModel.Finished() == 0)
             return;
         mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
@@ -1666,7 +1666,7 @@ void dMgTrmpln3DMario_c::EnterWalkBack() {
     mVel.x = -FX32_CONST(1.5);
     mVel.y = 0;
     mVel.z = 0;
-    mRotY = -0x4000;
+    mRotY = -DEG(90);
     mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMgTrmpln3DMario_c::StateWalkBack;
 }
@@ -1746,7 +1746,7 @@ void dMgTrmpln3DMario_c::Trmp3DMario_EnterWalkIn() {
     mVel.x = FX32_CONST(1.5);
     mVel.y = 0;
     mVel.z = 0;
-    mRotY = 0x4000;
+    mRotY = DEG(90);
     mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     if (mState != &dMgTrmpln3DMario_c::StateOnGround) {
         sTrmpMariosInPlay += 1;
@@ -1844,8 +1844,8 @@ int dMgTrmpln3DMario_c::Load() {
     if (sMgMainCamera != 0)
         Camera_ProjectToScreen16(sMgMainCamera, &mPos, mScreenPos);
     mGravityStep = 0;
-    mAnmModel.SetDiffuseColor(0x6bff);
-    mAnmModel.SetAmbientColor(0x21d);
+    mAnmModel.SetDiffuseColor(GX_RGB(31, 31, 26));
+    mAnmModel.SetAmbientColor(GX_RGB(29, 16, 0));
     EnterOffstage();
     return ret;
 }
@@ -1896,7 +1896,7 @@ void Trmp3DMario_StartAll(void) {
     int i;
     int off;
     i = 0;
-    sTrmp3DGravityStep = 0x100;
+    sTrmp3DGravityStep = FX32_CONST(0.0625);
     sTrmp3DFallSpeed = -FX32_CONST(4.5);
     if (sTrmp3DMarioCount <= 0)
         return;
@@ -1916,14 +1916,14 @@ void Trmp3DMario_DrawAll(void) {
     v.x = 0;
     v.y = 0;
     v.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&v, 0x2000);
+    Vec3_RotateX(&v, DEG(45));
     Vec3_RotateY(&v, 0);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
 
     w.x = 0;
     w.y = 0;
     w.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&w, -0x2000);
+    Vec3_RotateX(&w, -DEG(45));
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
 
     {

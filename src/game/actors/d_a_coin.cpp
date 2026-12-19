@@ -295,7 +295,7 @@ void daCoin_c::Step() {
     PlayBank3SoundAtPosition(NCS_SE_SCT_DIVE, &mCamSpacePos);
     Particle::System::NewBigSplash(mPos.x, mPos.y, mPos.z);
     mHorzSpeed = 0;
-    mVertAccel = -0x800;
+    mVertAccel = -FX32_CONST(0.5);
     mTerminalVelocity = -FX32_CONST(5);
     mWithMeshClsn.StopDetectingWater();
 }
@@ -551,7 +551,7 @@ void daCoin_c::StateSlideAwayFromMario() {
     }
     mSpeed.y = FX32_CONST(35);
     if (DistToCPlayer() < FX32_CONST(1200)) {
-        mPrevAngle.y = HorzAngleToCPlayer() + 0x8000;
+        mPrevAngle.y = HorzAngleToCPlayer() + DEG(180);
     } else {
         mPrevAngle.y = HorzAngleToFPlayer();
     }
@@ -660,7 +660,7 @@ void daCoin_c::StateBounce() {
         mHorzSpeed = mHorzSpeed * 0xc00 / 0x1000;
     }
 
-    if (mHorzSpeed >= 0x1000)
+    if (mHorzSpeed >= FX32_CONST(1.0))
         return;
     mSpeed.y = 0;
     mHorzSpeed = 0;

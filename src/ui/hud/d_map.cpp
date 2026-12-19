@@ -606,7 +606,7 @@ s32 dMap_c::Behavior() {
             this->mAngle = 0;
         } else if (this->mInIntroCutscene != 0) {
             if (gMapIntroRotating != 0) {
-                this->mAngle += 0x40;
+                this->mAngle += DEG(0.3515625);
                 if ((u16)this->mAngle >= 0x8000)
                     gMapIntroRotating = 0;
             }
@@ -653,9 +653,9 @@ s32 dMap_c::Behavior() {
         this->mBgMatrixD = this->mBgMatrixA;
         this->mMapCenterWorld = this->mMapOrigin;
         this->mMapCenterX = this->mMapCenterOffset +
-                            ((FX_MUL(this->mMapCenterWorld.x, this->mScale) + 0x800) >> 12);
+                            ((FX_MUL(this->mMapCenterWorld.x, this->mScale) + FX32_CONST(0.5)) >> 12);
         this->mMapCenterY = this->mMapCenterOffset +
-                            ((FX_MUL(this->mMapCenterWorld.z, this->mScale) + 0x800) >> 12);
+                            ((FX_MUL(this->mMapCenterWorld.z, this->mScale) + FX32_CONST(0.5)) >> 12);
 
         focusPosSrc = &focus->mPos;
         focusPos = *focusPosSrc;
@@ -701,9 +701,9 @@ s32 dMap_c::Behavior() {
         Vec3_Sub(&scrollDelta, &focusPos, &clampedWorld);
         VEC_Add(&this->mMapCenterWorld, &scrollDelta, &this->mMapCenterWorld);
         this->mMapCenterX = this->mMapCenterOffset +
-                            ((FX_MUL(this->mMapCenterWorld.x, this->mScale) + 0x800) >> 12);
+                            ((FX_MUL(this->mMapCenterWorld.x, this->mScale) + FX32_CONST(0.5)) >> 12);
         this->mMapCenterY = this->mMapCenterOffset +
-                            ((FX_MUL(this->mMapCenterWorld.z, this->mScale) + 0x800) >> 12);
+                            ((FX_MUL(this->mMapCenterWorld.z, this->mScale) + FX32_CONST(0.5)) >> 12);
 
         /* Project each object list onto the map. A missing object gets map id -1. Stars whose
          * kind byte in gStarMarkerTypes is 4 are the ones Render draws as MM_RED_COIN. */
@@ -944,7 +944,7 @@ int dMap_c::InitResources() {
     mArrowMatrixC = 0;
     mArrowMatrixD = 0x1000;
     mUnusedMapWord = 0;
-    mArrowScale = 0x1000;
+    mArrowScale = FX32_CONST(1.0);
     mUnusedWord0 = 0;
     mUnusedWord1 = 0;
     mUnusedWord2 = 0;

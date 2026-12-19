@@ -157,7 +157,7 @@ void dScMgMemory_c::PlayerMove(int player) {
 
     mPlayers[player].angle = cstd::atan2(dy, dx);
 
-    mPlayers[player].speed += 0x200;
+    mPlayers[player].speed += FX32_CONST(0.125);
 
     {
         fx16 c = FX_CosIdx((u16)mPlayers[player].angle >> 4);
@@ -197,7 +197,7 @@ void dScMgMemory_c::PlayerDrop(int player) {
     mPlayers[player].y = FX32_CONST(12);
     mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
-    mPlayers[player].speed = 0xc00;
+    mPlayers[player].speed = FX32_CONST(0.75);
 }
 
 void dScMgMemory_c::InitPlayers() {

@@ -71,7 +71,7 @@ int daObjFm_Battan_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *file = dBgW_Kc::LoadFile(gFmBattanCollisionFile);
-    mMeshCollider.SetFile(file, mClsnMat, 0x1000, mAngle.y, sFmBattanClpsBlock);
+    mMeshCollider.SetFile(file, mClsnMat, FX32_CONST(1.0), mAngle.y, sFmBattanClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.Enable(this);
 
@@ -92,7 +92,7 @@ int daObjFm_Battan_c::Behavior() {
 
     case 1:
         mAngVelX -= 0x40;
-        if (mAngVelX <= -0x1000)
+        if (mAngVelX <= -FX32_CONST(1.0))
             mAngVelX = -0x1000;
         mAngle.x += mAngVelX;
         if (mAngle.x <= -0x4000) {

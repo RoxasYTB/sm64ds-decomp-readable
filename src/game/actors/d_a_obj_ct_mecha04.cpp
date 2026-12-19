@@ -197,9 +197,9 @@ int daObjCtMecha04_c::Behavior() {
                     /* New direction, held for 0xa + 0x14 * (0..6) ticks. */
                     mDirectionTimer = (s16)(((int)randomValue % 7) * 20 + 10);
                     if (randomValue >= 0x7fff) {
-                        mTargetBeltSpeed = 0x1000;
+                        mTargetBeltSpeed = FX32_CONST(1.0);
                     } else {
-                        mTargetBeltSpeed = -0x1000;
+                        mTargetBeltSpeed = -FX32_CONST(1.0);
                     }
                 }
             } else {

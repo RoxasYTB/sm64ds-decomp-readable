@@ -15,7 +15,7 @@ Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src) {
         mat->warpT = 0;
         mat->warpS = mat->warpT;
         mat->alpha = 0x1f;
-        mat->diffuse = 0x7fff;
+        mat->diffuse = GX_RGB(31, 31, 31);
         mat->ambient = 0;
         mat->polygonMode = 0;
         mat->polygonId = 0;

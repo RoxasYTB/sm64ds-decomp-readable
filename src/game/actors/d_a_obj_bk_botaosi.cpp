@@ -157,9 +157,9 @@ void daObjBk_Botaosi_c::UpdateShadow() {
     int lean = 0;
     int sine = FX_SinIdx((u16)mAngle.x >> 4);
     int tilt = FX_MUL(sine, 0x7d0000);
-    yaw = 0x8000;
+    yaw = DEG(180);
     if (tilt <= 0) {
-        yaw += 0x8000;
+        yaw += DEG(180);
         tilt = -tilt;
     }
     lean = lean + tilt;
@@ -289,7 +289,7 @@ int daObjBk_Botaosi_c::InitResources() {
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           sObjBkBotaosiClps);
 
     mAngle.y += 0x8000;

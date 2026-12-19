@@ -1306,7 +1306,7 @@ void daKrb_c::UpdateMinionWalk() {
 
     Vector3 targetPos = king->GoombaSpawnPos(mMinionIndex);
 
-    if (ApproachAngle(&mPrevAngle.y, mInitAngleY, 4, 0x1000, 0x400) == 0 &&
+    if (ApproachAngle(&mPrevAngle.y, mInitAngleY, 4, DEG(22.5), DEG(5.625)) == 0 &&
         mWithMeshClsn.IsOnGround() != 0) {
         Vec3_HorzDist(&mPos, &mHomePos);
         dist = Vec3_HorzDist(&mPos, &targetPos);
@@ -1315,7 +1315,7 @@ void daKrb_c::UpdateMinionWalk() {
             DecIfAbove0_Byte(&mFreeRoamTimer) != 0 || dist > FX32_CONST(1000)) {
             ang = HorzAngleToCPlayer();
             flag = 1;
-            if (DistToCPlayer() < 0x3e8000 && AngleDiff(ang, mAngle.y) < 0x3000) {
+            if (DistToCPlayer() < FX32_CONST(1000.0) && AngleDiff(ang, mAngle.y) < DEG(67.5)) {
                 mInitAngleY = HorzAngleToCPlayer();
                 mTargetAngleY = mInitAngleY;
                 lvl = mGoombaType;

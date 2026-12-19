@@ -310,7 +310,7 @@ int daBtn_c::InitResources() {
                                                 mMeshMatrix, 0x199, mAngle.y, sBattanClpsBlock);
     } else {
         mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)sBtnCollisionFiles[idx]->filePtr,
-                                                mMeshMatrix, 0x1000, mAngle.y, sBtnClps);
+                                                mMeshMatrix, FX32_CONST(1.0), mAngle.y, sBtnClps);
     }
 
     mMovingMeshCollider.SetShallowOnly();
@@ -1354,7 +1354,7 @@ void daBtn_c::UpdateModelAndShadow() {
 
     mBodyPitch = -bone->rotY;
     mBodyYaw = bone->rotX;
-    mBodyRoll = (bone->rotZ - 0x4000);
+    mBodyRoll = (bone->rotZ - DEG(90));
 
     if (mIsKing != 0) {
         tiltSin = FX_SinIdx((unsigned short)mAngle.x >> 4);
@@ -1418,7 +1418,7 @@ void daBtn_c::UpdateClsnMatrix() {
         Matrix4x3_ApplyInPlaceToRotationX(&mMeshMatrix, mBodyPitch);
         Matrix4x3_ApplyInPlaceToRotationZ(&mMeshMatrix, (mBodyRoll >> 1));
     }
-    Matrix4x3_ApplyInPlaceToScale(&mMeshMatrix, 0x1000, s, 0x1000);
+    Matrix4x3_ApplyInPlaceToScale(&mMeshMatrix, FX32_CONST(1.0), s, FX32_CONST(1.0));
 
     mMeshMatrix.t.x = mPos.x;
     mMeshMatrix.t.y = mPos.y + mTipLift - off;
@@ -1650,7 +1650,7 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
 
     ang = ::Vec3_HorzAngle(&mPos, &v);
 
-    if (AngleDiff(ang, (s16)(mAngle.y + mBodyYaw)) < 0x3c00) {
+    if (AngleDiff(ang, (s16)(mAngle.y + mBodyYaw)) < DEG(84.375)) {
         int r1 = mState;
         if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK || r1 == STATE_WOBBLING)) {
             if (r1 != STATE_WAITING)
@@ -1672,7 +1672,7 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
         return;
     }
 
-    if (AngleDiff(ang, (s16)(mAngle.y + mBodyYaw)) <= 0x4400)
+    if (AngleDiff(ang, (s16)(mAngle.y + mBodyYaw)) <= DEG(95.625))
         return;
 
     {
