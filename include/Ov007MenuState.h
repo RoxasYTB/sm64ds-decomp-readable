@@ -91,6 +91,7 @@ enum ButtonLayout {
     BUTTONS_TITLE = 3,         /* the title's buttons */
     BUTTONS_PICKER_DRAW = 4,   /* PickerDraw_Enter */
     BUTTONS_PICKER_SHOW = 5,   /* PickerShow_Enter */
+    BUTTONS_PICKER_6 = 6,      /* no code requests it; its handlers slide the picker buttons and the banner out */
     BUTTONS_PICKER_ENTRY = 7,  /* PickerEntry_Update */
     BUTTONS_FILE_ACTIONS = 8,  /* FileSelect_ShowActionButtons, Menu_OpenFileSelect */
     BUTTONS_FILE_SLOTS = 9,    /* FileSelect_ShowFileSlots */

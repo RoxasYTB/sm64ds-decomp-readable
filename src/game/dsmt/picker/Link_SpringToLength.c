@@ -3,6 +3,7 @@
 #include "nitro/cp/sqrt.h"
 #include "nitro/fx/fx.h"
 #include "Ov007Spring.h"
+#include "Ov007Fixed.h"
 #include "nitro/fx/fx_vec.h"
 
 /* PointList_StepSprings's spring step that holds the link's rest length: adds
@@ -24,7 +25,7 @@ void Link_SpringToLength(Ov007Link *link, int stiffness, int damping) {
     lengthSquared += (s64)(direction.z) * (direction.z);
 
     CP_SetSqrt64((u64)lengthSquared << 2);
-    CP_SetDiv64_64((u64)0x1000000 << 32, (u64)lengthSquared);
+    CP_SetDiv64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, (u64)lengthSquared);
 
     CP_WaitSqrt();
 

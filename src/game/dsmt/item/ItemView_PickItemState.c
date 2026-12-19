@@ -82,7 +82,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
         if (entering) {
             if (kind == ITEM_VIEW_KIND_PICKER) {
                 int mode = gMenuWork->transitionMode;
-                if (((mode == 1) && (id == BUTTON_PICKER_DRAW)) || ((mode == 0) && ((id == BUTTON_PICKER_SHOW) || (id == 5)))) {
+                if (((mode == 1) && (id == BUTTON_PICKER_DRAW)) || ((mode == 0) && ((id == BUTTON_PICKER_SHOW) || (id == BUTTON_PICKER_5)))) {
                     nextState = ITEM_SLIDE_IN;
                 }
                 if (id == BUTTON_PICKER_EXIT) {
@@ -98,11 +98,11 @@ int ItemView_PickItemState(Ov007ItemView *view) {
         }
         break;
 
-    case 4:
+    case BUTTONS_PICKER_DRAW:
         if (entering) {
             if (id == BUTTON_PICKER_SHOW) {
                 nextState = ITEM_SHOWN;
-            } else if (id == 5) {
+            } else if (id == BUTTON_PICKER_5) {
                 nextState = ITEM_SLIDE_IN;
             }
         }
@@ -112,13 +112,13 @@ int ItemView_PickItemState(Ov007ItemView *view) {
         if (entering) {
             if (id == BUTTON_PICKER_DRAW) {
                 nextState = ITEM_SHOWN;
-            } else if (id == 5) {
+            } else if (id == BUTTON_PICKER_5) {
                 nextState = ITEM_SLIDE_OUT;
             }
         }
         break;
 
-    case 6:
+    case BUTTONS_PICKER_6:
         if (entering) {
             if (kind == ITEM_VIEW_KIND_PICKER) {
                 nextState = ITEM_SLIDE_OUT;

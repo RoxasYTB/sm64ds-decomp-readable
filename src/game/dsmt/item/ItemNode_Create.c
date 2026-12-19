@@ -3,6 +3,8 @@
 #include "Ov007Display.h"
 #include "Ov007Item.h"
 #include "Ov007MenuMem.h"
+#define ITEM_NODE_SUB_PRIORITY 2 /* OAM priority of the sub list nodes 3..5 */
+
 extern const Ov007ItemLayout sItemNodeLayouts[];
 extern const u8 sItemNodeSpritesAnimCount[];
 
@@ -22,7 +24,7 @@ extern const Ov007NodeSprites sItemNodeSprites[];
  * list (0, 1, 3-5; item 0 also gets a child node) or its main list (7, 8);
  * the nodes of items 2 and 6 go on neither list. */
 Ov007ItemNode *ItemNode_Create(int index) {
-    Ov007ItemNode *itemNode = MenuMem_Alloc(0, 8);
+    Ov007ItemNode *itemNode = MenuMem_Alloc(0, sizeof(Ov007ItemNode));
     Ov007Display *display = gMenuWork->display;
     Ov007OamNode *oamNode;
     Ov007SpriteBank **banks;
@@ -33,30 +35,30 @@ Ov007ItemNode *ItemNode_Create(int index) {
     itemNode->node = oamNode;
 
     switch (itemNode->item->id) {
-    case 0:
+    case ITEM_NODE_BOBBER:
         OamNode_AddChild(oamNode, OamNode_Create(1));
         OamList_Append(display->oamListSub, oamNode);
         oamNode->head->x = FX32_CONST(232);
         oamNode->priority = 1;
         break;
-    case 1:
+    case ITEM_NODE_BANNER:
         OamList_Append(display->oamListSub, oamNode);
         oamNode->priority = 0;
         break;
-    case 2:
-        oamNode->priority = 3;
+    case ITEM_NODE_UNLISTED:
+        oamNode->priority = OAM_PRIORITY_MAX;
         break;
-    case 3:
-    case 4:
-    case 5:
+    case ITEM_NODE_SUB_LIST_3:
+    case ITEM_NODE_SUB_LIST_4:
+    case ITEM_NODE_SUB_LIST_5:
         OamList_Append(display->oamListSub, oamNode);
-        oamNode->priority = 2;
+        oamNode->priority = ITEM_NODE_SUB_PRIORITY;
         break;
-    case 7:
+    case ITEM_NODE_SETTINGS_CURSOR:
         OamList_Append(display->oamListMain, oamNode);
         oamNode->priority = 1;
         break;
-    case 8:
+    case ITEM_NODE_OPENING_PROMPT:
         OamList_Append(display->oamListMain, oamNode);
         oamNode->priority = 0;
         break;
@@ -68,7 +70,7 @@ Ov007ItemNode *ItemNode_Create(int index) {
         const Ov007NodeSprites *entry = &sItemNodeSprites[id];
         int bank = entry->bank;
 
-        if (id == 1 && anim >= 4) {
+        if (id == ITEM_NODE_BANNER && anim >= BANNER_ANIM_FILE_ACTIONS) {
             bank = 1;
         } else if (id == 0) {
             oamNode->head->anims[anim] = &banks[bank]->anims[entry->animIndices[anim]];

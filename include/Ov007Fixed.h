@@ -11,4 +11,15 @@
 /* Half of 1.0: added before a `>> 12` to round to nearest. */
 #define FX_ROUND_HALF 0x800
 
+/* The extremes of an int, for the running minimum and maximum searches. */
+#define OV007_INT_MAX 0x7fffffff
+#define OV007_INT_MIN ((int)0x80000000)
+
+/* MSL rand() draws 15 bits: 0..0x7fff. */
+#define RAND_RANGE 0x8000
+
+/* 1.0 in Q24, shifted left 32 for the hardware divider: the numerator of
+ * 1 / length^2 in the normalising routines. */
+#define RECIPROCAL_NUMERATOR_Q24 0x1000000
+
 #endif

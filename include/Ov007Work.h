@@ -250,6 +250,7 @@ enum MenuButton {
     BUTTON_MINIGAMES = 2,
     BUTTON_PICKER_SHOW = 3,    /* the title's face buttons */
     BUTTON_PICKER_DRAW = 4,
+    BUTTON_PICKER_5 = 5,       /* slides in with the draw buttons, out with the show ones; role unnamed */
     BUTTON_PICKER_EXIT = 6,
     BUTTON_SETTINGS = 7,
     BUTTON_SETTINGS_OK = 8,     /* plays MENU_SOUND_OPTION_DECIDE */
