@@ -79,6 +79,32 @@ enum daKuriKing_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_SPIN_POUND = 0x20,
+    CC_PUNCH = 0x40,
+    CC_KICK = 0x80,
+    CC_BREAKDANCE = 0x100,
+    CC_SLIDE_KICK = 0x200,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_KURIKING_VANISH = 199,
+    ACTOR_KURIBO = 200,
+    ACTOR_SCALEUP_KINOKO = 277,
+    ACTOR_OBJ_KEY = 282
+};
+
 typedef void (daKuriKing_c::*KuriKingStateFn)();
 
 /* Three state slots target free (void) stubs, not members, so those
@@ -120,15 +146,15 @@ float sScaleBySize[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
 
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -258,7 +284,7 @@ void daKuriKing_c::SetDefeatTalkCamera() {
 }
 
 void daKuriKing_c::LaunchVanishCopies() {
-    daKuriKing_c *a = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, 0);
+    daKuriKing_c *a = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, 0);
     if (a == 0) return;
     do {
         if (a != this) {
@@ -284,16 +310,16 @@ void daKuriKing_c::LaunchVanishCopies() {
             t->mAngle.z = z;
             t->mLaunched = 1;
         }
-        a = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, a);
+        a = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, a);
     } while (a != 0);
 }
 
 void daKuriKing_c::SetOtherCopiesShouldRender(u8 value) {
-    daKuriKing_c *other = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, 0);
+    daKuriKing_c *other = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, 0);
     while (other) {
         if (other != this)
             other->mShouldRender = value;
-        other = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, other);
+        other = (daKuriKing_c *)dActor_c::FindWithActorID(ACTOR_KURIKING_VANISH, other);
     }
 }
 
@@ -341,7 +367,7 @@ int daKuriKing_c::SpawnVanishCopy() {
         spawnPos.x += FX_MUL(radius, FX_SinIdx((u16)spawnAngle.y >> 4));
         spawnPos.z += FX_MUL(radius, FX_CosIdx((u16)spawnAngle.y >> 4));
         spawnAngle.x=Vec3_VertAngle(&basePos, &spawnPos);
-        dActor_c::Spawn(0xc7, 0x1111, spawnPos, &spawnAngle, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_KURIKING_VANISH, 0x1111, spawnPos, &spawnAngle, this->mAreaId, -1);
         this->mSpawnedCount += 1;
         this->mTimer = 2;
     }
@@ -395,7 +421,7 @@ void daKuriKing_c::UpdateDefeat() {
         return;
     case 1:
         if (DecIfAbove0_Short(&this->mTimer) == 0) {
-            dActor_c *actor = dActor_c::FindWithActorID(0xc8, 0);
+            dActor_c *actor = dActor_c::FindWithActorID(ACTOR_KURIBO, 0);
             if (actor != 0) {
                 while (1) {
                     if (!IsInYoshiMouth(actor)) {
@@ -409,17 +435,17 @@ void daKuriKing_c::UpdateDefeat() {
                         this->mTimer = 2;
                         return;
                     }
-                    actor = dActor_c::FindWithActorID(0xc8, actor);
+                    actor = dActor_c::FindWithActorID(ACTOR_KURIBO, actor);
                     if (actor == 0)
                         break;
                 }
             }
         }
         if (this->mSpawnedCount == 1) {
-            dActor_c *a2 = dActor_c::FindWithActorID(0xc8, 0);
+            dActor_c *a2 = dActor_c::FindWithActorID(ACTOR_KURIBO, 0);
             if (a2 != 0) {
                 s32 flag2;
-                if (a2->mFlags & 0x40000)
+                if (a2->mFlags & MFLAG_YOSHI_MOUTH_B)
                     flag2 = 1;
                 else
                     flag2 = 0;
@@ -473,7 +499,7 @@ void daKuriKing_c::UpdateDefeat() {
         vzero.y = this->mPos.y;
         vzero.z = this->mPos.z;
         vzero.y = vzero.y + 0x12c000;
-        dActor_c::Spawn(0x11a, 2, vzero, 0, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_OBJ_KEY, 2, vzero, 0, this->mAreaId, -1);
         PlayBank3SoundAtPosition(NCS_SE_SCT_KUPPA_KEYFALL, &this->mCamSpacePos);
         this->fBase_c::MarkForDestruction();
         return;
@@ -622,7 +648,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
         if (this->mSpawnedCount % 2 == 0) sid = 0xeeef;
     }
 
-    daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(0xc8, sid, pos, &this->mAngle, this->mAreaId, -1);
+    daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(ACTOR_KURIBO, sid, pos, &this->mAngle, this->mAreaId, -1);
     minion->mTargetUniqueID = this->uniqueID;
     Vector3 v2;
     v2.x = this->mSpawnPosX;
@@ -1112,7 +1138,7 @@ void daKuriKing_c::HandleCylinderHits() {
                     }
                 }
                 if (pl->mIsMega != 0) {
-                    if (cur->hitFlags & 0x3c0) {
+                    if (cur->hitFlags & (CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK)) {
                         hit = 1;
                     } else {
                         int ang = Vec3_HorzAngle(&this->mPos, &pl->mPos);
@@ -1127,7 +1153,7 @@ void daKuriKing_c::HandleCylinderHits() {
                     }
                 } else {
                     if (cur == &this->mdCc_cs[1]) {
-                        if (cur->hitFlags & 0x80) {
+                        if (cur->hitFlags & CC_KICK) {
                             if (this->mState == 4)
                                 ChangeState(2);
                             else
@@ -1149,7 +1175,7 @@ void daKuriKing_c::HandleCylinderHits() {
                                     v0.y += 0x32000;
                                     v0.z = FX_MUL(FX_CosIdx(k), 0x546000LL);
                                     this->mMegaMushroomID =
-                                        dActor_c::Spawn(0x115, 0, v0, 0, this->mAreaId, -1)
+                                        dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v0, 0, this->mAreaId, -1)
                                             ->uniqueID;
                                 }
                             }
@@ -1158,7 +1184,7 @@ void daKuriKing_c::HandleCylinderHits() {
                 }
             }
         } else {
-            if (IsActorID(player, 0xc8)) {
+            if (IsActorID(player, ACTOR_KURIBO)) {
                 if (flags & 0x22000)
                     hit = 1;
             }
@@ -1286,14 +1312,14 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
         this->mRightFootSteppedOnGround = 0;
     }
     if (this->mFoot1Latch == 0) {
-        this->mdCc_cs[2].flags |= 0x20;
+        this->mdCc_cs[2].flags |= CC_SPIN_POUND;
     } else {
-        this->mdCc_cs[2].flags &= ~0x20;
+        this->mdCc_cs[2].flags &= ~CC_SPIN_POUND;
     }
     if (this->mFoot2Latch == 0) {
-        this->mdCc_cs[3].flags |= 0x20;
+        this->mdCc_cs[3].flags |= CC_SPIN_POUND;
     } else {
-        this->mdCc_cs[3].flags &= ~0x20;
+        this->mdCc_cs[3].flags &= ~CC_SPIN_POUND;
     }
 }
 
@@ -1578,7 +1604,7 @@ int daKuriKing_c::InitResources()
 
     k = 0;
     do {
-        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, 0x200004, 0x26fe0);
+        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, CC_CHAR_PROJECTILE | CC_ENEMY, 0x26fe0);
         k++;
     } while (k < 4);
 

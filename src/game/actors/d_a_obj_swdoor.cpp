@@ -28,6 +28,11 @@
 #include "ResourceDescriptor.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
 /* No source here: both destructor variants come from the ONE
  * inline body in include/daObjSwdoor_c.h, which the class's descendants need
  * visible to inline its vptr store.
@@ -82,7 +87,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
             if (DecIfAbove0_Byte(&mTimer) == 0) {
                 mTimer = 64;
                 mState++;
-                mFlags &= ~1;
+                mFlags &= ~MFLAG_CLIP_BEHAVIOR;
                 Sound::PlayBank3(NCS_SE_SCT_METALGATE, mCamSpacePos);
             }
         }
@@ -96,7 +101,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
             }
         } else {
             mState++;
-            mFlags |= 1;
+            mFlags |= MFLAG_CLIP_BEHAVIOR;
         }
         break;
     case 2:

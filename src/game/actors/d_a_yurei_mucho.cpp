@@ -33,6 +33,23 @@
 
 #include "math/MtxStack.h"
 #include "sound_data.h"
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_PROPELLER_HEYHO_FIRE = 233
+};
+
 /* Kept for UpdateShoot's playerPos (measured r57): any Vector3 copy is
  * memberwise, and the ROM block-moves the player's position.
  * Kept: `playerPos = pl->mPos` gives UpdateShoot 0x220 (ROM 0x224);
@@ -110,7 +127,7 @@ int daYurei_Mucho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gYureiMuchoWaitAnimFile);
     dExtFrameCtrl_c::LoadFile(gYureiMuchoAttackAnimFile);
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x38000, 0x7e000, 0x200000, 0x7eff0);
+    mdCcAc_c.Init(this, 0x38000, 0x7e000, CC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x46000, 0, 0, 0);
     mCoinType = 1;
@@ -202,7 +219,7 @@ int daYurei_Mucho_c::Behavior()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -409,7 +426,7 @@ int daYurei_Mucho_c::UpdateShoot() {
         ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, 0x500, 0x500);
 
         if ((((u32)mAnmModel.currFrame << 4) >> 16) >= 0xf && mStateTimer == 0 && mShotCount < 3) {
-            void *spawned = dActor_c::Spawn(0xe9, 1, mShotPos, 0, mAreaId, -1);
+            void *spawned = dActor_c::Spawn(ACTOR_PROPELLER_HEYHO_FIRE, 1, mShotPos, 0, mAreaId, -1);
             if (spawned != 0) {
                 dActor_c *shot = (dActor_c *)spawned;
                 PlayBank3SoundAtPosition(NCS_SE_SCT_MCH_SHOT, &mCamSpacePos);
@@ -475,7 +492,7 @@ int daYurei_Mucho_c::UpdateBumped() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* -------------------------------------------------------------------------- */

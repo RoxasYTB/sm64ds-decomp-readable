@@ -42,6 +42,13 @@ enum daBakubaku_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1,
+    MFLAG_CLIP_RENDER = 0x2,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
 /* dCc_c bit table: flags/vulnFlags/hitFlags share it. */
 enum {
     kCcCharMove = 0x2,
@@ -82,7 +89,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 daBakubaku_c *daBakubaku_c_classInit() {
@@ -424,7 +431,7 @@ int daBakubaku_c::ExecuteDive() {
             if (a < 0x100) {
                 mChaseCooldown = 100;
                 mAngTarget = mAngle.y;
-                mFlags = 3; /* profile clip bits 1|2 */
+                mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER; /* profile clip bits 1|2 */
                 mBodyClsn.flags &= ~kCcCharMove;
                 mHeadClsn.flags &= ~kCcCharMove;
                 mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
@@ -488,7 +495,7 @@ int daBakubaku_c::ExecuteSurface() {
             mPrevAngle.x = 0;
             mChaseCooldown = 100;
             mAngTarget = mAngle.y;
-            mFlags = 3;
+            mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
             mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
             SetState(&sWanderState);
         }

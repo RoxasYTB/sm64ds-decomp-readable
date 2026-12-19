@@ -50,6 +50,12 @@ enum daChoropu_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
 /* daChoropu_c's state table: one pointer-to-member per state, indexed by
  * the state number at +0x17c. */
 typedef void (daChoropu_c::*ChoropuStateFn)();
@@ -741,7 +747,7 @@ s32 daChoropu_c::InitResources()
     dExtSimpleModel_c::LoadFile(gRockModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gChoropuModelFile), 1, -1);
     mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x50000, 0x64000, 0x200000, 0x66fe0);
+    mdCcAc_c.Init(this, 0x50000, 0x64000, CC_ENEMY, 0x66fe0);
     mGroupMode = param1 & 15;
     mState = daChoropu_ST_SETUP;
     if (mGroupMode == daChoropu_GROUP_SOLO) mHasTurn = 1;
@@ -764,7 +770,7 @@ s32 daChoro_Rock_c::InitResources()
 {
     if (!mModel.SetFile(dExtSimpleModel_c::LoadFile(gRockModelFile), 1, -1))
         return 0;
-    mdCcAc_c.Init(this, 0x1e000, 0x1e000, 0x200004, 0);
+    mdCcAc_c.Init(this, 0x1e000, 0x1e000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
     mIsSmall = param1 & 1;
     mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
     mVertAccel = -0x2000;

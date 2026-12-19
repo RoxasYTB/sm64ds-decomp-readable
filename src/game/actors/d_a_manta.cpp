@@ -23,6 +23,12 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
 /* init at +0, execute at +8. Same shape as daWater_Ring_c::State.
  * The overlay image stores each as (function, this-delta) with delta 0. */
 struct MantaState {
@@ -307,7 +313,7 @@ int daManta_c::InitResources() {
         offset.x = sMantaHurtOffset.x;
         offset.y = sMantaHurtOffset.y;
         offset.z = sMantaHurtOffset.z;
-        mdCcAcPos_c.Init(this, offset, 0x150000, 0xc8000, 0x200004, 0);
+        mdCcAcPos_c.Init(this, offset, 0x150000, 0xc8000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
     }
 
     {

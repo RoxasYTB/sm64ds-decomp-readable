@@ -31,6 +31,16 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000
+};
+
 /* The cartridge preserves this descriptor's C-ABI symbol but not its source
  * spelling.  Keep that evidence-bounded alias; all seven scalar words and
  * the factory relocation are covered by the TU's data claim. */
@@ -94,7 +104,7 @@ enum {
  * These int-returning predicates are what make the ROM materialize 0/1
  * before testing it. */
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -188,7 +198,7 @@ int daPropeller_Heyho_c::InitResources()
     mCanSpitFire = param1 & 0xff;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
     mTerminalVelocity = -0x1e000; /* -30.0 units/frame */
-    mdCcAc_c.Init(this, 0x3c000, 0x32000, 0x200000, 0x7eff0);
+    mdCcAc_c.Init(this, 0x3c000, 0x32000, CC_ENEMY, 0x7eff0);
     mWithMeshClsn.Init(this, 0x50000, 0x3c000, 0, 0);
     mCoinType = 1;
     mExtraCoinCount = 1;

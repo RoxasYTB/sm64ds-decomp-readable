@@ -41,6 +41,21 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_MEGA_CHAR = 0x10,
+    CC_GRAB = 0x1000,
+    CC_EGG = 0x2000,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 /* A state record: ChangeState stores its address in mState
    and calls a non-null enter; past the UpdateKillByInvincibleChar check,
    Behavior calls a non-null update. Every handler returns 1. */
@@ -107,7 +122,7 @@ HolheiState sThrowState = {&daHolhei_c::St_Throw_Init, &daHolhei_c::St_Throw_Mai
    int-returning: that is what makes the ROM materialize the 0/1 before
    testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
@@ -145,7 +160,7 @@ int daHolhei_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gHoruheiWalkAnimationFile);
     mVertAccel = -0x3000;
     mTerminalVelocity = -0x1e000;
-    mdCc_c.Init(this, 0xc8000, 0xfa000, 0x200004, 0x3010);
+    mdCc_c.Init(this, 0xc8000, 0xfa000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_MEGA_CHAR | CC_GRAB | CC_EGG);
     mModel.speed = 0x1000;
     mMeshClsn.Init(this, 0x118000, 0x118000, 0, 0);
     mHomePos.x = mPos.x;
@@ -523,7 +538,7 @@ int daHolhei_c::St_Grabbed_Main() {
     if (IsFlagSet(this, 0x400) || IsFlagSet(this, 0x2000) || !IsFlagSet(this, 0x100)) {
         dActor_c *held = mHeld;
         mPrevAngle.y = held->mAngle.y;
-        mdCc_c.flags |= 2;
+        mdCc_c.flags |= CC_CHAR_MOVE;
         ChangeState(&sHolheiThrownState);
         if (mHeld->param1 == 2) {
             mSpeed.y = 0x50000;
@@ -617,7 +632,7 @@ int daHolhei_c::St_Throw_Main() {
         PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_THROW, &mCamSpacePos);
     }
     if (mModel.Finished()) {
-        mdCc_c.flags &= ~2;
+        mdCc_c.flags &= ~CC_CHAR_MOVE;
         ChangeState(&sTurnHomeState);
     }
     return 1;
@@ -635,7 +650,7 @@ void daHolhei_c::HandleCylinderHit() {
     struct Vector3_16 v;
 
     id = mdCc_c.otherOwner;
-    if (id != 0 && (a = dActor_c::FindWithID(id)) != 0 && (mdCc_c.hitFlags & 0x10) != 0) {
+    if (id != 0 && (a = dActor_c::FindWithID(id)) != 0 && (mdCc_c.hitFlags & CC_MEGA_CHAR) != 0) {
         v.x = 0x1000;
         v.y = 0;
         v.z = 0;
@@ -658,13 +673,13 @@ void daHolhei_c::HandleCylinderHit() {
     angle = HorzAngleToCPlayer();
     angle = AngleDiff(angle, mAngle.y);
     if (angle > 0x2000) {
-        if ((mdCc_c.hitFlags & 0x1000) == 0)
+        if ((mdCc_c.hitFlags & CC_GRAB) == 0)
             return;
         mFlags |= 0x80;
         if (player->TryGrab(*this) == 0)
             return;
         mHeld = player;
-        mdCc_c.flags |= 2;
+        mdCc_c.flags |= CC_CHAR_MOVE;
         mHorzSpeed = 0;
         ChangeState(&sGrabbedState);
         return;

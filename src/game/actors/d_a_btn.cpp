@@ -79,6 +79,13 @@ enum d_a_btn_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_YOSHI_EGG = 9,
+    ACTOR_BATANKING = 165,
+    ACTOR_PLAYER = 191
+};
+
 /* local extern: include/Sound.h does not declare the layer-3 pair yet. It
    sits outside the extern "C" block below, where the names would come out
    unmangled. */
@@ -218,7 +225,7 @@ int daBtn_c::InitResources() {
     void *anim;
     int i;
 
-    if (IsActorID(this, 0xa5)) {
+    if (IsActorID(this, ACTOR_BATANKING)) {
         mIsKing = 1;
         bmd = dExtSimpleModel_c::LoadFile(gBattanKingModelFile);
         mAnmModel.SetFile((BMD_File *)bmd, 1, -1);
@@ -852,7 +859,7 @@ void daBtn_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) 
 #pragma long_calls off
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Contact from the lying body's back. Only players count. A contact that
@@ -1555,7 +1562,7 @@ int daBtn_c::EnableClsnNearEgg() {
     if (mShouldRender == 0)
         return 0;
 
-    dActor_c *closest = ClosestWithActorID(9);
+    dActor_c *closest = ClosestWithActorID(ACTOR_YOSHI_EGG);
     if (closest) {
         v.x = mPos.x;
         v.y = mPos.y;

@@ -26,6 +26,28 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1,
+    MFLAG_CLIP_RENDER = 0x2,
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_MEGA_CHAR = 0x10,
+    CC_GRAB = 0x1000,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
 extern ModelFile gBattaBlockModelFile;
@@ -42,11 +64,11 @@ s32 daBttBk_c::OnYoshiTryEat() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 /* Collision reaction, run from state 0's update: a carrier found by
@@ -71,7 +93,7 @@ void daBttBk_c::HandleCollision() {
         SetState(2);
         return;
     }
-    if ((mdCcAc_c.hitFlags & 0x10) == 0)
+    if ((mdCcAc_c.hitFlags & CC_MEGA_CHAR) == 0)
         return;
     ((daPly_c *)other)->IncMegaKillCount();
     Vector3 v;
@@ -159,7 +181,7 @@ void daBttBk_c::UpdateModelTransform() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* State 2 update: once neither flag bit 17 nor 18 is set, forget the eating
@@ -229,7 +251,7 @@ int daBttBk_c::StateCarriedMain() {
 /* State 1 enter. */
 int daBttBk_c::StateCarriedInit() {
     mState = 1;
-    mFlags &= ~3;
+    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     return 1;
 }
 
@@ -302,7 +324,7 @@ int daBttBk_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gBattaBlockModelFile);
     mModel.SetFile(file, 1, 1);
     mShadowModel.InitCuboid();
-    mdCcAc_c.Init(this, 0x64000, 0x78000, 0x800004, 0x9010);
+    mdCcAc_c.Init(this, 0x64000, 0x78000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, CC_MEGA_CHAR | CC_GRAB | CC_YOSHI_TONGUE);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     {

@@ -42,6 +42,11 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hatena_switch_ActorId {
     ACTOR_PLAYER = 191,
@@ -63,7 +68,7 @@ static inline int IsCrateActor(dActor_c *actor) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Retail static init constructs these 8-byte handles and registers their

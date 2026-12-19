@@ -24,6 +24,18 @@
 #include "daManta_c.h"
 #include "daWater_Hakidasi_c.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 /* The two state tables, ov064 .bss; the definitions at the end of this
    file fill them from .data rows holding these methods' addresses. Each
    table is one State (init + execute); the descriptors below are the
@@ -59,7 +71,7 @@ void daWater_Ring_c::CheckPlayerPass() {
     other = dActor_c::FindWithID(id);
     if (other == 0)
         return;
-    isPlayer = (other->actorID == 0xbf);
+    isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
     /* `otherPos = other->mPos` is 4 bytes short: the ROM materializes
@@ -217,7 +229,7 @@ int daWater_Ring_c::InitResources() {
     mScale.z = 0x1000;
 
     Vector3 v = sWaterRingColliderOffset;
-    mdCcAcPos_c.Init(this, v, 0x88000, 0xe8000, 0x800006, 0);
+    mdCcAcPos_c.Init(this, v, 0x88000, 0xe8000, CC_CHAR_MOVE | CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
 
     mOpacity = 0x1f;
     SetState(&sActiveState);

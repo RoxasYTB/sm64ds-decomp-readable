@@ -35,6 +35,12 @@ enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
 /* The chair model's shared file, defined at the end of this file so the
  * constructor does not enter .text. Init loads it, Cleanup releases it. */
 extern ModelFile gChairModelFile;
@@ -71,7 +77,7 @@ s32 daChair_c::InitResources() {
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mCylinder.Init(this, mClsnOffset, 0x32000, 0x64000, 0x200004, 0);
+    mCylinder.Init(this, mClsnOffset, 0x32000, 0x64000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
     mState = 0;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

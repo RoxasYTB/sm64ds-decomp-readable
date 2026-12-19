@@ -19,6 +19,26 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_GRAB = 0x1000,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_PENGUIN_MOTHER = 257
+};
+
 extern "C" {
 
 extern dClipper gClipper;
@@ -52,7 +72,7 @@ s32 daPgBby_c::InitResources()
         dExtFrameCtrl_c::LoadFile(*gPenguinBabyAnimationFiles[i]);
     }
     if (mShadowModel.InitCylinder() == 0) return 0;
-    mCylClsn.Init(this, 0x28000, 0x50000, 0x800004, 0x9000);
+    mCylClsn.Init(this, 0x28000, 0x50000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, CC_GRAB | CC_YOSHI_TONGUE);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mSpawnPos.x = mPos.x;
@@ -75,7 +95,7 @@ s32 daPgBby_c::Behavior()
         CheckRespawn();
     } else {
         if (mMother == 0)
-            mMother = FindWithActorID(0x101, 0);
+            mMother = FindWithActorID(ACTOR_PENGUIN_MOTHER, 0);
         mRespawnTimer = 900;
         CallStateUpdate();
         UpdateModelAndShadow();
@@ -84,7 +104,7 @@ s32 daPgBby_c::Behavior()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 s32 daPgBby_c::Render()
@@ -591,12 +611,12 @@ int daPgBby_c::CheckCarrierContact()
     int flag;
     if (mCylClsn.otherOwner == 0) return 0;
     a = static_cast<daPly_c *>(dActor_c::FindWithID(mCylClsn.otherOwner));
-    if (a == 0 || (isType = (a->actorID == 0xbf)) == 0) return 0;
-    flag = ((mFlags & 0x20000) != 0);
+    if (a == 0 || (isType = (a->actorID == ACTOR_PLAYER)) == 0) return 0;
+    flag = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (flag) {
         mCarrier = a;
         ChangeState(4);
-    } else if ((mCylClsn.hitFlags & 0x1000) && a->TryGrab(*this)) {
+    } else if ((mCylClsn.hitFlags & CC_GRAB) && a->TryGrab(*this)) {
         mCarrier = a;
         ChangeState(2);
     }

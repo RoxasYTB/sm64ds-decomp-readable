@@ -93,6 +93,29 @@ int SurfaceInfo_TestFlag0x20(int *si);
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_MEGA_CHAR = 0x10,
+    CC_EXPLOSION = 0x4000,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000,
+    CC_PLAYER = 0x400000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1,
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_COIN = 288
+};
+
 /* ==========================================================================
  *
  * The registry factory.  It is the TOP of the cartridge's contiguous run
@@ -160,14 +183,14 @@ int daBmb_c::InitResources()
     mVariant = (unsigned char)(param1 & 7);
     mNoticeAngle = 0x2000;
     BeginWalk();
-    mdCc_c.Init(this, 0x3c000, 0x50000, 0x200004, 0xa6d380);
+    mdCc_c.Init(this, 0x3c000, 0x50000, CC_CHAR_PROJECTILE | CC_ENEMY, 0xa6d380);
     mTerminalVelocity = -0x37000;
 
     if (mVariant == 2) {
         /* Variant 2 starts inert: set the cylinder's flags bit 2 and clear
            mFlags bit 0 (the profile clip-enable bit). */
-        mdCc_c.flags |= 2;
-        mFlags &= ~1u;
+        mdCc_c.flags |= CC_CHAR_MOVE;
+        mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mCoinType = 0;
     } else if (mVariant == 4) {
         mCoinType = 0;
@@ -243,7 +266,7 @@ int daBmb_c::Behavior()
     UpdateState();
     if (mState != 5) {
         if (mVertAccel != 0) {
-            if ((mdCc_c.hitFlags & 0x10) != 0) {
+            if ((mdCc_c.hitFlags & CC_MEGA_CHAR) != 0) {
                 Vector3_16 spin;
                 daPly_c *player = (daPly_c *)dActor_c::FindWithID(mdCc_c.otherOwner);
                 spin.x = -0x2000;
@@ -284,7 +307,7 @@ int daBmb_c::Behavior()
         }
 
         if (mdCc_c.otherOwner != 0) {
-            if ((mdCc_c.hitFlags & 0x4000) != 0) {
+            if ((mdCc_c.hitFlags & CC_EXPLOSION) != 0) {
                 LightFuse(4);
             }
             if (mState == 4) {
@@ -296,7 +319,7 @@ int daBmb_c::Behavior()
                         flag2 = flag2 == 0xbd;
                         if (flag2 != false) {
                             LightFuse(2);
-                            mdCc_c.flags |= 0x4000;
+                            mdCc_c.flags |= CC_EXPLOSION;
                         }
                     }
                 }
@@ -318,7 +341,7 @@ int daBmb_c::Behavior()
 int daBmb_c::Render()
 {
     if (mShouldRender != 0) {
-        int inYoshiMouth = (mFlags & 0x40000) != 0;
+        int inYoshiMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
         if (!inYoshiMouth) {
             mAnmModel.Render(&mScale);
         }
@@ -491,8 +514,8 @@ void daBmb_c::BeginCarried() {
     mHorzSpeed = 0;
     mAnmModel.SetAnim((BCA_File *)gBmbCarryAnimFile.filePtr, 0, 0x1000, 0);
     LightFuse(0x96);
-    mdCc_c.flags |= 2;
-    mdCc_c.flags &= ~4;
+    mdCc_c.flags |= CC_CHAR_MOVE;
+    mdCc_c.flags &= ~CC_CHAR_PROJECTILE;
 }
 
 /* ==========================================================================
@@ -615,8 +638,8 @@ void daBmb_c::BeginRespawn() {
         mPrevAngle.y = copy;
     }
 
-    mdCc_c.flags &= ~0x4002;
-    mdCc_c.flags |= 4;
+    mdCc_c.flags &= ~(CC_CHAR_MOVE | CC_EXPLOSION);
+    mdCc_c.flags |= CC_CHAR_PROJECTILE;
     mdCc_c.radius = 0x3c000;
     mdCc_c.height = 0x50000;
 
@@ -642,7 +665,7 @@ void daBmb_c::State5()
 {
     if (DistToCPlayer() < 0x7d0000)
         return;
-    if ((mFlags & 8) == 0) {
+    if ((mFlags & MFLAG_OFF_SCREEN) == 0) {
         if (!IsVsMode())
             return;
     }
@@ -685,7 +708,7 @@ void daBmb_c::NoticePlayer() {
  * ======================================================================== */
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 void daBmb_c::UpdateAttachedPose() {
@@ -776,7 +799,7 @@ void daBmb_c::UpdateAttachedPose() {
 
 void daBmb_c::UpdateShadow() {
     int v;
-    int b = (mFlags & 0x40000) != 0;
+    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b)
         return;
 
@@ -846,7 +869,7 @@ void daBmb_c::LightFuse(unsigned int count) {
     if (cur == 0 || cur > count) {
         mFuse = (unsigned short)count;
     }
-    mFlags &= ~1u;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
 }
 
 /* ==========================================================================
@@ -865,7 +888,7 @@ int daBmb_c::UpdateFuse() {
     {
         unsigned short st = mFuse;
         if (st != 0 && st <= 4) {
-            mdCc_c.flags &= ~0x8000;
+            mdCc_c.flags &= ~CC_YOSHI_TONGUE;
             if (mFuse == 1) {
                 Explode();
                 return 0;
@@ -882,9 +905,9 @@ int daBmb_c::UpdateFuse() {
                 ((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this);
             }
             {
-                mdCc_c.flags &= ~4;
+                mdCc_c.flags &= ~CC_CHAR_PROJECTILE;
                 if (mFuse == 2) {
-                    mdCc_c.flags |= 0x4000;
+                    mdCc_c.flags |= CC_EXPLOSION;
                 }
             }
         } else {
@@ -901,7 +924,7 @@ void daBmb_c::CheckInteractions() {
     int t;
     if (FindEgg(mdCc_c) || (mdCc_c.hitFlags & 0x20000)) {
         mFuse = 4;
-        mFlags &= ~1;
+        mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mHorzSpeed = 0;
         return;
     }
@@ -969,7 +992,7 @@ void daBmb_c::UpdateState() {
 void daBmb_c::Explode() {
     Vector3 v;
     int y, z, w;
-    mdCc_c.flags &= ~0x8000;
+    mdCc_c.flags &= ~CC_YOSHI_TONGUE;
     y = mPos.y;
     z = mPos.z;
     w = y + 0x78000;
@@ -977,7 +1000,7 @@ void daBmb_c::Explode() {
     v.y = w;
     v.z = z;
     if (mCoinType) {
-        dActor_c::Spawn(0x120, 2, v, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_COIN, 2, v, 0, mAreaId, -1);
         mCoinType = 0;
     }
     PlayBank3SoundAt(NCS_SE_SCT_BMH_EXPLOSION, &mCamSpacePos);
@@ -999,7 +1022,7 @@ void daBmb_c::Explode() {
     } else if (mdCc_c.otherOwner) {
         dActor_c *a = dActor_c::FindWithID(mdCc_c.otherOwner);
         if (a) {
-            if (mdCc_c.hitFlags & 0x400000) {
+            if (mdCc_c.hitFlags & CC_PLAYER) {
                 Vector3 w;
                 w.x = mPos.x;
                 w.y = mPos.y;
@@ -1054,7 +1077,7 @@ void daBmb_c::ExplodeWhenFallenBelowHome() {
     }
     LightFuse(4);
     mVariant = 3;
-    mdCc_c.flags &= ~2;
+    mdCc_c.flags &= ~CC_CHAR_MOVE;
     BeginWalk();
 }
 
@@ -1099,7 +1122,7 @@ int daBmb_c::UpdateEatenByYoshi() {
             mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, 0, 0x1000, 0);
             mTurnTimer = 512;
             mVertAccel = -0x2000;
-            mdCc_c.flags &= ~2u;
+            mdCc_c.flags &= ~CC_CHAR_MOVE;
         }
 
         if (eatState == 2) {
@@ -1114,7 +1137,7 @@ int daBmb_c::UpdateEatenByYoshi() {
 
         if (mEatenByYoshi != 0) {
             if (mSpitOutTimer == 5) {
-                mdCc_c.flags &= ~0x8000u;
+                mdCc_c.flags &= ~CC_YOSHI_TONGUE;
             }
         }
 
@@ -1166,7 +1189,7 @@ int daBmb_c::UpdateInertVariant() {
         }
         if (mWithMeshClsn.IsOnGround() == 0)
             return 1;
-        mdCc_c.flags &= ~2;
+        mdCc_c.flags &= ~CC_CHAR_MOVE;
         mVariant = 3;
         BeginWalk();
         return 1;

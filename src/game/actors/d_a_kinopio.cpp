@@ -38,6 +38,13 @@
 #include "math/CalcLib.h"
 #include "Sublevel.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_STAR = 178,
+    ACTOR_PLAYER = 191,
+    ACTOR_OBJ_MARIO_CAP = 269
+};
+
 struct BCA_File;
 struct BMD_File;
 
@@ -88,7 +95,7 @@ u8 NumStars(void);
 /* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
  * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 #pragma defer_codegen off
@@ -189,7 +196,7 @@ void daKinopio_c::St_Talk_Main()
                 starPos.z = mPos.z;
                 starPos.y += 0xc8000;
                 dActor_c::Spawn(
-                    0xb2, mStarID | 0x20, starPos, 0, mAreaId, -1);
+                    ACTOR_STAR, mStarID | 0x20, starPos, 0, mAreaId, -1);
                 mMessageID++;
             }
         }
@@ -206,7 +213,7 @@ void daKinopio_c::St_Talk_Main()
                 {
                     u32 param = 0x13;
                     param |= player->mCharacter << 8;
-                    dActor_c::Spawn(0x10d, param, playerPos, 0, mAreaId, -1);
+                    dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, playerPos, 0, mAreaId, -1);
                 }
             }
         }
@@ -481,7 +488,7 @@ int daKinopio_c::InitResources()
             if (player != 0) {
                 u32 param = 0xd;
                 param |= player->mCharacter << 8;
-                dActor_c *spawned = dActor_c::Spawn(0x10d, param, mPos, 0, mAreaId, -1);
+                dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, mPos, 0, mAreaId, -1);
                 if (spawned != 0)
                     mCapUniqueID = spawned->uniqueID;
             }

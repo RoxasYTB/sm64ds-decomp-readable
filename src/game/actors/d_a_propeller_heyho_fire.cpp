@@ -31,6 +31,17 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 struct BMD_File;
 
 /* Was spelled with an address name no symbols.txt defines. ov002's relocs
@@ -66,7 +77,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
     if (otherActor == 0) {
         return;
     }
-    isPlayer = (otherActor->actorID == 0xbf);
+    isPlayer = (otherActor->actorID == ACTOR_PLAYER);
     if (isPlayer == 0) {
         return;
     }
@@ -191,7 +202,7 @@ int daPropeller_Heyho_Fire_c::InitResources() {
     if (mFireVariant > 1)
         mFireVariant = 0;
     mTerminalVelocity = -0x64000;
-    mdCcAc_c.Init(this, 0xa000, 0xa000, 0x200004, 0);
+    mdCcAc_c.Init(this, 0xa000, 0xa000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0xa000, 0xa000, 0, 0);
     SetState(&sPropellerHeyhoFireState);

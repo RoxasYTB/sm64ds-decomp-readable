@@ -34,6 +34,23 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 /* Behavior calls the main PMF, which sits 8 bytes into the state record. */
 typedef void (dEnemyBase_c::*PukuMainPMF)();
 struct PukuMainView {
@@ -78,7 +95,7 @@ int daPukupuku_c::InitResources() {
     v.x = sPukupukuColliderOffset.x;
     v.y = sPukupukuColliderOffset.y;
     v.z = sPukupukuColliderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x32000, 0x3c000, 0x200004, 0x8000);
+    mdCcAcPos_c.Init(this, v, 0x32000, 0x3c000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_YOSHI_TONGUE);
 
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -127,7 +144,7 @@ int daPukupuku_c::Behavior() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daPukupuku_c::Render() {
@@ -205,7 +222,7 @@ int daPukupuku_c::StatePause() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Move the hit cylinder to its body offset, then hurt the player touching

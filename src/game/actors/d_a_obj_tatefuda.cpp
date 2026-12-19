@@ -79,6 +79,17 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_GRAB = 0x1000,
+    CC_FIRE = 0x40000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 /* Local shadow declarations carried from the legacy files verbatim.
  * NOT reconciled against real project headers -- check include/*.h for
  * each of these before compiling; a real header should usually win. */
@@ -178,7 +189,7 @@ int daObjTatefuda_c::InitResources()
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
     mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
 
-    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, 0x41000);
+    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, CC_GRAB | CC_FIRE);
 
     mPoundsLeft = 2;
     mHomePos.x = mPos.x;
@@ -263,14 +274,14 @@ int daObjTatefuda_c::Behavior()
 
     if (mHidden != 0) {
         /* mFlags bit 8 is dActor_c's "off screen" bit. */
-        enum Bool b = (enum Bool)((mFlags & 8) != 0);
+        enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
         if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > 0x7d0000)
             mHidden = 0;
         return 1;
     }
 
     if (mPoundsLeft == 0) {
-        enum Bool b = (enum Bool)((mFlags & 8) != 0);
+        enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
         if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > 0x7d0000) {
             mPoundsLeft = 2;
             mPos.y = mHomePos.y;
@@ -480,7 +491,7 @@ void daObjTatefuda_c::Thrown()
         mMeshCollider.Disable();
     }
 
-    b = mFlags & 8;
+    b = mFlags & MFLAG_OFF_SCREEN;
     b = b != 0;
     if (b) {
         if (DistToCPlayer() > 0x7d0000) {
@@ -769,7 +780,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
         if (!IsPlayerActor(other))
             return;
     }
-    if ((mdCcAc_c.hitFlags & 0x40000) != 0) {
+    if ((mdCcAc_c.hitFlags & CC_FIRE) != 0) {
         mBreakTimer = 60;
         return;
     }
@@ -780,7 +791,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
         if (AngleDiff(ang, mAngle.y) <= 0x4000)
             return;
     }
-    if ((mdCcAc_c.hitFlags & 0x1000) == 0)
+    if ((mdCcAc_c.hitFlags & CC_GRAB) == 0)
         return;
     if (other->TryGrab(*this) == 0)
         return;
@@ -1021,7 +1032,7 @@ void daObjTatefuda_c::Reset()
   UpdateShadowMatrix();
   SetState(STATE_IDLE);
   mMegaKnockback = 0;
-  mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, 0x41000);
+  mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, CC_GRAB | CC_FIRE);
   if (mMeshCollider.IsEnabled()) {
       mMeshCollider.Disable();
   }

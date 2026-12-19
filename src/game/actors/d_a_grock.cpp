@@ -46,6 +46,22 @@ enum daGrock_c_AssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_PUNCH = 0x40,
+    CC_KICK = 0x80,
+    CC_BREAKDANCE = 0x100,
+    CC_SLIDE_KICK = 0x200,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_GORO_ROCK = 221
+};
+
 /* Kind in param1's low nibble. */
 enum {
     kGrockSpawner = 0,
@@ -122,7 +138,7 @@ void daGrock_c::HandleCylinderHit() {
         return;
     }
 
-    isPlayer = (other->actorID == 0xbf);
+    isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
     if (((daPly_c *)other)->mIsVanish != 0)
@@ -294,13 +310,13 @@ int daGrock_c::Behavior() {
                     daGrock_c *child;
 
                     mStarRockOut = 1;
-                    child = (daGrock_c *)dActor_c::Spawn(0xdd, (mStarID << 8) | kGrockStar, mPos,
+                    child = (daGrock_c *)dActor_c::Spawn(ACTOR_GORO_ROCK, (mStarID << 8) | kGrockStar, mPos,
                                                          &rot, mAreaId, -1);
                     mSpawnCount = 0;
                     if (child)
                         child->mSpawnerID = uniqueID;
                 } else {
-                    dActor_c::Spawn(0xdd, kGrockRolling, mPos, &rot, mAreaId, -1);
+                    dActor_c::Spawn(ACTOR_GORO_ROCK, kGrockRolling, mPos, &rot, mAreaId, -1);
                 }
             }
         }
@@ -334,13 +350,13 @@ int daGrock_c::InitResources() {
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            mdCcAcPos_c.Init(this, offset, 0x10e000, 0x226000, 0x200004, 0x3c0);
+            mdCcAcPos_c.Init(this, offset, 0x10e000, 0x226000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
         } else {
             Vector3 offset;
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            mdCcAcPos_c.Init(this, offset, 0xf3000, 0x226000, 0x200004, 0x3c0);
+            mdCcAcPos_c.Init(this, offset, 0xf3000, 0x226000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
 
             if (mType == kGrockStar)
                 mStarID = (u8)((param1 >> 8) & 0xf);

@@ -29,6 +29,17 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 extern ModelFile sPianoModelFile;
 extern ClsnFile sPianoCollisionFile;
 extern AnimFile sPianoAttackAnimationFile;
@@ -67,7 +78,7 @@ int daPiano_c::InitResources() {
         /* Sensor cylinders, 155.0 radius by 250.0 tall, tracking mPos.
          * 0x200004 is enemy | char-projectile: what can hit the piano.
          * Players are Hurt manually (StateAttack), not via dCc. */
-        cylinder->Init(this, mPos, 0x9b000, 0xfa000, 0x200004, 0);
+        cylinder->Init(this, mPos, 0x9b000, 0xfa000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
         cylinder++;
     }
     f = dBgW_Kc::LoadFile(sPianoCollisionFile);
@@ -217,7 +228,7 @@ void daPiano_c::InitStateAttack() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* State-1 body, run every frame: lunge at the target and bite any player

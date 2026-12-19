@@ -7,6 +7,25 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_DISABLED = 0x1,
+    CC_CHAR_MOVE = 0x2,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_BUBBLE = 214
+};
+
 /* The two .bss state tables. __sinit copies the .data member-pointer
  * constants into them. */
 extern daBbl_c::State sFountainState;
@@ -35,15 +54,15 @@ s32 daBbl_c::OnYoshiTryEat() {
 int daBbl_c::InitResources() {
     mJumps = (param1 & 1) ^ 1;
     if (mJumps == 0) {
-        mdCcAc_c.Init(this, 0, 0, 1, 0);
+        mdCcAc_c.Init(this, 0, 0, CC_DISABLED, 0);
     } else {
-        mdCcAc_c.Init(this, 0x32000, 0x50000, 0x200002, 0x8000);
+        mdCcAc_c.Init(this, 0x32000, 0x50000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
     }
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     if (mJumps == 0) {
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
     } else {
         mVertAccel = -0x4000;
         mTerminalVelocity = -0x3c000;
@@ -60,7 +79,7 @@ int daBbl_c::InitResources() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Two early outs come first, on the two dEnemyBase_c flags that mean the
@@ -100,14 +119,14 @@ int daBbl_c::Behavior() {
     {
         u32 otherID = mdCcAc_c.otherOwner;
         if (otherID != 0) {
-            if ((mdCcAc_c.hitFlags & 0x8000) == 0) {
+            if ((mdCcAc_c.hitFlags & CC_YOSHI_TONGUE) == 0) {
                 daPly_c *other = static_cast<daPly_c *>(dActor_c::FindWithID(otherID));
                 if (other != 0) {
                     if (IsPlayerActor(other))
                         other->Burn();
                 }
             } else {
-                mdCcAc_c.flags |= 1;
+                mdCcAc_c.flags |= CC_DISABLED;
             }
         }
     }
@@ -166,7 +185,7 @@ int daBbl_c::ExecuteFountain() {
     if (mStateTimer == 0) {
         mStateTimer = 180;
         Vector3 spawnPos(mPos.x, mPos.y + 0x78000, mPos.z);
-        dActor_c::Spawn(0xd6, 0, spawnPos, &mPrevAngle, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BUBBLE, 0, spawnPos, &mPrevAngle, mAreaId, -1);
     }
     return 1;
 }

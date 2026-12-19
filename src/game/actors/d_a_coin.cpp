@@ -45,6 +45,32 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_DISABLED = 0x1,
+    CC_CHAR_MOVE = 0x2,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_COLLECTABLE = 0x100000,
+    CC_PLAYER = 0x400000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_BC_SWITCH = 10,
+    ACTOR_BLOCK_L = 15,
+    ACTOR_FL_COIN = 79,
+    ACTOR_STAR = 178,
+    ACTOR_STARBASE = 180,
+    ACTOR_RED_COIN = 289,
+    ACTOR_BLUE_COIN = 290
+};
+
 namespace Event { s32 GetBit(u32 bit); void SetBit(u32 bit); }
 
 /* mCoinType. */
@@ -98,11 +124,11 @@ static inline int IsVsMode(void) {
 }
 
 static inline int IsBlueCoin(dActor_c *actor) {
-    return actor->actorID == 0x122;
+    return actor->actorID == ACTOR_BLUE_COIN;
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 daCoin_c::~daCoin_c()
@@ -117,14 +143,14 @@ void daCoin_c::LinkToBlock() {
 
     if (mBlockScanned) return;
     if (mCoinType != COIN_RED) return;
-    block = dActor_c::FindWithActorID(0xf, 0);
+    block = dActor_c::FindWithActorID(ACTOR_BLOCK_L, 0);
     while (block) {
         if (Vec3_Dist(&mPos, &block->mPos) < 0x96000) {
             mInBrickBlock = 1;
             ((daObjBlockL_c *)block)->mLinkedActor = this;
             break;
         }
-        block = dActor_c::FindWithActorID(0xf, block);
+        block = dActor_c::FindWithActorID(ACTOR_BLOCK_L, block);
     }
     mBlockScanned = 1;
 }
@@ -152,7 +178,7 @@ void daCoin_c::ProbeFloor() {
     int offScreen;
     dActor_c* platform;
 
-    offScreen = ((mFlags & 8) != 0);
+    offScreen = ((mFlags & MFLAG_OFF_SCREEN) != 0);
     if (offScreen) return;
 
     if (((CoinFlagBits*)&mCoinFlags)->floorState != FLOOR_UNPROBED) return;
@@ -236,7 +262,7 @@ int daCoin_c::CheckInYoshiMouth() {
 daStarBase_c *daCoin_c::FindStarMarker() {
     daStarBase_c *marker = 0;
     while (1) {
-        marker = (daStarBase_c *)dActor_c::FindWithActorID(0xb4, marker);
+        marker = (daStarBase_c *)dActor_c::FindWithActorID(ACTOR_STARBASE, marker);
         if (!marker) break;
         if (mSpawnFilter == marker->mStarID)
             if (marker->mState == 0)
@@ -305,7 +331,7 @@ void daCoin_c::UpdateModelMatrix() {
     mShadowMat.t.y = mPos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
 
-    inYoshiMouth = mFlags & 0x40000;
+    inYoshiMouth = mFlags & MFLAG_YOSHI_MOUTH_B;
     inYoshiMouth = inYoshiMouth != 0;
     if (inYoshiMouth) return;
 
@@ -379,7 +405,7 @@ void daCoin_c::CollectRedCoin(daPly_c *player) {
     starPos = *markerPos;
     starPos.y += 0x78000;
     star = (daStar_c *)dActor_c::Spawn(
-        0xb2, mSpawnFilter | 0x40, starPos, 0, marker->mAreaId, -1);
+        ACTOR_STAR, mSpawnFilter | 0x40, starPos, 0, marker->mAreaId, -1);
     if (star == 0) return;
     if (mAreaId != star->mAreaId)
         star->mAreaId = -1;
@@ -428,7 +454,7 @@ void SpawnHundredCoinStar(char *raw) {
     spawnPos.y = y;
     spawnPos.z = playerPos->z;
     spawnPos.y = y + 0x12c000;
-    star = (daStar_c*)dActor_c::Spawn(0xb2, 0x20, spawnPos, 0, player->mAreaId, -1);
+    star = (daStar_c*)dActor_c::Spawn(ACTOR_STAR, 0x20, spawnPos, 0, player->mAreaId, -1);
     if (star == 0) return;
     Event::SetBit(0x1f);
     star->AddStarMarker();
@@ -443,7 +469,7 @@ int daCoin_c::CheckPlayerHit() {
     if (playerID != 0) {
         daPly_c *player = (daPly_c *)dActor_c::FindWithID(playerID);
         if (player != 0) {
-            if (mdCc_c.hitFlags & 0x400000) {
+            if (mdCc_c.hitFlags & CC_PLAYER) {
                 mDisappearTimer = 0;
                 if (mCoinType == COIN_RED)
                     CollectRedCoin(player);
@@ -674,8 +700,8 @@ void daCoin_c::StateIdle() {
     if (Event::GetBit(mSpawnFilter) == 0) return;
     ((CoinFlagBits *)&mCoinFlags)->active = 1;
     mBehaviorType = BEHAVIOR_RESTING;
-    mdCc_c.flags &= ~1;
-    found = dActor_c::FindWithActorID(0xa, 0);
+    mdCc_c.flags &= ~CC_DISABLED;
+    found = dActor_c::FindWithActorID(ACTOR_BC_SWITCH, 0);
     if (found) {
         mDisappearTimer = ((daObjBC_Switch_c *)found)->mCoinTimerSeed;
     } else {
@@ -711,7 +737,7 @@ s32 daCoin_c::CleanupResources()
     extern SharedFilePtr *const sCoinPoly4ModelFiles[];
 
     dActor_c *manager;
-    if (IsActorID(this, 0x121))
+    if (IsActorID(this, ACTOR_RED_COIN))
         gNumberModelFile.Release();
     if (mCoinType == COIN_BLUE) {
         sCoinPoly32ModelFiles[mCoinType]->Release();
@@ -720,7 +746,7 @@ s32 daCoin_c::CleanupResources()
     UntrackStar(mTrackStarID);
     manager = dActor_c::FindWithID(mPuzzleManagerID);
     if (manager != 0) {
-        if (IsActorID(manager, 0x4f)) {
+        if (IsActorID(manager, ACTOR_FL_COIN)) {
             if (((daObjFl_Coin_c *)manager)->mLiveCoinCount != 0) {
                 ((daObjFl_Coin_c *)manager)->mLiveCoinCount--;
             }
@@ -935,7 +961,7 @@ s32 daCoin_c::InitResources()
         return 0;
     }
 
-    mdCc_c.Init(this, ccRadius, ccHeight, 0x100002, 0x8000);
+    mdCc_c.Init(this, ccRadius, ccHeight, CC_CHAR_MOVE | CC_COLLECTABLE, CC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     mWithMeshClsn.StartDetectingWater();
@@ -943,10 +969,10 @@ s32 daCoin_c::InitResources()
     behavior = mBehaviorType;
     if (behavior == 8) {
         mDisappearTimer = 45;
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= CC_DISABLED;
     } else if (behavior == 6 && !IsVsMode()) {
         mDisappearTimer = 0xffffu;
-        mdCc_c.flags |= 1;
+        mdCc_c.flags |= CC_DISABLED;
     } else {
         mDisappearTimer = 210;
     }
@@ -964,7 +990,7 @@ s32 daCoin_c::InitResources()
         mNoClsnTimer = 0;
         if (mCoinType == COIN_BLUE && (u32)mSpawnFilter < 8) {
             mCoinFlags &= ~1;
-            mdCc_c.flags |= 1;
+            mdCc_c.flags |= CC_DISABLED;
         }
     }
 

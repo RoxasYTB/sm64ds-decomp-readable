@@ -45,6 +45,23 @@ enum daBtfly_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_THINK_WHILE_INVISIBLE = 0x10000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_ONEUPKINOKO = 276,
+    ACTOR_BUTTERFLY = 336
+};
+
 /* Lays .text down in source order (see the note at the top). */
 #pragma defer_codegen off
 
@@ -72,7 +89,7 @@ daBtfly_c::~daBtfly_c()
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 void daBtfly_c::State7()
@@ -147,7 +164,7 @@ void daBtfly_c::State6()
             mUseAnimModel = 0;
             return;
         }
-        dActor_c::Spawn(0x114, 0, mPos, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_ONEUPKINOKO, 0, mPos, 0, mAreaId, -1);
         MarkForDestruction();
         return;
     }
@@ -175,7 +192,7 @@ void daBtfly_c::State5()
         mHorzSpeed = 0;
         mStateTimer = 0;
         mState = 6;
-        mFlags &= ~0x10000;
+        mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
     } else {
         ApproachLinear(mHorzSpeed, 0x8000, 0x800);
     }
@@ -224,7 +241,7 @@ void daBtfly_c::State4()
                 else
                     sel = 3;
                 rot.y += (s16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
-                dActor_c::Spawn(0x150, mask | (sel << 6), mPos, &rot, mAreaId, -1);
+                dActor_c::Spawn(ACTOR_BUTTERFLY, mask | (sel << 6), mPos, &rot, mAreaId, -1);
             }
             if (sb == 0)
                 mKind = 1;
@@ -345,7 +362,7 @@ void daBtfly_c::State0()
         pos.z = ((int)((unsigned int)r % 20) - 0xa) * 0xa000 + mPos.z;
         r = RandomIntInternal(&gActorRng.value);
         rot.y += (r << 1) >> 16;
-        dActor_c::Spawn(0x150, 0, pos, &rot, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BUTTERFLY, 0, pos, &rot, mAreaId, -1);
     }
     mState = 1;
 }
@@ -440,7 +457,7 @@ int daBtfly_c::InitResources()
     v.x = 0;
     v.y = -0x32000;
     v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x32000, 0x64000, 0x200000, 0);
+    mdCcAcPos_c.Init(this, v, 0x32000, 0x64000, CC_ENEMY, 0);
 
     int sub = (u8)(param1 & 0x30);
     if (sub != 0x10 && sub != 0x20) {

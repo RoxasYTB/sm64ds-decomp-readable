@@ -27,6 +27,17 @@
 #include "daPly_c.h"
 #include "LevelRng.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_ENEMY = 0x200000
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObj_volcanoCannon_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -45,7 +56,7 @@ extern daObj_volcanoCannon_c::StateFunc sVolcanoCannonExecuteFlyPmf;
  * off screen. This int-returning predicate is what makes the ROM
  * materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 #pragma defer_codegen off
@@ -137,7 +148,7 @@ int daObj_volcanoCannon_c::Behavior() {
 
 int daObj_volcanoCannon_c::InitResources() {
     mTerminalVelocity = -0xc8000;
-    mCylinderClsn.Init(this, 0x1e000, 0x1e000, 0x200002, 0);
+    mCylinderClsn.Init(this, 0x1e000, 0x1e000, CC_CHAR_MOVE | CC_ENEMY, 0);
     ChangeState(&sVolcanoCannonFlyState);
     return 1;
 }

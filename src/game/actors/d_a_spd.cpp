@@ -34,6 +34,24 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1,
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_MEGA_CHAR = 0x10,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 /* ------------------------------------------------------------------------
  * Local value shapes carried from the legacy one-function files.
  * ------------------------------------------------------------------------ */
@@ -97,7 +115,7 @@ void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
         player.RegisterEggCoinCount(mCoinCount, 0, 0);
     if (param1 != 0) {
         mCoinCount = 0;
-        mFlags &= ~0x40000;
+        mFlags &= ~MFLAG_YOSHI_MOUTH_B;
         SetState(0);
     } else {
         MarkForDestruction();
@@ -110,7 +128,7 @@ int daSpd_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x46000, 0x64000, 0x200000, 0x6eff0);
+    mdCcAc_c.Init(this, 0x46000, 0x64000, CC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x50000, 0x50000, (Vector3_16 *)0, (Vector3_16 *)0);
     mWithMeshClsn.StartDetectingWater();
     mHome.x = mPos.x;
@@ -150,7 +168,7 @@ int daSpd_c::Behavior() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daSpd_c::Render() {
@@ -390,7 +408,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 int daSpd_c::St_Eaten_Main() {
@@ -440,7 +458,7 @@ int daSpd_c::St_Spit_Main() {
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
         short heading = mPrevAngle.y;
         mAngle.x = 0;
         mAngle.y = heading;
@@ -456,7 +474,7 @@ int daSpd_c::St_Spit_Main() {
 
 int daSpd_c::St_KnockedAway_Init() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mTimer = 45;
@@ -544,11 +562,11 @@ void daSpd_c::CheckInteractions() {
     if (hitPlayer == 0)
         return;
 
-    b = (hitPlayer->actorID == 0xbf);
+    b = (hitPlayer->actorID == ACTOR_PLAYER);
     if (b == 0)
         return;
 
-    b = ((mFlags & 0x20000) != 0);
+    b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
         SetState(6);
         return;
@@ -562,7 +580,7 @@ void daSpd_c::CheckInteractions() {
         return;
     }
 
-    if (mdCcAc_c.hitFlags & 0x10) {
+    if (mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
         mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         hitPlayer->IncMegaKillCount();

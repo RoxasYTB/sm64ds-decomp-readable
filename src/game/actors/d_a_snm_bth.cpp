@@ -28,6 +28,19 @@
 #include "LevelRng.h"
 #include "Sound.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_PENGUIN_DEFENDER = 258,
+    ACTOR_OBJ_MARIO_CAP = 269
+};
+
 /* This scene owns the position used by the breath effect. */
 extern Vector3 sSnowmanBreathOrigin;
 
@@ -42,7 +55,7 @@ extern ModelFile gWarioCapModelFile;
 /* Actor ID 0xbf is PLAYER. int-returning, so the ROM materializes the 0/1
  * before testing it; a direct `!=` does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 daSnmBth_c::~daSnmBth_c()
@@ -103,7 +116,7 @@ void SnowmanBreathParticle::HitPlayer()
         spawnPos.z = posZ;
     }
     dActor_c *cap = dActor_c::Spawn(
-        0x10d, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
+        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
     if (cap == 0)
         return;
     cap->mSpeed.x = 0;
@@ -114,7 +127,7 @@ void SnowmanBreathParticle::HitPlayer()
 
 void SnowmanBreathParticle::CheckSnowman()
 {
-    dActor_c *snowman = dActor_c::FindWithActorID(0x102, 0);
+    dActor_c *snowman = dActor_c::FindWithActorID(ACTOR_PENGUIN_DEFENDER, 0);
     s32 threshold = mCollider.radius + 0x12b000;
     s32 distance = Vec3_Dist(&mPos, &snowman->mPos);
     if (distance >= threshold)
@@ -178,7 +191,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
     mPos = sSnowmanBreathOrigin;
-    mCollider.Init(mPos, 0x32000, 0x28000, 0x800002, 0x800000);
+    mCollider.Init(mPos, 0x32000, 0x28000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, CC_PLAYER_INTERACT);
     mTimer = 0;
 }
 

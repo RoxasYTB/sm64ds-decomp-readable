@@ -46,6 +46,11 @@ enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 extern "C" {
 int AngleDiff(int a, int b);
 }
@@ -79,7 +84,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Once (mGroupLinked). Same-id neighbours closer than 0x96000 become

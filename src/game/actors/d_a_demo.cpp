@@ -218,6 +218,12 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 
 #include "Message.h"
 #include "sound_data.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_RENDER = 0x2
+};
+
 extern "C" {
 
 extern struct OamAttr *gStaffRollDollSprites[];
@@ -2739,7 +2745,7 @@ void daDemo_c::SteerTowardPoint(struct Vector3 *v, int amt) {
 /* Script handler 9: clear mFlags bit 0x2. */
 
 int daDemo_c::DisableRenderClip() {
-    this->mFlags &= ~0x2;
+    this->mFlags &= ~MFLAG_CLIP_RENDER;
     return 1;
 }
 

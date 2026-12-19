@@ -38,6 +38,12 @@ enum d_a_obj_wc_obj03_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj03_ActorId {
     ACTOR_WC_MIZU = 101,
@@ -77,7 +83,7 @@ daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
 int daObjWc_Obj03_c::InitResources()
 {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
-    mCylinder.Init(this, 0x32000, 0x64000, 0x800002, 0);
+    mCylinder.Init(this, 0x32000, 0x64000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, 0);
     mWaterID = 0;
     mWaterParam = param1 & 1;
     mActive = 0;

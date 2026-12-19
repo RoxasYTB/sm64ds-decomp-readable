@@ -26,6 +26,24 @@ enum daBasabasa_c_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1,
+    MFLAG_CLIP_RENDER = 0x2,
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
 
@@ -108,7 +126,7 @@ void daBasabasa_c::CheckTouch() {
     }
 
     /* Through an int: testing actorID in the `if` compiles differently. */
-    isPlayer = (p->actorID == 0xbf);
+    isPlayer = (p->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
 
@@ -154,11 +172,11 @@ int daBasabasa_c::ExecuteReturn() {
         if (mStateTimer < 20)
             mStateTimer = 20;
     }
-    if (dist < 0x1f4000 && (mFlags & 8)) {
+    if (dist < 0x1f4000 && (mFlags & MFLAG_OFF_SCREEN)) {
         mPerchTimer++;
         if (mPerchTimer > 100) {
             mPerchTimer = 0;
-            mFlags |= 1;
+            mFlags |= MFLAG_CLIP_BEHAVIOR;
             mPrevAngle.x = -0x8000;
             mAngle.x = mPrevAngle.x;
             mPos.x = mHomePos.x;
@@ -191,7 +209,7 @@ int daBasabasa_c::EnterReturn() {
     mStateTimer = ((r >> 8) & 0x1f) + 50;
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
     mAnmModel1.speed = 0x1000;
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     return 1;
 }
 
@@ -273,7 +291,7 @@ int daBasabasa_c::ExecutePerch() {
 }
 
 int daBasabasa_c::EnterPerch() {
-    mFlags = 3;
+    mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     mIsFlying = 0;
     mAnmModel2.speed = 0x1000;
     mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, 0, 0x1000, 0);
@@ -316,7 +334,7 @@ void daBasabasa_c::OnPendingDestroy() {}
 
 int daBasabasa_c::Render() {
     /* Through an int: testing mFlags in the `if` compiles differently. */
-    int flag = (mFlags & 0x40000) != 0;
+    int flag = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag != 0)
         return 1;
     if (mIsFlying == 1) {
@@ -400,7 +418,7 @@ int daBasabasa_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gBasabasaFlyAnimationFile);
     dExtFrameCtrl_c::LoadFile(gBasabasaWaitAnimationFile);
     mTerminalVelocity = -0xa000;
-    mdCcAc_c.Init(this, 0x28000, 0x28000, 0x200000, 0x7eff0);
+    mdCcAc_c.Init(this, 0x28000, 0x28000, CC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mPrevAngle.x = -0x8000;
     mAngle.x = mPrevAngle.x;

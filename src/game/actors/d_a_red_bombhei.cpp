@@ -32,6 +32,11 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
 struct BCA_File;
 
 
@@ -586,7 +591,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
             this->mSavedCamPos.y = pos->y;
             this->mSavedCamPos.z = pos->z;
             cam->SetFlag_3();
-            this->mFlags &= ~1;
+            this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
             this->mCutsceneStep += 1;
             return;
         }
@@ -635,7 +640,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
             ShowTalkMessage(msg, 0);
             return;
         }
-        this->mFlags |= 1;
+        this->mFlags |= MFLAG_CLIP_BEHAVIOR;
         OpenCannonInCurLevel();
         this->mCannonOpened = 1;
         cam->mFlags &= ~8;

@@ -137,6 +137,20 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
 /* --------------------------------------------------------------------------
  * Local shapes the merged members need.
  * ------------------------------------------------------------------------ */
@@ -245,7 +259,7 @@ static inline int IsVsMode(void) {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 void PlayerRegainCap(void);
@@ -354,7 +368,7 @@ int daObjMarioCap_c::InitResources()
 
     /* dCcAc_c collider: radius and height 30 units, flags 0x800002, vulnFlags 0.
        dBgCh_Actr level-collision: radius 30 units, height 22 units. */
-    mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, 0x800002, 0);
+    mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, CC_CHAR_MOVE | CC_PLAYER_INTERACT, 0);
     mWithMeshClsn.Init(this, kClsnSizeSmall, 0x16000, 0, 0);
 
     /* Remember where the cap was placed. */
@@ -370,7 +384,7 @@ int daObjMarioCap_c::InitResources()
     default:
         break;
     case 0:
-        mdCcAc_c.vulnFlags |= 0x8000;
+        mdCcAc_c.vulnFlags |= CC_YOSHI_TONGUE;
         mIconKind = 4;
         EnterState(&sMarioCapWaitState);
         break;
@@ -379,7 +393,7 @@ int daObjMarioCap_c::InitResources()
         EnterState(&sMarioCapTimedWaitState);
         break;
     case 2:
-        mdCcAc_c.vulnFlags |= 0x8000;
+        mdCcAc_c.vulnFlags |= CC_YOSHI_TONGUE;
         mIconKind = 4;
         EnterState(&sMarioCapTouchWaitState);
         break;
@@ -786,7 +800,7 @@ int daObjMarioCap_c::InitTimedWait()
 int daObjMarioCap_c::TimedWait()
 {
     if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
-        (mFlags & 8)) {
+        (mFlags & MFLAG_OFF_SCREEN)) {
         MarkForDestruction();
         return 1;
     }
@@ -820,7 +834,7 @@ int daObjMarioCap_c::InitTimedWait2()
 int daObjMarioCap_c::TimedWait2()
 {
     if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
-        (mFlags & 8)) {
+        (mFlags & MFLAG_OFF_SCREEN)) {
         MarkForDestruction();
         return 1;
     }
@@ -843,7 +857,7 @@ int daObjMarioCap_c::Fall() {
   if (mVertAccel != 0) {
     UpdatePos(&mdCcAc_c);
     UpdateWMClsn(mWithMeshClsn, 0);
-    mdCcAc_c.vulnFlags |= 0x8000;
+    mdCcAc_c.vulnFlags |= CC_YOSHI_TONGUE;
     if (mWithMeshClsn.IsOnGround()) {
       mHorzSpeed = 0;
       CheckTouch();
@@ -887,7 +901,7 @@ int daObjMarioCap_c::InitSlide()
         mStartTimer = CAP_TIMER(this);
     }
 
-    mdCcAc_c.vulnFlags |= 0x8000;
+    mdCcAc_c.vulnFlags |= CC_YOSHI_TONGUE;
     return 1;
 }
 
@@ -933,7 +947,7 @@ int daObjMarioCap_c::Slide()
     if (DecIfAbove0_Short(&mStateTimer) == 0)
         return 1;
     if (CAP_TIMER(this) == 1) {
-        b = ((mFlags & 0x60000) != 0);
+        b = ((mFlags & (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)) != 0);
         if (b == 0) {
             MarkForDestruction();
             return 1;
@@ -1008,8 +1022,8 @@ int daObjMarioCap_c::InitTaken()
     mCarryMatrix = 0;
     mTaken = 1;
 
-    mFlags &= ~0x40000u;
-    mdCcAc_c.vulnFlags &= ~0x8000u;
+    mFlags &= ~MFLAG_YOSHI_MOUTH_B;
+    mdCcAc_c.vulnFlags &= ~CC_YOSHI_TONGUE;
 
     if (mPlayer == 0) {
         mPlayer = ClosestPlayer();
@@ -1271,7 +1285,7 @@ void daObjMarioCap_c::CheckTouch()
             return;
     }
 
-    if ((mdCcAc_c.hitFlags & 0x8000) != 0) return;
+    if ((mdCcAc_c.hitFlags & CC_YOSHI_TONGUE) != 0) return;
     if (mPlayer->IsCollectingCap() != 0) return;
 
     if (mPlayer->param1 == 3) {

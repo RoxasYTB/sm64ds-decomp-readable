@@ -71,6 +71,11 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_KAIDAN = 65
+};
+
 /* CLPS.h forward-declares the block; these two tables are the plain 8-word
    layout every overlay uses. */
 
@@ -446,7 +451,7 @@ int daTrsTrap_c::InitResources() {
             for (i = 1; i <= 2; i++) {
                 pos.z -= 0xc8000;
                 pos.y += dx;
-                sp = dActor_c::Spawn(0x41, 0x100 * i, pos, 0, mAreaId, -1);
+                sp = dActor_c::Spawn(ACTOR_KAIDAN, 0x100 * i, pos, 0, mAreaId, -1);
                 ((daTrsTrap_c *)sp)->mParentUniqueID = uniqueID;
                 ((daTrsTrap_c *)sp)->mVisible = mVisible;
             }

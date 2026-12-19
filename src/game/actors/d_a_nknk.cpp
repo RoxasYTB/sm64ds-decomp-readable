@@ -51,6 +51,26 @@ enum d_a_nknk_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000,
+    CC_PLAYER = 0x400000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_NOKONOKO = 203,
+    ACTOR_NOKONOKO_S = 204,
+    ACTOR_SHELL = 285,
+    ACTOR_BLUE_COIN = 290
+};
+
 /* 25000.0: the distance kept while there is nothing to chase. */
 #define NKNK_NO_TARGET_DIST 0x61a8000
 
@@ -126,7 +146,7 @@ int daNknk_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    isSpecial = actorID == 0xcc; /* NOKONOKO_S */
+    isSpecial = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S */
     if (isSpecial)
     {
         mKoopaVariant = 2;
@@ -149,7 +169,7 @@ int daNknk_c::InitResources()
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
-    mdCc_c.Init(this, r, h, 0x200000, 0xb6efe0);
+    mdCc_c.Init(this, r, h, CC_ENEMY, 0xb6efe0);
 
     mStateTimer = 0;
     mWalkState = 0;
@@ -278,7 +298,7 @@ int daNknk_c::Behavior()
 
 int daNknk_c::Render()
 {
-    int b = (mFlags & 0x40000) != 0;
+    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b)
         return 1;
     if (mKoopaVariant == 1) {
@@ -307,7 +327,7 @@ void daNknk_c::OnPendingDestroy()
 
 int daNknk_c::CleanupResources()
 {
-  int b = actorID == 0xcc; /* NOKONOKO_S has no second model */
+  int b = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S has no second model */
   if (b == 0)
   {
     sNknkShellModelFiles[mModelIndex]->Release();
@@ -608,7 +628,7 @@ void daNknk_c::UpdateModelMatrixAndShadow() {
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;
     /* No drop shadow while in Yoshi's mouth. */
-    int inMouth = (mFlags & 0x40000) != 0;
+    int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inMouth != 0)
         return;
     DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x50000, 0xf);
@@ -759,7 +779,7 @@ void daNknk_c::HandleCollision() {
         Vector3 plPos; /* copied below and never read; the copy is in the ROM */
         Vector3 hurtFrom;
         int isPlayer;
-        isPlayer = (player->actorID == 0xbf /* PLAYER */) ? 1 : turnAround;
+        isPlayer = (player->actorID == ACTOR_PLAYER /* PLAYER */) ? 1 : turnAround;
         if (isPlayer != 0) {
             if (player->mIsMetal != 0) {
                 if (mKoopaVariant == 0) {
@@ -790,7 +810,7 @@ void daNknk_c::HandleCollision() {
                     }
                     ((daPly_c *)found)->Bounce(0x28000);
                     return;
-                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & 0x400000) != 0 &&
+                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & CC_PLAYER) != 0 &&
                            mState != 0) {
                     s32 pw;
                     hurtFrom = mPos;
@@ -827,7 +847,7 @@ void daNknk_c::DropShell() {
         v.x = mPos.x;
         v.y = y;
         v.z = z;
-        dActor_c::Spawn(0x11d /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_SHELL /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
     mInvincibleTimer = 10;
     PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
@@ -838,7 +858,7 @@ dActor_c *daNknk_c::FindNearestShell() {
     dActor_c *best = 0;
     fx32 bestDist = 0x7FFFFFFF;
     while (1) {
-        found = dActor_c::FindWithActorID(0x11d /* SHELL */, found);
+        found = dActor_c::FindWithActorID(ACTOR_SHELL /* SHELL */, found);
         if (!found) break;
         fx32 d = Vec3_Dist(&mPos, &found->mPos);
         if (d < bestDist) {
@@ -912,7 +932,7 @@ void daNknk_c::SpawnBlueCoin() {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    dActor_c::Spawn(0x122, 2, pos, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_BLUE_COIN, 2, pos, 0, mAreaId, -1);
 }
 
 /* idx indexes sNknkAnimFiles, whose nine handles are, in order:
@@ -944,7 +964,7 @@ void daNknk_c::SpawnFootstepDust(
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        iscb = actorID == 0xcb;
+        iscb = actorID == ACTOR_NOKONOKO;
         k = iscb ? 0xf : 0xa;
         pos.y = pos.y + (k << 12);
         if (h <= a2) {
@@ -961,7 +981,7 @@ void daNknk_c::SpawnFootstepDust(
         if (uid == 0) return;
         ps = Particle::System::FromUniqueID(uid);
         if (ps == 0) return;
-        iscb2 = actorID == 0xcb;
+        iscb2 = actorID == ACTOR_NOKONOKO;
         if (iscb2)
             ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x800);
         else

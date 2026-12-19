@@ -28,6 +28,22 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 struct BMD_File;
 struct BCA_File;
 
@@ -77,15 +93,15 @@ extern daMenbo_c::StateFn sPatrolState[2];
  * mode. These int-returning predicates are what make the ROM materialize
  * 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsGameMode(int mode) {
@@ -633,7 +649,7 @@ int daMenbo_c::Behavior()
     }
 
     {
-    int flag = (mFlags & 8) != 0;
+    int flag = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (flag) {
         mHorzSpeed = 0;
         UpdatePos(&mdCcAcPos_c);
@@ -713,7 +729,7 @@ int daMenbo_c::InitResources()
     v.x = sMenboCylinderOffset.x;
     v.y = sMenboCylinderOffset.y;
     v.z = sMenboCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, 0x200000, 0x7eff0);
+    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, CC_ENEMY, 0x7eff0);
 
     mAngle.y = mPrevAngle.y;
     mAnimSpeed = 0x1000;

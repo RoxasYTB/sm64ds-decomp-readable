@@ -41,11 +41,29 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 #include "dBgCh_Actr.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 int daKpFr_c::InitResources()
 {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x37000, 0x78000, 0x200002, 0x8000);
+    mdCcAc_c.Init(this, 0x37000, 0x78000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mVertAccel = -0x400;
     mTerminalVelocity = -0x5000;
@@ -69,7 +87,7 @@ int daKpFr_c::Behavior()
  * shared header in a class-source lane. */
 int daKpFr_c::Render()
 {
-  int hidden = (mFlags & 0x40000) != 0;
+  int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
   if (hidden) return 1;
   mParticle1 = Particle::System::NewCleanParticle(mParticle1, kPtclKeronpaFireA, mPos.x,
                                                   mPos.y + 0x4b000, mPos.z, 0);
@@ -144,11 +162,11 @@ int daKpFr_c::InitEaten()
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daKpFr_c::Eaten() {
@@ -200,10 +218,10 @@ void daKpFr_c::BurnTouchedPlayer(){
   if (id == 0) return;
   found = dActor_c::FindWithID(id);
   if (found == 0) return;
-  b = (found->actorID == 0xbf);
+  b = (found->actorID == ACTOR_PLAYER);
   if (b == 0) return;
   player = (daPly_c *)found;
-  b = ((mFlags & 0x20000) != 0);
+  b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
   if (b != 0) {
       SetState(1);
       return;

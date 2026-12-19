@@ -27,6 +27,11 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_DOKAN = 298
+};
+
 extern "C" {
 /* local extern: these three have no shared header yet. LoadLevel takes the
    definition's wide spelling; the caller narrows the packed bytes itself. */
@@ -160,11 +165,11 @@ s32 daChScene_c::Behavior() {
                                         LoadDestinationLevel();
                                         StartExitFaderWipe(5);
                                         cam->SetFlag_3();
-                                        o = dActor_c::FindWithActorID(0x12a, 0);
+                                        o = dActor_c::FindWithActorID(ACTOR_DOKAN, 0);
                                         while (o != 0) {
                                             if (Vec3_Dist(&o->mPos, &mPos) < 0x12c000)
                                                 break;
-                                            o = dActor_c::FindWithActorID(0x12a, o);
+                                            o = dActor_c::FindWithActorID(ACTOR_DOKAN, o);
                                         }
                                         if (o != 0) {
                                             Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);

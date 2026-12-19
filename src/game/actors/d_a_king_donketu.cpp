@@ -131,6 +131,17 @@ enum daKing_Donketu_c_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_MEGA_CHAR = 0x10,
+    CC_SPIN_POUND = 0x20,
+    CC_PUNCH = 0x40,
+    CC_DIVE = 0x400,
+    CC_EGG = 0x2000,
+    CC_EXPLOSION = 0x4000,
+    CC_ENEMY = 0x200000
+};
+
 /* Actor ids (symbols/actor_debug_names.tsv gives them in decimal) that this
    boss looks up or spawns. */
 enum KingDonketuActorID {
@@ -408,7 +419,7 @@ s32 daKing_Donketu_c::HandleHit() {
         return 0;
 
     hit = 0;
-    if (mdCcAcPos_c.hitFlags & 0x6000) {
+    if (mdCcAcPos_c.hitFlags & (CC_EGG | CC_EXPLOSION)) {
         SpawnHitParticles(this);
         mHorzSpeed = 0x20000;
         hit = 1;
@@ -434,7 +445,7 @@ s32 daKing_Donketu_c::HandleHit() {
                 }
             }
             if (hit == 0) {
-                if ((mdCcAcPos_c.hitFlags & 0x70) || (player->mIsMetal != 0) ||
+                if ((mdCcAcPos_c.hitFlags & (CC_MEGA_CHAR | CC_SPIN_POUND | CC_PUNCH)) || (player->mIsMetal != 0) ||
                     (JumpedOnByPlayer(mdCcAcPos_c, *player) != 0)) {
                     SpawnHitParticles(this);
                     mHorzSpeed = 0x20000;
@@ -445,7 +456,7 @@ s32 daKing_Donketu_c::HandleHit() {
     }
 
     if (hit == 0) {
-        if (mdCcAcPos_c.hitFlags & 0x400) {
+        if (mdCcAcPos_c.hitFlags & CC_DIVE) {
             SpawnHitParticles(this);
             mHorzSpeed = 0x3d000;
             hit = 1;
@@ -1826,7 +1837,7 @@ int daKing_Donketu_c::InitResources()
     v.x = sKingDonketuCylinderOffset.x;
     v.y = sKingDonketuCylinderOffset.y;
     v.z = sKingDonketuCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0xa4000, 0x1e4000, 0x200000, 0x567f0);
+    mdCcAcPos_c.Init(this, v, 0xa4000, 0x1e4000, CC_ENEMY, 0x567f0);
     mBlendAnmModel.speed = 0x2000;
     mWithMeshClsn.Init(this, 0x96000, 0x94000, 0, 0);
     mSpawnPos.x = mPos.x;

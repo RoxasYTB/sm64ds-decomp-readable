@@ -45,6 +45,11 @@ enum daUdlift_c_AssetId {
 #include "math/Approach.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 typedef void (daUdlift_c::*State)();
 
 /* Profile ids from the ROM debug-name table. */
@@ -103,7 +108,7 @@ void daUdlift_c::OnMeshClsnTouch(void *collider, daUdlift_c *self, daPly_c *play
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* If the touching actor is the player (0xbf), hold it as mRider and mark

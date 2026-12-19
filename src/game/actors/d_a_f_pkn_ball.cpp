@@ -39,6 +39,14 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_DISABLED = 0x1,
+    CC_CHAR_MOVE = 0x2,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
 /* Actor IDs, from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_FPAKUN_BALL = 254,
@@ -224,7 +232,7 @@ int daFPknBall_c::Behavior() {
 
     hitByID = mdCcAc_c.otherOwner;
     if (hitByID != 0) {
-        if ((mdCcAc_c.hitFlags & 0x8000) == 0) {
+        if ((mdCcAc_c.hitFlags & CC_YOSHI_TONGUE) == 0) {
             hitActor = dActor_c::FindWithID(hitByID);
             if (hitActor != 0) {
                 if (mdCcAc_c.hitFlags & HIT_MEGA_CHARACTER) {
@@ -271,7 +279,7 @@ int daFPknBall_c::Behavior() {
                 }
             }
         } else {
-            mdCcAc_c.flags |= 1;
+            mdCcAc_c.flags |= CC_DISABLED;
         }
     }
 
@@ -324,7 +332,7 @@ int daFPknBall_c::Behavior() {
 int daFPknBall_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x28000, 0x50000, 0x200002, 0);
+    mdCcAc_c.Init(this, 0x28000, 0x50000, CC_CHAR_MOVE | CC_ENEMY, 0);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mStateTimer = 0;
@@ -337,7 +345,7 @@ int daFPknBall_c::InitResources() {
     {
         unsigned char v = mVariant;
         if (v != VARIANT_DROPS_ITEM && v != VARIANT_COIN_DROP) {
-            mdCcAc_c.vulnFlags |= 0x8000;
+            mdCcAc_c.vulnFlags |= CC_YOSHI_TONGUE;
         }
     }
     return 1;

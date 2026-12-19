@@ -29,6 +29,18 @@
 #include "daObjPile_c.h"
 #include "math/CalcLib.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_SPIN_POUND = 0x20,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_SCALEUP_KINOKO = 277
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjKinokoTag_c_ActorId {
     ACTOR_PILE = 27,
@@ -62,7 +74,7 @@ extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_CREATE_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG, 0x013f, 0x013d, 0, 0, 0, 0, 0};
 
 s32 daObjKinokoTag_c::InitResources() {
-    mMovingCylinderClsn.Init(this, 0x12c000, 0x32000, 0x800002, 0x20);
+    mMovingCylinderClsn.Init(this, 0x12c000, 0x32000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, CC_SPIN_POUND);
     mGroupId = param1;
     dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
     return 1;
@@ -123,7 +135,7 @@ s32 daObjKinokoTag_c::CleanupResources() {
 void daObjKinokoTag_c::TrySpawnMegaMushroom() {
     if (mMovingCylinderClsn.otherOwner == 0)
         return;
-    if ((mMovingCylinderClsn.hitFlags & 0x20) == 0)
+    if ((mMovingCylinderClsn.hitFlags & CC_SPIN_POUND) == 0)
         return;
     SpawnMegaMushroom();
 }
@@ -139,7 +151,7 @@ void daObjKinokoTag_c::SpawnMegaMushroom() {
             spawnPos.z = tagPos->z;
 
             LandingDustAt(spawnPos, true);
-            dActor_c *mushroom = Spawn(0x115, 0xd, tag->mPos, 0, mAreaId, -1);
+            dActor_c *mushroom = Spawn(ACTOR_SCALEUP_KINOKO, 0xd, tag->mPos, 0, mAreaId, -1);
             mushroom->mSpeed.y = 0x28000;
 
             tag->KillAndTrackInDeathTable();

@@ -54,6 +54,29 @@ enum daDossy_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_SPIN_POUND = 0x20,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_COLLECTABLE = 0x100000,
+    CC_PLAYER = 0x400000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_A = 0x20000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_DOSSY_CAP = 169,
+    ACTOR_PLAYER = 191,
+    ACTOR_OBJ_MARIO_CAP = 269
+};
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -126,7 +149,7 @@ void daDossy_c::HeadStoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *o
 #pragma long_calls off
 
 void daDossy_c::OnBodyStoodOn(dActor_c *other) {
-    BOOL isPlayer = (other->actorID == 0xbf) ? TRUE : FALSE;
+    BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
         mClsnState = 1;
         mClsnPlayer = other;
@@ -134,7 +157,7 @@ void daDossy_c::OnBodyStoodOn(dActor_c *other) {
 }
 
 void daDossy_c::OnHeadStoodOn(dActor_c *other) {
-    BOOL isPlayer = (other->actorID == 0xbf) ? TRUE : FALSE;
+    BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
         mClsnState = 2;
         mClsnPlayer = other;
@@ -144,7 +167,7 @@ void daDossy_c::OnHeadStoodOn(dActor_c *other) {
 int daDossyCap_c::InitResources() {
     mModel.SetFile((BMD_File *)gWarioCapModelFile.filePtr, 1, -1);
     mCapIcon.Link(this, 2, 2, 0);
-    mdCcAc_c.Init(this, 0x96000, 0x96000, 0x100002, 0x8000);
+    mdCcAc_c.Init(this, 0x96000, 0x96000, CC_CHAR_MOVE | CC_COLLECTABLE, CC_YOSHI_TONGUE);
     mCarrier = 0;
     return 1;
 }
@@ -178,12 +201,12 @@ int daDossy_c::InitResources() {
     mSpawnPos = mPos;
     mPos.x += 0x7d0000;
     mWithMeshClsn.Init(this, 0x1e0000, 0xa0000, 0, 0);
-    mCylClsn1.Init(this, 0xdc000, 0xfa000, 2, 0x20);
+    mCylClsn1.Init(this, 0xdc000, 0xfa000, CC_CHAR_MOVE, CC_SPIN_POUND);
     Vector3 offset;
     offset.x = 0;
     offset.y = 0x50000;
     offset.z = 0x150000;
-    mCylClsn2.Init(this, offset, 0x60000, 0x1b0000, 2, 0x400000);
+    mCylClsn2.Init(this, offset, 0x60000, 0x1b0000, CC_CHAR_MOVE, CC_PLAYER);
     mHomePos = mPos;
     mStateTimer = 0;
     mClsnState = 0;
@@ -200,7 +223,7 @@ int daDossy_c::InitResources() {
         mCapPos.y = 0;
         mCapPos.z = 0;
         UpdatePlatformMatrices();
-        daDossyCap_c *cap = (daDossyCap_c *)dActor_c::Spawn(0xa9, 0, mPos, &mAngle, mAreaId, -1);
+        daDossyCap_c *cap = (daDossyCap_c *)dActor_c::Spawn(ACTOR_DOSSY_CAP, 0, mPos, &mAngle, mAreaId, -1);
         if (cap != 0) {
             mCap = cap;
             cap->mCarrier = this;
@@ -220,14 +243,14 @@ int daDossyCap_c::Behavior() {
     daDossy_c *carrier = mCarrier;
     if (carrier == 0)
         return 1;
-    int eaten = (mFlags & 0x20000) != 0;
+    int eaten = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
     if (eaten != 0) {
-        dActor_c *spit = dActor_c::Spawn(0x10d, 0x1210, mPos, &mAngle, mAreaId, -1);
+        dActor_c *spit = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, 0x1210, mPos, &mAngle, mAreaId, -1);
         if (spit != 0) {
             spit->mEatingPlayer = mEatingPlayer;
             mEatingPlayer->mObjInMouth = spit;
-            spit->mFlags |= 0x20000;
-            mFlags &= ~0x20000;
+            spit->mFlags |= MFLAG_YOSHI_MOUTH_A;
+            mFlags &= ~MFLAG_YOSHI_MOUTH_A;
             mEatingPlayer = 0;
             mCapIcon.Unlink();
             mCapIcon.Link(this, 2, 0, 0);
@@ -532,7 +555,7 @@ void daDossy_c::UpdateHeadUp() {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 int daDossy_c::UpdatePlatformClsn() {
@@ -553,7 +576,7 @@ int daDossy_c::UpdatePlatformClsn() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 int daDossyCap_c::ReleaseCapIfTouched() {
@@ -563,7 +586,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
     /* Single exit for the failure path: an early return per check is
        56 bytes longer. */
     id = this->mdCcAc_c.otherOwner;
-    if (id != 0 && (this->mdCcAc_c.hitFlags & 0x400000)) {
+    if (id != 0 && (this->mdCcAc_c.hitFlags & CC_PLAYER)) {
         player = (daPly_c *)dActor_c::FindWithID(id);
         if (player != 0) {
             if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(5) == 0) {
@@ -575,7 +598,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
                 pos.y += 0x50000;
                 pos.x += FX_MUL(speed, FX_SinIdx(idx));
                 pos.z += FX_MUL(speed, FX_CosIdx(idx));
-                if (dActor_c::Spawn(0x10d, 0x1210, pos, &this->mAngle, this->mAreaId, -1) != 0) {
+                if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, 0x1210, pos, &this->mAngle, this->mAreaId, -1) != 0) {
                     this->mCapIcon.Unlink();
                     this->mCapIcon.Link(this, 2, 0, 0);
                     this->mCarrier->mRideCooldown = 30;

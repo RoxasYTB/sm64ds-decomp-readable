@@ -25,6 +25,23 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_MEGA_CHAR = 0x10,
+    CC_EGG = 0x2000,
+    CC_FIRE = 0x40000,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_YOSHI_EGG = 9,
+    ACTOR_PLAYER = 191,
+    ACTOR_BLUE_COIN = 290
+};
+
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daPkn_c_AssetId {
     ASSET_PAKKUN_ATTACK_BCA = 0x03cf,
@@ -124,10 +141,10 @@ int daPkn_c::InitResources()
         return 0;
     if (mModel.SetFile((BMD_File *)gAbukuModelFile.filePtr, 1, -1) == 0)
         return 0;
-    mdCcAc_c1.Init(this, 0x32000, 0x64000, 0x200004, 0x423e0);
-    mdCcAc_c2.Init(this, 0x82000, 0x64000, 2, 0x423e0);
+    mdCcAc_c1.Init(this, 0x32000, 0x64000, CC_CHAR_PROJECTILE | CC_ENEMY, 0x423e0);
+    mdCcAc_c2.Init(this, 0x82000, 0x64000, CC_CHAR_MOVE, 0x423e0);
     v.x = 0; v.y = 0; v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x46000, 0x64000, 0x200002, 0);
+    mdCcAcPos_c.Init(this, v, 0x46000, 0x64000, CC_CHAR_MOVE | CC_ENEMY, 0);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -296,7 +313,7 @@ void daPkn_c::StateSleep()
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -362,8 +379,8 @@ void daPkn_c::StateBite()
                 Die();
                 return;
             }
-            if ((mdCcAc_c1.hitFlags & 0x2000) != 0) {
-                if (IsActorID(actor, 9)) {
+            if ((mdCcAc_c1.hitFlags & CC_EGG) != 0) {
+                if (IsActorID(actor, ACTOR_YOSHI_EGG)) {
                     Die();
                     return;
                 }
@@ -376,7 +393,7 @@ void daPkn_c::StateBite()
         actor = dActor_c::FindWithID(mdCcAc_c2.otherOwner);
         if (actor != 0) {
             if (IsPlayerActor(actor)) {
-                if ((mdCcAc_c1.hitFlags & 0x10) != 0) {
+                if ((mdCcAc_c1.hitFlags & CC_MEGA_CHAR) != 0) {
                     ((daPly_c *)actor)->IncMegaKillCount();
                     PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     Die();
@@ -386,13 +403,13 @@ void daPkn_c::StateBite()
                     Die();
                     return;
                 }
-                if ((mdCcAc_c2.hitFlags & 0x40000) == 0)
+                if ((mdCcAc_c2.hitFlags & CC_FIRE) == 0)
                     return;
                 Die();
                 return;
             }
-            if ((mdCcAc_c2.hitFlags & 0x2000) != 0) {
-                if (IsActorID(actor, 9)) {
+            if ((mdCcAc_c2.hitFlags & CC_EGG) != 0) {
+                if (IsActorID(actor, ACTOR_YOSHI_EGG)) {
                     Die();
                     return;
                 }
@@ -408,7 +425,7 @@ void daPkn_c::StateBite()
         return;
     if (!IsPlayerActor(actor))
         return;
-    if ((mdCcAcPos_c.hitFlags & 0x10) != 0) {
+    if ((mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) != 0) {
         ((daPly_c *)actor)->IncMegaKillCount();
         PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
         Die();
@@ -500,7 +517,7 @@ void daPkn_c::StateShrink()
         scale = 0;
         if (mCoinType != 0) {
             Vector3 v(mPos.x, mPos.y + 0x78000, mPos.z);
-            dActor_c::Spawn(0x122, 0, v, 0, mAreaId, -1);
+            dActor_c::Spawn(ACTOR_BLUE_COIN, 0, v, 0, mAreaId, -1);
             mCoinType = 0;
         }
         mState = 7;
@@ -599,7 +616,7 @@ int daPkn_c::CheckHits()
                 } else if (JumpedOnByPlayer(mdCcAc_c1, *actor) != 0) {
                     actor->Bounce(0x28000);
                     Die();
-                } else if (mdCcAc_c1.hitFlags & 0x40000) {
+                } else if (mdCcAc_c1.hitFlags & CC_FIRE) {
                     Die();
                 } else {
                     Vector3 v;
@@ -614,8 +631,8 @@ int daPkn_c::CheckHits()
                     return 0;
                 }
                 return 1;
-            } else if (mdCcAc_c1.hitFlags & 0x2000) {
-                if (IsActorID(actor, 9)) {
+            } else if (mdCcAc_c1.hitFlags & CC_EGG) {
+                if (IsActorID(actor, ACTOR_YOSHI_EGG)) {
                     Die();
                     return 1;
                 }
@@ -643,12 +660,12 @@ int daPkn_c::CheckHits()
                     Die();
                     return 1;
                 }
-                if (mdCcAc_c2.hitFlags & 0x40000) {
+                if (mdCcAc_c2.hitFlags & CC_FIRE) {
                     Die();
                     return 1;
                 }
-            } else if (mdCcAc_c2.hitFlags & 0x2000) {
-                if (IsActorID(actor, 9)) {
+            } else if (mdCcAc_c2.hitFlags & CC_EGG) {
+                if (IsActorID(actor, ACTOR_YOSHI_EGG)) {
                     Die();
                     return 1;
                 }

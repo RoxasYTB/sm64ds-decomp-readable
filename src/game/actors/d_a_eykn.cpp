@@ -74,6 +74,19 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_EGG = 0x2000,
+    CC_FIRE = 0x40000,
+    CC_ENEMY = 0x200000
+};
+
 ModelFile gEyknModelFile(0x02f7);                 // EYEKUN_BMD
 TexSeqFile gEyknCloseTextureSequenceFile(0x02f8); // EYEKUN_CLOSE_BTP
 TexSeqFile gEyknOpenTextureSequenceFile(0x02fb);  // EYEKUN_OPEN_BTP
@@ -434,7 +447,7 @@ int daEykn_c::St_Die_Init()
     mSubTimer = kCircleFrames;
     mWobblePhase = 0;
     PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mStateID = 2;
     mWobbleAmp = 0x500;
     return 1;
@@ -687,7 +700,7 @@ s32 daEykn_c::InitResources()
         v.x = 0;
         v.y = -0x4b000;
         v.z = 0;
-        mdCcAcPos_c.Init(this, v, 0x55000, 0x96000, 0x200004, 0x42000);
+        mdCcAcPos_c.Init(this, v, 0x55000, 0x96000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_EGG | CC_FIRE);
         dActor_c::mScale.x = 0x1000;
         dActor_c::mScale.y = 0x1000;
         dActor_c::mScale.z = 0x1000;
@@ -698,7 +711,7 @@ s32 daEykn_c::InitResources()
             v.x = 0;
             v.y = -0x96000;
             v.z = 0;
-            mdCcAcPos_c.Init(this, v, 0xaa000, 0x12c000, 0x200004, 0);
+            mdCcAcPos_c.Init(this, v, 0xaa000, 0x12c000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
             dActor_c::mScale.x = 0x2000;
             dActor_c::mScale.y = 0x2000;
             dActor_c::mScale.z = 0x2000;

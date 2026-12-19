@@ -27,6 +27,30 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_GRAB = 0x1000,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_FIRE = 0x40000,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_HM_BASKET = 103,
+    ACTOR_PLAYER = 191,
+    ACTOR_MONKEY_THIEF = 267,
+    ACTOR_MONKEY_STAR = 268,
+    ACTOR_OBJ_MARIO_CAP = 269
+};
+
 /* The animation handles, declared here ahead of the members that read
  * them; defined at the bottom in retail __sinit order. */
 extern AnimFile gMonkeyHoldAnimationFile;
@@ -55,23 +79,23 @@ extern MkyOff sMkyCarryOffsets[4];
  * These int-returning predicates are what make the ROM materialize 0/1
  * before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsUkikiThief(dActor_c *actor) {
-    return actor->actorID == 0x10b;
+    return actor->actorID == ACTOR_MONKEY_THIEF;
 }
 
 static inline int IsUkikiStar(dActor_c *actor) {
-    return actor->actorID == 0x10c;
+    return actor->actorID == ACTOR_MONKEY_STAR;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 flag) {
@@ -213,7 +237,7 @@ int daMky_c::HandleContact() {
     if (this->mdCcAc_c.otherOwner == 0)
         return 0;
 
-    if ((this->mdCcAc_c.hitFlags & 0x40000) && this->mState != 2) {
+    if ((this->mdCcAc_c.hitFlags & CC_FIRE) && this->mState != 2) {
         this->mPlayer = this->ClosestPlayer();
         this->mPrevState = this->mState;
         ChangeState(2);
@@ -233,7 +257,7 @@ int daMky_c::HandleContact() {
     if (player->mHasWings != 0)
         return 0;
 
-    if (this->mdCcAc_c.hitFlags & 0x1000) {
+    if (this->mdCcAc_c.hitFlags & CC_GRAB) {
         if (player->TryGrab(*this)) {
             this->mPlayer = player;
             if (IsUkikiThief(this))
@@ -439,7 +463,7 @@ int daMky_c::EnterState9()
  * Ukiki marks itself for destruction. */
 int daMky_c::St_PushCage_Main() {
 
-    dActor_c *cage = dActor_c::FindWithActorID(0x67, 0);
+    dActor_c *cage = dActor_c::FindWithActorID(ACTOR_HM_BASKET, 0);
     daPly_c *player = this->ClosestPlayer();
     Vector3 v;
     v.x = 0x981;
@@ -537,7 +561,7 @@ int daMky_c::St_PushCage_Main() {
         this->mSubState++;
         break;
     case 10:
-        if (dActor_c::FindWithActorID(0x67, 0) == 0) {
+        if (dActor_c::FindWithActorID(ACTOR_HM_BASKET, 0) == 0) {
             MarkForDestruction();
         }
         break;
@@ -740,7 +764,7 @@ int daMky_c::St_ThiefEaten_Main() {
             if (this->mHasSpawnedCap != 0) {
                 ::dActor_c *a = ::dActor_c::FindWithID(this->mCapUniqueID);
                 a->mEatingPlayer = mPlayer;
-                a->mFlags |= 0x40000;
+                a->mFlags |= MFLAG_YOSHI_MOUTH_B;
             }
             this->mSubState++;
         } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
@@ -769,7 +793,7 @@ int daMky_c::St_ThiefEaten_Main() {
     case 3: {
         if (IsFlagSet(this, 0x80000)) {
             if (this->mHasSpawnedCap != 0) {
-                Spawn(0x10d, (this->mCapPlayerNo << 8) | 5, this->mPlayer->mPos, 0, this->mAreaId,
+                Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | 5, this->mPlayer->mPos, 0, this->mAreaId,
                       -1);
                 ((fBase_c *)::dActor_c::FindWithID(this->mCapUniqueID))->MarkForDestruction();
                 this->mCapUniqueID = 0;
@@ -937,7 +961,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
                 void *spawned;
                 this->mCapPlayerNo = p->param1;
                 msg = this->mAreaId;
-                spawned = Spawn(0x10d, (this->mCapPlayerNo << 8) | 2, this->mPos, 0, msg, -1);
+                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | 2, this->mPos, 0, msg, -1);
                 this->mCapUniqueID = ((dActor_c *)spawned)->uniqueID;
             }
         } else {
@@ -1305,7 +1329,7 @@ s32 daMky_c::Behavior()
             if (cp < 3) {
                 dActor_c *spawned;
                 mCapPlayerNo = cp;
-                spawned = Spawn(0x10d, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
+                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
                 mCapUniqueID = spawned->uniqueID;
                 mHasSpawnedCap = 1;
                 ChangeState(1);
@@ -1335,7 +1359,7 @@ s32 daMky_c::InitResources()
         return 0;
     mAnmModel.SetAnim((BCA_File *)gMonkeyWait1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mdCcAc_c.Init(this, 0x28000, 0x64000, 0x800004, 0x49000);
+    mdCcAc_c.Init(this, 0x28000, 0x64000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, CC_GRAB | CC_YOSHI_TONGUE | CC_FIRE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
@@ -1354,7 +1378,7 @@ s32 daMky_c::InitResources()
             if (player->param1 < 3) {
                 dActor_c *spawned;
                 mCapPlayerNo = player->param1;
-                spawned = Spawn(0x10d, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
+                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
                 mCapUniqueID = spawned->uniqueID;
                 mHasSpawnedCap = 1;
                 ChangeState(1);

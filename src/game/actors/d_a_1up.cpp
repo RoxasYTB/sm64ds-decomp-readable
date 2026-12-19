@@ -93,6 +93,17 @@
 #include "math/MtxStack.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_COLLECTABLE = 0x100000
+};
+
 /* Actor IDs, from the profile ids in symbols/actor_debug_names.tsv: 276 and
    277 are this class's two profiles, 331 is the 1UP logo it spawns. */
 enum {
@@ -165,7 +176,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -950,7 +961,7 @@ void da1up_c::OnPendingDestroy()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1055,16 +1066,16 @@ int da1up_c::InitResources() {
         return 0;
 
     if (mMushroomType == 6 || mMushroomType == 8 || (unsigned int)(mMushroomType - 0xb) <= 1) {
-        mdCcAc_c.Init(this, 0x64000, 0x40000, 0x100002, 0);
+        mdCcAc_c.Init(this, 0x64000, 0x40000, CC_CHAR_MOVE | CC_COLLECTABLE, 0);
         if ((unsigned int)(mMushroomType - 0xb) <= 1) {
             mdCcAc_c.vulnFlags |= CC_VULN_YOSHI_TONGUE;
         }
     } else {
         isMega = (actorID == ACTOR_SCALEUP_KINOKO);
         if (isMega) {
-            mdCcAc_c.Init(this, 0x41000, 0x41000, 0x100002, 0);
+            mdCcAc_c.Init(this, 0x41000, 0x41000, CC_CHAR_MOVE | CC_COLLECTABLE, 0);
         } else {
-            mdCcAc_c.Init(this, 0x32000, 0x32000, 0x100002, 0);
+            mdCcAc_c.Init(this, 0x32000, 0x32000, CC_CHAR_MOVE | CC_COLLECTABLE, 0);
         }
     }
 

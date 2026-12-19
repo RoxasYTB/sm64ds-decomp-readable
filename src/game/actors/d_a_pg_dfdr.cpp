@@ -46,6 +46,12 @@ enum daPgDfdr_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
 struct BMD_File;
 struct BTP_File;
 
@@ -121,7 +127,7 @@ s32 daPgDfdr_c::InitResources() {
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mdCcAc_c.Init(this, 0x82000, 0xc8000, 0x800004, 0);
+    mdCcAc_c.Init(this, 0x82000, 0xc8000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
     SetState(kStateWalk);
 
     pos.x = mPos.x;

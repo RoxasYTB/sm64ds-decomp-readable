@@ -31,13 +31,18 @@
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 extern Quaternion gIdentityQuaternion; /* identity */
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
  * off screen. This int-returning predicate is what makes the ROM
  * materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* No source here: both destructor variants come from the ONE

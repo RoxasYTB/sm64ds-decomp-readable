@@ -41,6 +41,11 @@ enum daObjCtMecha04_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 enum {
     ACTOR_CT_MECHA04L = 0x6f,
     ACTOR_CT_MECHA04S = 0x70,
@@ -70,7 +75,7 @@ extern const int sCtMecha04BeltSpeeds[4] = {
 
 /* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsLargeBelt(dActor_c *actor) {

@@ -39,6 +39,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjMaruta_c_ActorId {
     ACTOR_HM_MARUTA = 102,
@@ -122,7 +127,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
 
     if (UpdateKillByMegaChar(-0x1500, 0, 0, 0) != 0)
         return 1;
-    if ((int)((mFlags & 8) != 0) != 0)
+    if ((int)((mFlags & MFLAG_OFF_SCREEN) != 0) != 0)
         return 1;
 
     if (mHitByPlayer == 0) {

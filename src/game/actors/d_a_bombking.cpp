@@ -39,6 +39,23 @@
 #include "ParticleIds.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_GRAB = 0x1000,
+    CC_EGG = 0x2000,
+    CC_EXPLOSION = 0x4000,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_BOMBHEI = 206
+};
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -156,7 +173,7 @@ int daBombking_c::CheckKnockbackHit() {
     unsigned int v = this->mdCcAcPos_c2.otherOwner;
     if (v == 0) return 0;
     if (dActor_c::FindWithID(v) == 0) return 0;
-    if ((this->mdCcAcPos_c2.hitFlags & 0x4000) == 0) return 0;
+    if ((this->mdCcAcPos_c2.hitFlags & CC_EXPLOSION) == 0) return 0;
     KingBobOmb_SetState(sKnockbackState);
     return 1;
 }
@@ -415,7 +432,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -855,7 +872,7 @@ int daBombking_c::TickHeldByPlayer() {
         if (IsFlagSet(this, 0x400))
             this->mPrevAngle.y = this->mHeldActor->mAngle.y;
         this->mAngle.y = this->mPrevAngle.y;
-        this->mdCcAcPos_c.flags &= ~2;
+        this->mdCcAcPos_c.flags &= ~CC_CHAR_MOVE;
         KingBobOmb_SetState(&sThrownState);
         daPly_c *p = this->mHeldActor;
         if (p != 0 && p->param1 == 2) {
@@ -869,7 +886,7 @@ int daBombking_c::TickHeldByPlayer() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterHeldByPlayer() {
-    this->mdCcAcPos_c.flags |= 2;
+    this->mdCcAcPos_c.flags |= CC_CHAR_MOVE;
     this->mVertAccel = 0;
     this->mHorzSpeed = 0;
     this->mActionStep = 0;
@@ -963,7 +980,7 @@ int daBombking_c::EnterThrowBomb() {
 
     for (i = 0; i < this->mPhase; i++) {
         if (this->mSpawnedId[i] == 0) {
-            r = (int)dActor_c::Spawn(0xce, 2, this->mThrowPos, 0, this->mAreaId, -1);
+            r = (int)dActor_c::Spawn(ACTOR_BOMBHEI, 2, this->mThrowPos, 0, this->mAreaId, -1);
             if (r != 0) {
                 this->mSpawnedId[i] = ((dActor_c *)r)->uniqueID;
                 this->mSpawnSlot = i;
@@ -1019,11 +1036,11 @@ int daBombking_c::TickChase() {
         if (id != 0) {
             a = dActor_c::FindWithID(id);
             if (a != 0) {
-                isType = (a->actorID == 0xbf);
+                isType = (a->actorID == ACTOR_PLAYER);
                 if (isType != 0) {
                     daPly_c *player = static_cast<daPly_c *>(a);
                     if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > 0x2800) {
-                        if ((this->mdCcAcPos_c2.hitFlags & 0x1000) != 0) {
+                        if ((this->mdCcAcPos_c2.hitFlags & CC_GRAB) != 0) {
                             this->mFlags |= 0x80;
                             if (player->TryGrab(*this) != 0) {
                                 this->mHeldActor = player;
@@ -1469,11 +1486,11 @@ int daBombking_c::InitResources()
     v0.x = sCollisionSphereOffset.x;
     v0.y = sCollisionSphereOffset.y;
     v0.z = sCollisionSphereOffset.z;
-    mdCcAcPos_c.Init(this, v0, 0x78000, 0xc8000, 0x200004, 0x206000);
+    mdCcAcPos_c.Init(this, v0, 0x78000, 0xc8000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_EGG | CC_EXPLOSION | CC_ENEMY);
     v1.x = sCollisionSphereOffset.x;
     v1.y = sCollisionSphereOffset.y;
     v1.z = sCollisionSphereOffset.z;
-    mdCcAcPos_c2.Init(this, v1, 0xc8000, 0xc8000, 0x200000, 0x207000);
+    mdCcAcPos_c2.Init(this, v1, 0xc8000, 0xc8000, CC_ENEMY, CC_GRAB | CC_EGG | CC_EXPLOSION | CC_ENEMY);
     unk_498 = 0x1f;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

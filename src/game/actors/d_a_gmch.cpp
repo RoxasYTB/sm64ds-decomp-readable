@@ -44,6 +44,16 @@ enum daGmch_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_ENEMY = 0x200000
+};
+
 /* Actor ids are from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_PLAYER = 191
@@ -292,7 +302,7 @@ void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* Both model matrices are edited through the shared scratch matrix
@@ -357,7 +367,7 @@ int daGmch_c::EnterState8()
     extern AnimFile gGamaguchiWalkAnimationFile;
 
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mTimer = 45;
@@ -525,7 +535,7 @@ int daGmch_c::UpdateState4()
 {
     mAnmModel.Advance();
     if (mAnmModel.Finished()) {
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
         SetState(mNextState);
     }
     CheckPlayerContact();
@@ -577,7 +587,7 @@ int daGmch_c::EnterState3()
     extern AnimFile gGamaguchiJumpAnimationFile;
     extern int gActorRng[];
 
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mAnmModel.currFrame = 0;
     mAngle.y = (short)RandomIntInternal(gActorRng);
@@ -645,7 +655,7 @@ int daGmch_c::UpdateState0()
     switch (mPhase) {
     case 0:
         if (ApproachLinear2(mState, 1, 2) != 0) {
-            mdCcAc_c.Init(this, 0x4b000, 0x73000, 0x200000, 0);
+            mdCcAc_c.Init(this, 0x4b000, 0x73000, CC_ENEMY, 0);
             mFlags &= ~0x10000000;
             mPhase++;
         }
@@ -659,7 +669,7 @@ int daGmch_c::UpdateState0()
         break;
     case 2:
         if (ApproachLinear2(mState, 0x1f, 2) != 0) {
-            mdCcAc_c.Init(this, 0x4b000, 0x73000, 0x200000, 0x6eff0);
+            mdCcAc_c.Init(this, 0x4b000, 0x73000, CC_ENEMY, 0x6eff0);
             SetState(3);
         }
         break;
@@ -779,7 +789,7 @@ int daGmch_c::InitResources()
         dExtFrameCtrl_c::LoadFile(*sGamaguchiAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x4b000, 0x73000, 0x200000, 0x6eff0);
+    mdCcAc_c.Init(this, 0x4b000, 0x73000, CC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x4b000, 0x4b000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     SetState(0);

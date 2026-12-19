@@ -71,6 +71,12 @@ enum daHanachan_c_AssetId {
 #include "CLPS.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
 extern daHanachan_c::State sHanachanStates[];
 
 extern "C" {
@@ -316,7 +322,7 @@ void daHanachan_c::StateDamageInit() {
     mParticle = 0;
     for (int i = 0; i < 5; i++) {
         mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, 0x40000000, 0x1000, 0);
-        mdCc_cs1[i].flags |= 4;
+        mdCc_cs1[i].flags |= CC_CHAR_PROJECTILE;
     }
     if (mHealth > 1)
         mHealth--;
@@ -448,7 +454,7 @@ void daHanachan_c::StateMoveStartMain() {
 void daHanachan_c::StateMoveStartInit() {
     int i;
     for (i = 0; i < 5; i++)
-        mdCc_cs1[i].flags &= ~4;
+        mdCc_cs1[i].flags &= ~CC_CHAR_PROJECTILE;
     mStateTimer = 0;
     mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, 0x40000000, 0x1000, 0);
     mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, 0x40000000, 0x1000, 0);
@@ -1029,7 +1035,7 @@ int daHanachan_c::InitResources() {
         ((daHanachan_c *)posRow)->mSegmentScale[0].z = 0x1000;
         radius = sSegmentClipRadius[i];
         cyl1->Init(this, *segPos, radius + 0xA000, cyl1Height, cyl1Flags, 0x26FE0);
-        cyl2->Init(this, *segPos, radius, cyl2Height, 0x200004, 0x26FE0);
+        cyl2->Init(this, *segPos, radius, cyl2Height, CC_CHAR_PROJECTILE | CC_ENEMY, 0x26FE0);
         texRow += 0x14;
         animRow++;
         cyl1++;

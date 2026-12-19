@@ -52,6 +52,28 @@ enum daMip_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_GRAB = 0x1000,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_COLLECTABLE = 0x100000,
+    CC_ENEMY = 0x200000,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_OBJ_MIP_KEY = 229
+};
+
 /* ground probe / collision */
 int SurfaceInfo_TestFlag0x20(int *);
 
@@ -126,11 +148,11 @@ extern int sGlowingRabbitsFound;
  * sits in Yoshi's mouth. These int-returning predicates are what make the
  * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 flag) {
@@ -180,11 +202,11 @@ void daMip_c::UpdateGrab()
     if (o == 0) return;
     if (!IsPlayerActor(o))
         return;
-    if ((mdCcAc_c.hitFlags & 0x1000) == 0) return;
+    if ((mdCcAc_c.hitFlags & CC_GRAB) == 0) return;
     if (o->TryGrab(*this) == 0)
         return;
     mTalkingPlayer = o;
-    mdCcAc_c.flags |= 2;
+    mdCcAc_c.flags |= CC_CHAR_MOVE;
     if (mCatchState == 0) {
         SetState(&sCaughtState);
     } else {
@@ -333,7 +355,7 @@ int daMip_c::StateReleasedMain()
             /* obj is known non-null here; the ROM still re-tests it. */
             if (a && obj != 0)
                 mPrevAngle.y = obj->mAngle.y;
-            mdCcAc_c.flags = mdCcAc_c.flags & ~2;
+            mdCcAc_c.flags = mdCcAc_c.flags & ~CC_CHAR_MOVE;
             mTalkingPlayer = 0;
         }
         if (!IsFlagSet(this, 0x100))
@@ -376,10 +398,10 @@ int daMip_c::StateReleasedInit()
 
     mVertAccel = -0x1000;
     mCatchState = 1;
-    mdCcAc_c.vulnFlags &= ~0x1000;
+    mdCcAc_c.vulnFlags &= ~CC_GRAB;
     mdCcAc_c.flags |= 0x4000000;
     mdCcAc_c.radius = 0x78000;
-    mdCcAc_c.vulnFlags &= ~0x8000;
+    mdCcAc_c.vulnFlags &= ~CC_YOSHI_TONGUE;
     mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -505,14 +527,14 @@ int daMip_c::StateCaughtMain()
     }
 
     pl->DropActor();
-    mdCcAc_c.flags = mdCcAc_c.flags & ~2;
+    mdCcAc_c.flags = mdCcAc_c.flags & ~CC_CHAR_MOVE;
     mHorzSpeed = 0;
 
     if (mRabbitId == 7) {
         pos7 = mPos;
         pos7.y += 0x32000;
         {
-            dActor_c *spawned = dActor_c::Spawn(0xe5, mRabbitId, pos7, &mAngle, mAreaId, -1);
+            dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MIP_KEY, mRabbitId, pos7, &mAngle, mAreaId, -1);
             if (spawned != 0)
                 ((daObj_Mip_Key_c *)spawned)->mMipUniqueId = uniqueID;
         }
@@ -534,7 +556,7 @@ int daMip_c::StateCaughtMain()
             }
             posR.y += 0x32000;
             {
-                dActor_c *spawned = dActor_c::Spawn(0xe5, param, posR, 0, mAreaId, -1);
+                dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MIP_KEY, param, posR, 0, mAreaId, -1);
                 if (spawned != 0)
                     ((daObj_Mip_Key_c *)spawned)->mMipUniqueId = uniqueID;
             }
@@ -1242,7 +1264,7 @@ int daMip_c::InitResources()
 
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x50000, 0x64000, 0xb00004, 0x9000);
+    mdCcAc_c.Init(this, 0x50000, 0x64000, CC_CHAR_PROJECTILE | CC_COLLECTABLE | CC_ENEMY | CC_PLAYER_INTERACT, CC_GRAB | CC_YOSHI_TONGUE);
     mTalkingPlayer = 0;
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);

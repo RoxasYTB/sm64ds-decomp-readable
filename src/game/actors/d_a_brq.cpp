@@ -31,6 +31,24 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_MEGA_CHAR = 0x10,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 extern signed char gCurrentSublevel;
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -62,7 +80,7 @@ Vector3 sBrqCylinderOffset(0, -0x28000, 0);
 /* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
  * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 daBrq_c *daBrq_c_classInit() {
@@ -133,7 +151,7 @@ int daBrq_c::InitResources() {
         SetRanges(0, 0x2c1000, 0x1000000, 0xa28000);
     }
 
-    mdCcAcPos_c.Init(this, sBrqCylinderOffset, 0x2d000, 0x50000, 0x200002, 0x8000);
+    mdCcAcPos_c.Init(this, sBrqCylinderOffset, 0x2d000, 0x50000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
 
     mVertAccel = 0;
@@ -274,7 +292,7 @@ s32 daBrq_c::UpdateActiveState() {
 
 s32 daBrq_c::EnterDefeatedState() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mPos.x = mOrbitCenter.x;
@@ -357,7 +375,7 @@ s32 daBrq_c::HandlePlayerCollision() {
     if (player->mIsVanish != 0)
         return 0;
 
-    if (mdCcAcPos_c.hitFlags & 0x10) {
+    if (mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();

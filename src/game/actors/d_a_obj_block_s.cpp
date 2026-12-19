@@ -132,6 +132,16 @@ void RunningSlidingDustAt(s32, s32, s32);
 int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
 #include "sound_data.h"
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_EGG = 0x2000,
+    CC_ENEMY = 0x200000,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
 int Slope_GetSlideLossFactor(int x);
 
 extern "C" int ApproachAsymptoticMinStep(int *dst, int a, int b, int c, int d);
@@ -254,7 +264,7 @@ void daObjBlockS_c::EnterInMouth() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
     mHorzSpeed = 0;
-    mdCcAcPos_c1.flags &= ~0x2000;
+    mdCcAcPos_c1.flags &= ~CC_EGG;
 }
 
 /* STATE_BOUNCING, update. Moves the crate (UpdatePos, then the
@@ -309,7 +319,7 @@ void daObjBlockS_c::EnterBouncing() {
     mHorzSpeed = mBounceCount * 0x5000;
     mEatingPlayer = 0;
     mHoldingPlayer = 0;
-    mdCcAcPos_c1.flags &= ~0x2000;
+    mdCcAcPos_c1.flags &= ~CC_EGG;
 }
 
 /* STATE_SPIT_OUT, update. The same frame as STATE_THROWN's: move, run the
@@ -378,7 +388,7 @@ void daObjBlockS_c::EnterSpitOut() {
     mSpeed.y = 0xf000;
     mPrevHolder = mEatingPlayer;
     mEatingPlayer = 0;
-    mdCcAcPos_c1.flags |= 0x2000;
+    mdCcAcPos_c1.flags |= CC_EGG;
 }
 
 /* STATE_THROWN, update. The same frame as STATE_SPIT_OUT's: move, run the
@@ -442,7 +452,7 @@ void daObjBlockS_c::EnterThrown() {
     mPrevHolder = mHoldingPlayer;
     mHoldingPlayer = 0;
 
-    mdCcAcPos_c1.flags |= 0x2000;
+    mdCcAcPos_c1.flags |= CC_EGG;
 }
 
 /* STATE_CARRIED, update. Runs the collision step, and kills the crate (after
@@ -496,7 +506,7 @@ void daObjBlockS_c::UpdateCarried() {
  * 0x2000 on the first cylinder and zeroes the sink offset and target. */
 void daObjBlockS_c::EnterCarried() {
     mHorzSpeed = 0;
-    mdCcAcPos_c1.flags &= ~0x2000;
+    mdCcAcPos_c1.flags &= ~CC_EGG;
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
 }
@@ -632,12 +642,12 @@ void daObjBlockS_c::ResetToHome() {
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    mdCcAcPos_c1.Init(this, a1, 0x3c000, 0x6e000, 0x200002, 0x4d390);
+    mdCcAcPos_c1.Init(this, a1, 0x3c000, 0x6e000, CC_CHAR_MOVE | CC_ENEMY, 0x4d390);
 
     a2.x = zero.x;
     a2.y = zero.y;
     a2.z = zero.z;
-    mdCcAcPos_c2.Init(this, a2, 0x3c000, 0x1e000, 0x800004, 0);
+    mdCcAcPos_c2.Init(this, a2, 0x3c000, 0x1e000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
 }
 
 /* Pays out three coins at the crate's position (spread argument 15 units, 0xf000;
@@ -657,11 +667,11 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* Reacts to what touched the crate, from the first cylinder's hit state.
@@ -878,7 +888,7 @@ int daObjBlockS_c::UpdateFloorContact() {
     ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, 0x800);
 
     if ((mFloorNormal.y | mHorzSpeed) == 0) {
-        mdCcAcPos_c1.flags &= ~0x2000;
+        mdCcAcPos_c1.flags &= ~CC_EGG;
         return 0;
     }
 

@@ -33,6 +33,12 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_COLLECTABLE = 0x100000
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjAbuku_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -51,7 +57,7 @@ extern "C" SpawnInfo<daObjAbuku_c> g_profile_OBJ_ABUKU = {
 
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::InitResources() {
-    mdCcAc_c.Init(this, 0x96000, 0x96000, 0x100002, 0);
+    mdCcAc_c.Init(this, 0x96000, 0x96000, CC_CHAR_MOVE | CC_COLLECTABLE, 0);
     mLifeTimer = 300;
     return 1;
 }

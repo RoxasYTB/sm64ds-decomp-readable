@@ -58,6 +58,18 @@ enum d_a_cnn_AssetId { ASSET_HOUDAI_BMD = 0x045e };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_DISABLED = 0x1,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1
+};
+
 typedef void (daCnn_c::*State)();
 
 /* The two models the water bomb loads (d_a_wbm.cpp defines
@@ -131,14 +143,14 @@ int daCnn_c::InitResources() {
         mTargetAngleY = mAngle.y;
         mState = 0;
         PickNextAim();
-        mdCcAc_c.Init(this, 0xa0000, 0x12c000, 0x800004, 0);
+        mdCcAc_c.Init(this, 0xa0000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
     } else {
         mPos.y -= 0x190000;
         mTargetAngleY = mAngle.z;
         mTargetPitch = 0x2000;
         mState = 2;
-        mFlags &= ~1;
-        mdCcAc_c.Init(this, 0x50000, 0x12c000, 0x800004, 0);
+        mFlags &= ~MFLAG_CLIP_BEHAVIOR;
+        mdCcAc_c.Init(this, 0x50000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
     }
 
     dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
@@ -355,7 +367,7 @@ void daCnn_c::StateWaitForRider() {
         mState = 3;
         mLoadStep = 0;
         mPlayer = player;
-        mdCcAc_c.flags |= 1;
+        mdCcAc_c.flags |= CC_DISABLED;
         Sound::PlayBank3(NCS_SE_SCT_THO_SET0, mCamSpacePos);
     }
 }
@@ -458,7 +470,7 @@ void daCnn_c::StateLoad() {
         if (mPos.y > mSpawnPos.y - 0x190000)
             break;
         mState = 2;
-        mdCcAc_c.flags &= ~1;
+        mdCcAc_c.flags &= ~CC_DISABLED;
         mPos.y = mSpawnPos.y - 0x190000;
         mPlayer = 0;
         mAngle.y = mHomeAngleY;

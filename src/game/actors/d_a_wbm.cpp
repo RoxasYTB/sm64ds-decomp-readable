@@ -55,6 +55,13 @@ enum daWbm_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_EXPLOSION = 0x4000,
+    CC_ENEMY = 0x200000
+};
+
 typedef void (daWbm_c::*State)();
 
 /* Actor ids are from symbols/actor_debug_names.tsv. */
@@ -135,7 +142,7 @@ int daWbm_c::InitResources()
             mScale.x = 0x800;
             mScale.y = 0x800;
             mScale.z = 0x800;
-            mdCcAc_c.Init(this, 0x14000, 0x28000, 0x200004, 0);
+            mdCcAc_c.Init(this, 0x14000, 0x28000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
             mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
         }
         else
@@ -143,7 +150,7 @@ int daWbm_c::InitResources()
             mScale.x = 0x1000;
             mScale.y = 0x1000;
             mScale.z = 0x1000;
-            mdCcAc_c.Init(this, 0x28000, 0x50000, 0x204004, 0);
+            mdCcAc_c.Init(this, 0x28000, 0x50000, CC_CHAR_PROJECTILE | CC_EXPLOSION | CC_ENEMY, 0);
             mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
         }
     }

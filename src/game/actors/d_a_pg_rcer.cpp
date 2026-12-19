@@ -28,6 +28,12 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_PLAYER_INTERACT = 0x800000
+};
+
 extern "C" {
 
 extern unsigned char gMsgChoiceResult;                /* talk-script choice */
@@ -120,14 +126,14 @@ int daPgRcer_c::InitResources()
         return 0;
 
     if (NumStars() == 0x96) {
-        mdCcAc_c.Init(this, 0xd0000, 0x12c000, 0x800004, 0);
+        mdCcAc_c.Init(this, 0xd0000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
         mScale.x = 0x1999;
         mScale.y = 0x1000;
         mScale.z = 0x1999;
         mWithMeshClsn.Init(this, 0xd0000, 0xd0000, 0, 0);
         SetRanges(0xf0000, 0xf0000, 0x1c20000, 0x1c20000);
     } else {
-        mdCcAc_c.Init(this, 0x82000, 0x12c000, 0x800004, 0);
+        mdCcAc_c.Init(this, 0x82000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;

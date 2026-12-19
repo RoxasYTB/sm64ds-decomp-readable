@@ -45,6 +45,23 @@
 
 #pragma defer_codegen off
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_MEGA_CHAR = 0x10,
+    CC_ENEMY = 0x200000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 /* The BCA gTgzWalkAnimFile has loaded. */
 #define TGZ_BCA (gTgzWalkAnimFile.filePtr)
 
@@ -207,11 +224,11 @@ void daTgz_c::HandlePlayerCollision() {
     if (player == 0)
         return;
 
-    b = (player->actorID == 0xbf);
+    b = (player->actorID == ACTOR_PLAYER);
     if (b == 0)
         return;
 
-    b = ((this->mFlags & 0x20000) != 0);
+    b = ((this->mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
         this->SetState(3);
         return;
@@ -227,7 +244,7 @@ void daTgz_c::HandlePlayerCollision() {
         return;
     }
 
-    if (this->mdCcAc_c.hitFlags & 0x10) {
+    if (this->mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         player->IncMegaKillCount();
         this->SetState(5);
@@ -247,11 +264,11 @@ void daTgz_c::HandlePlayerCollision() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 /* Hit response during the spin. Mega sets the heading away from the player
@@ -321,7 +338,7 @@ void daTgz_c::UpdateModelMatrix() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 void daTgz_c::UpdateMatrixAndShadow() {
@@ -742,7 +759,7 @@ int daTgz_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, 0, 0x1000, 0);
     if (!mShadowModel.InitCylinder())
         return 0;
-    mdCcAc_c.Init(this, 0x2d000, 0x3c000, 0x200000, 0x4a3d0);
+    mdCcAc_c.Init(this, 0x2d000, 0x3c000, CC_ENEMY, 0x4a3d0);
     mWithMeshClsn.Init(this, 0x2d000, 0, &mPrevAngle, &mAngle);
     mScale.x = 0x1000;
     mScale.y = 0x1000;

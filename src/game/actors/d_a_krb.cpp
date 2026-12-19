@@ -81,6 +81,20 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_RENDER = 0x2,
+    MFLAG_OFF_SCREEN = 0x8,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_DISABLED = 0x1,
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
 /* 25000.0: the distance kept while there is nothing to chase. */
 #define KRB_NO_TARGET_DIST 0x61a8000
 
@@ -188,11 +202,11 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* Per-frame upkeep of mChaseRadius (how close the player must be to be
@@ -592,7 +606,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
             mDeathState = daKrb_c::DEATH_HIT_20000;
             KillByAttack((dActor_c *)actor, &mWithMeshClsn);
             mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-            mdCcAc_c.flags |= 1;
+            mdCcAc_c.flags |= CC_DISABLED;
             return 1;
         }
 
@@ -642,7 +656,7 @@ void daKrb_c::BeginJump() {
     mHorzSpeed = 0;
     mSpeed.y = sJumpSpeedByType[mGoombaType];
     mWithMeshClsn.ClearGroundFlag();
-    mdCcAc_c.flags |= 4;
+    mdCcAc_c.flags |= CC_CHAR_PROJECTILE;
 }
 
 /* Choose what the Goomba is heading for. Sets mClosestPlayer, mDistToPlayer
@@ -819,7 +833,7 @@ void daKrb_c::ReactToCollision() {
             if (flags & HIT_UNLISTED_20000) {
                 mDeathState = daKrb_c::DEATH_HIT_20000;
                 mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-                mdCcAc_c.flags |= 1;
+                mdCcAc_c.flags |= CC_DISABLED;
             } else if (flags & (HIT_EGG | HIT_DIVE)) {
                 mDeathState = daKrb_c::DEATH_DIVE_OR_EGG;
                 mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
@@ -1092,7 +1106,7 @@ void daKrb_c::ActTumble() {
         mDeathState = daKrb_c::DEATH_HIT_20000;
         KillByAttack((dActor_c *)a, &mWithMeshClsn);
         mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-        mdCcAc_c.flags |= 1;
+        mdCcAc_c.flags |= CC_DISABLED;
     }
     mEatenByYoshi = 0;
 }
@@ -1114,7 +1128,7 @@ void daKrb_c::ActJump() {
     }
     if (mWithMeshClsn.IsOnGround()) {
         mState = STATE_WALK;
-        mdCcAc_c.flags &= ~4;
+        mdCcAc_c.flags &= ~CC_CHAR_PROJECTILE;
     } else {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
     }
@@ -1476,7 +1490,7 @@ void daKrb_c::OnPendingDestroy()
  * the draw and restored afterwards. */
 int daKrb_c::Render()
 {
-    int locked = (mFlags & 0x40000) != 0;
+    int locked = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (locked || mIsDormant != 0) return 1;
 
     Vector3 backup = mScale;
@@ -1725,7 +1739,7 @@ int daKrb_c::InitResources() {
             if (IsActorID(this, ACTOR_KURIBO)) {
                 if (param1 == 0xeeee || param1 == 0xeeef) {
                     mGoombaType = GOOMBA_KING_MINION;
-                    mFlags &= ~2;
+                    mFlags &= ~MFLAG_CLIP_RENDER;
                     if (param1 == 0xeeee)
                         mCoinType = COIN_NONE;
                 } else {
@@ -1744,7 +1758,7 @@ int daKrb_c::InitResources() {
         mScale.y = scale;
         mScale.z = scale;
     }
-    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], 0x200000, 0xa6efe0);
+    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], CC_ENEMY, 0xa6efe0);
 
     if (mGoombaType == GOOMBA_LARGE)
         mdCcAc_c.vulnFlags &= ~HIT_YOSHI_TONGUE;

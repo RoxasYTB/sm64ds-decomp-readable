@@ -50,6 +50,12 @@ enum daMoray_c_AssetId {
 
 #pragma defer_codegen off
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_ENEMY = 0x200000
+};
+
 enum {
     ACTOR_PLAYER = 191,
     ACTOR_STAR = 178,
@@ -660,11 +666,11 @@ s32 daMoray_c::InitResources()
     cylOffset1.x = sMorayCylinderOffset.x;
     cylOffset1.y = sMorayCylinderOffset.y;
     cylOffset1.z = sMorayCylinderOffset.z;
-    mdCcAcPos_c1.Init(this, cylOffset1, 0x32000, 0x50000, 0x200004, 0);
+    mdCcAcPos_c1.Init(this, cylOffset1, 0x32000, 0x50000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
     cylOffset2.x = sMorayCylinderOffset.x;
     cylOffset2.y = sMorayCylinderOffset.y;
     cylOffset2.z = sMorayCylinderOffset.z;
-    mdCcAcPos_c2.Init(this, cylOffset2, 0x32000, 0x50000, 0x200000, 0);
+    mdCcAcPos_c2.Init(this, cylOffset2, 0x32000, 0x50000, CC_ENEMY, 0);
 
     /* Second bind is unused. Dropping the constructor and FromID shrinks
        InitResources by 0x14, so the ROM really does call them. */

@@ -79,6 +79,16 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_MEGA_CHAR = 0x10,
+    CC_EGG = 0x2000,
+    CC_EXPLOSION = 0x4000,
+    CC_ENEMY = 0x200000
+};
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -683,8 +693,8 @@ int daWanwan2_c::InitResources()
         offset.x = sContactBodyOffset[0];
         offset.y = sContactBodyOffset[1];
         offset.z = sContactBodyOffset[2];
-        mdCcAcPos_c.Init(this, offset, 0xaa000, 0x140000, 0x200004,
-                         0x6010); /* radius 170, height 320 units */
+        mdCcAcPos_c.Init(this, offset, 0xaa000, 0x140000, CC_CHAR_PROJECTILE | CC_ENEMY,
+                         CC_MEGA_CHAR | CC_EGG | CC_EXPLOSION); /* radius 170, height 320 units */
     }
 
     unk_6c9 = 0x1f;

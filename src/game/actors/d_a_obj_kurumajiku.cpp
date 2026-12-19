@@ -19,6 +19,11 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 typedef char AxleResources_size_must_be_0x0c[sizeof(daObjKurumajiku_c::Resources) == 0x0c ? 1 : -1];
 
 /* The four rider mount offsets, one per cart: +-0x190000 on y and on x,
@@ -84,7 +89,7 @@ s32 daObjKurumajiku_c::Behavior() {
     Vector3 res;
     mAngle.z += 0x100;
     // Widening the comparison to int preserves the retail branch sequence.
-    int suppressed = (mFlags & 8) != 0;
+    int suppressed = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (suppressed)
         return 1;
     for (i = 0; i < 4; i++) {

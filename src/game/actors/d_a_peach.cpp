@@ -22,6 +22,11 @@
 #include "SpawnInfo.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 struct BMD_File;
 struct Vector3_16;
 
@@ -259,7 +264,7 @@ int daPeach_c::InitState1() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* The same liveness question IsTouchingPlayer asks, written out here

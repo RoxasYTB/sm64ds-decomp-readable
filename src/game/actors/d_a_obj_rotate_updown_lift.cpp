@@ -62,6 +62,12 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_RENDER = 0x2,
+    MFLAG_OFF_SCREEN = 0x8
+};
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjRotateUpdownLift_c_ActorId {
     ACTOR_UPDOWN_LIFT = 29,
@@ -182,7 +188,7 @@ daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Put a killed lift back on its spawn node. The watcher calls this. */
@@ -467,7 +473,7 @@ int daObjRotateUpdownLift_c::InitResources()
     void *kcl;
 
     if (param1 == 0xffff) {
-        mFlags &= ~2;
+        mFlags &= ~MFLAG_CLIP_RENDER;
         SetRanges(0, 0x1000, 0, 0);
         return 1;
     }
@@ -490,7 +496,7 @@ int daObjRotateUpdownLift_c::InitResources()
     if (mWaypointIndex == 2) {
         Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);
         spawnAt.y += sUpdownPaths[mVariant].node[5].y;
-        Spawn(0x1d, 0xffff, spawnAt, 0, mAreaId, -1);
+        Spawn(ACTOR_UPDOWN_LIFT, 0xffff, spawnAt, 0, mAreaId, -1);
     }
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);

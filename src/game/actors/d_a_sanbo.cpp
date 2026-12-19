@@ -58,6 +58,26 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_MEGA_CHAR = 0x10,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_BLUE_COIN = 290,
+    ACTOR_ONIMASU = 309
+};
+
 enum { SANBO_HEAD = 0xf0, SANBO_BODY = 0xf1 };
 
 extern "C" {
@@ -114,7 +134,7 @@ int daSanbo_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, 0x200004, 0x6eff0);
+    mdCcAc_c.Init(this, 0x3c000, 0x78000, CC_CHAR_PROJECTILE | CC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
 
     mVertAccel = -0x2000;
@@ -161,7 +181,7 @@ int daSanbo_c::Behavior()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daSanbo_c::Render()
@@ -321,7 +341,7 @@ int daSanbo_c::UpdateLeader() {
 int daSanbo_c::EnterKnockback() {
 
     if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(0x122, 2, mPos, (Vector3_16 *)0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, (Vector3_16 *)0, mAreaId, -1);
     }
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
@@ -375,7 +395,7 @@ int daSanbo_c::EnterInMouth() {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 int daSanbo_c::UpdateInMouth() {
@@ -421,7 +441,7 @@ int daSanbo_c::EnterMegaKill() {
     int rnd;
 
     if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(0x122, 2, mPos, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, 0, mAreaId, -1);
     }
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     UnlinkSegment();
@@ -511,7 +531,7 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
 #include "decl_Player.h"
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 void daSanbo_c::HandleAttacks() {
@@ -544,7 +564,7 @@ void daSanbo_c::HandleAttacks() {
         UnlinkSegment();
         {
             if (IsActorID(this, SANBO_HEAD))
-                dActor_c::Spawn(0x122, 2, mPos, 0, mAreaId, -1);
+                dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, 0, mAreaId, -1);
         }
         PoofAndDestroy();
         return;
@@ -559,7 +579,7 @@ void daSanbo_c::HandleAttacks() {
         return;
 
     if (mState == 1) {
-        if (IsActorID(other, 0x135)) {
+        if (IsActorID(other, ACTOR_ONIMASU)) {
             radius = mdCcAc_c.radius;
             if (Vec3_HorzDist(&mPos, &other->mPos) < radius + 0x1a9000) {
                 angle = Vec3_HorzAngle(&other->mPos, &mPos);
@@ -601,7 +621,7 @@ void daSanbo_c::HandleAttacks() {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
             ChangeState(2);
-        } else if (mdCcAc_c.hitFlags & 0x10) {
+        } else if (mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
             mHitActor = player;
             player->IncMegaKillCount();
             ChangeState(5);
@@ -646,7 +666,7 @@ void daSanbo_c::HandleAttacks() {
     }
 
     {
-        int inMouth = (mFlags & 0x20000) != 0;
+        int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
         if (inMouth)
             ChangeState(3);
     }

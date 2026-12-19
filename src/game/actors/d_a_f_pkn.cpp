@@ -38,6 +38,14 @@
 
 #pragma defer_codegen off
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_DISABLED = 0x1,
+    CC_CHAR_MOVE = 0x2,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_STAR = 178,
@@ -273,7 +281,7 @@ void daFPkn_c::CheckClsnHits()
             mState = STATE_WAIT;
             mSpinCount = 0xa;
             mSpinSpeed = 0x1f40;
-            mdCcAc_c.flags |= 1;
+            mdCcAc_c.flags |= CC_DISABLED;
             mFlags &= ~0x10000000;
             mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mSuppressDeathReward = 0;
@@ -345,7 +353,7 @@ second:
         mState = STATE_WAIT;
         mSpinCount = 0xa;
         mSpinSpeed = 0x1f40;
-        mdCcAc_c.flags |= 1;
+        mdCcAc_c.flags |= CC_DISABLED;
         mFlags &= ~0x10000000;
         mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mSuppressDeathReward = 0;
@@ -394,14 +402,14 @@ void daFPkn_c::StateGrow()
             if (spawned != 0) {
                 mSuppressDeathReward = 2;
                 spawned->EnterLunge((short)((unsigned int)(mAnmModel.currFrame << 4) >> 16));
-                mdCcAc_c.flags |= 1;
-                mdCcAcPos_c.flags |= 1;
+                mdCcAc_c.flags |= CC_DISABLED;
+                mdCcAcPos_c.flags |= CC_DISABLED;
             }
         } else {
             MarkForDestruction();
         }
     } else {
-        mdCcAc_c.flags |= 1;
+        mdCcAc_c.flags |= CC_DISABLED;
     }
 }
 
@@ -448,7 +456,7 @@ void daFPkn_c::StateSpit()
             SpawnFireball(pos, &mAngle, 0x1e000, 0xa000, 3);
         }
     } else if (mScale > (mMaxScale >> 1)) {
-        mdCcAc_c.flags &= ~1;
+        mdCcAc_c.flags &= ~CC_DISABLED;
         mFlags |= 0x10000000;
     }
 }
@@ -481,7 +489,7 @@ void daFPkn_c::StateWait()
     if (ApproachLinear(mScale, 0, mScaleRate) == 0)
         return;
     mFlags &= ~0x10000000;
-    mdCcAc_c.flags |= 1;
+    mdCcAc_c.flags |= CC_DISABLED;
 
     /* The int flag cmp keeps the ROM's compares; direct tests DIFF. */
     if (mEmerged != 0) {
@@ -699,12 +707,12 @@ int daFPkn_c::InitResources()
 
     mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
 
-    mdCcAc_c.Init(this, 0, 0, 0x200001, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
+    mdCcAc_c.Init(this, 0, 0, CC_DISABLED | CC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
 
     clsnPos.x = 0;
     clsnPos.y = 0;
     clsnPos.z = 0;
-    mdCcAcPos_c.Init(this, clsnPos, 0x4b000, 0x64000, 0x200002, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
+    mdCcAcPos_c.Init(this, clsnPos, 0x4b000, 0x64000, CC_CHAR_MOVE | CC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
 
     mScale = 0;
     mRespawnMode = 0;
@@ -728,7 +736,7 @@ int daFPkn_c::InitResources()
         mMaxScale = 0x800;
         mScaleRate = 0x52;
         mState = STATE_WAIT;
-        mdCcAc_c.vulnFlags |= 0x8000;
+        mdCcAc_c.vulnFlags |= CC_YOSHI_TONGUE;
     } else {
         cmp = (type == ACTOR_PAKUN2);
         if (cmp != 0) {
@@ -756,7 +764,7 @@ int daFPkn_c::InitResources()
 }
 
 s32 daFPkn_c::OnAimedAtWithEgg() {
-    if (mdCcAc_c.flags & 1)
+    if (mdCcAc_c.flags & CC_DISABLED)
         return mScale * 100;
     int reach = mScale * mClsnHeightFactor >> 1;
     int floor = mScale * 100;

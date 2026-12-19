@@ -33,6 +33,11 @@
 #include "daTrsTrap_c.h"
 #include "dBgW.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191
+};
+
 daTrsTrap_c *daTrsTrap_c_classInit_KAIDAN(void) {
     return new daTrsTrap_c();
 }
@@ -54,7 +59,7 @@ void daTrsTrap_c::OnMeshClsnTouch(dBgW *clsn, dActor_c *self, dActor_c *actor) {
 }
 
 void daTrsTrap_c::LatchStandingActor(dActor_c *actor) {
-    int isPlayer = actor->actorID == 0xbf;
+    int isPlayer = actor->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mStandingActor = actor;
 }

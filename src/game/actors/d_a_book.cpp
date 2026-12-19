@@ -43,6 +43,23 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "math/CalcLib.h"
+
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_PROJECTILE = 0x4,
+    CC_PUNCH = 0x40,
+    CC_KICK = 0x80,
+    CC_BREAKDANCE = 0x100,
+    CC_SLIDE_KICK = 0x200,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -227,7 +244,7 @@ int daBook_c::GetHitType() {
         return HIT_NONE;
 
     /* 0x8000 is the Yoshi-tongue hit bit */
-    if ((mdCcAcPos_c.hitFlags & 0x8000) != 0)
+    if ((mdCcAcPos_c.hitFlags & CC_YOSHI_TONGUE) != 0)
         return HIT_NONE;
 
     if (found->mIsVanish != 0) {
@@ -303,7 +320,7 @@ void daBook_c::UpdateSwitchBook() {
             return;
         mPos.z = mHomePosZ - 0x28000;
         mState = STATE_SWITCH_READY;
-        mdCcAcPos_c.flags &= ~1;
+        mdCcAcPos_c.flags &= ~HIT_ATTACKED;
         return;
     }
     case STATE_SWITCH_READY: {
@@ -312,7 +329,7 @@ void daBook_c::UpdateSwitchBook() {
         if (GetHitType() <= 0)
             return;
         mState = STATE_SWITCH_PUSH;
-        mdCcAcPos_c.flags |= 1;
+        mdCcAcPos_c.flags |= HIT_ATTACKED;
         Sound::PlayBank0(kSfxSwitchPush, mCamSpacePos);
         return;
     }
@@ -368,9 +385,9 @@ void daBook_c::StateYoshiSkid() {
     if (mSpitOutTimer != 0) {
         mSpitOutTimer--;
         if (mSpitOutTimer != 0)
-            mdCcAcPos_c.flags |= 1;
+            mdCcAcPos_c.flags |= HIT_ATTACKED;
         else
-            mdCcAcPos_c.flags &= ~1;
+            mdCcAcPos_c.flags &= ~HIT_ATTACKED;
     }
     ApproachLinear(mSpeed.y, 0, 0x800);
     ApproachLinear(mHorzSpeed, 0, 0x800);
@@ -391,7 +408,7 @@ void daBook_c::StateSpawned() {
     if (mStateTimer >= 3) {
         mState = STATE_FLY;
         mHorzSpeed = kFlightSpeed;
-        mdCcAcPos_c.flags &= ~1;
+        mdCcAcPos_c.flags &= ~HIT_ATTACKED;
         PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
     }
     ApproachLinear(mHorzSpeed, kFlightSpeed, 0x1000);
@@ -620,7 +637,7 @@ int daBookGen_c::CleanupResources() {
 
 int daBook_c::Render() {
     /* mFlags bit 0x40000 is one of the Yoshi-mouth states */
-    bool isHidden = mFlags & 0x40000;
+    bool isHidden = mFlags & MFLAG_YOSHI_MOUTH_B;
     if (isHidden != 0)
         return 1;
 
@@ -714,7 +731,7 @@ int daBook_c::InitResources() {
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mdCcAcPos_c.Init(this, mClsnOffset, 0x19000, 0x32000, 0x200001, 0);
+    mdCcAcPos_c.Init(this, mClsnOffset, 0x19000, 0x32000, HIT_ATTACKED | CC_ENEMY, 0);
 
     mLinkedActorID = 0;
     mTouchedPlayer = 0;
@@ -747,8 +764,8 @@ int daBook_c::InitResources() {
         mKind = KIND_SWITCH_BOOK;
         mState = STATE_SWITCH_WAIT;
         mCoinType = 0;
-        mdCcAcPos_c.flags |= 4;
-        mdCcAcPos_c.vulnFlags |= 0x3c0;
+        mdCcAcPos_c.flags |= CC_CHAR_PROJECTILE;
+        mdCcAcPos_c.vulnFlags |= CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK;
         mScale.x = 0x1000;
         mScale.y = 0x800;
         mScale.z = 0x800;

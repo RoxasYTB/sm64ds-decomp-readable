@@ -46,6 +46,26 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_MEGA_CHAR = 0x10,
+    CC_YOSHI_TONGUE = 0x8000,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_CLIP_BEHAVIOR = 0x1,
+    MFLAG_YOSHI_MOUTH_A = 0x20000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_KERONPA_FIRE = 271
+};
+
 extern int gWaterHeight;
 
 daKrpa_c *daKrpa_c_classInit() {
@@ -87,7 +107,7 @@ int daKrpa_c::InitResources() {
     offset.x = 0;
     offset.y = -0x32000;
     offset.z = 0;
-    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, 0x200002, 0x8000);
+    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
 
     mVertAccel = 0;
@@ -295,7 +315,7 @@ int daKrpa_c::ExecuteSpit() {
         firePos.x = x;
         firePos.z = z;
         firePos.y = y;
-        dActor_c::Spawn(0x10f, 0, firePos, &this->mAngle, this->mAreaId, -1);
+        dActor_c::Spawn(ACTOR_KERONPA_FIRE, 0, firePos, &this->mAngle, this->mAreaId, -1);
         PlayBank3SoundAt(NCS_SE_SCT_SPK_FIRE, &this->mCamSpacePos);
     }
     if (this->mFrameController.cursor == this->mFrameController.count)
@@ -330,7 +350,7 @@ int daKrpa_c::ExecuteEaten() {
 }
 int daKrpa_c::EnterKnockedAway() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, this->mCamSpacePos);
-    this->mFlags &= ~1;
+    this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     this->mVertAccel = -0x2000;
     this->mTerminalVelocity = -0x3c000;
     this->mHorzSpeed = 0xa000;
@@ -389,11 +409,11 @@ void daKrpa_c::TrackClosestPlayer() {
     ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), 0x800);
 }
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 void daKrpa_c::HandlePlayerHit() {
@@ -410,7 +430,7 @@ void daKrpa_c::HandlePlayerHit() {
         this->ChangeState(2);
         return;
     }
-    if ((this->mdCcAcPos_c.hitFlags & 0x10) == 0)
+    if ((this->mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) == 0)
         return;
     this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
     this->mAngle.y = (short)(this->mPrevAngle.y + 0x8000);

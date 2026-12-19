@@ -37,6 +37,25 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
+enum {
+    CC_CHAR_MOVE = 0x2,
+    CC_MEGA_CHAR = 0x10,
+    CC_ENEMY = 0x200000
+};
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+enum {
+    MFLAG_YOSHI_MOUTH_A = 0x20000,
+    MFLAG_YOSHI_MOUTH_B = 0x40000
+};
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+enum {
+    ACTOR_PLAYER = 191,
+    ACTOR_TOGEZO = 260
+};
+
 /* File-scope objects at the end of this file construct the seven resource
  * handles (model files 0x34c/0x429/0x42a, animation files 0x34f/0x34d,
  * texture-sequence files 0x350/0x34e), fill the five-pair state table and
@@ -89,7 +108,7 @@ s32 daJgm_c::InitResources()
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAcPos_c.Init(this, sJgmCylinderOffset, 0x41000, 0x78000, 0x200002, 0x6eff0);
+    mdCcAcPos_c.Init(this, sJgmCylinderOffset, 0x41000, 0x78000, CC_CHAR_MOVE | CC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
 
     mVertAccel = 0;
@@ -117,7 +136,7 @@ s32 daJgm_c::Behavior()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 s32 daJgm_c::Render()
@@ -236,7 +255,7 @@ s32 daJgm_c::UpdateThrowState()
 {
     unsigned int frame = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
     if (frame == 0x3a) {
-        dActor_c::Spawn(0x104, 0, mThrowPos, &mAngle, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_TOGEZO, 0, mThrowPos, &mAngle, mAreaId, -1);
         PlayBank3SoundAt(NCS_SE_SCT_THROW_S, &mCamSpacePos);
     }
     if (mAnmModel.Finished())
@@ -273,7 +292,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 s32 daJgm_c::UpdateYoshiMouthState()
@@ -455,11 +474,11 @@ void daJgm_c::HandlePlayerCollision()
     if (other == 0)
         return;
 
-    b = (other->actorID == 0xbf);
+    b = (other->actorID == ACTOR_PLAYER);
     if (b == 0)
         return;
 
-    b = ((mFlags & 0x20000) != 0);
+    b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
         SetState(2);
         return;
@@ -475,7 +494,7 @@ void daJgm_c::HandlePlayerCollision()
         return;
     }
 
-    if (mdCcAcPos_c.hitFlags & 0x10) {
+    if (mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();
@@ -557,7 +576,7 @@ int daJgm_c::CountSpinies()
     int count = 0;
     dActor_c *spiny = 0;
     do {
-        spiny = dActor_c::FindWithActorID(0x104, spiny);
+        spiny = dActor_c::FindWithActorID(ACTOR_TOGEZO, spiny);
         if (spiny)
             count++;
     } while (spiny);
