@@ -73,6 +73,13 @@ enum daObjKey_c_AssetId {
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_KEY_KIND_PARAM_MASK 7
 
+#define OBJ_KEY_NUM_KINDS 8 /* kinds 0..7, one model-file entry and one state slot each */
+#define OBJ_KEY_NUM_COLLECT_ANIMS 4 /* collect animations are numbered 1..4 */
+#define OBJ_KEY_BGM_DUCK_DIVISOR 15 /* the music volume is divided by this while the camera is held */
+#define OBJ_KEY_FLY_FRAMES 80 /* the flight to the centre takes this many frames: horizontal speed = distance / this */
+#define OBJ_KEY_TRAIL_OFFSET_SHIFT 3 /* bone offset from the key is multiplied by 8 */
+#define OBJ_KEY_TRAIL_LIFT 13 /* trail particles are raised by mScale.x times this */
+#define OBJ_KEY_SAVE_FLAG_BIT_BASE 2 /* kind k is collected when flags1 bit (k + 1) is set, i.e. (2 << k) */
 #pragma defer_codegen off
 
 /* daObjKey_c::mStep in StateFlyToCenter. */
@@ -175,10 +182,10 @@ struct ObjKeyStateTable {
         slots[1] = &daObjKey_c::StateDrop;
         slots[2] = &daObjKey_c::StateDrop;
         slots[3] = &daObjKey_c::StateStarJump;
-        slots[4] = &daObjKey_c::StateDrop;
-        slots[5] = &daObjKey_c::StateDrop;
-        slots[6] = &daObjKey_c::StateDrop;
-        slots[7] = &daObjKey_c::StateFlyToCenter;
+        slots[4] = &daObjKey_c::StateDrop; /* slots 4..6: kinds that drop like 0..2 */
+        slots[5] = &daObjKey_c::StateDrop; /* kind 5 */
+        slots[6] = &daObjKey_c::StateDrop; /* kind 6 */
+        slots[7] = &daObjKey_c::StateFlyToCenter; /* kind 7 */
     }
 };
 
@@ -258,7 +265,7 @@ void daObjKey_c::AimArcTo(Vector3 *target, int height) {
 /* UnloadKeyModels. */
 /* daDoor_c, daPly_c and the bosses that drop a key call these two by name. */
 void UnloadKeyModels(int kind) {
-    if (kind >= 8)
+    if (kind >= OBJ_KEY_NUM_KINDS)
         return;
     gKeyModelFiles[kind]->Release();
     if (sKeyModelFiles[kind] == 0)
@@ -269,7 +276,7 @@ void UnloadKeyModels(int kind) {
 /* LoadKeyModels. */
 void LoadKeyModels(int kind) {
     ModelFile *extra;
-    if (kind >= 8)
+    if (kind >= OBJ_KEY_NUM_KINDS)
         return;
     dExtSimpleModel_c::LoadFile(*gKeyModelFiles[kind]);
     extra = sKeyModelFiles[kind];
@@ -281,7 +288,7 @@ void LoadKeyModels(int kind) {
 /* Start collect animation `anim` (1..4); 0 or anything past 4 clears it. */
 void daObjKey_c::SetCollectAnim(int anim)
 {
-    if (anim == 0 || anim >= 5) {
+    if (anim == 0 || anim >= OBJ_KEY_NUM_COLLECT_ANIMS + 1) {
         mAnimID = 0;
         return;
     }
@@ -321,7 +328,7 @@ void daObjKey_c::StateFlyToCenter()
             mSavedCamPos.z = pos->z;
             cam->SetFlag_3();
             mStep++;
-            Sound::ChangeMusicVolume(0, gMusicVolume / 15);
+            Sound::ChangeMusicVolume(0, gMusicVolume / OBJ_KEY_BGM_DUCK_DIVISOR);
             break;
         }
 
@@ -337,7 +344,7 @@ void daObjKey_c::StateFlyToCenter()
         center1.y = 0;
         center1.z = 0;
         mSpeed.y = FLY_VY;
-        mHorzSpeed = Vec3_HorzDist(&mPos, &center1) / 80;
+        mHorzSpeed = Vec3_HorzDist(&mPos, &center1) / OBJ_KEY_FLY_FRAMES;
         mPrevAngle.y = Vec3_HorzAngle(&mPos, &center1);
         mBounceCount = 0;
         mVertAccel = GRAVITY;
@@ -408,9 +415,9 @@ void daObjKey_c::StateFlyToCenter()
     v.y = gScratchMtx.t.y;
     v.z = gScratchMtx.t.z;
     VEC_Subtract(&v, &mPos, &v);
-    Vec3_LslInPlace(&v, 3);
+    Vec3_LslInPlace(&v, OBJ_KEY_TRAIL_OFFSET_SHIFT);
     VEC_Add(&v, &mPos, &v);
-    v.y = mScale.x * 13 + v.y;
+    v.y = mScale.x * OBJ_KEY_TRAIL_LIFT + v.y;
     mParticleID[0] = Particle::System::New(mParticleID[0], FX_TRAIL_A, v.x, v.y, v.z, 0, 0);
     mParticleID[1] = Particle::System::New(mParticleID[1], FX_TRAIL_B, v.x, v.y, v.z, 0, 0);
     mParticleID[2] = Particle::System::New(mParticleID[2], FX_TRAIL_C, v.x, v.y, v.z, 0, 0);
@@ -658,11 +665,11 @@ void daObjKey_c::StartCollect(daPly_c &p) {
     /* Word 1, bit (2 << kind): already collected. 1 asks dScStage_c/dMeter/daPly_c
      * for the new-star fanfare; 0 suppresses it. Kind 7 takes neither arm.
      * One arm is shorter (0x110 -> 0xe8); the ROM has both. */
-    if (gSaveBlock.file.flags1 & (2 << mState))
+    if (gSaveBlock.file.flags1 & (OBJ_KEY_SAVE_FLAG_BIT_BASE << mState))
         gNewStarCollected = 0;
     else
         gNewStarCollected = 1;
-    gSaveBlock.file.flags1 |= (2 << mState);
+    gSaveBlock.file.flags1 |= (OBJ_KEY_SAVE_FLAG_BIT_BASE << mState);
 
     if (mState <= 1) {
         player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
@@ -779,7 +786,7 @@ int daObjKey_c::Behavior()
                 vec.y = gScratchMtx.t.y;
                 vec.z = gScratchMtx.t.z;
                 VEC_Subtract(&vec, &mPos, &vec);
-                Vec3_LslInPlace(&vec, 3);
+                Vec3_LslInPlace(&vec, OBJ_KEY_TRAIL_OFFSET_SHIFT);
                 VEC_Add(&vec, &mPos, &vec);
                 vec.y = mAnmModel.data.bones->scaleX * BONE_Y_MUL + vec.y;
                 vec.y = vec.y - Y_BONE;

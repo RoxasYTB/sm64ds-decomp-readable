@@ -35,6 +35,9 @@ enum d_a_obj_hm_bskt_AssetId { ASSET_HM_BASKET_BMD = 0x0618, ASSET_HM_BASKET_KCL
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HM_BSKT_CLSN_SCALE 0x199
+#define OBJ_HM_BSKT_STAR_ID_PARAM_MASK 15 /* param1's low nibble: the star it holds */
+#define OBJ_HM_BSKT_STAR_PARAM_HELD 0x50 /* or-ed into the star's spawnParam while the basket holds it */
+#define OBJ_HM_BSKT_STAR_PARAM_RELEASED 0x20 /* or-ed into the star's spawnParam when the basket breaks */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -79,7 +82,7 @@ s32 daObjHmBskt_c::InitResources() {
     starPos.y = mPos.y;
     starPos.z = mPos.z;
     starPos.y += FX32_CONST(60);
-    mStarActor = dActor_c::Spawn(ACTOR_STAR, (u8)(param1 & 15) | 0x50, starPos, 0, mAreaId, -1);
+    mStarActor = dActor_c::Spawn(ACTOR_STAR, (u8)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_HELD, starPos, 0, mAreaId, -1);
 
     return 1;
 }
@@ -133,7 +136,7 @@ void daObjHmBskt_c::CheckLanding(dBgCh_Actr *clsn) {
     int pz = mPos.z;
     int py = mPos.y + FX32_CONST(150);
     Vector3 p(px, py, pz);
-    dActor_c::Spawn(ACTOR_STAR, (unsigned char)(param1 & 15) | 0x20, p, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_STAR, (unsigned char)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_RELEASED, p, 0, mAreaId, -1);
     Particle::System::NewSimple(kPtclBlockBreakA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclBlockBreakB, mPos.x, mPos.y, mPos.z);
     MarkForDestruction();

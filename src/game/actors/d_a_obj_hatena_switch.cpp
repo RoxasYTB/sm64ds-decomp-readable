@@ -50,6 +50,10 @@ enum d_a_obj_hatena_switch_AssetId {
 
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_HATENA_SWITCH_MSG_BEHAVIOR 0x183
+#define OBJ_HATENA_SWITCH_BGM_RATE 0x8777 /* Sound::PlaySub's fx32 argument (about 8.5) for NCS_BGM_NAZO */
+#define OBJ_HATENA_SWITCH_TALK_AFTER_HELD 1 /* ShowMessage's after-talk argument: the player stays held by the actor */
+#define OBJ_HATENA_SWITCH_TALK_CAMERA_FLAG_3 2 /* ShowMessage's camera argument: the player calls the camera's SetFlag_3 */
+#define OBJ_HATENA_SWITCH_CHOICE_SKIP 2 /* gMsgChoiceResult of the answer that leaves without saving (1 saves) */
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HATENA_SWITCH_CLSN_SCALE 0x199
@@ -164,7 +168,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
 s32 daObjHatenaSwitch_c::Behavior() {
     if (mSoundDelay != 0) {
         if (DecIfAbove0_Short(&mSoundDelay) == 0)
-            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, 0x8777, false);
+            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, OBJ_HATENA_SWITCH_BGM_RATE, false);
     }
 
     if (mTalking != 0) {
@@ -176,7 +180,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 mSoundDelay = OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES;
                 if (mAnmModel.Finished() != 0) {
                     Message::PrepareTalk();
-                    player->ShowMessage(*this, OBJ_HATENA_SWITCH_MSG_BEHAVIOR, 0, 1, 2);
+                    player->ShowMessage(*this, OBJ_HATENA_SWITCH_MSG_BEHAVIOR, 0, OBJ_HATENA_SWITCH_TALK_AFTER_HELD, OBJ_HATENA_SWITCH_TALK_CAMERA_FLAG_3);
                 }
                 break;
             case PLAYER_TALK_ACTIVE:
@@ -184,7 +188,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
             default:
                 if (gMsgChoiceResult == 1) {
                     Message::DisplaySaving(MSG_SAVING);
-                } else if (gMsgChoiceResult == 2) {
+                } else if (gMsgChoiceResult == OBJ_HATENA_SWITCH_CHOICE_SKIP) {
                     if (player->HasFinishedTalking() != 0) {
                         Message::EndTalk();
                         mTalkingPlayer = 0;

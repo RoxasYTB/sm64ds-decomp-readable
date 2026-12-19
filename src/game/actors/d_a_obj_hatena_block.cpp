@@ -143,6 +143,22 @@ enum daObjHatenaBlock_c_AssetId {
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT 8
 #define OBJ_HATENA_BLOCK_COUNT_PARAM_MASK 0xff
+#define OBJ_HATENA_BLOCK_CONTENT_UNSET 0xff /* mContentType value read as content 0 */
+#define OBJ_HATENA_BLOCK_COUNT_UNSET 0xff /* coin count byte read as one coin */
+#define OBJ_HATENA_BLOCK_SQUASH_Y 0x999 /* the bounce stretches y by this (fx32, about 0.6) times (1 + sine) */
+#define OBJ_HATENA_BLOCK_SQUASH_Y_BASE 0x666 /* plus this (fx32, about 0.4) */
+#define OBJ_HATENA_BLOCK_BOUNCE_UP 13 /* units the block rises per unit of (1 - sine) while it bounces */
+#define OBJ_HATENA_BLOCK_CAP_PARAM 0x12 /* OBJ_MARIO_CAP type 18: slides, then times out */
+#define OBJ_HATENA_BLOCK_SHELL_SPEED 0x3320 /* mHorzSpeed of a spawned shell (fx32, about 3.2) */
+#define OBJ_HATENA_BLOCK_SPRAY_SPREAD 0x1800 /* SpawnCoinSpray's spread argument, angle units (about 34 degrees) */
+#define OBJ_HATENA_BLOCK_STAR_PARAM_FLAG 0x40 /* or-ed into the star's spawnParam */
+#define OBJ_HATENA_BLOCK_BOMB_PARAM 4 /* spawnParam of the Bob-omb prize */
+#define OBJ_HATENA_BLOCK_BOMB_FUSE_FRAMES 60 /* LightFuse argument of that Bob-omb */
+#define OBJ_HATENA_BLOCK_COIN_PARAM 2 /* spawnParam of each sprayed coin */
+#define OBJ_HATENA_BLOCK_NO_DIRECTION 0xff /* prevDir before the first coin: matches no direction */
+#define OBJ_HATENA_BLOCK_COIN_SPEED_BASE 100 /* sprayed coin speed is its base times (this + a random 0..49) percent */
+#define OBJ_HATENA_BLOCK_COIN_SPEED_RANGE 50
+#define OBJ_HATENA_BLOCK_PERCENT 100
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HATENA_BLOCK_CLSN_SCALE 0x199
@@ -381,7 +397,7 @@ int daObjHatenaBlock_c::InitResources()
     }
     mHomePosY = mPos.y;
     mContentType = (unsigned char)param1;
-    if (mContentType == 0xff)
+    if (mContentType == OBJ_HATENA_BLOCK_CONTENT_UNSET)
         mContentType = 0;
     if (mContentType == CONTENT_STAR) {
         mStarId = (unsigned char)(param1 >> 8);
@@ -727,10 +743,10 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     GetPrizeSpawnPos(&pos, this);
     if (DecIfAbove0_Short(&mBounceTimer) != 0) {
 
-        mScale.y = FX_MUL(FX_SinIdx((u16)mBounceAng >> 4) + 0x1000, 0x999) + 0x666;
-        mScale.x = FX_MUL(0x1000 - FX_SinIdx((u16)mBounceAng >> 4), 0x1000) + FX32_CONST(1.0);
+        mScale.y = FX_MUL(FX_SinIdx((u16)mBounceAng >> 4) + FX32_ONE, OBJ_HATENA_BLOCK_SQUASH_Y) + OBJ_HATENA_BLOCK_SQUASH_Y_BASE;
+        mScale.x = FX_MUL(FX32_ONE - FX_SinIdx((u16)mBounceAng >> 4), FX32_ONE) + FX32_CONST(1.0);
         mScale.z = mScale.x;
-        mBounceYOffs = (0x1000 - FX_SinIdx((u16)mBounceAng >> 4)) * 0xd;
+        mBounceYOffs = (FX32_ONE - FX_SinIdx((u16)mBounceAng >> 4)) * OBJ_HATENA_BLOCK_BOUNCE_UP;
         mBounceAng += DEG(22.5);
 
         return;
@@ -785,19 +801,19 @@ void daObjHatenaBlock_c::UpdateBouncing() {
         break;
     case BLOCK_KIND_CAP_M:     /* CAP_BLOCK_M: character 0 */
         if (SaveData::HasPlayerLostCap() == 0)
-            SpawnPrizeMarioCap(0, 0x12);
+            SpawnPrizeMarioCap(0, OBJ_HATENA_BLOCK_CAP_PARAM);
         else
             SpawnPrizeBobOmb();
         break;
     case BLOCK_KIND_CAP_L:     /* CAP_BLOCK_L: character 1 */
         if (SaveData::HasPlayerLostCap() == 0)
-            SpawnPrizeMarioCap(1, 0x12);
+            SpawnPrizeMarioCap(1, OBJ_HATENA_BLOCK_CAP_PARAM);
         else
             SpawnPrizeBobOmb();
         break;
     case BLOCK_KIND_CAP_W:     /* CAP_BLOCK_W: character 2 */
         if (SaveData::HasPlayerLostCap() == 0)
-            SpawnPrizeMarioCap(2, 0x12);
+            SpawnPrizeMarioCap(2 /* Wario */, OBJ_HATENA_BLOCK_CAP_PARAM);
         else
             SpawnPrizeBobOmb();
         break;
@@ -934,7 +950,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
         o->mPrevAngle.x = 0;
         o->mPrevAngle.y = (short)vsum;
         o->mPrevAngle.z = 0;
-        o->mHorzSpeed = 0x3320;
+        o->mHorzSpeed = OBJ_HATENA_BLOCK_SHELL_SPEED;
         o->mSpeed.x = vel.x;
         o->mSpeed.y = vel.y;
         o->mSpeed.z = vel.z;
@@ -948,10 +964,10 @@ void daObjHatenaBlock_c::SpawnPrizeCoins() {
     Vector3 pos;
     GetPrizeSpawnPos(&pos, this);
     int count = (param1 >> OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT) & OBJ_HATENA_BLOCK_COUNT_PARAM_MASK;
-    if (count == 0xff)
+    if (count == OBJ_HATENA_BLOCK_COUNT_UNSET)
         count = 1;
     Vector3 from = pos;
-    SpawnCoinSpray(&from, count, 0x1800, 0);
+    SpawnCoinSpray(&from, count, OBJ_HATENA_BLOCK_SPRAY_SPREAD, 0);
     KillAndTrackInDeathTable();
 }
 
@@ -960,7 +976,7 @@ void daObjHatenaBlock_c::SpawnPrizeCoins() {
 void daObjHatenaBlock_c::SpawnPrizeStar() {
     Vector3 pos;
     GetPrizeSpawnPos(&pos, this);
-    dActor_c::Spawn(ACTOR_STAR, mStarId | 0x40, pos, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_STAR, mStarId | OBJ_HATENA_BLOCK_STAR_PARAM_FLAG, pos, 0, mAreaId, -1);
     MarkForDestruction();
 }
 
@@ -1003,8 +1019,8 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
     /* Raw: as Vector3_16 the three loads become ldrsh where the ROM has ldrh
        (copy and field-wise both, measured 2026-11-14). */
     rot.x = *(u16 *)(gZeroRotation);
-    rot.y = *(u16 *)(gZeroRotation + 2);
-    rot.z = *(u16 *)(gZeroRotation + 4);
+    rot.y = *(u16 *)(gZeroRotation + 2); /* byte offset 2 */
+    rot.z = *(u16 *)(gZeroRotation + 4); /* byte offset 4 */
     if (IsVsMode()) {
         rot.y = mAngle.y;
     } else {
@@ -1027,11 +1043,11 @@ void daObjHatenaBlock_c::SpawnPrizePowerUpItem() {
 void daObjHatenaBlock_c::SpawnPrizeBobOmb() {
     Vector3 v;
     GetPrizeSpawnPos(&v, this);
-    daBmb_c *a = (daBmb_c *)dActor_c::Spawn(ACTOR_BOMBHEI, 4, v, 0, mAreaId, -1);
+    daBmb_c *a = (daBmb_c *)dActor_c::Spawn(ACTOR_BOMBHEI, OBJ_HATENA_BLOCK_BOMB_PARAM, v, 0, mAreaId, -1);
     if (a == 0)
         return;
     a->ChaseClosestPlayer();
-    a->LightFuse(60);
+    a->LightFuse(OBJ_HATENA_BLOCK_BOMB_FUSE_FRAMES);
 }
 
 /* Spawns n COINs (param 2) at *pos. Each coin gets a heading baseAngle + dir
@@ -1045,13 +1061,13 @@ void daObjHatenaBlock_c::SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed,
     int dir;
     unsigned int rnd;
     unsigned int q;
-    int prevDir = 0xff;
+    int prevDir = OBJ_HATENA_BLOCK_NO_DIRECTION;
     int i = 0;
 
     if (n <= 0) return;
 
     do {
-        a = dActor_c::Spawn(ACTOR_COIN, 2, *pos, 0, mAreaId, -1);
+        a = dActor_c::Spawn(ACTOR_COIN, OBJ_HATENA_BLOCK_COIN_PARAM, *pos, 0, mAreaId, -1);
         if (a != 0) {
             do {
                 rnd = RandomIntInternal(&gActorRng.value);
@@ -1060,7 +1076,7 @@ void daObjHatenaBlock_c::SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed,
             rnd = RandomIntInternal(&gActorRng.value);
             a->mPrevAngle.x = 0;
             q = rnd >> 0x10;
-            speed = (speed * (q % 50 + 100)) / 100;
+            speed = (speed * (q % OBJ_HATENA_BLOCK_COIN_SPEED_RANGE + OBJ_HATENA_BLOCK_COIN_SPEED_BASE)) / OBJ_HATENA_BLOCK_PERCENT;
             prevDir = dir;
             a->mPrevAngle.y = baseAngle + dir;
             a->mPrevAngle.z = 0;
