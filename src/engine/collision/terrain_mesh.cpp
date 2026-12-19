@@ -44,7 +44,7 @@ void dBgW_Kc::update_file_offsets(KCLFile& file)
 
 void dBgW_Kc::set_file(KCLFile* file, CLPSBlock& clps_block)
 {
-    Reset();
+    reset();
     kcl_file = file;
     clps = clps_block;
     up_axis.x = 0;

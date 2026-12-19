@@ -117,8 +117,8 @@ typedef char DScMgPachinko2CupSizeMustBe0x20[sizeof(struct DScMgPachinko2Cup) ==
 struct dScMgPachinko2_c : dScMgBase_c {
     virtual ~dScMgPachinko2_c();
     virtual s32 init_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
 
     void cup_slot_draw_all();

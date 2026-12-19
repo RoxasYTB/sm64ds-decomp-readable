@@ -74,11 +74,11 @@ struct daGmch_c : dActor_c {
     void apply_slope_to_vert_speed(dBgCh_Actr* clsn);
     void update_draw_matrices();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 };
 
 typedef char DaGmchCSizeMustBe0x3f4[sizeof(daGmch_c) == 0x3f4 ? 1 : -1];

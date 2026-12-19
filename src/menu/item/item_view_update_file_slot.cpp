@@ -58,8 +58,8 @@ void Ov007ItemView::update_file_slot()
         item->state->state_work = 0;
 
     if (x != slide_to_x || y != slide_to_y) {
-        slide_from_x = (short)(item->posX >> 12);
-        slide_from_y = (short)(item->posY >> 12);
+        slide_from_x = (short)(item->pos_x >> 12);
+        slide_from_y = (short)(item->pos_y >> 12);
         slide_to_x = x;
         slide_to_y = y;
         tween = slide_tween;
@@ -79,10 +79,10 @@ void Ov007ItemView::update_file_slot()
         return;
 
     t = slide_t;
-    item->posX = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_x << 12)
-                        + (s64)t * ((int)slide_to_x << 12))
-                       >> 12);
-    item->posY = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_y << 12)
-                        + (s64)t * ((int)slide_to_y << 12))
-                       >> 12);
+    item->pos_x = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_x << 12)
+                         + (s64)t * ((int)slide_to_x << 12))
+                        >> 12);
+    item->pos_y = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_y << 12)
+                         + (s64)t * ((int)slide_to_y << 12))
+                        >> 12);
 }

@@ -30,15 +30,15 @@ daDpLift_c::~daDpLift_c()
 
 s32 daDpLift_c::cleanup_resources()
 {
-    g_kokuten_model_file.Release();
-    g_dp_lift_model_file.Release();
-    g_dp_lift_collision_file.Release();
+    g_kokuten_model_file.release();
+    g_dp_lift_model_file.release();
+    g_dp_lift_collision_file.release();
     return 1;
 }
 
-s32 daDpLift_c::Render()
+s32 daDpLift_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     for (int i = m_next_marker; i < DPLIFT_NUM_MARKERS; i++) {
         matrix4_x3_from_translation(
                 &m_model2.mat4x3,
@@ -46,7 +46,7 @@ s32 daDpLift_c::Render()
                 m_marker_positions[i].y >> 3,
                 m_marker_positions[i].z >> 3
         );
-        m_model2.Render(0);
+        m_model2.render(0);
     }
     return 1;
 }
@@ -58,7 +58,7 @@ enum {
     STATE_SETTLE
 };
 
-s32 daDpLift_c::Behavior()
+s32 daDpLift_c::behavior()
 {
     switch (m_state) {
         case STATE_IDLE:

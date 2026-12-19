@@ -39,11 +39,11 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void update_model_transform();
     int change_state(State* s);

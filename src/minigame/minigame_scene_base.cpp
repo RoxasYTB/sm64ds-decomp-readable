@@ -2157,9 +2157,9 @@ int mg_copy_sprite_list(Item* src, Item* dst, int add)
 struct OamAttr;
 struct Matrix2x2;
 namespace g_oam {
-void Render(bool draw, OamAttr* obj, int px, int py, int pal, int prio, Matrix2x2* mtx);
-void Render(bool, OamAttr*, int, int, int, int, int, int, int, int);
-int Render(bool, OamAttr*, int, int, int, int, int, int);
+void render(bool draw, OamAttr* obj, int px, int py, int pal, int prio, Matrix2x2* mtx);
+void render(bool, OamAttr*, int, int, int, int, int, int, int, int);
+int render(bool, OamAttr*, int, int, int, int, int, int);
 void render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority);
 }
 
@@ -2175,7 +2175,7 @@ void hud_render_sprite(OamAttr* attr, int x, int y, int palette, int priority)
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
-            g_oam::Render(0, attr, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
+            g_oam::render(0, attr, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
@@ -2201,10 +2201,10 @@ mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, un
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 0)
                 return 0;
-            return g_oam::Render(0, (::OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+            return g_oam::render(0, (::OamAttr*)a0, a1, a2, a3, a4, a5, a6);
         }
     }
-    return g_oam::Render(1, (::OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+    return g_oam::render(1, (::OamAttr*)a0, a1, a2, a3, a4, a5, a6);
 }
 }
 }
@@ -2220,11 +2220,11 @@ void mg_render_sub_sprite_pal_mtx(void* attr, int x, int y, int palette, int pri
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
-            g_oam::Render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
+            g_oam::render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
             return;
         }
     }
-    g_oam::Render(1, (OamAttr*)attr, x, y, palette, priority, mtx);
+    g_oam::render(1, (OamAttr*)attr, x, y, palette, priority, mtx);
 }
 }
 }
@@ -2240,11 +2240,11 @@ void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, Matrix2x2* m)
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
-            g_oam::Render(false, a, b, c, -1, -1, m);
+            g_oam::render(false, a, b, c, -1, -1, m);
             return;
         }
     }
-    g_oam::Render(true, a, b, c, -1, -1, m);
+    g_oam::render(true, a, b, c, -1, -1, m);
 }
 }
 }
@@ -2261,11 +2261,11 @@ extern "C" void render_oam_main_screen(OamAttr* oam, int x, int y, int palette, 
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 1)
                 return;
-            g_oam::Render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
+            g_oam::render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
-    g_oam::Render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::render(0, oam, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 }
 }
@@ -2283,10 +2283,10 @@ mg_render_main_sprite_scaled(OamAttr* a0, int a1, int a2, int a3, int a4, int a5
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 1)
                 return 0;
-            return g_oam::Render(0, a0, a1, a2, a3, a4, a5, a6);
+            return g_oam::render(0, a0, a1, a2, a3, a4, a5, a6);
         }
     }
-    return g_oam::Render(0, a0, a1, a2, a3, a4, a5, a6);
+    return g_oam::render(0, a0, a1, a2, a3, a4, a5, a6);
 }
 }
 }
@@ -2302,11 +2302,11 @@ void mg_render_main_sprite_pal_mtx(void* attr, int x, int y, int palette, int pr
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 1)
                 return;
-            g_oam::Render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
+            g_oam::render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
             return;
         }
     }
-    g_oam::Render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
+    g_oam::render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
 }
 }
 }
@@ -2321,10 +2321,10 @@ extern "C" void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx)
     if (scene->m_menu_open == 0 && scene->get_display_mode() == MG_DISPLAY_D3D) {
         if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 1)
             return;
-        g_oam::Render(false, attr, x, y, -1, -1, mtx);
+        g_oam::render(false, attr, x, y, -1, -1, mtx);
         return;
     }
-    g_oam::Render(false, attr, x, y, -1, -1, mtx);
+    g_oam::render(false, attr, x, y, -1, -1, mtx);
 }
 }
 }
@@ -2340,7 +2340,7 @@ void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4)
     if (scene->m_menu_open == 0) {
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen == 1) {
-                g_oam::Render(
+                g_oam::render(
                         0,
                         a0,
                         a1,
@@ -2354,11 +2354,11 @@ void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4)
                 );
                 return;
             }
-            g_oam::Render(0, a0, a1, a2, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
+            g_oam::render(0, a0, a1, a2, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
             return;
         }
     }
-    g_oam::Render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, a4, FX32_ONE, FX32_ONE, 0, -1);
     g_oam::render_sub(a0, a1, a2, a3, a4);
 }
 }
@@ -2380,19 +2380,19 @@ extern "C" int mg_render_sprite_both_scaled(OamAttr* a0, int a1, int a2, int a3,
         if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen == 1) {
             int hp = s_mg_top_screen_y_offset;
             if (a2 >= -0x100 - hp && a2 < -hp) {
-                return g_oam::Render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
+                return g_oam::render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
             }
             if (a2 >= -0x40 && a2 < 0xc0) {
-                return g_oam::Render(0, a0, a1, a2, a3, a4, a5, a6);
+                return g_oam::render(0, a0, a1, a2, a3, a4, a5, a6);
             }
         }
     } else {
         int hp = s_mg_top_screen_y_offset;
         if (a2 >= -0x100 - hp && a2 < -hp) {
-            return g_oam::Render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
+            return g_oam::render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
         }
         if (a2 >= -0x40 && a2 < 0xc0) {
-            return g_oam::Render(1, a0, a1, a2, a3, a4, a5, a6);
+            return g_oam::render(1, a0, a1, a2, a3, a4, a5, a6);
         }
     }
     return 0;
@@ -2410,7 +2410,7 @@ void render_oam_both_screens(void* attr, int x, int y, int palette, int priority
     if (scene->m_menu_open == 0) {
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen == 1) {
-                g_oam::Render(
+                g_oam::render(
                         false,
                         (OamAttr*)attr,
                         x,
@@ -2421,14 +2421,14 @@ void render_oam_both_screens(void* attr, int x, int y, int palette, int priority
                 );
                 return;
             }
-            g_oam::Render(false, (OamAttr*)attr, x, y, palette, priority, mtx);
+            g_oam::render(false, (OamAttr*)attr, x, y, palette, priority, mtx);
             return;
         }
     }
-    g_oam::Render(
+    g_oam::render(
             false, (OamAttr*)attr, x, y + MG_SCREEN_H + s_mg_top_screen_y_offset, palette, priority, mtx
     );
-    g_oam::Render(true, (OamAttr*)attr, x, y, palette, priority, mtx);
+    g_oam::render(true, (OamAttr*)attr, x, y, palette, priority, mtx);
 }
 }
 }
@@ -2443,15 +2443,15 @@ void mg_render_sprite_both_pal_mtx(OamAttr* a0, int a1, int a2, int a3, Matrix2x
     if (scene->m_menu_open == 0) {
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen == 1) {
-                g_oam::Render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, -1, a4);
+                g_oam::render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, -1, a4);
                 return;
             }
-            g_oam::Render(0, a0, a1, a2, a3, -1, a4);
+            g_oam::render(0, a0, a1, a2, a3, -1, a4);
             return;
         }
     }
-    g_oam::Render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, -1, a4);
-    g_oam::Render(1, a0, a1, a2, a3, -1, a4);
+    g_oam::render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, a3, -1, a4);
+    g_oam::render(1, a0, a1, a2, a3, -1, a4);
 }
 }
 }
@@ -2466,15 +2466,15 @@ void mg_render_sprite_both_mtx(OamAttr* a0, int a1, int a2, Matrix2x2* a3)
     if (scene->m_menu_open == 0) {
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen == 1) {
-                g_oam::Render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, -1, -1, a3);
+                g_oam::render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, -1, -1, a3);
                 return;
             }
-            g_oam::Render(0, a0, a1, a2, -1, -1, a3);
+            g_oam::render(0, a0, a1, a2, -1, -1, a3);
             return;
         }
     }
-    g_oam::Render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, -1, -1, a3);
-    g_oam::Render(1, a0, a1, a2, -1, -1, a3);
+    g_oam::render(0, a0, a1, a2 + MG_SCREEN_H + s_mg_top_screen_y_offset, -1, -1, a3);
+    g_oam::render(1, a0, a1, a2, -1, -1, a3);
 }
 }
 }
@@ -2505,7 +2505,7 @@ int dScMgBase_c::get_display_mode()
 void dScMgBase_c::on_pending_destroy()
 { }
 
-s32 dScMgBase_c::Render()
+s32 dScMgBase_c::render()
 {
     return 1;
 }
@@ -2544,7 +2544,7 @@ int dScMgBase_c::before_render()
                 continue;
             banner_draw(p2);
         }
-        m_state_controller.Render();
+        m_state_controller.render();
     }
 
     fx = s_mg_fx_pool;
@@ -2557,7 +2557,7 @@ int dScMgBase_c::before_render()
     return 1;
 }
 
-s32 dScMgBase_c::Behavior()
+s32 dScMgBase_c::behavior()
 {
     return 1;
 }
@@ -2597,7 +2597,7 @@ int dScMgBase_c::before_behavior()
     if (m_state_controller.m_suspended == 0) {
         int i;
         MgBanner* g;
-        m_state_controller.Behavior();
+        m_state_controller.behavior();
         g = g_mg_banners;
         for (i = 0; i < MG_NUM_BANNERS; i++) {
             if (g->m_file_index != MG_BANNER_NONE)

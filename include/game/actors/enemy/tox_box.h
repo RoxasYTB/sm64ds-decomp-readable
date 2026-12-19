@@ -35,8 +35,8 @@ struct daOnms_c : dBgActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     void next_path_node();
     void sync_collider_to_model();

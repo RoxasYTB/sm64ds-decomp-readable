@@ -77,7 +77,7 @@ void Ov007ItemView::update_chosen()
     Ov007MenuState* pv;
     Ov007BootArgs* boot_args;
     int kind;
-    int posX;
+    int pos_x;
     Ov007ItemLayout* layout;
 
     item = this->item;
@@ -89,7 +89,7 @@ void Ov007ItemView::update_chosen()
     pops = (id == BUTTON_PICKER_SHOW || id == BUTTON_PICKER_DRAW);
     thresh = pops ? ITEMVIEW_POP_FRAMES : ITEMVIEW_PRESS_FRAMES;
     pv = g_menu_work->states[STATES_STEP];
-    posX = layout->home_x << 12;
+    pos_x = layout->home_x << 12;
     scale = FX32_CONST(1.0);
 
     if (t == 0) {
@@ -183,7 +183,7 @@ void Ov007ItemView::update_chosen()
                     w = -(w - FX32_CONST(2.0));
                 }
                 d8 = dir * ITEMVIEW_SLIDE_PIXELS;
-                posX += d8 * w;
+                pos_x += d8 * w;
             } else {
                 int c;
                 int w;
@@ -299,7 +299,7 @@ void Ov007ItemView::update_chosen()
 
     sprite->scale_y = scale;
     sprite->scale_x = sprite->scale_y;
-    this->item->posX = posX;
+    this->item->pos_x = pos_x;
 }
 
 void Ov007ItemView::update_idle()
@@ -508,14 +508,14 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
 
     if (elem_selectable(elem) && input_lock_is_set(0) == 0 && is_fresh_tap(tp)) {
         int touching = tp->cur.touch;
-        int pos_y = elem->sprite->screen_y >> 12;
-        int pos_x = elem->sprite->screen_x >> 12;
-        int max_y = elem->item->hit_box->maxY + pos_y;
-        int min_y = elem->item->hit_box->minY + pos_y;
-        int max_x = elem->item->hit_box->maxX + pos_x;
-        int min_x = elem->item->hit_box->minX + pos_x;
-        if (touching != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x && tp->cur.y >= min_y
-            && tp->cur.y <= max_y) {
+        int pos_y_value = elem->sprite->screen_y >> 12;
+        int pos_x_value = elem->sprite->screen_x >> 12;
+        int max_y_value = elem->item->hit_box->max_y + pos_y_value;
+        int min_y_value = elem->item->hit_box->min_y + pos_y_value;
+        int max_x_value = elem->item->hit_box->max_x + pos_x_value;
+        int min_x_value = elem->item->hit_box->min_x + pos_x_value;
+        if (touching != 0 && tp->cur.x >= min_x_value && tp->cur.x <= max_x_value && tp->cur.y >= min_y_value
+            && tp->cur.y <= max_y_value) {
             ((Ov007ItemView*)self)->choose();
         } else {
             u16 t = elem->item->id;
@@ -546,14 +546,14 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
             if (elem_selectable(elem) && input_lock_is_set(0) == 0 && tp->cur.touch != 0
                 && picker_scene_get_display_state()->current_state == ITEMVIEW_PICKER_DISPLAY_SHOW
                 && picker_scene_is_awaiting_tap() == 0) {
-                int pos_y = elem->sprite->screen_y >> 12;
-                int pos_x = elem->sprite->screen_x >> 12;
-                int max_y = elem->item->hit_box->maxY + pos_y;
-                int min_y = elem->item->hit_box->minY + pos_y;
-                int max_x = elem->item->hit_box->maxX + pos_x;
-                int min_x = elem->item->hit_box->minX + pos_x;
-                if (tp->cur.touch != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x && tp->cur.y >= min_y
-                    && tp->cur.y <= max_y) {
+                int pos_y_value = elem->sprite->screen_y >> 12;
+                int pos_x_value = elem->sprite->screen_x >> 12;
+                int max_y_value = elem->item->hit_box->max_y + pos_y_value;
+                int min_y_value = elem->item->hit_box->min_y + pos_y_value;
+                int max_x_value = elem->item->hit_box->max_x + pos_x_value;
+                int min_x_value = elem->item->hit_box->min_x + pos_x_value;
+                if (tp->cur.touch != 0 && tp->cur.x >= min_x_value && tp->cur.x <= max_x_value
+                    && tp->cur.y >= min_y_value && tp->cur.y <= max_y_value) {
                     Ov007MenuState* state = elem->item->state;
                     held = 1;
                     state->state_work += 1;
@@ -656,11 +656,11 @@ void Ov007ItemView::Draw(Ov007Camera* camera)
         return;
     }
     changed = 0;
-    if (sprite->screen_x != item->posX || sprite->screen_y != item->posY) {
+    if (sprite->screen_x != item->pos_x || sprite->screen_y != item->pos_y) {
         changed = 1;
     }
-    sprite->screen_x = item->posX;
-    sprite->screen_y = item->posY;
+    sprite->screen_x = item->pos_x;
+    sprite->screen_y = item->pos_y;
     if (changed) {
         sprite->place_in_world(camera);
     }

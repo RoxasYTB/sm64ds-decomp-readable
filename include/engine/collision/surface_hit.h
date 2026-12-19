@@ -33,7 +33,7 @@ struct dBgPi : dBgPc {
     int has_collider() const;
     void record_hit(int tri_id, SurfaceInfo* src);
     void set_collider(int idx, int uid, struct dActor_c* owner, struct dBgW* collider);
-    void Reset();
+    void reset();
 };
 
 typedef char DBgPiSizeMustBe0x28[sizeof(struct dBgPi) == 0x28 ? 1 : -1];

@@ -586,16 +586,16 @@ static inline int Abs(int v)
 
 void dScMgAmida_c::handle_pen()
 {
-    int oldX;
-    int oldY;
+    int old_x;
+    int old_y;
 
     if (this->m_line_count >= AMIDA_MAX_LINES)
         return;
     if (this->m_hurry == 1)
         return;
 
-    oldX = this->m_pen.x;
-    oldY = this->m_pen.y;
+    old_x = this->m_pen.x;
+    old_y = this->m_pen.y;
 
     if (g_touch_info[g_active_player_slot].held != 0) {
         int new_x = g_touch_info[g_active_player_slot].x;
@@ -617,13 +617,13 @@ void dScMgAmida_c::handle_pen()
             this->m_pen_start.y = new_y;
             play_bank2_at_screen_x(NCS_SE_MGT_AMIDA_DRAW, this->m_pen_start.x << 12);
         }
-        if (oldX == -1 && oldY == -1)
+        if (old_x == -1 && old_y == -1)
             return;
-        if (oldX == this->m_pen.x && oldY == this->m_pen.y) {
+        if (old_x == this->m_pen.x && old_y == this->m_pen.y) {
             this->m_pen_tapped = 1;
             return;
         }
-        mg_draw_line(oldX, oldY, this->m_pen.x, this->m_pen.y, this->m_line_color, 1);
+        mg_draw_line(old_x, old_y, this->m_pen.x, this->m_pen.y, this->m_line_color, 1);
         if (this->m_pen_tapped == 1) {
             this->m_pen_sound_handle = sound_keep_looping_with_track_params(
                     this->m_pen_sound_handle,
@@ -656,11 +656,11 @@ void dScMgAmida_c::handle_pen()
             released = 0;
         }
         if (released != 0) {
-            if (this->m_pen_start.x != -1 && this->m_pen_start.y != -1 && oldX != -1 && oldY != -1) {
+            if (this->m_pen_start.x != -1 && this->m_pen_start.y != -1 && old_x != -1 && old_y != -1) {
                 if (this->m_line_start_set == 0) {
-                    if (Abs(oldX - this->m_pen_start.x) >= AMIDA_MIN_STROKE
-                        || Abs(oldY - this->m_pen_start.y) >= AMIDA_MIN_STROKE) {
-                        if (oldX >= AMIDA_LANE0_X + 1 && oldX <= AMIDA_LANE0_X + AMIDA_LANE_REACH) {
+                    if (Abs(old_x - this->m_pen_start.x) >= AMIDA_MIN_STROKE
+                        || Abs(old_y - this->m_pen_start.y) >= AMIDA_MIN_STROKE) {
+                        if (old_x >= AMIDA_LANE0_X + 1 && old_x <= AMIDA_LANE0_X + AMIDA_LANE_REACH) {
                             if (this->m_pen_start.x >= AMIDA_LANE1_X - AMIDA_LANE_REACH
                                 && this->m_pen_start.x <= AMIDA_LANE1_X - 1) {
                                 this->m_line_start.x = AMIDA_LANE1_X;
@@ -668,7 +668,7 @@ void dScMgAmida_c::handle_pen()
                                 this->m_line_end.x = AMIDA_LANE0_X;
                                 this->m_line_end.y = this->m_pen.y;
                             }
-                        } else if (oldX >= AMIDA_LANE1_X - AMIDA_LANE_REACH && oldX <= AMIDA_LANE1_X - 1) {
+                        } else if (old_x >= AMIDA_LANE1_X - AMIDA_LANE_REACH && old_x <= AMIDA_LANE1_X - 1) {
                             if (this->m_pen_start.x >= AMIDA_LANE0_X + 1
                                 && this->m_pen_start.x <= AMIDA_LANE0_X + AMIDA_LANE_REACH) {
                                 this->m_line_start.x = AMIDA_LANE0_X;
@@ -676,7 +676,7 @@ void dScMgAmida_c::handle_pen()
                                 this->m_line_end.x = AMIDA_LANE1_X;
                                 this->m_line_end.y = this->m_pen.y;
                             }
-                        } else if (oldX >= AMIDA_LANE1_X + 1 && oldX <= AMIDA_LANE1_X + AMIDA_LANE_REACH) {
+                        } else if (old_x >= AMIDA_LANE1_X + 1 && old_x <= AMIDA_LANE1_X + AMIDA_LANE_REACH) {
                             if (this->m_pen_start.x >= AMIDA_LANE2_X - AMIDA_LANE_REACH
                                 && this->m_pen_start.x <= AMIDA_LANE2_X - 1) {
                                 this->m_line_start.x = AMIDA_LANE2_X;
@@ -684,7 +684,7 @@ void dScMgAmida_c::handle_pen()
                                 this->m_line_end.x = AMIDA_LANE1_X;
                                 this->m_line_end.y = this->m_pen.y;
                             }
-                        } else if (oldX >= AMIDA_LANE2_X - AMIDA_LANE_REACH && oldX <= AMIDA_LANE2_X - 1) {
+                        } else if (old_x >= AMIDA_LANE2_X - AMIDA_LANE_REACH && old_x <= AMIDA_LANE2_X - 1) {
                             if (this->m_pen_start.x >= AMIDA_LANE1_X + 1
                                 && this->m_pen_start.x <= AMIDA_LANE1_X + AMIDA_LANE_REACH) {
                                 this->m_line_start.x = AMIDA_LANE1_X;
@@ -692,7 +692,7 @@ void dScMgAmida_c::handle_pen()
                                 this->m_line_end.x = AMIDA_LANE2_X;
                                 this->m_line_end.y = this->m_pen.y;
                             }
-                        } else if (oldX >= AMIDA_LANE2_X + 1 && oldX <= AMIDA_LANE2_X + AMIDA_LANE_REACH) {
+                        } else if (old_x >= AMIDA_LANE2_X + 1 && old_x <= AMIDA_LANE2_X + AMIDA_LANE_REACH) {
                             if (this->m_pen_start.x >= AMIDA_LANE3_X - AMIDA_LANE_REACH
                                 && this->m_pen_start.x <= AMIDA_LANE3_X - 1) {
                                 this->m_line_start.x = AMIDA_LANE3_X;
@@ -700,7 +700,7 @@ void dScMgAmida_c::handle_pen()
                                 this->m_line_end.x = AMIDA_LANE2_X;
                                 this->m_line_end.y = this->m_pen.y;
                             }
-                        } else if (oldX >= AMIDA_LANE3_X - AMIDA_LANE_REACH && oldX <= AMIDA_LANE3_X - 1) {
+                        } else if (old_x >= AMIDA_LANE3_X - AMIDA_LANE_REACH && old_x <= AMIDA_LANE3_X - 1) {
                             if (this->m_pen_start.x >= AMIDA_LANE2_X + 1
                                 && this->m_pen_start.x <= AMIDA_LANE2_X + AMIDA_LANE_REACH) {
                                 this->m_line_start.x = AMIDA_LANE2_X;
@@ -718,14 +718,14 @@ void dScMgAmida_c::handle_pen()
                     }
                 } else if (this->m_line_end_set == 0) {
                     int dx, dsx, adx, adsx;
-                    dx = oldX - this->m_line_start.x;
+                    dx = old_x - this->m_line_start.x;
                     adx = dx < 0 ? -dx : dx;
                     dsx = this->m_pen_start.x - this->m_line_start.x;
                     adsx = dsx < 0 ? -dsx : dsx;
                     if (adx >= adsx) {
                         dx = dx < 0 ? -dx : dx;
                         if (dx >= AMIDA_LANE_HALF) {
-                            if (oldX < this->m_line_start.x) {
+                            if (old_x < this->m_line_start.x) {
                                 this->m_line_end.x = this->m_line_start.x - AMIDA_LANE_PITCH;
                             } else {
                                 this->m_line_end.x = this->m_line_start.x + AMIDA_LANE_PITCH;
@@ -1909,7 +1909,7 @@ void dScMgAmida_c::render_board_alt()
         mg_render_sprite_both(s_amida_lane_result_sprites[m_lane_result[j]], x, AMIDA_GOAL_ROW_Y, -1, 0);
     }
 }
-s32 dScMgAmida_c::Render()
+s32 dScMgAmida_c::render()
 {
     m_bg_scroll_phase += DEG(1.0546875);
     {
@@ -1971,7 +1971,7 @@ s32 dScMgAmida_c::Render()
     }
 }
 
-s32 dScMgAmida_c::Behavior()
+s32 dScMgAmida_c::behavior()
 {
     int piece;
     int speed;

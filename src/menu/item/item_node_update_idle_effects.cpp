@@ -55,7 +55,7 @@ void Ov007ItemNode::update_idle_effects()
             sine = FX_SinIdx(angle >> 4);
             work = this->item;
             base = work->layout->home_y;
-            work->posY = sine * BOBBER_PIXELS + (base << 12);
+            work->pos_y = sine * BOBBER_PIXELS + (base << 12);
             return;
         }
         case ITEM_NODE_SETTINGS_CURSOR: {

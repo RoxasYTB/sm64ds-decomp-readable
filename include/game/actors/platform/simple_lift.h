@@ -14,10 +14,10 @@ struct daObjSimpleLift_c : dBgActor_c {
 
     virtual ~daObjSimpleLift_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     Vector3 m_base_pos;
 };

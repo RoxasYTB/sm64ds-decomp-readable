@@ -99,7 +99,7 @@ int daPgMthr_c::init_resources()
     }
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(260),
             FX32_CONST(300),
@@ -112,7 +112,7 @@ int daPgMthr_c::init_resources()
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     Vector3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
@@ -130,11 +130,11 @@ int daPgMthr_c::init_resources()
     return 1;
 }
 
-int daPgMthr_c::Behavior()
+int daPgMthr_c::behavior()
 {
     call_state_update();
-    m_anm_model.dExtFrameCtrl_c::Advance();
-    m_texture_sequence.Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
+    m_texture_sequence.advance();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     m_anm_model.update_verts();
@@ -142,10 +142,10 @@ int daPgMthr_c::Behavior()
     return 1;
 }
 
-int daPgMthr_c::Render()
+int daPgMthr_c::render()
 {
     m_texture_sequence.Update(m_anm_model.data);
-    m_anm_model.dExtSimpleModel_c::Render(0);
+    m_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
 
@@ -154,11 +154,11 @@ void daPgMthr_c::on_pending_destroy()
 
 int daPgMthr_c::cleanup_resources()
 {
-    g_pg_mthr_penguin_model_file.Release();
+    g_pg_mthr_penguin_model_file.release();
     for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
-        s_pg_mthr_anim_files[i]->Release();
+        s_pg_mthr_anim_files[i]->release();
     for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++)
-        s_pg_mthr_tex_pat_files[i]->Release();
+        s_pg_mthr_tex_pat_files[i]->release();
     return 1;
 }
 
@@ -170,13 +170,13 @@ void daPgMthr_c::change_state(int i)
 
 void daPgMthr_c::call_state_enter()
 {
-    StateFunc* enter = &m_state->enter;
+    state_func* enter = &m_state->enter;
     (this->**enter)();
 }
 
 void daPgMthr_c::call_state_update()
 {
-    StateFunc* update = &m_state->update;
+    state_func* update = &m_state->update;
     (this->**update)();
 }
 

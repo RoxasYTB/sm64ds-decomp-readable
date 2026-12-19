@@ -151,12 +151,12 @@ void daFPknBall_c::update_visuals()
     drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(40), FX32_CONST(100), FPKN_SHADOW_ALPHA);
 }
 
-int daFPknBall_c::Render()
+int daFPknBall_c::render()
 {
     return 1;
 }
 
-int daFPknBall_c::Behavior()
+int daFPknBall_c::behavior()
 {
     Vector3 dust_pos1;
     Vector3 spark_pos;
@@ -300,8 +300,8 @@ int daFPknBall_c::init_resources()
 {
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
     m_state_timer = 0;
     m_unused_angle = 0;

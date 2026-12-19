@@ -23,14 +23,14 @@ struct daWater_Suikomi_c : dEnemyBase_c {
 
     virtual ~daWater_Suikomi_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void check_contact();
-    int State0();
+    int state0();
     int init_state0();
     int set_state(State*);
     void empty_suikomi_step();

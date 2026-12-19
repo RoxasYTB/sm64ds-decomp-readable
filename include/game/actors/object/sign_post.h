@@ -55,10 +55,10 @@ struct daObjTatefuda_c : dBgActor_c {
 
     virtual void kill();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void on_ground_pounded(dActor_c& other);
     void on_attacked1(dActor_c& other);
@@ -67,18 +67,18 @@ struct daObjTatefuda_c : dBgActor_c {
     void set_state(int state);
     void update_state();
     void init_idle();
-    void Idle();
+    void idle();
     void init_talk();
     void Talk();
     void init_carried();
-    void Carried();
+    void carried();
     void init_thrown();
     void Thrown();
     void init_dropped();
     void Dropped();
     int try_start_talk();
     void check_grab_or_break();
-    void Reset();
+    void reset();
     void update_shadow_matrix();
     void rebuild_model_matrix();
     void attach_to_holder();

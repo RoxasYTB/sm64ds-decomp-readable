@@ -48,18 +48,18 @@ s32 daObjGuragura_c::cleanup_resources_from(ResourceDescriptor* descriptor)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    descriptor->model->Release();
-    descriptor->collision->Release();
+    descriptor->model->release();
+    descriptor->collision->release();
     return 1;
 }
 
-s32 daObjGuragura_c::Render()
+s32 daObjGuragura_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjGuragura_c::Behavior()
+s32 daObjGuragura_c::behavior()
 {
     if (is_off_screen(this)) {
         if (m_mesh_collider.is_enabled()) {

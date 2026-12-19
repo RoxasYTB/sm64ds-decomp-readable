@@ -173,7 +173,7 @@ struct dActor_c : dBase_c {
 
     dActor_c*
     spawn_fireball(const Vector3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 param1);
-    bool is_player_in_range(fx32 posX, fx32 posY, fx32 pos_z, s32 max_dist);
+    bool is_player_in_range(fx32 pos_x, fx32 pos_y, fx32 pos_z, s32 max_dist);
     void drop_shadow_scale_xyz(
             dExtShadowModel_c&, Matrix4x3& matrix, fx32 scale_x, fx32 scale_y, fx32 scale_z, u8 opacity
     );

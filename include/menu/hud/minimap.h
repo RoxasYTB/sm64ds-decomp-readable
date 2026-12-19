@@ -64,13 +64,13 @@ struct dMap_c : dBase_c {
 
     virtual ~dMap_c();
 
-    int Behavior();
+    int behavior();
     static void fix_thi_painting_room_pos(Vector3& v_);
     static void update_level_specific();
     static void get_pos_on_minimap(Vector3*, Vector3*, fx32, short, Vector3*);
     static void get_pos_from_minimap_pos(Vector3&, Vector3&, fx32, short, Vector3&);
     int init_resources();
-    int Render();
+    int render();
     s32 cleanup_resources();
     void on_pending_destroy();
 };

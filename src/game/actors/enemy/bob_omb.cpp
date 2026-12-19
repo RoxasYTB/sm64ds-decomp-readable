@@ -131,7 +131,7 @@ int daBmb_c::init_resources()
     m_variant = (unsigned char)(param1 & BMB_VARIANT_MASK);
     m_notice_angle = DEG(45);
     begin_walk();
-    md_cc_c.Init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, BMB_HIT_MASK);
+    md_cc_c.init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, BMB_HIT_MASK);
     m_terminal_velocity = -FX32_CONST(55);
 
     if (m_variant == BMB_VARIANT_INERT) {
@@ -155,7 +155,7 @@ int daBmb_c::init_resources()
     m_scale.z = FX32_ONE;
     m_carrier = 0;
     m_turn_count = 0;
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
     m_should_render = 1;
     m_carry_matrix = 0;
@@ -165,7 +165,7 @@ int daBmb_c::init_resources()
     return 1;
 }
 
-int daBmb_c::Behavior()
+int daBmb_c::behavior()
 {
     int flag;
     int kill_result;
@@ -276,12 +276,12 @@ int daBmb_c::Behavior()
     return 1;
 }
 
-int daBmb_c::Render()
+int daBmb_c::render()
 {
     if (m_should_render != 0) {
         int in_yoshi_mouth = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
         if (!in_yoshi_mouth) {
-            m_anm_model.Render(&m_scale);
+            m_anm_model.render(&m_scale);
         }
     }
     return 1;
@@ -289,9 +289,9 @@ int daBmb_c::Render()
 
 int daBmb_c::cleanup_resources()
 {
-    g_bombhei_model_file.Release();
-    g_bmb_walk_anim_file.Release();
-    g_bmb_carry_anim_file.Release();
+    g_bombhei_model_file.release();
+    g_bmb_walk_anim_file.release();
+    g_bmb_carry_anim_file.release();
     return 1;
 }
 
@@ -313,7 +313,7 @@ static inline int is_grabbed(daPly_c* player)
     return player->m_grabbed_by_actor != 0;
 }
 
-void daBmb_c::State0()
+void daBmb_c::state0()
 {
     dec_if_above0_short(&m_turn_timer);
     if (m_variant != BMB_VARIANT_STILL) {
@@ -348,7 +348,7 @@ void daBmb_c::State0()
         }
         m_anm_model.speed = m_horz_speed >> 3;
     }
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
 }
 
 extern "C" {
@@ -371,7 +371,7 @@ void daBmb_c::begin_turn()
 }
 }
 
-void daBmb_c::State1()
+void daBmb_c::state1()
 {
     if (m_chase_player == 0) {
         m_anm_model.speed = FX32_CONST(0.5);
@@ -381,7 +381,7 @@ void daBmb_c::State1()
         approach_linear(m_prev_angle.y, m_target_ang_y, DEG(11.25));
     }
     m_angle.y = m_prev_angle.y;
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
     if (m_state == STATE_NOTICE_HOP)
         return;
     if (m_prev_angle.y != m_target_ang_y)
@@ -389,7 +389,7 @@ void daBmb_c::State1()
     begin_walk();
 }
 
-void daBmb_c::State2()
+void daBmb_c::state2()
 {
     if (m_with_mesh_clsn.just_hit_ground()) {
         struct Vector3 v;
@@ -404,7 +404,7 @@ void daBmb_c::State2()
         }
         begin_turn();
     } else {
-        State1();
+        state1();
     }
 }
 
@@ -424,7 +424,7 @@ static inline int is_flag_set(dActor_c* actor, u32 bit)
     return (actor->m_flags & bit) != 0;
 }
 
-void daBmb_c::State3()
+void daBmb_c::state3()
 {
     if (is_flag_set(this, ACTOR_FLAG_THROWN)) {
         Throw();
@@ -432,7 +432,7 @@ void daBmb_c::State3()
     } else {
         begin_walk();
     }
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
 }
 
 extern "C" {
@@ -462,7 +462,7 @@ void daBmb_c::begin_thrown()
     m_vert_accel = -FX32_CONST(2);
 }
 
-int daBmb_c::State4()
+int daBmb_c::state4()
 {
     if (m_with_mesh_clsn.is_on_ground() == 0) {
         int r = m_with_mesh_clsn.is_on_wall();
@@ -820,19 +820,19 @@ void daBmb_c::update_state()
     }
     switch (m_state) {
         case STATE_WALK:
-            State0();
+            state0();
             return;
         case STATE_TURN:
-            State1();
+            state1();
             return;
         case STATE_NOTICE_HOP:
-            State2();
+            state2();
             return;
         case STATE_CARRIED:
-            State3();
+            state3();
             return;
         case STATE_THROWN:
-            State4();
+            state4();
             return;
         case STATE_RESPAWN:
             state5();
@@ -869,7 +869,7 @@ void daBmb_c::explode()
         w.x = m_pos.x;
         w.y = m_pos.y;
         w.z = m_pos.z;
-        m_carrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1);
+        m_carrier->hurt(w, 2, FX32_CONST(12), 1, 0, 1);
         m_carrier = 0;
     } else if (md_cc_c.other_owner) {
         dActor_c* a = dActor_c::find_with_id(md_cc_c.other_owner);
@@ -879,7 +879,7 @@ void daBmb_c::explode()
                 w.x = m_pos.x;
                 w.y = m_pos.y;
                 w.z = m_pos.z;
-                ((daPly_c*)a)->Hurt(w, m_hurt_damage, FX32_CONST(12), 1, 0, 1);
+                ((daPly_c*)a)->hurt(w, m_hurt_damage, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
@@ -888,7 +888,7 @@ void daBmb_c::explode()
         w.x = m_pos.x;
         w.y = m_pos.y;
         w.z = m_pos.z;
-        m_eating_player->Hurt(w, m_hurt_damage, FX32_CONST(12), 1, 0, 1);
+        m_eating_player->hurt(w, m_hurt_damage, FX32_CONST(12), 1, 0, 1);
         m_eating_player->clear_mouth_object();
         m_eating_player = 0;
     }

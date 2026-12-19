@@ -311,7 +311,7 @@ s32 dScMgRoulette_c::init_resources()
     G2_SetBG0Priority(1);
 
     camera_init_dealer_view(&m_camera);
-    if (m_dealer.Load() == 0)
+    if (m_dealer.load() == 0)
         return 0;
     if (roulette_board_load_models(&m_board) == 0)
         return 0;
@@ -329,7 +329,7 @@ static inline int is_spin_stopped(const RouletteBoard& board)
     return board.m_spin_speed == 0;
 }
 
-s32 dScMgRoulette_c::Behavior()
+s32 dScMgRoulette_c::behavior()
 {
     switch (m_phase) {
         case 0:
@@ -494,7 +494,7 @@ void roulette_draw_results_thunk(dScMgRoulette_c*)
     roulette_results_draw();
 }
 
-s32 dScMgRoulette_c::Render()
+s32 dScMgRoulette_c::render()
 {
     draw_credits(ROULETTE_CREDITS_X, ROULETTE_CREDITS_Y, 0);
     mg_coins_draw();
@@ -1275,8 +1275,8 @@ void roulette_board_update(RouletteBoard* c)
 
 void roulette_board_draw(RouletteBoard* board)
 {
-    board->m_wheel.Render(0);
-    board->m_ball.Render(0);
+    board->m_wheel.render(0);
+    board->m_ball.render(0);
 }
 
 void roulette_strip_reset(RouletteStrip* strip)

@@ -110,7 +110,7 @@ int daHolhei_c::init_resources()
     dExtFrameCtrl_c::load_file(g_horuhei_walk_animation_file);
     m_vert_accel = -FX32_CONST(3);
     m_terminal_velocity = -FX32_CONST(30);
-    md_cc_c.Init(
+    md_cc_c.init(
             this,
             FX32_CONST(200),
             FX32_CONST(250),
@@ -118,7 +118,7 @@ int daHolhei_c::init_resources()
             DCC_MEGA_CHARACTER | DCC_GRAB | DCC_EGG
     );
     m_model.speed = FX32_ONE;
-    m_mesh_clsn.Init(this, FX32_CONST(280), FX32_CONST(280), 0, 0);
+    m_mesh_clsn.init(this, FX32_CONST(280), FX32_CONST(280), 0, 0);
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;
@@ -131,7 +131,7 @@ int daHolhei_c::init_resources()
     return 1;
 }
 
-int daHolhei_c::Behavior()
+int daHolhei_c::behavior()
 {
     if (update_kill_by_invincible_char(m_mesh_clsn, m_model, HOLHEI_KILL_MODE))
         return 1;
@@ -187,7 +187,7 @@ int daHolhei_c::Behavior()
     }
 
     md_cc_c.clear();
-    m_model.Advance();
+    m_model.advance();
     m_model.update_verts();
 
     dActor_c* held = m_held;
@@ -204,12 +204,12 @@ int daHolhei_c::Behavior()
     return 1;
 }
 
-int daHolhei_c::Render()
+int daHolhei_c::render()
 {
     dActor_c* held = m_held;
     if (held != 0 && is_flag_set(this, ACTOR_FLAG_CARRIED) && held->m_carry_matrix != 0)
         home_carry_offset();
-    m_model.dExtSimpleModel_c::Render((const Vector3*)0);
+    m_model.dExtSimpleModel_c::render((const Vector3*)0);
     return 1;
 }
 
@@ -218,12 +218,12 @@ void daHolhei_c::on_pending_destroy()
 
 int daHolhei_c::cleanup_resources()
 {
-    g_horuhei_model_file.Release();
-    g_horuhei_lift_animation_file.Release();
-    g_horuhei_lift_loop_animation_file.Release();
-    g_horuhei_struggle_animation_file.Release();
-    g_horuhei_throw_animation_file.Release();
-    g_horuhei_walk_animation_file.Release();
+    g_horuhei_model_file.release();
+    g_horuhei_lift_animation_file.release();
+    g_horuhei_lift_loop_animation_file.release();
+    g_horuhei_struggle_animation_file.release();
+    g_horuhei_throw_animation_file.release();
+    g_horuhei_walk_animation_file.release();
     return 1;
 }
 
@@ -565,7 +565,7 @@ int daHolhei_c::st_lift_init()
 
 int daHolhei_c::st_lift_main()
 {
-    if (m_model.Finished()) {
+    if (m_model.finished()) {
         m_charge_step = 0;
         change_state(&s_lift_loop_state);
     }
@@ -602,7 +602,7 @@ int daHolhei_c::st_throw_main()
         m_held = 0;
         play_bank3_sound_at_position(NCS_SE_SCT_HRU_THROW, &m_cam_space_pos);
     }
-    if (m_model.Finished()) {
+    if (m_model.finished()) {
         md_cc_c.flags &= ~DCC_CHAR_MOVEMENT;
         change_state(&s_turn_home_state);
     }

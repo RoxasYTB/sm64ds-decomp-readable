@@ -14,7 +14,7 @@ struct dExtAnmModel_c : dExtSimpleModel_c, dExtFrameCtrl_c {
     virtual ~dExtAnmModel_c();
     virtual void update_verts();
     virtual void virtual10(Matrix4x3& mat);
-    virtual void Render(const VecFx32* scale);
+    virtual void render(const VecFx32* scale);
     virtual void virtual18(u32 mat, const Vector3* scale);
 
     dExtAnmModel_c();

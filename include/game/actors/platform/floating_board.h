@@ -35,8 +35,8 @@ struct daObjFloatBoard_c : dBgActor_c {
     { }
 
     int cleanup_resources();
-    int Behavior();
-    s32 Render();
+    int behavior();
+    s32 render();
     void update_model_matrix();
     int update_water_y();
 

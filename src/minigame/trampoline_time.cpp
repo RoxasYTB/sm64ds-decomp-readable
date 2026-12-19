@@ -510,7 +510,7 @@ void dScMgTrampoline_c::begin_play()
 {
     m_timer = TRMP_PLAY_START_FRAMES;
     m_input_enabled = 1;
-    m_door_mark.Show(m_door_side);
+    m_door_mark.show(m_door_side);
     m_drag_sound_handle = 0;
     Sound::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
     m_state = &dScMgTrampoline_c::StatePlay;
@@ -586,10 +586,10 @@ void dScMgTrampoline_c::StatePlay()
         if (approach_linear2(m_door_switch_timer, 0, 1)) {
             if (get_door_side()) {
                 set_door_side(0);
-                m_door_mark.Show(m_door_side);
+                m_door_mark.show(m_door_side);
             } else {
                 set_door_side(1);
-                m_door_mark.Show(m_door_side);
+                m_door_mark.show(m_door_side);
             }
             Sound::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
             {
@@ -733,7 +733,7 @@ void dScMgTrampoline_c::update_touch_input()
     }
 }
 
-s32 dScMgTrampoline_c::Behavior()
+s32 dScMgTrampoline_c::behavior()
 {
     int saved = s_trmp_combo_count;
     trmp_fx_update_all();
@@ -745,7 +745,7 @@ s32 dScMgTrampoline_c::Behavior()
     return 1;
 }
 
-s32 dScMgTrampoline_c::Render()
+s32 dScMgTrampoline_c::render()
 {
     int lives;
     int icon_x;
@@ -754,7 +754,7 @@ s32 dScMgTrampoline_c::Render()
     int door0_frame, door1_frame;
     int row_y;
 
-    m_door_mark.Render(m_scroll_y);
+    m_door_mark.render(m_scroll_y);
     trmp_fx_draw_all();
 
     if (m_draw_sub_screen == 1) {
@@ -1032,7 +1032,7 @@ void trmp_fx_draw_all(void)
     if (node == 0)
         return;
     do {
-        node->Render();
+        node->render();
         node = node->next;
     } while (node != 0);
 }
@@ -1097,14 +1097,14 @@ void TrmpScorePopup::Update()
     speed.Scale(FX32_CONST(0.9375));
 }
 
-void TrmpScorePopup::Render()
+void TrmpScorePopup::render()
 {
     if (active == 0)
         return;
     mg_draw_big_number(x >> 12, y >> 12, number, -1, -1, 0, 0);
 }
 
-void DScMgTrampolineDoorMark::Init()
+void DScMgTrampolineDoorMark::init()
 {
     active = 0;
     shown = 0;
@@ -1116,7 +1116,7 @@ void DScMgTrampolineDoorMark::hide()
     shown = 0;
 }
 
-void DScMgTrampolineDoorMark::Show(int side)
+void DScMgTrampolineDoorMark::show(int side)
 {
     row = (s16)side;
     timer = TRMP_DOOR_BLINK_START;
@@ -1139,7 +1139,7 @@ void DScMgTrampolineDoorMark::Update()
     }
 }
 
-void DScMgTrampolineDoorMark::Render(int scroll_y)
+void DScMgTrampolineDoorMark::render(int scroll_y)
 {
     if (active == 0)
         return;

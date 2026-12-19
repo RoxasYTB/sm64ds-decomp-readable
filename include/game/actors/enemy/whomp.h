@@ -85,12 +85,12 @@ struct daBtn_c : dEnemyBase_c {
 
     s32 get_state() const;
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
-    typedef void (daBtn_c::*StateFunc)();
+    typedef void (daBtn_c::*state_func)();
 
     void update_waiting();
     void update_walking();

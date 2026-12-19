@@ -58,10 +58,10 @@ struct daRNk_c : dEnemyBase_c {
     virtual ~daRNk_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void play_footsteps();
     void begin_jump();

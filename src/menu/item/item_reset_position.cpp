@@ -3,6 +3,6 @@
 
 void Ov007Item::reset_position()
 {
-    posX = layout->home_x << 12;
-    posY = layout->home_y << 12;
+    pos_x = layout->home_x << 12;
+    pos_y = layout->home_y << 12;
 }

@@ -1,8 +1,8 @@
 _ZN14daObjKsWater_cD1Ev kind:function(arm,size=0x4c) addr:0x021111a0
 _ZN14daObjKsWater_cD0Ev kind:function(arm,size=0x60) addr:0x021111ec
 _ZN14daObjKsWater_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x0211124c
-_ZN14daObjKsWater_c6RenderEv kind:function(arm,size=0x34) addr:0x02111290
-_ZN14daObjKsWater_c8BehaviorEv kind:function(arm,size=0xfc) addr:0x021112c4
+_ZN14daObjKsWater_c6renderEv kind:function(arm,size=0x34) addr:0x02111290
+_ZN14daObjKsWater_c8behaviorEv kind:function(arm,size=0xfc) addr:0x021112c4
 _ZN14daObjKsWater_c14init_resourcesEv kind:function(arm,size=0xc0) addr:0x021113c0
 _Z28da_obj_ks_water_c_class_initv kind:function(arm,size=0x38) addr:0x02111480
 s_obj_ks_water_tex_anim_rotations kind:data(any) addr:0x021114b8

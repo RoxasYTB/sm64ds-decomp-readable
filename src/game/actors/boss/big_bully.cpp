@@ -97,7 +97,7 @@ int daBDonketu_c::init_resources()
     return result;
 }
 
-int daBDonketu_c::Behavior()
+int daBDonketu_c::behavior()
 {
     u8 killed = m_num_bullies_killed;
     if (killed >= BDONKETU_BOSS_PHASE) {
@@ -128,10 +128,10 @@ int daBDonketu_c::Behavior()
     return 1;
 }
 
-int daBDonketu_c::Render()
+int daBDonketu_c::render()
 {
     if (m_num_bullies_killed >= BDONKETU_NUM_BULLIES)
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     return 1;
 }
 

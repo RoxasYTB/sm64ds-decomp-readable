@@ -188,11 +188,11 @@ void dScMgFlower_c::start_round(int)
     } else {
         m_hold_timer = 0;
     }
-    m_face.Reset();
+    m_face.reset();
     deal_petals();
 }
 
-s32 dScMgFlower_c::Render()
+s32 dScMgFlower_c::render()
 {
     int i;
 
@@ -232,7 +232,7 @@ s32 dScMgFlower_c::Render()
     return 1;
 }
 
-s32 dScMgFlower_c::Behavior()
+s32 dScMgFlower_c::behavior()
 {
     int release_index;
     int player_slot;
@@ -568,7 +568,7 @@ s32 dScMgFlower_c::init_resources()
 
     g_main_screen_layers |= DISPLAY_LAYER_BG0;
     G2_SetBG0Priority(1);
-    m_face.Load();
+    m_face.load();
     camera_init_flower_view(&m_camera);
 
     return 1;

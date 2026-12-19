@@ -216,7 +216,7 @@ s32 daObjCvNewsLift_c::init_resources()
     return 1;
 }
 
-s32 daObjCvNewsLift_c::Behavior()
+s32 daObjCvNewsLift_c::behavior()
 {
     Vector3 ray_start[3];
     Vector3 ray_from[3];
@@ -390,13 +390,13 @@ s32 daObjCvNewsLift_c::Behavior()
     return 1;
 }
 
-s32 daObjCvNewsLift_c::Render()
+s32 daObjCvNewsLift_c::render()
 {
     if (m_reset_timer < OBJ_CV_NEWS_LIFT_RENDER_RESET_TIMER_FRAMES_LIMIT && (m_reset_timer & 1))
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_MODELS; i++)
-        m_platform_models[i].Render(0);
+        m_platform_models[i].render(0);
     return 1;
 }
 
@@ -405,10 +405,10 @@ s32 daObjCvNewsLift_c::cleanup_resources()
     m_mesh_collider.disable();
     for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++)
         m_platform_colliders[i].disable();
-    g_cv_lift_button_model_file.Release();
-    g_cv_lift_button_collision_file.Release();
-    g_cv_news_lift_model_file.Release();
-    g_cv_news_lift_collision_file.Release();
+    g_cv_lift_button_model_file.release();
+    g_cv_lift_button_collision_file.release();
+    g_cv_news_lift_model_file.release();
+    g_cv_news_lift_collision_file.release();
     return 1;
 }
 
@@ -466,7 +466,7 @@ void daObjCvNewsLift_c::update_clsn_transforms()
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
     m_clsn_mat = g_scratch_mtx;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 
     offset = g_news_lift_platform_offsets;
     i = 0;
@@ -481,7 +481,7 @@ void daObjCvNewsLift_c::update_clsn_transforms()
         matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, hang.x, hang.y, hang.z);
         matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, s_news_lift_platform_yaws[i]);
         cursor->m_platform_mats[0] = g_scratch_mtx;
-        platform_collider->Transform(*platform_mat, m_angle.y);
+        platform_collider->transform(*platform_mat, m_angle.y);
         offset++;
         cursor = (daObjCvNewsLift_c*)((Matrix4x3*)cursor + 1);
         platform_mat++;

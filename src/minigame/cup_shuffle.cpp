@@ -116,7 +116,8 @@ struct OamAttr;
 extern int s_cup_fx_scales[];
 extern unsigned char s_cup_fx_frame_sprites[];
 extern OamAttr* s_cup_fx_sprites[];
-extern int oam_render8_d_s_mg_cup(int show, struct OamAttr* attr, int a, int b, int c, int d, int e, int f);
+extern int
+oam_render8_d_s_mg_cup(int show_value, struct OamAttr* attr, int a, int b, int c, int d, int e, int f);
 extern int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
 extern RoundRow s_cup_round_table[];
 extern s16 s_cup_shuffle_speeds[];
@@ -184,7 +185,7 @@ int cup_fx_spawn(CupFx* fx, int kind, int x, int y, signed char cup)
 {
     int slot = cup_fx_find_free(fx, kind, x, y);
     if (slot >= 0 && slot < CUP_FX_POOL_SIZE) {
-        fx[slot].Init(kind, x, y, cup);
+        fx[slot].init(kind, x, y, cup);
         return slot;
     }
     return -1;
@@ -226,7 +227,7 @@ void CupFx::move(int dx, int dy)
 void CupFx::Draw()
 {
     int frame_index = frame + row * CUP_FX_FRAMES_PER_ROW;
-    g_oam::Render(
+    g_oam::render(
             1,
             s_cup_fx_sprites[s_cup_fx_frame_sprites[frame_index]],
             x >> 12,
@@ -252,7 +253,7 @@ void CupFx::Update()
         active = 0;
 }
 
-void CupFx::Init(int kind, int x, int y, s8 cup)
+void CupFx::init(int kind, int x, int y, s8 cup)
 {
     if (kind == CUPFX_KIND_SPARKLE) {
         this->kind = 0;
@@ -497,7 +498,7 @@ void dScMgCup_c::state_wait_for_input()
 
 void dScMgCup_c::state_shuffle()
 {
-    int oldX, oldY;
+    int old_x, old_y;
 
     {
         int absoluteSpeed = m_shuffle_speed;
@@ -524,8 +525,8 @@ void dScMgCup_c::state_shuffle()
     {
         int slot = m_cup_at_slot[m_swap_slot_a];
         int cosine = FX_CosIdx(m_shuffle_angle >> 4);
-        oldX = m_cup[slot].x;
-        oldY = m_cup[slot].y;
+        old_x = m_cup[slot].x;
+        old_y = m_cup[slot].y;
         m_cup[slot].x = m_mid.x - FX_MUL(cosine, m_half_x);
     }
     {
@@ -538,14 +539,14 @@ void dScMgCup_c::state_shuffle()
     }
     {
         int slot = m_cup_at_slot[m_swap_slot_a];
-        cup_fx_move_for_cup(m_fx, (u8)(s8)slot, m_cup[slot].x - oldX, m_cup[slot].y - oldY);
+        cup_fx_move_for_cup(m_fx, (u8)(s8)slot, m_cup[slot].x - old_x, m_cup[slot].y - old_y);
     }
 
     {
         int slot = m_cup_at_slot[m_swap_slot_b];
         int cosine = FX_CosIdx(m_shuffle_angle >> 4);
-        oldX = m_cup[slot].x;
-        oldY = m_cup[slot].y;
+        old_x = m_cup[slot].x;
+        old_y = m_cup[slot].y;
         m_cup[slot].x = m_mid.x + FX_MUL(cosine, m_half_x);
     }
     {
@@ -558,7 +559,7 @@ void dScMgCup_c::state_shuffle()
     }
     {
         int slot = m_cup_at_slot[m_swap_slot_b];
-        cup_fx_move_for_cup(m_fx, (u8)(s8)slot, m_cup[slot].x - oldX, m_cup[slot].y - oldY);
+        cup_fx_move_for_cup(m_fx, (u8)(s8)slot, m_cup[slot].x - old_x, m_cup[slot].y - old_y);
     }
 
     {
@@ -791,7 +792,7 @@ void dScMgCup_c::start_round(int msg)
     mg_show_banner(MG_BANNER_LEVEL, CUP_BANNER_X, CUP_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
-s32 dScMgCup_c::Render()
+s32 dScMgCup_c::render()
 {
     int order[3];
     int initial_slot;
@@ -845,7 +846,7 @@ s32 dScMgCup_c::Render()
     return 1;
 }
 
-s32 dScMgCup_c::Behavior()
+s32 dScMgCup_c::behavior()
 {
     int cup_index;
     (this->*s_cup_state_table[m_state])();
@@ -872,7 +873,7 @@ s32 dScMgCup_c::init_resources()
 
     g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     camera_init_presenter_view(&m_camera);
-    if (m_model.Load() == 0)
+    if (m_model.load() == 0)
         return 0;
 
     G2S_SetBG0Control(

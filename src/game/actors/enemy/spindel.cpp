@@ -69,7 +69,7 @@ s32 daDgr_c::init_resources()
     return 1;
 }
 
-s32 daDgr_c::Behavior()
+s32 daDgr_c::behavior()
 {
     Vector3 dust_pos;
     Vector3 quake_pos;
@@ -188,16 +188,16 @@ s32 daDgr_c::Behavior()
     return 1;
 }
 
-s32 daDgr_c::Render()
+s32 daDgr_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daDgr_c::cleanup_resources()
 {
-    g_donguru_model_file.Release();
-    g_donguru_collision_file.Release();
+    g_donguru_model_file.release();
+    g_donguru_collision_file.release();
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     return 1;
@@ -217,7 +217,7 @@ void daDgr_c::update_clsn_matrix()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 int daDgr_c::enable_clsn_near_egg()

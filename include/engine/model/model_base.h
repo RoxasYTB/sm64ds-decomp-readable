@@ -39,7 +39,7 @@ struct ModelComponents {
 
     void update_verts_using_bones();
     void update_bones(BCAFile* file, int frame);
-    void Render(Matrix4x3* mat, const VecFx32* scale);
+    void render(Matrix4x3* mat, const VecFx32* scale);
 
     void draw_billboard_display_list(int, Matrix4x3*, const VecFx32*);
     void draw_display_list(int, const VecFx32*);

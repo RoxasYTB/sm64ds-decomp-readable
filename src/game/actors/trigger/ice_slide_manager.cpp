@@ -31,7 +31,7 @@ int daSldMng_c::init_resources()
     return 1;
 }
 
-int daSldMng_c::Behavior()
+int daSldMng_c::behavior()
 {
     switch (m_state) {
         case 0:

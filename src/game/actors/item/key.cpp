@@ -119,10 +119,10 @@ enum {
     FX_TRAIL_C = 0xb6
 };
 
-typedef void (daObjKey_c::*StateFunc)();
+typedef void (daObjKey_c::*state_func)();
 
 struct ObjKeyStateTable {
-    StateFunc slots[8];
+    state_func slots[8];
 
     u8 tail_fill[0x14];
 
@@ -205,10 +205,10 @@ void unload_key_models(int kind)
 {
     if (kind >= OBJ_KEY_NUM_KINDS)
         return;
-    g_key_model_files[kind]->Release();
+    g_key_model_files[kind]->release();
     if (s_key_model_files[kind] == 0)
         return;
-    s_key_model_files[kind]->Release();
+    s_key_model_files[kind]->release();
 }
 
 void load_key_models(int kind)
@@ -490,8 +490,8 @@ void daObjKey_c::state_star_jump()
             m_pos.y = pos[1];
             m_pos.z = pos[2];
             m_angle.y = m_player->m_angle.y;
-            m_anm_model.Advance();
-            if (m_anm_model.Finished())
+            m_anm_model.advance();
+            if (m_anm_model.finished())
                 m_step++;
             return;
         }
@@ -646,28 +646,28 @@ void daObjKey_c::update_model_transform()
 int daObjKey_c::cleanup_resources()
 {
     unload_key_models(m_state);
-    (&g_power_star_wait_animation_file)->Release();
+    (&g_power_star_wait_animation_file)->release();
     if (m_state != KEY_KIND_STAR) {
-        (&g_koopa_key_get_animation_file)->Release();
-        (&g_koopa_key_get_demo_animation_file)->Release();
-        (&g_koopa_key_open_animation_file)->Release();
-        (&g_koopa_key_w_get_animation_file)->Release();
+        (&g_koopa_key_get_animation_file)->release();
+        (&g_koopa_key_get_demo_animation_file)->release();
+        (&g_koopa_key_open_animation_file)->release();
+        (&g_koopa_key_w_get_animation_file)->release();
     }
     Event::clear_bit(EVENT_KEY);
     return 1;
 }
 
-int daObjKey_c::Render()
+int daObjKey_c::render()
 {
     int hidden = (m_flags & FLAG_HIDE) != 0;
     if (hidden)
         return 1;
     if (m_anim_id != 0) {
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     } else {
-        m_anm_model.Render(&m_scale);
+        m_anm_model.render(&m_scale);
         if (s_key_model_files[m_state] != 0 && m_anim_id == 0)
-            m_model.Render(0);
+            m_model.render(0);
     }
     return 1;
 }
@@ -677,7 +677,7 @@ static inline int is_actor_id(dActor_c* actor, int id)
     return actor->actorID == id;
 }
 
-int daObjKey_c::Behavior()
+int daObjKey_c::behavior()
 {
     Vector3 vec;
     Vector3 offset7;
@@ -694,7 +694,7 @@ int daObjKey_c::Behavior()
                 m_pos.z = pos[2];
                 m_angle.y = m_player->m_angle.y;
             }
-            if (m_anm_model.Finished() == 0) {
+            if (m_anm_model.finished() == 0) {
                 matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
                 matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
                 MTX_Concat43(m_anm_model.data.transforms, &g_scratch_mtx, &g_scratch_mtx);
@@ -711,9 +711,9 @@ int daObjKey_c::Behavior()
             }
         }
 
-        m_anm_model.Advance();
+        m_anm_model.advance();
         update_model_transform();
-        if (m_anm_model.Finished()) {
+        if (m_anm_model.finished()) {
             if (is_actor_id(this, ACTOR_OBJ_KEY)) {
                 if (m_anm_model.file != g_koopa_key_get_demo_animation_file.file_ptr)
                     mark_for_destruction();
@@ -771,8 +771,8 @@ int daObjKey_c::init_resources()
         offset7.x = s_key_star_collider_offset.x;
         offset7.y = s_key_star_collider_offset.y;
         offset7.z = s_key_star_collider_offset.z;
-        md_cc_ac_pos_c.Init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
-        m_with_mesh_clsn.Init(this, STAR_CLSN_R, 0, 0, 0);
+        md_cc_ac_pos_c.init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
+        m_with_mesh_clsn.init(this, STAR_CLSN_R, 0, 0, 0);
         m_spin_speed = SPIN_FAST;
         m_vert_accel = 0;
         Sound::play_bank3(SND_APPEAR, m_cam_space_pos);
@@ -798,8 +798,8 @@ int daObjKey_c::init_resources()
         offset.x = s_key_collider_offset.x;
         offset.y = s_key_collider_offset.y;
         offset.z = s_key_collider_offset.z;
-        md_cc_ac_pos_c.Init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
-        m_with_mesh_clsn.Init(this, KEY_CLSN_R, 0, 0, 0);
+        md_cc_ac_pos_c.init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
+        m_with_mesh_clsn.init(this, KEY_CLSN_R, 0, 0, 0);
         m_vert_accel = GRAVITY;
         m_spin_speed = 0;
     }

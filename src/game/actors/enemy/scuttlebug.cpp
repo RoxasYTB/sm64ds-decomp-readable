@@ -64,7 +64,7 @@ enum ScuttlebugAssetId {
 typedef int (daSpd_c::*PMF)();
 
 typedef struct {
-    PMF enter, run;
+    PMF enter, m_run;
 } scuttlebug_state_row;
 
 extern "C" int AngleDiff(int a, int b);
@@ -110,8 +110,8 @@ int daSpd_c::init_resources()
     dExtFrameCtrl_c::load_file(g_spider_walk_animation_file);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_c.Init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, SPD_VULN_FLAGS);
-    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(80), (Vector316*)0, (Vector316*)0);
+    md_cc_ac_c.init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, SPD_VULN_FLAGS);
+    m_with_mesh_clsn.init(this, FX32_CONST(80), FX32_CONST(80), (Vector316*)0, (Vector316*)0);
     m_with_mesh_clsn.start_detecting_water();
     m_home.x = m_pos.x;
     m_home.y = m_pos.y;
@@ -137,7 +137,7 @@ int daSpd_c::init_resources()
     return 1;
 }
 
-int daSpd_c::Behavior()
+int daSpd_c::behavior()
 {
     dec_if_above0_short(&m_timer);
     run_state();
@@ -154,11 +154,11 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daSpd_c::Render()
+int daSpd_c::render()
 {
     if (is_in_yoshi_mouth(this) || !m_state)
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -167,8 +167,8 @@ void daSpd_c::on_pending_destroy()
 
 int daSpd_c::cleanup_resources()
 {
-    g_spider_model_file.Release();
-    g_spider_walk_animation_file.Release();
+    g_spider_model_file.release();
+    g_spider_walk_animation_file.release();
     return 1;
 }
 
@@ -237,7 +237,7 @@ int daSpd_c::st_drop_init()
 
 int daSpd_c::st_drop_main()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_c);
     d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.just_hit_ground()) {
@@ -279,7 +279,7 @@ int daSpd_c::st_walk_main()
 {
     m_angle.y = (short)(m_angle.y + SPD_WALK_TURN_RATE);
     m_prev_angle.y = m_angle.y;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     unsigned short f = (unsigned short)(m_anm_model.curr_frame >> 12);
     if (f == 0 || f == SPD_FOOT_FRAME_B || f == SPD_FOOT_FRAME_C || f == SPD_FOOT_FRAME_D) {
         play_bank3_sound_at(NCS_SE_SCT_KMO_WALK, &m_cam_space_pos);
@@ -312,7 +312,7 @@ int daSpd_c::st_leap_init()
 
 int daSpd_c::st_leap_main()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     m_leap_dist -= FX32_CONST(15);
     if (m_leap_dist <= 0) {
         m_timer = SPD_ST_LEAP_MAIN_TIMER_FRAMES;
@@ -349,7 +349,7 @@ int daSpd_c::st_recoil_init()
 
 int daSpd_c::st_recoil_main()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     if (m_with_mesh_clsn.is_on_ground()) {
         m_timer = SPD_ST_RECOIL_MAIN_TIMER_FRAMES;
         set_state(STATE_WALK);
@@ -378,7 +378,7 @@ int daSpd_c::st_return_main()
     short ang = vec3_horz_angle(&m_pos, &m_anchor);
     approach_linear(m_angle.y, ang, SPD_WALK_TURN_RATE);
     m_prev_angle.y = m_angle.y;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     if (vec3_dist(&m_pos, &m_anchor) < FX32_CONST(300))
         set_state(STATE_WALK);
     try_leap_at_player();
@@ -494,7 +494,7 @@ int daSpd_c::st_knocked_away_init()
 int daSpd_c::st_knocked_away_main()
 {
     m_angle.x = m_angle.x - DEG(22.5);
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_c);
     d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.just_hit_ground() != 0 || m_timer == 0)
@@ -608,7 +608,7 @@ void daSpd_c::check_interactions()
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
-        if (hitPlayer->Hurt(v, 1, FX32_CONST(12), 1, 0, 1) != 0)
+        if (hitPlayer->hurt(v, 1, FX32_CONST(12), 1, 0, 1) != 0)
             set_state(STATE_RECOIL);
     }
 }

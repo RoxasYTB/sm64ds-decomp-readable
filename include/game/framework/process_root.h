@@ -32,7 +32,7 @@ struct fBase_c {
         fBase_c* owner;
 
         SceneNode();
-        void Reset();
+        void reset();
     };
 
     struct Manager {
@@ -100,10 +100,10 @@ struct fBase_c {
     virtual s32 cleanup_resources();
     virtual int before_cleanup_resources();
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual s32 Behavior();
+    virtual s32 behavior();
     virtual int before_behavior();
     virtual void after_behavior(u32 vf_success);
-    virtual s32 Render();
+    virtual s32 render();
     virtual int before_render();
     virtual void after_render(u32 vf_success);
     virtual void on_pending_destroy();

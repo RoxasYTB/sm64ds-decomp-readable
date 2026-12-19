@@ -31,7 +31,7 @@ struct OamAnimation {
     OamAnimation();
     ~OamAnimation();
 
-    void Init(int* src, int screen, int loops, u8 enabled, u8 affine);
+    void init(int* src, int screen, int loops, u8 enabled, u8 affine);
 #endif
 };
 

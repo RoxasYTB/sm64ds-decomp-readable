@@ -15,12 +15,12 @@ int daCamTag_c::init_resources()
     return 1;
 }
 
-int daCamTag_c::Behavior()
+int daCamTag_c::behavior()
 {
     return 1;
 }
 
-int daCamTag_c::Render()
+int daCamTag_c::render()
 {
     return 1;
 }

@@ -65,7 +65,7 @@ struct dBgW {
     int disable();
     int is_enabled();
 
-    void Reset();
+    void reset();
     void set_actor(dActor_c*);
     dActor_c* get_actor() const;
     s32 get_actor_unique_id() const;

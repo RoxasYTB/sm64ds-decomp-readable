@@ -1,7 +1,7 @@
 #include "menu/gfx2d/oam_node.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007OamNode::Reset()
+void Ov007OamNode::reset()
 {
     int i;
     y = 0;

@@ -59,7 +59,7 @@ int daPukupuku_c::init_resources()
     v.x = s_pukupuku_collider_offset.x;
     v.y = s_pukupuku_collider_offset.y;
     v.z = s_pukupuku_collider_offset.z;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this, v, FX32_CONST(50), FX32_CONST(60), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_YOSHI_TONGUE
     );
 
@@ -67,7 +67,7 @@ int daPukupuku_c::init_resources()
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;
     m_angle.y = m_prev_angle.y;
-    m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
     m_anm_model.set_anim((BCAFile*)g_pukupuku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
@@ -75,7 +75,7 @@ int daPukupuku_c::init_resources()
     return 1;
 }
 
-int daPukupuku_c::Behavior()
+int daPukupuku_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_pos_c.clear();
@@ -97,7 +97,7 @@ int daPukupuku_c::Behavior()
     }
     m_angle.y = m_prev_angle.y;
     m_anm_model.speed = FX32_ONE;
-    static_cast<dExtFrameCtrl_c&>(m_anm_model).Advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model).advance();
     update_model_matrix();
     check_player_hit();
     md_cc_ac_pos_c.clear();
@@ -115,11 +115,11 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daPukupuku_c::Render()
+int daPukupuku_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -128,8 +128,8 @@ void daPukupuku_c::on_pending_destroy()
 
 int daPukupuku_c::cleanup_resources()
 {
-    g_pukupuku_model_file.Release();
-    g_pukupuku_swim_animation_file.Release();
+    g_pukupuku_model_file.release();
+    g_pukupuku_swim_animation_file.release();
     return 1;
 }
 
@@ -217,7 +217,7 @@ void daPukupuku_c::check_player_hit()
                 hv.x = m_pos.x;
                 hv.y = m_pos.y;
                 hv.z = m_pos.z;
-                a->Hurt(hv, 1, FX32_CONST(12), 1, 0, 1);
+                a->hurt(hv, 1, FX32_CONST(12), 1, 0, 1);
             }
         }
     }

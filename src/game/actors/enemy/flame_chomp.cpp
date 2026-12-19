@@ -86,10 +86,10 @@ int daKrpa_c::init_resources()
     offset.x = 0;
     offset.y = -FX32_CONST(50);
     offset.z = 0;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this, offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE
     );
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     m_vert_accel = 0;
     m_terminal_velocity = 0;
@@ -110,16 +110,16 @@ int daKrpa_c::init_resources()
     return 1;
 }
 
-int daKrpa_c::Behavior()
+int daKrpa_c::behavior()
 {
     execute_state();
     update_model_and_shadow();
     return 1;
 }
 
-int daKrpa_c::Render()
+int daKrpa_c::render()
 {
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
@@ -128,7 +128,7 @@ void daKrpa_c::on_pending_destroy()
 
 int daKrpa_c::cleanup_resources()
 {
-    g_keronpa_model_file.Release();
+    g_keronpa_model_file.release();
     return 1;
 }
 extern DaKrpaState s_krpa_states[];
@@ -139,12 +139,12 @@ void daKrpa_c::change_state(int state)
 }
 void daKrpa_c::enter_state()
 {
-    da_krpa_state_method* method = &this->m_state_methods->init;
+    da_krpa_state_method* method = &this->m_state_methods->m_init_slot;
     (this->**method)();
 }
 void daKrpa_c::execute_state()
 {
-    da_krpa_state_method* method = &this->m_state_methods->behavior;
+    da_krpa_state_method* method = &this->m_state_methods->m_behavior_slot;
     (this->**method)();
 }
 extern const s16 s_krpa_idle_rotation_keys[2] = {
@@ -262,7 +262,7 @@ int daKrpa_c::execute_idle()
     } else {
         this->m_state_timer = KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES;
     }
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     u32 frame = this->m_frame_controller.next_frame();
     this->m_scale.x = frame;
     this->m_scale.y = frame;
@@ -299,7 +299,7 @@ int daKrpa_c::execute_spit()
     }
     if (this->m_frame_controller.cursor == this->m_frame_controller.count)
         this->change_state(STATE_IDLE);
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     u32 frame = this->m_frame_controller.next_frame();
     this->m_scale.x = frame;
     this->m_scale.y = frame;
@@ -351,7 +351,7 @@ int daKrpa_c::enter_knocked_away()
 int daKrpa_c::execute_knocked_away()
 {
     this->m_angle.x = this->m_angle.x - DEG(22.5);
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     this->update_pos(&this->md_cc_ac_pos_c);
     d_bg_ch_actr_update_discrete_no_lava_veneer(&this->m_with_mesh_clsn);
     if (this->m_with_mesh_clsn.just_hit_ground() || dec_if_above0_byte(&this->m_state_timer) == 0) {

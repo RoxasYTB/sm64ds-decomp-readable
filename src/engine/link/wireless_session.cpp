@@ -371,7 +371,7 @@ u64 tick_get_milliseconds(void);
 void OS_InitTick_Veneer(void);
 
 void WFS_Init(
-        int isParent,
+        int is_parent,
         int port,
         void (*stateCallback)(int),
         void* (*allocFunc)(void* arg, unsigned int size, void* ptr),
@@ -471,7 +471,7 @@ void wf_si_load_tables(void)
 
     fp = wf_si_alloc(sl);
 
-    if (g_wfs_work.is_parent != 0) {
+    if (g_wfs_work.m_is_parent != 0) {
         FSArchive* sb;
         char* buf;
         int rounded_size;
@@ -643,7 +643,7 @@ void wf_si_on_send_message_done(void* arg)
     WFSWork* g = &g_wfs_work;
     if (g->state == 0)
         return;
-    if (g->is_parent == 0)
+    if (g->m_is_parent == 0)
         return;
     {
         WFSParentContext* s = &g->context.parent;
@@ -658,7 +658,7 @@ void wf_si_send_ack(void)
     WFSiMessage resize_msg;
     WFSiMessage reply_msg;
 
-    if (g_wfs_work.is_parent == 0) {
+    if (g_wfs_work.m_is_parent == 0) {
         return;
     }
     if (area->msg_busy != 0) {
@@ -922,7 +922,7 @@ void wf_si_read_request(FSFile* file)
 void wf_si_set_mp_data(void)
 {
     WFSWork* work = &g_wfs_work;
-    int f0 = work->is_parent;
+    int f0 = work->m_is_parent;
     u16 a;
     u16 r;
     if (f0 != 0)
@@ -971,21 +971,21 @@ void wf_si_port_callback(void* arg)
 
     switch (cb->state) {
         case WM_STATECODE_CONNECTED:
-            if (g->is_parent == 0)
+            if (g->m_is_parent == 0)
                 return;
             if (g->is_running != 0)
                 return;
             wf_si_set_mp_data();
             return;
         case WM_STATECODE_DISCONNECTED:
-            if (g->is_parent == 0)
+            if (g->m_is_parent == 0)
                 return;
             base->all_bitmap &= ~(1 << cb->aid);
             return;
         case WM_STATECODE_PORT_RECV: {
             s32 data = (s32)cb->data;
             u32 length = cb->length;
-            if (g->is_parent != 0) {
+            if (g->m_is_parent != 0) {
                 u32 aid = cb->aid;
                 base->all_bitmap |= (1 << aid);
                 WBT_MpParentRecvHook(data, length, aid);
@@ -1265,8 +1265,8 @@ void wf_si_on_child_system_callback(void* arg)
                 DC_FlushRange(g_wfs_work.table, g_wfs_work.table_size);
                 wf_si_replace_rom_archive((int*)g_wfs_work.table);
                 g_wfs_work.state = WFS_STATE_READY;
-                if (g_wfs_work.state_func != 0) {
-                    g_wfs_work.state_func(0);
+                if (g_wfs_work.m_state_func != 0) {
+                    g_wfs_work.m_state_func(0);
                 }
                 return;
             }
@@ -1329,7 +1329,7 @@ static inline void flush_file_share_area(char* base, unsigned int size)
 }
 
 void WFS_Init(
-        int isParent,
+        int is_parent,
         int port,
         void (*stateCallback)(int),
         void* (*allocFunc)(void* arg, unsigned int size, void* ptr),
@@ -1344,12 +1344,12 @@ void WFS_Init(
         g_wfs_initialized = 1;
         OS_RestoreInterrupts(state);
 
-        G->is_parent = isParent;
+        G->m_is_parent = is_parent;
         G->port = port;
         G->send_idle = 0;
         G->is_running = 0;
         G->state = 1;
-        G->state_func = stateCallback;
+        G->m_state_func = stateCallback;
         G->alloc_func = allocFunc;
         G->alloc_arg = allocArg;
         G->target_file = 0;
@@ -1362,7 +1362,7 @@ void WFS_Init(
             OS_Terminate();
         FS_Init(FS_DMA_NOT_USE);
 
-        if (G->is_parent != 0) {
+        if (G->m_is_parent != 0) {
             {
                 char* base = (char*)&G->context;
                 WFSiFileList* node;
@@ -1462,7 +1462,7 @@ void WFS_Start(void)
 {
     int old;
     g_wfs_stat = 1;
-    old = g_wfs_work.is_parent;
+    old = g_wfs_work.m_is_parent;
     g_wfs_work.send_idle = 1;
     if (old == 0) {
         WFSChildContext* child = &g_wfs_work.context.child;
@@ -1472,7 +1472,7 @@ void WFS_Start(void)
     } else {
         void (*fn)(int);
         g_wfs_work.state = WFS_STATE_READY;
-        fn = g_wfs_work.state_func;
+        fn = g_wfs_work.m_state_func;
         if (fn != 0) {
             fn(0);
         }
@@ -1496,7 +1496,7 @@ void WFS_End(void)
 
         work->state = 0;
 
-        if (g_wfs_work.is_parent == 0) {
+        if (g_wfs_work.m_is_parent == 0) {
             FSFile* p = work->target_file;
             WFSChildContext* child = &work->context.child;
             if (p != 0) {

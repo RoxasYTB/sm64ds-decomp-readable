@@ -42,7 +42,7 @@ extern unsigned char g_current_star_id;
 daWater_Hakidasi_c::~daWater_Hakidasi_c()
 { }
 
-int daWater_Hakidasi_c::State0()
+int daWater_Hakidasi_c::state0()
 {
     Vector3 vec;
     Vector3 delta;
@@ -210,20 +210,20 @@ void daWater_Hakidasi_c::empty_hakidasi_step()
 
 s32 daWater_Hakidasi_c::cleanup_resources()
 {
-    g_w_ring_model_file.Release();
-    g_number_model_file.Release();
+    g_w_ring_model_file.release();
+    g_number_model_file.release();
     return 1;
 }
 
 void daWater_Hakidasi_c::on_pending_destroy()
 { }
 
-s32 daWater_Hakidasi_c::Render()
+s32 daWater_Hakidasi_c::render()
 {
     return 1;
 }
 
-s32 daWater_Hakidasi_c::Behavior()
+s32 daWater_Hakidasi_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     State* h = m_state;
@@ -249,7 +249,7 @@ s32 daWater_Hakidasi_c::init_resources()
         && (g_current_star_id == 1 || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), 1) == 0)) {
         return 0;
     }
-    md_cc_ac_c.Init(this, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_c.init(this, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     set_state((State*)&s_hakidasi_state);
     return 1;
 }
@@ -261,5 +261,5 @@ daWater_Hakidasi_c* da_water_hakidasi_c_class_init()
 
 daWater_Hakidasi_c::State s_hakidasi_state = {
     &daWater_Hakidasi_c::init_state0,
-    &daWater_Hakidasi_c::State0,
+    &daWater_Hakidasi_c::state0,
 };

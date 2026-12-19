@@ -68,7 +68,7 @@ struct daOts_c : dEnemyBase_c {
     { }
 
     virtual int cleanup_resources();
-    virtual int Render();
+    virtual int render();
     virtual int on_aimed_at_with_egg();
 
     virtual void update_run_state();
@@ -79,7 +79,7 @@ struct daOts_c : dEnemyBase_c {
     virtual void play_death_sound();
 
     virtual int init_resources() = 0;
-    virtual int Behavior() = 0;
+    virtual int behavior() = 0;
 
     int init_resources_common();
     int behavior_common();

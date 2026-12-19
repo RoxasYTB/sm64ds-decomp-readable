@@ -1032,7 +1032,7 @@ void daTrs_c::relocate_away_from_player()
 
 void daTrs_c::update_key_boo_defeated()
 {
-    Stop();
+    stop();
     unsigned short v = this->m_state_timer;
     if (v > TRS_KEY_DROP_FRAME)
         return;
@@ -1099,7 +1099,7 @@ void daTrs_c::update_key_boo_hit()
 
         this->m_boo_flags.visible = 0;
         this->m_state = KEY_BOO_STATE_TALK;
-        Stop();
+        stop();
         this->m_prev_angle.x = 0;
         this->m_prev_angle.y = 0;
         this->m_prev_angle.z = 0;
@@ -1123,7 +1123,7 @@ void daTrs_c::update_key_boo_hit()
     this->m_state = KEY_BOO_STATE_RELOCATE;
     this->md_cc_ac_pos_c.flags |= DCC_DISABLED;
     this->m_target_opacity = 0;
-    Stop();
+    stop();
     this->m_relocate_timer = TRS_UPDATE_KEY_BOO_HIT_RELOCATE_TIMER_FRAMES;
     play_bank3_sound_at_position(NCS_SE_SCT_KTL_WARP_IN, &this->m_cam_space_pos);
 }
@@ -1392,7 +1392,7 @@ void daTrs_c::update_key_boo_attack()
             s_key_boo_turn_speed_by_hit_points[this->m_hit_points - 1]
     );
 
-    if (this->m_anm_model.Finished()) {
+    if (this->m_anm_model.finished()) {
         if (vanish_or_appear()) {
             if (this->m_anm_model.file == (BCAFile*)g_boss_teresa_fire_st_animation_file.file_ptr) {
                 play_bank3_sound_at_position(NCS_SE_SCT_KTL_TAME, &this->m_cam_space_pos);
@@ -1494,7 +1494,7 @@ void daTrs_c::update_key_boo_chase()
         this->md_cc_ac_pos_c.flags |= DCC_DISABLED;
         this->m_target_opacity = 0;
         this->m_horz_speed = 0;
-        Stop();
+        stop();
         this->m_relocate_timer = TRS_UPDATE_KEY_BOO_CHASE_RELOCATE_TIMER_FRAMES;
         play_bank3_sound_at_position(NCS_SE_SCT_KTL_WARP_IN, &this->m_cam_space_pos);
         return;
@@ -1606,7 +1606,7 @@ void daTrs_c::update_big_boo_approach()
 void daTrs_c::update_big_boo_defeated()
 {
     this->m_boo_flags.hit_by_param3_player = 0;
-    Stop();
+    stop();
 
     if (this->m_state_timer <= TRS_DEFEAT_STAR_FRAME) {
         if (this->m_state_timer == TRS_DEFEAT_STAR_FRAME) {
@@ -1838,7 +1838,7 @@ void daTrs_c::update_big_boo_inactive()
     } else {
         this->m_boo_flags.visible = 0;
         this->md_cc_ac_pos_c.flags |= DCC_DISABLED;
-        Stop();
+        stop();
     }
 }
 
@@ -2165,7 +2165,7 @@ void daTrs_c::handle_attack_status()
 
 void daTrs_c::update_leashed_inactive()
 {
-    Stop();
+    stop();
     this->m_state = BOO_STATE_CHASE;
     this->m_clsn_scale = FX32_CONST(1.0);
     this->m_target_opacity = TRS_OPACITY_FULL;
@@ -2175,7 +2175,7 @@ void daTrs_c::update_inactive()
 {
     if (this->m_death_mode == TRS_DEATH_MODE_VENEER)
         this->m_unused_death_word = TRS_UNUSED_DEATH_WORD;
-    Stop();
+    stop();
     find_parent_big_boo();
     if (should_be_active() != 0) {
         if (this->m_death_mode != TRS_DEATH_MODE_VENEER)
@@ -2410,7 +2410,7 @@ int daTrs_c::get_attack_status()
                         }
 
                         v1 = this->m_pos;
-                        player->Hurt(v1, this->m_hurt_damage, FX32_CONST(12), 1, 0, 1);
+                        player->hurt(v1, this->m_hurt_damage, FX32_CONST(12), 1, 0, 1);
                         play_bank3_sound_at(NCS_SE_SCT_TEL_CRASH, &this->m_cam_space_pos);
                         return -1;
                     }
@@ -2438,7 +2438,7 @@ int daTrs_c::get_attack_status()
                     }
                 } else {
                     v2 = this->m_pos;
-                    player->Hurt(v2, this->m_hurt_damage, FX32_CONST(12), 1, 0, 1);
+                    player->hurt(v2, this->m_hurt_damage, FX32_CONST(12), 1, 0, 1);
                     play_bank3_sound_at(NCS_SE_SCT_TEL_CRASH, &this->m_cam_space_pos);
                     return -1;
                 }
@@ -2501,7 +2501,7 @@ int daTrs_c::update_during_nonlethal_hit(int speed)
 {
     u16 t;
 
-    Stop();
+    stop();
     if (m_state_timer == 0)
         set_move_yaw_for_during_hit(1);
     t = m_state_timer;
@@ -2522,7 +2522,7 @@ int daTrs_c::update_after_bounced_on(int arg)
 {
     unsigned int t;
 
-    Stop();
+    stop();
     if (m_state_timer == 0)
         set_move_yaw_for_during_hit(0);
     t = m_state_timer;
@@ -2724,7 +2724,7 @@ int daTrs_c::should_be_stopped()
     return 0;
 }
 
-void daTrs_c::Stop()
+void daTrs_c::stop()
 {
     this->m_horz_speed = 0;
     this->m_speed.y = 0;
@@ -2734,7 +2734,7 @@ void daTrs_c::Stop()
 
 int daTBasket_c::cleanup_resources()
 {
-    g_t_basket_model_file.Release();
+    g_t_basket_model_file.release();
     return 1;
 }
 
@@ -2760,19 +2760,19 @@ int daTrs_c::cleanup_resources()
     if (m_carried_id == TRS_ID_BLUE_COIN)
         unload_blue_coin_model();
     else if (m_carried_id == TRS_ID_T_BASKET)
-        g_t_basket_model_file.Release();
+        g_t_basket_model_file.release();
 
     b = (actorID == TRS_ID_TERESA);
     if (b != 0) {
-        g_teresa_model_file.Release();
-        g_teresa_wait_animation_file.Release();
+        g_teresa_model_file.release();
+        g_teresa_wait_animation_file.release();
     } else {
-        g_boss_teresa_model_file.Release();
-        g_boss_teresa_wait_animation_file.Release();
+        g_boss_teresa_model_file.release();
+        g_boss_teresa_wait_animation_file.release();
         if (m_variant == TRS_VARIANT_BIG_KEY) {
             unload_key_models(TRS_NUM_KEY_MODELS);
-            g_boss_teresa_fire_animation_file.Release();
-            g_boss_teresa_fire_st_animation_file.Release();
+            g_boss_teresa_fire_animation_file.release();
+            g_boss_teresa_fire_st_animation_file.release();
         }
     }
     unload_cap_model();
@@ -2782,7 +2782,7 @@ int daTrs_c::cleanup_resources()
 void daTrs_c::on_pending_destroy()
 { }
 
-int daTrs_c::Render()
+int daTrs_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
@@ -2791,7 +2791,7 @@ int daTrs_c::Render()
         if (!m_boo_flags.visible)
             return 1;
         if (m_boo_flags.carrying) {
-            m_carried_model.Render(&m_carried_scale);
+            m_carried_model.render(&m_carried_scale);
         }
         render_cap_model(0);
     }
@@ -2808,21 +2808,21 @@ int daTrs_c::Render()
     if (m_death_state != ENEMY_DEATH_INVINCIBLE_CHAR
         && (m_state == BOO_STATE_DYING || m_state == BOO_STATE_DYING || m_state == BOO_STATE_DYING
             || m_state == BOO_STATE_DYING)) {
-        m_anm_model.dExtSimpleModel_c::Render(&m_scale);
+        m_anm_model.dExtSimpleModel_c::render(&m_scale);
     } else {
-        m_anm_model.Render(&m_scale);
+        m_anm_model.render(&m_scale);
     }
 
     return 1;
 }
 
-int daTBasket_c::Render()
+int daTBasket_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daTrs_c::Behavior()
+int daTrs_c::behavior()
 {
     Vector3 pv;
     Vector3 v1;
@@ -3067,7 +3067,7 @@ int daTrs_c::Behavior()
     }
     if ((((m_state != BOO_STATE_DYING) && (m_state != BOO_STATE_DYING)) && (m_state != BOO_STATE_DYING))
         && (m_state != BOO_STATE_DYING))
-        m_anm_model.Advance();
+        m_anm_model.advance();
     update_model_and_shadow();
     md_cc_ac_pos_c.clear();
     if (m_opacity == TRS_OPACITY_FULL) {
@@ -3077,7 +3077,7 @@ int daTrs_c::Behavior()
     return 1;
 }
 
-int daTBasket_c::Behavior()
+int daTBasket_c::behavior()
 {
     int onGround = 0;
     int secret_done = 1;
@@ -3160,13 +3160,13 @@ int daTrs_c::init_resources()
         m_clsn_off.x = 0;
         m_clsn_off.y = 0;
         m_clsn_off.z = z_bias;
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this, m_clsn_off, m_clsn_radius << 0xc, m_clsn_height << 0xc, DCC_ENEMY, TRS_HIT_MASK
         );
         if (m_variant != TRS_VARIANT_BIG_KEY) {
-            m_with_mesh_clsn.Init(this, FX32_CONST(220), FX32_CONST(220), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(220), FX32_CONST(220), 0, 0);
         } else {
-            m_with_mesh_clsn.Init(this, FX32_CONST(200), FX32_CONST(180), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(200), FX32_CONST(180), 0, 0);
         }
     } else {
         m_variant = param1 & TRS_VARIANT_PARAM_MASK;
@@ -3191,14 +3191,14 @@ int daTrs_c::init_resources()
             m_clsn_radius = 0x4a;
             m_clsn_height = 0x64;
         }
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this, m_clsn_off, m_clsn_radius << 0xc, m_clsn_height << 0xc, DCC_ENEMY, TRS_HIT_MASK
         );
         if (g_current_sublevel == SUBLEVEL_TERESA_HOUSE && m_pos.x == FX32_CONST(3000)
             && m_area_id == TRS_TERESA_SPAWN_AREA) {
             m_boo_flags.limit_z = 1;
         }
-        m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+        m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     }
 
     m_carried_id = TRS_ID_END_OF;
@@ -3374,8 +3374,8 @@ int daTBasket_c::init_resources()
         return 0;
     m_vert_accel = -FX32_CONST(4);
     m_terminal_velocity = -FX32_CONST(70);
-    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
     mParticleID = 0;
     m_sound_timer = 0;

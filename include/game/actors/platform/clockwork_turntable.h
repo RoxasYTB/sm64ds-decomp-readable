@@ -16,8 +16,8 @@ struct daObjCtKaitendai_c : dBgActor_c {
 
     int cleanup_resources();
     int init_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void update_shadow();
 

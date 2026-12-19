@@ -1168,7 +1168,7 @@ void dScMgTeresa_c::reveal_draw()
 {
     if (m_reveal[0].visible == 0)
         return;
-    g_oam::Render(
+    g_oam::render(
             0,
             s_teresa_reveal_sprites[m_reveal[0].sprite],
             m_reveal[0].x >> 12,
@@ -1638,7 +1638,7 @@ void dScMgTeresa_c::draw_boos()
 
             if (translucent != 0)
                 mode = 1;
-            g_oam::Render(
+            g_oam::render(
                     1, (struct OamAttr*)frames[idx], x, y, -1, priority, FX32_CONST(1), FX32_CONST(1), 0, mode
             );
         }
@@ -2364,10 +2364,10 @@ void dScMgTeresa_c::on_new_record()
     free_gfx_slots_by_id(MG_BANNER_GAME_OVER);
 }
 
-void dScMgTeresa_c::start_round(int reset)
+void dScMgTeresa_c::start_round(int reset_value)
 {
     volatile unsigned short val;
-    if (reset == MG_STATE_ROUND_CLEAR) {
+    if (reset_value == MG_STATE_ROUND_CLEAR) {
         const unsigned int level = m_level;
         m_level = level + 1;
         if (m_level > TERESA_MAX_LEVEL)
@@ -2394,7 +2394,7 @@ void dScMgTeresa_c::start_round(int reset)
     deallocate(h);
 }
 
-s32 dScMgTeresa_c::Render()
+s32 dScMgTeresa_c::render()
 {
     draw_score_tally(TERESA_TALLY_X, TERESA_TALLY_Y, 1);
     found_number_draw_all();
@@ -2408,7 +2408,7 @@ s32 dScMgTeresa_c::Render()
     return 1;
 }
 
-s32 dScMgTeresa_c::Behavior()
+s32 dScMgTeresa_c::behavior()
 {
     (this->*s_teresa_scene_state_table[m_scene_state].pmf)();
     exclaim_update_all();

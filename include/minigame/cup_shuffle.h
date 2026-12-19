@@ -13,7 +13,7 @@ struct CupFx {
     void move(int dx, int dy);
     void Draw();
     void Update();
-    void Init(int kind, int x, int y, s8 cup);
+    void init(int kind, int x, int y, s8 cup);
 
     s32 x;
     s32 y;
@@ -45,8 +45,8 @@ struct dScMgCup_c : dScMgSingle3DBase_c {
     s32 init_resources();
     virtual void start_round(int arg);
     virtual void on_new_record();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     void play_anim_sound(int anim, int frame, int cup);
     void draw_oam_list(OamAttr* list, int x, int y, int scale, int content);

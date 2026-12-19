@@ -56,11 +56,11 @@ struct daMip_c : dEnemyBase_c {
 
     virtual s32 on_yoshi_try_eat();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     int test_water_below();
     void update_grab();

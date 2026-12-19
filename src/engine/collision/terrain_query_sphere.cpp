@@ -28,10 +28,10 @@ void dBgCh_SphCrr::reset_query()
     flags &= ~SPHCRR_BIT1;
     flags &= ~SPHCRR_RISING;
     flags &= ~SPHCRR_WATER_TRACK;
-    dBgPi::Reset();
-    m_clsn_result1.Reset();
-    m_clsn_result2.Reset();
-    m_clsn_result3.Reset();
+    dBgPi::reset();
+    m_clsn_result1.reset();
+    m_clsn_result2.reset();
+    m_clsn_result3.reset();
     m_floor_normal.x = 0;
     m_floor_normal.y = -FX32_ONE;
     m_floor_normal.z = 0;
@@ -45,24 +45,24 @@ void dBgCh_SphCrr::reset_displacement()
     m_push_out_min.z = m_push_out_max.z = 0;
 }
 
-void dBgCh_SphCrr::expand_push_out_bounds(s32 minX, s32 minY, s32 min_z, s32 maxX, s32 maxY, s32 max_z)
+void dBgCh_SphCrr::expand_push_out_bounds(s32 min_x, s32 min_y, s32 min_z, s32 max_x, s32 max_y, s32 max_z)
 {
-    if (m_push_out_min.x > minX)
-        m_push_out_min.x = minX;
-    if (m_push_out_max.x < minX)
-        m_push_out_max.x = minX;
-    if (m_push_out_min.x > maxX)
-        m_push_out_min.x = maxX;
-    if (m_push_out_max.x < maxX)
-        m_push_out_max.x = maxX;
-    if (m_push_out_min.y > minY)
-        m_push_out_min.y = minY;
-    if (m_push_out_max.y < minY)
-        m_push_out_max.y = minY;
-    if (m_push_out_min.y > maxY)
-        m_push_out_min.y = maxY;
-    if (m_push_out_max.y < maxY)
-        m_push_out_max.y = maxY;
+    if (m_push_out_min.x > min_x)
+        m_push_out_min.x = min_x;
+    if (m_push_out_max.x < min_x)
+        m_push_out_max.x = min_x;
+    if (m_push_out_min.x > max_x)
+        m_push_out_min.x = max_x;
+    if (m_push_out_max.x < max_x)
+        m_push_out_max.x = max_x;
+    if (m_push_out_min.y > min_y)
+        m_push_out_min.y = min_y;
+    if (m_push_out_max.y < min_y)
+        m_push_out_max.y = min_y;
+    if (m_push_out_min.y > max_y)
+        m_push_out_min.y = max_y;
+    if (m_push_out_max.y < max_y)
+        m_push_out_max.y = max_y;
     if (m_push_out_min.z > min_z)
         m_push_out_min.z = min_z;
     if (m_push_out_max.z < min_z)

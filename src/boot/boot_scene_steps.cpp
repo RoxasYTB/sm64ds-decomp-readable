@@ -173,7 +173,7 @@ s32 dScBoot_c::init_resources()
     return 1;
 }
 
-s32 dScBoot_c::Behavior()
+s32 dScBoot_c::behavior()
 {
     u16 keys_held, keys_pressed;
     int frame_step;

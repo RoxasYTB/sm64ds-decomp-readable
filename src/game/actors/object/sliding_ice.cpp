@@ -46,18 +46,18 @@ int daObjSlIceBlock_c::cleanup_resources()
     if (ok) {
         m_mesh_collider.disable();
     }
-    g_sl_ice_brock_model_file.Release();
-    g_sl_ice_brock_collision_file.Release();
+    g_sl_ice_brock_model_file.release();
+    g_sl_ice_brock_collision_file.release();
     return 1;
 }
 
-int daObjSlIceBlock_c::Render()
+int daObjSlIceBlock_c::render()
 {
     int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
         update_model_pos_and_rot_y();
         update_clsn_pos_and_rot();
-        m_model.Render(0);
+        m_model.render(0);
     }
     return 1;
 }
@@ -67,7 +67,7 @@ static inline int is_actor_id(dActor_c* actor, int id)
     return actor->actorID == id;
 }
 
-int daObjSlIceBlock_c::Behavior()
+int daObjSlIceBlock_c::behavior()
 {
     if (is_actor_id(this, ACTOR_SL_ICEBLOCK_SHOT)) {
         if (dec_if_above0_short(&m_delay_timer) == 0) {

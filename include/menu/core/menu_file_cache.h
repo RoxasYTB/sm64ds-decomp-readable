@@ -17,7 +17,7 @@ void file_cache_release(int idx);
 }
 #endif
 
-void file_cache_init(int load, int release);
+void file_cache_init(int load_value, int release_value);
 void file_cache_release_all(void);
 
 #endif

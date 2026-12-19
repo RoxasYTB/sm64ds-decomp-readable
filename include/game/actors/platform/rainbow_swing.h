@@ -14,8 +14,8 @@ struct daObjRcBuranko_c : dBgActor_c {
     { }
 
     int init_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
     int cleanup_resources();
 
     void update_model_matrix();

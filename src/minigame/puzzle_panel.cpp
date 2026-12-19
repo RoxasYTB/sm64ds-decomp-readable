@@ -1633,7 +1633,7 @@ void dScMgPanel_c::start_round(int flag)
     g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
 }
 
-s32 dScMgPanel_c::Render()
+s32 dScMgPanel_c::render()
 {
     draw_score_tally(PANEL_TALLY_X, PANEL_TALLY_Y, 1);
     draw_cursor();
@@ -1644,7 +1644,7 @@ s32 dScMgPanel_c::Render()
     return 1;
 }
 
-s32 dScMgPanel_c::Behavior()
+s32 dScMgPanel_c::behavior()
 {
     extern panel_state_fn s_panel_scene_state_table[];
     (this->*s_panel_scene_state_table[m_state])();

@@ -69,8 +69,8 @@ int g_cursor_confirm_toggle;
 void cursor_touch_item(TPData* sample)
 {
     Ov007Item* item = g_menu_work->item_views[s_cursor->state->current_state]->item;
-    int x = item->posX;
-    int y = item->posY;
+    int x = item->pos_x;
+    int y = item->pos_y;
     sample->x = x >> 0xc;
     sample->y = y >> 0xc;
     sample->touch = 1;
@@ -419,13 +419,13 @@ void cursor_update_state(void)
     }
 
     {
-        int state1 = g_menu_work->states[STATES_SCREEN]->current_state;
+        int state1_value = g_menu_work->states[STATES_SCREEN]->current_state;
 
-        switch (state1) {
+        switch (state1_value) {
             case SCREEN_TITLE: {
                 Ov007MenuState* s2 = g_menu_work->states[STATES_STEP];
-                int state2 = s2->current_state;
-                switch (state2) {
+                int state2_value = s2->current_state;
+                switch (state2_value) {
                     case TITLE_IDLE:
                         if (s2->requested_state == -1)
                             s_cursor->state->requested_state = cursor_next_state();
@@ -454,8 +454,8 @@ void cursor_update_state(void)
             case SCREEN_FILE_SELECT: {
                 Ov007MenuState* s2 = g_menu_work->states[STATES_STEP];
                 if (s2->state_ticks == 0) {
-                    int state3 = s2->current_state;
-                    switch (state3) {
+                    int state3_value = s2->current_state;
+                    switch (state3_value) {
                         case FILE_ACTION_BUTTONS: {
                             Ov007MenuState* p = s_cursor->state;
                             int cur = p->current_state;
@@ -533,12 +533,12 @@ void cursor_update_state(void)
 void cursor_update_parked(void)
 {
     Ov007Work* g = g_menu_work;
-    int state1 = g->states[STATES_SCREEN]->current_state;
+    int state1_value = g->states[STATES_SCREEN]->current_state;
 
-    switch (state1) {
+    switch (state1_value) {
         case SCREEN_TITLE: {
-            int state2 = g->states[STATES_STEP]->current_state;
-            switch (state2) {
+            int state2_value = g->states[STATES_STEP]->current_state;
+            switch (state2_value) {
                 case TITLE_IDLE: {
                     int accept = 0;
                     int pressed = 0;

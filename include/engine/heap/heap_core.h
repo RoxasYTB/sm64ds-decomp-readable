@@ -37,12 +37,12 @@ struct Heap_t {
     u32 reallocate(void* ptr, u32 size);
     int Sizeof(void* ptr);
     void destroy();
-    bool Intact();
+    bool intact();
     void rescue();
     u32 max_allocation_unit_size();
     void set_node_id(u32 id);
     u32 resize_to_fit();
-    Heap_t* SetDefault();
+    Heap_t* set_default();
 
     void _Destroy();
     void* _Allocate(u32 size, int align);

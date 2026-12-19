@@ -108,18 +108,18 @@ s32 daObjPile_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_pile_model_file.Release();
-    g_pile_collision_file.Release();
+    g_pile_model_file.release();
+    g_pile_collision_file.release();
     return 1;
 }
 
-s32 daObjPile_c::Render()
+s32 daObjPile_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjPile_c::Behavior()
+s32 daObjPile_c::behavior()
 {
     daPly_c* player = closest_player();
     if (m_steps_left == OBJ_PILE_NUM_STEPS && get_bit_in_death_table() == 0

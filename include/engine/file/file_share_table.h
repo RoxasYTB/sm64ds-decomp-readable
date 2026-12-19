@@ -88,12 +88,12 @@ typedef struct WFSChildContext {
 } WFSChildContext;
 
 typedef struct WFSWork {
-    int is_parent;
+    int m_is_parent;
 
     int send_idle;
     int is_running;
     int state;
-    void (*state_func)(int);
+    void (*m_state_func)(int);
     void* (*alloc_func)(void* arg, unsigned int size, void* ptr);
     void* alloc_arg;
     struct FSFile* target_file;

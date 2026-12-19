@@ -331,26 +331,26 @@ int EntryMesh::destroy()
     return 1;
 }
 
-int EntryMesh::Render()
+int EntryMesh::render()
 {
     (this->*m_state[ENTRY_MESH_HANDLER_RENDER])();
     return 1;
 }
 
-int EntryMesh::Behavior()
+int EntryMesh::behavior()
 {
     (this->*m_state[ENTRY_MESH_HANDLER_BEHAVIOR])();
     return 1;
 }
 
-int EntryMesh::Init(const Vector3* pos, int angle_y)
+int EntryMesh::init(const Vector3* pos, int angle_y)
 {
     m_grid_dim[0] = ENTRY_GRID_DIM;
     m_grid_dim[1] = ENTRY_GRID_DIM;
     m_num_vertices = m_grid_dim[0] * m_grid_dim[1];
     m_vertices = (EntryMeshVertex*)::operator new[](m_num_vertices * sizeof(EntryMeshVertex));
     load_texture((BMDFile*)entry_mesh_texture_file.load_bmd_rebased());
-    entry_mesh_texture_file.Release();
+    entry_mesh_texture_file.release();
     m_state = entry_mesh_handlers;
     (this->*(*m_state))();
     m_pos.x = pos->x;

@@ -73,7 +73,7 @@ int daObjWc_Mizu_c::init_resources()
     return 1;
 }
 
-int daObjWc_Mizu_c::Behavior()
+int daObjWc_Mizu_c::behavior()
 {
     int t;
 
@@ -115,14 +115,14 @@ int daObjWc_Mizu_c::Behavior()
     update_model_transform();
     update_clsn_transform();
     m_texture_transformer.speed = FX32_ONE;
-    m_texture_transformer.Advance();
+    m_texture_transformer.advance();
     return 1;
 }
 
-int daObjWc_Mizu_c::Render()
+int daObjWc_Mizu_c::render()
 {
     m_texture_transformer.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -131,8 +131,8 @@ int daObjWc_Mizu_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    da_obj_wc_obj07_c_model_file.Release();
-    da_obj_wc_obj07_c_clsn_file.Release();
+    da_obj_wc_obj07_c_model_file.release();
+    da_obj_wc_obj07_c_clsn_file.release();
     return 1;
 }
 
@@ -147,7 +147,7 @@ void daObjWc_Mizu_c::update_clsn_transform()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_water_height;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 ModelFile da_obj_wc_obj07_c_model_file(ASSET_WC_MIZU_BMD);

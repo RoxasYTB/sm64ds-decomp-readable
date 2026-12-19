@@ -66,9 +66,9 @@ struct EntryMesh {
     void update_ripple();
     void init_grid();
     int destroy();
-    int Render();
-    int Behavior();
-    int Init(const Vector3*, int);
+    int render();
+    int behavior();
+    int init(const Vector3*, int);
 };
 
 typedef char EntryMeshVertexSizeMustBe0x18[sizeof(EntryMeshVertex) == 0x18 ? 1 : -1];

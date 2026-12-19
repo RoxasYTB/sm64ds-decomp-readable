@@ -44,11 +44,11 @@ struct daNknk_c : dEnemyBase_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void kill_on_water_floor();
     void spawn_landing_dust();

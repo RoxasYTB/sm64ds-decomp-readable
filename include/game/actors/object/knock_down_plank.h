@@ -29,8 +29,8 @@ struct daObjBk_Botaosi_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void handle_hit(dActor_c* other);
     void update_shadow();

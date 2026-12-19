@@ -277,24 +277,24 @@ void daObj_Mip_Key_c::update_model_and_shadow()
 
 int daObj_Mip_Key_c::cleanup_resources()
 {
-    g_mip_key_model_file.Release();
+    g_mip_key_model_file.release();
     return 1;
 }
 
 void daObj_Mip_Key_c::on_pending_destroy()
 { }
 
-int daObj_Mip_Key_c::Render()
+int daObj_Mip_Key_c::render()
 {
     if (m_state == &s_mip_key_carried_state) {
         m_angle.y += OBJ_MIP_KEY_CARRIED_SPIN;
     }
     update_model_and_shadow();
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObj_Mip_Key_c::Behavior()
+int daObj_Mip_Key_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute)

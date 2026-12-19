@@ -2500,7 +2500,7 @@ void daPly_c::update_anim_script()
     }
 }
 
-void daPly_c::change_anim_script(unsigned int state2)
+void daPly_c::change_anim_script(unsigned int state2_value)
 {
     int flag;
 
@@ -2525,7 +2525,7 @@ void daPly_c::change_anim_script(unsigned int state2)
             break;
     }
 
-    switch (state2) {
+    switch (state2_value) {
         case ANIM_SCRIPT_ED_CAP_OFF:
             flag = MARIO_CAP_KIND_ED_CAP_OFF;
             break;
@@ -2592,7 +2592,7 @@ int daPly_c::knock_away(unsigned char* params, int beginFrame, int end_frame)
     v.x = out1.x;
     v.y = out1.y;
     v.z = out1.z;
-    this->Hurt(v, 0, FX32_CONST(12), 1, 0, 1);
+    this->hurt(v, 0, FX32_CONST(12), 1, 0, 1);
     this->m_speed.y = FX32_CONST(32);
     this->m_horz_speed = FX32_CONST(12);
     if (param1 == PLAYER_CHAR_LUIGI) {
@@ -3061,7 +3061,7 @@ void daPly_c::set_real_character(unsigned int chr_)
     u32 base = m_char_file_base;
     u32 m1, m2;
 
-    ((g_player_anim_files[base + (cur & PLAYER_CHAR_INDEX_MASK)]))->Release();
+    ((g_player_anim_files[base + (cur & PLAYER_CHAR_INDEX_MASK)]))->release();
     this->set_new_hat_character(chr, 0, 1);
     param1 = chr;
     m_character = (u8)chr;
@@ -3241,7 +3241,7 @@ void daPly_c::update_character_change()
                 m_models.m_body_models[this->get_body_model_id((u8)mm, 0)]->set_other_anim(
                         (BCAFile*)g_player_anim_files_part2[mm]->file_ptr, 0, FX32_ONE, 0
                 );
-                g_player_anim_files[m_char_file_base + m_prev_character]->Release();
+                g_player_anim_files[m_char_file_base + m_prev_character]->release();
                 m_loaded_resource_flags &= ~PLAYER_RES_OTHER_CHAR_ANIMS;
                 release_held_and_mouth_objs(0);
             } else {
@@ -3350,10 +3350,10 @@ void daPly_c::release_vs_anim_files()
     for (i = PLAYER_ANIM_VS_FIRST * PLAYER_ANIM_FILES_PER_ANIM;
          i < PLAYER_ANIM_VS_END * PLAYER_ANIM_FILES_PER_ANIM;
          i += PLAYER_ANIM_FILES_PER_ANIM) {
-        ((g_player_anim_files[i]))->Release();
-        ((g_player_anim_files[i + 1]))->Release();
-        ((g_player_anim_files[i + PLAYER_CHAR_WARIO]))->Release();
-        ((g_player_anim_files[i + PLAYER_CHAR_YOSHI]))->Release();
+        ((g_player_anim_files[i]))->release();
+        ((g_player_anim_files[i + 1]))->release();
+        ((g_player_anim_files[i + PLAYER_CHAR_WARIO]))->release();
+        ((g_player_anim_files[i + PLAYER_CHAR_YOSHI]))->release();
     }
 }
 
@@ -3427,21 +3427,21 @@ int daPly_c::finished_anim()
 {
     unsigned int model_id = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     dExtAnmModel_c* model = m_models.m_body_models[model_id];
-    return model->Finished() != 0;
+    return model->finished() != 0;
 }
 
 void daPly_c::advance_anims()
 {
     unsigned int model_id = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     dExtAnmModel_c* model = m_models.m_body_models[model_id];
-    model->Advance();
+    model->advance();
 
     if (is_anim(PLAYER_ANIM_SCALE_UP) || is_anim(PLAYER_ANIM_STAR_GET) || is_anim(PLAYER_ANIM_SWIM_STAR_GET)
         || is_anim(PLAYER_ANIM_PUTON_CAP) || is_anim(PLAYER_ANIM_RETURN_STAR) || is_anim(PLAYER_ANIM_KEY_GET)
         || is_anim(PLAYER_ANIM_PUTON_T_CAP) || is_anim(PLAYER_ANIM_FIRST_CHANGE)) {
         m_models.m_tex_seq_body[param1].curr_frame = 0;
     }
-    m_models.m_tex_seq_body[param1].Advance();
+    m_models.m_tex_seq_body[param1].advance();
 }
 
 int daPly_c::is_anim(unsigned int a)
@@ -3475,7 +3475,7 @@ void daPly_c::set_anim(u32 animId, int flags, fx32 speed, u16 start_frame)
 
     file_base = animId << 2;
     if (file_base != m_char_file_base) {
-        g_player_anim_files[m_char_file_base + (param1 & PLAYER_CHAR_INDEX_MASK)]->Release();
+        g_player_anim_files[m_char_file_base + (param1 & PLAYER_CHAR_INDEX_MASK)]->release();
         dExtFrameCtrl_c::load_file(*g_player_anim_files[file_base + (param1 & PLAYER_CHAR_INDEX_MASK)]);
 
         body = m_models.m_body_models[get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
@@ -3486,7 +3486,7 @@ void daPly_c::set_anim(u32 animId, int flags, fx32 speed, u16 start_frame)
             if (cap_char == param1)
                 cap_char = m_prev_character;
 
-            g_player_anim_files[m_char_file_base + cap_char]->Release();
+            g_player_anim_files[m_char_file_base + cap_char]->release();
             cap_file = g_player_anim_files[file_base + cap_char];
             dExtFrameCtrl_c::load_file(*cap_file);
             m_models.m_body_models[get_body_model_id(cap_char & PLAYER_PARAM_CHAR_MASK, 0)]->set_anim(
@@ -4560,7 +4560,7 @@ void daPly_c::update_toxic_damage()
                 v.x = this->m_pos.x;
                 v.y = this->m_pos.y;
                 v.z = this->m_pos.z;
-                if (!this->Hurt(v, 0, 0, 1, 0, 0))
+                if (!this->hurt(v, 0, 0, 1, 0, 0))
                     return;
             }
             Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
@@ -12011,8 +12011,8 @@ int daPly_c::st_hold_heavy_main()
                 m_state_step = 1;
             } else {
                 u32 arg = (u8)param1;
-                int modelIdx = this->get_body_model_id(arg, 0);
-                if (m_models.m_body_models[modelIdx]->will_hit_frame(PLY_LIFT_GRAB_FRAME)) {
+                int model_idx = this->get_body_model_id(arg, 0);
+                if (m_models.m_body_models[model_idx]->will_hit_frame(PLY_LIFT_GRAB_FRAME)) {
                     dActor_c* heavy = m_held_obj;
                     if (heavy != 0) {
                         heavy->m_flags |= ACTOR_FLAG_CARRIED;
@@ -12126,8 +12126,8 @@ int daPly_c::st_hold_light_main()
                 m_state_step = 1;
             } else {
                 u32 arg = (u8)param1;
-                int modelIdx = this->get_body_model_id(arg, 0);
-                if (m_models.m_body_models[modelIdx]->will_hit_frame(PLY_LIFT_GRAB_FRAME)) {
+                int model_idx = this->get_body_model_id(arg, 0);
+                if (m_models.m_body_models[model_idx]->will_hit_frame(PLY_LIFT_GRAB_FRAME)) {
                     dActor_c* light = m_held_obj;
                     if (light != 0) {
                         u32* p = &light->m_flags;
@@ -13638,8 +13638,8 @@ int daPly_c::st_bonk_main()
 
         if (m_horz_speed != 0 || m_is_airborne != 0) {
             u32 arg = (u8)param1;
-            int modelIdx = this->get_body_model_id(arg, 0);
-            if (m_models.m_body_models[modelIdx]->will_hit_frame(0x2e) != 0) {
+            int model_idx = this->get_body_model_id(arg, 0);
+            if (m_models.m_body_models[model_idx]->will_hit_frame(0x2e) != 0) {
                 m_state_work = 1;
             }
         } else {
@@ -14193,7 +14193,7 @@ int daPly_c::st_in_yoshi_mouth_main()
                 hv.x = res.x;
                 hv.y = res.y;
                 hv.z = res.z;
-                r4->Hurt(hv, 1, 0, 0, (eater->param1 + 1) & 0xff, 1);
+                r4->hurt(hv, 1, 0, 0, (eater->param1 + 1) & 0xff, 1);
                 this->change_state(st_jump);
                 eater->m_obj_in_mouth = 0;
                 m_eating_player = 0;
@@ -14749,7 +14749,7 @@ void player_turn_mouthful_into_egg(daPly_c& player)
         pos.x = player.m_pos.x;
         pos.y = player.m_pos.y;
         pos.z = player.m_pos.z;
-        player.Hurt(pos, 1, FX32_CONST(12), 1, 0, 0);
+        player.hurt(pos, 1, FX32_CONST(12), 1, 0, 0);
         return;
     }
     player.clear_no_control();
@@ -15033,7 +15033,7 @@ int daPly_c::st_yoshi_power_main()
 
     advance_anims();
     if (m_use_alt_body_model == 0 && m_state_step != PLAYER_YOSHI_STEP_THROW_EGG) {
-        ((dExtAnmModel_c*)m_models.m_head_models[3])->Advance();
+        ((dExtAnmModel_c*)m_models.m_head_models[3])->advance();
     }
     return 1;
 }
@@ -15225,7 +15225,7 @@ int daPly_c::take_player_attack(daPly_c* other, unsigned int flags)
             v.y = p[1];
             v.z = p[2];
             {
-                int hr = Hurt(v, 1, 0, 0, (other->param1 + 1) & 0xff, 1);
+                int hr = hurt(v, 1, 0, 0, (other->param1 + 1) & 0xff, 1);
                 if (!hr)
                     return hr;
             }
@@ -15529,7 +15529,7 @@ void daPly_c::spawn_attack_hit_effect(Vector3* pos)
     }
 }
 
-int daPly_c::Hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, u8 spawnParticles)
+int daPly_c::hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, u8 spawnParticles)
 {
     s16 ang;
     dActor_c* eaten;
@@ -16528,8 +16528,8 @@ int daPly_c::start_holding(dActor_c* actor)
         }
         {
             int player_var = param1;
-            int model_idx = get_body_model_id(player_var & PLAYER_PARAM_CHAR_MASK, 0);
-            dExtAnm2Model_c* model = m_models.m_body_models[model_idx];
+            int model_idx_value = get_body_model_id(player_var & PLAYER_PARAM_CHAR_MASK, 0);
+            dExtAnm2Model_c* model = m_models.m_body_models[model_idx_value];
             BCAFile* j = (BCAFile*)g_player_anim_files[offset + player_var]->file_ptr;
             model->set_other_anim(j, 0, FX32_ONE, 0);
         }
@@ -17172,7 +17172,7 @@ void daPly_c::set_fire_breath_attack_clsn()
 void daPly_c::set_attack_clsn(const Vector3* pos, fx32 reach, fx32 height, u32 flags, u32 a6)
 {
     int mega_flag = m_is_mega ? DCC_MEGA_CHARACTER : 0;
-    m_attack_clsn.Init(this, *pos, reach, height, flags | DCC_CHAR_MOVEMENT | mega_flag, a6);
+    m_attack_clsn.init(this, *pos, reach, height, flags | DCC_CHAR_MOVEMENT | mega_flag, a6);
 }
 
 int daPly_c::st_slide_kick_main()
@@ -18269,7 +18269,7 @@ s32 daPly_c::st_balloon_main()
     update_balloon_wobble(&m_angle.z, &m_angle_y_speed);
     update_balloon_wobble(&m_angle.x, &m_angle_x_speed);
     m_prev_vert_speed = m_speed.y;
-    m_models.m_anm_model1.Advance();
+    m_models.m_anm_model1.advance();
     return 1;
 }
 
@@ -20456,129 +20456,129 @@ int daPly_c::cleanup_resources()
         if (m_held_obj_queue != 0)
             ::operator delete[]((void*)m_held_obj_queue);
     }
-    ((g_player_anim_files[m_char_file_base + (param1 & PLAYER_CHAR_INDEX_MASK)]))->Release();
+    ((g_player_anim_files[m_char_file_base + (param1 & PLAYER_CHAR_INDEX_MASK)]))->release();
     if (IsVsMode())
         release_vs_anim_files();
-    g_mario_model_file.Release();
-    g_luigi_model_file.Release();
-    g_wario_model_file.Release();
-    g_yoshi_model_file.Release();
-    g_mario_head_cap_model_file.Release();
-    g_luigi_head_cap_model_file.Release();
-    g_wario_head_cap_model_file.Release();
-    g_mario_head_nocap_model_file.Release();
-    g_luigi_head_nocap_model_file.Release();
-    g_wario_head_nocap_model_file.Release();
-    g_yoshi_head_model_file.Release();
-    g_yoshi_head_fill_model_file.Release();
-    g_carry_pose_animation_file.Release();
-    g_w_carry_pose_animation_file.Release();
-    g_y_head_eat_out_animation_file.Release();
-    g_y_head_eat_animation_file.Release();
-    g_y_head_eat_fail_animation_file.Release();
-    g_y_head_eat_success_animation_file.Release();
-    g_wing_flutter_animation_file.Release();
-    g_tx_wait_tex_seq_file.Release();
-    g_tx_sdown_tex_seq_file.Release();
-    g_tx_bkdwn_tex_seq_file.Release();
-    g_tx_jfdwn_tex_seq_file.Release();
-    g_tx_firejmp_tex_seq_file.Release();
-    g_tx_fjpend_tex_seq_file.Release();
-    g_l_tx_wait_tex_seq_file.Release();
-    g_l_tx_sdown_tex_seq_file.Release();
-    g_l_tx_bkdwn_tex_seq_file.Release();
-    g_l_tx_jfdwn_tex_seq_file.Release();
-    g_l_tx_firejmp_tex_seq_file.Release();
-    g_l_tx_fjpend_tex_seq_file.Release();
-    g_w_tx_wait_tex_seq_file.Release();
-    g_w_tx_sdown_tex_seq_file.Release();
-    g_w_tx_bkdwn_tex_seq_file.Release();
-    g_w_tx_jfdwn_tex_seq_file.Release();
-    g_w_tx_firejmp_tex_seq_file.Release();
-    g_w_tx_fjpend_tex_seq_file.Release();
-    g_y_tx_wait_tex_seq_file.Release();
-    g_y_tx_sdown_tex_seq_file.Release();
-    g_y_tx_bkdwn_tex_seq_file.Release();
-    g_y_tx_jfdwn_tex_seq_file.Release();
-    g_y_tx_firejmp_tex_seq_file.Release();
-    g_y_tx_fjpend_tex_seq_file.Release();
-    g_l_tx_bodytrans_tex_seq_file.Release();
-    g_l_tx_headtrans_tex_seq_file.Release();
+    g_mario_model_file.release();
+    g_luigi_model_file.release();
+    g_wario_model_file.release();
+    g_yoshi_model_file.release();
+    g_mario_head_cap_model_file.release();
+    g_luigi_head_cap_model_file.release();
+    g_wario_head_cap_model_file.release();
+    g_mario_head_nocap_model_file.release();
+    g_luigi_head_nocap_model_file.release();
+    g_wario_head_nocap_model_file.release();
+    g_yoshi_head_model_file.release();
+    g_yoshi_head_fill_model_file.release();
+    g_carry_pose_animation_file.release();
+    g_w_carry_pose_animation_file.release();
+    g_y_head_eat_out_animation_file.release();
+    g_y_head_eat_animation_file.release();
+    g_y_head_eat_fail_animation_file.release();
+    g_y_head_eat_success_animation_file.release();
+    g_wing_flutter_animation_file.release();
+    g_tx_wait_tex_seq_file.release();
+    g_tx_sdown_tex_seq_file.release();
+    g_tx_bkdwn_tex_seq_file.release();
+    g_tx_jfdwn_tex_seq_file.release();
+    g_tx_firejmp_tex_seq_file.release();
+    g_tx_fjpend_tex_seq_file.release();
+    g_l_tx_wait_tex_seq_file.release();
+    g_l_tx_sdown_tex_seq_file.release();
+    g_l_tx_bkdwn_tex_seq_file.release();
+    g_l_tx_jfdwn_tex_seq_file.release();
+    g_l_tx_firejmp_tex_seq_file.release();
+    g_l_tx_fjpend_tex_seq_file.release();
+    g_w_tx_wait_tex_seq_file.release();
+    g_w_tx_sdown_tex_seq_file.release();
+    g_w_tx_bkdwn_tex_seq_file.release();
+    g_w_tx_jfdwn_tex_seq_file.release();
+    g_w_tx_firejmp_tex_seq_file.release();
+    g_w_tx_fjpend_tex_seq_file.release();
+    g_y_tx_wait_tex_seq_file.release();
+    g_y_tx_sdown_tex_seq_file.release();
+    g_y_tx_bkdwn_tex_seq_file.release();
+    g_y_tx_jfdwn_tex_seq_file.release();
+    g_y_tx_firejmp_tex_seq_file.release();
+    g_y_tx_fjpend_tex_seq_file.release();
+    g_l_tx_bodytrans_tex_seq_file.release();
+    g_l_tx_headtrans_tex_seq_file.release();
     if (!IsVsMode()) {
-        g_number_model_file.Release();
-        g_big1_up_number_model_file.Release();
-        g_abuku_model_file.Release();
-        g_b_mario_start_animation_file.Release();
-        g_n_carry_pose_animation_file.Release();
-        g_tx_gas_wait_tex_seq_file.Release();
-        g_tx_damage_wait_tex_seq_file.Release();
-        g_tx_damage_start_tex_seq_file.Release();
-        g_tx_sleep_wait_tex_seq_file.Release();
-        g_tx_sleep_start_tex_seq_file.Release();
-        g_tx_sleep_end_tex_seq_file.Release();
-        g_tx_sleep_to_lie_tex_seq_file.Release();
-        g_tx_lie_wait_tex_seq_file.Release();
-        g_tx_lie_end_tex_seq_file.Release();
-        g_tx_return_down_tex_seq_file.Release();
-        g_tx_ed_kiss_to_pose_tex_seq_file.Release();
-        g_tx_ed_kiss_wait_tex_seq_file.Release();
-        g_l_tx_gas_wait_tex_seq_file.Release();
-        g_l_tx_damage_wait_tex_seq_file.Release();
-        g_l_tx_damage_start_tex_seq_file.Release();
-        g_l_tx_sleep_wait_tex_seq_file.Release();
-        g_l_tx_sleep_start_tex_seq_file.Release();
-        g_l_tx_sleep_end_tex_seq_file.Release();
-        g_l_tx_sleep_to_lie_tex_seq_file.Release();
-        g_l_tx_lie_wait_tex_seq_file.Release();
-        g_l_tx_lie_end_tex_seq_file.Release();
-        g_l_tx_return_down_tex_seq_file.Release();
-        g_l_tx_ed_amazed_tex_seq_file.Release();
-        g_w_tx_gas_wait_tex_seq_file.Release();
-        g_w_tx_damage_wait_tex_seq_file.Release();
-        g_w_tx_damage_start_tex_seq_file.Release();
-        g_w_tx_sleep_wait_tex_seq_file.Release();
-        g_w_tx_sleep_start_tex_seq_file.Release();
-        g_w_tx_sleep_end_tex_seq_file.Release();
-        g_w_tx_sleep_to_lie_tex_seq_file.Release();
-        g_w_tx_lie_wait_tex_seq_file.Release();
-        g_w_tx_lie_end_tex_seq_file.Release();
-        g_w_tx_return_down_tex_seq_file.Release();
-        g_w_tx_ed_amazed_tex_seq_file.Release();
-        g_y_tx_gas_wait_tex_seq_file.Release();
-        g_y_tx_damage_wait_tex_seq_file.Release();
-        g_y_tx_damage_start_tex_seq_file.Release();
-        g_y_tx_sleep_wait_tex_seq_file.Release();
-        g_y_tx_sleep_start_tex_seq_file.Release();
-        g_y_tx_sleep_end_tex_seq_file.Release();
-        g_y_tx_sleep_to_lie_tex_seq_file.Release();
-        g_y_tx_lie_wait_tex_seq_file.Release();
-        g_y_tx_lie_end_tex_seq_file.Release();
-        g_y_tx_return_down_tex_seq_file.Release();
+        g_number_model_file.release();
+        g_big1_up_number_model_file.release();
+        g_abuku_model_file.release();
+        g_b_mario_start_animation_file.release();
+        g_n_carry_pose_animation_file.release();
+        g_tx_gas_wait_tex_seq_file.release();
+        g_tx_damage_wait_tex_seq_file.release();
+        g_tx_damage_start_tex_seq_file.release();
+        g_tx_sleep_wait_tex_seq_file.release();
+        g_tx_sleep_start_tex_seq_file.release();
+        g_tx_sleep_end_tex_seq_file.release();
+        g_tx_sleep_to_lie_tex_seq_file.release();
+        g_tx_lie_wait_tex_seq_file.release();
+        g_tx_lie_end_tex_seq_file.release();
+        g_tx_return_down_tex_seq_file.release();
+        g_tx_ed_kiss_to_pose_tex_seq_file.release();
+        g_tx_ed_kiss_wait_tex_seq_file.release();
+        g_l_tx_gas_wait_tex_seq_file.release();
+        g_l_tx_damage_wait_tex_seq_file.release();
+        g_l_tx_damage_start_tex_seq_file.release();
+        g_l_tx_sleep_wait_tex_seq_file.release();
+        g_l_tx_sleep_start_tex_seq_file.release();
+        g_l_tx_sleep_end_tex_seq_file.release();
+        g_l_tx_sleep_to_lie_tex_seq_file.release();
+        g_l_tx_lie_wait_tex_seq_file.release();
+        g_l_tx_lie_end_tex_seq_file.release();
+        g_l_tx_return_down_tex_seq_file.release();
+        g_l_tx_ed_amazed_tex_seq_file.release();
+        g_w_tx_gas_wait_tex_seq_file.release();
+        g_w_tx_damage_wait_tex_seq_file.release();
+        g_w_tx_damage_start_tex_seq_file.release();
+        g_w_tx_sleep_wait_tex_seq_file.release();
+        g_w_tx_sleep_start_tex_seq_file.release();
+        g_w_tx_sleep_end_tex_seq_file.release();
+        g_w_tx_sleep_to_lie_tex_seq_file.release();
+        g_w_tx_lie_wait_tex_seq_file.release();
+        g_w_tx_lie_end_tex_seq_file.release();
+        g_w_tx_return_down_tex_seq_file.release();
+        g_w_tx_ed_amazed_tex_seq_file.release();
+        g_y_tx_gas_wait_tex_seq_file.release();
+        g_y_tx_damage_wait_tex_seq_file.release();
+        g_y_tx_damage_start_tex_seq_file.release();
+        g_y_tx_sleep_wait_tex_seq_file.release();
+        g_y_tx_sleep_start_tex_seq_file.release();
+        g_y_tx_sleep_end_tex_seq_file.release();
+        g_y_tx_sleep_to_lie_tex_seq_file.release();
+        g_y_tx_lie_wait_tex_seq_file.release();
+        g_y_tx_lie_end_tex_seq_file.release();
+        g_y_tx_return_down_tex_seq_file.release();
     }
     if (m_loaded_resource_flags & PLAYER_RES_SILVER_STARS)
         unload_silver_star_and_number();
     if (m_loaded_resource_flags & PLAYER_RES_MARIO_CAP)
-        g_mario_cap_model_file.Release();
+        g_mario_cap_model_file.release();
     if (m_loaded_resource_flags & PLAYER_RES_LUIGI_CAP)
-        g_luigi_cap_model_file.Release();
+        g_luigi_cap_model_file.release();
     if (m_loaded_resource_flags & PLAYER_RES_WARIO_CAP)
-        g_wario_cap_model_file.Release();
+        g_wario_cap_model_file.release();
     if (m_loaded_resource_flags & PLAYER_RES_KEY_MODELS)
         unload_key_models(m_key_model_id);
     if (!IsVsMode()) {
         if (m_loaded_resource_flags & PLAYER_RES_POWERUP_MODELS) {
-            g_b_mario_all_model_file.Release();
-            g_wing_model_file.Release();
-            g_wario_metal_model_file.Release();
+            g_b_mario_all_model_file.release();
+            g_wing_model_file.release();
+            g_wario_metal_model_file.release();
         }
     } else {
-        g_wing_model_file.Release();
+        g_wing_model_file.release();
     }
     if (m_loaded_resource_flags & PLAYER_RES_OTHER_CHAR_ANIMS) {
         u32 idx = m_hat_character;
         if (idx == param1)
             idx = m_prev_character;
-        ((g_player_anim_files[m_char_file_base + idx]))->Release();
+        ((g_player_anim_files[m_char_file_base + idx]))->release();
     }
     return 1;
 }
@@ -20586,7 +20586,7 @@ int daPly_c::cleanup_resources()
 void daPly_c::on_pending_destroy()
 { }
 
-int daPly_c::Render()
+int daPly_c::render()
 {
     struct VObj {
         virtual void d00();
@@ -20631,7 +20631,7 @@ int daPly_c::Render()
                     }
                 }
             }
-            body_mdl->dExtSimpleModel_c::Render(&m_scale);
+            body_mdl->dExtSimpleModel_c::render(&m_scale);
             if (param1 == PLAYER_CHAR_LUIGI) {
                 m_models.m_tex_seq_player[0].Update(m_models.m_body_models[1]->data);
                 m_models.m_tex_seq_player[0].curr_frame = m_player_tex_frame << 12;
@@ -20650,7 +20650,7 @@ int daPly_c::Render()
             }
         } else {
             m_models.m_anm_model1.apply_opacity(m_opacity, 0);
-            m_models.m_anm_model1.Render(&m_scale);
+            m_models.m_anm_model1.render(&m_scale);
         }
         i = get_head_model_id(m_body_model_id, 1);
         {
@@ -20672,7 +20672,7 @@ int daPly_c::Render()
                     }
                 }
                 if (i == PLAYER_MODEL_INDEX_YOSHI) {
-                    m_models.m_head_models[i]->dExtSimpleModel_c::Render(&m_scale);
+                    m_models.m_head_models[i]->dExtSimpleModel_c::render(&m_scale);
                 } else {
                     Matrix4x3* dst = m_models.m_head_models[i]->data.transforms;
                     Matrix4x3* src = &body_mdl->data.transforms[PLY_BONE_HEAD];
@@ -20690,7 +20690,7 @@ int daPly_c::Render()
                         (dExtSimpleModel_c*)(char*)m_models.m_head_models[i], &m_scale, m_opacity
                 );
                 if (has_sleep_bubble()) {
-                    m_models.m_sleep_bubble_model->Render(&m_sleep_bubble_scale);
+                    m_models.m_sleep_bubble_model->render(&m_sleep_bubble_scale);
                 }
             }
         }
@@ -20741,7 +20741,7 @@ extern "C" void player_render_mirror_reflection(dExtSimpleModel_c* obj, Vector3*
 
     obj->clear_material_flags(0x80);
     obj->set_material_flags(0x40);
-    obj->dExtSimpleModel_c::Render(vec);
+    obj->dExtSimpleModel_c::render(vec);
     obj->apply_opacity(opacity, 0);
     obj->set_material_flags(0x80);
     obj->clear_material_flags(0x40);
@@ -21086,7 +21086,7 @@ void daPly_c::prepare_draw()
 
 #define LAU(p) (p)
 
-int daPly_c::Behavior()
+int daPly_c::behavior()
 {
     struct C3;
     typedef int (C3::*PMF)();
@@ -21236,7 +21236,7 @@ int daPly_c::Behavior()
     m_state_flags &= ~(PLAYER_SF_RELEASE_NO_CONTROL | PLAYER_SF_TALK_PENDING);
 
     if (m_has_wings != 0)
-        m_models.m_anm_model2.Advance();
+        m_models.m_anm_model2.advance();
 
     m_pre_clsn_pos = m_pos;
     update_pos_with_surface_forces(&md_cc_ac_pos_c);
@@ -21387,7 +21387,7 @@ s32 daPly_c::init_resources()
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
     init_body_clsn();
-    m_mesh_clsn.Init(this, FX32_CONST(50.0), FX32_CONST(50.0), &m_prev_angle, &m_angle);
+    m_mesh_clsn.init(this, FX32_CONST(50.0), FX32_CONST(50.0), &m_prev_angle, &m_angle);
     d_bg_ch_actr_set_wall_rejection_half_extent((int*)&m_mesh_clsn, FX32_CONST(40));
     m_terminal_velocity = -FX32_CONST(75);
     m_spawn_pos = m_pos;
@@ -21725,7 +21725,7 @@ void daPly_c::init_body_clsn()
     v.x = s_body_clsn_offset[0];
     v.y = s_body_clsn_offset[1];
     v.z = s_body_clsn_offset[2];
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             v,
             FX32_CONST(40),

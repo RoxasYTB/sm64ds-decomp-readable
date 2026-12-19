@@ -59,7 +59,7 @@ s32 daObjKm2_Agaru_c::init_resources()
     return 1;
 }
 
-s32 daObjKm2_Agaru_c::Behavior()
+s32 daObjKm2_Agaru_c::behavior()
 {
     switch (m_state) {
         case STATE_WAIT_RIDER:
@@ -100,17 +100,17 @@ s32 daObjKm2_Agaru_c::Behavior()
     return 1;
 }
 
-s32 daObjKm2_Agaru_c::Render()
+s32 daObjKm2_Agaru_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daObjKm2_Agaru_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    g_km2_agaru_model_file.Release();
-    g_km2_agaru_collision_file.Release();
+    g_km2_agaru_model_file.release();
+    g_km2_agaru_collision_file.release();
     return 1;
 }
 

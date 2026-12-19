@@ -297,7 +297,7 @@ void session_draw_link_icon(void)
 {
     if (g_session_state != SESSION_NONE) {
         struct OamAttr* oam = g_link_icon_oam_table[link_get_signal_level()];
-        g_oam::Render(false, oam, SESSION_ICON_X, SESSION_ICON_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        g_oam::render(false, oam, SESSION_ICON_X, SESSION_ICON_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
     session_draw_stub();
 }

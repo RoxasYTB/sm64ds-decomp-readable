@@ -59,7 +59,7 @@ s32 daObjKi_Hasira_c::init_resources()
     return 1;
 }
 
-s32 daObjKi_Hasira_c::Behavior()
+s32 daObjKi_Hasira_c::behavior()
 {
     Vector3 target_pos;
     Vector3 crash_pos;
@@ -123,9 +123,9 @@ s32 daObjKi_Hasira_c::Behavior()
     return 1;
 }
 
-s32 daObjKi_Hasira_c::Render()
+s32 daObjKi_Hasira_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -134,8 +134,8 @@ s32 daObjKi_Hasira_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    rock_pillar_model_file.Release();
-    rock_pillar_clsn_file.Release();
+    rock_pillar_model_file.release();
+    rock_pillar_clsn_file.release();
     return 1;
 }
 

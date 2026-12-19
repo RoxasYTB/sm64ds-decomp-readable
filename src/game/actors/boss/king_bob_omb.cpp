@@ -299,7 +299,7 @@ int daBombking_c::tick_throw_player()
             play_bank3_sound_at_position(NCS_SE_SCT_BMK_THROW, &this->m_cam_space_pos);
         }
     }
-    if ((&this->m_blend_anm_model)->Finished()) {
+    if ((&this->m_blend_anm_model)->finished()) {
         king_bob_omb_set_state(s_walk_home_state);
     }
     return 1;
@@ -385,7 +385,7 @@ int daBombking_c::tick_grab_player()
         }
         return 1;
     }
-    if ((&this->m_blend_anm_model)->Finished()) {
+    if ((&this->m_blend_anm_model)->finished()) {
         king_bob_omb_set_state(s_carry_player_state);
     }
     return 1;
@@ -405,7 +405,7 @@ int daBombking_c::tick_get_up()
     s16 ang = this->horz_angle_to_c_player();
     approach_angle(&this->m_prev_angle.y, ang, 1, DEG(7.03125), DEG(7.03125));
     this->m_angle.y = this->m_prev_angle.y;
-    if ((&this->m_blend_anm_model)->Finished()) {
+    if ((&this->m_blend_anm_model)->finished()) {
         king_bob_omb_set_state(s_bombking_chase_state);
     }
     return 1;
@@ -613,7 +613,7 @@ int daBombking_c::tick_home_talk()
         return 1;
     }
     cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-    if ((&this->m_blend_anm_model)->Finished()) {
+    if ((&this->m_blend_anm_model)->finished()) {
         king_bob_omb_set_state(&s_bombking_chase_state);
     }
     return 1;
@@ -645,7 +645,7 @@ int daBombking_c::tick_return_home()
         approach_angle(&this->m_prev_angle.x, vert, BK_TURN_DIV, DEG(22.5), DEG(4.21875));
         approach_angle(&this->m_prev_angle.y, horz, BK_TURN_DIV, DEG(22.5), DEG(4.21875));
         this->m_angle.y = this->m_prev_angle.y;
-        if ((&this->m_blend_anm_model)->Finished() == 0)
+        if ((&this->m_blend_anm_model)->finished() == 0)
             return 1;
         v_b.x = 0;
         v_b.y = FX32_CONST(60);
@@ -705,7 +705,7 @@ int daBombking_c::tick_return_home()
             return 1;
         }
 
-        if ((&this->m_blend_anm_model)->Finished() != 0) {
+        if ((&this->m_blend_anm_model)->finished() != 0) {
             daPly_c* pl2 = this->m_talking_player;
             Vector3 E = this->m_pos;
             unsigned short m;
@@ -951,7 +951,7 @@ int daBombking_c::tick_throw_bomb()
         }
     }
 
-    if ((&this->m_blend_anm_model)->Finished() != 0) {
+    if ((&this->m_blend_anm_model)->finished() != 0) {
         player = this->closest_player();
         if (player != 0) {
             if (player->param1 != PLAYER_CHAR_YOSHI) {
@@ -1137,7 +1137,7 @@ int daBombking_c::tick_activate()
         v.z = d.z;
         this->huge_landing_dust_at(v, 1);
     }
-    if ((&this->m_blend_anm_model)->Finished()) {
+    if ((&this->m_blend_anm_model)->finished()) {
         king_bob_omb_set_state(&s_bombking_chase_state);
     }
     return 1;
@@ -1362,26 +1362,26 @@ void daBombking_c::attach_held_player()
 
 int daBombking_c::cleanup_resources()
 {
-    g_bombking_model_file.Release();
-    g_bombking_getup_animation_file.Release();
-    g_bombking_damage_animation_file.Release();
-    g_bombking_jump_animation_file.Release();
-    g_bombking_jumped_animation_file.Release();
-    g_bombking_lift_animation_file.Release();
-    g_bombking_struggle_animation_file.Release();
-    g_bombking_throw_animation_file.Release();
-    g_bombking_wait1_animation_file.Release();
-    g_bombking_wait2_animation_file.Release();
-    g_bombking_walk1_animation_file.Release();
-    g_bombking_walk2_animation_file.Release();
-    g_bombking_start_animation_file.Release();
+    g_bombking_model_file.release();
+    g_bombking_getup_animation_file.release();
+    g_bombking_damage_animation_file.release();
+    g_bombking_jump_animation_file.release();
+    g_bombking_jumped_animation_file.release();
+    g_bombking_lift_animation_file.release();
+    g_bombking_struggle_animation_file.release();
+    g_bombking_throw_animation_file.release();
+    g_bombking_wait1_animation_file.release();
+    g_bombking_wait2_animation_file.release();
+    g_bombking_walk1_animation_file.release();
+    g_bombking_walk2_animation_file.release();
+    g_bombking_start_animation_file.release();
     return 1;
 }
 
 void daBombking_c::on_pending_destroy()
 { }
 
-int daBombking_c::Render()
+int daBombking_c::render()
 {
     void* held = m_held_actor;
     if (held != 0) {
@@ -1391,11 +1391,11 @@ int daBombking_c::Render()
             }
         }
     }
-    m_blend_anm_model.dExtSimpleModel_c::Render(0);
+    m_blend_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
 
-int daBombking_c::Behavior()
+int daBombking_c::behavior()
 {
     if (dist_to_c_player() < FX32_CONST(6000)) {
         g_camera->m_framed_actor = this;
@@ -1408,7 +1408,7 @@ int daBombking_c::Behavior()
 
     m_blend_anm_model.speed = m_anim_speed << 0xc;
     m_blend_anm_model.update_verts();
-    m_blend_anm_model.Advance();
+    m_blend_anm_model.advance();
 
     if (m_state == s_held_by_player_state) {
         daPly_c* held = m_held_actor;
@@ -1489,7 +1489,7 @@ int daBombking_c::init_resources()
     v0.x = s_collision_sphere_offset.x;
     v0.y = s_collision_sphere_offset.y;
     v0.z = s_collision_sphere_offset.z;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             v0,
             FX32_CONST(120),
@@ -1500,7 +1500,7 @@ int daBombking_c::init_resources()
     v1.x = s_collision_sphere_offset.x;
     v1.y = s_collision_sphere_offset.y;
     v1.z = s_collision_sphere_offset.z;
-    md_cc_ac_pos_c2.Init(
+    md_cc_ac_pos_c2.init(
             this,
             v1,
             FX32_CONST(200),
@@ -1515,7 +1515,7 @@ int daBombking_c::init_resources()
     m_arena_pos.x = FX32_CONST(2845);
     m_arena_pos.y = FX32_CONST(4192);
     m_arena_pos.z = -FX32_CONST(4587);
-    m_with_mesh_clsn.Init(this, FX32_CONST(400), FX32_CONST(400), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(400), FX32_CONST(400), 0, 0);
     m_with_mesh_clsn.set_water_track_flag();
     m_anim_speed = 1;
     m_health = BK_MAX_HEALTH;

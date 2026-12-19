@@ -154,8 +154,8 @@ int daPropeller_Heyho_c::init_resources()
     if (m_can_spit_fire == PROPELLER_HEYHO_NO_FIRE_PARAM)
         m_can_spit_fire = 0;
     m_terminal_velocity = -FX32_CONST(30);
-    md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
-    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
+    m_with_mesh_clsn.init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
     m_coin_type = ENEMY_COIN_PLAIN;
     m_extra_coin_count = 1;
     m_home_pos_x = m_pos.x;
@@ -168,7 +168,7 @@ int daPropeller_Heyho_c::init_resources()
 extern daPropeller_Heyho_c::State s_propeller_heyho_dive_state;
 extern daPropeller_Heyho_c::State s_knocked_state;
 
-int daPropeller_Heyho_c::Behavior()
+int daPropeller_Heyho_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_c.clear();
@@ -233,15 +233,15 @@ int daPropeller_Heyho_c::Behavior()
     }
 
     m_anm_model.speed = FX32_ONE;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     return 1;
 }
 
-int daPropeller_Heyho_c::Render()
+int daPropeller_Heyho_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -250,13 +250,13 @@ void daPropeller_Heyho_c::on_pending_destroy()
 
 int daPropeller_Heyho_c::cleanup_resources()
 {
-    g_propeller_heyho_model_file.Release();
-    g_propeller_heyho_wait_animation_file.Release();
-    g_propeller_heyho_attack01_animation_file.Release();
-    g_propeller_heyho_attack02_animation_file.Release();
-    g_propeller_heyho_attack03_animation_file.Release();
-    g_propeller_heyho_attack04_animation_file.Release();
-    g_propeller_heyho_fire_attack_animation_file.Release();
+    g_propeller_heyho_model_file.release();
+    g_propeller_heyho_wait_animation_file.release();
+    g_propeller_heyho_attack01_animation_file.release();
+    g_propeller_heyho_attack02_animation_file.release();
+    g_propeller_heyho_attack03_animation_file.release();
+    g_propeller_heyho_attack04_animation_file.release();
+    g_propeller_heyho_fire_attack_animation_file.release();
     return 1;
 }
 
@@ -515,7 +515,7 @@ int daPropeller_Heyho_c::st_dive_main()
     approach_angle(&m_prev_angle.y, m_target_ang_y, DEG(1.40625), DEG(22.5), DEG(22.5));
     approach_angle(&m_prev_angle.z, 0, DEG(1.40625), DEG(22.5), DEG(22.5));
 
-    if (m_anm_model.dExtFrameCtrl_c::Finished()) {
+    if (m_anm_model.dExtFrameCtrl_c::finished()) {
         if (m_state_step == 0) {
             m_anm_model.set_anim(
                     (BCAFile*)g_propeller_heyho_attack02_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
@@ -627,7 +627,7 @@ extern daPropeller_Heyho_c::State s_propeller_heyho_wander_state;
 
 int daPropeller_Heyho_c::st_settle_main()
 {
-    if (m_anm_model.dExtFrameCtrl_c::Finished() != 0) {
+    if (m_anm_model.dExtFrameCtrl_c::finished() != 0) {
         if (g_current_sublevel != LEVEL0_X16)
             m_home_pos_y += HOME_LIFT_RECOVER;
         m_state_step = 0;
@@ -684,7 +684,7 @@ int daPropeller_Heyho_c::st_fire_main()
         spawn_fireball(m_pos, &vel, FX32_CONST(30), FX32_CONST(10), 1);
         play_bank3_sound_at_position(SND_FIRE_SPIT, &m_cam_space_pos);
     }
-    if (m_anm_model.dExtFrameCtrl_c::Finished() != 0) {
+    if (m_anm_model.dExtFrameCtrl_c::finished() != 0) {
         m_anm_model.curr_frame = 0;
         m_cooldown = ATTACK_COOLDOWN;
         fly_guy_change_state(this, &s_propeller_heyho_wander_state);
@@ -799,7 +799,7 @@ void daPropeller_Heyho_c::handle_contact()
         v.x = this->m_pos.x;
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
-        hitPlayer->Hurt(v, PROPELLER_HEYHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+        hitPlayer->hurt(v, PROPELLER_HEYHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
     if (this->m_hit_during_attack != 0)
         return;

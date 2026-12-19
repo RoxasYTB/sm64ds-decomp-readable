@@ -19,8 +19,8 @@ struct daObjRcCarpet_c : dPathLiftActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void update_model_transform();
 

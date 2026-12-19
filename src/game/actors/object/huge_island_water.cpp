@@ -48,20 +48,20 @@ s32 daObjTdWater_c::init_resources()
     return Event::get_bit(OBJ_TD_WATER_DRAIN_EVENT_BIT) == 0;
 }
 
-s32 daObjTdWater_c::Behavior()
+s32 daObjTdWater_c::behavior()
 {
     m_texture_transformer.speed = FX32_ONE;
-    m_texture_transformer.Advance();
+    m_texture_transformer.advance();
 
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     return 1;
 }
 
-s32 daObjTdWater_c::Render()
+s32 daObjTdWater_c::render()
 {
     m_texture_transformer.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -70,8 +70,8 @@ s32 daObjTdWater_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_td_obj_water_model_file.Release();
-    g_td_obj_water_collision_file.Release();
+    g_td_obj_water_model_file.release();
+    g_td_obj_water_collision_file.release();
     return 1;
 }
 

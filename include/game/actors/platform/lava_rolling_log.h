@@ -10,7 +10,7 @@
 struct daObjFlMaruta_c : daObjMaruta_c {
     virtual ~daObjFlMaruta_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
 };

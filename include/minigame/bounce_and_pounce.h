@@ -13,8 +13,8 @@ struct dScMgJump_c : dScMgD3DBase_c {
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
     s32 cleanup_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     void State_Idle();
     void state_final();

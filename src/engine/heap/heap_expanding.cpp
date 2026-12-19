@@ -544,7 +544,7 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment)
 
     {
         NNSiFndExpHeapHead* p_eh_head = get_exp_heap_head_ptr_from_handle(heap);
-        u32 maxSize = 0;
+        u32 max_size = 0;
         u32 offset_min = MBLOCK_NO_SIZE;
         NNSiFndExpHeapMBlockHead* p_m_blk_hd;
 
@@ -555,14 +555,14 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment)
                 const u32 blockSize = get_offset_from_ptr(base_address, get_m_block_end_addr(p_m_blk_hd));
                 const u32 offset = get_offset_from_ptr(get_mem_ptr_for_m_block(p_m_blk_hd), base_address);
 
-                if (maxSize < blockSize || (maxSize == blockSize && offset_min > offset)) {
-                    maxSize = blockSize;
+                if (max_size < blockSize || (max_size == blockSize && offset_min > offset)) {
+                    max_size = blockSize;
                     offset_min = offset;
                 }
             }
         }
 
-        return maxSize;
+        return max_size;
     }
 }
 

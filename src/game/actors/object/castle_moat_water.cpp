@@ -91,24 +91,24 @@ int daObjMcWater_c::init_resources()
     return 1;
 }
 
-int daObjMcWater_c::Behavior()
+int daObjMcWater_c::behavior()
 {
     m_tex_transformer.speed = FX32_ONE;
-    m_tex_transformer.Advance();
+    m_tex_transformer.advance();
     return 1;
 }
 
-int daObjMcWater_c::Render()
+int daObjMcWater_c::render()
 {
     m_tex_transformer.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjMcWater_c::cleanup_resources()
 {
-    g_mc_water_model_file.Release();
-    g_mc_water_collision_file.Release();
+    g_mc_water_model_file.release();
+    g_mc_water_collision_file.release();
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     return 1;

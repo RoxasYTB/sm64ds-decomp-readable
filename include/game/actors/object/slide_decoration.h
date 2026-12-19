@@ -12,7 +12,7 @@ struct daObjHsBillboard_c : dActor_c {
     { }
 
     virtual int init_resources();
-    virtual int Render();
+    virtual int render();
     virtual int cleanup_resources();
 
     void update_model_transform();

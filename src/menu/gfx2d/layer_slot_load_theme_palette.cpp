@@ -17,18 +17,18 @@ void layer_slot_load_theme_palette(void)
     int n = THEME_A_OBJ_ROW;
     switch (st) {
         case TOON_PALETTE_THEME_A:
-            display->palettes[THEME_A_BG_PALETTE]->Load(PALETTE_TARGET_SUB_BG, 0, 0);
+            display->palettes[THEME_A_BG_PALETTE]->load(PALETTE_TARGET_SUB_BG, 0, 0);
             break;
         case TOON_PALETTE_THEME_B:
-            display->palettes[THEME_B_BG_PALETTE]->Load(PALETTE_TARGET_SUB_BG, 0, 0);
+            display->palettes[THEME_B_BG_PALETTE]->load(PALETTE_TARGET_SUB_BG, 0, 0);
             n = THEME_B_OBJ_ROW;
             break;
         case TOON_PALETTE_THEME_C:
-            display->palettes[THEME_C_BG_PALETTE]->Load(PALETTE_TARGET_SUB_BG, 0, 0);
+            display->palettes[THEME_C_BG_PALETTE]->load(PALETTE_TARGET_SUB_BG, 0, 0);
             n = THEME_C_OBJ_ROW;
             break;
         case TOON_PALETTE_THEME_D:
-            display->palettes[THEME_D_BG_PALETTE]->Load(PALETTE_TARGET_SUB_BG, 0, 0);
+            display->palettes[THEME_D_BG_PALETTE]->load(PALETTE_TARGET_SUB_BG, 0, 0);
             n = THEME_D_OBJ_ROW;
             break;
     }

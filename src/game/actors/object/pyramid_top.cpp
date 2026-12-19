@@ -99,7 +99,7 @@ void daObjDlPyramid_c::update_clsn_matrix()
     m_clsn_mat2.t.x = m_pos.x;
     m_clsn_mat2.t.y = m_pos.y;
     m_clsn_mat2.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat2, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat2, m_angle.y);
 }
 
 void daObjDlPyramid_c::update_model_matrix()
@@ -113,18 +113,18 @@ void daObjDlPyramid_c::update_model_matrix()
 int daObjDlPyramid_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    g_dl_pyramid_model_file.Release();
-    g_dl_pyramid_collision_file.Release();
+    g_dl_pyramid_model_file.release();
+    g_dl_pyramid_collision_file.release();
     return 1;
 }
 
-int daObjDlPyramid_c::Render()
+int daObjDlPyramid_c::render()
 {
-    m_top_model.Render(0);
+    m_top_model.render(0);
     return 1;
 }
 
-int daObjDlPyramid_c::Behavior()
+int daObjDlPyramid_c::behavior()
 {
     u8 state = m_state;
     switch (state) {
@@ -155,7 +155,7 @@ int daObjDlPyramid_c::Behavior()
     return 1;
 }
 
-s32 daObjDlPyramidDummy_c::Behavior()
+s32 daObjDlPyramidDummy_c::behavior()
 {
     if (m_cylinder.other_owner != 0) {
         if (m_pyramid_top_id == 0) {
@@ -207,7 +207,7 @@ s32 daObjDlPyramidDummy_c::init_resources()
     }
 
     m_pyramid_top_id = top->unique_id;
-    m_cylinder.Init(this, FX32_CONST(125), FX32_CONST(40), DCC_CHAR_MOVEMENT, DCC_PLAYER);
+    m_cylinder.init(this, FX32_CONST(125), FX32_CONST(40), DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 

@@ -83,8 +83,8 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     u8 pad_5629[3];
 
     s32 init_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     void draw_win_sprite_b();
     void update_win_sprite_b();

@@ -1,8 +1,8 @@
 _ZN16daObjCtMecha10_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
 _ZN16daObjCtMecha10_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
 _ZN16daObjCtMecha10_c17cleanup_resourcesEv kind:function(arm,size=0x88) addr:0x0211123c
-_ZN16daObjCtMecha10_c6RenderEv kind:function(arm,size=0x28) addr:0x021112c4
-_ZN16daObjCtMecha10_c8BehaviorEv kind:function(arm,size=0x1f4) addr:0x021112ec
+_ZN16daObjCtMecha10_c6renderEv kind:function(arm,size=0x28) addr:0x021112c4
+_ZN16daObjCtMecha10_c8behaviorEv kind:function(arm,size=0x1f4) addr:0x021112ec
 _ZN16daObjCtMecha10_c14init_resourcesEv kind:function(arm,size=0x17c) addr:0x021114e0
 _Z43da_obj_ct_mecha10_c_class_init_ct_mecha12_sv kind:function(arm,size=0x30) addr:0x0211165c
 _Z43da_obj_ct_mecha10_c_class_init_ct_mecha12_lv kind:function(arm,size=0x30) addr:0x0211168c
@@ -12,8 +12,8 @@ _ZN16daObjCtMecha11_cD0Ev kind:function(arm,size=0x60) addr:0x02111738
 _ZN16daObjCtMecha11_c13update_shadowEv kind:function(arm,size=0x110) addr:0x02111798
 _ZN16daObjCtMecha11_c12update_modelEv kind:function(arm,size=0x48) addr:0x021118a8
 _ZN16daObjCtMecha11_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x021118f0
-_ZN16daObjCtMecha11_c6RenderEv kind:function(arm,size=0x28) addr:0x02111934
-_ZN16daObjCtMecha11_c8BehaviorEv kind:function(arm,size=0x13c) addr:0x0211195c
+_ZN16daObjCtMecha11_c6renderEv kind:function(arm,size=0x28) addr:0x02111934
+_ZN16daObjCtMecha11_c8behaviorEv kind:function(arm,size=0x13c) addr:0x0211195c
 _ZN16daObjCtMecha11_c14init_resourcesEv kind:function(arm,size=0x100) addr:0x02111a98
 _Z30da_obj_ct_mecha11_c_class_initv kind:function(arm,size=0x38) addr:0x02111b98
 s_ct_mecha04_s_texture_anim_key_rotations kind:data(any) addr:0x02111bd0

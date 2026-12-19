@@ -144,7 +144,7 @@ void daIbl_c::check_contact()
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
-        a->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        a->hurt(v, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -544,20 +544,20 @@ int daIbl_c::cleanup_resources()
         (dispenser->m_live_balls)--;
     }
 
-    g_iron_ball_model_file.Release();
+    g_iron_ball_model_file.release();
     return 1;
 }
 
-int daIbl_c::Render()
+int daIbl_c::render()
 {
     unsigned char b = m_variant;
     if (b) {
-        m_model.Render(&m_draw_scale);
+        m_model.render(&m_draw_scale);
     }
     return 1;
 }
 
-int daIbl_c::Behavior()
+int daIbl_c::behavior()
 {
     (this->*g_ibl_kind_handlers[m_variant])();
     return 1;
@@ -605,27 +605,27 @@ int daIbl_c::init_resources()
             m_draw_scale.x = FX32_CONST(0.5);
             m_draw_scale.y = FX32_CONST(0.5);
             m_draw_scale.z = FX32_CONST(0.5);
-            md_cc_ac_c.Init(
+            md_cc_ac_c.init(
                     this,
                     FX32_CONST(30),
                     FX32_CONST(30),
                     DCC_CHAR_PROJECTILE | DCC_ENEMY,
                     DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
             );
-            m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
             m_kill_y = -0x640000;
         } else {
             m_draw_scale.x = FX32_ONE;
             m_draw_scale.y = FX32_ONE;
             m_draw_scale.z = FX32_ONE;
-            md_cc_ac_c.Init(
+            md_cc_ac_c.init(
                     this,
                     FX32_CONST(100),
                     FX32_CONST(100),
                     DCC_CHAR_PROJECTILE | DCC_ENEMY,
                     DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
             );
-            m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
 
             d = g_current_sublevel;
             if (d == SUBLEVEL_TIBI_DEKA_D) {
@@ -648,14 +648,14 @@ int daIbl_c::init_resources()
         m_draw_scale.x = FX32_ONE;
         m_draw_scale.y = FX32_ONE;
         m_draw_scale.z = FX32_ONE;
-        md_cc_ac_c.Init(
+        md_cc_ac_c.init(
                 this,
                 FX32_CONST(100),
                 FX32_CONST(100),
                 DCC_CHAR_PROJECTILE | DCC_ENEMY,
                 DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
         );
-        m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+        m_with_mesh_clsn.init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
         m_with_mesh_clsn.set_lim_mov_flag();
     } else if (kind == da_ibl_kind_spawner) {
         d = g_current_sublevel;

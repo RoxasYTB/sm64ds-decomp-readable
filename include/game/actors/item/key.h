@@ -35,10 +35,10 @@ struct daObjKey_c : dEnemyBase_c {
     virtual s32 on_yoshi_try_eat();
     virtual void on_turn_into_egg(daPly_c& player);
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void state_fly_to_center();
     void state_star_jump();

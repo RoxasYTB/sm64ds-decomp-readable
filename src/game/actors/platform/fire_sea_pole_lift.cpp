@@ -44,11 +44,11 @@ s32 daObjKm2_Ami_Bou_c::init_resources()
 
     KCLFile* kcl = dBgW_Kc::load_file(g_km2_ami_bou_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, MESH_SCALE, m_angle.y, s_obj_km2_ami_bou_clps);
-    md_cc_ac_c.Init(this, CYLINDER_RADIUS, CYLINDER_HEIGHT, CLSN_FLAGS, 0);
+    md_cc_ac_c.init(this, CYLINDER_RADIUS, CYLINDER_HEIGHT, CLSN_FLAGS, 0);
     return 1;
 }
 
-s32 daObjKm2_Ami_Bou_c::Behavior()
+s32 daObjKm2_Ami_Bou_c::behavior()
 {
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
@@ -63,17 +63,17 @@ s32 daObjKm2_Ami_Bou_c::Behavior()
     return 1;
 }
 
-s32 daObjKm2_Ami_Bou_c::Render()
+s32 daObjKm2_Ami_Bou_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daObjKm2_Ami_Bou_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    g_km2_ami_bou_model_file.Release();
-    g_km2_ami_bou_collision_file.Release();
+    g_km2_ami_bou_model_file.release();
+    g_km2_ami_bou_collision_file.release();
     return 1;
 }
 

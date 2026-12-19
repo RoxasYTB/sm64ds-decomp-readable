@@ -60,11 +60,11 @@ struct daWanwan2_c : dEnemyBase_c {
 
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
     int probe_floor_below();
     void update_body_and_link_matrices();
     void check_chomp_contact();

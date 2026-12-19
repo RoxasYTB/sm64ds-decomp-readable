@@ -87,8 +87,8 @@ void daObjCtMecha04_c::move_actor_on_belt(dActor_c& actor)
     int sinY = FX_SinIdx(angle_for_x >> 4);
     int delta_x = FX_MUL(belt_step_for_x, sinY);
     s32* actor_pos_x = &actor.m_pos.x;
-    int oldX = *actor_pos_x;
-    *actor_pos_x = oldX + delta_x;
+    int old_x = *actor_pos_x;
+    *actor_pos_x = old_x + delta_x;
 
     u16 angle_for_z = m_angle.y;
     int belt_step_for_z = m_belt_speed << 2;
@@ -167,7 +167,7 @@ int daObjCtMecha04_c::init_resources()
     return 1;
 }
 
-int daObjCtMecha04_c::Behavior()
+int daObjCtMecha04_c::behavior()
 {
     if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
         m_mesh_collider.set_stood_on_callback(0);
@@ -197,7 +197,7 @@ int daObjCtMecha04_c::Behavior()
             }
 
             m_texture_transformer.speed = m_belt_speed;
-            m_texture_transformer.Advance();
+            m_texture_transformer.advance();
             if (m_belt_speed != 0) {
                 m_sound_handle = Sound::play_long(
                         m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0
@@ -212,10 +212,10 @@ int daObjCtMecha04_c::Behavior()
     return 1;
 }
 
-int daObjCtMecha04_c::Render()
+int daObjCtMecha04_c::render()
 {
     m_texture_transformer.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -223,8 +223,8 @@ int daObjCtMecha04_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_ct_mecha04_model_column[m_variant][0]->Release();
-    s_ct_mecha04_collision_column[m_variant][0]->Release();
+    s_ct_mecha04_model_column[m_variant][0]->release();
+    s_ct_mecha04_collision_column[m_variant][0]->release();
     return 1;
 }
 

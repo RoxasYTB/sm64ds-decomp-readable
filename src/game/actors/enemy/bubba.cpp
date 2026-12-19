@@ -105,20 +105,20 @@ s32 daBakubaku_c::init_resources()
     body_offset.x = s_bakubaku_body_offset.x;
     body_offset.y = s_bakubaku_body_offset.y;
     body_offset.z = s_bakubaku_body_offset.z;
-    m_body_clsn.Init(
+    m_body_clsn.init(
             this, body_offset, FX32_CONST(100), FX32_CONST(100), CC_ENEMY | CC_CHAR_PROJECTILE, CC_MEGA
     );
 
     head_offset.x = s_bakubaku_head_offset.x;
     head_offset.y = s_bakubaku_head_offset.y;
     head_offset.z = s_bakubaku_head_offset.z;
-    m_head_clsn.Init(this, head_offset, FX32_CONST(100), FX32_CONST(140), CC_ENEMY | CC_CHAR_PROJECTILE, 0);
+    m_head_clsn.init(this, head_offset, FX32_CONST(100), FX32_CONST(140), CC_ENEMY | CC_CHAR_PROJECTILE, 0);
 
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(100), 0, 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(100), 0, 0, 0);
 
     m_terminal_velocity = -FX32_CONST(30);
     m_anm_model.set_anim((BCAFile*)g_bakubaku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
@@ -128,7 +128,7 @@ s32 daBakubaku_c::init_resources()
     return 1;
 }
 
-s32 daBakubaku_c::Behavior()
+s32 daBakubaku_c::behavior()
 {
     if (update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, BAKU_KILL_MODE) != 0)
         return 1;
@@ -153,7 +153,7 @@ s32 daBakubaku_c::Behavior()
         m_anm_model.speed = FX32_CONST(2);
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     handle_cylinder_hit();
     m_body_clsn.clear();
     m_head_clsn.clear();
@@ -167,11 +167,11 @@ s32 daBakubaku_c::Behavior()
     return 1;
 }
 
-s32 daBakubaku_c::Render()
+s32 daBakubaku_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -180,9 +180,9 @@ void daBakubaku_c::on_pending_destroy()
 
 s32 daBakubaku_c::cleanup_resources()
 {
-    g_bakubaku_model_file.Release();
-    g_bakubaku_swim_animation_file.Release();
-    g_bakubaku_attack_animation_file.Release();
+    g_bakubaku_model_file.release();
+    g_bakubaku_swim_animation_file.release();
+    g_bakubaku_attack_animation_file.release();
     return 1;
 }
 
@@ -420,7 +420,7 @@ int daBakubaku_c::execute_dive()
     }
     approach_linear(m_ang_target, speed, BAKU_CHASE_TURN_STEP);
     approach_linear(m_prev_angle.x, m_ang_target, BAKU_CHASE_TURN_STEP);
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         m_mouth_open = 0;
         if (speed == 0) {
             s16 a = m_prev_angle.x;
@@ -484,7 +484,7 @@ int daBakubaku_c::execute_surface()
         m_speed.y = out.y;
     }
 
-    if (m_lunge_phase != 0 || m_anm_model.Finished() != 0) {
+    if (m_lunge_phase != 0 || m_anm_model.finished() != 0) {
         approach_linear(m_prev_angle.x, 0, BAKU_CHASE_TURN_STEP);
         m_lunge_phase = 1;
         m_mouth_open = 0;
@@ -580,7 +580,7 @@ void daBakubaku_c::handle_cylinder_hit()
     hv.x = m_pos.x;
     hv.y = m_pos.y;
     hv.z = m_pos.z;
-    f2->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
+    f2->hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 int daBakubaku_c::should_return_home()

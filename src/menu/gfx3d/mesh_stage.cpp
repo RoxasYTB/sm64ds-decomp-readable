@@ -203,7 +203,7 @@ void mesh_scene_update(void)
                 if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
                     Ov007ItemView* view = g_menu_work->item_views[state];
                     Ov007Item* item = view->item;
-                    mesh_scene_poke(item->posX >> 0xc, item->posY >> 0xc, MESH_POKE_CURSOR);
+                    mesh_scene_poke(item->pos_x >> 0xc, item->pos_y >> 0xc, MESH_POKE_CURSOR);
                 }
             }
         }

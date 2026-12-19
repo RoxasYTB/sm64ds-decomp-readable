@@ -410,25 +410,25 @@ void daOwl_c::follow_rider_matrix()
 
 int daOwl_c::cleanup_resources()
 {
-    g_owl_model_file.Release();
-    g_owl_fly1_animation_file.Release();
-    g_owl_fly2_animation_file.Release();
-    g_owl_fly_free_animation_file.Release();
+    g_owl_model_file.release();
+    g_owl_fly1_animation_file.release();
+    g_owl_fly2_animation_file.release();
+    g_owl_fly_free_animation_file.release();
     return 1;
 }
 
 void daOwl_c::on_pending_destroy()
 { }
 
-int daOwl_c::Render()
+int daOwl_c::render()
 {
     if (m_current_state == OWL_STATE_DORMANT)
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-int daOwl_c::Behavior()
+int daOwl_c::behavior()
 {
     dec_if_above0_short(&OWL_TIMER(this));
     {
@@ -440,7 +440,7 @@ int daOwl_c::Behavior()
     if (m_current_state == OWL_STATE_DORMANT)
         return 1;
     m_anm_model.speed = m_anim_speed;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     {
         State* m = m_current_state;
         if ((m == OWL_STATE_TALK || m == OWL_STATE_HOVER || m == OWL_STATE_RETURN)
@@ -496,7 +496,7 @@ int daOwl_c::init_resources()
     v0.x = s_owl_rider_offset[0];
     v0.y = s_owl_rider_offset[1];
     v0.z = s_owl_rider_offset[2];
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this, v0, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0
     );
 
@@ -505,7 +505,7 @@ int daOwl_c::init_resources()
     m_terminal_velocity = -FX32_CONST(30);
     m_anim_speed = FX32_ONE;
     m_opacity = OPACITY_MAX;
-    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(100), (Vector316*)0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(80), FX32_CONST(100), (Vector316*)0, 0);
     change_state(OWL_STATE_DORMANT);
 
     if (g_current_sublevel == SUBLEVEL_BATTAN_KING_MAP) {

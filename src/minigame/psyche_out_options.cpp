@@ -261,7 +261,7 @@ u8 dMgPsOpt_c::Update()
     }
 
     for (int i = 0; i < m_icon_count; i++)
-        m_icons[i].Behavior();
+        m_icons[i].behavior();
 
     return m_active;
 }
@@ -274,7 +274,7 @@ int dMgPsOpt_c::Draw()
         return 0;
 
     for (i = 0; i < m_icon_count; i++) {
-        m_icons[i].Render();
+        m_icons[i].render();
     }
 
     return 1;
@@ -314,7 +314,7 @@ void ps_opt_place_icon(dMgPsOpt_c::TouchIcon_c* icon, int style, int variant, sh
     }
 }
 
-void dMgPsOpt_c::TouchIcon_c::Render()
+void dMgPsOpt_c::TouchIcon_c::render()
 {
     volatile s16 xy[2];
     void* sprites;

@@ -61,7 +61,7 @@ enum DaTgzCAssetId {
 
 AnimFile g_tgz_walk_anim_file(ASSET_TOGEZO_WALK_BCA);
 
-typedef daTgz_c::StateFunc TgzState;
+typedef daTgz_c::state_func TgzState;
 typedef daTgz_c::State TgzStateRecord;
 
 TgzStateRecord g_tgz_states[6] = {
@@ -236,7 +236,7 @@ void daTgz_c::handle_player_collision()
         v.x = this->m_pos.x;
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
-        player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+        player->hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -278,7 +278,7 @@ void daTgz_c::handle_player_collision_spinning()
     v.x = this->m_pos.x;
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
-    player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    player->hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 void daTgz_c::update_tumble_matrix()
@@ -337,7 +337,7 @@ void daTgz_c::update_matrix_and_shadow()
 int daTgz_c::st_knocked_away_main()
 {
     m_angle.x = m_angle.x - DEG(22.5);
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
     update_pos(&md_cc_ac_c);
 
     if (m_horz_speed >= m_with_mesh_clsn.m_radius || m_speed.y >= m_with_mesh_clsn.m_radius)
@@ -534,7 +534,7 @@ int daTgz_c::st_knockback_main()
         mark_for_destruction();
     }
 
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
     update_pos(&md_cc_ac_c);
     this->handle_player_collision();
     md_cc_ac_c.clear();
@@ -558,7 +558,7 @@ int daTgz_c::st_walk_main()
     int d;
     approach_linear(m_angle.y, m_turn_target, TGZ_TURN_RATE);
     m_prev_angle.y = m_angle.y;
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
     this->handle_player_collision();
     if (m_water_y)
         d = m_pos.y - m_water_y;
@@ -685,28 +685,28 @@ void daTgz_c::set_state(int i)
 
 int daTgz_c::cleanup_resources()
 {
-    g_paipo_model_file.Release();
-    g_togezo_model_file.Release();
-    g_tgz_walk_anim_file.Release();
+    g_paipo_model_file.release();
+    g_togezo_model_file.release();
+    g_tgz_walk_anim_file.release();
     return 1;
 }
 
 void daTgz_c::on_pending_destroy()
 { }
 
-int daTgz_c::Render()
+int daTgz_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
     int s = m_state;
     if (s == STATE_SPIN || s == STATE_SPIT)
-        m_model.Render(0);
+        m_model.render(0);
     else
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     return 1;
 }
 
-int daTgz_c::Behavior()
+int daTgz_c::behavior()
 {
     if ((m_state != STATE_WALK || m_with_mesh_clsn.is_on_ground()) && m_state != STATE_SPIT
         && m_state != STATE_KNOCKED_AWAY && is_too_far_away_from_player(FX32_CONST(1500))) {
@@ -739,8 +739,8 @@ int daTgz_c::init_resources()
     m_anm_model.set_anim((BCAFile*)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     if (!m_shadow_model.init_cylinder())
         return 0;
-    md_cc_ac_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, TGZ_VULN_FLAGS);
-    m_with_mesh_clsn.Init(this, FX32_CONST(45.0), 0, &m_prev_angle, &m_angle);
+    md_cc_ac_c.init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, TGZ_VULN_FLAGS);
+    m_with_mesh_clsn.init(this, FX32_CONST(45.0), 0, &m_prev_angle, &m_angle);
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;

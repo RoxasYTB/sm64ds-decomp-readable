@@ -169,7 +169,7 @@ void daMenbo_c::handle_contact()
     Vector316 hv;
     Vector3 sv;
     Vector3 cv;
-    Vector3 hurt;
+    Vector3 hurt_value;
     sv.x = s_menbo_cylinder_offset.x;
     sv.y = s_menbo_cylinder_offset.y;
     sv.z = s_menbo_cylinder_offset.z;
@@ -238,10 +238,10 @@ void daMenbo_c::handle_contact()
         kill_and_track_in_death_table();
         return;
     }
-    hurt.x = m_pos.x;
-    hurt.y = m_pos.y;
-    hurt.z = m_pos.z;
-    ((daPly_c*)p)->Hurt(hurt, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    hurt_value.x = m_pos.x;
+    hurt_value.y = m_pos.y;
+    hurt_value.z = m_pos.z;
+    ((daPly_c*)p)->hurt(hurt_value, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 void daMenbo_c::update_surface_y()
@@ -536,7 +536,7 @@ int daMenbo_c::st_water_chase_main()
     if (m_turn_timer != 0) {
         approach_angle(&m_prev_angle.y, m_target_angle_y, 1, DEG(22.5), DEG(22.5));
     } else {
-        if (m_anm_model.Finished()) {
+        if (m_anm_model.finished()) {
             m_anim_loops++;
             if (m_anim_loops > MENBO_WATER_MAX_LOOPS)
                 this->set_state(s_water_rest_state);
@@ -585,26 +585,26 @@ void daMenbo_c::update_model_matrix()
 
 int daMenbo_c::cleanup_resources()
 {
-    g_menbo_model_file.Release();
-    g_menbo_move1_animation_file.Release();
-    g_menbo_move2_animation_file.Release();
-    g_menbo_wait1_animation_file.Release();
-    g_menbo_wait2_animation_file.Release();
+    g_menbo_model_file.release();
+    g_menbo_move1_animation_file.release();
+    g_menbo_move2_animation_file.release();
+    g_menbo_wait1_animation_file.release();
+    g_menbo_wait2_animation_file.release();
     return 1;
 }
 
 void daMenbo_c::on_pending_destroy()
 { }
 
-int daMenbo_c::Render()
+int daMenbo_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
-int daMenbo_c::Behavior()
+int daMenbo_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn)) {
         md_cc_ac_pos_c.clear();
@@ -690,7 +690,7 @@ int daMenbo_c::Behavior()
         (this->*m_state[1])();
     m_angle.y = m_prev_angle.y;
     m_anm_model.speed = m_anim_speed;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_model_matrix();
     handle_contact();
     md_cc_ac_pos_c.clear();
@@ -721,14 +721,14 @@ int daMenbo_c::init_resources()
     v.x = s_menbo_cylinder_offset.x;
     v.y = s_menbo_cylinder_offset.y;
     v.z = s_menbo_cylinder_offset.z;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, MENBO_VULN_FLAGS);
+    md_cc_ac_pos_c.init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, MENBO_VULN_FLAGS);
 
     m_angle.y = m_prev_angle.y;
     m_anim_speed = FX32_CONST(1.0);
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
-    m_with_mesh_clsn.Init(this, FX32_CONST(200), 0, 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(200), 0, 0, 0);
     m_with_mesh_clsn.set_no_update_pos_y_flag();
 
     m_coin_type = ENEMY_COIN_PLAIN;

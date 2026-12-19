@@ -27,13 +27,13 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
 
     virtual ~daPropeller_Heyho_Fire_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
     void check_player_hit();
-    int State0();
+    int state0();
     int init_state0();
     int set_state(State*);
     void update_model_matrix();

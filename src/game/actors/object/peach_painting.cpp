@@ -28,7 +28,7 @@ int daObjC1Peach_c::init_resources()
     return 1;
 }
 
-int daObjC1Peach_c::Behavior()
+int daObjC1Peach_c::behavior()
 {
     int distance = dist_to_c_player();
     if (distance >= FX32_CONST(3600)) {
@@ -45,18 +45,18 @@ int daObjC1Peach_c::Behavior()
     return 1;
 }
 
-int daObjC1Peach_c::Render()
+int daObjC1Peach_c::render()
 {
     if (m_opacity == 0)
         return 1;
 
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjC1Peach_c::cleanup_resources()
 {
-    g_c1_peach_model_file.Release();
+    g_c1_peach_model_file.release();
     return 1;
 }
 

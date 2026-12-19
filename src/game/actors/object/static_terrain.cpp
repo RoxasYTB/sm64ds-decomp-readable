@@ -77,18 +77,18 @@ int daObjSimpleBg_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_simple_bg_assets[m_variant].model_file->Release();
-    s_simple_bg_assets[m_variant].clsn_file->Release();
+    s_simple_bg_assets[m_variant].model_file->release();
+    s_simple_bg_assets[m_variant].clsn_file->release();
     return 1;
 }
 
-int daObjSimpleBg_c::Render()
+int daObjSimpleBg_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjSimpleBg_c::Behavior()
+int daObjSimpleBg_c::behavior()
 {
     int range = 0;
     switch (actorID) {

@@ -978,7 +978,7 @@ void dScMgMemory_c::start_round(int)
     m_max_misses = (unsigned char)miss_limit;
 }
 
-s32 dScMgMemory_c::Render()
+s32 dScMgMemory_c::render()
 {
     camera_init_dealer_view(&m_camera);
     draw_credits(MEMORY_CREDITS_X, MEMORY_CREDITS_Y, 0);
@@ -990,7 +990,7 @@ s32 dScMgMemory_c::Render()
     return 1;
 }
 
-s32 dScMgMemory_c::Behavior()
+s32 dScMgMemory_c::behavior()
 {
     (this->*s_memory_state_table[m_state])();
     mg_coins_update();
@@ -1016,7 +1016,7 @@ s32 dScMgMemory_c::init_resources()
     g_sub_screen_layers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     reset_game();
     camera_init_dealer_view(&m_camera);
-    if (m_dealer.Load() == 0)
+    if (m_dealer.load() == 0)
         return 0;
     m_credits = mg_get_saved_record0();
     m_credits_shown = m_credits;

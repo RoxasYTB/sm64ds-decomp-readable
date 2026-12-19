@@ -381,13 +381,13 @@ void dScMgJump_c::state_final()
 void dScMgJump_c::State_Idle()
 { }
 
-s32 dScMgJump_c::Behavior()
+s32 dScMgJump_c::behavior()
 {
     (this->*m_state)();
     return 1;
 }
 
-s32 dScMgJump_c::Render()
+s32 dScMgJump_c::render()
 {
     if (m_draw_sub_screen == 1) {
         int count;
@@ -441,7 +441,7 @@ s32 dScMgJump_c::Render()
         obj->set_material_tex_coord_gen(1, 0);
         mat->tex_trans_t = m_accum;
 
-        m_model.Render(&t);
+        m_model.render(&t);
     }
 
     jump3_d_draw_all();
@@ -452,7 +452,7 @@ s32 dScMgJump_c::Render()
 
 s32 dScMgJump_c::cleanup_resources()
 {
-    s_jump_back_file->Release();
+    s_jump_back_file->release();
     s_jump_back_file = 0;
     mg_commit_records();
     return 1;

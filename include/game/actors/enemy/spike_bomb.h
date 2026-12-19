@@ -27,9 +27,9 @@ struct daKirai_c : dActor_c {
     virtual ~daKirai_c();
 
     int cleanup_resources();
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
 
     void disarm();
     int is_in_trigger_range(Vector3* pos);

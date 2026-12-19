@@ -10,7 +10,7 @@ Ov007OamNode* Ov007OamNode::create(int n)
     } else {
         node->anims = (Ov007CellAnim**)menu_mem_alloc(0, n * sizeof(Ov007CellAnim*));
     }
-    node->Reset();
+    node->reset();
     node->anim_count = n;
     sprite_set_animation(node, 0, 1, 0, 0);
     return node;

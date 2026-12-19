@@ -9,10 +9,10 @@ struct daObjSimpleBg_c : dBgActor_c {
 
     virtual ~daObjSimpleBg_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 };
 
 typedef char DaObjSimpleBgCSizeMustBe0x320[sizeof(daObjSimpleBg_c) == 0x320 ? 1 : -1];

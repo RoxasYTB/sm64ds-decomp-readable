@@ -11,11 +11,11 @@ struct DScMgTrampolineDoorMark {
     s32 active;
     s32 shown;
 
-    void Init();
+    void init();
     void hide();
-    void Show(int side);
+    void show(int side);
     void Update();
-    void Render(int scroll_y);
+    void render(int scroll_y);
 };
 typedef char DScMgTrampolineDoorMarkSizeMustBe0xc[sizeof(DScMgTrampolineDoorMark) == 0xc ? 1 : -1];
 
@@ -24,7 +24,7 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
 
     dScMgTrampoline_c()
     {
-        m_door_mark.Init();
+        m_door_mark.init();
     }
 
     virtual ~dScMgTrampoline_c()
@@ -32,8 +32,8 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
     virtual int on_graph_callback0();

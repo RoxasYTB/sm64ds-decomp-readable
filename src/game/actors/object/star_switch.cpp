@@ -189,7 +189,7 @@ int daObjSwitch_c::init_resources()
     return 1;
 }
 
-int daObjSwitch_c::Behavior()
+int daObjSwitch_c::behavior()
 {
     dActor_c* a;
     int id344;
@@ -260,9 +260,9 @@ int daObjSwitch_c::Behavior()
     return 1;
 }
 
-int daObjSwitch_c::Render()
+int daObjSwitch_c::render()
 {
-    m_model.Render(&m_draw_scale);
+    m_model.render(&m_draw_scale);
     return 1;
 }
 
@@ -271,11 +271,11 @@ int daObjSwitch_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_switch_resources[m_resource_idx].model->Release();
-    g_switch_resources[m_resource_idx].collision->Release();
+    g_switch_resources[m_resource_idx].model->release();
+    g_switch_resources[m_resource_idx].collision->release();
     if (is_star_switch(this)) {
         unload_silver_star_and_number();
-        g_star_box_model_file.Release();
+        g_star_box_model_file.release();
     }
     return 1;
 }
@@ -290,7 +290,7 @@ void daObjSwitch_c::set_state(int next_state)
 {
     m_state = next_state;
     int state = m_state;
-    (this->*s_switch_states[state].init)();
+    (this->*s_switch_states[state].m_init_slot)();
 }
 
 void daObjSwitch_c::reset_timers()
@@ -454,7 +454,7 @@ void daObjSwitch_c::update_clsn_matrix()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y - m_displacement_y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 int daObjSwitch_c::find_target_star()

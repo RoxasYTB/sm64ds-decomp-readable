@@ -170,7 +170,7 @@ void Ov007Transition::finish()
     }
 }
 
-void Ov007Transition::Stop()
+void Ov007Transition::stop()
 {
     finish();
 }
@@ -294,7 +294,7 @@ void Ov007Transition::Update()
             t = FX32_CONST(1.0);
             switch (end_action) {
                 case TRANSITION_END_STOP:
-                    Stop();
+                    stop();
                     break;
                 case TRANSITION_END_HOLD:
                     state = TRANSITION_HELD;

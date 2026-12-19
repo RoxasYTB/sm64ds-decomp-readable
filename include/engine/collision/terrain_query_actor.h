@@ -40,7 +40,7 @@ struct dBgCh_Actr : dBgCh {
 
     dBgCh_Actr();
 
-    void Init(dActor_c* actor, fx32 radius, fx32 height, Vector316* a, Vector316* b);
+    void init(dActor_c* actor, fx32 radius, fx32 height, Vector316* a, Vector316* b);
     void clear_all_ground_flags();
     void clear_ground_flag();
     void clear_just_hit_ground_flag();

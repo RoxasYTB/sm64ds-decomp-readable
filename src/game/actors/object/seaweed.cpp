@@ -30,22 +30,22 @@ s32 daObjWakame_c::init_resources()
     return 1;
 }
 
-s32 daObjWakame_c::Behavior()
+s32 daObjWakame_c::behavior()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     return 1;
 }
 
-s32 daObjWakame_c::Render()
+s32 daObjWakame_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
 s32 daObjWakame_c::cleanup_resources()
 {
-    g_obj_wakame_model_file.Release();
-    g_obj_wakame_wait_animation_file.Release();
+    g_obj_wakame_model_file.release();
+    g_obj_wakame_wait_animation_file.release();
     return 1;
 }
 

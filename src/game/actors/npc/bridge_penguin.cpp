@@ -47,7 +47,7 @@ enum {
     SKIP_RENDER = 2
 };
 
-typedef daPgDfdr_c::StateFunc DfdrStateFunc;
+typedef daPgDfdr_c::state_func DfdrStateFunc;
 typedef daPgDfdr_c::State DfdrStateTable;
 
 extern ClsnFile g_penguin_collision_file;
@@ -112,7 +112,7 @@ s32 daPgDfdr_c::init_resources()
 
     m_vert_accel = 0;
     m_terminal_velocity = 0;
-    md_cc_ac_c.Init(this, FX32_CONST(130), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_c.init(this, FX32_CONST(130), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     set_state(kStateWalk);
 
     pos.x = m_pos.x;
@@ -131,7 +131,7 @@ s32 daPgDfdr_c::init_resources()
     return 1;
 }
 
-s32 daPgDfdr_c::Behavior()
+s32 daPgDfdr_c::behavior()
 {
     is_clsn_in_range_on_screen(0, 0);
     call_state_behavior();
@@ -140,18 +140,18 @@ s32 daPgDfdr_c::Behavior()
     } else {
         m_flags |= SKIP_RENDER;
     }
-    m_anm_model.Advance();
-    m_texture_sequence.Advance();
+    m_anm_model.advance();
+    m_texture_sequence.advance();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     update_model_matrix();
     return 1;
 }
 
-s32 daPgDfdr_c::Render()
+s32 daPgDfdr_c::render()
 {
     m_texture_sequence.Update(m_anm_model.data);
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -161,15 +161,15 @@ void daPgDfdr_c::on_pending_destroy()
 s32 daPgDfdr_c::cleanup_resources()
 {
     int i;
-    g_penguin_model_file.Release();
+    g_penguin_model_file.release();
     for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
-        s_pg_dfdr_animation_files[i]->Release();
+        s_pg_dfdr_animation_files[i]->release();
     }
-    g_pg_dfdr_penguin_wait1_texture_sequence_file.Release();
+    g_pg_dfdr_penguin_wait1_texture_sequence_file.release();
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_penguin_collision_file.Release();
+    g_penguin_collision_file.release();
     return 1;
 }
 
@@ -181,13 +181,13 @@ void daPgDfdr_c::set_state(int idx)
 
 void daPgDfdr_c::call_state_init()
 {
-    DfdrStateFunc* fn = &m_state_table->init;
+    DfdrStateFunc* fn = &m_state_table->m_init_slot;
     (this->**fn)();
 }
 
 void daPgDfdr_c::call_state_behavior()
 {
-    DfdrStateFunc* fn = &m_state_table->behavior;
+    DfdrStateFunc* fn = &m_state_table->m_behavior_slot;
     (this->**fn)();
 }
 
@@ -273,7 +273,7 @@ void daPgDfdr_c::update_model_matrix()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 ModelFile g_penguin_model_file(ASSET_PENGUIN_BMD);

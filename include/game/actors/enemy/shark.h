@@ -26,11 +26,11 @@ struct daShark_c : dEnemyBase_c {
 
     virtual ~daShark_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void check_player_hit();
 

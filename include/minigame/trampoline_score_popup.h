@@ -20,7 +20,7 @@ struct TrmpScorePopup {
 
     void spawn(int, int);
     void Update();
-    void Render();
+    void render();
 
     void trmp_fx_init_pool(int);
     void trmp_fx_link();

@@ -26,7 +26,7 @@ dBgCh_Actr::dBgCh_Actr()
 dBgCh_Actr::~dBgCh_Actr()
 { }
 
-void dBgCh_Actr::Init(dActor_c* actor, fx32 radius, fx32 height, Vector316* a, Vector316* b)
+void dBgCh_Actr::init(dActor_c* actor, fx32 radius, fx32 height, Vector316* a, Vector316* b)
 {
     m_actor = actor;
     m_radius = radius;

@@ -28,9 +28,9 @@ void Ov007ItemNode::update_wiggle()
         int fade = FX32_CONST(1.0) - progress;
         int swing = FX_MUL(sine, fade);
         int home_y = item->layout->home_y;
-        item->posY = (home_y << 0xc) + (swing << 2);
+        item->pos_y = (home_y << 0xc) + (swing << 2);
     } else {
         int home_y = item->layout->home_y;
-        item->posY = home_y << 0xc;
+        item->pos_y = home_y << 0xc;
     }
 }

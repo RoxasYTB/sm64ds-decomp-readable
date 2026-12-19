@@ -265,22 +265,22 @@ int daObjRotateUpdownLift_c::cleanup_resources()
         return 1;
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_rotate_updown_lift_files[m_variant].file->Release();
-    s_rotate_updown_lift_collision_column[m_variant].file->Release();
+    s_rotate_updown_lift_files[m_variant].file->release();
+    s_rotate_updown_lift_collision_column[m_variant].file->release();
     return 1;
 }
 
-int daObjRotateUpdownLift_c::Render()
+int daObjRotateUpdownLift_c::render()
 {
     if (m_is_dead)
         return 1;
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjRotateUpdownLift_c::Behavior()
+int daObjRotateUpdownLift_c::behavior()
 {
     Vector3 pos;
     Vector3 cur;
@@ -302,11 +302,11 @@ int daObjRotateUpdownLift_c::Behavior()
         return 1;
 
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
-        int isParent;
+        int is_parent;
         keep_sound = 1;
-        isParent = actorID;
-        isParent = (isParent == ACTOR_UPDOWN_LIFT);
-        if (isParent != 0) {
+        is_parent = actorID;
+        is_parent = (is_parent == ACTOR_UPDOWN_LIFT);
+        if (is_parent != 0) {
             daObjRotateUpdownLift_c* platform0;
             daObjRotateUpdownLift_c* platform1;
             if (m_platform0 == 0 || m_platform1 == 0) {

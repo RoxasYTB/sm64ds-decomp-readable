@@ -17,8 +17,8 @@ _ZN8daOnms_c16check_player_hitEv kind:function(arm,size=0xd8) addr:0x021319b0
 _ZN8daOnms_c22sync_collider_to_modelEv kind:function(arm,size=0x64) addr:0x02131a88
 _ZN8daOnms_c16update_model_mtxEv kind:function(arm,size=0xec) addr:0x02131aec
 _ZN8daOnms_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x02131bd8
-_ZN8daOnms_c6RenderEv kind:function(arm,size=0x28) addr:0x02131c1c
-_ZN8daOnms_c8BehaviorEv kind:function(arm,size=0x15c) addr:0x02131c44
+_ZN8daOnms_c6renderEv kind:function(arm,size=0x28) addr:0x02131c1c
+_ZN8daOnms_c8behaviorEv kind:function(arm,size=0x15c) addr:0x02131c44
 _ZN8daOnms_c14init_resourcesEv kind:function(arm,size=0x278) addr:0x02131da0
 _Z20da_onms_c_class_initv kind:function(arm,size=0x5c) addr:0x02132018
 _ZN8daOnms_c19s_launch_vert_speedE kind:data(any) addr:0x02132074

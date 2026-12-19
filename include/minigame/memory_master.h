@@ -54,8 +54,8 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
     virtual void on_deal_done();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     enum SceneState {
         STATE_SETUP = 0,

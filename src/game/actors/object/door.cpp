@@ -218,8 +218,8 @@ int daDoor_c::st_wait_main(int a1)
 
 int daDoor_c::st_char_change_main(daPly_c* pl)
 {
-    m_model.Advance();
-    if (m_model.Finished() != 0) {
+    m_model.advance();
+    if (m_model.finished() != 0) {
         if (m_timer == 0) {
             if (param1 != DOOR_LAST_KEY_MODEL) {
                 unsigned int ch = s_key_model_characters[m_key_model_idx - 1];
@@ -273,14 +273,14 @@ void daDoor_c::st_char_change_init(daPly_c* r1)
 
 int daDoor_c::st_open_close_main(daPly_c* player)
 {
-    m_model.Advance();
+    m_model.advance();
     if (g_door_character_intro_active != 0) {
         int f = m_model.curr_frame;
         if ((unsigned)(f << 4) >> 16 > (u16)(m_model.get_frame_count() - DOOR_INTRO_BEFORE_END))
             update_char_intro(player);
     }
 
-    if (m_model.Finished() != 0) {
+    if (m_model.finished() != 0) {
         int t;
         if (g_door_character_intro_active != 0)
             set_state(&s_char_intro_state, (int)player);
@@ -598,18 +598,18 @@ s32 daDoor_c::cleanup_resources()
 {
     DoorVariantInfo* e = &g_door_variant_table[param1];
     dExtSimpleModel_c* key;
-    e->file->Release();
-    g_door_open_animation_file.Release();
+    e->file->release();
+    g_door_open_animation_file.release();
     key = m_key_model;
     if (key != 0) {
         delete key;
-        e->key_file->Release();
+        e->key_file->release();
     }
     if (m_key_file != 0) {
         unsigned int v = param1;
         if (v >= DOOR_FIRST_KEY_MODEL && v <= DOOR_LAST_KEY_MODEL)
             unload_key_models(v - DOOR_KEY_MODEL_BIAS);
-        m_key_file->Release();
+        m_key_file->release();
     }
     return 1;
 }
@@ -617,21 +617,21 @@ s32 daDoor_c::cleanup_resources()
 void daDoor_c::on_pending_destroy()
 { }
 
-s32 daDoor_c::Render()
+s32 daDoor_c::render()
 {
     if (is_area_showing((char)m_angle.x) != 0 || is_area_showing((char)m_angle.z) != 0) {
         dExtSimpleModel_c* key;
-        m_model.Render(0);
+        m_model.render(0);
         key = m_key_model;
         if (key != 0) {
             key->virtual10(*m_model.data.transforms);
-            m_key_model->Render(0);
+            m_key_model->render(0);
         }
     }
     return 1;
 }
 
-s32 daDoor_c::Behavior()
+s32 daDoor_c::behavior()
 {
     int res = (int)calculate_relative_player_pos();
     DaDoorStateRecord* node = (DaDoorStateRecord*)m_state;

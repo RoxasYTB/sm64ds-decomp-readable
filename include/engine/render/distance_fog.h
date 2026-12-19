@@ -10,7 +10,7 @@ struct Fog {
     u16 m_color;
     u8 pad_026[0x2];
 #ifdef __cplusplus
-    void Init(unsigned short, fx32, fx32);
+    void init(unsigned short, fx32, fx32);
 #endif
 };
 

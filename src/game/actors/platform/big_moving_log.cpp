@@ -51,7 +51,7 @@ s32 daObjEmmLog_c::init_resources()
     return 1;
 }
 
-s32 daObjEmmLog_c::Behavior()
+s32 daObjEmmLog_c::behavior()
 {
     m_mesh_collider.set_clip_radius(FX32_CONST(1536));
 
@@ -67,9 +67,9 @@ s32 daObjEmmLog_c::Behavior()
     return 1;
 }
 
-s32 daObjEmmLog_c::Render()
+s32 daObjEmmLog_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -77,8 +77,8 @@ s32 daObjEmmLog_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_emm_log_resources.model->Release();
-    s_emm_log_resources.collision->Release();
+    s_emm_log_resources.model->release();
+    s_emm_log_resources.collision->release();
     return 1;
 }
 

@@ -50,11 +50,11 @@ ModelFile g_bg_snm_bdy_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
 #define SNM_BDY_STATE_RESPAWN 5
 
 daBgSnmBdy_c::StateEntry g_bg_snm_bdy_states[6] = {
-    { &daBgSnmBdy_c::init_state0, &daBgSnmBdy_c::State0 },
-    { &daBgSnmBdy_c::init_state1, &daBgSnmBdy_c::State1 },
-    { &daBgSnmBdy_c::init_state2, &daBgSnmBdy_c::State2 },
-    { &daBgSnmBdy_c::init_state3, &daBgSnmBdy_c::State3 },
-    { &daBgSnmBdy_c::init_state4, &daBgSnmBdy_c::State4 },
+    { &daBgSnmBdy_c::init_state0, &daBgSnmBdy_c::state0 },
+    { &daBgSnmBdy_c::init_state1, &daBgSnmBdy_c::state1 },
+    { &daBgSnmBdy_c::init_state2, &daBgSnmBdy_c::state2 },
+    { &daBgSnmBdy_c::init_state3, &daBgSnmBdy_c::state3 },
+    { &daBgSnmBdy_c::init_state4, &daBgSnmBdy_c::state4 },
     { &daBgSnmBdy_c::init_state5, &daBgSnmBdy_c::state5 },
 };
 
@@ -107,8 +107,8 @@ int daBgSnmBdy_c::init_resources()
     m_model.set_file(file, 1, 1);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    m_cylinder.Init(this, FX32_CONST(130), FX32_CONST(260), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    m_with_mesh_clsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
+    m_cylinder.init(this, FX32_CONST(130), FX32_CONST(260), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -134,7 +134,7 @@ int daBgSnmBdy_c::init_resources()
     return 1;
 }
 
-int daBgSnmBdy_c::Behavior()
+int daBgSnmBdy_c::behavior()
 {
     call_state_behavior();
     m_cylinder.clear();
@@ -143,9 +143,9 @@ int daBgSnmBdy_c::Behavior()
     return 1;
 }
 
-int daBgSnmBdy_c::Render()
+int daBgSnmBdy_c::render()
 {
-    m_model.Render(&m_scale);
+    m_model.render(&m_scale);
     return 1;
 }
 
@@ -154,7 +154,7 @@ void daBgSnmBdy_c::on_pending_destroy()
 
 int daBgSnmBdy_c::cleanup_resources()
 {
-    g_bg_snm_bdy_model_file.Release();
+    g_bg_snm_bdy_model_file.release();
     return 1;
 }
 
@@ -166,12 +166,12 @@ void daBgSnmBdy_c::set_state(int state)
 
 void daBgSnmBdy_c::call_state_init()
 {
-    (this->*m_state->init)();
+    (this->*m_state->m_init_slot)();
 }
 
 void daBgSnmBdy_c::call_state_behavior()
 {
-    (this->*m_state->behavior)();
+    (this->*m_state->m_behavior_slot)();
 }
 
 int daBgSnmBdy_c::init_state0()
@@ -192,7 +192,7 @@ int daBgSnmBdy_c::init_state0()
     return 1;
 }
 
-int daBgSnmBdy_c::State0()
+int daBgSnmBdy_c::state0()
 {
     daPly_c* player = closest_player();
     if (vec3_horz_dist(&m_pos, &player->m_pos) < FX32_CONST(270)) {
@@ -212,7 +212,7 @@ int daBgSnmBdy_c::init_state1()
     return 1;
 }
 
-int daBgSnmBdy_c::State1()
+int daBgSnmBdy_c::state1()
 {
     Vector3 message_pos;
     message_pos.x = m_pos.x;
@@ -249,7 +249,7 @@ int daBgSnmBdy_c::init_state2()
     return 1;
 }
 
-int daBgSnmBdy_c::State2()
+int daBgSnmBdy_c::state2()
 {
     int growScale;
     int new_scale;
@@ -294,7 +294,7 @@ int daBgSnmBdy_c::init_state3()
     return 1;
 }
 
-int daBgSnmBdy_c::State3()
+int daBgSnmBdy_c::state3()
 {
     switch (m_substate) {
         case 0: {
@@ -353,7 +353,7 @@ int daBgSnmBdy_c::init_state4()
     return 1;
 }
 
-int daBgSnmBdy_c::State4()
+int daBgSnmBdy_c::state4()
 {
     approach_linear(m_horz_speed, FX32_CONST(40), FX32_CONST(0.25));
     Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
@@ -443,7 +443,7 @@ int daBgSnmBdy_c::hurt_player()
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
-        static_cast<daPly_c*>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+        static_cast<daPly_c*>(actor)->hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
     return 1;
 }

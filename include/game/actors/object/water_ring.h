@@ -11,7 +11,7 @@
 
 struct daWater_Ring_c : dEnemyBase_c {
     struct State {
-        int (daWater_Ring_c::*init)();
+        int (daWater_Ring_c::*m_init_slot)();
         int (daWater_Ring_c::*execute)();
     };
 
@@ -35,11 +35,11 @@ struct daWater_Ring_c : dEnemyBase_c {
 
     virtual ~daWater_Ring_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void check_player_pass();
     int state_passed();

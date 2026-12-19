@@ -135,7 +135,7 @@ s32 daRedBombhei_c::init_resources()
     m_anm_model.set_file(model_file, 1, -1);
     m_shadow_model.init_cylinder();
     dExtFrameCtrl_c::load_file(g_red_bombhei_wait_anim_file);
-    md_cc_ac_c.Init(this, FX32_CONST(140), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
+    md_cc_ac_c.init(this, FX32_CONST(140), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     change_state(STATE_IDLE);
     m_shutter_id = 0;
 
@@ -165,7 +165,7 @@ s32 daRedBombhei_c::init_resources()
     return 1;
 }
 
-s32 daRedBombhei_c::Behavior()
+s32 daRedBombhei_c::behavior()
 {
     Vector3 player_pos;
     daPly_c* player;
@@ -179,7 +179,7 @@ s32 daRedBombhei_c::Behavior()
             approach_linear(m_angle.y, angle, DEG(1.40625));
         }
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     if ((unsigned short)(m_anm_model.curr_frame >> 12) == 0)
         play_bank3_sound_at_position(NCS_SE_SCT_RBM_WALK, &m_cam_space_pos);
     update_model_transform();
@@ -188,16 +188,16 @@ s32 daRedBombhei_c::Behavior()
     return 1;
 }
 
-s32 daRedBombhei_c::Render()
+s32 daRedBombhei_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
 s32 daRedBombhei_c::cleanup_resources()
 {
-    g_red_bombhei_model_file.Release();
-    g_red_bombhei_wait_anim_file.Release();
+    g_red_bombhei_model_file.release();
+    g_red_bombhei_wait_anim_file.release();
     return 1;
 }
 

@@ -13,7 +13,7 @@ struct daObjWaterfall_c : dActor_c {
     virtual ~daObjWaterfall_c()
     { }
     virtual s32 init_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 };
 
 typedef char DaObjWaterfallCSizeMustBe0xdc[sizeof(daObjWaterfall_c) == 0xdc ? 1 : -1];

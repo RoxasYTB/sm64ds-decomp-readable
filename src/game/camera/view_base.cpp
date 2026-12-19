@@ -10,7 +10,7 @@ void clear_kuppa_scripts(void)
     g_saved_kuppa_script = 0;
 }
 
-s32 dView_c::Render()
+s32 dView_c::render()
 {
     copy_to_view_mat(&view_mat);
     return 1;

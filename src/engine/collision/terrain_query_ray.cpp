@@ -33,7 +33,7 @@ void dBgCh_Lin::reset_result()
     line_end = dM3dGLin::get_end();
     Vector3 start_point = dM3dGLin::get_start();
     clsn_dist = vec3_dist(&line_end, &start_point);
-    dBgPi::Reset();
+    dBgPi::reset();
 }
 
 void dBgCh_Lin::set_clsn_pos(const Vector3& pos)

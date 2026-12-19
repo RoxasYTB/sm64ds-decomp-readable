@@ -23,11 +23,11 @@ struct daPicGate_c : dActor_c {
         s32 duration;
     };
 
-    typedef void (daPicGate_c::*StateFunc)();
+    typedef void (daPicGate_c::*state_func)();
     struct State {
-        StateFunc init;
-        StateFunc behavior;
-        StateFunc render;
+        state_func m_init_slot;
+        state_func m_behavior_slot;
+        state_func m_render_slot;
     };
 
     Matrix4x3 m_mtx;
@@ -49,8 +49,8 @@ struct daPicGate_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
 
     void load_material();

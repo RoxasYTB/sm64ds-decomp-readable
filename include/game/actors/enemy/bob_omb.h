@@ -54,17 +54,17 @@ struct daBmb_c : dEnemyBase_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
-    void State0();
-    void State1();
-    void State3();
-    int State4();
+    void state0();
+    void state1();
+    void state3();
+    int state4();
     void state5();
-    void State2();
+    void state2();
     void begin_turn();
     void update_state();
     void notice_player();

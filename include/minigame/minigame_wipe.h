@@ -42,7 +42,7 @@ struct dWipe_c : dFdColor_c {
     virtual void set_to_start();
 
     int set_type(int type);
-    void Reset();
+    void reset();
     void build_circle_table();
     void build_star_table();
     void build_table();

@@ -11,8 +11,8 @@ struct dScMgFlower_c : dScMgSingle3DBase_c {
 
     s32 init_resources();
     virtual void start_round(int arg);
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     void update_petals();
     void deal_petals();

@@ -9,8 +9,8 @@ struct daObjWlKoopaShutter_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 };
 
 typedef char DaObjWlKoopaShutterCSizeMustBe0x320[sizeof(daObjWlKoopaShutter_c) == 0x320 ? 1 : -1];

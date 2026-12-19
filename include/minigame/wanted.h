@@ -57,8 +57,8 @@ struct dScMgLuigi_c : dScMgBase_c {
     virtual ~dScMgLuigi_c();
     virtual s32 init_resources();
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
 
     enum SceneState {

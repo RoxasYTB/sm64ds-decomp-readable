@@ -51,9 +51,9 @@ struct daPopoi_c : dEnemyBase_c {
     virtual ~daPopoi_c()
     { }
 
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
     int cleanup_resources();
     void on_pending_destroy();
 

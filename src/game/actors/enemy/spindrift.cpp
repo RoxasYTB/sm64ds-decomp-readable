@@ -166,7 +166,7 @@ void daHuwa_c::handle_cylinder_hit()
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
-    player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+    player->hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daHuwa_c::update_model_transform()
@@ -190,20 +190,20 @@ void daHuwa_c::update_model_transform()
 
 int daHuwa_c::cleanup_resources()
 {
-    g_huwahuwa_model_model_file.Release();
-    g_huwahuwa_move_animation_file.Release();
+    g_huwahuwa_model_model_file.release();
+    g_huwahuwa_move_animation_file.release();
     return 1;
 }
 
-int daHuwa_c::Render()
+int daHuwa_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-int daHuwa_c::Behavior()
+int daHuwa_c::behavior()
 {
     int killed = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, HUWA_KILL_MODE);
     if (killed != 0) {
@@ -254,7 +254,7 @@ int daHuwa_c::Behavior()
             break;
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(0);
     update_wm_clsn(m_with_mesh_clsn, 0);
 
@@ -277,8 +277,8 @@ int daHuwa_c::init_resources()
     m_anm_model.set_anim((BCAFile*)g_huwahuwa_move_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_ENEMY, HUWA_HIT_FLAGS);
-    m_with_mesh_clsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(60), FX32_CONST(120), DCC_ENEMY, HUWA_HIT_FLAGS);
+    m_with_mesh_clsn.init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;

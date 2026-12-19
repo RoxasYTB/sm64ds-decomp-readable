@@ -22,11 +22,11 @@ struct daPukupuku_c : dEnemyBase_c {
     virtual ~daPukupuku_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
     void check_player_hit();
     int state_pause();
     int init_state_pause();

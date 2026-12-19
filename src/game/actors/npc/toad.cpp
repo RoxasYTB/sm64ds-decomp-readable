@@ -237,7 +237,7 @@ void daKinopio_c::set_state(s32 state)
 {
     m_state = state;
     s32 index = m_state;
-    (this->*s_kinopio_states[index].init)();
+    (this->*s_kinopio_states[index].m_init_slot)();
 }
 
 void daKinopio_c::run_state()
@@ -303,23 +303,23 @@ void daKinopio_c::update_model_pose()
 int daKinopio_c::cleanup_resources()
 {
     if (m_variant == 1) {
-        g_mario_cap_model_file.Release();
-        g_luigi_cap_model_file.Release();
-        g_wario_cap_model_file.Release();
+        g_mario_cap_model_file.release();
+        g_luigi_cap_model_file.release();
+        g_wario_cap_model_file.release();
     }
-    g_kinopio_model_file.Release();
-    g_kinopio_idle_anim_file.Release();
-    g_kinopio_talk_anim_file.Release();
+    g_kinopio_model_file.release();
+    g_kinopio_idle_anim_file.release();
+    g_kinopio_talk_anim_file.release();
     return 1;
 }
 
-int daKinopio_c::Render()
+int daKinopio_c::render()
 {
-    m_anm_model.dExtSimpleModel_c::Render(0);
+    m_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
 
-int daKinopio_c::Behavior()
+int daKinopio_c::behavior()
 {
     run_state();
     m_anm_model.update_verts();
@@ -383,7 +383,7 @@ int daKinopio_c::Behavior()
 
     approach_linear2(m_opacity, m_target_opacity, KINOPIO_OPACITY_STEP);
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
 
     update_model_pose();
 
@@ -404,7 +404,7 @@ int daKinopio_c::init_resources()
     dExtFrameCtrl_c::load_file(g_kinopio_talk_anim_file);
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_kinopio_model_file), 1, KINOPIO_POLYGON_ID);
     m_shadow_model.init_cylinder();
-    m_collider.Init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
+    m_collider.init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     m_opacity = KINOPIO_OPACITY_FULL;
     m_target_opacity = KINOPIO_OPACITY_FULL;
     mMessageID = param1;

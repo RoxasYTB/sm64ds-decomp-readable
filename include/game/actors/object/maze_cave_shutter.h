@@ -7,7 +7,7 @@
 struct daObjCvShutter_c : daObjSwdoor_c {
     virtual ~daObjCvShutter_c()
     { }
-    virtual s32 Behavior();
+    virtual s32 behavior();
     virtual s32 cleanup_resources();
     virtual s32 init_resources();
 };

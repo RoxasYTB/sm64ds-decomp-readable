@@ -174,25 +174,25 @@ int daDsnBase_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     files = m_file_table;
-    files->model->Release();
+    files->model->release();
     files = m_file_table;
-    files->collision->Release();
+    files->collision->release();
     files = m_file_table;
     if (files->texAnim != 0)
-        files->texAnim->Release();
+        files->texAnim->release();
     return 1;
 }
 
-int daDsnBase_c::Render()
+int daDsnBase_c::render()
 {
     DsnBaseFileTable* files = m_file_table;
     if (files->texAnim != 0)
         m_texture_sequence.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daDsnBase_c::Init()
+s32 daDsnBase_c::init()
 {
     Vector3 probe_pos;
     BMDFile* bmd;

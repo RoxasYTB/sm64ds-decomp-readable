@@ -642,7 +642,7 @@ int daMip_c::state_rest_main()
 {
     extern MipStatePair s_mip_idle_state;
 
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         set_state(&s_mip_idle_state);
     }
     return 1;
@@ -800,7 +800,7 @@ int daMip_c::state_startle_main()
 {
     extern MipStatePair s_flee_state;
 
-    if (m_anm_model.Finished() != 0)
+    if (m_anm_model.finished() != 0)
         set_state(&s_flee_state);
     return 1;
 }
@@ -862,7 +862,7 @@ int daMip_c::state_idle_main()
         }
     }
 
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         switch (m_action_step) {
             case IDLE_STEP_RUN_START:
                 m_horz_speed = FX32_CONST(4);
@@ -998,20 +998,20 @@ int daMip_c::cleanup_resources()
     extern AnimFile g_mip_wait_animation_file;
     extern ModelFile g_mip_model_file;
 
-    g_mip_key_model_file.Release();
-    g_mip_hold_animation_file.Release();
-    g_mip_run_animation_file.Release();
-    g_mip_run_ed_animation_file.Release();
-    g_mip_run_st_animation_file.Release();
-    g_mip_wait_animation_file.Release();
-    g_mip_model_file.Release();
+    g_mip_key_model_file.release();
+    g_mip_hold_animation_file.release();
+    g_mip_run_animation_file.release();
+    g_mip_run_ed_animation_file.release();
+    g_mip_run_st_animation_file.release();
+    g_mip_wait_animation_file.release();
+    g_mip_model_file.release();
     return 1;
 }
 
 void daMip_c::on_pending_destroy()
 { }
 
-int daMip_c::Render()
+int daMip_c::render()
 {
     extern signed char g_current_sublevel;
     extern signed char g_current_area_id;
@@ -1040,7 +1040,7 @@ int daMip_c::Render()
         render_mirror_image();
     }
 
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
@@ -1053,14 +1053,14 @@ void daMip_c::render_mirror_image()
     MTX_Concat33(&m_anm_model.mat4x3, &g_scratch_mtx, &m_anm_model.mat4x3);
     m_anm_model.clear_material_flags(MIP_MIRROR_FLAG_BACK);
     m_anm_model.set_material_flags(MIP_MIRROR_FLAG_FRONT);
-    m_anm_model.dExtAnmModel_c::Render(&m_scale);
+    m_anm_model.dExtAnmModel_c::render(&m_scale);
     m_anm_model.apply_opacity(MIP_OPACITY_FULL, 0);
     m_anm_model.set_material_flags(MIP_MIRROR_FLAG_BACK);
     m_anm_model.clear_material_flags(MIP_MIRROR_FLAG_FRONT);
     m_anm_model.mat4x3 = saved;
 }
 
-int daMip_c::Behavior()
+int daMip_c::behavior()
 {
     extern s8 g_current_sublevel;
     extern s8 g_current_area_id;
@@ -1228,7 +1228,7 @@ int daMip_c::Behavior()
             (this->*(state->b))();
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
 
     if (is_flag_set(this, ACTOR_FLAG_CARRIED))
         update_carried_matrix();
@@ -1311,7 +1311,7 @@ int daMip_c::init_resources()
 
     m_vert_accel = -FX32_CONST(1.0);
     m_terminal_velocity = -FX32_CONST(30);
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(80),
             FX32_CONST(100),
@@ -1320,7 +1320,7 @@ int daMip_c::init_resources()
     );
     m_talking_player = 0;
     m_anm_model.speed = FX32_ONE;
-    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     {
         PathPtr path;
         path.from_id(mPathId);

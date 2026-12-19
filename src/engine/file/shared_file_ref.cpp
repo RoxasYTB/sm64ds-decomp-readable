@@ -52,7 +52,7 @@ void SharedFilePtr::init_handle(unsigned int id)
     fileID = get_asset_file_id(id);
 }
 
-void* SharedFilePtr::Load()
+void* SharedFilePtr::load()
 {
     g_last_used_file_id = fileID;
     unsigned char* p = get_archived_file_data(fileID);
@@ -125,7 +125,7 @@ void* SharedFilePtr::load_file()
     g_last_used_file_id = fileID;
 
     if (num_refs == 0) {
-        if (!Load())
+        if (!load())
             return 0;
     }
 
@@ -137,7 +137,7 @@ void* SharedFilePtr::load_file()
     return file_ptr;
 }
 
-void SharedFilePtr::Release()
+void SharedFilePtr::release()
 {
     g_last_used_file_id = fileID;
 
@@ -213,7 +213,7 @@ int SharedFilePtr::set_model_file_of(dExtModel_c* model, int arg)
         if (file) {
             result = model->set_file(file, arg, -1);
             if (!result) {
-                Release();
+                release();
             }
         }
     }

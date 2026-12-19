@@ -54,10 +54,10 @@ extern SharedFilePtr* const s_big_snowman_texture_sequence_files[2] = {
 };
 
 daBgSnmHed_c::StateEntry g_bg_snm_hed_states[4] = {
-    { &daBgSnmHed_c::init_state0, &daBgSnmHed_c::State0 },
-    { &daBgSnmHed_c::init_state1, &daBgSnmHed_c::State1 },
-    { &daBgSnmHed_c::init_state2, &daBgSnmHed_c::State2 },
-    { &daBgSnmHed_c::init_state3, &daBgSnmHed_c::State3 },
+    { &daBgSnmHed_c::init_state0, &daBgSnmHed_c::state0 },
+    { &daBgSnmHed_c::init_state1, &daBgSnmHed_c::state1 },
+    { &daBgSnmHed_c::init_state2, &daBgSnmHed_c::state2 },
+    { &daBgSnmHed_c::init_state3, &daBgSnmHed_c::state3 },
 };
 
 daBgSnmHed_c::~daBgSnmHed_c()
@@ -71,7 +71,7 @@ void daBgSnmHed_c::update_model()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daBgSnmHed_c::State3()
+int daBgSnmHed_c::state3()
 {
     Vector3 pos;
     pos.x = m_pos.x;
@@ -99,7 +99,7 @@ int daBgSnmHed_c::State3()
             }
             break;
     }
-    m_texture_sequence.Advance();
+    m_texture_sequence.advance();
     approach_linear(m_angle.y, DEG(-90), SNM_HED_TURN_STEP);
     m_pos.y = -FX32_CONST(957.515625);
     return 1;
@@ -117,7 +117,7 @@ int daBgSnmHed_c::init_state3()
     return 1;
 }
 
-int daBgSnmHed_c::State2()
+int daBgSnmHed_c::state2()
 {
     Vector3 pos;
     switch (m_substate) {
@@ -157,7 +157,7 @@ int daBgSnmHed_c::init_state2()
     return 1;
 }
 
-int daBgSnmHed_c::State1()
+int daBgSnmHed_c::state1()
 {
     switch (m_substate) {
         case 0: {
@@ -189,10 +189,10 @@ int daBgSnmHed_c::init_state1()
     return 1;
 }
 
-int daBgSnmHed_c::State0()
+int daBgSnmHed_c::state0()
 {
     approach_linear(m_angle.y, DEG(-90), SNM_HED_TURN_STEP);
-    m_texture_sequence.Advance();
+    m_texture_sequence.advance();
     if (m_body_arriving) {
         set_state(SNM_HED_STATE_JUMP_ON_BODY);
         return 1;
@@ -221,12 +221,12 @@ int daBgSnmHed_c::init_state0()
 
 void daBgSnmHed_c::call_state_behavior()
 {
-    (this->*m_state->behavior)();
+    (this->*m_state->m_behavior_slot)();
 }
 
 void daBgSnmHed_c::call_state_init()
 {
-    (this->*m_state->init)();
+    (this->*m_state->m_init_slot)();
 }
 
 void daBgSnmHed_c::set_state(int state)
@@ -237,10 +237,10 @@ void daBgSnmHed_c::set_state(int state)
 
 int daBgSnmHed_c::cleanup_resources()
 {
-    g_bg_snm_hed_model_file.Release();
+    g_bg_snm_hed_model_file.release();
     int i = 0;
     do {
-        s_big_snowman_texture_sequence_files[i]->Release();
+        s_big_snowman_texture_sequence_files[i]->release();
         i++;
     } while (i < SNM_HED_NUM_TEXTURE_SEQUENCES);
     return 1;
@@ -249,14 +249,14 @@ int daBgSnmHed_c::cleanup_resources()
 void daBgSnmHed_c::on_pending_destroy()
 { }
 
-int daBgSnmHed_c::Render()
+int daBgSnmHed_c::render()
 {
     m_texture_sequence.Update(m_model.data);
-    m_model.Render(&m_scale);
+    m_model.render(&m_scale);
     return 1;
 }
 
-int daBgSnmHed_c::Behavior()
+int daBgSnmHed_c::behavior()
 {
     call_state_behavior();
     m_cylinder.clear();
@@ -278,11 +278,11 @@ int daBgSnmHed_c::init_resources()
         dExtAnmTexPat_c::prepare(*(BMDFile*)g_bg_snm_hed_model_file.file_ptr, *(BTPFile*)tex->file_ptr);
     }
 
-    m_cylinder.Init(this, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    m_cylinder.init(this, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     m_scale.x = FX32_CONST(1.5);
     m_scale.y = FX32_CONST(1.5);
     m_scale.z = FX32_CONST(1.5);
-    m_with_mesh_clsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
 
     pos.x = m_pos.x;
     pos.y = m_pos.y;

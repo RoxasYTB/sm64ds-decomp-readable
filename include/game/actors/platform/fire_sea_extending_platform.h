@@ -16,8 +16,8 @@ struct daObjKm2_Nobiru_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     void update_collider_transform();

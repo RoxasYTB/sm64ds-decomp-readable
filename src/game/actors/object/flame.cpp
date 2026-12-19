@@ -73,14 +73,14 @@ void daObjFire_c::on_turn_into_egg(daPly_c& player)
 
 int daObjFire_c::init_resources()
 {
-    md_cc_ac_c.Init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    md_cc_ac_c.init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     m_flame_pos.x = m_pos.x;
     m_flame_pos.y = m_pos.y;
     m_flame_pos.z = m_pos.z;
     return 1;
 }
 
-int daObjFire_c::Behavior()
+int daObjFire_c::behavior()
 {
     Vector3 pos;
     Vector3 particle_pos;

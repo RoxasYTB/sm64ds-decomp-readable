@@ -51,7 +51,7 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     void set_under_result(const dBgPi& result);
 
     void reset_displacement();
-    void expand_push_out_bounds(s32 minX, s32 minY, s32 min_z, s32 maxX, s32 maxY, s32 max_z);
+    void expand_push_out_bounds(s32 min_x, s32 min_y, s32 min_z, s32 max_x, s32 max_y, s32 max_z);
     void get_push_out_bounds(Vector3* out_min, Vector3* out_max);
     void update_displacement();
 

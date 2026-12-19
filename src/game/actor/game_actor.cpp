@@ -711,16 +711,16 @@ bool dActor_c::is_player_in_range(s32 max_dist)
 #endif
 }
 
-bool dActor_c::is_player_in_range(fx32 posX, fx32 posY, fx32 pos_z, s32 max_dist)
+bool dActor_c::is_player_in_range(fx32 pos_x, fx32 pos_y, fx32 pos_z, s32 max_dist)
 {
 #ifdef SM64DS_MOD_OPT
     const Vector3& p = closest_player()->m_pos;
     s32 limit = max_dist << 12;
-    return limit > 0 && DistSq(p, posX, posY, pos_z) < (s64)limit * limit;
+    return limit > 0 && DistSq(p, pos_x, pos_y, pos_z) < (s64)limit * limit;
 #else
     Vector3 pos;
-    pos.x = posX;
-    pos.y = posY;
+    pos.x = pos_x;
+    pos.y = pos_y;
     pos.z = pos_z;
     daPly_c* closest = closest_player();
     return vec3_dist(&pos, &closest->m_pos) < (max_dist << 12);
@@ -999,8 +999,8 @@ void dActor_c::load_blue_coin_model()
 
 void dActor_c::unload_blue_coin_model()
 {
-    g_coin_blue_poly4_model_file.Release();
-    g_coin_blue_poly32_model_file.Release();
+    g_coin_blue_poly4_model_file.release();
+    g_coin_blue_poly32_model_file.release();
 }
 
 void dActor_c::poof_dust()

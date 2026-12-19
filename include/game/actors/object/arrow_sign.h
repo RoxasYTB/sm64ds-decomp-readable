@@ -22,10 +22,10 @@ struct daObjYajirusi_c : dBgActor_c {
     virtual ~daObjYajirusi_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     virtual void on_attacked1(dActor_c& other);
     virtual void on_hit_by_mega_char(daPly_c& player);

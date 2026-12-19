@@ -57,8 +57,8 @@ struct daDossy_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     int update_platform_clsn();
 

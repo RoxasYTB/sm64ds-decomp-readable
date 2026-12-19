@@ -37,7 +37,7 @@ s32 daObjFl_UkiKi_c::init_resources()
     return 1;
 }
 
-s32 daObjFl_UkiKi_c::Behavior()
+s32 daObjFl_UkiKi_c::behavior()
 {
     m_pos.y = FX_SinIdx((u16)m_phase_angle >> 4) * 30 + m_original_pos_y;
     m_phase_angle += DEG(5.625);
@@ -49,9 +49,9 @@ s32 daObjFl_UkiKi_c::Behavior()
     return 1;
 }
 
-s32 daObjFl_UkiKi_c::Render()
+s32 daObjFl_UkiKi_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -60,7 +60,7 @@ s32 daObjFl_UkiKi_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    floating_floor_lll_big_model_file.Release();
-    floating_floor_lll_big_clsn_file.Release();
+    floating_floor_lll_big_model_file.release();
+    floating_floor_lll_big_clsn_file.release();
     return 1;
 }

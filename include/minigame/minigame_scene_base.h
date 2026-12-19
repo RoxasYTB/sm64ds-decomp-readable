@@ -32,9 +32,9 @@ struct dScMgBase_c : dScene_c {
     virtual bool before_init_resources();
     virtual void after_init_resources(u32 vf_success);
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual s32 Behavior();
+    virtual s32 behavior();
     virtual int before_behavior();
-    virtual s32 Render();
+    virtual s32 render();
     virtual int before_render();
     virtual void on_pending_destroy();
 

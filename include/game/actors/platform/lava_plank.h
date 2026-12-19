@@ -18,8 +18,8 @@ struct daObjFl_UkiKi_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 };
 
 typedef char DaObjFlUkiKiCSizeMustBe0x328[sizeof(daObjFl_UkiKi_c) == 0x328 ? 1 : -1];

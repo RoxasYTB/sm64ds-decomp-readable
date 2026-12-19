@@ -33,8 +33,8 @@ struct dScMgAmida_c : dScMgBase_c {
     virtual ~dScMgAmida_c();
     virtual s32 init_resources();
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     virtual void start_round(int arg);
     virtual void init_sub_screen_bg();

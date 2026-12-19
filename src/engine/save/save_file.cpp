@@ -75,14 +75,14 @@ int SaveData::erase_save_file(u32 fileID, char* save_area)
     return 0;
 }
 
-extern "C" int copy_file_save_data(int fileID, FileSaveData* src, s32 fileIndex, FileSaveData* dest)
+extern "C" int copy_file_save_data(int fileID, FileSaveData* src, s32 file_index, FileSaveData* dest)
 {
     MI_CpuCopy8(src, dest, FILE_SAVE_DATA_SIZE);
-    if (fileIndex < 0) {
+    if (file_index < 0) {
         g_save_block.active_file = fileID;
         return 1;
     }
-    return SaveData::save_file(fileIndex, dest);
+    return SaveData::save_file(file_index, dest);
 }
 
 void SaveData::set_default_values_mg(MinigameSaveData* mg_)

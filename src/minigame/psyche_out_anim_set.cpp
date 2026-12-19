@@ -197,7 +197,7 @@ Matrix4x3 s_esp3_d_identity_mtx = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0
 dScMg3DEsp_c::~dScMg3DEsp_c()
 { }
 
-void DMg3DEspAnimSetC::Render()
+void DMg3DEspAnimSetC::render()
 {
     int i;
     matrix4_x3_from_translation(&g_scratch_mtx, FX32_CONST(140), FX32_CONST(128), FX32_CONST(64));
@@ -205,12 +205,12 @@ void DMg3DEspAnimSetC::Render()
         if (m_active[i] != 0) {
             m_models[i].mat4x3 = g_scratch_mtx;
             m_material_changers[i].Update(m_models[i].data);
-            m_models[i].Render(0);
+            m_models[i].render(0);
         }
     }
 }
 
-void DMg3DEspAnimSetC::Behavior()
+void DMg3DEspAnimSetC::behavior()
 {
     int start = 0;
     int i;
@@ -225,9 +225,9 @@ void DMg3DEspAnimSetC::Behavior()
     }
     for (i = 0; i < ESP3D_NUM_ROWS; i++) {
         if (m_active[i] != 0) {
-            m_models[i].Advance();
-            m_material_changers[i].Advance();
-            if (m_models[i].Finished()) {
+            m_models[i].advance();
+            m_material_changers[i].advance();
+            if (m_models[i].finished()) {
                 m_active[i] = 0;
             }
         } else if (start == 1) {
@@ -239,7 +239,7 @@ void DMg3DEspAnimSetC::Behavior()
     }
 }
 
-void DMg3DEspAnimSetC::Reset()
+void DMg3DEspAnimSetC::reset()
 {
     m_repeats = 0;
     m_period = ESP3D_ANIM_PERIOD_FRAMES;
@@ -284,8 +284,8 @@ void DMg3DEspAnimSetC::init_resources()
 
 DMg3DEspAnimSetC::~DMg3DEspAnimSetC()
 {
-    g_esp_hamon_model_file.Release();
-    g_esp_hamon_anim_file.Release();
+    g_esp_hamon_model_file.release();
+    g_esp_hamon_anim_file.release();
 }
 
 DMg3DEspAnimSetC::DMg3DEspAnimSetC()
@@ -296,9 +296,9 @@ void DMg3DEspModelC::reset_transform()
     m_anm_model.mat4x3 = s_esp3_d_model_home_matrix;
 }
 
-void DMg3DEspModelC::Render()
+void DMg3DEspModelC::render()
 {
-    if (m_state == &DMg3DEspModelC::Idle)
+    if (m_state == &DMg3DEspModelC::idle)
         return;
 
     m_anm_model.data.set_material_alpha(m_polygon_id, 0);
@@ -308,20 +308,20 @@ void DMg3DEspModelC::Render()
 
     reset_transform();
 
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
 
-    m_anim_set.Render();
+    m_anim_set.render();
 }
 
-void DMg3DEspModelC::Behavior()
+void DMg3DEspModelC::behavior()
 {
-    if (m_state == &DMg3DEspModelC::Idle)
+    if (m_state == &DMg3DEspModelC::idle)
         return;
 
     (this->*m_state)();
 
-    m_anm_model.Advance();
-    m_anim_set.Behavior();
+    m_anm_model.advance();
+    m_anim_set.behavior();
 
     if (m_show_sparks == 0)
         return;
@@ -333,7 +333,7 @@ void DMg3DEspModelC::Behavior()
 
 void DMg3DEspModelC::Hit()
 {
-    if (m_anm_model.Finished() != 0 && m_anm_model.file == (BCAFile*)g_esp_card_open_anim_file.file_ptr) {
+    if (m_anm_model.finished() != 0 && m_anm_model.file == (BCAFile*)g_esp_card_open_anim_file.file_ptr) {
         m_anm_model.set_anim(
                 (BCAFile*)g_esp_card_open_wait_anim_file.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0
         );
@@ -357,7 +357,7 @@ void DMg3DEspModelC::start_hit()
 
 void DMg3DEspModelC::intro()
 {
-    if (m_anm_model.Finished()) {
+    if (m_anm_model.finished()) {
         if (m_muted == 0)
             Sound::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
         start_wait();
@@ -399,14 +399,14 @@ void DMg3DEspModelC::start_wait()
     m_state = &DMg3DEspModelC::Wait;
 }
 
-void DMg3DEspModelC::Idle()
+void DMg3DEspModelC::idle()
 { }
 
-void DMg3DEspModelC::Reset()
+void DMg3DEspModelC::reset()
 {
-    m_anim_set.Reset();
+    m_anim_set.reset();
     m_show_sparks = 0;
-    m_state = &DMg3DEspModelC::Idle;
+    m_state = &DMg3DEspModelC::idle;
 }
 
 int DMg3DEspModelC::init_resources()
@@ -425,19 +425,19 @@ int DMg3DEspModelC::init_resources()
     m_anm_model.set_anim((BCAFile*)g_esp_card_start_anim_file.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_anim_set.init_resources();
     reset_transform();
-    Reset();
+    reset();
     m_show_sparks = 0;
     return 1;
 }
 
 DMg3DEspModelC::~DMg3DEspModelC()
 {
-    g_esp_card_model_file.Release();
-    g_esp_card_start_anim_file.Release();
-    g_esp_card_wait_anim_file.Release();
-    g_esp_card_open_anim_file.Release();
-    g_esp_card_open_wait_anim_file.Release();
-    g_esp_card_tex_seq_file.Release();
+    g_esp_card_model_file.release();
+    g_esp_card_start_anim_file.release();
+    g_esp_card_wait_anim_file.release();
+    g_esp_card_open_anim_file.release();
+    g_esp_card_open_wait_anim_file.release();
+    g_esp_card_tex_seq_file.release();
 }
 
 DMg3DEspModelC::DMg3DEspModelC()
@@ -1252,18 +1252,18 @@ void dScMg3DEsp_c::start_round(int a)
             m_level = 9998;
     }
     m_esp_model.m_muted = 0;
-    m_esp_model.Reset();
+    m_esp_model.reset();
     mg_show_banner(MG_BANNER_LEVEL, ESP3D_BANNER_X, ESP3D_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 s32 dScMg3DEsp_c::cleanup_resources()
 {
-    g_esp_irie_model_file.Release();
-    g_irie_back_model_file.Release();
+    g_esp_irie_model_file.release();
+    g_irie_back_model_file.release();
     return 1;
 }
 
-s32 dScMg3DEsp_c::Render()
+s32 dScMg3DEsp_c::render()
 {
     draw_banner();
     render_cards();
@@ -1278,18 +1278,18 @@ s32 dScMg3DEsp_c::Render()
     m_camera.m_fov_angle = DEG(16.875);
     camera_update_matrices(&m_camera);
     m_texture_transformer.Update(m_model1.data);
-    m_model1.Render(0);
-    m_esp_model.Render();
-    m_model2.Render(0);
+    m_model1.render(0);
+    m_esp_model.render();
+    m_model2.render(0);
     return 1;
 }
 
-s32 dScMg3DEsp_c::Behavior()
+s32 dScMg3DEsp_c::behavior()
 {
     (this->*s3_d_esp_round_table[m_round_state])();
     update_slots();
-    m_texture_transformer.Advance();
-    m_esp_model.Behavior();
+    m_texture_transformer.advance();
+    m_esp_model.behavior();
     return 1;
 }
 

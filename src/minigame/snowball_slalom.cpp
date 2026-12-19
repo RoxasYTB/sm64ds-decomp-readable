@@ -1362,7 +1362,7 @@ void dScMgSnowball_c::reset_scene()
     m_end_delay_timer = 0;
 }
 
-s32 dScMgSnowball_c::Render()
+s32 dScMgSnowball_c::render()
 {
     Vector3 light;
     Vector3 scale;
@@ -1396,7 +1396,7 @@ s32 dScMgSnowball_c::Render()
         scale.y = t;
         scale.z = t;
         if (m_ball_size > 0) {
-            m_model.Render(&scale);
+            m_model.render(&scale);
         }
     }
 
@@ -1526,7 +1526,7 @@ s32 dScMgSnowball_c::Render()
     return 1;
 }
 
-s32 dScMgSnowball_c::Behavior()
+s32 dScMgSnowball_c::behavior()
 {
     int scrollStart, scroll_max;
     int speed;

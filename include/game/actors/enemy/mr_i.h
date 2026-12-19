@@ -44,8 +44,8 @@ struct daEykn_c : dActor_c {
     virtual ~daEykn_c();
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
 
     int update_circling();
@@ -65,10 +65,10 @@ struct daEykn_c : dActor_c {
     void run_state_init();
     void set_state(int state);
 
-    typedef int (daEykn_c::*StateFunc)();
+    typedef int (daEykn_c::*state_func)();
     struct State {
-        StateFunc init;
-        StateFunc exec;
+        state_func m_init_slot;
+        state_func exec;
     };
 #endif
 };

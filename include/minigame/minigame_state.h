@@ -38,8 +38,8 @@ struct DMgStateC {
     s32 m_suspended;
 
     DMgStateC();
-    void Render();
-    void Behavior();
+    void render();
+    void behavior();
     void set_state(s32 state);
 
     void draw_record_table();

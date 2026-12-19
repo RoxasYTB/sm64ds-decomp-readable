@@ -14,7 +14,7 @@ struct daObjFire_c : dActor_c {
     virtual ~daObjFire_c()
     { }
     virtual int init_resources();
-    virtual int Behavior();
+    virtual int behavior();
     virtual s32 on_yoshi_try_eat();
     virtual void on_turn_into_egg(daPly_c& player);
 };

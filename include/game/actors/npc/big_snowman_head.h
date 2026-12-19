@@ -13,11 +13,11 @@ struct daBgSnmHed_c : dActor_c {
     dCcAc_c m_cylinder;
     dBgCh_Actr m_with_mesh_clsn;
 
-    typedef int (daBgSnmHed_c::*StateFunc)();
+    typedef int (daBgSnmHed_c::*state_func)();
 
     struct StateEntry {
-        StateFunc init;
-        StateFunc behavior;
+        state_func m_init_slot;
+        state_func m_behavior_slot;
     };
     StateEntry* m_state;
     daPly_c* m_talk_player;
@@ -32,19 +32,19 @@ struct daBgSnmHed_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     void update_model();
     int init_state0();
-    int State0();
+    int state0();
     int init_state1();
-    int State1();
+    int state1();
     int init_state2();
-    int State2();
+    int state2();
     int init_state3();
-    int State3();
+    int state3();
     void call_state_behavior();
     void call_state_init();
     void set_state(int state);

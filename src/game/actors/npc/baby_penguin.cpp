@@ -95,7 +95,7 @@ s32 daPgBby_c::init_resources()
     }
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    m_cyl_clsn.Init(
+    m_cyl_clsn.init(
             this,
             FX32_CONST(40),
             FX32_CONST(80),
@@ -110,7 +110,7 @@ s32 daPgBby_c::init_resources()
     m_scale.x = FX32_CONST(0.25);
     m_scale.y = FX32_CONST(0.25);
     m_scale.z = FX32_CONST(0.25);
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_eating_player = 0;
     m_carrier = 0;
     change_state(STATE_KEEP_DISTANCE);
@@ -118,7 +118,7 @@ s32 daPgBby_c::init_resources()
     return 1;
 }
 
-s32 daPgBby_c::Behavior()
+s32 daPgBby_c::behavior()
 {
     if (is_too_far_away_from_player(FX32_CONST(2000)) && m_with_mesh_clsn.is_on_ground()) {
         check_respawn();
@@ -137,11 +137,11 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-s32 daPgBby_c::Render()
+s32 daPgBby_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
@@ -150,11 +150,11 @@ void daPgBby_c::on_pending_destroy()
 
 s32 daPgBby_c::cleanup_resources()
 {
-    g_penguin_baby_model_file.Release();
+    g_penguin_baby_model_file.release();
 
     int i = 0;
     do {
-        g_penguin_baby_animation_files[i]->Release();
+        g_penguin_baby_animation_files[i]->release();
         i++;
     } while (i < PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES);
 
@@ -169,13 +169,13 @@ void daPgBby_c::change_state(int state)
 
 void daPgBby_c::call_state_enter()
 {
-    StateFunc* step = &m_state->enter;
+    state_func* step = &m_state->enter;
     (this->**step)();
 }
 
 void daPgBby_c::call_state_update()
 {
-    StateFunc* step = &m_state->update;
+    state_func* step = &m_state->update;
     (this->**step)();
 }
 
@@ -234,7 +234,7 @@ int daPgBby_c::state_keep_distance_update()
         m_anm_model.set_anim((BCAFile*)g_penguin_baby_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
     m_anm_model.speed = FX32_ONE;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     check_dive();
     check_near_mother();
     update_pos(&m_cyl_clsn);
@@ -266,7 +266,7 @@ int daPgBby_c::state_dive_update()
 {
     switch (m_sub_state) {
         case DIVE_STEP_DIVE:
-            if (m_anm_model.Finished()) {
+            if (m_anm_model.finished()) {
                 m_anm_model.set_anim(
                         (BCAFile*)g_penguin_baby_slide_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
                 );
@@ -285,12 +285,12 @@ int daPgBby_c::state_dive_update()
             }
             break;
         case DIVE_STEP_STAND_UP:
-            if (m_anm_model.Finished()) {
+            if (m_anm_model.finished()) {
                 change_state(STATE_KEEP_DISTANCE);
             }
             break;
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&m_cyl_clsn);
     update_floor_and_walls(&m_with_mesh_clsn);
     guard_step_height();
@@ -331,7 +331,7 @@ int daPgBby_c::state_held_update()
         m_carrier = 0;
         change_state(STATE_KEEP_DISTANCE);
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     m_cyl_clsn.clear();
     if (param1 == 0) {
         u32 frame = (u32)(m_anm_model.curr_frame << 4) >> 16;
@@ -362,7 +362,7 @@ int daPgBby_c::state_walk_to_mother_update()
     }
     approach_linear(m_angle.y, tgt, PG_BBY_WALK_TURN_RATE);
     m_prev_angle.y = m_angle.y;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&m_cyl_clsn);
     update_floor_and_walls(&m_with_mesh_clsn);
     guard_step_height();
@@ -439,8 +439,8 @@ int daPgBby_c::state_spat_out_enter()
     Vector3 from;
     Vector3* fromp;
     daPly_c* eater;
-    s32* posX;
-    s32* posY;
+    s32* pos_x;
+    s32* pos_y;
     s32* pos_z;
     s16 angle;
     u16 index;
@@ -457,13 +457,13 @@ int daPgBby_c::state_spat_out_enter()
     m_speed.y = 0;
 
     eater = m_eating_player;
-    posX = &m_pos.x;
+    pos_x = &m_pos.x;
     angle = eater->m_angle.y;
     dist = FX32_CONST(80);
     round = FX32_CONST(0.5);
     m_angle.y = angle;
     angle = m_angle.y;
-    posY = &m_pos.y;
+    pos_y = &m_pos.y;
     pos_z = &m_pos.z;
     m_prev_angle.y = angle;
 
@@ -482,8 +482,8 @@ int daPgBby_c::state_spat_out_enter()
 
     index = m_angle.y;
     angle = FX_SinIdx(index >> 4);
-    *posX = *posX + (int)(((s64)angle * dist + round) >> 12);
-    *posY = *posY + dist;
+    *pos_x = *pos_x + (int)(((s64)angle * dist + round) >> 12);
+    *pos_y = *pos_y + dist;
 
     index = m_angle.y;
     angle = FX_CosIdx(index >> 4);

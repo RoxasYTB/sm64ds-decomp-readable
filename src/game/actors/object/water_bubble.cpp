@@ -31,7 +31,7 @@ extern "C" SpawnInfo<daObjAbuku_c> g_profile_obj_abuku
 
 int daObjAbuku_c::init_resources()
 {
-    md_cc_ac_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    md_cc_ac_c.init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     m_life_timer = OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES;
     return 1;
 }
@@ -41,7 +41,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daObjAbuku_c::Behavior()
+int daObjAbuku_c::behavior()
 {
     m_sway_angle += DEG(5.625);
     m_horz_speed = FX_MUL(m_drift_speed, FX_CosIdx((u16)m_sway_angle >> 4));

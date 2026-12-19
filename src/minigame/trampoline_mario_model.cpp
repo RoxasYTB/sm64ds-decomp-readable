@@ -170,11 +170,11 @@ Vector3* dMgTrmpln2Mario_c::get_pos()
     return &m_pos;
 }
 
-void dMgTrmpln2Mario_c::Render()
+void dMgTrmpln2Mario_c::render()
 {
     if (m_visible == 0)
         return;
-    m_anm_model.Render((const Vector3*)&s_trmp2_mario_scale);
+    m_anm_model.render((const Vector3*)&s_trmp2_mario_scale);
 }
 
 void dMgTrmpln2Mario_c::update_matrix()
@@ -201,7 +201,7 @@ void dMgTrmpln2Mario_c::Update()
         }
     }
     update_matrix();
-    m_anm_model.Advance();
+    m_anm_model.advance();
 }
 
 void dMgTrmpln2Mario_c::apply_gravity()
@@ -787,7 +787,7 @@ void dMgTrmpln2Mario_c::enter_hidden()
     m_state = &dMgTrmpln2Mario_c::state_hidden;
 }
 
-int dMgTrmpln2Mario_c::Load()
+int dMgTrmpln2Mario_c::load()
 {
     BMDFile* f;
     int ret;
@@ -819,20 +819,20 @@ int dMgTrmpln2Mario_c::Load()
 
 dMgTrmpln2Mario_c::~dMgTrmpln2Mario_c()
 {
-    s_trmp_mario_model_file.Release();
-    s_trmp_mario_jump_anim_file.Release();
-    s_trmp_mario_double_jump1_anim_file.Release();
-    s_trmp_mario_wall_jump_anim_file.Release();
-    s_trmp_mario_hang_up_anim_file.Release();
-    s_trmp_mario_roll_jump_end_anim_file.Release();
-    s_trmp_mario_walk_anim_file.Release();
-    s_trmp_mario_double_jump2_anim_file.Release();
-    s_trmp_mario_jump_end_anim_file.Release();
-    s_trmp_mario_turn_anim_file.Release();
-    s_trmp_mario_turn_end_anim_file.Release();
-    s_trmp_mario_roll_jump_anim_file.Release();
-    s_trmp_mario_struggle_anim_file.Release();
-    s_trmp_mario_sdown_anim_file.Release();
+    s_trmp_mario_model_file.release();
+    s_trmp_mario_jump_anim_file.release();
+    s_trmp_mario_double_jump1_anim_file.release();
+    s_trmp_mario_wall_jump_anim_file.release();
+    s_trmp_mario_hang_up_anim_file.release();
+    s_trmp_mario_roll_jump_end_anim_file.release();
+    s_trmp_mario_walk_anim_file.release();
+    s_trmp_mario_double_jump2_anim_file.release();
+    s_trmp_mario_jump_end_anim_file.release();
+    s_trmp_mario_turn_anim_file.release();
+    s_trmp_mario_turn_end_anim_file.release();
+    s_trmp_mario_roll_jump_anim_file.release();
+    s_trmp_mario_struggle_anim_file.release();
+    s_trmp_mario_sdown_anim_file.release();
     s_trmp_anim_jump = 0;
     s_trmp_anim_double_jump1 = 0;
     s_trmp_anim_wall_jump = 0;
@@ -939,7 +939,7 @@ void trmp2_mario_draw_all(void)
     if (n > 0) {
         off = 0;
         do {
-            ((dMgTrmpln2Mario_c*)(s_trmp2_marios + off))->Render();
+            ((dMgTrmpln2Mario_c*)(s_trmp2_marios + off))->render();
             n = s_trmp2_mario_count;
             i++;
             off += TRMP2_MARIO_SIZE;
@@ -1012,7 +1012,7 @@ int trmp2_mario_init_pool(void* base, int n)
         off = i;
         do {
             char* p;
-            if (((dMgTrmpln2Mario_c*)(s_trmp2_marios + off))->Load() == 0)
+            if (((dMgTrmpln2Mario_c*)(s_trmp2_marios + off))->load() == 0)
                 return 0;
             p = s_trmp2_marios + off;
             if (i < TRMP2_NUM_POINTERS)
@@ -1047,9 +1047,9 @@ Vector3* dMgTrmpln3DMario_c::get_pos()
     return &m_pos;
 }
 
-void dMgTrmpln3DMario_c::Render()
+void dMgTrmpln3DMario_c::render()
 {
-    m_anm_model.Render((const Vector3*)&s_trmp3_d_mario_scale);
+    m_anm_model.render((const Vector3*)&s_trmp3_d_mario_scale);
 }
 
 void dMgTrmpln3DMario_c::update_matrix()
@@ -1076,7 +1076,7 @@ void dMgTrmpln3DMario_c::Update()
         }
     }
     update_matrix();
-    m_anm_model.Advance();
+    m_anm_model.advance();
 }
 
 void dMgTrmpln3DMario_c::apply_gravity()
@@ -1125,7 +1125,7 @@ void dMgTrmpln3DMario_c::state_goal()
 
     if (m_anm_model.file == s_trmp_anim_roll_jump_end) {
         update_angle(m_rot_y, 0, 2, DEG(22.5));
-        if (m_anm_model.Finished() == 0)
+        if (m_anm_model.finished() == 0)
             return;
         m_anm_model.set_anim(s_trmp_anim_walk, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
@@ -1198,7 +1198,7 @@ void dMgTrmpln3DMario_c::state_land()
     m_vel.y = 0;
     if (m_anm_model.file != s_trmp_anim_hang_up)
         return;
-    if (m_anm_model.Finished() == 0)
+    if (m_anm_model.finished() == 0)
         return;
     if (m_height_row == s_trmp_goal_row[0])
         enter_goal();
@@ -1771,7 +1771,7 @@ void dMgTrmpln3DMario_c::state_on_ledge()
     m_pos.y = s_trmp_row_heights[m_height_row];
 
     if (m_anm_model.file == s_trmp_anim_jump_end) {
-        if (m_anm_model.Finished() != 0) {
+        if (m_anm_model.finished() != 0) {
             m_anm_model.set_anim(s_trmp_anim_walk, ANIM_LOOP, FX32_CONST(0.5), 0);
             return;
         }
@@ -1792,14 +1792,14 @@ void dMgTrmpln3DMario_c::state_on_ledge()
     }
 
     if (m_anm_model.file == s_trmp_anim_turn) {
-        if (m_anm_model.Finished() != 0) {
+        if (m_anm_model.finished() != 0) {
             m_anm_model.set_anim(s_trmp_anim_turn_end, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             return;
         }
     }
 
     if (m_anm_model.file == s_trmp_anim_turn_end) {
-        if (m_anm_model.Finished() != 0)
+        if (m_anm_model.finished() != 0)
             enter_walk_back();
     }
 }
@@ -1858,7 +1858,7 @@ void dMgTrmpln3DMario_c::state_on_ground()
     m_pos.y = s_trmp_row_heights[0];
 
     if (m_anm_model.file == s_trmp_anim_jump_end) {
-        if (m_anm_model.Finished() != 0) {
+        if (m_anm_model.finished() != 0) {
             m_anm_model.set_anim(s_trmp_anim_walk, ANIM_LOOP, FX32_CONST(0.5), 0);
             return;
         }
@@ -1879,14 +1879,14 @@ void dMgTrmpln3DMario_c::state_on_ground()
     }
 
     if (m_anm_model.file == s_trmp_anim_turn) {
-        if (m_anm_model.Finished() != 0) {
+        if (m_anm_model.finished() != 0) {
             m_anm_model.set_anim(s_trmp_anim_turn_end, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             return;
         }
     }
 
     if (m_anm_model.file == s_trmp_anim_turn_end) {
-        if (m_anm_model.Finished() != 0)
+        if (m_anm_model.finished() != 0)
             this->trmp3_d_mario_enter_walk_in();
     }
 }
@@ -1926,7 +1926,7 @@ void dMgTrmpln3DMario_c::enter_offstage()
     m_state = &dMgTrmpln3DMario_c::state_offstage;
 }
 
-int dMgTrmpln3DMario_c::Load()
+int dMgTrmpln3DMario_c::load()
 {
     BMDFile* f;
     int ret;
@@ -1957,19 +1957,19 @@ int dMgTrmpln3DMario_c::Load()
 
 dMgTrmpln3DMario_c::~dMgTrmpln3DMario_c()
 {
-    s_trmp_mario_model_file.Release();
-    s_trmp_mario_jump_anim_file.Release();
-    s_trmp_mario_double_jump1_anim_file.Release();
-    s_trmp_mario_wall_jump_anim_file.Release();
-    s_trmp_mario_hang_up_anim_file.Release();
-    s_trmp_mario_roll_jump_end_anim_file.Release();
-    s_trmp_mario_walk_anim_file.Release();
-    s_trmp_mario_double_jump2_anim_file.Release();
-    s_trmp_mario_jump_end_anim_file.Release();
-    s_trmp_mario_turn_anim_file.Release();
-    s_trmp_mario_turn_end_anim_file.Release();
-    s_trmp_mario_roll_jump_anim_file.Release();
-    s_trmp_mario_struggle_anim_file.Release();
+    s_trmp_mario_model_file.release();
+    s_trmp_mario_jump_anim_file.release();
+    s_trmp_mario_double_jump1_anim_file.release();
+    s_trmp_mario_wall_jump_anim_file.release();
+    s_trmp_mario_hang_up_anim_file.release();
+    s_trmp_mario_roll_jump_end_anim_file.release();
+    s_trmp_mario_walk_anim_file.release();
+    s_trmp_mario_double_jump2_anim_file.release();
+    s_trmp_mario_jump_end_anim_file.release();
+    s_trmp_mario_turn_anim_file.release();
+    s_trmp_mario_turn_end_anim_file.release();
+    s_trmp_mario_roll_jump_anim_file.release();
+    s_trmp_mario_struggle_anim_file.release();
     s_trmp_anim_jump = 0;
     s_trmp_anim_double_jump1 = 0;
     s_trmp_anim_wall_jump = 0;
@@ -2036,7 +2036,7 @@ void trmp3_d_mario_draw_all(void)
     {
         int i;
         for (i = 0; i < s_trmp3_d_mario_count; i++)
-            ((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + i * TRMP3D_MARIO_SIZE))->Render();
+            ((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + i * TRMP3D_MARIO_SIZE))->render();
     }
 
     puff_draw_all();
@@ -2099,7 +2099,7 @@ int trmp3_d_mario_init_pool(unsigned char* a0, int a1)
     if (a1 > 0) {
         off = 0;
         do {
-            if (((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + off))->Load() == 0)
+            if (((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + off))->load() == 0)
                 return 0;
             x = s_trmp3_d_marios + off;
             if (i < TRMP2_NUM_POINTERS)

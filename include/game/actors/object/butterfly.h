@@ -40,15 +40,15 @@ struct daBtfly_c : dActor_c {
     virtual ~daBtfly_c();
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
-    void State0();
-    void State1();
-    void State2();
-    void State3();
-    void State4();
+    void state0();
+    void state1();
+    void state2();
+    void state3();
+    void state4();
     void state5();
     void state6();
     void state7();

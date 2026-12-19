@@ -13,8 +13,8 @@ Ov007Item* Ov007Item::create(int id, Ov007ItemLayout* layout, Ov007HitBox* hit_b
     item->half02 = 0;
     item->layout = layout;
     item->hit_box = hit_box;
-    item->posY = 0;
-    item->posX = item->posY;
+    item->pos_y = 0;
+    item->pos_x = item->pos_y;
     item->visible = 1;
     item->fade = FX32_CONST(1.0);
     item->slide_out = FX32_CONST(1.0);

@@ -20,8 +20,8 @@ struct daObjUkiyuka_c : dBgActor_c {
     virtual ~daObjUkiyuka_c()
     { }
 
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;

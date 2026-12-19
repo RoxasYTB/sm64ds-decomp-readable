@@ -208,21 +208,21 @@ void daSBird_c::state_spawn_flock()
 
 s32 daSBird_c::cleanup_resources()
 {
-    g_bird_fly_animation_file.Release();
-    g_bird_model_file.Release();
+    g_bird_fly_animation_file.release();
+    g_bird_model_file.release();
     return 1;
 }
 
 void daSBird_c::on_pending_destroy()
 { }
 
-s32 daSBird_c::Render()
+s32 daSBird_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-s32 daSBird_c::Behavior()
+s32 daSBird_c::behavior()
 {
     (this->*s_s_bird_states.slots[m_state])();
     Vector3 scaled_pos;
@@ -235,7 +235,7 @@ s32 daSBird_c::Behavior()
     drop_shadow_rad_height(
             m_shadow_model, m_anm_model.mat4x3, FX32_CONST(30), FX32_CONST(2000), S_BIRD_SHADOW_ALPHA
     );
-    m_anm_model.Advance();
+    m_anm_model.advance();
     return 1;
 }
 

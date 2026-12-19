@@ -72,10 +72,10 @@ void daPropeller_Heyho_Fire_c::check_player_hit()
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
-    player->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
+    player->hurt(v, 1, FX32_CONST(12), 1, 0, 1);
 }
 
-int daPropeller_Heyho_Fire_c::State0()
+int daPropeller_Heyho_Fire_c::state0()
 {
     if (m_state_timer == 0 || m_with_mesh_clsn.is_on_ground() || m_with_mesh_clsn.is_on_wall()) {
         small_poof_dust();
@@ -114,20 +114,20 @@ void daPropeller_Heyho_Fire_c::update_model_matrix()
 
 int daPropeller_Heyho_Fire_c::cleanup_resources()
 {
-    g_yurei_mucho_ball_model_file.Release();
+    g_yurei_mucho_ball_model_file.release();
     return 1;
 }
 
 void daPropeller_Heyho_Fire_c::on_pending_destroy()
 { }
 
-int daPropeller_Heyho_Fire_c::Render()
+int daPropeller_Heyho_Fire_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::Behavior()
+int daPropeller_Heyho_Fire_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     State* h = m_current_state;
@@ -163,9 +163,9 @@ int daPropeller_Heyho_Fire_c::init_resources()
     if (m_fire_variant > 1)
         m_fire_variant = 0;
     m_terminal_velocity = -FX32_CONST(100);
-    md_cc_ac_c.Init(this, FX32_CONST(10), FX32_CONST(10), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    md_cc_ac_c.init(this, FX32_CONST(10), FX32_CONST(10), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     m_angle.y = m_prev_angle.y;
-    m_with_mesh_clsn.Init(this, FX32_CONST(10), FX32_CONST(10), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(10), FX32_CONST(10), 0, 0);
     set_state(&s_propeller_heyho_fire_state);
     return 1;
 }
@@ -177,5 +177,5 @@ daPropeller_Heyho_Fire_c* da_propeller_heyho_fire_c_class_init(void)
 
 daPropeller_Heyho_Fire_c::State s_propeller_heyho_fire_state = {
     &daPropeller_Heyho_Fire_c::init_state0,
-    &daPropeller_Heyho_Fire_c::State0,
+    &daPropeller_Heyho_Fire_c::state0,
 };

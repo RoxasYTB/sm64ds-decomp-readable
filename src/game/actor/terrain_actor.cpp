@@ -238,7 +238,7 @@ int BgChEvt::check_hazard_surfaces(dActor_c* player)
                     hurt_from.y = from->y;
                     hurt_from.z = from->z;
                 }
-                ((daPly_c*)player)->Hurt(hurt_from, 3, FX32_CONST(12), 1, 0, 1);
+                ((daPly_c*)player)->hurt(hurt_from, 3, FX32_CONST(12), 1, 0, 1);
                 return 1;
             }
         }
@@ -256,7 +256,7 @@ int BgChEvt::check_hazard_surfaces(dActor_c* player)
                     hurt_from2.y = from->y;
                     hurt_from2.z = from->z;
                 }
-                if (((daPly_c*)player)->Hurt(hurt_from2, 1, FX32_CONST(12), 1, 0, 1) != 0)
+                if (((daPly_c*)player)->hurt(hurt_from2, 1, FX32_CONST(12), 1, 0, 1) != 0)
                     Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, owner->m_cam_space_pos);
                 return 1;
             }
@@ -339,7 +339,7 @@ void dBgActor_c::update_clsn_pos_and_rot()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 int dBgActor_c::update_kill_by_mega_char(s16 ang_step_x, s16 ang_step_y, s16 ang_step_z, fx32 pivot_y)

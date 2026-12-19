@@ -35,8 +35,8 @@ struct dScMgJump2_c : dScMgD3DBase_c {
 
     s32 init_resources();
     s32 cleanup_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 };
 
 typedef char DScMgJump2CSizeMustBe0x5a78[sizeof(dScMgJump2_c) == 0x5a78 ? 1 : -1];

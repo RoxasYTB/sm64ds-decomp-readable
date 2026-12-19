@@ -56,8 +56,8 @@ typedef char DScMgPanelParticleSizeMustBe0x18[sizeof(DScMgPanelParticle) == 0x18
 struct dScMgPanel_c : dScMgBase_c {
     virtual ~dScMgPanel_c();
     virtual s32 init_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
 
     s32 m_slide;

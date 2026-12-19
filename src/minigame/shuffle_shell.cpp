@@ -1389,7 +1389,7 @@ void dScMgCurling_c::start_round(int)
     m_top_record = mg_get_top_record();
 }
 
-s32 dScMgCurling_c::Render()
+s32 dScMgCurling_c::render()
 {
     mg_draw_top_left_counter(mg_get_top_record());
     popup_draw_all();
@@ -1399,7 +1399,7 @@ s32 dScMgCurling_c::Render()
     return 1;
 }
 
-s32 dScMgCurling_c::Behavior()
+s32 dScMgCurling_c::behavior()
 {
     int j = m_state;
     (this->*s_curling_scene_table[j])();

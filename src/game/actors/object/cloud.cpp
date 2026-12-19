@@ -31,7 +31,7 @@ int daObjKumo_c::init_resources()
     return 1;
 }
 
-int daObjKumo_c::Behavior()
+int daObjKumo_c::behavior()
 {
     int d = vec3_dist(&m_cam_space_pos, &m_pos);
     int rank = 1;
@@ -50,15 +50,15 @@ int daObjKumo_c::Behavior()
     return 1;
 }
 
-int daObjKumo_c::Render()
+int daObjKumo_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjKumo_c::cleanup_resources()
 {
-    g_ov039_obj_kumo_model_file.Release();
+    g_ov039_obj_kumo_model_file.release();
     return 1;
 }
 

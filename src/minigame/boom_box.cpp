@@ -278,7 +278,7 @@ s32 dScMgSound_c::init_resources()
     deallocate(obj_pltt);
 
     camera_init_presenter_view(&m_camera);
-    if (m_table.Load() == 0)
+    if (m_table.load() == 0)
         return 0;
 
     m_table.m_quiet = 1;
@@ -293,7 +293,7 @@ s32 dScMgSound_c::init_resources()
     return 1;
 }
 
-s32 dScMgSound_c::Behavior()
+s32 dScMgSound_c::behavior()
 {
     switch (m_state) {
         case ROUND_START:
@@ -372,7 +372,7 @@ s32 dScMgSound_c::Behavior()
     return 1;
 }
 
-s32 dScMgSound_c::Render()
+s32 dScMgSound_c::render()
 {
     draw_score_tally(SOUND_TALLY_X, SOUND_TALLY_Y, 1);
     draw_pops();

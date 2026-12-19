@@ -21,15 +21,15 @@ s32 daObjBkBillboard_c::init_resources()
     return 1;
 }
 
-s32 daObjBkBillboard_c::Render()
+s32 daObjBkBillboard_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daObjBkBillboard_c::cleanup_resources()
 {
-    g_bk_billbord_model_file.Release();
+    g_bk_billbord_model_file.release();
     return 1;
 }
 

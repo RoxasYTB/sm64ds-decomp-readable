@@ -77,7 +77,7 @@ void daTor_c::update_spin(s32 scale)
 #define TOR_STATE_CHASE 1
 #define TOR_STATE_VANISH 2
 
-void daTor_c::State2()
+void daTor_c::state2()
 {
     s32 scale = (TOR_GROW_FRAMES - m_state_timer) << 12;
     if (scale >= 0) {
@@ -99,7 +99,7 @@ void daTor_c::State2()
     m_state = TOR_STATE_WAIT;
 }
 
-void daTor_c::State1()
+void daTor_c::state1()
 {
     Vector3 player_pos;
     s16 angle;
@@ -159,7 +159,7 @@ void daTor_c::State1()
             = Particle::System::New(m_particle_handle1, PTCL_TORNADO_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 }
 
-void daTor_c::State0()
+void daTor_c::state0()
 {
     if (m_chase_timer >= TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT) {
         m_pos.x = m_home_pos.x;
@@ -191,30 +191,30 @@ void daTor_c::State0()
 
 int daTor_c::cleanup_resources()
 {
-    g_sand_tornado_model_file.Release();
-    g_sand_tornado_animation_file.Release();
+    g_sand_tornado_model_file.release();
+    g_sand_tornado_animation_file.release();
     return 1;
 }
 
-int daTor_c::Render()
+int daTor_c::render()
 {
     m_texture_transformer.Update(m_anm_model.data);
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
-int daTor_c::Behavior()
+int daTor_c::behavior()
 {
     int s = m_state;
     switch (s) {
         case TOR_STATE_WAIT:
-            State0();
+            state0();
             break;
         case TOR_STATE_CHASE:
-            State1();
+            state1();
             break;
         case TOR_STATE_VANISH:
-            State2();
+            state2();
             break;
     }
     ++m_state_timer;
@@ -236,8 +236,8 @@ int daTor_c::Behavior()
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     matrix4_x3_from_translation(&m_anm_model.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
-    m_anm_model.dExtFrameCtrl_c::Advance();
-    m_texture_transformer.Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
+    m_texture_transformer.advance();
     return 1;
 }
 
@@ -251,8 +251,8 @@ int daTor_c::init_resources()
     m_anm_model.set_anim((BCAFile*)((void*)g_sand_tornado_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
     dExtAnmTexSRT_c::prepare(*(BMDFile*)g_sand_tornado_model_file.file_ptr, s_tor_tex_anim);
     m_texture_transformer.set_file(s_tor_tex_anim, ANIM_LOOP, FX32_ONE, 0);
-    md_cc_ac_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
-    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
+    md_cc_ac_c.init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
 
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;

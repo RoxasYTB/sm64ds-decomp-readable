@@ -45,18 +45,18 @@ int daObjKurumajiku_c::cleanup_resources_from(Resources* resources)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    resources->model->Release();
-    resources->collision->Release();
+    resources->model->release();
+    resources->collision->release();
     return 1;
 }
 
-s32 daObjKurumajiku_c::Render()
+s32 daObjKurumajiku_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjKurumajiku_c::Behavior()
+s32 daObjKurumajiku_c::behavior()
 {
     int i;
     Vector3 mid;

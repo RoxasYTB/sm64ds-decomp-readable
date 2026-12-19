@@ -12,7 +12,7 @@ typedef struct Ov007MenuState {
     u32 state_ticks;
 #ifdef __cplusplus
     static Ov007MenuState* create(int initial_state);
-    void Init(int initial_state);
+    void init(int initial_state);
 #endif
 } Ov007MenuState;
 

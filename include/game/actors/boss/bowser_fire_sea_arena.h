@@ -17,10 +17,10 @@ struct daKpa2Bg_c : dBgActor_c {
 
     virtual ~daKpa2Bg_c();
 
-    virtual int Behavior();
+    virtual int behavior();
     virtual int cleanup_resources();
     virtual int init_resources();
-    virtual int Render();
+    virtual int render();
 
     void play_tilt_sound();
     void update_clsn_matrix();

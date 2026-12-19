@@ -42,10 +42,10 @@ struct daWanwan_c : dEnemyBase_c {
     virtual ~daWanwan_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void state_wait_init();
     void state_wait_main();

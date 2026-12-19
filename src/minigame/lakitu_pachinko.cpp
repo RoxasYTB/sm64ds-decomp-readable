@@ -294,7 +294,7 @@ void dScMgPachinko_c::deco_draw_all()
 {
     for (int i = 0; i < PACHINKO_DECO_ROWS; i++) {
         if (m_row[i].visible != 0) {
-            g_oam::Render(
+            g_oam::render(
                     false,
                     s_pachinko_deco_sprite,
                     m_row[i].x >> 12,
@@ -1368,11 +1368,11 @@ void dScMgPachinko_c::ball_aim_at_target(int i)
     }
     {
         DScMgPachinkoBall* ball = (DScMgPachinkoBall*)((char*)m_ball + n);
-        s32* xBase = &ball->x;
+        s32* x_base = &ball->x;
         int target_y = m_target[idx].y;
         int yval = *p_y;
         int target_x = m_target[idx].x;
-        int ent_x = *xBase;
+        int ent_x = *x_base;
         ang_base = (char*)&m_ball[0].angle;
         angle = cstd::atan2((target_y - yval) >> 12, (target_x - ent_x) >> 12);
         *(u16*)(ang_base + n) = angle;
@@ -1388,7 +1388,7 @@ void dScMgPachinko_c::ball_aim_at_target(int i)
         }
         int field_byte = ((DScMgPachinkoBall*)((char*)m_ball + n))->level;
         int div40 = (field_byte * PACHINKO_FALL_PITCH_RANGE) / PACHINKO_WAVE_LEVEL_LIMIT;
-        int e8ret = screen_x_to_pan(*xBase);
+        int e8ret = screen_x_to_pan(*x_base);
         play_bank2_with_track_params(
                 NCS_SE_MGM_BOMB_FALL, PACHINKO_FALL_TRACKS, 0, div40 - PACHINKO_FALL_PITCH_CENTRE, e8ret
         );
@@ -2158,7 +2158,7 @@ void dScMgPachinko_c::start_round(int n)
     bg_start();
 }
 
-s32 dScMgPachinko_c::Render()
+s32 dScMgPachinko_c::render()
 {
     draw_top_record();
     draw_score();
@@ -2173,7 +2173,7 @@ s32 dScMgPachinko_c::Render()
     return 1;
 }
 
-s32 dScMgPachinko_c::Behavior()
+s32 dScMgPachinko_c::behavior()
 {
     switch (m_phase) {
         case PACHINKO_SETUP:

@@ -27,14 +27,14 @@ s32 daObjWlSubmarine_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    submarine_model_file.Release();
-    submarine_clsn_file.Release();
+    submarine_model_file.release();
+    submarine_clsn_file.release();
     return 1;
 }
 
-s32 daObjWlSubmarine_c::Render()
+s32 daObjWlSubmarine_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 

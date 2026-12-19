@@ -29,9 +29,9 @@ struct daObjDorifu_c : dBgActor_c {
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
 
-    s32 Behavior();
+    s32 behavior();
 
-    s32 Render();
+    s32 render();
 
     s32 init_resources(DaObjDorifuResources* resources);
     s32 cleanup_resources(DaObjDorifuResources* resources);

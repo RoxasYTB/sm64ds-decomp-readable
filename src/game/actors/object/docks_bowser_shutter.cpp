@@ -27,18 +27,18 @@ s32 daObjWlKoopaShutter_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    bowser_shutter_model_file.Release();
-    bowser_shutter_clsn_file.Release();
+    bowser_shutter_model_file.release();
+    bowser_shutter_clsn_file.release();
     return 1;
 }
 
-s32 daObjWlKoopaShutter_c::Render()
+s32 daObjWlKoopaShutter_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjWlKoopaShutter_c::Behavior()
+s32 daObjWlKoopaShutter_c::behavior()
 {
     return 1;
 }

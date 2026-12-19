@@ -185,18 +185,18 @@ FlowerFace::FlowerFace()
 
 FlowerFace::~FlowerFace()
 {
-    m_model_file.Release();
-    m_petal_file.Release();
-    m_wait_anim.Release();
-    m_pick_anim.Release();
-    m_like_anim.Release();
-    m_hate_anim.Release();
+    m_model_file.release();
+    m_petal_file.release();
+    m_wait_anim.release();
+    m_pick_anim.release();
+    m_like_anim.release();
+    m_hate_anim.release();
 }
 
 FallingPetal::~FallingPetal()
 { }
 
-int FlowerFace::Load()
+int FlowerFace::load()
 {
     BMDFile* bmd = dExtSimpleModel_c::load_file(m_model_file);
     m_model.set_file(bmd, 1, -1);
@@ -216,7 +216,7 @@ int FlowerFace::Load()
 void FlowerFace::Update()
 {
     (this->*m_state)();
-    m_model.Advance();
+    m_model.advance();
     int i = 0;
     do {
         if (m_petals[i].m_active != 0)
@@ -243,7 +243,7 @@ void FlowerFace::Draw()
 
     m_model.mat4x3 = s_flower_face_initial_matrix;
 
-    m_model.Render(0);
+    m_model.render(0);
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (m_petals[i].m_active != 0)
@@ -251,7 +251,7 @@ void FlowerFace::Draw()
     }
 }
 
-void FlowerFace::Reset()
+void FlowerFace::reset()
 {
     for (int i = 0; i < PETAL_NUM; i++)
         m_petals[i].m_active = 0;
@@ -323,7 +323,7 @@ void FlowerFace::play_petal_pulled()
 
 void FlowerFace::state_pick()
 {
-    if (m_model.Finished() == 0)
+    if (m_model.finished() == 0)
         return;
     play_idle();
 }
@@ -426,7 +426,7 @@ void FallingPetal::Draw()
     scale.z = FX32_ONE;
     scale.y = FX32_ONE;
     scale.x = FX32_ONE;
-    m_model.Render(&scale);
+    m_model.render(&scale);
 }
 
 void FallingPetal::update_matrix()
@@ -465,27 +465,27 @@ Presenter::Presenter()
 
 Presenter::~Presenter()
 {
-    m_face_model.Release();
-    m_back_model.Release();
-    m_wait_anim.Release();
-    m_mistake_anim.Release();
-    m_win_anim.Release();
-    m_lose_anim.Release();
-    m_lose_start_anim.Release();
-    m_lose_end_anim.Release();
-    m_smile_anim.Release();
-    m_surprised_anim.Release();
-    m_wait_tex_seq.Release();
-    m_mistake_tex_seq.Release();
-    m_win_tex_seq.Release();
-    m_lose_tex_seq.Release();
-    m_lose_start_tex_seq.Release();
-    m_lose_end_tex_seq.Release();
-    m_smile_tex_seq.Release();
-    m_surprised_tex_seq.Release();
+    m_face_model.release();
+    m_back_model.release();
+    m_wait_anim.release();
+    m_mistake_anim.release();
+    m_win_anim.release();
+    m_lose_anim.release();
+    m_lose_start_anim.release();
+    m_lose_end_anim.release();
+    m_smile_anim.release();
+    m_surprised_anim.release();
+    m_wait_tex_seq.release();
+    m_mistake_tex_seq.release();
+    m_win_tex_seq.release();
+    m_lose_tex_seq.release();
+    m_lose_start_tex_seq.release();
+    m_lose_end_tex_seq.release();
+    m_smile_tex_seq.release();
+    m_surprised_tex_seq.release();
 }
 
-int Presenter::Load()
+int Presenter::load()
 {
     BMDFile* face_file;
     BMDFile* back_file;
@@ -606,9 +606,9 @@ void Presenter::Update()
     track_stylus();
     if (m_state)
         (this->*m_state)();
-    m_tex_seq.Advance();
-    m_tex_anim.Advance();
-    m_face.Advance();
+    m_tex_seq.advance();
+    m_tex_anim.advance();
+    m_face.advance();
     update_matrix();
 }
 
@@ -644,8 +644,8 @@ void Presenter::Draw()
     materials[0x42] += m_sway[3];
     materials[0x4d] += m_sway[0];
     materials[0x4e] += m_sway[1];
-    m_face.Render(0);
-    m_back.Render(&s_presenter_scale);
+    m_face.render(0);
+    m_back.render(&s_presenter_scale);
 }
 
 int Presenter::is_idle()
@@ -655,7 +655,7 @@ int Presenter::is_idle()
 
 int Presenter::is_anim_done()
 {
-    return m_face.Finished();
+    return m_face.finished();
 }
 
 void Presenter::reset_pose()
@@ -677,7 +677,7 @@ void Presenter::play_idle()
     if (m_face.file != m_wait_anim.file_ptr) {
         int blend_frames = 0;
         if (g_scene_fader->is_at_end() == 0) {
-            if (m_face.Finished() == 0 || m_face.file == m_surprised_anim.file_ptr) {
+            if (m_face.finished() == 0 || m_face.file == m_surprised_anim.file_ptr) {
                 blend_frames = HOST_BLEND_FRAMES;
             }
         }
@@ -690,7 +690,7 @@ void Presenter::play_idle()
 
 void Presenter::StateIdle()
 {
-    if (!m_face.Finished())
+    if (!m_face.finished())
         return;
     m_face.set_anim(*(BCAFile*)m_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_tex_seq.set_file(*(BTPFile*)m_wait_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
@@ -831,11 +831,11 @@ Mascot::Mascot()
 
 Mascot::~Mascot()
 {
-    m_model_file.Release();
-    m_wait_anim_file.Release();
+    m_model_file.release();
+    m_wait_anim_file.release();
 }
 
-void Mascot::Load()
+void Mascot::load()
 {
     BMDFile* f;
     f = dExtSimpleModel_c::load_file(m_model_file);
@@ -853,7 +853,7 @@ void Mascot::Load()
 
 void Mascot::Update()
 {
-    m_model.Advance();
+    m_model.advance();
 }
 
 void Mascot::Draw()
@@ -880,7 +880,7 @@ void Mascot::Draw()
         update_angle(m_rot[1], -DEG(28.125), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     }
     update_matrix();
-    m_model.dExtSimpleModel_c::Render(0);
+    m_model.dExtSimpleModel_c::render(0);
 }
 
 void Mascot::update_matrix()
@@ -954,24 +954,24 @@ Dealer::Dealer()
 
 Dealer::~Dealer()
 {
-    m_model_file.Release();
-    m_table_file.Release();
-    m_wait_anim.Release();
-    m_shuffle_start_anim.Release();
-    m_shuffle_anim.Release();
-    m_deal_start_anim.Release();
-    m_deal_anim.Release();
-    m_deal_end_anim.Release();
-    m_deal_end2_anim.Release();
-    m_deal_wait_anim.Release();
-    m_throw_anim.Release();
-    m_win_start_anim.Release();
-    m_win_anim.Release();
-    m_win_end_anim.Release();
-    m_lose_anim.Release();
+    m_model_file.release();
+    m_table_file.release();
+    m_wait_anim.release();
+    m_shuffle_start_anim.release();
+    m_shuffle_anim.release();
+    m_deal_start_anim.release();
+    m_deal_anim.release();
+    m_deal_end_anim.release();
+    m_deal_end2_anim.release();
+    m_deal_wait_anim.release();
+    m_throw_anim.release();
+    m_win_start_anim.release();
+    m_win_anim.release();
+    m_win_end_anim.release();
+    m_lose_anim.release();
 }
 
-int Dealer::Load()
+int Dealer::load()
 {
     void* file;
     BMDMaterial* materials;
@@ -1015,7 +1015,7 @@ int Dealer::Load()
     materials[0].flags &= ~HOST_MAT_LIGHT0;
     materials[5].flags &= ~HOST_MAT_LIGHT0;
     materials[4].flags |= HOST_MAT_LIGHT1;
-    m_walker.Load();
+    m_walker.load();
     m_lamp_timer = 0;
     m_lamp_pattern = 1;
     m_light_angle = 0;
@@ -1026,7 +1026,7 @@ void Dealer::Update()
 {
     if (m_state)
         (this->*m_state)();
-    m_model.Advance();
+    m_model.advance();
     if (approach_linear2(m_lamp_timer, 0, 1) != 0) {
         m_lamp_pattern++;
         if (m_lamp_pattern > HOST_NUM_LAMP_PATTERNS)
@@ -1079,9 +1079,9 @@ void Dealer::Draw()
     m_table.set_material_emission_color(4, GX_RGB(24, 24, 24));
     m_table.set_material_emission_color(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
-    m_model.Render(0);
+    m_model.render(0);
     m_walker.Draw();
-    m_table.Render(0);
+    m_table.render(0);
 
     dExtShadowModel_c::render_all();
 }
@@ -1140,7 +1140,7 @@ void Dealer::state_shuffle()
     }
 
     if (m_model.file == m_shuffle_start_anim.file_ptr) {
-        if (m_model.Finished())
+        if (m_model.finished())
             m_model.set_anim(*(BCAFile*)m_shuffle_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
@@ -1180,14 +1180,14 @@ void Dealer::state_deal()
     BCAFile* anim = m_model.file;
 
     if (anim == m_deal_start_anim.file_ptr) {
-        if (m_model.Finished()) {
+        if (m_model.finished()) {
             m_model.set_anim(*(BCAFile*)m_deal_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         }
     }
 
     anim = m_model.file;
     if (anim == m_deal_end_anim.file_ptr || anim == m_deal_end2_anim.file_ptr) {
-        if (m_model.Finished()) {
+        if (m_model.finished()) {
             m_deal_counter = 0;
             play_idle();
         }
@@ -1233,7 +1233,7 @@ void Dealer::state_deal()
     }
 
     if (anim == m_shuffle_start_anim.file_ptr) {
-        if (m_model.Finished()) {
+        if (m_model.finished()) {
             m_model.set_anim(*(BCAFile*)m_deal_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
         }
     }
@@ -1288,19 +1288,19 @@ void Dealer::state_reveal()
     }
 
     if (m_model.file == (BCAFile*)m_deal_end_anim.file_ptr || m_model.file == m_deal_end2_anim.file_ptr) {
-        if (m_model.Finished())
+        if (m_model.finished())
             play_idle();
     }
 }
 
-int Dealer::is_busy()
+int Dealer::m_is_busy()
 {
     return m_state == &Dealer::state_deal || m_state == &Dealer::state_reveal;
 }
 
 int Dealer::is_anim_done()
 {
-    return m_model.Finished();
+    return m_model.finished();
 }
 
 void Dealer::start_swap()
@@ -1317,7 +1317,7 @@ void Dealer::state_swap()
         Sound::play_bank2_2_d(NCS_SE_MGM_L_START);
         m_shuffle_sound_played = 1;
     }
-    if (m_model.file == (BCAFile*)m_throw_anim.file_ptr && m_model.Finished()) {
+    if (m_model.file == (BCAFile*)m_throw_anim.file_ptr && m_model.finished()) {
         m_model.hide_material(HOST_DEALER_MAT_DURING_THROW, 0);
         m_model.show_material(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
         return;
@@ -1339,7 +1339,7 @@ void Dealer::play_lose()
 
 void Dealer::state_lose()
 {
-    if (!m_model.Finished())
+    if (!m_model.finished())
         return;
     if (m_model.file == m_lose_anim.file_ptr) {
         play_idle();
@@ -1360,7 +1360,7 @@ void Dealer::play_win()
 
 void Dealer::state_win()
 {
-    if (m_model.file == (BCAFile*)m_win_start_anim.file_ptr && m_model.Finished()) {
+    if (m_model.file == (BCAFile*)m_win_start_anim.file_ptr && m_model.finished()) {
         m_model.set_anim(*(BCAFile*)m_win_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
@@ -1371,7 +1371,7 @@ void Dealer::state_win()
             return;
         }
     }
-    if (m_model.file == (BCAFile*)m_win_end_anim.file_ptr && m_model.Finished()) {
+    if (m_model.file == (BCAFile*)m_win_end_anim.file_ptr && m_model.finished()) {
         play_idle();
     }
 }
@@ -1407,12 +1407,12 @@ MascotWalker::MascotWalker()
 
 MascotWalker::~MascotWalker()
 {
-    m_model_file.Release();
-    m_walk_anim_file.Release();
-    m_pause_anim_file.Release();
+    m_model_file.release();
+    m_walk_anim_file.release();
+    m_pause_anim_file.release();
 }
 
-void MascotWalker::Load()
+void MascotWalker::load()
 {
     {
         BMDFile* bmd = dExtSimpleModel_c::load_file(m_model_file);
@@ -1439,7 +1439,7 @@ void MascotWalker::Update()
 {
     (this->*m_state)();
 
-    m_model.Advance();
+    m_model.advance();
 
     if (m_paused != 0) {
         Vector3 target;
@@ -1469,7 +1469,7 @@ void MascotWalker::Draw()
 {
     update_matrix();
     m_shadow.init_model(&m_model.mat4x3, FX32_CONST(60), FX32_CONST(20), FX32_CONST(60), 0xc);
-    m_model.dExtSimpleModel_c::Render(0);
+    m_model.dExtSimpleModel_c::render(0);
 }
 
 void MascotWalker::update_matrix()

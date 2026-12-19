@@ -94,7 +94,7 @@ int daObjCtMecha10_c::init_resources()
     return 1;
 }
 
-int daObjCtMecha10_c::Behavior()
+int daObjCtMecha10_c::behavior()
 {
     if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
         update_model_pos_and_rot_y();
@@ -134,9 +134,9 @@ int daObjCtMecha10_c::Behavior()
     return 1;
 }
 
-int daObjCtMecha10_c::Render()
+int daObjCtMecha10_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -145,13 +145,13 @@ int daObjCtMecha10_c::cleanup_resources()
     if (m_rotation_state == 0) {
         if (m_mesh_collider.is_enabled())
             m_mesh_collider.disable();
-        g_ct_mecha_obj10_model_file.Release();
-        g_ct_mecha_obj10_collision_file.Release();
+        g_ct_mecha_obj10_model_file.release();
+        g_ct_mecha_obj10_collision_file.release();
     } else {
         if (is_actor_id(this, ACTOR_CT_MECHA12L))
-            g_ct_mecha_obj12_l_model_file.Release();
+            g_ct_mecha_obj12_l_model_file.release();
         else
-            g_ct_mecha_obj12_s_model_file.Release();
+            g_ct_mecha_obj12_s_model_file.release();
     }
     return 1;
 }

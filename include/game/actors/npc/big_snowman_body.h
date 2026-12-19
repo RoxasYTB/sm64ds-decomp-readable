@@ -23,11 +23,11 @@ struct daBgSnmBdy_c : dActor_c {
     PathPtr m_path;
     s32 m_path_node;
 
-    typedef int (daBgSnmBdy_c::*StateFunc)();
+    typedef int (daBgSnmBdy_c::*state_func)();
 
     struct StateEntry {
-        StateFunc init;
-        StateFunc behavior;
+        state_func m_init_slot;
+        state_func m_behavior_slot;
     };
     StateEntry* m_state;
     daPly_c* m_talk_player;
@@ -42,20 +42,20 @@ struct daBgSnmBdy_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     int init_state0();
-    int State0();
+    int state0();
     int init_state1();
-    int State1();
+    int state1();
     int init_state2();
-    int State2();
+    int state2();
     int init_state3();
-    int State3();
+    int state3();
     int init_state4();
-    int State4();
+    int state4();
     int init_state5();
     int state5();
 

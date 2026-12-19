@@ -64,18 +64,18 @@ typedef struct Ov007NodeSprites {
 
 typedef struct Ov007HitBox {
     char pad_00[4];
-    s32 minX;
-    s32 minY;
-    s32 maxX;
-    s32 maxY;
+    s32 min_x;
+    s32 min_y;
+    s32 max_x;
+    s32 max_y;
 } Ov007HitBox;
 
 typedef struct Ov007Item {
     u16 id;
     s16 half02;
     Ov007MenuState* state;
-    s32 posX;
-    s32 posY;
+    s32 pos_x;
+    s32 pos_y;
 
     s32 fade;
 

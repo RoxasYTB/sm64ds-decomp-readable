@@ -36,17 +36,17 @@ u32 dCcAc_c::get_owner_id()
     return owner->unique_id;
 }
 
-void dCcAc_c::Init(dActor_c* actor, fx32 radius, fx32 height, u32 flags, u32 vuln_flags)
+void dCcAc_c::init(dActor_c* actor, fx32 radius, fx32 height, u32 flags, u32 vuln_flags)
 {
     owner = actor;
-    dCc_c::Init(radius, height, flags, vuln_flags);
+    dCc_c::init(radius, height, flags, vuln_flags);
 }
 
-void dCcAcPos_c::Init(
+void dCcAcPos_c::init(
         dActor_c* actor, const Vector3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags
 )
 {
-    dCcAc_c::Init(actor, radius, height, flags, vuln_flags);
+    dCcAc_c::init(actor, radius, height, flags, vuln_flags);
     set_pos_relative_to_actor(offset);
 }
 

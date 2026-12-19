@@ -467,7 +467,7 @@ void daKuriKing_c::update_defeat()
     cam = g_camera;
     player = this->m_talk_player;
 
-    if (this->m_anm_model.Finished() != 0) {
+    if (this->m_anm_model.finished() != 0) {
         play_anim(ANIM_DOWN);
     }
 
@@ -662,7 +662,7 @@ void daKuriKing_c::enter_mega_knockback()
 void daKuriKing_c::update_knockback()
 {
     if (approach_angle(&this->m_walk_speed, 0, KURI_KING_WALK_DIV, DEG(1.40625), 1) == 0) {
-        if (this->m_anm_model.Finished() == 0)
+        if (this->m_anm_model.finished() == 0)
             return;
         if (this->m_size_index == 0) {
             daPly_c* player = this->closest_player();
@@ -714,7 +714,7 @@ void daKuriKing_c::update_summon_goombas()
     if (this->m_size_index == 1 && pl->param1 != PLAYER_CHAR_YOSHI)
         spawn_target = spawn_target + 1;
 
-    if (this->m_anm_model.Finished() == 0)
+    if (this->m_anm_model.finished() == 0)
         return;
     if (dec_if_above0_short(&this->m_timer) != 0)
         return;
@@ -796,7 +796,7 @@ void daKuriKing_c::update_walk()
         return;
     }
     if (is_anim_playing(ANIM_WALK_START) != 0) {
-        if (this->m_anm_model.Finished() == 0)
+        if (this->m_anm_model.finished() == 0)
             return;
         play_anim(ANIM_WALK);
         return;
@@ -909,7 +909,7 @@ void daKuriKing_c::update_state()
 
 int daKuriKing_c::advance_material_changer()
 {
-    this->m_material_changer.Advance();
+    this->m_material_changer.advance();
     unsigned char idx = this->m_size_index;
     unsigned int val = this->m_material_changer.curr_frame;
     unsigned short tbl = s_material_frames[idx];
@@ -976,7 +976,7 @@ int daKuriKing_c::stop_walking()
     } else if (is_anim_playing(ANIM_WALK_START) != 0) {
         play_anim(ANIM_WALK_END);
     } else if (is_anim_playing(ANIM_WALK_END) != 0) {
-        if (this->m_anm_model.Finished() != 0)
+        if (this->m_anm_model.finished() != 0)
             return 1;
     } else {
         return 1;
@@ -987,7 +987,7 @@ int daKuriKing_c::stop_walking()
 int daKuriKing_c::finish_turn_around()
 {
     if (is_anim_playing(ANIM_TURN)) {
-        if (this->m_anm_model.Finished()) {
+        if (this->m_anm_model.finished()) {
             this->m_angle.y += DEG(180);
             return 1;
         }
@@ -1213,7 +1213,7 @@ void daKuriKing_c::handle_cylinder_hits()
                             v1.x = this->m_pos.x;
                             v1.y = this->m_pos.y;
                             v1.z = this->m_pos.z;
-                            pl->Hurt(v1, 1, FX32_CONST(5), 1, 0, 1);
+                            pl->hurt(v1, 1, FX32_CONST(5), 1, 0, 1);
                         }
                     } else if (cur == &this->md_cc_cs[3]) {
                         if (this->m_walk_speed != 0) {
@@ -1223,13 +1223,13 @@ void daKuriKing_c::handle_cylinder_hits()
                             v2.x = this->m_pos.x;
                             v2.y = this->m_pos.y;
                             v2.z = this->m_pos.z;
-                            pl->Hurt(v2, 1, FX32_CONST(5), 1, 0, 1);
+                            pl->hurt(v2, 1, FX32_CONST(5), 1, 0, 1);
                         }
                     } else {
                         v3.x = this->m_pos.x;
                         v3.y = this->m_pos.y;
                         v3.z = this->m_pos.z;
-                        pl->Hurt(v3, 1, FX32_CONST(5), 1, 0, 1);
+                        pl->hurt(v3, 1, FX32_CONST(5), 1, 0, 1);
                         this->m_hurt_timer = KURI_KING_HURT_FRAMES;
                     }
                 }
@@ -1477,8 +1477,8 @@ void daKuriKing_c::update_animation()
     } else {
         m_anm_model.speed = FX32_ONE;
     }
-    m_anm_model.Advance();
-    m_texture_transformer.Advance();
+    m_anm_model.advance();
+    m_texture_transformer.advance();
 }
 
 struct KuriKingAnimEntry {
@@ -1525,32 +1525,32 @@ int daKuriKing_c::cleanup_resources()
     if (param1 == KURI_KING_VANISH_PARAM) {
         return cleanup_vanish_resources();
     }
-    g_scale_up_kinoko_model_file.Release();
+    g_scale_up_kinoko_model_file.release();
     unload_key_models(KURI_KING_NUM_KEY_MODELS);
-    g_kuribo_model_model_file.Release();
+    g_kuribo_model_model_file.release();
     for (i = 0; i < KURI_KING_NUM_MINION_ANIMS; i++)
-        s_kuriking_minion_animation_files[i]->Release();
-    g_kuriking_model_model_file.Release();
+        s_kuriking_minion_animation_files[i]->release();
+    g_kuriking_model_model_file.release();
     for (i = 0; i < KURI_KING_NUM_ANIMS; i++)
-        s_kuriking_animation_files[i]->Release();
-    g_kuriking_anger_texture_sequence_file.Release();
+        s_kuriking_animation_files[i]->release();
+    g_kuriking_anger_texture_sequence_file.release();
     return 1;
 }
 
-int daKuriKing_c::Render()
+int daKuriKing_c::render()
 {
     if (param1 == KURI_KING_VANISH_PARAM)
         return render_vanish();
     if (m_should_render == 0)
         return 1;
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     m_texture_sequence.Update(m_anm_model.data);
     m_material_changer.Update(m_anm_model.data);
     m_texture_transformer.Update(m_anm_model.data);
     return 1;
 }
 
-int daKuriKing_c::Behavior()
+int daKuriKing_c::behavior()
 {
     int t;
     int u;
@@ -1695,7 +1695,7 @@ int daKuriKing_c::init_resources()
 
     k = 0;
     do {
-        md_cc_cs[k].Init(
+        md_cc_cs[k].init(
                 this,
                 m_pos,
                 m_scale.x * KURI_KING_CLSN_UNITS_PER_SCALE,
@@ -1732,7 +1732,7 @@ int daKuriKing_c::init_resources()
     m_texture_sequence.speed = 0;
     m_material_changer.curr_frame = s_material_frames[m_size_index] << 0xc;
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
 
     m_direction = -1;
     m_max_walk_speed = (s16)(m_direction * s_max_walk_speed_by_size[m_size_index]);
@@ -1775,10 +1775,10 @@ int daKuriKing_c::init_resources()
 
 int daKuriKing_c::cleanup_vanish_resources()
 {
-    g_kuribo_model_model_file.Release();
+    g_kuribo_model_model_file.release();
     int i = 0;
     do {
-        s_kuriking_minion_animation_files[i]->Release();
+        s_kuriking_minion_animation_files[i]->release();
         i++;
     } while (i < KURI_KING_NUM_MINION_ANIMS);
     return 1;
@@ -1799,7 +1799,7 @@ int daKuriKing_c::render_vanish()
     if (this->m_should_render == 0)
         return 1;
 
-    this->m_anm_model.Render(0);
+    this->m_anm_model.render(0);
     this->m_material_changer.Update(this->m_anm_model.data);
     return 1;
 }
@@ -1908,7 +1908,7 @@ int daKuriKing_c::init_vanish_resources()
     this->m_terminal_velocity = -FX32_CONST(60);
     this->m_mega_mushroom_id = 0;
 
-    this->m_with_mesh_clsn.Init(this, FX32_CONST(20), FX32_CONST(20), (Vector316*)0, 0);
+    this->m_with_mesh_clsn.init(this, FX32_CONST(20), FX32_CONST(20), (Vector316*)0, 0);
 
     return 1;
 }

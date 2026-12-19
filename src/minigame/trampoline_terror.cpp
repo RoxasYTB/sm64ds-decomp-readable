@@ -764,7 +764,7 @@ void dScMgTrampoline2_c::spawn_wave()
     }
 }
 
-s32 dScMgTrampoline2_c::Behavior()
+s32 dScMgTrampoline2_c::behavior()
 {
     int saved = s_trmp2_score;
 
@@ -787,7 +787,7 @@ s32 dScMgTrampoline2_c::Behavior()
     return 1;
 }
 
-s32 dScMgTrampoline2_c::Render()
+s32 dScMgTrampoline2_c::render()
 {
     Vector3 m;
     int count;
@@ -959,7 +959,7 @@ void dScMgTrampoline2_c::init_brush(int layer)
     GX_LoadBGPltt(s_trmp2_brush_pltt, TRMP2_BRUSH_PLTT_OFFSET, TRMP2_BRUSH_PLTT_BYTES);
 }
 
-void dScMgTrampoline2_c::paint_square(int x_base, int y, int val, int n)
+void dScMgTrampoline2_c::paint_square(int x_base_value, int y, int val, int n)
 {
     int half;
     int x0;
@@ -973,7 +973,7 @@ void dScMgTrampoline2_c::paint_square(int x_base, int y, int val, int n)
     j = 0;
     if (j < n) {
         yy = y - half;
-        x0 = x_base - half;
+        x0 = x_base_value - half;
         do {
             for (i = 0; i < n; i++) {
                 x = i + x0;
@@ -1025,7 +1025,7 @@ Trmp2Spinner::Trmp2Spinner()
 
 Trmp2Spinner::~Trmp2Spinner()
 {
-    s_trmp2_star_model_file.Release();
+    s_trmp2_star_model_file.release();
 }
 
 extern "C" {
@@ -1167,7 +1167,7 @@ extern "C" void trmp2_spinner_update_matrix(char* raw)
     );
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, SPINNER(raw)->m_angle_z);
     SPINNER(raw)->m_model.mat4x3 = g_scratch_mtx;
-    SPINNER(raw)->m_model.Render(&SPINNER(raw)->m_scale);
+    SPINNER(raw)->m_model.render(&SPINNER(raw)->m_scale);
 }
 
 TrmpItem::~TrmpItem()

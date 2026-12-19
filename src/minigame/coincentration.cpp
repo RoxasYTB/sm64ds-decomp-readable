@@ -322,11 +322,11 @@ void dScMgCoin_c::bag_draw()
     if (m_bouncer[0].shown == 0)
         return;
     {
-        u16 idx_h = m_bouncer[0].spin;
+        u16 idx_h_value = m_bouncer[0].spin;
         s32 xr = m_bouncer[0].x;
         s32 yr = m_bouncer[0].y;
 
-        int i = (idx_h >> 4) * 2;
+        int i = (idx_h_value >> 4) * 2;
         Matrix2x2 mtx;
         u8 idx_l = m_bouncer[0].sprite;
 
@@ -941,12 +941,12 @@ void dScMgCoin_c::draw_blocks()
             continue;
         {
             unsigned int state = m_blocks[i].state;
-            int posX = m_blocks[i].x;
-            int posY = m_blocks[i].y;
+            int pos_x = m_blocks[i].x;
+            int pos_y = m_blocks[i].y;
             int screen_x, screen_y, priority;
             unsigned short sprite_index;
-            screen_x = posX >> 12;
-            screen_y = posY >> 12;
+            screen_x = pos_x >> 12;
+            screen_y = pos_y >> 12;
             priority = (state >= BLOCK_DROP_ON_COIN) ? 1 : 0;
             sprite_index = s_coin_block_frame_sprites[m_blocks[i].anim_frame];
             render_oam_both_screens(s_coin_blocks_sprites[sprite_index], screen_x, screen_y, -1, priority, 0);
@@ -1412,7 +1412,7 @@ void dScMgCoin_c::start_round(int arg)
     m_phase = PHASE_IDLE;
 }
 
-int dScMgCoin_c::Render()
+int dScMgCoin_c::render()
 {
     this->draw_score_player();
     this->draw_score_rival();
@@ -1427,7 +1427,7 @@ int dScMgCoin_c::Render()
     return 1;
 }
 
-int dScMgCoin_c::Behavior()
+int dScMgCoin_c::behavior()
 {
     int idx = m_phase;
     (this->*s_coin_phase_state_table[idx].pmf)();

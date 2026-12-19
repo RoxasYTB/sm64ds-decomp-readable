@@ -32,7 +32,7 @@ s32 AngleDiff(s32 a, s32 b);
 }
 void play_bank3_sound_at_position(u32 code, const Vector3* pos);
 
-extern daObjTbox_c::StateFunc s_tbox_states[][2];
+extern daObjTbox_c::state_func s_tbox_states[][2];
 extern ModelFile g_t_box_model_file;
 extern AnimFile g_t_box_open_animation_file;
 extern ModelFile g_number_model_file;
@@ -51,7 +51,7 @@ int daObjTbox_c::init_resources()
     m_anm_model.set_anim(
             dExtFrameCtrl_c::load_file(g_t_box_open_animation_file), ANIM_PLAY_ONCE, FX32_ONE, 0
     );
-    m_cylinder.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_cylinder.init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     update_model_transform();
     m_order = param1;
     mStarID = param1 >> 8;
@@ -61,7 +61,7 @@ int daObjTbox_c::init_resources()
     return 1;
 }
 
-int daObjTbox_c::Behavior()
+int daObjTbox_c::behavior()
 {
     call_state_behavior();
     m_cylinder.clear();
@@ -69,18 +69,18 @@ int daObjTbox_c::Behavior()
     return 1;
 }
 
-int daObjTbox_c::Render()
+int daObjTbox_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
 int daObjTbox_c::cleanup_resources()
 {
-    g_t_box_model_file.Release();
-    g_t_box_open_animation_file.Release();
-    g_number_model_file.Release();
-    g_abuku_model_file.Release();
+    g_t_box_model_file.release();
+    g_t_box_open_animation_file.release();
+    g_number_model_file.release();
+    g_abuku_model_file.release();
     return 1;
 }
 
@@ -106,7 +106,7 @@ void daObjTbox_c::init_state0()
     m_anm_model.curr_frame = 0;
 }
 
-void daObjTbox_c::State0()
+void daObjTbox_c::state0()
 {
     dec_if_above0_short(&m_state_timer);
 
@@ -189,9 +189,9 @@ void daObjTbox_c::init_state1()
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::State1()
+void daObjTbox_c::state1()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     if (((u32)(m_anm_model.curr_frame << 4) >> 0x10) == OBJ_TBOX_REVEAL_FRAME) {
         daPly_c* player = closest_player();
 
@@ -217,7 +217,7 @@ void daObjTbox_c::State1()
         }
     }
 
-    if (m_anm_model.Finished() != 0)
+    if (m_anm_model.finished() != 0)
         set_state(TBOX_STATE_OPEN);
 }
 
@@ -227,7 +227,7 @@ void daObjTbox_c::init_state2()
         m_flags |= MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::State2()
+void daObjTbox_c::state2()
 {
     if (m_is_last_chest == 0)
         return;
@@ -259,8 +259,8 @@ void daObjTbox_c::update_model_transform()
 ModelFile g_t_box_model_file(ASSET_T_BOX_BMD);
 AnimFile g_t_box_open_animation_file(ASSET_T_BOX_OPEN_BCA);
 
-daObjTbox_c::StateFunc s_tbox_states[3][2] = {
-    { &daObjTbox_c::init_state0, &daObjTbox_c::State0 },
-    { &daObjTbox_c::init_state1, &daObjTbox_c::State1 },
-    { &daObjTbox_c::init_state2, &daObjTbox_c::State2 },
+daObjTbox_c::state_func s_tbox_states[3][2] = {
+    { &daObjTbox_c::init_state0, &daObjTbox_c::state0 },
+    { &daObjTbox_c::init_state1, &daObjTbox_c::state1 },
+    { &daObjTbox_c::init_state2, &daObjTbox_c::state2 },
 };

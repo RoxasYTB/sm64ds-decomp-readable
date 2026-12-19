@@ -32,8 +32,8 @@ struct dThIcon_c {
     void select();
 
     void Place(int, s16, s16, s16, s16);
-    virtual void Behavior();
-    virtual void Render();
+    virtual void behavior();
+    virtual void render();
     void press();
     int touch_area_update(int);
 };

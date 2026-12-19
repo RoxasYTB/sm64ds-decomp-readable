@@ -17,7 +17,7 @@ struct CLPS {
     int is_camera_pass_through() const;
     int is_camera_only() const;
 
-    void SetDefault();
+    void set_default();
 #endif
 };
 

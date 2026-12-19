@@ -20,7 +20,7 @@ s32 daObjCvShutter_c::init_resources()
     return init_resources_from(&s_cv_shutter_resources);
 }
 
-s32 daObjCvShutter_c::Behavior()
+s32 daObjCvShutter_c::behavior()
 {
     s32 r = update_shutter();
     if (is_clsn_in_range(0, 0))

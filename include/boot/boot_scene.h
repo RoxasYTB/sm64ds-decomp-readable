@@ -15,7 +15,7 @@ struct dScBoot_c : dScene_c {
     virtual ~dScBoot_c();
 
     virtual s32 init_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 
     void update_button_palettes();
 };

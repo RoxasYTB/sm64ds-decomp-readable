@@ -30,10 +30,10 @@ struct daWbm_c : dEnemyBase_c {
     virtual ~daWbm_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void Land();
     void burst();

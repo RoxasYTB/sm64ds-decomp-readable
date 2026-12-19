@@ -98,11 +98,11 @@ void SnowmanBreathParticle::HitPlayer()
 
     Vector3 spawn_pos;
     {
-        s32 posX = m_pos.x;
+        s32 pos_x = m_pos.x;
         s32 pos_z = m_pos.z;
-        s32 posY = m_pos.y + FX32_CONST(150);
-        spawn_pos.x = posX;
-        spawn_pos.y = posY;
+        s32 pos_y = m_pos.y + FX32_CONST(150);
+        spawn_pos.x = pos_x;
+        spawn_pos.y = pos_y;
         spawn_pos.z = pos_z;
     }
     dActor_c* cap = dActor_c::spawn(
@@ -139,14 +139,14 @@ void SnowmanBreathParticle::update_position()
     VEC_Add(&m_pos, &offset, &m_pos);
 }
 
-void SnowmanBreathParticle::Render()
+void SnowmanBreathParticle::render()
 {
     if (m_timer == 0)
         return;
     mParticleID = Particle::System::New(mParticleID, PTCL_SNOWMAN_BREATH, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 }
 
-void SnowmanBreathParticle::Behavior()
+void SnowmanBreathParticle::behavior()
 {
     if (dec_if_above0_byte(&m_timer) == 0)
         return;
@@ -182,7 +182,7 @@ int SnowmanBreathParticle::try_spawn(daPly_c& player)
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
     m_pos = s_snowman_breath_origin;
-    m_collider.Init(
+    m_collider.init(
             m_pos,
             FX32_CONST(50),
             FX32_CONST(40),
@@ -214,16 +214,16 @@ int daSnmBth_c::is_player_in_range()
 
 int daSnmBth_c::cleanup_resources()
 {
-    g_mario_cap_model_file.Release();
-    g_luigi_cap_model_file.Release();
-    g_wario_cap_model_file.Release();
+    g_mario_cap_model_file.release();
+    g_luigi_cap_model_file.release();
+    g_wario_cap_model_file.release();
     return 1;
 }
 
 void daSnmBth_c::on_pending_destroy()
 { }
 
-int daSnmBth_c::Render()
+int daSnmBth_c::render()
 {
     int b = g_game_mode;
     b = (b == SNM_BTH_GAME_MODE_CASTLE_FALL);
@@ -232,13 +232,13 @@ int daSnmBth_c::Render()
     {
         int i;
         for (i = 0; i < PARTICLE_NUM; i++) {
-            m_particles[i].Render();
+            m_particles[i].render();
         }
     }
     return 1;
 }
 
-int daSnmBth_c::Behavior()
+int daSnmBth_c::behavior()
 {
     int b;
     SnowmanBreathParticle* slot_base;
@@ -303,7 +303,7 @@ int daSnmBth_c::Behavior()
     slot = m_particles;
     i = 0;
     do {
-        slot->Behavior();
+        slot->behavior();
         i++;
         slot++;
     } while (i < PARTICLE_NUM);

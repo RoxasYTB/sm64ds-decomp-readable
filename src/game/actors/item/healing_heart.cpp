@@ -45,14 +45,14 @@ void daObjHeart_c::update_model_matrix()
 
 s32 daObjHeart_c::cleanup_resources()
 {
-    g_obj_heart_model_file.Release();
-    g_obj_heart_wait_animation_file.Release();
+    g_obj_heart_model_file.release();
+    g_obj_heart_wait_animation_file.release();
     return 1;
 }
 
-s32 daObjHeart_c::Render()
+s32 daObjHeart_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -61,7 +61,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actorID == ACTOR_PLAYER;
 }
 
-s32 daObjHeart_c::Behavior()
+s32 daObjHeart_c::behavior()
 {
     s32 spin = OBJ_HEART_SPIN_NORMAL;
     dec_if_above0_byte(&m_heal_timer);
@@ -95,7 +95,7 @@ s32 daObjHeart_c::Behavior()
         spin = OBJ_HEART_SPIN_FAST;
     approach_asymptotic_min_step(&m_anim_speed, spin, FX32_CONST(0.25), FX32_CONST(2), FX32_CONST(0.03125));
     m_anm_model.speed = m_anim_speed;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     return 1;
@@ -105,7 +105,7 @@ s32 daObjHeart_c::init_resources()
 {
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_obj_heart_model_file), 1, -1);
     m_anm_model.set_anim(dExtFrameCtrl_c::load_file(g_obj_heart_wait_animation_file), ANIM_LOOP, FX32_ONE, 0);
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE
     );
     m_anim_speed = FX32_CONST(1.0);

@@ -29,19 +29,19 @@ struct dScMgSlot1_c : dScMgBase_c {
         { }
         ~betIcon_c()
         { }
-        virtual void Behavior();
-        virtual void Render();
+        virtual void behavior();
+        virtual void render();
         void arm_payout(int);
         void on_touch();
-        void Reset();
+        void reset();
         void Place();
     };
 
     dScMgSlot1_c();
     virtual ~dScMgSlot1_c();
     virtual s32 init_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     virtual void start_round(int arg);
     virtual void open_menu();

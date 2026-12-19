@@ -115,7 +115,7 @@
 
 typedef struct {
     s32 v[5];
-} Five;
+} five;
 
 typedef struct OamAttrTmpl {
     u32 attr0;
@@ -148,7 +148,7 @@ OamAttr* s_card_hud_sprites[] = { s_card_hud_sprite0, s_card_hud_sprite1 };
 extern int s_card_select_locked[];
 extern int s_card_swap_requested;
 extern int s_card_unused_flag;
-extern const Five s_card_hand_order;
+extern const five s_card_hand_order;
 extern void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
 extern void mg_draw_score_tally(void* a0, int a1, int a2, int a3);
 extern "C" OamAttr s_card_payout_overlay_oam[];
@@ -218,7 +218,7 @@ s32 dScMgCard_c::init_resources()
     G2_SetBG0Priority(1);
 
     camera_init_dealer_view(&m_camera);
-    if (m_dealer.Load() == 0)
+    if (m_dealer.load() == 0)
         return 0;
 
     {
@@ -389,7 +389,7 @@ void dScMgCard_c::update_state()
                 m_prompt_blink_count = 1;
                 m_prompt_blink_timer = 0;
             }
-            if (m_dealer.is_busy() != 0)
+            if (m_dealer.m_is_busy() != 0)
                 m_state++;
             break;
         case CARD_ROUND_DEAL_IN:
@@ -668,7 +668,7 @@ void dScMgCard_c::update_state()
     s_card_swap_requested = 0;
 }
 
-s32 dScMgCard_c::Behavior()
+s32 dScMgCard_c::behavior()
 {
     m_frame_counter += 1;
     m_dealer.Update();
@@ -677,7 +677,7 @@ s32 dScMgCard_c::Behavior()
     return 1;
 }
 
-s32 dScMgCard_c::Render()
+s32 dScMgCard_c::render()
 {
     int hidden_rank;
     short state;
@@ -727,7 +727,7 @@ s32 dScMgCard_c::Render()
             unsigned char face = m_array1[k].m_value;
             if ((this->m_player_hand_face != face && this->m_player_hand_face2 != face)
                 || (this->m_frame_counter & CARD_BLINK_BIT))
-                m_array1[k].Render();
+                m_array1[k].render();
         }
     }
 
@@ -737,7 +737,7 @@ s32 dScMgCard_c::Render()
             unsigned char face = m_array2[k].m_value;
             if ((this->m_dealer_hand_face != face && this->m_dealer_hand_face2 != face)
                 || (this->m_frame_counter & CARD_BLINK_BIT))
-                m_array2[k].Render();
+                m_array2[k].render();
         }
     }
 
@@ -1013,7 +1013,7 @@ void dScMgCard_c::mark_singles(dMgCardObj_c* hand)
 int dScMgCard_c::arrange_hand(dMgCardObj_c* hand)
 {
     s16 counts[CARD_NUM_FACES];
-    Five order;
+    five order;
     s16 i;
     s32 j;
     s32 t;
@@ -1294,7 +1294,7 @@ void dMgCardObj_c::Update()
     }
 }
 
-void dMgCardObj_c::Render()
+void dMgCardObj_c::render()
 {
     int idx;
     unsigned short e;
@@ -1439,7 +1439,7 @@ void dMgDilarCardObj_c::Update()
     approach_linear(m_pos.x, m_home.x, m_step.x);
 }
 
-void dMgDilarCardObj_c::Render()
+void dMgDilarCardObj_c::render()
 {
     int k;
     if (m_state == CARD_IDLE)

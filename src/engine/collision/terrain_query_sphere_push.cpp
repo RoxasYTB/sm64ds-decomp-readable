@@ -458,7 +458,7 @@ void clps_get_entry(void* block, int idx, void** out)
 {
     unsigned char* table = *(unsigned char**)block;
     if (table == 0 || *(unsigned short*)(table + CLPS_ENTRY_SIZE_OFFSET) != CLPS_ENTRY_SIZE) {
-        g_default_clps.SetDefault();
+        g_default_clps.set_default();
         *out = &g_default_clps;
         return;
     }
@@ -467,13 +467,13 @@ void clps_get_entry(void* block, int idx, void** out)
 
 dBgPi::dBgPi()
 {
-    Reset();
+    reset();
 }
 
 dBgPi::~dBgPi()
 { }
 
-void dBgPi::Reset()
+void dBgPi::reset()
 {
     triangle_id = BGPI_NO_TRIANGLE;
     collider_idx = BGPI_NO_COLLIDER;
@@ -579,7 +579,7 @@ void surface_info_set(SurfaceInfo* info, CLPS clps, Vector3* normal)
     info->normal.z = normal->z;
 }
 
-void CLPS::SetDefault()
+void CLPS::set_default()
 {
     w0 = CLPS_DEFAULT_W0;
     w1 = CLPS_DEFAULT_W1;

@@ -128,7 +128,7 @@ int daBrq_c::init_resources()
         set_ranges(0, FX32_CONST(705), FX32_CONST(4096), FX32_CONST(2600));
     }
 
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             s_brq_cylinder_offset,
             FX32_CONST(45),
@@ -136,7 +136,7 @@ int daBrq_c::init_resources()
             DCC_CHAR_MOVEMENT | DCC_ENEMY,
             DCC_YOSHI_TONGUE
     );
-    m_with_mesh_clsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     m_vert_accel = 0;
     m_terminal_velocity = 0;
@@ -148,7 +148,7 @@ int daBrq_c::init_resources()
     return 1;
 }
 
-int daBrq_c::Behavior()
+int daBrq_c::behavior()
 {
     update_state();
     m_cylinder_offset.y += s_brq_cylinder_offset.y;
@@ -159,14 +159,14 @@ int daBrq_c::Behavior()
     return 1;
 }
 
-int daBrq_c::Render()
+int daBrq_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
 
     if (m_state != STATE_COOLDOWN && m_state != STATE_DEFEATED) {
         m_texture_sequence.Update(m_model.data);
         m_texture_transformer.Update(m_model.data);
-        m_model.Render(&m_scale);
+        m_model.render(&m_scale);
     }
 
     return 1;
@@ -177,16 +177,16 @@ void daBrq_c::on_pending_destroy()
 
 int daBrq_c::cleanup_resources()
 {
-    g_birikyu_model_file.Release();
-    g_birikyu_elec_model_file.Release();
+    g_birikyu_model_file.release();
+    g_birikyu_elec_model_file.release();
 
     int i = 0;
     do {
-        s_brq_anim_files[i]->Release();
+        s_brq_anim_files[i]->release();
         i++;
     } while (i < BRQ_NUM_ANIMS);
 
-    g_birikyu_elec_texture_sequence_file.Release();
+    g_birikyu_elec_texture_sequence_file.release();
     return 1;
 }
 
@@ -218,7 +218,7 @@ s32 daBrq_c::enter_cooldown_state()
 
 s32 daBrq_c::update_cooldown_state()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     unsigned char time_left = dec_if_above0_byte(&m_state_timer);
     if (time_left == 0) {
         set_state(STATE_ACTIVE);
@@ -275,9 +275,9 @@ s32 daBrq_c::update_active_state()
     m_scale.y = scale;
     m_scale.z = scale;
 
-    m_anm_model.Advance();
-    m_texture_sequence.Advance();
-    m_texture_transformer.Advance();
+    m_anm_model.advance();
+    m_texture_sequence.advance();
+    m_texture_transformer.advance();
 
     m_sound_handle
             = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRI_SPARK, m_cam_space_pos, 0);
@@ -310,7 +310,7 @@ s32 daBrq_c::enter_defeated_state()
 s32 daBrq_c::update_defeated_state()
 {
     m_angle.x = (m_angle.x - DEG(22.5));
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_pos_c);
     d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
 

@@ -80,7 +80,7 @@ void daSnowball_c::handle_contact()
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
                 pos.z = m_pos.z;
-                player->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
+                player->hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                 play_bank3_sound_at_position(SND3_SNOWBALL_BURST, &m_cam_space_pos);
                 Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
                 mark_for_destruction();
@@ -90,7 +90,7 @@ void daSnowball_c::handle_contact()
     }
 }
 
-int daSnowball_c::State0()
+int daSnowball_c::state0()
 {
     if (this->m_reached_spawn_y == 0 && this->m_terminal_velocity == -FX32_CONST(60)) {
         if (this->m_spawn_pos.y > this->m_pos.y) {
@@ -137,20 +137,20 @@ void daSnowball_c::update_model_matrix()
 
 int daSnowball_c::cleanup_resources()
 {
-    g_snow_ball_model_file.Release();
+    g_snow_ball_model_file.release();
     return 1;
 }
 
 void daSnowball_c::on_pending_destroy()
 { }
 
-int daSnowball_c::Render()
+int daSnowball_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daSnowball_c::Behavior()
+int daSnowball_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     DaSnowballStateRec* rec = m_state_rec;
@@ -184,14 +184,14 @@ int daSnowball_c::init_resources()
 
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
-    md_cc_ac_c.Init(this, FX32_CONST(30), FX32_CONST(30), SNOWBALL_CC_FLAGS, SNOWBALL_CC_VULN);
+    md_cc_ac_c.init(this, FX32_CONST(30), FX32_CONST(30), SNOWBALL_CC_FLAGS, SNOWBALL_CC_VULN);
 
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;
     m_pos.y += FX32_CONST(50);
     m_angle.y = m_prev_angle.y;
-    m_with_mesh_clsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
 
     set_state(&s_snowball_state);
     return 1;
@@ -204,5 +204,5 @@ daSnowball_c* da_snowball_c_class_init()
 
 DaSnowballStateRec s_snowball_state = {
     &daSnowball_c::init_state0,
-    &daSnowball_c::State0,
+    &daSnowball_c::state0,
 };

@@ -71,7 +71,7 @@ int daObjDpBrock_c::init_resources()
     return 1;
 }
 
-int daObjDpBrock_c::Behavior()
+int daObjDpBrock_c::behavior()
 {
     switch (m_state) {
         case SINKING:
@@ -97,17 +97,17 @@ int daObjDpBrock_c::Behavior()
     return 1;
 }
 
-int daObjDpBrock_c::Render()
+int daObjDpBrock_c::render()
 {
-    m_step_model.Render(0);
+    m_step_model.render(0);
     return 1;
 }
 
 int daObjDpBrock_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    g_dp_brock_model_file.Release();
-    g_dp_brock_collision_file.Release();
+    g_dp_brock_model_file.release();
+    g_dp_brock_collision_file.release();
     return 1;
 }
 
@@ -125,7 +125,7 @@ void daObjDpBrock_c::update_step_clsn_pos_and_rot()
     m_clsn_mat2.t.x = m_pos.x;
     m_clsn_mat2.t.y = m_pos.y;
     m_clsn_mat2.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat2, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat2, m_angle.y);
 }
 
 ModelFile g_dp_brock_model_file(ASSET_DP_BROCK_BMD);

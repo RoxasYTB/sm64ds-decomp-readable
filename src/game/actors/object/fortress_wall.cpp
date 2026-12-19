@@ -68,20 +68,20 @@ int daObjBk_Kabe_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_bk_kabe_files[m_variant].model->Release();
-    s_bk_kabe_files[m_variant].kcl->Release();
+    s_bk_kabe_files[m_variant].model->release();
+    s_bk_kabe_files[m_variant].kcl->release();
     return 1;
 }
 
-int daObjBk_Kabe_c::Render()
+int daObjBk_Kabe_c::render()
 {
     if (m_broken)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjBk_Kabe_c::Behavior()
+int daObjBk_Kabe_c::behavior()
 {
     if (is_actor_id(this, BREAKABLE_ACTOR) && m_broken) {
         if (m_mesh_collider.is_enabled())

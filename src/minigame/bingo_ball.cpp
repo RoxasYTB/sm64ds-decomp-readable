@@ -570,7 +570,7 @@ void cMgSmartball_wing_c::Update()
                 SMARTBALL_LAYER_MID
         );
     }
-    g_oam::Render(
+    g_oam::render(
             0,
             s_smartball_wing_sprites[0],
             (m_current.x >> 12) - SMARTBALL_WING_BLADE_DX,
@@ -582,7 +582,7 @@ void cMgSmartball_wing_c::Update()
             (unsigned short)(short)(-DEG(90) - m_angle),
             -1
     );
-    g_oam::Render(
+    g_oam::render(
             0,
             s_smartball_wing_sprites[0],
             (m_current.x >> 12) + SMARTBALL_WING_BLADE_DX,
@@ -594,7 +594,7 @@ void cMgSmartball_wing_c::Update()
             (unsigned short)(short)(m_angle - DEG(90)),
             -1
     );
-    g_oam::Render(
+    g_oam::render(
             0,
             s_smartball_wing_sprites[1],
             (m_current.x >> 12) - SMARTBALL_WING_BLADE_DX,
@@ -606,7 +606,7 @@ void cMgSmartball_wing_c::Update()
             (unsigned short)(short)(-DEG(90) - m_angle),
             -1
     );
-    g_oam::Render(
+    g_oam::render(
             0,
             s_smartball_wing_sprites[1],
             (m_current.x >> 12) + SMARTBALL_WING_BLADE_DX,
@@ -4130,8 +4130,8 @@ void dScMgSmartball_c::update_scores()
         int* score = ((dScMgSmartball_c*)(o + i * 4))->m_popup_score;
         int* delay = ((dScMgSmartball_c*)(o + i * 4))->m_popup_delay;
         dScMgSmartball_c* popup = (dScMgSmartball_c*)(o + i * 8);
-        int* posX = &popup->m_popup_pos[0].x;
-        int* posY = &popup->m_popup_pos[0].y;
+        int* pos_x = &popup->m_popup_pos[0].x;
+        int* pos_y = &popup->m_popup_pos[0].y;
         int* multiplier = ((dScMgSmartball_c*)(o + i * 4))->m_popup_multiplier;
         int* age = ((dScMgSmartball_c*)(o + i * 4))->m_popup_age;
         if (*score > 0) {
@@ -4139,17 +4139,17 @@ void dScMgSmartball_c::update_scores()
                 *delay -= 1;
                 if (*delay <= 0) {
                     Vector2 pos;
-                    pos.x = *posX;
-                    pos.y = *posY;
+                    pos.x = *pos_x;
+                    pos.y = *pos_y;
                     emit_score(&pos, *score, 0, *multiplier);
                     continue;
                 }
             }
             *age += 1;
             if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
-                *posY -= FX32_ONE;
+                *pos_y -= FX32_ONE;
             else
-                *posY -= FX32_CONST(0.5);
+                *pos_y -= FX32_CONST(0.5);
             if (*age > SMARTBALL_POPUP_FRAMES) {
                 *score = 0;
                 *age = 0;
@@ -4911,7 +4911,7 @@ void dScMgSmartball_c::spawn_objects()
 #pragma push
 #pragma opt_strength_reduction off
 
-s32 dScMgSmartball_c::Render()
+s32 dScMgSmartball_c::render()
 {
     char* g = (char*)this;
     int col;
@@ -5355,7 +5355,7 @@ s32 dScMgSmartball_c::Render()
 #pragma push
 #pragma opt_strength_reduction off
 
-s32 dScMgSmartball_c::Behavior()
+s32 dScMgSmartball_c::behavior()
 {
     Vector2 vec;
 

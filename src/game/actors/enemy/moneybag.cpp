@@ -217,7 +217,7 @@ void daGmch_c::check_player_contact()
         hurt_pos.x = m_pos.x;
         hurt_pos.y = m_pos.y;
         hurt_pos.z = m_pos.z;
-        player->Hurt(hurt_pos, 2, FX32_CONST(12), 1, 0, 1);
+        player->hurt(hurt_pos, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -293,7 +293,7 @@ void daGmch_c::update_draw_matrices()
 int daGmch_c::update_state8()
 {
     m_angle.x = m_angle.x - DEG(22.5);
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_c);
     m_with_mesh_clsn.update_discrete_no_lava2_veneer();
     if (m_with_mesh_clsn.just_hit_ground() != 0 || dec_if_above0_byte(&m_timer) == 0) {
@@ -441,7 +441,7 @@ int daGmch_c::update_state5()
         approach_linear(m_angle.y, vec3_horz_angle(&m_pos, &m_spawn_pos), DEG(3.845));
         m_prev_angle.y = m_angle.y;
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_c);
     apply_slope_to_vert_speed(&m_with_mesh_clsn);
     check_player_contact();
@@ -466,8 +466,8 @@ int daGmch_c::enter_state5()
 
 int daGmch_c::update_state4()
 {
-    m_anm_model.Advance();
-    if (m_anm_model.Finished()) {
+    m_anm_model.advance();
+    if (m_anm_model.finished()) {
         m_flags |= MFLAG_CLIP_BEHAVIOR;
         set_state(m_next_state);
     }
@@ -506,7 +506,7 @@ int daGmch_c::update_state3()
             }
             break;
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_c);
     apply_slope_to_vert_speed(&m_with_mesh_clsn);
     check_player_contact();
@@ -533,10 +533,10 @@ int daGmch_c::enter_state3()
 
 int daGmch_c::update_state2()
 {
-    if (m_anm_model.Finished()) {
+    if (m_anm_model.finished()) {
         set_state(m_next_state);
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     check_player_contact();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
@@ -561,7 +561,7 @@ int daGmch_c::update_state1()
     update_pos(&md_cc_ac_c);
     apply_slope_to_vert_speed(&m_with_mesh_clsn);
     check_player_contact();
-    m_anm_model.Advance();
+    m_anm_model.advance();
     if (dec_if_above0_byte(&m_timer) == 0) {
         choose_next_state();
     }
@@ -588,7 +588,7 @@ int daGmch_c::update_state0()
     switch (m_phase) {
         case GMCH_HIDDEN_PHASE_SINK:
             if (approach_linear2(m_state, GMCH_SUNK_LEVEL, GMCH_FADE_STEP) != 0) {
-                md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0);
+                md_cc_ac_c.init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0);
                 m_flags &= ~GMCH_FLAGS_BASE;
                 m_phase++;
             }
@@ -602,7 +602,7 @@ int daGmch_c::update_state0()
             break;
         case GMCH_HIDDEN_PHASE_RISE:
             if (approach_linear2(m_state, GMCH_OPACITY_FULL, GMCH_FADE_STEP) != 0) {
-                md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
+                md_cc_ac_c.init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
                 set_state(GMCH_STATE_HOP);
             }
             break;
@@ -654,9 +654,9 @@ int daGmch_c::cleanup_resources()
 {
     extern ModelFile g_gamaguchi_model_file;
 
-    g_gamaguchi_model_file.Release();
+    g_gamaguchi_model_file.release();
     for (int i = 0; i < GMCH_NUM_ANIMS; i++) {
-        s_gamaguchi_animation_files[i]->Release();
+        s_gamaguchi_animation_files[i]->release();
     }
     return 1;
 }
@@ -664,21 +664,21 @@ int daGmch_c::cleanup_resources()
 void daGmch_c::on_pending_destroy()
 { }
 
-int daGmch_c::Render()
+int daGmch_c::render()
 {
     bool in_mouth = m_flags & MFLAG_YOSHI_MOUTH_B;
     if (in_mouth != 0)
         return 1;
     if (m_state > 1) {
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     }
     if (m_state <= GMCH_OPACITY_FULL) {
-        m_model.Render(0);
+        m_model.render(0);
     }
     return 1;
 }
 
-int daGmch_c::Behavior()
+int daGmch_c::behavior()
 {
     call_state_update();
     make_vanish_luigi_work(md_cc_ac_c);
@@ -705,8 +705,8 @@ int daGmch_c::init_resources()
         dExtFrameCtrl_c::load_file(*s_gamaguchi_animation_files[i]);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
-    m_with_mesh_clsn.Init(this, FX32_CONST(75), FX32_CONST(75), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
+    m_with_mesh_clsn.init(this, FX32_CONST(75), FX32_CONST(75), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
     set_state(GMCH_STATE_HIDDEN);
     m_vert_accel = -FX32_CONST(2);

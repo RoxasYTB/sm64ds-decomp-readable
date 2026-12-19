@@ -23,7 +23,7 @@ int daObjFlMaruta_c::cleanup_resources()
     return this->cleanup_resources_from((ResourceDescriptor*)&s_fl_maruta_resources);
 }
 
-int daObjFlMaruta_c::Behavior()
+int daObjFlMaruta_c::behavior()
 {
     m_mesh_collider.set_clip_radius(FX32_CONST(1280));
     return this->update_rolling(s_fl_maruta_max_roll_distance) & 0xff;

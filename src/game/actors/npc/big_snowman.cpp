@@ -58,7 +58,7 @@ s32 daBgSnwmn_c::init_resources()
     if (m_shadow.init_cylinder() == 0)
         return 0;
 
-    m_cyl_clsn.Init(
+    m_cyl_clsn.init(
             this,
             s_big_snowman_body_offset,
             FX32_CONST(195),
@@ -87,20 +87,20 @@ s32 daBgSnwmn_c::init_resources()
     return 1;
 }
 
-s32 daBgSnwmn_c::Behavior()
+s32 daBgSnwmn_c::behavior()
 {
-    m_tex_seq.Advance();
+    m_tex_seq.advance();
     m_cyl_clsn.set_pos_relative_to_actor(s_big_snowman_body_offset);
     m_cyl_clsn.clear();
     m_cyl_clsn.Update();
     return 1;
 }
 
-s32 daBgSnwmn_c::Render()
+s32 daBgSnwmn_c::render()
 {
     m_tex_seq.Update(m_model1.data);
-    m_model1.Render(&m_scale);
-    m_model2.Render(&m_scale);
+    m_model1.render(&m_scale);
+    m_model2.render(&m_scale);
     return 1;
 }
 
@@ -109,9 +109,9 @@ void daBgSnwmn_c::on_pending_destroy()
 
 s32 daBgSnwmn_c::cleanup_resources()
 {
-    gda_bg_snwmn_big_snowman_head_model_file.Release();
-    gda_bg_snwmn_big_snowman_body_model_file.Release();
-    gda_bg_snwmn_big_snowman_smile_texture_sequence_file.Release();
+    gda_bg_snwmn_big_snowman_head_model_file.release();
+    gda_bg_snwmn_big_snowman_body_model_file.release();
+    gda_bg_snwmn_big_snowman_smile_texture_sequence_file.release();
     return 1;
 }
 

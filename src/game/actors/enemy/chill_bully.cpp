@@ -37,7 +37,7 @@ int daIDonketu_c::init_resources()
     return r;
 }
 
-int daIDonketu_c::Behavior()
+int daIDonketu_c::behavior()
 {
     int r = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, I_DONKETU_KILL_MODE);
     if (r != 0) {

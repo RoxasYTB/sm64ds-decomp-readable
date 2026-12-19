@@ -92,20 +92,20 @@ s32 daObjBkKillerdai_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_bk_killer_dai_files.model->Release();
-    s_bk_killer_dai_files.collision->Release();
-    g_killer_body_model_file.Release();
-    g_killer_face_model_file.Release();
+    s_bk_killer_dai_files.model->release();
+    s_bk_killer_dai_files.collision->release();
+    g_killer_body_model_file.release();
+    g_killer_face_model_file.release();
     return 1;
 }
 
-s32 daObjBkKillerdai_c::Render()
+s32 daObjBkKillerdai_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjBkKillerdai_c::Behavior()
+s32 daObjBkKillerdai_c::behavior()
 {
     if (update_kill_by_mega_char(DEG(45), 0, 0, FX32_CONST(200)))
         return 1;

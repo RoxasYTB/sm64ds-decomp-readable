@@ -27,7 +27,7 @@ int daChRoom_c::init_resources()
     return 1;
 }
 
-int daChRoom_c::Behavior()
+int daChRoom_c::behavior()
 {
     dActor_c* player;
     Vector3 delta;
@@ -57,7 +57,7 @@ int daChRoom_c::Behavior()
     return 1;
 }
 
-int daChRoom_c::Render()
+int daChRoom_c::render()
 {
     return 1;
 }

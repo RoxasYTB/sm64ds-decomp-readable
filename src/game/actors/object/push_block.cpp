@@ -50,7 +50,7 @@ int daObjPushblock_c::init_resources()
 
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
-    m_with_mesh_clsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
 
     v.x = m_pos.x;
     v.y = m_pos.y;
@@ -67,7 +67,7 @@ int daObjPushblock_c::init_resources()
     return 1;
 }
 
-int daObjPushblock_c::Behavior()
+int daObjPushblock_c::behavior()
 {
     Vector3 v;
     Vector3 dst;
@@ -137,9 +137,9 @@ int daObjPushblock_c::Behavior()
     return 1;
 }
 
-int daObjPushblock_c::Render()
+int daObjPushblock_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -148,8 +148,8 @@ int daObjPushblock_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_obj_pushblock_model_file.Release();
-    g_obj_pushblock_collision_file.Release();
+    g_obj_pushblock_model_file.release();
+    g_obj_pushblock_collision_file.release();
     return 1;
 }
 

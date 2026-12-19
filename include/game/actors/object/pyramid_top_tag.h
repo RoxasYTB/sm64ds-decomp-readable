@@ -10,7 +10,7 @@ struct daObjDlPyramidDummy_c : dActor_c {
 
     virtual ~daObjDlPyramidDummy_c();
     virtual s32 init_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 };
 
 typedef char DaObjDlPyramidDummyCSizeMustBe0x10c[sizeof(daObjDlPyramidDummy_c) == 0x10c ? 1 : -1];

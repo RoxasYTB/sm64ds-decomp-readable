@@ -24,8 +24,8 @@ struct SnowmanBreathParticle {
     void HitPlayer();
     void check_snowman();
     void update_position();
-    void Render();
-    void Behavior();
+    void render();
+    void behavior();
     int try_spawn(daPly_c& player);
 };
 
@@ -47,8 +47,8 @@ struct daSnmBth_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     int is_player_in_range();

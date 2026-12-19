@@ -30,8 +30,8 @@ struct daBbl_c : dEnemyBase_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
     virtual s32 on_yoshi_try_eat();
 

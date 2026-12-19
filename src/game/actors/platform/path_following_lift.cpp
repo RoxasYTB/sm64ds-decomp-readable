@@ -83,7 +83,7 @@ static inline int IsVsMode(void)
     return g_game_mode == GAME_MODE_VS;
 }
 
-int daObjPathLift_c::Behavior()
+int daObjPathLift_c::behavior()
 {
     update_path_models();
     base_behavior();
@@ -108,7 +108,7 @@ int daObjPathLift_c::Behavior()
     return 1;
 }
 
-int daObjPathLift_c::Render()
+int daObjPathLift_c::render()
 {
     unsigned short h = m_wait_timer;
     if (h < OBJ_PATH_LIFT_BLINK_FRAMES) {
@@ -116,7 +116,7 @@ int daObjPathLift_c::Render()
             return 1;
     }
     render_path_models();
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -125,9 +125,9 @@ int daObjPathLift_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_kokuten_model_file.Release();
-    g_obj_pathlift_model_file.Release();
-    g_obj_pathlift_collision_file.Release();
+    g_kokuten_model_file.release();
+    g_obj_pathlift_model_file.release();
+    g_obj_pathlift_collision_file.release();
     return 1;
 }
 

@@ -35,8 +35,8 @@
 typedef void (dPathLiftActor_c::*path_lift_state_fn)();
 
 struct PathLiftState {
-    path_lift_state_fn init;
-    path_lift_state_fn behavior;
+    path_lift_state_fn m_init_slot;
+    path_lift_state_fn m_behavior_slot;
     const char* name;
 };
 
@@ -261,13 +261,13 @@ void dPathLiftActor_c::set_state(int state)
 {
     m_state = state;
     int next = m_state;
-    (this->*s_path_lift_states[next].init)();
+    (this->*s_path_lift_states[next].m_init_slot)();
 }
 
 void dPathLiftActor_c::base_behavior()
 {
     PathLiftState& state = s_path_lift_states[m_state];
-    (this->*state.behavior)();
+    (this->*state.m_behavior_slot)();
     m_after_clsn_ran = 0;
 }
 
@@ -321,7 +321,7 @@ void dPathLiftActor_c::render_path_models()
         return;
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++) {
         VecFx32 local = s_path_model_scale;
-        m_models[i].Render(&local);
+        m_models[i].render(&local);
     }
 }
 

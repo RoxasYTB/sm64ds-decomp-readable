@@ -23,13 +23,13 @@ struct g_oam {
     static u8 get_obj_height(int shape, int size_bits);
     static u32 enable_sub_oam(OamTmp*);
     static void Flush();
-    static void Load();
-    static void Reset();
+    static void load();
+    static void reset();
 
     static int load_affine_params(OamAttr* attr, int* count, Matrix2x2* mtx);
-    static void Render(bool draw, OamAttr* obj, int x, int y, int palette, int priority, Matrix2x2* mtx);
-    static void Render(bool, OamAttr*, int, int, int, int, int, int, int, int);
-    static OamAttr* Render(bool, OamAttr*, int, int, int, int, int, int);
+    static void render(bool draw, OamAttr* obj, int x, int y, int palette, int priority, Matrix2x2* mtx);
+    static void render(bool, OamAttr*, int, int, int, int, int, int, int, int);
+    static OamAttr* render(bool, OamAttr*, int, int, int, int, int, int);
     static void render_sub(OamAttr* data, s32 x, s32 y);
     static void render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority);
 

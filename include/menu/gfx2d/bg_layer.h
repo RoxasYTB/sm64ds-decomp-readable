@@ -21,7 +21,7 @@ typedef struct Ov007BgLayer {
     struct Ov007BgLayer* next;
     struct Ov007BgLayer* prev;
 #ifdef __cplusplus
-    void Reset();
+    void reset();
     void scroll(int x, int y, u16 tile);
     void upload(int engines);
 #endif

@@ -28,7 +28,7 @@ int daObjHmMaruta_c::init_resources()
     return this->init_resources_from(&s_hm_maruta_resources);
 }
 
-int daObjHmMaruta_c::Behavior()
+int daObjHmMaruta_c::behavior()
 {
     return this->update_rolling(&s_hm_maruta_max_roll_distance);
 }

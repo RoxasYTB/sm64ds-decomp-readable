@@ -17,7 +17,7 @@ struct daObjCloset_c : dActor_c {
     virtual ~daObjCloset_c();
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 };
 
 typedef char DaObjClosetCSizeMustBe0x21c[sizeof(daObjCloset_c) == 0x21c ? 1 : -1];

@@ -9,7 +9,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daSanbo_c : dActor_c {
-    typedef int (daSanbo_c::*StateFunc)();
+    typedef int (daSanbo_c::*state_func)();
 
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
@@ -20,7 +20,7 @@ struct daSanbo_c : dActor_c {
     Vector3 m_root_pos;
 
     Vector3 m_offset;
-    StateFunc* m_state_functions;
+    state_func* m_state_functions;
     dActor_c* m_hit_actor;
 
     s32 m_state;
@@ -47,10 +47,10 @@ struct daSanbo_c : dActor_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual int on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
     void on_pending_destroy();
 
     daSanbo_c* get_head();

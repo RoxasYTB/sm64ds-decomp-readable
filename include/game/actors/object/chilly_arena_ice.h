@@ -24,10 +24,10 @@ struct daObjEwbIce_c : dBgActor_c {
 
     virtual void kill();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     int state_settled_update();
     int state_settled_enter();

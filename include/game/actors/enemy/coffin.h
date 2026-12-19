@@ -15,8 +15,8 @@ struct daObjCasket_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void update_model_transform();
     void st_stand_up_main();

@@ -33,8 +33,8 @@ struct daKpaFire_c : dEnemyBase_c {
 
     int init_resources();
     int cleanup_resources();
-    int Render();
-    int Behavior();
+    int render();
+    int behavior();
 
     void update_shadow();
     void update_ride_mouth();

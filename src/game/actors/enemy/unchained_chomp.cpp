@@ -188,7 +188,7 @@ void daWanwan2_c::check_chomp_contact()
         pos.x = this->m_pos.x;
         pos.y = this->m_pos.y;
         pos.z = this->m_pos.z;
-        other->Hurt(pos, WANWAN2_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+        other->hurt(pos, WANWAN2_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -365,7 +365,7 @@ void daWanwan2_c::update_chain()
 int wanwan2_execute_walk(daWanwan2_c* c)
 {
     c->m_anm_model.speed = FX32_ONE;
-    c->m_anm_model.Advance();
+    c->m_anm_model.advance();
     c->update_chain();
     c->check_chomp_contact();
     c->update_chain_end_actor();
@@ -417,11 +417,11 @@ void daWanwan2_c::update_body_and_link_matrices()
 
 int daWanwan2_c::cleanup_resources()
 {
-    g_star_box_model_file.Release();
-    g_wanwan2_model_file.Release();
-    g_wanwan2_chain_model_file.Release();
-    g_wanwan2_wait_animation_file.Release();
-    g_wanwan2_attack_animation_file.Release();
+    g_star_box_model_file.release();
+    g_wanwan2_model_file.release();
+    g_wanwan2_chain_model_file.release();
+    g_wanwan2_wait_animation_file.release();
+    g_wanwan2_attack_animation_file.release();
     unload_silver_star_and_number();
     return 1;
 }
@@ -429,15 +429,15 @@ int daWanwan2_c::cleanup_resources()
 void daWanwan2_c::on_pending_destroy()
 { }
 
-int daWanwan2_c::Render()
+int daWanwan2_c::render()
 {
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     for (int i = 0; i < WANWAN2_NUM_LINKS - 1; i++)
-        m_models[i].Render(0);
+        m_models[i].render(0);
     return 1;
 }
 
-int daWanwan2_c::Behavior()
+int daWanwan2_c::behavior()
 {
     dec_if_above0_short(&m_coin_timer);
     dec_if_above0_short(&m_mute_sound_timer);
@@ -574,7 +574,7 @@ int daWanwan2_c::init_resources()
         offset.x = s_contact_body_offset[0];
         offset.y = s_contact_body_offset[1];
         offset.z = s_contact_body_offset[2];
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this,
                 offset,
                 FX32_CONST(170),

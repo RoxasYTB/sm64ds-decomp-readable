@@ -50,7 +50,7 @@ void dCapEnemy_c::unload_cap_model()
     s32 idx = m_cap_id & CAP_ID_MASK;
     if (idx >= CAP_ID_NONE)
         return;
-    g_cap_model_files[idx]->Release();
+    g_cap_model_files[idx]->release();
 }
 
 int dCapEnemy_c::add_cap(unsigned int param)
@@ -75,7 +75,7 @@ int dCapEnemy_c::add_cap(unsigned int param)
     int ok = m_model.set_file(file, 1, -1);
     if (ok == 0) {
         m_cap_id = CAP_ID_NONE;
-        g_cap_model_files[m_cap_id]->Release();
+        g_cap_model_files[m_cap_id]->release();
         return;
     }
 
@@ -121,7 +121,7 @@ void dCapEnemy_c::render_cap_model(const Vector3* v)
 {
     if (m_cap_id >= CAP_ID_NONE)
         return;
-    m_model.Render(v);
+    m_model.render(v);
 }
 
 struct dActor_c* dCapEnemy_c::release_cap(const Vector3& v)

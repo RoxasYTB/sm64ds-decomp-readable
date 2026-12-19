@@ -153,18 +153,18 @@ int daPgRcer_c::init_resources()
         return 0;
 
     if (NumStars() == PG_RCER_TOTAL_STARS) {
-        md_cc_ac_c.Init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        md_cc_ac_c.init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         m_scale.x = PG_RCER_MODEL_SCALE;
         m_scale.y = FX32_ONE;
         m_scale.z = PG_RCER_MODEL_SCALE;
-        m_with_mesh_clsn.Init(this, FX32_CONST(208), FX32_CONST(208), 0, 0);
+        m_with_mesh_clsn.init(this, FX32_CONST(208), FX32_CONST(208), 0, 0);
         set_ranges(FX32_CONST(240), FX32_CONST(240), FX32_CONST(7200), FX32_CONST(7200));
     } else {
-        md_cc_ac_c.Init(this, FX32_CONST(130), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        md_cc_ac_c.init(this, FX32_CONST(130), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         m_scale.x = FX32_ONE;
         m_scale.y = FX32_ONE;
         m_scale.z = FX32_ONE;
-        m_with_mesh_clsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
+        m_with_mesh_clsn.init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     }
 
     m_star_slot = track_star(
@@ -179,21 +179,21 @@ int daPgRcer_c::init_resources()
     return 1;
 }
 
-int daPgRcer_c::Behavior()
+int daPgRcer_c::behavior()
 {
     call_state_behavior();
-    m_anm_model.dExtFrameCtrl_c::Advance();
-    m_texture_sequence.Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
+    m_texture_sequence.advance();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     update_model_matrix();
     return 1;
 }
 
-int daPgRcer_c::Render()
+int daPgRcer_c::render()
 {
     m_texture_sequence.Update(m_anm_model.data);
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
@@ -202,11 +202,11 @@ void daPgRcer_c::on_pending_destroy()
 
 int daPgRcer_c::cleanup_resources()
 {
-    g_ov019_penguin_model_file.Release();
+    g_ov019_penguin_model_file.release();
     for (int i = 0; i < PG_RCER_NUM_ANIM_FILES; i++)
-        s_pg_rcer_anim_files[i]->Release();
+        s_pg_rcer_anim_files[i]->release();
     for (int i = 0; i < PG_RCER_NUM_MODEL_FILES; i++)
-        s_pg_rcer_model_files[i]->Release();
+        s_pg_rcer_model_files[i]->release();
     return 1;
 }
 
@@ -218,13 +218,13 @@ void daPgRcer_c::set_state(int state)
 
 void daPgRcer_c::call_state_init()
 {
-    da_pg_rcer_state_method* p = &m_state_desc->init;
+    da_pg_rcer_state_method* p = &m_state_desc->m_init_slot;
     (this->**p)();
 }
 
 void daPgRcer_c::call_state_behavior()
 {
-    da_pg_rcer_state_method* p = &m_state_desc->behavior;
+    da_pg_rcer_state_method* p = &m_state_desc->m_behavior_slot;
     (this->**p)();
 }
 
@@ -346,7 +346,7 @@ int daPgRcer_c::state_prepare_for_race()
             }
             break;
         case PREPARE_STEP_WAIT_ANIM:
-            if (m_anm_model.dExtFrameCtrl_c::Finished() != 0) {
+            if (m_anm_model.dExtFrameCtrl_c::finished() != 0) {
                 m_anm_model.set_anim(
                         (BCAFile*)g_ov019_penguin_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
                 );
@@ -383,7 +383,7 @@ int daPgRcer_c::state_race()
             if (follow_path()) {
                 advance_path_node();
             }
-            if (m_anm_model.dExtFrameCtrl_c::Finished()) {
+            if (m_anm_model.dExtFrameCtrl_c::finished()) {
                 m_anm_model.set_anim(
                         (BCAFile*)g_penguin_slider_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
                 );
@@ -476,7 +476,7 @@ int daPgRcer_c::state_race()
             break;
 
         case RACE_STEP_STAND_UP:
-            if (m_anm_model.dExtFrameCtrl_c::Finished()) {
+            if (m_anm_model.dExtFrameCtrl_c::finished()) {
                 set_state(STATE_FINISH_RACE);
             }
             break;

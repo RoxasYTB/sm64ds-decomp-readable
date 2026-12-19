@@ -444,7 +444,7 @@ void daOnms_c::sync_collider_to_model()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 void daOnms_c::update_model_mtx()
@@ -465,20 +465,20 @@ void daOnms_c::update_model_mtx()
 
 int daOnms_c::cleanup_resources()
 {
-    g_onimasu_model_file.Release();
-    g_onimasu_collision_file.Release();
+    g_onimasu_model_file.release();
+    g_onimasu_collision_file.release();
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     return 1;
 }
 
-int daOnms_c::Render()
+int daOnms_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daOnms_c::Behavior()
+int daOnms_c::behavior()
 {
     m_tumbling = 1;
     m_roll_done = 0;
@@ -520,7 +520,7 @@ int daOnms_c::init_resources()
     f = dExtSimpleModel_c::load_file(g_onimasu_model_file);
     m_model.set_file((BMDFile*)f, 1, -1);
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(250), 0, 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(250), 0, 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
 
     m_move_kind = param1 & ONMS_MOVE_KIND_PARAM_MASK;
@@ -563,7 +563,7 @@ int daOnms_c::init_resources()
         offset.x = 0;
         offset.y = -FX32_CONST(250);
         offset.z = 0;
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this, offset, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_MOVEMENT, ONMS_VULN_FLAGS
         );
     }

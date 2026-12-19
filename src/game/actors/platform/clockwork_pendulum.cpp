@@ -73,7 +73,7 @@ int daObjCtMecha03_c::init_resources()
     return 1;
 }
 
-int daObjCtMecha03_c::Behavior()
+int daObjCtMecha03_c::behavior()
 {
     if (g_level_entry_band != CLOCK_SETTING_STOPPED) {
         if (m_sound_timer != 0) {
@@ -116,9 +116,9 @@ int daObjCtMecha03_c::Behavior()
     return 1;
 }
 
-int daObjCtMecha03_c::Render()
+int daObjCtMecha03_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -126,8 +126,8 @@ int daObjCtMecha03_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_ct_mecha_obj03_model_file.Release();
-    g_ct_mecha_obj03_collision_file.Release();
+    g_ct_mecha_obj03_model_file.release();
+    g_ct_mecha_obj03_collision_file.release();
     return 1;
 }
 

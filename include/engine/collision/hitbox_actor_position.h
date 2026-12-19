@@ -13,7 +13,7 @@ struct dCcAcPos_c : dCcAc_c {
 
     dCcAcPos_c();
 
-    void Init(dActor_c* actor, const Vector3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
+    void init(dActor_c* actor, const Vector3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
     void set_pos_relative_to_actor(const Vector3& offset);
 };
 

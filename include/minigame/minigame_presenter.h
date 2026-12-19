@@ -13,7 +13,7 @@ struct Presenter {
     Presenter();
     ~Presenter();
 
-    int Load();
+    int load();
     void track_stylus();
     void Update();
     void Draw();

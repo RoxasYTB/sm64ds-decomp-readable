@@ -36,19 +36,19 @@ s32 daObjDorifu_c::cleanup_resources(DaObjDorifuResources* resources)
     for (s32 i = 0; i < OBJ_DORIFU_NUM_PLANK_CLSN; ++i) {
         if (m_plank_clsn[i].is_enabled())
             m_plank_clsn[i].disable();
-        resources[i].model_file->Release();
-        resources[i].clsn_file->Release();
+        resources[i].model_file->release();
+        resources[i].clsn_file->release();
     }
     return 1;
 }
 
-s32 daObjDorifu_c::Render()
+s32 daObjDorifu_c::render()
 {
-    m_plank_models[m_active_plank].Render(0);
+    m_plank_models[m_active_plank].render(0);
     return 1;
 }
 
-s32 daObjDorifu_c::Behavior()
+s32 daObjDorifu_c::behavior()
 {
     int i;
 

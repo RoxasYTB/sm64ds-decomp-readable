@@ -164,7 +164,7 @@ int daEykn_c::update_eye_anim()
             m_sub_state++;
         case BLINK_STEP_OPEN_1:
         case BLINK_STEP_OPEN_2:
-            if (m_texture_sequence.Finished() != 0) {
+            if (m_texture_sequence.finished() != 0) {
                 m_texture_sequence.set_file(
                         *(BTPFile*)g_eykn_open_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
                 );
@@ -173,13 +173,13 @@ int daEykn_c::update_eye_anim()
                 m_texture_sequence.curr_frame = 0;
                 m_sub_state++;
             }
-            m_texture_sequence.Advance();
+            m_texture_sequence.advance();
             return 0;
         case BLINK_STEP_WAIT_OPEN_1:
         case BLINK_STEP_WAIT_OPEN_2:
-            if (m_texture_sequence.Finished() != 0)
+            if (m_texture_sequence.finished() != 0)
                 m_sub_state++;
-            m_texture_sequence.Advance();
+            m_texture_sequence.advance();
             return 0;
         case BLINK_STEP_DONE:
             m_sub_state = BLINK_STEP_IDLE;
@@ -270,7 +270,7 @@ void daEykn_c::check_attacks()
     hv.x = m_pos.x;
     hv.y = m_pos.y;
     hv.z = m_pos.z;
-    f->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
+    f->hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daEykn_c::update_model_transform()
@@ -329,8 +329,8 @@ int daEykn_c::st_die_main()
             break;
         }
         case DIE_STEP_PLAY_ANIM:
-            m_anm_model.Advance();
-            if (m_anm_model.Finished() != 0) {
+            m_anm_model.advance();
+            if (m_anm_model.finished() != 0) {
                 m_sub_state++;
             }
             break;
@@ -577,7 +577,7 @@ void daEykn_c::run_state()
 
 void daEykn_c::run_state_init()
 {
-    (this->*m_state->init)();
+    (this->*m_state->m_init_slot)();
 }
 
 void daEykn_c::set_state(int state)
@@ -589,26 +589,26 @@ void daEykn_c::set_state(int state)
 s32 daEykn_c::cleanup_resources()
 {
     unload_blue_coin_model();
-    g_abuku_model_file.Release();
-    g_eykn_model_file.Release();
+    g_abuku_model_file.release();
+    g_eykn_model_file.release();
     for (s32 i = 0; i < EYKN_NUM_TEXTURE_SEQUENCES; ++i) {
-        g_eykn_texture_sequence_files[i]->Release();
+        g_eykn_texture_sequence_files[i]->release();
     }
-    g_eykn_death_animation_file_ptr->Release();
+    g_eykn_death_animation_file_ptr->release();
     return 1;
 }
 
 void daEykn_c::on_pending_destroy()
 { }
 
-int daEykn_c::Render()
+int daEykn_c::render()
 {
     m_texture_sequence.Update(m_anm_model.data);
-    m_anm_model.Render(&this->dActor_c::m_scale);
+    m_anm_model.render(&this->dActor_c::m_scale);
     return 1;
 }
 
-int daEykn_c::Behavior()
+int daEykn_c::behavior()
 {
     run_state();
     make_vanish_luigi_work_by_ptr(&md_cc_ac_pos_c);
@@ -647,7 +647,7 @@ s32 daEykn_c::init_resources()
         v.x = 0;
         v.y = -FX32_CONST(75);
         v.z = 0;
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this, v, FX32_CONST(85), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_EGG | DCC_FIRE
         );
         dActor_c::m_scale.x = FX32_ONE;
@@ -660,7 +660,7 @@ s32 daEykn_c::init_resources()
             v.x = 0;
             v.y = -FX32_CONST(150);
             v.z = 0;
-            md_cc_ac_pos_c.Init(
+            md_cc_ac_pos_c.init(
                     this, v, FX32_CONST(170), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
             );
             dActor_c::m_scale.x = FX32_CONST(2);

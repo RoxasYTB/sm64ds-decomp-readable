@@ -120,7 +120,7 @@ s32 daKpa3Bg_c::init_resources()
     return 1;
 }
 
-s32 daKpa3Bg_c::Behavior()
+s32 daKpa3Bg_c::behavior()
 {
     (this->*(s_kpa3_bg_states[m_state].pmf))();
     update_model_pos_and_rot_y();
@@ -129,17 +129,17 @@ s32 daKpa3Bg_c::Behavior()
     return 1;
 }
 
-s32 daKpa3Bg_c::Render()
+s32 daKpa3Bg_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daKpa3Bg_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    s_kpa3_bg_model_files[m_variant]->Release();
-    s_kpa3_bg_collision_files[m_variant]->Release();
+    s_kpa3_bg_model_files[m_variant]->release();
+    s_kpa3_bg_collision_files[m_variant]->release();
     return 1;
 }
 

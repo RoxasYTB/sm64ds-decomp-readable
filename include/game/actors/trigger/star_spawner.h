@@ -7,7 +7,7 @@
 struct daSCre_c : dActor_c {
     virtual ~daSCre_c()
     { }
-    virtual s32 Behavior();
+    virtual s32 behavior();
 };
 
 typedef char DaSCreCSizeMustBe0xd4[sizeof(daSCre_c) == 0xd4 ? 1 : -1];

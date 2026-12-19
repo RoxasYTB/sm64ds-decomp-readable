@@ -15,10 +15,10 @@ struct DaStarGateInfo {
 
 struct daStarGate_c : dActor_c {
     struct State {
-        typedef bool (daStarGate_c::*StateFunc)(daPly_c* player);
+        typedef bool (daStarGate_c::*state_func)(daPly_c* player);
 
-        StateFunc init;
-        StateFunc main;
+        state_func m_init_slot;
+        state_func main;
     };
 
     dExtCommonModel_c m_model;
@@ -31,8 +31,8 @@ struct daStarGate_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
 
     u32 get_param1() const;

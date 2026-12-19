@@ -7,7 +7,7 @@
 struct dMgCardObj_c {
     ~dMgCardObj_c();
 
-    virtual void Render();
+    virtual void render();
     virtual void Update();
     virtual s32 get_offscreen_y();
 
@@ -32,7 +32,7 @@ struct dMgCardObj_c {
 struct dMgDilarCardObj_c : dMgCardObj_c {
     ~dMgDilarCardObj_c();
 
-    virtual void Render();
+    virtual void render();
     virtual void Update();
     virtual s32 get_offscreen_y();
 };
@@ -46,8 +46,8 @@ struct dScMgCard_c : dScMgSingle3DBase_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
 

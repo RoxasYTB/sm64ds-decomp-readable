@@ -218,15 +218,15 @@ s32 daPicGate_c::cleanup_resources()
 void daPicGate_c::on_pending_destroy()
 { }
 
-s32 daPicGate_c::Render()
+s32 daPicGate_c::render()
 {
-    (this->*m_state->render)();
+    (this->*m_state->m_render_slot)();
     return 1;
 }
 
-s32 daPicGate_c::Behavior()
+s32 daPicGate_c::behavior()
 {
-    (this->*m_state->behavior)();
+    (this->*m_state->m_behavior_slot)();
     return 1;
 }
 
@@ -290,7 +290,7 @@ s32 daPicGate_c::init_resources()
     )this->load_texture((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK));
     m_wave_params = &s_default_wave;
     m_state = &s_states[(unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)];
-    (this->*m_state->init)();
+    (this->*m_state->m_init_slot)();
 
     {
         int width = ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;

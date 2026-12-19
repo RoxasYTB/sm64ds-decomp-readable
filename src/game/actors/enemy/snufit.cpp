@@ -87,9 +87,9 @@ int daYurei_Mucho_c::init_resources()
     dExtFrameCtrl_c::load_file(g_yurei_mucho_wait_anim_file);
     dExtFrameCtrl_c::load_file(g_yurei_mucho_attack_anim_file);
     m_terminal_velocity = -FX32_CONST(30);
-    md_cc_ac_c.Init(this, FX32_CONST(56), FX32_CONST(126), DCC_ENEMY, YUREI_MUCHO_HIT_MASK);
+    md_cc_ac_c.init(this, FX32_CONST(56), FX32_CONST(126), DCC_ENEMY, YUREI_MUCHO_HIT_MASK);
     m_angle.y = m_prev_angle.y;
-    m_with_mesh_clsn.Init(this, FX32_CONST(70), 0, 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(70), 0, 0, 0);
     m_coin_type = ENEMY_COIN_PLAIN;
     m_extra_coin_count = 1;
     m_home_pos.x = m_pos.x;
@@ -100,7 +100,7 @@ int daYurei_Mucho_c::init_resources()
     return 1;
 }
 
-int daYurei_Mucho_c::Behavior()
+int daYurei_Mucho_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_c.clear();
@@ -169,7 +169,7 @@ int daYurei_Mucho_c::Behavior()
             md_cc_ac_c.Update();
         }
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     return 1;
 }
 
@@ -178,11 +178,11 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daYurei_Mucho_c::Render()
+int daYurei_Mucho_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -191,10 +191,10 @@ void daYurei_Mucho_c::on_pending_destroy()
 
 int daYurei_Mucho_c::cleanup_resources()
 {
-    g_yurei_mucho_ball_model_file.Release();
-    g_yurei_mucho_model_file.Release();
-    g_yurei_mucho_wait_anim_file.Release();
-    g_yurei_mucho_attack_anim_file.Release();
+    g_yurei_mucho_ball_model_file.release();
+    g_yurei_mucho_model_file.release();
+    g_yurei_mucho_wait_anim_file.release();
+    g_yurei_mucho_attack_anim_file.release();
     return 1;
 }
 
@@ -385,7 +385,7 @@ int daYurei_Mucho_c::update_shoot()
         }
     }
 
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         if (pl != 0) {
             Vector3* dsrc = &pl->m_pos;
             shot_pos.x = dsrc->x;
@@ -510,7 +510,7 @@ void daYurei_Mucho_c::handle_collision()
     hv.x = m_pos.x;
     hv.y = m_pos.y;
     hv.z = m_pos.z;
-    p->Hurt(hv, YUREI_MUCHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    p->hurt(hv, YUREI_MUCHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 void daYurei_Mucho_c::kill_with_coins()

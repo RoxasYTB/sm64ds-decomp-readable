@@ -46,7 +46,7 @@ extern "C" SpawnInfo<daSCoin_c> g_profile_secret_coin = {
 
 s32 daSCoin_c::init_resources()
 {
-    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_c.init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mStarID = param1 & S_COIN_STAR_ID_PARAM_MASK;
     m_group_id = (param1 >> S_COIN_GROUP_ID_PARAM_SHIFT) & S_COIN_GROUP_ID_PARAM_MASK;
     m_group_role = 0;
@@ -57,7 +57,7 @@ s32 daSCoin_c::init_resources()
     return 1;
 }
 
-s32 daSCoin_c::Behavior()
+s32 daSCoin_c::behavior()
 {
     if (m_death_timer) {
         if (dec_if_above0_byte(&m_death_timer) == 0) {
@@ -100,7 +100,7 @@ s32 daSCoin_c::Behavior()
 
 s32 daSCoin_c::cleanup_resources()
 {
-    g_number_model_file.Release();
+    g_number_model_file.release();
     return 1;
 }
 

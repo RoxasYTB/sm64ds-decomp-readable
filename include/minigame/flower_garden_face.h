@@ -32,10 +32,10 @@ struct FlowerFace {
     FlowerFace();
     ~FlowerFace();
 
-    int Load();
+    int load();
     void Update();
     void Draw();
-    void Reset();
+    void reset();
     int is_idle();
     void play_idle();
     void play_petal_pulled();

@@ -38,7 +38,7 @@ struct dBgW_KcMbg : dBgW_Kc {
     dBgW_KcMbg();
 
     void set_file(KCLFile* file, const Matrix4x3& mat, fx32 scale, s16 ang_y, CLPSBlock& clps);
-    void Transform(const Matrix4x3& mat, s16 ang_y);
+    void transform(const Matrix4x3& mat, s16 ang_y);
 
     void world_to_local_position(const Vector3&, Vector3&);
     void local_to_world_position(const Vector3&, Vector3&);

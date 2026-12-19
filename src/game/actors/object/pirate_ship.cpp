@@ -79,7 +79,7 @@ int daObjKi_Fune_c::init_resources()
     return 1;
 }
 
-int daObjKi_Fune_c::Behavior()
+int daObjKi_Fune_c::behavior()
 {
     if (m_mesh_collider.is_enabled() == 0) {
         m_mesh_collider.Enable(this);
@@ -99,9 +99,9 @@ int daObjKi_Fune_c::Behavior()
     return 1;
 }
 
-int daObjKi_Fune_c::Render()
+int daObjKi_Fune_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -109,8 +109,8 @@ int daObjKi_Fune_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_ki_fune_model_files[m_model_index]->Release();
-    s_ki_fune_collision_files[m_model_index]->Release();
+    s_ki_fune_model_files[m_model_index]->release();
+    s_ki_fune_collision_files[m_model_index]->release();
     return 1;
 }
 

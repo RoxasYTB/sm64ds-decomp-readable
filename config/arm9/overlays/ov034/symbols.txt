@@ -29,8 +29,8 @@ _ZN12daHanachan_c18handle_player_hitsEv kind:function(arm,size=0x1ec) addr:0x021
 _ZN12daHanachan_c15update_segmentsEv kind:function(arm,size=0x178) addr:0x02112874
 _ZN12daHanachan_c21update_segment_modelsEv kind:function(arm,size=0x70) addr:0x021129ec
 _ZN12daHanachan_c17cleanup_resourcesEv kind:function(arm,size=0x98) addr:0x02112a5c
-_ZN12daHanachan_c6RenderEv kind:function(arm,size=0x68) addr:0x02112af4
-_ZN12daHanachan_c8BehaviorEv kind:function(arm,size=0x6e0) addr:0x02112b5c
+_ZN12daHanachan_c6renderEv kind:function(arm,size=0x68) addr:0x02112af4
+_ZN12daHanachan_c8behaviorEv kind:function(arm,size=0x6e0) addr:0x02112b5c
 _ZN12daHanachan_c14init_resourcesEv kind:function(arm,size=0x468) addr:0x0211323c
 _Z24da_hanachan_c_class_initv kind:function(arm,size=0x17c) addr:0x021136a4
 s_talk_message_ids kind:data(any) addr:0x02113820

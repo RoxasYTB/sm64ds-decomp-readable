@@ -116,7 +116,7 @@ int daObjTatefuda_c::init_resources()
     KCLFile* kf = dBgW_Kc::load_file(sign_post_clsn_file);
     m_mesh_collider.set_file(kf, m_clsn_mat, OBJ_TATEFUDA_CLSN_SCALE, m_angle.y, g_tatefuda_clps);
 
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(100),
             FX32_CONST(100),
@@ -134,13 +134,13 @@ int daObjTatefuda_c::init_resources()
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
 
     return 1;
 }
 
-int daObjTatefuda_c::Behavior()
+int daObjTatefuda_c::behavior()
 {
     struct Vector3 v;
     struct Vector3 vec, vec2;
@@ -217,7 +217,7 @@ int daObjTatefuda_c::Behavior()
             vec.z = z2;
             vec2 = vec;
             disappear_poof_dust_at(vec2);
-            Reset();
+            reset();
             return 1;
         }
         drop_shadow_scale_xyz(
@@ -255,7 +255,7 @@ int daObjTatefuda_c::Behavior()
     return 1;
 }
 
-int daObjTatefuda_c::Render()
+int daObjTatefuda_c::render()
 {
     if (m_hidden != 0)
         return 1;
@@ -266,7 +266,7 @@ int daObjTatefuda_c::Render()
             attach_to_holder();
         }
     }
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -275,8 +275,8 @@ int daObjTatefuda_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    sign_post_model_file.Release();
-    sign_post_clsn_file.Release();
+    sign_post_model_file.release();
+    sign_post_clsn_file.release();
     return 1;
 }
 
@@ -303,7 +303,7 @@ void daObjTatefuda_c::init_carried()
     m_horz_speed = 0;
 }
 
-void daObjTatefuda_c::Carried()
+void daObjTatefuda_c::carried()
 {
     int flags = m_flags;
     bool t;
@@ -369,7 +369,7 @@ void daObjTatefuda_c::Thrown()
                     vec.x = m_pos.x;
                     vec.y = m_pos.y;
                     vec.z = m_pos.z;
-                    found->Hurt(vec, 1, FX32_CONST(12), 1, 0, 1);
+                    found->hurt(vec, 1, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -385,7 +385,7 @@ void daObjTatefuda_c::Thrown()
     b = b != 0;
     if (b) {
         if (dist_to_c_player() > FX32_CONST(2000)) {
-            Reset();
+            reset();
         }
     }
 }
@@ -426,7 +426,7 @@ void daObjTatefuda_c::Dropped()
 void daObjTatefuda_c::init_idle()
 { }
 
-void daObjTatefuda_c::Idle()
+void daObjTatefuda_c::idle()
 {
     if (try_start_talk() != 0)
         return;
@@ -643,7 +643,7 @@ void daObjTatefuda_c::kill()
     dust_pos.z = pos.z;
     disappear_poof_dust_at(dust_pos);
     Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
-    Reset();
+    reset();
 }
 
 void daObjTatefuda_c::on_hit_by_mega_char(daPly_c& player)
@@ -758,7 +758,7 @@ void daObjTatefuda_c::update_shadow_matrix()
     m_shadow_mat.t.z = m_pos.z >> 3;
 }
 
-void daObjTatefuda_c::Reset()
+void daObjTatefuda_c::reset()
 {
     m_hidden = 1;
     m_respawn_delay = OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES;
@@ -777,7 +777,7 @@ void daObjTatefuda_c::Reset()
     update_shadow_matrix();
     set_state(STATE_IDLE);
     m_mega_knockback = 0;
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(100),
             FX32_CONST(100),
@@ -793,9 +793,9 @@ void daObjTatefuda_c::Reset()
 ModelFile sign_post_model_file(ASSET_OBJ_TATEFUDA_BMD);
 ClsnFile sign_post_clsn_file(ASSET_OBJ_TATEFUDA_KCL);
 Entry s_tatefuda_states[5] = {
-    { &daObjTatefuda_c::init_idle, &daObjTatefuda_c::Idle },
+    { &daObjTatefuda_c::init_idle, &daObjTatefuda_c::idle },
     { &daObjTatefuda_c::init_talk, &daObjTatefuda_c::Talk },
-    { &daObjTatefuda_c::init_carried, &daObjTatefuda_c::Carried },
+    { &daObjTatefuda_c::init_carried, &daObjTatefuda_c::carried },
     { &daObjTatefuda_c::init_thrown, &daObjTatefuda_c::Thrown },
     { &daObjTatefuda_c::init_dropped, &daObjTatefuda_c::Dropped },
 };

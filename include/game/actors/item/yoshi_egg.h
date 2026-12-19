@@ -97,10 +97,10 @@ struct daYegg_c : dEnemyBase_c {
     void update_model_matrix();
     int find_target(int a1, int best);
     int handle_cylinder_hit();
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 };
 
 typedef char DaYeggCSizeMustBe0x42c[sizeof(daYegg_c) == 0x42c ? 1 : -1];

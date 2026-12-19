@@ -16,22 +16,22 @@ struct daObjTbox_c : dActor_c {
     s8 m_tracked_star_id;
     u8 m_pad176[0x2];
 
-    typedef void (daObjTbox_c::*StateFunc)();
+    typedef void (daObjTbox_c::*state_func)();
 
     virtual ~daObjTbox_c()
     { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     void init_state0();
-    void State0();
+    void state0();
     void init_state1();
-    void State1();
+    void state1();
     void init_state2();
-    void State2();
+    void state2();
 
     void update_model_transform();
     void set_state(s32 state);

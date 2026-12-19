@@ -31,7 +31,7 @@ int daObjWanwanShutter_c::init_resources()
     return 1;
 }
 
-int daObjWanwanShutter_c::Behavior()
+int daObjWanwanShutter_c::behavior()
 {
     if (m_disabled != 0)
         return 1;
@@ -39,11 +39,11 @@ int daObjWanwanShutter_c::Behavior()
     return 1;
 }
 
-int daObjWanwanShutter_c::Render()
+int daObjWanwanShutter_c::render()
 {
     if (m_disabled != 0)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -51,8 +51,8 @@ int daObjWanwanShutter_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_b_wan_shutter_model_file.Release();
-    g_b_wan_shutter_collision_file.Release();
+    g_b_wan_shutter_model_file.release();
+    g_b_wan_shutter_collision_file.release();
     return 1;
 }
 

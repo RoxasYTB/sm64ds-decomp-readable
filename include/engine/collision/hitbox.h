@@ -46,7 +46,7 @@ struct dCc_c {
 
     dCc_c();
 
-    void Init(fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
+    void init(fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
     void clear();
 
     void unlink();

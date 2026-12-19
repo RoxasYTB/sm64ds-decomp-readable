@@ -26,10 +26,10 @@ struct daHuwa_c : dEnemyBase_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void kill_with_coins();
     void handle_cylinder_hit();

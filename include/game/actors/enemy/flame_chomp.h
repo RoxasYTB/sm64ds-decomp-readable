@@ -11,8 +11,8 @@ struct daKrpa_c;
 typedef void (daKrpa_c::*da_krpa_state_method)();
 
 struct DaKrpaState {
-    da_krpa_state_method init;
-    da_krpa_state_method behavior;
+    da_krpa_state_method m_init_slot;
+    da_krpa_state_method m_behavior_slot;
 };
 
 typedef char DaKrpaStateSizeMustBe0x10[sizeof(DaKrpaState) == 0x10 ? 1 : -1];
@@ -49,8 +49,8 @@ struct daKrpa_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
     virtual int on_yoshi_try_eat();
 

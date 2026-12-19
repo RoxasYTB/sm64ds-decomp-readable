@@ -115,7 +115,7 @@ int daObjFl_Puzzle_c::init_resources()
     return 1;
 }
 
-s32 daObjFl_Coin_c::Behavior()
+s32 daObjFl_Coin_c::behavior()
 {
     switch (m_phase) {
         case 0:
@@ -131,7 +131,7 @@ s32 daObjFl_Coin_c::Behavior()
     return 1;
 }
 
-int daObjFl_Puzzle_c::Behavior()
+int daObjFl_Puzzle_c::behavior()
 {
     advance_step_script();
     (this->*s_fl_puzzle_states[m_state].pmf)();
@@ -148,9 +148,9 @@ int daObjFl_Puzzle_c::Behavior()
     return 1;
 }
 
-int daObjFl_Puzzle_c::Render()
+int daObjFl_Puzzle_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -159,8 +159,8 @@ int daObjFl_Puzzle_c::cleanup_resources()
     unsigned char idx;
     m_mesh_collider.disable();
     idx = m_type;
-    s_fl_coin_model_files[idx]->Release();
-    g_fl1400_collision_file.Release();
+    s_fl_coin_model_files[idx]->release();
+    g_fl1400_collision_file.release();
     return 1;
 }
 
@@ -176,7 +176,7 @@ void daObjFl_Puzzle_c::update_clsn_matrix()
 {
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y + m_shake_offset_y, m_pos.z);
     m_clsn_mat = g_scratch_mtx;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 void daObjFl_Puzzle_c::advance_step_script()

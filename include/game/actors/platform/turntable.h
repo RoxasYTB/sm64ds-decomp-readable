@@ -12,8 +12,8 @@ struct daObjKaitendai_c : dBgActor_c {
     virtual ~daObjKaitendai_c()
     { }
 
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     int init_resources_from(ResourceDescriptor*, s16);
     int cleanup_resources_from(ResourceDescriptor*);

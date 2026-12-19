@@ -50,7 +50,7 @@ s32 daObjIceBlock_c::init_resources()
     m_model.set_file(
             dExtSimpleModel_c::load_file(g_ice_block_ll_model_file), 1, OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID
     );
-    m_collider.Init(
+    m_collider.init(
             this,
             FX32_CONST(200),
             FX32_CONST(300),
@@ -66,7 +66,7 @@ s32 daObjIceBlock_c::init_resources()
     return 1;
 }
 
-s32 daObjIceBlock_c::Behavior()
+s32 daObjIceBlock_c::behavior()
 {
     is_clsn_in_range_on_screen(0, 0);
 
@@ -123,13 +123,13 @@ s32 daObjIceBlock_c::Behavior()
     return 1;
 }
 
-s32 daObjIceBlock_c::Render()
+s32 daObjIceBlock_c::render()
 {
     Vector3 scale;
     scale.x = m_scale;
     scale.y = m_scale;
     scale.z = m_scale;
-    m_model.Render(&scale);
+    m_model.render(&scale);
     return 1;
 }
 
@@ -137,8 +137,8 @@ s32 daObjIceBlock_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_ice_block_ll_model_file.Release();
-    g_ice_block_ll_collision_file.Release();
+    g_ice_block_ll_model_file.release();
+    g_ice_block_ll_collision_file.release();
     return 1;
 }
 

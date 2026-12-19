@@ -32,11 +32,11 @@ struct daSpd_c : dActor_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual int on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void set_state(int idx);
     void call_state_enter();

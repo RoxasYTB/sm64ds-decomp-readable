@@ -142,14 +142,14 @@ int daObjSeesaw_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_seesaw_assets[m_variant].model_file->Release();
-    s_seesaw_assets[m_variant].clsn_file->Release();
+    s_seesaw_assets[m_variant].model_file->release();
+    s_seesaw_assets[m_variant].clsn_file->release();
     return 1;
 }
 
-int daObjSeesaw_c::Render()
+int daObjSeesaw_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -158,7 +158,7 @@ static inline int is_off_screen(dActor_c* actor)
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-int daObjSeesaw_c::Behavior()
+int daObjSeesaw_c::behavior()
 {
     if (is_off_screen(this)) {
         if (m_mesh_collider.is_enabled())

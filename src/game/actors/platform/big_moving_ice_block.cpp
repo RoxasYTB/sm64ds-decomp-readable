@@ -34,18 +34,18 @@ int daObjEwmIceBlock_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_ewm_ice_block_files.model->Release();
-    s_ewm_ice_block_files.collision->Release();
+    s_ewm_ice_block_files.model->release();
+    s_ewm_ice_block_files.collision->release();
     return 1;
 }
 
-int daObjEwmIceBlock_c::Render()
+int daObjEwmIceBlock_c::render()
 {
-    m_model.Render((const Vector3*)0);
+    m_model.render((const Vector3*)0);
     return 1;
 }
 
-int daObjEwmIceBlock_c::Behavior()
+int daObjEwmIceBlock_c::behavior()
 {
     Vector3 prev;
     Vector3 node;

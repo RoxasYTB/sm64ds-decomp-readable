@@ -27,9 +27,11 @@ int myFS_ConvertPathToFileID(FSFileID* p_file_id, const char* path)
     return r;
 }
 
-int myFS_OpenFileDirect(FSFile* p_file, FSArchive* p_arc, u32 image_top, u32 image_bottom, u32 file_index)
+int myFS_OpenFileDirect(
+        FSFile* p_file, FSArchive* p_arc, u32 image_top, u32 image_bottom, u32 file_index_value
+)
 {
-    int r = FS_OpenFileDirect(p_file, p_arc, image_top, image_bottom, file_index);
+    int r = FS_OpenFileDirect(p_file, p_arc, image_top, image_bottom, file_index_value);
     if (r == 0) {
         my_fs_report_failure(s_my_fs_open_file_direct_name);
         OS_Terminate();

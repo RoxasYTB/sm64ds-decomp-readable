@@ -12,8 +12,8 @@ struct dScMgSlot3_c : dScMgSingle3DBase_c {
     virtual void save_screen_for_menu();
     virtual void restore_screen_from_menu();
     virtual void init_main_screen_bg();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     void reel_digits(int);
     void state_done();

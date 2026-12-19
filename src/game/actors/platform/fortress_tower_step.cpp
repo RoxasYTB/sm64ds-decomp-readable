@@ -115,7 +115,7 @@ int daObjBk_Lift_c::init_resources()
     return 1;
 }
 
-int daObjBk_Lift_c::Behavior()
+int daObjBk_Lift_c::behavior()
 {
     int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
 
@@ -172,9 +172,9 @@ int daObjBk_Lift_c::Behavior()
     return 1;
 }
 
-int daObjBk_Lift_c::Render()
+int daObjBk_Lift_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -183,8 +183,8 @@ int daObjBk_Lift_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_bk_lift01_model_file.Release();
-    g_bk_lift01_collision_file.Release();
+    g_bk_lift01_model_file.release();
+    g_bk_lift01_collision_file.release();
     return 1;
 }
 

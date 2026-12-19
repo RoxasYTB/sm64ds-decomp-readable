@@ -707,14 +707,14 @@ void TrmpItem::update_matrix()
     m_model->mat4x3 = g_scratch_mtx;
     m_tex_anim.Update(m_model->data);
     m_model->apply_opacity(m_alpha, 0);
-    m_model->Render(&m_scale);
+    m_model->render(&m_scale);
 }
 
 void TrmpItem::Update()
 {
     (this->*m_state)();
     VEC_Add(&m_pos, &m_vel, &m_pos);
-    m_tex_anim.Advance();
+    m_tex_anim.advance();
     m_prev_pos.x = m_pos.x;
     m_prev_pos.y = m_pos.y;
     m_prev_pos.z = m_pos.z;
@@ -726,7 +726,7 @@ void TrmpItem::Update()
     m_prev_side.z = m_side.z;
 }
 
-void TrmpItem::Init(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
+void TrmpItem::init(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
 {
     static Vector3 s_unit_y(0, FX32_ONE, 0);
 
@@ -791,7 +791,7 @@ void TrmpItem::hide()
     m_active = 0;
 }
 
-void TrmpItem::Load()
+void TrmpItem::load()
 {
     m_ring_a.set_file((BMDFile*)s_trmp_item_ring_a_model_file.file_ptr, 1, -1);
     m_ring_b.set_file((BMDFile*)s_trmp_item_ring_b_model_file.file_ptr, 1, -1);
@@ -836,9 +836,9 @@ void TrmpItem::hide_all(u32)
 
 void TrmpItem::release_files()
 {
-    s_trmp_item_ring_a_model_file.Release();
-    s_trmp_item_ring_b_model_file.Release();
-    s_trmp_item_ring_c_model_file.Release();
+    s_trmp_item_ring_a_model_file.release();
+    s_trmp_item_ring_b_model_file.release();
+    s_trmp_item_ring_c_model_file.release();
 }
 
 void TrmpItem::load_all(char* items, int count)
@@ -850,7 +850,7 @@ void TrmpItem::load_all(char* items, int count)
     s_trmp_items = (TrmpItem*)items;
     s_trmp_item_count = count;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++)
-        s_trmp_items[item_index].Load();
+        s_trmp_items[item_index].load();
 }
 
 TrmpItem* TrmpItem::spawn(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
@@ -861,7 +861,7 @@ TrmpItem* TrmpItem::spawn(const VecFx32* pos, const Vector3* normal, int item_ty
         base = s_trmp_items;
         do {
             if (base->m_active == 0) {
-                s_trmp_items[item_index].Init(pos, normal, item_type, motion);
+                s_trmp_items[item_index].init(pos, normal, item_type, motion);
                 return &s_trmp_items[item_index];
             }
             item_index++;

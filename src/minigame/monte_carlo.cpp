@@ -162,7 +162,7 @@ s32 dScMgMCarlo_c::init_resources()
     G2_SetBG0Priority(1);
     G2S_SetBG1Priority(0);
     camera_init_dealer_view(&m_camera);
-    if (m_dealer.Load() == 0)
+    if (m_dealer.load() == 0)
         return 0;
 
     mg_place_banners_on_top_screen();
@@ -259,7 +259,7 @@ static inline int has_selected_pair()
     return s_m_carlo_first_pick != 0 && s_m_carlo_second_pick != 0;
 }
 
-s32 dScMgMCarlo_c::Behavior()
+s32 dScMgMCarlo_c::behavior()
 {
     switch (m_round_state) {
         case STATE_START_PROMPT:
@@ -362,7 +362,7 @@ s32 dScMgMCarlo_c::Behavior()
     return 1;
 }
 
-s32 dScMgMCarlo_c::Render()
+s32 dScMgMCarlo_c::render()
 {
     camera_init_dealer_view(&m_camera);
     draw_credits(MCARLO_CREDITS_X, MCARLO_CREDITS_Y, 0);
@@ -376,7 +376,7 @@ s32 dScMgMCarlo_c::Render()
             if (card == 0)
                 break;
             if (card->m_step.y > 0)
-                card->Render();
+                card->render();
             card_index++;
             card = card->m_prev;
             if (card_index >= MCARLO_BOARD_CARDS)
@@ -390,7 +390,7 @@ s32 dScMgMCarlo_c::Render()
             if (card == 0)
                 break;
             if (card->m_step.y == 0)
-                card->Render();
+                card->render();
             card_index++;
             card = card->m_prev;
             if (card_index >= MCARLO_BOARD_CARDS)
@@ -411,7 +411,7 @@ void dScMgMCarlo_c::render_hud(void)
     hud_render_sprite(s_m_carlo_hud_sprite, MCARLO_DECK_X, MCARLO_DECK_ICON_Y, -1, -1);
 }
 
-void dMgMCarloCardObj_c::Init(int slot)
+void dMgMCarloCardObj_c::init(int slot)
 {
     m_slot = (short)slot;
     if (slot >= MCARLO_BOARD_CARDS) {
@@ -600,7 +600,7 @@ void dMgMCarloCardObj_c::Update(int slot)
     }
 }
 
-void dMgMCarloCardObj_c::Render(void)
+void dMgMCarloCardObj_c::render(void)
 {
     unsigned char state;
     if (m_visible == 0)
@@ -668,7 +668,7 @@ void dScMgMCarlo_c::setup_board(dMgMCarloCardObj_c* cards)
         card_index = 0;
         card = cards;
         for (; card_index < MCARLO_DECK_CARDS; card_index++) {
-            card->Init(card_index);
+            card->init(card_index);
             if (card_index < s_m_carlo_card_total) {
                 card->m_face = (unsigned char)dScMgMCarlo_c::draw_card_value();
             }

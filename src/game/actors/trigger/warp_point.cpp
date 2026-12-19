@@ -23,11 +23,11 @@ s32 daWarpkun_c::init_resources()
     fx32 radius = ((param1 & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
     set_ranges(0, radius, radius + FX32_CONST(2000), 0);
     fx32 height = (((spawn_param >> 4) & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
-    md_cc_ac_c.Init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
+    md_cc_ac_c.init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 
-s32 daWarpkun_c::Behavior()
+s32 daWarpkun_c::behavior()
 {
     u32 hit_id = md_cc_ac_c.other_owner;
     if (hit_id != 0) {
@@ -52,7 +52,7 @@ s32 daWarpkun_c::Behavior()
     return 1;
 }
 
-s32 daWarpkun_c::Render()
+s32 daWarpkun_c::render()
 {
     return 1;
 }

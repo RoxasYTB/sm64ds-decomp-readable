@@ -39,8 +39,8 @@ int daKpFr_c::init_resources()
 {
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_c.Init(this, FX32_CONST(55), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(55), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_vert_accel = -FX32_CONST(0.25);
     m_terminal_velocity = -FX32_CONST(5);
     m_scale.x = FX32_ONE;
@@ -51,14 +51,14 @@ int daKpFr_c::init_resources()
     return 1;
 }
 
-int daKpFr_c::Behavior()
+int daKpFr_c::behavior()
 {
     call_state_behavior();
     update_shadow();
     return 1;
 }
 
-int daKpFr_c::Render()
+int daKpFr_c::render()
 {
     int hidden = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (hidden)
@@ -90,13 +90,13 @@ void daKpFr_c::set_state(int idx)
 
 void daKpFr_c::call_state_init()
 {
-    da_kp_fr_state_method* method = &m_state_methods->init;
+    da_kp_fr_state_method* method = &m_state_methods->m_init_slot;
     (this->**method)();
 }
 
 void daKpFr_c::call_state_behavior()
 {
-    da_kp_fr_state_method* method = &m_state_methods->behavior;
+    da_kp_fr_state_method* method = &m_state_methods->m_behavior_slot;
     (this->**method)();
 }
 

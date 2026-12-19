@@ -15,7 +15,7 @@ struct daObjSwitch_c : dBgActor_c {
 
     typedef void (daObjSwitch_c::*State)();
     struct StateEntry {
-        State init;
+        State m_init_slot;
         State exec;
     };
 
@@ -42,10 +42,10 @@ struct daObjSwitch_c : dBgActor_c {
     virtual ~daObjSwitch_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
     void on_ground_pounded(dActor_c& other);
 
     static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);

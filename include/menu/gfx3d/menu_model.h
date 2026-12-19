@@ -34,7 +34,7 @@ typedef struct Ov007AnimPlayer {
     s32 speed;
 #ifdef __cplusplus
     static Ov007AnimPlayer* create(void);
-    void Reset();
+    void reset();
     void Start(int anim, int loop_mode, int frameCount, int start_frame, int speed);
     void Update();
 #endif

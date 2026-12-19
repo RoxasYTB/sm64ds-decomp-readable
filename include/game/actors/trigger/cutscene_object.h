@@ -238,7 +238,7 @@ struct daDemo_c : dActor_c {
         void update_stars();
         void deactivate_stars();
         int count_unlocked_characters();
-        void Reset();
+        void reset();
         void end_staff_roll();
         void empty_star_cue11();
         void empty_star_cue10();
@@ -267,7 +267,7 @@ struct daDemo_c : dActor_c {
         void free_star_chars();
         void Draw();
         int Update();
-        void Init();
+        void init();
         void start_credit(int);
     };
 
@@ -294,8 +294,8 @@ struct daDemo_c : dActor_c {
     virtual ~daDemo_c();
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     void run_command(unsigned char* command, int first, int last);

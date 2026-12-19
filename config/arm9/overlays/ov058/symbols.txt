@@ -1,7 +1,7 @@
 _ZN13daObjCloset_cD1Ev kind:function(arm,size=0x40) addr:0x021111a0
 _ZN13daObjCloset_cD0Ev kind:function(arm,size=0x54) addr:0x021111e0
 _ZN13daObjCloset_c17cleanup_resourcesEv kind:function(arm,size=0x8) addr:0x02111234
-_ZN13daObjCloset_c8BehaviorEv kind:function(arm,size=0x3e0) addr:0x0211123c
+_ZN13daObjCloset_c8behaviorEv kind:function(arm,size=0x3e0) addr:0x0211123c
 _ZN13daObjCloset_c14init_resourcesEv kind:function(arm,size=0x6c) addr:0x0211161c
 _Z26da_obj_closet_c_class_initv kind:function(arm,size=0x5c) addr:0x02111688
 s_playroom_minimap_tiles kind:data(any) addr:0x02111700

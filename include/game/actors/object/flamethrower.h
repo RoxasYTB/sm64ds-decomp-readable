@@ -18,7 +18,7 @@ struct daObjFlamethrower_c : dActor_c {
     virtual ~daObjFlamethrower_c()
     { }
     virtual int init_resources();
-    virtual int Behavior();
+    virtual int behavior();
 };
 
 typedef char FlamethrowerSizeMustBe0x46c[sizeof(struct daObjFlamethrower_c) == 0x46c ? 1 : -1];

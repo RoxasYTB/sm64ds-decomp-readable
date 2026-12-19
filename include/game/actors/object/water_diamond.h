@@ -15,8 +15,8 @@ struct daObjWc_Obj03_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     void check_clsn_with_player();
     void set_water_id();

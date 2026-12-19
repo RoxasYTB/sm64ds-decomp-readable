@@ -157,9 +157,9 @@ s32 daWater_Ring_c::init_state_active()
 int daWater_Ring_c::set_state(const State* state)
 {
     m_state = state;
-    if (m_state->init == 0)
+    if (m_state->m_init_slot == 0)
         return 1;
-    return (this->*m_state->init)();
+    return (this->*m_state->m_init_slot)();
 }
 
 void daWater_Ring_c::update_model()
@@ -174,21 +174,21 @@ void daWater_Ring_c::update_model()
 
 int daWater_Ring_c::cleanup_resources()
 {
-    g_w_ring_model_file.Release();
+    g_w_ring_model_file.release();
     return 1;
 }
 
 void daWater_Ring_c::on_pending_destroy()
 { }
 
-int daWater_Ring_c::Render()
+int daWater_Ring_c::render()
 {
     m_texture_transformer.Update(m_model.data);
-    m_model.Render(&m_scale);
+    m_model.render(&m_scale);
     return 1;
 }
 
-int daWater_Ring_c::Behavior()
+int daWater_Ring_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute)
@@ -200,7 +200,7 @@ int daWater_Ring_c::Behavior()
     update_model();
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.Update();
-    m_texture_transformer.Advance();
+    m_texture_transformer.advance();
     return 1;
 }
 
@@ -224,7 +224,7 @@ int daWater_Ring_c::init_resources()
     m_scale.z = FX32_ONE;
 
     Vector3 v = s_water_ring_collider_offset;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             v,
             FX32_CONST(136),

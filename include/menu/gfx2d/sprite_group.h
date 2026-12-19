@@ -14,7 +14,7 @@ typedef struct Ov007SpriteItem {
     static Ov007SpriteItem* create(int anim_count);
     void cull_offscreen();
     void destroy();
-    void Reset();
+    void reset();
 #endif
 } Ov007SpriteItem;
 

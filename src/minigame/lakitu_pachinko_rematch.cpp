@@ -2448,7 +2448,7 @@ void dScMgPachinko2_c::start_round(int n)
     reset_round();
 }
 
-s32 dScMgPachinko2_c::Render()
+s32 dScMgPachinko2_c::render()
 {
     draw_top_record();
     draw_score();
@@ -2461,7 +2461,7 @@ s32 dScMgPachinko2_c::Render()
     return 1;
 }
 
-s32 dScMgPachinko2_c::Behavior()
+s32 dScMgPachinko2_c::behavior()
 {
     switch (m_phase) {
         case PACHINKO2_SETUP:

@@ -43,7 +43,7 @@ s32 daObjBk_Rotebar_c::init_resources()
     return 1;
 }
 
-s32 daObjBk_Rotebar_c::Behavior()
+s32 daObjBk_Rotebar_c::behavior()
 {
     if (dec_if_above0_byte(&m_pause_timer) == 0) {
         m_prev_angle.y += DEG(1.40625);
@@ -62,9 +62,9 @@ s32 daObjBk_Rotebar_c::Behavior()
     return 1;
 }
 
-s32 daObjBk_Rotebar_c::Render()
+s32 daObjBk_Rotebar_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -73,8 +73,8 @@ s32 daObjBk_Rotebar_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_bk_rotebar_model_file.Release();
-    g_bk_rotebar_collision_file.Release();
+    g_bk_rotebar_model_file.release();
+    g_bk_rotebar_collision_file.release();
     return 1;
 }
 

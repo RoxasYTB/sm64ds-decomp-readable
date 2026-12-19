@@ -80,18 +80,18 @@ int daObjCtMecha11_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    rotating_clock_hand_model_file.Release();
-    rotating_clock_hand_clsn_file.Release();
+    rotating_clock_hand_model_file.release();
+    rotating_clock_hand_clsn_file.release();
     return 1;
 }
 
-int daObjCtMecha11_c::Render()
+int daObjCtMecha11_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjCtMecha11_c::Behavior()
+int daObjCtMecha11_c::behavior()
 {
     unsigned char idx = g_level_entry_band;
     m_prev_angle.x = s_ttc_spinner_speeds[idx];

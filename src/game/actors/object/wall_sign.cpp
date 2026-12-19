@@ -39,17 +39,17 @@ daObjKanban_c::~daObjKanban_c()
 
 int daObjKanban_c::cleanup_resources()
 {
-    g_obj_kanban_model_file.Release();
+    g_obj_kanban_model_file.release();
     return 1;
 }
 
-int daObjKanban_c::Render()
+int daObjKanban_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjKanban_c::Behavior()
+int daObjKanban_c::behavior()
 {
     daPly_c* tgt = m_talking_player;
     Vector3 mine, pos, tpos;
@@ -136,7 +136,7 @@ int daObjKanban_c::init_resources()
     v.x = s_kanban_collider_offset.x;
     v.y = s_kanban_collider_offset.y;
     v.z = s_kanban_collider_offset.z;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this, v, FX32_CONST(120), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, 0
     );
     return 1;

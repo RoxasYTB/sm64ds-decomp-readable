@@ -102,7 +102,7 @@ int daOts_c::init_resources_common()
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
     m_anm_model.set_anim((BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0);
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             m_file_table->cylinder_radius,
             m_file_table->cylinder_height,
@@ -125,7 +125,7 @@ int daOts_c::init_resources_common()
     tail().m_horz_decel = m_file_table->horz_decel;
     tail().m_model_y_offset = m_file_table->model_y_offset;
     m_state_timer = 0;
-    m_with_mesh_clsn.Init(this, m_file_table->egg_aim_height, m_file_table->egg_aim_height, 0, 0);
+    m_with_mesh_clsn.init(this, m_file_table->egg_aim_height, m_file_table->egg_aim_height, 0, 0);
     tail().m_shadow_radius = m_file_table->shadow_radius;
     m_particle1 = 0;
     m_particle0 = m_particle1;
@@ -182,7 +182,7 @@ int daOts_c::behavior_common()
             break;
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     m_state_timer++;
     if (four != tail().m_state)
         m_state_timer = 0;
@@ -192,19 +192,19 @@ int daOts_c::behavior_common()
     return 1;
 }
 
-int daOts_c::Render()
+int daOts_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
 int daOts_c::cleanup_resources()
 {
-    m_file_table->files[FILE_MODEL]->Release();
-    m_file_table->files[ANIM_DEATH]->Release();
-    m_file_table->files[ANIM_HIT]->Release();
-    m_file_table->files[ANIM_LEDGE_TURN]->Release();
-    m_file_table->files[kAnimWalk]->Release();
+    m_file_table->files[FILE_MODEL]->release();
+    m_file_table->files[ANIM_DEATH]->release();
+    m_file_table->files[ANIM_HIT]->release();
+    m_file_table->files[ANIM_LEDGE_TURN]->release();
+    m_file_table->files[kAnimWalk]->release();
     return 1;
 }
 
@@ -354,7 +354,7 @@ void daOts_c::check_mario_collision()
         v.x = this->m_pos.x;
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
-        if (hitPlayer->Hurt(v, 0, FX32_CONST(20), 1, 0, 1) != 0) {
+        if (hitPlayer->hurt(v, 0, FX32_CONST(20), 1, 0, 1) != 0) {
             spawn_hit_particles((char*)hitPlayer);
         }
     }
@@ -578,7 +578,7 @@ void daOts_c::spawn_hit_particles(char* a1)
     int scale;
     int ang_h;
     int ang_v;
-    int idx_v, idxH;
+    int idx_v, idx_h;
     s16 cosV, sinV, cosH, sinH;
     int lenfix, ycomp, t0, t1;
     int y0;
@@ -612,12 +612,12 @@ void daOts_c::spawn_hit_particles(char* a1)
     }
 
     idx_v = (u16)ang_v >> 4;
-    idxH = (u16)ang_h >> 4;
+    idx_h = (u16)ang_h >> 4;
 
     cosV = FX_CosIdx(idx_v);
     sinV = FX_SinIdx(idx_v);
-    cosH = FX_CosIdx(idxH);
-    sinH = FX_SinIdx(idxH);
+    cosH = FX_CosIdx(idx_h);
+    sinH = FX_SinIdx(idx_h);
 
     lenfix = FX_MUL(scale, cosV);
     ycomp = FX_MUL(scale, sinV);

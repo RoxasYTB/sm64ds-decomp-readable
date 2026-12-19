@@ -182,7 +182,7 @@ void UnknownVsPlayer::anim_slow_gait()
 
 void UnknownVsPlayer::anim_wait_for_idle()
 {
-    if (!m_model.Finished())
+    if (!m_model.finished())
         return;
     m_model.set_anim(
             *(BCAFile*)s_ent_obj_y_vs_handup_wait_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
@@ -192,7 +192,7 @@ void UnknownVsPlayer::anim_wait_for_idle()
 
 void UnknownVsPlayer::anim_wait_for_next()
 {
-    if (!m_model.Finished())
+    if (!m_model.finished())
         return;
     m_model.set_anim(
             *(BCAFile*)s_ent_obj_y_vs_hand_up_anim.file_ptr,
@@ -481,7 +481,7 @@ void UnknownVsPlayer::restore_bone_translations()
     }
 }
 
-void UnknownVsPlayer::Render()
+void UnknownVsPlayer::render()
 {
     BMDFile* file;
     BMDMaterial* mat;
@@ -499,7 +499,7 @@ void UnknownVsPlayer::Render()
             mat->tex_image_param = m_material_color;
             mat++;
         }
-        m_model.dExtSimpleModel_c::Render(0);
+        m_model.dExtSimpleModel_c::render(0);
         dExtAnmModel_c* animation = &m_animation;
         animation->virtual10(components->transforms[ENT_POSE_PARTICLE_BONE]);
     }
@@ -517,11 +517,11 @@ void UnknownVsPlayer::Render()
         }
     }
 
-    m_animation.dExtSimpleModel_c::Render(0);
+    m_animation.dExtSimpleModel_c::render(0);
     m_texture_sequence.Update(m_animation.data);
 }
 
-void UnknownVsPlayer::Behavior()
+void UnknownVsPlayer::behavior()
 {
     m_fell_off_this_frame = 0;
     (this->*s_vs_player_move_states[m_move_state].state)();
@@ -529,14 +529,14 @@ void UnknownVsPlayer::Behavior()
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle_y);
     m_model.mat4x3 = g_scratch_mtx;
     (this->*s_vs_player_anim_states[m_anim_state].state)();
-    m_model.Advance();
-    m_texture_sequence.Advance();
+    m_model.advance();
+    m_texture_sequence.advance();
     m_shadow.init_model(
             &m_model.mat4x3, FX32_CONST(80), FX32_CONST(500), FX32_CONST(80), ENT_POSE_PARTICLE_BONE
     );
 }
 
-int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x)
+int UnknownVsPlayer::init(unsigned char kind, unsigned char playerNo, int x)
 {
     BTPFile* texture_file;
 
@@ -720,58 +720,58 @@ void dEntObj_c::set_camera()
 int dEntObj_c::cleanup_resources()
 {
     clean_common_model_data_arr();
-    s_ent_obj_yoshi_model.Release();
-    s_ent_obj_yoshi_head_model.Release();
-    s_ent_obj_y_head_eat_anim.Release();
+    s_ent_obj_yoshi_model.release();
+    s_ent_obj_yoshi_head_model.release();
+    s_ent_obj_y_head_eat_anim.release();
     if (param1 != ENT_OBJ_RESULTS) {
-        s_ent_obj_y_vs_wait1_p_anim.Release();
-        s_ent_obj_y_vs_wait2_p_anim.Release();
-        s_ent_obj_y_vs_wait3_p_anim.Release();
-        s_ent_obj_y_vs_wait4_p_anim.Release();
-        s_ent_obj_y_vs_hand_up_anim.Release();
-        s_ent_obj_y_vs_handup_wait_anim.Release();
-        s_ent_obj_y_wait_anim.Release();
-        s_ent_obj_y_walk_anim.Release();
-        s_ent_obj_y_run_anim.Release();
-        s_ent_obj_jump_anim.Release();
+        s_ent_obj_y_vs_wait1_p_anim.release();
+        s_ent_obj_y_vs_wait2_p_anim.release();
+        s_ent_obj_y_vs_wait3_p_anim.release();
+        s_ent_obj_y_vs_wait4_p_anim.release();
+        s_ent_obj_y_vs_hand_up_anim.release();
+        s_ent_obj_y_vs_handup_wait_anim.release();
+        s_ent_obj_y_wait_anim.release();
+        s_ent_obj_y_walk_anim.release();
+        s_ent_obj_y_run_anim.release();
+        s_ent_obj_jump_anim.release();
     } else {
-        s_ent_obj_y_vs_win_wait_anim.Release();
-        s_ent_obj_y_vs_lose_a_anim.Release();
-        s_ent_obj_y_vs_lose_b_anim.Release();
-        s_ent_obj_y_vs_lose_c_anim.Release();
-        s_ent_obj_y_tx_sleep_wait_tex_seq.Release();
+        s_ent_obj_y_vs_win_wait_anim.release();
+        s_ent_obj_y_vs_lose_a_anim.release();
+        s_ent_obj_y_vs_lose_b_anim.release();
+        s_ent_obj_y_vs_lose_c_anim.release();
+        s_ent_obj_y_tx_sleep_wait_tex_seq.release();
     }
-    s_ent_obj_y_tx_wait_tex_seq.Release();
-    s_e3_start_map_r00_model.Release();
+    s_ent_obj_y_tx_wait_tex_seq.release();
+    s_e3_start_map_r00_model.release();
     if (param1 != ENT_OBJ_RESULTS) {
-        s_arrow_model.Release();
-        s_arrow_anim.Release();
+        s_arrow_model.release();
+        s_arrow_anim.release();
     }
     m_mesh.destroy();
     return 1;
 }
 
-int dEntObj_c::Render()
+int dEntObj_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     dExtShadowModel_c::render_all();
     m_particle.Update();
     int i = 0;
     UnknownVsPlayer* player = m_players;
     do {
-        player->Render();
+        player->render();
         i++;
         player++;
     } while (i < ENT_NUM_FIGURES);
     if (m_anim_active) {
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     }
-    m_mesh.Render();
+    m_mesh.render();
     Particle::render_all();
     return 1;
 }
 
-int dEntObj_c::Behavior()
+int dEntObj_c::behavior()
 {
     if (m_suspended == 0) {
         int i;
@@ -780,7 +780,7 @@ int dEntObj_c::Behavior()
         player = m_players;
         all_at_exit = 1;
         for (i = 0; i < ENT_NUM_FIGURES; player++, i++) {
-            player->Behavior();
+            player->behavior();
             if (m_players[i].m_fell_off_this_frame) {
                 Vector3* player_position = &player->m_position;
                 Vector3 position;
@@ -809,9 +809,9 @@ int dEntObj_c::Behavior()
         if (m_anim_active) {
             int local_player = get_local_player_id();
             set_marker_position(local_player);
-            m_anm_model.Advance();
+            m_anm_model.advance();
         }
-        m_mesh.Behavior();
+        m_mesh.behavior();
     }
     return 1;
 }
@@ -867,7 +867,7 @@ int dEntObj_c::init_resources()
         m_anm_model.set_anim((BCAFile*)s_arrow_anim.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
 
-    m_mesh.Init(&s_entry_mesh_pos, 0);
+    m_mesh.init(&s_entry_mesh_pos, 0);
     m_particle.initialise();
 
     player = m_players;
@@ -875,7 +875,7 @@ int dEntObj_c::init_resources()
     do {
         kind = param1;
         int slot_x = get_standing_x(i);
-        if (!player->Init(kind, i, slot_x))
+        if (!player->init(kind, i, slot_x))
             return 0;
         i++;
         player++;

@@ -1753,7 +1753,7 @@ void dScMgLuigi_c::start_round(int mode)
     mg_show_banner(MG_BANNER_LEVEL, LUIGI_BANNER_X, LUIGI_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
-s32 dScMgLuigi_c::Render()
+s32 dScMgLuigi_c::render()
 {
     draw_score_tally(LUIGI_TALLY_X, LUIGI_TALLY_Y, 1);
     draw_curtains();
@@ -1765,7 +1765,7 @@ s32 dScMgLuigi_c::Render()
     return 1;
 }
 
-s32 dScMgLuigi_c::Behavior()
+s32 dScMgLuigi_c::behavior()
 {
     int state = m_state;
     (this->*s_luigi_state_table[state])();

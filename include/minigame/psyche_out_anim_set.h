@@ -8,9 +8,9 @@ struct DMg3DEspAnimSetC {
     DMg3DEspAnimSetC();
     ~DMg3DEspAnimSetC();
 
-    void Reset();
-    void Behavior();
-    void Render();
+    void reset();
+    void behavior();
+    void render();
     void init_resources();
 
     void set_repeats(s16 repeats);

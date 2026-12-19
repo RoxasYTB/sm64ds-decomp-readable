@@ -437,7 +437,7 @@ int daKrb_c::update_death_state()
     int death_state = update_death(m_with_mesh_clsn);
     if ((unsigned int)(m_death_state - DEATH_PUNCHED) <= DEATH_EXPLOSION - DEATH_PUNCHED) {
         m_anm_model.speed = FX32_ONE;
-        (&m_anm_model)->Advance();
+        (&m_anm_model)->advance();
         if (m_goomba_type == daKrb_c::GOOMBA_KING_MINION) {
             unsigned int id = md_cc_ac_c.other_owner;
             if (id != 0) {
@@ -531,7 +531,7 @@ int daKrb_c::update_yoshi_eat_and_hit()
                     m_material_changer.curr_frame = 0;
                 }
             }
-            (&m_anm_model)->Advance();
+            (&m_anm_model)->advance();
             if (m_with_mesh_clsn.just_hit_ground())
                 enter_tumble(0);
         }
@@ -741,7 +741,7 @@ void daKrb_c::react_to_collision()
                             if (m_goomba_type == daKrb_c::GOOMBA_SMALL) {
                                 small_poof_dust();
                                 hurt_origin_first_hit = m_pos;
-                                other->Hurt(hurt_origin_first_hit, 0, hurt_knockback, 1, 0, 1);
+                                other->hurt(hurt_origin_first_hit, 0, hurt_knockback, 1, 0, 1);
                                 remove_self();
                                 play_bank3_sound_at_position(SND_DEATH_SMALL, &m_cam_space_pos);
                                 return;
@@ -749,7 +749,7 @@ void daKrb_c::react_to_collision()
                             if ((md_cc_ac_c.hit_flags & HIT_PLAYER) == 0)
                                 return;
                             hurt_origin_repeat = m_pos;
-                            other->Hurt(
+                            other->hurt(
                                     hurt_origin_repeat,
                                     s_hurt_damage_by_type[m_goomba_type],
                                     hurt_knockback,
@@ -784,7 +784,7 @@ void daKrb_c::react_to_collision()
                         if ((md_cc_ac_c.hit_flags & HIT_PLAYER) == 0)
                             return;
                         hurt_origin_jumped = m_pos;
-                        other->Hurt(
+                        other->hurt(
                                 hurt_origin_jumped,
                                 s_hurt_damage_by_type[m_goomba_type],
                                 hurt_knockback,
@@ -874,8 +874,8 @@ void daKrb_c::act_tumble()
     u16 h = m_bounce_countdown;
 
     if (h == 0) {
-        (&m_material_changer)->Advance();
-        if ((&m_anm_model)->Finished() == 0)
+        (&m_material_changer)->advance();
+        if ((&m_anm_model)->finished() == 0)
             return;
         m_flags = m_saved_param;
         m_state = daKrb_c::STATE_WALK;
@@ -1244,9 +1244,9 @@ int daKrb_c::cleanup_resources()
     int i;
     if (m_goomba_type == GOOMBA_LARGE)
         unload_blue_coin_model();
-    g_kuribo_model_model_file.Release();
+    g_kuribo_model_model_file.release();
     for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; ++i)
-        s_kuribo_animation_files[i]->Release();
+        s_kuribo_animation_files[i]->release();
     if ((unsigned char)(m_reward_type + 0xff) <= 1)
         unload_silver_star_and_number();
     unload_cap_model();
@@ -1266,7 +1266,7 @@ int daKrb_c::cleanup_resources()
 void daKrb_c::on_pending_destroy()
 { }
 
-int daKrb_c::Render()
+int daKrb_c::render()
 {
     int locked = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (locked || m_is_dormant != 0)
@@ -1280,7 +1280,7 @@ int daKrb_c::Render()
         m_scale.z = FX_MUL(m_scale.z, s_scale_by_type[m_goomba_type]);
     }
 
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
 
     m_scale = backup;
     m_material_changer.Update(m_anm_model.data);
@@ -1288,7 +1288,7 @@ int daKrb_c::Render()
     return 1;
 }
 
-int daKrb_c::Behavior()
+int daKrb_c::behavior()
 {
     Vector3 v1;
     Vector3 v2;
@@ -1353,7 +1353,7 @@ int daKrb_c::Behavior()
 
     if (m_state != STATE_JUMP) {
         play_footstep_sound();
-        (&m_anm_model)->Advance();
+        (&m_anm_model)->advance();
     }
 
     st = m_state;
@@ -1508,7 +1508,7 @@ int daKrb_c::init_resources()
         m_scale.y = scale;
         m_scale.z = scale;
     }
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             m_scale.x * KRB_CLSN_UNITS_PER_SCALE,
             s_hit_height_by_type[m_goomba_type],
@@ -1519,7 +1519,7 @@ int daKrb_c::init_resources()
     if (m_goomba_type == GOOMBA_LARGE)
         md_cc_ac_c.vuln_flags &= ~HIT_YOSHI_TONGUE;
 
-    m_with_mesh_clsn.Init(
+    m_with_mesh_clsn.init(
             this, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, 0, 0
     );
     m_with_mesh_clsn.start_detecting_water();

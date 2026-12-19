@@ -11,10 +11,10 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daPgDfdr_c : dBgActor_c {
-    typedef void (daPgDfdr_c::*StateFunc)();
+    typedef void (daPgDfdr_c::*state_func)();
     struct State {
-        StateFunc init;
-        StateFunc behavior;
+        state_func m_init_slot;
+        state_func m_behavior_slot;
     };
 
     dExtAnmModel_c m_anm_model;
@@ -32,8 +32,8 @@ struct daPgDfdr_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
 
     void call_state_behavior();

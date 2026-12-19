@@ -14,7 +14,7 @@ struct dMgTrmpln2Mario_c : dMgTrmpRingObjAdapter_c {
     virtual Vector3* get_velocity();
     virtual int is_active();
 
-    void Render();
+    void render();
     void update_matrix();
     void Update();
     void apply_gravity();
@@ -35,7 +35,7 @@ struct dMgTrmpln2Mario_c : dMgTrmpRingObjAdapter_c {
     void enter_appear_wait(short timer);
     void state_hidden();
     void enter_hidden();
-    int Load();
+    int load();
 
     Vector3 m_pos;
     Vector3 m_prev_pos;

@@ -21,8 +21,8 @@ struct daKpaTail_c : dActor_c {
     virtual ~daKpaTail_c();
 
     int cleanup_resources();
-    int Render();
-    int Behavior();
+    int render();
+    int behavior();
     int init_resources();
 
     void tail_loop();

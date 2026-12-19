@@ -10,8 +10,8 @@ struct daObjKsWater_c : dBgActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     u8 pad_31e[0x2];
     dExtAnmTexSRT_c m_texture_transformer;

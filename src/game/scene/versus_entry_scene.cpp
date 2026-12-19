@@ -33,7 +33,7 @@ dScEntry_c::icon_c::~icon_c()
 OamAnimation::~OamAnimation()
 { }
 
-void dScEntry_c::icon_c::Render()
+void dScEntry_c::icon_c::render()
 {
     volatile s16 xy[2];
     u16* screen_map;
@@ -71,7 +71,7 @@ void dScEntry_c::icon_c::Render()
                 scale = ((ENTRY_COURSE_PRESS_FRAMES - scale) << 8) + FX32_ONE;
             }
 
-            g_oam::Render(1, (OamAttr*)sprite_data, xy[0], xy[1], -1, -1, scale, scale, 0, -1);
+            g_oam::render(1, (OamAttr*)sprite_data, xy[0], xy[1], -1, -1, scale, scale, 0, -1);
             return;
         }
 
@@ -133,7 +133,7 @@ void dScEntry_c::icon_c::Render()
     g_oam ::render_sub((OamAttr*)sprite, xy[0], xy[1]);
 }
 
-void dScEntry_c::icon_c::Behavior()
+void dScEntry_c::icon_c::behavior()
 {
     if (m_param_a == ENTRY_ICON_COURSE_MARKER) {
         if (m_param_b == g_vs_course_index) {
@@ -143,7 +143,7 @@ void dScEntry_c::icon_c::Behavior()
                 m_param_b = g_vs_course_index;
         }
     }
-    dThIcon_c::Behavior();
+    dThIcon_c::behavior();
 }
 
 void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y)
@@ -190,7 +190,7 @@ void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y)
     }
 }
 
-void dScEntry_c::graphCallback_c::Init(dScEntry_c* scene, int screenBase)
+void dScEntry_c::graphCallback_c::init(dScEntry_c* scene, int screenBase)
 {
     entry_scene = scene;
     bg2_screen_base = screenBase;
@@ -238,7 +238,7 @@ void dScEntry_c::render_icons()
         return;
     icon_c* icon = m_icons;
     do {
-        icon->Render();
+        icon->render();
         icon_count = m_icon_count;
         icon_index++;
         icon++;
@@ -309,7 +309,7 @@ void dScEntry_c::render_player_scores()
     for (i = 0; i < count; i++) {
         int* p;
         int pid = entry_player_index(i);
-        g_oam::Render(
+        g_oam::render(
                 false,
                 s_score_star_icon_sprite,
                 xbase + i * stride,
@@ -321,7 +321,7 @@ void dScEntry_c::render_player_scores()
                 0,
                 -1
         );
-        p = (int*)g_oam::Render(
+        p = (int*)g_oam::render(
                 false,
                 s_digit_sprite,
                 xbase + ENTRY_SCORE_STAR_NUMBER_DX + i * stride,
@@ -337,7 +337,7 @@ void dScEntry_c::render_player_scores()
             *q = (val & (~ENTRY_OAM_TILE_MASK))
                     | ((g_num_stage_stars[pid] + (((u32)(val << 22)) >> 22)) & ENTRY_OAM_TILE_MASK);
         }
-        g_oam::Render(
+        g_oam::render(
                 false,
                 s_score_coin_icon_sprite,
                 xbase + i * stride,
@@ -358,7 +358,7 @@ void dScEntry_c::render_player_scores()
             rem = n % ENTRY_SCORE_MODULUS;
             tens = rem / ENTRY_SCORE_BASE;
             if (hundreds != 0) {
-                p = (int*)g_oam::Render(
+                p = (int*)g_oam::render(
                         false,
                         s_digit_sprite,
                         xbase + ENTRY_SCORE_COIN_NUMBER_DX + i * stride,
@@ -379,7 +379,7 @@ void dScEntry_c::render_player_scores()
                 dx = dx + ENTRY_DIGIT_GAP_ADVANCE;
             }
             if ((tens != 0) || (hundreds != 0)) {
-                p = (int*)g_oam::Render(
+                p = (int*)g_oam::render(
                         false,
                         s_digit_sprite,
                         xbase + dx + i * stride,
@@ -399,7 +399,7 @@ void dScEntry_c::render_player_scores()
             } else {
                 dx = dx + ENTRY_DIGIT_GAP_ADVANCE;
             }
-            p = (int*)g_oam::Render(
+            p = (int*)g_oam::render(
                     false,
                     s_digit_sprite,
                     xbase + dx + i * stride,

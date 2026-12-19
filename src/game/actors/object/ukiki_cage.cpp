@@ -43,7 +43,7 @@ s32 daObjHmBskt_c::init_resources()
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
@@ -67,7 +67,7 @@ s32 daObjHmBskt_c::init_resources()
     return 1;
 }
 
-s32 daObjHmBskt_c::Behavior()
+s32 daObjHmBskt_c::behavior()
 {
     is_clsn_in_range_on_screen(0, 0);
     m_angle.y = m_angle.y + m_horz_speed;
@@ -88,11 +88,11 @@ s32 daObjHmBskt_c::Behavior()
     return 1;
 }
 
-s32 daObjHmBskt_c::Render()
+s32 daObjHmBskt_c::render()
 {
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -101,8 +101,8 @@ s32 daObjHmBskt_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_hm_basket_model_file.Release();
-    g_hm_basket_collision_file.Release();
+    g_hm_basket_model_file.release();
+    g_hm_basket_collision_file.release();
     return 1;
 }
 

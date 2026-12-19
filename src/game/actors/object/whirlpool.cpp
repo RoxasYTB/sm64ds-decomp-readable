@@ -209,22 +209,22 @@ void daWater_Tatumaki_c::update_model_matrix()
 
 int daWater_Tatumaki_c::cleanup_resources()
 {
-    g_water_tatumaki_model_file.Release();
-    g_water_tatumaki_animation_file.Release();
+    g_water_tatumaki_model_file.release();
+    g_water_tatumaki_animation_file.release();
     return 1;
 }
 
 void daWater_Tatumaki_c::on_pending_destroy()
 { }
 
-int daWater_Tatumaki_c::Render()
+int daWater_Tatumaki_c::render()
 {
     m_texture_transformer.Update(m_anm_model.data);
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-int daWater_Tatumaki_c::Behavior()
+int daWater_Tatumaki_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute != 0) {
@@ -241,8 +241,8 @@ int daWater_Tatumaki_c::Behavior()
     m_angle.z = m_prev_angle.z;
 
     update_model_matrix();
-    m_texture_transformer.Advance();
-    m_anm_model.Advance();
+    m_texture_transformer.advance();
+    m_anm_model.advance();
     return 1;
 }
 

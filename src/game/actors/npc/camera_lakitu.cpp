@@ -770,32 +770,32 @@ void daC_Jugem_c::update_shadow_player()
 
 int daC_Jugem_c::cleanup_resources()
 {
-    g_c_jugem_model_file.Release();
-    g_c_jugem_wait_animation_file.Release();
-    g_c_jugem_wait_c_texture_sequence_file.Release();
+    g_c_jugem_model_file.release();
+    g_c_jugem_wait_animation_file.release();
+    g_c_jugem_wait_c_texture_sequence_file.release();
     return 1;
 }
 
 void daC_Jugem_c::on_pending_destroy()
 { }
 
-int daC_Jugem_c::Render()
+int daC_Jugem_c::render()
 {
     if (m_hidden == 1)
         return 1;
     m_texture_sequence.Update(m_anm_model1.data);
-    m_anm_model1.Render(0);
+    m_anm_model1.render(0);
     return 1;
 }
 
-int daC_Jugem_c::Behavior()
+int daC_Jugem_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     if (m_state[1])
         (this->*m_state[1])();
     update_pos(0);
-    m_anm_model1.Advance();
-    m_texture_sequence.Advance();
+    m_anm_model1.advance();
+    m_texture_sequence.advance();
     if (m_state == s_hover_state) {
         m_angle.x = m_prev_angle.x;
         m_angle.y = m_prev_angle.y;

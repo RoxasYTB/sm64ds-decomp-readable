@@ -28,8 +28,8 @@ enum DaObjVolcanoCannonCActorId {
 
 extern "C" {
 extern daObj_volcanoCannon_c::State s_volcano_cannon_fly_state;
-extern daObj_volcanoCannon_c::StateFunc s_volcano_cannon_enter_fly_pmf;
-extern daObj_volcanoCannon_c::StateFunc s_volcano_cannon_execute_fly_pmf;
+extern daObj_volcanoCannon_c::state_func s_volcano_cannon_enter_fly_pmf;
+extern daObj_volcanoCannon_c::state_func s_volcano_cannon_execute_fly_pmf;
 }
 
 static inline int is_off_screen(dActor_c* actor)
@@ -89,9 +89,9 @@ int daObj_volcanoCannon_c::enter_fly()
 int daObj_volcanoCannon_c::change_state(State* state)
 {
     m_state = state;
-    if (m_state->init == 0)
+    if (m_state->m_init_slot == 0)
         return 1;
-    return (this->*m_state->init)();
+    return (this->*m_state->m_init_slot)();
 }
 
 int daObj_volcanoCannon_c::cleanup_resources()
@@ -101,11 +101,11 @@ int daObj_volcanoCannon_c::cleanup_resources()
     return 1;
 }
 
-int daObj_volcanoCannon_c::Behavior()
+int daObj_volcanoCannon_c::behavior()
 {
     dec_if_above0_short(&m_kill_timer);
-    if (m_state->behavior != 0)
-        (this->*m_state->behavior)();
+    if (m_state->m_behavior_slot != 0)
+        (this->*m_state->m_behavior_slot)();
     update_pos(&m_cylinder_clsn);
     m_cylinder_clsn.clear();
     m_cylinder_clsn.Update();
@@ -120,7 +120,7 @@ int daObj_volcanoCannon_c::Behavior()
 int daObj_volcanoCannon_c::init_resources()
 {
     m_terminal_velocity = -FX32_CONST(200);
-    m_cylinder_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    m_cylinder_clsn.init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     change_state(&s_volcano_cannon_fly_state);
     return 1;
 }

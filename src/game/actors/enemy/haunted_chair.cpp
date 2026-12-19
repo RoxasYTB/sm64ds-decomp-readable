@@ -71,11 +71,11 @@ s32 daChair_c::init_resources()
     BMDFile* file = dExtSimpleModel_c::load_file(g_chair_model_file);
     m_model.set_file(file, 1, -1);
     m_shadow_model.init_cylinder();
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
     m_clsn_offset.x = 0;
     m_clsn_offset.y = 0;
     m_clsn_offset.z = 0;
-    m_cylinder.Init(this, m_clsn_offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_cylinder.init(this, m_clsn_offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     m_state = CHAIR_STATE_INIT;
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
@@ -84,21 +84,21 @@ s32 daChair_c::init_resources()
     return 1;
 }
 
-s32 daChair_c::Behavior()
+s32 daChair_c::behavior()
 {
     make_vanish_luigi_work_by_ptr(&m_cylinder);
     switch (m_state) {
         case CHAIR_STATE_INIT:
-            State0();
+            state0();
             break;
         case CHAIR_STATE_WAIT:
-            State1();
+            state1();
             break;
         case CHAIR_STATE_LAUNCH:
-            State2();
+            state2();
             break;
         case CHAIR_STATE_TIP_OVER:
-            State3();
+            state3();
             break;
     }
     update_model();
@@ -108,15 +108,15 @@ s32 daChair_c::Behavior()
     return 1;
 }
 
-s32 daChair_c::Render()
+s32 daChair_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daChair_c::cleanup_resources()
 {
-    g_chair_model_file.Release();
+    g_chair_model_file.release();
     return 1;
 }
 
@@ -158,7 +158,7 @@ int daChair_c::approach_state_value(s16* pos, s16* vel, s32 target, s16 thresh, 
     return 0;
 }
 
-void daChair_c::State0()
+void daChair_c::state0()
 {
     dActor_c* piano;
 
@@ -178,7 +178,7 @@ void daChair_c::State0()
     }
 }
 
-void daChair_c::State1()
+void daChair_c::state1()
 {
     Vector3 target_pos;
     dActor_c* target;
@@ -254,7 +254,7 @@ void daChair_c::State1()
     m_state_timer = 0;
 }
 
-void daChair_c::State2()
+void daChair_c::state2()
 {
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     m_state_timer++;
@@ -340,12 +340,12 @@ void daChair_c::State2()
             pos.x = m_pos.x;
             pos.y = m_pos.y;
             pos.z = m_pos.z;
-            ((daPly_c*)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+            ((daPly_c*)actor)->hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
         }
     }
 }
 
-void daChair_c::State3()
+void daChair_c::state3()
 {
     s16* tracked = m_tracked_angle;
     int angle;

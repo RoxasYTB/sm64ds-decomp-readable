@@ -22,7 +22,7 @@ void dThIcon_c::Place(int kind, s16 x, s16 y, s16 half_w, s16 half_h)
     m_press_time = 10;
 }
 
-void dThIcon_c::Behavior()
+void dThIcon_c::behavior()
 {
     if (m_press_timer <= 0)
         return;
@@ -40,7 +40,7 @@ void dThIcon_c::Behavior()
         m_ready = 1;
 }
 
-void dThIcon_c::Render()
+void dThIcon_c::render()
 { }
 
 int dThIcon_c::touch_area_update(int player)

@@ -16,7 +16,7 @@ struct Dealer {
     Dealer();
     ~Dealer();
 
-    int Load();
+    int load();
     void Update();
     void Draw();
     void play_idle();
@@ -28,7 +28,7 @@ struct Dealer {
     void state_deal();
     void start_reveal(int count, s16* counter);
     void state_reveal();
-    int is_busy();
+    int m_is_busy();
     int is_anim_done();
     void start_swap();
     void state_swap();

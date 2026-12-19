@@ -40,18 +40,18 @@ void daRFlag_c::update_model_matrix()
 
 int daRFlag_c::cleanup_resources()
 {
-    g_obj_race_flag_model_file.Release();
-    g_obj_race_flag_wait_animation_file.Release();
+    g_obj_race_flag_model_file.release();
+    g_obj_race_flag_wait_animation_file.release();
     return 1;
 }
 
-int daRFlag_c::Render()
+int daRFlag_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-int daRFlag_c::Behavior()
+int daRFlag_c::behavior()
 {
     unsigned int id;
     dActor_c* a;
@@ -83,7 +83,7 @@ int daRFlag_c::Behavior()
         }
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_model_matrix();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
@@ -96,7 +96,7 @@ int daRFlag_c::init_resources()
     m_anm_model.set_anim(
             dExtFrameCtrl_c::load_file(g_obj_race_flag_wait_animation_file), ANIM_LOOP, FX32_ONE, 0
     );
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             R_FLAG_CLSN_RADIUS,
             FX32_CONST(660),

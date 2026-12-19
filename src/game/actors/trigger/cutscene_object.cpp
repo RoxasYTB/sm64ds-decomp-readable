@@ -637,7 +637,7 @@ void StaffRoll::draw_sparkles()
             s = SPARKLE_MAX_STEP;
         if (s == 0)
             continue;
-        g_oam::Render(
+        g_oam::render(
                 1, s_sparkle_sprites[idx], e->x, e->y, -1, 1, ((SPARKLE_MAX_STEP - s) << 10) + FX32_ONE, 0
         );
     }
@@ -721,7 +721,7 @@ void StaffRoll::draw_the_end()
     else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
         idx = THE_END_SPRITE_ITALIAN;
 
-    g_oam::Render(0, s_the_end_sprites_by_language[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
+    g_oam::render(0, s_the_end_sprites_by_language[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 void StaffRoll::show_the_end()
@@ -1153,7 +1153,7 @@ void StaffRoll::draw_stars()
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (star->visible) {
-            g_oam::Render(true, s_star_sprites[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
+            g_oam::render(true, s_star_sprites[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
         }
         star++;
     }
@@ -2168,7 +2168,7 @@ int StaffRoll::count_unlocked_characters()
     return count;
 }
 
-void StaffRoll::Reset()
+void StaffRoll::reset()
 {
     unused_word_a = 0;
     unused_word_b = 0;
@@ -2405,7 +2405,7 @@ int StaffRoll::Update()
     return update_burst();
 }
 
-void StaffRoll::Init()
+void StaffRoll::init()
 {
     void* f;
     void* r5;
@@ -2522,7 +2522,7 @@ void StaffRoll::Init()
     decompress_lz16(f, star_chars);
     deallocate(f);
 
-    Reset();
+    reset();
 }
 
 int daDemo_c::free_staff_roll()
@@ -2563,14 +2563,14 @@ int daDemo_c::create_staff_roll(unsigned char* src)
     this->m_staff_roll = p;
     if (this->m_staff_roll == 0)
         return 0;
-    this->m_staff_roll->Init();
+    this->m_staff_roll->init();
     return apply_staff_roll_cue();
 }
 
 void daDemo_c::anmModel_c::update_anim(const AnimEntry* table)
 {
-    Advance();
-    if (!Finished())
+    advance();
+    if (!finished())
         return;
     s8 next = table[m_anim_entry].next;
     if (next < 0)
@@ -2608,7 +2608,7 @@ void daDemo_c::anmModel_c::update_tex_seq()
 void daDemo_c::anmModel_c::advance_tex_seq()
 {
     if (m_tex_seq != 0)
-        m_tex_seq->Advance();
+        m_tex_seq->advance();
 }
 
 int daDemo_c::anmModel_c::load_files(
@@ -2655,17 +2655,17 @@ daDemo_c::anmModel_c::~anmModel_c()
 
     file = m_model_file;
     if (file != 0)
-        file->Release();
+        file->release();
     for (i = 0; i < m_num_anim_files; i++) {
         file = m_anim_files[i];
         if (file != 0)
-            file->Release();
+            file->release();
     }
     if (m_tex_seq != 0) {
         for (i = 0; i < m_num_tex_seq_files; i++) {
             file = m_tex_seq_files[i];
             if (file != 0)
-                file->Release();
+                file->release();
         }
         delete m_tex_seq;
     }
@@ -2683,7 +2683,7 @@ daDemo_c::simpleModel_c::~simpleModel_c()
 {
     SharedFilePtr* file = m_file;
     if (file != 0) {
-        file->Release();
+        file->release();
     }
 }
 #pragma defer_codegen off
@@ -3271,7 +3271,7 @@ int daDemo_c::cleanup_resources()
 void daDemo_c::on_pending_destroy()
 { }
 
-int daDemo_c::Render()
+int daDemo_c::render()
 {
     if (param1 == DEMO_CLOUDS) {
         struct {
@@ -3289,7 +3289,7 @@ int daDemo_c::Render()
             s.p->t.x = tbl[0];
             s.p->t.y = tbl[1];
             s.p->t.z = tbl[2];
-            m_model->Render(0);
+            m_model->render(0);
             tbl += 3;
             i++;
         } while ((unsigned)i < DEMO_NUM_CLOUDS);
@@ -3300,16 +3300,16 @@ int daDemo_c::Render()
         return 1;
     if (m_model != 0) {
         m_model->apply_opacity(op, 0);
-        m_model->Render(&m_scale);
+        m_model->render(&m_scale);
     } else if (m_anm_model != 0) {
         ((anmModel_c*)m_anm_model)->update_tex_seq();
         m_anm_model->apply_opacity(m_opacity, 0);
-        m_anm_model->Render(&m_scale);
+        m_anm_model->render(&m_scale);
     }
     return 1;
 }
 
-int daDemo_c::Behavior()
+int daDemo_c::behavior()
 {
     Vector3 v;
     Vector3 asr;

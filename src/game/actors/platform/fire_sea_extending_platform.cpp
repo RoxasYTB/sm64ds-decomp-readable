@@ -38,26 +38,26 @@ void daObjKm2_Nobiru_c::update_model_transform()
 int daObjKm2_Nobiru_c::cleanup_resources()
 {
     m_collider.disable();
-    pole_lift_model_file.Release();
-    pole_lift_clsn_file.Release();
+    pole_lift_model_file.release();
+    pole_lift_clsn_file.release();
     return 1;
 }
 
 void daObjKm2_Nobiru_c::on_pending_destroy()
 { }
 
-int daObjKm2_Nobiru_c::Render()
+int daObjKm2_Nobiru_c::render()
 {
     Vector3 scale;
     scale.x = FX32_ONE;
 
     scale.y = m_collider.get_scale_y();
     scale.z = FX32_ONE;
-    m_model.Render(&scale);
+    m_model.render(&scale);
     return 1;
 }
 
-int daObjKm2_Nobiru_c::Behavior()
+int daObjKm2_Nobiru_c::behavior()
 {
     s32 scale_y = m_collider.get_scale_y();
     if (m_growing) {

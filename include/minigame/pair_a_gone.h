@@ -8,14 +8,14 @@ struct dMgMCarlo2CardObj_c {
     dMgMCarlo2CardObj_c();
     ~dMgMCarlo2CardObj_c();
 
-    virtual void Render();
+    virtual void render();
     virtual void Update(int event);
 
     int hit_test();
     int is_pair_with(dMgMCarlo2CardObj_c* other);
     void flip_away(int n);
     void deal_in(int slot);
-    void Init(int slot);
+    void init(int slot);
 
     dMgMCarlo2CardObj_c* m_prev;
     dMgMCarlo2CardObj_c* m_next;
@@ -45,8 +45,8 @@ struct dScMgMCarlo2_c : dScMgSingle3DBase_c {
     s16 m_deal_count;
 
     s32 init_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
     s32 cleanup_resources();

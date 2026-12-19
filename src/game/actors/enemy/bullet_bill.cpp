@@ -59,7 +59,7 @@ s32 daKlr_c::init_resources()
         offset.x = 0;
         offset.y = -FX32_CONST(80);
         offset.z = 0;
-        m_cyl_clsn.Init(
+        m_cyl_clsn.init(
                 this,
                 offset,
                 FX32_CONST(120),
@@ -70,12 +70,12 @@ s32 daKlr_c::init_resources()
     }
     m_state = STATE_FLY;
     m_state_timer = 0;
-    m_wall_clsn.Init(this, FX32_CONST(50), 0, 0, 0);
+    m_wall_clsn.init(this, FX32_CONST(50), 0, 0, 0);
     m_smoke_trail_id = 0;
     return 1;
 }
 
-s32 daKlr_c::Behavior()
+s32 daKlr_c::behavior()
 {
     int flags;
     u32 which;
@@ -108,7 +108,7 @@ s32 daKlr_c::Behavior()
                         pos.x = m_pos.x;
                         pos.y = m_pos.y;
                         pos.z = m_pos.z;
-                        ((daPly_c*)o)->Hurt(pos, KLR_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                        ((daPly_c*)o)->hurt(pos, KLR_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                         m_state = STATE_SHOT_DOWN;
                         Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, m_cam_space_pos);
                     }
@@ -139,17 +139,17 @@ s32 daKlr_c::Behavior()
     return 1;
 }
 
-s32 daKlr_c::Render()
+s32 daKlr_c::render()
 {
-    m_model.Render(0);
-    m_model2.Render(0);
+    m_model.render(0);
+    m_model2.render(0);
     return 1;
 }
 
 s32 daKlr_c::cleanup_resources()
 {
-    g_killer_body_model_file.Release();
-    g_killer_face_model_file.Release();
+    g_killer_body_model_file.release();
+    g_killer_face_model_file.release();
     return 1;
 }
 

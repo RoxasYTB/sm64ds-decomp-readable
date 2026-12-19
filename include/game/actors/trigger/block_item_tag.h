@@ -15,7 +15,7 @@ struct daObjBlockItemTag_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
+    virtual int behavior();
 
     static void get_spawn_pos(Vector3& destination, daObjBlockItemTag_c& tag);
 

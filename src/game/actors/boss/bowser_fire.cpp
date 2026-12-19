@@ -135,8 +135,8 @@ int daKpaFire_c::init_resources()
     if (this->m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    this->md_cc_ac_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
-    this->m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    this->md_cc_ac_c.init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    this->m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     this->m_vert_accel = -FX32_CONST(4);
     this->m_terminal_velocity = -FX32_CONST(30);
@@ -178,7 +178,7 @@ int daKpaFire_c::init_resources()
     return 1;
 }
 
-int daKpaFire_c::Behavior()
+int daKpaFire_c::behavior()
 {
     m_tick_count += 1;
     (this->*s_update_by_variant[m_variant].pmf)();
@@ -199,7 +199,7 @@ int daKpaFire_c::Behavior()
     return 1;
 }
 
-int daKpaFire_c::Render()
+int daKpaFire_c::render()
 {
     return 1;
 }

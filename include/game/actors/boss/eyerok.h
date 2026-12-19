@@ -65,11 +65,11 @@ struct daIwante_c : dBgActor_c {
 
     virtual ~daIwante_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     int on_aimed_at_with_egg();
 

@@ -22,7 +22,7 @@ s32 daObjBSwdoor_c::init_resources()
     return r;
 }
 
-s32 daObjBSwdoor_c::Behavior()
+s32 daObjBSwdoor_c::behavior()
 {
     s32 r = update_shutter();
     update_clsn_pos_and_rot();
