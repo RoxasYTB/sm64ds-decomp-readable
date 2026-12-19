@@ -17,12 +17,15 @@
 #include "nitro/spi/userInfo.h"
 #include "nitro/mi/memory.h"
 
+#define OS_MAC_ADDRESS_SIZE 6
+#define WORD_ALIGN_MASK    3
+
 void OS_GetMacAddress(unsigned char *macAddress) {
     u8 *src;
 
     src = (u8 *)((u32)(OS_GetSystemWork()->nvramUserInfo) +
-                 ((sizeof(NVRAMConfig) + 3) & ~0x00000003));
-    MI_CpuCopy8(src, macAddress, 6);
+                 ((sizeof(NVRAMConfig) + WORD_ALIGN_MASK) & ~WORD_ALIGN_MASK));
+    MI_CpuCopy8(src, macAddress, OS_MAC_ADDRESS_SIZE);
 }
 
 /* The older SDK's 0x50-byte OSOwnerInfo: nickName and comment have no

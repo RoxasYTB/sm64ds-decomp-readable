@@ -27,6 +27,8 @@
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 
+#define CAM_STEP_UNLIMITED 0x7fffffff /* the largest step: no limit on the approach */
+
 extern "C" {
 /* local extern: these camera vector helpers have no header outside the
    decl_common.h catch-all, which is C. */
@@ -51,7 +53,7 @@ void Camera_ApproachOrbitAroundTarget(dCamera_c *cam, int distTarget, int distSt
     short horzAng;
     Vector3 *trans = &reinterpret_cast<dActor_c *>(cam->mTargetPlayer)->mPos;
     Vec3fGetDistAndAngle(trans, &cam->pos, &dist, &vertAng, &horzAng);
-    ApproachAsymptotic(&dist, distTarget, distStep, 0x7fffffff);
+    ApproachAsymptotic(&dist, distTarget, distStep, CAM_STEP_UNLIMITED);
     if (vertDiv != 0)
         ApproachAngle(&vertAng, vertTarget, vertDiv, DEG(90), 0);
     if (horzDiv != 0)
@@ -86,8 +88,8 @@ int CutsceneGrandStarFlyAppCvars(dCamera_c *cam) {
     Vec3fGetDistAndAngle(&va, &cam->pos, &dist, &ang, &angY);
     ApproachLinear(dist, 0, cam->mScriptParam);
     Vec3fSetDistAndAngle(&cam->pos, &va, dist, ang, angY);
-    ApproachVec3fAsymptoticUniform(&cam->pos, &va, 0x28);
-    ApproachVec3fAsymptotic(&cam->lookAt, &vb, FX32_CONST(0.5), 0xccc, FX32_CONST(0.5));
+    ApproachVec3fAsymptoticUniform(&cam->pos, &va, 0x28); // rate 0x28 in 20.12 fixed point
+    ApproachVec3fAsymptotic(&cam->lookAt, &vb, FX32_CONST(0.5), 0xccc, FX32_CONST(0.5)); // 0xccc is just under 0.8 in 20.12
     return 1;
 }
 

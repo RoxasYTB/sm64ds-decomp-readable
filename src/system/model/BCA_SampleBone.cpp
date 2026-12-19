@@ -129,7 +129,7 @@ unsigned short BCA_InterpolateAngle(int a0, int a1, int shift, int a3, short *tb
     if (sfrac == 0)
         return lo;
 
-    if (abs(lo - hi) >= 0x800) {
+    if (abs(lo - hi) >= BCA_ANGLE_RANGE / 2) {
         if (lo > hi)
             hi = (short)(hi + BCA_ANGLE_RANGE);
         else

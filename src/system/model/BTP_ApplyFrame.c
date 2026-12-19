@@ -3,6 +3,11 @@
 #include "private/BTP_File.h"
 #include "nitro/os/system.h"
 
+#define BTP_NO_MATERIAL 0xffff
+#define BTP_TEXFMT_SHIFT 26 /* the texture format is bits 26-28 of the texture flags */
+#define BTP_TEXFMT_MASK  7
+#define BTP_TEXFMT_PLTT4 2  /* the 4-colour format: palette offsets count 8-byte units */
+
 /* Texture-pattern (BTP) step: for each sequence of the BTP file, find the
  * last key whose frame is <= the requested frame, then point the material
  * the sequence drives at that key's texture and palette. dExtAnmTexPat_c
@@ -52,7 +57,7 @@ void BTP_ApplyFrame(struct ModelComponents *model, struct BTP_File *file, unsign
         struct BMD_Texture *tex;
         int flags;
         e = &file->seqRecords[i];
-        if (e->materialId == 0xffff) {
+        if (e->materialId == BTP_NO_MATERIAL) {
             OS_Terminate();
         }
         mat = &((struct MaterialState *)model->materials)[e->materialId];
@@ -76,13 +81,13 @@ void BTP_ApplyFrame(struct ModelComponents *model, struct BTP_File *file, unsign
         tex = &model->modelFile->textures[idx0];
         mat->texImageParam = model->modelFile->materials[e->materialId].texImageParam;
         mat->texImageParam |= tex->flags;
-        flags = (tex->flags >> 26) & 7;
+        flags = (tex->flags >> BTP_TEXFMT_SHIFT) & BTP_TEXFMT_MASK;
         if (file->numPalRecords != 0) {
             u16 t = file->keyPalIndices[k];
             int c = file->palRecords[t].resourceId;
             if (c != (-1)) {
                 struct BMD_Palette *pal = &model->modelFile->palettes[c];
-                if (flags == 2) {
+                if (flags == BTP_TEXFMT_PLTT4) {
                     mat->texPlttBase = pal->vramOffset >> 3;
                 } else {
                     mat->texPlttBase = pal->vramOffset >> 4;

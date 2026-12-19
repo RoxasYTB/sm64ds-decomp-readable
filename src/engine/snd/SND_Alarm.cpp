@@ -15,6 +15,8 @@
 #include "types.h"
 #include "nitro/snd/alarm.h"
 
+#define SND_ALARM_SLOT_MASK 0xff /* the alarm index: bits 0-7 the callback slot, bits 8-15 its id */
+
 #define SND_ALARM_COUNT 8
 
 typedef struct AlarmCallback {
@@ -54,8 +56,8 @@ u8 SNDi_SetAlarmHandler(u32 idx, SNDAlarmCallback cb, void *data) {
 }
 
 void SNDi_CallAlarmHandler(s32 idx) {
-    AlarmCallback *ac = &sCallbackTable[idx & 0xff];
-    if (((idx >> 8) & 0xff) != ac->id)
+    AlarmCallback *ac = &sCallbackTable[idx & SND_ALARM_SLOT_MASK];
+    if (((idx >> 8) & SND_ALARM_SLOT_MASK) != ac->id)
         return;
     if (ac->cb == 0)
         return;

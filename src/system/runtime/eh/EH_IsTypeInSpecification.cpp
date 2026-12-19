@@ -14,7 +14,7 @@ int EH_IsTypeInSpecification(void *a, ExSpecification *spec) {
         buf[0] = val;
         if (__throw_catch_compare((unsigned char *)a, (unsigned char *)val, &buf[1]))
             return 1;
-        p += 4;
+        p += sizeof(unsigned int);
     }
     return 0;
 }

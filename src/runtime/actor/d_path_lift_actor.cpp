@@ -326,7 +326,7 @@ void dPathLiftActor_c::BaseInitResources()
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++)
         mModels[i].SetFile((BMD_File *)gKokutenModelFile.filePtr, 1, -1);
 
-    mPath.FromID(param1 & 0xff);
+    mPath.FromID(param1 & 0xff); // the low byte of param1 is the path ID
     if (Param08ModeIs1Or2()) SetState(PATH_LIFT_STATE_WAIT);
     else SetState(PATH_LIFT_STATE_PATH);
 

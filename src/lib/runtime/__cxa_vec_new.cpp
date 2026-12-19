@@ -32,6 +32,8 @@
 
 #include "MWCPlusLib.h"
 
+#define CXA_COOKIE_WITH_ELEM_SIZE 8 /* a cookie this big also stores the element size, below the count */
+
 extern "C" void DestroyPartialArray(void *base, void *current, unsigned int size, dtor_t dtor);
 
 extern "C" void *__cxa_vec_new(unsigned int n, unsigned int elem_size, unsigned int cookie_size,
@@ -43,8 +45,8 @@ extern "C" void *__cxa_vec_new(unsigned int n, unsigned int elem_size, unsigned 
     if (cookie_size) {
         char *base = block + cookie_size;
         ((unsigned int *)base)[-1] = n;
-        if (cookie_size >= 8) {
-            ((unsigned int *)base)[-2] = elem_size;
+        if (cookie_size >= CXA_COOKIE_WITH_ELEM_SIZE) {
+            ((unsigned int *)base)[-2] = elem_size; // the element size sits below the count
         }
     }
     if (ctor) {

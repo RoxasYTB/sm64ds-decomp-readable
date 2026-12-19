@@ -308,7 +308,7 @@ void LoadMultiBootResources(int unused) {
     LoadTextNarcs();
     LoadArchive(ARCHIVE_EN1);
     sPrevHeap->SetDefault();
-    RunSceneOverlayHooks(6);
+    RunSceneOverlayHooks(6); // scene overlay hook group 6
     LoadOverlay((int)&OVERLAY_100_ID);
     LoadOverlay((int)&OVERLAY_102_ID);
     sPrevHeap = ((mHeap::Heap_t *)CreateHeapInSoundMemory())->SetDefault();

@@ -34,7 +34,7 @@ WMErrCode WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, u16 u
                          u16 ggid0, u16 ggid1, u16 tgid, u8 attr) {
     WMErrCode result;
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_MP_PARENT);
+    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_MP_PARENT); // two states follow
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if (userGameInfo == NULL)
@@ -44,7 +44,7 @@ WMErrCode WM_SetGameInfo(WMCallbackFunc callback, const u16 *userGameInfo, u16 u
     MI_CpuCopy32(userGameInfo, tmpUserGameInfoBuf, userGameInfoSize);
     DC_StoreRange((void *)tmpUserGameInfoBuf, userGameInfoSize);
     WM_SetCallbackTable(WM_APIID_SET_GAMEINFO, callback);
-    result = WM_SendCommand(WM_APIID_SET_GAMEINFO, 6, (u32)tmpUserGameInfoBuf,
+    result = WM_SendCommand(WM_APIID_SET_GAMEINFO, 6, /* six arguments follow */ (u32)tmpUserGameInfoBuf,
                             (u32)userGameInfoSize, (u32)ggid0, (u32)ggid1, (u32)tgid, (u32)attr);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
@@ -76,7 +76,7 @@ WMErrCode WM_SetLifeTime(WMCallbackFunc callback, u16 tableNumber, u16 camLifeTi
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     WM_SetCallbackTable(WM_APIID_SET_LIFETIME, callback);
-    result = WM_SendCommand(WM_APIID_SET_LIFETIME, 3, (u32)tableNumber, (u32)camLifeTime,
+    result = WM_SendCommand(WM_APIID_SET_LIFETIME, 3, /* three arguments follow */ (u32)tableNumber, (u32)camLifeTime,
                             (u32)frameLifeTime);
     if (result != WM_ERRCODE_SUCCESS)
         return result;

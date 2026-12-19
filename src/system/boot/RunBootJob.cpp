@@ -64,7 +64,7 @@ extern "C" void RunBootJob(int unused) {
     }
     LoadOverlay((int)&OVERLAY_1_ID);
     if (isChild) {
-        Sound::LoadGroupAndSetBank(0x2f, 0x36);
+        Sound::LoadGroupAndSetBank(0x2f, 0x36); // a download-play child loads sound group 0x2f with bank 0x36
     } else {
         Sound::LoadInitialGroup(0);
     }
