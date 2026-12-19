@@ -939,6 +939,28 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define CAP_PHASE_TOON_OFF 7
 #define CAP_FLAG_OTHER_CHAR 0x8000
 
+/* daPly_c::mAnimScriptId: 1 + the index of the script in sAnimScripts (OP_ for
+ * the opening, ED_ for the ending), 0 for none. */
+#define ANIM_SCRIPT_NONE 0
+#define ANIM_SCRIPT_OP_WAIT 1
+#define ANIM_SCRIPT_OP_GO 2
+#define ANIM_SCRIPT_OP_STAND_UP 3
+#define ANIM_SCRIPT_OP_POINT 4
+#define ANIM_SCRIPT_ED_WAIT 5
+#define ANIM_SCRIPT_ED_LOOK_LEFT 6
+#define ANIM_SCRIPT_ED_NOD 7
+#define ANIM_SCRIPT_ED_CAP_OFF 8
+#define ANIM_SCRIPT_ED_KISS_WAIT 9
+#define ANIM_SCRIPT_ED_KISS_TO_POSE 10
+#define ANIM_SCRIPT_ED_WAVE 11
+#define ANIM_SCRIPT_ED_PUT_UP_WAIT 12
+#define ANIM_SCRIPT_ED_KISS_POSE 13
+#define ANIM_SCRIPT_ED_FLY_START 14
+#define ANIM_SCRIPT_ED_FLY 15
+#define ANIM_SCRIPT_ED_LOOK_LEFT2 16
+#define ANIM_SCRIPT_ED_BRAKE 17
+#define ANIM_SCRIPT_ED_CAP_OFF_WAIT 18
+
 /* Durations, in frames. */
 #define POWERUP_DURATION 600          /* metal, vanish, fire, balloon, mega */
 #define WING_CAP_DURATION 1800
@@ -1374,7 +1396,7 @@ int daPly_c::TurnToAngle(unsigned char *params, int beginFrame, int endFrame) {
         int dt = endFrame - beginFrame;
         this->mAngleYSpeed = (short)AngleDiff(this->mAngle.y, ReadUnalignedShort(params)) / dt;
         this->mStateWork = (u8)dt;
-        this->mAnimScriptId = 0;
+        this->mAnimScriptId = ANIM_SCRIPT_NONE;
         this->mAnimScriptStep = 0;
         this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
@@ -1619,7 +1641,7 @@ void daPly_c::UpdateAnimScript() {
     dExtFrameCtrl_c *anim;
     unsigned int frame;
 
-    if (this->mAnimScriptId == 0)
+    if (this->mAnimScriptId == ANIM_SCRIPT_NONE)
         return;
 
     base = sAnimScripts[this->mAnimScriptId - 1];
@@ -1695,19 +1717,19 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
     flag = 0;
 
     switch (this->mAnimScriptId) {
-    case 8:
+    case ANIM_SCRIPT_ED_CAP_OFF:
         if (this->param1 != PLAYER_CHAR_MARIO) {
             this->mHasNoCap = 0;
         }
         /* fallthrough */
-    case 9:
-    case 10:
+    case ANIM_SCRIPT_ED_KISS_WAIT:
+    case ANIM_SCRIPT_ED_KISS_TO_POSE:
         if (this->mCapActor != 0) {
             this->mCapActor->MarkForDestruction();
             this->mCapActor = 0;
         }
         break;
-    case 15:
+    case ANIM_SCRIPT_ED_FLY:
         this->mRootMotionMode = ROOT_MOTION_OFF;
         break;
     default:
@@ -1715,27 +1737,27 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
     }
 
     switch (state2) {
-    case 8:
+    case ANIM_SCRIPT_ED_CAP_OFF:
         flag = 0x14;
         break;
-    case 9:
+    case ANIM_SCRIPT_ED_KISS_WAIT:
         flag = 0x15;
         break;
-    case 10:
+    case ANIM_SCRIPT_ED_KISS_TO_POSE:
         flag = 0x16;
         break;
-    case 5:
+    case ANIM_SCRIPT_ED_WAIT:
         if (!this->IsState(daPly_c::ST_WAIT)) {
             this->ChangeState(daPly_c::ST_WAIT);
         }
         break;
-    case 14:
+    case ANIM_SCRIPT_ED_FLY_START:
         this->mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
         break;
-    case 2:
+    case ANIM_SCRIPT_OP_GO:
         Sound::PlayBank0(NCS_SE_PT_OP_LETSGO_M, mCamSpacePos);
         break;
-    case 4:
+    case ANIM_SCRIPT_OP_POINT:
         Sound::PlayBank0(NCS_SE_PT_OP_CASTLE_W, mCamSpacePos);
         break;
     default:
@@ -2972,7 +2994,7 @@ int daPly_c::ApplyCurrentFlow() {
     s32 k;
     s32 scale;
 
-    if (mSurfaceType != 0xb) return 0;
+    if (mSurfaceType != SURFACE_TYPE_CURRENT) return 0;
     if (mFloorPathID != 0xff) {
         PathPtr path;
         Vector3_16f dir;
@@ -3029,11 +3051,11 @@ int daPly_c::UpdateQuicksand() {
     int state = mSurfaceType;
     int inc;
 
-    if (state == 1) {
-        if (mIsMetal != 0) state = 8;
+    if (state == SURFACE_TYPE_LAVA) {
+        if (mIsMetal != 0) state = SURFACE_TYPE_QUICKSAND_DEEP;
     }
 
-    if (state < 6 || state > 9) {
+    if (state < SURFACE_TYPE_QUICKSAND_SHALLOW || state > SURFACE_TYPE_QUICKSAND_SINK) {
         if (!this->IsState(St_DeadPit)) {
             mSinkDepth = 0;
         }
@@ -3102,7 +3124,7 @@ int daPly_c::ApplyFloorPathPush(int p1) {
     if (this->mIsMetal != 0 || (this->mIsNoControl != 0 && p1 != 0) || this->IsState(St_Shell) || this->IsState(St_DebugFly))
         return 0;
 
-    if (this->mSurfaceType == 0xb)
+    if (this->mSurfaceType == SURFACE_TYPE_CURRENT)
         return 0;
 
     if (mFloorPathID != 0xff) {
@@ -3511,15 +3533,15 @@ int daPly_c::CheckWaterEntry(int y) {
 int daPly_c::CheckGroundEvents() {
     int r;
     switch (this->mSurfaceType) {
-    case 4:
+    case SURFACE_TYPE_DEATH_PIT:
 
-    case 5:
+    case SURFACE_TYPE_SAFE_PIT:
         if ((r = this->CheckDeathBarrier()) != 0) {
             return r;
         }
         break;
 
-    case 19:
+    case SURFACE_TYPE_WIND:
         if ((r = TryEnterWindCarry()) != 0) {
             return r;
         }
@@ -3528,13 +3550,13 @@ int daPly_c::CheckGroundEvents() {
         }
         break;
 
-    case 18:
+    case SURFACE_TYPE_ENDLESS_STAIRS:
         if ((r = this->LoopEndlessStairs()) != 0) {
             return r;
         }
         break;
 
-    case 15:
+    case SURFACE_TYPE_RACE_START:
         if (gShowRaceTimer != 0) {
             break;
         }
@@ -3543,7 +3565,7 @@ int daPly_c::CheckGroundEvents() {
         gRaceTimer.StartTimer();
         break;
 
-    case 16:
+    case SURFACE_TYPE_RACE_GOAL:
         if (gRaceTimer.mIsRunning == 0) {
             break;
         }
@@ -3570,7 +3592,7 @@ int daPly_c::CheckGroundEvents() {
         }
     }
     if (this->mMeshClsn.IsOnGround()) {
-        if (this->mProbedSurfaceType == 1) {
+        if (this->mProbedSurfaceType == SURFACE_TYPE_LAVA) {
             int d = (this->mPos.y) - (this->mProbedGroundY);
             if (d < 0) {
                 d = -d;
@@ -4252,7 +4274,7 @@ void daPly_c::ArmQuicksandRunTimer() {
     } else if (flags & 0x80) {
         if (mMeshClsn.IsOnGround()) {
             int r = mMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType();
-            if (r >= 6 && r <= 9) return;
+            if (r >= SURFACE_TYPE_QUICKSAND_SHALLOW && r <= SURFACE_TYPE_QUICKSAND_SINK) return;
             mQuicksandRunFlags = 0;
             mQuicksandRunTimer = 0;
         } else {
@@ -5689,7 +5711,7 @@ int daPly_c::St_DeadPit_Init() {
                 t = 1;
             if (t == 0) {
                 int a = 2;
-                if (mSurfaceType == 5) a = 0;
+                if (mSurfaceType == SURFACE_TYPE_SAFE_PIT) a = 0;
                 HitDeathPlane(a);
             } else {
                 if (mPlayerNo == gLocalPlayerId)
@@ -8312,7 +8334,7 @@ int daPly_c::St_CameraZoom_Cleanup() {
 int daPly_c::TryEnterEndingFromZoom() {
     short ang;
     short angle;
-    if (mSurfaceType == 0xd && NumStars() >= 0xe) {
+    if (mSurfaceType == SURFACE_TYPE_LIGHT_BEAM && NumStars() >= 0xe) {
         ang = mHeadRot[2];
         angle = GetAngleToCamera(mPlayerNo);
         if (ang <= 0x1c00 && angle >= -0x1000 && angle <= 0x1000) {
@@ -10189,7 +10211,7 @@ int daPly_c::CheckCeilingHit() {
     line.SetObjAndLine(v1, v2, this);
     if (line.DetectClsn()) {
         ::Vector3 cp = line.GetClsnPos();
-        if (line.surface.clps.GetSurfaceType() == 3) {
+        if (line.surface.clps.GetSurfaceType() == SURFACE_TYPE_HANG_CEILING) {
             if (!IsHoldingObject(this)) {
                 ChangeState(St_CeilingGrate);
                 mPos.y = cp.y - FX32_CONST(120);
@@ -10229,7 +10251,7 @@ int daPly_c::GetCeilingGrateY() {
     v2.y = y2 + 0xb4000;
     line.SetObjAndLine(v1, v2, this);
     if (line.DetectClsn()) {
-        if (line.surface.clps.GetSurfaceType() == 3) {
+        if (line.surface.clps.GetSurfaceType() == SURFACE_TYPE_HANG_CEILING) {
             ::Vector3 clsnPos = line.GetClsnPos();
             dCamera_c *cam = gCamera;
             int t = line.surface.clps.GetCameraBehavior();
@@ -11630,9 +11652,9 @@ int daPly_c::St_Wait_Cleanup() {
     mSleepStage = 0;
     if (!IsVsMode() &&
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || IsCastleFallCutsceneRunning())) {
-        if (mAnimScriptId == 0xf)
+        if (mAnimScriptId == ANIM_SCRIPT_ED_FLY)
             mRootMotionMode = ROOT_MOTION_OFF;
-        mAnimScriptId = 0;
+        mAnimScriptId = ANIM_SCRIPT_NONE;
         mAnimScriptStep = 0;
     }
     return 1;
@@ -17491,7 +17513,7 @@ int daPly_c::St_WindCarry_Main() {
     UpdateAirMovement(0x1800, 0x800);
     {
         int val = mPos.y + FX32_CONST(1300);
-        if (mSurfaceType == 0x13 && val > -0x2134000 && val < 0x898000) {
+        if (mSurfaceType == SURFACE_TYPE_WIND && val > -0x2134000 && val < 0x898000) {
             int speed;
             if (val < 0)
                 speed = FX32_CONST(50);
@@ -18267,7 +18289,7 @@ int daPly_c::St_Land_Init() {
 
     if (mJumpedFromQuicksand == 0) {
         int v = mSurfaceType;
-        if (v >= 6 && v <= 9) {
+        if (v >= SURFACE_TYPE_QUICKSAND_SHALLOW && v <= SURFACE_TYPE_QUICKSAND_SINK) {
             int s = mSinkDepth;
             if (s < 0x1e000) {
                 mSinkDepth = FX32_CONST(30);
@@ -19352,7 +19374,7 @@ int daPly_c::TryEnterBigFallLanding() {
 
     if (c == SUBLEVEL_SNOW_LAND || c == SUBLEVEL_SNOW_MT || c == SUBLEVEL_DESERT_LAND || c == SUBLEVEL_RAINBOW_MARIO) {
         int val = mSurfaceType;
-        if (val == 1 || val == 0xe) {
+        if (val == SURFACE_TYPE_LAVA || val == 0xe) {
             return 0;
         }
 
