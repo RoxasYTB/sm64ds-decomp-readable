@@ -331,4 +331,4 @@ daKirai_c *daKirai_c_classInit(void) {
 }
 
 extern "C" SpawnInfo<daKirai_c> g_profile_KIRAI = {
-    daKirai_c_classInit, 0x011c, 0x0093, 0x00000002, 0, 25 * FX32_ONE, 1500 * FX32_ONE, 0};
+    daKirai_c_classInit, 0x011c, 0x0093, 0x00000002, 0, 400 * FX32_ONE, 24000 * FX32_ONE, 0};

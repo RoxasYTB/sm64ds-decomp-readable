@@ -76,7 +76,7 @@
 #define DCC_TREE             0x01000000
 #define DCC_HANDSTAND        0x02000000
 /* In both colliders' flags: Process marks each one DCC_TOUCHED as soon as they
-   overlap, and pushes them apart only past a 5-unit margin. */
+   overlap, and pushes them apart only past an 80-unit margin. */
 #define DCC_TOUCH            0x04000000
 #define DCC_TOUCHED          0x08000000
 

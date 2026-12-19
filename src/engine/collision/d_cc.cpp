@@ -150,7 +150,7 @@ void dCc_c::Process() {
 
             if (sharedFlags & DCC_TOUCH) {
                 listHead->hitFlags |= DCC_TOUCHED;
-                overlap -= FX32_CONST(5);
+                overlap -= FX32_CONST(80);
                 other->hitFlags |= DCC_TOUCHED;
                 if (overlap < 0)
                     continue;
