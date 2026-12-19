@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Name the overlay of ambiguous relocations where the game settles it.
 
-relocs.txt marks a pointer whose value lies in several overlays (they share
+pointers.txt marks a pointer whose value lies in several overlays (they share
 a load address) as module:overlays(a,b,...). The delinker then binds it to
 the first overlay listed, which is right only while all of them move by the
 same amount. A row becomes module:overlay(N) when one overlay is certain:
@@ -42,7 +42,7 @@ same amount. A row becomes module:overlay(N) when one overlay is certain:
 The tables are read from the retail main (extracted/arm9_dec.bin). The bytes
 of the matching build do not change (same address); ./build.sh check proves
 it. Rows inside source-owned sections take the same rules with --sources: the
-relocs.txt row and the TU manifest row both get the overlay, and the source's
+pointers.txt row and the TU manifest row both get the overlay, and the source's
 extern has to name that overlay's symbol (a dsd placeholder of another listed
 overlay at the same address is respelled; ./build.sh check refuses any other).
 Usage: attribute_relocs.py [--write] [--verbose] [--sources [--leave FILE ...]]
@@ -55,7 +55,7 @@ import struct
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-ROOT = REPO / "config" / "arm9"
+ROOT = REPO / "config" / "rom"
 ROW = re.compile(r"^from:0x(\w+) kind:(\S+) to:0x(\w+) module:overlays\(([\d,]+)\)(.*)$")
 MAIN_BASE = 0x02004000
 LEVELS = 52
@@ -63,11 +63,11 @@ BANK_SLOTS = 7
 
 
 def symbol_addr(name):
-    for l in (ROOT / "symbols.txt").read_text(encoding="utf-8").splitlines():
+    for l in (ROOT / "main" / "labels.txt").read_text(encoding="utf-8").splitlines():
         p = l.split()
         if p and p[0] == name:
             return int(re.search(r"addr:0x(\w+)", l)[1], 16)
-    sys.exit(f"!! {name} not in config/arm9/symbols.txt")
+    sys.exit(f"!! {name} not in config/rom/main/labels.txt")
 
 
 def level_tables():
@@ -168,9 +168,9 @@ def hand_rows():
 
 def overlay_symbols():
     out = {}
-    for p in (ROOT / "overlays").iterdir():
+    for p in sorted(ROOT.glob("ov*")):
         d = {}
-        for l in (p / "symbols.txt").read_text(encoding="utf-8").splitlines():
+        for l in (p / "labels.txt").read_text(encoding="utf-8").splitlines():
             m = re.search(r"kind:(\S+).*addr:0x(\w+)", l)
             if m:
                 d.setdefault(int(m[2], 16), []).append((l.split()[0], m[1]))
@@ -179,10 +179,10 @@ def overlay_symbols():
 
 
 def source_ranges(module_dir):
-    """(start, end) of the sections that source files own (delinks.txt): their
-    relocations come from the names the source uses, not from relocs.txt."""
+    """(start, end) of the sections that source files own (units.txt): their
+    relocations come from the names the source uses, not from pointers.txt."""
     out, cur = [], None
-    for l in (module_dir / "delinks.txt").read_text(encoding="utf-8").splitlines():
+    for l in (module_dir / "units.txt").read_text(encoding="utf-8").splitlines():
         if l and not l[0].isspace():
             cur = l
         m = re.match(r"\s+(\.\S+)\s+start:0x(\w+)\s+end:0x(\w+)", l)
@@ -219,9 +219,9 @@ def by_scene(me, cands):
 
 
 def source_owners(module_dir):
-    """[(start, end, source file)] of the sections source files own (delinks.txt)."""
+    """[(start, end, source file)] of the sections source files own (units.txt)."""
     out, cur = [], None
-    for l in (module_dir / "delinks.txt").read_text(encoding="utf-8").splitlines():
+    for l in (module_dir / "units.txt").read_text(encoding="utf-8").splitlines():
         if l and not l[0].isspace():
             cur = l.rstrip(":")
         m = re.match(r"\s+(\.\S+)\s+start:0x(\w+)\s+end:0x(\w+)", l)
@@ -288,8 +288,8 @@ def main():
            "profile or function": 0, "CLPS block": 0, "typeinfo": 0, "scene": 0, "in source (left)": 0}
     respelled = []
     manifests = {}
-    for f in [ROOT / "relocs.txt"] + sorted((ROOT / "overlays").glob("ov*/relocs.txt")):
-        me = None if f.parent == ROOT else int(f.parent.name[2:])
+    for f in [ROOT / "main" / "pointers.txt"] + sorted(ROOT.glob("ov*/pointers.txt")):
+        me = None if f.parent.name == "main" else int(f.parent.name[2:])
         module = "arm9" if me is None else f"ov{me:03d}"
         owned = source_owners(f.parent)
         mrows = manifest_rows(module)

@@ -1,7 +1,7 @@
-"""The project file dsd reads, written from config/arm9/modules.txt.
+"""The project file dsd reads, written from config/rom/modules.txt.
 
 dsd wants one YAML file naming every module with its binary, its hash and its
-three tables. The tables sit at fixed places under config/arm9 and the binaries
+three tables. The tables sit at config/rom/<module>/ and the binaries
 under the build directory, so the only facts of their own are the module names
 and the hashes; modules.txt holds those, and this writes the YAML into the build.
 """
@@ -18,19 +18,15 @@ def modules(config_dir):
 
 
 def entry(config_dir, build_root, name, digest, indent):
-    if name == "main":
-        tables, binary = pathlib.Path(config_dir), "arm9"
-    elif name in ("itcm", "dtcm"):
-        tables, binary = pathlib.Path(config_dir) / name, name
-    else:
-        tables, binary = pathlib.Path(config_dir) / "overlays" / name, f"arm9_{name}"
+    tables = pathlib.Path(config_dir) / name
+    binary = {"main": "arm9", "itcm": "itcm", "dtcm": "dtcm"}.get(name, f"arm9_{name}")
     pad = " " * indent
     return (f"{pad}name: {name}\n"
             f"{pad}object: {build_root / 'build' / binary}.bin\n"
             f"{pad}hash: {digest}\n"
-            f"{pad}delinks: {tables / 'delinks.txt'}\n"
-            f"{pad}symbols: {tables / 'symbols.txt'}\n"
-            f"{pad}relocations: {tables / 'relocs.txt'}\n")
+            f"{pad}delinks: {tables / layout.UNITS}\n"
+            f"{pad}symbols: {tables / layout.LABELS}\n"
+            f"{pad}relocations: {tables / layout.POINTERS}\n")
 
 
 def write(out, config_dir=layout.CONFIG, build_root=layout.REPO / "build"):

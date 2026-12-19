@@ -2,7 +2,7 @@
 """Who owns what during the naming phase (docs/briefs/N1..N10).
 
 Every source file has exactly one owner brief, by path. Every symbol has exactly one
-owner: the owner of the source file whose delinks.txt range contains its address in its
+owner: the owner of the source file whose units.txt range contains its address in its
 module, or, for a symbol no source builds yet (ROM gap bytes), the owner of its module.
 A header belongs to the brief that owns most of the source files including it directly
 (ties go to the lower brief, unincluded headers to N10).
@@ -22,7 +22,7 @@ import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-CFG = REPO / "config" / "arm9"
+CFG = REPO / "config" / "rom"
 BRIEFS = [f"N{i}" for i in range(1, 11)]
 
 SDK = ("card", "cp", "cp15", "ctrdg", "dgt", "fs", "fx", "gx", "isd", "mb", "mi", "os",
@@ -72,18 +72,18 @@ def owner_of_path(rel):
 
 def modules():
     """{module label: config dir}"""
-    out = {"main": CFG, "itcm": CFG / "itcm", "dtcm": CFG / "dtcm"}
-    for d in sorted((CFG / "overlays").glob("ov*")):
+    out = {"main": CFG / "main", "itcm": CFG / "itcm", "dtcm": CFG / "dtcm"}
+    for d in sorted(CFG.glob("ov*")):
         out[d.name] = d
     return out
 
 
 @functools.lru_cache(None)
 def ranges():
-    """{module: sorted [(start, end, src path)]} off every delinks.txt."""
+    """{module: sorted [(start, end, src path)]} off every units.txt."""
     out = {}
     for label, d in modules().items():
-        f = d / "delinks.txt"
+        f = d / "units.txt"
         if not f.is_file():
             continue
         rows, entry = [], None
@@ -190,7 +190,7 @@ def symbol_counts(brief):
     placeholder = re.compile(r"(func_|FUN_|data_|Unk_?)(ov\d{3}_)?[0-9a-fA-F]{6,8}")
     total = unnamed = 0
     for label, d in modules().items():
-        f = d / "symbols.txt"
+        f = d / "labels.txt"
         if not f.is_file():
             continue
         for line in f.read_text(encoding="utf-8", errors="ignore").splitlines():

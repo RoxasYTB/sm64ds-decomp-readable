@@ -16,7 +16,7 @@ different function in ov000, ov002, ov003, ov004 and ov007), so a symbol is alwa
 by module AND address, never by address alone.
 
 What a symbol rename does:
-  1. config/arm9/<module>/symbols.txt: the symbol line. For C++ the identifier is the
+  1. config/rom/<module>/labels.txt: the symbol line. For C++ the identifier is the
      length-prefixed component of the mangled name (`_ZN7daPly_c19func_ov002_020cb474Ev`
      -> `_ZN7daPly_c9StWalkEndEv`); a local static keeps its `$NNNN` suffix.
   2. Every other text file under config/ that spells the exact old symbol (TU manifests,
@@ -37,7 +37,7 @@ A word spelled in more than one header (a field name like `unk_1c`, shared by ma
 structs) needs --files: list the header and the users; a missed or extra file fails to
 compile, which is how the build tells you (the new name is fresh, so a wrong
 `x->newName` can never compile against another struct).
---move moves a source file with git mv and rewrites its path in config/ (delinks.txt,
+--move moves a source file with git mv and rewrites its path in config/ (units.txt,
 TU manifests) and in src/include/notes references.
 
 Byte-neutral by construction for names. The proof is still the build:
@@ -52,7 +52,7 @@ import subprocess
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-CFG = REPO / "config" / "arm9"
+CFG = REPO / "config" / "rom"
 LEDGER = REPO / "symbols" / "readable_renames.tsv"
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import owners as OWN  # noqa: E402
@@ -76,11 +76,11 @@ class RenameError(Exception):
 def module_dir(module):
     m = module.lower()
     if m in ("main", "arm9"):
-        return CFG
+        return CFG / "main"
     if m in ("itcm", "dtcm"):
         return CFG / m
     if re.fullmatch(r"ov\d{3}", m):
-        d = CFG / "overlays" / m
+        d = CFG / m
         if d.is_dir():
             return d
     raise RenameError(f"unknown module {module!r} (main, itcm, dtcm, ov000..ov102)")
@@ -88,8 +88,8 @@ def module_dir(module):
 
 @functools.lru_cache(maxsize=None)
 def all_symbol_files():
-    return (CFG / "symbols.txt", CFG / "itcm" / "symbols.txt", CFG / "dtcm" / "symbols.txt",
-            *sorted((CFG / "overlays").glob("ov*/symbols.txt")))
+    return (CFG / "main" / "labels.txt", CFG / "itcm" / "labels.txt", CFG / "dtcm" / "labels.txt",
+            *sorted(CFG.glob("ov*/labels.txt")))
 
 
 # --- Itanium mangling: just enough to find and swap one identifier component --------
@@ -184,7 +184,7 @@ def source_files():
 @functools.lru_cache(maxsize=None)
 def config_files():
     return tuple(p for p in (REPO / "config").rglob("*")
-                 if p.is_file() and p.suffix in TEXT_SUFFIXES and p.name != "symbols.txt")
+                 if p.is_file() and p.suffix in TEXT_SUFFIXES and p.name != "labels.txt")
 
 
 MOVE_ROOTS = ("config", "src", "include", "notes")
@@ -212,7 +212,7 @@ def _parse_symbols(text, f):
 
 
 class SymbolFile:
-    """One symbols.txt as the plan has it: rows in line order, plus lookups that answer
+    """One labels.txt as the plan has it: rows in line order, plus lookups that answer
     the same questions as a scan of the rows, in the same order."""
 
     def __init__(self, text, f):
@@ -267,7 +267,7 @@ class Plan:
         self.edits = {}      # path -> new text
         self.moves = []      # (src, dst)
         self.cache = {}
-        self.symcache = {}   # symbols.txt -> (text, rows)
+        self.symcache = {}   # labels.txt -> (text, rows)
         self.codecache = {}  # path -> (text, text without comments)
         self.index = None    # identifier run -> {path}, over move_files(); superset, grows only
         self.indexed = None  # the files the index covers
@@ -433,7 +433,7 @@ def resolve_files(files):
 def rename_symbol(plan, module, addr, new, old_name=None, files=None, why=""):
     mdir = module_dir(module)
     symbols = load_symbols(plan)
-    target = mdir / "symbols.txt"
+    target = mdir / "labels.txt"
     here = [r for sf, f in zip(symbol_files(plan), all_symbol_files()) if f == target
             for r in sf.by_addr.get(addr, ())]
     if old_name:

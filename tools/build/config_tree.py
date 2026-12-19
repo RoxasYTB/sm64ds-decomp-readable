@@ -1,4 +1,4 @@
-"""A copy of config/arm9 and a dsd project file whose build paths point somewhere
+"""A copy of config/rom and a dsd project file whose build paths point somewhere
 else (the mod build packages its own modules from build/mod/ without touching build/)."""
 import pathlib
 import shutil
@@ -8,7 +8,7 @@ import layout
 
 def copy_for(out_root, build_root):
     out_root, build_root = pathlib.Path(out_root), pathlib.Path(build_root).resolve()
-    dst = out_root / "arm9"
+    dst = out_root / "rom"
     if out_root.exists():
         shutil.rmtree(out_root)
     shutil.copytree(layout.CONFIG, dst)

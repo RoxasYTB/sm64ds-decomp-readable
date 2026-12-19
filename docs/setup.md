@@ -10,8 +10,8 @@ Nothing below is in git: the ROM, the BIOS and the compilers are yours to bring.
 | dsd 0.11.0, Linux build, named `dsd.exe` | `tools/bin/` | delink, linker script, ROM extract and build |
 | Wine | `SM64DS_WINE` in `local.env`, or on `PATH` | running the two CodeWarrior tools |
 | your ARM7 BIOS dump | `SM64DS_ARM7_BIOS` in `local.env` | the secure-area CRC of the built cartridge |
-| Python 3 with `tools/requirements.txt` | | the build |
-| `tools/requirements-style.txt` (clang-format) | `CLANG_FORMAT`, or on `PATH` | `tools/readable/format.py` only |
+| Python 3 with `tools/python-packages.txt` | | the build |
+| `tools/python-packages-style.txt` (clang-format) | `CLANG_FORMAT`, or on `PATH` | `tools/readable/format.py` only |
 
 The compiler has to be build 56 and has to run under Wine: other builds, and
 other ways of running it, change the code of some functions. Build 56 is the

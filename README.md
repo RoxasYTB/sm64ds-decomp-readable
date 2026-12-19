@@ -13,7 +13,7 @@ It started from a community matching decompilation and has been rewritten
 since: the file tree, the file names, every name that was a free choice, the
 source format, the tools and the build are this repository's own. What it still
 shares with that tree is what the ROM and the compiler fix, measured in
-[notes/rewrite-audit.md](notes/rewrite-audit.md). See [CREDITS.md](CREDITS.md).
+[notes/rewrite-audit.md](notes/rewrite-audit.md). See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 No ROM and no Nintendo assets are in this repository.
 
 - [Why a readable decomp](#why-a-readable-decomp)
@@ -161,13 +161,13 @@ cp local.env.example local.env      # Wine, Python, ARM7 BIOS paths (git-ignored
    every header the compiler read and of the flags, so a change recompiles what
    it touches and nothing else.
 2. **fit** ([trim.py](tools/build/trim.py)): each object is cut to its unit's
-   address ranges in `config/arm9/delinks.txt`. Functions and data are found by
+   address ranges in `config/rom/*/units.txt`. Functions and data are found by
    name, the rest by the relocations that point at it, and every byte is checked
    against the ROM with the relocated words masked. A unit the sources do not
    fill completely fails the build, and so does a reference to a name no ROM
    symbol has.
 3. **link** ([link.py](tools/build/link.py)): dsd writes the linker script from
-   `config/arm9`, mwldarm links the fitted objects with the ROM's own bytes for
+   `config/rom`, mwldarm links the fitted objects with the ROM's own bytes for
    the gaps.
 4. **package**: dsd builds the cartridge, and the SHA-1 has to be the retail one.
 
@@ -557,12 +557,12 @@ functions, methods, locals and parameters, `g_`/`s_`/`m_` for globals, file
 statics and members, PascalCase types, capitals for macros and enumerators.
 It renames tokens, never touches a name the ROM, the SDK or the compiler fixes,
 and never maps two names onto one. `tools/readable/symsync.py` carries the new
-linkage names into `config/arm9` by pairing the objects compiled before and
+linkage names into `config/rom` by pairing the objects compiled before and
 after, symbol by symbol. `tools/readable/format.py` applies `.clang-format`
 outside asm bodies.
 
 ## Credits
 
 The people whose work this decomp builds on are listed in
-[CREDITS.md](CREDITS.md). MIT, see [LICENSE](LICENSE). Not affiliated with or
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md). MIT, see [LICENSE](LICENSE). Not affiliated with or
 endorsed by Nintendo.

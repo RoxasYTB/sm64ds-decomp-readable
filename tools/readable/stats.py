@@ -14,7 +14,7 @@ extracted/dsd, which are the same bytes for every commit).
 
 What is counted, and how (all of it is printed again in stats.json "method"):
 
-  symbols      config/arm9/**/symbols.txt. A function or data symbol is a
+  symbols      config/rom/**/labels.txt. A function or data symbol is a
                placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,
                i.e. it is named after its address.
   ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py
@@ -53,7 +53,7 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                value after `&` are masks, not counted). The lcf pins come from the
                `./build.sh shift` log (--shift-log), which needs a full build.
   duplicates   retail module bytes cut at each function symbol of head (size from
-               symbols.txt). Every word a relocation touches (calls, pointers) is
+               labels.txt). Every word a relocation touches (calls, pointers) is
                blanked. Same remaining bytes and same relocation targets:
                "identical"; same bytes but other targets: "same code, other
                addresses"; same length and >= 90% of words equal: "near-identical".
@@ -619,14 +619,14 @@ SYM = re.compile(r"^(\S+)\s+kind:(\w+)(?:\(([^)]*)\))?.*?\baddr:0x([0-9a-fA-F]+)
 
 
 def symbol_files(rev):
-    return read_tree(rev, ["config/arm9"], None)
+    return read_tree(rev, ["config/arm9", "config/rom"], None)
 
 
 def parse_symbols(cfg):
     """[(module, name, kind, mode, size, addr)]"""
     out = []
     for path, text in cfg.items():
-        if not path.endswith("symbols.txt"):
+        if not path.endswith(("symbols.txt", "labels.txt")):
             continue
         parts = path.split("/")
         module = parts[-2] if parts[-2] != "arm9" else "main"
@@ -667,7 +667,7 @@ def symbol_stats(syms):
 
 
 def load_modules(extracted):
-    import yaml  # noqa: available with the build tooling (tools/requirements.txt)
+    import yaml  # noqa: available with the build tooling (tools/python-packages.txt)
     mods = {}
     a9 = yaml.safe_load((extracted / "arm9/arm9.yaml").read_text())
     mods["main"] = (a9["base_address"], (extracted / "arm9/arm9.bin").read_bytes())
@@ -686,7 +686,7 @@ RELOC = re.compile(r"from:0x([0-9a-fA-F]+)\s+kind:(\S+)\s+to:0x([0-9a-fA-F]+)\s+
 def parse_relocs(cfg):
     out = collections.defaultdict(dict)
     for path, text in cfg.items():
-        if not path.endswith("relocs.txt"):
+        if not path.endswith(("relocs.txt", "pointers.txt")):
             continue
         parts = path.split("/")
         module = parts[-2] if parts[-2] != "arm9" else "main"
