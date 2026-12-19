@@ -26,9 +26,12 @@ enum daBgSnwmn_c_AssetId {
 #include "dBgCh_Gnd.h"
 
 #include "math/MtxStack.h"
+#include "Sublevel.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_BIG_SNOWMAN_HEAD 273
+
+#define BGSNWMN_SHADOW_ALPHA 15
 
 /* arm9 C helper with no shared header. */
 int IsStarCollectedInLevel(s8 levelID, int starID);
@@ -55,7 +58,7 @@ s32 daBgSnwmn_c::InitResources() {
     Vector3 pos;
     void *model;
 
-    if (IsStarCollectedInLevel(0xa, 5) == 0) {
+    if (IsStarCollectedInLevel(SUBLEVEL_SNOW_MT, 5) == 0) { /* second argument: star id */
         dActor_c::Spawn(ACTOR_BIG_SNOWMAN_HEAD, 0, mPos, &mAngle, mAreaId, -1);
         MarkForDestruction();
     }
@@ -131,7 +134,7 @@ void daBgSnwmn_c::UpdateModelTransform() {
     mModel2.mat4x3.t.y = mPos.y >> 3;
     mModel2.mat4x3.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadow, mModel2.mat4x3, FX32_CONST(230), FX32_CONST(300), 15);
+    DropShadowRadHeight(mShadow, mModel2.mat4x3, FX32_CONST(230), FX32_CONST(300), BGSNWMN_SHADOW_ALPHA);
 }
 
 ModelFile gdaBgSnwmnBigSnowmanBodyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);

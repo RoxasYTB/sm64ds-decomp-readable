@@ -43,6 +43,9 @@
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
+#define EYBM_LIFE_FRAMES 150
+#define EYBM_SHADOW_ALPHA 0xf
+
 /* The collider offset at sEyBmColliderOffset: Vector3's constructor keeps the three
  * stores in the sinit (bss, not .data). */
 extern Vector3 sEyBmColliderOffset;
@@ -85,7 +88,7 @@ int daEyBm_c::InitResources() {
     mVertAccel = 0;
     mTerminalVelocity = 0;
     mHorzSpeed = FX32_CONST(10);
-    mLifeTimer = 150;
+    mLifeTimer = EYBM_LIFE_FRAMES;
     mMatrix = IDENTITY_MATRIX4X3;
     UpdateShadow();
     return 1;
@@ -153,7 +156,7 @@ void daEyBm_c::UpdateShadow() {
         depth = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
         depth = FX32_CONST(500);
-    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(80), depth, 0xf);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(80), depth, EYBM_SHADOW_ALPHA);
 }
 
 /*
