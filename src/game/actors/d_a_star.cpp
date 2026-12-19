@@ -107,6 +107,13 @@ enum daStar_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+#define STAR_SOUND_OBJ6_SPAWNED 0x78 /* mSoundObj6State once sound object 6 exists */
+#define STAR_SPIN_VS_STAR_FRAME 30   /* mSeqTimer frame of the end spin at which the VS star is given */
+#define STAR_LAST_COIN_RECORD_LEVEL 0xe /* highest level with a stored coin record */
+#define STAR_SILVER_SOUND_BASE 0x19  /* collect sound of a silver star is this plus the stars already collected */
+#define STAR_COLLECT_SOUND_VS 0x4f   /* collect sound object sound in VS mode */
+#define STAR_COLLECT_SOUND 0x22      /* collect sound object sound otherwise */
+
 #define STAR_EVENT_BIT_COLLECTING 0x1e    /* Event bit set while a star is being collected, cleared when the collection ends */
 #define STAR_NUM_RED_COINS 8              /* NumRedCoins() that makes the red-coin star appear */
 #define STAR_NUM_VS_STARS 5               /* NumVsStarsObtained() that triggers the VS finish */
@@ -846,8 +853,8 @@ int daStar_c::CleanupResources()
 {
     if (IsActorID(this, ACTOR_STAR)) {
         int v = mKind;
-        if (v != 8) {
-            if (v == 6)
+        if (v != KIND_8) {
+            if (v == KIND_6)
                 UnloadSilverStarAndNumber();
             UntrackStar(mMarkerSlot);
         }
@@ -1177,11 +1184,11 @@ void daStar_c::StateTouched() {
 int daStar_c::PickCollectSoundID() {
     if (IsActorID(this, ACTOR_SILVER_STAR)) {
         unsigned char idx = mPlayer->mPlayerNo;
-        mSoundObjSoundID = gNumStageStars[idx] + 0x19;
+        mSoundObjSoundID = gNumStageStars[idx] + STAR_SILVER_SOUND_BASE;
     } else {
         if (IsVsMode())
-            mSoundObjSoundID = 0x4f;
-        else mSoundObjSoundID = 0x22;
+            mSoundObjSoundID = STAR_COLLECT_SOUND_VS;
+        else mSoundObjSoundID = STAR_COLLECT_SOUND;
     }
     return mSoundObjSoundID;
 }
@@ -1591,8 +1598,8 @@ void daStar_c::StateSpinAndEnd() {
     mSeqTimer += 1;
     mAngle.y += DEG(11.25);
     t = mSeqTimer;
-    if (t >= 0x1e) {
-        if (t == 0x1e) {
+    if (t >= STAR_SPIN_VS_STAR_FRAME) {
+        if (t == STAR_SPIN_VS_STAR_FRAME) {
             GiveVsStars(mPlayer->mPlayerNo, 1);
             Vector3 center = this->ComputeStarCenter();
             p = (char *)mPlayer;
@@ -1646,9 +1653,9 @@ void daStar_c::FindMarker() {
             return;
         if (mStarID == found->mStarID) {
             int v444 = mHomeState;
-            if (v444 == 9 && found->mState)
+            if (v444 == STATE_WAIT_MARKER && found->mState)
                 break;
-            if (v444 == 9)
+            if (v444 == STATE_WAIT_MARKER)
                 continue;
             if (!found->mState)
                 break;
@@ -1851,7 +1858,7 @@ int daStar_c::Collect(daPly_c *player) {
                         ((dActor_c *)found)->TrackInDeathTable();
                     }
                     lvl = SublevelToLevel(gCurrentSublevel);
-                    if (lvl <= 0xe) {
+                    if (lvl <= STAR_LAST_COIN_RECORD_LEVEL) {
                         int rec = SaveData::GetCoinRecord(lvl);
                         if (rec < NumCoins()) {
                             SaveData::SetCoinRecordIfHigher(
@@ -1958,9 +1965,9 @@ void daStar_c::AddStarMarker()
 
         if (mMarkerType == STAR_MARKER_AUTO) {
             if (mBits.collectedModel) {
-                SetStarMarker(i, this, 3);
+                SetStarMarker(i, this, STAR_MARKER_COLLECTED);
             } else {
-                SetStarMarker(i, this, 2);
+                SetStarMarker(i, this, STAR_MARKER_POWER);
             }
         } else {
             if (mMarkerType == STAR_MARKER_POWER) {
@@ -2382,7 +2389,7 @@ void daStar_c::SpawnPoseEffects() {
         return;
     }
 
-    if (!mAnmModel1.WillHitFrame(0x75))
+    if (!mAnmModel1.WillHitFrame(0x75)) /* frame of the pose animation after which the star flies off */
         return;
     struct Vector3 v2 = this->ComputeStarCenter();
     Particle::System::NewSimple(kPtclStarPoseEnd, v2.x, v2.y, v2.z);
@@ -2444,7 +2451,7 @@ void daStar_c::SpawnSoundObj6() {
     if (mSoundObj6State != SOUND_OBJ6_IDLE)
         return;
     if (SpawnSoundObj(6))
-        mSoundObj6State = 0x78;
+        mSoundObj6State = STAR_SOUND_OBJ6_SPAWNED;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2748,7 +2755,7 @@ u8 daStar_c::PickTalkState() {
         return 3;
 
     a = gGameMode == GAME_MODE_VS;
-    if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = mHomeState) == 9)
+    if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = mHomeState) == STATE_WAIT_MARKER)
         return 2;
 
     if (r2 == 0 || IsCollectTalkLevel() != 0)

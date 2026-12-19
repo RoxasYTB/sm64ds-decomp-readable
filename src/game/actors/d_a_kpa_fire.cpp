@@ -65,6 +65,16 @@
 #define KPA_FIRE_WOBBLE_PERIOD_MASK 0x3f /* mTickCount + mPhaseOffset wraps every 64 frames */
 #define KPA_FIRE_PARTICLE_SCALE 0xc      /* particle scale per unit of mFireScale */
 #define KPA_FIRE_CALLBACK_SCALE 0x7fff   /* ParticleSystem callbackScale: full */
+#define KPA_FIRE_BOWSER_STATE_BREATH_ANIM 0xf /* Bowser's mState while he plays his fire-breath animation (mouth fire rides along) */
+#define KPA_FIRE_CAP_DROP_CHANCE 2       /* out of 10: chance the burning-out fire drops a cap */
+#define KPA_FIRE_FLIGHT_MAX_FRAMES 0x1c2 /* a flying fire gives up after this many frames */
+#define KPA_FIRE_BOUNCE_MAX_FRAMES 0x96  /* a bouncing fire burns out after this many frames */
+#define KPA_FIRE_SPLIT_DELAY_FRAMES 0x14 /* frames the growing fire waits before it splits */
+#define KPA_FIRE_SPRAY_PITCH_FRAMES 60   /* frames during which a spray fire keeps pitching downward */
+#define KPA_FIRE_SPRAY_LANDING_ODDS 17   /* a landing spray fire spawns a falling fire unless a roll of this is 0 */
+#define KPA_FIRE_TOSS_HORZ_SPEED 30      /* mHorzSpeed of a tossed-up fire */
+#define KPA_FIRE_CAP_MASK 0xff           /* mask of the characters whose cap may still drop */
+#define PARTICLE_FLAME_A2 0xa2           /* flame particle id that is spawned without a resize */
 
 /* The variant tables. Behavior calls sUpdateByVariant[mVariant].pmf and
  * InitResources calls sInitByVariant[mVariant]. Both hold
@@ -87,7 +97,13 @@ enum {
    the tables pick (see the banner). */
 enum {
     VARIANT_MOUTH = 0,        /* cylinder disabled, no shadow, rides Bowser's mouth (its handler starts no particle) */
-    VARIANT_BOUNCING = 4      /* the one whose Behavior keeps its gravity after touching ground */
+    VARIANT_GROW = 1,         /* UpdateGrowAndSplit */
+    VARIANT_FLIGHT = 2,       /* UpdateFlight */
+    VARIANT_SCATTER = 3,      /* UpdateScatter */
+    VARIANT_BOUNCING = 4,     /* the one whose Behavior keeps its gravity after touching ground */
+    VARIANT_SPRAY = 5,        /* UpdateSpray */
+    VARIANT_FALL = 6,         /* UpdateFallAndBurn */
+    VARIANT_TOSS_UP = 7       /* UpdateFallAndBurn too, after InitTossUp */
 };
 
 /* The param1 word a spawner hands to a new fire: variant in bits 0..2,
@@ -305,7 +321,7 @@ void daKpaFire_c::UpdateRideMouth() {
         return;
     }
 
-    if (koopa->mState != 0xf)
+    if (koopa->mState != KPA_FIRE_BOWSER_STATE_BREATH_ANIM)
         return;
 
     n = koopa->GetMouthFireRow();
@@ -343,7 +359,7 @@ void daKpaFire_c::UpdateRideMouth() {
     if (n & 1)
         return;
 
-    dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(5, 0), this->mPos, &this->mPrevAngle, this->mAreaId,
+    dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_SPRAY, 0), this->mPos, &this->mPrevAngle, this->mAreaId,
                     -1);
 }
 
@@ -362,7 +378,7 @@ void daKpaFire_c::EndBurnOut() {
     Particle::System::NewSimple(kPtclFlameOutPuff, mPos.x, mPos.y, mPos.z);
     this->MarkForDestruction();
 
-    if ((((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10) >= 2) {
+    if ((((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10) >= KPA_FIRE_CAP_DROP_CHANCE) { /* 2 in 10 drop a cap */
         return;
     }
 
@@ -377,7 +393,7 @@ void daKpaFire_c::EndBurnOut() {
             int mask = 0;
             for (chr = 0; chr < 3; chr++) {
                 if (SaveData::IsCharacterUnlocked(chr) != 0) {
-                    mask = (mask | (1 << chr)) & 0xff;
+                    mask = (mask | (1 << chr)) & KPA_FIRE_CAP_MASK;
                 }
             }
             do {
@@ -417,7 +433,7 @@ void daKpaFire_c::InitFall() {
     unsigned int r;
     this->mPrevAngle.y = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
     r = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
-    if (r % 10 < 2)
+    if (r % 10 < KPA_FIRE_CAP_DROP_CHANCE)
         this->mSpeed.y = FX32_CONST(30);
     else
         this->mSpeed.y = FX32_CONST(10);
@@ -481,7 +497,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
         ApplySideWobble();
         if (this->mWithMeshClsn.IsOnGround()) {
             this->mLanded++;
-            if (this->mVariant == 7) {
+            if (this->mVariant == VARIANT_TOSS_UP) {
                 this->mFireScale = FX32_CONST(6.0);
             } else {
                 this->mFireScale =
@@ -510,7 +526,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
  * 30.0 units; variant 5's handler multiplies it straight into the sine
  * table values), mFireScale 2.0 (8192 = 0x2000), shadow multiplier 16. */
 void daKpaFire_c::InitSpray() {
-    this->mHorzSpeed = 30;
+    this->mHorzSpeed = KPA_FIRE_TOSS_HORZ_SPEED;
     this->mFireScale = FX32_CONST(2.0);
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
@@ -549,11 +565,11 @@ void daKpaFire_c::UpdateSpray() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         u32 rnd = RandomIntInternal(&gActorRng.value);
         unsigned int roll = rnd >> 16;
-        if (roll % 17 != 0)
-            dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(6, 0), mPos, 0, mAreaId, -1);
+        if (roll % KPA_FIRE_SPRAY_LANDING_ODDS != 0)
+            dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_FALL, 0), mPos, 0, mAreaId, -1);
         MarkForDestruction();
     }
-    if (mFrameCount < 60)
+    if (mFrameCount < KPA_FIRE_SPRAY_PITCH_FRAMES)
         return;
     MarkForDestruction();
 }
@@ -595,14 +611,14 @@ void daKpaFire_c::InitFlight() {
 void daKpaFire_c::UpdateFlight() {
     KeepParticlePair(sFlightParticleBySubVariant[this->mSubVariant], 0, FX32_CONST(70));
     ApplySideWobble();
-    if (this->FrameCountExceeds(0x1c2))
+    if (this->FrameCountExceeds(KPA_FIRE_FLIGHT_MAX_FRAMES))
         this->MarkForDestruction();
     this->UpdatePos(0);
     if (this->mWithMeshClsn.IsOnGround()) {
         if (this->mSubVariant == 0)
-            dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(7, 0), this->mPos, 0, this->mAreaId, -1);
+            dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_TOSS_UP, 0), this->mPos, 0, this->mAreaId, -1);
         else
-            dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(3, 0), this->mPos, 0, this->mAreaId, -1);
+            dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_SCATTER, 0), this->mPos, 0, this->mAreaId, -1);
         this->MarkForDestruction();
     } else {
         if (this->mPos.y >= 0)
@@ -640,19 +656,19 @@ void daKpaFire_c::UpdateGrowAndSplit() {
     }
     this->UpdatePos(0);
     KeepParticlePair(PARTICLE_SCALED_9A, 1, FX32_CONST(120));
-    if (this->mFrameCount <= 0x14)
+    if (this->mFrameCount <= KPA_FIRE_SPLIT_DELAY_FRAMES)
         return;
     if (this->mSubVariant == 0) {
         for (i = 0; i < 3; i++) {
-            child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(2, 0), this->mPos,
+            child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_FLIGHT, 0), this->mPos,
                                                    &this->mPrevAngle, this->mAreaId, -1);
             child->mFireScale = FX32_CONST(5.0);
         }
     } else {
-        child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(2, 1), this->mPos,
+        child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_FLIGHT, 1), this->mPos,
                                                &this->mPrevAngle, this->mAreaId, -1);
         child->mFireScale = FX32_CONST(8.0);
-        child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(2, 2), this->mPos,
+        child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_FLIGHT, 2), this->mPos,
                                                &this->mPrevAngle, this->mAreaId, -1);
         child->mFireScale = FX32_CONST(8.0);
     }
@@ -693,7 +709,7 @@ void daKpaFire_c::UpdateBounce() {
     }
     this->UpdatePos(0);
     KeepParticlePair(PARTICLE_VARIANT_4, 0, FX32_CONST(50));
-    if (this->FrameCountExceeds(0x96) != 0) {
+    if (this->FrameCountExceeds(KPA_FIRE_BOUNCE_MAX_FRAMES) != 0) {
         this->MarkForDestruction();
     }
     if (koopa == 0) return;
@@ -723,7 +739,7 @@ void daKpaFire_c::UpdateScatter() {
         int i = 0;
         int ang = 0;
         do {
-            daKpaFire_c *child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(4, 0),
+            daKpaFire_c *child = (daKpaFire_c *)dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(VARIANT_BOUNCING, 0),
                                                                 this->mPos, 0, this->mAreaId, -1);
             short heading = this->mPrevAngle.y + ang;
             child->mPrevAngle.x = 0;
@@ -784,7 +800,7 @@ void daKpaFire_c::BurnPlayer() {
 void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     Particle::System *sys;
 
-    if (kind == 0xa2 || kind == kPtclFlameBlue) {
+    if (kind == PARTICLE_FLAME_A2 || kind == kPtclFlameBlue) {
         this->mParticleHandle = Particle::System::NewCleanParticle(
             this->mParticleHandle, kind, this->mPos.x, this->mPos.y + yOffset, this->mPos.z, 0);
     } else {
